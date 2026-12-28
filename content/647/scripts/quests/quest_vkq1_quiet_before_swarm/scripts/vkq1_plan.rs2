@@ -17,12 +17,12 @@
 ~chatnpc("<p,quiz>Any other thoughts for tracking the pest?");
 ~chatnpc_specific("Knight Bernard", vkq1_us_sam_friend, "<p,quiz>Sir, what about the Valluta? I've heard some of the older knights telling tales of it. They said it was able to destroy pests on sight, like squashing a bug with your toe. That'd be a handy weapon to have while hunting the pest.");
 ~chatnpc("<p,angry>Do you believe every fairy tale you've ever heard? The Valluta is just a dream old Void Knights have so that one day we may lay down our arms. It's not real! We're not getting anywhere. We'll discuss tracking once we've reached the mainland and can better assess the situation.");
-~chatnpc("<p,neutral>I will lead the expedition as it was my foolish decision to let outsiders study the pests. Korasi and a select few will accompany me. Captain Tyr: you're in charge while I'm away. Player, you will go ahead of our landing party and update Sir Tiffy on recent events. Speak to me after this meeting if you have any questions. Seek balance, everyone.");
+~chatnpc("<p,neutral>I will lead the expedition as it was my foolish decision to let outsiders study the pests. Korasi and a select few will accompany me. Captain Tyr: you're in charge while I'm away. <displayname>, you will go ahead of our landing party and update Sir Tiffy on recent events. Speak to me after this meeting if you have any questions. Seek balance, everyone.");
 %vkq1_quest = ^vkq1_plan_done;
 ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
 
 [proc,vkq1_matthias_questions]
-~chatnpc("<p,happy>Ah, Player. I was hoping you'd speak to me. I wanted to tell you to head back separately ahead of our landing party. I want you to report back to Sir Tiffy and tell him what we've learned. We'll need the Temple Knights' help in hunting the pest.");
+~chatnpc("<p,happy>Ah, <displayname>. I was hoping you'd speak to me. I wanted to tell you to head back separately ahead of our landing party. I want you to report back to Sir Tiffy and tell him what we've learned. We'll need the Temple Knights' help in hunting the pest.");
 ~chatplayer("<p,quiz>Could I ask you some questions?");
 ~chatnpc("<p,neutral>Of course, but when you're finished, you really must go back and report to Sir Tiffy. I have lots to do and can't spend all day chatting.");
 ~vkq1_matthias_menu;
@@ -54,7 +54,7 @@ if ($o = 3) {
 // ---- The Outpost once the plan is made ----
 [proc,vkq1_after_plan_tyr]
 ~chatplayer("<p,happy>Congratulations on being left in charge, Captain. That must be quite a responsibility.");
-~chatnpc("<p,happy>Not one I'm afraid to bear. I'll relish the chance to prove myself to the Commodore. Good luck on the hunt, Player. I do wish I could join you, but my duty is here.");
+~chatnpc("<p,happy>Not one I'm afraid to bear. I'll relish the chance to prove myself to the Commodore. Good luck on the hunt, <displayname>. I do wish I could join you, but my duty is here.");
 
 [proc,vkq1_after_plan_diana]
 ~chatplayer("<p,quiz>Are you going with the landing party to look for the pest?");
@@ -109,8 +109,8 @@ if ($o = 3) {
 ~chatnpc("<p,angry>No, no one can see the prisoner. We don't want any more escaped pests!");
 
 [opnpc1,vkq1_jessika_arrested_vkpost_multi]
-~chatnpc_specific("Squire", pest_squire_1, "<p,neutral>I'm sorry, you can't go in there, Player.");
-~chatnpc("<p,quiz>Is that you, Player? What's going on? Have they found the pest?");
+~chatnpc_specific("Squire", pest_squire_1, "<p,neutral>I'm sorry, you can't go in there, <displayname>.");
+~chatnpc("<p,quiz>Is that you, <displayname>? What's going on? Have they found the pest?");
 ~chatplayer("<p,neutral>I don't think I should tell you, Jessika. I might get in trouble.");
 
 // ---- Sir Tiffy hears the report ----

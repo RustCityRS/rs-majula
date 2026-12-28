@@ -21,7 +21,8 @@ switch_int (%vkq1_quest) {
     // No source found: talking to him again at 45 plays the Port Sarim scene again (the scene
     // normally runs straight from the report and ends the stage at 47).
     case ^vkq1_tiffy_reported : @vkq1_port_sarim;
-    case ^vkq1_korasi_at_hq, ^vkq1_korasi_mind : @vkq1_tiffy_hq_gate;
+    case ^vkq1_korasi_at_hq, ^vkq1_korasi_mind, ^vkq1_bridge_done, ^vkq1_riddle_solved, ^vkq1_torcher_dead, ^vkq1_shifter_dead : @vkq1_tiffy_hq_gate;
+    case ^vkq1_debriefed : @vkq1_tiffy_korasi;
     case default :
         // No source found: his words once the player is further in the quest.
         ~chatnpc("<p,neutral>Carry on with your investigation, what?");
@@ -59,3 +60,9 @@ if ($accept = 1) {
 ~chatplayer("<p,neutral>Err, not yet. I haven't exactly spoken to anyone.");
 ~chatnpc("<p,quiz>What ho? Well, that's no good. Time is of the essence! Go to the outpost, a ship from Port Sarim will take you there.");
 ~chatnpc("<p,quiz>Speak to Commodore Matthias when you get there. It couldn't be simpler, whippersnapper!");
+
+[label,vkq1_tiffy_korasi]
+~chatplayer("<p,quiz>How is Korasi doing?");
+~chatnpc("<p,neutral>Physically, she's recovering well, but she's taken a blow to her confidence and spirit. Those will take longer to heal than the physical wounds. Did you deliver the bad news to Commodore Tyr, yet?");
+~chatplayer("<p,neutral>Not yet.");
+~chatnpc("<p,neutral>Bad news is like bad-tasting medicine: it's better to taste it sooner rather than later. You don't want someone else to break the news to him.");

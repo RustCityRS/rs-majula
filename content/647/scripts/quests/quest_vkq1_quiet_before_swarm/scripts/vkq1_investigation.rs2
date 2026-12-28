@@ -21,7 +21,7 @@ if (%vkq1_quest = ^vkq1_sent_to_tyr) {
 }
 if (%vkq1_quest = ^vkq1_interviewing) {
     ~chatplayer("<p,neutral>Hi, Captain Tyr.");
-    ~chatnpc("<p,happy>Hello, Player. Making progress with your investigation?");
+    ~chatnpc("<p,happy>Hello, <displayname>. Making progress with your investigation?");
     ~chatplayer("<p,happy>I've been talking to people. They sure do have a lot of little problems around here!");
     ~chatnpc("<p,quiz>It's a small island; people have a tendency to get on each other's nerves. Nothing too serious, I hope?");
     ~chatplayer("<p,neutral>Nothing related to the pest, from what I can tell.");
@@ -31,7 +31,7 @@ if (%vkq1_quest = ^vkq1_interviewing) {
 }
 if (%vkq1_quest = ^vkq1_all_spoken) {
     ~chatplayer("<p,neutral>Hi, Captain Tyr.");
-    ~chatnpc("<p,happy>Hello, Player. Making progress with your investigation?");
+    ~chatnpc("<p,happy>Hello, <displayname>. Making progress with your investigation?");
     ~chatplayer("<p,happy>I've spoken to everyone, I think.");
     ~chatnpc("<p,happy>Well done! That was quite a task. Why don't you tell me what you've found out and we can decide if any of it is worth following up.");
     mes("You summarise everything you've heard from the people you've spoken to.");
@@ -60,7 +60,7 @@ if (%vkq1_quest = ^vkq1_confronted) {
     ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
     return;
 }
-~chatnpc("<p,neutral>Oh, hello, Player. I'm afraid I don't have time to chit chat, I'm about to go into the field. The Commodore wishes to speak with you, urgently.");
+~chatnpc("<p,neutral>Oh, hello, <displayname>. I'm afraid I don't have time to chit chat, I'm about to go into the field. The Commodore wishes to speak with you, urgently.");
 
 // Sets once all nine residents have been spoken to.
 [proc,vkq1_round_check]

@@ -58,23 +58,59 @@ p_telejump(region_getcoord(0, ^vkq1_hq_player_x, ^vkq1_hq_player_z));
 p_loaddelay;
 
 [opnpc1,vkq1_sirtiffy]
+if (%vkq1_quest = ^vkq1_shifter_dead) {
+    ~vkq1_debrief;
+    return;
+}
+if (%vkq1_quest = ^vkq1_debriefed) {
+    ~chatplayer("<p,quiz>How is Korasi doing, Sir Tiffy?");
+    ~chatnpc("<p,neutral>She'll recover, but I think the guilt will weigh on her. Not that she is guilty of anything, but she feels like she failed Matthias. You should really go speak to Captain Tyr and inform him of what has occurred. I expect he will become the new Commodore.");
+    return;
+}
 ~chatnpc("<p,neutral>We need to determine what happened. She knows you, so she will be more open with you. Ask her questions, but don't push her too hard.");
 
 [opnpc1,vkq1_korasi_tkhq]
+if (%vkq1_quest = ^vkq1_shifter_dead) {
+    ~vkq1_debrief;
+    return;
+}
+if (%vkq1_quest = ^vkq1_debriefed) {
+    ~chatplayer("<p,quiz>How are you doing, Korasi?");
+    ~chatnpc("<p,sad>I'll be okay. Please speak to Tyr soon, <displayname>. I don't want him to find out from another source what happened to Commodore Matthias.");
+    return;
+}
+if (%vkq1_quest > ^vkq1_debriefed) {
+    return;
+}
+// Back from the memory before it is finished: in again at the part reached.
 if (%vkq1_quest >= ^vkq1_bridge_done) {
+    ~chatnpc("<p,quiz>Are you ready to go, <displayname>?");
+    def_int $again = ~p_choice2("Yes.", 1, "No.", 2);
+    if ($again = 2) {
+        ~chatplayer("<p,neutral>No, not right now. I'll come back in a bit.");
+        ~chatnpc("<p,neutral>Very well.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, let's do it.");
+    ~chatnpc("<p,happy>Great!");
+    if (%vkq1_quest >= ^vkq1_riddle_solved) {
+        ~vkq1_enter_ship;
+        return;
+    }
+    ~vkq1_enter_riddle;
     return;
 }
 ~chatplayer("<p,quiz>Korasi, what happened?");
 ~chatnpc("<p,sad>I don't remember. We set sail from the Outpost and then...I was on the docks and you where there.");
 ~chatplayer("<p,quiz>How did you end up on the docks?");
 ~chatnpc("<p,sad>I don't know. I wasn't wet, so I guess I didn't swim, but I'm not very good at magic, so I couldn't have teleported myself. I just don't remember.");
-~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>It's no good, Player. Those memories are locked away, and questioning her won't get them out.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>It's no good, <displayname>. Those memories are locked away, and questioning her won't get them out.");
 ~chatplayer("<p,happy>That's it! Her memories are locked away just like Jessika's were. I can go into her mind and unlock them, then we'll find out what happened. Do you still have some of that potion, Korasi?");
 ~chatnpc("<p,neutral>I think so. Yes, here it is.");
-~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,quiz>Is that the potion you mentioned earlier, Player - the one that let you enter someone's head?");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,quiz>Is that the potion you mentioned earlier, <displayname> - the one that let you enter someone's head?");
 ~chatplayer("<p,neutral>Yes.");
 ~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>Very well. It sound unorthodox, but we have no other options.");
-~chatnpc("<p,quiz>Are you ready to go, Player?");
+~chatnpc("<p,quiz>Are you ready to go, <displayname>?");
 def_int $choice = ~p_choice2("Yes.", 1, "No.", 2);
 if ($choice = 2) {
     ~chatplayer("<p,neutral>No, not right now. I'll come back in a bit.");

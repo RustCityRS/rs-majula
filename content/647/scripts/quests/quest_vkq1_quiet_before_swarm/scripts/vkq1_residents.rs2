@@ -82,7 +82,7 @@ if (%vkq1_quest >= ^vkq1_plan_done) {
     return;
 }
 if (%vkq1_quest >= ^vkq1_confronted) {
-    ~chatnpc("<p,happy>Player, I'd like to thank you for getting my sister to talk to me. We had a long talk and things are better between us than they have been in a long time.");
+    ~chatnpc("<p,happy><displayname>, I'd like to thank you for getting my sister to talk to me. We had a long talk and things are better between us than they have been in a long time.");
     ~chatplayer("<p,happy>I'm glad I could help.");
     return;
 }
@@ -282,6 +282,12 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest = ^vkq1_complete) {
+    ~chatnpc("<p,sad>He's dead! He's dead! My Mikhal is dead!");
+    ~chatplayer("<p,sad>Maybe you should go back to the mainland, see some family?");
+    ~chatnpc("<p,angry>And leave his grave? Never! I'm going to stay here, with him.");
     return;
 }
 if (%vkq1_quest >= ^vkq1_plan_done) {
@@ -492,6 +498,12 @@ if (%vkq1_quest < ^vkq1_interviewing) {
     ~chatnpc("<p,neutral>Hello there.");
     return;
 }
+if (%vkq1_quest = ^vkq1_complete) {
+    ~chatnpc("<p,sad>I heard about the landing party. All my friends...and the Commodore...");
+    ~chatplayer("<p,quiz>Does it make you think twice about wanting to become a Void Knight?");
+    ~chatnpc("<p,sad>Yes and no. I want to become one to honour their memory and keep the fight going, but to lose so many...");
+    return;
+}
 if (%vkq1_quest >= ^vkq1_plan_done) {
     ~vkq1_after_plan_terry;
     return;
@@ -563,6 +575,12 @@ if ($o = 1) {
 if (%vkq1_quest < ^vkq1_interviewing) {
     // No source found: the greeting before the investigation.
     ~chatnpc("<p,neutral>Hello there.");
+    return;
+}
+if (%vkq1_quest = ^vkq1_complete) {
+    ~chatnpc("<p,sad>I heard about the landing party. All those young people...and the Commodore...");
+    ~chatplayer("<p,quiz>I guess you're glad you stopped Terry from becoming a knight, huh?");
+    ~chatnpc("<p,sad>Yes, but now he knows a pain that won't leave him for the rest of his life. Maybe I should reconsider, let him train...it might help take his mind off things.");
     return;
 }
 if (%vkq1_quest >= ^vkq1_plan_done) {

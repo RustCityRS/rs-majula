@@ -219,6 +219,7 @@ if (%vkq1_bridge_token = 1 & ~vkq1_bridge_side(1) = 1 & ~vkq1_bridge_side(2) = 1
     ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
     ~mesbox("You have successfully gotten everyone across the bridge.");
     if_openoverlay(null);
+    ~vkq1_enter_riddle;
 }
 
 [proc,vkq1_bridge_move](int $who, int $to)
