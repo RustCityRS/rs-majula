@@ -544,7 +544,8 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16, na
     let loc = engine.cache.locs.get_by_debugname(name).unwrap().id;
     client.packets();
     client.op_loc(1, x, z, loc);
-    for _ in 0..12 {
+    // Long enough for a walk around the sand pattern.
+    for _ in 0..40 {
         engine.tick();
     }
 }
