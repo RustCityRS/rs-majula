@@ -1341,7 +1341,10 @@ fn the_last_rune_on_the_doors_starts_the_cutscene_and_the_prince_comes() {
         assert!(t.said("Ah, so good of you to finally join us Slug2 Tester."), "{:?}", t.texts);
         assert!(t.said("Behold, the beauteous visage of our beloved Prince."), "{:?}", t.texts);
         assert!(t.said("Sadly for you, this will be the last thing you ever see."), "{:?}", t.texts);
-        assert!(prince(engine).is_some(), "the Slug Prince is there");
+        let nid = prince(engine).expect("the Slug Prince is there");
+        let hp = rs_pack::types::NpcStat::Hitpoints as usize;
+        // runescape.wiki Slug Prince rev 554027 (2011-05-12): 710 life points.
+        assert_eq!(engine.get_npc_mut(nid).unwrap().npc.stats.levels[hp], 710);
         assert_eq!(main_stage(engine, &client), ALL_RUNES);
         assert_eq!(slug2_bits(engine, &client, QUEEN_DOOR_SHIFT, 2), 1);
         for r in RUNE_NAMES {
@@ -1409,6 +1412,11 @@ fn sir_tiffy_completes_the_quest_after_the_prince() {
         // The harness player's qp varp starts unrecounted: set what the other quests count.
         set_var(engine, &client, "qp", 3);
         let before = qp(engine, &client);
+        let xp = |engine: &mut Engine, c: &HarnessClient| {
+            let stats = &engine.harness_player(c.pid).unwrap().stats;
+            [CRAFTING, RUNECRAFT, THIEVING].map(|skill| stats.xp[skill])
+        };
+        let xp_before = xp(engine, &client);
         talk_to(&mut client, nid);
         let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
         assert!(t.said("Sir Tiffy, it's all gone horribly wrong!"), "{:?}", t.texts);
@@ -1416,6 +1424,9 @@ fn sir_tiffy_completes_the_quest_after_the_prince() {
         assert!(t.said("Ta ta, old bean."), "{:?}", t.texts);
         assert_eq!(main_stage(engine, &client), 14);
         assert_eq!(qp(engine, &client) - before, 1, "1 quest point");
+        // 3500 each (spec quests/sea_slug_2.toml reward-reward-3), stored in tenths.
+        let gained: Vec<_> = xp(engine, &client).iter().zip(xp_before).map(|(a, b)| a - b).collect();
+        assert_eq!(gained, [35_000; 3], "crafting, runecrafting, thieving xp");
         no_errors(engine);
     });
 }
@@ -1429,6 +1440,29 @@ fn sir_tiffy_waits_for_a_report_while_the_prince_lives() {
         let t = converse(engine, &mut client, &["The Slug Menace."], 1500);
         assert!(t.said("Not yet, sir, but I'm working on it."), "{:?}", t.texts);
         assert_eq!(main_stage(engine, &client), ALL_RUNES);
+        no_errors(engine);
+    });
+}
+
+/// The runes are spent once, so a fight lost to a death or a logout has to be reachable again.
+#[test]
+fn opening_the_doors_mid_fight_brings_one_prince_back() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", ALL_RUNES, true);
+        let v = engine.cache.varps.get_by_debugname("quest_slug2").unwrap().id;
+        let raw = engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int();
+        set_var(engine, &client, "quest_slug2", raw | (1 << QUEEN_DOOR_SHIFT));
+        jump(engine, &mut client, BESIDE_DOORS);
+        assert!(prince(engine).is_none());
+        let id = engine.cache.npcs.get_by_debugname("slug2_the_slug_prince").unwrap().id;
+        for _ in 0..2 {
+            let t = use_loc(engine, &mut client, "slug2_cave_doors_closed", DOORS);
+            assert!(!t.messages.iter().any(|m| m.contains("burning your hand")), "{:?}", t.messages);
+            let princes = engine.npc_list.npcs.iter().flatten().filter(|n| n.npc.uid.id() == id).count();
+            assert_eq!(princes, 1);
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+        }
         no_errors(engine);
     });
 }
