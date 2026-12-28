@@ -1,6 +1,8 @@
 // The Fairy Queen's XP lamp (S: rs-majula-spec 647/quests/fairytale_part2.toml: an XP lamp worth 2,500 XP
 // in a skill of level 30 or more). V11/V09: a red "Antique lamp" with Rub. The cache's red lamps are all
-// alike and none is named for this quest: thosf_reward_lamp is our choice of id. The interface is 2011's
+// alike and none is named for this quest.
+// STAND-IN: the lamp's obj id is unproven; thosf_reward_lamp is one of the cache's identical red lamps.
+// The interface is 2011's
 // lamp, 134, as the other lamps use it.
 
 [opheld1,thosf_reward_lamp]
@@ -11,7 +13,7 @@ if_openmain(interface_134);
 
 [label,fairytale2_lamp_confirm](stat $stat)
 if (stat_base($stat) < 30) {
-    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    // No 2011 source for what this lamp says here: no text is shown, and the lamp is kept.
     return;
 }
 if_close;

@@ -169,6 +169,7 @@ if ($first = 1) {
 } else if ($first = 2) {
     ~chatplayer("<p,quiz>Who are you?");
     ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,happy>My name, in your language, would be Bubrezankaldargarez'jk, but you can just call me Bub. This small plane is my home, here I study and ponder the mysteries of existence.");
+    // STAND-IN: where the Cosmic Being's ten lines are offered is unknown; after "Who are you?", evenly at random.
     ~chatplayer("<p,quiz>Mysteries of existence, eh? Like what?");
     switch_int(random(10)) {
         case 0 : ~chatnpc_specific("Cosmic Being", fairytale2_cosmic_entity, "<p,quiz>Where do flies go at night?");

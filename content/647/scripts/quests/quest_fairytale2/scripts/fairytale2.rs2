@@ -49,9 +49,8 @@ if ($choice = 2) {
 }
 ~chatplayer("<p,neutral>I suppose I'd better go and see what the problem is then.");
 // S: Farming 49, Herblore 57 and Thieving 40 are needed. No source found for what the game says when they
-// are missing: the wording is ours.
+// are missing: no text is shown.
 if (stat_base(farming) < ^fairytale2_req_farming | stat_base(herblore) < ^fairytale2_req_herblore | stat_base(thieving) < ^fairytale2_req_thieving) {
-    mes("You need level 49 Farming, level 57 Herblore and level 40 Thieving to start this quest.");
     return;
 }
 ~fairytale2_set_progress(^fairytale2_started);

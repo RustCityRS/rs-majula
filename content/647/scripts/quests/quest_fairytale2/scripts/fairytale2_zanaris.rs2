@@ -74,6 +74,7 @@ if (inv_freespace(inv) = 0) {
 }
 mes("You attempt to pick-pocket the Fairy Godfather");
 p_delay(2);
+// STAND-IN: the pickpocket chance (and the henchmen's facing rule) is unknown; Thieving level out of 99.
 if (random(99) < stat(thieving)) {
     inv_add(inv, fairy_queen_secateurs2, 1);
     ~objbox(fairy_queen_secateurs2, "You pick-pocket the Fairy Godfather and get the Queen's enchanted secateurs!", 250, 0, 0);

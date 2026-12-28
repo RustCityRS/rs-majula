@@ -35,6 +35,7 @@ if ($damage > 0 & npc_stat(hitpoints) > 0) {
 
 // One level from one of the other 23 skills of enum stats (6 is hitpoints).
 [proc,fairytale2_gorak_drain]
+// STAND-IN: which skills can be drained and the odds are unknown; any skill but Constitution, evenly, one level.
 def_int $pick = add(random(23), 1);
 if ($pick >= 6) {
     $pick = add($pick, 1);
@@ -51,7 +52,8 @@ gosub(npc_default_death);
 ~fairytale2_gorak_claw;
 
 // W (Gorak claws, 2011-05-06): from both goraks, "as needed during and after the quest". No source for
-// the rate ("common"): every kill drops one.
+// the rate ("common").
+// STAND-IN: the claw's drop rate is unknown; every kill drops one while the quest is started or done.
 [proc,fairytale2_gorak_claw]
 if (npc_findhero = ^true) {
     if (%fairy2_queencure_quest >= ^fairytale2_started) {
