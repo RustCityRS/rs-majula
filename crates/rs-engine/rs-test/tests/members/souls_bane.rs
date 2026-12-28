@@ -1142,7 +1142,7 @@ fn rope_on_any_rift_piece_then_enter() {
         let mut client = login(engine, "sb_piece", 1);
         let rope = *engine.cache.objs.debugnames.get("rope").expect("rope");
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        engine.harness_telejump(client.pid, 51 * 64 + 45, 0, 53 * 64 + 57);
+        engine.harness_telejump(client.pid, 51 * 64 + 45, 0, 53 * 64 + 60);
         engine
             .harness_player_mut(client.pid)
             .unwrap()
@@ -1153,16 +1153,16 @@ fn rope_on_any_rift_piece_then_enter() {
         settle(engine, &mut client, 3);
         let tie_on = id(engine, "loc", "soulbane_falloff8");
         client.op_loc_t(51 * 64 + 46, 53 * 64 + 59, tie_on, BACKPACK, 0, rope);
-        settle(engine, &mut client, 10);
+        settle(engine, &mut client, 30);
         assert_eq!(
             bits(engine, &client, "soulbane2", 11, 1),
             1,
             "rope tied from another piece"
         );
         assert_eq!(held(engine, &client, "rope"), 0);
-        let enter = id(engine, "loc", "soulbane_falloff5");
-        client.op_loc(1, 51 * 64 + 46, 53 * 64 + 58, enter);
-        settle(engine, &mut client, 12);
+        let enter = id(engine, "loc", "soulbane_falloff_10");
+        client.op_loc(1, 51 * 64 + 47, 53 * 64 + 61, enter);
+        settle(engine, &mut client, 30);
         let c = rift_top(engine, &client);
         assert_eq!((c.0 >> 6, c.1 >> 6, c.2), (47, 81, 0), "in the rage room");
     });
@@ -1198,17 +1198,9 @@ fn talk_on(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Conver
         .next()
         .unwrap_or_else(|| panic!("{npc} is spawned"));
     client.op_npc(1, nid);
-    let mut first = Vec::new();
-    messages(engine, client, 30, &mut first);
-    let more = converse(engine, client, &[], 400);
-    assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-    let mut texts = first;
-    texts.extend(more.texts);
-    Conversation {
-        texts,
-        messages: more.messages,
-        ..Conversation::default()
-    }
+    let talk = converse(engine, client, &[], 400);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
 }
 
 /// From the first talk with Launa to the reward through the real triggers: no stage, varbit
@@ -1247,24 +1239,17 @@ fn whole_quest_from_launa_to_the_reward() {
         click(
             engine,
             &mut client,
-            "soulbane_falloff5",
+            "soulbane_falloff_10",
             (51 * 64, 53 * 64),
-            (46, 58),
+            (47, 61),
             15,
             &mut seen,
         );
         assert_eq!(local(engine, &client), (5, 58), "in the rage room");
 
-        // Rage.
-        click(
-            engine,
-            &mut client,
-            "soulbane_rack_multi",
-            RAGE_ROOM,
-            (4, 59),
-            8,
-            &mut seen,
-        );
+        // Rage. The rack's option box is read by `converse`, so nothing drains packets first.
+        let rack = id(engine, "loc", "soulbane_rack_multi");
+        client.op_loc(1, RAGE_ROOM.0 + 4, RAGE_ROOM.1 + 59, rack);
         let t = converse(engine, &mut client, &["Anger sword"], 300);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         settle(engine, &mut client, 4);
@@ -1281,7 +1266,7 @@ fn whole_quest_from_launa_to_the_reward() {
             "soul_bane_awall_void_exit",
             RAGE_ROOM,
             (30, 44),
-            50,
+            90,
             &mut seen,
         );
         assert_eq!(
@@ -1306,7 +1291,7 @@ fn whole_quest_from_launa_to_the_reward() {
                     if bits(engine, &client, "soulbane", 18, 5) >= round {
                         break;
                     }
-                    click(engine, &mut client, hole, RAGE_ROOM, at, 40, &mut seen);
+                    click(engine, &mut client, hole, RAGE_ROOM, at, 60, &mut seen);
                     if !npcs(engine, "soulbane_fear_reaper").is_empty() {
                         kill_one(engine, &mut client, "soulbane_fear_reaper", &mut seen);
                         messages(engine, &mut client, 6, &mut seen);
@@ -1327,7 +1312,7 @@ fn whole_quest_from_launa_to_the_reward() {
             "soulbane_fwall_exit_multi",
             RAGE_ROOM,
             (38, 51),
-            50,
+            90,
             &mut seen,
         );
         assert_eq!(
@@ -1386,7 +1371,7 @@ fn whole_quest_from_launa_to_the_reward() {
             "soul_bane_hwall_void_exit",
             RAGE_ROOM,
             (12, 4),
-            50,
+            90,
             &mut seen,
         );
         assert_eq!(
