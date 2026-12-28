@@ -207,8 +207,29 @@ fn the_ferret_completes_the_quest() {
                 "You do? Ah, yes, wonderful, I never doubted you for a second. That'll make an excellent addition to the zoo.",
             ],
         );
-        settle(engine, &mut client, 5);
+        let mut packets = t.packets.clone();
+        for _ in 0..5 {
+            engine.tick();
+            packets.extend(client.packets());
+        }
         assert_eq!(stage(engine, &client), 40);
+        // The 2006 scroll (and 2012's): the ferret's model and these lines.
+        let scroll = rs_test::server::settexts(&packets)
+            .into_iter()
+            .map(|(_, text)| text)
+            .collect::<Vec<_>>()
+            .join(" ");
+        for line in [
+            "2 Quest points",
+            "2500 Hunter XP",
+            "Ability to capture ferrets.",
+            "Access to fly the eagles from",
+        ] {
+            assert!(scroll.contains(line), "{line:?} not in {scroll:?}");
+        }
+        let ferret = id(engine, "obj", "hunting_ferret").g2() as i32;
+        let models = rs_test::server::objects(&packets);
+        assert!(models.iter().any(|&(_, o)| o == ferret), "{models:?}");
         assert_eq!(held(engine, &client, "hunting_ferret"), 0);
         assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
         no_script_errors(engine, "finish");
@@ -285,6 +306,15 @@ fn op_loc1(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (
     settle(engine, client, 8);
 }
 
+/// OPLOC2 on a loc, then what it shows.
+fn inspect(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(loc.int()).p1_alt2(0).p2_alt2(z as i32).p2_alt3(x as i32);
+    client.send(ClientProt::OpLoc2, &p.finish());
+    converse(engine, client, &[], 100)
+}
+
 /// OPLOCT: the backpack's `obj` used on a loc.
 fn use_on(engine: &mut Engine, client: &mut HarnessClient, obj: &str, loc: &str, (x, z): (u16, u16)) {
     let slot = slot_of(engine, client, obj);
@@ -317,6 +347,18 @@ fn talk_nickolaus(engine: &mut Engine, client: &mut HarnessClient, choices: &[&s
     let talk = converse(engine, client, choices, 400);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
+}
+
+#[test]
+fn the_rocky_outcrop_can_be_inspected() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_outcrop", 10);
+        stand_by(engine, &mut client, 0, OUTCROP);
+        let t = inspect(engine, &mut client, "eaglepeak_entrance_cave_multi", OUTCROP);
+        says(&t, &["This area of rock doesn't quite seem to match the rest of the cliff face. There appears to be a thin vertical slot in the middle of the rock, with what appears to be a carving of a feather above it."]);
+        no_script_errors(engine, "outcrop");
+    });
 }
 
 #[test]
@@ -633,7 +675,7 @@ fn the_bronze_feather_and_the_eagle_door() {
         assert_eq!(varp(engine, &client, "eaglepeak") >> 26 & 15, 0, "no winch before the trap");
         op_loc1(engine, &mut client, "eaglepeak_net_trap_inactive", TRAP);
         settle(engine, &mut client, 8);
-        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather1"), 0);
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather3"), 0);
         assert_eq!(varp(engine, &client, "eaglepeak") >> 6 & 1, 1, "the net trap is up");
         for (i, (loc, at)) in WINCHES.iter().enumerate() {
             stand_by(engine, &mut client, 2, *at);
@@ -644,16 +686,21 @@ fn the_bronze_feather_and_the_eagle_door() {
         // The pedestal has fallen: the bronze feather can be taken.
         stand_by(engine, &mut client, 2, TRAP);
         op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle3", TRAP);
-        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather1"), 1);
+        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather3"), 1, "the bronze feather");
         no_script_errors(engine, "bronze");
 
         // The door: shut until all three feathers are in it.
-        give(engine, &client, 1, "eaglepeak_crystal_feather2", 1);
-        give(engine, &client, 2, "eaglepeak_crystal_feather3", 1);
+        give(engine, &client, 1, "eaglepeak_crystal_feather1", 1);
+        give(engine, &client, 2, "eaglepeak_crystal_feather2", 1);
         let (bx, bz) = beside(DOOR.0 + 2, 3, DOOR.1);
         engine.harness_telejump(client.pid, bx, 3, bz);
         settle(engine, &mut client, 3);
-        op_loc1(engine, &mut client, "eaglepeak_gate", DOOR);
+        let loc = id(engine, "loc", "eaglepeak_gate");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(DOOR.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(DOOR.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let t = converse(engine, &mut client, &[], 100);
+        says(&t, &["The door seems to be locked in place. There is an engraving of an eagle on the door. Three of the feathers illustrated in the engraving seem to be cut deeper than the others. It looks like they may once have contained some sort of decoration."]);
         assert!(at(engine, &client).0 >= DOOR.0, "the door stays shut");
         for f in ["eaglepeak_crystal_feather1", "eaglepeak_crystal_feather2", "eaglepeak_crystal_feather3"] {
             use_on(engine, &mut client, f, "eaglepeak_gate", DOOR);
@@ -697,6 +744,14 @@ fn the_silver_feather_trail_and_the_kebbit() {
         stand_by(engine, &mut client, 2, PEDESTAL2);
         op_loc1(engine, &mut client, "eaglepeak_dungeon_pedestal_puzzle2", PEDESTAL2);
         assert_eq!(tracking(engine, &client), 1, "the pedestal starts the trail");
+        // The footprints: each leg's pieces are placed in the room.
+        for (segment, (x, z)) in [(1, (1951, 4873)), (2, (1963, 4876)), (3, (1968, 4881))] {
+            let loc = id(engine, "loc", &format!("eaglpeak_trail_segment{segment}"));
+            assert!(
+                engine.zones.zone(x, 2, z).is_some_and(|zone| zone.get_loc(x, z, loc).is_some()),
+                "segment {segment} at {x},{z}"
+            );
+        }
         // A decoy and the heap further along leave the trail where it is.
         stand_by(engine, &mut client, 2, DECOY);
         op_loc1(engine, &mut client, "eaglepeak_hunting_trail_spawn_dummy", DECOY);
@@ -712,11 +767,27 @@ fn the_silver_feather_trail_and_the_kebbit() {
 
         // The opening: a level 13 kebbit attacks.
         stand_by(engine, &mut client, 2, OPENING);
-        op_loc1(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
+        // Looked for tick by tick: the player fights back and can beat it within a few ticks.
+        let loc = id(engine, "loc", "eaglepeak_kebbit_cavemid");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(OPENING.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(OPENING.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        for _ in 0..8 {
+            settle(engine, &mut client, 1);
+            if npc(engine, &client, "eaglepeak_uber_kebbit").is_some() {
+                break;
+            }
+        }
         let errors = engine.script_errors.take();
         let (nid, ..) = npc(engine, &client, "eaglepeak_uber_kebbit")
             .unwrap_or_else(|| panic!("the kebbit comes out (player at {:?}, errors {errors:?})", at(engine, &client)));
         assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 0);
+        // 2011's kebbit: 400 life points, a strength for a max hit of 20.
+        {
+            let stats = &engine.get_npc(nid).unwrap().npc.stats.levels;
+            assert_eq!(stats[NpcStat::Hitpoints as usize], 400);
+            assert_eq!(stats[NpcStat::Strength as usize], 6);
+        }
         // Killed (one life point, defence 1: the test is the drop, not the dice); the player's life
         // stays full.
         {
@@ -757,9 +828,19 @@ fn the_silver_feather_trail_and_the_kebbit() {
             }
         }
         let (fx, fz) = spot.expect("the silver feather lies where the kebbit fell");
-        client.op_obj(3, fx, fz, feather);
-        settle(engine, &mut client, 8);
-        assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 1);
+        let bones = id(engine, "obj", "bones");
+        assert!(
+            engine.zones.zone(fx, plevel, fz).is_some_and(|zone| zone.get_obj(fx, fz, bones, None).is_some()),
+            "its bones"
+        );
+        // Fought once only: the opening brings no second kebbit, and gives the silver feather to
+        // one who does not have it, once.
+        for _ in 0..2 {
+            stand_by(engine, &mut client, 2, OPENING);
+            op_loc1(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
+            assert!(npc(engine, &client, "eaglepeak_uber_kebbit").is_none(), "fought once");
+            assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 1);
+        }
         no_script_errors(engine, "silver");
     });
 }
