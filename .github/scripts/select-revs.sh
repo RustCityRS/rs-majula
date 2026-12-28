@@ -10,7 +10,7 @@
 # On a pull request the matrix is the always-on revisions below plus every revision
 # whose own files the PR touches. A file belongs to a revision when the revision
 # appears in its path as its own token (content/289/..., public/245.2/...,
-# rs-pack/tests/config_sections_647.rs, tests/fixtures/647/...). The rule errs on the
+# crates/rs-pack/tests/config_sections_647.rs, tests/fixtures/647/...). The rule errs on the
 # side of running more: an empty or missing file list runs everything, and main runs
 # every revision after the merge, so nothing is left untested.
 set -euo pipefail
