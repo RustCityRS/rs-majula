@@ -39,7 +39,7 @@ fn ty(engine: &Engine, kind: &str, name: &str) -> TypeId {
 fn kittens(engine: &mut Engine, name: &str, stage: i32, crate_xz: (u16, u16)) -> bool {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine.cycle();
+    engine.tick();
     let packed = (i32::from(CRATE.0) << 14) | i32::from(CRATE.1);
     for (v, val) in [("fluffs", stage), ("fluffs_crate", packed)] {
         let id = ty(engine, "varp", v);
@@ -49,17 +49,17 @@ fn kittens(engine: &mut Engine, name: &str, stage: i32, crate_xz: (u16, u16)) ->
             .vars
             .set(id.g2(), VarValue::Int(val));
     }
-    engine.cycle();
+    engine.tick();
     client.packets();
     engine.harness_telejump(client.pid, crate_xz.0 + 1, 0, crate_xz.1);
     for _ in 0..2 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     let l = ty(engine, "loc", "gertrudeempty_crate");
     client.op_loc(1, crate_xz.0, crate_xz.1, l);
     for _ in 0..16 {
-        engine.cycle();
+        engine.tick();
     }
     let o = ty(engine, "obj", "kittenobject");
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
