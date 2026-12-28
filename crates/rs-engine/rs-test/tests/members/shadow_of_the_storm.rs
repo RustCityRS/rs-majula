@@ -770,3 +770,126 @@ fn the_sandstorm_still_hurts_after_a_relog() {
         assert!(hurt, "the storm should hit");
     });
 }
+
+/// Everyone but the golem is in the lair and the player holds the last sigil.
+fn three_gathered(engine: &mut Engine, name: &str) -> HarnessClient {
+    let client = gatherer(engine, name, 1);
+    set_bit(engine, &client, "agrith_quest", 100);
+    set_bit(engine, &client, "agrith_convinced_dave", 3);
+    set_bit(engine, &client, "agrith_reen_uzer", 3);
+    set_bit(engine, &client, "agrith_badden_uzer", 3);
+    client
+}
+
+fn golem_bit(engine: &Engine, client: &HarnessClient) -> i32 {
+    get_bit(engine, client, "agrith_convinced_golem")
+}
+
+/// Uses the strange implement in `slot` on the golem, from each tile beside it in turn.
+fn use_implement_on_golem(engine: &mut Engine, client: &mut HarnessClient) -> bool {
+    let golem = engine.cache.npcs.get_by_debugname("golem_golem").unwrap().id;
+    let (nid, level, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == golem)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.y(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
+        .expect("the golem is spawned");
+    let key = obj_id(engine, "golem_golemkey");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let slot = (0..28)
+        .find(|&s| {
+            engine.harness_player(client.pid).unwrap().invs[&inv]
+                .get(s)
+                .is_some_and(|o| o.obj == key)
+        })
+        .expect("holds the implement");
+    for (sx, sz) in around(x, level, z) {
+        engine.harness_telejump(client.pid, sx, level, sz);
+        settle(engine, client, 3);
+        client.op_npc_t(nid, com(BACKPACK), slot, key);
+        converse(engine, client, &[], 10);
+        settle(engine, client, 1);
+        if golem_bit(engine, client) == 1 {
+            return true;
+        }
+    }
+    false
+}
+
+/// The golem will not go through the portal until the instruction is taken out of its head
+/// (2011 wiki, "programmed to never help summon demons").
+#[test]
+fn the_golem_refuses_until_reprogrammed() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = three_gathered(engine, "agrith_golemno");
+        talk_until(
+            engine,
+            &mut client,
+            "golem_golem",
+            &["I could just reprogram you again."],
+            |_, _| false,
+        );
+        assert_eq!(golem_bit(engine, &client), 0);
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 1);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 100);
+    });
+}
+
+/// The strange implement from the basement, the scroll out, the sigil to the golem, then Matthew
+/// gathers the circle (110) and the player says yes (120).
+#[test]
+fn the_golem_joins_and_matthew_gathers_the_circle() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = three_gathered(engine, "agrith_golemyes");
+        let key = obj_id(engine, "golem_golemkey");
+        let (kx, kz) = ((42u16 << 6) + 22, (76u16 << 6) + 45);
+        for (sx, sz) in around(kx, 0, kz) {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            client.op_obj(3, kx, kz, key);
+            settle(engine, &mut client, 6);
+            if count(engine, &client, "inv", "golem_golemkey") == 1 {
+                break;
+            }
+        }
+        assert_eq!(count(engine, &client, "inv", "golem_golemkey"), 1);
+        assert!(use_implement_on_golem(engine, &mut client), "scroll removed");
+        let joined = talk_until(engine, &mut client, "golem_golem", &[], |e, c| golem_bit(e, c) == 2);
+        assert!(joined, "the golem takes the sigil");
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 0);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 110);
+
+        talk_until(engine, &mut client, "agrith_matthew", &["No."], |_, _| false);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 110);
+        let ready = talk_until(engine, &mut client, "agrith_matthew", &["Yes."], |e, c| {
+            get_bit(e, c, "agrith_quest") == 120
+        });
+        assert!(ready, "the circle is ready");
+    });
+}
+
+/// Whoever is won over last, the quest moves to 110.
+#[test]
+fn reen_as_the_last_one_completes_the_gathering() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = three_gathered(engine, "agrith_reenlast");
+        set_bit(engine, &client, "agrith_reen_uzer", 1);
+        set_bit(engine, &client, "agrith_convinced_golem", 2);
+        let done = talk_until(engine, &mut client, "agrith_reen_uzer", &[], |e, c| {
+            get_bit(e, c, "agrith_quest") == 110
+        });
+        assert!(done);
+    });
+}
