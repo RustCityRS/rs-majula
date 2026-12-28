@@ -1107,12 +1107,12 @@ fn zavistic_plays_back_the_orb_and_asks_for_sand_and_runes() {
         // With them: the sand pit is enchanted.
         give(engine, &client, 0, "bucket_sand", 1);
         give(engine, &client, 1, "earthrune", 5);
-        // The cutscene's own delays outlast the helper's idle limit, so it is run in two parts.
+        // The cutscene's own delays outlast the helper's idle limit, so it is run in parts.
+        // Each part waits for the next box without dropping the text that opens it.
         let (nid, ..) = spawn(engine, ZAVISTIC);
         talk_to(&mut client, nid);
         let mut t = converse(engine, &mut client, &[], 400);
         for _ in 0..3 {
-            settle(engine, &mut client, 6);
             let more = converse(engine, &mut client, &[], 40);
             t.texts.extend(more.texts);
         }
