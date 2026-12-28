@@ -451,6 +451,9 @@ if (%handsand_quest = ^handsand_complete) {
 if (%grim_quest = ^grim_complete) {
     $questpoints = add($questpoints, ^grim_questpoints);
 }
+if (%fris_quest >= ^fris_king_slain) {
+    $questpoints = add($questpoints, ^fris_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
