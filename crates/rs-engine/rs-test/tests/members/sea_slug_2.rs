@@ -2,7 +2,7 @@
 //! the runescape.wiki transcript Transcript:The Slug Menace gives them. The varp `quest_slug2`
 //! carries `slug2_main` in its bits 0 to 13 (cache varpbit, 14 is complete).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
