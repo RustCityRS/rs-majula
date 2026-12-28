@@ -25,6 +25,11 @@ if (last_useitem = newbielogs) { // tutorial logs (newbielogs); distinct from re
 
 [label,light_logs_ground]
 def_obj $log = obj_type;
+// RuneScape Wiki, Land of Snow, 2011-05-09.
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't light a fire on ice. The ground is too wet.");
+    return;
+}
 // check level first
 def_int $level = oc_param($log, levelrequire);
 if (stat(firemaking) < $level) {
@@ -67,6 +72,11 @@ p_opobj(4); // interact with obj again
 
 [label,light_logs_inv](int $slot)
 def_obj $log = inv_getobj(inv, $slot);
+// RuneScape Wiki, Land of Snow, 2011-05-09.
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't light a fire on ice. The ground is too wet.");
+    return;
+}
 def_int $level = oc_param($log, levelrequire);
 
 if (stat(firemaking) < $level) {

@@ -937,7 +937,7 @@ fn no_emotes_or_fires_on_the_ice() {
         give(engine, &client, &["tinderbox", "logs"]);
         let id = |n: &str| engine.cache.objs.get_by_debugname(n).unwrap().id;
         let (tinderbox, logs) = (id("tinderbox"), id("logs"));
-        client.if_button_t(BACKPACK, 0, tinderbox.into(), BACKPACK, 1, logs.into());
+        client.if_button_t(BACKPACK, 0, tinderbox, BACKPACK, 1, logs);
         let said = messages_of(engine, &mut client, 3);
         assert!(
             said.iter()

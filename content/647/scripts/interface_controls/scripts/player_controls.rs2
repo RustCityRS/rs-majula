@@ -141,6 +141,10 @@ if (~inzone_coord_pair_table(trawler_wreck_zones, coord) = true) {
     mes("You cannot perform that emote whilst swimming."); // osrs
     return;
 }
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't do that while on ice."); // RuneScape Wiki, Land of Snow, 2011-05-09
+    return;
+}
 p_stopaction;
 anim($anim, 20);
 // p_delay(~seqlength20ms($anim));

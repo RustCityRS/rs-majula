@@ -81,7 +81,7 @@ switch_int (~p_choice5("How do I get to the Land of Snow?", 1, "What teleport ph
 // the coins back from completion until a relog or five minutes; motwl_no_jack (cache: bit 16 of
 // motwl_xmas08) marks them paid. The cache gives neither varbit a meaning: both uses are OURS.
 // No source found: what Jack says when the stones are not carried at stage 50 (nothing after his
-// question), the chathead expressions, and the scroll's text and picture scale.
+// question), the chathead expressions, and the scroll's picture scale.
 [label,motwl_jack_finish]
 if (%motwl_main = ^motwl_complete) {
     @motwl_jack_after;
@@ -117,9 +117,14 @@ inv_del(inv, motwl_yeti_dung_enchanted, inv_total(inv, motwl_yeti_dung_enchanted
 inv_add(inv, atlum_easy_lamp, 1);
 ~motwl_set_progress(^motwl_complete);
 %motwl_cash = 1;
+// STAND-IN: the delay is given as 5 minutes (RuneScape Wiki, 2011-05-03) and as 15 (Sal's
+// 2010-11; the wiki's Explorer Jack page 2011-05-05); 5 is kept.
 settimer(motwl_cash_wait, 500);
 session_log(^log_adventure, "Quest complete: Myths of the White Lands");
-~send_quest_complete2(^questlist_motwl, atlum_easy_lamp, 200, ^motwl_questpoints, "You have completed Myths of the White Lands!", "500 Experience lamp|Access to the Land of Snow|5,000 coins");
+// The 2008-12-16 scroll (2011: no "!"): 2 quest points and this one reward line.
+// STAND-IN: the picture is a pile of black stones; which of the two dung models and the scale
+// are not sourced.
+~send_quest_complete2(^questlist_motwl, motwl_yeti_dung, 200, ^motwl_questpoints, "You have completed Myths of the White Lands", "500 xp reward lamp");
 
 // Five minutes after completion (500 ticks) the coins are due.
 [timer,motwl_cash_wait]

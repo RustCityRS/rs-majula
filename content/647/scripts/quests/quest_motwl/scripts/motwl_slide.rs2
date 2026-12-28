@@ -4,7 +4,7 @@
 // them, diagonals included; the crevice is squeezed through to enter the caves; Exit-cave on an
 // archway leaves the caves; the exit portal leads back to the Wizards' Tower.
 // No source found: the exact stopping rules per tile (here: the player keeps the direction of the
-// step a click made, until the next tile is blocked or out of line of walk), the slide's sound and
+// step a click made, until a circular snow patch, or the next tile is blocked or out of line of walk), the slide's sound and
 // animation, and the destination tiles (the constants' comments).
 
 // A click on the ice: a tick later the step it made is the direction the ice carries on in.
@@ -15,6 +15,15 @@ if (~motwl_on_ice(coord) = true) {
 }
 
 [queue,motwl_slide_dir](int $from)
+// A teleport off the ice between the step and this tick ends the slide (2011: Lumbridge Teleport
+// stops a slide, RuneScape Wiki 2011-05-03).
+if (~motwl_on_ice(coord) = false) {
+    return;
+}
+// 2011: "The circular patches on the floor will also stop you from sliding" (RuneHQ, May 15, 2011).
+if (loc_find(coord, motwl_ice_cave_platform) = true) {
+    return;
+}
 def_int $dx = calc(coordx(coord) - $from / 16384);
 def_int $dz = calc(coordz(coord) - $from % 16384);
 if ($dx = 0 & $dz = 0) {
@@ -41,6 +50,9 @@ while ($steps < ^motwl_slide_max) {
     } else {
         $dest = $next;
         $steps = calc($steps + 1);
+        if (loc_find($dest, motwl_ice_cave_platform) = true) {
+            $steps = ^motwl_slide_max;
+        }
     }
 }
 // The sixth room's east doorway: the yeti's scream throws the player back (until it has fainted).
