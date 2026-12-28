@@ -269,12 +269,13 @@ fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient 
     // Mort'ton's Afflicted attack while the long quiz runs.
     set_level(engine, &client, HITPOINTS, 99);
     // 2011's hitpoints are the life points varp (ten to the level), not the stat.
-    let life_points = varp(engine, "life_points");
+    // %life_points is bits 1 to 15 of varplayer_1240.
+    let life_points = varp(engine, "varplayer_1240");
     engine
         .harness_player_mut(client.pid)
         .unwrap()
         .vars
-        .set(life_points, VarValue::Int(990));
+        .set(life_points, VarValue::Int(990 << 1));
     client
 }
 
@@ -287,7 +288,7 @@ fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u1
 
 fn condition(engine: &Engine, client: &HarnessClient) -> (u16, u16, i32) {
     let p = engine.harness_player(client.pid).unwrap();
-    (p.pathing.coord.x(), p.pathing.coord.z(), get(engine, client, "life_points"))
+    (p.pathing.coord.x(), p.pathing.coord.z(), (get(engine, client, "varplayer_1240") >> 1) & 0x7fff)
 }
 
 /// Right-click Row on the Mort'ton rowboat (OPLOC2) at its tile.
