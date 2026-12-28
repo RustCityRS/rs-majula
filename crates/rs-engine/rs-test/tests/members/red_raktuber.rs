@@ -1148,6 +1148,24 @@ const BRIG_DOOR: (&str, u16, u16) = ("peng_rak_sub_brig_bars_door_closed", 3558,
 const HATSTAND: (&str, u16, u16) = ("peng_rak_sub_hatstand", 3550, 5801);
 const PANEL: (&str, u16, u16) = ("peng_rak_sub_engine_panel", 3561, 5802);
 
+/// Clicks a loc from where the player stands, for the clicks that open no chat
+/// box: the harness client is silent while it waits, and a long wait logs it out.
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (name, x, z): (&str, u16, u16),
+) -> Vec<String> {
+    let loc = *engine.cache.locs.debugnames.get(name).unwrap();
+    client.op_loc(1, x, z, loc);
+    let mut out = Vec::new();
+    for _ in 0..30 {
+        engine.tick();
+        let packets = client.packets();
+        out.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, m)| m));
+    }
+    out
+}
+
 fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str, out: &mut Vec<String>) {
     client.if_button(1, rs_test::names::com(com), 0xFFFF, TypeId::NULL);
     for _ in 0..3 {
@@ -1245,39 +1263,16 @@ fn the_brig_and_the_sabotage() {
             assert_eq!(held(engine, &client, "inv", &format!("peng_rak_tool_{tool}")), 1);
         }
         let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
-        let mut log = Vec::new();
-        let loc = *engine.cache.locs.debugnames.get(BRIG_DOOR.0).unwrap();
-        for (ax, az) in near_at(BRIG_DOOR.1, BRIG_DOOR.2, 0).into_iter().take(6) {
-            engine.harness_telejump(client.pid, ax, 0, az);
-            for i in 0..20 {
-                if i == 8 {
-                    client.op_loc(1, BRIG_DOOR.1, BRIG_DOOR.2, loc);
-                }
-                engine.tick();
-                let m = HarnessClient::game_messages(&client.packets());
-                let Some(p) = engine.harness_player(client.pid) else {
-                    log.push(format!("gone at {ax},{az} +{i} {m:?}"));
-                    break;
-                };
-                if i % 4 == 0 || i == 9 || !m.is_empty() {
-                    log.push(format!(
-                        "{ax},{az} +{i} r{} a{} q{} i{} d{:?} at {},{} bans{:?} {m:?}",
-                        engine.clock - p.last_response,
-                        engine.clock - p.last_active,
-                        p.logout_requested,
-                        p.logout_idle_requested,
-                        p.disconnected_at,
-                        p.pathing.coord.x(),
-                        p.pathing.coord.z(),
-                        engine.harness_rejected_requests(client.pid),
-                    ));
-                }
-            }
-        }
-        panic!("{}", log.join("\n"));
-        assert_eq!(after - before, 1000, "100 Thieving experience");
+        let messages = use_loc(engine, &mut client, BRIG_DOOR);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(
+            player.stats.xp[THIEVING] - before,
+            1000,
+            "100 Thieving experience: {messages:?}"
+        );
+        assert!(player.pathing.coord.x() >= BRIG_DOOR.1, "out of the brig");
 
-        click_loc(engine, &mut client, PANEL, 0);
+        use_loc(engine, &mut client, PANEL);
         let mut out = Vec::new();
         press(engine, &mut client, "peng_rak_engine:valve_wheel", &mut out);
         has(&out, "encrusted with sea salt");
