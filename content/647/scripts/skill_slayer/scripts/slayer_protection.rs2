@@ -135,6 +135,10 @@ if (stat($stat) > $level) {
 ~slayer_lower(ranged, divide(stat_base(ranged), 4));
 ~slayer_lower(magic, divide(stat_base(magic), 4));
 
+// STAND-IN: penalty hit chance, always lands (no source gives a roll).
+// STAND-IN: Protect from Melee, honoured by every penalty here but the
+// spectre's (no source for cockatrice, basilisk, killerwatt or dust devil).
+
 // Banshee without earmuffs: "damaged by your Constitution divided by 10" and
 // "Attack, Strength, Defence, Ranged, Prayer, Magic, Agility and Summoning"
 // fall. https://runescape.wiki/w/Banshee (May 2011)
@@ -172,6 +176,7 @@ if (~slayer_attack_ready = false) {
 
 // Basilisk without a mirror shield: "constantly hit from 90 to 110 LP" and
 // stats drained. https://runescape.wiki/w/Basilisk
+// STAND-IN: basilisk maximum, 110 from the text; its infobox says 120.
 [ai_opplayer2,basilisk] gosub(slayer_basilisk_attack);
 [ai_opplayer2,basilisk_1617] gosub(slayer_basilisk_attack);
 
@@ -209,6 +214,7 @@ if (~slayer_attack_ready = false) {
 // Dust devil without a face mask: "constant 145's", prayer and summoning
 // drained and combat stats to 0. https://runescape.wiki/w/Dust_devil
 // STAND-IN: prayer and summoning fall to 0 at once; no amount is given.
+// STAND-IN: dust devil hit, 145 from the text; another figure says 150.
 [ai_opplayer2,dust_devil] gosub(slayer_dust_devil_attack);
 
 [proc,slayer_dust_devil_attack]
@@ -231,6 +237,7 @@ if (~slayer_attack_ready = false) {
 // Fever spider without Slayer gloves: 90 (Slayer gloves page) to 110 (Fever
 // spider page) life points, again and again, unless Protect from Melee.
 // https://runescape.wiki/w/Fever_spider
+// STAND-IN: fever spider hit, the two pages disagree, so a roll of 90 to 110.
 [ai_opplayer2,deal_fever_spiders1] gosub(slayer_fever_spider_attack);
 
 [proc,slayer_fever_spider_attack]
