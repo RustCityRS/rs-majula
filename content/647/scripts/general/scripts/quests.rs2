@@ -442,6 +442,9 @@ if (%fenk_quest = ^fenk_complete) {
 if (%lunar_quest_main = ^lunar_diplomacy_complete) {
     $questpoints = add($questpoints, ^lunar_diplomacy_questpoints);
 }
+if (%handsand_quest = ^handsand_complete) {
+    $questpoints = add($questpoints, ^handsand_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

@@ -10,10 +10,21 @@ if (~swept_in_progress = true & %swept_puzzle2_enchant = 0) {
     }
 }
 ~chatnpc("<p,happy>Welcome to the magic emporium.");
-def_int $option = ~p_choice2("Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
-if($option = 1) {
+def_int $option = 0;
+// The Hand in the Sand: while the quest is under way these two options replace the shop's
+// (quests/quest_handsand; recordings youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs).
+if (%handsand_quest >= ^handsand_orb & %handsand_quest < ^handsand_complete) {
+    $option = ~p_choice2("Talk to Betty about Hand in the Sand.", 3, "Talk to Betty about her shop.", 4);
+} else {
+    $option = ~p_choice2("Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
+}
+if($option = 3) {
+    @handsand_betty;
+} else if($option = 1) {
     ~chatplayer("<p,quiz>Can I see your wares?");
     ~chatnpc("<p,happy>Yes.");
+    ~openshop_activenpc;
+} else if($option = 4) {
     ~openshop_activenpc;
 } else if($option = 2) {
     ~chatplayer("<p,neutral>Sorry I'm not into magic.");
