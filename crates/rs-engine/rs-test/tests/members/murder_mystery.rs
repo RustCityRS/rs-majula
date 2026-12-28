@@ -197,9 +197,15 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .total(o) as i32
 }
 
+/// One tick, with the keepalive a real client sends: a silent one is dropped after 100 ticks.
+fn tick(engine: &mut Engine, client: &mut HarnessClient) {
+    client.send(ClientProt::NoTimeout, &[]);
+    engine.tick();
+}
+
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.tick();
+        tick(engine, client);
     }
     client.packets();
 }
@@ -208,7 +214,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..40 {
-        engine.tick();
+        tick(engine, client);
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -311,6 +317,18 @@ fn op_loc(
     (x, z): (u16, u16),
     choices: &[&str],
 ) -> Conversation {
+    click_loc(engine, client, op, loc, (x, z));
+    shown(engine, client, choices)
+}
+
+/// The click alone.
+fn click_loc(
+    engine: &Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+) {
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
     if op == 1 {
@@ -327,7 +345,6 @@ fn op_loc(
             .p2_alt3(x as i32);
         client.send(ClientProt::OpLoc2, &p.finish());
     }
-    shown(engine, client, choices)
 }
 
 fn said(t: &Conversation, line: &str) {
@@ -459,7 +476,7 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
 fn walk(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) -> bool {
     client.move_gameclick(x, z);
     for _ in 0..60 {
-        engine.tick();
+        tick(engine, client);
         let (px, pz, _) = at(engine, client);
         if (px, pz) == (x, z) {
             break;
@@ -475,7 +492,8 @@ fn open_doors(engine: &mut Engine, client: &mut HarnessClient) {
     let level = at(engine, client).2 as usize;
     for _ in 0..2 {
         for &(door, x, z) in DOORS[level] {
-            op_loc(engine, client, 1, door, (x, z), &[]);
+            click_loc(engine, client, 1, door, (x, z));
+            settle(engine, client, 20);
         }
     }
 }
