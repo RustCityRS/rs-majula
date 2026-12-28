@@ -8,6 +8,7 @@ use crate::client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
@@ -770,6 +771,175 @@ fn myreque_members_introductions_and_weapon_hand_over() {
         ] {
             assert_eq!(held(engine, &client, name), 0, "{name} handed over");
         }
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+// ---- Part 5: the cutscene, the hellhound and the way out ----
+
+/// The skeleton hellhound, if one stands: (nid, x, level, z, life points).
+fn hellhound(engine: &Engine) -> Option<(rs_util::Nid, u16, u8, u16, u16)> {
+    let id = engine.cache.npcs.get_by_debugname("skeleton_hellhound").expect("the npc").id;
+    engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.id() == id).map(|n| {
+        let c = n.npc.pathing.coord;
+        let hp = n.npc.stats.levels[NpcStat::Hitpoints as usize];
+        (n.npc.uid.nid(), c.x(), c.y(), c.z(), hp)
+    })
+}
+
+fn on_floor(engine: &Engine, x: u16, z: u16, name: &str) -> bool {
+    let id = obj(engine, name);
+    engine
+        .zones
+        .zone(x, 0, z)
+        .is_some_and(|zone| zone.get_obj(x, z, id, None).is_some())
+}
+
+#[test]
+fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_ambush647", 70);
+        set_level(engine, &client, ATTACK, 99);
+        set_level(engine, &client, STRENGTH, 99);
+        set_level(engine, &client, DEFENCE, 99);
+        squeeze_in(engine, &mut client);
+        reach_npc_on(engine, &mut client, "route_veliaf_hurtz", Some(2));
+        let mut private = false;
+        let mut said = Vec::new();
+        for _ in 0..200 {
+            if get(engine, &client, "routequest") == 80 {
+                break;
+            }
+            said.extend(converse(engine, &mut client, &[], 4).texts);
+            // Region space starts east of every static map.
+            private |= at(engine, &client).0 >= 6400;
+        }
+        assert_eq!(get(engine, &client, "routequest"), 80, "the ambush: {said:?}");
+        assert!(private, "the cutscene plays in the player's own copy of the chamber");
+        for _ in 0..3 {
+            engine.tick();
+        }
+        let (x, level, z) = at(engine, &client);
+        assert!((3496..3520).contains(&x) && (9824..9856).contains(&z) && level == 0, "{:?}", (x, level, z));
+
+        let (nid, .., hp) = hellhound(engine).expect("the hellhound stands");
+        assert_eq!(hp, 950, "2011's life points");
+        engine
+            .npc_list
+            .npcs
+            .iter_mut()
+            .flatten()
+            .find(|n| n.npc.uid.nid() == nid)
+            .unwrap()
+            .npc
+            .stats
+            .levels[NpcStat::Hitpoints as usize] = 1;
+        let mut last = (0, 0);
+        for i in 0..200 {
+            let Some((nid, x, _, z, _)) = hellhound(engine) else { break };
+            last = (x, z);
+            if i % 8 == 0 {
+                client.op_npc(2, nid);
+            }
+            engine.tick();
+            client.packets();
+        }
+        for _ in 0..10 {
+            engine.tick();
+        }
+        assert_eq!(get(engine, &client, "routequest"), 85, "the Myreque are saved");
+        // Private for a while, then everyone's.
+        for _ in 0..110 {
+            engine.tick();
+        }
+        client.packets();
+        let (x, z) = last;
+        for (dx, dz) in [(0, 0), (1, 0), (1, 1), (0, 1)] {
+            assert!(on_floor(engine, x + dx, z + dz, "big_bones"), "big bones at +{dx},{dz} of {last:?}");
+        }
+        assert!(on_floor(engine, x + 2, z, "uncut_ruby"), "ruby at {last:?}");
+        assert!(on_floor(engine, x + 2, z - 1, "uncut_ruby"), "second ruby at {last:?}");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+/// Click option 1 of the loc at (x, z) from the tiles around it until `done`.
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    x: u16,
+    z: u16,
+    done: impl Fn(&Engine, &HarnessClient) -> bool,
+) {
+    for (ax, az) in [(x, z - 1), (x - 1, z), (x + 1, z), (x, z + 1), (x, z)] {
+        if rsmod::is_flagged(ax, az, 0, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, ax, 0, az);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        client.packets();
+        click_loc(engine, client, name, 1, x, z);
+        converse(engine, client, &[], 10);
+        if done(engine, client) {
+            return;
+        }
+    }
+    panic!(
+        "{name} did nothing: at {:?} stage {} {:?}",
+        at(engine, client),
+        get(engine, client, "routequest"),
+        engine.script_errors.take()
+    );
+}
+
+#[test]
+fn myreque_way_out_and_the_stranger_complete_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_exit647", 85);
+        squeeze_in(engine, &mut client);
+        reach_npc_on(engine, &mut client, "route_veliaf_hurtz", Some(0));
+        let talk = converse(engine, &mut client, &["How do I get out of here?", "Ok, thanks."], 400);
+        assert_eq!(get(engine, &client, "routequest"), 90, "told the way out: {:?}", talk.texts);
+
+        use_loc(engine, &mut client, "thrttavernbasementfalsewall", 3480, 9837, |e, c| {
+            get(e, c, "routequest") == 95
+        });
+        use_loc(engine, &mut client, "thrttavernbasementladder", 3477, 9846, |e, c| {
+            get(e, c, "routequest") == 97 && at(e, c).2 < 6000
+        });
+
+        let before: Vec<i32> = [ATTACK, DEFENCE, STRENGTH, HITPOINTS, CRAFTING]
+            .iter()
+            .map(|&s| xp(engine, &client, s))
+            .collect();
+        let qp = get(engine, &client, "qp");
+        reach_npc(engine, &mut client, "multi_vanstrom_stranger_entity");
+        let mut said = Vec::new();
+        for _ in 0..60 {
+            said.extend(converse(engine, &mut client, &[], 4).texts);
+            if get(engine, &client, "routequest") == 105 {
+                break;
+            }
+        }
+        for _ in 0..8 {
+            engine.tick();
+        }
+        assert_eq!(get(engine, &client, "routequest"), 105, "complete: {said:?}");
+        for (i, &s) in [ATTACK, DEFENCE, STRENGTH, HITPOINTS, CRAFTING].iter().enumerate() {
+            assert_eq!(xp(engine, &client, s) - before[i], 6000, "600 xp in stat {s}");
+        }
+        assert_eq!(get(engine, &client, "qp") - qp, 2, "2 quest points");
+
+        // The trapdoor behind the inn leads back down.
+        client.packets();
+        use_loc(engine, &mut client, "thrt_tavern_trap_door", 3495, 3465, |e, c| {
+            at(e, c) == (3477, 0, 9845)
+        });
         assert!(engine.script_errors.take().is_empty(), "no script errors");
     });
 }
