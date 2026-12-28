@@ -7,7 +7,9 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_pack::cache::VarValue;
+use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::names::com;
@@ -18,6 +20,7 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const CRAFTING: usize = 12;
+const HITPOINTS: usize = 3;
 
 fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let bit = engine
@@ -697,5 +700,73 @@ fn father_reen_needs_a_sigil() {
         });
         assert!(!done);
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 90);
+    });
+}
+
+/// Out through the failing portal: the basement, Tanya's death and her sigil (2011 wiki, "take
+/// her sigil").
+#[test]
+fn tanya_dies_as_the_player_comes_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = at_the_circle(engine, "agrith_leaver", 80);
+        chant(engine, &mut client, &ORDER);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 90);
+        let portal = engine
+            .cache
+            .locs
+            .get_by_debugname("agrith_portal_closing")
+            .unwrap()
+            .id;
+        // The portal stands at 31,19 of the lair's square.
+        let (px, pz) = ((55u16 << 6) + 31, (77u16 << 6) + 19);
+        let mut out = false;
+        for (sx, sz) in around(px + 1, 0, pz + 1) {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            client.op_loc(1, px, pz, portal);
+            settle(engine, &mut client, 8);
+            if !in_lair(engine, &client) {
+                out = true;
+                break;
+            }
+        }
+        assert!(out, "the portal leads out");
+        assert_eq!(get_bit(engine, &client, "agrith_convinced_dave"), 1);
+        let held = count(engine, &client, "inv", "agrith_sigil");
+        let sigil = obj_id(engine, "agrith_sigil");
+        client.op_obj(3, (42 << 6) + 30, (76 << 6) + 45, sigil);
+        settle(engine, &mut client, 8);
+        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), held + 1, "Tanya's sigil");
+    });
+}
+
+/// The sandstorm hurts a player in Uzer who logged out and back in, not only one who has just
+/// come out of the portal (2011 wiki, "you will occasionally take small amounts of damage").
+#[test]
+fn the_sandstorm_still_hurts_after_a_relog() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_stormy");
+        set_bit(engine, &client, "agrith_quest", 100);
+        engine.harness_add_xp(client.pid, HITPOINTS, 50_000_000);
+        engine.harness_telejump(client.pid, (54 << 6) + 30, 0, (48 << 6) + 30);
+        settle(engine, &mut client, 3);
+        let mut client = engine
+            .harness_relog(client.pid, "agrith_stormy")
+            .expect("relog");
+        settle(engine, &mut client, 3);
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        let mut hurt = false;
+        // A 1 in 4 hit every 5 ticks.
+        for _ in 0..40 {
+            client.send(ClientProt::NoTimeout, &[]);
+            settle(engine, &mut client, 5);
+            if life::get(engine, client.pid) < 990 {
+                hurt = true;
+                break;
+            }
+        }
+        assert!(hurt, "the storm should hit");
     });
 }
