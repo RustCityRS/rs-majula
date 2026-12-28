@@ -1,0 +1,8 @@
+// Roving Elves' journal. Only the fire pit entry is sourced (https://youtu.be/Y2C6ese91GA, 7:16);
+// no 2011 recording or page found shows the other stages, so they have no lines.
+[label,questlist_roving_elves]
+def_string $text;
+if (%varplayer_402 = ^roving_elves_not_started & testbit(%roving_elves_bits, ^roving_elves_bit_fire_found) = ^true) {
+    $text = "@dbl@I have found a recently used fire pit in Isafdar. I wonder who made it, maybe I should look for them.";
+}
+~quest_journal("Roving Elves", $text);
