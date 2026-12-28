@@ -173,6 +173,7 @@ fn talk(
 
 /// As [`talk`], for an npc behind walls: tries the tiles around it, nearest
 /// first, until the chat opens.
+#[track_caller]
 fn talk_near(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -844,6 +845,7 @@ const LOGO_NORTH: (u16, u16) = (3556, 3383);
 const LOGO_WEST: (u16, u16) = (3524, 3348);
 const LOGO_SOUTH: (u16, u16) = (3584, 3333);
 
+#[track_caller]
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     let o = id(engine, "obj", name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -859,6 +861,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 }
 
 /// Stands on the sickle logo and uses the charcoal on the papyrus.
+#[track_caller]
 fn sketch(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) -> Conversation {
     let logo = loc_id(engine, "myq3_sickle_logo_floor");
     let level = (0u8..4)
@@ -877,6 +880,7 @@ fn lines_of(t: &Conversation) -> String {
     format!("{} {}", t.texts.join(" "), t.messages.join(" "))
 }
 
+#[track_caller]
 fn shows(t: &Conversation, line: &str) {
     assert!(
         lines_of(t).contains(line),
