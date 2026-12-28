@@ -1,7 +1,6 @@
-//! Tears of Guthix at 647 (`quests/quest_tog`, Juna in the chasm at 50_148). Dialogue is the
-//! runescape.wiki transcript (oldid 10124374, 2014-02-17, the earliest) with the current
-//! transcript's line splits; the walkthrough, rewards and requirements are the 2011 wiki
-//! (oldid 556944, 2011-05-18); the quest's numbers are rs-majula-spec 647/quests/tears_of_guthix.toml.
+//! Tears of Guthix at 647 (`quests/quest_tog`, Juna in the chasm at 50_148). Sources are listed
+//! in the quest's script: 2008-2011 recordings, the 2011 wiki, cache 786, and the runescape.wiki
+//! transcript (oldid 10124374) for the lines no recording changes.
 
 #![cfg(all(since_647, before_742))]
 
@@ -9,7 +8,9 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
+use rs_test::names::com;
 use rs_test::runner;
+use rs_test::server::settexts;
 use rs_test::talk::{Conversation, converse};
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -17,6 +18,10 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const CRAFTING: usize = 12;
+const FIREMAKING: usize = 11;
+const MINING: usize = 14;
+/// Tears of Guthix's row on the quest list (struct_616's param_847).
+const ROW: u16 = 105;
 /// Juna's loc and the chasm's floor (maps/l50_148.jm2: `2 52 44: tog_juna`).
 const JUNA: (u16, u16) = (3252, 9516);
 /// A stone rock (l50_148.jm2: 2 15 17).
@@ -110,7 +115,50 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
     set_stage(engine, &client, stage);
+    // The start requirements: 20 Crafting, 49 Firemaking, 20 Mining, 44 Quest Points.
+    set_level(engine, &client, CRAFTING, 20);
+    set_level(engine, &client, FIREMAKING, 49);
+    set_level(engine, &client, MINING, 20);
+    set_qp(engine, &client, 44);
     client
+}
+
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u8) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.levels[stat] = level;
+    player.stats.base_levels[stat] = level;
+}
+
+fn set_qp(engine: &mut Engine, client: &HarnessClient, qp: i32) {
+    let v = tid(engine, "varp", "qp");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(qp));
+}
+
+/// Every text sent when the quest list's row is clicked, joined, colour tags taken off.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    let list = com("questlist_v4:quests");
+    client.if_button(1, list, ROW, TypeId::NULL);
+    let mut plain = String::new();
+    let mut tag = false;
+    for _ in 0..3 {
+        engine.tick();
+        for (_, text) in settexts(&client.packets()) {
+            for ch in text.chars() {
+                match ch {
+                    '<' => tag = true,
+                    '>' => tag = false,
+                    _ if !tag => plain.push(ch),
+                    _ => {}
+                }
+            }
+            plain.push('\n');
+        }
+    }
+    plain
 }
 
 /// Stands beside Juna and clicks her (op 1), answering `choices`.
@@ -162,7 +210,7 @@ fn juna_starts_the_quest_after_a_story() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tog_starter", 0);
-        let t = talk(engine, &mut client, &["Okay...", "Yes."]);
+        let t = talk(engine, &mut client, &["Okay..."]);
         says(
             &t,
             &[
@@ -177,10 +225,76 @@ fn juna_starts_the_quest_after_a_story() {
             &t,
             &[
                 "But first you will need to make a bowl in which to collect the tears.",
-                "Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the tears.",
+                "Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the Tears.",
             ],
         );
+        assert!(!t.said("Start the Tears of Guthix quest?"));
         assert_eq!(stage(engine, &client), 1, "tog_juna_bowl is 1 once started");
+    });
+}
+
+#[test]
+fn juna_does_not_start_the_quest_below_the_requirements() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_unready", 0);
+        for (stat, level) in [(CRAFTING, 19), (FIREMAKING, 48), (MINING, 19)] {
+            set_level(engine, &client, CRAFTING, 20);
+            set_level(engine, &client, FIREMAKING, 49);
+            set_level(engine, &client, MINING, 20);
+            set_level(engine, &client, stat, level);
+            let t = talk(engine, &mut client, &["Okay..."]);
+            assert!(!t.said("You tell Juna some stories of your adventures."), "{:?}", t.texts);
+            assert_eq!(stage(engine, &client), 0);
+        }
+        set_level(engine, &client, MINING, 20);
+        set_qp(engine, &client, 43);
+        talk(engine, &mut client, &["Okay..."]);
+        assert_eq!(stage(engine, &client), 0);
+    });
+}
+
+#[test]
+fn the_journal_is_the_recorded_text() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_reader", 0);
+        let text = journal(engine, &mut client);
+        for line in [
+            "I can start this quest by speaking to Juna the serpent who",
+            "lives deep in the Lumbridge Swamp Caves.",
+            "Level 49 Firemaking",
+            "Level 49 Smithing would be an advantage",
+        ] {
+            assert!(text.contains(line), "{line:?} in {text:?}");
+        }
+        set_stage(engine, &client, 2);
+        let text = journal(engine, &mut client);
+        for line in [
+            "I met Juna the serpent in a deep chasm beneath the",
+            "QUEST COMPLETE!",
+            "can visit Juna again now.",
+        ] {
+            assert!(text.contains(line), "{line:?} in {text:?}");
+        }
+    });
+}
+
+#[test]
+fn after_the_quest_juna_tells_the_story_of_the_tears() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_again", 2);
+        let t = talk(engine, &mut client, &["You tell me a story."]);
+        says(
+            &t,
+            &[
+                "The colossal Wyrms, of whom today's dragons are a pale reflection",
+                "armies of foot soldiers, goblins and trolls and humans, filled",
+                "the mighty Guthix -- for His power",
+            ],
+        );
+        assert!(!t.said("I have already told you my story"), "{:?}", t.texts);
     });
 }
 
@@ -215,14 +329,12 @@ fn the_stone_is_mined_once_and_chiselled_into_a_bowl() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tog_miner", 1);
         let said = mine(engine, &mut client);
+        assert!(said.iter().any(|m| m.contains("You swing your pick at the rock.")), "{said:?}");
         assert!(said.iter().any(|m| m.contains("You manage to mine some stone.")), "{said:?}");
         assert_eq!(held(engine, &client, "tog_stone"), 1);
 
         let said = mine(engine, &mut client);
-        assert!(
-            said.iter().any(|m| m.contains("You have already mined some stone. You don't need any more.")),
-            "{said:?}"
-        );
+        assert!(!said.iter().any(|m| m.contains("mine")), "{said:?}");
         assert_eq!(held(engine, &client, "tog_stone"), 1);
 
         give(engine, &client, 1, "chisel");
@@ -243,7 +355,7 @@ fn a_full_backpack_cannot_hold_the_stone() {
             give(engine, &client, slot, "bronze_pickaxe");
         }
         let said = mine(engine, &mut client);
-        assert!(said.iter().any(|m| m.contains("Your inventory is too full to hold any stone.")), "{said:?}");
+        assert!(!said.iter().any(|m| m.contains("stone")), "{said:?}");
         assert_eq!(held(engine, &client, "tog_stone"), 0);
     });
 }
@@ -260,6 +372,36 @@ fn a_sapphire_swaps_the_bullseye_lanterns_lens() {
         assert_eq!(held(engine, &client, "tog_sapphire_lantern_unlit"), 1);
         assert_eq!(held(engine, &client, "bullseye_lantern_unlit"), 0);
         assert_eq!(held(engine, &client, "sapphire"), 0);
+        assert_eq!(held(engine, &client, "bullseye_lantern_lens"), 1);
+
+        set_stage(engine, &client, 2);
+        let o = |name: &str, engine: &Engine| {
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let id = tid(engine, "obj", name);
+            (0..28u16)
+                .find(|&s| {
+                    engine
+                        .harness_player(client.pid)
+                        .unwrap()
+                        .invs
+                        .get(&inv)
+                        .unwrap()
+                        .get(s)
+                        .is_some_and(|i| i.obj == id)
+                })
+                .unwrap_or_else(|| panic!("{name} is held"))
+        };
+        let lens = o("bullseye_lantern_lens", engine);
+        let lantern = o("tog_sapphire_lantern_unlit", engine);
+        item_on_item(
+            engine,
+            &mut client,
+            (lantern, "tog_sapphire_lantern_unlit"),
+            (lens, "bullseye_lantern_lens"),
+        );
+        assert_eq!(held(engine, &client, "bullseye_lantern_unlit"), 1);
+        assert_eq!(held(engine, &client, "sapphire"), 1);
+        assert_eq!(held(engine, &client, "bullseye_lantern_lens"), 0);
     });
 }
 
@@ -305,7 +447,7 @@ fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_el
             engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
         }
-        assert!(said.iter().any(|m| m.contains("The creature appears to ignore you.")), "{said:?}");
+        assert!(said.iter().any(|m| m.contains("Nothing interesting happens.")), "{said:?}");
         assert_eq!(coord(engine, &client).1 > 9510, true);
 
         stand_by(engine, &mut client, nid);
@@ -337,13 +479,13 @@ fn the_bowl_completes_the_quest_for_a_quest_point_and_crafting_xp() {
             &[
                 "I have a bowl.",
                 "I will keep your bowl for you, so that you may collect the tears many times in the future.",
-                "I suggest you keep the lantern you used to attract the light creatures. I foresee a time when you will need it again.",
-                "Now, tell me another story, and I will let you collect the tears for the first time.",
+                "Now... tell me another story, and I will let you collect the tears for the first time.",
             ],
         );
         for _ in 0..10 {
             engine.tick();
         }
+        assert!(!t.said("I suggest you keep the lantern"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), 2, "tog_juna_bowl is 2 when complete");
         assert_eq!(held(engine, &client, "tog_bowl"), 0);
         let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;

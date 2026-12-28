@@ -1,15 +1,16 @@
 // Tears of Guthix as of May 2011 (cache 786: quest 81, 1 quest point, masterquestvarpbit
 // tog_juna_bowl). Sources:
 //   S = rs-majula-spec 647/quests/tears_of_guthix.toml (the quest's numbers).
-//   W = the 2011 wiki, Tears of Guthix (oldid 556944, 2011-05-18): the walkthrough, 1 Quest Point,
-//       1,000 Crafting xp, the start requirements.
-//   T = runescape.wiki Transcript:Tears_of_Guthix_(quest), the earliest copy (oldid 10124374,
-//       2014-02-17), with the current transcript's line splits and its fixes of the older copy's
-//       typos. No 2011 recording of the dialogue was found. Left out: everything the transcript
-//       added after 2014 (the ornate bowl, the larger rock, 80 Mining and Crafting, the follower
-//       line).
-// Not built (separate feature): the weekly minigame, Juna's Tell-story stories, tog_water_bowl,
-// the weeping walls.
+//   Recordings by upload date, bracketing May 2011: mIlC = youtu.be/mIlCkdt6PVE (2010-10),
+//       6kxr = youtu.be/6kxr-vJvHtY (2011-07), 62r5 = youtu.be/62r5drYYfJY (2011-06),
+//       cqIb = youtu.be/cqIb7QVPJPw (2008-11), caSp = youtu.be/caSpNpG5lWk (2010-08),
+//       3lDY = youtu.be/3lDYUHasN6M (2010-10).
+//   W = the 2011 wiki (Tears of Guthix oldid 556944; Sapphire lantern oldid 552154).
+//   T = runescape.wiki Transcript:Tears_of_Guthix_(quest), oldid 10124374 (2014-02-17), for the
+//       lines no recording changes.
+// Not built: the player's per-quest story lines and Juna's replies to them (only a few known),
+// the camera's move to the south cave (no tiles), the weekly minigame and Tell-story, the ride
+// north and the climbing rocks.
 
 [proc,tog_juna](string $text)
 ~chatnpc_specific("Juna", tog_juna_dummy, $text);
@@ -42,34 +43,30 @@ if ($option = 3) {
     @tog_juna_tears;
 }
 ~chatplayer("<p,neutral>Okay...");
-// T (2014): "If you want to collect the Tears of Guthix, you should have both hands free to hold
-// the bowl." The weapon slot and the shield slot are the hands.
-if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
-    ~mesbox("If you want to collect the Tears of Guthix, you should have both hands free to hold the bowl.");
+// Requirements: cache struct_616 (param_871 to 876, 895), the Jagex Knowledge Base and mIlC's
+// journal. What Juna says when they are unmet is unknown, so nothing is said.
+if (%qp < 44 | stat_base(crafting) < 20 | stat_base(firemaking) < 49 | stat_base(mining) < 20) {
     return;
 }
+// mIlC, 62r5, cqIb: straight from the story into the quest; no question is asked.
 ~mesbox("You tell Juna some stories of your adventures.");
 ~tog_juna("<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
-// The cache has no quest-start window text for this quest (struct_616 has no param_948 to
-// param_952, which the window needs), so the start is asked in the chat box. The question's wording
-// is unsourced.
-if (~p_choice2_header("Yes.", 1, "No.", 2, "Start the Tears of Guthix quest?") = 2) {
-    ~chatplayer("<p,neutral>No.");
-    return;
-}
-~chatplayer("<p,neutral>Yes.");
 %tog_juna_bowl = ^tog_started;
 ~tog_juna("<p,neutral>But first you will need to make a bowl in which to collect the tears.");
 ~tog_juna("<p,neutral>There is a cave on the south side of the chasm that is similarly infused with the power of Guthix. The stone in that cave is the only substance that can catch the Tears of Guthix.");
-~tog_juna("<p,neutral>Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the tears.");
+~tog_juna("<p,neutral>Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the Tears.");
 ~update_questlist;
 
 [label,tog_juna_tears]
 ~chatplayer("<p,quiz>What are the Tears of Guthix?");
+@tog_juna_tears_story;
+
+// 3lDY 2:52-3:54.
+[label,tog_juna_tears_story]
 ~tog_juna("<p,neutral>The Third Age of the world was a time of great conflict, of destruction never seen before or since, when all the gods save Guthix warred for control.");
-~tog_juna("<p,neutral>The colossal wyrms, of whom today's dragons are a pale reflection, turned all the sky to fire, while on the ground armies of foot soldiers - goblins and trolls and humans - filled the valleys and plains with blood.");
+~tog_juna("<p,neutral>The colossal Wyrms, of whom today's dragons are a pale reflection, turned all the sky to fire, while on the ground armies of foot soldiers, goblins and trolls and humans, filled the valleys and plains with blood.");
 ~tog_juna("<p,neutral>In time the noise of the conflict woke Guthix from His deep slumber, and He rose and stood in the centre of the battlefield so that the splendour of His wrath filled the world, and He called for the conflict to cease!");
-~tog_juna("<p,neutral>Silence fell, for the gods knew that none could challenge the power of the mighty Guthix; for His power is that of nature itself, to which all other things are subject, in the end.");
+~tog_juna("<p,neutral>Silence fell, for the gods knew that none could challenge the power of the mighty Guthix -- for His power is that of nature itself, to which all other things are subject, in the end.");
 ~tog_juna("<p,neutral>Guthix reclaimed that which had been stolen from Him, and went back underground to return to His sleep and continue to draw the world's power into Himself.");
 ~tog_juna("<p,neutral>But on His way into the depths of the earth He sat and rested in this cave; and, thinking of the battle-scarred desert that now stretched from one side of His world to the other, He wept.");
 ~tog_juna("<p,neutral>And so great was His sorrow, and so great was His life-giving power, that the rocks themselves began to weep with Him.");
@@ -81,8 +78,7 @@ if (~p_choice2_header("Yes.", 1, "No.", 2, "Start the Tears of Guthix quest?") =
 if (inv_total(inv, tog_bowl) > 0) {
     ~chatplayer("<p,happy>I have a bowl.");
     ~tog_juna("<p,neutral>I will keep your bowl for you, so that you may collect the tears many times in the future.");
-    ~tog_juna("<p,neutral>I suggest you keep the lantern you used to attract the light creatures. I foresee a time when you will need it again.");
-    ~tog_juna("<p,neutral>Now, tell me another story, and I will let you collect the tears for the first time.");
+    ~tog_juna("<p,neutral>Now... tell me another story, and I will let you collect the tears for the first time.");
     inv_del(inv, tog_bowl, 1);
     queue(tog_quest_complete, 0, 0);
     return;
@@ -104,8 +100,8 @@ if ($option = 3) {
 ~tog_juna("<p,neutral>Indeed, so marvellous was this light-show at its height that the patterns of light themselves became alive, and great flocks of luminous creatures rode along the gem-cast beams, each drawn to its own colour.");
 ~tog_juna("<p,neutral>The creatures you see floating in this chasm are the last sorry remnants of that age. I do not know how they made their way here and survived to this time, but I am grateful for their company.");
 
-// After the quest: only the lines of T's "Afterwards" that are plain dialogue. "Okay..." there
-// starts the weekly minigame's stories, which are not built.
+// After the quest (3lDY 3:05): "Okay... / A story? / Not now. / You tell me a story.". "Okay..."
+// starts Tell-story and the weekly minigame, which are not built, so it is not offered.
 [label,tog_juna_after]
 ~tog_juna("<p,neutral>Tell me... a story...");
 def_int $option = ~p_choice3("A story?", 1, "Not now.", 2, "You tell me a story.", 3);
@@ -122,39 +118,32 @@ if ($option = 1) {
     return;
 }
 ~chatplayer("<p,neutral>You tell me a story.");
-if (~p_choice2("Tell me about the Tears of Guthix.", 1, "Tell me a new story.", 2) = 1) {
-    ~chatplayer("<p,neutral>Tell me about the Tears of Guthix.");
-    @tog_juna_tears;
-}
-~chatplayer("<p,neutral>Tell me a new story.");
-~tog_juna("<p,neutral>I have already told you my story, and you have not told me yours!");
+@tog_juna_tears_story;
 
 [queue,tog_quest_complete]
 %tog_juna_bowl = ^tog_complete;
 stat_advance(crafting, 10000);
 session_log(^log_adventure, "Quest complete: Tears of Guthix");
 ~update_questlist;
-// W: 1 Quest Point and 1,000 Crafting xp. The scroll's picture and wording have no 2011 source.
-~send_quest_complete2(^questlist_tog, tog_bowl, 220, ^tog_questpoints, "You have completed the Tears of Guthix Quest!", "1,000 Crafting XP");
+// The scroll as in mIlC, 6kxr, 62r5, caSp and the wiki's image of 2009-12-14: the stone bowl,
+// "quest!" and these rewards. The model's zoom is unsourced.
+~send_quest_complete2(^questlist_tog, tog_bowl, 220, ^tog_questpoints, "You have completed the Tears of Guthix quest!", "1000 Crafting XP|Access to the Tears of Guthix cave");
 
-// W: mining stone in the south cave. T: the three messages.
+// Mining stone in the south cave. The swing and success lines: mIlC, 6kxr, 62r5, caSp. The
+// refusals' words are unknown, so they say nothing.
 [oploc1,tog_blue_stone_rocks1] @tog_mine_stone;
 [oploc1,tog_blue_stone_rocks2] @tog_mine_stone;
 [oploc1,tog_blue_stone_rocks3] @tog_mine_stone;
 
 [label,tog_mine_stone]
-if (inv_total(inv, tog_stone) > 0) {
-    mes("You have already mined some stone. You don't need any more.");
+if (inv_total(inv, tog_stone) > 0 | inv_freespace(inv) = 0) {
     return;
 }
-if (inv_freespace(inv) = 0) {
-    mes("Your inventory is too full to hold any stone.");
-    return;
-}
+mes("You swing your pick at the rock.");
 inv_add(inv, tog_stone, 1);
 mes("You manage to mine some stone.");
 
-// T: "You make a stone bowl." The stone goes, the bowl comes.
+// mIlC, 6kxr, 62r5, caSp: "You make a stone bowl." The stone goes, the bowl comes.
 [label,tog_make_bowl]
 inv_del(inv, tog_stone, 1);
 inv_add(inv, tog_bowl, 1);
@@ -166,8 +155,8 @@ if (last_useitem = chisel) {
 }
 ~displaymessage(^dm_default);
 
-// T: "You swap the lantern's lens for a sapphire." The sapphire takes the lens' place; the old lens
-// is given back (unsourced), and the unlit or oil-less lantern keeps its state.
+// The swap's line: caSp, 6kxr, 62r5. The lens comes back (W). The lantern must be unlit (6kxr
+// extinguishes first), so only the unlit and empty lanterns are handled.
 [opheldu,bullseye_lantern_unlit] @tog_lens(last_useitem, last_item);
 [opheldu,bullseye_lantern_empty] @tog_lens(last_useitem, last_item);
 [opheldu,sapphire] @tog_lens(last_item, last_useitem);
@@ -193,12 +182,35 @@ if ($lantern = bullseye_lantern_unlit) {
     return;
 }
 inv_del(inv, sapphire, 1);
+inv_add(inv, bullseye_lantern_lens, 1);
 mes("You swap the lantern's lens for a sapphire.");
 
-// T: the light creature. The ride's tiles and timing have no source (the landing is a ledge tile
-// by the rocks of the south cave, 2_50_148_26_25).
-// The creatures hover over the pit, so the player cannot walk up to one: the beam reaches across
-// (the range of 10 is unsourced).
+// The reverse swap (W, Sapphire lantern): once the quest is complete the lens on the sapphire
+// lantern gives the cut sapphire back. Its chat line is unknown.
+[opheldu,bullseye_lantern_lens]
+if (%tog_juna_bowl = ^tog_complete) {
+    if (last_useitem = tog_sapphire_lantern_unlit) {
+        inv_del(inv, tog_sapphire_lantern_unlit, 1);
+        inv_del(inv, bullseye_lantern_lens, 1);
+        inv_add(inv, bullseye_lantern_unlit, 1);
+        inv_add(inv, sapphire, 1);
+        return;
+    }
+    if (last_useitem = tog_sapphire_lantern_empty) {
+        inv_del(inv, tog_sapphire_lantern_empty, 1);
+        inv_del(inv, bullseye_lantern_lens, 1);
+        inv_add(inv, bullseye_lantern_empty, 1);
+        inv_add(inv, sapphire, 1);
+        return;
+    }
+}
+~displaymessage(^dm_default);
+
+// The light creature. The attraction line: mIlC, 6kxr, 62r5, caSp. In 2011 the player is then
+// carried across in view; the ride's animation steps, timing and landing tile are not proven, so
+// the delay, the teleport, the landing tile (a ledge tile by the south cave's rocks,
+// 2_50_148_26_25) and the range of 10 are unsourced stand-ins.
+// The creatures hover over the pit, so the player cannot walk up to one: the beam reaches across.
 [apnpcu,light_creature]
 if (npc_range(coord) > 10) {
     p_aprange(10);
@@ -210,7 +222,7 @@ if (npc_range(coord) > 10) {
 
 [label,tog_ride]
 if (last_useitem ! tog_sapphire_lantern_lit) {
-    mes("The creature appears to ignore you.");
+    ~displaymessage(^dm_default);
     return;
 }
 mes("The light-creature is attracted to your beam and comes towards you...");

@@ -1,31 +1,53 @@
-// Tears of Guthix's journal. No source found shows the journal's text, so these lines are written
-// from the walkthrough's steps (2011 wiki, Tears of Guthix, oldid 556944), not from the game.
+// Tears of Guthix's journal, as in youtu.be/mIlCkdt6PVE (0:15 not started, 4:27 complete;
+// youtu.be/cqIb7QVPJPw 2:40 has the same first layout, youtu.be/Mj3pW-Brv9c the completed one).
+// The journal while started was seen nowhere, so it has no text. The weekly wait's form needs the
+// minigame, which is not built.
 [label,questlist_tog]
-def_string $text;
+def_string $text = "";
 
 if (%tog_juna_bowl = ^tog_not_started) {
-    $text = "@dbl@I can start this quest by speaking to @dre@Juna|";
-    $text = append($text, "@dbl@in the chasm of the @dre@Tears of Guthix.||");
-    $text = append($text, "@dbl@I must have @dre@44 Quest Points@dbl@, @dre@49 Firemaking@dbl@,|");
-    $text = append($text, "@dre@20 Mining@dbl@ and @dre@20 Crafting@dbl@.");
-    ~quest_journal("Tears of Guthix", $text);
-    return;
-}
-
-$text = "@str@I told Juna some stories of my adventures.||";
-if (%tog_juna_bowl = ^tog_started) {
-    $text = append($text, "@dbl@Juna wants me to make a @dre@stone bowl@dbl@ from the stone in the|");
-    $text = append($text, "@dbl@cave on the south side of the chasm, and bring it to her.||");
-    if (inv_total(inv, tog_bowl) > 0) {
-        $text = append($text, "@dbl@I have made a @dre@stone bowl@dbl@. I should take it to @dre@Juna@dbl@.");
-    } else if (inv_total(inv, tog_stone) > 0) {
-        $text = append($text, "@dbl@I have mined some @dre@stone@dbl@. I should use a @dre@chisel@dbl@ on it.");
+    $text = "@dbl@I can start this quest by speaking to @dre@Juna the serpent@dbl@ who|";
+    $text = append($text, "@dbl@lives deep in the @dre@Lumbridge Swamp Caves.|");
+    $text = append($text, "@dbl@I will need to have:|");
+    if (stat_base(firemaking) >= 49) {
+        $text = append($text, "@str@Level 49 Firemaking|");
     } else {
-        $text = append($text, "@dbl@I need to reach the cave with the help of the @dre@light creatures@dbl@,|");
-        $text = append($text, "@dbl@mine some @dre@stone@dbl@ there and make it into a bowl.");
+        $text = append($text, "@dre@Level 49 Firemaking|");
     }
-} else {
-    $text = append($text, "@str@I made a stone bowl and gave it to Juna.||");
-    $text = append($text, "@red@QUEST COMPLETE!");
+    if (stat_base(crafting) >= 20) {
+        $text = append($text, "@str@Level 20 Crafting|");
+    } else {
+        $text = append($text, "@dre@Level 20 Crafting|");
+    }
+    if (stat_base(mining) >= 20) {
+        $text = append($text, "@str@Level 20 Mining|");
+    } else {
+        $text = append($text, "@dre@Level 20 Mining|");
+    }
+    if (%qp >= 44) {
+        $text = append($text, "@str@44 Quest Points|");
+    } else {
+        $text = append($text, "@dre@44 Quest Points|");
+    }
+    if (stat_base(crafting) >= 49) {
+        $text = append($text, "@str@Level 49 Crafting would be an advantage|");
+    } else {
+        $text = append($text, "@dre@Level 49 Crafting would be an advantage|");
+    }
+    if (stat_base(smithing) >= 49) {
+        $text = append($text, "@str@Level 49 Smithing would be an advantage");
+    } else {
+        $text = append($text, "@dre@Level 49 Smithing would be an advantage");
+    }
+} else if (%tog_juna_bowl = ^tog_complete) {
+    $text = "@str@I met Juna the serpent in a deep chasm beneath the|";
+    $text = append($text, "@str@Lumbridge Swamp Caves. I made a bowl out of magical|");
+    $text = append($text, "@str@stone in order to catch the Tears of Guthix.||");
+    $text = append($text, "@red@QUEST COMPLETE!||");
+    $text = append($text, "@dbl@Now Juna will let me into the cave to collect the Tears if I|");
+    $text = append($text, "@dre@tell her stories@dbl@ of my adventures.|");
+    $text = append($text, "@dbl@I have had enough adventures to tell Juna more stories,|");
+    $text = append($text, "@dbl@and a week has passed since I last collected the Tears. I|");
+    $text = append($text, "@dbl@can visit Juna again now.");
 }
 ~quest_journal("Tears of Guthix", $text);
