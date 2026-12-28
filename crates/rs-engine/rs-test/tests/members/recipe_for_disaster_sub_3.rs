@@ -923,6 +923,8 @@ fn the_whole_quest_from_start_to_pete() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "rfd_pete_full", 0);
         set_varp_named(engine, &client, "cookquest", 2);
+        // Cook's Assistant's point, which the reward's recount would add.
+        set_varp_named(engine, &client, "qp", 1);
         let skills = [COOKING, CRAFTING, FISHING, SMITHING];
         let xp_before: i32 = skills.iter().map(|&s| xp(engine, &client, s)).sum();
         let qp_before = qp(engine, &client);
