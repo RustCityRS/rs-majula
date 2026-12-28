@@ -15,6 +15,7 @@ switch_int (%contact) {
 
 // Requirements (wiki, oldid 526384 / spec wiki-requirements): Prince Ali Rescue and Icthlarin's Little Helper.
 // The refusal text is the priest's own line from the transcript's "Do you have any quests" answer (placement unsourced).
+// STAND-IN: where the refusal is said without the requirements, here, in place of the offer.
 [label,contact_priest_offer]
 if (%princequest < ^prince_complete | %ics_little_var < ^contact_req_ics_complete) {
     ~chatnpc("<p,neutral>I have no quests available to you until you've increased your skills and performed more tasks for other folk.");
@@ -151,15 +152,15 @@ if ($option = 1) {
     if (inv_total(inv, contact_lantern) > 0 | %contact_used_reward_lamp >= 2) {
         ~chatnpc("<p,neutral>You already have a lantern; greed isn't good, you know.");
     } else {
-        // A lost lamp with wishes left is replaced (wiki, oldid 4299186). The two lines here are in no
-        // transcript or recording.
+        // A lost lamp with wishes left is replaced (wiki); no source gives the words, so none are shown.
         inv_add(inv, contact_lantern, 1);
-        ~chatnpc("<p,neutral>Here, take care of this one.");
     }
 }
 @contact_priest_menu;
 
-// The quest's end: Contact!'s scroll (its wording: C11 13:21, C10 14:10), Thieving XP, the lamp and the quest point.
+// The quest's end: Contact!'s scroll (its wording: C11 13:21, C10 14:10, a 2009-2012 screenshot), Thieving XP,
+// the lamp and the quest point.
+// STAND-IN: when the exiles and bankers come back, at the quest's completion.
 [queue,contact_complete]
 %contact = ^contact_complete;
 %contact_maisa_invis = 1;

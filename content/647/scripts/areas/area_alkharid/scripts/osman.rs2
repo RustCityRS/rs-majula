@@ -142,4 +142,7 @@ if(inv_total(inv, rope) >= 1) {
 if(%princequest = ^prince_spoken_osman & (last_useitem = bronze_bar | last_useitem = keyprint)) {
     @osman_items;
 }
+if (%contact = ^contact_complete & last_useitem = coins) {
+    @contact_osman_keris;
+}
 ~displaymessage(^dm_default);

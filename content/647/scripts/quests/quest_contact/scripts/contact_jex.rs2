@@ -4,7 +4,6 @@
 if (%contact < ^contact_started) {
     ~chatnpc("<p,neutral>What can I do for you?");
     ~chatplayer("<p,neutral>Hello, Jex.");
-    ~chatnpc("<p,neutral>Please excuse the state of the temple.");
     return;
 }
 if (%contact = ^contact_started) {
@@ -40,9 +39,6 @@ if (%contact_been_downstairs = 0) {
     ~chatplayer("<p,neutral>I haven't made it down to the dungeon yet.");
     ~chatnpc("<p,neutral>If you have any sense you wouldn't go down there but I can see you're determined to give it a go. Be sure to bring a light source and a tinderbox or you may suffer a grisly fate.");
     ~chatplayer("<p,neutral>Don't worry, I'll bring one along. Thanks for the warning.");
-} else {
-    ~chatplayer("<p,neutral>I'm making progress.");
-    ~chatnpc("<p,neutral>Be careful. May the gods be with you.");
 }
 
 [label,contact_jex_lore]
@@ -187,9 +183,8 @@ if ($option = 1) {
     }
 } else if ($option = 3) {
     ~chatplayer("<p,neutral>Do you have a torch?");
-    if (%contact < ^contact_started) {
-        ~chatnpc("<p,neutral>I'm afraid I need mine for now.");
-    } else {
+    // The transcript gives this option no reply.
+    if (%contact >= ^contact_started) {
         @contact_bank_guard_sell(torch_unlit, 200);
     }
 } else if ($option = 4) {
@@ -205,17 +200,13 @@ if ($option = 1) {
 }
 
 [label,contact_bank_guard_sell](namedobj $item, int $price)
-~chatnpc("<p,neutral>I can spare one for <tostring($price)> coins.");
-def_int $buy = ~p_choice2("Yes please.", 1, "No thanks.", 2);
-if ($buy = 2) {
-    ~chatplayer("<p,neutral>No thanks.");
-    return;
-}
+// No source gives the guard's words for the sale, so asking buys it with no text.
+// STAND-IN: how the sale is agreed to, the player's own question, the price being small (50 or 200 coins).
+// STAND-IN: whether the guards still sell after the quest, kept selling.
 if (inv_total(inv, coins) < $price) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    ~mesbox("You don't have enough inventory space.");
     return;
 }
 inv_del(inv, coins, $price);

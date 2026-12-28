@@ -1,7 +1,7 @@
 // Contact!'s ladders, trapdoors, corpse and traps. Locs, tiles and angles: cache 786 maps (l43_80, l50_144,
 // l51_43, l51_144); the options: cache 786 locs. Messages: transcript (runescape.wiki Contact!, oldid 10313168).
-// No source found: the tile a ladder lands on (taken as the tile in front of the twin loc: angle 0 x-1,
-// 1 z+1, 2 x+1, 3 z-1), to be checked in the client.
+// STAND-IN: the tile each ladder and trapdoor lands on, the tile in front of the twin loc (angle 0 x-1,
+// 1 z+1, 2 x+1, 3 z-1), the nearest open tile the map gives.
 
 // The tile in front of a loc of this angle, $dlevel levels away from the one clicked.
 [proc,contact_ladder_dest](int $dlevel)(coord)
@@ -73,7 +73,6 @@ if (inv_total(inv, contact_kaleef_scroll) > 0) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    ~mesbox("You don't have enough inventory space.");
     return;
 }
 inv_add(inv, contact_kaleef_scroll, 1);
@@ -85,8 +84,8 @@ mes("You search the corpse and find a piece of parchment covered in blood.");
 // Traps. Wiki, Contact! dungeon step (oldid 526384): the floor trap is avoided with Agility by 'Search floor',
 // the wall trap with Thieving by 'Search Odd markings'; set off, either hits for 140-180 life points.
 // The floor trap's message
-// and "Ouch!": recordings C10 5:21 and C11 10:24. No source found: the success rolls (the 100-200 of the
-// 289 trap rolls) or a wall trap message.
+// and "Ouch!": recordings C10 5:21 and C11 10:24. No source gives a wall trap message.
+// STAND-IN: the success rolls, the 100-200 of the 289 trap rolls (no source gives them).
 [proc,contact_trap_hit]
 ~damage_self(add(140, random(41)));
 

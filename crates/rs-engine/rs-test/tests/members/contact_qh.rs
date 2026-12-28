@@ -272,7 +272,7 @@ fn osman_agrees_to_the_wedge() {
             engine,
             &mut client,
             "npc_5282",
-            &["I want to talk to you about Sophanem", "I have it, if Al Kharid"],
+            &["I have it, if Al Kharid"],
         );
         assert!(t.said("Leverage"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 70);
@@ -323,6 +323,7 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
         };
         let refused = rub(engine, &mut client, "crafting");
         assert!(!refused.said("experience"), "{:?}", refused.texts);
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[2], 0);
         assert_eq!(total(engine, &client, "contact_lantern"), 1);
         let xp = |engine: &Engine, client: &HarnessClient| engine.harness_player(client.pid).unwrap().stats.xp[2];
         let before = xp(engine, &client);
@@ -553,7 +554,8 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
     });
 }
 
-/// With the quest done and no keris anywhere, Osman sells it back for 20,000 coins.
+/// With the quest done and no keris anywhere, using coins on Osman buys it back for 20,000; talking
+/// to him takes nothing.
 #[test]
 fn osman_sells_the_lost_keris_back() {
     runner::on_loaded_engine(|engine| {
@@ -561,21 +563,34 @@ fn osman_sells_the_lost_keris_back() {
         let mut client = login(engine, "contact_keris", 130);
         set(engine, &client, "princequest", 110);
         give(engine, &client, 0, "coins", 20000);
-        let t = talk(
-            engine,
-            &mut client,
-            "npc_5282",
-            &["I lost Kaleef's dagger", "Yes, here is the money"],
-        );
-        assert!(t.said("it will cost you 20,000 coins"), "{:?}", t.texts);
+        let t = talk(engine, &mut client, "npc_5282", &[]);
+        assert!(t.said("A great rescue"), "{:?}", t.texts);
+        assert_eq!(total(engine, &client, "coins"), 20000);
+        assert_eq!(total(engine, &client, "contact_keris"), 0);
+        let want = id(engine, "npc", "npc_5282");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("Osman is spawned");
+        let coins = id(engine, "obj", "coins");
+        client.op_npc_t(nid, BACKPACK, 0, coins);
+        for _ in 0..10 {
+            engine.tick();
+            client.packets();
+        }
         assert_eq!(total(engine, &client, "contact_keris"), 1);
         assert_eq!(total(engine, &client, "coins"), 0);
         no_errors(errs);
     });
 }
 
-/// Clicks View on Contact!'s row of the quest list (^questlist_contact = 24) and returns the journal text.
-fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+/// Clicks View on Contact!'s row of the quest list (^questlist_contact = 24) and returns the texts set
+/// on the journal: its lines, and whether its title was set.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> (bool, String) {
     client.if_button(1, com("questlist_v4:quests"), 24, TypeId::NULL);
     let mut texts = Vec::new();
     for _ in 0..3 {
@@ -588,24 +603,30 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     for (c, t) in &texts {
         if *c >= first && *c < first + 40 {
             all.push_str(t);
-            all.push('\n');
         }
     }
-    all
+    (texts.iter().any(|(_, t)| t.ends_with("Contact!")), all)
 }
 
+/// Contact!'s row opens its own journal at every stage, and no unsourced line is shown in it.
 #[test]
-fn the_journal_follows_the_stage() {
+fn the_journal_opens_with_no_unsourced_text() {
     runner::on_loaded_engine(|engine| {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_j", 0);
-        let t = journal(engine, &mut client);
+        let (titled, t) = journal(engine, &mut client);
+        assert!(titled, "not started: the journal is titled");
         assert!(t.contains("High Priest") && t.contains("Gertrude's Cat"), "not started: {t}");
-        set(engine, &client, "contact", 10);
-        assert!(journal(engine, &mut client).contains("Jex"), "started: talk to Jex");
-        set(engine, &client, "contact", 30);
-        let t = journal(engine, &mut client);
-        assert!(t.contains("Maisa") && !t.contains("light source"), "scroll found: find Maisa, got {t}");
+        for stage in [10, 30, 90] {
+            set(engine, &client, "contact", stage);
+            let (titled, body) = journal(engine, &mut client);
+            assert!(titled, "stage {stage}: the journal is titled");
+            assert_eq!(body, "", "stage {stage}");
+        }
+        set(engine, &client, "contact", 130);
+        let (titled, body) = journal(engine, &mut client);
+        assert!(titled, "complete: the journal is titled");
+        assert_eq!(body, "@red@QUEST COMPLETE!", "complete");
         no_errors(errs);
     });
 }

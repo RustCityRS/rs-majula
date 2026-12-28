@@ -32,6 +32,7 @@ if (npc_findhero = ^true) {
 // the lancers melee, and the giant scarab melees or shoots. No source found: the attack range, the
 // scarab's split between its two styles, or any projectile or spell graphic.
 
+// STAND-IN: the attack range (7, ranged monsters' usual) and the melee/ranged split (even); no source gives them.
 [ai_opplayer2,contact_insectoid_mage] npc_setmode(applayer2);
 [ai_applayer2,contact_insectoid_mage] ~contact_mage_attack;
 [ai_queue1,contact_insectoid_mage] ~npc_default_retaliate_ap;
