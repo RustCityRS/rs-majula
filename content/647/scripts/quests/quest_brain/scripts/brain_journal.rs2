@@ -1,0 +1,26 @@
+// The Great Brain Robbery's journal (quest list row 120, quest_list.rs2).
+// The not-started page: recordings, as brain_quest.rs2's head. No page of the journal in progress was found: none is written.
+[label,questlist_brain]
+def_string $text = "";
+if (%brain_quest_var < ^brain_started) {
+    $text = "I can begin this quest by talking to Brother Tranquility in Mos Le'Harmless.|Requirements:|";
+    if (stat_base(crafting) >= ^brain_req_crafting) {
+        $text = "<$text>@str@16 Crafting|";
+    } else {
+        $text = "<$text>16 Crafting|";
+    }
+    if (stat_base(construction) >= ^brain_req_construction) {
+        $text = "<$text>@str@30 Construction|";
+    } else {
+        $text = "<$text>30 Construction|";
+    }
+    if (stat_base(prayer) >= ^brain_req_prayer) {
+        $text = "<$text>@str@50 Prayer|";
+    } else {
+        $text = "<$text>50 Prayer|";
+    }
+    $text = "<$text>Completed Creature of Fenkenstrain.|Completed the Pirate Pete part of Recipe For Disaster.|Completed Cabin Fever.|I must be able to beat a level 190 monster.|I must have access to a player-owned house workshop.";
+} else if (%brain_quest_var >= ^brain_complete_stage) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Great Brain Robbery", $text);
