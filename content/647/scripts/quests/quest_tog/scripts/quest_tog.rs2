@@ -9,8 +9,10 @@
 //   T = runescape.wiki Transcript:Tears_of_Guthix_(quest), oldid 10124374 (2014-02-17), for the
 //       lines no recording changes.
 // Not built: the player's per-quest story lines and Juna's replies to them (only a few known),
-// the camera's move to the south cave (no tiles), the weekly minigame, the north climbing rocks.
+// the camera's move to the south cave (no tiles), the weekly minigame.
 
+// Juna is a snake: her lines carry no expression tag, since those are anims for human heads.
+// STAND-IN until seen in the client.
 [proc,tog_juna](string $text)
 ~chatnpc_specific("Juna", tog_juna_dummy, $text);
 
@@ -27,12 +29,12 @@ if (%tog_juna_bowl = ^tog_started) {
 @tog_juna_after;
 
 [label,tog_juna_first]
-~tog_juna("<p,neutral>Tell me... a story...");
+~tog_juna("Tell me... a story...");
 ~chatplayer("<p,quiz>A story?");
-~tog_juna("<p,neutral>I have been waiting here three thousand years, guarding the Tears of Guthix. I serve my master faithfully, but I am bored.");
-~tog_juna("<p,neutral>An adventurer such as yourself must have many tales to tell. If you can entertain me, I will let you into the cave for a time.");
-~tog_juna("<p,neutral>The more I enjoy your story, the more time I will give you in the cave.");
-~tog_juna("<p,neutral>Then you can drink of the power of balance, which will make you stronger in whatever area you are weakest.");
+~tog_juna("I have been waiting here three thousand years, guarding the Tears of Guthix. I serve my master faithfully, but I am bored.");
+~tog_juna("An adventurer such as yourself must have many tales to tell. If you can entertain me, I will let you into the cave for a time.");
+~tog_juna("The more I enjoy your story, the more time I will give you in the cave.");
+~tog_juna("Then you can drink of the power of balance, which will make you stronger in whatever area you are weakest.");
 def_int $option = ~p_choice3("Okay...", 1, "Not now", 2, "What are the Tears of Guthix?", 3);
 if ($option = 2) {
     ~chatplayer("<p,neutral>Not now.");
@@ -49,11 +51,11 @@ if (%qp < 44 | stat_base(crafting) < 20 | stat_base(firemaking) < 49 | stat_base
 }
 // mIlC, 62r5, cqIb: straight from the story into the quest; no question is asked.
 ~mesbox("You tell Juna some stories of your adventures.");
-~tog_juna("<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
+~tog_juna("Your stories have entertained me. I will let you into the cave for a short time.");
 %tog_juna_bowl = ^tog_started;
-~tog_juna("<p,neutral>But first you will need to make a bowl in which to collect the tears.");
-~tog_juna("<p,neutral>There is a cave on the south side of the chasm that is similarly infused with the power of Guthix. The stone in that cave is the only substance that can catch the Tears of Guthix.");
-~tog_juna("<p,neutral>Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the Tears.");
+~tog_juna("But first you will need to make a bowl in which to collect the tears.");
+~tog_juna("There is a cave on the south side of the chasm that is similarly infused with the power of Guthix. The stone in that cave is the only substance that can catch the Tears of Guthix.");
+~tog_juna("Mine some stone from that cave, make it into a bowl, and bring it to me, and then I will let you catch the Tears.");
 ~update_questlist;
 
 [label,tog_juna_tears]
@@ -62,22 +64,22 @@ if (%qp < 44 | stat_base(crafting) < 20 | stat_base(firemaking) < 49 | stat_base
 
 // 3lDY 2:52-3:54.
 [label,tog_juna_tears_story]
-~tog_juna("<p,neutral>The Third Age of the world was a time of great conflict, of destruction never seen before or since, when all the gods save Guthix warred for control.");
-~tog_juna("<p,neutral>The colossal Wyrms, of whom today's dragons are a pale reflection, turned all the sky to fire, while on the ground armies of foot soldiers, goblins and trolls and humans, filled the valleys and plains with blood.");
-~tog_juna("<p,neutral>In time the noise of the conflict woke Guthix from His deep slumber, and He rose and stood in the centre of the battlefield so that the splendour of His wrath filled the world, and He called for the conflict to cease!");
-~tog_juna("<p,neutral>Silence fell, for the gods knew that none could challenge the power of the mighty Guthix -- for His power is that of nature itself, to which all other things are subject, in the end.");
-~tog_juna("<p,neutral>Guthix reclaimed that which had been stolen from Him, and went back underground to return to His sleep and continue to draw the world's power into Himself.");
-~tog_juna("<p,neutral>But on His way into the depths of the earth He sat and rested in this cave; and, thinking of the battle-scarred desert that now stretched from one side of His world to the other, He wept.");
-~tog_juna("<p,neutral>And so great was His sorrow, and so great was His life-giving power, that the rocks themselves began to weep with Him.");
-~tog_juna("<p,neutral>Later, Guthix noticed that the rocks continued to weep, and that their tears were infused with a small part of His power.");
-~tog_juna("<p,neutral>So He set me, His servant, to guard the cave, and He entrusted to me the task of judging who was and was not worthy to access the tears.");
+~tog_juna("The Third Age of the world was a time of great conflict, of destruction never seen before or since, when all the gods save Guthix warred for control.");
+~tog_juna("The colossal Wyrms, of whom today's dragons are a pale reflection, turned all the sky to fire, while on the ground armies of foot soldiers, goblins and trolls and humans, filled the valleys and plains with blood.");
+~tog_juna("In time the noise of the conflict woke Guthix from His deep slumber, and He rose and stood in the centre of the battlefield so that the splendour of His wrath filled the world, and He called for the conflict to cease!");
+~tog_juna("Silence fell, for the gods knew that none could challenge the power of the mighty Guthix -- for His power is that of nature itself, to which all other things are subject, in the end.");
+~tog_juna("Guthix reclaimed that which had been stolen from Him, and went back underground to return to His sleep and continue to draw the world's power into Himself.");
+~tog_juna("But on His way into the depths of the earth He sat and rested in this cave; and, thinking of the battle-scarred desert that now stretched from one side of His world to the other, He wept.");
+~tog_juna("And so great was His sorrow, and so great was His life-giving power, that the rocks themselves began to weep with Him.");
+~tog_juna("Later, Guthix noticed that the rocks continued to weep, and that their tears were infused with a small part of His power.");
+~tog_juna("So He set me, His servant, to guard the cave, and He entrusted to me the task of judging who was and was not worthy to access the tears.");
 
 [label,tog_juna_bowl_talk]
-~tog_juna("<p,neutral>Before you can collect the Tears of Guthix you must make a bowl out of the stone in the cave on the south of the chasm.");
+~tog_juna("Before you can collect the Tears of Guthix you must make a bowl out of the stone in the cave on the south of the chasm.");
 if (inv_total(inv, tog_bowl) > 0) {
     ~chatplayer("<p,happy>I have a bowl.");
-    ~tog_juna("<p,neutral>I will keep your bowl for you, so that you may collect the tears many times in the future.");
-    ~tog_juna("<p,neutral>Now... tell me another story, and I will let you collect the tears for the first time.");
+    ~tog_juna("I will keep your bowl for you, so that you may collect the tears many times in the future.");
+    ~tog_juna("Now... tell me another story, and I will let you collect the tears for the first time.");
     inv_del(inv, tog_bowl, 1);
     queue(tog_quest_complete, 0, 0);
     return;
@@ -91,17 +93,17 @@ if ($option = 3) {
     return;
 }
 ~chatplayer("<p,sad>But I don't know how to reach the cave!");
-~tog_juna("<p,neutral>I will tell you the story of the light creatures.");
-~tog_juna("<p,neutral>Myriad and beautiful were the creatures and civilizations of the early ages of the world. Gielinor was a work of art, shaped lovingly over the millennia by the creative mind of Guthix.");
-~tog_juna("<p,neutral>Only the sturdiest races survived the God Wars, and even then only by abandoning their high culture and gearing their societies towards war. Of the more delicate races there is now no trace, and almost no memory.");
-~tog_juna("<p,neutral>One such race had bodies as fragile as snowflakes, yet they built crystal cities that stood for a thousand years.");
-~tog_juna("<p,neutral>The wind would whisper through the spires and fill them with sweet harmonies, and the rising sun would shine through the precious gems that studded the towers and create inter plays of light as if rainbows were dancing.");
-~tog_juna("<p,neutral>Indeed, so marvellous was this light-show at its height that the patterns of light themselves became alive, and great flocks of luminous creatures rode along the gem-cast beams, each drawn to its own colour.");
-~tog_juna("<p,neutral>The creatures you see floating in this chasm are the last sorry remnants of that age. I do not know how they made their way here and survived to this time, but I am grateful for their company.");
+~tog_juna("I will tell you the story of the light creatures.");
+~tog_juna("Myriad and beautiful were the creatures and civilizations of the early ages of the world. Gielinor was a work of art, shaped lovingly over the millennia by the creative mind of Guthix.");
+~tog_juna("Only the sturdiest races survived the God Wars, and even then only by abandoning their high culture and gearing their societies towards war. Of the more delicate races there is now no trace, and almost no memory.");
+~tog_juna("One such race had bodies as fragile as snowflakes, yet they built crystal cities that stood for a thousand years.");
+~tog_juna("The wind would whisper through the spires and fill them with sweet harmonies, and the rising sun would shine through the precious gems that studded the towers and create inter plays of light as if rainbows were dancing.");
+~tog_juna("Indeed, so marvellous was this light-show at its height that the patterns of light themselves became alive, and great flocks of luminous creatures rode along the gem-cast beams, each drawn to its own colour.");
+~tog_juna("The creatures you see floating in this chasm are the last sorry remnants of that age. I do not know how they made their way here and survived to this time, but I am grateful for their company.");
 
 // After the quest (3lDY 3:05): "Okay... / A story? / Not now. / You tell me a story.".
 [label,tog_juna_after]
-~tog_juna("<p,neutral>Tell me... a story...");
+~tog_juna("Tell me... a story...");
 def_int $option = ~p_choice4("Okay...", 1, "A story?", 2, "Not now.", 3, "You tell me a story.", 4);
 if ($option = 1) {
     @tog_tell_story;
@@ -112,10 +114,10 @@ if ($option = 3) {
 }
 if ($option = 2) {
     ~chatplayer("<p,quiz>A story?");
-    ~tog_juna("<p,neutral>I have been waiting here three thousand years, guarding the Tears of Guthix. I serve my master faithfully, but I am bored.");
-    ~tog_juna("<p,neutral>An adventurer such as yourself must have many tales to tell. If you can entertain me, I will let you into the cave for a time.");
-    ~tog_juna("<p,neutral>The more I enjoy your story, the more time I will give you in the cave.");
-    ~tog_juna("<p,neutral>Then you can drink of the power of balance, which will make you stronger in whatever area you are weakest.");
+    ~tog_juna("I have been waiting here three thousand years, guarding the Tears of Guthix. I serve my master faithfully, but I am bored.");
+    ~tog_juna("An adventurer such as yourself must have many tales to tell. If you can entertain me, I will let you into the cave for a time.");
+    ~tog_juna("The more I enjoy your story, the more time I will give you in the cave.");
+    ~tog_juna("Then you can drink of the power of balance, which will make you stronger in whatever area you are weakest.");
     return;
 }
 ~chatplayer("<p,neutral>You tell me a story.");
@@ -127,9 +129,9 @@ if ($option = 2) {
 [label,tog_tell_story]
 ~chatplayer("<p,neutral>Okay...");
 ~mesbox("You tell Juna some stories of your adventures.");
-~tog_juna("<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
+~tog_juna("Your stories have entertained me. I will let you into the cave for a short time.");
 if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
-    ~tog_juna("<p,neutral>But you must have both hands free to carry the bowl. Speak to me again when your hands are free.");
+    ~tog_juna("But you must have both hands free to carry the bowl. Speak to me again when your hands are free.");
 }
 
 [queue,tog_quest_complete]
@@ -311,4 +313,28 @@ if (coordz($dest) < coordz(2_50_148_40_26)) {
 }
 anim(tog_climb_slope_down, 0);
 p_exactmove(coord, $dest, 0, 60, ^exact_east);
+p_delay(1);
+
+// The tunnel between the Lumbridge Swamp Caves (entrance 3225,9540) and Juna's cave (tog_cave_up,
+// 3218,9533,2). STAND-INS: both landing tiles (no recording measures them); no anim or message.
+[oploc1,di2_goblin_cave_wall_cave_down_entrance]
+p_arrivedelay;
+p_teleport(2_50_148_19_60);
+
+[oploc1,tog_cave_up]
+p_arrivedelay;
+p_teleport(0_50_149_26_6);
+
+// The north climbing rocks, between the north ledge (west) and Juna (east), climbed both ways
+// (62r5, 6kxr show "Climb" on the ledge; loc 3240,9524-9525). STAND-INS: the landing tiles (the
+// tiles either side by collision), which side is "up", the seqs and their timing.
+[oploc1,tog_climbing_rocks_up]
+p_arrivedelay;
+if (coordx(coord) < coordx(loc_coord)) {
+    anim(tog_climb_slope_up, 0);
+    p_exactmove(coord, movecoord(loc_coord, 1, 0, 0), 0, 60, ^exact_east);
+} else {
+    anim(tog_climb_slope_down, 0);
+    p_exactmove(coord, movecoord(loc_coord, -1, 0, 0), 0, 60, ^exact_west);
+}
 p_delay(1);
