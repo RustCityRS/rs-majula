@@ -16,6 +16,7 @@ use rs_pack::types::NpcMode;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -90,7 +91,7 @@ fn login(engine: &mut Engine, name: &str, at: (u16, u16), stage: i32, met: bool)
     client
 }
 
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Nid {
     let want = id(engine, "npc", name);
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     engine
@@ -858,7 +859,7 @@ fn booth(
 ) -> Conversation {
     let (name, x) = if far_end { ("vkq1_bridge_tollbooth_mirror", 5) } else { ("vkq1_bridge_tollbooth", 13) };
     let loc = engine.cache.locs.get_by_debugname(name).expect("the booth").id;
-    client.op_loc(1, origin.0 + x, origin.1 + 9, TypeId::from_int(loc as i32));
+    client.op_loc(1, origin.0 + x, origin.1 + 9, loc);
     let t = converse(engine, client, choices, 400);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
