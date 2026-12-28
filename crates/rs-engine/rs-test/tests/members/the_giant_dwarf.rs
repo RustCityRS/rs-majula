@@ -766,8 +766,15 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
         .npc
         .pathing
         .coord;
-    let (x, z) = beside(c.x(), c.z());
-    engine.harness_telejump(client.pid, x, 0, z);
+    // The Consortium's npcs are upstairs, some behind a desk.
+    let level = c.y();
+    let (x, z) = [1i16, 2]
+        .into_iter()
+        .flat_map(|d| [(d, 0i16), (-d, 0), (0, d), (0, -d)])
+        .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a walkable tile by {name}"));
+    engine.harness_telejump(client.pid, x, level, z);
     settle(engine, client, 3);
 }
 
