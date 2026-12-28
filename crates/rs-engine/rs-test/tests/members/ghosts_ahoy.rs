@@ -807,6 +807,20 @@ fn the_crone_enchants_the_amulet_and_the_command_completes_the_quest() {
         assert_eq!(p.stats.xp[PRAYER] - xp, 24_000, "2,400 Prayer xp");
         assert_eq!(p.vars.get(QP).as_int(), 4, "Priest in Peril, The Restless Ghost and 2 of this");
         assert_eq!(held(engine, &client, "ectophial"), 1);
+
+        // Emptying it lands beside the Ectofuntus, where it refills.
+        let slot = {
+            let want = obj_type(engine, "ectophial");
+            let p = engine.harness_player(client.pid).unwrap();
+            let pack = p.invs.get(&inv).unwrap();
+            (0..28u16).find(|&i| pack.get(i).is_some_and(|o| TypeId::from(o.obj) == want)).unwrap()
+        };
+        client.packets();
+        client.if_button(1, rs_test::names::BACKPACK, slot, obj_type(engine, "ectophial"));
+        settle(engine, &mut client, 8);
+        assert!(near(engine, &client, (3659, 3517), 0));
+        assert!(rsmod::can_travel(0, 3659, 3517, 0, -1, 1, 0, CollisionType::Normal), "the landing tile is open");
+        assert_eq!(held(engine, &client, "ectophial"), 1);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }

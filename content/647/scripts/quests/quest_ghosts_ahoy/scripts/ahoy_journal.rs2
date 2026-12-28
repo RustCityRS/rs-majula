@@ -28,8 +28,10 @@ if(%ahoy_questvar = ^ahoy_not_started) {
     } else {
         $text = "<$text>||@dbl@I need something to @dre@translate the book@dbl@. Velorina says traders from the East might be able to help.";
     }
-} else if(%ahoy_questvar < ^ahoy_complete) {
+} else if(%ahoy_questvar = ^ahoy_amulet_ready) {
     $text = "@str@I have spoken to Velorina.|@str@Necrovarus will not let the ghosts pass on.|@str@I found the old crone and gave her her milky nettle tea.|@str@I gave the old crone the Robes of Necrovarus, the Book of Haricanto and something to translate it.||@dbl@The old crone has @dre@enchanted@dbl@ my ghostspeak amulet. I should use it to @dre@command Necrovarus@dbl@ to let the ghosts pass on.";
+} else if(%ahoy_questvar < ^ahoy_complete) {
+    $text = "@str@I have spoken to Velorina.|@str@I found the old crone and she enchanted my ghostspeak amulet.|@str@I commanded Necrovarus to let the ghosts pass on.||@dbl@I should tell @dre@Velorina@dbl@.";
 } else {
     $text = "@str@I helped Velorina and the ghosts of Port Phasmatys pass on.||@red@QUEST COMPLETE!";
 }

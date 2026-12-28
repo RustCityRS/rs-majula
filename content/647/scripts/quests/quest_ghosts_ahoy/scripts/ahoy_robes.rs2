@@ -10,7 +10,7 @@ if (loc_coord ! 1_57_54_8_58 | %ahoy_templedoor_unlocked = 1) {
     ~open_door(500);
     return;
 }
-if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+if (inv_total(worn, amulet_of_ghostspeak) = 0 & inv_total(worn, amulet_of_ghostspeak_enchanted) = 0) {
     ~chatnpc_specific("Ghost disciple", ahoy_disciple, "<p,neutral>Woooo wooooo woooo");
     mes("You get the general impression that the ghost doesn't want you to open the door.");
     return;
