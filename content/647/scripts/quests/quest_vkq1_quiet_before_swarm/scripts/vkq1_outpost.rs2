@@ -6,8 +6,7 @@
 // Tyr's talk from stage 10 is the investigation (vkq1_investigation.rs2).
 [opnpc1,vkq1_matthias_multi]
 if (%vkq1_quest = ^vkq1_not_started) {
-    // No source found: what Matthias says to a player the quest has not sent.
-    ~chatnpc("<p,neutral>Can I help you?");
+    // No source found: what Matthias says to a player the quest has not sent (left out).
     return;
 }
 if (%vkq1_quest = ^vkq1_started) {
@@ -49,8 +48,7 @@ if (%vkq1_quest = ^vkq1_started) {
     return;
 }
 if (%vkq1_quest = ^vkq1_not_started) {
-    // No source found: what Tyr says to a player the quest has not sent.
-    ~chatnpc("<p,neutral>Hello there.");
+    // No source found: what Tyr says to a player the quest has not sent (left out).
     return;
 }
 if (%vkq1_quest = ^vkq1_debriefed) {
@@ -74,8 +72,7 @@ if (%vkq1_quest = ^vkq1_started) {
     return;
 }
 if (%vkq1_quest = ^vkq1_not_started) {
-    // No source found: what Korasi says to a player the quest has not sent.
-    ~chatnpc("<p,neutral>Hello there.");
+    // No source found: what Korasi says to a player the quest has not sent (left out).
     return;
 }
 if (%vkq1_quest >= ^vkq1_plan_done) {

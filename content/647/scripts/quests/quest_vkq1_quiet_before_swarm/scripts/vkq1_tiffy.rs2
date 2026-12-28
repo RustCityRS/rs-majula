@@ -24,16 +24,15 @@ switch_int (%vkq1_quest) {
     case ^vkq1_korasi_at_hq, ^vkq1_korasi_mind, ^vkq1_bridge_done, ^vkq1_riddle_solved, ^vkq1_torcher_dead, ^vkq1_shifter_dead : @vkq1_tiffy_hq_gate;
     case ^vkq1_debriefed : @vkq1_tiffy_korasi;
     case default :
-        // No source found: his words once the player is further in the quest.
-        ~chatnpc("<p,neutral>Carry on with your investigation, what?");
+        // No source found: his words once the player is further in the quest (left out).
+        return;
 }
 
 [label,vkq1_tiffy_offer]
 ~chatplayer("<p,quiz>Do you have any new jobs for me?");
 // 2011's wiki says nothing of a gate on this line; the requirements are the quest page's.
 if (stat_base(strength) < ^vkq1_req_strength | stat_base(attack) < ^vkq1_req_attack | %imp ! ^imp_complete | %wanted_main ! ^vkq1_wanted_complete) {
-    // No source found: Tiffy's words to a player short of the requirements.
-    mes("You need 42 Strength, 35 Attack and to have completed Imp Catcher and Wanted! to start this quest.");
+    // No source found: Tiffy's words to a player short of the requirements (left out).
     return;
 }
 ~chatnpc("<p,happy>Spiffing! You are eager, aren't you? As a matter of fact, I do have a small assignment for you.");

@@ -110,11 +110,11 @@ def_string $name1 = ~vkq1_bridge_name($first);
 def_string $name2 = ~vkq1_bridge_name($second);
 def_int $with = -1;
 if ($second > 0) {
-    $with = ~p_choice4_header("I'll cross with you.", 0, "You cross with <$name1>.", $first, "You cross with <$name2>.", $second, "Never mind.", -1, "Choose a pair:");
+    $with = ~p_choice4("I'll cross with you.", 0, "You cross with <$name1>.", $first, "You cross with <$name2>.", $second, "Never mind.", -1);
 } else if ($first > 0) {
-    $with = ~p_choice3_header("I'll cross with you.", 0, "You cross with <$name1>.", $first, "Never mind.", -1, "Choose a pair:");
+    $with = ~p_choice3("I'll cross with you.", 0, "You cross with <$name1>.", $first, "Never mind.", -1);
 } else {
-    $with = ~p_choice2_header("I'll cross with you.", 0, "Never mind.", -1, "Choose a pair:");
+    $with = ~p_choice2("I'll cross with you.", 0, "Never mind.", -1);
 }
 if ($with >= 0) {
     ~vkq1_bridge_cross($self, $with);
@@ -250,7 +250,7 @@ if (%vkq1_bridge_explain = 0) {
     ~vkq1_bridge_first_questions;
     return;
 }
-def_int $choice = ~p_choice4_header("Send someone over the bridge.", 1, "I want to reset the memory.", 2, "What's going on?", 3, "What do I need to do?", 4, "What do you want to ask?");
+def_int $choice = ~p_choice4("Send someone over the bridge.", 1, "I want to reset the memory.", 2, "What's going on?", 3, "What do I need to do?", 4);
 if ($choice = 1) {
     ~vkq1_bridge_send;
 } else if ($choice = 2) {
@@ -266,7 +266,7 @@ if ($choice = 1) {
 }
 
 [proc,vkq1_bridge_first_questions]
-def_int $choice = ~p_choice2_header("What's going on?", 1, "What do I need to do?", 2, "What do you want to ask?");
+def_int $choice = ~p_choice2("What's going on?", 1, "What do I need to do?", 2);
 if ($choice = 1) {
     ~vkq1_bridge_whats_going_on;
     ~vkq1_bridge_first_questions;
@@ -283,7 +283,7 @@ if ($choice = 1) {
 ~mesbox("You must help the Void Knights cross the bridge. The bridge is only strong enough for two to cross at a time, and pests threaten those who cross. You carry the only sword, and whoever crosses must have the sword.");
 ~mesbox("The Void Knights are made of memories. The longer that Korasi has known them, the more memories they are made up of, and the more they 'weigh' upon the bridge. The toll paid is equal to that of the heaviest memory crossing the bridge - go over fifteen and the bridge will collapse, and you'll have to start over.");
 %vkq1_bridge_explain = 1;
-def_int $choice = ~p_choice3_header("How much do I weigh in memories?", 1, "How do I send people back and forth?", 2, "Could you be less cryptic?", 3, "What do you want to ask?");
+def_int $choice = ~p_choice3("How much do I weigh in memories?", 1, "How do I send people back and forth?", 2, "Could you be less cryptic?", 3);
 if ($choice = 1) {
     ~chatplayer("<p,quiz>How much do I weigh in memories?");
     ~mesbox("You are a recent memory, so your weight is only equivalent to one. Speak to the Void Knights to find out how much each of them weigh.");
@@ -328,13 +328,13 @@ def_string $name4 = ~vkq1_bridge_name($four);
 def_int $send = -1;
 if ($count = 1) {
     // No source found: the list with one name on it (a menu needs a second line).
-    $send = ~p_choice2_header($name1, $one, "Never mind.", -1, "Choose a memory:");
+    $send = ~p_choice2($name1, $one, "Never mind.", -1);
 } else if ($count = 2) {
-    $send = ~p_choice2_header($name1, $one, $name2, $two, "Choose a memory:");
+    $send = ~p_choice2($name1, $one, $name2, $two);
 } else if ($count = 3) {
-    $send = ~p_choice3_header($name1, $one, $name2, $two, $name3, $three, "Choose a memory:");
+    $send = ~p_choice3($name1, $one, $name2, $two, $name3, $three);
 } else {
-    $send = ~p_choice4_header($name1, $one, $name2, $two, $name3, $three, $name4, $four, "Choose a memory:");
+    $send = ~p_choice4($name1, $one, $name2, $two, $name3, $three, $name4, $four);
 }
 if ($send >= 0) {
     ~vkq1_bridge_cross($send, -1);

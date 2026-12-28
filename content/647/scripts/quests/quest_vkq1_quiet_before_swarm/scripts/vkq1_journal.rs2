@@ -1,56 +1,21 @@
 // Quiet Before the Swarm's journal, View on the quest list's row 171 (quest_list.rs2).
-// 2011's: the wiki (2011-05) gives the start point (Sir Tiffy Cashien), the first errand (the
-// Outpost, Commodore Matthias) and the next (Captain Tyr, from Matthias's own line).
-// No source found: the journal wording of every stage; each is the shortest line the quest's own
-// sourced facts give. No recording of the 2011 journal was found.
+// No source found: the 2011 journal wording of the unfinished stages, so none is written. Shown:
+// the checklist of the nine people spoken to (the 2011-05 wiki says the journal lists them) and
+// the completion entry (wiki 2011, Adventurer's Log).
 [label,questlist_vkq1]
-def_string $text;
-if (%vkq1_quest = ^vkq1_not_started) {
-    // No source found: our wording (wiki: "Speak to Sir Tiffy Cashien to start the quest").
-    $text = "@dbl@I can start this quest by speaking to @red@Sir Tiffy Cashien @dbl@in @red@Falador Park@dbl@.";
-} else if (%vkq1_quest = ^vkq1_started) {
-    // No source found: our wording (Tiffy: "speak to Commodore Matthias").
-    $text = "@dbl@Sir Tiffy has asked me to go to the @red@Void Knight Outpost @dbl@and speak to @red@Commodore Matthias @dbl@about a @red@pest @dbl@that may have escaped. A ship from @red@Port Sarim @dbl@goes there.";
-} else if (%vkq1_quest = ^vkq1_sent_to_tyr) {
-    // No source found: our wording (Matthias: "Speak to my second in command, Captain Tyr").
-    $text = "@str@I have spoken to Commodore Matthias.||@dbl@He told me to speak to his second in command, @red@Captain Tyr@dbl@.";
-} else {
-    // No source found: the journal wording of the investigation (stages 12 and on). Our own: the
-    // nine residents struck through as they are spoken to, then Tyr, then the accusation.
-    $text = "@str@I have spoken to Commodore Matthias and Captain Tyr.||";
-    if (%vkq1_quest < ^vkq1_all_spoken) {
-        $text = append($text, "@dbl@Captain Tyr asked me to interview the nine people on this half of the island. I have spoken to:|");
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus1, "Knight Ami"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus2, "Knight Bernard"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus3, "Knight Diana"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus4, "Knight Mikhal"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus5, "Jessika"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus6, "Mariah"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus7, "Mrs Gord"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus8, "Squire Sam"));
-        $text = append($text, ~vkq1_journal_name(%vkq1_usualsus9, "Terry Gord"));
-    } else if (%vkq1_quest = ^vkq1_all_spoken) {
-        $text = append($text, "@str@I have interviewed all nine people.||@dbl@I should tell @red@Captain Tyr @dbl@what I have found out.");
-    } else if (%vkq1_quest = ^vkq1_summarised) {
-        $text = append($text, "@str@I have interviewed all nine people and told Captain Tyr.||@dbl@I should think about who had access to the @red@pests @dbl@and a reason to release one, then confront them.");
-    } else if (%vkq1_quest = ^vkq1_confronted) {
-        $text = append($text, "@str@I have interviewed all nine people and confronted Jessika.||@dbl@I should tell @red@Captain Tyr @dbl@what she said.");
-    } else if (%vkq1_quest = ^vkq1_report_to_matthias) {
-        $text = append($text, "@str@I have confronted Jessika and told Captain Tyr.||@dbl@Captain Tyr says I must report this to @red@Commodore Matthias@dbl@.");
-    } else if (%vkq1_quest < ^vkq1_bridge_done) {
-        // No source found: our wording (transcript, "Reporting your findings").
-        $text = append($text, "@str@I have confronted Jessika and told Captain Tyr, then entered Jessika's mind and unscrambled her memory.||@dbl@Jessika did release a @red@pest@dbl@. @red@Commodore Matthias @dbl@has sentenced her to house arrest and is calling a meeting of the highest ranked knights.");
-    } else if (%vkq1_quest < ^vkq1_shifter_dead) {
-        // No source found: the journal wording of the later stages.
-        $text = append($text, "@dbl@Something has happened to @red@Korasi@dbl@. I should unlock her memory at @red@Temple Knight HQ@dbl@.");
-    } else if (%vkq1_quest < ^vkq1_debriefed) {
-        $text = append($text, "@dbl@I have seen the attack on the ship in Korasi's memory. I should speak to @red@Sir Tiffy@dbl@.");
-    } else if (%vkq1_quest < ^vkq1_complete) {
-        $text = append($text, "@str@I unlocked Korasi's memory and learned of the pest attack on the Void Knight ship.||@dbl@I should tell @red@Tyr @dbl@at the Void Knight Outpost.");
-    } else {
-        // wiki 2011, Adventurer's Log.
-        $text = append($text, "@str@Overcoming many challenges, I unlocked Korasi's memory and learned of the pest attack on the Void Knight ship.||@red@QUEST COMPLETE!");
-    }
+def_string $text = "";
+if (%vkq1_quest >= ^vkq1_complete) {
+    $text = "@str@Overcoming many challenges, I unlocked Korasi's memory and learned of the pest attack on the Void Knight ship.||@red@QUEST COMPLETE!";
+} else if (%vkq1_quest >= ^vkq1_interviewing & %vkq1_quest < ^vkq1_all_spoken) {
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus1, "Knight Ami"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus2, "Knight Bernard"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus3, "Knight Diana"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus4, "Knight Mikhal"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus5, "Jessika"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus6, "Mariah"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus7, "Mrs Gord"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus8, "Squire Sam"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus9, "Terry Gord"));
 }
 ~quest_journal("Quiet Before the Swarm", $text);
 
