@@ -13,7 +13,7 @@ use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
-use rs_util::Pid;
+use rs_util::{Nid, Pid};
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -28,7 +28,7 @@ fn visitor(
     stage: i32,
     lock: i32,
     objs: &[(&str, u32)],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("observatory_helper")
