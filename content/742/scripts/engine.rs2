@@ -82,6 +82,8 @@
 [command,text_coord](coord $coord, string $text, int $colour, int $height, int $duration)
 // info: Returns true if it's unsafe to spawn a loc on this tile
 [command,map_locaddunsafe](coord $coord)(boolean)
+// info: Check whether a loc covers this tile
+[command,map_loc](coord $coord)(boolean)
 // info: Get a random coord centered on $coord within $minradius and $maxradius, using ^map_findsquare_ constants for $type
 [command,map_findsquare](coord $coord, int $minradius, int $maxradius, int $type)(coord)
 // info: Returns true if the map tile at $coord is in a multi-way combat area
@@ -201,6 +203,7 @@
 [command,p_get_suggestion](int $index)(string)
 [command,p_next_suggestions]
 [command,p_prev_suggestions]
+[command,p_request_more_suggestions]
 // info: Requires protected access - delay this script/the player for $delay cycles
 [command,p_delay](int $delay)
 // info: Requires protected access - wait for the client to build its scene, up to 100 ticks
@@ -259,6 +262,8 @@
 [command,stat_base](stat $stat)(int)
 // info: Get the base level of $stat for the secondary player
 [command,.stat_base](stat $stat)(int)
+// info: Get the player's total skill level
+[command,stat_total]()(int)
 // info: Add to $stat
 [command,stat_add](stat $stat, int $constant, int $percent)
 // info: Add to $stat for the secondary player
@@ -387,6 +392,8 @@
 [command,text_gender](string $male_text, string $female_text)(string)
 // info: Choose a text string based on the secondary player's gender
 [command,.text_gender](string $male_text, string $female_text)(string)
+// info: Choose the first string when the condition is true
+[command,text_switch](string $a, string $b, boolean $condition)(string)
 // info: Play a song by cache track id.
 [command,music_playsong](int $song_id)
 // info: Play a jingle (advancing levels, completing quests, ...) by cache jingle id.
@@ -431,6 +438,8 @@
 [command,.cleartimer](timer $timer)
 // info: Return ^true if the active_player has $timer running
 [command,gettimer](timer $timer)(int) // confirmed
+// info: Get the clock when the softtimer was last set or fired, or -1 if inactive
+[command,getsofttimer](softtimer $timer)(int)
 // info: Play a spotanim on the active_player
 [command,spotanim_pl](spotanim $spotanim, int $height, int $delay)
 // info: Play a spotanim on the secondary active_player
@@ -555,6 +564,8 @@
 [command,afk_event]()(int)
 // info: Get the player's low memory mode
 [command,lowmem]()(boolean)
+// info: Check whether the player's output buffer is full
+[command,buffer_full]()(boolean)
 // info: Set the player's identity kit
 [command,setidkit](idkit $kit, int $color)
 // info: Change the active_player type of minimap displayed (0 normal, 1 no clicks, 2 blacked
@@ -611,6 +622,8 @@
 [command,getwindowmode]()(int)
 // info: set an option for a player
 [command,set_player_op](string $text, int $index, int $primary)
+// info: Show the player as an npc ($npc), or as themselves again (null)
+[command,p_transmogrify](npc $npc)
 // info: Set the camera pitch and yaw
 [command,cam_forceangle](int $pitch, int $yaw)
 [command,.cam_forceangle](int $pitch, int $yaw)
@@ -734,6 +747,10 @@
 [command,npc_tele](coord $coord)
 // info: Teleport the secondary npc to $coord, short distances (1-2 tiles) will visually walk/run
 [command,.npc_tele](coord $coord)
+// info: Telejump the npc to $coord
+[command,npc_telejump](coord $coord)
+// info: Telejump the secondary npc to $coord
+[command,.npc_telejump](coord $coord)
 // info: Change the npc's current type - new npc properties will be inherited
 [command,npc_changetype](npc $type, int $duration)
 // info: Change the npc's current type - new npc properties will be inherited
@@ -896,12 +913,16 @@
 [command,nc_op](npc $npc, int $op)(string)
 // info: Get size form a npc config
 [command,nc_size](npc $npc)(int)
+// info: Get the npc's visible combat level, or -1 if hidden
+[command,nc_vislevel](npc $npc)(int)
 // info: Get the npc config $npc shows as for $value; $npc itself when it shows as nothing
 [command,nc_getmultinpc](npc $npc, int $value)(npc)
 
 // Loc config ops (4100-4199)
 // info: Get the name from a loc config
 [command,lc_name](loc $loc)(string)
+// info: Get an option (1-5) from a loc config
+[command,lc_op](loc $loc, int $op)(string)
 // info: Get a param from a loc config
 [command,lc_param]/*(loc $loc, param $param)(dynamic)*/
 // info: Get the category from a loc config
@@ -922,6 +943,8 @@
 [command,oc_name](obj $obj)(string)
 // info: Get an inventory option (1-5) from an obj config
 [command,oc_iop](obj $obj, int $op)(string)
+// info: Get a ground option (1-5) from an obj config
+[command,oc_op](obj $obj, int $op)(string)
 // info: Get a param from an obj config
 [command,oc_param]/*(obj $obj, param $param)(dynamic)*/
 // info: Get the category from an obj config
@@ -1076,11 +1099,10 @@
 [command,inv_dropall](inv $inv, coord $coord, int $duration)
 // info: Drop all items from a secondary inventory
 [command,.inv_dropall](inv $inv, coord $coord, int $duration)
-// todo: compiler update
-// [command,inv_totalparam]/*(inv $inv, param $param)(int)*/
-// [command,.inv_totalparam]/*(inv $inv, param $param)(int)*/
-// [command,inv_totalparam_stack]/*(inv $inv, param $param)(int)*/
-// [command,.inv_totalparam_stack]/*(inv $inv, param $param)(int)*/
+[command,inv_totalparam](inv $inv, intparam $param)(int)
+[command,.inv_totalparam](inv $inv, intparam $param)(int)
+[command,inv_totalparam_stack](inv $inv, intparam $param)(int)
+[command,.inv_totalparam_stack](inv $inv, intparam $param)(int)
 [command,inv_debugname](inv $inv)(string)
 
 // Enum ops (4400-4499)
@@ -1256,7 +1278,6 @@
 
 // [command,inv_setvar](inv $inv, int $slot, obj $obj, int $value)
 // [command,inv_getvar](inv $inv, int $slot, obj $obj)(int)
-// [command,p_transmogrify](npc $npc)
 // [command,if_setevents](component $component, int $int1, int $int2, boolean $boolean1, int $int3, int $int4, int $int5, boolean $boolean2, boolean $boolean3)
 [command,runclientscript](clientscript $hook)
 // info: Set interface component events — engine builds the access mask
