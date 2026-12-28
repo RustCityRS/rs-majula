@@ -378,14 +378,6 @@ fn talk_npc_on(
         panic!("the player was gone: npc at {:?}, stood {at:?}, after {:?} {:?}", (x, z), talk.texts, talk.messages)
     });
     let open: Vec<u16> = (0..1000u16).filter(|i| player.is_interface_open(*i)).collect();
-    let now: Vec<(u16, u16)> = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .filter(|n| n.npc.uid.nid() == nid)
-        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
-        .collect();
     assert!(
         talk.unanswered.is_some() || open.is_empty() || talk.texts.len() > 7,
         "{faults} script errors; player {:?} npc at {:?} size {size} stood {:?}; open interfaces {open:?} after {:?} {:?} packets {:?}",
@@ -645,6 +637,7 @@ fn the_beard_climb_needs_59_agility_both_ways() {
         requirements(engine, &client, None);
         click_quick(engine, &mut client, 1, (2968, 0, 3464), "grim_watchtower_beard_bottom_multi");
         assert_eq!(pos(engine, &client).1, 2, "59 Agility climbs up");
+        assert_eq!(bits(engine, &client, "grim_second", 11, 1), 1, "Rupert is there to talk to");
         requirements(engine, &client, Some(AGILITY));
         stand(engine, &mut client, 2968, 2, 3468);
         click_quick(engine, &mut client, 3, (2968, 2, 3467), "grim_watchtower_south_window_multi");
@@ -1046,6 +1039,8 @@ fn the_investigation_talks_go_miazrqa_then_rupert() {
         set_stage(engine, &client, STARTED);
         set_dwarfquest(engine, &client, 7);
         set_bits(engine, &client, "grim_second", 23, 1, 1);
+        // Set since the pendant was handed over: without it Rupert has no Talk-to.
+        set_bits(engine, &client, "grim_second", 11, 1, 1);
         let t = talk_npc(engine, &mut client, "grim_miazrqa", &[]);
         says(&t, &["I found out what your cousin is up to.", "You may tell him that I will help in any way that I can."]);
         assert_eq!(dwarfquest(engine, &client), 8);
