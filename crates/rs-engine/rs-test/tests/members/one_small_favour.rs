@@ -121,6 +121,12 @@ fn stay_on(engine: &mut Engine, client: &mut HarnessClient) {
     }
 }
 
+/// `converse` for actions that may open nothing: stays under the idle logout.
+fn act(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    stay_on(engine, client);
+    converse(engine, client, &[], 60)
+}
+
 /// Stand tiles to try for a loc indoors, where the nearest walkable side can be behind a wall.
 fn around(x: u16, z: u16) -> Vec<(u16, u16)> {
     let mut tiles = vec![];
@@ -860,7 +866,7 @@ fn search_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, x: u16
     let mut p = ClientPacket::new();
     p.p2_alt2(loc.int()).p2_alt2(x as i32).p1_alt1(0).p2_alt1(z as i32);
     client.send(ClientProt::OpLoc5, &p.finish());
-    converse(engine, client, &[], 300)
+    act(engine, client)
 }
 
 #[cfg(since_647)]
@@ -873,7 +879,7 @@ fn use_gem_on_loc(engine: &mut Engine, client: &mut HarnessClient, gem: &str, lo
     engine.harness_telejump(client.pid, sx, 0, sz);
     settle(engine, client, 3);
     client.op_loc_t(x, z, loc, BACKPACK, 20, gem);
-    converse(engine, client, &[], 300);
+    act(engine, client);
 }
 
 #[cfg(since_647)]
@@ -997,7 +1003,7 @@ fn read_scroll(engine: &mut Engine, client: &mut HarnessClient) -> Conversation 
             .expect("the scroll is in the backpack")
     };
     client.if_button(1, BACKPACK, slot, scroll);
-    converse(engine, client, &[], 300)
+    act(engine, client)
 }
 
 #[cfg(since_647)]
@@ -1049,6 +1055,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
             if n % 10 == 0 {
                 client.op_npc(2, nid);
             }
+            stay_on(engine, &mut client);
             converse(engine, &mut client, &[], 1);
         }
         converse(engine, &mut client, &[], 10);
