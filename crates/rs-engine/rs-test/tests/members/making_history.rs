@@ -900,7 +900,7 @@ const DROALAK_PRES: i32 = 1 << 14;
 const OBJLOC: i32 = 1 << 20;
 
 /// Studies a museum loc from the tile north of it and answers what it asks.
-fn study(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u8, u16), choices: &[&str]) -> Conversation {
+fn study(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u8, u16), from: u16, choices: &[&str]) -> Conversation {
     let want = engine
         .cache
         .locs
@@ -908,7 +908,7 @@ fn study(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u
         .unwrap_or_else(|| panic!("no loc {loc}"))
         .id;
     let (x, level, z) = at;
-    engine.harness_telejump(client.pid, x, level, z + 1);
+    engine.harness_telejump(client.pid, x, level, from);
     settle(engine, client, 3);
     client.op_loc(1, x, z, want);
     converse(engine, client, choices, 100)
@@ -924,6 +924,8 @@ fn delivery_puts_the_displays_up() {
         talk_jorral(engine, &mut client, &[]);
         settle(engine, &mut client, 6);
         assert_eq!(raw(engine, &client) & OBJLOC, OBJLOC, "the displays are up");
+        // The reward's level-up boxes come first.
+        converse(engine, &mut client, &[], 100);
         let t = talk_jorral(engine, &mut client, &[]);
         says(&t, &["How's the outpost?", "Feel free to browse the room next door!"]);
         no_errors(engine);
@@ -961,15 +963,16 @@ fn the_museum_can_be_studied() {
             ("The Times of Lathas.", "You pick up a new looking book"),
             ("The Mysterious Adventurer.", "Word is spreading"),
         ] {
-            let t = study(engine, &mut client, "makinghistory_bookcase_multiloc", bookcase, &[book]);
+            let t = study(engine, &mut client, "makinghistory_bookcase_multiloc", bookcase, 3345, &[book]);
             says(&t, &[line]);
         }
-        for (loc, at, line) in [
-            ("makinghistory_shield_display_multiloc", (2437, 0, 3344), "a giant shield"),
-            ("makinghistory_large_display1_multiloc", (2435, 0, 3343), "The helm worn by Wally"),
-            ("makinghistory_large_display2_multiloc", (2434, 1, 3349), "flag of Saradomin"),
+        for (loc, at, from, line) in [
+            ("makinghistory_shield_display_multiloc", (2437, 0, 3344), 3345, "a giant shield"),
+            ("makinghistory_large_display1_multiloc", (2435, 0, 3343), 3344, "The helm worn by Wally"),
+            // A wall runs along this case's north side.
+            ("makinghistory_large_display2_multiloc", (2434, 1, 3349), 3348, "flag of Saradomin"),
         ] {
-            let t = study(engine, &mut client, loc, at, &[]);
+            let t = study(engine, &mut client, loc, at, from, &[]);
             says(&t, &[line]);
         }
         no_errors(engine);
