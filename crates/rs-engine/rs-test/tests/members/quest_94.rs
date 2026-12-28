@@ -14,6 +14,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -1218,7 +1219,7 @@ fn reachable(from: (u16, u16), level: u8) -> std::collections::HashSet<(u16, u16
             );
             if (1920..1984).contains(&at.0)
                 && (5120..5184).contains(&at.1)
-                && rsmod::can_travel(level, x, z, dx, dz, 1, 0, rsmod::CollisionType::Normal)
+                && rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal)
                 && walkable(at.0, level, at.1)
                 && seen.insert(at)
             {
