@@ -110,12 +110,15 @@ if (%peng_rak_quest < ^red_raktuber_noodle_id | %peng_rak_quest >= ^red_raktuber
 
 [if_close,peng_rak_telegram]
 if (%peng_rak_telegram_chat = 1) {
-    %peng_rak_telegram_chat = 0;
     queue(rak_telegram_closed, 0, 0);
 }
 
+// The close trigger has no protected access, so the bit is cleared here.
 [queue,rak_telegram_closed]
-~chatplayer("<p,neutral>I'd better get out of here and go show Larry what I've found.");
+if (%peng_rak_telegram_chat = 1) {
+    %peng_rak_telegram_chat = 0;
+    ~chatplayer("<p,neutral>I'd better get out of here and go show Larry what I've found.");
+}
 
 // "Logging out will get you to the main hall and the telegram in your inventory removed."
 [proc,rak_logout]
