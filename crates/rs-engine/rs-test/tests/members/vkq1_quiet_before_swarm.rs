@@ -513,7 +513,7 @@ fn slot_offset(slot: u16) -> (u16, u16) {
 }
 
 /// The slide npc standing on `slot` of the region whose origin is (`ox`, `oz`).
-fn slide_at(engine: &Engine, ox: u16, oz: u16, slot: u16) -> Option<(u16, u16, Nid)> {
+fn slide_at(engine: &Engine, ox: u16, oz: u16, slot: u16) -> Option<(Nid, u16, u16)> {
     let (dx, dz) = slot_offset(slot);
     engine.npc_list.npcs.iter().flatten().find_map(|n| {
         let c = n.npc.pathing.coord;
