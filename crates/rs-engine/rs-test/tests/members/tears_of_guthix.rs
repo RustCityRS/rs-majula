@@ -449,7 +449,7 @@ fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_el
             said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
         }
         assert!(said.iter().any(|m| m.contains("Nothing interesting happens.")), "{said:?}");
-        assert_eq!(coord(engine, &client).1 > 9510, true);
+        assert!(coord(engine, &client).1 > 9510, "{:?}", coord(engine, &client));
 
         stand_by(engine, &mut client, nid);
         give(engine, &client, 0, "tog_sapphire_lantern_lit");
