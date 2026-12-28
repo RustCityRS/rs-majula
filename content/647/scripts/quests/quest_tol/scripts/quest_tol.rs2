@@ -1,0 +1,159 @@
+// Tower of Life (2006). Dialogue is the wiki's "Transcript:Tower of Life" (revision 37098200).
+// The cache quest config gives %tol_prog 0, 2 (started) and 18 (complete); which of its other
+// values is which step is our own reading: no source says.
+
+// Effigy, on the ground by the tower.
+[opnpc1,tol_npc_efergy01]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (%tol_prog = ^tol_not_started) {
+    @tol_effigy_offer;
+}
+if (%tol_prog = ^tol_started) {
+    ~chatplayer("<p,neutral>Hi, Effigy.");
+    ~chatnpc("<p,neutral>My favorite builder! Any luck?");
+    ~chatplayer("<p,neutral>What do you want me to do again?");
+    ~chatnpc("<p,neutral>Go have a word with Bonafido, the head builder, lying next to the entrance to the tower. See if you can't get him off his backside to do some work.");
+    ~chatplayer("<p,neutral>Okay, thanks.");
+    return;
+}
+if (%tol_prog = ^tol_outfit) {
+    ~chatplayer("<p,neutral>Hey, Effigy. I've spoken with Bonafido!");
+    ~chatnpc("<p,neutral>And?");
+    ~chatplayer("<p,neutral>Well, nothing really, I still need to convince him I'm worth listening to.");
+    ~chatnpc("<p,neutral>Make haste, young adventurer! For the great Tower of Life awaits no man, and only the impetuous will discover its virtue!");
+    ~chatplayer("<p,neutral>Why do you talk like that? It's really annoying.");
+    ~chatnpc("<p,neutral>Tough.");
+    return;
+}
+~chatplayer("<p,neutral>Guess what!");
+~chatnpc("<p,neutral>What?");
+~chatplayer("<p,neutral>I'm a fully-fledged builder!");
+~chatnpc("<p,neutral>Marvelous! So you can bring this tower to life!");
+~chatplayer("<p,neutral>I'm not sure about that, but I'll take a look and see what I can do.");
+~chatnpc("<p,neutral>Oh, what a wondrous person you are!");
+
+[label,tol_effigy_offer]
+~chatplayer("<p,neutral>Hi. Interesting building you have here.");
+~chatplayer("<p,neutral>What's it for?");
+~chatnpc("<p,neutral>You like it? It's simply fabulous, isn't it? A real marvel of modern design made just for my fellow alchemists and I!");
+~chatplayer("<p,neutral>I see some builders over there. So I assume it's not yet finished.");
+~chatnpc("<p,neutral>What a keen eye this chap has! But imagine this: a gargantuan cylinder of expert design, incorporating an inventive inner spiral walkway to multiple planes of wondrous inhabitance!");
+~chatplayer("<p,neutral>So, it's a tower.");
+~chatnpc("<p,neutral>Oh, no, no, no, no.");
+~chatnpc("<p,neutral>It's going to have a use that will change this world!");
+~chatnpc("<p,neutral>Or at least it would if we could ever get it finished.");
+~chatnpc("<p,neutral>See those builders?");
+~chatplayer("<p,neutral>They don't seem to be building much.");
+~chatnpc("<p,neutral>Exactly.");
+~chatnpc("<p,neutral>They've gone on strike for some petty reason about the tower being too weird. I really can't understand those men.");
+~chatplayer("<p,neutral>Shame.");
+~chatnpc("<p,neutral>Hey! Maybe you could talk to them?");
+~chatnpc("<p,neutral>You look like a sturdy chap.");
+~chatnpc("<p,neutral>Maybe you could finish the work?");
+~chatplayer("<p,neutral>Me?");
+~chatnpc("<p,neutral>Come on! This is the chance of a lifetime!");
+def_int $choice = ~p_choice2_header("Sure, why not.", 1, "Sorry, feeling a bit ill today.", 2, "Help the alchemist?");
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Sorry, feeling a bit ill today.");
+    ~chatnpc("<p,neutral>A bit ill?");
+    ~chatnpc("<p,neutral>That's a weak excuse for a very feeble personality.");
+    return;
+}
+// The line for too low a level is unsourced: the offer just ends.
+if (stat_base(construction) < 10) {
+    return;
+}
+~chatplayer("<p,neutral>Sure, why not.");
+%tol_prog = ^tol_started;
+~chatnpc("<p,neutral>You're fantastic! Oh, I'm so pleased.");
+~chatplayer("<p,neutral>Calm down. I'm not making any promises.");
+~chatnpc("<p,neutral>Oh, I have a good feeling about this.");
+~chatnpc("<p,neutral>Right.");
+~chatnpc("<p,neutral>Go have a word with Bonafido the head builder. See if you can't get him off his backside to do some work. Oh, and I'm Effigy by the way.");
+~chatplayer("<p,neutral>Nice to meet you Effigy, I'm <displayname>. Hold on and I'll see what I can do!");
+if (%makinghistory_prog = 4) {
+    ~chatnpc("<p,neutral>Wait a minute.");
+    ~chatnpc("<p,neutral>Don't I recognise you from somewhere?");
+    ~chatplayer("<p,neutral>Erm, do you?");
+    ~chatnpc("<p,neutral>Do you know the outpost north of Ardougne?");
+    ~chatplayer("<p,neutral>Ah, yes, it's now a small museum. Jorral's looking after it. He's really making history with that place.");
+    ~chatnpc("<p,neutral>Well, the King was going to make that into an alchemy lab for us, but some fool ruined our plans!");
+    ~chatplayer("<p,neutral>Ah, yes. Shame. Got to go. Bye.");
+    ~chatnpc("<p,neutral>Hey, wait up!");
+    ~chatplayer("<p,neutral>Best I go sort out this tower. Bye.");
+}
+
+// 'Transmute' The Alchemist.
+[opnpc1,tol_npc_mage01]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (%tol_prog = ^tol_not_started) {
+    ~chatplayer("<p,neutral>Hi there. What is this place?");
+    ~chatnpc("<p,neutral>Ah, this be the Tower of Life! Beautiful, isn't it?");
+    ~chatplayer("<p,neutral>I prefer ordinary houses.");
+    ~chatnpc("<p,neutral>Pah, you have no taste.");
+    return;
+}
+if (%tol_prog = ^tol_started) {
+    ~chatplayer("<p,neutral>Do you know where I can find Bonafido?");
+    ~chatnpc("<p,neutral>The head builder?");
+    ~chatplayer("<p,neutral>Yep.");
+    ~chatnpc("<p,neutral>Well, the builder's hard hat MIGHT be a clue.");
+    ~chatplayer("<p,neutral>Sarcasm doesn't suit you.");
+    ~chatnpc("<p,neutral>Bothered.");
+    return;
+}
+if (%tol_prog = ^tol_outfit) {
+    ~chatplayer("<p,neutral>Why do they call you 'Transmute'?");
+    ~chatnpc("<p,neutral>Simple. I like to turn things from one form into another. You've heard of the principle of equal trade?");
+    ~chatplayer("<p,neutral>What, like 'sell 1k coal 200gp ea'");
+    ~chatnpc("<p,neutral>No, no, no. As in everything is made of substance. You simply have to know what ingredients you need and how to combine them, then you can make anything, tough you can't make something from nothing.");
+    ~chatplayer("<p,neutral>Interesting.");
+    return;
+}
+~chatplayer("<p,neutral>I'm a builder!");
+~chatnpc("<p,neutral>I question why you are so pleased about this.");
+~chatplayer("<p,neutral>Well, I think it's a positive step in my career as a courageous adventurer.");
+
+// 'Currency' The Alchemist.
+[opnpc1,tol_npc_mage02]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (%tol_prog = ^tol_not_started) {
+    ~chatplayer("<p,neutral>This is quite the tower.");
+    ~chatnpc("<p,neutral>Yeah, it cost a fair bit.");
+    ~chatplayer("<p,neutral>How much?");
+    ~chatnpc("<p,neutral>Well, I had to 'alch' a fair few belongings of my fellow alchemists to afford it.");
+    ~chatplayer("<p,neutral>I bet they love you for that.");
+    ~chatnpc("<p,neutral>Everyone loves someone that can create money.");
+    ~chatplayer("<p,neutral>I don't.");
+    return;
+}
+if (%tol_prog = ^tol_started) {
+    ~chatplayer("<p,neutral>I've agreed to help you with this tower; what's it for?");
+    ~chatnpc("<p,neutral>Has Effigy told you?");
+    ~chatplayer("<p,neutral>Nope.");
+    ~chatnpc("<p,neutral>Then I'm afraid I can't say.");
+    ~chatnpc("<p,neutral>Hey, while you're there, could you lend us a few coins?");
+    ~chatplayer("<p,neutral>You're obsessed with money. What do you think I am: a bank?");
+    return;
+}
+if (%tol_prog = ^tol_outfit) {
+    ~chatplayer("<p,neutral>Hi, I've just spoken with Bonafido. Interesting chap.");
+    ~chatnpc("<p,neutral>Yes, if by interesting you mean lazy, slow and worthless.");
+    ~chatplayer("<p,neutral>My skills tell me you're not the best of friends.");
+    ~chatnpc("<p,neutral>Bingo.");
+    return;
+}
+~chatplayer("<p,neutral>Hi. Sorry, but why do they call you 'Currency'?");
+~chatnpc("<p,neutral>That's down to my interest in all things of monetary value.");
+~chatplayer("<p,neutral>You must be pretty rich then.");
+~chatnpc("<p,neutral>I wish. And I was, up until recently.");
+~chatplayer("<p,neutral>What happened?");
+~chatnpc("<p,neutral>This tower. Set me back a fair few million.");
+~chatplayer("<p,neutral>I'll bet! It pleases you, then, to know that I have just become a builder and have been granted permission to go mess around inside.");
+~chatnpc("<p,neutral>This is not a good day for me.");

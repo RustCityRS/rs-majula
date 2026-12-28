@@ -1,0 +1,12 @@
+// The journal. Only the not-started page is sourced (recording QNN6eEOf_Ec, 0:44); what it
+// shows once the quest is under way is not.
+[label,questlist_tol]
+def_string $level = "@dre@Level 10 Construction.";
+if (stat_base(construction) >= 10) {
+    $level = "@str@Level 10 Construction.";
+}
+def_string $text = "";
+if (%tol_prog = ^tol_not_started) {
+    $text = "@dbl@Minimum requirements:|<$level>|@dbl@I can start this quest by talking to @dre@Effigy@dbl@ at the @dre@tower@dbl@|@dbl@south-east of @dre@Ardougne@dbl@.";
+}
+~quest_journal("Tower of Life", $text);
