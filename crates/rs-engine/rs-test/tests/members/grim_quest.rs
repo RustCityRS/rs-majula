@@ -10,6 +10,10 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_engine::counters::{self, COUNTERS};
+use crate::client_packet;
+use client_packet::ClientPacket;
+use rs_pack::types::NpcStat;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
@@ -1156,6 +1160,11 @@ fn the_stalk_is_shrunk_and_chopped_down() {
         set_bits(engine, &client, "grim_second", 14, 4, 2);
         give(engine, &client, 0, "grim_shrinking_potion", 1);
         settle(engine, &mut client, 1);
+        // T: Sylas takes the goblin first, so the stalk cannot be shrunk before that.
+        set_dwarfquest(engine, &client, 10);
+        use_on_stalk(engine, &mut client, 0, "grim_shrinking_potion");
+        assert_eq!(stalk(engine, &client), 2);
+        set_dwarfquest(engine, &client, 11);
         // Not yet shrunk: the hatchet does nothing.
         give(engine, &client, 1, "bronze_axe", 1);
         click_quick(engine, &mut client, 3, MOUND, "grim_beanstalk_multi");
@@ -1168,6 +1177,131 @@ fn the_stalk_is_shrunk_and_chopped_down() {
         settle(engine, &mut client, 8);
         assert_eq!(stalk(engine, &client), 4, "felled");
         assert_eq!(bits(engine, &client, "grim_main", 8, 1), 1, "grim_stalk_cut");
+        no_errors(engine);
+    });
+}
+
+// ---- part 7: Glod, the golden goblin and the reward ----
+
+/// W: the fight is in the clouds above the stalk; Glod (1600 life points on his 2011 page) drops
+/// two big bones, uncut gems, a watering can and the golden goblin.
+#[test]
+fn glod_is_fought_and_drops_the_golden_goblin() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_glod");
+        set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
+        full_life(engine, &client);
+        set_dwarfquest(engine, &client, 10);
+        set_bits(engine, &client, "grim_second", 14, 4, 2);
+        stand(engine, &mut client, 2918, 0, 3424);
+        click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
+        settle(engine, &mut client, 3);
+        let (px, level, pz) = pos(engine, &client);
+        assert_eq!(level, 3, "the cloud land is level 3, where the stalk's top stands");
+        assert!(!rsmod::is_flagged(px, pz, level, 0x100 | 0x200000), "a walkable tile");
+        assert!((2112..2176).contains(&px) && (5504..5568).contains(&pz), "in the clouds");
+        let want = engine.cache.npcs.get_by_debugname("grim_glod").expect("no npc grim_glod").id;
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("Glod appears");
+        let n = engine.get_npc(nid).unwrap();
+        assert_eq!(n.npc.stats.levels[NpcStat::Hitpoints as usize], 1600, "W: 1600 life points");
+        let mut died_at = None;
+        for tick in 0..300 {
+            full_life(engine, &client);
+            let Some(n) = engine.get_npc_mut(nid) else { break };
+            let stats = &mut n.npc.stats.levels;
+            stats[NpcStat::Hitpoints as usize] = stats[NpcStat::Hitpoints as usize].min(1);
+            stats[NpcStat::Defence as usize] = 1;
+            died_at = Some((n.npc.pathing.coord.x(), n.npc.pathing.coord.z()));
+            if tick % 8 == 0 {
+                let mut p = ClientPacket::new();
+                p.p1_alt2(0).p2_alt3(nid.int());
+                client.send(ClientProt::OpNpc2, &p.finish());
+            }
+            engine.tick();
+            client.packets();
+            if bits(engine, &client, "grim_second", 18, 1) == 1 {
+                break;
+            }
+        }
+        assert_eq!(bits(engine, &client, "grim_second", 18, 1), 1, "grim_giant_dead");
+        settle(engine, &mut client, 6);
+        let (x, z) = died_at.expect("Glod stood somewhere");
+        let goblin = grim_obj(engine, "grim_golden_goblin");
+        client.op_obj(3, x, z, goblin);
+        settle(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "grim_golden_goblin"), 1, "picked up at {x},{z} from {px},{level},{pz}");
+        no_errors(engine);
+    });
+}
+
+/// W: "Climb-down" from the top of the stalk.
+#[test]
+fn the_stalk_is_climbed_down() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_down");
+        set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
+        set_bits(engine, &client, "grim_second", 14, 4, 2);
+        set_dwarfquest(engine, &client, 11);
+        stand(engine, &mut client, 2918, 0, 3424);
+        click_quick(engine, &mut client, 1, MOUND, "grim_beanstalk_multi");
+        settle(engine, &mut client, 3);
+        let glod = engine.cache.npcs.get_by_debugname("grim_glod").unwrap().id;
+        assert!(!engine.npc_list.npcs.iter().flatten().any(|n| n.npc.uid.id() == glod), "no second Glod");
+        // The stalk's top, l33_86 local 27,14 on level 3.
+        let top = engine.cache.locs.get_by_debugname("grim_beanstalk_top_top").unwrap().id;
+        client.op_loc(1, 2139, 5518, top);
+        settle(engine, &mut client, 14);
+        let (px, _, pz) = pos(engine, &client);
+        assert_eq!((px, pz), (2918, 3424), "back beside the mound");
+        no_errors(engine);
+    });
+}
+
+/// T "Victory": Sylas takes the goblin, reminds the player, and after the stalk is chopped gives
+/// the reward.
+#[test]
+fn sylas_takes_the_golden_goblin_and_gives_the_reward() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_win");
+        set_stage(engine, &client, STARTED);
+        requirements(engine, &client, None);
+        set_bits(engine, &client, "grim_second", 22, 1, 1);
+        set_bits(engine, &client, "grim_second", 23, 1, 1);
+        set_bits(engine, &client, "grim_second", 18, 1, 1);
+        set_bits(engine, &client, "grim_second", 14, 4, 2);
+        set_dwarfquest(engine, &client, 10);
+        give(engine, &client, 0, "grim_golden_goblin", 1);
+        settle(engine, &mut client, 1);
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["Sylas! I found the golden goblin!", "First, let me take that goblin from you."]);
+        assert_eq!(held(engine, &client, "grim_golden_goblin"), 0);
+        assert_eq!(dwarfquest(engine, &client), 11);
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["Can you remind me what I am doing now?", "Do you have amnesia?"]);
+        assert_eq!(stage(engine, &client), STARTED);
+
+        set_bits(engine, &client, "grim_second", 14, 4, 4);
+        set_bits(engine, &client, "grim_main", 8, 1, 1);
+        let qp = varp(engine, &client, "qp");
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[WOODCUTTING];
+        let t = talk(engine, &mut client, &[]);
+        says(&t, &["Have you cut down the stalk?", "It is actually a particularly strong hair-tonic."]);
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(varp(engine, &client, "qp"), qp + 1);
+        assert!(engine.harness_player(client.pid).unwrap().stats.xp[WOODCUTTING] > xp);
         no_errors(engine);
     });
 }
