@@ -1124,3 +1124,170 @@ fn protect_from_magic_brings_him_in() {
         assert!(after < before, "he came in: npc {c:?}, player {p:?}");
     });
 }
+
+const ATTACK: usize = 0;
+const DEFENCE: usize = 1;
+const PRAYER: usize = 5;
+
+/// `IF_BUTTON1` on a component with no obj or slot.
+fn press(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    client.if_button(1, com(name), 0xFFFF, TypeId::NULL);
+    settle(engine, client, 2);
+}
+
+/// Takes the weapon off from the worn tab and reads the dialogue that follows.
+fn unequip_sword(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Said {
+    press(engine, client, "wornitems:rhand");
+    let said = converse(engine, client, &[], 10);
+    settle(engine, client, 2);
+    said
+}
+
+fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
+}
+
+fn varp_named(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(id)
+        .as_int()
+}
+
+/// Stage 124: Silverlight taken off shows the blood message and the skill screen; Attack gives
+/// 10,000 experience, the sword is Darklight and the quest is complete with its point.
+#[test]
+fn unequipping_silverlight_gives_darklight_and_completes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_reward");
+        set_bit(engine, &client, "agrith_quest", 124);
+        let qp = varp_named(engine, &client, "qp");
+        put(engine, &client, "worn", 3, "silverlight");
+        let said = unequip_sword(engine, &mut client);
+        assert!(
+            said.said("Agrith-Naar's blood has fused with the blade"),
+            "{:?}",
+            said.messages
+        );
+        let before = xp(engine, &client, ATTACK);
+        press(engine, &mut client, "interface_134:attack");
+        press(engine, &mut client, "interface_134:confirm");
+        settle(engine, &mut client, 3);
+        assert_eq!(xp(engine, &client, ATTACK) - before, 100_000);
+        assert_eq!(count(engine, &client, "inv", "darklight"), 1);
+        assert_eq!(count(engine, &client, "inv", "silverlight"), 0);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 125);
+        assert_eq!(varp_named(engine, &client, "qp"), qp + 1);
+    });
+}
+
+/// 2011 wiki: dismissed, the message comes back on the next unequip. Prayer is not offered, and
+/// the dyed sword counts too.
+#[test]
+fn the_reward_reshows_and_refuses_prayer() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_again");
+        set_bit(engine, &client, "agrith_quest", 124);
+        put(engine, &client, "worn", 3, "agrith_silverlight_dyed");
+        unequip_sword(engine, &mut client);
+        let prayer = xp(engine, &client, PRAYER);
+        press(engine, &mut client, "interface_134:prayer");
+        press(engine, &mut client, "interface_134:confirm");
+        assert_eq!(xp(engine, &client, PRAYER), prayer);
+        assert_eq!(get_bit(engine, &client, "agrith_quest"), 124);
+        // Walk away, put it on again and take it off.
+        engine.harness_telejump(client.pid, 3222, 0, 3218);
+        settle(engine, &mut client, 3);
+        let dyed = obj_id(engine, "agrith_silverlight_dyed");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let slot = (0..28u16)
+            .find(|&s| {
+                let pack = engine
+                    .harness_player(client.pid)
+                    .unwrap()
+                    .invs
+                    .get(&inv)
+                    .unwrap();
+                pack.get(s).map(|i| i.obj) == Some(dyed)
+            })
+            .expect("the sword is in the pack");
+        client.if_button(2, BACKPACK, slot, dyed);
+        settle(engine, &mut client, 3);
+        let said = unequip_sword(engine, &mut client);
+        assert!(said.said("fused with the blade"), "{:?}", said.messages);
+        let before = xp(engine, &client, DEFENCE);
+        press(engine, &mut client, "interface_134:defence");
+        press(engine, &mut client, "interface_134:confirm");
+        settle(engine, &mut client, 3);
+        assert_eq!(xp(engine, &client, DEFENCE) - before, 100_000);
+        assert_eq!(count(engine, &client, "inv", "darklight"), 1);
+    });
+}
+
+/// After the quest: the 2013 transcript's post-quest line, and the sigil still chants.
+#[test]
+fn after_the_quest_jennifer_and_the_sigil() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "agrith_after");
+        set_bit(engine, &client, "agrith_quest", 125);
+        engine.harness_telejump(client.pid, 3553, 0, 4974);
+        settle(engine, &mut client, 5);
+        let nid = nid_of(engine, "agrith_jennifer").expect("Jennifer stands in the throne room");
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 20);
+        assert!(said.said("At least that's all over."), "{:?}", said.texts);
+        put(engine, &client, "inv", 0, "agrith_sigil");
+        let sigil = obj_id(engine, "agrith_sigil");
+        client.if_button(1, BACKPACK, 0, sigil);
+        let chant = converse(engine, &mut client, &["Caldar"; 5], 30);
+        assert!(chant.said("Caldar..."), "{:?}", chant.messages);
+    });
+}
+
+/// Darklight's special, Weaken: half the special energy, and the target's Defence drops.
+#[test]
+fn darklight_weakens() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = summon(engine, "agrith_weaken");
+        put(engine, &client, "worn", 3, "darklight");
+        settle(engine, &mut client, 2);
+        let nid = nid_of(engine, "agrith_naar").expect("called");
+        let def = rs_pack::types::NpcStat::Defence as usize;
+        let start = engine.get_npc_mut(nid).unwrap().npc.stats.levels[def];
+        let energy = engine.cache.varps.get_by_debugname("sa_energy").unwrap().id;
+        let mut spent = false;
+        let mut weakened = false;
+        for tick in 0..600 {
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+            if tick % 12 == 0 {
+                engine
+                    .harness_player_mut(client.pid)
+                    .unwrap()
+                    .vars
+                    .set(energy, VarValue::Int(1000));
+                press(engine, &mut client, "combat_side:sp_attack_button");
+                client.op_npc(2, nid);
+            }
+            engine.tick();
+            client.packets();
+            spent |= varp_named(engine, &client, "sa_energy") <= 600;
+            let Some(n) = engine.get_npc_mut(nid) else {
+                break;
+            };
+            n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 500;
+            if n.npc.stats.levels[def] < start {
+                weakened = true;
+                break;
+            }
+        }
+        assert!(spent, "the special used half the energy");
+        assert!(weakened, "Defence fell from {start}");
+    });
+}
