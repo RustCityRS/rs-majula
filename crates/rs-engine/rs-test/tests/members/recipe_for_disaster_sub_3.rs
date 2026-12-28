@@ -789,3 +789,322 @@ fn a_giant_crab_gives_its_meat() {
         );
     });
 }
+
+// ---- Part 4: the whole quest ----
+
+/// Stands the player on a free tile beside the first `debugname` npc; its nid.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) -> u16 {
+    let id = engine.cache.npcs.get_by_debugname(debugname).unwrap().id;
+    let (nid, x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{debugname} is spawned"));
+    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, y, 0x100 | 0x200000))
+        .expect("a tile beside the npc");
+    engine.harness_telejump(client.pid, sx, y, sz);
+    wait(engine, client, 3);
+    nid
+}
+
+fn wait(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.tick();
+        client.packets();
+    }
+}
+
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    varpbit_named(engine, client, "hundred_pirate_quest_var")
+}
+
+fn coord_of(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z(), c.y())
+}
+
+/// Adds `count` of `name` in the first empty backpack slot.
+fn give(engine: &mut Engine, client: &HarnessClient, name: &str, count: u32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj(engine, name);
+    let pack = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap();
+    let slot = (0..28).find(|&s| pack.get(s).is_none()).expect("room");
+    pack.set(slot, id, count);
+}
+
+/// Walks to the ground obj at `(x, z)` and takes it.
+fn take(engine: &mut Engine, client: &mut HarnessClient, name: &str, (x, z): (u16, u16)) {
+    let before = total(engine, client, name);
+    let id = obj(engine, name);
+    client.op_obj(3, x, z, id);
+    for _ in 0..80 {
+        wait(engine, client, 1);
+        if total(engine, client, name) > before {
+            return;
+        }
+    }
+    panic!("could not take {name} at {x},{z}; player at {:?}", coord_of(engine, client));
+}
+
+/// Fights the npc until `drop` lies where it fell, then takes it.
+fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: u16, drop: &str) {
+    {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for skill in [0, 1, 2, 3] {
+            player.stats.levels[skill] = 99;
+            player.stats.base_levels[skill] = 99;
+        }
+    }
+    let meat = obj(engine, drop);
+    let mut last = None;
+    for tick in 0..600 {
+        if let Some(n) = engine.get_npc_mut(nid) {
+            let c = n.npc.pathing.coord;
+            last = Some((c.x(), c.y(), c.z()));
+            let stats = &mut n.npc.stats.levels;
+            stats[NpcStat::Hitpoints as usize] = stats[NpcStat::Hitpoints as usize].min(1);
+            stats[NpcStat::Defence as usize] = 1;
+        }
+        {
+            // Full life points (varp 1240, bit 0 belongs to another).
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            let bit0 = player.vars.get(1240).as_int() & 1;
+            player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
+        }
+        if tick % 8 == 0 {
+            let mut p = ClientPacket::new();
+            p.p1_alt2(0).p2_alt3(nid as i32);
+            client.send(ClientProt::OpNpc2, &p.finish());
+        }
+        wait(engine, client, 1);
+        if let Some((x, y, z)) = last {
+            if engine
+                .zones
+                .zone(x, y.into(), z)
+                .is_some_and(|zone| zone.objs.iter().any(|o| o.id() == meat))
+            {
+                take(engine, client, drop, (x, z));
+                return;
+            }
+        }
+    }
+    panic!("no {drop} from npc {nid} at {last:?}; player at {:?}", coord_of(engine, client));
+}
+
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: u16,
+    choices: &[&str],
+) -> rs_test::talk::Transcript {
+    talk_to(client, nid);
+    let said = converse(engine, client, choices, 400);
+    wait(engine, client, 2);
+    said
+}
+
+/// One player, start to finish: Aris, the Cook, Murphy, the dive, the kelp,
+/// Nung, the mudskippers, the pen's crabs, back up the chain, the Cook again,
+/// the fishcake and Pete. One quest point and 4,000 xp.
+#[test]
+fn the_whole_quest_from_start_to_pete() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rfd_pete_full", 0);
+        set_varp_named(engine, &client, "cookquest", 2);
+        let skills = [COOKING, CRAFTING, FISHING, SMITHING];
+        let xp_before: i32 = skills.iter().map(|&s| xp(engine, &client, s)).sum();
+        let qp_before = qp(engine, &client);
+
+        // Aris, at Pete.
+        let pete = engine.cache.locs.get_by_debugname("hundred_pirate_base").unwrap().id;
+        client.op_loc(1, PETE.0, PETE.1, pete);
+        converse(engine, &mut client, &[], 80);
+        assert_eq!(stage(engine, &client), 10);
+
+        // The Cook's recipe.
+        let cook = beside(engine, &mut client, "cook");
+        talk(
+            engine,
+            &mut client,
+            cook,
+            &[
+                "Where do I get Ground Cod?",
+                "Where do I get Ground Kelp?",
+                "Where do I get Ground Giant",
+                "Where do I get Breadcrumbs?",
+                "Thanks!",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 15);
+
+        // Murphy: the crabs, then the fishbowl.
+        let murphy = beside(engine, &mut client, "murphy");
+        talk(engine, &mut client, murphy, &[]);
+        assert_eq!(stage(engine, &client), 20);
+        give(engine, &client, "fishbowl_empty", 1);
+        talk(engine, &mut client, murphy, &["Not just yet"]);
+        for gear in ["hundred_pirate_diving_helmet", "hundred_pirate_diving_backpack"] {
+            let slot = slot_of(engine, &client, gear);
+            let id = obj(engine, gear);
+            client.if_button(2, BACKPACK, slot, id);
+            wait(engine, &mut client, 3);
+            assert_eq!(total(engine, &client, gear), 0, "{gear} worn");
+        }
+        talk(engine, &mut client, murphy, &["Yes. Let's go diving"]);
+        wait(engine, &mut client, 4);
+        assert_eq!(coord_of(engine, &client), (2963, 9478, 1));
+
+        // Kelp, then five rocks off the sea bed.
+        op_loc1(engine, &mut client, "kelp_pickingpoint", KELP, 60);
+        assert_eq!(total(engine, &client, "hundred_pirate_kelp"), 1, "{:?}", coord_of(engine, &client));
+        for i in 0..5 {
+            take(engine, &mut client, "hundred_pirate_rock", (2947 + i, 9513));
+        }
+
+        // Nung asks for hides.
+        let nung = beside(engine, &mut client, "100_pirate_mogre_nung");
+        talk(engine, &mut client, nung, &[]);
+        assert_eq!(stage(engine, &client), 30);
+
+        // The mudskipper cave: five hides.
+        engine.harness_telejump(client.pid, 2949, 1, 9514);
+        wait(engine, &mut client, 3);
+        op_loc1(engine, &mut client, "seabed2_cavewall_mudskipper_caveentrancel", (2949, 9516), 30);
+        assert_eq!(coord_of(engine, &client), (2949, 9520, 1));
+        let skippers: Vec<u16> = {
+            let ids: Vec<_> = ["hundred_pirate_giant_mudskipper", "hundred_pirate_giant_mudskipper_2"]
+                .iter()
+                .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
+                .collect();
+            engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| ids.contains(&n.npc.uid.id()))
+                .map(|n| n.npc.uid.nid())
+                .take(5)
+                .collect()
+        };
+        assert_eq!(skippers.len(), 5);
+        for nid in skippers {
+            kill_and_take(engine, &mut client, nid, "hundred_pirate_mudskipper_hide");
+        }
+        assert_eq!(total(engine, &client, "hundred_pirate_mudskipper_hide"), 5);
+        op_loc1(engine, &mut client, "seabed2_cavewall_mudskipper_caveexitr", (2949, 9519), 60);
+        assert_eq!(coord_of(engine, &client), (2949, 9515, 1));
+
+        // Hides, then the needle and wire.
+        let nung = beside(engine, &mut client, "100_pirate_mogre_nung");
+        talk(engine, &mut client, nung, &[]);
+        assert_eq!(stage(engine, &client), 40);
+        give(engine, &client, "needle", 1);
+        give(engine, &client, "bronzecraftwire", 1);
+        give(engine, &client, "bronzecraftwire", 1);
+        give(engine, &client, "bronzecraftwire", 1);
+        talk(engine, &mut client, nung, &[]);
+        assert_eq!(stage(engine, &client), 50);
+
+        // The pen: in through the door, a crab, out again.
+        engine.harness_telejump(client.pid, 2974, 1, 9513);
+        wait(engine, &mut client, 3);
+        let doorl = engine.cache.locs.get_by_debugname("pen_wall_doorl").unwrap().id;
+        client.op_loc(1, 2974, 9514, doorl);
+        converse(engine, &mut client, &[], 200);
+        wait(engine, &mut client, 6);
+        assert_eq!(coord_of(engine, &client), (2974, 9515, 1));
+        let crab = beside(engine, &mut client, "hundred_pirate_giant_crab");
+        kill_and_take(engine, &mut client, crab, "hundred_pirate_giant_crab_meat");
+        op_loc1(engine, &mut client, "pen_wall_doorl", (2974, 9514), 60);
+        assert_eq!(coord_of(engine, &client), (2974, 9513, 1));
+
+        // Drop the rocks and climb the chain.
+        while total(engine, &client, "hundred_pirate_rock") > 0 {
+            let slot = slot_of(engine, &client, "hundred_pirate_rock");
+            let rock = obj(engine, "hundred_pirate_rock");
+            client.if_button(8, BACKPACK, slot, rock);
+            wait(engine, &mut client, 3);
+        }
+        engine.harness_telejump(client.pid, ANCHOR.0, 1, ANCHOR.1 + 1);
+        wait(engine, &mut client, 3);
+        op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 30);
+        assert_eq!(coord_of(engine, &client).2, 0);
+
+        // Grind and slice.
+        for item in ["pestle_and_mortar", "knife", "raw_cod", "bread"] {
+            give(engine, &client, item, 1);
+        }
+        for (tool, on) in [
+            ("pestle_and_mortar", "raw_cod"),
+            ("pestle_and_mortar", "hundred_pirate_kelp"),
+            ("pestle_and_mortar", "hundred_pirate_giant_crab_meat"),
+            ("knife", "bread"),
+        ] {
+            let (a, b) = (slot_of(engine, &client, tool), slot_of(engine, &client, on));
+            use_item(engine, &mut client, (a, tool), (b, on));
+        }
+
+        // The Cook again, with all four.
+        let cook = beside(engine, &mut client, "cook");
+        talk(engine, &mut client, cook, &[]);
+        assert_eq!(stage(engine, &client), 60);
+
+        // Combine, cook, and feed Pete.
+        let a = slot_of(engine, &client, "hundred_pirate_ground_cod");
+        let b = slot_of(engine, &client, "hundred_pirate_ground_kelp");
+        use_item(
+            engine,
+            &mut client,
+            (a, "hundred_pirate_ground_cod"),
+            (b, "hundred_pirate_ground_kelp"),
+        );
+        let raw = obj(engine, "hundred_pirate_raw_fishcake");
+        let slot = slot_of(engine, &client, "hundred_pirate_raw_fishcake");
+        engine.harness_telejump(client.pid, 3211, 0, 3214);
+        wait(engine, &mut client, 3);
+        client.op_loc_t(RANGE.1, RANGE.2, TypeId::from(RANGE.0), BACKPACK, slot, raw);
+        wait(engine, &mut client, 20);
+        assert_eq!(total(engine, &client, "hundred_pirate_fishcake"), 1);
+        engine.harness_telejump(client.pid, PETE.0 + 1, 0, PETE.1);
+        wait(engine, &mut client, 3);
+        let slot = slot_of(engine, &client, "hundred_pirate_fishcake");
+        let cake = obj(engine, "hundred_pirate_fishcake");
+        client.op_loc_t(PETE.0, PETE.1, pete, BACKPACK, slot, cake);
+        converse(engine, &mut client, &[], 80);
+        wait(engine, &mut client, 10);
+
+        assert_eq!(stage(engine, &client), 110);
+        assert_eq!(qp(engine, &client) - qp_before, 1);
+        let xp_after: i32 = skills.iter().map(|&s| xp(engine, &client, s)).sum();
+        // The engine counts xp in tenths.
+        assert_eq!(xp_after - xp_before, 40_000);
+    });
+}
+
+/// A player who makes the fishcake before going back to the Cook is not
+/// stuck: with it in the pack the Cook's talk reaches the cook-ready stage.
+#[test]
+fn the_cook_with_a_fishcake_made_early() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_cook(engine, "rfd_cook_early", 50);
+        hold(engine, &client, &["hundred_pirate_raw_fishcake"]);
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &[], 400);
+        assert!(said.said("cooked those up"), "{said:?}");
+        assert_eq!(stage(engine, &client), 60);
+    });
+}
