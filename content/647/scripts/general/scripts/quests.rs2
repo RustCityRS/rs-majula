@@ -427,6 +427,9 @@ if (%motwl_main = ^motwl_complete) {
 if (%eaglepeak_quest = ^eagles_peak_complete) {
     $questpoints = add($questpoints, ^eagles_peak_questpoints);
 }
+if (%surok_quest = ^surok_complete) {
+    $questpoints = add($questpoints, ^surok_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
