@@ -564,7 +564,7 @@ fn use_on_npc(
     let mut p = ClientPacket::new();
     p.p2_alt2(obj.int())
         .p2_alt2(slot)
-        .p2_alt1(nid as i32)
+        .p2_alt1(nid.int())
         .p4_alt3(BACKPACK)
         .p1_alt2(0);
     client.send(ClientProt::OpNpcT, &p.finish());
