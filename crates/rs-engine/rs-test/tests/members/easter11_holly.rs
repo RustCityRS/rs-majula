@@ -558,9 +558,12 @@ fn completing_holly_gives_the_crown_and_the_emote() {
             .map(|(_, t)| t)
             .collect();
         for line in [
-            "You have completed Holly!",
-            "A Sunbeam crown.",
-            "The Invoke Spring emote.",
+            "You have completed Holly.",
+            "A sunbeam crown",
+            "Invoke Spring emote",
+            "Members can speak to the",
+            "Queen of Snow to earn an",
+            "icicle crown.",
         ] {
             assert!(
                 texts.iter().any(|t| t.contains(line)),
