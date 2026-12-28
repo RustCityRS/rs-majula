@@ -273,6 +273,10 @@ fn the_dummy_teaches_darrens_lines_in_order() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, 5, 1, &[]);
+        // The guild cellar has a copy a map square; go to the one the trapdoor leads to.
+        engine.harness_telejump(client.pid, DUMMY.0 - 1, 0, DUMMY.1);
+        engine.tick();
+        client.packets();
         // Below Thieving 5 nothing is said and the step stays.
         loc_op(engine, &mut client, 3, DUMMY, "thigui_dummy_mk1");
         let early = converse(engine, &mut client, &[], 20);
@@ -282,19 +286,7 @@ fn the_dummy_teaches_darrens_lines_in_order() {
         set_thieving(engine, &client, 5);
         loc_op(engine, &mut client, 3, DUMMY, "thigui_dummy_mk1");
         let first = converse(engine, &mut client, &["What can you teach me?"], 40);
-        let player = engine.harness_player(client.pid).unwrap();
-        assert!(
-            first.said("That was very nicely done"),
-            "{:?} {:?} {:?} at {},{} xp {} level {} humble {}",
-            first.texts,
-            early.messages,
-            first.messages,
-            player.pathing.coord.x(),
-            player.pathing.coord.z(),
-            player.stats.xp[THIEVING],
-            player.stats.levels[THIEVING],
-            var(engine, &client, "thigui_humble")
-        );
+        assert!(first.said("That was very nicely done"), "{:?}", first.texts);
         assert_eq!(var(engine, &client, "thigui_humble"), 3, "picked");
 
         for line in [
