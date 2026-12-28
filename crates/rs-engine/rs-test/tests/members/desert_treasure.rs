@@ -163,38 +163,6 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-/// What an op shows: a short look first (an op that only writes to the chat must not idle the
-/// client out), then the boxes, taking `choices`.
-fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    let mut first: Vec<String> = Vec::new();
-    let mut chat: Vec<String> = Vec::new();
-    for _ in 0..12 {
-        engine.tick();
-        let packets = client.packets();
-        first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
-        chat.extend(
-            HarnessClient::game_messages(&packets)
-                .into_iter()
-                .map(|(_, m)| m),
-        );
-        if !first.is_empty() {
-            break;
-        }
-    }
-    let mut t = Conversation {
-        messages: chat,
-        ..Default::default()
-    };
-    if !first.is_empty() {
-        let more = converse(engine, client, choices, 400);
-        assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-        first.extend(more.texts);
-        t.messages.extend(more.messages);
-    }
-    t.texts = first;
-    t
-}
-
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
         "obj" => &engine.cache.objs.debugnames,
@@ -384,7 +352,13 @@ fn desert_treasure_research_chain_runs_from_etchings_to_the_diamonds() {
         // Reading it.
         let primer = id(engine, "obj", "four_diamonds_translation_primer");
         client.if_button(1, BACKPACK, 0, primer);
-        let t = shown(engine, &mut client, &[]);
+        // A book is no chat box: a few ticks, not a conversation.
+        let mut t = Conversation::default();
+        for _ in 0..3 {
+            engine.tick();
+            t.texts
+                .extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+        }
         says(&t, &["rough translation of the stone tablet"]);
         engine.harness_close_modal(client.pid);
         settle(engine, &mut client, 3);
