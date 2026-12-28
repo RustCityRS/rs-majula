@@ -33,6 +33,8 @@ const FIREMAKING: usize = 11;
 const STARTED: i32 = 1;
 const SPOKEN_HOLGART: i32 = 2;
 const BOAT_REPAIRED: i32 = 3;
+const SPOKEN_KENNITH: i32 = 4;
+const SAILED_KENT: i32 = 5;
 const SPOKEN_KENT: i32 = 6;
 const LIT_TORCH: i32 = 7;
 const KENNITH_NEEDS_ESCAPE: i32 = 8;
@@ -319,7 +321,8 @@ fn op_loc(
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
-    for _ in 0..12 {
+    // Long enough for the server to walk the player to the target first.
+    for _ in 0..40 {
         engine.cycle();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -560,4 +563,182 @@ fn caroline_rewards_the_quest() {
         assert!(lines.contains("QUEST COMPLETE!"), "{lines}");
         no_errors(engine);
     });
+}
+
+/// Walks there with a click on the ground: closed doors and walls stop it.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
+    client.move_gameclick(to.0, to.1);
+    for _ in 0..80 {
+        if coord(engine, client) == to {
+            break;
+        }
+        engine.cycle();
+    }
+    client.packets();
+    assert_eq!(coord(engine, client), to, "walked there");
+}
+
+/// Talk-to from where the player stands: the server walks them to the npc.
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let level = level_of(engine, client);
+    let (px, pz) = coord(engine, client);
+    let nid = npcs(engine, npc)
+        .into_iter()
+        .filter(|n| n.3 == level)
+        .min_by_key(|n| n.1.abs_diff(px).max(n.2.abs_diff(pz)))
+        .unwrap_or_else(|| panic!("{npc} is spawned on level {level}"))
+        .0;
+    talk_to(client, nid);
+    let t = shown(engine, client, choices);
+    settle(engine, client, 6);
+    t
+}
+
+/// Open on a door of the platform, from the tile on one side of it to the other.
+fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
+    let was = coord(engine, client);
+    op_loc(engine, client, 1, "slug2_village_poordoor", at, &[]);
+    settle(engine, client, 8);
+    assert_ne!(coord(engine, client).0, was.0, "through the door at {at:?}");
+}
+
+/// Take on a ground obj, walking to it.
+fn take(engine: &mut Engine, client: &mut HarnessClient, obj: &str, (x, z): (u16, u16)) {
+    let o = id(engine, "obj", obj);
+    client.op_obj(3, x, z, o);
+    settle(engine, client, 40);
+    assert_eq!(held(engine, client, obj), 1, "took {obj} at ({x}, {z})");
+}
+
+fn climb(engine: &mut Engine, client: &mut HarnessClient, loc: &str, level: u8) {
+    op_loc(engine, client, 1, loc, LADDER, &[]);
+    settle(engine, client, 40);
+    assert_eq!(level_of(engine, client), level, "climbed {loc}");
+}
+
+/// The ground floor doors (Bailey's room) and the upper one (Kennith's room).
+const BAILEY_DOOR: (u16, u16) = (2768, 3276);
+const KENNITH_DOOR: (u16, u16) = (2767, 3285);
+/// 289's spawns: the broken glass in Bailey's room and the damp sticks by the ladder.
+const GLASS: (u16, u16) = (2765, 3278);
+const STICKS: (u16, u16) = (2784, 3289);
+
+/// The whole quest as a player does it, from Caroline to her reward: no stage set by hand,
+/// every stage through the spawned npcs, the doors, the ladder, the ground items, the wall
+/// and the crane. Only the walks across country and the swamp paste are given.
+#[test]
+fn the_whole_quest_plays_through() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ss_whole", 0);
+        set_level(engine, &client, FIREMAKING, 30);
+        let fishing = xp(engine, &client, FISHING);
+        let qp = var(engine, &client, "qp");
+        let stage = |engine: &Engine, client: &HarnessClient| var(engine, client, "seaslugquest");
+
+        talk_near(
+            engine,
+            &mut client,
+            "caroline_multi",
+            &["I suppose so, how do I get there?"],
+        );
+        assert_eq!(stage(engine, &client), STARTED);
+        give(engine, &client, 0, "swamppaste");
+        talk_near(engine, &mut client, "holgartland", &["Okay, lets do it."]);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord(engine, &client), PLATFORM);
+        assert_eq!(stage(engine, &client), BOAT_REPAIRED);
+
+        // Up to Kennith: no torch is needed yet.
+        climb(engine, &mut client, "seaslug_ladder", 1);
+        open_door(engine, &mut client, KENNITH_DOOR);
+        talk(engine, &mut client, "kennith", &[]);
+        assert_eq!(stage(engine, &client), SPOKEN_KENNITH);
+        open_door(engine, &mut client, KENNITH_DOOR);
+        climb(engine, &mut client, "seaslug_ladder_top", 0);
+
+        // Holgart rows to Kent's island and back.
+        talk(engine, &mut client, "slug2_holgart_jeb", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(stage(engine, &client), SAILED_KENT);
+        talk(engine, &mut client, "kent", &[]);
+        settle(engine, &mut client, 10);
+        assert_eq!(stage(engine, &client), SPOKEN_KENT);
+        talk(engine, &mut client, "holgartsunkboat", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord(engine, &client), PLATFORM);
+
+        // Bailey's torch, the glass and the sticks.
+        open_door(engine, &mut client, BAILEY_DOOR);
+        talk(engine, &mut client, "bailey", &[]);
+        assert_eq!(held(engine, &client, "torch_unlit"), 1);
+        take(engine, &mut client, "broken_glass", GLASS);
+        open_door(engine, &mut client, BAILEY_DOOR);
+        take(engine, &mut client, "damp_sticks", STICKS);
+        use_on(engine, &mut client, "broken_glass", "damp_sticks");
+        assert_eq!(held(engine, &client, "dry_sticks"), 1);
+        for _ in 0..80 {
+            if stage(engine, &client) == LIT_TORCH {
+                break;
+            }
+            use_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 2);
+        }
+        assert_eq!(stage(engine, &client), LIT_TORCH);
+        assert_eq!(held(engine, &client, "torch_lit"), 1);
+
+        // Kennith refuses; the loose wall; he asks how to get down.
+        climb(engine, &mut client, "seaslug_ladder", 1);
+        open_door(engine, &mut client, KENNITH_DOOR);
+        talk(engine, &mut client, "kennith", &[]);
+        assert_eq!(stage(engine, &client), KENNITH_NEEDS_ESCAPE);
+        open_door(engine, &mut client, KENNITH_DOOR);
+        op_loc(engine, &mut client, 1, "slug_breakable_panel", PANEL, &[]);
+        settle(engine, &mut client, 30);
+        assert_eq!(stage(engine, &client), PANEL_OPENED);
+        open_door(engine, &mut client, KENNITH_DOOR);
+        talk(engine, &mut client, "kennith", &[]);
+        assert_eq!(stage(engine, &client), NEED_KENNITH_PATH);
+        open_door(engine, &mut client, KENNITH_DOOR);
+
+        walk(engine, &mut client, (CRANE.0, CRANE.1 + 3));
+        op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
+        settle(engine, &mut client, 20);
+        assert_eq!(stage(engine, &client), SAVED_KENNITH);
+
+        climb(engine, &mut client, "seaslug_ladder_top", 0);
+        talk(engine, &mut client, "slug2_holgart_jeb", &[]);
+        settle(engine, &mut client, 6);
+        assert_ne!(coord(engine, &client), PLATFORM);
+        talk_near(engine, &mut client, "caroline_multi", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(var(engine, &client, "qp") - qp, 1);
+        assert_eq!(xp(engine, &client, FISHING) - fishing, 71_750);
+        assert_eq!(held(engine, &client, "bigoysterpearls"), 1);
+        no_errors(engine);
+    });
+}
+
+/// Use one backpack obj on another (`IfButtonT`).
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) {
+    let (us, ts) = (
+        slot_of(engine, client, used),
+        slot_of(engine, client, target),
+    );
+    let (uo, to) = (id(engine, "obj", used), id(engine, "obj", target));
+    let mut p = ClientPacket::new();
+    p.p4(BACKPACK)
+        .p2_alt1(ts)
+        .p2_alt1(us)
+        .p2_alt2(uo.int())
+        .p4_alt1(BACKPACK)
+        .p2(to.int());
+    client.send(ClientProt::IfButtonT, &p.finish());
+    settle(engine, client, 6);
 }
