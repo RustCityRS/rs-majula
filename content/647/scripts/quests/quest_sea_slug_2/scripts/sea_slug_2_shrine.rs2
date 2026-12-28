@@ -21,28 +21,23 @@ if (%slug2_main = ^slug2_shrine_task) {
     ~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
 }
 
-// The opening is in the wall of mapsquare 36,79 at (16,48): through it is the passage east of it.
+// The hidden entrance is in the ruin's dungeon (l42_151: 13,24); the passage to the doors starts at
+// the cave entrance of mapsquare 36,79 (18,48), walked from its east side: every tile west of it is
+// blocked in m36_79. Unsourced: the two landing tiles (the walkable tile beside each loc), and that
+// the Savant speaks on arrival.
 [oploc1,slug2_dungeon_door_open]
-if (coordx(coord) < coordx(loc_coord)) {
-    p_telejump(movecoord(coord, 2, 0, 0));
-    return;
+p_telejump(0_36_79_19_48);
+// "Getting close to the imposing doors": the Savant asks for a scan.
+if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_savant_scan = 0 & %slug2_doorscan = 0) {
+    %slug2_savant_scan = 1;
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, hang on a second.");
+    ~chatplayer("<p,quiz>What's the problem?");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The markings on that door look familiar. Can you take a scan for me please?");
+    ~chatplayer("<p,happy>I'll get right on it.");
 }
-p_telejump(movecoord(coord, -2, 0, 0));
 
-// The passage to the doors. "Getting close to the imposing doors": the Savant asks for a scan.
 [oploc1,slug2_cave_entrance]
-if (coordx(coord) < coordx(loc_coord)) {
-    p_telejump(movecoord(coord, 2, 0, 0));
-    if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_savant_scan = 0 & %slug2_doorscan = 0) {
-        %slug2_savant_scan = 1;
-        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>Player, hang on a second.");
-        ~chatplayer("<p,quiz>What's the problem?");
-        ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>The markings on that door look familiar. Can you take a scan for me please?");
-        ~chatplayer("<p,happy>I'll get right on it.");
-    }
-    return;
-}
-p_telejump(movecoord(coord, -2, 0, 0));
+p_telejump(0_42_151_12_24);
 
 // The Agility shortcut ("Climb-through", a loc two wide): no level or XP is sourced.
 [oploc1,slug2_cave_wall_shortcut]

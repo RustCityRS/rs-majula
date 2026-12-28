@@ -420,7 +420,8 @@ fn oniall_wants_all_three_people_spoken_to_before_the_report() {
 
 // The shrine, the imposing doors, the dead sea slug and Jorral (part 3). The cave tile is 2011's
 // mapsquare (36,79); the dungeon's hidden wall is in (42,151).
-const WALL: (u16, u16) = (36 * 64 + 16, 79 * 64 + 48);
+// The hidden entrance, in the ruin's dungeon; the player stands west of it.
+const WALL: (u16, u16) = (42 * 64 + 13, 151 * 64 + 24);
 const PASSAGE: (u16, u16) = (36 * 64 + 18, 79 * 64 + 48);
 const DOORS: (u16, u16) = (36 * 64 + 44, 79 * 64 + 37);
 const BESIDE_DOORS: (u16, u16) = (36 * 64 + 46, 79 * 64 + 36);
@@ -479,8 +480,8 @@ fn pushing_the_wall_before_the_task_finds_nothing() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ASKED_PEOPLE, true);
-        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
-        let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        let t = use_loc(engine, &mut client, "slug2_hidden_entrance", WALL);
         assert!(t.messages.iter().any(|m| m.contains("It looks a bit odd, but not immediately interesting.")), "{:?}", t.messages);
         assert_eq!(slug2_bits(engine, &client, 14, 1), 0);
         assert_eq!(main_stage(engine, &client), ASKED_PEOPLE);
@@ -493,8 +494,8 @@ fn pushing_the_wall_after_the_task_opens_it() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", SHRINE_TASK, true);
-        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
-        let t = use_loc(engine, &mut client, "slug2_dungeon_door_close", WALL);
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        let t = use_loc(engine, &mut client, "slug2_hidden_entrance", WALL);
         assert!(t.messages.iter().any(|m| m.contains("The wall creaks open to reveal a hidden entrance!")), "{:?}", t.messages);
         assert_eq!(slug2_bits(engine, &client, 14, 1), 1);
         assert_eq!(main_stage(engine, &client), ENTERED);
@@ -503,28 +504,30 @@ fn pushing_the_wall_after_the_task_opens_it() {
 }
 
 #[test]
-fn the_open_hidden_entrance_leads_to_the_other_section() {
+fn the_open_hidden_entrance_leads_to_the_passage_and_the_savant_asks_for_a_scan() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
         set_var(engine, &client, "quest_slug2", ENTERED | (1 << 14));
-        jump(engine, &mut client, (WALL.0 + 1, WALL.1));
-        use_loc(engine, &mut client, "slug2_dungeon_door_open", WALL);
+        jump(engine, &mut client, (WALL.0 - 1, WALL.1));
+        let t = use_loc(engine, &mut client, "slug2_hidden_entrance", WALL);
         let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert_eq!((coord.x(), coord.z()), (WALL.0 - 1, WALL.1), "{coord:?}");
+        assert_eq!((coord.x(), coord.z()), (PASSAGE.0 + 1, PASSAGE.1), "{coord:?}");
+        assert!(t.said("The markings on that door look familiar."), "{:?}", t.texts);
+        assert_eq!(slug2_bits(engine, &client, 10, 1), 1);
         no_errors(engine);
     });
 }
 
 #[test]
-fn walking_up_the_passage_the_savant_asks_for_a_scan() {
+fn the_cave_entrance_leads_back_to_the_ruin_dungeon() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
-        jump(engine, &mut client, (PASSAGE.0 - 1, PASSAGE.1));
-        let t = use_loc(engine, &mut client, "slug2_cave_entrance", PASSAGE);
-        assert!(t.said("The markings on that door look familiar."), "{:?}", t.texts);
-        assert_eq!(slug2_bits(engine, &client, 10, 1), 1);
+        jump(engine, &mut client, (PASSAGE.0 + 1, PASSAGE.1));
+        use_loc(engine, &mut client, "slug2_cave_entrance", PASSAGE);
+        let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((coord.x(), coord.z()), (WALL.0 - 1, WALL.1), "{coord:?}");
         no_errors(engine);
     });
 }
@@ -548,7 +551,7 @@ fn scanning_far_from_the_doors_asks_to_get_closer() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ENTERED, true);
-        jump(engine, &mut client, (PASSAGE.0 - 1, PASSAGE.1));
+        jump(engine, &mut client, (PASSAGE.0 + 1, PASSAGE.1));
         let t = scan(engine, &mut client);
         assert!(t.messages.iter().any(|m| m.contains("You need to get closer to the doors for the scan to work.")), "{:?}", t.messages);
         assert_eq!(main_stage(engine, &client), ENTERED);
@@ -1107,15 +1110,14 @@ fn a_failed_shaping_breaks_the_essence() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = shaper(engine, "slug2_page3", true, true, "blankrune");
-        let mut made = 0;
-        for _ in 0..60 {
+        // `made` counts the successes before the first failure.
+        for made in 0..60 {
             let said = shape_once(engine, &mut client, "slug2_page3", 2);
             if said.iter().any(|m| m == "You attempt to craft the stone but fail, destroying the essence.") {
                 assert_eq!(carried(engine, &client, "slug2_rune_mind_blank"), made);
                 no_errors(engine);
                 return;
             }
-            made += 1;
         }
         panic!("60 shapings never failed");
     });
@@ -1152,7 +1154,8 @@ fn shaping_needs_essence_chisel_and_commorb() {
 }
 
 /// (rune, altar loc, altar x z, a tile inside its temple)
-const ALTARS: [(&str, &str, (u16, u16), (u16, u16)); 5] = [
+type Altar = (&'static str, &'static str, (u16, u16), (u16, u16));
+const ALTARS: [Altar; 5] = [
     ("air", "air_altar", (2843, 4833), (2841, 4830)),
     ("mind", "mind_altar", (2785, 4840), (2793, 4829)),
     ("water", "water_altar", (3483, 4835), (3494, 4832)),
