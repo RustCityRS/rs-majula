@@ -21,7 +21,7 @@ if (~motwl_on_ice(coord) = false) {
     return;
 }
 // 2011: "The circular patches on the floor will also stop you from sliding" (RuneHQ, May 15, 2011).
-if (loc_find(coord, motwl_ice_cave_platform) = true) {
+if (~motwl_snow_patch(coord) = true) {
     return;
 }
 def_int $dx = calc(coordx(coord) - $from / 16384);
@@ -50,7 +50,7 @@ while ($steps < ^motwl_slide_max) {
     } else {
         $dest = $next;
         $steps = calc($steps + 1);
-        if (loc_find($dest, motwl_ice_cave_platform) = true) {
+        if (~motwl_snow_patch($dest) = true) {
             $steps = ^motwl_slide_max;
         }
     }
@@ -66,6 +66,33 @@ p_walk($dest);
 // The Land of Snow's ice (map square 32_90) and the caves' floor (map square 31_89), both levels.
 [proc,motwl_on_ice](coord $c)(boolean)
 return(inzone(0_32_90_0_0, 1_32_90_63_63, $c) | inzone(0_31_89_0_0, 1_31_89_63_63, $c));
+
+// The caves' circular snow patches, where the map places motwl_ice_cave_platform. The loc is
+// active=no, so the server does not keep it and loc_find cannot see it.
+[proc,motwl_snow_patch](coord $c)(boolean)
+switch_coord ($c) {
+    case 0_31_89_1_6 : return(true);
+    case 0_31_89_1_22 : return(true);
+    case 0_31_89_12_23 : return(true);
+    case 0_31_89_17_6 : return(true);
+    case 0_31_89_17_23 : return(true);
+    case 0_31_89_18_14 : return(true);
+    case 0_31_89_18_26 : return(true);
+    case 0_31_89_19_20 : return(true);
+    case 0_31_89_21_28 : return(true);
+    case 0_31_89_22_21 : return(true);
+    case 0_31_89_23_18 : return(true);
+    case 0_31_89_24_25 : return(true);
+    case 0_31_89_27_20 : return(true);
+    case 0_31_89_28_29 : return(true);
+    case 0_31_89_29_17 : return(true);
+    case 0_31_89_30_21 : return(true);
+    case 0_31_89_33_6 : return(true);
+    case 0_31_89_49_6 : return(true);
+    case 0_31_89_60_1 : return(true);
+    case 0_31_89_62_12 : return(true);
+    case default : return(false);
+}
 
 // Armed wherever the player enters or logs in on the ice.
 [proc,motwl_slide_arm]
