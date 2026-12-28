@@ -43,8 +43,7 @@ switch_int(%soulbane_prog) {
 
 [oploc1,soulbane_falloff2_rope_multi]
 if (%soulbane_prog = ^souls_bane_not_started) {
-    mes("You must speak to Launa first.");
-    return;
+    return; // no refusal line is sourced
 }
 // Wiki 517232: "Take a rope and use it on the rift, then climb down into the rift."
 if (%soulbane_riftrope_pres = 0) {
@@ -54,8 +53,7 @@ if (%soulbane_riftrope_pres = 0) {
 
 [oplocu,soulbane_falloff2_rope_multi]
 if (%soulbane_prog = ^souls_bane_not_started) {
-    mes("You must speak to Launa first.");
-    return;
+    return; // no refusal line is sourced
 }
 // Whether the rope is consumed is unsourced (For-Tyler list); it is taken here.
 if (last_useitem = rope & %soulbane_riftrope_pres = 0) {
