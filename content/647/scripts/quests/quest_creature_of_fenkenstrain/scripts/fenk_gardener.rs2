@@ -24,6 +24,13 @@ if (%fenk_quest < ^fenk_started) {
 if (inv_total(worn, amulet_of_ghostspeak) < 1) {
     return;
 }
+// "Post-Quest Dialogue".
+if (%fenk_quest = ^fenk_complete) {
+    ~chatplayer("<p,neutral>How are you?");
+    ~chatnpc("<p,neutral>Same as ever, mate, just getting' on with it regardless.");
+    ~chatplayer("<p,neutral>Good for you...err...mate.");
+    return;
+}
 if (%fenk_gardener_directions = 1) {
     @fenk_gardener_leading;
 }

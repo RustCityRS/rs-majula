@@ -1,0 +1,129 @@
+// The tower, Lord Rologarth, the Ring of Charos and the quest's end. Every spoken line is
+// Transcript:Creature_of_Fenkenstrain, runescape.wiki oldid=12401228 ("Right and Wrong", "The
+// Truth Exposed", "Out of His Mind", "Post-Quest Dialogue"), with plain ASCII dashes and ellipses.
+// No source found: any chathead expression, so every line is neutral.
+
+// The tower's door needs the key Fenkenstrain hands over (wiki "Creature of Fenkenstrain",
+// oldid=526999). No source found: the locked line; it is the shed door's.
+[oploc1,fenk_tower_door]
+if (inv_total(inv, fenk_tower_key) < 1) {
+    mes("The door is locked.");
+    return;
+}
+~open_door(500);
+
+// "Right and Wrong".
+[label,fenk_right_and_wrong]
+~chatplayer("<p,neutral>So did it work, then?");
+~chatnpc("<p,neutral>Yes, I'm afraid it did, <displayname> - all too well.");
+~chatplayer("<p,neutral>I can't see it anywhere.");
+~chatnpc("<p,neutral>I tricked it into going up to the Tower, and there it remains, imprisoned.");
+~chatplayer("<p,neutral>So the creature wasn't all you'd hoped, then?");
+~chatnpc("<p,neutral>...oh, what have I done...");
+~chatplayer("<p,neutral>Oh, I see, we're developing a sense of right and wrong now are we? Bit late for that, I'd say.");
+~chatnpc("<p,neutral>I have no control over it! It's coming to get me!");
+~chatplayer("<p,neutral>What do you want me to do about it?");
+~chatnpc("<p,neutral>Destroy it!!! Take the key to the Tower and take back the life I never should have granted!!!");
+inv_add(inv, fenk_tower_key, 1);
+%fenk_quest = ^fenk_tower_key_given;
+~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+
+// "Talking to him again". No source found: getting a lost key back; he hands another over with
+// no line of its own.
+[label,fenk_have_you_destroyed_it]
+~chatnpc("<p,neutral>So have you destroyed it?!?");
+~chatplayer("<p,neutral>Not yet.");
+~chatnpc("<p,neutral>Please, hurry - save me!!!");
+if (inv_total(inv, fenk_tower_key) < 1 & inv_total(bank, fenk_tower_key) < 1) {
+    inv_add(inv, fenk_tower_key, 1);
+}
+
+// "Out of His Mind".
+[label,fenk_out_of_his_mind]
+~chatnpc("<p,neutral>So have you destroyed it?!?");
+~chatplayer("<p,neutral>Never, now that he has told me the truth!");
+~chatnpc("<p,neutral>Oh my, oh my, this is exactly what I feared! Why did you have to pick Rologarth's brain of all brains?!?");
+~chatplayer("<p,neutral>I'm through working for you.");
+~chatnpc("<p,neutral>No! I refuse to release you! You must help me build another creature to destroy this dreadful mistake!!");
+
+[opnpc1,fenk_creature]
+switch_int (%fenk_quest) {
+    case ^fenk_tower_key_given : @fenk_truth_exposed;
+    case ^fenk_truth_heard : @fenk_stop_the_experiments;
+    case default : return;
+}
+
+// "The Truth Exposed".
+[label,fenk_truth_exposed]
+~chatplayer("<p,neutral>I am commanded to destroy you, creature!");
+~chatnpc("<p,neutral>Oh that's *hic* not very *hic* nice...");
+~chatplayer("<p,neutral>Are you feeling okay?");
+~chatnpc("<p,neutral>Abso *hic* lutely. Never *buuurrp* better.");
+~chatplayer("<p,neutral>You don't look very dangerous.");
+~chatnpc("<p,neutral>How *hic* do I look?");
+~chatplayer("<p,neutral>You really don't know, do you? Have a look for yourself.");
+~mesbox("The creature stumbles over towards the mirror, focuses upon his reflection and...");
+~chatnpc("<p,neutral>AAAAARRGGGGHHHH!");
+~mesbox("The creature becomes instantly sober, horror all too evident in his undead eyes.");
+~chatplayer("<p,neutral>I'm sorry. I suppose I'm partially to blame for this.");
+~chatnpc("<p,neutral>No - it was him I wager - Fenkenstrain - wasn't it? He's brought me back to life!");
+~chatplayer("<p,neutral>Who are - were - you?");
+~chatnpc("<p,neutral>I was Rologarth, Lord of the North Coast - this castle was once mine. Fenkenstrain was the castle doctor.");
+~chatplayer("<p,neutral>So the castle wasn't really abandoned when he found it?");
+~chatnpc("<p,neutral>Is that what he told you? No, no, this castle was once full of people and life. Fenkenstrain advised me to sell them to the vampyres, which - I am sad to say - I did.");
+~chatplayer("<p,neutral>I found your brain in a jar in Canifis, so he must have sold you too.");
+~chatnpc("<p,neutral>Of that I will not speak. There lie memories that should rest with the dead, the living unable to bear them.");
+~chatplayer("<p,neutral>That's it - I'm leaving this dreadful place, whether I get paid or not. Is there anything I can do for you before I leave?");
+~chatnpc("<p,neutral>Only one - please stop Fenkenstrain from carrying on his experiments, once and for all, so that no other poor soul has to endure suffering such as that of my people and I.");
+%fenk_quest = ^fenk_truth_heard;
+~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+
+[label,fenk_stop_the_experiments]
+~chatplayer("<p,neutral>Do you know how I can stop Fenkenstrain's experiments?");
+~chatnpc("<p,neutral>Take the Ring of Charos from him.");
+~chatplayer("<p,neutral>What is this ring?");
+~chatnpc("<p,neutral>It was my birthright, passed down to me through the ages, its origin forgotten. The Ring of Charos has many powers, but Fenkenstrain has bent them to his own evil purposes.");
+~chatnpc("<p,neutral>Without the power of the ring, he will not be able to raise the dead from their sleep. It has one other, extremely important use - it confuses the werewolves' senses, making them believe that they smell one of their own kind. Without the ring, Fenkenstrain will be at their mercy.");
+
+// The ring is picked from Fenkenstrain's pocket once Rologarth has told the truth, with 25
+// Thieving (wiki oldid=526999). The scroll's message and reward lines are the wiki's picture of
+// it, "Creature of Fenkenstrain Reward.png". No source found: a chance of failing (it always
+// works), the line under 25 Thieving (he only says what he says before), any line for the pick.
+[label,fenk_pickpocket]
+if (%fenk_quest >= ^fenk_complete) {
+    return;
+}
+if (%fenk_quest < ^fenk_truth_heard | stat(thieving) < 25) {
+    ~chatnpc("<p,neutral>What do you think you're doing???");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+anim(human_pickpocket, 0);
+p_delay(1);
+inv_add(inv, ring_of_charos, 1);
+stat_advance(thieving, 10000);
+%fenk_quest = ^fenk_complete;
+~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
+~send_quest_complete2(^questlist_fenk, ring_of_charos, 250, ^fenk_questpoints, "You have completed Creature of Fenkenstrain!", "Ring of Charos|1000 Thieving XP");
+
+// "Post-Quest Dialogue".
+[opnpc1,fenk_creature_released]
+if (%fenk_quest < ^fenk_complete) {
+    return;
+}
+~chatnpc("<p,neutral>How goes it, friend?");
+~chatplayer("<p,neutral>I stole the Ring of Charos from Fenkenstrain.");
+~chatnpc("<p,neutral>I saw him climb up into the Tower to hide it. It doesn't matter - soon the werewolves will come for him, and his experiments will be forever ceased.");
+~chatplayer("<p,neutral>Do you want the ring back? It is yours after all.");
+~chatnpc("<p,neutral>No, you keep it, my friend. Werewolves hunger for the scent of live flesh - I have no need for the ring. I have my castle back, if not my soul.");
+
+[opnpc1,fenk_fenkenstrain_in_tower]
+if (%fenk_quest < ^fenk_complete) {
+    return;
+}
+~chatnpc("<p,neutral>theyrecomingtogetme theyrecomingtogetme...");
+~chatplayer("<p,neutral>It is all you deserve. Lord Rologarth is master of this castle once more. Let him protect you - if he wants to.");
+~chatnpc("<p,neutral>theyrecomingtogetme theyrecomingtogetme...");

@@ -9,6 +9,9 @@ switch_int (%fenk_quest) {
     case ^fenk_started : @fenk_stage_one;
     case ^fenk_parts_in : @fenk_stage_two;
     case ^fenk_sewn : @fenk_stage_three;
+    case ^fenk_conductor_repaired : @fenk_right_and_wrong;
+    case ^fenk_tower_key_given : @fenk_have_you_destroyed_it;
+    case ^fenk_truth_heard : @fenk_out_of_his_mind;
     case default : return;
 }
 
@@ -98,10 +101,6 @@ if ($option = 1) {
     ~chatplayer("<p,neutral>I must get back to work, sir.");
 }
 
-// "Pickpocketing Dr. Fenkenstrain": the transcript's only line before the ring is asked for; the
-// pickpocket itself (Thieving 25, the Ring of Charos) is the quest's last part.
-// No source found: at which stages the line is all he says.
+// "Pickpocketing Dr. Fenkenstrain": his one line, until the ring can be taken (fenk_tower.rs2).
 [opnpc3,fenk_fenkenstrain]
-if (%fenk_quest < ^fenk_ring_task) {
-    ~chatnpc("<p,neutral>What do you think you're doing???");
-}
+@fenk_pickpocket;
