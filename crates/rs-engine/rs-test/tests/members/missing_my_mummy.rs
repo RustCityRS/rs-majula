@@ -382,8 +382,9 @@ fn click_loc(
             engine.tick();
             packets.extend(client.packets());
         }
-        if done(engine, client) {
-            return HarnessClient::game_messages(&packets).into_iter().map(|m| m.1).collect();
+        let said: Vec<String> = HarnessClient::game_messages(&packets).into_iter().map(|m| m.1).collect();
+        if done(engine, client) && !said.iter().any(|m| m == "I can't reach that!") {
+            return said;
         }
     }
     panic!("{loc}: the click did nothing");
@@ -535,7 +536,7 @@ fn the_first_shadow_is_in_the_chamber_and_its_kill_counts() {
                 break;
             }
             if i % 10 == 0 {
-                set_varp(engine, &client, "life_points", 990);
+                set_life_points(engine, &client, 990);
                 client.op_npc(2, nid);
             }
             engine.tick();
