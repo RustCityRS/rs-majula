@@ -22,6 +22,7 @@ switch_obj (last_useitem)
     case fenk_lightning_mould :
         if (inv_total(inv, silver_bar) > 0) @craft_silver;
         ~displaymessage(^dm_default);
+    case quest_lunar_magic_ore : @lunar_smelt_ore;
     case steel_bar : @smelt_cannonballs;
     case bucket_sand, soda_ash : @smelt_glass;
     // case orb_of_light, caveorb2, caveorb3, caveorb4 :

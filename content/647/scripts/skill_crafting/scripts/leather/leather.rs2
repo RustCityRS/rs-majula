@@ -24,8 +24,13 @@ switch_obj (last_useitem)
     case dragon_leather, dragon_leather_blue, dragon_leather_red, dragon_leather_black : @craft_dhide_interface(last_useslot);
     case village_snake_skin : @craft_snakeskin_interface;
     case yak_hide_cured : @craft_yakhide_interface;
+    case suqka_hide : @lunar_craft_clothes;
     case default : ~displaymessage(^dm_default);
 }
+
+[opheldu,suqka_hide]
+if (last_useitem = needle) @lunar_craft_clothes;
+~displaymessage(^dm_default);
 
 [opheldu,leather]
 if (last_useitem = needle) {
