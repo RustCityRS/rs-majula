@@ -433,6 +433,9 @@ if (%surok_quest = ^surok_complete) {
 if (%ahoy_questvar = ^ahoy_complete) {
     $questpoints = add($questpoints, ^ahoy_questpoints);
 }
+if (%swept_quest >= ^swept_complete) {
+    $questpoints = add($questpoints, ^swept_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

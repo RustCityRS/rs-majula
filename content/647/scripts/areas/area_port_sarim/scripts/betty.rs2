@@ -1,4 +1,14 @@
 [opnpc1,betty]
+// With the wand, her talk opens on the player's line (T: "Talking to Betty after getting the wand").
+if (~swept_in_progress = true & %swept_puzzle2_enchant = 0 & inv_total(inv, swept_wand) > 0) {
+    @swept_betty_talk;
+}
+// Swept Away: under way, her menu comes first (videos V11a, V11b, V08a: youtube n2adQyA7nMU).
+if (~swept_in_progress = true & %swept_puzzle2_enchant = 0) {
+    if (~p_choice2("Talk to Betty about Swept Away.", 1, "Talk to Betty about her shop.", 2) = 1) {
+        @swept_betty_talk;
+    }
+}
 ~chatnpc("<p,happy>Welcome to the magic emporium.");
 def_int $option = ~p_choice2("Can I see your wares?", 1, "Sorry I'm not into magic.", 2);
 if($option = 1) {
