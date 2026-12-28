@@ -7,23 +7,25 @@ if (%thigui_humble >= ^thigui_humble_chalice) {
     ~chatplayer("<p,neutral>Nice... um... never mind. Bye!");
     return;
 }
-if (%thigui_humble >= ^thigui_humble_fire) {
-    def_int $fire_option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Fire! Fire!", 4);
-    if ($fire_option = 4) {
-        @thigui_urhney_fire;
-    }
-    @thigui_urhney_chalice_option($fire_option);
-}
-def_int $option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Bye, then.", 4);
-@thigui_urhney_chalice_option($option);
+@thigui_urhney_chalice_menu;
 
-[label,thigui_urhney_chalice_option](int $option)
+// The menu comes back after each question; "Fire! Fire!" is on it while a fire burns outside
+// (recordings).
+[label,thigui_urhney_chalice_menu]
+def_int $option;
+if (~thigui_fire_lit = true) {
+    $option = ~p_choice5("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Fire! Fire!", 4, "Bye, then.", 5);
+} else {
+    $option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Bye, then.", 5);
+}
 if ($option = 1) {
     ~chatplayer("<p,quiz>Aren't you afraid it will be taken in lieu of mortgage payments?");
     ~chatnpc("<p,angry>Are you just here to bother me?");
+    @thigui_urhney_chalice_menu;
 } else if ($option = 2) {
     ~chatplayer("<p,shock>The bailiffs are coming! Quick: hide the valuables!");
-    ~chatnpc("<p,angry>The thoughts I am entertaining about you are worth another three months' mediation, young <text_gender("man", "lady")>.");
+    ~chatnpc("<p,angry>The thoughts I am entertaining about you are worth another three months' meditation, young <text_gender("man", "lady")>.");
+    @thigui_urhney_chalice_menu;
 } else if ($option = 3) {
     ~chatplayer("<p,quiz>Can I have a look at that chalice?");
     ~chatnpc("<p,angry>If you must. It's in the display case over there.");
@@ -31,23 +33,27 @@ if ($option = 1) {
     ~chatnpc("<p,angry>It's only a couple of inches from the glass.");
     ~chatplayer("<p,quiz>Can I hold it?");
     ~chatnpc("<p,angry>And get grubby fingermarks over it? I think not.");
-    mes("Perhaps you should ask Robin how best to distract the priest.");
+    @thigui_urhney_chalice_menu;
+} else if ($option = 4) {
+    @thigui_urhney_fire;
+}
+~chatplayer("<p,neutral>Bye, then.");
+~chatnpc("<p,angry>Bah.");
+if (%thigui_humble >= ^thigui_humble_briefed & %thigui_humble < ^thigui_humble_fire) {
     if (%thigui_humble = ^thigui_humble_briefed) {
+        mes("Perhaps you should ask Robin how best to distract the priest.");
         ~thigui_set_humble(^thigui_humble_looked);
     }
     ~chatplayer("<p,neutral>Hmm, I'll need something more urgent to draw his eye. Perhaps Robin can help.");
     ~chatnpc("<p,quiz>What was that?");
     ~chatplayer("<p,neutral>Mumble mumble mumble!");
     ~chatnpc("<p,neutral>Quite.");
-} else {
-    ~chatplayer("<p,neutral>Bye then.");
-    ~chatnpc("<p,angry>Bah.");
 }
 
 [label,thigui_urhney_fire]
 ~chatplayer("<p,shock>Fire! FIRE!");
+// The fire may have gone out while the menu was open.
 if (~thigui_fire_lit = false) {
-    ~chatnpc("<p,angry>Don't be foolish.");
     return;
 }
 %thigui_firefire = 1;
@@ -76,19 +82,30 @@ while ($dx <= 8) {
 return(false);
 
 [opnpc3,father_urhney]
-if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_fire & %thigui_humble < ^thigui_humble_key & %thigui_firefire = 1 & ~thigui_fire_lit = true) {
-    %thigui_firefire = 0;
-    mes("You take advantage of Urhney's panic to lift a complex-looking key from his pocket.");
-    inv_add(inv, thigui_chalice_key, 1);
-    ~thigui_set_humble(^thigui_humble_key);
-    // 2011 wiki (S) gives "if I find them"; T gives "when I find them" and "a lesson": S's is kept.
-    ~chatnpc("<p,angry>Accursed kids. Light a fire under my window? I'll teach them if I find them...");
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_briefed & %thigui_humble < ^thigui_humble_key) {
+    if (%thigui_firefire = 1) {
+        %thigui_firefire = 0;
+        if (~thigui_fire_lit = true) {
+            inv_add(inv, thigui_chalice_key, 1);
+            ~thigui_set_humble(^thigui_humble_key);
+            // The line is over his head (recordings).
+            npc_say("Accursed kids. Light a fire under my window? I'll teach them a lesson when I find them...");
+            ~objbox(thigui_chalice_key, "You take advantage of Urhney's panic to lift a complex-looking key from his pocket.", 250, 0, 0);
+            return;
+        }
+        // 2011 wiki (S): "If he says, 'Accursed kids...' you are too late": the fire has gone out.
+        npc_say("Accursed kids. Light a fire under my window? I'll teach them a lesson when I find them...");
+        return;
+    }
+    mes("For an old man, he's very alert. You can't get an opportunity to pick his pocket.");
     return;
 }
-if (%thigui_quest = ^thigui_started & %thigui_firefire = 1 & %thigui_humble >= ^thigui_humble_fire & %thigui_humble < ^thigui_humble_key) {
-    // 2011 wiki (S): "If he says, 'Accursed kids...' you are too late": the fire has gone out.
-    %thigui_firefire = 0;
-    ~chatnpc("<p,angry>Accursed kids. Light a fire under my window? I'll teach them if I find them...");
+mes("You don't want to dip into those pockets without good reason. They're holy...and filthy.");
+
+// W only.
+[opnpcu,father_urhney]
+if (last_useitem = thigui_chalice | last_useitem = thigui_chalice_key) {
+    mes("No, that would be a terrible idea.");
     return;
 }
-mes("For an old man, he's very alert. You can't get an opportunity to pick his pocket.");
+~displaymessage(^dm_default);

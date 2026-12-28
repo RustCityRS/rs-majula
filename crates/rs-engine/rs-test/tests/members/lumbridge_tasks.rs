@@ -205,7 +205,7 @@ fn father_urhneys_replacement_amulet_completes_i_cant_hear_dead_people() {
             "father_urhney",
             "task_amulet",
             |engine, client| set_varp(engine, client, "prieststart", 2),
-            &["I've lost the Amulet of Ghostspeak."],
+            &["I've lost that ghostspeak amulet you gave me."],
         );
         assert!(
             completed(&messages, "I Can't Hear Dead People"),

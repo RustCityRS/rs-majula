@@ -1,5 +1,8 @@
 // Darren Lightfinger, in the cellar (npc 11273, a multinpc on thigui_quest whose forms are the
-// Darren and Guildmaster Darren of T). All of his lines are T's.
+// Darren and Guildmaster Darren of T). His lines are T's; V1 and V2 show the welcome, the speech,
+// the money and vault exchange, the dummy's introduction, the sending to Robin and the handing in.
+// The answers to "testing dummy again?" and "How's the guild" and the "Not yet" forms of the
+// caper are only in T (2023).
 [opnpc1,thigui_guildmaster]
 if (%thigui_quest = ^thigui_not_started) {
     @thigui_darren_welcome;
@@ -15,14 +18,19 @@ if (%thigui_quest = ^thigui_started) {
 
 [label,thigui_darren_welcome]
 ~chatnpc("<p,happy>Ah, come in, come in! I was just about to get started!");
-def_int $option = ~p_choice2("Don't let me stop you.", 1, "What are you doing down here?", 2);
+def_int $option = ~p_choice3("Don't let me stop you.", 1, "What are you doing down here? (Skip speech.)", 2, "Sorry, I was just leaving.", 3);
 if ($option = 1) {
     ~chatplayer("<p,neutral>Don't let me stop you.");
     @thigui_darren_speech;
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Sorry, I was just leaving.");
+    return;
 }
 ~chatplayer("<p,quiz>What are you doing down here?");
-~chatnpc("<p,happy>Why, recruiting! Recruiting agents for a glorious destiny and fantastical missions of derring-do. White suits, classy cocktails, fast carts...a wealth of rewards await my guild's members! If only I could have convinced Ozan to sign on with us. Such a pity... A master thief like him would have been perfect for my plans. Anyways, would you like to stay for the explanation?");
-def_int $stay = ~p_choice3("Do tell.", 1, "And what is it you need done?", 2, "No, thank you.", 3);
+~chatnpc("<p,happy>Why, recruiting! Recruiting agents for a glorious destiny and fantastical missions of derring-do. White suits, classy cocktails, fast carts...a wealth of rewards await my guild's members!");
+~chatnpc("<p,sad>If only I could have convinced Ozan to sign on with us. Such a pity... A master thief like him would have been perfect for my plans.");
+~chatnpc("<p,quiz>Anyway, would you like to stay for the explanation?");
+def_int $stay = ~p_choice3("Do tell.", 1, "And what is it you need done? (Skip speech)", 2, "No, thank you.", 3);
 if ($stay = 1) {
     ~chatplayer("<p,neutral>Do tell.");
     @thigui_darren_speech;
@@ -33,11 +41,24 @@ if ($stay = 1) {
 ~chatplayer("<p,neutral>No, thank you.");
 
 [label,thigui_darren_speech]
-~chatnpc("<p,happy>Ladies and gentlemen of Lumbridge! Tonight, I stand before you to offer you the ultimate in opportunities! I offer you the chance to make your mark on a society rife with imbalance and folly. I offer you the chance to redistribute the wealth of our very civilization!");
-~chatnpc("<p,happy>I offer you the freedom to live your life without the need to worry whether your rent will be paid this month. I offer you the skills to pay your way through the costs everyone must face. I offer you vengeance against those who take and take yet give nothing in return. I offer you justice at its most fundamental level!");
-~chatnpc("<p,happy>Some will say that I am a scofflaw, a thief, a brigand... These people are correct! But if I scoff at the law, it is because the law as we know it is a tool that 'The Man' is using purely to keep us in our place. If I thieve, it is from those who have more than they deserve and more than they need. And if I am a brigand, it is only by the standards of those whom I, er, brig.");
-~chatnpc("<p,happy>If you join me I can offer you every opportunity for reward and for fame, or at least infamy. Ladies and gentlemen, welcome to your destiny. Welcome to the preliminary course, you fine members-in-waiting of the underworld gentry! Here you will discover the techniques, the tricks, the training and the trials that mark your passage into this hidden elite.");
-~chatnpc("<p,happy>Here you will become the best of the best, joining the ranks of the steely-eyed exploiters of this world's bloated social parasites in a quest for community justice and personal enrichment! You will - Yes, we have a question?");
+~chatnpc("<p,happy>Ladies and gentlemen of Lumbridge!");
+~chatnpc("<p,happy>Tonight, I stand before you to offer you the ultimate in opportunities!");
+~chatnpc("<p,happy>I offer you the chance to make your mark on a society rife with imbalance and folly.");
+~chatnpc("<p,happy>I offer you a chance to redistribute the wealth of our very civilisation!");
+~chatnpc("<p,happy>I offer you the freedom to live your life without the need to worry whether your rent will be paid this month.");
+~chatnpc("<p,happy>I offer you the skills to pay your way through the costs everyone must face.");
+~chatnpc("<p,happy>I offer you vengeance against those who take and take yet give nothing in return.");
+~chatnpc("<p,happy>I offer you justice at its most fundamental level!");
+~chatnpc("<p,happy>Some will say that I am a scofflaw, a thief, a brigand... These people are correct!");
+~chatnpc("<p,happy>But if I scoff at the law, it is because the law as we know it is a tool that 'The Man' is using purely to keep us in our place.");
+~chatnpc("<p,happy>If I thieve, it is from those who have more than they deserve and more than they need.");
+~chatnpc("<p,happy>And if I am a brigand, it is only by the standards of those whom I, er, brig.");
+~chatnpc("<p,happy>If you join me I can offer you every opportunity for reward and for fame, or at least infamy.");
+~chatnpc("<p,happy>Ladies and gentlemen, welcome to your destiny.");
+~chatnpc("<p,happy>Welcome to the preliminary course, you fine members-in-waiting of the underworld gentry!");
+~chatnpc("<p,happy>Here you will discover the techniques, the tricks, the training and the trials that mark your passage into this hidden elite.");
+~chatnpc("<p,happy>Here you will become the best of the best, joining the ranks of the steely-eyed exploiters of this world's bloated social parasites in a quest for community justice and personal enrichment!");
+~chatnpc("<p,happy>You will - Yes, we have a question?");
 ~chatplayer("<p,quiz>Is this it? The 'world-renowned' guild is a cellar with two blokes and a straw dummy lurking in it?");
 ~chatnpc("<p,neutral>Well...");
 ~chatplayer("<p,quiz>How long has this guild been in operation?");
@@ -63,49 +84,54 @@ if ($option = 2) {
 ~chatplayer("<p,quiz>Its owner being?");
 ~chatnpc("<p,neutral>I shall send my right-hand man, Robin, to determine that as soon as I may. He shall be around to brief you in the castle grounds. Then you must merely acquire the key by stealth or by force, open the vault, return the chalice and...");
 ~chatplayer("<p,quiz>You seem to be assuming a certain amount here.");
-~chatnpc("<p,happy>Oh, but of course you'll help! I can offer you the best of training and the greatest of rewards for your assistance... In fact, let me have a look at your techniques and see what we can do with you.");
-// No source found: the quest overview interface T opens here ("Not right now" / "Accept quest");
-// it is a choice here, as the quests without that interface have it.
-def_int $accept = ~p_choice2("Accept quest", 1, "Not right now", 2);
-if ($accept = 2) {
-    ~chatplayer("<p,neutral>Sorry, I was just leaving.");
+~chatnpc("<p,happy>Oh, but of course you'll help! I can offer you the best of training and the greatest of rewards for your assistance... In fact, let me have a look at your technique and see what we can do with you.");
+// The quest overview window, as in the recordings.
+if (~quest_intro(struct_973) = false) {
     return;
 }
 ~chatplayer("<p,neutral>Oh, very well.");
 %thigui_quest = ^thigui_started;
 %thigui_chaliceheld = 1;
 ~thigui_set_humble(^thigui_humble_accepted);
-~chatnpc("<p,happy>Splendid! Let's get you set up, then. This is the Mark 1 training dummy. It is designed for maximum pocket size and minimum observational skills, which, seeing as it is made of wood, straw and canvas, was not hard to achieve. It will suffice for early training and for testing, but if you have any talent at all it will not be of use to you for long.");
+~chatnpc("<p,happy>Splendid! Let's get you set up, then.");
+~chatnpc("<p,happy>This is the Mark 1 training dummy.");
+~chatnpc("<p,happy>It is designed for maximum pocket size and minimum observational skills, which, seeing as it is made of wood, straw and canvas, was not hard to achieve.");
+~chatnpc("<p,happy>It will suffice for early training and for testing, but if you have any talent at all it will not be of use to you for long.");
 ~chatnpc("<p,happy>Right, I want you to pick the pocket of that dummy as sneakily and as delicately as you possibly can.");
 
-// The dummy has been picked at Thieving 5 or more.
+// The dummy has been picked at Thieving 5 or more. The first time this opens from the dummy by
+// itself, so Darren is named rather than taken from the npc.
 [label,thigui_darren_well_done]
-~chatnpc("<p,happy>That was very nicely done, young <text_gender("sir", "madam")>. I think you're quite ready enough for the big wide world. Unless you'd like some advice?");
+~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,happy>That was very nicely done, young <text_gender("sir", "madam")>.");
+~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,happy>I think you're quite ready enough for the big wide world. Unless you'd like some advice?");
 def_int $option = ~p_choice2("What can you teach me?", 1, "No, I think I've got the hang of this.", 2);
 if ($option = 1) {
     ~chatplayer("<p,quiz>What can you teach me?");
-    ~chatnpc("<p,happy>Just keep picking that dummy's enormous canvas pockets and I'll give you the benefit of my wisdom.");
+    ~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,happy>Just keep picking that dummy's enormous canvas pockets and I'll give you the benefit of my wisdom.");
+    %thigui_dummy_line = 1;
     return;
 }
 ~chatplayer("<p,neutral>No, I think I've got the hang of this.");
-~chatplayer("<p,happy>Can we get started? I'm ready.");
-~chatnpc("<p,happy>Excellent! Have a word with me again in a second, then, and we'll get you on your way.");
-~thigui_set_humble(^thigui_humble_word);
+@thigui_darren_send;
 
 [label,thigui_darren_return]
 ~chatnpc("<p,happy>Greetings, my young recruit! You return!");
+@thigui_darren_send;
+
+[label,thigui_darren_send]
+%thigui_dummy_line = 0;
 ~chatplayer("<p,happy>Can we get started? I'm ready.");
-~chatnpc("<p,happy>Excellent! I shall let Robin know he should expect you, then. You know what to do?");
+~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,happy>Excellent! I shall let Robin know he should expect you, then. You know what to do?");
 def_int $option = ~p_choice2("Yes.", 1, "Remind me again?", 2);
 if ($option = 1) {
     ~chatplayer("<p,neutral>Yes.");
-    ~chatnpc("<p,happy>Best of luck then.");
+    ~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,happy>Best of luck, then.");
     ~chatplayer("<p,happy>Thanks.");
 } else {
     ~chatplayer("<p,quiz>Remind me again?");
-    ~chatnpc("<p,neutral>Head over to Lumbridge Castle's courtyard; Robin should have found out the identity of the chalice's owner by then. At that point, you just need to get the key by any means necessary, open the vault and then come back here with the chalice.");
+    ~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,neutral>Head over to Lumbridge Castle's courtyard; Robin should have found out the identity of the chalice's owner by then. At that point, you just need to get the key by any means necessary, open the vault and then come back here with the chalice.");
     ~chatplayer("<p,quiz>Why can't you do this?");
-    ~chatnpc("<p,neutral>Oh, Robin and I are both too well known; anyone with valuables would be instantly on their guard. No, I'm afraid it will have to be you doing the dirty work this time. Don't worry, you'll get a chance to see me in action some other time!");
+    ~chatnpc_specific("Darren Lightfinger", thigui_gm1, "<p,neutral>Oh, Robin and I are both too well known; anyone with valuables would be instantly on their guard. No, I'm afraid it will have to be you doing the dirty work this time. Don't worry, you'll get a chance to see me in action some other time!");
 }
 ~thigui_set_humble(^thigui_humble_sent);
 
@@ -158,10 +184,8 @@ if (%thigui_humble < ^thigui_humble_briefed) {
 ~chatplayer("<p,neutral>It wasn't actually a joke, to be honest.");
 ~chatnpc("<p,happy>To be honest? You don't want to be honest, you're a member of the illustrious Thieves' Guild! Now get out there and make me proud...and both of us rich.");
 inv_del(inv, thigui_chalice, 1);
-// T: the screen fades to and from black and the player appears on the surface world, next to the
-// trapdoor.
-// No source found: the fade's length.
-~thigui_to_surface;
+// The player appears on the surface world, next to the trapdoor (recordings).
+~thigui_fade_to(^thigui_surface_arrive);
 queue(thigui_quest_complete, 0, 0);
 
 // S: "Give the chalice to Darren (use the Chalice on him, don't talk to him)."

@@ -1,4 +1,4 @@
-// Chief Thief Robin: in the cellar (npc 11279, a multinpc on thigui_humble) and in Lumbridge
+// Chief Thief Robin (V1, V2 show the castle briefing; the cellar's menus are only in T, 2023): in the cellar (npc 11279, a multinpc on thigui_humble) and in Lumbridge
 // Castle's courtyard (npc 11268). The lines are T's (see quest_thigui.rs2).
 [opnpc1,thigui_robin]
 @thigui_robin_talk;
@@ -82,7 +82,8 @@ if ($option = 2) {
 ~chatplayer("<p,quiz>Who'd want to live in a swamp?");
 ~chatnpc("<p,neutral>Someone who wants to be left alone, I imagine.");
 ~chatplayer("<p,neutral>Looks like that's my next stop, anyway.");
-~chatnpc("<p,neutral>No violence, if you please. We're thieves, not muggers, and priests tend to be well in with the gods. Be subtle...if an adventurer can be subtle. See if you can pick his pocket for the key. Good luck.");
+~chatnpc("<p,neutral>No violence, if you please. We're thieves, not muggers, and priests tend to be well in with the gods.");
+~chatnpc("<p,neutral>Be subtle...if an adventurer can be subtle. See if you can pick his pocket for the key. Good luck.");
 if (%thigui_humble = ^thigui_humble_sent) {
     ~thigui_set_humble(^thigui_humble_briefed);
 }

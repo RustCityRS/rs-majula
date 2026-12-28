@@ -5,6 +5,16 @@
 //       36077417, 8 June 2023, via the Wayback Machine 2025-09-17): the lines. It is later than
 //       2011, so its flyer start (the Man and the dodgy flyer) is not built; the 2011 wiki starts
 //       with Darren.
+//   Recordings of the quest, which confirm the lines and boxes of T that are used here:
+//   V1 = youtube.com/watch?v=mSrhmLx9h4Y (3 May 2010), V2 = youtube.com/watch?v=vjhfsnwEQf4
+//   (27 June 2011), V3 = youtube.com/watch?v=1_61Z4FK-OU (11 May 2010), V4 =
+//   youtube.com/watch?v=NSTCmtfKoG0 (15 May 2010), V5 = youtube.com/watch?v=0g-cHqgDvk0 (18
+//   August 2010), V6 = youtube.com/watch?v=qSVyMt5QCEY (9 December 2010), V7 =
+//   youtube.com/watch?v=TKfYuXC_6sU (8 August 2010), V8 = youtube.com/watch?v=ifhcHmoM400 (28
+//   April 2010).
+//   KB = web.archive.org/web/20111109031540/http://www.runescape.com/kbase/guid/sym_buyers_and_cellars_members_a_m
+//   NEWS = rs.runescape.com/news/2887-buyers-and-cellars-and-thieves-guild
+//   W = runescape.wiki revisions up to 23 May 2011 (one source).
 //   C = cache 786: quest config 174, varpbits thigui_quest, thigui_humble, thigui_firefire,
 //       thigui_chaliceheld and thigui_beingtrained, npcs 11269-11299, objs 18645-18648.
 // The quest's files: thigui_darren.rs2, thigui_robin.rs2, thigui_urhney.rs2, thigui_world.rs2
@@ -27,11 +37,17 @@ return(false);
 ~thigui_set_humble(^thigui_humble_done);
 inv_add(inv, thigui_pamphlet, 3);
 session_log(^log_adventure, "Quest complete: Buyers and Cellars");
-// S: 1 Quest Point, access to the Thieves' Guild and 3 Thieves' guild pamphlets (175 Thieving
-// experience each).
-// No source found: the scroll's layout, the pamphlet's zoom and the reward lines' wording.
-~send_quest_complete2(^questlist_thigui, thigui_pamphlet, 200, ^thigui_questpoints, "You have completed Buyers and Cellars!", "3 Thieves' guild pamphlets|Access to the Thieves' Guild");
+// W only: the adventurer's log line.
+session_log(^log_adventure, "With stealth and misdirection I secured the funds to get the Thieves' Guild of Lumbridge up and running.");
+// The scroll's item and reward lines are the recordings'. No source found: the item's zoom.
+~send_quest_complete2(^questlist_thigui, thigui_chalice, 200, ^thigui_questpoints, "You have completed Buyers and Cellars!", "Thieves' Guild literature|Access to the expanded|Thieves' Guild and ability to|collect Hanky Points");
 
-// T: the player appears on the surface world next to the trapdoor.
-[proc,thigui_to_surface]
-p_telejump(^thigui_surface_arrive);
+// The screen fades to and from black around the move (recordings). No source found: how many
+// ticks each part of the fade takes.
+[proc,thigui_fade_to](coord $coord)
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($coord);
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);
