@@ -626,6 +626,11 @@ fn the_woodcutting_wall_pays_20000_xp_once() {
         settle(engine, &mut client, 10);
         assert_eq!(xp_of(engine, &client, WOODCUTTING), 20_000_000, "no hatchet");
         give(engine, &client, &["bronze_axe"]);
+        // Before the yeti has fainted the player only remarks on the wall.
+        client.op_loc(1, 1984 + 31, 5696 + 27, wall);
+        settle(engine, &mut client, 10);
+        assert_eq!(xp_of(engine, &client, WOODCUTTING), 20_000_000, "too early");
+        set_varp_1365(engine, &client, 40);
         client.op_loc(1, 1984 + 31, 5696 + 27, wall);
         settle(engine, &mut client, 10);
         assert_eq!(xp_of(engine, &client, WOODCUTTING) - 20_000_000, 200_000);

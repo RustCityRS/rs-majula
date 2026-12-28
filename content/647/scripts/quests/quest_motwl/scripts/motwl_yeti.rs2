@@ -3,11 +3,12 @@
 // 2011's: the RuneScape Wiki (revid 544800): once the nearby wall is studied the pipe says
 // Shout-in and the yeti faints; the stones are picked up in the room afterwards; the wall beside
 // the final entrance gives 20,000 Woodcutting xp (80 Woodcutting needed, bring a hatchet). The
-// shout and the wall's early-study line are the 2021 transcript's (RuneScape Wiki, Transcript:
+// shout and the line on clearing the wall too early are the 2021 transcript's (RuneScape Wiki, Transcript:
 // Myths of the White Lands), later than 2011.
-// No source found: the Shout-in's animation, the pick-up's message, the fail messages, whether
-// the fainted yeti wakes (here: it stays fainted for the server's run), and whether the stage
-// changes on the pick-up (here: no, the imps' part moves it).
+// No source found: the Shout-in's animation, the pick-up's message, the fail messages (none are
+// shown), what the cleared wall says (nothing), whether the fainted yeti wakes (here: it stays
+// fainted for the server's run), whether the stage changes on the pick-up (here: no, the imps'
+// part moves it), and what "before the last room" means (here: before the yeti has fainted).
 
 [oploc1,motwl_megaphone_examine]
 if (%motwl_main < ^motwl_studied) {
@@ -35,16 +36,12 @@ inv_add(inv, motwl_yeti_dung, 1);
 
 // Woodcutting: the wall behind the ledge is cleared with a hatchet, once.
 [oploc1,motwl_painting_woodcutting_roots]
-if (stat(woodcutting) < ^motwl_woodcutting_level) {
-    mes("You need a Woodcutting level of 80 to clear this.");
+if (%motwl_main < ^motwl_shouted) {
+    ~chatplayer("<p,neutral>This must be the hidden knowledge Explorer Jack was talking about. I should probably focus on getting the stones to Explorer Jack first, though.");
     return;
 }
-if (~has_axe = false) {
-    mes("You need a hatchet to clear this.");
+if (stat(woodcutting) < ^motwl_woodcutting_level | ~has_axe = false) {
     return;
 }
 stat_advance(woodcutting, ^motwl_woodcutting_xp);
 %motwl_reward_woodcutting = 1;
-
-[oploc1,motwl_painting_woodcutting_cleared]
-mes("This must be the hidden knowledge Explorer Jack was talking about. I should probably focus on getting the stones to Explorer Jack first, though.");

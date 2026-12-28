@@ -66,11 +66,11 @@ if (%motwl_main >= ^motwl_started & %motwl_main < ^motwl_studied) {
 // Crafting: the icicles on the wall are cleared with a hammer and chisel, once.
 [oploc1,motwl_painting_crafting_icicle]
 if (stat(crafting) < ^motwl_crafting_level) {
-    mes("You need a Crafting level of 30 to clear this.");
+    // No source gives a message here: none is shown.
     return;
 }
 if (inv_total(inv, hammer) < 1 | inv_total(inv, chisel) < 1) {
-    mes("You need a hammer and a chisel to clear this.");
+    // No source gives a message here: none is shown.
     return;
 }
 stat_advance(crafting, ^motwl_crafting_xp);
@@ -83,7 +83,7 @@ if (%motwl_upper_path = 1 & coordx(coord) < coordx(loc_coord)) {
     return;
 }
 if (stat(agility) < ^motwl_agility_level) {
-    mes("You need an Agility level of 55 to climb these.");
+    // No source gives a message here: none is shown.
     return;
 }
 %motwl_upper_path = 1;
