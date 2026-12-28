@@ -1,0 +1,70 @@
+// His Trade option's stock is not sourced.
+[opnpc1,fourdiamonds_bartender]
+if (%deserttreasure >= ^desert_complete) {
+    ~displaymessage(^dm_default); // part 6
+    return;
+}
+if (%deserttreasure >= ^desert_drank) {
+    @fd_bartender_again;
+}
+~chatnpc("<p,neutral>If you're not buying anything, I have nothing to say to you.");
+if (~p_choice2_header("Ask about Desert Treasure", 1, "Buy a drink", 2, "Select an Option") = 1) {
+    @fd_bartender_treasure;
+}
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>You ain't got room to carry it, and I'm glad 'cos I didn't want to serve you anyway.");
+    return;
+}
+~chatnpc("<p,neutral>What's that?<br>You wanna buy a beer?<br>It'll cost ya 650 coins.");
+if (~p_choice2_header("Buy a beer", 1, "Don't buy anything", 2, "Select an Option") = 2) {
+    ~chatnpc("<p,neutral>Get out of my bar then!<br>We don't like your sort round here!");
+    return;
+}
+// The line for too few coins is not sourced.
+if (inv_total(inv, coins) < 650) {
+    return;
+}
+inv_del(inv, coins, 650);
+inv_add(inv, bandit_brew, 1);
+if (%deserttreasure = ^desert_partners) {
+    ~desert_stage(^desert_drank);
+}
+~chatnpc("<p,neutral>There you go.<br>Now get out, we don't like your sort around here.");
+
+[label,fd_bartender_treasure]
+~chatplayer("<p,neutral>As I understand it there's some kind of hidden treasure in these parts...");
+~chatnpc("<p,neutral>Look around <text_gender("pal", "lady")>.<br>Does it looks like there's any treasure near here?");
+~chatnpc("<p,neutral>If I were you I'd get lost before someone takes a dislike to your face and removes it for you.");
+
+[label,fd_bartender_again]
+~chatnpc("<p,neutral>You've had your drink, now get out of here.<br>I have nothing to say to the-");
+~chatplayer("<p,neutral>No, Wait!<br>Look, I'm here on an archaeological expedition for the Museum of Varrock.");
+~chatplayer("<p,neutral>I am only here looking for artefacts...");
+~chatnpc("<p,neutral>Oh really?<br>Our inheritance is only sand and death.<br>What do you expect to find out here in this desert forsaken by the gods?");
+def_int $choice;
+if (%deserttreasure = ^desert_diamonds) {
+    $choice = ~p_choice4_header("I heard about treasure...", 1, "I heard about four diamonds...", 2, "I heard about a fortress...", 3, "I've heard of the Diamonds of Azzandra.", 4, "Select an Option");
+} else {
+    $choice = ~p_choice3_header("I heard about treasure...", 1, "I heard about four diamonds...", 2, "I heard about a fortress...", 3, "Select an Option");
+}
+switch_int ($choice) {
+    case 1 : @fd_bartender_treasure;
+    case 2 :
+        ~chatplayer("<p,neutral>I heard a rumour about four diamonds or crystals...");
+        ~chatnpc("<p,neutral>The four diamonds of Azzanadra?<br>How did you hear about them?");
+        ~chatplayer("<p,neutral>You've heard of them then?");
+        ~chatnpc("<p,neutral>It's just a fairy tale for children.<br>Maybe one of the village elders might know more, but it's not really something I care about.");
+        if (%deserttreasure = ^desert_drank) {
+            ~desert_stage(^desert_diamonds);
+        }
+        ~chatnpc("<p,neutral>Now get out of here, your sort isn't welcome in my bar.");
+    case 3 :
+        ~chatplayer("<p,neutral>Certain things have led me to believe there may be some kind of ruined fortress around here...");
+        ~chatnpc("<p,neutral>Doubt it.<br>What in the world would someone need to guard against in the middle of this desert?");
+        ~chatnpc("<p,neutral>A bad attack of sand?<br>I think you're on the wrong track, <text_gender("mister", "miss")> so-called archaeologist.");
+    case 4 :
+        ~chatplayer("<p,neutral>Tell me all you know about the Diamonds of Azzanadra.");
+        ~chatnpc("<p,neutral>Not that I think it's any of your business, but when I was a child I remember hearing the legend.");
+        ~chatnpc("<p,neutral>I don't recall it particularly well, other than they are said to contain an incredible power.");
+        ~chatnpc("<p,neutral>If you really want to hear more about it you'd be best off finding someone who cares about the past, and the history of this area, and stop bothering me.");
+}

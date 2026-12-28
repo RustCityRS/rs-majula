@@ -1,0 +1,158 @@
+[opnpc1,fourdiamonds_indiana]
+if (%deserttreasure >= ^desert_complete) {
+    ~displaymessage(^dm_default); // part 6
+    return;
+}
+~chatplayer("<p,neutral>Hello there.");
+if (%deserttreasure >= ^desert_partners) {
+    @asgarnia_partners;
+}
+if (%deserttreasure = ^desert_handed_over) {
+    @asgarnia_proposal;
+}
+if (%deserttreasure = ^desert_translated) {
+    ~chatnpc("<p,neutral>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+    @asgarnia_translation;
+}
+if (%deserttreasure = ^desert_delivered) {
+    ~chatnpc("<p,neutral>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+    ~chatplayer("<p,neutral>He said he could translate it and that I should wait around for a translation.");
+    ~chatnpc("<p,neutral>And did you?");
+    ~chatplayer("<p,neutral>No, I got bored waiting so came back here.");
+    ~chatnpc("<p,neutral>...");
+    ~chatnpc("<p,neutral>I see.");
+    ~chatnpc("<p,neutral>Well could you go and get me that translation? It could be vital!");
+    return;
+}
+if (%deserttreasure = ^desert_etchings) {
+    ~chatnpc("<p,neutral>So what did Terry Balando say about those etchings? Did he give you a translation for me?");
+    @asgarnia_etchings;
+}
+~chatnpc("<p,neutral>Howdy stranger. What brings you out to these parts?");
+@asgarnia_strangers_menu;
+
+[label,asgarnia_strangers_menu]
+switch_int (~p_choice4_header("What are you doing here?", 1, "Do you have any quests?", 2, "Who are you?", 3, "Nothing really.", 4, "Select an Option")) {
+    case 1 :
+        ~chatplayer("<p,neutral>Nothing much - What are you doing here?<br>It doesn't seem like there's much to do out here in the desert!");
+        ~chatnpc("<p,neutral>Well, that's where you'd be wrong.<br>I work for the Archaeological Society of Varrock, and have been excavating around here recently.");
+        ~chatnpc("<p,neutral>Was there something you specifically wanted?");
+        @asgarnia_strangers_menu;
+    case 2 : @asgarnia_offer;
+    case 3 :
+        ~chatplayer("<p,neutral>Who are you, anyway?");
+        ~chatnpc("<p,neutral>You don't recognise me?<br>I am the world famous Asgarnia Smith, Archaeologist extraordinaire!");
+        ~chatnpc("<p,neutral>I am the one who discovered the long forgotten Temple of Ikov!<br>The one who unearthed the strange trap filled arena in Brimhaven!");
+        ~chatnpc("<p,neutral>I'm the leading archaeological expert of our time!<br>I was voted archaeologist of the year four years running by the Varrock Herald! Are you REALLY sure you've never heard of me?");
+        ~chatplayer("<p,neutral>No, I really haven't.");
+        ~chatnpc("<p,neutral>Well then, I'm confused.<br>Why did you come over and speak to me if you don't know who I am? What do you want?");
+        @asgarnia_strangers_menu;
+    case 4 :
+        ~chatplayer("<p,neutral>Nothing really.<br>I'm just wandering around for no good reason.");
+        ~chatnpc("<p,neutral>Uh-uh.<br>Well, if you'll excuse me, I have a lot more work to do before I can bed down for the night.");
+}
+
+[label,asgarnia_offer]
+~chatplayer("<p,neutral>Do you have any quests?<br>Call it a hunch, but you look like the type of man who might...");
+~chatnpc("<p,neutral>Well, it's funny you should say that.<br>I'm not sure if I would really call it a quest as such, but I found this ancient stone tablet in one of my excavations, and it would really help me out if you could go and take it back to Varrock Dig Site for me and get it examined.");
+~chatnpc("<p,neutral>It's very old, and I don't recognise any of the inscriptions on it.");
+// The line 2011 shows a player without the requirements is not sourced.
+if (~desert_requirements = false) {
+    return;
+}
+if (~p_choice2_header("Not right now", 1, "Accept quest", 2, "Select an Option") = 1) {
+    ~chatplayer("<p,neutral>No thanks.<br>Playing delivery <text_gender("boy", "girl")> doesn't really sound much like fun to me.");
+    ~chatnpc("<p,neutral>Well, okay.<br>Can't say as I blame you for thinking that.<br>I'll go take it there myself later I guess.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>Well, you're going to have to clear some junk out of your inventory before I hand this over.");
+    return;
+}
+inv_add(inv, four_diamonds_etchings, 1);
+~desert_stage(^desert_etchings);
+~chatplayer("<p,neutral>Sure, I was heading that way anyway.<br>Any particular person at Varrock Dig Site you want me to talk to?");
+~chatnpc("<p,neutral>His name's Terry Balando. Give it to nobody but him. I'm sorry, I can't entrust you with the actual tablet I found, it is far too valuable to give away, but I took these etchings - they should be enough for him to make a preliminary translation on.<br>Come back and let me know what he says. I would hate to waste my time excavating anything that isn't worth my time as a world famous archaeologist!");
+
+[label,asgarnia_etchings]
+if (inv_total(inv, four_diamonds_etchings) > 0) {
+    ~chatplayer("<p,neutral>Um... yeah... about that...<br>I kind of didn't go and speak to him yet...");
+    ~chatnpc("<p,neutral>Well what are you waiting for?<br>A written invitation?<br>All I want you to do is take those etchings up to Varrock Dig Site for me!");
+    ~chatplayer("<p,neutral>Okay, I'll do that then.");
+    return;
+}
+~chatplayer("<p,neutral>Um... yeah... about that...<br>I kind of lost those etchings you gave me...");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>Well, you're going to have to clear some junk out of your inventory before I hand this over.");
+    return;
+}
+inv_add(inv, four_diamonds_etchings, 1);
+~chatnpc("<p,neutral>Well how in the world did you do that?<br>(sigh)<br>Okay, I'll make another set, but try not to lose these ones this time!");
+
+[label,asgarnia_translation]
+if (inv_total(inv, four_diamonds_translation_primer) < 1) {
+    ~chatplayer("<p,neutral>Yeah, he did. But I don't have it with me.");
+    ~chatnpc("<p,neutral>...");
+    ~chatnpc("<p,neutral>I see.");
+    ~chatnpc("<p,neutral>Well could you go and get me that translation? It could be vital!");
+    return;
+}
+~chatplayer("<p,neutral>Yeah, he did.<br>I have it here in this book.");
+~chatnpc("<p,neutral>Did you take a read of this?<br>It will do you good to understand how this profession works. Here, have a read.");
+if (~p_choice2_header("Read book", 1, "Don't read book", 2, "Select an Option") = 1) {
+    %book_page = 0;
+    %open_book = four_diamonds_translation_primer;
+    @book_flip_page(0, 0, 4, desert_translation_book);
+}
+~chatplayer("<p,neutral>Yeah, I did.<br>Kind of boring really.");
+inv_del(inv, four_diamonds_translation_primer, 1);
+~desert_stage(^desert_handed_over);
+~chatnpc("<p,neutral>Excellent.<br>Just give me a moment to read this, and talk to me again in a second.");
+
+[label,asgarnia_proposal]
+~chatnpc("<p,neutral>Hmmm. Interesting.<br>It seems to me like there's some kind of treasure hidden out in the desert.");
+~chatnpc("<p,neutral>So what do you say? Fancy being a treasure hunter like me?");
+~chatplayer("<p,neutral>Uh... don't you mean archaeologist?");
+~chatnpc("<p,neutral>Yeeees... An archaeologist.");
+~chatnpc("<p,neutral>It's all this hot sun getting to me I think.");
+~chatnpc("<p,neutral>Well anyway, let's just assume there is a treasure hidden in the desert somewhere, and let's just say for the sake of argument that maybe if I found a big stash of gold and treasure I wouldn't necessarily just hand it all over to the Museum of Varrock.");
+~chatnpc("<p,neutral>Let's also say, purely hypothetically, that if there were such a big stash of treasure and someone were to help me find it, then that hypothetical person might be entitled to, oh, let's say a purely for the sake of argument thirty percent split...");
+~chatplayer("<p,neutral>Fifty percent.");
+~chatnpc("<p,neutral>That's right!");
+~chatnpc("<p,neutral>A purely for the sake of argument fifty-fifty split on this hypothetical treasure, should it exist...");
+~chatnpc("<p,neutral>Do you see where I'm going with this?");
+~chatplayer("<p,neutral>You want me to help you find some treasure for a fifty percent share, as long as I don't tell anybody, and your reputation as an esteemed archaeologist with the Museum of Varrock remains intact, and nobody discovers you're actually just a treasure hunter?");
+~chatnpc("<p,neutral>Uh... yes, but the way you said it makes it sound like I'm doing something wrong...");
+~chatnpc("<p,neutral>So what do you say?<br>Partners?");
+if (~p_choice2_header("Help him", 1, "Don't help him", 2, "Select an Option") = 2) {
+    ~chatplayer("<p,neutral>This all sounds very immoral, and I don't want any part of your seedy little schemes.");
+    ~chatnpc("<p,neutral>Aw, c'mon, cut me a break here <text_gender("man", "lady")>! Look, nobody is really getting hurt, right? This treasure is either going to lie around in some underground ruin, or lie around in some museum for people to look at!");
+    ~chatnpc("<p,neutral>It makes sense for the people to go all the risk to get a little payback for it, right?<br>Besides, anything of real historical value we can hand over to the museum - we'll just keep the cash for ourselves!");
+    ~chatnpc("<p,neutral>C'mon... what do you say?<br>Partners?");
+    if (~p_choice2_header("Help him", 1, "Don't help him", 2, "Select an Option") = 2) {
+        ~chatplayer("<p,neutral>I don't trust anything about your little scheme, including you!<br>I want nothing to do with this!");
+        ~chatnpc("<p,neutral>Eh, you'll come running back when you realise just how much money we could be talking here.");
+        ~chatnpc("<p,neutral>I'll see you again when you come crawling back, begging to be cut in on the deal.");
+        return;
+    }
+}
+~chatplayer("<p,neutral>Well...<br>I guess nobody is really going to lose out on anything, and we don't even know if there is any treasure...");
+~chatplayer("<p,neutral>Aw, go on then. Count me in.");
+~desert_stage(^desert_partners);
+~chatnpc("<p,neutral>Good <text_gender("lad", "girl")>! Well, if we split up we'll be able to find treasure quicker.");
+~chatnpc("<p,neutral>I'll continue searching around here in this Bedabin Camp, you head due South to the Bandit Village. If either of us find anything, we'll come find each other and say what, okay?");
+~chatnpc("<p,neutral>You head due South, see what you can find out about this tablet.");
+
+[label,asgarnia_partners]
+~chatnpc("<p,neutral>Hello again.<br>You find any signs of that treasure yet?");
+if (%deserttreasure < ^desert_diamonds) {
+    ~chatplayer("<p,neutral>Not yet...");
+    ~chatnpc("<p,neutral>Well, head south to that bandit camp.<br>I bet if there's anything out here, they'll know about it.");
+    ~chatnpc("<p,neutral>Don't let on it might be valuable though! Those thieves will steal it as soon as look at you!");
+    return;
+}
+~chatplayer("<p,neutral>Not as such...<br>Although I think I'm onto something of a promising lead...");
+~chatplayer("<p,neutral>Did you ever hear of something called the Diamonds of Azzanadra?");
+~chatnpc("<p,neutral>Diamonds of Azzanadra?<br>That sounds very promising indeed!");
+~chatplayer("<p,neutral>So you have heard of them?");
+~chatnpc("<p,neutral>Nope, never heard of them before, but you said diamonds! Diamonds are always promising!");
