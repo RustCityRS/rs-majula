@@ -5,40 +5,35 @@
 // are restored they recharge Prayer like altars.
 [oploc1,mom2_statue_god_apmeken_broken]
 if (~mom2_restoring = false | %varplayerbit_6151 = 1) {
-    ~mom2_statue_altar;
-    return;
+    @mom2_statue_altar;
 }
 %varplayerbit_6151 = 1;
 ~mom2_restored_spirit;
 
 [oploc1,mom2_statue_god_crondis_broken]
 if (~mom2_restoring = false | %varplayerbit_6152 = 1) {
-    ~mom2_statue_altar;
-    return;
+    @mom2_statue_altar;
 }
 %varplayerbit_6152 = 1;
 ~mom2_restored_spirit;
 
 [oploc1,mom2_statue_god_het_broken]
 if (~mom2_restoring = false | %varplayerbit_6153 = 1) {
-    ~mom2_statue_altar;
-    return;
+    @mom2_statue_altar;
 }
 %varplayerbit_6153 = 1;
 ~mom2_restored_spirit;
 
 [oploc1,mom2_statue_god_scabaras_broken]
 if (~mom2_restoring = false | %varplayerbit_6154 = 1) {
-    ~mom2_statue_altar;
-    return;
+    @mom2_statue_altar;
 }
 %varplayerbit_6154 = 1;
 ~mom2_restored_spirit;
 
 [oploc1,mom2_statue_god_icthlarin_broken]
 if (~mom2_restoring = false | %varplayerbit_6155 = 1) {
-    ~mom2_statue_altar;
-    return;
+    @mom2_statue_altar;
 }
 %varplayerbit_6155 = 1;
 ~mom2_restored_spirit;
@@ -59,7 +54,7 @@ def_int $percent = ~mom2_restored_part;
 mes("Your actions have restored part of the mummy's spirit. She is now <tostring($percent)>% complete. You gain <tostring(divide($xp, 10))> Prayer experience.");
 stat_advance(prayer, $xp);
 
-[proc,mom2_statue_altar]
+[label,mom2_statue_altar]
 if (~mom2_spirit_count < 5) {
     ~displaymessage(^dm_default);
     return;
