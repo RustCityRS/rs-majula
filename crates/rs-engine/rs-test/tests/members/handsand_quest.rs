@@ -832,6 +832,23 @@ fn berries_dye_and_a_bullseye_lens_make_the_rose_lens() {
         assert_eq!(held(engine, &client, "handsand_rose_lens"), 1);
         assert_eq!(held(engine, &client, "bullseye_lantern_lens"), 0);
         assert_eq!(held(engine, &client, "handsand_pink_dye"), 0);
+
+        // Each berry as the obj used on, and redberry pie making still works.
+        for (slot, name) in [(10, "handsand_bottle_water"), (11, "redberries"), (12, "white_berries"), (13, "pie_shell"), (14, "redberries")] {
+            give(engine, &client, slot, name, 1);
+        }
+        let m = use_on(engine, &mut client, (10, "handsand_bottle_water"), (12, "white_berries"));
+        assert!(m.iter().any(|l| l == "You'll need to use red berries first."), "{m:?}");
+        let m = use_on(engine, &mut client, (10, "handsand_bottle_water"), (11, "redberries"));
+        assert!(m.iter().any(|l| l == "Now you just need to add white berries to make the pink dye."), "{m:?}");
+        assert_eq!(held(engine, &client, "handsand_redberry_juice"), 1);
+        give(engine, &client, 15, "handsand_redberry_juice", 1);
+        use_on(engine, &mut client, (15, "handsand_redberry_juice"), (12, "white_berries"));
+        assert_eq!(held(engine, &client, "handsand_pink_dye"), 1);
+        let (shell, berries) = (id(engine, "obj", "pie_shell"), id(engine, "obj", "redberries"));
+        client.if_button_t(BACKPACK, 13, shell, BACKPACK, 14, berries);
+        let t = converse(engine, &mut client, &[], 400);
+        says(&t, &["Cooking level of 10"]);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
     });

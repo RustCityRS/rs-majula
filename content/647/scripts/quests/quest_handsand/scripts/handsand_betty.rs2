@@ -97,19 +97,8 @@ switch_obj (last_useitem) {
     case default : ~displaymessage(^dm_default);
 }
 
-[opheldu,redberries]
-if (last_useitem = handsand_bottle_water) {
-    @handsand_make_juice;
-}
-~displaymessage(^dm_default);
-
-[opheldu,white_berries]
-switch_obj (last_useitem) {
-    case handsand_bottle_water : @handsand_need_redberries;
-    case handsand_redberry_juice : @handsand_make_dye;
-    case default : ~displaymessage(^dm_default);
-}
-
+// The other way round (bottle on berries) is handled by [opheldu,redberries] in pies.rs2 and
+// [opheldu,white_berries] in brew_potion.rs2: a trigger may only be defined once.
 [opheldu,handsand_redberry_juice]
 if (last_useitem = white_berries) {
     @handsand_make_dye;
