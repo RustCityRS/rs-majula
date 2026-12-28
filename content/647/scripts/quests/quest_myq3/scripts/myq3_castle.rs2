@@ -21,8 +21,20 @@ if (coordz(coord) >= coordz(loc_coord)) {
     ~displaymessage(^dm_default);
 }
 
-// Safalaan, by the castle and later at the base camp.
-[opnpc1,safalaan]
+// Safalaan, by the castle and later at the base camp: two multinpcs that show safalaan. The engine
+// runs the spawned type's trigger, which has no name or head of its own.
+[opnpc1,myreque_pt3_multi_safalaan_castle] @myq3_safalaan_talk;
+
+[opnpc1,myreque_pt3_multi_safalaan_basecamp] @myq3_safalaan_talk;
+
+[proc,myq3_safalaan_chat](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Safalaan", safalaan, $string);
+
+[label,myq3_safalaan_talk]
 if (%myq3_main_quest < ^myq3_hideout_revisited) {
     ~displaymessage(^dm_default);
     return;
@@ -40,14 +52,14 @@ if (%myq3_main_quest = ^myq3_sketched_south) {
 
 [label,myq3_safalaan_meeting]
 ~chatplayer("<p,neutral>Hello, my name is <displayname>. I come with a very important message from Vertida.");
-~chatnpc("<p,neutral>Vertida, eh? What makes you think I know a Vertida?");
+~myq3_safalaan_chat("<p,neutral>Vertida, eh? What makes you think I know a Vertida?");
 ~chatplayer("<p,neutral>He's asked me to come and seek you out. I am working with Veliaf in Burgh de Rott.");
-~chatnpc("<p,neutral>Ah, Veliaf! Myreque prevail! My friend, you're just the tonic for my otherwise black mood. Tell me, what news comes from the west?");
+~myq3_safalaan_chat("<p,neutral>Ah, Veliaf! Myreque prevail! My friend, you're just the tonic for my otherwise black mood. Tell me, what news comes from the west?");
 @multi3("I went to see King Roald to see if he would send troops to aid our situation.", myq3_safalaan_roald, "I was attacked near Paterdomus on my travels.", myq3_safalaan_attacked, "Okay, thanks.", myq3_safalaan_thanks);
 
 [label,myq3_safalaan_roald]
 ~chatplayer("<p,neutral>I went to see King Roald to see if he would send troops to aid our situation. Unfortunately, his advisor reminded him that Guthixian edicts prevent his intervention at this time.");
-~chatnpc("<p,neutral>Guthixian edicts, eh? Hmm. Well I commend you on your efforts to rally support for our cause, but I have a strange feeling about Roald's reasons for not aiding us. I seem to remember that 'Guthixian edicts' have been given as a reason before when help was requested.");
+~myq3_safalaan_chat("<p,neutral>Guthixian edicts, eh? Hmm. Well I commend you on your efforts to rally support for our cause, but I have a strange feeling about Roald's reasons for not aiding us. I seem to remember that 'Guthixian edicts' have been given as a reason before when help was requested.");
 ~chatplayer("<p,neutral>I'm afraid that's not all. I was attacked by werewolves on the western side of the Salve, near to Paterdomus. I was knocked unconscious and left for dead.");
 @myq3_safalaan_dreadful;
 
@@ -56,14 +68,14 @@ if (%myq3_main_quest = ^myq3_sketched_south) {
 @myq3_safalaan_dreadful;
 
 [label,myq3_safalaan_dreadful]
-~chatnpc("<p,neutral>This is dreadful! They've discovered a way to get past the Salve's magical influence? I am surprised with this that Drakan doesn't start a full onslaught. You have done well to bring me this information. I must return now to the base camp in order to discuss this information and work out what must be done.");
+~myq3_safalaan_chat("<p,neutral>This is dreadful! They've discovered a way to get past the Salve's magical influence? I am surprised with this that Drakan doesn't start a full onslaught. You have done well to bring me this information. I must return now to the base camp in order to discuss this information and work out what must be done.");
 @multi2("Can I help in some way?", myq3_safalaan_task, "Okay, thanks.", myq3_safalaan_thanks);
 
 [label,myq3_safalaan_task]
 ~chatplayer("<p,neutral>Can I help in some way?");
-~chatnpc("<p,neutral>Yes, you certainly can, my friend. I was on a mission to scout out this castle. We need to get plans of the castle in order to mount an attack. I have yet to start, but please could you take over for me?");
+~myq3_safalaan_chat("<p,neutral>Yes, you certainly can, my friend. I was on a mission to scout out this castle. We need to get plans of the castle in order to mount an attack. I have yet to start, but please could you take over for me?");
 ~chatplayer("<p,neutral>I can certainly try! Are there any specific details I should know?");
-~chatnpc("<p,neutral>Indeed there are. We need sketches of the northern, western, and southern sides of the castle. I've checked the situation out with regards to the vyrewatch flight patterns and you'll attract less attention if you quickly make your way to the north and to that sketch first, then sketch the western side, and finally finish off here at the southern aspect.");
+~myq3_safalaan_chat("<p,neutral>Indeed there are. We need sketches of the northern, western, and southern sides of the castle. I've checked the situation out with regards to the vyrewatch flight patterns and you'll attract less attention if you quickly make your way to the north and to that sketch first, then sketch the western side, and finally finish off here at the southern aspect.");
 if (inv_total(inv, charcoal) = 0) {
     inv_add(inv, charcoal, 1);
 }
@@ -74,7 +86,7 @@ if ($sheets > 0) {
 }
 mes("Safalaan gives you some charcoal and papyrus.");
 ~myq3_set_progress(^myq3_safalaan_met);
-~chatnpc("<p,neutral>Just in case you run into some troubles and need some more, you can get some more papyrus off old man Ral. He's helped us out once or twice before. Good luck, my friend. Return to the base camp when you have completed the plans.");
+~myq3_safalaan_chat("<p,neutral>Just in case you run into some troubles and need some more, you can get some more papyrus off old man Ral. He's helped us out once or twice before. Good luck, my friend. Return to the base camp when you have completed the plans.");
 @myq3_safalaan_mission_menu;
 
 [label,myq3_safalaan_mission_menu]
@@ -82,20 +94,20 @@ mes("Safalaan gives you some charcoal and papyrus.");
 
 [label,myq3_safalaan_going]
 ~chatplayer("<p,neutral>What are you going to do?");
-~chatnpc("<p,neutral>With the news you've just given me, I'll need to go back to the base and discuss the implications with the rest of my team. Your help in this matter will be greatly appreciated.");
+~myq3_safalaan_chat("<p,neutral>With the news you've just given me, I'll need to go back to the base and discuss the implications with the rest of my team. Your help in this matter will be greatly appreciated.");
 
 [label,myq3_safalaan_thanks]
 ~chatplayer("<p,neutral>Okay, thanks.");
 
 [label,myq3_safalaan_report]
 ~chatplayer("<p,neutral>Hey, Vanstrom attacked me near the castle.");
-~chatnpc("<p,shock>WHAT?");
+~myq3_safalaan_chat("<p,shock>WHAT?");
 ~chatplayer("<p,neutral>He just flew at me out of nowhere. I was trying to fight him, but I just couldn't hurt him.");
-~chatnpc("<p,neutral>Brave, very brave. He didn't follow you here did he?");
+~myq3_safalaan_chat("<p,neutral>Brave, very brave. He didn't follow you here did he?");
 ~chatplayer("<p,neutral>No, I'm pretty sure I wasn't followed. So anyway, during the fight, Vanstrom knocked me to the floor and I thought I was done for when a woman names Sarius seemed to appear from nowhere.");
-~chatnpc("<p,neutral>Sarius, you say. Hmmm, interesting. Was Vanescula nearby?");
+~myq3_safalaan_chat("<p,neutral>Sarius, you say. Hmmm, interesting. Was Vanescula nearby?");
 ~chatplayer("<p,neutral>No, I saw Vanescula and Ranis earlier, but when I saw Sarius arrive, Vanescula wasn't around. Sarius told Vanstrom that Vanescula wanted to interrogate me. So Vanstrom got angry and flew away. Sarius then told me about a message which was meant for you. Something about 'smoke and statues'? She said that Vanescula was interested in you for some reason?");
-~chatnpc("<p,neutral>Well, <displayname>, my friend, you certainly seem to have had a very close call. Thanks for letting me know all of this - it's very helpful.");
+~myq3_safalaan_chat("<p,neutral>Well, <displayname>, my friend, you certainly seem to have had a very close call. Thanks for letting me know all of this - it's very helpful.");
 ~myq3_set_progress(^myq3_vanstrom_reported);
 @myq3_safalaan_menu;
 
@@ -110,7 +122,7 @@ if (inv_total(inv, myq3_castle_sketch_1) > 0 & inv_total(inv, myq3_castle_sketch
 
 [label,myq3_safalaan_sketches]
 ~chatplayer("<p,happy>I have all three sketches for you!");
-~chatnpc("<p,happy>You have my gratitude, friend! Myreque prevail! I need to take a good look at these and see if we can find something.");
+~myq3_safalaan_chat("<p,happy>You have my gratitude, friend! Myreque prevail! I need to take a good look at these and see if we can find something.");
 inv_del(inv, myq3_castle_sketch_1, 1);
 inv_del(inv, myq3_castle_sketch_2, 1);
 inv_del(inv, myq3_castle_sketch_3, 1);
@@ -120,25 +132,25 @@ inv_del(inv, myq3_castle_sketch_3, 1);
 
 [label,myq3_safalaan_liked]
 ~chatplayer("<p,neutral>How do you like those sketches I did for you?");
-~chatnpc("<p,happy>They're really very good, my friend, we're all very grateful for your help.");
+~myq3_safalaan_chat("<p,happy>They're really very good, my friend, we're all very grateful for your help.");
 @myq3_safalaan_menu;
 
 [label,myq3_safalaan_news]
 ~chatplayer("<p,neutral>Is there any new information?");
-~chatnpc("<p,neutral>Not so far, my friend. We're discussing the news you gave me regarding the werewolves in Misthalin.");
+~myq3_safalaan_chat("<p,neutral>Not so far, my friend. We're discussing the news you gave me regarding the werewolves in Misthalin.");
 @myq3_safalaan_menu;
 
 [label,myq3_safalaan_area]
 ~chatplayer("<p,neutral>Can you tell me something about this area?");
-~chatnpc("<p,neutral>Yes I could, but I'm a little busy right now. Perhaps later?");
+~myq3_safalaan_chat("<p,neutral>Yes I could, but I'm a little busy right now. Perhaps later?");
 @myq3_safalaan_menu;
 
 [label,myq3_safalaan_next]
 ~chatplayer("<p,neutral>What should I do now?");
 if (%myq3_sketches_given = 1) {
-    ~chatnpc("<p,neutral>Hmm, good question. Didn't you mention something about Sarius and a message?");
+    ~myq3_safalaan_chat("<p,neutral>Hmm, good question. Didn't you mention something about Sarius and a message?");
 } else {
-    ~chatnpc("<p,neutral>Hmm, good question. Didn't you mention something about Sarius? She gave you some information regarding a message didn't she? It might be useful if you could get a hold of it.");
+    ~myq3_safalaan_chat("<p,neutral>Hmm, good question. Didn't you mention something about Sarius? She gave you some information regarding a message didn't she? It might be useful if you could get a hold of it.");
 }
 @myq3_safalaan_menu;
 
