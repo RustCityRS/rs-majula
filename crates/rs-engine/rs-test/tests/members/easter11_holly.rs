@@ -59,6 +59,15 @@ fn visitor(engine: &mut Engine, npc: &str, stage: i32) -> (HarnessClient, Nid) {
     (client, nid)
 }
 
+/// Ends a visitor's use before the next one. Its staff level was raised after it joined, so
+/// removing it as staff would take from a count it was never added to.
+fn retire(engine: &mut Engine, client: &HarnessClient) {
+    engine
+        .harness_player_mut(client.pid)
+        .expect("the visitor")
+        .staff_mod_level = StaffModLevel::Normal;
+}
+
 /// `easter11_miniquest`: bits 18-23 of varp `easter11_base`.
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = engine
@@ -928,11 +937,13 @@ fn the_true_year_completes_holly_and_the_aftercare_works() {
             assert_eq!(carried(engine, &client, "easter11_year_real"), 0);
             assert_eq!(carried(engine, &client, "easter11_sunbeam_crown"), 1);
             assert_eq!(earned_crown(engine, &client), 1);
+            retire(engine, &client);
         }
 
         let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 60);
         let texts = scene(engine, &mut client, nid, &["Has spring arrived properly now?"]);
         assert_said(&texts, &["Yes! Everything is shiny and nice."]);
+        retire(engine, &client);
 
         let (mut client, nid) = visitor(engine, "easter11_queen_of_snow", 60);
         let texts = scene(
