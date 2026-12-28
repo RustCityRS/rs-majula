@@ -14,6 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -101,7 +102,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -198,7 +199,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -207,7 +208,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..40 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -458,7 +459,7 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
 fn walk(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) -> bool {
     client.move_gameclick(x, z);
     for _ in 0..60 {
-        engine.cycle();
+        engine.tick();
         let (px, pz, _) = at(engine, client);
         if (px, pz) == (x, z) {
             break;
