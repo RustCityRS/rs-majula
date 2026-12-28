@@ -1,0 +1,609 @@
+//! In Search of the Myreque at 647 (spec rs-majula-spec 647/quests/searchformyreque.toml): the
+//! start at Vanstrom Klause in Canifis (needs Nature Spirit), stage %routequest 5, and the
+//! reward of 600 xp in five skills plus 2 quest points. %routequest is the cache's varp 387.
+
+#![cfg(since_530)]
+
+use crate::client_packet::ClientPacket;
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::runner;
+use rs_test::talk::{converse, settexts, talk_to};
+use rs_vm::subject::ScriptSubject;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const ATTACK: usize = 0;
+const DEFENCE: usize = 1;
+const STRENGTH: usize = 2;
+const HITPOINTS: usize = 3;
+const CRAFTING: usize = 12;
+
+fn varp(engine: &Engine, name: &str) -> u16 {
+    engine
+        .cache
+        .varps
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no varp {name}"))
+        .id
+        .g2()
+}
+
+fn get(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let id = varp(engine, name);
+    engine.harness_player(client.pid).unwrap().vars.get(id).as_int()
+}
+
+fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[stat] as i32
+}
+
+/// Walk beside Vanstrom Klause (multi npc 2020 shows him until the ambush) and open his dialogue.
+fn reach_vanstrom(engine: &mut Engine, client: &mut HarnessClient) {
+    // Vanstrom Klause, seated in Canifis (multi npc 2020 shows him until the ambush).
+    reach_npc(engine, client, "multi_vanstrom_stranger_entity");
+}
+
+/// Walk beside the npc with this debugname and open its dialogue.
+fn reach_npc(engine: &mut Engine, client: &mut HarnessClient, debugname: &str) {
+    let vanstrom = engine
+        .cache
+        .npcs
+        .get_by_debugname(debugname)
+        .expect("the npc")
+        .id;
+    let (nid, x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == vanstrom)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.y(), c.z())
+        })
+        .expect("Vanstrom is spawned");
+    let mut reached = false;
+    let mut msgs = Vec::new();
+    for attempt in 0..12usize {
+        let tiles: Vec<(u16, u16)> = (1i16..=2)
+            .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .filter(|&(ax, az)| !rsmod::is_flagged(ax, az, y, 0x100 | 0x200000))
+            .collect();
+        let at = tiles[attempt % tiles.len()];
+        engine.harness_telejump(client.pid, at.0, y, at.1);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        client.packets();
+        talk_to(client, nid);
+        let mut seen = false;
+        for _ in 0..10 {
+            engine.tick();
+            let packets = client.packets();
+            msgs.extend(HarnessClient::game_messages(&packets));
+            if !rs_test::talk::settexts(&packets).is_empty() {
+                seen = true;
+                break;
+            }
+        }
+        if seen {
+            reached = true;
+            break;
+        }
+    }
+    assert!(
+        reached,
+        "Vanstrom was never reached: {:?} {:?}",
+        engine.script_errors.take(),
+        msgs
+    );
+}
+
+#[test]
+fn in_search_of_the_myreque_starts_and_pays_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client: HarnessClient = engine.harness_login_returning("myreque_647").expect("login");
+        for _ in 0..10 {
+            engine.tick();
+        }
+        let (druidspirit, qp) = (varp(engine, "druidspirit"), varp(engine, "qp"));
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(druidspirit, VarValue::Int(110));
+        // Already counted: Nature Spirit's 2 and Unstable Foundations' 1, so only this quest's 2 move %qp.
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(qp, VarValue::Int(3));
+
+        reach_vanstrom(engine, &mut client);
+        let start = converse(
+            engine,
+            &mut client,
+            &[
+                "Why do they need help? Are they in trouble?",
+                "Perhaps I could help you out here.",
+                "Yes, I'll do it!",
+            ],
+            400,
+        );
+        assert_eq!(start.unanswered, None, "{:?}", start.texts);
+        assert!(
+            start.said("That's great news, my friend, really great news! Perhaps the many peoples of Morytania now have an additional hero that they can come to rely upon!"),
+            "{:?}",
+            start.texts
+        );
+        assert_eq!(get(engine, &client, "routequest"), 5, "started");
+
+        // The reward.
+        let before_qp = engine.harness_player(client.pid).unwrap().vars.get(qp).as_int();
+        let before: Vec<i32> = [ATTACK, DEFENCE, STRENGTH, HITPOINTS, CRAFTING]
+            .iter()
+            .map(|&s| xp(engine, &client, s))
+            .collect();
+        let uid = engine.harness_player(client.pid).unwrap().uid;
+        engine
+            .run_script_by_name(
+                "[queue,routequest_complete]",
+                Some(ScriptSubject::Player(uid)),
+                None,
+                Some(true),
+                Some(true),
+                None,
+            )
+            .expect("routequest_complete");
+        for _ in 0..8 {
+            engine.tick();
+        }
+        assert_eq!(get(engine, &client, "routequest"), 105, "complete");
+        for (i, &s) in [ATTACK, DEFENCE, STRENGTH, HITPOINTS, CRAFTING].iter().enumerate() {
+            assert_eq!(xp(engine, &client, s) - before[i], 6000, "600 xp in stat {s}");
+        }
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().vars.get(qp).as_int() - before_qp,
+            2,
+            "2 quest points"
+        );
+        assert!(
+            engine.script_errors.take().is_empty(),
+            "no script errors"
+        );
+    });
+}
+
+#[test]
+fn in_search_of_the_myreque_needs_nature_spirit() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client: HarnessClient = engine.harness_login_returning("myreque_gate_647").expect("login");
+        for _ in 0..10 {
+            engine.tick();
+        }
+        reach_vanstrom(engine, &mut client);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(
+            talk.said("Hmm, well, I am a little concerned about some friends of mine. Nothing for you to worry about though."),
+            "{:?}",
+            talk.texts
+        );
+        assert_eq!(get(engine, &client, "routequest"), 0, "not started without Nature Spirit");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+fn obj(engine: &Engine, name: &str) -> rs_ver::TypeId {
+    *engine
+        .cache
+        .objs
+        .debugnames
+        .get(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
+    let id = varp(engine, "routequest");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id, VarValue::Int(stage));
+}
+
+fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let client: HarnessClient = engine.harness_login_returning(name).expect("login");
+    for _ in 0..10 {
+        engine.tick();
+    }
+    let druidspirit = varp(engine, "druidspirit");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(druidspirit, VarValue::Int(110));
+    set_stage(engine, &client, stage);
+    client
+}
+
+/// Right-click Row on the Mort'ton rowboat (OPLOC2) at its tile.
+fn row_boat(engine: &mut Engine, client: &mut HarnessClient) {
+    let loc = *engine.cache.locs.debugnames.get("route_rowboat_mortton").expect("loc");
+    let mut p = ClientPacket::new();
+    p.p2_alt1(loc.int())
+        .p1_alt2(0)
+        .p2_alt2(3284)
+        .p2_alt3(3523);
+    client.send(ClientProt::OpLoc2, &p.finish());
+    for _ in 0..40 {
+        engine.tick();
+        client.packets();
+    }
+}
+
+#[test]
+fn myreque_cyreg_answers_boat_and_fare() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_cyreg647", 5);
+        give(engine, &client, 0, "steel_longsword", 1);
+        give(engine, &client, 1, "steel_sword", 2);
+        give(engine, &client, 2, "steel_dagger", 1);
+        give(engine, &client, 3, "steel_mace", 1);
+        give(engine, &client, 4, "steel_warhammer", 1);
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
+        let talk = converse(
+            engine,
+            &mut client,
+            &[
+                "Well, I guess they'll just die without weapons",
+                "Resourceful enough to get their own steel weapons?",
+                "If you don't tell me, their deaths are on your head!",
+                "What kind of a man are you to say that you don't care?",
+            ],
+            600,
+        );
+        assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
+        assert!(talk.said("I don't have anything which I can use against them at this time."), "{:?}", talk.texts);
+        assert_eq!(get(engine, &client, "routequest"), 15, "boatman agreed");
+
+        // Pouch of 5 and 3 planks: he takes the planks and the boat is ready.
+        give(engine, &client, 5, "druid_pouch", 5);
+        give(engine, &client, 6, "woodplank", 3);
+        give(engine, &client, 7, "coins", 100);
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
+        let talk = converse(
+            engine,
+            &mut client,
+            // The box can still read as open for a tick after the answer, so the answer is on offer twice.
+            &["Give wooden planks to Cyreg.", "Give wooden planks to Cyreg."],
+            600,
+        );
+        assert!(talk.said("Very well, You can take the boat."), "{:?}", talk.texts);
+        assert_eq!(get(engine, &client, "routequest"), 20, "boat repaired");
+        assert_eq!(held(engine, &client, "woodplank"), 0, "planks taken");
+
+        // Without the blessed sickle he will not row.
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 20, "no sickle, no trip");
+        assert_eq!(held(engine, &client, "coins"), 100);
+
+        // With it, ten coins are paid and the Hollows are reached.
+        give(engine, &client, 8, "silver_sickle_blessed", 1);
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
+        assert_eq!(held(engine, &client, "coins"), 90, "10 coins fare");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+#[test]
+fn myreque_cyreg_wrong_answer_changes_nothing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_cyreg2_647", 5);
+        give(engine, &client, 0, "steel_longsword", 1);
+        give(engine, &client, 1, "steel_sword", 2);
+        give(engine, &client, 2, "steel_dagger", 1);
+        give(engine, &client, 3, "steel_mace", 1);
+        give(engine, &client, 4, "steel_warhammer", 1);
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
+        let _ = converse(
+            engine,
+            &mut client,
+            &["Oh come on, you can tell me!", "I'll give you some cash", "Ok, thanks."],
+            300,
+        );
+        assert_eq!(get(engine, &client, "routequest"), 10, "spoke to the boatman only");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+fn give_worn(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("worn").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+#[test]
+fn myreque_boat_needs_five_pouch_items_and_ring_of_charos_waives_fare() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_boat647", 20);
+        give(engine, &client, 0, "silver_sickle_blessed", 1);
+        give(engine, &client, 1, "druid_pouch", 4);
+        give(engine, &client, 2, "coins", 100);
+        // Four pouch items are not enough.
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 20, "four pouch items, no trip");
+        assert_eq!(held(engine, &client, "coins"), 100);
+
+        // Five are, and a worn Ring of charos (a) waives the fare.
+        let mut client = login_at_cyreg(engine, "myreque_boat2_647", 20);
+        give(engine, &client, 0, "silver_sickle_blessed", 1);
+        give(engine, &client, 1, "druid_pouch", 5);
+        give(engine, &client, 2, "coins", 100);
+        give_worn(engine, &client, 12, "ring_of_charos_unlocked");
+        reach_npc(engine, &mut client, "route_cyreg_paddlehorn");
+        row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
+        assert_eq!(held(engine, &client, "coins"), 100, "no fare with the ring");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+/// View on the quest list's row (questlist_v4:quests) and the journal's first line (qj1).
+const QUEST_LIST: i32 = 190 << 16 | 18;
+const ROUTEQUEST_ROW: i32 = 65;
+const JOURNAL_LINE_1: u32 = 275 << 16 | 16;
+
+/// The journal's text once View is clicked on the quest's row, its colour tags taken off.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
+    let mut p = ClientPacket::new();
+    p.p4(QUEST_LIST).p2_alt3(-1).p2_alt1(ROUTEQUEST_ROW);
+    client.send(ClientProt::IfButton1, &p.finish());
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(settexts(&client.packets()));
+    }
+    engine.harness_close_modal(client.pid);
+    let mut plain = String::new();
+    for line in 0..60 {
+        let text = texts
+            .iter()
+            .find(|(c, _)| *c == JOURNAL_LINE_1 + line)
+            .map_or("", |(_, t)| t.as_str());
+        let mut tag = false;
+        for ch in text.chars() {
+            match ch {
+                '<' => tag = true,
+                '>' => tag = false,
+                _ if !tag => plain.push(ch),
+                _ => {}
+            }
+        }
+        plain.push(' ');
+    }
+    plain
+}
+
+/// The journal opens at every stage the walkthrough passes through, with that stage's own text.
+#[test]
+fn myreque_journal_reads_each_stage() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_journal647", 0);
+        let cases: &[(i32, &[&str])] = &[
+            (0, &["of the Dog Inn", "Nature Spirit", "level 97 foe"]),
+            (5, &["Vanstrom Klause asked me to take some", "1 x Steel longsword", "2 x Steel sword"]),
+            (10, &["boatman won't take me to the Myreque's hideout", "Vanstrom did say I have to be persuasive"]),
+            (15, &["persuaded the boatman", "Ghasts"]),
+            (20, &["but I can use his"]),
+            (25, &["The boatman loaned me the use of his boat"]),
+            (52, &["Curpile", "some questions"]),
+            (60, &["I need to look for the members"]),
+            (65, &["Veliaf is busy", "Sani Piliu", "Harold Evans", "Radigad Ponfit", "Polmafi Fredygris", "Ivan Strom"]),
+            (70, &["I tried talking to Veliaf but he was still busy"]),
+            (85, &["killed the hell hound and saved the rest of the Myreque"]),
+            (97, &["double crossing"]),
+            (100, &["double crossing"]),
+            (105, &["QUEST COMPLETE", "Vanstrom Klause to deliver weapons", "quicker route between Mort'ton and Canifis"]),
+        ];
+        for (stage, phrases) in cases {
+            set_stage(engine, &client, *stage);
+            let text = journal(engine, &mut client);
+            for phrase in *phrases {
+                assert!(
+                    text.contains(phrase),
+                    "stage {stage}: journal lacks {phrase:?}, reads {text:?}"
+                );
+            }
+            assert!(
+                engine.script_errors.take().is_empty(),
+                "stage {stage}: no script errors"
+            );
+        }
+    });
+}
+
+// ---- Part 3: the Hollows and Curpile ----
+
+const RUNG_BITS: [u32; 3] = [20, 21, 22];
+
+fn rung_fixed(engine: &Engine, client: &HarnessClient, n: usize) -> bool {
+    (get(engine, client, "routequestmulti") >> RUNG_BITS[n]) & 1 == 1
+}
+
+fn set_rungs(engine: &mut Engine, client: &HarnessClient, bits: i32) {
+    let id = varp(engine, "routequestmulti");
+    let now = engine.harness_player(client.pid).unwrap().vars.get(id).as_int();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(id, VarValue::Int(now | bits));
+}
+
+/// Click option `op` (1 or 5) of the loc `name` at (x, z).
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, op: u8, x: u16, z: u16) {
+    let loc = *engine.cache.locs.debugnames.get(name).unwrap_or_else(|| panic!("no loc {name}"));
+    let mut p = ClientPacket::new();
+    if op == 5 {
+        p.p2_alt2(loc.int()).p2_alt2(x as i32).p1_alt1(0).p2_alt1(z as i32);
+        client.send(ClientProt::OpLoc5, &p.finish());
+    } else {
+        p.p2_alt1(z as i32).p2_alt1(loc.int()).p1(0).p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+    }
+    for _ in 0..12 {
+        engine.tick();
+        client.packets();
+    }
+}
+
+/// Mend the three bridge rungs at (3502, 3428..=3430), standing south of each.
+fn mend_bridge(engine: &mut Engine, client: &mut HarnessClient) {
+    for (n, z) in (3428u16..=3430).enumerate() {
+        engine.harness_telejump(client.pid, 3502, 0, z - 1);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        client.packets();
+        click_loc(engine, client, "swamp_bridge1", 5, 3502, z);
+        assert!(rung_fixed(engine, client, n), "rung {n} mended");
+    }
+}
+
+#[test]
+fn myreque_bridge_repair_takes_planks_nails_and_keeps_hammer() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_bridge647", 25);
+        give(engine, &client, 0, "woodplank", 3);
+        give(engine, &client, 1, "nails", 30);
+        give(engine, &client, 2, "hammer", 1);
+        mend_bridge(engine, &mut client);
+        assert_eq!(held(engine, &client, "woodplank"), 0, "3 planks used");
+        assert_eq!(held(engine, &client, "nails"), 0, "10 nails a rung");
+        assert_eq!(held(engine, &client, "hammer"), 1, "hammer kept");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+/// Answers by the options on offer. `right` takes the true answer, otherwise the last option.
+fn pick_answer(options: &[String], right: bool) -> usize {
+    if !right {
+        return 4;
+    }
+    let want = ["Cyreg Paddlehorn", "Drakan", "Santi Peliou", "Polmafi Ferdygris", "Ivan Strom", "Veliaf Hurtz"];
+    let key = want
+        .iter()
+        .find(|w| options.iter().any(|o| o.trim().starts_with(**w)))
+        .expect("a known question");
+    let answer = if *key == "Santi Peliou" { "Sani Piliu" } else { key };
+    options.iter().position(|o| o.trim().starts_with(answer)).expect("answer on offer")
+}
+
+/// Talk to Curpile, claim the weapons and answer the three questions.
+fn curpile_quiz(engine: &mut Engine, client: &mut HarnessClient, right: bool) -> Vec<String> {
+    reach_npc(engine, client, "curpile_fyod");
+    let mut said = Vec::new();
+    let mut convo = converse(engine, client, &["I've come to help the Myreque"], 400);
+    for _ in 0..4 {
+        said.extend(convo.texts.clone());
+        said.extend(convo.messages.clone());
+        let Some(options) = convo.unanswered.clone() else { break };
+        let pick = pick_answer(&options, right);
+        client.resume_pausebutton((234 << 16) | (2 + pick as i32), 0xFFFF);
+        convo = converse(engine, client, &[], 400);
+    }
+    said
+}
+
+fn give_weapons(engine: &mut Engine, client: &HarnessClient) {
+    give(engine, client, 0, "steel_longsword", 1);
+    give(engine, client, 1, "steel_sword", 2);
+    give(engine, client, 2, "steel_dagger", 1);
+    give(engine, client, 3, "steel_mace", 1);
+    give(engine, client, 4, "steel_warhammer", 1);
+}
+
+#[test]
+fn myreque_curpile_right_answers_reach_stage_55() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_quiz647", 52);
+        give_weapons(engine, &client);
+        let said = curpile_quiz(engine, &mut client, true).join(" ");
+        assert!(said.contains("Ok, I believes ya"), "{said}");
+        assert_eq!(get(engine, &client, "routequest"), 55, "questions answered");
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
+
+#[test]
+fn myreque_curpile_wrong_answers_knock_out_to_the_boat_keeping_the_bridge() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_at_cyreg(engine, "myreque_knock647", 52);
+        give_weapons(engine, &client);
+        set_rungs(engine, &client, 7 << 20);
+        let said = curpile_quiz(engine, &mut client, false).join(" ");
+        assert!(said.contains("you got them all wrong"), "{said}");
+        for _ in 0..30 {
+            engine.tick();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z()), (3522, 3285), "back at the Mort'ton boat");
+        assert_eq!(get(engine, &client, "routequest"), 52, "stage kept");
+        for n in 0..3 {
+            assert!(rung_fixed(engine, &client, n), "rung {n} still mended");
+        }
+        assert!(engine.script_errors.take().is_empty(), "no script errors");
+    });
+}
