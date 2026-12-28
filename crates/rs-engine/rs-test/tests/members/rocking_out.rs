@@ -1943,3 +1943,167 @@ fn leaving_the_prison_without_the_brooch_starts_izzys_task_again() {
         no_errors(engine);
     });
 }
+
+// Part 6: the finale and the rewards.
+
+const MARKS: [&str; 5] = [
+    "rocko_teach_mark",
+    "rocko_harry_mark",
+    "rocko_brain_mark",
+    "rocko_frank_mark",
+    "rocko_izzy_mark",
+];
+const THIEVING: usize = 17;
+const AGILITY: usize = 16;
+const CRAFTING: usize = 12;
+
+fn slot_of(engine: &mut Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = id(engine, "obj", name);
+    let inv = inv_named(engine, client, "inv");
+    (0..28u16)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held"))
+}
+
+/// At the Sergeant with all five marks, then the folder, the confession and back to the cell.
+fn confessed(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, RALPH_TOLD);
+    clear(engine, &client, "inv");
+    clear(engine, &client, "worn");
+    for (slot, mark) in MARKS.iter().enumerate() {
+        give(engine, &client, slot as u16, mark);
+    }
+    let t = sergeant(engine, &mut client, &[]);
+    says(&t, &["You? How did you escape?", "Now, put it all in nice and neat"]);
+    assert_eq!(held(engine, &client, "rocko_folder"), 1);
+    assert_eq!(stage(engine, &client), 40);
+
+    let folder = slot_of(engine, &client, "rocko_folder");
+    let mark = slot_of(engine, &client, "rocko_teach_mark");
+    let t = use_items(
+        engine,
+        &mut client,
+        (mark, "rocko_teach_mark"),
+        (folder, "rocko_folder"),
+        &[],
+    );
+    says(&t, &["You stuff the marks into the folder."]);
+    for mark in MARKS {
+        assert_eq!(held(engine, &client, mark), 0, "{mark} is in the folder");
+    }
+    assert_eq!(held(engine, &client, "rocko_folder_full"), 1);
+
+    let t = sergeant(engine, &mut client, &[]);
+    says(&t, &["store everything you have in the locker"]);
+    assert_eq!(held(engine, &client, "rocko_folder_full"), 0);
+    assert_eq!(stage(engine, &client), 41);
+    client
+}
+
+#[test]
+fn the_finale_tells_ralphs_tale_and_pays_the_rewards() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = confessed(engine, "ro_finale");
+        clear(engine, &client, "inv");
+        give(engine, &client, 0, "rocko_tin_cup");
+        let t = sergeant(engine, &mut client, &[]);
+        says(&t, &["store everything you have in the locker"]);
+        assert_eq!(stage(engine, &client), 41);
+
+        clear(engine, &client, "inv");
+        clear(engine, &client, "worn");
+        let t = sergeant(engine, &mut client, &[]);
+        says(&t, &["Are you ready to go now that you've confessed?"]);
+        assert_eq!(coord(engine, &client), CELL);
+        assert_eq!(stage(engine, &client), 42);
+
+        tele(engine, &mut client, CELL, 0);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(&t, &["Eh? How's that work?"]);
+        assert_eq!(stage(engine, &client), 43);
+
+        // Out through the bars with Izzy's picks, dressed as a guard, to the Locker Officer.
+        reach_with(engine, &mut client, None, 1, "bed_31452", (3032, 2987), &[]);
+        assert_eq!(held(engine, &client, "rocko_izzy_lockpicks"), 1);
+        wear(engine, &client, 0, "rocko_izzy_guard_hat");
+        wear(engine, &client, 4, "rocko_izzy_guard_shirt");
+        wear(engine, &client, 7, "rocko_izzy_guard_trousers");
+        wear(engine, &client, 3, "mithril_scimitar");
+        tele(engine, &mut client, (3035, 2979), 2);
+        op_loc(engine, &mut client, 1, "door_31454", (3035, 2979), &[]);
+        assert_eq!(coord(engine, &client), (3034, 2979));
+        let t = talk_near(engine, &mut client, "rocko_files_guard", &[]);
+        says(&t, &["Sure, I hadn't got around to filing it yet."]);
+        assert_eq!(held(engine, &client, "rocko_folder_full"), 1);
+        let t = talk_near(engine, &mut client, "rocko_files_guard", &[]);
+        says(&t, &["The saddest thing is"]);
+        assert_eq!(held(engine, &client, "rocko_folder_full"), 1);
+
+        let xp = [THIEVING, SMITHING, AGILITY, CRAFTING];
+        for skill in xp {
+            engine.harness_player_mut(client.pid).unwrap().stats.xp[skill] = 140_000_000;
+        }
+        tele(engine, &mut client, CELL, 0);
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(
+            &t,
+            &[
+                "this is not a tale fer multiple tellin's",
+                "Flog him anyway!",
+                "Captain of This Albatross.",
+                "here are some kittens",
+                "A representative of the fish community declined to comment.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 100);
+        assert_eq!(held(engine, &client, "rocko_folder_full"), 0);
+        for skill in xp {
+            let now = engine.harness_player(client.pid).unwrap().stats.xp[skill];
+            assert_eq!(now, 140_250_000, "25,000 xp in skill {skill}");
+        }
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 3);
+
+        let t = reach_with(engine, &mut client, None, 1, "rocko_prison_wall_custom", WINDOW, &[]);
+        says(&t, &["this is the safest place te be"]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn leaving_the_prison_before_the_tale_puts_the_folder_back() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = confessed(engine, "ro_folder_dive");
+        clear(engine, &client, "inv");
+        clear(engine, &client, "worn");
+        sergeant(engine, &mut client, &[]);
+        assert_eq!(stage(engine, &client), 42);
+        give(engine, &client, 0, "rocko_folder_full");
+        tele(engine, &mut client, CELL, 0);
+        reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Dive"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 41);
+        assert_eq!(held(engine, &client, "rocko_folder_full"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn after_the_quest_teach_gives_the_cage_and_harry_chats() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ro_after", 100);
+        clear(engine, &client, "inv");
+        let t = talk_near(engine, &mut client, "bill_teach", &[]);
+        says(&t, &["I think it be magical."]);
+        assert_eq!(held(engine, &client, "rocko_magic_cage"), 1);
+        let t = talk_near(engine, &mut client, "bill_teach", &[]);
+        says(&t, &["I suppose we wait te see what he does next."]);
+        assert_eq!(held(engine, &client, "rocko_magic_cage"), 1);
+        let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
+        says(&t, &["I wish you luck"]);
+        no_errors(engine);
+    });
+}
