@@ -562,28 +562,25 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16, na
     }
 }
 
-/// The first segment of each line, at its tile in square 51_70.
-const LINES: [(u16, u16, u16); 9] = [
-    (1, 30, 35),
-    (2, 34, 35),
-    (3, 29, 34),
-    (4, 30, 34),
-    (5, 33, 34),
-    (8, 28, 32),
-    (9, 32, 32),
-    (12, 31, 31),
-    (14, 35, 31),
+/// A segment of each line that carries the "Sweep-away" op, at its tile in square 51_70.
+const LINES: [(u16, char, u16, u16); 10] = [
+    (1, 'b', 31, 35),
+    (2, 'b', 35, 35),
+    (3, 'a', 29, 34),
+    (4, 'a', 30, 34),
+    (5, 'a', 33, 34),
+    (8, 'b', 29, 32),
+    (9, 'b', 33, 32),
+    (12, 'a', 31, 31),
+    (14, 'a', 35, 31),
+    (16, 'b', 31, 29),
 ];
 
 /// Sweeps `lines` in the player's clearing, whose corner is `base`.
 fn sweep(engine: &mut Engine, client: &mut HarnessClient, base: (u16, u16), lines: &[u16]) {
     for &line in lines {
-        let (x, z) = LINES
-            .iter()
-            .find(|l| l.0 == line)
-            .map(|l| (l.1, l.2))
-            .unwrap_or((30, 29));
-        let name = format!("swept_aggies_puzzle_ground_decor{line:02}a");
+        let &(_, part, x, z) = LINES.iter().find(|l| l.0 == line).unwrap();
+        let name = format!("swept_aggies_puzzle_ground_decor{line:02}{part}");
         click_loc(engine, client, base.0 + x, base.1 + z, &name);
     }
 }
