@@ -9,8 +9,7 @@
 //   T = runescape.wiki Transcript:Tears_of_Guthix_(quest), oldid 10124374 (2014-02-17), for the
 //       lines no recording changes.
 // Not built: the player's per-quest story lines and Juna's replies to them (only a few known),
-// the camera's move to the south cave (no tiles), the weekly minigame, the north climbing rocks,
-// and "That light-creature is too far away to see you clearly." (see tog_ride).
+// the camera's move to the south cave (no tiles), the weekly minigame, the north climbing rocks.
 
 [proc,tog_juna](string $text)
 ~chatnpc_specific("Juna", tog_juna_dummy, $text);
@@ -226,10 +225,17 @@ if (%tog_juna_bowl = ^tog_complete) {
 // STAND-INS: which seq and synth belong to which step is by their names only (rise seq_2046, the
 // lying pose bas_913 = seq_2048, tog_player_float_down, light_creature_grow/shrink); the split of
 // the ride into approach and crossing; and the creature that comes over is a temporary second one.
-// Not built: "That light-creature is too far away to see you clearly." (mIlC, 62r5). This trigger
-// only runs within the engine's approach distance of 10, the present range (its real number is
-// unknown), and beyond that the engine says "I can't reach that!".
-[apnpcu,light_creature] @tog_ride;
+// "That light-creature is too far away to see you clearly." (mIlC 2:37, 62r5). STAND-IN: the
+// boarding range (^tog_boarding_range). The recordings give no number. The engine only runs this
+// within 10 tiles; beyond that it says "I can't reach that!".
+[apnpcu,light_creature]
+if (last_useitem = tog_sapphire_lantern_lit & npc_range(coord) > ^tog_boarding_range) {
+    p_stopaction;
+    mes("That light-creature is too far away to see you clearly.");
+    return;
+}
+@tog_ride;
+
 [opnpcu,light_creature] @tog_ride;
 
 [label,tog_ride]

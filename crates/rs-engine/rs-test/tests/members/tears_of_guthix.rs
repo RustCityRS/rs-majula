@@ -406,43 +406,48 @@ fn a_sapphire_swaps_the_bullseye_lanterns_lens() {
     });
 }
 
-/// Stands on the south or north ledge within the approach distance (10) of a creature, waiting
-/// for one to drift near enough. Returns that creature.
-fn stand_on_ledge(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> Nid {
+const TOO_FAR: &str = "That light-creature is too far away to see you clearly.";
+
+/// Stands at the south or north edge of the chasm.
+fn stand_at_edge(engine: &mut Engine, client: &mut HarnessClient, south: bool) {
+    let (x, z) = if south { (3224, 9505) } else { (3226, 9526) };
+    assert!(walkable(x, 2, z), "the edge tile {x},{z} can be stood on");
+    engine.harness_telejump(client.pid, x, 2, z);
+    settle(engine, client, 3);
+    client.packets();
+}
+
+/// Waits for a creature to drift `from..=to` tiles from the player.
+fn creature_within(engine: &mut Engine, client: &mut HarnessClient, from: u16, to: u16) -> Nid {
     let want = tid(engine, "npc", "light_creature");
-    for _ in 0..600 {
+    for _ in 0..1500 {
+        let me = coord(engine, client);
         let found = engine
             .npc_list
             .npcs
             .iter()
             .flatten()
             .filter(|n| n.npc.uid.id() == want)
-            .find_map(|n| {
+            .find(|n| {
                 let c = n.npc.pathing.coord;
-                (-10i16..=10)
-                    .flat_map(|dx| (-10i16..=10).map(move |dz| (dx, dz)))
-                    .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
-                    .find(|&(x, z)| {
-                        let ledge = if south { z <= 9508 } else { z >= 9525 };
-                        ledge && (3218..=3232).contains(&x) && walkable(x, 2, z)
-                    })
-                    .map(|tile| (n.npc.uid.nid(), tile))
-            });
-        if let Some((nid, (x, z))) = found {
-            engine.harness_telejump(client.pid, x, 2, z);
-            settle(engine, client, 1);
+                (from..=to).contains(&c.x().abs_diff(me.0).max(c.z().abs_diff(me.1)))
+            })
+            .map(|n| n.npc.uid.nid());
+        if let Some(nid) = found {
             return nid;
         }
         engine.tick();
+        client.packets();
     }
-    panic!("no light creature comes within reach of the ledge (south: {south})");
+    panic!("no light creature drifts {from}-{to} tiles from {:?}", coord(engine, client));
 }
 
 /// Uses a lit sapphire lantern on a creature and follows the ride. Returns the ticks from the
 /// attraction line to the landing.
 fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
-    let nid = stand_on_ledge(engine, client, south);
+    stand_at_edge(engine, client, south);
     give(engine, client, 0, "tog_sapphire_lantern_lit");
+    let mut nid = creature_within(engine, client, 0, 7);
     client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
     let carrier = tid(engine, "npc", "tog_light_creature_carrying");
     let landing: &[u16] = if south { &[9504, 9505] } else { &[9528, 9529] };
@@ -450,9 +455,13 @@ fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
     let mut before = coord(engine, client);
     let mut moves = 0;
     let mut carried = false;
-    for tick in 0..80 {
+    for tick in 0..400 {
         engine.tick();
         let said = HarnessClient::game_messages(&client.packets());
+        if said.iter().any(|(_, m)| m.contains(TOO_FAR)) {
+            nid = creature_within(engine, client, 0, 7);
+            client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
+        }
         if said.iter().any(|(_, m)| m.contains("The light-creature is attracted to your beam and comes towards you...")) {
             started = Some(tick);
         }
@@ -493,7 +502,8 @@ fn a_light_creature_ignores_anything_but_the_lit_sapphire_lantern() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tog_unlit", 1);
-        let nid = stand_on_ledge(engine, &mut client, false);
+        stand_at_edge(engine, &mut client, false);
+        let nid = creature_within(engine, &mut client, 0, 9);
         give(engine, &client, 0, "tog_sapphire_lantern_unlit");
         client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_unlit"));
         let mut said = Vec::new();
@@ -503,6 +513,33 @@ fn a_light_creature_ignores_anything_but_the_lit_sapphire_lantern() {
         }
         assert!(said.iter().any(|m| m.contains("Nothing interesting happens.")), "{said:?}");
         assert!(coord(engine, &client).1 >= 9525, "{:?}", coord(engine, &client));
+    });
+}
+
+#[test]
+fn a_creature_out_of_range_is_too_far_away_to_see_the_lantern() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_far", 1);
+        stand_at_edge(engine, &mut client, false);
+        give(engine, &client, 0, "tog_sapphire_lantern_lit");
+        let lantern = tid(engine, "obj", "tog_sapphire_lantern_lit");
+        let mut said = Vec::new();
+        // The creature may drift a step before the lantern is seen: try again if it came near.
+        for _ in 0..10 {
+            stand_at_edge(engine, &mut client, false);
+            let nid = creature_within(engine, &mut client, 9, 10);
+            client.op_npc_t(nid, BACKPACK, 0, lantern);
+            for _ in 0..3 {
+                engine.tick();
+                said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+            }
+            if said.iter().any(|m| m.contains(TOO_FAR)) {
+                assert_eq!(coord(engine, &client), (3226, 9526), "nobody is carried");
+                return;
+            }
+        }
+        panic!("never said too far: {said:?}");
     });
 }
 
