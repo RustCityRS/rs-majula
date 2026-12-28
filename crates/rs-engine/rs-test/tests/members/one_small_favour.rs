@@ -601,6 +601,10 @@ fn make_lidded_pot(engine: &mut Engine, client: &mut HarnessClient) {
     let fired_from = around(OVEN.0, OVEN.1).into_iter().any(|(sx, sz)| {
         engine.harness_telejump(client.pid, sx, 0, sz);
         settle(engine, client, 3);
+        // The last tile's firing can land only now.
+        if held(engine, client, "potlid_unfired") == 0 {
+            return true;
+        }
         let slot = slot_of(engine, client, "potlid_unfired");
         client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, slot, unfired);
         tick(engine, client, 8);
@@ -1448,7 +1452,10 @@ fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     engine.harness_telejump(client.pid, sx, 0, sz);
     settle(engine, client, 3);
     let trapdoor = loc_id(engine, "ham_multi_trapdoor");
-    client.op_loc(5, 3165, 3252, trapdoor);
+    // Pick-lock (op5), which the harness's op_loc does not send.
+    let mut p = ClientPacket::new();
+    p.p2_alt2(trapdoor.int()).p2_alt2(3165).p1_alt1(0).p2_alt1(3252);
+    client.send(ClientProt::OpLoc5, &p.finish());
     act(engine, client);
     client.op_loc(1, 3165, 3252, trapdoor);
     settle(engine, client, 8);

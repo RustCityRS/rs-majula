@@ -97,7 +97,7 @@ if(%grandtree = ^grandtree_complete & map_members = ^true) {
 @gnome_pilot_talk;
 
 [label,gnome_pilot_talk]
-if (npc_type = pilot_white_wolf & ~osf_between(^one_small_favour_sanfew, ^one_small_favour_arhein) = true) {
+if (npc_type = pilot_white_wolf & (~osf_between(^one_small_favour_sanfew, ^one_small_favour_arhein) = true | %one_small_favour = ^one_small_favour_arhein_back)) {
     def_int $favour = ~bleemadge_front;
     if ($favour > 0) {
         @bleemadge_favour_menu($favour);
