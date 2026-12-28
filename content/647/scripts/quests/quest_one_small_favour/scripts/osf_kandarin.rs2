@@ -365,7 +365,9 @@ inv_del(inv, coins, 100);
 inv_add(inv, favour_matress_stodgy, 1);
 ~objbox(favour_matress_stodgy, "Tindel gives you a new, old mattress!", 250, 0, divide(^objbox_height, 2));
 
-// Rantz, the spawned multi-npc (thchomp_rantz_multi) shows as either type.
+// Rantz. An op on a multi-npc runs the spawned type's script (thchomp_rantz_multi, which
+// shows as `rantz`).
+[opnpc1,thchomp_rantz_multi] @rantz_talk;
 [opnpc1,rantz] @rantz_talk;
 [opnpc1,100_rantz] @rantz_talk;
 
