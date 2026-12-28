@@ -31,12 +31,12 @@ fn no_errors(engine: &mut Engine) {
 }
 
 fn com(engine: &Engine, name: &str) -> i32 {
-    engine
+    *engine
         .cache
         .interfaces
-        .get_by_debugname(name)
+        .names
+        .get(name)
         .unwrap_or_else(|| panic!("{name}"))
-        .id
 }
 
 fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
@@ -102,7 +102,7 @@ fn visitor(engine: &mut Engine, name: &str, stage: i32) -> (HarnessClient, Nid) 
             (
                 n.npc.uid.nid(),
                 n.npc.pathing.coord.x(),
-                n.npc.pathing.coord.level(),
+                n.npc.pathing.coord.y(),
                 n.npc.pathing.coord.z(),
             )
         })
