@@ -63,6 +63,10 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
     (c.x(), c.y(), c.z())
 }
 
+/// Ticks given to reading a scene out. An op that opens no box waits all of them with the client
+/// silent, and the engine drops a client that sends nothing for 100 ticks.
+const READ_TICKS: usize = 70;
+
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -80,7 +84,7 @@ fn talk(
         .unwrap_or_else(|| panic!("{npc} is spawned"));
     jump(engine, client, at.x(), at.y(), at.z() - 1);
     talk_to(client, nid);
-    converse(engine, client, choices, 400)
+    converse(engine, client, choices, READ_TICKS)
 }
 
 /// `brain_crate` and `brain_barrel_setup`: three bits each of `brain_extra_var`.
@@ -102,7 +106,7 @@ fn use_loc(
 ) -> Conversation {
     let loc = engine.cache.locs.get_by_debugname(loc).expect(loc).id;
     client.op_loc(op, x, z, loc);
-    converse(engine, client, &[], 400)
+    converse(engine, client, &[], READ_TICKS)
 }
 
 fn tells(talk: &Conversation, line: &str) {
@@ -492,7 +496,7 @@ fn held_op(
     let slot = slot_of(engine, client, Some(name));
     let obj = obj_id(engine, name);
     client.if_button(op, BACKPACK, slot, obj);
-    converse(engine, client, choices, 400)
+    converse(engine, client, choices, READ_TICKS)
 }
 
 /// `name` used on a placed loc.
@@ -506,7 +510,7 @@ fn use_on_loc(
     let slot = slot_of(engine, client, Some(name));
     let (loc, obj) = (loc_id(engine, loc), obj_id(engine, name));
     client.op_loc_t(x, z, loc, BACKPACK, slot, obj);
-    converse(engine, client, &[], 400)
+    converse(engine, client, &[], READ_TICKS)
 }
 
 /// Every npc of this type: (nid, coord, hitpoints).
@@ -541,7 +545,7 @@ fn speak(
         .unwrap_or_else(|| panic!("{npc} is there"))
         .0;
     talk_to(client, nid);
-    converse(engine, client, choices, 400)
+    converse(engine, client, choices, READ_TICKS)
 }
 
 /// Attacks `nid` until it dies; where it died, or `None` if it could not be hurt.
