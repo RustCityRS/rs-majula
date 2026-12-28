@@ -282,7 +282,19 @@ fn the_dummy_teaches_darrens_lines_in_order() {
         set_thieving(engine, &client, 5);
         loc_op(engine, &mut client, 3, DUMMY, "thigui_dummy_mk1");
         let first = converse(engine, &mut client, &["What can you teach me?"], 40);
-        assert!(first.said("That was very nicely done"), "{:?}", first.texts);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert!(
+            first.said("That was very nicely done"),
+            "{:?} {:?} {:?} at {},{} xp {} level {} humble {}",
+            first.texts,
+            early.messages,
+            first.messages,
+            player.pathing.coord.x(),
+            player.pathing.coord.z(),
+            player.stats.xp[THIEVING],
+            player.stats.levels[THIEVING],
+            var(engine, &client, "thigui_humble")
+        );
         assert_eq!(var(engine, &client, "thigui_humble"), 3, "picked");
 
         for line in [
