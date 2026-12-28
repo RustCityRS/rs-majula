@@ -924,8 +924,8 @@ fn delivery_puts_the_displays_up() {
         talk_jorral(engine, &mut client, &[]);
         settle(engine, &mut client, 6);
         assert_eq!(raw(engine, &client) & OBJLOC, OBJLOC, "the displays are up");
-        // The reward's level-up boxes come first.
-        converse(engine, &mut client, &[], 20);
+        // The first talk closes the quest scroll, and the reward's level-up boxes take its place.
+        talk_jorral(engine, &mut client, &[]);
         let t = talk_jorral(engine, &mut client, &[]);
         says(&t, &["How's the outpost?", "Feel free to browse the room next door!"]);
         no_errors(engine);
