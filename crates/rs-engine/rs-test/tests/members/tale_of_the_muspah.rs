@@ -1049,8 +1049,16 @@ fn jhallan_is_entombed_and_the_quest_completed() {
             give(engine, &client, slot, "sapphire");
         }
         give(engine, &client, 4, "knife");
-        talk_near(engine, &mut client, "jhallan_7449", &[]);
-        settle(engine, &mut client, 3);
+        // Boring says nothing, so click from each tile beside him until the sapphires are used.
+        let (nid, x, z, _) = npcs(engine, "jhallan_7449")[0];
+        for (ax, az) in [(x - 1, z), (x, z - 1), (x + 2, z), (x, z + 2)] {
+            if held(engine, &client, "sapphire") == 0 || !walkable(ax, 0, az) {
+                continue;
+            }
+            tele(engine, &mut client, (ax, az), 0);
+            talk_to(&mut client, nid);
+            settle(engine, &mut client, 6);
+        }
         assert_eq!(held(engine, &client, "sapphire"), 0);
         assert!(loc_stands(engine, "mah1_refrozen_jhallan_sapphire", RESTING));
 
