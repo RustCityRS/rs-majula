@@ -185,6 +185,9 @@ fn case(body: impl FnOnce(&mut Engine) + Send + 'static) {
     });
 }
 
+/// (seed, Farming level, what is held).
+type Kit = (&'static str, u16, &'static [(&'static str, u16)]);
+
 const POTATOES: [(&str, u16); 2] = [("potato_seed", 3), ("dibber", 1)];
 
 #[test]
@@ -203,7 +206,7 @@ fn planting_takes_three_seeds_and_a_dibber() {
 #[test]
 fn no_planting_without_the_level_the_dibber_or_three_seeds() {
     case(|engine| {
-        let kits: [(&str, u16, &[(&str, u16)]); 3] = [
+        let kits: [Kit; 3] = [
             ("onion_seed", 4, &[("onion_seed", 3), ("dibber", 1)]),
             ("potato_seed", 1, &[("potato_seed", 3)]),
             ("potato_seed", 1, &[("potato_seed", 2), ("dibber", 1)]),
