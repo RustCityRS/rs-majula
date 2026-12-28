@@ -7,8 +7,28 @@
 def_string $text;
 if (%mah1_quest = ^muspah_not_started) {
     $text = "@dbl@I can start this quest by speaking to @red@Erjolf @dbl@outside the cave in the @red@Rellekka Hunter area@dbl@. I will need @red@6 Firemaking@dbl@, @red@8 Mining@dbl@, @red@10 Magic @dbl@and @red@10 Woodcutting@dbl@.";
-} else if (%mah1_quest = ^muspah_complete) {
-    $text = "@red@QUEST COMPLETE!";
+} else if (%mah1_quest >= ^muspah_complete) {
+    $text = "@dbl@I've given Erjolf the Muspah's tail. He seems delighted with it, and is sure it'll help him pass the Trials.|@red@QUEST COMPLETE!|";
+    if (%mah1_museum_reward_due = 0) {
+        $text = "<$text>@dbl@The Trollweiss natural historian also gave me an antique lamp.|";
+    }
+    $text = "<$text>@dbl@I promised Ali the Wise that I'd tell him the outcome of my adventure. I can find him at his den in Nardah.";
+} else if (%mah1_quest >= ^muspah_entombed) {
+    $text = "@dbl@I managed to persuade Jhallan to make me a trophy to give to Erjolf. He's given me the Muspah's tail, which he's somehow conjured. Ali the Wise was right, the Mahjarrat must be powerful mages to be able to create an object from thin air!|I should give the Muspah's tail to Erjolf at the canoe I made in the Trollweiss Hunter Area.";
+} else if (%mah1_quest >= ^muspah_resting_found & testbit(%mah1_perm2, ^muspah_bored_bit) = true) {
+    $text = "@dbl@I've bored the sapphires in to the ice around the creature. Next I need to enchant the sapphires.";
+} else if (%mah1_quest >= ^muspah_resting_found) {
+    $text = "@dbl@To hibernate Jhallan I will need:|Four Sapphires.|Four Cosmic runes|Four Water runes|A knife to bore the sapphires into the ice around Jhallan.";
+} else if (%mah1_quest >= ^muspah_beneath) {
+    $text = "@dbl@Jhallan needs me to find a peaceful cave to hibernate in. It needs to be ice cold, can't be too light or too noisy, and must be free of creatures.|I can help by collecting the same supplies I used to wake him up.";
+} else if (%mah1_quest >= ^muspah_canoe_made) {
+    $text = "@dbl@The creature the Muspah turned into is a Mahjarrat named Jhallan. His race have a rejuvenation ritual, but one of their kind is sacrificed following a battle.|Jhallan is too weak to fight, so he hibernated in the ice under the Ritual site to be rejuvenated without fighting. But the ice around him melted and carried him far from the Ritual site. Now he doesn't have the strength to hibernate again.";
+} else if (%mah1_quest >= ^muspah_canoe_told) {
+    $text = "@dbl@I should meet Erjolf on the west coast of the Trollweiss Hunter Area, near where the snow begins. He's going to show me where I can make a canoe to reach the caves under the ritual site.";
+} else if (%mah1_quest >= ^muspah_jhallan) {
+    $text = "@dbl@The Muspah has transformed into another creature! He's a Mahjarrat and was hibernating in the ice to avoid being sacrificed in a ritual of rejuvenation. He wants me to help him hibernate again in the caves under the ritual site. I should talk to Erjolf to find a way of getting there.";
+} else if (%mah1_quest >= ^muspah_awake) {
+    $text = "@dbl@Erjolf tried to cut a trophy from the monster, but it was alive, which scared Erjolf off. The Muspah is just standing there. I suppose I could try talking to it.";
 } else if (%mah1_quest >= ^muspah_ali_ice) {
     // Journal 2020 wiki, not 2011-confirmed (the wording is ours from the transcripts).
     $text = "@dbl@Ali the Wise told me to bore four cut @red@sapphires @dbl@into the ice around the Muspah with a @red@knife@dbl@ and cast @red@Enchant Sapphire @dbl@on each, with four @red@cosmic runes @dbl@and four @red@water runes@dbl@.";

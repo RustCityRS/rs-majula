@@ -16,6 +16,9 @@
 @muspah_historian_talk;
 
 [label,muspah_historian_talk]
+if (%mah1_quest >= ^muspah_complete) {
+    @muspah_historian_reward;
+}
 if (%mah1_quest >= ^muspah_described) {
     @muspah_historian_after;
 }

@@ -1,0 +1,233 @@
+// The Tale of the Muspah, part 6: Jhallan entombed, the tail, Erjolf, the rewards and what is
+// said after. The lines are the RuneScape wiki transcript's.
+// No source found: the tiles of the sapphires (the four Jhallan stands on) and which of the cache's
+// ice locs stand for the hibernation.
+
+// Jhallan where he settled, with or without the sapphires bored in around him.
+[proc,muspah_jhallan_settled]
+def_coord $spot = ^muspah_jhallan_resting;
+if (testbit(%mah1_perm2, ^muspah_bored_bit) = true) {
+    ~muspah_sapphires_placed;
+    if (npc_find($spot, jhallan_7450, 0, 0) = false) {
+        npc_add($spot, jhallan_7450, ^max_32bit_int);
+        npc_setmode(none);
+    }
+    return;
+}
+if (npc_find($spot, jhallan_7449, 0, 0) = false) {
+    npc_add($spot, jhallan_7449, ^max_32bit_int);
+    npc_setmode(none);
+}
+
+[proc,muspah_sapphires_placed]
+~muspah_sapphire_placed(^muspah_jhallan_resting);
+~muspah_sapphire_placed(movecoord(^muspah_jhallan_resting, 1, 0, 0));
+~muspah_sapphire_placed(movecoord(^muspah_jhallan_resting, 0, 0, 1));
+~muspah_sapphire_placed(movecoord(^muspah_jhallan_resting, 1, 0, 1));
+
+[proc,muspah_sapphire_placed](coord $tile)
+if (loc_find($tile, mah1_refrozen_jhallan_sapphire) = false) {
+    loc_add($tile, mah1_refrozen_jhallan_sapphire, 0, grounddecor, 6000);
+}
+
+[proc,muspah_sapphire_removed](coord $tile)
+if (loc_find($tile, mah1_refrozen_jhallan_sapphire) = true) {
+    loc_del(6000);
+}
+
+// Jhallan back in the ice. The tail, if lost, is had again here (2011's: the obj's destroy text,
+// "You can get another from the cave where Jhallan is hibernating").
+[proc,muspah_jhallan_ice]
+if (loc_find(^muspah_jhallan_resting, mah1_refrozen_jhallan) = false) {
+    if (loc_find(^muspah_jhallan_resting, mah1_refrozen_jhallan_solid) = false) {
+        loc_add(^muspah_jhallan_resting, mah1_refrozen_jhallan_solid, 0, centrepiece_straight, 6000);
+    }
+}
+if (%mah1_quest = ^muspah_entombed & add(inv_total(inv, mah1_trophy), inv_total(bank, mah1_trophy)) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, mah1_trophy, 1);
+}
+
+[opnpc1,jhallan_7449]
+@muspah_jhallan_sapphires;
+
+[opnpc1,jhallan_7450]
+@muspah_jhallan_sapphires;
+
+// The npc is shared by everyone in the cave, so the player's own bit picks the step.
+[label,muspah_jhallan_sapphires]
+if (%mah1_quest < ^muspah_resting_found) {
+    return;
+}
+p_arrivedelay;
+if (%mah1_quest >= ^muspah_entombed) {
+    npc_del;
+    ~muspah_jhallan_ice;
+    return;
+}
+if (testbit(%mah1_perm2, ^muspah_bored_bit) = true) {
+    @muspah_jhallan_enchant;
+}
+if (inv_total(inv, sapphire) < 4) {
+    ~mesbox("You need four cut Sapphires before you can bore in to the ice.");
+    return;
+}
+if (inv_total(inv, knife) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, sapphire, 4);
+%mah1_perm2 = setbit(%mah1_perm2, ^muspah_bored_bit);
+~muspah_sapphires_placed;
+npc_changetype(jhallan_7450);
+
+[label,muspah_jhallan_enchant]
+if (inv_total(inv, waterrune) >= 4 & inv_total(inv, cosmicrune) >= 4) {
+    inv_del(inv, waterrune, 4);
+    inv_del(inv, cosmicrune, 4);
+} else if (inv_total(inv, poh_tablet_enchantsapphire) >= 4) {
+    inv_del(inv, poh_tablet_enchantsapphire, 4);
+} else {
+    ~mesbox("To enchant the jewels in the ice you need 4 water runes and 4 cosmic runes.");
+    return;
+}
+// Everything is done before the talk, so closing it loses nothing.
+%mah1_perm2 = clearbit(%mah1_perm2, ^muspah_bored_bit);
+~muspah_set_progress(^muspah_entombed);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, mah1_trophy, 1);
+}
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>At last, I...can rest again.");
+~chatplayer("<p,neutral>So, that's it then? I won't see you again, I suppose.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Do not get sentimental, human.");
+~chatplayer("<p,neutral>It's not that, I just...");
+~chatplayer("<p,neutral>Things just don't seem complete, you know?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>No, I do not know. Explain...yourself.");
+~chatplayer("<p,neutral>Well, usually in an adventure things wrap up nicely at the end. But this time...");
+~chatplayer("<p,neutral>I started out promising to help Erjolf with his Trials, but I don't seem to have helped him at all.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I cannot help that. Nor do I...care for this Erjolf.");
+~chatplayer("<p,neutral>Oh, well, I imagine he'll just try to find you again to get some kind of trophy.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>That cannot be allowed! I must...not be disturbed!");
+~chatplayer("<p,neutral>And, of course, he knows how to bring you out of hibernation, he just needs to practise his magic a bit...");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Curses! A pox on all adventurers...and their meddling ways!");
+~chatplayer("<p,neutral>Still, as long as you're happy with him waking you up again...");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Pah! I am left with...no choice.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Imagine how much this...will pain me, human, weak as I am.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I use all...the strength I have left to conjure a trophy for you.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Behold, the tail...of the Muspah!");
+~objbox(mah1_trophy, "Jhallan gives you the Muspah's tail.", 250, 0, divide(^objbox_height, 2));
+~chatplayer("<p,neutral>Wonderful! That should do just fine, thanks!");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>And now, continue...with the hibernation.");
+if (npc_find(^muspah_jhallan_resting, jhallan_7450, 0, 0) = true) {
+    npc_del;
+}
+if (npc_find(^muspah_jhallan_resting, jhallan_7449, 0, 0) = true) {
+    npc_del;
+}
+~muspah_sapphire_removed(^muspah_jhallan_resting);
+~muspah_sapphire_removed(movecoord(^muspah_jhallan_resting, 1, 0, 0));
+~muspah_sapphire_removed(movecoord(^muspah_jhallan_resting, 0, 0, 1));
+~muspah_sapphire_removed(movecoord(^muspah_jhallan_resting, 1, 0, 1));
+if (loc_find(^muspah_jhallan_resting, mah1_refrozen_jhallan_solid) = false) {
+    loc_add(^muspah_jhallan_resting, mah1_refrozen_jhallan, 0, centrepiece_straight, 6000);
+}
+
+[label,muspah_erjolf_trophy]
+~chatplayer("<p,neutral>Still hanging around here?");
+~chatnpc("<p,neutral>If you think I'm going home without a trophy, then you're wrong.");
+~chatplayer("<p,neutral>It just so happens I have something for you here.");
+~chatnpc("<p,neutral>Really? You're great!");
+if (inv_total(inv, mah1_trophy) = 0 | %mah1_quest ! ^muspah_entombed) {
+    return;
+}
+inv_del(inv, mah1_trophy, 1);
+~muspah_set_progress(^muspah_complete);
+%mah1_museum_reward_due = 1;
+// 2011's: the reward scroll (RuneScape wiki, 2009-04-21 picture).
+stat_advance(magic, 10000);
+stat_advance(mining, 8000);
+stat_advance(woodcutting, 8000);
+stat_advance(firemaking, 5000);
+~mesbox("You give Erjolf the Muspah's tail.");
+// No source found: the zoom of the scroll's picture.
+~send_quest_complete2(^questlist_muspah, mah1_fire_raft, 250, ^muspah_questpoints, "You have completed The Tale of the Muspah!", "1,000 Magic XP|800 Mining XP|800 Woodcutting XP|500 Firemaking XP");
+
+[label,muspah_erjolf_after]
+~chatplayer("<p,neutral>So, do you think the Muspah's tail is a good enough trophy?");
+~chatnpc("<p,neutral>It's the best! I can't wait to show this off, I'll pass the Fremennik Trials, for sure!");
+~chatplayer("<p,neutral>Glad I could help.");
+~chatnpc("<p,neutral>Oh, yeah, about that...");
+~chatnpc("<p,neutral>It'd probably be best to keep this on the quiet, yeah? Otherwise I might not get all the credit I deserve.");
+~chatplayer("<p,neutral>You want me to lie about helping you?");
+~chatnpc("<p,neutral>No, no, not at all! Just...don't mention it to anyone.");
+~chatplayer("<p,neutral>I'm making no promises.");
+~chatnpc("<p,neutral>Fair enough. I thought it might be a bit much to ask. Well, see you around!");
+~chatplayer("<p,neutral>Bye.");
+
+// The natural historian's reward lamp, once.
+[label,muspah_historian_reward]
+if (%mah1_museum_reward_due = 1) {
+    ~chatplayer("<p,neutral>Hello, I've come to claim a reward.");
+    ~chatnpc("<p,neutral>How wonderful. And what is this reward for?");
+    ~chatplayer("<p,neutral>I've managed to locate the statue of the Muspah.");
+    ~chatnpc("<p,neutral>Of course! The mysterious desert statue. Now, if you could just pinpoint its location on my map for me...");
+    ~mesbox("You mark the location of the Muspah statue on the historian's map.");
+    ~chatnpc("<p,neutral>That's wonderful, now we'll be able to study it when the opportunity arises.");
+    ~chatnpc("<p,neutral>As promised, here's a token of our thanks!");
+    if (inv_freespace(inv) = 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_add(inv, mah1_museum_reward_lamp, 1);
+    %mah1_museum_reward_due = 0;
+    ~objbox(mah1_museum_reward_lamp, "The historian carefully hands you an antique lamp.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+~chatnpc("<p,neutral>How splendid to see you again. I can't wait to study the statue you found in the desert.");
+~chatplayer("<p,neutral>Are you still looking for yetis?");
+~chatnpc("<p,neutral>Yes, but I think I'll have to give up here. I'm sure the locals could help, but they won't even talk to me.");
+~chatnpc("<p,neutral>They just mutter about some kind of trials, then set me a bunch of impossible tasks!");
+~chatplayer("<p,neutral>Perhaps you'll have better luck with the desert statue.");
+~chatnpc("<p,neutral>I do hope so.");
+
+// Ali the Wise in his den in Nardah, after the quest.
+[opnpc1,mah3_ali_the_wise_multi]
+@muspah_ali_den;
+
+[opnpc1,mah3_ali_the_wise]
+@muspah_ali_den;
+
+[label,muspah_ali_den]
+if (%mah1_quest < ^muspah_complete) {
+    return;
+}
+~chatplayer("<p,neutral>So this is your place?");
+~chatnpc("<p,neutral>Humble but homely, I think. It suits me well. How good to see you again!");
+~chatplayer("<p,neutral>You told me how to thaw out the Muspah, I thought I should keep my part of the bargain.");
+~chatnpc("<p,neutral>Oh! So you have some information for me? I must record this!");
+~chatplayer("<p,neutral>To start with, the Muspah wasn't what it appeared to be. It turned out to be alive all along, and once I'd freed it, it... changed. It told me it was a Mahjarrat.  It was quite a shock to suddenly see its head was a skull.");
+~chatnpc("<p,neutral>The Muspah creature was a Mahjarrat in disguise?");
+~chatplayer("<p,neutral>Yes, he's called Jhallan. He was incredibly weak and wanted to hibernate under the Mahjarrat ritual site. I found him somewhere peaceful and put him back to sleep. Apparently the ritual will rejuvenate any Mahjarrat nearby.");
+~chatnpc("<p,neutral>We know where to find him again, should we ever need to. Well, that creature in the ice has given me much to think about. I've started to research these Mahjarrat; I'm worried they may be a threat to us humans. We need to collaborate to gather as much information as possible.");
+
+// The historian's lamp: 200 experience in a stat of level 10 or more, on 2011's lamp, interface 134
+// (quests/quest_romcom/scripts/romcom_lamp.rs2).
+[opheld1,mah1_museum_reward_lamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_muspah;
+if_openmain(interface_134);
+
+[label,muspah_lamp_confirm](stat $stat)
+if (stat_base($stat) < 10) {
+    // No source found for this lamp: the refusal is romcom_lamp.rs2's.
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, mah1_museum_reward_lamp, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, 2000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 200 <enum(stat, string, stat_names, $stat)> experience!");

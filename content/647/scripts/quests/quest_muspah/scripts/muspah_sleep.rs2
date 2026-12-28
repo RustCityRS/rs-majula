@@ -33,8 +33,14 @@ p_delay(3);
 @muspah_erjolf_coast;
 
 [label,muspah_erjolf_coast]
-if (%mah1_quest < ^muspah_canoe_told | %mah1_quest >= ^muspah_complete) {
+if (%mah1_quest < ^muspah_canoe_told) {
     return;
+}
+if (%mah1_quest >= ^muspah_complete) {
+    @muspah_erjolf_after;
+}
+if (%mah1_quest = ^muspah_entombed & inv_total(inv, mah1_trophy) > 0) {
+    @muspah_erjolf_trophy;
 }
 if (%mah1_quest < ^muspah_canoe_made) {
     // TC: "The Canoe".
@@ -103,15 +109,16 @@ p_telejump(^muspah_beneath_outside);
 
 // Jhallan where the player's stage has him, if he is not there already.
 [proc,muspah_jhallan_waits]
-if (%mah1_quest >= ^muspah_complete) {
+if (%mah1_quest >= ^muspah_entombed) {
+    ~muspah_jhallan_ice;
     return;
 }
-def_coord $spot = ^muspah_jhallan_centre;
 if (%mah1_quest >= ^muspah_resting_found) {
-    $spot = ^muspah_jhallan_resting;
+    ~muspah_jhallan_settled;
+    return;
 }
-if (npc_find($spot, jhallan, 0, 0) = false) {
-    npc_add($spot, jhallan, ^max_32bit_int);
+if (npc_find(^muspah_jhallan_centre, jhallan, 0, 0) = false) {
+    npc_add(^muspah_jhallan_centre, jhallan, ^max_32bit_int);
     npc_setmode(none);
 }
 
