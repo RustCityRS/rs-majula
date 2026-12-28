@@ -127,6 +127,13 @@ fn act(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     converse(engine, client, &[], 60)
 }
 
+/// `ticks` of `converse` with life points kept full.
+fn act_for(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+    stay_on(engine, client);
+    converse(engine, client, &[], ticks)
+}
+
 /// Stand tiles to try for a loc indoors, where the nearest walkable side can be behind a wall.
 fn around(x: u16, z: u16) -> Vec<(u16, u16)> {
     let mut tiles = vec![];
@@ -1005,7 +1012,14 @@ fn read_scroll(engine: &mut Engine, client: &mut HarnessClient) -> Conversation 
             .expect("the scroll is in the backpack")
     };
     client.if_button(1, BACKPACK, slot, scroll);
-    act(engine, client)
+    // Tick by tick: the Slagilith it wakes hits hard enough to kill within one long wait.
+    let mut all = act_for(engine, client, 1);
+    for _ in 0..59 {
+        let t = act_for(engine, client, 1);
+        all.texts.extend(t.texts);
+        all.unanswered = all.unanswered.or(t.unanswered);
+    }
+    all
 }
 
 #[cfg(since_647)]
