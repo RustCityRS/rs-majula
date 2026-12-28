@@ -9,7 +9,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::names::BACKPACK;
 use rs_util::Nid;
 use rs_ver::TypeId;
@@ -25,7 +25,6 @@ const CRAFTING: usize = 12;
 const CONSTITUTION: usize = 3;
 const CONSTRUCTION: usize = 22;
 
-const QUEST_INTRO: u16 = 178;
 
 fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let v = engine.cache.varps.get_by_debugname(name).unwrap().id;
@@ -125,16 +124,6 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, choices: &[&s
     let t = converse(engine, client, choices, 60);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
-}
-
-fn click(engine: &mut Engine, client: &mut HarnessClient, c: u16) -> Vec<(u16, Vec<u8>)> {
-    client.if_button(1, (i32::from(QUEST_INTRO) << 16) | i32::from(c), 0xFFFF, TypeId::NULL);
-    let mut packets = Vec::new();
-    for _ in 0..2 {
-        engine.tick();
-        packets.extend(client.packets());
-    }
-    packets
 }
 
 fn says(t: &Conversation, lines: &[&str]) {
