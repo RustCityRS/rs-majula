@@ -14,6 +14,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -92,7 +93,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     client
 }
 
-fn npc_nid(engine: &Engine, name: &str) -> u16 {
+fn npc_nid(engine: &Engine, name: &str) -> Nid {
     let want = id(engine, "npc", name);
     engine
         .npc_list
