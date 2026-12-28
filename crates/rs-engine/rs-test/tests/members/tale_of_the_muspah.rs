@@ -999,7 +999,147 @@ fn jhallan_is_led_to_a_new_resting_place() {
         );
         assert_eq!(stage(engine, &client), 205);
         settle(engine, &mut client, 10);
-        assert_eq!(jhallans_from(engine, (2820, 10307)), vec![0]);
+        assert_eq!(npcs(engine, "jhallan_7449").len(), 1);
+        no_errors(errors);
+    });
+}
+
+const RESTING: (u16, u16) = (2820, 10307);
+const MAGIC: usize = 6;
+const WOODCUTTING: usize = 8;
+const FIREMAKING: usize = 11;
+const MINING: usize = 14;
+
+fn loc_stands(engine: &Engine, name: &str, (x, z): (u16, u16)) -> bool {
+    let loc = id(engine, "loc", name);
+    engine
+        .zones
+        .zone(x, 0, z)
+        .is_some_and(|zone| zone.get_loc(x, z, loc).is_some())
+}
+
+fn xp(engine: &Engine, client: &HarnessClient) -> [i32; 4] {
+    let stats = &engine.harness_player(client.pid).unwrap().stats;
+    [MAGIC, MINING, WOODCUTTING, FIREMAKING].map(|s| stats.xp[s])
+}
+
+/// Sapphires bored in and enchanted around Jhallan, the tail to Erjolf, and what is said after.
+#[test]
+fn jhallan_is_entombed_and_the_quest_completed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mu_end", 205);
+        seasoned(engine, &client);
+        travel(
+            engine,
+            &mut client,
+            "mah1_burial_cave_entrance",
+            BURIAL_ENTRANCE,
+            0,
+        );
+        settle(engine, &mut client, 3);
+
+        let t = talk_near(engine, &mut client, "jhallan_7449", &[]);
+        says(
+            &t,
+            &["You need four cut Sapphires before you can bore in to the ice."],
+        );
+        for slot in 0..4 {
+            give(engine, &client, slot, "sapphire");
+        }
+        give(engine, &client, 4, "knife");
+        talk_near(engine, &mut client, "jhallan_7449", &[]);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "sapphire"), 0);
+        assert!(loc_stands(engine, "mah1_refrozen_jhallan_sapphire", RESTING));
+
+        let t = talk_near(engine, &mut client, "jhallan_7450", &[]);
+        says(
+            &t,
+            &["To enchant the jewels in the ice you need 4 water runes and 4 cosmic runes."],
+        );
+        give_n(engine, &client, 5, "waterrune", 4);
+        give_n(engine, &client, 6, "cosmicrune", 4);
+        let t = talk_near(engine, &mut client, "jhallan_7450", &[]);
+        says(
+            &t,
+            &[
+                "At last, I...can rest again.",
+                "Behold, the tail...of the Muspah!",
+                "Jhallan gives you the Muspah's tail.",
+                "And now, continue...with the hibernation.",
+            ],
+        );
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), 210);
+        assert_eq!(held(engine, &client, "mah1_trophy"), 1);
+        assert_eq!(held(engine, &client, "waterrune"), 0);
+        assert!(npcs(engine, "jhallan_7449").is_empty());
+        assert!(loc_stands(engine, "mah1_refrozen_jhallan", RESTING));
+
+        // A lost tail is had again from the cave (the 2011 obj's destroy text).
+        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+        let tail = id(engine, "obj", "mah1_trophy");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .remove(tail, 1);
+        assert_eq!(held(engine, &client, "mah1_trophy"), 0);
+        travel(
+            engine,
+            &mut client,
+            "mah1_burial_cave_entrance",
+            BURIAL_ENTRANCE,
+            0,
+        );
+        assert_eq!(held(engine, &client, "mah1_trophy"), 1);
+
+        let before = xp(engine, &client);
+        let points = var(engine, &client, "qp");
+        tele(engine, &mut client, CANOE_LANDING, 0);
+        tele(engine, &mut client, CANOE, 0);
+        let t = talk_near(engine, &mut client, "mah1_erjolf_canoe_multi", &[]);
+        says(
+            &t,
+            &[
+                "Still hanging around here?",
+                "Really? You're great!",
+                "You give Erjolf the Muspah's tail.",
+                "You have completed The Tale of the Muspah!",
+            ],
+        );
+        settle(engine, &mut client, 5);
+        assert_eq!(stage(engine, &client), 250);
+        assert_eq!(held(engine, &client, "mah1_trophy"), 0);
+        assert_eq!(var(engine, &client, "qp"), points + 1);
+        let after = xp(engine, &client);
+        assert_eq!(
+            [0, 1, 2, 3].map(|i| after[i] - before[i]),
+            [10_000, 8_000, 8_000, 5_000]
+        );
+        let t = talk_near(engine, &mut client, "mah1_erjolf_canoe_multi", &[]);
+        says(&t, &["Glad I could help.", "Bye."]);
+
+        // The natural historian's lamp, once.
+        let t = talk_near(engine, &mut client, "mah1_natural_historian_multi", &[]);
+        says(
+            &t,
+            &[
+                "Hello, I've come to claim a reward.",
+                "The historian carefully hands you an antique lamp.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "mah1_museum_reward_lamp"), 1);
+        let t = talk_near(engine, &mut client, "mah1_natural_historian_multi", &[]);
+        says(&t, &["I do hope so."]);
+        assert_eq!(held(engine, &client, "mah1_museum_reward_lamp"), 1);
+
+        let t = talk_near(engine, &mut client, "mah3_ali_the_wise_multi", &[]);
+        says(&t, &["So this is your place?"]);
         no_errors(errors);
     });
 }
