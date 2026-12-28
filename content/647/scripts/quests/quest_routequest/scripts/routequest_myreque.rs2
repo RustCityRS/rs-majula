@@ -425,7 +425,7 @@ if(%routequest < ^routequest_introduced_veliaf) {
             inv_del(inv, steel_warhammer, 1);
             %routequest = ^routequest_enter_cutscene;
             if_close;
-            @route_attempt_enter_cutscene(0);
+            @route_attempt_enter_cutscene;
         } else {
             // RS3
             ~chatnpc("<p,neutral>Well, you don't seem to have what we need in your inventory. We really need specific weapons, we each have our own specialisms. If you're wielding one of the weapons which you want us to have, probably bet to un-equip it and then come and have a chat.");
@@ -460,7 +460,7 @@ if(%routequest < ^routequest_introduced_veliaf) {
         }
     }
 } else if(%routequest = ^routequest_enter_cutscene) {
-    @route_attempt_enter_cutscene(0);
+    @route_attempt_enter_cutscene;
 } else if(%routequest < ^routequest_saved_myreque) {
     mes("Veliaf can't talk right now, he seems to be formulating a plan.");
 } else if(%routequest = ^routequest_saved_myreque) {

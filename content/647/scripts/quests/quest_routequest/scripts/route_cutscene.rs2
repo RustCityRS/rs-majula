@@ -1,55 +1,16 @@
-[label,route_attempt_enter_cutscene](int $override)
-%roomnum = 0;
-// there are 6 rooms, but 2 of them are trashed or have weird landscape
-// likely same system as The Giant Dwarf - https://www.reddit.com/r/2007scape/comments/12eq29y/fun_fact_nobody_knows_what_happens_if_more_than/
-if (map_playercount(2_54_153_43_57, 2_54_153_62_34) > 0) {
-    if (map_playercount(1_54_153_5_27, 1_54_153_24_4) > 0) {
-        if (map_playercount(1_54_153_43_57, 1_54_153_62_34) > 0) {
-            if (map_playercount(2_54_153_5_57, 2_54_153_24_34) > 0) {
-                // all 4 cutscene rooms are full!!
-                ~chatnpc("<p,neutral>I'm sorry my friend, but an issue needs my urgent attention. Please come and chat with me again in a short while though and we'll talk in detail about a suitable payment.");
-                return;
-            } else  {
-                %roomnum = 4;
-            }
-        } else {
-            %roomnum = 3;
-        }
-    } else {
-        %roomnum = 2;
-    }
-} else {
-    %roomnum = 1;
-}
-
-if($override ! 0) {
-    %roomnum = $override;
-}
-
-// roomnum 2 - coordx -38
-// roomnum 3 - coordx -38 coordz -30
-
-if(%roomnum = 0 | %roomnum > 4) {
-    return;
-}
-def_coord $roomcoords = ~route_cutscene_get_teleport;
-def_int $offset_x = calc(coordx(coord) - coordx(3_54_153_50_45));
-def_int $offset_z = calc(coordz(coord) - coordz(3_54_153_50_45));
+[label,route_attempt_enter_cutscene]
+// The cutscene plays in a copy of the chamber of the player's own: 647's map has no spare
+// rooms, only the chamber before (level 2) and after (level 0) the ambush.
+def_int $offset_x = calc(coordx(coord) - coordx(0_54_153_50_45));
+def_int $offset_z = calc(coordz(coord) - coordz(0_54_153_50_45));
+~route_cutscene_build(coord);
+def_coord $roomcoords = ~route_cutscene_centre;
 
 p_telejump(movecoord($roomcoords, $offset_x, 0, $offset_z));
-~route_cleanup_cutscene_room($roomcoords);
 p_delay(0); // 1t delay before the cutscene starts
 
 minimap_toggle(2);
-if_settab(null, 0);
-if_settab(null, 1);
-if_settab(null, 2);
-if_settab(null, 3);
-if_settab(null, 4);
-if_settab(null, 5);
-if_settab(null, 6);
-if_settab(null, 11);
-if_settab(null, 12);
+~route_cutscene_shut_tabs;
 
 // spawn npcs
 
@@ -176,8 +137,9 @@ if(npc_findexact($vanstrom_coord, route_vanstrom_klause_normal) = true) {
     p_delay(2);
 }
 
-~route_cleanup_cutscene_room($roomcoords);
-~bailout_route_cutscene($offset_x, $offset_z);
+cam_reset();
+minimap_toggle(0);
+p_telejump(movecoord(0_54_153_50_45, $offset_x, 0, $offset_z));
 ~initalltabs;
 p_delay(1);
 %routequest = ^routequest_ambush;
@@ -205,14 +167,55 @@ if(finduid(%npc_attacking_uid) = true) sound_synth(human_death, 1, 0);
 npc_damage(^hitmark_damage, 30);
 npc_anim(human_death_backwards, 0);
 
-[proc,route_cutscene_get_teleport]()(coord)
-switch_int(%roomnum) {
-    case 1 : return (2_54_153_50_45);
-    case 2 : return (1_54_153_12_15);
-    case 3 : return (1_54_153_50_45);
-    case 4 : return (2_54_153_12_45);
+// The chamber's zones (local x 40-63, z 32-63 of m54_153) on levels 0-2, one zone in from
+// the region's corner; a logout in there returns the player to where they stood.
+[proc,route_cutscene_build](coord $exit)
+region_create(3, 5, 6);
+def_int $level = 0;
+while ($level < 3) {
+    def_int $a = 0;
+    while ($a < 3) {
+        def_int $b = 0;
+        while ($b < 4) {
+            region_set($level, calc(1 + $a), calc(1 + $b), movecoord(0_54_153_40_32, calc($a * 8), $level, calc($b * 8)), 0);
+            $b = calc($b + 1);
+        }
+        $a = calc($a + 1);
+    }
+    $level = calc($level + 1);
 }
-return (0_54_153_50_45);
+region_setexitcoord($exit);
+
+// The copy of 2_54_153_50_45, the middle of the chamber.
+[proc,route_cutscene_centre]()(coord)
+return(region_getcoord(2, 18, 21));
+
+[proc,route_cutscene_shut_tabs]
+if (getwindowmode = 1) {
+    if_closesub(toplevel:side0);
+    if_closesub(toplevel:side1);
+    if_closesub(toplevel:side2);
+    if_closesub(toplevel:side3);
+    if_closesub(toplevel:side4);
+    if_closesub(toplevel:side5);
+    if_closesub(toplevel:side6);
+    if_closesub(toplevel:side7);
+    if_closesub(toplevel:side12);
+    if_closesub(toplevel:side13);
+    if_closesub(toplevel:side15);
+} else {
+    if_closesub(toplevel_fullscreen:side0);
+    if_closesub(toplevel_fullscreen:side1);
+    if_closesub(toplevel_fullscreen:side2);
+    if_closesub(toplevel_fullscreen:side3);
+    if_closesub(toplevel_fullscreen:side4);
+    if_closesub(toplevel_fullscreen:side5);
+    if_closesub(toplevel_fullscreen:side6);
+    if_closesub(toplevel_fullscreen:side7);
+    if_closesub(toplevel_fullscreen:side12);
+    if_closesub(toplevel_fullscreen:side13);
+    if_closesub(toplevel_fullscreen:side15);
+}
 
 [proc,route_cutscene_say_macro](string $expression, string $text)
 npc_say($text);
@@ -223,15 +226,3 @@ mes("<npc_name> : <$text>");
 .npc_say($text);
 mes("<.npc_name> : <$text>");
 ~chatnc_cutscene(.npc_name, .npc_type, "<$expression><$text>");
-
-[proc,bailout_route_cutscene](int $offset_x, int $offset_z)
-cam_reset();
-minimap_toggle(0);
-%roomnum = 0;
-p_telejump(movecoord(~route_cutscene_get_teleport, $offset_x, 0, $offset_z));
-
-[proc,route_cleanup_cutscene_room](coord $roomcoords)
-npc_findallany($roomcoords, 15, 0);
-while(npc_findnext = true) {
-    npc_del;
-}

@@ -17,11 +17,11 @@ if (p_finduid(uid) = true) {
     %bridgerung3 = 0;
 }
 
-[debugproc,testroom](int $var)
+[debugproc,testroom]
 if (p_finduid(uid) = true) {
     p_teleport(2_54_153_50_45);
     if(npc_find(2_54_153_43_57, route_veliaf_hurtz, 30, 0) = true) {
-        @route_attempt_enter_cutscene($var);
+        @route_attempt_enter_cutscene;
     }
 }
 

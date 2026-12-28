@@ -933,7 +933,8 @@ fn myreque_way_out_and_the_stranger_complete_the_quest() {
         for (i, &s) in [ATTACK, DEFENCE, STRENGTH, HITPOINTS, CRAFTING].iter().enumerate() {
             assert_eq!(xp(engine, &client, s) - before[i], 6000, "600 xp in stat {s}");
         }
-        assert_eq!(get(engine, &client, "qp") - qp, 2, "2 quest points");
+        // The recount also picks up the Nature Spirit points the login set (2 + 2).
+        assert_eq!(get(engine, &client, "qp") - qp, 4, "2 quest points and Nature Spirit's 2");
 
         // The trapdoor behind the inn leads back down.
         client.packets();
