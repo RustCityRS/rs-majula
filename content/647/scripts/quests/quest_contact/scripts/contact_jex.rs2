@@ -1,6 +1,11 @@
 // Jex, outside the Temple of the Lesser Gods, and the bank guards (transcript as contact_priest.rs2).
 
 [opnpc1,jex]
+// Icthlarin's Little Helper's lines for Sophanem's priests (quest_ics/scripts/ics_town.rs2), until Contact! starts.
+if (%contact < ^contact_started & %ics_little_var ! ^ics_not_started) {
+    ~ics_priest_talk;
+    return;
+}
 if (%contact < ^contact_started) {
     ~chatnpc("<p,neutral>What can I do for you?");
     ~chatplayer("<p,neutral>Hello, Jex.");

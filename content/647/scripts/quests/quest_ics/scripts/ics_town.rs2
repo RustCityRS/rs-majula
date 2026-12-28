@@ -1,5 +1,9 @@
 // Dialogue: 2016 Wayback copy of the RuneScape Wiki's Icthlarin's Little Helper/Transcript.
-[opnpc1,high_priest_1986]
+// In Sophanem he is the multi npc ics_little_hipriest_town, whose own trigger runs: it is in
+// quest_contact/scripts/contact_priest.rs2 and comes here while this quest is under way.
+[opnpc1,high_priest_1986] @ics_hipriest_talk;
+
+[label,ics_hipriest_talk]
 if (%ics_little_var < ^ics_have_token) {
     ~chatplayer("<p,neutral>Hello.");
     ~chatnpc("<p,angry>I will have no dealings with those who plunder the houses of the dead. Get thee gone from my presence.");
@@ -136,8 +140,7 @@ if (%ics_little_var = ^ics_complete) {
     ~chatnpc("<p,angry>I will not aid a defiler of the dead. Get ye gone; your presence is soiling my austere aura.");
 }
 
-[opnpc1,jex]
-~ics_priest_talk;
+// [opnpc1,jex] is in quest_contact/scripts/contact_jex.rs2.
 
 // priest_1989 stands at the gates (n51_44, local 30,4 and 36,4)
 [opnpc1,priest_1989]

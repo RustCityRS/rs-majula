@@ -1,8 +1,11 @@
 // The High Priest of Sophanem (cache npc high_priest_1986 "High Priest", the multi child of ics_little_hipriest_town; the cache has no other talkable priest).
-// Merge note: PR #314 (Icthlarin's Little Helper) defines [opnpc1,high_priest_1986] in quest_ics/scripts/ics_town.rs2; a multi-npc's trigger is the parent's own (as contact_maisa_multi), so check which one fires and merge the two handlers.
+// A multi npc's trigger is the parent's own, so this one also serves Icthlarin's Little Helper (quest_ics/scripts/ics_town.rs2).
 // Dialogue: the runescape.wiki "Transcript:Contact!" (oldid=10313168, 2014-03-23: the earliest revision; none near May 2011 exists).
 
 [opnpc1,ics_little_hipriest_town]
+if (%ics_little_var ! ^ics_not_started & %ics_little_var ! ^ics_complete) {
+    @ics_hipriest_talk;
+}
 ~chatnpc("<p,neutral>Good day, <displayname>.");
 switch_int (%contact) {
     case ^contact_not_started : @contact_priest_offer;
