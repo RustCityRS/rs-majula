@@ -42,6 +42,15 @@ if (.npc_find(^agrith_lair_centre, $npc, 15, 0) = true) {
 }
 
 [opheld1,agrith_sigil]
+// 2011 wiki: the sigil can be used to chant any number of times even after the quest.
+if (%agrith_quest >= ^agrith_complete) {
+    def_int $word_no = 1;
+    while ($word_no <= 5) {
+        ~agrith_chant_say(~agrith_chant_pick);
+        $word_no = calc($word_no + 1);
+    }
+    return;
+}
 if (%agrith_quest = ^agrith_final & distance(coord, ^agrith_lair_centre) <= 2) {
     @agrith_final_ritual;
 }

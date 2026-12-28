@@ -204,6 +204,11 @@ if($obj = mm_sigil) {
 if (oc_wearpos($obj) = ^wearpos_hat) {
     ~rc_tiara_ruins($obj);
 }
+// Shadow of the Storm: taking Silverlight off after Agrith-Naar's death (queued, so the message
+// follows whatever took the sword off).
+if (($obj = silverlight | $obj = agrith_silverlight_dyed) & %agrith_quest = ^agrith_calm) {
+    queue(agrith_calm_sword, 0, 0);
+}
 if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
 //     ~castlewars_flag_drop(inv, $obj);

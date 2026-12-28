@@ -11,12 +11,22 @@ if (stat_base(crafting) < 30 | %demonslayer_main ! ^demon_complete | %golem_a ! 
 return(true);
 
 [opnpc1,agrith_reen_uzer]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,neutral>So Agrith Naar was trapped in our dimension all along, and didn't have any influence until the wizards un-summoned him? I thought slaying him would make the world better, but we've just returned it to how it was before!");
+    ~chatplayer("<p,neutral>Perhaps we can't blame demons for everything that's wrong with the world. Sometimes it's just not that simple.");
+    return;
+}
 if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_reen_uzer = 1) {
     @agrith_reen_gather;
 }
 @agrith_reen_uzer_talk;
 
 [opnpc1,agrith_reen_alkharid]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,neutral>So Agrith Naar was trapped in our dimension all along, and didn't have any influence until the wizards un-summoned him? I thought slaying him would make the world better, but we've just returned it to how it was before!");
+    ~chatplayer("<p,neutral>Perhaps we can't blame demons for everything that's wrong with the world. Sometimes it's just not that simple.");
+    return;
+}
 if (%agrith_quest = ^agrith_not_started) {
     if (~agrith_can_start = false) {
         // Unsourced: the 2011 wiki's requirements, with no line for missing them.
@@ -71,6 +81,10 @@ while (true) {
 }
 
 [opnpc1,agrith_badden_uzer]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,neutral>I thought golems were servants of evil, but that one helped us to slay a demon. Perhaps golems aren't so bad after all!");
+    return;
+}
 if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_final & %agrith_badden_uzer = 1) {
     @agrith_badden_gather;
 }

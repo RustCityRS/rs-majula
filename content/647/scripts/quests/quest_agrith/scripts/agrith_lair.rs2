@@ -100,6 +100,10 @@ if ($option = 2) {
 ~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
 
 [opnpc1,agrith_jennifer]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,neutral>At least that's all over.");
+    return;
+}
 if (%agrith_quest = ^agrith_ritual) {
     ~chatnpc("<p,sad>You ought to get to your place in the circle. Denath wants YOU to lead the ritual.");
     return;
@@ -134,6 +138,10 @@ while (true) {
 }
 
 [opnpc1,agrith_patrick]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,neutral>So Agrith-Naar was never going to do anything for us. I suppose I'll have to make my fortune the hard way!");
+    return;
+}
 if (%agrith_quest = ^agrith_ritual) {
     ~chatnpc("<p,happy>Get to your place in the circle and lead the ritual! I'm so excited!");
     return;

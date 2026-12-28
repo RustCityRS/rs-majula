@@ -208,6 +208,12 @@ while ($position <= 5) {
 return($text);
 
 [opnpc1,agrith_dave_at_portal]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,happy>Thank goodness that's over!");
+    ~chatplayer("<p,neutral>Goodness?");
+    ~chatnpc("<p,happy>I'm not going to try to be evil any more. From now on I'm going to be good!");
+    return;
+}
 if (%agrith_quest >= ^agrith_joined) {
     @agrith_dave_passage;
 }

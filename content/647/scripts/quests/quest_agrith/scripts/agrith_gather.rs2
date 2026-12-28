@@ -54,6 +54,12 @@ if (random(4) = 0 & %life_points > 100) {
 }
 
 [opnpc1,agrith_dave_in_passage]
+if (%agrith_quest >= ^agrith_complete) {
+    ~chatnpc("<p,happy>Thank goodness that's over!");
+    ~chatplayer("<p,neutral>Goodness?");
+    ~chatnpc("<p,happy>I'm not going to try to be evil any more. From now on I'm going to be good!");
+    return;
+}
 if (%agrith_quest < ^agrith_backwards | %agrith_convinced_dave ! 1) {
     ~displaymessage(^dm_default);
     return;
