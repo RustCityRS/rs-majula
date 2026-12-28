@@ -7,13 +7,15 @@
 // No source for 2011: what a ghost says to a player without the Amulet of Ghostspeak worn (the
 // restless ghost's "Wooo wooo wooooo!" is used), to a player who has not begun the quest, what
 // Droalak says again while the amulet is still owed or the scroll already given, what Melina says
-// before Droalak has spoken, how long her fade lasts, a full backpack for the scroll, and
-// Droalak's farewell after the quest (he disappears once told how it went: Part 5's hook).
+// before Droalak has spoken, how long either fade lasts, and a full backpack for the scroll.
 
 [opnpc1,makinghistory_droalak_multi]
 if (inv_total(worn, amulet_of_ghostspeak) = 0) {
     ~chatnpc("<p,neutral>Wooo wooo wooooo!");
     return;
+}
+if (%makinghistory_prog = ^making_history_complete) {
+    @making_history_droalak_rest;
 }
 if (%makinghistory_prog ! ^making_history_started) {
     mes("The ghost doesn't appear to be interested in talking.");
@@ -24,6 +26,19 @@ switch_int (%makinghistory_ghost_prog) {
     case ^making_history_ghost_spoken : ~chatnpc("<p,neutral>OK, well perhaps you could give her a strung sapphire amulet, because this is what I gave her the day I left. Her name is Melina by the way.");
     case ^making_history_ghost_amulet : @making_history_droalak_scroll;
     case default : ~chatnpc("<p,neutral>Let me know if it was of any use and then I can be forever free.");
+}
+
+// The quest done: told how it went, he fades as Melina does (the fade's length is Melina's).
+[label,making_history_droalak_rest]
+~chatplayer("<p,neutral>I have delivered the scroll; you can rest in peace now.");
+~chatnpc("<p,neutral>Thanks for telling me! I've been waiting for ages!");
+~chatplayer("<p,neutral>Goodbye.");
+~chatnpc("<p,neutral>Bye!");
+def_coord $where = npc_coord;
+%makinghistory_droalak_pres = 1;
+npc_add($where, makinghistory_droalak_fade_npc, 3);
+if (npc_find($where, makinghistory_droalak_fade_npc, 0, 0) = true) {
+    npc_anim(makinghistory_ghost_fade, 0);
 }
 
 [label,making_history_droalak_marital]

@@ -27,6 +27,7 @@ if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog =
 switch_int (%makinghistory_prog) {
     case ^making_history_not_started : @making_history_jorral_start;
     case ^making_history_started : @making_history_jorral_hub;
+    case ^making_history_complete : @making_history_jorral_after;
     case default : return;
 }
 
@@ -42,7 +43,7 @@ switch_int (%makinghistory_prog) {
 ~chatplayer("<p,neutral>Does the king not respect the outpost's G R E A T history?");
 ~chatnpc("<p,neutral>Well, actually nobody knows what the history is. But there must be something. Wait a minute. You could help me!");
 ~chatplayer("<p,neutral>Me?");
-if (%haunted ! ^haunted_complete | %priestperil < ^priestperil_complete) {
+if (%prieststart ! ^priest_complete | %priestperil < ^priestperil_complete) {
     return;
 }
 ~chatnpc("<p,neutral>Yes! Uncover the history of this building to convince King Lathas to leave it alone. Do you want to know more?");
@@ -251,10 +252,18 @@ mes("Jorral reads the letter.");
 ~chatplayer("<p,neutral>My pleasure.");
 ~chatnpc("<p,neutral>I can now continue with my plans for this place. Thank you.");
 ~fade_out;
+// The museum: every exhibit is a multiloc on makinghistory_objloc (bit 20 of varp 604).
+%makinghistory_objloc = 1;
 p_delay(2);
 ~fade_in;
 ~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
 queue(making_history_complete, 0, 0);
+
+// After the quest (the transcript's "Post-quest"). Its menu's other entry, the Meeting History
+// quest's, is left out, so the line is said without a menu.
+[label,making_history_jorral_after]
+~chatplayer("<p,neutral>How's the outpost?");
+~chatnpc("<p,neutral>It's perfectly good. Thanks for the help again. Feel free to browse the room next door!");
 
 // 3 quest points, 1,000 Crafting and 1,000 Prayer experience, 750 coins (2011 wiki revid 541990).
 // The scroll's text and picture are unsourced (listed for Tyler); the coins are given on the
