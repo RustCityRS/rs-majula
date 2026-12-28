@@ -925,7 +925,7 @@ fn delivery_puts_the_displays_up() {
         settle(engine, &mut client, 6);
         assert_eq!(raw(engine, &client) & OBJLOC, OBJLOC, "the displays are up");
         // The reward's level-up boxes come first.
-        converse(engine, &mut client, &[], 100);
+        converse(engine, &mut client, &[], 20);
         let t = talk_jorral(engine, &mut client, &[]);
         says(&t, &["How's the outpost?", "Feel free to browse the room next door!"]);
         no_errors(engine);
