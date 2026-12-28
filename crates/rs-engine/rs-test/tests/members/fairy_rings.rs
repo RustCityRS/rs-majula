@@ -49,7 +49,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, inv: &str, slot: u16, name:
         .invs
         .get_mut(&inv)
         .unwrap()
-        .set(slot.into(), id, 1);
+        .set(slot, id, 1);
 }
 
 fn player(engine: &mut Engine, name: &str) -> HarnessClient {
