@@ -105,7 +105,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let items = player.invs.get(&inv).unwrap();
     (0..28)
         .filter_map(|slot| items.get(slot))
-        .filter(|item| item.id == id.g2())
+        .filter(|item| item.obj == id)
         .map(|item| item.num as i32)
         .sum()
 }
@@ -153,9 +153,9 @@ fn use_on(
     run(engine, client, 12)
 }
 
-fn case(body: impl FnOnce(&mut Engine)) {
+fn case(body: impl FnOnce(&mut Engine) + Send + 'static) {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
+    runner::on_loaded_engine(move |engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         body(engine);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
