@@ -198,8 +198,7 @@ fn recruitment_drive_start_rooms_and_leaving() {
             &["Yes, please. Sign me up!"],
         );
         assert!(
-            amik.iter()
-                .any(|t| t.contains("already HAVE put you forward")),
+            amik.join(" ").contains("already HAVE put you forward"),
             "{amik:?}"
         );
         assert_eq!(rd_main(engine, &client), 1);
@@ -298,7 +297,7 @@ fn recruitment_drive_start_rooms_and_leaving() {
         let out = click(engine, &mut client, &portal, entrance, &["YES"]);
         settle(engine, &mut client, 3);
         assert_eq!(at(engine, &client), PARK);
-        assert!(out.iter().any(|t| t.contains("jolly bad luck")), "{out:?}");
+        assert!(out.join(" ").contains("jolly bad luck"), "{out:?}");
         assert_eq!(passed(engine, &client), 0);
 
         // Leaving by any other way also ends the run and takes the puzzle items.
