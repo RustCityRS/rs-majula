@@ -142,6 +142,7 @@ if (stat($stat) > $level) {
 // Banshee without earmuffs: "damaged by your Constitution divided by 10" and
 // "Attack, Strength, Defence, Ranged, Prayer, Magic, Agility and Summoning"
 // fall. https://runescape.wiki/w/Banshee (May 2011)
+// The Summoning stat is `animallore`; `summoning` names an interface component.
 [ai_opplayer2,slayer_banshee_1] gosub(slayer_banshee_attack);
 
 [proc,slayer_banshee_attack]
@@ -155,7 +156,7 @@ if (~slayer_attack_ready = false) {
 ~slayer_quarter_combat_stats;
 ~slayer_lower(prayer, divide(stat_base(prayer), 4));
 ~slayer_lower(agility, divide(stat_base(agility), 4));
-~slayer_lower(summoning, divide(stat_base(summoning), 4));
+~slayer_lower(animallore, divide(stat_base(animallore), 4));
 ~playerhit_n_melee(true, stat_base(hitpoints), npc_param(attackrate));
 
 // Cockatrice without a mirror shield: a quarter of combat stats and agility,
@@ -231,7 +232,7 @@ if (~slayer_attack_ready = false) {
 ~slayer_lower(ranged, 0);
 ~slayer_lower(magic, 0);
 ~slayer_lower(prayer, 0);
-~slayer_lower(summoning, 0);
+~slayer_lower(animallore, 0);
 ~playerhit_n_melee(true, 145, npc_param(attackrate));
 
 // Fever spider without Slayer gloves: 90 (Slayer gloves page) to 110 (Fever

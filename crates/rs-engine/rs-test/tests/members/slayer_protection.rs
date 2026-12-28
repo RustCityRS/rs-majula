@@ -17,6 +17,7 @@ const ATTACK: usize = 0;
 const HITPOINTS: usize = 3;
 const PRAYER: usize = 5;
 const SLAYER: usize = 18;
+const SUMMONING: usize = 23;
 const NPC_DEFENCE: usize = 1;
 const NPC_HITPOINTS: usize = 3;
 const LIFE: u16 = 1240;
@@ -135,6 +136,7 @@ fn a_banshee_drains_a_player_without_earmuffs() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerbare", "slayer_banshee_1", 15);
+        set_level(engine, client.pid, SUMMONING, 99);
         let errors_before = script_errors();
         let mut lost = 0;
         for tick in 0..90 {
@@ -159,6 +161,10 @@ fn a_banshee_drains_a_player_without_earmuffs() {
             npc_hp(engine, nid)
         );
         assert!(level(engine, client.pid, ATTACK) < 99, "Attack is drained");
+        assert!(
+            level(engine, client.pid, SUMMONING) < 99,
+            "Summoning is drained"
+        );
         assert_eq!(level(engine, client.pid, HITPOINTS), 99);
     });
 }
