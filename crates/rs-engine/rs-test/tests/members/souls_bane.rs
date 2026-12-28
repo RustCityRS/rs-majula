@@ -167,7 +167,7 @@ fn launa_starts_the_quest() {
         let t = talk_near(
             engine,
             &mut client,
-            "soulbane_launa_young",
+            "soulbane_launa_multi",
             &["Accept quest"],
         );
         says(&t, &["You would do that? Oh thank you so much!"]);
@@ -183,7 +183,7 @@ fn launa_turned_down_leaves_it_unstarted() {
         let t = talk_near(
             engine,
             &mut client,
-            "soulbane_launa_young",
+            "soulbane_launa_multi",
             &["Not right now"],
         );
         says(&t, &["How could you say such a thing? Get away from me!"]);
@@ -196,7 +196,7 @@ fn launa_reminds_a_started_player() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sb_again", 1);
-        let t = talk_near(engine, &mut client, "soulbane_launa_young", &[]);
+        let t = talk_near(engine, &mut client, "soulbane_launa_multi", &[]);
         says(
             &t,
             &["Go into the rift beside me and find my husband and son!"],
@@ -1069,6 +1069,8 @@ fn surface_tolna_finishes_the_quest() {
         assert_eq!(xp_of(engine, &client, DEFENCE) - defence, 5000);
         assert_eq!(xp_of(engine, &client, HITPOINTS) - hitpoints, 5000);
         assert_eq!(held(engine, &client, "coins"), 500);
+        // Launa is gone once the quest is done.
+        assert_eq!(bits(engine, &client, "soulbane2", 0, 1), 1);
         // Once only. No line after completion is sourced, so this click opens no box.
         let (nid, ..) = npcs(engine, "soulbane_tolna_multi")[0];
         talk_to(&mut client, nid);
@@ -1226,7 +1228,7 @@ fn whole_quest_from_launa_to_the_reward() {
         talk_near(
             engine,
             &mut client,
-            "soulbane_launa_young",
+            "soulbane_launa_multi",
             &["Accept quest"],
         );
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 1, "started");
@@ -1415,5 +1417,88 @@ fn whole_quest_from_launa_to_the_reward() {
             errors,
             "no script errors"
         );
+    });
+}
+
+// ---- 2011 combat facts (runescape.wiki, May 2011 revisions) ----
+
+fn hp_of(engine: &mut Engine, nid: Nid) -> u16 {
+    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] as u16
+}
+
+/// Life points from the 2011 bestiary: Hopeless 260 (4290938), Confusion beast 280 (4290847).
+#[test]
+fn creatures_have_their_2011_life_points() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_lp", 4);
+        rope_in(engine, &mut client);
+        let (nid, ..) = npcs(engine, "soulbane_hope_monst3")[0];
+        assert_eq!(hp_of(engine, nid), 260);
+        set_bits(engine, &client, "soulbane", 0, 5, 3);
+        leave(engine, &mut client, "soul_bane_hwall_void_small", 13, 27);
+        rope_in(engine, &mut client);
+        let (nid, ..) = npcs(engine, CONF[0])[0];
+        assert_eq!(hp_of(engine, nid), 280);
+    });
+}
+
+/// "Experience is still given" for hits on a hallucination (4277708).
+#[test]
+fn a_hit_on_a_hallucination_gives_xp() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_fakexp", 3);
+        rope_in(engine, &mut client);
+        converse(engine, &mut client, &[], 60);
+        let (fid, ..) = npcs(engine, CONF[1])[0];
+        let before = xp_of(engine, &client, HITPOINTS);
+        let mut seen = Vec::new();
+        for tick in 0..300 {
+            if xp_of(engine, &client, HITPOINTS) > before {
+                break;
+            }
+            if tick % 8 == 0 {
+                // Keep the fake from vanishing on its eighth hit.
+                set_bits(engine, &client, "soulbane_unprotected", 13, 4, 0);
+                client.op_npc(2, fid);
+            }
+            messages(engine, &mut client, 1, &mut seen);
+        }
+        assert_eq!(hp_of(engine, fid), 280, "the hallucination takes no damage");
+        assert!(xp_of(engine, &client, HITPOINTS) > before, "{seen:?}");
+    });
+}
+
+/// Each time the player eats, the hopeless creature fought heals 75% of its current life
+/// points (4290938).
+#[test]
+fn eating_heals_the_hopeless_creature() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_eat", 4);
+        rope_in(engine, &mut client);
+        converse(engine, &mut client, &[], 60);
+        let food = id(engine, "obj", "lobster");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let obj = *engine.cache.objs.debugnames.get("lobster").unwrap();
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, obj, 1);
+        let (nid, ..) = npcs(engine, "soulbane_hope_monst3")[0];
+        let mut seen = Vec::new();
+        client.op_npc(2, nid);
+        messages(engine, &mut client, 12, &mut seen);
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 100;
+        client.if_button(1, BACKPACK, 0, food);
+        messages(engine, &mut client, 1, &mut seen);
+        assert_eq!(held(engine, &client, "lobster"), 0, "eaten");
+        let hp = hp_of(engine, nid);
+        // 175, less at most one hit of the player's own in that tick.
+        assert!(hp > 100, "healed: {hp}; {seen:?}");
     });
 }

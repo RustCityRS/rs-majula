@@ -1,5 +1,12 @@
 // Launa's dialogue: wiki oldid 517232 transcript ("Talking to Launa", "Talking to Launa again").
+// The placed spawn is the multi soulbane_launa_multi (n51_53): Launa is gone once soulbane_launa_pres is set.
+[opnpc1,soulbane_launa_multi]
+@soulbane_launa_talk;
+
 [opnpc1,soulbane_launa_young]
+@soulbane_launa_talk;
+
+[label,soulbane_launa_talk]
 switch_int(%soulbane_prog) {
     case ^souls_bane_not_started :
         ~chatplayer("<p,neutral>Hi There");
@@ -154,6 +161,7 @@ if (%soulbane_prog >= ^souls_bane_tolna_defeated) {
     return;
 }
 %soulbane_curroom = ^souls_bane_room_rage;
+~music_unlock_play(music_Wrath_And_Ruin);
 p_telejump(0_47_81_5_58);
 if (%soulbane_prog = ^souls_bane_started) {
     ~soulbane_voice("Why should I, Tolna, be trapped in such a wretched place? Arrghh, It's not fair! Feel my ANGER!");
@@ -191,6 +199,7 @@ p_telejump(0_51_53_46_59);
 // The hope room (l47_81): the entry tile is beside its exit loc soul_bane_hwall_void_small (13,27), as the confusion room's is; unsourced (For-Tyler list).
 [proc,soulbane_enter_hope]
 %soulbane_curroom = ^souls_bane_room_hope;
+~music_unlock_play(music_No_Way_Out);
 ~soulbane_hope_spawn;
 p_telejump(0_47_81_13_26);
 if (%soulbane_prog = ^souls_bane_confusion_done) {
