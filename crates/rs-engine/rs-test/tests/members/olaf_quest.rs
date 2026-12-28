@@ -1052,7 +1052,6 @@ fn olaf_finish() {
             give(engine, &client, s, "logs", 1);
         }
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[DEFENCE];
-        let qp = varp(engine, &client, "qp");
         let said = open_chest(engine, &mut client);
         assert!(
             said.iter()
@@ -1063,7 +1062,8 @@ fn olaf_finish() {
         assert_eq!(held(engine, &client, "ruby"), 4);
         assert_eq!(held(engine, &client, "olaf2_ulfric_note"), 1);
         assert_eq!(stage(engine, &client), 80);
-        assert_eq!(varp(engine, &client, "qp"), qp + 1);
+        // The points are recounted from the quests: the tutorial's 1, The Fremennik Trials' 3 and 1.
+        assert_eq!(varp(engine, &client, "qp"), 5, "quest points");
         let gained = engine.harness_player(client.pid).unwrap().stats.xp[DEFENCE] - xp;
         assert_eq!(gained, 120_000, "12,000 Defence xp");
 
