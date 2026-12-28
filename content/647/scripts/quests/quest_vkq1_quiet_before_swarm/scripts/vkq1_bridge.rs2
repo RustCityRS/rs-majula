@@ -38,6 +38,12 @@ if_openoverlay(vkq1_bridge);
 npc_add(region_getcoord(0, $x, $z), $npc, 10000);
 npc_setmode(none);
 
+// A later script has no region selected: find the one the player stands in.
+[proc,vkq1_bridge_tele](int $x, int $z)
+if (region_findbycoord(coord) = true) {
+    p_telejump(region_getcoord(0, $x, $z));
+}
+
 [proc,vkq1_bridge_show_toll]
 if_settext(vkq1_bridge:toll_num, "<tostring(%vkq1_bridge_total)>/15");
 
@@ -190,7 +196,7 @@ def_int $total = calc(%vkq1_bridge_total + max(~vkq1_bridge_weight($a), ~vkq1_br
 if ($total > 15) {
     ~vkq1_bridge_reset;
     ~vkq1_bridge_show_toll;
-    p_telejump(region_getcoord(0, ^vkq1_bridge_start_x, ^vkq1_bridge_start_z));
+    ~vkq1_bridge_tele(^vkq1_bridge_start_x, ^vkq1_bridge_start_z);
     ~mesbox("You have placed too great a toll on Korasi's memory and must start over.");
     return;
 }
@@ -222,9 +228,9 @@ if ($who > 0) {
 }
 %vkq1_bridge_token = $to;
 if ($to = 1) {
-    p_telejump(region_getcoord(0, ^vkq1_bridge_end_x, ^vkq1_bridge_end_z));
+    ~vkq1_bridge_tele(^vkq1_bridge_end_x, ^vkq1_bridge_end_z);
 } else {
-    p_telejump(region_getcoord(0, ^vkq1_bridge_start_x, ^vkq1_bridge_start_z));
+    ~vkq1_bridge_tele(^vkq1_bridge_start_x, ^vkq1_bridge_start_z);
 }
 
 // ---- The crossing guardians ----------------------------------------------------------------
@@ -250,7 +256,7 @@ if ($choice = 1) {
     ~chatplayer("<p,neutral>I want to reset the memory.");
     ~vkq1_bridge_reset;
     ~vkq1_bridge_show_toll;
-    p_telejump(region_getcoord(0, ^vkq1_bridge_start_x, ^vkq1_bridge_start_z));
+    ~vkq1_bridge_tele(^vkq1_bridge_start_x, ^vkq1_bridge_start_z);
     ~mesbox("Very well...");
 } else if ($choice = 3) {
     ~vkq1_bridge_whats_going_on;
