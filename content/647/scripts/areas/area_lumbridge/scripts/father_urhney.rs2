@@ -9,11 +9,21 @@ if (~dttd_touring = true) {
 }
 // 289, void-634
 ~chatnpc("<p,angry>Go away! I'm meditating!");
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_briefed) {
+    // Buyers and Cellars' option, beside the others (quest_thigui/scripts/thigui_urhney.rs2).
+    if (%prieststart = ^priest_started) {
+        @multi4("Well, that's friendly.", father_urhney_well_thats_friendly, "Father Aereck sent me to talk to you.", father_urhney_priest_father_aereck_sent_me, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+    } else if (%prieststart >= ^priest_spoken_urhney) {
+        @multi4("Well, that's friendly.", father_urhney_well_thats_friendly, "I've lost that ghostspeak amulet you gave me.", father_urhney_priest_lost_amulet, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+    }
+    @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "I've come to repossess your house.", father_urhney_repossess_house, "Nice chalice.", thigui_urhney_nice_chalice);
+}
 if (%prieststart = ^priest_started) {
     @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "Father Aereck sent me to talk to you.", father_urhney_priest_father_aereck_sent_me, "I've come to repossess your house.", father_urhney_repossess_house);
 } else if (%prieststart >= ^priest_spoken_urhney) {
-    // void-634's option text; 289's is "I've lost the amulet."
-    @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "I've lost the Amulet of Ghostspeak.", father_urhney_priest_lost_amulet, "I've come to repossess your house.", father_urhney_repossess_house);
+    // The option's text is the 2011 recordings' (youtube.com/watch?v=vjhfsnwEQf4); 289's is
+    // "I've lost the amulet."
+    @multi3("Well, that's friendly.", father_urhney_well_thats_friendly, "I've lost that ghostspeak amulet you gave me.", father_urhney_priest_lost_amulet, "I've come to repossess your house.", father_urhney_repossess_house);
 }
 @multi2("Well, that's friendly.", father_urhney_well_thats_friendly, "I've come to repossess your house.", father_urhney_repossess_house);
 
@@ -84,7 +94,7 @@ if (inv_freespace(inv) = 0) {
 
 // void-634 (289 gives a spare to anyone without one)
 [label,father_urhney_priest_lost_amulet]
-~chatplayer("<p,happy>I've lost the Amulet of Ghostspeak.");
+~chatplayer("<p,happy>I've lost that ghostspeak amulet you gave me.");
 ~mesbox("Father Urhney sighs.");
 if (inv_total(inv, amulet_of_ghostspeak) > 0 | inv_total(worn, amulet_of_ghostspeak) > 0) {
     ~chatnpc("<p,angry>What are you talking about? I can see you've got it with you!");

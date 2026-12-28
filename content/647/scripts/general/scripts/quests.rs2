@@ -457,6 +457,9 @@ if (%fris_quest >= ^fris_king_slain) {
 if (%makinghistory_prog = ^making_history_complete) {
     $questpoints = add($questpoints, ^making_history_questpoints);
 }
+if (%thigui_quest = ^thigui_complete) {
+    $questpoints = add($questpoints, ^thigui_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
