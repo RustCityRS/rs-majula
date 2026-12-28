@@ -36,7 +36,7 @@ const LOCKER: (u16, u16) = (2965, 3198);
 const CELL: (u16, u16) = (3033, 2987);
 
 /// Cache 786's varbits of the cell: (name, base varp, start bit, end bit).
-const VARBITS: [(&str, &str, u32, u32); 19] = [
+const VARBITS: [(&str, &str, u32, u32); 22] = [
     ("rocko_tapped_pipe", "rocko_var_1", 25, 25),
     ("rocko_used_shirt", "rocko_var_1", 27, 27),
     ("rocko_perch_rock", "rocko_harry_hand_varp", 19, 22),
@@ -56,6 +56,9 @@ const VARBITS: [(&str, &str, u32, u32); 19] = [
     ("rocko_teach_rubble", "rocko_var_2", 22, 24),
     ("rocko_harry_quest", "rocko_var_2", 28, 29),
     ("rocko_harry_seen_mark", "rocko_harry_hand_varp", 18, 18),
+    ("rocko_frank_quest", "rocko_var_2", 25, 27),
+    ("rocko_izzy_quest", "rocko_var_2", 15, 16),
+    ("rocko_izzy_matress", "rocko_var_2", 20, 20),
 ];
 
 fn raw_var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -660,6 +663,8 @@ fn placed(loc: &str) -> &str {
         "rocko_multi_tapping_pipe"
     } else if loc.starts_with("perch_rock_") {
         "rocko_multi_perch_rock"
+    } else if loc == "bed_31452" {
+        "rocko_izzy_multi_matress_top"
     } else {
         loc
     }
@@ -1773,6 +1778,166 @@ fn brass_hand_harrys_broken_hands_the_ink_pad_and_his_mark() {
         assert_eq!(var(engine, &client, "rocko_harry_seen_mark"), 1);
         assert_eq!(held(engine, &client, "rocko_harry_mark"), 1);
         assert_eq!(stage(engine, &client), 31);
+        no_errors(engine);
+    });
+}
+
+// ---- Part 5: Redbeard Frank and Cap'n Izzy No-Beard ----
+
+/// Young Ralph has asked for the marks.
+const RALPH_TOLD: i32 = 31;
+
+#[test]
+fn frank_wants_a_letter_then_a_captains_plans_before_his_mark() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ro_frank", RALPH_TOLD);
+        clear(engine, &client, "inv");
+        clear(engine, &client, "worn");
+        let t = talk_near(engine, &mut client, "redbeard_frank", &[]);
+        says(&t, &["Okay, wait right here."]);
+        assert_eq!(var(engine, &client, "rocko_frank_quest"), 1);
+
+        let t = talk_near(engine, &mut client, "brain_tranquility", &[]);
+        says(&t, &["Here you go."]);
+        assert_eq!(held(engine, &client, "rocko_frank_letter"), 1);
+        let t = talk_near(engine, &mut client, "redbeard_frank", &[]);
+        says(&t, &["Sounds like fun. I'll let you be off, then!"]);
+        assert_eq!(var(engine, &client, "rocko_frank_quest"), 2);
+        assert_eq!(held(engine, &client, "rocko_frank_letter"), 0);
+
+        let t = talk_near(engine, &mut client, "deal_captian_donnie", &[]);
+        says(&t, &["Away with ye!"]);
+        assert_eq!(held(engine, &client, "rocko_frank_plans"), 0);
+        dress_as_pirate(engine, &client);
+        let t = talk_near(engine, &mut client, "deal_captian_donnie", &[]);
+        says(&t, &["On that note, I leave."]);
+        assert_eq!(held(engine, &client, "rocko_frank_plans"), 1);
+
+        let t = talk_near(engine, &mut client, "deal_50luke", &[]);
+        says(&t, &["without some charcoal and the incomplete plans."]);
+        op_on_level(engine, &mut client, "deal_crate2", (2121, 5099), 0);
+        assert_eq!(held(engine, &client, "charcoal"), 1);
+        let t = talk_near(engine, &mut client, "deal_50luke", &[]);
+        says(&t, &["Good day to you, sir!"]);
+        assert_eq!(held(engine, &client, "rocko_frank_complete_plans"), 1);
+        assert_eq!(held(engine, &client, "rocko_frank_plans"), 0);
+        assert_eq!(held(engine, &client, "charcoal"), 0);
+
+        let t = talk_near(engine, &mut client, "redbeard_frank", &[]);
+        says(&t, &["Here, take my mark and I wish ye luck!"]);
+        assert_eq!(held(engine, &client, "rocko_frank_mark"), 1);
+        assert_eq!(var(engine, &client, "rocko_frank_quest"), 3);
+
+        // A lost mark is given again.
+        clear(engine, &client, "inv");
+        let t = talk_near(engine, &mut client, "redbeard_frank", &[]);
+        says(&t, &["I'm going to need to get training."]);
+        assert_eq!(held(engine, &client, "rocko_frank_mark"), 1);
+        no_errors(engine);
+    });
+}
+
+/// Izzy sets the task, the Sergeant arrests the player again, and the player is back in the cell.
+fn arrested_for_izzy(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, RALPH_TOLD);
+    clear(engine, &client, "inv");
+    clear(engine, &client, "worn");
+    let t = talk_near(engine, &mut client, "agilityarena_clerk", &[]);
+    says(&t, &["Ye shouldn't say his name by the way; it's bad luck!"]);
+    assert_eq!(var(engine, &client, "rocko_izzy_quest"), 1);
+    give(engine, &client, 0, "logs");
+    let t = sergeant(engine, &mut client, &[]);
+    says(&t, &["put all of your belongings into that locker"]);
+    assert_eq!(var(engine, &client, "rocko_izzy_quest"), 2);
+    let t = sergeant(engine, &mut client, &[]);
+    says(&t, &["I said store ALL of it, prisoner."]);
+    clear(engine, &client, "inv");
+    let t = sergeant(engine, &mut client, &[]);
+    says(&t, &["That's the last of it."]);
+    assert_eq!(coord(engine, &client), CELL);
+    assert_eq!(var(engine, &client, "rocko_izzy_matress"), 1);
+    assert_eq!(stage(engine, &client), RALPH_TOLD);
+    client
+}
+
+#[test]
+fn izzy_wants_wandas_brooch_from_the_evidence_lockers() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = arrested_for_izzy(engine, "ro_izzy");
+        let t = reach_with(engine, &mut client, None, 1, "bed_31452", (3032, 2987), &[]);
+        says(&t, &["find the lockpicks that Izzy left."]);
+        assert_eq!(held(engine, &client, "rocko_izzy_lockpicks"), 1);
+
+        tele(engine, &mut client, CELL, 0);
+        let t = op_loc(engine, &mut client, 2, "rocko_prison_door_custom", DOOR, &[]);
+        says(&t, &["slip out into the corridor."]);
+        assert_eq!(coord(engine, &client), (3033, 2985));
+        let t = op_loc(engine, &mut client, 1, "rocko_prison_door_custom", DOOR, &[]);
+        says(&t, &["Or are you?"]);
+        let t = op_loc(engine, &mut client, 2, "rocko_prison_door_custom", DOOR, &[]);
+        says(&t, &["It is very easy to get back into the cell, oddly enough."]);
+        assert_eq!(coord(engine, &client), DOOR);
+
+        op_on_level(engine, &mut client, "rocko_prison_stairs01", (3033, 2981), 0);
+        settle(engine, &mut client, 3);
+        assert_eq!(level(engine, &client), 1);
+        op_on_level(engine, &mut client, "rocko_prison_stairs01", (3037, 2981), 1);
+        settle(engine, &mut client, 3);
+        assert_eq!(level(engine, &client), 2);
+
+        // The guard's things open the lockers' door.
+        wear(engine, &client, 0, "rocko_izzy_guard_hat");
+        wear(engine, &client, 4, "rocko_izzy_guard_shirt");
+        wear(engine, &client, 7, "rocko_izzy_guard_trousers");
+        wear(engine, &client, 3, "mithril_scimitar");
+        tele(engine, &mut client, (3035, 2979), 2);
+        let t = op_loc(engine, &mut client, 1, "door_31454", (3035, 2979), &[]);
+        says(&t, &["You hear bolts and bars being drawn back."]);
+        assert_eq!(coord(engine, &client), (3034, 2979));
+
+        let t = talk_near(engine, &mut client, "rocko_files_guard", &[]);
+        says(&t, &["It's got to be in the cabinets somewhere."]);
+        tele(engine, &mut client, (3034, 2979), 2);
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            "cabinet_31543",
+            (3034, 2980),
+            &["Yes. Wanda the Fish."],
+        );
+        assert_eq!(held(engine, &client, "rocko_izzy_right_file"), 1);
+        let t = talk_near(engine, &mut client, "rocko_files_guard", &[]);
+        says(&t, &["Here are all the personal effects."]);
+        assert_eq!(held(engine, &client, "rocko_izzy_broach"), 1);
+        assert_eq!(held(engine, &client, "rocko_izzy_right_file"), 0);
+
+        // The brooch survives the swim.
+        tele(engine, &mut client, CELL, 0);
+        reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Dive"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "rocko_izzy_broach"), 1);
+
+        let t = talk_near(engine, &mut client, "agilityarena_clerk", &[]);
+        says(&t, &["Ye can have my mark."]);
+        assert_eq!(held(engine, &client, "rocko_izzy_mark"), 1);
+        assert_eq!(held(engine, &client, "rocko_izzy_broach"), 0);
+        assert_eq!(var(engine, &client, "rocko_izzy_quest"), 3);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn leaving_the_prison_without_the_brooch_starts_izzys_task_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = arrested_for_izzy(engine, "ro_izzy_dive");
+        reach_with(engine, &mut client, None, 1, "pier_31651", PIER, &["Dive"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(var(engine, &client, "rocko_izzy_quest"), 1);
+        assert_eq!(var(engine, &client, "rocko_izzy_matress"), 0);
         no_errors(engine);
     });
 }
