@@ -617,3 +617,151 @@ fn praying_at_the_broken_statues_restores_the_spirit() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// Part 6: the quest's state is kept over a log out.
+#[test]
+fn the_quest_varps_are_saved() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for name in ["mom2_base1", "mom2_base2", "varplayer_1417", "mom2_documents"] {
+            let v = engine.cache.varps.get_by_debugname(name).unwrap_or_else(|| panic!("no varp {name}"));
+            assert!(matches!(v.scope, rs_pack::cache::varp::VarPlayerScope::Perm), "{name} is not saved");
+        }
+    });
+}
+
+/// Stands the player on a free tile beside the named npc.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
+    let nid = npc_of(engine, name).unwrap_or_else(|| panic!("{name} is not spawned"));
+    let (x, y, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.nid() == nid)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (c.x(), c.y(), c.z())
+        })
+        .unwrap();
+    let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .find(|&(dx, dz)| rsmod::can_travel(y, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .unwrap_or((x + 1, z));
+    engine.harness_telejump(client.pid, sx, y, sz);
+    for _ in 0..4 {
+        engine.tick();
+    }
+    client.packets();
+    nid
+}
+
+fn varbit(engine: &Engine, client: &HarnessClient, varp: &str, lsb: u32, bits: u32) -> i32 {
+    (get_varp(engine, client, varp) >> lsb) & ((1 << bits) - 1)
+}
+
+/// Part 6: a sq'irk juice buys the copied name from Ali; the Ring of Charos gets the original.
+#[test]
+fn ali_trades_the_name_papyrus_for_juice_and_the_ring() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_ali", &["osman_squirk_j_winter"]);
+        let nid = beside(engine, &mut client, "feud_ali_m");
+        let choices = [
+            "I have some questions about a tomb.",
+            "I'm after ways to reunite",
+            "I can't think of anything sensible",
+        ];
+        let before = xp(engine, &client, 17);
+        let t = talk(engine, &mut client, nid, &choices);
+        says(&t, &["There you go, may it profit us both."]);
+        assert_eq!(held(engine, &client, "osman_squirk_j_winter"), 0);
+        assert_eq!(held(engine, &client, "mom2_document_copy"), 1);
+        assert_eq!(xp(engine, &client, 17) - before, 3500);
+
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let ring = obj_id(engine, "ring_of_charos_unlocked");
+        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&worn).unwrap().set(12, ring, 1);
+        let t = talk(engine, &mut client, nid, &choices);
+        says(&t, &["You are right. Take the old thing away."]);
+        assert_eq!(held(engine, &client, "mom2_document_original"), 1);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 6: a flyer from the leaflet dropper gets Reldo's scroll of praise.
+#[test]
+fn reldo_trades_a_flyer_for_the_scroll_of_praise() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_reldo", &[]);
+        let dropper = beside(engine, &mut client, "ali_the_leaflet_dropper");
+        client.op_npc(3, dropper);
+        for _ in 0..5 {
+            engine.tick();
+        }
+        assert_eq!(held(engine, &client, "leaflet_dropper_flyer"), 1);
+        let nid = beside(engine, &mut client, "reldo_normal");
+        let t = talk(engine, &mut client, nid, &["I'd like to talk about a pyramid."]);
+        says(&t, &["palimpsest"]);
+        assert_eq!(held(engine, &client, "leaflet_dropper_flyer"), 0);
+        assert_eq!(held(engine, &client, "mom2_scroll_of_praises"), 1);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 6: the Pharaoh Queen takes both papyri and the scroll: name and personality.
+#[test]
+fn the_pharaoh_queen_takes_the_name_and_the_personality() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let items = ["mom2_document_copy", "mom2_document_original", "mom2_scroll_of_praises"];
+        let mut client = restorer(engine, "mom2_queen", &items);
+        // Her shadow is begun, so her multi npc shows.
+        let base = get_varp(engine, &client, "mom2_base1");
+        set_varp(engine, &client, "mom2_base1", base | (1 << 8));
+        let nid = beside(engine, &mut client, "mom2_pharaohess_multi");
+        let t = talk(engine, &mut client, nid, &["I have nothing more to say."]);
+        for line in [
+            "You hand over the papyrus. Your actions have partially restored the mummy's name. She is now 8% complete.",
+            "You hand over the papyrus. Your actions have restored the mummy's name. She is now 12% complete.",
+            "You hand over the papyrus. Your actions have restored the mummy's personality. She is now 16% complete.",
+        ] {
+            heard(&t.messages, line);
+        }
+        says(&t, &["Tread softly in the land of the living."]);
+        for item in items {
+            assert_eq!(held(engine, &client, item), 0, "{item}");
+        }
+        assert_eq!(varbit(engine, &client, "mom2_base1", 6, 2), 2, "name");
+        assert_eq!(varbit(engine, &client, "mom2_base1", 29, 2), 2, "personality");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Part 6: with her spirit restored, Amascut's altar boosts Prayer for life points.
+#[test]
+fn amascuts_altar_boosts_prayer_for_life_points() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = restorer(engine, "mom2_amascut", &[]);
+        set_varp(engine, &client, "varplayer_1417", 0b11_1110);
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.stats.levels[PRAYER] = 30;
+        p.stats.base_levels[PRAYER] = 30;
+        p.stats.levels[CONSTITUTION] = 99;
+        p.stats.base_levels[CONSTITUTION] = 99;
+        set_life_points(engine, &client, 500);
+        let before = life_points(engine, &client);
+        click_loc(engine, &mut client, (16, 17), "mom2_statue_god_amascut_broken", |e, c| {
+            e.harness_player(c.pid).unwrap().stats.levels[PRAYER] == 34
+        });
+        assert_eq!(before - life_points(engine, &client), 120, "30 life points a point");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
