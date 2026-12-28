@@ -436,6 +436,9 @@ if (%ahoy_questvar = ^ahoy_complete) {
 if (%swept_quest >= ^swept_complete) {
     $questpoints = add($questpoints, ^swept_questpoints);
 }
+if (%fenk_quest = ^fenk_complete) {
+    $questpoints = add($questpoints, ^fenk_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

@@ -19,6 +19,9 @@ switch_obj (last_useitem)
     // Regicide's quicklime wait for their quests.
     case gold_bar, perfect_gold_bar : @craft_gold_interface;
     case silver_bar : @craft_silver;
+    case fenk_lightning_mould :
+        if (inv_total(inv, silver_bar) > 0) @craft_silver;
+        ~displaymessage(^dm_default);
     case steel_bar : @smelt_cannonballs;
     case bucket_sand, soda_ash : @smelt_glass;
     // case orb_of_light, caveorb2, caveorb3, caveorb4 :
