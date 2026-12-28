@@ -58,6 +58,15 @@ if ($option = 1) {
 // After agreeing: what he says of the items still missing. Handing them in is the quest's
 // later parts' (the model's state).
 [label,giantdwarf_sculptor_progress]
+if (%giantdwarf_quest >= ^giantdwarf_head) {
+    ~chatnpc("<p,neutral>Any word from the Consortium yet?");
+    ~chatplayer("<p,neutral>No, the directors have not made a decision yet.");
+    ~chatnpc("<p,neutral>Then please, try to persuade one of the directors to force the Consortium into a decision. I must finish this statue before I can move onto my other work.");
+    return;
+}
+if (%giantdwarf_model_state = calc(^giantdwarf_boots + ^giantdwarf_torso + ^giantdwarf_axe)) {
+    @giantdwarf_one_last_problem;
+}
 ~chatnpc("<p,neutral>How are you getting along with those items, <displayname>?");
 def_int $state = %giantdwarf_model_state;
 if (testbit($state, 0) = false) {
@@ -96,6 +105,11 @@ if (testbit($state, 2) = false) {
 @giantdwarf_riki;
 
 [label,giantdwarf_riki]
+if (%giantdwarf_quest = ^giantdwarf_head | %giantdwarf_quest = ^giantdwarf_supporting) {
+    ~chatplayer("<p,neutral>I'm glad I don't have to talk to you anymore!");
+    ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Hrm.");
+    return;
+}
 if (%giantdwarf_sculptor_introduced = 0 | %giantdwarf_quest ! ^giantdwarf_errands) {
     ~chatplayer("<p,neutral>Hello there, can you help me?");
     ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Talk... to Blasidar.");
@@ -119,3 +133,16 @@ if ($count >= 2) {
 } else {
     ~chatplayer("<p,neutral>Don't worry, I'll be back later with all those items!");
 }
+
+[label,giantdwarf_one_last_problem]
+~chatplayer("<p,neutral>I've all the items you asked me to get you. Can you make the statue now?");
+~chatnpc("<p,neutral>Yes, yes, that will do just fine. There is only one problem now, I still need to make the head.");
+~chatplayer("<p,neutral>So you need me to find a crown now as well?");
+~chatnpc("<p,neutral>Oh no, no no, apparently the Consortium has decided that crowns are out of fashion. As well as kings. Well, kings have been out of fashion here for hundreds of years.");
+~chatplayer("<p,neutral>So what is the head supposed to look like now?");
+~chatnpc("<p,neutral>I don't think they've quite made a decision on that. You see, I think each of the directors of the Consortium fancies their own face on top of the statue.");
+~chatplayer("<p,neutral>What? But I thought the whole point was that it would look like king what's-his-face?");
+~chatnpc("<p,neutral>Yes, the Consortium can be a little fickle like that, unfortunately. But can you go and see if they've made a decision yet? I can't very well continue working on this statue without knowing what the face should look like, can I?");
+~chatplayer("<p,neutral>No, I suppose you can't. Alright, I'll check it out.");
+~giantdwarf_set_progress(^giantdwarf_head);
+~chatnpc("<p,neutral>Great! In the mean time, I'll build the statue up to the neck!");

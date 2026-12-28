@@ -52,6 +52,15 @@ if (stat_base(crafting) < ^giantdwarf_req_crafting | stat_base(firemaking) < ^gi
 
 // After accepting: the reply depends on what Blasidar's model wears (giantdwarf_model_state).
 [label,giantdwarf_veldaban_status]
+if (%giantdwarf_quest = ^giantdwarf_head) {
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I see the new statue is nearly completed, <displayname>! Well done!");
+    ~chatplayer("<p,neutral>Yes, it just needs a head now. But I'm not sure the Consortium is able to make a decision on what the head should look like.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Perhaps you can be of help here again. If you can get a director to trust you enough, they might let you come along to one of their meetings.");
+    ~chatplayer("<p,neutral>Do you really think they would do that? Letting a human in on their meetings?");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I can come along if you like. You, as an outsider, are in an excellent position to influence the Consortium.");
+    ~chatplayer("<p,neutral>I'll see what I can do again.");
+    return;
+}
 ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>How are you getting on with rebuilding our statue, <displayname>?");
 def_int $state = %giantdwarf_model_state;
 if ($state = 0) {

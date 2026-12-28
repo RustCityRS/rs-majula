@@ -61,3 +61,21 @@
 ^giantdwarf_axe_bar_asked = 10
 ^giantdwarf_axe_sharpened = 11
 ^giantdwarf_axe_sapphired = 12
+
+// Unsourced stage numbers (no player sees them), in the sourced order: Blasidar wants a head
+// (the companies' part), and a director has the player's support (the meeting comes next).
+^giantdwarf_head = 15
+^giantdwarf_supporting = 20
+
+// The companies, as giantdwarf_original_company and giantdwarf_current_company count them
+// (no source found for the numbering; ours). The Red Axe can't be joined.
+^giantdwarf_purple_pewter = 1
+^giantdwarf_yellow_fortune = 2
+^giantdwarf_blue_opal = 3
+^giantdwarf_green_gemstone = 4
+^giantdwarf_white_chisel = 5
+^giantdwarf_silver_cog = 6
+^giantdwarf_brown_engine = 7
+// Bits 13-27 of giantdwarf_clothes hold the company tasks (giantdwarf_companies.rs2; ours):
+// 13-16 company worked for, 17-19 secretary tasks done, 20-21 director's, 22-24 material,
+// 25-27 how many are asked (0: no task).
