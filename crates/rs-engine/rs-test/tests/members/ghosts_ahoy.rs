@@ -11,6 +11,7 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::names::com;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -40,7 +41,7 @@ fn questvar(engine: &Engine, client: &HarnessClient) -> i32 {
         & 0xF
 }
 
-fn beside(engine: &Engine, npc: &str) -> (u16, (u16, u16)) {
+fn beside(engine: &Engine, npc: &str) -> (Nid, (u16, u16)) {
     let want = npc_id(engine, npc);
     let (nid, x, z) = engine
         .npc_list
@@ -60,7 +61,7 @@ fn beside(engine: &Engine, npc: &str) -> (u16, (u16, u16)) {
     (nid, at)
 }
 
-fn player(engine: &mut Engine, npc: &str, met: bool, quest: i32, items: &[(&str, u16)]) -> (HarnessClient, u16) {
+fn player(engine: &mut Engine, npc: &str, met: bool, quest: i32, items: &[(&str, u16)]) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let (nid, at) = beside(engine, npc);
     let mut client = engine.harness_login_returning("ahoyman").expect("login");
@@ -214,7 +215,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
     msgs
 }
 
-fn villager(engine: &Engine, n: usize) -> (u16, (u16, u16)) {
+fn villager(engine: &Engine, n: usize) -> (Nid, (u16, u16)) {
     let want = npc_id(engine, "ahoy_ghost_villager");
     engine
         .npc_list
@@ -478,7 +479,7 @@ const TOYBOAT_SHIFT: i32 = 24;
 const WRECK_X: u16 = 3584;
 const WRECK_Z: u16 = 3520;
 
-fn npc_nid(engine: &Engine, npc: &str) -> u16 {
+fn npc_nid(engine: &Engine, npc: &str) -> Nid {
     let want = npc_id(engine, npc);
     engine
         .npc_list
@@ -576,7 +577,7 @@ fn near(engine: &Engine, client: &HarnessClient, at: (u16, u16), within: u16) ->
     c.x().abs_diff(at.0) <= within && c.z().abs_diff(at.1) <= within
 }
 
-fn captain_at(engine: &Engine, at: (u16, u16)) -> u16 {
+fn captain_at(engine: &Engine, at: (u16, u16)) -> Nid {
     let want = npc_id(engine, "ahoy_ghost_captain_1");
     engine
         .npc_list
@@ -647,6 +648,96 @@ fn the_captain_wants_the_tokens_first() {
         settle(engine, &mut client, 15);
         assert!(near(engine, &client, PORT_CAPTAIN, 3), "still in the port");
         assert_eq!(held(engine, &client, "ectotoken"), 24);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+// ---- Part 4: the Translation Manual (transcript "The Translation Manual") ----
+
+const RUNEDRAW: u16 = 9;
+const WINS_SHIFT: i32 = 19;
+const GAME: &str = "Yes, I'll give you a game.";
+
+fn wins(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine.harness_player(client.pid).unwrap().vars.get(AHOY_VARBITS_1).as_int() >> WINS_SHIFT) & 0xF
+}
+
+fn drawing(engine: &Engine, client: &HarnessClient) -> bool {
+    engine.harness_player(client.pid).unwrap().is_interface_open(RUNEDRAW)
+}
+
+#[test]
+fn a_runedraw_hand_is_won_or_costs_25_coins() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_robin", true, CRONE_REMEMBERS, &[("oak_longbow", 1), ("coins", 1000)]);
+        let (mut won, mut lost) = (false, false);
+        for _ in 0..60 {
+            let (before_wins, before_coins) = (wins(engine, &client), held(engine, &client, "coins"));
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &[GAME], 60);
+            assert!(drawing(engine, &client), "{:?} {:?}", talk.texts, talk.unanswered);
+            client.if_button(1, com("ahoy_runedraw:runedraw_btn_draw"), 0xFFFF, TypeId::NULL);
+            settle(engine, &mut client, 3);
+            client.if_button(1, com("ahoy_runedraw:runedraw_btn_hold"), 0xFFFF, TypeId::NULL);
+            settle(engine, &mut client, 3);
+            let (after_wins, after_coins) = (wins(engine, &client), held(engine, &client, "coins"));
+            if after_coins == before_coins {
+                assert_eq!(after_wins, (before_wins + 1).min(4));
+                won = true;
+            } else {
+                assert_eq!((after_wins, after_coins), (before_wins, before_coins - 25));
+                lost = true;
+            }
+            if after_wins == 4 || (won && lost) {
+                break;
+            }
+        }
+        assert!(won && lost, "won {won} lost {lost}");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn leaving_a_runedraw_hand_loses_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_robin", true, CRONE_REMEMBERS, &[("oak_longbow", 1), ("coins", 100)]);
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &[GAME], 60);
+        assert!(drawing(engine, &client));
+        talk_to(&mut client, nid);
+        converse(engine, &mut client, &["No, you didn't pay up the last time you lost."], 60);
+        assert_eq!(held(engine, &client, "coins"), 75);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn four_wins_get_the_bow_signed_and_ak_haranu_trades_the_manual() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_akharanu_multi", true, CRONE_REMEMBERS, &[("oak_longbow", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["Okay, wait here - I'll get you your bow."], 80);
+        assert!(talk.said("A translation manual I have"), "{:?} {:?}", talk.texts, talk.unanswered);
+
+        let (mut client, nid) = player(engine, "ahoy_robin", true, CRONE_REMEMBERS, &[("oak_longbow", 1)]);
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        let v = p.vars.get(AHOY_VARBITS_1).as_int();
+        p.vars.set(AHOY_VARBITS_1, VarValue::Int(v | (4 << WINS_SHIFT)));
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 80);
+        assert!(talk.said("Yes, anything!!!"), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "oak_longbow"), 0);
+        assert_eq!(held(engine, &client, "oak_longbow_signed"), 1);
+
+        let (mut client, nid) = player(engine, "ahoy_akharanu_multi", true, CRONE_REMEMBERS, &[("oak_longbow_signed", 1)]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 80);
+        assert!(talk.said("May honour be bestowed upon you and your family!"), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(held(engine, &client, "oak_longbow_signed"), 0);
+        assert_eq!(held(engine, &client, "ahoy_translation_manual"), 1);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
