@@ -398,6 +398,10 @@ fn observatory_quest_dome_scene_plays_on_the_stairs_once() {
         // The scene's overhead lines leave gaps with no box, so the talk is followed in stretches.
         for _ in 0..4 {
             texts.extend(converse(engine, &mut client, &[], 60).texts);
+            // Stop at the last box: a client that sends nothing for long is logged out.
+            if texts.join(" ").contains("Looking good.") {
+                break;
+            }
         }
         let shown = texts.join(" ").replace("<br>", " ");
         assert!(shown.contains("adding the finishing touches"), "{texts:?}");
