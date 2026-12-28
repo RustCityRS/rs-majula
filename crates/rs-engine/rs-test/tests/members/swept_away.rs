@@ -205,7 +205,7 @@ fn maggie_offers_the_quest_and_hands_over_the_broom() {
             more.texts
         );
         assert!(more.said("Here's my broom then, cha."), "{:?}", more.texts);
-        assert_eq!(stage(engine, &client), 5, "Swept Away started");
+        assert_eq!(stage(engine, &client), 20, "visiting the witches");
         assert_eq!(broom(engine, &client), 1, "the broom is handed over");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
@@ -243,7 +243,7 @@ fn hetty_sends_the_player_to_the_cellar() {
             "hetty",
             5,
             0,
-            &["Maggie sent me to ask for your help in enchanting her broom."],
+            &["Talk about Swept Away."],
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert!(!talk.texts.is_empty());
@@ -534,6 +534,144 @@ fn basement_refuses_a_far_chamber() {
         click_pen(engine, &mut client, 6);
         assert_eq!(count(engine, &client, "swept_puzzle2_bat"), 1, "still carried");
         assert_eq!(chambers(engine, &client)[6], 4, "g keeps its spider");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+// ---- the sand pattern, the cauldron and the finish.
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, TypeId::from(o), 1);
+}
+
+/// Clicks a loc and lets the walk and the script's delays run.
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16, name: &str) {
+    let loc = engine.cache.locs.get_by_debugname(name).unwrap().id;
+    client.packets();
+    client.op_loc(1, x, z, loc);
+    for _ in 0..12 {
+        engine.tick();
+    }
+}
+
+/// The first segment of each line, at its tile in square 51_70.
+const LINES: [(u16, u16, u16); 9] = [
+    (1, 30, 35),
+    (2, 34, 35),
+    (3, 29, 34),
+    (4, 30, 34),
+    (5, 33, 34),
+    (8, 28, 32),
+    (9, 32, 32),
+    (12, 31, 31),
+    (14, 35, 31),
+];
+
+/// Sweeps `lines` in the player's clearing, whose corner is `base`.
+fn sweep(engine: &mut Engine, client: &mut HarnessClient, base: (u16, u16), lines: &[u16]) {
+    for &line in lines {
+        let (x, z) = LINES
+            .iter()
+            .find(|l| l.0 == line)
+            .map(|l| (l.1, l.2))
+            .unwrap_or((30, 29));
+        let name = format!("swept_aggies_puzzle_ground_decor{line:02}a");
+        click_loc(engine, client, base.0 + x, base.1 + z, &name);
+    }
+}
+
+/// `swept_puzzle3`: bit 11 of swept1.
+fn puzzle3(engine: &Engine, client: &HarnessClient) -> i32 {
+    (swept1(engine, client) >> 11) & 1
+}
+
+/// Talks Aggie into the clearing and returns the region's corner (the player arrives on 26, 34).
+fn enter_clearing(engine: &mut Engine, name: &str) -> (HarnessClient, (u16, u16)) {
+    let (client, talk) = talk_npc(
+        engine,
+        name,
+        "aggie",
+        20,
+        0,
+        &["Talk about Swept Away.", "Yes, I'm ready to go now."],
+    );
+    assert!(talk.said("16 lines"), "{:?}", talk.texts);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let base = (c.x() - 26, c.z() - 34);
+    (client, base)
+}
+
+/// Both answers solve the pattern; four wrong lines lay it again.
+#[test]
+fn sand_pattern_solves_either_way() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+
+        let (mut client, base) = enter_clearing(engine, "swept_sand1");
+        sweep(engine, &mut client, base, &[3, 8, 9, 14]);
+        assert_eq!(puzzle3(engine, &client), 1, "lines 3, 8, 9, 14");
+
+        let (mut client, base) = enter_clearing(engine, "swept_sand2");
+        sweep(engine, &mut client, base, &[1, 2, 3, 4]);
+        assert_eq!(puzzle3(engine, &client), 0, "a wrong four");
+        sweep(engine, &mut client, base, &[1, 5, 12, 16]);
+        assert_eq!(puzzle3(engine, &client), 1, "lines 1, 5, 12, 16");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+/// Stirring at 30 moves on, telling Maggie completes the quest, and a bowl fills with goulash.
+#[test]
+fn stir_finish_and_goulash() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("swept_stir").expect("login");
+        for _ in 0..10 {
+            engine.tick();
+        }
+        engine.harness_telejump(client.pid, 3105, 0, 3216);
+        set_stage(engine, &client, 30);
+        give(engine, &client, 0, "swept_broom");
+        for _ in 0..3 {
+            engine.tick();
+        }
+        click_loc(engine, &mut client, 3106, 3216, "swept_cauldron");
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("that should do it"), "{:?}", talk.texts);
+        assert_eq!(stage(engine, &client), 31, "stirred");
+
+        let (client, talk) = talk_maggie(
+            engine,
+            "swept_finish",
+            31,
+            &["I've stirred the cauldron for you."],
+        );
+        assert_eq!(stage(engine, &client), 50, "{:?}", talk.texts);
+
+        let mut client = engine.harness_login_returning("swept_bowl").expect("login");
+        for _ in 0..10 {
+            engine.tick();
+        }
+        set_stage(engine, &client, 50);
+        give(engine, &client, 1, "bowl_empty");
+        engine.harness_telejump(client.pid, 3105, 0, 3216);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        click_loc(engine, &mut client, 3106, 3216, "swept_cauldron");
+        assert_eq!(count(engine, &client, "swept_bowl"), 1);
+        assert_eq!(stage(engine, &client), 51);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
 }
