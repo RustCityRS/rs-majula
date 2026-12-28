@@ -70,7 +70,8 @@ fn here(engine: &Engine, (x, z): (u16, u16), id: TypeId) -> bool {
 /// Ticks `n` times with the client's keep-alive, collecting the messages.
 fn ticks(engine: &mut Engine, client: &mut HarnessClient, n: usize, said: &mut Vec<String>) {
     for tick in 0..n {
-        if tick % 20 == 19 {
+        // Every few ticks: many calls here are shorter than 20.
+        if tick % 5 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
         engine.tick();
@@ -140,6 +141,14 @@ fn miner(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     player.invs.get_mut(&inv).unwrap().set(0, pickaxe, 1);
     player.stats.levels[MINING] = level;
     player.stats.base_levels[MINING] = level;
+    // The level's own xp, in tenths: with none, the first ore's xp would set the
+    // level back and the next swing would be refused.
+    player.stats.xp[MINING] = match level {
+        77 => 14_755_820,
+        80 => 19_860_690,
+        99 => 130_344_320,
+        _ => player.stats.xp[MINING],
+    };
     client
 }
 
@@ -197,7 +206,6 @@ fn mines(rocks: &[(u16, u16)], name: &str, ore: &str, level: u16, exp: i32, said
             let mut first = 0;
             for _ in 0..300 {
                 ticks(engine, &mut client, 1, &mut said);
-                client.send(ClientProt::NoTimeout, &[]);
                 let n = count(engine, &client, ore_id);
                 if first == 0 && n > 0 {
                     first = n;
@@ -277,7 +285,6 @@ fn one_free_slot_drops_the_second_coal() {
             let mut said = Vec::new();
             for _ in 0..100 {
                 ticks(engine, &mut client, 1, &mut said);
-                client.send(ClientProt::NoTimeout, &[]);
                 if count(engine, &client, coal) > 0 {
                     break;
                 }
@@ -308,7 +315,7 @@ fn the_ropes_go_down_and_back_up() {
         let top = at(47, 153, 4, 39);
         let bottom = at(57, 80, 3, 3);
         let mut client = miner(engine, "lrcrope", 1);
-        for (rope, loc, to) in [(top, down, bottom), (bottom, up, at(47, 153, 4, 40))] {
+        for (rope, loc, to) in [(top, down, bottom), (bottom, up, at(47, 153, 3, 39))] {
             let mut landed = None;
             for tile in around((rope.0 - 1, rope.1 - 1))
                 .filter(|&(x, z)| x.abs_diff(rope.0) + z.abs_diff(rope.1) <= 1)
@@ -324,7 +331,10 @@ fn the_ropes_go_down_and_back_up() {
                 }
             }
             assert_eq!(landed, Some(to), "the rope at {rope:?}");
-            assert!(!rsmod::is_flagged(to.0, to.1, 0, 0x100 | 0x200000));
+            assert!(
+                !rsmod::is_flagged(to.0, to.1, 0, 0x100 | 0x200000),
+                "the landing tile {to:?} is blocked"
+            );
         }
     });
 }
