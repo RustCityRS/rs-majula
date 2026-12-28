@@ -203,6 +203,8 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
 
 /// Talks to `npc`, taking `choices`.
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
+    // Printed with a failure, to name the last step reached.
+    eprintln!("talk to {npc} at stage {}", stage(engine, client));
     assert!(engine.harness_player(client.pid).is_some(), "gone before {npc}");
     click(engine, client, npc);
     assert!(engine.harness_player(client.pid).is_some(), "gone walking to {npc}");
