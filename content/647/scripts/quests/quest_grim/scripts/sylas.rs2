@@ -157,7 +157,7 @@ inv_del(inv, grim_golden_goblin, 1);
 ~chatnpc("<p,neutral>Relax, my friend. This potion is almost harmless. It is actually a particularly strong hair-tonic.");
 ~chatplayer("<p,neutral>Oh! Well, that would explain Rupert's beard then.");
 ~chatnpc("<p,neutral>Yes, indeed! I also imagine poor Rupert never understood why his beard grew so alarmingly fast. Poor lad. Anyway, I have removed the potion now and you may keep the helmet along with your rewards. Don't worry, it's quite harmless and the helmet should help you in your adventures.");
-queue(grim_quest_complete, 0);
+queue(grim_quest_complete, 0, 0);
 
 [label,grim_sylas_after]
 ~chatplayer("<p,neutral>Hello Sylas.");

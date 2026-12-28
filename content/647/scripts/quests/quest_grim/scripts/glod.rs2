@@ -37,7 +37,7 @@ if (npc_findhero = ^true) {
     obj_add(npc_coord, uncut_sapphire, 1, ^lootdrop_duration);
     obj_add(npc_coord, watering_can_0, 1, ^lootdrop_duration);
     obj_add(npc_coord, grim_golden_goblin, 1, ^lootdrop_duration);
-    queue(grim_glod_killed, 0);
+    queue(grim_glod_killed, 0, 0);
 }
 
 [queue,grim_glod_killed]
