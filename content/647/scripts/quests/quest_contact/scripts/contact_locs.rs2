@@ -80,11 +80,13 @@ inv_add(inv, contact_kaleef_scroll, 1);
 if (%contact < ^contact_found_scroll) {
     %contact = ^contact_found_scroll;
 }
-~mesbox("You search the corpse and find a piece of parchment covered in blood.");
+mes("You search the corpse and find a piece of parchment covered in blood.");
 
 // Traps. Wiki, Contact! dungeon step (oldid 526384): the floor trap is avoided with Agility by 'Search floor',
 // the wall trap with Thieving by 'Search Odd markings'; set off, either hits for 140-180 life points.
-// No source found: the success rolls (the 100-200 of the 289 trap rolls), or any messages (none shown).
+// The floor trap's message
+// and "Ouch!": recordings C10 5:21 and C11 10:24. No source found: the success rolls (the 100-200 of the
+// 289 trap rolls) or a wall trap message.
 [proc,contact_trap_hit]
 ~damage_self(add(140, random(41)));
 
@@ -92,6 +94,8 @@ if (%contact < ^contact_found_scroll) {
 if (stat_random(agility, 100, 200) = true) {
     return;
 }
+mes("You accidentally set off a trap!");
+say("Ouch!");
 ~contact_trap_hit;
 
 [oploc1,contact_speartrap]

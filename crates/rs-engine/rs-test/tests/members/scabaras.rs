@@ -1,6 +1,7 @@
 //! Dealing with Scabaras at 647 (`quests/quest_scabaras`): the start at the High Priest of Sophanem,
 //! the ladder scene, Maisa, and the archaeologists' maths test and crate. The lines are the
-//! runescape.wiki "Transcript:Dealing with Scabaras" (a 2016 revision, the earliest found).
+//! runescape.wiki "Transcript:Dealing with Scabaras" (a 2016 revision, the earliest found), checked
+//! against the recordings youtube mKWoMsO3iIs, ncDsxJNo_N8, olQEeMuO1bY and dhz4A67AN40.
 
 #![cfg(all(since_647, before_742))]
 
@@ -18,10 +19,6 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-/// Quest_intro's interface and its Yes button.
-const QUEST_INTRO: u16 = 178;
-const STARTYES: u16 = 73;
-
 const ACCEPTED: i32 = 100;
 const MAISA_TALKED: i32 = 200;
 const CRATE_GIVEN: i32 = 310;
@@ -29,8 +26,10 @@ const COMPLETE_CONTACT: i32 = 130;
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
 
-/// Sophanem temple's ladder at (3284, 2768) (l51_43 level 0 x 20 z 16), cache 786's map.
-const LADDER: (u16, u16) = (3284, 2768);
+/// Sophanem temple's west ladder (l51_43 level 0 x 14 z 16), cache 786's map.
+const LADDER: (u16, u16) = (3278, 2768);
+/// The east one (x 20), which plays no scene.
+const EAST_LADDER: (u16, u16) = (3284, 2768);
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -346,26 +345,18 @@ fn seasoned(engine: &mut Engine, client: &HarnessClient) {
     player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
 }
 
-fn click_yes(engine: &mut Engine, client: &mut HarnessClient) {
-    client.if_button(1, (i32::from(QUEST_INTRO) << 16) | i32::from(STARTYES), 0xFFFF, TypeId::NULL);
-    settle(engine, client, 2);
-}
-
-/// The High Priest offers the quest to a player who has the levels and Contact! done; the
-/// window's Yes starts it.
+/// The High Priest offers the quest to a player who has the levels and Contact! done; "What news?"
+/// starts it, with no quest window.
 #[test]
 fn the_high_priest_offers_the_quest() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_start", 0);
         seasoned(engine, &client);
-        // "What news?" opens the quest window: no choice is left to make, so the talk stops there.
         let t = talk(engine, &mut client, "priest_5291", &["What news?"]);
-        says(&t, &["I have grave news for you."]);
-        assert_eq!(stage(engine, &client), 0);
-        click_yes(engine, &mut client);
-        let t = converse(engine, &mut client, &[], 300);
-        says(&t, &["I have a corpse for you to identify."]);
+        says(&t, &["I have grave news for you.", "I have a corpse for you to identify."]);
+        says(&t, &["You should go upstairs and see if you recognise the corpse."]);
+        assert!(!t.said("directly east of my altar"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), ACCEPTED);
         no_errors(engine);
     });
@@ -384,13 +375,18 @@ fn the_high_priest_wants_the_levels() {
     });
 }
 
-/// The ladder scene: the first climb at stage 100 shows Maisa.
+/// The ladder scene: the first climb of the west ladder at stage 100 shows Maisa.
 #[test]
 fn the_ladder_shows_maisa_alive() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_ladder", ACCEPTED);
         seasoned(engine, &client);
+        tele(engine, &mut client, (LADDER.0 - 1, LADDER.1), 0);
+        tele(engine, &mut client, (EAST_LADDER.0 - 1, EAST_LADDER.1), 0);
+        let t = op_loc(engine, &mut client, 1, "contact_ladder", EAST_LADDER, &[]);
+        assert!(t.texts.is_empty(), "no scene on the east ladder: {:?}", t.texts);
+        assert_eq!(var(engine, &client, "scab_1") >> 22 & 1, 0);
         tele(engine, &mut client, (LADDER.0 - 1, LADDER.1), 0);
         let t = op_loc(engine, &mut client, 1, "contact_ladder", LADDER, &[]);
         says(&t, &["Here is the young lady whose corpse you are supposed to see."]);
@@ -447,8 +443,49 @@ fn kerner_gives_one_crate() {
         let t = talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am.", "Not really. I just wanted to say 'Hello', which I now have."]);
         says(&t, &["Here you are. My boss will tell you what to do with it."]);
         assert_eq!(held(engine, &client, "scab_crate_empty"), 1);
+        assert!(!t.messages.iter().any(|m| m.contains("empty crate")), "{:?}", t.messages);
         talk_near(engine, &mut client, "scab_archaeo_2", &["Indeed, I am.", "Not really. I just wanted to say 'Hello', which I now have."]);
         assert_eq!(held(engine, &client, "scab_crate_empty"), 1);
+        no_errors(engine);
+    });
+}
+
+/// The maths test chains each sum from the answer before. The stored seed (bits 5-18 of
+/// scab_temp_1) is set to 1, which makes the numbers 19, 15, 31, 13, then 39 and 23.
+#[test]
+fn abigails_sums_chain_from_the_last_answer() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sc_maths", 250);
+        set_var(engine, &client, "scab_temp_1", 1 << 5);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "scab_archaeo_1",
+            &["I've had dealings with his sort before", "31 multiplied by 1.5."],
+        );
+        says(&t, &["Which is the largest number?", "19 added to 15.", "13 multiplied by 2.5."]);
+        says(&t, &["What is 46 plus 39 plus 23?"]);
+        no_errors(engine);
+    });
+}
+
+/// Templeton's order is 18, 9 or 6 of the item.
+#[test]
+fn abigail_asks_for_the_items_count() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (name, item, line) in [
+            ("sc_count_a", 1, "He wants 18 ancient bronze daggers."),
+            ("sc_count_b", 5, "He wants 9 ancient bronze longswords."),
+            ("sc_count_c", 12, "He wants 6 ancient bronze plateskirts."),
+        ] {
+            let mut client = login(engine, name, 300);
+            // scab_st_item is bits 24-27 of scab_1.
+            set_var(engine, &client, "scab_1", 300 | (item << 24));
+            let t = talk_near(engine, &mut client, "scab_archaeo_1", &[]);
+            says(&t, &[line]);
+        }
         no_errors(engine);
     });
 }

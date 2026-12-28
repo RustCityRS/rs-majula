@@ -18,7 +18,7 @@ if (%contact = ^contact_found_scroll) {
 ~chatnpc("<p,sad>Nooooo!");
 ~mesbox("You wait a moment until Maisa's cries subside.");
 ~chatplayer("<p,neutral>Are you Kaleef's contact in Menaphos?");
-~chatnpc("<p,angry>Curse you, Osman! I'm so sick of this posting. I just want to go home.");
+~chatnpc("<p,angry>Curse you, Osman! I'm so sick of this posting; I just want to go home.");
 ~chatplayer("<p,neutral>Was Kaleef close to you?");
 ~chatnpc("<p,neutral>No, I hardly knew him. He was meant to tell me how to get out of Menaphos; now that he's dead, I'm stuck here.");
 ~chatplayer("<p,neutral>Perhaps we can help each other...");
@@ -28,22 +28,22 @@ if (%contact = ^contact_found_scroll) {
 ~chatplayer("<p,neutral>I helped rescue Prince Ali from Lady Keli.");
 @contact_maisa_quiz1;
 
-// The wiki lists no reply to a wrong answer, so she asks again.
+// The questions and both menus: C11 7:20-7:34. No reply to a wrong answer is sourced, so she asks again.
 [label,contact_maisa_quiz1]
-~chatnpc("<p,neutral>If you are who you say you are, tell me where it was you first ran into the prince and his kidnappers.");
-def_int $option = ~p_choice5("Pollnivneach.", 1, "I first ran into Prince Ali and his kidnappers in Draynor Village.", 2, "Port Sarim.", 3, "Goblin Village.", 4, "Canifis", 5);
+~chatnpc("<p,neutral>If you are who you say, tell me where the prince was being kept.");
+def_int $option = ~p_choice5("Pollnivneach.", 1, "Draynor Village", 2, "Port Sarim", 3, "The Goblin Village", 4, "Canifis", 5);
 if ($option = 2) {
-    ~chatplayer("<p,neutral>I first ran into Prince Ali and his kidnappers in Draynor Village.");
+    ~chatplayer("<p,neutral>Prince Ali was being held outside Draynor Village.");
     ~chatnpc("<p,neutral>Fair enough. Who helped you find the prince?");
     @contact_maisa_quiz2;
 }
 @contact_maisa_quiz1;
 
 [label,contact_maisa_quiz2]
-def_int $option = ~p_choice5("Hassan.", 1, "Traitorous Ali.", 2, "Louie Legs.", 3, "Ozan and Leela helped me find him.", 4, "Ranael.", 5);
+def_int $option = ~p_choice5("Hassan.", 1, "Traitorous Ali.", 2, "Louie Legs.", 3, "Leela.", 4, "Ranael.", 5);
 if ($option = 4) {
-    ~chatplayer("<p,neutral>Ozan and Leela helped me find him.");
-    ~chatnpc("<p,happy>I'm sorry I doubted you. Bring Osman here and I'll tell the Sophanites to return.");
+    ~chatplayer("<p,neutral>Leela helped me find him.");
+    ~chatnpc("<p,happy>Sorry I doubted you. Bring Osman here and I'll tell the Sophanites to return.");
     ~chatplayer("<p,neutral>I'll get right to it.");
     ~chatnpc("<p,neutral>Just make sure he comes down in person. Don't let him send another one of his people; you saw what happened to the last one.");
     %contact = ^contact_maisa_passed;

@@ -1,9 +1,25 @@
 [label,questlist_contact]
 def_string $text;
 
-// No source gives Contact!'s journal wording; these lines follow the transcript's scenes.
+// Past the start no source gives Contact!'s journal wording; those lines follow the transcript's scenes.
 if (%contact = ^contact_not_started) {
-    $text = "@dbl@I can start this quest by speaking to the @dre@High Priest@dbl@ in @dre@Sophanem@dbl@.||Requirements: @dre@Prince Ali Rescue@dbl@ and @dre@Icthlarin's Little Helper@dbl@.";
+    // C10 0:14.
+    $text = "@dbl@I can start this quest by speaking to the High Priest of Icthlarin, who lives in Sophanem.||I must have completed the following quests:|";
+    if (%fluffs = ^fluffs_complete) {
+        $text = append($text, "@str@Gertrude's Cat.|");
+    } else {
+        $text = append($text, "@dre@Gertrude's Cat.|");
+    }
+    if (%ics_little_var >= ^contact_req_ics_complete) {
+        $text = append($text, "@str@Icthlarin's little helper.|");
+    } else {
+        $text = append($text, "@dre@Icthlarin's little helper.|");
+    }
+    if (%princequest >= ^prince_complete) {
+        $text = append($text, "@str@Prince Ali Rescue.");
+    } else {
+        $text = append($text, "@dre@Prince Ali Rescue.");
+    }
 } else if (%contact = ^contact_complete) {
     $text = "@str@The High Priest of Sophanem wanted word got to the Sophanites|@str@in Menaphos. I found the way under the river, met Maisa,|@str@brought Osman and defeated the Giant scarab.||@red@QUEST COMPLETE!";
 } else {

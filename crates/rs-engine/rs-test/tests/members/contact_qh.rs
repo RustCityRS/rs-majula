@@ -205,9 +205,9 @@ fn kaleefs_body_gives_the_scroll() {
         client.packets();
         let loc = id(engine, "loc", "contact_dead_body_kaleef");
         client.op_loc(1, x, z, loc);
-        for _ in 0..8 {
-            engine.tick();
-        }
+        let t = converse(engine, &mut client, &[], 8);
+        assert!(t.texts.is_empty(), "a chat message, not a box: {:?}", t.texts);
+        assert!(t.messages.iter().any(|m| m.contains("piece of parchment")), "{:?}", t.messages);
         assert_eq!(total(engine, &client, "contact_kaleef_scroll"), 1);
         assert_eq!(get(engine, &client, "contact"), 30);
         no_errors(errs);
@@ -223,7 +223,7 @@ fn maisa_quiz_passes_on_the_right_answers() {
             engine,
             &mut client,
             "contact_maisa_multi",
-            &["I first ran into", "Ozan and Leela"],
+            &["Draynor Village", "Leela."],
         );
         assert!(t.said("Bring Osman here"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 40);
@@ -237,7 +237,7 @@ fn a_wrong_quiz_answer_keeps_stage_30() {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_w", 30);
         let t = talk(engine, &mut client, "contact_maisa_multi", &["Pollnivneach."]);
-        assert!(t.said("tell me where it was you first ran into"), "{:?}", t.texts);
+        assert!(t.said("tell me where the prince was being kept"), "{:?}", t.texts);
         assert!(!t.said("Bring Osman here"), "{:?}", t.texts);
         assert_eq!(get(engine, &client, "contact"), 30);
         no_errors(errs);
@@ -327,11 +327,25 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
         let xp = |engine: &Engine, client: &HarnessClient| engine.harness_player(client.pid).unwrap().stats.xp[2];
         let before = xp(engine, &client);
         let first = rub(engine, &mut client, "strength");
-        assert!(first.said("7,000 Strength experience"), "{:?}", first.texts);
+        assert!(first.messages.iter().any(|m| m.starts_with("You wish for strengthened Strength")), "{:?}", first.messages);
         assert_eq!(xp(engine, &client) - before, 70000);
         assert_eq!(total(engine, &client, "contact_lantern"), 1, "one wish left");
-        rub(engine, &mut client, "strength");
+        let second = rub(engine, &mut client, "strength");
+        assert!(second.messages.iter().any(|m| m == "The lamp dissipates into smoke that drifts away."), "{:?}", second.messages);
         assert_eq!(xp(engine, &client) - before, 140000);
+
+        // Summoning (stat 23) is taken only above level 30.
+        give(engine, &client, 0, "contact_lantern", 1);
+        let master = get(engine, &client, "contact_master");
+        set(engine, &client, "contact_master", master & !(3 << 22));
+        for (level, gain) in [(30u8, 0), (31, 70000)] {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.stats.levels[23] = level;
+            p.stats.base_levels[23] = level;
+            let had = p.stats.xp[23];
+            rub(engine, &mut client, "lore");
+            assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[23] - had, gain, "level {level}");
+        }
         assert_eq!(total(engine, &client, "contact_lantern"), 0, "used up");
         no_errors(errs);
     });
@@ -503,6 +517,7 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
                 p.stats.base_levels[s] = 99;
             }
         }
+        assert_eq!(engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize], 1300);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
         for _ in 0..4 {
@@ -584,7 +599,8 @@ fn the_journal_follows_the_stage() {
     runner::on_loaded_engine(|engine| {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_j", 0);
-        assert!(journal(engine, &mut client).contains("High Priest"), "not started: go to the priest");
+        let t = journal(engine, &mut client);
+        assert!(t.contains("High Priest") && t.contains("Gertrude's Cat"), "not started: {t}");
         set(engine, &client, "contact", 10);
         assert!(journal(engine, &mut client).contains("Jex"), "started: talk to Jex");
         set(engine, &client, "contact", 30);
@@ -645,6 +661,62 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
         assert_eq!(get(engine, &client, "contact_got_lance"), 1, "the rider died");
         assert_eq!(get(engine, &client, "contact_got_mage"), 0);
         assert_eq!(get(engine, &client, "contact_got_bow"), 0);
+        no_errors(errs);
+    });
+}
+
+/// The scarab mage and the level 98 rider attack from a distance, with their 2011 life points.
+#[test]
+fn the_mage_and_the_bow_rider_attack_from_a_distance() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        for (login_name, npc, hp) in [
+            ("contact_mage", "contact_insectoid_mage", 500),
+            ("contact_bow", "contact_locust_bow", 900),
+        ] {
+            let mut client = login(engine, login_name, 30);
+            let want = id(engine, "npc", npc);
+            let spawns: Vec<_> = engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| n.npc.uid.id() == want)
+                .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
+                .collect();
+            let first = spawns.first().unwrap_or_else(|| panic!("{npc} is spawned")).0;
+            assert_eq!(engine.get_npc_mut(first).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize], hp);
+            let mut hit_from = None;
+            'search: for (_, c) in &spawns {
+                for (dx, dz) in [(4i16, 0i16), (-4, 0), (0, 4), (0, -4), (3, 0), (-3, 0), (0, 3), (0, -3)] {
+                    let at = (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz));
+                    if rsmod::is_flagged(at.0, at.1, c.y(), 0x100 | 0x200000) {
+                        continue;
+                    }
+                    engine.harness_telejump(client.pid, at.0, c.y(), at.1);
+                    for tick in 0..40 {
+                        life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+                        if tick % 20 == 0 {
+                            client.send(ClientProt::NoTimeout, &[]);
+                        }
+                        engine.tick();
+                        client.packets();
+                        let here = coord(engine, &client);
+                        let far = spawns.iter().all(|(n, _)| {
+                            engine.get_npc_mut(*n).is_none_or(|n| {
+                                let p = n.npc.pathing.coord;
+                                p.x().abs_diff(here.0).max(p.z().abs_diff(here.2)) > 1
+                            })
+                        });
+                        if life::get(engine, client.pid) < 990 && far && (here.0, here.2) == at {
+                            hit_from = Some(at);
+                            break 'search;
+                        }
+                    }
+                }
+            }
+            assert!(hit_from.is_some(), "{npc} hit from a distance");
+        }
         no_errors(errs);
     });
 }

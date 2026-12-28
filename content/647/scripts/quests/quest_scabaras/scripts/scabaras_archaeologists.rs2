@@ -1,6 +1,8 @@
 // Lead archaeologist Abigail (scab_archaeo_1) and Assistant archaeologist Kerner (scab_archaeo_2)
-// in their camp (transcript "The Cliffs of Ullek"). The maths test's number ranges and which bronze
-// item (scab_st_item 1-12) goes with which number are not sourced.
+// in their camp (transcript "The Cliffs of Ullek"; recordings S10, S09, S09B, S11A). The maths test
+// chains: each sum starts from the answer before it, and a retry asks the same numbers (S09B). The
+// bronze counts are 18, 9 or 6 by item (the 9 group rests on the wiki revision 4312427 alone). The
+// number ranges and which scab_st_item value is which item are not sourced.
 
 [opnpc1,scab_archaeo_1]
 @scabaras_abigail;
@@ -43,11 +45,14 @@ if (~p_choice2("I've had dealings with his sort before; feel free to test me.", 
 }
 ~chatplayer("<p,neutral>I've had dealings with his sort before. Feel free to test me.");
 ~chatnpc("<p,neutral>As a general rule, always round down to the nearest whole number. So, 17 divided by 10 would equal 1 in this trial.");
-~chatnpc("<p,neutral>Firstly, tell me which is the largest of these three numbers. If there is more than one possible answer, just tell me one of them.");
-def_int $a = add(random(40), 2);
-def_int $b = add(random(40), 2);
-def_int $c = add(random(40), 2);
-def_int $d = add(random(40), 2);
+~chatnpc("<p,neutral>Firstly, tell me which is largest of these three numbers. If there is more than one possible answer, just tell me one of them.");
+if (%scab_seed_serverside = 0) {
+    %scab_seed_serverside = add(random(16000), 1);
+}
+def_int $a = ~scabaras_maths_number(977);
+def_int $b = ~scabaras_maths_number(613);
+def_int $c = ~scabaras_maths_number(389);
+def_int $d = ~scabaras_maths_number(251);
 def_int $v1 = add($a, $b);
 def_int $v2 = divide(multiply($c, 3), 2);
 def_int $v3 = divide(multiply($d, 5), 2);
@@ -58,7 +63,7 @@ if ($v2 > $largest) {
 if ($v3 > $largest) {
     $largest = $v3;
 }
-def_int $pick = ~p_choice3("<tostring($a)> added to <tostring($b)>.", 1, "<tostring($c)> multiplied by 1.5.", 2, "<tostring($d)> multiplied by 2.5", 3);
+def_int $pick = ~p_choice3_header("<tostring($a)> added to <tostring($b)>.", 1, "<tostring($c)> multiplied by 1.5.", 2, "<tostring($d)> multiplied by 2.5.", 3, "Which is the largest number?");
 def_int $chosen = $v1;
 if ($pick = 2) {
     $chosen = $v2;
@@ -69,34 +74,32 @@ if ($chosen < $largest) {
     ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
     return;
 }
-def_int $e = add(random(40), 2);
-def_int $f = add(random(40), 2);
-def_int $g = add(random(40), 2);
-~chatnpc("<p,neutral>Correct! <tostring($chosen)> was the largest of those. Next, something a bit more routine. What is <tostring($e)> plus <tostring($f)> plus <tostring($g)>?");
+def_int $f = ~scabaras_maths_number(157);
+def_int $g = ~scabaras_maths_number(101);
+~chatnpc("<p,neutral>Correct! <tostring($largest)> was the largest of those. Next, something a bit more routine. What is <tostring($largest)> plus <tostring($f)> plus <tostring($g)>?");
 p_countdialog;
-def_int $sum = add(add($e, $f), $g);
+def_int $sum = add(add($largest, $f), $g);
 if (last_int ! $sum) {
     ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
     return;
 }
-def_int $h = add(random(40), 2);
-def_int $i = add(random(40), 2);
-def_int $half = add($h, divide($i, 2));
-~chatnpc("<p,neutral>Great stuff! The answer was indeed <tostring($sum)>. Remembering that you should round down to the nearest whole number, can you now calculate <tostring($h)> plus half of <tostring($i)>?");
+def_int $i = ~scabaras_maths_number(71);
+def_int $half = add($sum, divide($i, 2));
+~chatnpc("<p,neutral>Great stuff! The answer was indeed <tostring($sum)>. Remembering that you should round down to the nearest whole number, can you now calculate <tostring($sum)> plus half of <tostring($i)>?");
 p_countdialog;
 if (last_int ! $half) {
     ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
     return;
 }
-def_int $j = add(random(200), 4);
-def_int $quarter = divide($j, 4);
-~chatnpc("<p,neutral>Awesome! The answer was <tostring($half)>. I nearly trust you. Just one final calculation to go. Remembering that you should round down, what is <tostring($j)> divided by 4?");
+def_int $quarter = divide($half, 4);
+~chatnpc("<p,neutral>Awesome! The answer was <tostring($half)>. I nearly trust you. Just one final calculation to go. Remembering that you should round down, what is <tostring($half)> divided by 4?");
 p_countdialog;
 if (last_int ! $quarter) {
     ~chatnpc("<p,neutral>Incorrect, incorrect. When you're ready, we'll have to start again.");
     return;
 }
-~chatnpc("<p,neutral>Great, great. The final answer was <tostring($quarter)>. I wonder if it has any significance... I'll give you a few minutes to relax, then we can deal with the matter of Mr. Templeton.");
+~chatnpc("<p,neutral>Great, great. The final answer was <tostring($quarter)>. I wonder if it has any significance... I'll give you a few minutes to relax, then we can deal with the matter of Mr Templeton.");
+%scab_seed_serverside = 0;
 %scab = ^scabaras_maths_passed;
 
 [label,scabaras_abigail_passed]
@@ -109,7 +112,7 @@ if (%scab < ^scabaras_crate_explained) {
 } else {
     ~chatplayer("<p,neutral>What exactly is it he wants again?");
 }
-~chatnpc("<p,neutral>He wants 6 ancient bronze <~scabaras_item_name(%scab_st_item)>.");
+~chatnpc("<p,neutral>He wants <tostring(~scabaras_item_count(%scab_st_item))> ancient bronze <~scabaras_item_name(%scab_st_item)>.");
 ~chatnpc("<p,neutral>Also, you still need to deliver one golden artefact from the top of the Agility Pyramid and ten gold objects from Pyramid Plunder in Sophanem.");
 ~chatplayer("<p,neutral>Well, the golden Agility Pyramid artefact and the ten gold objects from Pyramid Plunder are obvious enough, but what about the bronze antiquities?");
 ~chatnpc("<p,neutral>These are more of an issue, but we have a plan. You take modern bronze items, distress them, then pass them on to Simon as antiques.");
@@ -126,7 +129,6 @@ if (inv_total(inv, scab_crate_empty) > 0) {
 } else {
     ~chatnpc("<p,neutral>Here, take this crate. Either distress the items and add them to the crate yourself or, if you can't do it yourself, just add the new items to the crate instead. My assistant can then distress the crate of new items for you, but it will take some time and you will also have to give him a bucket of dung.");
     inv_add(inv, scab_crate_empty, 1);
-    mes("The archaeologist gives you an empty crate.");
 }
 ~chatplayer("<p,neutral>So, what should I do if I lose the crate?");
 ~chatnpc("<p,neutral>I'll not think very highly of you, for one, but if you need another crate, just ask my assistant for a replacement.");
@@ -145,7 +147,6 @@ if ($option = 1) {
         ~chatnpc("<p,neutral>I'm afraid you have no space.");
     } else {
         inv_add(inv, scab_crate_empty, 1);
-        mes("The archaeologist gives you an empty crate.");
         ~chatnpc("<p,neutral>Here you are. My boss will tell you what to do with it. I'm just here for the dull work, it seems.");
     }
 } else if ($option = 2) {
@@ -156,6 +157,20 @@ if ($option = 1) {
     return;
 }
 @scabaras_kerner_menu;
+
+// One of the maths test's numbers, 2 to 41, drawn from the stored seed so a retry repeats it (S09B).
+[proc,scabaras_maths_number](int $mult)(int)
+return(add(modulo(modulo(multiply(%scab_seed_serverside, $mult), 16381), 40), 2));
+
+// How many of the item Templeton wants. The wording of the wrong-count replies is not sourced.
+[proc,scabaras_item_count](int $item)(int)
+if ($item <= 3) {
+    return(18);
+}
+if ($item <= 7) {
+    return(9);
+}
+return(6);
 
 // The twelve bronze items cache objs scab_bronze_* name; which one each scab_st_item value is has no source.
 [proc,scabaras_item_name](int $item)(string)

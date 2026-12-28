@@ -19,7 +19,7 @@ if (%contact < ^contact_osman_below) {
 ~chatplayer("<p,neutral>Hello, Jex.");
 ~chatnpc("<p,neutral>What can I do for you?");
 ~chatplayer("<p,neutral>The high priest mentioned that you know all about the Temple of the Lesser Gods.");
-~chatnpc("<p,neutral>I know bits and pieces about its history. I help maintain this place and even held services until recently. Please excuse its current sorry state.");
+~chatnpc("<p,neutral>I know bits and pieces about its history; I help maintain the place and even held services until recently. Please excuse its current sorry state.");
 ~chatplayer("<p,neutral>Oh? What's happened to the place?");
 ~chatnpc("<p,neutral>Some strange scarab creatures burst up from the cellars a few months ago. We fought them back into some kind of dungeon but, in doing so, the temple and the bank beneath were devastated.");
 ~chatplayer("<p,neutral>I'd like to have a look.");
@@ -28,8 +28,9 @@ if (%contact < ^contact_osman_below) {
 ~chatnpc("<p,neutral>If you must, then I bestow the blessing of Icthlarin and the minor deities upon you. Climb down the ladder in the corner of the temple. This will leave you in the wrecked bank. We've posted a number of guards there to hold back the scarab monsters. There is a barricaded trapdoor there that is a little complicated to open.");
 ~mesbox("Jex tells you how to open the trapdoor.");
 ~chatplayer("<p,neutral>Thanks, Jex, you've been a great help.");
-~chatnpc("<p,neutral>It's dark down there; you should really take a torch or some kind of light source along with you - that and a tinderbox in case it goes out.");
+~chatnpc("<p,neutral>It's dark down there; you should really take a torch or some sort of light source along with you - that and a tinderbox in case it goes out.");
 ~chatplayer("<p,neutral>Thanks.");
+~chatnpc("<p,neutral>Remember, be very careful down there; it is seriously dangerous. I don't want to be kept awake by your cries of anguish when your light goes out.");
 %contact = ^contact_spoken_jex;
 
 [label,contact_jex_again]
