@@ -1,6 +1,7 @@
 // The Great Brain Robbery: the places (statue, tunnel, peephole, ladders, bookcase, door, crate, Rufus, the doctor, the fight).
 // Sources as brain_quest.rs2. The ladder pairs (statue 3795,2844 with 3784,9254; secret room 3819,2843 with 3831,9254) are
-// from the recordings and the cache map. Derived, no source: the exact tile each ladder and stair lands on.
+// from the recordings and the cache map. STAND-IN: the exact tile each ladder, stair
+// and statue lands on is not recorded, derived from the cache map.
 
 // The statue in the garden (transcript line 84-89): varbit brain_statue_pushed 0, 1 opening, 2 open. Messages: recordings.
 [oploc1,brain_statue_saradomin]
@@ -31,7 +32,8 @@ p_telejump(0_59_144_11_38);
 [oploc1,brain_underwater_falloff_repaired_stairs]
 p_telejump(1_59_144_52_38);
 
-// Repair: a hammer, 10 nails and 4 planks; the messages are the recordings'. No sourced rate for bent nails: none bend.
+// Repair: a hammer, 10 nails and 4 planks; the messages are the recordings'. STAND-IN: the rate of bent nails is
+// unsourced, none bend.
 [oploc1,brain_underwater_stairs_multi]
 if (%brain_broken_steps = 1) {
     ~displaymessage(^dm_default);
@@ -212,7 +214,7 @@ if (%brain_crate <= 1) {
 } else {
 ~chatnpc("<p,neutral>Well, you certainly seem to know what you are doing when it comes to rounding up cats. You must get a lot of practice!");
 ~chatplayer("<p,neutral>Urge to kill... rising!");
-~chatnpc("<p,neutral>Well, regardless, everything seems to be ready for you to call Rufus. Blow the whistle and I'll get in the crate while we wait.");
+~chatnpc("<p,neutral>Well, regardless, everything seems to be ready for you to call Rufus. Blow your whistle and I'll get in the crate while we wait.");
 }
 
 // The crate (wiki oldid 557305: the six parts, a hammer and nails; false bottom; ten wooden cats). The counts (20 nails;
@@ -259,7 +261,8 @@ if (%brain_crate = 1) {
 }
 
 // Wooden cats: 1 plank, 1 fur, 15 Crafting xp, no message (Wooden cat wiki oldid 4023526; recordings). No source for making
-// them away from a player-owned house workshop: there is no house here, so fur on a plank stands in.
+// them away from a player-owned house workshop.
+// STAND-IN: the workshop bench (there is no house here), fur used on a plank.
 [opheldu,fur]
 if (last_useitem = woodplank & %brain_quest_var >= ^brain_fenk_agreed) {
     inv_del(inv, fur, 1);
@@ -435,6 +438,7 @@ p_teleport(movecoord(loc_coord, 1, 0, 0));
 // Mi-Gor waits inside; walking in again brings him back after a logout or a death
 // (wiki: he is at full health again). STAND-IN: his tile.
 if (%brain_quest_var = ^brain_told_battle & npc_find(0_59_44_36_28, brain_mi_gor, 15, 0) = false) {
+    // STAND-IN: how long Mi-Gor stays is unsourced, 1000 ticks.
     npc_add(0_59_44_36_28, brain_mi_gor, 1000);
 }
 
@@ -482,7 +486,7 @@ gosub(npc_default_death);
 ~brain_sawbones_drop;
 gosub(npc_default_death);
 
-// No source found: the drop table; each piece the player still lacks drops once, the staples two at a time.
+// STAND-IN: the Sorebones drop table is unsourced; each piece the player still lacks drops once, the staples two at a time.
 [proc,brain_sawbones_drop]
 if (%brain_quest_var ! ^brain_list_given | npc_findhero = ^false) {
     return;
@@ -507,6 +511,7 @@ if (%brain_quest_var ! ^brain_told_battle) {
 ~chatplayer("<p,neutral>That's pretty big talk for someone who can't even breathe properly!");
 ~chatnpc("<p,neutral>*Wheeze!* Filthy little insect! Wretched little vermin! Let us see how witty you feel after my barrel-chested bodyguard has beaten you to paste!");
 ~chatplayer("<p,neutral>Hah, I don't care how muscular your bodyguard is. I'll still defeat them!");
+// STAND-IN: the Barrelchest's spawn square and how long it stays (500 ticks) are unsourced; near the player.
 def_coord $spawn = map_findsquare(coord, 0, 5, ^map_findsquare_lineofsight);
 npc_add($spawn, brain_barrel_chest, 500);
 // The rest of the scene (recording WQvosbOuWAk).
@@ -565,7 +570,8 @@ if_settext(questscroll_ver3:quest_reward5_ver3, "3000 Crafting XP");
 if_openmain(interface_134);
 
 [label,brain_lamp_confirm](stat $stat)
-// The wiki's "level 30 or more in the stat"; no source for the refusal's wording, so the default line.
+// STAND-IN: whether level 30 itself may use the lamp is unsettled (2011 wiki: "above level 30"), 30 is allowed.
+// No source for the refusal's wording, so the default line.
 if (stat_base($stat) < 30) {
     ~displaymessage(^dm_default);
     return;

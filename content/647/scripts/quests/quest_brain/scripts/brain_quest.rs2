@@ -298,7 +298,7 @@ if (testbit(%brain_extra_var_2, 0) = ^false) {
 ~brain_offer_mos;
 
 [proc,brain_offer_mos]
-def_int $c = ~p_choice2("Yes, please.", 1, "Not at the moment, thanks.", 2);
+def_int $c = ~p_choice2("Yes, please.", 1, "Not right now, thanks.", 2);
 if ($c = 1) {
     ~chatplayer("<p,neutral>Yes, please.");
     ~brain_to_mos;

@@ -279,7 +279,7 @@ fn brain_quest_gas_ward_talk_keeps_the_statue_bits() {
             engine,
             &mut client,
             "brain_island_tranquility",
-            &["Not at the moment, thanks."],
+            &["Not right now, thanks."],
         );
         assert!(talk.said("you are not a brain surgeon"), "{:?}", talk.texts);
         assert_eq!(varp(engine, &client, "brain_extra_var_2"), (2 << 6) | 1);
@@ -685,7 +685,7 @@ fn brain_quest_played_through() {
             &mut client,
             2,
             "brain_inv_saradomin_book",
-            &["Not at the moment, thanks."],
+            &["Not right now, thanks."],
         );
         stage!(50);
 
