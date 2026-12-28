@@ -412,6 +412,9 @@ if (%mah4_main = ^senntisten_complete) {
 if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
     $questpoints = add($questpoints, ^rfd_pete_questpoints);
 }
+if (%olaf_quest_var = ^olafq_complete) {
+    $questpoints = add($questpoints, ^olafq_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

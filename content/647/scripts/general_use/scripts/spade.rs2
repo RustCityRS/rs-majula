@@ -16,6 +16,10 @@ if(inzone(0_45_46_40_54, 0_45_46_43_55, coord) = true) {
 if (%fairy_farmers_quest = ^fairytale1_skull_asked & inv_total(inv, fairy_skull) = 0 & (coord = ^fairytale1_mound_a | coord = ^fairytale1_mound_b)) {
     @fairytale1_dig_skull;
 }
+// Olaf's Quest: dig beside the windswept tree once Sven's map is in hand
+if (%olaf_quest_var >= ^olafq_map_given & distance(coord, 0_42_58_60_22) <= 3) {
+    @olaf_dig;
+}
 
 // Everything else
 p_arrivedelay;

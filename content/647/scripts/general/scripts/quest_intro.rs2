@@ -51,6 +51,10 @@ if (struct_param($quest, param_952) ! null) {
 if (struct_param($quest, param_952) ! -1) {
     if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
 }
+// A struct without a picture (Olaf's Quest, cache struct_633, has none of param_948-952) shows none.
+if (struct_param($quest, param_952) ! null) {
+    if_setgraphic(quest_intro:quest_icon, struct_param($quest, param_952));
+}
 if_addresumebutton(quest_intro:startyes_layer);
 if_addresumebutton(quest_intro:startno_layer);
 if_addresumebutton(quest_intro:items_hidden_button_txt);
