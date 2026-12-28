@@ -111,9 +111,11 @@ fn talk_near(
 ) -> Conversation {
     let mut last = Conversation::default();
     for attempt in 0..12usize {
+        // The one nearest the player: Erjolf and the cave's people stand in two copies of it.
+        let (px, pz) = coord(engine, client);
         let (nid, x, z, level) = npcs(engine, npc)
             .into_iter()
-            .next()
+            .min_by_key(|n| u32::from(n.1.abs_diff(px)) + u32::from(n.2.abs_diff(pz)))
             .unwrap_or_else(|| panic!("{npc} is spawned"));
         let tiles: Vec<(u16, u16)> = (1i16..=2)
             .flat_map(|r| {
@@ -476,12 +478,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 /// The backpack's first button op on the obj in a slot (`[if_button1,inventory:inv]` runs
 /// `opheld1`).
-fn use_item(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    obj: &str,
-    slot: u16,
-) -> Conversation {
+fn use_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str, slot: u16) -> Conversation {
     let obj = id(engine, "obj", obj);
     let mut p = ClientPacket::new();
     p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot as i32);
@@ -633,7 +630,13 @@ fn the_research_trip() {
                 "Where can I find out more about this creature?",
             ],
         );
-        assert_eq!(stage(engine, &client), 75, "errors {} {:?}", counters::get(&COUNTERS.script_errors), t.texts);
+        assert_eq!(
+            stage(engine, &client),
+            75,
+            "errors {} {:?}",
+            counters::get(&COUNTERS.script_errors),
+            t.texts
+        );
         assert_eq!(held(engine, &client, "poh_tablet_lumbridgeteleport"), 1);
         assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 1, "covered");
         let t = talk_near(engine, &mut client, "mah1_erjolf", &["Never mind."]);
@@ -647,13 +650,20 @@ fn the_research_trip() {
         assert_eq!(stage(engine, &client), 100);
         assert_eq!(var(engine, &client, "mah1_perm2") >> 6 & 3, 3, "revealed");
         for choices in [
-            &["Who are you?", "I've found a creature just like this statue.", "Never mind."][..],
+            &[
+                "Who are you?",
+                "I've found a creature just like this statue.",
+                "Never mind.",
+            ][..],
             &[
                 "Why do you think the creature I've found is a myth?",
                 "If the Muspah is a myth, how could I have found it?",
                 "Never mind.",
             ][..],
-            &["How can I clear the ice from around the Muspah?", "Never mind."][..],
+            &[
+                "How can I clear the ice from around the Muspah?",
+                "Never mind.",
+            ][..],
         ] {
             talk_near(engine, &mut client, "mah1_ali_the_wise_multi", choices);
         }
@@ -662,17 +672,178 @@ fn the_research_trip() {
             engine,
             &mut client,
             "mah1_ali_the_wise_multi",
-            &["Can you help me get back to the Muspah cave?", "Never mind."],
+            &[
+                "Can you help me get back to the Muspah cave?",
+                "Never mind.",
+            ],
         );
         let t = talk_near(
             engine,
             &mut client,
             "mah1_ali_the_wise_multi",
-            &["Can you help me get back to the Muspah cave?", "Never mind."],
+            &[
+                "Can you help me get back to the Muspah cave?",
+                "Never mind.",
+            ],
         );
-        assert_eq!(held(engine, &client, "poh_tablet_camelotteleport"), 1, "{:?}", t.texts);
+        assert_eq!(
+            held(engine, &client, "poh_tablet_camelotteleport"),
+            1,
+            "{:?}",
+            t.texts
+        );
         says(&t, &["I'm sorry, I don't have any more teletabs for you."]);
         assert_eq!(stage(engine, &client), 125);
+        no_errors(errors);
+    });
+}
+
+/// A stack in a backpack slot.
+fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+/// The cave beyond the weir has a second copy, 64 squares east, with Erjolf's bridge built.
+const BRIDGE_CAVE_X: u16 = 3456;
+const BESIDE_ERJOLF: (u16, u16) = (3421, 5520);
+const BRIDGE_START: (u16, u16) = (3485, 5538);
+const BRIDGE: (u16, u16) = (3485, 5539);
+const ISLAND: (u16, u16) = (3486, 5543);
+const ICE_BLOCK: (u16, u16) = (3487, 5544);
+const SAPPHIRE_ROCK: (u16, u16) = (3476, 5533);
+
+/// Erjolf's bridge, the sapphires bored and enchanted, the Muspah woken, Erjolf's flight, and
+/// Jhallan asking for help (stages 125 to 160).
+#[test]
+fn the_muspah_is_woken() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mu_wake", 125);
+        seasoned(engine, &client);
+        tele(engine, &mut client, BESIDE_ERJOLF, 0);
+        let t = talk_near(engine, &mut client, "mah1_erjolf", &[]);
+        says(
+            &t,
+            &["Of course it exists, it's right here! What else did you find out?"],
+        );
+        settle(engine, &mut client, 5);
+        assert_eq!(stage(engine, &client), 130);
+        assert!(coord(engine, &client).0 >= BRIDGE_CAVE_X);
+
+        reach(engine, &mut client, "mah1_pier_raft_top_south", BRIDGE, 0);
+        settle(engine, &mut client, 6);
+        assert_eq!(coord(engine, &client), ISLAND, "from {BRIDGE_START:?}");
+
+        let t = reach(
+            engine,
+            &mut client,
+            "mah1_frozen_creature_bore",
+            ICE_BLOCK,
+            0,
+        );
+        says(
+            &t,
+            &["You need four cut sapphires before you can bore in to the ice."],
+        );
+        give(engine, &client, 0, "knife");
+        for slot in 1..5 {
+            give(engine, &client, slot, "sapphire");
+        }
+        reach(
+            engine,
+            &mut client,
+            "mah1_frozen_creature_bore",
+            ICE_BLOCK,
+            0,
+        );
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "sapphire"), 0);
+        assert_ne!(var(engine, &client, "mah1_perm2") & (1 << 29), 0);
+
+        let t = talk_near(engine, &mut client, "mah1_erjolf", &[]);
+        says(
+            &t,
+            &["How are you getting on with thawing out the creature?"],
+        );
+
+        tele(engine, &mut client, ISLAND, 0);
+        let t = reach(
+            engine,
+            &mut client,
+            "mah1_frozen_creature_enchant",
+            ICE_BLOCK,
+            0,
+        );
+        says(
+            &t,
+            &["To enchant the jewels in the ice you need 4 water runes and 4 cosmic runes."],
+        );
+        give_n(engine, &client, 1, "waterrune", 4);
+        give_n(engine, &client, 2, "cosmicrune", 4);
+        let t = reach(
+            engine,
+            &mut client,
+            "mah1_frozen_creature_enchant",
+            ICE_BLOCK,
+            0,
+        );
+        says(&t, &["It's...it's alive!"]);
+        assert_eq!(stage(engine, &client), 150);
+        assert_eq!(held(engine, &client, "waterrune"), 0);
+        assert_eq!(held(engine, &client, "cosmicrune"), 0);
+
+        // The Erjolf who crossed the bridge is gone again.
+        settle(engine, &mut client, 40);
+        let t = talk_near(engine, &mut client, "mah1_erjolf", &[]);
+        says(&t, &["Is it gone yet? The monster? Only..."]);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_ali_the_wise_multi",
+            &["I cleared the ice from around the Muspah!", "Never mind."],
+        );
+        says(&t, &["I'm glad to see my advice helped you."]);
+        let t = talk_near(
+            engine,
+            &mut client,
+            "mah1_nightmare_creature_multi",
+            &[
+                "I only wanted to help!",
+                "That's okay.",
+                "What were you doing in the ice?",
+                "Tell me about the rejuvenation ritual.",
+                "So what do you need now?",
+                "Never mind.",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Do you see, human? Does your mind race to comprehend what I have become?",
+                "Good for you.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 160);
+
+        give(engine, &client, 3, "bronze_pickaxe");
+        reach(
+            engine,
+            &mut client,
+            "mah1_gemrock_ice_sapphire_01_multi",
+            SAPPHIRE_ROCK,
+            0,
+        );
+        settle(engine, &mut client, 10);
+        assert_eq!(held(engine, &client, "uncut_sapphire"), 1);
         no_errors(errors);
     });
 }
