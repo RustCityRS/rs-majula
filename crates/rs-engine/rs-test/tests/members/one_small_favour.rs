@@ -571,6 +571,67 @@ fn tick(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
     settle(engine, client, n);
 }
 
+/// Throws, fires and fits a pot lid from the soft clay held.
+fn make_lidded_pot(engine: &mut Engine, client: &mut HarnessClient) {
+    let clay = id(engine, "obj", "softclay");
+    let wheel = loc_id(engine, "potter_s_wheel");
+    let asked = around(WHEEL.0, WHEEL.1).into_iter().any(|(sx, sz)| {
+        engine.harness_telejump(client.pid, sx, 0, sz);
+        settle(engine, client, 3);
+        let slot = slot_of(engine, client, "softclay");
+        client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, slot, clay);
+        tick(engine, client, 8);
+        engine.harness_player(client.pid).unwrap().is_interface_open(905)
+    });
+    assert!(
+        asked,
+        "the wheel asks what to make; at {:?}, tried {:?}",
+        coord(engine, client),
+        around(WHEEL.0, WHEEL.1)
+    );
+    client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
+    tick(engine, client, 8);
+    assert_eq!(held(engine, client, "potlid_unfired"), 1, "thrown");
+    assert_eq!(held(engine, client, "softclay"), 0);
+
+    // Fired in the oven, a lid cracks now and then: retry until one holds.
+    let oven = loc_id(engine, "fai_barbarian_pottery_oven");
+    let unfired = id(engine, "obj", "potlid_unfired");
+    // Find the tile the oven is used from: the lid leaves the backpack there.
+    let fired_from = around(OVEN.0, OVEN.1).into_iter().any(|(sx, sz)| {
+        engine.harness_telejump(client.pid, sx, 0, sz);
+        settle(engine, client, 3);
+        let slot = slot_of(engine, client, "potlid_unfired");
+        client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, slot, unfired);
+        tick(engine, client, 8);
+        held(engine, client, "potlid_unfired") == 0
+    });
+    assert!(fired_from, "the oven takes the lid; tried {:?}", around(OVEN.0, OVEN.1));
+    for _ in 0..60 {
+        if held(engine, client, "potlid") > 0 {
+            break;
+        }
+        if held(engine, client, "potlid_unfired") == 0 {
+            supply(engine, client, "potlid_unfired", 1);
+        }
+        let slot = slot_of(engine, client, "potlid_unfired");
+        client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, slot, unfired);
+        tick(engine, client, 8);
+    }
+    assert_eq!(held(engine, client, "potlid"), 1, "fired");
+
+    supply(engine, client, "pot_empty", 1);
+    let lid = id(engine, "obj", "potlid");
+    let pot = id(engine, "obj", "pot_empty");
+    let b = rs_test::names::BACKPACK;
+    let (from, to) = (slot_of(engine, client, "potlid"), slot_of(engine, client, "pot_empty"));
+    client.if_button_t(b, from, lid, b, to, pot);
+    tick(engine, client, 3);
+    assert_eq!(held(engine, client, "favour_airtight_pot"), 1, "lid on pot");
+    assert_eq!(held(engine, client, "potlid"), 0);
+    assert_eq!(held(engine, client, "pot_empty"), 0);
+}
+
 #[test]
 fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
     let _turn = runner::take_turn(&TURN);
@@ -578,60 +639,7 @@ fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_lid", 185);
         give(engine, &client, 0, "softclay");
-        let clay = id(engine, "obj", "softclay");
-        let wheel = loc_id(engine, "potter_s_wheel");
-        let asked = around(WHEEL.0, WHEEL.1).into_iter().any(|(sx, sz)| {
-            engine.harness_telejump(client.pid, sx, 0, sz);
-            settle(engine, &mut client, 3);
-            client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, 0, clay);
-            tick(engine, &mut client, 8);
-            engine.harness_player(client.pid).unwrap().is_interface_open(905)
-        });
-        assert!(
-            asked,
-            "the wheel asks what to make; at {:?}, tried {:?}",
-            coord(engine, &client),
-            around(WHEEL.0, WHEEL.1)
-        );
-        client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
-        tick(engine, &mut client, 8);
-        assert_eq!(held(engine, &client, "potlid_unfired"), 1, "thrown");
-        assert_eq!(held(engine, &client, "softclay"), 0);
-
-        // Fired in the oven, a lid cracks now and then: retry until one holds.
-        let oven = loc_id(engine, "fai_barbarian_pottery_oven");
-        let unfired = id(engine, "obj", "potlid_unfired");
-        // Find the tile the oven is used from: the lid leaves the backpack there.
-        let fired_from = around(OVEN.0, OVEN.1).into_iter().any(|(sx, sz)| {
-            engine.harness_telejump(client.pid, sx, 0, sz);
-            settle(engine, &mut client, 3);
-            client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, 0, unfired);
-            tick(engine, &mut client, 8);
-            held(engine, &client, "potlid_unfired") == 0
-        });
-        assert!(fired_from, "the oven takes the lid; tried {:?}", around(OVEN.0, OVEN.1));
-        for _ in 0..60 {
-            if held(engine, &client, "potlid") > 0 {
-                break;
-            }
-            if held(engine, &client, "potlid_unfired") == 0 {
-                give(engine, &client, 0, "potlid_unfired");
-            }
-            let slot = 0;
-            client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, slot, unfired);
-            tick(engine, &mut client, 8);
-        }
-        assert_eq!(held(engine, &client, "potlid"), 1, "fired");
-
-        give(engine, &client, 1, "pot_empty");
-        let lid = id(engine, "obj", "potlid");
-        let pot = id(engine, "obj", "pot_empty");
-        let b = rs_test::names::BACKPACK;
-        client.if_button_t(b, 0, lid, b, 1, pot);
-        tick(engine, &mut client, 3);
-        assert_eq!(held(engine, &client, "favour_airtight_pot"), 1, "lid on pot");
-        assert_eq!(held(engine, &client, "potlid"), 0);
-        assert_eq!(held(engine, &client, "pot_empty"), 0);
+        make_lidded_pot(engine, &mut client);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
@@ -890,95 +898,102 @@ fn use_gem_on_loc(engine: &mut Engine, client: &mut HarnessClient, gem: &str, lo
 }
 
 #[cfg(since_647)]
+/// Stages 75 to 115: from Arhein to the fixed landing lights.
+fn kandarin_run(engine: &mut Engine, client: &mut HarnessClient) {
+    talk(engine, client, "arhein", &["Talk about One Small Favour.", "Yes, Ok, I'll do it!"]);
+    assert_eq!(stage(engine, client), 80, "Arhein sends you to Phantuwti");
+
+    talk(
+        engine,
+        client,
+        "favour_phantuwti_farsight",
+        &["Hi, can you give me a weather forecast?", "What can I do to help?", "Yes, Ok, I'll do it."],
+    );
+    assert_eq!(stage(engine, client), 85, "Phantuwti asks for Petra");
+
+    // The sculpture's note.
+    into_cave(engine, client);
+    let t = search_loc(engine, client, "favour_lady_in_wall", 2621, 9835);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    assert_eq!(stage(engine, client), 90, "the sculpture's note names Cromperty");
+    out_of_cave(engine, client);
+
+    talk(
+        engine,
+        client,
+        "ardounge_wizard",
+        &["Talk about One Small Favour.", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
+    );
+    assert_eq!(stage(engine, client), 95, "Cromperty wants iron oxide");
+
+    talk(engine, client, "tindel_marchant", &["Ask about iron oxide.", "Ok, I'll do it!"]);
+    assert_eq!(stage(engine, client), 100, "Tindel wants his mattress filled");
+    assert_eq!(held(engine, client, "favour_matress_stodgy"), 1);
+
+    talk(
+        engine,
+        client,
+        "thchomp_rantz_multi",
+        &["I need to talk to you about a mattress.", "Ok, I'll see what I can do."],
+    );
+    assert_eq!(stage(engine, client), 105, "Rantz sends you to Gnormadium");
+
+    talk(
+        engine,
+        client,
+        "gnormadium_avlafrim",
+        &["Rantz said I should come and help you finish this project.", "Yes, I'll take a look at them."],
+    );
+    assert_eq!(stage(engine, client), 110, "the landing lights");
+
+    // The eight landing lights: jade, opal, red topaz and sapphire, a pair of each.
+    let lights = [
+        ("uncut_jade", "jade", 2554, 2969),
+        ("uncut_jade", "jade", 2554, 2974),
+        ("uncut_opal", "opal", 2548, 2969),
+        ("uncut_opal", "opal", 2548, 2974),
+        ("uncut_red_topaz", "red_topaz", 2551, 2969),
+        ("uncut_red_topaz", "red_topaz", 2551, 2974),
+        ("uncut_sapphire", "sapphire", 2545, 2969),
+        ("uncut_sapphire", "sapphire", 2545, 2974),
+    ];
+    let loc_for = |gem: &str| match gem {
+        "jade" => "osf_multi_landinglight_jade_1",
+        "opal" => "osf_multi_landinglight_opal_1",
+        "red_topaz" => "osf_multi_landinglight_redtopaz_1",
+        _ => "osf_multi_landinglight_sapphire_1",
+    };
+    for (n, (uncut, cut, x, z)) in lights.into_iter().enumerate() {
+        // The varbit: the column counting from the east, plus 4 for the north row.
+        let bit = (2554 - x) / 3 + 1 + if z > 2970 { 4 } else { 0 };
+        let before = held(engine, client, uncut);
+        let t = search_loc(engine, client, loc_for(cut), x, z);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(held(engine, client, uncut), before + 1, "light {n} gives an {uncut}");
+        // A second search finds nothing more.
+        search_loc(engine, client, loc_for(cut), x, z);
+        assert_eq!(held(engine, client, uncut), before + 1, "light {n} searched twice");
+        // A wrong gem is not placed.
+        use_gem_on_loc(engine, client, if cut == "jade" { "opal" } else { "jade" }, loc_for(cut), x, z);
+        assert_eq!(var(engine, client, "onesmallfavourmulti") >> bit & 1, 0, "light {n} not fixed by a wrong gem");
+        use_gem_on_loc(engine, client, cut, loc_for(cut), x, z);
+        assert_eq!(var(engine, client, "onesmallfavourmulti") >> bit & 1, 1, "light {n} fixed");
+    }
+    assert_eq!(var(engine, client, "onesmallfavourmulti") >> 1 & 255, 255, "all eight lights");
+
+    talk(engine, client, "gnormadium_avlafrim", &["I've fixed all the lights!"]);
+    assert_eq!(stage(engine, client), 115, "the lights are on");
+    assert_eq!(var(engine, client, "onesmallfavourmulti") >> 25 & 1, 1, "all_lights_fixed");
+}
+
+#[cfg(since_647)]
 #[test]
 fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_kandarin", 75);
-
-        talk(engine, &mut client, "arhein", &["Talk about One Small Favour.", "Yes, Ok, I'll do it!"]);
-        assert_eq!(stage(engine, &client), 80, "Arhein sends you to Phantuwti");
-
-        talk(
-            engine,
-            &mut client,
-            "favour_phantuwti_farsight",
-            &["Hi, can you give me a weather forecast?", "What can I do to help?", "Yes, Ok, I'll do it."],
-        );
-        assert_eq!(stage(engine, &client), 85, "Phantuwti asks for Petra");
-
-        // The sculpture's note.
-        let t = search_loc(engine, &mut client, "favour_lady_in_wall", 2621, 9835);
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        assert_eq!(stage(engine, &client), 90, "the sculpture's note names Cromperty");
-
-        talk(
-            engine,
-            &mut client,
-            "ardounge_wizard",
-            &["Talk about One Small Favour.", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
-        );
-        assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
-
-        talk(engine, &mut client, "tindel_marchant", &["Ask about iron oxide.", "Ok, I'll do it!"]);
-        assert_eq!(stage(engine, &client), 100, "Tindel wants his mattress filled");
-        assert_eq!(held(engine, &client, "favour_matress_stodgy"), 1);
-
-        talk(
-            engine,
-            &mut client,
-            "thchomp_rantz_multi",
-            &["I need to talk to you about a mattress.", "Ok, I'll see what I can do."],
-        );
-        assert_eq!(stage(engine, &client), 105, "Rantz sends you to Gnormadium");
-
-        talk(
-            engine,
-            &mut client,
-            "gnormadium_avlafrim",
-            &["Rantz said I should come and help you finish this project.", "Yes, I'll take a look at them."],
-        );
-        assert_eq!(stage(engine, &client), 110, "the landing lights");
-
-        // The eight landing lights: jade, opal, red topaz and sapphire, a pair of each.
-        let lights = [
-            ("uncut_jade", "jade", 2554, 2969),
-            ("uncut_jade", "jade", 2554, 2974),
-            ("uncut_opal", "opal", 2548, 2969),
-            ("uncut_opal", "opal", 2548, 2974),
-            ("uncut_red_topaz", "red_topaz", 2551, 2969),
-            ("uncut_red_topaz", "red_topaz", 2551, 2974),
-            ("uncut_sapphire", "sapphire", 2545, 2969),
-            ("uncut_sapphire", "sapphire", 2545, 2974),
-        ];
-        let loc_for = |gem: &str| match gem {
-            "jade" => "osf_multi_landinglight_jade_1",
-            "opal" => "osf_multi_landinglight_opal_1",
-            "red_topaz" => "osf_multi_landinglight_redtopaz_1",
-            _ => "osf_multi_landinglight_sapphire_1",
-        };
-        for (n, (uncut, cut, x, z)) in lights.into_iter().enumerate() {
-            // The varbit: the column counting from the east, plus 4 for the north row.
-            let bit = (2554 - x) / 3 + 1 + if z > 2970 { 4 } else { 0 };
-            let before = held(engine, &client, uncut);
-            let t = search_loc(engine, &mut client, loc_for(cut), x, z);
-            assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-            assert_eq!(held(engine, &client, uncut), before + 1, "light {n} gives an {uncut}");
-            // A second search finds nothing more.
-            search_loc(engine, &mut client, loc_for(cut), x, z);
-            assert_eq!(held(engine, &client, uncut), before + 1, "light {n} searched twice");
-            // A wrong gem is not placed.
-            use_gem_on_loc(engine, &mut client, if cut == "jade" { "opal" } else { "jade" }, loc_for(cut), x, z);
-            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> bit & 1, 0, "light {n} not fixed by a wrong gem");
-            use_gem_on_loc(engine, &mut client, cut, loc_for(cut), x, z);
-            assert_eq!(var(engine, &client, "onesmallfavourmulti") >> bit & 1, 1, "light {n} fixed");
-        }
-        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 1 & 255, 255, "all eight lights");
-
-        talk(engine, &mut client, "gnormadium_avlafrim", &["I've fixed all the lights!"]);
-        assert_eq!(stage(engine, &client), 115, "the lights are on");
-        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 25 & 1, 1, "all_lights_fixed");
+        kandarin_run(engine, &mut client);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
@@ -1023,6 +1038,81 @@ fn read_scroll(engine: &mut Engine, client: &mut HarnessClient) -> Conversation 
 }
 
 #[cfg(since_647)]
+/// Stages 115 to 145, the mattress already held.
+fn free_petra(engine: &mut Engine, client: &mut HarnessClient) {
+    talk(
+        engine,
+        client,
+        "thchomp_rantz_multi",
+        &["Ok, I've helped that Gnome, he shouldn't bother you anymore."],
+    );
+    assert_eq!(stage(engine, client), 120, "Rantz fills the mattress");
+    assert_eq!(held(engine, client, "favour_matress_stodgy"), 0);
+    assert_eq!(held(engine, client, "favour_matress_comfy"), 1);
+
+    talk(engine, client, "tindel_marchant", &["I have the mattress."]);
+    assert_eq!(stage(engine, client), 125, "Tindel pays in iron oxide");
+    assert_eq!(held(engine, client, "favour_matress_comfy"), 0);
+    assert_eq!(held(engine, client, "favour_iron_oxide"), 1);
+
+    talk(engine, client, "ardounge_wizard", &["Talk about One Small Favour."]);
+    assert_eq!(stage(engine, client), 135, "Cromperty writes the scroll");
+    assert_eq!(held(engine, client, "favour_iron_oxide"), 0);
+    assert_eq!(held(engine, client, "favour_animate_rock"), 1);
+
+    set_stat(engine, client, 0, 99);
+    set_stat(engine, client, 2, 99);
+    set_stat(engine, client, 3, 99);
+    rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+    into_cave(engine, client);
+    let t = read_scroll(engine, client);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    let slagilith = npcs_named(engine, "slagilith");
+    assert_eq!(slagilith.len(), 1, "the scroll wakes the Slagilith; {:?}", t.texts);
+    assert_eq!(stage(engine, client), 135);
+    let nid = slagilith[0];
+    engine.get_npc_mut(nid).unwrap().npc.stats.levels
+        [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+    let mut at = (0, 0);
+    let mut heard = vec![];
+    for n in 0..120 {
+        let Some(npc) = engine.get_npc(nid) else { break };
+        at = (npc.npc.pathing.coord.x(), npc.npc.pathing.coord.z());
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        if n % 10 == 0 {
+            client.op_npc(2, nid);
+        }
+        stay_on(engine, client);
+        let t = converse(engine, client, &[], 1);
+        heard.extend(t.messages);
+    }
+    converse(engine, client, &[], 10);
+    let left = npcs_named(engine, "slagilith");
+    let player = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+    assert!(
+        left.is_empty(),
+        "the Slagilith dies: npc at {at:?} hp {:?}, player at {:?}, heard {heard:?}",
+        engine.get_npc(nid).map(|n| n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize]),
+        player.map(|c| (c.x(), c.z())),
+    );
+    assert_eq!(stage(engine, client), 140);
+    let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
+    for drop in ["uncut_ruby", "uncut_diamond", "adamantite_ore"] {
+        let o = id(engine, "obj", drop);
+        let found = (at.0 - 3..=at.0 + 3)
+            .flat_map(|x| (at.1 - 3..=at.1 + 3).map(move |z| (x, z)))
+            .any(|(x, z)| engine.zones.find_obj(x, 0, z, o, Some(receiver)).is_some());
+        assert!(found, "{drop} on the ground");
+    }
+
+    let t = read_scroll(engine, client);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    assert_eq!(stage(engine, client), 145, "Petra is free; {:?}", t.texts);
+    assert!(npcs_named(engine, "favour_petra").is_empty(), "Petra leaves");
+    out_of_cave(engine, client);
+}
+
+#[cfg(since_647)]
 #[test]
 fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
     let _turn = runner::take_turn(&TURN);
@@ -1030,75 +1120,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_rock", 115);
         give(engine, &client, 0, "favour_matress_stodgy");
-
-        talk(
-            engine,
-            &mut client,
-            "thchomp_rantz_multi",
-            &["Ok, I've helped that Gnome, he shouldn't bother you anymore."],
-        );
-        assert_eq!(stage(engine, &client), 120, "Rantz fills the mattress");
-        assert_eq!(held(engine, &client, "favour_matress_stodgy"), 0);
-        assert_eq!(held(engine, &client, "favour_matress_comfy"), 1);
-
-        talk(engine, &mut client, "tindel_marchant", &["I have the mattress."]);
-        assert_eq!(stage(engine, &client), 125, "Tindel pays in iron oxide");
-        assert_eq!(held(engine, &client, "favour_matress_comfy"), 0);
-        assert_eq!(held(engine, &client, "favour_iron_oxide"), 1);
-
-        talk(engine, &mut client, "ardounge_wizard", &["Talk about One Small Favour."]);
-        assert_eq!(stage(engine, &client), 135, "Cromperty writes the scroll");
-        assert_eq!(held(engine, &client, "favour_iron_oxide"), 0);
-        assert_eq!(held(engine, &client, "favour_animate_rock"), 1);
-
-        set_stat(engine, &client, 0, 99);
-        set_stat(engine, &client, 2, 99);
-        set_stat(engine, &client, 3, 99);
-        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
-        let t = read_scroll(engine, &mut client);
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        let slagilith = npcs_named(engine, "slagilith");
-        assert_eq!(slagilith.len(), 1, "the scroll wakes the Slagilith; {:?}", t.texts);
-        assert_eq!(stage(engine, &client), 135);
-        let nid = slagilith[0];
-        engine.get_npc_mut(nid).unwrap().npc.stats.levels
-            [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
-        let mut at = (0, 0);
-        let mut heard = vec![];
-        for n in 0..120 {
-            let Some(npc) = engine.get_npc(nid) else { break };
-            at = (npc.npc.pathing.coord.x(), npc.npc.pathing.coord.z());
-            rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
-            if n % 10 == 0 {
-                client.op_npc(2, nid);
-            }
-            stay_on(engine, &mut client);
-            let t = converse(engine, &mut client, &[], 1);
-            heard.extend(t.messages);
-        }
-        converse(engine, &mut client, &[], 10);
-        let left = npcs_named(engine, "slagilith");
-        let player = engine.harness_player(client.pid).map(|p| p.pathing.coord);
-        assert!(
-            left.is_empty(),
-            "the Slagilith dies: npc at {at:?} hp {:?}, player at {:?}, heard {heard:?}",
-            engine.get_npc(nid).map(|n| n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize]),
-            player.map(|c| (c.x(), c.z())),
-        );
-        assert_eq!(stage(engine, &client), 140);
-        let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
-        for drop in ["uncut_ruby", "uncut_diamond", "adamantite_ore"] {
-            let o = id(engine, "obj", drop);
-            let found = (at.0 - 3..=at.0 + 3)
-                .flat_map(|x| (at.1 - 3..=at.1 + 3).map(move |z| (x, z)))
-                .any(|(x, z)| engine.zones.find_obj(x, 0, z, o, Some(receiver)).is_some());
-            assert!(found, "{drop} on the ground");
-        }
-
-        let t = read_scroll(engine, &mut client);
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        assert_eq!(stage(engine, &client), 145, "Petra is free; {:?}", t.texts);
-        assert!(npcs_named(engine, "favour_petra").is_empty(), "Petra leaves");
+        free_petra(engine, &mut client);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
@@ -1170,84 +1192,462 @@ fn climb(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
 }
 
 #[cfg(since_647)]
+/// Stages 145 to 156: the weather vane and its report.
+fn weather_vane(engine: &mut Engine, client: &mut HarnessClient) {
+    climb(engine, client);
+    assert_eq!(level(engine, client), 1, "no permission to climb yet");
+
+    talk(
+        engine,
+        client,
+        "favour_phantuwti_farsight",
+        &[
+            "I've released Petra, she should have returned.",
+            "I'll run you through if you don't give me that weather report.",
+            "Why can't you get a clear picture?",
+            "Which special Seers tools do you mean?",
+            "What do you mean, 'special combination of items'?",
+        ],
+    );
+    assert_eq!(stage(engine, client), 150, "the roof is opened");
+
+    climb(engine, client);
+    assert_eq!(level(engine, client), 3, "on the roof");
+
+    // It takes a hammer to loosen the parts.
+    supply(engine, client, "hammer", 1);
+    let t = search_vane(engine, client, &["Yes, hit them with a hammer."]);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    assert_eq!(stage(engine, client), 151, "loosened; {:?}", t.texts);
+    search_vane(engine, client, &[]);
+    assert_eq!(stage(engine, client), 152, "parts taken");
+    for part in ["favour_ornament_broken", "favour_directionals_broken", "favour_pillar_broken"] {
+        assert_eq!(held(engine, client, part), 1, "{part}");
+    }
+
+    // Down again by the trapdoor.
+    let trapdoor = loc_id(engine, "favour_roof_trapdoor");
+    client.op_loc(1, LADDER.0, LADDER.1, trapdoor);
+    stay_on(engine, client);
+    converse(engine, client, &[], 40);
+    assert_eq!(level(engine, client), 1, "down from the roof");
+
+    // No bar, no repair.
+    on_anvil(engine, client, "favour_ornament_broken");
+    assert_eq!(held(engine, client, "favour_ornament_broken"), 1);
+    for bar in ["bronze_bar", "iron_bar", "steel_bar"] {
+        supply(engine, client, bar, 1);
+    }
+    for (broken, fixed) in [
+        ("favour_ornament_broken", "favour_ornament_fixed"),
+        ("favour_directionals_broken", "favour_directionals_fixed"),
+        ("favour_pillar_broken", "favour_pillar_fixed"),
+    ] {
+        on_anvil(engine, client, broken);
+        assert_eq!(held(engine, client, broken), 0, "{broken}");
+        assert_eq!(held(engine, client, fixed), 1, "{fixed}");
+    }
+    for bar in ["bronze_bar", "iron_bar", "steel_bar"] {
+        assert_eq!(held(engine, client, bar), 0, "{bar} used");
+    }
+
+    climb(engine, client);
+    assert_eq!(level(engine, client), 3);
+    for fixed in ["favour_ornament_fixed", "favour_directionals_fixed", "favour_pillar_fixed"] {
+        assert_eq!(stage(engine, client), 152);
+        let slot = slot_of(engine, client, fixed);
+        use_on_vane(engine, client, slot, fixed);
+        assert_eq!(held(engine, client, fixed), 0, "{fixed} fitted");
+    }
+    assert_eq!(stage(engine, client), 155, "the vane is fixed");
+    assert_eq!(var(engine, client, "onesmallfavourmulti") >> 26 & 1, 1, "weathervanefixed");
+
+    talk(engine, client, "favour_phantuwti_farsight", &["I've fixed the weather vane!"]);
+    assert_eq!(stage(engine, client), 156);
+    assert_eq!(held(engine, client, "favour_weather_report"), 1);
+}
+
+#[cfg(since_647)]
 #[test]
 fn phantuwti_shows_the_weather_vane_and_its_repair_earns_the_report() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_vane", 145);
+        weather_vane(engine, &mut client);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
 
-        climb(engine, &mut client);
-        assert_eq!(level(engine, &client), 1, "no permission to climb yet");
+/// Puts `count` of `name` into free backpack slots, leaving what is carried.
+fn supply(engine: &mut Engine, client: &HarnessClient, name: &str, count: usize) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    for _ in 0..count {
+        let slot = {
+            let backpack = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
+            (0..28u16).find(|&s| backpack.get(s).is_none()).expect("a free slot")
+        };
+        give(engine, client, slot, name);
+    }
+}
 
+#[cfg(since_647)]
+/// Walks to (x, z) on the player's own level by map clicks, never jumping.
+fn walk_to(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
+    for _ in 0..20 {
+        if coord(engine, client) == (x, z) {
+            return;
+        }
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        client.move_gameclick(x, z);
+        settle(engine, client, 10);
+    }
+    panic!("never walked to {x}, {z}; stuck at {:?}", coord(engine, client));
+}
+
+#[cfg(since_647)]
+/// Enters the cave by its mouth and walks to the sculpture.
+fn into_cave(engine: &mut Engine, client: &mut HarnessClient) {
+    engine.harness_telejump(client.pid, 2623, 0, 3391);
+    settle(engine, client, 3);
+    let mouth = loc_id(engine, "mcannoncave");
+    client.op_loc(1, 2626, 3392, mouth);
+    settle(engine, client, 20);
+    assert!(coord(engine, client).1 > 9000, "in the cave, at {:?}", coord(engine, client));
+    let (x, z) = beside(2621, 0, 9835);
+    walk_to(engine, client, x, z);
+}
+
+#[cfg(since_647)]
+/// Walks back from the sculpture and climbs out by the mud pile.
+fn out_of_cave(engine: &mut Engine, client: &mut HarnessClient) {
+    walk_to(engine, client, 2620, 9797);
+    let mud = loc_id(engine, "mcanmudpile");
+    client.op_loc(1, 2621, 9796, mud);
+    settle(engine, client, 10);
+    assert!(coord(engine, client).1 < 4000, "out of the cave, at {:?}", coord(engine, client));
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_cave_mouth_leads_to_the_sculpture_and_the_mud_pile_leads_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_cave", 0);
+        into_cave(engine, &mut client);
+        out_of_cave(engine, &mut client);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+const TRASH_ASK: &str = "Hey there, did you get your T.R.A.S.H?";
+const GANG: [&str; 3] = ["favour_gangster_dwarf", "favour_gangster_dwarf_2", "favour_gangster_dwarf_3"];
+
+#[cfg(since_647)]
+/// Stages 160 to 180: Bleemadge, Sanfew, then Hammerspike and his gang.
+fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
+    talk(engine, client, "pilot_white_wolf", &[TRASH_ASK]);
+    assert_eq!(stage(engine, client), 165, "Bleemadge will fly Sanfew");
+    talk(engine, client, "sanfew", &[FAVOUR_TALK]);
+    assert_eq!(stage(engine, client), 170, "Sanfew accepts the dwarf");
+    for stat in [0, 1, 2, 3] {
+        set_stat(engine, client, stat, 99);
+    }
+    rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+    talk(engine, client, "favour_hammerspike_stoutbeard", &[]);
+    assert_eq!(stage(engine, client), 175, "the gang attacks");
+    for (n, name) in GANG.iter().enumerate() {
+        assert_eq!(stage(engine, client), 175, "{n} of the gang down");
+        let nid = npcs_named(engine, name)[0];
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels
+            [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+        let want = id(engine, "npc", name);
+        for tick in 0..120 {
+            let alive = engine.get_npc(nid).is_some_and(|npc| {
+                npc.npc.uid.id() == want
+                    && npc.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] > 0
+            });
+            if !alive {
+                break;
+            }
+            rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+            }
+            stay_on(engine, client);
+            converse(engine, client, &[], 1);
+        }
+        // The death and the lines after the last one.
+        for _ in 0..8 {
+            act_for(engine, client, 3);
+        }
+    }
+    assert_eq!(stage(engine, client), 180, "Hammerspike gives up");
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_return_chain_wins_over_hammerspike() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_return", 160);
+        settle_hammerspike(engine, &mut client);
+        let t = talk(engine, &mut client, "favour_hammerspike_stoutbeard", &[]);
+        assert!(t.texts.join(" ").contains("You looking at me?"), "{:?}", t.texts);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[cfg(since_647)]
+/// Gnormadium's Glider op, then the Lemantolly Undri button.
+fn fly_to_feldip(engine: &mut Engine, client: &mut HarnessClient) {
+    let nid = npcs_named(engine, "gnormadium_avlafrim")[0];
+    let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+    let (sx, sz) = beside(c.x(), 0, c.z());
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    client.op_npc(3, nid);
+    settle(engine, client, 4);
+    client.if_button(1, rs_test::names::com("glidermap:com_27"), 0xFFFF, TypeId::from_int(-1));
+    settle(engine, client, 10);
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_glider_reaches_the_feldip_hills_only_after_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        // From the Grand Tree's own pilot, before and after the quest.
+        for (name, stage, flies) in [("favour_glide_early", 220, false), ("favour_glide", 285, true)] {
+            let mut client = login(engine, name, stage);
+            set_var(engine, &client, "grandtree", 160);
+            let nid = npcs_named(engine, "captain_errdo")[0];
+            let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+            let (sx, sz) = beside(c.x(), c.y(), c.z());
+            engine.harness_telejump(client.pid, sx, c.y(), sz);
+            settle(engine, &mut client, 3);
+            client.op_npc(3, nid);
+            converse(engine, &mut client, &[], 30);
+            client.if_button(1, rs_test::names::com("glidermap:com_27"), 0xFFFF, TypeId::from_int(-1));
+            settle(engine, &mut client, 10);
+            let (x, z) = coord(engine, &client);
+            let landed = x.abs_diff(2544) <= 2 && z.abs_diff(2975) <= 2;
+            assert_eq!(landed, flies, "{name} at {x}, {z}");
+        }
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[cfg(since_647)]
+/// Picks the HAM trapdoor, climbs down, walks to Johanhus, talks, walks back and climbs up.
+fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
+    let (sx, sz) = beside(3165, 0, 3252);
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    let trapdoor = loc_id(engine, "ham_multi_trapdoor");
+    client.op_loc(5, 3165, 3252, trapdoor);
+    act(engine, client);
+    client.op_loc(1, 3165, 3252, trapdoor);
+    settle(engine, client, 8);
+    assert!(coord(engine, client).1 > 9000, "down in the HAM cellar");
+    let nid = npcs_named(engine, "favour_johanhus_ulsbrecht")[0];
+    talk_to(client, nid);
+    let t = converse(engine, client, choices, 300);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    let ladder = loc_id(engine, "osf_ham_ladder");
+    client.op_loc(1, 3149, 9653, ladder);
+    settle(engine, client, 40);
+    assert!(coord(engine, client).1 < 4000, "back up, at {:?}", coord(engine, client));
+}
+
+#[cfg(since_647)]
+/// The whole quest by its own talk, items and places; no stage is set by hand. Journeys between towns
+/// are jumped; the trapdoor, ladders, cave and roof this quest opens are walked.
+#[test]
+fn the_quest_plays_through_from_yanni_to_the_reward() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_whole", 0);
+        set_var(engine, &client, "grandtree", 160);
+        supply(engine, &client, "coins", 1);
+
+        talk(engine, &mut client, "shiloantiques", &START);
+        assert_eq!(stage(engine, &client), 5);
+        talk(engine, &mut client, "jungleforester_m", &["Ok, I'll take your hatchet to get it sharpened."]);
+        assert_eq!(stage(engine, &client), 10);
+        talk(engine, &mut client, "captain_shanks", &["Actually I have a favour to ask."]);
+        assert_eq!(stage(engine, &client), 15);
         talk(
             engine,
             &mut client,
-            "favour_phantuwti_farsight",
+            "brian",
             &[
-                "I've released Petra, she should have returned.",
-                "I'll run you through if you don't give me that weather report.",
-                "Why can't you get a clear picture?",
-                "Which special Seers tools do you mean?",
-                "What do you mean, 'special combination of items'?",
+                "Do you sharpen hatchets?",
+                "Look, can you sharpen this cursed hatchet or what?",
+                "Ok, ok, I'll do it! I'll go and see Aggie.",
             ],
         );
-        assert_eq!(stage(engine, &client), 150, "the roof is opened");
-
-        climb(engine, &mut client);
-        assert_eq!(level(engine, &client), 3, "on the roof");
-
-        // It takes a hammer to loosen the parts.
-        give(engine, &client, 27, "hammer");
-        let t = search_vane(engine, &mut client, &["Yes, hit them with a hammer."]);
-        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        assert_eq!(stage(engine, &client), 151, "loosened; {:?}", t.texts);
-        search_vane(engine, &mut client, &[]);
-        assert_eq!(stage(engine, &client), 152, "parts taken");
-        for part in ["favour_ornament_broken", "favour_directionals_broken", "favour_pillar_broken"] {
-            assert_eq!(held(engine, &client, part), 1, "{part}");
-        }
-
-        // Down again by the trapdoor.
-        let trapdoor = loc_id(engine, "favour_roof_trapdoor");
-        client.op_loc(1, LADDER.0, LADDER.1, trapdoor);
-        stay_on(engine, &mut client);
-        converse(engine, &mut client, &[], 40);
-        assert_eq!(level(engine, &client), 1, "down from the roof");
-
-        // No bar, no repair.
-        on_anvil(engine, &mut client, "favour_ornament_broken");
-        assert_eq!(held(engine, &client, "favour_ornament_broken"), 1);
-        give(engine, &client, 10, "bronze_bar");
-        give(engine, &client, 11, "iron_bar");
-        give(engine, &client, 12, "steel_bar");
-        for (broken, fixed) in [
-            ("favour_ornament_broken", "favour_ornament_fixed"),
-            ("favour_directionals_broken", "favour_directionals_fixed"),
-            ("favour_pillar_broken", "favour_pillar_fixed"),
+        assert_eq!(stage(engine, &client), 20);
+        talk(
+            engine,
+            &mut client,
+            "aggie",
+            &[
+                AGGIE_TALK,
+                "Let me guess, you're going to ask me to do you a favour?",
+                "Oh, Ok, I'll see if I can find Jimmy.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 25);
+        ham_talk(
+            engine,
+            &mut client,
+            &[
+                "I'm looking for Jimmy the Chisel.",
+                "And I suppose you need me to do you a favour?",
+                "Ok, Jimmy has to be worth more than a few scrawny chickens!",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 30);
+        talk(engine, &mut client, "fred_the_farmer", &["I need to talk to you about Jimmy."]);
+        assert_eq!(stage(engine, &client), 35);
+        talk(
+            engine,
+            &mut client,
+            "favour_seth_groats",
+            &["Oh, ok! I guess it's not that much further to Varrock!"],
+        );
+        assert_eq!(stage(engine, &client), 40);
+        supply(engine, &client, "steel_bar", 3);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[
+                HORVIK_TALK,
+                "Hi, I need to talk to you about chicken cages!",
+                "Ok, I guess one good turn deserves another.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 45);
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[
+                APOTHECARY_TALK,
+                "Horvik is ill, I need breathing salts and herbal tincture.",
+                "Oh, no way am I going to the Barbarian Village.",
+            ],
+        );
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[
+                APOTHECARY_TALK,
+                "Horvik is ill, I need breathing salts.",
+                "Oh, ok, I guess it's not that far to the Barbarian Village.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 55);
+        talk(engine, &mut client, "favour_tassie_slipcast", &["Ok, I'll deal with Hammerspike!"]);
+        assert_eq!(stage(engine, &client), 60);
+        talk(
+            engine,
+            &mut client,
+            "favour_hammerspike_stoutbeard",
+            &["Have you always been a gangster?", "Ok, another favour...I think I can manage that."],
+        );
+        assert_eq!(stage(engine, &client), 65);
+        talk(
+            engine,
+            &mut client,
+            "sanfew",
+            &[
+                FAVOUR_TALK,
+                "How does someone become an initiate?",
+                "Do you accept dwarves?",
+                "A dwarf I know wants to become an initiate.",
+                "Yep, it's a deal.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 70);
+        let mut cup = "cup_hot_water";
+        supply(engine, &client, cup, 1);
+        for (herb, made) in [
+            ("harralander", "favour_cup_harralander"),
+            ("guam_leaf", "favour_cup_harralander_guam"),
+            ("guam_leaf", "favour_cup_guam_guam_harralander"),
+            ("marentill", "cup_guthix_rest_4"),
         ] {
-            on_anvil(engine, &mut client, broken);
-            assert_eq!(held(engine, &client, broken), 0, "{broken}");
-            assert_eq!(held(engine, &client, fixed), 1, "{fixed}");
+            supply(engine, &client, herb, 1);
+            let (a, b) = (id(engine, "obj", herb), id(engine, "obj", cup));
+            let (from, to) = (slot_of(engine, &client, herb), slot_of(engine, &client, cup));
+            client.if_button_t(BACKPACK, from, a, BACKPACK, to, b);
+            settle(engine, &mut client, 4);
+            assert_eq!(held(engine, &client, made), 1, "{cup} + {herb}");
+            cup = made;
         }
-        for bar in ["bronze_bar", "iron_bar", "steel_bar"] {
-            assert_eq!(held(engine, &client, bar), 0, "{bar} used");
-        }
-
-        climb(engine, &mut client);
-        assert_eq!(level(engine, &client), 3);
-        for fixed in ["favour_ornament_fixed", "favour_directionals_fixed", "favour_pillar_fixed"] {
-            assert_eq!(stage(engine, &client), 152);
-            let slot = slot_of(engine, &client, fixed);
-            use_on_vane(engine, &mut client, slot, fixed);
-            assert_eq!(held(engine, &client, fixed), 0, "{fixed} fitted");
-        }
-        assert_eq!(stage(engine, &client), 155, "the vane is fixed");
-        assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 26 & 1, 1, "weathervanefixed");
-
-        talk(engine, &mut client, "favour_phantuwti_farsight", &["I've fixed the weather vane!"]);
-        assert_eq!(stage(engine, &client), 156);
-        assert_eq!(held(engine, &client, "favour_weather_report"), 1);
+        talk(
+            engine,
+            &mut client,
+            "pilot_white_wolf",
+            &["I have a special potion here for you from Sanfew!", "Ok, I'll go and get you some T.R.A.S.H."],
+        );
+        assert_eq!(stage(engine, &client), 75);
+        kandarin_run(engine, &mut client);
+        free_petra(engine, &mut client);
+        weather_vane(engine, &mut client);
+        talk(engine, &mut client, "arhein", &["Talk about One Small Favour."]);
+        assert_eq!(stage(engine, &client), 160);
+        settle_hammerspike(engine, &mut client);
+        talk(engine, &mut client, "favour_tassie_slipcast", &[]);
+        assert_eq!(stage(engine, &client), 185);
+        make_lidded_pot(engine, &mut client);
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &[APOTHECARY_TALK, "Hey there! I have an air-tight pot for you!"],
+        );
+        assert_eq!(stage(engine, &client), 190);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I have the tincture and the breathing salts."],
+        );
+        assert_eq!(stage(engine, &client), 192);
+        supply(engine, &client, "pigeoncage", 5);
+        talk(
+            engine,
+            &mut client,
+            "horvik_the_armourer",
+            &[HORVIK_TALK, "I have the five pigeon cages you asked for!"],
+        );
+        assert_eq!(stage(engine, &client), 195);
+        talk(engine, &mut client, "favour_seth_groats", &[]);
+        assert_eq!(stage(engine, &client), 200);
+        ham_talk(engine, &mut client, &["You're in luck, I've managed to swing that chicken deal for you."]);
+        assert_eq!(stage(engine, &client), 205);
+        talk(engine, &mut client, "aggie", &[AGGIE_TALK]);
+        assert_eq!(stage(engine, &client), 210);
+        talk(engine, &mut client, "brian", &["I've returned with good news."]);
+        assert_eq!(stage(engine, &client), 215);
+        talk(engine, &mut client, "jungleforester_m", &[]);
+        assert_eq!(stage(engine, &client), 220);
+        talk(engine, &mut client, "shiloantiques", &["Here's the red mahogany you asked for."]);
+        assert_eq!(stage(engine, &client), 285, "complete");
+        assert_eq!(held(engine, &client, "favour_key_ring"), 1);
+        assert_eq!(held(engine, &client, "thosf_reward_lamp"), 2);
+        fly_to_feldip(engine, &mut client);
+        let (x, z) = coord(engine, &client);
+        assert!(x.abs_diff(2544) <= 2 && z.abs_diff(2975) <= 2, "in the Feldip Hills, at {x}, {z}");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
