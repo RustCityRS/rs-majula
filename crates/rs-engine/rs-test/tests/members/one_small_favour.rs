@@ -103,9 +103,36 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        stay_on(engine, client);
         engine.tick();
     }
     client.packets();
+}
+
+/// The client's keepalive: the engine logs out a player who sends nothing for 100 ticks.
+fn stay_on(engine: &mut Engine, client: &mut HarnessClient) {
+    client.send(ClientProt::NoTimeout, &[]);
+    let clock = engine.clock;
+    if let Some(player) = engine.harness_player_mut(client.pid) {
+        player.last_active = clock;
+    }
+}
+
+/// Stand tiles to try for a loc indoors, where the nearest walkable side can be behind a wall.
+fn around(x: u16, z: u16) -> Vec<(u16, u16)> {
+    let mut tiles = vec![];
+    for r in 1..=2i16 {
+        for dx in -r..=r {
+            for dz in -r..=r {
+                let (sx, sz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                if dx.abs().max(dz.abs()) == r && walkable(sx, 0, sz) {
+                    tiles.push((sx, sz));
+                }
+            }
+        }
+    }
+    tiles.sort_by_key(|&(sx, sz)| sx.abs_diff(x) + sz.abs_diff(z));
+    tiles
 }
 
 fn walkable(x: u16, level: u8, z: u16) -> bool {
@@ -526,19 +553,21 @@ fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_lid", 185);
-        let (sx, sz) = beside(WHEEL.0, 0, WHEEL.1);
-        engine.harness_telejump(client.pid, sx, 0, sz);
-        settle(engine, &mut client, 3);
         give(engine, &client, 0, "softclay");
         let clay = id(engine, "obj", "softclay");
         let wheel = loc_id(engine, "potter_s_wheel");
-        client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, 0, clay);
-        let said = converse(engine, &mut client, &[], 6);
+        let asked = around(WHEEL.0, WHEEL.1).into_iter().any(|(sx, sz)| {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, 0, clay);
+            tick(engine, &mut client, 8);
+            engine.harness_player(client.pid).unwrap().is_interface_open(905)
+        });
         assert!(
-            engine.harness_player(client.pid).unwrap().is_interface_open(905),
-            "the wheel asks what to make; {:?} at {:?}",
-            said.texts,
-            coord(engine, &client)
+            asked,
+            "the wheel asks what to make; at {:?}, tried {:?}",
+            coord(engine, &client),
+            around(WHEEL.0, WHEEL.1)
         );
         client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
         tick(engine, &mut client, 8);
@@ -546,11 +575,17 @@ fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
         assert_eq!(held(engine, &client, "softclay"), 0);
 
         // Fired in the oven, a lid cracks now and then: retry until one holds.
-        let (ox, oz) = beside(OVEN.0, 0, OVEN.1);
-        engine.harness_telejump(client.pid, ox, 0, oz);
-        settle(engine, &mut client, 3);
         let oven = loc_id(engine, "fai_barbarian_pottery_oven");
         let unfired = id(engine, "obj", "potlid_unfired");
+        // Find the tile the oven is used from: the lid leaves the backpack there.
+        let fired_from = around(OVEN.0, OVEN.1).into_iter().any(|(sx, sz)| {
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 3);
+            client.op_loc_t(OVEN.0, OVEN.1, oven, rs_test::names::BACKPACK, 0, unfired);
+            tick(engine, &mut client, 8);
+            held(engine, &client, "potlid_unfired") == 0
+        });
+        assert!(fired_from, "the oven takes the lid; tried {:?}", around(OVEN.0, OVEN.1));
         for _ in 0..60 {
             if held(engine, &client, "potlid") > 0 {
                 break;

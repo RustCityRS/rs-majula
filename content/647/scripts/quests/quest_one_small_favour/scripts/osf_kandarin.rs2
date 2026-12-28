@@ -137,6 +137,20 @@ if ($option = 2) {
 return(true);
 
 [label,cromperty_favour]
+if (%one_small_favour >= ^one_small_favour_scroll) {
+    @cromperty_scroll;
+}
+if (%one_small_favour = ^one_small_favour_tindel_back & inv_total(inv, favour_iron_oxide) > 0) {
+    ~chatplayer("<p,happy>I have that iron oxide you asked for!");
+    ~chatnpc("<p,happy>Great! Just what I needed! Now I need to give you a spell scroll to help bring Petra back again.");
+    ~objbox(favour_iron_oxide, "Cromperty takes the iron oxide and starts preparing a spell.", 250, 0, divide(^objbox_height, 2));
+    inv_del(inv, favour_iron_oxide, 1);
+    inv_add(inv, favour_animate_rock, 1);
+    %one_small_favour = ^one_small_favour_scroll;
+    ~objbox(favour_animate_rock, "After some time, he comes back and gives you an animate rock spell.", 250, 0, divide(^objbox_height, 2));
+    ~chatnpc("<p,happy>Just cast this in the room, it should have her out of that rock in a jiffy! Good luck with your exploits...now, where was I with that wranklin severance device...");
+    return;
+}
 if (%one_small_favour > ^one_small_favour_petra_found) {
     ~chatplayer("<p,quiz>What did you want me to do again?");
     ~chatnpc("<p,neutral>Go to Port Khazard and get me some iron oxide from Tindel Marchant.");
@@ -166,12 +180,47 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>Of course not...you silly...just...you know...the sooner you start the sooner you can get back...that's all I was saying.");
 %one_small_favour = ^one_small_favour_cromperty;
 
+[label,cromperty_scroll]
+if (inv_total(inv, favour_animate_rock) > 0) {
+    ~chatplayer("<p,quiz>What should I do now?");
+    ~chatnpc("<p,quiz>Well, I thought you were going to use that spell I gave you to free Petra from the rock face?");
+    return;
+}
+~chatplayer("<p,neutral>I need another animate rock spell.");
+~chatnpc("<p,neutral>I suspected that you might...you can have one, but it will cost you 100 gold pieces.");
+if (inv_total(inv, coins) < 100) {
+    ~chatplayer("<p,sad>But I don't have 100 coins!");
+    ~chatnpc("<p,neutral>So you can't have the spell then can you!");
+    return;
+}
+def_int $option = ~p_choice2("No way...I'm cleaning up your mess, you should be grateful!", 1, "Ok, here you go!", 2);
+if ($option = 1) {
+    ~chatplayer("<p,angry>No way...I'm cleaning up your mess, you should be grateful!");
+    ~chatnpc("<p,angry>Well, I did give you the last one for free...you're not getting another one for free, even if it is my mess that you're trying to clear up! You shouldn't be so careless to leave things lying around!");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, here you go!");
+inv_del(inv, coins, 100);
+inv_add(inv, favour_animate_rock, 1);
+~chatnpc("<p,neutral>Thanks...try not to lose it this time.");
+~chatplayer("<p,angry>Grrrrr!");
+
 // Tindel Marchant.
 [opnpc1,tindel_marchant]
 ~chatnpc("<p,happy>Hello there! Welcome to my special antiques boutique.");
-if (~osf_between(^one_small_favour_cromperty, ^one_small_favour_rantz_back) = false) {
+if (~osf_between(^one_small_favour_cromperty, ^one_small_favour_scroll) = false) {
     ~displaymessage(^dm_default);
     return;
+}
+if (%one_small_favour = ^one_small_favour_tindel_back) {
+    @tindel_iron_oxide;
+}
+if (%one_small_favour = ^one_small_favour_rantz_back) {
+    @tindel_comfy_mattress;
 }
 def_int $option = 0;
 if (%one_small_favour = ^one_small_favour_cromperty) {
@@ -213,6 +262,74 @@ inv_add(inv, favour_matress_stodgy, 1);
 %one_small_favour = ^one_small_favour_tindel;
 ~objbox(favour_matress_stodgy, "Tindel gives you a worn out, very poor-looking mattress.", 250, 0, divide(^objbox_height, 2));
 
+[label,tindel_comfy_mattress]
+def_int $option = 0;
+if (inv_total(inv, favour_matress_stodgy) > 0 & inv_total(inv, favour_matress_comfy) > 0) {
+    $option = ~p_choice3("Ask about mattress.", 2, "I have the mattress.", 1, "Ok, thanks.", 3);
+} else if (inv_total(inv, favour_matress_comfy) > 0) {
+    $option = ~p_choice2("I have the mattress.", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("Ask about mattress.", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 2) {
+    @tindel_mattress;
+}
+if (inv_total(inv, favour_matress_stodgy) > 0 & inv_total(inv, favour_matress_comfy) > 0) {
+    ~chatnpc("<p,neutral>I seem to remember you needed to sort out a mattress for me!");
+    ~chatplayer("<p,neutral>Errrr.. Oh, yes, I'd better get cracking on with that.");
+    return;
+}
+~chatplayer("<p,happy>I have the mattress!");
+~chatnpc("<p,happy>Great! Let's have a look then.");
+~objbox(favour_matress_comfy, "You show Tindel the comfy mattress.", 250, 0, divide(^objbox_height, 2));
+inv_del(inv, favour_matress_comfy, 1);
+inv_add(inv, favour_iron_oxide, 1);
+%one_small_favour = ^one_small_favour_tindel_back;
+~objbox(favour_iron_oxide, "Tindel gives you the iron oxide.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>Great! Here's the iron oxide I promised you!");
+
+[label,tindel_iron_oxide]
+def_int $option = 0;
+if (inv_total(inv, favour_iron_oxide) > 0) {
+    $option = ~p_choice2("What should I do now?", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("I've lost the iron oxide, can I have some more?", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What should I do now?");
+    ~chatnpc("<p,quiz>Didn't you need to take that bottle of rust to someone?");
+    return;
+}
+~chatplayer("<p,sad>I've lost the iron oxide, can I have some more?");
+~chatnpc("<p,neutral>Ok, but I'm going to have to charge you I'm afraid, 200 coins.");
+if (inv_total(inv, coins) < 200) {
+    ~chatplayer("<p,sad>But I haven't got 200 coins!");
+    ~chatnpc("<p,neutral>Sorry, but I have to make a living.");
+    return;
+}
+def_int $buy = ~p_choice2("Ok, I'll buy it.", 1, "No way am I paying 200 coins for a bottle of rust!", 2);
+if ($buy = 2) {
+    ~chatplayer("<p,angry>No way am I paying 200 coins for a bottle of rust!");
+    ~chatnpc("<p,neutral>Suit yourself...I have plenty of other customers.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, I'll buy it.");
+inv_del(inv, coins, 200);
+inv_add(inv, favour_iron_oxide, 1);
+~objbox(favour_iron_oxide, "You pay 200 coins for another bottle of rust.", 250, 0, divide(^objbox_height, 2));
+
 [label,tindel_mattress]
 if (inv_total(inv, favour_matress_stodgy) > 0) {
     ~chatplayer("<p,quiz>Erm, what was I supposed to be doing again?");
@@ -253,6 +370,12 @@ inv_add(inv, favour_matress_stodgy, 1);
 [opnpc1,100_rantz] @rantz_talk;
 
 [label,rantz_talk]
+if (%one_small_favour = ^one_small_favour_lights_fixed) {
+    @rantz_fill_mattress;
+}
+if (%one_small_favour = ^one_small_favour_rantz_back) {
+    @rantz_comfy_mattress;
+}
 if (~osf_between(^one_small_favour_tindel, ^one_small_favour_rantz_back) = false) {
     ~displaymessage(^dm_default);
     return;
@@ -296,6 +419,65 @@ if ($ask = 5) {
 ~chatplayer("<p,neutral>Ok, I'll see what I can do.");
 ~chatnpc("<p,happy>Dat would be da good fing...den me's help wiv da flufsies sack.");
 %one_small_favour = ^one_small_favour_rantz;
+
+[label,rantz_fill_mattress]
+def_int $option = ~p_choice2("Ok, I've helped that Gnome, he shouldn't bother you anymore.", 1, "Ok, thanks.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+~chatplayer("<p,happy>Ok, I've helped that Gnome, he shouldn't bother you anymore.");
+~chatnpc("<p,happy>Yous creature dun a gud fing...Rantz give yous creature da fluffsies sack now...");
+if (inv_total(inv, favour_matress_stodgy) = 0) {
+    ~chatplayer("<p,sad>But I don't have the stodgy mattress anymore...I'll have to get another one.");
+    return;
+}
+inv_del(inv, favour_matress_stodgy, 1);
+inv_add(inv, favour_matress_comfy, 1);
+%one_small_favour = ^one_small_favour_rantz_back;
+~objbox(favour_matress_comfy, "Rantz gives you a filled comfy mattress.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>De're yous goes creature...da fluffsies sack is full now.");
+~chatplayer("<p,happy>Great, I think Tindel will get a good night's rest on this.");
+
+[label,rantz_comfy_mattress]
+def_int $option = 0;
+if (inv_total(inv, favour_matress_comfy) > 0) {
+    $option = ~p_choice2("Hello again, what should I do now?", 1, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("I've lost that filled mattress you gave me!", 2, "Ok, thanks.", 3);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Hello again, what should I do now?");
+    ~chatnpc("<p,neutral>Yous do somefing wiv da fluffsies sack...Rantz not care...!");
+    return;
+}
+~chatplayer("<p,sad>I've lost that filled mattress you gave me!");
+if (inv_total(inv, favour_matress_stodgy) = 0) {
+    ~chatnpc("<p,neutral>Yous creature needs to bring me da saggy fluffsies sack to full wiv da chompy flufsies!");
+    return;
+}
+~chatnpc("<p,neutral>It cost you dis many bright pretties to do dis again, yous den be more careful wiv my work next time round.");
+~mesbox("~ Rantz flashes his fingers at you many times, you think he wants about 200 gold. ~");
+def_int $pay = ~p_choice2("Ok, I'll give you 200 bright pretties.", 1, "No way am I giving you 200 bright pretties.", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,angry>No way am I giving you 200 bright pretties.");
+    ~chatnpc("<p,angry>Den yous no get da fluffsies sack...");
+    return;
+}
+if (inv_total(inv, coins) < 200) {
+    mes("You don't have enough coins.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, I'll give you 200 bright pretties.");
+inv_del(inv, coins, 200);
+inv_del(inv, favour_matress_stodgy, 1);
+inv_add(inv, favour_matress_comfy, 1);
+~objbox(favour_matress_comfy, "Rantz gives you a new filled comfy mattress.", 250, 0, divide(^objbox_height, 2));
+~chatnpc("<p,happy>De're yous goes creature... da fluffsies sack is full now.");
 
 // Gnormadium Avlafrim.
 [opnpc1,gnormadium_avlafrim]

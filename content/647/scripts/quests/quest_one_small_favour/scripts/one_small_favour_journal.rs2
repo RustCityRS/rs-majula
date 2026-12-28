@@ -40,7 +40,7 @@ if ($stage = ^one_small_favour_started) {
         $text = append($text, "@str@Captain Shanks will not take the hatchet.||");
         $text = append($text, "@dbl@I need to take the @dre@blunt hatchet@dbl@ to @dre@Brian's Axes@dbl@|");
         $text = append($text, "@dbl@in @dre@Port Sarim@dbl@ myself.");
-    } else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_arhein) {
+    } else if ($stage >= ^one_small_favour_tassie & $stage < ^one_small_favour_phantuwti_back) {
         $text = append($text, "@str@Tassie Slipcast's debt to Hammerspike Stoutbeard is the|");
         $text = append($text, "@str@next favour to settle.||");
         if ($stage = ^one_small_favour_tassie) {
@@ -84,6 +84,11 @@ if ($stage = ^one_small_favour_started) {
                 $text = append($text, "@str@I fixed the landing lights.||");
                 $text = append($text, "@dbl@I should tell @dre@Rantz@dbl@.");
             }
+        } else {
+            // 120 to 149: only the lines already struck; no source gives the rest.
+            $text = append($text, "@str@Arhein will give me T.R.A.S.H. if I get a weather|");
+            $text = append($text, "@str@report for his ships.||");
+            $text = append($text, "@str@I fixed the landing lights.");
         }
     } else if ($stage < ^one_small_favour_aggie_back) {
         $text = append($text, "@str@Brian will sharpen the hatchet if I ask Aggie to be a|");
