@@ -10,7 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_util::Pid;
-use rs_vm::engine::VarValue;
+use rs_pack::cache::VarValue;
 use std::sync::Mutex;
 use rs_ver::TypeId;
 
