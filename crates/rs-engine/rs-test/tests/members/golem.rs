@@ -48,7 +48,7 @@ fn get_bit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -217,7 +217,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, n: u
         .invs
         .get_mut(&inv)
         .expect("the backpack")
-        .set(slot, Some((o, n)));
+        .set(slot, o, n);
 }
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
