@@ -272,13 +272,13 @@ fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient 
 }
 
 /// Sets a level outright: awarding xp queues the level-up dialogue, which gets in the way.
-fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u8) {
+fn set_level(engine: &mut Engine, client: &HarnessClient, stat: usize, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[stat] = level;
     player.stats.levels[stat] = level;
 }
 
-fn condition(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
+fn condition(engine: &Engine, client: &HarnessClient) -> (u16, u16, u16) {
     let p = engine.harness_player(client.pid).unwrap();
     (p.pathing.coord.x(), p.pathing.coord.z(), p.stats.levels[HITPOINTS])
 }
