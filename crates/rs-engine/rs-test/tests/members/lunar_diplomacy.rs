@@ -1272,3 +1272,121 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
         debrief(engine, &mut client, "lunar_emote_prog");
     });
 }
+
+// ---- Part 5: Me, the return, the Oneiromancer and the rewards ----
+
+const ATTACK: usize = 0;
+const STRENGTH: usize = 2;
+const RUNECRAFT: usize = 20;
+
+fn coord_of(engine: &Engine, pid: u16) -> (u16, u16, u8) {
+    let c = engine.harness_player(pid).unwrap().pathing.coord;
+    (c.x(), c.z(), c.y())
+}
+
+/// The nid of `name` on the Me island, if it stands there.
+fn on_island(engine: &Engine, name: &str) -> Option<u16> {
+    let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == id && n.npc.pathing.coord.x() / 64 == 28 && n.npc.pathing.coord.z() / 64 == 79)
+        .map(|n| n.npc.uid.nid())
+}
+
+fn finish_setup(engine: &mut Engine, who: &str) -> (HarnessClient, u16) {
+    let (client, pid) = in_dream(engine, who);
+    for lesson in ["lunar_skill_prog", "lunar_tree_prog", "lunar_floor_prog", "lunar_dice_prog", "lunar_emote_prog", "lunar_num_prog"] {
+        set_varbit(engine, pid, lesson, 6);
+    }
+    (client, pid)
+}
+
+#[test]
+fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // The bronze hatchet keeps the player out of the final battle.
+        let (mut client, pid) = finish_setup(engine, "lunar_me1");
+        give(engine, pid, 0, "bronze_axe");
+        dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
+        assert_eq!(square(engine, pid), (27, 79, 2), "the hatchet bars the way");
+
+        let (mut client, pid) = finish_setup(engine, "lunar_me2");
+        wear(engine, pid, 3, "lunar_moonclan_liminal_staff");
+        harness_stat(engine, pid, ATTACK, 99);
+        harness_stat(engine, pid, STRENGTH, 99);
+        dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        assert_eq!(square(engine, pid), (28, 79, 2), "carried to the island");
+        assert!(on_island(engine, "quest_lunar_mirror_of_player").is_some(), "Me stands there");
+
+        // Both are moved about the platform.
+        let start = coord_of(engine, pid);
+        let mut moved = false;
+        for _ in 0..40 {
+            set_varbit(engine, pid, "life_points", 100);
+            engine.tick();
+            moved |= coord_of(engine, pid) != start;
+        }
+        assert!(moved, "the player teleports around the platform");
+
+        for _ in 0..80 {
+            if quest(engine, pid) != 180 {
+                break;
+            }
+            set_varbit(engine, pid, "life_points", 100);
+            if let Some(me) = on_island(engine, "quest_lunar_mirror_of_player") {
+                client.op_npc(2, me);
+            }
+            for _ in 0..5 {
+                engine.tick();
+            }
+            client.packets();
+        }
+        for _ in 0..10 {
+            engine.tick();
+        }
+        assert_eq!(quest(engine, pid), 185, "Me is beaten");
+        assert_eq!(square(engine, pid), (27, 79, 2), "back with the Ethereal Man");
+        assert!(on_island(engine, "quest_lunar_mirror_of_player").is_none(), "Me is gone");
+        client.packets();
+
+        let talk = dream_talk(engine, &mut client, "lunar_moon_dream_man", &[]);
+        assert!(talk.said("I did it! I confronted myself!"), "{:?}", talk.texts);
+        assert!(talk.said("Go read the book on the lecturn."), "{:?}", talk.texts);
+
+        go_to(engine, pid, DREAM_X + 31, 2, DREAM_Z + 31);
+        client.op_loc(1, DREAM_X + 31, DREAM_Z + 31, loc_named(engine, "lunar_dream_dream_plinth"));
+        let book = converse(engine, &mut client, &["Yes"], 100);
+        assert!(book.said("It seems to be my life story"), "{:?}", book.texts);
+        assert!(book.said("Was it all a dream?"), "{:?}", book.texts);
+        assert_eq!(square(engine, pid), (32, 61, 0), "the book wakes the player");
+
+        wear(engine, pid, 2, "lunar_seal_of_passage");
+        let (magic, runecraft) = {
+            let stats = &engine.harness_player(pid).unwrap().stats;
+            (stats.xp[MAGIC], stats.xp[RUNECRAFT])
+        };
+        let qp = engine.cache.varps.get_by_debugname("qp").unwrap().id;
+        let points = engine.harness_player(pid).unwrap().vars.get(qp.g2()).as_int();
+        let (oneiro, ox, olevel, oz) = npc_in(engine, "lunar_oneiromancer", 33, 60);
+        go_to(engine, pid, ox, olevel, oz);
+        client.packets();
+        let talk = chat(engine, &mut client, oneiro, &[]);
+        assert!(talk.said("I understand now!"), "{:?}", talk.texts);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        assert_eq!(quest(engine, pid), 190, "the quest is complete");
+        let player = engine.harness_player(pid).unwrap();
+        assert_eq!(player.stats.xp[MAGIC] - magic, 50_000, "5,000 Magic xp");
+        assert_eq!(player.stats.xp[RUNECRAFT] - runecraft, 50_000, "5,000 Runecrafting xp");
+        assert!(player.vars.get(qp.g2()).as_int() >= points + 2, "2 quest points");
+        assert_eq!(held(engine, pid, "astralrune"), 50);
+    });
+}
