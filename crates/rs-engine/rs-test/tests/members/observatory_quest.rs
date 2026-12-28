@@ -480,7 +480,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> (u16, TypeId) 
         .get(&inv)
         .unwrap();
     let slot = (0..28u16)
-        .find(|s| backpack.get(*s).is_some_and(|item| item.id == id))
+        .find(|s| backpack.get(*s).is_some_and(|item| item.obj == id))
         .expect("item is carried");
     (slot, id)
 }
