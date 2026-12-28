@@ -1032,6 +1032,7 @@ fn olaf_finish() {
             run(engine, &mut client, 10);
         }
         assert!(ulfric(engine).is_empty(), "Ulfric died");
+        assert_eq!(extra_bits(engine, &client, 15, 15), 1, "olaf2_killed_ulfric");
         assert_eq!(stage(engine, &client), 50, "the chest still has to be opened");
 
         // Fewer than six free slots: nothing is paid.

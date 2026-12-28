@@ -63,10 +63,13 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+queue(olaf_ulfric_dead, 0, 0);
+
+[queue,olaf_ulfric_dead]
 if (%olaf_quest_var = ^olafq_map_given) {
     %olaf2_killed_ulfric = 1;
 }
-obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 
 [opheld1,olaf2_ulfric_note]
 if_openmain(olaf2_ulric_parchment);
