@@ -31,6 +31,33 @@ const POT: (u16, u16) = (2747, 3579);
 const WINDOW: (u16, u16) = (2748, 3577);
 const COMPOST: (u16, u16) = (2730, 3572);
 const HIVE: (u16, u16) = (2730, 3559);
+/// The backpack's component.
+const BACKPACK: i32 = 149 << 16;
+/// The grounds' front gate, its left leaf.
+const GATE: (u16, u16) = (2741, 3555);
+const STAIRS: (u16, u16) = (2736, 3581);
+/// The house's doors on each floor (maps/l42_55): the double front door and the posh doors.
+const DOORS: [&[(&str, u16, u16)]; 2] = [
+    &[
+        ("kr_mansion_double_door_l", 2740, 3572),
+        ("kr_sin_poshdoor", 2735, 3575),
+        ("kr_sin_poshdoor", 2735, 3578),
+        ("kr_sin_poshdoor", 2735, 3580),
+        ("kr_sin_poshdoor", 2738, 3578),
+        ("kr_sin_poshdoor", 2741, 3576),
+        ("kr_sin_poshdoor", 2745, 3575),
+        ("kr_sin_poshdoor", 2746, 3576),
+    ],
+    &[
+        ("kr_sin_poshdoor", 2735, 3578),
+        ("kr_sin_poshdoor", 2735, 3580),
+        ("kr_sin_poshdoor", 2736, 3577),
+        ("kr_sin_poshdoor", 2740, 3578),
+        ("kr_sin_poshdoor", 2744, 3577),
+        ("kr_sin_poshdoor", 2745, 3578),
+        ("kr_sin_poshdoor", 2745, 3581),
+    ],
+];
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -179,7 +206,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
-    for _ in 0..12 {
+    for _ in 0..40 {
         engine.cycle();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -285,12 +312,20 @@ fn op_loc(
 ) -> Conversation {
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
-    assert_eq!(op, 2);
-    p.p2_alt1(loc.int())
-        .p1_alt2(0)
-        .p2_alt2(z as i32)
-        .p2_alt3(x as i32);
-    client.send(ClientProt::OpLoc2, &p.finish());
+    if op == 1 {
+        p.p2_alt1(z as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+    } else {
+        assert_eq!(op, 2);
+        p.p2_alt1(loc.int())
+            .p1_alt2(0)
+            .p2_alt2(z as i32)
+            .p2_alt3(x as i32);
+        client.send(ClientProt::OpLoc2, &p.finish());
+    }
     shown(engine, client, choices)
 }
 
@@ -412,4 +447,283 @@ fn naming_the_murderer_with_the_proofs_completes_the_quest() {
 fn no_errors(engine: &mut Engine) {
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16, u8) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.z(), c.y())
+}
+
+/// A click on the floor; whether the player got there.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) -> bool {
+    client.move_gameclick(x, z);
+    for _ in 0..60 {
+        engine.cycle();
+        let (px, pz, _) = at(engine, client);
+        if (px, pz) == (x, z) {
+            break;
+        }
+    }
+    client.packets();
+    let (px, pz, _) = at(engine, client);
+    (px, pz) == (x, z)
+}
+
+/// Opens every door of the player's floor that can be walked to.
+fn open_doors(engine: &mut Engine, client: &mut HarnessClient) {
+    let level = at(engine, client).2 as usize;
+    for _ in 0..2 {
+        for &(door, x, z) in DOORS[level] {
+            op_loc(engine, client, 1, door, (x, z), &[]);
+        }
+    }
+}
+
+/// Talks to the nearest spawn of an npc on the player's floor, walking there: never moved by
+/// the test. Opens the house's doors if it cannot be reached.
+fn speak(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let mut last = Conversation::default();
+    for attempt in 0..3 {
+        let (px, pz, level) = at(engine, client);
+        let (nid, ..) = npcs(engine, npc)
+            .into_iter()
+            .filter(|n| n.3 == level)
+            .min_by_key(|n| n.1.abs_diff(px) + n.2.abs_diff(pz))
+            .unwrap_or_else(|| panic!("{npc} is spawned on level {level}"));
+        talk_to(client, nid);
+        last = converse(engine, client, choices, 300);
+        assert!(last.unanswered.is_none(), "{:?}", last.unanswered);
+        if !last.texts.is_empty() {
+            return last;
+        }
+        assert!(attempt < 2, "{npc} was never reached: {:?}", last.messages);
+        open_doors(engine, client);
+    }
+    last
+}
+
+/// An op on a loc of the player's floor, walking there; opens the house's doors if it cannot be
+/// reached.
+fn reach(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    to: (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let t = op_loc(engine, client, op, loc, to, choices);
+    if !t.texts.is_empty() || !t.messages.iter().all(|m| m == "I can't reach that!") {
+        return t;
+    }
+    open_doors(engine, client);
+    op_loc(engine, client, op, loc, to, choices)
+}
+
+/// Up or down the mansion's staircase.
+fn climb(engine: &mut Engine, client: &mut HarnessClient, level: u8) {
+    let loc = if level == 1 {
+        "murder_qip_spiralstairs"
+    } else {
+        "murder_qip_spiralstairstop"
+    };
+    for attempt in 0..3 {
+        op_loc(engine, client, 1, loc, STAIRS, &[]);
+        settle(engine, client, 10);
+        if at(engine, client).2 == level {
+            return;
+        }
+        assert!(attempt < 2, "the stairs to level {level}");
+        open_doors(engine, client);
+    }
+}
+
+/// Uses one backpack obj on another.
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    used: &str,
+    on: &str,
+) -> Conversation {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let find = |engine: &Engine, name: &str| {
+        let o = id(engine, "obj", name);
+        let held = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&inv)
+            .unwrap();
+        let slot = (0..28)
+            .find(|&s| held.has_at(s, o))
+            .unwrap_or_else(|| panic!("{name} is held"));
+        (slot, o)
+    };
+    let (from, to) = (find(engine, used), find(engine, on));
+    client.if_button_t(BACKPACK, from.0, from.1, BACKPACK, to.0, to.1);
+    shown(engine, client, &[])
+}
+
+/// Each of the six, as the map spawns them, answers.
+#[test]
+fn the_six_sinclairs_of_the_house_talk() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mm_family", STARTED);
+        set_var(engine, &client, "murdersus", 1);
+        for name in ["anna", "bob", "carol", "david", "elizabeth", "frank"] {
+            let npc = format!("kr_{name}_sinclair_multi");
+            let t = talk_near(engine, &mut client, &npc, &["Who do you think is responsible?"]);
+            said(&t, "Who do you think is responsible?");
+        }
+        no_errors(engine);
+    });
+}
+
+/// From the guard's first words to the reward: the gate, the house's doors and stairs walked,
+/// the six's own spawns spoken to, nothing set by hand. Only the two long journeys (to Seers'
+/// poison salesman and to an empty pot) are moved.
+#[test]
+fn murder_mystery_plays_from_the_gate_to_the_reward() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mm_whole", 0);
+        let crafting = xp(engine, &client, CRAFTING);
+
+        // An empty pot first, from its ground spawn.
+        tele(engine, &mut client, about((3148, 3211))[0], 0);
+        take(engine, &mut client, "pot_empty", (3148, 3211));
+        assert_eq!(held(engine, &client, "pot_empty"), 1);
+
+        // To the road before the gate, through it, and to the guard.
+        tele(engine, &mut client, (GATE.0, GATE.1 - 2), 0);
+        op_loc(engine, &mut client, 1, "murder_qip_metalgateclosedl", GATE, &[]);
+        assert!(walk(engine, &mut client, (GATE.0, GATE.1 + 3)), "through the gate");
+        let t = speak(engine, &mut client, "murderguard", &["Sure, I'll help."]);
+        said(&t, "Thanks a lot!");
+        assert_eq!(quest(engine, &client), STARTED);
+        let sus = var(engine, &client, "murdersus") as usize;
+        assert!((1..=6).contains(&sus), "a murderer is picked: {sus}");
+        let i = sus - 1;
+        let name = ["anna", "bob", "carol", "david", "elizabeth", "frank"][i];
+        let silver = [
+            "murdernecklace",
+            "murdercup",
+            "murderbottle",
+            "murderbook",
+            "murderneedle",
+            "murderpot",
+        ][i];
+        let print = format!("murderfingerprint{}", ["a", "b", "c", "d", "e", "f"][i]);
+
+        // The study: knife, pot, thread.
+        open_doors(engine, &mut client);
+        take(engine, &mut client, "murderweapon", WEAPON);
+        take(engine, &mut client, "murderpot2", POT);
+        assert_eq!(held(engine, &client, "murderweapon"), 1);
+        assert_eq!(held(engine, &client, "murderpot2"), 1);
+        reach(engine, &mut client, 2, "murderwindow", WINDOW, &[]);
+        assert_eq!(var(engine, &client, "murder_evidence") & 2, 2, "the thread");
+
+        // The poison salesman in Seers' Village, then home through the gate.
+        let home = at(engine, &client);
+        let (nid, x, z, _) = npcs(engine, "poison_salesman")[0];
+        tele(engine, &mut client, about((x, z))[0], 0);
+        talk_to(&mut client, nid);
+        converse(
+            engine,
+            &mut client,
+            &["Who did you sell Poison to at the house?"],
+            300,
+        );
+        assert_eq!(var(engine, &client, "murder_poisonproof_progress"), 1);
+        tele(engine, &mut client, (home.0, home.1), home.2);
+
+        // The murderer's own story, then the place it names.
+        let upstairs = sus == 3 || sus == 5;
+        open_doors(engine, &mut client);
+        if upstairs {
+            climb(engine, &mut client, 1);
+        }
+        speak(
+            engine,
+            &mut client,
+            &format!("kr_{name}_sinclair_multi"),
+            &["Why'd you buy poison the other day?"],
+        );
+        assert_eq!(var(engine, &client, "murder_poisonproof_progress"), 2, "{name}");
+        if upstairs {
+            climb(engine, &mut client, 0);
+        }
+        let (spot, to, level) = [
+            ("murdercompost", COMPOST, 0),
+            ("murderhive", HIVE, 0),
+            ("murderdrain", (2736, 3573), 0),
+            ("murderweb", (2740, 3574), 1),
+            ("murderfountain", (2747, 3563), 0),
+            ("murdersign", (2746, 3573), 0),
+        ][i];
+        if level == 1 {
+            climb(engine, &mut client, 1);
+        }
+        reach(engine, &mut client, 2, spot, to, &[]);
+        assert_eq!(var(engine, &client, "murder_poisonproof_progress"), 3, "{spot}");
+        if level == 1 {
+            climb(engine, &mut client, 0);
+        }
+
+        // The murderer's silver from their barrel.
+        let (barrel, to, level) = [
+            ("murderbarrela", (2733, 3575), 0),
+            ("murderbarrelb", (2735, 3579), 0),
+            ("murderbarrelc", (2733, 3580), 1),
+            ("murderbarreld", (2733, 3577), 1),
+            ("murderbarrele", (2747, 3581), 1),
+            ("murderbarrelf", (2747, 3577), 1),
+        ][i];
+        if level == 1 {
+            climb(engine, &mut client, 1);
+        }
+        reach(engine, &mut client, 2, barrel, to, &[]);
+        assert_eq!(held(engine, &client, silver), 1, "{barrel}");
+        if level == 1 {
+            climb(engine, &mut client, 0);
+        }
+
+        // Flour and flypaper: the knife's prints, then the silver's, compared.
+        for (obj, made) in [("murderweapon", "murderfingerprint1"), (silver, print.as_str())] {
+            reach(engine, &mut client, 2, "flourbarrel", (2733, 3582), &[]);
+            assert_eq!(held(engine, &client, "pot_flour"), 1);
+            reach(
+                engine,
+                &mut client,
+                2,
+                "murdersacks",
+                (2731, 3582),
+                &["Yes, it might be useful."],
+            );
+            assert_eq!(held(engine, &client, "murderpaper"), 1);
+            use_on(engine, &mut client, "pot_flour", obj);
+            use_on(engine, &mut client, "murderpaper", &format!("{obj}dust"));
+            assert_eq!(held(engine, &client, made), 1, "{made}");
+        }
+        use_on(engine, &mut client, &print, "murderfingerprint1");
+        assert_eq!(var(engine, &client, "murder_evidence") & 4, 4, "the prints match");
+
+        let coins = held(engine, &client, "coins");
+        let t = speak(engine, &mut client, "murderguard", &["I know who did it!"]);
+        said(&t, "Please accept this reward from the family!");
+        settle(engine, &mut client, 3);
+        assert_eq!(quest(engine, &client), COMPLETE);
+        assert_eq!(held(engine, &client, "coins") - coins, 2000);
+        assert_eq!(xp(engine, &client, CRAFTING) - crafting, 14060);
+        no_errors(engine);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
 }
