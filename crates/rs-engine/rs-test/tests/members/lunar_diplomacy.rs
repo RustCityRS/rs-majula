@@ -3,6 +3,7 @@
 
 #![cfg(since_530)]
 
+use rs_util::Pid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -37,7 +38,7 @@ fn npc(engine: &Engine, name: &str) -> (u16, u16, u16) {
         .unwrap_or_else(|| panic!("npc {name} is spawned"))
 }
 
-fn set_varp(engine: &mut Engine, pid: u16, name: &str, value: i32) {
+fn set_varp(engine: &mut Engine, pid: Pid, name: &str, value: i32) {
     let varp = engine.cache.varps.get_by_debugname(name).unwrap().id;
     engine
         .harness_player_mut(pid)
@@ -46,7 +47,7 @@ fn set_varp(engine: &mut Engine, pid: u16, name: &str, value: i32) {
         .set(varp.g2(), VarValue::Int(value));
 }
 
-fn quest(engine: &Engine, pid: u16) -> i32 {
+fn quest(engine: &Engine, pid: Pid) -> i32 {
     let varp = engine.cache.varps.get_by_debugname("lunar_quest").unwrap().id;
     engine
         .harness_player(pid)
@@ -59,7 +60,7 @@ fn quest(engine: &Engine, pid: u16) -> i32 {
 
 /// A player in Rellekka beside npc `name`, who meets (or, with `fit` false, misses Magic) the
 /// start's requirements.
-fn visitor(engine: &mut Engine, who: &str, name: &str, fit: bool) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, who: &str, name: &str, fit: bool) -> (HarnessClient, Pid) {
     engine.harness_reset();
     let (nid, x, z) = npc(engine, name);
     let client = engine.harness_login_returning(who).expect("login");
@@ -96,7 +97,7 @@ fn visitor(engine: &mut Engine, who: &str, name: &str, fit: bool) -> (HarnessCli
     (client, nid)
 }
 
-fn seals(engine: &Engine, pid: u16) -> u32 {
+fn seals(engine: &Engine, pid: Pid) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let seal = engine.cache.objs.get_by_debugname("lunar_seal_of_passage").unwrap().id;
     engine.harness_player(pid).unwrap().invs.get(&inv).unwrap().total(seal)
@@ -198,13 +199,13 @@ fn obj_id(engine: &Engine, name: &str) -> rs_ver::TypeId {
     engine.cache.objs.get_by_debugname(name).unwrap().id
 }
 
-fn held(engine: &Engine, pid: u16, name: &str) -> u32 {
+fn held(engine: &Engine, pid: Pid, name: &str) -> u32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj_id(engine, name);
     engine.harness_player(pid).unwrap().invs.get(&inv).unwrap().total(obj)
 }
 
-fn give(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
+fn give(engine: &mut Engine, pid: Pid, slot: u16, name: &str) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj_id(engine, name);
     engine
@@ -216,7 +217,7 @@ fn give(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
         .set(slot, obj, 1);
 }
 
-fn set_varbit(engine: &mut Engine, pid: u16, name: &str, value: i32) {
+fn set_varbit(engine: &mut Engine, pid: Pid, name: &str, value: i32) {
     let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
     let (varp, lsb, msb) = (bit.basevar, bit.start_bit as u32, bit.end_bit as u32);
     let width = msb - lsb + 1;
@@ -226,7 +227,7 @@ fn set_varbit(engine: &mut Engine, pid: u16, name: &str, value: i32) {
     vars.set(varp, VarValue::Int((cur & !(mask << lsb)) | ((value & mask) << lsb)));
 }
 
-fn varbit(engine: &Engine, pid: u16, name: &str) -> i32 {
+fn varbit(engine: &Engine, pid: Pid, name: &str) -> i32 {
     let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
     let (lsb, width) = (bit.start_bit as u32, bit.end_bit as u32 - bit.start_bit as u32 + 1);
     let cur = engine.harness_player(pid).unwrap().vars.get(bit.basevar).as_int();
@@ -234,7 +235,7 @@ fn varbit(engine: &Engine, pid: u16, name: &str) -> i32 {
 }
 
 /// A player with the seal, on the Lady Zay at the cove, beside npc `name`, at quest stage `stage`.
-fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessClient, u16) {
+fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessClient, Pid) {
     engine.harness_reset();
     let (nid, x, level, z) = npc_in(engine, name, 34, 59);
     let mut client = engine.harness_login_returning(who).expect("login");
@@ -409,7 +410,7 @@ fn lunar_diplomacy_the_lantern_finds_five_symbols_and_the_ship_reaches_the_isle(
 // ---- Part 3: Lunar Isle prep 1 (2013 transcript, rev 8495653) ----
 
 /// A player with the seal, beside npc `name` on map square (`sx`,`sz`), at quest stage `stage`.
-fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i32) -> (HarnessClient, u16) {
+fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i32) -> (HarnessClient, Pid) {
     engine.harness_reset();
     let (nid, x, level, z) = npc_in(engine, name, sx, sz);
     let mut client = engine.harness_login_returning(who).expect("login");
@@ -425,7 +426,7 @@ fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i3
     (client, nid)
 }
 
-fn go_to(engine: &mut Engine, pid: u16, x: u16, level: u8, z: u16) {
+fn go_to(engine: &mut Engine, pid: Pid, x: u16, level: u8, z: u16) {
     let near = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .filter(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
@@ -612,20 +613,20 @@ fn lunar_diplomacy_pauline_gives_the_lunar_cape_to_a_player_who_knows_her_name()
     });
 }
 
-fn slot_of(engine: &Engine, pid: u16, name: &str) -> u16 {
+fn slot_of(engine: &Engine, pid: Pid, name: &str) -> u16 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj_id(engine, name);
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..28).find(|&slot| backpack.get(slot).is_some_and(|item| item.obj == obj)).unwrap_or_else(|| panic!("{name} is in the backpack"))
 }
 
-fn free_slot(engine: &Engine, pid: u16) -> u16 {
+fn free_slot(engine: &Engine, pid: Pid) -> u16 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let backpack = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
     (0..28).find(|&slot| backpack.get(slot).is_none()).expect("a free slot")
 }
 
-fn give_n(engine: &mut Engine, pid: u16, slot: u16, name: &str, count: u32) {
+fn give_n(engine: &mut Engine, pid: Pid, slot: u16, name: &str, count: u32) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let obj = obj_id(engine, name);
     engine
@@ -794,7 +795,7 @@ fn lunar_diplomacy_the_clothes_ring_and_hand_in_finish_the_prep() {
     });
 }
 
-fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
+fn harness_stat(engine: &mut Engine, pid: Pid, stat: usize, level: i32) {
     // The xp for `level` (the standard table): sum of floor(l + 300 * 2^(l / 7)) / 4.
     let mut points = 0.0f64;
     for l in 1..level {
@@ -812,7 +813,7 @@ fn harness_stat(engine: &mut Engine, pid: u16, stat: usize, level: i32) {
 const DREAM_X: u16 = 27 * 64;
 const DREAM_Z: u16 = 79 * 64;
 
-fn wear(engine: &mut Engine, pid: u16, slot: u16, name: &str) {
+fn wear(engine: &mut Engine, pid: Pid, slot: u16, name: &str) {
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let obj = obj_id(engine, name);
     engine.harness_player_mut(pid).unwrap().invs.get_mut(&worn).unwrap().set(slot, obj, 1);
@@ -822,14 +823,14 @@ fn loc_named(engine: &Engine, name: &str) -> rs_ver::TypeId {
     engine.cache.locs.get_by_debugname(name).unwrap().id
 }
 
-fn square(engine: &Engine, pid: u16) -> (u16, u16, u8) {
+fn square(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x() / 64, c.z() / 64, c.y())
 }
 
 /// A player at the end of the prep (stage 180) beside the giant brazier, holding the potion, kindling and a
 /// tinderbox; `dressed` puts the eight Lunar parts on and the staff in hand.
-fn at_brazier(engine: &mut Engine, who: &str, dressed: bool) -> (HarnessClient, u16) {
+fn at_brazier(engine: &mut Engine, who: &str, dressed: bool) -> (HarnessClient, Pid) {
     engine.harness_reset();
     let client = engine.harness_login_returning(who).expect("login");
     engine.tick();
@@ -862,7 +863,7 @@ fn at_brazier(engine: &mut Engine, who: &str, dressed: bool) -> (HarnessClient, 
     (client, pid)
 }
 
-fn light_and_burn(engine: &mut Engine, client: &mut HarnessClient, pid: u16) {
+fn light_and_burn(engine: &mut Engine, client: &mut HarnessClient, pid: Pid) {
     let brazier = loc_named(engine, "lunar_moonclan_brazier_multi");
     let (bx, bz) = (32 * 64 + 24, 61 * 64 + 7);
     let (tinder, soaked) = (obj_id(engine, "tinderbox"), obj_id(engine, "lunar_moonclan_kindling_soaked"));
@@ -1008,7 +1009,7 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
 const AGILITY: usize = 16;
 
 /// A player at stage 180 asleep in the dream, beside the Ethereal Man.
-fn in_dream(engine: &mut Engine, who: &str) -> (HarnessClient, u16) {
+fn in_dream(engine: &mut Engine, who: &str) -> (HarnessClient, Pid) {
     engine.harness_reset();
     let client = engine.harness_login_returning(who).expect("login");
     engine.tick();
@@ -1033,7 +1034,7 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16
     }
 }
 
-fn at(engine: &Engine, pid: u16) -> (i32, i32) {
+fn at(engine: &Engine, pid: Pid) -> (i32, i32) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x() as i32 - DREAM_X as i32, c.z() as i32 - DREAM_Z as i32)
 }
@@ -1279,7 +1280,7 @@ const ATTACK: usize = 0;
 const STRENGTH: usize = 2;
 const RUNECRAFT: usize = 20;
 
-fn coord_of(engine: &Engine, pid: u16) -> (u16, u16, u8) {
+fn coord_of(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
     let c = engine.harness_player(pid).unwrap().pathing.coord;
     (c.x(), c.z(), c.y())
 }
@@ -1296,7 +1297,7 @@ fn on_island(engine: &Engine, name: &str) -> Option<u16> {
         .map(|n| n.npc.uid.nid())
 }
 
-fn finish_setup(engine: &mut Engine, who: &str) -> (HarnessClient, u16) {
+fn finish_setup(engine: &mut Engine, who: &str) -> (HarnessClient, Pid) {
     let (client, pid) = in_dream(engine, who);
     for lesson in ["lunar_skill_prog", "lunar_tree_prog", "lunar_floor_prog", "lunar_dice_prog", "lunar_emote_prog", "lunar_num_prog"] {
         set_varbit(engine, pid, lesson, 6);
