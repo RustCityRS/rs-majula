@@ -1,0 +1,113 @@
+// Rocking Out, part 4: Brass Hand Harry's mark. The letter, the five broken hands, the ink pad
+// and the print. The hand puzzle (interface 159, rocko_brasshand) that makes rocko_harry_fixed_hand
+// is NOT built: its pieces must be shown rotated and no way to do that from the server was found.
+// Sources: the wiki's quest transcript and walkthrough; cache 786 (objs 13380-13395, npc 7857,
+// varbits 4816 and 4822).
+// No source found: the 2011 wording, any message of taking a hand apart, and which broken hand
+// holds which piece.
+
+[opnpc1,brass_hand_harry_7857]
+if (%rocko_quest < ^rocko_ralph_told | %rocko_quest = ^rocko_complete) {
+    return;
+}
+if (%rocko_harry_quest = 0) {
+    if (inv_total(inv, rocko_harry_introduction) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Harry, I have a letter of introduction from Bill Teach.");
+    ~chatnpc("<p,neutral>Hmmm, let me see that.");
+    ~mesbox("Harry reads the letter and then slides it into his jacket.");
+    ~chatnpc("<p,neutral>Mr. Teach says you are a good pirate, <displayname>, and a friend of Mr. Teach is a friend of mine.");
+    ~chatplayer("<p,neutral>I need to get your mark.");
+    ~chatnpc("<p,neutral>My mark? Then I take it that the rumour I heard about 'rum' interruption was true?");
+    ~chatplayer("<p,neutral>I'm not sure what you heard, but I am confident that Rabid Jack is behind it.");
+    ~chatnpc("<p,neutral>Listen, <displayname>: a word of advice. If you say that name around me again, I'll have you stuffed down a cannon and fired at a brick wall!");
+    ~chatplayer("<p,neutral>Okay, I'm sorry!");
+    ~chatnpc("<p,neutral>Well, regardless, I can't really help you, as I can't sign anything with this hand. I would normally just print my palm on a piece of paper, but Smith is behind on spares and I don't want to ruin this one. How handy are you with a hammer?");
+    ~chatplayer("<p,neutral>Well, I am pretty good at Smithing. Why do you ask?");
+    ~chatnpc("<p,neutral>Well, I have a handful of old hands that you can cobble together into a spare. Then you can use that to make my mark. There you go. They should come apart quite easily. You will need a hammer and 2 rolls of bronze wire to put it back together again.");
+    inv_del(inv, rocko_harry_introduction, 1);
+    %rocko_harry_quest = ^rocko_harry_mending;
+    ~rocko_harry_broken_hands;
+    return;
+}
+if (%rocko_harry_quest = ^rocko_harry_mending) {
+    if (inv_total(inv, rocko_harry_fixed_hand) = 0) {
+        ~rocko_harry_broken_hands;
+        return;
+    }
+    ~chatplayer("<p,neutral>Here is the hand, Harry.");
+    ~chatnpc("<p,neutral>That was quick. Here is the ink pad and paper I generally use.");
+    ~rocko_give(rocko_harry_ink_pad);
+    ~rocko_give(rocko_harry_paper);
+    %rocko_harry_quest = ^rocko_harry_printing;
+    return;
+}
+if (%rocko_harry_quest = ^rocko_harry_printing & inv_total(inv, rocko_harry_mark) > 0) {
+    ~chatplayer("<p,neutral>Here is the mark I made, Harry.");
+    ~chatnpc("<p,neutral>Hmmm. Let me take a look at that.");
+    ~mesbox("Harry peers at the mark.");
+    ~chatnpc("<p,neutral>That'll do, <displayname>. Young Ralph will certainly take that as my mark. I wish you well on getting it to him.");
+    ~chatplayer("<p,neutral>Thank you.");
+    %rocko_harry_quest = ^rocko_harry_done;
+    %rocko_harry_seen_mark = 1;
+    return;
+}
+// Lost tools for the print are given again without a word: no source found for how.
+if (~obj_gettotal(rocko_harry_mark) = 0) {
+    if (~obj_gettotal(rocko_harry_fixed_hand) = 0 & ~obj_gettotal(rocko_harry_inky_hand) = 0) {
+        ~rocko_give(rocko_harry_fixed_hand);
+    }
+    if (~obj_gettotal(rocko_harry_ink_pad) = 0) {
+        ~rocko_give(rocko_harry_ink_pad);
+    }
+    if (~obj_gettotal(rocko_harry_paper) = 0) {
+        ~rocko_give(rocko_harry_paper);
+    }
+}
+
+// The five broken hands, or those whose piece the player no longer has.
+[proc,rocko_harry_broken_hands]
+if (~obj_gettotal(rocko_harry_hand_a) = 0 & ~obj_gettotal(rocko_harry_fingers) = 0) {
+    ~rocko_give(rocko_harry_hand_a);
+}
+if (~obj_gettotal(rocko_harry_hand_b) = 0 & ~obj_gettotal(rocko_harry_thumb) = 0) {
+    ~rocko_give(rocko_harry_hand_b);
+}
+if (~obj_gettotal(rocko_harry_hand_c) = 0 & ~obj_gettotal(rocko_harry_hand) = 0) {
+    ~rocko_give(rocko_harry_hand_c);
+}
+if (~obj_gettotal(rocko_harry_hand_d) = 0 & ~obj_gettotal(rocko_harry_wrist) = 0) {
+    ~rocko_give(rocko_harry_hand_d);
+}
+if (~obj_gettotal(rocko_harry_hand_e) = 0 & ~obj_gettotal(rocko_harry_brace) = 0) {
+    ~rocko_give(rocko_harry_hand_e);
+}
+
+[opheld1,rocko_harry_hand_a] ~rocko_harry_take_apart(rocko_harry_fingers);
+[opheld1,rocko_harry_hand_b] ~rocko_harry_take_apart(rocko_harry_thumb);
+[opheld1,rocko_harry_hand_c] ~rocko_harry_take_apart(rocko_harry_hand);
+[opheld1,rocko_harry_hand_d] ~rocko_harry_take_apart(rocko_harry_wrist);
+[opheld1,rocko_harry_hand_e] ~rocko_harry_take_apart(rocko_harry_brace);
+
+[proc,rocko_harry_take_apart](obj $piece)
+inv_delslot(inv, last_slot);
+inv_add(inv, $piece, 1);
+
+[opheldu,rocko_harry_ink_pad] ~rocko_harry_print(last_item, last_useitem);
+[opheldu,rocko_harry_inky_hand] ~rocko_harry_print(last_item, last_useitem);
+[opheldu,rocko_harry_fixed_hand] ~rocko_harry_print(last_item, last_useitem);
+[opheldu,rocko_harry_paper] ~rocko_harry_print(last_item, last_useitem);
+
+[proc,rocko_harry_print](obj $a, obj $b)
+if (~rocko_pair($a, $b, rocko_harry_fixed_hand, rocko_harry_ink_pad) = true) {
+    inv_del(inv, rocko_harry_fixed_hand, 1);
+    inv_add(inv, rocko_harry_inky_hand, 1);
+    return;
+}
+if (~rocko_pair($a, $b, rocko_harry_inky_hand, rocko_harry_paper) = true) {
+    ~rocko_swap(rocko_harry_inky_hand, rocko_harry_paper, rocko_harry_mark);
+    ~mesbox("You press the hand into the ink pad. You make the mark of a brass hand on the paper. While you can use it now, it's only polite to show it to Harry first.");
+    return;
+}
+~displaymessage(^dm_default);

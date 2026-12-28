@@ -29,6 +29,9 @@ if (%rocko_quest = ^rocko_not_started) {
 if (%rocko_quest = ^rocko_complete) {
     return;
 }
+if (%rocko_quest >= ^rocko_ralph_told) {
+    @rocko_teach_task;
+}
 ~chatplayer("<p,neutral>So, can you at least hint at what is going on?");
 ~chatnpc("<p,neutral>I wish I could, but an oath is an oath. All I can say is yer better off goin' to the Rimmington Customs Office and trying te see Young Ralph there.");
 
