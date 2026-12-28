@@ -269,7 +269,7 @@ fn login_at_cyreg(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient 
 }
 
 /// Right-click Row on the Mort'ton rowboat (OPLOC2) at its tile.
-fn row_boat(engine: &mut Engine, client: &mut HarnessClient) {
+fn row_boat(engine: &mut Engine, client: &mut HarnessClient) -> String {
     let loc = *engine.cache.locs.debugnames.get("route_rowboat_mortton").expect("loc");
     let mut p = ClientPacket::new();
     p.p2_alt1(loc.int())
@@ -277,10 +277,13 @@ fn row_boat(engine: &mut Engine, client: &mut HarnessClient) {
         .p2_alt2(3284)
         .p2_alt3(3523);
     client.send(ClientProt::OpLoc2, &p.finish());
+    let talk = converse(engine, client, &[], 30);
     for _ in 0..60 {
         engine.tick();
         client.packets();
     }
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    format!("{:?} at {},{},{} {:?}", talk.texts, c.x(), c.y(), c.z(), engine.script_errors.take())
 }
 
 #[test]
@@ -332,8 +335,8 @@ fn myreque_cyreg_answers_boat_and_fare() {
 
         // With it, ten coins are paid and the Hollows are reached.
         give(engine, &client, 8, "silver_sickle_blessed", 1);
-        row_boat(engine, &mut client);
-        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows");
+        let seen = row_boat(engine, &mut client);
+        assert_eq!(get(engine, &client, "routequest"), 25, "entered the Hollows: {seen}");
         assert_eq!(held(engine, &client, "coins"), 90, "10 coins fare");
         assert!(engine.script_errors.take().is_empty(), "no script errors");
     });
@@ -623,7 +626,7 @@ fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
 
 /// Squeeze past the stalagmite (OPLOC2) at (3492, 9824) with level 25 Agility.
 fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
-    engine.harness_add_xp(client.pid, 16, 80_000);
+    engine.harness_add_xp(client.pid, 16, 200_000);
     let loc = *engine
         .cache
         .locs
@@ -641,7 +644,7 @@ fn squeeze_in(engine: &mut Engine, client: &mut HarnessClient) {
         }
         client.packets();
         let mut p = ClientPacket::new();
-        p.p2_alt1(loc.int()).p1_alt2(0).p2_alt2(x as i32).p2_alt3(z as i32);
+        p.p2_alt1(loc.int()).p1_alt2(0).p2_alt2(z as i32).p2_alt3(x as i32);
         client.send(ClientProt::OpLoc2, &p.finish());
         let convo = converse(engine, client, &[], 30);
         for _ in 0..10 {
