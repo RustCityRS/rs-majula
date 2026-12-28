@@ -37,6 +37,12 @@ if (last_useitem = eaglepeak_metal_feather & %eaglepeak_quest = ^eagles_peak_fou
     ~eagles_peak_set_progress(^eagles_peak_shout);
 }
 
+// Inspect (op2): the 2006 message (Sal's Realm, quests/EaglesPeak screenshot rockmatch.png).
+[oploc2,eaglepeak_entrance_cave_multi]
+if (%eaglepeak_quest < ^eagles_peak_shout) {
+    ~mesbox("This area of rock doesn't quite seem to match the rest of the cliff face. There appears to be a thin vertical slot in the middle of the rock, with what appears to be a carving of a feather above it.");
+}
+
 [oploc1,eaglepeak_entrance_cave_multi]
 if (%eaglepeak_quest >= ^eagles_peak_shout) {
     p_telejump(^eagles_peak_cave_start);

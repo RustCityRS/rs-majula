@@ -15,18 +15,44 @@
 // Derived: the map has one heap each of spawn1 (41,11) and spawn2 (47,15) between the pedestal (27,9)
 // and the opening (50,22), the rest are decoys, so the trail runs pedestal, spawn1, spawn2, opening:
 // the tracking value is 1 once the trail is started, 2 past spawn1 and 3 past spawn2.
-// No source found: the tracking values and trail-piece tiles (the trail's pieces are not placed in
-// the map, so no footprints are drawn), any message here (none are written), what a wrong heap
-// does (nothing), the tile it stands on (ours: a free one near the player), the kebbit's life points, attack and defence beyond its level 13, how long it
-// stays, and whether it drops the feather or the feather lies at the opening (ours: it drops it).
+// The kebbit (2011 wiki "Kebbit (Eagles' Peak)", rev 4290682, and "Silver feather", rev 4295919): it
+// "can only be fought once", drops the silver feather and bones, and "inspecting the opening" gives
+// another feather to one who has lost it.
+// The footprints are the multilocs eaglpeak_trail_segment1-3, not placed in the map; they are put
+// up along each leg (eagles_peak_place_trail).
+// STAND-IN: the footprint tiles and angles, no source shows the route; straight pieces along each leg.
+// STAND-IN: the tracking values (4 = the kebbit beaten), no source; internal to us.
+// STAND-IN: the kebbit's spawn tile (a free one by the player) and how long it stays (500 ticks),
+// no source.
+// No source found: any message here (none are written) and what a wrong heap does (nothing).
 
 // The pedestal starts the trail for a Hunter 27 or over.
 [oploc1,eaglepeak_dungeon_pedestal_puzzle2]
 if (stat(hunter) < 27) {
     return;
 }
+~eagles_peak_place_trail;
 if (%eaglepeak_puzzle2_tracking = 0) {
     %eaglepeak_puzzle2_tracking = 1;
+}
+
+[proc,eagles_peak_place_trail]
+// pedestal (27,9) to the first heap (41,11)
+~eagles_peak_footprint(2_30_76_31_9, eaglpeak_trail_segment1, 1);
+~eagles_peak_footprint(2_30_76_35_10, eaglpeak_trail_segment1, 1);
+~eagles_peak_footprint(2_30_76_39_11, eaglpeak_trail_segment1, 1);
+// to the second heap (47,15)
+~eagles_peak_footprint(2_30_76_43_12, eaglpeak_trail_segment2, 1);
+~eagles_peak_footprint(2_30_76_45_13, eaglpeak_trail_segment2, 1);
+~eagles_peak_footprint(2_30_76_46_14, eaglpeak_trail_segment2, 1);
+// to the opening (50,22)
+~eagles_peak_footprint(2_30_76_48_17, eaglpeak_trail_segment3, 0);
+~eagles_peak_footprint(2_30_76_49_19, eaglpeak_trail_segment3, 0);
+~eagles_peak_footprint(2_30_76_50_21, eaglpeak_trail_segment3, 0);
+
+[proc,eagles_peak_footprint](coord $coord, loc $segment, int $angle)
+if (loc_find($coord, $segment) = false) {
+    loc_add($coord, $segment, $angle, grounddecor, 3000);
 }
 
 [oploc1,eaglepeak_hunting_trail_spawn1]
@@ -53,14 +79,24 @@ return;
 if (%eaglepeak_puzzle2_tracking < 3) {
     return;
 }
+if (%eaglepeak_puzzle2_tracking >= 4) {
+    if (inv_total(inv, eaglepeak_crystal_feather2) = 0 & %eaglepeak_eagledoor_feather2 = 0 & inv_freespace(inv) > 0) {
+        inv_add(inv, eaglepeak_crystal_feather2, 1);
+    }
+    return;
+}
 if (npc_find(coord, eaglepeak_uber_kebbit, 10, 0) = true) {
     return;
 }
 npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofsight), eaglepeak_uber_kebbit, 500);
 npc_setmode(opplayer2);
 
-// Killed: the silver feather.
+// Killed: the silver feather and bones.
 [ai_queue3,eaglepeak_uber_kebbit]
 // before npc_death, which removes the npc and its heroes
-obj_add(npc_coord, eaglepeak_crystal_feather2, 1, ^lootdrop_duration);
+if (npc_findhero = ^true) {
+    %eaglepeak_puzzle2_tracking = 4;
+    obj_add(npc_coord, eaglepeak_crystal_feather2, 1, ^lootdrop_duration);
+    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+}
 gosub(npc_death);

@@ -10,12 +10,13 @@
 // four winches in each of the corners, causing the net trap to break. The pedestal will fall down and
 // it is possible to take the bronze feather."
 // "Take the silver feather and put it in the door."
-// Cache: eaglepeak_crystal_feather1-3 are the bronze, silver and gold feathers (by their order),
-// eaglepeak_eagledoor_feather1-3 are bits 15, 16 and 17 of the door's status.
-// No source found: any message these show (none are written), whether the door takes its feather for
-// good (ours: it does, "put it in the door"), that the door needs no quest stage, how long the trap,
-// the lifted pedestal and the fallen pedestal stay before the room is reset, and the tile the
-// tunnel's Enter leads to (the exit and entrance tunnels are left out).
+// Cache 786 (obj names and the door's model colours): eaglepeak_crystal_feather1, 2 and 3 are the
+// gold, silver and bronze feathers, in door bits 15, 16 and 17 (eaglepeak_eagledoor_feather1-3).
+// The locked door's message: Sal's Realm 2006 (quests/EaglesPeak screenshot doorlocked.gif). The door
+// keeps the feathers put in it.
+// STAND-IN: the trap, lifted pedestal and fallen pedestal durations, no source.
+// STAND-IN: no quest stage is asked for at the door, no source.
+// STAND-IN: the landing tiles of the tunnels, no source (the exit and entrance tunnels are left out).
 
 // The three feathers go in the door: each sets its bit.
 [proc,eagles_peak_door_feather](obj $feather)
@@ -33,6 +34,7 @@ if ($feather = eaglepeak_crystal_feather1 & %eaglepeak_eagledoor_feather1 = 0) {
 // Open: all three bits set walks the player through (west to east or back), else it stays shut.
 [proc,eagles_peak_door_open]
 if (%eaglepeak_eagledoor_status < 7) {
+    ~mesbox("The door seems to be locked in place. There is an engraving of an eagle on the door. Three of the feathers illustrated in the engraving seem to be cut deeper than the others. It looks like they may once have contained some sort of decoration.");
     return;
 }
 def_coord $dest = loc_coord;
@@ -56,6 +58,11 @@ p_teleport($dest);
 // The room's pedestal: not placed in the map, so entering the room's square puts it up (a placed loc
 // goes after its duration; the next entry puts it back).
 [mapzone,0_30_76]
+~eagles_peak_place_trail;
+~eagles_peak_place_trap;
+@music_playbyregion(coord);
+
+[proc,eagles_peak_place_trap]
 if (loc_find(^eagles_peak_trap_coord, eaglepeak_net_trap_inactive) = true) {
     return;
 }
@@ -107,14 +114,14 @@ if (%eaglepeak_puzzle3_allwinches = 15 & loc_find(^eagles_peak_trap_coord, eagle
 [oploc1,eaglepeak_winch4]
 ~eagles_peak_winch(8);
 
-// The fallen pedestal gives the bronze feather (the first of the door's three).
+// The fallen pedestal gives the bronze feather.
 [oploc1,eaglepeak_dungeon_pedestal_puzzle3]
 if (%eaglepeak_puzzle3_allwinches < 15) {
     return;
 }
-if (inv_total(inv, eaglepeak_crystal_feather1) > 0 | %eaglepeak_eagledoor_feather1 = 1 | inv_freespace(inv) < 1) {
+if (inv_total(inv, eaglepeak_crystal_feather3) > 0 | %eaglepeak_eagledoor_feather3 = 1 | inv_freespace(inv) < 1) {
     return;
 }
-inv_add(inv, eaglepeak_crystal_feather1, 1);
+inv_add(inv, eaglepeak_crystal_feather3, 1);
 %eaglepeak_puzzle3_allwinches = 0;
 %eaglepeak_puzzle3_nettrap = 0;
