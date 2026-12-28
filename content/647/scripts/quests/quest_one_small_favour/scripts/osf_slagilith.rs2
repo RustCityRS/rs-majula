@@ -73,6 +73,10 @@ if (npc_findhero = ^false) {
 obj_add(npc_coord, uncut_ruby, 1, ^lootdrop_duration);
 obj_add(npc_coord, uncut_diamond, 1, ^lootdrop_duration);
 obj_add(npc_coord, adamantite_ore, 1, ^lootdrop_duration);
+// The varp is protected: the player's own queue writes it.
+queue(osf_slagilith_dead, 0, 0);
+
+[queue,osf_slagilith_dead]
 if (%one_small_favour = ^one_small_favour_scroll) {
     %one_small_favour = ^one_small_favour_slagilith_dead;
 }
