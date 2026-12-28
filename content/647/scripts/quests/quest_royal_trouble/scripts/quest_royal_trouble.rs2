@@ -1,68 +1,200 @@
-// Royal Trouble as of May 2011 (cache 786). Sources:
-//   T = runescape.wiki Transcript:Royal_Trouble (Wayback 2025-09-17; newer than 2011, so its Task
-//       System lines, treasury lines and crate hand-in are left out).
-//   W = the 2011 wiki, Royal Trouble (oldid=550654, 21 May 2011): the rewards.
-//   C = cache 786: quest 127 (royal_quest 10 to 30), questlist row 91, npcs misc_advisor_ghrim,
-//       misc_king_vargas, evq_queen_sigrid, obj royal_letter.
-// Built here: the start (Advisor Ghrim), the letter (Queen Sigrid), the finale (King Vargas).
+// Royal Trouble as of May 2011 (cache 786). Dialogue from recordings:
+//   R09 = https://youtu.be/uJf62k64c_E (2009-02-08, the whole quest)
+//   R11 = https://youtu.be/2IRkRYI1NdI (2011-07-31, the finale and scroll)
+//   R12 = https://youtu.be/Jlm6ftWh-KM (2012-04-16, the whole quest)
+//   R16 = https://youtu.be/hfoMi7-3qvM (2016-12-10, Queen Sigrid and the letter)
+//   W = the 2011 wiki, Royal Trouble (oldid=550654, 21 May 2011): rewards and requirements.
+//   C = cache 786: quest 127 (royal_quest 10 to 30), questlist row 91, the npcs and objs.
+// Built here: the start (Advisor Ghrim), King Vargas's briefing, Queen Sigrid taking the stolen
+// goods back, the finale. Not built: the investigations and the dungeon between them, so the
+// Heavy box cannot be got in play yet.
+// Chat expressions: not sourced, neutral throughout.
 
 [proc,royal_set_progress](int $stage)
 %royal_quest = $stage;
 ~send_quest_progress(^questlist_royal, %royal_quest, ^royal_complete);
 
 [queue,royal_quest_complete]
-inv_add(inv, coins, ^royal_reward_coins);
 stat_advance(agility, ^royal_reward_xp);
 stat_advance(slayer, ^royal_reward_xp);
 stat_advance(hitpoints, ^royal_reward_xp);
 ~royal_set_progress(^royal_complete);
 session_log(^log_adventure, "Quest complete: Royal Trouble");
-~send_quest_complete2(^questlist_royal, coins, 250, ^royal_questpoints, "You have completed Royal Trouble!", "1 Quest Point.|5,000 Agility, Slayer and Constitution XP.|20,000 coins.|Increased Miscellania resources.");
+// The scroll's lines and box as R11 shows them; its first reward line holds the points and coins.
+~send_quest_complete2(^questlist_royal, royal_box_afterquest, 250, ^royal_questpoints, "You have completed Royal Trouble!", "5000 Agility, Slayer and|Constitution XP|Increased resources from|Miscellania");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 QP, 20000 Coins");
 
-// Advisor Ghrim starts it (T, "Furious Penpals").
+// Advisor Ghrim starts it (R09, R12; the fifth option R11, R12). Throne of Miscellania is needed
+// to start (W; misc_quest 100 = done). Agility and Slayer 40 are needed to complete, not to start.
 [opnpc1,misc_advisor_ghrim]
-if (%royal_quest = ^royal_complete) {
+if (%royal_quest > ^royal_not_started) {
     ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
     return;
 }
-if (%royal_quest > ^royal_not_started) {
-    ~chatplayer("<p,neutral>What am I meant to be doing again?");
-    if (%royal_quest = ^royal_has_letter) {
-        ~chatnpc("<p,neutral>I believe there was a letter Queen Sigrid wanted you to deliver to King Vargas, your Royal Highness.");
-    } else {
-        ~chatnpc("<p,neutral>Dealing with all the little troubles that come up from time to time, your Royal Highness. Such as the predicament we are now in.");
-    }
+if (%misc_quest < 100) {
     return;
 }
 ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
-~chatnpc("<p,neutral>Interesting that you should ask that, Your Royal Highness. You see, the people are worried that war will break out again.");
+def_int $topic = ~p_choice5("How is the kingdom faring?", 1, "Has anything been happening in the kingdom recently?", 2, "How do I manage the kingdom?", 3, "What am I meant to be doing again?", 4, "About the Task System...", 5);
+// No source for the replies to the other four.
+if ($topic = 1) {
+    ~chatplayer("<p,neutral>How is the kingdom faring?");
+} else if ($topic = 2) {
+    @royal_ghrim_news;
+} else if ($topic = 3) {
+    ~chatplayer("<p,neutral>How do I manage the kingdom?");
+} else if ($topic = 4) {
+    ~chatplayer("<p,neutral>What am I meant to be doing again?");
+} else {
+    ~chatplayer("<p,neutral>About the Task System...");
+}
+
+[label,royal_ghrim_news]
+~chatplayer("<p,neutral>Has anything been happening in the kingdom recently?");
+~chatnpc("<p,neutral>Interesting that you should ask that, Your Royal Highness.");
+~chatnpc("<p,neutral>You see, the people are worried that war will break out again.");
+~chatnpc("<p,neutral>King Vargas has found himself with little to do now that you are the regent. He intended, at first, to return to adventuring.");
+~chatnpc("<p,neutral>Unfortunately, we still have not had the doors to the throne room enlarged so that he can leave...");
+~chatplayer("<p,neutral>So, what has he been doing?");
+~chatnpc("<p,neutral>He has been trying to rule once more, in your absence. However, he has once again quarrelled with the Queen of Etceteria.");
+~chatnpc("<p,neutral>The two of them have been writing letters to each other, threatening to raise armies and declare war on each other once more!");
+~chatplayer("<p,neutral>I see.");
 ~chatnpc("<p,neutral>Your Royal Highness, I suggest that you deal with this matter and reconcile the two of them again. Such a quarrel is not good for Miscellania.");
-def_int $go = ~p_choice2("Accept Quest", 1, "Not right now", 2);
+def_int $go = ~p_choice2("Very well, I'll sort it out.", 1, "No, I don't have the time at the moment.", 2);
 if ($go = 2) {
     ~chatplayer("<p,neutral>No, I don't have the time at the moment.");
-    ~chatnpc("<p,neutral>You are the regent of this kingdom, Your Royal Highness. I would urge you to reconsider. However, you are also a busy hero, and thus I understand your reluctance.");
     return;
 }
 ~chatplayer("<p,neutral>Very well, I'll sort it out.");
-~chatnpc("<p,neutral>Thank you, Your Royal Highness. I suggest you talk to the prince and princess to find out more about the situation.");
 ~royal_set_progress(^royal_started);
+~chatnpc("<p,neutral>Thank you, Your Royal Highness.");
+~chatnpc("<p,neutral>I suggest you talk to the prince and princess to find out more about the situation.");
+~chatnpc("<p,neutral><text_gender("Princess Astrid has been asking after you. She", "Prince Brand has been asking after you. He")> would very much like to see you once again.");
 
-// King Vargas ends it (T, "A Brighter Future").
 [opnpc1,misc_king_vargas]
+if (%royal_quest = ^royal_started) {
+    @royal_vargas_briefing;
+}
 if (%royal_quest = ^royal_has_letter) {
-    ~chatnpc("<p,neutral>How are your investigations going, <~get_viking_name>?");
-    ~chatplayer("<p,neutral>She gave me a letter for you, which she said was a formal apology.");
-    ~chatnpc("<p,neutral>Oh? Do you have this letter with you?");
-    if (inv_total(inv, royal_letter) = 0) {
-        ~chatplayer("<p,neutral>Er, I had it, but I seem to have lost it.");
-        ~chatnpc("<p,neutral>You'd better ask Sigrid to write you another one, then.");
-        return;
-    }
-    ~chatplayer("<p,neutral>Of course, Your Majesty. Here you are.");
-    inv_del(inv, royal_letter, 1);
-    ~chatnpc("<p,neutral>In the meantime, <~get_viking_name>, you have managed to avert a war and bring the culprits to light.");
-    ~chatnpc("<p,neutral>The kingdom of Miscellania will have to reward you for this.");
-    queue(royal_quest_complete, 0, 0);
+    @royal_vargas_finale;
+}
+
+// King Vargas's briefing (R09, R12). No stage of its own: none is sourced.
+[label,royal_vargas_briefing]
+~chatplayer("<p,neutral>Your Majesty.");
+~chatnpc("<p,neutral>What is it? You'll have to excuse me, I'm quite busy...");
+~chatplayer("<p,neutral>What are you busy with, Your Majesty?");
+~chatnpc("<p,neutral>Affairs of state, and so on.");
+~chatplayer("<p,neutral>I thought I was supposed to deal with those, once you appointed me Regent.");
+~chatnpc("<p,neutral>Well, there's not all that much for me to do these days, you see.");
+~chatnpc("<p,neutral>And though you do make a fine Regent, you cannot be here all the time.");
+~chatplayer("<p,neutral>So you're still helping to rule, Your Majesty?");
+~chatnpc("<p,neutral>In a manner of speaking.");
+~chatplayer("<p,neutral>These 'affairs of state' you're dealing with...");
+~chatplayer("<p,neutral>Would these involve starting a war with Queen Sigrid of Etceteria?");
+~chatnpc("<p,neutral>Not exactly...");
+~chatnpc("<p,neutral>Well, yes. Of course, Sigrid was the one who insulted me first.");
+~chatnpc("<p,neutral>And that's the least of the kingdom's problems at the moment.");
+~chatnpc("<p,neutral>Some of Frodi's barrels are missing, as are many of Magnus's crates. Leif also says he's had stacks of wood disappear.");
+~chatnpc("<p,neutral>Since you're the Regent, you should investigate what has happened to these missing resources.");
+def_int $go = ~p_choice2("Right away, Your Majesty.", 1, "I'm sorry, I have some other things to do.", 2);
+if ($go = 2) {
+    ~chatplayer("<p,neutral>I'm sorry, I have some other things to do.");
     return;
 }
-~chatnpc("<p,neutral>Do you have the missing goods with you, <~get_viking_name>?");
+~chatplayer("<p,neutral>Right away, Your Majesty.");
+~chatnpc("<p,neutral>I'm glad to see the kingdom in such capable hands.");
+~chatnpc("<p,neutral>All you need to do for the moment is to talk to the citizens of Miscellania, and find out what has been happening.");
+~chatnpc("<p,neutral>It might also be useful to interrogate the citizens of Etceteria to see what they know.");
+
+// The finale (R11, R09).
+[label,royal_vargas_finale]
+~chatnpc("<p,neutral>How are your investigations going, <~get_viking_name>?");
+~chatplayer("<p,neutral>I've found the people who took the goods from your citizens!");
+~chatnpc("<p,neutral>Those Etceterian soldiers?");
+~chatplayer("<p,neutral>They weren't Etceterian soldiers after all.");
+~chatplayer("<p,neutral>They were teenagers from Rellekka who were trying to prove themselves as adults, by starting a war and then bringing about peace.");
+~chatnpc("<p,neutral>Why didn't they just go through the trials as usual?");
+~chatnpc("<p,neutral>Unless they're the ones that the Council warned me about.");
+~chatnpc("<p,neutral>Apparently some of their young 'uns are impressively useless.");
+~chatnpc("<p,neutral>Still, I can't believe they'd start a war between Miscellania and Etceteria, just to show they were adults...");
+~chatnpc("<p,neutral>But at least you've found the missing goods. Do you have them with you?");
+~chatplayer("<p,neutral>I'm afraid not, Your Majesty. There were far too many for me to carry.");
+~chatnpc("<p,neutral>That's a pity.");
+~chatnpc("<p,neutral>We'll have to send people down to collect them later, then.");
+~chatplayer("<p,neutral>And I also spoke to Queen Sigrid of Etceteria.");
+~chatplayer("<p,neutral>She gave me a letter for you, which she said was a formal apology.");
+~chatnpc("<p,neutral>Oh? Do you have this letter with you?");
+// The lost-letter lines are not sourced.
+if (inv_total(inv, royal_letter) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>Of course, Your Majesty. Here you are.");
+inv_del(inv, royal_letter, 1);
+~chatnpc("<p,neutral>Let me see...");
+~chatnpc("<p,neutral>You defeated that sea snake? Sigrid seems rather impressed with that.");
+~chatnpc("<p,neutral>And the caverns underneath her palace are joined to ours, I see.");
+~chatnpc("<p,neutral>She thinks we should join forces to develop them for more houses.");
+~chatnpc("<p,neutral>Finally... hmm. That's not what I'd have expected from Sigrid.");
+~chatplayer("<p,neutral>What is it, Your Majesty?");
+~chatnpc("<p,neutral>She, erm, says if I weren't a yeti, she might want to get to know me better.");
+~chatnpc("<p,neutral>Since we're both warmongering fools, she thinks we'd get on well.");
+~chatnpc("<p,neutral>I suppose she has a point there.");
+~chatplayer("<p,neutral>Brand's suggestion worked, and I didn't even do anything.");
+~chatnpc("<p,neutral>What was that?");
+~chatplayer("<p,neutral>Nothing, Your Majesty.");
+~chatplayer("<p,neutral>Do you want me to give a reply to Queen Sigrid?");
+~chatnpc("<p,neutral>No, no. I'll think about it for a while.");
+~chatnpc("<p,neutral>Though I'd like to tell her I'm sorry for calling her a warmongering harpy.");
+~chatnpc("<p,neutral>In the meantime, <~get_viking_name>, you have managed to avert a war and bring the culprits to light.");
+~chatnpc("<p,neutral>The kingdom of Miscellania will have to reward you for this.");
+~chatnpc("<p,neutral>I hear that the Etceterians are also grateful for your help, and have pledged some of their resources.");
+~chatnpc("<p,neutral>You can talk to Ghrim to deal with those, just as before.");
+queue(royal_quest_complete, 0, 0);
+
+// Queen Sigrid in Etceteria takes the stolen goods back, pays and writes (R09, R12, R16; the
+// coins R09, R11, R12). The box is left empty (W).
+[opnpc1,misc_queen_sigrid]
+if (%royal_quest = ^royal_has_letter) {
+    // Another letter for a lost one (2011 wiki, Letter (Royal Trouble), oldid=540616). What she
+    // says as she writes it is not sourced.
+    if (inv_total(inv, royal_letter) = 0 & inv_total(bank, royal_letter) = 0) {
+        inv_add(inv, royal_letter, 1);
+    }
+    return;
+}
+if (%royal_quest ! ^royal_started | inv_total(inv, royal_box) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>Your Majesty!");
+~chatnpc("<p,neutral>What is it?");
+~chatplayer("<p,neutral>I've found out what caused all these problems.");
+~chatplayer("<p,neutral>A group of teenagers from Rellekka came to Etceteria to prove themselves as adults.");
+~chatplayer("<p,neutral>They said they tried to start a war, which they'd then stop, and be hailed as peacemakers.");
+~chatplayer("<p,neutral>They were the ones who disguised themselves as soldiers!");
+~chatnpc("<p,neutral>Hmm...");
+~chatnpc("<p,neutral>That explains what the citizens said about armies, I suppose.");
+~chatnpc("<p,neutral>But what about the items that went missing?");
+~chatplayer("<p,neutral>Well, there was a minor problem involving a sea snake...");
+~chatplayer("<p,neutral>But I dealt with it, and got the items back.");
+~chatnpc("<p,neutral>Finally, a ruler of Miscellania who's willing to do something for <text_gender("his", "her")> neighbours.");
+~chatnpc("<p,neutral>Do you have the items with you?");
+~chatplayer("<p,neutral>Yes, I have them with me.");
+~chatnpc("<p,neutral>Thank you, <~get_viking_name>. You've shown yourself to be an excellent diplomat and warrior - not a combination that comes naturally to many.");
+~chatnpc("<p,neutral>My citizens would like their items back, of course. One of my guards will deal with the items for you, and you will be provided with a suitable reward.");
+~chatnpc("<p,neutral>Finally... I have a letter that I would like you to give to Vargas. This war was a mistake, and I've made a formal apology.");
+if (inv_total(inv, royal_box) = 0) {
+    return;
+}
+inv_del(inv, royal_box, 1);
+inv_add(inv, royal_box_afterquest, 1);
+inv_add(inv, royal_letter, 1);
+inv_add(inv, coins, ^royal_reward_coins);
+~royal_set_progress(^royal_has_letter);
+~chatplayer("<p,neutral>I'll make sure to give it to him, Your Majesty.");
+~chatnpc("<p,neutral>Thank you for all your help, <~get_viking_name>. To show our gratitude, the woodcutters and other workers of Etceteria have pledged to add a proportion of what they produce to your treasury.");
+~chatnpc("<p,neutral>Now that you've finished giving these items back, please give my letter to Vargas.");
+
+// Reading the letter: her words and the letter's text are not sourced enough to build (R09, R16).
+[opheld1,royal_letter]
+~chatplayer("<p,neutral>I'm not sure I should be reading this...");
