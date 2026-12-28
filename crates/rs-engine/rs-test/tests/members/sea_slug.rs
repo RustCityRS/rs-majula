@@ -153,7 +153,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -185,7 +185,7 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
     client.send(ClientProt::IfButton1, &p.finish());
     let mut texts = Vec::new();
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
         texts.extend(settexts(&client.packets()));
     }
     engine.harness_close_modal(client.pid);
@@ -246,7 +246,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -324,7 +324,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut chat: Vec<String> = Vec::new();
     // Long enough for the server to walk the player to the target first.
     for _ in 0..40 {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
         chat.extend(
@@ -573,7 +573,7 @@ fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
         if coord(engine, client) == to {
             break;
         }
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     assert_eq!(coord(engine, client), to, "walked there");
