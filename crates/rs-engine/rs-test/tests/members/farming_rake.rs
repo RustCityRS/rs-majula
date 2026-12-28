@@ -11,7 +11,6 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
-
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
