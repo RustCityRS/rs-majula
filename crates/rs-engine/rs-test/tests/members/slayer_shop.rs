@@ -86,7 +86,7 @@ fn count(engine: &Engine, pid: Pid, inv: TypeId, name: &str) -> u32 {
 }
 
 /// The first spawn of `master`, if it has one.
-fn spawned(engine: &Engine, master: &str) -> Option<(Nid, u16, u16)> {
+fn spawned(engine: &Engine, master: &str) -> Option<(Nid, u16, u8, u16)> {
     let id = engine.cache.npcs.get_by_debugname(master).expect(master).id;
     engine
         .npc_list
@@ -98,18 +98,19 @@ fn spawned(engine: &Engine, master: &str) -> Option<(Nid, u16, u16)> {
             (
                 n.npc.uid.nid(),
                 n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.y(),
                 n.npc.pathing.coord.z(),
             )
         })
 }
 
-/// A level 3 player with `coins`, beside the npc at (x, z).
-fn customer(engine: &mut Engine, name: &str, x: u16, z: u16, coins: u32) -> HarnessClient {
+/// A level 3 player with `coins`, beside the npc at (x, level, z).
+fn customer(engine: &mut Engine, name: &str, x: u16, level: u8, z: u16, coins: u32) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
-        .find(|&(dx, dz)| rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .find(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
         .map(|(dx, dz)| {
             (
                 x.wrapping_add_signed(dx as i16),
@@ -117,7 +118,7 @@ fn customer(engine: &mut Engine, name: &str, x: u16, z: u16, coins: u32) -> Harn
             )
         })
         .unwrap_or((x + 1, z));
-    engine.harness_telejump(client.pid, sx, 0, sz);
+    engine.harness_telejump(client.pid, sx, level, sz);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let coin = obj(engine, "coins");
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -162,12 +163,12 @@ fn said(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
 #[test]
 fn trade_on_turael_sells_the_slayer_equipment() {
     runner::on_loaded_engine(|engine| {
-        let (nid, x, z) = ["turael", "turael_8461"]
+        let (nid, x, level, z) = ["turael", "turael_8461"]
             .iter()
             .find_map(|m| spawned(engine, m))
             .expect("Turael spawned");
         engine.harness_reset();
-        let mut client = customer(engine, "slayerbuyer", x, z, 1000);
+        let mut client = customer(engine, "slayerbuyer", x, level, z, 1000);
         let pid = client.pid;
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let shop = shop(engine);
@@ -240,18 +241,18 @@ fn trade_on_turael_sells_the_slayer_equipment() {
 #[test]
 fn trade_on_every_spawned_master_opens_the_same_shop() {
     runner::on_loaded_engine(|engine| {
-        let masters: Vec<(&str, Nid, u16, u16)> = MASTERS
+        let masters: Vec<(&str, Nid, u16, u8, u16)> = MASTERS
             .iter()
-            .filter_map(|m| spawned(engine, m).map(|(n, x, z)| (*m, n, x, z)))
+            .filter_map(|m| spawned(engine, m).map(|(n, x, level, z)| (*m, n, x, level, z)))
             .collect();
         assert!(!masters.is_empty(), "no master spawned");
         eprintln!(
             "spawned masters: {:?}",
             masters.iter().map(|m| m.0).collect::<Vec<_>>()
         );
-        for (i, (master, nid, x, z)) in masters.into_iter().enumerate() {
+        for (i, (master, nid, x, level, z)) in masters.into_iter().enumerate() {
             engine.harness_reset();
-            let mut client = customer(engine, &format!("slayershop{i}"), x, z, 0);
+            let mut client = customer(engine, &format!("slayershop{i}"), x, level, z, 0);
             // Sumona's multinpc hides her until `ics_little_var` (the low bits
             // of this varp) reaches 26.
             if master.starts_with("smki_sumona") {
