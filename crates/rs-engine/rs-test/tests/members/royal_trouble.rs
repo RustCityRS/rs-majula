@@ -414,7 +414,12 @@ fn the_quest_plays_from_start_to_reward() {
         loc(engine, c, "royal_cavewall_crack_fremenniks_out", at(0, 40, 160, 25, 21), None, &there(at(0, 40, 160, 25, 19)));
 
         // The sea snake.
-        loc(engine, c, "royal_cavewall_crack_seasnake_in", at(0, 40, 160, 57, 32), None, &there(at(0, 40, 160, 57, 34)));
+        // It attacks at once and the player hits back, walking: anywhere past the crack will do.
+        loc(engine, c, "royal_cavewall_crack_seasnake_in", at(0, 40, 160, 57, 32), None, &|e, c| {
+            let p = e.harness_player(c.pid).unwrap().pathing.coord;
+            let past = at(0, 40, 160, 57, 34).2;
+            (past..past + 8).contains(&p.z())
+        });
         let snake = npc_nid(engine, "royal_sea_snake_mother_smaller");
         let mut fell = None;
         for tick in 0..480 {
