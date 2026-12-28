@@ -1,6 +1,7 @@
 // The Mages of Zamorak's Talk-to. Wanted! (PR #323) has its own talk in a file at this same path:
 // when the two merge, keep these triggers and have its label jump to abyss_mage_varrock outside
 // the quest.
-[opnpc1,mage_of_zamorak_2261] @abyss_mage_varrock;
-[opnpc1,mage_of_zamorak] @abyss_mage_wilderness;
-[opnpc1,mage_of_zamorak_2259] @abyss_mage_wilderness;
+// The maps spawn the multinpcs npc_2260 (Varrock) and npc_2257 (Wilderness); the engine binds an
+// npc's triggers to that spawned type, not to the one varplayer_492 shows.
+[opnpc1,npc_2260] @abyss_mage_varrock;
+[opnpc1,npc_2257] @abyss_mage_wilderness;
