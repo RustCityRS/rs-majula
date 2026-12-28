@@ -123,7 +123,7 @@ fn talk_until(
         engine.harness_telejump(client.pid, sx, level, sz);
         settle(engine, client, 3);
         talk_to(client, nid);
-        let c = converse(engine, client, choices, 40);
+        converse(engine, client, choices, 40);
         settle(engine, client, 1);
         if engine.harness_player(client.pid).is_none() {
             panic!("player logged out");
@@ -629,7 +629,7 @@ fn a_wrong_incantation_changes_nothing() {
 /// Part 3: the gathering after the first ritual (stage 90 -> 100). 2013 wiki Transcript,
 /// revision 9602138, "Gathering the Members"; the steps are the 2011 wiki's (revision 553061).
 fn gatherer(engine: &mut Engine, name: &str, sigils: u32) -> HarnessClient {
-    let mut client = login(engine, name);
+    let client = login(engine, name);
     set_bit(engine, &client, "agrith_quest", 90);
     for slot in 0..sigils {
         put(engine, &client, "inv", slot as u16, "agrith_sigil");
@@ -735,7 +735,7 @@ fn tanya_dies_as_the_player_comes_out() {
         assert_eq!(get_bit(engine, &client, "agrith_convinced_dave"), 1);
         let held = count(engine, &client, "inv", "agrith_sigil");
         let sigil = obj_id(engine, "agrith_sigil");
-        client.op_obj(3, (42 << 6) + 30, (76 << 6) + 45, sigil);
+        client.op_obj(3, (42 << 6) + 31, (76 << 6) + 46, sigil);
         settle(engine, &mut client, 8);
         assert_eq!(count(engine, &client, "inv", "agrith_sigil"), held + 1, "Tanya's sigil");
     });

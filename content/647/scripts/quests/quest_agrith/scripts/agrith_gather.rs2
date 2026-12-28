@@ -22,9 +22,18 @@ if (%agrith_quest = ^agrith_backwards) {
     }
     mes("You see Tanya killed by ghosts!");
     // 2011 wiki: "take her sigil".
-    obj_add(^agrith_tanya_coord, agrith_sigil, 1, ^lootdrop_duration);
+    obj_add(^agrith_tanya_sigil_coord, agrith_sigil, 1, ^lootdrop_duration);
 }
-settimer(agrith_storm, 5);
+~agrith_storm_start;
+
+// Also on walking or logging into Uzer or the basement: the timer does not last over a logout.
+[proc,agrith_storm_start]
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_calm) {
+    settimer(agrith_storm, 5);
+}
+
+[mapzone,0_54_48]
+~agrith_storm_start;
 
 // Falling rocks in the basement and the sandstorm in Uzer: small hits now and then (2011 wiki). Unsourced:
 // the amount, the odds and the interval.
