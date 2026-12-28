@@ -140,7 +140,12 @@ fn talk(
     let nid = npc_near(engine, client, npc);
     talk_to(client, nid);
     let t = converse(engine, client, choices, 600);
-    assert!(t.unanswered.is_none(), "{:?} after {:?}", t.unanswered, t.texts);
+    assert!(
+        t.unanswered.is_none(),
+        "{:?} after {:?}",
+        t.unanswered,
+        t.texts
+    );
     t
 }
 
@@ -316,7 +321,8 @@ fn veldaban_wants_the_requirements() {
         assert!(
             t.messages
                 .iter()
-                .any(|m| m.contains("You do not meet the requirements to start : 'The Giant Dwarf'.")),
+                .any(|m| m
+                    .contains("You do not meet the requirements to start : 'The Giant Dwarf'.")),
             "{:?}",
             t.messages
         );
@@ -372,7 +378,12 @@ fn blasidar_takes_the_player_on_and_riki_waits() {
                 "Look a little harder please!",
             ],
         );
-        let t = talk(engine, &mut client, "dwarf_city_shop_sculpture_model_multi", &[]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_sculpture_model_multi",
+            &[],
+        );
         says(
             &t,
             &["Don't worry, I'll be back later with all those items!"],
@@ -581,8 +592,18 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
 
         // Without the librarian's word the bookcase gives nothing.
         stand_near(engine, &mut client, LADDER_BOOKCASE);
-        op_loc1(engine, &mut client, "dwarf_keldagrim_bookcase_ladder", LADDER_BOOKCASE, 25);
-        assert_eq!(held(engine, &client, "dwarf_library_book"), 0, "no word yet");
+        op_loc1(
+            engine,
+            &mut client,
+            "dwarf_keldagrim_bookcase_ladder",
+            LADDER_BOOKCASE,
+            25,
+        );
+        assert_eq!(
+            held(engine, &client, "dwarf_library_book"),
+            0,
+            "no word yet"
+        );
 
         // Vermundi sends the player to the library.
         stand_near(engine, &mut client, VERMUNDI);
@@ -592,7 +613,10 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
             "dwarf_city_shop_cloth_poor",
             &["Yes, I'm looking for some special clothes."],
         );
-        says(&t, &["Welcome to my clothes stall, can I help you with anything?"]);
+        says(
+            &t,
+            &["Welcome to my clothes stall, can I help you with anything?"],
+        );
 
         // The librarian names the book.
         stand_near(engine, &mut client, LIBRARIAN);
@@ -607,8 +631,19 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
 
         // The bookcase now gives the book.
         stand_near(engine, &mut client, LADDER_BOOKCASE);
-        let t = op_loc1(engine, &mut client, "dwarf_keldagrim_bookcase_ladder", LADDER_BOOKCASE, 25);
-        assert_eq!(held(engine, &client, "dwarf_library_book"), 1, "{:?}", t.messages);
+        let t = op_loc1(
+            engine,
+            &mut client,
+            "dwarf_keldagrim_bookcase_ladder",
+            LADDER_BOOKCASE,
+            25,
+        );
+        assert_eq!(
+            held(engine, &client, "dwarf_library_book"),
+            1,
+            "{:?}",
+            t.messages
+        );
         assert!(
             t.messages
                 .iter()
@@ -631,18 +666,43 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
         give(engine, &client, "logs", 1);
         give(engine, &client, "tinderbox", 1);
         stand_near(engine, &mut client, SPINNING_MACHINE);
-        use_on_loc(engine, &mut client, "coal", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
-        use_on_loc(engine, &mut client, "logs", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
+        use_on_loc(
+            engine,
+            &mut client,
+            "coal",
+            "dwarf_keldagrim_spinning_machine",
+            SPINNING_MACHINE,
+            6,
+        );
+        use_on_loc(
+            engine,
+            &mut client,
+            "logs",
+            "dwarf_keldagrim_spinning_machine",
+            SPINNING_MACHINE,
+            6,
+        );
         assert_eq!(held(engine, &client, "coal"), 0);
         assert_eq!(held(engine, &client, "logs"), 0);
         // The light can fail: try again.
         for _ in 0..40 {
-            use_on_loc(engine, &mut client, "tinderbox", "dwarf_keldagrim_spinning_machine", SPINNING_MACHINE, 6);
+            use_on_loc(
+                engine,
+                &mut client,
+                "tinderbox",
+                "dwarf_keldagrim_spinning_machine",
+                SPINNING_MACHINE,
+                6,
+            );
             if named_varp(engine, &client, "giantdwarf_clothes") & 0b10000 != 0 {
                 break;
             }
         }
-        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & 0b10000, 0, "lit");
+        assert_ne!(
+            named_varp(engine, &client, "giantdwarf_clothes") & 0b10000,
+            0,
+            "lit"
+        );
 
         // 200 coins for the clothes.
         give(engine, &client, "coins", 200);
@@ -651,7 +711,10 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
             engine,
             &mut client,
             "dwarf_city_shop_cloth_poor",
-            &["Yes, about those special clothes again...", "I'll pay, I'll pay."],
+            &[
+                "Yes, about those special clothes again...",
+                "I'll pay, I'll pay.",
+            ],
         );
         says(&t, &["Can I have those clothes now?"]);
         assert_eq!(held(engine, &client, "dwarf_clothes"), 1);
@@ -659,8 +722,16 @@ fn clothes_fit_for_a_king_from_the_book_to_riki() {
 
         // Riki wears them.
         stand_near(engine, &mut client, SCULPTOR);
-        let t = use_on_npc(engine, &mut client, "dwarf_clothes", "dwarf_city_shop_sculpture_model_multi");
-        says(&t, &["And look, I have some clothes as well!", "Thank... you."]);
+        let t = use_on_npc(
+            engine,
+            &mut client,
+            "dwarf_clothes",
+            "dwarf_city_shop_sculpture_model_multi",
+        );
+        says(
+            &t,
+            &["And look, I have some clothes as well!", "Thank... you."],
+        );
         assert_eq!(held(engine, &client, "dwarf_clothes"), 0);
         assert_eq!((varp(engine, &client) >> 11) & 0x7 & 2, 2, "torso");
         no_script_errors(engine, "clothes fit for a king");
@@ -672,7 +743,12 @@ const DROMUND: (u16, u16) = (2835, 10225);
 const RIGHT_BOOT: (u16, u16) = (2836, 10226);
 const LEFT_BOOT: (u16, u16) = (2841, 10226);
 
-fn take_boot(engine: &mut Engine, client: &mut HarnessClient, boot: &str, at: (u16, u16)) -> Conversation {
+fn take_boot(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    boot: &str,
+    at: (u16, u16),
+) -> Conversation {
     let o = id(engine, "obj", boot);
     client.op_obj(3, at.0, at.1, o);
     watch(engine, client, 6)
@@ -688,7 +764,9 @@ fn boots_fit_for_a_king_from_saro_to_riki() {
         stand_near(engine, &mut client, RIGHT_BOOT);
         let t = take_boot(engine, &mut client, "dwarf_perfect_right_boot", RIGHT_BOOT);
         assert!(
-            t.messages.iter().any(|m| m.contains("You do not need this boot.")),
+            t.messages
+                .iter()
+                .any(|m| m.contains("You do not need this boot.")),
             "{:?}",
             t.messages
         );
@@ -702,14 +780,25 @@ fn boots_fit_for_a_king_from_saro_to_riki() {
             "saro",
             &["Yes, I'm looking for a pair of special boots."],
         );
-        says(&t, &["Welcome to my store, human! Are you interested in buying anything?"]);
-        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & (1 << 5), 0, "saro talked");
+        says(
+            &t,
+            &["Welcome to my store, human! Are you interested in buying anything?"],
+        );
+        assert_ne!(
+            named_varp(engine, &client, "giantdwarf_clothes") & (1 << 5),
+            0,
+            "saro talked"
+        );
 
         // Dromund tells the player to get out.
         stand_near(engine, &mut client, DROMUND);
         let t = talk(engine, &mut client, "dwarf_city_excentric_dwarf", &[]);
         says(&t, &["You're trespassing, get out!"]);
-        assert_ne!(named_varp(engine, &client, "giantdwarf_clothes") & (1 << 6), 0, "dromund talked");
+        assert_ne!(
+            named_varp(engine, &client, "giantdwarf_clothes") & (1 << 6),
+            0,
+            "dromund talked"
+        );
 
         // The left boot comes off the table when his back is turned.
         stand_near(engine, &mut client, LEFT_BOOT);
@@ -720,7 +809,11 @@ fn boots_fit_for_a_king_from_saro_to_riki() {
             }
             settle(engine, &mut client, 3);
         }
-        assert_eq!(held(engine, &client, "dwarf_perfect_left_boot"), 1, "left boot");
+        assert_eq!(
+            held(engine, &client, "dwarf_perfect_left_boot"),
+            1,
+            "left boot"
+        );
 
         // The right boot by Telekinetic Grab.
         give(engine, &client, "lawrune", 1);
@@ -728,22 +821,41 @@ fn boots_fit_for_a_king_from_saro_to_riki() {
         stand_near(engine, &mut client, RIGHT_BOOT);
         let boot = id(engine, "obj", "dwarf_perfect_right_boot");
         for _ in 0..40 {
-            client.op_obj_t(RIGHT_BOOT.0, RIGHT_BOOT.1, boot, com("magic:sb16"), u16::MAX, TypeId::NULL);
+            client.op_obj_t(
+                RIGHT_BOOT.0,
+                RIGHT_BOOT.1,
+                boot,
+                com("magic:sb16"),
+                u16::MAX,
+                TypeId::NULL,
+            );
             watch(engine, &mut client, 8);
             if held(engine, &client, "dwarf_perfect_pair_of_boots") > 0 {
                 break;
             }
             settle(engine, &mut client, 3);
         }
-        assert_eq!(held(engine, &client, "dwarf_perfect_pair_of_boots"), 1, "the pair");
+        assert_eq!(
+            held(engine, &client, "dwarf_perfect_pair_of_boots"),
+            1,
+            "the pair"
+        );
         assert_eq!(held(engine, &client, "dwarf_perfect_left_boot"), 0);
         assert_eq!(held(engine, &client, "dwarf_perfect_right_boot"), 0);
         assert_ne!(varp(engine, &client) & (1 << 30), 0, "gotpair");
 
         // Riki wears them.
         stand_near(engine, &mut client, SCULPTOR);
-        let t = use_on_npc(engine, &mut client, "dwarf_perfect_pair_of_boots", "dwarf_city_shop_sculpture_model_multi");
-        says(&t, &["Here, I have these boots for you to wear.", "Thank... you."]);
+        let t = use_on_npc(
+            engine,
+            &mut client,
+            "dwarf_perfect_pair_of_boots",
+            "dwarf_city_shop_sculpture_model_multi",
+        );
+        says(
+            &t,
+            &["Here, I have these boots for you to wear.", "Thank... you."],
+        );
         assert_eq!(held(engine, &client, "dwarf_perfect_pair_of_boots"), 0);
         assert_eq!((varp(engine, &client) >> 11) & 0x7 & 1, 1, "boots");
         no_script_errors(engine, "boots fit for a king");
@@ -778,8 +890,16 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     settle(engine, client, 3);
 }
 
-fn use_on_obj(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) -> Conversation {
-    let (us, ts) = (slot_of(engine, client, used), slot_of(engine, client, target));
+fn use_on_obj(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    used: &str,
+    target: &str,
+) -> Conversation {
+    let (us, ts) = (
+        slot_of(engine, client, used),
+        slot_of(engine, client, target),
+    );
     let (u, t) = (id(engine, "obj", used), id(engine, "obj", target));
     client.if_button_t(BACKPACK, us as u16, u, BACKPACK, ts as u16, t);
     converse(engine, client, &[], 60)
@@ -815,8 +935,19 @@ fn an_axe_fit_for_a_king_by_the_librarian_and_reldo() {
         let mut client = login(engine, "gd_axe", ERRANDS, LIBRARIAN);
 
         go(engine, &mut client, "dwarf_city_shop_weapons");
-        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR, FOR_BLASIDAR, REPAIR]);
-        says(&t, &["Welcome, human, to the Quality Weapons Shop!", "Perhaps the librarian, just due east of here"]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_weapons",
+            &[PARTICULAR, FOR_BLASIDAR, REPAIR],
+        );
+        says(
+            &t,
+            &[
+                "Welcome, human, to the Quality Weapons Shop!",
+                "Perhaps the librarian, just due east of here",
+            ],
+        );
         assert_eq!(held(engine, &client, "dwarf_battleaxe_old"), 1);
         let t = wield(engine, &mut client, "dwarf_battleaxe_old");
         says(&t, &["it's almost a museum piece!"]);
@@ -835,16 +966,31 @@ fn an_axe_fit_for_a_king_by_the_librarian_and_reldo() {
         assert_eq!(held(engine, &client, "dwarf_battleaxe_sapphires"), 1);
 
         go(engine, &mut client, "dwarf_city_librarian");
-        let t = talk(engine, &mut client, "dwarf_city_librarian", &["Can you help me find an Imcando dwarf?"]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_librarian",
+            &["Can you help me find an Imcando dwarf?"],
+        );
         says(&t, &["Tell him Hugi the librarian sent you"]);
 
         go(engine, &mut client, "reldo_normal");
-        let t = talk(engine, &mut client, "reldo_normal", &["Hugi suggested I speak to you about Imcando dwarves."]);
+        let t = talk(
+            engine,
+            &mut client,
+            "reldo_normal",
+            &["Hugi suggested I speak to you about Imcando dwarves."],
+        );
         says(&t, &["They REALLY like redberry pie."]);
 
         go(engine, &mut client, "thurgo");
         give(engine, &client, "redberry_pie", 1);
-        let t = talk(engine, &mut client, "thurgo", &["Would you like some redberry pie?"]);
+        let t = talk(
+            engine,
+            &mut client,
+            "thurgo",
+            &["Would you like some redberry pie?"],
+        );
         says(&t, &["THAT was a good pie!"]);
         assert_eq!(held(engine, &client, "redberry_pie"), 0);
 
@@ -853,7 +999,12 @@ fn an_axe_fit_for_a_king_by_the_librarian_and_reldo() {
         let t = talk(engine, &mut client, "thurgo", &[ANCIENT]);
         says(&t, &["Did you get me a bar of iron?"]);
         give(engine, &client, "iron_bar", 1);
-        let t = talk(engine, &mut client, "thurgo", &[ANCIENT, "Explore the area before returning."]);
+        let t = talk(
+            engine,
+            &mut client,
+            "thurgo",
+            &[ANCIENT, "Explore the area before returning."],
+        );
         says(&t, &["good as new."]);
         assert_eq!(held(engine, &client, "iron_bar"), 0);
         assert_eq!(held(engine, &client, "dwarf_battleaxe_sapphires"), 0);
@@ -884,20 +1035,51 @@ fn a_knight_needs_no_pie_and_a_lost_axe_comes_back() {
             .unwrap()
             .vars
             .set(squire.g2(), VarValue::Int(7));
-        engine.harness_player_mut(client.pid).unwrap().stats.base_levels[SMITHING] = 99;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .stats
+            .base_levels[SMITHING] = 99;
 
         go(engine, &mut client, "dwarf_city_shop_weapons");
-        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR, FOR_BLASIDAR, REPAIR]);
-        says(&t, &["Clearly you are a master smith", "I know where I can find an Imcando dwarf!"]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_weapons",
+            &[PARTICULAR, FOR_BLASIDAR, REPAIR],
+        );
+        says(
+            &t,
+            &[
+                "Clearly you are a master smith",
+                "I know where I can find an Imcando dwarf!",
+            ],
+        );
         drop_all(engine, &client);
-        let t = talk(engine, &mut client, "dwarf_city_shop_weapons", &[PARTICULAR]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_shop_weapons",
+            &[PARTICULAR],
+        );
         says(&t, &["At least you are honest"]);
         assert_eq!(held(engine, &client, "dwarf_battleaxe_old"), 1);
 
         go(engine, &mut client, "thurgo");
         give(engine, &client, "iron_bar", 1);
-        let t = talk(engine, &mut client, "thurgo", &[ANCIENT, "Return to Keldagrim immediately."]);
-        says(&t, &["You make excellent redberry pies", "probably some sapphires that are missing"]);
+        let t = talk(
+            engine,
+            &mut client,
+            "thurgo",
+            &[ANCIENT, "Return to Keldagrim immediately."],
+        );
+        says(
+            &t,
+            &[
+                "You make excellent redberry pies",
+                "probably some sapphires that are missing",
+            ],
+        );
         assert_eq!(held(engine, &client, "dwarf_battleaxe_sharpened"), 1);
         settle(engine, &mut client, 10);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -933,8 +1115,19 @@ fn asked_for(engine: &Engine, t: &Conversation) -> (&'static str, u32) {
     let count: u32 = rest.split(' ').next().unwrap().parse().expect("a count");
     assert!((2..=5).contains(&count), "2 to 5: {line}");
     let name = [
-        "clay", "copper_ore", "tin_ore", "iron_ore", "silver_ore", "coal", "gold_ore",
-        "mithril_ore", "bronze_bar", "iron_bar", "silver_bar", "gold_bar", "mithril_bar",
+        "clay",
+        "copper_ore",
+        "tin_ore",
+        "iron_ore",
+        "silver_ore",
+        "coal",
+        "gold_ore",
+        "mithril_ore",
+        "bronze_bar",
+        "iron_bar",
+        "silver_bar",
+        "gold_bar",
+        "mithril_bar",
     ]
     .into_iter()
     .find(|n| {
@@ -952,18 +1145,34 @@ fn a_company_is_impressed_joined_and_supported() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "gdcompany", ALL_ITEMS, SCULPTOR);
         let t = talk(engine, &mut client, "dwarf_city_shop_sculpture", &[]);
-        says(&t, &["I still need to make the head.", "I'll build the statue up to the neck!"]);
+        says(
+            &t,
+            &[
+                "I still need to make the head.",
+                "I'll build the statue up to the neck!",
+            ],
+        );
         assert_eq!(stage(engine, &client), HEAD);
         let t = talk(engine, &mut client, "dwarf_city_shop_sculpture", &[]);
         says(&t, &["Any word from the Consortium yet?"]);
 
         go(engine, &mut client, "dwarf_city_director_purple_pewter");
-        let t = talk(engine, &mut client, "dwarf_city_director_purple_pewter", &[]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_director_purple_pewter",
+            &[],
+        );
         says(&t, &["go and see my secretary."]);
 
         let secretary = "dwarf_city_secretary_purple_pewter";
         go(engine, &mut client, secretary);
-        let t = talk(engine, &mut client, secretary, &["I need to speak to the director."]);
+        let t = talk(
+            engine,
+            &mut client,
+            secretary,
+            &["I need to speak to the director."],
+        );
         says(&t, &["And I would grant you such a request, why?"]);
         for done in 0..5 {
             drop_all(engine, &client);
@@ -992,7 +1201,12 @@ fn a_company_is_impressed_joined_and_supported() {
         go(engine, &mut client, director);
         for done in 0..3 {
             drop_all(engine, &client);
-            let t = talk(engine, &mut client, director, &["Do you have any more tasks for me?", TAKE]);
+            let t = talk(
+                engine,
+                &mut client,
+                director,
+                &["Do you have any more tasks for me?", TAKE],
+            );
             says(&t, &["I'm counting on you!"]);
             let (obj, count) = asked_for(engine, &t);
             for _ in 0..count {
@@ -1008,12 +1222,24 @@ fn a_company_is_impressed_joined_and_supported() {
                 ][done]],
             );
             assert_eq!(held(engine, &client, obj), 0, "the bars are handed over");
-            assert!(held(engine, &client, "coins") > 0, "paid for the director's task");
+            assert!(
+                held(engine, &client, "coins") > 0,
+                "paid for the director's task"
+            );
         }
 
-        let t = talk(engine, &mut client, director, &["I'd like to officially join your company."]);
+        let t = talk(
+            engine,
+            &mut client,
+            director,
+            &["I'd like to officially join your company."],
+        );
         says(&t, &["trusted associate", "I will not disappoint you!"]);
-        assert_eq!((varp(engine, &client) >> 19) & 15, 1, "giantdwarf_current_company");
+        assert_eq!(
+            (varp(engine, &client) >> 19) & 15,
+            1,
+            "giantdwarf_current_company"
+        );
         let t = talk(
             engine,
             &mut client,
@@ -1024,7 +1250,10 @@ fn a_company_is_impressed_joined_and_supported() {
                 "Yes! Long live the Purple Pewter!",
             ],
         );
-        says(&t, &["Hreidmar suggested that it should be one of us.", "Hurrah!"]);
+        says(
+            &t,
+            &["Hreidmar suggested that it should be one of us.", "Hurrah!"],
+        );
         assert_eq!(stage(engine, &client), SUPPORTING);
         no_script_errors(engine, "the companies");
     });
@@ -1037,20 +1266,60 @@ fn some_companies_will_not_have_the_player() {
         let head = (ALL_ITEMS & !0x7F) | HEAD;
         let red = "dwarf_city_secretary_red_axe_multi";
         let mut client = login(engine, "gdrefused", head, SCULPTOR);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after login: {:?}",
+            engine.script_errors.take()
+        );
         go(engine, &mut client, red);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after go red secretary: {:?}",
+            engine.script_errors.take()
+        );
         let t = talk(engine, &mut client, red, &[]);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after talk red secretary: {:?}",
+            engine.script_errors.take()
+        );
         says(&t, &["Don't bother me!"]);
         let director = "dwarf_city_director_red_axe_multi";
         go(engine, &mut client, director);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after go red director: {:?}",
+            engine.script_errors.take()
+        );
         let t = talk(engine, &mut client, director, &[]);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after talk red director: {:?}",
+            engine.script_errors.take()
+        );
         says(&t, &["I am conducting a meeting here, begone!"]);
         // A man who has not done the Fremennik Trials.
         let brown = "dwarf_city_secretary_brown_engine";
         go(engine, &mut client, brown);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after go brown: {:?}",
+            engine.script_errors.take()
+        );
         let t = talk(engine, &mut client, brown, &[]);
         assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
         let yellow = "dwarf_city_secretary_yellow_fortune";
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after talk brown: {:?}",
+            engine.script_errors.take()
+        );
         go(engine, &mut client, yellow);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone after go yellow: {:?}",
+            engine.script_errors.take()
+        );
         let t = talk(engine, &mut client, yellow, &[]);
         assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
         no_script_errors(engine, "the refusals");
