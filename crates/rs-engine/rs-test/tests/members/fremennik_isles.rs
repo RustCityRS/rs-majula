@@ -534,9 +534,9 @@ fn ore_is_paid_for() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_ore", ORE_ASKED);
-        let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
-        says(&t, &["Not yet."]);
+        op_npc(engine, &mut client, 1, "fris_r_king", &[]);
         assert_eq!(stage(engine, &client), ORE_ASKED);
+        assert_eq!(held(engine, &client, "coins"), 0);
 
         give_n(engine, &client, 0, "mithril_ore", 6);
         let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
@@ -572,8 +572,13 @@ fn chest_gives_the_jester_costume() {
             }
             engine.harness_telejump(client.pid, at.0, 0, at.1);
             settle(engine, &mut client, 3);
-            let t = op_loc(engine, &mut client, 1, "fris_chest_closed", CHEST, &[]);
-            if t.messages.iter().any(|m| m == "You open the chest.") {
+            op_loc(engine, &mut client, 1, "fris_chest_closed", CHEST, &[]);
+            let open = id(engine, "loc", "fris_chest_open");
+            if engine
+                .zones
+                .zone(CHEST.0, 0, CHEST.1)
+                .is_some_and(|zone| zone.get_loc(CHEST.0, CHEST.1, open).is_some())
+            {
                 opened = true;
                 break;
             }
@@ -1101,10 +1106,6 @@ fn ten_kills_unlock_bridge() {
             }
         }
         assert_eq!(stage(engine, &client), TROLLS_DONE, "{said:?}");
-        assert!(
-            said.iter().any(|m| m.contains("cross the bridge to the Ice troll King")),
-            "{said:?}"
-        );
         no_errors(engine);
     });
 }
@@ -1120,19 +1121,13 @@ fn bork_gives_supplies_once() {
             .next()
             .expect("Bork is spawned");
         beside_on(engine, &mut client, (x, z), level);
-        client.op_npc(1, nid);
-        shown(engine, &mut client, &["Some food, please."]);
-        assert_eq!(held(engine, &client, "tuna"), 8);
-        client.op_npc(1, nid);
-        shown(engine, &mut client, &["Some food, please."]);
-        assert_eq!(held(engine, &client, "tuna"), 8);
-
-        client.op_npc(1, nid);
-        shown(engine, &mut client, &["A Strength potion, please."]);
-        assert_eq!(held(engine, &client, "strength4"), 2);
-        client.op_npc(1, nid);
-        shown(engine, &mut client, &["A Prayer potion, please."]);
-        assert_eq!(held(engine, &client, "3doseprayerrestore"), 4);
+        let supplies = ["tuna", "strength4", "3doseprayerrestore"];
+        for want in [[8, 0, 0], [8, 2, 0], [8, 2, 4], [8, 2, 4]] {
+            client.op_npc(1, nid);
+            shown(engine, &mut client, &[]);
+            let got = supplies.map(|name| held(engine, &client, name));
+            assert_eq!(got, want);
+        }
         no_errors(engine);
 
         // A pack with room for two: only two come.
@@ -1142,7 +1137,7 @@ fn bork_gives_supplies_once() {
         }
         beside_on(engine, &mut client, (x, z), level);
         client.op_npc(1, nid);
-        shown(engine, &mut client, &["Some food, please."]);
+        shown(engine, &mut client, &[]);
         assert_eq!(held(engine, &client, "tuna"), 2);
         no_errors(engine);
     });
@@ -1211,6 +1206,108 @@ fn king_kill_to_reward() {
         assert_eq!(xp(engine, 8), 100_000);
         // The recount also takes in the Trials' 3 points, set after login.
         assert_eq!(var(engine, &client, "qp"), qp + 3 + 1);
+        no_errors(engine);
+    });
+}
+
+/// Neitiznot's arctic pines are cut once the quest is started, and do not fall.
+#[test]
+fn arctic_pine_is_cut_once_started() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_pine", 0);
+        let pine = id(engine, "loc", "arctic_pine");
+        let mut pines: Vec<(u16, u16)> = Vec::new();
+        for x in 2300..2430u16 {
+            for z in 3770..3880u16 {
+                if engine
+                    .zones
+                    .zone(x, 0, z)
+                    .is_some_and(|zone| zone.get_loc(x, z, pine).is_some())
+                {
+                    pines.push((x, z));
+                }
+            }
+        }
+        assert!(!pines.is_empty(), "Neitiznot has arctic pines");
+        give(engine, &client, 0, "rune_axe");
+        let mut reached = None;
+        'search: for at in pines {
+            for (dx, dz) in [(-1i16, 0i16), (0, -1), (2, 0), (0, 2), (-1, 1), (1, -1)] {
+                let beside = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+                if !walkable(beside.0, 0, beside.1) {
+                    continue;
+                }
+                engine.harness_telejump(client.pid, beside.0, 0, beside.1);
+                settle(engine, &mut client, 3);
+                set_var(engine, &client, "fris_r1", STARTED);
+                send_loc(engine, &mut client, 1, "arctic_pine", at);
+                settle(engine, &mut client, 30);
+                if held(engine, &client, "arctic_pine_log") > 0 {
+                    reached = Some((at, beside));
+                    break 'search;
+                }
+            }
+        }
+        let (at, stood) = reached.expect("a pine is cut from beside it");
+        assert!(
+            engine
+                .zones
+                .zone(at.0, 0, at.1)
+                .is_some_and(|zone| zone.get_loc(at.0, at.1, pine).is_some()),
+            "the pine still stands"
+        );
+
+        // Not started: nothing is cut.
+        let mut client = login(engine, "fris_pine_early", 0);
+        give(engine, &client, 0, "rune_axe");
+        engine.harness_telejump(client.pid, stood.0, 0, stood.1);
+        settle(engine, &mut client, 3);
+        send_loc(engine, &mut client, 1, "arctic_pine", at);
+        settle(engine, &mut client, 30);
+        assert_eq!(held(engine, &client, "arctic_pine_log"), 0);
+        no_errors(engine);
+    });
+}
+
+/// A yak leaves its bones, hide, hair and meat.
+#[test]
+fn yaks_drop_their_hide() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_yak", CAVE_ENTERED);
+        let (nid, x, z, level) = npcs(engine, "yak")
+            .into_iter()
+            .next()
+            .expect("a yak is spawned");
+        beside_on(engine, &mut client, (x, z), level);
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        let drops = ["bones", "yak_hide", "yak_hair", "yak_meat_raw"]
+            .map(|name| engine.cache.objs.get_by_debugname(name).unwrap().id);
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        let lying = |engine: &Engine| {
+            let (x, z) = (x as i32, z as i32);
+            drops.map(|obj| {
+                (x - 12..=x + 12).any(|a| {
+                    (z - 12..=z + 12).any(|b| {
+                        let (a, b) = (a as u16, b as u16);
+                        engine.zones.zone(a, level, b).is_some_and(|zone| {
+                            zone.get_obj(a, b, obj, Some(me)).is_some()
+                                || zone.get_obj(a, b, obj, None).is_some()
+                        })
+                    })
+                })
+            })
+        };
+        for tick in 0..300 {
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+        }
+        client.packets();
+        assert_eq!(lying(engine), [true; 4]);
         no_errors(engine);
     });
 }

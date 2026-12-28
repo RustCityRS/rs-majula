@@ -1,67 +1,10 @@
 // The Fremennik Isles' journal, row 118 of the quest list (struct_629).
 // 2011's: cache 786 struct_629 param_845 "The Fremennik Isles".
-// No source found: every line of journal wording; each stage's line is our own, from the transcript's events.
+// No source found: any journal wording, so a stage shows no text. The completed marker is the one
+// every quest journal ends with.
 [label,questlist_fris]
-def_string $text;
-if (%fris_quest = ^fris_not_started) {
-    // No source found: our wording (transcript: Mord Gunnars asks the player to see King Sorvott).
-    $text = "@dbl@I can start this quest by speaking to @red@Mord Gunnars @dbl@or @red@Maria Gunnars@dbl@, the ferry crew at @red@Rellekka@dbl@.";
-} else if (%fris_quest = ^fris_started) {
-    $text = "@dbl@@red@Mord Gunnars @dbl@says the King of @red@Jatizso @dbl@has an important task for me, and will ferry me to him.";
-} else if (%fris_quest = ^fris_cat_wants_tuna) {
-    $text = "@dbl@King @red@Gjuki Sorvott IV @dbl@of @red@Jatizso @dbl@will not talk until his cat @red@Hrafn @dbl@has been fed some @red@raw tuna@dbl@.";
-} else if (%fris_quest = ^fris_cat_fed) {
-    $text = "@dbl@I fed @red@Hrafn @dbl@the tuna. The King's @red@Chancellor @dbl@is about to ask me for ore.";
-} else if (%fris_quest = ^fris_ore_asked) {
-    $text = "@dbl@The King's @red@Chancellor @dbl@wants @red@ore @dbl@for the Keldagrim merchants, and I can bring it to the @red@King@dbl@.";
-} else if (%fris_quest = ^fris_ore_paid) {
-    $text = "@dbl@The King wants me to spy on the Burgher of @red@Neitiznot@dbl@. I need the @red@jester's costume @dbl@from his chest, and to say the password '@red@free stuff please@dbl@' to @red@Slug Hemligssen@dbl@.";
-} else if (%fris_quest = ^fris_briefed) {
-    // No source found: our wording (transcript: Slug sends the player to entertain the Burgher dressed as a jester).
-    $text = "@dbl@@red@Slug Hemligssen @dbl@wants me to entertain the Burgher of @red@Neitiznot @dbl@dressed as a @red@jester@dbl@, wearing all four pieces of the costume with nothing in my hands, and to listen to what his council says.";
-} else if (%fris_quest = ^fris_entertained) {
-    $text = "@dbl@I have entertained the @red@Burgher @dbl@and listened to his council. I should give my report to @red@Slug Hemligssen@dbl@.";
-} else if (%fris_quest = ^fris_reported) {
-    $text = "@dbl@@red@Slug Hemligssen @dbl@paid me for my report. I should go along with whatever tasks the people of @red@Neitiznot @dbl@give me, starting with the @red@Burgher@dbl@, and not mention our arrangement.";
-} else if (%fris_quest = ^fris_rope_asked) {
-    $text = "@dbl@The Burgher's engineer, @red@Thakkrad Sigmundson@dbl@, needs @red@eight lengths of rope@dbl@. Rope is spun from @red@yak hair @dbl@on a spinning wheel.";
-} else if (%fris_quest = ^fris_logs_asked) {
-    $text = "@dbl@I gave @red@Thakkrad @dbl@the rope. He now needs @red@eight split arctic pine logs@dbl@, made by using arctic pine logs on a @red@woodcutting stump@dbl@. I should tell the @red@Burgher @dbl@when I have them.";
-} else if (%fris_quest = ^fris_bridges_asked) {
-    $text = "@dbl@I am to repair the @red@two bridges @dbl@to the northern isle of @red@Neitiznot@dbl@: each needs @red@four ropes@dbl@, @red@four split logs @dbl@and a @red@knife@dbl@. I should tell the @red@Burgher @dbl@when they are done.";
-} else if (%fris_quest = ^fris_tax_windows) {
-    // No source found: our wording (transcript: Thorkel's window tax instructions).
-    $text = "@dbl@King @red@Sorvott @dbl@has made me his tax collector. I must collect the @red@window tax@dbl@, @red@1000gp per window@dbl@, from the shopkeepers of @red@Jatizso@dbl@ into the @red@tax bag@dbl@, then report to the @red@King@dbl@.";
-} else if (%fris_quest = ^fris_tax_beards) {
-    // No source found: our wording (transcript: the King taxes facial hair).
-    $text = "@dbl@The King now wants a @red@facial hair tax@dbl@ of @red@1000gp @dbl@from @red@Keepa@dbl@, @red@Flosi@dbl@, @red@Raum@dbl@, @red@Hring @dbl@and @red@Skuli@dbl@. I should then report to the @red@King@dbl@.";
-// Stages 80-110: no source found for the journal wording, so it is ours.
-} else if (%fris_quest < ^fris_entertained2) {
-    $text = "@dbl@@red@Slug Hemligssen @dbl@wants me to entertain the @red@Burgher @dbl@dressed as a @red@jester @dbl@once more.";
-} else if (%fris_quest < ^fris_reported2) {
-    $text = "@dbl@I have entertained the @red@Burgher @dbl@again. I should give my second report to @red@Slug Hemligssen@dbl@.";
-} else if (%fris_quest < ^fris_decree_given) {
-    $text = "@dbl@@red@Slug Hemligssen @dbl@paid me. I should now collect the @red@Royal decree @dbl@from King @red@Sorvott@dbl@.";
-} else if (%fris_quest < ^fris_rites_armour) {
-    $text = "@dbl@I have the @red@Royal decree@dbl@. I should deliver it to the @red@Burgher@dbl@.";
-} else if (%fris_quest < ^fris_rites_shield) {
-    $text = "@dbl@For the warrior rites I need @red@yak-hide armour @dbl@crafted from hides cured by @red@Thakkrad Sigmundson@dbl@.";
-} else if (%fris_quest < ^fris_hunt_assigned) {
-    $text = "@dbl@For the warrior rites I now need a @red@Fremennik round shield@dbl@, made from two @red@arctic pine logs@dbl@, a @red@bronze nail@dbl@, a @red@hammer @dbl@and a @red@rope @dbl@at the @red@stump@dbl@.";
-} else if (%fris_quest = ^fris_hunt_assigned) {
-    // No source found: our wording (transcript: the Burgher sends the player to the caves to slay the Troll King).
-    $text = "@dbl@The @red@Burgher @dbl@asks me to lead his militia against the @red@Troll King @dbl@in the caves at the eastern end of the northern isle. I cannot take a @red@familiar @dbl@in.";
-} else if (%fris_quest = ^fris_cave_entered) {
-    // Wiki 557273 line 165: the journal tells how many kills are left; the wording is ours.
-    def_int $left = sub(10, ~fris_kills);
-    $text = "@dbl@I have joined the @red@honour guards @dbl@in the caves. I must kill @red@<tostring($left)> more ice trolls @dbl@before I can cross the bridge to the @red@Ice troll King@dbl@.";
-} else if (%fris_quest <= ^fris_king_slain) {
-    // No source found: our wording.
-    $text = "@dbl@I have slain ten ice trolls. I can now cross the bridge to the @red@Ice troll King@dbl@.";
-} else if (%fris_quest < ^fris_complete) {
-    $text = "@dbl@I repaired the bridges and the @red@Burgher @dbl@has asked me to find out what King @red@Sorvott @dbl@knows of his plan to raid the trolls.";
-} else {
-    // No source found: the completed journal.
+def_string $text = "";
+if (%fris_quest >= ^fris_complete) {
     $text = "@red@QUEST COMPLETE!";
 }
 ~quest_journal("The Fremennik Isles", $text);

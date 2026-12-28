@@ -2,13 +2,10 @@
 // 2011's: rs-majula-spec 647/quests/fremennik_isles.toml and the transcript (runescape.wiki
 // Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
 // changed after 2011-05), "One Small Favour", "Yet Another Favour" and "Down to Business".
-// No source found: any chathead expression (neutral); the Fremennik name, which no Trials script
-// stores, so the player's display name stands in; every stage value between 5 and 25; the ore
-// asked of each mining level (the wiki gives mithril at the high levels and 14,000 coins in all,
-// not the lower levels' ores or counts: tin at 1-29 for 6, coal at 30-54 for 7 are ours); the 5000
-// coins for tin and coal (the wiki only gives mithril's); the lines when the player still has no
-// tuna or ore; Hrafn's talk with a catspeak amulet (the transcript's lines are reused) and without
-// one (silent); the chest before the player has the costume's task (silent).
+// STAND-IN: chathead expressions (neutral) and the stage values 5 to 25: no source gives either.
+// No source found: the Fremennik name, which no Trials script stores, so the player's display name
+// stands in; Hrafn's talk without a catspeak amulet and the chest before the costume's task (both
+// silent).
 [opnpc1,fris_r_king]
 if (map_members = ^false) {
     mes(^mes_members_feature);
@@ -46,7 +43,6 @@ if (%fris_quest = ^fris_started) {
 if (%fris_quest = ^fris_cat_wants_tuna) {
     ~chatnpc("<p,neutral>Hello again, <displayname()>. Do you have a piece of raw tuna for Hrafn?");
     if (inv_total(inv, raw_tuna) = 0) {
-        ~chatplayer("<p,neutral>Not yet.");
         ~fris_tuna_advice;
         return;
     }
@@ -66,7 +62,6 @@ if (%fris_quest = ^fris_ore_asked) {
     def_obj $cert = oc_cert($ore);
     def_int $count = ~fris_ore_count;
     if (add(inv_total(inv, $ore), inv_total(inv, $cert)) < $count) {
-        ~chatplayer("<p,neutral>Not yet.");
         ~fris_ore_ask_details;
         return;
     }
@@ -78,9 +73,14 @@ if (%fris_quest = ^fris_ore_asked) {
     def_int $plain = min(inv_total(inv, $ore), $count);
     inv_del(inv, $ore, $plain);
     inv_del(inv, $cert, sub($count, $plain));
-    inv_add(inv, coins, 5000);
-    mes("Thorkel Silkbeard takes <tostring($count)> lumps of <lowercase(oc_name($ore))>.");
-    mes("Thorkel Silkbeard hands you 5000 coins.");
+    // STAND-IN: the pay for tin and coal, 2000 from RuneHQ (December 2011); mithril pays 5000.
+    def_int $pay = 2000;
+    if ($ore = mithril_ore) {
+        $pay = 5000;
+    }
+    inv_add(inv, coins, $pay);
+    mes("Thorkel Silkbeard takes <~fris_ore_word> lumps of <lowercase(oc_name($ore))>.");
+    mes("Thorkel Silkbeard hands you <tostring($pay)> coins.");
     ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you <displayname()>. If only our miners were as efficient as you.");
     %fris_quest = ^fris_ore_paid;
     ~chatnpc("<p,neutral>Right. Now let us get down to business, young <displayname()>. Let us hope we have no more interruptions.");
@@ -177,9 +177,10 @@ mes("You feed Hrafn the tuna.");
 %fris_quest = ^fris_ore_asked;
 
 [proc,fris_ore_ask_details]
-~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>We need <tostring(~fris_ore_count)> pieces of <lowercase(oc_name(~fris_ore_obj))> for Keldagrim's merchants. The entrance to our mines are to the north-east of the western gatehouse, outside the walls.");
+~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>We need <~fris_ore_word> pieces of <lowercase(oc_name(~fris_ore_obj))> for Keldagrim's merchants. The entrance to our mines are to the north-east of the western gatehouse, outside the walls.");
 
-// No source found: the ore for each mining level (see the header).
+// The ores and counts: tin 8, coal 7, mithril 6 (2011 wiki oldid 557273, RuneHQ, transcript).
+// STAND-IN: the Mining levels each ore is asked at (tin below 30, coal below 55): no source gives them.
 [proc,fris_ore_obj]()(obj)
 def_int $mining = stat_base(mining);
 if ($mining < 30) {
@@ -191,10 +192,24 @@ if ($mining < 55) {
 return(mithril_ore);
 
 [proc,fris_ore_count]()(int)
-if (stat_base(mining) >= 30 & stat_base(mining) < 55) {
+def_obj $ore = ~fris_ore_obj;
+if ($ore = tin_ore) {
+    return(8);
+}
+if ($ore = coal) {
     return(7);
 }
 return(6);
+
+[proc,fris_ore_word]()(string)
+def_int $count = ~fris_ore_count;
+if ($count = 8) {
+    return("eight");
+}
+if ($count = 7) {
+    return("seven");
+}
+return("six");
 
 [opnpcu,fris_r_kingscat]
 if (last_useitem = raw_tuna & %fris_quest = ^fris_cat_wants_tuna) {
@@ -210,11 +225,9 @@ if (last_useitem = raw_tuna & %fris_quest = ^fris_cat_wants_tuna) {
 if (inv_total(worn, ics_little_amulet_of_catspeak) = 0 & inv_total(worn, twocats_amuletofcatspeak) = 0) {
     return;
 }
-~chatplayer("<p,neutral>Hello, Hrafn.");
 ~chatnpc("<p,neutral>Behave yourself human! One shall behave as one likes.");
 
 [oploc1,fris_chest_closed]
-mes("You open the chest.");
 loc_change(fris_chest_open, 100);
 
 [oploc1,fris_chest_open]
@@ -223,7 +236,6 @@ if (%fris_quest < ^fris_ore_paid) {
 }
 def_int $choice = ~p_choice4("Take the jester's hat.", 1, "Take the jester's top.", 2, "Take the jester's tights.", 3, "Take the jester's boots.", 4);
 if (inv_freespace(inv) < 1) {
-    mes("You don't have enough inventory space.");
     return;
 }
 if ($choice = 1) {

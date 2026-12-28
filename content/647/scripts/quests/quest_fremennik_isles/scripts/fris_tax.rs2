@@ -38,7 +38,6 @@ if (%fris_quest = ^fris_bridges_done) {
     ~fris_tax_windows_advice;
     if (inv_freespace(inv) < 1) {
         // No source found: the bag when the inventory is full; the stage waits until there is room.
-        ~mesbox("You need a free inventory space to take the tax bag.");
         return;
     }
     inv_add(inv, frisd_taxbag_empty, 1);
@@ -110,7 +109,7 @@ return(add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcol
 %frisd_cook_taxcollected = 0;
 
 // The bag swaps with each payer: empty, light, normal, hefty, then bulging from four. Only a bag held is swapped.
-// No source found: the thresholds, and that the second round leaves the bag bulging.
+// STAND-IN: the bag's thresholds, one step per payer, and that the second round leaves the bag bulging.
 [proc,fris_bag_update]
 def_int $payers = add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_pub_taxcollected)), add(%frisd_fishmonger_taxcollected, %frisd_armourmerchant_taxcollected));
 def_obj $bag = frisd_taxbag_empty;

@@ -3,9 +3,9 @@
 // four split logs and a knife, Construction 20 and Agility 40) and the transcript ("Repairing the
 // Bridges"); cache 786's bridge locs frisb_bridge_3_s/_n and frisb_bridge_4_s/_n (op1 Walk-across,
 // op2 Repair), and varbits fris_m_b3 and fris_m_b4 that the broken and whole decks key on.
-// No source found: when the quest first lets the bridges be repaired (the stage the engineer asks
-// for it), what Repair does before that (nothing) and on a bridge already mended (nothing), the
-// lines when the player lacks a level or an item, the repair's animation and delay, whether the
+// STAND-IN: values no source gives: when the quest first lets the bridges be repaired (the stage the engineer asks
+// for it), what Repair does before that (nothing) and on a bridge already mended (nothing), any
+// line when the player lacks a level or an item (none is said), the repair's animation and delay, whether the
 // items are taken when the bridge is mended (they are: four rope and four split logs, the knife
 // stays), and what Walk-across does on a broken bridge (the loc's own movement is not changed here).
 [oploc2,frisb_bridge_3_s] @fris_repair_bridge_3;
@@ -35,15 +35,12 @@ if (~fris_bridge_ready = false) {
 
 [proc,fris_bridge_ready]()(boolean)
 if (stat_base(construction) < 20) {
-    mes("You need a Construction level of 20 to repair this bridge.");
     return(false);
 }
 if (stat_base(agility) < 40) {
-    mes("You need an Agility level of 40 to repair this bridge.");
     return(false);
 }
 if (inv_total(inv, knife) < 1 | inv_total(inv, rope) < 4 | inv_total(inv, arctic_pine_split) < 4) {
-    mes("You need four lengths of rope, four split logs and a knife to repair this bridge.");
     return(false);
 }
 return(true);
@@ -53,4 +50,3 @@ anim(human_woodcrafting_knife, 0);
 p_delay(2);
 inv_del(inv, rope, 4);
 inv_del(inv, arctic_pine_split, 4);
-mes("You repair the bridge.");

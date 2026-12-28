@@ -212,7 +212,9 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
         inv_add(inv, $product, 1);
         ~task_lumbridge_chopped($product, loc_coord);
     }
-    if (random($deplete_chance) = 0) {
+    // STAND-IN: the arctic pine's depletion and respawn: no source gives them and the cache has no stump
+    // for it, so it never falls.
+    if ($data ! arctic_pine_tree_table & random($deplete_chance) = 0) {
         $respawnrate = ~scale_by_playercount($respawnrate);
         loc_change(loc_param(next_loc_stage), $respawnrate);
         if ($data = normal_tree_table) {

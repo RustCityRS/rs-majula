@@ -6,15 +6,17 @@
 // Bridges" and "A Different Target"; the coins (1000, 1500, 1500), eight rope and eight split logs
 // are the spec's; cache 786's interface 506 (frisd_jestertask: the seven buttons) and varpbit
 // frisd_missiontype, and its animations, for the show.
-// No source found: any chathead expression (neutral); every stage value; the Fremennik name, which
+// STAND-IN: chathead expressions (neutral) and every stage value: no source gives either.
+// STAND-IN: the show's order, count, timing and animations (below): no source gives them.
+// No source found: the Fremennik name, which
 // no Trials script stores, so the player's display name stands in; the order, number and timing of
 // the show's controls (the cache gives the buttons and a 3-bit counter only: each of five
 // performances, by any button, has the guards speak the next two lines of their exchange over the
 // player's head, and the fifth ends the show; no camera is moved); which animation Dance and Bow
 // play (emote_dance and emote_bow); that the jester's pieces must be worn with both hands empty to
 // be let in (the transcript's Slug says so), and the silence of the guards when they are not; the
-// Burgher's and the engineer's lines to a player who has not the rope or logs (the player says
-// "Not yet.") and the Burgher's repeat, at the bridges stage, of his transcript's last line;
+// Burgher's and the engineer's line to a player who has not the rope or logs (none is said) and the
+// Burgher's repeat, at the bridges stage, of his transcript's last line;
 // whether the rope and logs are kept after being shown (the Burgher says to keep the rope, and
 // the bridges use them, so none are taken).
 
@@ -55,13 +57,13 @@ if (%fris_quest = ^fris_briefed) {
 if (%fris_quest = ^fris_reported) {
     ~chatnpc("<p,neutral>Hmmmm. Guard! Who is this outlander who has been brought before me?");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, this is the one who has been honoured with a Fremennik name. A rare honour indeed, for an outlander.");
-    ~chatnpc("<p,neutral>You jest! He doesn't look that impressive to me.");
+    ~chatnpc("<p,neutral>You jest! <text_gender("He", "She")> doesn't look that impressive to me.");
     ~chatplayer("<p,neutral>Ahem. I am indeed known as <displayname()> by those in Rellekka. If I am the one you seek, then how may I assist you?");
     ~chatnpc("<p,neutral>Well, I have sought an audience with you several days now. I have need for a courageous and valiant individual. One who will not flee at the sight of jest a few trolls.");
     ~chatplayer("<p,neutral>Ha! It is trolls that fear me! I am Fremennik!");
     ~chatnpc("<p,neutral>Ha! Well said! However, this is no jesting matter. Although a Fremennik name goes a great way towards my trust, I must ask that you prove your loyalty to me and my kinsfolk.");
-    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, surely that isn't necessary! Any <text_gender("man", "woman")> who has done the Trials of Manhood can be trusted.");
-    ~chatnpc("<p,neutral>Trust me Fridleif, I think in this case it is necessary. Anyway, there are many tasks that need to be done. Some of them are menial, and <displayname()> needs to show me that he can handle these as well as the ones that simply require bravery. We on Neitiznot are warriors, but we are not just warriors.");
+    ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, surely that isn't necessary! Anyone who has passed the Trials of Manhood can be trusted.");
+    ~chatnpc("<p,neutral>Trust me Fridleif, I think in this case it is necessary. Anyway, there are many tasks that need to be done. Some of them are menial, and <displayname()> needs to show me that <text_gender("he", "she")> can handle these as well as the ones that simply require bravery. We on Neitiznot are warriors, but we are not just warriors.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>I apologise for speaking out of turn. The Burgher is wise as always.");
     ~chatplayer("<p,neutral>I would be honoured to assist you and your tribe, Burgher Burowgar. Indeed I expected no less. This sort of thing seems to happen to me a lot.");
     ~chatnpc("<p,neutral>Good. Thakkrad, which tasks remain?");
@@ -89,11 +91,10 @@ if (%fris_quest = ^fris_reported) {
 if (%fris_quest = ^fris_logs_asked) {
     ~chatnpc("<p,neutral>Hello again; do you have the eight split logs that Thakkrad asked you to make?");
     if (inv_total(inv, arctic_pine_split) < 8) {
-        ~chatplayer("<p,neutral>Not yet.");
         return;
     }
     ~chatplayer("<p,neutral>I have them right here.");
-    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Mu, that was fast.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>My, that was fast.");
     ~chatnpc("<p,neutral><displayname()> has returned with the split logs you asked for. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts.");
     inv_add(inv, coins, 1500);
     mes("Thakkrad Sigmundson hands you 1500 coins.");
@@ -180,7 +181,6 @@ if (%fris_quest = ^fris_decree_given) {
 if (%fris_quest = ^fris_rites_armour) {
     ~chatnpc("<p,neutral>Have you completed your suit of yak armour?");
     if (~fris_has_yak_armour = false) {
-        ~chatplayer("<p,neutral>Not yet.");
         return;
     }
     ~chatplayer("<p,neutral>Thakkrad has helped me to complete the traditional armour of a Fremennik warrior.");
@@ -194,7 +194,6 @@ if (%fris_quest = ^fris_rites_armour) {
 if (%fris_quest = ^fris_rites_shield) {
     ~chatnpc("<p,neutral>Have you completed the final piece of your Fremennik garb?");
     if (inv_total(inv, fremmenik_round_shield) < 1 & inv_getobj(worn, ^wearpos_lhand) ! fremmenik_round_shield) {
-        ~chatplayer("<p,neutral>Not yet.");
         return;
     }
     ~chatplayer("<p,neutral>Fridleif has helped me to complete the traditional shield of the Fremennik warrior.");
@@ -236,7 +235,6 @@ if (%fris_quest ! ^fris_rope_asked) {
 }
 ~chatnpc("<p,neutral>Have you collected the eight pieces of rope we need yet?");
 if (inv_total(inv, rope) < 8) {
-    ~chatplayer("<p,neutral>Not yet.");
     return;
 }
 ~chatplayer("<p,neutral>I have them right here!");
@@ -357,13 +355,13 @@ if (%fris_quest = ^fris_slug2_briefed) {
 // No source for the replies to "no hide" or "other leather", and the menu that
 // holds "No thanks" is our choice.
 [label,fris_cure_hides]
-~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You will need to cull several yaks to obtain their hides; there is a fenced-in field to the west.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You will need to cull several yaks in order to craft yourself a suit of yak-hide armour. There is a fenced-in field to the west of the village where yaks roam freely. Once you have a few pieces of yak-hide, return to me and I shall cure them for you. Once cured, a normal needle and thread will be needed to craft the yak leather in the same way as any other leather.");
 if (inv_total(inv, yak_hide) < 1) {
     return;
 }
 ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>You are currently carrying yak-hide, are you not?");
 ~chatplayer("<p,neutral>How did you know that?");
-~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That aroma, outlander! Do you wish to get your hide cured?");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That aroma, outlander! It's very distinctive. So, do you wish to get your hide cured?");
 def_int $start = ~p_choice2("Cure my yak-hide, please.", 1, "No thanks, I'll be off then.", 2);
 if ($start = 2) {
     ~chatplayer("<p,neutral>No thanks, I'll be off then.");
