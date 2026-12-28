@@ -38,7 +38,7 @@ fn get(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 }
 
 fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[stat] as i32
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
 }
 
 /// Walk beside Vanstrom Klause (multi npc 2020 shows him until the ambush) and open his dialogue.
@@ -277,7 +277,7 @@ fn row_boat(engine: &mut Engine, client: &mut HarnessClient) {
         .p2_alt2(3284)
         .p2_alt3(3523);
     client.send(ClientProt::OpLoc2, &p.finish());
-    for _ in 0..40 {
+    for _ in 0..60 {
         engine.tick();
         client.packets();
     }
