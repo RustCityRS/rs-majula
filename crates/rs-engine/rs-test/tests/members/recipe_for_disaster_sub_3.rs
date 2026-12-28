@@ -100,7 +100,7 @@ fn feed_pete(engine: &mut Engine, client: &mut HarnessClient) {
 }
 
 fn xp(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[stat] as i32
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
 }
 
 /// With the cook's recipe learnt (stage 60) the fishcake frees Pete: the
@@ -765,7 +765,7 @@ fn a_giant_crab_gives_its_meat() {
             // The meat lies on the floor where the crab fell.
             let meat = obj(engine, "hundred_pirate_giant_crab_meat");
             if let Some((x, y, z)) = last {
-                if engine.zones.zone(x, y.into(), z).is_some_and(|zone| {
+                if engine.zones.zone(x, y, z).is_some_and(|zone| {
                     zone.objs.iter().any(|o| o.id() == meat)
                 }) {
                     got = true;
@@ -779,7 +779,7 @@ fn a_giant_crab_gives_its_meat() {
             engine.get_npc(nid).is_some(),
             engine.get_npc(nid).map(|n| n.npc.stats.levels[NpcStat::Hitpoints as usize]),
             engine.harness_player(client.pid).unwrap().stats.xp[0],
-            last.and_then(|(x, y, z)| engine.zones.zone(x, y.into(), z).map(|zone| zone
+            last.and_then(|(x, y, z)| engine.zones.zone(x, y, z).map(|zone| zone
                 .objs
                 .iter()
                 .map(|o| o.id().int())
@@ -892,7 +892,7 @@ fn kill_and_take(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, drop
         if let Some((x, y, z)) = last {
             if engine
                 .zones
-                .zone(x, y.into(), z)
+                .zone(x, y, z)
                 .is_some_and(|zone| zone.objs.iter().any(|o| o.id() == meat))
             {
                 take(engine, client, drop, (x, z));
@@ -1025,10 +1025,7 @@ fn the_whole_quest_from_start_to_pete() {
         // The pen: in through the door, a crab, out again.
         engine.harness_telejump(client.pid, 2974, 1, 9513);
         wait(engine, &mut client, 3);
-        let doorl = engine.cache.locs.get_by_debugname("pen_wall_doorl").unwrap().id;
-        client.op_loc(1, 2974, 9514, doorl);
-        converse(engine, &mut client, &[], 200);
-        wait(engine, &mut client, 6);
+        op_loc1(engine, &mut client, "pen_wall_doorl", (2974, 9514), 30);
         assert_eq!(coord_of(engine, &client), (2974, 9515, 1));
         let crab = beside(engine, &mut client, "hundred_pirate_giant_crab");
         kill_and_take(engine, &mut client, crab, "hundred_pirate_giant_crab_meat");
