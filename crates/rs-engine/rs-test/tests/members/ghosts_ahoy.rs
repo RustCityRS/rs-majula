@@ -19,10 +19,10 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const PRIESTPERIL: u16 = 302;
-const HAUNTED: u16 = 32;
+const PRIESTSTART: u16 = 107; // The Restless Ghost
 const AHOY_VARBITS_1: u16 = 408;
 const PRIESTPERIL_COMPLETE: i32 = 60;
-const HAUNTED_COMPLETE: i32 = 3;
+const PRIEST_COMPLETE: i32 = 5;
 const AGILITY: usize = 16;
 const COOKING: usize = 7;
 
@@ -76,7 +76,7 @@ fn player(engine: &mut Engine, npc: &str, met: bool, quest: i32, items: &[(&str,
         .collect();
     let p = engine.harness_player_mut(client.pid).unwrap();
     p.vars.set(PRIESTPERIL, VarValue::Int(if met { PRIESTPERIL_COMPLETE } else { 0 }));
-    p.vars.set(HAUNTED, VarValue::Int(if met { HAUNTED_COMPLETE } else { 0 }));
+    p.vars.set(PRIESTSTART, VarValue::Int(if met { PRIEST_COMPLETE } else { 0 }));
     p.vars.set(AHOY_VARBITS_1, VarValue::Int(quest << 28));
     let level = if met { 30 } else { 1 };
     for s in [AGILITY, COOKING] {
@@ -805,7 +805,7 @@ fn the_crone_enchants_the_amulet_and_the_command_completes_the_quest() {
         assert_eq!(questvar(engine, &client), 8);
         let p = engine.harness_player(client.pid).unwrap();
         assert_eq!(p.stats.xp[PRAYER] - xp, 24_000, "2,400 Prayer xp");
-        assert_eq!(p.vars.get(QP).as_int(), 4, "Priest in Peril, The Restless Ghost and 2 of this");
+        assert_eq!(p.vars.get(QP).as_int(), 5, "the tutorial, Priest in Peril, The Restless Ghost and 2 of this");
         assert_eq!(held(engine, &client, "ectophial"), 1);
 
         // Emptying it lands beside the Ectofuntus, where it refills.

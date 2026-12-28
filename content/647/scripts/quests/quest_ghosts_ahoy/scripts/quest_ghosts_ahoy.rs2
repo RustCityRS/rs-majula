@@ -73,7 +73,7 @@ switch_int (~p_choice2("Not Right Now", 1, "Accept Quest", 2)) {
 // The start requirements (struct_564): Priest in Peril, The Restless Ghost, Agility 25, Cooking 20.
 // The wiki gives the red message and a pop-up; the pop-up has no interface found, so the message
 // is sent as a game message.
-if (%priestperil < ^priestperil_complete | %haunted < ^haunted_complete | stat_base(agility) < ^ahoy_agility_req | stat_base(cooking) < ^ahoy_cooking_req) {
+if (%priestperil < ^priestperil_complete | %prieststart < ^priest_complete | stat_base(agility) < ^ahoy_agility_req | stat_base(cooking) < ^ahoy_cooking_req) {
     mes("<col=eb2f2f>You do not meet the requirements to start : 'Ghosts Ahoy'.</col>");
     return;
 }
