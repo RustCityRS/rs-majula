@@ -1,0 +1,53 @@
+// Desert Treasure, part 2: the level 95 Stranger who comes for a carried diamond. His lines are
+// the 2011 wiki's Transcript:Desert Treasure; his stats are by the config.
+
+[timer,desert_stranger]
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
+    cleartimer(desert_stranger);
+    return;
+}
+if (~desert_diamonds_carried = 0 | random(^desert_stranger_odds) ! 0) {
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 3, ^map_findsquare_lineofwalk);
+if (npc_find(coord, fourdiamonds_assasin, 15, 0) = false) {
+    npc_add($spot, fourdiamonds_assasin, ^desert_stranger_stays);
+    npc_say("Hand over the Diamond of <~desert_stranger_diamond>, or suffer!");
+    npc_setmode(opplayer2);
+}
+
+// The element of the first diamond carried.
+[proc,desert_stranger_diamond]()(string)
+if (inv_total(inv, fd_blood_diamond) > 0) {
+    return("Blood");
+}
+if (inv_total(inv, fd_icediamond) > 0) {
+    return("Ice");
+}
+if (inv_total(inv, fd_diamond_fire) > 0) {
+    return("Smoke");
+}
+return("Shadow");
+
+[opnpc2,fourdiamonds_assasin]
+if (%deserttreasure < ^desert_hunt) {
+    mes("He has no interest in fighting you.");
+    return;
+}
+@player_combat_start;
+
+[apnpc2,fourdiamonds_assasin]
+if (%deserttreasure < ^desert_hunt) {
+    mes("He has no interest in fighting you.");
+    return;
+}
+@player_combat_start_ap;
+
+[ai_queue3,fourdiamonds_assasin]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_stranger_slain, 0, 0);
+}
+
+[queue,desert_stranger_slain](int $unused)
+~chatplayer("<p,neutral>I wonder what that was all about?");

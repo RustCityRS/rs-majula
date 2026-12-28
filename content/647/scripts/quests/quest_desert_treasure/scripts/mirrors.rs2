@@ -1,0 +1,48 @@
+// Desert Treasure, part 2: Eblis's six scrying mirrors (l50_46). The message and the fade out and
+// in around the view are the 2011 wiki's; the six places are its quick guide's (oldid 528205).
+// STAND-IN: every camera tile and height, and which mirror shows which place (taken from each
+// mirror's side of the ring and the place's bearing from it): no source gives them.
+
+[oploc1,fd_mirror1]
+@desert_mirror(0_50_45_29_16);
+
+[oploc1,fd_mirror2]
+@desert_mirror(0_49_46_33_23);
+
+[oploc1,fd_mirror3]
+@desert_mirror(0_39_53_55_30);
+
+[oploc1,fd_mirror4]
+@desert_mirror(0_44_58_22_25);
+
+[oploc1,fd_mirror5]
+@desert_mirror(0_54_54_34_16);
+
+[oploc1,fd_mirror6]
+@desert_mirror(0_51_46_46_18);
+
+// The client draws only the map around the player, so he is taken there, south of the camera and
+// out of its sight, and brought back. A logout waits for the script to end.
+[label,desert_mirror](coord $view)
+def_coord $back = coord;
+mes("You gaze into the mirror...");
+minimap_toggle(2);
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_teleport(movecoord($view, 0, 0, -18));
+p_delay(1);
+cam_moveto(movecoord($view, 0, 0, -8), 1500, 100, 100);
+cam_lookat($view, 200, 100, 100);
+if_openoverlay(fade_from_black);
+p_delay(2);
+if_openoverlay(null);
+p_delay(^desert_mirror_hold);
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_teleport($back);
+cam_reset;
+p_delay(1);
+if_openoverlay(fade_from_black);
+p_delay(2);
+if_openoverlay(null);
+minimap_toggle(0);
