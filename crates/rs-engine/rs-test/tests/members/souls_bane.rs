@@ -813,3 +813,83 @@ fn tolna_room_cutscene_three_heads_then_human_tolna() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+const DEFENCE: usize = 1;
+const HITPOINTS: usize = 3;
+
+fn xp_of(engine: &Engine, client: &HarnessClient, stat: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[stat]
+}
+
+/// Back at the surface: the "Back at surface" transcript, then 1 quest point,
+/// 500 Defence and Constitution xp and 500 coins (the scroll of bTdKskMTWCg).
+#[test]
+fn surface_tolna_finishes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_surface", 6 | i32::MIN);
+        let qp = var(engine, &client, "qp");
+        let defence = xp_of(engine, &client, DEFENCE);
+        let hitpoints = xp_of(engine, &client, HITPOINTS);
+        let t = talk_near(engine, &mut client, "soulbane_tolna_multi", &[]);
+        says(
+            &t,
+            &[
+                "Hello Tolna.",
+                "What exactly happened to you down there?",
+                "At least we have a warning. Did you manage to retrieve anything?",
+                "Thanks. So what are you going to do now?",
+                "You're welcome to go down there and practice fighting any time.",
+                "You have completed A Soul's Bane!",
+            ],
+        );
+        assert_eq!(bits(engine, &client, "soulbane", 0, 5), 13, "complete");
+        assert_eq!(var(engine, &client, "qp"), qp + 1);
+        assert_eq!(xp_of(engine, &client, DEFENCE) - defence, 5000);
+        assert_eq!(xp_of(engine, &client, HITPOINTS) - hitpoints, 5000);
+        assert_eq!(held(engine, &client, "coins"), 500);
+        // Once only.
+        talk_near(engine, &mut client, "soulbane_tolna_multi", &[]);
+        assert_eq!(held(engine, &client, "coins"), 500);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+/// After the quest the rope leads to the Dungeon of Tolna, and its creatures drop nothing.
+#[test]
+fn after_the_quest_the_rift_is_the_dungeon_of_tolna() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "sb_after", 13 | i32::MIN);
+        rope_in(engine, &mut client);
+        assert_eq!(rift_top(engine, &client), (51 * 64 + 33, 153 * 64 + 30, 0), "beside the rope up");
+        let (nid, x, z, level) = npcs(engine, "soulbane_bear").into_iter().next().expect("a dungeon bear");
+        let at = [(-1i16, 0i16), (1, 0), (0, -1), (0, 1), (2, 0), (0, 2)]
+            .into_iter()
+            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+            .find(|&(x, z)| walkable(x, level, z))
+            .expect("a tile beside the bear");
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, &mut client, 2);
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        client.op_npc(2, nid);
+        let mut seen = Vec::new();
+        let mut died_at = (x, z);
+        for _ in 0..100 {
+            match npcs(engine, "soulbane_bear").into_iter().find(|n| n.0 == nid) {
+                Some((_, x, z, _)) => died_at = (x, z),
+                None => break,
+            }
+            messages(engine, &mut client, 1, &mut seen);
+        }
+        messages(engine, &mut client, 3, &mut seen);
+        let bones = id(engine, "obj", "bones");
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        let dropped = engine.zones.zone(died_at.0, level, died_at.1).is_some_and(|zone| {
+            zone.visible_objs(me, engine.clock)
+                .any(|o| o.id() == bones && o.is_at(died_at.0, died_at.1))
+        });
+        assert!(!dropped, "no drop");
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
