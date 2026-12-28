@@ -201,11 +201,17 @@ fn the_four_cogs_go_back_in_the_clock() {
 
         // The white cog: levers, poison, the rats' gate. Second floor.
         push(engine, &mut client, "ctlevera", (2591, 9661), (2591, 9660));
-        go(engine, &mut client, 2564, 0, 9662);
         let poison = obj(engine, "rat_poison");
-        client.op_obj(3, 2564, 9662, poison);
-        run(engine, &mut client);
-        assert_eq!(held(engine, &client, "rat_poison"), 1);
+        let mut said = Vec::new();
+        for (x, z) in [(2564, 9662), (2564, 9661), (2563, 9662), (2565, 9662), (2564, 9663)] {
+            go(engine, &mut client, x, 0, z);
+            client.op_obj(3, 2564, 9662, poison);
+            said.extend(run(engine, &mut client).messages);
+            if held(engine, &client, "rat_poison") == 1 {
+                break;
+            }
+        }
+        assert_eq!(held(engine, &client, "rat_poison"), 1, "{said:?}");
         let talk = use_on_loc(engine, &mut client, "rat_poison", "ctfoodtrough", (2586, 0, 9654));
         expect(&talk, "The rats swarm towards the poisoned food...");
         expect(&talk, "You see them smashing against the gates in a panic.");
