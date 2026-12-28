@@ -304,14 +304,50 @@ fn brain_quest_ending_shows_the_recorded_scroll() {
     });
 }
 
+/// Clicks the floor at (x, z) until the player stands there on `level`.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u16) {
+    for _ in 0..8 {
+        client.move_gameclick(x, z);
+        for _ in 0..40 {
+            engine.tick();
+        }
+        client.packets();
+        if coord(engine, client) == (x, level, z) {
+            return;
+        }
+    }
+    assert_eq!(coord(engine, client), (x, level, z), "walked");
+}
+
+/// Harmony's landing is inside the windmill: out by its door, on foot to the beached ship, up its
+/// ladder to the keg, and back to the monastery's front door.
 #[test]
-fn brain_quest_keg_from_the_ship_blows_the_door() {
+fn brain_quest_keg_walked_from_the_landing_blows_the_door() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let errors_before = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "brain_keg");
         set_varp(engine, &client, "brain_quest_var", 80);
-        jump(engine, &mut client, 3803, 0, 2873);
+        jump(engine, &mut client, 3785, 0, 2826);
+
+        walk(engine, &mut client, 3786, 0, 2822);
+        use_loc(
+            engine,
+            &mut client,
+            1,
+            "brain_mill_doubledoorl",
+            (3786, 2822),
+        );
+        for _ in 0..5 {
+            engine.tick();
+        }
+        assert_eq!(
+            coord(engine, &client),
+            (3786, 0, 2821),
+            "out of the windmill"
+        );
+
+        walk(engine, &mut client, 3803, 0, 2873);
         use_loc(
             engine,
             &mut client,
@@ -319,12 +355,16 @@ fn brain_quest_keg_from_the_ship_blows_the_door() {
             "brain_boat_loc_ladder_bottom",
             (3802, 2873),
         );
+        for _ in 0..3 {
+            engine.tick();
+        }
         assert_eq!(
             coord(engine, &client),
             (3803, 1, 2873),
             "up the ship's ladder"
         );
 
+        walk(engine, &mut client, 3800, 1, 2873);
         let deck = engine
             .cache
             .objs
@@ -332,14 +372,34 @@ fn brain_quest_keg_from_the_ship_blows_the_door() {
             .unwrap()
             .id;
         client.op_obj(3, 3799, 2873, deck);
-        converse(engine, &mut client, &[], 20);
+        for _ in 0..8 {
+            engine.tick();
+        }
+        client.packets();
         assert_eq!(
             held(engine, &client, "brain_inv_gun_powder_barrel"),
             1,
             "keg taken"
         );
 
-        jump(engine, &mut client, 3805, 0, 2842);
+        walk(engine, &mut client, 3803, 1, 2873);
+        use_loc(
+            engine,
+            &mut client,
+            1,
+            "brain_boat_loc_ladder_top",
+            (3802, 2873),
+        );
+        for _ in 0..3 {
+            engine.tick();
+        }
+        assert_eq!(
+            coord(engine, &client),
+            (3803, 0, 2873),
+            "down the ship's ladder"
+        );
+
+        walk(engine, &mut client, 3804, 0, 2844);
         let door = engine
             .cache
             .locs

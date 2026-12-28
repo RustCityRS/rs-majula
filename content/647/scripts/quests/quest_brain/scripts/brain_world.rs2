@@ -445,6 +445,13 @@ if (inv_freespace(inv) = 0) {
 obj_del;
 inv_add(inv, brain_inv_gun_powder_barrel, 1);
 
+// The windmill's double door: the Harmony landing is inside the mill, and nothing else opened it.
+[oploc1,brain_mill_doubledoorl]
+~open_and_close_door(loc_type, ~check_axis_locactive(coord), false);
+
+[oploc1,brain_mill_doubledoorr]
+~open_and_close_door(loc_type, ~check_axis_locactive(coord), false);
+
 // The ship's ladder. STAND-IN: the landing tile, beside the ladder.
 [oploc1,brain_boat_loc_ladder_bottom]
 p_arrivedelay;
