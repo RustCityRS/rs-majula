@@ -814,7 +814,10 @@ fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
                 break;
             }
             client.send(ClientProt::NoTimeout, &[]);
-            said.extend(converse(engine, &mut client, &[], 4).texts);
+            let talk = converse(engine, &mut client, &[], 4);
+            said.extend(talk.texts);
+            // A debug build tells the player of a script error.
+            said.extend(talk.messages);
             let Some(player) = engine.harness_player(client.pid) else {
                 panic!("logged out: {trail:?} {said:?} {:?}", engine.script_errors.take());
             };
@@ -939,7 +942,10 @@ fn myreque_way_out_and_the_stranger_complete_the_quest() {
         reach_npc(engine, &mut client, "multi_vanstrom_stranger_entity");
         let mut said = Vec::new();
         for _ in 0..60 {
-            said.extend(converse(engine, &mut client, &[], 4).texts);
+            let talk = converse(engine, &mut client, &[], 4);
+            said.extend(talk.texts);
+            // A debug build tells the player of a script error.
+            said.extend(talk.messages);
             if get(engine, &client, "routequest") == 105 {
                 break;
             }

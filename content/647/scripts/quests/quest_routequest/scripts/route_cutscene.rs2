@@ -42,8 +42,8 @@ npc_add(movecoord($roomcoords, -2, 0, -5), route_vanstrom_vampire_misty, 1000);
 npc_setmode(none);
 p_stopaction;
 
-cam_moveto(movecoord($roomcoords, 0, 0, 6), 500, 232, 1000);
-cam_lookat(movecoord($roomcoords, -1, 0, -5), 100, 232, 1000);
+cam_moveto(movecoord($roomcoords, 0, 0, 6), 500, 232, 100);
+cam_lookat(movecoord($roomcoords, -1, 0, -5), 100, 232, 100);
 
 npc_walk($vanstrom_coord);
 p_delay(4);
