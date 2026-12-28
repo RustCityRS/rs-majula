@@ -65,10 +65,8 @@ fn hold(engine: &mut Engine, client: &HarnessClient, items: &[(&str, u32)]) {
         .invs
         .get_mut(&inv)
         .unwrap();
-    let mut slot = 0;
-    for (o, n) in objs {
+    for (slot, (o, n)) in (0..).zip(objs) {
         backpack.set(slot, o, n);
-        slot += 1;
     }
 }
 
