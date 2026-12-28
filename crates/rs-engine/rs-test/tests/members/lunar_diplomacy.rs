@@ -3,7 +3,7 @@
 
 #![cfg(since_530)]
 
-use rs_util::Pid;
+use rs_util::{Nid, Pid};
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -24,7 +24,7 @@ const HERBLORE: usize = 15;
 
 static TURN: Mutex<()> = Mutex::new(());
 
-fn npc(engine: &Engine, name: &str) -> (u16, u16, u16) {
+fn npc(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     engine
         .npc_list
@@ -60,7 +60,7 @@ fn quest(engine: &Engine, pid: Pid) -> i32 {
 
 /// A player in Rellekka beside npc `name`, who meets (or, with `fit` false, misses Magic) the
 /// start's requirements.
-fn visitor(engine: &mut Engine, who: &str, name: &str, fit: bool) -> (HarnessClient, Pid) {
+fn visitor(engine: &mut Engine, who: &str, name: &str, fit: bool) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let (nid, x, z) = npc(engine, name);
     let client = engine.harness_login_returning(who).expect("login");
@@ -171,7 +171,7 @@ fn lokar_turns_away_a_player_whose_magic_is_too_low() {
 // ---- Part 2: the Lady Zay voyage (2013 transcript, rev 8495653) ----
 
 /// An npc of type `name` on map square (`sx`,`sz`): (nid, x, level, z).
-fn npc_in(engine: &Engine, name: &str, sx: u16, sz: u16) -> (u16, u16, u8, u16) {
+fn npc_in(engine: &Engine, name: &str, sx: u16, sz: u16) -> (Nid, u16, u8, u16) {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     engine
         .npc_list
@@ -235,7 +235,7 @@ fn varbit(engine: &Engine, pid: Pid, name: &str) -> i32 {
 }
 
 /// A player with the seal, on the Lady Zay at the cove, beside npc `name`, at quest stage `stage`.
-fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessClient, Pid) {
+fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let (nid, x, level, z) = npc_in(engine, name, 34, 59);
     let mut client = engine.harness_login_returning(who).expect("login");
@@ -251,7 +251,7 @@ fn aboard(engine: &mut Engine, who: &str, name: &str, stage: i32) -> (HarnessCli
     (client, nid)
 }
 
-fn chat(engine: &mut Engine, client: &mut HarnessClient, nid: u16, choices: &[&str]) -> rs_test::talk::Conversation {
+fn chat(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, choices: &[&str]) -> rs_test::talk::Conversation {
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?} after {:?}", talk.unanswered, talk.texts);
@@ -410,7 +410,7 @@ fn lunar_diplomacy_the_lantern_finds_five_symbols_and_the_ship_reaches_the_isle(
 // ---- Part 3: Lunar Isle prep 1 (2013 transcript, rev 8495653) ----
 
 /// A player with the seal, beside npc `name` on map square (`sx`,`sz`), at quest stage `stage`.
-fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i32) -> (HarnessClient, Pid) {
+fn visit(engine: &mut Engine, who: &str, name: &str, sx: u16, sz: u16, stage: i32) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let (nid, x, level, z) = npc_in(engine, name, sx, sz);
     let mut client = engine.harness_login_returning(who).expect("login");
@@ -1286,7 +1286,7 @@ fn coord_of(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
 }
 
 /// The nid of `name` on the Me island, if it stands there.
-fn on_island(engine: &Engine, name: &str) -> Option<u16> {
+fn on_island(engine: &Engine, name: &str) -> Option<Nid> {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     engine
         .npc_list
