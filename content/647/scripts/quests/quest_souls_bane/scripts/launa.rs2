@@ -41,7 +41,69 @@ switch_int(%soulbane_prog) {
         ~chatplayer("<p,happy>Ah, I'm on my way!");
 }
 
+// The rift is many placed pieces (l51_53), all named "Rift" with op Enter; only the one at 46,60
+// shows the tied rope. A player clicks whichever piece is in view, so every placed piece answers.
+[oploc1,soulbane_falloff1]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff2]
+@soulbane_rift_enter;
+
 [oploc1,soulbane_falloff2_rope_multi]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff3]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff5]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff6]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff7]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff8]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff_10]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff_14]
+@soulbane_rift_enter;
+
+[oplocu,soulbane_falloff1]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff2]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff2_rope_multi]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff3]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff5]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff6]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff7]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff8]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff_10]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff_14]
+@soulbane_rift_use;
+
+[label,soulbane_rift_enter]
 if (%soulbane_prog = ^souls_bane_not_started) {
     return; // no refusal line is sourced
 }
@@ -51,7 +113,7 @@ if (%soulbane_riftrope_pres = 0) {
 }
 ~soulbane_enter_rift;
 
-[oplocu,soulbane_falloff2_rope_multi]
+[label,soulbane_rift_use]
 if (%soulbane_prog = ^souls_bane_not_started) {
     return; // no refusal line is sourced
 }
