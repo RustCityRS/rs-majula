@@ -19,9 +19,9 @@ jobs:
       - id: read
         name: Read supported revisions from rs-ver
         run: |
-          revs=$(sed -n '/REVS/s/.*= *&\[\(.*\)\].*/\1/p' rs-ver/src/revision.rs | tr -d ' ')
+          revs=$(sed -n '/REVS/s/.*= *&\[\(.*\)\].*/\1/p' crates/rs-ver/src/revision.rs | tr -d ' ')
           if [ -z "$revs" ]; then
-            echo "::error file=rs-ver/src/revision.rs::could not parse REVS list"
+            echo "::error file=crates/rs-ver/src/revision.rs::could not parse REVS list"
             exit 1
           fi
           echo "Revisions: [$revs]"
@@ -109,6 +109,8 @@ jobs:
           - { triple: aarch64-unknown-linux-gnu, os: ubuntu-latest,  ext: "",   rustflags: "" }
           - { triple: x86_64-apple-darwin,       os: macos-latest,   ext: "",   rustflags: "-C target-cpu=x86-64-v3" }
           - { triple: aarch64-apple-darwin,      os: macos-latest,   ext: "",   rustflags: "" }
+        exclude:
+          - rev: '291' # Cache only, no client to ship.
 
     runs-on: ${{ matrix.target.os }}
 
@@ -152,7 +154,7 @@ jobs:
           # The server reads content/<REV>/ at runtime, so ship only the matching rev.
           cp -r .keys pkg/ && cp -r content/${{ matrix.rev }} pkg/content/ && cp -r public/${{ matrix.rev }} pkg/public/
           cp -r deploy/grafana pkg/ && cp deploy/web/patch.py pkg/
-          cp -r rs-web/templates rs-web/public rs-web/worlds.json pkg/web/
+          cp -r crates/rs-web/templates crates/rs-web/public crates/rs-web/worlds.json pkg/web/
           tar -czf rs-majula-${{ matrix.rev }}-${{ matrix.target.triple }}.tar.gz -C pkg .
 
       - name: Upload artifact

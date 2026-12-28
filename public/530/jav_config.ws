@@ -6,7 +6,7 @@ param=haveie6=0
 param=js=0
 param=lang=0
 param=modewhat=0
-param=modewhere=1
+param=modewhere=0
 param=objecttag=0
 param=openwinjs=0
 param=settings=

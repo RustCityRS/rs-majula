@@ -12,8 +12,6 @@ the new ones in every public/<rev>/client.js, so the web clients encrypt
 logins to the new keys. Clients before 647 use .keys/classic/; 647 and later
 use .keys/js5/. Only the keys a release's clients use are replaced. The server
 reads its key at startup, so restart the world afterwards.
-
-The Java clients (client.jar) keep the old keys and can't log in after this.
 """
 
 import base64
