@@ -9,8 +9,8 @@
 //   T = runescape.wiki Transcript:Tears_of_Guthix_(quest), oldid 10124374 (2014-02-17), for the
 //       lines no recording changes.
 // Not built: the player's per-quest story lines and Juna's replies to them (only a few known),
-// the camera's move to the south cave (no tiles), the weekly minigame and Tell-story, the ride
-// north and the climbing rocks.
+// the camera's move to the south cave (no tiles), the weekly minigame, the north climbing rocks,
+// and "That light-creature is too far away to see you clearly." (see tog_ride).
 
 [proc,tog_juna](string $text)
 ~chatnpc_specific("Juna", tog_juna_dummy, $text);
@@ -100,16 +100,18 @@ if ($option = 3) {
 ~tog_juna("<p,neutral>Indeed, so marvellous was this light-show at its height that the patterns of light themselves became alive, and great flocks of luminous creatures rode along the gem-cast beams, each drawn to its own colour.");
 ~tog_juna("<p,neutral>The creatures you see floating in this chasm are the last sorry remnants of that age. I do not know how they made their way here and survived to this time, but I am grateful for their company.");
 
-// After the quest (3lDY 3:05): "Okay... / A story? / Not now. / You tell me a story.". "Okay..."
-// starts Tell-story and the weekly minigame, which are not built, so it is not offered.
+// After the quest (3lDY 3:05): "Okay... / A story? / Not now. / You tell me a story.".
 [label,tog_juna_after]
 ~tog_juna("<p,neutral>Tell me... a story...");
-def_int $option = ~p_choice3("A story?", 1, "Not now.", 2, "You tell me a story.", 3);
-if ($option = 2) {
+def_int $option = ~p_choice4("Okay...", 1, "A story?", 2, "Not now.", 3, "You tell me a story.", 4);
+if ($option = 1) {
+    @tog_tell_story;
+}
+if ($option = 3) {
     ~chatplayer("<p,neutral>Not now.");
     return;
 }
-if ($option = 1) {
+if ($option = 2) {
     ~chatplayer("<p,quiz>A story?");
     ~tog_juna("<p,neutral>I have been waiting here three thousand years, guarding the Tears of Guthix. I serve my master faithfully, but I am bored.");
     ~tog_juna("<p,neutral>An adventurer such as yourself must have many tales to tell. If you can entertain me, I will let you into the cave for a time.");
@@ -119,6 +121,17 @@ if ($option = 1) {
 }
 ~chatplayer("<p,neutral>You tell me a story.");
 @tog_juna_tears_story;
+
+// Tell-story (ujgR 2:00): the box, then Juna's thanks. With a weapon or shield held she refuses
+// (ujgR 2:02, 3lDY 4:15, D2xF 4:25). Missing here: the player's story line, Juna's reply to it,
+// and the weekly minigame that follows with both hands free.
+[label,tog_tell_story]
+~chatplayer("<p,neutral>Okay...");
+~mesbox("You tell Juna some stories of your adventures.");
+~tog_juna("<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
+if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
+    ~tog_juna("<p,neutral>But you must have both hands free to carry the bowl. Speak to me again when your hands are free.");
+}
 
 [queue,tog_quest_complete]
 %tog_juna_bowl = ^tog_complete;
@@ -206,18 +219,17 @@ if (%tog_juna_bowl = ^tog_complete) {
 }
 ~displaymessage(^dm_default);
 
-// The light creature. The attraction line: mIlC, 6kxr, 62r5, caSp. In 2011 the player is then
-// carried across in view; the ride's animation steps, timing and landing tile are not proven, so
-// the delay, the teleport, the landing tile (a ledge tile by the south cave's rocks,
-// 2_50_148_26_25) and the range of 10 are unsourced stand-ins.
-// The creatures hover over the pit, so the player cannot walk up to one: the beam reaches across.
-[apnpcu,light_creature]
-if (npc_range(coord) > 10) {
-    p_aprange(10);
-    return;
-}
-@tog_ride;
-
+// The light creatures. A lit sapphire lantern draws one over and it carries the player across in
+// view (mIlC, 6kxr, 62r5, caSp), south from the north ledge and north from the south one.
+// Landing tiles: 3224,9504 and 3224,9529 (the recordings' minimaps fitted to the map; good to a
+// tile). The ride is 36 ticks, inside the 19-24 s of mIlC.
+// STAND-INS: which seq and synth belong to which step is by their names only (rise seq_2046, the
+// lying pose bas_913 = seq_2048, tog_player_float_down, light_creature_grow/shrink); the split of
+// the ride into approach and crossing; and the creature that comes over is a temporary second one.
+// Not built: "That light-creature is too far away to see you clearly." (mIlC, 62r5). This trigger
+// only runs within the engine's approach distance of 10, the present range (its real number is
+// unknown), and beyond that the engine says "I can't reach that!".
+[apnpcu,light_creature] @tog_ride;
 [opnpcu,light_creature] @tog_ride;
 
 [label,tog_ride]
@@ -225,6 +237,72 @@ if (last_useitem ! tog_sapphire_lantern_lit) {
     ~displaymessage(^dm_default);
     return;
 }
+def_coord $from = coord;
+def_coord $creature = npc_coord;
+def_coord $dest = 2_50_148_24_32;
+def_int $direction = ^exact_south;
+// The creatures float along z 9516, between the two ledges.
+if (coordz($from) < coordz(2_50_148_24_44)) {
+    $dest = 2_50_148_24_57;
+    $direction = ^exact_north;
+}
+p_stopaction;
 mes("The light-creature is attracted to your beam and comes towards you...");
-p_delay(3);
-p_telejump(2_50_148_26_25);
+// It flies over to the player.
+def_int $dx = calc(coordx($from) - coordx($creature));
+def_int $dz = calc(coordz($from) - coordz($creature));
+npc_add($creature, light_creature, 50);
+npc_setmode(none);
+def_int $i = 0;
+while ($i < 8) {
+    $i = calc($i + 1);
+    p_delay(0);
+    npc_tele(movecoord($creature, calc($dx * $i / 8), 0, calc($dz * $i / 8)));
+}
+// The player rises into the lying pose on it.
+npc_changetype(tog_light_creature_carrying, 40);
+npc_anim(light_creature_grow, 0);
+npc_tele(movecoord($from, -1, 0, -1));
+sound_synth(light_creature_up, 1, 0);
+anim(seq_2046, 0);
+p_delay(1);
+readyanim(bas_913);
+buildappearance(worn);
+sound_synth(light_creature_loop, 1, 0);
+// The crossing: five legs of five ticks, so the player's place keeps up with what is seen and the
+// creature stays in view.
+$dx = calc(coordx($dest) - coordx($from));
+$dz = calc(coordz($dest) - coordz($from));
+$i = 0;
+while ($i < 25) {
+    if (modulo($i, 5) = 0) {
+        def_int $next = calc($i + 5);
+        p_exactmove(movecoord($from, calc($dx * $i / 25), 0, calc($dz * $i / 25)), movecoord($from, calc($dx * $next / 25), 0, calc($dz * $next / 25)), 0, 150, $direction);
+    }
+    $i = calc($i + 1);
+    // Size 3: its corner is a tile south-west of the player.
+    npc_tele(movecoord($from, calc($dx * $i / 25 - 1), 0, calc($dz * $i / 25 - 1)));
+    p_delay(0);
+}
+anim(tog_player_float_down, 0);
+~update_bas;
+npc_anim(light_creature_shrink, 0);
+sound_synth(light_creature_down, 1, 0);
+p_delay(0);
+npc_del;
+
+// The south climbing rocks, down from the south cave towards Juna (caSp 1:50; loc 3239,
+// 9497-9499, landing x 3240, z 9498-9499). STAND-INS: the exact landing tile, the climbing seq and
+// its timing. From below the 2008 message (cqIb 4:36) is only partly legible, so nothing is said.
+[oploc1,tog_climbing_rocks_down]
+if (coordx(coord) > coordx(loc_coord)) {
+    return;
+}
+p_arrivedelay;
+def_coord $dest = movecoord(loc_coord, 1, 0, 0);
+if (coordz($dest) < coordz(2_50_148_40_26)) {
+    $dest = movecoord($dest, 0, 0, 1);
+}
+anim(tog_climb_slope_down, 0);
+p_exactmove(coord, $dest, 0, 60, ^exact_east);
+p_delay(1);

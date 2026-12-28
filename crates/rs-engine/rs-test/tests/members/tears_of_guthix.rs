@@ -406,41 +406,94 @@ fn a_sapphire_swaps_the_bullseye_lanterns_lens() {
     });
 }
 
-fn creature(engine: &Engine) -> Nid {
+/// Stands on the south or north ledge within the approach distance (10) of a creature, waiting
+/// for one to drift near enough. Returns that creature.
+fn stand_on_ledge(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> Nid {
     let want = tid(engine, "npc", "light_creature");
-    engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.id() == want)
-        .map(|n| n.npc.uid.nid())
-        .expect("a light creature is spawned")
+    for _ in 0..600 {
+        let found = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .filter(|n| n.npc.uid.id() == want)
+            .find_map(|n| {
+                let c = n.npc.pathing.coord;
+                (-10i16..=10)
+                    .flat_map(|dx| (-10i16..=10).map(move |dz| (dx, dz)))
+                    .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
+                    .find(|&(x, z)| {
+                        let ledge = if south { z <= 9508 } else { z >= 9525 };
+                        ledge && (3218..=3232).contains(&x) && walkable(x, 2, z)
+                    })
+                    .map(|tile| (n.npc.uid.nid(), tile))
+            });
+        if let Some((nid, (x, z))) = found {
+            engine.harness_telejump(client.pid, x, 2, z);
+            settle(engine, client, 1);
+            return nid;
+        }
+        engine.tick();
+    }
+    panic!("no light creature comes within reach of the ledge (south: {south})");
 }
 
-/// Stands on a walkable tile beside the creature, wherever it has drifted to.
-fn stand_by(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
-    let c = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.nid() == nid)
-        .map(|n| n.npc.pathing.coord)
-        .expect("the creature");
-    let (sx, sz) = beside(c.x(), 2, c.z());
-    engine.harness_telejump(client.pid, sx, 2, sz);
-    settle(engine, client, 1);
+/// Uses a lit sapphire lantern on a creature and follows the ride. Returns the ticks from the
+/// attraction line to the landing.
+fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
+    let nid = stand_on_ledge(engine, client, south);
+    give(engine, client, 0, "tog_sapphire_lantern_lit");
+    client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
+    let carrier = tid(engine, "npc", "tog_light_creature_carrying");
+    let landing: &[u16] = if south { &[9504, 9505] } else { &[9528, 9529] };
+    let mut started = None;
+    let mut before = coord(engine, client);
+    let mut moves = 0;
+    let mut carried = false;
+    for tick in 0..80 {
+        engine.tick();
+        let said = HarnessClient::game_messages(&client.packets());
+        if said.iter().any(|(_, m)| m.contains("The light-creature is attracted to your beam and comes towards you...")) {
+            started = Some(tick);
+        }
+        let now = coord(engine, client);
+        if started.is_some() && now != before {
+            assert!(now.1.abs_diff(before.1) <= 8, "carried, not teleported: {before:?} to {now:?}");
+            moves += 1;
+            before = now;
+        }
+        carried |= engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .any(|n| n.npc.uid.id() == carrier);
+        let there = now.0 == 3224 && landing.contains(&now.1);
+        if let Some(start) = started
+            && there
+        {
+            // The last leg is still being drawn: wait for the script to end.
+            let mut end = tick;
+            while engine.harness_player(client.pid).unwrap().state.active_script.is_some() {
+                engine.tick();
+                end += 1;
+                assert!(end < 100, "the ride ends");
+            }
+            assert!(moves >= 3, "carried across in steps: {moves}");
+            assert!(carried, "a light creature carries the player");
+            assert_eq!(coord(engine, client), now);
+            return end - start;
+        }
+    }
+    panic!("never landed (south: {south}): at {:?}, started {started:?}", coord(engine, client));
 }
 
 #[test]
-fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_else() {
+fn a_light_creature_ignores_anything_but_the_lit_sapphire_lantern() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "tog_rider", 1);
-        let nid = creature(engine);
-        stand_by(engine, &mut client, nid);
-
+        let mut client = login(engine, "tog_unlit", 1);
+        let nid = stand_on_ledge(engine, &mut client, false);
         give(engine, &client, 0, "tog_sapphire_lantern_unlit");
         client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_unlit"));
         let mut said = Vec::new();
@@ -449,21 +502,66 @@ fn a_light_creature_carries_a_lit_sapphire_lantern_south_and_ignores_anything_el
             said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
         }
         assert!(said.iter().any(|m| m.contains("Nothing interesting happens.")), "{said:?}");
-        assert!(coord(engine, &client).1 > 9510, "{:?}", coord(engine, &client));
+        assert!(coord(engine, &client).1 >= 9525, "{:?}", coord(engine, &client));
+    });
+}
 
-        stand_by(engine, &mut client, nid);
-        give(engine, &client, 0, "tog_sapphire_lantern_lit");
-        client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
-        let mut said = Vec::new();
-        for _ in 0..20 {
-            engine.tick();
-            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+#[test]
+fn a_light_creature_carries_the_player_south_and_back_north() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_rider", 1);
+        for south in [true, false] {
+            let ticks = ride(engine, &mut client, south);
+            // mIlC: 19-24 s from the line to the landing.
+            assert!((32..=40).contains(&ticks), "ride south {south}: {ticks} ticks");
         }
-        assert!(
-            said.iter().any(|m| m.contains("The light-creature is attracted to your beam and comes towards you...")),
-            "{said:?}"
+    });
+}
+
+#[test]
+fn after_the_quest_okay_tells_juna_a_story() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_teller", 2);
+        let t = talk(engine, &mut client, &["Okay..."]);
+        says(
+            &t,
+            &[
+                "You tell Juna some stories of your adventures.",
+                "Your stories have entertained me.",
+            ],
         );
-        assert!(coord(engine, &client).1 < 9500, "carried to the south ledge: {:?}", coord(engine, &client));
+        assert!(!t.said("both hands free"), "{:?}", t.texts);
+
+        let sword = tid(engine, "obj", "bronze_sword");
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&worn)
+            .unwrap()
+            .set(3, sword, 1);
+        let t = talk(engine, &mut client, &["Okay..."]);
+        says(
+            &t,
+            &["But you must have both hands free to carry the bowl. Speak to me again when your hands are free."],
+        );
+    });
+}
+
+#[test]
+fn the_south_climbing_rocks_lead_down_towards_juna() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tog_climber", 1);
+        let rocks = tid(engine, "loc", "tog_climbing_rocks_down");
+        engine.harness_telejump(client.pid, 3238, 2, 9498);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3239, 9498, rocks);
+        settle(engine, &mut client, 8);
+        assert_eq!(coord(engine, &client), (3240, 9498));
     });
 }
 
