@@ -8,9 +8,10 @@
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
-use rs_vm::VarValue;
+
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
