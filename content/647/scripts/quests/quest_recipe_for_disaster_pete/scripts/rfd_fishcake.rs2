@@ -61,10 +61,15 @@ inv_del(inv, hundred_pirate_breadcrumbs, 1);
 inv_add(inv, hundred_pirate_raw_fishcake, 1);
 
 // Cooking the raw fishcake (called from cooking.rs2's attempt_cook_item): always cooked, no xp, no level needed.
+// Not ~cook_item, which always writes a message: no source found for any message of this cook.
 [label,rfd_cook_fishcake]
 def_category $source = lc_category(loc_type);
 def_seq $anim = human_firecooking;
 if ($source = cooking_oven) {
     $anim = human_fai_furnace;
 }
-~cook_item(true, $anim, "You cook the fishcake.", "The fishcake is now nicely cooked.", "You accidentally burn the fishcake.", hundred_pirate_raw_fishcake, hundred_pirate_fishcake, hundred_pirate_burned_fishcake, null, 0);
+anim($anim, 0);
+sound_synth(fry, 1, 0);
+p_delay(1);
+inv_del(inv, hundred_pirate_raw_fishcake, 1);
+inv_add(inv, hundred_pirate_fishcake, 1);
