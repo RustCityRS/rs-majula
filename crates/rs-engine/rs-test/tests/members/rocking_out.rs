@@ -872,10 +872,10 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = in_cell(engine, "ro_door", IN_CELL);
-        let t = reach_with(
+        tele(engine, &mut client, CELL, 0);
+        let t = op_loc(
             engine,
             &mut client,
-            None,
             2,
             "rocko_prison_door_custom",
             DOOR,
@@ -889,10 +889,10 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
                 "No! Now stop rattling those bars or I'll come in there and rattle you!",
             ],
         );
-        let t = reach_with(
+        tele(engine, &mut client, CELL, 0);
+        let t = op_loc(
             engine,
             &mut client,
-            None,
             1,
             "rocko_prison_door_custom",
             DOOR,
@@ -911,10 +911,10 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
         assert_eq!(held(engine, &client, "rocko_paper"), 1);
         assert_eq!(held(engine, &client, "rocko_ink_bottle"), 1);
         assert_eq!(var(engine, &client, "rocko_had_bottle"), 1);
-        let t = reach_with(
+        tele(engine, &mut client, CELL, 0);
+        let t = op_loc(
             engine,
             &mut client,
-            None,
             1,
             "rocko_prison_door_custom",
             DOOR,
@@ -929,10 +929,10 @@ fn the_door_gives_writing_things_and_the_pipe_gives_a_pipe() {
         );
         // The paper used up: more is asked for.
         clear(engine, &client, "inv");
-        let t = reach_with(
+        tele(engine, &mut client, CELL, 0);
+        let t = op_loc(
             engine,
             &mut client,
-            None,
             1,
             "rocko_prison_door_custom",
             DOOR,

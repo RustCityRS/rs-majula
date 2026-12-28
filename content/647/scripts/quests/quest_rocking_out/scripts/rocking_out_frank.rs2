@@ -156,7 +156,7 @@ inv_add(inv, rocko_frank_complete_plans, 1);
 // Charcoal from the crates behind 50% Luke, through his gate (wiki walkthrough). No source found:
 // which of them, and any message.
 [proc,rocko_charcoal_crate]()(boolean)
-if (%rocko_frank_quest ! ^rocko_frank_proof | loc_coord ! 1_33_79_9_43 | inv_total(inv, charcoal) > 0) {
+if (%rocko_frank_quest ! ^rocko_frank_proof | loc_coord ! 0_33_79_9_43 | inv_total(inv, charcoal) > 0) {
     return(false);
 }
 ~rocko_give(charcoal);
