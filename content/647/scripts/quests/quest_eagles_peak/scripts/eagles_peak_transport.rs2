@@ -1,0 +1,30 @@
+// The eagle transport system (2011 wiki "Eagle transport system", revid 530111): a rope used on an
+// eagle in the Eagles' Peak cave flies the player to its eyrie, and the same eagle flies them back.
+// The quest must be complete. The eyrie eagles are multinpcs of the cache (stage 40 shows them).
+// No source found: whether the rope is used up (it is kept), any message or ride animation (the
+// player is simply moved), and the landing tiles (our pick, beside the far eagle). The Karamja eagle
+// (Back to my Roots) is not built.
+[opnpcu,eaglepeak_eagle_todesert]
+~eagles_peak_fly(0_53_149_29_33);
+
+[opnpcu,eaglepeak_eagle_tojungle]
+~eagles_peak_fly(0_39_145_19_43);
+
+[opnpcu,eaglepeak_eagle_topolar]
+~eagles_peak_fly(0_42_159_38_42);
+
+[opnpcu,eaglepeak_eagle_desert]
+~eagles_peak_fly(3_31_77_34_30);
+
+[opnpcu,eaglepeak_eagle_jungle]
+~eagles_peak_fly(3_31_77_38_34);
+
+[opnpcu,eaglepeak_eagle_polar]
+~eagles_peak_fly(3_31_77_41_36);
+
+[proc,eagles_peak_fly](coord $dest)
+if (%eaglepeak_quest < ^eagles_peak_complete | last_useitem ! rope) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump($dest);

@@ -934,13 +934,21 @@ fn the_player_path_from_the_disguise_to_the_eagle_ride() {
         assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[HUNTER] - xp, 25000);
         assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
 
-        stand_by(engine, &mut client, 3, HUB_DESERT);
-        rope_on(engine, &mut client, "eaglepeak_eagle_todesert");
-        let (x, _, z) = at(engine, &client);
-        assert!(x.abs_diff(UZER_DESERT.0) < 8 && z.abs_diff(UZER_DESERT.1) < 8, "flown to Uzer: {x},{z}");
-        rope_on(engine, &mut client, "eaglepeak_eagle_desert");
-        let (x, level, z) = at(engine, &client);
-        assert!(level == 3 && x.abs_diff(HUB_DESERT.0) < 8 && z.abs_diff(HUB_DESERT.1) < 8, "flown back: {x},{z}");
+        // Each hub eagle to its eyrie and the same eagle back.
+        for (out, home, from, to) in [
+            ("eaglepeak_eagle_todesert", "eaglepeak_eagle_desert", HUB_DESERT, UZER_DESERT),
+            ("eaglepeak_eagle_tojungle", "eaglepeak_eagle_jungle", (2023, 4961), (2516, 9322)),
+            ("eaglepeak_eagle_topolar", "eaglepeak_eagle_polar", (2026, 4963), (2727, 10217)),
+        ] {
+            stand_by(engine, &mut client, 3, from);
+            for (eagle, level, end) in [(out, 0, to), (home, 3, from)] {
+                rope_on(engine, &mut client, eagle);
+                let (x, l, z) = at(engine, &client);
+                assert!(l == level && x.abs_diff(end.0) < 8 && z.abs_diff(end.1) < 8, "{eagle}: {x},{l},{z}");
+                assert!(!rsmod::is_flagged(x, z, l, 0x100 | 0x200000), "{eagle} lands on a blocked tile");
+            }
+        }
+        assert_eq!(held(engine, &client, "rope"), 1);
         no_script_errors(engine, "finish path");
     });
 }

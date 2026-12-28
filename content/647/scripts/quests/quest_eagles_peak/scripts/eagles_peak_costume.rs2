@@ -4,8 +4,7 @@
 // and the 25 coins to replace a lost costume are the 2011 wiki's (W, oldid 530126, spec
 // step-eagle-disguise).
 // No source found: what the shop owner says when the 25-coin replacement is bought (the 50-coin lines
-// are reused with 25), a message when the pack is full (nothing happens), the "opposite side" of the nest
-// from Nickolaus (the hand-over is not distance-checked), Nickolaus's answer when only the worn set
+// are reused with 25), a message when the pack is full (nothing happens), Nickolaus's answer when only the worn set
 // is held, chat expressions (neutral, and the shop owner's from the shop's own script).
 
 // Reached from the shop owner's Talk-to at stage 20+ (his first lines are the shop script's).
@@ -78,6 +77,11 @@ if ($worn = 0) {
         return;
     }
     ~chatplayer("<p,neutral>Yes, I have one right here.");
+}
+// The nest and the ground east of it are his side; the ledge to the west is the opposite side.
+if (inzone(3_31_77_20_29, 3_31_77_25_33, coord) = false) {
+    ~chatnpc("<p,neutral>Well bring it over here then. It's not much use to me over there.");
+    return;
 }
 inv_del(inv, hunting_fake_beak, 1);
 inv_del(inv, hunting_eagle_cape, 1);
