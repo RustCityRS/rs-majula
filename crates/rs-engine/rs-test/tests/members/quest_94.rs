@@ -458,6 +458,8 @@ const ROTATE_LEVER: (u16, u16) = (1955, 5148);
 const CLAW_LEVER: (u16, u16) = (1953, 5148);
 const CRANE: (u16, u16) = (1952, 5143);
 const CART: (u16, u16) = (1954, 5147);
+/// The one opening in the railing before the crane and the cart.
+const OPENING: (u16, u16) = (1954, 5148);
 const WORKBENCH: (u16, u16) = (2717, 9887);
 const CRANE_LEVEL: u8 = 2;
 // `elemental_quest_2_bits` fields: jig_pos 7-8, jig_state 9-11, fire_state 12-13, fire_pos 14-15.
@@ -640,7 +642,7 @@ fn the_claw_repairs_the_crane() {
         claw_lever(engine, &mut client);
         assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
         let name = crane_name(engine, &client);
-        stand_in_reach(engine, &mut client, CRANE, CRANE_LEVEL, (5, 5, 1, 10));
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         let t = use_on(engine, &mut client, "elem_broken_finger", &name, CRANE, 6);
         assert!(
             said(&t, "You replace the broken claw."),
@@ -738,7 +740,7 @@ fn the_cart_holds_the_bar() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         set_field(engine, &client, JIG_STATE, 2);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
@@ -1126,7 +1128,7 @@ fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
         assert!(
@@ -1388,7 +1390,7 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
         assert!(said(&t, "You take the primed bar."), "{:?}", t.messages);
@@ -1767,6 +1769,28 @@ fn walk_in_reach(
     });
 }
 
+/// Walks to the nearest tile that is next to a `size` square and sees it: where an approach trigger
+/// with range 1 runs.
+fn walk_in_sight(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), size: u8) {
+    walk_where(engine, client, at, -2..=6, |x, level, z| {
+        let near = |p: u16, base: u16| p + 1 >= base && p <= base + size as u16;
+        near(x, at.0)
+            && near(z, at.1)
+            && rsmod::has_line_of_sight(
+                level,
+                x,
+                z,
+                at.0,
+                at.1,
+                1,
+                1,
+                size,
+                size,
+                rsmod::rsmod::flag::collision_flag::CollisionFlag::Player as u32,
+            )
+    });
+}
+
 fn walk_search(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -1904,7 +1928,8 @@ fn use_on_npc(
 /// The jig cart, wherever it stands, walked to.
 fn walk_to_cart(engine: &mut Engine, client: &mut HarnessClient) -> rs_util::Nid {
     let (nid, x, z) = spawned(engine, "elem2_cart_npc")[0];
-    walk_by(engine, client, (x, z));
+    assert_eq!((x, z), CART, "the cart is on the track");
+    walk_in_sight(engine, client, CART, 1);
     nid
 }
 
@@ -1988,7 +2013,7 @@ fn the_quest_plays_from_the_book_to_the_reward() {
         // The claw onto the crane.
         walk_search(engine, c, "elem2_fire_lever_2", CLAW_LEVER);
         let name = crane_name(engine, c);
-        walk_in_reach(engine, c, CRANE, (5, 5, 1, 10));
+        walk_in_sight(engine, c, CRANE, 5);
         use_on(engine, c, "elem_broken_finger", &name, CRANE, 6);
         assert_eq!(field(engine, c, FIRE_STATE), 1, "the crane is mended");
         walk_search(engine, c, "elem2_fire_lever_2", CLAW_LEVER);

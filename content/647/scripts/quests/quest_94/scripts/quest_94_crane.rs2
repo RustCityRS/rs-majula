@@ -243,6 +243,65 @@ mes("You replace the broken claw.");
 [oplocu,elem2_crane_lava_down_hot_bar]
 @elem2_crane_claw;
 
+// The crane is used from across a railing. Its one opening (elem2_rail_open, at 1954,5148) stops
+// walking but not sight (blockrange=no in the cache; the rail on either side blocks both), so the
+// claw is used on the crane at range. (1954,5145) is the crane's middle: 3 tiles from it is 1 tile
+// from the crane.
+[label,elem2_crane_ap]
+if (distance(coord, movecoord(loc_coord, 2, 0, 2)) > 3) {
+    p_aprange(1);
+    return;
+}
+@elem2_crane_claw;
+
+[aplocu,elem2_crane_track_up_broken]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_up_empty]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_up_cool_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_up_hot_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_down_broken]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_down_empty]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_down_cool_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_track_down_hot_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_up_broken]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_up_empty]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_up_cool_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_up_hot_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_down_broken]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_down_empty]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_down_cool_bar]
+@elem2_crane_ap;
+
+[aplocu,elem2_crane_lava_down_hot_bar]
+@elem2_crane_ap;
+
 // Taking the bar back off the jig cart. A heated or flattened bar is too hot to touch; the blue bar
 // waits for the fan, and the fan's primed bar (state 5) comes off here.
 [label,elem2_cart_take]
@@ -279,10 +338,28 @@ if (%elemental_quest_2_jig_state = 5) {
 [opnpc1,elem2_cart_npc]
 @elem2_cart_take;
 
+// The cart stands on the track behind the same railing, so it is also used through the opening.
+[apnpc1,elem2_cart_npc]
+if (distance(coord, npc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@elem2_cart_take;
+
+[apnpcu,elem2_cart_npc]
+if (distance(coord, npc_coord) > 1) {
+    p_aprange(1);
+    return;
+}
+@elem2_cart_load;
+
 // An elemental bar is put on the empty cart at the start of the track, once the claw is mended
 // (2011 wiki guide, revision 4295992 of 2011-05-19: "Once the claw is repaired, place an
 // elemental bar on the Jig Cart"). No source gives a message for it, so none is sent.
 [opnpcu,elem2_cart_npc]
+@elem2_cart_load;
+
+[label,elem2_cart_load]
 if (last_useitem = elemental_workshop_bar & %elemental_quest_2_main ! 0 & %elemental_quest_2_fire_state ! 0 & %elemental_quest_2_jig_pos = 0 & %elemental_quest_2_jig_state = 0) {
     inv_del(inv, elemental_workshop_bar, 1);
     %elemental_quest_2_jig_state = 1;
