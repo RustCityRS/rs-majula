@@ -858,7 +858,7 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             engine,
             &mut client,
             "roots_cromperty_multi",
-            &["I need to talk to you about a girl stuck in some rock!", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
+            &["Talk about One Small Favour.", "I need to talk to you about a girl stuck in some rock!", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
         );
         assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
 
@@ -947,7 +947,7 @@ fn read_scroll(engine: &mut Engine, client: &mut HarnessClient) -> Conversation 
     let slot = {
         let backpack = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
         (0..28u16)
-            .find(|&slot| backpack.get(slot).is_some_and(|o| o.id == scroll.g2()))
+            .find(|&slot| backpack.get(slot).is_some_and(|o| o.obj == scroll))
             .expect("the scroll is in the backpack")
     };
     client.if_button(1, BACKPACK, slot, scroll);
@@ -1010,7 +1010,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         assert_eq!(stage(engine, &client), 140);
         let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
         for drop in ["uncut_ruby", "uncut_diamond", "adamantite_ore"] {
-            let o = id(engine, "obj", drop).g2();
+            let o = id(engine, "obj", drop);
             let found = (at.0 - 3..=at.0 + 3)
                 .flat_map(|x| (at.1 - 3..=at.1 + 3).map(move |z| (x, z)))
                 .any(|(x, z)| engine.zones.find_obj(x, 0, z, o, Some(receiver)).is_some());
