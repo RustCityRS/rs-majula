@@ -294,7 +294,7 @@ if (%mm_main >= ^mm_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
-if (%swept_quest = ^swept_complete) {
+if (%swept_quest >= ^swept_complete) {
     $questpoints = add($questpoints, ^swept_questpoints);
 }
 return ($questpoints);

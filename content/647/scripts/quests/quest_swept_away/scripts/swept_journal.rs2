@@ -1,9 +1,23 @@
-// Swept Away's journal, View on the quest list's row 153 (quest_list.rs2).
-// No source found: the wording of the journal (no recording or transcript shows it), so no entry
-// is written; "QUEST COMPLETE!" is the line every journal ends on.
+// Swept Away's journal, View on the quest list's row 153 (quest_list.rs2). The under-way page as
+// shown in 2008 (https://www.youtube.com/watch?v=mcVC0S9PUoA) and in July 2011, and the finished
+// page as three players' 2008 recordings show it.
 [label,questlist_swept]
 def_string $text = "";
-if (%swept_quest = ^swept_complete) {
-    $text = "@red@QUEST COMPLETE!";
+if (%swept_quest >= ^swept_complete) {
+    $text = "QUEST COMPLETE!|I can get further rewards if I take my broom to:|The Sorceress's apprentice in Al Kharid|Ali the Hagg in Pollnivneach|The Old Crone near the Slayer Tower|Baba Yaga of Lunar Isle|Kardia in the Underground Pass.|I should talk to these witches for more information.";
+} else if (%swept_quest > ^swept_not_started) {
+    $text = "@str@I have agreed to help Maggie prepare a batch of the 'good stuff' that she is concocting in her cauldron.|Maggie needs to stir her potion with a broom that has been specially enchanted by three witches. She has given me a broom that has been prepared for the purpose.||I need to have the broom enchanted by:|";
+    if (%swept_puzzle1 = ^swept_hetty_applied) {
+        $text = append($text, "@str@");
+    }
+    $text = append($text, "Hetty in Rimmington|");
+    if (%swept_puzzle3 = 1) {
+        $text = append($text, "@str@");
+    }
+    $text = append($text, "Aggie in Draynor|");
+    if (%swept_puzzle2_enchant = 1) {
+        $text = append($text, "@str@");
+    }
+    $text = append($text, "Betty in Port Sarim.");
 }
 ~quest_journal("Swept Away", $text);

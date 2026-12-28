@@ -150,6 +150,9 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
 if (%if2 = 1) {
     @xplamp_confirm_mysterious($stat);
 }
+if (%temp = ^xplamp_lamp_swept) {
+    @swept_goulash_confirm($stat);
+}
 if (%temp = ^xplamp_lamp_romcom) {
     @romcom_lamp_confirm($stat);
 }

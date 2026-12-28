@@ -13,7 +13,7 @@
 
 // Whether the quest is under way.
 [proc,swept_in_progress]()(boolean)
-if (%swept_quest = ^swept_not_started | %swept_quest = ^swept_complete) {
+if (%swept_quest = ^swept_not_started | %swept_quest >= ^swept_complete) {
     return(false);
 }
 return(true);
