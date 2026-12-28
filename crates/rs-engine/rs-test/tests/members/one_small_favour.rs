@@ -42,11 +42,13 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
+#[track_caller]
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
-    engine
-        .harness_player(client.pid)
-        .unwrap()
+    let Some(player) = engine.harness_player(client.pid) else {
+        panic!("no player at clock {}", engine.clock);
+    };
+    player
         .vars
         .get(v.g2())
         .as_int()
@@ -61,6 +63,7 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .set(v.g2(), VarValue::Int(value));
 }
 
+#[track_caller]
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     var(engine, client, "one_small_favour")
 }
@@ -901,7 +904,7 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
             engine,
             &mut client,
             "ardounge_wizard",
-            &["Talk about One Small Favour.", "I need to talk to you about a girl stuck in some rock!", "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
+            &["Oh! Ok, one more 'small favour' isn't going to kill me...I hope!"],
         );
         assert_eq!(stage(engine, &client), 95, "Cromperty wants iron oxide");
 
@@ -1021,7 +1024,7 @@ fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
         assert_eq!(held(engine, &client, "favour_matress_comfy"), 0);
         assert_eq!(held(engine, &client, "favour_iron_oxide"), 1);
 
-        talk(engine, &mut client, "ardounge_wizard", &["Talk about One Small Favour."]);
+        talk(engine, &mut client, "ardounge_wizard", &[]);
         assert_eq!(stage(engine, &client), 135, "Cromperty writes the scroll");
         assert_eq!(held(engine, &client, "favour_iron_oxide"), 0);
         assert_eq!(held(engine, &client, "favour_animate_rock"), 1);
