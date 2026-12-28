@@ -137,7 +137,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
         .invs
         .get(&inv)
         .unwrap()
-        .total(o) as u32
+        .total(o)
 }
 
 /// The journal's text once View is clicked on the quest's row, its colour tags taken off.
