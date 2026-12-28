@@ -1,0 +1,190 @@
+// Rocking Out, part 5: Cap'n Izzy No-Beard's mark. Dialogue and messages are the current wiki's
+// transcript of the quest ("Fallen Friend" to "Fond Memories"); no 2011 text found for any of it.
+
+// Arrested a second time and not yet back in the cell.
+[proc,rocko_izzy_storing]()(boolean)
+if (%rocko_izzy_quest = ^rocko_izzy_arrested & %rocko_izzy_matress = 0) {
+    return(true);
+}
+return(false);
+
+// Back in the cell, or out of it and about the prison.
+[proc,rocko_izzy_inside]()(boolean)
+if (%rocko_izzy_quest = ^rocko_izzy_arrested & %rocko_izzy_matress = 1) {
+    return(true);
+}
+return(false);
+
+// Leaving the prison without the brooch: the task is to be done again (no source found).
+[proc,rocko_izzy_leave]
+if (%rocko_izzy_quest = ^rocko_izzy_arrested & %rocko_izzy_matress = 1 & ~obj_gettotal(rocko_izzy_broach) = 0) {
+    %rocko_izzy_quest = ^rocko_izzy_task;
+    %rocko_izzy_matress = 0;
+}
+inv_del(inv, rocko_izzy_lockpicks, inv_total(inv, rocko_izzy_lockpicks));
+
+[opnpc1,agilityarena_clerk]
+if (%rocko_quest < ^rocko_ralph_told | %rocko_quest >= ^rocko_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%rocko_izzy_quest = ^rocko_izzy_done) {
+    if (~obj_gettotal(rocko_izzy_mark) = 0) {
+        ~rocko_give(rocko_izzy_mark);
+    }
+    ~chatplayer("<p,neutral>How are you holding up, Izzy?");
+    ~chatnpc("<p,neutral>Oh, just thinking about Wanda is all. Thank ye again for getting' the brooch.");
+    ~chatplayer("<p,neutral>No problem. Glad to help.");
+    return;
+}
+if (%rocko_izzy_quest ! 0) {
+    if (inv_total(inv, rocko_izzy_broach) > 0) {
+        ~chatplayer("<p,neutral>Izzy, I have the brooch.");
+        inv_del(inv, rocko_izzy_broach, 1);
+        ~rocko_give(rocko_izzy_mark);
+        %rocko_izzy_quest = ^rocko_izzy_done;
+        ~chatnpc("<p,neutral>Thank ye, <displayname>. This brooch means a lot to me. Ye can have my mark.");
+        ~chatplayer("<p,neutral>Not a problem. I just hope I can get to the bottom of this soon.");
+        return;
+    }
+    // A lost brooch: the task starts again.
+    ~rocko_izzy_leave;
+    ~chatnpc("<p,neutral>How is it going?");
+    ~chatplayer("<p,neutral>I still have to get the brooch back.");
+    ~chatnpc("<p,neutral>I wish ye luck with it. I know it's frustratin', but I need to know ye're up to the task before I give ye my mark.");
+    return;
+}
+~chatplayer("<p,neutral>Izzy. I was wondering if I could have your mark.");
+~chatnpc("<p,neutral>My mark? But that means-");
+~chatplayer("<p,neutral>Yes, I need to speak to Young Ralph.");
+~chatnpc("<p,neutral>What's happened?");
+~chatplayer("<p,neutral>I don't know what's going on, but I think Rabid Jack is behind it.");
+~chatnpc("<p,neutral>Don't say his name!");
+~mesbox("Izzy's parrot starts flapping and cawing loudly.");
+~chatnpc_specific("Parrot", lunar_captains_parrot, "<p,neutral>Awwwk! Albatross! Albatross! Awk! Lives to the sea, me hearties. Awk!");
+~chatnpc("<p,neutral>See! Look, if ye think that...he...is back, then I can give ye my mark, but ye'll have te perform a task for me.");
+~chatplayer("<p,neutral>This is very important!");
+~chatnpc("<p,neutral>I know, which is why it'll just be something easy. Ye've been to the customs prison, right?");
+~chatplayer("<p,neutral>Yes, that's how I learned about the marks.");
+~chatnpc("<p,neutral>Did ye stay in the cell with no back wall?");
+~chatplayer("<p,neutral>That's how you're talking to me now.");
+~chatnpc("<p,neutral>Well, here is yer task: my friend, Wanda the Fish, died in the prison, and they will have stored her belongin's there. If ye can bring me the brooch she wore, then ye can have my mark. There be a set of lockpicks in the mattress, which will allow ye t' escape into the prison and get to the storage area.");
+%rocko_izzy_quest = ^rocko_izzy_task;
+~chatplayer("<p,neutral>Okay. I'll be back as soon as I can.");
+~chatnpc_specific("Parrot", lunar_captains_parrot, "<p,neutral>Awk! This Albatross! Lives aplenty! Awk!");
+~chatnpc("<p,neutral>Ye shouldn't say his name by the way; it's bad luck!");
+
+// The second arrest, from the sleeping Sergeant. No source found: what he says first and whether
+// he must be woken; he takes the belongings with the first arrest's words.
+[label,rocko_izzy_sergeant]
+if (%rocko_izzy_quest = ^rocko_izzy_task) {
+    %rocko_izzy_quest = ^rocko_izzy_arrested;
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>Now, put all of your belongings into that locker as evidence...");
+    return;
+}
+if (~rocko_all_stored = false) {
+    ~chatnpc_specific("Customs Sergeant", rocko_customs_officer_awake_chat, "<p,neutral>I said store ALL of it, prisoner.");
+    ~chatplayer("<p,neutral>Okay, okay, I'll store everything.");
+    return;
+}
+@rocko_izzy_cell;
+
+[label,rocko_izzy_cell]
+~chatplayer("<p,neutral>That's the last of it.");
+if_close;
+p_teleport(0_47_46_25_43);
+inv_setslot(worn, ^wearpos_torso, rocko_prison_top, 1);
+inv_setslot(worn, ^wearpos_legs, rocko_prison_legs, 1);
+buildappearance(worn);
+%rocko_izzy_matress = 1;
+
+[oploc1,bed_31452]
+if (~rocko_izzy_inside = false | inv_total(inv, rocko_izzy_lockpicks) > 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~rocko_give(rocko_izzy_lockpicks);
+~mesbox("You search the mattress and find the lockpicks that Izzy left.");
+
+[label,rocko_izzy_pick]
+// No source found: the rusty lock's retry (its chance and words).
+~mesbox("You pick the lock on the door with the specialised lockpicks, and slip out into the corridor.");
+p_teleport(0_47_46_25_41);
+
+[oploc1,rocko_prison_stairs01] ~rocko_prison_climb(1);
+[oploc1,rocko_prison_stairs02] ~rocko_prison_climb(-1);
+
+[proc,rocko_prison_climb](int $levels)
+def_coord $dest = movecoord(coord, 0, $levels, 0);
+if (map_blocked($dest) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump($dest);
+
+[oploc1,door_31454]
+if (coordx(coord) < coordx(loc_coord)) {
+    p_teleport(loc_coord);
+    return;
+}
+if (~rocko_izzy_inside = false
+    | inv_getobj(worn, ^wearpos_hat) ! rocko_izzy_guard_hat
+    | inv_getobj(worn, ^wearpos_torso) ! rocko_izzy_guard_shirt
+    | inv_getobj(worn, ^wearpos_legs) ! rocko_izzy_guard_trousers
+    | inv_getobj(worn, ^wearpos_rhand) ! mithril_scimitar) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello in there! I'm here to get some evidence.");
+~chatnpc_specific("Locker Guard", rocko_customs_officer_male, "<p,neutral>Okay, come on in.");
+~mesbox("You hear bolts and bars being drawn back.");
+p_teleport(movecoord(loc_coord, -1, 0, 0));
+
+[opnpc1,rocko_files_guard]
+if (~rocko_izzy_inside = false | inv_total(inv, rocko_izzy_broach) > 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello there.");
+~chatnpc("<p,neutral>Hi. How can I help you?");
+~chatplayer("<p,neutral>I need the personal effects of Wanda the Fish.");
+~chatnpc("<p,neutral>Yes. A tragic case of food poisoning. Do you have the file number?");
+if (inv_total(inv, rocko_izzy_right_file) = 0) {
+    ~chatplayer("<p,neutral>Oh, I seem to have forgotten it.");
+    ~chatnpc("<p,neutral>That's okay. It's got to be in the cabinets somewhere.");
+    return;
+}
+~chatplayer("<p,neutral>Here it is.");
+inv_del(inv, rocko_izzy_right_file, 1);
+~rocko_give(rocko_izzy_broach);
+~chatnpc("<p,neutral>Everything seems to be in order. Here are all the personal effects.");
+
+// No source found: which cabinet holds Wanda's file. A stand-in: the one at (26, 36).
+[oploc1,cabinet_31543]
+if (~rocko_izzy_inside = false | loc_coord ! 2_47_46_26_36) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, rocko_izzy_right_file) > 0) {
+    ~chatplayer("<p,neutral>I already have a file. I don't need another.");
+    return;
+}
+def_int $take = ~p_choice2_header("Yes. Wanda the Fish.", 1, "No.", 2, "This cabinet has only one likely file. Do you take it?");
+if ($take = 1) {
+    ~rocko_give(rocko_izzy_right_file);
+}
+
+// The guards' things, always dropped (wiki revision of 2011-04-12).
+[ai_queue3,rocko_customs_officer_male] @rocko_guard_death;
+[ai_queue3,rocko_customs_officer_female] @rocko_guard_death;
+
+[label,rocko_guard_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+obj_add(npc_coord, mithril_scimitar, 1, ^lootdrop_duration);
+obj_add(npc_coord, rocko_izzy_guard_hat, 1, ^lootdrop_duration);
+obj_add(npc_coord, rocko_izzy_guard_shirt, 1, ^lootdrop_duration);
+obj_add(npc_coord, rocko_izzy_guard_trousers, 1, ^lootdrop_duration);

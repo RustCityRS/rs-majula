@@ -18,7 +18,7 @@ return(modulo(calc(%rocko_quest - 20), 3));
 
 // A prisoner: Rock Island Prison's square.
 [proc,rocko_in_prison]()(boolean)
-if (coordy(coord) = 0 & coordx(coord) >= 3008 & coordx(coord) < 3072 & coordz(coord) >= 2944 & coordz(coord) < 3008) {
+if (coordx(coord) >= 3008 & coordx(coord) < 3072 & coordz(coord) >= 2944 & coordz(coord) < 3008) {
     return(true);
 }
 return(false);
@@ -118,6 +118,14 @@ if (%rocko_quest = ^rocko_ralph_told) {
 
 // Harry's door.
 [oploc1,rocko_prison_door_custom]
+if (coordz(coord) < coordz(loc_coord)) {
+    ~mesbox("There is no reason to shout through the bars, as you were the only one in the cell, and you are not there right now. Or are you?");
+    return;
+}
+if (~rocko_izzy_inside = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
 if (%rocko_had_bottle = 0) {
     ~chatplayer("<p,neutral>Hmm, I wonder if I can get some writing implements from the guard. At the very least I can get the items necessary to draw up some plans. Guard!");
     ~rocko_harry("<p,neutral>What do you want now?");
@@ -140,6 +148,14 @@ if (inv_total(inv, rocko_paper) = 0 & inv_total(inv, rocko_inky_paper) = 0 & inv
 ~rocko_harry("<p,neutral>We're already getting a lot of unwanted noise.");
 
 [oploc2,rocko_prison_door_custom]
+if (coordz(coord) < coordz(loc_coord)) {
+    ~mesbox("It is very easy to get back into the cell, oddly enough.");
+    p_teleport(loc_coord);
+    return;
+}
+if (~rocko_izzy_inside = true & inv_total(inv, rocko_izzy_lockpicks) > 0) {
+    @rocko_izzy_pick;
+}
 ~chatplayer("<p,neutral>I can't get this open.");
 ~rocko_harry("<p,neutral>Oh dear, the hinges must be stuck. We'll get someone to look at that.");
 ~chatplayer("<p,neutral>Really?");
@@ -147,6 +163,9 @@ if (inv_total(inv, rocko_paper) = 0 & inv_total(inv, rocko_inky_paper) = 0 & inv
 
 [oplocu,rocko_prison_door_custom]
 def_obj $item = last_useitem;
+if ($item = rocko_izzy_lockpicks & ~rocko_izzy_inside = true & coordz(coord) >= coordz(loc_coord)) {
+    @rocko_izzy_pick;
+}
 if (~rocko_is_cup($item) = true) {
     @rocko_cup_on_door;
 }
@@ -391,8 +410,12 @@ if ($dive ! 1) {
 }
 ~mesbox("You make it back from the prison by swimming through the channel, although the effort leaves you breathless.");
 ~mesbox("You lose the items you were holding and wearing on the swim back to shore.");
+def_int $broach = inv_total(inv, rocko_izzy_broach);
 inv_clear(inv);
 inv_clear(worn);
+if ($broach > 0) {
+    inv_add(inv, rocko_izzy_broach, $broach);
+}
 ~rocko_prison_leave;
 // No source found: Musa Point as the landing (the wiki says only "Karamja").
 p_telejump(0_46_49_8_11);
@@ -401,6 +424,7 @@ buildappearance(worn);
 // Out of the cell by any road. A player who has not yet turned Ralph and heard him starts the
 // arrest again (no source found); the prison's own clothes go; the varbits of the cell clear.
 [proc,rocko_prison_leave]
+~rocko_izzy_leave;
 if (%rocko_quest >= ^rocko_in_cell & %rocko_quest < ^rocko_ralph_told) {
     ~rocko_set_progress(^rocko_met_sergeant);
     %rocko_tapped_pipe = 0;
