@@ -1,7 +1,11 @@
 // Recipe for Disaster: Freeing Pirate Pete, the Lumbridge Cook's talks. Source: the modern wiki's transcript (Seafood Special; Creating the Fishcake), not checked against 2011.
 // Called from cook.rs2's [opnpc1,cook] once Cook's Assistant is done and the quest has started (Aris sent the player).
 [label,rfd_pete_cook]
-if (%hundred_pirate_quest_var >= ^rfd_pete_cook_ready & (inv_total(inv, hundred_pirate_raw_fishcake) > 0 | inv_total(inv, hundred_pirate_fishcake) > 0)) {
+if (%hundred_pirate_quest_var >= ^rfd_pete_wire & (inv_total(inv, hundred_pirate_raw_fishcake) > 0 | inv_total(inv, hundred_pirate_fishcake) > 0)) {
+    // No source found: a fishcake made before the second talk moves the quest on here, so the player is not stuck.
+    if (%hundred_pirate_quest_var < ^rfd_pete_cook_ready) {
+        %hundred_pirate_quest_var = ^rfd_pete_cook_ready;
+    }
     ~chatplayer("<p,neutral>I can't quite remember how I managed to save that pirate...");
     ~chatnpc("<p,neutral>The pirate? Yes, you used fishcakes didn't you?");
     ~chatplayer("<p,neutral>I did? Er... I mean I did.");

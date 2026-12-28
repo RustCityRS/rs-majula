@@ -980,8 +980,13 @@ fn the_whole_quest_from_start_to_pete() {
         // The mudskipper cave: five hides.
         engine.harness_telejump(client.pid, 2949, 1, 9514);
         wait(engine, &mut client, 3);
-        op_loc1(engine, &mut client, "seabed2_cavewall_mudskipper_caveentrancel", (2949, 9516), 30);
-        assert_eq!(coord_of(engine, &client), (2949, 9520, 1));
+        let said = op_loc1(engine, &mut client, "seabed2_cavewall_mudskipper_caveentrancel", (2949, 9516), 30);
+        assert_eq!(
+            coord_of(engine, &client),
+            (2949, 9520, 1),
+            "said {said:?}, rocks {}",
+            total(engine, &client, "hundred_pirate_rock")
+        );
         let skippers: Vec<Nid> = {
             let ids: Vec<_> = ["hundred_pirate_giant_mudskipper", "hundred_pirate_giant_mudskipper_2"]
                 .iter()
