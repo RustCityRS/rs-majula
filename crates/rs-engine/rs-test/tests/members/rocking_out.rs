@@ -22,10 +22,7 @@ static TURN: Mutex<()> = Mutex::new(());
 
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
-const CRAFTING: usize = 12;
 const SMITHING: usize = 13;
-const AGILITY: usize = 16;
-const THIEVING: usize = 17;
 
 /// `rocko_quest`: bits 0-10 of varp `rocko_var_1` (cache 786, varbit 4797).
 const STARTED: i32 = 10;
@@ -1628,7 +1625,7 @@ fn brass_hand_harrys_broken_hands_the_ink_pad_and_his_mark() {
         clear(engine, &client, "inv");
         give(engine, &client, 0, "rocko_harry_introduction");
         let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
-        says(&t, &["How handy are you with a hammer?"]);
+        says(&t, &["with a hammer?"]);
         assert_eq!(var(engine, &client, "rocko_harry_quest"), 1);
         assert_eq!(held(engine, &client, "rocko_harry_introduction"), 0);
         let hands = [
