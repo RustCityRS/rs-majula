@@ -6,7 +6,8 @@
 // contact conversation (the transcript says "after talking to Col. O'Niall"; this is ^slug2_asked_people).
 [opheld2,slug2_crystal_ball]
 if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
-    ~mesbox("Nobody answers the Commorb.");
+    // No source found: what contacting Savant says outside the quest.
+    ~displaymessage(^dm_default);
     return;
 }
 if (%slug2_main < ^slug2_asked_people) {

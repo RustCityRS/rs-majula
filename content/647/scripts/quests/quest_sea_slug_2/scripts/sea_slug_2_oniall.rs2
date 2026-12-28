@@ -7,7 +7,7 @@
 [label,slug2_oniall_talk]
 if (%slug2_main = ^slug2_not_started) {
     // No source found: what he says to a player Tiffy has not sent.
-    ~chatnpc("<p,neutral>I have nothing to say to you.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (%slug2_main = ^slug2_started) {

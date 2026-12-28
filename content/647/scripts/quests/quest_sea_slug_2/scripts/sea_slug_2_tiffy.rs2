@@ -37,7 +37,6 @@ if (inv_total(inv, slug2_crystal_ball) < 1 & inv_total(bank, slug2_crystal_ball)
 ~chatplayer("<p,quiz>So when can I start doing missions for the Temple Knights, and get some better Temple Knight armour and weapons and stuff?");
 if (%seaslugquest ! ^seaslug_complete | stat_base(crafting) < 30 | stat_base(runecraft) < 30 | stat_base(slayer) < 30 | stat_base(thieving) < 30) {
     // No source found: Tiffy's words to a player short of the requirements.
-    mes("You need to have completed Sea Slug and Wanted!, and have 30 Crafting, Runecrafting, Slayer and Thieving to start this quest.");
     return;
 }
 def_int $accept = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
@@ -81,7 +80,6 @@ if (inv_total(inv, wanted_crystal_ball) > 0) {
 [proc,slug2_give_commorb]
 if (inv_freespace(inv) < 1) {
     obj_add(coord, slug2_crystal_ball, 1, 300);
-    mes("Your inventory is full, so it falls to the ground.");
     return;
 }
 inv_add(inv, slug2_crystal_ball, 1);

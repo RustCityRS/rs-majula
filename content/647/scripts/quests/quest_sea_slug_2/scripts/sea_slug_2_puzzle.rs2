@@ -20,7 +20,8 @@ if ((last_useitem = slug2_page4a | last_useitem = slug2_page4b | last_useitem = 
 
 [label,slug2_open_puzzle]
 if (inv_total(inv, slug2_page4a) < 1 | inv_total(inv, slug2_page4b) < 1 | inv_total(inv, slug2_page4c) < 1) {
-    mes("You need all three fragments of the page to stick together.");
+    // No source found: a message for missing fragments.
+    ~displaymessage(^dm_default);
     return;
 }
 // The scrambled start has no source.

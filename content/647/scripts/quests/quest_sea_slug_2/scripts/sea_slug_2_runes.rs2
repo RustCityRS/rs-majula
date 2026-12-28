@@ -29,7 +29,7 @@ if (inv_total(inv, blankrune) < 1) {
     }
 }
 if (inv_freespace(inv) < 1 & inv_total(inv, $essence) > 1) {
-    mes("You do not have enough inventory space.");
+    ~displaymessage(^dm_invspace);
     return;
 }
 inv_del(inv, $essence, 1);
