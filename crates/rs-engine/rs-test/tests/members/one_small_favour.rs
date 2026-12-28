@@ -152,12 +152,7 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
         })
         .expect("the npc is spawned");
     world::calm(engine, x, z, 12);
-    // Phantuwti stands boxed in by wall flags, so no side tile is reachable; stand on her tile.
-    let (sx, sz) = if npc == "favour_phantuwti_farsight" {
-        (x, z)
-    } else {
-        world::beside(level, x, z).unwrap_or_else(|| beside(x, level, z))
-    };
+    let (sx, sz) = world::beside(level, x, z).unwrap_or_else(|| beside(x, level, z));
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 3);
     talk_to(client, nid);
@@ -538,7 +533,13 @@ fn a_pot_lid_is_thrown_fired_and_fitted_to_a_pot() {
         let clay = id(engine, "obj", "softclay");
         let wheel = loc_id(engine, "potter_s_wheel");
         client.op_loc_t(WHEEL.0, WHEEL.1, wheel, rs_test::names::BACKPACK, 0, clay);
-        tick(engine, &mut client, 6);
+        let said = converse(engine, &mut client, &[], 6);
+        assert!(
+            engine.harness_player(client.pid).unwrap().is_interface_open(905),
+            "the wheel asks what to make; {:?} at {:?}",
+            said.texts,
+            coord(engine, &client)
+        );
         client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
         tick(engine, &mut client, 8);
         assert_eq!(held(engine, &client, "potlid_unfired"), 1, "thrown");
@@ -917,6 +918,109 @@ fn the_kandarin_favours_run_from_arhein_to_the_fixed_landing_lights() {
         talk(engine, &mut client, "gnormadium_avlafrim", &["I've fixed all the lights!"]);
         assert_eq!(stage(engine, &client), 115, "the lights are on");
         assert_eq!(var(engine, &client, "onesmallfavourmulti") >> 25 & 1, 1, "all_lights_fixed");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
+    });
+}
+
+#[cfg(since_647)]
+/// The npcs of type `name` that are spawned.
+fn npcs_named(engine: &Engine, name: &str) -> Vec<rs_util::Nid> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .collect()
+}
+
+#[cfg(since_647)]
+/// Stands by the sculpture and reads the animate rock scroll in the backpack.
+fn read_scroll(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let (sx, sz) = beside(2621, 0, 9835);
+    engine.harness_telejump(client.pid, sx, 0, sz);
+    settle(engine, client, 3);
+    let scroll = id(engine, "obj", "favour_animate_rock");
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let slot = {
+        let backpack = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
+        (0..28u16)
+            .find(|&slot| backpack.get(slot).is_some_and(|o| o.id == scroll.g2()))
+            .expect("the scroll is in the backpack")
+    };
+    client.if_button(1, BACKPACK, slot, scroll);
+    converse(engine, client, &[], 300)
+}
+
+#[cfg(since_647)]
+#[test]
+fn the_mattress_the_scroll_and_the_slagilith_free_petra() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_rock", 115);
+        give(engine, &client, 0, "favour_matress_stodgy");
+
+        talk(
+            engine,
+            &mut client,
+            "thchomp_rantz_multi",
+            &["Ok, I've helped that Gnome, he shouldn't bother you anymore."],
+        );
+        assert_eq!(stage(engine, &client), 120, "Rantz fills the mattress");
+        assert_eq!(held(engine, &client, "favour_matress_stodgy"), 0);
+        assert_eq!(held(engine, &client, "favour_matress_comfy"), 1);
+
+        talk(engine, &mut client, "tindel_marchant", &["I have the mattress."]);
+        assert_eq!(stage(engine, &client), 125, "Tindel pays in iron oxide");
+        assert_eq!(held(engine, &client, "favour_matress_comfy"), 0);
+        assert_eq!(held(engine, &client, "favour_iron_oxide"), 1);
+
+        talk(engine, &mut client, "roots_cromperty_multi", &["Talk about One Small Favour."]);
+        assert_eq!(stage(engine, &client), 135, "Cromperty writes the scroll");
+        assert_eq!(held(engine, &client, "favour_iron_oxide"), 0);
+        assert_eq!(held(engine, &client, "favour_animate_rock"), 1);
+
+        set_stat(engine, &client, 0, 99);
+        set_stat(engine, &client, 2, 99);
+        set_stat(engine, &client, 3, 99);
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        let t = read_scroll(engine, &mut client);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        let slagilith = npcs_named(engine, "slagilith");
+        assert_eq!(slagilith.len(), 1, "the scroll wakes the Slagilith; {:?}", t.texts);
+        assert_eq!(stage(engine, &client), 135);
+        let nid = slagilith[0];
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels
+            [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+        let mut at = (0, 0);
+        for n in 0..120 {
+            let Some(npc) = engine.get_npc(nid) else { break };
+            at = (npc.npc.pathing.coord.x(), npc.npc.pathing.coord.z());
+            rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+            if n % 10 == 0 {
+                client.op_npc(2, nid);
+            }
+            converse(engine, &mut client, &[], 1);
+        }
+        converse(engine, &mut client, &[], 10);
+        assert!(npcs_named(engine, "slagilith").is_empty(), "the Slagilith dies");
+        assert_eq!(stage(engine, &client), 140);
+        let receiver = engine.harness_player(client.pid).unwrap().uid.username37();
+        for drop in ["uncut_ruby", "uncut_diamond", "adamantite_ore"] {
+            let o = id(engine, "obj", drop).g2();
+            let found = (at.0 - 3..=at.0 + 3)
+                .flat_map(|x| (at.1 - 3..=at.1 + 3).map(move |z| (x, z)))
+                .any(|(x, z)| engine.zones.find_obj(x, 0, z, o, Some(receiver)).is_some());
+            assert!(found, "{drop} on the ground");
+        }
+
+        let t = read_scroll(engine, &mut client);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        assert_eq!(stage(engine, &client), 145, "Petra is free; {:?}", t.texts);
+        assert!(npcs_named(engine, "favour_petra").is_empty(), "Petra leaves");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
