@@ -123,7 +123,9 @@ fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
         .npcs
         .iter()
         .flatten()
+        // Leeches also spawn in square 47_76, which is not the Abyss.
         .filter(|n| n.npc.uid.id() == id)
+        .filter(|n| name != "abyssal_leech" || n.npc.pathing.coord.z() / 64 == 75)
         .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
         .map(|(nid, c)| (nid, c.x(), c.y(), c.z()))
         .next()
@@ -210,11 +212,11 @@ fn each_skill_opens_a_way_through_and_a_rift_leads_to_its_altar() {
 
         // Layout 0: rock, tendrils, boil, eyes and gap at multilocs 2 to 6.
         let barriers: [(usize, Barrier); 5] = [
-            (MINING, (2, (18, 13), (19, 15), (19, 12))),
-            (WOODCUTTING, (3, (10, 21), (12, 22), (9, 22))),
-            (FIREMAKING, (4, (10, 33), (12, 34), (9, 34))),
-            (THIEVING, (5, (13, 42), (15, 43), (12, 43))),
-            (AGILITY, (6, (20, 49), (21, 48), (21, 51))),
+            (MINING, (2, (18, 13), (22, 21), (19, 12))),
+            (WOODCUTTING, (3, (10, 21), (19, 26), (9, 22))),
+            (FIREMAKING, (4, (10, 33), (16, 33), (9, 34))),
+            (THIEVING, (5, (13, 42), (19, 39), (12, 43))),
+            (AGILITY, (6, (20, 49), (23, 43), (21, 51))),
         ];
         for (stat, (multi, at, inside, outside)) in barriers {
             let local = |(x, z): (u16, u16)| (BASE.0 + x, BASE.1 + z);
@@ -263,12 +265,14 @@ fn each_skill_opens_a_way_through_and_a_rift_leads_to_its_altar() {
         give(engine, pid, "inv", 4, "blankrune", 1);
         give(engine, pid, "inv", 5, "bronze_full_helm", 1);
         let rift = loc(engine, LAW_RIFT.0);
-        engine.harness_telejump(pid, BASE.0 + 32, 0, BASE.1 + 32);
+        engine.harness_telejump(pid, BASE.0 + 43, 0, BASE.1 + 39);
         ticks(engine, &mut client, 2);
         client.op_loc(1, LAW_RIFT.1, LAW_RIFT.2, rift);
         ticks(engine, &mut client, 25);
         assert_eq!(coord(engine, pid).1 / 64, 75, "law refused");
 
+        engine.harness_telejump(pid, BASE.0 + 40, 0, BASE.1 + 25);
+        ticks(engine, &mut client, 2);
         let rift = loc(engine, AIR_RIFT.0);
         client.op_loc(1, AIR_RIFT.1, AIR_RIFT.2, rift);
         ticks(engine, &mut client, 30);

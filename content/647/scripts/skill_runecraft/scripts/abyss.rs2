@@ -51,19 +51,20 @@ switch_int (modulo(add($kind, $layout), 12)) {
     case default : return (0_47_75_42_12);
 }
 
-// The twelve ways in. STAND-IN: each tile inside the ring.
-[oploc1,rcu_outer_multi1] @abyss_barrier(1, 0_47_75_34_13);
-[oploc1,rcu_outer_multi2] @abyss_barrier(2, 0_47_75_19_15);
-[oploc1,rcu_outer_multi3] @abyss_barrier(3, 0_47_75_12_22);
-[oploc1,rcu_outer_multi4] @abyss_barrier(4, 0_47_75_12_34);
-[oploc1,rcu_outer_multi5] @abyss_barrier(5, 0_47_75_15_43);
-[oploc1,rcu_outer_multi6] @abyss_barrier(6, 0_47_75_21_48);
-[oploc1,rcu_outer_multi7] @abyss_barrier(7, 0_47_75_31_52);
-[oploc1,rcu_outer_multi8] @abyss_barrier(8, 0_47_75_42_48);
-[oploc1,rcu_outer_multi9] @abyss_barrier(9, 0_47_75_49_40);
-[oploc1,rcu_outer_multi10] @abyss_barrier(10, 0_47_75_51_31);
-[oploc1,rcu_outer_multi11] @abyss_barrier(11, 0_47_75_48_22);
-[oploc1,rcu_outer_multi12] @abyss_barrier(12, 0_47_75_42_15);
+// The twelve ways in. STAND-IN: each arrival tile, the walkable floor of the
+// inner ring (the rifts' side) nearest that way in.
+[oploc1,rcu_outer_multi1] @abyss_barrier(1, 0_47_75_31_18);
+[oploc1,rcu_outer_multi2] @abyss_barrier(2, 0_47_75_22_21);
+[oploc1,rcu_outer_multi3] @abyss_barrier(3, 0_47_75_19_26);
+[oploc1,rcu_outer_multi4] @abyss_barrier(4, 0_47_75_16_33);
+[oploc1,rcu_outer_multi5] @abyss_barrier(5, 0_47_75_19_39);
+[oploc1,rcu_outer_multi6] @abyss_barrier(6, 0_47_75_23_43);
+[oploc1,rcu_outer_multi7] @abyss_barrier(7, 0_47_75_31_45);
+[oploc1,rcu_outer_multi8] @abyss_barrier(8, 0_47_75_38_44);
+[oploc1,rcu_outer_multi9] @abyss_barrier(9, 0_47_75_44_37);
+[oploc1,rcu_outer_multi10] @abyss_barrier(10, 0_47_75_45_31);
+[oploc1,rcu_outer_multi11] @abyss_barrier(11, 0_47_75_43_24);
+[oploc1,rcu_outer_multi12] @abyss_barrier(12, 0_47_75_38_20);
 
 // Layouts 12 to 19 are the opening stages, not clicked.
 // STAND-IN for all five skills: the chance (level in 99), the 3 ticks a try
