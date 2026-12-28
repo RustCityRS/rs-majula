@@ -562,7 +562,7 @@ fn the_sconces_light_in_order_and_call_the_next_shadow() {
         let mut client = restorer(engine, "mom2_sconce", &[]);
         let rune = obj_id(engine, "firerune");
         let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
-        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().add(rune, 10, false);
+        engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().add(rune, 10, true);
         let p = engine.harness_player_mut(client.pid).unwrap();
         p.stats.levels[MAGIC] = 35;
         p.stats.base_levels[MAGIC] = 35;
