@@ -1121,7 +1121,7 @@ fn olaf_brine_rats() {
         let meat = id(engine, "obj", "raw_rat_meat");
 
         // The rat on 1 hitpoint: at 46 it is never harmed, at 47 one of these swings lands.
-        for level in [46u8, 47] {
+        for level in [46, 47] {
             let mut dropped = false;
             for _ in 0..30 {
                 keep_alive(engine, &client);
