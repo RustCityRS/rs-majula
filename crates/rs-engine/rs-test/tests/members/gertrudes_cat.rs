@@ -9,7 +9,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use client_packet::ClientPacket;
+use crate::client_packet::ClientPacket;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
