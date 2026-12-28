@@ -6,11 +6,11 @@
 %eaglepeak_quest = $stage;
 ~send_quest_progress(^questlist_eagles_peak, %eaglepeak_quest, ^eagles_peak_complete);
 
-// 2011's: C: the reward quest points; 2500 Hunter xp is the 2011 wiki's alone (spec fact "reward").
-// No source found: the scroll's picture (the eagle cape is our pick) and zoom.
+// The scroll's lines and ferret picture: Sal's Realm 2006 (complete.gif); RuneHQ 2012 has the lines.
+// STAND-IN: the ferret's zoom, not measured.
 [queue,eagles_peak_quest_complete]
 ~eagles_peak_set_progress(^eagles_peak_complete);
 stat_advance(hunter, 25000);
 session_log(^log_adventure, "Quest complete: Eagles' Peak");
-~send_quest_complete2(^questlist_eagles_peak, hunting_eagle_cape, 250, ^eagles_peak_questpoints, "You have completed Eagles' Peak!", "2,500 Hunter XP.|Ability to capture ferrets|using box traps.|Access to the eagle|transport system.");
-if_settext(questscroll_ver3:quest_reward1_ver3, "2 Quest Points.");
+~send_quest_complete2(^questlist_eagles_peak, hunting_ferret, 250, ^eagles_peak_questpoints, "You have completed Eagles' Peak!", "2500 Hunter XP|Ability to capture ferrets.|Access to fly the eagles from Eagles' Peak.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "2 Quest points");
