@@ -34,6 +34,7 @@ fn loc_id(engine: &Engine, name: &str) -> TypeId {
         .id
 }
 
+#[track_caller]
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = id(engine, "varp", "myreque_3_main_var");
     engine
@@ -56,6 +57,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
         .set(slot, o, 1);
 }
 
+#[track_caller]
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -631,6 +633,15 @@ const AGILITY: usize = 16;
 
 /// Stands at `from` (x, level, z), uses `op` on `loc` at `at` on that level, and
 /// returns where the player ends up.
+/// Start tile, loc, loc tile, op and the tile the hop ends on.
+type Step = (
+    (u16, u8, u16),
+    &'static str,
+    (u16, u16),
+    u8,
+    (u16, u8, u16),
+);
+
 fn hop(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -655,7 +666,7 @@ fn sickle_course_walk() {
         let mut client = login(engine, "myq3_helper", 20);
         let before = engine.harness_player(client.pid).unwrap().stats.xp[AGILITY];
         // (from, loc, at, op, expected end)
-        let steps: [((u16, u8, u16), &str, (u16, u16), u8, (u16, u8, u16)); 15] = [
+        let steps: [Step; 15] = [
             ((3598, 1, 3201), "myq3_agil_2_jump_north", (3598, 3203), 5, (3598, 1, 3203)),
             ((3599, 1, 3200), "myq3_agil_3_jump_east", (3601, 3200), 5, (3601, 1, 3200)),
             ((3606, 1, 3207), "myq3_agil_5_crawl_wall", (3606, 3208), 5, (3606, 1, 3208)),

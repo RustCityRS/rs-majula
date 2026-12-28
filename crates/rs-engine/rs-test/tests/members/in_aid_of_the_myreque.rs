@@ -23,6 +23,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
+#[allow(dead_code)]
 fn loc_id(engine: &Engine, name: &str) -> TypeId {
     engine
         .cache
