@@ -868,7 +868,7 @@ fn booth(
     client.op_loc(1, origin.0 + x, origin.1 + 9, loc);
     let t = converse(engine, client, choices, 400);
     let after = at(engine, client);
-    assert!(!t.messages.is_empty(), "no answer from {name}: player {before:?} then {after:?}, errors {:?}", engine.script_errors.take());
+    assert!(!t.texts.is_empty(), "no answer from {name}: player {before:?} then {after:?}, errors {:?}", engine.script_errors.take());
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
     t
 }
