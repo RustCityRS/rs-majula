@@ -5,6 +5,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_util::Nid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -74,7 +75,7 @@ fn says(t: &Conversation, lines: &[&str]) {
     }
 }
 
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
