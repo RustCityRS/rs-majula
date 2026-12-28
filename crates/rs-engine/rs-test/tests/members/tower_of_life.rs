@@ -288,7 +288,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     vars.get(v.g2()).as_int() & 31
 }
 
-fn login(engine: &mut Engine, name: &str, stage: i32, construction: u8) -> HarnessClient {
+fn login(engine: &mut Engine, name: &str, stage: i32, construction: u16) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
@@ -440,7 +440,7 @@ fn the_builder_is_dressed_tested_and_let_in() {
         says(&t, &["Simple, cheap beer. No problem."]);
         give(engine, &client, 5, "beer");
         let t = talk_near(engine, &mut client, "tol_npc_builder04", &[]);
-        says(&t, &["You said you wanted a beer?"]);
+        says(&t, &["Well, today's your lucky day!"]);
         assert_eq!(held(engine, &client, "beer"), 0);
         assert_eq!(held(engine, &client, "tol_player_construction_shirt"), 1);
 
