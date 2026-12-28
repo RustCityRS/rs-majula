@@ -49,7 +49,7 @@ if ($s < ^myq3_message_delivered) {
     $text = append($text, "@dbl@I should follow Veliaf's directions: @dre@Drezel@dbl@, then @dre@King Roald@dbl@, then back to @dre@Veliaf@dbl@.|");
 } else if ($s < ^myq3_hideout_revisited) {
     $text = append($text, "@dbl@I should take the news to @dre@Vertida@dbl@ in the hideout.|");
-} else {
+} else if ($s < ^myq3_safalaan_met) {
     $text = append($text, "@dbl@Vertida wants me to find @dre@Safalaan@dbl@ near Castle Drakan.|");
 }
 ~quest_journal("The Darkness of Hallowvale", $text);

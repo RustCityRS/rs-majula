@@ -290,6 +290,10 @@ p_telejump(0_53_54_25_38);
 if (%myq3_main_quest < ^myq3_hideout_revisited) {
     ~myq3_set_progress(^myq3_hideout_revisited);
 }
+// Safalaan is out sketching by the castle until the third sketch is made.
+if (%myq3_main_quest < ^myq3_sketched_south) {
+    %myq3_safalaan_visible = 1;
+}
 @myq3_vertida_revisit_menu;
 
 [label,myq3_vertida_revisit_menu]
