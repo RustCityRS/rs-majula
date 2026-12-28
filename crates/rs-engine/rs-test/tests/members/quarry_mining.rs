@@ -78,6 +78,11 @@ fn a_chisel_splits_granite() {
 
         // The chisel on the 5 kg block.
         use_on(&mut client, (chisel, 0), (medium, 1));
+        engine.harness_inputs();
+        // The animation mask is cleared at the end of a tick: read it first.
+        let split = engine.cache.seqs.get_by_debugname("seq_11146").unwrap().id;
+        let player = engine.harness_player(pid).unwrap();
+        assert_eq!(player.info.anim_id, Some(split), "splitting");
         ticks(engine, &mut client);
         assert_eq!(count(engine, medium), 0);
         assert_eq!(count(engine, small), 2);
