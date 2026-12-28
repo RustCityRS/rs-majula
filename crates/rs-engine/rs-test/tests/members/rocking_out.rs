@@ -38,7 +38,7 @@ const LOCKER: (u16, u16) = (2965, 3198);
 const CELL: (u16, u16) = (3033, 2987);
 
 /// Cache 786's varbits of the cell: (name, base varp, start bit, end bit).
-const VARBITS: [(&str, &str, u32, u32); 14] = [
+const VARBITS: [(&str, &str, u32, u32); 19] = [
     ("rocko_tapped_pipe", "rocko_var_1", 25, 25),
     ("rocko_used_shirt", "rocko_var_1", 27, 27),
     ("rocko_perch_rock", "rocko_harry_hand_varp", 19, 22),
@@ -53,6 +53,11 @@ const VARBITS: [(&str, &str, u32, u32); 14] = [
     ("rocko_brain_bar_straight", "rocko_var_2", 14, 14),
     ("rocko_brain_bar_paid", "rocko_var_2", 30, 30),
     ("rocko_brain_taken_items", "rocko_var_2", 31, 31),
+    ("rocko_teach_quest", "rocko_var_2", 17, 19),
+    ("rocko_teach_key_karamthulhu", "rocko_var_2", 21, 21),
+    ("rocko_teach_rubble", "rocko_var_2", 22, 24),
+    ("rocko_harry_quest", "rocko_var_2", 28, 29),
+    ("rocko_harry_seen_mark", "rocko_harry_hand_varp", 18, 18),
 ];
 
 fn raw_var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -1506,6 +1511,183 @@ fn braindeath_disguises_the_barman_loop_the_order_and_the_mark() {
         says(&t, &["That's great! Here's the gold I promised you."]);
         assert_eq!(held(engine, &client, "coins"), before + 20);
         assert_eq!(var(engine, &client, "rocko_brain_bar_paid"), 1);
+        no_errors(engine);
+    });
+}
+
+/// `OPLOC1` on a loc from each walkable tile about it on `level` in turn, until it is reached.
+fn op_on_level(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+    level: u8,
+) -> Conversation {
+    let mut tiles: Vec<(i16, i16)> = (-2i16..=2)
+        .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
+        .filter(|&(dx, dz)| (dx, dz) != (0, 0))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    for (dx, dz) in tiles {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(at.0, level, at.1) {
+            continue;
+        }
+        tele(engine, client, at, level);
+        let t = op_loc(engine, client, 1, loc, (x, z), &[]);
+        if !t.messages.iter().any(|m| m == "I can't reach that!") {
+            settle(engine, client, 4);
+            return t;
+        }
+    }
+    panic!("{loc} at ({x}, {z}) on level {level} was never reached");
+}
+
+fn level(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+#[test]
+fn teachs_task_the_dive_the_wreck_and_the_idol() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ro_teach", 31);
+        clear(engine, &client, "inv");
+        clear(engine, &client, "worn");
+        let t = talk_near(engine, &mut client, "bill_teach", &[]);
+        says(&t, &["'Tis a letter of introduction to Brass Hand Harry."]);
+        assert_eq!(var(engine, &client, "rocko_teach_quest"), 1);
+        assert_eq!(held(engine, &client, "rocko_harry_introduction"), 1);
+        let t = talk_near(engine, &mut client, "bill_teach", &[]);
+        says(&t, &["Not too good. I have not spoken to Mufassah yet."]);
+
+        let t = talk_near(
+            engine,
+            &mut client,
+            "rocko_teach_50_ships",
+            &["Yes! Where do I sign up?"],
+        );
+        says(&t, &["Sorry, Captain, I have to go ash my hair."]);
+        assert_eq!(var(engine, &client, "rocko_teach_quest"), 2);
+        let t = talk_near(engine, &mut client, "rocko_teach_50_ships", &[]);
+        says(&t, &["I get the feeling you would."]);
+
+        // No diving gear: the chain keeps the player ashore.
+        op_on_level(engine, &mut client, "rocko_dragontooth_diving_point", (3818, 3571), 0);
+        assert!(coord(engine, &client).1 < 6400);
+        wear(engine, &client, 0, "hundred_pirate_diving_helmet");
+        wear(engine, &client, 1, "hundred_pirate_diving_backpack");
+        op_on_level(engine, &mut client, "rocko_dragontooth_diving_point", (3818, 3571), 0);
+        assert_eq!(coord(engine, &client), (3795, 9938));
+
+        talk_near(engine, &mut client, "rocko_teach_multi_key_karamthulhu", &[]);
+        settle(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "rocko_teach_cabin_key"), 1);
+        assert_eq!(var(engine, &client, "rocko_teach_key_karamthulhu"), 1);
+
+        // Aboard: the ladder, the upper stairs, the chest, and back down.
+        op_on_level(engine, &mut client, "brain_boat_loc_ladder_bottom", (3808, 9954), 0);
+        assert_eq!(level(engine, &client), 1);
+        op_on_level(engine, &mut client, "brain_boat_upperfloor_stairs_mid_02", (3804, 9954), 1);
+        assert_eq!(level(engine, &client), 2);
+        op_on_level(engine, &mut client, "rocko_treasure_chest", (3799, 9953), 2);
+        assert_eq!(held(engine, &client, "rocko_teach_crowbar"), 1);
+        op_on_level(engine, &mut client, "brain_boat_stairs_down", (3803, 9954), 2);
+        assert_eq!(level(engine, &client), 1);
+        op_on_level(engine, &mut client, "brain_boat_loc_ladder_top", (3808, 9954), 1);
+        assert_eq!(level(engine, &client), 0);
+
+        for dug in 1..=4 {
+            op_on_level(engine, &mut client, "rocko_multi_rubble", (3797, 9953), 0);
+            assert_eq!(var(engine, &client, "rocko_teach_rubble"), dug);
+        }
+        op_on_level(engine, &mut client, "rocko_multi_rubble", (3797, 9953), 0);
+        assert_eq!(held(engine, &client, "rocko_teach_many_headed_idol"), 1);
+
+        op_on_level(engine, &mut client, "rocko_anchor_bottom", (3795, 9937), 0);
+        assert!(coord(engine, &client).1 < 6400);
+
+        let t = talk_near(engine, &mut client, "bill_teach", &[]);
+        says(&t, &["See, nice and simple!"]);
+        assert_eq!(held(engine, &client, "rocko_teach_many_headed_idol"), 0);
+        assert_eq!(held(engine, &client, "rocko_teach_mark"), 1);
+        assert_eq!(var(engine, &client, "rocko_teach_quest"), 3);
+        assert_eq!(stage(engine, &client), 31);
+        let t = talk_near(engine, &mut client, "rocko_teach_50_ships", &[]);
+        says(&t, &["I'd best tighten my laces now to prevent excess boot-trembling."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn brass_hand_harrys_broken_hands_the_ink_pad_and_his_mark() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ro_harry", 31);
+        clear(engine, &client, "inv");
+        give(engine, &client, 0, "rocko_harry_introduction");
+        let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
+        says(&t, &["How handy are you with a hammer?"]);
+        assert_eq!(var(engine, &client, "rocko_harry_quest"), 1);
+        assert_eq!(held(engine, &client, "rocko_harry_introduction"), 0);
+        let hands = [
+            ("rocko_harry_hand_a", "rocko_harry_fingers"),
+            ("rocko_harry_hand_b", "rocko_harry_thumb"),
+            ("rocko_harry_hand_c", "rocko_harry_hand"),
+            ("rocko_harry_hand_d", "rocko_harry_wrist"),
+            ("rocko_harry_hand_e", "rocko_harry_brace"),
+        ];
+        clear(engine, &client, "inv");
+        for (slot, (hand, piece)) in hands.into_iter().enumerate() {
+            give(engine, &client, slot as u16, hand);
+            op_held(engine, &mut client, slot as u16, hand);
+            assert_eq!(held(engine, &client, hand), 0, "{hand}");
+            assert_eq!(held(engine, &client, piece), 1, "{piece}");
+        }
+
+        // The puzzle is not built: the finished hand is given here.
+        clear(engine, &client, "inv");
+        give(engine, &client, 0, "rocko_harry_fixed_hand");
+        let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
+        says(&t, &["That was quick. Here is the ink pad and paper I generally use."]);
+        assert_eq!(var(engine, &client, "rocko_harry_quest"), 2);
+        assert_eq!(held(engine, &client, "rocko_harry_ink_pad"), 1);
+        assert_eq!(held(engine, &client, "rocko_harry_paper"), 1);
+
+        let slot = |engine: &mut Engine, client: &HarnessClient, name: &str| {
+            let o = id(engine, "obj", name);
+            (0..28)
+                .find(|&s| inv_named(engine, client, "inv").has_at(s, o))
+                .unwrap_or_else(|| panic!("{name} is carried"))
+        };
+        let hand = slot(engine, &client, "rocko_harry_fixed_hand");
+        let pad = slot(engine, &client, "rocko_harry_ink_pad");
+        use_items(
+            engine,
+            &mut client,
+            (hand, "rocko_harry_fixed_hand"),
+            (pad, "rocko_harry_ink_pad"),
+            &[],
+        );
+        assert_eq!(held(engine, &client, "rocko_harry_inky_hand"), 1);
+        let inky = slot(engine, &client, "rocko_harry_inky_hand");
+        let paper = slot(engine, &client, "rocko_harry_paper");
+        let t = use_items(
+            engine,
+            &mut client,
+            (inky, "rocko_harry_inky_hand"),
+            (paper, "rocko_harry_paper"),
+            &[],
+        );
+        chat(&t, "You make the mark of a brass hand on the paper.");
+        assert_eq!(held(engine, &client, "rocko_harry_mark"), 1);
+
+        let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
+        says(&t, &["Young Ralph will certainly take that as my mark."]);
+        assert_eq!(var(engine, &client, "rocko_harry_quest"), 3);
+        assert_eq!(var(engine, &client, "rocko_harry_seen_mark"), 1);
+        assert_eq!(held(engine, &client, "rocko_harry_mark"), 1);
+        assert_eq!(stage(engine, &client), 31);
         no_errors(engine);
     });
 }
