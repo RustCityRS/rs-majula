@@ -578,10 +578,21 @@ const LINES: [(u16, char, u16, u16); 10] = [
 
 /// Sweeps `lines` in the player's clearing, whose corner is `base`.
 fn sweep(engine: &mut Engine, client: &mut HarnessClient, base: (u16, u16), lines: &[u16]) {
-    for &line in lines {
+    for (i, &line) in lines.iter().enumerate() {
         let &(_, part, x, z) = LINES.iter().find(|l| l.0 == line).unwrap();
         let name = format!("swept_aggies_puzzle_ground_decor{line:02}{part}");
         click_loc(engine, client, base.0 + x, base.1 + z, &name);
+        if i < 3 {
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            let said = HarnessClient::game_messages(&client.packets());
+            assert_eq!(
+                (swept1(engine, client) >> 13) & 7,
+                i as i32 + 1,
+                "line {line} at {:?}, player at {:?}, corner {base:?}, {said:?}",
+                (base.0 + x, base.1 + z),
+                (c.x(), c.z()),
+            );
+        }
     }
 }
 
