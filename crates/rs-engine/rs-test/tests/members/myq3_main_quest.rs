@@ -171,6 +171,49 @@ fn talk(
     talk
 }
 
+/// As [`talk`], for an npc behind walls: tries the tiles around it, nearest
+/// first, until the chat opens.
+fn talk_near(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = id(engine, "npc", name);
+    let (nid, level, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.y(), c.x(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    let mut stands = Vec::new();
+    for dz in -2i16..=2 {
+        for dx in -2i16..=2 {
+            let (sx, sz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+            if (dx, dz) != (0, 0) && !rsmod::is_flagged(sx, sz, level, 0x100 | 0x200000) {
+                stands.push((sx, sz));
+            }
+        }
+    }
+    stands.sort_by_key(|&(sx, sz)| sx.abs_diff(x) + sz.abs_diff(z));
+    for (sx, sz) in stands {
+        engine.harness_telejump(client.pid, sx, level, sz);
+        settle(engine, client, 3);
+        talk_to(client, nid);
+        // Short enough that a tile that cannot reach does not idle the player out.
+        let t = converse(engine, client, choices, 40);
+        if !t.texts.is_empty() {
+            return t;
+        }
+    }
+    panic!("no tile beside {name} can reach it")
+}
+
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
         let joined = t.texts.join(" ");
@@ -839,19 +882,11 @@ fn sketches_and_vanstrom() {
     runner::on_loaded_engine(|engine| {
         let errors = rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors);
         let mut client = login(engine, "myq3_sketch", 90);
-        eprintln!("DBG here {}", engine.harness_player(client.pid).is_some());
-        let t = talk(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
-        eprintln!(
-            "DBG there {} {:?} {:?} {:?}",
-            engine.harness_player(client.pid).is_some(),
-            t.texts,
-            t.messages,
-            engine.script_errors.take()
-        );
+        talk_near(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
         assert_eq!(stage(engine, &client), 100);
 
         // Safalaan sets the task.
-        let t = talk(
+        let t = talk_near(
             engine,
             &mut client,
             "myreque_pt3_multi_safalaan_castle",
@@ -934,7 +969,7 @@ fn sketches_and_vanstrom() {
         engine.harness_close_modal(client.pid);
 
         // Safalaan, back at the base camp, takes the sketches.
-        let t = talk(
+        let t = talk_near(
             engine,
             &mut client,
             "myreque_pt3_multi_safalaan_basecamp",
@@ -946,7 +981,7 @@ fn sketches_and_vanstrom() {
         for n in 1..=3 {
             assert_eq!(held(engine, &client, &format!("myq3_castle_sketch_{n}")), 0);
         }
-        let t = talk(
+        let t = talk_near(
             engine,
             &mut client,
             "myreque_pt3_multi_safalaan_basecamp",
