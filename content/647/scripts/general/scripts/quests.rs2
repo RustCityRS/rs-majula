@@ -418,6 +418,9 @@ if (%olaf_quest_var = ^olafq_complete) {
 if (%tog_juna_bowl >= ^tog_complete) {
     $questpoints = add($questpoints, ^tog_questpoints);
 }
+if (%motwl_main = ^motwl_complete) {
+    $questpoints = add($questpoints, ^motwl_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
