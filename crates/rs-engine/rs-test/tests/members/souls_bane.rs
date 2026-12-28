@@ -849,9 +849,12 @@ fn surface_tolna_finishes_the_quest() {
         assert_eq!(xp_of(engine, &client, DEFENCE) - defence, 5000);
         assert_eq!(xp_of(engine, &client, HITPOINTS) - hitpoints, 5000);
         assert_eq!(held(engine, &client, "coins"), 500);
-        // Once only.
-        talk_near(engine, &mut client, "soulbane_tolna_multi", &[]);
+        // Once only. No line after completion is sourced, so this click opens no box.
+        let (nid, ..) = npcs(engine, "soulbane_tolna_multi")[0];
+        talk_to(&mut client, nid);
+        settle(engine, &mut client, 5);
         assert_eq!(held(engine, &client, "coins"), 500);
+        assert_eq!(var(engine, &client, "qp"), qp + 1);
         assert!(engine.script_errors.take().is_empty());
     });
 }
