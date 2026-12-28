@@ -773,3 +773,166 @@ fn envoy_chain() {
         assert_eq!(engine.script_errors.take().len(), 0);
     });
 }
+
+// Part 4: Safalaan, the three sketches, Vanstrom and Sarius.
+
+const LOGO_NORTH: (u16, u16) = (3556, 3383);
+const LOGO_WEST: (u16, u16) = (3524, 3348);
+const LOGO_SOUTH: (u16, u16) = (3584, 3333);
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = id(engine, "obj", name);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let items = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28u16)
+        .find(|&s| items.get(s).is_some_and(|i| i.id == o.g2()))
+        .unwrap_or_else(|| panic!("{name} is held"))
+}
+
+/// Stands on the sickle logo and uses the charcoal on the papyrus.
+fn sketch(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) -> Conversation {
+    let logo = loc_id(engine, "myq3_sickle_logo_floor");
+    let level = (0u8..4)
+        .find(|&y| engine.zones.loc_at(at.0, y, at.1, logo).is_some())
+        .expect("a sickle logo is placed");
+    engine.harness_telejump(client.pid, at.0, level, at.1);
+    settle(engine, client, 3);
+    let charcoal = id(engine, "obj", "charcoal");
+    let papyrus = id(engine, "obj", "papyrus");
+    let (c, p) = (slot_of(engine, client, "charcoal"), slot_of(engine, client, "papyrus"));
+    client.if_button_t(BACKPACK, c, charcoal, BACKPACK, p, papyrus);
+    converse(engine, client, &[], 100)
+}
+
+fn lines_of(t: &Conversation) -> String {
+    format!("{} {}", t.texts.join(" "), t.messages.join(" "))
+}
+
+fn shows(t: &Conversation, line: &str) {
+    assert!(
+        lines_of(t).contains(line),
+        "2011 shows {line:?}; {:?} (chat {:?})",
+        t.texts,
+        t.messages
+    );
+}
+
+#[test]
+fn sketches_and_vanstrom() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "myq3_sketch", 90);
+        talk(engine, &mut client, "vertida_sefalatis", &["Okay, thanks."]);
+        assert_eq!(stage(engine, &client), 100);
+
+        // Safalaan sets the task.
+        let t = talk(
+            engine,
+            &mut client,
+            "myreque_pt3_multi_safalaan_castle",
+            &[
+                "I was attacked near Paterdomus on my travels.",
+                "Can I help in some way?",
+                "Okay, thanks.",
+            ],
+        );
+        shows(&t, "Ah, Veliaf!");
+        shows(&t, "This is dreadful!");
+        shows(&t, "northern, western, and southern");
+        assert_eq!(stage(engine, &client), 110);
+        assert_eq!(held(engine, &client, "charcoal"), 1);
+        assert_eq!(held(engine, &client, "papyrus"), 3);
+
+        // Out of order: the south side before the north does nothing.
+        sketch(engine, &mut client, LOGO_SOUTH);
+        assert_eq!(held(engine, &client, "papyrus"), 3);
+
+        let t = sketch(engine, &mut client, LOGO_NORTH);
+        shows(&t, "You make the first sketch of the north facing side.");
+        assert_eq!(held(engine, &client, "myq3_castle_sketch_1"), 1);
+        assert_eq!(stage(engine, &client), 120);
+
+        let t = sketch(engine, &mut client, LOGO_WEST);
+        shows(&t, "You make the sketch of the western approach.");
+        shows(&t, "Visciously efficient as ever");
+        shows(&t, "Vanstrom flies away.");
+        assert_eq!(held(engine, &client, "myq3_castle_sketch_2"), 1);
+        assert_eq!(stage(engine, &client), 130);
+
+        // The south side: Vanstrom attacks. He cannot be hurt, and he does not kill.
+        let t = sketch(engine, &mut client, LOGO_SOUTH);
+        shows(&t, "Prepare to die!");
+        let want = id(engine, "npc", "myq3_vanstrom_klause_vampyre_attack");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .expect("Vanstrom is there")
+            .npc
+            .uid
+            .nid();
+        client.op_npc(2, nid);
+        let full = 990;
+        let mut hurt = false;
+        for _ in 0..60 {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            hurt |= life::of(player) < full;
+            life::set(player, full);
+            engine.tick();
+        }
+        let t = converse(engine, &mut client, &[], 300);
+        shows(&t, "Sorry for the interruption");
+        shows(&t, "why else would you be here?");
+        assert!(hurt || life::get(engine, client.pid) > 0, "alive after the knockout");
+        assert_eq!(stage(engine, &client), 135, "Sarius has spoken");
+        assert_eq!(held(engine, &client, "myq3_castle_sketch_3"), 0);
+
+        let t = sketch(engine, &mut client, LOGO_SOUTH);
+        shows(&t, "You make a sketch of the south facing side.");
+        assert_eq!(held(engine, &client, "myq3_castle_sketch_3"), 1);
+        assert_eq!(stage(engine, &client), 140);
+
+        // Look-at opens the sketch.
+        let s = slot_of(engine, &client, "myq3_castle_sketch_1");
+        let o = id(engine, "obj", "myq3_castle_sketch_1");
+        client.if_button(2, BACKPACK, s, o);
+        settle(engine, &mut client, 3);
+        assert!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .is_interface_open(rs_test::names::iface("myq3_castle_sketch_north")),
+            "the north sketch interface"
+        );
+        engine.harness_close_modal(client.pid);
+
+        // Safalaan, back at the base camp, takes the sketches.
+        let t = talk(
+            engine,
+            &mut client,
+            "myreque_pt3_multi_safalaan_basecamp",
+            &["I have all three sketches for you!", "Okay, thanks."],
+        );
+        shows(&t, "Sarius, you say.");
+        shows(&t, "You have my gratitude, friend!");
+        assert_eq!(stage(engine, &client), 150);
+        for n in 1..=3 {
+            assert_eq!(held(engine, &client, &format!("myq3_castle_sketch_{n}")), 0);
+        }
+        let t = talk(
+            engine,
+            &mut client,
+            "myreque_pt3_multi_safalaan_basecamp",
+            &["How do you like those sketches I did for you?", "Okay, thanks."],
+        );
+        shows(&t, "really very good");
+        assert_eq!(engine.script_errors.take().len(), 0);
+    });
+}
