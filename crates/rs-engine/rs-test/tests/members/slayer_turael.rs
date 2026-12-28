@@ -77,13 +77,22 @@ fn beside(x: u16, z: u16) -> impl Iterator<Item = (u16, u16)> {
 
 /// A spawned npc of that name on the ground level: its nid and tile.
 fn npc(engine: &Engine, name: &str) -> (Nid, u16, u16) {
+    npc_other(engine, name, None)
+}
+
+/// As `npc`, passing over one already used (a killed npc stays listed until it respawns).
+fn npc_other(engine: &Engine, name: &str, skip: Option<Nid>) -> (Nid, u16, u16) {
     let want = *engine.cache.npcs.debugnames.get(name).unwrap();
     engine
         .npc_list
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0)
+        .find(|n| {
+            n.npc.uid.id() == want
+                && n.npc.pathing.coord.y() == 0
+                && Some(n.npc.uid.nid()) != skip
+        })
         .map(|n| {
             let c = n.npc.pathing.coord;
             (n.npc.uid.nid(), c.x(), c.z())
@@ -188,8 +197,8 @@ fn turael_does_not_repeat_the_last_task() {
 }
 
 /// Kills a goblin with fists.
-fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient) {
-    let (nid, x, z) = npc(engine, "goblin_12353");
+fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient, skip: Option<Nid>) -> Nid {
+    let (nid, x, z) = npc_other(engine, "goblin_12353", skip);
     let at = beside(x, z).next().expect("a tile beside the goblin");
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -214,6 +223,7 @@ fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient) {
         }
     }
     client.packets();
+    nid
 }
 
 #[test]
@@ -228,7 +238,7 @@ fn kills_on_task_count_down_and_pay_slayer_xp() {
             engine.harness_player(client.pid).unwrap().stats.xp[SLAYER]
         };
         let before = xp(engine, &client);
-        kill_goblin(engine, &mut client);
+        let first = kill_goblin(engine, &mut client, None);
         assert_eq!(var(engine, &client, "slayer_count"), 1);
         // A level 2 goblin's 50 life points are 5 xp.
         assert_eq!(xp(engine, &client) - before, 50);
@@ -261,7 +271,7 @@ fn kills_on_task_count_down_and_pay_slayer_xp() {
             t.texts
         );
 
-        kill_goblin(engine, &mut client);
+        kill_goblin(engine, &mut client, Some(first));
         assert_eq!(var(engine, &client, "slayer_count"), 0);
         assert_eq!(var(engine, &client, "slayer_target"), 0, "the task is done");
         assert_eq!(xp(engine, &client) - before, 100);
