@@ -103,13 +103,12 @@ if ($exclude = 3) {
 }
 return(~p_choice4("Where can I find the true Year?", 1, $wow, 2, $how, 3, "Goodbye.", 4));
 
-// The key and its message. No source found for a full pack.
+// The key and its message. No source found for a full pack, so none is shown.
 [proc,holly_give_key](obj $key, string $message)
 if (inv_total(inv, $key) > 0) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    ~mesbox("You don't have enough inventory space to take the key.");
     return;
 }
 inv_add(inv, $key, 1);

@@ -33,9 +33,8 @@ if (~has_axe = true) {
     ~chatnpc("<p,neutral>You've already got a hatchet.");
 } else {
     // The wiki's Easter Bunny page: he gives out bronze hatchets and tinderboxes.
-    // No source found: the message when the pack is full.
+    // No source found: the message when the pack is full, so none is shown.
     if (inv_freespace(inv) < 1) {
-        ~mesbox("You don't have enough inventory space to take the hatchet.");
         return;
     }
     inv_add(inv, bronze_axe, 1);
@@ -46,7 +45,6 @@ if (inv_total(inv, tinderbox) > 0) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    ~mesbox("You don't have enough inventory space to take the tinderbox.");
     return;
 }
 inv_add(inv, tinderbox, 1);
