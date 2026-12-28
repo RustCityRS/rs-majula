@@ -85,7 +85,7 @@ npc_setmode(opplayer2);
 // "Always drops nothing".
 [proc,lunar_me_death]
 if (npc_findhero = ^true) {
-    queue(lunar_me_won, 0);
+    queue(lunar_me_won, 0, 0);
 }
 gosub(npc_death);
 
