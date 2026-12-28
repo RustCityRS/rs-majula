@@ -1,0 +1,169 @@
+// Allotment and flower patches: rake, weeds growing back, inspect and filling a
+// plant pot. The ops are on the base loc; its varbit picks what the client shows.
+
+[oploc1,farming_veg_patch_1] @farming_rake;
+[oploc1,farming_veg_patch_2] @farming_rake;
+[oploc1,farming_veg_patch_3] @farming_rake;
+[oploc1,farming_veg_patch_4] @farming_rake;
+[oploc1,farming_veg_patch_5] @farming_rake;
+[oploc1,farming_veg_patch_6] @farming_rake;
+[oploc1,farming_veg_patch_7] @farming_rake;
+[oploc1,farming_veg_patch_8] @farming_rake;
+[oploc1,farming_flower_patch_1] @farming_rake;
+[oploc1,farming_flower_patch_2] @farming_rake;
+[oploc1,farming_flower_patch_3] @farming_rake;
+[oploc1,farming_flower_patch_4] @farming_rake;
+
+[oploc2,farming_veg_patch_1] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_2] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_3] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_4] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_5] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_6] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_7] @farming_inspect_allotment;
+[oploc2,farming_veg_patch_8] @farming_inspect_allotment;
+// No sourced flower patch line: it says nothing.
+[oploc2,farming_flower_patch_1] ~farming_grow;
+[oploc2,farming_flower_patch_2] ~farming_grow;
+[oploc2,farming_flower_patch_3] ~farming_grow;
+[oploc2,farming_flower_patch_4] ~farming_grow;
+
+[oploc4,farming_veg_patch_1] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_2] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_3] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_4] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_5] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_6] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_7] @skill_guide(farming, 0);
+[oploc4,farming_veg_patch_8] @skill_guide(farming, 0);
+[oploc4,farming_flower_patch_1] @skill_guide(farming, 5);
+[oploc4,farming_flower_patch_2] @skill_guide(farming, 5);
+[oploc4,farming_flower_patch_3] @skill_guide(farming, 5);
+[oploc4,farming_flower_patch_4] @skill_guide(farming, 5);
+
+[oplocu,farming_veg_patch_1] @farming_use_on_patch;
+[oplocu,farming_veg_patch_2] @farming_use_on_patch;
+[oplocu,farming_veg_patch_3] @farming_use_on_patch;
+[oplocu,farming_veg_patch_4] @farming_use_on_patch;
+[oplocu,farming_veg_patch_5] @farming_use_on_patch;
+[oplocu,farming_veg_patch_6] @farming_use_on_patch;
+[oplocu,farming_veg_patch_7] @farming_use_on_patch;
+[oplocu,farming_veg_patch_8] @farming_use_on_patch;
+[oplocu,farming_flower_patch_1] @farming_use_on_patch;
+[oplocu,farming_flower_patch_2] @farming_use_on_patch;
+[oplocu,farming_flower_patch_3] @farming_use_on_patch;
+[oplocu,farming_flower_patch_4] @farming_use_on_patch;
+
+[label,farming_use_on_patch]
+switch_obj (last_useitem) {
+    case rake : @farming_rake;
+    case plantpot_empty : @farming_fill_pot;
+    case default : ~displaymessage(^dm_default);
+}
+
+// One weed a go; p_oploc keeps at it until the patch is weeded.
+[label,farming_rake]
+~farming_grow;
+if (~farming_patch_value(loc_type) >= ^farming_weeded | inv_total(inv, rake) < 1) {
+    return;
+}
+anim(farming_raking, 0);
+// STAND-IN: raking sound and time per weed, the cache's farming_raking and 4 ticks.
+sound_synth(farming_raking, 1, 0);
+p_delay(3);
+def_int $value = calc(~farming_patch_value(loc_type) + 1);
+~farming_set_patch(loc_type, $value);
+// With a full pack the weed is lost but the experience is not (2011 wiki, Weeds).
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, weeds, 1);
+}
+stat_advance(farming, ^farming_weed_xp);
+if ($value < ^farming_weeded) {
+    p_oploc(1);
+}
+
+[label,farming_inspect_allotment]
+~farming_grow;
+// No sourced line for a patch with weeds in it: it says nothing.
+if (~farming_patch_value(loc_type) = ^farming_weeded) {
+    // STAND-IN: the allotment's own weeded line, joined from the herb patch's
+    // (2010 video) and the allotment's first sentence (wiki Talk:Scarecrow).
+    mes("This is an allotment. The soil has not been treated. The patch is empty and weeded.");
+}
+
+[label,farming_fill_pot]
+~farming_grow;
+if (~farming_patch_value(loc_type) ! ^farming_weeded | inv_total(inv, gardening_trowel) < 1) {
+    return;
+}
+anim(farming_trowel_dig, 0);
+// STAND-IN: filling sound, the cache's farming_fillplantpot.
+sound_synth(farming_fillplantpot, 1, 0);
+inv_setslot(inv, last_useslot, plantpot_compost, 1);
+
+// The weeds grow on one clock: a stage for each five-minute cycle gone by.
+[proc,farming_grow]
+def_int $cycle = calc(date_minutes / ^farming_cycle_minutes);
+def_int $elapsed = calc($cycle - %farming_growth_cycle);
+if ($elapsed <= 0) {
+    return;
+}
+%farming_growth_cycle = $cycle;
+%farming_veg_varbit_1 = ~farming_regrow(%farming_veg_varbit_1, $elapsed);
+%farming_veg_varbit_2 = ~farming_regrow(%farming_veg_varbit_2, $elapsed);
+%farming_veg_varbit_3 = ~farming_regrow(%farming_veg_varbit_3, $elapsed);
+%farming_veg_varbit_4 = ~farming_regrow(%farming_veg_varbit_4, $elapsed);
+%farming_veg_varbit_5 = ~farming_regrow(%farming_veg_varbit_5, $elapsed);
+%farming_veg_varbit_6 = ~farming_regrow(%farming_veg_varbit_6, $elapsed);
+%farming_veg_varbit_7 = ~farming_regrow(%farming_veg_varbit_7, $elapsed);
+%farming_veg_varbit_8 = ~farming_regrow(%farming_veg_varbit_8, $elapsed);
+%farming_flower_varbit_1 = ~farming_regrow(%farming_flower_varbit_1, $elapsed);
+%farming_flower_varbit_2 = ~farming_regrow(%farming_flower_varbit_2, $elapsed);
+%farming_flower_varbit_3 = ~farming_regrow(%farming_flower_varbit_3, $elapsed);
+%farming_flower_varbit_4 = ~farming_regrow(%farming_flower_varbit_4, $elapsed);
+
+[proc,farming_regrow](int $value, int $elapsed)(int)
+if ($value > ^farming_weeded) {
+    return($value);
+}
+return(max(0, calc($value - $elapsed)));
+
+[proc,farming_login]
+~farming_grow;
+softtimer(farming_growth, 100);
+
+[softtimer,farming_growth]
+~farming_grow;
+
+[proc,farming_patch_value](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_veg_patch_1 : return(%farming_veg_varbit_1);
+    case farming_veg_patch_2 : return(%farming_veg_varbit_2);
+    case farming_veg_patch_3 : return(%farming_veg_varbit_3);
+    case farming_veg_patch_4 : return(%farming_veg_varbit_4);
+    case farming_veg_patch_5 : return(%farming_veg_varbit_5);
+    case farming_veg_patch_6 : return(%farming_veg_varbit_6);
+    case farming_veg_patch_7 : return(%farming_veg_varbit_7);
+    case farming_veg_patch_8 : return(%farming_veg_varbit_8);
+    case farming_flower_patch_1 : return(%farming_flower_varbit_1);
+    case farming_flower_patch_2 : return(%farming_flower_varbit_2);
+    case farming_flower_patch_3 : return(%farming_flower_varbit_3);
+    case farming_flower_patch_4 : return(%farming_flower_varbit_4);
+}
+return(^farming_weeded);
+
+[proc,farming_set_patch](loc $patch, int $value)
+switch_loc ($patch) {
+    case farming_veg_patch_1 : %farming_veg_varbit_1 = $value;
+    case farming_veg_patch_2 : %farming_veg_varbit_2 = $value;
+    case farming_veg_patch_3 : %farming_veg_varbit_3 = $value;
+    case farming_veg_patch_4 : %farming_veg_varbit_4 = $value;
+    case farming_veg_patch_5 : %farming_veg_varbit_5 = $value;
+    case farming_veg_patch_6 : %farming_veg_varbit_6 = $value;
+    case farming_veg_patch_7 : %farming_veg_varbit_7 = $value;
+    case farming_veg_patch_8 : %farming_veg_varbit_8 = $value;
+    case farming_flower_patch_1 : %farming_flower_varbit_1 = $value;
+    case farming_flower_patch_2 : %farming_flower_varbit_2 = $value;
+    case farming_flower_patch_3 : %farming_flower_varbit_3 = $value;
+    case farming_flower_patch_4 : %farming_flower_varbit_4 = $value;
+}
