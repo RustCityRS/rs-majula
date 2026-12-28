@@ -41,6 +41,8 @@ if (stat(agility) < ^grim_req_agility) {
     ~displaymessage(^dm_default);
     return;
 }
+// The tower Rupert has no Talk-to until this bit is set (unsourced: when it flips).
+%grim_dwarf_vis_tower = 1;
 p_telejump(movecoord(coord, 0, 2, 2));
 mes("You nimbly scale up the beard to the top of the tower.");
 
