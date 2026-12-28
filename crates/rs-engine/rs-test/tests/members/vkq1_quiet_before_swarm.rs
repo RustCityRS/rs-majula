@@ -16,7 +16,8 @@ use rs_pack::types::NpcMode;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
-use rs_util::Nid;
+use rs_util::{Nid, Pid};
+use rs_vm::subject::ScriptSubject;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -926,5 +927,171 @@ fn the_bridge_starts_over_above_fifteen_or_on_request() {
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x(), c.z()), (origin.0 + 16, origin.1 + 9), "back at the start end");
         no_script_errors(engine, "the reset");
+    });
+}
+
+// ---- Part 4: the riddle, the memory fights and the finish --------------------------------
+// Lines are the transcript's ("The Second Puzzle" to "Finishing off"), the riddle's answer and the
+// rewards the 2011 wiki's. No source found: stages 60, 65, 70 and 75 and the tiles.
+
+/// Korasi's talk at HQ with the player already at `stage`, into that memory.
+fn into_memory(engine: &mut Engine, name: &str, stage: i32) -> (HarnessClient, (u16, u16)) {
+    let mut client = login(engine, name, PARK, 47, true);
+    talk(engine, &mut client, "rd_teleporter_guy", &["Void Knights."]);
+    after_load(engine, &mut client, &[], 12);
+    set_stage(engine, &client, stage);
+    let nid = npc(engine, &client, "vkq1_korasi_tkhq");
+    talk_to(&mut client, nid);
+    converse(engine, &mut client, &["Yes."], 40);
+    client.send(ClientProt::MapBuildComplete, &[]);
+    converse(engine, &mut client, &[], 20);
+    settle(engine, &mut client, 5);
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    assert!(far_from_park(engine, &client), "in the memory: {c:?}");
+    (client, (c.x(), c.z()))
+}
+
+/// Knight `n`'s "Assign" option. `from` is the riddle's arrival tile, (8, 20) in the region.
+fn assign(engine: &mut Engine, client: &mut HarnessClient, from: (u16, u16), n: u16, choices: &[&str]) {
+    let name = format!("vkq1_ghost_hint_{n}");
+    let loc = engine.cache.locs.get_by_debugname(&name).expect("the knight").id;
+    settle(engine, client, 2);
+    client.op_loc(2, from.0 - 8 + 5 + n, from.1 - 20 + 19, loc);
+    let t = converse(engine, client, choices, 100);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+}
+
+#[test]
+fn the_riddle_solved_opens_the_attack_on_the_ship() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, from) = into_memory(engine, "vkq1_riddle", 55);
+        let loc = engine.cache.locs.get_by_debugname("vkq1_ghost_hint_5").unwrap().id;
+        client.op_loc(1, from.0 - 8 + 10, from.1 - 1, loc);
+        let t = converse(engine, &mut client, &["Hear what they're assigned to.", "Nothing"], 100);
+        says(&t, &[
+            "The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.",
+            "I am Ami. I was standing nowhere, thinking about nothing. I saw nothing.",
+        ]);
+        // Commodore, Korasi, Diana, Bernard, Ami.
+        let answer = [
+            ("Helm", "Jessika", "Clouds"),
+            ("Hold", "Promotion", "Pest"),
+            ("Main deck", "Fighting", "Seagull"),
+            ("Crow's nest", "Lunch", "Seaweed"),
+            ("Rigging", "Sister", "Shark"),
+        ];
+        for (n, (place, think, saw)) in answer.into_iter().enumerate() {
+            let n = n as u16 + 1;
+            assign(engine, &mut client, from, n, &["Ship position", place]);
+            assign(engine, &mut client, from, n, &["Thinking", think]);
+            assert_eq!(stage(engine, &client), 55, "one fact short");
+            assign(engine, &mut client, from, n, &["Saw", saw]);
+        }
+        assert_eq!(stage(engine, &client), 60, "the riddle is solved");
+        no_script_errors(engine, "the riddle");
+    });
+}
+
+fn run(engine: &mut Engine, pid: Pid, script: &str) {
+    let uid = engine.harness_player(pid).unwrap().uid;
+    engine
+        .run_script_by_name(script, Some(ScriptSubject::Player(uid)), None, Some(true), Some(true), None)
+        .unwrap_or_else(|e| panic!("{script}: {e:?}"));
+}
+
+/// Attacks the nearest `name` until the stage reaches `to`.
+fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, to: i32) {
+    for _ in 0..40 {
+        if stage(engine, client) >= to {
+            return;
+        }
+        set_varp(engine, client, "varplayer_1240", 990 << 1);
+        let want = id(engine, "npc", name);
+        if engine.npc_list.npcs.iter().flatten().any(|n| n.npc.uid.id() == want) {
+            let nid = npc(engine, client, name);
+            client.op_npc(2, nid);
+        }
+        settle(engine, client, 10);
+    }
+    panic!("{name} never died: stage {}", stage(engine, client));
+}
+
+#[test]
+fn the_player_cannot_die_in_korasis_memory() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, from) = into_memory(engine, "vkq1_undying", 60);
+        set_varp(engine, &client, "varplayer_1240", 0);
+        let pid = client.pid;
+        run(engine, pid, "[queue,player_death]");
+        settle(engine, &mut client, 10);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(c.x().abs_diff(from.0) < 16 && c.z().abs_diff(from.1) < 16, "still aboard: {c:?}");
+        assert_eq!(varp(engine, &client, "varplayer_1240") >> 1 & 0x7FFF, 100, "life points back");
+        no_script_errors(engine, "dying in a memory");
+    });
+}
+
+#[test]
+fn the_fights_and_the_debrief() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, from) = into_memory(engine, "vkq1_fights", 60);
+        engine.harness_player_mut(client.pid).unwrap().stats.levels[STRENGTH] = 99;
+        engine.harness_player_mut(client.pid).unwrap().stats.levels[ATTACK] = 99;
+        kill(engine, &mut client, "vkq1_pest_torcher_korasis", 65);
+        settle(engine, &mut client, 10);
+        let ladder = engine.cache.locs.get_by_debugname("vkq1_combat_ship_ladder").unwrap().id;
+        // Arrival (9, 10) in the region, the ladder at (11, 10).
+        client.op_loc(1, from.0 + 2, from.1, ladder);
+        let t = converse(engine, &mut client, &[], 40);
+        says(&t, &["Commodore, they're all dead! Commodore?"]);
+        kill(engine, &mut client, "vkq1_pest_shifter_korasis", 70);
+        // The scene at the helm, then HQ and the debrief.
+        let t = converse(engine, &mut client, &[], 200);
+        let u = after_load(engine, &mut client, &[], 200);
+        let mut texts = t.texts.clone();
+        texts.extend(u.texts.clone());
+        for line in ["Korasi! Get away. Get to shore, NOW!", "Everyone's dead.", "Korasi, you will stay here and recover."] {
+            assert!(texts.iter().any(|s| s.replace("<br>", " ").contains(line)), "{line:?}: {texts:?}");
+        }
+        assert_eq!(stage(engine, &client), 75);
+        let t = talk(engine, &mut client, "vkq1_korasi_tkhq", &[]);
+        says(&t, &["How are you doing, Korasi?", "I'll be okay. Please speak to Tyr soon"]);
+        no_script_errors(engine, "the fights");
+    });
+}
+
+#[test]
+fn telling_tyr_completes_the_quest_and_pays_the_rewards() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "vkq1_finisher", OUTPOST, 75, true);
+        let (attack, strength) = {
+            let p = engine.harness_player(client.pid).unwrap();
+            (p.stats.xp[ATTACK], p.stats.xp[STRENGTH])
+        };
+        let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
+        says(&t, &["Tyr, I must speak with you.", "I'd like to thank you for all the help you have shown the Void Knights."]);
+        settle(engine, &mut client, 5);
+        assert_eq!(stage(engine, &client), 90);
+        let p = engine.harness_player(client.pid).unwrap();
+        assert_eq!(p.stats.xp[ATTACK] - attack, 40_000);
+        assert_eq!(p.stats.xp[STRENGTH] - strength, 49_000);
+        let seal = engine.cache.objs.get_by_debugname("pest_seal_8").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let held = (0..28).filter(|&s| p.invs.get(&inv).unwrap().get(s).is_some_and(|o| o.obj == seal)).count();
+        assert_eq!(held, 1, "the void seal");
+        for (who, line) in [
+            ("vkq1_us_mikhal_gf_multi", "He's dead! He's dead! My Mikhal is dead!"),
+            ("vkq1_us_terry_mum_multi", "I heard about the landing party. All those young people"),
+            ("vkq1_us_terry_multi", "I heard about the landing party. All my friends"),
+        ] {
+            engine.harness_close_modal(client.pid);
+            let t = talk_at(engine, &mut client, who, &[]);
+            says(&t, &[line]);
+        }
+        no_script_errors(engine, "the finish");
     });
 }
