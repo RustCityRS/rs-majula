@@ -1134,3 +1134,171 @@ fn larry_reads_the_telegram_and_heads_for_yanille() {
         no_errors(engine);
     });
 }
+
+/// Part 5: the submarine. 105 (curtain), 120 (fish tools, `peng_rak_eng_onload`), 125 (broken
+/// engine) come from the cache; 130 and 135 are Chuck's `chuck_12188` range.
+const SHOWN_LARRY: i32 = 100;
+const ABOARD: i32 = 105;
+const BRIG: i32 = 120;
+const MAROONED: i32 = 130;
+const CHUCK: i32 = 135;
+const COMPLETE: i32 = 140;
+
+const PERISCOPE: (u16, u16) = (2646, 3072);
+const BRIG_DOOR: (&str, u16, u16) = ("peng_rak_sub_brig_bars_door_closed", 3558, 5801);
+const HATSTAND: (&str, u16, u16) = ("peng_rak_sub_hatstand", 3550, 5801);
+const PANEL: (&str, u16, u16) = ("peng_rak_sub_engine_panel", 3561, 5802);
+
+fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str, out: &mut Vec<String>) {
+    client.if_button(1, rs_test::names::com(com), 0xFFFF, TypeId::NULL);
+    for _ in 0..3 {
+        engine.tick();
+        let packets = client.packets();
+        out.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, m)| m));
+        out.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+    }
+}
+
+fn has(out: &[String], line: &str) {
+    let joined = out.join(" ").replace("<br>", " ");
+    assert!(joined.contains(line), "{line:?} in {out:?}");
+}
+
+#[test]
+fn the_conch_greeting_boards_the_submarine() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_conch", SHOWN_LARRY, true);
+        // The captive's greeting is shiver, spin, clap; his hat the pufferfish.
+        let v = var(engine, &client, "peng_var");
+        set_var(engine, &client, "peng_var", v | (1 << 16) | (2 << 20) | (3 << 24));
+        let v = var(engine, &client, "peng_rak_main");
+        set_var(engine, &client, "peng_rak_main", v | (1 << 10));
+
+        let t = talk_at(engine, &mut client, "peng_rak_multi_larry_yan", 0, &[]);
+        says(&t, &["do you have everything you need?", "forgotten to bring the penguin suit."]);
+        give(engine, &client, 0, "peng_suit_wound");
+        give(engine, &client, 1, "peng_rak_conch");
+        give(engine, &client, 2, "peng_rak_toolbox");
+        give(engine, &client, 3, "peng_rak_hat_pufferfish");
+        let t = talk_at(
+            engine,
+            &mut client,
+            "peng_rak_multi_larry_yan",
+            0,
+            &["Alright, I guess so."],
+        );
+        says(&t, &["Now I just need to call the submarine!"]);
+
+        let conch = obj_id(engine, "peng_rak_conch").g2();
+        engine.harness_telejump(client.pid, PERISCOPE.0 - 2, 0, PERISCOPE.1);
+        settle(engine, &mut client, 4);
+        client.if_button(1, rs_test::names::BACKPACK, 1, TypeId::from_int(conch as i32));
+        let t = converse(engine, &mut client, &[], 60);
+        says(&t, &["I need to be wearing the fish hat"]);
+
+        let hat = obj_id(engine, "peng_rak_hat_pufferfish");
+        inv_mut(engine, &client, "worn").set(0, hat, 1);
+        client.if_button(1, rs_test::names::BACKPACK, 1, TypeId::from_int(conch as i32));
+        settle(engine, &mut client, 4);
+        let mut out = Vec::new();
+        press(engine, &mut client, "peng_emote:peng_emote_shiver", &mut out);
+        let t = converse(engine, &mut client, &[], 30);
+        has(&[out, t.texts].concat(), "Two more moves to do.");
+        let mut out = Vec::new();
+        press(engine, &mut client, "peng_emote:peng_emote_spin", &mut out);
+        converse(engine, &mut client, &[], 30);
+        press(engine, &mut client, "peng_emote:peng_emote_clap", &mut out);
+        let t = converse(engine, &mut client, &[], 60);
+        out.extend(t.messages);
+        has(&out, "You enter the submarine.");
+        assert_eq!(stage(engine, &client), ABOARD);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x() >> 6, c.z() >> 6), (55, 90), "aboard");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_brig_and_the_sabotage() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_brig", ABOARD, true);
+        give(engine, &client, 0, "peng_rak_toolbox");
+        give(engine, &client, 1, "peng_rak_hat_pufferfish");
+        give(engine, &client, 2, "peng_rak_hat_octopus");
+        let t = talk_at(engine, &mut client, "peng_rak_penguin_sub_captain", 1, &["Lie"]);
+        says(&t, &["you've come to destroy me", "they took my toolbox"]);
+        assert_eq!(stage(engine, &client), BRIG);
+        assert_eq!(held(engine, &client, "inv", "peng_rak_toolbox"), 0);
+        let inside = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(inside.x() < BRIG_DOOR.1, "in the brig at {}", inside.x());
+
+        let t = click_loc(engine, &mut client, BRIG_DOOR, 0);
+        says(&t, &["I need to find something to use on this lock"]);
+        let t = click_loc(engine, &mut client, HATSTAND, 0);
+        assert!(
+            t.messages.iter().any(|m| m.contains("odd items on the hatstand")),
+            "{:?}",
+            t.messages
+        );
+        for tool in ["crab", "sharktooth", "eel", "seaweed", "swordfish"] {
+            assert_eq!(held(engine, &client, "inv", &format!("peng_rak_tool_{tool}")), 1);
+        }
+        let before = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
+        click_loc(engine, &mut client, BRIG_DOOR, 0);
+        let after = engine.harness_player(client.pid).unwrap().stats.xp[THIEVING];
+        assert_eq!(after - before, 1000, "100 Thieving experience");
+
+        click_loc(engine, &mut client, PANEL, 0);
+        let mut out = Vec::new();
+        press(engine, &mut client, "peng_rak_engine:valve_wheel", &mut out);
+        has(&out, "encrusted with sea salt");
+        for (tool, part) in [
+            ("crab", "wirebox_cover"),
+            ("sharktooth", "wirebox"),
+            ("eel", "wirebox"),
+            ("seaweed", "wirebox"),
+            ("blowfish", "pipes"),
+            ("blowfish", "pipes"),
+            ("octopus", "valve_wheel"),
+            ("swordfish", "no_lever"),
+        ] {
+            press(engine, &mut client, &format!("peng_rak_engine:{tool}"), &mut out);
+            press(engine, &mut client, &format!("peng_rak_engine:{part}"), &mut out);
+        }
+        press(engine, &mut client, "peng_rak_engine:lever_up_fish", &mut out);
+        let t = converse(engine, &mut client, &[], 300);
+        out.extend(t.texts);
+        has(&out, "There goes the engine. Land ho!");
+        has(&out, "So long");
+        has(&out, "How am I going to get out of here?");
+        assert_eq!(stage(engine, &client), MAROONED);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x() >> 6, c.z() >> 6), (44, 40), "on the island");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn chuck_finishes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rak_chuck", MAROONED, true);
+        let t = talk_at(engine, &mut client, "peng_rak_polar_bear_palm_tree", 0, &[]);
+        says(&t, &["Trees can't talk.", "an interesting way to travel"]);
+        assert_eq!(stage(engine, &client), CHUCK);
+        let xp = |engine: &Engine, client: &HarnessClient| {
+            let s = &engine.harness_player(client.pid).unwrap().stats;
+            [s.xp[CONSTRUCTION], s.xp[THIEVING], s.xp[HUNTER]]
+        };
+        let before = xp(engine, &client);
+        let t = talk_at(engine, &mut client, "peng_rak_polar_bear_multi", 0, &[]);
+        says(&t, &["This is my new assignment."]);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        let after = xp(engine, &client);
+        let gained: Vec<_> = (0..3).map(|i| after[i] - before[i]).collect();
+        assert_eq!(gained, [30000, 20000, 15000]);
+        no_errors(engine);
+    });
+}
