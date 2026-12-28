@@ -1865,13 +1865,15 @@ scope=perm
 // 394
 [slayer_count]
 transmit=yes
+scope=perm
+protect=no
 
 // 395
-[waterfall_golrie_and_puzzle]
-// 289's waterfall_golrie_and_puzzle (varp 66 there). 647's varp 66 is taken (the starter
-// weapons' count, drop tables/starter_weapons.rs2), so it sits on 395: cache 786 does not
-// transmit varp 395, 289 has no varp of that id, and no 647 content read it.
+[slayer_target]
+// The slayer task as enum_1563's id; the client reads varp 395 into that enum.
+transmit=yes
 scope=perm
+protect=no
 
 // 396
 [waa_varbits]
@@ -7819,13 +7821,20 @@ transmit=yes
 [varplayer_2144]
 
 // 2145
-[varplayer_2145]
+[waterfall_golrie_and_puzzle]
+// 289's waterfall_golrie_and_puzzle (varp 66 there). 647's varp 66 is taken (the starter
+// weapons' count, drop tables/starter_weapons.rs2), and 395 is the client's slayer task, so it
+// sits on 2145, which nothing else uses. ~slayer_login moves values saved on 395.
+scope=perm
 
 // 2146
 [varplayer_2146]
 
 // 2147
-[varplayer_2147]
+[slayer_last_target]
+// The last task given, so the same task is not given twice running.
+scope=perm
+protect=no
 
 // 2148
 [varplayer_2148]

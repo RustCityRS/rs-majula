@@ -1,0 +1,132 @@
+// Turael, the Slayer Master in Burthorpe. Lines: Slayer.wiki "Turael" (May 2011) and the
+// recording https://www.youtube.com/watch?v=46F9awzZtDc (first task).
+
+[opnpc1,turael_8461]
+~chatnpc("<p,neutral>'Ello, and what are you after, then?");
+if (%slayer_target = 0 & %slayer_last_target = 0) {
+    if (~p_choice2("Who are you?", 1, "Do you have anything for trade?", 2) = 1) {
+        @turael_who_are_you;
+    }
+    ~chatplayer("<p,quiz>Do you have anything for trade?");
+    return;
+}
+if (~p_choice2("I need another assignment.", 1, "Do you have anything for trade?", 2) = 2) {
+    ~chatplayer("<p,quiz>Do you have anything for trade?");
+    return;
+}
+~chatplayer("<p,neutral>I need another assignment.");
+if (%slayer_count = 0) {
+    @turael_new_task;
+}
+
+[opnpc3,turael_8461]
+if (%slayer_count > 0) {
+    return;
+}
+if (%slayer_last_target = 0) {
+    @turael_first_task;
+}
+@turael_new_task;
+
+[label,turael_who_are_you]
+~chatplayer("<p,quiz>Who are you?");
+~chatnpc("<p,neutral>I'm one of the elite Slayer Masters.");
+~chatplayer("<p,quiz>What's a slayer?");
+~chatnpc("<p,shock>Oh dear, what do they teach you in school?");
+~chatplayer("<p,confused>Well...er...");
+~chatnpc("<p,neutral>I suppose I'll have to educate you, then. A slayer is someone who is trained to fight specific creatures. They know those creatures' every weakness and strength.");
+~chatplayer("<p,happy>Wow, can you teach me?");
+~chatnpc("<p,confused>Hmmm, well, I'm not so sure...");
+~chatplayer("<p,sad>Pleeeaasssse! I'll be your best friend!");
+~chatnpc("<p,neutral>Oh, okay then, you twisted my arm. You'll have to train against specific groups of creatures.");
+~chatplayer("<p,quiz>Okay then, what's first?");
+@turael_first_task;
+
+[label,turael_first_task]
+~turael_assign;
+~chatnpc("<p,neutral>We'll start you off hunting <~slayer_task_name(%slayer_target)>. You'll need to kill <tostring(%slayer_count)> of them.");
+if (inv_total(inv, slayer_gem) = 0) {
+    if (inv_freespace(inv) > 0) {
+        inv_add(inv, slayer_gem, 1);
+    } else {
+        obj_add(coord, slayer_gem, 1, ^lootdrop_duration);
+    }
+}
+~chatnpc("<p,neutral>You'll also need this enchanted gem - it allows Slayer Masters like myself to contact you and update you on your progress.");
+@turael_tips;
+
+[label,turael_new_task]
+~turael_assign;
+~chatnpc("<p,happy>Excellent, you're doing great. Your new task is to kill <tostring(%slayer_count)> <~slayer_task_name(%slayer_target)>.");
+@turael_tips;
+
+[label,turael_tips]
+if (~p_choice2("Got any tips for me?", 1, "Okay, great!", 2) = 1) {
+    ~chatplayer("<p,quiz>Got any tips for me?");
+    return;
+}
+~chatplayer("<p,happy>Okay, great!");
+~chatnpc("<p,happy>Good luck! Don't forget to come back when you need a new assignment.");
+
+[proc,turael_assign]
+def_int $total = 0;
+def_int $task = 1;
+while ($task <= 76) {
+    $total = calc($total + ~turael_weight($task));
+    $task = calc($task + 1);
+}
+def_int $roll = random($total);
+$task = 0;
+while ($roll >= 0) {
+    $task = calc($task + 1);
+    $roll = calc($roll - ~turael_weight($task));
+}
+%slayer_target = $task;
+%slayer_last_target = $task;
+// Jagex Knowledge Base (2011): 15-50 kills, 10-20 for icefiends.
+if ($task = 75) {
+    %slayer_count = calc(10 + random(10));
+} else {
+    %slayer_count = calc(15 + random(35));
+}
+
+// The task's weight for this player: 0 when Turael does not give it, it was the last one
+// given, or the player cannot do it. Weights are close range (no 2011 table).
+[proc,turael_weight](int $task)(int)
+if ($task = %slayer_last_target) {
+    return(0);
+}
+switch_int ($task) {
+    case 38 :
+        // banshees are behind Priest in Peril
+        if (stat_base(slayer) < 15 | %priestperil < ^priestperil_complete) {
+            return(0);
+        }
+        return(30);
+    case 39 :
+        if (stat_base(slayer) < 5) {
+            return(0);
+        }
+        return(30);
+    case 62 :
+        if (stat_base(slayer) < 17) {
+            return(0);
+        }
+        return(30);
+    case 63 :
+        if (stat_base(slayer) < 7) {
+            return(0);
+        }
+        return(10);
+    case 68 :
+        if (stat_base(slayer) < 22) {
+            return(0);
+        }
+        return(30);
+    case 11, 12, 9, 22 :
+        return(15);
+    case 1, 2, 4, 5, 6, 7, 8, 10, 13, 57, 75, 76 :
+        return(10);
+    case default :
+        return(0);
+}
