@@ -7,6 +7,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::world;
 use rs_util::{Nid, Pid};
@@ -50,7 +51,12 @@ fn loc(engine: &Engine, name: &str) -> TypeId {
 
 fn varp(engine: &Engine, pid: Pid, name: &str) -> i32 {
     let id = engine.cache.varps.get_by_debugname(name).expect(name).id;
-    engine.harness_player(pid).unwrap().vars.get(id.g2()).as_int()
+    engine
+        .harness_player(pid)
+        .unwrap()
+        .vars
+        .get(id.g2())
+        .as_int()
 }
 
 fn set_varp(engine: &mut Engine, pid: Pid, name: &str, value: i32) {
@@ -72,7 +78,13 @@ fn give(engine: &mut Engine, pid: Pid, inv: &str, slot: u16, name: &str, num: u3
 fn count(engine: &Engine, pid: Pid, inv: &str, name: &str) -> u32 {
     let obj = obj(engine, name);
     let inv = engine.cache.invs.get_by_debugname(inv).unwrap().id;
-    engine.harness_player(pid).unwrap().invs.get(&inv).unwrap().total(obj)
+    engine
+        .harness_player(pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(obj)
 }
 
 fn coord(engine: &Engine, pid: Pid) -> (u16, u16) {
@@ -138,10 +150,9 @@ fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
 
 fn take_the_teleport(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     let nid = beside(engine, client, "npc_2257");
+    world::calm(engine, BASE.0 + 32, BASE.1 + 32, 64);
     client.op_npc(4, nid);
-    let said = ticks(engine, client, 8);
-    world::calm(engine, BASE.0 + 32, BASE.1 + 32, 40);
-    said
+    ticks(engine, client, 8)
 }
 
 #[test]
@@ -167,7 +178,14 @@ fn the_wilderness_mage_teleports_a_skulled_player_into_the_abyss() {
         let mut client = player(engine, "abyss_braced");
         let pid = client.pid;
         set_varp(engine, pid, "varplayer_492", 4);
-        give(engine, pid, "worn", WEAR_HANDS, "jewl_runerunning_bracelet_5", 1);
+        give(
+            engine,
+            pid,
+            "worn",
+            WEAR_HANDS,
+            "jewl_runerunning_bracelet_5",
+            1,
+        );
         take_the_teleport(engine, &mut client);
         assert_eq!(coord(engine, pid).1 / 64, 75);
         assert_eq!(varp(engine, pid, "pk_skull"), 0, "not skulled");
@@ -208,6 +226,7 @@ fn each_skill_opens_a_way_through_and_a_rift_leads_to_its_altar() {
                 let (x, z) = local(outside);
                 engine.harness_telejump(pid, x, 0, z);
                 set_varp(engine, pid, "abyssal_warp", 0);
+                life::set(engine.harness_player_mut(pid).unwrap(), 99 * life::SCALE);
                 said.extend(ticks(engine, &mut client, 2));
                 assert!(!rsmod::is_flagged(x, z, 0, 0x100 | 0x200000), "{multi} out");
                 let (x, z) = local(at);
@@ -218,7 +237,11 @@ fn each_skill_opens_a_way_through_and_a_rift_leads_to_its_altar() {
                     break;
                 }
             }
-            assert!(through, "multi {multi}: at {:?}, {said:?}", coord(engine, pid));
+            assert!(
+                through,
+                "multi {multi}: at {:?}, {said:?}",
+                coord(engine, pid)
+            );
             let (x, z) = local(inside);
             assert!(!rsmod::is_flagged(x, z, 0, 0x100 | 0x200000), "{multi} in");
             assert_eq!(
@@ -282,18 +305,25 @@ fn a_leech_pays_half_experience_in_the_abyss_and_leaves_ashes() {
                 .next()
         };
         let (mut x, mut z) = alive(engine).expect("a leech");
-        client.op_npc(2, nid);
-        for _ in 0..80 {
-            engine.tick();
-            client.packets();
-            if engine.harness_player(pid).unwrap().stats.xp[ATTACK] > xp
-                && let Some(at) = alive(engine)
-            {
-                (x, z) = at;
+        // 2011's single-combat check counts eight ticks from a new player's
+        // clock of 0, so wait those out first.
+        let mut said = ticks(engine, &mut client, 10);
+        for tick in 0..120 {
+            let Some(at) = alive(engine) else {
+                break;
+            };
+            (x, z) = at;
+            life::set(engine.harness_player_mut(pid).unwrap(), 99 * life::SCALE);
+            if tick % 20 == 0 {
+                client.op_npc(2, nid);
             }
+            said.extend(ticks(engine, &mut client, 1));
         }
-        // 100 life points at four tenths of attack xp each, halved.
-        assert_eq!(engine.harness_player(pid).unwrap().stats.xp[ATTACK] - xp, 200);
+        ticks(engine, &mut client, 6);
+        // 100 life points at four tenths of attack xp each, halved: 400 is 200.
+        // An odd hit loses half a life point to the rounding.
+        let gained = engine.harness_player(pid).unwrap().stats.xp[ATTACK] - xp;
+        assert!((150..=200).contains(&gained), "{gained} xp: {said:?}");
         let ashes = obj(engine, "ashes");
         for _ in 0..3 {
             client.op_obj(3, x, z, ashes);
