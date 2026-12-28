@@ -1,0 +1,8 @@
+// TokTz-Ket-Dill's journal, View on the quest list's row 137. No source found for any unfinished
+// stage's entry, so none is written; only the title shows.
+[label,questlist_dillo]
+def_string $text = "";
+if (%dillo_quest = ^dillo_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("TokTz-Ket-Dill", $text);

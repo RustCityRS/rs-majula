@@ -1,0 +1,15 @@
+// Reldo and the TzHaar Tourist Guide (Transcript:TokTz-Ket-Dill).
+[label,dillo_reldo_ask]
+~chatplayer("<p,neutral>Hello, Reldo. I've just been in the library down in the TzHaar city where I found the ashes of a book-");
+~chatnpc("<p,neutral>They burned the books I sent them?");
+~chatplayer("<p,neutral>Oh no, not at all. The heat from the volcano caused them to burn and the TzHaar simply think that the ashes are what we humans read.");
+~chatnpc("<p,neutral>Oh. Haha! That's quite comical.");
+~chatplayer("<p,neutral>Anyway, one of the books apparently contained a dictionary of some sort. I have a couple of words and characters in TzHaar that I need translating. The TzHaar librarian couldn't help me, so I figured I'd go to the person who sent them the books - namely you.");
+~chatnpc("<p,neutral>Ah, that must be the TzHaar Tourist Guide. I didn't write it myself, but I do indeed have a copy of it. It should be in one of the bookcases here in the library. I'm afraid I don't know exactly which one it's in though, but I'm sure it won't be too hard to find.");
+%dillo_quest = ^dillo_reldo;
+~chatplayer("<p,neutral>Alright, I'll get looking then. Thank you.");
+
+[label,dillo_reldo_again]
+~chatplayer("<p,neutral>Hello, Reldo. Could you remind me where I could find that book on the TzHaar language?");
+~chatnpc("<p,neutral>Of course. It's the TzHaar Tourist Guide. It should be somewhere in the library. I'm not sure exactly where, but if you have a look around, I'm sure you will find it.");
+~chatplayer("<p,neutral>Alright, thank you.");
