@@ -887,7 +887,7 @@ const BURIAL_ENTRANCE: (u16, u16) = (2865, 3923);
 const BURIAL_EXIT: (u16, u16) = (2842, 10365);
 const OUTSIDE_BURIAL: (u16, u16) = (2866, 3922);
 const BENEATH: (u16, u16) = (2843, 10364);
-const JHALLAN_MIDDLE: (u16, u16) = (2843, 10354);
+const JHALLAN_MIDDLE: (u16, u16) = (2845, 10354);
 const FAR_END: (u16, u16) = (2820, 10308);
 const FOLLOW_ME: &str = "Yes, follow me. We'll find somewhere you can rest.";
 const PEACEFUL: &str = "Is this spot peaceful enough for you?";
@@ -954,12 +954,6 @@ fn jhallan_is_led_to_a_new_resting_place() {
         );
         assert_eq!(jhallans_from(engine, JHALLAN_MIDDLE), vec![0]);
 
-        tele(
-            engine,
-            &mut client,
-            (JHALLAN_MIDDLE.0, JHALLAN_MIDDLE.1 + 2),
-            0,
-        );
         let t = talk_near(engine, &mut client, "jhallan", &[FOLLOW_ME]);
         says(
             &t,
