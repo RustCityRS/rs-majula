@@ -11,14 +11,15 @@
 ^mom2_reward_coins = 5000
 ^mom2_reward_xp = 70000
 
-// Floor puzzle: the colour last stepped from (mom2_colour_stepped_from); 0 is none. Internal encoding.
-// Bits of mom2_documents. Internal encoding.
-^mom2_asked_ali = 0
-^mom2_asked_reldo = 1
-^mom2_bought_copy = 2
-^mom2_got_original = 3
-^mom2_got_scroll = 4
+// Which of the documents the player has asked for and been given: bits of varplayer_1417, the
+// spirit's varp, above the last one the cache's varbits use (19). Internal encoding.
+^mom2_asked_ali = 20
+^mom2_asked_reldo = 21
+^mom2_bought_copy = 22
+^mom2_got_original = 23
+^mom2_got_scroll = 24
 
+// Floor puzzle: the colour last stepped from (mom2_colour_stepped_from); 0 is none. Internal encoding.
 ^mom2_floor_none = 0
 ^mom2_floor_blue = 1
 ^mom2_floor_red = 2

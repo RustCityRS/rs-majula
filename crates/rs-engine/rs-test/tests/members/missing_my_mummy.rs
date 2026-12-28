@@ -623,7 +623,7 @@ fn praying_at_the_broken_statues_restores_the_spirit() {
 fn the_quest_varps_are_saved() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        for name in ["mom2_base1", "mom2_base2", "varplayer_1417", "mom2_documents"] {
+        for name in ["mom2_base1", "mom2_base2", "varplayer_1417"] {
             let v = engine.cache.varps.get_by_debugname(name).unwrap_or_else(|| panic!("no varp {name}"));
             assert!(matches!(v.scope, rs_pack::cache::varp::VarPlayerScope::Perm), "{name} is not saved");
         }
@@ -755,7 +755,8 @@ fn amascuts_altar_boosts_prayer_for_life_points() {
         p.stats.base_levels[PRAYER] = 30;
         p.stats.levels[CONSTITUTION] = 99;
         p.stats.base_levels[CONSTITUTION] = 99;
-        set_life_points(engine, &client, 500);
+        // Full, so no regeneration lands between the price and the reading.
+        set_life_points(engine, &client, 990);
         let before = life_points(engine, &client);
         click_loc(engine, &mut client, (16, 17), "mom2_statue_god_amascut_broken", |e, c| {
             e.harness_player(c.pid).unwrap().stats.levels[PRAYER] == 34

@@ -19,18 +19,18 @@ if (%mom2_main >= ^mom2_complete & %mom2_name_progress = 2) {
     ~chatnpc("<p,angry>Bah, where's the profit for me in all of this! Get out of my sight, you gloater!");
     return;
 }
-if (testbit(%mom2_documents, ^mom2_asked_ali) = ^false) {
-    %mom2_documents = setbit(%mom2_documents, ^mom2_asked_ali);
+if (testbit(%varplayer_1417, ^mom2_asked_ali) = ^false) {
+    %varplayer_1417 = setbit(%varplayer_1417, ^mom2_asked_ali);
     ~chatnpc("<p,neutral>Well, I'm not sure why you'd think I know anything about tombs, or tell you if I did.");
     ~chatplayer("<p,neutral>I've come across a journal in the tomb in question - it's conclusive proof that you are organising the looting that's going on there.");
 }
 ~chatnpc("<p,quiz>What exactly do you need to know, then?");
-if (testbit(%mom2_documents, ^mom2_bought_copy) = ^true & %mom2_name_progress = 0 & inv_total(inv, mom2_document_copy) = 0 & inv_total(bank, mom2_document_copy) = 0) {
-    %mom2_documents = clearbit(%mom2_documents, ^mom2_bought_copy);
+if (testbit(%varplayer_1417, ^mom2_bought_copy) = ^true & %mom2_name_progress = 0 & inv_total(inv, mom2_document_copy) = 0 & inv_total(bank, mom2_document_copy) = 0) {
+    %varplayer_1417 = clearbit(%varplayer_1417, ^mom2_bought_copy);
     ~chatplayer("<p,sad>I lost the document copy you gave me.");
     ~chatnpc("<p,neutral>Well, you'll just have to buy it again, I'm not a charity. The official Osman has a great fascination with the juice of sq'irk, which I sense might lead to some profit for me. If you can hand over a glass of sq'irk juice, I'll pass over a copy.");
 }
-if (testbit(%mom2_documents, ^mom2_got_original) = ^true & %mom2_name_progress < 2 & inv_total(inv, mom2_document_original) = 0 & inv_total(bank, mom2_document_original) = 0) {
+if (testbit(%varplayer_1417, ^mom2_got_original) = ^true & %mom2_name_progress < 2 & inv_total(inv, mom2_document_original) = 0 & inv_total(bank, mom2_document_original) = 0) {
     ~chatplayer("<p,sad>I seem to have misplaced a document you passed to me.");
     ~chatnpc("<p,neutral>Indeed. You seem to have misplaced these documents and I have a strange urge to pass them to you for no charge.");
     inv_add(inv, mom2_document_original, 1);
@@ -45,7 +45,7 @@ switch_int (~p_choice3("I'm after ways to reunite the mummy in the pyramid.", 1,
 }
 
 [label,mom2_ali_name]
-if (testbit(%mom2_documents, ^mom2_bought_copy) = ^false) {
+if (testbit(%varplayer_1417, ^mom2_bought_copy) = ^false) {
     ~chatplayer("<p,quiz>I'm after ways to reunite the mummy in the pyramid. I need to know about the name or personality in particular.");
     ~chatnpc("<p,neutral>The documents I sold to Reldo might help you with the personality side of things, I don't know, but the name I can certainly aid you with. I have a copy of Senliten's full, official name which I made from the original.");
     ~chatplayer("<p,neutral>I can see where this is leading. What's your price?");
@@ -79,7 +79,7 @@ if (testbit(%mom2_documents, ^mom2_bought_copy) = ^false) {
         ~chatplayer("<p,happy>I just happen to have a glass of <$season> sq'irk juice here, hand over the document!");
         inv_del(inv, $juice, 1);
         inv_add(inv, mom2_document_copy, 1);
-        %mom2_documents = setbit(%mom2_documents, ^mom2_bought_copy);
+        %varplayer_1417 = setbit(%varplayer_1417, ^mom2_bought_copy);
         ~chatnpc("<p,happy>There you go, may it profit us both.");
         mes("You gain <tostring(divide($xp, 10))> Thieving experience for your efforts.");
         stat_advance(thieving, $xp);
@@ -87,10 +87,10 @@ if (testbit(%mom2_documents, ^mom2_bought_copy) = ^false) {
     @mom2_ali_tomb;
 }
 ~chatnpc("<p,neutral>The documents I sold to Reldo might help you with the personality side of things, I don't know, but the name I can certainly aid you with. The name you have a copy of, but I guess I could part with the original - for a fee, of course. It's a very nice looking item, though, you'd have to be more than humanly persuasive for me to part with it.");
-if (inv_total(worn, ring_of_charos_unlocked) > 0 & testbit(%mom2_documents, ^mom2_got_original) = ^false) {
+if (inv_total(worn, ring_of_charos_unlocked) > 0 & testbit(%varplayer_1417, ^mom2_got_original) = ^false) {
     ~chatplayer("<p,happy>I am sure no one else will ever need it, it's just taking space you could use for more profitable items.");
     inv_add(inv, mom2_document_original, 1);
-    %mom2_documents = setbit(%mom2_documents, ^mom2_got_original);
+    %varplayer_1417 = setbit(%varplayer_1417, ^mom2_got_original);
     ~chatnpc("<p,neutral>You are right. Take the old thing away.");
 }
 @mom2_ali_tomb;
