@@ -1017,3 +1017,41 @@ fn sketches_and_vanstrom() {
         );
     });
 }
+
+#[test]
+fn sketches_and_vanstrom_dbg() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|_engine| {
+        let open = |x: u16, z: u16, l: u8| !rsmod::is_flagged(x, z, l, 0x100 | 0x200000);
+        let spots = [
+            ("barricade", 3589u16, 3216u16),
+            ("north", 3556, 3383),
+            ("west", 3524, 3348),
+            ("south", 3584, 3333),
+            ("safalaan", 3589, 3335),
+        ];
+        for level in 0..4u8 {
+            for (name, x, z) in spots {
+                let mut seen = std::collections::HashSet::from([(x, z)]);
+                let mut todo = vec![(x, z)];
+                while let Some((cx, cz)) = todo.pop() {
+                    for (nx, nz) in [(cx + 1, cz), (cx - 1, cz), (cx, cz + 1), (cx, cz - 1)] {
+                        if seen.len() < 40000 && open(nx, nz, level) && seen.insert((nx, nz)) {
+                            todo.push((nx, nz));
+                        }
+                    }
+                }
+                let hit: Vec<&str> = spots
+                    .iter()
+                    .filter(|(n, x, z)| *n != name && seen.contains(&(*x, *z)))
+                    .map(|s| s.0)
+                    .collect();
+                eprintln!(
+                    "MAP level {level} {name} open {} size {} reaches {hit:?}",
+                    open(x, z, level),
+                    seen.len()
+                );
+            }
+        }
+    });
+}
