@@ -1423,7 +1423,7 @@ fn whole_quest_from_launa_to_the_reward() {
 // ---- 2011 combat facts (runescape.wiki, May 2011 revisions) ----
 
 fn hp_of(engine: &mut Engine, nid: Nid) -> u16 {
-    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] as u16
+    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]
 }
 
 /// Life points from the 2011 bestiary: Hopeless 260 (4290938), Confusion beast 280 (4290847).
