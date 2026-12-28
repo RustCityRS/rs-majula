@@ -279,7 +279,7 @@ if (last_useitem = pestle_and_mortar) {
 }
 
 // The Lunar staff: the Dramen staff is used on each of the four altars once the potion is in.
-// The altar messages are ours.
+// No source for any altar message, so there is none.
 [label,lunar_staff_enchant]
 if (%lunar_quest_main ! ^lunar_potion_given) {
     ~displaymessage(^dm_default);
@@ -301,23 +301,19 @@ if ($rune = 1) {
 }
 def_int $have = calc(%lunar_quest3 & $bit);
 if ($have ! 0) {
-    mes("The staff has already absorbed the power of this altar.");
     return;
 }
 %lunar_quest3 = calc(%lunar_quest3 | $bit);
-mes("The staff glows as it absorbs the power of the altar.");
 def_int $all = calc(%lunar_quest3 & ^lunar_altars_all);
 if ($all = ^lunar_altars_all) {
     %lunar_quest3 = calc(%lunar_quest3 - ^lunar_altars_all);
     inv_del(inv, dramen_staff, 1);
     inv_add(inv, lunar_moonclan_liminal_staff, 1);
-    mes("The staff has absorbed the power of all four altars and become a Lunar staff.");
 }
 
 // Held back until the Oneiromancer has accepted the staff: ours, no source.
 [opheld2,lunar_moonclan_liminal_staff]
 if (%lunar_quest_main < ^lunar_staff_given) {
-    mes("You should show this to the Oneiromancer first.");
     return;
 }
 ~equip(last_slot);

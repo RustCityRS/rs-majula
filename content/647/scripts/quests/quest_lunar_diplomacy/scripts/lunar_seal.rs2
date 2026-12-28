@@ -27,7 +27,6 @@ if (~lunar_areas = false) {
 if (~lunar_seal_held = true) {
     return(true);
 }
-mes("Without a Seal of Passage you are sent back to Rellekka.");
 p_telejump(^lunar_rellekka);
 return(false);
 

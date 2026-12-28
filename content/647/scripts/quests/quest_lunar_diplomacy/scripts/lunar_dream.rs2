@@ -445,7 +445,6 @@ switch_int(~p_choice2("Ok, let's go!", 1, "Not just yet.", 2)) {
             ~chatplayer("<p,neutral>Not on me, no.");
             ~lunar_perceptive("<p,neutral>We ow you gonna chop dem troys? I can give yow a bronze hatchet, but nowt more.");
             inv_add(inv, bronze_axe, 1);
-            mes("The Ethereal Perceptive gives you a bronze hatchet.");
             ~chatplayer("<p,happy>Thanks.");
         }
         ~lunar_race_end;
@@ -464,11 +463,9 @@ if (%lunar_tree_playing = 0) {
 %lunar_pt3_tree_npc_col = min(^lunar_logs_to_win, add(%lunar_pt3_tree_npc_col, 2));
 %lunar_logmulti_npc = ~lunar_pile(%lunar_pt3_tree_npc_col);
 if (%lunar_pt3_tree_npc_col >= ^lunar_logs_to_win) {
-    mes("The Ethereal Perceptive has piled twenty logs before you: he wins. Talk to him to try again.");
     ~lunar_race_end;
     return;
 }
-mes("The Ethereal Perceptive has piled <tostring(%lunar_pt3_tree_npc_col)> logs.");
 
 [oploc1,lunar_dream_dream_tree]
 def_obj $axe = ~woodcutting_axe_checker(true);
@@ -488,22 +485,18 @@ loc_change(lunar_dream_dream_tree_stump, 20);
 
 [oploc1,lunar_dream_logplay_multi]
 if (%lunar_tree_playing = 0) {
-    mes("The race is not on: talk to the Ethereal Perceptive.");
     return;
 }
 def_int $logs = inv_total(inv, lunar_dream_logs);
 if ($logs = 0) {
-    mes("You have no logs to pile.");
     return;
 }
 inv_del(inv, lunar_dream_logs, $logs);
 %lunar_logcol = min(^lunar_logs_to_win, add(%lunar_logcol, $logs));
 %lunar_logmulti_pl = ~lunar_pile(%lunar_logcol);
-mes("You have piled <tostring(%lunar_logcol)> logs; the Ethereal Perceptive has <tostring(%lunar_pt3_tree_npc_col)>.");
 if (%lunar_logcol >= ^lunar_logs_to_win) {
     ~lunar_race_end;
     %lunar_tree_prog = ^lunar_lesson_won;
-    mes("You win the race! Talk to the Ethereal Perceptive.");
 }
 
 // ---- Where am I?: the Ethereal Guide and the puff grid ----
@@ -684,8 +677,6 @@ if (modulo($hz, 64) = 45 & %lunar_skill_intro = 1) {
     if (npc_find(coord, lunar_moon_dream_power_game_man, 25, 0) = true) {
         if (modulo(coordz(npc_coord), 64) < ^lunar_race_finish_z) {
             %lunar_skill_prog = ^lunar_lesson_won;
-        } else {
-            mes("The Ethereal Expert has beaten you to the end.");
         }
     }
     ~lunar_race_reset;
