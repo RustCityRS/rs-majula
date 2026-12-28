@@ -848,3 +848,137 @@ fn the_muspah_is_woken() {
         no_errors(errors);
     });
 }
+
+const CANOE: (u16, u16) = (2691, 3792);
+const CANOE_HOME: (u16, u16) = (2692, 3793);
+const RETURN_CANOE: (u16, u16) = (2855, 3934);
+const CANOE_LANDING: (u16, u16) = (2856, 3933);
+const BURIAL_ENTRANCE: (u16, u16) = (2865, 3923);
+const BURIAL_EXIT: (u16, u16) = (2842, 10365);
+const OUTSIDE_BURIAL: (u16, u16) = (2866, 3922);
+const BENEATH: (u16, u16) = (2843, 10364);
+const JHALLAN_MIDDLE: (u16, u16) = (2843, 10354);
+const FAR_END: (u16, u16) = (2820, 10308);
+const FOLLOW_ME: &str = "Yes, follow me. We'll find somewhere you can rest.";
+const PEACEFUL: &str = "Is this spot peaceful enough for you?";
+
+/// Every Jhallan's distance from a tile.
+fn jhallans_from(engine: &Engine, (x, z): (u16, u16)) -> Vec<u16> {
+    npcs(engine, "jhallan")
+        .into_iter()
+        .map(|n| n.1.abs_diff(x).max(n.2.abs_diff(z)))
+        .collect()
+}
+
+/// Erjolf's advice, the canoe carved and ridden, the cave under the ritual site, and Jhallan
+/// led to a new resting place (stages 160 to 205).
+#[test]
+fn jhallan_is_led_to_a_new_resting_place() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "mu_sleep", 160);
+        seasoned(engine, &client);
+        tele(engine, &mut client, BESIDE_ERJOLF, 0);
+        let t = talk_near(engine, &mut client, "mah1_erjolf", &[]);
+        says(
+            &t,
+            &[
+                "Hey, Erjolf?",
+                "You did a good job making those fire rafts, a canoe should be no problem.",
+                "I had better go and find Erjolf.",
+            ],
+        );
+        settle(engine, &mut client, 10);
+        assert_eq!(stage(engine, &client), 185);
+
+        give(engine, &client, 0, "bronze_axe");
+        let t = reach(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
+        says(&t, &["Here I go again, making boats."]);
+        assert_eq!(stage(engine, &client), 190);
+        assert_eq!((var(engine, &client, "mah1_perm2") >> 8) & 3, 2);
+
+        reach(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord(engine, &client), CANOE_LANDING);
+        reach(engine, &mut client, "mah1_return_canoe", RETURN_CANOE, 0);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord(engine, &client), CANOE_HOME);
+        reach(engine, &mut client, "mah1_canoe_multi", CANOE, 0);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord(engine, &client), CANOE_LANDING);
+
+        reach(
+            engine,
+            &mut client,
+            "mah1_burial_cave_entrance",
+            BURIAL_ENTRANCE,
+            0,
+        );
+        settle(engine, &mut client, 5);
+        assert_eq!(coord(engine, &client), BENEATH);
+        reach(
+            engine,
+            &mut client,
+            "mah1_burial_cave_exit",
+            BURIAL_EXIT,
+            0,
+        );
+        settle(engine, &mut client, 5);
+        assert_eq!(coord(engine, &client), OUTSIDE_BURIAL);
+        reach(
+            engine,
+            &mut client,
+            "mah1_burial_cave_entrance",
+            BURIAL_ENTRANCE,
+            0,
+        );
+        settle(engine, &mut client, 5);
+        assert_eq!(jhallans_from(engine, JHALLAN_MIDDLE), vec![0]);
+
+        tele(engine, &mut client, (JHALLAN_MIDDLE.0, JHALLAN_MIDDLE.1 + 2), 0);
+        let t = talk_near(engine, &mut client, "jhallan", &[FOLLOW_ME]);
+        says(
+            &t,
+            &["Are you ready to guide me to a peaceful...hibernation spot now?"],
+        );
+        assert_eq!(stage(engine, &client), 200);
+        settle(engine, &mut client, 3);
+
+        // He stops when asked, waits where he was, and comes along again.
+        let t = talk_near(
+            engine,
+            &mut client,
+            "jhallan",
+            &["Can you stop following me?"],
+        );
+        says(&t, &["Yes, oh brave adventurer?"]);
+        settle(engine, &mut client, 3);
+        assert_eq!(jhallans_from(engine, JHALLAN_MIDDLE), vec![0]);
+        let t = talk_near(engine, &mut client, "jhallan", &[FOLLOW_ME]);
+        says(&t, &["Hello again."]);
+
+        let t = talk_near(engine, &mut client, "jhallan", &[PEACEFUL]);
+        assert!(
+            !t.texts.iter().any(|l| l.starts_with("How wonderful")),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), 200);
+
+        tele(engine, &mut client, FAR_END, 0);
+        settle(engine, &mut client, 10);
+        assert_eq!(npcs(engine, "jhallan").len(), 1);
+        assert!(jhallans_from(engine, FAR_END)[0] <= 2, "he caught up");
+        let t = talk_near(engine, &mut client, "jhallan", &[PEACEFUL]);
+        assert!(
+            t.texts.iter().any(|l| l.starts_with("How wonderful")),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(stage(engine, &client), 205);
+        settle(engine, &mut client, 10);
+        assert_eq!(jhallans_from(engine, (2820, 10307)), vec![0]);
+        no_errors(errors);
+    });
+}
