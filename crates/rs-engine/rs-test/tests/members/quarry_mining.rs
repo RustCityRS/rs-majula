@@ -20,6 +20,7 @@ fn obj(engine: &Engine, name: &str) -> u16 {
         .get_by_debugname(name)
         .unwrap_or_else(|| panic!("no obj {name}"))
         .id
+        .g2()
 }
 
 /// Uses the obj `used` in its slot on the obj `target` in its (IF_BUTTONT).
