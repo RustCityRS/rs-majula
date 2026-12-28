@@ -120,7 +120,7 @@ fn jorral_starts_the_quest_and_names_the_three_helpers() {
             &mut client,
             &[
                 "Tell me more.",
-                "OK",
+                "Ok, I'll",
                 "A trader in Ardougne",
                 "A ghost in Port Phasmatys",
                 "A warrior in Rellekka",
