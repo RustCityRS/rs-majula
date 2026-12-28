@@ -7,12 +7,12 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use rs_protocol::network::game::client_prot::ClientProt;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::BACKPACK;
-use rs_test::runner;
 use rs_test::names::com;
+use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -252,7 +252,11 @@ fn ink_dyes_silverlight_and_the_desert_clothes() {
                 obj_id(engine, item),
             );
             settle(engine, &mut client, 3);
-            assert_eq!(count(engine, &client, "inv", dyed), 1, "{item} dyed (round {n})");
+            assert_eq!(
+                count(engine, &client, "inv", dyed),
+                1,
+                "{item} dyed (round {n})"
+            );
             assert_eq!(count(engine, &client, "inv", item), 0);
             assert_eq!(count(engine, &client, "inv", "golem_ink"), 0);
         }
@@ -268,11 +272,18 @@ fn dave_takes_an_evil_player_to_denath() {
         let mut client = login(engine, "agrith_infiltrator");
         set_bit(engine, &client, "agrith_quest", 20);
         dress(engine, &client, "agrith_silverlight_dyed");
-        let joined = talk_until(engine, &mut client, "agrith_dave_at_portal", &DAVE_CHOICES, |e, c| {
-            get_bit(e, c, "agrith_quest") == 30
-        });
+        let joined = talk_until(
+            engine,
+            &mut client,
+            "agrith_dave_at_portal",
+            &DAVE_CHOICES,
+            |e, c| get_bit(e, c, "agrith_quest") == 30,
+        );
         assert!(joined, "Denath should accept the player at stage 30");
-        assert!(in_lair(engine, &client), "Dave took the player into the lair");
+        assert!(
+            in_lair(engine, &client),
+            "Dave took the player into the lair"
+        );
         let mut words: Vec<i32> = (1..=5)
             .map(|i| get_bit(engine, &client, &format!("agrith_incantation_{i}")))
             .collect();
@@ -289,9 +300,13 @@ fn dave_refuses_a_plain_silverlight() {
         let mut client = login(engine, "agrith_plain");
         set_bit(engine, &client, "agrith_quest", 20);
         dress(engine, &client, "silverlight");
-        let joined = talk_until(engine, &mut client, "agrith_dave_at_portal", &DAVE_CHOICES, |e, c| {
-            get_bit(e, c, "agrith_quest") == 30
-        });
+        let joined = talk_until(
+            engine,
+            &mut client,
+            "agrith_dave_at_portal",
+            &DAVE_CHOICES,
+            |e, c| get_bit(e, c, "agrith_quest") == 30,
+        );
         assert!(!joined);
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 20);
         assert!(!in_lair(engine, &client));
@@ -311,9 +326,13 @@ fn dave_refuses_two_black_pieces() {
         let p = engine.harness_player_mut(client.pid).unwrap();
         p.invs.get_mut(&worn).unwrap().delete_slot(0);
         p.invs.get_mut(&worn).unwrap().delete_slot(4);
-        let joined = talk_until(engine, &mut client, "agrith_dave_at_portal", &DAVE_CHOICES, |e, c| {
-            get_bit(e, c, "agrith_quest") == 30
-        });
+        let joined = talk_until(
+            engine,
+            &mut client,
+            "agrith_dave_at_portal",
+            &DAVE_CHOICES,
+            |e, c| get_bit(e, c, "agrith_quest") == 30,
+        );
         assert!(!joined);
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 20);
     });
@@ -458,16 +477,30 @@ fn the_right_kiln_holds_the_tome_and_matthew_reads_it() {
                 let books = count(engine, &client, "inv", "agrith_book");
                 // The tome stays in the pack once found; the kilns before the right one give nothing.
                 let held = u32::from(n as i32 >= right);
-                assert_eq!(books, held, "kiln {} with the tome in kiln {}", n + 1, right + 1);
+                assert_eq!(
+                    books,
+                    held,
+                    "kiln {} with the tome in kiln {}",
+                    n + 1,
+                    right + 1
+                );
             }
             assert_eq!(get_bit(engine, &client, "agrith_quest"), 60);
             if right == 0 {
-                assert_eq!(get_bit(engine, &client, "agrith_reen_uzer"), 1, "Reen is out");
+                assert_eq!(
+                    get_bit(engine, &client, "agrith_reen_uzer"),
+                    1,
+                    "Reen is out"
+                );
                 let read = talk_until(engine, &mut client, "agrith_matthew", &[], |e, c| {
                     get_bit(e, c, "agrith_quest") == 70
                 });
                 assert!(read, "Matthew reading the tome should take the quest to 70");
-                assert_eq!(count(engine, &client, "inv", "agrith_book"), 1, "the tome is handed back");
+                assert_eq!(
+                    count(engine, &client, "inv", "agrith_book"),
+                    1,
+                    "the tome is handed back"
+                );
             }
         }
     });
@@ -568,7 +601,12 @@ fn at_the_circle(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     let mut client = login(engine, name);
     set_bit(engine, &client, "agrith_quest", stage);
     for (i, w) in ORDER.iter().enumerate() {
-        set_bit(engine, &client, &format!("agrith_incantation_{}", i + 1), *w);
+        set_bit(
+            engine,
+            &client,
+            &format!("agrith_incantation_{}", i + 1),
+            *w,
+        );
     }
     put(engine, &client, "inv", 0, "agrith_sigil");
     engine.harness_telejump(client.pid, (55 << 6) + 31, 0, (77 << 6) + 46);
@@ -652,7 +690,11 @@ fn evil_dave_gives_erics_sigil_and_returns() {
             |e, c| get_bit(e, c, "agrith_convinced_dave") == 3,
         );
         assert!(done, "Dave should walk back to the lair");
-        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 1, "Eric's sigil");
+        assert_eq!(
+            count(engine, &client, "inv", "agrith_sigil"),
+            1,
+            "Eric's sigil"
+        );
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 100);
     });
 }
@@ -668,7 +710,11 @@ fn father_reen_takes_a_sigil_and_walks_to_the_lair() {
             get_bit(e, c, "agrith_reen_uzer") == 3
         });
         assert!(done, "Reen should arrive");
-        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 0, "the sigil went to Reen");
+        assert_eq!(
+            count(engine, &client, "inv", "agrith_sigil"),
+            0,
+            "the sigil went to Reen"
+        );
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 100);
     });
 }
@@ -737,7 +783,11 @@ fn tanya_dies_as_the_player_comes_out() {
         let sigil = obj_id(engine, "agrith_sigil");
         client.op_obj(3, (42 << 6) + 31, (76 << 6) + 46, sigil);
         settle(engine, &mut client, 8);
-        assert_eq!(count(engine, &client, "inv", "agrith_sigil"), held + 1, "Tanya's sigil");
+        assert_eq!(
+            count(engine, &client, "inv", "agrith_sigil"),
+            held + 1,
+            "Tanya's sigil"
+        );
     });
 }
 
@@ -787,7 +837,12 @@ fn golem_bit(engine: &Engine, client: &HarnessClient) -> i32 {
 
 /// Uses the strange implement in `slot` on the golem, from each tile beside it in turn.
 fn use_implement_on_golem(engine: &mut Engine, client: &mut HarnessClient) -> bool {
-    let golem = engine.cache.npcs.get_by_debugname("golem_golem").unwrap().id;
+    let golem = engine
+        .cache
+        .npcs
+        .get_by_debugname("golem_golem")
+        .unwrap()
+        .id;
     let (nid, level, x, z) = engine
         .npc_list
         .npcs
@@ -864,13 +919,20 @@ fn the_golem_joins_and_matthew_gathers_the_circle() {
             }
         }
         assert_eq!(count(engine, &client, "inv", "golem_golemkey"), 1);
-        assert!(use_implement_on_golem(engine, &mut client), "scroll removed");
-        let joined = talk_until(engine, &mut client, "golem_golem", &[], |e, c| golem_bit(e, c) == 2);
+        assert!(
+            use_implement_on_golem(engine, &mut client),
+            "scroll removed"
+        );
+        let joined = talk_until(engine, &mut client, "golem_golem", &[], |e, c| {
+            golem_bit(e, c) == 2
+        });
         assert!(joined, "the golem takes the sigil");
         assert_eq!(count(engine, &client, "inv", "agrith_sigil"), 0);
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 110);
 
-        talk_until(engine, &mut client, "agrith_matthew", &["No."], |_, _| false);
+        talk_until(engine, &mut client, "agrith_matthew", &["No."], |_, _| {
+            false
+        });
         assert_eq!(get_bit(engine, &client, "agrith_quest"), 110);
         let ready = talk_until(engine, &mut client, "agrith_matthew", &["Yes."], |e, c| {
             get_bit(e, c, "agrith_quest") == 120
@@ -1019,8 +1081,26 @@ fn protect_from_magic_brings_him_in() {
         let nid = nid_of(engine, "agrith_naar").expect("called");
         set_bit(engine, &client, "varplayerbit_5954", 1);
         let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
-        // Seven tiles south of his south-west corner.
-        engine.harness_telejump(client.pid, c.x() + 1, 0, c.z() - 7);
+        // Stand off him where the way between is clear for all three tiles of his width.
+        let (x, z) = (i32::from(c.x()), i32::from(c.z()));
+        let clear = |xs: std::ops::RangeInclusive<i32>, zs: std::ops::RangeInclusive<i32>| {
+            xs.clone()
+                .all(|x| zs.clone().all(|z| walkable(x as u16, 0, z as u16)))
+        };
+        let stand = [4, 3, 2]
+            .into_iter()
+            .flat_map(|d| {
+                [
+                    ((x + 1, z - d), clear(x..=x + 2, z - d..=z - 1)),
+                    ((x + 1, z + 2 + d), clear(x..=x + 2, z + 3..=z + 2 + d)),
+                    ((x - d, z + 1), clear(x - d..=x - 1, z..=z + 2)),
+                    ((x + 2 + d, z + 1), clear(x + 3..=x + 2 + d, z..=z + 2)),
+                ]
+            })
+            .find(|(_, clear)| *clear)
+            .map(|(at, _)| at)
+            .expect("an open side");
+        engine.harness_telejump(client.pid, stand.0 as u16, 0, stand.1 as u16);
         for _ in 0..30 {
             life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
             engine.tick();
@@ -1028,6 +1108,14 @@ fn protect_from_magic_brings_him_in() {
         client.packets();
         let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
         let p = engine.harness_player(client.pid).unwrap().pathing.coord;
-        assert!(p.z() + 1 >= c.z(), "he closed in: npc {c:?}, player {p:?}");
+        let (dx, dz) = (
+            i32::from(p.x()) - i32::from(c.x()),
+            i32::from(p.z()) - i32::from(c.z()),
+        );
+        let gap = |d: i32| (-d).max(d - 2);
+        assert!(
+            gap(dx).max(gap(dz)) <= 1,
+            "he closed in: npc {c:?}, player {p:?}"
+        );
     });
 }
