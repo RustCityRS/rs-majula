@@ -818,3 +818,129 @@ fn the_gold_room_seed_levers_and_reset() {
         no_script_errors(engine, "gold");
     });
 }
+
+/// The guard eagle (npc 5133, size 3; l31_77 level 3, 23,26): south and north of it.
+const EAGLE_SOUTH: (u16, u16) = (2008, 4953);
+const EAGLE_NORTH: (u16, u16) = (2007, 4957);
+/// The cave's ledge west of the nest (l31_77 level 3, 12,31), across the gap from Nickolaus.
+const LEDGE: (u16, u16) = (1996, 4959);
+/// Nickolaus at the camp (l36_54 14,47).
+const CAMP: (u16, u16) = (2318, 3503);
+/// The transport eagles: the hub's desert one (l31_77 level 3, 35,29) and Uzer's (l53_149 30,32).
+const HUB_DESERT: (u16, u16) = (2019, 4957);
+const UZER_DESERT: (u16, u16) = (3422, 9568);
+
+fn jump(engine: &mut Engine, client: &mut HarnessClient, level: u8, (x, z): (u16, u16)) {
+    engine.harness_telejump(client.pid, x, level, z);
+    settle(engine, client, 3);
+}
+
+fn walk_past(engine: &mut Engine, client: &mut HarnessClient) {
+    let (nid, ..) = npc(engine, client, "eaglepeak_eagle_guard").expect("the guard eagle is spawned");
+    client.op_npc(1, nid);
+    settle(engine, client, 10);
+}
+
+fn rope_on(engine: &mut Engine, client: &mut HarnessClient, eagle: &str) {
+    let slot = slot_of(engine, client, "rope") as u16;
+    let rope = id(engine, "obj", "rope") as TypeId;
+    let (nid, ..) = npc(engine, client, eagle).expect("the eagle is spawned");
+    client.op_npc_t(nid, BACKPACK, slot, rope);
+    settle(engine, client, 10);
+}
+
+#[test]
+fn the_guard_eagle_stops_a_bare_player() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_bare", 25);
+        jump(engine, &mut client, 3, EAGLE_SOUTH);
+        walk_past(engine, &mut client);
+        assert!(at(engine, &client).2 < EAGLE_NORTH.1, "no way past without the costume");
+        no_script_errors(engine, "bare");
+    });
+}
+
+#[test]
+fn nickolaus_is_spoken_to_from_the_ledge() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_ledge", 15);
+        jump(engine, &mut client, 3, LEDGE);
+        talk_nickolaus(engine, &mut client, &["Oh, but I'd come to rescue you."]);
+        assert_eq!(stage(engine, &client), 20, "shouted to across the gap");
+        give(engine, &client, 0, "hunting_eagle_cape", 1);
+        give(engine, &client, 1, "hunting_fake_beak", 1);
+        jump(engine, &mut client, 3, LEDGE);
+        let t = talk_nickolaus(engine, &mut client, &[]);
+        says(&t, &["Well bring it over here then. It's not much use to me over there."]);
+        assert_eq!(stage(engine, &client), 20);
+        assert_eq!(held(engine, &client, "hunting_fake_beak"), 1);
+        no_script_errors(engine, "ledge");
+    });
+}
+
+#[test]
+fn the_player_path_from_the_disguise_to_the_eagle_ride() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ep_finish", 25);
+        give(engine, &client, 0, "hunting_eagle_cape", 1);
+        give(engine, &client, 1, "hunting_fake_beak", 1);
+        give(engine, &client, 2, "rope", 1);
+        wear(engine, &client, 0, "hunting_fake_beak");
+        wear(engine, &client, 1, "hunting_eagle_cape");
+
+        jump(engine, &mut client, 3, EAGLE_SOUTH);
+        // No ride before the quest is done.
+        rope_on(engine, &mut client, "eaglepeak_eagle_todesert");
+        assert_eq!(at(engine, &client).1, 3);
+        assert!(at(engine, &client).0 < 3000);
+        jump(engine, &mut client, 3, EAGLE_SOUTH);
+        walk_past(engine, &mut client);
+        assert_eq!(at(engine, &client), (EAGLE_NORTH.0, 3, EAGLE_NORTH.1));
+        walk_past(engine, &mut client);
+        assert_eq!(at(engine, &client), (EAGLE_SOUTH.0, 3, EAGLE_SOUTH.1));
+
+        stand_by(engine, &mut client, 0, CAMP);
+        let (nid, ..) = npc(engine, &client, "eaglepeak_nickolaus_campsite").expect("Nickolaus at the camp");
+        talk_to(&mut client, nid);
+        let t = converse(
+            engine,
+            &mut client,
+            &["Well I was originally sent to find you because of a ferret. Can you get me one at all?"],
+            400,
+        );
+        says(
+            &t,
+            &[
+                "Hello again Nickolaus.",
+                "I'll do better than that. I'll teach you how to capture one yourself.",
+                "Ha ha, there you go! One gift-wrapped ferret ready for delivery.",
+                "See, it's all just a matter of patience.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 35);
+        assert_eq!(held(engine, &client, "hunting_ferret"), 1);
+        assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
+
+        let qp = varp(engine, &client, "qp");
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[HUNTER];
+        stand_by(engine, &mut client, 0, CHARLIE);
+        talk(engine, &mut client, &[]);
+        settle(engine, &mut client, 5);
+        assert_eq!(stage(engine, &client), 40);
+        assert_eq!(varp(engine, &client, "qp") - qp, 2, "2 quest points");
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[HUNTER] - xp, 25000);
+        assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
+
+        stand_by(engine, &mut client, 3, HUB_DESERT);
+        rope_on(engine, &mut client, "eaglepeak_eagle_todesert");
+        let (x, _, z) = at(engine, &client);
+        assert!(x.abs_diff(UZER_DESERT.0) < 8 && z.abs_diff(UZER_DESERT.1) < 8, "flown to Uzer: {x},{z}");
+        rope_on(engine, &mut client, "eaglepeak_eagle_desert");
+        let (x, level, z) = at(engine, &client);
+        assert!(level == 3 && x.abs_diff(HUB_DESERT.0) < 8 && z.abs_diff(HUB_DESERT.1) < 8, "flown back: {x},{z}");
+        no_script_errors(engine, "finish path");
+    });
+}
