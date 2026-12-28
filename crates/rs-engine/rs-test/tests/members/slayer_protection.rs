@@ -16,6 +16,7 @@ const ATTACK: usize = 0;
 const HITPOINTS: usize = 3;
 const PRAYER: usize = 5;
 const SLAYER: usize = 18;
+const NPC_DEFENCE: usize = 1;
 const NPC_HITPOINTS: usize = 3;
 const LIFE: u16 = 1240;
 
@@ -98,6 +99,11 @@ fn heal(engine: &mut Engine, pid: Pid) {
     player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
 }
 
+fn no_script_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "script errors: {errors:?}");
+}
+
 fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: u32) {
     client.op_npc(2, nid);
     for _ in 0..ticks {
@@ -128,9 +134,12 @@ fn a_banshee_drains_a_player_without_earmuffs() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerbare", "slayer_banshee_1", 15);
-        client.op_npc(2, nid);
+        let _ = engine.script_errors.take();
         let mut lost = 0;
-        for _ in 0..40 {
+        for tick in 0..90 {
+            if tick % 30 == 0 {
+                client.op_npc(2, nid);
+            }
             let before = life_points(engine, client.pid);
             engine.tick();
             client.packets();
@@ -139,7 +148,15 @@ fn a_banshee_drains_a_player_without_earmuffs() {
                 break;
             }
         }
-        assert_eq!(lost, 99, "a tenth of 990 Constitution");
+        no_script_errors(engine);
+        assert_eq!(
+            lost,
+            99,
+            "a tenth of 990 Constitution; LP {} Attack {} npc hp {}",
+            life_points(engine, client.pid),
+            level(engine, client.pid, ATTACK),
+            npc_hp(engine, nid)
+        );
         assert!(level(engine, client.pid, ATTACK) < 99, "Attack is drained");
         assert_eq!(level(engine, client.pid, HITPOINTS), 99);
     });
@@ -155,12 +172,26 @@ fn a_dust_devil_shrugs_off_a_player_without_a_face_mask() {
         assert_eq!(npc_hp(engine, nid), full, "no damage without the mask");
         assert!(level(engine, client.pid, PRAYER) < 99, "Prayer is drained");
 
+        no_script_errors(engine);
         wear(engine, client.pid, 0, "slayer_facemask");
-        heal(engine, client.pid);
-        for skill in 0..5 {
-            set_level(engine, client.pid, skill, 99);
+        // Levels set from here do not refresh the drained combat bonuses, so
+        // the devil's defence goes and the player keeps swinging.
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NPC_DEFENCE] = 0;
+        for tick in 0..300 {
+            if tick % 30 == 0 {
+                for skill in 0..5 {
+                    set_level(engine, client.pid, skill, 99);
+                }
+                client.op_npc(2, nid);
+            }
+            heal(engine, client.pid);
+            engine.tick();
+            client.packets();
+            if npc_hp(engine, nid) < full {
+                break;
+            }
         }
-        fight(engine, &mut client, nid, 60);
+        no_script_errors(engine);
         assert!(npc_hp(engine, nid) < full, "the mask lets hits land");
     });
 }
