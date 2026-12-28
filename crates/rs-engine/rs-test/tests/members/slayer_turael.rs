@@ -227,6 +227,33 @@ fn who_are_you_offers_each_question_in_a_box() {
     });
 }
 
+#[test]
+fn second_options_end_the_conversation() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, choices, reply) in [
+            (
+                "slayer_never",
+                &["Who are you?", "Never heard of you."][..],
+                "We slayers are a dangerous bunch.",
+            ),
+            (
+                "slayer_useless",
+                &["Who are you?", "What's a slayer?", "Sounds useless to me."][..],
+                "Suit yourself.",
+            ),
+        ] {
+            let mut client = login(engine, name, 3222, 3218);
+            let t = turael(engine, &mut client, 1, choices);
+            assert!(t.said(reply), "{:?}", t.texts);
+            assert_eq!(boxes(&t), choices.len(), "{:?}", t.texts);
+            assert_eq!(var(engine, &client, "slayer_target"), 0, "no task");
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
 /// Kills a goblin with fists.
 fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient, skip: Option<Nid>) -> Nid {
     let (nid, x, z) = npc_other(engine, "goblin_12353", skip);

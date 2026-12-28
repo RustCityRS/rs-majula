@@ -31,12 +31,24 @@ if (%slayer_last_target = 0) {
 [label,turael_who_are_you]
 ~chatplayer("<p,quiz>Who are you?");
 ~chatnpc("<p,neutral>I'm one of the elite Slayer Masters.");
-~slayer_choice_one("What's a slayer?");
+// STAND-IN: second option and reply from Vannaka's transcript (runescape.wiki, page of 2016);
+// Turael's own second row is cropped in the 2011 recording (46F9awzZtDc).
+if (~p_choice2("What's a slayer?", 1, "Never heard of you.", 2) = 2) {
+    ~chatplayer("<p,neutral>Never heard of you.");
+    ~chatnpc("<p,neutral>That's because my foe never lives to talk of me. We slayers are a dangerous bunch.");
+    return;
+}
 ~chatplayer("<p,quiz>What's a slayer?");
 ~chatnpc("<p,shock>Oh dear, what do they teach you in school?");
 ~chatplayer("<p,confused>Well...er...");
 ~chatnpc("<p,neutral>I suppose I'll have to educate you, then. A slayer is someone who is trained to fight specific creatures. They know those creatures' every weakness and strength.");
-~slayer_choice_one("Wow, can you teach me?");
+// STAND-IN: second option and reply from Vannaka's transcript (runescape.wiki, page of 2016);
+// Turael's own second row is cropped in the 2011 recording (46F9awzZtDc).
+if (~p_choice2("Wow, can you teach me?", 1, "Sounds useless to me.", 2) = 2) {
+    ~chatplayer("<p,neutral>Sounds useless to me.");
+    ~chatnpc("<p,neutral>Suit yourself.");
+    return;
+}
 ~chatplayer("<p,happy>Wow, can you teach me?");
 ~chatnpc("<p,confused>Hmmm, well, I'm not so sure...");
 ~chatplayer("<p,sad>Pleeeaasssse! I'll be your best friend!");
@@ -69,18 +81,6 @@ if (~p_choice2("Got any tips for me?", 1, "Okay, great!", 2) = 1) {
 }
 ~chatplayer("<p,happy>Okay, great!");
 ~chatnpc("<p,happy>Good luck! Don't forget to come back when you need a new assignment.");
-
-// 46F9awzZtDc at 192 s and 203 s: the box shows one question; its second row is below the frame
-// and unread, so it is left empty.
-[proc,slayer_choice_one](string $option)
-if_settext(multi2:multi2t, "Select an Option")
-if_settext(multi2:multi2a, $option)
-if_settext(multi2:multi2b, "")
-if_sethide(multi2:multi2swords, false)
-if_sethide(multi2:com_9, true)
-if_openchat(multi2)
-if_addresumebutton(multi2:multi2a)
-p_pausebutton
 
 [proc,turael_assign]
 def_int $total = 0;
