@@ -25,18 +25,14 @@ const GUIDE_CASE: (u16, u16) = (3207, 3492);
 /// `questlist_v4:quests` row of the quest (struct_648, param_847).
 const ROW: u16 = 137;
 
+/// `questlist_v4:quests` (190:18), `quest_intro:startyes_layer` (178:73) and `startno_layer`.
+const QUEST_LIST: i32 = (190 << 16) | 18;
+const START_YES: i32 = (178 << 16) | 73;
+const START_NO: i32 = (178 << 16) | 74;
+
 fn no_errors(engine: &mut Engine) {
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "no script errors: {errors:?}");
-}
-
-fn com(engine: &Engine, name: &str) -> i32 {
-    *engine
-        .cache
-        .interfaces
-        .names
-        .get(name)
-        .unwrap_or_else(|| panic!("{name}"))
 }
 
 fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
@@ -131,8 +127,7 @@ fn talk(
 }
 
 /// The quest-start window's Yes or No, and the lines that follow it.
-fn answer_start(engine: &mut Engine, client: &mut HarnessClient, button: &str) -> Conversation {
-    let com = com(engine, button);
+fn answer_start(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Conversation {
     client.resume_pausebutton(com, 0xFFFF);
     converse(engine, client, &[], 120)
 }
@@ -150,7 +145,7 @@ fn the_three_tzhaar_start_the_quest() {
                 t.texts
             );
             assert_eq!(stage(engine, &client), 0, "{name}: not before Yes");
-            let t = answer_start(engine, &mut client, "quest_intro:startyes_layer");
+            let t = answer_start(engine, &mut client, START_YES);
             assert!(t.said("Go speak to TzHaar-Ket-Grol"), "{name}: {:?}", t.texts);
             assert_eq!(stage(engine, &client), 5, "{name} starts the quest");
         }
@@ -164,7 +159,7 @@ fn declining_leaves_the_quest_unstarted() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "tzhaar_xil_tog", 0);
         talk(engine, &mut client, nid, &["What has happened here?"]);
-        let t = answer_start(engine, &mut client, "quest_intro:startno_layer");
+        let t = answer_start(engine, &mut client, START_NO);
         assert!(t.said("That's a shame."), "said {:?}", t.texts);
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
@@ -299,8 +294,7 @@ fn the_quest_list_opens_its_journal() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "tzhaar_ket_rok", 5);
-        let list = com(engine, "questlist_v4:quests");
-        client.if_button(1, list, ROW, TypeId::NULL);
+        client.if_button(1, QUEST_LIST, ROW, TypeId::NULL);
         let mut texts = Vec::new();
         for _ in 0..3 {
             engine.tick();
