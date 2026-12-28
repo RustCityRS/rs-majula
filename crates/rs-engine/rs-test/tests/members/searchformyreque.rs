@@ -807,20 +807,28 @@ fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
         reach_npc_on(engine, &mut client, "route_veliaf_hurtz", Some(2));
         let mut private = false;
         let mut said = Vec::new();
-        for _ in 0..200 {
+        let mut trail = Vec::new();
+        // Fewer ticks than the server's 500-tick idle logout.
+        for _ in 0..100 {
             if get(engine, &client, "routequest") == 80 {
                 break;
             }
-            // The cutscene outlasts the server's 100-tick silence limit.
             client.send(ClientProt::NoTimeout, &[]);
             said.extend(converse(engine, &mut client, &[], 4).texts);
+            let Some(player) = engine.harness_player(client.pid) else {
+                panic!("logged out: {trail:?} {said:?} {:?}", engine.script_errors.take());
+            };
+            let c = player.pathing.coord;
+            if trail.last() != Some(&(c.x(), c.y(), c.z())) {
+                trail.push((c.x(), c.y(), c.z()));
+            }
             // Region space starts east of every static map.
-            private |= at(engine, &client).0 >= 6400;
+            private |= c.x() >= 6400;
         }
         assert_eq!(
             get(engine, &client, "routequest"),
             80,
-            "the ambush: {said:?} {:?}",
+            "the ambush: {trail:?} {said:?} {:?}",
             engine.script_errors.take()
         );
         assert!(private, "the cutscene plays in the player's own copy of the chamber");
