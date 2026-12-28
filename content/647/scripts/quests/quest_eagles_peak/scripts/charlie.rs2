@@ -1,7 +1,7 @@
 // Charlie, the zookeeper of Ardougne Zoo (2607,3264; npc 5138, cache 786 map n40_51).
 // Every line is the transcript's (T, revision 12242469).
-// No source found: any chathead expression (every line is neutral) and the menu's wording beyond
-// the one T quotes.
+// No source found: any chathead expression (every line is neutral). T shows no menu here, so none is
+// shown.
 [opnpc1,eaglepeak_zookeeper_charlie]
 switch_int (%eaglepeak_quest) {
     case ^eagles_peak_not_started : @eagles_peak_charlie_start;
@@ -12,11 +12,6 @@ switch_int (%eaglepeak_quest) {
 [label,eagles_peak_charlie_start]
 ~chatplayer("<p,neutral>Hi!");
 ~chatnpc("<p,neutral>Yes, er, welcome to the zoo! I'm afraid I'm kind of busy right now; what was it you wanted?");
-def_int $option = ~p_choice2("Ah, you sound like someone who needs a quest doing!", 1, "Nothing, thanks.", 2);
-if ($option = 2) {
-    // No source found: the second option's text and what follows.
-    return;
-}
 if (stat(hunter) < 27) {
     // No source found: Charlie's refusal text for a Hunter level under 27 (the wiki's requirement only).
     return;
