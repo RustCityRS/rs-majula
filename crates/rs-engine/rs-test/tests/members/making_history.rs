@@ -272,7 +272,7 @@ fn op_held1(engine: &Engine, client: &mut HarnessClient, name: &str, slot: u16) 
 }
 
 /// Walks beside Erin and talks to her; returns her nid.
-fn talk_erin_start(engine: &mut Engine, client: &mut HarnessClient) -> u16 {
+fn talk_erin_start(engine: &mut Engine, client: &mut HarnessClient) -> rs_util::Nid {
     let want = id(engine, "npc", "silver_merchant");
     let (nid, x, z) = engine
         .npc_list
