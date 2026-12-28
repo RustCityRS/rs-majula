@@ -737,3 +737,132 @@ fn the_shed_door_needs_the_key_and_the_cupboard_and_canes_give_their_parts() {
         no_errors(engine);
     });
 }
+
+/// Thieving experience, in tenths.
+fn thieving_xp(engine: &mut Engine, client: &HarnessClient) -> i32 {
+    engine.harness_player_mut(client.pid).unwrap().stats.xp[17]
+}
+
+/// `OPNPC3` (Pickpocket) on Dr. Fenkenstrain, and what it shows.
+fn pickpocket(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let (nid, x, z, level) = npcs(engine, "fenk_fenkenstrain")[0];
+    let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .expect("a tile beside Fenkenstrain");
+    engine.harness_telejump(client.pid, at.0, level, at.1);
+    settle(engine, client, 2);
+    client.op_npc(3, nid);
+    shown(engine, client, &[])
+}
+
+#[test]
+fn fenkenstrain_hands_over_the_tower_key_and_asks_for_the_creature_dead() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_towerkey", 4);
+        let talk = talk_near(engine, &mut client, "fenk_fenkenstrain", &[]);
+        assert!(talk.said("Destroy it!!!"), "{:?}", talk.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 5);
+        assert_eq!(held(engine, &client, "fenk_tower_key"), 1);
+        let again = talk_near(engine, &mut client, "fenk_fenkenstrain", &[]);
+        assert!(again.said("Not yet."), "{:?}", again.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 5);
+        assert_eq!(held(engine, &client, "fenk_tower_key"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_tower_door_is_locked_without_the_key() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_towerdoor", 5);
+        engine.harness_telejump(client.pid, 3548, 1, 3552);
+        settle(engine, &mut client, 3);
+        let talk = op_loc(engine, &mut client, 1, "fenk_tower_door", (3548, 3551), &[]);
+        assert!(
+            talk.messages.iter().any(|m| m == "The door is locked."),
+            "{:?}",
+            talk.messages
+        );
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_creature_tells_the_truth_and_names_the_ring() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_truth", 5);
+        let talk = talk_near(engine, &mut client, "fenk_creature", &[]);
+        assert!(talk.said("Rologarth"), "{:?}", talk.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 6);
+        let again = talk_near(engine, &mut client, "fenk_creature", &[]);
+        assert!(again.said("Ring of Charos from him"), "{:?}", again.texts);
+        let doctor = talk_near(engine, &mut client, "fenk_fenkenstrain", &[]);
+        assert!(doctor.said("through working for you"), "{:?}", doctor.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 6);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_pickpocket_waits_for_the_truth_and_thieving_25() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_nopick", 5);
+        let early = pickpocket(engine, &mut client);
+        assert!(early.said("What do you think"), "{:?}", early.texts);
+        assert_eq!(held(engine, &client, "ring_of_charos"), 0);
+        set_var(engine, &client, "fenk_quest", 6);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.levels[17] = 24;
+        player.stats.base_levels[17] = 24;
+        let low = pickpocket(engine, &mut client);
+        assert!(low.said("What do you think"), "{:?}", low.texts);
+        assert_eq!(held(engine, &client, "ring_of_charos"), 0);
+        assert_eq!(var(engine, &client, "fenk_quest"), 6);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn picking_the_ring_of_charos_completes_the_quest_with_its_rewards() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_done", 6);
+        let xp = thieving_xp(engine, &client);
+        let scroll = pickpocket(engine, &mut client);
+        assert_eq!(var(engine, &client, "fenk_quest"), 8);
+        assert_eq!(held(engine, &client, "ring_of_charos"), 1);
+        assert_eq!(thieving_xp(engine, &client) - xp, 10_000);
+        for line in [
+            "You have completed Creature of Fenkenstrain!",
+            "2 Quest Points",
+            "Ring of Charos",
+            "1000 Thieving XP",
+        ] {
+            assert!(scroll.texts.iter().any(|t| t == line), "{line}: {:?}", scroll.texts);
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn after_the_quest_rologarth_the_doctor_and_the_gardener_have_new_lines() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = ready(engine, "fenk_after", 8);
+        let lord = talk_near(engine, &mut client, "fenk_creature_released", &[]);
+        assert!(lord.said("How goes it, friend?"), "{:?}", lord.texts);
+        let doctor = talk_near(engine, &mut client, "fenk_fenkenstrain_in_tower", &[]);
+        assert!(doctor.said("theyrecomingtogetme"), "{:?}", doctor.texts);
+        kit(engine, &client, &[], Some("amulet_of_ghostspeak"));
+        let ghost = talk_near(engine, &mut client, "fenk_gardener_multi_2", &[]);
+        assert!(ghost.said("Same as ever"), "{:?}", ghost.texts);
+        assert_eq!(var(engine, &client, "fenk_quest"), 8);
+        no_errors(engine);
+    });
+}
