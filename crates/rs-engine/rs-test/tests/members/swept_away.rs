@@ -118,12 +118,7 @@ fn talk_npc(
     for _ in 0..10 {
         engine.tick();
     }
-    let id = engine
-        .cache
-        .npcs
-        .get_by_debugname(npc)
-        .unwrap()
-        .id;
+    let id = engine.cache.npcs.get_by_debugname(npc).unwrap().id;
     let (nid, x, y, z) = engine
         .npc_list
         .npcs
@@ -258,14 +253,7 @@ fn gus_deal_gives_the_labels() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
-        let (client, talk) = talk_npc(
-            engine,
-            "swept_gus1",
-            "swept_gus",
-            5,
-            1,
-            &["It's a deal"],
-        );
+        let (client, talk) = talk_npc(engine, "swept_gus1", "swept_gus", 5, 1, &["It's a deal"]);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert_eq!(puzzle1(engine, &client), 2, "{:?}", talk.texts);
         for l in [
@@ -324,12 +312,7 @@ fn talk_npc_with(
     for _ in 0..10 {
         engine.tick();
     }
-    let id = engine
-        .cache
-        .npcs
-        .get_by_debugname("swept_gus")
-        .unwrap()
-        .id;
+    let id = engine.cache.npcs.get_by_debugname("swept_gus").unwrap().id;
     let (nid, x, y, z) = engine
         .npc_list
         .npcs
@@ -532,7 +515,11 @@ fn basement_refuses_a_far_chamber() {
         click_pen(engine, &mut client, 1);
         assert_eq!(count(engine, &client, "swept_puzzle2_bat"), 1);
         click_pen(engine, &mut client, 6);
-        assert_eq!(count(engine, &client, "swept_puzzle2_bat"), 1, "still carried");
+        assert_eq!(
+            count(engine, &client, "swept_puzzle2_bat"),
+            1,
+            "still carried"
+        );
         assert_eq!(chambers(engine, &client)[6], 4, "g keeps its spider");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
@@ -562,24 +549,13 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16, na
     }
 }
 
-/// A segment of each line that carries the "Sweep-away" op, at its tile in square 51_70.
-const LINES: [(u16, char, u16, u16); 10] = [
-    (1, 'b', 31, 35),
-    (2, 'b', 35, 35),
-    (3, 'c', 28, 33),
-    (4, 'a', 30, 34),
-    (5, 'a', 33, 34),
-    (8, 'b', 29, 32),
-    (9, 'b', 33, 32),
-    (12, 'a', 31, 31),
-    (14, 'a', 35, 31),
-    (16, 'b', 31, 29),
-];
+/// A line, the part of it clicked, and that part's tile in square 51_70.
+type Segment = (u16, char, u16, u16);
 
-/// Sweeps `lines` in the player's clearing, whose corner is `base`.
-fn sweep(engine: &mut Engine, client: &mut HarnessClient, base: (u16, u16), lines: &[u16]) {
-    for (i, &line) in lines.iter().enumerate() {
-        let &(_, part, x, z) = LINES.iter().find(|l| l.0 == line).unwrap();
+/// Sweeps `lines` in the player's clearing, whose corner is `base`. The segments block
+/// the way, so each list is in an order, and at parts, the player can walk to.
+fn sweep(engine: &mut Engine, client: &mut HarnessClient, base: (u16, u16), lines: &[Segment]) {
+    for (i, &(line, part, x, z)) in lines.iter().enumerate() {
         let name = format!("swept_aggies_puzzle_ground_decor{line:02}{part}");
         click_loc(engine, client, base.0 + x, base.1 + z, &name);
         if i < 3 {
@@ -625,13 +601,31 @@ fn sand_pattern_solves_either_way() {
         let errors = counters::get(&COUNTERS.script_errors);
 
         let (mut client, base) = enter_clearing(engine, "swept_sand1");
-        sweep(engine, &mut client, base, &[3, 8, 9, 14]);
+        let lines = [
+            (3, 'c', 28, 33),
+            (8, 'b', 29, 32),
+            (14, 'a', 35, 31),
+            (9, 'c', 34, 32),
+        ];
+        sweep(engine, &mut client, base, &lines);
         assert_eq!(puzzle3(engine, &client), 1, "lines 3, 8, 9, 14");
 
         let (mut client, base) = enter_clearing(engine, "swept_sand2");
-        sweep(engine, &mut client, base, &[1, 2, 3, 4]);
+        let wrong = [
+            (1, 'b', 31, 35),
+            (2, 'b', 35, 35),
+            (3, 'a', 29, 34),
+            (4, 'a', 30, 34),
+        ];
+        sweep(engine, &mut client, base, &wrong);
         assert_eq!(puzzle3(engine, &client), 0, "a wrong four");
-        sweep(engine, &mut client, base, &[1, 5, 12, 16]);
+        let lines = [
+            (1, 'b', 31, 35),
+            (5, 'a', 33, 34),
+            (16, 'c', 32, 29),
+            (12, 'a', 31, 31),
+        ];
+        sweep(engine, &mut client, base, &lines);
         assert_eq!(puzzle3(engine, &client), 1, "lines 1, 5, 12, 16");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
