@@ -1475,7 +1475,10 @@ fn braindeath_disguises_the_barman_loop_the_order_and_the_mark() {
         assert_eq!(held(engine, &client, "beer"), 5);
         assert_eq!(held(engine, &client, "coins"), coins - 20);
         let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[ROUND]);
-        says(&t, &["Shure. I must have a cold or something, 'cos I feel very unsteady."]);
+        says(
+            &t,
+            &["Shure. I must have a cold or something, 'cos I feel very unsteady."],
+        );
         assert_eq!(var(engine, &client, "rocko_brain_bar_drunk"), 5);
 
         // The five disguises.
@@ -1485,7 +1488,9 @@ fn braindeath_disguises_the_barman_loop_the_order_and_the_mark() {
             let t = talk_near(engine, &mut client, "rustyanchor_bartender", &[DEMAND]);
             says(
                 &t,
-                &["What? Braindeath 'rum'? No, we don't. Sorry, I didn't think there was much demand."],
+                &[
+                    "What? Braindeath 'rum'? No, we don't. Sorry, I didn't think there was much demand.",
+                ],
             );
             assert_eq!(var(engine, &client, bit), 1, "{disguise}");
             clear(engine, &client, "worn");
@@ -1514,13 +1519,16 @@ fn braindeath_disguises_the_barman_loop_the_order_and_the_mark() {
 }
 
 /// `OPLOC1` on a loc from each walkable tile about it on `level` in turn, until it is reached.
+/// None of these opens a box, and a swim or a climb may unlock a music track, so only the chat is
+/// read: `op_loc` would take the track's name for a talk and idle the client out.
 fn op_on_level(
     engine: &mut Engine,
     client: &mut HarnessClient,
     loc: &str,
     (x, z): (u16, u16),
     level: u8,
-) -> Conversation {
+) {
+    let want = id(engine, "loc", loc);
     let mut tiles: Vec<(i16, i16)> = (-2i16..=2)
         .flat_map(|dx| (-2i16..=2).map(move |dz| (dx, dz)))
         .filter(|&(dx, dz)| (dx, dz) != (0, 0))
@@ -1532,23 +1540,51 @@ fn op_on_level(
             continue;
         }
         tele(engine, client, at, level);
-        let p = engine.harness_player(client.pid);
-        let before = p.map(|p| (p.last_response, p.last_active, p.disconnected_at));
-        let start = engine.clock;
-        let t = op_loc(engine, client, 1, loc, (x, z), &[]);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "gone at {loc} from {at:?}; {start}..{} {before:?} {:?} {:?}",
-            engine.clock,
-            t.messages,
-            t.texts
-        );
-        if !t.messages.iter().any(|m| m == "I can't reach that!") {
-            settle(engine, client, 4);
-            return t;
+        let mut p = ClientPacket::new();
+        p.p2_alt1(z as i32)
+            .p2_alt1(want.int())
+            .p1(0)
+            .p2_alt2(x as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let mut reached = true;
+        for _ in 0..12 {
+            engine.tick();
+            reached &= !HarnessClient::game_messages(&client.packets())
+                .iter()
+                .any(|(_, m)| m == "I can't reach that!");
+        }
+        if reached {
+            return;
         }
     }
     panic!("{loc} at ({x}, {z}) on level {level} was never reached");
+}
+
+/// The Karamthulhu says nothing: from each tile about it in turn until the key is held.
+fn catch_karamthulhu(engine: &mut Engine, client: &mut HarnessClient) {
+    let (nid, x, z, level) = npcs(engine, "rocko_teach_multi_key_karamthulhu")[0];
+    for (dx, dz) in [
+        (1, 0),
+        (-1, 0),
+        (0, 1),
+        (0, -1),
+        (2, 0),
+        (-2, 0),
+        (0, 2),
+        (0, -2),
+    ] {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(at.0, level, at.1) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, client, 3);
+        talk_to(client, nid);
+        settle(engine, client, 10);
+        if held(engine, client, "rocko_teach_cabin_key") == 1 {
+            return;
+        }
+    }
 }
 
 fn level(engine: &Engine, client: &HarnessClient) -> u8 {
@@ -1581,28 +1617,63 @@ fn teachs_task_the_dive_the_wreck_and_the_idol() {
         says(&t, &["I get the feeling you would."]);
 
         // No diving gear: the chain keeps the player ashore.
-        op_on_level(engine, &mut client, "rocko_dragontooth_diving_point", (3818, 3571), 0);
+        op_on_level(
+            engine,
+            &mut client,
+            "rocko_dragontooth_diving_point",
+            (3818, 3571),
+            0,
+        );
         assert!(coord(engine, &client).1 < 6400);
         wear(engine, &client, 0, "hundred_pirate_diving_helmet");
         wear(engine, &client, 1, "hundred_pirate_diving_backpack");
-        op_on_level(engine, &mut client, "rocko_dragontooth_diving_point", (3818, 3571), 0);
+        op_on_level(
+            engine,
+            &mut client,
+            "rocko_dragontooth_diving_point",
+            (3818, 3571),
+            0,
+        );
         assert_eq!(coord(engine, &client), (3795, 9938));
 
-        talk_near(engine, &mut client, "rocko_teach_multi_key_karamthulhu", &[]);
-        settle(engine, &mut client, 4);
+        catch_karamthulhu(engine, &mut client);
         assert_eq!(held(engine, &client, "rocko_teach_cabin_key"), 1);
         assert_eq!(var(engine, &client, "rocko_teach_key_karamthulhu"), 1);
 
         // Aboard: the ladder, the upper stairs, the chest, and back down.
-        op_on_level(engine, &mut client, "brain_boat_loc_ladder_bottom", (3808, 9954), 0);
+        op_on_level(
+            engine,
+            &mut client,
+            "brain_boat_loc_ladder_bottom",
+            (3808, 9954),
+            0,
+        );
         assert_eq!(level(engine, &client), 1);
-        op_on_level(engine, &mut client, "brain_boat_upperfloor_stairs_mid_02", (3804, 9954), 1);
+        op_on_level(
+            engine,
+            &mut client,
+            "brain_boat_upperfloor_stairs_mid_02",
+            (3804, 9954),
+            1,
+        );
         assert_eq!(level(engine, &client), 2);
         op_on_level(engine, &mut client, "rocko_treasure_chest", (3799, 9953), 2);
         assert_eq!(held(engine, &client, "rocko_teach_crowbar"), 1);
-        op_on_level(engine, &mut client, "brain_boat_stairs_down", (3803, 9954), 2);
+        op_on_level(
+            engine,
+            &mut client,
+            "brain_boat_stairs_down",
+            (3803, 9954),
+            2,
+        );
         assert_eq!(level(engine, &client), 1);
-        op_on_level(engine, &mut client, "brain_boat_loc_ladder_top", (3808, 9954), 1);
+        op_on_level(
+            engine,
+            &mut client,
+            "brain_boat_loc_ladder_top",
+            (3808, 9954),
+            1,
+        );
         assert_eq!(level(engine, &client), 0);
 
         for dug in 1..=4 {
@@ -1622,7 +1693,10 @@ fn teachs_task_the_dive_the_wreck_and_the_idol() {
         assert_eq!(var(engine, &client, "rocko_teach_quest"), 3);
         assert_eq!(stage(engine, &client), 31);
         let t = talk_near(engine, &mut client, "rocko_teach_50_ships", &[]);
-        says(&t, &["I'd best tighten my laces now to prevent excess boot-trembling."]);
+        says(
+            &t,
+            &["I'd best tighten my laces now to prevent excess boot-trembling."],
+        );
         no_errors(engine);
     });
 }
@@ -1657,7 +1731,10 @@ fn brass_hand_harrys_broken_hands_the_ink_pad_and_his_mark() {
         clear(engine, &client, "inv");
         give(engine, &client, 0, "rocko_harry_fixed_hand");
         let t = talk_near(engine, &mut client, "brass_hand_harry_7857", &[]);
-        says(&t, &["That was quick. Here is the ink pad and paper I generally use."]);
+        says(
+            &t,
+            &["That was quick. Here is the ink pad and paper I generally use."],
+        );
         assert_eq!(var(engine, &client, "rocko_harry_quest"), 2);
         assert_eq!(held(engine, &client, "rocko_harry_ink_pad"), 1);
         assert_eq!(held(engine, &client, "rocko_harry_paper"), 1);
