@@ -46,6 +46,8 @@ const RITES_SHIELD: i32 = 105;
 const HUNT_ASSIGNED: i32 = 110;
 const CAVE_ENTERED: i32 = 115;
 const TROLLS_DONE: i32 = 120;
+const KING_SLAIN: i32 = 125;
+const COMPLETE: i32 = 340;
 
 /// Cache 786's map: the chest (l37_59), and the ferrymen's tiles.
 const CHEST: (u16, u16) = (2407, 3800);
@@ -1141,6 +1143,70 @@ fn bork_gives_supplies_once() {
         client.op_npc(1, nid);
         shown(engine, &mut client, &["Some food, please."]);
         assert_eq!(held(engine, &client, "tuna"), 2);
+        no_errors(engine);
+    });
+}
+
+/// Over the bridge to the King, the kill, the head, and the hand-in with its rewards.
+#[test]
+fn king_kill_to_reward() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_king", TROLLS_DONE);
+        let qp = var(engine, &client, "qp");
+        engine.harness_telejump(client.pid, 2385, 1, 10264);
+        settle(engine, &mut client, 3);
+        send_loc(engine, &mut client, 1, "frisb_bridge_6_n", (2385, 10263));
+        settle(engine, &mut client, 3);
+        assert_eq!(coord(engine, &client), (2385, 10259));
+        let (nid, x, z, level) = npcs(engine, "fris_troll_king_true")
+            .into_iter()
+            .next()
+            .expect("the King is in his chamber");
+        assert_eq!(level, 1);
+        assert!(walkable(x, level, z));
+
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        for tick in 0..400 {
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+            client.packets();
+            if stage(engine, &client) == KING_SLAIN {
+                break;
+            }
+        }
+        assert_eq!(stage(engine, &client), KING_SLAIN);
+        settle(engine, &mut client, 10);
+        assert_eq!(var(engine, &client, "qp"), qp + 1);
+
+        // The body lies where he stood; decapitating it gives the head once.
+        beside_on(engine, &mut client, (x, z), level);
+        op_loc(engine, &mut client, 1, "fris_troll_king_dead_head", (x, z), &[]);
+        assert_eq!(held(engine, &client, "frisr_trollkinghead"), 1);
+
+        let (nid, x, z, level) = npcs(engine, "fris_r_burgher")
+            .into_iter()
+            .next()
+            .expect("the Burgher is spawned");
+        beside_on(engine, &mut client, (x, z), level);
+        client.op_npc(1, nid);
+        let t = shown(engine, &mut client, &["Attack", "Attack"]);
+        says(&t, &["Hail, Champion of Neitiznot.", "Fare thee well, kinsmen of Neitiznot."]);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(held(engine, &client, "fris_kingly_helm"), 1);
+        assert_eq!(held(engine, &client, "frisr_trollkinghead"), 0);
+        let xp = |engine: &Engine, stat: usize| {
+            engine.harness_player(client.pid).unwrap().stats.xp[stat] - 130_344_310
+        };
+        // Attack twice; Construction, Crafting, Woodcutting.
+        assert_eq!(xp(engine, 0), 200_000);
+        assert_eq!(xp(engine, 22), 50_000);
+        assert_eq!(xp(engine, 12), 50_000);
+        assert_eq!(xp(engine, 8), 100_000);
+        assert_eq!(var(engine, &client, "qp"), qp + 1);
         no_errors(engine);
     });
 }
