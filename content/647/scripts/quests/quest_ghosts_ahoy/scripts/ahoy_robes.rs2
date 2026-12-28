@@ -100,10 +100,10 @@ switch_int (~p_choice4("Can I hear some gossip?", 1, "What happened to the folk 
 ~chatnpc("<p,sad>We must remain here for all eternity, even unto the very end of the world.");
 
 // The wiki's menu has "About the Task System..." (not 2011) and "Talk about something else."; the rest of
-// the menu is not sourced, so the sourced talk runs straight. Robin's request is part 4's.
+// the menu is not sourced, so the sourced talk runs straight. Without the sheet: the signature (ahoy_manual.rs2).
 [opnpc1,ahoy_robin]
 if (inv_total(inv, ahoy_bedsheet) = 0) {
-    return;
+    @ahoy_robin_signature;
 }
 ~chatplayer("<p,neutral>I've brought you a clean bedsheet, Robin.");
 ~chatnpc("<p,neutral>Well it's about time. Run along now, I need some Robin time.");

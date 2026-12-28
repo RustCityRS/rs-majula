@@ -707,7 +707,7 @@ fn leaving_a_runedraw_hand_loses_it() {
         converse(engine, &mut client, &[GAME], 60);
         assert!(drawing(engine, &client));
         talk_to(&mut client, nid);
-        converse(engine, &mut client, &["No, you didn't pay up the last time you lost."], 60);
+        converse(engine, &mut client, &["No, I don't approve of gambling."], 60);
         assert_eq!(held(engine, &client, "coins"), 75);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
