@@ -14,16 +14,16 @@ if (%itgronigen = ^itgronigen_started) {
     //strike through if the step is completed OR if the item is in player's inventory
     $x = append($x, "@dbl@Seems the observatory telescope needs repairing, due to the nearby goblins. The @dre@professor@dbl@ wants me to help by getting the following, with the help of his @dre@assistant:||");
     if (inv_total(inv, woodplank) < 3) {
-        $x = append($x, "@dre@3 wooden planks|");
+        $x = append($x, "@dre@3 plain wooden planks|");
     } else {
-        $x = append($x, "@str@3 wooden planks|");
+        $x = append($x, "@str@3 plain wooden planks|");
     }
     ~quest_journal("Observatory Quest", $x);
     return;
 }
 if (%itgronigen = ^itgronigen_given_planks) {
     $x = append($x, "@dbl@Seems the observatory telescope needs repairing, due to the nearby goblins. The @dre@professor@dbl@ wants me to help by getting the following, with the help of his @dre@assistant:||");
-    $x = append($x, "@str@3 wooden planks|");
+    $x = append($x, "@str@3 plain wooden planks|");
     if (inv_total(inv, bronze_bar) < 1) {
         $x = append($x, "@dre@1 bronze bar|");
     } else {
@@ -34,7 +34,7 @@ if (%itgronigen = ^itgronigen_given_planks) {
 }
 if (%itgronigen = ^itgronigen_given_bronze) {
     $x = append($x, "@dbl@Seems the observatory telescope needs repairing, due to the nearby goblins. The @dre@professor@dbl@ wants me to help by getting the following, with the help of his @dre@assistant:||");
-    $x = append($x, "@str@3 wooden planks|");
+    $x = append($x, "@str@3 plain wooden planks|");
     $x = append($x, "@str@1 bronze bar|");
     if (inv_total(inv, molten_glass) < 1) {
         $x = append($x, "@dre@1 molten glass|");
@@ -47,7 +47,7 @@ if (%itgronigen = ^itgronigen_given_bronze) {
 if (%itgronigen = ^itgronigen_given_glass) {
     //no commas here intentionally
     $x = append($x, "@dbl@Seems the observatory telescope needs repairing due to the nearby goblins. The @dre@professor@dbl@ wants me to help by getting the following, with the help of his @dre@assistant:||");
-    $x = append($x, "@str@3 wooden planks|");
+    $x = append($x, "@str@3 plain wooden planks|");
     $x = append($x, "@str@1 bronze bar|");
     $x = append($x, "@str@1 molten glass|");
     if (inv_total(inv, lens_mould) < 1) {
@@ -62,7 +62,7 @@ if (%itgronigen = ^itgronigen_given_glass) {
 $x = append($x, "@str@Seems the observatory telescope needs repairing, due to|");
 $x = append($x, "@str@the nearby goblins. The professor wants me to help by|");
 $x = append($x, "@str@getting the following, with the help of his assistant:||");
-$x = append($x, "@str@3 wooden planks|");
+$x = append($x, "@str@3 plain wooden planks|");
 $x = append($x, "@str@1 bronze bar|");
 $x = append($x, "@str@1 molten glass|");
 $x = append($x, "@str@1 lens mould|");

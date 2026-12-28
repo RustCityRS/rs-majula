@@ -1,11 +1,14 @@
 [opnpc1,spirit_of_scorpius]
+if(inv_total(worn, amulet_of_ghostspeak) = 0) {
+    mes("This powerful spirit seems capable of speaking to you even though you are not wearing an Amulet of Ghostspeak.");
+}
 ~chatnpc("<p,angry>Who treads upon my grave?");
 if(%itgronigen < ^itgronigen_complete) {
     ~chatnpc("<p,angry>How dare you disturb me!");
     return;
 }
 def_int $option;
-if(%scorpius_given_symbol = 1) {
+if(testbit(%itkeepgatelock, ^scorpius_symbol_bit) = ^true) {
     $option = ~p_choice3("I have come to seek a blessing.", 2, "I need another mould for the unholy symbol.", 3, "I have come to kill you.", 4);
 } else {
     $option = ~p_choice2("I seek your wisdom.", 1, "I have come to kill you.", 4);
@@ -16,9 +19,11 @@ switch_int($option) {
         ~chatnpc("<p,neutral>Indeed, I feel you have beheld the far places in the heavens.");
         ~chatnpc("<p,neutral>My Lord instructs me to help you.");
         ~chatnpc("<p,neutral>Here is a mould to make a token for our Lord;|a mould for the unholy symbol of Zamorak.");
-        %scorpius_given_symbol = 1;
-        inv_add(inv, unholy_symbol_mould, 1);
-        mes("The ghost gives you a casting mould.");
+        %itkeepgatelock = setbit(%itkeepgatelock, ^scorpius_symbol_bit);
+        if(inv_total(inv, unholy_symbol_mould) = 0) {
+            inv_add(inv, unholy_symbol_mould, 1);
+            mes("The ghost gives you a casting mould.");
+        }
     case 2 :
         ~chatplayer("<p,neutral>I have come to seek a blessing.");
         if(inv_total(inv, stringsnake) > 0) {

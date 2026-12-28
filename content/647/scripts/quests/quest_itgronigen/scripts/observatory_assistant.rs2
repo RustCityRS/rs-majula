@@ -1,7 +1,9 @@
 [opnpc1,qip_obs_proffesors_assistant]
 switch_int(%itgronigen) {
+    // 2011 wiki, Observatory Quest revision 545684.
     case ^itgronigen_claimed_wine :
-        ~chatnpc("<p,happy>Thanks again.");
+        ~chatnpc("<p,quiz>How was the wine?");
+        ~chatplayer("<p,happy>That was good stuff, *hic*! Wheresh the professher?");
     case ^itgronigen_complete :
         ~chatnpc("<p,happy>Well, hello again.|Thanks for helping out the professor.");
 		~chatnpc("<p,happy>You've made my life much easier!|Have a drink on me!");
@@ -22,16 +24,18 @@ switch_int(%itgronigen) {
                 ~chatnpc("<p,neutral>Crafting objects like this requires skill.|You may need to practice more first...");
             case 2 : @assistant_dontneedhelp;
         }          
+    // NVa1b5Ng1wY
     case ^itgronigen_given_glass :
-        ~chatnpc("<p,quiz>How can I help you?");
-        switch_int(~p_choice2("I can't find the lens mould.", 1, "I don't need any help, thanks.", 2)) {
-            case 1 :
-                ~chatplayer("<p,quiz>I can't find the lens mould.");
-                ~chatnpc("<p,quiz>Can't you find the mould?");
-                // https://storage.googleapis.com/tannerdino/images/10_lens.png
-                ~chatnpc("<p,neutral>I'm sure I heard one of those goblins talking about it...|I bet they have hidden it somewhere.");
-            case 2 : @assistant_dontneedhelp;
-        }  
+        ~chatplayer("<p,quiz>Can I speak with you?");
+        ~chatnpc("<p,neutral>Why, of course. What is it?");
+        ~chatplayer("<p,quiz>Where can I find this lens mould you mentioned?");
+        ~chatnpc("<p,neutral>I'm sure I heard one of those goblins talking about it. I bet they've hidden it somewhere. Probably using it for some strange purpose, I'm sure.");
+        ~chatplayer("<p,quiz>What makes you say that?");
+        ~chatnpc("<p,sad>I had a nice new star chart, until recently. I went out to do an errand for the professor the other day, only to see a goblin using it...");
+        ~chatnpc("<p,angry>...as some kind of makeshift hankey to blow his nose!");
+        ~chatplayer("<p,neutral>Oh dear.");
+        ~chatnpc("<p,neutral>You may want to look through the dungeon they have under their little village.");
+        ~chatplayer("<p,happy>Thanks for the advice.");
     case ^itgronigen_given_bronze :
         ~chatnpc("<p,quiz>How can I help you?");
         switch_int(~p_choice2("I'm having problems getting glass.", 1, "I don't need any help, thanks.", 2)) {
@@ -42,6 +46,14 @@ switch_int(%itgronigen) {
             case 2 : @assistant_dontneedhelp;
         }         
     case ^itgronigen_given_planks :
+        if(inv_total(inv, bronze_bar) > 0) {
+            // NVa1b5Ng1wY
+            ~chatplayer("<p,quiz>Might I have a word?");
+            ~chatnpc("<p,neutral>Sure, how can I help you?");
+            ~chatplayer("<p,happy>The bronze bar is ready, and waiting for the professor.");
+            ~chatnpc("<p,happy>He'll surely be pleased. Go ahead and give it to him.");
+            return;
+        }
         ~chatnpc("<p,quiz>How can I help you?");
         switch_int(~p_choice2("I can't see any bronze around.", 1, "I don't need any help, thanks.", 2)) {
             case 1 :
@@ -50,6 +62,14 @@ switch_int(%itgronigen) {
             case 2 : @assistant_dontneedhelp;
         }       
     case ^itgronigen_started :
+        if(inv_total(inv, woodplank) >= 3) {
+            // NVa1b5Ng1wY (2011-04-27)
+            ~chatplayer("<p,quiz>Can I speak with you?");
+            ~chatnpc("<p,neutral>Why, of course. What is it?");
+            ~chatplayer("<p,happy>I've got some planks for the telescope's base.");
+            ~chatnpc("<p,happy>Good work! The professor has been eagerly awaiting them.");
+            return;
+        }
         ~chatnpc("<p,quiz>How can I help you?");
         switch_int(~p_choice2("I can't find any planks!", 1, "I don't need any help, thanks.", 2)) {
             case 1 :

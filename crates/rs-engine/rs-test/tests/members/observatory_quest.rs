@@ -9,9 +9,11 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
+use rs_util::Pid;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -113,8 +115,9 @@ fn observatory_quest_professor_starts_the_quest() {
             engine,
             &mut client,
             &[
-                "I'd like to have a look through that telescope.",
-                "Sounds interesting, what can I do for you?",
+                "Talk about the Observatory Quest.",
+                "An Observatory?",
+                "Sounds interesting. How can I help?",
             ],
             90,
         );
@@ -130,7 +133,7 @@ fn observatory_quest_professor_takes_three_planks() {
         let (mut client, nid) =
             visitor(engine, "observatory_professor_multi", 1, 0, &[("woodplank", 3)]);
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &[], 60);
+        let talk = converse(engine, &mut client, &["Talk about the Observatory Quest."], 60);
         assert_eq!(stage(engine, &client), 2, "{:?}", talk.texts);
         assert_eq!(carried(engine, &client, "woodplank"), 0, "planks handed over");
     });
@@ -148,7 +151,7 @@ fn observatory_quest_professor_takes_the_lens_and_the_mould() {
             &[("lens", 1), ("lens_mould", 1)],
         );
         talk_to(&mut client, nid);
-        let talk = converse(engine, &mut client, &[], 60);
+        let talk = converse(engine, &mut client, &["Talk about the Observatory Quest."], 60);
         assert_eq!(stage(engine, &client), 6, "{:?}", talk.texts);
         assert_eq!(carried(engine, &client, "lens"), 0);
         assert_eq!(carried(engine, &client, "lens_mould"), 0);
@@ -198,5 +201,208 @@ fn observatory_quest_wrong_constellation_does_not_complete() {
             talk.texts
         );
         assert_eq!(stage(engine, &client), 6);
+    });
+}
+
+/// A player standing at (`x`, `z`) with the quest at `stage` and `lock` as the itkeepgatelock varp.
+fn stood_at(engine: &mut Engine, x: u16, z: u16, stage: i32, lock: i32) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine
+        .harness_login_returning("observatory_walker")
+        .expect("login");
+    for _ in 0..10 {
+        engine.tick();
+    }
+    engine.harness_telejump(client.pid, x, 0, z);
+    let quest = engine.cache.varps.get_by_debugname("itgronigen").unwrap().id;
+    let gate = engine
+        .cache
+        .varps
+        .get_by_debugname("itkeepgatelock")
+        .unwrap()
+        .id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.vars.set(quest.g2(), VarValue::Int(stage));
+    player.vars.set(gate.g2(), VarValue::Int(lock));
+    for _ in 0..3 {
+        engine.tick();
+    }
+    client.packets();
+    client
+}
+
+fn position(engine: &Engine, pid: Pid) -> (u16, u16) {
+    let coord = engine.harness_player(pid).unwrap().pathing.coord;
+    (coord.x(), coord.z())
+}
+
+/// Op 1 on the loc at (`x`, `z`), then a few ticks: the game messages and the texts set.
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> (Vec<String>, Vec<String>) {
+    let id = engine.cache.locs.get_by_debugname(loc).expect("loc").id;
+    client.op_loc(1, x, z, id);
+    let (mut messages, mut texts) = (Vec::new(), Vec::new());
+    for _ in 0..6 {
+        engine.tick();
+        let packets = client.packets();
+        texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    (messages, texts)
+}
+
+#[test]
+fn observatory_quest_menu_is_offered_in_the_middle_of_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "observatory_professor_multi", 2, 0, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Talk about the Observatory Quest."],
+            60,
+        );
+        assert!(talk.said("Talk about Treasure Trails."), "{:?}", talk.texts);
+        assert!(talk.said("Not yet."), "{:?}", talk.texts);
+        assert_eq!(stage(engine, &client), 2);
+    });
+}
+
+#[test]
+fn observatory_quest_sagittarius_is_on_the_first_page() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // itkeepgatelock: scopelooked (bit 14) and starsign 7 (bits 3-6).
+        let lock = (1 << 14) | (7 << 3);
+        let (mut client, nid) = visitor(engine, "observatory_professor_multi2", 6, lock, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(
+            engine,
+            &mut client,
+            &["Talk about the Observatory Quest.", "Sagittarius"],
+            120,
+        );
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert_eq!(stage(engine, &client), 7, "{:?}", talk.texts);
+        assert_eq!(carried(engine, &client, "maple_longbow"), 1);
+    });
+}
+
+#[test]
+fn observatory_quest_sleeping_guard_holds_the_gate_until_prodded() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // The gate (0_36_146_23_49), from the north, already unlocked (bit 0).
+        let mut client = stood_at(engine, 2327, 9394, 2, 1);
+        let (messages, _) = use_loc(engine, &mut client, "keepgate_closed", (2327, 9393));
+        assert!(
+            messages.iter().any(|m| m.contains("the guard will hear you")),
+            "{messages:?}"
+        );
+        assert_eq!(position(engine, client.pid), (2327, 9394));
+
+        let id = engine
+            .cache
+            .npcs
+            .get_by_debugname("qip_obs_goblin_guard")
+            .expect("npc")
+            .id;
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == id)
+            .map(|n| n.npc.uid.nid())
+            .expect("guard is spawned");
+        talk_to(&mut client, nid);
+        for _ in 0..8 {
+            engine.tick();
+        }
+        client.packets();
+        assert!(
+            !engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .any(|n| n.npc.uid.id() == id),
+            "the guard woke"
+        );
+    });
+}
+
+#[test]
+fn observatory_quest_ladder_warns_before_the_dungeon() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // qip_obs_vstairs2 at 0_38_49_26_50.
+        let mut client = stood_at(engine, 2457, 3186, 1, 0);
+        let start = position(engine, client.pid);
+        use_loc(engine, &mut client, "qip_obs_vstairs2", (2458, 3186));
+        client.resume_pausebutton(com("cws_warning_9:warn2"), 0xFFFF);
+        for _ in 0..4 {
+            engine.tick();
+        }
+        let stayed = position(engine, client.pid);
+        assert!(stayed.1 < 9000, "stayed out: {stayed:?} from {start:?}");
+        use_loc(engine, &mut client, "qip_obs_vstairs2", (2458, 3186));
+        client.resume_pausebutton(com("cws_warning_9:warn1"), 0xFFFF);
+        for _ in 0..6 {
+            engine.tick();
+        }
+        assert_eq!(position(engine, client.pid), (2355, 9394), "went down");
+    });
+}
+
+#[test]
+fn observatory_quest_star_chart_names_the_sign_viewed() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // qip_obs_star_chart1 at 0_38_49_9_31.
+        let mut client = stood_at(engine, 2441, 3167, 6, 0);
+        use_loc(engine, &mut client, "qip_obs_star_chart1", (2441, 3167));
+        client.if_button(1, com("qip_obs_starchart:leo"), 0xFFFF, TypeId::NULL);
+        let mut texts = Vec::new();
+        for _ in 0..4 {
+            engine.tick();
+            texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(texts.iter().any(|t| t == "Leo"), "{texts:?}");
+    });
+}
+
+#[test]
+fn observatory_quest_dome_scene_plays_on_the_stairs_once() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // qip_obs_stairs1_dungeon at 0_36_146_31_7.
+        let mut client = stood_at(engine, 2335, 9350, 6, 0);
+        let id = engine
+            .cache
+            .locs
+            .get_by_debugname("qip_obs_stairs1_dungeon")
+            .expect("loc")
+            .id;
+        client.op_loc(1, 2335, 9351, id);
+        let mut texts = Vec::new();
+        // The scene's overhead lines leave gaps with no box, so the talk is followed in stretches.
+        for _ in 0..4 {
+            texts.extend(converse(engine, &mut client, &[], 60).texts);
+        }
+        let shown = texts.join(" ").replace("<br>", " ");
+        assert!(shown.contains("adding the finishing touches"), "{texts:?}");
+        assert!(shown.contains("Looking good."), "{texts:?}");
+        let coord = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((coord.x(), coord.y(), coord.z()), (2442, 1, 3156));
     });
 }
