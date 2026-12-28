@@ -10,6 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -30,14 +31,14 @@ fn loc_op(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: (u16, u16
     client.op_loc(op, at.0, at.1, loc);
 }
 
-fn set_thieving(engine: &mut Engine, client: &HarnessClient, level: u8) {
+fn set_thieving(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.levels[THIEVING] = level;
     player.stats.base_levels[THIEVING] = level;
 }
 
 /// A player beside Father Urhney.
-fn swamp(engine: &mut Engine, quest: i32, humble: i32, objs: &[&str]) -> (HarnessClient, u16) {
+fn swamp(engine: &mut Engine, quest: i32, humble: i32, objs: &[&str]) -> (HarnessClient, Nid) {
     let urhney = engine
         .cache
         .npcs
@@ -83,7 +84,7 @@ fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
 }
 
 /// A player beside Darren.
-fn visitor(engine: &mut Engine, quest: i32, humble: i32, objs: &[&str]) -> (HarnessClient, u16) {
+fn visitor(engine: &mut Engine, quest: i32, humble: i32, objs: &[&str]) -> (HarnessClient, Nid) {
     beside(engine, TypeId::new(DARREN), quest, humble, objs)
 }
 
@@ -94,7 +95,7 @@ fn beside(
     quest: i32,
     humble: i32,
     objs: &[&str],
-) -> (HarnessClient, u16) {
+) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let mut client = engine
         .harness_login_returning("thigui_rook")
