@@ -448,6 +448,9 @@ if (%lunar_quest_main = ^lunar_diplomacy_complete) {
 if (%handsand_quest = ^handsand_complete) {
     $questpoints = add($questpoints, ^handsand_questpoints);
 }
+if (%grim_quest = ^grim_complete) {
+    $questpoints = add($questpoints, ^grim_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

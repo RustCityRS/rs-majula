@@ -28,6 +28,9 @@ if(last_useitem = ground_bat_bones) {
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,tarrominvial]
+if(last_useitem = grim_turnip) {
+    @grim_make_shrinking_potion;
+}
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,harralandervial]
