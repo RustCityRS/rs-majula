@@ -7,6 +7,11 @@
 // after the quest's start and "About that book... where is it again?" before the book is read
 // (neither in 289). 2011 wraps the lines itself (289's | breaks dropped).
 [opnpc1,reldo_normal]
+if(%mom2_main >= ^mom2_translated & %mom2_personality_progress < 2) {
+    if (~p_choice2("I'd like to talk about a pyramid.", 1, "I'd like to talk about something else.", 2) = 1) {
+        @mom2_reldo;
+    }
+}
 if(%phoenixgang = ^phoenixgang_read_book) {
     @reldo_read_book;
 }
