@@ -255,7 +255,7 @@ fn the_elite_headband_banks_200_coal_a_day() {
         fill(engine, &client);
         has(
             &use_on(engine, &mut client, "coal", 0),
-            "You put some of the coal in the truck.",
+            "You put the coal in the truck.",
         );
         assert_eq!(total(engine, &client, "bank", "coal"), 200);
         assert_eq!(var(engine, &client, "coal_truck"), 24);
