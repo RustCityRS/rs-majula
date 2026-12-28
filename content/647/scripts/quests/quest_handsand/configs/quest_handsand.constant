@@ -3,10 +3,11 @@
 // starts the quest at 10 and completes it at 160 (^handsand_complete, general/configs/quest.constant).
 ^handsand_not_started = 0
 ^handsand_started = 10
-// No source found: our own stage values, from here to ^handsand_complete. The Guard Captain has
+// STAND-IN: the stage values from here to ^handsand_complete are not known, ours in quest order.
+// The Guard Captain has
 // soaked the hand in his beer and sent the player to the wizards.
 ^handsand_beer_hand = 20
-// No source found: our own stage values. Zavistic has the beer-soaked hand and sent the player to
+// STAND-IN: stage values not known, ours in quest order. Zavistic has the beer-soaked hand and sent the player to
 // ask Bert about his hours; Bert has given his rota; Sandy's rota is from his desk; Bert has
 // swapped both rotas for the magic scroll.
 ^handsand_zavistic_hand = 30
@@ -14,6 +15,7 @@
 ^handsand_sandy_rota = 45
 ^handsand_scroll = 50
 
+// STAND-IN: the objbox scale is not known, the other quests' item boxes' value.
 // The backpack space that the objbox pictures: the same scale as the other quests' item boxes.
 ^handsand_objbox_scale = 250
 
@@ -22,7 +24,7 @@
 ^handsand_req_thieving = 17
 ^handsand_req_crafting = 49
 
-// No source found: our own stage value and serum states. Zavistic has swapped the scroll for the
+// STAND-IN: the stage value and serum states are not known, ours in quest order. Zavistic has swapped the scroll for the
 // magical orb. handsand_serum (varbit 1532, bits 13-15 of varp 635) counts Betty's steps: none,
 // the bottle given, the serum made at the counter, the sand added.
 ^handsand_orb = 60
@@ -37,13 +39,14 @@
 ^handsand_counter_vial = 1
 
 // The doorway tile the lens is focused from: the inside one, 3016,3259 (recordings
-// youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs; tip.it). No source found: the exact tile the
-// wizard's teleport lands on inside the shop (this one is ours, and is also the doorway tile).
-^handsand_betty_shop = 0_47_50_8_59
+// youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs; tip.it).
+// STAND-IN: the exact tile the wizard's teleport lands on is not confirmed, read off one recording
+// (youtu.be/70VOK_EHC_8, March 2010).
+^handsand_betty_shop = 0_47_50_6_59
 ^handsand_betty_doorway = 0_47_50_8_59
 ^handsand_betty_counter = 0_47_50_5_58
 
-// No source found: our own stage values and forms. The serum has been poured in Sandy's coffee
+// STAND-IN: stage values not known, ours in quest order. The serum has been poured in Sandy's coffee
 // (70), the magical orb has been rubbed and records (80), Sandy has told all and the orb is full (90).
 ^handsand_mug = 70
 ^handsand_recording = 80
@@ -56,7 +59,7 @@
 ^handsand_sandy_desk = 0
 ^handsand_sandy_window = 1
 
-// No source found: our own stage values. Zavistic has played the orb back and asked for 5 earth
+// STAND-IN: stage values not known, ours in quest order. Zavistic has played the orb back and asked for 5 earth
 // runes and a bucket of sand (95); the sand pit is enchanted and Entrana is next (100); Mazion has
 // given the wizard's head (110). Then ^handsand_complete.
 ^handsand_playback = 95
@@ -72,7 +75,7 @@
 // 120 buckets after the elite Ardougne tasks.
 ^handsand_daily_sand = 84
 ^handsand_day_minutes = 1420
-// No source found: where the sand pit's cutscene looks (the enchanted pit's loc,
+// STAND-IN: the cutscene's exact tiles are not known, chosen from the map: where the sand pit's cutscene looks (the enchanted pit's loc,
 // handsand_sandpit_anim, at 2542,3103) and where Bert stands.
 ^handsand_sandpit = 0_39_48_46_31
 ^handsand_bert_spot = 0_39_48_54_28

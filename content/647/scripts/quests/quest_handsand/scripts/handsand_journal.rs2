@@ -1,51 +1,37 @@
 // The Hand in the Sand's journal, View on the quest list's row 57 (quest_list.rs2).
-// No source found: any recording of the journal. The wording of every page is ours, each the
-// shortest line the transcript's steps give. The requirements are the wiki's (W: 17 Thieving,
-// 49 Crafting), struck through once reached as Lost City's are.
+// Only pages seen in recordings have text; every other stage shows the title alone. Line breaks
+// in the first page are the recording's; the client wraps the longer sentences itself.
+// youtu.be/70VOK_EHC_8 0:40 (not started), youtu.be/6FyeEDEzhPs 0:57, 3:22 and 12:00,
+// youtu.be/S_wXv8_YRTA 0:37.
 [label,questlist_handsand]
-def_string $text;
+def_string $text = "";
+def_string $intro = "@red@Bert @dbl@the sandpit worker in Yanille has asked me to investigate the @red@hand @dbl@that he found in the sand.|";
+def_string $shown = "@str@I have spoken to the Guard Captain.|@str@I have shown the hand to the Wizards in Yanille.|";
 if (%handsand_quest = ^handsand_not_started) {
-    $text = "@dbl@I can start this quest by speaking to @red@Bert @dbl@by the sand pit in @red@Yanille@dbl@.|@dbl@To complete this quest I need:|";
+    $text = "@dbl@I can start this quest by speaking to @red@Bert @dbl@in @red@Yanille @dbl@in the|@dbl@house near the @red@Sandpit|@dbl@Before I begin I will need to:|";
     if (stat_base(thieving) < ^handsand_req_thieving) {
-        $text = append($text, "@dre@Level 17 Thieving|");
+        $text = append($text, "@dbl@Have level 17 @red@Thieving.|");
     } else {
-        $text = append($text, "@str@Level 17 Thieving|");
+        $text = append($text, "@str@Have level 17 @red@Thieving.|");
     }
     if (stat_base(crafting) < ^handsand_req_crafting) {
-        $text = append($text, "@dre@Level 49 Crafting|");
+        $text = append($text, "@dbl@Have level 49 @red@Crafting.|");
     } else {
-        $text = append($text, "@str@Level 49 Crafting|");
+        $text = append($text, "@str@Have level 49 @red@Crafting.|");
     }
 } else if (%handsand_quest = ^handsand_started) {
-    $text = "@str@Bert found a hand in the sand pit in Yanille.|@dbl@I should take the @red@sandy hand @dbl@to the @red@Guard Captain @dbl@in the pub with some @red@beer@dbl@.";
-} else if (%handsand_quest = ^handsand_beer_hand) {
-    $text = "@str@Bert found a hand in the sand pit in Yanille.|@str@The Guard Captain said it was the wizards' fault.|@dbl@I should ring the bell outside the @red@Wizards' Guild @dbl@and talk to a @red@wizard@dbl@.";
+    $text = append($intro, "@dbl@I need to speak to the @red@Guard Captain @dbl@who is in the @red@Dragon Inn @dbl@south of the @red@sandpit");
 } else if (%handsand_quest = ^handsand_zavistic_hand) {
-    $text = "@str@Bert found a hand in the sand pit in Yanille.|@str@The Guard Captain said it was the wizards' fault.|@str@Zavistic Rarve said the hand was Clarence's.|@dbl@I should ask @red@Bert @dbl@about his long hours.";
+    $text = append($intro, $shown);
+    $text = append($text, "@dbl@Find out why @red@Bert's @dbl@hours have changed.");
 } else if (%handsand_quest = ^handsand_bert_rota) {
-    $text = "@str@Zavistic Rarve said the hand was Clarence's.|@str@Bert gave me a copy of his rota.|@dbl@I should look for the original in @red@Sandy's office @dbl@in @red@Brimhaven@dbl@.";
-} else if (%handsand_quest = ^handsand_sandy_rota) {
-    $text = "@str@Bert gave me a copy of his rota.|@str@I found the original rota in Sandy's desk.|@dbl@I should take both rotas back to @red@Bert@dbl@.";
-} else if (%handsand_quest = ^handsand_scroll) {
-    $text = "@str@Bert's hours had been changed.|@str@Bert gave me a magic scroll.|@dbl@I should take the @red@scroll @dbl@to the @red@wizards@dbl@.";
-} else if (%handsand_quest = ^handsand_orb) {
-    $text = "@str@Bert's hours had been changed.|@str@Zavistic Rarve gave me a magical scrying orb.|@dbl@I should get some @red@truth serum @dbl@from @red@Betty @dbl@in @red@Port Sarim@dbl@.";
-} else if (%handsand_quest = ^handsand_mug) {
-    $text = "@str@I made the truth serum and poured it in Sandy's coffee.|@dbl@I should rub the @red@magical scrying orb @dbl@so it records, then ask @red@Sandy @dbl@some questions.";
-} else if (%handsand_quest = ^handsand_recording) {
-    $text = "@str@I poured the truth serum in Sandy's coffee.|@str@I rubbed the magical scrying orb.|@dbl@I should ask @red@Sandy @dbl@all of my questions in @red@Brimhaven@dbl@.";
-} else if (%handsand_quest = ^handsand_confession) {
-    $text = "@str@Sandy told me everything he knew.|@dbl@I should return the full @red@magical scrying orb @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
-} else if (%handsand_quest = ^handsand_playback) {
-    $text = "@str@Sandy told me everything he knew.|@str@Zavistic Rarve watched the recording.|@dbl@I should bring @red@5 earth runes @dbl@and a @red@bucket of sand @dbl@to @red@Zavistic Rarve@dbl@.";
-} else if (%handsand_quest = ^handsand_sand_done) {
-    $text = "@str@Zavistic Rarve enchanted Bert's sand pit.|@dbl@I should ask the worker at the @red@Entrana sandpit @dbl@if he has found an arm or a leg.";
-} else if (%handsand_quest = ^handsand_head) {
-    $text = "@str@Mazion gave me the wizard's head.|@dbl@I should take the @red@wizard's head @dbl@to @red@Zavistic Rarve @dbl@in @red@Yanille@dbl@.";
+    $text = append($intro, $shown);
+    $text = append($text, "@str@I have Bert's copy of the Rota.|@dbl@I should ask @red@Sandy @dbl@in the @red@Sand Corp @dbl@Offices in @red@Brimhaven @dbl@about Bert's rota.");
+} else if (%handsand_quest = ^handsand_orb & %handsand_serum = ^handsand_serum_made) {
+    $text = append($intro, $shown);
+    $text = append($text, "@str@I have Bert's copy of the Rota.|@str@I have Sandy's copy of the Rota.|@str@I have taken the scroll to @red@Zavistic Rarve.|");
+    $text = append($text, "@red@Betty @dbl@has told me what I need to do to make the @red@Truth Serum@dbl@:|@dbl@Talk to @red@Betty @dbl@to find out how to use the @red@Truth Serum");
 } else if (%handsand_quest = ^handsand_complete) {
-    $text = "@str@Zavistic Rarve buried Clarence and Sandy was arrested.|@red@QUEST COMPLETE!";
-} else {
-    // No source found: the pages of the later stages are written with them.
-    $text = "@dbl@I am helping @red@Bert @dbl@find who the hand in the sand belonged to.";
+    $text = "@red@QUEST COMPLETE!";
 }
 ~quest_journal("The Hand in the Sand", $text);

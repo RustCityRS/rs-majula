@@ -1,7 +1,7 @@
 // Zavistic Rarve, the guild bell, Sandy and his office. Sources: T the transcript's Talking to
 // Zavistic Rarve, Talking to Sandy, Searching Sandy's Desk and Pickpocketing Sandy.
-// No source found: the bell and Zavistic's talk both run the same label, Zavistic does not walk
-// out when the bell is rung, and every chathead is neutral.
+// STAND-IN: whether Zavistic walks out when the bell is rung is not known, so the bell and his
+// talk run the same label. STAND-IN: the chathead expressions are not known, neutral.
 
 [oploc1,zogre_outdoor_bell]
 @handsand_zavistic;
@@ -79,7 +79,7 @@ if (inv_total(inv, handsand_rota_sandy) > 0) {
 
 [oploc1,handsand_desk]
 if (%handsand_quest ! ^handsand_bert_rota & %handsand_quest ! ^handsand_sandy_rota) {
-    // No source found for the desk before Bert's rota beyond this line; later stages reuse it.
+    // STAND-IN: the desk's line at later stages is not known, the line before Bert's rota.
     ~mesbox("You find nothing of interest.");
     return;
 }
@@ -101,7 +101,8 @@ if (%handsand_quest = ^handsand_not_started) {
     ~displaymessage(^dm_default);
     return;
 }
-// No source found: the success chance, the 0 xp, and that gloves in the hands slot are needed.
+// STAND-IN: the success chance, the 0 xp and the glove requirement are not confirmed, the values
+// this quest was built with.
 anim(human_pickpocket, 0);
 p_delay(1);
 if (inv_getobj(worn, ^wearpos_hands) = null | stat_random(thieving, 180, 240) = false) {

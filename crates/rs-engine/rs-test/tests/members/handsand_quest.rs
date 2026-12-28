@@ -769,7 +769,7 @@ fn zavistic_teleports_to_port_sarim_once() {
         assert_eq!(held(engine, &client, "vial_empty"), 0);
         assert_eq!(bits(engine, &client, 12, 1), 1);
         let (x, z) = at(engine, &client);
-        assert!((3012..=3017).contains(&x) && (3256..=3262).contains(&z), "{x},{z}");
+        assert_eq!((x, z), (3014, 3259));
         // The second ask: the teleport is used up.
         let mut client = login(engine, "hs_tele2", 60, ZAVISTIC);
         set_bits(engine, &client, 12, 1, 1);
@@ -1294,5 +1294,42 @@ fn sandys_pocket_holds_nothing_of_interest_before_the_quest() {
         assert_eq!(held(engine, &client, "handsand_sand"), 0);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// View on the quest list's row 57: each component sent to the journal scroll, by name.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> impl Fn(&str) -> String {
+    client.packets();
+    client.if_button(1, rs_test::names::com("questlist_v4:quests"), 57, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(rs_test::server::settexts(&client.packets()));
+    }
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "{errors:?}");
+    move |part: &str| {
+        let com = rs_test::names::com(&format!("questjournal_scroll:{part}")) as u32;
+        texts
+            .iter()
+            .find(|(c, _)| *c as u32 == com)
+            .map(|(_, t)| t.clone())
+            .unwrap_or_default()
+    }
+}
+
+#[test]
+fn journal_shows_only_recorded_pages() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "hs_journal_a", 10, BERT);
+        let page = journal(engine, &mut client);
+        assert!(page("death_ifquestname").contains("The Hand in the Sand"));
+        assert!(page("qj1").contains("the sandpit worker in Yanille"), "{:?}", page("qj1"));
+
+        let mut client = login(engine, "hs_journal_b", 20, BERT);
+        let page = journal(engine, &mut client);
+        assert!(page("death_ifquestname").contains("The Hand in the Sand"));
+        assert_eq!(page("qj1"), "");
     });
 }

@@ -1,13 +1,15 @@
 // Zavistic Rarve's scroll, orb and teleport (T: Talking to Zavistic Rarve after obtaining the magic
 // scroll, ... after obtaining the magical orb, ... with the magical orb and truth serum in the
-// backpack). No source found: the chathead expressions, so each line is neutral.
+// backpack).
+// STAND-IN: the chathead expressions are not known, neutral.
 
 [label,handsand_zavistic_scroll]
 // R: youtu.be/S_wXv8_YRTA, 70VOK_EHC_8, 6FyeEDEzhPs: this greeting and first menu.
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>What are you doing...Oh, it's you...sorry...didn't realise...what can I do for you?");
 def_int $topic = ~p_choice2("I'm here about the sicks...err Zogres", 1, "I have a rather sandy problem that I'd like to palm off on you.", 2);
 if ($topic = 1) {
-    // Zogre Flesh Eaters is not in this content, and what hides this option is unproven.
+    // STAND-IN: Zogre Flesh Eaters is not in this content and what hides this option is unproven,
+    // so picking it ends the talk.
     return;
 }
 if (inv_total(inv, handsand_scroll_magic) < 1) {
@@ -40,7 +42,8 @@ if (inv_total(inv, handsand_orb_storage) < 1 & inv_total(inv, handsand_orb_recor
     ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>No matter, here, have another and please hurry, whoever killed Clarence must pay!");
     return;
 }
-// No source found: the line is also given once the serum is in the coffee and the orb records.
+// STAND-IN: what he says once the serum is in the coffee and the orb records is not known, the
+// same line.
 if (inv_total(inv, handsand_truthserum) > 0 | %handsand_quest = ^handsand_mug | %handsand_quest = ^handsand_recording) {
     ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Have you made the serum and talked to Sandy yet?");
     ~chatplayer("<p,neutral>Not yet, but don't bust a gut over it!");
@@ -67,5 +70,6 @@ if ($option = 2) {
 ~chatnpc_specific(nc_name(zogre_human_zavistic_rarve), zogre_human_zavistic_rarve, "<p,neutral>Off you go then, break a leg!");
 inv_del(inv, vial_empty, 1);
 %handsand_tele = 1;
-// No source found: the teleport's effects and sound, and the tile it lands on.
+// STAND-IN: the teleport's effects and sound are not known, none. The landing tile: see the
+// constant.
 p_telejump(^handsand_betty_shop);
