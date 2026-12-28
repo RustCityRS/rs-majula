@@ -910,7 +910,7 @@ fn talk(
     client: &mut HarnessClient,
     nid: u16,
     choices: &[&str],
-) -> rs_test::talk::Transcript {
+) -> rs_test::talk::Conversation {
     talk_to(client, nid);
     let said = converse(engine, client, choices, 400);
     wait(engine, client, 2);
