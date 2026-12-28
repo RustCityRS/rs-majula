@@ -7,6 +7,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -75,6 +76,8 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u16
 fn run(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     let mut all = converse(engine, client, &[], 30);
     for _ in 0..6 {
+        // A silent client is logged out after 100 ticks.
+        client.send(ClientProt::NoTimeout, &[]);
         let more = converse(engine, client, &[], 30);
         all.messages.extend(more.messages);
         all.texts.extend(more.texts);
@@ -200,6 +203,7 @@ fn the_four_cogs_go_back_in_the_clock() {
         expect(&talk, "The rats swarm towards the poisoned food...");
         expect(&talk, "You see them smashing against the gates in a panic.");
         for _ in 0..30 {
+            client.send(ClientProt::NoTimeout, &[]);
             engine.tick();
         }
         assert_eq!(stage(engine, &client) & 0xf, 3, "poisoning is not a cog");
