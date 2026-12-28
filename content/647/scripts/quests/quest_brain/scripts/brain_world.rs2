@@ -83,22 +83,22 @@ if (%brain_quest_var ! ^brain_started) {
     return;
 }
 ~mesbox("You look through the peephole in the wall into the main body of the monastery and overhear the following conversation:");
-~chatnpc("<p,neutral>*Wheeze* I have received a summons to attend to the Captain and so will be 'down below' for a while.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* I have received a summons to attend to the Captain and so will be 'down below' for a while.");
 ~mesbox("That voice can't help but make you shudder. It sounds like the speaker is trying to talk through a throat filled with mud.");
-~chatnpc("<p,neutral>*Wheeze* How is the gas production progressing?");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* How is the gas production progressing?");
 ~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>Arr, it be progressin' well...");
-~chatnpc("<p,neutral>*Wheeze* What is it? I can smell your lie, whelp.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* What is it? I can smell your lie, whelp.");
 ~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>No, no! 'Tis just that we need more ingredients fer enough te blanket the island!");
 ~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>If ye'd just let us storm the granary we'd be able te take them monks out real easy like.");
 ~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>Why, that thing of yers could hammer the wall down...");
-~chatnpc("<p,neutral>*Wheeze* Silence! I will not be questioned by underlings! *Wheeze* If you or the others do not consider yourselves capable of carrying our Rabid Jack's orders, then perhaps you need to spend some time in 'The Box'!");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Silence! I will not be questioned by underlings! *Wheeze* If you or the others do not consider yourselves capable of carrying our Rabid Jack's orders, then perhaps you need to spend some time in 'The Box'!");
 ~chatplayer("<p,neutral>Rabid Jack! That name again...");
 ~mesbox("You peer back through the peep-hole.");
 ~chatnpc_specific("Sorebones", brain_sawbones_1, "<p,neutral>Please, no! Not 'The Box'! The sleeping gas will be ready as planned, Surgeon General. Those monks will be takin' a nap for a week when they get a whiff of it, and the experiments will not stand a chance.");
-~chatnpc("<p,neutral>*Wheeze* Excellent...the gas will leave the brain intact for the next stage.");
-~chatnpc("<p,neutral>*Wheeze* This time there will be no rebellion amongst the subjects.");
-~chatnpc("<p,neutral>*Wheeze* Rabid Jack will have his crew of enhanced zombies and I will have as many test subjects as I can vivisect!");
-~chatnpc("<p,neutral>*Wheeze* Hekhekhekhek!");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Excellent...the gas will leave the brain intact for the next stage.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* This time there will be no rebellion amongst the subjects.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Rabid Jack will have his crew of enhanced zombies and I will have as many test subjects as I can vivisect!");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Hekhekhekhek!");
 ~chatplayer("<p,neutral>Sleeping gas! I have to tell the monks about this right now! I only hope I have time...");
 ~brain_set_progress(^brain_spied);
 
@@ -119,7 +119,7 @@ mes("You have found the book of prayers!");
 mes("The book details a prayer to Saradomin for aid against poisons. The caster must wear a blessed symbol of Saradomin or the prayer will fail.");
 
 // Rufus (transcript lines 189-218): the ring of Charos is worn to understand him (wiki).
-[opnpc1,werewolfshopkeeper3]
+[opnpc1,werewolfshopkeeper1]
 if (%brain_quest_var ! ^brain_fenk_agreed | inv_total(worn, ring_of_charos) = 0) {
     return;
 }
@@ -281,26 +281,26 @@ if (inv_total(worn, hundred_pirate_diving_helmet) > 0) {
     return;
 }
 ~chatplayer("<p,neutral>Okay, Doctor, time to get in the crate. Let's hope this works...");
-~chatnpc("<p,neutral>Well, frrriend, I take it you have-");
-~chatnpc("<p,neutral>What are you doing herrre of all places? Don't you smell that weedy human, Fenkenstrrrain?");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>Well, frrriend, I take it you have-");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>What are you doing herrre of all places? Don't you smell that weedy human, Fenkenstrrrain?");
 ~chatplayer("<p,neutral>Well yeah, but this was the only place I could think of to store the cats.");
-~chatnpc("<p,neutral>Well, I know I wouldn't want anyone to find out I had a habit like yourrrs, but still... I take it this is the crrrate?");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>Well, I know I wouldn't want anyone to find out I had a habit like yourrrs, but still... I take it this is the crrrate?");
 ~chatplayer("<p,neutral>That it is!");
-~chatnpc("<p,neutral>You know, they look verrry still...");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>You know, they look verrry still...");
 ~chatplayer("<p,neutral>They must be pining.");
-~chatnpc("<p,neutral>Pining?");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>Pining?");
 ~chatplayer("<p,neutral>Yes. Pining.");
-~chatnpc("<p,neutral>Seems rrreasonable. Is that why they arrren't making any noise?");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>Seems rrreasonable. Is that why they arrren't making any noise?");
 ~chatnpc_specific("Box of cats", brain_box_of_cats, "<p,neutral>Err... meow?");
 ~chatplayer("<p,neutral>See, they made a noise.");
-~chatnpc("<p,neutral>You know, I think therrre might be...");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>You know, I think therrre might be...");
 ~chatplayer("<p,neutral>Nothing wrong whatsoever.");
-~chatnpc("<p,neutral>...nothing wrrrrong whatsoever!");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>...nothing wrrrrong whatsoever!");
 ~chatnpc_specific("Box of cats", brain_box_of_cats, "<p,neutral>Meow?");
 ~chatplayer("<p,neutral>I think the meowing point has been more than made.");
-~chatnpc("<p,neutral>Herrre is the shipping orderrr. Just paste it to send that crrrate on its way! Although I'd prefer it if you took yourrr cat habit elsewherrre in futurrre. You understand, rrright?");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>Herrre is the shipping orderrr. Just paste it to send that crrrate on its way! Although I'd prefer it if you took yourrr cat habit elsewherrre in futurrre. You understand, rrright?");
 ~chatplayer("<p,neutral>I don't, but I'll promise you this is the last time I do this.");
-~chatnpc("<p,neutral>That's good. You should rrreally kick the habit beforrre it gets too late. See you laterrr, frrriend!");
+~chatnpc_specific("Rufus", werewolfshopkeeper1, "<p,neutral>That's good. You should rrreally kick the habit beforrre it gets too late. See you laterrr, frrriend!");
 ~chatplayer("<p,neutral>Yeah, Rufus, see you around!");
 ~chatnpc_specific("Fenkenstrain in a box", brain_island_fenkenstrain, "<p,neutral>Has he gone?");
 ~chatplayer("<p,neutral>Yes, he's gone.");
@@ -425,6 +425,18 @@ if (%brain_barrel_setup < 4) {
     return;
 }
 mes("You can't open these doors any further without destroying the front of the building. However, you can walk through the hole quite easily.");
+// The blown door's tile stays blocked, so the player is moved through the hole.
+p_arrivedelay;
+if (coordx(coord) > coordx(loc_coord)) {
+    p_teleport(movecoord(loc_coord, -1, 0, 0));
+    return;
+}
+p_teleport(movecoord(loc_coord, 1, 0, 0));
+// Mi-Gor waits inside; walking in again brings him back after a logout or a death
+// (wiki: he is at full health again). STAND-IN: his tile.
+if (%brain_quest_var = ^brain_told_battle & npc_find(0_59_44_36_28, brain_mi_gor, 15, 0) = false) {
+    npc_add(0_59_44_36_28, brain_mi_gor, 1000);
+}
 
 // The fuse, from the ship's locker (recordings); no chat message for the keg, which is a ground obj with the client's Take.
 [oploc1,brain_boat_locker]
@@ -497,22 +509,37 @@ if (%brain_quest_var ! ^brain_told_battle) {
 ~chatplayer("<p,neutral>Hah, I don't care how muscular your bodyguard is. I'll still defeat them!");
 def_coord $spawn = map_findsquare(coord, 0, 5, ^map_findsquare_lineofsight);
 npc_add($spawn, brain_barrel_chest, 500);
-%npc_aggressive_player = uid;
-npc_setmode(opplayer2);
 // The rest of the scene (recording WQvosbOuWAk).
 ~chatplayer("<p,neutral>What...what is that?");
-~chatnpc("<p,neutral>*Wheeze* Hekhekhekhek... That is my bodyguard, the Barrelchest!");
-~chatnpc("<p,neutral>*Wheeze* I was going to test his capabilities by letting him wipe out the monks, but I believe a little warm up is in order first.");
-~chatnpc("<p,neutral>*Wheeze* Barrelchest - Order: Annihilate that man!");
-npc_say("*Wheeze* And now I will take my leave.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Hekhekhekhek... That is my bodyguard, the Barrelchest!");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* I was going to test his capabilities by letting him wipe out the monks, but I believe a little warm up is in order first.");
+~chatnpc_specific("Mi-Gor", brain_mi_gor, "<p,neutral>*Wheeze* Barrelchest - Order: Annihilate that man!");
+if (npc_find(coord, brain_mi_gor, 15, 0) = true) {
+    npc_say("*Wheeze* And now I will take my leave.");
+    p_delay(1);
+    npc_del;
+}
+// Set on only now, so that its hits don't close the dialogue.
+if (npc_find($spawn, brain_barrel_chest, 15, 0) = true) {
+    %npc_aggressive_player = uid;
+    npc_setmode(opplayer2);
+}
 
 [ai_queue3,brain_barrel_chest]
-if (%brain_quest_var = ^brain_told_battle) {
-    obj_add(npc_coord, brain_broken_anchor, 1, ^lootdrop_duration);
-    ~brain_set_progress(^brain_barrelchest_dead);
-~mesbox("The Barrelchest has dropped its anchor! If you could get it fixed, then it would make a formidable weapon...");
+if (npc_findhero = ^true) {
+    if (%brain_quest_var = ^brain_told_battle) {
+        obj_add(npc_coord, brain_broken_anchor, 1, ^lootdrop_duration);
+        queue(brain_barrelchest_killed, 0, 0);
+    }
 }
 gosub(npc_default_death);
+
+[queue,brain_barrelchest_killed]
+if (%brain_quest_var ! ^brain_told_battle) {
+    return;
+}
+~brain_set_progress(^brain_barrelchest_dead);
+~mesbox("The Barrelchest has dropped its anchor! If you could get it fixed, then it would make a formidable weapon...");
 
 // The ending (transcript lines 376-389).
 [proc,brain_finish]

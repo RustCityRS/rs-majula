@@ -281,18 +281,18 @@ if (%brain_quest_var = ^brain_barrelchest_dead) {
 // The lines after the prayer (transcript lines 151-165).
 [proc,brain_tell_gas_done]
 if (testbit(%brain_extra_var_2, 0) = ^false) {
-~chatnpc("<p,neutral>Well done! The power of Saradomin will keep the poison from affecting anyone within these walls.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>Well done! The power of Saradomin will keep the poison from affecting anyone within these walls.");
 ~chatplayer("<p,neutral>So what now? Want me to go and kill the zombies?");
-~chatnpc("<p,neutral>Well, fun as that would be, I was wondering if you could help us get our brains back into the right bodies.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>Well, fun as that would be, I was wondering if you could help us get our brains back into the right bodies.");
 ~chatplayer("<p,neutral>You know, that was what I was going to suggest next. So what do you want me to do, scrub up and grab a pair of pliers or something?");
-~chatnpc("<p,neutral>No. Just... no. While I trust your skills in all other areas, I can state without fear of contradiction when I say that you are not a brain surgeon.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>No. Just... no. While I trust your skills in all other areas, I can state without fear of contradiction when I say that you are not a brain surgeon.");
 ~chatplayer("<p,neutral>Fair enough.");
-~chatnpc("<p,neutral>No, what we want you to do is bring Doctor Fenkenstrain to us to do the operation.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>No, what we want you to do is bring Doctor Fenkenstrain to us to do the operation.");
 ~chatplayer("<p,neutral>That evil, demented, eye-rollingly insane butcher? What could you want with him and his twisted... ...brain transplanting... ...cutting edge medical practices?");
-~chatnpc("<p,neutral>In addition to wanting him to come here and help us, we also would like to let the poor soul atone for his sins and for his attempts to meddle in domains into which man was never meant to pry.");
-~chatnpc("<p,neutral>Basically, I think when you tell him we have a werewolf-free place for him here on the island, I'm sure he'll agree to come.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>In addition to wanting him to come here and help us, we also would like to let the poor soul atone for his sins and for his attempts to meddle in domains into which man was never meant to pry.");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>Basically, I think when you tell him we have a werewolf-free place for him here on the island, I'm sure he'll agree to come.");
 ~chatplayer("<p,neutral>Well, I can't say I agree with this... but I do appreciate that he's likely the only person that knows his way around the inside of someone's skull.");
-~chatnpc("<p,neutral>You have my word that he will not be able to continue his depraved experiments here on this island and will instead be moulded into a useful and faithful follower of Saradomin. Tell him that he is welcome here in exchange for his help. Want me to take you back to Mos Le'Harmless?");
+~chatnpc_specific("Brother Tranquility", brain_brother_tranquility_zombie, "<p,neutral>You have my word that he will not be able to continue his depraved experiments here on this island and will instead be moulded into a useful and faithful follower of Saradomin. Tell him that he is welcome here in exchange for his help. Want me to take you back to Mos Le'Harmless?");
     %brain_extra_var_2 = setbit(%brain_extra_var_2, 0);
 }
 ~brain_offer_mos;
