@@ -813,7 +813,7 @@ fn the_crone_enchants_the_amulet_and_the_command_completes_the_quest() {
             let want = obj_type(engine, "ectophial");
             let p = engine.harness_player(client.pid).unwrap();
             let pack = p.invs.get(&inv).unwrap();
-            (0..28u16).find(|&i| pack.get(i).is_some_and(|o| TypeId::from(o.obj) == want)).unwrap()
+            (0..28u16).find(|&i| pack.get(i).is_some_and(|o| o.obj == want)).unwrap()
         };
         client.packets();
         client.if_button(1, rs_test::names::BACKPACK, slot, obj_type(engine, "ectophial"));
