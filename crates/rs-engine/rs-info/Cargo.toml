@@ -1,0 +1,20 @@
+[package]
+name = "rs-info"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rs-grid = { workspace = true }
+rs-io = { workspace = true }
+rs-protocol = { workspace = true }
+rs-util = { workspace = true }
+rs-ver = { workspace = true }
+
+[build-dependencies]
+rs-ver = { workspace = true }
+
+[lints]
+workspace = true
