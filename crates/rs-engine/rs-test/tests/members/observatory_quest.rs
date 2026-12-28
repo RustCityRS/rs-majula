@@ -485,6 +485,11 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> (u16, TypeId) 
     (slot, id)
 }
 
+/// Through the reception's door, which shuts itself again behind the player.
+fn pass_door(engine: &mut Engine, client: &mut HarnessClient) {
+    click_loc(engine, client, "qip_obs_reception_door", (2442, 3183));
+}
+
 /// Down the ladder by the reception, through its warning.
 fn climb_down(engine: &mut Engine, client: &mut HarnessClient) {
     click_loc(engine, client, "qip_obs_vstairs2", (2458, 3186));
@@ -563,6 +568,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         }
 
         // The kitchen key is in one of the seven keep chests.
+        pass_door(engine, &mut client);
         climb_down(engine, &mut client);
         let chests = [
             (2333, 9405),
@@ -613,6 +619,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         click_loc(engine, &mut client, "keepgate_closed", (2327, 9393));
         click_loc(engine, &mut client, "qip_obs_stairs1_dungeon", (2355, 9395));
         assert!(level_position(engine, &client).2 < 6400, "back up");
+        pass_door(engine, &mut client);
         let talk = talk_npc(
             engine,
             &mut client,
@@ -636,6 +643,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         assert_eq!(stage(engine, &client), 6, "{:?}", talk.texts);
 
         // Through the dungeon to the dome.
+        pass_door(engine, &mut client);
         climb_down(engine, &mut client);
         click_loc(engine, &mut client, "keepgate_closed", (2327, 9393));
         let id = engine
