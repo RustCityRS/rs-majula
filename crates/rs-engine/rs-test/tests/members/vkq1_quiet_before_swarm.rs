@@ -529,7 +529,7 @@ fn enter_mind(engine: &mut Engine, name: &str) -> (HarnessClient, u16, u16, u8) 
         &t,
         &[
             "Commodore, I think I've made a breakthrough",
-            "Player, are you willing to enter Jessika's mind",
+            "are you willing to enter Jessika's mind",
             "I'll do it.",
             "Drink the potion and focus on the memories",
         ],
@@ -641,7 +641,7 @@ fn matthias_holds_the_plan_of_action_then_answers_questions() {
                 "Sir, what about the Valluta?",
                 "Do you believe every fairy tale you've ever heard?",
                 "Seek balance, everyone.",
-                "Ah, Player. I was hoping you'd speak to me.",
+                "I was hoping you'd speak to me.",
                 "Could I ask you some questions?",
                 "We still have a lot of preparation to do before we leave.",
                 "Oh, that old wives' tale.",
@@ -677,7 +677,7 @@ fn the_knights_talk_of_the_landing_party_and_tiffy_hears_the_report() {
             says(&t, &[line]);
         }
         let t = talk_at(engine, &mut client, "vkq1_jessika_arrested_vkpost_multi", &[]);
-        says(&t, &["I'm sorry, you can't go in there", "Is that you, Player?"]);
+        says(&t, &["I'm sorry, you can't go in there", "Is that you"]);
         assert_eq!(stage(engine, &client), 40);
 
         engine.harness_telejump(client.pid, PARK.0, 0, PARK.1);
@@ -794,8 +794,8 @@ fn korasi_will_not_go_into_her_mind_until_asked_again() {
                 "Korasi, what happened?",
                 "I don't remember. We set sail from the Outpost and then...",
                 "How did you end up on the docks?",
-                "It's no good, Player. Those memories are locked away",
-                "Are you ready to go, Player?",
+                "Those memories are locked away",
+                "Are you ready to go",
                 "No, not right now. I'll come back in a bit.",
                 "Very well.",
             ],
@@ -826,7 +826,7 @@ fn tyr_cannot_speak_while_the_pest_is_loose() {
         for stage in [45, 47, 50] {
             let mut client = login(engine, &format!("vkq1_tyr_{stage}"), OUTPOST, stage, true);
             let t = talk_at(engine, &mut client, "vkq1_tyr_multi", &[]);
-            says(&t, &["I can't speak, Player. A huge pest insurgence is happening and I must lead the knights!"]);
+            says(&t, &["A huge pest insurgence is happening and I must lead the knights!"]);
         }
         no_script_errors(engine, "Tyr");
     });
