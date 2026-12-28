@@ -504,8 +504,18 @@ inv_add(inv, favour_matress_comfy, 1);
 ~objbox(favour_matress_comfy, "Rantz gives you a new filled comfy mattress.", 250, 0, divide(^objbox_height, 2));
 ~chatnpc("<p,happy>De're yous goes creature... da fluffsies sack is full now.");
 
-// Gnormadium Avlafrim.
-[opnpc1,gnormadium_avlafrim]
+// Gnormadium Avlafrim. His Glider op opens the map once the quest is complete (2011 wiki: the glider
+// to the Feldip Hills is its reward).
+[opnpc3,gnormadium_avlafrim]
+if (%one_small_favour >= ^one_small_favour_complete & %grandtree = ^grandtree_complete & map_members = ^true) {
+    if_openmain(glidermap);
+    return;
+}
+@gnormadium_talk;
+
+[opnpc1,gnormadium_avlafrim] @gnormadium_talk;
+
+[label,gnormadium_talk]
 ~chatnpc("<p,angry>Hello! Don't get in the way around here, we've got a lot of work to do!");
 def_int $quest = 0;
 def_string $text = "";

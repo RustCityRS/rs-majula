@@ -1,0 +1,11 @@
+// The dwarf cannon's cave south west of Seers' Village, where Petra is: the mouth and the mud pile
+// back out. The tiles are 289's (quest_mcannon locs/mcannon_cave.rs2). No 2011 source found shows a
+// message here, so none is sent.
+[oploc1,mcannoncave]
+p_delay(1);
+p_telejump(0_40_153_60_5);
+
+[oploc1,mcanmudpile]
+anim(human_reachforladder, 0);
+p_delay(0);
+p_telejump(0_40_52_63_63);

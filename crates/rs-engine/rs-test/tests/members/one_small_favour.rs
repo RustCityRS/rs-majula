@@ -1410,7 +1410,7 @@ fn fly_to_feldip(engine: &mut Engine, client: &mut HarnessClient) {
     settle(engine, client, 3);
     client.op_npc(3, nid);
     settle(engine, client, 4);
-    client.if_button(1, rs_test::names::com("glidermap:com_27"), 0xFFFF, TypeId::from_int(-1));
+    client.if_button(1, rs_test::names::com("glidermap:com_27"), u16::MAX, TypeId::NULL);
     settle(engine, client, 10);
 }
 
@@ -1431,7 +1431,7 @@ fn the_glider_reaches_the_feldip_hills_only_after_the_quest() {
             settle(engine, &mut client, 3);
             client.op_npc(3, nid);
             converse(engine, &mut client, &[], 30);
-            client.if_button(1, rs_test::names::com("glidermap:com_27"), 0xFFFF, TypeId::from_int(-1));
+            client.if_button(1, rs_test::names::com("glidermap:com_27"), u16::MAX, TypeId::NULL);
             settle(engine, &mut client, 10);
             let (x, z) = coord(engine, &client);
             let landed = x.abs_diff(2544) <= 2 && z.abs_diff(2975) <= 2;

@@ -39,6 +39,17 @@ if (~osf_between(^one_small_favour_hammerspike, ^one_small_favour_sanfew_back) =
     ~chatnpc("<p,angry>Go and talk to Sanfew and get him to accept me as a druid initiate!");
     return;
 }
+if (%one_small_favour = ^one_small_favour_sanfew_back) {
+    @hammerspike_refuses;
+}
+if (%one_small_favour = ^one_small_favour_hammerspike_fight) {
+    ~osf_gang_attack;
+    return;
+}
+if (%one_small_favour >= ^one_small_favour_tassie_back) {
+    ~chatnpc("<p,angry>You looking at me? I don't see nobody else here!");
+    return;
+}
 ~displaymessage(^dm_default);
 
 [label,hammerspike_before]
@@ -98,6 +109,13 @@ if ($option = 2) {
 return(true);
 
 [label,sanfew_favour_menu]
+if (%one_small_favour = ^one_small_favour_bleemadge_back) {
+    ~chatplayer("<p,happy>Hi there! The gnome pilot has agreed to take you to see the ogres!");
+    ~chatnpc("<p,happy>He's agreed to take me? Well, that's wonderful! Many thanks.");
+    ~chatnpc("<p,neutral>Please tell that dwarf that he's welcome to come here and train to be an initiate.");
+    %one_small_favour = ^one_small_favour_sanfew_back;
+    return;
+}
 if (%one_small_favour = ^one_small_favour_hammerspike) {
     @sanfew_initiates;
 }
@@ -195,6 +213,9 @@ if ($stage = ^one_small_favour_sanfew) {
         $t1 = "I have a special potion here for you from Sanfew!";
         $c1 = 2;
     }
+} else if ($stage = ^one_small_favour_arhein_back) {
+    $t1 = "Hey there, did you get your T.R.A.S.H?";
+    $c1 = 6;
 } else {
     $t1 = "How was that potion?";
     $c1 = 3;
@@ -214,6 +235,13 @@ if ($option = 5) {
 return($option);
 
 [label,bleemadge_favour_menu](int $option)
+if ($option = 6) {
+    ~chatplayer("<p,quiz>Hey there, did you get your T.R.A.S.H?|Arhein said that he'd send one of his associates up with it.");
+    ~chatnpc("<p,happy>Oh yes, thanks...I've already installed it. I should go like the wind now! Tell Sanfew, that yakking old druid, I'll be happy to take him to the ogre area now... and yourself, of course, if you should like to go.");
+    ~chatplayer("<p,happy>Ok then...thanks I will!");
+    %one_small_favour = ^one_small_favour_bleemadge_back;
+    return;
+}
 switch_int ($option) {
     case 1 : ~chatplayer("<p,neutral>Sanfew asked me to come and talk to you.");
     case 2 : ~chatplayer("<p,happy>I have a special potion here for you from Sanfew!");
@@ -274,3 +302,69 @@ if ($ask = 5) {
 ~chatplayer("<p,happy>Ok, I'll go and get you some T.R.A.S.H.");
 ~chatnpc("<p,happy>Wonderful, my friend, wonderful!");
 %one_small_favour = ^one_small_favour_tea_given;
+
+[label,hammerspike_refuses]
+~chatnpc("<p,angry>Oh, it's you! Back are you then?");
+~chatplayer("<p,happy>Yep and with good news...your life is about to change for the better. I've persuaded Sanfew to take you in as an initiate!");
+~chatnpc("<p,angry>Ha, ha ha ha! How funny is that! I've gone and changed my mind now! I've decided that I make a far better gangster than I ever would a druid!");
+~chatnpc("<p,angry>My men are going to deal with you!");
+npc_say("Attack!");
+%one_small_favour = ^one_small_favour_hammerspike_fight;
+~osf_gang_attack;
+
+// The three gang members set on the player; talking to Hammerspike again restarts the attack. The
+// eight tile reach is a stand-in: they stand beside him.
+[proc,osf_gang_attack]
+npc_findall(coord, favour_gangster_dwarf, 8, 0);
+while (npc_findnext = true) {
+    npc_say("Rahhhhh!");
+    npc_setmode(opplayer2);
+}
+npc_findall(coord, favour_gangster_dwarf_2, 8, 0);
+while (npc_findnext = true) {
+    npc_say("Rahhhhh!");
+    npc_setmode(opplayer2);
+}
+npc_findall(coord, favour_gangster_dwarf_3, 8, 0);
+while (npc_findnext = true) {
+    npc_say("Rahhhhh!");
+    npc_setmode(opplayer2);
+}
+
+// Each of the three has a bit in onesmallfavourmulti (27, 28, 31: our pick, no source names them).
+[ai_queue3,favour_gangster_dwarf]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+queue(osf_gang_kill, 0, ^one_small_favour_bit_gang_1);
+
+[ai_queue3,favour_gangster_dwarf_2]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+queue(osf_gang_kill, 0, ^one_small_favour_bit_gang_2);
+
+[ai_queue3,favour_gangster_dwarf_3]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+queue(osf_gang_kill, 0, ^one_small_favour_bit_gang_3);
+
+[queue,osf_gang_kill](int $bit)
+if (%one_small_favour ! ^one_small_favour_hammerspike_fight) {
+    return;
+}
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, $bit);
+if (testbit(%onesmallfavourmulti, ^one_small_favour_bit_gang_1) = false
+    | testbit(%onesmallfavourmulti, ^one_small_favour_bit_gang_2) = false
+    | testbit(%onesmallfavourmulti, ^one_small_favour_bit_gang_3) = false) {
+    return;
+}
+%one_small_favour = ^one_small_favour_tassie_back;
+~chatnpc_specific("Hammerspike Stoutbeard", favour_hammerspike_stoutbeard, "<p,angry>Well...sure if you're not full of surprises then...I guess I'll have to either hire more men to try and kill you or forget Tassie's loan.");
+~chatplayer("<p,neutral>Ok, you promise me that you won't bother Tassie anymore and I'll leave you alone.");
+~chatnpc_specific("Hammerspike Stoutbeard", favour_hammerspike_stoutbeard, "<p,neutral>Ok then, fair enough...I'll leave her alone...but I'm going to deal with you personally one of these days!");
+~chatplayer("<p,happy>I'll be ready for you whenever you want to take a shot Hammerspike...I'm not afraid of you! You're just a bully who can't fight his own battles.");
