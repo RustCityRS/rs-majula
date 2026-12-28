@@ -16,6 +16,22 @@ if(%phoenixgang = ^phoenixgang_started) {
     return;
 }
 ~chatnpc("<p,neutral>Hello stranger.");
+// The Giant Dwarf: Hugi's referral (2017 transcript). "I'd like to talk about something else."
+// is 2011's menu line above.
+if (%giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_clothes, ^giantdwarf_axe_hugi) = true & testbit(%giantdwarf_clothes, ^giantdwarf_axe_reldo) = false) {
+    def_int $hugi = ~p_choice2("Hugi suggested I speak to you about Imcando dwarves.", 1, "I'd like to talk about something else.", 2);
+    if ($hugi = 1) {
+        ~chatplayer("<p,neutral>I've come from Hugi, he suggested that I speak to you.");
+        ~chatnpc("<p,neutral>Hugi? I haven't seen him for a long time! He's still in Keldagrim, is he? Perhaps I should go there again some day, now that humans are allowed in again.");
+        ~chatplayer("<p,neutral>I've come to ask you about the Imcando dwarves. Hugi says you might know something about them.");
+        ~chatnpc("<p,neutral>The Imcando dwarves, you say? Ah yes... the master smiths among the dwarves. They used secret smithing knowledge passed down from generation to generation. Unfortunately, about a century ago, the once thriving race was wiped out during the barbarian invasions of that time.");
+        ~chatplayer("<p,neutral>So are there any Imcando left at all?");
+        ~chatnpc("<p,neutral>I believe a few of them survived, yes. But with the bulk of their population destroyed their numbers must have dwindled even further. I believe I remember there are a couple living in Asgarnia near the cliffs on the Asgarnian southern peninsula but they DO tend to keep to themselves. They tend not to tell people that they're the descendants of the Imcando, which is why people think that the tribe has died out totally, but you may well have more luck talking to them if you bring them some redberry pie. They REALLY like redberry pie.");
+        %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_reldo);
+        return;
+    }
+    ~chatplayer("<p,neutral>I'd like to talk about something else.");
+}
 if(%squire = ^squire_started & %phoenixgang = ^phoenixgang_not_started) { // knights sword started and arrav not started
     @multi4("I'm in search of a quest.", reldo_phoenixstart, "Do you have anything to trade?", reldo_trade, "What do you do?", reldo_what_do, "What do you know about the Imcando dwarves?", reldo_imcando_dwaves);
 } else if(%squire = ^squire_started) { // knights sword started and arrav in progress

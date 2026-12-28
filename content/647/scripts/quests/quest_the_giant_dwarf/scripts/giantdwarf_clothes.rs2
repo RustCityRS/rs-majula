@@ -5,7 +5,10 @@
 [opnpc1,dwarf_city_librarian]
 ~chatnpc("<p,neutral>Welcome to the Keldagrim library, human traveller!");
 def_int $option = 1;
-if (%giantdwarf_quest = ^giantdwarf_errands) {
+// The Imcando question, while Santri's axe still wants its blade (2017 transcript, "Research").
+if (%giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_clothes, ^giantdwarf_axe_entrusted) = true & testbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened) = false & %squire ! ^squire_complete) {
+    $option = ~p_choice3("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2, "Can you help me find an Imcando dwarf?", 4);
+} else if (%giantdwarf_quest = ^giantdwarf_errands) {
     $option = ~p_choice2("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2);
 } else {
     $option = ~p_choice2("Can you tell me more about the library?", 1, "No thanks.", 3);
@@ -16,6 +19,18 @@ if ($option = 1) {
     return;
 }
 if ($option = 3) {
+    return;
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>Can you help me find an Imcando dwarf?");
+    ~chatnpc("<p,neutral>An Imcando dwarf, you say?");
+    ~chatplayer("<p,neutral>Yes, I need the help of an Imcando dwarf to repair an ancient battleaxe.");
+    ~chatnpc("<p,neutral>I see, I see. Ah, I'm afraid I can't help you here, Keldagrim lost contact with that particular tribe of dwarves a long time ago.");
+    ~chatplayer("<p,neutral>Is there no one else who can help me?");
+    ~chatnpc("<p,neutral>I suppose you could try Reldo, in the palace of Varrock. He is a most capable human librarian and knows quite a bit about us dwarves.");
+    ~chatplayer("<p,neutral>Do you think he can help me?");
+    ~chatnpc("<p,neutral>He lives quite a good deal closer to where the Imcando used to live than we do, so it is not unlikely. Tell him Hugi the librarian sent you and I'm sure he'll be happy to help. And take a cart to Ice Mountain from the station in the east side of the city. It'll help you get to Varrock faster.");
+    %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_hugi);
     return;
 }
 ~chatplayer("<p,neutral>Do you know anything about King Alvis's clothes?");
@@ -213,6 +228,13 @@ if (last_useitem = dwarf_perfect_pair_of_boots & %giantdwarf_quest = ^giantdwarf
     ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Thank... you.");
     inv_del(inv, dwarf_perfect_pair_of_boots, 1);
     %giantdwarf_model_state = setbit(%giantdwarf_model_state, 0);
+    return;
+}
+if (last_useitem = dwarf_battleaxe_new & %giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_model_state, 2) = false) {
+    ~chatplayer("<p,neutral>And finally, I have this battleaxe for you!");
+    ~chatnpc_specific("Riki the sculptor's model", dwarf_city_shop_sculpture_model, "<p,neutral>Thank... you.");
+    inv_del(inv, dwarf_battleaxe_new, 1);
+    %giantdwarf_model_state = setbit(%giantdwarf_model_state, 2);
     return;
 }
 if (last_useitem ! dwarf_clothes | %giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_model_state, 1) = true) {
