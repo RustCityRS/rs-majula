@@ -30,7 +30,6 @@ if (%contact = ^contact_complete & inv_total(inv, contact_keris) = 0 & inv_total
         return;
     }
     if (inv_total(inv, coins) < 20000) {
-        ~chatplayer("<p,sad>I haven't got enough coins.");
         return;
     }
     if (inv_freespace(inv) < 1) {
@@ -39,7 +38,6 @@ if (%contact = ^contact_complete & inv_total(inv, contact_keris) = 0 & inv_total
     }
     inv_del(inv, coins, 20000);
     inv_add(inv, contact_keris, 1);
-    ~objbox(contact_keris, "Osman hands you Kaleef's Keris.", 400, 0, 0);
 }
 
 [label,contact_osman_persuade]

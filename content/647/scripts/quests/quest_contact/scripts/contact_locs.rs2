@@ -44,7 +44,6 @@ p_telejump(0_43_80_46_39);
 // The barricaded trapdoor: Jex's trick opens it.
 [oploc1,contact_ladder_barricaded]
 if (%contact < ^contact_spoken_jex) {
-    ~mesbox("The trapdoor is barricaded shut and you can't see a way to open it.");
     return;
 }
 p_arrivedelay;
@@ -71,7 +70,6 @@ p_telejump(2_51_144_3_13);
 // Kaleef's body.
 [oploc1,contact_dead_body_kaleef]
 if (inv_total(inv, contact_kaleef_scroll) > 0) {
-    ~mesbox("You search the corpse but find nothing else.");
     return;
 }
 if (inv_freespace(inv) < 1) {
@@ -86,22 +84,18 @@ if (%contact < ^contact_found_scroll) {
 
 // Traps. Wiki, Contact! dungeon step (oldid 526384): the floor trap is avoided with Agility by 'Search floor',
 // the wall trap with Thieving by 'Search Odd markings'; set off, either hits for 140-180 life points.
-// No source found: the success rolls (the 100-200 of the 289 trap rolls) and the messages.
+// No source found: the success rolls (the 100-200 of the 289 trap rolls), or any messages (none shown).
 [proc,contact_trap_hit]
 ~damage_self(add(140, random(41)));
 
 [oploc1,contact_spiketrap_floor]
 if (stat_random(agility, 100, 200) = true) {
-    ~mesbox("You search the floor and avoid the spike trap.");
     return;
 }
 ~contact_trap_hit;
-~mesbox("You trigger a spike trap!");
 
 [oploc1,contact_speartrap]
 if (stat_random(thieving, 100, 200) = true) {
-    ~mesbox("You notice odd markings and avoid the spear trap.");
     return;
 }
 ~contact_trap_hit;
-~mesbox("A spear shoots out of the wall!");

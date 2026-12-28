@@ -181,7 +181,7 @@ if ($option = 1) {
         ~chatnpc("<p,neutral>I do, but I'd like to hold on to it for now.");
         ~chatplayer("<p,neutral>That's okay; I've one with me anyway.");
     } else {
-        // The 2011 wiki's guards sell one for 50 coins (unverified here).
+        // Wiki (oldid 526384): the guard sells a tinderbox for 50 coins and a torch for 200.
         @contact_bank_guard_sell(tinderbox, 50);
     }
 } else if ($option = 3) {
@@ -211,7 +211,6 @@ if ($buy = 2) {
     return;
 }
 if (inv_total(inv, coins) < $price) {
-    ~chatplayer("<p,sad>I haven't got enough coins.");
     return;
 }
 if (inv_freespace(inv) < 1) {
@@ -220,4 +219,3 @@ if (inv_freespace(inv) < 1) {
 }
 inv_del(inv, coins, $price);
 inv_add(inv, $item, 1);
-~objbox($item, "The guard sells you <oc_name($item)>.", 400, 0, 0);
