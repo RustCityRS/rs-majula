@@ -53,6 +53,10 @@ if (%tutorial = 0) {
 }
 ~open_game_frame()
 ~login_finish()
+// The base animation is not saved: a diver who logged out under water gets theirs back.
+if (~rfd_underwater_zone(coord) = true) {
+    ~update_bas;
+}
 // A familiar kept over the logout comes back, and the special move bar fills
 // (skill_animallore/scripts/lore_familiar.rs2).
 ~lore_login;

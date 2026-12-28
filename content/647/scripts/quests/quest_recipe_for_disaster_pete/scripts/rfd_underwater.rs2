@@ -1,13 +1,19 @@
 // Recipe for Disaster: Freeing Pirate Pete, the sea bed. Source: the modern wiki's transcript (Under the Sea) and quest page, not checked against 2011.
 // The underwater map is region (46,148) (cache 647 maps l46_148/m46_148): the kelp, cave, pen doors and chain stand on its level 1.
-// No source found: the player's arrival tile, the tiles the rocks lie on and last, the tile of the return to port, the pen's and cave's inside tiles, the bas (human_swim, bas 152) kept while swimming,
+// No source found: the player's arrival tile, the tiles the rocks lie on and last, the tile of the return to port, the pen's and cave's inside tiles,
 // and how the rocks are made to be had (the cache has no rock loc nor spawn).
 
+// The swim: cache 786's bas 267 (human_real_swimming and _ready). Its other seqs (frame group 194, beside this quest's crabs
+// and mudskippers) are played at the moment their cache name says; no 2011 recording checks that choice.
 // Arrival: one tile off the chain.
 [label,rfd_dive]
 %hundred_pirate_underwater_onfloor = 0;
+if_close;
+anim(human_real_swimming_into_bombdive, 0);
+p_delay(1);
 p_telejump(1_46_148_19_6);
 ~update_bas;
+anim(human_real_swimming_bombdive, 0);
 ~rfd_spawn_rocks;
 
 // Rocks lie on the sea bed for the diver alone: obj_add shows a ground item to the player it is run for.
@@ -23,7 +29,9 @@ if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
     return;
 }
 anim(null, 0);
-if (distance(coord, obj_coord) ! 0) {
+if (~rfd_swimming = true) {
+    anim(human_real_swimming_pickup_floor, 0);
+} else if (distance(coord, obj_coord) ! 0) {
     p_delay(0);
     anim(human_pickuptable, 0);
 }
@@ -36,15 +44,25 @@ mes("You pick up a rock and put it in your pocket.");
 [proc,rfd_underwater_zone](coord $c)(boolean)
 return (inzone(0_46_148_0_0, 3_46_148_63_63, $c));
 
+// In the water and not standing on the sea bed.
+[proc,rfd_swimming]()(boolean)
+if (~rfd_underwater_zone(coord) = true & %hundred_pirate_underwater_onfloor = 0) {
+    return (true);
+}
+return (false);
+
 // Chain: climbing back to the boat needs the rocks dropped.
 [oploc1,anchor_middle]
 if (inv_total(inv, hundred_pirate_rock) > 0) {
     mes("You have to drop all of your rocks to surface.");
     return;
 }
+anim(human_real_swimming_climb_anchor, 0);
+p_delay(3);
 mes("You return to port.");
 %hundred_pirate_underwater_onfloor = 0;
 p_telejump(0_41_49_44_27);
+anim(null, 0);
 ~update_bas;
 
 [oploc1,kelp_pickingpoint]
@@ -71,6 +89,7 @@ if (coordz(coord) > $loc_z) {
     %hundred_pirate_underwater_onfloor = 0;
     p_telejump(movecoord(loc_coord, 0, 0, -1));
     ~update_bas;
+    anim(human_ready_into_real_swimming, 0);
     return;
 }
 if (%hundred_pirate_quest_var < ^rfd_pete_wire) {
@@ -94,6 +113,7 @@ mes("It is a little slippery, but you should be able to fight normally.");
 %hundred_pirate_underwater_onfloor = 1;
 p_telejump(movecoord(loc_coord, 0, 0, 1));
 ~update_bas;
+anim(human_real_swimming_into_ready, 0);
 
 // The mudskipper cave: Enter at z 44, Exit at z 47.
 [oploc1,seabed2_cavewall_mudskipper_caveentrancel]
@@ -112,6 +132,7 @@ mes("You enter the cave...");
 %hundred_pirate_underwater_onfloor = 1;
 p_telejump(movecoord(loc_coord, 0, 0, 4));
 ~update_bas;
+anim(human_real_swimming_into_ready, 0);
 
 [oploc1,seabed2_cavewall_mudskipper_caveexitl]
 @rfd_cave_exit;
@@ -125,6 +146,7 @@ mes("You kick off the sea bed and begin swimming again.");
 %hundred_pirate_underwater_onfloor = 0;
 p_telejump(movecoord(loc_coord, 0, 0, -4));
 ~update_bas;
+anim(human_ready_into_real_swimming, 0);
 
 // The mudskippers drop their hides.
 [ai_queue3,hundred_pirate_giant_mudskipper]
@@ -155,6 +177,7 @@ if (npc_findhero = ^true) {
 }
 
 // A death on the sea bed: the player respawns on the surface, not standing on the bed, so the next dive starts swimming.
-// No source found: the transcript and the quest page do not say what dying or logging out underwater does; a logout keeps the player where they were.
+// No source found: the transcript and the quest page do not say what dying or logging out underwater does; a logout keeps the player where they were
+// (login.rs2 sends the stance again).
 [proc,rfd_underwater_death]
 %hundred_pirate_underwater_onfloor = 0;
