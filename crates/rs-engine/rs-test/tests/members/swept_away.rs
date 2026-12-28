@@ -549,7 +549,7 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
         .invs
         .get_mut(&inv)
         .unwrap()
-        .set(slot, TypeId::from(o), 1);
+        .set(slot, o, 1);
 }
 
 /// Clicks a loc and lets the walk and the script's delays run.
