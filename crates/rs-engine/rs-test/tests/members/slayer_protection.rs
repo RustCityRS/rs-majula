@@ -19,13 +19,13 @@ const SLAYER: usize = 18;
 const NPC_HITPOINTS: usize = 3;
 const LIFE: u16 = 1240;
 
-fn set_level(engine: &mut Engine, pid: Pid, skill: usize, level: u8) {
+fn set_level(engine: &mut Engine, pid: Pid, skill: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.levels[skill] = level;
     player.stats.base_levels[skill] = level;
 }
 
-fn level(engine: &Engine, pid: Pid, skill: usize) -> u8 {
+fn level(engine: &Engine, pid: Pid, skill: usize) -> u16 {
     engine.harness_player(pid).unwrap().stats.levels[skill]
 }
 
@@ -45,7 +45,7 @@ fn npc_hp(engine: &Engine, nid: Nid) -> u16 {
 }
 
 /// A strong player with `slayer` levels, full life points, beside a spawned `npc`.
-fn hunter(engine: &mut Engine, name: &str, npc: &str, slayer: u8) -> (HarnessClient, Nid) {
+fn hunter(engine: &mut Engine, name: &str, npc: &str, slayer: u16) -> (HarnessClient, Nid) {
     let want = engine.cache.npcs.get_by_debugname(npc).expect(npc).id;
     let (nid, x, y, z, wx, wz) = engine
         .npc_list
