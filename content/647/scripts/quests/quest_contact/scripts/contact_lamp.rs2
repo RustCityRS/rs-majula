@@ -12,7 +12,6 @@ if_openmain(interface_134);
 
 [label,contact_lamp_confirm](stat $stat)
 if ($stat ! attack & $stat ! strength & $stat ! defence & $stat ! hitpoints & $stat ! ranged & $stat ! magic) {
-    ~mesbox("@red@This lamp can only advance a combat skill.");
     return;
 }
 if_close;
