@@ -741,3 +741,72 @@ fn four_wins_get_the_bow_signed_and_ak_haranu_trades_the_manual() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+#[test]
+fn the_crone_enchants_the_amulet_and_the_command_completes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        const PRAYER: usize = 5;
+        const QP: u16 = 101;
+        let (mut client, nid) = player(
+            engine,
+            "old_crone",
+            true,
+            CRONE_REMEMBERS,
+            &[
+                ("amulet_of_ghostspeak", 1),
+                ("ahoy_translation_manual", 1),
+                ("ahoy_book_of_haricanto", 1),
+                ("ahoy_robes_of_necrovarus", 1),
+            ],
+        );
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["I'm here about Necrovarus."], 120);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        assert!(talk.said("perform the ritual of enchantment"), "{:?}", talk.texts);
+        assert_eq!(questvar(engine, &client), 5);
+        assert_eq!(held(engine, &client, "amulet_of_ghostspeak_enchanted"), 1);
+        for gone in ["amulet_of_ghostspeak", "ahoy_translation_manual", "ahoy_book_of_haricanto", "ahoy_robes_of_necrovarus"] {
+            assert_eq!(held(engine, &client, gone), 0, "{gone}");
+        }
+
+        // Necrovarus is commanded with the enchanted amulet worn, which spends it.
+        let amulet = obj_type(engine, "amulet_of_ghostspeak_enchanted");
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let (_, at) = beside(engine, "ahoy_necrovarus");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        let p = engine.harness_player_mut(client.pid).unwrap();
+        p.invs.get_mut(&inv).unwrap().clear();
+        p.invs.get_mut(&worn).unwrap().set(2, amulet, 1);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        let (necro, _) = beside(engine, "ahoy_necrovarus");
+        talk_to(&mut client, necro);
+        let talk = converse(engine, &mut client, &["Let any ghost who so wishes"], 120);
+        assert!(talk.said("pass into the next world"), "{:?} {:?}", talk.texts, talk.unanswered);
+        assert_eq!(questvar(engine, &client), 6);
+        let plain = obj_type(engine, "amulet_of_ghostspeak");
+        assert_eq!(engine.harness_player(client.pid).unwrap().invs.get(&worn).unwrap().total(plain), 1);
+
+        let (velorina, at) = beside(engine, "ahoy_velorina");
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[PRAYER];
+        talk_to(&mut client, velorina);
+        let talk = converse(engine, &mut client, &[], 120);
+        assert!(talk.said("This is an Ectophial."), "{:?} {:?}", talk.texts, talk.unanswered);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        assert_eq!(questvar(engine, &client), 8);
+        let p = engine.harness_player(client.pid).unwrap();
+        assert_eq!(p.stats.xp[PRAYER] - xp, 24_000, "2,400 Prayer xp");
+        assert_eq!(p.vars.get(QP).as_int(), 4, "Priest in Peril, The Restless Ghost and 2 of this");
+        assert_eq!(held(engine, &client, "ectophial"), 1);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
