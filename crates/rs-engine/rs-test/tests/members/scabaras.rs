@@ -214,18 +214,6 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
-fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
-    let o = id(engine, "obj", name);
-    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .invs
-        .get_mut(&inv)
-        .unwrap()
-        .set(slot, o, 1);
-}
-
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
@@ -254,20 +242,6 @@ fn says(t: &Conversation, lines: &[&str]) {
             t.messages
         );
     }
-}
-
-fn tells(t: &Conversation, line: &str) {
-    assert!(
-        t.messages.iter().any(|m| m == line),
-        "289 has {line:?}; chat {:?} (texts {:?})",
-        t.messages,
-        t.texts
-    );
-}
-
-fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    (c.x(), c.z())
 }
 
 /// `OPLOC1` (`p2_alt1(z) p2_alt1(loc) p1(ctrl) p2_alt2(x)`) or `OPLOC2` (`p2_alt1(loc)
@@ -353,7 +327,7 @@ fn the_high_priest_offers_the_quest() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_start", 0);
         seasoned(engine, &client);
-        let t = talk(engine, &mut client, "priest_5291", &["What news?"]);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town", &["What news?"]);
         says(&t, &["I have grave news for you.", "I have a corpse for you to identify."]);
         says(&t, &["You should go upstairs and see if you recognise the corpse."]);
         assert!(!t.said("directly east of my altar"), "{:?}", t.texts);
@@ -368,7 +342,7 @@ fn the_high_priest_wants_the_levels() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "sc_low", 0);
-        let t = talk(engine, &mut client, "priest_5291", &[]);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town", &[]);
         assert!(!t.said("I have grave news for you."), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
