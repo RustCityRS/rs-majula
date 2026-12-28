@@ -15,6 +15,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -98,7 +99,7 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
 }
 
 /// The npc of that type nearest the player: (nid, x, level, z).
-fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<(u16, u16, u8, u16)> {
+fn npc(engine: &Engine, client: &HarnessClient, name: &str) -> Option<(Nid, u16, u8, u16)> {
     let want = id(engine, "npc", name);
     let (px, _, pz) = at(engine, client);
     engine
