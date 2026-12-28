@@ -1,0 +1,13 @@
+// The enchanted gem. Lines from Turael's chathead in Slayer.wiki "Enchanted gem" (May 2011).
+[opheld1,slayer_gem]
+if (%slayer_count = 0) {
+    return;
+}
+~chatplayer("<p,quiz>How am I doing so far?");
+~chatnpc_specific("Turael", turael_8461, "<p,neutral>You're currently assigned to kill <~slayer_task_name(%slayer_target)>; only <tostring(%slayer_count)> more to go.");
+
+[opheld2,slayer_gem]
+if (%slayer_count = 0) {
+    return;
+}
+mes("Your current assignment is: <~slayer_task_name(%slayer_target)>; only <tostring(%slayer_count)> more to go.");
