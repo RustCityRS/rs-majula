@@ -669,7 +669,11 @@ fn ripen(
                 client.send(ClientProt::NoTimeout, &[]);
             }
             engine.tick();
-            messages.extend(HarnessClient::game_messages(&client.packets()));
+            messages.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
         }
         if patch_value(engine, client, patch) == full {
             return messages;
