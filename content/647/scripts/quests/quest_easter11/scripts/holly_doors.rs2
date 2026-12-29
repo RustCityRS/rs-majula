@@ -2,9 +2,10 @@
 // Lines are the wiki transcript's (Transcript:2011 Easter event, oldid 35339096, "Searching
 // Rocks" and "Using the ... key on ..."). The order is the cache's: the multilocs open at
 // easter11_miniquest 30 (rocks), 31 (pool) and 32 (cloud).
+// A key is used up on its door: the backpack no longer holds it (youtube.com/watch?v=YCS9V0Ze7FQ,
+// 2011-04-19, and v=fztP8LxzDqo, 2011-04-21).
 // No source found: what happens when a key is used out of order or after its step is done
-// (the generic "Nothing interesting happens." stands in); whether a key is taken when it is
-// used (the wiki says only that the stone disappears: ours keeps the key); the fade length;
+// (the generic "Nothing interesting happens." stands in); the fade length;
 // where the cloud sets the player down in the cave (ours: beside the steam tunnel).
 
 [oploc1,easter11_door_rock_multi]
@@ -16,6 +17,7 @@ if (%easter11_miniquest < ^easter11_stone_key_used) {
 switch_obj (last_useitem) {
     case easter11_key_stone :
         if (%easter11_miniquest >= ^easter11_year_failed & %easter11_miniquest < ^easter11_stone_key_used) {
+            inv_del(inv, easter11_key_stone, 1);
             mes("You use the key and the stone disappears.");
             %easter11_miniquest = ^easter11_stone_key_used;
         } else {
@@ -27,6 +29,7 @@ switch_obj (last_useitem) {
 
 [oplocu,easter11_door_water_multi]
 if (last_useitem = easter11_key_water & %easter11_miniquest = ^easter11_stone_key_used) {
+    inv_del(inv, easter11_key_water, 1);
     mes("You use the key and the water drains away.");
     if_openoverlay(fade_to_black);
     p_delay(^easter11_fade_ticks);
@@ -40,6 +43,7 @@ if (last_useitem = easter11_key_water & %easter11_miniquest = ^easter11_stone_ke
 
 [oplocu,easter11_door_cloud_multi]
 if (last_useitem = easter11_key_cloud & %easter11_miniquest = ^easter11_water_key_used) {
+    inv_del(inv, easter11_key_cloud, 1);
     mes("You use the key and the cloud carries you up a chimney in the rock.");
     %easter11_miniquest = ^easter11_cloud_key_used;
     p_teleport(^easter11_ice_cave_landing);

@@ -148,14 +148,13 @@ if ($option = 1) {
 }
 if_close;
 
-// "Start this quest?" Yes/No. Holly has no quest struct in the cache (no list row), so the
-// ~quest_intro window is not used; a plain Yes/No box asks.
+// 2011's quest-start window asks (youtube.com/watch?v=asWp7ULKTS8, 2011-04-19, 328s;
+// v=fztP8LxzDqo, 04-21; v=Bt2vC28BoDk, 04-20).
 [label,holly_queen_help]
 ~chatplayer("<p,neutral>I'll help you.");
-def_int $start = ~p_choice2_header("Yes", 1, "No", 0, "Start this quest?");
-if ($start = 0) {
+def_boolean $start = ~holly_quest_intro;
+if ($start = false) {
     // Transcript missing: "No".
-    if_close;
     return;
 }
 %easter11_miniquest = ^easter11_started;
@@ -258,3 +257,41 @@ if ($option = 1) {
     ~chatnpc("<p,neutral>Thank you sooo much for your help. You're brilliant.");
 }
 if_close;
+
+// ~quest_intro (general/scripts/quest_intro.rs2) reads a quest's cache struct and Holly has
+// none, so the window's text is set here.
+// STAND-IN: the quest's picture and the rows behind "Click here to show", not read off a
+// recording; they are left as the cache draws them.
+[proc,holly_quest_intro]()(boolean)
+if_openmain(quest_intro);
+if_settext(quest_intro:quest_field, "Holly");
+if_settext(quest_intro:start_point_field, "Speak to the Queen of Sunrise.");
+def_string $requirements = "None.";
+if_settext(quest_intro:req_field, $requirements);
+runclientscript("script2827($requirements)");
+if_settext(quest_intro:combat_field, "None.");
+if_addresumebutton(quest_intro:startyes_layer);
+if_addresumebutton(quest_intro:startno_layer);
+if_addresumebutton(quest_intro:objective_set);
+if_addresumebutton(quest_intro:objective_text);
+while (true) {
+    p_pausebutton;
+    switch_component (last_com) {
+        case quest_intro:startyes_layer :
+            if_close;
+            if (%varplayerbit_6924 = 1) {
+                mes("The quest area marking has been cleared.");
+            }
+            return(true);
+        case quest_intro:startno_layer :
+            if_close;
+            return(false);
+        case quest_intro:objective_set, quest_intro:objective_text :
+            if (%varplayerbit_6924 = 0) {
+                %varplayerbit_6924 = 1;
+            } else {
+                %varplayerbit_6924 = 0;
+            }
+    }
+}
+return(false);

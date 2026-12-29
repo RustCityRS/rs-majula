@@ -2,8 +2,9 @@
 // for three minutes (nurturing it counts), a grown tree falls seven minutes after it is first
 // interacted with (chopped, burned or nurtured, `easter11_holly_tree_interacted`), and the
 // fallen tree is searched for the Year. No experience. The cache has no holly-named evil tree
-// loc, so the generic Evil Tree locs stand in (see the PR's For-Tyler list); no message text
-// for nurturing, chopping or burning was found, so none is written.
+// loc, so the generic Evil Tree locs stand in (see the PR's For-Tyler list). The messages are
+// read off youtube.com/watch?v=asWp7ULKTS8 (2011-04-19), v=Bt2vC28BoDk (04-20) and
+// v=fztP8LxzDqo (04-21). The root and kindling lines are not written: no roots or kindling here.
 // The timers are the interacting player's queues; the tree's lifecycle is a loc change
 // (the changed loc is what players see, and reverts or lapses when its time is up).
 
@@ -15,17 +16,35 @@ if (%easter11_miniquest = ^easter11_started | %easter11_miniquest = ^easter11_co
 
 // Nurturing a seedling starts its three minutes of growth.
 [oploc1,eviltree_sapling_1]
+mes("You begin tending to the sapling.");
 ~holly_tree_touch;
 def_coord $tree = loc_coord;
 loc_change(eviltree_sapling_2, calc(^easter11_tree_grow_ticks + 10));
 queue(easter11_holly_tree_grown, ^easter11_tree_grow_ticks, $tree);
 
 [oploc1,eviltree_sapling_2]
+mes("You begin tending to the sapling.");
 ~holly_tree_touch;
+
+[oploc2,eviltree_sapling_1]
+mes("This sapling will grow into an evil holly tree.");
+
+[oploc2,eviltree_sapling_2]
+mes("This sapling will grow into an evil holly tree.");
+
+[oploc3,eviltree_normal]
+~mesbox("This is an evil holly tree. There are no Woodcutting or Firemaking requirements to interact with it or its surrounding roots.");
+
+[oploc3,eviltree_normal_lvl2]
+~mesbox("This is an evil holly tree. There are no Woodcutting or Firemaking requirements to interact with it or its surrounding roots.");
 
 [queue,easter11_holly_tree_grown](coord $tree)
 if (loc_find($tree, eviltree_sapling_2) = true) {
     loc_change(eviltree_normal, calc(^easter11_tree_fall_ticks + ^easter11_tree_fallen_ticks + 10));
+    // STAND-IN: how near a player must be to be told, the recordings show it beside the tree.
+    if (distance(coord, $tree) <= 5) {
+        mes("You dive out of the way as the sapling suddenly grows larger.");
+    }
 }
 
 // The first chop or fire on a grown tree starts its seven minutes.
@@ -73,13 +92,13 @@ if (loc_find($tree, eviltree_normal_dead_f) = false) {
 
 // Searching the fallen tree: the fake Year, for a player who has interacted with this tree.
 // After Holly the search charges the sunbeam crown instead (tr21 795-804, the wiki's
-// Sunbeam crown). No source found: the charges per tree (ours one) or a message.
+// Sunbeam crown). No source found: a message.
+// STAND-IN: charges per tree and the most the crown holds, 2 and 30 are the wiki's Sunbeam
+// crown page alone (oldid 4273362).
 [oploc1,eviltree_normal_dead_f]
 if (%easter11_miniquest = ^easter11_complete & %easter11_holly_tree_interacted = 1) {
     %easter11_holly_tree_interacted = 0;
-    if (%easter11_sunbeam_crown_charges < 255) {
-        %easter11_sunbeam_crown_charges = calc(%easter11_sunbeam_crown_charges + 1);
-    }
+    %easter11_sunbeam_crown_charges = min(calc(%easter11_sunbeam_crown_charges + 2), 30);
     return;
 }
 if (%easter11_miniquest ! ^easter11_started | %easter11_holly_tree_interacted = 0) {
