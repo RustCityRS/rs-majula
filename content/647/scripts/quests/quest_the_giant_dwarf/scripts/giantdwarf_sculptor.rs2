@@ -5,7 +5,7 @@
 [opnpc1,dwarf_city_shop_sculpture]
 if (%giantdwarf_quest = ^giantdwarf_not_started | %giantdwarf_quest = ^giantdwarf_complete) {
     // No source found: anything he says outside the quest.
-    ~chatnpc("<p,neutral>Hmm? I am busy, I'm afraid.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (%giantdwarf_quest = ^giantdwarf_started) {

@@ -1,8 +1,8 @@
 // Commander Veldaban (multinpc dwarf_city_black_guard_leader, 2826,10215): the offer and the
 // progress talks. Lines: 2011 wiki, The Giant Dwarf (oldid 557288).
 // No source found: any chathead expression (every line is neutral). The talks for the boots
-// with the axe and the clothes with the axe are not in the transcript: they are made of its
-// other lines (see giantdwarf_veldaban_status).
+// with the axe and the clothes with the axe are not in the transcript: the player's line is
+// left out (see giantdwarf_veldaban_status).
 [opnpc1,dwarf_city_black_guard_leader]
 @giantdwarf_veldaban_talk;
 
@@ -81,16 +81,17 @@ if ($state = ^giantdwarf_boots) {
 } else if ($state = calc(^giantdwarf_boots + ^giantdwarf_torso)) {
     $items = "a set of boots and some decorative clothes";
 } else if ($state = calc(^giantdwarf_boots + ^giantdwarf_axe)) {
-    // No source found: the wiki has no line for the boots and the axe alone; made of the
-    // transcript's own phrases.
-    $items = "a set of boots and a restored battleaxe";
+    // No source found: the player's line for the boots and the axe alone; left out.
+    $items = "";
 } else if ($state = calc(^giantdwarf_torso + ^giantdwarf_axe)) {
-    // No source found: likewise, the clothes and the axe.
-    $items = "some decorative clothes and a restored battleaxe";
+    // No source found: the player's line for the clothes and the axe alone; left out.
+    $items = "";
 } else {
     $items = "a set of boots, some decorative clothes and a restored battleaxe";
 }
-~chatplayer("<p,neutral>Well, I've brought Blasidar <$items>. So it's going alright.");
+if (compare($items, "") ! 0) {
+    ~chatplayer("<p,neutral>Well, I've brought Blasidar <$items>. So it's going alright.");
+}
 ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Great, excellent work so far! I knew I could rely on you!");
 
 [proc,giantdwarf_set_progress](int $stage)
