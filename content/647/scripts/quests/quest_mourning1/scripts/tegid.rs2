@@ -21,7 +21,7 @@ if (%eadgar_quest = ^eadgar_complete) {
 }
 
 [oploc1,eadgar_laundry_basket]
-if (testbit(%mourning_quest_bits, 1) = ^false | inv_total(inv, mourning_soap) > 0) {
+if (testbit(%mourning_quest_bits, 1) = false | inv_total(inv, mourning_soap) > 0) {
     ~mesbox("You search the laundry basket... It's full of dirty robes.");
     return;
 }
