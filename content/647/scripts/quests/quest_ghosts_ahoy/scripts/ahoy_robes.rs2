@@ -34,13 +34,17 @@ loc_del(500);
 loc_add(loc_coord, ahoy_coffin_open, loc_angle, loc_shape, 500);
 
 [oploc1,ahoy_coffin_open]
+// One robe: the coffin is empty while the player still has it, or once the crone has it.
+if (inv_total(inv, ahoy_robes_of_necrovarus) > 0 | inv_total(bank, ahoy_robes_of_necrovarus) > 0 | %ahoy_given_robes = 1) {
+    mes("Nothing interesting happens.");
+    return;
+}
 if (inv_freespace(inv) = 0) {
     mes("You don't have enough inventory space.");
     return;
 }
 inv_add(inv, ahoy_robes_of_necrovarus, 1);
 ~objbox(ahoy_robes_of_necrovarus, "You take the Robes of Necrovarus from the remains of his mortal body.", 250, 0, 0);
-mes("Nothing interesting happens.");
 
 [oploc2,ahoy_coffin_open]
 mes("You close the coffin.");
@@ -120,7 +124,13 @@ if (%ahoy_disguise = $kind) {
     p_transmogrify(null);
     return;
 }
+// STAND-IN: the bounds of Port Phasmatys are our own box; no source gives them.
+if (inzone(0_57_54_1_0, 0_57_54_54_52, coord) = false) {
+    mes("I'll only wear the bedsheet inside Port Phasmatys.");
+    return;
+}
 %ahoy_disguise = $kind;
+p_run(^player_run_off);
 p_transmogrify($disguise);
 
 // Dipping the sheet: in a bucket of ectoplasm or the pool of slime.
@@ -139,6 +149,12 @@ if (last_useitem = bucket_ectoplasm) {
 [oplocu,ahoy_new_green_floor] ~ahoy_pool_dip;
 
 [proc,ahoy_pool_dip]
+if (last_useitem = bucket_empty) {
+    inv_del(inv, bucket_empty, 1);
+    inv_add(inv, bucket_ectoplasm, 1);
+    mes("You fill the bucket with slime.");
+    return;
+}
 if (last_useitem ! ahoy_bedsheet) {
     ~displaymessage(^dm_default);
     return;
@@ -234,6 +250,11 @@ if ($count = 0) {
 
 // ---- The ghost villagers ----
 [opnpc1,ahoy_ghost_villager]
+if (%ahoy_questvar >= ^ahoy_complete & %ahoy_disguise ! 0) {
+    ~chatplayer("<p,neutral>Wooo wooo woooooooo");
+    ~chatnpc("<p,neutral>Sorry, I don't speak ghost.");
+    return;
+}
 if (inv_total(inv, ahoy_petition) = 0) {
     return;
 }
@@ -276,7 +297,7 @@ switch_int (random(3)) {
             case 2 : ~chatnpc("<p,neutral>It'll cost you...");
         }
         ~chatplayer("<p,quiz>How much?");
-        def_int $cost = calc(random(3) + 1);
+        def_int $cost = calc(random(3) + 1); // STAND-IN: the price
         if ($cost = 1) {
             ~chatnpc("<p,neutral>Oh, it'll cost you 1 ecto-token.");
         } else {
@@ -314,7 +335,8 @@ if (%ahoy_signaturecounter = 1) {
 // ---- Necrovarus and the petition ----
 // Called first by [opnpc1,ahoy_necrovarus]; true when it has spoken.
 [proc,ahoy_necrovarus_petition]()(boolean)
-if (%ahoy_questvar < ^ahoy_crone_remembers | %ahoy_questvar >= ^ahoy_complete) {
+// Once the amulet is ready he is commanded: the petition talk is over (10 signatures stay counted).
+if (%ahoy_questvar < ^ahoy_crone_remembers | %ahoy_questvar >= ^ahoy_amulet_ready) {
     return(false);
 }
 if (inv_total(inv, ahoy_petition) > 0) {
