@@ -54,79 +54,79 @@ while ($int5 < $int6) {
     cc_sethide(true);
     $int5 = calc($int5 + 1);
 }
-def_int $int7 = -1;
+def_obj $obj7 = null;
 def_struct $struct8 = null;
 def_int $int9 = 0;
 $int5, $int6 = 0, enum_getoutputcount($enum1);
 while ($int5 < $int6) {
-    $int7 = enum(int, int, $enum1, $int5);
-    $struct8 = enum(int, struct, enum_3943, $int7);
+    $obj7 = enum(int, int, $enum1, $int5);
+    $struct8 = enum(int, struct, enum_3943, $obj7);
     if ($struct8 ! null) {
-        if (cc_find($component3, calc($int7 * 12)) = true) {
+        if (cc_find($component3, calc($obj7 * 12)) = true) {
             cc_setsize(24, 26, ^setsize_minus, ^setsize_abs);
             cc_setposition(0, $int9, ^setpos_abs_left, ^setpos_abs_top);
             cc_settrans(255);
             cc_setop(1, "Select");
-            cc_setonop(clientscript_5070, event_op, $int7, false, "ii1");
+            cc_setonop(clientscript_5070, event_op, $obj7, false, "ii1");
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 1)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 1)) = true) {
             cc_setsize(24, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(0, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_settrans(255);
             cc_setop(1, "Select & open settings");
-            cc_setonop(clientscript_5070, event_op, $int7, true, "ii1");
+            cc_setonop(clientscript_5070, event_op, $obj7, true, "ii1");
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 2)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 2)) = true) {
             cc_setsize(40, 26, ^setsize_minus, ^setsize_abs);
             cc_setposition(8, $int9, ^setpos_abs_left, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 3)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 3)) = true) {
             cc_setsize(8, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(0, $int9, ^setpos_abs_left, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 4)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 4)) = true) {
             cc_setsize(8, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(24, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 5)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 5)) = true) {
             cc_setsize(8, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(8, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 6)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 6)) = true) {
             cc_setsize(8, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(16, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 7)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 7)) = true) {
             cc_setsize(8, 26, ^setsize_abs, ^setsize_abs);
             cc_setposition(0, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 8)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 8)) = true) {
             cc_setsize(20, 20, ^setsize_abs, ^setsize_abs);
             cc_setposition(3, calc($int9 + 3), ^setpos_abs_left, ^setpos_abs_top);
             cc_setgraphic(struct_param($struct8, param_1465));
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 9)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 9)) = true) {
             cc_setsize(21, 21, ^setsize_abs, ^setsize_abs);
             cc_setposition(2, calc($int9 + 2), ^setpos_abs_left, ^setpos_abs_top);
             cc_setcolour(0xefdfcf);
             cc_setfill(false);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 10)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 10)) = true) {
             cc_setsize(17, 17, ^setsize_abs, ^setsize_abs);
             cc_setposition(4, calc($int9 + 4), ^setpos_abs_right, ^setpos_abs_top);
             cc_sethide(false);
         }
-        if (cc_find($component3, calc($int7 * 12 + 11)) = true) {
+        if (cc_find($component3, calc($obj7 * 12 + 11)) = true) {
             cc_setsize(53, 26, ^setsize_minus, ^setsize_abs);
             cc_setposition(24, $int9, ^setpos_abs_right, ^setpos_abs_top);
             cc_settextfont(p11_full);

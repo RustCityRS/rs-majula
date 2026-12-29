@@ -1,7 +1,7 @@
 // 2722
-[proc,clientscript_2722](component $component0, int $int1, boolean $boolean2)
+[proc,clientscript_2722](component $component0, boolean $boolean1, boolean $boolean2)
 if (cc_find($component0, 0) = true) {
-    if ($int1 = 1) {
+    if ($boolean1 = true) {
         cc_setgraphic(graphic_8710);
     } else if ($boolean2 = true) {
         cc_setgraphic(graphic_8711);
@@ -10,7 +10,7 @@ if (cc_find($component0, 0) = true) {
     }
 }
 if (cc_find($component0, 1) = true) {
-    if ($int1 = 1) {
+    if ($boolean1 = true) {
         cc_setgraphic(graphic_8704);
     } else if ($boolean2 = true) {
         cc_setgraphic(graphic_8705);
@@ -19,7 +19,7 @@ if (cc_find($component0, 1) = true) {
     }
 }
 if (cc_find($component0, 2) = true) {
-    if ($int1 = 1) {
+    if ($boolean1 = true) {
         cc_setgraphic(graphic_8704);
     } else if ($boolean2 = true) {
         cc_setgraphic(graphic_8705);
@@ -27,6 +27,6 @@ if (cc_find($component0, 2) = true) {
         cc_setgraphic(graphic_8703);
     }
 }
-if ($int1 = 0) {
+if ($boolean1 = false) {
     ~playerdesign4_tooltip_clear;
 }
