@@ -16,7 +16,7 @@ cc_create($component10, ^iftype_rectangle, 0);
 cc_setsize($int11, $int12, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_setfill(true);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 cc_settrans(255);
 ~script584($component10, $string0);
 def_int $int13 = if_getnextsubid($component10);
@@ -62,7 +62,7 @@ if ($int7 = 1) {
     cc_setposition(8, 32, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
     cc_setobject($obj5, $int2);
-    cc_setgraphicshadow(0x000000);
+    cc_setgraphicshadow(^black);
     $int13 = calc($int13 + 1);
     cc_create($component10, ^iftype_text, $int13);
     $int13 = calc($int13 + 1);

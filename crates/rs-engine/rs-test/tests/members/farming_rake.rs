@@ -77,13 +77,37 @@ fn patch(engine: &Engine, client: &HarnessClient, at: Patch) -> i32 {
     var(engine, client, at.3) & 0xff
 }
 
+/// The five-minute growth cycle it is now. The login script reads the clock of the world's
+/// loading, which can lie a cycle or more back, so a farmer's clock is set to this; near the
+/// cycle's end it waits for the next one, so none ends inside a test.
+fn growth_cycle() -> i32 {
+    let now = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+    };
+    let left = 300 - now() % 300;
+    if left < 30 {
+        std::thread::sleep(std::time::Duration::from_secs(left + 1));
+    }
+    (now() / 300) as i32
+}
+
 /// A player beside `at`, holding `objs` from slot 0.
 fn farmer(engine: &mut Engine, name: &str, at: Patch, objs: &[&str]) -> HarnessClient {
+    let cycle = growth_cycle();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
     engine.harness_telejump(client.pid, at.2.0, 0, at.2.1);
     engine.tick();
+    let clock = varp(engine, "farming_growth_cycle");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(clock.g2(), VarValue::Int(cycle));
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     for (slot, name) in objs.iter().enumerate() {
         let id = obj(engine, name);

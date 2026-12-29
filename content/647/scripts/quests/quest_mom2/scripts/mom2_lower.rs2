@@ -1,0 +1,91 @@
+// Missing My Mummy, the lower level: the mummy join, the rubble shortcut and the colour floor puzzle.
+
+[opheldu,mom2_mummy_hand]
+if (last_useitem = mom2_mummy_no_hand) {
+    @mom2_reattach_hand;
+}
+~displaymessage(^dm_default);
+
+[opheldu,mom2_mummy_no_hand]
+if (last_useitem = mom2_mummy_hand) {
+    @mom2_reattach_hand;
+}
+~displaymessage(^dm_default);
+
+[label,mom2_reattach_hand]
+inv_del(inv, mom2_mummy_hand, 1);
+inv_del(inv, mom2_mummy_no_hand, 1);
+inv_add(inv, mom2_mummy_complete, 1);
+mes("You reattach the hand to the mummy, which is aided by some sort of magical grafting effect.");
+
+// The floor lies at x 14..25, z 25..36 of map square 0_23_75. Six zones cover it.
+[zone,0_23_75_8_24] settimer(mom2_floor, 1);
+[zone,0_23_75_16_24] settimer(mom2_floor, 1);
+[zone,0_23_75_24_24] settimer(mom2_floor, 1);
+[zone,0_23_75_8_32] settimer(mom2_floor, 1);
+[zone,0_23_75_16_32] settimer(mom2_floor, 1);
+[zone,0_23_75_24_32] settimer(mom2_floor, 1);
+
+[proc,mom2_floor_colour]()(int)
+if (loc_find(coord, mom2_blue_tiles) = true) return(^mom2_floor_blue);
+if (loc_find(coord, mom2_red_tiles) = true) return(^mom2_floor_red);
+if (loc_find(coord, mom2_green_tiles) = true) return(^mom2_floor_green);
+if (loc_find(coord, mom2_yellow_tiles) = true) return(^mom2_floor_yellow);
+return(^mom2_floor_none);
+
+[timer,mom2_floor]
+if (inzone(0_23_75_14_25, 0_23_75_25_36, coord) = false) {
+    %mom2_colour_stepped_from = ^mom2_floor_none;
+    cleartimer(mom2_floor);
+    return;
+}
+def_int $to = ~mom2_floor_colour;
+def_int $from = %mom2_colour_stepped_from;
+if ($to = ^mom2_floor_none | $to = $from) return;
+%mom2_colour_stepped_from = $to;
+// Stepping to a colour raises the next colour: blue raises red, red green, green yellow, yellow blue.
+if ($to = ^mom2_floor_blue & %mom2_to_b_flag = 0) {
+    %mom2_to_b_flag = 1;
+    mes("You note that stepping to a blue stone causes red tiles to become temporarily impassable.");
+} else if ($to = ^mom2_floor_red & %mom2_to_r_flag = 0) {
+    %mom2_to_r_flag = 1;
+    mes("You note that stepping to a red stone causes green tiles to become temporarily impassable.");
+} else if ($to = ^mom2_floor_green & %mom2_to_g_flag = 0) {
+    %mom2_to_g_flag = 1;
+    mes("You note that stepping to a green stone causes yellow tiles to become temporarily impassable.");
+} else if ($to = ^mom2_floor_yellow & %mom2_to_y_flag = 0) {
+    %mom2_to_y_flag = 1;
+    mes("You note that stepping to a yellow stone causes blue tiles to become temporarily impassable.");
+}
+// Traps: green to red, red to blue, blue to yellow, yellow to green.
+if ($from = ^mom2_floor_green & $to = ^mom2_floor_red) {
+    if (%mom2_g_to_r_flag = 0) {
+        %mom2_g_to_r_flag = 1;
+        mes("You note that stepping from a green to a red stone causes traps to trigger.");
+    }
+    @mom2_floor_trap;
+} else if ($from = ^mom2_floor_red & $to = ^mom2_floor_blue) {
+    if (%mom2_r_to_b_flag = 0) {
+        %mom2_r_to_b_flag = 1;
+        mes("You note that stepping from a red to a blue stone causes traps to trigger.");
+    }
+    @mom2_floor_trap;
+} else if ($from = ^mom2_floor_blue & $to = ^mom2_floor_yellow) {
+    if (%mom2_b_to_y_flag = 0) {
+        %mom2_b_to_y_flag = 1;
+        mes("You note that stepping from a blue to a yellow stone causes traps to trigger.");
+    }
+    @mom2_floor_trap;
+} else if ($from = ^mom2_floor_yellow & $to = ^mom2_floor_green) {
+    if (%mom2_y_to_g_flag = 0) {
+        %mom2_y_to_g_flag = 1;
+        mes("You note that stepping from a yellow to a green stone causes traps to trigger.");
+    }
+    @mom2_floor_trap;
+}
+
+[label,mom2_floor_trap]
+mes("The stones wobble and you come to a halt.");
+p_stopaction;
+// 2011 wiki: the traps cost "150 to 250 easily" life points.
+queue(damage_player, 0, calc(150 + random(101)));

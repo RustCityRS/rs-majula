@@ -11,7 +11,7 @@ cc_settiling(true);
 cc_create($component2, ^iftype_rectangle, if_getnextsubid($component2));
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(if_getwidth($component2), if_getheight($component2), ^setsize_abs, ^setsize_abs);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 if_setscrollsize($component4, if_getwidth($component4), calc($int1 * 15));
 def_int $int19 = 0;
 def_int $int20 = -1;

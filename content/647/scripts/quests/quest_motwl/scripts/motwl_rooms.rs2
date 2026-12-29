@@ -25,6 +25,14 @@ if ($x < 48) {
 }
 return(0);
 
+// 2011: "Logging out and back in will reset you to the starting spot in each room" (RuneHQ,
+// May 15, 2011). No start is confirmed for room 7: a relog there stays where it was.
+[proc,motwl_relog_room]
+def_int $room = ~motwl_room_at(coord);
+if ($room >= 1 & $room <= 6) {
+    p_telejump(~motwl_room_start($room));
+}
+
 // Keeps motwl_room to the room the player stands in, wherever they walk or slide to.
 [proc,motwl_track_room](coord $c)
 def_int $room = ~motwl_room_at($c);
@@ -32,15 +40,16 @@ if ($room > 0) {
     %motwl_room = $room;
 }
 
-// The tile a room is started from: beside its archway on the room's west wall.
+// The tile a room is started from: the snow patch (motwl_ice_cave_platform, cache map l31_89)
+// beside its archway on the room's west wall, where the 2009 route images start every room.
 [proc,motwl_room_start](int $room)(coord)
 switch_int ($room) {
     case 1 : return(^motwl_room1_start);
-    case 2 : return(0_31_89_18_6);
-    case 3 : return(0_31_89_34_6);
-    case 4 : return(0_31_89_50_6);
-    case 5 : return(0_31_89_2_22);
-    case 6 : return(0_31_89_18_23);
+    case 2 : return(0_31_89_17_6);
+    case 3 : return(0_31_89_33_6);
+    case 4 : return(0_31_89_49_6);
+    case 5 : return(0_31_89_1_22);
+    case 6 : return(0_31_89_17_23);
     case default : return(^motwl_room1_start);
 }
 

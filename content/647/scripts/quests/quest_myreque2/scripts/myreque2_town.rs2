@@ -72,8 +72,7 @@ p_telejump(0_54_50_35_32);
 
 // Shovel the rubble: use a spade on an empty bucket in the basement. One bucket holds 3 shovels.
 // STAND-IN: the rubble pile locs are not placed in the map data, so a spade used on a bucket shovels.
-[opheldu,bucket_empty]
-@myreque2_shovel(bucket_empty, last_useitem);
+// The empty bucket's own trigger is in general_use/scripts/water_sources.rs2.
 [opheldu,burgh_rubble_bucket_1]
 @myreque2_shovel(burgh_rubble_bucket_1, last_useitem);
 [opheldu,burgh_rubble_bucket_2]

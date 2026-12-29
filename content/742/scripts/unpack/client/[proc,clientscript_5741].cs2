@@ -1,5 +1,5 @@
 // 5741
-[proc,clientscript_5741](struct $struct0, int $int1)(any)
+[proc,clientscript_5741](struct $struct0, int $int1)(int)
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_stat $stat4 = null;
@@ -69,3 +69,4 @@ if ($int2 = 0) {
     $int6 = ~clientscript_5812(struct_param($struct0, param_1268), $int1);
     return($int6);
 }
+return(-1);

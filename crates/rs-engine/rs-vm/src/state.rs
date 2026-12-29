@@ -691,6 +691,11 @@ impl ScriptState {
         unsafe { *self.script.int_operands.as_ptr().add(self.pc as usize) }
     }
 
+    #[inline]
+    pub(crate) fn pair_operand(&self) -> [i32; 2] {
+        self.script.pairs[self.int_operand() as usize]
+    }
+
     /// Pushes a 32-bit integer onto the integer operand stack.
     ///
     /// Uses unchecked pointer arithmetic for performance. Overflow is caught
@@ -1341,6 +1346,7 @@ mod tests {
             string_local_count: 0,
             opcodes: Box::default(),
             int_operands: Box::default(),
+            pairs: Box::default(),
             strings: Box::default(),
             switch_tables: Box::default(),
             info: ScriptInfo {

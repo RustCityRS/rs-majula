@@ -81,7 +81,7 @@ if (%elemental_quest_2_mind_jig = 1) {
 // the Slashed book the mind shield. Called from the workbench's use-item script.
 [label,elem2_mind_bar_smith]
 if (%elemental_quest_2_main ! 0 & inv_total(inv, elemental_workshop_helm_book) > 0) {
-    mes("Following the instructions in the book you make a mind helmet.");
+    mes("Following the instructions in the book you make a mind helm.");
     inv_del(inv, elem_mind_bar, 1);
     inv_add(inv, elem_mind_helm, 1);
     if (%elemental_quest_2_main < ^quest_94_complete) {
@@ -89,7 +89,7 @@ if (%elemental_quest_2_main ! 0 & inv_total(inv, elemental_workshop_helm_book) >
         stat_advance(smithing, 75000);
         stat_advance(crafting, 75000);
         session_log(^log_adventure, "Quest complete: Elemental Workshop II");
-        ~send_quest_complete2(^questlist_quest_94, elem_mind_helm, 250, ^quest_94_questpoints, "You have completed Elemental Workshop II!", "7,500 Smithing XP|7,500 Crafting XP|The ability to make|mind helmets and shields");
+        ~send_quest_complete2(^questlist_quest_94, elem_mind_helm, 250, ^quest_94_questpoints, "You have completed Elemental Workshop II!", "7,500 Smithing XP|7,500 Crafting XP|Ability to make and equip|elemental mind equipment");
     }
     return;
 }
@@ -97,6 +97,8 @@ if (inv_total(inv, elemental_workshop_shield_book_slashed) > 0) {
     // No source gives the shield message: none is shown (For-Tyler list).
     inv_del(inv, elem_mind_bar, 1);
     inv_add(inv, elemental_mind_shield, 1);
+    // 30 Smithing experience (runescape.wiki "Mind shield", revision 3979408 of 2011-03-08).
+    stat_advance(smithing, 300);
     return;
 }
 ~mesbox("This workbench is too complicated. You need instructions to follow.");

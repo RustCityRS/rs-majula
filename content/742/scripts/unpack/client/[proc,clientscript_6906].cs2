@@ -7,8 +7,8 @@ if (cc_find($component1, 0) = true & .cc_find($component1, 1) = true) {
         if_setonmouseleave($component1, null);
     } else {
         cc_setgraphic("aif_checkbox_small_2,4");
-        if_setonmouseover($component1, clientscript_6907, event_com, 1, "I1");
-        if_setonmouseleave($component1, clientscript_6907, event_com, 0, "I1");
+        if_setonmouseover($component1, "clientscript_6907(event_com, true)");
+        if_setonmouseleave($component1, "clientscript_6907(event_com, false)");
     }
     .cc_setcolour(0xf4b13c);
 }
