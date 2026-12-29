@@ -1,6 +1,7 @@
 //! Placing players and locs in a test's world.
 
 use rs_engine::Engine;
+use rs_entity::interaction::InteractionTarget;
 use rs_grid::CoordGrid;
 use rs_pack::types::{LocAngle, LocShape, NpcMode};
 use rs_util::{Nid, Pid};
@@ -119,15 +120,27 @@ pub fn around(engine: &Engine, nid: Nid) -> Vec<(u16, u16)> {
         .collect()
 }
 
-/// Puts the player where npc `nid` can be reached (see [`around`]), holds it there (see [`hold`])
-/// and calms what would attack them (see [`calm`]). A test that goes to where a wandering npc was,
+/// Puts the player where npc `nid` can be reached (see [`around`]), holds it there (see [`hold`]),
+/// calms what would attack them (see [`calm`]) and ends the fight of what already does. A test that goes to where a wandering npc was,
 /// or to a fixed side of it, passes or fails by the npc's rolls: "I can't reach that!"; and a
 /// swing from something aggressive closes the talk.
 pub fn meet(engine: &mut Engine, pid: Pid, nid: Nid) {
     hold(engine, nid);
     let at = engine.get_npc(nid).unwrap().npc.pathing.coord;
     let level = at.y();
-    calm(engine, at.x(), at.z(), 16);
+    calm(engine, at.x(), at.z(), 32);
+    const FIGHTS: [NpcMode; 2] = [NpcMode::OpPlayer2, NpcMode::ApPlayer2];
+    for active in engine.npc_list.npcs.iter_mut().flatten() {
+        let npc = &mut active.npc;
+        let on_player = matches!(npc.interaction.target, Some(InteractionTarget::Player { pid: p }) if p == pid);
+        if on_player
+            && FIGHTS
+                .iter()
+                .any(|&m| npc.interaction.target_op == Some(m as u8))
+        {
+            npc.clear_interaction();
+        }
+    }
     let &(x, z) = around(engine, nid).first().expect("a tile by the npc");
     engine.harness_telejump(pid, x, level, z);
 }
