@@ -578,8 +578,13 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
             if ores == 2 {
                 break;
             }
+            // Walk over to the second rock first, then click it, as a player does.
             if n % 5 == 0 {
-                click_loc(engine, &mut client, "goldrock2", rocks[ores as usize]);
+                if ores == 1 && coord(engine, &client) != (2740, 9685) {
+                    client.move_gameclick(2740, 9685);
+                } else {
+                    click_loc(engine, &mut client, "goldrock2", rocks[ores as usize]);
+                }
             }
             for t in 0..2 {
                 if t == 1 && n % 4 == 0 {
@@ -593,10 +598,15 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
                 let p = engine.harness_player_mut(client.pid).unwrap();
                 p.stats.levels[HITPOINTS] = 99;
                 rs_test::life::set(p, 99 * rs_test::life::SCALE);
+                let pl = engine.harness_player(client.pid).unwrap();
                 let state = format!(
-                    "ores {ores} at {:?} retaliate_off {} msgs {msgs:?}",
-                    coord(engine, &client),
-                    var(engine, &client, "option_nodef"),
+                    "ores {ores} at {:?} delayed {} modal {} chat {:?} target {} errors {} msgs {msgs:?}",
+                    (pl.pathing.coord.x(), pl.pathing.coord.z()),
+                    pl.state.delayed,
+                    pl.modal_state,
+                    pl.modal_chat,
+                    pl.interaction.target.is_some(),
+                    rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
                 );
                 if state != last && ores == 1 && log.len() < 40 {
                     log.push(format!(
