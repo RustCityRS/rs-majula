@@ -1,0 +1,78 @@
+// The scarecrow: a hay sack on a bronze spear with a watermelon on top, stood
+// in a flower patch to guard sweetcorn. 2009 Knowledge Base 1875 and 2011 wiki,
+// Scarecrow (rev 4239654). No source gives lines or animations for making or
+// placing one.
+
+[oplocu,haystack] @farming_fill_hay_sack;
+[oplocu,haystack2] @farming_fill_hay_sack;
+[oplocu,haystack3] @farming_fill_hay_sack;
+[oplocu,haybail] @farming_fill_hay_sack;
+[oplocu,hay_bale] @farming_fill_hay_sack;
+[oplocu,hay_bale_stack] @farming_fill_hay_sack;
+[oplocu,hay_bale_thin] @farming_fill_hay_sack;
+[oplocu,hay_bale_stack_thin] @farming_fill_hay_sack;
+[oplocu,drill_haystack] @farming_fill_hay_sack;
+[oplocu,drill_haystack2] @farming_fill_hay_sack;
+[oplocu,vc_haystack2] @farming_fill_hay_sack;
+[oplocu,area_ardougne_outdoor_haystack] @farming_fill_hay_sack;
+[oplocu,area_ardougne_outdoor_haystack_resize] @farming_fill_hay_sack;
+[oplocu,hay_bale_36892] @farming_fill_hay_sack;
+[oplocu,hay_bale_36893] @farming_fill_hay_sack;
+[oplocu,hay_bales_36894] @farming_fill_hay_sack;
+[oplocu,hay_bales_36895] @farming_fill_hay_sack;
+[oplocu,hay_bales_36896] @farming_fill_hay_sack;
+[oplocu,hay_bales_36897] @farming_fill_hay_sack;
+[oplocu,hay_bales_36898] @farming_fill_hay_sack;
+[oplocu,hla_haystack] @farming_fill_hay_sack;
+[oplocu,hay_bale_stack_2x2] @farming_fill_hay_sack;
+
+[label,farming_fill_hay_sack]
+if (last_useitem ! sack_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, scarecrow_torso, 1);
+
+[opheldu,scarecrow_torso]
+switch_obj (last_useitem) {
+    case bronze_spear :
+        inv_del(inv, bronze_spear, 1);
+        inv_setslot(inv, last_slot, scarecrow_torso_spear, 1);
+    case iron_spear, steel_spear, black_spear, mithril_spear, adamant_spear, rune_spear, dragon_spear :
+        mes("Waste this spear on a scarecrow? I think not - maybe I should find a bronze spear instead.");
+    case default : ~displaymessage(^dm_default);
+}
+
+[opheldu,scarecrow_torso_spear]
+if (last_useitem ! watermelon) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Making one needs level 23 and gives 25 experience.
+if (stat(farming) < 23) {
+    return;
+}
+inv_del(inv, watermelon, 1);
+inv_setslot(inv, last_slot, scarecrow_complete, 1);
+stat_advance(farming, 250);
+
+[label,farming_place_scarecrow]
+~farming_grow;
+if (~farming_veg_index(loc_type) >= 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~farming_patch_value(loc_type) ! ^farming_weeded) {
+    return;
+}
+inv_del(inv, scarecrow_complete, 1);
+~farming_set_patch(loc_type, ^farming_scarecrow);
+
+// A spade takes it back; any weeds round it stay.
+[label,farming_take_scarecrow]
+if (inv_freespace(inv) < 1) {
+    mes("You have run out of inventory space.");
+    return;
+}
+inv_add(inv, scarecrow_complete, 1);
+~farming_set_patch(loc_type, calc(~farming_patch_value(loc_type) - ^farming_scarecrow_weeds));
