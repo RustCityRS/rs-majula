@@ -11,6 +11,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::iface;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
@@ -102,8 +103,7 @@ fn talk_near(
         assert!(!tiles.is_empty(), "a tile near {npc}");
         let at = tiles[attempt % tiles.len()];
         engine.harness_telejump(client.pid, at.0, level, at.1);
-        // Long enough for a new region's music track to name itself before the talk is read.
-        settle(engine, client, 6);
+        settle(engine, client, 2);
         talk_to(client, nid);
         // A short look first: a talk that never starts must not idle the client out. The
         // first box's lines are kept for what the talk said.
@@ -112,7 +112,13 @@ fn talk_near(
         for _ in 0..10 {
             engine.tick();
             let packets = client.packets();
-            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            // A new region's music track names itself in the music tab: not a talk.
+            first.extend(
+                settexts(&packets)
+                    .into_iter()
+                    .filter(|&(com, _)| com >> 16 != iface("music_v3") as u32)
+                    .map(|(_, t)| t),
+            );
             chat.extend(
                 HarnessClient::game_messages(&packets)
                     .into_iter()

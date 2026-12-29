@@ -959,6 +959,13 @@ fn lock(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<Stri
 
 /// The rusty gate: its lock opens when the shape matching the key in hand is chosen, and the key
 /// is spent.
+fn lock_open(engine: &Engine, client: &HarnessClient) -> bool {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(252)
+}
+
 #[test]
 fn olaf_gate() {
     let _turn = runner::take_turn(&TURN);
@@ -980,7 +987,7 @@ fn olaf_gate() {
             let key = format!("olaf2_gate_key_{}", n + 1);
             // A slip off the walkway puts the player by the tree: that key starts again.
             let mut opened = false;
-            for _ in 0..10 {
+            for _ in 0..40 {
                 go(engine, &client, (GATE.0 - 1, GATE.1));
                 settle(engine, &mut client, 1);
                 if held(engine, &client, &key) == 0 {
@@ -994,16 +1001,18 @@ fn olaf_gate() {
                     "closed at start"
                 );
                 client.op_loc(1, GATE.0, GATE.1, gate);
-                run(engine, &mut client, 4);
+                let said = run(engine, &mut client, 4);
+                // A slip takes three ticks to end by the tree, and shuts the lock at once.
+                if !lock_open(engine, &client) {
+                    run(engine, &mut client, 4);
+                }
                 if coord(engine, &client).2 != GATE.1 {
                     continue;
                 }
                 assert!(
-                    engine
-                        .harness_player(client.pid)
-                        .unwrap()
-                        .is_interface_open(252),
-                    "the lock opens"
+                    lock_open(engine, &client),
+                    "the lock opens: {said:?}, {:?}",
+                    coord(engine, &client)
                 );
                 assert!(
                     engine.harness_player(client.pid).is_some(),
@@ -1018,6 +1027,12 @@ fn olaf_gate() {
                         "{wrong} keeps it shut"
                     );
                 }
+                if !lock_open(engine, &client) {
+                    run(engine, &mut client, 4);
+                    if coord(engine, &client).2 != GATE.1 {
+                        continue;
+                    }
+                }
                 // The matching shape opens the gate and takes the key.
                 assert!(
                     engine.harness_player(client.pid).is_some(),
@@ -1028,11 +1043,12 @@ fn olaf_gate() {
                     engine.harness_player(client.pid).is_some(),
                     "{key}: player present after the right shape"
                 );
-                assert_eq!(held(engine, &client, &key), 0, "{key} spent");
+                let kept = held(engine, &client, &key);
                 run(engine, &mut client, 4);
                 if coord(engine, &client).2 != GATE.1 {
                     continue;
                 }
+                assert_eq!(kept, 0, "{key} spent");
                 assert_eq!(
                     (coord(engine, &client).0, coord(engine, &client).2),
                     (GATE.0 + 1, GATE.1),

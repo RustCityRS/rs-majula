@@ -7,6 +7,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_ver::TypeId;
@@ -164,7 +165,15 @@ fn xp(engine: &Engine, client: &HarnessClient) -> i32 {
 /// Runs `ticks` ticks and returns what the game said.
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
-    for _ in 0..ticks {
+    for tick in 0..ticks {
+        // A long harvest outlasts the idle logout.
+        if tick % 10 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        let clock = engine.clock;
+        if let Some(player) = engine.harness_player_mut(client.pid) {
+            player.last_active = clock;
+        }
         engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())
