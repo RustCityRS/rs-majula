@@ -391,7 +391,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         std::panic::set_hook(Box::new(|info| {
             let trace = std::backtrace::Backtrace::force_capture();
             let _ = std::fs::write(
-                "/tmp/claude-1000/s/947325902898/scratchpad/horror-panic.txt",
+                std::env::temp_dir().join("horror-panic.txt"),
                 format!("{info}\n{trace}"),
             );
         }));
@@ -464,7 +464,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         assert_eq!(held(engine, &client, "horror_key"), 1, "Gunnjorn's key");
 
         // Two planks from the ground north of the outpost.
-        tele(engine, &mut client, (2552, 3572), 0);
+        tele(engine, &mut client, (2552, 3575), 0);
         take(engine, &mut client, "woodplank", (2552, 3574));
         take(engine, &mut client, "woodplank", (2553, 3575));
         assert_eq!(held(engine, &client, "woodplank"), 2, "two planks");
