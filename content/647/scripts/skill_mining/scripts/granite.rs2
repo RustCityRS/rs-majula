@@ -1,0 +1,24 @@
+// Splitting quarried granite with a chisel (uncut_gem.rs2's [opheldu,chisel]
+// sends it here). Granite 535172 (2011-05-07): four 500g blocks from 2kg; 5kg
+// makes two 2kg and two 500g blocks; one block at a time, and not without
+// room for every piece. Animation: wiki File:Granite cutting.gif (2011-02-03)
+// matches seq_11146, the one seq holding the 5kg block and chisel; 2kg uses it
+// too (no seq of its own). No message or sound is sourced.
+
+[label,split_granite](obj $block)
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+// Either way the block's slot is freed and four pieces go in.
+if (inv_freespace(inv) < 3) {
+    return;
+}
+anim(seq_11146, 0);
+inv_del(inv, $block, 1);
+if ($block = enakh_granite_medium) {
+    inv_add(inv, enakh_granite_small, 2);
+    inv_add(inv, enakh_granite_tiny, 2);
+    return;
+}
+inv_add(inv, enakh_granite_tiny, 4);

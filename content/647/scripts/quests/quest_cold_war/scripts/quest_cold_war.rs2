@@ -1,0 +1,67 @@
+// Cold War as of 2011 (cache 647; 289 has no Cold War, so nothing here is a port). Sources:
+//   W  = the wiki's Cold War transcript, oldid 6552410 (13 Nov 2012, the earliest on the wiki,
+//        https://runescape.wiki/index.php?oldid=6552410): every dialogue line. It is 17 months
+//        after May 2011, so its wording may post-date 2011 (For Tyler list).
+//   S  = spec 647/quests/cold_war.toml (rs-majula-spec): requirements, items, rewards.
+//   C  = cache 647: quest config [cold_war] (peng_quest, 5 to 135), varps peng_var/peng_var2 and
+//        their varbits, npcs peng_*, locs 21176-21182 and 21245-21246, objs peng_*,
+//        interface peng_emote (223) and seqs 5693-5700.
+// The quest's files: larry.rs2, bird_hide.rs2, clockwork_suit.rs2, penguin_emotes.rs2,
+// lumbridge_sheep_fred.rs2, noodle_kgp.rs2, iceberg_inside.rs2, ping_pong_cowbell.rs2,
+// war_room.rs2, cold_war_journal.rs2.
+
+[proc,cold_war_set_progress](int $stage)
+%peng_quest = $stage;
+~send_quest_progress(^questlist_cold_war, %peng_quest, ^cold_war_complete);
+
+// Whether the quest is under way.
+[proc,cold_war_in_progress]()(boolean)
+if (%peng_quest = ^cold_war_not_started | %peng_quest = ^cold_war_complete) {
+    return(false);
+}
+return(true);
+
+// Whether the player wears the penguin suit (C: varbit peng_transmog).
+[proc,cold_war_suited]()(boolean)
+if (%peng_transmog = 1) {
+    return(true);
+}
+return(false);
+
+// 2011's: W: "You shrink and Larry puts you in the penguin suit."; C: npc peng_suit_npc 5446.
+[proc,cold_war_suit_on]
+%peng_transmog = 1;
+p_transmogrify(peng_suit_npc);
+mes("You shrink and Larry puts you in the penguin suit.");
+
+// 2011's: W: "The spell wears off as you climb out of the suit, growing back to normal size."
+[proc,cold_war_suit_off]
+%peng_transmog = 0;
+%peng_doing_greeting = 0;
+%peng_emote_check = 0;
+%peng_emote_chat = 0;
+if_settab(emotes, ^tab_emotes);
+p_transmogrify(null);
+mes("The spell wears off as you climb out of the suit, growing back to normal size.");
+
+// The requirements (S, single source, wiki-quest): 10 Hunter, 34 Construction (boostable), 30
+// Crafting, 30 Agility, 15 Thieving (checked at the cowbell).
+// No source found: the message when one is lacking.
+[proc,cold_war_meets_requirements]()(boolean)
+if (stat(hunter) < ^cold_war_req_hunter | stat(construction) < ^cold_war_req_construction | stat(crafting) < ^cold_war_req_crafting | stat(agility) < ^cold_war_req_agility) {
+    mes("You need level 10 Hunter, 34 Construction, 30 Crafting and 30 Agility to start this quest.");
+    return(false);
+}
+return(true);
+
+// The reward (S): 1 quest point, 2000 Crafting xp, 5000 Agility xp, 1500 Construction xp, the
+// penguin suit, the penguin agility course, the cowbell and bongos, NPC Contact for Larry.
+[queue,cold_war_quest_complete]
+~cold_war_set_progress(^cold_war_complete);
+stat_advance(crafting, ^cold_war_xp_crafting);
+stat_advance(agility, ^cold_war_xp_agility);
+stat_advance(construction, ^cold_war_xp_construction);
+session_log(^log_adventure, "Quest complete: Cold War");
+// No source found: the scroll's obj and zoom (the suit as the picture), the line wording.
+~send_quest_complete2(^questlist_cold_war, peng_suit_wound, 250, ^cold_war_questpoints, "You have completed Cold War!", "2,000 Crafting XP.|5,000 Agility XP.|1,500 Construction XP.|Access to the penguin agility course.|You can play the cowbell and bongos.|Larry on the NPC Contact spell.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");

@@ -1,0 +1,10 @@
+// 222
+[clientscript,snapshot_ignore_yes]
+if (friend_test(%varclient_1112) = true) {
+    mes("Sorry, you cannot ignore players in your Friends List.");
+} else {
+    ignore_add_temp(%varclient_1112);
+    mes("You are ignoring <%varclient_1112> until you log out.");
+}
+%snapshot_open = false;
+~script675;

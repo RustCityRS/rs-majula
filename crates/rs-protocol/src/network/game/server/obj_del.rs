@@ -25,11 +25,18 @@ impl ServerProtMessage for ObjDel {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for ObjDel {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.coord);
         buf.p2(self.id.g2());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.id.g2());
+        buf.p1_alt2(self.coord);
     }
 
     fn sizeof(&self) -> usize {

@@ -1,6 +1,6 @@
 use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 #[cfg(since_530)]
 use rs_ver::TypeId;
@@ -17,7 +17,7 @@ const KIT: u16 = 0x100;
 /// Added to the obj (before 530), wear model (530, 647) or obj (742) shown in a slot.
 #[cfg(before_530)]
 const OBJ: u16 = 0x200;
-#[cfg(any(rev = "530", rev = "647"))]
+#[cfg(all(since_530, before_742))]
 const OBJ: u16 = 0x8000;
 #[cfg(rev = "742")]
 const OBJ: u16 = 0x4000;
@@ -44,8 +44,8 @@ const FEMALE: u8 = 0x1;
 #[cfg(since_530)]
 const SKILL_LEVEL: u8 = 0x4;
 
-/// The byte after the flags, which the client reads and never uses.
-#[cfg(rev = "647")]
+/// The byte after the flags.
+#[cfg(all(since_592, before_742))]
 const UNUSED: u8 = u8::MAX;
 
 /// No `headicons_pk` or `headicons_prayer` icon.
@@ -126,7 +126,7 @@ pub struct PlayerInfoAppearance<'a> {
 
 impl InfoMessage for PlayerInfoAppearance<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
-        #[cfg(any(before_530, rev = "742"))]
+        #[cfg(any(before_530, rev = "592", rev = "742"))]
         buf.p1(self.bytes.len() as u8);
         #[cfg(rev = "530")]
         buf.p1_alt1(self.bytes.len() as u8);
@@ -163,22 +163,22 @@ pub struct Appearance<'a> {
     pub colours: &'a [u8; 5],
     #[cfg(before_530)]
     pub anims: [u16; 7],
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub username37: u64,
     #[cfg(since_530)]
     pub bas: TypeId,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub name: &'a str,
     pub combat_level: u8,
     /// Without a skill level, the client reads the combat level with Summoning
     /// counted in it next, and shows "level+extra" when it is higher
     /// (`PlayerEntity.method4076`, `Statics2.method2203`). 0 shows none.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub combat_level_total: u8,
     /// And the PvP level range, the Wilderness level (255 for none): a player
     /// further from your combat level than the lower of the two ranges is
     /// drawn white in the menu (`Statics2.method2203`).
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub pvp_range: u8,
     #[cfg(since_274)]
     pub skill_level: u16,
@@ -230,7 +230,7 @@ impl Appearance<'_> {
         buf.p1(NO_SOUNDS);
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn encode(&self, buf: &mut Packet) {
         let skill_level = if self.skill_level != 0 {
             SKILL_LEVEL
@@ -238,10 +238,11 @@ impl Appearance<'_> {
             0
         };
         buf.p1((self.gender & FEMALE) | skill_level);
-        #[cfg(rev = "647")]
+        #[cfg(all(since_592, before_742))]
         buf.p1(UNUSED);
         buf.p1(self.skull());
         buf.p1(self.prayer());
+        #[cfg(since_647)]
         buf.p1(VISIBLE);
         self.look.encode(buf);
         for &colour in self.colours {

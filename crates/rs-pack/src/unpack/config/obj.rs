@@ -384,10 +384,10 @@ pub fn emit_obj_props(
             format!("{},{}", a + 1, registry.cursor(b)),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(quests) = &def.quests {
         for q in quests.iter() {
-            p.push((132, "quest".into(), q.to_string()));
+            p.push((132, "quest".into(), registry.reference("quest", *q)));
         }
     }
     #[cfg(since_647)]

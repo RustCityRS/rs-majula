@@ -8,7 +8,7 @@ pub struct NpcInfoChangeType {
     pub ntype: TypeId,
 }
 
-#[cfg(any(before_530, rev = "647"))]
+#[cfg(any(before_530, all(since_592, before_742)))]
 impl InfoMessage for NpcInfoChangeType {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2(self.ntype.g2());

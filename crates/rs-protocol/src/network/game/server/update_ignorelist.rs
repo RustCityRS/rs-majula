@@ -7,13 +7,13 @@ use rs_protocol_macros::server_prot;
 #[cfg(rev = "742")]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(UpdateIgnoreList, Buffered, VarShort)]
 pub struct UpdateIgnoreList<'a> {
     pub users37: &'a [i64],
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ServerProtMessage for UpdateIgnoreList<'_> {
     fn encode(&self, buf: &mut Packet) {
         for name in self.users37 {

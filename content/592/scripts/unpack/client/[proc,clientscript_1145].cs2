@@ -1,0 +1,132 @@
+// 1145
+[proc,clientscript_1145]
+if (%autocast_spell = 0) {
+    if_sethide(interface_759:icon4, true);
+    if_sethide("interface_759:icon5", true);
+    if_sethide(interface_759:com_26, false);
+    if_sethide(interface_759:com_22, false);
+} else {
+    if_sethide(interface_759:com_26, true);
+    if_sethide(interface_759:com_22, true);
+    if_sethide(interface_759:icon4, false);
+    if_sethide("interface_759:icon5", false);
+    switch_int (%autocast_spell) {
+        case 1 :
+            if_setgraphic(interface_759:icon4, "magicon,0");
+            if_setgraphic("interface_759:icon5", "magicon,0");
+        case 2 :
+            if_setgraphic(interface_759:icon4, "magicon,2");
+            if_setgraphic("interface_759:icon5", "magicon,2");
+        case 3 :
+            if_setgraphic(interface_759:icon4, "magicon,4");
+            if_setgraphic("interface_759:icon5", "magicon,4");
+        case 4 :
+            if_setgraphic(interface_759:icon4, "magicon,6");
+            if_setgraphic("interface_759:icon5", "magicon,6");
+        case 5 :
+            if_setgraphic(interface_759:icon4, "magicon,8");
+            if_setgraphic("interface_759:icon5", "magicon,8");
+        case 6 :
+            if_setgraphic(interface_759:icon4, "magicon,11");
+            if_setgraphic("interface_759:icon5", "magicon,11");
+        case 7 :
+            if_setgraphic(interface_759:icon4, "magicon,14");
+            if_setgraphic("interface_759:icon5", "magicon,14");
+        case 8 :
+            if_setgraphic(interface_759:icon4, "magicon,17");
+            if_setgraphic("interface_759:icon5", "magicon,17");
+        case 9 :
+            if_setgraphic(interface_759:icon4, "magicon,20");
+            if_setgraphic("interface_759:icon5", "magicon,20");
+        case 10 :
+            if_setgraphic(interface_759:icon4, "magicon,23");
+            if_setgraphic("interface_759:icon5", "magicon,23");
+        case 11 :
+            if_setgraphic(interface_759:icon4, "magicon,25");
+            if_setgraphic("interface_759:icon5", "magicon,25");
+        case 12 :
+            if_setgraphic(interface_759:icon4, "magicon,29");
+            if_setgraphic("interface_759:icon5", "magicon,29");
+        case 13 :
+            if_setgraphic(interface_759:icon4, "magicon,31");
+            if_setgraphic("interface_759:icon5", "magicon,31");
+        case 14 :
+            if_setgraphic(interface_759:icon4, "magicon,33");
+            if_setgraphic("interface_759:icon5", "magicon,33");
+        case 15 :
+            if_setgraphic(interface_759:icon4, "magicon,36");
+            if_setgraphic("interface_759:icon5", "magicon,36");
+        case 16 :
+            if_setgraphic(interface_759:icon4, "magicon,37");
+            if_setgraphic("interface_759:icon5", "magicon,37");
+        case 17 :
+            if_setgraphic(interface_759:icon4, "magicon,19");
+            if_setgraphic("interface_759:icon5", "magicon,19");
+        case 18 :
+            if_setgraphic(interface_759:icon4, "magicon2,5");
+            if_setgraphic("interface_759:icon5", "magicon2,5");
+        case 19 :
+            if_setgraphic(interface_759:icon4, "magicon,45");
+            if_setgraphic("interface_759:icon5", "magicon,45");
+        case 31 :
+            if_setgraphic(interface_759:icon4, "magicon2,10");
+            if_setgraphic("interface_759:icon5", "magicon2,10");
+        case 32 :
+            if_setgraphic(interface_759:icon4, "magicon2,18");
+            if_setgraphic("interface_759:icon5", "magicon2,18");
+        case 33 :
+            if_setgraphic(interface_759:icon4, "magicon2,14");
+            if_setgraphic("interface_759:icon5", "magicon2,14");
+        case 34 :
+            if_setgraphic(interface_759:icon4, "magicon2,6");
+            if_setgraphic("interface_759:icon5", "magicon2,6");
+        case 35 :
+            if_setgraphic(interface_759:icon4, "magicon2,11");
+            if_setgraphic("interface_759:icon5", "magicon2,11");
+        case 36 :
+            if_setgraphic(interface_759:icon4, "magicon2,19");
+            if_setgraphic("interface_759:icon5", "magicon2,19");
+        case 37 :
+            if_setgraphic(interface_759:icon4, "magicon2,15");
+            if_setgraphic("interface_759:icon5", "magicon2,15");
+        case 38 :
+            if_setgraphic(interface_759:icon4, "magicon2,7");
+            if_setgraphic("interface_759:icon5", "magicon2,7");
+        case 39 :
+            if_setgraphic(interface_759:icon4, "magicon2,12");
+            if_setgraphic("interface_759:icon5", "magicon2,12");
+        case 40 :
+            if_setgraphic(interface_759:icon4, "magicon2,20");
+            if_setgraphic("interface_759:icon5", "magicon2,20");
+        case 41 :
+            if_setgraphic(interface_759:icon4, "magicon2,16");
+            if_setgraphic("interface_759:icon5", "magicon2,16");
+        case 42 :
+            if_setgraphic(interface_759:icon4, "magicon2,8");
+            if_setgraphic("interface_759:icon5", "magicon2,8");
+        case 43 :
+            if_setgraphic(interface_759:icon4, "magicon2,13");
+            if_setgraphic("interface_759:icon5", "magicon2,13");
+        case 44 :
+            if_setgraphic(interface_759:icon4, "magicon2,21");
+            if_setgraphic("interface_759:icon5", "magicon2,21");
+        case 45 :
+            if_setgraphic(interface_759:icon4, "magicon2,17");
+            if_setgraphic("interface_759:icon5", "magicon2,17");
+        case 46 :
+            if_setgraphic(interface_759:icon4, "magicon2,9");
+            if_setgraphic("interface_759:icon5", "magicon2,9");
+        case 47 :
+            if_setgraphic(interface_759:icon4, "magicon2,44");
+            if_setgraphic("interface_759:icon5", "magicon2,44");
+        case 48 :
+            if_setgraphic(interface_759:icon4, "magicon2,45");
+            if_setgraphic("interface_759:icon5", "magicon2,45");
+        case 49 :
+            if_setgraphic(interface_759:icon4, "magicon2,43");
+            if_setgraphic("interface_759:icon5", "magicon2,43");
+        case 50 :
+            if_setgraphic(interface_759:icon4, "magicon2,42");
+            if_setgraphic("interface_759:icon5", "magicon2,42");
+    }
+}

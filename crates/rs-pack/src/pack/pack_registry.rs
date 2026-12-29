@@ -183,7 +183,7 @@ pub struct PackRegistry {
     pub flu: PackFile,
     #[cfg(since_530)]
     pub bas: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub cursor: PackFile,
     #[cfg(since_647)]
     pub hitmark: PackFile,
@@ -191,21 +191,21 @@ pub struct PackRegistry {
     pub skybox: PackFile,
     #[cfg(since_742)]
     pub headbar: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub billboard: PackFile,
     #[cfg(since_530)]
     pub fontmetrics: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub particleeffector: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub particleemitter: PackFile,
     #[cfg(since_647)]
     pub light: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub mel: PackFile,
     #[cfg(since_530)]
     pub msi: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub quest: PackFile,
     #[cfg(since_530)]
     pub chatcat: PackFile,
@@ -241,11 +241,11 @@ pub struct PackRegistry {
     pub varclan: PackFile,
     #[cfg(since_647)]
     pub itemcode: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub config37: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub config38: PackFile,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub config39: PackFile,
     #[cfg(since_647)]
     pub config45: PackFile,
@@ -363,7 +363,7 @@ registry_files! {
     "flu" => flu,
     #[cfg(since_530)]
     "bas" => bas,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "cursor" => cursor,
     #[cfg(since_647)]
     "hitmark" => hitmark,
@@ -371,21 +371,21 @@ registry_files! {
     "skybox" => skybox,
     #[cfg(since_742)]
     "headbar" => headbar,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "billboard" => billboard,
     #[cfg(since_530)]
     "fontmetrics" => fontmetrics,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "particleeffector" => particleeffector,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "particleemitter" => particleemitter,
     #[cfg(since_647)]
     "light" => light,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "mel" => mel,
     #[cfg(since_530)]
     "msi" => msi,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "quest" => quest,
     #[cfg(since_530)]
     "chatcat" => chatcat,
@@ -421,11 +421,11 @@ registry_files! {
     "varclan" => varclan,
     #[cfg(since_647)]
     "itemcode" => itemcode,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "config37" => config37,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "config38" => config38,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     "config39" => config39,
     #[cfg(since_647)]
     "config45" => config45,
@@ -539,7 +539,7 @@ impl PackRegistry {
             flu: load("flu")?,
             #[cfg(since_530)]
             bas: load("bas")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             cursor: load("cursor")?,
             #[cfg(since_647)]
             hitmark: load("hitmark")?,
@@ -547,21 +547,21 @@ impl PackRegistry {
             skybox: load("skybox")?,
             #[cfg(since_742)]
             headbar: load("headbar")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             billboard: load("billboard")?,
             #[cfg(since_530)]
             fontmetrics: load("fontmetrics")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             particleeffector: load("particleeffector")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             particleemitter: load("particleemitter")?,
             #[cfg(since_647)]
             light: load("light")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             mel: load("mel")?,
             #[cfg(since_530)]
             msi: load("msi")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             quest: load("quest")?,
             #[cfg(since_530)]
             chatcat: load("chatcat")?,
@@ -597,11 +597,11 @@ impl PackRegistry {
             varclan: load("varclan")?,
             #[cfg(since_647)]
             itemcode: load("itemcode")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             config37: load("config37")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             config38: load("config38")?,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             config39: load("config39")?,
             #[cfg(since_647)]
             config45: load("config45")?,
@@ -862,7 +862,7 @@ fn register_config_names(path: &Path, ext: &str, names: Vec<String>) -> Result<(
         Err(error) if error.kind() == io::ErrorKind::NotFound => (String::new(), true),
         Err(error) => return Err(error.into()),
     };
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let from_cache = !changed;
     let mut pack = PackFile::parse(&text);
     for name in names {
@@ -876,7 +876,7 @@ fn register_config_names(path: &Path, ext: &str, names: Vec<String>) -> Result<(
         {
             continue;
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if from_cache && !matches!(ext, "dbtable" | "dbrow") {
             bail!(
                 "{}: `{name}` has no id; give it one of the cache's empty entries by renaming that placeholder",
@@ -1070,7 +1070,7 @@ mod tests {
                 "2=existing\n"
             );
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         {
             check_configs(&files, &dir, false).unwrap();
             check_configs(&files, &dir, true).unwrap();
@@ -1087,7 +1087,7 @@ mod tests {
                 "0=new_string\n"
             );
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let error = check_configs(&files, &dir, false).unwrap_err().to_string();
             assert!(error.contains("`new_name` has no id"), "{error}");
@@ -1101,7 +1101,7 @@ mod tests {
         fs::remove_dir_all(&dir).unwrap();
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[test]
     fn only_dbtable_and_dbrow_take_ids_the_cache_lacks() {
         let dir = env::temp_dir().join(format!("rs-majula-db-ids-{}", process::id()));

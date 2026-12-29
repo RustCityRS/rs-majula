@@ -1178,7 +1178,7 @@ mod tests {
         assert_eq!(param(&members, "portoff").as_deref(), Some("0"));
     }
 
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     #[test]
     fn config_carries_the_world_id() {
         let config = client_config(301, "10", "", 0, true);
