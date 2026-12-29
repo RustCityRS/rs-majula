@@ -1390,7 +1390,7 @@ fn the_meeting_is_attended_and_the_quest_ends() {
             );
         }
         assert!(
-            !rsmod::is_flagged(2878, 10171, 0, 0x100 | 0x200000),
+            !rsmod::is_flagged(2872, 10182, 0, 0x100 | 0x200000),
             "the statue's viewer stands on open floor"
         );
         for npc in [
