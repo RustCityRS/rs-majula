@@ -70,10 +70,7 @@ fn login(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient {
 fn cheat(engine: &mut Engine, client: &mut HarnessClient, text: &str) {
     let pid = client.pid;
     let level = |engine: &mut Engine, level| {
-        engine
-            .harness_player_mut(pid)
-            .unwrap()
-            .staff_mod_level = level;
+        engine.harness_player_mut(pid).unwrap().staff_mod_level = level;
     };
     level(engine, StaffModLevel::Maintainer);
     client.client_cheat(text);
