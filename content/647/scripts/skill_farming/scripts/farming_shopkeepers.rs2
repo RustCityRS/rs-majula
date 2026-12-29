@@ -1,0 +1,71 @@
+// The farming shopkeepers' Talk-to, from the RuneScape wiki transcripts:
+// Sarah rev 36541797, Vanessa rev 36541794, Richard (Ardougne) rev 36541795,
+// Alice (farmer) rev 36541788. Vanessa's advice has no player line there.
+// Alice's greeting after Animal Magnetism waits for the quest.
+
+// Sarah
+[opnpc1,farming_shopkeeper_1]
+~chatnpc("<p,neutral>Hello. How can I help you?");
+def_int $choice = ~p_choice4("What are you selling?", 1, "Can you give me any farming advice?", 2, "Can you tell me how to use the loom?", 3, "I'm okay, thank you.", 4);
+if ($choice = 1) {
+    ~openshop_activenpc;
+} else if ($choice = 2) {
+    ~chatplayer("<p,quiz>Can you give me any farming advice?");
+    ~chatnpc("<p,neutral>Yes - ask a gardener.");
+} else if ($choice = 3) {
+    @farming_sarah_loom;
+} else {
+    ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+// Vanessa
+[opnpc1,farming_shopkeeper_2]
+~chatnpc("<p,neutral>Hello. How can I help you?");
+def_int $choice = ~p_choice3("What are you selling?", 1, "Can you give me any farming advice?", 2, "I'm okay, thank you.", 3);
+if ($choice = 1) {
+    ~openshop_activenpc;
+} else if ($choice = 2) {
+    ~chatnpc("<p,neutral>Yes - ask a gardener.");
+} else {
+    ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+// Richard
+[opnpc1,farming_shopkeeper_3]
+~chatnpc("<p,neutral>Hello. How can I help you?");
+def_int $choice = ~p_choice3("What are you selling?", 1, "Can you give me any farming advice?", 2, "I'm okay, thank you.", 3);
+if ($choice = 1) {
+    ~openshop_activenpc;
+} else if ($choice = 2) {
+    ~chatplayer("<p,quiz>Can you give me any farming advice?");
+    ~chatnpc("<p,neutral>Yes - ask a gardener.");
+} else {
+    ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+// Alice
+[opnpc1,farming_shopkeeper_4]
+~chatnpc("<p,neutral>Hello. How can I help you?");
+def_int $choice = ~p_choice3("What are you selling?", 1, "Can you give me any farming advice?", 2, "I'm okay, thank you.", 3);
+if ($choice = 1) {
+    ~openshop_activenpc;
+} else if ($choice = 2) {
+    ~chatplayer("<p,quiz>Can you give me any farming advice?");
+    ~chatnpc("<p,neutral>Yes - ask a gardener.");
+} else {
+    ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+[label,farming_sarah_loom]
+~chatplayer("<p,quiz>Can you tell me how to use the loom?");
+~chatnpc("<p,neutral>Well, it's actually my loom but I don't mind you using it, if you like. You can use it to weave sacks and baskets in which you can put vegetables and fruit.");
+def_int $choice = ~p_choice3("What do I need to weave sacks?", 1, "What do I need to weave baskets?", 2, "Thank you, that's very kind.", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>What do I need to weave sacks?");
+    ~chatnpc("<p,neutral>Well, the best sacks are made from jute fibres. You can grow jute yourself in a hops patch. I'd say about four jute fibres should be enough to weave a sack.");
+} else if ($choice = 2) {
+    ~chatplayer("<p,quiz>What do I need to weave baskets?");
+    ~chatnpc("<p,neutral>Well, the best baskets are made with young branches cut from a willow tree. You'll need a very young willow tree, otherwise the branches will have grown too thick to be able to weave. I suggest growing your own.");
+    ~chatnpc("<p,neutral>You can cut the branches with a standard pair of secateurs. You will probably need about six willow branches to weave a complete basket.");
+}
+~chatplayer("<p,happy>Thank you, that's very kind.");
