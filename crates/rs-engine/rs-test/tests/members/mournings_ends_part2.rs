@@ -282,7 +282,7 @@ fn head_mourner_sends_the_player_to_the_dead_dig_team() {
         assert_eq!(stage(engine, client), 0);
 
         let t = arianwyn(engine, client);
-        says(&t, "I have some grave news");
+        says(&t, "Dear Seren no.");
         assert_ne!(var(engine, client, "mourning_quest_part2") & (1 << 13), 0);
 
         let t = mourner(engine, client);
@@ -297,7 +297,7 @@ fn head_mourner_sends_the_player_to_the_dead_dig_team() {
 
         // The door needs the key from the basement side.
         let t = desk(engine, client, &["Take a tarnished key."]);
-        says(&t, "Take a tarnished key.");
+        says(&t, "You take one of the tarnished keys.");
         assert_eq!(held(engine, client, "mourning_gnome_key"), 1);
 
         tele(engine, client, (2034, 4636), 0);
