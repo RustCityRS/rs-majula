@@ -5,15 +5,15 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_util::Nid;
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_engine::counters::{self, COUNTERS};
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -25,18 +25,31 @@ const THIEVING: usize = 17;
 fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, Nid) {
     let _ = engine.script_errors.take();
     engine.harness_reset();
-    let mut client = engine.harness_login_returning("feud_helper").expect("login");
+    let mut client = engine
+        .harness_login_returning("feud_helper")
+        .expect("login");
     for _ in 0..10 {
         engine.tick();
     }
-    let ali = engine.cache.npcs.get_by_debugname("feud_ali_m").expect("npc").id;
+    let ali = engine
+        .cache
+        .npcs
+        .get_by_debugname("feud_ali_m")
+        .expect("npc")
+        .id;
     let (nid, x, z) = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == ali)
-        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
         .expect("Ali M is spawned");
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
@@ -49,7 +62,12 @@ fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, Nid) {
                     0x100 | 0x200000,
                 )
         })
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
         .expect("a walkable tile beside Ali M");
     engine.harness_telejump(client.pid, sx, 0, sz);
     let varp = main_var(engine);
@@ -66,7 +84,12 @@ fn visitor(engine: &mut Engine, stage: i32) -> (HarnessClient, Nid) {
 }
 
 fn main_var(engine: &Engine) -> TypeId {
-    engine.cache.varps.get_by_debugname("main_feud_var").unwrap().id
+    engine
+        .cache
+        .varps
+        .get_by_debugname("main_feud_var")
+        .unwrap()
+        .id
 }
 
 /// `feud_var`, bits 0-5 of `main_feud_var`.
@@ -83,7 +106,13 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
 fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
-    engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().total(id) as i64
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(id) as i64
 }
 
 #[test]
@@ -99,8 +128,16 @@ fn ali_m_offers_the_quest_and_it_starts() {
             90,
         );
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
-        assert!(talk.said("Good day and welcome back to Al Kharid."), "{:?}", talk.texts);
-        assert!(talk.said("My name is Ali Morrisane - the greatest salesman in the world."), "{:?}", talk.texts);
+        assert!(
+            talk.said("Good day and welcome back to Al Kharid."),
+            "{:?}",
+            talk.texts
+        );
+        assert!(
+            talk.said("My name is Ali Morrisane - the greatest salesman in the world."),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(stage(engine, &client), 1, "The Feud started");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
@@ -166,7 +203,13 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> (u16, TypeId) 
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, n: u32) {
     let o = obj_id(engine, obj);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    engine.harness_player_mut(client.pid).unwrap().invs.get_mut(&inv).unwrap().set(slot, o, n);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, n);
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
@@ -212,11 +255,25 @@ fn go_to(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .find(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16)))
+        .map(|(dx, dz)| {
+            (
+                x.wrapping_add_signed(dx as i16),
+                z.wrapping_add_signed(dz as i16),
+            )
+        })
         .unwrap_or_else(|| panic!("a free tile beside {name} at {x},{z}"));
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 1);
     nid
+}
+
+/// What the last click brought, for the message of a failed stage check.
+static LAST: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+
+#[track_caller]
+fn expect_stage(engine: &Engine, client: &HarnessClient, want: i32) {
+    let last = LAST.lock().map(|l| l.clone()).unwrap_or_default();
+    assert_eq!(stage(engine, client), want, "{last}");
 }
 
 /// Answers the boxes now open with `choices`, and expects no script error.
@@ -228,6 +285,14 @@ fn answer(engine: &mut Engine, client: &mut HarnessClient, what: &str, choices: 
     let talk = converse(engine, client, choices, 60);
     assert!(talk.unanswered.is_none(), "{what}: {:?}", talk.unanswered);
     settle(engine, client, 5);
+    if let Ok(mut last) = LAST.lock() {
+        *last = format!(
+            "after {what} at {:?}: messages {:?}, said {:?}",
+            at(engine, client),
+            talk.messages,
+            talk.texts
+        );
+    }
     assert_eq!(counters::get(&COUNTERS.script_errors), errors, "{what}");
 }
 
@@ -269,7 +334,12 @@ fn stand(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), le
 }
 
 fn press(engine: &mut Engine, client: &mut HarnessClient, button: &str) {
-    client.if_button(1, com(&format!("the_feud_safe:{button}")), u16::MAX, TypeId::NULL);
+    client.if_button(
+        1,
+        com(&format!("the_feud_safe:{button}")),
+        u16::MAX,
+        TypeId::NULL,
+    );
     settle(engine, client, 2);
 }
 
@@ -313,14 +383,20 @@ fn the_quest_plays_from_start_to_reward() {
         give(engine, &client, 2, "rune_scimitar", 1);
         let c = &mut client;
 
-        chat(engine, c, "feud_ali_m", 1, &["I'd like to help you but......", "I'll find you your help."]);
-        assert_eq!(stage(engine, c), 1, "started");
+        chat(
+            engine,
+            c,
+            "feud_ali_m",
+            1,
+            &["I'd like to help you but......", "I'll find you your help."],
+        );
+        expect_stage(engine, c, 1); // started
 
         for _ in 0..3 {
             chat(engine, c, "ali_the_barman", 1, &[]);
             use_on_npc(engine, c, "beer", "drunken_ali");
         }
-        assert_eq!(stage(engine, c), 2, "Drunken Ali has had his beers");
+        expect_stage(engine, c, 2); // Drunken Ali has had his beers
 
         chat(
             engine,
@@ -334,32 +410,53 @@ fn the_quest_plays_from_start_to_reward() {
             ],
         );
         assert_eq!(carried(engine, c, "feud_camel_receipt"), 2);
-        use_on_npc(engine, c, "feud_camel_receipt", "feud_egyptian_doorman_multi");
+        use_on_npc(
+            engine,
+            c,
+            "feud_camel_receipt",
+            "feud_egyptian_doorman_multi",
+        );
         use_on_npc(engine, c, "feud_camel_receipt", "feud_arabian_guard_multi");
-        assert_eq!(stage(engine, c), 3, "both gangs refused");
+        expect_stage(engine, c, 3); // both gangs refused
 
-        chat(engine, c, "feud_egyptian_minder", 1, &["Yes, of course, those bandits should be taught a lesson."]);
-        assert_eq!(stage(engine, c), 4);
+        chat(
+            engine,
+            c,
+            "feud_egyptian_minder",
+            1,
+            &["Yes, of course, those bandits should be taught a lesson."],
+        );
+        expect_stage(engine, c, 4);
         chat(engine, c, "feud_villager_multi_1", 3, &[]);
-        assert_eq!(stage(engine, c), 5, "first pocket");
+        expect_stage(engine, c, 5); // first pocket
         chat(engine, c, "feud_street_urchin", 1, &[]);
         chat(engine, c, "feud_villager_multi_1", 3, &[]);
-        assert_eq!(stage(engine, c), 6, "second pocket");
-        chat(engine, c, "feud_egyptian_minder", 1, &["Yeah, I could do with a bit of advice."]);
+        expect_stage(engine, c, 6); // second pocket
+        chat(
+            engine,
+            c,
+            "feud_egyptian_minder",
+            1,
+            &["Yeah, I could do with a bit of advice."],
+        );
         let (slot, oak) = slot_of(engine, c, "blackjack_oak");
         c.if_button(2, BACKPACK, slot, oak);
         settle(engine, c, 2);
         chat(engine, c, "feud_villager_multi_1", 5, &[]);
-        assert_eq!(stage(engine, c), 7, "knocked out");
+        expect_stage(engine, c, 7); // knocked out
         chat(engine, c, "feud_egyptian_minder", 1, &[]);
-        assert_eq!(stage(engine, c), 8, "the villa job");
+        expect_stage(engine, c, 8); // the villa job
 
         // The villa: stake it out, then walk through the door, up the stairs and back out.
         stand(engine, c, town(35, 22), 0);
         click(engine, c, "feud_cactus_row", town(35, 23), None);
         stand(engine, c, town(41, 26), 0);
         click(engine, c, "feud_closed_door_right", town(42, 26), None);
-        assert_eq!(at(engine, c), (0, town(43, 26).0, town(43, 26).1), "inside the villa");
+        assert_eq!(
+            at(engine, c),
+            (0, town(43, 26).0, town(43, 26).1),
+            "inside the villa"
+        );
         click(engine, c, "feud_mayors_desk", town(39, 22), None);
         assert_eq!(carried(engine, c, "feud_fib_hint"), 1);
         click(engine, c, "feud_insidestairs_base", town(45, 34), None);
@@ -369,64 +466,110 @@ fn the_quest_plays_from_start_to_reward() {
         click(engine, c, "feud_mayors_picture", town(46, 30), None);
         press(engine, c, "feud_over_model1");
         press(engine, c, "feud_over_model1");
-        for button in ["feud_overstate_model2", "feud_overstate_model3", "feud_overstate_model5", "feud_overstate_model8"] {
+        for button in [
+            "feud_overstate_model2",
+            "feud_overstate_model3",
+            "feud_overstate_model5",
+            "feud_overstate_model8",
+        ] {
             press(engine, c, button);
         }
-        assert_eq!(carried(engine, c, "feud_mayors_jewels"), 1, "the safe is open");
+        assert_eq!(
+            carried(engine, c, "feud_mayors_jewels"),
+            1,
+            "the safe is open"
+        );
         click(engine, c, "feud_insidestairs_top", town(45, 34), None);
         assert_eq!(at(engine, c).0, 0, "downstairs");
         click(engine, c, "feud_closed_door_right", town(42, 26), None);
-        assert_eq!(at(engine, c), (0, town(42, 26).0, town(42, 26).1), "out of the villa");
+        assert_eq!(
+            at(engine, c),
+            (0, town(42, 26).0, town(42, 26).1),
+            "out of the villa"
+        );
 
         chat(engine, c, "feud_egyptian_minder", 1, &[]);
-        assert_eq!(stage(engine, c), 9, "find the traitor");
+        expect_stage(engine, c, 9); // find the traitor
         chat(engine, c, "feud_egyptian_doorman_multi", 1, &[]);
-        assert_eq!(stage(engine, c), 10);
+        expect_stage(engine, c, 10);
         chat(engine, c, "feud_egyptian_minder", 1, &[]);
-        assert_eq!(stage(engine, c), 11);
+        expect_stage(engine, c, 11);
         chat(engine, c, "ali_the_hag", 1, &[]);
-        assert_eq!(stage(engine, c), 12, "the hag wants a snake");
+        expect_stage(engine, c, 12); // the hag wants a snake
 
         stand(engine, c, town(26, 8), 0);
         click(engine, c, "feud_money_bowl", town(27, 9), Some("coins"));
         use_on_npc(engine, c, "snake_flute", "feud_desert_snake");
         assert_eq!(carried(engine, c, "basket_with_snake"), 1);
         chat(engine, c, "ali_the_hag", 1, &[]);
-        assert_eq!(stage(engine, c), 13);
-        chat(engine, c, "feud_kebabman", 1, &["Would you sell me that bottle of special kebab sauce?"]);
+        expect_stage(engine, c, 13);
+        chat(
+            engine,
+            c,
+            "feud_kebabman",
+            1,
+            &["Would you sell me that bottle of special kebab sauce?"],
+        );
         stand(engine, c, town(10, 18), 0);
-        click(engine, c, "feud_foodtrough", town(11, 18), Some("superhot_kebab_sauce"));
-        click(engine, c, "feud_ugthanki_pooh_poisoned", town(11, 19), Some("bucket_empty"));
+        click(
+            engine,
+            c,
+            "feud_foodtrough",
+            town(11, 18),
+            Some("superhot_kebab_sauce"),
+        );
+        click(
+            engine,
+            c,
+            "feud_ugthanki_pooh_poisoned",
+            town(11, 19),
+            Some("bucket_empty"),
+        );
         assert_eq!(carried(engine, c, "feud_camel_poison_pooh_bucket"), 1);
         chat(engine, c, "ali_the_hag", 1, &[]);
-        assert_eq!(stage(engine, c), 14, "poison");
+        expect_stage(engine, c, 14); // poison
         stand(engine, c, town(28, 12), 0);
-        click(engine, c, "feud_poison_beer_table", town(28, 13), Some("poison_from_hag"));
-        assert_eq!(stage(engine, c), 15);
+        click(
+            engine,
+            c,
+            "feud_poison_beer_table",
+            town(28, 13),
+            Some("poison_from_hag"),
+        );
+        expect_stage(engine, c, 15);
         chat(engine, c, "feud_egyptian_minder", 1, &[]);
-        assert_eq!(stage(engine, c), 16, "meet the leader");
+        expect_stage(engine, c, 16); // meet the leader
 
         let (slot, scimitar) = slot_of(engine, c, "rune_scimitar");
         c.if_button(2, BACKPACK, slot, scimitar);
         settle(engine, c, 2);
         chat(engine, c, "feud_menap_boss", 1, &[]);
         kill(engine, c, "feud_menap_toughguy", 17);
-        chat(engine, c, "feud_villager_multi_1", 1, &["Ok I'll get to it."]);
-        assert_eq!(stage(engine, c), 18);
+        chat(
+            engine,
+            c,
+            "feud_villager_multi_1",
+            1,
+            &["Ok I'll get to it."],
+        );
+        expect_stage(engine, c, 18);
         chat(engine, c, "feud_bandit_boss", 1, &[]);
         kill(engine, c, "feud_bandit_toughguy", 19);
         chat(engine, c, "feud_villager_multi_1", 1, &[]);
-        assert_eq!(stage(engine, c), 20);
+        expect_stage(engine, c, 20);
         chat(engine, c, "feud_mayor", 1, &[]);
-        assert_eq!(stage(engine, c), 21, "the mayor has been told");
+        expect_stage(engine, c, 21); // the mayor has been told
 
         let xp = engine.harness_player(c.pid).unwrap().stats.xp[THIEVING];
         let coins = carried(engine, c, "coins");
         chat(engine, c, "feud_ali_m", 1, &[]);
         settle(engine, c, 10);
-        assert_eq!(stage(engine, c), 28, "The Feud complete");
+        expect_stage(engine, c, 28); // The Feud complete
         assert_eq!(carried(engine, c, "coins") - coins, 500);
-        assert_eq!(engine.harness_player(c.pid).unwrap().stats.xp[THIEVING] - xp, 150000);
+        assert_eq!(
+            engine.harness_player(c.pid).unwrap().stats.xp[THIEVING] - xp,
+            150000
+        );
     });
 }
 
@@ -438,7 +581,12 @@ fn the_town_stairs_and_ladders_climb_both_ways() {
         let (mut client, _) = visitor(engine, 0);
         let c = &mut client;
         let flights: [(&str, &str, (u16, u16), u8); 5] = [
-            ("feud_outsidestairs_base", "feud_outsidestairs_top", town(25, 14), 0),
+            (
+                "feud_outsidestairs_base",
+                "feud_outsidestairs_top",
+                town(25, 14),
+                0,
+            ),
             ("feud_ladder", "feud_laddertop_norim", town(22, 19), 0),
             ("feud_ladder", "feud_laddertop_norim", town(36, 59), 0),
             ("feud_ladder", "feud_laddertop_norim", town(41, 47), 0),
@@ -447,9 +595,21 @@ fn the_town_stairs_and_ladders_climb_both_ways() {
         for (up, down, tile, level) in flights {
             for (name, from, to) in [(up, level, level + 1), (down, level + 1, level)] {
                 let id = engine.cache.locs.get_by_debugname(name).expect(name).id;
-                let near = [(-1i16, 0i16), (0, -1), (1, 0), (0, 1), (-2, 0), (0, -2), (2, 0), (0, 2)];
+                let near = [
+                    (-1i16, 0i16),
+                    (0, -1),
+                    (1, 0),
+                    (0, 1),
+                    (-2, 0),
+                    (0, -2),
+                    (2, 0),
+                    (0, 2),
+                ];
                 let climbed = near.into_iter().any(|(dx, dz)| {
-                    let (x, z) = (tile.0.wrapping_add_signed(dx), tile.1.wrapping_add_signed(dz));
+                    let (x, z) = (
+                        tile.0.wrapping_add_signed(dx),
+                        tile.1.wrapping_add_signed(dz),
+                    );
                     if !walkable(from, x, z) {
                         return false;
                     }
@@ -460,7 +620,10 @@ fn the_town_stairs_and_ladders_climb_both_ways() {
                 });
                 assert!(climbed, "{name} at {tile:?} from level {from}");
                 let (l, x, z) = at(engine, c);
-                assert!(walkable(l, x, z), "{name} lands on a free tile, {l} {x},{z}");
+                assert!(
+                    walkable(l, x, z),
+                    "{name} lands on a free tile, {l} {x},{z}"
+                );
             }
         }
     });
