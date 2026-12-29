@@ -1,0 +1,252 @@
+// The pipe machine (interface 511), on the second floor: five pieces to move into line, the
+// big one also to be turned. The messages are the recording's (QNN6eEOf_Ec).
+// STAND-IN: a click's distance (20), where each piece belongs and the turning order are
+// unsourced; the places are fitted from the models' shapes and the recording's solved pipe.
+// A piece's place is kept as clicks from where it starts, 8 bits a piece: left in the low four,
+// down (negative is up, modulo 16) in the high four.
+
+[oploc1,tol_pipe_machine_multi]
+if (%tol_pipe_prog = 2) {
+    ~mesbox("This machine is working fine now.");
+    return;
+}
+if (%tol_pipe_prog = 0) {
+    ~mesbox("The machine appears unfinished. You're going to need some materials:");
+    ~mesbox("6 rivets, 4 metal pipes, and 5 metal rings.");
+    def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Construct it?");
+    if_close;
+    if ($op = 2) {
+        return;
+    }
+    if (inv_total(inv, tol_rivets) < 6) {
+        ~mesbox("You need 6 rivets to fix the machine.");
+        return;
+    }
+    if (inv_total(inv, tol_pipe) < 4) {
+        ~mesbox("You need 4 metal pipes to fix the machine.");
+        return;
+    }
+    if (inv_total(inv, tol_ring) < 5) {
+        ~mesbox("You need 5 metal rings to fix the machine.");
+        return;
+    }
+    inv_del(inv, tol_rivets, 6);
+    inv_del(inv, tol_pipe, 4);
+    inv_del(inv, tol_ring, 5);
+    %tol_pipe_prog = 1;
+    ~mesbox("You built the machine! It still needs calibrating, though.");
+    ~mesbox("Looks like the pipes need connecting, to allow the liquid to travel further up the tower!");
+}
+if_openmain(tol_pipe_machine);
+~tol_pipe_select(0);
+
+[if_button1,tol_pipe_machine:tol_pipe_piece01] ~tol_pipe_pick(1);
+[if_button1,tol_pipe_machine:tol_pipe_piece02] ~tol_pipe_pick(2);
+[if_button1,tol_pipe_machine:tol_pipe_piece03] ~tol_pipe_pick(3);
+[if_button1,tol_pipe_machine:tol_pipe_piece04] ~tol_pipe_pick(4);
+[if_button1,tol_pipe_machine:tol_pipe_piece05] ~tol_pipe_pick(5);
+[if_button1,tol_pipe_machine:tol_move_left01] @tol_pipe_move(-1, 0);
+[if_button1,tol_pipe_machine:tol_move_right01] @tol_pipe_move(1, 0);
+[if_button1,tol_pipe_machine:tol_move_up01] @tol_pipe_move(0, -1);
+[if_button1,tol_pipe_machine:tol_move_down01] @tol_pipe_move(0, 1);
+
+[if_button1,tol_pipe_machine:tol_pipe_rotate_button01]
+if (%tol_pipe_prog ! 1) {
+    return;
+}
+def_int $piece = ~tol_pipe_selected;
+if ($piece = 0) {
+    mes("You need to select a pipe piece before you can rotate it!");
+    return;
+}
+// Only the big piece has turned models.
+if ($piece ! 3) {
+    return;
+}
+if (%tol_pipe_rot < 3) {
+    %tol_pipe_rot = add(%tol_pipe_rot, 1);
+} else {
+    %tol_pipe_rot = 0;
+}
+~tol_pipe_settle(3);
+
+[proc,tol_pipe_pick](int $piece)
+if (%tol_pipe_prog ! 1) {
+    return;
+}
+if (~tol_pipe_solved($piece) = true) {
+    mes("You've already solved that piece!");
+    return;
+}
+~tol_pipe_select($piece);
+
+[proc,tol_pipe_selected]()(int)
+if (%tol_pipe_piece1_active = 1) return (1);
+if (%tol_pipe_piece2_active = 1) return (2);
+if (%tol_pipe_piece3_active = 1) return (3);
+if (%tol_pipe_piece4_active = 1) return (4);
+if (%tol_pipe_piece5_active = 1) return (5);
+return (0);
+
+[proc,tol_pipe_select](int $piece)
+%tol_pipe_piece1_active = 0;
+%tol_pipe_piece2_active = 0;
+%tol_pipe_piece3_active = 0;
+%tol_pipe_piece4_active = 0;
+%tol_pipe_piece5_active = 0;
+switch_int ($piece) {
+    case 1 : %tol_pipe_piece1_active = 1;
+    case 2 : %tol_pipe_piece2_active = 1;
+    case 3 : %tol_pipe_piece3_active = 1;
+    case 4 : %tol_pipe_piece4_active = 1;
+    case 5 : %tol_pipe_piece5_active = 1;
+}
+~tol_pipe_draw;
+
+[proc,tol_pipe_byte](int $piece)(int)
+if ($piece < 4) {
+    def_int $low = multiply(sub($piece, 1), 8);
+    return (getbit_range(%tol_pipe_work1, $low, add($low, 7)));
+}
+def_int $low2 = multiply(sub($piece, 4), 8);
+return (getbit_range(%tol_pipe_work2, $low2, add($low2, 7)));
+
+[proc,tol_pipe_clicks](int $piece)(int, int)
+def_int $byte = ~tol_pipe_byte($piece);
+def_int $x = sub(0, getbit_range($byte, 0, 3));
+def_int $y = getbit_range($byte, 4, 7);
+if ($y > 3) {
+    $y = sub($y, 16);
+}
+return ($x, $y);
+
+// Start x and y, the highest the piece can go, and where it belongs in clicks.
+[proc,tol_pipe_piece](int $piece)(int, int, int, int, int)
+switch_int ($piece) {
+    case 1 : return (356, 12, 0, -14, 3);
+    case 2 : return (327, 169, -8, -6, -4);
+    case 3 : return (380, 147, -7, -13, -3);
+    case 4 : return (318, 231, -11, -9, -9);
+    case default : return (445, 60, -3, -11, 3);
+}
+
+[proc,tol_pipe_solved](int $piece)(boolean)
+def_int $x;
+def_int $y;
+$x, $y = ~tol_pipe_clicks($piece);
+def_int $sx;
+def_int $sy;
+def_int $top;
+def_int $tx;
+def_int $ty;
+$sx, $sy, $top, $tx, $ty = ~tol_pipe_piece($piece);
+if ($x ! $tx | $y ! $ty) {
+    return (false);
+}
+if ($piece = 3 & %tol_pipe_rot ! 1) {
+    return (false);
+}
+return (true);
+
+[label,tol_pipe_move](int $dx, int $dy)
+if (%tol_pipe_prog ! 1) {
+    return;
+}
+def_int $piece = ~tol_pipe_selected;
+if ($piece = 0) {
+    mes("Please select a piece of pipe first.");
+    return;
+}
+def_int $x;
+def_int $y;
+$x, $y = ~tol_pipe_clicks($piece);
+def_int $sx;
+def_int $sy;
+def_int $top;
+def_int $tx;
+def_int $ty;
+$sx, $sy, $top, $tx, $ty = ~tol_pipe_piece($piece);
+$x = max(-15, min(0, add($x, $dx)));
+$y = max($top, min(3, add($y, $dy)));
+def_int $down = $y;
+if ($down < 0) {
+    $down = add($down, 16);
+}
+def_int $byte = add(sub(0, $x), multiply($down, 16));
+if ($piece < 4) {
+    def_int $low = multiply(sub($piece, 1), 8);
+    %tol_pipe_work1 = setbit_range_toint(%tol_pipe_work1, $byte, $low, add($low, 7));
+} else {
+    def_int $low2 = multiply(sub($piece, 4), 8);
+    %tol_pipe_work2 = setbit_range_toint(%tol_pipe_work2, $byte, $low2, add($low2, 7));
+}
+~tol_pipe_settle($piece);
+
+// After a move or a turn: a piece in its place is let go, and the last one ends the puzzle.
+[proc,tol_pipe_settle](int $piece)
+if (~tol_pipe_solved($piece) = false) {
+    ~tol_pipe_draw;
+    return;
+}
+~tol_pipe_select(0);
+if (~tol_pipe_solved(1) = false | ~tol_pipe_solved(2) = false | ~tol_pipe_solved(3) = false | ~tol_pipe_solved(4) = false | ~tol_pipe_solved(5) = false) {
+    return;
+}
+%tol_pipe_prog = 2;
+mes("The machine is working!");
+if_close;
+~tol_machines_done;
+
+[proc,tol_pipe_draw]
+~tol_pipe_place(tol_pipe_machine:tol_pipe_piece01, 1);
+~tol_pipe_place(tol_pipe_machine:tol_pipe_piece02, 2);
+~tol_pipe_place(tol_pipe_machine:tol_pipe_piece03, 3);
+~tol_pipe_place(tol_pipe_machine:tol_pipe_piece04, 4);
+~tol_pipe_place(tol_pipe_machine:tol_pipe_piece05, 5);
+// Grey, or green when selected (models by id).
+if (%tol_pipe_piece1_active = 1) {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece01, 22531);
+} else {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece01, 22526);
+}
+if (%tol_pipe_piece2_active = 1) {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece02, 22539);
+} else {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece02, 22530);
+}
+if (%tol_pipe_piece4_active = 1) {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece04, 22555);
+} else {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece04, 22546);
+}
+if (%tol_pipe_piece5_active = 1) {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece05, 22539);
+} else {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece05, 22554);
+}
+def_boolean $lit = tobool(%tol_pipe_piece3_active);
+switch_int (%tol_pipe_rot) {
+    case 0 : ~tol_pipe_big($lit, 22549, 22544);
+    case 1 : ~tol_pipe_big($lit, 22550, 22545);
+    case 2 : ~tol_pipe_big($lit, 22547, 22538);
+    case default : ~tol_pipe_big($lit, 22548, 22543);
+}
+
+[proc,tol_pipe_big](boolean $lit, int $green, int $grey)
+if ($lit = true) {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece03, $green);
+} else {
+    if_setmodel(tol_pipe_machine:tol_pipe_piece03, $grey);
+}
+
+[proc,tol_pipe_place](component $com, int $piece)
+def_int $x;
+def_int $y;
+$x, $y = ~tol_pipe_clicks($piece);
+def_int $sx;
+def_int $sy;
+def_int $top;
+def_int $tx;
+def_int $ty;
+$sx, $sy, $top, $tx, $ty = ~tol_pipe_piece($piece);
+if_setposition($com, add($sx, multiply($x, 20)), add($sy, multiply($y, 20)));

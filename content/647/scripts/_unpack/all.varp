@@ -3834,6 +3834,8 @@ scope=perm
 
 // 978
 [tol_main2]
+transmit=yes
+scope=perm
 
 // 979
 [varplayer_979]
@@ -7950,13 +7952,25 @@ transmit=yes
 scope=perm
 
 // 2177
-[varplayer_2177]
+[tol_pipe_work1]
+// Tower of Life: where pipe pieces 1-3 have been moved to. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2178
-[varplayer_2178]
+[tol_pipe_work2]
+// Tower of Life: where pipe pieces 4-5 have been moved to. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2179
-[varplayer_2179]
+[tol_cage_work]
+// Tower of Life: the cage bars fixed, the view and the bar in hand. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2180
 [uf_logout_tile]

@@ -1,0 +1,414 @@
+// The pressure machine (interface 510), on the first floor. Each pipe has a ball to lower over
+// its hole with the wheel's left turn, then water to raise with the right turn. The messages are
+// the recording's (QNN6eEOf_Ec).
+// STAND-IN: the server's rules are unsourced beyond those messages: where each ball starts and
+// its hole (read off the recording's frames), and which lever position frees which wheel (the
+// wiki says two wheels need the lever down).
+
+[oploc1,tol_pressure_machine01]
+if (%tol_pres_prog = 2) {
+    ~mesbox("This machine is working fine now.");
+    return;
+}
+if (%tol_pres_prog = 0) {
+    ~mesbox("The machine appears unfinished. You're going to need some materials:");
+    ~mesbox("4 coloured balls, 3 pieces of metal sheeting and 4 valve wheels.");
+    def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Construct it?");
+    if_close;
+    if ($op = 2) {
+        return;
+    }
+    if (inv_total(inv, tol_pressure_ball) < 4) {
+        ~mesbox("You need 4 coloured balls to fix the machine.");
+        return;
+    }
+    if (inv_total(inv, tol_metal_sheet) < 3) {
+        ~mesbox("You need 3 pieces of metal sheeting to fix the machine.");
+        return;
+    }
+    if (inv_total(inv, tol_wheel) < 4) {
+        ~mesbox("You need 4 valve wheels to fix the machine.");
+        return;
+    }
+    inv_del(inv, tol_pressure_ball, 4);
+    inv_del(inv, tol_metal_sheet, 3);
+    inv_del(inv, tol_wheel, 4);
+    %tol_pres_prog = 1;
+    ~mesbox("You built the machine! It still needs calibrating, though.");
+    ~mesbox("The pressure seems to be affected by holes in the pipes. Perhaps I can block them up with the balls.");
+}
+if_openmain(tol_pressure_machine);
+~tol_pres_draw;
+
+[if_button1,tol_pressure_machine:tol_valve_turn_left01] ~tol_pres_left(1);
+[if_button1,tol_pressure_machine:tol_valve_turn_left02] ~tol_pres_left(2);
+[if_button1,tol_pressure_machine:tol_valve_turn_left03] ~tol_pres_left(3);
+[if_button1,tol_pressure_machine:tol_valve_turn_left04] ~tol_pres_left(4);
+[if_button1,tol_pressure_machine:tol_valve_turn_right01] @tol_pres_right(1);
+[if_button1,tol_pressure_machine:tol_valve_turn_right02] @tol_pres_right(2);
+[if_button1,tol_pressure_machine:tol_valve_turn_right03] @tol_pres_right(3);
+[if_button1,tol_pressure_machine:tol_valve_turn_right04] @tol_pres_right(4);
+
+[if_button1,tol_pressure_machine:tol_lever01] ~tol_pres_lever1;
+[if_button1,tol_pressure_machine:tol_lever01_1] ~tol_pres_lever1;
+[if_button1,tol_pressure_machine:tol_lever02] ~tol_pres_lever2;
+[if_button1,tol_pressure_machine:tol_lever02_1] ~tol_pres_lever2;
+
+[proc,tol_pres_lever1]
+if (%tol_lever1 = 0) {
+    %tol_lever1 = 1;
+} else {
+    %tol_lever1 = 0;
+}
+~tol_pres_draw;
+
+[proc,tol_pres_lever2]
+if (%tol_lever2 = 0) {
+    %tol_lever2 = 1;
+} else {
+    %tol_lever2 = 0;
+}
+~tol_pres_draw;
+
+[proc,tol_pres_level](int $pipe)(int)
+switch_int ($pipe) {
+    case 1 : return (%tol_pres1_level);
+    case 2 : return (%tol_pres2_level);
+    case 3 : return (%tol_pres3_level);
+    case default : return (%tol_pres4_level);
+}
+
+[proc,tol_pres_setlevel](int $pipe, int $level)
+switch_int ($pipe) {
+    case 1 : %tol_pres1_level = $level;
+    case 2 : %tol_pres2_level = $level;
+    case 3 : %tol_pres3_level = $level;
+    case default : %tol_pres4_level = $level;
+}
+
+// The level at which the pipe's ball sits in its hole.
+[proc,tol_pres_hole](int $pipe)(int)
+if ($pipe < 3) {
+    return (2);
+}
+return (1);
+
+[proc,tol_pres_solved](int $pipe)(boolean)
+if ($pipe = 1 & %tol_pres_solved1 = 1) return (true);
+if ($pipe = 2 & %tol_pres_solved2 = 1) return (true);
+if ($pipe = 3 & %tol_pres_solved3 = 1) return (true);
+if ($pipe = 4 & %tol_pres_solved4 = 1) return (true);
+return (false);
+
+// Whether the pipe's wheel may turn, saying why not.
+[proc,tol_pres_free](int $pipe)(boolean)
+if (~tol_pres_solved($pipe) = true) {
+    mes("Pipe <tostring($pipe)>: That pipe is now fixed.");
+    return (false);
+}
+if (($pipe = 1 & %tol_lever1 = 1) | ($pipe = 2 & %tol_lever1 = 0) | ($pipe = 3 & %tol_lever2 = 1) | ($pipe = 4 & %tol_lever2 = 0)) {
+    mes("Pipe <tostring($pipe)>: The wheel won't budge. A lever will release it...");
+    return (false);
+}
+return (true);
+
+[proc,tol_pres_left](int $pipe)
+if (%tol_pres_prog ! 1 | ~tol_pres_free($pipe) = false) {
+    return;
+}
+def_int $level = ~tol_pres_level($pipe);
+def_int $hole = ~tol_pres_hole($pipe);
+if ($level = $hole) {
+    mes("Pipe <tostring($pipe)>: You can't lower the pressure any further.");
+    return;
+}
+if ($level < $hole) {
+    $level = add($level, 1);
+    if ($level = $hole) {
+        mes("Pipe <tostring($pipe)>: The leak is blocked!");
+    }
+} else {
+    $level = sub($level, 1);
+}
+~tol_pres_setlevel($pipe, $level);
+~tol_pres_draw;
+
+[label,tol_pres_right](int $pipe)
+if (%tol_pres_prog ! 1 | ~tol_pres_free($pipe) = false) {
+    return;
+}
+def_int $level = ~tol_pres_level($pipe);
+def_int $hole = ~tol_pres_hole($pipe);
+if ($level < $hole) {
+    mes("Pipe <tostring($pipe)>: There isn't enough pressure because of the hole!");
+    return;
+}
+$level = add($level, 1);
+~tol_pres_setlevel($pipe, $level);
+~tol_pres_draw;
+if ($level < add($hole, 5)) {
+    return;
+}
+switch_int ($pipe) {
+    case 1 : %tol_pres_solved1 = 1;
+    case 2 : %tol_pres_solved2 = 1;
+    case 3 : %tol_pres_solved3 = 1;
+    case default : %tol_pres_solved4 = 1;
+}
+mes("Pipe <tostring($pipe)>: That pipe is now fixed.");
+if (%tol_pres_solved1 = 0 | %tol_pres_solved2 = 0 | %tol_pres_solved3 = 0 | %tol_pres_solved4 = 0) {
+    return;
+}
+%tol_pres_prog = 2;
+mes("The machine is working!");
+if_close;
+~mesbox("The machine is working!");
+~tol_machines_done;
+
+[proc,tol_pres_draw]
+~tol_pres_lever(tol_pressure_machine:tol_lever_layer01, tol_pressure_machine:tol_lever_layer01_down, %tol_lever1);
+~tol_pres_lever(tol_pressure_machine:tol_lever_layer02, tol_pressure_machine:tol_lever_layer02_down, %tol_lever2);
+~tol_pres_pipe1;
+~tol_pres_pipe2;
+~tol_pres_pipe3;
+~tol_pres_pipe4;
+
+[proc,tol_pres_pipe1]
+def_int $level = %tol_pres1_level;
+// The ball drops with each turn until it is in the hole.
+def_int $ball = add(3, min($level, 2));
+def_int $water = sub($level, 2);
+if ($ball = 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_3, true);
+}
+if ($ball = 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_4, true);
+}
+if ($ball = 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer1_5, true);
+}
+if ($water >= 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_1, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_1, true);
+}
+if ($water >= 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_2, true);
+}
+if ($water >= 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_3, true);
+}
+if ($water >= 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_4, true);
+}
+if ($water >= 1) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer1_5, true);
+}
+if ($level >= 2) {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer01, false);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer01, true);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer01, true);
+} else {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer01, true);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer01, false);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer01, false);
+}
+
+[proc,tol_pres_pipe2]
+def_int $level = %tol_pres2_level;
+// The ball drops with each turn until it is in the hole.
+def_int $ball = add(2, min($level, 2));
+def_int $water = sub($level, 2);
+if ($ball = 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_2, true);
+}
+if ($ball = 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_3, true);
+}
+if ($ball = 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_4, true);
+}
+if ($ball = 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer2_5, true);
+}
+if ($water >= 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_1, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_1, true);
+}
+if ($water >= 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_2, true);
+}
+if ($water >= 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_3, true);
+}
+if ($water >= 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_4, true);
+}
+if ($water >= 1) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer2_5, true);
+}
+if ($level >= 2) {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer02, false);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer02, true);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer02, true);
+} else {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer02, true);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer02, false);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer02, false);
+}
+
+[proc,tol_pres_pipe3]
+def_int $level = %tol_pres3_level;
+// The ball drops with each turn until it is in the hole.
+def_int $ball = add(3, min($level, 1));
+def_int $water = sub($level, 1);
+if ($ball = 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_3, true);
+}
+if ($ball = 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_4, true);
+}
+if ($ball = 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer3_5, true);
+}
+if ($water >= 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_1, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_1, true);
+}
+if ($water >= 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_2, true);
+}
+if ($water >= 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_3, true);
+}
+if ($water >= 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_4, true);
+}
+if ($water >= 1) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer3_5, true);
+}
+if ($level >= 1) {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer03, false);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer03, true);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer03, true);
+} else {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer03, true);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer03, false);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer03, false);
+}
+
+[proc,tol_pres_pipe4]
+def_int $level = %tol_pres4_level;
+// The ball drops with each turn until it is in the hole.
+def_int $ball = add(2, min($level, 1));
+def_int $water = sub($level, 1);
+if ($ball = 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_2, true);
+}
+if ($ball = 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_3, true);
+}
+if ($ball = 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_4, true);
+}
+if ($ball = 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_filled_ball_layer4_5, true);
+}
+if ($water >= 5) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_1, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_1, true);
+}
+if ($water >= 4) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_2, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_2, true);
+}
+if ($water >= 3) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_3, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_3, true);
+}
+if ($water >= 2) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_4, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_4, true);
+}
+if ($water >= 1) {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_5, false);
+} else {
+    if_sethide(tol_pressure_machine:tol_waterlevel_layer4_5, true);
+}
+if ($level >= 1) {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer04, false);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer04, true);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer04, true);
+} else {
+    if_sethide(tol_pressure_machine:tol_leakstopper_layer04, true);
+    if_sethide(tol_pressure_machine:tol_leakflow_layer04, false);
+    if_sethide(tol_pressure_machine:tol_leak_blackhole_layer04, false);
+}
+
+// A lever is drawn twice: shows the up or the down one.
+[proc,tol_pres_lever](component $up, component $down, int $lever)
+if ($lever = 0) {
+    if_sethide($up, false);
+    if_sethide($down, true);
+} else {
+    if_sethide($up, true);
+    if_sethide($down, false);
+}
