@@ -33,7 +33,6 @@ inv_add(inv, fd_silver_pot_blessed, 1);
 mes("You pour the blood from the pot onto the tomb.");
 npc_add($spot, dessous, ^desert_dessous_stays);
 %npc_attacking_uid = uid;
-npc_settimer(1);
 npc_setmode(opplayer2);
 
 [opnpc2,dessous]
@@ -50,7 +49,8 @@ if (%fdvw_subquest ! ^desert_blood_agreed & %fdvw_subquest ! ^desert_blood_asked
 }
 @player_combat_start_ap;
 
-// He follows a foe who keeps away from him, and on the third time goes back to his tomb.
+// He follows a foe who keeps away from him, and on the third time goes back to his tomb. The
+// timer is on his config: a mode reset would drop one set by script.
 [ai_timer,dessous]
 if (finduid(%npc_attacking_uid) = false) {
     npc_del;
