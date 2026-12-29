@@ -1,0 +1,108 @@
+// Watering, plant cure and paying a gardener to watch an allotment. No source
+// gives 2011's lines for watering, curing or disease: nothing is said.
+
+[label,farming_water]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_boolean $growing = false;
+if (~farming_veg_index(loc_type) < 0) {
+    // Flowers: four growing stages from 8, 13, 18, 23 and 28.
+    if ($value >= 8 & $value <= 31) {
+        if (modulo(calc($value - 8), 5) < 4) {
+            $growing = true;
+        }
+    }
+} else if ($value < ^farming_state & ~farming_veg_crop($value) > 0 & ~farming_veg_grown($value) = false) {
+    $growing = true;
+}
+if ($growing = false) {
+    return;
+}
+@farming_pour;
+
+// The can loses a charge and the patch is watered.
+[label,farming_pour]
+def_int $value = ~farming_patch_value(loc_type);
+def_obj $can = watering_can_0;
+switch_obj (last_useitem) {
+    case watering_can_2 : $can = watering_can_1;
+    case watering_can_3 : $can = watering_can_2;
+    case watering_can_4 : $can = watering_can_3;
+    case watering_can_5 : $can = watering_can_4;
+    case watering_can_6 : $can = watering_can_5;
+    case watering_can_7 : $can = watering_can_6;
+    case watering_can_8 : $can = watering_can_7;
+}
+def_int $slot = last_useslot;
+anim(farming_watering, 0);
+// STAND-IN: watering time, 3 ticks.
+sound_synth(farming_watering, 1, 0);
+p_delay(2);
+inv_setslot(inv, $slot, $can, 1);
+~farming_set_patch(loc_type, calc($value + ^farming_watered * ^farming_state));
+
+[label,farming_cure]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+if (divide($value, ^farming_state) ! ^farming_diseased) {
+    return;
+}
+def_int $slot = last_useslot;
+anim(farming_plant_cure, 0);
+// STAND-IN: curing time, 3 ticks, and the empty vial left behind.
+sound_synth(farming_plantcure, 1, 0);
+p_delay(2);
+inv_setslot(inv, $slot, vial_empty, 1);
+~farming_set_patch(loc_type, calc($value - ^farming_diseased * ^farming_state));
+
+// The cache's "Pay" ops name each gardener's two patches.
+[opnpc3,elstan] @farming_pay(farming_veg_patch_1);
+[opnpc4,elstan] @farming_pay(farming_veg_patch_2);
+[opnpc3,dantaera] @farming_pay(farming_veg_patch_3);
+[opnpc4,dantaera] @farming_pay(farming_veg_patch_4);
+[opnpc3,kragen] @farming_pay(farming_veg_patch_5);
+[opnpc4,kragen] @farming_pay(farming_veg_patch_6);
+[opnpc3,lyra] @farming_pay(farming_veg_patch_7);
+[opnpc4,lyra] @farming_pay(farming_veg_patch_8);
+
+// Payments: 2009 Knowledge Base 1881 and 2011 wiki, Seed (rev 4293090).
+[proc,farming_veg_payment](int $crop)(obj, int)
+switch_int ($crop) {
+    case 6 : return(bucket_compost, 2);
+    case 13 : return(sack_potato_10, 1);
+    case 20 : return(sack_onion_10, 1);
+    case 27 : return(sack_cabbage_10, 2);
+    case 34 : return(jute_fibre, 10);
+    case 43 : return(basket_apple_5, 1);
+}
+return(curry_leaf, 10);
+
+// A missing payment, a patch already paid for or nothing growing: no sourced
+// line, so nothing is said.
+[label,farming_pay](loc $patch)
+~farming_grow;
+def_int $index = ~farming_veg_index($patch);
+def_int $value = ~farming_patch_value($patch);
+def_int $crop = ~farming_veg_crop($value);
+if ($crop = 0 | divide($value, ^farming_state) >= ^farming_diseased | ~farming_veg_grown($value) = true) {
+    return;
+}
+if (testbit(%farming_veg_compost, calc(^farming_paid_bit + $index)) = ^true) {
+    return;
+}
+def_obj $payment;
+def_int $count;
+$payment, $count = ~farming_veg_payment($crop);
+// Notes are accepted; items are taken first (2011 wiki, Farming).
+if (inv_total(inv, $payment) < $count) {
+    $payment = oc_cert($payment);
+    if (inv_total(inv, $payment) < $count) {
+        return;
+    }
+}
+inv_del(inv, $payment, $count);
+%farming_veg_compost = setbit(%farming_veg_compost, calc(^farming_paid_bit + $index));
+// The line as a 2011-05-01 video shows it to a man; a woman's is unseen.
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you.");
+}

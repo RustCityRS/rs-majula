@@ -1,0 +1,373 @@
+// Hop patches: compost, plant, grow, harvest, clear and pay the gardener.
+// Levels, experience, payments and growth times: 2011 wiki, Seed (rev 4293090),
+// payments also 2009 Knowledge Base 1881. Watering: Knowledge Base 1875. The
+// varbit values are the patch locs' multiloc (all.loc). A crop is named here by
+// its seed's value. Flowers do not protect hops (2011 wiki, Farming).
+// No sourced line names a hop patch, so planting, composting, inspecting and
+// harvesting say nothing.
+
+[oploc1,farming_hops_patch_1] @farming_hop_op1;
+[oploc1,farming_hops_patch_2] @farming_hop_op1;
+[oploc1,farming_hops_patch_3] @farming_hop_op1;
+[oploc1,farming_hops_patch_4] @farming_hop_op1;
+
+[oploc2,farming_hops_patch_1] ~farming_grow;
+[oploc2,farming_hops_patch_2] ~farming_grow;
+[oploc2,farming_hops_patch_3] ~farming_grow;
+[oploc2,farming_hops_patch_4] ~farming_grow;
+
+[oploc4,farming_hops_patch_1] @skill_guide(farming, 1);
+[oploc4,farming_hops_patch_2] @skill_guide(farming, 1);
+[oploc4,farming_hops_patch_3] @skill_guide(farming, 1);
+[oploc4,farming_hops_patch_4] @skill_guide(farming, 1);
+
+[oplocu,farming_hops_patch_1] @farming_use_on_hops;
+[oplocu,farming_hops_patch_2] @farming_use_on_hops;
+[oplocu,farming_hops_patch_3] @farming_use_on_hops;
+[oplocu,farming_hops_patch_4] @farming_use_on_hops;
+
+[label,farming_use_on_hops]
+switch_obj (last_useitem) {
+    case rake : @farming_rake;
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_hop_clear;
+    case bucket_compost, bucket_supercompost : @farming_compost_hop;
+    case barley_seed, hammerstone_hop_seed, asgarnian_hop_seed, jute_seed, yanillian_hop_seed, krandorian_hop_seed, wildblood_hop_seed : @farming_plant_hop;
+    case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8 : @farming_water_hop;
+    case plant_cure : @farming_cure;
+    case default : ~displaymessage(^dm_default);
+}
+
+// The patch's place in farming_hops_patches; -1 for any other patch.
+[proc,farming_hop_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_hops_patch_1 : return(0);
+    case farming_hops_patch_2 : return(1);
+    case farming_hops_patch_3 : return(2);
+    case farming_hops_patch_4 : return(3);
+}
+return(-1);
+
+[proc,farming_hop_seed](obj $seed)(int)
+switch_obj ($seed) {
+    case hammerstone_hop_seed : return(4);
+    case asgarnian_hop_seed : return(11);
+    case yanillian_hop_seed : return(19);
+    case krandorian_hop_seed : return(28);
+    case wildblood_hop_seed : return(38);
+    case barley_seed : return(49);
+    case jute_seed : return(56);
+}
+return(0);
+
+// The crop a patch value belongs to, in any state; 0 for weeds.
+[proc,farming_hop_crop](int $patch_value)(int)
+def_int $value = modulo($patch_value, ^farming_state);
+if ($value < 4) {
+    return(0);
+}
+if ($value < 11) {
+    return(4);
+}
+if ($value < 19) {
+    return(11);
+}
+if ($value < 28) {
+    return(19);
+}
+if ($value < 38) {
+    return(28);
+}
+if ($value < 49) {
+    return(38);
+}
+if ($value < 56) {
+    return(49);
+}
+return(56);
+
+// (level, planting xp, harvest xp an item (tenths), ten-minute cycles, seeds).
+[proc,farming_hop_stats](int $crop)(int, int, int, int, int)
+switch_int ($crop) {
+    case 4 : return(4, 90, 100, 4, 4);
+    case 11 : return(8, 105, 120, 5, 4);
+    case 19 : return(16, 145, 160, 6, 4);
+    case 28 : return(21, 175, 195, 7, 4);
+    case 38 : return(28, 230, 260, 8, 4);
+    case 49 : return(3, 85, 95, 4, 4);
+    case 56 : return(13, 130, 145, 5, 3);
+}
+return(0, 0, 0, 0, 0);
+
+[proc,farming_hop_produce](int $crop)(obj)
+switch_int ($crop) {
+    case 11 : return(asgarnian_hops);
+    case 19 : return(yanillian_hops);
+    case 28 : return(krandorian_hops);
+    case 38 : return(wildblood_hops);
+    case 49 : return(barley);
+    case 56 : return(jute_fibre);
+}
+return(hammerstone_hops);
+
+// A fully grown crop holds any of its three fully grown values.
+[proc,farming_hop_grown](int $value)(boolean)
+def_int $crop = ~farming_hop_crop($value);
+if ($crop = 0 | $value >= ^farming_state) {
+    return(false);
+}
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $seeds;
+$level, $plant_xp, $harvest_xp, $cycles, $seeds = ~farming_hop_stats($crop);
+if (calc($value - $crop) >= $cycles) {
+    return(true);
+}
+return(false);
+
+// One ten-minute cycle at a time, up to the longest crop's eight and one more
+// for a diseased plant to die.
+[proc,farming_hop_advance](int $value, int $tens, int $patch)(int)
+def_int $new = $value;
+def_int $i = 0;
+while ($i < min($tens, 9)) {
+    $new = ~farming_hop_cycle($new, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_hop_cycle](int $value, int $patch)(int)
+def_int $crop = ~farming_hop_crop($value);
+def_int $state = divide($value, ^farming_state);
+if ($crop = 0 | $state = ^farming_dead | ~farming_hop_grown($value) = true) {
+    return($value);
+}
+// A diseased plant left untreated dies (2011 wiki, Farming rev 4299534).
+if ($state = ^farming_diseased) {
+    return(calc($value + ^farming_state));
+}
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $seeds;
+$level, $plant_xp, $harvest_xp, $cycles, $seeds = ~farming_hop_stats($crop);
+def_int $new = calc(modulo($value, ^farming_state) + 1);
+if (calc($new - $crop) >= $cycles) {
+    return($new);
+}
+// STAND-IN: watering stops disease for that cycle, as on the allotments.
+if ($state = ^farming_watered | testbit(%farming_hops_patches, calc(^farming_hop_paid_bit + $patch)) = ^true) {
+    return($new);
+}
+// STAND-IN: disease chance a cycle, the allotments' 65, 55 and 46 in 1000; no
+// source gives a hop patch's own.
+def_int $chance = 65;
+def_int $compost = ~farming_hop_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($new + ^farming_diseased * ^farming_state));
+}
+return($new);
+
+[proc,farming_hop_compost](int $patch)(int)
+return(getbit_range(%farming_hops_patches, calc($patch * 2), calc($patch * 2 + 1)));
+
+[proc,farming_hop_set_compost](int $patch, int $compost)
+%farming_hops_patches = setbit_range_toint(%farming_hops_patches, $compost, calc($patch * 2), calc($patch * 2 + 1));
+
+[proc,farming_hop_set_lives](int $patch, int $lives)
+def_int $bit = calc(^farming_hop_lives_bit + $patch * 4);
+%farming_hops_patches = setbit_range_toint(%farming_hops_patches, $lives, $bit, calc($bit + 3));
+
+// Back to bare, weeded soil.
+[proc,farming_hop_empty](loc $patch)
+def_int $index = ~farming_hop_index($patch);
+~farming_set_patch($patch, ^farming_weeded);
+~farming_hop_set_compost($index, 0);
+~farming_hop_set_lives($index, 0);
+%farming_hops_patches = clearbit(%farming_hops_patches, calc(^farming_hop_paid_bit + $index));
+
+[label,farming_hop_op1]
+~farming_grow;
+// Dead plants' op1 is Clear.
+if (divide(~farming_patch_value(loc_type), ^farming_state) = ^farming_dead) {
+    @farming_hop_clear;
+}
+if (~farming_hop_grown(~farming_patch_value(loc_type)) = true) {
+    @farming_harvest_hop;
+}
+@farming_rake;
+
+[label,farming_compost_hop]
+~farming_grow;
+def_int $patch = ~farming_hop_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_hop_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    ~farming_hop_set_compost($patch, 2);
+    stat_advance(farming, ^farming_supercompost_xp);
+    return;
+}
+~farming_hop_set_compost($patch, 1);
+stat_advance(farming, ^farming_compost_xp);
+
+[label,farming_plant_hop]
+~farming_grow;
+def_int $patch = ~farming_hop_index(loc_type);
+def_obj $seed = last_useitem;
+def_int $crop = ~farming_hop_seed($seed);
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $seeds;
+$level, $plant_xp, $harvest_xp, $cycles, $seeds = ~farming_hop_stats($crop);
+// No sourced lines for a missing level, dibber or seeds: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level) {
+    return;
+}
+if (inv_total(inv, dibber) < 1 | inv_total(inv, $seed) < $seeds) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $seed, $seeds);
+~farming_set_patch(loc_type, $crop);
+~farming_hop_set_lives($patch, 0);
+stat_advance(farming, $plant_xp);
+
+[label,farming_water_hop]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+if ($value >= ^farming_state | ~farming_hop_crop($value) = 0 | ~farming_hop_grown($value) = true) {
+    return;
+}
+@farming_pour;
+
+// One item a go; p_oploc keeps at it until the patch or the pack gives out.
+[label,farming_harvest_hop]
+if (inv_total(inv, spade) < 1) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: harvest animation and time, human_dig and 3 ticks a pick.
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 3);
+    anim(human_dig, 0);
+    p_oploc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(1);
+    return;
+}
+def_int $patch = ~farming_hop_index(loc_type);
+def_int $crop = ~farming_hop_crop(~farming_patch_value(loc_type));
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $seeds;
+$level, $plant_xp, $harvest_xp, $cycles, $seeds = ~farming_hop_stats($crop);
+def_int $bit = calc(^farming_hop_lives_bit + $patch * 4);
+def_int $lives = getbit_range(%farming_hops_patches, $bit, calc($bit + 3));
+if ($lives = 0) {
+    $lives = calc(^farming_lives + ~farming_hop_compost($patch));
+}
+inv_add(inv, ~farming_hop_produce($crop), 1);
+stat_advance(farming, $harvest_xp);
+// STAND-IN: chance to lose a life, the allotments'; hops yield 3 to 41 is all
+// the 2011 wiki gives. Magic secateurs raise the yield a tenth (Knowledge Base
+// 1885).
+def_int $chance = calc(400 - 2 * stat(farming));
+if (inv_total(worn, fairy_enchanted_secateurs) > 0) {
+    $chance = calc($chance * 10 / 11);
+}
+if (random(1000) < $chance) {
+    $lives = calc($lives - 1);
+}
+if ($lives = 0) {
+    ~farming_hop_empty(loc_type);
+    anim(null, 0);
+    return;
+}
+~farming_hop_set_lives($patch, $lives);
+%action_delay = calc(map_clock + 3);
+anim(human_dig, 0);
+p_oploc(1);
+
+[label,farming_hop_clear]
+~farming_grow;
+if (inv_total(inv, spade) < 1 | ~farming_hop_crop(~farming_patch_value(loc_type)) = 0) {
+    return;
+}
+anim(human_dig, 0);
+mes("You start digging the farming patch...");
+// STAND-IN: clearing time, 3 ticks.
+p_delay(2);
+~farming_hop_empty(loc_type);
+anim(null, 0);
+mes("You have successfully cleared this patch for new crops.");
+
+// The cache's "Pay" op on each patch's gardener.
+[opnpc3,francis] @farming_pay_hop(farming_hops_patch_2);
+[opnpc3,selena] @farming_pay_hop(farming_hops_patch_1);
+[opnpc3,vasquen] @farming_pay_hop(farming_hops_patch_3);
+[opnpc3,farming_gardener_hops_4] @farming_pay_hop(farming_hops_patch_4);
+
+[proc,farming_hop_payment](int $crop)(obj, int)
+switch_int ($crop) {
+    case 4 : return(marigold, 1);
+    case 11 : return(sack_onion_10, 1);
+    case 19 : return(basket_tomato_5, 1);
+    case 28 : return(sack_cabbage_10, 3);
+    case 38 : return(nasturtium, 1);
+    case 56 : return(barley_malt, 6);
+}
+return(bucket_compost, 3);
+
+// A missing payment, a patch already paid for or nothing growing: no sourced
+// line, so nothing is said.
+[label,farming_pay_hop](loc $patch)
+~farming_grow;
+def_int $index = ~farming_hop_index($patch);
+def_int $value = ~farming_patch_value($patch);
+def_int $crop = ~farming_hop_crop($value);
+if ($crop = 0 | divide($value, ^farming_state) >= ^farming_diseased | ~farming_hop_grown($value) = true) {
+    return;
+}
+if (testbit(%farming_hops_patches, calc(^farming_hop_paid_bit + $index)) = ^true) {
+    return;
+}
+def_obj $payment;
+def_int $count;
+$payment, $count = ~farming_hop_payment($crop);
+// Notes are accepted; items are taken first (2011 wiki, Farming).
+if (inv_total(inv, $payment) < $count) {
+    $payment = oc_cert($payment);
+    if (inv_total(inv, $payment) < $count) {
+        return;
+    }
+}
+inv_del(inv, $payment, $count);
+%farming_hops_patches = setbit(%farming_hops_patches, calc(^farming_hop_paid_bit + $index));
+// The line as a 2011-05-01 video shows it to a man; a woman's is unseen.
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you.");
+}
