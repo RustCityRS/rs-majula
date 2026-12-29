@@ -146,7 +146,8 @@ fn the_portal_wants_fifty_runecraft() {
         client.packets();
         skill(engine, pid, RUNECRAFT, 49, 49);
         portal(engine, &mut client, 3107, 3160);
-        assert_eq!(coord(engine, pid), tower, "49 is refused");
+        // The click walks them onto the portal's own tile.
+        assert_eq!(coord(engine, pid), (3107, 3160, 1), "49 is refused");
         // A boost counts.
         skill(engine, pid, RUNECRAFT, 49, 50);
         portal(engine, &mut client, 3107, 3160);
