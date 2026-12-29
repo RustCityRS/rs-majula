@@ -42,7 +42,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(1, 1, ~tutorial3_coord(0_57_77_18_35, $coord1), 5, ~tutorial3_coord(0_57_77_18_35, $coord1), 5, 0);
         cam_movealong(0, 0, 80, 50, 1, 0);
     case 106 :
-        ~tutorial3_fadeout(0x000000, 40, $component0);
+        ~tutorial3_fadeout(^black, 40, $component0);
     case 107 :
         cam_reset;
         ~tutorial3_fadein(25, $component0);

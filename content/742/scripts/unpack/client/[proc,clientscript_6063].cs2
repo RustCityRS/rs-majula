@@ -1,5 +1,5 @@
 // 6063
-[proc,clientscript_6063]()(any)
+[proc,clientscript_6063]()(int)
 switch_int (map_lang) {
     case 0 :
         return(10232);
@@ -10,3 +10,4 @@ switch_int (map_lang) {
     case 3 :
         return(10233);
 }
+return(-1);

@@ -9,7 +9,7 @@ if ($int1 = $int0) {
 } else {
     if_setcolour($component4, 0xff981f);
     if_setgraphic($component3, enum(int, graphic, enum_735, $int0));
-    if_setonmouseover($component2, "text_colour_swapper($component4, 0xffffff)");
+    if_setonmouseover($component2, "text_colour_swapper($component4, ^white)");
     if_setonmouseleave($component2, "text_colour_swapper($component4, 0xff981f)");
     if_setonclick($component2, "graphics_options_setwindowmode($int0, $int5, $int6, $int7, $int8)");
 }

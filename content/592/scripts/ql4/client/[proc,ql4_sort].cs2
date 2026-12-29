@@ -120,18 +120,18 @@ while ($int2 = 0 & $int21 < $int16 | $int2 = 1 & $int21 >= 0) {
                     cc_setop(3, "Set Objective");
                 }
                 if ($intarray1($int8) = 0) {
-                    cc_setcolour(0xff0000);
+                    cc_setcolour(^red);
                 } else if ($intarray1($int8) = 1) {
-                    cc_setcolour(0xffff00);
+                    cc_setcolour(^yellow);
                 } else {
-                    cc_setcolour(0x00ff00);
+                    cc_setcolour(^green);
                 }
                 if ($intarray0($int8) = $int24) {
                     if (struct_param($struct4, param_692) = 0) {
                     } else {
                         cc_setop(1, "Stop showing on map");
                     }
-                    cc_setcolour(0x00ffff);
+                    cc_setcolour(^cyan);
                 } else if (struct_param($struct4, param_692) = 0) {
                 } else {
                     cc_setop(1, "Show on map");

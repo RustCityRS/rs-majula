@@ -51,13 +51,13 @@ if (%tooltip_built ! 1) {
     cc_create($component2, ^iftype_rectangle, 1);
     cc_setsize($int7, $int8, ^setsize_abs, ^setsize_abs);
     cc_setfill(false);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_create($component2, ^iftype_text, 2);
     cc_setsize(calc($int4 - 6), $int8, ^setsize_abs, ^setsize_abs);
     cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
     cc_settext($string0);
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 16);
     cc_settextfont(p12_full);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     %tooltip_built = 1;
 }
