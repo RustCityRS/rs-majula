@@ -5,66 +5,70 @@
 // (configs/quest_golem.constant); the cache fixes only that the portal is shut below 5 and open
 // from 5 and that 10 is complete.
 
-// The clay golem (golem_golem is multi on golem_clay: 0-1 broken, 2-3 partially broken, 4 fixed).
-[opnpc1,golem_broken_golem]
-@golem_talk_broken;
+// The clay golem. The map spawns golem_golem, multi on golem_clay (0-1 broken, 2-3 damaged,
+// 4 fixed), and an op on a multi-npc runs the spawned type's script. That type has no name or
+// head, so its lines are said as the shown type.
+[opnpc1,golem_golem]
+if (%golem_clay < 4) @golem_talk_broken;
+@golem_talk_fixed;
 
-[opnpc1,golem_partially_broken_golem]
-@golem_talk_broken;
+[proc,golem_chat](string $line)
+facesquare(npc_coord);
+if (%golem_clay < 2) {
+    ~chatnpc_specific("Clay golem", golem_broken_golem, $line);
+} else if (%golem_clay < 4) {
+    ~chatnpc_specific("Damaged clay golem", golem_partially_broken_golem, $line);
+} else {
+    ~chatnpc_specific("Clay golem", golem_fixed_golem, $line);
+}
 
 [label,golem_talk_broken]
 if (%golem_a = ^golem_not_started) %golem_a = ^golem_started;
-~chatnpc("<p,sad>Damage... severe... task... incomplete...");
+~golem_chat("<p,sad>Damage... severe... task... incomplete...");
 def_int $option = ~p_choice2("Shall I try to repair you?", 1, "I'm not going to find a conversation here!", 2);
 if ($option = 1) {
     ~chatplayer("<p,quiz>Shall I try to repair you?");
-    ~chatnpc("<p,sad>Repairs... needed...");
+    ~golem_chat("<p,sad>Repairs... needed...");
     mes("It looks like you could repair the golem with four pieces of soft clay.");
 } else {
     ~chatplayer("<p,sad>I'm not going to find a conversation here!");
 }
 
-[opnpc1,golem_fixed_golem]
+[label,golem_talk_fixed]
 if (%golem_a = ^golem_complete) {
-    ~chatnpc("<p,neutral>Task complete! Thank you. Now my mind is at rest.");
+    ~golem_chat("<p,neutral>Task complete! Thank you. Now my mind is at rest.");
     return;
 }
 if (%golem_a < ^golem_repaired) %golem_a = ^golem_repaired;
 if (%golem_a = ^golem_repaired) {
-    ~chatnpc("<p,happy>Damage repaired... Thank you. My body and mind are fully healed. Now I must complete my task by defeating the great enemy.");
+    ~golem_chat("<p,happy>Damage repaired... Thank you. My body and mind are fully healed. Now I must complete my task by defeating the great enemy.");
     ~chatplayer("<p,quiz>What enemy?");
-    ~chatnpc("<p,neutral>A great demon. It broke through from its dimension to attack the city. The golem army was created to fight it. Many were destroyed, but we drove the demon back! The demon is still wounded. You must open the portal so that I can strike the final blow and complete my task.");
+    ~golem_chat("<p,neutral>A great demon. It broke through from its dimension to attack the city. The golem army was created to fight it. Many were destroyed, but we drove the demon back! The demon is still wounded. You must open the portal so that I can strike the final blow and complete my task.");
     %golem_a = ^golem_told_of_demon;
     return;
 }
 if (%golem_a >= ^golem_saw_demon) {
-    ~chatnpc("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
+    ~golem_chat("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
     ~chatplayer("<p,happy>It's okay, the demon is dead!");
-    ~chatnpc("<p,neutral>The demon must be defeated...");
+    ~golem_chat("<p,neutral>The demon must be defeated...");
     ~chatplayer("<p,neutral>No, you don't understand. I saw the demon's skeleton. It must have died of its wounds.");
-    ~chatnpc("<p,angry>Demon must be defeated! Task incomplete.");
+    ~golem_chat("<p,angry>Demon must be defeated! Task incomplete.");
     return;
 }
-~chatnpc("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
+~golem_chat("<p,neutral>My task is incomplete. You must open the portal so I can defeat the great demon.");
 def_int $option = ~p_choice2("How do I open the portal?", 1, "What makes you think you can defeat the demon?", 2);
 if ($option = 1) {
     ~chatplayer("<p,quiz>How do I open the portal?");
-    ~chatnpc("<p,neutral>The four statuettes in the temple must be turned to the correct pattern. I do not know the pattern. Golems are not permitted to open the portal.");
+    ~golem_chat("<p,neutral>The four statuettes in the temple must be turned to the correct pattern. I do not know the pattern. Golems are not permitted to open the portal.");
 } else {
     ~chatplayer("<p,quiz>What makes you think you can defeat the demon?");
-    ~chatnpc("<p,neutral>If not I, then who else? No living being can destroy the demon. That is why the golems were created in the first place. But the demon was badly wounded and elder-demons heal very slowly indeed. It was almost dead when it retreated to its own dimension. Now that I am repaired, I will be able to destroy it easily!");
+    ~golem_chat("<p,neutral>If not I, then who else? No living being can destroy the demon. That is why the golems were created in the first place. But the demon was badly wounded and elder-demons heal very slowly indeed. It was almost dead when it retreated to its own dimension. Now that I am repaired, I will be able to destroy it easily!");
 }
 ~chatplayer("<p,neutral>I'll get right on it.");
 
 // Soft clay on the golem, one piece a use (wiki: four pieces of soft clay; the four messages
 // are the Transcript's).
-[opnpcu,golem_broken_golem]
-@golem_use_on_golem;
-
-[opnpcu,golem_partially_broken_golem]
-@golem_use_on_golem;
-
-[opnpcu,golem_fixed_golem]
+[opnpcu,golem_golem]
 @golem_use_on_golem;
 
 [label,golem_use_on_golem]
@@ -104,7 +108,7 @@ switch_obj(last_useitem) {
         clearsofttimer(golem_head);
         %golem_head_open = 0;
         inv_del(inv, golem_program, 1);
-        ~chatnpc("<p,neutral>New instructions... Updating program... Task complete! Thank you. Now my mind is at rest.");
+        ~golem_chat("<p,neutral>New instructions... Updating program... Task complete! Thank you. Now my mind is at rest.");
         queue(golem_quest_complete, 0, 0);
     case default : ~displaymessage(^dm_default);
 }
