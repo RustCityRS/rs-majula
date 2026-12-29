@@ -185,7 +185,7 @@ pub struct ObjTypeRaw {
     pub cursor: [Option<TypeId>; 5],
     #[cfg(since_742)]
     pub icursor: [Option<TypeId>; 5],
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub quests: Option<Box<[TypeId]>>,
     #[cfg(since_647)]
     pub picksizeshift: u8,
@@ -372,7 +372,7 @@ impl CacheType for ObjTypeRaw {
             cursor: [None; 5],
             #[cfg(since_742)]
             icursor: [None; 5],
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             quests: None,
             #[cfg(since_647)]
             picksizeshift: 0,
@@ -510,7 +510,7 @@ impl CacheType for ObjTypeRaw {
             129 => self.icursor1 = Some((buf.g1(), read_id(buf))),
             #[cfg(all(since_530, before_742))]
             130 => self.icursor2 = Some((buf.g1(), read_id(buf))),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             132 => self.quests = Some(read_array(buf, read_id)),
             #[cfg(since_647)]
             134 => self.picksizeshift = buf.g1(),

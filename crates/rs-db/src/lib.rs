@@ -44,6 +44,7 @@ macro_rules! live {
 mod account;
 mod appeal;
 mod clan;
+mod dev_board;
 mod device;
 mod economy;
 mod email;
@@ -79,6 +80,12 @@ pub use clan::{
     ASSIGNABLE_RANKS, ClanEdit, ClanEdited, ClanFounded, ClanMember, ClanRecord, ClanSetting,
     ClanVar, MAX_CLAN_MEMBERS, RANK_ADMIN, RANK_DEPUTY_OWNER, RANK_OWNER, may_edit_clanmate,
     may_recruit,
+};
+pub use dev_board::{
+    DEV_AGENT_STATUSES, DEV_CATEGORIES, DEV_GENERAL, DEV_KINDS, DEV_MESSAGE_KINDS, DEV_STATES,
+    DEV_STATUSES, DEV_VERDICTS, DevAgent, DevAgentEdit, DevAuthor, DevGap, DevGapCount, DevGapEdit,
+    DevGapFilter, DevGapSaved, DevMessage, DevMessages, DevPosted, DevReview, DevTopic,
+    DevTopicEdit, NewDevMessage,
 };
 pub use device::{DeviceCheck, software_graphics};
 pub use economy::{

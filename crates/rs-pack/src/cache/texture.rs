@@ -1,4 +1,4 @@
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use std::array::from_fn;
 
 #[derive(Debug, Clone)]
@@ -7,11 +7,11 @@ pub struct TextureDef {
     pub connections: Vec<Vec<u8>>,
     pub color_op: u8,
     pub alpha_op: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub mod_op: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub trailing_material: Vec<u8>,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     pub material: [u8; 9],
 }
 
@@ -371,12 +371,12 @@ pub fn parse_texture(data: &[u8]) -> TextureDef {
 
     let color_op = read_u8(data, &mut pos);
     let alpha_op = read_u8(data, &mut pos);
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let mod_op = read_u8(data, &mut pos);
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let material = from_fn(|_| read_u8(data, &mut pos));
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let trailing_material = data[pos..].to_vec();
 
     TextureDef {
@@ -384,11 +384,11 @@ pub fn parse_texture(data: &[u8]) -> TextureDef {
         connections,
         color_op,
         alpha_op,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         mod_op,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         trailing_material,
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         material,
     }
 }
@@ -411,7 +411,7 @@ fn skip(data: &[u8], pos: &mut usize, n: usize) {
 }
 
 /// The material record after a texture's ops: each byte's key, and whether it is signed.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 pub(crate) const MATERIAL_FIELDS: [(&str, bool); 9] = [
     ("unknown0", false),
     ("unknown1", false),

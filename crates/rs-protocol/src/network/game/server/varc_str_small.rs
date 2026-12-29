@@ -9,7 +9,7 @@ use rs_ver::STRING_TERMINATOR;
 pub struct VarcStrSmall<'a> {
     pub id: u16,
     pub val: &'a str,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -17,7 +17,7 @@ impl VarcStrSmall<'_> {
     /// The frame size this packet would need for `val`: above 255 it does not fit, and the
     /// string goes as CLIENT_SETVARCSTR_LARGE instead.
     pub fn sizeof_str(val: &str) -> usize {
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         let header = size_of::<u16>() << 1;
         #[cfg(since_647)]
         let header = size_of::<u16>();
@@ -30,12 +30,20 @@ impl VarcStrSmall<'_> {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for VarcStrSmall<'_> {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.id);
         buf.p2_alt2(self.verify);
         buf.pjstr(self.val, STRING_TERMINATOR);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.verify);
+        buf.pjstr(self.val, STRING_TERMINATOR);
+        buf.p2_alt2(self.id);
     }
 
     fn sizeof(&self) -> usize {

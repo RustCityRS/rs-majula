@@ -1,0 +1,166 @@
+[login,_]
+mes("Welcome to RuneScape.")
+// register the timers that replenish stats (ported from rev-225);
+// hp is separate so rapid heal/restore can retune it independently
+settimer(stat_regen, 100);
+settimer(stat_boost_restore, 100);
+settimer(health_regen, 100);
+// 289's login hooks (login_logout/login.rs2), as their systems are ported.
+// Music: nothing plays yet, so the square's [mapzone] plays its track
+// (music.rs2). 289's %musicplay = 1 (Auto) went with 530's music player's
+// buttons; the song end and automatic unlocks start here instead.
+%currentsong = null;
+softtimer(music_end, 1);
+~music_unlock_automatic;
+~thieving_stall_timers_login;
+~sa_login;
+// random event timer
+settimer(general_macro_events, 500);
+// for logout out during a general macro event, they respawn when you log back in
+// queue:
+// - https://youtu.be/T0ulsgorBkY?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT
+// - https://youtu.be/HwGAzcmvF9k?list=PLn23LiLYLb1Y3P9S9qZbijcJihiD416jT
+// npc spawns only after interface is closed
+queue(macro_event_login, 0, 0);
+// so antifire persists after logging back in
+~set_antifire_login;
+// run mode is saved (option_run is scope=perm from 530), and the engine starts every login walking
+p_run(%option_run);
+~open_game_frame()
+~login_finish()
+// A new character starts where the engine spawns it, on Tutorial Island, as 289's do.
+if (%tutorial < ^tutorial_complete & ~in_tutorial_island(coord) = true) {
+    @start_tutorial;
+}
+
+[proc,login_finish]()
+cam_reset
+set_player_op(null, 2, ^false);
+set_player_op("Follow", 3, ^false);
+set_player_op("Trade with", 4, ^false);
+set_player_op(null, 5, ^false);
+
+[proc,open_game_frame]()
+if (getwindowmode < 2) {
+    if_opentop(toplevel)
+} else {
+    if_opentop(toplevel_fullscreen)
+}
+~initalltabs()
+~initorbs()
+
+[proc,initorbs]()
+// Client script 1364 checks varbit 4280 before showing the familiar orb.
+def_int $animallore = ^false;
+if (map_members = ^true) {
+    $animallore = ^true;
+    %lore_lore_available = ^true;
+}
+
+if (getwindowmode < 2) {
+    if_opensub(topstat_hitpoints, toplevel:topstat_hitpoints)
+    if_opensub(topstat_prayer, toplevel:topstat_prayer)
+    if_opensub(topstat_run, toplevel:topstat_run)
+    if ($animallore = ^true) {
+        if_opensub(topstat_lore, toplevel:topstat_lore)
+    }
+    if_opensub(filterbuttons, toplevel:filterbuttons)
+    if_opensub(chattop, toplevel:chattop)
+    if_opensub(pmchat, toplevel:pmchat)
+    if_opensub(statusicons, toplevel:statusicons)
+} else {
+    if_opensub(topstat_hitpoints, toplevel_fullscreen:topstat_hitpoints)
+    if_opensub(topstat_prayer, toplevel_fullscreen:topstat_prayer)
+    if_opensub(topstat_run, toplevel_fullscreen:topstat_run)
+    if ($animallore = ^true) {
+        if_opensub(topstat_lore, toplevel_fullscreen:topstat_lore)
+    }
+    if_opensub(filterbuttons, toplevel_fullscreen:filterbuttons)
+    if_opensub(chattop, toplevel_fullscreen:chattop)
+    if_opensub(pmchat, toplevel_fullscreen:pmchat)
+    if_opensub(statusicons, toplevel_fullscreen:statusicons)
+}
+
+if_opensub(chatdefault, chattop:chatdefault)
+
+// The prayer book checks varc 181 when creating its buttons.
+%prayer_custom_view_client = false
+%topstat_prayer_button_client = false
+
+[proc,initalltabs]()
+inv_transmit(inv, inventory:inv)
+inv_transmit(worn, wornitems:hat_container)
+
+// Client script 8 maps the sixteen tabs and the logout button to both layouts.
+// The familiar panel (side95) opens separately when a familiar is active.
+if (getwindowmode < 2) {
+    if_opensub(combat_side, toplevel:side0)
+    if_opensub(stats, toplevel:side1)
+    if_opensub(questlist_v4, toplevel:side2)
+    if_opensub(interface_259, toplevel:side3)
+    if_opensub(inventory, toplevel:side4)
+    if_opensub(wornitems, toplevel:side5)
+    if_opensub(prayer, toplevel:side6)
+    if_opensub(magic, toplevel:side7)
+    if_opensub(interface_891, toplevel:side8)
+    if_opensub(friends2, toplevel:side9)
+    if_opensub(interface_551, toplevel:side10)
+    if_opensub(interface_589, toplevel:side11)
+    if_opensub(options, toplevel:side12)
+    if_opensub(emotes, toplevel:side13)
+    if_opensub(music_v3, toplevel:side14)
+    if_opensub(notes, toplevel:side15)
+    if_opensub(logout, toplevel:side99)
+} else {
+    if_opensub(combat_side, toplevel_fullscreen:side0)
+    if_opensub(stats, toplevel_fullscreen:side1)
+    if_opensub(questlist_v4, toplevel_fullscreen:side2)
+    if_opensub(interface_259, toplevel_fullscreen:side3)
+    if_opensub(inventory, toplevel_fullscreen:side4)
+    if_opensub(wornitems, toplevel_fullscreen:side5)
+    if_opensub(prayer, toplevel_fullscreen:side6)
+    if_opensub(magic, toplevel_fullscreen:side7)
+    if_opensub(interface_891, toplevel_fullscreen:side8)
+    if_opensub(friends2, toplevel_fullscreen:side9)
+    if_opensub(interface_551, toplevel_fullscreen:side10)
+    if_opensub(interface_589, toplevel_fullscreen:side11)
+    if_opensub(options, toplevel_fullscreen:side12)
+    if_opensub(emotes, toplevel_fullscreen:side13)
+    if_opensub(music_v3, toplevel_fullscreen:side14)
+    if_opensub(notes, toplevel_fullscreen:side15)
+    if_opensub(logout, toplevel_fullscreen:side99)
+}
+
+~inventory_events;
+~combat_events;
+~questlist_events;
+~prayer_events;
+~music_events;
+~update_all(inv_getobj(worn, ^wearpos_rhand));
+
+[proc,inventory_events]
+// Opening a tab clears its previous events. Inventory script 1613 creates
+// the 28 item slots first and then their drop targets.
+def_int $inv_ops = or(or(or(^if_op1, ^if_op2), or(^if_op3, ^if_op7)), or(^if_op8, ^if_op10));
+def_int $inv_useon = or(or(^useon_grounditem, ^useon_npc), or(or(^useon_loc, ^useon_player), ^useon_component));
+if_setevents(inventory:inv, 0, 27, $inv_ops, $inv_useon, 1, true, true)
+if_setevents(inventory:inv, 28, 55, ^no_op, ^no_op, 0, true, false)
+
+[proc,combat_events]
+if_setevents(combat_side:button1, -1, -1, ^if_op1, 0, 0, false, false)
+if_setevents(combat_side:button2, -1, -1, ^if_op1, 0, 0, false, false)
+if_setevents(combat_side:button3, -1, -1, ^if_op1, 0, 0, false, false)
+if_setevents(combat_side:button4, -1, -1, ^if_op1, 0, 0, false, false)
+
+[proc,questlist_events]
+// Enum 2252 assigns quest rows through 165. The quest archive totals 292 points.
+if_setevents(questlist_v4:quests, 0, 165, ^if_op1, 0, 0, false, false)
+%qp_total = 292;
+~update_questlist;
+
+[proc,prayer_events]
+if_setevents(prayer:prayer_buttons, 0, 26, ^if_op1, 0, 0, false, false)
+
+[proc,music_events]
+// Script 828 draws two children for each of the 768 music entries.
+if_setevents(music_v3:jukebox, 0, 1535, or(^if_op1, ^if_op2), 0, 0, false, false)

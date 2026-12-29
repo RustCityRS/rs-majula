@@ -130,90 +130,47 @@ pub struct UpdateInvFull {
     pub slots: Vec<Option<InvItem>>,
 }
 
-#[cfg(rev = "530")]
+#[cfg(since_530)]
 impl ServerProtMessage for UpdateInvFull {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "530")]
         buf.p4(if self.other { OTHER } else { self.com });
         buf.p2(self.inv_id.g2());
-        buf.p2(self.capacity);
-        for slot in &self.slots {
-            match slot {
-                Some(item) => {
-                    if item.count >= 255 {
-                        buf.p1_alt3(255);
-                        buf.p4(item.count as i32);
-                    } else {
-                        buf.p1_alt3(item.count as u8);
-                    }
-                    buf.p2(item.id.g2() + 1);
-                }
-                None => {
-                    buf.p1_alt3(0);
-                    buf.p2(0);
-                }
-            }
-        }
-    }
-
-    fn sizeof(&self) -> usize {
-        size_of_val(&self.com)
-            + size_of::<u16>()
-            + size_of_val(&self.capacity)
-            + self
-                .slots
-                .iter()
-                .map(|slot| match slot {
-                    Some(item) if item.count >= 255 => 7,
-                    _ => 3,
-                })
-                .sum::<usize>()
-    }
-}
-
-#[cfg(since_647)]
-impl ServerProtMessage for UpdateInvFull {
-    fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.inv_id.g2());
+        #[cfg(since_592)]
         buf.p1(self.other as u8);
         buf.p2(self.capacity);
         for slot in &self.slots {
-            match slot {
-                Some(item) => {
-                    if item.count >= 255 {
-                        buf.p1(255);
-                        #[cfg(rev = "647")]
-                        buf.p4_alt1(item.count as i32);
-                        #[cfg(rev = "742")]
-                        buf.p4(item.count as i32);
-                    } else {
-                        buf.p1(item.count as u8);
-                    }
-                    let id_plus_one = item.id.g2() + 1;
-                    #[cfg(rev = "647")]
-                    {
-                        buf.p1((id_plus_one >> 8) as u8);
-                        buf.p1_alt1(id_plus_one as u8);
-                    }
-                    #[cfg(rev = "742")]
-                    buf.p2_alt3(id_plus_one);
-                }
-                None => {
-                    buf.p1(0);
-                    #[cfg(rev = "647")]
-                    {
-                        buf.p1(0);
-                        buf.p1_alt1(0);
-                    }
-                    #[cfg(rev = "742")]
-                    buf.p2_alt3(0);
-                }
+            let (count, id) = match slot {
+                Some(item) => (item.count, item.id.g2() + 1),
+                None => (0, 0),
+            };
+            let byte = count.min(u8::MAX as u32) as u8;
+            #[cfg(before_647)]
+            buf.p1_alt3(byte);
+            #[cfg(since_647)]
+            buf.p1(byte);
+            if byte == u8::MAX {
+                #[cfg(any(rev = "530", rev = "742"))]
+                buf.p4(count as i32);
+                #[cfg(all(since_592, before_742))]
+                buf.p4_alt1(count as i32);
             }
+            #[cfg(before_647)]
+            buf.p2(id);
+            #[cfg(rev = "647")]
+            buf.p2_alt2(id);
+            #[cfg(rev = "742")]
+            buf.p2_alt3(id);
         }
     }
 
     fn sizeof(&self) -> usize {
-        size_of::<u16>()
-            + size_of_val(&self.other)
+        #[cfg(rev = "530")]
+        let header = size_of_val(&self.com);
+        #[cfg(since_592)]
+        let header = size_of_val(&self.other);
+        header
+            + size_of::<u16>()
             + size_of_val(&self.capacity)
             + self
                 .slots

@@ -34,18 +34,18 @@ impl ClientProtMessage for OpLocT {
 
 #[cfg(since_530)]
 #[cfg_attr(rev = "530", client_prot(Fixed(12), UserEvent))]
-#[cfg_attr(rev = "647", client_prot(Fixed(15), UserEvent))]
+#[cfg_attr(all(since_592, before_742), client_prot(Fixed(15), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(17), UserEvent))]
 #[derive(Debug)]
 pub struct OpLocT {
     pub loc: TypeId,
     pub x: u16,
     pub z: u16,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj: TypeId,
     pub slot: u16,
     pub com: i32,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub ctrl: bool,
 }
 
@@ -80,6 +80,28 @@ impl ClientProtEncode for OpLocT {
     }
 }
 
+#[cfg(rev = "592")]
+impl ClientProtMessage for OpLocT {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let x = buf.g2_alt2();
+        let com = buf.g4_alt3();
+        let slot = buf.g2_alt2();
+        let obj = TypeId::from_g2(buf.g2_alt2());
+        let ctrl = buf.g1_alt2() != 0;
+        let z = buf.g2();
+        let loc = TypeId::from_g2(buf.g2_alt3());
+        OpLocT {
+            loc,
+            x,
+            z,
+            obj,
+            slot,
+            com,
+            ctrl,
+        }
+    }
+}
+
 #[cfg(rev = "647")]
 impl ClientProtMessage for OpLocT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
@@ -99,6 +121,21 @@ impl ClientProtMessage for OpLocT {
             com,
             ctrl,
         }
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtEncode for OpLocT {
+    const PROT: ClientProt = ClientProt::OpLocT;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.x);
+        buf.p4_alt3(self.com);
+        buf.p2_alt2(self.slot);
+        buf.p2_alt2(self.obj.g2());
+        buf.p1_alt2(self.ctrl as u8);
+        buf.p2(self.z);
+        buf.p2_alt3(self.loc.g2());
     }
 }
 

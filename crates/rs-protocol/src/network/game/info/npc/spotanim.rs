@@ -3,7 +3,7 @@ use rs_io::Packet;
 use rs_ver::TypeId;
 
 /// Type 0 and label 15: the spotanim isn't attached to a model point.
-#[cfg(since_647)]
+#[cfg(since_592)]
 const UNATTACHED: u8 = 15 << 3;
 
 pub struct NpcInfoSpotAnim {
@@ -36,11 +36,17 @@ impl InfoMessage for NpcInfoSpotAnim {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl InfoMessage for NpcInfoSpotAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
+        #[cfg(rev = "592")]
+        buf.p2_alt2(self.spotanim.g2());
+        #[cfg(since_647)]
         buf.p2_alt3(self.spotanim.g2());
         buf.p4_alt3(((self.height as i32) << 16) | self.delay as i32);
+        #[cfg(rev = "592")]
+        buf.p1_alt3(UNATTACHED);
+        #[cfg(since_647)]
         buf.p1_alt1(UNATTACHED);
     }
 

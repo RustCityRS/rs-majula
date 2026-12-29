@@ -29,7 +29,7 @@ use rs_io::Packet;
 use rs_protocol::network::game::client::ClientProtEncode;
 use rs_protocol::network::game::client::apcoordt::ApCoordT;
 use rs_protocol::network::game::client::client_cheat::ClientCheat;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::if_button::IfButton;
 use rs_protocol::network::game::client::if_button1::IfButton1;
 use rs_protocol::network::game::client::if_button2::IfButton2;
@@ -43,28 +43,28 @@ use rs_protocol::network::game::client::if_button9::IfButton9;
 use rs_protocol::network::game::client::if_button10::IfButton10;
 use rs_protocol::network::game::client::if_buttond::IfButtonD;
 use rs_protocol::network::game::client::if_buttont::IfButtonT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::inv_buttond::InvButtonD;
 use rs_protocol::network::game::client::move_gameclick::MoveGameClick;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheld1::OpHeld1;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheld2::OpHeld2;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheld3::OpHeld3;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheld4::OpHeld4;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheld5::OpHeld5;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheldt::OpHeldT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_protocol::network::game::client::oploc1::OpLoc1;
 use rs_protocol::network::game::client::oploc2::OpLoc2;
 use rs_protocol::network::game::client::oploc3::OpLoc3;
 use rs_protocol::network::game::client::oploct::OpLocT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::oplocu::OpLocU;
 use rs_protocol::network::game::client::opnpc1::OpNpc1;
 use rs_protocol::network::game::client::opnpc2::OpNpc2;
@@ -72,16 +72,16 @@ use rs_protocol::network::game::client::opnpc3::OpNpc3;
 use rs_protocol::network::game::client::opnpc4::OpNpc4;
 use rs_protocol::network::game::client::opnpc5::OpNpc5;
 use rs_protocol::network::game::client::opnpct::OpNpcT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opnpcu::OpNpcU;
 use rs_protocol::network::game::client::opobj3::OpObj3;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opobj6::OpObj6;
 use rs_protocol::network::game::client::opobjt::OpObjT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opobju::OpObjU;
 use rs_protocol::network::game::client::opplayer1::OpPlayer1;
-#[cfg(all(since_647, before_742))]
+#[cfg(all(since_592, before_742))]
 use rs_protocol::network::game::client::opplayer2::OpPlayer2;
 use rs_protocol::network::game::client::opplayer4::OpPlayer4;
 use rs_protocol::network::game::client::opplayer6::OpPlayer6;
@@ -92,9 +92,9 @@ use rs_protocol::network::game::client::opplayer9::OpPlayer9;
 #[cfg(since_647)]
 use rs_protocol::network::game::client::opplayer10::OpPlayer10;
 use rs_protocol::network::game::client::opplayert::OpPlayerT;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client::opplayeru::OpPlayerU;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::pack_coord;
 use rs_protocol::network::game::client::resume_p_countdialog::ResumePCountDialog;
 use rs_protocol::network::game::client::resume_pause_button::ResumePauseButton;
@@ -129,7 +129,7 @@ use tokio::sync::mpsc::{Sender, UnboundedReceiver};
 const SEED: [u32; 4] = [0; 4];
 
 /// Rev-530 client (`rg.i`) lengths by opcode: -1 is var-byte, -2 is var-short.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 const SERVER_PROT_SIZES: [i8; 256] = [
     -1, 0, 8, 0, 2, 0, 0, 0, 0, 12, 0, 1, 0, 3, 7, 0, 15, 6, 0, 0, 4, 7, -2, -1, 2, 0, 2, 8, 0, 0,
     0, 0, -2, 5, 0, 0, 8, 3, 6, 0, 0, 0, -1, 0, -1, 0, 0, 6, -2, 0, 12, 0, 0, 0, -1, -2, 10, 0, 0,
@@ -140,6 +140,15 @@ const SERVER_PROT_SIZES: [i8; 256] = [
     0, 4, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 2, 1, 0, 0, 2, -1, 1, 0, 0, 0, 0, 14, 0, 0, 0, 0, 10, 5,
     0, 0, 0, 0, 0, -2, 0, 0, 9, 0, 0, 8, 0, 0, 0, 0, -2, 6, 0, 0, 0, -2, 0, 3, 0, 1, 7, 0, 0, 0, 0,
     3, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 3, 0, 0,
+];
+
+/// Rev-592 client lengths by opcode from Lazarus class_32.
+#[cfg(rev = "592")]
+const SERVER_PROT_SIZES: [i8; 110] = [
+    28, -2, -2, -1, -1, 8, 11, 0, -2, 6, 12, -2, 5, -2, 3, 8, -1, 0, 1, 6, 12, 6, 9, 8, 6, -1, -1,
+    -2, 3, 1, 3, 18, -2, 0, 16, -2, 12, 8, 1, 8, 3, 7, -1, 3, 6, 2, -1, 20, 3, 4, 3, 14, 8, -1, -2,
+    2, 4, 15, -1, -2, -1, 5, 8, 4, 10, 2, 0, 10, 5, -1, 4, 6, 6, 12, -1, 14, 7, -2, 2, 6, 7, -2,
+    12, 3, 2, 6, 8, -1, -1, 8, 12, -1, 2, 8, 0, -2, 2, -2, -1, 7, 6, -1, 5, 6, 6, -2, 10, -1, 8, 0,
 ];
 
 /// Rev-647 `ServerProt.java` lengths by opcode: -1 is var-byte, -2 is var-short.
@@ -216,7 +225,7 @@ impl HarnessClient {
     /// Every packet the engine has flushed since the last call -- the
     /// session's only reader, since each read advances the ISAAC mirror -- as
     /// `(opcode, payload)`, read the way the client reads them: the opcode
-    /// unmasked with ISAAC (one byte on 530, a 1- or 2-byte smart from 647),
+    /// unmasked with ISAAC (one byte on 530, a 1- or 2-byte smart from 592),
     /// framed by the client's own size for that opcode.
     ///
     /// # Panics
@@ -231,9 +240,9 @@ impl HarnessClient {
             while pos < chunk.len() {
                 let b0 = chunk[pos].wrapping_sub(self.out_isaac.take_next_value() as u8);
                 pos += 1;
-                #[cfg(all(since_530, before_647))]
+                #[cfg(rev = "530")]
                 let opcode = b0 as u16;
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 let opcode = if b0 < 128 {
                     b0 as u16
                 } else {
@@ -266,7 +275,7 @@ impl HarnessClient {
     }
 
     /// The text of every MESSAGE_GAME among `packets`, as the client reads it:
-    /// `gsmart type; g4; g1 flags; [names]; gjstr text` on 647, and `gjstr
+    /// `gsmart type; g4; g1 flags; [names]; gjstr text` from 592, and `gjstr
     /// text` with type 0 on 530.
     ///
     /// Leaves out the VM's debug-build report of a slow script ("Warning [cpu
@@ -278,9 +287,9 @@ impl HarnessClient {
             .iter()
             .filter(|(op, _)| *op == opcode)
             .map(|(_, p)| {
-                #[cfg(all(since_530, before_647))]
+                #[cfg(rev = "530")]
                 let (kind, pos) = (0, 0);
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 let (kind, pos) = {
                     let mut pos = 0;
                     let kind = if p[0] < 128 {
@@ -343,12 +352,12 @@ impl HarnessClient {
 
 /// 530's backpack, `inventory:inv`, is an if1 inventory: its client sends an
 /// obj's held ops (OPHELD), its uses (OPHELDU, OP*U) and its drags
-/// (INV_BUTTOND) for it, where 647 sends the IF_BUTTON family.
-#[cfg(all(since_530, before_647))]
+/// (INV_BUTTOND) for it, where 592 sends the IF_BUTTON family.
+#[cfg(rev = "530")]
 const IF1_BACKPACK: i32 = 149 << 16;
 
 /// Client messages as each rev's client writes them. The tests name what the
-/// player did; the rev's own fields (647's `ctrl`, the held obj of a targeted
+/// player did; the rev's own fields (592's `ctrl`, the held obj of a targeted
 /// op) are filled in the way an ordinary click fills them.
 impl HarnessClient {
     /// Sends `msg` the way the client writes it.
@@ -365,14 +374,14 @@ impl HarnessClient {
                 x,
                 z,
                 loc,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             2 => self.send_msg(&OpLoc2 {
                 x,
                 z,
                 loc,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             3 => self.send_msg(&OpLoc3 {
@@ -388,7 +397,7 @@ impl HarnessClient {
 
     /// OPLOCT: the component `com` (slot `slot`, holding `obj`) used on `loc`.
     pub fn op_loc_t(&mut self, x: u16, z: u16, loc: TypeId, com: i32, slot: u16, obj: TypeId) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpLocU {
                 x,
@@ -399,17 +408,17 @@ impl HarnessClient {
                 com,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = obj;
         self.send_msg(&OpLocT {
             loc,
             x,
             z,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             slot,
             com,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ctrl: false,
         });
     }
@@ -419,27 +428,27 @@ impl HarnessClient {
         match op {
             1 => self.send_msg(&OpNpc1 {
                 nid,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             2 => self.send_msg(&OpNpc2 {
                 nid,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             3 => self.send_msg(&OpNpc3 {
                 nid,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             4 => self.send_msg(&OpNpc4 {
                 nid,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             5 => self.send_msg(&OpNpc5 {
                 nid,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             _ => panic!("the harness has no OPNPC{op}"),
@@ -448,7 +457,7 @@ impl HarnessClient {
 
     /// OPNPCT: the component `com` (slot `slot`, holding `obj`) used on npc `nid`.
     pub fn op_npc_t(&mut self, nid: Nid, com: i32, slot: u16, obj: TypeId) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpNpcU {
                 nid,
@@ -457,15 +466,15 @@ impl HarnessClient {
                 com,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = obj;
         self.send_msg(&OpNpcT {
             nid,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             slot,
             com,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ctrl: false,
         });
     }
@@ -477,7 +486,7 @@ impl HarnessClient {
                 x,
                 z,
                 obj,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             _ => panic!("the harness has no OPOBJ{op}"),
@@ -487,7 +496,7 @@ impl HarnessClient {
     /// OPOBJT: the component `com` (slot `slot`, holding `held`) used on the
     /// ground obj `obj` at (`x`, `z`).
     pub fn op_obj_t(&mut self, x: u16, z: u16, obj: TypeId, com: i32, slot: u16, held: TypeId) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpObjU {
                 x,
@@ -498,17 +507,17 @@ impl HarnessClient {
                 com,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = held;
         self.send_msg(&OpObjT {
             obj,
             x,
             z,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj2: held,
             slot,
             com,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ctrl: false,
         });
     }
@@ -519,14 +528,14 @@ impl HarnessClient {
             ($ty:ident) => {
                 self.send_msg(&$ty {
                     pid,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     ctrl: false,
                 })
             };
         }
         match op {
             1 => op!(OpPlayer1),
-            #[cfg(all(since_647, before_742))]
+            #[cfg(all(since_592, before_742))]
             2 => op!(OpPlayer2),
             4 => op!(OpPlayer4),
             6 => op!(OpPlayer6),
@@ -542,7 +551,7 @@ impl HarnessClient {
 
     /// OPPLAYERT: the component `com` (slot `slot`, holding `obj`) used on player `pid`.
     pub fn op_player_t(&mut self, pid: Pid, com: i32, slot: u16, obj: TypeId) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK {
             return self.send_msg(&OpPlayerU {
                 pid,
@@ -551,31 +560,31 @@ impl HarnessClient {
                 com,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = obj;
         self.send_msg(&OpPlayerT {
             pid,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             slot,
             com,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ctrl: false,
         });
     }
 
     /// A click on an if1 component's button (IF_BUTTON), as 530's client sends for one with a
     /// button type.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub fn if1_button(&mut self, com: i32) {
         self.send_msg(&IfButton { com });
     }
 
-    /// IF_BUTTON`op` on component `com`, slot `slot` (holding `obj`, from 647).
+    /// IF_BUTTON`op` on component `com`, slot `slot` (holding `obj`, from 592).
     pub fn if_button(&mut self, op: u8, com: i32, slot: u16, obj: TypeId) {
         // 647's backpack puts the obj's iops 1-3 on buttons 1-3, iop4 on 7,
         // iop5 on 8 and examine on 10.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK {
             return match op {
                 1 => self.send_msg(&OpHeld1 { obj, slot, com }),
@@ -587,14 +596,14 @@ impl HarnessClient {
                 _ => panic!("530's backpack has no op for IF_BUTTON{op}"),
             };
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = obj;
         macro_rules! button {
             ($ty:ident) => {
                 self.send_msg(&$ty {
                     com,
                     slot,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     obj,
                 })
             };
@@ -626,7 +635,7 @@ impl HarnessClient {
         obj2: TypeId,
     ) {
         // A spell on a backpack obj is OPHELDT, the obj first.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com != IF1_BACKPACK && com2 == IF1_BACKPACK {
             return self.send_msg(&OpHeldT {
                 obj: obj2,
@@ -636,7 +645,7 @@ impl HarnessClient {
                 slot2: slot,
             });
         }
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK && com2 == IF1_BACKPACK {
             return self.send_msg(&OpHeldU {
                 obj,
@@ -647,16 +656,16 @@ impl HarnessClient {
                 com2,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = (obj, obj2);
         self.send_msg(&IfButtonT {
             com,
             slot,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             com2,
             slot2,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj2,
         });
     }
@@ -672,7 +681,7 @@ impl HarnessClient {
         slot2: u16,
         obj2: TypeId,
     ) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         if com == IF1_BACKPACK && com2 == IF1_BACKPACK {
             return self.send_msg(&InvButtonD {
                 com,
@@ -681,16 +690,16 @@ impl HarnessClient {
                 mode: 0,
             });
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = (obj, obj2);
         self.send_msg(&IfButtonD {
             com,
             slot,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             com2,
             slot2,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj2,
         });
     }
@@ -698,12 +707,12 @@ impl HarnessClient {
     /// APCOORDT: the component `com` (slot `slot`, holding `obj`) used on the
     /// tile (`x`, `z`).
     pub fn ap_coord_t(&mut self, x: u16, z: u16, com: i32, slot: u16, obj: TypeId) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let _ = obj;
         self.send_msg(&ApCoordT {
             x,
             z,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obj,
             slot,
             com,
@@ -721,14 +730,14 @@ impl HarnessClient {
     }
 
     /// MOVE_GAMECLICK to (`x`, `z`): the client sends the destination, and its
-    /// own path only before 647.
+    /// own path only before 592.
     pub fn move_gameclick(&mut self, x: u16, z: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.send_msg(&MoveGameClick {
             path: vec![pack_coord(x, z)],
             ctrl: false,
         });
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.send_msg(&MoveGameClick { x, z, ctrl: false });
     }
 
@@ -736,8 +745,8 @@ impl HarnessClient {
     pub fn client_cheat(&mut self, cheat: &str) {
         self.send_msg(&ClientCheat {
             cheat: cheat.into(),
-            #[cfg(since_647)]
-            flags: [0, 0],
+            #[cfg(since_592)]
+            flags: Default::default(),
         });
     }
 
@@ -909,14 +918,15 @@ impl Engine {
         #[cfg(all(since_530, before_647))]
         {
             assert_eq!(reply[1], 0);
-            assert_eq!(reply.len(), 12);
+            assert_eq!(reply.len(), if cfg!(rev = "592") { 11 } else { 12 });
         }
         #[cfg(since_647)]
         {
             assert_eq!(reply[2], 0);
             assert_eq!(reply.len(), 2 + reply[1] as usize);
         }
-        assert_eq!(u16::from_be_bytes([reply[8], reply[9]]), pid.raw());
+        let pos = if cfg!(rev = "592") { 7 } else { 8 };
+        assert_eq!(u16::from_be_bytes([reply[pos], reply[pos + 1]]), pid.raw());
         Some(HarnessClient {
             pid,
             packet_tx: io.packet_tx,
@@ -1457,9 +1467,9 @@ mod tests {
 
     /// A MESSAGE_GAME packet saying `text`, as the server writes it.
     fn said(text: &str) -> (u16, Vec<u8>) {
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let mut p = vec![0, 0, 0, 0, 0, 0];
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let mut p = Vec::new();
         p.extend_from_slice(text.as_bytes());
         p.push(0);
@@ -1472,6 +1482,17 @@ mod tests {
             .into_iter()
             .map(|(_, t)| t)
             .collect()
+    }
+
+    #[cfg(rev = "592")]
+    #[test]
+    fn a_trade_request_keeps_its_type_and_skips_the_sender() {
+        let request = b"\x64\0\0\0\0\x01Bob\0wishes to trade with you.\0";
+        assert_eq!(SERVER_PROT_SIZES[26], -1);
+        assert_eq!(
+            HarnessClient::game_messages(&[(26, request.to_vec())]),
+            [(100, String::from("wishes to trade with you."))]
+        );
     }
 
     #[test]

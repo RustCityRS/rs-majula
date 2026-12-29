@@ -24,7 +24,7 @@ use rs_protocol::network::game::client::event_mouse_click::EventMouseClick;
 use rs_protocol::network::game::client::event_mouse_move::EventMouseMove;
 #[cfg(before_274)]
 use rs_protocol::network::game::client::event_tracking::EventTracking;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::unpack_coord;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -33,10 +33,10 @@ use rs_ver::TypeId;
 use rs_vm::ComId;
 use serde_json::{Map, Value, json};
 use std::collections::VecDeque;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use std::f64::consts::PI;
 use std::hash::Hash;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use std::iter;
 use std::mem;
 use std::sync::Arc;
@@ -605,7 +605,7 @@ impl AntiCheat {
             ClientProt::AnticheatOpLogic8 => self.op_check(7, data),
             #[cfg(before_530)]
             ClientProt::AnticheatOpLogic9 => self.op_check(8, data),
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             ClientProt::IdleTimer => {
                 self.idle_reports += 1;
                 self.afk.idle();
@@ -868,7 +868,7 @@ impl AntiCheat {
 
     /// A minimap click: its `path`, and the bytes the client sends after it.
     /// `at` is the tile the world has the player on.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub fn minimap(
         &mut self,
         path: &[u32],
@@ -1238,9 +1238,9 @@ impl AntiCheat {
             flags.push(("no_mouse_movement", 30));
         }
         // 225's web client reports presses but not moves, so every click
-        // looks like a jump; so does every tap. 647's move reports can lag
+        // looks like a jump; so does every tap. 592's move reports can lag
         // the click they led to.
-        if cfg!(all(since_244, before_647))
+        if cfg!(all(since_244, before_592))
             && !self.touch
             && self.clicks >= MIN_CLICKS
             && (self.jumps << 1) > self.clicks
@@ -1405,15 +1405,15 @@ impl Spread {
 
 /// The 530 minimap component (clientcode 1338) is this wide and high in both
 /// toplevels, and its trailer has the click from the component's top left.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const MINIMAP_SIZE: u8 = 152;
 
 /// Where a minimap click's trailer has it from the minimap's centre.
-#[cfg(before_647)]
+#[cfg(before_592)]
 fn minimap_offset(t: &MinimapTrailer) -> (i32, i32) {
     #[cfg(before_530)]
     let offset = (i32::from(t.x), i32::from(t.y));
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let offset = {
         let centre = i32::from(MINIMAP_SIZE >> 1);
         (i32::from(t.x as u8) - centre, i32::from(t.y as u8) - centre)
@@ -1424,11 +1424,11 @@ fn minimap_offset(t: &MinimapTrailer) -> (i32, i32) {
 /// A tile's offset into the client's map.
 /// Whether a minimap click's trailer is one the real client could send: its
 /// fixed bytes, and everything else in the range the client keeps it to.
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub fn plausible(t: &MinimapTrailer) -> bool {
     #[cfg(before_530)]
     let on_map = (-73..=72).contains(&t.x) && (-75..=75).contains(&t.y);
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let on_map = (t.x as u8) < MINIMAP_SIZE && (t.y as u8) < MINIMAP_SIZE;
     (t.magic1, t.magic2, t.magic3) == (57, 89, 63)
         && on_map
@@ -1440,7 +1440,7 @@ pub fn plausible(t: &MinimapTrailer) -> bool {
 
 /// The tile in the client's map a minimap click lands on, worked out as the
 /// client does from what it sent.
-#[cfg(before_647)]
+#[cfg(before_592)]
 fn minimap_tile(t: &MinimapTrailer) -> (i32, i32) {
     let yaw = (i32::from(t.yaw) + i32::from(t.angle)) & 0x7ff;
     let scale = i32::from(t.zoom) + 256;
@@ -1456,7 +1456,7 @@ fn minimap_tile(t: &MinimapTrailer) -> (i32, i32) {
 }
 
 /// The client's sine or cosine table entry `i` (2048 to a turn, 16.16).
-#[cfg(before_647)]
+#[cfg(before_592)]
 fn table(f: fn(f64) -> f64, i: i32) -> i32 {
     (f(f64::from(i) * PI / 1024.0) * 65536.0) as i32
 }
@@ -1643,7 +1643,7 @@ mod tests {
         let flags = clockwork_jumps(false);
         assert_eq!(
             flags.contains(&"cursor_jumps"),
-            cfg!(all(since_244, before_647)),
+            cfg!(all(since_244, before_592)),
             "{flags:?}"
         );
         assert!(flags.contains(&"robotic_click_timing"), "{flags:?}");
@@ -1722,11 +1722,11 @@ mod tests {
     /// A minimap click 10 px right of and 20 px above the centre, camera
     /// facing north, untilted and unzoomed: 10 * 32 and 20 * 32 fine units
     /// from the player drawn mid-tile at (52, 52) in a map from (3152, 3152).
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn minimap_click() -> (Vec<u32>, MinimapTrailer) {
         #[cfg(before_530)]
         let (x, y) = (10, -20);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let (x, y) = (76 + 10, 76 - 20);
         let trailer = MinimapTrailer {
             x,
@@ -1748,7 +1748,7 @@ mod tests {
     const BASE: MapBase = MapBase { x: 3152, z: 3152 };
 
     #[test]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn real_minimap_clicks_pass() {
         let mut ac = AntiCheat::default();
         let (path, trailer) = minimap_click();
@@ -1765,7 +1765,7 @@ mod tests {
     }
 
     #[test]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn forged_minimap_clicks_are_flagged() {
         let (path, trailer) = minimap_click();
         let forgeries = [
@@ -1797,7 +1797,7 @@ mod tests {
         assert!(ac.report(0).flags.is_empty());
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[test]
     fn minimap_clicks_far_from_the_player_are_flagged() {
         let mut ac = AntiCheat::default();

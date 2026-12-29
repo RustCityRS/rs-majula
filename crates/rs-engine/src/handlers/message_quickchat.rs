@@ -8,6 +8,8 @@ use crate::handlers::ClientGameHandler;
 use crate::handlers::message_public::chat_counter;
 #[cfg(all(since_530, before_647))]
 use crate::handlers::message_public::not_in_clan_chat;
+#[cfg(rev = "592")]
+use crate::handlers::social::typed_name;
 #[cfg(since_647)]
 use crate::social::{self, CHAT_QUICK, ChatTarget, name_key};
 use rs_db::chat_channel;
@@ -52,7 +54,7 @@ const OBJ_SEARCH_EXCLUDED: &str = "enum_1547";
 ///
 /// A phrase for public chat goes out with the player's chat as a
 /// `MESSAGE_PUBLIC` with the phrase bit set, one per tick shared with typed
-/// chat. A muted player can still use quick chat. 530 has no clan chat to
+/// chat. A muted player can still use quick chat. Before 647 there is no clan chat to
 /// send one to. From 647 one goes to the friends chat or a clan channel the
 /// player is in; the client only offers a channel's when it shows one.
 impl ClientGameHandler for MessageQuickchatPublic {
@@ -136,7 +138,7 @@ fn channel_phrase(
 /// Handles the `MessageQuickchatPrivate` client protocol message.
 ///
 /// A phrase for a friend, one per tick shared with all chat, even from a muted
-/// player. On 530 one for a name not on the friends list is dropped, and the
+/// player. Before 647 a phrase for a non-friend is dropped. Otherwise the
 /// sender gets it back as `MESSAGE_QUICKCHAT_PRIVATE_ECHO` with no relay.
 #[cfg(all(since_530, before_647))]
 impl ClientGameHandler for MessageQuickchatPrivate {
@@ -146,19 +148,31 @@ impl ClientGameHandler for MessageQuickchatPrivate {
             return Ok(());
         }
         let (values, text) = phrase(active, self.id.g2(), &self.bytes)?;
-        let target37 = self.user37 as u64;
-        if !active.friends.contains(&(target37 as i64)) {
+        #[cfg(rev = "530")]
+        let user37 = self.user37;
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
+        if !active.friends.contains(&user37) {
             return Ok(());
         }
 
+        #[cfg(rev = "592")]
         active.write(MessageQuickchatPrivateEcho {
-            user37: self.user37,
+            recipient: self.name,
+            phrase_id: self.id,
+            quickchat_data: values,
+        });
+        #[cfg(rev = "530")]
+        active.write(MessageQuickchatPrivateEcho {
+            user37,
             phrase: self.id,
             bytes: &values,
         });
         active.last_social = Some(clock);
         counters::add(&COUNTERS.chat[CHAT_PRIVATE], 1);
-        active.log_chat(chat_channel::PRIVATE, Some(target37), text);
+        active.log_chat(chat_channel::PRIVATE, Some(user37 as u64), text);
         Ok(())
     }
 }

@@ -59,7 +59,7 @@ impl ServerProtMessage for UpdateFriendList<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub struct FriendEntry {
     pub renamed: bool,
     pub name: String,
@@ -74,13 +74,13 @@ pub struct FriendEntry {
     pub world_flags: i32,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(UpdateFriendlist, Buffered, VarShort)]
 pub struct UpdateFriendlist {
     pub friends: Vec<FriendEntry>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateFriendlist {
     fn encode(&self, buf: &mut Packet) {
         for friend in &self.friends {

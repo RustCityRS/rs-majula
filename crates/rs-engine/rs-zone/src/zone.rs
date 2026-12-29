@@ -10,7 +10,7 @@ use rs_protocol::network::game::server::loc_anim::LocAnim;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::loc_customise::LocCustomise;
 use rs_protocol::network::game::server::loc_del::LocDel;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 use rs_protocol::network::game::server::obj_add::ObjAdd;
 use rs_protocol::network::game::server::obj_del::ObjDel;
@@ -859,7 +859,7 @@ impl Zone {
     /// **Called by:** `Engine::loc_prefetchall`.
     ///
     /// **Calls:** [`queue_event`](Self::queue_event).
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn prefetch_loc(&mut self, id: TypeId, shape: u8) {
         let queued = self.events.iter().any(
             |e| matches!(&e.message, ZoneMessage::LocPrefetch(m) if m.id == id && m.shape == shape),

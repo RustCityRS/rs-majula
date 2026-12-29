@@ -201,6 +201,11 @@ impl ClientGameHandler for MessagePublic {
         {
             return Ok(());
         }
+        #[cfg(rev = "592")]
+        if self.mode != 0 {
+            not_in_clan_chat(active);
+            return Ok(());
+        }
         #[cfg(since_647)]
         if active.player.chat_mode != CHAT_MODE_PUBLIC {
             return channel_chat(active, active.player.chat_mode, self.bytes, char_count);

@@ -1,0 +1,89 @@
+[if_button1,stats:attack_button] @skill_guide(attack, 0);
+[if_button1,stats:strength_button] @skill_guide(strength, 0);
+[if_button1,stats:defence_button] @skill_guide(defence, 0);
+[if_button1,stats:ranged_button] @skill_guide(ranged, 0);
+[if_button1,stats:prayer_button] @skill_guide(prayer, 0);
+[if_button1,stats:magic_button] @skill_guide(magic, 0);
+[if_button1,stats:runecraft_button] @skill_guide(runecraft, 0);
+[if_button1,stats:construction_button] @skill_guide(construction, 0);
+[if_button1,stats:hitpoints_button] @skill_guide(hitpoints, 0);
+[if_button1,stats:agility_button] @skill_guide(agility, 0);
+[if_button1,stats:herblore_button] @skill_guide(herblore, 0);
+[if_button1,stats:thieving_button] @skill_guide(thieving, 0);
+[if_button1,stats:crafting_button] @skill_guide(crafting, 0);
+[if_button1,stats:fletching_button] @skill_guide(fletching, 0);
+[if_button1,stats:slayer_button] @skill_guide(slayer, 0);
+[if_button1,stats:hunter_button] @skill_guide(hunter, 0);
+[if_button1,stats:mining_button] @skill_guide(mining, 0);
+[if_button1,stats:smithing_button] @skill_guide(smithing, 0);
+[if_button1,stats:fishing_button] @skill_guide(fishing, 0);
+[if_button1,stats:cooking_button] @skill_guide(cooking, 0);
+[if_button1,stats:firemaking_button] @skill_guide(firemaking, 0);
+[if_button1,stats:woodcutting_button] @skill_guide(woodcutting, 0);
+[if_button1,stats:farming_button] @skill_guide(farming, 0);
+[if_button1,stats:animallore_button] @skill_guide(animallore, 0);
+
+[label,skill_guide](stat $lookup, int $page)
+if_close;
+%skill_guide_skill = $lookup;
+db_find(levelup:stat, $lookup);
+def_dbrow $row = db_findnext;
+def_int $menu;
+if ($row ! null) {
+    $menu = db_getfield($row, levelup:icon, 0);
+    def_int $bit = db_getfield($row, levelup:flash_bit, 0);
+    if (testbit(%skill_stat_flash, $bit) = ^true) {
+        %level_up_details = multiply($menu, 8);
+        %skill_stat_flash = clearbit(%skill_stat_flash, $bit);
+        if_openmain(lvl_scroll);
+        return;
+    }
+} else {
+    // The client also has guides for skills without level-up rows.
+    switch_stat ($lookup) {
+        case slayer : $menu = 20;
+        case farming : $menu = 21;
+        case construction : $menu = 22;
+        case hunter : $menu = 23;
+        case animallore : $menu = 24;
+        case default : return;
+    }
+}
+%skill_guide_v2 = add($menu, multiply($page, 1024));
+if_openmain(skill_guide_v2);
+
+[if_button1,skill_guide_v2:subsection_button_1] @change_skill_guide(0);
+[if_button1,skill_guide_v2:subsection_button_2] @change_skill_guide(1);
+[if_button1,skill_guide_v2:subsection_button_3] @change_skill_guide(2);
+[if_button1,skill_guide_v2:subsection_button_4] @change_skill_guide(3);
+[if_button1,skill_guide_v2:subsection_button_5] @change_skill_guide(4);
+[if_button1,skill_guide_v2:subsection_button_6] @change_skill_guide(5);
+[if_button1,skill_guide_v2:subsection_button_7] @change_skill_guide(6);
+[if_button1,skill_guide_v2:subsection_button_8] @change_skill_guide(7);
+[if_button1,skill_guide_v2:subsection_button_9] @change_skill_guide(8);
+[if_button1,skill_guide_v2:subsection_button_10] @change_skill_guide(9);
+[if_button1,skill_guide_v2:subsection_button_11] @change_skill_guide(10);
+[if_button1,skill_guide_v2:subsection_button_12] @change_skill_guide(11);
+[if_button1,skill_guide_v2:subsection_button_13] @change_skill_guide(12);
+[if_button1,skill_guide_v2:subsection_button_14] @change_skill_guide(13);
+[if_button1,skill_guide_v2:subsection_button_15] @change_skill_guide(14);
+[if_button1,skill_guide_v2:subsection_button_16] @change_skill_guide(15);
+
+[if_button1,lvl_scroll:skill_guide]
+db_find(levelup:stat, %skill_guide_skill);
+def_dbrow $row = db_findnext;
+if_close;
+if ($row = null) {
+    return;
+}
+%skill_guide_v2 = db_getfield($row, levelup:icon, 0);
+if_openmain(skill_guide_v2);
+
+[if_button1,lvl_scroll:close_button]
+if_close;
+
+[if_button1,skill_guide_v2:close_button]
+if_close;
+
+[label,change_skill_guide](int $page)
+%skill_guide_v2 = add(modulo(%skill_guide_v2, 1024), multiply($page, 1024));
