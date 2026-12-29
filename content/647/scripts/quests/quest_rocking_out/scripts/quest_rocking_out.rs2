@@ -3,7 +3,7 @@
 // Sources: rs-majula-spec 647/quests/rocking_out.toml; cache 786 (varbits 4794-4832, npcs 7830-7840,
 // locs rocko_customs_officer_snooze, rocko_customs_office_locker, rocko_rimmington_notice_board,
 // objs rocko_prison_top and rocko_prison_legs); the dialogue is the current wiki's transcript.
-// No source found: any dialogue wording of 2011 (the wiki's is today's), the refusal message, the
+// No source found: any dialogue wording of 2011 (the wiki's is today's), any refusal message, the
 // arrest cell's tile (3033,2987; derived from the walls and the door of map square 47_46), and
 // which ship the Sergeant asks about (taken from rocko_pirate_ship_q_1: 0 is the Saucy Wench).
 
@@ -16,12 +16,10 @@
 [opnpc1,bill_teach]
 if (%rocko_quest = ^rocko_not_started) {
     if (%brain_quest_var < 130) {
-        // No source found: the refusal wording; the requirements are the spec's (the wiki's).
-        mes("You need to have completed The Great Brain Robbery to start this quest.");
+        // No source found: the refusal wording, so it is silent; the requirements are the spec's.
         return;
     }
     if (stat_base(agility) < 60 | stat_base(thieving) < 63 | stat_base(crafting) < 66 | stat_base(smithing) < 69) {
-        mes("You need 60 Agility, 63 Thieving, 66 Crafting and 69 Smithing to start this quest.");
         return;
     }
     @rocko_teach_start;
@@ -232,28 +230,5 @@ if (%rocko_quest = ^rocko_under_arrest & ~rocko_all_stored = true) {
 }
 
 [label,questlist_rocking_out]
-def_string $text;
-if (%rocko_quest = ^rocko_not_started) {
-    // No source found: our wording of every journal entry.
-    $text = "@dbl@I can start this quest by speaking to @red@Bill Teach @dbl@in the @red@Green Ghost @dbl@in @red@Port Phasmatys@dbl@.";
-} else if (%rocko_quest < ^rocko_under_arrest) {
-    $text = "@dbl@Bill Teach told me to get arrested at the @red@Customs Office @dbl@in @red@Rimmington@dbl@, so I can see @red@Young Ralph@dbl@.";
-} else if (%rocko_quest = ^rocko_under_arrest) {
-    $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.@dbl@||I have been arrested. I must put everything I have in the @red@locker@dbl@.";
-} else if (%rocko_quest < ^rocko_complete) {
-    $text = "@str@Bill Teach told me to get arrested at the Customs Office in Rimmington, so I can see Young Ralph.||I have been arrested.@dbl@||I am in a cell on @red@Rock Island@dbl@.";
-    if (%rocko_quest >= ^rocko_ralph_turned) {
-        // No source found: our wording.
-        $text = append($text, "||I have turned @red@Young Ralph @dbl@round and he will talk to me, but I need the @red@marks of the five captains @dbl@first.");
-        if (%rocko_brain_quest >= ^rocko_brain_disguised) {
-            // No source found: our wording.
-            $text = append($text, "||@red@Captain Braindeath @dbl@wants the barman of the @red@Rusty Anchor @dbl@to stock his 'rum' before he gives me his mark.");
-        }
-        if (%rocko_brain_quest >= ^rocko_brain_done) {
-            $text = append($text, "||@red@Captain Braindeath @dbl@has given me his mark.");
-        }
-    }
-} else {
-    $text = "@str@Rocking Out is complete.";
-}
-~quest_journal("Rocking Out", $text);
+// No source found: the journal's text of any stage (the wiki has none), so it is left empty.
+~quest_journal("Rocking Out", "");

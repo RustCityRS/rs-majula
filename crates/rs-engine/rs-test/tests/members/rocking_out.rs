@@ -374,9 +374,6 @@ fn talk_near(
             last.messages.extend(more.messages);
             return last;
         }
-        if last.messages.iter().any(|m| m.starts_with("You need ")) {
-            return last;
-        }
     }
     panic!("{npc} was never reached: {:?}", last.messages);
 }
@@ -490,21 +487,33 @@ fn bill_teach_starts_the_quest() {
     });
 }
 
-/// Without the requirements the quest does not start.
+/// Without the requirements the quest does not start: no talk, and no message (none is sourced).
 #[test]
 fn bill_teach_refuses_without_the_requirements() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ro_refuse_stat", 0);
         set_level(engine, &client, SMITHING, 68);
-        let _ = talk_near(engine, &mut client, "bill_teach", &[]);
+        try_bill_teach(engine, &mut client);
         assert_eq!(stage(engine, &client), 0);
         let mut client = login(engine, "ro_refuse_brain", 0);
         set_var(engine, &client, "brain_quest_var", BRAIN_COMPLETE - 10);
-        let _ = talk_near(engine, &mut client, "bill_teach", &[]);
+        try_bill_teach(engine, &mut client);
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
     });
+}
+
+/// Talks to Bill Teach from the tile beside him, expecting nothing back.
+fn try_bill_teach(engine: &mut Engine, client: &mut HarnessClient) {
+    let (nid, x, z, level) = npcs(engine, "bill_teach")
+        .into_iter()
+        .next()
+        .expect("bill_teach is spawned");
+    engine.harness_telejump(client.pid, x + 1, level, z);
+    settle(engine, client, 2);
+    talk_to(client, nid);
+    settle(engine, client, 10);
 }
 
 /// The notice board names the ships, and the locker refuses anyone not under arrest.
