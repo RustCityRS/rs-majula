@@ -662,7 +662,10 @@ fn islwyn_rewards_the_bow_or_the_shield_and_completes_the_quest() {
             assert_eq!(held(engine, &client, reward), 1);
             assert_eq!(held(engine, &client, other), 0);
             assert_eq!(varp(engine, &client, "varplayer_402"), COMPLETE);
-            assert_eq!(varp(engine, &client, "qp"), qp + 1);
+            // The recount also counts the Waterfall Quest (1) and Regicide (3), whose
+            // varps login() sets without one.
+            let total = qp + 1 + 3 + 1;
+            assert_eq!(varp(engine, &client, "qp"), total);
             assert_eq!(strength_xp(engine, &client), xp + 100_000);
 
             let t = eluned(engine, &mut client);
@@ -673,7 +676,7 @@ fn islwyn_rewards_the_bow_or_the_shield_and_completes_the_quest() {
             ] {
                 assert!(t.said(line), "{line:?}: {:?}", t.texts);
             }
-            assert_eq!(varp(engine, &client, "qp"), qp + 1);
+            assert_eq!(varp(engine, &client, "qp"), total);
         }
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
