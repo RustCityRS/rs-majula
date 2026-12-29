@@ -15,6 +15,7 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
+const MINING: usize = 14;
 const HERBLORE: usize = 15;
 const AGILITY: usize = 16;
 const THIEVING: usize = 17;
@@ -27,7 +28,8 @@ const KEEP: &[&str] = &[
     "uncut_opal", "opal", "digtalisman", "digexpertscroll", "digchestkey",
     "unidentified_powder", "ammonium_nitrate", "unidentified_liquid", "nitroglycerin",
     "charcoal", "ground_charcoal", "precharcoalmixture", "postcharcoalmixture",
-    "arcenia_root", "digcompound", "zarosstonetablet",
+    "arcenia_root", "digcompound", "zarosstonetablet", "level1certificate",
+    "level2certificate", "level3certificate",
 ];
 
 struct Run<'a> {
@@ -409,10 +411,22 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         assert_eq!(run.at().2 / 64, 53, "up again");
 
         let gold = run.held("gold_bar");
+        let qp = run.varp("qp");
+        let xp = |run: &Run, stat: usize| run.engine.harness_player(run.client.pid).unwrap().stats.xp[stat];
+        let (mining, herblore) = (xp(&run, MINING), xp(&run, HERBLORE));
         run.use_on_npc("zarosstonetablet", "archaeological_expert");
         run.settle(5);
         assert_eq!(run.progress(), 9, "the quest is complete");
         assert_eq!(run.held("gold_bar"), gold + 2, "2 gold bars");
+        assert_eq!(run.varp("qp"), qp + 2, "2 quest points");
+        assert_eq!(xp(&run, MINING) - mining, 153_000, "15,300 Mining xp");
+        assert_eq!(xp(&run, HERBLORE) - herblore, 20_000, "2,000 Herblore xp");
+
+        // The curator takes the three certificates and offers something to eat or drink.
+        run.talk("curator", &[]);
+        run.talk("curator", &[]);
+        run.talk("curator", &["Something to eat please."]);
+        assert_eq!(run.held("chocolate_cake"), 1, "the curator's cake");
         let errors = run.engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
     });
