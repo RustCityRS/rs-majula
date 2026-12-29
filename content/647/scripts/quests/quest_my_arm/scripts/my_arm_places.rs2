@@ -1,6 +1,6 @@
 // Barnaby, Murcaily, the cauldron, the book, the soil: the quest's other doers.
 
-// Death Plateau's cauldron holds the goutweedy lump. The search line is ours (no source).
+// Death Plateau's cauldron holds the goutweedy lump. No source gives a search line: none is shown.
 [oploc1,death_troll_cauldron]
 if (%myarm = ^my_arm_fetch_lump) {
     if (inv_freespace(inv) = 0) {
@@ -9,21 +9,20 @@ if (%myarm = ^my_arm_fetch_lump) {
     }
     inv_add(inv, myarm_lump, 1);
     ~my_arm_set(^my_arm_has_lump);
-    ~objbox(myarm_lump, "You find a goutweedy lump in the cauldron.", 200, 0, calc(^objbox_height / 4));
     return;
 }
-~mesbox("You search the cauldron but find nothing of interest.");
+~displaymessage(^dm_default);
 
 // The book is read in silence; the text is not sourced.
 [opheld1,myarm_book]
 if (%myarm = ^my_arm_has_book) {
     ~my_arm_set(^my_arm_read_book);
 }
-~mesbox("You read Farmer Gricoller's Farming Manual.");
 
 // Soil preparation on the roof's patch: a spade, three buckets of camel dung, seven of supercompost.
 // Lines: transcript oldid 10631322, "Attempting to prepare the soil without a spade", "...normal or
 // ultra compost", "Adding enough compost to the soil". The order of the checks is ours.
+// STAND-IN: the order of the soil checks, no source gives it; stage, then item, count and spade.
 [oplocu,myarm_fakefarmingpatch]
 def_obj $item = last_useitem;
 if (%myarm != ^my_arm_soil_told & %myarm != ^my_arm_soil_done) {
@@ -94,7 +93,6 @@ if (%myarm = ^my_arm_at_dock) {
 ~chatnpc("<p,sad>Oh no, not your arm too...");
 ~chatplayer("<p,quiz>So you'll take us?");
 ~chatnpc("<p,neutral>Alright, just get the arm thing onto the ship.");
-~mesbox("The player and My Arm walk onto the ship.");
 %myarm_barnabyswap = 0;
 @my_arm_ship;
 
@@ -124,6 +122,7 @@ p_telejump(^my_arm_ship_coord);
 ~my_arm_say("<p,neutral>Oh, right.");
 ~my_arm_say("<p,quiz>Are we dere now?");
 p_telejump(^my_arm_brimhaven_coord);
+// STAND-IN: how long My Arm stands at Brimhaven, unsourced; 100 ticks.
 npc_add(movecoord(coord, 1, 0, 0), myarm_multi_brimhaven, 100);
 ~my_arm_set(^my_arm_at_brimhaven);
 %myarm_barnabyswap = 0;
@@ -133,6 +132,7 @@ npc_add(movecoord(coord, 1, 0, 0), myarm_multi_brimhaven, 100);
 [opnpc1,tbwcu_murcaily_multinpc]
 if (%myarm < ^my_arm_in_village | %myarm >= ^my_arm_complete) {
     ~displaymessage(^dm_default);
+    return;
 }
 ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>Is there anything I can do for you, Bwana?");
 if (%myarm = ^my_arm_in_village) {

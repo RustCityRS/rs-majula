@@ -4,9 +4,15 @@
 // Messages: 2011 recording https://youtu.be/d08sC2PrwL0 (uploaded 2011-08-06).
 // Cache: lever N is a multiloc on eaglepeak_puzzle1_gateN; eaglepeak_puzzle1_reset is bits 14-22 of
 // varp eaglepeak, the gates and the mechanical birds together.
-// Left out, no source: which gate each lever's bit moves and where the gates stand, which bird is
-// which mechbird bit and where each starts, so the feeders, birds, gates and the pedestal's feather
-// are not written. No message is known for the reset lever or a full backpack.
+// The lever/gate and bird/mechbird pairing follows from the cache's map and states: it is the one
+// under which W's lever and feeder order (also RuneHQ's "Golden Feather Cave Map" shown in
+// https://youtu.be/EQzL9wMfrdA, 2008) opens the way to the pedestal and nothing shorter does.
+// Lever 1 (bit set) opens the east gate, lever 2 the north-south track's gate, lever 4 the west
+// gate; lever 3 (bit set) closes the east-west track's gate, which starts open. A mechbird bit of 0
+// is the bird at its "a" or "b" feeder, 1 at its main feeder.
+// STAND-IN: the gate and bird angles; a bird moves at once, with no travel animation.
+// Locs are seen by everyone while the bits are the player's: two players in the room overwrite each
+// other's gates and birds. No message is known for the reset lever or a full backpack.
 
 [oploc1,eaglepeak_birdseed_dispenser]
 if (inv_freespace(inv) < 1 & inv_total(inv, eaglepeak_bird_seed) = 0) {
@@ -18,34 +24,42 @@ mes("You take a handful of the birdseed-like substance from the holder.");
 // Pull-down (op 1) sets the lever's bit, Push-up (op 2) clears it.
 [oploc1,eaglepeak_puzzle1_lever1]
 %eaglepeak_puzzle1_gate1 = 1;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc2,eaglepeak_puzzle1_lever1]
 %eaglepeak_puzzle1_gate1 = 0;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc1,eaglepeak_puzzle1_lever2]
 %eaglepeak_puzzle1_gate2 = 1;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc2,eaglepeak_puzzle1_lever2]
 %eaglepeak_puzzle1_gate2 = 0;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc1,eaglepeak_puzzle1_lever3]
 %eaglepeak_puzzle1_gate3 = 1;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc2,eaglepeak_puzzle1_lever3]
 %eaglepeak_puzzle1_gate3 = 0;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc1,eaglepeak_puzzle1_lever4]
 %eaglepeak_puzzle1_gate4 = 1;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [oploc2,eaglepeak_puzzle1_lever4]
 %eaglepeak_puzzle1_gate4 = 0;
+~eagles_peak_gold_sync;
 ~eagles_peak_lever_grind;
 
 [proc,eagles_peak_lever_grind]
@@ -53,3 +67,207 @@ mes("As you move the lever you hear a low grinding elsewhere in the caves.");
 
 [oploc1,eaglepeak_reset_lever]
 %eaglepeak_puzzle1_reset = 0;
+~eagles_peak_gold_sync;
+
+// The gates and birds as the player's bits have them.
+[proc,eagles_peak_gold_sync]
+def_boolean $a = false;
+def_boolean $b = false;
+def_boolean $c = false;
+def_boolean $d = false;
+if (%eaglepeak_puzzle1_gate4 = 0) {
+    $a = true;
+}
+if (%eaglepeak_puzzle1_gate3 = 1) {
+    $b = true;
+}
+if (%eaglepeak_puzzle1_gate2 = 0) {
+    $c = true;
+}
+if (%eaglepeak_puzzle1_gate1 = 0) {
+    $d = true;
+}
+~eagles_peak_gold_gate(2_30_76_8_50, 1, $a);
+~eagles_peak_gold_gate(2_30_76_8_51, 3, $a);
+~eagles_peak_gold_gate(2_30_76_18_34, 1, $b);
+~eagles_peak_gold_gate(2_30_76_18_35, 3, $b);
+~eagles_peak_gold_gate(2_30_76_25_37, 2, $c);
+~eagles_peak_gold_gate(2_30_76_26_37, 0, $c);
+~eagles_peak_gold_gate(2_30_76_34_36, 1, $d);
+~eagles_peak_gold_gate(2_30_76_34_37, 3, $d);
+
+// Clear every place a bird can stand, then put the five where they are.
+~eagles_peak_gold_bird_clear(2_30_76_11_50);
+~eagles_peak_gold_bird_clear(2_30_76_23_50);
+~eagles_peak_gold_bird_clear(2_30_76_25_42);
+~eagles_peak_gold_bird_clear(2_30_76_25_34);
+~eagles_peak_gold_bird_clear(2_30_76_15_34);
+~eagles_peak_gold_bird_clear(2_30_76_43_36);
+~eagles_peak_gold_bird_clear(2_30_76_43_30);
+~eagles_peak_gold_bird_clear(2_30_76_51_26);
+~eagles_peak_gold_bird_clear(2_30_76_47_26);
+~eagles_peak_gold_bird(%eaglepeak_puzzle1_mechbird1, 2_30_76_11_50, 2_30_76_23_50, 1);
+~eagles_peak_gold_bird(%eaglepeak_puzzle1_mechbird2, 2_30_76_25_42, 2_30_76_25_34, 2);
+~eagles_peak_gold_bird(%eaglepeak_puzzle1_mechbird3, 2_30_76_15_34, 2_30_76_25_34, 1);
+~eagles_peak_gold_bird(%eaglepeak_puzzle1_mechbird4, 2_30_76_43_36, 2_30_76_43_30, 2);
+~eagles_peak_gold_bird(%eaglepeak_puzzle1_mechbird5, 2_30_76_51_26, 2_30_76_47_26, 3);
+
+[proc,eagles_peak_gold_gate](coord $coord, int $angle, boolean $closed)
+if ($closed = true) {
+    loc_add($coord, eaglepeak_eagle_gate_wing, $angle, centrepiece_straight, 3000);
+    return;
+}
+loc_add($coord, eaglepeak_eagle_gate_wing_open, $angle, centrepiece_straight, 3000);
+
+[proc,eagles_peak_gold_bird_clear](coord $coord)
+if (loc_find($coord, eaglepeak_mechanical_bird) = true) {
+    loc_del(100);
+}
+
+[proc,eagles_peak_gold_bird](int $moved, coord $start, coord $end, int $angle)
+if ($moved = 1) {
+    loc_add($end, eaglepeak_mechanical_bird, $angle, centrepiece_straight, 3000);
+    return;
+}
+loc_add($start, eaglepeak_mechanical_bird, $angle, centrepiece_straight, 3000);
+
+// Bird seed in a feeder: the bird whose track ends there comes to it, unless a closed gate is on the
+// track or the other bird stands where the two tracks meet (at feeder 2 the north-south bird has the
+// first go).
+[proc,eagles_peak_feeder_seed]
+inv_del(inv, eaglepeak_bird_seed, 1);
+loc_anim(birdfeeder_full);
+
+[proc,eagles_peak_feeder_no_effect]
+mes("Putting feed into this feeder seems to have no effect.");
+
+[oplocu,eaglepeak_bird_feeder1]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird1 = 0) {
+    %eaglepeak_puzzle1_mechbird1 = 1;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder1a]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird1 = 1) {
+    %eaglepeak_puzzle1_mechbird1 = 0;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder2]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird2 = 0 & %eaglepeak_puzzle1_mechbird3 = 0) {
+    if (%eaglepeak_puzzle1_gate2 = 1) {
+        %eaglepeak_puzzle1_mechbird2 = 1;
+        ~eagles_peak_gold_sync;
+        return;
+    }
+    if (%eaglepeak_puzzle1_gate3 = 0) {
+        %eaglepeak_puzzle1_mechbird3 = 1;
+        ~eagles_peak_gold_sync;
+        return;
+    }
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder2b]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird2 = 1 & %eaglepeak_puzzle1_gate2 = 1) {
+    %eaglepeak_puzzle1_mechbird2 = 0;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder2a]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird3 = 1 & %eaglepeak_puzzle1_gate3 = 0) {
+    %eaglepeak_puzzle1_mechbird3 = 0;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder3]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird4 = 0) {
+    %eaglepeak_puzzle1_mechbird4 = 1;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder3a]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird4 = 1) {
+    %eaglepeak_puzzle1_mechbird4 = 0;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder4]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird5 = 0) {
+    %eaglepeak_puzzle1_mechbird5 = 1;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+[oplocu,eaglepeak_bird_feeder4a]
+if (last_useitem ! eaglepeak_bird_seed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~eagles_peak_feeder_seed;
+if (%eaglepeak_puzzle1_mechbird5 = 1) {
+    %eaglepeak_puzzle1_mechbird5 = 0;
+    ~eagles_peak_gold_sync;
+    return;
+}
+~eagles_peak_feeder_no_effect;
+
+// The golden feather (cache obj eaglepeak_crystal_feather1, door bit 15), once.
+[oploc1,eaglepeak_dungeon_pedestal_puzzle1]
+if (%eaglepeak_eagledoor_feather1 = 1 | inv_total(inv, eaglepeak_crystal_feather1) > 0 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, eaglepeak_crystal_feather1, 1);

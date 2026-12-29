@@ -1,0 +1,237 @@
+// Flower patches and the protection they give the allotments beside them.
+// Levels, experience and growth times: 2011 wiki, Seed (rev 4293090).
+// Protection: 2009 Knowledge Base 1875. A flower is named here by its seed's
+// value; the values are the patch locs' multiloc (all.loc).
+
+[proc,farming_flower_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_flower_patch_2 : return(1);
+    case farming_flower_patch_3 : return(2);
+    case farming_flower_patch_4 : return(3);
+}
+return(0);
+
+[proc,farming_flower_seed](obj $seed)(int)
+switch_obj ($seed) {
+    case rosemary_seed : return(13);
+    case nasturtium_seed : return(18);
+    case woad_seed : return(23);
+    case limpwurt_seed : return(28);
+    case atfal_lily_seed : return(^farming_lily);
+}
+return(8);
+
+// (level, planting xp, harvest xp (tenths), fully grown value).
+[proc,farming_flower_stats](int $flower)(int, int, int, int)
+switch_int ($flower) {
+    case 13 : return(11, 120, 665, 17);
+    case 18 : return(24, 195, 1110, 22);
+    case 23 : return(25, 205, 1155, 27);
+    case 28 : return(26, 215, 1200, 32);
+    case ^farming_lily : return(52, 700, 2500, 41);
+}
+return(2, 85, 470, 12);
+
+[proc,farming_flower_name](int $flower)(string)
+switch_int ($flower) {
+    case 13 : return("rosemary");
+    case 18 : return("nasturtium");
+    case 23 : return("woad");
+    case 28 : return("limpwurt");
+    case ^farming_lily : return("white lily");
+}
+return("marigold");
+
+// The flower a fully grown value belongs to; 0 for anything else.
+[proc,farming_flower_of_grown](int $value)(int)
+switch_int ($value) {
+    case 12 : return(8);
+    case 17 : return(13);
+    case 22 : return(18);
+    case 27 : return(23);
+    case 32 : return(28);
+    case 41 : return(^farming_lily);
+}
+return(0);
+
+[proc,farming_flower_grown](int $value)(boolean)
+if (~farming_flower_of_grown($value) > 0) {
+    return(true);
+}
+return(false);
+
+// The patch after $elapsed five-minute and $twenties twenty-minute cycles.
+[proc,farming_flower_advance](int $value, int $elapsed, int $twenties, int $patch)(int)
+if ($value <= ^farming_weeded) {
+    return(~farming_regrow($value, $elapsed));
+}
+// Weeds grow up round a scarecrow (2011 wiki, Scarecrow rev 4239654).
+if ($value >= ^farming_scarecrow_weeds & $value <= ^farming_scarecrow) {
+    return(max(^farming_scarecrow_weeds, calc($value - $elapsed)));
+}
+// No diseased, watered or dead white lily exists in the cache.
+if ($value >= ^farming_lily & $value < ^farming_state) {
+    return(min(41, calc($value + $twenties)));
+}
+def_int $new = $value;
+def_int $i = 0;
+// Four stages, and two more cycles for a diseased plant to die.
+while ($i < min($elapsed, 6)) {
+    $new = ~farming_flower_cycle($new, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_flower_cycle](int $value, int $patch)(int)
+def_int $state = divide($value, ^farming_state);
+def_int $growth = modulo($value, ^farming_state);
+// 8 to 32: five values a flower, the last of them fully grown.
+def_int $stage = modulo(calc($growth - 8), 5);
+if ($state = ^farming_dead | $growth < 8 | $growth > 32 | $stage = 4) {
+    return($value);
+}
+if ($state = ^farming_diseased) {
+    return(calc($value + ^farming_state));
+}
+def_int $new = calc($growth + 1);
+// Water lasts one cycle; the last stage cannot disease (no such loc).
+if ($state = ^farming_watered | $stage = 3) {
+    return($new);
+}
+// STAND-IN: disease chance a cycle, the allotments' 65, 55 and 46 in 1000; no
+// source gives a flower patch's own.
+def_int $chance = 65;
+def_int $compost = ~farming_flower_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($new + ^farming_diseased * ^farming_state));
+}
+return($new);
+
+// Allotments 1 and 2 surround flower patch 1, 3 and 4 patch 2, and so on.
+[proc,farming_veg_protected](int $crop, int $patch)(boolean)
+def_int $flowers = %farming_flower_varbit_1;
+switch_int (divide($patch, 2)) {
+    case 1 : $flowers = %farming_flower_varbit_2;
+    case 2 : $flowers = %farming_flower_varbit_3;
+    case 3 : $flowers = %farming_flower_varbit_4;
+}
+if ($flowers = 41) {
+    return(true);
+}
+switch_int ($crop) {
+    // Potatoes, onions and tomatoes: marigolds.
+    case 6, 13, 27 : if ($flowers = 12) {
+        return(true);
+    }
+    // Cabbages: rosemary.
+    case 20 : if ($flowers = 17) {
+        return(true);
+    }
+    // Watermelons: nasturtiums.
+    case 52 : if ($flowers = 22) {
+        return(true);
+    }
+    // Sweetcorn: a scarecrow, weeds or none.
+    case 34 : if ($flowers >= ^farming_scarecrow_weeds & $flowers <= ^farming_scarecrow) {
+        return(true);
+    }
+}
+return(false);
+
+[proc,farming_flower_compost](int $patch)(int)
+def_int $bit = calc(^farming_flower_compost_bit + $patch * 2);
+return(getbit_range(%farming_veg_compost, $bit, calc($bit + 1)));
+
+[proc,farming_flower_set_compost](int $patch, int $compost)
+def_int $bit = calc(^farming_flower_compost_bit + $patch * 2);
+%farming_veg_compost = setbit_range_toint(%farming_veg_compost, $compost, $bit, calc($bit + 1));
+
+[proc,farming_flower_empty](loc $patch)
+~farming_set_patch($patch, ^farming_weeded);
+~farming_flower_set_compost(~farming_flower_index($patch), 0);
+
+[label,farming_compost_flower]
+def_int $patch = ~farming_flower_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_flower_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    ~farming_flower_set_compost($patch, 2);
+    stat_advance(farming, ^farming_supercompost_xp);
+    mes("You treat the flower patch with supercompost.");
+    return;
+}
+~farming_flower_set_compost($patch, 1);
+stat_advance(farming, ^farming_compost_xp);
+// Template of the supercompost line.
+mes("You treat the flower patch with compost.");
+
+[label,farming_plant_flower]
+~farming_grow;
+if (~farming_veg_index(loc_type) >= 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $seed = last_useitem;
+def_int $flower = ~farming_flower_seed($seed);
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $full = ~farming_flower_stats($flower);
+// No sourced lines for a missing level or dibber: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level) {
+    return;
+}
+if (inv_total(inv, dibber) < 1) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $seed, 1);
+~farming_set_patch(loc_type, $flower);
+stat_advance(farming, $plant_xp);
+mes("You plant a <~farming_flower_name($flower)> seed in the flower patch.");
+
+// Picked by hand, the whole patch at once. Yields: 2011 wiki and Tip.It 2010.
+[label,farming_pick_flower]
+def_int $flower = ~farming_flower_of_grown(~farming_patch_value(loc_type));
+def_obj $produce = marigold;
+def_int $count = 1;
+switch_int ($flower) {
+    case 13 : $produce = rosemary;
+    case 18 : $produce = nasturtium;
+    case 23 :
+        $produce = woadleaf;
+        $count = 3;
+    case 28 :
+        $produce = limpwurt_root;
+        $count = 3;
+    case ^farming_lily : $produce = atfal_lily_if;
+}
+// STAND-IN: the whole yield needs room.
+if (inv_freespace(inv) < $count) {
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: picking animation and time, human_pickupfloor and 2 ticks.
+anim(human_pickupfloor, 0);
+p_delay(1);
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $full = ~farming_flower_stats($flower);
+inv_add(inv, $produce, $count);
+// STAND-IN: the harvest experience once a patch, not once an item.
+stat_advance(farming, $harvest_xp);
+~farming_flower_empty(loc_type);

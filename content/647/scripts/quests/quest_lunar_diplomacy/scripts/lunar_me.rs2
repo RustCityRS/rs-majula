@@ -1,4 +1,4 @@
-// Lunar Diplomacy: the fight with Me. 2011 quest page (rev 541375, "Me fight") and "Me" (rev 542613, 2011-04-23):
+// Lunar Diplomacy: the fight with Me. 2011 quest page (rev 4305807, "Me fight") and "Me" (rev 542613, 2011-04-23):
 // level 79, as many life points as the player, the player's max hit, melee, attack speed 5, both teleported
 // about the platform every 15 seconds or so. Its levels are STAND-INs
 // (all.npc, rule: rs-pack/tests/npc_combat_stats_647.rs).
@@ -118,4 +118,10 @@ if (%lunar_quest_main ! ^lunar_me_beaten) {
 stat_advance(magic, 50000);
 stat_advance(runecraft, 50000);
 inv_add(inv, astralrune, 50);
-~send_quest_complete(^questlist_lunar_diplomacy, astralrune, 250, ^lunar_diplomacy_questpoints, "You have completed the Lunar Diplomacy Quest!");
+// STAND-IN: the staff's zoom on the scroll, no source.
+~send_quest_complete(^questlist_lunar_diplomacy, lunar_moonclan_liminal_staff, 250, ^lunar_diplomacy_questpoints, "You have completed 'Lunar Diplomacy'!");
+// The 2011 scroll's lines (File:Lunar Diplomacy reward.png, 2010-03-22).
+if_settext(questscroll_ver3:quest_reward1_ver3, "2 Quest Points, 5000 Magic");
+if_settext(questscroll_ver3:quest_reward2_ver3, "and Runecrafting XP, access");
+if_settext(questscroll_ver3:quest_reward3_ver3, "to the Lunar Spellbook and 50");
+if_settext(questscroll_ver3:quest_reward4_ver3, "Astral Runes!");
