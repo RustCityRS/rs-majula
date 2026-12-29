@@ -943,7 +943,15 @@ fn the_player_dyes_the_sheep_with_the_fixed_device() {
         for _ in 0..30 {
             set_loaded(engine, client, 1);
             t = shoot_sheep(engine, client, "plaguesheep_2");
-            assert_eq!(loaded(engine, client), 0, "the toad is fired");
+            assert_eq!(
+                loaded(engine, client),
+                0,
+                "the toad is fired (first block, worn {}, chat {:?}, texts {:?}, coord {:?})",
+                wearing(engine, client, "mourning_paint_gun"),
+                t.messages,
+                t.texts,
+                coord(engine, client)
+            );
             if !t.messages.is_empty() {
                 break;
             }
@@ -980,8 +988,16 @@ fn the_player_dyes_the_sheep_with_the_fixed_device() {
                 } else {
                     set_loaded(engine, client, i as i32 + 1);
                 }
-                shoot_sheep(engine, client, &sheep);
-                assert_eq!(loaded(engine, client), 0, "the toad is fired");
+                let t = shoot_sheep(engine, client, &sheep);
+                assert_eq!(
+                    loaded(engine, client),
+                    0,
+                    "the toad is fired (colour {colour}, worn {}, chat {:?}, texts {:?}, coord {:?})",
+                    wearing(engine, client, "mourning_paint_gun"),
+                    t.messages,
+                    t.texts,
+                    coord(engine, client)
+                );
             }
             assert_eq!(dyed(engine, client)[i], 1, "{sheep} is dyed {colour}");
             unwield(engine, client);
@@ -1047,6 +1063,9 @@ fn the_player_makes_the_toxin_and_finishes_the_quest() {
         let client = &mut client;
         settle(engine, client, 10);
         set_var(engine, client, "varplayer_517", 4);
+        // Elena is at home once Plague City is done.
+        set_var(engine, client, "elenaquest", 29);
+        set_var(engine, client, "elenaquest_extra_bits", 1 << 1);
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             for level in player.stats.levels.iter_mut() {
