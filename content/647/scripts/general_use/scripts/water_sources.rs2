@@ -85,8 +85,6 @@ switch_obj (last_useitem) {
 [oplocu,_well]
 switch_obj (last_useitem) {
     case bucket_empty : @fill_bucket_well;
-    // Garden of Tranquility: the Ring of Charos in the Edgeville well.
-    case ring_of_charos_unlocked, fishing_rod, fly_fishing_rod : @garden_well;
     case default : ~displaymessage(^dm_default);
 }
 

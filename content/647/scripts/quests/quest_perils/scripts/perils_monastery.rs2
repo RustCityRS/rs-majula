@@ -82,10 +82,6 @@ if ($choice = 2) {
 
 // Brother Althric.
 [opnpc1,brother_althric]
-// Garden of Tranquility (quest_garden_of_tranquility/scripts/plants.rs2).
-if (~garden_gathering = true & %garden_althric_varbit < 2 & (%icemt_quest < ^perils_roses_withering | %icemt_quest >= ^perils_arblenap_arrived)) {
-    @garden_althric;
-}
 if (%icemt_quest >= ^perils_arblenap_arrived) {
     ~chatplayer("<p,happy>Very nice rosebushes you have here.");
     ~chatnpc("<p,happy>Yes, they are. Thank you so much for helping me to save them.");
