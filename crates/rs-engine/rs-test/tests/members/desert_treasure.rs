@@ -985,3 +985,318 @@ fn an_unfinished_pot_does_nothing_and_dessous_tires_of_a_distant_foe() {
         no_errors(engine);
     });
 }
+
+const TINDERBOX: &str = "tinderbox";
+const SMOKE_CHEST: (u16, u16) = (3248, 9364);
+const GATE: (u16, u16) = (3305, 9375);
+/// The four standing torches, numbered as their multilocs.
+const TORCHES: [(u16, u16); 4] = [(3323, 9398), (3321, 9355), (3204, 9350), (3207, 9395)];
+
+/// Clicks a loc from the walkable tiles beside it until the game answers, and returns all it
+/// showed. `use_item` uses that carried item on the loc instead.
+fn at_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+    use_item: Option<&str>,
+    choices: &[&str],
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    let used = use_item.map(|n| (slot_of(engine, client, n), id(engine, "obj", n)));
+    for (dx, dz) in [(-1, 0), (1, 0), (0, -1), (0, 1), (-2, 0), (2, 0), (0, -2), (0, 2)] {
+        let tile = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+        if !walkable(tile.0, 0, tile.1) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, tile.0, 0, tile.1);
+        settle(engine, client, 2);
+        keep_alive(engine, client);
+        match used {
+            Some((slot, item)) => client.op_loc_t(at.0, at.1, loc, BACKPACK, slot, item),
+            None => client.op_loc(1, at.0, at.1, loc),
+        }
+        let t = converse(engine, client, choices, 40);
+        if !t.texts.is_empty() || !t.messages.is_empty() {
+            return t;
+        }
+    }
+    Conversation::default()
+}
+
+/// Sets the npc to one life point and attacks it until it is gone, keeping what was shown.
+fn finish_off(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> Conversation {
+    let npc = engine.get_npc_mut(nid).expect("the npc is there");
+    npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+    npc.npc.stats.levels[NpcStat::Defence as usize] = 0;
+    let mut said = Conversation::default();
+    for _ in 0..30 {
+        if engine.get_npc(nid).is_some() {
+            client.op_npc(2, nid);
+        }
+        keep_alive(engine, client);
+        let c = converse(engine, client, &[], 5);
+        said.texts.extend(c.texts);
+        said.messages.extend(c.messages);
+    }
+    said
+}
+
+fn varbit2(engine: &Engine, client: &HarnessClient, start: i32, bits: i32) -> i32 {
+    var(engine, client, "deserttreasurevarbit2") >> start & ((1 << bits) - 1)
+}
+
+fn torches_lit(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "deserttreasurevarbit") >> 1 & 0xF
+}
+
+fn light(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Conversation {
+    let loc = format!("4d_standing_torch{}", n + 1);
+    at_loc(engine, client, &loc, TORCHES[n], Some(TINDERBOX), &[])
+}
+
+#[test]
+fn the_smoke_diamond_is_won_from_fareed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_smoke", HUNT);
+        put(engine, &client, "inv", 0, TINDERBOX, 1);
+        put(engine, &client, "worn", 9, "ice_gloves", 1);
+        let chest = "fd_firedungeon_shutchest";
+        let t = at_loc(engine, &mut client, chest, SMOKE_CHEST, None, &[]);
+        says(&t, &["Light the path, and find the key"]);
+        assert_eq!(held(engine, &client, "fd_firekey"), 0);
+        let gate = "fd_fw_metalgateclosed_l";
+        let t = at_loc(engine, &mut client, gate, GATE, None, &[]);
+        says(&t, &["This gate is locked."]);
+        assert!(npcs(engine, "firediamond_firewarrior").is_empty());
+
+        for n in 0..4 {
+            let t = light(engine, &mut client, n);
+            chatted(&t.messages, "You light the torch.");
+            if n == 3 {
+                chatted(&t.messages, "The path is lit, now claim the key...");
+            }
+        }
+        assert_eq!(torches_lit(engine, &client), 0xF);
+        let t = at_loc(engine, &mut client, chest, SMOKE_CHEST, None, &[]);
+        chatted(&t.messages, "You open the chest and take a key.");
+        assert_eq!(held(engine, &client, "fd_firekey"), 1);
+
+        let t = at_loc(engine, &mut client, gate, GATE, None, &[]);
+        chatted(&t.messages, "You unlock the gate and enter the room.");
+        let found = npcs(engine, "firediamond_firewarrior");
+        assert_eq!(found.len(), 1, "Fareed spawns");
+        let said = finish_off(engine, &mut client, found[0].0);
+        chatted(
+            &said.messages,
+            "You take the Diamond of Smoke from the ashes of the warrior.",
+        );
+        assert_eq!(held(engine, &client, "fd_diamond_fire"), 1);
+
+        // A diamond that is lost is found again in his room.
+        empty(engine, &client);
+        put(engine, &client, "inv", 0, "fd_firekey", 1);
+        engine.harness_telejump(client.pid, GATE.0 - 2, 0, GATE.1);
+        settle(engine, &mut client, 2);
+        let t = at_loc(engine, &mut client, gate, GATE, None, &[]);
+        chatted(
+            &t.messages,
+            "The Diamond of Smoke seems to have mystically found its way back here...",
+        );
+        assert_eq!(held(engine, &client, "fd_diamond_fire"), 1);
+        assert!(npcs(engine, "firediamond_firewarrior").is_empty());
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_bare_hand_cannot_hold_a_weapon_against_fareed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_bare", HUNT);
+        put(engine, &client, "inv", 0, "fd_firekey", 1);
+        put(engine, &client, "worn", 3, "bronze_sword", 1);
+        at_loc(engine, &mut client, "fd_fw_metalgateclosed_l", GATE, None, &[]);
+        let found = npcs(engine, "firediamond_firewarrior");
+        assert_eq!(found.len(), 1);
+        keep_alive(engine, &client);
+        client.op_npc(2, found[0].0);
+        converse(engine, &mut client, &[], 8);
+        assert_eq!(held(engine, &client, "bronze_sword"), 1, "it is taken off");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_standing_torches_burn_out() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_torch", HUNT);
+        put(engine, &client, "inv", 0, TINDERBOX, 1);
+        light(engine, &mut client, 2);
+        assert_eq!(torches_lit(engine, &client), 1 << 2);
+        let mut chat = Vec::new();
+        for _ in 0..600 {
+            keep_alive(engine, &client);
+            engine.tick();
+            chat.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+        }
+        assert_eq!(torches_lit(engine, &client), 0);
+        chatted(&chat, "The South-west torch burns out...");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn rasolo_s_cross_buys_the_ring_that_shows_the_ladder() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_shadow", HUNT);
+        let chest = "fd_bandit_shutchest";
+        let chest_at = (3169, 2967);
+        let t = at_loc(engine, &mut client, chest, chest_at, None, &[]);
+        says(&t, &["without me trying to rob them"]);
+
+        let t = talk_near(
+            engine,
+            &mut client,
+            "shadow_warrior_rasool",
+            &["Ask about the Diamonds of Azzanadra", "Yes"],
+        );
+        says(
+            &t,
+            &[
+                "I am Rasolo, the famous merchant.",
+                "The Shadow Diamond...",
+                "a bandit named Laheeb",
+                "I'll be back with your cross",
+            ],
+        );
+        assert_eq!(varbit2(engine, &client, 24, 5), 1);
+
+        for slot in 0..12 {
+            put(engine, &client, "inv", slot, "lockpick", 1);
+        }
+        for _ in 0..40 {
+            if held(engine, &client, "fd_sword_cross") > 0 {
+                break;
+            }
+            at_loc(engine, &mut client, chest, chest_at, None, &["Yes"]);
+        }
+        assert_eq!(held(engine, &client, "fd_sword_cross"), 1);
+        let t = at_loc(engine, &mut client, chest, chest_at, None, &["Yes"]);
+        chatted(&t.messages, "You find nothing of interest inside the chest.");
+
+        let t = talk_near(engine, &mut client, "shadow_warrior_rasool", &[]);
+        says(&t, &["Here, take this ring."]);
+        assert_eq!(held(engine, &client, "fd_sword_cross"), 0);
+        assert_eq!(held(engine, &client, "fd_ring_visibility"), 1);
+        assert_eq!(varbit2(engine, &client, 24, 5), 2);
+
+        let shown = |engine: &Engine, client: &HarnessClient| {
+            var(engine, client, "deserttreasuremain") >> 21 & 1
+        };
+        assert_eq!(shown(engine, &client), 0);
+        keep_alive(engine, &client);
+        let ring = id(engine, "obj", "fd_ring_visibility");
+        let slot = slot_of(engine, &client, "fd_ring_visibility");
+        client.if_button(2, BACKPACK, slot, ring);
+        settle(engine, &mut client, 3);
+        assert_eq!(shown(engine, &client), 1, "worn, it shows the ladder");
+
+        at_loc(engine, &mut client, "fd_shadowladder1", (2547, 3421), None, &[]);
+        settle(engine, &mut client, 4);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(at.z() > 5000, "down the ladder: {},{}", at.x(), at.z());
+        at_loc(engine, &mut client, "ladder_32015", (2629, 5072), None, &[]);
+        settle(engine, &mut client, 4);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert!(at.z() < 3500, "back up: {},{}", at.x(), at.z());
+
+        // Another ring in its place hides it again.
+        put(engine, &client, "inv", 20, "ring_of_recoil", 1);
+        let other = id(engine, "obj", "ring_of_recoil");
+        client.if_button(2, BACKPACK, 20, other);
+        settle(engine, &mut client, 3);
+        assert_eq!(shown(engine, &client), 0);
+        no_errors(engine);
+    });
+}
+
+/// A walkable tile of Damis's part of the cave.
+fn damis_room() -> (u16, u16) {
+    (0..8u16)
+        .flat_map(|dx| (0..8u16).map(move |dz| (2736 + dx, 5088 + dz)))
+        .find(|&(x, z)| walkable(x, 0, z))
+        .expect("a floor tile")
+}
+
+/// Walks into Damis's room from outside it and listens.
+fn enter_damis_room(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    engine.harness_telejump(client.pid, 2629, 0, 5071);
+    settle(engine, client, 3);
+    let at = damis_room();
+    engine.harness_telejump(client.pid, at.0, 0, at.1);
+    keep_alive(engine, client);
+    converse(engine, client, &[], 20)
+}
+
+#[test]
+fn the_shadow_diamond_is_won_from_damis() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_damis", HUNT);
+        set_var(engine, &client, "deserttreasurevarbit2", 2 << 24);
+        enter_damis_room(engine, &mut client);
+        assert!(
+            npcs(engine, "fd_damis_normal").is_empty(),
+            "unseen without the ring"
+        );
+
+        put(engine, &client, "worn", 12, "fd_ring_visibility", 1);
+        let t = enter_damis_room(engine, &mut client);
+        chatted(&t.messages, "A voice seems to come from the walls around you;");
+        let first = npcs(engine, "fd_damis_normal");
+        assert_eq!(first.len(), 1, "Damis spawns");
+        finish_off_one(engine, &mut client, first[0].0);
+        assert!(npcs(engine, "fd_damis_normal").is_empty());
+        assert_eq!(varbit2(engine, &client, 24, 5), 3);
+        let second = npcs(engine, "damis_1975");
+        assert_eq!(second.len(), 1, "his second form");
+        finish_off(engine, &mut client, second[0].0);
+        assert!(npcs(engine, "damis_1975").is_empty());
+        assert_eq!(held(engine, &client, "fd_dark_diamond"), 1);
+        assert_eq!(varbit2(engine, &client, 24, 5), 4);
+
+        empty(engine, &client);
+        let t = enter_damis_room(engine, &mut client);
+        chatted(
+            &t.messages,
+            "The Diamond of Shadow seems to have mystically found its way back here...",
+        );
+        assert!(npcs(engine, "fd_damis_normal").is_empty());
+        assert!(npcs(engine, "damis_1975").is_empty());
+        no_errors(engine);
+    });
+}
+
+/// `finish_off`, stopping as soon as the npc is gone, before its second form is hit.
+fn finish_off_one(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
+    let npc = engine.get_npc_mut(nid).expect("the npc is there");
+    npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+    npc.npc.stats.levels[NpcStat::Defence as usize] = 0;
+    let old = npc.npc.uid.id();
+    for _ in 0..30 {
+        if engine.get_npc(nid).is_none_or(|n| n.npc.uid.id() != old) {
+            break;
+        }
+        client.op_npc(2, nid);
+        keep_alive(engine, client);
+        converse(engine, client, &[], 3);
+    }
+}
