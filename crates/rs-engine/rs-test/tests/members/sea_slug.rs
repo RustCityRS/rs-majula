@@ -830,7 +830,8 @@ fn the_whole_quest_plays_through() {
         open_door(engine, &mut client, KENNITH_DOOR, false);
 
         leg(engine, &client, "crane");
-        walk(engine, &mut client, (CRANE.0, CRANE.1 + 3));
+        // The crane itself blocks the tile straight north of it at this distance.
+        walk(engine, &mut client, (CRANE.0 - 1, CRANE.1 + 3));
         let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
         settle(engine, &mut client, 20);
         at_stage(engine, &client, SAVED_KENNITH, &t);
