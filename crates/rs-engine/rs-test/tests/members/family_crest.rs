@@ -594,11 +594,30 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
                 Some(format!("{slot}:{:?}x{}", o.obj, o.num))
             })
             .collect();
+        let rock: Vec<String> = engine
+            .zones
+            .zone(2737, 0, 9689)
+            .expect("the rock's zone")
+            .locs
+            .iter()
+            .filter(|l| l.is_at(2737, 9689))
+            .map(|l| {
+                format!(
+                    "{:?} {:?} visible {} changed {} due {:?}",
+                    l.id(),
+                    l.layer(),
+                    l.visible(),
+                    l.is_changed(),
+                    l.last_clock()
+                )
+            })
+            .collect();
         assert_eq!(
             held(engine, &client, "perfect_gold_ore"),
             2,
-            "two perfect gold ore mined; carried {carried:?}; at {:?}",
-            coord(engine, &client)
+            "two perfect gold ore mined; carried {carried:?}; at {:?}; clock {:?}; rock {rock:?}",
+            coord(engine, &client),
+            engine.clock
         );
 
         // Al Kharid's furnace: two bars, then a ruby ring and necklace.
