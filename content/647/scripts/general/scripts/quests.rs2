@@ -475,6 +475,9 @@ if (%mah3_main = ^curse_of_arrav_complete) {
 if (%fairy2_queencure_quest = ^fairytale2_complete) {
     $questpoints = add($questpoints, ^fairytale2_questpoints);
 }
+if (%giantdwarf_quest = ^giantdwarf_complete) {
+    $questpoints = add($questpoints, ^giantdwarf_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
