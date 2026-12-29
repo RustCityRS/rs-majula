@@ -3,6 +3,8 @@ mod app;
 mod cached;
 mod date;
 #[cfg(since_647)]
+mod dev_board;
+#[cfg(since_647)]
 mod mail;
 mod metrics;
 mod news_render;
@@ -83,6 +85,21 @@ struct Args {
     #[cfg(since_647)]
     #[arg(long, env = "RS_MAIL_API_URL", default_value = mail::RESEND_URL, hide = true)]
     mail_api_url: String,
+    /// The token agents write on the development board with (`/dev/api`).
+    /// Without one that API is off.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_DEV_BOARD_TOKEN", hide_env_values = true)]
+    dev_board_token: Option<String>,
+    /// Whether anyone may read the development board; otherwise only staff.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_DEV_BOARD_PUBLIC", default_value_t = false, action = ArgAction::Set)]
+    dev_board_public: bool,
+    /// The staff who may write on the development board, by display name and
+    /// separated by commas, for when agents hold staff accounts too. Unset,
+    /// every staff account may.
+    #[cfg(since_647)]
+    #[arg(long, env = "RS_DEV_BOARD_WRITERS", value_delimiter = ',')]
+    dev_board_writers: Vec<String>,
     #[arg(long, env = "RS_WEB_MEDIA_DIR")]
     media_dir: Option<PathBuf>,
     /// The site's look: `auto` is the 2004 winter one from 7 December to
@@ -245,6 +262,13 @@ async fn main() -> Result<()> {
         tokens: SignInTokens::new(),
         #[cfg(since_647)]
         sessions: session::tokens(&pepper),
+        #[cfg(since_647)]
+        dev: dev_board::DevBoard::new(
+            &pepper,
+            args.dev_board_token.as_deref(),
+            args.dev_board_public,
+            &args.dev_board_writers,
+        ),
         turnstile,
         #[cfg(since_647)]
         mail,
