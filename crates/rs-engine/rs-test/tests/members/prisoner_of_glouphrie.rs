@@ -264,8 +264,11 @@ fn the_reunion_completes_the_quest() {
         assert_eq!(xp(engine, &client, RUNECRAFT), 450_000, "45,000 Runecrafting xp");
         // Golrie's surface talk runs the Golrana scene; after completion it must not move the stage.
         spawn(engine, &mut client, 1);
-        let again = talk(engine, &mut client, "glo3_golrie_tgv", &[]);
-        assert_eq!(stage(engine, &client), COMPLETE, "{:?}", again.texts);
+        // No dialogue opens here, so no `talk`: waiting on one would idle the client out.
+        let (golrie, ..) = npcs(engine, "glo3_golrie_tgv")[0];
+        talk_to(&mut client, golrie);
+        settle(engine, &mut client, 8);
+        assert_eq!(stage(engine, &client), COMPLETE);
         no_errors(engine);
     });
 }
