@@ -456,7 +456,7 @@ fn pull(
     }
 }
 
-fn give_many(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: i32) {
+fn give_many(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
     engine
