@@ -10,6 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -85,6 +86,8 @@ fn messages(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Ve
 
 fn beside_truck(engine: &mut Engine, client: &mut HarnessClient) {
     let (x, z) = TRUCK;
+    // A bear or bandit's swing turns the player from the truck to it.
+    world::calm(engine, x, z, 24);
     let (sx, sz) = [
         (0i16, -1i16),
         (0, 1),
@@ -260,8 +263,8 @@ fn the_elite_headband_banks_200_coal_a_day() {
         // The next day the bank takes it again.
         set_var(engine, &client, "coal_truck_bank_day", 0);
         fill(engine, &client);
-        use_on(engine, &mut client, "coal", 0);
-        assert_eq!(total(engine, &client, "bank", "coal"), 228);
+        let said = use_on(engine, &mut client, "coal", 0);
+        assert_eq!(total(engine, &client, "bank", "coal"), 228, "{said:?}");
         assert_eq!(var(engine, &client, "coal_truck"), 24);
     });
 }

@@ -44,4 +44,5 @@ if (inv_freespace(inv) < 1) {
 // STAND-IN: how long the bookcase stays open is not known; its own animation only.
 loc_anim(fenk_bookcase_open);
 inv_add(inv, $amulet, 1);
-~mesbox("As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment. You find <$name> amulet in the secret compartment.");
+~mesbox("As you pull the book a hidden latch springs into place, and the bookcase swings open, revealing a secret compartment.");
+~mesbox("You find <$name> amulet in the secret compartment.");
