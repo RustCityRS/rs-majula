@@ -1,0 +1,315 @@
+// Hunt for Red Raktuber, part 3: Ping and Pong's lullaby, the sleeping guard, the war room.
+// Dialogue wording is the later wiki's (Hunt for Red Raktuber, rev 37051625), not a 2011 source.
+// Stages 45/50/55/65/70/75, which words count as good, the button and door behaviour, throwing the
+// player out through the blast door, and the lack of a fade at the song are unsourced picks
+// (see the PR body). Ping and Pong's spawn tiles are unsourced too.
+
+[proc,rak_ping](string $string)
+~chatnpc_specific("Ping", peng_ping, $string);
+
+[proc,rak_pong](string $string)
+~chatnpc_specific("Pong", peng_pong, $string);
+
+[proc,rak_kgp](string $string)
+~chatnpc_specific("KGP Agent", peng_kgp, $string);
+
+// The words of the menus, in the menu's order: slots 3 and 5 have their own lists.
+[proc,rak_word](int $slot, int $choice)(string)
+if ($slot = 3) {
+    if ($choice = 1) {
+        return("Blue");
+    } else if ($choice = 2) {
+        return("Green");
+    } else if ($choice = 3) {
+        return("Warm");
+    } else if ($choice = 4) {
+        return("Red");
+    }
+    return("Caffeinated");
+}
+if ($slot = 5) {
+    if ($choice = 1) {
+        return("Coffee");
+    } else if ($choice = 2) {
+        return("Feather");
+    } else if ($choice = 3) {
+        return("Blanket");
+    } else if ($choice = 4) {
+        return("Kiss");
+    }
+    return("Cocoa");
+}
+if ($choice = 1) {
+    return("Claws");
+} else if ($choice = 2) {
+    return("Sharks");
+} else if ($choice = 3) {
+    return("Bears");
+} else if ($choice = 4) {
+    return("Chicklings");
+}
+return("Squirrels");
+
+// The creatures of the guard's good dreams (chicklings, squirrels) open the song, his nightmares
+// (claws, sharks, bears) are the ones the singer is cooler than, the sea is blue and the weapon is
+// one of cocoa, blanket or kiss.
+[proc,rak_lyrics_good]()(boolean)
+if (%peng_rak_word1 < 4 | %peng_rak_word2 < 4) {
+    return(false);
+}
+if (%peng_rak_word3 ! 1) {
+    return(false);
+}
+if (%peng_rak_word4 < 1 | %peng_rak_word4 > 3 | %peng_rak_word6 < 1 | %peng_rak_word6 > 3) {
+    return(false);
+}
+if (%peng_rak_word5 < 3) {
+    return(false);
+}
+return(true);
+
+// Ping and Pong.
+[opnpc1,peng_ping] @red_raktuber_bards;
+[opnpc1,peng_pong] @red_raktuber_bards;
+
+[label,red_raktuber_bards]
+if (%peng_rak_quest < ^red_raktuber_reported | %peng_rak_quest >= ^red_raktuber_asleep) {
+    ~rak_ping("<p,neutral>Dude, now is not a good time. The creative vibes are upon us.");
+} else if (%peng_rak_quest = ^red_raktuber_reported) {
+    ~rak_pong("<p,happy>Dude, it's great to see you again.");
+    ~rak_ping("<p,happy>Yeah man, it's fantabulous.");
+    ~chatplayer("<p,happy>I'm glad to see you, too. What's the 'berg gossip? Anything unusual going on lately?");
+    ~rak_pong("<p,neutral>Man, gossip is so base. It totally wrecks your karma.");
+    ~rak_ping("<p,neutral>But people have been saying weird stuff about sandwiches lately.");
+    ~chatplayer("<p,confused>Sandwiches?");
+    ~rak_ping("<p,confused>Yeah, man, it totally confused me, man.");
+    ~rak_ping("<p,neutral>It was something about how this sandwich had gone rogue.");
+    ~rak_pong("<p,happy>Oh yeah, dude, I like totally remember that now. First, some of the KGP brought some uncool short people here, and then all of a sudden everyone was talking about this sandwich.");
+    ~chatplayer("<p,confused>I think by sandwich you mean submarine, but what short people are you talking about? Why are they uncool?");
+    ~rak_pong("<p,neutral>Dude, they're uncool because they're from places that are not cool? Like, where the temperature is warmer, duh.");
+    ~rak_pong("<p,neutral>They had big beards, but we didn't see them long. They took them to the War Room.");
+    ~chatplayer("<p,neutral>I think I should talk to these uncool short people. It's suspicious that they show up and then a submarine gets launched.");
+    ~rak_pong("<p,neutral>Dude, you can't see them. The guard is back at his post by the doors. He got in a lot of trouble for leaving his post to yell at us the last time you were here.");
+    ~rak_ping("<p,happy>Totally. I don't think he'll leave his post again, like ever!");
+    ~chatplayer("<p,angry>I need to get into the War Room!");
+    ~rak_pong("<p,neutral>Maybe you should talk to the guard. If the dude's in a good mood he might let you through.");
+    ~rak_ping("<p,neutral>He's never in a good mood, man. He'd only let you through if he was unconscious, like asleep.");
+    ~chatplayer("<p,confused>Are you saying I should hit him over the head and knock him out?");
+    ~rak_pong("<p,scared>No way, dude! That's totally bad karma. I meant you should sing him a lullaby or something.");
+    ~chatplayer("<p,confused>How can I be sure that'd make him fall asleep? He might just arrest me for being a nuisance.");
+    ~rak_ping("<p,happy>I know! We've got this, like, almost done song. If you found out what makes him sleepy, we could sing about it. That'd make him fall asleep for sure.");
+    ~chatplayer("<p,neutral>That seems like a pretty thin idea, but I don't have any other options.");
+    ~red_raktuber_set_progress(^red_raktuber_asked);
+} else if (%peng_rak_quest = ^red_raktuber_asked) {
+    ~rak_ping("<p,neutral>Yo, man, have you talked to the guard? Find out what makes him sleepy, and we'll try to write a song for you.");
+    ~chatplayer("<p,neutral>Yeah, I'll go do that.");
+} else if (%peng_rak_quest = ^red_raktuber_questioned) {
+    ~chatplayer("<p,neutral>I spoke to the guard and found out what makes him sleepy...but also what doesn't make him sleepy. I think I have enough information now.");
+    ~rak_ping("<p,happy>Gnarly, bro. We'll read our song to you and then you can fill in the blank spots with the words you got from the guard.");
+    @red_raktuber_words;
+} else {
+    ~rak_ping("<p,neutral>Do you want to sing the song to the guard now or do you want to work on the words some more?");
+    def_int $choice = ~p_choice2("Sing to the guard.", 1, "Work on the words.", 2);
+    if ($choice = 1) {
+        ~chatplayer("<p,happy>Let's go pester the guard with our song!");
+        ~rak_ping("<p,happy>We're right behind you, dude. Lead the way and we'll be your back-up.");
+    } else {
+        ~chatplayer("<p,neutral>I'd like to work run through the words again.");
+        @red_raktuber_words;
+    }
+}
+
+[label,red_raktuber_words]
+~rak_ping("<p,happy>Rockhopper peeenguin, on the ice crop,<br>when the ice breaks, your body will drop.");
+~rak_ping("<p,neutral>The next line, we need a word. It goes: 'Something' will come circling, watching your fall,");
+%peng_rak_word1 = ~p_choice5_header("Claws", 1, "Sharks", 2, "Bears", 3, "Chicklings", 4, "Squirrels", 5, "Choose a word to replace 'something'");
+~rak_ping("<p,happy>Great word! The next line needs a word too: and down will come penguin, 'things' and all.");
+%peng_rak_word2 = ~p_choice5_header("Claws", 1, "Sharks", 2, "Bears", 3, "Chicklings", 4, "Squirrels", 5, "Choose a word to replace 'things'");
+~rak_ping("<p,neutral>Next line: rockhopper peeenguin, in the 'something' sea.");
+%peng_rak_word3 = ~p_choice5_header("Blue", 1, "Green", 2, "Warm", 3, "Red", 4, "Caffeinated", 5, "Choose a word to replace 'something'");
+~rak_ping("<p,neutral>Here's another one: 'things' are approaching, they want you for tea,");
+%peng_rak_word4 = ~p_choice5_header("Claws", 1, "Sharks", 2, "Bears", 3, "Chicklings", 4, "Squirrels", 5, "Choose a word to replace 'things'");
+~rak_ping("<p,neutral>Almost done with the song: you can defeat these terrible foes, with your secret weapon: a 'something' on the nose.");
+%peng_rak_word5 = ~p_choice5_header("Coffee", 1, "Feather", 2, "Blanket", 3, "Kiss", 4, "Cocoa", 5, "Choose a word to replace 'something'");
+~rak_ping("<p,neutral>Okay, this is the last bit we need help with: rockhopper penguin, king of the sea, you are way cooler than 'they' could be.");
+%peng_rak_word6 = ~p_choice5_header("Claws", 1, "Sharks", 2, "Bears", 3, "Chicklings", 4, "Squirrels", 5, "Choose a word to replace 'they'");
+~rak_ping("<p,happy>Those are all the words we need. Let's rock out!");
+~rak_song;
+~rak_ping("<p,happy>How'd that sound, dude? Are you happy with it?");
+def_int $choice = ~p_choice2("Yes, that sounds great!", 1, "No, I want to tweak some of the words.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>No, I want to tweak some of the words. Can you run through it again?");
+    @red_raktuber_words;
+}
+~chatplayer("<p,happy>Yes, that sounds great. Let's go make the guard narcoleptic!");
+~rak_ping("<p,happy>We're right behind you, dude. Lead the way and we'll be your back-up.");
+if (%peng_rak_quest < ^red_raktuber_lyrics) {
+    ~red_raktuber_set_progress(^red_raktuber_lyrics);
+}
+
+// The song, with the words picked (by Ping, at the guard; by Ping and Pong as they go over it).
+[proc,rak_song]()
+~rak_ping("<p,happy>Rockhopper peeenguin, on the ice crop,<br>when the ice breaks, your body will drop.");
+~rak_ping("<p,happy><~rak_word(1, %peng_rak_word1)> will come circling, watching your fall,");
+~rak_ping("<p,happy>And down will come penguin, <~rak_word(2, %peng_rak_word2)> and all.");
+~rak_ping("<p,happy>Rockhopper peeenguin, in the <~rak_word(3, %peng_rak_word3)> sea.");
+~rak_ping("<p,happy><~rak_word(4, %peng_rak_word4)> are approaching, they want you for tea,");
+~rak_ping("<p,happy>You can defeat these terrible foes, with your secret weapon: a <~rak_word(5, %peng_rak_word5)> on the nose.");
+~rak_ping("<p,happy>Rockhopper penguin, king of the sea, you are way cooler than <~rak_word(6, %peng_rak_word6)> ever could be.");
+
+// The guard at the doors.
+[opnpc1,peng_multi_kgp_booth] @red_raktuber_guard;
+[opnpc1,peng_rak_multi_kgp_booth_asleep] @red_raktuber_guard;
+
+[label,red_raktuber_guard]
+if (%peng_rak_quest >= ^red_raktuber_asleep) {
+    ~rak_kgp("<p,neutral>Z z z z");
+} else if (%peng_rak_quest < ^red_raktuber_asked) {
+    ~chatplayer("<p,neutral>Can I get through these doors?");
+    ~rak_kgp("<p,angry>No one gets through the doors. Those are my orders.");
+} else if (%peng_rak_quest = ^red_raktuber_asked) {
+    ~chatplayer("<p,happy>So... guarding. Must be a pretty tiring job, eh?");
+    ~rak_kgp("<p,neutral>Not really. I find it stimulating, getting to yell at people.");
+    ~chatplayer("<p,happy>But you must have those days when you'd really like a nap. Up late the night before, didn't get to have any tea. Yep, must make you pretty tired.");
+    ~rak_kgp("<p,neutral>I am in bed by sundown, sleep the whole night, and I avoid caffeinated drinks. I want to grow another two inches.");
+    ~rak_kgp("<p,angry>So, no - I don't feel like having nap.");
+    ~chatplayer("<p,confused>By sundown? That's amazing. How do you do it? You must have a routine that helps you get to sleep.");
+    ~rak_kgp("<p,happy>Well, I do, actually. I drink some warm cocoa, kiss my chicklings goodnight and wrap my feathers in a green blanket. Then I have pleasant dreams about the big blue sea and squirrels playfully running around on the coast.");
+    ~chatplayer("<p,happy>That sounds really peaceful. No wonder you feel so well rested!");
+    ~rak_kgp("<p,angry>It's not always that pleasant. Those terrible bards play music all night and, even though I hate the taste, I have to drink coffee the next day to stay awake. Then I have nightmares the next night about bears coming at me with their claws and then sharks chomping and making the sea go red. That's why I arrest those bards all the time, so I can get a good night's sleep!");
+    ~chatplayer("<p,neutral>Oh. I see. Well, I'll be toddling off now. Hope you sleep well!");
+    ~red_raktuber_set_progress(^red_raktuber_questioned);
+} else if (%peng_rak_quest = ^red_raktuber_questioned) {
+    @red_raktuber_guard_sleepy;
+} else {
+    ~rak_kgp("<p,angry>What do you want?");
+    def_int $choice = ~p_choice2("What makes you sleepy, again?", 1, "I want to sing you a song.", 2);
+    if ($choice = 1) {
+        @red_raktuber_guard_sleepy;
+    }
+    ~chatplayer("<p,happy>And a one, and a two, and a three.");
+    ~rak_song;
+    if (~rak_lyrics_good = false) {
+        ~rak_kgp("<p,angry>Alright, that's enough racket.");
+        ~rak_kgp("<p,angry>I'm tired of hearing this. It'll give me nightmares!");
+        ~chatplayer("<p,sad>We'd better give it a rest, boys.");
+    } else {
+        ~rak_kgp("<p,neutral>Z Z Z");
+        ~red_raktuber_set_progress(^red_raktuber_asleep);
+        ~chatplayer("<p,happy>He's asleep! Yes, we did it! Looks like he'll be out for hours.");
+        ~chatplayer("<p,neutral>Still, I better hurry and get into the War Room.");
+        ~rak_kgp("<p,neutral>Z z z z");
+    }
+}
+
+[label,red_raktuber_guard_sleepy]
+~chatplayer("<p,neutral>What makes you sleepy, again?");
+~rak_kgp("<p,happy>I drink some warm cocoa, kiss my chicklings goodnight and wrap my feathers in a green blanket. Then I have pleasant dreams about the big blue sea and squirrels playfully running around on the coast.");
+~chatplayer("<p,happy>That sounds really peaceful. No wonder you feel so well rested!");
+
+// Larry, from the first word with Ping and Pong to the dwarves.
+[label,red_raktuber_larry_lullaby]
+if (%peng_rak_quest < ^red_raktuber_asleep) {
+    ~chatplayer("<p,happy>I spoke to Ping and Pong. I think I may have a lead on who's building the submarine.");
+    ~rak_larry_ice("<p,angry>Well, you better follow it up!");
+} else if (%peng_rak_quest = ^red_raktuber_asleep) {
+    ~rak_larry_ice("<p,neutral>How are things going inside the base? Are you making any progress with learning how to sabotage or find the submarine?");
+    ~chatplayer("<p,happy>I spoke to Ping and Pong - those two bards with the cowbells and bongos - to see if they had any useful information. They thought the submarine was a sandwich!");
+    ~chatplayer("<p,happy>They helped me put the guard at the door asleep, though, so now I can go see what's going on in the War Room.");
+} else if (%peng_rak_quest = ^red_raktuber_thrown_out) {
+    ~chatplayer("<p,happy>I found out who made the submarine. The penguins have kidnapped some dwarves and forced them to design and build the submarine.");
+    ~rak_larry_ice("<p,neutral>Fascinating. The penguins are getting more aggressive and resourceful.");
+    ~chatplayer("<p,neutral>I think the dwarves are the key to learning how to disable the sub, but they won't help me unless I give them something in return.");
+    ~rak_larry_ice("<p,confused>What could they want? They're dwarves, so I suppose they might want beer. I would, if I was kidnapped by penguins.");
+    ~chatplayer("<p,happy>They want penguin suits, so they can escape! I can make more, but can you cast the spell from this distance?");
+    ~rak_larry_ice("<p,angry>No, I can't cast the spell from that distance. I can't maintain it for more than one person, anyway. Dwarves are pretty short. They're not as small as penguins, though - I don't see how wearing a penguin suit would disguise them enough to escape.");
+    ~chatplayer("<p,angry>They were insistent on having the suits, or they wouldn't help me.");
+    ~rak_larry_ice("<p,neutral>Well, who am I to stop them from trying to escape?");
+    ~rak_larry_ice("<p,neutral>Since they're larger than your average penguin, you'll need more silk than usual.");
+    ~rak_larry_ice("<p,neutral>In fact, I think you'll need about eight silk pieces in total. But you won't need the clockwork inside the suit, so you won't need to make it at your house.");
+    ~rak_larry_ice("<p,neutral>Just take the eight silk, four wooden planks, a needle and thread to the dwarves. Then you can show them how to make a suit.");
+    ~chatplayer("<p,neutral>Okay, I think I can manage that, I better get started gathering those supplies.");
+} else {
+    @red_raktuber_larry_gossip;
+}
+
+// The control panel and the blast doors.
+[oploc1,peng_base_door_button]
+if (%peng_rak_quest >= ^red_raktuber_asleep & %peng_rak_quest < ^red_raktuber_doors_open) {
+    ~red_raktuber_set_progress(^red_raktuber_doors_open);
+} else if (%peng_rak_quest < ^red_raktuber_asleep) {
+    mes("Nothing interesting happens.");
+}
+
+[oploc1,peng_base_blast_door]
+if (%peng_rak_quest = ^red_raktuber_proven) {
+    mes("The KGP thinks you are a threat.");
+    ~rak_kgp("<p,angry>There has been a breach! Red alert!");
+    p_telejump(^red_raktuber_ice_coord);
+    ~red_raktuber_set_progress(^red_raktuber_thrown_out);
+    ~chatplayer("<p,angry>Urrrrrgh!");
+} else if (%peng_rak_quest >= ^red_raktuber_doors_open) {
+    if (coordz(coord) < ^red_raktuber_door_z) {
+        p_telejump(movecoord(coord, 0, 0, 2));
+    } else {
+        p_telejump(movecoord(coord, 0, 0, -2));
+    }
+} else {
+    mes("Nothing interesting happens.");
+}
+
+// The dwarves of the war room.
+[opnpc1,peng_rak_multi_dwarf1] ~red_raktuber_dwarf("Obert", obert);
+[opnpc1,peng_rak_multi_dwarf2] ~red_raktuber_dwarf("Medwin", medwin);
+[opnpc1,peng_rak_multi_dwarf3] ~red_raktuber_dwarf("Baden", baden);
+[opnpc1,peng_rak_multi_dwarf4] ~red_raktuber_dwarf("Glosur", glosur);
+
+[proc,red_raktuber_dwarf](string $name, npc $npc)
+if (%peng_rak_quest = ^red_raktuber_proven) {
+    ~chatnpc_specific($name, $npc, "<p,neutral>Well then, have you brought us anything worthwhile?");
+    ~chatplayer("<p,neutral>I haven't spoken to Larry yet.");
+    return;
+}
+def_int $opener = random(5);
+if ($opener = 0) {
+    ~chatnpc_specific($name, $npc, "<p,angry>The work we're doing can't be rushed, no matter what your penguin schedule is.");
+} else if ($opener = 1) {
+    ~chatnpc_specific($name, $npc, "<p,angry>Before you ask: no, the Pescaling can't make any more changes to the design! We're too far along for that.");
+} else if ($opener = 2) {
+    ~chatnpc_specific($name, $npc, "<p,angry>Stop pestering us! How are we supposed to work when you penguins barge in every few minutes?");
+} else if ($opener = 3) {
+    ~chatnpc_specific($name, $npc, "<p,angry>Can't you see I'm busy? You penguins are all alike, no manners.");
+} else {
+    ~chatnpc_specific($name, $npc, "<p,angry>We're working as fast as we can. If you penguins keep interrupting we'll make no progress.");
+}
+if (%peng_rak_quest > ^red_raktuber_proven) {
+    return;
+}
+if (%peng_transmog = 1) {
+    ~chatplayer("<p,confused>I don't understand, what are you doing here?");
+    ~chatnpc_specific($name, $npc, "<p,angry>Haven't you been listening? I don't have anything to say to you, penguin!");
+    ~chatplayer("<p,angry>But I'm not a penguin! I'm a spy. I need to speak to you.");
+    ~chatnpc_specific($name, $npc, "<p,happy>Ha ha. Like I'm going to fall for that one. If you're a spy, prove it.");
+    ~chatplayer("<p,neutral>If I get out of the suit now, when I leave this room, I'll be kicked off of the Iceberg.");
+    def_int $choice = ~p_choice2_header("Yes", 1, "No", 2, "Leave the suit and prove you're a spy?");
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>I am a spy...but I don't want to prove it right now.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Okay, here goes nothing.");
+    ~rak_suit_off;
+}
+~chatplayer("<p,happy>See! I am a spy. I built this penguin suit and this guy, Larry, shrinks me with magic so I can fit inside.");
+~chatplayer("<p,confused>Now, will you tell me what you're doing here? This doesn't seem like a normal environment for dwarves.");
+~chatnpc_specific($name, $npc, "<p,neutral>Impressive. A suit to make you look like a penguin...");
+~chatnpc_specific($name, $npc, "<p,neutral>What we're doing here? We're prisoners who were kidnapped and forced to work for the penguins.");
+~chatnpc_specific($name, $npc, "<p,neutral>The penguins managed to build a large clockwork penguin, similar to your suit there, but they wanted something more versatile. Somehow they heard that we dwarves are skilled engineers.");
+~chatplayer("<p,confused>So, what exactly did you create?");
+~chatnpc_specific($name, $npc, "<p,neutral>We created a submarine.");
+~chatplayer("<p,angry>So it was you! That submarine is terrorising the coasts and is threatening to destroy major ports!");
+~chatplayer("<p,neutral>I'm trying to gather enough information to stop it.");
+~chatplayer("<p,neutral>Since you built it, you should know how to disable it. Could you teach me?");
+~chatnpc_specific($name, $npc, "<p,angry>Why would we do that? If we help you disable it, they'll just make us build another one. There's nothing in it for us.");
+~chatnpc_specific($name, $npc, "<p,neutral>If you brought us one of those penguin suits for each of us, then we can discuss training you. With those suits, we could escape from here.");
+~chatplayer("<p,neutral>I'll need to speak to Larry first, I don't know if he can cast his spell far enough for you to get in the suit.");
+~red_raktuber_set_progress(^red_raktuber_proven);
