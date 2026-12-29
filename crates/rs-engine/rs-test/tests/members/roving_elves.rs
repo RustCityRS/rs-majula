@@ -1,15 +1,19 @@
 //! Roving Elves (647), the start: the fire remains, the quest list's journal, Islwyn and
-//! Eluned. Coordinates are cache 786's (maps l35_50 and n35_49).
+//! Eluned, then the moss giant's seed, its re-enchantment and the planting in Glarial's chalice
+//! room. Coordinates are cache 786's (maps l35_50, n35_49, n39_153 and n40_154).
 #![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -226,6 +230,296 @@ fn the_fire_islwyn_and_eluned_start_the_quest() {
         let t = islwyn(engine, &mut client, &[]);
         assert!(t.said("the east lands are no place for my kind"), "{:?}", t.texts);
         assert_eq!(varp(engine, &client, "varplayer_402"), 3);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// The giants' corner of Glarial's tomb.
+const GIANTS: (u16, u16) = (2541, 9832);
+/// The raised chalice room, two tiles from the chalice.
+const CHALICE_ROOM: (u16, u16) = (2603, 9912);
+const BACKPACK: i32 = 149 << 16;
+/// %varp 1240: the life points, above bit 0.
+const LIFE: u16 = 1240;
+const ENCHANTED: i32 = 4;
+const PLANTED: i32 = 5;
+
+fn obj(engine: &Engine, name: &str) -> TypeId {
+    *engine
+        .cache
+        .objs
+        .debugnames
+        .get(name)
+        .unwrap_or_else(|| panic!("no obj {name}"))
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .total(o) as i32
+}
+
+fn empty_pack(engine: &mut Engine, client: &HarnessClient) {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .clear();
+}
+
+/// Level 99 in every skill and full life points.
+fn seasoned(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for skill in 0..player.stats.levels.len() {
+        player.stats.levels[skill] = 99;
+        player.stats.base_levels[skill] = 99;
+        player.stats.xp[skill] = 130_344_310;
+    }
+    heal(engine, client);
+}
+
+fn heal(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let bit0 = player.vars.get(LIFE).as_int() & 1;
+    player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
+}
+
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(LIFE)
+        .as_int()
+        >> 1
+}
+
+/// The living level-84 moss giants: nid and tile.
+fn giants(engine: &Engine) -> Vec<(Nid, (u16, u16))> {
+    let want = engine
+        .cache
+        .npcs
+        .get_by_debugname("roving_mossgiant")
+        .expect("npc roving_mossgiant")
+        .id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .filter(|n| n.npc.stats.levels[NpcStat::Hitpoints as usize] > 0)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), (c.x(), c.z()))
+        })
+        .collect()
+}
+
+/// Kills one giant (waiting for a respawn if need be) and takes `loot` from where it fell.
+fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
+    for _ in 0..200 {
+        if !giants(engine).is_empty() {
+            break;
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        settle(engine, client, 1);
+    }
+    let (nid, at) = *giants(engine).first().expect("a giant is spawned");
+    stand_by(engine, client, at);
+    let mut fell = at;
+    let mut dead = false;
+    for tick in 0..200 {
+        heal(engine, client);
+        let Some(&(_, c)) = giants(engine).iter().find(|g| g.0 == nid) else {
+            dead = true;
+            break;
+        };
+        fell = c;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        if tick % 8 == 0 {
+            client.op_npc(2, nid);
+        }
+        settle(engine, client, 1);
+    }
+    assert!(dead, "the giant dies");
+    // The death animation, then the drop.
+    settle(engine, client, 6);
+    for name in loot {
+        let o = obj(engine, name);
+        client.op_obj(3, fell.0, fell.1, o);
+        settle(engine, client, 5);
+    }
+}
+
+/// Plant, the seed's first backpack op.
+fn plant(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let seed = obj(engine, "roving_new_consecration_seed");
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let pack = engine.harness_player(client.pid).unwrap();
+    let pack = pack.invs.get(&inv).unwrap();
+    let slot = (0..28).find(|&s| pack.has_at(s, seed)).expect("the seed is held");
+    client.if_button(1, BACKPACK, slot, seed);
+    let mut out = Vec::new();
+    for _ in 0..10 {
+        engine.tick();
+        out.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    out
+}
+
+#[test]
+fn the_tombs_moss_giants_attack_and_drop_the_old_seed() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rove_giant", true);
+        seasoned(engine, &client);
+
+        let spawned = giants(engine);
+        assert_eq!(spawned.len(), 2, "{spawned:?}");
+        for &(nid, (x, z)) in &spawned {
+            assert!(!rsmod::is_flagged(x, z, 0, 0x200000), "({x}, {z}) is floor");
+            assert!(x.abs_diff(GIANTS.0) < 20 && z.abs_diff(GIANTS.1) < 30);
+            let n = engine.get_npc_mut(nid).unwrap();
+            assert_eq!(n.npc.stats.levels[NpcStat::Hitpoints as usize], 1200);
+        }
+
+        // Aggressive: it comes for a player who does nothing, and hits for up to 140.
+        stand_by(engine, &mut client, spawned[0].1);
+        let mut worst = 0;
+        for _ in 0..300 {
+            heal(engine, &client);
+            client.send(ClientProt::NoTimeout, &[]);
+            settle(engine, &mut client, 1);
+            worst = worst.max(990 - life(engine, &client));
+            if worst > 0 {
+                break;
+            }
+        }
+        assert!(worst > 0, "the giant hits");
+        assert!(worst <= 280, "two hits of 140 at most: {worst}");
+
+        // Off the quest: big bones, never the seed.
+        for _ in 0..6 {
+            empty_pack(engine, &client);
+            kill_giant(engine, &mut client, &["big_bones", "roving_old_consecration_seed"]);
+            assert_eq!(held(engine, &client, "big_bones"), 1);
+            assert_eq!(held(engine, &client, "roving_old_consecration_seed"), 0);
+        }
+
+        set_varp(engine, &client, "varplayer_402", 3);
+        let mut kills = 0;
+        while held(engine, &client, "roving_old_consecration_seed") == 0 {
+            assert!(kills < 80, "the seed drops");
+            kills += 1;
+            empty_pack(engine, &client);
+            kill_giant(engine, &mut client, &["roving_old_consecration_seed"]);
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn eluned_re_enchants_the_seed_and_replaces_a_lost_one() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rove_enchant", true);
+        set_varp(engine, &client, "varplayer_402", 3);
+        give(engine, &client, 0, "roving_old_consecration_seed");
+
+        let t = eluned(engine, &mut client);
+        for line in [
+            "Yes I have it here.",
+            "You hand the crystal seed to Eluned.",
+            "How odd. I can see her lips moving... But there's no sound.",
+            "Eluned hands you an enchanted crystal seed.",
+            "close to her remains and she will rest in peace.",
+        ] {
+            assert!(t.said(line), "{line:?}: {:?}", t.texts);
+        }
+        assert_eq!(held(engine, &client, "roving_old_consecration_seed"), 0);
+        assert_eq!(held(engine, &client, "roving_new_consecration_seed"), 1);
+        assert_eq!(varp(engine, &client, "varplayer_402"), ENCHANTED);
+
+        let t = eluned(engine, &mut client);
+        assert!(t.said("Have you managed to reconsecrate"), "{:?}", t.texts);
+        assert!(t.said("Well I'll go finish the job then."), "{:?}", t.texts);
+        let t = islwyn(engine, &mut client, &[]);
+        assert!(t.said("I hear you managed to retrieve the crystal seed."), "{:?}", t.texts);
+
+        empty_pack(engine, &client);
+        let t = eluned(engine, &mut client);
+        assert!(t.said("I lost the crystal seed."), "{:?}", t.texts);
+        assert!(t.said("Eluned hands you another enchanted crystal seed."), "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "roving_new_consecration_seed"), 1);
+        assert_eq!(varp(engine, &client, "varplayer_402"), ENCHANTED);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn the_seed_is_planted_only_in_the_chalice_room() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rove_plant", true);
+        set_varp(engine, &client, "varplayer_402", ENCHANTED);
+        give(engine, &client, 0, "roving_new_consecration_seed");
+        give(engine, &client, 1, "spade");
+
+        stand_by(engine, &mut client, ELUNED);
+        let out = plant(engine, &mut client);
+        assert!(
+            out.iter().any(|m| m == "This seed may only be planted close to Glarial's remains."),
+            "{out:?}"
+        );
+        assert_eq!(held(engine, &client, "roving_new_consecration_seed"), 1);
+
+        assert!(!rsmod::is_flagged(CHALICE_ROOM.0, CHALICE_ROOM.1, 0, 0x200000));
+        engine.harness_telejump(client.pid, CHALICE_ROOM.0, 0, CHALICE_ROOM.1);
+        settle(engine, &mut client, 3);
+        let out = plant(engine, &mut client);
+        for line in [
+            "You dig a small hole with your spade.",
+            "You drop the crystal seed in the hole.",
+        ] {
+            assert!(out.iter().any(|m| m == line), "{line:?}: {out:?}");
+        }
+        assert_eq!(held(engine, &client, "roving_new_consecration_seed"), 0);
+        assert_eq!(held(engine, &client, "spade"), 1);
+        assert_eq!(varp(engine, &client, "varplayer_402"), PLANTED);
+        assert_eq!(varp(engine, &client, "roving_elves_bits") & (1 << 4), 1 << 4);
+
+        let t = eluned(engine, &mut client);
+        assert!(t.said("Yes, it's done."), "{:?}", t.texts);
+        assert!(t.said("I'd guess he already knows."), "{:?}", t.texts);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
     });
