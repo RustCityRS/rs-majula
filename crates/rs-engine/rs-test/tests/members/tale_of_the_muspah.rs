@@ -1109,7 +1109,7 @@ fn jhallan_is_entombed_and_the_quest_completed() {
         let before = xp(engine, &client);
         let points = var(engine, &client, "qp");
         tele(engine, &mut client, CANOE_LANDING, 0);
-        tele(engine, &mut client, CANOE, 0);
+        tele(engine, &mut client, CANOE_HOME, 0);
         let t = talk_near(engine, &mut client, "mah1_erjolf_canoe_multi", &[]);
         says(
             &t,
