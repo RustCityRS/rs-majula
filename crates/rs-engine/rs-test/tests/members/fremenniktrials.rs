@@ -642,11 +642,27 @@ fn hunter(engine: &mut Engine, client: &mut HarnessClient) {
 
 /// Swensen: down his ladder and through the seven portals.
 fn navigator(engine: &mut Engine, client: &mut HarnessClient) {
-    talk(engine, client, "viking_hallifred", &["Yes"]);
-    travel(engine, client, (2644, 3657), 0);
-    op(engine, client, 1, "vt_mazeladdertopentrance", (2644, 3657));
-    settle(engine, client, 4);
-    assert!(here(engine, client).2 > 9000, "in the maze");
+    let asked = talk_near(engine, client, "viking_hallifred", &["Yes"]);
+    // The ladder is in his house: a tile across a wall from it has no way to its north side.
+    let mut said = Vec::new();
+    let tiles: Vec<_> = around((2644, 3657))
+        .filter(|&(x, z)| walkable(x, 0, z))
+        .collect();
+    for at in tiles {
+        tele(engine, client, at, 0);
+        let used = op(engine, client, 1, "vt_mazeladdertopentrance", (2644, 3657));
+        settle(engine, client, 6);
+        said.push((at, used.messages, used.texts));
+        if here(engine, client).2 > 9000 {
+            break;
+        }
+    }
+    assert!(
+        here(engine, client).2 > 9000,
+        "in the maze: at {:?}, tries {said:?}, Swensen said {:?}",
+        here(engine, client),
+        asked.texts
+    );
     for (n, at) in [
         (2631, 10002),
         (2639, 10015),
