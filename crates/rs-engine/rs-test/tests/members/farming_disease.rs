@@ -7,6 +7,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::{runner, server};
 use rs_ver::TypeId;
@@ -145,6 +146,8 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<(u16, Vec<u8>)> {
     let mut sent = Vec::new();
     for _ in 0..ticks {
+        // A silent client is logged out after 100 ticks.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
         sent.extend(client.packets());
     }
@@ -297,12 +300,10 @@ fn elstan_is_paid_and_the_crop_stays_healthy() {
         );
         let said = pay_elstan(engine, &mut client, 3);
         assert_eq!(held(engine, &client, "cert_bucket_compost"), 3);
-        assert!(
-            said.iter().any(|t| t.contains(
-                "That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you."
-            )),
-            "{said:?}"
-        );
+        // The chat box wraps the line over two components.
+        let said = said.join(" ");
+        assert!(said.contains("That'll do nicely, Sir."), "{said}");
+        assert!(said.contains("it grows for you."), "{said}");
         // Already paid: nothing more is taken.
         pay_elstan(engine, &mut client, 3);
         assert_eq!(held(engine, &client, "cert_bucket_compost"), 3);
