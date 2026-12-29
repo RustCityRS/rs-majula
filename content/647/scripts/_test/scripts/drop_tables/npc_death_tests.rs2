@@ -8,7 +8,7 @@
 // A cow: 1.76 seconds to its last pose, 3 ticks.
 [label,test_a_cow_stays_until_its_last_pose_then_drops]
 setup_player("test_player")
-p_telejump(0_50_50_30_30)
+p_telejump(0_50_50_36_60) // a tile where no other test leaves bones
 npc_add(movecoord(coord, 2, 0, 0), cow, 50)
 def_coord $at = npc_coord;
 npc_setmode(none)
