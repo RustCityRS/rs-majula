@@ -13,6 +13,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -54,7 +55,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
     settle(engine, client, 3);
 }
 
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -109,7 +110,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -160,7 +161,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -168,7 +169,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         t.texts
             .extend(settexts(&packets).into_iter().map(|(_, text)| text));
@@ -276,8 +277,6 @@ fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
         .collect()
 }
 
-/// An op on a loc from each tile about it in turn, until it is reached; then its boxes.
-
 fn set_varpbit(engine: &mut Engine, client: &HarnessClient, name: &str, value: u32) {
     let id = engine.cache.varpbits.get_by_debugname(name).unwrap().id;
     let bit = engine.cache.varpbits.get_by_id(id).unwrap();
@@ -347,7 +346,11 @@ fn burntmeat_starts_the_quest_and_my_arm_sends_to_the_plateau() {
             "eadgar_troll_chief_cook",
             &["What do you want now?", "Alright, I'll lend him a hand."],
         );
-        assert!(t.said("You gonna help My Arm grow goutweed."), "{:?}", t.texts);
+        assert!(
+            t.said("You gonna help My Arm grow goutweed."),
+            "{:?}",
+            t.texts
+        );
         assert_eq!(stage(engine, &client), AGREED);
 
         // My Arm, in the kitchen, sends the player for the lump.
@@ -374,7 +377,11 @@ fn burntmeat_starts_the_quest_and_my_arm_sends_to_the_plateau() {
 
         // Handing it to My Arm takes it and leads to the roof.
         let t = talk_near(engine, &mut client, "myarm_multi_kitchen", &[]);
-        assert!(t.said("Yep, it tasting like goutweed too."), "{:?}", t.texts);
+        assert!(
+            t.said("Yep, it tasting like goutweed too."),
+            "{:?}",
+            t.texts
+        );
         assert_eq!(held(engine, &client, "myarm_lump"), 0);
         assert_eq!(stage(engine, &client), ON_ROOF);
         no_errors(engine);
@@ -390,7 +397,11 @@ fn at_patch(engine: &mut Engine, client: &mut HarnessClient) {
     clear_pack(engine, client);
     let mut ok = false;
     for at in about(PATCH, 0) {
-        if (at.0 < PATCH.0 + 2) && (at.1 < PATCH.1 + 2) && at.0 >= PATCH.0 - 1 && at.1 >= PATCH.1 - 1 {
+        if (at.0 < PATCH.0 + 2)
+            && (at.1 < PATCH.1 + 2)
+            && at.0 >= PATCH.0 - 1
+            && at.1 >= PATCH.1 - 1
+        {
             continue;
         }
         tele(engine, client, at, 0);
@@ -410,7 +421,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
 
         // No spade: the player will not dig by hand.
         give(engine, &client, 0, "bucket_supercompost", 1);
-        let t = use_on(engine, &mut client, "bucket_supercompost", "myarm_fakefarmingpatch", PATCH, 12);
+        let t = use_on(
+            engine,
+            &mut client,
+            "bucket_supercompost",
+            "myarm_fakefarmingpatch",
+            PATCH,
+            12,
+        );
         assert!(
             t.said("I need a spade to dig the supercompost in properly."),
             "{:?}",
@@ -419,7 +437,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         assert_eq!(varpbit(engine, &client, "myarm_supercompost"), 0);
         clear_pack(engine, &client);
         give(engine, &client, 0, "feud_camel_pooh_bucket", 1);
-        let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+        let t = use_on(
+            engine,
+            &mut client,
+            "feud_camel_pooh_bucket",
+            "myarm_fakefarmingpatch",
+            PATCH,
+            12,
+        );
         assert!(
             t.said("I'm not mixing dung into the soil with my hands! I need a spade to dig it in properly."),
             "{:?}",
@@ -431,7 +456,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         clear_pack(engine, &client);
         give(engine, &client, 0, "spade", 1);
         give(engine, &client, 1, "bucket_compost", 1);
-        let t = use_on(engine, &mut client, "bucket_compost", "myarm_fakefarmingpatch", PATCH, 12);
+        let t = use_on(
+            engine,
+            &mut client,
+            "bucket_compost",
+            "myarm_fakefarmingpatch",
+            PATCH,
+            12,
+        );
         assert!(
             t.said("Unfortunately the book definitely said SUPERcompost."),
             "{:?}",
@@ -446,7 +478,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
             clear_pack(engine, &client);
             give(engine, &client, 0, "spade", 1);
             give(engine, &client, 1, "feud_camel_pooh_bucket", 1);
-            let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+            let t = use_on(
+                engine,
+                &mut client,
+                "feud_camel_pooh_bucket",
+                "myarm_fakefarmingpatch",
+                PATCH,
+                12,
+            );
             assert_eq!(varpbit(engine, &client, "myarm_dung"), n);
             assert_eq!(held(engine, &client, "feud_camel_pooh_bucket"), 0);
             assert_eq!(held(engine, &client, "bucket_empty"), 1);
@@ -458,7 +497,14 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         clear_pack(engine, &client);
         give(engine, &client, 0, "spade", 1);
         give(engine, &client, 1, "feud_camel_pooh_bucket", 1);
-        let t = use_on(engine, &mut client, "feud_camel_pooh_bucket", "myarm_fakefarmingpatch", PATCH, 12);
+        let t = use_on(
+            engine,
+            &mut client,
+            "feud_camel_pooh_bucket",
+            "myarm_fakefarmingpatch",
+            PATCH,
+            12,
+        );
         assert!(
             t.said("My Arm can tend the patch himself. I'm not growing the goutweed for him."),
             "{:?}",
@@ -472,10 +518,21 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
             clear_pack(engine, &client);
             give(engine, &client, 0, "spade", 1);
             give(engine, &client, 1, "bucket_supercompost", 1);
-            let t = use_on(engine, &mut client, "bucket_supercompost", "myarm_fakefarmingpatch", PATCH, 12);
+            let t = use_on(
+                engine,
+                &mut client,
+                "bucket_supercompost",
+                "myarm_fakefarmingpatch",
+                PATCH,
+                12,
+            );
             assert_eq!(varpbit(engine, &client, "myarm_supercompost"), n);
             if n == 7 {
-                assert!(t.said("Great, that's enough supercompost."), "{:?}", t.texts);
+                assert!(
+                    t.said("Great, that's enough supercompost."),
+                    "{:?}",
+                    t.texts
+                );
             }
         }
         assert_eq!(stage(engine, &client), SOIL_DONE);
@@ -489,7 +546,11 @@ fn soil_is_prepared_with_dung_and_supercompost_and_the_wrong_ways_are_refused() 
         settle(engine, &mut client, 3);
         talk_to(&mut client, nid);
         let t = converse(engine, &mut client, &[], 300);
-        assert!(t.said("I've finished treating that soil patch for you."), "{:?}", t.texts);
+        assert!(
+            t.said("I've finished treating that soil patch for you."),
+            "{:?}",
+            t.texts
+        );
         assert_eq!(stage(engine, &client), AT_DOCK);
         no_errors(engine);
     });
