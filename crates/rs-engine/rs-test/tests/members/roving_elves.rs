@@ -750,7 +750,7 @@ fn every_charge_of_the_crystal_bow_and_shield_is_wielded() {
 
 // After the quest: Islwyn's shop, Ilfeen and her book, and the elves' two clearings.
 
-const ILFEEN: (u16, u16) = (2291, 3137);
+const ILFEEN: (u16, u16) = (2289, 3137);
 const MET_BITS: i32 = 0;
 
 fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
