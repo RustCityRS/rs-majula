@@ -647,7 +647,10 @@ fn olaf_cave_puzzle() {
         for _ in 0..30 {
             {
                 let player = engine.harness_player_mut(client.pid).unwrap();
+                // The xp too: xp paid for a kill sets the level from it, and no life comes back
+                // above the level's own.
                 for s in [0usize, 1, 2, 3, 4, 6] {
+                    player.stats.xp[s] = 130_344_310;
                     player.stats.levels[s] = 99;
                     player.stats.base_levels[s] = 99;
                 }
@@ -715,6 +718,21 @@ fn olaf_cave_puzzle() {
         go(engine, &client, (2707, 10146));
         settle(engine, &mut client, 2);
         let wall = id(engine, "loc", "olaf2_skull_puzzle_wall");
+        // A life point comes back every 10 ticks, but not while the window is open: one that falls
+        // due then comes with the hit, which closes the window. Open it right after one came back.
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 98 * life::SCALE);
+        for _ in 0..=10 {
+            run(engine, &mut client, 1);
+            if life::get(engine, client.pid) > 98 * life::SCALE {
+                break;
+            }
+        }
+        assert!(
+            life::get(engine, client.pid) > 98 * life::SCALE,
+            "a life point comes back: life {}, level {}",
+            life::get(engine, client.pid),
+            engine.harness_player(client.pid).unwrap().stats.levels[3]
+        );
         client.op_loc(1, 2707, 10147, wall);
         run(engine, &mut client, 4);
         assert!(
@@ -724,16 +742,7 @@ fn olaf_cave_puzzle() {
                 .is_interface_open(253),
             "the skull puzzle opens"
         );
-        // Wrong: confirm with the disks as they stand. A life point comes back every 10 ticks: the
-        // lever is pulled right after one did, so none falls into the hit.
-        life::set(engine.harness_player_mut(client.pid).unwrap(), 98 * life::SCALE);
-        for _ in 0..=10 {
-            engine.tick();
-            if life::get(engine, client.pid) > 98 * life::SCALE {
-                break;
-            }
-        }
-        assert!(life::get(engine, client.pid) > 98 * life::SCALE, "life comes back");
+        // Wrong: confirm with the disks as they stand.
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);

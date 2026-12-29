@@ -326,6 +326,9 @@ fn elstan_is_paid_and_the_crop_stays_healthy() {
         // Already paid: nothing more is taken.
         pay_elstan(engine, &mut client, 3);
         assert_eq!(held(engine, &client, "cert_bucket_compost"), 3);
+        // Elstan walks about: from beside him the way back can take longer than `grow` waits.
+        engine.harness_telejump(client.pid, ALLOTMENT.2.0, 0, ALLOTMENT.2.1);
+        run(engine, &mut client, 1);
         for _ in 0..150 {
             set_var(engine, &client, ALLOTMENT.3, POTATO);
             grow(engine, &mut client, ALLOTMENT, 1);

@@ -1492,12 +1492,23 @@ fn eating_heals_the_hopeless_creature() {
         let mut seen = Vec::new();
         client.op_npc(2, nid);
         messages(engine, &mut client, 12, &mut seen);
-        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 100;
+        // Any of the five may have attacked first, and that one is the one being fought.
+        let all: Vec<Nid> = npcs(engine, "soulbane_hope_monst3")
+            .iter()
+            .map(|n| n.0)
+            .collect();
+        for &nid in &all {
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 100;
+        }
         client.if_button(1, BACKPACK, 0, food);
         messages(engine, &mut client, 1, &mut seen);
         assert_eq!(held(engine, &client, "lobster"), 0, "eaten");
-        let hp = hp_of(engine, nid);
+        let hps: Vec<_> = all.iter().map(|&nid| hp_of(engine, nid)).collect();
+        let hp = *hps.iter().max().unwrap();
         // 175, less at most one hit of the player's own in that tick.
-        assert!(hp > 100, "healed: {hp}; {seen:?}");
+        assert!(hp > 110, "healed: {hps:?}; {seen:?}");
+        // One that is not in the fight does not heal: it has at most the point that time gives.
+        let least = *hps.iter().min().unwrap();
+        assert!(least <= 101, "not all of them: {hps:?}");
     });
 }
