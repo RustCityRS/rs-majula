@@ -1,15 +1,13 @@
 // 2011's: reading the directions only works from Ardougne; "Follow the directions to the house."
 [opheld1,ratcatchers_party_directions]
 if (%ratcatch_var < ^ratcatch_directions) {
-    mes("You can't make sense of the directions.");
     return;
 }
 if (~p_choice2("Follow the directions to the house.", 1, "Follow the directions another time.", 2) = 2) {
     return;
 }
-// No source found: the Ardougne zone for the directions.
+// STAND-IN: the area the directions work in, the Ardougne mapsquares (the wiki says Ardougne).
 if (inzone(0_40_50_0_0, 0_41_53_63_63, coord) = false) {
-    mes("You must be in Ardougne to follow the directions.");
     return;
 }
 ~p_telejump_safe(^ratcatch_gates);
@@ -20,7 +18,7 @@ if (inzone(^ratcatch_manor_sw, ^ratcatch_manor_ne, coord) = false | %ratcatch_va
     cleartimer(rat_catchers_guard);
     return;
 }
-// No source found: the guards' facing (a quarter turn every ^ratcatch_guard_turn ticks) and reach.
+// STAND-IN: how the guards turn (dated text gives only the field of view), a quarter turn every ^ratcatch_guard_turn ticks.
 def_int $dir = modulo(divide(map_clock, ^ratcatch_guard_turn), 4);
 def_coord $me = coord;
 npc_huntall($me, ^ratcatch_guard_reach, 0);
@@ -74,8 +72,8 @@ while ($i <= ^ratcatch_manor_rats) {
         case 6 : $type = vc_partyrat_multi6; $off = %vc_raton_off6;
     }
     if ($off = 0 & .npc_find(coord, $type, 10, 1) = true) {
+        // STAND-IN: the chance a rat gets away, one in two.
         if (random(2) ! 0) {
-            mes("The rat manages to get away!");
             return(true);
         }
         say("Hey well done puss, you got it!");
@@ -87,7 +85,7 @@ while ($i <= ^ratcatch_manor_rats) {
             case 5 : %vc_raton_off5 = 1;
             case 6 : %vc_raton_off6 = 1;
         }
-        if (~p_choice2("Do you want to add a rat to the pole?", 1, "No", 2) = 1) {
+        if (~p_choice2_header("Yes.", 1, "No.", 2, "Do you want to add a rat to the pole?") = 1) {
             mes("You add a rat to the pole.");
         }
         if (%vc_raton_off1 + %vc_raton_off2 + %vc_raton_off3 + %vc_raton_off4 + %vc_raton_off5 + %vc_raton_off6 >= ^ratcatch_manor_rats) {

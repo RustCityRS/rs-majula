@@ -4,7 +4,6 @@ if (last_useitem = pot_empty) {
     inv_del(inv, weeds, 1);
     inv_del(inv, pot_empty, 1);
     inv_add(inv, ratcatchers_weedpot, 1);
-    mes("You fill the pot with weeds.");
     return;
 }
 mes("Nothing interesting happens.");
@@ -13,7 +12,6 @@ mes("Nothing interesting happens.");
 if (last_useitem = tinderbox) {
     inv_del(inv, ratcatchers_weedpot, 1);
     inv_add(inv, ratcatchers_smokey_weedpot, 1);
-    mes("You light the weeds in the pot.");
     return;
 }
 mes("Nothing interesting happens.");
@@ -25,7 +23,8 @@ if (last_useitem ! ratcatchers_smokey_weedpot | %ratcatch_var ! ^ratcatch_smokin
 }
 inv_del(inv, ratcatchers_smokey_weedpot, 1);
 inv_add(inv, pot_empty, 1);
-// 2011's two-cat drill (wiki oldid 4300454, "Trying smoking again"). Where the cat waits, and any timing, are unsourced.
+// 2011's two-cat drill (wiki oldid 4300454, "Trying smoking again").
+// STAND-IN: the cat's place and the drill's timing, it runs at once and the cat stays by the player.
 if (%follower_uid = null | npc_finduid(%follower_uid) = false) {
     mes("The rats quickly scamper back into their hole as soon as the smoke clears.");
     ~chatplayer("<p,confused>This isn't working the way I thought it would.");
@@ -73,10 +72,7 @@ if (%ratcatch_var < ^ratcatch_king_dead) {
     ~chatplayer("<p,confused>What do you mean by that?");
     mes("Joe just shakes his head.");
 } else if (%ratcatch_var = ^ratcatch_king_dead) {
-    ~chatnpc("<p,neutral>Fill a pot with weeds, light it and use it on a rat hole.");
     %ratcatch_var = ^ratcatch_smoking;
-} else if (%ratcatch_var = ^ratcatch_smoking) {
-    ~chatnpc("<p,neutral>Use the smoking pot on the rat hole.");
 } else if (%ratcatch_var = ^ratcatch_smoked) {
     ~chatplayer("<p,happy>I got them.");
     if (inv_total(worn, twocats_amuletofcatspeak) = 0) {
@@ -98,38 +94,28 @@ if (%ratcatch_var < ^ratcatch_king_dead) {
     %ratcatch_var = ^ratcatch_to_face;
 } else if (%ratcatch_var = ^ratcatch_to_face) {
     ~chatnpc("<p,happy>Look for 'The Face' in Port Sarim.");
-} else {
-    ~chatnpc("<p,happy>Thanks for your help.");
 }
 
 [opnpc1,vc_face]
 if (%ratcatch_var = ^ratcatch_to_face) {
-    ~chatnpc("<p,neutral>Felkrash wants to speak to you.");
     %ratcatch_var = ^ratcatch_felkrash;
 } else if (%ratcatch_var = ^ratcatch_felkrash_task | %ratcatch_var = ^ratcatch_story) {
-    ~chatnpc("<p,neutral>Belle was a snake charmer's friend. The snake charmer in Pollnivneach can help.");
     %ratcatch_var = ^ratcatch_story;
-} else {
-    ~chatnpc("<p,neutral>Hello there.");
 }
 
 [opnpc1,vc_felkrash_the_bard]
 if (%ratcatch_var = ^ratcatch_felkrash) {
-    ~chatnpc("<p,neutral>I need the port rid of every rat with one action.");
     %ratcatch_var = ^ratcatch_felkrash_task;
 } else if (%ratcatch_var = ^ratcatch_played) {
     ~chatnpc("<p,happy>I can only train overgrown cats into wilycats.");
     queue(rat_catchers_complete, 0, 0);
     %ratcatch_var = ^ratcatch_complete;
     ~send_quest_progress(^questlist_rat_catchers, %ratcatch_var, ^rat_catchers_complete);
-} else {
-    ~chatnpc("<p,neutral>Hello.");
 }
 
 // 2011's: haggled music scroll price: coins in the pouch + 1; 100 after walking away; 50 with a ring of charos (a).
 [opnpc1,ali_the_snake_charmer]
 if (%ratcatch_var ! ^ratcatch_story) {
-    ~chatnpc("<p,neutral>The snake charmer plays on.");
     return;
 }
 def_int $price = calc(inv_total(inv, coins) + 1);
@@ -139,7 +125,6 @@ if (inv_total(worn, ring_of_charos) > 0) {
     $price = ^ratcatch_haggle_price;
 }
 if (inv_total(inv, coins) < $price) {
-    ~chatnpc("<p,neutral>You do not have enough coins.");
     return;
 }
 inv_del(inv, coins, $price);

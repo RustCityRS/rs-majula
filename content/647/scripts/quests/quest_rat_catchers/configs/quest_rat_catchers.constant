@@ -3,8 +3,8 @@
 // (rat_catchers: masterquestvarpbit=ratcatch_var,5,127): started at 5, complete at 127.
 ^ratcatch_not_started = 0
 ^ratcatch_started = 5
-// No source found: our own stage values from here to ^ratcatch_played; the wiki's order of events
-// (2011 revision 4300454 of Rat Catchers) fixes only their sequence.
+// STAND-IN: the stage values between 5 and 127, our own steps of 5 in the order of the wiki's
+// walkthrough (2011 revision 4300454 of Rat Catchers).
 // Phingspet and Grimesquit set the task: eight rats caught by the cat (ratcatch_ometer).
 ^ratcatch_task8 = 10
 // The eight are caught and the rat pole given; Jimmy Dazzler is next.
@@ -50,21 +50,24 @@
 ^ratcatch_haggle_price = 100
 ^ratcatch_charos_price = 50
 // 2011's: the cache quest config questpoints=2.
-// No source found: Thieving xp; the wiki lists 4,500 Thieving experience.
+// 2011's: Jagex's Knowledge Base (2011-01-04, web.archive.org) and the wiki: 4,500 Thieving experience.
 ^ratcatch_reward_xp = 4500
 
-// No source found: the guards' sweep and their reach; the wiki gives only the 100 degree field of
-// view (9 June 2009 update). Each guard turns a quarter every 8 ticks and sees 5 tiles.
+// STAND-IN: the guards' turn and reach (dated text gives only the 100 degree field of view,
+// 9 June 2009 update), a quarter turn every 8 ticks and 5 tiles.
 ^ratcatch_guard_turn = 8
 ^ratcatch_guard_reach = 5
-// No source found: the manor's mapsquare bounds are the cache's (n44_79); the gates' tile.
+// 2011's: the manor's mapsquare is the cache's (n44_79).
 ^ratcatch_manor_sw = 0_44_79_0_0
 ^ratcatch_manor_ne = 1_44_79_63_63
+// STAND-IN: the tile the directions and a sighting put the player on, by the manor's gates.
 ^ratcatch_gates = 0_44_79_32_4
-// No source found: Port Sarim's quay, taken as 20 tiles round Felkrash's spawn.
+// STAND-IN: Port Sarim's quay, 20 tiles round Felkrash's spawn.
 ^ratcatch_quay = 0_47_50_8_34
-// Unsourced fight values: see the PR's For Tyler list.
+// STAND-IN: the king rat's tile, beyond the warehouse's broken wall.
 ^ratcatch_king_rat_tile = 1_51_52_6_55
+// STAND-IN: the fight's values (cat 20 hp hitting up to 7, rat 30 hp hitting up to 4), so a
+// fed-less cat can lose.
 ^ratcatch_cat_hp = 20
 ^ratcatch_cat_hit = 8
 ^ratcatch_rat_hit = 5

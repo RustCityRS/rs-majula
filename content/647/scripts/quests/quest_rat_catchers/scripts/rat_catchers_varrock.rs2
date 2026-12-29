@@ -1,8 +1,10 @@
 // 2011's: rat poison is made from kwuarm, red spiders' eggs and an empty vial (the wiki, rev 4300454).
+// Anything else used with kwuarm goes on to brewing (vial of water).
 [opheldu,kwuarm]
-@rat_catchers_make_poison;
-[opheldu,red_spiders_eggs]
-@rat_catchers_make_poison;
+if (last_useitem = vial_empty | last_useitem = red_spiders_eggs) {
+    @rat_catchers_make_poison;
+}
+~attempt_brew_potion(last_useslot, last_slot);
 [opheldu,vial_empty]
 @rat_catchers_make_poison;
 
@@ -15,7 +17,6 @@ inv_del(inv, kwuarm, 1);
 inv_del(inv, red_spiders_eggs, 1);
 inv_del(inv, vial_empty, 1);
 inv_add(inv, rat_poison, 1);
-mes("You mix the ingredients into a rat poison.");
 
 [opheldu,rat_poison]
 if (last_useitem = cheese) {
@@ -42,7 +43,6 @@ if (%ratcatch_var < ^ratcatch_poison_job | last_useitem ! ratcatchers_poisonedch
     return;
 }
 if (and(%ratcatch_ratholes, $bit) > 0) {
-    mes("You have already poisoned this hole.");
     return;
 }
 inv_del(inv, ratcatchers_poisonedcheese, 1);
@@ -55,45 +55,25 @@ if (%ratcatch_ratholes = 15 & %ratcatch_var = ^ratcatch_poison_job) {
 }
 
 [opnpc1,vc_hooknosed_jack]
-if (%ratcatch_var < ^ratcatch_to_jack) {
-    ~chatnpc("<p,neutral>I have no work for you yet.");
-} else if (%ratcatch_var = ^ratcatch_to_jack) {
-    ~chatnpc("<p,neutral>Make rat poison from kwuarm, red spiders' eggs and an empty vial, pour it on cheese and put the cheese by each rat hole.");
+if (%ratcatch_var = ^ratcatch_to_jack) {
     inv_add(inv, ratpits_manual, 1);
     %ratcatch_var = ^ratcatch_poison_job;
-} else if (%ratcatch_var = ^ratcatch_poison_job) {
-    ~chatnpc("<p,neutral>Four holes upstairs in the warehouse need poisoned cheese.");
 } else if (%ratcatch_var = ^ratcatch_holes_done) {
-    ~chatnpc("<p,worried>Pox is sick!");
     %ratcatch_var = ^ratcatch_pox_sick;
-} else if (%ratcatch_var = ^ratcatch_pox_sick) {
-    ~chatnpc("<p,neutral>The Apothecary can make an antipoison for your cat.");
-} else if (%ratcatch_var = ^ratcatch_king_rat) {
-    ~chatnpc("<p,neutral>One rat survived, the king rat. Your cat can reach it through the broken wall upstairs.");
-} else if (%ratcatch_var = ^ratcatch_king_dead) {
-    ~chatnpc("<p,happy>The king rat is dead! Smokin' Joe in Keldagrim needs you now.");
-} else {
-    ~chatnpc("<p,happy>Thanks for your help.");
 }
 
 [opnpc1,apothecary]
 if (%ratcatch_var = ^ratcatch_pox_sick) {
-    ~chatnpc("<p,neutral>For a cat antipoison I need a bucket of milk, unicorn horn dust and marrentill.");
     if (inv_total(inv, bucket_milk) > 0 & inv_total(inv, unicorn_horn_dust) > 0 & inv_total(inv, marentill) > 0) {
         inv_del(inv, bucket_milk, 1);
         inv_del(inv, unicorn_horn_dust, 1);
         inv_del(inv, marentill, 1);
         inv_add(inv, ratcatchers_cat_antipoison, 1);
         %ratcatch_var = ^ratcatch_king_rat;
-        ~mesbox("The Apothecary makes a cat antipoison.");
     }
-} else {
-    // No source found: the Apothecary's ordinary talk is not part of this quest.
-    ~chatnpc("<p,neutral>I mix potions.");
 }
 
-// 2011's: going after the king rat (wiki oldid 4300454, "Going after the king rat"). Spawn tile, hit values, the cat's
-// strength and feeding the cat food (unbuilt) are unsourced: see the PR's For Tyler list.
+// 2011's: going after the king rat (wiki oldid 4300454, "Going after the king rat"). Feeding the cat is not built.
 [proc,ratcatch_king_rat_start]()(boolean)
 if (%ratcatch_var ! ^ratcatch_king_rat | inv_total(inv, ratcatchers_cat_antipoison) = 0) {
     return(false);
@@ -115,13 +95,13 @@ npc_say("Hisss!");
 def_int $cat = ^ratcatch_cat_hp;
 def_int $rat = ^ratcatch_rat_hp;
 while ($rat > 0 & $cat > 0) {
+    // STAND-IN: the fight's speed, a round every 2 ticks.
     p_delay(2);
     $rat = calc($rat - random(^ratcatch_cat_hit));
     $cat = calc($cat - random(^ratcatch_rat_hit));
 }
 .npc_del;
 if ($rat > 0) {
-    mes("Your cat comes back out, beaten.");
     return(true);
 }
 mes("The rat is dead!");
