@@ -33,7 +33,7 @@ fn obj(engine: &Engine, name: &str) -> TypeId {
     engine.cache.objs.get_by_debugname(name).expect(name).id
 }
 
-fn npc_type(engine: &Engine, name: &str) -> u16 {
+fn npc_type(engine: &Engine, name: &str) -> TypeId {
     engine.cache.npcs.get_by_debugname(name).expect(name).id
 }
 
@@ -108,7 +108,7 @@ fn ticks(engine: &mut Engine, client: &mut HarnessClient, count: u32) -> Vec<Str
 fn held(engine: &Engine, pid: Pid, slot: u16) -> Option<TypeId> {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player(pid).unwrap();
-    player.invs.get(&inv).unwrap().get(slot).map(|i| i.id)
+    player.invs.get(&inv).unwrap().get(slot).map(|i| i.obj)
 }
 
 /// Backpack slot `slot` used on the npc.
