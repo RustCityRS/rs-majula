@@ -7,6 +7,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
@@ -556,4 +557,227 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
 
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
+}
+
+/// Room 1's item locs, on the side the player starts and on the far one.
+const FOX: (u16, u16) = (53, 46);
+const GRAIN: (u16, u16) = (54, 46);
+const CHICKEN: (u16, u16) = (55, 46);
+const FOX_FAR: (u16, u16) = (43, 42);
+const GRAIN_FAR: (u16, u16) = (42, 42);
+const CHICKEN_FAR: (u16, u16) = (41, 42);
+
+/// Picks up one of the crossing's three from its side of the bridge.
+fn pick(engine: &mut Engine, client: &mut HarnessClient, what: &str, far: bool) {
+    let (name, at) = match (what, far) {
+        ("fox", false) => ("rd_room2_fox_multi", FOX),
+        ("sack", false) => ("rd_room2_grain_multi", GRAIN),
+        ("chicken", false) => ("rd_room2_chicken_multi", CHICKEN),
+        ("fox", true) => ("rd_room2_fox_multi_right", FOX_FAR),
+        ("sack", true) => ("rd_room2_grain_multi_right", GRAIN_FAR),
+        ("chicken", true) => ("rd_room2_chicken_multi_right", CHICKEN_FAR),
+        _ => panic!("no {what}"),
+    };
+    let at = local(at.0, at.1);
+    beside(engine, client, at);
+    click(engine, client, name, at, &[]);
+    settle(engine, client, 3);
+}
+
+/// Takes what is carried off again, which sets it down.
+fn set_down(engine: &mut Engine, client: &mut HarnessClient, what: &str) {
+    let com = match what {
+        "fox" => "wornitems:rhand",
+        "chicken" => "wornitems:lhand",
+        _ => "wornitems:back",
+    };
+    client.if_button(1, rs_test::names::com(com), 0xFFFF, rs_ver::TypeId::NULL);
+    settle(engine, client, 3);
+}
+
+fn carried(engine: &Engine, client: &HarnessClient) -> usize {
+    let player = engine.harness_player(client.pid).unwrap();
+    let ids: Vec<TypeId> = ["rd_fox", "rd_chicken", "rd_sack"]
+        .iter()
+        .map(|n| engine.cache.objs.get_by_debugname(n).unwrap().id)
+        .collect();
+    let inv = slot_of(engine, "worn");
+    let worn = player.invs.get(&inv).unwrap();
+    ids.iter().filter(|&&id| worn.total(id) > 0).count()
+}
+
+/// Clicks Cross at whichever end the player is on; what was said.
+fn cross(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let west = at(engine, client).0 < local(48, 44).0;
+    let (name, loc, from) = if west {
+        ("rd_bridge_right", local(45, 44), local(44, 44))
+    } else {
+        ("rd_bridge_left", local(51, 44), local(52, 44))
+    };
+    engine.harness_telejump(client.pid, from.0, 0, from.1);
+    settle(engine, client, 3);
+    let id = engine.cache.locs.get_by_debugname(name).unwrap().id;
+    client.op_loc(1, loc.0, loc.1, id);
+    let talk = converse(engine, client, &[], 60);
+    let mut said = talk.texts;
+    said.extend(talk.messages);
+    settle(engine, client, 12);
+    said.extend(converse(engine, client, &[], 60).texts);
+    said
+}
+
+fn leye(engine: &Engine) -> Option<(Nid, u16)> {
+    let want = engine
+        .cache
+        .npcs
+        .get_by_debugname("rd_combat_npc_room_3")
+        .unwrap()
+        .id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.stats.levels[NpcStat::Hitpoints as usize],
+            )
+        })
+}
+
+#[test]
+fn recruitment_drive_spishyus_and_leye() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("rd_leye").expect("login");
+        let c = &mut client;
+        settle(engine, c, 10);
+        empty(engine, c, "inv");
+        empty(engine, c, "worn");
+        set(engine, c, "spy", 4);
+        set(engine, c, "druidquest", 4);
+        set(engine, c, "recruitmentdrive", 1);
+
+        // Sir Spishyus: grain alone across leaves the fox with the chicken.
+        let said = enter(engine, c, 1).join(" ");
+        assert!(said.contains("take this fox, this chicken"), "{said}");
+        let again = talk(engine, c, "rd_observer_room_1", &[]).join(" ");
+        assert!(again.contains("I am afraid not"), "{again}");
+        pick(engine, c, "sack", false);
+        assert_eq!(carried(engine, c), 1);
+        let said = cross(engine, c);
+        thrown_out(engine, c, said);
+        assert_eq!(carried(engine, c), 0);
+
+        // Fox alone across leaves the chicken with the grain.
+        enter(engine, c, 1);
+        pick(engine, c, "fox", false);
+        let said = cross(engine, c);
+        thrown_out(engine, c, said);
+
+        // Two at once are too heavy for the bridge; then the known order.
+        enter(engine, c, 1);
+        pick(engine, c, "fox", false);
+        pick(engine, c, "chicken", false);
+        let said = cross(engine, c).join(" ");
+        assert!(said.contains("more than 5 Kg"), "{said}");
+        assert_eq!(at(engine, c), local(52, 44));
+        set_down(engine, c, "fox");
+        assert_eq!(carried(engine, c), 1);
+        let said = cross(engine, c).join(" ");
+        assert!(said.contains("rickety bridge"), "{said}");
+        assert_eq!(at(engine, c), local(44, 44));
+        set_down(engine, c, "chicken");
+        cross(engine, c);
+        assert_eq!(at(engine, c), local(52, 44));
+        pick(engine, c, "fox", false);
+        cross(engine, c);
+        set_down(engine, c, "fox");
+        pick(engine, c, "chicken", true);
+        cross(engine, c);
+        set_down(engine, c, "chicken");
+        pick(engine, c, "sack", false);
+        cross(engine, c);
+        set_down(engine, c, "sack");
+        cross(engine, c);
+        pick(engine, c, "chicken", false);
+        cross(engine, c);
+        assert!(!done(engine, c, 1));
+        set_down(engine, c, "chicken");
+        assert!(done(engine, c, 1));
+        assert_eq!(carried(engine, c), 0);
+        let well = talk(engine, c, "rd_observer_room_1", &[]).join(" ");
+        assert!(well.contains("well done on solving my puzzle"), "{well}");
+        engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+        settle(engine, c, 3);
+
+        // Sir Leye: no man can finish him, a woman can. No prayers in his room.
+        for female in [false, true] {
+            engine.harness_player_mut(c.pid).unwrap().gender = u8::from(female);
+            let said = enter(engine, c, 3).join(" ");
+            assert!(said.contains("undefeatable by any man"), "{said}");
+            client_pray(engine, c);
+            let (nid, hp) = leye(engine).expect("Sir Leye comes");
+            assert_eq!(hp, 210);
+            for stat in 0..3 {
+                engine.harness_player_mut(c.pid).unwrap().stats.levels[stat] = 99;
+            }
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels
+                [NpcStat::Hitpoints as usize] = 1;
+            c.op_npc(2, nid);
+            let mut healed = false;
+            for _ in 0..200 {
+                rs_test::life::set(
+                    engine.harness_player_mut(c.pid).unwrap(),
+                    99 * rs_test::life::SCALE,
+                );
+                settle(engine, c, 1);
+                match leye(engine) {
+                    Some((_, 210)) if !female => healed = true,
+                    None => break,
+                    _ => {}
+                }
+                if healed {
+                    break;
+                }
+            }
+            if female {
+                assert!(leye(engine).is_none(), "she cannot finish him");
+                assert!(done(engine, c, 3));
+                let well = talk(engine, c, "rd_observer_room_3", &[]).join(" ");
+                assert!(well.contains("Excellent work"), "{well}");
+            } else {
+                assert!(healed, "{:?}", leye(engine).map(|l| l.1));
+                assert!(!done(engine, c, 3));
+            }
+            // He goes when the player leaves.
+            engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+            settle(engine, c, 10);
+            assert!(leye(engine).is_none(), "Sir Leye stayed");
+        }
+
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+/// Thick Skin is refused: the prayer varp stays clear.
+fn client_pray(engine: &mut Engine, client: &mut HarnessClient) {
+    client.if_button(
+        1,
+        rs_test::names::com("prayer:prayer_buttons"),
+        0,
+        rs_ver::TypeId::NULL,
+    );
+    settle(engine, client, 3);
+    let active = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(1395)
+        .as_int();
+    assert_eq!(active, 0, "a prayer took");
 }
