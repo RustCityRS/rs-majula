@@ -14,7 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::talk::{Conversation, converse, settexts};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
