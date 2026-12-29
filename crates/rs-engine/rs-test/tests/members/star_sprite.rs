@@ -34,8 +34,6 @@ fn inv(engine: &Engine, name: &str) -> TypeId {
     engine.cache.invs.get_by_debugname(name).expect(name).id
 }
 
-
-
 fn login(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
@@ -66,11 +64,13 @@ fn cheat(engine: &mut Engine, client: &mut HarnessClient, text: &str) {
     level(engine, StaffModLevel::Normal);
 }
 
-/// Most runs here are short: a NoTimeout each tick keeps the idle logout away.
+/// Runs longer than the idle logout: a NoTimeout each tick and a fresh activity clock.
 #[track_caller]
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for tick in 0..ticks {
         client.send(ClientProt::NoTimeout, &[]);
+        let clock = engine.clock;
+        engine.harness_player_mut(client.pid).unwrap().last_active = clock;
         engine.tick();
         assert!(
             engine.harness_player(client.pid).is_some(),
@@ -78,10 +78,6 @@ fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
         );
         client.packets();
     }
-}
-
-fn xp(engine: &Engine, client: &HarnessClient) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[MINING]
 }
 
 fn held(engine: &Engine, client: &HarnessClient, inv: TypeId, obj: TypeId) -> u32 {
@@ -96,30 +92,6 @@ fn held(engine: &Engine, client: &HarnessClient, inv: TypeId, obj: TypeId) -> u3
 fn click(engine: &Engine, client: &mut HarnessClient, name: &str) {
     let id = engine.cache.locs.get_by_debugname(name).expect(name).id;
     client.op_loc(1, SITE.0, SITE.1, id);
-}
-
-/// Mines until the player's mining xp moves. A failure says which wait, and what was heard.
-fn until_paid(engine: &mut Engine, client: &mut HarnessClient, what: &str) {
-    let before = xp(engine, client);
-    let mut heard = Vec::new();
-    for tick in 0..200 {
-        client.send(ClientProt::NoTimeout, &[]);
-        engine.tick();
-        heard.extend(HarnessClient::game_messages(&client.packets()));
-        let Some(player) = engine.harness_player(client.pid) else {
-            panic!("{what}: player gone at tick {tick}, heard {heard:?}");
-        };
-        if player.stats.xp[MINING] != before {
-            return;
-        }
-    }
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    let errors = COUNTERS.script_errors.load(Ordering::Relaxed);
-    panic!(
-        "{what}: no mining xp in 200 ticks at {},{}, {errors} script errors, heard {heard:?}",
-        c.x(),
-        c.z()
-    );
 }
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {

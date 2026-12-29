@@ -204,6 +204,7 @@ if (random($chance) = ^true) {
     // areas/area_miscellania); the Throne of Miscellania is not ported.
     // if (~magnus_intercept_ore(db_getfield($data, mining_table:ore_name, 0), db_getfield($data, mining_table:rock_exp, 0)) = true) { return; } // Intercept for Miscellania, you don't get the ore.
     inv_add(inv, $output, 1);
+    ~star_ore_bonus($output);
     // 289 pays with stat_advance, here and below; 2011's xp counter
     // counts what ~givexp pays (player/scripts/xp.rs2).
     ~givexp(mining, db_getfield($data, mining_table:rock_exp, 0));
@@ -244,6 +245,7 @@ if (random($chance) = ^true) {
     // 289 plays `mine` here ("Sudden says its mine"); its 2011 id is not known.
     anim(null, 0);
     inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
+    ~star_ore_bonus(db_getfield($data, mining_table:rock_output, 0));
     ~givexp(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
     ~task_lumbridge_ore_mined(db_getfield($data, mining_table:rock_output, 0), loc_coord);

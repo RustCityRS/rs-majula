@@ -1,0 +1,116 @@
+// The star sprite, its daily stardust exchange, the extra-ore boost and the noticeboard
+// (2011 wiki: Star sprite rev 555208, Stardust rev 555210, Mining rev 543218, Shooting Star
+// rev 553246). The greeting and the reward line are from 2008-2011 recordings (YouTube
+// LUKnvXAhjKU, NuF56aNo534, KH2QGlgGJso).
+
+[opnpc1,star_sprite]
+~chatnpc("<p,happy>Thank you for helping me out of here.");
+// Once a day, at most 200 stardust. No line for no stardust or a second visit is sourced.
+if (%star_reward_day = date_runeday) {
+    return;
+}
+def_int $dust = min(200, inv_total(inv, star_dust));
+if ($dust = 0) {
+    return;
+}
+%star_reward_day = date_runeday;
+inv_del(inv, star_dust, $dust);
+// 200 stardust: 152 cosmic, 52 astral, 20 gold ore, 50,002 coins and 15 minutes of the boost.
+// Less stardust, less of each.
+def_int $cosmic = scale($dust, 200, 152);
+def_int $astral = scale($dust, 200, 52);
+def_int $gold = scale($dust, 200, 20);
+// STAND-IN: the coins for less than 200 stardust, not sourced; 250 each and 2, which gives the
+// sourced 50,002 at 200.
+def_int $coins = calc($dust * 250 + 2);
+// STAND-IN: how part of a minute rounds, not sourced; down, and never under one minute.
+def_int $minutes = max(1, scale($dust, 200, 15));
+if ($cosmic > 0) {
+    inv_add(inv, cosmicrune, $cosmic);
+}
+if ($astral > 0) {
+    inv_add(inv, astralrune, $astral);
+}
+if ($gold > 0) {
+    inv_add(inv, cert_gold_ore, $gold);
+}
+inv_add(inv, coins, $coins);
+%star_ore_buff = calc($minutes * 100);
+~star_ore_buff_start;
+~chatnpc("<p,happy>I have rewarded you by making it so you can mine extra ore for the next <tostring($minutes)> minutes. Also, have <tostring($cosmic)> cosmic runes, <tostring($astral)> astral runes, <tostring($gold)> gold ore and <tostring($coins)> coins.");
+
+// The boost counts down only while logged in (official Knowledge Base, "Shooting Stars").
+[proc,star_ore_buff_start]
+if (%star_ore_buff > 0) {
+    softtimer(star_ore_buff, 1);
+}
+
+[softtimer,star_ore_buff]
+if (%star_ore_buff > 0) {
+    %star_ore_buff = calc(%star_ore_buff - 1);
+}
+if (%star_ore_buff = 0) {
+    clearsofttimer(star_ore_buff);
+}
+
+// A quarter of the time a second ore, rune included, never essence or gold (Mining rev 543218,
+// Stardust rev 555210).
+[proc,star_ore_bonus](namedobj $ore)
+if (%star_ore_buff = 0 | $ore = gold_ore | $ore = perfect_gold_ore) {
+    return;
+}
+if (random(4) = 0) {
+    // STAND-IN: xp for the second ore, not sourced; none.
+    inv_add(inv, $ore, 1);
+}
+
+// The last five stars discovered, the newest in slot 5 once all are taken.
+[proc,star_board_add](int $landed, string $finder)
+if (%star_board_count < 5) {
+    %star_board_count = calc(%star_board_count + 1);
+} else {
+    %star_time_1 = %star_time_2;
+    %star_finder_1 = %star_finder_2;
+    %star_time_2 = %star_time_3;
+    %star_finder_2 = %star_finder_3;
+    %star_time_3 = %star_time_4;
+    %star_finder_3 = %star_finder_4;
+    %star_time_4 = %star_time_5;
+    %star_finder_4 = %star_finder_5;
+}
+switch_int (%star_board_count) {
+    case 1 :
+        %star_time_1 = $landed;
+        %star_finder_1 = $finder;
+    case 2 :
+        %star_time_2 = $landed;
+        %star_finder_2 = $finder;
+    case 3 :
+        %star_time_3 = $landed;
+        %star_finder_3 = $finder;
+    case 4 :
+        %star_time_4 = $landed;
+        %star_finder_4 = $finder;
+    case 5 :
+        %star_time_5 = $landed;
+        %star_finder_5 = $finder;
+}
+
+// STAND-IN: the order with fewer than five stars is not sourced; oldest at the top, as with five.
+[oploc1,star_notice_board]
+if_openmain(star_noticeboard);
+~star_board_row(star_noticeboard:star_time_1, star_noticeboard:star_finder_1, 1, %star_time_1, %star_finder_1);
+~star_board_row(star_noticeboard:star_time_2, star_noticeboard:star_finder_2, 2, %star_time_2, %star_finder_2);
+~star_board_row(star_noticeboard:star_time_3, star_noticeboard:star_finder_3, 3, %star_time_3, %star_finder_3);
+~star_board_row(star_noticeboard:star_time_4, star_noticeboard:star_finder_4, 4, %star_time_4, %star_finder_4);
+~star_board_row(star_noticeboard:star_time_5, star_noticeboard:star_finder_5, 5, %star_time_5, %star_finder_5);
+
+[proc,star_board_row](component $time, component $name, int $row, int $landed, string $finder)
+if ($row > %star_board_count) {
+    if_settext($time, "");
+    if_settext($name, "");
+    return;
+}
+def_int $minutes = calc((map_clock - $landed) / 100);
+if_settext($time, "<tostring($minutes)> minutes ago");
+if_settext($name, $finder);

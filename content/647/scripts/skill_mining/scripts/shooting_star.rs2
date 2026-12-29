@@ -6,8 +6,8 @@
 //   %config43_3  stardust mined from this layer
 //   %config43_4  ticks to the next step (landing, or the next star's fall)
 //   %config43_5  1 once the first miner's tag is taken
-// A restart or update clears it, as on the 2011 wiki. The star sprite and the reward are not
-// built: ~shooting_star_core is where the sprite comes out.
+// A restart or update clears it, as on the 2011 wiki. The star sprite, its reward and the
+// noticeboard are in star_sprite.rs2.
 
 [proc,shooting_star_start]
 if (map_members = ^false) {
@@ -61,6 +61,7 @@ if (loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
 // Stars fall every two hours or so, within fifteen minutes of each other across worlds (wiki).
 [proc,shooting_star_land]
 %config43_0 = 2;
+%star_landed = map_clock;
 %config43_4 = calc(10500 + random(3001));
 def_coord $tile = ~shooting_star_site(%config43_1);
 loc_add($tile, ~shooting_star_loc(%config43_2), 0, centrepiece_straight, 20000);
@@ -95,6 +96,9 @@ if (loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
 if (loc_find($tile, crashed_star_38668) = true) {
     loc_del(20000);
 }
+// The sprite stays ten minutes (2011 wiki, Star sprite, rev 555208).
+npc_add($tile, star_sprite, 1000);
+npc_setmode(none);
 
 [proc,shooting_star_loc](int $size)(loc)
 switch_int ($size) {
@@ -151,6 +155,7 @@ if (controller_findexact(^shooting_star_controller, controller_100) = false) {
 if (%config43_5 = 0) {
     %config43_5 = 1;
     ~givexp(mining, calc(stat_base(mining) * 750));
+    ~star_board_add(%star_landed, displayname);
 }
 def_obj $pickaxe = ~pickaxe_checker;
 if (stat(mining) < calc(%config43_2 * 10) | $pickaxe = null) {
