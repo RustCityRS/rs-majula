@@ -1,0 +1,55 @@
+// The gold feather's room (l30_76 level 2). W = the 2011 wiki quest page (oldid 530126, spec step
+// step-gold-feather): "Take at least 6 handfuls of bird seed from the pile near the entrance of the
+// cave." "Note: there is a reset lever outside of the Gold Feather cave."
+// Messages: 2011 recording https://youtu.be/d08sC2PrwL0 (uploaded 2011-08-06).
+// Cache: lever N is a multiloc on eaglepeak_puzzle1_gateN; eaglepeak_puzzle1_reset is bits 14-22 of
+// varp eaglepeak, the gates and the mechanical birds together.
+// Left out, no source: which gate each lever's bit moves and where the gates stand, which bird is
+// which mechbird bit and where each starts, so the feeders, birds, gates and the pedestal's feather
+// are not written. No message is known for the reset lever or a full backpack.
+
+[oploc1,eaglepeak_birdseed_dispenser]
+if (inv_freespace(inv) < 1 & inv_total(inv, eaglepeak_bird_seed) = 0) {
+    return;
+}
+inv_add(inv, eaglepeak_bird_seed, 1);
+mes("You take a handful of the birdseed-like substance from the holder.");
+
+// Pull-down (op 1) sets the lever's bit, Push-up (op 2) clears it.
+[oploc1,eaglepeak_puzzle1_lever1]
+%eaglepeak_puzzle1_gate1 = 1;
+~eagles_peak_lever_grind;
+
+[oploc2,eaglepeak_puzzle1_lever1]
+%eaglepeak_puzzle1_gate1 = 0;
+~eagles_peak_lever_grind;
+
+[oploc1,eaglepeak_puzzle1_lever2]
+%eaglepeak_puzzle1_gate2 = 1;
+~eagles_peak_lever_grind;
+
+[oploc2,eaglepeak_puzzle1_lever2]
+%eaglepeak_puzzle1_gate2 = 0;
+~eagles_peak_lever_grind;
+
+[oploc1,eaglepeak_puzzle1_lever3]
+%eaglepeak_puzzle1_gate3 = 1;
+~eagles_peak_lever_grind;
+
+[oploc2,eaglepeak_puzzle1_lever3]
+%eaglepeak_puzzle1_gate3 = 0;
+~eagles_peak_lever_grind;
+
+[oploc1,eaglepeak_puzzle1_lever4]
+%eaglepeak_puzzle1_gate4 = 1;
+~eagles_peak_lever_grind;
+
+[oploc2,eaglepeak_puzzle1_lever4]
+%eaglepeak_puzzle1_gate4 = 0;
+~eagles_peak_lever_grind;
+
+[proc,eagles_peak_lever_grind]
+mes("As you move the lever you hear a low grinding elsewhere in the caves.");
+
+[oploc1,eaglepeak_reset_lever]
+%eaglepeak_puzzle1_reset = 0;

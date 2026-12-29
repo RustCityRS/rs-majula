@@ -62,6 +62,7 @@ use rs_protocol::network::game::client::opheldt::OpHeldT;
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_protocol::network::game::client::oploc1::OpLoc1;
 use rs_protocol::network::game::client::oploc2::OpLoc2;
+use rs_protocol::network::game::client::oploc3::OpLoc3;
 use rs_protocol::network::game::client::oploct::OpLocT;
 #[cfg(rev = "530")]
 use rs_protocol::network::game::client::oplocu::OpLocU;
@@ -381,6 +382,13 @@ impl HarnessClient {
                 z,
                 loc,
                 #[cfg(since_592)]
+                ctrl: false,
+            }),
+            3 => self.send_msg(&OpLoc3 {
+                x,
+                z,
+                loc,
+                #[cfg(since_647)]
                 ctrl: false,
             }),
             _ => panic!("the harness has no OPLOC{op}"),

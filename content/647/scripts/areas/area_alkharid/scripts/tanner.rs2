@@ -154,6 +154,7 @@ if ($coins < $cost) {
 }
 def_int $hides_to_be_tanned = min(divide($coins, $cost), $total_hides);
 ~tan_leather(cow_hide, leather, $cost, $hides_to_be_tanned);
+~task_lumbridge_beginner(415);
 if ($hides_to_be_tanned = 1) {
     mes("The tanner tans your cowhide."); // osrs
 } else {

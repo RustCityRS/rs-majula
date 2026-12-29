@@ -1,0 +1,93 @@
+// The coal trucks: 289's script, with 2011's Seers' headband. Coal goes in by using it on a
+// truck and comes out with Remove-coal (Knowledge Base, 2009-08-30). 2011 videos show "You
+// put the coal in the truck." (https://www.youtube.com/watch?v=ohBfDm4FRzU) and "You remove
+// some of the coal from the truck." (https://www.youtube.com/watch?v=_IWrW6BHyK8).
+
+// How much the truck takes while that headband is worn (wiki Coal Trucks). The elite
+// headband has the hard one's benefits (cache struct 1308).
+[proc,coal_truck_capacity]()(int)
+if (inv_total(worn, atseer_seers_headband4) > 0 | inv_total(worn, atseer_seers_headband3) > 0) {
+    return(^coal_truck_max_headband3);
+}
+if (inv_total(worn, atseer_seers_headband2) > 0) {
+    return(^coal_truck_max_headband2);
+}
+if (inv_total(worn, atseer_seers_headband) > 0) {
+    return(^coal_truck_max_headband1);
+}
+return(^coal_truck_max);
+
+// Varp 74 held crate_rum before the coal truck took it: move a saved value once.
+[proc,coal_truck_login]
+if (%coal_truck_moved = 1) {
+    return;
+}
+if (%coal_truck > 0) {
+    %crate_rum = %coal_truck;
+    %coal_truck = 0;
+}
+%coal_truck_moved = 1;
+
+[oploc1,coal_truck]
+def_int $coal_to_remove = %coal_truck;
+def_string $coal_mes = "You remove the coal from the truck.";
+// An empty truck offers no Remove-coal (cache 786, loc coal_truck's multivar), so 289's
+// line for it is never heard.
+if ($coal_to_remove = 0) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You do not have enough inventory space!");
+    return;
+}
+if ($coal_to_remove > inv_freespace(inv)) {
+    $coal_to_remove = inv_freespace(inv);
+    $coal_mes = "You remove some of the coal from the truck.";
+}
+%coal_truck = calc(%coal_truck - $coal_to_remove);
+inv_add(inv, coal, $coal_to_remove);
+mes($coal_mes);
+
+// Investigate. The empty truck's model offers only this (cache 786, ctu_coal_truck_0). What
+// it says with coal inside is unsourced, so it says nothing then.
+[oploc2,coal_truck]
+if (%coal_truck = 0) {
+    mes("There is nothing in this coal truck.");
+}
+
+[oplocu,coal_truck]
+if (last_useitem ! coal) {
+    mes("The coal truck isn't meant to transport that.");
+    return;
+}
+def_int $held = inv_total(inv, coal);
+// The elite headband sends the day's first 200 coal straight to the bank.
+if (inv_total(worn, atseer_seers_headband4) > 0) {
+    if (%coal_truck_bank_day ! date_runeday) {
+        %coal_truck_bank_day = date_runeday;
+        %coal_truck_banked = 0;
+    }
+    def_int $to_bank = min($held, calc(^coal_truck_daily_bank - %coal_truck_banked));
+    if ($to_bank > 0 & (inv_total(bank, coal) > 0 | inv_freespace(bank) > 0)) {
+        inv_moveitem(inv, bank, coal, $to_bank);
+        %coal_truck_banked = calc(%coal_truck_banked + $to_bank);
+        $held = calc($held - $to_bank);
+        if ($held = 0) {
+            return;
+        }
+    }
+}
+// Below zero when the headband that made room has since come off.
+def_int $space = calc(~coal_truck_capacity - %coal_truck);
+if ($space <= 0) {
+    mes("The coal truck is full.");
+    return;
+}
+def_string $coal_mes = "You put the coal in the truck.";
+if ($held > $space) {
+    $held = $space;
+    $coal_mes = "You put some of the coal in the truck.";
+}
+%coal_truck = calc(%coal_truck + $held);
+inv_del(inv, coal, $held);
+mes($coal_mes);

@@ -17,8 +17,9 @@ use rs_vm::engine::ScriptEngine;
 use rsmod::rsmod::flag::zone_flag::ZoneFlag;
 
 /// Lumbridge castle: a 4x4 zone area of mapsquare 50_50, walls, doors and
-/// furniture throughout.
-const SOURCE: (u16, u16) = (3200, 3200);
+/// furniture throughout. It starts north of the Christmas cupboard, which a
+/// script adds: a copied zone takes the map's locs only.
+const SOURCE: (u16, u16) = (3200, 3216);
 const TILES: u16 = 32;
 
 /// The npc and player blocking flags, which stand for whoever is there.
@@ -305,10 +306,10 @@ fn players_get_a_region_map_and_leave_with_the_region() {
         let keys = rebuild.len() - 7 - bytes;
         assert_eq!(keys, 16, "one key, for mapsquare 50_50");
         // The player's zone, area zone (1, 1) turned once, came from area
-        // zone (2, 1): zone 402, 401 of level 0, turned once.
+        // zone (2, 1): zone 402, 403 of level 0, turned once.
         assert_eq!(
             templates[6 * 13 + 6],
-            Some((402 << 14) | (401 << 3) | (1 << 1))
+            Some((402 << 14) | (403 << 3) | (1 << 1))
         );
         assert_eq!(templates.iter().flatten().count(), 16);
 
@@ -763,5 +764,54 @@ fn collision_by_a_copys_edge_leaves_the_void_beside_it() {
 
         engine.harness_region_free(uid);
         engine.tick();
+    });
+}
+
+/// The Sandwich lady's cafe is the four zones of map square 29_80 its walls
+/// fill, x 48-63 z 0-15. The square's other rooms stand close enough to be seen
+/// from it, so a player in her event is sent the cafe's zones and no others
+/// (recording hW9Roy98FIc @ 0:01-1:15: black all round the cafe, on the minimap
+/// too).
+#[cfg(rev = "647")]
+#[test]
+fn the_sandwich_lady_s_cafe_is_sent_without_its_neighbours() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning_at("cafeview", 3222, 3218).expect("login");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .staff_mod_level = StaffModLevel::Maintainer;
+        for _ in 0..14 {
+            engine.tick();
+        }
+        client.packets();
+        client.client_cheat("~macro_event 9");
+        let mut packets = Vec::new();
+        for _ in 0..12 {
+            engine.tick();
+            packets.extend(client.packets());
+        }
+        let rebuild = packets
+            .iter()
+            .find(|(prot, _)| *prot == ServerProt::RebuildRegion as u16)
+            .map(|(_, payload)| payload)
+            .expect("REBUILD_REGION");
+        let mut zones: Vec<(u32, u32, u32)> = templates(rebuild)
+            .0
+            .into_iter()
+            .flatten()
+            .map(|t| (t >> 24, (t >> 14) & 0x3ff, t & 0x3fff))
+            .collect();
+        zones.sort();
+        // Level 0, the zone's east and (north << 3 | turn << 1), unturned.
+        let expected = [
+            (0, 29 * 8 + 6, (80 * 8) << 3),
+            (0, 29 * 8 + 6, (80 * 8 + 1) << 3),
+            (0, 29 * 8 + 7, (80 * 8) << 3),
+            (0, 29 * 8 + 7, (80 * 8 + 1) << 3),
+        ];
+        assert_eq!(zones, expected);
+        assert!(engine.script_errors.take().is_empty());
     });
 }

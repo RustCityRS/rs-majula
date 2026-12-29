@@ -1411,7 +1411,11 @@ impl ActivePlayer {
                 );
                 return;
             };
-            self.player.modal_main_parent = parent;
+            // A sub replaces only the one in its own slot.
+            let last = mem::replace(&mut self.player.modal_main_parent, parent);
+            if last != 0 && last != parent {
+                self.if_close_sub(last);
+            }
             self.if_open_sub(com, parent, 0);
         }
     }
@@ -1439,7 +1443,11 @@ impl ActivePlayer {
                 warn!("if_open_chat({com}): no dialogue slot; chatbox interface not found");
                 return;
             }
-            self.player.modal_chat_parent = parent_hash;
+            // A sub replaces only the one in its own slot.
+            let last = mem::replace(&mut self.player.modal_chat_parent, parent_hash);
+            if last != 0 && last != parent_hash {
+                self.if_close_sub(last);
+            }
             self.if_open_sub(com, parent_hash, 0);
         }
     }
