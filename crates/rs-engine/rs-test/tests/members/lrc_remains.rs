@@ -18,8 +18,6 @@ const DEFENCE: usize = 1;
 const STRENGTH: usize = 2;
 const HITPOINTS: usize = 3;
 const MINING: usize = 14;
-/// 2011's xp counter (varp 1801), in tenths of xp.
-const XP_COUNTER: u16 = 1801;
 /// %life_points: bits 1-15 of varp 1240.
 const LIFE: u16 = 1240;
 const WAIT_LINE: &str = "You must wait at least one minute before you can mine a living rock creature that someone else defeated.";
@@ -193,12 +191,8 @@ fn leaves_remains_that_give_minerals(name: &str, remains: &str, who: &str) {
         engine.harness_reset();
         let mut client = login(engine, &who);
         let (left, at) = defeat(engine, &mut client, &name, &remains);
-        let counter = engine
-            .harness_player(client.pid)
-            .unwrap()
-            .vars
-            .get(XP_COUNTER)
-            .as_int();
+        // Mining's own experience: a creature nearby can draw the player into a fight.
+        let before = engine.harness_player(client.pid).unwrap().stats.xp[MINING];
         let (said, _) = mine(engine, &mut client, left, at);
         assert!(
             said.iter()
@@ -207,13 +201,8 @@ fn leaves_remains_that_give_minerals(name: &str, remains: &str, who: &str) {
         );
         let got = minerals(engine, &client);
         assert!((5..=24).contains(&got), "{got} minerals");
-        let now = engine
-            .harness_player(client.pid)
-            .unwrap()
-            .vars
-            .get(XP_COUNTER)
-            .as_int();
-        assert_eq!(now - counter, 250);
+        let now = engine.harness_player(client.pid).unwrap().stats.xp[MINING];
+        assert_eq!(now - before, 250);
         assert!(engine.get_npc_mut(left).is_none(), "the remains are spent");
     });
 }

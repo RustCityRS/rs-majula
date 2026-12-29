@@ -10,6 +10,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -119,6 +120,8 @@ fn stand_at(
     rock: (u16, u16),
     live: TypeId,
 ) -> (u16, u16) {
+    // The caverns' living rock creatures would stop the mining.
+    world::calm(engine, rock.0, rock.1, 30);
     for tile in around(rock) {
         engine.harness_telejump(client.pid, tile.0, 0, tile.1);
         ticks(engine, client, 2, &mut Vec::new());
@@ -206,6 +209,7 @@ fn mines(rocks: &[(u16, u16)], name: &str, ore: &str, level: u16, exp: i32, said
             }
             let counter = player.vars.get(XP_COUNTER).as_int();
             engine.harness_telejump(client.pid, tile.0, 0, tile.1);
+            world::calm(engine, rock.0, rock.1, 30);
             client.op_loc(1, rock.0, rock.1, live);
             let mut said = Vec::new();
             let mut first = 0;

@@ -102,7 +102,8 @@ fn talk_near(
         assert!(!tiles.is_empty(), "a tile near {npc}");
         let at = tiles[attempt % tiles.len()];
         engine.harness_telejump(client.pid, at.0, level, at.1);
-        settle(engine, client, 2);
+        // Long enough for a new region's music track to name itself before the talk is read.
+        settle(engine, client, 6);
         talk_to(client, nid);
         // A short look first: a talk that never starts must not idle the client out. The
         // first box's lines are kept for what the talk said.

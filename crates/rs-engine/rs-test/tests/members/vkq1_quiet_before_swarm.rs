@@ -70,17 +70,15 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 }
 
 /// Logs in standing at `at`, with the requirements met (Imp Catcher done, Wanted! done, 42
-/// Strength, 35 Attack) unless `met` is false.
+/// Strength, 35 Attack), or with 41 Strength if `met` is false.
 fn login(engine: &mut Engine, name: &str, at: (u16, u16), stage: i32, met: bool) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    if met {
-        set_varp(engine, &client, "imp", 2);
-        let old = varp(engine, &client, "quest_wanted");
-        set_varp(engine, &client, "quest_wanted", (old & !0x7FF) | 11);
-    }
+    set_varp(engine, &client, "imp", 2);
+    let old = varp(engine, &client, "quest_wanted");
+    set_varp(engine, &client, "quest_wanted", (old & !0x7FF) | 11);
     {
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.stats.base_levels[STRENGTH] = if met { 42 } else { 41 };

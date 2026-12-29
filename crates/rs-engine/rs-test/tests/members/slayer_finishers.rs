@@ -250,6 +250,12 @@ fn fungi_picked_become_a_zygomite_that_fungicide_destroys() {
             "slayer_mutated_zygomite_adolescent_cap",
             &["slayer_spray_pump_10"],
         );
+        // Auto retaliate off (%option_nodef, varp 172): a swing back would kill it at 21.
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(172, VarValue::Int(1));
         client.op_npc(1, nid);
         ticks(engine, &mut client, 8);
         assert_eq!(

@@ -51,6 +51,11 @@ fn beside_in(
 ) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let lep = id(engine, "npc", npc);
+    // He wanders while the player logs in: his tile is read after it.
+    let mut client = engine.harness_login_returning(who).expect("login");
+    for _ in 0..10 {
+        engine.tick();
+    }
     let (nid, x, z) = engine
         .npc_list
         .npcs
@@ -74,10 +79,6 @@ fn beside_in(
             rsmod::can_travel(0, x, z, dx as i8, dz as i8, 1, 0, CollisionType::Normal)
         })
         .expect("a tile beside the leprechaun");
-    let mut client = engine.harness_login_returning(who).expect("login");
-    for _ in 0..10 {
-        engine.tick();
-    }
     engine.harness_telejump(
         client.pid,
         x.wrapping_add_signed(dx),

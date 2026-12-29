@@ -698,9 +698,15 @@ fn reldo_trades_a_flyer_for_the_scroll_of_praise() {
     runner::on_loaded_engine(|engine| {
         let mut client = restorer(engine, "mom2_reldo", &[]);
         let dropper = beside(engine, &mut client, "ali_the_leaflet_dropper");
-        client.op_npc(3, dropper);
-        for _ in 0..5 {
+        // He wanders: the walk to him can take a while.
+        for tick in 0..30 {
+            if tick % 10 == 0 {
+                client.op_npc(3, dropper);
+            }
             engine.tick();
+            if held(engine, &client, "leaflet_dropper_flyer") == 1 {
+                break;
+            }
         }
         assert_eq!(held(engine, &client, "leaflet_dropper_flyer"), 1);
         let nid = beside(engine, &mut client, "reldo_normal");

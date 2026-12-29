@@ -19,6 +19,7 @@ use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 
 /// Ingrid, n41_57 local (46, 14).
@@ -986,6 +987,8 @@ fn olaf_gate() {
                     give(engine, &client, 0, &key, 1);
                 }
                 keep_alive(engine, &client);
+                // A hit closes the lock.
+                world::calm(engine, GATE.0, GATE.1, 30);
                 assert!(
                     gate_is(engine, "olaf2_rusty_gate_puzzle"),
                     "closed at start"

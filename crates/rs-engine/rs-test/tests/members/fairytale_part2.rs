@@ -9,9 +9,11 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
+use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -397,7 +399,10 @@ fn a_gorak_drops_its_claw_after_the_quest_too() {
         let (_, _, mut x, mut z) = spawn_of(engine, "fairytale2_gorak");
         let claws = id(engine, "obj", "fairytale2_gorak_claws");
         let mut dropped = false;
+        world::calm(engine, x, z, 20);
         for tick in 0..300 {
+            // A level 145 kicks hard: the player is kept alive.
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
             if let Some(gorak) = engine.get_npc_mut(nid) {
                 let at = gorak.npc.pathing.coord;
                 let stats = &mut gorak.npc.stats.levels;
