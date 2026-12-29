@@ -1,22 +1,22 @@
-// 289's bank on 530's: bank_v2_main (762) and bank_v2_side (763). The bank
-// is bank_v2_main's bank_v2_inv (com73), showing 289's inventory (inv 95); the
+// 289's bank on 592's: bank_v2_main (762) and bank_v2_side (763). The bank
+// is bank_v2_main's bank_v2_inv (com87), showing 289's inventory (inv 95); the
 // client draws it and gives each item Withdraw-1, -5, -10, -<last X> (op4), -X
 // (op5), -All (op6), -All but one (op7) and Examine (op10) (clientscript
 // 1453, void-634 bank.ifaces.toml; 289's ops 1-5 were 1, 5, 10, All, X). 289's two buttons
 // each for notes and for swap/insert are one toggle each (bank_cert_button and
-// bank_sort_button). 289's triggers follow, commented, where 530's replace them.
-[if_button1,bank_v2_main:com_93] @bank_withdraw(last_slot, 1);
-[if_button2,bank_v2_main:com_93] @bank_withdraw(last_slot, 5);
-[if_button3,bank_v2_main:com_93] @bank_withdraw(last_slot, 10);
+// bank_sort_button). 289's triggers follow, commented, where 592's replace them.
+[if_button1,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, 1);
+[if_button2,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, 5);
+[if_button3,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, 10);
 // 2011: Withdraw-<the last X> (varp 1249 in clientscript 1453's op4, void-634
 // last_bank_amount).
-[if_button4,bank_v2_main:com_93] @bank_withdraw(last_slot, %last_bank_amount);
-[if_button5,bank_v2_main:com_93] @bank_withdraw(last_slot, null);
-[if_button6,bank_v2_main:com_93] @bank_withdraw(last_slot, ^max_32bit_int);
+[if_button4,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, %last_bank_amount);
+[if_button5,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, null);
+[if_button6,bank_v2_main:bank_v2_inv] @bank_withdraw(last_slot, ^max_32bit_int);
 // 2011: Withdraw-All but one (clientscript 1453's op7; wiki Bank, 2011-05-21;
 // void-634 BankWithdraw). With one of an item, the wiki's message: "You only
 // have one of this item, so withdrawing all but one does nothing."
-[if_button7,bank_v2_main:com_93]
+[if_button7,bank_v2_main:bank_v2_inv]
 def_int $number = inv_total(bank, inv_getobj(bank, last_slot));
 if ($number > 1) {
     @bank_withdraw(last_slot, calc($number - 1));
@@ -26,12 +26,12 @@ if ($number = 1) {
 }
 // 2011's examine is the server's (op10: clientscript 1453 gives it no
 // client-side handler).
-[if_button10,bank_v2_main:com_93]
+[if_button10,bank_v2_main:bank_v2_inv]
 def_obj $obj = inv_getobj(bank, last_slot);
 if ($obj ! null) {
     mes(oc_desc($obj));
 }
-[inv_buttond,bank_v2_main:com_93]
+[inv_buttond,bank_v2_main:bank_v2_inv]
 // 2011: dropped on a tab's button, the item goes into that tab
 // (bank_tabs.rs2); the buttons are drop targets in the cache.
 def_int $to_tab = ~bank_tab_of_com(last_targetcom);
@@ -56,11 +56,9 @@ if(%bankinsert = 1) {
 [if_button,bank_v2_main:bank_sort_button] %bankinsert = calc(1 - %bankinsert);
 [if_close,bank_v2_main] @closebank;
 
-// 530's bank has one deposit button, for a beast of burden's pack
-// (bank_bob_button). No familiars are ported (summoning, post-289): there is
-// no beast of burden to empty. void-634's own message for this is a
-// placeholder (a TODO in BankDeposit.kt); no source found for this one (grade C).
-[if_button,bank_v2_main:close_button] mes("You do not have a beast of burden.");
+// No familiars are ported, so there is no beast of burden to empty.
+// void-634 has a placeholder in BankDeposit.kt. The message is a guess (grade C).
+[if_button,bank_v2_main:bank_bob_button] mes("You do not have a beast of burden.");
 
 // [inv_button1,bank_main:inv] @bank_withdraw(last_slot, 1);
 // [inv_button2,bank_main:inv] @bank_withdraw(last_slot, 5);
@@ -90,13 +88,13 @@ if(%bankinsert = 1) {
 // inv_transmit(bank, bank_main:inv);
 // if_openmain_side(bank_main, bank_side);
 inv_transmit(inv, bank_v2_side:inventory_layer);
-inv_transmit(bank, bank_v2_main:com_93);
+inv_transmit(bank, bank_v2_main:bank_v2_inv);
 if_openmain_side(bank_v2_main, bank_v2_side);
 // 2011: the client sends an item's op only for slots the server enables
 // (IF_SETEVENTS; 289's inventories were interactable in their .if). The
 // bank: ops 1-7 and 10, dragged within itself (depth 2, its tabs); the
 // backpack beside it: ops 1-6 and 10 (void-634 BankOpen).
-if_setevents(bank_v2_main:com_93, 0, 495, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op6 + ^if_op7 + ^if_op10), 0, 2, ^true, ^false);
+if_setevents(bank_v2_main:bank_v2_inv, 0, 495, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op6 + ^if_op7 + ^if_op10), 0, 2, ^true, ^false);
 if_setevents(bank_v2_side:inventory_layer, 0, 27, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op6 + ^if_op10), 0, 0, ^false, ^false);
 // The client writes the bank's item count below it when varc 192 comes
 // (clientscript 1465, bank_v2_build_init), and its search starts unset (varc
@@ -110,7 +108,7 @@ if_setevents(bank_v2_side:inventory_layer, 0, 27, calc(^if_op1 + ^if_op2 + ^if_o
 // inv_stoptransmit(bank_side:inv);
 // inv_stoptransmit(bank_main:inv);
 inv_stoptransmit(bank_v2_side:inventory_layer);
-inv_stoptransmit(bank_v2_main:com_93);
+inv_stoptransmit(bank_v2_main:bank_v2_inv);
 queue(reorganize_bank, 0, 0); // confirmed queued
 
 // reorganize the bank like when you open the bank.
