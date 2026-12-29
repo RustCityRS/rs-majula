@@ -31,7 +31,7 @@ if (last_useitem = kelda_hop_seed & %forget_quest = ^forgettabletale_first_seed)
         %forget_farming = 4;
         %forget_hop_planted = date_minutes;
         ~forgettabletale_set_progress(^forgettabletale_planted);
-        softtimer(forgettabletale_ferment, 50);
+        settimer(forgettabletale_ferment, 50);
         return;
     }
 }
@@ -51,17 +51,18 @@ if (%forget_quest = ^forgettabletale_planted) {
     ~forgettabletale_set_progress(^forgettabletale_hops);
 }
 
-// The hops and the vat run on the real clock, logged out or not.
+// The hops and the vat run on the real clock, logged out or not. A normal timer: the saved
+// varbits need protected access.
 [proc,forgettabletale_login]
 ~forgettabletale_ripen;
 if (~forgettabletale_waiting = true) {
-    softtimer(forgettabletale_ferment, 50);
+    settimer(forgettabletale_ferment, 50);
 }
 
-[softtimer,forgettabletale_ferment]
+[timer,forgettabletale_ferment]
 ~forgettabletale_ripen;
 if (~forgettabletale_waiting = false) {
-    clearsofttimer(forgettabletale_ferment);
+    cleartimer(forgettabletale_ferment);
 }
 
 [proc,forgettabletale_waiting]()(boolean)
@@ -274,7 +275,7 @@ if (%brewing_vat_varbit_1 = 68 & last_useitem = ale_yeast) {
     inv_add(inv, pot_empty, 1);
     %brewing_vat_varbit_1 = 69;
     %forget_vat_started = date_minutes;
-    softtimer(forgettabletale_ferment, 50);
+    settimer(forgettabletale_ferment, 50);
     mes("You add a pot of ale yeast to the vat.");
     mes("The contents have started to ferment.");
     return;

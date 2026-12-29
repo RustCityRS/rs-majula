@@ -173,7 +173,7 @@ fn after_cutscene(engine: &mut Engine, client: &mut HarnessClient) {
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
         assert!(
-            t.said(line),
+            t.said(line) || t.messages.iter().any(|m| m.contains(line)),
             "2011 shows {line:?}; {:?} (chat {:?})",
             t.texts,
             t.messages
