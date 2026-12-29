@@ -829,16 +829,24 @@ fn pickpocket(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
 
 fn pickpocket_at(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Conversation {
     let (nid, x, z, level) = npcs(engine, npc)[0];
-    let at = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(ax, az)| walkable(ax, level, az))
-        .expect("a tile beside Fenkenstrain");
-    engine.harness_telejump(client.pid, at.0, level, at.1);
-    settle(engine, client, 2);
-    client.op_npc(3, nid);
-    // Not `shown`: the reward scroll is no chat box, and waiting for one idles the client out.
-    watched(engine, client, 8)
+    // A walkable tile beside him can be behind a wall (the tower is small): take the first
+    // one the pick works from.
+    let mut last = Conversation::default();
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1)] {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(at.0, level, at.1) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, at.0, level, at.1);
+        settle(engine, client, 2);
+        client.op_npc(3, nid);
+        // Not `shown`: the reward scroll is no chat box, and waiting for one idles the client out.
+        last = watched(engine, client, 8);
+        if !chatted(&last, "I can't reach that!") {
+            break;
+        }
+    }
+    last
 }
 
 #[test]
