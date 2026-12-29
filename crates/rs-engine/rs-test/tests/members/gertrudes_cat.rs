@@ -345,7 +345,8 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         let black = com("gertrudes_qip_pickcat:kittenhead_black");
         p.client
             .if_button(1, black, 0xFFFF, TypeId::NULL);
-        p.settle(10);
+        // Two p_delay(3)s and the kitten's p_delay(1) run before the completion queue.
+        p.settle(20);
         p.nid("kittenpet_black");
         assert_eq!(p.var("fluffs"), 6, "complete");
         assert_eq!(p.var("qp"), qp + 1);
