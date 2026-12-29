@@ -215,7 +215,10 @@ fn every_written_varp_the_client_reads_is_sent() {
 
     let known = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(KNOWN)).unwrap();
     let mut listed = BTreeSet::new();
-    for row in known.lines().filter(|l| !l.is_empty() && !l.starts_with('#')) {
+    for row in known
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+    {
         let (varp, reason) = row.split_once('\t').unwrap_or((row, ""));
         assert!(!reason.trim().is_empty(), "{KNOWN}: {varp} has no reason");
         listed.insert(varp.to_string());
