@@ -1,0 +1,168 @@
+// Finishing a Slayer monster (May 2011 wiki): a rock slug, desert lizard, gargoyle
+// or mutated zygomite beaten down is not dead until it is finished with salt, an ice
+// cooler, a rock hammer or fungicide. npc_queue(3, 1, 0) is the finisher's kill;
+// any other death is held off.
+// STAND-IN: what the monster's life points do once beaten down is not sourced,
+// held at 1.
+
+// https://runescape.wiki/w/Rock_slug?oldid=4290670
+[ai_queue3,rockslug] ~slayer_hold(last_int);
+[ai_queue3,rockslug_1632] ~slayer_hold(last_int);
+// https://runescape.wiki/w/Desert_lizard?oldid=4310069
+[ai_queue3,slayer_lizard_large1_green] ~slayer_hold(last_int);
+[ai_queue3,slayer_lizard_large2_sandy] ~slayer_hold(last_int);
+[ai_queue3,slayer_lizard_large3_sandy] ~slayer_hold(last_int);
+[ai_queue3,slayer_lizard_small1_green] ~slayer_hold(last_int);
+[ai_queue3,slayer_lizard_small2_sandy] ~slayer_hold(last_int);
+[ai_queue3,slayer_lizard_massive] ~slayer_hold(last_int);
+// https://runescape.wiki/w/Gargoyle?oldid=4290439
+[ai_queue3,gargoyle] ~slayer_hold(last_int);
+// https://runescape.wiki/w/Mutated_zygomite?oldid=4310213
+[ai_queue3,slayer_mutated_zygomite_adolescent] ~slayer_hold_zygomite(last_int);
+[ai_queue3,slayer_mutated_zygomite_adult] ~slayer_hold_zygomite(last_int);
+
+[proc,slayer_hold](int $finished)
+if ($finished = 1) {
+    gosub(npc_default_death);
+    return;
+}
+npc_statheal(hitpoints, 1, 0);
+
+// Message: https://youtu.be/-WA_za-zEH8
+// STAND-IN: when the line is said is not shown, said the first time it is beaten down.
+[proc,slayer_hold_zygomite](int $finished)
+~slayer_hold($finished);
+if ($finished = 1 | %slayer_last_legs = 1) {
+    return;
+}
+%slayer_last_legs = 1;
+if (finduid(%npc_aggressive_player) = true) {
+    mes("The zygomite is on its last legs! Finish it quickly!");
+}
+
+[proc,slayer_finish]
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+%npc_aggressive_player = uid;
+npc_heropoints(npc_stat(hitpoints));
+npc_damage(^hitmark_damage, npc_stat(hitpoints));
+npc_queue(3, 1, 0);
+
+// Salt: https://runescape.wiki/w/Bag_of_salt?oldid=4300487
+[opnpcu,rockslug] @slayer_salt;
+[opnpcu,rockslug_1632] @slayer_salt;
+
+[label,slayer_salt]
+if (last_useitem ! slayer_bag_of_salt) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, last_useslot);
+if (npc_stat(hitpoints) <= 30) {
+    ~slayer_finish;
+}
+
+// Ice cooler: https://runescape.wiki/w/Ice_cooler?oldid=4162695
+// Messages: https://youtu.be/ilCKYmf2Jj0 (an older client; no 2011 sight of them).
+// Threshold 20 for small lizards: https://runescape.wiki/w/Small_lizard?oldid=4291139
+// STAND-IN: the threshold for desert and massive lizards is not sourced, 20 as for small ones.
+[opnpcu,slayer_lizard_large1_green] @slayer_ice_cooler;
+[opnpcu,slayer_lizard_large2_sandy] @slayer_ice_cooler;
+[opnpcu,slayer_lizard_large3_sandy] @slayer_ice_cooler;
+[opnpcu,slayer_lizard_small1_green] @slayer_ice_cooler;
+[opnpcu,slayer_lizard_small2_sandy] @slayer_ice_cooler;
+[opnpcu,slayer_lizard_massive] @slayer_ice_cooler;
+
+[label,slayer_ice_cooler]
+if (last_useitem ! slayer_icy_water) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, last_useslot);
+if (npc_stat(hitpoints) > 20) {
+    mes("The lizard isn't weak enough to be affected by the icy water.");
+    return;
+}
+mes("The lizard shudders and collapses from the freezing water.");
+~slayer_finish;
+
+// Rock hammer: https://runescape.wiki/w/Rock_hammer?oldid=4163435
+// Message: https://youtu.be/KBjPGlxDWQA
+[opnpcu,gargoyle]
+if (last_useitem ! slayer_rock_hammer) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@slayer_smash;
+
+// Without a hammer nothing happens: no refusal line is sourced.
+[opnpc3,gargoyle]
+if (inv_total(inv, slayer_rock_hammer) > 0) {
+    @slayer_smash;
+}
+
+[label,slayer_smash]
+// STAND-IN: the 2011 wiki gives both "fewer than 100" and "110 or less", 100 used.
+if (npc_stat(hitpoints) > 100) {
+    return;
+}
+mes("The gargoyle cracks apart.");
+~slayer_finish;
+
+// Fungicide: https://runescape.wiki/w/Fungicide_spray?oldid=4162127
+// STAND-IN: the wiki gives "around 10 to 20", 20 used.
+[opnpcu,slayer_mutated_zygomite_adolescent] @slayer_spray;
+[opnpcu,slayer_mutated_zygomite_adult] @slayer_spray;
+
+[label,slayer_spray]
+def_obj $next = ~slayer_spent_pump(last_useitem);
+if ($next = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, $next, 1);
+if (npc_stat(hitpoints) > 20) {
+    return;
+}
+mes("The zygomite is covered in fungicide. It bubbles away to nothing!");
+~slayer_finish;
+
+// The pump with one charge less; null for anything that cannot spray.
+[proc,slayer_spent_pump](obj $pump)(namedobj)
+switch_obj ($pump) {
+    case slayer_spray_pump_10 : return(slayer_spray_pump_9);
+    case slayer_spray_pump_9 : return(slayer_spray_pump_8);
+    case slayer_spray_pump_8 : return(slayer_spray_pump_7);
+    case slayer_spray_pump_7 : return(slayer_spray_pump_6);
+    case slayer_spray_pump_6 : return(slayer_spray_pump_5);
+    case slayer_spray_pump_5 : return(slayer_spray_pump_4);
+    case slayer_spray_pump_4 : return(slayer_spray_pump_3);
+    case slayer_spray_pump_3 : return(slayer_spray_pump_2);
+    case slayer_spray_pump_2 : return(slayer_spray_pump_1);
+    case slayer_spray_pump_1 : return(slayer_spray_pump_0);
+    case default : return(null);
+}
+
+// A refill fills a used pump.
+[opheldu,slayer_fungicide]
+if (last_useitem ! slayer_spray_pump_0 & ~slayer_spent_pump(last_useitem) = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = slayer_spray_pump_10) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, slayer_spray_pump_10, 1);
+inv_delslot(inv, last_slot);
+
+// Zygomites wait as Fungi until picked.
+[opnpc1,slayer_mutated_zygomite_adolescent_cap] @slayer_pick_fungi(slayer_mutated_zygomite_adolescent);
+[opnpc1,slayer_mutated_zygomite_adult_cap] @slayer_pick_fungi(slayer_mutated_zygomite_adult);
+
+[label,slayer_pick_fungi](npc $zygomite)
+// STAND-IN: how long an unfought zygomite stays up is not sourced, 500 ticks.
+npc_changetype($zygomite, 500);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
