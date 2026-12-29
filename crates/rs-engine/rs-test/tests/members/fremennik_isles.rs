@@ -1319,3 +1319,99 @@ fn yaks_drop_their_hide() {
         no_errors(engine);
     });
 }
+
+/// The armour shop is one building: Raum can pay its window tax in place of Hring (2011 wiki
+/// Raum oldid 549253).
+#[test]
+fn raum_pays_the_window_tax() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_raum", TAX_WINDOWS);
+        give(engine, &client, 0, "frisd_taxbag_empty");
+        for _ in 0..6 {
+            op_npc(engine, &mut client, 1, "frisd_armourmerchant", &[]);
+            client.resume_p_countdialog(8000);
+            watch(engine, &mut client, 5);
+            if collected(engine, &client) != 0 {
+                break;
+            }
+        }
+        assert_eq!(collected(engine, &client), 0b001000);
+        assert_eq!(held(engine, &client, "frisd_taxbag_light"), 1);
+
+        // The building has paid: Hring pays nothing more.
+        let t = op_npc(engine, &mut client, 1, "frisd_oremerchant", &[]);
+        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+        assert_eq!(collected(engine, &client), 0b001000);
+
+        window_tax(engine, &mut client, "frisd_weaponmerchant", 6000, "But, rules");
+        window_tax(engine, &mut client, "frisd_cook", 5000, "But, rules");
+        give_n(engine, &client, 20, "coins", 5000);
+        window_tax(engine, &mut client, "vanligga_gastfrihet", 5000, "This tax does seem");
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["I've collected the Window Taxes as instructed."]);
+        assert_eq!(stage(engine, &client), TAX_BEARDS);
+        no_errors(engine);
+    });
+}
+
+/// The shield cannot be made before the Burgher's lesson (Sal's quest page, 2011).
+#[test]
+fn shield_waits_for_the_lesson() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_early", RITES_ARMOUR);
+        let at = stump(engine);
+        give_n(engine, &client, 4, "arctic_pine_log", 2);
+        give(engine, &client, 5, "rope");
+        give(engine, &client, 6, "nails_bronze");
+        give(engine, &client, 7, "hammer");
+        beside(engine, &mut client, at);
+        let stump_loc = id(engine, "loc", "iznot_shield_stump");
+        let log = id(engine, "obj", "arctic_pine_log");
+        client.op_loc_t(at.0, at.1, stump_loc, BACKPACK, 4, log);
+        watch(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "fremmenik_round_shield"), 0);
+        assert_eq!(held(engine, &client, "arctic_pine_log"), 2);
+        no_errors(engine);
+    });
+}
+
+/// Protect from Melee gets the player thrown back, and the King does not move (2011 wiki
+/// "Ice Troll King" oldid 537611).
+#[test]
+fn protect_from_melee_throws_the_player() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_knock", TROLLS_DONE);
+        engine.harness_telejump(client.pid, 2385, 1, 10264);
+        settle(engine, &mut client, 3);
+        send_loc(engine, &mut client, 1, "frisb_bridge_6_n", (2385, 10263));
+        settle(engine, &mut client, 3);
+        let (_, x, z, level) = npcs(engine, "fris_troll_king_true")
+            .into_iter()
+            .next()
+            .expect("the King is in his chamber");
+        // Tiles from the King's three by three to the player.
+        let gap = |(px, pz): (u16, u16)| {
+            let out = |p: u16, low: u16| low.saturating_sub(p).max(p.saturating_sub(low + 2));
+            out(px, x).max(out(pz, z))
+        };
+        // prayer14, Protect from Melee.
+        set_var(engine, &client, "activated_prayers", 1 << 14);
+        beside_on(engine, &mut client, (x, z), level);
+        let mut far = 0;
+        for tick in 0..20 {
+            if tick % 5 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+            client.packets();
+            far = far.max(gap(coord(engine, &client)));
+        }
+        assert!(far >= 2, "thrown back, not {far} tiles from the King");
+        let (_, kx, kz, _) = npcs(engine, "fris_troll_king_true")[0];
+        assert_eq!((kx, kz), (x, z));
+        no_errors(engine);
+    });
+}
