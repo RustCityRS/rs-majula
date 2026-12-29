@@ -40,7 +40,7 @@ use rs_pack::cache::{ScriptVarType, VarValue};
 use rs_pack::types::MultiVar;
 use rs_pack::types::{Font, PlayerStat};
 use rs_protocol::network::game::MAX_PACKET_SIZE;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::move_minimapclick::MinimapTrailer;
 use rs_protocol::network::game::client::{ClientProtMessage, unpack_coord};
 #[cfg(since_742)]
@@ -93,13 +93,13 @@ use rs_protocol::network::game::client_prot::EventMouseMove;
 use rs_protocol::network::game::client_prot::EventTracking;
 use rs_protocol::network::game::client_prot::FriendListAdd;
 use rs_protocol::network::game::client_prot::FriendListDel;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use rs_protocol::network::game::client_prot::GameloginContinue;
 #[cfg(before_530)]
 use rs_protocol::network::game::client_prot::IdkSaveDesign;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::IdleTimer;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::IfButton;
 #[cfg(since_530)]
 use rs_protocol::network::game::client_prot::IfButtonD;
@@ -107,17 +107,17 @@ use rs_protocol::network::game::client_prot::IfButtonD;
 use rs_protocol::network::game::client_prot::IfButtonT;
 use rs_protocol::network::game::client_prot::IgnoreListAdd;
 use rs_protocol::network::game::client_prot::IgnoreListDel;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButton1;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButton2;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButton3;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButton4;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButton5;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::InvButtonD;
 #[cfg(since_254)]
 use rs_protocol::network::game::client_prot::MapBuildComplete;
@@ -125,22 +125,22 @@ use rs_protocol::network::game::client_prot::MessagePrivate;
 use rs_protocol::network::game::client_prot::MessagePublic;
 use rs_protocol::network::game::client_prot::MoveGameClick;
 use rs_protocol::network::game::client_prot::MoveMinimapClick;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::MoveOpClick;
 use rs_protocol::network::game::client_prot::NoTimeout;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeld1;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeld2;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeld3;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeld4;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeld5;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeldT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpHeldU;
 use rs_protocol::network::game::client_prot::OpLoc1;
 use rs_protocol::network::game::client_prot::OpLoc2;
@@ -148,7 +148,7 @@ use rs_protocol::network::game::client_prot::OpLoc3;
 use rs_protocol::network::game::client_prot::OpLoc4;
 use rs_protocol::network::game::client_prot::OpLoc5;
 use rs_protocol::network::game::client_prot::OpLocT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpLocU;
 use rs_protocol::network::game::client_prot::OpNpc1;
 use rs_protocol::network::game::client_prot::OpNpc2;
@@ -156,7 +156,7 @@ use rs_protocol::network::game::client_prot::OpNpc3;
 use rs_protocol::network::game::client_prot::OpNpc4;
 use rs_protocol::network::game::client_prot::OpNpc5;
 use rs_protocol::network::game::client_prot::OpNpcT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpNpcU;
 use rs_protocol::network::game::client_prot::OpObj1;
 use rs_protocol::network::game::client_prot::OpObj2;
@@ -164,7 +164,7 @@ use rs_protocol::network::game::client_prot::OpObj3;
 use rs_protocol::network::game::client_prot::OpObj4;
 use rs_protocol::network::game::client_prot::OpObj5;
 use rs_protocol::network::game::client_prot::OpObjT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpObjU;
 use rs_protocol::network::game::client_prot::OpPlayer1;
 use rs_protocol::network::game::client_prot::OpPlayer2;
@@ -173,7 +173,7 @@ use rs_protocol::network::game::client_prot::OpPlayer4;
 #[cfg(since_254)]
 use rs_protocol::network::game::client_prot::OpPlayer5;
 use rs_protocol::network::game::client_prot::OpPlayerT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client_prot::OpPlayerU;
 #[cfg(rev = "225")]
 use rs_protocol::network::game::client_prot::RebuildGetMaps;
@@ -188,7 +188,7 @@ use rs_protocol::network::game::client_prot::SetChatfiltersettings;
 use rs_protocol::network::game::client_prot::TutClickSide;
 #[cfg(since_530)]
 use rs_protocol::network::game::client_prot::WindowStatus;
-#[cfg(all(since_647, before_742))]
+#[cfg(all(since_592, before_742))]
 use rs_protocol::network::game::client_prot::WorldLatency;
 #[cfg(since_530)]
 use rs_protocol::network::game::client_prot::{
@@ -199,9 +199,11 @@ use rs_protocol::network::game::client_prot::{
 };
 #[cfg(since_647)]
 use rs_protocol::network::game::client_prot::{
-    ClanchannelKickUser, ClickWorldMap, CreateCheckName, EventKeyboard, OpPlayer9, OpPlayer10,
-    ResumePClanforumqfcDialog, ResumePHslDialog, VideoEnd, WorldlistFetch,
+    ClanchannelKickUser, CreateCheckName, OpPlayer9, OpPlayer10, ResumePClanforumqfcDialog,
+    ResumePHslDialog, VideoEnd, WorldlistFetch,
 };
+#[cfg(since_592)]
+use rs_protocol::network::game::client_prot::{ClickWorldMap, EventKeyboard};
 #[cfg(since_530)]
 use rs_protocol::network::game::client_prot::{
     IfButton1, IfButton2, IfButton3, IfButton4, IfButton5, IfButton6, IfButton7, IfButton8,
@@ -219,6 +221,8 @@ use rs_protocol::network::game::server::cam_reset::CamReset;
 use rs_protocol::network::game::server::cam_shake::CamShake;
 #[cfg(before_647)]
 use rs_protocol::network::game::server::chat_filter_settings::ChatFilterSettings;
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server::chat_filter_settings_privatechat::ChatFilterSettingsPrivatechat;
 #[cfg(rev = "225")]
 use rs_protocol::network::game::server::data_land::DataLand;
 #[cfg(rev = "225")]
@@ -231,9 +235,9 @@ use rs_protocol::network::game::server::data_loc_done::DataLocDone;
 use rs_protocol::network::game::server::enable_tracking::EnableTracking;
 #[cfg(before_274)]
 use rs_protocol::network::game::server::finish_tracking::FinishTracking;
-#[cfg(all(since_254, before_647))]
+#[cfg(all(since_254, before_592))]
 use rs_protocol::network::game::server::friendlist_loaded::FriendListLoaded;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::friendlist_loaded::FriendlistLoaded;
 use rs_protocol::network::game::server::hint_arrow::HintArrow;
 #[cfg(since_530)]
@@ -262,7 +266,7 @@ use rs_protocol::network::game::server::if_setanim::IfSetAnim;
 use rs_protocol::network::game::server::if_setcolour::IfSetColour;
 #[cfg(since_530)]
 use rs_protocol::network::game::server::if_setevents::IfSetEvents;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::if_setgraphic::IfSetGraphic;
 use rs_protocol::network::game::server::if_sethide::IfSetHide;
 use rs_protocol::network::game::server::if_setmodel::IfSetModel;
@@ -309,7 +313,7 @@ use rs_protocol::network::game::server::reset_anims::ResetAnims;
 use rs_protocol::network::game::server::reset_client_varcache::ResetClientVarCache;
 #[cfg(since_530)]
 use rs_protocol::network::game::server::run_client_script::{RunClientScript, ScriptParam};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::set_map_flag::SetMapFlag;
 #[cfg(before_530)]
 use rs_protocol::network::game::server::set_multiway::SetMultiway;
@@ -320,7 +324,7 @@ use rs_protocol::network::game::server::synth_sound::SynthSound;
 use rs_protocol::network::game::server::tut_flash::TutFlash;
 #[cfg(before_530)]
 use rs_protocol::network::game::server::tut_open::TutOpen;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::server::unset_map_flag::UnsetMapFlag;
 #[cfg(since_530)]
 use rs_protocol::network::game::server::update_inv_full::InvItem;
@@ -348,9 +352,9 @@ use rs_protocol::network::game::server::varp_large::VarpLarge;
 use rs_protocol::network::game::server::varp_small::VarpSmall;
 #[cfg(before_530)]
 use rs_protocol::network::game::server::varp_sync::VarpSync;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::vorbis_speech_sound::VorbisSpeechSound;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::vorbis_speech_stop::VorbisSpeechStop;
 use rs_protocol::network::game::server_prot::ServerProt;
 use rs_protocol::network::game::server_prot_priority::ServerProtPriority;
@@ -452,7 +456,7 @@ fn root_layer(com: ComId) -> Option<i32> {
 /// The component a 530 inventory update names: `com` when the client copies
 /// the slots into it (an if1 inventory component), else -1, which only fills
 /// the client's copy of the inv.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn inv_key(com: ComId) -> i32 {
     let inventory = engine()
         .interfaces()
@@ -594,7 +598,7 @@ impl ActivePlayer {
         }
     }
 
-    /// The next transmit verify id, which the 530 client echoes back plus one.
+    /// The client echoes the next transmit verify id plus one.
     #[cfg(all(since_530, before_647))]
     pub(crate) fn next_verify(&self) -> u16 {
         let verify = self.verify.get().wrapping_add(1);
@@ -778,22 +782,20 @@ impl ActivePlayer {
             };
             let x = zone_coord.x().wrapping_sub(origin_x) as u8;
             let z = zone_coord.z().wrapping_sub(origin_z) as u8;
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let y = zone_coord.y();
-            // Rev-647 zone headers carry the zone index, as in `update_zones`:
-            // a tile offset here put every change outside the build area.
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let (x, z) = (x >> 3, z >> 3);
             if let Some(bytes) = zone.shared_bytes() {
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 self.write(UpdateZonePartialEnclosed { x, z, bytes });
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 self.write(UpdateZonePartialEnclosed { x, z, y, bytes });
             }
             if zone.has_follows_events() {
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 self.write(UpdateZonePartialFollows { x, z });
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 self.write(UpdateZonePartialFollows { x, z, y });
                 for message in zone.visible_follows_events(user37) {
                     self.write_zone_message(message);
@@ -1122,8 +1124,6 @@ impl ActivePlayer {
     }
 
     /// Sends the chat filter settings (public, private, trade) to the client.
-    /// Rev 647 splits them: public and trade in CHAT_FILTER_SETTINGS, private
-    /// in its own packet.
     pub fn chat_filter_settings(&mut self) {
         let public = self.player.public_chat();
         let private = self.player.private_chat();
@@ -1131,9 +1131,12 @@ impl ActivePlayer {
         #[cfg(before_647)]
         self.write(ChatFilterSettings {
             public,
+            #[cfg(before_592)]
             private,
             trade,
         });
+        #[cfg(rev = "592")]
+        self.write(ChatFilterSettingsPrivatechat { private });
         #[cfg(since_647)]
         self.send_chat_filters(public, private, trade);
     }
@@ -1540,9 +1543,14 @@ impl ActivePlayer {
     }
 
     /// Sets the graphic (a sprite) displayed on an interface component.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn if_setgraphic(&mut self, com: ComId, graphic: TypeId) {
-        self.write(IfSetGraphic { com, graphic });
+        self.write(IfSetGraphic {
+            com,
+            graphic,
+            #[cfg(rev = "592")]
+            verify: self.next_verify(),
+        });
     }
 
     /// Sets an NPC head model on an interface component.
@@ -1633,15 +1641,13 @@ impl ActivePlayer {
         self.write(SetPlayerOp { op, value, primary });
     }
 
-    /// Tells the client the loading state of its friend list (`1` connecting,
-    /// `2` loaded/online). Rev 647's FRIENDLIST_LOADED has no payload and only
-    /// says connecting; its list is loaded by the first UPDATE_FRIENDLIST, even
-    /// an empty one, which ether sends.
+    /// Signals the friend list's loading state. From 592 the first
+    /// UPDATE_FRIENDLIST marks the list loaded, even when it is empty.
     #[cfg(since_254)]
     pub fn friendlist_loaded(&mut self, status: u8) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.write(FriendListLoaded { status });
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let _ = status;
             self.write(FriendlistLoaded);
@@ -1661,9 +1667,8 @@ impl ActivePlayer {
         self.write(IfSetRecol { com, src, dst });
     }
 
-    /// Assigns an interface to a tab slot on the client. 530 has no
-    /// tab packet: the panel mounts on the gameframe's `side<tab>`, and a null
-    /// one closes it, which hides the tab's stone.
+    /// Assigns an interface to a tab slot. In 530 and 592 the panel mounts
+    /// on the gameframe's `side<tab>`. A null interface closes the panel.
     pub fn if_settab(&mut self, interface: TypeId, tab: u8) {
         #[cfg(before_530)]
         self.write(IfSetTab { interface, tab });
@@ -2078,7 +2083,7 @@ impl ActivePlayer {
 
     /// A minimap click, for the anti-cheat to check what the client sent
     /// with it against the path and where the world has the player.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub fn watch_minimap(&mut self, path: &[u32], trailer: &MinimapTrailer) {
         let base = self.map_base();
         let at = self.player.pathing.coord;
@@ -2299,15 +2304,14 @@ impl ActivePlayer {
 
     /// Sends a game message to the player's chatbox.
     pub fn message_game(&mut self, text: &str) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.write(MessageGame { text });
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.message_game_typed(0, text);
     }
 
-    /// Rev-647: a game message on a given chat channel, MESSAGE_GAME's type --
-    /// 0 for the game channel, 11 for the clan chat's (`void-634` `ChatType`).
-    #[cfg(since_647)]
+    /// Sends a game message on a given chat channel.
+    #[cfg(since_592)]
     pub fn message_game_typed(&mut self, msg_type: i32, text: &str) {
         self.write(MessageGame {
             kind: msg_type,
@@ -2324,11 +2328,9 @@ impl ActivePlayer {
     /// Plays a MIDI jingle sound effect on the client.
     #[cfg(since_244)]
     pub fn midi_jingle(&mut self, id: u16, delay: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.write(MidiJingle { id, delay });
-        // Rev-647 adds a volume byte (255 = full, mirroring the 647
-        // reference server's default) and widens the delay/duration word.
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.write(MidiJingle {
             song_id: id,
             duration: delay as u32,
@@ -2345,15 +2347,14 @@ impl ActivePlayer {
     /// Starts playing a MIDI song on the client
     #[cfg(since_244)]
     pub fn midi_song(&mut self, id: u16) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.write(MidiSong { id });
-        // Rev-647 MIDI_SONG carries a volume (0 loads the track but plays
-        // nothing) and a delay; full volume, at once.
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.write(MidiSong {
             id,
             volume: 255,
-            delay: 0,
+            // SOUND_SONG uses a 50-tick fade. In 592 this is a divisor, even at full volume.
+            delay: 50,
         });
     }
 
@@ -2454,8 +2455,7 @@ impl ActivePlayer {
         }
     }
 
-    /// Rev-647: transmits a client variable, picking the small or large
-    /// packet by value range (a signed byte on 647, an unsigned one on 530).
+    /// Transmits a client variable using the smallest packet that fits.
     /// The value is mirrored on the player so server-side consumers
     /// (`applydesign`) can read the design preview back.
     #[cfg(since_530)]
@@ -2653,7 +2653,7 @@ impl ActivePlayer {
         // The 530 client walks its own player to the rebuild's tile (bj.a ->
         // ob.a), so a step builds around last tick's tile, where the client
         // already has the player, and this tick's walk or run plays as usual.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let coord = {
             let pathing = &self.player.pathing;
             if pathing.tele || pathing.jump || pathing.last_coord.y() != coord.y() {
@@ -2694,7 +2694,7 @@ impl ActivePlayer {
         #[cfg(all(since_244, before_530))]
         self.write(RebuildNormal { zone_x, zone_z });
         // From 530 the rebuild carries the XTEA key blocks for every
-        // mapsquare covering the build area; 647 adds the PlayerInfo init
+        // mapsquare covering the build area; 592 adds the PlayerInfo init
         // bit-stream on the first login (self position + 18-bit packed
         // regions per slot).
         #[cfg(since_530)]
@@ -2711,14 +2711,14 @@ impl ActivePlayer {
             let xtea_keys = XteaKeyStore::global()
                 .map(|s| s.snapshot_build_area(coord.x(), coord.z()))
                 .unwrap_or_default();
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             self.write(RebuildNormal {
                 player_x: coord.x(),
                 player_z: coord.z(),
                 player_plane: coord.y(),
                 xtea_keys,
             });
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             {
                 let first_login = self.player.pending_login;
                 let player_regions = if first_login {
@@ -2772,7 +2772,7 @@ impl ActivePlayer {
                     .collect()
             })
             .unwrap_or_default();
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         self.write(RebuildRegion {
             player_x: coord.x(),
             player_z: coord.z(),
@@ -2780,7 +2780,7 @@ impl ActivePlayer {
             templates,
             xtea_keys,
         });
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.write(RebuildRegion {
             player_x: coord.x(),
             player_z: coord.z(),
@@ -2823,24 +2823,19 @@ impl ActivePlayer {
 
     /// Plays a synthesised sound effect on the client.
     pub fn synth_sound(&mut self, synth: u16, loops: u8, delay: u16) {
-        #[cfg(before_647)]
         self.write(SynthSound {
             synth,
             loops,
             delay,
-        });
-        #[cfg(since_647)]
-        self.write(SynthSound {
-            synth,
-            loops,
-            delay,
+            #[cfg(since_592)]
             volume: 255,
+            #[cfg(since_647)]
             speed: 256,
         });
     }
 
     /// Plays a voice-over clip on the client's voice channel. 65535 is no clip.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn speech_sound(&mut self, vorbis: u16, loops: u8, delay: u16, volume: u8) {
         self.write(VorbisSpeechSound {
             vorbis,
@@ -2851,17 +2846,16 @@ impl ActivePlayer {
     }
 
     /// Stops every voice-over clip the client is playing or has queued.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn speech_stop(&mut self) {
         self.write(VorbisSpeechStop);
     }
 
     /// Clears the destination map flag (red minimap marker) on the client.
     pub fn unset_map_flag(&mut self) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.write(UnsetMapFlag);
-        // Rev-647 clears the flag by setting it to the (255, 255) sentinel.
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.write(SetMapFlag { x: 255, z: 255 });
     }
 
@@ -2884,15 +2878,14 @@ impl ActivePlayer {
     /// Sends a full inventory update to the client. The 530 client keys its
     /// inventories by inv id and also copies the slots into `com` when that
     /// is an if1 inventory component, which draws only from its own slots.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     pub fn update_inv_full(&mut self, com: ComId, inv_id: TypeId, objs: &[Option<(TypeId, i32)>]) {
         self.send_inv_full(inv_key(com), inv_id, false, objs);
     }
 
-    /// Sends a full inventory update to the client. Rev-647 keys client
-    /// inventories by inv id — the interface binding comes from the cache
-    /// component defs, so no component travels on the wire.
-    #[cfg(since_647)]
+    /// Sends a full inventory update keyed by inv id. The cache defines
+    /// which interface components display it.
+    #[cfg(since_592)]
     pub fn update_inv_full(&mut self, inv_id: TypeId, objs: &[Option<(TypeId, i32)>]) {
         self.send_inv_full(inv_id, false, objs);
     }
@@ -2901,16 +2894,16 @@ impl ActivePlayer {
     /// from the player's own copy of that inv (trade's other offer).
     #[cfg(since_530)]
     pub fn update_inv_other_full(&mut self, inv_id: TypeId, objs: &[Option<(TypeId, i32)>]) {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         self.send_inv_full(-1, inv_id, true, objs);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.send_inv_full(inv_id, true, objs);
     }
 
     #[cfg(since_530)]
     fn send_inv_full(
         &mut self,
-        #[cfg(all(since_530, before_647))] com: i32,
+        #[cfg(all(since_530, before_592))] com: i32,
         inv_id: TypeId,
         other: bool,
         objs: &[Option<(TypeId, i32)>],
@@ -2925,7 +2918,7 @@ impl ActivePlayer {
             })
             .collect();
         self.write(UpdateInvFull {
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             com,
             inv_id,
             other,
@@ -2937,14 +2930,14 @@ impl ActivePlayer {
     /// Sends a partial inventory update to the client.
     ///
     /// Each entry is `(slot, item)` for one changed slot.
-    #[cfg(any(before_530, since_647))]
+    #[cfg(any(before_530, since_592))]
     pub fn update_inv_partial(&mut self, id: u16, objs: &[(u16, Option<(TypeId, i32)>)]) {
         self.write(UpdateInvPartial {
             #[cfg(before_530)]
             com: id,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             inv_id: TypeId::new(id),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             other: false,
             objs,
         });
@@ -2954,7 +2947,7 @@ impl ActivePlayer {
     /// into `com` too when that is an if1 inventory component.
     ///
     /// Each entry is `(slot, item)` for one changed slot.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     pub fn update_inv_partial(
         &mut self,
         com: ComId,
@@ -3106,11 +3099,9 @@ impl ActivePlayer {
 
             let Some(inv) = inv else { continue };
             let has_dirty = !inv.dirty_slots.is_empty();
-            // Before 647 first sight is per component; from 647 it is per inv
-            // (below), so the per-component scratch payload is never built.
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             let any_first_seen = coms.iter().any(|c| !self.player.inv_first_seen.contains(c));
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let any_first_seen = false;
 
             // Build the payloads once per inventory into reusable scratch buffers.
@@ -3134,11 +3125,8 @@ impl ActivePlayer {
             }
 
             let mut any_full = false;
-            // Rev-647 clients key inventories by inv id, and the interface
-            // binding lives in the cache component defs — so send one full
-            // update per inv on first sight and whenever a slot changed,
-            // regardless of how many components transmit it.
-            #[cfg(since_647)]
+            // Multiple components can display the same inventory.
+            #[cfg(since_592)]
             {
                 let _ = coms;
                 let first = !self.player.inv_first_seen.contains(&inv_id.g2());
@@ -3165,7 +3153,7 @@ impl ActivePlayer {
                     PARTIAL.with_borrow(|p| self.update_inv_partial(com.raw(), p));
                 }
             }
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             for &com in coms {
                 if !self.player.inv_first_seen.contains(&com) {
                     FULL.with_borrow(|f| self.update_inv_full(com, *inv_id, f));
@@ -3786,11 +3774,11 @@ impl ActivePlayer {
         };
         #[cfg(not(all(since_647, before_742)))]
         let combat_level = self.player.combat_level;
-        #[cfg(since_742)]
+        #[cfg(any(rev = "592", since_742))]
         let combat_level_total = 0;
         #[cfg(all(since_647, before_742))]
         let pvp_range = self.player.pvp_range;
-        #[cfg(since_742)]
+        #[cfg(any(rev = "592", since_742))]
         let pvp_range = u8::MAX;
         let appearance: Box<[u8]> = SCRATCH.with_borrow_mut(|buf| {
             buf.pos = 0;
@@ -3810,16 +3798,18 @@ impl ActivePlayer {
                     info.walkanim_r.unwrap().g2(),
                     info.runanim.unwrap().g2(),
                 ],
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 username37: self.uid().username37(),
                 #[cfg(since_530)]
                 bas: info.readyanim.unwrap_or(TypeId::new(DEFAULT_BAS)),
+                #[cfg(rev = "592")]
+                name: &self.uid().screen_name(),
                 #[cfg(since_647)]
                 name: &self.player.shown_name(),
                 combat_level,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 combat_level_total,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 pvp_range,
                 #[cfg(since_274)]
                 skill_level: self.player.skill_level,
@@ -4225,7 +4215,7 @@ impl EnginePlayer for ActivePlayer {
             | ClientProt::MoveMinimapClick
             | ClientProt::MessagePublic
             | ClientProt::NoTimeout => true,
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             ClientProt::MoveOpClick => true,
             #[cfg(any(rev = "225", since_254))]
             ClientProt::EventCameraPosition => true,
@@ -4300,9 +4290,9 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::FriendListDel => FriendListDel::decode(&mut buf, len).handle(self),
                 #[cfg(before_530)]
                 ClientProt::IdkSaveDesign => IdkSaveDesign::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::IdleTimer => IdleTimer::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::IfButton => IfButton::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
                 ClientProt::IfButton1 => IfButton1::decode(&mut buf, len).handle(self),
@@ -4338,39 +4328,38 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::WindowStatus => WindowStatus::decode(&mut buf, len).handle(self),
                 ClientProt::IgnoreListAdd => IgnoreListAdd::decode(&mut buf, len).handle(self),
                 ClientProt::IgnoreListDel => IgnoreListDel::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButton1 => InvButton1::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButton2 => InvButton2::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButton3 => InvButton3::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButton4 => InvButton4::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButton5 => InvButton5::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::InvButtonD => InvButtonD::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
                 ClientProt::MessagePrivate => MessagePrivate::decode(&mut buf, len).handle(self),
                 ClientProt::MessagePublic => MessagePublic::decode(&mut buf, len).handle(self),
                 ClientProt::MoveGameClick => MoveGameClick::decode(&mut buf, len).handle(self),
                 ClientProt::MoveMinimapClick => MoveMinimapClick::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::MoveOpClick => MoveOpClick::decode(&mut buf, len).handle(self),
                 ClientProt::NoTimeout => NoTimeout::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeld1 => OpHeld1::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeld2 => OpHeld2::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeld3 => OpHeld3::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeld4 => OpHeld4::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeld5 => OpHeld5::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeldT => OpHeldT::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpHeldU => OpHeldU::decode(&mut buf, len).handle(self),
                 ClientProt::OpLoc1 => OpLoc1::decode(&mut buf, len).handle(self),
                 ClientProt::OpLoc2 => OpLoc2::decode(&mut buf, len).handle(self),
@@ -4378,7 +4367,7 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::OpLoc4 => OpLoc4::decode(&mut buf, len).handle(self),
                 ClientProt::OpLoc5 => OpLoc5::decode(&mut buf, len).handle(self),
                 ClientProt::OpLocT => OpLocT::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpLocU => OpLocU::decode(&mut buf, len).handle(self),
                 ClientProt::OpObj1 => OpObj1::decode(&mut buf, len).handle(self),
                 ClientProt::OpObj2 => OpObj2::decode(&mut buf, len).handle(self),
@@ -4386,7 +4375,7 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::OpObj4 => OpObj4::decode(&mut buf, len).handle(self),
                 ClientProt::OpObj5 => OpObj5::decode(&mut buf, len).handle(self),
                 ClientProt::OpObjT => OpObjT::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpObjU => OpObjU::decode(&mut buf, len).handle(self),
                 ClientProt::OpNpc1 => OpNpc1::decode(&mut buf, len).handle(self),
                 ClientProt::OpNpc2 => OpNpc2::decode(&mut buf, len).handle(self),
@@ -4394,7 +4383,7 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::OpNpc4 => OpNpc4::decode(&mut buf, len).handle(self),
                 ClientProt::OpNpc5 => OpNpc5::decode(&mut buf, len).handle(self),
                 ClientProt::OpNpcT => OpNpcT::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpNpcU => OpNpcU::decode(&mut buf, len).handle(self),
                 ClientProt::OpPlayer1 => OpPlayer1::decode(&mut buf, len).handle(self),
                 ClientProt::OpPlayer2 => OpPlayer2::decode(&mut buf, len).handle(self),
@@ -4403,7 +4392,7 @@ impl EnginePlayer for ActivePlayer {
                 #[cfg(since_254)]
                 ClientProt::OpPlayer5 => OpPlayer5::decode(&mut buf, len).handle(self),
                 ClientProt::OpPlayerT => OpPlayerT::decode(&mut buf, len).handle(self),
-                #[cfg(before_647)]
+                #[cfg(before_592)]
                 ClientProt::OpPlayerU => OpPlayerU::decode(&mut buf, len).handle(self),
                 #[cfg(rev = "225")]
                 ClientProt::RebuildGetMaps => RebuildGetMaps::decode(&mut buf, len).handle(self),
@@ -4416,13 +4405,13 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::SendSnapshot => SendSnapshot::decode(&mut buf, len).handle(self),
                 #[cfg(before_530)]
                 ClientProt::TutClickSide => TutClickSide::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ClientProt::EventKeyboard => EventKeyboard::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
                 ClientProt::ClientDetailoptionsStatus => ClientDetailoptionsStatus::decode(&mut buf, len).handle(self),
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 ClientProt::GameloginContinue => GameloginContinue::decode(&mut buf, len).handle(self),
-                #[cfg(all(since_647, before_742))]
+                #[cfg(all(since_592, before_742))]
                 ClientProt::WorldLatency => WorldLatency::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
                 ClientProt::DetectModifiedClient => DetectModifiedClient::decode(&mut buf, len).handle(self),
@@ -4452,8 +4441,6 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::ResumePHslDialog => ResumePHslDialog::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::ResumePClanforumqfcDialog => ResumePClanforumqfcDialog::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
-                ClientProt::MessagePrivate => MessagePrivate::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
                 ClientProt::MessageQuickchatPublic => MessageQuickchatPublic::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
@@ -4468,7 +4455,7 @@ impl EnginePlayer for ActivePlayer {
                 ClientProt::ClanchannelKickUser => ClanchannelKickUser::decode(&mut buf, len).handle(self),
                 #[cfg(since_647)]
                 ClientProt::WorldlistFetch => WorldlistFetch::decode(&mut buf, len).handle(self),
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ClientProt::ClickWorldMap => ClickWorldMap::decode(&mut buf, len).handle(self),
                 #[cfg(since_530)]
                 ClientProt::ApCoordT => ApCoordT::decode(&mut buf, len).handle(self),
@@ -4622,7 +4609,7 @@ impl EnginePlayer for ActivePlayer {
         self.sync_varps();
         #[cfg(since_647)]
         self.send_email_status();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             self.player.client_move_speed = None;
         }
@@ -4701,16 +4688,10 @@ impl EnginePlayer for ActivePlayer {
             // relative offset from it (works whether the zone exists).
             let x = zone_coord.x().wrapping_sub(origin_x) as u8;
             let z = zone_coord.z().wrapping_sub(origin_z) as u8;
-            // Rev-647 zone-update headers carry the level explicitly.
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let y = zone_coord.y();
-            // Rev-647 zone headers carry the zone INDEX, not the tile offset the
-            // 2004-era protocol sends: the client rebuilds the base with
-            // `g1s() << 3` (see `MapAreaConfig` UPDATE_ZONE_*_FOLLOWS /
-            // _ENCLOSED). Sending the raw tile offset made it shift 0..96 up to
-            // 0..768 -- far outside the 104-tile build area -- so every zone
-            // event (dropped objs, loc changes) landed off-map and never drew.
-            #[cfg(since_647)]
+            // From 592 the client converts zone indices to tile offsets with << 3.
+            #[cfg(since_592)]
             let (x, z) = (x >> 3, z >> 3);
             let newly_loaded =
                 !self.player.build_area.loaded_zones[..loaded_before].contains(&zone_coord);
@@ -4722,18 +4703,18 @@ impl EnginePlayer for ActivePlayer {
             match zones.zone(zone_coord.x(), zone_coord.y(), zone_coord.z()) {
                 Some(zone) => {
                     if newly_loaded {
-                        #[cfg(before_647)]
+                        #[cfg(before_592)]
                         self.write(UpdateZoneFullFollows { x, z });
-                        #[cfg(since_647)]
+                        #[cfg(since_592)]
                         self.write(UpdateZoneFullFollows { x, z, y });
 
                         let mut wrote_follows = false;
 
                         for obj in zone.visible_objs(user37, clock) {
                             if !wrote_follows {
-                                #[cfg(before_647)]
+                                #[cfg(before_592)]
                                 self.write(UpdateZonePartialFollows { x, z });
-                                #[cfg(since_647)]
+                                #[cfg(since_592)]
                                 self.write(UpdateZonePartialFollows { x, z, y });
                                 wrote_follows = true;
                             }
@@ -4749,9 +4730,9 @@ impl EnginePlayer for ActivePlayer {
                             let shape_angle = loc.packed_shape_angle();
                             if loc.lifetime() == EntityLifeTime::Respawn && !loc.visible() {
                                 if !wrote_follows {
-                                    #[cfg(before_647)]
+                                    #[cfg(before_592)]
                                     self.write(UpdateZonePartialFollows { x, z });
-                                    #[cfg(since_647)]
+                                    #[cfg(since_592)]
                                     self.write(UpdateZonePartialFollows { x, z, y });
                                     wrote_follows = true;
                                 }
@@ -4759,9 +4740,9 @@ impl EnginePlayer for ActivePlayer {
                             } else if loc.lifetime() == EntityLifeTime::Despawn || loc.is_changed()
                             {
                                 if !wrote_follows {
-                                    #[cfg(before_647)]
+                                    #[cfg(before_592)]
                                     self.write(UpdateZonePartialFollows { x, z });
-                                    #[cfg(since_647)]
+                                    #[cfg(since_592)]
                                     self.write(UpdateZonePartialFollows { x, z, y });
                                     wrote_follows = true;
                                 }
@@ -4783,16 +4764,16 @@ impl EnginePlayer for ActivePlayer {
                         }
                     } else {
                         if let Some(bytes) = zone.shared_bytes() {
-                            #[cfg(before_647)]
+                            #[cfg(before_592)]
                             self.write(UpdateZonePartialEnclosed { x, z, bytes });
-                            #[cfg(since_647)]
+                            #[cfg(since_592)]
                             self.write(UpdateZonePartialEnclosed { x, z, y, bytes });
                         }
 
                         if zone.has_follows_events() {
-                            #[cfg(before_647)]
+                            #[cfg(before_592)]
                             self.write(UpdateZonePartialFollows { x, z });
-                            #[cfg(since_647)]
+                            #[cfg(since_592)]
                             self.write(UpdateZonePartialFollows { x, z, y });
                             for message in zone.visible_follows_events(user37) {
                                 self.write_zone_message(message);
@@ -4802,9 +4783,9 @@ impl EnginePlayer for ActivePlayer {
                 }
                 None => {
                     if newly_loaded {
-                        #[cfg(before_647)]
+                        #[cfg(before_592)]
                         self.write(UpdateZoneFullFollows { x, z });
-                        #[cfg(since_647)]
+                        #[cfg(since_592)]
                         self.write(UpdateZoneFullFollows { x, z, y });
                     }
                 }

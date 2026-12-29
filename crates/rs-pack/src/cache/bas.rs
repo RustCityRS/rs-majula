@@ -11,7 +11,7 @@ pub struct BasType {
     pub anims: Vec<(u8, TypeId)>,
     pub hill_rotate: (u8, u8),
     pub transform: Vec<(u8, [i16; 6])>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub op28: Vec<Option<u8>>,
     pub turnspeed: u8,
     pub turnmax: u16,
@@ -23,15 +23,15 @@ pub struct BasType {
     pub pitch: i16,
     pub walkspeed: Option<u8>,
     pub overlayheight: Option<u16>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub random_ready_anims: Vec<(TypeId, u8)>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub noshadow: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub hill_rotate_limit: (u8, u8),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub op55: Vec<(u8, u16)>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub slotoffset: Vec<(u8, [i16; 3])>,
 }
 
@@ -46,7 +46,7 @@ impl CacheType for BasType {
             anims: Vec::new(),
             hill_rotate: (0, 0),
             transform: Vec::new(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             op28: Vec::new(),
             turnspeed: 0,
             turnmax: 0,
@@ -58,15 +58,15 @@ impl CacheType for BasType {
             pitch: 0,
             walkspeed: None,
             overlayheight: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             random_ready_anims: Vec::new(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             noshadow: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             hill_rotate_limit: (0, 0),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             op55: Vec::new(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             slotoffset: Vec::new(),
         }
     }
@@ -84,7 +84,7 @@ impl CacheType for BasType {
                 let slot = buf.g1();
                 self.transform.push((slot, from_fn(|_| buf.g2s())));
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             28 => {
                 self.op28 = (0..buf.g1())
                     .map(|_| {
@@ -103,21 +103,21 @@ impl CacheType for BasType {
             36 => self.pitch = buf.g2s(),
             37 => self.walkspeed = Some(buf.g1()),
             45 => self.overlayheight = Some(buf.g2()),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             46..=51 => self.anims.push((code, read_big_id(buf))),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             52 => {
                 self.random_ready_anims = (0..buf.g1())
                     .map(|_| (read_big_id(buf), buf.g1()))
                     .collect();
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             53 => self.noshadow = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             54 => self.hill_rotate_limit = (buf.g1(), buf.g1()),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             55 => self.op55.push((buf.g1(), buf.g2())),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             56 => {
                 let slot = buf.g1();
                 self.slotoffset.push((slot, from_fn(|_| buf.g2s())));

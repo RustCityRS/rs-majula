@@ -1,0 +1,303 @@
+// 306:0
+[back]
+type=rectangle
+width=512
+height=334
+colour=0x2d1e0a
+fill=yes
+trans=154
+
+// 306:1
+[content]
+type=layer
+width=512
+height=334
+onload=easter09_nuts_start
+
+// 306:2
+[com_2]
+type=text
+x=349
+y=243
+width=154
+height=35
+layer=content
+textfont=b12_full
+text=Hit the red button<br>to discard an item.
+textshadow=yes
+colour=0xff9935
+
+// 306:3
+[correct_count]
+type=text
+x=10
+y=298
+width=122
+height=31
+xmode=abs_right
+layer=content
+textfont=b12_full
+text=Correct 4/4
+textalignh=right
+textalignv=bottom
+textshadow=yes
+colour=0xff9900
+
+// 306:4
+[conveyor]
+type=model
+x=-230
+y=9
+width=901
+height=212
+layer=content
+model=model_32829
+modelorigin=-52,38
+modelangle=512,0,0
+modelzoom=625
+modelanim=seq_11552
+modelunknown=64935,1243,0
+
+// 306:5
+[band]
+type=rectangle
+x=200
+y=-17
+width=139
+height=102
+ymode=abs_centre
+layer=content
+colour=0xff3333
+fill=yes
+trans=148
+
+// 306:6
+[model1]
+type=model
+y=120
+width=30
+height=52
+layer=content
+model=model_32821
+modelorigin=-1,-3
+modelangle=512,0,0
+modelzoom=800
+modelunknown=64724,1598,0
+
+// 306:7
+[model2]
+type=model
+y=120
+width=30
+height=52
+layer=content
+model=model_32821
+modelorigin=-1,-3
+modelangle=512,0,0
+modelzoom=800
+modelunknown=64712,1598,0
+
+// 306:8
+[model3]
+type=model
+y=120
+width=30
+height=52
+layer=content
+model=model_32821
+modelorigin=-1,-3
+modelangle=512,0,0
+modelzoom=800
+modelunknown=64700,1598,0
+
+// 306:9
+[model4]
+type=model
+y=120
+width=30
+height=52
+layer=content
+model=model_32821
+modelorigin=-1,-3
+modelangle=512,0,0
+modelzoom=800
+modelunknown=64689,1598,0
+
+// 306:10
+[bar]
+type=model
+x=198
+y=185
+width=159
+height=175
+layer=content
+model=model_32824
+modelorigin=-121,-98
+modelangle=512,0,0
+modelzoom=625
+modelunknown=64959,1155,0
+
+// 306:11
+[button]
+type=model
+x=218
+y=211
+width=122
+height=128
+layer=content
+model=model_32822
+modelorigin=-119,-117
+modelangle=512,0,0
+modelzoom=625
+modelunknown=64949,1167,0
+
+// 306:12
+[roller]
+type=model
+y=73
+width=69
+height=152
+layer=content
+model=model_32823
+modelorigin=-224,4
+modelangle=512,0,0
+modelzoom=625
+modelunknown=64919,1207,0
+
+// 306:13
+[position_layer]
+type=layer
+x=162
+y=78
+width=139
+height=132
+layer=content
+
+// 306:14
+[control1]
+type=layer
+width=10
+height=10
+layer=content
+
+// 306:15
+[control2]
+type=layer
+width=10
+height=10
+layer=content
+
+// 306:16
+[control3]
+type=layer
+width=10
+height=10
+layer=content
+
+// 306:17
+[control4]
+type=layer
+width=7
+height=10
+layer=content
+
+// 306:18
+[reject]
+type=layer
+x=311
+y=250
+width=19
+height=19
+layer=content
+onclick=easter09_reject
+
+// 306:19
+[close_button]
+type=graphic
+x=479
+y=5
+width=26
+height=23
+graphic="close_buttons,2"
+colour=0x000000
+transmitop=1,10
+op1=Close
+op10=          
+onmouseover=graphic_swapper(event_com, "close_buttons,3")
+onmouseleave=graphic_swapper(event_com, "close_buttons,2")
+onop=closebutton_click
+
+// 306:20
+[result]
+type=layer
+x=42
+y=93
+width=439
+height=236
+layer=content
+hide=yes
+
+// 306:21
+[result_text]
+type=text
+x=70
+y=21
+width=310
+height=56
+layer=result
+textfont=quill_caps_large
+text=Incorrect
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff0033
+
+// 306:22
+[end_layer]
+type=layer
+width=16391
+height=16384
+widthmode=proportion
+heightmode=proportion
+hide=yes
+
+// 306:23
+[end_rect]
+type=rectangle
+width=16391
+height=16384
+widthmode=proportion
+heightmode=proportion
+layer=end_layer
+colour=0x000000
+fill=yes
+trans=159
+
+// 306:24
+[end]
+type=layer
+x=166
+y=108
+width=172
+height=70
+layer=end_layer
+transmitop=1
+op1=Train
+onload=v2_stone_button_filled(event_com)
+onmouseleave=v2_stone_button_filled(event_com)
+onmouserepeat=v2_stone_button_in_filled(event_com)
+
+// 306:25
+[end_text]
+type=text
+x=167
+y=107
+width=167
+height=67
+layer=end_layer
+textfont=b12_full
+text=Click here to finish<br>training the squirrels
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9935

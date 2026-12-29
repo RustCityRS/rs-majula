@@ -6,13 +6,13 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
-#[cfg_attr(before_647, client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(7), UserEvent))]
+#[cfg_attr(before_592, client_prot(Fixed(6), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(7), UserEvent))]
 pub struct OpObj4 {
     pub x: u16,
     pub z: u16,
     pub obj: TypeId,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub ctrl: bool,
 }
 
@@ -34,6 +34,17 @@ impl ClientProtMessage for OpObj4 {
         let x = buf.g2();
         let z = buf.g2_alt1();
         OpObj4 { x, z, obj }
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtMessage for OpObj4 {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let x = buf.g2_alt1();
+        let z = buf.g2_alt1();
+        let obj = TypeId::from_g2(buf.g2_alt3());
+        let ctrl = buf.g1() != 0;
+        OpObj4 { obj, x, z, ctrl }
     }
 }
 

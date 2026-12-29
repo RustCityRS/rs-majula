@@ -78,19 +78,21 @@ pub fn talk_to(client: &mut HarnessClient, nid: Nid) {
 /// Each IF_SETTEXT in `packets`: (component hash, text).
 pub fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<(u32, String)> {
     let opcode = ServerProt::IfSetText as u16;
+    let min_len = if cfg!(rev = "592") { 7 } else { 4 };
     packets
         .iter()
-        .filter(|(op, p)| *op == opcode && p.len() >= 4)
+        .filter(|(op, p)| *op == opcode && p.len() >= min_len)
         .map(|(_, p)| {
+            #[cfg(rev = "592")]
+            let (id, text) = (&p[p.len() - 4..], &p[..p.len() - 6]);
+            #[cfg(any(rev = "530", since_647))]
+            let (id, text) = (&p[..4], &p[4..]);
             #[cfg(before_647)]
-            let com = u32::from_be_bytes([p[1], p[0], p[3], p[2]]);
+            let com = u32::from_be_bytes([id[1], id[0], id[3], id[2]]);
             #[cfg(since_647)]
-            let com = u32::from_be_bytes([p[0], p[1], p[2], p[3]]);
-            let end = p[4..]
-                .iter()
-                .position(|&b| b == 0)
-                .map_or(p.len(), |i| 4 + i);
-            (com, cp1252(&p[4..end]))
+            let com = u32::from_be_bytes([id[0], id[1], id[2], id[3]]);
+            let end = text.iter().position(|&b| b == 0).unwrap_or(text.len());
+            (com, cp1252(&text[..end]))
         })
         .collect()
 }

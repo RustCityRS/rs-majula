@@ -6,10 +6,10 @@ pub mod cam_move_to;
 pub mod cam_removeroof;
 pub mod cam_reset;
 pub mod cam_shake;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod cam_smoothreset;
 pub mod chat_filter_settings;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod chat_filter_settings_privatechat;
 #[cfg(since_647)]
 pub mod clanchannel_delta;
@@ -62,7 +62,7 @@ pub mod if_setanim;
 pub mod if_setcolour;
 #[cfg(since_530)]
 pub mod if_setevents;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod if_setgraphic;
 pub mod if_sethide;
 pub mod if_setmodel;
@@ -97,7 +97,7 @@ pub mod loc_customise;
 pub mod loc_del;
 #[cfg(before_647)]
 pub mod loc_merge;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod loc_prefetch;
 pub mod logout;
 #[cfg(since_647)]
@@ -149,7 +149,7 @@ pub mod reset_anims;
 pub mod reset_client_varcache;
 #[cfg(since_530)]
 pub mod run_client_script;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod set_map_flag;
 #[cfg(since_530)]
 pub mod set_moveaction;
@@ -157,7 +157,7 @@ pub mod set_moveaction;
 pub mod set_multiway;
 #[cfg(since_254)]
 pub mod set_player_op;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod setdraworder;
 #[cfg(since_289)]
 pub mod sound_area;
@@ -166,24 +166,24 @@ pub mod sound_vorbis_area;
 #[cfg(since_530)]
 pub mod spotanim_specific;
 pub mod synth_sound;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod text_coord;
 #[cfg(before_530)]
 pub mod tut_flash;
 #[cfg(before_530)]
 pub mod tut_open;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub mod unset_map_flag;
 #[cfg(since_530)]
 pub mod update_friendchat_channel_full;
 #[cfg(since_530)]
 pub mod update_friendchat_channel_singleuser;
 pub mod update_friendlist;
-#[cfg(any(before_647, rev = "742"))]
+#[cfg(any(before_592, rev = "742"))]
 pub mod update_ignorelist;
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 pub mod update_ignorelist_full;
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 pub mod update_ignorelist_partial;
 pub mod update_inv_full;
 pub mod update_inv_partial;
@@ -195,7 +195,7 @@ pub mod update_reboot_timer;
 pub mod update_runenergy;
 pub mod update_runweight;
 pub mod update_stat;
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 pub mod update_stockmarket_slot;
 pub mod update_zone_full_follows;
 pub mod update_zone_partial_enclosed;
@@ -212,7 +212,7 @@ pub mod varc_str_large;
 pub mod varc_str_small;
 pub mod varp_large;
 pub mod varp_small;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub mod varp_sync;
 #[cfg(since_530)]
 pub mod varpbit_large;
@@ -220,9 +220,9 @@ pub mod varpbit_large;
 pub mod varpbit_small;
 #[cfg(since_647)]
 pub mod vorbis_sound;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod vorbis_speech_sound;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod vorbis_speech_stop;
 #[cfg(since_647)]
 pub mod worldlist_fetch_reply;

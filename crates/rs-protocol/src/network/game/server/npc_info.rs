@@ -12,7 +12,7 @@ use std::f64::consts::TAU;
 /// `(direction + 4) << 11`.
 #[cfg(rev = "530")]
 const DIRECTIONS: [u8; 8] = [6, 5, 3, 0, 1, 2, 4, 7];
-#[cfg(since_647)]
+#[cfg(since_592)]
 const DIRECTIONS: [u8; 8] = [4, 5, 6, 7, 0, 1, 2, 3];
 
 #[server_prot(NpcInfo, Immediate, VarShort)]
@@ -52,7 +52,7 @@ pub fn add_direction(facing: Option<(i32, i32)>) -> u8 {
     DIRECTIONS[(((angle + 1024) >> 11) & 7) as usize]
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod tests {
     use super::add_direction;
 

@@ -676,7 +676,7 @@ fn batch_code(key: &str) -> u8 {
         if key.starts_with("retex") {
             return 41;
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if key == "quest" {
             return 132;
         }
@@ -703,7 +703,7 @@ fn pack_batch(
         42 => pack_indexed_values(packed, 42, props, "recolpalette", |packed, value| {
             parse_number(value, |v: i8| packed.p1(v as u8))
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         132 => {
             packed.p1(132);
             packed.p1(u8::try_from(props.len()).expect("Too many obj quests"));

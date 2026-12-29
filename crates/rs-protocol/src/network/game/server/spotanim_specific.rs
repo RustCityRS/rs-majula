@@ -8,7 +8,7 @@ use rs_ver::TypeId;
 
 #[server_prot(SpotanimSpecific, Buffered, Fixed)]
 pub struct SpotanimSpecific {
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub packed: u8,
     #[cfg(since_647)]
     pub channel: u8,
@@ -18,20 +18,34 @@ pub struct SpotanimSpecific {
     pub delay: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(before_647)]
 impl ServerProtMessage for SpotanimSpecific {
     fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.delay);
-        buf.p2_alt1(self.height);
-        buf.p4_alt2(self.target);
-        buf.p2_alt3(self.spotanim.g2());
+        #[cfg(rev = "530")]
+        {
+            buf.p2(self.delay);
+            buf.p2_alt1(self.height);
+            buf.p4_alt2(self.target);
+            buf.p2_alt3(self.spotanim.g2());
+        }
+        #[cfg(rev = "592")]
+        {
+            buf.p2_alt1(self.delay);
+            buf.p2_alt2(self.spotanim.g2());
+            buf.p4_alt3(self.target);
+            buf.p2_alt2(self.height);
+            buf.p1_alt1(self.packed);
+        }
     }
 
     fn sizeof(&self) -> usize {
-        size_of_val(&self.target)
+        let size = size_of_val(&self.target)
             + size_of_val(&self.spotanim)
             + size_of_val(&self.height)
-            + size_of_val(&self.delay)
+            + size_of_val(&self.delay);
+        #[cfg(rev = "592")]
+        let size = size + size_of_val(&self.packed);
+        size
     }
 }
 
