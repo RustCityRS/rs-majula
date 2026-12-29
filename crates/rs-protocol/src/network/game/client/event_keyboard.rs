@@ -5,7 +5,7 @@ use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 
-#[cfg(rev = "647")]
+#[cfg(before_742)]
 const SAMPLE_LEN: usize = 3;
 #[cfg(rev = "742")]
 const SAMPLE_LEN: usize = 4;
@@ -16,7 +16,7 @@ pub struct KeySample {
     pub gap: u32,
 }
 
-#[cfg_attr(rev = "647", client_prot(VarByte { min: 0 }, ClientEvent))]
+#[cfg_attr(before_742, client_prot(VarByte { min: 0 }, ClientEvent))]
 #[cfg_attr(rev = "742", client_prot(VarShort { min: 0 }, ClientEvent))]
 pub struct EventKeyboard {
     pub keys: Vec<KeySample>,
@@ -31,7 +31,7 @@ impl ClientProtMessage for EventKeyboard {
         let keys = (0..len / SAMPLE_LEN)
             .map(|_| KeySample {
                 key: buf.g1(),
-                #[cfg(rev = "647")]
+                #[cfg(before_742)]
                 gap: buf.g2() as u32,
                 #[cfg(rev = "742")]
                 gap: buf.g3() as u32,

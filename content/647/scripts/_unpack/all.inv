@@ -3558,14 +3558,31 @@ size=40
 // 384
 [wine_merchant]
 size=3
+// 2011's: Fortunato's stock from the wiki's "Fortunato" page (every line 10 of each). Jug of wine and jug for
+// free players; bottle of wine for members; jug of vinegar once Rag and Bone Man is started.
+scope=shared
+restock=yes
+stock1=jug_wine,10,0
+stock2=jug_empty,10,0
+stock3=rag_bottle_wine,10,0
 
 // 385
 [wine_vinegar_merchant]
 size=4
+scope=shared
+restock=yes
+stock1=jug_wine,10,0
+stock2=jug_empty,10,0
+stock3=rag_bottle_wine,10,0
+stock4=rag_vinegar,10,0
 
 // 386
 [wine_merchant_free]
 size=2
+scope=shared
+restock=yes
+stock1=jug_wine,10,0
+stock2=jug_empty,10,0
 
 // 387
 [pest_archery_store]

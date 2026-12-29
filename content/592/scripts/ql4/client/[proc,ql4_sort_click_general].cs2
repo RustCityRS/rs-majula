@@ -1,0 +1,10 @@
+// 2161
+[proc,ql4_sort_click_general](int $int0, int $int1, component $component2)
+if (map_members = false) {
+    mes("More advanced grouping options are available on a members' world.");
+} else if (%tutorial < 1000) {
+    mes("More advanced grouping options will be available when you've finished the Tutorial.");
+} else {
+    %ql4_sort_mode = ~dropdownbox_getselected($int1, $component2);
+    ~ql4_sort($int0, %ql4_sort_mode, %ql4_reverse_list, %ql4_filter_doable);
+}

@@ -1,0 +1,61 @@
+// 2244
+[proc,clientscript_2244]
+if_sethide(loginscreen:com_29, false);
+if_sethide(loginscreen:com_30, false);
+if_sethide(loginscreen:com_31, false);
+if_setontimer(loginscreen:com_28, "script276(loginscreen:com_30)");
+if_setonmouserepeat(loginscreen:com_30, "clientscript_274(event_mousex, event_mousey)");
+%varclient_804 = false;
+if (cc_find(loginscreen:com_28, 1) = true) {
+    cc_setonmouseover(null);
+    cc_setonmouseleave(null);
+    cc_setcolour(0x663300);
+}
+if (cc_find(loginscreen:com_28, 0) = true) {
+    cc_setvflip(true);
+}
+cc_create(loginscreen:com_29, ^iftype_graphic, 0);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(if_getwidth(loginscreen:com_29), if_getheight(loginscreen:com_29), ^setsize_abs, ^setsize_abs);
+cc_setgraphic(graphic_1402);
+cc_settiling(true);
+cc_create(loginscreen:com_29, ^iftype_rectangle, 1);
+cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(if_getwidth(loginscreen:com_29), if_getheight(loginscreen:com_29), ^setsize_abs, ^setsize_abs);
+cc_setcolour(0x000000);
+def_int $int0 = enum_getoutputcount(enum_1626);
+if_setscrollsize(loginscreen:com_30, if_getwidth(loginscreen:com_30), calc($int0 * 15 + 15));
+def_int $int1 = 0;
+def_string $string0 = "";
+$string0 = "Select one";
+cc_create(loginscreen:com_30, ^iftype_text, $int1);
+cc_settext($string0);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setposition(5, calc($int1 * 15), ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(if_getwidth(loginscreen:com_30), 15, ^setsize_abs, ^setsize_abs);
+cc_settextshadow(false);
+cc_settextfont(p11_full);
+cc_setcolour(0x663300);
+cc_setonmouserepeat("clientscript_2249($int1)");
+cc_setonclick("script2245($string0)");
+def_int $int2 = 0;
+$int1 = calc($int1 + 1);
+while ($int2 < $int0) {
+    $string0 = "  <enum(int, string, enum_1626, $int2)>";
+    cc_create(loginscreen:com_30, ^iftype_text, $int1);
+    cc_settext($string0);
+    cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+    cc_setposition(-1, calc($int1 * 15), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(-1, 15, ^setsize_minus, ^setsize_abs);
+    cc_settextshadow(false);
+    cc_settextfont(p11_full);
+    cc_setcolour(0x663300);
+    cc_setonmouserepeat("clientscript_2249($int1)");
+    cc_setonclick("script2245($string0)");
+    $int2 = calc($int2 + 1);
+    $int1 = calc($int1 + 1);
+}
+~scrollbar_vertical(loginscreen:com_31, loginscreen:com_30, "scrollbar_parchment_dragger_v2,3", "scrollbar_parchment_dragger_v2,0", "scrollbar_parchment_dragger_v2,1", "scrollbar_parchment_dragger_v2,2", "scrollbar_parchment_v2,0", "scrollbar_parchment_v2,1");
+if (cc_find(loginscreen:com_31, 1) = true) {
+    ~scrollbar_vertical_doscroll(loginscreen:com_31, loginscreen:com_30, calc(15 * %varclient_195), true);
+}

@@ -3,14 +3,36 @@
 
 [opnpc1,turael_8461]
 ~chatnpc("<p,neutral>'Ello, and what are you after, then?");
+// Animal Magnetism's option, in its own words (quests/quest_animal_magnetism/scripts/turael.rs2).
+def_int $choice = 0;
+def_string $quest_line = "Hello, I'm here about the blessed hatchet again.";
+if (%anma_main = ^anma_hatchet_bounced) {
+    $quest_line = "I'm here about a quest.";
+}
 if (%slayer_target = 0 & %slayer_last_target = 0) {
-    if (~p_choice2("Who are you?", 1, "Do you have anything for trade?", 2) = 1) {
+    if (%anma_main >= ^anma_hatchet_bounced) {
+        $choice = ~p_choice3("Who are you?", 1, "Do you have anything for trade?", 2, $quest_line, 3);
+    } else {
+        $choice = ~p_choice2("Who are you?", 1, "Do you have anything for trade?", 2);
+    }
+    if ($choice = 3) {
+        @anma_turael_talk;
+    }
+    if ($choice = 1) {
         @turael_who_are_you;
     }
     ~chatplayer("<p,quiz>Do you have anything for trade?");
     return;
 }
-if (~p_choice2("I need another assignment.", 1, "Do you have anything for trade?", 2) = 2) {
+if (%anma_main >= ^anma_hatchet_bounced) {
+    $choice = ~p_choice3("I need another assignment.", 1, "Do you have anything for trade?", 2, $quest_line, 3);
+} else {
+    $choice = ~p_choice2("I need another assignment.", 1, "Do you have anything for trade?", 2);
+}
+if ($choice = 3) {
+    @anma_turael_talk;
+}
+if ($choice = 2) {
     ~chatplayer("<p,quiz>Do you have anything for trade?");
     return;
 }

@@ -1,0 +1,7 @@
+// 235
+[clientscript,snapshot_confirm_name]
+if (compare(%varclient_1112, "") ! 0) {
+    ~snapshot_enter_offence_mode;
+} else {
+    mes("You must first select a name from the list.");
+}

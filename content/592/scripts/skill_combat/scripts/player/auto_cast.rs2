@@ -1,0 +1,99 @@
+[if_button,magic:sb0] @magic_autocast(1, ^wind_strike);
+[if_button,magic:sb2] @magic_autocast(2, ^water_strike);
+[if_button,magic:sb4] @magic_autocast(3, ^earth_strike);
+[if_button,magic:sb6] @magic_autocast(4, ^fire_strike);
+[if_button,magic:sb8] @magic_autocast(5, ^wind_bolt);
+[if_button,magic:sb11] @magic_autocast(6, ^water_bolt);
+[if_button,magic:sb14] @magic_autocast(7, ^earth_bolt);
+[if_button,magic:sb17] @magic_autocast(8, ^fire_bolt);
+[if_button,magic:sb20] @magic_autocast(9, ^wind_blast);
+[if_button,magic:sb23] @magic_autocast(10, ^water_blast);
+[if_button,magic:sb27] @magic_autocast(11, ^earth_blast);
+[if_button,magic:sb32] @magic_autocast(12, ^fire_blast);
+[if_button,magic:sb34] @magic_autocast(13, ^wind_wave);
+[if_button,magic:sb36] @magic_autocast(14, ^water_wave);
+[if_button,magic:sb40] @magic_autocast(15, ^earth_wave);
+[if_button,magic:sb42] @magic_autocast(16, ^fire_wave);
+[if_button,magic:sb19] @magic_autocast(17, ^crumble_undead);
+[if_button,magic:com_67] @magic_autocast(19, ^claws_of_guthix);
+[if_button,magic:com_66] @magic_autocast(20, ^saradomin_strike);
+[if_button,magic:com_68] @magic_autocast(21, ^flames_of_zamorak);
+[if_button,magic:sb25] @magic_autocast(22, ^iban_blast);
+
+[proc,autocast_spell_constant](int $key)(int)
+switch_int ($key) {
+    case 1 : return(^wind_strike);
+    case 2 : return(^water_strike);
+    case 3 : return(^earth_strike);
+    case 4 : return(^fire_strike);
+    case 5 : return(^wind_bolt);
+    case 6 : return(^water_bolt);
+    case 7 : return(^earth_bolt);
+    case 8 : return(^fire_bolt);
+    case 9 : return(^wind_blast);
+    case 10 : return(^water_blast);
+    case 11 : return(^earth_blast);
+    case 12 : return(^fire_blast);
+    case 13 : return(^wind_wave);
+    case 14 : return(^water_wave);
+    case 15 : return(^earth_wave);
+    case 16 : return(^fire_wave);
+    case 17 : return(^crumble_undead);
+    case 19 : return(^claws_of_guthix);
+    case 20 : return(^saradomin_strike);
+    case 21 : return(^flames_of_zamorak);
+    case 22 : return(^iban_blast);
+}
+return(null);
+
+[label,magic_autocast](int $key, int $spell)
+if_close;
+if (p_finduid(uid) = false) {
+    %lastcastspell = %lastcastspell;
+    return;
+}
+p_clearpendingaction;
+if (%autocast_set = 1 & %autocast_spell = $key) {
+    ~player_autocast_reset;
+    return;
+}
+if (~check_spell_requirements(~get_spell_data($spell)) = false) {
+    return;
+}
+%autocast_spell = $key;
+%autocast_set = 1;
+
+[if_button,magic:com_2]
+if (p_finduid(uid) = false) {
+    %autocast_defmode = %autocast_defmode;
+    return;
+}
+if (%autocast_defmode = 1) {
+    %autocast_defmode = 0;
+} else {
+    %autocast_defmode = 1;
+}
+
+[proc,player_autocast_enabled]()(boolean)
+if (%autocast_set = 1 & ~autocast_spell_constant(%autocast_spell) ! null) {
+    return(true);
+}
+return(false);
+
+[proc,player_autocast_spell]()(int)
+if (%autocast_set = 1) {
+    return(~autocast_spell_constant(%autocast_spell));
+}
+return(null);
+
+[proc,player_autocast_reset]
+%lastcastspell = 0;
+
+[proc,.player_autocast_reset]
+.%lastcastspell = 0;
+
+[proc,player_magic_damagestyle]()(int)
+if (%autocast_defmode = 1) {
+    return(^style_magic_defensive);
+}
+return(^style_magic_normal);

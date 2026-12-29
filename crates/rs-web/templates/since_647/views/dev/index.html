@@ -1,0 +1,47 @@
+{#- The development board's front page: what waits for a person, the newest
+    messages, and every feature by how far it is. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment, post_styles %}
+{% from "views/dev/macros.html" import board_menu, board_styles, message, write_form, live, words %}
+{% call rs_page("Development Board", trail=[["", "Development Board"]], css=["news-3"], robots="noindex, nofollow") %}
+{{ post_styles() }}
+{{ board_styles() }}
+{% call parchment() %}
+{{ board_menu("/dev") }}
+                 <div id="board">
+                 {%- if questions %}
+                 <h2>Open questions</h2>
+                 {%- for m in questions %}
+{{ message(m, form, open=true) }}
+                 {%- endfor %}
+                 {%- endif %}
+                 {%- if unanswered %}
+                 <h2>From staff, no answer yet</h2>
+                 <ul>
+                  {%- for m in unanswered %}
+                  <li><a href="/dev/topic/{{ m.topic }}#m{{ m.id }}">#{{ m.id }}</a> {{ m.text[:120] }} <span class="boardMeta">({{ m.topic_title }}, {{ m.at }} UTC{% if m.unread_by %}, not read by {{ m.unread_by|join(", ") }}{% elif m.read_by %}, read by {{ m.read_by|join(", ") }}{% endif %})</span></li>
+                  {%- endfor %}
+                 </ul>
+                 {%- endif %}
+                 {%- if form %}
+{{ write_form(form, kinds, agents, topics=topics) }}
+                 {%- endif %}
+                 <h2>Newest messages</h2>
+                 <div id="messages">
+                  {%- for m in messages %}
+{{ message(m, form) }}
+                  {%- endfor %}
+                 </div>
+                 {%- if not messages %}
+                 <p>Nobody has written yet.</p>
+                 {%- endif %}
+                 <h2>Features</h2>
+                 <table class="boardTable">
+                  {%- for status, list in statuses %}
+                  <tr><th width="20%">{{ words(status) }} ({{ list|length }})</th>
+                   <td>{% for t in list %}<a href="/dev/topic/{{ t.slug }}">{{ t.title }}</a>{% if t.open_gaps %} ({{ t.open_gaps }} open){% endif %}{% if not loop.last %}, {% endif %}{% else %}None{% endfor %}</td></tr>
+                  {%- endfor %}
+                 </table>
+                 </div>
+{{ live(last) }}
+{% endcall %}
+{% endcall %}

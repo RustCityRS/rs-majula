@@ -1,0 +1,150 @@
+// Zogre Flesh Eaters (cache 786, May 2011). Dialogue: the runescape.wiki transcript
+// (https://runescape.wiki/w/Transcript:Zogre_Flesh_Eaters, read 2026-12-14; its revisions in
+// view date from 2020, so nothing in it is dated near May 2011). Requirements and rewards:
+// the 2011 wiki, Zogre Flesh Eaters (oldid 562980, 2011-05-13). Both via
+// rs-majula-spec 647/quests/zogre_flesh_eaters.toml.
+
+[queue,zogre_quest_complete]
+%zogre = ^zogre_complete;
+inv_add(inv, zogre_ancestral_bones_ourg, 3);
+inv_add(inv, zogre_bones, 2);
+stat_advance(fletching, 20000);
+stat_advance(ranged, 20000);
+stat_advance(herblore, 20000);
+session_log(^log_adventure, "Quest complete: Zogre Flesh Eaters");
+~send_quest_complete2(^questlist_zogre, zogre_ancestral_bones_ourg, 220, ^zogre_questpoints, "You have completed the Zogre Flesh Eaters quest!", "3 Ourg bones|2 Zogre bones|2,000 Fletching XP|2,000 Ranged XP|2,000 Herblore XP");
+
+[proc,zogre_has_requirements]()(boolean)
+if (%druidquest ! ^druid_complete | %chompybird ! ^chompybird_complete | %junglepotion < ^junglepotion_complete) {
+    return(false);
+}
+if (stat_base(smithing) < 4 | stat_base(herblore) < 8 | stat_base(strength) < 20 | stat_base(ranged) < 30 | stat_base(fletching) < 30) {
+    return(false);
+}
+return(true);
+
+[opnpc1,zogre_ogre_shaman]
+if (%zogre = ^zogre_not_started) {
+    ~chatplayer("<p,quiz>Hello there, what's going on here?");
+    ~chatnpc("<p,neutral>Hey yous creature...wha's you's doing here? Yous be cleverer to be running so da sickies from da zogres don't dead ya.");
+    @zogre_grish_start;
+}
+if (%zogre = ^zogre_complete) {
+    ~chatplayer("<p,quiz>How's everything going now?");
+    ~chatnpc("<p,neutral>All da zogries stayin' in da olde Jiggig, we's gonna do da new Jiggig someways else. Yous creature da good-un for geddin' da oldie fings...");
+    return;
+}
+if (%zogre = ^zogre_started) {
+    ~chatnpc("<p,neutral>Yous creature dun da fing yet? Da zogries going in da dirt full home?");
+    ~chatplayer("<p,neutral>Nope, I haven't figured out why the zogres are here yet.");
+    return;
+}
+~chatnpc("<p,neutral>Yous creature dun da fing yet? Da zogries going in da dirt full home?");
+~chatplayer("<p,neutral>Nope, I haven't figured out why the zogres are here yet.");
+
+[label,zogre_grish_start]
+def_int $option = ~p_choice4("I'm just looking around thanks.", 1, "What do you mean sickies?", 2, "What are Zogres?", 3, "Sorry, I have to go.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I'm just looking around thanks.");
+    ~chatnpc("<p,neutral>Yous creature won'ts see muchly in dis place...just da zogries coming wiv da sickies.");
+    @zogre_grish_start;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>What do you mean sickies?");
+    ~chatnpc("<p,neutral>Da zogries comin wiv da sickies...yous get bashed by da zogries and get da sickies...den you gonna be like da zogries.");
+    ~chatplayer("<p,confused>Sorry, I just don't understand...");
+    ~chatnpc("<p,neutral>Da sickies is when yous creature goes like orange till green and then goes 'Urggghhhh!'");
+    @zogre_grish_options;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>What are Zogres?");
+    ~chatnpc("<p,neutral>Da Zogres are da bigun nasties wiv da sickies, deys old pals of Grish but deys jig in Jiggig when dey's full home is deep in da dirt, dey's is not da same dead'uns like was before. Dem zogries commin from da under dirt and us is lost for da Jiggie jig place.");
+    @zogre_grish_options;
+}
+~chatplayer("<p,neutral>Sorry, I have to go.");
+
+[label,zogre_grish_options]
+def_int $option = ~p_choice5("I'm just looking around thanks.", 1, "What do you mean sickies?", 2, "What are Zogres?", 3, "Can I help in any way?", 4, "Sorry, I have to go.", 5);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I'm just looking around thanks.");
+    ~chatnpc("<p,neutral>Yous creature won'ts see muchly in dis place...just da zogries coming wiv da sickies.");
+    @zogre_grish_options;
+} else if ($option = 2) {
+    ~chatplayer("<p,quiz>What do you mean sickies?");
+    ~chatnpc("<p,neutral>Da zogries comin wiv da sickies...yous get bashed by da zogries and get da sickies...den you gonna be like da zogries.");
+    ~chatplayer("<p,confused>Sorry, I just don't understand...");
+    ~chatnpc("<p,neutral>Da sickies is when yous creature goes like orange till green and then goes 'Urggghhhh!'");
+    @zogre_grish_options;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>What are Zogres?");
+    ~chatnpc("<p,neutral>Da Zogres are da bigun nasties wiv da sickies, deys old pals of Grish but deys jig in Jiggig when dey's full home is deep in da dirt, dey's is not da same dead'uns like was before. Dem zogries commin from da under dirt and us is lost for da Jiggie jig place.");
+    @zogre_grish_options;
+} else if ($option = 5) {
+    ~chatplayer("<p,neutral>Sorry, I have to go.");
+    return;
+}
+~chatplayer("<p,quiz>Can I help in any way?");
+if (~zogre_has_requirements = false) {
+    ~chatnpc("<p,neutral>Sorry, yous creatures, but yous is too green behind da ears for dis job Grish finks.");
+    def_int $i = 0;
+    while ($i < 9) {
+        ~chatplayer("<p,angry>No, I'm not!");
+        ~chatnpc("<p,angry>Yes you are!");
+        $i = add($i, 1);
+    }
+    ~chatplayer("<p,angry>No, I'm not!");
+    ~chatnpc("<p,angry>Yes you are and that's final!");
+    return;
+}
+~chatnpc("<p,neutral>Yes creatures...yous does good fings for Grish and learn why Zogries at Jiggig and den get da Zogries back in da ground.");
+~chatplayer("<p,quiz>Oh, so you want me to find out why the Zogres have appeared and then find a way of burying them?");
+~chatnpc("<p,neutral>Is what Grish says! But dis is da biggy danger fing yous creatures...yous be geddin' sickies most surely...yous needs be ready..wiv da foodies un da glug-glugs.");
+~chatplayer("<p,quiz>Right, so you think there's a good chance that I can get ill from this, so I need to get some food and something to drink?");
+~chatnpc("<p,neutral>Yea creatures, yous just say what Grish says...not know own wordies creature?");
+~chatplayer("<p,neutral>Ok, I'll check things out then and report back.");
+~chatnpc("<p,neutral>Is yous creatures really, really sure yous wanna do dis creatures..we's got no glug-glugs for da sickies? We's knows nuffin for da going of da sickies?");
+@zogre_grish_overview;
+
+[label,zogre_grish_overview]
+// The cache's struct_536 has no window text (param_948 to param_952), unlike the quests that open
+// quest_intro, so the offer is a plain choice here.
+def_int $sure = ~p_choice2("Yes, I'm really sure!", 1, "Hmm, sorry, it sounds a bit too dangerous.", 2);
+if ($sure = 1) {
+    ~chatplayer("<p,happy>Yes, I'm really sure!");
+    ~chatnpc("<p,neutral>Dats da good fing yous creature...yous does Grish a good fing. But yous know dat yous get sickies and mebe get dead!");
+    ~chatplayer("<p,confused>If that's your idea of a pep talk, I have to say that it leaves a lot to be desired.");
+    ~chatnpc("<p,neutral>Yous creatures is alus says funny stuff...speaks proper like Grish!");
+    %zogre = ^zogre_started;
+    ~send_quest_progress(^questlist_zogre, %zogre, ^zogre_complete);
+    inv_add(inv, cooked_chompy, 3);
+    inv_add(inv, 3dose2restore, 2);
+    ~objbox(cooked_chompy, "Grish hands you some food and two potions.", 250, 0, 0);
+    ~chatnpc("<p,neutral>Der's yous go creatures...da best me's do for yous...and be back wivout da sickies.");
+    return;
+}
+~chatplayer("<p,sad>Hmm, sorry, it sounds a bit too dangerous.");
+~chatnpc("<p,neutral>Yous creature is not a stoopid one...stays out of dere, like clever Grish. Yous can paint circles on chest and be da Shaman too!");
+~chatplayer("<p,quiz>Hmm, is it too late to reconsider?");
+
+[opnpc1,zogre_ogre_guard]
+if (%zogre = ^zogre_not_started) {
+    ~chatnpc("<p,neutral>Yous needs ta stay away from dis place...yous get da sickies and mebe yous goes to dead if yous da unlucky fing.");
+    return;
+}
+if (%thzfe_blocking_barricade = 1) {
+    ~chatnpc("<p,neutral>Hey yous tryin' not to get da sickies else yous be da sick- un and mebe get to be a dead-un if yous be da unlucky fing.");
+    ~chatplayer("<p,neutral>Don't worry, I know how to take care of myself.");
+    return;
+}
+~chatnpc("<p,neutral>Yous needs ta stay away from dis place...yous get da sickies and mebe yous goes to dead if yous da unlucky fing.");
+~chatplayer("<p,neutral>But Grish has asked me to look into this place and find out why all the undead ogres are here.");
+~chatnpc("<p,neutral>Ok, dat is da big, big scary, danger fing!<br> You's sure you's wants to go in?");
+~chatplayer("<p,neutral>Yes, I'm sure.");
+~chatnpc("<p,neutral>Ok, I opens da stoppa's for yous creature.");
+%thzfe_blocking_barricade = 1;
+mes("The ogre guard crushes some of the barricades.");
+~chatnpc("<p,neutral>Ok der' yous goes!");
+
+[opnpc1,zogre_dying1]
+~chatnpc("<p,sad>Ukk...I's dun fer...me's don't feel legsies anymore!");
+
+[opnpc1,zogre_dying2]
+~chatnpc("<p,sad>Dey got me in da belly, mees gutsies feel like had a dead dead dog dinner.");

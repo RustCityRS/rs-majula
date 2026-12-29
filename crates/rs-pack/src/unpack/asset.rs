@@ -2,19 +2,19 @@ use crate::archive;
 use crate::pack::names::{
     AssetNames, archive_name, asset_placeholder, is_placeholder, trigger_hash,
 };
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use crate::pack::other::worldmap_layers::{self, DETAILS, LAYERS, SQUARE};
 use crate::pack::other::{asset, material};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::pack::other::{wma, worldmap_source};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::pack::pack_registry::PackFile;
 use crate::unpack::symbols::write_categories;
 use anyhow::{Context, Result, ensure};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_io::js5::Entry;
 use rs_io::js5::Js5LocalCache;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use rs_io::js5::encode_group_entries;
 use rs_io::stringtools::hash32;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
@@ -104,7 +104,7 @@ pub fn unpack_metadata(
         }
         fs::write(pack_dir.join(format!("{name}.hashes")), text)?;
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if store.index(archive::WORLDMAP).is_some() {
         write_map_names(store, pack_dir)?;
     }
@@ -226,7 +226,7 @@ pub fn unpack_archive(
     let extension = asset::extension(aid).context("Unknown editable asset format")?;
     let dir = content_dir.join(format.content_dir);
     fs::create_dir_all(&dir)?;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     if aid == archive::WORLDMAP {
         return unpack_world_map_layers(store, &dir, &names);
     }
@@ -235,14 +235,14 @@ pub fn unpack_archive(
         .context("Missing asset reference table")?
         .groups
         .clone();
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let world_maps = if aid == archive::WORLDMAP {
         unpack_world_maps(store, content_dir, &names)?
     } else {
         Vec::new()
     };
     for info in &groups {
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if world_maps.contains(&info.id) {
             continue;
         }
@@ -266,7 +266,7 @@ pub fn unpack_archive(
             }
             let body = asset::unpack(aid, info.id, entry.data(), &names)
                 .with_context(|| format!("{aid}/{}/{}", info.id, entry.id))?;
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let body = if aid == archive::WORLDMAP {
                 write_worldmap_squares(&path, entry.id, &body)?
             } else {
@@ -280,13 +280,13 @@ pub fn unpack_archive(
         let original = store
             .read_group_raw_decompressed(aid, info.id)?
             .context("Missing asset payload")?;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let source = (aid == archive::WORLDMAP)
             .then(|| worldmap_source::read_squares(&path, &text))
             .transpose()?;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let source = source.as_deref().unwrap_or(&text);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let source = &text;
         let packed = asset::pack_group(aid, info.id, source, &names)?;
         ensure!(
@@ -330,7 +330,7 @@ pub fn unpack_materials(
 
 /// Names each map's id in `wma.pack` by the group its details name, which is its position,
 /// and names the archive groups that hash to a map's own name or its elements group.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn write_map_names(store: &mut Js5LocalCache, pack_dir: &Path) -> Result<()> {
     let kind = archive_name(archive::WORLDMAP);
     let details = store
@@ -382,7 +382,7 @@ fn write_map_names(store: &mut Js5LocalCache, pack_dir: &Path) -> Result<()> {
 }
 
 /// Writes the `.wma` config and gives the groups it holds, once it reads back to their bytes.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn unpack_world_maps(
     store: &mut Js5LocalCache,
     content_dir: &Path,
@@ -428,12 +428,12 @@ fn unpack_world_maps(
     Ok(original.into_iter().map(|(id, _)| id).collect())
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn entry_bytes(entries: &[Entry]) -> Vec<Vec<u8>> {
     entries.iter().map(|entry| entry.data().to_vec()).collect()
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub fn write_worldmap_squares(path: &Path, file: u32, text: &str) -> Result<String> {
     let mut starts: Vec<_> = text
         .match_indices("\nchunk_kind=")
@@ -488,7 +488,7 @@ pub fn write_worldmap_squares(path: &Path, file: u32, text: &str) -> Result<Stri
 }
 
 /// Writes each world map group, with its layers' squares, once it packs back to the group's bytes.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn unpack_world_map_layers(
     store: &mut Js5LocalCache,
     dir: &Path,

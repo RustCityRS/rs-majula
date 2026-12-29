@@ -23,6 +23,9 @@ use rs_ver::{ComId, TypeId};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::ops::{Deref, DerefMut};
 
+// The gameframe has sixteen tab stones from 592, including Music and Notes at 14 and 15.
+const TAB_COUNT: usize = if cfg!(since_592) { 16 } else { 14 };
+
 /// No modal interface is open.
 pub const MODAL_NONE: u8 = 0;
 /// Bitmask flag: the main (fullscreen) modal interface is open.
@@ -158,7 +161,7 @@ pub struct Player {
     pub run_step: Option<Direction>,
     pub move_speed: MoveSpeed,
     pub temp_move_speed: Option<MoveSpeed>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub client_move_speed: Option<MoveSpeed>,
     #[cfg(since_530)]
     pub region_entry: Option<CoordGrid>,
@@ -208,7 +211,7 @@ pub struct Player {
     pub move_clicked: bool,
     pub block_walk: BlockWalk,
     pub invs: FxHashMap<TypeId, Inventory>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub pending_login: bool,
     #[cfg(since_647)]
     pub chat_mode: u8,
@@ -230,9 +233,9 @@ pub struct Player {
     pub name_suggestion_page: usize,
     pub inv_transmits: FxHashMap<TypeId, Vec<ComId>>,
     pub inv_other_transmits: FxHashMap<ComId, (i32, TypeId)>,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub inv_first_seen: FxHashSet<ComId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub inv_first_seen: FxHashSet<u16>,
     #[cfg(since_530)]
     pub inv_other_first_seen: FxHashSet<u16>,
@@ -268,7 +271,7 @@ pub struct PlayerCold {
     pub last_use_item: Option<TypeId>,
     pub last_use_com: Option<ComId>,
     pub resume_buttons: Option<Vec<ComId>>,
-    pub tabs: [Option<TypeId>; 14],
+    pub tabs: [Option<TypeId>; TAB_COUNT],
     pub gender: u8,
     /// The head icon bits scripts set (`headicon.constant`).
     pub headicons: u16,
@@ -289,6 +292,28 @@ impl DerefMut for Player {
     fn deref_mut(&mut self) -> &mut PlayerCold {
         &mut self.cold
     }
+}
+
+/// Run energy, in 1/100ths of a percent, that standing or walking gives back
+/// each tick (0.6 s) at this agility level, May 2011.
+///
+/// Sourced by the Energy wiki page (revisions 4281476, 2011-05-15, and
+/// 4295962, 2011-05-19, <https://runescape.wiki/w/Energy?oldid=4281476>):
+/// - agility 1: 0.45 a second, 27 a tick;
+/// - agility 70: full in 1 min 47 s, 56.07 a tick;
+/// - agility 90: full in 1 min 27 s, 68.97 a tick.
+///
+/// One exponential runs through all three, so the levels between are fitted,
+/// rounded to the nearest whole number. Free worlds give agility nothing
+/// ("Free players ... have a recovery rate of 0.45 energy per second"; Agility
+/// revision 4281185, 2011-05-15: the June 2009 update "caused Agility to offer
+/// no extra benefits on Free-to-play worlds").
+#[cfg(since_647)]
+fn idle_energy_per_tick(agility: u16, free_world: bool) -> u16 {
+    if free_world || agility <= 1 {
+        return 27;
+    }
+    (27.0 * (56.07_f64 / 27.0).powf((f64::from(agility) - 1.0) / 69.0)).round() as u16
 }
 
 impl Player {
@@ -339,7 +364,7 @@ impl Player {
             run_step: None,
             move_speed: MoveSpeed::Walk,
             temp_move_speed: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             client_move_speed: None,
             #[cfg(since_530)]
             region_entry: None,
@@ -376,7 +401,7 @@ impl Player {
             logout_idle_requested: false,
             #[cfg(since_647)]
             logout_full: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             pending_login: true,
             #[cfg(since_647)]
             chat_mode: CHAT_MODE_PUBLIC,
@@ -440,7 +465,7 @@ impl Player {
                 last_use_item: None,
                 last_use_com: None,
                 resume_buttons: None,
-                tabs: [None; 14],
+                tabs: [None; TAB_COUNT],
                 gender: 0,
                 headicons: 0,
                 #[cfg(since_254)]
@@ -602,17 +627,17 @@ impl Player {
             coms.retain(|&c| c != com);
         }
         self.inv_other_transmits.remove(&com);
-        // Before 647 a component is seen afresh once it stops (530's if1
-        // inventories hold their own items); from 647 the client keys
+        // Before 592 a component is seen afresh once it stops (530's if1
+        // inventories hold their own items); from 592 the client keys
         // inventories by inv id, and so does first-sight.
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.inv_first_seen.remove(&com);
         // From 530 an inventory no component transmits any more is dropped:
         // it stops going to the client (a closed shop's restocks), and from
-        // 647 the next transmit sends it whole again.
-        #[cfg(all(since_530, before_647))]
+        // 592 the next transmit sends it whole again.
+        #[cfg(all(since_530, before_592))]
         self.inv_transmits.retain(|_, coms| !coms.is_empty());
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let first_seen = &mut self.inv_first_seen;
             self.inv_transmits.retain(|inv, coms| {
@@ -857,6 +882,11 @@ impl Player {
         self.modal_chat = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -887,6 +917,11 @@ impl Player {
         self.modal_side = Some(side);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -919,6 +954,11 @@ impl Player {
         self.modal_main = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
         needs_close
     }
 
@@ -939,6 +979,11 @@ impl Player {
         self.modal_side = Some(com);
         self.refresh_modal = true;
         self.clear_suspended_script();
+        // A box opens with no buttons of its own yet: a last one's would refuse this one's click.
+        #[cfg(since_530)]
+        {
+            self.resume_buttons = None;
+        }
     }
 
     /// Records a tutorial interface as the active tutorial modal.
@@ -1135,7 +1180,11 @@ impl Player {
     ///
     /// # Call Stack
     /// **Called by:** `Engine::process_player`
-    pub fn update_energy(&mut self) -> bool {
+    pub fn update_energy(&mut self, free_world: bool) -> bool {
+        // Only revision 647 reads the world type: agility gives nothing on a
+        // free world there. Older revisions ignore it.
+        #[cfg(not(since_647))]
+        let _ = free_world;
         if self.state.delayed {
             return false;
         }
@@ -1143,9 +1192,14 @@ impl Player {
         if self.pathing.steps_taken < 2 {
             #[cfg(rev = "225")]
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 9 + 8;
-            #[cfg(since_244)]
+            #[cfg(all(since_244, not(since_647)))]
             // https://runescape.wiki/w/Update:Agility_improved_and_bug_fixes
             let recovered = self.stats.base_levels[PlayerStat::Agility as usize] / 6 + 8;
+            #[cfg(since_647)]
+            let recovered = idle_energy_per_tick(
+                self.stats.base_levels[PlayerStat::Agility as usize],
+                free_world,
+            );
             self.runenergy = (self.runenergy + recovered).min(10000);
         } else {
             let weight_kg = self.runweight as f64 / 1000.0;
@@ -1214,7 +1268,7 @@ impl Player {
     /// # Call Stack
     /// **Called by:** `Engine::compute_player_info`, once every source of
     /// movement and run changes has had its turn for the tick.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn sync_move_speeds(&mut self) {
         if self.client_move_speed != Some(self.move_speed) {
             self.client_move_speed = Some(self.move_speed);
@@ -1379,7 +1433,7 @@ mod move_speed_tests {
     }
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod move_speed_block_tests {
     use super::*;
     use std::iter;
@@ -1443,7 +1497,7 @@ mod move_speed_block_tests {
         tick(&mut p, -1, -1, false);
         p.runenergy = 50;
         p.pathing.steps_taken = 2;
-        assert!(p.update_energy());
+        assert!(p.update_energy(false));
         tick(&mut p, 1, 1, false);
         assert_eq!(stored(&p), Some(MoveSpeed::Walk as u8));
         assert_eq!(temp(&p), Some(MoveSpeed::Run as u8));
@@ -1838,7 +1892,7 @@ mod interaction_tests {
     /// An inventory no component transmits any more is dropped and forgotten,
     /// so it stops going out and the next transmit sends it whole; one still
     /// transmitted elsewhere is kept.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[test]
     fn an_inventory_nothing_transmits_is_forgotten() {
         let mut p = make_player();
@@ -2472,12 +2526,13 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 5; // would deplete if not delayed
         p.state.delayed = true;
-        assert!(!p.update_energy(), "delayed returns no sync signal");
+        assert!(!p.update_energy(false), "delayed returns no sync signal");
         assert_eq!(p.runenergy, 5000);
     }
 
     // ---- recovery branch (steps_taken < 2) ----
 
+    #[cfg(not(since_647))]
     #[test]
     fn standing_recovers_from_agility() {
         let mut p = make_player();
@@ -2489,7 +2544,7 @@ mod energy_tests {
         let recovered = 99 / 9 + 8;
         #[cfg(since_244)]
         let recovered = 99 / 6 + 8;
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 5000 + recovered);
     }
 
@@ -2499,9 +2554,11 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 1; // < 2, boundary still recovers
         p.stats.base_levels[PlayerStat::Agility as usize] = 9;
-        // recovered = 9/9 + 8 = 1 + 8 = 9
-        p.update_energy();
-        assert_eq!(p.runenergy, 5009);
+        p.update_energy(false);
+        #[cfg(not(since_647))]
+        assert_eq!(p.runenergy, 5009); // 9/9 + 8
+        #[cfg(since_647)]
+        assert_eq!(p.runenergy, 5000 + idle_energy_per_tick(9, false));
     }
 
     #[test]
@@ -2510,7 +2567,7 @@ mod energy_tests {
         p.runenergy = 9995;
         p.pathing.steps_taken = 0;
         p.stats.base_levels[PlayerStat::Agility as usize] = 99; // +19
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 10000);
     }
 
@@ -2523,7 +2580,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2; // running boundary
         p.runweight = 32000; // 32 kg
         // loss = floor(67 + 67*32/64) = floor(100.5) = 100
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4900);
     }
 
@@ -2534,7 +2591,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 0;
         // loss = floor(67 + 0) = 67
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4933);
     }
 
@@ -2544,7 +2601,7 @@ mod energy_tests {
         p.runenergy = 5000;
         p.pathing.steps_taken = 2;
         p.runweight = -5000; // weightKg clamps up to 0
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4933); // loss = 67
     }
 
@@ -2555,7 +2612,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 100000; // 100 kg, clamps down to 64
         // loss = floor(67 + 67*64/64) = 134
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 4866);
     }
 
@@ -2565,7 +2622,7 @@ mod energy_tests {
         p.runenergy = 50;
         p.pathing.steps_taken = 2;
         p.runweight = 0; // loss 67 > 50
-        p.update_energy();
+        p.update_energy(false);
         assert_eq!(p.runenergy, 0);
     }
 
@@ -2579,7 +2636,10 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // depletes 50 -> 0
-        assert!(p.update_energy(), "on->off transition signals a varp sync");
+        assert!(
+            p.update_energy(false),
+            "on->off transition signals a varp sync"
+        );
         assert_eq!(p.runenergy, 0);
         assert_eq!(p.move_speed, MoveSpeed::Walk, "run forced off at 0 energy");
         assert_eq!(p.temp_move_speed, None, "temporary run cancelled below 100");
@@ -2593,7 +2653,7 @@ mod energy_tests {
         p.pathing.steps_taken = 2;
         p.runweight = 0; // depletes 50 -> 0
         assert!(
-            !p.update_energy(),
+            !p.update_energy(false),
             "no transition means no redundant varp sync"
         );
         assert_eq!(p.runenergy, 0);
@@ -2608,7 +2668,7 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // 150 - 67 = 83, below 100 but above 0
-        assert!(!p.update_energy(), "run still on -> no sync signal");
+        assert!(!p.update_energy(false), "run still on -> no sync signal");
         assert_eq!(p.runenergy, 83);
         assert_eq!(
             p.move_speed,
@@ -2627,7 +2687,7 @@ mod energy_tests {
         p.move_speed = MoveSpeed::Run;
         p.temp_move_speed = Some(MoveSpeed::Walk);
         p.pathing.steps_taken = 1;
-        p.update_energy();
+        p.update_energy(false);
         assert!(p.runenergy < 100);
         assert_eq!(p.temp_move_speed, Some(MoveSpeed::Walk));
     }
@@ -2640,7 +2700,7 @@ mod energy_tests {
         p.temp_move_speed = Some(MoveSpeed::Run);
         p.pathing.steps_taken = 2;
         p.runweight = 0; // 5000 - 67 = 4933, well above 100
-        assert!(!p.update_energy());
+        assert!(!p.update_energy(false));
         assert_eq!(p.move_speed, MoveSpeed::Run);
         assert_eq!(p.temp_move_speed, Some(MoveSpeed::Run));
     }

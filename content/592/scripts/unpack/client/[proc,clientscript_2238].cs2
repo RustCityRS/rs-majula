@@ -1,0 +1,21 @@
+// 2238
+[proc,clientscript_2238](boolean $boolean0, boolean $boolean1, boolean $boolean2, boolean $boolean3)
+def_boolean $boolean4 = true;
+def_boolean $boolean5 = false;
+if_settext(loginscreen:com_118, "");
+if (%varclient_730 = -1 | %varclient_731 = -1 | %varclient_732 = -1) {
+    if_settext(loginscreen:com_118, "Please make sure you have provided a valid date of birth.");
+    $boolean4 = false;
+}
+def_boolean $boolean6 = true;
+if_settext(loginscreen:com_111, "");
+if (%varclient_733 = -1) {
+    if_settext(loginscreen:com_111, "Please make sure you have provided a valid country.");
+    $boolean6 = false;
+}
+if ($boolean4 = true & $boolean6 = true) {
+    op5603(%varclient_730, %varclient_731, %varclient_732, %varclient_733);
+    if_setontimer(loginscreen:com_47, "clientscript_2239($boolean0, $boolean1, $boolean2, $boolean3, $boolean4, $boolean5, $boolean6)");
+} else {
+    ~clientscript_2240($boolean0, $boolean1, $boolean2, $boolean3, $boolean4, $boolean5, $boolean6);
+}

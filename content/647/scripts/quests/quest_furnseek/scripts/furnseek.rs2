@@ -1,0 +1,80 @@
+// Fur 'n' Seek as of May 2011 (cache 647): the Odd Old Man's second request. Sources:
+//   W = the 2011 wiki, Fur 'n' Seek (oldid 533607): requirements, kills, tanning, rewards.
+//   T = the wiki transcript (runescape.wiki, Transcript:Fur 'n' Seek, 2025; its earliest
+//       revision, 2012-11-22, has only the start talk). No dated-2011 transcript was found.
+//   C = cache 647: quest config 33, varbits 6307 and 6309-6312, rag2_* locs, objs and npcs.
+// The quest's files: furnseek_talk.rs2, furnseek_tan.rs2 (scrub, rack, fire pit), furnseek_drops.rs2,
+// furnseek_journal.rs2.
+
+[proc,furnseek_set_progress](int $stage)
+%varplayerbit_6307 = $stage;
+~send_quest_progress(^questlist_furnseek, %varplayerbit_6307, ^furnseek_complete);
+
+[proc,furnseek_in_progress]()(boolean)
+if (%varplayerbit_6307 = ^furnseek_started) {
+    return(true);
+}
+return(false);
+
+// Whether fur $i (0 to 7, the order of the rack's states) has been handed in.
+[proc,furnseek_given](int $i)(boolean)
+switch_int ($i) {
+    case 0 : return(%varplayerbit_6309 = 1);
+    case 1 : return(%varplayerbit_6310 = 1);
+    case 2 : return(%varplayerbit_6311 = 1);
+    case 3 : return(%rag2_given_blackunicorn = 1);
+    case 4 : return(%rag2_given_cockatrice = 1);
+    case 5 : return(%rag2_given_hobgoblin = 1);
+    case 6 : return(%rag2_given_fox = 1);
+    case 7 : return(%rag2_given_wolf = 1);
+}
+return(false);
+
+[proc,furnseek_set_given](int $i)
+switch_int ($i) {
+    case 0 : %varplayerbit_6309 = 1;
+    case 1 : %varplayerbit_6310 = 1;
+    case 2 : %varplayerbit_6311 = 1;
+    case 3 : %rag2_given_blackunicorn = 1;
+    case 4 : %rag2_given_cockatrice = 1;
+    case 5 : %rag2_given_hobgoblin = 1;
+    case 6 : %rag2_given_fox = 1;
+    case 7 : %rag2_given_wolf = 1;
+}
+
+[proc,furnseek_scrubbed](int $i)(namedobj)
+switch_int ($i) {
+    case 0 : return(rag2_scrubbed_unicorn_fur);
+    case 1 : return(rag2_scrubbed_bear_fur);
+    case 2 : return(rag2_scrubbed_cave_crawler_fur);
+    case 3 : return(rag2_scrubbed_blackunicorn_fur);
+    case 4 : return(rag2_scrubbed_cockatrice_fur);
+    case 5 : return(rag2_scrubbed_hobgoblin_fur);
+    case 6 : return(rag2_scrubbed_fox_fur);
+    case 7 : return(rag2_scrubbed_wolf_fur);
+}
+return(null);
+
+[proc,furnseek_tanned](int $i)(namedobj)
+switch_int ($i) {
+    case 0 : return(rag2_tanned_unicorn_fur);
+    case 1 : return(rag2_tanned_bear_fur);
+    case 2 : return(rag2_tanned_cave_crawler_fur);
+    case 3 : return(rag2_tanned_blackunicorn_fur);
+    case 4 : return(rag2_tanned_cockatrice_fur);
+    case 5 : return(rag2_tanned_hobgoblin_fur);
+    case 6 : return(rag2_tanned_fox_fur);
+    case 7 : return(rag2_tanned_wolf_fur);
+}
+return(null);
+
+// Whether every fur has been handed in (the rock crab's flag is varplayerbit_6312).
+[proc,furnseek_all_given]()(boolean)
+def_int $i = 0;
+while ($i < 8) {
+    if (~furnseek_given($i) = false) {
+        return(false);
+    }
+    $i = add($i, 1);
+}
+return(%varplayerbit_6312 = 1);
