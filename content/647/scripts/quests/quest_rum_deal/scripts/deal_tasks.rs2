@@ -155,11 +155,20 @@ mes("An Evil Spirit bursts out of the controls!");
 [ai_queue3,deal_evil_spirit]
 gosub(npc_death);
 if (npc_findhero = ^true) {
-    if (%rum_deal_quest = ^rum_deal_wrench_blessed) {
-        ~deal_set_progress(^rum_deal_spirit_dead);
+    // The quest's variables need protected access: at once, or as soon as the player is free.
+    if (p_finduid(uid) = true) {
+        @deal_spirit_falls;
     }
-    %deal_multi_hopper = 0;
+    queue(deal_spirit_falls_queue, 0, 0);
 }
+
+[queue,deal_spirit_falls_queue] @deal_spirit_falls;
+
+[label,deal_spirit_falls]
+if (%rum_deal_quest = ^rum_deal_wrench_blessed) {
+    ~deal_set_progress(^rum_deal_spirit_dead);
+}
+%deal_multi_hopper = 0;
 
 // ---- The fever spiders: the body for the hopper. 2011's: the wiki: the spiders carry a disease
 // slayer gloves guard against.
