@@ -557,14 +557,36 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
         through(engine, &mut client, "famcrest_doorg2h1", g2, (2722, 9671), g2);
         through(engine, &mut client, "famcrest_doori2h1", i2, i2, (2728, 9690));
 
+        // The hellhounds beside the rock hit the player: auto retaliate off on the combat
+        // tab, and the rock clicked again often, as a player mines here.
+        client.if_button(
+            1,
+            rs_test::names::com("combat_side:auto_retaliate"),
+            0xFFFF,
+            TypeId::NULL,
+        );
+        settle(engine, &mut client, 2);
         let rock = (2737, 9689);
-        until(
-            engine,
-            &mut client,
-            "mine two perfect gold ore",
-            900,
-            |e, c| click_loc(e, c, "goldrock2", rock),
-            |e, c| held(e, c, "perfect_gold_ore") == 2,
+        let mut chat = Vec::new();
+        for n in 0..900 {
+            if held(engine, &client, "perfect_gold_ore") == 2 {
+                break;
+            }
+            if n % 5 == 0 {
+                click_loc(engine, &mut client, "goldrock2", rock);
+            }
+            engine.tick();
+            chat.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|m| m.1));
+            tick(engine, &mut client, n);
+        }
+        chat.dedup();
+        assert_eq!(
+            held(engine, &client, "perfect_gold_ore"),
+            2,
+            "two perfect gold ore mined; player at {:?}, gold ore {}, chat {:?}",
+            coord(engine, &client),
+            held(engine, &client, "gold_ore"),
+            &chat[chat.len().saturating_sub(12)..]
         );
 
         // Al Kharid's furnace: two bars, then a ruby ring and necklace.
