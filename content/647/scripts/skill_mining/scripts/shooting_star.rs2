@@ -70,10 +70,24 @@ huntall($tile, 2, 0);
 while (huntnext = true) {
     if (coordx(coord) >= coordx($tile) & coordx(coord) <= calc(coordx($tile) + 1)
         & coordz(coord) >= coordz($tile) & coordz(coord) <= calc(coordz($tile) + 1)) {
-        if (p_finduid(uid) = true & loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
-            p_oploc(1);
+        if (p_finduid(uid) = true) {
+            // To the nearer side, then mine once out.
+            if (coordx(coord) = coordx($tile)) {
+                p_walk(movecoord(coord, -1, 0, 0));
+            } else {
+                p_walk(movecoord(coord, 1, 0, 0));
+            }
+            weakqueue*(shooting_star_walkout, 2)($tile);
         }
     }
+}
+
+[weakqueue,shooting_star_walkout](coord $tile)
+if (controller_findexact(^shooting_star_controller, controller_100) = false) {
+    return;
+}
+if (loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
+    p_oploc(1);
 }
 
 [proc,shooting_star_core](coord $tile)

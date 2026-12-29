@@ -52,10 +52,6 @@ fn shadows(engine: &Engine) -> usize {
 fn login(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .staff_mod_level = StaffModLevel::Maintainer;
     engine.tick();
     engine.harness_telejump(client.pid, x, 0, z);
     let player = engine.harness_player_mut(client.pid).unwrap();
@@ -65,6 +61,21 @@ fn login(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient {
     engine.tick();
     client.packets();
     client
+}
+
+/// Sends `text` as a developer. The level is put back at once: logging out an isolated level set
+/// after login underflows the engine's count.
+fn cheat(engine: &mut Engine, client: &mut HarnessClient, text: &str) {
+    let level = |engine: &mut Engine, level| {
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .staff_mod_level = level;
+    };
+    level(engine, StaffModLevel::Maintainer);
+    client.client_cheat(text);
+    engine.tick();
+    level(engine, StaffModLevel::Normal);
 }
 
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
@@ -116,7 +127,7 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         let (pack, bank) = (inv(engine, "inv"), inv(engine, "bank"));
         let dust = obj(engine, "star_dust");
 
-        client.client_cheat("~star_fall 0 9");
+        cheat(engine, &mut client, "~star_fall 0 9");
         run(engine, &mut client, 2);
         assert_eq!(shadows(engine), 1, "the shadow shows first");
         assert!(!has_loc(engine, "crashed_star"), "not down yet");
@@ -142,7 +153,7 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         assert_eq!(held(engine, &client, pack, dust), 1);
 
         // Size 9 holds 15 stardust.
-        client.client_cheat("~star_dust_mined 14");
+        cheat(engine, &mut client, "~star_dust_mined 14");
         run(engine, &mut client, 1);
         click(engine, &mut client, "crashed_star");
         until_paid(engine, &mut client);
@@ -166,10 +177,10 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         assert_eq!(held(engine, &client, pack, dust), held_before, "capped");
 
         // The last layer's last stardust takes the star away.
-        client.client_cheat("~star_fall 0 1");
+        cheat(engine, &mut client, "~star_fall 0 1");
         run(engine, &mut client, 16);
         assert!(has_loc(engine, "crashed_star_38668"), "a size 1 star");
-        client.client_cheat("~star_dust_mined 1249");
+        cheat(engine, &mut client, "~star_dust_mined 1249");
         run(engine, &mut client, 1);
         click(engine, &mut client, "crashed_star_38668");
         run(engine, &mut client, 1);
@@ -189,7 +200,7 @@ fn a_player_under_the_landing_walks_out() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "starstruck", SITE);
-        client.client_cheat("~star_fall 0 3");
+        cheat(engine, &mut client, "~star_fall 0 3");
         run(engine, &mut client, 20);
         assert!(has_loc(engine, "crashed_star_38666"), "a size 3 star");
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -210,6 +221,7 @@ fn every_crash_site_is_clear_floor() {
     )
     .lines()
     .filter_map(|line| line.split_once("return (")?.1.split_once(')'))
+    .filter(|(coord, _)| *coord != "null")
     .map(|(coord, _)| {
         let n: Vec<u16> = coord.split('_').map(|p| p.parse().unwrap()).collect();
         (n[1] * 64 + n[3], n[2] * 64 + n[4])
