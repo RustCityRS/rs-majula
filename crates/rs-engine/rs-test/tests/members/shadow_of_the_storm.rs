@@ -518,6 +518,10 @@ fn journal(engine: &mut Engine, client: &mut HarnessClient) -> String {
         engine.tick();
         texts.extend(settexts(&client.packets()));
     }
+    assert!(
+        texts.iter().any(|(_, t)| t.contains("Shadow of the Storm")),
+        "the journal opens with the quest's name: {texts:?}"
+    );
     let first = com("questjournal_scroll:qj1") as u32;
     let mut lines: Vec<(u32, String)> = texts
         .into_iter()
@@ -557,16 +561,10 @@ fn journal_and_points() {
         let mut client = login(engine, "agrith_journal");
         let before = qp(engine, &client);
         let text = journal(engine, &mut client);
-        assert!(
-            text.contains("Father Reen"),
-            "the journal opens before the quest: {text:?}"
-        );
+        assert_eq!(text.trim(), "", "no sourced wording before the quest");
         set_bit(engine, &client, "agrith_quest", 10);
         let text = journal(engine, &mut client);
-        assert!(
-            text.contains("Father Badden"),
-            "stage 10 sends the player to Badden: {text:?}"
-        );
+        assert_eq!(text.trim(), "", "no sourced wording at stage 10");
         set_bit(engine, &client, "agrith_quest", 125);
         let text = journal(engine, &mut client);
         assert!(
