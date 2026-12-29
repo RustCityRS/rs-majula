@@ -105,7 +105,7 @@ if (%dillo_quest = ^dillo_guide) {
     ~chatplayer("<p,neutral>Nothing at all.");
     return;
 }
-if (%dillo_quest = ^dillo_quiz_passed) {
+if (%dillo_quest >= ^dillo_quiz_passed & %dillo_quest <= ^dillo_plot_agreed) {
     if (~p_choice2("What should I do now?", 1, "Nothing.", 2) = 1) {
         ~chatplayer("<p,neutral>I've forgot what I was supposed to do now.");
         ~chatnpc("<p,neutral>Go to TzHaar mine and learn to mine magma. Then get Tok-Ket-Hurt and come back here.");

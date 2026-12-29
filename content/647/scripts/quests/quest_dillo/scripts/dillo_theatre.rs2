@@ -1,0 +1,812 @@
+// TokTz-Ket-Dill, the theatre plot: Hur-Brekt's play, Ket-Lurk's hints, the four miners and the
+// plot that suits them all. Words: runescape.wiki Transcript:TokTz-Ket-Dill, revision 6612126
+// (2012) first, the current revision where 2012 has none. The plot is held in the cache's
+// dillo_dialog varbits.
+
+// No source for this trigger's condition once the vein can be mined.
+[oploc1,obsidian_wall]
+mes("You do not know the technique to mine stone slabs.");
+
+// ---- TzHaar-Ket-Lurk ----
+[opnpc1,tzhaar_ket_lurk]
+if (%dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_quest >= ^dillo_theatre) {
+    ~chatnpc("<p,neutral>TzHaar-Hur-Brekt want you to set up story? Need any information?");
+    @dillo_lurk_info;
+}
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+switch_int (~p_choice3("Who are you?", 1, "What did you call me?", 2, "No, thanks.", 3)) {
+    case 1 : @dillo_lurk_who;
+    case 2 : @dillo_lurk_call_me;
+    case 3 : ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[label,dillo_lurk_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>I am TzHaar-Ket-Lurk. I am guard of the mines.");
+~chatplayer("<p,neutral>It doesn't seem to be the most active place to guard.");
+~chatnpc("<p,neutral>JalYt is right, it is not. All they ever do is mine and they say they do not need any help, that they can handle themselves. But those TzHaar are as old as the crater and may fall apart if they had to fight.");
+~chatplayer("<p,neutral>Haha. Boring job and ungrateful clients. That's just wonderful.");
+~chatnpc("<p,neutral>It is not too bad. They always squabble so I have entertainment. They claim to be most unique TzHaar ever to walk the magma, but I know them inside out by now.");
+~chatplayer("<p,neutral>I see. So if I ever want the gossip, I should come to you then?");
+~chatnpc("<p,neutral>Yes, JalYt, if you have any questions, just ask.");
+~chatplayer("<p,neutral>I'll keep that in mind, thank you.");
+
+[label,dillo_lurk_call_me]
+~chatplayer("<p,neutral>What did you call me?");
+~chatnpc("<p,neutral>Are you not JalYt-Ket?");
+def_int $choice = ~p_choice3("Why do you call me 'JalYt-Ket'?", 1, "I guess so...", 2, "No, I'm not!", 3);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I guess so...");
+    ~chatnpc("<p,neutral>Well, then. There is no problem.");
+    return;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>No, I'm not!");
+    ~chatnpc("<p,neutral>Whatever you say, JalYt!");
+    return;
+}
+~chatplayer("<p,neutral>Why do you call me 'JalYt-Ket'?");
+~chatnpc("<p,neutral>That what you are...you tough and strong, no?");
+~chatplayer("<p,neutral>Well, yes, I suppose I am...");
+~chatnpc("<p,neutral>Then you JalYt-Ket!");
+if (~p_choice2("What are you then?", 1, "Thanks for explaining it.", 2) = 2) {
+    ~chatplayer("<p,neutral>Thanks for explaining it.");
+    return;
+}
+~chatplayer("<p,neutral>What are you then?");
+~chatnpc("<p,neutral>No, JalYt. I am TzHaar-Ket, one of the guardians of our city. There are also the wise TzHaar-Mej who guide us, the swift TzHaar-Xil who hunt for our food, and the skilled TzHaar-Hur who craft our homes and tools.");
+
+[label,dillo_lurk_info]
+switch_int (~p_choice4("Could you give me some hints?", 1, "Could you tell me about the miners' relations?", 2, "What are their current moods?", 3, "No, thanks.", 4)) {
+    case 1 : @dillo_lurk_hints;
+    case 2 : @dillo_lurk_relations;
+    case 3 : @dillo_lurk_moods;
+    case 4 : ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[label,dillo_lurk_hints]
+~chatplayer("<p,neutral>Could you give me some hints on how to make them all happy with the play?");
+~chatnpc("<p,neutral>Of course. First thing to think about is that you do not give any of them too good changes. If you make TzHaar-Ket-Jok too happy, TzHaar-Xil-Mor and TzHaar-Mej-Kol will probably be mad. If you make TzHaar-Xil-Mor too happy, TzHaar-Ket-Jok will be mad. If you make TzHaar-Mej-Kol too happy, TzHaar-Xil-Mor and TzHaar-Hur-Klag will be mad. If you make TzHaar-Hur-Klag too happy, TzHaar-Mej-Kol will be mad. So only give them just enough. If something goes wrong, try to talk to TzHaar-Hur-Brekt.");
+~chatplayer("<p,neutral>Alright, I'll keep that in mind. Thank you.");
+~chatnpc("<p,neutral>You are welcome, JalYt. Need more information?");
+@dillo_lurk_info;
+
+[label,dillo_lurk_relations]
+~chatplayer("<p,neutral>Could you tell me about the miners' relations? Who likes who, and so on.");
+~chatnpc("<p,neutral>Of course, JalYt. It is a bit confusing but I will do my best. Who you want to know about?");
+@dillo_lurk_who_about;
+
+[label,dillo_lurk_who_about]
+switch_int (~p_choice5("TzHaar-Hur-Klag.", 1, "TzHaar-Ket-Jok.", 2, "TzHaar-Mej-Kol.", 3, "TzHaar-Xil-Mor.", 4, "I've changed my mind.", 5)) {
+    case 1 :
+        ~chatnpc("<p,neutral>TzHaar-Hur-Klag thinks both TzHaar-Ket-Jok and TzHaar-Xil-Mor are okay. It thinks TzHaar-Ket are important to city, which we are, and it thinks TzHaar-Xil are a bit too bloodthirsty but perform their duties well, which is also true. It is not very fond of TzHaar-Mej-Kol. It thinks the TzHaar-Mej act like they better than other TzHaar. TzHaar-Hur-Klag tries to be the leader of the mines but TzHaar-Mej-Kol does not like that and tries to take role from it. Need more information?");
+        @dillo_lurk_info;
+    case 2 :
+        ~chatnpc("<p,neutral>TzHaar-Ket-Jok thinks highly of all TzHaar-Hur and has great respect for them. It does not think TzHaar-Hur-Klag is exception to that. It does not feel same about TzHaar-Xil. It thinks they are too aggressive and trouble makers and always need to be watched over or they will break peace. It seems to have mixed opinions about TzHaar-Mej. It thinks they are good organisers, but that they think too much of themselves and would never make it alone. Need more information?");
+        @dillo_lurk_info;
+    case 3 :
+        ~chatnpc("<p,neutral>TzHaar-Mej-Kol thinks poorly of everyone. It thinks TzHaar-Ket are good for guards, but that they are stupid. Which we are not! It also thinks TzHaar-Xil are valuable, but dangerous if not kept in check. It tries to manipulate them into behave. It really does not like TzHaar-Hur-Klag. TzHaar-Hur-Klag is TzHaar-Hur so it wants to be leader of mines, which TzHaar-Mej-Kol does not like. TzHaar-Mej-Kol wants to be in charge and hates TzHaar-Hur-Klag for dare to challenge it. Need more information?");
+        @dillo_lurk_info;
+    case 4 :
+        ~chatnpc("<p,neutral>TzHaar-Xil-Mor is very selfish. It does not like TzHaar-Ket-Jok because it gets all credit because it is strong. TzHaar-Xil-Mor thinks TzHaar-Xil are just as good at combat. It also thinks TzHaar-Mej-Kol is too full of itself, but otherwise likes TzHaar-Mej. Like TzHaar-Ket-Jok, it also has lots of respect for the TzHaar-Hur. Need more information?");
+        @dillo_lurk_info;
+    case 5 : ~chatplayer("<p,neutral>I've changed my mind. I don't want to know about any of them.");
+}
+
+[label,dillo_lurk_moods]
+~chatplayer("<p,neutral>Could you tell me what the miners' current moods are?");
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_rich) {
+    ~chatnpc("<p,neutral>TzHaar-Mej-Kol got very mad when you made good deal with TzHaar-Hur-Klag. They do not like each other very much. You need any more information, JalYt?");
+    @dillo_lurk_info;
+}
+if (%dillo_dialog_tzhaar_mej = ^dillo_kol_staged) {
+    ~chatnpc("<p,neutral>TzHaar-Xil-Mor did not look too happy when you made good deal with TzHaar-Mej-Kol. TzHaar-Hur-Klag got mad when you did what TzHaar-Mej-Kol wanted. You need any more information, JalYt?");
+    @dillo_lurk_info;
+}
+if (%dillo_dialog_tzhaar_xil = ^dillo_mor_leader) {
+    ~chatnpc("<p,neutral>TzHaar-Ket-Jok does not seem to be happy. You were probably too nice to TzHaar-Xil-Mor. Making good change for TzHaar-Xil-Mor made TzHaar-Mej-Kol mad. You need any more information, JalYt?");
+    @dillo_lurk_info;
+}
+if (%dillo_dialog_tzhaar_ket = ^dillo_jok_captures) {
+    ~chatnpc("<p,neutral>TzHaar-Xil-Mor seemed to get mad when you made good deal with TzHaar-Ket-Jok. TzHaar-Mej-Kol did not like that you made TzHaar-Ket-Jok seem to be smartest. You need any more information, JalYt?");
+    @dillo_lurk_info;
+}
+~chatnpc("<p,neutral>As far as TzHaar-Ket-Lurk can tell, they seem to be happy. You need any more information, JalYt?");
+@dillo_lurk_info;
+
+// ---- TzHaar-Hur-Brekt ----
+[opnpc1,dillo_tzhaar_hur_brekt]
+if (%dillo_quest < ^dillo_quiz_passed | %dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_quest >= ^dillo_theatre) {
+    @dillo_brekt_work;
+}
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+@dillo_brekt_first;
+
+[label,dillo_brekt_first]
+switch_int (~p_choice4("Who are you?", 1, "Can you teach me magma mining?", 2, "What did you call me?", 3, "No, I'm fine, thanks.", 4)) {
+    case 1 : @dillo_brekt_who;
+    case 2 : @dillo_brekt_teach;
+    case 3 : @dillo_brekt_call_me;
+    case 4 : ~chatplayer("<p,neutral>No, I'm fine, thanks.");
+}
+
+[label,dillo_brekt_call_me]
+~chatplayer("<p,neutral>What did you call me?");
+~chatnpc("<p,neutral>Are you not JalYt-Ket?");
+def_int $choice = ~p_choice3("Why do you call me 'JalYt-Ket'?", 1, "I guess so...", 2, "No, I'm not!", 3);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I guess so...");
+    ~chatnpc("<p,neutral>Well, then. There is no problem.");
+    return;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>No, I'm not!");
+    ~chatnpc("<p,neutral>Whatever you say, JalYt!");
+    return;
+}
+~chatplayer("<p,neutral>Why do you call me 'JalYt-Ket'?");
+~chatnpc("<p,neutral>That what you are...you tough and strong, no?");
+~chatplayer("<p,neutral>Well, yes, I suppose I am...");
+~chatnpc("<p,neutral>Then you JalYt-Ket!");
+if (~p_choice2("What are you then?", 1, "Thanks for explaining it.", 2) = 2) {
+    ~chatplayer("<p,neutral>Thanks for explaining it.");
+    return;
+}
+~chatplayer("<p,neutral>What are you then?");
+~chatnpc("<p,neutral>I am TzHaar-Hur, one of the crafters for this city. We craft tools and sculptures, and carve homes for the TzHaar. There are also the wise TzHaar-Mej who guide us, the mighty TzHaar-Ket who guard us, and the swift TzHaar-Xil who hunt for our food.");
+
+[label,dillo_brekt_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>I am TzHaar-Hur-Brekt, one of finest TzHaar-Hur and also great play writer!");
+@dillo_brekt_about;
+
+[label,dillo_brekt_about]
+switch_int (~p_choice3("Did you say...play writer?", 1, "How come you're just standing around?", 2, "Oh, alright.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you say...play writer?");
+        ~chatnpc("<p,neutral>Yes, <~tzhaar_jalyt>. When I not work I write amazing plays for TzHaar. The best plays ever!");
+        ~chatplayer("<p,neutral>I didn't know the TzHaar did theatre...");
+        ~chatnpc("<p,neutral>We do not. All the other TzHaar think TzHaar-Hur-Brekt is crazy because I write theatre and poetry. Not good entertainment, they say. They want real violence like Fight Pit. But I think theatre can be good for TzHaar. You learn something and it is fun to watch.");
+        ~chatplayer("<p,neutral>I see. Well, good luck with that.");
+        ~chatnpc("<p,neutral>Thank you. Can TzHaar-Hur-Brekt be of further assistance?");
+        @dillo_brekt_first;
+    case 2 :
+        ~chatplayer("<p,neutral>How come you're just standing around here when everyone else is busy mining?");
+        ~chatnpc("<p,neutral>I am the miner trainer of the old TzHaar who come here. I just do not have much to do because TzHaar already know how to mine.");
+        @dillo_brekt_idle;
+    case 3 : ~chatplayer("<p,neutral>Oh, alright.");
+}
+
+[label,dillo_brekt_idle]
+switch_int (~p_choice3("Then maybe you could teach me magma mining?", 1, "That sounds rather pointless.", 2, "You have fun, then.", 3)) {
+    case 1 : @dillo_brekt_teach;
+    case 2 :
+        ~chatplayer("<p,neutral>That sounds rather pointless.");
+        ~chatnpc("<p,neutral>No! It is a great honour. It gives me time to work on my fantastic plays.");
+        ~chatplayer("<p,neutral>You are the only TzHaar I've ever met who has even mentioned TzHaar plays.");
+        ~chatnpc("<p,neutral>They are still fantastic and some day TzHaar will appreciate TzHaar-Hur-Brekt's work!");
+        @dillo_brekt_fantastic;
+    case 3 : ~chatplayer("<p,neutral>You have fun, then.");
+}
+
+[label,dillo_brekt_fantastic]
+switch_int (~p_choice2("Can you teach me magma mining?", 1, "I'm sure they will.", 2)) {
+    case 1 : @dillo_brekt_teach;
+    case 2 : ~chatplayer("<p,neutral>I'm sure they will.");
+}
+
+[label,dillo_brekt_teach]
+~chatplayer("<p,neutral>I've been told I have to learn how to safely mine through magma, and I also need access to your mines here to get some rocks for a repair. Maybe you could teach me?");
+~chatnpc("<p,neutral>TzHaar-Hur-Brekt is not teacher for JalYt. TzHaar-Hur-Brekt is teacher for TzHaar.");
+~chatplayer("<p,neutral>But you don't look very busy and one of the TzHaar guards told me I should come here to learn.");
+~chatnpc("<p,neutral>TzHaar-Ket are not in charge of who to train to mine, TzHaar-Hur-Brekt is, so TzHaar-Hur-Brekt decides who gets to learn.");
+@dillo_brekt_insist;
+
+[label,dillo_brekt_insist]
+switch_int (~p_choice3("But it's very important!", 1, "What if I pay you?", 2, "Fine, I'll go somewhere else.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>But it's very important! I need to learn so that I can enter the tunnels below the city and repair the damage caused by some big rodent. If I don't, the tunnels risk collapsing, destroying the TzHaar city!");
+        ~chatnpc("<p,neutral>That does sound important. Too important for a JalYt to do.");
+        ~chatplayer("<p,neutral>The entrance into the tunnels is too narrow for a TzHaar to get through, that's why they asked me to do it.");
+        ~chatnpc("<p,neutral>JalYt makes a good point. TzHaar-Hur-Brekt may be able to help you.");
+        ~chatplayer("<p,neutral>But of course you want something for your trouble...");
+        @dillo_brekt_favour;
+    case 2 :
+        ~chatplayer("<p,neutral>What if I pay you? I could probably scrape together some TokKul to make it worth your trouble.");
+        ~chatnpc("<p,neutral>By scrape, JalYt means to kill TzHaar for it?");
+        ~chatplayer("<p,neutral>Oh no! Not like that at all. But alright, if you don't want TokKul, maybe I can help you out with something?");
+        @dillo_brekt_favour;
+    case 3 : ~chatplayer("<p,neutral>Fine, I'll go somewhere else.");
+}
+
+[label,dillo_brekt_favour]
+~chatnpc("<p,neutral>Now that you mention it, TzHaar-Hur-Brekt could use JalYt's help.");
+~chatplayer("<p,neutral>Alright, what do you need? Four buckets and a piece of clay? Five iron ore and a rare feather from a long lost species of birds? Any dangerous beasts in trap-filled dungeons you need slaying?");
+~chatnpc("<p,neutral><~tzhaar_jalyt> is weird. No, TzHaar-Hur-Brekt needs JalYt to help convince other four TzHaar miners in here that theatre is good, and I need them to star in my play.");
+~chatplayer("<p,neutral>Hmm. And how do you suggest we go about doing that? Convincing ANYONE that theatre can be good is a challenge. I don't think convincing a TzHaar will be any easier.");
+~chatnpc("<p,neutral>JalYt thinks TzHaar-Hur-Brekt's play is stupid?");
+~chatplayer("<p,neutral>No! No! Not like that.");
+~chatnpc("<p,neutral>Good. First, JalYt and TzHaar-Hur-Brekt need to come up with good plot that suits other TzHaar miners. When they happy with plot, we give them roles.");
+~chatplayer("<p,neutral>Okay, so what is the plot of the story?");
+~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against TzHaar society. TokTz-Ket-Ek-Mack starts a wave of crime with murder of a JalYt. Then TokTz-Ket-Ek-Mack starts do more crime. Steals from other TzHaar, kills more JalYt, and attacks TzHaar in its own home. And it is never caught! It tells how life without TzHaar rules becomes chaotic and full of misery.");
+~chatplayer("<p,neutral>Doesn't sound too bad, I suppose. I'll see what I can do.");
+%dillo_quest = ^dillo_theatre;
+
+// A change the miners will not stand is taken back. STAND-IN: only the change that upset them goes,
+// no source for whether the earlier accepted ones stay.
+[label,dillo_brekt_work]
+~chatnpc("<p,neutral>How is work going, <~tzhaar_jalyt>?");
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_rich | %dillo_dialog_tzhaar_mej = ^dillo_kol_staged | %dillo_dialog_tzhaar_xil = ^dillo_mor_leader | %dillo_dialog_tzhaar_ket = ^dillo_jok_captures) {
+    ~chatplayer("<p,neutral>It was going well for a while, but I seem to have made some changes to the plot that were highly unpopular.");
+    ~chatnpc("<p,neutral>Okay, we will go back to last story that seemed accepted. TokTz-Ket-Ek-Mack only kills the JalYt in self defence, and it steals from and assaults TzHaar.");
+    ~chatplayer("<p,neutral>Alright, I will start working from there again.");
+    if (%dillo_dialog_tzhaar_hur = ^dillo_klag_rich) {
+        %dillo_dialog_tzhaar_hur = 0;
+    }
+    if (%dillo_dialog_tzhaar_mej = ^dillo_kol_staged) {
+        %dillo_dialog_tzhaar_mej = 0;
+    }
+    if (%dillo_dialog_tzhaar_xil = ^dillo_mor_leader) {
+        if (%dillo_dialog_plot >= ^dillo_plot_foiled) {
+            %dillo_dialog_tzhaar_xil = ^dillo_mor_criminal;
+        } else {
+            %dillo_dialog_tzhaar_xil = 0;
+        }
+    }
+    %dillo_dialog_tzhaar_ket = 0;
+    return;
+}
+if (%dillo_dialog_plot = ^dillo_plot_humans & %dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted & %dillo_dialog_tzhaar_mej = ^dillo_kol_aware & %dillo_dialog_tzhaar_xil = ^dillo_mor_criminal) {
+    ~chatplayer("<p,neutral>We're really getting somewhere now. The TzHaar who gets assaulted in its home should be a TzHaar-Hur. The rich TzHaar should be a TzHaar-Mej who is at least somewhat aware of what is going on but decides not to do anything about it for some reason. And the criminal is a TzHaar-Xil. I think we need to make just a few more changes before everyone is pleased now.");
+    ~chatnpc("<p,neutral>That is great news, <~tzhaar_jalyt>. What do you think we should do now?");
+    if (~p_choice2("We should decide an ending.", 1, "Nothing yet.", 2) = 2) {
+        ~chatplayer("<p,neutral>Nothing quite yet. I need to take care of some more things first.");
+        return;
+    }
+    ~chatplayer("<p,neutral>We should decide an ending.");
+    @dillo_brekt_ending;
+}
+if (%dillo_dialog_plot = ^dillo_plot_joint | %dillo_dialog_plot = ^dillo_plot_killed) {
+    ~chatplayer("<p,neutral>It was going well for a while, but I seem to have made some changes to the plot that were highly unpopular.");
+    ~chatnpc("<p,neutral>Okay, what do you think we should do?");
+    if (~p_choice2("We should change the plot.", 1, "I don't know.", 2) = 2) {
+        ~chatplayer("<p,neutral>I don't know, sorry. I will have to give it some thought.");
+        return;
+    }
+    @dillo_brekt_rethink;
+}
+if (%dillo_dialog_plot >= ^dillo_plot_foiled) {
+    switch_int (~p_choice4("What is the plot?", 1, "We should change the ending.", 2, "They are all happy with the plot.", 3, "I've still got some stuff to do.", 4)) {
+        case 1 : @dillo_brekt_tale;
+        case 2 : @dillo_brekt_rethink;
+        case 3 : @dillo_brekt_happy;
+        case 4 : ~chatplayer("<p,neutral>I've still got some stuff to do.");
+    }
+    return;
+}
+switch_int (~p_choice4("What is the plot?", 1, "We should change the plot.", 2, "They are all happy with the plot.", 3, "I've still got some stuff to do.", 4)) {
+    case 1 : @dillo_brekt_tale;
+    case 2 : @dillo_brekt_change;
+    case 3 : @dillo_brekt_happy;
+    case 4 : ~chatplayer("<p,neutral>I've still got some stuff to do.");
+}
+
+[label,dillo_brekt_rethink]
+~chatplayer("<p,neutral>I think the ending could do with some changes.");
+@dillo_brekt_ending;
+
+[label,dillo_brekt_ending]
+~chatnpc("<p,neutral>Hmm. What do you suggest, <~tzhaar_jalyt>?");
+switch_int (~p_choice4("The criminal's plans are foiled.", 1, "The criminal gets caught through joint efforts.", 2, "The criminal is killed.", 3, "Nevermind.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I think it would be a bad idea to let one TzHaar completely outsmart all others. It doesn't have to get caught, but what if its plans are at least foiled?");
+        ~chatnpc("<p,neutral>Good idea, <~tzhaar_jalyt>. That is better than first idea.");
+        %dillo_dialog_plot = ^dillo_plot_foiled;
+    case 2 :
+        ~chatplayer("<p,neutral>I don't think it would be too good to have one TzHaar outsmart all the rest. What if the others work together and eventually capture the criminal through joint efforts?");
+        ~chatnpc("<p,neutral>Yes, very good idea. It shows how TzHaar are strong when we work together.");
+        %dillo_dialog_plot = ^dillo_plot_joint;
+    case 3 :
+        ~chatplayer("<p,neutral>I don't think it's good that one TzHaar outsmarts all the others and gets away with it flawlessly. I think such severe actions deserve a severe punishment, so it should get caught and killed.");
+        ~chatnpc("<p,neutral>Hmm. I am not sure, but I can give it a try.");
+        %dillo_dialog_plot = ^dillo_plot_killed;
+    case 4 : ~chatplayer("<p,neutral>Nevermind, I've got nothing.");
+}
+
+[label,dillo_brekt_tale]
+~chatplayer("<p,neutral>What is the current plot of the story?");
+switch_int (%dillo_dialog_plot) {
+    case ^dillo_plot_robs : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against TzHaar society. It starts with TokTz-Ket-Ek-Mack starts a wave of crime by robbing a JalYt. Then TokTz-Ket-Ek-Mack starts do more crime. It steals from more JalYt and even TzHaar, and then breaks into home of another TzHaar. And it is never caught! No one dies but it shows how chaotic life in TzHaar city can be without rules.");
+    case ^dillo_plot_humans : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against TzHaar society. It starts with TokTz-Ket-Ek-Mack attacked by JalYt and kills JalYt in self defence. TokTz-Ket-Ek-Mack likes the feeling and starts do more crime. Steals from other TzHaar, kills another JalYt attacker, and then breaks into home and assaults another TzHaar. And it is never caught! It shows how a TzHaar can spiral downwards if it lacks rules and discipline.");
+    case ^dillo_plot_only_humans : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against society. TokTz-Ket-Ek-Mack starts a wave of crime with murder of a JalYt. Then TokTz-Ket-Ek-Mack starts do more crime. Steals from and kills more JalYt, and leaves TzHaar city to break into homes of other JalYt. And it is never caught! It shows how TzHaar must have rules and live peacefully so that other races don't get harmed.");
+    case ^dillo_plot_no_humans : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against TzHaar society. TokTz-Ket-Ek-Mack starts a wave of crime with murder of one of its own kind. Then TokTz-Ket-Ek-Mack starts do more crime. It steals from and kills more TzHaar, and attacks TzHaar in its own home. And it is never caught! It tells how life without TzHaar rules becomes chaotic and full of misery.");
+    case ^dillo_plot_foiled : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar-Xil casually called TokTz-Ket-Ek-Mack who has turned against TzHaar society. It starts with TokTz-Ket-Ek-Mack attacked by JalYt and kills JalYt in self defence. TokTz-Ket-Ek-Mack likes the feeling and starts do more crime. Steals from a TzHaar-Mej, kills another JalYt attacker, and then breaks into home and assaults a TzHaar-Hur. However, TokTz-Ket-Ek-Mack's plans always end up foiled by various TzHaar.");
+    case ^dillo_plot_joint : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar-Xil casually called TokTz-Ket-Ek-Mack who has turned against TzHaar society. It starts with TokTz-Ket-Ek-Mack attacked by JalYt and kills JalYt in self defence. TokTz-Ket-Ek-Mack likes the feeling and starts do more crime. Steals from a TzHaar-Mej, kills another JalYt attacker, and then breaks into home and assaults a TzHaar-Hur. But, eventually, TokTz-Ket-Ek-Mack is caught through joint efforts of the city's TzHaar.");
+    case ^dillo_plot_killed : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar-Xil casually called TokTz-Ket-Ek-Mack who has turned against TzHaar society. It starts with TokTz-Ket-Ek-Mack attacked by JalYt and kills JalYt in self defence. TokTz-Ket-Ek-Mack likes the feeling and starts do more crime. Steals from a TzHaar-Mej, kills another JalYt attacker, and then breaks into home and assaults a TzHaar-Hur. But, eventually, TokTz-Ket-Ek-Mack is killed for its crimes.");
+    case default : ~chatnpc("<p,neutral>It is a dramatic tale of a TzHaar called TokTz-Ket-Ek-Mack who has turned against TzHaar society. TokTz-Ket-Ek-Mack starts a wave of crime with murder of a JalYt. Then TokTz-Ket-Ek-Mack starts do more crime. Steals from other TzHaar, kills more JalYt, and attacks TzHaar in its own home. And it is never caught! It tells how life without TzHaar rules becomes chaotic and full of misery.");
+}
+
+[proc,dillo_clear_miners]
+%dillo_dialog_tzhaar_hur = 0;
+%dillo_dialog_tzhaar_mej = 0;
+%dillo_dialog_tzhaar_xil = 0;
+%dillo_dialog_tzhaar_ket = 0;
+
+[label,dillo_brekt_change]
+~chatplayer("<p,neutral>I think the plot could do with some changes.");
+~chatnpc("<p,neutral>Hmm. What do you suggest, <~tzhaar_jalyt>?");
+switch_int (~p_choice5("No one gets killed, he merely robs.", 1, "A strong human defeats him.", 2, "The humans started it.", 3, "It only steals from and assaults humans.", 4, "No humans are involved.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I don't think anyone should get killed. All the villain should do is rob or the play might send across the wrong signals.");
+        ~chatnpc("<p,neutral>Hmm. But that would be very little action. I guess JalYt has a point, though. Fine, TokTz-Ket-Ek-Mack only robs. No one gets killed.");
+        %dillo_dialog_plot = ^dillo_plot_robs;
+        ~dillo_clear_miners;
+    case 2 :
+        ~chatplayer("<p,neutral>How about this? The second human this evil TzHaar attacks is a strong warrior. It could be someone who's been training with the Void Knights for months! Anyway, so the TzHaar attacks another human and the human pulls out an abyssal whip and defeats the TzHaar.");
+        ~chatnpc("<p,neutral>That is a horrible idea! TzHaar are much too powerful for JalYt. Especially for Void Knight products!");
+        ~chatplayer("<p,neutral>What? Have you been outside of the mines recently? Humans are very capable fighters.");
+        ~chatnpc("<p,neutral>No! Horrible idea!");
+    case 3 :
+        ~chatplayer("<p,neutral>Maybe unprovoked violence from a TzHaar isn't the best way to start the story. What if the humans who get killed were killed in self defence? Then this first kill could spark a hunger in the TzHaar, which drives him to commit more crimes.");
+        ~chatnpc("<p,neutral>Not bad idea, <~tzhaar_jalyt>. TzHaar always have been peaceful. We only fight on equal terms or self defence. Yes, TzHaar-Hur-Brekt likes idea.");
+        %dillo_dialog_plot = ^dillo_plot_humans;
+        ~dillo_clear_miners;
+    case 4 :
+        ~chatplayer("<p,neutral>It may not be a good idea to pit the TzHaar directly against each other. What if the crimes are only directed at humans? The play could show how the TzHaar act together to stop the criminal in order to keep the peace with the other races.");
+        ~chatnpc("<p,neutral>Hmm. Not really what TzHaar-Hur-Brekt had in mind, but it could work. Yes, that change okay.");
+        %dillo_dialog_plot = ^dillo_plot_only_humans;
+        ~dillo_clear_miners;
+    case 5 :
+        ~chatplayer("<p,neutral>I think the TzHaar would find it more interesting if it was only about them and didn't have any humans involved.");
+        ~chatnpc("<p,neutral>JalYt makes good point. Only TzHaar are involved.");
+        %dillo_dialog_plot = ^dillo_plot_no_humans;
+        ~dillo_clear_miners;
+}
+
+[label,dillo_brekt_happy]
+~chatplayer("<p,neutral>I've got good news, TzHaar-Hur-Brekt. All the miners are happy with the plot now, so we can move on and start handing out the roles.");
+if (%dillo_dialog_plot = ^dillo_plot_foiled & %dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted & %dillo_dialog_tzhaar_mej = ^dillo_kol_aware & %dillo_dialog_tzhaar_xil = ^dillo_mor_occasionally) {
+    ~chatnpc("<p,neutral>That is great! Then you can start to give out roles.");
+    ~chatplayer("<p,neutral>What are the roles?");
+    ~chatnpc("<p,neutral>The first character is TokTz-Ket-Ek-Mack, the TzHaar-Xil criminal. The second character is KetKul-Schmul, the rich TzHaar-Mej who gets robbed by TokTz-Ket-Ek-Mack. The third character is JalYt-Jenny, the JalYt who gets killed in self defence. The fourth character is the TzHaar-Hur who gets assaulted in its home.");
+    %dillo_quest = ^dillo_plot_agreed;
+    ~chatplayer("<p,neutral>Alright, I'll get back to work then.");
+    return;
+}
+if (%dillo_dialog_plot = ^dillo_plot_foiled) {
+    ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>TzHaar-Xil-Mor does not like it! It is bad entertainment and bad for TzHaar!");
+    ~chatnpc("<p,neutral>Hmph! They are not happy with it at all! TzHaar-Hur-Brekt will not help you unless you convince them.");
+    return;
+}
+~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>I am not happy! Plot is horrible!");
+~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>TzHaar-Xil-Mor does not like it! It is bad entertainment and bad for TzHaar!");
+~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is not truth! JalYt cannot be trusted even with this.");
+~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>No, it is a bad story. TzHaar-Hur-Klag does not like.");
+~chatnpc("<p,neutral>Hmph! They are not happy with it at all! TzHaar-Hur-Brekt will not help you unless you convince them.");
+
+// Telling a miner the plot: each of the four answers. STAND-IN: the endings' spiels are listed
+// under Xil-Mor alone, used for all four; there is none for the killed ending.
+[label,dillo_tell_plot]
+switch_int (%dillo_dialog_plot) {
+    case ^dillo_plot_killed : return;
+    case ^dillo_plot_robs :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. Its crime wave starts when a human visits the TzHaar city and TokTz-Ket-Ek-Mack robs him. It continues to rob humans but also other TzHaar, and even assaults TzHaar in their homes, but it never gets caught. Nobody is killed in the story, but it still shows how bad life would be if there weren't for the rules the TzHaar follow. So what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>That's terrible! No TzHaar-Ket would ever let any other TzHaar do such things and risk our peace. Even if it only steals. TzHaar would not be trusted anymore.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>Such an unbalanced society cannot possibly be the result of a TzHaar-Mej's organisation, regardless of whether JalYt dies or not.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>Pathetic! The TzHaar-Xil would never allow themselves to be pushed around like that. Especially not by a coward who cannot even finish the hunt.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>That is in no way an accurate depiction of TzHaar society. A TzHaar-Hur would have no place in it at all.");
+        ~chatplayer("<p,neutral>Hmm. I guess I need to talk to TzHaar-Hur-Brekt about some changes, then.");
+    case ^dillo_plot_humans :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. It all starts when a human visitor attacks it and it kills the human in self-defence. This triggers a spark in TokTz-Ket-Ek-Mack, and it likes the rush. It starts stealing from other TzHaar, kills another human in self-defence, and assaults a TzHaar in its home, yet it never gets caught. The play is meant to show how chaotic life would be if the TzHaar didn't follow their rules. So, what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>Hm. It is far from good, but it is better than before. At least it does not kill JalYt unprovoked.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>TzHaar-Mej-Kol agrees with TzHaar-Ket-Jok. It is still horrible because no TzHaar-Mej would be part of such unorganised society, but at least our peace with other races is not broken.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>I can understand why TokTz-Ket-Ek-Mack would not tolerate JalYt like that. TzHaar-Xil-Mor would do the same! But it is still not really good.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>It disgusts me! That is in no way an accurate depiction of TzHaar society. A TzHaar-Hur would have no place in it at all.");
+        ~chatplayer("<p,neutral>Alright, we're getting somewhere now. Most of you seem to be willing to at least work with this. I can probably make some small adjustments and even TzHaar-Hur-Klag will be satisfied.");
+    case ^dillo_plot_only_humans :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. It all starts when TokTz-Ket-Ek-Mack kills a human visitor to the TzHaar city. This gives it a rush and it likes the feeling. It kills, steals from and assaults several other humans throughout the story, but is never caught. It shows how out of control the TzHaar could go if it weren't for the rules. So what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>Awful! No TzHaar-Ket would ever let any other TzHaar attack other races unprovoked and break our peace.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>Horrible! Such an unbalanced society cannot possibly be the result of a TzHaar-Mej's organisation.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>Too little TzHaar involved, but better than first story.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>It disgusts me! That is in no way an accurate depiction of TzHaar society. A TzHaar-Hur would have no place in it at all.");
+        ~chatplayer("<p,neutral>Hmmm. If only TzHaar-Xil-Mor is willing to work with this, I probably need to talk some more to TzHaar-Hur-Brekt about it.");
+    case ^dillo_plot_no_humans :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. Its crime wave starts when it kills another TzHaar, and then the events escalate from there. TokTz-Ket-Ek-Mack starts stealing from, killing, and assaulting TzHaar in their homes, but never gets caught. The play is meant to show how chaotic life would be if the TzHaar didn't follow their rules. So, what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>At least peace with other races is not broken, but TzHaar-Ket should still catch criminal.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is horrible! A TzHaar-Mej would never allow such unbalance to happen in TzHaar society.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>Good with no JalYt and focus is on TzHaar, but a TzHaar-Xil would never be pushed around like that.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>It disgusts me! That is in no way an accurate depiction of TzHaar society. A TzHaar-Hur would have no place in it at all.");
+        ~chatplayer("<p,neutral>TzHaar-Ket-Jok and TzHaar-Xil-Mor seem to be able to at least work with me on this story, but that's not enough. I need to talk to TzHaar-Hur-Brekt again.");
+    case ^dillo_plot_foiled :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar-Xil called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. It all starts when a human visitor attacks it and it kills the human in self-defence. This triggers a spark in TokTz-Ket-Ek-Mack, and it like the rush. It steals from a TzHaar-Mej, kills another human in self-defence, and assaults a TzHaar-Hur in its home. However, the actual goals of the TzHaar-Xil's plans are constantly being foiled. So, what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>Yes, TzHaar-Ket-Jok likes that.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>TzHaar-Mej-Kol is also okay with story.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>TzHaar-Xil-Mor is not entirely pleased with TzHaar-Xil's plans always getting foiled. Makes TzHaar-Xil look stupid.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>TzHaar-Hur-Klag likes it.");
+        ~chatplayer("<p,neutral>Okay, everyone except for TzHaar-Xil-Mor seems entirely pleased with this story. I can work with that.");
+    case ^dillo_plot_joint :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt and I have made some changes, and the story is now about a TzHaar-Xil called TokTz-Ket-Ek-Mack who has gone against the TzHaar society and becomes a criminal. It all starts when a human visitor attacks it and it kills the human in self-defence. This triggers a spark in TokTz-Ket-Ek-Mack, and it likes the rush. It steals from a TzHaar-Mej, kills another human in self-defence, and assaults a TzHaar-Hur in its home. But, eventually it is caught through joint efforts of the other TzHaar in the city. So, what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>TzHaar-Ket-Jok think it is pretty good.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is horrible! TzHaar should not work together like that, we have specific caste roles that we should follow.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>That story makes TzHaar-Xil look like it does not know what it is doing! TzHaar-Xil's purpose is stealth and hunt and we are good at it.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>Well, TzHaar-Hur-Klag think it is good.");
+        ~chatplayer("<p,neutral>Hmm. Only TzHaar-Ket-Jok and TzHaar-Hur-Klag seems to like this idea. I should talk to TzHaar-Hur-Brekt again.");
+    case default :
+        ~chatplayer("<p,neutral>The story TzHaar-Hur-Brekt has written is about a TzHaar called TokTz-Ket-Ek-Mack who has gone against TzHaar society and becomes a criminal. Its crime wave starts when a human visits the TzHaar city and ends up killed, and then the events escalate from there. TokTz-Ket-Ek-Mack starts stealing from other TzHaar, kills another human visitor, and even assaults TzHaar in their homes. This smart criminal always manages to evade the arm of the law and never gets caught. The play is meant to show how chaotic life would be if the TzHaar didn't follow their rules. So, what do you think about it?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>Awful! No TzHaar-Ket would ever let any other TzHaar attack other races unprovoked and break our peace.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>Horrible! Such an unbalanced society cannot possibly be the result of a TzHaar-Mej's organisation.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>Pathetic! The TzHaar-Xil would never allow themselves to be pushed around like that!");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>It disgusts me! That is in no way an accurate depiction of TzHaar society. A TzHaar-Hur would have no place in it at all.");
+        ~chatplayer("<p,neutral>Hmm. I guess I need to talk to TzHaar-Hur-Brekt about some changes, then.");
+}
+
+// ---- TzHaar-Hur-Klag ----
+[opnpc1,dillo_tzhaar_hur_klag]
+if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_dialog_tzhaar_mej = ^dillo_kol_staged) {
+    ~chatnpc("<p,neutral>The TzHaar-Mej already thinks they are better than all other TzHaar. This play is an insult! I will not discuss until it is changed.");
+    ~chatplayer("<p,neutral>Hmm. I'll talk to TzHaar-Hur-Brekt and see what I can do.");
+    return;
+}
+if (%dillo_dialog_plot = ^dillo_plot_original) {
+    ~chatnpc("<p,neutral>What you want, <~tzhaar_jalyt>? I heard you agreed to help TzHaar-Hur-Brekt set up a play.");
+} else {
+    ~chatnpc("<p,neutral>What you want, <~tzhaar_jalyt>?");
+}
+@dillo_klag_menu;
+
+[label,dillo_klag_menu]
+switch_int (~p_choice4("Why don't you like theatre?", 1, "Let me tell you all about the plot.", 2, "How can I make the story better?", 3, "Nevermind.", 4)) {
+    case 1 : @dillo_klag_theatre;
+    case 2 : @dillo_tell_plot;
+    case 3 : @dillo_klag_better;
+    case 4 : ~chatplayer("<p,neutral>Nevermind.");
+}
+
+[label,dillo_klag_theatre]
+~chatplayer("<p,neutral>Why don't you like theatre?");
+~chatnpc("<p,neutral>It is based on fantasy and applied with fantasy. Not real issues or real challenges. It is pointless to TzHaar.");
+~chatplayer("<p,neutral>But something good can always come out of it. A play could very well take up real issues and demonstrate them in a safe and educational way.");
+~chatnpc("<p,neutral>TzHaar-Hur-Klag does not see how that could happen. No TzHaar caste is made for theatre. Was there anything else?");
+@dillo_klag_menu;
+
+[label,dillo_klag_better]
+if (%dillo_dialog_plot ! ^dillo_plot_humans & %dillo_dialog_plot < ^dillo_plot_foiled) {
+    ~chatplayer("<p,neutral>I should probably try to find an overall storyline that more of them are at least somewhat comfortable with before I start trying to make small changes.");
+    return;
+}
+~chatplayer("<p,neutral>How can I make the story better for you?");
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_rich) {
+    ~chatnpc("<p,neutral>But the story is really good now.");
+    if (~p_choice2("I want to change it anyway.", 1, "Nevermind, then.", 2) = 1) {
+        @dillo_klag_changes;
+    }
+    ~chatplayer("<p,neutral>Nevermind, then.");
+    ~chatnpc("<p,neutral>Good. That was it?");
+    @dillo_klag_menu;
+}
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted) {
+    ~chatnpc("<p,neutral>But JalYt has already made change.");
+    if (~p_choice2("I want to change it again.", 1, "Nevermind, then.", 2) = 1) {
+        @dillo_klag_changes;
+    }
+    ~chatplayer("<p,neutral>Nevermind, then.");
+    ~chatnpc("<p,neutral>Good. That was it?");
+    @dillo_klag_menu;
+}
+~chatnpc("<p,neutral>There are not even any TzHaar-Hur in play! Make that happen first.");
+@dillo_klag_changes;
+
+[label,dillo_klag_changes]
+switch_int (~p_choice3("Rich TzHaar-Hur uncovers criminal TzHaar.", 1, "TzHaar who gets assaulted in its home is TzHaar-Hur.", 2, "I don't know how to.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if the rich character in the story is a TzHaar-Hur? When the criminal robs it, it discovers its identity and uncovers its reign of terror.");
+        ~chatnpc("<p,neutral>That shows TzHaar-Hur is both successful and intelligent. Good idea, <~tzhaar_jalyt>.");
+        %dillo_dialog_tzhaar_hur = ^dillo_klag_rich;
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>As if TzHaar-Hur-Klag has not been fed enough power as it is!");
+        ~chatnpc("<p,neutral>You are just mad because TzHaar-Hur are more intelligent than TzHaar-Mej! Get over it!");
+        ~chatplayer("<p,neutral>Hmm. Maybe this wasn't too good after all.");
+        ~chatnpc("<p,neutral>Do not mind TzHaar-Mej-Kol, it is never pleased unless it gets exactly what it wants. Now, was there anything else?");
+        @dillo_klag_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>So you want one of the characters to be a TzHaar-Hur? How about the TzHaar who gets assaulted in its home? It could have been because the criminal wanted to get its hands on the TzHaar-Hur's fine creations.");
+        ~chatnpc("<p,neutral>Not happy about TzHaar-Hur to be portrayed as weak, but it is good that we get recognised for our work. Anything else?");
+        %dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted;
+        @dillo_klag_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>I don't know how to.");
+        ~chatnpc("<p,neutral>Fine. That is it, then?");
+        @dillo_klag_menu;
+}
+
+// ---- TzHaar-Mej-Kol ----
+[opnpc1,tzhaar_mej_kol]
+if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_rich | %dillo_dialog_tzhaar_xil = ^dillo_mor_leader) {
+    ~chatnpc("<p,neutral>The play is horrible! TzHaar-Mej-Kol refuse to even discuss it unless JalYt change it right now!");
+    ~chatplayer("<p,neutral>Hmm. I'll talk to TzHaar-Hur-Brekt and see what I can do.");
+    return;
+}
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+@dillo_kol_menu;
+
+[label,dillo_kol_menu]
+switch_int (~p_choice4("Why don't you like theatre?", 1, "Let me tell you all about the plot.", 2, "How can I make the story better?", 3, "No, thanks.", 4)) {
+    case 1 : @dillo_kol_theatre;
+    case 2 : @dillo_tell_plot;
+    case 3 : @dillo_kol_better;
+    case 4 : ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[label,dillo_kol_theatre]
+~chatplayer("<p,neutral>Why don't you like theatre?");
+~chatnpc("<p,neutral>Because it is a distraction to TzHaar. Each caste has its own duties, theatre is not one of them.");
+~chatplayer("<p,neutral>But as far as I understand, mining isn't part of your caste role, either?");
+~chatnpc("<p,neutral>No, but TzHaar-Hur mine and other TzHaar are not distracted by it so it does not hurt if old TzHaar do it when they are too old to fulfil their caste duties. Was there anything else you wanted?");
+@dillo_kol_menu;
+
+[label,dillo_kol_better]
+if (%dillo_dialog_plot ! ^dillo_plot_humans & %dillo_dialog_plot < ^dillo_plot_foiled) {
+    ~chatplayer("<p,neutral>I should probably try to find an overall storyline that more of them are at least somewhat comfortable with before I start trying to make small changes.");
+    return;
+}
+~chatplayer("<p,neutral>How can I make the story better for you?");
+if (%dillo_dialog_tzhaar_mej = ^dillo_kol_aware) {
+    ~chatnpc("<p,neutral>TzHaar-Mej-Kol already think story is good, why does JalYt want to change?");
+    if (~p_choice2("Sorry, but we must change it.", 1, "Okay, no more changes.", 2) = 1) {
+        @dillo_kol_changes;
+    }
+    ~chatplayer("<p,neutral>Okay, no more changes.");
+    ~chatnpc("<p,neutral>Good. JalYt wants anything else?");
+    @dillo_kol_menu;
+}
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted) {
+    ~chatnpc("<p,neutral>If one TzHaar in play can be a TzHaar-Hur, then one should also be TzHaar-Mej.");
+    @dillo_kol_cast;
+}
+~chatnpc("<p,neutral>TzHaar-Mej-Kol is not play writer, you think of something.");
+@dillo_kol_changes;
+
+[label,dillo_kol_cast]
+switch_int (~p_choice3("One is a TzHaar-Mej who is unaware of who the criminal is.", 1, "One is a TzHaar-Mej who is aware of the situation.", 2, "I can't think of anything.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if one of the characters is a TzHaar-Mej, but, even though it is an organiser and leader, it is not sure of who the criminal is?");
+        ~chatnpc("<p,neutral>I have already told you, a TzHaar-Mej would never let TzHaar society go out of control like that.");
+        ~chatplayer("<p,neutral>Alright, I'll see if I can think of something else.");
+        ~chatnpc("<p,neutral>That is good. Did you want anything else?");
+        @dillo_kol_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What if one of the characters is a TzHaar-Mej who is aware of the whole situation, even who the criminal is, but for some reason keeps it to himself?");
+        ~chatnpc("<p,neutral>Hmm. As a test, maybe? Yes, TzHaar-Mej-Kol is fine with that.");
+        %dillo_dialog_tzhaar_mej = ^dillo_kol_aware;
+        ~chatplayer("<p,neutral>Thank you. We're getting somewhere now.");
+        ~chatnpc("<p,neutral>Yes. Anything else?");
+        @dillo_kol_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>I can't think of anything.");
+        ~chatnpc("<p,neutral>I figured. Is JalYt done now or is there anything else?");
+        @dillo_kol_menu;
+}
+
+[label,dillo_kol_changes]
+switch_int (~p_choice3("It was a plot staged by a TzHaar-Mej.", 1, "It was all staged by an evil TzHaar-Xil.", 2, "I can't think of anything.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if the whole thing was just a plot staged by a mastermind TzHaar-Mej who wanted to test the loyalty of the local TzHaar?");
+        ~chatnpc("<p,neutral>Yes, TzHaar-Mej-Kol is very happy with that idea. Good work, JalYt.");
+        %dillo_dialog_tzhaar_mej = ^dillo_kol_staged;
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>That is NOT good work! TzHaar-Mej cannot control everything!");
+        ~chatnpc("<p,neutral>This is not everything! We are very capable of our duties, and we stick to them, unlike you TzHaar-Hur!");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>TzHaar-Hur are very good at craft weapons! TzHaar-Mej need to learn its place.");
+        ~chatnpc("<p,neutral>You do not know what you talk about, either of you! Now, was there anything else you wanted, JalYt?");
+        @dillo_kol_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What if all the crimes are planned by an evil TzHaar-Xil and the TzHaar-Mej are unaware of it because the TzHaar-Xil has been a good TzHaar up until this point?");
+        ~chatnpc("<p,neutral>Not a good idea. TzHaar-Xil are kept very much in check by TzHaar-Mej. We have had years of experience how to keep them under control and they could not do anything like that without the TzHaar-Mej know about it.");
+        ~chatplayer("<p,neutral>Hmm. Fine, I will see if I can think of something else.");
+        ~chatnpc("<p,neutral>That is good. Did you want any more of TzHaar-Mej's valuable advice?");
+        @dillo_kol_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>I can't think of anything.");
+        ~chatnpc("<p,neutral>I figured. Is JalYt done now or is there anything else?");
+        @dillo_kol_menu;
+}
+
+// ---- TzHaar-Xil-Mor ----
+[opnpc1,tzhaar_xil_mor]
+if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_dialog_tzhaar_ket = ^dillo_jok_captures) {
+    ~chatnpc("<p,neutral>This play is disgusting! TzHaar-Xil-Mor did not think it could be worse than TzHaar-Hur-Brekt's first idea, but you have proven me wrong.");
+    ~chatplayer("<p,neutral>Hmm. I'll talk to TzHaar-Hur-Brekt and see what I can do.");
+    return;
+}
+~chatnpc("<p,neutral>What do you want, <~tzhaar_jalyt>?");
+@dillo_mor_menu;
+
+[label,dillo_mor_menu]
+switch_int (~p_choice4("Why don't you like theatre?", 1, "Let me tell you all about the plot.", 2, "How can I make the story better?", 3, "Nevermind.", 4)) {
+    case 1 : @dillo_mor_theatre;
+    case 2 : @dillo_tell_plot;
+    case 3 : @dillo_mor_better;
+    case 4 : ~chatplayer("<p,neutral>Nevermind.");
+}
+
+[label,dillo_mor_theatre]
+~chatplayer("<p,neutral>Why don't you like theatre?");
+~chatnpc("<p,neutral>Because it is stupid and not good! Fight Pit, that is good.");
+~chatplayer("<p,neutral>What is it that makes the Fight Pit exciting?");
+~chatnpc("<p,neutral>Because different opponents' different skills to hunt down their prey makes it fun to watch. And it is made for TzHaar-Xil. Theatre is made for no one. Anything else you want to know?");
+@dillo_mor_menu;
+
+[label,dillo_mor_better]
+if (%dillo_dialog_plot ! ^dillo_plot_humans & %dillo_dialog_plot < ^dillo_plot_foiled) {
+    ~chatplayer("<p,neutral>I should probably try to find an overall storyline that more of them are at least somewhat comfortable with before I start trying to make small changes.");
+    return;
+}
+~chatplayer("<p,neutral>How can I make the story better for you?");
+if (%dillo_dialog_plot = ^dillo_plot_foiled & %dillo_dialog_tzhaar_xil ! ^dillo_mor_occasionally) {
+    if (%dillo_dialog_tzhaar_xil = ^dillo_mor_leader) {
+        ~chatnpc("<p,neutral>Stupid JalYt, you already made change!");
+        if (~p_choice2("I have to make another one.", 1, "Fine, I don't have to change more.", 2) = 1) {
+            @dillo_mor_fails;
+        }
+        ~chatplayer("<p,neutral>Fine, I don't have to change more.");
+        ~chatnpc("<p,neutral>Good. Anything else?");
+        @dillo_mor_menu;
+    }
+    ~chatnpc("<p,neutral>Now everything TzHaar-Xil does fails, that is not good!");
+    @dillo_mor_fails;
+}
+if (%dillo_dialog_tzhaar_xil > 0) {
+    ~chatnpc("<p,neutral>Stupid JalYt, you already made change! TokTz-Ket-Ek-Mack is TzHaar-Xil now. That is good.");
+    ~chatplayer("<p,neutral>Oh yeah, I'd already talked to you about that.");
+    ~chatnpc("<p,neutral>Yes, you had. Anything else?");
+    @dillo_mor_menu;
+}
+if (%dillo_dialog_tzhaar_hur = ^dillo_klag_assaulted & %dillo_dialog_tzhaar_mej = ^dillo_kol_aware) {
+    ~chatnpc("<p,neutral>If there is a TzHaar-Hur and TzHaar-Mej in play, there should also be a TzHaar-Xil!");
+    @dillo_mor_cast;
+}
+~chatnpc("<p,neutral>You could show how great TzHaar-Xil are, that we are not just weak version of TzHaar-Ket.");
+@dillo_mor_changes;
+
+[label,dillo_mor_cast]
+switch_int (~p_choice2("The criminal could be a TzHaar-Xil.", 1, "No, sorry.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if we make the smart and stealthy criminal a TzHaar-Xil?");
+        ~chatnpc("<p,neutral>Yes, that would be good. Shows that TzHaar-Xil are not to be underestimated and taken for granted.");
+        %dillo_dialog_tzhaar_xil = ^dillo_mor_criminal;
+        ~chatplayer("<p,neutral>Alright, that's great. We're really getting somewhere now. I should talk to TzHaar-Hur-Brekt about this.");
+    case 2 :
+        ~chatplayer("<p,neutral>No, sorry, but I don't think there is room for a TzHaar-Xil among the characters.");
+        ~chatnpc("<p,neutral>That is unfair! If there is no more you want, leave!");
+        @dillo_mor_menu;
+}
+
+[label,dillo_mor_changes]
+switch_int (~p_choice3("The criminal is a TzHaar-Xil who becomes military leader.", 1, "The criminal is a TzHaar-Ket.", 2, "I can't think of anything good.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if the criminal is a TzHaar-Xil who does what it does to prove their superiority? As a result, the TzHaar-Xil could be recognised as the military leaders of the TzHaar.");
+        ~chatnpc("<p,neutral>That is really good idea, <~tzhaar_jalyt>. Finally a good reason for theatre.");
+        %dillo_dialog_tzhaar_xil = ^dillo_mor_leader;
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>This play just gets worse and worse.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is horrible!");
+        ~chatplayer("<p,neutral>Glad I could be of help, but the others don't seem too happy about this.");
+        ~chatnpc("<p,neutral>Do not mind them. Anything else you want?");
+        @dillo_mor_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What if the criminal is a TzHaar-Ket? It would show that they don't have as much self-control as they'd like to think.");
+        ~chatnpc("<p,neutral>No, that is bad idea. The criminal is smart not to get caught, a TzHaar-Ket is not!");
+        ~chatplayer("<p,neutral>Oh. Well, I will try to think of something else, then.");
+        ~chatnpc("<p,neutral>Good. Anything else you want to bother TzHaar-Xil-Mor with?");
+        @dillo_mor_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>Sorry, but I can't think of anything to fix that.");
+        ~chatnpc("<p,neutral>Fine. That is it?");
+        @dillo_mor_menu;
+}
+
+[label,dillo_mor_fails]
+switch_int (~p_choice3("The criminal becomes a military leader.", 1, "The plans aren't always foiled.", 2, "I can't think of anything to fix that.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if the criminal is a TzHaar-Xil who does what it does to prove their superiority? As a result, the TzHaar-Xil could be recognised as the military leaders of the TzHaar.");
+        ~chatnpc("<p,neutral>That is really good idea, <~tzhaar_jalyt>. Finally a good reason for theatre.");
+        %dillo_dialog_tzhaar_xil = ^dillo_mor_leader;
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>This play just gets worse and worse.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is horrible!");
+        ~chatplayer("<p,neutral>Glad I could be of help, but the others don't seem too happy about this.");
+        ~chatnpc("<p,neutral>Do not mind them. Anything else you want?");
+        @dillo_mor_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What if the criminal's plans are just occasionally foiled? It would still gain from it.");
+        ~chatnpc("<p,neutral>Yes, that would be good.");
+        %dillo_dialog_tzhaar_xil = ^dillo_mor_occasionally;
+        ~chatplayer("<p,neutral>Alright, that's great. Everyone seems to be happy with the story now, so I should talk to TzHaar-Hur-Brekt.");
+    case 3 :
+        ~chatplayer("<p,neutral>Sorry, but I can't think of anything to fix that.");
+        ~chatnpc("<p,neutral>Fine. That is it?");
+        @dillo_mor_menu;
+}
+
+// ---- TzHaar-Ket-Jok ----
+[opnpc1,tzhaar_ket_jok]
+if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
+    return;
+}
+if (%dillo_dialog_tzhaar_xil = ^dillo_mor_leader) {
+    ~chatnpc("<p,neutral>Leaving TzHaar-Xil in charge is nothing but disaster! TzHaar-Ket-Jok refuses to discuss unless TzHaar-Hur-Brekt changes this.");
+    ~chatplayer("<p,neutral>Hmm. I'll talk to it and see what I can do.");
+    return;
+}
+~chatnpc("<p,neutral>Can I help you, <~tzhaar_jalyt>?");
+@dillo_jok_menu;
+
+[label,dillo_jok_menu]
+switch_int (~p_choice4("Why don't you like theatre?", 1, "Let me tell you all about the plot.", 2, "How can I make the story better for you?", 3, "No, thanks.", 4)) {
+    case 1 : @dillo_jok_theatre;
+    case 2 : @dillo_tell_plot;
+    case 3 : @dillo_jok_better;
+    case 4 : ~chatplayer("<p,neutral>No, thanks.");
+}
+
+[label,dillo_jok_theatre]
+~chatplayer("<p,neutral>Why don't you like theatre?");
+~chatnpc("<p,neutral>Because I am TzHaar-Ket. My role is to guard TzHaar city, not play or watch theatre.");
+~chatplayer("<p,neutral>But then your role doesn't include mining?");
+~chatnpc("<p,neutral>When TzHaar get old, TzHaar mine. That is how it has always been!");
+~chatplayer("<p,neutral>But then why can't you play or watch theatre when you get old?");
+~chatnpc("<p,neutral>Because that is not how it has always been and it is stupid!");
+~chatplayer("<p,neutral>Why is it stupid, then? Surely, it can at least be entertaining.");
+~chatnpc("<p,neutral>It has nothing to do with TzHaar at all. At least mine is part of TzHaar society. What else do you want to bother TzHaar-Ket-Jok with?");
+@dillo_jok_menu;
+
+[label,dillo_jok_better]
+if (%dillo_dialog_plot ! ^dillo_plot_humans & %dillo_dialog_plot < ^dillo_plot_foiled) {
+    ~chatplayer("<p,neutral>I should probably try to find an overall storyline that more of them are at least somewhat comfortable with before I start trying to make small changes.");
+    return;
+}
+~chatplayer("<p,neutral>How can I make the story better for you?");
+if (%dillo_dialog_tzhaar_ket = ^dillo_jok_captures) {
+    ~chatnpc("<p,neutral>JalYt has no memory? You already made great change, you do not have to change more.");
+    if (~p_choice2("Yes, I do.", 1, "Alright.", 2) = 1) {
+        @dillo_jok_changes;
+    }
+    ~chatplayer("<p,neutral>Alright.");
+    ~chatnpc("<p,neutral>Anything else?");
+    @dillo_jok_menu;
+}
+~chatnpc("<p,neutral>It is TzHaar-Ket's job to keep peace and should not be unaware of what happens.");
+@dillo_jok_changes;
+
+[label,dillo_jok_changes]
+switch_int (~p_choice3("A TzHaar-Ket is aware of what's going on.", 1, "A TzHaar-Ket captures and punishes the criminal.", 2, "I can't think of anything.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What if one of the characters is a TzHaar-ket who is aware of the whole situation, even who the criminal is, but decides not to stop it for some reason?");
+        ~chatnpc("<p,neutral>Horrible idea! A TzHaar-Ket would never do such a thing. If we know who criminal is, we stop criminal's plans.");
+        ~chatplayer("<p,neutral>Alright, I guess that makes sense. I'll see if I can come up with something else.");
+        ~chatnpc("<p,neutral>Good! Now what else do you want?");
+        @dillo_jok_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>What if a TzHaar-Ket discovers who the criminal is, and then captures and punishes it?");
+        ~chatnpc("<p,neutral>Yes, that is great idea. TzHaar-Ket-Jok really likes it.");
+        %dillo_dialog_tzhaar_ket = ^dillo_jok_captures;
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>TzHaar-Ket-Jok is probably only one who likes it!");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>Yes, idea is stupid!");
+        ~chatnpc("<p,neutral>You only say so because you did not think of it. So, what else can TzHaar-Ket-Jok do for you, JalYt?");
+        @dillo_jok_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>Sorry, but I can't think of anything that would change that.");
+        ~chatnpc("<p,neutral>Bah, no good. Was there anything else?");
+        @dillo_jok_menu;
+}
