@@ -505,3 +505,369 @@ fn a_full_backpack_gets_nothing() {
         no_errors(engine);
     });
 }
+
+// Part 2: the stairs, the crates and the three machines. Words are the transcript's, the chat
+// lines the recording's.
+
+/// `tol_pressure_machine01`, `tol_pipe_machine_multi` and `tol_cage_multi` (n41_50).
+const PRESSURE: (u16, u16) = (2648, 3222);
+const PIPE: (u16, u16) = (2649, 3214);
+const CAGE: (u16, u16) = (2648, 3217);
+/// `%tol_main`'s start bits for the three machines' 2-bit progress.
+const PRES_BIT: i32 = 5;
+const PIPE_BIT: i32 = 7;
+const CAGE_BIT: i32 = 9;
+
+fn progress(engine: &Engine, client: &HarnessClient, bit: i32) -> i32 {
+    let v = id(engine, "varp", "tol_main");
+    let vars = &engine.harness_player(client.pid).unwrap().vars;
+    (vars.get(v.g2()).as_int() >> bit) & 3
+}
+
+/// Operate a loc from whichever side answers.
+fn work(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+    level: u8,
+    choices: &[&str],
+) -> Conversation {
+    let sides = [(0i16, -1i16), (-1, 0), (1, 0), (0, 1), (0, -2), (-2, 0), (2, 0), (0, 2)];
+    let mut last = Conversation::default();
+    for (dx, dz) in sides {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if !walkable(at.0, level, at.1) {
+            continue;
+        }
+        tele(engine, client, at, level);
+        let mut t = op_loc(engine, client, 1, loc, (x, z), choices);
+        let more = watch(engine, client, 3);
+        t.texts.extend(more.texts);
+        t.messages.extend(more.messages);
+        if !t.texts.is_empty() || !t.messages.is_empty() {
+            return t;
+        }
+        last = t;
+    }
+    last
+}
+
+fn press(engine: &mut Engine, client: &mut HarnessClient, button: &str) -> Conversation {
+    client.if_button(1, com(button), u16::MAX, TypeId::NULL);
+    watch(engine, client, 2)
+}
+
+/// Fill the first slots with `count` of each part, one a slot.
+fn carry(engine: &mut Engine, client: &HarnessClient, parts: &[(&str, u16)]) {
+    clear(engine, client, "inv");
+    let mut slot = 0;
+    for &(name, count) in parts {
+        for _ in 0..count {
+            give(engine, client, slot, name);
+            slot += 1;
+        }
+    }
+}
+
+/// Rivets stack.
+fn rivets(engine: &mut Engine, client: &HarnessClient, count: u32) {
+    let o = id(engine, "obj", "tol_rivets");
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(27, o, count);
+}
+
+#[test]
+fn the_stairs_reach_every_floor() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_stairs", ENTERED, 10);
+        for (loc, at, level, to) in [
+            ("tol_stairs01", (2644, 3219), 0, 1),
+            ("tol_stairs01", (2652, 3219), 1, 2),
+            ("area_sanguine_ghetto_ladder_up", (2647, 3221), 2, 3),
+            ("area_sanguine_ghetto_ladder_down", (2647, 3221), 3, 2),
+            ("tol_gapfill01", (2652, 3219), 2, 1),
+            ("tol_gapfill01", (2644, 3219), 1, 0),
+        ] {
+            work(engine, &mut client, loc, at, level, &[]);
+            settle(engine, &mut client, 3);
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert_eq!(c.y(), to, "{loc} from level {level}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn every_part_comes_out_of_its_crate() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_crates", ENTERED, 10);
+        clear(engine, &client, "inv");
+        let mut missed = false;
+        for (n, x, z, part) in [
+            (1, 23, 23, "tol_bar"),
+            (2, 24, 22, "tol_pipe"),
+            (3, 28, 22, "tol_ring"),
+            (4, 30, 20, "tol_rivets"),
+            (5, 31, 17, "tol_wheel"),
+            (6, 19, 19, "tol_metal_sheet"),
+            (7, 20, 16, "tol_pressure_ball"),
+            (8, 27, 13, "tol_glue"),
+            (9, 30, 16, "triangle_sandwich"),
+        ] {
+            let crate_ = format!("tol_crate0{n}");
+            for _ in 0..30 {
+                let t = work(engine, &mut client, &crate_, (2624 + x, 3200 + z), 0, &[]);
+                missed |= t
+                    .messages
+                    .iter()
+                    .any(|m| m == "You didn't find anything that time.");
+                if held(engine, &client, part) > 0 {
+                    tells(&t, "You found something!");
+                    break;
+                }
+            }
+            assert_eq!(held(engine, &client, part), 1, "{crate_} holds {part}");
+        }
+        for _ in 0..80 {
+            if missed {
+                break;
+            }
+            let t = work(engine, &mut client, "tol_crate01", (2647, 3223), 0, &[]);
+            missed |= t
+                .messages
+                .iter()
+                .any(|m| m == "You didn't find anything that time.");
+            clear(engine, &client, "inv");
+        }
+        assert!(missed, "a search sometimes finds nothing");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_machine_wants_its_materials() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_short", ENTERED, 10);
+        clear(engine, &client, "inv");
+        for (loc, at, level, needs, short, bit) in [
+            (
+                "tol_pressure_machine01",
+                PRESSURE,
+                1,
+                "4 coloured balls, 3 pieces of metal sheeting and 4 valve wheels.",
+                "You need 4 coloured balls to fix the machine.",
+                PRES_BIT,
+            ),
+            (
+                "tol_pipe_machine_multi",
+                PIPE,
+                2,
+                "6 rivets, 4 metal pipes, and 5 metal rings.",
+                "You need 6 rivets to fix the machine.",
+                PIPE_BIT,
+            ),
+            (
+                "tol_cage_multi",
+                CAGE,
+                3,
+                "5 metal bars and 4 bottles of binding fluid.",
+                "You need 5 metal bars to fix the machine.",
+                CAGE_BIT,
+            ),
+        ] {
+            let t = work(engine, &mut client, loc, at, level, &["Yes"]);
+            says(&t, &[needs, short]);
+            assert_eq!(progress(engine, &client, bit), 0);
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_pressure_machine_is_calibrated() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_pres", ENTERED, 10);
+        carry(
+            engine,
+            &client,
+            &[("tol_pressure_ball", 4), ("tol_metal_sheet", 3), ("tol_wheel", 4)],
+        );
+        let t = work(engine, &mut client, "tol_pressure_machine01", PRESSURE, 1, &["Yes"]);
+        says(&t, &["You built the machine! It still needs calibrating, though."]);
+        assert_eq!(progress(engine, &client, PRES_BIT), 1);
+        assert_eq!(held(engine, &client, "tol_wheel"), 0);
+
+        macro_rules! turn {
+            ($way:literal, $n:literal) => {
+                press(
+                    engine,
+                    &mut client,
+                    concat!("tol_pressure_machine:tol_valve_turn_", $way, "0", $n),
+                )
+            };
+        }
+        tells(
+            &turn!("left", "2"),
+            "Pipe 2: The wheel won't budge. A lever will release it...",
+        );
+        tells(
+            &turn!("right", "1"),
+            "Pipe 1: There isn't enough pressure because of the hole!",
+        );
+        turn!("left", "1");
+        tells(&turn!("left", "1"), "Pipe 1: The leak is blocked!");
+        tells(
+            &turn!("left", "1"),
+            "Pipe 1: You can't lower the pressure any further.",
+        );
+        for _ in 0..4 {
+            turn!("right", "1");
+        }
+        tells(&turn!("right", "1"), "Pipe 1: That pipe is now fixed.");
+        tells(&turn!("left", "3"), "Pipe 3: The leak is blocked!");
+        for _ in 0..5 {
+            turn!("right", "3");
+        }
+        press(engine, &mut client, "tol_pressure_machine:tol_lever01");
+        press(engine, &mut client, "tol_pressure_machine:tol_lever02");
+        turn!("left", "2");
+        turn!("left", "2");
+        for _ in 0..5 {
+            turn!("right", "2");
+        }
+        tells(&turn!("left", "4"), "Pipe 4: The leak is blocked!");
+        for _ in 0..4 {
+            turn!("right", "4");
+        }
+        let t = turn!("right", "4");
+        tells(&t, "The machine is working!");
+        assert_eq!(progress(engine, &client, PRES_BIT), 2);
+        let t = work(engine, &mut client, "tol_pressure_machine01", PRESSURE, 1, &[]);
+        says(&t, &["This machine is working fine now."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_pipes_are_connected() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_pipes", ENTERED, 10);
+        carry(engine, &client, &[("tol_pipe", 4), ("tol_ring", 5)]);
+        rivets(engine, &client, 6);
+        let t = work(engine, &mut client, "tol_pipe_machine_multi", PIPE, 2, &["Yes"]);
+        says(&t, &["You built the machine! It still needs calibrating, though."]);
+        assert_eq!(progress(engine, &client, PIPE_BIT), 1);
+        assert_eq!(held(engine, &client, "tol_rivets"), 0);
+
+        macro_rules! click {
+            ($c:literal) => {
+                press(engine, &mut client, concat!("tol_pipe_machine:", $c))
+            };
+        }
+        tells(&click!("tol_move_left01"), "Please select a piece of pipe first.");
+        tells(
+            &click!("tol_pipe_rotate_button01"),
+            "You need to select a pipe piece before you can rotate it!",
+        );
+        // Each piece's moves to its place, in clicks.
+        for (piece, x, y) in [(1, -14i32, 3i32), (2, -6, -4), (4, -9, -9), (5, -11, 3), (3, -13, -3)] {
+            press(
+                engine,
+                &mut client,
+                &format!("tol_pipe_machine:tol_pipe_piece0{piece}"),
+            );
+            if piece == 3 {
+                click!("tol_pipe_rotate_button01");
+            }
+            for _ in 0..x.abs() {
+                click!("tol_move_left01");
+            }
+            for _ in 0..y.abs() {
+                if y < 0 {
+                    click!("tol_move_up01");
+                } else {
+                    click!("tol_move_down01");
+                }
+            }
+            if piece == 1 {
+                tells(
+                    &click!("tol_pipe_piece01"),
+                    "You've already solved that piece!",
+                );
+            }
+        }
+        assert_eq!(progress(engine, &client, PIPE_BIT), 2);
+        let t = work(engine, &mut client, "tol_pipe_machine_multi", PIPE, 2, &[]);
+        says(&t, &["This machine is working fine now."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_cage_is_completed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_cage", ENTERED, 10);
+        carry(engine, &client, &[("tol_bar", 5), ("tol_glue", 4)]);
+        let t = work(engine, &mut client, "tol_cage_multi", CAGE, 3, &["Yes"]);
+        says(&t, &["You built the cage!"]);
+        assert_eq!(progress(engine, &client, CAGE_BIT), 1);
+        assert_eq!(held(engine, &client, "tol_bar"), 0);
+
+        macro_rules! click {
+            ($c:literal) => {
+                press(engine, &mut client, concat!("tol_cage_puzzle:", $c))
+            };
+        }
+        tells(
+            &click!("tol_cage_confirm"),
+            "You need to select either horizontal or vertical first.",
+        );
+        click!("tol_cage_vert");
+        tells(&click!("tol_cage_confirm"), "That's not going to work.");
+
+        // The four views in turn from the one that opens, each with its (vertical, size) bars.
+        let views: [&[(bool, u8)]; 4] = [
+            &[(true, 2), (false, 2), (false, 1)],
+            &[(true, 2), (true, 2), (false, 2)],
+            &[(false, 2), (true, 2), (true, 2)],
+            &[(false, 2), (false, 1), (true, 2)],
+        ];
+        let mut last = Conversation::default();
+        for (v, bars) in views.iter().enumerate() {
+            for &(vertical, size) in *bars {
+                if vertical {
+                    click!("tol_cage_vert");
+                } else {
+                    click!("tol_cage_horiz");
+                }
+                if size == 2 {
+                    click!("tol_cage_plus");
+                }
+                last = click!("tol_cage_confirm");
+                tells(&last, "You fix the part of the cage!");
+            }
+            if v < 3 {
+                click!("tol_cage_right");
+            }
+        }
+        tells(&last, "It's complete!");
+        tells(&last, "The cage is complete!");
+        assert_eq!(progress(engine, &client, CAGE_BIT), 2);
+        let t = work(engine, &mut client, "tol_cage_multi", CAGE, 3, &[]);
+        says(&t, &["This cage can be left alone now."]);
+        no_errors(engine);
+    });
+}
