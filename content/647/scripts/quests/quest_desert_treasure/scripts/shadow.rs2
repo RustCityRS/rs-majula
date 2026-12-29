@@ -129,6 +129,11 @@ if (inv_total(inv, lockpick) = 0) {
     mes("You need a lockpick for this lock.");
     return;
 }
+// A queue, not this script: delaying after the choice leaves its resume buttons set, and the
+// next dialogue's continue button would be refused.
+queue(desert_chest_pick, 0, 0);
+
+[queue,desert_chest_pick](int $unused)
 mes("You attempt to pick the first lock...");
 p_delay(1);
 if (random(4) = 0) {

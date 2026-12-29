@@ -62,7 +62,7 @@ if (~desert_torch_usable(%fd_torch_count1) = false) {
     return;
 }
 %fd_torch_count1 = 1;
-softtimer(desert_torch1, ^desert_torch_burns);
+settimer(desert_torch1, ^desert_torch_burns);
 ~desert_torch_lit;
 
 [oplocu,4d_standing_torch2]
@@ -70,7 +70,7 @@ if (~desert_torch_usable(%fd_torch_count2) = false) {
     return;
 }
 %fd_torch_count2 = 1;
-softtimer(desert_torch2, ^desert_torch_burns);
+settimer(desert_torch2, ^desert_torch_burns);
 ~desert_torch_lit;
 
 [oplocu,4d_standing_torch3]
@@ -78,7 +78,7 @@ if (~desert_torch_usable(%fd_torch_count3) = false) {
     return;
 }
 %fd_torch_count3 = 1;
-softtimer(desert_torch3, ^desert_torch_burns);
+settimer(desert_torch3, ^desert_torch_burns);
 ~desert_torch_lit;
 
 [oplocu,4d_standing_torch4]
@@ -86,7 +86,7 @@ if (~desert_torch_usable(%fd_torch_count4) = false) {
     return;
 }
 %fd_torch_count4 = 1;
-softtimer(desert_torch4, ^desert_torch_burns);
+settimer(desert_torch4, ^desert_torch_burns);
 ~desert_torch_lit;
 
 [proc,desert_torch_usable](int $lit)(boolean)
@@ -108,23 +108,23 @@ if (%fd_torch_count1 = 1 & %fd_torch_count2 = 1 & %fd_torch_count3 = 1 & %fd_tor
 }
 return(false);
 
-[softtimer,desert_torch1]
-clearsofttimer(desert_torch1);
+[timer,desert_torch1]
+cleartimer(desert_torch1);
 %fd_torch_count1 = 0;
 mes("The North-east torch burns out...");
 
-[softtimer,desert_torch2]
-clearsofttimer(desert_torch2);
+[timer,desert_torch2]
+cleartimer(desert_torch2);
 %fd_torch_count2 = 0;
 mes("The South-east torch burns out...");
 
-[softtimer,desert_torch3]
-clearsofttimer(desert_torch3);
+[timer,desert_torch3]
+cleartimer(desert_torch3);
 %fd_torch_count3 = 0;
 mes("The South-west torch burns out...");
 
-[softtimer,desert_torch4]
-clearsofttimer(desert_torch4);
+[timer,desert_torch4]
+cleartimer(desert_torch4);
 %fd_torch_count4 = 0;
 mes("The North-west torch burns out...");
 
@@ -176,9 +176,11 @@ if (inv_total(inv, fd_firekey) = 0) {
 p_arrivedelay;
 mes("You unlock the gate and enter the room.");
 p_teleport(loc_coord);
+mes("dbg1");
 if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
     return;
 }
+mes("dbg2");
 if (%fd_killed_firewarrior = ^true) {
     if (inv_total(inv, fd_diamond_fire) = 0 & inv_total(bank, fd_diamond_fire) = 0 & inv_total(worn, fd_diamond_fire) = 0 & %fd_column_fire = 0) {
         ~desert_give_smoke_diamond;
@@ -196,10 +198,12 @@ if ($spot = null) {
 if ($spot = null) {
     return;
 }
+mes("dbg3 <tostring(coordx($spot))> <tostring(coordz($spot))>");
 npc_add($spot, firediamond_firewarrior, ^desert_fight_stays);
 %npc_attacking_uid = uid;
 npc_say("You dare trespass in my realm?");
 npc_setmode(opplayer2);
+mes("dbg4");
 
 [proc,desert_give_smoke_diamond]
 if (inv_freespace(inv) = 0) {

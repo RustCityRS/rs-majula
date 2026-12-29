@@ -1086,7 +1086,8 @@ fn the_smoke_diamond_is_won_from_fareed() {
         let t = at_loc(engine, &mut client, gate, GATE, None, &[]);
         chatted(&t.messages, "You unlock the gate and enter the room.");
         let found = npcs(engine, "firediamond_firewarrior");
-        assert_eq!(found.len(), 1, "Fareed spawns");
+        no_errors(engine);
+        assert_eq!(found.len(), 1, "Fareed spawns: {:?}", t.messages);
         let said = finish_off(engine, &mut client, found[0].0);
         chatted(
             &said.messages,
@@ -1117,9 +1118,10 @@ fn a_bare_hand_cannot_hold_a_weapon_against_fareed() {
         let mut client = login(engine, "dt_bare", HUNT);
         put(engine, &client, "inv", 0, "fd_firekey", 1);
         put(engine, &client, "worn", 3, "bronze_sword", 1);
-        at_loc(engine, &mut client, "fd_fw_metalgateclosed_l", GATE, None, &[]);
+        let t = at_loc(engine, &mut client, "fd_fw_metalgateclosed_l", GATE, None, &[]);
         let found = npcs(engine, "firediamond_firewarrior");
-        assert_eq!(found.len(), 1);
+        no_errors(engine);
+        assert_eq!(found.len(), 1, "{:?}", t.messages);
         keep_alive(engine, &client);
         client.op_npc(2, found[0].0);
         converse(engine, &mut client, &[], 8);
