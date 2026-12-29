@@ -26,7 +26,7 @@ pub mod message_quickchat;
 pub mod move_click;
 pub mod no_timeout;
 pub mod op_common;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub mod opheld;
 pub mod opheldt;
 pub mod opheldu;

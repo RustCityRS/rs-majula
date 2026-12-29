@@ -1,4 +1,4 @@
-#![cfg(all(since_530, before_647))]
+#![cfg(rev = "530")]
 
 use rs_io::Packet;
 use rs_protocol::network::game::info::health;

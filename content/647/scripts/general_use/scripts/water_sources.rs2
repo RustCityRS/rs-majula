@@ -78,6 +78,7 @@ switch_obj (last_useitem) {
     // next_obj_stage yet: they wait for the Legends' Quest port.
     // case bucket, jug, vial, bowl, gold_bowl, blessed_gold_bowl : @fill_container_water(last_useitem);
     case bucket_empty, jug_empty, vial_empty, bowl_empty : @fill_container_water(last_useitem);
+    case lunar_moonclan_liminal_vial_empty : @lunar_vial_fill;
     case default : ~displaymessage(^dm_default);
 }
 

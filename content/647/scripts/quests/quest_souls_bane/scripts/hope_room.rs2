@@ -1,0 +1,77 @@
+// A Soul's Bane, the hope room (wiki oldid 517232, Hopelessness): five hopeless creatures, each killed
+// three times (smaller each time); when all are gone the Bridge of Hope appears. Transcript (wayback
+// 2016): "A bridge of hope! Tolna should feel that help is at hand by now!"
+// Unsourced (For-Tyler list): the creatures' spawn tiles, respawn on re-entry, their lifetime, whether
+// they fight back and how hard, and the bridge locs having no multiloc in the cache (they are always shown).
+
+[proc,soulbane_hope_npc]()(boolean)
+if (npc_type = soulbane_hope_monst3 | npc_type = soulbane_hope_monst2 | npc_type = soulbane_hope_monst1) {
+    return(true);
+}
+return(false);
+
+[proc,soulbane_hope_spawn_at](int $slot, coord $tile)
+// The first creatures of the tally are finished for good; the rest stand in the room.
+if ($slot < %soulbane_hope_killedtally) {
+    return;
+}
+npc_add($tile, soulbane_hope_monst3, 3000);
+
+[proc,soulbane_hope_spawn]
+if (%soulbane_hope_bridgepres = 1) {
+    return;
+}
+// Re-entry while the creatures are still there adds nothing.
+if (npc_find(0_47_81_12_18, soulbane_hope_monst3, 25, 0) = true | npc_find(0_47_81_12_18, soulbane_hope_monst2, 25, 0) = true | npc_find(0_47_81_12_18, soulbane_hope_monst1, 25, 0) = true) {
+    return;
+}
+~soulbane_hope_spawn_at(0, 0_47_81_9_20);
+~soulbane_hope_spawn_at(1, 0_47_81_16_20);
+~soulbane_hope_spawn_at(2, 0_47_81_9_15);
+~soulbane_hope_spawn_at(3, 0_47_81_16_15);
+~soulbane_hope_spawn_at(4, 0_47_81_12_18);
+
+// A kill shrinks the creature: the next smaller type stands where it fell.
+[ai_queue3,soulbane_hope_monst3]
+def_coord $tile = npc_coord;
+gosub(npc_death);
+npc_add($tile, soulbane_hope_monst2, 3000);
+
+[ai_queue3,soulbane_hope_monst2]
+def_coord $tile = npc_coord;
+gosub(npc_death);
+npc_add($tile, soulbane_hope_monst1, 3000);
+
+// The third kill is final; the player counts it (a queue, as an npc script cannot write a varp).
+[ai_queue3,soulbane_hope_monst1]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(soulbane_hope_kill, 0, 0);
+}
+
+[queue,soulbane_hope_kill]
+if (%soulbane_hope_bridgepres = 1) {
+    return;
+}
+%soulbane_hope_killedtally = min(5, add(%soulbane_hope_killedtally, 1));
+if (%soulbane_hope_killedtally >= 5) {
+    %soulbane_hope_bridgepres = 1;
+    if (%soulbane_prog = ^souls_bane_confusion_done) {
+        %soulbane_prog = ^souls_bane_hope_done;
+        ~send_quest_progress(^questlist_souls_bane, %soulbane_prog, ^souls_bane_complete);
+    }
+    ~chatplayer("<p,happy>A bridge of hope! Tolna should feel that help is at hand by now!");
+}
+
+// The exit past the bridge leads on to Tolna's room (l46_81, level 1, beside its exit loc 23,28); the
+// entry tile is unsourced (For-Tyler list).
+[oploc1,soul_bane_hwall_void_exit]
+if (%soulbane_hope_bridgepres = 0) {
+    return;
+}
+~soulbane_enter_tolna;
+
+[proc,soulbane_enter_tolna]
+%soulbane_curroom = ^souls_bane_room_tolna;
+p_telejump(1_46_81_23_27);
+~soulbane_tolna_arrive;

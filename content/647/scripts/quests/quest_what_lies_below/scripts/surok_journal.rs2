@@ -1,0 +1,35 @@
+// What Lies Below's journal, View on the quest list's row 121 (quest_list.rs2).
+// Lines from recorded journals: V64 youtube.com/watch?v=64qo0dQYmDI (2011-01),
+// VSn watch?v=SnZFQDr9t4E (2009-12), VB4 watch?v=B4VCNHP41jU (2011-04), V7t watch?v=7tpeV-b-l9E.
+// The letter stage's header is inferred from the earlier one; the complete journal is not known.
+[label,questlist_what_lies_below]
+def_string $text;
+if (%surok_quest = ^surok_not_started) {
+    def_string $rc = "@dbl@";
+    def_string $mysteries = "@dbl@";
+    def_string $mining = "@dbl@";
+    if (stat_base(runecraft) >= 35) {
+        $rc = "@str@";
+    }
+    if (%runemysteries = ^runemysteries_complete) {
+        $mysteries = "@str@";
+    }
+    if (stat_base(mining) >= 42) {
+        $mining = "@str@";
+    }
+    $text = "@dbl@I can start this quest by speaking to @red@Rat Burgiss@dbl@ on the road south of @red@Varrock@dbl@.|@dbl@Before I begin I will need to:|<$rc>Have level 35 Runecrafting.|@dbl@Be able to defeat a @red@level 47 enemy@dbl@.|<$mysteries>I need to have completed the Rune Mysteries quest.|<$mining>Have a Mining level of 42 to use the Chaos Tunnel.";
+} else if (%surok_quest = ^surok_started) {
+    $text = "@dbl@@red@Rat@dbl@, a trader in Varrock, has asked me to help him with a task.|@dbl@I need to kill @red@outlaws@dbl@ west of Varrock so that I can collect 5 of Rat's @red@papers@dbl@.";
+} else if (%surok_quest = ^surok_letter_given) {
+    $text = "@dbl@@red@Rat@dbl@, a trader in Varrock, has asked me to help him with a task.|@str@I need to kill outlaws west of Varrock so that I can collect 5 of Rat's papers.|@str@I have delivered Rat's folder to him. Perhaps I should speak to him again.|";
+    if (%surok_spoken = 0) {
+        $text = "<$text>@dbl@I need to deliver @red@Rat's letter@dbl@ to @red@Surok Magis@dbl@ in Varrock.";
+    } else {
+        $text = "<$text>@str@I need to deliver Rat's letter to Surok Magis in Varrock.|@dbl@I need to talk to Surok about the secret he has for me.";
+    }
+} else if (%surok_quest = ^surok_wand_given) {
+    $text = "@dbl@@red@Surok@dbl@, a wizard in Varrock, has asked me to complete a task for him.|@str@I need to kill outlaws west of Varrock so that I can collect 5 of Rat's papers.|@str@I have delivered Rat's folder to him. Perhaps I should speak to him again.|@str@I need to deliver Rat's letter to Surok Magis in Varrock.|@str@I need to talk to Surok about the secret he has for me.|@dbl@I need to infuse the @red@metal wand@dbl@ with @red@chaos runes@dbl@ at the @red@Chaos Altar@dbl@. I also need to find or buy an empty @red@bowl@dbl@.";
+} else {
+    return;
+}
+~quest_journal("What Lies Below", $text);

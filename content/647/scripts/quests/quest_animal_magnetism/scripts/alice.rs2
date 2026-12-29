@@ -1,0 +1,206 @@
+// Animal Magnetism: Alice (npc farming_shopkeeper_4) and her husband (anma_ghost_farmer_multi).
+// Lines: Transcript:Animal_Magnetism (RuneScape Wiki, revision 33416290, Wayback 2020-11-25).
+// Alice's three non-quest options (What are you selling? / Farming advice / I'm okay) are not
+// built: the transcript gives them only as "(Non-quest dialogue)" and Farming is not built.
+[opnpc1,farming_shopkeeper_4]
+if (%anma_main < ^anma_started | %anma_main >= ^anma_chickens_for_sale) {
+    ~chatnpc("<p,happy>Hello. How can I help you?");
+    ~chatplayer("<p,neutral>I'm okay, thank you.");
+    return;
+}
+~chatnpc("<p,happy>Hello. How can I help you?");
+switch_int (~p_choice2("I'm here about a quest.", 1, "I'm okay, thank you.", 2)) {
+    case 1 : @anma_alice_quest;
+    case 2 : ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+[label,anma_alice_quest]
+switch_int (%anma_main) {
+    case ^anma_started :
+        ~chatplayer("<p,quiz>I'm here about a quest. I am after one of your, er, unhealthier poultry. Could you help me?");
+        ~chatnpc("<p,quiz>You need those useless, undead chickens? How odd you adventurers are. You need to talk to my husband, though - not that I can these days.");
+        ~chatplayer("<p,quiz>Whyever would this be?");
+        ~chatnpc("<p,sad>Can't you see, he is dead. I can't talk to the dead.");
+    case ^anma_spoke_husband :
+        ~chatplayer("<p,neutral>I'm here about that quest. I have a message from your husband. He wants you to know that he still loves you, despite his ghostly state.");
+        ~chatnpc("<p,sad>The curse of undeath was so cruel; all the men out here succumbed, but Lyra and I were left alive. Ever since that day, I've not been able to speak to him. Tell him I love him but I can't find our savings. I know he had our collection of gold and 'prize cow' rosettes just before the curse struck.");
+        ~chatplayer("<p,happy>I'll have a word with him, then; magic has its uses I suppose.");
+        %anma_main = ^anma_gave_love_message;
+    case ^anma_gave_love_message :
+        ~chatplayer("<p,neutral>I'm here about that quest.");
+        ~chatnpc("<p,quiz>Have you spoken to my husband yet?");
+        ~chatplayer("<p,neutral>I'm working on it.");
+    case ^anma_cash_in_bank :
+        ~chatplayer("<p,neutral>I'm here about that quest. Your husband says he put the cash in the bank.");
+        ~chatnpc("<p,neutral>I'll need his bank pass, in that case.");
+        ~chatplayer("<p,quiz>Can't you just take a ghostspeak amulet? Then you could talk to him directly.");
+        ~chatnpc("<p,sad>I tried that once, but all those other ghosts - and even the undead chickens and cows - scared me so much. I wouldn't try it again for all the cash in Varrock bank.");
+        %anma_main = ^anma_needs_pass;
+    case ^anma_needs_pass :
+        ~chatplayer("<p,neutral>I'm here about that quest.");
+        ~chatnpc("<p,quiz>Have you asked him about the bank pass?");
+        ~chatplayer("<p,neutral>Not yet.");
+    case ^anma_pass_refused :
+        ~chatplayer("<p,neutral>I'm here about that quest. He says he won't trust me with the bank pass. What if I gave some sort of altered ghostspeak amulet to him - surely that would work?");
+        ~chatnpc("<p,happy>You're so clever; I've overheard passing adventurers say that there's some witch near here who changes ghostspeak amulets. I think she lives a bit west of that mad Professor Fenksomething, past the Farming patch.");
+        ~chatplayer("<p,happy>I'll see if I can find her. Big nose and a monstrous hat, I assume? I wonder where the beautiful young witches hide...");
+        ~chatnpc("<p,neutral>Mysterious indeed, but in this case she actually looks pretty normal.");
+        %anma_main = ^anma_witch_hint;
+    case ^anma_witch_hint, ^anma_husband_likes_idea :
+        ~chatplayer("<p,neutral>I'm here about that quest.");
+        ~chatnpc("<p,quiz>Have you found a way for me to talk to my husband yet?");
+        ~chatplayer("<p,sad>I've not progressed at all, I'm afraid.");
+    case ^anma_have_amulet :
+        ~chatplayer("<p,neutral>I'm here about that quest.");
+        ~chatnpc("<p,quiz>Have you handed him an enhanced amulet?");
+        ~chatplayer("<p,happy>I have obtained the amulet; I just haven't handed it over yet. So, it's looking good!");
+}
+
+// The husband. Talking to him needs the ghostspeak amulet worn (Restless Ghost's rule).
+[opnpc1,anma_ghost_farmer_multi]
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc("<p,neutral>Woo woo!");
+    return;
+}
+switch_int (%anma_main) {
+    case ^anma_not_started : @anma_husband_idle;
+    case ^anma_started : @anma_husband_story;
+    case ^anma_spoke_husband : @anma_husband_nothing_yet(1);
+    case ^anma_gave_love_message : @anma_husband_cash;
+    case ^anma_cash_in_bank : @anma_husband_nothing_yet(2);
+    case ^anma_needs_pass : @anma_husband_pass;
+    case ^anma_pass_refused : @anma_husband_nothing_yet(3);
+    case ^anma_witch_hint : @anma_husband_amulet_idea;
+    case ^anma_husband_likes_idea : @anma_husband_idea_again;
+    case ^anma_have_amulet : @anma_husband_deliver;
+    case default : @anma_husband_sell;
+}
+
+[label,anma_husband_idle]
+~chatplayer("<p,quiz>Your animals don't look too healthy.");
+~chatnpc("<p,neutral>It's that fountain thingy in the temple to the east. It's turned them all into zombies.");
+
+[label,anma_husband_story]
+~chatplayer("<p,quiz>Your animals don't look too healthy.");
+~chatnpc("<p,neutral>It's that fountain thingy in the temple to the east. It's turned them all into zombies.");
+~chatplayer("<p,quiz>What use are zombie animals?");
+~chatnpc("<p,neutral>None at all, mate, except that those worshippers at that temple keep comin' and killin' 'em all for their bones. Don't ask me why.");
+~chatplayer("<p,quiz>But you're a ghost - surely you know something about it.");
+~chatnpc("<p,sad>I don't know nuthin' about nuthin'. Oim a simple ghost with simple needs. All I know is, years ago, that temple started glowing green and, a few months later, I woke up dead. That's all there is to it. I do miss the wife though; tell 'er I still loves her.");
+~chatplayer("<p,quiz>Would I be able to buy some of your chickens?");
+~chatnpc("<p,neutral>Talk to my wife and I'll think about it.");
+%anma_main = ^anma_spoke_husband;
+
+// The wiki's repeat lines, one per waiting stage.
+[label,anma_husband_nothing_yet](int $which)
+if ($which = 1) {
+    ~chatnpc("<p,quiz>'Ave you talked to the wife for me?");
+    ~chatplayer("<p,neutral>Not yet; I've been distracted by the thought of undead cow milk.");
+} else if ($which = 2) {
+    ~chatnpc("<p,quiz>Any luck wiv me wife?");
+    ~chatplayer("<p,neutral>Nothing new, no.");
+} else {
+    ~chatnpc("<p,quiz>'Ave you talked to 'er?");
+    ~chatplayer("<p,neutral>Not since we last spoke.");
+}
+
+[label,anma_husband_cash]
+~chatplayer("<p,neutral>Your wife says she needs the family cash and wants to know what you did with it.");
+~chatnpc("<p,laugh>Tell 'er I spent it on cheap spirits, har har.");
+~chatplayer("<p,sad>Your sense of humour died too, it seems...");
+~chatnpc("<p,laugh>Hah, just trying to lift your spirits.");
+~chatplayer("<p,neutral>I rest my case.");
+~chatnpc("<p,neutral>Suit yerself, stick-in-the-mud. Anyway, Oim not one o' them yokels. Tell 'er I putted the cash in the bank like she always told me to. A warning to ya, too: annoy her and I'll haunt ya til yer hair turns white.");
+%anma_main = ^anma_cash_in_bank;
+
+[label,anma_husband_pass]
+~chatplayer("<p,neutral>You may not believe me, but she wants me to find your bank pass now.");
+~chatnpc("<p,angry>Maybe she said that, maybe she didn't. I think you're just after me savings. Tell 'er that no one but a fool gives away their pass numbers. Go tell 'er now, if you're not a double-dealin' scammer, that is.");
+%anma_main = ^anma_pass_refused;
+
+[label,anma_husband_amulet_idea]
+~chatplayer("<p,neutral>I talked to your wife and thought that if you had a special amulet, you could speak to her and sort out the bank situation without me being involved.");
+~chatnpc("<p,happy>Arr, that makes far more sense than I was expecting from a muscle-head like you. My wife's a clever one.");
+~chatplayer("<p,neutral>Well...oh, never mind. I'm working on getting the amulet anyway.");
+%anma_main = ^anma_husband_likes_idea;
+
+[label,anma_husband_idea_again]
+~chatnpc("<p,quiz>Any luck wiv me wife?");
+~chatplayer("<p,neutral>I'm still working on getting the amulet.");
+
+// The amulet handed over, then the cutscene. The transcript gives the cutscene as stage
+// directions only; the lines in it are built, the camera and the fade are not (no source for
+// the cache's cutscene npcs' paths).
+[label,anma_husband_deliver]
+~chatplayer("<p,neutral>I talked to your wife and thought that if you had a special amulet, you could speak to her and sort out the bank situation without me being involved.");
+~chatnpc("<p,happy>Arr, that makes far more sense than I was expecting from a muscle-head like you. My wife's a clever one.");
+~chatplayer("<p,neutral>Well... oh, never mind. I'm desperate enough for those chickens to let that pass.");
+~chatnpc("<p,neutral>Give me that amulet, then, and we'll be seeing about your unnatural desire for chickens.");
+switch_int (~p_choice2("Okay, you need it more than I do, I suppose.", 1, "I don't think I'm ready to hand it over yet.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Okay, you need it more than I do, I suppose.");
+        if (inv_total(inv, amulet_of_humanspeak) = 0) {
+            ~chatnpc("<p,quiz>Ya din't seem to 'ave it.");
+            return;
+        }
+        inv_del(inv, amulet_of_humanspeak, 1);
+        ~chatnpc("<p,happy>Ta, mate.");
+        ~chatplayer("<p,happy>Lucky we had such a brilliant idea.");
+        %anma_main = ^anma_chickens_for_sale;
+        ~chatnpc("<p,happy>Ahhh, many thanks. Now what was it you were wanting again?");
+        ~chatplayer("<p,neutral>I need a couple of your chickens.");
+        ~chatnpc("<p,neutral>Chickens is tricksy, 'specially dead 'uns. I'll have to catch 'em for ye.");
+        ~chatplayer("<p,quiz>They look pretty pathetic; how hard can it be?");
+        ~chatnpc("<p,angry>Stand back while I catches 'em, ya city slicker.");
+        ~chatnpc("<p,happy>Here, chicky chicky!");
+        ~chatnpc("<p,angry>Git 'ere, yer pesky bird!");
+        ~chatnpc("<p,quiz>Where'd she go?");
+        ~chatnpc("<p,angry>Git orf my laaand!");
+        ~chatplayer("<p,happy>Well, that's one way to catch a chicken, I suppose.");
+    case 2 :
+        ~chatplayer("<p,neutral>I don't think I'm ready to hand it over yet.");
+}
+
+[opnpcu,anma_ghost_farmer_multi]
+~chatnpc("<p,quiz>Wot use is that there stuff to a ghosty like meself?");
+
+[label,anma_husband_sell]
+~chatnpc("<p,happy>Hello, how can I help you? I'm sellin' if you have ecto-tokens.");
+switch_int (~p_choice3("Could I buy those chickens now, then?", 1, "Where can I get these ecto-tokens?", 2, "I'm okay, thank you.", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Could I buy those chickens now?");
+        ~chatnpc("<p,neutral>I can hand over a chicken if you give me 10 of them ecto-token thingies per bird.");
+        switch_int (~p_choice3("Could I buy 1 chicken now?", 1, "Could I buy 2 chickens?", 2, "Your animals don't look too healthy; I'll buy elsewhere.", 3)) {
+            case 1 : @anma_buy_chickens(1);
+            case 2 : @anma_buy_chickens(2);
+            case 3 :
+                ~chatplayer("<p,neutral>Your animals don't look too healthy; I'll buy elsewhere.");
+                ~chatnpc("<p,laugh>Har har, how many ghost chicky farmers d'you know, den?");
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>Where can I get ecto-tokens?");
+        ~chatnpc("<p,neutral>The ghosts I talk to say that the tokens have something to do with the tower just east of here. If you need to collect some I'd try there.");
+    case 3 : ~chatplayer("<p,neutral>I'm okay, thank you.");
+}
+
+[label,anma_buy_chickens](int $count)
+if ($count = 1) {
+    ~chatplayer("<p,quiz>Could I buy 1 chicken now?");
+} else {
+    ~chatplayer("<p,quiz>Could I buy 2 chickens?");
+}
+if (inv_total(inv, ectotoken) < calc($count * 10)) {
+    ~chatnpc("<p,angry>I'm not a charity here, ya know. Bad enough all you cow-killing folks are a'slaughterin' me beasts. Come back when ya have enough tokens.");
+    return;
+}
+if (inv_freespace(inv) < $count) {
+    ~mesbox("You don't have enough space in your backpack.");
+    return;
+}
+if ($count = 1) {
+    ~chatnpc("<p,happy>Ta, some day soon I'll be having a nice undead bed to kip in.");
+} else {
+    ~chatnpc("<p,happy>Great! I'm laying away me tokens for some killer cows. That'll learn them bone rustlers.");
+}
+inv_del(inv, ectotoken, calc($count * 10));
+inv_add(inv, anma_chicken_sack_full, $count);

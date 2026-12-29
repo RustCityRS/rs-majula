@@ -38,9 +38,15 @@ impl ServerProtMessage for UpdateStat {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateStat {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p4_alt1(self.exp);
+            buf.p1_alt1(self.stat);
+            buf.p1_alt3(self.lvl);
+        }
         #[cfg(rev = "647")]
         {
             buf.p4_alt2(self.exp);

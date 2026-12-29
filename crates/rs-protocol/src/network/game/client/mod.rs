@@ -34,7 +34,7 @@ pub mod clan_joinchat_leavechat;
 pub mod clan_kickuser;
 #[cfg(since_647)]
 pub mod clanchannel_kickuser;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod click_world_map;
 pub mod client_cheat;
 #[cfg(since_530)]
@@ -48,7 +48,7 @@ pub mod detect_modified_client;
 pub mod event_applet_focus;
 #[cfg(any(rev = "225", since_254))]
 pub mod event_camera_position;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod event_keyboard;
 #[cfg(since_254)]
 pub mod event_mouse_click;
@@ -194,7 +194,7 @@ pub mod url_request;
 pub mod video_end;
 #[cfg(since_530)]
 pub mod window_status;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod world_latency;
 #[cfg(since_647)]
 pub mod worldlist_fetch;

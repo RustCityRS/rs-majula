@@ -5,16 +5,16 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::TypeId;
 
 #[cfg_attr(rev = "530", client_prot(Fixed(10), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(12), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(12), UserEvent))]
 #[derive(Debug)]
 pub struct ApCoordT {
     pub x: u16,
     pub z: u16,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj: TypeId,
     pub slot: u16,
     pub com: i32,
@@ -43,8 +43,24 @@ impl ClientProtEncode for ApCoordT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for ApCoordT {
+    #[cfg(rev = "592")]
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let x = buf.g2_alt2();
+        let com = buf.g4_alt3();
+        let obj = TypeId::from_g2(buf.g2_alt2());
+        let slot = buf.g2_alt2();
+        let z = buf.g2();
+        ApCoordT {
+            x,
+            z,
+            obj,
+            slot,
+            com,
+        }
+    }
+
     #[cfg(rev = "647")]
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let x = buf.g2_alt1();
@@ -78,9 +94,18 @@ impl ClientProtMessage for ApCoordT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for ApCoordT {
     const PROT: ClientProt = ClientProt::ApCoordT;
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.x);
+        buf.p4_alt3(self.com);
+        buf.p2_alt2(self.obj.g2());
+        buf.p2_alt2(self.slot);
+        buf.p2(self.z);
+    }
 
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {

@@ -1,0 +1,32 @@
+// Roavar (werewolfinnkeeper) sells the pickled brain for the head.
+// 2011's: Transcript:Creature_of_Fenkenstrain oldid=12401228, "Grey Matter": "Can I buy something
+// to eat?" and the lines to "I'll buy one, please." / "I'm afraid I'm not really hungry at the
+// moment.", "Only 50 gold to you.", "A very wise choice, [sir/miss]...".
+// No source found: his talk outside the quest, the brains on the table, the answer when the
+// player has under 50 coins, and one already carried.
+[opnpc1,werewolfinnkeeper]
+if (%fenk_quest < ^fenk_started) {
+    return;
+}
+~chatplayer("<p,quiz>Can I buy something to eat?");
+~chatnpc("<p,happy>If you've got the money, I've got a real treat for you.");
+~chatplayer("<p,quiz>What have you got?");
+~chatnpc("<p,neutral>Pickled brain, my friend. Only 50 gold to you.");
+~chatplayer("<p,confused>Err...pickled from what animal?");
+~chatnpc("<p,angry>Animal? Don't be disgusting, man! No, this is a human brain - only the best for my customers.");
+switch_int (~p_choice2("I'll buy one, please.", 1, "I'm afraid I'm not really hungry at the moment.", 2)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I'll buy one, please.");
+        if (inv_total(inv, coins) < 50) {
+            return;
+        }
+        if (inv_freespace(inv) < 1) {
+            ~displaymessage(^dm_invspace);
+            return;
+        }
+        inv_del(inv, coins, 50);
+        inv_add(inv, fenk_brain, 1);
+        ~chatnpc("<p,happy>A very wise choice, <text_gender("sir", "miss")>. Don't eat it all at once, savour every morsel - that's my advice to you.");
+    case 2 :
+        ~chatplayer("<p,neutral>I'm afraid I'm not really hungry at the moment.");
+}

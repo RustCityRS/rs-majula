@@ -1,0 +1,114 @@
+// Father Urhney's part in Buyers and Cellars: "Nice chalice." (the option is added in
+// areas/area_lumbridge/scripts/father_urhney.rs2) and his pocket. The lines are T's.
+[label,thigui_urhney_nice_chalice]
+~chatplayer("<p,neutral>That's a nice chalice.");
+if (%thigui_humble >= ^thigui_humble_chalice) {
+    // T: "After stealing the chalice". The option does not open a menu then.
+    ~chatplayer("<p,neutral>Nice... um... never mind. Bye!");
+    return;
+}
+@thigui_urhney_chalice_menu;
+
+// The menu comes back after each question; "Fire! Fire!" is on it while a fire burns outside
+// (recordings).
+[label,thigui_urhney_chalice_menu]
+def_int $option;
+if (~thigui_fire_lit = true) {
+    $option = ~p_choice5("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Fire! Fire!", 4, "Bye, then.", 5);
+} else {
+    $option = ~p_choice4("Aren't you afraid it will be taken in lieu of mortgage payments?", 1, "The bailiffs are coming!", 2, "Can I have a look at it?", 3, "Bye, then.", 5);
+}
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Aren't you afraid it will be taken in lieu of mortgage payments?");
+    ~chatnpc("<p,angry>Are you just here to bother me?");
+    @thigui_urhney_chalice_menu;
+} else if ($option = 2) {
+    ~chatplayer("<p,shock>The bailiffs are coming! Quick: hide the valuables!");
+    ~chatnpc("<p,angry>The thoughts I am entertaining about you are worth another three months' meditation, young <text_gender("man", "lady")>.");
+    @thigui_urhney_chalice_menu;
+} else if ($option = 3) {
+    ~chatplayer("<p,quiz>Can I have a look at that chalice?");
+    ~chatnpc("<p,angry>If you must. It's in the display case over there.");
+    ~chatplayer("<p,neutral>I meant...a closer look.");
+    ~chatnpc("<p,angry>It's only a couple of inches from the glass.");
+    ~chatplayer("<p,quiz>Can I hold it?");
+    ~chatnpc("<p,angry>And get grubby fingermarks over it? I think not.");
+    @thigui_urhney_chalice_menu;
+} else if ($option = 4) {
+    @thigui_urhney_fire;
+}
+~chatplayer("<p,neutral>Bye, then.");
+~chatnpc("<p,angry>Bah.");
+if (%thigui_humble >= ^thigui_humble_briefed & %thigui_humble < ^thigui_humble_fire) {
+    if (%thigui_humble = ^thigui_humble_briefed) {
+        mes("Perhaps you should ask Robin how best to distract the priest.");
+        ~thigui_set_humble(^thigui_humble_looked);
+    }
+    ~chatplayer("<p,neutral>Hmm, I'll need something more urgent to draw his eye. Perhaps Robin can help.");
+    ~chatnpc("<p,quiz>What was that?");
+    ~chatplayer("<p,neutral>Mumble mumble mumble!");
+    ~chatnpc("<p,neutral>Quite.");
+}
+
+[label,thigui_urhney_fire]
+~chatplayer("<p,shock>Fire! FIRE!");
+// The fire may have gone out while the menu was open.
+if (~thigui_fire_lit = false) {
+    return;
+}
+// STAND-IN: what the server writes to thigui_firefire is not known; 1 once "Fire! FIRE!" is
+// shouted, cleared by the next pickpocket.
+%thigui_firefire = 1;
+~chatnpc("<p,shock>Oh, no! My house...that I built with my own two hands!");
+~chatplayer("<p,happy>Ha, now's my chance to pick his pocket while he's distracted...");
+
+// Whether a fire the player lit burns outside his house. 289 and 2011 lit fires are locs of
+// category cooking_fire. (Urhney is at 3208,3150.)
+// STAND-IN: how far from a window the fire may be is not known; the nine 8x8 zones around his
+// own, which holds every window.
+[proc,thigui_fire_lit]()(boolean)
+def_coord $centre = 0_50_49_8_14;
+def_int $dx = -8;
+while ($dx <= 8) {
+    def_int $dz = -8;
+    while ($dz <= 8) {
+        loc_findallzone(movecoord($centre, $dx, 0, $dz));
+        while (loc_findnext = true) {
+            if (lc_category(loc_type) = cooking_fire) {
+                return(true);
+            }
+        }
+        $dz = calc($dz + 8);
+    }
+    $dx = calc($dx + 8);
+}
+return(false);
+
+[opnpc3,father_urhney]
+if (%thigui_quest = ^thigui_started & %thigui_humble >= ^thigui_humble_briefed & %thigui_humble < ^thigui_humble_key) {
+    if (%thigui_firefire = 1) {
+        %thigui_firefire = 0;
+        if (~thigui_fire_lit = true) {
+            inv_add(inv, thigui_chalice_key, 1);
+            ~thigui_set_humble(^thigui_humble_key);
+            // The line is over his head (recordings).
+            npc_say("Accursed kids. Light a fire under my window? I'll teach them a lesson when I find them...");
+            ~objbox(thigui_chalice_key, "You take advantage of Urhney's panic to lift a complex-looking key from his pocket.", 250, 0, 0);
+            return;
+        }
+        // 2011 wiki (S): "If he says, 'Accursed kids...' you are too late": the fire has gone out.
+        npc_say("Accursed kids. Light a fire under my window? I'll teach them a lesson when I find them...");
+        return;
+    }
+    mes("For an old man, he's very alert. You can't get an opportunity to pick his pocket.");
+    return;
+}
+mes("You don't want to dip into those pockets without good reason. They're holy...and filthy.");
+
+// W only.
+[opnpcu,father_urhney]
+if (last_useitem = thigui_chalice | last_useitem = thigui_chalice_key) {
+    mes("No, that would be a terrible idea.");
+    return;
+}
+~displaymessage(^dm_default);

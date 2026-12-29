@@ -149,8 +149,8 @@ if(~p_choice2("I'll use Zamorak's head for the statue.", 1, "I'll use Icthlarin'
 // A chisel on a 5 kg granite block while the statue waits for its head.
 [label,enakh_carve_head]
 if(%enakh_quest ! ^enakh_body | %enakh_statue_multivar ! 3 | %enakh_lazim_statue_head_blurb = ^false) {
-    ~displaymessage(^dm_default);
-    return;
+    // No head to carve: the chisel splits the block as usual (skill_mining/scripts/granite.rs2).
+    @split_granite(enakh_granite_medium);
 }
 anim(enakh_player_chisel, 0);
 sound_synth(enak_chisel, 1, 0); // STAND-IN:

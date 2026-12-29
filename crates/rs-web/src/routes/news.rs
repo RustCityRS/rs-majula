@@ -68,6 +68,7 @@ pub async fn index(
             prev_href => (page > 1).then(|| href(page - 1)),
             next_href => more.then(|| href(page + 1)),
             user => super::web_user(&app, &headers).await?,
+            dev_board => super::shows_board(&app, &headers).await?,
         },
     )?;
     Ok(html.into_response())
@@ -100,6 +101,7 @@ pub async fn post(
             categories => Serde(categories),
             post => Serde(post),
             user => super::web_user(&app, &headers).await?,
+            dev_board => super::shows_board(&app, &headers).await?,
         },
     )?;
     Ok(html.into_response())
