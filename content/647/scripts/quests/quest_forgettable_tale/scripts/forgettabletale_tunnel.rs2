@@ -63,7 +63,9 @@ if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) !
 switch_int (%forget_quest) {
     case ^forgettabletale_room2 :
         ~forgettabletale_ride_fade(^forgettabletale_room2_arrive);
-        if (%forget_room1_listening = 0) ~forgettabletale_eavesdrop;
+        if (%forget_room1_listening = 0) {
+            ~forgettabletale_eavesdrop;
+        }
     case ^forgettabletale_room4 : ~forgettabletale_ride_fade(^forgettabletale_room4_arrive);
     case ^forgettabletale_room6 : ~forgettabletale_ride_fade(^forgettabletale_room6_arrive);
     case default :
