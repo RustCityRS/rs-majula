@@ -514,6 +514,9 @@ if (%mdaughter_quest_var = ^mdaughter_complete) {
 if (%rm_quest = ^rm_complete) {
     $questpoints = add($questpoints, ^rm_questpoints);
 }
+if (%sum1_quest = ^sum1_complete) {
+    $questpoints = add($questpoints, ^spirit_summer_1_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
