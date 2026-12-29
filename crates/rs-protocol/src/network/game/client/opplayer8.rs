@@ -8,11 +8,11 @@ use rs_protocol_macros::client_prot;
 use rs_util::Pid;
 
 #[cfg_attr(rev = "530", client_prot(Fixed(2), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(3), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(3), UserEvent))]
 #[derive(Debug)]
 pub struct OpPlayer8 {
     pub pid: Pid,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub ctrl: bool,
 }
 
@@ -25,9 +25,12 @@ impl ClientProtMessage for OpPlayer8 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for OpPlayer8 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
+        #[cfg(rev = "592")]
+        let (ctrl, pid) = (buf.g1_alt1() != 0, Pid::new(buf.g2_alt1()));
+        #[cfg(since_647)]
         let (ctrl, pid) = (buf.g1() != 0, Pid::new(buf.g2_alt1()));
         OpPlayer8 { pid, ctrl }
     }
@@ -42,11 +45,14 @@ impl ClientProtEncode for OpPlayer8 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for OpPlayer8 {
     const PROT: ClientProt = ClientProt::OpPlayer8;
 
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        buf.p1_alt1(self.ctrl as u8);
+        #[cfg(since_647)]
         buf.p1(self.ctrl as u8);
         buf.p2_alt1(self.pid.raw());
     }

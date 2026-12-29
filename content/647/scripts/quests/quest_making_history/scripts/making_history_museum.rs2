@@ -1,0 +1,92 @@
+// The museum at the outpost (cache 786's map n38_52), put up at the delivery
+// (%makinghistory_objloc). Texts are the runescape.wiki transcripts' ("Shield Display", "Large
+// Display", "Bookcase (Outpost)" and the three books'), all later than 2011: no 2011 text was
+// found. No source for how they were shown: the cards are message boxes, the two long texts the
+// two-page book and the short one a message box.
+
+[oploc1,makinghistory_shield_display_multiloc]
+~mesbox("Inside the case is a giant shield, the plate reads: 'This shield comes from the Fourth age when people were fighting to become more settled and less nomadic'.");
+
+// The ground floor's case.
+[oploc1,makinghistory_large_display1_multiloc]
+~mesbox("Inside the case are three items, the first is a helmet, and its card reads: 'The helm worn by Wally in his defeat of Delrith the Demon 150 years ago.'");
+~mesbox("Next is a battle axe, its card reads: 'The axe of Arrav, left behind by accident before he journeyed on his quest for the shield to save the people of Avarrocka.'");
+~mesbox("Lastly are a pair of old boots, their card reads: 'These boots were worn by Randas before he was corrupted by Zamorak's promises of glory.'");
+
+// The first floor's case.
+[oploc1,makinghistory_large_display2_multiloc]
+~mesbox("Inside the case are three items. The first is a flag of Saradomin, and its card reads: 'This flag was held high by an incoming Saradominist force that did battle in the outpost 98 years after the start of the Fifth age. Its good condition is a testament to the importance of such items to warriors of those times.'");
+~mesbox("Next is an iron mace and its card reads: 'The mace comes from the Fourth Age. A time when people were first mining metals and putting them to use. Historians suspect this was one of the first uses for the metal.'");
+~mesbox("The last object is a flag of Zamorak and its card reads: 'The symbol of Zamorak has made its mark on many items, but none so important as the flag borne into battle. This flag was not only carried into battle, but also had pride of place at the top of this outpost in the years known as the Dread Years of Tragedy.'");
+
+[oploc1,makinghistory_bookcase_multiloc]
+~mesbox("There's a great variety of books. Which shall you choose?");
+def_int $book = ~p_choice3("The History of the Outpost.", 1, "The Times of Lathas.", 2, "The Mysterious Adventurer.", 3);
+if ($book = 2) {
+    ~mesbox("You pick up a new looking book: 'The Times of Lathas'. You skim over the heavy book. It talks about the heritage of the line of kings who carry the name Ardignas. They only came into power 68 years ago, but in which time there have been five kings, the current being King Lathas.");
+    return;
+}
+%book_page = 0;
+if ($book = 1) {
+    split_init(~making_history_outpost_text, 175, 22, q8_full);
+    def_int $last_outpost = calc(split_pagecount - 1);
+    @book_flip_page(0, 0, $last_outpost, making_history_outpost_book);
+}
+split_init(~making_history_adventurer_text, 175, 22, q8_full);
+def_int $last_adventurer = calc(split_pagecount - 1);
+@book_flip_page(0, 0, $last_adventurer, making_history_adventurer_book);
+
+[proc,making_history_outpost_book]
+split_init(~making_history_outpost_text, 175, 22, q8_full);
+~book_page("The History of the Outpost", %book_page);
+
+[proc,making_history_adventurer_book]
+split_init(~making_history_adventurer_text, 175, 22, q8_full);
+~book_page("The Mysterious Adventurer", %book_page);
+
+[proc,making_history_outpost_text]()(string)
+def_string $text = "Approximately 140 years after the establishment of the outpost, a great traveller, known only as <displayname> unravelled the history of the outpost.||";
+$text = append($text, "It transpires that the outpost was first established to protect the nearby city of Ardougne from threats, spotting them before they had the chance to reach the city. There followed a long period without war during which the outpost was abandoned as a pointless project. Various people visited the outpost for various reasons, but none left any particular mark on history. The first and most important mark wasn't until 65 years after the establishment of the outpost, when a group of Zamorak followers moved in.||");
+$text = append($text, "The Zamorakians' only purpose seemed to be the disruption of the nearby city of Ardougne, over the years now known as the 'The Dreaded Years of Tragedy'.||");
+$text = append($text, "The leader of the Zamorak followers had once had a great friend. However, when they were still young they had both fallen apart in a disagreement over religion. One decided that Saradomin was the god for him, and the other chose Zamorak. It just so happened that when the City of Ardougne called for help to rid them of these Zamorakians, that the incoming force were Saradominists led by the other ex-friend. This in-turn led to a battle simply known as 'The Great Battle', perhaps because little was known about its activity with it being a small battle in terms of numbers, (although not in power, we suspect).||");
+$text = append($text, "The battle produced two survivors - the two ex-friends, both being the most powerful mages. It is said that they settled their differences on the grounds of the friendship they had lost, as well as the loss of life and time.||");
+$text = append($text, "Settling for the neutral god Guthix, the two went about their ways to spread equality among the people. One of the friends became king, to listen to people's views and ensure a fair and equal life for everyone, whilst the other friend founded the market place, allowing people to trade their skills and wares under equal rights and opportunities.");
+return($text);
+
+// The list names only the deeds done. Which quest each line stands for is our reading of it; the
+// lines for quests not in the game, and the two that could be more than one quest (Guthix's
+// stone, the Dagannoth), are left out.
+[proc,making_history_adventurer_text]()(string)
+def_string $text = "Word is spreading of a brave and intelligent adventurer who goes by the name '<displayname>', <text_gender("he", "she")> has talked to a great many people, helping solve problems and improving their lives.||The list of achievements include:";
+if (%demonslayer_main = ^demon_complete) {
+    $text = append($text, "|| - Confronting the demon Delrith with the sword, Silverlight.");
+}
+if (%prieststart = ^priest_complete) {
+    $text = append($text, "|| - Returning the skull of a ghost so that he may rest in peace.");
+}
+if (%cookquest = ^cook_complete) {
+    $text = append($text, "|| - Collecting ingredients for the chef in Lumbridge to make a cake.");
+}
+if (%biohazard >= ^biohazard_complete) {
+    $text = append($text, "|| - Meddling with Mourner's soup in West Ardougne.");
+}
+if (%sheep = ^sheep_complete) {
+    $text = append($text, "|| - Shearing many sheep to help Fred the Farmer.");
+}
+if (%spy = ^blackknight_complete) {
+    $text = append($text, "|| - Sabotaging the plans of the black knights with just a cabbage!");
+}
+if (%haunted = ^haunted_complete) {
+    $text = append($text, "|| - Turning a chicken called Ernest into a man.");
+}
+if (%fishingcompo = ^fishingcompo_complete) {
+    $text = append($text, "|| - Participating in the fishing contest at Hemenster and winning first prize.");
+}
+if (%fluffs = ^fluffs_complete) {
+    $text = append($text, "|| - Searching for a lost cat and returning its kitten.");
+}
+if (%legendsquest = ^legends_complete) {
+    $text = append($text, "|| - Getting initiated into the elitist Legend's Guild.");
+}
+$text = append($text, "||The list goes on, so we can see that this <displayname> is destined for great things for which the world should be truly grateful!");
+return($text);

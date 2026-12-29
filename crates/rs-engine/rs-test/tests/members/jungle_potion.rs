@@ -9,6 +9,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+#[cfg(all(since_592, before_647))]
+use rs_pack::types::{LocAngle, LocShape};
 #[cfg(all(since_647, before_742))]
 use rs_test::names::com;
 use rs_test::runner;
@@ -369,6 +371,16 @@ fn trufitus_starts_the_quest_once_druidic_ritual_is_done() {
 fn each_herb_is_found_only_once_trufitus_asks_for_it() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        // 592 lacks l43_47. Both 530 and 647 put the vine and soil on these tiles.
+        #[cfg(all(since_592, before_647))]
+        for (spot, shape) in [
+            (&SPOTS[0], LocShape::CentrepieceDiagonal),
+            (&SPOTS[2], LocShape::CentrepieceStraight),
+        ] {
+            let (x, z) = spot.at;
+            world::place_loc(engine, spot.loc, (x, 0, z), shape, LocAngle::West);
+        }
+
         for spot in &SPOTS {
             // The stage before he asks: nothing to find.
             let mut client = login(engine, "jungle_herbalist", spot.asked - 1);

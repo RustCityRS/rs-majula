@@ -1,0 +1,104 @@
+// Commander Veldaban (multinpc dwarf_city_black_guard_leader, 2826,10215): the offer and the
+// progress talks. Lines: 2011 wiki, The Giant Dwarf (oldid 557288).
+// No source found: any chathead expression (every line is neutral). The talks for the boots
+// with the axe and the clothes with the axe are not in the transcript: the player's line is
+// left out (see giantdwarf_veldaban_status).
+[opnpc1,dwarf_city_black_guard_leader]
+@giantdwarf_veldaban_talk;
+
+[opnpc1,commander_veldaban_8821]
+@giantdwarf_veldaban_talk;
+
+[label,giantdwarf_veldaban_talk]
+// Forgettable Tale of a Drunken Dwarf (quest_forgettable_tale/scripts/forgettabletale_veldaban.rs2).
+if (~forgettabletale_veldaban_has_talk = true) {
+    @forgettabletale_veldaban_talk;
+}
+// Forgiveness of a Chaos Dwarf (quest_forgiveness/scripts/quest_forgiveness.rs2) follows this quest;
+// a player who had already begun it goes on with it.
+if (%giantdwarf_quest = ^giantdwarf_complete | %ra3_quest ! ^forgiveness_not_started) {
+    @forgiveness_veldaban;
+}
+if (%giantdwarf_quest = ^giantdwarf_not_started) {
+    if (%giantdwarf_veldaban_introduced = 0) {
+        // Not met in the cutscene: no talk the wiki gives.
+        ~chatnpc("<p,neutral>Identify yourself, human!");
+        return;
+    }
+    @giantdwarf_veldaban_offer;
+}
+if (%giantdwarf_quest = ^giantdwarf_supporting) {
+    @giantdwarf_veldaban_report;
+}
+@giantdwarf_veldaban_status;
+
+// "Now listen carefully": the offer, also what he says again after a rejection.
+[label,giantdwarf_veldaban_offer]
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Now listen carefully. I have a task for you.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I want you to go and see the local sculptor and help him build a new statue.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Will you do this for us?");
+def_int $option = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>No, I can't be bothered.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>You destroy our statue and you cannot be bothered to help rebuild it? By Guthix, you are rude... even for a human!");
+    return;
+}
+if (stat_base(crafting) < ^giantdwarf_req_crafting | stat_base(firemaking) < ^giantdwarf_req_firemaking | stat_base(magic) < ^giantdwarf_req_magic | stat_base(thieving) < ^giantdwarf_req_thieving | %alternate_spells ! 0) {
+    if_close;
+    mes("<col=eb2f2f>You do not meet the requirements to start : 'The Giant Dwarf'.</col>");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I will do this.");
+~giantdwarf_set_progress(^giantdwarf_started);
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>You are a good human, <displayname>.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Now, I need you to go to Blasidar, he is a sculptor who lives in Keldagrim-East, in the building north-west of the brewery.");
+~chatplayer("<p,neutral>To be honest I'm not much of a sculptor myself.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Oh, don't worry!");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I just need you to help him out while he rebuilds the statue.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I'm sure there are many tasks that he needs doing.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+// After accepting: the reply depends on what Blasidar's model wears (giantdwarf_model_state).
+[label,giantdwarf_veldaban_status]
+if (%giantdwarf_quest = ^giantdwarf_head) {
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I see the new statue is nearly completed, <displayname>! Well done!");
+    ~chatplayer("<p,neutral>Yes, it just needs a head now. But I'm not sure the Consortium is able to make a decision on what the head should look like.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Perhaps you can be of help here again. If you can get a director to trust you enough, they might let you come along to one of their meetings.");
+    ~chatplayer("<p,neutral>Do you really think they would do that? Letting a human in on their meetings?");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I can come along if you like. You, as an outsider, are in an excellent position to influence the Consortium.");
+    ~chatplayer("<p,neutral>I'll see what I can do again.");
+    return;
+}
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>How are you getting on with rebuilding our statue, <displayname>?");
+def_int $state = %giantdwarf_model_state;
+if ($state = 0) {
+    ~chatplayer("<p,neutral>I haven't really done much yet...");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Get back to it as soon as you can, please!");
+    return;
+}
+def_string $items = "";
+if ($state = ^giantdwarf_boots) {
+    $items = "a set of boots";
+} else if ($state = ^giantdwarf_torso) {
+    $items = "some decorative clothes";
+} else if ($state = ^giantdwarf_axe) {
+    $items = "a restored battleaxe";
+} else if ($state = calc(^giantdwarf_boots + ^giantdwarf_torso)) {
+    $items = "a set of boots and some decorative clothes";
+} else if ($state = calc(^giantdwarf_boots + ^giantdwarf_axe)) {
+    // No source found: the player's line for the boots and the axe alone; left out.
+    $items = "";
+} else if ($state = calc(^giantdwarf_torso + ^giantdwarf_axe)) {
+    // No source found: the player's line for the clothes and the axe alone; left out.
+    $items = "";
+} else {
+    $items = "a set of boots, some decorative clothes and a restored battleaxe";
+}
+if (compare($items, "") ! 0) {
+    ~chatplayer("<p,neutral>Well, I've brought Blasidar <$items>. So it's going alright.");
+}
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Great, excellent work so far! I knew I could rely on you!");
+
+[proc,giantdwarf_set_progress](int $stage)
+%giantdwarf_quest = $stage;
+~send_quest_progress(^questlist_giantdwarf, %giantdwarf_quest, ^giantdwarf_complete);

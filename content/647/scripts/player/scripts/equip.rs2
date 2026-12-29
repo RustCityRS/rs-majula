@@ -20,6 +20,7 @@
 if (p_finduid(uid) = false) { return; }
 if ($op = 1) {
     if_close;
+    ~rest_end;
     ~unequip($slot);
 } else if ($op = 10) {
     ~worn_examine($slot);
@@ -135,6 +136,7 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous)
+    ~task_equip_weapon($obj);
     if (oc_wearpos($obj) = ^wearpos_hat) {
         ~rc_tiara_ruins(null);
     }
@@ -142,6 +144,7 @@ if (p_finduid(uid) = true) {
     if (%tutorial >= 20 & %tutorial <= 30) {
         ~uf_gear_worn($obj);
     }
+    ~task_lumbridge_worn($obj);
 }
 
 [proc,unequip](int $slot)
@@ -203,6 +206,11 @@ if($obj = mm_sigil) {
 }
 if (oc_wearpos($obj) = ^wearpos_hat) {
     ~rc_tiara_ruins($obj);
+}
+// Shadow of the Storm: taking Silverlight off after Agrith-Naar's death (queued, so the message
+// follows whatever took the sword off).
+if (($obj = silverlight | $obj = agrith_silverlight_dyed) & %agrith_quest = ^agrith_calm) {
+    queue(agrith_calm_sword, 0, 0);
 }
 if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
@@ -362,6 +370,7 @@ if (p_finduid(uid) = true) {
 ~update_weapon_category($previous_weapon)
 ~player_combat_stat
 ~mm_greegree_transmogrify(inv_getobj(worn, ^wearpos_rhand)); // greegree transmogrify
+~xmas10_pelt_option;
 // 289's Troll Romance sled walk waits for the Troll Romance port.
 // // Force the sled 'crab walk' glitch. Must be a better way to do this than checking for the sled in the right hand slot, but this works for now.
 // // https://www.youtube.com/watch?v=i9m-APfxg5Y&t=29s

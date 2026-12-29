@@ -109,6 +109,9 @@ if ($item = coins) {
 } else if ($item_is_tradable = false | (map_members = ^false & oc_members($item) = true)) {
     mes("You can't sell this item.");
     return (false);
+} else if (%shop = smki_slayershop) { // no source gives what the slayer shop pays
+    mes("You can't sell this item to this shop.");
+    return (false);
 } else if ((%shop = generalshop3 & $item = silk) | inv_allstock(%shop) = false & inv_stockbase(%shop, oc_uncert($item)) = -1) { // can't sell silk to al-kharid general store
     mes("You can't sell this item to this shop.");
     return (false);
@@ -171,6 +174,7 @@ while($i < $amount) {
     $total_cost = calc($total_cost + $added_amt);
     inv_del(inv, coins, $added_amt);
     inv_moveitem_uncert(%shop, inv, $obj, 1);
+    ~task_lumbridge_obtained($obj);
     $i = calc($i + 1);
 }
 wealth_event(^wealth_shop_buy, oc_debugname($obj), $i, $total_cost);
@@ -206,7 +210,9 @@ wealth_event(^wealth_shop_sell, oc_debugname($obj), $sell_amount, $total_value);
 if($total_value > 0) {
     inv_add(inv, coins, $total_value);
 }
-~task_lumbridge_shop_sold($obj);
+if ($sell_amount > 0) {
+    ~task_lumbridge_shop_sold($obj);
+}
 
 [proc,price_mod](inv $inv, int $diff, obj $obj)(int)
 def_int $base = inv_stockbase($inv, $obj);

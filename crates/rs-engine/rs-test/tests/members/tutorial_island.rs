@@ -1,13 +1,13 @@
-//! 289's Tutorial Island on 530's and 2011's ids.
+//! 289's Tutorial Island on 530, 592 and 2011's ids.
 //!
-//! On 530 a new character starts it, designing itself on interface 771; a
-//! 2011 player never enters it on their own: the `tutorial_island` cheat
-//! does. Each case drives the island as the client does (OPNPC1, OPLOC1,
+//! In 530 and 592 new players start with character design on interfaces
+//! 771 and 900 respectively. In 2011 the `tutorial_island` cheat enters it.
+//! Each case drives the island as the client does (OPNPC1, OPLOC1,
 //! RESUME_PAUSEBUTTON, IF_BUTTON1 on a tab stone) and reads the island's
 //! progress varp: 530's `tutorial` (281), as 289's, and 2011's server-only
 //! `varplayer_419` (2011's 281 is Unstable Foundations').
 //!
-//! - On 530 a new character starts on the island with no tabs, on the design
+//! - On 530 and 592 a new character starts on the island with no tabs, on the design
 //!   screen; accepting the design moves it to step 1, and the guide opens the
 //!   Options tab.
 //! - A returning player standing on the island (the engine's new-player
@@ -69,7 +69,7 @@ fn stats_stone() -> i32 {
 }
 
 fn inventory_stone() -> i32 {
-    com(if cfg!(before_647) {
+    com(if cfg!(before_592) {
         "toplevel:stone3"
     } else {
         "toplevel:stone4"
@@ -318,6 +318,16 @@ fn tab_open(engine: &Engine, pid: Pid, tab: u8) -> bool {
 }
 
 #[cfg(before_647)]
+fn confirm_design(client: &mut HarnessClient) {
+    let button = if cfg!(rev = "592") {
+        "interface_900:confirm_button"
+    } else {
+        "interface_771:confirm_yes"
+    };
+    button1(client, com(button));
+}
+
+#[cfg(before_647)]
 #[test]
 fn a_new_character_designs_itself_on_the_island_with_no_tabs() {
     let _turn = runner::take_turn(&TURN);
@@ -327,22 +337,34 @@ fn a_new_character_designs_itself_on_the_island_with_no_tabs() {
         ticks(engine, &mut client, 3);
         assert_eq!(coord(engine, client.pid), START, "at the island's start");
         assert_eq!(tutorial(engine, client.pid), DESIGN_CHARACTER);
-        assert_eq!(
-            engine.harness_player(client.pid).unwrap().modal_main,
-            Some(iface("interface_771"))
-        );
+        let player = engine.harness_player(client.pid).unwrap();
+        let frame = player.frame_toplevel;
+        #[cfg(rev = "530")]
+        assert_eq!(player.modal_main, Some(iface("interface_771")));
+        #[cfg(rev = "592")]
+        {
+            assert_eq!(player.toplevel, iface("interface_753"));
+            assert_eq!(player.modal_main, Some(iface("interface_900")));
+            assert_eq!(
+                player.modal_main_parent,
+                com("interface_753:fullscreen_interface")
+            );
+        }
+        let tabs = if cfg!(rev = "592") { 16 } else { 14 };
         assert!(instructions_open(engine, client.pid), "the design step");
         assert!(
-            (0..14).all(|tab| !tab_open(engine, client.pid, tab)),
+            (0..tabs).all(|tab| !tab_open(engine, client.pid, tab)),
             "no tabs"
         );
 
-        button1(&mut client, com("interface_771:confirm_yes"));
+        confirm_design(&mut client);
         ticks(engine, &mut client, 2);
         assert_eq!(tutorial(engine, client.pid), DESIGNED_CHARACTER);
-        assert_eq!(engine.harness_player(client.pid).unwrap().modal_main, None);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert_eq!(player.modal_main, None);
+        assert_eq!(player.toplevel, frame);
         assert!(
-            (0..14).all(|tab| !tab_open(engine, client.pid, tab)),
+            (0..tabs).all(|tab| !tab_open(engine, client.pid, tab)),
             "the options tab comes with the guide"
         );
     });
@@ -385,7 +407,7 @@ fn the_cheat_enters_the_island_and_the_guide_and_door_move_it_on() {
         #[cfg(before_647)]
         {
             assert_eq!(tutorial(engine, client.pid), DESIGN_CHARACTER);
-            button1(&mut client, com("interface_771:confirm_yes"));
+            confirm_design(&mut client);
             ticks(engine, &mut client, 2);
         }
         assert_eq!(tutorial(engine, client.pid), DESIGNED_CHARACTER);
@@ -417,8 +439,9 @@ fn the_cheat_enters_the_island_and_the_guide_and_door_move_it_on() {
         #[cfg(before_647)]
         {
             assert_eq!(tutorial(engine, client.pid), SPANNER);
-            assert!(tab_open(engine, client.pid, 11), "the options tab");
-            button1(&mut client, com("toplevel:stone11"));
+            let options = if cfg!(rev = "592") { 12 } else { 11 };
+            assert!(tab_open(engine, client.pid, options), "the options tab");
+            button1(&mut client, com(&format!("toplevel:stone{options}")));
             ticks(engine, &mut client, 2);
             assert_eq!(tutorial(engine, client.pid), OPENED_OPTIONS);
             op_npc1(&mut client, guide);

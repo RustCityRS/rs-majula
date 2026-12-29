@@ -1,0 +1,92 @@
+// Recipe for Disaster: Freeing Pirate Pete. Source: the modern wiki's transcript of the quest (Transcript:Recipe for Disaster/Freeing Pirate Pete), not checked against 2011;
+// the varpbit hundred_pirate_quest_var is the cache's (10 start, 110 end).
+// STAND-IN: the stage numbers between them are our own (quest.constant).
+// The transcript calls Aris "Fortuneteller"; she is gypsy_aris here.
+// STAND-IN: the logout, death and early-fishcake cases are not known.
+
+// Inspect Pete: Aris explains the fishcakes.
+[oploc1,hundred_pirate_base]
+if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
+    return;
+}
+if (inv_total(inv, hundred_pirate_fishcake) > 0) {
+    // STAND-IN: the 2011 line for a player holding fishcakes is missing; this is the modern wiki's.
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Stop messing about and use the fishcakes on him!");
+    return;
+}
+~chatplayer("<p,neutral>How would I go about protecting this nautical fellow from the curse of the culinaromancer then?");
+if (%hundred_pirate_quest_var >= ^rfd_pete_started) {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Err... have you forgotten about the fishcakes already?");
+    ~chatplayer("<p,neutral>I might have, I might not have. This time-travelling stuff just has me a little worn out ok?");
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>To immunise him from the culinaromancer's attack, you will need to feed him fishcakes.");
+} else {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Hmmm... Wait a moment, my future-sense is tingling...");
+    ~chatplayer("<p,neutral>Erm... okay...");
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Ah yes. To immunise him from the culinaromancer's attack, you will need to feed him fishcakes.");
+}
+~chatplayer("<p,neutral>Fishcakes? What, like chocolate cake with fish instead of chocolate?");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>No... Like small bread crumbed fishy delicacies.");
+~chatplayer("<p,neutral>Um... So how would I make those then?");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>I don't know. I am a fortuneteller, not a cook.");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>I don't suppose it occurred to you to ask the actual cook in the room right next door to us?");
+~chatplayer("<p,neutral>Ooooh yeah... I'll be right back!");
+if (%hundred_pirate_quest_var >= ^rfd_pete_started) {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>And try not to forget this time!");
+} else {
+    %hundred_pirate_quest_var = ^rfd_pete_started;
+    ~send_quest_progress(^questlist_rfd_pete, %hundred_pirate_quest_var, ^rfd_pete_complete);
+}
+
+// Using a fishcake on Pete finishes the quest.
+[oplocu,hundred_pirate_base]
+if (last_useitem ! hundred_pirate_fishcake) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%hundred_pirate_quest_var >= ^rfd_pete_complete) {
+    return;
+}
+if (%hundred_pirate_quest_var < ^rfd_pete_cook_ready) {
+    // STAND-IN: not known: using a fishcake on Pete before the quest reaches the cook's recipe; one cannot hold a fishcake then.
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, hundred_pirate_fishcake, 1);
+%hundred_pirate_quest_var = ^rfd_pete_complete;
+stat_advance(cooking, ^rfd_pete_reward_xp);
+stat_advance(crafting, ^rfd_pete_reward_xp);
+stat_advance(fishing, ^rfd_pete_reward_xp);
+stat_advance(smithing, ^rfd_pete_reward_xp);
+~send_quest_complete2(^questlist_rfd_pete, hundred_pirate_fishcake, 250, ^rfd_pete_questpoints, "You have freed Pirate Pete!", "1000 Cooking XP, 1000 Fishing XP, 1000 Smithing XP, 1000 Crafting XP|Access to the Mogre Camp|Increased access to the Culinaromancer's Chest");
+session_log(^log_adventure, "Quest complete: Recipe for Disaster: Freeing Pirate Pete");
+~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>Good work adventurer, I've teleported them away to safety!");
+def_int $left = ~rfd_council_left;
+if ($left > 0) {
+    ~chatnpc_specific("Aris", gypsy_aris, "<p,neutral>You only have <tostring($left)> council members left to protect!");
+}
+
+// The council members still to be freed: the other seven subquests of cache quest.
+[proc,rfd_council_left]()(int)
+def_int $left = 0;
+if (%hundred_dwarf_quest < 60) {
+    $left = calc($left + 1);
+}
+if (%varplayerbit_1867 < 40) {
+    $left = calc($left + 1);
+}
+if (%varplayerbit_1896 < 5) {
+    $left = calc($left + 1);
+}
+if (%hundred_dave_main < 5) {
+    $left = calc($left + 1);
+}
+if (%varplayerbit_1904 < 170) {
+    $left = calc($left + 1);
+}
+if (%chickenquest < 20) {
+    $left = calc($left + 1);
+}
+if (%hundred_ilm_quest < 50) {
+    $left = calc($left + 1);
+}
+return ($left);

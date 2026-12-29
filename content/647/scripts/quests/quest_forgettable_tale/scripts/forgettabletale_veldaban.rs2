@@ -1,10 +1,21 @@
 // Commander Veldaban's offer and progress talk. Lines: runescape.wiki, the quest's transcript
 // (oldid 37098153).
-[opnpc1,dwarf_city_black_guard_leader]
-@forgettabletale_veldaban_talk;
-
-[opnpc1,commander_veldaban_8821]
-@forgettabletale_veldaban_talk;
+// His triggers are in quest_the_giant_dwarf/scripts/giantdwarf_veldaban.rs2, which jumps here
+// when this is true. A Forgiveness of a Chaos Dwarf that is under way is finished first.
+[proc,forgettabletale_veldaban_has_talk]()(boolean)
+if (%giantdwarf_quest ! ^forgettabletale_req_giantdwarf | %forget_quest >= ^forgettabletale_complete) {
+    return(false);
+}
+if (%ra3_quest ! ^forgiveness_not_started & %ra3_quest ! ^forgiveness_complete) {
+    return(false);
+}
+if (%forget_quest >= ^forgettabletale_accepted) {
+    return(true);
+}
+if (%fishingcompo < ^fishingcompo_complete | stat_base(cooking) < 22 | stat_base(farming) < 17) {
+    return(false);
+}
+return(true);
 
 [label,forgettabletale_veldaban_talk]
 // No source found: anything he says before The Giant Dwarf is done, or after this quest.
@@ -38,6 +49,10 @@ def_int $option = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
 if ($option = 1) {
     ~chatplayer("<p,neutral>Some other time, perhaps.");
     ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Very well.");
+    // So that declining leaves his other quest reachable.
+    if (%ra3_quest = ^forgiveness_not_started) {
+        @forgiveness_veldaban;
+    }
     return;
 }
 // No source found: what he says to a player below the requirements.

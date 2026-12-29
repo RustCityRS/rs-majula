@@ -18,17 +18,17 @@ fn anim_key(code: u8) -> String {
         40 => "walkanim_b".into(),
         41 => "walkanim_l".into(),
         42 => "walkanim_r".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         46 => "crawlturn_l".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         47 => "crawlturn_r".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         48 => "runturn_l".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         49 => "runturn_r".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         50 => "walkturn_l".into(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         51 => "walkturn_r".into(),
         _ => format!("unknown{code}"),
     }
@@ -58,7 +58,7 @@ pub fn emit_bas_props(
         let values = values.map(|v| v.to_string()).join(",");
         p.push((27, "transform".into(), format!("{slot},{values}")));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 28 {
         let values: Vec<_> = def
             .op28
@@ -87,25 +87,25 @@ pub fn emit_bas_props(
     if let Some(height) = def.overlayheight {
         p.push((45, "overlayheight".into(), height.to_string()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     for (anim, weight) in &def.random_ready_anims {
         let anim = packs.reference("seq", *anim);
         p.push((52, "randomreadyanim".into(), format!("{anim},{weight}")));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if def.noshadow {
         p.push((53, "unknown53".into(), "no".into()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 54 {
         let (a, b) = def.hill_rotate_limit;
         p.push((54, "hillrotatelimit".into(), format!("{a},{b}")));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some((slot, value)) = def.op55.last() {
         p.push((55, "unknown55".into(), format!("{slot},{value}")));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some((slot, values)) = def.slotoffset.last() {
         let values = values.map(|v| v.to_string()).join(",");
         p.push((56, "slotoffset".into(), format!("{slot},{values}")));

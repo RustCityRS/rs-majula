@@ -1,0 +1,20 @@
+// Rocking Out, part 3: Captain Braindeath's progress, rocko_brain_quest (5 bits of varp
+// rocko_var_2, cache 786 varbit 4825). No source found: any value but 0; our own stage numbers.
+^rocko_brain_none = 0
+// Braindeath has given the five disguises (rocko_brain_taken_items is set with it).
+^rocko_brain_disguised = 1
+// The player has asked the barman for 'rum' and been refused for want of demand.
+^rocko_brain_asked = 2
+// All five disguises have been tried on the drunk barman: he wants the player undisguised.
+^rocko_brain_demand = 3
+// The player holds the barman's order for Braindeath.
+^rocko_brain_has_order = 4
+// The order is handed in and Braindeath's mark given: this captain's part is done.
+^rocko_brain_done = 5
+// Drinks the barman needs before he falls for a disguise (the wiki: "about 5 should do"; the
+// transcript's fifth drink is the last before "I can' have another").
+^rocko_bar_drinks = 5
+// The round's price: the wiki says the player spends 20 coins on beer in all, the barman's
+// reward is 20, and the Rusty Anchor's beer is 2 coins (289, bartender.rs2): five rounds of two beers.
+^rocko_bar_round_cost = 4
+^rocko_bar_reward = 20

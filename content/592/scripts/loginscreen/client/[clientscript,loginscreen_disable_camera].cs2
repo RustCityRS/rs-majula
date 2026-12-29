@@ -1,0 +1,35 @@
+// 2713
+[clientscript,loginscreen_disable_camera](component $component0, component $component1, component $component2, component $component3, component $component4)
+if_sethide($component4, true);
+def_coord $coord5 = null;
+def_int $colour6 = ^black;
+if (%loginscreen_camera_disabled = true) {
+    if_settrans($component1, 0);
+    if_setcolour($component1, ^black);
+    if_sethide($component1, false);
+    if_setontimer($component1, null);
+    if_setontimer($component3, null);
+    %varclient_176 = calc(%varclient_176 - %varclient_176 % 10);
+    $coord5, $colour6 = ~script1239(0);
+    cam_moveto($coord5, 1000, 100, 100);
+    cam_lookat($coord5, 0, 100, 100);
+    if_sethide($component0, false);
+    if_setontimer($component0, "clientscript_2714($component0, $component1, $component2, $component3, $component4, calc(clientclock + 30))");
+    %loginscreen_camera_disabled = false;
+    %loginscreen_previousprofiling = 2;
+} else {
+    if_setoncamfinished($component0, null);
+    if (if_gethide($component1) = true) {
+        if_settrans($component1, 255);
+        if_sethide($component1, false);
+    }
+    if_setcolour($component1, ^black);
+    if_setontimer($component1, "script1253(event_com)");
+    if (if_gethide($component3) = true) {
+        if_settrans($component3, 255);
+        if_sethide($component3, false);
+    }
+    if_setontimer($component3, "script1253(event_com)");
+    if_setontimer($component0, "clientscript_2715($component0, $component1, $component2, $component3, $component4, calc(clientclock + 30))");
+    %loginscreen_camera_disabled = true;
+}

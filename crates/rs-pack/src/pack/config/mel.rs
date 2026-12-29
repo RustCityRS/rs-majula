@@ -64,15 +64,23 @@ fn write_polygon(client: &mut PackedData, props: &ConfigProperties) {
         client.p2(x as u16);
         client.p2(y as u16);
     }
+    #[cfg(before_647)]
+    {
+        assert_eq!(palette.len(), 1);
+        client.p4(palette[0]);
+    }
     client.p4(parse_colour(
         find("polygonfill").expect("Missing polygon fill"),
     ));
-    client.p1(palette.len() as u8);
-    for colour in palette {
-        client.p4(colour);
-    }
-    for slot in outline {
-        client.p1(slot);
+    #[cfg(since_647)]
+    {
+        client.p1(palette.len() as u8);
+        for colour in palette {
+            client.p4(colour);
+        }
+        for slot in outline {
+            client.p1(slot);
+        }
     }
 }
 

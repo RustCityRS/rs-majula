@@ -123,10 +123,8 @@ switch_int (%forgettabletale_rowdy_item) {
     case default : return(steel_dart);
 }
 
-// Khorvak. His talk after Between a Rock (`betweenarock_others.rs2`, PR #324) takes the same
-// trigger: join the two with a guarded jump when both are in.
-[opnpc1,dwarfrock_engineer2]
-@forgettabletale_khorvak;
+// Khorvak. His trigger is in quest_betweenarock/scripts/betweenarock_others.rs2, which jumps
+// here while this quest wants his seed.
 
 [label,forgettabletale_khorvak]
 if (~forgettabletale_wants_seed(%forget_seed3_given) = false) {

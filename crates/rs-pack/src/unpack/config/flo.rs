@@ -79,7 +79,11 @@ pub fn emit_flo_props(
             let v = def.waterfogscale;
             p.push((14, "waterfogscale".into(), v.to_string()));
         }
-        #[cfg(since_647)]
+        #[cfg(rev = "592")]
+        if opcode == 15 {
+            p.push((15, "texturealt".into(), def.texture_alt.to_string()));
+        }
+        #[cfg(since_592)]
         if opcode == 16 {
             let v = def.waterfogoffset;
             p.push((16, "waterfogoffset".into(), v.to_string()));

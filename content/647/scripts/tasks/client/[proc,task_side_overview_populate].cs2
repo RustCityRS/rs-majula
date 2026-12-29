@@ -69,8 +69,8 @@ def_int $int7 = 0;
 def_int $int8 = 15;
 def_int $int9 = 0;
 def_string $string4 = "";
-def_int $rgb10 = ^black;
-$int9, $string4, $rgb10 = ~task_requirements($int0);
+def_int $colour10 = ^black;
+$int9, $string4, $colour10 = ~task_requirements($int0);
 if (map_lang = 1 | map_lang = 3 | map_lang = 2) {
     if_sethide(task_side:com_121, true);
     if_sethide(task_side:close_arrow, true);

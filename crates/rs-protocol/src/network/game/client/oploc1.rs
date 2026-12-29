@@ -1,24 +1,22 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
-use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
+use crate::network::game::{client::ClientProtEncode, client_prot::ClientProt};
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
-#[cfg_attr(before_647, client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(rev = "647", client_prot(Fixed(7), UserEvent))]
+#[cfg_attr(before_592, client_prot(Fixed(6), UserEvent))]
+#[cfg_attr(any(rev = "592", rev = "647"), client_prot(Fixed(7), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
 #[derive(Debug)]
 pub struct OpLoc1 {
     pub x: u16,
     pub z: u16,
     pub loc: TypeId,
-    #[cfg(since_647)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub ctrl: bool,
 }
 
@@ -50,6 +48,29 @@ impl ClientProtEncode for OpLoc1 {
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.x);
         buf.p2_alt2(self.loc.g2());
+        buf.p2(self.z);
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtMessage for OpLoc1 {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let x = buf.g2_alt3();
+        let ctrl = buf.g1() != 0;
+        let loc = TypeId::from_g2(buf.g2());
+        let z = buf.g2();
+        OpLoc1 { loc, x, z, ctrl }
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtEncode for OpLoc1 {
+    const PROT: ClientProt = ClientProt::OpLoc1;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.x);
+        buf.p1(self.ctrl as u8);
+        buf.p2(self.loc.g2());
         buf.p2(self.z);
     }
 }

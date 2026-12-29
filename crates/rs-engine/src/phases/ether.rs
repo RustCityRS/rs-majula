@@ -8,10 +8,18 @@ use rs_entity::build::MAX_PLAYERS;
 use rs_protocol::LoginResponse;
 #[cfg(before_647)]
 use rs_protocol::network::game::server::message_private::MessagePrivate;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::server::update_friendlist::UpdateFriendList;
-#[cfg(before_647)]
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server::update_friendlist::{FriendEntry, UpdateFriendlist};
+#[cfg(before_592)]
 use rs_protocol::network::game::server::update_ignorelist::UpdateIgnoreList;
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server::update_ignorelist_full::{
+    IgnoreEntry, UpdateIgnorelistFull,
+};
+#[cfg(rev = "592")]
+use rs_util::base37::{to_raw_username, to_screen_name};
 use rs_vm::engine::ScriptPlayer;
 use tracing::warn;
 
@@ -95,12 +103,25 @@ impl Engine {
                         #[cfg(all(since_530, before_647))]
                         {
                             let world = u16::from(node).saturating_sub(9);
+                            #[cfg(rev = "530")]
                             active.write(UpdateFriendList {
                                 user37: friend37,
                                 world,
                                 rank: 0,
                                 world_name: &format!("World {world}"),
                                 world_flag: 1,
+                            });
+                            #[cfg(rev = "592")]
+                            active.write(UpdateFriendlist {
+                                friends: vec![FriendEntry {
+                                    renamed: false,
+                                    name: to_screen_name(&to_raw_username(friend37 as u64)),
+                                    previous_name: String::new(),
+                                    world,
+                                    rank: 0,
+                                    world_name: format!("World {world}"),
+                                    platform: 1,
+                                }],
                             });
                         }
                     }
@@ -113,7 +134,23 @@ impl Engine {
                         && let Some(active) = self.get_player_mut(pid)
                     {
                         let signed: Vec<i64> = users37.iter().map(|&h| h as i64).collect();
+                        #[cfg(before_592)]
                         active.write(UpdateIgnoreList { users37: &signed });
+                        #[cfg(rev = "592")]
+                        active.write(UpdateIgnorelistFull {
+                            entries: users37
+                                .into_iter()
+                                .map(|user| {
+                                    let name = to_raw_username(user);
+                                    IgnoreEntry {
+                                        display_name: to_screen_name(&name),
+                                        name,
+                                        prev_name: String::new(),
+                                        prev_display_name: String::new(),
+                                    }
+                                })
+                                .collect(),
+                        });
                         active.ignores = signed;
                     }
                 }
@@ -130,6 +167,16 @@ impl Engine {
                     if let Some(pid) = self.find_pid_by_user37(recipient37)
                         && let Some(active) = self.get_player_mut(pid)
                     {
+                        #[cfg(rev = "592")]
+                        active.write(MessagePrivate {
+                            sender: to_screen_name(&to_raw_username(sender37)),
+                            display_name: None,
+                            msg_uid_hi: (msg_id as u32 >> 24) as u16,
+                            msg_uid_lo: msg_id,
+                            tier: level,
+                            message_data: bytes,
+                        });
+                        #[cfg(before_592)]
                         active.write(MessagePrivate {
                             user37: sender37 as i64,
                             id: msg_id,
@@ -140,7 +187,7 @@ impl Engine {
                 }
                 #[cfg(since_647)]
                 EtherInbound::MessagePrivate { .. } => {}
-                // From 647 a named session's friends list itself tells the
+                // From 592 a named session's friends list itself tells the
                 // client it has loaded; FRIENDLIST_LOADED would set it back to
                 // connecting.
                 EtherInbound::FriendListComplete { target37 } => {
@@ -148,7 +195,12 @@ impl Engine {
                     if let Some(pid) = self.find_pid_by_user37(target37)
                         && let Some(active) = self.get_player_mut(pid)
                     {
+                        #[cfg(before_592)]
                         active.friendlist_loaded(2);
+                        #[cfg(rev = "592")]
+                        active.write(UpdateFriendlist {
+                            friends: Vec::new(),
+                        });
                     }
                     #[cfg(any(before_254, since_647))]
                     let _ = target37;

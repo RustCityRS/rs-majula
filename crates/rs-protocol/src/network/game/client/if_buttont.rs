@@ -5,20 +5,20 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::TypeId;
 
 #[cfg_attr(rev = "530", client_prot(Fixed(12), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(16), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(16), UserEvent))]
 #[derive(Debug)]
 pub struct IfButtonT {
     pub com: i32,
     pub slot: u16,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj: TypeId,
     pub com2: i32,
     pub slot2: u16,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj2: TypeId,
 }
 
@@ -38,8 +38,26 @@ impl ClientProtMessage for IfButtonT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for IfButtonT {
+    #[cfg(rev = "592")]
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let com2 = buf.g4s();
+        let slot = buf.g2_alt1();
+        let slot2 = buf.g2();
+        let com = buf.g4s();
+        let obj2 = TypeId::from_g2(buf.g2_alt1());
+        let obj = TypeId::from_g2(buf.g2());
+        IfButtonT {
+            com,
+            slot,
+            obj,
+            com2,
+            slot2,
+            obj2,
+        }
+    }
+
     #[cfg(rev = "647")]
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let com2 = buf.g4s();
@@ -89,9 +107,19 @@ impl ClientProtEncode for IfButtonT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for IfButtonT {
     const PROT: ClientProt = ClientProt::IfButtonT;
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4(self.com2);
+        buf.p2_alt1(self.slot);
+        buf.p2(self.slot2);
+        buf.p4(self.com);
+        buf.p2_alt1(self.obj2.g2());
+        buf.p2(self.obj.g2());
+    }
 
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {

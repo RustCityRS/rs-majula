@@ -227,7 +227,9 @@ if ($option = 2) {
 %forget_gardener_task = 5;
 ~chatnpc("<p,neutral>Oh well, I'll see if I can find someone else instead.");
 
-[opnpc1,elstan]
+// Elstan's trigger is in quest_fairytale1/scripts/fairytale1_gardeners.rs2, which jumps here
+// while the letter is to be delivered.
+[label,forgettabletale_elstan]
 if (%forget_gardener_task ! 2 | inv_total(inv, forget_gardener_letter) = 0) {
     ~displaymessage(^dm_default);
     return;
