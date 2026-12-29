@@ -1,42 +1,42 @@
 // Lazim, the sculptor (runescape.wiki Transcript:Enakhra's Lament: no 2011 transcript exists;
 // the accept screen's options and the weight, per-size and "why" replies are from its latest
 // revision, the rest matches oldid=9179113, 2013). Mesanims are guessed.
-[opnpc1,enakh_lazim]
+[opnpc1,enakh_lazim_statue_east_multinpc]
 switch_int(%enakh_quest) {
     case ^enakh_not_started :
-        ~chatnpc("<p,happy>Ah, an adventurer. Could you spare some of your time to help me?");
+        ~enakh_lazim_chatnpc("<p,happy>Ah, an adventurer. Could you spare some of your time to help me?");
         @enakh_lazim_matter;
     case ^enakh_started :
         @enakh_lazim_base_stone;
     case ^enakh_base_given :
         if(inv_total(inv, sandstone_base) > 0) {
             ~chatplayer("<p,happy>I've made the base of the statue!");
-            ~chatnpc("<p,happy>Excellent. Now, just put it on the flat ground next to me.");
+            ~enakh_lazim_chatnpc("<p,happy>Excellent. Now, just put it on the flat ground next to me.");
         }
 }
 
 [label,enakh_lazim_matter]
 ~chatplayer("<p,quiz>Why, what's the matter?");
-~chatnpc("<p,sad>It's a sorry tale. I was once an accomplished sculptor, you see. I made statues for the kings, queens and rulers of Gielinor. But then there was the accident... After that, I could never hold a chisel again. But I have been struck by my muse while travelling the desert, and want nothing more than to build a statue in this area. The desert's plain and full of sand, and needs more decoration.");
+~enakh_lazim_chatnpc("<p,sad>It's a sorry tale. I was once an accomplished sculptor, you see. I made statues for the kings, queens and rulers of Gielinor. But then there was the accident... After that, I could never hold a chisel again. But I have been struck by my muse while travelling the desert, and want nothing more than to build a statue in this area. The desert's plain and full of sand, and needs more decoration.");
 ~chatplayer("<p,quiz>So, what would you need my help with?");
-~chatnpc("<p,neutral>As I said, I can't hold a chisel, but I can guide you in crafting the statue for me. I'd need you to quarry the stone for it, as well. Well, will you help me with my art?");
+~enakh_lazim_chatnpc("<p,neutral>As I said, I can't hold a chisel, but I can guide you in crafting the statue for me. I'd need you to quarry the stone for it, as well. Well, will you help me with my art?");
 if(~p_choice2("Accept quest", 1, "Not right now", 2) = 1) {
     @enakh_lazim_accept;
 }
 ~chatplayer("<p,neutral>I don't know, that sounds like a lot of work.");
-~chatnpc("<p,neutral>All true art requires work.");
+~enakh_lazim_chatnpc("<p,neutral>All true art requires work.");
 
 [label,enakh_lazim_accept]
 ~chatplayer("<p,happy>Of course! You'll have to explain it to me as you go along, but count me in.");
-~chatnpc("<p,happy>Excellent.");
+~enakh_lazim_chatnpc("<p,happy>Excellent.");
 %enakh_quest = ^enakh_started;
 ~chatplayer("<p,quiz>What should I be doing to make your statue?");
-~chatnpc("<p,neutral>There is a stone quarry nearby; I require several blocks of sandstone in order to make the statue. Each of these blocks should be around... well, let's say thirty two kilograms for the first one.");
+~enakh_lazim_chatnpc("<p,neutral>There is a stone quarry nearby; I require several blocks of sandstone in order to make the statue. Each of these blocks should be around... well, let's say thirty two kilograms for the first one.");
 ~chatplayer("<p,shock>I can't mine a block that big!");
-~chatnpc("<p,neutral>Well, then, bring me enough smaller blocks to make thirty two kilograms, and I will deal with it.");
+~enakh_lazim_chatnpc("<p,neutral>Well, then, bring me enough smaller blocks to make thirty two kilograms, and I will deal with it.");
 if(~p_choice2("So, how much do different blocks of sandstone weigh?", 1, "Okay, I'll get on with it.", 2) = 1) {
     ~chatplayer("<p,quiz>So how much do different blocks of sandstone weigh?");
-    ~chatnpc("<p,neutral>From what the last adventurer told me, there are tiny blocks that weigh 1 kg, small blocks that weigh 2 kg, and medium-sized blocks that weigh 5 kg. There are also large blocks that weigh 10 kg, but I doubt a weedy adventurer like you could even carry one, let alone mine one cleanly. Apparently, the more skilled you are at mining, the larger the blocks you can chip off the rock.");
+    ~enakh_lazim_chatnpc("<p,neutral>From what the last adventurer told me, there are tiny blocks that weigh 1 kg, small blocks that weigh 2 kg, and medium-sized blocks that weigh 5 kg. There are also large blocks that weigh 10 kg, but I doubt a weedy adventurer like you could even carry one, let alone mine one cleanly. Apparently, the more skilled you are at mining, the larger the blocks you can chip off the rock.");
     return;
 }
 ~chatplayer("<p,neutral>Okay, I'll get on with it.");
@@ -45,7 +45,7 @@ if(~p_choice2("So, how much do different blocks of sandstone weigh?", 1, "Okay, 
 // no such block, or one that would pass 32 kg, is not sourced: the talk just ends.
 [label,enakh_lazim_base_stone]
 ~chatplayer("<p,happy>I have some sandstone for you!");
-~chatnpc("<p,neutral>Well, hand it over, then. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
+~enakh_lazim_chatnpc("<p,neutral>Well, hand it over, then. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
 @enakh_lazim_offer;
 
 [label,enakh_lazim_offer]
@@ -80,7 +80,7 @@ if($choice = 1) {
     $thanks = "Either you've been splitting stone into smaller blocks, or you're worse at quarrying stone than I expected.";
 } else {
     ~chatplayer("<p,quiz>Why won't you take more than 32 kg of stone?");
-    ~chatnpc("<p,neutral>Because, adventurer, I'm not going to carry more of your blocks than I absolutely must. If your blocks are too big, break them with a chisel or a pick.");
+    ~enakh_lazim_chatnpc("<p,neutral>Because, adventurer, I'm not going to carry more of your blocks than I absolutely must. If your blocks are too big, break them with a chisel or a pick.");
     @enakh_lazim_blocks;
 }
 if(inv_total(inv, $block) = 0) {
@@ -96,18 +96,18 @@ if(%enakh_lazim_carrying_stone = 0) {
 }
 %enakh_lazim_carrying_stone = calc(%enakh_lazim_carrying_stone + $kg);
 if(%enakh_lazim_carrying_stone = 32) {
-    ~chatnpc("<p,happy>That's enough for the base of the statue, certainly. Here you are, adventurer. Now, use a chisel to craft it into a base for the statue.");
+    ~enakh_lazim_chatnpc("<p,happy>That's enough for the base of the statue, certainly. Here you are, adventurer. Now, use a chisel to craft it into a base for the statue.");
     %enakh_lazim_carrying_stone = 0;
     inv_add(inv, sandstone__32kg, 1);
     %enakh_quest = ^enakh_base_given;
     ~chatplayer("<p,sad>How am I supposed to carry that? It's huge!");
-    ~chatnpc("<p,angry>Oh, stop whining. The last adventurer who helped me was carrying around a girl in a barrel. Zamorak only knows why, but he didn't complain.");
+    ~enakh_lazim_chatnpc("<p,angry>Oh, stop whining. The last adventurer who helped me was carrying around a girl in a barrel. Zamorak only knows why, but he didn't complain.");
     return;
 }
 if($first = ^true) {
-    ~chatnpc("<p,neutral><$thanks> I'm now carrying <tostring(%enakh_lazim_carrying_stone)> kg of your inexpertly-quarried stone. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
+    ~enakh_lazim_chatnpc("<p,neutral><$thanks> I'm now carrying <tostring(%enakh_lazim_carrying_stone)> kg of your inexpertly-quarried stone. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
 } else {
-    ~chatnpc("<p,neutral><$thanks> That makes <tostring(%enakh_lazim_carrying_stone)> kg I'm carrying now. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
+    ~enakh_lazim_chatnpc("<p,neutral><$thanks> That makes <tostring(%enakh_lazim_carrying_stone)> kg I'm carrying now. I need <tostring(sub(32, %enakh_lazim_carrying_stone))> kg more stone to make the base. Do you have any more stone you want to offload onto me?");
 }
 @enakh_lazim_offer;
 
@@ -129,3 +129,12 @@ if($stone = sandstone__32kg) {
 } else {
     inv_add(inv, enakh_sandstone_crafted_body, 1);
 }
+
+// Lazim's lines: the spawned type is the multinpc, which has no name or head of its own.
+[proc,enakh_lazim_chatnpc](string $string)
+// chatnpc's facing (interface_chat's chat.rs2), which chatnpc_specific leaves to its caller.
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Lazim", enakh_lazim, $string);
