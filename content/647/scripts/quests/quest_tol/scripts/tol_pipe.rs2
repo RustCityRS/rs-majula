@@ -224,7 +224,7 @@ if (%tol_pipe_piece5_active = 1) {
 } else {
     if_setmodel(tol_pipe_machine:tol_pipe_piece05, 22554);
 }
-def_boolean $lit = tobool(%tol_pipe_piece3_active);
+def_int $lit = %tol_pipe_piece3_active;
 switch_int (%tol_pipe_rot) {
     case 0 : ~tol_pipe_big($lit, 22549, 22544);
     case 1 : ~tol_pipe_big($lit, 22550, 22545);
@@ -232,8 +232,8 @@ switch_int (%tol_pipe_rot) {
     case default : ~tol_pipe_big($lit, 22548, 22543);
 }
 
-[proc,tol_pipe_big](boolean $lit, int $green, int $grey)
-if ($lit = true) {
+[proc,tol_pipe_big](int $lit, int $green, int $grey)
+if ($lit = 1) {
     if_setmodel(tol_pipe_machine:tol_pipe_piece03, $green);
 } else {
     if_setmodel(tol_pipe_machine:tol_pipe_piece03, $grey);
