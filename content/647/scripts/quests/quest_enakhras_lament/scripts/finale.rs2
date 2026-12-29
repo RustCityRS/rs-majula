@@ -35,7 +35,7 @@ if(~player_npc_hit_roll(^magic_style) = false) {
     return;
 }
 sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
-spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), 92, $duration);
+spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
 %enakh_quest = ^enakh_guard_freed;
 def_int $bones = 0;
 while($bones < 5) {
