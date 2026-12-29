@@ -1,24 +1,22 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
-use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
+use crate::network::game::{client::ClientProtEncode, client_prot::ClientProt};
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
 #[cfg_attr(before_592, client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(all(since_592, before_742), client_prot(Fixed(7), UserEvent))]
+#[cfg_attr(any(rev = "592", rev = "647"), client_prot(Fixed(7), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
 #[derive(Debug)]
 pub struct OpLoc2 {
     pub x: u16,
     pub z: u16,
     pub loc: TypeId,
-    #[cfg(since_592)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub ctrl: bool,
 }
 
@@ -65,17 +63,6 @@ impl ClientProtMessage for OpLoc2 {
     }
 }
 
-#[cfg(rev = "647")]
-impl ClientProtMessage for OpLoc2 {
-    fn decode(buf: &mut Packet, _: usize) -> Self {
-        let loc = TypeId::from_g2(buf.g2_alt1());
-        let ctrl = buf.g1_alt2() != 0;
-        let z = buf.g2_alt2();
-        let x = buf.g2_alt3();
-        OpLoc2 { loc, x, z, ctrl }
-    }
-}
-
 #[cfg(rev = "592")]
 impl ClientProtEncode for OpLoc2 {
     const PROT: ClientProt = ClientProt::OpLoc2;
@@ -85,6 +72,17 @@ impl ClientProtEncode for OpLoc2 {
         buf.p2_alt2(self.z);
         buf.p2_alt3(self.loc.g2());
         buf.p1(self.ctrl as u8);
+    }
+}
+
+#[cfg(rev = "647")]
+impl ClientProtMessage for OpLoc2 {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let loc = TypeId::from_g2(buf.g2_alt1());
+        let ctrl = buf.g1_alt2() != 0;
+        let z = buf.g2_alt2();
+        let x = buf.g2_alt3();
+        OpLoc2 { loc, x, z, ctrl }
     }
 }
 
