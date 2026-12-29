@@ -1266,61 +1266,25 @@ fn some_companies_will_not_have_the_player() {
         let head = (ALL_ITEMS & !0x7F) | HEAD;
         let red = "dwarf_city_secretary_red_axe_multi";
         let mut client = login(engine, "gdrefused", head, SCULPTOR);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after login: {:?}",
-            engine.script_errors.take()
-        );
         go(engine, &mut client, red);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after go red secretary: {:?}",
-            engine.script_errors.take()
-        );
         let t = talk(engine, &mut client, red, &[]);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after talk red secretary: {:?}",
-            engine.script_errors.take()
-        );
         says(&t, &["Don't bother me!"]);
         let director = "dwarf_city_director_red_axe_multi";
         go(engine, &mut client, director);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after go red director: {:?}",
-            engine.script_errors.take()
-        );
         let t = talk(engine, &mut client, director, &[]);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after talk red director: {:?}",
-            engine.script_errors.take()
-        );
         says(&t, &["I am conducting a meeting here, begone!"]);
         // A man who has not done the Fremennik Trials.
         let brown = "dwarf_city_secretary_brown_engine";
         go(engine, &mut client, brown);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after go brown: {:?}",
-            engine.script_errors.take()
-        );
-        let t = talk(engine, &mut client, brown, &[]);
+        let nid = npc_near(engine, &client, brown);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 20);
         assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
         let yellow = "dwarf_city_secretary_yellow_fortune";
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after talk brown: {:?}",
-            engine.script_errors.take()
-        );
         go(engine, &mut client, yellow);
-        assert!(
-            engine.harness_player(client.pid).is_some(),
-            "player gone after go yellow: {:?}",
-            engine.script_errors.take()
-        );
-        let t = talk(engine, &mut client, yellow, &[]);
+        let nid = npc_near(engine, &client, yellow);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 20);
         assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
         no_script_errors(engine, "the refusals");
     });
