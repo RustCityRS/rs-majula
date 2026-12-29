@@ -364,21 +364,34 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
 
 #[test]
 fn lumberyard_dump() {
-    runner::on_loaded_engine(|engine| {
-        for x in 3285..=3325u16 {
-            for z in 3485..=3525u16 {
-                let Some(zone) = engine.zones.zone(x, 0, z) else {
+    runner::on_loaded_engine(|_engine| {
+        use rsmod::rsmod::collision::collision_strategy::CollisionType;
+        let mut seen = std::collections::HashSet::new();
+        let mut todo = vec![(3295u16, 3498u16)];
+        seen.insert(todo[0]);
+        while let Some((x, z)) = todo.pop() {
+            for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
+                if !rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal) {
                     continue;
-                };
-                for loc in zone.locs.iter().filter(|l| l.visible() && l.is_at(x, z)) {
-                    let t = engine.cache.locs.get_by_id(loc.id()).unwrap();
-                    let name: &str = &t.debugname;
-                    let ops = t.op.as_ref().map(|o| format!("{o:?}")).unwrap_or_default();
-                    if ops.contains("Some") || name.contains("door") || name.contains("ladder") {
-                        println!("LOC {x} {z} {name} {ops}");
-                    }
+                }
+                let next = ((x as i32 + dx as i32) as u16, (z as i32 + dz as i32) as u16);
+                if (3285..=3325).contains(&next.0)
+                    && (3485..=3525).contains(&next.1)
+                    && seen.insert(next)
+                {
+                    todo.push(next);
                 }
             }
+        }
+        for z in (3486..=3522u16).rev() {
+            let row: String = (3290..=3322u16)
+                .map(|x| match (seen.contains(&(x, z)), rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)) {
+                    (true, _) => '.',
+                    (false, true) => '#',
+                    (false, false) => ' ',
+                })
+                .collect();
+            println!("MAP {z} {row}");
         }
     });
 }
