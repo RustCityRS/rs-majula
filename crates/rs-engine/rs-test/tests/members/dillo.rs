@@ -313,3 +313,215 @@ fn the_quest_list_opens_its_journal() {
         no_errors(engine);
     });
 }
+
+// Part 2, the theatre plot.
+
+/// Moves the same player one step from the npc `name`, keeping the quest's varbits.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
+    let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    let (nid, x, level, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.y(),
+                n.npc.pathing.coord.z(),
+            )
+        })
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    let (sx, sz) = [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .expect("a walkable tile beside the npc");
+    engine.harness_telejump(client.pid, sx, level, sz);
+    settle(engine, client, 3);
+    nid
+}
+
+fn say(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
+    let nid = beside(engine, client, name);
+    talk(engine, client, nid, choices)
+}
+
+/// `dillo_var1` above `dillo_quest`: the plot and the four miners' varbits.
+fn plot_bits(engine: &Engine, client: &HarnessClient) -> (i32, i32, i32, i32, i32) {
+    let v = engine.cache.varps.get_by_debugname("dillo_var1").unwrap().id;
+    let n = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    let bits = |at: i32| (n >> at) & 7;
+    // plot, ket, xil, mej, hur
+    (bits(6), bits(9), bits(12), bits(15), bits(18))
+}
+
+const BREKT: &str = "dillo_tzhaar_hur_brekt";
+const KLAG: &str = "dillo_tzhaar_hur_klag";
+
+#[test]
+fn brekt_asks_for_help_with_his_play() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, BREKT, 30);
+        let t = say(
+            engine,
+            &mut client,
+            BREKT,
+            &["Can you teach me magma mining?", "But it's very important!"],
+        );
+        assert!(t.said("convince other four TzHaar miners"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 35);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn every_miner_is_persuaded_and_the_roles_are_named() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, BREKT, 35);
+        say(
+            engine,
+            &mut client,
+            BREKT,
+            &["We should change the plot.", "The humans started it."],
+        );
+        let t = say(
+            engine,
+            &mut client,
+            KLAG,
+            &[
+                "How can I make the story better?",
+                "TzHaar who gets assaulted",
+                "Nevermind.",
+            ],
+        );
+        assert!(t.said("it is good that we get recognised"), "{:?}", t.texts);
+        say(
+            engine,
+            &mut client,
+            "tzhaar_mej_kol",
+            &[
+                "How can I make the story better?",
+                "One is a TzHaar-Mej who is aware",
+                "No, thanks.",
+            ],
+        );
+        say(
+            engine,
+            &mut client,
+            "tzhaar_xil_mor",
+            &[
+                "How can I make the story better?",
+                "The criminal could be a TzHaar-Xil.",
+            ],
+        );
+        let t = say(
+            engine,
+            &mut client,
+            BREKT,
+            &["We should decide an ending.", "The criminal's plans are foiled."],
+        );
+        assert!(t.said("That is better than first idea."), "{:?}", t.texts);
+        say(
+            engine,
+            &mut client,
+            "tzhaar_xil_mor",
+            &[
+                "How can I make the story better?",
+                "The plans aren't always foiled.",
+            ],
+        );
+        assert_eq!(plot_bits(engine, &client), (5, 0, 3, 1, 1));
+        let t = say(engine, &mut client, BREKT, &["They are all happy with the plot."]);
+        assert!(t.said("KetKul-Schmul"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 40);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn an_upsetting_change_is_taken_back() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, BREKT, 35);
+        say(
+            engine,
+            &mut client,
+            BREKT,
+            &["We should change the plot.", "The humans started it."],
+        );
+        let t = say(
+            engine,
+            &mut client,
+            KLAG,
+            &[
+                "How can I make the story better?",
+                "Rich TzHaar-Hur uncovers",
+                "Nevermind.",
+            ],
+        );
+        assert!(t.said("been fed enough power"), "{:?}", t.texts);
+        let t = say(engine, &mut client, "tzhaar_mej_kol", &[]);
+        assert!(t.said("The play is horrible!"), "{:?}", t.texts);
+        let t = say(
+            engine,
+            &mut client,
+            BREKT,
+            &["I've still got some stuff to do."],
+        );
+        assert!(t.said("last story that seemed accepted"), "{:?}", t.texts);
+        assert_eq!(plot_bits(engine, &client), (2, 0, 0, 0, 0));
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn brekt_will_not_start_while_the_miners_are_unhappy() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, BREKT, 35);
+        let t = say(engine, &mut client, BREKT, &["They are all happy with the plot."]);
+        assert!(t.said("unless you convince them"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 35);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_stone_slab_vein_needs_training() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, KLAG, 35);
+        // The wall east of Hur-Klag (map spawn 2536,5200).
+        let wall = engine.cache.locs.get_by_debugname("obsidian_wall").unwrap().id;
+        engine.harness_telejump(client.pid, 2537, 0, 5200);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 2536, 5200, wall);
+        let mut messages = Vec::new();
+        for _ in 0..8 {
+            engine.tick();
+            messages.extend(HarnessClient::game_messages(&client.packets()));
+        }
+        assert!(
+            messages
+                .iter()
+                .any(|(_, t)| t.contains("technique to mine stone slabs")),
+            "{messages:?}"
+        );
+        no_errors(engine);
+    });
+}
