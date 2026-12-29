@@ -221,8 +221,11 @@ fn go_to(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
 
 /// Answers the boxes now open with `choices`, and expects no script error.
 fn answer(engine: &mut Engine, client: &mut HarnessClient, what: &str, choices: &[&str]) {
+    println!("step: {what}");
     let errors = counters::get(&COUNTERS.script_errors);
-    let talk = converse(engine, client, choices, 400);
+    // Many clicks here only print messages: the talk then waits out `max` without a packet
+    // from the client, so `max` stays below the 100 cycles that log a silent client out.
+    let talk = converse(engine, client, choices, 60);
     assert!(talk.unanswered.is_none(), "{what}: {:?}", talk.unanswered);
     settle(engine, client, 5);
     assert_eq!(counters::get(&COUNTERS.script_errors), errors, "{what}");
