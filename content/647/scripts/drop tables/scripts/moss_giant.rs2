@@ -9,6 +9,9 @@
 [ai_queue3,mossgiant3] @moss_giant_drop_table;
 [ai_queue3,mossgiant4] @moss_giant_drop_table;
 [ai_queue3,lunar_mossgiant] @moss_giant_drop_table;
+// The tomb's level-84 giant (Roving Elves) shares the page's one drop list and adds the
+// consecration seed.
+[ai_queue3,roving_mossgiant] @moss_giant_drop_table;
 
 [label,moss_giant_drop_table]
 gosub(npc_death);
@@ -18,6 +21,9 @@ if (npc_findhero = ^false) {
 
 // Default drop from config.
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+if (npc_type = roving_mossgiant) {
+    ~roving_mossgiant_seed_drop;
+}
 
 def_int $random = random(128);
 

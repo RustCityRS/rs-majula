@@ -1,0 +1,28 @@
+// The elves' two books. Texts: Transcript:Crystal of seren (oldid 16605119) and the current
+// Transcript:Cadarn lineage; no 2011 copy of either is known.
+
+[opheld1,roving_crystal_book]
+%book_page = 0;
+@book_flip_page(0, 0, 5, roving_crystal_book_page);
+
+[proc,roving_crystal_book_page]
+switch_int (%book_page) {
+    case 0 : ~book("Crystal of seren", "Preface: This book is written to preserve the knowledge of crystal singing. It is by no means meant to cover the advanced concepts required to carry out a chant.||Chapter 1:||What is Crystal seed?||As you may know all crystal equipment is grown from a crystal seed. You may not know that all crystal seeds come from the same place; the ancestral home of Seren. Reading the 'Cerddi' tells us that");
+    case 1 : ~book("Crystal of seren", "crystal seed is sentient, although no one has ever been able converse with any crystal consciousness other than that of Seren. One of the ways we can see this consciousness in action is in the way that crystal equipment, when first used, becomes aligned to that person.||Chapter 2:||Crystal chanting.||As far as we can tell there have always been those with the ability to chant crystal, these tend");
+    case 2 : ~book("Crystal of seren", "to be from the Ithell family, but it has been known for these 'Crystal Chanters' to be born to other families. The thing that makes these 'Crystal Chanters' special is their ability to vocalise perfect pitches beyond that which humans can hear. The idea behind chanting is quite simple: different pitches can change the shape and size of any facet of the seed. This allows a practiced Chanter to make");
+    case 3 : ~book("Crystal of seren", "any number of shapes. It is also possible for particularly gifted individuals to imbue powers into these objects. The only problem with this process is that it is very costly and time consuming. The process can, however, be made more economical: the better the Chanter knows the person for whom they are creating items, the easier it is to make.||Chapter 3:||Crystal Properties.||Although crystal");
+    case 4 : ~book("Crystal of seren", "seeds are highly convenient they do have some drawbacks, the foremost being their brittleness. This will mean that any equipment made from a crystal seed will get weaker as it takes damage until eventually it reverts back to its original form, which can be reused to create any new crystal equipment. Unfortunately it is not possible to repair any Crystal items; it will need to return to seed before");
+    case 5 : ~book("Crystal of seren", "it can be made whole again.||Crystal Seed is one of our most valuable assets but with the loss of the 'World Gate' in the 2nd age access to this resource has been lost. Luckily there is no known way to destroy a crystal seed.");
+}
+
+[opheld1,roving_cadarn_book]
+%book_page = 0;
+@book_flip_page(0, 0, 3, roving_cadarn_book_page);
+
+[proc,roving_cadarn_book_page]
+switch_int (%book_page) {
+    case 0 : ~book("Cadarn lineage", "The Cadarn family is one of the oldest elf clan names. Able to trace its blood line back to one of the eight families brought here by Seren in the First Age, it was the Cadarn's responsibility to protect the other seven clans from any hostility encountered while colonising this new world.||Not much is known about the first generations of elves to walk this land. The only remaining documentation is");
+    case 1 : ~book("Cadarn lineage", "the ancestry records. It's not until the start of the Third Age that we find surviving transcripts, and these are few and far between.||In the Third Age there was constant battling between the different gods and their followers. The need for protection in these troubled times made the Cadarn clan one of the most powerful in the elven domain.||After centuries of fighting, the war finally ended when");
+    case 2 : ~book("Cadarn lineage", "the gods realised that they would destroy the very thing they were fighting over. The gods chose to agree on a pact of non-influence. With no great threat left, the Cadarn clan found that their skills were of little use in Tirannwn.||At the start of the Fourth Age the Cadarn family spearheaded an expansion into the lands east of Arandar. The occupation lasted for several centuries, before its");
+    case 3 : ~book("Cadarn lineage", "final collapse near the end of the Fourth Age. With the death of Baxtorian Cadarn, and his sons not yet of age to rule, the elven clan returned to Tirannwn leaderless. The Cadarn clan lost much standing within the elven council in this time. This led to a cessation of all exploits within the land to the east, and the eventual closure of all routes through Arandar.");
+}

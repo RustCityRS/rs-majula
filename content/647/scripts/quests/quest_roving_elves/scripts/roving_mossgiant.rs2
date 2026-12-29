@@ -1,0 +1,56 @@
+// Roving Elves' level-84 moss giant (2011 wiki Moss giant, revid 544258): it attacks on sight and
+// swings its club for melee or magic damage, up to 140.
+
+[ai_opplayer2,roving_mossgiant]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+// STAND-IN: half the swings are magic; no source gives the split.
+if (random(2) = 0) {
+    ~roving_mossgiant_magic;
+    return;
+}
+def_int $damage = 0;
+if (~npc_player_hit_roll(^crush_style) = true) {
+    $damage = randominc(140);
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+[proc,roving_mossgiant_magic]
+if_close;
+spotanim_pl(roving_mossgiant_impact, 0, 0);
+def_int $damage = 0;
+if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
+    $damage = randominc(140);
+}
+queue(combat_damage_player, 0, ~combat_hit($damage, ^hitmark_magic, 140));
+queue*(playerhit_n_retaliate, 0)(npc_uid);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+~npc_set_attack_vars;
+
+// The old consecration seed: during the quest, and only when the player has neither seed. STAND-IN:
+// the wiki gives "Uncommon" with no number; 1 in 8.
+[proc,roving_mossgiant_seed_drop]
+if (%varplayer_402 ! ^roving_elves_spoken_to_eluned) {
+    return;
+}
+if (inv_total(inv, roving_old_consecration_seed) > 0 | inv_total(bank, roving_old_consecration_seed) > 0) {
+    return;
+}
+if (random(8) = 0) {
+    obj_add(npc_coord, roving_old_consecration_seed, 1, ^lootdrop_duration);
+}

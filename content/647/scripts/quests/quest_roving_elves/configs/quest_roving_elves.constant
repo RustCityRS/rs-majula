@@ -1,0 +1,24 @@
+// %varplayer_402. Cache 786's quest config gives 2 (started) and 6 (complete);
+// 3, 4 and 5 are unsourced stage numbers.
+^roving_elves_not_started = 0
+^roving_elves_started = 2
+^roving_elves_spoken_to_eluned = 3
+^roving_elves_seed_enchanted = 4
+^roving_elves_seed_planted = 5
+
+// Bit of %roving_elves_bits set by searching the fire remains (unsourced bit number; bit 4 is
+// cache 786's roving_entered_waterfall_to_plant_seed).
+^roving_elves_bit_fire_found = 0
+^roving_elves_bit_seed_planted = 4
+
+// STAND-IN: the chalice room's bounds, taken around the room's door, statue and chalice tiles; no
+// source gives an exact zone.
+^roving_elves_chalice_room_sw = 0_40_154_35_45
+^roving_elves_chalice_room_ne = 0_40_154_52_63
+
+// More unused bits of %roving_elves_bits (unsourced bit numbers): the reward that was taken,
+// whether Ilfeen has been met, and the number of her enchantments (0 to 4).
+^roving_elves_bit_shield_chosen = 1
+^roving_elves_bit_met_ilfeen = 2
+^roving_elves_enchants_start = 8
+^roving_elves_enchants_end = 10
