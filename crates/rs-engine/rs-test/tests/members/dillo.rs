@@ -995,7 +995,10 @@ fn click(
     for _ in 0..6 {
         engine.tick();
     }
-    let t = converse(engine, client, choices, 120);
+    // A click that opens nothing runs converse to its limit: keep it under the
+    // engine's 100-tick no-response logout.
+    client.send(ClientProt::NoTimeout, &[]);
+    let t = converse(engine, client, choices, 60);
     settle(engine, client, 4);
     t
 }
@@ -1167,12 +1170,26 @@ fn the_shell_is_broken_with_a_pickaxe_and_the_beast_dies_to_crushing() {
 
         // Crushing kills it.
         set_style(engine, &mut client, 3);
-        fight(engine, &mut client, 3000, |e| beast(e).is_none());
+        // The fewest hitpoints seen and the ticks taken: a beast that despawns
+        // is gone too, so a failure below has to tell it from a kill.
+        let seen = std::cell::Cell::new((full, 0));
+        fight(engine, &mut client, 3000, |e| {
+            let (low, ticks) = seen.get();
+            let gone = beast(e).is_none();
+            let now = if gone { low } else { low.min(boss_hitpoints(e)) };
+            seen.set((now, ticks + 1));
+            gone
+        });
         assert!(beast(engine).is_none(), "dead: {}", boss_hitpoints(engine));
         for _ in 0..5 {
             engine.tick();
         }
-        assert_eq!(stage(engine, &client), 60);
+        let (low, ticks) = seen.get();
+        assert_eq!(
+            stage(engine, &client),
+            60,
+            "lowest hitpoints {low} of {full} after {ticks} ticks"
+        );
         let me = engine.harness_player(client.pid).unwrap().uid.username37();
         for (obj, count) in [("tzhaar_token", 1000), ("big_bones", 1)] {
             let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
