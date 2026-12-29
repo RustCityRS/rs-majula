@@ -1,7 +1,7 @@
 //! Watering, disease, plant cure, dead crops and paying a gardener, on 2011's
 //! Falador farm. The player ops the patch and Elstan as the client does.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
