@@ -1319,7 +1319,7 @@ fn the_ship_ladders_reach_the_mast_deck() {
                 near(engine, &client, (3614, z), 1),
                 "down at {z}: at ({}, {}, {}), told {told:?}",
                 at.x(),
-                at.level(),
+                at.y(),
                 at.z()
             );
         }
