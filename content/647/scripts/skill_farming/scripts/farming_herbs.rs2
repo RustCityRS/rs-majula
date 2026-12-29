@@ -1,0 +1,411 @@
+// Herb patches: planting, compost, disease, cure and picking. Raking and the
+// growth clock are farming_patches.rs2's. The values are the patch locs'
+// multiloc (all.loc). Levels, experience and growth: 2011 wiki, Seed (rev
+// 4293090). Messages: 2011 videos; no 2011 line for anything else is known.
+// Herbs here are numbered: 0 to 13 guam to torstol in level order, then
+// wergali, spirit weed and goutweed, which have blocks of their own.
+
+[oploc1,farming_herb_patch_1] @farming_herb_op1;
+[oploc1,farming_herb_patch_2] @farming_herb_op1;
+[oploc1,farming_herb_patch_3] @farming_herb_op1;
+[oploc1,farming_herb_patch_4] @farming_herb_op1;
+
+[oploc2,farming_herb_patch_1] @farming_inspect_herbs;
+[oploc2,farming_herb_patch_2] @farming_inspect_herbs;
+[oploc2,farming_herb_patch_3] @farming_inspect_herbs;
+[oploc2,farming_herb_patch_4] @farming_inspect_herbs;
+
+[oploc4,farming_herb_patch_1] @skill_guide(farming, 6);
+[oploc4,farming_herb_patch_2] @skill_guide(farming, 6);
+[oploc4,farming_herb_patch_3] @skill_guide(farming, 6);
+[oploc4,farming_herb_patch_4] @skill_guide(farming, 6);
+
+[oplocu,farming_herb_patch_1] @farming_use_on_herbs;
+[oplocu,farming_herb_patch_2] @farming_use_on_herbs;
+[oplocu,farming_herb_patch_3] @farming_use_on_herbs;
+[oplocu,farming_herb_patch_4] @farming_use_on_herbs;
+
+[label,farming_use_on_herbs]
+switch_obj (last_useitem) {
+    case rake : @farming_rake;
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_clear_herbs;
+    case bucket_compost, bucket_supercompost : @farming_compost_herbs;
+    case plant_cure : @farming_cure_herbs;
+    case guam_seed, marrentill_seed, tarromin_seed, harralander_seed, ranarr_seed, toadflax_seed, irit_seed, avantoe_seed, kwuarm_seed, snapdragon_seed, cadantine_seed, lantadyme_seed, dwarf_weed_seed, torstol_seed, wergali_seed, lore_spirit_weed_seed, village_rare_tuber : @farming_plant_herb;
+    case default : ~displaymessage(^dm_default);
+}
+
+[proc,farming_herb_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_herb_patch_1 : return(0);
+    case farming_herb_patch_2 : return(1);
+    case farming_herb_patch_3 : return(2);
+    case farming_herb_patch_4 : return(3);
+}
+return(-1);
+
+[proc,farming_herb_of_seed](obj $seed)(int)
+switch_obj ($seed) {
+    case guam_seed : return(0);
+    case marrentill_seed : return(1);
+    case tarromin_seed : return(2);
+    case harralander_seed : return(3);
+    case ranarr_seed : return(4);
+    case toadflax_seed : return(5);
+    case irit_seed : return(6);
+    case avantoe_seed : return(7);
+    case kwuarm_seed : return(8);
+    case snapdragon_seed : return(9);
+    case cadantine_seed : return(10);
+    case lantadyme_seed : return(11);
+    case dwarf_weed_seed : return(12);
+    case torstol_seed : return(13);
+    case wergali_seed : return(^farming_wergali);
+    case lore_spirit_weed_seed : return(^farming_spirit_weed);
+}
+return(^farming_goutweed);
+
+// (level, planting xp, picking xp (tenths)).
+[proc,farming_herb_stats](int $herb)(int, int, int)
+switch_int ($herb) {
+    case 0 : return(9, 110, 125);
+    case 1 : return(14, 135, 150);
+    case 2 : return(19, 160, 180);
+    case 3 : return(26, 215, 240);
+    case 4 : return(32, 270, 305);
+    case 5 : return(38, 340, 385);
+    case 6 : return(44, 430, 485);
+    case 7 : return(50, 545, 615);
+    case 8 : return(56, 690, 780);
+    case 9 : return(62, 875, 985);
+    case 10 : return(67, 1065, 1200);
+    case 11 : return(73, 1345, 1515);
+    case 12 : return(79, 1705, 1920);
+    case 13 : return(85, 1995, 2245);
+    case ^farming_wergali : return(46, 528, 515);
+    case ^farming_spirit_weed : return(36, 320, 360);
+}
+return(29, 1050, 450);
+
+[proc,farming_herb_produce](int $herb)(obj)
+switch_int ($herb) {
+    case 0 : return(unidentified_guam);
+    case 1 : return(unidentified_marentill);
+    case 2 : return(unidentified_tarromin);
+    case 3 : return(unidentified_harralander);
+    case 4 : return(unidentified_ranarr);
+    case 5 : return(unidentified_toadflax);
+    case 6 : return(unidentified_irit);
+    case 7 : return(unidentified_avantoe);
+    case 8 : return(unidentified_kwuarm);
+    case 9 : return(unidentified_snapdragon);
+    case 10 : return(unidentified_cadantine);
+    case 11 : return(unidentified_lantadyme);
+    case 12 : return(unidentified_dwarf_weed);
+    case 13 : return(unidentified_torstol);
+    case ^farming_wergali : return(unidentified_wergali);
+    case ^farming_spirit_weed : return(lore_spirit_weed_dirty);
+}
+return(eadgar_goutweed_herb);
+
+[proc,farming_herb_name](int $herb)(string)
+switch_int ($herb) {
+    case 0 : return("guam");
+    case 1 : return("marrentill");
+    case 2 : return("tarromin");
+    case 3 : return("harralander");
+    case 4 : return("ranarr");
+    case 5 : return("toadflax");
+    case 6 : return("irit");
+    case 7 : return("avantoe");
+    case 8 : return("kwuarm");
+    case 9 : return("snapdragon");
+    case 10 : return("cadantine");
+    case 11 : return("lantadyme");
+    case 12 : return("dwarf weed");
+    case 13 : return("torstol");
+    case ^farming_wergali : return("wergali");
+}
+return("spirit weed");
+
+// A healthy herb's value: stage 0 is sown, 1 to 3 growing, 4 fully grown.
+// Which classic block is which herb cannot be seen: they all look alike.
+[proc,farming_herb_value](int $herb, int $stage)(int)
+switch_int ($herb) {
+    case ^farming_wergali : return(calc(60 + $stage));
+    case ^farming_spirit_weed : return(calc(204 + $stage));
+    case ^farming_goutweed : return(calc(192 + $stage));
+}
+if ($herb < 8) {
+    return(calc(4 + $herb * 7 + $stage));
+}
+return(calc(68 + ($herb - 8) * 7 + $stage));
+
+// Stages 1 to 3.
+[proc,farming_herb_diseased](int $herb, int $stage)(int)
+switch_int ($herb) {
+    case ^farming_wergali : return(calc(172 + $stage));
+    case ^farming_spirit_weed : return(calc(210 + $stage));
+    case ^farming_goutweed : return(calc(197 + $stage));
+}
+return(calc(127 + $herb * 3 + $stage));
+
+// (herb, stage, state): state 0 is healthy, else ^farming_diseased or
+// ^farming_dead. Herb -1: no herb, or a dead one of a kind no longer known.
+[proc,farming_herb_read](int $value)(int, int, int)
+if ($value >= 4 & $value <= 59) {
+    return(divide(calc($value - 4), 7), min(4, modulo(calc($value - 4), 7)), 0);
+}
+if ($value >= 60 & $value <= 66) {
+    return(^farming_wergali, min(4, calc($value - 60)), 0);
+}
+if ($value >= 68 & $value <= 109) {
+    return(calc(8 + divide(calc($value - 68), 7)), min(4, modulo(calc($value - 68), 7)), 0);
+}
+if ($value >= 128 & $value <= 169) {
+    return(divide(calc($value - 128), 3), calc(modulo(calc($value - 128), 3) + 1), ^farming_diseased);
+}
+if ($value >= 170 & $value <= 172) {
+    return(-1, calc($value - 169), ^farming_dead);
+}
+if ($value >= 173 & $value <= 175) {
+    return(^farming_wergali, calc($value - 172), ^farming_diseased);
+}
+if ($value >= 192 & $value <= 197) {
+    return(^farming_goutweed, min(4, calc($value - 192)), 0);
+}
+if ($value >= 198 & $value <= 200) {
+    return(^farming_goutweed, calc($value - 197), ^farming_diseased);
+}
+if ($value >= 201 & $value <= 203) {
+    return(^farming_goutweed, calc($value - 200), ^farming_dead);
+}
+if ($value >= 204 & $value <= 210) {
+    return(^farming_spirit_weed, min(4, calc($value - 204)), 0);
+}
+if ($value >= 211 & $value <= 213) {
+    return(^farming_spirit_weed, calc($value - 210), ^farming_diseased);
+}
+return(-1, 0, 0);
+
+// The patch after $elapsed five-minute and $twenties twenty-minute cycles.
+[proc,farming_herb_advance](int $value, int $elapsed, int $twenties, int $patch)(int)
+if ($value <= ^farming_weeded) {
+    return(~farming_regrow($value, $elapsed));
+}
+def_int $new = $value;
+def_int $i = 0;
+// Four stages, and one more cycle for a diseased herb to die.
+while ($i < min($twenties, 5)) {
+    $new = ~farming_herb_cycle($new, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_herb_cycle](int $value, int $patch)(int)
+def_int $herb;
+def_int $stage;
+def_int $state;
+$herb, $stage, $state = ~farming_herb_read($value);
+if ($state = ^farming_diseased) {
+    if ($herb = ^farming_goutweed) {
+        return(calc(200 + $stage));
+    }
+    return(calc(169 + $stage));
+}
+if ($state = ^farming_dead | $herb < 0 | $stage = 4) {
+    return($value);
+}
+$stage = calc($stage + 1);
+// The last stage cannot disease (no such loc).
+if ($stage = 4) {
+    return(~farming_herb_value($herb, $stage));
+}
+// STAND-IN: disease chance a cycle, the allotments' 65, 55 and 46 in 1000; no
+// source gives a herb patch's own.
+def_int $chance = 65;
+def_int $compost = ~farming_herb_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(~farming_herb_diseased($herb, $stage));
+}
+return(~farming_herb_value($herb, $stage));
+
+// Five bits a patch in farming_herb_patches: two of compost, three of lives.
+[proc,farming_herb_compost](int $patch)(int)
+return(getbit_range(%farming_herb_patches, calc($patch * 5), calc($patch * 5 + 1)));
+
+[proc,farming_herb_set_compost](int $patch, int $compost)
+%farming_herb_patches = setbit_range_toint(%farming_herb_patches, $compost, calc($patch * 5), calc($patch * 5 + 1));
+
+[proc,farming_herb_set_lives](int $patch, int $lives)
+%farming_herb_patches = setbit_range_toint(%farming_herb_patches, $lives, calc($patch * 5 + 2), calc($patch * 5 + 4));
+
+[proc,farming_herb_empty](loc $patch)
+~farming_set_patch($patch, ^farming_weeded);
+~farming_herb_set_compost(~farming_herb_index($patch), 0);
+~farming_herb_set_lives(~farming_herb_index($patch), 0);
+
+[label,farming_herb_op1]
+~farming_grow;
+def_int $herb;
+def_int $stage;
+def_int $state;
+$herb, $stage, $state = ~farming_herb_read(~farming_patch_value(loc_type));
+if ($state = ^farming_dead) {
+    @farming_clear_herbs;
+}
+if ($state = 0 & $stage = 4) {
+    @farming_pick_herbs;
+}
+@farming_rake;
+
+[label,farming_inspect_herbs]
+~farming_grow;
+// No sourced line for weeds, a growing herb or a treated patch: it says nothing.
+if (~farming_patch_value(loc_type) = ^farming_weeded & ~farming_herb_compost(~farming_herb_index(loc_type)) = 0) {
+    mes("This is a herb patch. The soil has not been treated. The patch is empty and weeded.");
+}
+
+[label,farming_compost_herbs]
+~farming_grow;
+def_int $patch = ~farming_herb_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_herb_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    ~farming_herb_set_compost($patch, 2);
+    stat_advance(farming, ^farming_supercompost_xp);
+    mes("You treat the herb patch with supercompost.");
+    return;
+}
+~farming_herb_set_compost($patch, 1);
+stat_advance(farming, ^farming_compost_xp);
+// Template of the supercompost line.
+mes("You treat the herb patch with compost.");
+
+[label,farming_plant_herb]
+~farming_grow;
+def_obj $seed = last_useitem;
+def_int $herb = ~farming_herb_of_seed($seed);
+def_int $level;
+def_int $plant_xp;
+def_int $pick_xp;
+$level, $plant_xp, $pick_xp = ~farming_herb_stats($herb);
+// No sourced lines for a missing level, quest or dibber: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level) {
+    return;
+}
+// Goutweed needs Eadgar's Ruse (2011 skill guide).
+if ($herb = ^farming_goutweed & %eadgar_quest < ^eadgar_complete) {
+    return;
+}
+if (inv_total(inv, dibber) < 1) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $seed, 1);
+~farming_set_patch(loc_type, ~farming_herb_value($herb, 0));
+stat_advance(farming, $plant_xp);
+// A gout tuber is not a seed and its line is unseen.
+if ($herb ! ^farming_goutweed) {
+    mes("You plant a <~farming_herb_name($herb)> seed in the herb patch.");
+}
+
+// One herb a go; the patch lasts while it has lives.
+[label,farming_pick_herbs]
+if (inv_total(inv, spade) < 1) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: harvest animation and time, human_dig and 3 ticks a pick.
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 3);
+    anim(human_dig, 0);
+    mes("You begin to harvest the herb patch.");
+    p_oploc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(1);
+    return;
+}
+def_int $patch = ~farming_herb_index(loc_type);
+def_int $herb;
+def_int $stage;
+def_int $state;
+$herb, $stage, $state = ~farming_herb_read(~farming_patch_value(loc_type));
+def_int $level;
+def_int $plant_xp;
+def_int $pick_xp;
+$level, $plant_xp, $pick_xp = ~farming_herb_stats($herb);
+def_int $lives = getbit_range(%farming_herb_patches, calc($patch * 5 + 2), calc($patch * 5 + 4));
+if ($lives = 0) {
+    $lives = ^farming_herb_lives;
+}
+inv_add(inv, ~farming_herb_produce($herb), 1);
+stat_advance(farming, $pick_xp);
+// STAND-IN: chance to lose one of ^farming_herb_lives lives. Magic secateurs
+// raise the yield a tenth (2009 Knowledge Base 1885).
+def_int $chance = calc(850 - stat(farming) - 50 * ~farming_herb_compost($patch));
+if (inv_total(worn, fairy_enchanted_secateurs) > 0) {
+    $chance = calc($chance * 10 / 11);
+}
+if (random(1000) < $chance) {
+    $lives = calc($lives - 1);
+}
+if ($lives = 0) {
+    ~farming_herb_empty(loc_type);
+    anim(null, 0);
+    mes("The herb patch is now empty.");
+    return;
+}
+~farming_herb_set_lives($patch, $lives);
+%action_delay = calc(map_clock + 3);
+anim(human_dig, 0);
+p_oploc(1);
+
+[label,farming_clear_herbs]
+~farming_grow;
+// Weeds are raked, not dug.
+if (inv_total(inv, spade) < 1 | ~farming_patch_value(loc_type) <= ^farming_weeded) {
+    return;
+}
+anim(human_dig, 0);
+mes("You start digging the farming patch...");
+// STAND-IN: clearing time, 3 ticks.
+p_delay(2);
+~farming_herb_empty(loc_type);
+anim(null, 0);
+mes("You have successfully cleared this patch for new crops.");
+
+[label,farming_cure_herbs]
+~farming_grow;
+def_int $herb;
+def_int $stage;
+def_int $state;
+$herb, $stage, $state = ~farming_herb_read(~farming_patch_value(loc_type));
+if ($state ! ^farming_diseased) {
+    return;
+}
+def_int $slot = last_useslot;
+anim(farming_plant_cure, 0);
+// STAND-IN: curing time, 3 ticks, and the empty vial left behind.
+sound_synth(farming_plantcure, 1, 0);
+p_delay(2);
+inv_setslot(inv, $slot, vial_empty, 1);
+~farming_set_patch(loc_type, ~farming_herb_value($herb, $stage));

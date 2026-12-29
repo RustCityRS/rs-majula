@@ -31,3 +31,12 @@
 // Flower patch compost: two bits a patch in farming_veg_compost, above the
 // paid bits.
 ^farming_flower_compost_bit = 24
+// The herbs with blocks of their own, after the fourteen classic ones.
+^farming_wergali = 14
+^farming_spirit_weed = 15
+^farming_goutweed = 16
+// STAND-IN: the herb yield formula, 5 lives each lost at (850 - level - 50 a
+// compost grade) in 1000 a pick.
+^farming_herb_lives = 5
+// The herb patches' compost and lives left are kept in the perm varp
+// farming_herb_patches (five bits each), in all.varp.
