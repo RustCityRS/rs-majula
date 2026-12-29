@@ -162,6 +162,21 @@ fn local(x: u16, z: u16) -> (u16, u16) {
     (38 * 64 + x, 77 * 64 + z)
 }
 
+/// Where the player lands in rooms 1 to 7 (the ^rd_arrive_room constants).
+fn arrival(room: i32) -> (u16, u16) {
+    let (x, z) = match room {
+        1 => (57, 44),
+        2 => (27, 51),
+        3 => (24, 36),
+        4 => (40, 28),
+        5 => (8, 28),
+        6 => (36, 12),
+        7 => (19, 8),
+        _ => panic!("no room {room}"),
+    };
+    local(x, z)
+}
+
 /// (exit door, exit portal) of rooms 1 to 7, from the map (l38_77).
 fn exits(room: i32) -> ((u16, u16), (u16, u16)) {
     let (d, p) = match room {
@@ -251,6 +266,11 @@ fn recruitment_drive_start_rooms_and_leaving() {
             let v = get(engine, &client, "recruitmentdrive");
             set(engine, &client, "recruitmentdrive", v | 1 << (14 + room));
             let (door, portal) = exits(room);
+            // The room is passed, so its puzzle's way across (room 1's bridge) is behind the
+            // player: stand on the near side of the exit door, away from the portal.
+            let near = (2 * door.0 - portal.0, 2 * door.1 - portal.1);
+            engine.harness_telejump(client.pid, near.0, 0, near.1);
+            settle(engine, &mut client, 3);
             click(
                 engine,
                 &mut client,
@@ -273,6 +293,14 @@ fn recruitment_drive_start_rooms_and_leaving() {
                 "after room {room}: {:?}",
                 at(engine, &client)
             );
+            if i < 4 {
+                let next = rooms[i + 1];
+                assert_eq!(
+                    at(engine, &client),
+                    arrival(next),
+                    "after room {room}, in room {next}"
+                );
+            }
         }
         // Part 5 gives the rewards; the run's progress is cleared on leaving.
         assert_eq!(passed(engine, &client), 0);
