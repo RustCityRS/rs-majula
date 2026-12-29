@@ -1286,6 +1286,17 @@ const NOTES: &str = "dwarf_meeting_notes1";
 /// Reports to Veldaban with `choices` and checks what the quest's end pays.
 fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
     let mut client = login(engine, name, supporting(2), COMMANDER);
+    // Veldaban walks about; the meeting's end puts the player at his usual place, and who skips the
+    // meeting stays where the two talked.
+    let veldaban = npc_near(engine, &client, "dwarf_city_black_guard_leader");
+    world::meet(engine, client.pid, veldaban);
+    settle(engine, &mut client, 2);
+    let place = if choices.iter().any(|c| c.starts_with("I want to attend")) {
+        COMMANDER
+    } else {
+        let at = engine.get_npc(veldaban).unwrap().npc.pathing.coord;
+        (at.x(), at.z())
+    };
     let xp = engine.harness_player(client.pid).unwrap().stats.xp;
     let qp = named_varp(engine, &client, "qp");
     let t = talk(
@@ -1313,8 +1324,8 @@ fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
     assert_eq!(held(engine, &client, NOTES), 1, "the meeting's notes");
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     assert!(
-        c.x().abs_diff(COMMANDER.0) <= 3 && c.z().abs_diff(COMMANDER.1) <= 3 && c.y() == 0,
-        "back beside Veldaban"
+        c.x().abs_diff(place.0) <= 3 && c.z().abs_diff(place.1) <= 3 && c.y() == 0,
+        "beside Veldaban: {c:?}, not by {place:?}"
     );
     engine.harness_close_modal(client.pid);
     settle(engine, &mut client, 2);
@@ -1341,7 +1352,10 @@ fn the_meeting_is_attended_and_the_quest_ends() {
         let t = finish(
             engine,
             "gdmeeting",
-            &["I'm ready.", "I want to attend, no matter how long it takes!"],
+            &[
+                "I'm ready.",
+                "I want to attend, no matter how long it takes!",
+            ],
         );
         says(
             &t,

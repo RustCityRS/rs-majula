@@ -343,15 +343,23 @@ fn the_attack_button_sets_the_familiar_on_a_foe_that_fights_back_and_can_kill_it
         );
         // One life point left: the guard's next landed hit kills it.
         engine.get_npc_mut(wolf).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        // Every 20 ticks: where the two stand, their levels, and whom they attack.
+        let mut fight = Vec::new();
+        for _ in 0..15 {
+            if until(engine, &mut client, 20, |e| familiar_of(e, pid).is_none()) {
+                break;
+            }
+            fight.push([guard, wolf].map(|n| {
+                engine.get_npc(n).map(|a| {
+                    let at = a.npc.pathing.coord;
+                    let levels = a.npc.stats.levels;
+                    ((at.x(), at.z()), levels, attacking(engine, n))
+                })
+            }));
+        }
         assert!(
-            until(engine, &mut client, 300, |e| familiar_of(e, pid).is_none()),
-            "the wolf dies: {:?}",
-            [guard, wolf].map(|n| engine.get_npc(n).map(|a| (
-                a.npc.pathing.coord,
-                a.npc.spawn_coord,
-                a.npc.stats.levels[NpcStat::Hitpoints as usize],
-                attacking(engine, n)
-            )))
+            familiar_of(engine, pid).is_none(),
+            "the wolf dies: {fight:?}"
         );
         settle(engine, &mut client, 3);
         assert_eq!(
