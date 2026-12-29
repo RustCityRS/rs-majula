@@ -545,6 +545,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
                 player.stats.levels[stat] = 99;
                 player.stats.base_levels[stat] = 99;
             }
+            player.combat_level = player.get_combat_level();
         }
         let talk = talk_npc(
             engine,
@@ -579,14 +580,29 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             (2310, 9374),
             (2326, 9360),
         ];
-        for chest in chests {
-            click_loc(engine, &mut client, "qip_obs_keep_chest_closed", chest);
-            click_loc(engine, &mut client, "qip_obs_keep_chest_open", chest);
+        // A far chest may take more than one click to reach.
+        let mut trace = Vec::new();
+        for (x, z) in chests {
+            for loc in ["qip_obs_keep_chest_closed", "qip_obs_keep_chest_open"] {
+                for _ in 0..4 {
+                    let talk = click_loc(engine, &mut client, loc, (x, z));
+                    let at = level_position(engine, &client);
+                    trace.push(format!("{loc} {x},{z} at {at:?} {:?}", talk.messages));
+                    if at.0.abs_diff(x) <= 2 && at.2.abs_diff(z) <= 2 {
+                        break;
+                    }
+                }
+            }
             if carried(engine, &client, "keep_key") > 0 {
                 break;
             }
         }
-        assert_eq!(carried(engine, &client, "keep_key"), 1, "found the key");
+        assert_eq!(
+            carried(engine, &client, "keep_key"),
+            1,
+            "found the key: {}",
+            trace.join("; ")
+        );
 
         talk_npc(engine, &mut client, "qip_obs_goblin_guard", &[]);
         let (slot, key) = slot_of(engine, &client, "keep_key");
