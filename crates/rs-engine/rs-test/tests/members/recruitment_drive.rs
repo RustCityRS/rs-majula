@@ -99,23 +99,11 @@ fn in_grounds(engine: &Engine, client: &HarnessClient) -> bool {
     (x >> 6, z >> 6) == (38, 77)
 }
 
-static TRAIL: Mutex<Vec<String>> = Mutex::new(Vec::new());
-
-fn mark(engine: &Engine, client: &HarnessClient, step: String) {
-    let mut trail = TRAIL.lock().unwrap();
-    trail.push(step);
-    assert!(
-        engine.harness_player(client.pid).is_some(),
-        "player lost, trail: {trail:?}"
-    );
-}
-
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         // As the real client: an idle one still says it is there.
         client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
-        mark(engine, client, "tick".into());
     }
     client.packets();
 }
@@ -127,7 +115,6 @@ fn talk(
     name: &str,
     choices: &[&str],
 ) -> Vec<String> {
-    mark(engine, client, format!("talk {name}"));
     let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     let (nid, level, x, z): (Nid, u8, u16, u16) = engine
         .npc_list
@@ -342,12 +329,16 @@ fn recruitment_drive_start_rooms_and_leaving() {
 
 /// Puts a run in a short passed room and takes its portal into `room`.
 fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
-    mark(engine, client, format!("enter {room}"));
     talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
     settle(engine, client, 3);
     converse(engine, client, &[], 60);
-    let prev = if room == 5 { 7 } else { 5 };
-    let arrival = if prev == 5 { local(8, 28) } else { local(19, 8) };
+    // Lock room runs come through Sir Tinley's room: its door is a plain one, a few steps off.
+    let prev = if room == 5 { 4 } else { 5 };
+    let arrival = if prev == 5 {
+        local(8, 28)
+    } else {
+        local(40, 28)
+    };
     let low = get(engine, client, "rd_rooms_tempvar") & 0xff;
     let order = prev | room << 3 | 1 << 6 | 3 << 9 | 6 << 12;
     set(engine, client, "rd_rooms_tempvar", low | order << 8);
@@ -361,6 +352,7 @@ fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<Stri
     settle(engine, client, 25);
     let name = format!("rd_portal_room{prev}_exit");
     let mut said = click(engine, client, &name, portal, &[]);
+    settle(engine, client, 1);
     said.extend(converse(engine, client, &[], 80).texts);
     said
 }
@@ -372,13 +364,11 @@ fn done(engine: &Engine, client: &HarnessClient, room: i32) -> bool {
 
 /// Puts the player on a free tile beside the loc at (x, z), for a click.
 fn beside(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
-    mark(engine, client, format!("beside"));
     engine.harness_telejump(client.pid, x, 0, z - 1);
     settle(engine, client, 3);
 }
 
 fn statue(engine: &mut Engine, client: &mut HarnessClient, n: u16) -> Vec<String> {
-    mark(engine, client, format!("statue {n}"));
     let at = local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3);
     let name = format!("rd_statue_multi_{n}");
     let id = engine.cache.locs.get_by_debugname(&name).unwrap().id;
@@ -399,7 +389,6 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str) -> Vec<Stri
 
 /// The player is back in the park with the run cleared, told off by Sir Tiffy.
 fn thrown_out(engine: &mut Engine, client: &mut HarnessClient, mut said: Vec<String>) {
-    mark(engine, client, format!("thrown_out"));
     said.extend(converse(engine, client, &[], 60).texts);
     settle(engine, client, 3);
     assert_eq!(at(engine, client), PARK, "{said:?}");
