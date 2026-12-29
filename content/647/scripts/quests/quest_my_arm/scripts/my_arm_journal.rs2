@@ -1,0 +1,8 @@
+// The quest journal. No source gives 2011's journal text for any stage, so no stage shows text;
+// only the standard completion marker is kept.
+[label,questlist_my_arm]
+def_string $text = "";
+if (%myarm = ^my_arm_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("My Arm's Big Adventure", $text);

@@ -337,6 +337,9 @@ if (%ra3_quest = ^forgiveness_complete) {
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
+if (%myarm = ^my_arm_complete) {
+    $questpoints = add($questpoints, ^my_arm_questpoints);
+}
 if (%lumbcat_quest = ^bloodpact_complete) {
     $questpoints = add($questpoints, ^bloodpact_questpoints);
 }
