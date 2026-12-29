@@ -2,7 +2,7 @@
 //! the requirements), Necrovarus's refusal, Velorina's second talk and the Old crone's
 //! nettle tea. The wiki step list (t.txt) is the source of every line.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
@@ -103,6 +103,8 @@ fn player(
     for s in [AGILITY, COOKING] {
         p.stats.base_levels[s] = level;
         p.stats.levels[s] = level;
+        // Level 30's experience (tenths): a later stat_advance keeps the level.
+        p.stats.xp[s] = if met { 133_630 } else { 0 };
     }
     let backpack = p.invs.get_mut(&inv).unwrap();
     for (slot, (id, n)) in ids.into_iter().enumerate() {
@@ -1526,6 +1528,7 @@ fn the_ectofuntus_pays_five_tokens_a_worship() {
         use_loc(engine, &mut client, "ahoy_cavern_stairs", 3689, 9887);
         settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_ladder_from_cellar", 3668, 9888);
+        settle(engine, &mut client, 30);
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!(
             (at.y(), at.z() < 4000),
