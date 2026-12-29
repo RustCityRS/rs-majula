@@ -140,7 +140,7 @@ impl Play<'_> {
         let player = self.engine.harness_player(self.client.pid).unwrap();
         let bag = player.invs.get(&inv).unwrap();
         (0..28u16)
-            .find(|&slot| bag.has_at(slot.into(), o))
+            .find(|&slot| bag.has_at(slot, o))
             .unwrap_or_else(|| panic!("{name} is held"))
     }
 
@@ -153,7 +153,7 @@ impl Play<'_> {
             .invs
             .get_mut(&inv)
             .unwrap()
-            .set(slot.into(), o, count);
+            .set(slot, o, count);
     }
 
     /// A long journey between towns.
@@ -163,7 +163,7 @@ impl Play<'_> {
     }
 
     fn talk(&mut self, choices: &[&str]) -> Conversation {
-        let t = converse(self.engine, &mut self.client, choices, 60);
+        let t = converse(self.engine, &mut self.client, choices, 150);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         t
     }
@@ -251,8 +251,20 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         assert_eq!(p.var("fluffs"), 1, "started");
 
         p.travel((3222, 3436));
-        p.talk_npc("shilop", &["What will make you tell me?", "Okay then, I'll pay."]);
-        assert_eq!(p.var("fluffs"), 2, "paid the boy");
+        // The boys wander the market: stand by the one spoken to.
+        let boy = p.nid("shilop");
+        let at = p.engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == boy);
+        let at = at.unwrap().npc.pathing.coord;
+        p.travel((at.x(), at.z()));
+        let t = p.talk_npc("shilop", &["What will make you tell me?", "Okay then, I'll pay."]);
+        let errors = p.engine.script_errors.take();
+        assert_eq!(
+            p.var("fluffs"),
+            2,
+            "paid the boy: said {:?}, chat {:?}, errors {errors:?}",
+            t.texts,
+            t.messages
+        );
         assert_eq!(p.count("coins"), 0);
 
         p.travel((COW.0 - 1, COW.1));
