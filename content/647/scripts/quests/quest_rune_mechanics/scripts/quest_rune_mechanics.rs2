@@ -49,8 +49,8 @@ if (%rm_quest = ^rm_not_started) {
 ~chatnpc("<p,neutral>NO! They'd yell at me and tell me to get back to the training rooms. I'm terrible at casting spells under duress. I get nervous and end up casting spell on myself.");
 ~chatnpc("<p,neutral>But YOU could go talk to them! They'll see you as an equal, so you could find out what I need to know and come back and tell me. I'll clean up this workshop so we can build the guardian here.");
 ~chatnpc("<p,neutral>Will you do it?");
-// No source found: the quest overview's two buttons are the client's; they are a two-option
-// choice here, with the transcript's labels.
+// STAND-IN: the quest overview screen the client shows here is not handled server-side, so its two
+// buttons are a two-option choice with the transcript's labels, which keeps accept and decline.
 def_int $accept = ~p_choice2("Not Right Now", 0, "Accept Quest", 1);
 if ($accept = 0) {
     // T: the errand-boy line's wording by gender, "[boy/girl]".

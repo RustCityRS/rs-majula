@@ -1,0 +1,161 @@
+// Explorer's rings 1 to 3's powers (2011 wiki, "Explorer's ring"): Run-replenish, half the run energy, 1, 2 or 3 times a
+// day; Low-alchemy, 30 a day with no runes, rings 2 and 3; Cabbage-port, ring 3, as often as wished; and extra runes from
+// ring 2 up (skill_runecraft/scripts/runecraft.rs2).
+//
+// Which vars 2011 kept the charges in no source says: varbits 4941 and 4947 (cache 786's, next to the rewards') hold
+// today's uses, and varp 59, which no script used, the day they are of.
+
+[opheld3,atlum_ring_easy] @explorers_ring_run(1);
+[opheld3,atlum_ring_med] @explorers_ring_run(2);
+[opheld3,atlum_ring_hard] @explorers_ring_run(3);
+[opheld1,atlum_ring_med] @explorers_ring_lowalch;
+[opheld1,atlum_ring_hard] @explorers_ring_lowalch;
+[opheld4,atlum_ring_hard] @explorers_ring_cabbage;
+
+// Each ring's destroy box (2011 wiki).
+[opheld5,atlum_ring_easy] ~destroyslot_text(last_slot, "You will have talk to Explorer Jack in Lumbridge if you destroy this one.");
+[opheld5,atlum_ring_med] ~destroyslot_text(last_slot, "You will have talk to Bob (Smith) in Lumbridge if you destroy this one.");
+[opheld5,atlum_ring_hard] ~destroyslot_text(last_slot, "You will need to obtain a new ring from Ned in Draynor if you destroy this one.");
+
+// Worn, the ops are the obj's params 528 to 530, the last the ring's first.
+[if_button2,wornitems:ring]
+if (p_finduid(uid) = true & inv_getobj(worn, ^ring_slot) = atlum_ring_hard) {
+    @explorers_ring_cabbage;
+}
+
+[if_button3,wornitems:ring]
+if (p_finduid(uid) = false) {
+    return;
+}
+switch_obj (inv_getobj(worn, ^ring_slot)) {
+    case atlum_ring_med, atlum_ring_hard : @explorers_ring_lowalch;
+}
+
+[if_button4,wornitems:ring]
+if (p_finduid(uid) = false) {
+    return;
+}
+switch_obj (inv_getobj(worn, ^ring_slot)) {
+    case atlum_ring_easy : @explorers_ring_run(1);
+    case atlum_ring_med : @explorers_ring_run(2);
+    case atlum_ring_hard : @explorers_ring_run(3);
+}
+
+// "the ring is recharged by the sun each day" (Explorer Jack).
+[proc,explorers_ring_day]
+if (%varplayer_59 ! date_runeday) {
+    %varplayer_59 = date_runeday;
+    %varplayerbit_4941 = 0;
+    %varplayerbit_4947 = 0;
+}
+
+[label,explorers_ring_run](int $charges)
+~explorers_ring_day;
+if (runenergy >= 10000) {
+    mes("You are fully rested. You do not need to use the ring's power for the moment.");
+    return;
+}
+if (%varplayerbit_4941 >= $charges) {
+    // No source found gives 2011's words.
+    mes("You have already used your run energy charges for today.");
+    return;
+}
+%varplayerbit_4941 = add(%varplayerbit_4941, 1);
+healenergy(5000);
+mes("You feel refreshed as the ring revitalises you and a charge is used up.");
+
+// Cache 786's atlum_lowalch: the backpack, each item's op Low-alchemy. It stays open from one cast to the next.
+[label,explorers_ring_lowalch]
+~explorers_ring_day;
+inv_transmit(inv, atlum_lowalch:inventory_layer);
+if_openmain(atlum_lowalch);
+if_settext(atlum_lowalch:title, "Low-level Alchemy");
+runclientscript("interface_inv_init_big(atlum_lowalch:inventory_layer, inv, 7, 4, 0, null, \"Low-alchemy\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\")");
+if_setevents(atlum_lowalch:inventory_layer, 0, 27, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^if_op10), 0, 0, false, false);
+
+[if_close,atlum_lowalch]
+inv_stoptransmit(atlum_lowalch:inventory_layer);
+
+[if_button10,atlum_lowalch:inventory_layer] ~inv_examine(last_slot);
+
+[if_button1,atlum_lowalch:inventory_layer]
+def_obj $item = inv_getobj(inv, last_slot);
+if ($item = null) {
+    return;
+}
+~explorers_ring_day;
+if (%varplayerbit_4947 >= 30) {
+    mes("You have already used your Low-level Alchemy charges for today.");
+    return;
+}
+def_dbrow $spell = ~get_spell_data(^lowlvl_alchemy);
+if (stat(magic) < db_getfield($spell, magic_spell_table:levelrequired, 0)) {
+    mes("Your Magic level is not high enough for this spell.");
+    return;
+}
+// The spell's own refusals, but for the runes it would need itself.
+switch_obj ($item) {
+    case naturerune, firerune :
+    case atlum_ring_med, atlum_ring_hard :
+        mes("You cannot use alchemy on that item.");
+        return;
+    case default :
+        if (~is_alchable($item, $spell) = false) {
+            return;
+        }
+}
+def_int $profit = max(scale(4, 10, oc_cost($item)), 1);
+if (inv_total(inv, $item) > 1 & inv_itemspace(inv, coins, $profit, inv_size(inv)) = false) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+%varplayerbit_4947 = add(%varplayerbit_4947, 1);
+sound_synth(low_alchemy, 1, 0);
+anim(human_castlowlvlalchemy, 0);
+spotanim_pl(lowlvlalchemy_casting, 92, 0);
+~give_spell_xp($spell);
+wealth_event(^wealth_low_alch, oc_debugname($item), 1, $profit);
+inv_del(inv, $item, 1);
+inv_add(inv, coins, $profit);
+p_delay(1);
+
+// Cabbage-port: seqs 9984 and 9986 with spotanims 1731 and 1732, 3,200 ms each, to the cabbage field south of Falador.
+[label,explorers_ring_cabbage]
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+if_close;
+p_stopaction;
+~tele_checks;
+sound_synth(teleport_all, 1, 0);
+anim(seq_9984, 0);
+spotanim_pl(spotanim_1731, 0, 0);
+p_delay(4);
+~p_telejump_safe(0_47_51_46_25);
+p_delay(0);
+anim(seq_9986, 0);
+spotanim_pl(spotanim_1732, 0, 0);
+
+// The runes ring 2 and up adds to $essence essence bound at the four elemental altars: one in ten for each essence.
+[proc,explorers_ring_extra_runes](obj $rune, int $essence)(int)
+switch_obj ($rune) {
+    case airrune, waterrune, earthrune, firerune :
+        switch_obj (inv_getobj(worn, ^ring_slot)) {
+            case atlum_ring_med, atlum_ring_hard :
+            case default : return(0);
+        }
+    case default : return(0);
+}
+def_int $extra = 0;
+while ($essence > 0) {
+    if (random(10) = 0) {
+        $extra = add($extra, 1);
+    }
+    $essence = sub($essence, 1);
+}
+return($extra);

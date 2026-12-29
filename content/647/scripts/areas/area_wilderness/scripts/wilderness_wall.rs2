@@ -40,15 +40,9 @@ if (map_blocked(movecoord(coord, 0, 0, $across)) = true) {
     return;
 }
 if ($across > 0) {
-    if_openmain(wilderness_warning);
-    if_addresumebutton(wilderness_warning:enter_button);
-    if_addresumebutton(wilderness_warning:cancel_button);
-    p_pausebutton;
-    if (last_com ! wilderness_warning:enter_button) {
-        if_close;
+    if (~wilderness_warning = false) {
         return;
     }
-    if_close;
     p_delay(0);
 }
 def_coord $to = movecoord(coord, 0, 0, $across);
@@ -58,3 +52,15 @@ if ($across < 0) {
 }
 facesquare($to);
 ~agility_exactmove(wild_ditch_jump, 0, 3, coord, $to, 25, 51, $direction, false);
+
+// The warning screen: whether they go on.
+[proc,wilderness_warning]()(boolean)
+if_openmain(wilderness_warning);
+if_addresumebutton(wilderness_warning:enter_button);
+if_addresumebutton(wilderness_warning:cancel_button);
+p_pausebutton;
+if_close;
+if (last_com ! wilderness_warning:enter_button) {
+    return(false);
+}
+return(true);

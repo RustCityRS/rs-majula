@@ -28,6 +28,9 @@ if(last_useitem = ground_bat_bones) {
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,tarrominvial]
+if(last_useitem = grim_turnip) {
+    @grim_make_shrinking_potion;
+}
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,harralandervial]
@@ -81,6 +84,13 @@ switch_obj(last_useitem) {
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,white_berries]
+// The Hand in the Sand: dye is made from the same berries.
+if (last_useitem = handsand_bottle_water) {
+    @handsand_need_redberries;
+}
+if (last_useitem = handsand_redberry_juice) {
+    @handsand_make_dye;
+}
 ~attempt_brew_potion(last_useslot, last_slot);
 
 [opheldu,dragon_scale_dust]

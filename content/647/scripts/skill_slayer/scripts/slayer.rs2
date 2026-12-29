@@ -1,0 +1,64 @@
+// Slayer tasks. Invariant: %slayer_target is non-zero exactly while %slayer_count is above 0.
+
+// Varp 395 held waterfall's golrie bits before it became the slayer task: move them.
+[proc,slayer_login]
+if (%slayer_count = 0 & %slayer_target ! 0) {
+    %waterfall_golrie_and_puzzle = %slayer_target;
+    %slayer_target = 0;
+}
+
+// Called by [proc,npc_death] for every monster, with the dying npc active. The top damage
+// dealer and the last attacker (%npc_aggressive_player) each get one kill if it is their task.
+[proc,slayer_npc_death]
+if (map_members = ^false) {
+    return;
+}
+def_int $task = enum(npc, int, slayer_npc_task, npc_type);
+if ($task = 0) {
+    return;
+}
+def_int $xp = enum(npc, int, slayer_npc_xp, npc_type);
+def_player_uid $killer = %npc_aggressive_player;
+def_int $killer_on_task = ~slayer_on_task($killer, $task);
+if (npc_findhero = ^true) {
+    def_player_uid $hero = uid;
+    if ($hero ! $killer & ~slayer_on_task($hero, $task) = ^true) {
+        // two players on the task share the xp
+        if ($killer_on_task = ^true) {
+            $xp = divide($xp, 2);
+        }
+        ~slayer_count_kill($hero, $xp);
+    }
+}
+if ($killer_on_task = ^true) {
+    ~slayer_count_kill($killer, $xp);
+}
+
+[proc,slayer_on_task](player_uid $player, int $task)(int)
+if (finduid($player) = false) {
+    return(^false);
+}
+if (%slayer_target ! $task) {
+    return(^false);
+}
+return(^true);
+
+// The xp is queued: ~givexp needs protected access, which a death script has not got.
+[proc,slayer_count_kill](player_uid $player, int $xp)
+if (finduid($player) = false) {
+    return;
+}
+if ($xp > 0) {
+    queue(slayer_kill_xp, 0, $xp);
+}
+%slayer_count = calc(%slayer_count - 1);
+if (%slayer_count <= 0) {
+    %slayer_count = 0;
+    %slayer_target = 0;
+}
+
+[queue,slayer_kill_xp](int $xp)
+~givexp(slayer, $xp);
+
+[proc,slayer_task_name](int $task)(string)
+return(lowercase(enum(int, string, enum_1563, $task)));
