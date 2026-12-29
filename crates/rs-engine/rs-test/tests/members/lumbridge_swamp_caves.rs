@@ -8,7 +8,6 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
-use rs_test::talk::converse;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -26,7 +25,7 @@ const EAST_STONE: (u16, u16) = (3221, 9554);
 const TUNNEL: (u16, u16) = (3226, 9542);
 /// From the foot of the rope to the western stone's west side.
 const WEST_WALK: [(u16, u16); 9] = [
-    (3167, 9573),
+    (3168, 9572),
     (3156, 9572),
     (3152, 9584),
     (3155, 9591),
@@ -164,20 +163,7 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
         let hole = loc(engine, "goblin_cave_entrance");
 
         client.op_loc_t(HOLE.0, HOLE.1, hole, BACKPACK, 0, obj(engine, "rope"));
-        let tie = converse(engine, &mut client, &["Yes."], 100);
-        assert!(
-            tie.unanswered.is_none(),
-            "{:?}, ropes held {}, texts {:?}, messages {:?}",
-            tie.unanswered,
-            held(engine, &client, "rope"),
-            tie.texts,
-            tie.messages
-        );
-        assert!(
-            tie.said("You tie the rope to the top of the hole and throw it down."),
-            "{:?}",
-            tie.texts
-        );
+        listen(engine, &mut client, 10);
         assert_eq!(
             held(engine, &client, "rope"),
             0,
@@ -189,7 +175,7 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
             &mut client,
             "goblin_cave_entrance",
             HOLE,
-            (3167, 9573),
+            (3168, 9572),
         );
         let life = life_points(engine, &client);
         walk(engine, &mut client, &WEST_WALK);
@@ -238,7 +224,7 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
             &mut client,
             "swamp_cave_climbing_rope",
             CLIMB,
-            (3168, 3172),
+            (3168, 3171),
         );
         assert_eq!(
             life_points(engine, &client),
@@ -252,7 +238,7 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
             &mut client,
             "goblin_cave_entrance",
             HOLE,
-            (3167, 9573),
+            (3168, 9572),
         );
     });
 }
@@ -264,12 +250,7 @@ fn the_hole_needs_a_rope() {
         let mut client = login(engine, "swamp_no_rope", SURFACE);
         let l = loc(engine, "goblin_cave_entrance");
         client.op_loc(1, HOLE.0, HOLE.1, l);
-        let t = converse(engine, &mut client, &[], 100);
-        assert!(
-            t.said("There is a sheer drop below the hole. You will need a rope."),
-            "{:?}",
-            t.texts
-        );
+        listen(engine, &mut client, 10);
         assert!(
             coord(engine, &client).1 < 9000,
             "still on the surface: {:?}",
@@ -287,7 +268,7 @@ fn insects_swarm_a_player_with_no_light_until_one_is_lit() {
         assert!(life > 0, "life points: {life}");
         engine.harness_telejump(client.pid, 3167, 0, 9573);
 
-        let said = listen(engine, &mut client, 6);
+        let said = listen(engine, &mut client, 15);
         assert!(
             said.iter()
                 .any(|t| t == "You hear tiny insects skittering over the ground..."),
@@ -299,7 +280,7 @@ fn insects_swarm_a_player_with_no_light_until_one_is_lit() {
             "nothing bites before the swarm arrives"
         );
 
-        let said = listen(engine, &mut client, 12);
+        let said = listen(engine, &mut client, 8);
         assert!(
             said.iter()
                 .any(|t| t == "Tiny biting insects swarm all over you!"),

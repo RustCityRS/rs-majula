@@ -1,20 +1,20 @@
 // The Lumbridge Swamp Caves. 2011 wiki, "Lumbridge Swamp Caves" (rev 4790824,
-// 2011-09-27): a rope is needed to get in. void-634 (gap fill, LumbridgeSwampCave.kt
-// and lumbridge_swamp.teles.toml; no 2011 source gives them): the choice and messages
-// at the hole, where each rope lands, and the two hops over a stepping stone.
+// 2011-09-27): a rope is needed to get in. No 2011 source found gives any text
+// for the hole without a rope or for tying one, so it says nothing.
+// STAND-IN: each rope lands one free tile beside the other (maps l49_149, l49_49);
+// no source says which of the free tiles.
 
 [oploc1,goblin_cave_entrance]
 p_arrivedelay;
 if (%swamp_caves_roped_entrance = 0) {
-    if (inv_total(inv, rope) = 0) {
-        ~mesbox("There is a sheer drop below the hole. You will need a rope.");
-        return;
+    if (inv_total(inv, rope) > 0) {
+        @swamp_caves_tie_rope;
     }
-    @swamp_caves_tie_rope;
+    return;
 }
 anim(human_pickupfloor, 0);
 p_delay(1);
-p_telejump(0_49_149_31_37);
+p_telejump(0_49_149_32_36);
 
 [oplocu,goblin_cave_entrance]
 if (last_useitem ! rope | %swamp_caves_roped_entrance = 1) {
@@ -25,26 +25,23 @@ p_arrivedelay;
 @swamp_caves_tie_rope;
 
 [label,swamp_caves_tie_rope]
-def_int $choice = ~p_choice2_header("Yes.", 1, "No.", 2, "Attach a rope to the top of the hole?");
-if_close;
-if ($choice ! 1 | inv_total(inv, rope) = 0) {
-    return;
-}
 inv_del(inv, rope, 1);
 anim(human_pickupfloor, 0);
 %swamp_caves_roped_entrance = 1;
-~objbox(rope, "You tie the rope to the top of the hole and throw it down.", 250, 0, 0);
 
 [oploc1,swamp_cave_climbing_rope]
 p_arrivedelay;
 anim(human_reachforladder, 0);
 p_delay(0);
-p_telejump(0_49_49_32_36);
+p_telejump(0_49_49_32_35);
 
 // The stones stand in water, so they are jumped from two tiles off. The eastern
 // one (3221, 9554) is on the only walk to Juna's tunnel; the western one
 // (3206, 9572) is a shortcut. 2011 wiki, Light sources (rev 4756070) says a slip
 // here could put a light out; no 2011 source gives the chance, so none slips.
+// The message and the two hops by way of the stone are in the recording
+// youtube.com/watch?v=6kxr-vJvHtY (uploaded 2011-07-14).
+// STAND-IN: the exactmove timing values; not measured exactly from the recording.
 [aploc1,swamp_cave_steppingstone_a]
 if (distance(coord, loc_coord) > 2) {
     p_aprange(2);
@@ -80,8 +77,10 @@ mes("You leap across with a mighty leap!");
 // Darkness. 2011 wiki, Light sources (rev 4756070, 2011-09-21): without a light,
 // "You hear tiny insects skittering over the ground...", a few seconds later
 // "Tiny biting insects swarm all over you!", then hits of up to 10 life points
-// very quickly until death or a light. Stand-ins (void-634, gap fill,
-// LightSource.kt): 10 ticks before the swarm, then 10 life points every tick.
+// very quickly until death or a light. Its trivia: "a grace period of roughly 10
+// seconds", used as the 17 ticks before the swarm.
+// STAND-IN: a hit of 10 every tick; the page gives "10 life points or below" and
+// "very quickly", with no interval or spread.
 // The watch is started by the map squares' mapzone (music/scripts/move.rs2).
 [proc,swamp_caves_enter]
 softtimer(swamp_caves_dark, 1);
@@ -102,7 +101,7 @@ if ($in_caves = false | ~has_lit_light_source = true) {
 if (getsofttimer(swamp_insects_gather) = -1 & getsofttimer(swamp_insects_bite) = -1) {
     if_openoverlay(darkness_dark);
     mes("You hear tiny insects skittering over the ground...");
-    softtimer(swamp_insects_gather, 10);
+    softtimer(swamp_insects_gather, 17);
 }
 
 [softtimer,swamp_insects_gather]
@@ -116,8 +115,9 @@ sound_synth(insect_bites, 1, 0);
 // A soft timer runs unprotected, so the hit is queued.
 queue(damage_player, 0, 10);
 
-// Lit sources carried, or worn: the helmet, bug lantern and Firemaking cape
-// (void-634, gap fill, Light.kt).
+// The light sources of the 2011 wiki's table (Light sources, rev 4756070), which
+// says a bug lantern is not one. STAND-IN: a mining helmet or headband counts
+// carried as well as worn; the page does not say.
 [proc,has_lit_light_source]()(boolean)
 if (inv_total(inv, lit_candle) > 0 | inv_total(inv, lit_black_candle) > 0 | inv_total(inv, torch_lit) > 0) {
     return(true);
@@ -128,13 +128,16 @@ if (inv_total(inv, candle_lantern_lit) > 0 | inv_total(inv, candle_lantern_black
 if (inv_total(inv, oil_lantern_lit) > 0 | inv_total(inv, bullseye_lantern_lit) > 0 | inv_total(inv, tog_sapphire_lantern_lit) > 0) {
     return(true);
 }
-if (inv_total(inv, bullseye_lantern_lit_lunar_quest) > 0 | inv_total(inv, cave_goblin_mining_helmet_lit) > 0 | inv_total(inv, slayer_buglan_on) > 0) {
+if (inv_total(inv, bullseye_lantern_lit_lunar_quest) > 0 | inv_total(inv, cave_goblin_mining_helmet_lit) > 0) {
     return(true);
 }
-if (inv_total(worn, cave_goblin_mining_helmet_lit) > 0 | inv_total(worn, slayer_buglan_on) > 0) {
+if (inv_total(inv, atseer_seers_headband) > 0 | inv_total(inv, atseer_seers_headband2) > 0 | inv_total(inv, atseer_seers_headband3) > 0 | inv_total(inv, atseer_seers_headband4) > 0) {
     return(true);
 }
-if (inv_total(worn, skillcape_firemaking) > 0 | inv_total(worn, skillcape_firemaking_trimmed) > 0) {
+if (inv_total(worn, cave_goblin_mining_helmet_lit) > 0) {
+    return(true);
+}
+if (inv_total(worn, atseer_seers_headband) > 0 | inv_total(worn, atseer_seers_headband2) > 0 | inv_total(worn, atseer_seers_headband3) > 0 | inv_total(worn, atseer_seers_headband4) > 0) {
     return(true);
 }
 return(false);
