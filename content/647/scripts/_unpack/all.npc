@@ -3118,7 +3118,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: 289's for the lesser and black demon; a black demon collapses and is gone within 3 seconds (YouTube nI72-vkre-w, 2010-11-01, @ 5:05-5:08).
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -3204,7 +3205,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: 289's for the lesser and black demon; a black demon collapses and is gone within 3 seconds (YouTube nI72-vkre-w, 2010-11-01, @ 5:05-5:08).
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -22726,7 +22728,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=demonbane_vulnerable,yes
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
@@ -31254,7 +31257,8 @@ param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=demonbane_vulnerable,yes
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
@@ -36560,6 +36564,9 @@ strength=110
 defence=70
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackbonus,60
 param=strengthbonus,100
 param=stabdefence,35
@@ -36569,8 +36576,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
@@ -36620,6 +36625,9 @@ strength=110
 defence=60
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,6
 param=attackbonus,50
 param=strengthbonus,80
@@ -36630,8 +36638,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_hit
@@ -36680,6 +36686,9 @@ strength=100
 defence=50
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,6
 param=attackbonus,40
 param=strengthbonus,70
@@ -36690,8 +36699,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -36736,6 +36743,9 @@ strength=100
 defence=50
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,6
 param=attackbonus,40
 param=strengthbonus,70
@@ -36746,8 +36756,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -36836,13 +36844,14 @@ strength=80
 defence=30
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 13794.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -36893,13 +36902,14 @@ strength=80
 defence=30
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 13794.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -36950,13 +36960,14 @@ strength=80
 defence=30
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 13794.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -37003,13 +37014,14 @@ strength=80
 defence=30
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 13794.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -37060,13 +37072,14 @@ strength=80
 defence=30
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 13794.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13787
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -37104,6 +37117,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37112,8 +37128,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37161,6 +37175,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37169,8 +37186,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37219,6 +37234,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37227,8 +37245,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37272,6 +37288,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37280,8 +37299,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37330,6 +37347,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37338,8 +37358,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37375,6 +37393,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37383,8 +37404,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37432,6 +37451,9 @@ strength=75
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -37440,8 +37462,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -37552,6 +37572,9 @@ strength=140
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackbonus,60
 param=strengthbonus,100
 param=stabdefence,35
@@ -37561,8 +37584,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,2H_crush
 param=defend_sound,stone_armour3
@@ -37611,6 +37632,9 @@ strength=140
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackbonus,60
 param=strengthbonus,100
 param=stabdefence,35
@@ -37620,8 +37644,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,stone_armour3
@@ -37666,6 +37688,9 @@ strength=140
 defence=40
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackbonus,60
 param=strengthbonus,100
 param=stabdefence,35
@@ -37675,8 +37700,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,stone_armour3
@@ -38078,6 +38101,9 @@ strength=120
 defence=50
 magic=0
 ranged=0
+// STAND-IN attack and defend: as the mountain trolls; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,8
 param=attackbonus,40
 param=strengthbonus,70
@@ -38088,8 +38114,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_champion_attack
 param=defend_sound,troll_champion_hit
@@ -38138,6 +38162,9 @@ strength=90
 defence=25
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -38146,8 +38173,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -38195,6 +38220,9 @@ strength=90
 defence=25
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -38203,8 +38231,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -38253,6 +38279,9 @@ strength=90
 defence=25
 magic=0
 ranged=0
+// STAND-IN attack and defend: as the mountain trolls; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -38261,8 +38290,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -38311,6 +38338,9 @@ strength=90
 defence=25
 magic=0
 ranged=0
+// STAND-IN attack and defend: as the mountain trolls; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -38319,8 +38349,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_guard_attack
 param=defend_sound,troll_hit
@@ -38357,13 +38385,14 @@ strength=95
 defence=15
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 10814.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13792
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -38415,13 +38444,14 @@ strength=95
 defence=15
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 10814.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13792
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -38473,13 +38503,14 @@ strength=95
 defence=15
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 10814.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13792
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -38527,13 +38558,14 @@ strength=95
 defence=15
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 10814.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13792
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -38585,13 +38617,14 @@ strength=95
 defence=15
 magic=0
 ranged=60
+// STAND-IN attack and defend: 13790 is a throw, it carries the sound (vorbis 3425) of Jagex's fris_trollking_throw_left_arm; the defend: cache, start and end in this body's own stance 10814.
+param=attack_anim,seq_13790
+param=defend_anim,seq_13792
 param=attackrate,7
 param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,troll_rock_throw
-param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 param=rangeattack_sound,troll_with_rock_attack
 param=defend_sound,troll_hit
@@ -38703,6 +38736,9 @@ strength=90
 defence=25
 magic=0
 ranged=0
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,6
 param=attackbonus,20
 param=strengthbonus,20
@@ -38711,8 +38747,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,troll_hit
@@ -51464,6 +51498,9 @@ strength=140
 defence=40
 magic=0
 ranged=70
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,100
@@ -51474,8 +51511,6 @@ param=magicdefence,200
 param=rangedefence,200
 param=damagetype,^slash_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,warhammer_crush
 param=defend_sound,troll_hit
@@ -51602,6 +51637,9 @@ hitpoints=800
 attack=140
 strength=120
 defence=80
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51610,8 +51648,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,troll_hit
@@ -51642,6 +51678,9 @@ hitpoints=800
 attack=120
 strength=120
 defence=100
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51650,8 +51689,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,troll_hit
@@ -51683,6 +51720,9 @@ hitpoints=1000
 attack=100
 strength=100
 defence=120
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51691,8 +51731,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,troll_attack
 param=defend_sound,crystal_armour_2
@@ -51723,6 +51761,9 @@ hitpoints=800
 attack=100
 strength=120
 defence=120
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51731,8 +51772,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
@@ -51764,6 +51803,9 @@ hitpoints=1200
 attack=120
 strength=80
 defence=100
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51772,8 +51814,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,crystal_armour_2
@@ -51804,6 +51844,9 @@ hitpoints=800
 attack=80
 strength=120
 defence=140
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51812,8 +51855,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,shard_attack
 param=defend_sound,troll_hit
@@ -51844,6 +51885,9 @@ hitpoints=800
 attack=100
 strength=120
 defence=120
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
+param=defend_anim,seq_13787
 param=attackrate,4
 param=attackbonus,60
 param=strengthbonus,60
@@ -51852,8 +51896,6 @@ param=slashdefence,60
 param=crushdefence,30
 param=damagetype,^crush_style
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 param=attack_sound,mace_crush
 param=defend_sound,troll_hit
@@ -53023,9 +53065,10 @@ model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
 desc=A very smelly ghost.
+// death: k3gQPzVb8iw (2011-01-12, 2:21-2:23), the pool widens and it sinks in.
+param=death_anim,seq_9467
 param=attack_anim,seq_9466
 param=defend_anim,seq_9468
-param=death_anim,seq_9467
 
 // 1605
 [slayer_abberant_spectre_2]
@@ -53109,9 +53152,10 @@ model1=model_34569
 unknown119=3
 cursorattack=cursor_attack
 desc=Large, heavy, with sharp things attached to its head.
+// death: NHwRE_Pmez4 (2011-05-19, 3:40-3:42).
+param=death_anim,seq_9440
 param=attack_anim,seq_9439
 param=defend_anim,seq_9441
-param=death_anim,seq_9440
 
 // 1609
 [kurask_1609]
@@ -53123,10 +53167,11 @@ name=Kurask
 model1=model_34569
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as kurask (same skeleton); no 2011 recording yet.
+// death: NHwRE_Pmez4 (2011-05-19, 3:40-3:42).
+param=death_anim,seq_9440
+// STAND-IN attack and defend: as kurask (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9439
 param=defend_anim,seq_9441
-param=death_anim,seq_9440
 
 // 1610
 [gargoyle]
@@ -53296,10 +53341,11 @@ name=Bloodveld
 model1=model_33711
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as bloodveld (same skeleton); no 2011 recording yet.
-param=attack_anim,seq_9130
-param=defend_anim,seq_9132
-param=death_anim,seq_9131
+// STAND-IN attack and defend: cache: 9434, 9436, 9435 stand in one block with this body's stance 9437 and walk 9438; not seen in a recording.
+param=attack_anim,seq_9434
+param=defend_anim,seq_9436
+// death: q5P1bwzPQmI (2010-11-01, 2:42-2:44), it lies flat with its tongue out.
+param=death_anim,seq_9435
 
 // 1620
 [slayer_cockatrice]
@@ -53532,9 +53578,10 @@ model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
 desc=A small fire demon.
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 1634
 [pyrefiend_1634]
@@ -53554,10 +53601,11 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 1635
 [pyrefiend_1635]
@@ -53577,10 +53625,11 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 1636
 [pyrefiend_1636]
@@ -53600,10 +53649,11 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 1637
 [jelly]
@@ -53618,9 +53668,10 @@ model1=model_34594
 unknown119=3
 cursorattack=cursor_attack
 desc=Looks scared to see me.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1638
 [jelly_1638]
@@ -53635,10 +53686,11 @@ model1=model_34592
 unknown119=3
 cursorattack=cursor_attack
 desc=Doesn't look so tough...
-// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
+// STAND-IN attack and defend: as jelly (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1639
 [jelly_1639]
@@ -53653,10 +53705,11 @@ model1=model_34596
 unknown119=3
 cursorattack=cursor_attack
 desc=Wibbly.
-// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
+// STAND-IN attack and defend: as jelly (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1640
 [jelly_1640]
@@ -53671,10 +53724,11 @@ model1=model_34593
 unknown119=3
 cursorattack=cursor_attack
 desc=There's always room for jelly.
-// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
+// STAND-IN attack and defend: as jelly (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1641
 [slayer_jelly_5]
@@ -53690,10 +53744,11 @@ name=Jelly
 model1=model_34594
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
+// STAND-IN attack and defend: as jelly (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1642
 [slayer_jelly_6]
@@ -53709,10 +53764,11 @@ name=Jelly
 model1=model_34592
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
+// STAND-IN attack and defend: as jelly (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 1643
 [slayer_infernal_mage_1]
@@ -60869,9 +60925,10 @@ model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 1937
@@ -60890,9 +60947,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 1938
@@ -60912,9 +60970,10 @@ model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 
 // 1939
@@ -60933,9 +60992,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 1940
@@ -60954,9 +61014,10 @@ model4=model_56867
 model5=model_56868
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13795; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13788
+param=defend_anim,seq_13789
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 
 // 1941
@@ -60974,9 +61035,10 @@ model3=model_44711
 model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 1942
@@ -60994,9 +61056,10 @@ model3=model_44711
 model4=model_56867
 unknown119=3
 cursorattack=cursor_attack
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 1943
@@ -76013,10 +76076,11 @@ head1=model_34291
 unknown119=3
 cursorattack=cursor_attack
 desc=Appears to be some kind of mystic.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
 param=attack_anim,seq_9260
-// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// STAND-IN defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2592
 [tzhaar_mej_2592]
@@ -76034,10 +76098,11 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9260
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2594
 [tzhaar_mej_2594]
@@ -76055,10 +76120,11 @@ model5=model_34197
 head1=model_34291
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9260
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2595
 [tzhaar_mej_2595]
@@ -76076,10 +76142,11 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9260
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2596
 [tzhaar_mej_2596]
@@ -76097,10 +76164,11 @@ model5=model_34197
 head1=model_34278
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9260
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2597
 [tzhaar_mej_2597]
@@ -76118,10 +76186,11 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9260
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2600
 [tzhaar_hur3]
@@ -76137,9 +76206,10 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2601
 [tzhaar_hur4]
@@ -76155,10 +76225,11 @@ model3=model_34173
 model4=model_34163
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2602
 [tzhaar_hur5]
@@ -76174,10 +76245,11 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2603
 [tzhaar_hur6]
@@ -76193,10 +76265,11 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2605
 [tzhaar_xil]
@@ -76214,10 +76287,11 @@ model5=model_34180
 model6=model_34177
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9291 lies nearest to the floor on this body.
+param=death_anim,seq_9291
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2606
 [tzhaar_xil_2606]
@@ -76234,10 +76308,11 @@ model4=model_34139
 model5=model_34185
 unknown119=3
 cursorattack=cursor_attack
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9291 lies nearest to the floor on this body.
+param=death_anim,seq_9291
 param=attack_anim,seq_9286
-// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// STAND-IN defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2607
 [tzhaar_xil_2607]
@@ -76255,10 +76330,11 @@ model5=model_34201
 model6=model_34199
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9291 lies nearest to the floor on this body.
+param=death_anim,seq_9291
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2608
 [tzhaar_xil_2608]
@@ -76276,10 +76352,11 @@ model5=model_34180
 model6=model_34177
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9291 lies nearest to the floor on this body.
+param=death_anim,seq_9291
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2609
 [tzhaar_xil_2609]
@@ -76296,10 +76373,11 @@ model4=model_34139
 model5=model_34185
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9291 lies nearest to the floor on this body.
+param=death_anim,seq_9291
+// STAND-IN attack and defend: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2610
 [glo3_golrie_multi_cave]
@@ -76358,9 +76436,10 @@ head1=model_34286
 unknown119=3
 cursorattack=cursor_attack
 desc=Must be a guard or something.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9290 lies nearest to the floor on this body.
+param=death_anim,seq_9290
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2612
 [glo3_golrie_multi_tgv]
@@ -76391,10 +76470,11 @@ model6=model_34200
 head1=model_34282
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9290 lies nearest to the floor on this body.
+param=death_anim,seq_9290
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2615
 [tzhaar_ket_2615]
@@ -76414,10 +76494,11 @@ model7=model_34183
 head1=model_34286
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9290 lies nearest to the floor on this body.
+param=death_anim,seq_9290
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2616
 [tzhaar_ket_2616]
@@ -76435,10 +76516,11 @@ model5=model_34198
 model6=model_34200
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9290 lies nearest to the floor on this body.
+param=death_anim,seq_9290
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 2617
 [tzhaar_mej_jal]
@@ -83586,7 +83668,8 @@ unknown119=1
 cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 // Agrith Naar's stats are unsourced (listed for Tyler): placeholder life points and levels.
 hitpoints=1000
 attack=100
@@ -86972,7 +87055,8 @@ cursorattack=cursor_attack
 desc=Champion of the lesser demons.
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 
 // 3065
 [champions_skeleton]
@@ -90120,7 +90204,11 @@ model1=model_38137
 unknown119=3
 cursorattack=cursor_attack
 desc=pUre A cHaOs of crEatuRe!
-// STAND-IN death: chosen by how it moves this body; no 2011 recording yet.
+// attack: _gU_gpht8Js (2011-03-21, 5:01 and 5:08).
+param=attack_anim,seq_5443
+// defend: _gU_gpht8Js (2011-03-21, 5:04 and 5:07), at each hit on it.
+param=defend_anim,seq_5444
+// death: _gU_gpht8Js (2011-03-21, 5:14-5:17).
 param=death_anim,seq_5446
 
 // 3201
@@ -99663,7 +99751,8 @@ unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 
 // 3594
 [poh_oub_monster1]
@@ -102327,6 +102416,8 @@ param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
 // His death: human_death. He drops to his knees, stays there and falls on his face (YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
 param=death_anim,human_death
+// He is gone 3 ticks after the last hit there (43.6s to 45.4s), before he lies flat.
+param=death_ticks,3
 param=undead,^true
 
 // 3707
@@ -114161,6 +114252,9 @@ desc=A brightly coloured game bird.
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 4278
 [warguild_bronze_armour]
@@ -120382,6 +120476,7 @@ cursorattack=cursor_attack
 desc=A strange creature unique to Lunar Isle.
 param=attack_anim,seq_4387
 param=defend_anim,seq_4384
+// STAND-IN death: the only death on its skeleton; lVB6OrnmpEk (2011-01-24, 3:00-3:01) fits it but does not settle it.
 param=death_anim,seq_4389
 
 // 4528
@@ -124605,7 +124700,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -124653,7 +124749,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -124697,7 +124794,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -124733,7 +124831,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -124955,7 +125054,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -125002,7 +125102,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -125049,7 +125150,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -125096,7 +125198,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -143256,7 +143359,8 @@ hitpoints=1500
 moverestrict=nomove
 wanderrange=0
 attackrange=8
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 param=death_anim,seq_13785
 
@@ -143276,9 +143380,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5474
@@ -143298,9 +143403,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5475
@@ -143320,8 +143426,10 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=defend_anim,seq_13787
+// STAND-IN attack and defend: cache, start and end in this body's own stance 10814; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13791
+param=defend_anim,seq_13792
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 
 // 5476
@@ -143340,9 +143448,10 @@ model3=model_44711
 unknown119=3
 cursorattack=cursor_attack
 desc=A large ice troll.
+// STAND-IN attack and defend: cache, start and end in this body's own stance 10814; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13791
+param=defend_anim,seq_13792
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 
 // 5477
@@ -144840,9 +144949,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5522
@@ -144862,9 +144972,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5523
@@ -144884,8 +144995,10 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 
 // 5524
@@ -144916,9 +145029,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll youngling.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5526
@@ -144938,9 +145052,10 @@ model4=model_56924
 unknown119=3
 cursorattack=cursor_attack
 desc=A male troll wielding a large club.
-// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
 
 // 5527
@@ -144960,8 +145075,10 @@ modeloffset1=0,-11,0
 unknown119=3
 cursorattack=cursor_attack
 desc=An ice troll with a bag of rocks.
-// anims: defend/death are seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
+// STAND-IN attack and defend: cache, start and end in this body's own stance 13794; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13786
 param=defend_anim,seq_13787
+// STAND-IN death: 13785, the trolls' own skeleton (frame group 3103); no 2011 recording yet.
 param=death_anim,seq_13785
 
 // 5528
@@ -144980,9 +145097,10 @@ model3=model_44711
 unknown119=3
 cursorattack=cursor_attack
 desc=A large ice troll.
+// STAND-IN attack and defend: cache, start and end in this body's own stance 10814; no 2011 recording yet (13790 is the throw).
+param=attack_anim,seq_13791
+param=defend_anim,seq_13792
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
-param=attack_anim,seq_13790
-param=defend_anim,seq_13787
 param=death_anim,seq_13785
 
 // 5529
@@ -155018,6 +155136,9 @@ model3=model_26179
 head1=model_39751
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6008
 [canafis_werewolf_man3]
@@ -155044,6 +155165,9 @@ model3=model_26178
 head1=model_39958
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6009
 [canafis_werewolf_man4]
@@ -155194,6 +155318,9 @@ model3=model_26169
 head1=model_39139
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6015
 [canafis_werewolf_woman2]
@@ -155220,6 +155347,9 @@ model3=model_26167
 head1=model_39021
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6016
 [canafis_werewolf_woman3]
@@ -155240,6 +155370,9 @@ model3=model_26168
 head1=model_39137
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6017
 [canafis_werewolf_woman4]
@@ -157459,7 +157592,8 @@ param=magicdefence,-10
 param=damagetype,^slash_style
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -159830,9 +159964,10 @@ model1=model_33712
 unknown119=3
 cursorattack=cursor_attack
 desc=The tongue of evil.
-param=attack_anim,seq_9434
-param=defend_anim,seq_9436
-param=death_anim,seq_9435
+// STAND-IN attack, defend and death: cache, nearest to (attack, defend) or starting in (death) this body's own stance 9432; no 2011 recording yet.
+param=attack_anim,seq_7580
+param=defend_anim,seq_9431
+param=death_anim,seq_9430
 
 // 6216
 [pyrefiend_6216]
@@ -159849,10 +159984,11 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 6218
 [gorak_6218]
@@ -160059,6 +160195,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6228
@@ -160109,6 +160246,7 @@ desc=Armadyl's favourite servant.
 wanderrange=0
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6231
@@ -160127,6 +160265,7 @@ desc=A mage who serves Armadyl above all else - even death.
 wanderrange=0
 param=attack_anim,seq_6971
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6232
@@ -160147,6 +160286,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6233
@@ -160251,6 +160391,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6238
@@ -160290,6 +160431,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6240
@@ -160310,6 +160452,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6241
@@ -160434,6 +160577,7 @@ cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
 param=attack_anim,seq_6953
 param=defend_anim,seq_6955
+// STAND-IN death: the only death on its skeleton that starts in its stance; FdnEGFGVJM8 (2011-03-20, 5:40) fits it but does not settle it.
 param=death_anim,seq_6956
 
 // 6247
@@ -185458,6 +185602,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 7446
 [pheasant_7446]
@@ -185477,6 +185624,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 7447
 [mah1_ali_the_wise]
@@ -185697,9 +185847,10 @@ name=Jelly
 model1=model_34593
 unknown119=3
 cursorattack=cursor_attack
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 7460
 [jelly_7460]
@@ -185725,9 +185876,10 @@ name=Jelly
 model1=model_34592
 unknown119=3
 cursorattack=cursor_attack
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 7461
 [easter08_rat2]
@@ -185925,6 +186077,10 @@ unknown119=3
 cursorattack=cursor_attack
 hitpoints=400
 strength=126
+// anims: each seq carries Jagex's own sound, mom2_tumekan_attack, _defend or _death; attack and death as in recording rEaITYLl1JA (2011-03-22) @ 9:28-9:33.
+param=attack_anim,seq_11628
+param=defend_anim,seq_11627
+param=death_anim,seq_11629
 
 // 7476
 [mom2_tumeken_south]
@@ -185939,6 +186095,10 @@ unknown119=3
 cursorattack=cursor_attack
 hitpoints=500
 strength=126
+// anims: each seq carries Jagex's own sound, mom2_tumekan_attack, _defend or _death; attack and death as in recording rEaITYLl1JA (2011-03-22) @ 9:28-9:33.
+param=attack_anim,seq_11628
+param=defend_anim,seq_11627
+param=death_anim,seq_11629
 
 // 7477
 [mom2_tumeken_north]
@@ -185952,6 +186112,10 @@ unknown119=3
 cursorattack=cursor_attack
 hitpoints=500
 strength=126
+// anims: each seq carries Jagex's own sound, mom2_tumekan_attack, _defend or _death; attack and death as in recording rEaITYLl1JA (2011-03-22) @ 9:28-9:33.
+param=attack_anim,seq_11628
+param=defend_anim,seq_11627
+param=death_anim,seq_11629
 
 // 7478
 [feud_arabian_guard2_multi]
@@ -185976,6 +186140,10 @@ unknown119=3
 cursorattack=cursor_attack
 hitpoints=600
 strength=126
+// anims: each seq carries Jagex's own sound, mom2_tumekan_attack, _defend or _death; attack and death as in recording rEaITYLl1JA (2011-03-22) @ 9:28-9:33.
+param=attack_anim,seq_11628
+param=defend_anim,seq_11627
+param=death_anim,seq_11629
 
 // 7480
 [mom2_tumeken_east]
@@ -185990,6 +186158,10 @@ unknown119=3
 cursorattack=cursor_attack
 hitpoints=700
 strength=126
+// anims: each seq carries Jagex's own sound, mom2_tumekan_attack, _defend or _death; attack and death as in recording rEaITYLl1JA (2011-03-22) @ 9:28-9:33.
+param=attack_anim,seq_11628
+param=defend_anim,seq_11627
+param=death_anim,seq_11629
 
 // 7481
 [skeleton_looter]
@@ -191247,10 +191419,11 @@ head1=model_34280
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 7768
 [dillo_tzhaar_hur_captive2]
@@ -191269,10 +191442,11 @@ head1=model_34280
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 7769
 [dillo_tzhaar_hur_captive3]
@@ -191291,10 +191465,11 @@ head1=model_34290
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+// death: the fall is e785h60Xrug's (2010-09-27, 1:24-1:26). STAND-IN which of the four: 9288 to 9291 differ in height only, 9289 lies nearest to the floor on this body.
+param=death_anim,seq_9289
+// STAND-IN attack and defend: as tzhaar_ket (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9286
 param=defend_anim,seq_9287
-param=death_anim,seq_9288
 
 // 7770
 [toktz_ket_dill]
@@ -191935,9 +192110,10 @@ model1=model_34568
 unknown119=3
 cursorattack=cursor_attack
 desc=A bulky Kurask.
+// death: NHwRE_Pmez4 (2011-05-19, 3:40-3:42).
+param=death_anim,seq_9440
 param=attack_anim,seq_9439
 param=defend_anim,seq_9441
-param=death_anim,seq_9440
 
 // 7798
 [monstrous_cave_crawler]
@@ -192007,9 +192183,10 @@ model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
 desc=A very smelly ghost.
+// death: k3gQPzVb8iw (2011-01-12, 2:21-2:23), the pool widens and it sinks in.
+param=death_anim,seq_9467
 param=attack_anim,seq_9466
 param=defend_anim,seq_9468
-param=death_anim,seq_9467
 
 // 7802
 [smki_abberant_spectre_2]
@@ -192033,10 +192210,11 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+// death: k3gQPzVb8iw (2011-01-12, 2:21-2:23), the pool widens and it sinks in.
+param=death_anim,seq_9467
+// STAND-IN attack and defend: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9466
 param=defend_anim,seq_9468
-param=death_anim,seq_9467
 
 // 7803
 [smki_abberant_spectre_3]
@@ -192060,10 +192238,11 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+// death: k3gQPzVb8iw (2011-01-12, 2:21-2:23), the pool widens and it sinks in.
+param=death_anim,seq_9467
+// STAND-IN attack and defend: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9466
 param=defend_anim,seq_9468
-param=death_anim,seq_9467
 
 // 7804
 [smki_abberant_spectre_4]
@@ -192087,10 +192266,11 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
-// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+// death: k3gQPzVb8iw (2011-01-12, 2:21-2:23), the pool widens and it sinks in.
+param=death_anim,seq_9467
+// STAND-IN attack and defend: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
 param=attack_anim,seq_9466
 param=defend_anim,seq_9468
-param=death_anim,seq_9467
 
 // 7805
 [kurask_minion]
@@ -204841,6 +205021,11 @@ model1=model_45412
 head1=model_45305
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack and defend: cache, 11074 to 11078 are this body's stance, walk and these three; which is which is by their order.
+param=attack_anim,seq_11076
+param=defend_anim,seq_11077
+// defeat: nSNN1MKQZUo (2011-03-18, 4:07-4:08), it leaps up and drops, wounded.
+param=death_anim,seq_11078
 
 // 8550
 [phoenix_eggling_cutscene]
@@ -205820,9 +206005,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 8599
 [jelly_8599]
@@ -205836,9 +206022,10 @@ name=Jelly
 model1=model_34593
 unknown119=3
 cursorattack=cursor_attack
+// death: yNKyaKCLong (2010-06-21, 4:42-4:45), collapses after 1.1 s and lies until 3.0 s.
+param=death_anim,seq_8570
 param=attack_anim,seq_8569
 param=defend_anim,seq_8571
-param=death_anim,seq_8570
 
 // 8600
 [snp_barricade_blue]
@@ -206090,9 +206277,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// death: MekR8tcLypo (2010-07-23, 2:06-2:08), down 1.0 s after the hit (8078 takes 1.7 s).
+param=death_anim,seq_11211
 param=attack_anim,seq_8080
 param=defend_anim,seq_8084
-param=death_anim,seq_8078
 
 // 8617
 [jelly_8617]
@@ -223864,8 +224052,12 @@ model3=model_52476
 unknown119=3
 cursorattack=cursor_attack
 desc=He proved less than useful.
-param=defend_anim,seq_12867
-param=death_anim,seq_12870
+// attack: VG89Hg_7Dt0 (2010-11-06, 0:21-0:22).
+param=attack_anim,seq_12847
+// defend: VG89Hg_7Dt0 (2010-11-06, 0:18-0:19).
+param=defend_anim,seq_12873
+// death: VG89Hg_7Dt0 (2010-11-06, 0:24-0:26), down 1.1 s after the hit and gone at 1.8 s.
+param=death_anim,seq_12869
 
 // 9623
 [reese]
@@ -224292,6 +224484,12 @@ model2=model_52473
 model3=model_52476
 unknown119=2
 cursorattack=cursor_attack
+// attack: VG89Hg_7Dt0 (2010-11-06, 0:21-0:22).
+param=attack_anim,seq_12847
+// defend: VG89Hg_7Dt0 (2010-11-06, 0:18-0:19).
+param=defend_anim,seq_12873
+// death: VG89Hg_7Dt0 (2010-11-06, 0:24-0:26), down 1.1 s after the hit and gone at 1.8 s.
+param=death_anim,seq_12869
 
 // 9642
 [poh_rune_guardian_air]
@@ -238483,7 +238681,8 @@ cursorattack=cursor_attack
 // Combat defaults from [lesser_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -238508,7 +238707,8 @@ cursorattack=cursor_attack
 // Combat defaults from [lesser_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -238533,7 +238733,8 @@ cursorattack=cursor_attack
 // Combat defaults from [lesser_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -238558,7 +238759,8 @@ cursorattack=cursor_attack
 // Combat defaults from [lesser_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -242863,7 +243065,8 @@ cursorattack=cursor_attack
 // Combat defaults from [black_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -242898,7 +243101,8 @@ cursorattack=cursor_attack
 // Combat defaults from [black_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -242933,7 +243137,8 @@ cursorattack=cursor_attack
 // Combat defaults from [black_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -242968,7 +243173,8 @@ cursorattack=cursor_attack
 // Combat defaults from [black_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -253180,8 +253386,10 @@ model1=model_57276
 unknown119=3
 cursorattack=cursor_attack
 desc=A cursed ivory version of General Shredflesh.
-param=attack_anim,seq_13893
-param=death_anim,seq_13915
+// STAND-IN attack, defend and death: cache, they start in this body's own stance 13932; no 2011 recording yet.
+param=attack_anim,seq_13934
+param=defend_anim,seq_13931
+param=death_anim,seq_13930
 
 // 11353
 [ft3_tooth_gromblod_enemy]
@@ -253196,6 +253404,9 @@ model1=model_57273
 unknown119=3
 cursorattack=cursor_attack
 desc=A cursed ivory version of General Gromblod.
+// STAND-IN attack and defend: cache, in one block with this body's stance 13913; no 2011 recording yet.
+param=attack_anim,seq_13916
+param=defend_anim,seq_13919
 param=death_anim,seq_13915
 
 // 11354
@@ -256671,7 +256882,8 @@ unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 
 // 11567
 [pit_iron_dragon]
@@ -257014,7 +257226,8 @@ unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 
 // 11594
 [love_dungeon_dragon_inactive]
@@ -281680,7 +281893,8 @@ cursorattack=cursor_attack
 // Combat defaults from [lesser_demon].
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
-param=death_anim,qip_ds_delrith_banished
+// demon_death: as the lesser and black demon.
+param=death_anim,demon_death
 param=attack_sound,synth_397
 param=defend_sound,demon_hit
 param=death_sound,demon_death
@@ -281915,6 +282129,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 13247
 [pheasant_13247]
@@ -281934,6 +282151,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 13248
 [pheasant_13248]
@@ -281953,6 +282173,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 13249
 [pheasant_13249]
@@ -281974,6 +282197,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 13250
 [pheasant_13250]
@@ -281995,6 +282221,9 @@ cursorattack=cursor_attack
 // "Attacking the pheasants always deals 50 life points, a one-hit kill"
 // (2011 wiki, Freaky Forester, revid 533062).
 hitpoints=50
+param=attack_anim,pheasent_attack
+param=defend_anim,pheasent_defend
+param=death_anim,pheasent_death
 
 // 13251
 [xmas10_fremennik_man_02]
