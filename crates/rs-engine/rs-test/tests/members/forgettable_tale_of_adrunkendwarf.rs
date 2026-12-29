@@ -824,3 +824,196 @@ fn blandebir_fills_a_pot_and_the_barmaid_replaces_a_lost_stout() {
         assert_eq!(total(engine, &client, "coins"), 5);
     });
 }
+
+// Part 4: the boarded tunnel, the director, the cart ride and the first stone puzzle.
+
+const TUNNEL_MAIN: i32 = 72;
+const BOARDS_GONE: i32 = 1 << 13;
+const CONDUCTOR: &str = "cart_conductor_2409";
+const CONDUCTOR_AT: (u16, u16) = (2922, 10166);
+const KELD_CART: (u16, u16) = (2926, 10162);
+const CARD_BOX: (u16, u16) = (1862, 4954);
+const CONTROL_BOX: (u16, u16) = (1860, 4955);
+const CAVE_CART: (u16, u16) = (1864, 4957);
+const GREEN: &str = "turnleft_trackjunction_control_card";
+const YELLOW: &str = "turnright_trackjunction_control_card";
+
+/// Puts the player on a free tile by `npc`, wherever it is.
+fn stand_by_npc(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
+    let want = engine.cache.npcs.get_by_debugname(npc).unwrap().id;
+    let at = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .unwrap_or_else(|| panic!("npc {npc} is spawned"))
+        .npc
+        .pathing
+        .coord;
+    stand_near(engine, client, (at.x(), at.z()), at.y());
+}
+
+fn cave(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, TUNNEL_MAIN | BOARDS_GONE, VELDABAN);
+    stand_near(engine, &mut client, CARD_BOX, 1);
+    client
+}
+
+fn click(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let loc = engine.cache.locs.get_by_debugname(loc).unwrap().id;
+    client.op_loc(op, x, z, loc);
+    converse(engine, client, choices, 100)
+}
+
+fn press(engine: &mut Engine, client: &mut HarnessClient, switch: i32, times: usize) {
+    for _ in 0..times {
+        let mut p = ClientPacket::new();
+        p.p4(128 << 16 | (26 + switch)).p2_alt3(-1).p2_alt1(-1);
+        client.send(ClientProt::IfButton1, &p.finish());
+        settle(engine, client, 2);
+    }
+}
+
+/// Opens the machinery and clicks each `(switch, clicks)`, then rides.
+fn ride(engine: &mut Engine, client: &mut HarnessClient, clicks: &[(i32, usize)]) -> Conversation {
+    stand_near(engine, client, CONTROL_BOX, 1);
+    click(engine, client, 1, "keldagrim_track_junction_control_box", CONTROL_BOX, &[]);
+    for &(switch, times) in clicks {
+        press(engine, client, switch, times);
+    }
+    engine.harness_close_modal(client.pid);
+    settle(engine, client, 2);
+    stand_near(engine, client, CAVE_CART, 1);
+    click(engine, client, 1, "forget_train_cart", CAVE_CART, &[])
+}
+
+#[test]
+fn the_conductor_veldaban_and_the_director_have_the_boards_removed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_boards", 70, VELDABAN);
+        set_var(engine, &client, "giantdwarf_main", 50 | 3 << 19);
+        stand(engine, &mut client, KELD_CART);
+        let t = click(engine, &mut client, 1, "keldagrim_train_cart", KELD_CART, &[]);
+        says(&t, &["That tunnel is inaccessible."]);
+
+        stand_near(engine, &mut client, CONDUCTOR_AT, 0);
+        let t = talk(engine, &mut client, CONDUCTOR, &["Ask about closed off tunnel."]);
+        says(
+            &t,
+            &[
+                "Tickets, tickets, get your tickets here!",
+                "I don't have the authority to do that kind of thing.",
+                "Perhaps you have an influential friend?",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 72);
+        let t = talk(engine, &mut client, CONDUCTOR, &["Ask about closed off tunnel."]);
+        says(&t, &["I can't help you, sorry."]);
+
+        stand(engine, &mut client, VELDABAN);
+        let t = talk(engine, &mut client, LEADER, &[]);
+        says(
+            &t,
+            &[
+                "I think I may have a good lead now!",
+                "Speak to the director of Blue Opal, he may be able to help you.",
+            ],
+        );
+
+        let director = "dwarf_city_director_blue_opal";
+        stand_by_npc(engine, &mut client, director);
+        let t = talk(engine, &mut client, director, &[]);
+        says(&t, &["Have you seen the statue?", "I'll order the removal at once!"]);
+        assert_eq!(
+            var(engine, &client, "forget_main_var") & BOARDS_GONE,
+            BOARDS_GONE
+        );
+
+        stand(engine, &mut client, VELDABAN);
+        let t = talk(engine, &mut client, LEADER, &[]);
+        says(&t, &["And? What of the Red Axe?", "Happy to hear that!"]);
+
+        stand(engine, &mut client, KELD_CART);
+        let t = click(engine, &mut client, 1, "keldagrim_train_cart", KELD_CART, &[]);
+        says(&t, &["I'm deep underground now"]);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((at.x() >> 6, at.z() >> 6, at.y()), (29, 77, 1));
+    });
+}
+
+#[test]
+fn the_card_box_gives_two_stones_that_cannot_be_dropped() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = cave(engine, "ft_stones");
+        let card_box = "keldagrim_track_junction_card_box";
+        let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
+        says(&t, &["You find a green stone and a yellow stone in the storage box."]);
+        assert_eq!(total(engine, &client, GREEN), 1);
+        assert_eq!(total(engine, &client, YELLOW), 1);
+        let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
+        says(&t, &["There is nothing more inside this box."]);
+
+        let slot = slot_of(engine, &client, GREEN);
+        let obj = engine.cache.objs.get_by_debugname(GREEN).unwrap().id;
+        let mut p = ClientPacket::new();
+        p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot as i32);
+        client.send(ClientProt::IfButton8, &p.finish());
+        let t = converse(engine, &mut client, &[], 10);
+        says(&t, &["You'd better hang on to this, it looks important."]);
+        assert_eq!(total(engine, &client, GREEN), 1);
+
+        stand_near(engine, &mut client, CAVE_CART, 1);
+        click(engine, &mut client, 2, "forget_train_cart", CAVE_CART, &["Yes."]);
+        assert_eq!(total(engine, &client, GREEN), 0);
+        assert_eq!(total(engine, &client, YELLOW), 0);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(at.y(), 0, "back in Keldagrim");
+    });
+}
+
+#[test]
+fn the_stones_route_the_cart_to_both_checkpoints_and_on() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = cave(engine, "ft_route");
+        let card_box = "keldagrim_track_junction_card_box";
+        click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
+
+        let t = ride(engine, &mut client, &[]);
+        says(&t, &["This junction is blocked."]);
+
+        // a = yellow, c = green: the first checkpoint.
+        let t = ride(engine, &mut client, &[(1, 2), (3, 1)]);
+        says(
+            &t,
+            &[
+                "another stone with a green marking",
+                "You take the cart back to the start point.",
+            ],
+        );
+        assert_eq!(total(engine, &client, GREEN), 2);
+
+        // a = green, b = green, d = yellow: the second (a and c are cleared first).
+        let t = ride(engine, &mut client, &[(1, 1), (3, 2), (1, 1), (2, 1), (4, 1)]);
+        says(&t, &["another stone with a yellow marking"]);
+        assert_eq!(total(engine, &client, YELLOW), 2);
+
+        // Clear a, b, d; then a = yellow, c = yellow, f = green, g = green.
+        ride(
+            engine,
+            &mut client,
+            &[(1, 2), (2, 2), (4, 1), (1, 2), (3, 2), (6, 1), (7, 1)],
+        );
+        assert_eq!(stage(engine, &client), 80);
+    });
+}
