@@ -16,7 +16,7 @@ pub struct SoundArea {
     pub sound: u16,
     pub info: u8,
     pub delay: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub volume: u8,
     #[cfg(since_647)]
     pub speed: u16,
@@ -52,7 +52,7 @@ impl ServerProtMessage for SoundArea {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for SoundArea {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.coord);
@@ -60,15 +60,18 @@ impl ServerProtMessage for SoundArea {
         buf.p1(self.info);
         buf.p1(self.delay);
         buf.p1(self.volume);
+        #[cfg(since_647)]
         buf.p2(self.speed);
     }
 
     fn sizeof(&self) -> usize {
-        size_of_val(&self.coord)
+        let size = size_of_val(&self.coord)
             + size_of_val(&self.sound)
             + size_of_val(&self.info)
             + size_of_val(&self.delay)
-            + size_of_val(&self.volume)
-            + size_of_val(&self.speed)
+            + size_of_val(&self.volume);
+        #[cfg(since_647)]
+        let size = size + size_of_val(&self.speed);
+        size
     }
 }

@@ -28,7 +28,7 @@ impl ServerProtMessage for MidiSong<'_> {
     }
 }
 
-#[cfg(all(since_244, before_647))]
+#[cfg(all(since_244, before_592))]
 #[server_prot(MidiSong, Buffered, Fixed)]
 pub struct MidiSong {
     pub id: u16,
@@ -56,7 +56,7 @@ impl ServerProtMessage for MidiSong {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(MidiSong, Buffered, Fixed)]
 pub struct MidiSong {
     pub id: u16,
@@ -64,9 +64,15 @@ pub struct MidiSong {
     pub delay: u8,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for MidiSong {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p1_alt1(self.volume);
+            buf.p1(self.delay);
+            buf.p2_alt2(self.id);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.volume);

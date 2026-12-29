@@ -6,8 +6,8 @@ use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
 
 /// The most a two-byte smart carries: a larger hit is written as this.
-#[cfg(rev = "530")]
-const SMART_MAX: u16 = 32767;
+#[cfg(all(since_530, before_647))]
+pub(crate) const SMART_MAX: u16 = 32767;
 
 #[cfg(before_530)]
 pub struct PlayerInfoDamage {
@@ -34,19 +34,22 @@ impl InfoMessage for PlayerInfoDamage {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 pub struct PlayerInfoDamage {
     pub damage: u16,
     pub damage_type: u8,
     pub health: u8,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl InfoMessage for PlayerInfoDamage {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.psmart1or2(self.damage.min(SMART_MAX) as i32);
         buf.p1_alt1(self.damage_type);
+        #[cfg(rev = "530")]
         buf.p1_alt3(self.health);
+        #[cfg(rev = "592")]
+        buf.p1_alt1(self.health);
     }
 
     fn sizeof(&self) -> usize {
@@ -54,13 +57,13 @@ impl InfoMessage for PlayerInfoDamage {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 pub struct PlayerInfoDamage2 {
     pub damage: u16,
     pub damage_type: u8,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl InfoMessage for PlayerInfoDamage2 {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.psmart1or2(self.damage.min(SMART_MAX) as i32);
@@ -72,8 +75,8 @@ impl InfoMessage for PlayerInfoDamage2 {
     }
 }
 
-#[cfg(rev = "530")]
-const fn sizeof_smart(value: u16) -> usize {
+#[cfg(all(since_530, before_647))]
+pub(crate) const fn sizeof_smart(value: u16) -> usize {
     if value < 128 { 1 } else { 2 }
 }
 

@@ -10,7 +10,7 @@ use rs_ver::ComId;
 pub struct IfSetColour {
     pub com: ComId,
     pub colour: u16,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -26,12 +26,20 @@ impl ServerProtMessage for IfSetColour {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetColour {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt2(self.com.raw());
         buf.p2_alt2(self.verify);
         buf.p2_alt3(self.colour);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4(self.com.raw());
+        buf.p2(self.colour);
+        buf.p2_alt1(self.verify);
     }
 
     fn sizeof(&self) -> usize {

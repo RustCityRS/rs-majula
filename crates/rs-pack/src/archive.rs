@@ -281,6 +281,40 @@ pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0x2457425c_u32 as i32), // [27] config_particle
 ];
 
+#[cfg(rev = "592")]
+pub const EXPECTED_CRCS: &[Option<i32>] = &[
+    Some(0x51c60244_u32 as i32), // [ 0] anims
+    Some(0x421daa7b_u32 as i32), // [ 1] bases
+    Some(0x5255dfe0_u32 as i32), // [ 2] config
+    Some(0x304326af_u32 as i32), // [ 3] interfaces
+    Some(0xd83ef95e_u32 as i32), // [ 4] synths
+    Some(0x41367aef_u32 as i32), // [ 5] maps
+    Some(0x33bac0bb_u32 as i32), // [ 6] music
+    Some(0x7553d5c4_u32 as i32), // [ 7] models
+    Some(0x144d177f_u32 as i32), // [ 8] sprites
+    Some(0x535bce78_u32 as i32), // [ 9] textures
+    Some(0x2976276a_u32 as i32), // [10] binary
+    Some(0x2ea6008d_u32 as i32), // [11] jingles
+    Some(0x99472fa8_u32 as i32), // [12] clientscripts
+    Some(0x46c92aa5_u32 as i32), // [13] fontmetrics
+    Some(0x18e3080f_u32 as i32), // [14] vorbis
+    Some(0xe5ec0c54_u32 as i32), // [15] instruments
+    Some(0x053b66f2_u32 as i32), // [16] config_loc
+    Some(0xb711a6c0_u32 as i32), // [17] config_enum
+    Some(0xb97318ab_u32 as i32), // [18] config_npc
+    Some(0x4b173926_u32 as i32), // [19] config_obj
+    Some(0xa82a1e60_u32 as i32), // [20] config_seq
+    Some(0x0342b513_u32 as i32), // [21] config_spot
+    Some(0x0819501d_u32 as i32), // [22] config_varpbit
+    Some(0xcea4d2d0_u32 as i32), // [23] worldmap
+    Some(0x618b4f73_u32 as i32), // [24] quickchat
+    Some(0x53cce6cc_u32 as i32), // [25] quickchat_global
+    Some(0x3c3ae91d_u32 as i32), // [26] materials
+    Some(0xf4ce17a0_u32 as i32), // [27] config_particle
+    Some(0xf7a9fd01_u32 as i32), // [28] defaults
+    Some(0x5ea034de_u32 as i32), // [29] config_billboard
+];
+
 #[cfg(rev = "647")]
 pub const EXPECTED_CRCS: &[Option<i32>] = &[
     Some(0xea49a80a_u32 as i32), // [ 0] anims
@@ -395,16 +429,16 @@ pub const CONFIG_GROUPS: &[(&str, u32)] = &[
     #[cfg(since_647)]
     ("light", CONFIG_GROUP_LIGHT),
     ("bas", CONFIG_GROUP_BAS),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("cursor", CONFIG_GROUP_CURSOR),
     ("msi", CONFIG_GROUP_MSI),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("quest", CONFIG_GROUP_QUEST),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("mel", CONFIG_GROUP_MEL),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("dbtable", CONFIG_GROUP_DBTABLE),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("dbrow", CONFIG_GROUP_DBROW),
     #[cfg(since_647)]
     ("hitmark", CONFIG_GROUP_HITMARK),
@@ -422,14 +456,20 @@ pub const CONFIG_GROUPS: &[(&str, u32)] = &[
 /// the name a section takes, and the packed table's CRC.
 #[cfg(all(since_530, before_742))]
 pub const CONFIG_EMPTY_TABLES: &[(&str, u32, &str, i32)] = &[
+    #[cfg(rev = "592")]
+    ("varnbit", CONFIG_GROUP_VARNBIT, "varnpcbit", 1087227069),
     #[cfg(rev = "530")]
     ("varnbit", CONFIG_GROUP_VARNBIT, "varnpcbit", 739854011),
     #[cfg(rev = "647")]
     ("varnbit", CONFIG_GROUP_VARNBIT, "varnpcbit", -1298439089),
+    #[cfg(rev = "592")]
+    ("config37", 37, "config37", 1258405948),
     #[cfg(since_647)]
     ("config37", 37, "config37", 477744615),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("config38", 38, "config38", -430249901),
+    #[cfg(rev = "592")]
+    ("config39", 39, "config39", -430249901),
     #[cfg(since_647)]
     ("config39", 39, "config39", 583011186),
     #[cfg(since_647)]
@@ -633,7 +673,7 @@ pub const ARCHIVES: &[ArchiveFormat] = &[
     ArchiveFormat {
         id: CLIENTSCRIPT,
         format: REF_FORMAT,
-        named: cfg!(since_647),
+        named: cfg!(since_592),
         has_group_whirlpools: false,
         allow_uncompressed: false,
         allow_bzip2: false,
@@ -767,7 +807,7 @@ pub const ARCHIVES: &[ArchiveFormat] = &[
     },
     ArchiveFormat {
         id: PARTICLES,
-        format: if cfg!(since_647) {
+        format: if cfg!(since_592) {
             REF_FORMAT
         } else {
             REF_FORMAT_LEGACY
@@ -778,7 +818,7 @@ pub const ARCHIVES: &[ArchiveFormat] = &[
         allow_bzip2: true,
         content_dir: "particles",
     },
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ArchiveFormat {
         id: DEFAULTS,
         format: REF_FORMAT,
@@ -788,7 +828,7 @@ pub const ARCHIVES: &[ArchiveFormat] = &[
         allow_bzip2: true,
         content_dir: "defaults",
     },
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ArchiveFormat {
         id: BILLBOARDS,
         format: REF_FORMAT,
@@ -897,14 +937,14 @@ pub fn archive_format(id: u8) -> Option<&'static ArchiveFormat> {
 #[cfg(since_530)]
 pub fn codec_override(archive_id: u8, group_id: u32) -> Option<CompressionType> {
     match (archive_id, group_id) {
-        #[cfg(all(since_647, before_742))]
+        #[cfg(all(since_592, before_742))]
         (CONFIG, CONFIG_GROUP_STRUCT) => Some(CompressionType::Gzip),
         (REFERENCE_TABLES, id) if id == CLIENTSCRIPT as u32 => Some(CompressionType::Gzip),
         #[cfg(all(since_530, before_647))]
         (REFERENCE_TABLES, id) if id == MAPS as u32 || id == MODELS as u32 => {
             Some(CompressionType::Gzip)
         }
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         (INTERFACES, 413 | 539) => Some(CompressionType::None),
         #[cfg(since_742)]
         (REFERENCE_TABLES, id) if id == MAPS as u32 || id == MODELS as u32 => {

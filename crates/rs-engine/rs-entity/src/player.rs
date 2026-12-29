@@ -23,6 +23,9 @@ use rs_ver::{ComId, TypeId};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::ops::{Deref, DerefMut};
 
+// The gameframe has sixteen tab stones from 592, including Music and Notes at 14 and 15.
+const TAB_COUNT: usize = if cfg!(since_592) { 16 } else { 14 };
+
 /// No modal interface is open.
 pub const MODAL_NONE: u8 = 0;
 /// Bitmask flag: the main (fullscreen) modal interface is open.
@@ -158,7 +161,7 @@ pub struct Player {
     pub run_step: Option<Direction>,
     pub move_speed: MoveSpeed,
     pub temp_move_speed: Option<MoveSpeed>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub client_move_speed: Option<MoveSpeed>,
     #[cfg(since_530)]
     pub region_entry: Option<CoordGrid>,
@@ -208,7 +211,7 @@ pub struct Player {
     pub move_clicked: bool,
     pub block_walk: BlockWalk,
     pub invs: FxHashMap<TypeId, Inventory>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub pending_login: bool,
     #[cfg(since_647)]
     pub chat_mode: u8,
@@ -230,9 +233,9 @@ pub struct Player {
     pub name_suggestion_page: usize,
     pub inv_transmits: FxHashMap<TypeId, Vec<ComId>>,
     pub inv_other_transmits: FxHashMap<ComId, (i32, TypeId)>,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub inv_first_seen: FxHashSet<ComId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub inv_first_seen: FxHashSet<u16>,
     #[cfg(since_530)]
     pub inv_other_first_seen: FxHashSet<u16>,
@@ -268,7 +271,7 @@ pub struct PlayerCold {
     pub last_use_item: Option<TypeId>,
     pub last_use_com: Option<ComId>,
     pub resume_buttons: Option<Vec<ComId>>,
-    pub tabs: [Option<TypeId>; 14],
+    pub tabs: [Option<TypeId>; TAB_COUNT],
     pub gender: u8,
     /// The head icon bits scripts set (`headicon.constant`).
     pub headicons: u16,
@@ -361,7 +364,7 @@ impl Player {
             run_step: None,
             move_speed: MoveSpeed::Walk,
             temp_move_speed: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             client_move_speed: None,
             #[cfg(since_530)]
             region_entry: None,
@@ -398,7 +401,7 @@ impl Player {
             logout_idle_requested: false,
             #[cfg(since_647)]
             logout_full: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             pending_login: true,
             #[cfg(since_647)]
             chat_mode: CHAT_MODE_PUBLIC,
@@ -462,7 +465,7 @@ impl Player {
                 last_use_item: None,
                 last_use_com: None,
                 resume_buttons: None,
-                tabs: [None; 14],
+                tabs: [None; TAB_COUNT],
                 gender: 0,
                 headicons: 0,
                 #[cfg(since_254)]
@@ -624,17 +627,17 @@ impl Player {
             coms.retain(|&c| c != com);
         }
         self.inv_other_transmits.remove(&com);
-        // Before 647 a component is seen afresh once it stops (530's if1
-        // inventories hold their own items); from 647 the client keys
+        // Before 592 a component is seen afresh once it stops (530's if1
+        // inventories hold their own items); from 592 the client keys
         // inventories by inv id, and so does first-sight.
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         self.inv_first_seen.remove(&com);
         // From 530 an inventory no component transmits any more is dropped:
         // it stops going to the client (a closed shop's restocks), and from
-        // 647 the next transmit sends it whole again.
-        #[cfg(all(since_530, before_647))]
+        // 592 the next transmit sends it whole again.
+        #[cfg(all(since_530, before_592))]
         self.inv_transmits.retain(|_, coms| !coms.is_empty());
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let first_seen = &mut self.inv_first_seen;
             self.inv_transmits.retain(|inv, coms| {
@@ -1265,7 +1268,7 @@ impl Player {
     /// # Call Stack
     /// **Called by:** `Engine::compute_player_info`, once every source of
     /// movement and run changes has had its turn for the tick.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn sync_move_speeds(&mut self) {
         if self.client_move_speed != Some(self.move_speed) {
             self.client_move_speed = Some(self.move_speed);
@@ -1430,7 +1433,7 @@ mod move_speed_tests {
     }
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod move_speed_block_tests {
     use super::*;
     use std::iter;
@@ -1889,7 +1892,7 @@ mod interaction_tests {
     /// An inventory no component transmits any more is dropped and forgotten,
     /// so it stops going out and the next transmit sends it whole; one still
     /// transmitted elsewhere is kept.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[test]
     fn an_inventory_nothing_transmits_is_forgotten() {
         let mut p = make_player();

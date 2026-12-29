@@ -33,7 +33,7 @@ use rs_protocol::network::game::MAX_PACKET_SIZE;
 use rs_protocol::network::game::client::client_cheat::ClientCheat;
 use rs_protocol::network::game::client::message_public::MessagePublic;
 use rs_protocol::network::game::client::move_gameclick::MoveGameClick;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::pack_coord;
 use rs_protocol::network::game::server::ServerProtMessage;
 use rs_protocol::network::game::server::if_settext::IfSetText;
@@ -338,7 +338,7 @@ fn cheat_debugproc(
                 let value = args.next().unwrap_or("0");
                 params.push(ScriptArgument::Int(value.parse::<i32>().unwrap_or(0)));
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::Cursor
             | ScriptVarType::MapArea
             | ScriptVarType::ChatPhrase
@@ -853,13 +853,13 @@ pub(crate) fn bot_tick(active: &mut ActivePlayer) -> Result<(), ScriptError> {
     let half = BOT_SQUARE >> 1;
     let x = (home.x() as i32 + random.next_int_bound(BOT_SQUARE) - half).clamp(0, 0x3FFF) as u16;
     let z = (home.z() as i32 + random.next_int_bound(BOT_SQUARE) - half).clamp(0, 0x3FFF) as u16;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     MoveGameClick {
         path: vec![pack_coord(x, z)],
         ctrl: false,
     }
     .handle(active)?;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     MoveGameClick { x, z, ctrl: false }.handle(active)?;
 
     let inv = active.player.info.appearance.unwrap_or(TypeId::new(0));
@@ -881,6 +881,8 @@ pub(crate) fn bot_tick(active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let len = engine().cache.huffman.encode(&text, &mut bytes);
         bytes.truncate(len);
         MessagePublic {
+            #[cfg(rev = "592")]
+            mode: 0,
             colour: 0,
             effect: 0,
             chars: text.len() as u16,

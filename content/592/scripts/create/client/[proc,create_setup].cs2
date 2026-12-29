@@ -1,0 +1,85 @@
+// 2213
+[proc,create_setup]
+unknown_command_5606;
+~script2209;
+%varclient_1210 = "";
+%varclient_1211 = "";
+%varclient_1212 = "";
+%varclient_1213 = "";
+%varclient_1216 = "";
+%varclient_1217 = "";
+%varclient_730 = -1;
+%varclient_731 = -1;
+%varclient_732 = -1;
+%varclient_1214 = "Year";
+if_settext(loginscreen:com_125, %varclient_1214);
+%varclient_1229 = "";
+%varclient_194 = 0;
+%varclient_800 = 0;
+%varclient_801 = 0;
+if_settext(loginscreen:com_154, "");
+if_settext(loginscreen:com_136, "");
+if_settext(loginscreen:com_118, "");
+if_settext(loginscreen:com_111, "");
+if_settext(loginscreen:com_378, "");
+if_settext(loginscreen:com_305, "");
+if_settext(loginscreen:com_270, "");
+if_settext(loginscreen:com_237, "");
+%varclient_734 = -1;
+%varclient_735 = -1;
+%varclient_1039 = -1;
+if_settext(loginscreen:com_159, "");
+if_settext(loginscreen:com_150, "");
+if_settext(loginscreen:com_144, "");
+if_settext(loginscreen:com_125, "");
+~clientscript_2255("", loginscreen:com_392, 10, 0);
+~clientscript_2255("", loginscreen:com_385, 11, 0);
+~clientscript_2255("", loginscreen:com_392, 12, 0);
+~clientscript_2255("", loginscreen:com_385, 13, 0);
+if_setgraphic(loginscreen:com_160, null);
+if_setgraphic(loginscreen:com_145, null);
+if_setgraphic(loginscreen:com_151, null);
+if_setgraphic(loginscreen:com_391, null);
+if_setgraphic(loginscreen:com_384, null);
+if_setgraphic(loginscreen:com_283, null);
+if_setgraphic(loginscreen:com_276, null);
+~clientscript_2268;
+~clientscript_2269;
+if_setgraphic(loginscreen:com_371, graphic_1717);
+if_setgraphic(loginscreen:com_368, graphic_1717);
+if_setgraphic(loginscreen:com_365, graphic_1717);
+if_setgraphic(loginscreen:com_299, graphic_1717);
+if_setgraphic(loginscreen:com_302, graphic_1717);
+if_setgraphic(loginscreen:com_231, graphic_1717);
+if_setgraphic(loginscreen:com_234, graphic_1717);
+%varclient_738 = -1;
+%varclient_1215 = "";
+if_setonclick(loginscreen:background_layer, "clientscript_2216");
+if_setonclick(loginscreen:com_9, "clientscript_2216");
+~clientscript_253(loginscreen:com_39, loginscreen:com_40, loginscreen:com_41, loginscreen:com_42, loginscreen:com_39, 0, enum_1601);
+~clientscript_253(loginscreen:com_34, loginscreen:com_35, loginscreen:com_36, loginscreen:com_37, loginscreen:com_34, 1, enum_1602);
+%varclient_739 = false;
+%varclient_733 = -1;
+%varclient_195 = -1;
+def_int $int0 = 0;
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_int $int3 = playercountry;
+if ($int3 ! 0) {
+    $int1 = enum_getoutputcount(enum_1669);
+    while ($int0 < $int1) {
+        $int2 = enum(int, int, enum_1669, $int0);
+        if ($int3 = $int2) {
+            %varclient_733 = $int2;
+            ~clientscript_2241(enum(int, string, enum_1626, $int0));
+            %varclient_195 = calc($int0 + 1);
+            $int0 = $int1;
+        }
+        $int0 = calc($int0 + 1);
+    }
+} else {
+    ~clientscript_2241("Select one");
+}
+if_setonscrollwheel(loginscreen:background_layer, "clientscript_1669(event_mousey)");
+if_setonscrollwheel(loginscreen:com_9, "clientscript_1669(event_mousey)");
+~clientscript_2230(3);

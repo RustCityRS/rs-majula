@@ -1,7 +1,7 @@
 #[cfg(since_530)]
 use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::network::game::client::pack_coord;
 #[cfg(rev = "530")]
 use crate::network::game::client::unpack_coord;
@@ -13,7 +13,7 @@ use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[client_prot(VarByte { min: 5 }, UserEvent)]
 #[derive(Debug)]
 pub struct MoveGameClick {
@@ -87,7 +87,7 @@ impl ClientProtEncode for MoveGameClick {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[client_prot(Fixed(5), UserEvent)]
 #[derive(Debug)]
 pub struct MoveGameClick {
@@ -96,9 +96,11 @@ pub struct MoveGameClick {
     pub ctrl: bool,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for MoveGameClick {
     fn decode(buf: &mut Packet, _: usize) -> Self {
+        #[cfg(rev = "592")]
+        let (ctrl, x, z) = (buf.g1() != 0, buf.g2(), buf.g2());
         #[cfg(rev = "647")]
         let (x, ctrl, z) = (buf.g2_alt1(), buf.g1_alt1() != 0, buf.g2());
         #[cfg(rev = "742")]
@@ -107,11 +109,17 @@ impl ClientProtMessage for MoveGameClick {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for MoveGameClick {
     const PROT: ClientProt = ClientProt::MoveGameClick;
 
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p1(self.ctrl as u8);
+            buf.p2(self.x);
+            buf.p2(self.z);
+        }
         #[cfg(rev = "647")]
         {
             buf.p2_alt1(self.x);

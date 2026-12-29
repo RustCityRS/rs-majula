@@ -9,7 +9,7 @@ use crate::pack::packed_data::PackedData;
 use crate::pack::util::colour::{RecolType, rgb15_to_hsl16};
 use crate::pack::util::*;
 use crate::types::ForceApproach;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::types::LocShape;
 #[cfg(since_530)]
 use crate::types::loc_shape_from_key;
@@ -199,7 +199,7 @@ pub fn pack_locs(
                     "occlude" => parse_bool(value, |v| {
                         if v {
                             client.p1(23);
-                        } else if cfg!(since_647) {
+                        } else if cfg!(since_592) {
                             client.p1(103);
                         }
                     }),
@@ -231,7 +231,7 @@ pub fn pack_locs(
 
                     // 30-39
                     "op1" | "op2" | "op3" | "op4" | "op5" => parse_number(&key[2..], |v: u8| {
-                        if cfg!(before_647) || value != "hidden" {
+                        if cfg!(before_592) || value != "hidden" {
                             client.p1(29 + v);
                             client.pjstr(value);
                         } else {
@@ -533,14 +533,14 @@ pub fn pack_locs(
                     }),
 
                     // 104
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "bgsoundvolume" => parse_number(value, |v: u8| {
                         client.p1(104);
                         client.p1(v);
                     }),
 
                     // 105
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "msimirror" => parse_bool(value, |v| {
                         if v {
                             client.p1(105);
@@ -548,14 +548,14 @@ pub fn pack_locs(
                     }),
 
                     // 107
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "mapelement" => parse_ref(&registry.mel, "mel", value, |v| {
                         client.p1(107);
                         client.p2(v);
                     }),
 
                     // 150-154
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "membersop1" | "membersop2" | "membersop3" | "membersop4" | "membersop5" => {
                         client.p1(149 + key.as_bytes()["membersop".len()] - b'0');
                         client.pjstr(value);
@@ -846,13 +846,13 @@ fn batch_code(prop: &(String, String)) -> u8 {
         let key = &prop.0;
         match key.as_str() {
             "model" => return 1,
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             "modelsd" => return 5,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "modelhd" | "modelsd" => return 5,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "anim" if prop.1.contains(',') => return 106,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "quest" => return 160,
             "clientparam" => return 249,
             _ => {}
@@ -886,9 +886,9 @@ fn pack_batch(
 ) -> Result<()> {
     let code = batch_code(&props[0]);
     match code {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         1 | 5 => pack_models(packed, props, registry)?,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         1 | 5 => {
             packed.p1(code);
             if code == 1 {
@@ -907,7 +907,7 @@ fn pack_batch(
                 parse_number(value, |v: i8| packed.p1(v as u8));
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         106 => {
             packed.p1(106);
             packed.p1(u8::try_from(props.len()).expect("Too many loc values"));
@@ -919,7 +919,7 @@ fn pack_batch(
                 parse_number(weight.trim(), |v: u8| packed.p1(v));
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         160 => {
             let quests: Vec<_> = props
                 .iter()
@@ -939,7 +939,7 @@ fn pack_batch(
 }
 
 /// One model per line, as opcode 5 when every shape is a centrepiece.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn pack_models(
     packed: &mut PackedData,
     props: &[(String, String)],
@@ -971,7 +971,7 @@ fn pack_models(
 }
 
 /// The lines of `key`: consecutive ones of a shape are one group.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn pack_models(
     packed: &mut PackedData,
     props: &[(String, String)],
@@ -1148,7 +1148,7 @@ mod tests {
     }
 
     /// Real 530 records, with two model sets or a hill change after the name.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[test]
     fn model_sets_and_old_opcodes_keep_their_cache_bytes() {
         let dir = env::temp_dir().join(format!("rs-majula-loc-530-{}", process::id()));

@@ -2,7 +2,7 @@
 use crate::archive::{self, ArchiveVersions};
 #[cfg(since_742)]
 use crate::cache::r#if::NO_CLICK_THROUGH;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use crate::cache::r#if::{COMPARATORS, SCRIPT_OPS};
 #[cfg(since_530)]
 use crate::cache::r#if::{
@@ -26,7 +26,7 @@ use crate::pack::pack_registry::{PackRegistry, PackedFile};
 use crate::pack::packed_data::PackedData;
 #[cfg(before_530)]
 use crate::pack::util::{parse_hex, verify_crc};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::types::IfButtonType;
 use crate::types::IfComponentType;
 #[cfg(before_530)]
@@ -811,9 +811,9 @@ pub fn pack_archive(
 ) -> Result<()> {
     let aid = archive::INTERFACES;
     let format = archive::archive_format(aid).unwrap();
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let extensions = ["if1", "if3"];
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let extensions = ["if3"];
     let if_files = names.files(&content_dir.join("interfaces"), "interface", &extensions)?;
     let gids: Vec<_> = if_files.iter().map(|(gid, _)| *gid).collect();
@@ -852,7 +852,7 @@ pub fn pack_archive(
                 gid,
                 names,
                 registry,
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 path.extension().is_some_and(|ext| ext == "if1"),
             )
             .with_context(|| path.display().to_string())?;
@@ -889,7 +889,7 @@ pub fn pack_archive(
 
 #[cfg(since_530)]
 pub fn encode_component(comp: &IfTypeRaw) -> Vec<u8> {
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     if comp.if1 {
         return encode_if1(comp);
     }
@@ -944,7 +944,7 @@ pub fn encode_component(comp: &IfTypeRaw) -> Vec<u8> {
         out.p4(comp.graphic_shadow);
         out.p1(comp.vflip as u8);
         out.p1(comp.hflip as u8);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         out.p4(comp.colour);
         #[cfg(since_742)]
         if var2 >= 3 {
@@ -1014,7 +1014,7 @@ pub fn encode_component(comp: &IfTypeRaw) -> Vec<u8> {
         out.p1(comp.text_valign);
         out.p1(comp.shadowed as u8);
         out.p4(comp.colour);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         out.p1(comp.trans);
         #[cfg(since_742)]
         if var2 >= 0 {
@@ -1066,7 +1066,7 @@ pub fn encode_component(comp: &IfTypeRaw) -> Vec<u8> {
         out.p2(comp.op_cursors[1].1.g2());
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     out.pjstr(&comp.pause_text);
     out.p1(comp.drag_deadzone);
     out.p1(comp.drag_deadtime);
@@ -1114,7 +1114,7 @@ fn put_big_id(out: &mut PackedData, id: TypeId) {
     out.pbigid(id);
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn encode_if1(comp: &IfTypeRaw) -> Vec<u8> {
     let mut out = PackedData::default();
     out.p1(comp.com_type as u8);
@@ -1240,7 +1240,7 @@ fn encode_if1(comp: &IfTypeRaw) -> Vec<u8> {
     out.dat
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn encode_iops(out: &mut PackedData, comp: &IfTypeRaw) {
     for op in 0..5 {
         out.pjstr(comp.iop.get(op).map_or("", String::as_str));
@@ -1289,7 +1289,7 @@ pub fn parse_components(
     group: u32,
     names: &AssetNames,
     registry: &SymbolRegistry,
-    #[cfg(all(since_530, before_647))] if1: bool,
+    #[cfg(all(since_530, before_592))] if1: bool,
 ) -> Result<BTreeMap<u32, IfTypeRaw>> {
     let mut components: BTreeMap<u32, IfTypeRaw> = BTreeMap::new();
     let mut current = None;
@@ -1303,13 +1303,13 @@ pub fn parse_components(
                 id: position as u16,
                 root_layer: group as i32,
                 version: u8::MAX,
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 if1,
                 model: TypeId::NULL,
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 active_model: TypeId::NULL,
                 anim: TypeId::NULL,
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 active_anim: TypeId::NULL,
                 font: TypeId::NULL,
                 ..IfTypeRaw::default()
@@ -1337,7 +1337,7 @@ pub fn parse_components(
             bail!("{} needs a newer component version", HOOK_NAMES[hook]);
         }
         comp.op_cursor_count = comp.op_cursors.len() as u8;
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         if comp.if1 {
             for script in &mut comp.scripts {
                 script.push(0);
@@ -1384,7 +1384,7 @@ fn parse_property(
                     IfComponentType::Text
                 }
                 "graphic" => {
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     {
                         comp.colour = DEFAULT_COLOUR;
                     }
@@ -1398,14 +1398,14 @@ fn parse_property(
                     comp.line_width = 1;
                     IfComponentType::Line
                 }
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 "inv" => IfComponentType::Inv,
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 "unknown1" | "invtext" => {
                     comp.colour = DEFAULT_COLOUR;
                     IfComponentType::from_config_str(value)
                 }
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 "unknown8" => IfComponentType::Unknown8,
                 _ => bail!("Unknown component type"),
             }
@@ -1521,7 +1521,7 @@ fn parse_property(
         "candrop" => comp.active_properties |= 1 << 21,
         "targetable" => comp.active_properties |= 1 << 22,
         "opbase" => comp.op_base = value.to_owned(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "pausetext" => comp.pause_text = value.to_owned(),
         "dragdeadzone" => comp.drag_deadzone = value.parse()?,
         "dragdeadtime" => comp.drag_deadtime = value.parse()?,
@@ -1537,7 +1537,7 @@ fn parse_property(
             comp.invalid_target_cursor = TypeId::from_int(reference("cursor")?).non_null();
         }
         _ => {
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             if parse_if1_property(comp, key, value, group, names)? {
                 return Ok(());
             }
@@ -1546,7 +1546,7 @@ fn parse_property(
                 let code = parts.next().context("Expected code,mask")?.parse()?;
                 let mask = parts.next().context("Expected code,mask")?.parse()?;
                 let index = op.parse::<u8>()? - 1;
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 ensure!(index < 10, "Opkeys count to 10");
                 comp.opkeys.push(OpKey {
                     index,
@@ -1592,7 +1592,7 @@ fn parse_colour(value: &str) -> Result<i32> {
 }
 
 /// Reads a key only if1 components have, and says whether `key` was one.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn parse_if1_property(
     comp: &mut IfTypeRaw,
     key: &str,
@@ -1697,7 +1697,7 @@ fn parse_if1_property(
 }
 
 /// One op of an if1 script, as its words: a reference that is null is 65535.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn parse_script_op(words: &mut Vec<u16>, value: &str, names: &AssetNames) -> Result<()> {
     if value.is_empty() {
         return Ok(());
