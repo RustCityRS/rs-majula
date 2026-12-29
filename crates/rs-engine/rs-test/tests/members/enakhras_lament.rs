@@ -890,10 +890,10 @@ fn six_braziers_light_the_dark_room() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login_puzzles(engine, "enak_braziers");
-        let full = var(engine, &client, "life_points");
+        let full = bits(engine, &client, "varplayer_1240", 1, 15);
         engine.harness_telejump(client.pid, 3115, 1, 9307);
         settle(engine, &mut client, 20);
-        assert!(var(engine, &client, "life_points") < full, "bitten");
+        assert!(bits(engine, &client, "varplayer_1240", 1, 15) < full, "bitten");
 
         give(engine, &client, 1, "tinderbox");
         for (n, fuel, at) in [
@@ -911,9 +911,9 @@ fn six_braziers_light_the_dark_room() {
             assert!(flag(engine, &client, "enakh_multivarbits", 4 + n), "brazier {n} lit");
         }
         assert!(flag(engine, &client, "enakh_multivarbits", 3), "shadow room");
-        let now = var(engine, &client, "life_points");
+        let now = bits(engine, &client, "varplayer_1240", 1, 15);
         settle(engine, &mut client, 20);
-        assert!(var(engine, &client, "life_points") >= now, "no more bites");
+        assert!(bits(engine, &client, "varplayer_1240", 1, 15) >= now, "no more bites");
         no_errors(engine);
     });
 }
