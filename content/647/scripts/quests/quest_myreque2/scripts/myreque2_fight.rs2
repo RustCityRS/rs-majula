@@ -22,6 +22,10 @@ if (%myreque_2_quest > ^myreque2_tithe_station) {
 ~chatnpc("<p,angry>Ha, ha ha, We'll see about that!");
 @myreque2_start_fight;
 
+[opnpc1,burgh_juve1_multinpc]
+@myreque2_juvinate;
+[opnpc1,burgh_juve2_multinpc]
+@myreque2_juvinate;
 [opnpc1,burgh_vampire_juve1_blood_tithe]
 @myreque2_juvinate;
 [opnpc1,burgh_vampire_juve2_blood_tithe]
@@ -31,7 +35,15 @@ if (%myreque_2_quest > ^myreque2_tithe_station) {
 ~chatplayer("<p,quiz>What's going on here?");
 ~chatnpc("<p,happy>Haa...we're getting some delicious blood tithes from these sacks of food...yum.");
 
+[opnpc1,npc_3510]
+if (%blood_tithe_visible = 2) {
+    @myreque2_veliaf;
+}
+@myreque2_wiskit;
 [opnpc1,burgh_villager_blood_tithe]
+@myreque2_wiskit;
+
+[label,myreque2_wiskit]
 ~chatplayer("<p,quiz>What's going on here?");
 ~chatnpc("<p,scared>They're draining my blood, that's what they're doing...else they say I'm done for!");
 
@@ -69,9 +81,22 @@ if (%myreque_2_quest ! ^myreque2_gadderanks_wounded) {
 mes("Gadderanks passes away and the bustle of the village increases slightly.");
 npc_del;
 %myreque_2_quest = ^myreque2_fight_won;
+// The cache's form 2: Veliaf stands beside the bloody barrel; Gadderanks, the juvinates and Wiskit are gone.
+// STAND-IN: the moment they change places is unsourced; with Gadderanks' death.
+%blood_tithe_visible = 2;
 inv_add(inv, gadderanks_warhammer, 1);
 ~chatnpc_specific("Aurel", burgh_general_store_owner, "<p,happy>Hey there! Gadderanks dropped this warhammer, I guess it belongs to you now!");
 mes("Aurel gives you Gadderanks' Warhammer.");
+
+// Before 2026-12-29 the blood tithe's form stayed 1: a save from then has Gadderanks standing after his death.
+[proc,myreque2_login]
+if (%blood_tithe_visible ! 1 | %myreque_2_quest < ^myreque2_fight_won) {
+    return;
+}
+%blood_tithe_visible = 2;
+if (%myreque_2_quest >= ^myreque2_ivan_escorting) {
+    %blood_tithe_visible = 3;
+}
 
 // Radigad and Polmafi, told about the new base. Their triggers are In Search of the Myreque's
 // (quest_routequest/scripts/routequest_myreque.rs2).
@@ -103,6 +128,8 @@ if (%myreque_2_quest = ^myreque2_told_band) {
     ~chatplayer("<p,neutral>Veliaf has asked me to take you to the temple.");
     ~chatnpc("<p,neutral>Very well, I'm ready, lead the way.");
     %myreque_2_quest = ^myreque2_ivan_escorting;
+    // Form 3: Veliaf is gone too and the barrel is a plain one. STAND-IN: when he leaves is unsourced.
+    %blood_tithe_visible = 3;
 }
 
 [opnpc1,burgh_ivan_strom_temple_ambush]

@@ -115,6 +115,15 @@ npc_setmode(opplayer2);
 gosub(npc_death);
 if (npc_findhero = ^true & %ics_little_var = ^ics_priest_fight) {
     %ics_little_var = ^ics_priest_dead;
+    // Back in the town, where the next talk is.
+    %ics_little_priestvis = 0;
+}
+
+// He was not put back before 2026-12-29: a save from then has him hidden at the stages that need him,
+// and after the quest, when Contact! starts with him.
+[proc,ics_login]
+if (%ics_little_var >= ^ics_priest_dead & %ics_little_var <= ^ics_complete) {
+    %ics_little_priestvis = 0;
 }
 
 // Flashback 4, from the High Priest's talk at stage 21
