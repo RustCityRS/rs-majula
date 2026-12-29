@@ -8,13 +8,13 @@ use crate::client_packet;
 use rs_util::Nid;
 
 use client_packet::ClientPacket;
-use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_engine::Engine;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::{com, BACKPACK};
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts};
+use rs_test::talk::{converse, settexts, Conversation};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -200,6 +200,30 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, coun
         .set(slot, o, count);
 }
 
+/// Puts an item in the first free backpack slot.
+fn hand(engine: &mut Engine, client: &HarnessClient, name: &str, count: u32) {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player(client.pid).unwrap();
+    let backpack = player.invs.get(&inv).unwrap();
+    let free = (0..28u16)
+        .find(|&s| backpack.get(s).is_none())
+        .expect("a free slot");
+    give(engine, client, free, name, count);
+}
+
+/// Logs a fresh player in and runs `run`, with no script errors.
+fn play(who: &'static str, run: impl FnOnce(&mut Engine, &mut HarnessClient) + Send + 'static) {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning(who).expect("login");
+        settle(engine, &mut client, 10);
+        run(engine, &mut client);
+        no_errors(engine);
+    });
+}
+
 /// Ops the spawned npc `name` from the tile west of `at`.
 fn op_at(
     engine: &mut Engine,
@@ -241,93 +265,91 @@ fn says(t: &Conversation, line: &str) {
 
 #[test]
 fn eluned_takes_the_player_to_arianwyn() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning("mourning1").expect("login");
-        let client = &mut client;
-        settle(engine, client, 10);
-        let qp = var(engine, client, "qp");
-
-        // Without the three quests she has nothing to offer.
-        let t = eluned(engine, client, &[ACCEPT]);
-        assert!(t.texts.is_empty(), "{:?}", t.texts);
-        assert_eq!(var(engine, client, "varplayer_517"), 0);
-        tele(engine, client, (TREES.0 - 1, TREES.1 + 1), 0);
-        let t = op_loc(engine, client, 1, "elf_village_treegate", TREES, &[]);
-        assert!(
-            t.messages
-                .iter()
-                .any(|m| m == "You can see no way past the trees."),
-            "{:?}",
-            t.messages
-        );
-
-        set_var(engine, client, "chompybird", 65);
-        set_var(engine, client, "sheepherderquest", 3);
-        set_var(engine, client, "varplayer_402", 6);
-
-        let t = eluned(engine, client, &[DECLINE]);
-        says(&t, "I hear you finished consecrating");
-        assert_eq!(var(engine, client, "varplayer_517"), 0);
-
-        let t = eluned(engine, client, &[ACCEPT]);
-        says(&t, "I have been asked to inform you");
-        says(&t, "Thanks a lot Eluned!");
-        assert_eq!(var(engine, client, "varplayer_517"), 1);
-        assert_eq!(coord(engine, client), LLETYA);
-        assert_eq!(held(engine, client, "mourning_teleport_crystal_4"), 1);
-        assert_eq!(
-            var(engine, client, "mourning_quest_bits") & 1,
-            0,
-            "Eluned has gone"
-        );
-
-        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
-        says(&t, "This is what King Lathas would have you believe.");
-        says(&t, "see what I can do.");
-        assert_eq!(var(engine, client, "varplayer_517"), 2);
-        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
-        says(&t, "You want me to infiltrate the Mourners");
-        assert_eq!(var(engine, client, "qp"), qp);
-
-        // The crystal: a charge a teleport, down to the tiny crystal.
-        for next in [
-            "mourning_teleport_crystal_3",
-            "mourning_teleport_crystal_2",
-            "mourning_teleport_crystal_1",
-            "elf_crystal_tiny",
-        ] {
-            tele(engine, client, ELUNED_HOME, 0);
-            let held_now = ["4", "3", "2", "1"]
-                .map(|n| format!("mourning_teleport_crystal_{n}"))
-                .into_iter()
-                .find(|n| held(engine, client, n) == 1)
-                .expect("a charged crystal");
-            let slot = slot_of(engine, client, &held_now) as u16;
-            let obj = id(engine, "obj", &held_now);
-            client.if_button(1, BACKPACK, slot, obj);
-            settle(engine, client, 8);
-            assert_eq!(coord(engine, client), LLETYA);
-            assert_eq!(held(engine, client, next), 1, "{next}");
-        }
-
-        // Eluned sings three charges back for 750 coins.
-        let slot = slot_of(engine, client, "elf_crystal_tiny") as u16;
-        give(engine, client, slot, "elf_crystal_tiny", 1);
-        give(engine, client, 27, "coins", 750);
-        op_at(engine, client, 3, "roving_female_woodelf", ELUNED_HOME, &[]);
-        assert_eq!(held(engine, client, "mourning_teleport_crystal_3"), 1);
-        assert_eq!(held(engine, client, "coins"), 0);
-
-        // The trees let the player by.
-        tele(engine, client, (TREES.0 - 1, TREES.1 + 1), 0);
-        op_loc(engine, client, 1, "elf_village_treegate", TREES, &[]);
-        settle(engine, client, 4);
-        assert_eq!(coord(engine, client), (TREES.0 + 1, TREES.1 + 1));
-        no_errors(engine);
+    play("mourning1", |engine, client| {
+        arianwyn_part(engine, client, false)
     });
+}
+
+/// `full`: the player got here by playing the parts before, so nothing is put in place.
+fn arianwyn_part(engine: &mut Engine, client: &mut HarnessClient, _full: bool) {
+    let qp = var(engine, client, "qp");
+
+    // Without the three quests she has nothing to offer.
+    let t = eluned(engine, client, &[ACCEPT]);
+    assert!(t.texts.is_empty(), "{:?}", t.texts);
+    assert_eq!(var(engine, client, "varplayer_517"), 0);
+    tele(engine, client, (TREES.0 - 1, TREES.1 + 1), 0);
+    let t = op_loc(engine, client, 1, "elf_village_treegate", TREES, &[]);
+    assert!(
+        t.messages
+            .iter()
+            .any(|m| m == "You can see no way past the trees."),
+        "{:?}",
+        t.messages
+    );
+
+    set_var(engine, client, "chompybird", 65);
+    set_var(engine, client, "sheepherderquest", 3);
+    set_var(engine, client, "varplayer_402", 6);
+
+    let t = eluned(engine, client, &[DECLINE]);
+    says(&t, "I hear you finished consecrating");
+    assert_eq!(var(engine, client, "varplayer_517"), 0);
+
+    let t = eluned(engine, client, &[ACCEPT]);
+    says(&t, "I have been asked to inform you");
+    says(&t, "Thanks a lot Eluned!");
+    assert_eq!(var(engine, client, "varplayer_517"), 1);
+    assert_eq!(coord(engine, client), LLETYA);
+    assert_eq!(held(engine, client, "mourning_teleport_crystal_4"), 1);
+    assert_eq!(
+        var(engine, client, "mourning_quest_bits") & 1,
+        0,
+        "Eluned has gone"
+    );
+
+    let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+    says(&t, "This is what King Lathas would have you believe.");
+    says(&t, "see what I can do.");
+    assert_eq!(var(engine, client, "varplayer_517"), 2);
+    let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+    says(&t, "You want me to infiltrate the Mourners");
+    assert_eq!(var(engine, client, "qp"), qp);
+
+    // The crystal: a charge a teleport, down to the tiny crystal.
+    for next in [
+        "mourning_teleport_crystal_3",
+        "mourning_teleport_crystal_2",
+        "mourning_teleport_crystal_1",
+        "elf_crystal_tiny",
+    ] {
+        tele(engine, client, ELUNED_HOME, 0);
+        let held_now = ["4", "3", "2", "1"]
+            .map(|n| format!("mourning_teleport_crystal_{n}"))
+            .into_iter()
+            .find(|n| held(engine, client, n) == 1)
+            .expect("a charged crystal");
+        let slot = slot_of(engine, client, &held_now) as u16;
+        let obj = id(engine, "obj", &held_now);
+        client.if_button(1, BACKPACK, slot, obj);
+        settle(engine, client, 8);
+        assert_eq!(coord(engine, client), LLETYA);
+        assert_eq!(held(engine, client, next), 1, "{next}");
+    }
+
+    // Eluned sings three charges back for 750 coins.
+    let slot = slot_of(engine, client, "elf_crystal_tiny") as u16;
+    give(engine, client, slot, "elf_crystal_tiny", 1);
+    hand(engine, client, "coins", 750);
+    op_at(engine, client, 3, "roving_female_woodelf", ELUNED_HOME, &[]);
+    assert_eq!(held(engine, client, "mourning_teleport_crystal_3"), 1);
+    assert_eq!(held(engine, client, "coins"), 0);
+
+    // The trees let the player by.
+    tele(engine, client, (TREES.0 - 1, TREES.1 + 1), 0);
+    op_loc(engine, client, 1, "elf_village_treegate", TREES, &[]);
+    settle(engine, client, 4);
+    assert_eq!(coord(engine, client), (TREES.0 + 1, TREES.1 + 1));
 }
 
 const OVERPASS: (u16, u16) = (2376, 3334);
@@ -408,149 +430,158 @@ fn messaged(t: &Conversation, line: &str) {
 
 #[test]
 fn the_player_gets_the_mourner_disguise() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning("mourning2").expect("login");
-        let client = &mut client;
-        settle(engine, client, 10);
-        set_var(engine, client, "varplayer_517", 2);
-        {
-            let player = engine.harness_player_mut(client.pid).unwrap();
-            for level in player.stats.levels.iter_mut() {
-                *level = 99;
-            }
-            for level in player.stats.base_levels.iter_mut() {
-                *level = 99;
-            }
-            for xp in player.stats.xp.iter_mut() {
-                *xp = 130_344_310;
-            }
-            rs_test::life::set(player, 990);
-        }
-
-        // A mourner by the overpass drains whoever fights it and carries the disguise.
-        rs_test::world::calm(engine, OVERPASS.0, OVERPASS.1, 16);
-        let (nid, x, z, level) = npcs(engine, "mourner_2349")
-            .into_iter()
-            .find(|&(_, x, z, _)| x.abs_diff(OVERPASS.0) + z.abs_diff(OVERPASS.1) <= 12)
-            .expect("an Arandar mourner");
-        beside(engine, client, (x, z), level);
-        client.op_npc(2, nid);
-        let mut drained = false;
-        let mut dropped = false;
-        for _ in 0..1000 {
-            engine.tick();
-            client.send(ClientProt::NoTimeout, &[]);
-            client.packets();
-            let player = engine.harness_player(client.pid).unwrap();
-            if !drained && player.stats.levels[0] <= 20 {
-                // attack, defence, strength, hitpoints, ranged, prayer, magic
-                for (stat, level) in player.stats.levels.iter().enumerate().take(7) {
-                    assert_eq!(*level, 20, "stat {stat}");
-                }
-                assert!(rs_test::life::of(player) <= 200);
-                drained = true;
-            }
-            if on_floor(engine, (x, z), "gasmask") > 0 {
-                dropped = true;
-                break;
-            }
-        }
-        assert!(drained, "the potion drains the player");
-        assert!(dropped, "the mourner dies and drops the gas mask");
-        for name in DISGUISE {
-            assert_eq!(on_floor(engine, (x, z), name), 1, "{name}");
-        }
-        settle(engine, client, 10);
-
-        // The inventory the rest of the step starts with (life topped up to walk away).
-        for (slot, name) in DISGUISE.into_iter().enumerate() {
-            give(engine, client, slot as u16, name, 1);
-        }
-
-        // Tegid, his soap, and the bloody top.
-        let t = talk(engine, client, "eadgar_druid_washing", &[]);
-        says(&t, "laundry");
-        says(&t, "secret recipe");
-        beside(engine, client, BASKET, 0);
-        let here = coord(engine, client);
-        assert!(here.0.abs_diff(BASKET.0) + here.1.abs_diff(BASKET.1) == 1);
-        op_loc(
-            engine,
-            client,
-            1,
-            "eadgar_laundry_basket",
-            BASKET,
-            &["Steal the soap."],
-        );
-        assert_eq!(held(engine, client, "mourning_soap"), 1);
-
-        let t = use_on(
-            engine,
-            client,
-            "mourning_soap",
-            "mourning_bloody_mourner_top",
-        );
-        messaged(&t, "The dry soap has no effect.");
-        give(engine, client, 10, "bucket_water", 1);
-        let t = use_on(
-            engine,
-            client,
-            "bucket_water",
-            "mourning_bloody_mourner_top",
-        );
-        messaged(&t, "Just wetting the top will not remove the bloodstains.");
-        use_on(
-            engine,
-            client,
-            "mourning_soap",
-            "mourning_bloody_mourner_top",
-        );
-        assert_eq!(held(engine, client, "mourning_mourner_top"), 1);
-        assert_eq!(held(engine, client, "mourning_bloody_mourner_top"), 0);
-        assert_eq!(held(engine, client, "bucket_empty"), 1);
-        assert_eq!(held(engine, client, "mourning_soap"), 1);
-
-        // Oronwen mends the trousers for two sheets of silk and some bear fur.
-        let t = talk(engine, client, "oronwen", &["Do you mend clothes?"]);
-        says(&t, "some bear fur");
-        assert_eq!(held(engine, client, "mourning_ripped_mourner_legs"), 0);
-        give(engine, client, 11, "silk", 1);
-        give(engine, client, 12, "silk", 1);
-        give(engine, client, 13, "fur", 1);
-        let ask = "What do you need to mend my trousers?";
-        let t = talk(engine, client, "oronwen", &[ask]);
-        says(&t, "I have all I need");
-        assert_eq!(held(engine, client, "silk"), 0);
-        assert_eq!(held(engine, client, "fur"), 0);
-        talk(
-            engine,
-            client,
-            "oronwen",
-            &["I have all I need to mend my trousers."],
-        );
-        let t = talk(
-            engine,
-            client,
-            "oronwen",
-            &["How are you doing with my trousers?"],
-        );
-        says(&t, "They will be done soon.");
-        for _ in 0..120 {
-            engine.tick();
-            client.send(ClientProt::NoTimeout, &[]);
-            client.packets();
-        }
-        let t = talk(engine, client, "oronwen", &[]);
-        says(&t, "trousers ready");
-        assert_eq!(held(engine, client, "mourning_mourner_legs"), 1);
-        no_errors(engine);
+    play("mourning2", |engine, client| {
+        disguise_part(engine, client, false)
     });
 }
 
+/// `full`: the player got here by playing the parts before, so nothing is put in place.
+fn disguise_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
+    if !full {
+        set_var(engine, client, "varplayer_517", 2);
+    }
+    {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for level in player.stats.levels.iter_mut() {
+            *level = 99;
+        }
+        for level in player.stats.base_levels.iter_mut() {
+            *level = 99;
+        }
+        for xp in player.stats.xp.iter_mut() {
+            *xp = 130_344_310;
+        }
+        rs_test::life::set(player, 990);
+    }
+
+    // A mourner by the overpass drains whoever fights it and carries the disguise.
+    rs_test::world::calm(engine, OVERPASS.0, OVERPASS.1, 16);
+    let (nid, x, z, level) = npcs(engine, "mourner_2349")
+        .into_iter()
+        .find(|&(_, x, z, _)| x.abs_diff(OVERPASS.0) + z.abs_diff(OVERPASS.1) <= 12)
+        .expect("an Arandar mourner");
+    beside(engine, client, (x, z), level);
+    client.op_npc(2, nid);
+    let mut drained = false;
+    let mut dropped = false;
+    for _ in 0..1000 {
+        engine.tick();
+        client.send(ClientProt::NoTimeout, &[]);
+        client.packets();
+        let player = engine.harness_player(client.pid).unwrap();
+        if !drained && player.stats.levels[0] <= 20 {
+            // attack, defence, strength, hitpoints, ranged, prayer, magic
+            for (stat, level) in player.stats.levels.iter().enumerate().take(7) {
+                assert_eq!(*level, 20, "stat {stat}");
+            }
+            assert!(rs_test::life::of(player) <= 200);
+            drained = true;
+        }
+        if on_floor(engine, (x, z), "gasmask") > 0 {
+            dropped = true;
+            break;
+        }
+    }
+    assert!(drained, "the potion drains the player");
+    assert!(dropped, "the mourner dies and drops the gas mask");
+    for name in DISGUISE {
+        assert_eq!(on_floor(engine, (x, z), name), 1, "{name}");
+    }
+    settle(engine, client, 10);
+
+    // The inventory the rest of the step starts with.
+    for name in DISGUISE {
+        if full {
+            let obj = id(engine, "obj", name);
+            client.op_obj(3, x, z, obj);
+            settle(engine, client, 4);
+            assert_eq!(held(engine, client, name), 1, "{name} is picked up");
+        } else {
+            hand(engine, client, name, 1);
+        }
+    }
+
+    // Tegid, his soap, and the bloody top.
+    let t = talk(engine, client, "eadgar_druid_washing", &[]);
+    says(&t, "laundry");
+    says(&t, "secret recipe");
+    beside(engine, client, BASKET, 0);
+    let here = coord(engine, client);
+    assert!(here.0.abs_diff(BASKET.0) + here.1.abs_diff(BASKET.1) == 1);
+    op_loc(
+        engine,
+        client,
+        1,
+        "eadgar_laundry_basket",
+        BASKET,
+        &["Steal the soap."],
+    );
+    assert_eq!(held(engine, client, "mourning_soap"), 1);
+
+    let t = use_on(
+        engine,
+        client,
+        "mourning_soap",
+        "mourning_bloody_mourner_top",
+    );
+    messaged(&t, "The dry soap has no effect.");
+    hand(engine, client, "bucket_water", 1);
+    let t = use_on(
+        engine,
+        client,
+        "bucket_water",
+        "mourning_bloody_mourner_top",
+    );
+    messaged(&t, "Just wetting the top will not remove the bloodstains.");
+    use_on(
+        engine,
+        client,
+        "mourning_soap",
+        "mourning_bloody_mourner_top",
+    );
+    assert_eq!(held(engine, client, "mourning_mourner_top"), 1);
+    assert_eq!(held(engine, client, "mourning_bloody_mourner_top"), 0);
+    assert_eq!(held(engine, client, "bucket_empty"), 1);
+    assert_eq!(held(engine, client, "mourning_soap"), 1);
+
+    // Oronwen mends the trousers for two sheets of silk and some bear fur.
+    let t = talk(engine, client, "oronwen", &["Do you mend clothes?"]);
+    says(&t, "some bear fur");
+    assert_eq!(held(engine, client, "mourning_ripped_mourner_legs"), 0);
+    hand(engine, client, "silk", 1);
+    hand(engine, client, "silk", 1);
+    hand(engine, client, "fur", 1);
+    let ask = "What do you need to mend my trousers?";
+    let t = talk(engine, client, "oronwen", &[ask]);
+    says(&t, "I have all I need");
+    assert_eq!(held(engine, client, "silk"), 0);
+    assert_eq!(held(engine, client, "fur"), 0);
+    talk(
+        engine,
+        client,
+        "oronwen",
+        &["I have all I need to mend my trousers."],
+    );
+    let t = talk(
+        engine,
+        client,
+        "oronwen",
+        &["How are you doing with my trousers?"],
+    );
+    says(&t, "They will be done soon.");
+    for _ in 0..120 {
+        engine.tick();
+        client.send(ClientProt::NoTimeout, &[]);
+        client.packets();
+    }
+    let t = talk(engine, client, "oronwen", &[]);
+    says(&t, "trousers ready");
+    assert_eq!(held(engine, client, "mourning_mourner_legs"), 1);
+}
+
 const HQ_DOOR: (u16, u16) = (2551, 3320);
+const TRAPDOOR: (u16, u16) = (2542, 3327);
+const BASEMENT: (u16, u16) = (2044, 4649);
 const TORTURE_DOOR: (u16, u16) = (2037, 4633);
 const DESK: (u16, u16) = (2043, 4629);
 const CHEST: (u16, u16) = (2039, 4633);
@@ -589,152 +620,173 @@ fn use_on_rack(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Co
 
 #[test]
 fn the_player_earns_the_mourners_trust_and_the_gnomes_help() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning("mourning3").expect("login");
-        let client = &mut client;
-        settle(engine, client, 10);
-        set_var(engine, client, "varplayer_517", 2);
-        {
-            let player = engine.harness_player_mut(client.pid).unwrap();
-            for level in player.stats.levels.iter_mut() {
-                *level = 99;
-            }
-            for level in player.stats.base_levels.iter_mut() {
-                *level = 99;
-            }
-            for xp in player.stats.xp.iter_mut() {
-                *xp = 130_344_310;
-            }
-            rs_test::life::set(player, 990);
-        }
-        rs_test::world::calm(engine, 2040, 4632, 32);
+    play("mourning3", |engine, client| {
+        headquarters_part(engine, client, false)
+    });
+}
 
-        // The headquarters door: nothing without the whole disguise.
-        tele(engine, client, HQ_DOOR, 0);
-        let t = op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
-        says(&t, "Who are you? Go away!");
-        settle(engine, client, 5);
-        assert_eq!(coord(engine, client), HQ_DOOR);
-        for (slot, name) in FULL_GEAR {
+/// `full`: the player got here by playing the parts before, so nothing is put in place.
+fn headquarters_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
+    if !full {
+        set_var(engine, client, "varplayer_517", 2);
+    }
+    {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for level in player.stats.levels.iter_mut() {
+            *level = 99;
+        }
+        for level in player.stats.base_levels.iter_mut() {
+            *level = 99;
+        }
+        for xp in player.stats.xp.iter_mut() {
+            *xp = 130_344_310;
+        }
+        rs_test::life::set(player, 990);
+    }
+    rs_test::world::calm(engine, 2040, 4632, 32);
+
+    // The headquarters door: nothing without the whole disguise.
+    tele(engine, client, HQ_DOOR, 0);
+    let t = op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
+    says(&t, "Who are you? Go away!");
+    settle(engine, client, 5);
+    assert_eq!(coord(engine, client), HQ_DOOR);
+    for (slot, name) in FULL_GEAR {
+        if full {
+            item_op(engine, client, 2, name);
+            assert!(wearing(engine, client, name), "{name} is worn");
+        } else {
             wear(engine, client, slot, name);
         }
-        op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
-        settle(engine, client, 5);
-        assert_eq!(coord(engine, client), (HQ_DOOR.0, HQ_DOOR.1 + 1));
+    }
+    op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
+    settle(engine, client, 5);
+    assert_eq!(coord(engine, client), (HQ_DOOR.0, HQ_DOOR.1 + 1));
 
-        // Downstairs: the gnome's door is locked until the Head Mourner hands out the key.
-        let outside = (TORTURE_DOOR.0, TORTURE_DOOR.1 + 1);
-        tele(engine, client, outside, 0);
-        let t = op_loc(
-            engine,
-            client,
-            1,
-            "mourner_hideout_door3",
-            TORTURE_DOOR,
-            &[],
-        );
-        messaged(&t, "This door is locked.");
-        settle(engine, client, 5);
-        assert_eq!(coord(engine, client), outside);
-
-        give(engine, client, 0, "mourning_mourner_message", 1);
-        let t = talk(
-            engine,
-            client,
-            "head_mourner_2372",
-            &["Yes.", "Yes.", "No."],
-        );
-        says(&t, "Lathas");
-        says(&t, "fat green parcels");
-        says(&t, "a tarnished key");
-        assert_eq!(var(engine, client, "varplayer_517"), 3);
-        assert_eq!(held(engine, client, "mourning_mourner_message"), 0);
-        assert_eq!(held(engine, client, "mourning_paint_gun_broken"), 1);
-        assert_eq!(held(engine, client, "mourning_gnome_key"), 1);
-
-        // His desk and chest hand out replacements only.
-        beside(engine, client, DESK, 0);
-        let t = op_loc(engine, client, 1, "mourning_office_table", DESK, &[]);
-        says(&t, "you leave them alone");
+    if full {
+        beside(engine, client, TRAPDOOR, 0);
         op_loc(
             engine,
             client,
             1,
-            "mourning_office_chest_closed",
-            CHEST,
+            "mourning_hideout_trap_door",
+            TRAPDOOR,
             &[],
         );
-        settle(engine, client, 3);
-        let t = op_loc(engine, client, 1, "mourning_office_chest_open", CHEST, &[]);
-        says(&t, "full of broken strange devices");
+        settle(engine, client, 6);
+        assert_eq!(coord(engine, client), BASEMENT, "down the trapdoor");
+    }
 
-        tele(engine, client, outside, 0);
-        op_loc(
-            engine,
-            client,
-            1,
-            "mourner_hideout_door3",
-            TORTURE_DOOR,
-            &[],
-        );
-        settle(engine, client, 5);
-        assert_eq!(coord(engine, client), TORTURE_DOOR);
+    // Downstairs: the gnome's door is locked until the Head Mourner hands out the key.
+    let outside = (TORTURE_DOOR.0, TORTURE_DOOR.1 + 1);
+    tele(engine, client, outside, 0);
+    let t = op_loc(
+        engine,
+        client,
+        1,
+        "mourner_hideout_door3",
+        TORTURE_DOOR,
+        &[],
+    );
+    messaged(&t, "This door is locked.");
+    settle(engine, client, 5);
+    assert_eq!(coord(engine, client), outside);
 
-        // The gnome lets his weakness slip.
-        let t = op_loc(
-            engine,
-            client,
-            1,
-            "mourning_gnome_rack",
-            RACK,
-            &["You said about toad crunchies and being tickled."],
-        );
-        says(&t, "craving toad crunchies");
-        says(&t, "sooner or later");
+    if !full {
+        hand(engine, client, "mourning_mourner_message", 1);
+    }
+    let t = talk(
+        engine,
+        client,
+        "head_mourner_2372",
+        &["Yes.", "Yes.", "No."],
+    );
+    says(&t, "Lathas");
+    says(&t, "fat green parcels");
+    says(&t, "a tarnished key");
+    assert_eq!(var(engine, client, "varplayer_517"), 3);
+    assert_eq!(held(engine, client, "mourning_mourner_message"), 0);
+    assert_eq!(held(engine, client, "mourning_paint_gun_broken"), 1);
+    assert_eq!(held(engine, client, "mourning_gnome_key"), 1);
 
-        give(engine, client, 1, "feather", 1);
-        let t = use_on_rack(engine, client, "feather");
-        says(&t, "This isn't quite working");
-        give(engine, client, 2, "toad_crunchies", 1);
-        let t = use_on_rack(engine, client, "feather");
-        says(&t, "a log from a magic tree");
-        assert_eq!(held(engine, client, "toad_crunchies"), 1);
+    // His desk and chest hand out replacements only.
+    beside(engine, client, DESK, 0);
+    let t = op_loc(engine, client, 1, "mourning_office_table", DESK, &[]);
+    says(&t, "you leave them alone");
+    op_loc(
+        engine,
+        client,
+        1,
+        "mourning_office_chest_closed",
+        CHEST,
+        &[],
+    );
+    settle(engine, client, 3);
+    let t = op_loc(engine, client, 1, "mourning_office_chest_open", CHEST, &[]);
+    says(&t, "full of broken strange devices");
 
-        let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
-        says(&t, "not making friends");
-        give(engine, client, 3, "leather", 1);
-        give(engine, client, 4, "magic_logs", 1);
-        let t = op_loc(engine, client, 1, "mourning_gnome_rack", RACK, &[]);
-        says(&t, "I have it all here.");
-        let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
-        says(&t, "proper paperwork");
-        says(&t, "You untie the bonds");
-        for name in [
-            "toad_crunchies",
-            "leather",
-            "magic_logs",
-            "mourning_paint_gun_broken",
-        ] {
-            assert_eq!(held(engine, client, name), 0, "{name}");
-        }
+    tele(engine, client, outside, 0);
+    op_loc(
+        engine,
+        client,
+        1,
+        "mourner_hideout_door3",
+        TORTURE_DOOR,
+        &[],
+    );
+    settle(engine, client, 5);
+    assert_eq!(coord(engine, client), TORTURE_DOOR);
 
-        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
-        says(&t, "wait a bit");
-        for _ in 0..40 {
-            engine.tick();
-            client.send(ClientProt::NoTimeout, &[]);
-            client.packets();
-        }
-        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
-        says(&t, "here you go");
-        assert_eq!(held(engine, client, "mourning_paint_gun"), 1);
-        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
-        says(&t, "What are you after now?");
-        no_errors(engine);
-    });
+    // The gnome lets his weakness slip.
+    let t = op_loc(
+        engine,
+        client,
+        1,
+        "mourning_gnome_rack",
+        RACK,
+        &["You said about toad crunchies and being tickled."],
+    );
+    says(&t, "craving toad crunchies");
+    says(&t, "sooner or later");
+
+    hand(engine, client, "feather", 1);
+    let t = use_on_rack(engine, client, "feather");
+    says(&t, "This isn't quite working");
+    hand(engine, client, "toad_crunchies", 1);
+    let t = use_on_rack(engine, client, "feather");
+    says(&t, "a log from a magic tree");
+    assert_eq!(held(engine, client, "toad_crunchies"), 1);
+
+    let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
+    says(&t, "not making friends");
+    hand(engine, client, "leather", 1);
+    hand(engine, client, "magic_logs", 1);
+    let t = op_loc(engine, client, 1, "mourning_gnome_rack", RACK, &[]);
+    says(&t, "I have it all here.");
+    let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
+    says(&t, "proper paperwork");
+    says(&t, "You untie the bonds");
+    for name in [
+        "toad_crunchies",
+        "leather",
+        "magic_logs",
+        "mourning_paint_gun_broken",
+    ] {
+        assert_eq!(held(engine, client, name), 0, "{name}");
+    }
+
+    let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+    says(&t, "wait a bit");
+    for _ in 0..40 {
+        engine.tick();
+        client.send(ClientProt::NoTimeout, &[]);
+        client.packets();
+    }
+    let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+    says(&t, "here you go");
+    assert_eq!(held(engine, client, "mourning_paint_gun"), 1);
+    let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+    says(&t, "What are you after now?");
 }
 
 const COLOURS: [&str; 4] = ["red", "green", "blue", "yellow"];
@@ -773,17 +825,10 @@ fn wearing(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
 }
 
 /// Takes the fixed device out of the hands and into backpack slot 20.
-fn unwield(engine: &mut Engine, client: &HarnessClient) {
-    let gun = id(engine, "obj", "mourning_paint_gun");
-    let inv = *engine.cache.invs.debugnames.get("worn").unwrap();
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .invs
-        .get_mut(&inv)
-        .unwrap()
-        .delete(gun, 1);
-    give(engine, client, 20, "mourning_paint_gun", 1);
+fn unwield(engine: &mut Engine, client: &mut HarnessClient) {
+    press(client, "wornitems:rhand");
+    settle(engine, client, 2);
+    assert!(!wearing(engine, client, "mourning_paint_gun"), "removed");
 }
 
 fn press(client: &mut HarnessClient, button: &str) {
@@ -847,91 +892,96 @@ fn shoot_sheep(engine: &mut Engine, client: &mut HarnessClient, sheep: &str) -> 
 
 #[test]
 fn the_player_dyes_the_sheep_with_the_fixed_device() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning("mourning4").expect("login");
-        let client = &mut client;
-        settle(engine, client, 10);
+    play("mourning4", |engine, client| {
+        sheep_part(engine, client, false)
+    });
+}
+
+/// `full`: the player got here by playing the parts before, so nothing is put in place.
+fn sheep_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
+    if !full {
         set_var(engine, client, "varplayer_517", 3);
-        give(engine, client, 0, "mourning_paint_gun", 1);
+    }
+    if !full {
+        hand(engine, client, "mourning_paint_gun", 1);
+    }
 
-        // Unloaded and under 60 Ranged it stays in the backpack.
-        item_op(engine, client, 2, "mourning_paint_gun");
-        assert!(!wearing(engine, client, "mourning_paint_gun"), "unloaded");
+    // Unloaded and under 60 Ranged it stays in the backpack.
+    item_op(engine, client, 2, "mourning_paint_gun");
+    assert!(!wearing(engine, client, "mourning_paint_gun"), "unloaded");
 
-        // Each dye goes into an empty pair of bellows.
-        for (slot, colour) in (1..).zip(COLOURS) {
-            give(engine, client, slot, &format!("{colour}dye"), 1);
-        }
-        give(engine, client, 5, "empty_ogre_bellows", 1);
-        for colour in COLOURS {
-            let dye = format!("{colour}dye");
-            let bellows = format!("mourning_ogre_bellows_{colour}");
-            let toad = format!("mourning_bloated_toad_{colour}");
-            let t = use_on(engine, client, &dye, "empty_ogre_bellows");
-            messaged(&t, &format!("You suck the {colour} dye into the bellows."));
-            assert_eq!(held(engine, client, &dye), 0);
-            assert_eq!(held(engine, client, &bellows), 1);
+    // Each dye goes into an empty pair of bellows.
+    for colour in COLOURS {
+        hand(engine, client, &format!("{colour}dye"), 1);
+    }
+    hand(engine, client, "empty_ogre_bellows", 1);
+    for colour in COLOURS {
+        let dye = format!("{colour}dye");
+        let bellows = format!("mourning_ogre_bellows_{colour}");
+        let toad = format!("mourning_bloated_toad_{colour}");
+        let t = use_on(engine, client, &dye, "empty_ogre_bellows");
+        messaged(&t, &format!("You suck the {colour} dye into the bellows."));
+        assert_eq!(held(engine, client, &dye), 0);
+        assert_eq!(held(engine, client, &bellows), 1);
 
-            // A swamp toad is inflated with the dye; another takes its place in time.
-            let mut t = Conversation::default();
-            for attempt in 0..200 {
-                if held(engine, client, &toad) == 1 {
-                    break;
-                }
-                // A caught toad stays in the list until it respawns, so take them in turn.
-                let toads = npcs(engine, "toad");
-                let (nid, x, z, level) = toads[attempt % toads.len()];
-                beside(engine, client, (x, z), level);
-                let slot = slot_of(engine, client, &bellows) as u16;
-                let obj = id(engine, "obj", &bellows);
-                client.op_npc_t(nid, BACKPACK, slot, obj);
-                t = shown(engine, client, &[]);
+        // A swamp toad is inflated with the dye; another takes its place in time.
+        let mut t = Conversation::default();
+        for attempt in 0..200 {
+            if held(engine, client, &toad) == 1 {
+                break;
             }
-            messaged(
-                &t,
-                &format!("You manage to catch the toad and inflate it with the {colour} dye."),
-            );
-            messaged(&t, "You add the bloated toad to your inventory.");
-            assert_eq!(held(engine, client, &toad), 1);
-            assert_eq!(held(engine, client, "empty_ogre_bellows"), 1);
+            // A caught toad stays in the list until it respawns, so take them in turn.
+            let toads = npcs(engine, "toad");
+            let (nid, x, z, level) = toads[attempt % toads.len()];
+            beside(engine, client, (x, z), level);
+            let slot = slot_of(engine, client, &bellows) as u16;
+            let obj = id(engine, "obj", &bellows);
+            client.op_npc_t(nid, BACKPACK, slot, obj);
+            t = shown(engine, client, &[]);
         }
-
-        // A dropped toad pops.
-        let t = item_op(engine, client, 8, "mourning_bloated_toad_yellow");
-        messaged(&t, "The toad pops as you drop it on the floor.");
-        assert_eq!(held(engine, client, "mourning_bloated_toad_yellow"), 0);
-        assert_eq!(
-            on_floor(
-                engine,
-                coord(engine, client),
-                "mourning_bloated_toad_yellow"
-            ),
-            0
+        messaged(
+            &t,
+            &format!("You manage to catch the toad and inflate it with the {colour} dye."),
         );
+        messaged(&t, "You add the bloated toad to your inventory.");
+        assert_eq!(held(engine, client, &toad), 1);
+        assert_eq!(held(engine, client, "empty_ogre_bellows"), 1);
+    }
 
-        // Loading, and taking the toad out again.
-        let t = use_on(
+    // A dropped toad pops.
+    let t = item_op(engine, client, 8, "mourning_bloated_toad_yellow");
+    messaged(&t, "The toad pops as you drop it on the floor.");
+    assert_eq!(held(engine, client, "mourning_bloated_toad_yellow"), 0);
+    assert_eq!(
+        on_floor(
             engine,
-            client,
-            "mourning_bloated_toad_red",
-            "mourning_paint_gun",
-        );
-        messaged(&t, "You put the dye-filled toad in to the firing chamber.");
-        assert_eq!(held(engine, client, "mourning_bloated_toad_red"), 0);
-        assert_eq!(loaded(engine, client), 1);
-        item_op(engine, client, 1, "mourning_paint_gun");
-        assert_eq!(held(engine, client, "mourning_bloated_toad_red"), 1);
-        assert_eq!(loaded(engine, client), 0);
-        use_on(
-            engine,
-            client,
-            "mourning_bloated_toad_red",
-            "mourning_paint_gun",
-        );
+            coord(engine, client),
+            "mourning_bloated_toad_yellow"
+        ),
+        0
+    );
 
+    // Loading, and taking the toad out again.
+    let t = use_on(
+        engine,
+        client,
+        "mourning_bloated_toad_red",
+        "mourning_paint_gun",
+    );
+    messaged(&t, "You put the dye-filled toad in to the firing chamber.");
+    assert_eq!(held(engine, client, "mourning_bloated_toad_red"), 0);
+    assert_eq!(loaded(engine, client), 1);
+    item_op(engine, client, 1, "mourning_paint_gun");
+    assert_eq!(held(engine, client, "mourning_bloated_toad_red"), 1);
+    assert_eq!(loaded(engine, client), 0);
+    use_on(
+        engine,
+        client,
+        "mourning_bloated_toad_red",
+        "mourning_paint_gun",
+    );
+
+    if !full {
         let t = item_op(engine, client, 2, "mourning_paint_gun");
         messaged(&t, "You need to have a Ranged level of 60.");
         assert!(
@@ -951,92 +1001,98 @@ fn the_player_dyes_the_sheep_with_the_fixed_device() {
             }
             rs_test::life::set(player, 990);
         }
-        item_op(engine, client, 2, "mourning_paint_gun");
-        assert!(wearing(engine, client, "mourning_paint_gun"), "wielded");
+    }
+    item_op(engine, client, 2, "mourning_paint_gun");
+    assert!(wearing(engine, client, "mourning_paint_gun"), "wielded");
 
-        // The wrong sheep is not dyed, and the toad is spent.
-        let mut t = Conversation::default();
+    // The wrong sheep is not dyed, and the toad is spent.
+    let mut t = Conversation::default();
+    for _ in 0..30 {
+        reload(engine, client, "red", 1);
+        t = shoot_sheep(engine, client, "plaguesheep_2");
+        assert_eq!(
+            loaded(engine, client),
+            0,
+            "the toad is fired (first block, worn {}, chat {:?}, texts {:?}, coord {:?})",
+            wearing(engine, client, "mourning_paint_gun"),
+            t.messages,
+            t.texts,
+            coord(engine, client)
+        );
+        if !t.messages.is_empty() {
+            break;
+        }
+    }
+    messaged(
+        &t,
+        "I'm sure I was told to dye them the same colour as they are now",
+    );
+    assert_eq!(dyed(engine, client), [0; 4]);
+
+    // Before all four the Head Mourner waits.
+    unwield(engine, client);
+    let t = talk(engine, client, "head_mourner_2372", &[]);
+    says(&t, "Not yet, but I'm working on it.");
+    assert_eq!(var(engine, client, "varplayer_517"), 3);
+
+    // Each group takes its own colour.
+    for (i, colour) in COLOURS.iter().enumerate() {
+        let toad = format!("mourning_bloated_toad_{colour}");
+        if held(engine, client, &toad) == 0 {
+            hand(engine, client, &toad, 1);
+        }
+        let sheep = format!("plaguesheep_{}", i + 1);
         for _ in 0..30 {
-            set_loaded(engine, client, 1);
-            t = shoot_sheep(engine, client, "plaguesheep_2");
+            if dyed(engine, client)[i] == 1 {
+                break;
+            }
+            reload(engine, client, colour, i as i32 + 1);
+            let t = shoot_sheep(engine, client, &sheep);
             assert_eq!(
                 loaded(engine, client),
                 0,
-                "the toad is fired (first block, worn {}, chat {:?}, texts {:?}, coord {:?})",
+                "the toad is fired (colour {colour}, worn {}, chat {:?}, texts {:?}, coord {:?})",
                 wearing(engine, client, "mourning_paint_gun"),
                 t.messages,
                 t.texts,
                 coord(engine, client)
             );
-            if !t.messages.is_empty() {
-                break;
-            }
         }
-        messaged(
-            &t,
-            "I'm sure I was told to dye them the same colour as they are now",
+        assert_eq!(
+            dyed(engine, client)[i],
+            1,
+            "{sheep} is dyed {colour}: sheep {:?}, player {:?}, aim {}",
+            npcs(engine, &sheep),
+            coord(engine, client),
+            var(engine, client, "mourning_gun_aim")
         );
-        assert_eq!(dyed(engine, client), [0; 4]);
-
-        // Before all four the Head Mourner waits.
         unwield(engine, client);
-        let t = talk(engine, client, "head_mourner_2372", &[]);
-        says(&t, "Not yet, but I'm working on it.");
-        assert_eq!(var(engine, client, "varplayer_517"), 3);
+    }
 
-        // Each group takes its own colour.
-        for (i, colour) in COLOURS.iter().enumerate() {
-            let toad = format!("mourning_bloated_toad_{colour}");
-            if held(engine, client, &toad) == 0 {
-                give(engine, client, 21, &toad, 1);
-            }
-            let sheep = format!("plaguesheep_{}", i + 1);
-            for _ in 0..30 {
-                if dyed(engine, client)[i] == 1 {
-                    break;
-                }
-                if !wearing(engine, client, "mourning_paint_gun") {
-                    if held(engine, client, &toad) == 0 {
-                        give(engine, client, 21, &toad, 1);
-                    }
-                    use_on(engine, client, &toad, "mourning_paint_gun");
-                    item_op(engine, client, 2, "mourning_paint_gun");
-                } else {
-                    set_loaded(engine, client, i as i32 + 1);
-                }
-                let t = shoot_sheep(engine, client, &sheep);
-                assert_eq!(
-                    loaded(engine, client),
-                    0,
-                    "the toad is fired (colour {colour}, worn {}, chat {:?}, texts {:?}, coord {:?})",
-                    wearing(engine, client, "mourning_paint_gun"),
-                    t.messages,
-                    t.texts,
-                    coord(engine, client)
-                );
-            }
-            assert_eq!(
-                dyed(engine, client)[i],
-                1,
-                "{sheep} is dyed {colour}: sheep {:?}, player {:?}, aim {}",
-                npcs(engine, &sheep),
-                coord(engine, client),
-                var(engine, client, "mourning_gun_aim")
-            );
-            unwield(engine, client);
-        }
-
-        let t = talk(engine, client, "head_mourner_2372", &[]);
-        says(&t, "Yes, it is done. What next?");
-        says(&t, "Return when you have fulfilled the task.");
-        assert_eq!(var(engine, client, "varplayer_517"), 4);
-        no_errors(engine);
-    });
+    let t = talk(engine, client, "head_mourner_2372", &[]);
+    says(&t, "Yes, it is done. What next?");
+    says(&t, "Return when you have fulfilled the task.");
+    assert_eq!(var(engine, client, "varplayer_517"), 4);
 }
 
-fn set_loaded(engine: &mut Engine, client: &HarnessClient, ammo: i32) {
-    let bits = var(engine, client, "mourning_quest_bits") & !(7 << 16);
-    set_var(engine, client, "mourning_quest_bits", bits | (ammo << 16));
+/// Leaves the device worn and loaded with `colour`'s toad (ammo `ammo`): it loads only in the
+/// backpack and wields only when loaded.
+fn reload(engine: &mut Engine, client: &mut HarnessClient, colour: &str, ammo: i32) {
+    if wearing(engine, client, "mourning_paint_gun") {
+        if loaded(engine, client) == ammo {
+            return;
+        }
+        unwield(engine, client);
+    }
+    if loaded(engine, client) != 0 {
+        item_op(engine, client, 1, "mourning_paint_gun");
+    }
+    let toad = format!("mourning_bloated_toad_{colour}");
+    if held(engine, client, &toad) == 0 {
+        hand(engine, client, &toad, 1);
+    }
+    use_on(engine, client, &toad, "mourning_paint_gun");
+    item_op(engine, client, 2, "mourning_paint_gun");
 }
 
 const PILE: (u16, u16) = (2487, 3374);
@@ -1078,127 +1134,165 @@ fn xp_of(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
 /// 289 one (regicide) and has its own tests: the barrel of naphtha is handed over.
 #[test]
 fn the_player_makes_the_toxin_and_finishes_the_quest() {
-    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
-    runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning("mourning5").expect("login");
-        let client = &mut client;
-        settle(engine, client, 10);
+    play("mourning5", |engine, client| {
+        toxin_part(engine, client, false)
+    });
+}
+
+/// `full`: the player got here by playing the parts before, so nothing is put in place.
+fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
+    if !full {
         set_var(engine, client, "varplayer_517", 4);
-        // Elena is at home once Plague City is done.
-        set_var(engine, client, "elenaquest", 29);
-        set_var(engine, client, "elenaquest_extra_bits", 1 << 1);
-        {
-            let player = engine.harness_player_mut(client.pid).unwrap();
-            for level in player.stats.levels.iter_mut() {
-                *level = 99;
-            }
-            for level in player.stats.base_levels.iter_mut() {
-                *level = 99;
-            }
-            player.stats.xp[HITPOINTS] = 1_000_000;
-            player.stats.xp[THIEVING] = 1_000_000;
-            rs_test::life::set(player, 990);
+    }
+    // Elena is at home once Plague City is done.
+    set_var(engine, client, "elenaquest", 29);
+    set_var(engine, client, "elenaquest_extra_bits", 1 << 1);
+    {
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for level in player.stats.levels.iter_mut() {
+            *level = 99;
         }
-        let (hp0, thieving0) = (xp_of(engine, client, HITPOINTS), xp_of(engine, client, THIEVING));
-        assert!(
-            on_floor(engine, (2486, 3374), "regicide_barrel_empty") >= 1,
-            "an empty barrel lies by the apples"
-        );
-
-        // An apple from the pile.
-        tele(engine, client, (PILE.0 - 1, PILE.1), 0);
-        let t = op_loc(engine, client, 1, "mourning_orchard_applepile", PILE, &[]);
-        messaged(&t, "You take a rotten apple.");
-        assert_eq!(held(engine, client, "rottenapples"), 1);
-
-        // Elena takes the apple and tests it for a minute.
-        talk(engine, client, "elena2", &["Well I'll start from..."]);
-        assert_eq!(quest_bits(engine, client, 19, 3), 2);
-        let t = talk(engine, client, "elena2", &[]);
-        says(&t, "You hand Elena the rotten apple.");
-        assert_eq!(held(engine, client, "rottenapples"), 0);
-        assert_eq!(quest_bits(engine, client, 19, 3), 3);
-        settle(engine, client, 110);
-        assert_eq!(quest_bits(engine, client, 19, 3), 4);
-        let t = talk(engine, client, "elena2", &[]);
-        says(&t, "Elena hands you a large sieve.");
-        assert_eq!(held(engine, client, "mourning_sieve"), 1);
-        assert_eq!(var(engine, client, "varplayer_517"), 5);
-
-        // Apples to mush: a barrel scooped from the pile, pressed in the orchard.
-        give(engine, client, 5, "regicide_barrel_empty", 1);
-        tele(engine, client, (PILE.0 - 1, PILE.1), 0);
-        let slot = slot_of(engine, client, "regicide_barrel_empty") as u16;
-        let (pile, barrel) = (
-            id(engine, "loc", "mourning_orchard_applepile"),
-            id(engine, "obj", "regicide_barrel_empty"),
-        );
-        client.op_loc_t(PILE.0, PILE.1, pile, BACKPACK, slot, barrel);
-        shown(engine, client, &[]);
-        assert_eq!(held(engine, client, "applebarrel_full"), 1);
-        use_on_loc(
-            engine,
-            client,
-            "applebarrel_full",
-            "mourning_orchard_applebarrel_empty",
-            PRESS,
-        );
-        assert_eq!(held(engine, client, "mourning_applebarrel_mush"), 1);
-
-        // Naphtha from the still, the sieve and the range.
-        give(engine, client, 6, "regicide_barrel_naphtha", 1);
-        mix(engine, client, "mourning_applebarrel_mush", "regicide_barrel_naphtha");
-        assert_eq!(held(engine, client, "mourning_applebarrel_naphtha_mush"), 1);
-        assert_eq!(held(engine, client, "regicide_barrel_empty"), 1);
-        mix(engine, client, "mourning_applebarrel_naphtha_mush", "mourning_sieve");
-        assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 1);
-        tele(engine, client, (COOKS_RANGE.0 + 1, COOKS_RANGE.1), 0);
-        use_on_loc(
-            engine,
-            client,
-            "mourning_toxic_naphtha",
-            "cooksquestrange",
-            COOKS_RANGE,
-        );
-        assert_eq!(held(engine, client, "mourning_apple_toxin"), 2);
-        assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 0);
-
-        // Two of the three grain stores take it.
-        for (i, (sack, x, z, level)) in SACKS.iter().take(2).enumerate() {
-            beside(engine, client, (*x, *z), *level);
-            let slot = slot_of(engine, client, "mourning_apple_toxin") as u16;
-            let (loc, obj) = (id(engine, "loc", sack), id(engine, "obj", "mourning_apple_toxin"));
-            client.op_loc_t(*x, *z, loc, BACKPACK, slot, obj);
-            let t = shown(engine, client, &[]);
-            says(&t, "You add the toxin to the grain");
-            assert_eq!(quest_bits(engine, client, 22 + i as u32, 1), 1);
+        for level in player.stats.base_levels.iter_mut() {
+            *level = 99;
         }
-        assert_eq!(held(engine, client, "mourning_apple_toxin"), 0);
-        assert_eq!(var(engine, client, "varplayer_517"), 6);
+        player.stats.xp[HITPOINTS] = 1_000_000;
+        player.stats.xp[THIEVING] = 1_000_000;
+        rs_test::life::set(player, 990);
+    }
+    let (hp0, thieving0) = (
+        xp_of(engine, client, HITPOINTS),
+        xp_of(engine, client, THIEVING),
+    );
+    assert!(
+        on_floor(engine, (2486, 3374), "regicide_barrel_empty") >= 1,
+        "an empty barrel lies by the apples"
+    );
 
-        let t = talk(engine, client, "elena2", &[]);
-        says(&t, "It's all done.");
-        assert_eq!(quest_bits(engine, client, 19, 3), 6);
+    // An apple from the pile.
+    tele(engine, client, (PILE.0 - 1, PILE.1), 0);
+    let t = op_loc(engine, client, 1, "mourning_orchard_applepile", PILE, &[]);
+    messaged(&t, "You take a rotten apple.");
+    assert_eq!(held(engine, client, "rottenapples"), 1);
 
-        // The Head Mourner's discovery ends the quest.
-        let t = talk(engine, client, "head_mourner_2372", &[]);
-        says(&t, "This is good news");
-        says(&t, "Report in regularly and I will see that you get a copy");
-        assert_eq!(var(engine, client, "varplayer_517"), 8);
-        settle(engine, client, 5);
-        assert_eq!(xp_of(engine, client, HITPOINTS) - hp0, 250_000);
-        assert_eq!(xp_of(engine, client, THIEVING) - thieving0, 250_000);
+    // Elena takes the apple and tests it for a minute.
+    talk(engine, client, "elena2", &["Well I'll start from..."]);
+    assert_eq!(quest_bits(engine, client, 19, 3), 2);
+    let t = talk(engine, client, "elena2", &[]);
+    says(&t, "You hand Elena the rotten apple.");
+    assert_eq!(held(engine, client, "rottenapples"), 0);
+    assert_eq!(quest_bits(engine, client, 19, 3), 3);
+    settle(engine, client, 110);
+    assert_eq!(quest_bits(engine, client, 19, 3), 4);
+    let t = talk(engine, client, "elena2", &[]);
+    says(&t, "Elena hands you a large sieve.");
+    assert_eq!(held(engine, client, "mourning_sieve"), 1);
+    assert_eq!(var(engine, client, "varplayer_517"), 5);
 
-        let t = talk(engine, client, "head_mourner_2372", &[]);
-        says(&t, "Do you have the key to the excavation site yet?");
+    // Apples to mush: a barrel scooped from the pile, pressed in the orchard.
+    if full {
+        let obj = id(engine, "obj", "regicide_barrel_empty");
+        tele(engine, client, (2486, 3374), 0);
+        client.op_obj(3, 2486, 3374, obj);
+        settle(engine, client, 4);
+    } else {
+        hand(engine, client, "regicide_barrel_empty", 1);
+    }
+    tele(engine, client, (PILE.0 - 1, PILE.1), 0);
+    let slot = slot_of(engine, client, "regicide_barrel_empty") as u16;
+    let (pile, barrel) = (
+        id(engine, "loc", "mourning_orchard_applepile"),
+        id(engine, "obj", "regicide_barrel_empty"),
+    );
+    client.op_loc_t(PILE.0, PILE.1, pile, BACKPACK, slot, barrel);
+    shown(engine, client, &[]);
+    assert_eq!(held(engine, client, "applebarrel_full"), 1);
+    use_on_loc(
+        engine,
+        client,
+        "applebarrel_full",
+        "mourning_orchard_applebarrel_empty",
+        PRESS,
+    );
+    assert_eq!(held(engine, client, "mourning_applebarrel_mush"), 1);
 
-        // Arianwyn: told of the temple once, then reminded.
-        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
-        says(&t, "They have rediscovered the Temple of Light?");
-        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
-        says(&t, "We cannot allow the power in the temple of light");
-        no_errors(engine);
+    // Naphtha from the still, the sieve and the range.
+    hand(engine, client, "regicide_barrel_naphtha", 1);
+    mix(
+        engine,
+        client,
+        "mourning_applebarrel_mush",
+        "regicide_barrel_naphtha",
+    );
+    assert_eq!(held(engine, client, "mourning_applebarrel_naphtha_mush"), 1);
+    assert_eq!(held(engine, client, "regicide_barrel_empty"), 1);
+    mix(
+        engine,
+        client,
+        "mourning_applebarrel_naphtha_mush",
+        "mourning_sieve",
+    );
+    assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 1);
+    tele(engine, client, (COOKS_RANGE.0 + 1, COOKS_RANGE.1), 0);
+    use_on_loc(
+        engine,
+        client,
+        "mourning_toxic_naphtha",
+        "cooksquestrange",
+        COOKS_RANGE,
+    );
+    assert_eq!(held(engine, client, "mourning_apple_toxin"), 2);
+    assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 0);
+
+    // Two of the three grain stores take it.
+    for (i, (sack, x, z, level)) in SACKS.iter().take(2).enumerate() {
+        beside(engine, client, (*x, *z), *level);
+        let slot = slot_of(engine, client, "mourning_apple_toxin") as u16;
+        let (loc, obj) = (
+            id(engine, "loc", sack),
+            id(engine, "obj", "mourning_apple_toxin"),
+        );
+        client.op_loc_t(*x, *z, loc, BACKPACK, slot, obj);
+        let t = shown(engine, client, &[]);
+        says(&t, "You add the toxin to the grain");
+        assert_eq!(quest_bits(engine, client, 22 + i as u32, 1), 1);
+    }
+    assert_eq!(held(engine, client, "mourning_apple_toxin"), 0);
+    assert_eq!(var(engine, client, "varplayer_517"), 6);
+
+    let t = talk(engine, client, "elena2", &[]);
+    says(&t, "It's all done.");
+    assert_eq!(quest_bits(engine, client, 19, 3), 6);
+
+    // The Head Mourner's discovery ends the quest.
+    let t = talk(engine, client, "head_mourner_2372", &[]);
+    says(&t, "This is good news");
+    says(&t, "Report in regularly and I will see that you get a copy");
+    assert_eq!(var(engine, client, "varplayer_517"), 8);
+    settle(engine, client, 5);
+    assert_eq!(xp_of(engine, client, HITPOINTS) - hp0, 250_000);
+    assert_eq!(xp_of(engine, client, THIEVING) - thieving0, 250_000);
+
+    let t = talk(engine, client, "head_mourner_2372", &[]);
+    says(&t, "Do you have the key to the excavation site yet?");
+
+    // Arianwyn: told of the temple once, then reminded.
+    let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+    says(&t, "They have rediscovered the Temple of Light?");
+    let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+    says(&t, "We cannot allow the power in the temple of light");
+}
+
+/// From not started to complete with one player: only the prerequisite quests and the levels are
+/// set, never the quest's own stage or bits.
+#[test]
+fn the_whole_quest() {
+    play("mourning6", |engine, client| {
+        let qp = var(engine, client, "qp");
+        arianwyn_part(engine, client, false);
+        disguise_part(engine, client, true);
+        headquarters_part(engine, client, true);
+        sheep_part(engine, client, true);
+        toxin_part(engine, client, true);
+        assert_eq!(var(engine, client, "qp"), qp + 2);
     });
 }
