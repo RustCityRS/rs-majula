@@ -758,6 +758,13 @@ fn murder_mystery_plays_from_the_gate_to_the_reward() {
         assert_eq!(var(engine, &client, "murder_evidence") & 4, 4, "the prints match");
 
         let coins = held(engine, &client, "coins");
+        // Out of the room with the sacks and the house, back to the guard in the grounds.
+        open_doors(engine, &mut client);
+        assert!(
+            walk(engine, &mut client, (2741, 3565)),
+            "out of the house, from {:?}",
+            at(engine, &client)
+        );
         let t = speak(engine, &mut client, "murderguard", &["I know who did it!"]);
         said(&t, "Please accept this reward from the family!");
         settle(engine, &mut client, 3);
