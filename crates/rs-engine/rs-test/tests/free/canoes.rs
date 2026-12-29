@@ -63,7 +63,7 @@ fn varbit_station(engine: &Engine, pid: Pid) -> i32 {
         .as_int()
 }
 
-fn start(engine: &mut Engine, name: &str, level: u8, station: &Station) -> HarnessClient {
+fn start(engine: &mut Engine, name: &str, level: u16, station: &Station) -> HarnessClient {
     engine.harness_reset();
     let client = engine.harness_login_returning(name).expect("login");
     engine.tick();
@@ -76,8 +76,8 @@ fn start(engine: &mut Engine, name: &str, level: u8, station: &Station) -> Harne
 }
 
 fn click(engine: &Engine, client: &mut HarnessClient, station: &Station) {
-    let id = engine.cache.locs.get_by_debugname(station.loc).unwrap().id;
-    client.op_loc(1, station.at.0, station.at.1, TypeId::from_int(id as i32));
+    let loc = engine.cache.locs.get_by_debugname(station.loc).unwrap().id;
+    client.op_loc(1, station.at.0, station.at.1, loc);
 }
 
 fn button(client: &mut HarnessClient, name: &str) {
