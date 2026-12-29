@@ -39,9 +39,8 @@ switch_coord (loc_coord) {
                 }
             }
             ~mesbox("There is just a load of junk in here.");
-    // Morgan's garlic cupboard and Alrena's cupboard are a tile north of 289's
-    // (530 map: 33502 at 1_48_51_24_5, alrenascupboardshut at 0_40_52_14_7;
-    // 289's 1_48_51_24_4 and 0_40_52_14_6). The messages are 289's.
+    // Morgan's drawers and Alrena's cupboard use the tiles north of
+    // 289's 1_48_51_24_4 and 0_40_52_14_6. The messages are 289's.
     case 1_48_51_24_5 : mes("You search the cupboard."); @cupboard_take_garlic; // draynor morgans house level 1
     case 0_40_52_14_7 : @elena_search_cupboard; // alrenas house for plague city
     case 0_52_52_26_4 : @exam_centre_cupboard_jar; // exam centre specimen jar cupboard
@@ -75,9 +74,7 @@ if ($message = true) {
 
 [proc,cupboards_use_message]()(boolean)
 switch_loc (loc_type) {
-    // 530's garlic cupboard in Morgan's house is 33502 (open 33503), a tile
-    // north of 289's.
-    case xmas09_landofsnow_fence_02_mirror, xmas09_landofsnow_fence_03, alrenascupboardshut, alrenascupboardopen, legends_cupboard : return(true);
+    case drawers_46250, drawers_12961, alrenascupboardshut, alrenascupboardopen, legends_cupboard : return(true);
     case default : return(false);
 }
 

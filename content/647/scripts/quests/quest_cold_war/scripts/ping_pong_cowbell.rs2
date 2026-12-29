@@ -5,8 +5,13 @@
 // No source found: the cutscene's camera (simplified to the lines), the Thieving level (15,
 // single source, wiki-quest).
 
-[opnpc1,peng_pong] @cold_war_bards;
-[opnpc1,peng_ping] @cold_war_bards;
+[opnpc1,peng_pong] @penguin_bards;
+[opnpc1,peng_ping] @penguin_bards;
+
+// Hunt for Red Raktuber needs Cold War done, so only one of the two quests is under way.
+[label,penguin_bards]
+if (~cold_war_in_progress = false & %peng_rak_quest >= ^red_raktuber_released) @red_raktuber_bards;
+@cold_war_bards;
 
 [label,cold_war_bards]
 if (~cold_war_in_progress = false | %peng_quest < ^cold_war_bards) {

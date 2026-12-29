@@ -37,9 +37,9 @@ fn varp62(engine: &Engine, client: &HarnessClient) -> (i32, i32) {
     let vars = &engine.harness_player(client.pid).unwrap().vars;
     let main = vars.get(62).as_int() & 0x3f;
     // 530 keeps %gobdip_grubfoot_colour in varp 666 bits 23-25.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let grubfoot = (vars.get(666).as_int() >> 23) & 0x7;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let grubfoot = (vars.get(62).as_int() >> 9) & 0x3;
     (main, grubfoot)
 }

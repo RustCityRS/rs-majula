@@ -8,6 +8,9 @@
 // Shadow of the Storm; the 2011 wiki says a lost Silverlight costs 500 coins
 // then, with no lines. Neither is ported.
 [opnpc1,npc_9359]
+if (~defender_invasion_choice = true) {
+    @defender_prysin;
+}
 if (%demonslayer_main = ^demon_key_hunt) {
     if (%delrith_silverlight_case = ^false) {
         @sir_prysin_key_progress;

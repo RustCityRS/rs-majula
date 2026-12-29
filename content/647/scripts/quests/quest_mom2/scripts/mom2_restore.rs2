@@ -1,0 +1,199 @@
+// Missing My Mummy, restoring Senliten's body and body double. Lines are the runescape.wiki
+// transcript's, what goes where the 2011 wiki's (oldid 543328).
+
+// The percentage, with the weights of the cache's [proc,mom2_completion]: 25 parts of 4%.
+[proc,mom2_percent]()(int)
+def_int $parts = %mom2_name_progress;
+$parts = calc($parts + (1 + %mom2_shadow_progress) / 2);
+$parts = calc($parts + %mom2_mummy_body_progress / 2 + %mom2_mummy_hand_progress / 2);
+$parts = calc($parts + %mom2_mummy_jar_1_progress + %mom2_mummy_jar_2_progress + %mom2_mummy_jar_3_progress + %mom2_mummy_jar_4_progress);
+$parts = calc($parts + %mom2_mummy_ushabti_progress + %mom2_furniture_progress / 2);
+$parts = calc($parts + %mom2_wine_progress / 2 + %mom2_grain_progress / 2 + %mom2_personality_progress / 2);
+$parts = calc($parts + %varplayerbit_6151 + %varplayerbit_6152 + %varplayerbit_6153 + %varplayerbit_6154 + %varplayerbit_6155);
+return(calc($parts * 4));
+
+// The percentage after a part is restored; more than 75% moves the quest on.
+[proc,mom2_restored_part]()(int)
+def_int $percent = ~mom2_percent;
+if (%mom2_main = ^mom2_translated & $percent > 75) {
+    %mom2_main = ^mom2_restored;
+    ~send_quest_progress(^questlist_mom2, %mom2_main, ^mom2_complete);
+}
+return($percent);
+
+[proc,mom2_restored_body](string $lead)
+def_int $percent = ~mom2_restored_part;
+mes("<$lead>Your actions have restored part of the mummy's body. She is now <tostring($percent)>% complete.");
+
+[proc,mom2_restored_double]
+def_int $percent = ~mom2_restored_part;
+mes("Your actions have restored part of the mummy's body double. She is now <tostring($percent)>% complete.");
+
+[proc,mom2_restoring]()(boolean)
+if (%mom2_main >= ^mom2_translated & %mom2_main < ^mom2_complete) return(true);
+return(false);
+
+// The map places the finished sarcophagus, which has no option. In the chamber it is shown empty
+// ("Fill"): the 2011 wiki has the player left-click it.
+[zone,0_23_75_16_8]
+if (loc_find(0_23_75_18_12, mom2_sarcophagus_full) = true) {
+    loc_change(mom2_sarcophagus, 100000);
+}
+
+[oploc1,mom2_sarcophagus]
+if (~mom2_restoring = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, mom2_mummy_complete) > 0 & (%mom2_mummy_body_progress = 0 | %mom2_mummy_hand_progress = 0)) {
+    inv_del(inv, mom2_mummy_complete, 1);
+    %mom2_mummy_body_progress = 2;
+    %mom2_mummy_hand_progress = 2;
+    ~mom2_restored_body("You place the full corpse in the sarcophagus. ");
+} else if (inv_total(inv, mom2_mummy_no_hand) > 0 & %mom2_mummy_body_progress = 0) {
+    inv_del(inv, mom2_mummy_no_hand, 1);
+    %mom2_mummy_body_progress = 2;
+    ~mom2_restored_body("");
+} else if (inv_total(inv, mom2_mummy_hand) > 0 & %mom2_mummy_hand_progress = 0) {
+    inv_del(inv, mom2_mummy_hand, 1);
+    %mom2_mummy_hand_progress = 2;
+    ~mom2_restored_body("");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oploc1,mom2_canopic_holder]
+if (~mom2_restoring = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, mom2_canopic1) > 0 & %mom2_mummy_jar_1_progress = 0) {
+    inv_del(inv, mom2_canopic1, 1);
+    %mom2_mummy_jar_1_progress = 1;
+} else if (inv_total(inv, mom2_canopic2) > 0 & %mom2_mummy_jar_2_progress = 0) {
+    inv_del(inv, mom2_canopic2, 1);
+    %mom2_mummy_jar_2_progress = 1;
+} else if (inv_total(inv, mom2_canopic3) > 0 & %mom2_mummy_jar_3_progress = 0) {
+    inv_del(inv, mom2_canopic3, 1);
+    %mom2_mummy_jar_3_progress = 1;
+} else if (inv_total(inv, mom2_canopic4) > 0 & %mom2_mummy_jar_4_progress = 0) {
+    inv_del(inv, mom2_canopic4, 1);
+    %mom2_mummy_jar_4_progress = 1;
+} else {
+    ~displaymessage(^dm_default);
+    return;
+}
+~mom2_restored_body("You place a jar on the shelf. ");
+
+// The chair and the table are one part of the body double. mom2_furniture_progress holds one bit
+// for each (1 chair, 2 table): the cache's percentage counts the part at 2, so the table's repair is
+// the one that reports it, as in the transcript.
+[proc,mom2_has_furniture_tools]()(boolean)
+if (inv_total(inv, hammer) = 0 & inv_total(inv, golden_hammer) = 0 & inv_total(worn, golden_hammer) = 0) return(false);
+if (inv_total(inv, poh_saw) = 0 & inv_total(inv, eyeglo_crystal_saw) = 0) return(false);
+return(true);
+
+[oploc1,mom2_grave_goods_chair_broken]
+if (~mom2_restoring = false | ~mom2_has_furniture_tools = false | %mom2_furniture_progress = 1 | %mom2_furniture_progress = 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%mom2_furniture_progress = calc(%mom2_furniture_progress + 1);
+
+[oploc1,mom2_grave_goods_table_broken]
+if (~mom2_restoring = false | ~mom2_has_furniture_tools = false | %mom2_furniture_progress >= 2) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%mom2_furniture_progress = calc(%mom2_furniture_progress + 2);
+~mom2_restored_double;
+stat_advance(construction, ^mom2_table_xp);
+
+[oploc1,mom2_grave_goods_wine_broken]
+if (~mom2_restoring = false | %mom2_wine_progress >= 2 | inv_total(inv, mom2_grave_goods_wine) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, mom2_grave_goods_wine, 1);
+%mom2_wine_progress = 2;
+~mom2_restored_double;
+
+[oploc1,mom2_grave_goods_grain_broken]
+if (~mom2_restoring = false | %mom2_grain_progress >= 2 | inv_total(inv, mom2_grave_goods_grain) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, mom2_grave_goods_grain, 1);
+%mom2_grain_progress = 2;
+~mom2_restored_double;
+stat_advance(cooking, ^mom2_grain_xp);
+
+// The statue of the Pharaoh Queen: carved from willow logs, then improved twice.
+[oploc1,mom2_grave_goods_statue_base]
+if (~mom2_restoring = false | %mom2_mummy_ushabti_progress >= 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%mom2_mummy_ushabti_progress = 0) {
+    if (stat(crafting) < 15 | inv_total(inv, willow_logs) = 0 | inv_total(inv, knife) = 0) {
+        ~chatplayer("<p,neutral>I will need level 15 Crafting, willow logs and a knife to start carving a statue here.");
+        return;
+    }
+    if (%mom2_shadow_progress = 0) {
+        ~chatplayer("<p,neutral>I have the right tools, but I need some sort of idea what the Pharaoh Queen looks like before I can model a statue upon her.");
+        return;
+    }
+    inv_del(inv, willow_logs, 1);
+    %mom2_mummy_ushabti_progress = 1;
+    mes("You carve a rough likeness of the Pharaoh Queen from the logs and place it on the base.");
+    ~mom2_restored_double;
+    stat_advance(crafting, ^mom2_statue_poor_xp);
+    return;
+}
+if (inv_total(inv, knife) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%mom2_mummy_ushabti_progress = 1) {
+    %mom2_mummy_ushabti_progress = 2;
+    mes("You improve the statue using your Crafting skill.");
+    ~mom2_restored_double;
+    stat_advance(crafting, ^mom2_statue_medium_xp);
+    return;
+}
+%mom2_mummy_ushabti_progress = 3;
+mes("You improve the statue using your Crafting skill, it is now an excellent likeness.");
+~mom2_restored_double;
+stat_advance(crafting, ^mom2_statue_good_xp);
+
+// The grave goods' spiced wine and pot of grain, once Leela has read the evidence.
+[opheldu,jug_wine]
+if (last_useitem = spicespot & ~mom2_restoring = true) {
+    @mom2_make_spiced_wine;
+}
+~displaymessage(^dm_default);
+
+[label,mom2_make_spiced_wine]
+inv_del(inv, spicespot, 1);
+inv_del(inv, jug_wine, 1);
+inv_add(inv, mom2_grave_goods_wine, 1);
+
+[opheldu,grain]
+if (last_useitem = pot_empty & ~mom2_restoring = true) {
+    @mom2_make_pot_of_grain;
+}
+~displaymessage(^dm_default);
+
+// Grain on an empty pot: the pot's trigger is Rag and Bone Man's (quest_rag_and_bone_man/scripts/rag_items.rs2).
+
+[label,mom2_make_pot_of_grain]
+inv_del(inv, grain, 1);
+inv_del(inv, pot_empty, 1);
+inv_add(inv, mom2_grave_goods_grain, 1);
+
+// "Check-progress" on the journal and the scroll: the "Rebuilding the Mummy" window.
+[opheld2,mom2_looter_journal]
+if_openmain(mom2_completion);
+
+[opheld2,mom2_scroll_of_dead]
+if_openmain(mom2_completion);

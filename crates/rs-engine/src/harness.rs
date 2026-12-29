@@ -232,21 +232,22 @@ impl HarnessClient {
     /// On an opcode the client has no prot for: the client would fail too.
     pub fn packets(&mut self) -> Vec<(u16, Vec<u8>)> {
         let mut out = Vec::new();
+        let mut decode = |byte: u8| byte.wrapping_sub(self.out_isaac.take_next_value() as u8);
         // A chunk is one write: during a tick the engine gathers a player's
         // output and writes it at once, so a chunk can hold many packets.
         // They are read one after another, each framed by its size.
         while let Ok(chunk) = self.bytes_rx.try_recv() {
             let mut pos = 0;
             while pos < chunk.len() {
-                let b0 = chunk[pos].wrapping_sub(self.out_isaac.take_next_value() as u8);
+                let b0 = decode(chunk[pos]);
                 pos += 1;
-                #[cfg(rev = "530")]
+                #[cfg(before_592)]
                 let opcode = b0 as u16;
                 #[cfg(since_592)]
                 let opcode = if b0 < 128 {
                     b0 as u16
                 } else {
-                    let b1 = chunk[pos].wrapping_sub(self.out_isaac.take_next_value() as u8);
+                    let b1 = decode(chunk[pos]);
                     pos += 1;
                     (((b0 - 128) as u16) << 8) | b1 as u16
                 };
@@ -267,8 +268,15 @@ impl HarnessClient {
                     }
                     n => n as usize,
                 };
-                out.push((opcode, chunk[pos..pos + len].to_vec()));
+                let payload = &chunk[pos..pos + len];
                 pos += len;
+                // 592 also consumes one ISAAC value per byte of URL_OPEN's body.
+                #[cfg(all(since_592, before_647))]
+                if opcode == ServerProt::UrlOpen as u16 {
+                    out.push((opcode, payload.iter().copied().map(&mut decode).collect()));
+                    continue;
+                }
+                out.push((opcode, payload.to_vec()));
             }
         }
         out

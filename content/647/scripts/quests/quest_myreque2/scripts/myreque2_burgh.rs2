@@ -1,0 +1,136 @@
+// Burgh de Rott town work. Dialogue: wikia Transcript:In_Aid_of_the_Myreque, oldid=16604548 (2016 copy).
+// Stage values other than 0, 20 and 430 are this build's own (see myreque2.constant).
+
+[opnpc1,florin]
+if (%myreque_2_quest < ^myreque2_started) {
+    ~chatnpc("<p,angry>Get out of it! You'se aint commin' in in 'ere to get our's blood or's our food!");
+    return;
+}
+@myreque2_florin_menu;
+
+[label,myreque2_florin_menu]
+if (%myreque_2_quest < ^myreque2_chest_filled) {
+    @multi3("What is this place?", myreque2_florin_place, "Why would I want your blood?", myreque2_florin_blood, "Ok, goodbye.", myreque2_florin_bye);
+}
+@multi3("How come you have no food?", myreque2_florin_food, "Are there any 'out of the way' places in here?", myreque2_florin_hideout, "Ok, goodbye.", myreque2_florin_bye);
+
+[label,myreque2_florin_bye]
+~chatplayer("<p,neutral>Ok, goodbye.");
+
+[label,myreque2_florin_place]
+~chatplayer("<p,neutral>What is this place?");
+~chatnpc("<p,angry>This is our town...we's live here, it's called Burgh De Rott, and you aint comin' in!");
+
+[label,myreque2_florin_blood]
+~chatplayer("<p,neutral>Why would I want your blood?");
+~chatnpc("<p,angry>You's probably one of them stinking vampyres what drinks people's blood! You's aint comin' in!");
+
+[label,myreque2_florin_food]
+~chatplayer("<p,neutral>How come you have no food?");
+~chatnpc("<p,sad>We dare not leave the town for fear that the Vampyres might spot us and force us to pay a blood tithe. We're all very weak and would most likely die if they took more blood from us.");
+
+[label,myreque2_florin_hideout]
+~chatplayer("<p,neutral>Are there any 'out of the way' places in here?");
+~chatnpc("<p,neutral>How do you mean, 'out of the way'?");
+~chatplayer("<p,neutral>Somewhere where myself and a couple of friends could hold up for a while without attracting any vampyre attention?");
+~chatnpc("<p,neutral>Ah, right, I know what you mean...hmm, let's think now... Well, there's the Inn...you could look there I suppose. The cellar would have been useful, but the trapdoor down to it is covered with rubble from a broken wall.");
+~chatplayer("<p,neutral>Ok, thanks.");
+~chatnpc("<p,neutral>Listen, if you do manage to find a way to get a place here, we'll expect you to help make the village a little nicer. You know, help to fix things up a bit.");
+~chatplayer("<p,happy>Ok, thanks!");
+
+// Food into the chest: first food item is accepted, which opens the gate talk.
+[oplocu,burgh_quest_food_table]
+@myreque2_chest_food;
+[oplocu,burgh_quest_food_chest_open]
+@myreque2_chest_food;
+
+[label,myreque2_chest_food]
+if (%myreque_2_quest < ^myreque2_started | %myreque_2_quest >= ^myreque2_chest_filled) {
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+if (~is_food_item(last_useitem) = false) {
+    ~mesbox("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, last_useitem, 1);
+~mesbox("You gingerly place the food item into the chest.");
+%myreque_2_quest = ^myreque2_chest_filled;
+~chatnpc_specific("Florin", florin, "<p,happy>Blimey, did you see that, someone put some food into the casket for us! They're probably not after anything!");
+
+// Aurel, the general store owner.
+[opnpc1,burgh_general_store_owner]
+if (%myreque_2_quest < ^myreque2_basement_cleared) {
+    ~chatplayer("<p,happy>Hello!");
+    ~chatnpc("<p,neutral>Yeah, what can I do ya for?");
+    ~chatplayer("<p,neutral>Can you open the shop for me please?");
+    ~chatnpc("<p,sad>I'm sorry, my friend, but I cannot open a store which has no stock.");
+    return;
+}
+if (%burgh_store_roof = 0 | %burgh_store_wall = 0) {
+    if (%myreque_2_quest < ^myreque2_store_started) {
+        %myreque_2_quest = ^myreque2_store_started;
+    }
+    ~chatplayer("<p,neutral>What should I do now?");
+    ~chatnpc("<p,neutral>I thought you were fixing up my general store? First fix the roof, then the walls. After that, come and have a chat with me.");
+    return;
+}
+if (%myreque_2_quest < ^myreque2_store_fixed) {
+    %myreque_2_quest = ^myreque2_store_fixed;
+}
+if (%burgh_store_stocked = 0) {
+    if (%myreque_2_quest < ^myreque2_crate_given) {
+        ~chatnpc("<p,happy>Hi there...you've done a good job on my store! It's starting to look great!");
+        ~chatnpc("<p,neutral>How about a nice bit of stock in order to get the punters in? Just some basic commodities, nothing too fancy like.");
+        inv_add(inv, burgh_generalstore_crate, 1);
+        %myreque_2_quest = ^myreque2_crate_given;
+        ~objbox(burgh_generalstore_crate, "Aurel gives you a crate.", 250, 0, 0);
+        return;
+    }
+    ~chatplayer("<p,neutral>Have you got any tips?");
+    ~chatnpc("<p,neutral>Yes, finish off the general store! Get me some stock!");
+    return;
+}
+~chatplayer("<p,neutral>Can you open the shop for me please?");
+~chatnpc("<p,happy>Certainly!");
+~openshop(burgh_general_store, 550, 1000, 20, "Burgh de Rott General Store");
+
+// Cornelius, the bank teller.
+[opnpc1,burgh_potential_bank_teller]
+~chatnpc("<p,neutral>Do you fancy the job? I'd be happy to work as a bank teller if the bank were mended.");
+if (%burgh_bank_booth_open >= 1 & %burgh_bank_wall >= 1) {
+    ~chatplayer("<p,neutral>Do you fancy the job?");
+    %burgh_bank_teller = 1;
+    if (%myreque_2_quest < ^myreque2_teller_hired) {
+        %myreque_2_quest = ^myreque2_teller_hired;
+    }
+}
+
+// Furnace repairs: hammer and 2 steel bars, then coal, then a tinderbox.
+[oplocu,burgh_furnace_broken]
+if (last_useitem = hammer & inv_total(inv, steel_bar) >= 2) {
+    inv_del(inv, steel_bar, 2);
+    %burgh_furnace_fix = 1;
+    ~mesbox("You repair the furnace.");
+} else {
+    ~mesbox("Nothing interesting happens.");
+}
+
+[oplocu,burgh_furnace_repaired]
+if (last_useitem = coal) {
+    inv_del(inv, coal, 1);
+    %burgh_furnace_fix = 2;
+    ~mesbox("You load the furnace with coal.");
+} else {
+    ~mesbox("Nothing interesting happens.");
+}
+
+[oplocu,burgh_furnace_coal_loaded]
+if (last_useitem = tinderbox) {
+    %burgh_furnace_fix = 3;
+    %myreque_2_quest = ^myreque2_tithe_station;
+    %blood_tithe_visible = 1;
+    ~mesbox("You light the furnace.");
+} else {
+    ~mesbox("Nothing interesting happens.");
+}

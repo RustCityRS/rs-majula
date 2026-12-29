@@ -1,0 +1,261 @@
+// Essence pouches, as 2011 had them.
+// Capacities and levels: rs-majula-spec 647/skills/runecraft.toml.
+// Fill/empty/decay: https://www.youtube.com/watch?v=YIxt1WdE0tc (2010-04-17),
+// https://www.youtube.com/watch?v=-9etN6CCn2I (2010-05-24),
+// https://www.youtube.com/watch?v=Uaii7rWxnP4 (2010-01-07),
+// https://www.youtube.com/watch?v=82f34WRecNY (2010-05-05).
+// Wear and repair: 2011 wiki "Essence pouch" (revid 4266360), "Abyss" (revid 4296271).
+//
+// Sizes: 0 small, 1 medium, 2 large, 3 giant.
+// %abyssal_pouches1: contents at bits 0-2, 3-8, 9-12, 18-21 (the cache
+// varbits' starts); giant stage 13-14, giant wear 22-28.
+// %abyssal_pouches2: essence type (1 rune, 2 pure) two bits a size at 0-7 (the
+// cache `*_essence_pouch_type`); medium wear 8-16, large wear 17-25, medium
+// stage 26-28, large stage 29-31.
+
+[opheld1,rcu_pouch_small] ~pouch_fill(0);
+[opheld1,rcu_pouch_medium] ~pouch_fill(1);
+[opheld1,rcu_pouch_medium_degrade] ~pouch_fill(1);
+[opheld1,rcu_pouch_large] ~pouch_fill(2);
+[opheld1,rcu_pouch_large_degrade] ~pouch_fill(2);
+[opheld1,rcu_pouch_giant] ~pouch_fill(3);
+[opheld1,rcu_pouch_giant_degrade] ~pouch_fill(3);
+
+[opheld2,rcu_pouch_small] ~pouch_empty(0);
+[opheld2,rcu_pouch_medium] ~pouch_empty(1);
+[opheld2,rcu_pouch_medium_degrade] ~pouch_empty(1);
+[opheld2,rcu_pouch_large] ~pouch_empty(2);
+[opheld2,rcu_pouch_large_degrade] ~pouch_empty(2);
+[opheld2,rcu_pouch_giant] ~pouch_empty(3);
+[opheld2,rcu_pouch_giant_degrade] ~pouch_empty(3);
+
+[opheld3,rcu_pouch_small] ~pouch_check(0);
+[opheld3,rcu_pouch_medium] ~pouch_check(1);
+[opheld3,rcu_pouch_medium_degrade] ~pouch_check(1);
+[opheld3,rcu_pouch_large] ~pouch_check(2);
+[opheld3,rcu_pouch_large_degrade] ~pouch_check(2);
+[opheld3,rcu_pouch_giant] ~pouch_check(3);
+[opheld3,rcu_pouch_giant_degrade] ~pouch_check(3);
+
+[opheld5,rcu_pouch_small] ~pouch_drop(0, last_slot);
+[opheld5,rcu_pouch_medium] ~pouch_drop(1, last_slot);
+[opheld5,rcu_pouch_medium_degrade] ~pouch_drop(1, last_slot);
+[opheld5,rcu_pouch_large] ~pouch_drop(2, last_slot);
+[opheld5,rcu_pouch_large_degrade] ~pouch_drop(2, last_slot);
+[opheld5,rcu_pouch_giant] ~pouch_drop(3, last_slot);
+[opheld5,rcu_pouch_giant_degrade] ~pouch_drop(3, last_slot);
+
+[proc,pouch_level](int $size)(int)
+switch_int ($size) {
+    case 1 : return (25);
+    case 2 : return (50);
+    case 3 : return (75);
+    case default : return (1);
+}
+
+[proc,pouch_contents](int $size)(int)
+switch_int ($size) {
+    case 0 : return (getbit_range(%abyssal_pouches1, 0, 2));
+    case 1 : return (getbit_range(%abyssal_pouches1, 3, 8));
+    case 2 : return (getbit_range(%abyssal_pouches1, 9, 12));
+    case default : return (getbit_range(%abyssal_pouches1, 18, 21));
+}
+
+[proc,pouch_set_contents](int $size, int $value)
+switch_int ($size) {
+    case 0 : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 0, 2);
+    case 1 : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 3, 8);
+    case 2 : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 9, 12);
+    case default : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 18, 21);
+}
+
+[proc,pouch_type](int $size)(int)
+return (getbit_range(%abyssal_pouches2, calc($size * 2), calc($size * 2 + 1)));
+
+[proc,pouch_set_type](int $size, int $value)
+%abyssal_pouches2 = setbit_range_toint(%abyssal_pouches2, $value, calc($size * 2), calc($size * 2 + 1));
+
+// How many times a medium, large or giant pouch has decayed.
+[proc,pouch_stage](int $size)(int)
+switch_int ($size) {
+    case 1 : return (getbit_range(%abyssal_pouches2, 26, 28));
+    case 2 : return (getbit_range(%abyssal_pouches2, 29, 31));
+    case 3 : return (getbit_range(%abyssal_pouches1, 13, 14));
+    case default : return (0);
+}
+
+[proc,pouch_set_stage](int $size, int $value)
+switch_int ($size) {
+    case 1 : %abyssal_pouches2 = setbit_range_toint(%abyssal_pouches2, $value, 26, 28);
+    case 2 : %abyssal_pouches2 = setbit_range_toint(%abyssal_pouches2, $value, 29, 31);
+    case 3 : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 13, 14);
+    case default : return;
+}
+
+// Essence put in since the last stage.
+[proc,pouch_wear](int $size)(int)
+switch_int ($size) {
+    case 1 : return (getbit_range(%abyssal_pouches2, 8, 16));
+    case 2 : return (getbit_range(%abyssal_pouches2, 17, 25));
+    case 3 : return (getbit_range(%abyssal_pouches1, 22, 28));
+    case default : return (0);
+}
+
+[proc,pouch_set_wear](int $size, int $value)
+switch_int ($size) {
+    case 1 : %abyssal_pouches2 = setbit_range_toint(%abyssal_pouches2, $value, 8, 16);
+    case 2 : %abyssal_pouches2 = setbit_range_toint(%abyssal_pouches2, $value, 17, 25);
+    case 3 : %abyssal_pouches1 = setbit_range_toint(%abyssal_pouches1, $value, 22, 28);
+    case default : return;
+}
+
+// 3/6/9/12, less 1/2/3 a stage for medium/large/giant.
+[proc,pouch_capacity](int $size, int $stage)(int)
+return (calc(($size + 1) * 3 - $size * $stage));
+
+// The first stage's essence: 45 medium fills, 29 large, 10 giant.
+[proc,pouch_wear_limit](int $size)(int)
+switch_int ($size) {
+    // STAND-IN: later stages' wear, only the first is recorded; each takes the same.
+    case 1 : return (270);
+    case 2 : return (261);
+    case default : return (120);
+}
+
+// A new or lost pouch: empty and unworn.
+[proc,pouch_reset](int $size)
+~pouch_set_contents($size, 0);
+~pouch_set_type($size, 0);
+~pouch_set_stage($size, 0);
+~pouch_set_wear($size, 0);
+
+[proc,pouch_fill](int $size)
+def_int $slot = last_slot;
+// No line is recorded for too low a level or for having no essence.
+if (stat(runecraft) < ~pouch_level($size)) {
+    return;
+}
+def_int $held = ~pouch_contents($size);
+def_int $space = calc(~pouch_capacity($size, ~pouch_stage($size)) - $held);
+if ($space <= 0) {
+    mes("Your pouch is full.");
+    return;
+}
+def_int $type = ~pouch_type($size);
+if ($held = 0) {
+    // STAND-IN: which essence goes in first when both are carried; rune essence.
+    if (inv_total(inv, blankrune) > 0) {
+        $type = 1;
+    } else {
+        $type = 2;
+    }
+}
+def_obj $essence = blankrune;
+if ($type = 2) {
+    $essence = blankrune_high;
+}
+def_int $amount = min($space, inv_total(inv, $essence));
+if ($amount = 0) {
+    return;
+}
+inv_del(inv, $essence, $amount);
+~pouch_set_type($size, $type);
+~pouch_set_contents($size, calc($held + $amount));
+if ($size = 0) {
+    return;
+}
+def_int $wear = calc(~pouch_wear($size) + $amount);
+def_int $limit = ~pouch_wear_limit($size);
+if ($wear < $limit) {
+    ~pouch_set_wear($size, $wear);
+    return;
+}
+def_int $stage = calc(~pouch_stage($size) + 1);
+mes("Your pouch has decayed through use.");
+if (~pouch_capacity($size, $stage) <= 0) {
+    // It can hold nothing and is gone (2011 wiki "Abyss").
+    inv_delslot(inv, $slot);
+    ~pouch_reset($size);
+    return;
+}
+~pouch_set_stage($size, $stage);
+~pouch_set_wear($size, calc($wear - $limit));
+switch_int ($size) {
+    case 1 : inv_setslot(inv, $slot, rcu_pouch_medium_degrade, 1);
+    case 2 : inv_setslot(inv, $slot, rcu_pouch_large_degrade, 1);
+    case default : inv_setslot(inv, $slot, rcu_pouch_giant_degrade, 1);
+}
+
+[proc,pouch_empty](int $size)
+def_int $held = ~pouch_contents($size);
+if ($held = 0) {
+    mes("There are no essences in your pouch.");
+    return;
+}
+def_int $amount = min($held, inv_freespace(inv));
+if ($amount = 0) {
+    return;
+}
+if (~pouch_type($size) = 2) {
+    inv_add(inv, blankrune_high, $amount);
+} else {
+    inv_add(inv, blankrune, $amount);
+}
+~pouch_set_contents($size, calc($held - $amount));
+if ($held = $amount) {
+    ~pouch_set_type($size, 0);
+}
+
+// The line for a pouch with essence in it is not recorded.
+[proc,pouch_check](int $size)
+if (~pouch_contents($size) = 0) {
+    mes("There are no essences in your pouch.");
+}
+
+// The essence is lost with the drop; the wear stays.
+[proc,pouch_drop](int $size, int $slot)
+def_obj $pouch = inv_getobj(inv, $slot);
+~dropslot($slot);
+if (inv_getobj(inv, $slot) ! $pouch) {
+    ~pouch_set_contents($size, 0);
+    ~pouch_set_type($size, 0);
+}
+
+// The Dark mage in the Abyss (2011 wiki "Pouch repair").
+[opnpc3,rcu_zammy_mage2]
+~pouch_repair;
+// The line is his NPC Contact one.
+// STAND-IN: what he says face to face is not recorded.
+~chatnpc("<p,neutral>A simple transfiguration spell should resolve that for you. Now leave me be!");
+
+[opnpc1,rcu_zammy_mage2]
+// STAND-IN: the face to face conversation's opening is not recorded; the NPC Contact one.
+~chatplayer("<p,neutral>Can you repair my pouches? I think they might be degrading.");
+~pouch_repair;
+~chatnpc("<p,neutral>A simple transfiguration spell should resolve that for you. Now leave me be!");
+
+// Makes every carried and banked pouch whole, keeping what is in it.
+[proc,pouch_repair]
+def_int $size = 1;
+while ($size <= 3) {
+    ~pouch_set_stage($size, 0);
+    ~pouch_set_wear($size, 0);
+    $size = calc($size + 1);
+}
+~pouch_repair_inv(inv);
+~pouch_repair_inv(bank);
+
+[proc,pouch_repair_inv](inv $inv)
+def_int $slot = 0;
+def_int $slots = inv_size($inv);
+while ($slot < $slots) {
+    def_obj $obj = inv_getobj($inv, $slot);
+    if ($obj = rcu_pouch_medium_degrade) {
+        inv_setslot($inv, $slot, rcu_pouch_medium, 1);
+    } else if ($obj = rcu_pouch_large_degrade) {
+        inv_setslot($inv, $slot, rcu_pouch_large, 1);
+    } else if ($obj = rcu_pouch_giant_degrade) {
+        inv_setslot($inv, $slot, rcu_pouch_giant, 1);
+    }
+    $slot = calc($slot + 1);
+}
