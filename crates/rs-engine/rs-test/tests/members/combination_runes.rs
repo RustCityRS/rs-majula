@@ -76,6 +76,7 @@ fn set_level(engine: &mut Engine, pid: Pid, stat: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.levels[stat] = level;
     player.stats.base_levels[stat] = level;
+    player.stats.base_levels[stat] = level;
 }
 
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: u32) -> Vec<String> {
@@ -138,6 +139,8 @@ fn the_necklace_binds_every_essence_and_crumbles_after_fifteen() {
     runner::on_loaded_engine(|engine| {
         let mut client = player_at(engine, "lavabinder", BY_FIRE_ALTAR);
         set_level(engine, client.pid, RUNECRAFT, 23);
+        // The xp of level 23, in tenths: fifteen bindings outlast a boost's drain.
+        engine.harness_player_mut(client.pid).unwrap().stats.xp[RUNECRAFT] = 62_910;
         wear_necklace(engine, client.pid);
         for binding in 1..=15 {
             pack(engine, client.pid, "earth_talisman", "earthrune", 10 * binding, 10);
