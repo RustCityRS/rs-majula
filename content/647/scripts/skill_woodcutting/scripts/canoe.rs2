@@ -86,9 +86,9 @@ if ($axe = null) {
 }
 facesquare(loc_coord);
 anim(oc_param($axe, woodcutting_anim), 0);
-weakqueue(canoe_chop, 2, $station, $rounds);
+weakqueue*(canoe_chop, 2)($station, $rounds);
 
-[weakqueue,canoe_chop](int $station, int $rounds)
+[queue,canoe_chop](int $station, int $rounds)
 if (~canoe_state($station) ! 0) {
     return;
 }
@@ -98,7 +98,7 @@ if ($rounds > 1) {
         $axe = iron_axe;
     }
     anim(oc_param($axe, woodcutting_anim), 0);
-    weakqueue(canoe_chop, 2, $station, sub($rounds, 1));
+    weakqueue*(canoe_chop, 2)($station, sub($rounds, 1));
     return;
 }
 anim(null, 0);
@@ -158,7 +158,7 @@ if (~woodcutting_axe_checker(false) = null) {
 }
 anim(~canoe_carve_anim, 0);
 sound_synth(build_canoe, 1, 0);
-weakqueue(canoe_carve, 3, $station, $type, $rounds);
+weakqueue*(canoe_carve, 3)($station, $type, $rounds);
 
 [proc,canoe_carve_anim]()(seq)
 def_namedobj $axe = ~woodcutting_axe_checker(false);
@@ -185,13 +185,13 @@ if ($axe = bronze_axe) {
 }
 return (brut_human_canoeing_carve_iron_axe);
 
-[weakqueue,canoe_carve](int $station, int $type, int $rounds)
+[queue,canoe_carve](int $station, int $type, int $rounds)
 if (~canoe_state($station) ! 10) {
     return;
 }
 if ($rounds > 1) {
     anim(~canoe_carve_anim, 0);
-    weakqueue(canoe_carve, 3, $station, $type, sub($rounds, 1));
+    weakqueue*(canoe_carve, 3)($station, $type, sub($rounds, 1));
     return;
 }
 anim(null, 0);
