@@ -76,6 +76,15 @@ return(curry_leaf, 10);
 // line, so nothing is said.
 [label,farming_pay](loc $patch)
 ~farming_grow;
+if (~garden_refuses_pay($patch) = true) {
+    // The wiki's line for Lyra and Kragen, each naming their own crop.
+    if ($patch = farming_veg_patch_5 | $patch = farming_veg_patch_6) {
+        ~chatnpc("<p,angry>I can't believe you're asking me to do that! I asked you to grow some cabbages for me, not for me to look after them for you! No, I won't look after them!");
+    } else {
+        ~chatnpc("<p,angry>I can't believe you're asking me to do that! I asked you to grow some onions for me, not for me to look after them for you! No, I won't look after them!");
+    }
+    return;
+}
 def_int $index = ~farming_veg_index($patch);
 def_int $value = ~farming_patch_value($patch);
 def_int $crop = ~farming_veg_crop($value);

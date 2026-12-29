@@ -242,6 +242,7 @@ p_delay(2);
 inv_del(inv, $seed, 3);
 ~farming_set_patch(loc_type, $crop);
 ~farming_veg_set_lives($patch, 0);
+~garden_planted_veg(loc_type, $crop);
 stat_advance(farming, $plant_xp);
 mes("You plant 3 <~farming_veg_name($crop)> seeds in the allotment.");
 

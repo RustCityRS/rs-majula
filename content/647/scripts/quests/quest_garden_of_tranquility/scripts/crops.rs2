@@ -1,0 +1,458 @@
+// Garden of Tranquility: Lyra's onions, Kragen's cabbages and Elstan's marigolds.
+// Lines: RuneScape wiki, Transcript:Garden of Tranquillity.
+// %garden_lyra_varbit and %garden_kragen_varbit: 1 asked, 2 seeds given, 3 crop grown.
+// %garden_elstan_varbit: 1 asked, 2 marigold planted, 3 picked, 4 seeds given.
+// All unsourced stage numbers no player sees. The patch varbits mark the quest's crop.
+
+// Lyra
+[proc,garden_lyra_waiting]()(boolean)
+if (~garden_gathering = false) {
+    return(false);
+}
+if (%garden_lyra_varbit ! 2) {
+    return(true);
+}
+if (inv_total(inv, garden_orchid_pink_seed) = 0 & inv_total(bank, garden_orchid_pink_seed) = 0) {
+    return(true);
+}
+if (inv_total(inv, garden_orchid_yellow_seed) = 0 & inv_total(bank, garden_orchid_yellow_seed) = 0) {
+    return(true);
+}
+return(false);
+
+[label,garden_lyra_fairytale]
+~chatplayer("<p,neutral>Hello, miss. Could you help me with a quest, please?");
+~chatnpc("<p,happy>Yes, certainly. I'll help if I can. Which quest would you like help with?");
+if (~p_choice2("Fairy Tale Part I - Growing Pains", 1, "Garden of Tranquility", 2) = 1) {
+    if (~fairytale1_gardener(9) = ^true) {
+        @fairytale1_gardener_theory;
+    }
+    return;
+}
+@garden_lyra;
+
+[label,garden_lyra]
+switch_int (%garden_lyra_varbit) {
+    case 0 : @garden_lyra_ask;
+    case 1 :
+        ~chatplayer("<p,quiz>What did you ask me to do?");
+        ~chatnpc("<p,neutral>I need you to grow some onions in one of these vegetable patches, from seed until they are fully grown - then I will give you some orchid seeds.");
+    case 3 :
+        ~chatplayer("<p,happy>Okay, I've grown those onions like you asked.");
+        ~chatnpc("<p,neutral>Yes, you have demonstrated that you have some moderate skills as a farmer. Take these seeds, and do with them that you will.");
+        ~garden_lyra_seeds;
+    case default :
+        ~chatplayer("<p,quiz>Can I have some more orchid seeds?");
+        ~garden_lyra_seeds;
+}
+
+// Three of each colour still missing; with one free slot the yellow ones drop.
+[proc,garden_lyra_seeds]
+def_boolean $pink = false;
+def_boolean $yellow = false;
+if (%garden_lyra_varbit = 3 | (inv_total(inv, garden_orchid_pink_seed) = 0 & inv_total(bank, garden_orchid_pink_seed) = 0)) {
+    $pink = true;
+}
+if (%garden_lyra_varbit = 3 | (inv_total(inv, garden_orchid_yellow_seed) = 0 & inv_total(bank, garden_orchid_yellow_seed) = 0)) {
+    $yellow = true;
+}
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>I would give you some orchid seeds, but I fear that you would not have the space to carry them.");
+    return;
+}
+if ($pink = true) {
+    inv_add(inv, garden_orchid_pink_seed, 3);
+}
+if ($yellow = true) {
+    if (inv_freespace(inv) > 0 | inv_total(inv, garden_orchid_yellow_seed) > 0) {
+        inv_add(inv, garden_orchid_yellow_seed, 3);
+    } else {
+        obj_add(coord, garden_orchid_yellow_seed, 3, ^lootdrop_duration);
+    }
+}
+%garden_lyra_varbit = 2;
+~objbox(garden_orchid_pink_seed, "Lyra gives you some orchid seeds.", 250, 0, 0);
+
+[label,garden_lyra_ask]
+~chatplayer("<p,quiz>Do you have any orchid seeds to spare?");
+~chatnpc("<p,sad>Please, do not bother me - I have problems to attend to.");
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("Oh sorry, I didn't mean to take up your valuable time.", 1, "[Charm] If you tell me your problems, I may be able to help you.", 2);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,sad>Oh sorry, I didn't mean to take up your valuable time.");
+    return;
+}
+~chatplayer("<p,neutral>If you tell me your problems, I may be able to help you.");
+~chatnpc("<p,neutral>As you ask so nicely I will relate my problems to you, but I very much doubt that you may help me at all.");
+~chatplayer("<p,neutral>Try me.");
+~chatnpc("<p,neutral>You must think it strange that a girl such as myself would choose to ply her trade in a place such as this, this darkest of lands.");
+if (~p_choice2("No, not really - you fit in here a treat.", 1, "[Charm] Yes, I was wondering about that.", 2) = 1) {
+    ~chatplayer("<p,happy>No, not really - you fit in here a treat.");
+    ~chatnpc("<p,angry>Then begone simple fool and halt your churlish tongue. There are things about me that would leave you with nightmares for the rest of your life.");
+    return;
+}
+~chatplayer("<p,quiz>Yes, I was wondering about that.");
+~chatnpc("<p,sad>My mother, Alice, tends to our farming shop in yonder farmhouse, while I tend to this small allotment. Passing trade has quite literally died off in recent years, and with it our income.");
+if (~p_choice2("I can only say one thing to you - move.", 1, "[Charm] Times must be very hard for you.", 2) = 1) {
+    ~chatplayer("<p,neutral>I can only say one thing to you - move.");
+    ~chatnpc("<p,angry>And leave behind all that we possess?!? Never!!!");
+    return;
+}
+~chatplayer("<p,sad>Times must be very hard for you.");
+~chatnpc("<p,sad>It is but the smallest of our worries. We get by, we survive, on the miserable harvests that I grow here. The price of our survival is what pains me, as it is a price I have paid with the souls of others.");
+if (~p_choice2("Ah, it all makes sense now - you're a psychopath.", 1, "[Charm] Whatever you've done, I'm sure you had just cause.", 2) = 1) {
+    ~chatplayer("<p,neutral>Ah, it all makes sense now - you're a psychopath.");
+    return;
+}
+~chatplayer("<p,neutral>Whatever you've done, I'm sure you had just cause.");
+~chatnpc("<p,sad>You say this, but you know nothing of my crimes. I cannot tell you all, but this much I will say - that being allowed to exist in this land is a privilege that must be paid for, and the cost is dear.");
+if (~p_choice2("*Yawn* Could you get to the point please?", 1, "[Charm] And what is the nature of this fee that you pay?", 2) = 1) {
+    ~chatplayer("<p,neutral>*Yawn* Could you get to the point please?");
+    ~chatnpc("<p,angry>If your time is so pressing then leave me be and go about your business!");
+    return;
+}
+~chatplayer("<p,quiz>And what is the nature of this fee that you pay?");
+~chatnpc("<p,sad>Mother and I must pay a tithe of blood to the vampyres. Father would have protected us, but he is no longer with us, although his presence still walks among us in the fields. We pay with the blood of others.");
+if (~p_choice2("Er, can I withdraw my offer of help now?", 1, "[Charm] If not yours, then whose blood are you offering?", 2) = 1) {
+    ~chatplayer("<p,neutral>Er, can I withdraw my offer of help now?");
+    return;
+}
+~chatplayer("<p,quiz>If not yours, then whose blood are you offering?");
+~chatnpc("<p,sad>Sometimes I travel to market fairs in distant lands, and I use my feminine arts to lure young farmers back to this land; then the vampyres come for them and I see them no more.");
+if (~p_choice2("Something tells me that you actually enjoy it, really.", 1, "[Charm] How can you deal with so much guilt?", 2) = 1) {
+    ~chatplayer("<p,neutral>Something tells me that you actually enjoy it, really.");
+    ~chatnpc("<p,angry>I would not talk so if I were you - I know a secret call that will bring the vampires here right now, and then you may live only long enough to feel regret for your impertinence.");
+    return;
+}
+~chatplayer("<p,quiz>How can you deal with so much guilt?");
+~chatnpc("<p,sad>Please - ask me no more. You said that you were looking for some orchid seeds? I do have some as a matter of fact, and you may as well have them because they do not grow well in this grim land.");
+~chatplayer("<p,neutral>Okay, can I have them then...");
+~chatnpc("<p,neutral>You must pass a test first. These are no ordinary flowers, and no ordinary farmer can grow them. You must grow onions here in one of these patches, and when they are fully grown I will give you the seeds.");
+while (true = true) {
+    $choice = ~p_choice3("That's a deal - I'll grow a patch of onions for you.", 1, "I think not - I've loitered too long in this land.", 2, "[Charm] Oh for Saradomin's sake, just give me the seeds!", 3);
+    if ($choice = 1) {
+        ~chatplayer("<p,happy>That's a deal - I'll grow a patch of onions for you.");
+        %garden_lyra_varbit = 1;
+        ~chatnpc("<p,neutral>Speak to me when they are fully grown. You need not pick them for me, I will be able to assess your skills by simply watching you.");
+        return;
+    }
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>I think not - I've loitered too long in this land.");
+        ~chatnpc("<p,neutral>Yes, I agree - far too long.");
+        return;
+    }
+    ~chatplayer("<p,angry>Oh for Saradomin's sake, just give me the seeds!");
+    ~chatnpc("<p,neutral>This feeling in my head - it is so strange - and it is a feeling I have felt before, although I cannot explain it. If you are trying to use some unnatural power over me, you have failed.");
+}
+
+// Kragen
+[opnpc1,kragen]
+if (~garden_gathering = true) {
+    if (%garden_kragen_varbit ! 2 | (inv_total(inv, garden_snowdrop_seed) = 0 & inv_total(bank, garden_snowdrop_seed) = 0)) {
+        @garden_kragen;
+    }
+}
+~displaymessage(^dm_default);
+
+[label,garden_kragen]
+switch_int (%garden_kragen_varbit) {
+    case 0 : @garden_kragen_ask;
+    case 1 :
+        ~chatplayer("<p,quiz>What did you ask me to do?");
+        ~chatnpc("<p,neutral>You said that you would grow me some cabbages in one of these allotments. When they're ready for harvest come and talk to me, and I'll give you those snowdrop seeds that you're after.");
+    case 3 :
+        ~chatplayer("<p,happy>Okay, I've grown those cabbages like you asked.");
+        ~chatnpc("<p,happy>Yes, I saw - what fine farming prowess! Nobody has ever done anything like that for me before; here you go, these are the seeds you were after I believe.");
+        if (inv_freespace(inv) < 1 & inv_total(inv, garden_snowdrop_seed) < 1) {
+            ~chatnpc("<p,neutral>I would give you some, but you don't appear to have room to carry them.");
+            return;
+        }
+        ~chatnpc("<p,happy>Yes, here you go - I hope they grow for you.");
+        ~garden_kragen_seeds;
+    case default :
+        ~chatplayer("<p,quiz>Can I have some more snowdrop seeds?");
+        if (inv_freespace(inv) < 1) {
+            ~chatnpc("<p,neutral>I would give you some, but you don't appear to have room to carry them.");
+            return;
+        }
+        ~chatnpc("<p,happy>Yes, here you go - I hope they grow for you.");
+        ~garden_kragen_seeds;
+}
+
+[proc,garden_kragen_seeds]
+inv_add(inv, garden_snowdrop_seed, 4);
+%garden_kragen_varbit = 2;
+~objbox(garden_snowdrop_seed, "Kragen gives you some snowdrop seeds.", 250, 0, 0);
+
+[label,garden_kragen_ask]
+~chatplayer("<p,quiz>Do you have any snowdrop seeds to spare?");
+~chatnpc("<p,neutral>No I don't, as it happens. Sorry.");
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("But I was told that you did!", 1, "[Charm] You seem to be a little irritable, my friend.", 2);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,angry>But I was told that you did!");
+    ~chatnpc("<p,angry>Well, you were told wrong then! Goodbye!");
+    return;
+}
+~chatplayer("<p,neutral>You seem to be a little irritable, my friend.");
+~chatnpc("<p,angry>Oh, you think so?!? And what concern is it of yours?");
+if (~p_choice2("I'm not concerned, I just want you to give me some snowdrop seeds.", 1, "[Charm] I don't like to see a fellow human being so upset.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm not concerned, I just want you to give me some snowdrop seeds.");
+    ~chatnpc("<p,angry>Is that right?!? Well, I do actually have some snowdrop seeds, but you would be the last person I would give them to.");
+    return;
+}
+~chatplayer("<p,sad>I don't like to see a fellow human being so upset.");
+~chatnpc("<p,neutral>I must say, you don't often meet people who show concern the way you have done.");
+if (~p_choice2("I can't take it anymore - just give me the seeds.", 1, "[Charm] So what ails you, my friend?", 2) = 1) {
+    ~chatplayer("<p,angry>I can't take it anymore - just give me the seeds.");
+    ~chatnpc("<p,angry>And to think I listened to you! I was right after all - there is no kindness between human beings anymore.");
+    return;
+}
+~chatplayer("<p,quiz>So what ails you, my friend?");
+~chatnpc("<p,sad>All these people, asking me to look after their crops! And no-one ever asking me how I feel, or if there's something they can do for me!");
+if (~p_choice2("Oh stop whining, it's not like you do it for free.", 1, "[Charm] Well, is there anything I can do for you?", 2) = 1) {
+    ~chatplayer("<p,angry>Oh stop whining, it's not like you do it for free.");
+    ~mesbox("Kragen stares at you in silence, in such a manner that says to you that it's probably best to end this conversation right now.");
+    return;
+}
+~chatplayer("<p,quiz>Well, is there anything I can do for you?");
+~chatnpc("<p,happy>Oh, that's very kind of you! And here I was, thinking of giving it all up and heading off across the seas to find my fortune!");
+if (~p_choice2("Don't let me stop you, there are plenty of ships missing cabin boys.", 1, "[Charm] So what can I do for you?", 2) = 1) {
+    ~chatplayer("<p,neutral>Don't let me stop you, there are plenty of ships missing cabin boys.");
+    ~chatnpc("<p,angry>If you carry on speaking to me like that I might just put this spade to good use, and I'm not talking about digging!");
+    return;
+}
+~chatplayer("<p,quiz>So what can I do for you?");
+~chatnpc("<p,neutral>I'd like just for once for somebody to grow something for me. Just something simple; some vegetables would be nice.");
+~chatplayer("<p,quiz>How about some onions?");
+~chatnpc("<p,neutral>I don't have any particular use for onions, so how about cabbages, then?");
+~chatplayer("<p,happy>Cabbages? Sounds good to me. Where do you want me to grow them?");
+~chatnpc("<p,neutral>Oh, in one of these allotments here. Plant them from seed, and when they're ready for harvesting let me know, I'll give you your seeds.");
+while (true = true) {
+    $choice = ~p_choice3("That's a deal - I'll let you know when your cabbages are ready.", 1, "I'm not wasting my time growing cabbages.", 2, "[Charm] Aarrrrrghhhh! I hate cabbages!!!! Give me the seeds!!!!!", 3);
+    if ($choice = 1) {
+        %garden_kragen_varbit = 1;
+        ~chatplayer("<p,happy>That's a deal - I'll let you know when your cabbages are ready.");
+        return;
+    }
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>I'm not wasting my time growing cabbages.");
+        ~chatnpc("<p,angry>And I'm not wasting my seeds on an upstart like you!");
+        return;
+    }
+    ~chatplayer("<p,angry>Aarrrrrghhhh! I hate cabbages!!!! Give me the seeds!!!!!");
+    ~chatnpc("<p,neutral>Give ... you ... the ...");
+    ~chatnpc("<p,neutral>... yes I should ...");
+    ~chatnpc("<p,neutral>... no I won't ...");
+    ~chatnpc("<p,angry>Not after speaking to me like that you upstart!!! Is it a deal or not?!?");
+}
+
+// Elstan
+[proc,garden_elstan_waiting]()(boolean)
+if (~garden_gathering = false) {
+    return(false);
+}
+if (%garden_elstan_varbit ! 4) {
+    return(true);
+}
+if (inv_total(inv, garden_delphinium_seed) = 0 & inv_total(bank, garden_delphinium_seed) = 0) {
+    return(true);
+}
+return(false);
+
+[label,garden_elstan_fairytale]
+~chatplayer("<p,neutral>Hello. Could you help me with a quest, please?");
+~chatnpc("<p,happy>Yes, certainly. I'll help if I can. Which quest would you like help with?");
+if (~p_choice2("Fairy Tale Part I - Growing Pains", 1, "Garden of Tranquility", 2) = 1) {
+    if (~fairytale1_gardener(2) = ^true) {
+        @fairytale1_gardener_theory;
+    }
+    return;
+}
+@garden_elstan;
+
+[label,garden_elstan]
+if (%garden_elstan_varbit = 0) {
+    @garden_elstan_ask;
+}
+if (%garden_elstan_varbit = 4) {
+    ~chatplayer("<p,quiz>Can I have some more delphinium seeds?");
+    if (inv_freespace(inv) < 1) {
+        ~chatnpc("<p,neutral>I would give you some, but you don't appear to have room to carry them.");
+        return;
+    }
+    ~chatnpc("<p,happy>Yes, here you go - I hope they grow for you.");
+    ~garden_elstan_seeds;
+    return;
+}
+if (%garden_elstan_varbit = 3 & inv_total(inv, marigold) > 0) {
+    ~chatplayer("<p,happy>I have those marigolds for you.");
+    inv_del(inv, marigold, 1);
+    %garden_elstan_varbit = 4;
+    ~chatnpc("<p,happy>Ah, fantastic - Lyra will surely be mine now! Here you go mate, here's those delphinium seeds you were after.");
+    // Without room, the seeds wait for the lost-seed line.
+    if (inv_freespace(inv) < 1 & inv_total(inv, garden_delphinium_seed) < 1) {
+        ~chatnpc("<p,neutral>I would give you some, but you don't appear to have room to carry them.");
+        return;
+    }
+    ~chatnpc("<p,happy>Yes, here you go - I hope they grow for you.");
+    ~garden_elstan_seeds;
+    return;
+}
+if (inv_total(inv, marigold) > 0) {
+    ~chatnpc("<p,angry>Hang on, I didn't see you growing any marigolds! I want them grown here, in this patch.");
+    ~chatplayer("<p,neutral>But they'll be no different to any other marigolds!");
+    ~chatnpc("<p,neutral>Do you want those seeds or not?");
+    ~chatplayer("<p,angry>If you're going to be like that, it'll take more than flowers to make Lyra want to date you.");
+    return;
+}
+~chatplayer("<p,quiz>What did I agree to do for delphinium seeds?");
+~chatnpc("<p,neutral>I need some marigolds so that I can woo Lyra. Grow them from seed to flower in this flower patch here, pick them and give them to me, and I'll give you some delphinium seeds.");
+
+[proc,garden_elstan_seeds]
+inv_add(inv, garden_delphinium_seed, 4);
+~objbox(garden_delphinium_seed, "Elstan gives you some delphinium seeds.", 250, 0, 0);
+
+[label,garden_elstan_ask]
+~chatplayer("<p,quiz>Do you have any delphinium seeds to spare?");
+~chatnpc("<p,neutral>I do have delphinium seeds, yes - but to spare, I'm not so sure. You don't look like that much of a gardener to me.");
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("I'll have you know I'm a pretty good farmer, actually!", 1, "[Charm] That is why I have come to an expert for advice.", 2);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,angry>I'll have you know I'm a pretty good farmer, actually!");
+    return;
+}
+~chatplayer("<p,happy>That is why I have come to an expert for advice.");
+~chatnpc("<p,happy>Ah, now that I like the sound of. So people are saying I'm an expert, then?");
+$choice = ~p_choice3("No, I just said that to get you to give me some seeds.", 1, "Yeah, carry on - milk it for all it's worth.", 2, "[Charm] Not just AN expert, Elstan - they say you are THE expert.", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>No, I just said that to get you to give me some seeds.");
+    ~chatnpc("<p,angry>Really?!? Well, give me any more of that kind of talk and I'll give you something to remember me by, and I'll tell you now it ain't seeds!!");
+    return;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,happy>Yeah, carry on - milk it for all it's worth.");
+    ~chatnpc("<p,angry>What?!? Any more of that talk and it'll be curtains for you, mate!");
+    return;
+}
+~chatplayer("<p,happy>Not just AN expert, Elstan - they say you are THE expert.");
+~chatnpc("<p,happy>I can't say that I'm surprised, really - I do seem to have the golden touch with the old gardening lark. Only just the other day I managed to grow a - I'm not boring you, am I?");
+if (~p_choice2("Yes, please stop right now.", 1, "[Charm] Oh no, I love listening to gardening stories...", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes, please stop right now.");
+    ~chatnpc("<p,angry>As a matter of fact I will! I'm not wasting my time on the likes of you!");
+    return;
+}
+~chatplayer("<p,happy>Oh no, I love listening to gardening stories...");
+~chatnpc("<p,happy>You do! That's the first person I've ever met has said that! Well, don't you worry mate, I've got millions of 'em!");
+if (~p_choice2("Somebody kill me now.", 1, "[Charm] Millions? Ah, just what I wanted to hear...", 2) = 1) {
+    ~chatplayer("<p,sad>Somebody kill me now.");
+    return;
+}
+~chatplayer("<p,neutral>Millions? Ah, just what I wanted to hear...");
+~chatnpc("<p,happy>Ah, but there's plenty of time for stories. You wanted delphinium seeds, did you say?");
+~chatplayer("<p,quiz>Er ... what ... er...");
+~chatplayer("<p,happy>Yes, delphinium seeds!");
+~chatnpc("<p,happy>As I'm in an especially good mood I think I will let you have some. But you have to do something for me first.");
+~chatplayer("<p,quiz>And what's that?");
+~chatnpc("<p,neutral>I need some marigolds to give to Lyra, one of my fellow gardeners over in Morytania. She's a bit mysterious, and has some - well - sinister ways to be sure, but she's just my type.");
+~chatplayer("<p,neutral>So, a bunch of marigolds then?");
+~chatnpc("<p,neutral>Yes, and while I'm at it I can see how good a gardener you are. Grow those marigolds in this flower patch here from seed to flower, pick them and give them to me, and I'll give you some delphinium seeds.");
+while (true = true) {
+    $choice = ~p_choice3("Okay, I'll grow you some marigolds.", 1, "No, I don't have time to do that.", 2, "[Charm] Are you sure you don't just want to give me the seeds now?", 3);
+    if ($choice = 1) {
+        %garden_elstan_varbit = 1;
+        ~chatplayer("<p,happy>Okay, I'll grow you some marigolds.");
+        return;
+    }
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>No, I don't have time to do that.");
+        ~chatnpc("<p,angry>Have it your own way, mate. No seeds for you then.");
+        return;
+    }
+    ~chatplayer("<p,quiz>Are you sure you don't just want to give me the seeds now?");
+    ~chatnpc("<p,neutral>Strange - there is this funny buzzing in my head that says that I should - but I don't think I will. I need those marigolds for Lyra.");
+}
+
+// Farming hooks
+[proc,garden_planted_veg](loc $patch, int $crop)
+def_int $lyra = 0;
+def_int $kragen = 0;
+if (%garden_lyra_varbit = 1 & $crop = 13) {
+    $lyra = 1;
+}
+if (%garden_kragen_varbit = 1 & $crop = 20) {
+    $kragen = 1;
+}
+switch_loc ($patch) {
+    case farming_veg_patch_5 : %garden_kragen_patch_5_varbit = $kragen;
+    case farming_veg_patch_6 : %garden_kragen_patch_6_varbit = $kragen;
+    case farming_veg_patch_7 : %garden_patch_7_varbit = $lyra;
+    case farming_veg_patch_8 : %garden_patch_8_varbit = $lyra;
+    case default :
+}
+
+[proc,garden_planted_flower](loc $patch, int $flower)
+if ($patch ! farming_flower_patch_1 | %garden_elstan_varbit < 1 | %garden_elstan_varbit > 2) {
+    return;
+}
+def_int $seed = ~farming_flower_seed(marigold_seed);
+if ($flower = $seed) {
+    %garden_elstan_varbit = 2;
+} else {
+    %garden_elstan_varbit = 1;
+}
+
+[proc,garden_picked_flower](loc $patch, obj $produce)
+if ($patch = farming_flower_patch_1 & $produce = marigold & %garden_elstan_varbit = 2) {
+    %garden_elstan_varbit = 3;
+}
+
+// The gardener sees the crop grow: it need not be picked.
+[proc,garden_crops_grown]
+if (%garden_lyra_varbit = 1) {
+    if ((%garden_patch_7_varbit = 1 & ~garden_veg_ready(%farming_veg_varbit_7, 13) = true) | (%garden_patch_8_varbit = 1 & ~garden_veg_ready(%farming_veg_varbit_8, 13) = true)) {
+        %garden_lyra_varbit = 3;
+        mes("Perhaps I should check the onions that I planted for Lyra...");
+    }
+}
+if (%garden_kragen_varbit = 1) {
+    if ((%garden_kragen_patch_5_varbit = 1 & ~garden_veg_ready(%farming_veg_varbit_5, 20) = true) | (%garden_kragen_patch_6_varbit = 1 & ~garden_veg_ready(%farming_veg_varbit_6, 20) = true)) {
+        %garden_kragen_varbit = 3;
+        mes("Perhaps I should check the cabbages that I planted for Kragen...");
+    }
+}
+
+[proc,garden_veg_ready](int $value, int $crop)(boolean)
+if (~farming_veg_crop($value) = $crop & ~farming_veg_grown($value) = true) {
+    return(true);
+}
+return(false);
+
+// A gardener will not watch the crop they asked you to grow.
+[proc,garden_refuses_pay](loc $patch)(boolean)
+switch_loc ($patch) {
+    case farming_veg_patch_5 :
+        if (%garden_kragen_varbit = 1 & %garden_kragen_patch_5_varbit = 1) {
+            return(true);
+        }
+    case farming_veg_patch_6 :
+        if (%garden_kragen_varbit = 1 & %garden_kragen_patch_6_varbit = 1) {
+            return(true);
+        }
+    case farming_veg_patch_7 :
+        if (%garden_lyra_varbit = 1 & %garden_patch_7_varbit = 1) {
+            return(true);
+        }
+    case farming_veg_patch_8 :
+        if (%garden_lyra_varbit = 1 & %garden_patch_8_varbit = 1) {
+            return(true);
+        }
+    case default :
+}
+return(false);

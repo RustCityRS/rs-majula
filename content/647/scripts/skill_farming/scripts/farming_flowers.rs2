@@ -199,6 +199,7 @@ sound_synth(farming_dibbing, 1, 0);
 p_delay(2);
 inv_del(inv, $seed, 1);
 ~farming_set_patch(loc_type, $flower);
+~garden_planted_flower(loc_type, $flower);
 stat_advance(farming, $plant_xp);
 mes("You plant a <~farming_flower_name($flower)> seed in the flower patch.");
 
@@ -232,6 +233,7 @@ def_int $harvest_xp;
 def_int $full;
 $level, $plant_xp, $harvest_xp, $full = ~farming_flower_stats($flower);
 inv_add(inv, $produce, $count);
+~garden_picked_flower(loc_type, $produce);
 // STAND-IN: the harvest experience once a patch, not once an item.
 stat_advance(farming, $harvest_xp);
 ~farming_flower_empty(loc_type);

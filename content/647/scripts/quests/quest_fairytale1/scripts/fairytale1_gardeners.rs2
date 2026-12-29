@@ -161,6 +161,13 @@ if (~fairytale1_gardener(1) = ^true) {
 }
 
 [opnpc1,elstan]
+// Garden of Tranquility (quest_garden_of_tranquility/scripts/crops.rs2).
+if (~garden_elstan_waiting = true) {
+    if (%fairy_farmers_quest = ^fairytale1_started) {
+        @garden_elstan_fairytale;
+    }
+    @garden_elstan;
+}
 if (~fairytale1_gardener(2) = ^true) {
     @fairytale1_gardener_theory;
 }
@@ -198,6 +205,13 @@ if (~fairytale1_gardener(8) = ^true) {
 }
 
 [opnpc1,lyra]
+// Garden of Tranquility (quest_garden_of_tranquility/scripts/crops.rs2).
+if (~garden_lyra_waiting = true) {
+    if (%fairy_farmers_quest = ^fairytale1_started) {
+        @garden_lyra_fairytale;
+    }
+    @garden_lyra;
+}
 if (~fairytale1_gardener(9) = ^true) {
     @fairytale1_gardener_theory;
 }

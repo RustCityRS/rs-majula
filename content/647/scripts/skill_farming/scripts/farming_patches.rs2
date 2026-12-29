@@ -157,6 +157,7 @@ def_int $twenties = calc($cycle / 4 - %farming_growth_cycle / 4);
 %farming_flower_varbit_2 = ~farming_flower_advance(%farming_flower_varbit_2, $elapsed, $twenties, 1);
 %farming_flower_varbit_3 = ~farming_flower_advance(%farming_flower_varbit_3, $elapsed, $twenties, 2);
 %farming_flower_varbit_4 = ~farming_flower_advance(%farming_flower_varbit_4, $elapsed, $twenties, 3);
+~garden_crops_grown;
 
 [proc,farming_regrow](int $value, int $elapsed)(int)
 if ($value > ^farming_weeded) {
