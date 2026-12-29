@@ -8,14 +8,14 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 #[cfg(since_530)]
 use crate::network::game::client_prot_message::smart_end;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::client_prot_message::string_end;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[cfg_attr(before_530, client_prot(VarByte { min: 8 }, UserEvent))]
 #[cfg_attr(rev = "530", client_prot(VarByte { min: 9 }, UserEvent))]
 #[derive(Debug)]
@@ -66,8 +66,8 @@ impl ClientProtEncode for MessagePrivate {
     }
 }
 
-#[cfg(since_647)]
-#[cfg_attr(rev = "647", client_prot(VarByte { min: 2 }, UserEvent))]
+#[cfg(since_592)]
+#[cfg_attr(before_742, client_prot(VarByte { min: 2 }, UserEvent))]
 #[cfg_attr(rev = "742", client_prot(VarShort { min: 2 }, UserEvent))]
 #[derive(Debug)]
 pub struct MessagePrivate {
@@ -76,7 +76,7 @@ pub struct MessagePrivate {
     pub bytes: Vec<u8>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for MessagePrivate {
     fn validate(data: &[u8]) -> bool {
         string_end(data, 0)
@@ -93,7 +93,7 @@ impl ClientProtMessage for MessagePrivate {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for MessagePrivate {
     const PROT: ClientProt = ClientProt::MessagePrivate;
 

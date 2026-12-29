@@ -3,6 +3,9 @@ if(map_members = ^false) {
     ~chatnpc("<p,sad>Sorry, we're closed at the moment.");
     return;
 }
+if(%eaglepeak_quest >= ^eagles_peak_talk) {
+    @eagles_peak_fancy_dress;
+}
 ~chatnpc("<p,happy>Now you look like someone who goes to a lot of fancy dress parties.");
 ~chatplayer("<p,confused>Errr...what are you saying exactly?");
 ~chatnpc("<p,happy>I'm just saying that perhaps you would like to peruse my selection of garments.");

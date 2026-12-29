@@ -1,0 +1,195 @@
+// Ghosts Ahoy, part 5: the enchantment, the last command, Velorina's reward and the Ectophial.
+// Lines: runescape.wiki Transcript:Ghosts Ahoy oldid 12172235 (2014, later than 2011); rewards, the
+// crone's dance and the free replacement: wiki Ghosts Ahoy revid 534062 and Ectophial (both 2011).
+
+// ---- The Old crone: the three items and the enchantment ----
+[proc,ahoy_crone_has_item]()(boolean)
+if ((%ahoy_given_manual = 0 & inv_total(inv, ahoy_translation_manual) > 0) | (%ahoy_given_book = 0 & inv_total(inv, ahoy_book_of_haricanto) > 0) | (%ahoy_given_robes = 0 & inv_total(inv, ahoy_robes_of_necrovarus) > 0)) {
+    return(true);
+}
+return(false);
+
+[proc,ahoy_crone_has_all]()(boolean)
+if (%ahoy_given_manual = 1 & %ahoy_given_book = 1 & %ahoy_given_robes = 1) {
+    return(true);
+}
+return(false);
+
+[label,ahoy_crone_hand_in]
+~chatplayer("<p,neutral>I'm here about Necrovarus. I have something for you.");
+if (%ahoy_given_manual = 0 & inv_total(inv, ahoy_translation_manual) > 0) {
+    inv_del(inv, ahoy_translation_manual, 1);
+    %ahoy_given_manual = 1;
+    ~chatnpc("<p,happy>A translation manual - yes, this should do the job.");
+}
+if (%ahoy_given_book = 0 & inv_total(inv, ahoy_book_of_haricanto) > 0) {
+    inv_del(inv, ahoy_book_of_haricanto, 1);
+    %ahoy_given_book = 1;
+    ~chatnpc("<p,happy>The Book of Haricanto! I have no idea how you came by this, but well done!");
+}
+if (%ahoy_given_robes = 0 & inv_total(inv, ahoy_robes_of_necrovarus) > 0) {
+    inv_del(inv, ahoy_robes_of_necrovarus, 1);
+    %ahoy_given_robes = 1;
+    ~chatnpc("<p,happy>Good - the robes of Necrovarus.");
+}
+if (~ahoy_crone_has_all = true) {
+    @ahoy_crone_enchant;
+}
+@ahoy_crone_menu;
+
+// Without an amulet no 2011 line is found: she says nothing more and enchants on a later visit.
+[label,ahoy_crone_enchant]
+if (inv_total(inv, amulet_of_ghostspeak) = 0 & inv_total(worn, amulet_of_ghostspeak) = 0) {
+    return;
+}
+~chatnpc("<p,happy>Wonderful; that's everything I need. I will now perform the ritual of enchantment.");
+@ahoy_crone_ritual;
+
+[label,ahoy_crone_ritual]
+npc_anim(emote_dance, 0);
+p_delay(2);
+if (inv_total(worn, amulet_of_ghostspeak) > 0) {
+    inv_setslot(worn, ^wearpos_front, amulet_of_ghostspeak_enchanted, 1);
+    buildappearance(worn);
+} else if (inv_total(inv, amulet_of_ghostspeak) > 0) {
+    inv_del(inv, amulet_of_ghostspeak, 1);
+    inv_add(inv, amulet_of_ghostspeak_enchanted, 1);
+} else {
+    return;
+}
+%ahoy_questvar = ^ahoy_amulet_ready;
+~objbox(amulet_of_ghostspeak_enchanted, "The ghostspeak amulet emits a green glow from its gem.", 250, 0, 0);
+
+// A lost enchanted amulet: she performs the ritual again on a plain one, so the quest cannot
+// stick. No 2011 source for this (unsourced).
+[label,ahoy_crone_enchanted]
+if (inv_total(inv, amulet_of_ghostspeak_enchanted) > 0 | inv_total(worn, amulet_of_ghostspeak_enchanted) > 0 | inv_total(bank, amulet_of_ghostspeak_enchanted) > 0) {
+    ~chatnpc("<p,quiz>Did it work?");
+    ~chatplayer("<p,neutral>Actually, I haven't tried it yet.");
+    return;
+}
+if (inv_total(inv, amulet_of_ghostspeak) = 0 & inv_total(worn, amulet_of_ghostspeak) = 0) {
+    return;
+}
+~chatnpc("<p,neutral>I will now perform the ritual of enchantment.");
+@ahoy_crone_ritual;
+
+// ---- Velorina ----
+[label,ahoy_velorina_enchanted]
+~chatnpc("<p,quiz>How is it going?");
+~chatplayer("<p,happy>I have had the Amulet of Ghostspeak enchanted, which I shall use to command Necrovarus to set you free.");
+~chatnpc("<p,happy>Oh, kind <text_gender("sir", "lady")> - you are the answer to all our prayers!");
+
+[label,ahoy_velorina_freedom]
+~chatnpc("<p,happy>You don't need to tell me <displayname> - I sensed the removal of Necrovarus's psychic barrier!");
+~chatplayer("<p,happy>Only happy to help out.");
+~chatnpc("<p,happy>Here, take this as a thank you for the service that you have given us.");
+// A full backpack: no vial now, she hands one over on a later visit (wiki, 2011).
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, ectophial, 1);
+    ~objbox(ectophial, "Velorina gives you a vial of bright green ectoplasm.", 250, 0, 0);
+}
+~chatnpc("<p,neutral>This is an Ectophial. If you ever want to come back to Port Phasmatys, empty this on the floor beneath your feet, and you will be instantly teleported to the temple - the source of its power.");
+~chatnpc("<p,neutral>Remember that once the Ectophial has been used you need to refill it from the Ectofuntus.");
+queue(ahoy_quest_complete, 0, 0);
+
+// After the quest: one Ectophial at a time, replaced free (wiki, 2011).
+[label,ahoy_velorina_ectophial]
+if (inv_total(inv, ectophial) > 0 | inv_total(bank, ectophial) > 0 | inv_total(inv, ectophial_empty) > 0 | inv_total(bank, ectophial_empty) > 0 | inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, ectophial, 1);
+~objbox(ectophial, "Velorina gives you a vial of bright green ectoplasm.", 250, 0, 0);
+
+[queue,ahoy_quest_complete]
+if (%ahoy_questvar ! ^ahoy_commanded) {
+    return;
+}
+%ahoy_questvar = ^ahoy_complete;
+stat_advance(prayer, 24000);
+session_log(^log_adventure, "Quest complete: Ghosts Ahoy");
+~send_quest_complete2(^questlist_ghosts_ahoy, ectophial, 250, ^ahoy_questpoints, "You have completed the 'Ghosts Ahoy' Quest!", "2,400 Prayer XP|Ectophial|Free passage into Port Phasmatys");
+
+// ---- Necrovarus ----
+[label,ahoy_last_command]
+~chatnpc("<p,angry>You dare to face me again - you must be truly insane!!!");
+if (inv_total(worn, amulet_of_ghostspeak_enchanted) = 0) {
+    return;
+}
+~chatplayer("<p,neutral>No, Necrovarus, I am not insane. With this enchanted amulet of ghostspeak I have the power to command you to do my will!");
+def_int $command = ~p_choice3_header("Let any ghost who so wishes pass on into the next world.", 1, "Tell me a joke.", 2, "Do a chicken impression.", 3, "What do you want to command Necrovarus to do?");
+if ($command = 1) {
+    ~chatplayer("<p,neutral>Let any ghost who so wishes pass on into the next world.");
+    ~mesbox("A beam of intense light radiates out from the amulet of ghostspeak.");
+    ~chatnpc("<p,neutral>I - will - let ...");
+    ~chatplayer("<p,neutral>Carry on...");
+    ~chatnpc("<p,neutral>...any...");
+    ~chatplayer("<p,quiz>Yes?");
+    ~chatnpc("<p,neutral>... ghost who so wishes ...");
+    ~chatplayer("<p,happy>I think we're almost getting there...");
+    ~chatnpc("<p,neutral>... pass into the next world.");
+    // The one charge is spent.
+    if (inv_total(worn, amulet_of_ghostspeak_enchanted) > 0) {
+        inv_setslot(worn, ^wearpos_front, amulet_of_ghostspeak, 1);
+        buildappearance(worn);
+        %ahoy_questvar = ^ahoy_commanded;
+    }
+    return;
+}
+if ($command = 2) {
+    ~chatplayer("<p,neutral>Tell me a joke.");
+    ~mesbox("A beam of intense light radiates out from the amulet of ghostspeak.");
+    ~chatnpc("<p,neutral>Knock knock.");
+    ~chatplayer("<p,quiz>Who's there?");
+    ~chatnpc("<p,neutral>Egbert.");
+    ~chatplayer("<p,quiz>Egbert who?");
+    ~chatnpc("<p,neutral>Egbert no bacon.");
+} else {
+    ~chatplayer("<p,neutral>Do a chicken impression.");
+    ~mesbox("A beam of intense light radiates out from the amulet of ghostspeak.");
+    ~chatnpc("<p,neutral>Cluck cluck squuuaaaakkkk cluck cluck. I think I've laid an egg...");
+}
+~mesbox("Luckily the amulet of ghostspeak does not seem to have fully discharged.");
+
+[label,ahoy_necrovarus_beaten]
+~chatplayer("<p,happy>Told you I'd defeat you, Necrovarus. My advice to you is to pass over to the next world yourself with everybody else.");
+~chatnpc("<p,angry>I should fry you for what you have done...");
+~chatplayer("<p,angry>Quiet, evil priest!! If you try anything I will command you again, but this time it will be to throw yourself into the Endless Void for the rest of eternity.");
+~chatnpc("<p,shock>Please no! I will do whatever you say!!");
+
+// ---- The Ectophial ----
+// It teleports to the Ectofuntus and refills there by itself (the wiki, 2011; the update of
+// 10 February 2009). The teleport's animation and green spiral are not identified in the cache.
+[opheld1,ectophial]
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+def_int $slot = last_slot;
+p_stopaction;
+~tele_checks;
+inv_setslot(inv, $slot, ectophial_empty, 1);
+p_delay(1);
+~p_telejump_safe(^ahoy_ectofuntus_tile);
+~post_tele_checks;
+p_delay(1);
+if (inv_getobj(inv, $slot) = ectophial_empty) {
+    inv_setslot(inv, $slot, ectophial, 1);
+}
+
+// An empty one (the refill cut short) is filled by hand; no message for it is sourced.
+[oplocu,ahoy_ectofuntus]
+if (last_useitem = ectophial_empty) {
+    inv_setslot(inv, last_useslot, ectophial, 1);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheld5,ectophial]
+~destroyslot_text(last_slot, "The Ectophial will smash if you drop it. Velorina can replace it.");
+[opheld5,ectophial_empty]
+~destroyslot_text(last_slot, "The Ectophial will smash if you drop it. Velorina can replace it.");

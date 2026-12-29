@@ -447,10 +447,10 @@ struct Args {
     members: bool,
     #[arg(long, default_value = "1")]
     multi_xp: u8,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[arg(long, default_value = "true")]
     client_pathfinder: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[arg(long, default_value = "false")]
     client_pathfinder: bool,
     #[arg(long, action = ArgAction::Set)]
@@ -1966,7 +1966,7 @@ mod tests {
             Args::try_parse_from(["rs-server"])
                 .unwrap()
                 .client_pathfinder,
-            cfg!(before_647)
+            cfg!(before_592)
         );
         assert!(
             Args::try_parse_from(["rs-server", "--client-pathfinder"])

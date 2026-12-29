@@ -1,15 +1,13 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
-use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
+use crate::network::game::{client::ClientProtEncode, client_prot::ClientProt};
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_util::Nid;
-#[cfg(since_647)]
+#[cfg(any(rev = "592", rev = "647", rev = "742"))]
 use rs_ver::TypeId;
 
 #[cfg(before_530)]
@@ -30,17 +28,20 @@ impl ClientProtMessage for OpNpcT {
     }
 }
 
-#[cfg(since_530)]
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
 #[cfg_attr(rev = "530", client_prot(Fixed(8), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(11), UserEvent))]
+#[cfg_attr(
+    any(rev = "592", rev = "647", rev = "742"),
+    client_prot(Fixed(11), UserEvent)
+)]
 #[derive(Debug)]
 pub struct OpNpcT {
     pub nid: Nid,
-    #[cfg(since_647)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub obj: TypeId,
     pub slot: u16,
     pub com: i32,
-    #[cfg(since_647)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub ctrl: bool,
 }
 
@@ -62,6 +63,37 @@ impl ClientProtEncode for OpNpcT {
         buf.p4_alt1(self.com);
         buf.p2_alt2(self.slot);
         buf.p2_alt3(self.nid.raw());
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtMessage for OpNpcT {
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let nid = Nid::new(buf.g2_alt2());
+        let obj = TypeId::from_g2(buf.g2_alt3());
+        let com = buf.g4s();
+        let slot = buf.g2_alt3();
+        let ctrl = buf.g1() != 0;
+        OpNpcT {
+            nid,
+            obj,
+            slot,
+            com,
+            ctrl,
+        }
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtEncode for OpNpcT {
+    const PROT: ClientProt = ClientProt::OpNpcT;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.nid.raw());
+        buf.p2_alt3(self.obj.g2());
+        buf.p4(self.com);
+        buf.p2_alt3(self.slot);
+        buf.p1(self.ctrl as u8);
     }
 }
 

@@ -31,7 +31,7 @@ impl ServerProtMessage for UpdateInvPartial<'_> {
             buf.p4(if self.other { OTHER } else { self.com });
             buf.p2(self.inv_id.g2());
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             buf.p2(self.inv_id.g2());
             buf.p1(self.other as u8);
@@ -67,7 +67,7 @@ impl ServerProtMessage for UpdateInvPartial<'_> {
         let header = size_of_val(&self.com);
         #[cfg(rev = "530")]
         let header = size_of_val(&self.com) + size_of::<u16>();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let header = size_of::<u16>() + size_of_val(&self.other);
         header
             + self

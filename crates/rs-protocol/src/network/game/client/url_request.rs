@@ -7,7 +7,7 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg_attr(any(rev = "530", rev = "647"), client_prot(VarByte { min: 3 }, UserEvent))]
+#[cfg_attr(before_742, client_prot(VarByte { min: 3 }, UserEvent))]
 #[cfg_attr(rev = "742", client_prot(VarShort { min: 4 }, UserEvent))]
 #[derive(Debug)]
 pub struct UrlRequest {

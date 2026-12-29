@@ -1,0 +1,157 @@
+// Blaze Sharpeye, head fire tender (firedup_tender1: the engine keys the click on the parent multinpc; its _pre form until completion, then _post
+// with Talk-to and Information). Every line is T's.
+// No source found: any chathead expression (T gives none); all use the neutral one.
+// No source found: what Blaze says to a player who has not been sent by King Roald (stage 0): he
+// gives his first talk.
+// No source found: Information (op3 of the _post form), the minigame's.
+[opnpc1,firedup_tender1] @firedup_blaze;
+
+[label,firedup_blaze]
+if (%firedup_quest <= ^firedup_started) {
+    @firedup_blaze_intro;
+} else if (%firedup_quest = ^firedup_met_blaze) {
+    @firedup_blaze_unlit;
+} else if (%firedup_quest = ^firedup_lit_first) {
+    @firedup_blaze_lit;
+} else if (%firedup_quest = ^firedup_to_fyre | %firedup_quest = ^firedup_met_fyre) {
+    @firedup_blaze_before_fyre;
+} else if (%firedup_quest = ^firedup_lit_second) {
+    @firedup_blaze_reinforce;
+} else if (%firedup_quest = ^firedup_top_up) {
+    @firedup_blaze_dying;
+} else if (%firedup_quest = ^firedup_topped_up) {
+    @firedup_blaze_further;
+} else {
+    @firedup_blaze_afterwards;
+}
+
+[label,firedup_blaze_intro]
+~chatplayer("<p,neutral>Hi there! King Roald sent me - he said you could use a bit of help testing out this network of beacons.");
+~chatnpc("<p,neutral>Indeed? This is excellent news! We desperately need someone to help us out!");
+~chatplayer("<p,neutral>So, what exactly is going on?");
+~chatnpc("<p,neutral>Well, King Roald has commissioned these lovely beacons to serve as an early warning system. We'll be able to see their huge, majestic flames from great distances. There are fourteen beacons in total, spanning the south and west borders of the Wilderness.");
+~chatplayer("<p,neutral>It sounds like you've already got everything figured out. How do I fit into this?");
+~chatnpc("<p,neutral>Well, to test these beacons, we need someone to light a couple of them for us, so that we can determine whether or not they'll actually be visible.");
+~chatplayer("<p,neutral>You mean, you went out and built these huge things without knowing that they'd work?");
+~chatnpc("<p,neutral>Don't interrupt. Now, yours truly has recruited some of the sharpest eyes this side of the River Salve to look after these beacons and to watch the horizon for signs of danger. In case of emergency, we've got a supply of logs and can start a fire faster than a cat can sneeze. As soon as we spot a threat from the Wilderness or the glow from another beacon, we can light our own beacons and send a warning right across Misthalin, faster than any courier could even run. We've agreed to use gnomish firelighters to colour the flames of our beacons' fires in an actual emergency, so it's safe to test the network with normal fires.");
+~chatplayer("<p,neutral>So, what do you want me to actually do?");
+~chatnpc("<p,neutral>I need you to light a couple of beacons for me to make sure we can see the glow from the flames over the horizon. So! First of all, you need to know how to light a beacon. Our technique is super-secret, but quite effective. All you do is put twenty logs of the same type on a beacon and... SET IT ON FIRE WITH A TINDERBOX!");
+~chatplayer("<p,neutral>You really enjoy your job, don't you?");
+~chatnpc("<p,neutral>Yes. Yes I do. Now, why don't you go over there and try lighting that beacon. Show us what you've got.");
+if (%firedup_quest = ^firedup_started) {
+    ~firedup_set_progress(^firedup_met_blaze);
+}
+if (~p_choice2("Does it matter what type of logs I use?", 1, "Okay.", 2) = 1) {
+    ~chatplayer("<p,neutral>Does it matter what type of log I use?");
+    ~chatnpc("<p,neutral>Good question! Once you become more experienced at tending the beacons, you'll find that higher-level logs burn for a longer time. However for the purpose of this training, it doesn't make any difference at all - you might as well use normal logs.");
+} else {
+    ~chatplayer("<p,neutral>Okay.");
+}
+
+// The menu Blaze gives while a beacon waits: T "Talking to Blaze before lighting the beacon".
+[label,firedup_blaze_unlit]
+~chatnpc("<p,neutral>Hmm. You're talking to me, and yet, the beacon remains unlit. Odd...");
+@firedup_blaze_remind("Where is this beacon?", "Right in front of you, <text_gender("man", "woman")>! Can you not see that big structure right next to me?", "Oh, *that* beacon!");
+
+// The three options of "Talking to Blaze before lighting the beacon" and "before heading to
+// Fyre"; $where is the second option's player line, $answer Blaze's, $reply the player's.
+// T prints "man/woman"; the player's gender chooses.
+[label,firedup_blaze_remind](string $where, string $answer, string $reply)
+switch_int (~p_choice3("I haven't got around to it yet.", 1, $where, 2, "Could you remind me how to light the beacon?", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>I haven't got around to it yet.");
+        ~chatnpc("<p,neutral>Well, hurry, <displayname()>. Let the fire of inspiration ignite your soul!");
+        ~chatplayer("<p,neutral>Uh, right. Will do.");
+    case 2 :
+        ~chatplayer("<p,neutral><$where>");
+        ~chatnpc("<p,neutral><$answer>");
+        ~chatplayer("<p,neutral><$reply>");
+    case 3 :
+        ~chatplayer("<p,neutral>Could you remind me how to light the beacon?");
+        ~chatnpc("<p,neutral>But of course. All you need to do is load up the beacon with twenty logs. It doesn't matter which you use, any standard log will do. Then comes the best part - you take your tinderbox and...and..and...");
+        ~chatplayer("<p,neutral>And?");
+        ~chatnpc("<p,neutral>...AND YOU SET IT ON FIRE! Mwahahahaha!");
+        ~chatplayer("<p,neutral>Okay, okay, already! Calm down.");
+        ~chatnpc("<p,neutral>FIRE!");
+        ~chatplayer("<p,neutral>Yes, yes! I get the point.");
+}
+
+[label,firedup_blaze_lit]
+~chatnpc("<p,neutral>Ah, I see you've managed to successfully light the beacon and have mastered our super-secret beacon lighting technique. Well done!");
+~chatplayer("<p,neutral>Well, it's not like it was all that complicated.");
+~chatnpc("<p,neutral>Well, apparently, not for someone of your Firemaking caliber and expertise. Now that you've got the hang of things, we can get this show on the road. If you'd be so kind as to light the beacon to the west and report back to me, I can make sure I can clearly see its glow on the horizon.");
+~chatplayer("<p,neutral>Where can I find this beacon?");
+~chatnpc("<p,neutral>It's near the limestone quarry, north-east of Varrock, west of the Rag and Bone Man's hovel. My colleague, Squire Fyre, is tending that beacon. She'll help you out if you run into any trouble.");
+~chatplayer("<p,neutral>Okay.");
+~firedup_set_progress(^firedup_to_fyre);
+
+[label,firedup_blaze_before_fyre]
+~chatnpc("<p,neutral>You're back, but I don't see a beacon blazing on the horizon! Did you light it?");
+~chatplayer("<p,neutral>Um, not exactly.");
+@firedup_blaze_remind("Where is this second beacon?", "It's just west of here, on the mountain near the Rag and Bone Man's encampment.", "Thanks!");
+
+[label,firedup_blaze_reinforce]
+~chatnpc("<p,neutral>Ah, <displayname()>, you're back! Great news - I can see you've managed to light the beacon over yonder. Many thanks!");
+~chatplayer("<p,neutral>Can you really see it from this far away?");
+~chatnpc("<p,neutral>Absolutely! I can see a warm, delicious glow on the horizon. If you have sharp eyes and know what to look for, it's trivial. This beacon, however, is struggling at the moment. Do you see how the fire has died down?");
+// No source found: when the beacon begins to die; it dies as Blaze points to it.
+%firedup_loc1 = ^beacon_dying;
+~firedup_set_progress(^firedup_top_up);
+~chatplayer("<p,neutral>Hmm, yes. The fire is a bit smaller and the logs look rather charred.");
+~chatnpc("<p,neutral>If a beacon fire starts to die down, you can restore it to its blazing glory by adding five logs. You wouldn't mind topping this one up for me, would you? Oh, how I would love to see things burn!");
+if (~p_choice2("Oh, alright, then.", 1, "Don't you have logs of your own you can use?", 2) = 1) {
+    ~chatplayer("<p,neutral>Oh, alright then.");
+    ~chatnpc("<p,neutral>More FIRE for ME!");
+    ~chatplayer("<p,neutral>Backing away now...");
+} else {
+    ~chatplayer("<p,neutral>Don't you have logs of your own you can use?");
+    ~chatnpc("<p,neutral>Sadly, I need to keep these reserved for emergency use.");
+}
+
+[label,firedup_blaze_dying]
+~chatnpc("<p,neutral>You're talking to me, and yet, that beacon is stilly dying down! What gives?");
+if (~p_choice2("I haven't got around to it yet.", 1, "Could you remind me how to tend a beacon?", 2) = 1) {
+    ~chatplayer("<p,neutral>I haven't got around to it yet.");
+    ~chatnpc("<p,neutral>Well, hurry, <displayname()>. Let the fire of inspiration ignite your soul!");
+    ~chatplayer("<p,neutral>Uh, right. Will do.");
+} else {
+    // T gives this answer under the player's name; it is Blaze's explanation.
+    ~chatplayer("<p,neutral>Could you remind me how to tend a beacon?");
+    ~chatnpc("<p,neutral>Of course! You can restore a beacon's fire to its full, blazing glory by adding five logs. You can use any type of standard log, but you must use five logs of the same type.");
+}
+
+[label,firedup_blaze_further]
+~chatplayer("<p,neutral>I've added some logs to the beacon; it's now blazing away.");
+~chatnpc("<p,neutral>Beautiful...mesmerizing...");
+~chatplayer("<p,neutral>Uh..Blaze?");
+~chatnpc("<p,neutral>Ah, yes, it's you again. Brilliant work; an incandescent effort.");
+~firedup_set_progress(^firedup_reported);
+@firedup_blaze_what_now;
+
+[label,firedup_blaze_afterwards]
+~chatplayer("<p,neutral>Hi there. How are things going?");
+~chatnpc("<p,neutral>Pretty spectacular, thanks.");
+@firedup_blaze_what_now;
+
+[label,firedup_blaze_what_now]
+~chatplayer("<p,neutral>So, what now?");
+~chatnpc("<p,neutral>We're all pretty pleased with the results of the trial run and are gearing up for the more serious testing. There's a lot at stake, so we'll need to test out the entire network as soon as possible.");
+if (~p_choice2("When's all this to take place?", 1, "More serious testing?", 2) = 1) {
+    ~chatplayer("<p,neutral>When's all this to take place?");
+    ~chatnpc("<p,neutral>Imminently, I'm sure - we're just waiting for the word from King Roald. Speaking of which, have you reported back to him about the progress we've made?");
+    ~chatplayer("<p,neutral>Not yet, I'm afraid.");
+    ~chatnpc("<p,neutral>Well, what are you waiting for? This is a serious matter! I'm sure King Roald is on the edge of his throne, waiting for the news.");
+    ~chatplayer("<p,neutral>I'll get right on that.");
+} else {
+    ~chatplayer("<p,neutral>More serious testing?");
+    ~chatnpc("<p,neutral>But, of course! We now know that the beacons can be clearly seen from afar, but we still need to test the entire network to see if it works.");
+    ~chatplayer("<p,neutral>What does that involve?");
+    ~chatnpc("<p,neutral>Well, it's quite simple. We'll need someone who's motivated, capable and quick-thinking to light each of the fourteen beacons. Only when we've seen all fourteen beacons burning simultaneously will we know that we've succeeded.");
+    ~chatplayer("<p,neutral>That sounds like quite a challenge!");
+    ~chatnpc("<p,neutral>Oh, it is! Many of the other beacons are harder to light than these, and some are in some rather dangerous locations. The rewards, however, are great. King Roald is prepared to give generously in return for help and, of course, the most amazing award is...");
+    ~chatplayer("<p,neutral>Yes?");
+    ~chatnpc("<p,neutral>YOU GET TO SET MORE FIRES!");
+    ~chatplayer("<p,neutral>Ah, but of course.");
+    ~chatnpc("<p,neutral>What are you waiting for? Hurry back to King Roald and tell him that we've completed this first test of the beacon network! Then come back to me and we can talk about... SETTING SOME MORE FIRES! For the safety and security of Misthalin and Asgarnia, of course - it's a noble and selfless cause.");
+    ~chatplayer("<p,neutral>Of course.");
+}

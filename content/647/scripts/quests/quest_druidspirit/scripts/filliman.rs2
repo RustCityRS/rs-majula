@@ -120,6 +120,9 @@ if(%druidspirit < ^druidspirit_full_transform) {
     mes("This spirit seems to be occupied with other-worldly matters.");
     return;
 }
+if(%fairy_farmers_quest = ^fairytale1_items_named) {
+    @fairytale1_enchant_secateurs;
+}
 if(%druidspirit = ^druidspirit_complete) {
     mes("This spirit seems to be busy.");
     return;

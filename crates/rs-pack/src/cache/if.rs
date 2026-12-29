@@ -124,7 +124,7 @@ pub struct IfTypeRaw {
     pub overlay: bool,
     #[cfg(since_530)]
     pub version: u8,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     pub if1: bool,
     pub com_type: IfComponentType,
     pub com_name: Option<Box<str>>,
@@ -160,7 +160,7 @@ pub struct IfTypeRaw {
     pub children: Vec<(u16, i16, i16)>,
     #[cfg(since_530)]
     pub no_click_through: bool,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     pub unknown_1: (u16, u8),
     pub draggable: bool,
     pub operable: bool,
@@ -258,7 +258,7 @@ pub struct IfTypeRaw {
     pub op_cursor_count: u8,
     #[cfg(since_530)]
     pub op_cursors: Vec<(u8, TypeId)>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub pause_text: String,
     #[cfg(since_530)]
     pub drag_deadzone: u8,
@@ -306,7 +306,7 @@ impl IfTypeRaw {
             line_width: 1,
             ..Self::default()
         };
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         if buf.data[buf.pos] != u8::MAX {
             com.decode_if1(buf);
             return com;
@@ -443,7 +443,7 @@ impl IfTypeRaw {
                     com.text_valign = buf.g1();
                     com.shadowed = buf.g1() == 1;
                     com.colour = buf.g4s();
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     {
                         com.trans = buf.g1();
                     }
@@ -471,7 +471,7 @@ impl IfTypeRaw {
                     com.graphic_shadow = buf.g4s();
                     com.vflip = buf.g1() == 1;
                     com.hflip = buf.g1() == 1;
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     {
                         com.colour = buf.g4s();
                     }
@@ -561,7 +561,7 @@ impl IfTypeRaw {
             }
             #[cfg(since_530)]
             IfComponentType::Inv | IfComponentType::InvText => {}
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             IfComponentType::Unknown1 | IfComponentType::Unknown8 => {}
         }
         #[cfg(before_530)]
@@ -618,7 +618,7 @@ impl IfTypeRaw {
             com.op_cursors = (0..com.op_cursor_count.min(2))
                 .map(|_| (buf.g1(), TypeId::new(buf.g2())))
                 .collect();
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             {
                 com.pause_text = buf.gjstr(STRING_TERMINATOR);
             }
@@ -652,7 +652,7 @@ impl IfTypeRaw {
         com
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     fn decode_if1(&mut self, buf: &mut Packet) {
         self.if1 = true;
         self.com_type = IfComponentType::try_from(buf.g1()).unwrap();
@@ -851,11 +851,11 @@ pub const fn hook_transmit_list(hook: usize) -> Option<(usize, &'static str)> {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 pub const COMPARATORS: [&str; 4] = ["eq", "lt", "gt", "neq"];
 
 /// An if1 script op's name and its operands, by op number from 1.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 pub const SCRIPT_OPS: [(&str, &[&str]); 20] = [
     ("stat_level", &["stat"]),
     ("stat_base_level", &["stat"]),

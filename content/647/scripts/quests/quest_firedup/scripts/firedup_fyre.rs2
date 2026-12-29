@@ -1,0 +1,40 @@
+// Squire Fyre (firedup_tender2), tender of the second beacon. Lines are T's.
+// No source found: Fyre's talk outside stages 30-80 (before the quest, after it); she gives her
+// first-talk menu.
+[opnpc1,firedup_tender2] @firedup_fyre;
+
+[label,firedup_fyre]
+if (%firedup_quest >= ^firedup_lit_second & %firedup_quest <= ^firedup_topped_up) {
+    ~chatplayer("<p,neutral>The beacon is lit!");
+    ~chatnpc("<p,neutral>And doesn't it look fantastic? Ah, I could gaze into such beautiful flames for hours; too bad I have to keep an eye on the horizon as well. But I'm keeping you too long - you should report back to Blaze to make sure he can see the beacon clearly.");
+    ~chatplayer("<p,neutral>I will, thanks.");
+    return;
+}
+if (%firedup_quest = ^firedup_reported) {
+    ~chatplayer("<p,neutral>Just to let you know, Blaze can see the beacon clearly - all's well.");
+    ~chatnpc("<p,neutral>Wonderful news! King Roald must be so pleased.");
+    ~chatplayer("<p,neutral>Well, I haven't exactly filled him in yet.");
+    ~chatnpc("<p,neutral>Oh, but you shouldn't delay! King Roald has so many sleepless nights about the security of Misthalin and he'll be very keen to hear that everything is working smoothly.");
+    ~chatplayer("<p,neutral>Yes. I suppose I should pay him a visit.");
+    return;
+}
+~chatplayer("<p,neutral>Hi there. I'm helping Blaze and King Roald test the beacon network. Can you see it from here? Blaze said you have pretty sharp eyes.");
+~chatnpc("<p,neutral>Of course I can see it. I haven't spent my entire life practicing my seeing skills for nothing! I'm happy to report that the fire near Blaze is burning brightly.");
+~chatplayer("<p,neutral>Terrific! Blaze has asked me to light this fire as well, so he can see how things look from his vantage point.");
+~chatnpc("<p,neutral>Be my guest!");
+if (%firedup_quest = ^firedup_to_fyre) {
+    ~firedup_set_progress(^firedup_met_fyre);
+}
+switch_int (~p_choice3("How do I light the beacon?", 1, "I don't suppose you have some logs I could have?", 2, "Okay, thanks.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>How do I light the beacon?");
+        ~chatnpc("<p,neutral>Well, remember that there are three things that are needed to start a fire: oxygen, a fuel source and heat. Your aim is to subject a flammable material to enough oxygen and heat to begin the complex chemical reaction that we call combustion. Well, in practical terms, means piling twenty logs of the same type on the beacong and igniting 'em with a tinderbox.");
+        ~chatplayer("<p,neutral>Does it matter what type of logs I use?");
+        ~chatnpc("<p,neutral>Good question! Once you become more experienced at tending the beacons, you'll find that higher-level logs burn for a longer time. However, for the purpose of this training, it doesn't make any difference at all - you might as well use normal logs.");
+    case 2 :
+        ~chatplayer("<p,neutral>I don't suppose you have some logs I could have?");
+        ~chatnpc("<p,neutral>I'm afraid I don't have any spare; all my logs are for official use only.");
+        ~chatplayer("<p,neutral>Ah, well, it never hurts to ask.");
+    case 3 :
+        ~chatplayer("<p,neutral>Okay, thanks.");
+}

@@ -9,7 +9,7 @@ pub struct FluType {
     pub material: Option<TypeId>,
     pub texture_scale: u16,
     pub op4: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub op5: bool,
 }
 
@@ -23,7 +23,7 @@ impl CacheType for FluType {
             material: None,
             texture_scale: 128,
             op4: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             op5: false,
         }
     }
@@ -34,7 +34,7 @@ impl CacheType for FluType {
             2 => self.material = read_optional_id(buf),
             3 => self.texture_scale = buf.g2(),
             4 => self.op4 = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             5 => self.op5 = true,
             _ => crate::unknown_opcode!("flu", code),
         }

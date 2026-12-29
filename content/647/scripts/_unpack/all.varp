@@ -364,10 +364,10 @@ scope=perm
 scope=perm
 
 // 74
-[crate_rum]
-// Server-only (cache 786 does not transmit it and no clientscript reads it), so 289's
-// varp lives here instead of a new id above the cache's range.
-// Pirate's Treasure: 1 = rum in Luthas's crate, 2 = in Wydin's store (289's id 74).
+[coal_truck]
+// Coal held in the coal truck at the mining site west of McGrubor's Wood (289's name). The
+// client reads it: loc coal_truck's multivar picks how full the truck looks.
+transmit=yes
 scope=perm
 
 // 75
@@ -600,7 +600,8 @@ transmit=yes
 scope=perm
 
 // 117
-[varplayer_117]
+[zq_map_mechanisms]
+scope=perm
 
 // 118
 [shop]
@@ -694,7 +695,7 @@ scope=perm
 // npc's var gravestone_died holds too (gravestone.rs2).
 
 // 137
-[varplayer_137]
+[zq_rash_timer]
 
 // 138
 [varplayer_138]
@@ -1865,13 +1866,15 @@ scope=perm
 // 394
 [slayer_count]
 transmit=yes
+scope=perm
+protect=no
 
 // 395
-[waterfall_golrie_and_puzzle]
-// 289's waterfall_golrie_and_puzzle (varp 66 there). 647's varp 66 is taken (the starter
-// weapons' count, drop tables/starter_weapons.rs2), so it sits on 395: cache 786 does not
-// transmit varp 395, 289 has no varp of that id, and no 647 content read it.
+[slayer_target]
+// The slayer task as enum_1563's id; the client reads varp 395 into that enum.
+transmit=yes
 scope=perm
+protect=no
 
 // 396
 [waa_varbits]
@@ -1889,10 +1892,12 @@ scope=perm
 // 399
 [fenk_quest]
 transmit=yes
+scope=perm
 
 // 400
 [fenk_flags]
 transmit=yes
+scope=perm
 
 // 401
 [demon_slayer_bones]
@@ -1924,6 +1929,7 @@ scope=perm
 // 408
 [ahoy_varbits_1]
 transmit=yes
+scope=perm
 
 // 409
 [cookquest_flour]
@@ -1963,6 +1969,7 @@ transmit=yes
 
 // 417
 [onesmallfavourmulti]
+scope=perm
 
 // 418
 [skill_creation_saved]
@@ -1987,6 +1994,7 @@ scope=perm
 // 423
 [mdaughter_var]
 transmit=yes
+scope=perm
 
 // 424
 [varplayer_424]
@@ -2021,6 +2029,7 @@ transmit=yes
 // 433
 [dwarfrock_main]
 transmit=yes
+scope=perm
 
 // 434
 [varplayer_434]
@@ -2028,9 +2037,11 @@ transmit=yes
 // 435
 [main_feud_var]
 transmit=yes
+scope=perm
 
 // 436
 [feud_var_multi]
+scope=perm
 
 // 437
 [golem_quest]
@@ -2046,6 +2057,7 @@ transmit=yes
 // 440
 [deserttreasuremain]
 transmit=yes
+scope=perm
 
 // 441
 [deserttreasurevarbit]
@@ -2055,6 +2067,7 @@ transmit=yes
 
 // 443
 [ics_little_multi]
+scope=perm
 
 // 444
 [varplayer_444]
@@ -2062,9 +2075,11 @@ transmit=yes
 // 445
 [main_ics_var]
 transmit=yes
+scope=perm
 
 // 446
 [ics_little_multi_extra]
+scope=perm
 
 // 447
 [varplayer_447]
@@ -2080,6 +2095,7 @@ scope=perm
 // 449
 [tog_minigame]
 transmit=yes
+scope=perm
 
 // 450
 [tog_xp_before_return]
@@ -2102,6 +2118,7 @@ transmit=yes
 // 455
 [zombie_ogre]
 transmit=yes
+scope=perm
 
 // 456
 [varplayer_456]
@@ -2144,6 +2161,7 @@ protect=no
 // 465
 [lost_tribe]
 transmit=yes
+scope=perm
 
 // 466
 [cutscene_var]
@@ -2263,37 +2281,56 @@ transmit=yes
 
 // 502
 [farming_varp_1]
+scope=perm
+transmit=yes
 
 // 503
 [farming_varp_2]
+scope=perm
+transmit=yes
 
 // 504
 [farming_varp_3]
+scope=perm
+transmit=yes
 
 // 505
 [farming_varp_4]
+scope=perm
+transmit=yes
 
 // 506
 [farming_varp_5]
+scope=perm
+transmit=yes
 
 // 507
 [farming_varp_6]
+scope=perm
 transmit=yes
 
 // 508
 [farming_varp_7]
+scope=perm
+transmit=yes
 
 // 509
 [farming_varp_8]
+scope=perm
+transmit=yes
 
 // 510
 [farming_varp_9]
+scope=perm
+transmit=yes
 
 // 511
 [varplayer_511]
 
 // 512
 [farming_varp_11]
+scope=perm
+transmit=yes
 
 // 513
 [varplayer_513]
@@ -2303,6 +2340,8 @@ transmit=yes
 
 // 515
 [farming_varp_14]
+scope=perm
+transmit=yes
 
 // 516
 [varplayer_516]
@@ -2483,6 +2522,7 @@ transmit=yes
 // 568
 [twocats_varbit]
 transmit=yes
+scope=perm
 
 // 569
 [cat_name]
@@ -2494,9 +2534,11 @@ transmit=yes
 // 571
 [quest_wanted]
 transmit=yes
+scope=perm
 
 // 572
 [quest_wanted2]
+scope=perm
 
 // 573
 [varplayer_573]
@@ -2584,11 +2626,13 @@ protect=no
 [desert]
 
 // 600
-[varplayer_600]
+[rum_deal_quest]
 transmit=yes
+scope=perm
 
 // 601
 [deal_var]
+scope=perm
 
 // 602
 [agrith_quest_varp]
@@ -2600,6 +2644,7 @@ transmit=yes
 // 604
 [makinghistory]
 transmit=yes
+scope=perm
 
 // 605
 [varplayer_605]
@@ -2610,12 +2655,14 @@ transmit=yes
 // 607
 [main_ratcatch_var]
 transmit=yes
+scope=perm
 
 // 608
 [varplayer_608]
 
 // 609
 [ratcatch_var_multi]
+scope=perm
 
 // 610
 [ratcatch_var_temp1]
@@ -2634,11 +2681,13 @@ transmit=yes
 
 // 615
 [farming_tools]
+scope=perm
 transmit=yes
 
 // 616
 [elid_main]
 transmit=yes
+scope=perm
 
 // 617
 [champions_defeated]
@@ -2661,6 +2710,7 @@ transmit=yes
 // 622
 [devious_base]
 transmit=yes
+scope=perm
 
 // 623
 [win05_var]
@@ -2703,9 +2753,11 @@ transmit=yes
 // 635
 [handsand]
 transmit=yes
+scope=perm
 
 // 636
 [handsand_transmit]
+scope=perm
 
 // 637
 [varplayer_637]
@@ -2724,12 +2776,14 @@ transmit=yes
 // 641
 [enakh_quest_expositbits]
 transmit=yes
+scope=perm
 
 // 642
 [enakh_multivarbits]
 
 // 643
 [enakh_varbits]
+scope=perm
 
 // 644
 [boardgames_runesquares_va]
@@ -2773,15 +2827,19 @@ transmit=yes
 // 655
 [varplayer_655]
 transmit=yes
+scope=perm
 
 // 656
 [fever_cannon_var]
+scope=perm
 
 // 657
 [fever_extra_var]
+scope=perm
 
 // 658
 [fever_storage_var]
+scope=perm
 
 // 659
 [varplayer_659]
@@ -2833,6 +2891,7 @@ transmit=yes
 // 671
 [fairytale_multi]
 transmit=yes
+scope=perm
 
 // 672
 [varplayer_672]
@@ -2855,24 +2914,29 @@ transmit=yes
 // 678
 [varplayer_678]
 transmit=yes
+scope=perm
 
 // 679
 [varplayer_679]
+scope=perm
 transmit=yes
 
 // 680
 [hundred_dave]
 transmit=yes
+scope=perm
 
 // 681
 [hundred_dwarf]
 transmit=yes
+scope=perm
 
 // 682
 [varplayer_682]
 
 // 683
 [varplayer_683]
+scope=perm
 transmit=yes
 
 // 684
@@ -2945,10 +3009,12 @@ transmit=yes
 
 // 704
 [myreque_2_main_var]
+scope=perm
 
 // 705
 [myreque2_multivar]
 transmit=yes
+scope=perm
 
 // 706
 [varplayer_706]
@@ -2962,15 +3028,19 @@ transmit=yes
 // 709
 [soulbane]
 transmit=yes
+scope=perm
 
 // 710
 [soulbane2]
+scope=perm
 
 // 711
 [soulbane_unprotected]
+scope=perm
 
 // 712
 [soulbane_unprotected2]
+scope=perm
 
 // 713
 [varplayer_713]
@@ -2978,12 +3048,15 @@ transmit=yes
 // 714
 [rag_quest]
 transmit=yes
+scope=perm
 
 // 715
 [varplayer_715]
+scope=perm
 
 // 716
 [rag_bone_2]
+scope=perm
 
 // 717
 [varplayer_717]
@@ -3038,9 +3111,11 @@ transmit=yes
 // 730
 [royal_questvarbits]
 transmit=yes
+scope=perm
 
 // 731
 [royal_varbits]
+scope=perm
 
 // 732
 [varplayer_732]
@@ -3237,6 +3312,7 @@ transmit=yes
 // 794
 [dttd_base]
 transmit=yes
+scope=perm
 
 // 795
 [varplayer_795]
@@ -3290,6 +3366,7 @@ transmit=yes
 // 810
 [queencure_multi]
 transmit=yes
+scope=perm
 
 // 811
 [varplayer_811]
@@ -3333,27 +3410,34 @@ transmit=yes
 // 823
 [lunar_quest]
 transmit=yes
+scope=perm
 
 // 824
 [lunar_quest1]
+scope=perm
 
 // 825
 [lunar_quest2]
+scope=perm
 
 // 826
 [lunar_quest3]
+scope=perm
 
 // 827
 [lunar_quest4]
+scope=perm
 
 // 828
 [lunar_quest5]
+scope=perm
 
 // 829
 [varplayer_829]
 
 // 830
 [farming_varp_16]
+scope=perm
 
 // 831
 [varplayer_831]
@@ -3399,10 +3483,12 @@ transmit=yes
 // 844
 [eyeglo_var1]
 transmit=yes
+scope=perm
 
 // 845
 [eyeglo_var2]
 transmit=yes
+scope=perm
 
 // 846
 [varplayer_846]
@@ -3484,9 +3570,11 @@ transmit=yes
 // 869
 [myreque_3_main_var]
 transmit=yes
+scope=perm
 
 // 870
 [myreque3_multivar]
+scope=perm
 
 // 871
 [varplayer_871]
@@ -3501,6 +3589,7 @@ clientcode=10
 // 874
 [quest_slug2]
 transmit=yes
+scope=perm
 
 // 875
 [varplayer_875]
@@ -3568,9 +3657,11 @@ transmit=yes
 // 896
 [elemental_quest_2_bits]
 transmit=yes
+scope=perm
 
 // 897
 [elemental_quest_2_bits_2]
+scope=perm
 
 // 898
 [elemental_quest_2_temp]
@@ -3600,6 +3691,7 @@ transmit=yes
 // 905
 [myarm_quest]
 transmit=yes
+scope=perm
 
 // 906
 [musicmulti_15]
@@ -3609,6 +3701,7 @@ protect=no
 
 // 907
 [tourtrap_qip_var]
+scope=perm
 
 // 908
 [varplayer_908]
@@ -3625,6 +3718,7 @@ protect=no
 // 912
 [zep_var]
 transmit=yes
+scope=perm
 
 // 913
 [zep_if_var]
@@ -3693,9 +3787,11 @@ transmit=yes
 // 934
 [eaglepeak]
 transmit=yes
+scope=perm
 
 // 935
 [eaglepeak2]
+scope=perm
 
 // 936
 [watchtower_rework_var]
@@ -3709,6 +3805,7 @@ transmit=yes
 // 939
 [anma_base_1]
 transmit=yes
+scope=perm
 
 // 940
 [varplayer_940]
@@ -3789,6 +3886,7 @@ transmit=yes
 // 964
 [contact_master]
 transmit=yes
+scope=perm
 
 // 965
 [skill_guide_v2]
@@ -3804,16 +3902,20 @@ protect=no
 // 968
 [peng_var]
 transmit=yes
+scope=perm
 
 // 969
 [peng_var2]
+scope=perm
 
 // 970
 [fris_r1]
 transmit=yes
+scope=perm
 
 // 971
 [fris_r2]
+scope=perm
 
 // 972
 [varplayer_972]
@@ -3883,6 +3985,7 @@ transmit=yes
 // 992
 [surok_main]
 transmit=yes
+scope=perm
 
 // 993
 [varplayer_993]
@@ -3890,16 +3993,20 @@ transmit=yes
 // 994
 [olaf_var]
 transmit=yes
+scope=perm
 
 // 995
 [olaf_extra_var]
+scope=perm
 
 // 996
 [olaf2_extra_var]
+scope=perm
 
 // 997
 [slice_base]
 transmit=yes
+scope=perm
 
 // 998
 [varplayer_998]
@@ -3985,9 +4092,11 @@ transmit=yes
 // 1016
 [grim_main]
 transmit=yes
+scope=perm
 
 // 1017
 [grim_second]
+scope=perm
 
 // 1018
 [ii_player]
@@ -4149,6 +4258,7 @@ transmit=yes
 // 1063
 [pog_var1]
 transmit=yes
+scope=perm
 
 // 1064
 [pog_var2]
@@ -4204,6 +4314,7 @@ transmit=yes
 // 1077
 [roots]
 transmit=yes
+scope=perm
 
 // 1078
 [varplayer_1078]
@@ -4527,6 +4638,7 @@ transmit=yes
 // 1165
 [scab_1]
 transmit=yes
+scope=perm
 
 // 1166
 [varplayer_1166]
@@ -4623,6 +4735,7 @@ transmit=yes
 // 1190
 [catcon_1]
 transmit=yes
+scope=perm
 
 // 1191
 [catcon_2]
@@ -4635,6 +4748,7 @@ transmit=yes
 // 1193
 [catcon_4]
 transmit=yes
+scope=perm
 
 // 1194
 [varplayer_1194]
@@ -4644,7 +4758,11 @@ transmit=yes
 transmit=yes
 
 // 1196
+// where the player took a tool leprechaun's teleport to Vinesweeper from: the varp
+// 2011 kept that in is not known, and nothing else uses this one
 [varplayer_1196]
+scope=perm
+type=coord
 
 // 1197
 [varplayer_1197]
@@ -4675,6 +4793,7 @@ protect=no
 // 1204
 [ken_var1]
 transmit=yes
+scope=perm
 
 // 1205
 [easter08_shared1]
@@ -4743,6 +4862,7 @@ transmit=yes
 // 1225
 [icemt_base]
 transmit=yes
+scope=perm
 
 // 1226
 [varplayer_1226]
@@ -4769,6 +4889,7 @@ transmit=yes
 // 1232
 [smki_1]
 transmit=yes
+scope=perm
 
 // 1233
 [varplayer_1233]
@@ -4782,15 +4903,18 @@ transmit=yes
 // 1236
 [rocko_var_1]
 transmit=yes
+scope=perm
 
 // 1237
 [rocko_var_2]
+scope=perm
 
 // 1238
 [varplayer_1238]
 
 // 1239
 [rocko_harry_hand_varp]
+scope=perm
 
 // 1240
 [varplayer_1240]
@@ -4922,6 +5046,7 @@ transmit=yes
 // 1271
 [sum1_var1]
 transmit=yes
+scope=perm
 
 // 1272
 [sum1_var2]
@@ -4959,10 +5084,12 @@ transmit=yes
 // 1282
 [firedup_1]
 transmit=yes
+scope=perm
 
 // 1283
 [firedup_2]
 transmit=yes
+scope=perm
 
 // 1284
 [varplayer_1284]
@@ -4975,6 +5102,7 @@ transmit=yes
 
 // 1287
 [firedup_6]
+scope=perm
 
 // 1288
 [firedup_7]
@@ -5051,6 +5179,7 @@ transmit=yes
 // 1311
 [zemo_base1]
 transmit=yes
+scope=perm
 
 // 1312
 [zemo_base2]
@@ -5101,10 +5230,12 @@ transmit=yes
 // 1327
 [swept1]
 transmit=yes
+scope=perm
 
 // 1328
 [swept2]
 transmit=yes
+scope=perm
 
 // 1329
 [varplayer_1329]
@@ -5193,12 +5324,14 @@ transmit=yes
 
 // 1355
 [arena_var2]
+scope=perm
 
 // 1356
 [varplayer_1356]
 
 // 1357
 [varplayer_1357]
+scope=perm
 transmit=yes
 
 // 1358
@@ -5245,6 +5378,7 @@ protect=no
 // 1365
 [motwl_xmas08]
 transmit=yes
+scope=perm
 
 // 1366
 [motwl_temp]
@@ -5262,9 +5396,11 @@ transmit=yes
 // 1370
 [phoenix_main_var]
 transmit=yes
+scope=perm
 
 // 1371
 [phoenix_dungeon_var]
+scope=perm
 
 // 1372
 [varplayer_1372]
@@ -5338,9 +5474,11 @@ transmit=yes
 // 1390
 [chosen_base]
 transmit=yes
+scope=perm
 
 // 1391
 [chosen_bits]
+scope=perm
 
 // 1392
 [varplayer_1392]
@@ -5400,9 +5538,11 @@ transmit=yes
 // 1407
 [mah1_perm1]
 transmit=yes
+scope=perm
 
 // 1408
 [mah1_perm2]
+scope=perm
 
 // 1409
 [varplayer_1409]
@@ -5633,6 +5773,7 @@ transmit=yes
 // 1475
 [mah3_base1]
 transmit=yes
+scope=perm
 
 // 1476
 [mah3_temp1]
@@ -5718,6 +5859,7 @@ scope=temp
 // 1498
 [ra3_base]
 transmit=yes
+scope=perm
 
 // 1499
 [varplayer_1499]
@@ -5977,15 +6119,19 @@ transmit=yes
 // 1577
 [mah4_base1]
 transmit=yes
+scope=perm
 
 // 1578
 [mah4_base2]
+scope=perm
 
 // 1579
 [mah4_base3]
+scope=perm
 
 // 1580
 [mah4_base4]
+scope=perm
 
 // 1581
 [varplayer_1581]
@@ -6046,6 +6192,7 @@ protect=no
 
 // 1597
 [xmas09_mastervar]
+scope=perm
 transmit=yes
 
 // 1598
@@ -6218,6 +6365,7 @@ scope=perm
 // 1646
 [lumbcat_base]
 transmit=yes
+scope=perm
 
 // 1647
 [lumbcat_in_quest_for_client]
@@ -6637,12 +6785,15 @@ transmit=yes
 // 1811
 [thigui_main]
 transmit=yes
+scope=perm
 
 // 1812
 [thigui_values]
+scope=perm
 
 // 1813
 [thigui_hanky]
+scope=perm
 
 // 1814
 [varplayer_1814]
@@ -6742,6 +6893,7 @@ transmit=yes
 // 1844
 [vkq1_varp1]
 transmit=yes
+scope=perm
 
 // 1845
 [vkq1_varp_temp1]
@@ -6963,6 +7115,7 @@ transmit=yes
 // 1906
 [vkq3_varp1]
 transmit=yes
+scope=perm
 
 // 1907
 [vkq3_puzzles]
@@ -7053,6 +7206,7 @@ transmit=yes
 
 // 1935
 [varplayer_1935]
+scope=perm
 transmit=yes
 
 // 1936
@@ -7420,13 +7574,18 @@ transmit=yes
 
 // 2032
 [xmas10_base]
+scope=perm
+transmit=yes
 
 // 2033
 [varplayer_2033]
+protect=no
+scope=perm
 transmit=yes
 
 // 2034
 [xmas10_temp]
+protect=no
 transmit=yes
 
 // 2035
@@ -7434,6 +7593,8 @@ transmit=yes
 
 // 2036
 [varplayer_2036]
+transmit=yes
+protect=no
 
 // 2037
 [ra4_base]
@@ -7468,6 +7629,7 @@ transmit=yes
 // 2046
 [glo3_var1]
 transmit=yes
+scope=perm
 
 // 2047
 [glo3_var2]
@@ -7606,6 +7768,7 @@ transmit=yes
 
 // 2087
 [lunarfm_main3]
+scope=perm
 
 // 2088
 [lunarfm_main4]
@@ -7622,7 +7785,6 @@ transmit=yes
 [varplayer_2091]
 
 // 2092
-[varplayer_2092]
 
 // 2093
 [clan_custom_motif_base_varp]
@@ -7765,13 +7927,21 @@ transmit=yes
 transmit=yes
 
 // 2129
-[varplayer_2129]
+[crate_rum]
+// Server-only. Varp 74 is the coal truck's (loc coal_truck's multivar), so this moved here;
+// login moves a saved value (areas/area_seers/scripts/coal_trucks.rs2).
+// Pirate's Treasure: 1 = rum in Luthas's crate, 2 = in Wydin's store (289's id 74).
+scope=perm
 
 // 2130
-[varplayer_2130]
+[coal_truck_moved]
+// 1 once a value saved in varp 74 as crate_rum has been moved to its new id.
+scope=perm
 
 // 2131
-[varplayer_2131]
+[thigui_dummy_line]
+// Buyers and Cellars: which of Darren's lines comes next while he teaches at the dummy, 0
+// when he is not. Server-side: cache 786 leaves varp 2131 empty.
 
 // 2132
 [clan_custom_vote_numbers_varp]
@@ -7786,14 +7956,18 @@ transmit=yes
 transmit=yes
 
 // 2135
-[varplayer_2135]
+[coal_truck_bank_day]
+// date_runeday of coal_truck_banked.
+scope=perm
 
 // 2136
 [varplayer_2136]
 transmit=yes
 
 // 2137
-[varplayer_2137]
+[coal_truck_banked]
+// Coal the elite Seers' headband has sent to the bank that day.
+scope=perm
 
 // 2138
 [clan_keyword_main1_varp]
@@ -7822,16 +7996,25 @@ transmit=yes
 [varplayer_2144]
 
 // 2145
-[varplayer_2145]
+[waterfall_golrie_and_puzzle]
+// 289's waterfall_golrie_and_puzzle (varp 66 there). 647's varp 66 is taken (the starter
+// weapons' count, drop tables/starter_weapons.rs2), and 395 is the client's slayer task, so it
+// sits on 2145, which nothing else uses. ~slayer_login moves values saved on 395.
+scope=perm
 
 // 2146
 [varplayer_2146]
 
 // 2147
-[varplayer_2147]
+[slayer_last_target]
+// The last task given, so the same task is not given twice running.
+scope=perm
+protect=no
 
 // 2148
-[varplayer_2148]
+[ahoy_flag_target]
+// Ghosts Ahoy: the three flag colours the mast showed, as a mask of the six dyes (our own, no source).
+type=int
 
 // 2149
 [clan_flag_varp]
@@ -7869,10 +8052,16 @@ scope=temp
 [varplayer_2156]
 
 // 2157
-[varplayer_2157]
+// Cache 786's varp 2157 has no fields and no script or varbit reads it: the date_minutes of
+// Bert's last daily sand (quest_handsand/bert.rs2). Server-side.
+[handsand_bert_daily]
+scope=perm
 
 // 2158
-[varplayer_2158]
+[ahoy_runedraw]
+// Ghosts Ahoy: the Rune-Draw hand (our own layout): bits 0-9 runes left in the bag, 10-15 the player's total,
+// 16-21 Robin's, 22-25 and 26-29 the runes each drew, 30 the last hand was lost.
+type=int
 
 // 2159
 [varplayer_2159]
@@ -7922,12 +8111,15 @@ scope=perm
 // 2169
 [easter11_base]
 transmit=yes
+scope=perm
 
 // 2170
 [varplayer_2170]
 
 // 2171
-[varplayer_2171]
+[ahoy_flag_dyed]
+// Ghosts Ahoy: the colours dyed onto the silk so far, same mask (our own, no source).
+type=int
 
 // 2172
 [varplayer_2172]
@@ -7952,13 +8144,20 @@ transmit=yes
 scope=perm
 
 // 2177
-[varplayer_2177]
+[ahoy_disguise]
+// Ghosts Ahoy: the bedsheet worn (our own, no source): 0 none, 1 plain sheet, 2 green sheet.
+type=int
 
 // 2178
-[varplayer_2178]
+[ahoy_last_villager]
+// Ghosts Ahoy: the ghost villager last asked for a signature (the wiki, 2011: asking the same one twice in a row).
+type=npc_uid
 
 // 2179
-[varplayer_2179]
+[ahoy_petition_given]
+// Ghosts Ahoy: Gravingas has handed out the petition form this session (our own, no source). It tells his first
+// talk from a lost form.
+type=int
 
 // 2180
 [uf_logout_tile]
@@ -8003,4 +8202,3 @@ type=string
 // 8
 [varplayer_2189]
 type=string
-

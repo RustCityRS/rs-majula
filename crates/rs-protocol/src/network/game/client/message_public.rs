@@ -12,9 +12,12 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 
 #[cfg_attr(before_530, client_prot(VarByte { min: 2 }, UserEvent))]
-#[cfg_attr(since_530, client_prot(VarByte { min: 3 }, UserEvent))]
+#[cfg_attr(any(rev = "530", since_647), client_prot(VarByte { min: 3 }, UserEvent))]
+#[cfg_attr(rev = "592", client_prot(VarByte { min: 4 }, UserEvent))]
 #[derive(Debug)]
 pub struct MessagePublic {
+    #[cfg(rev = "592")]
+    pub mode: u8,
     pub colour: u8,
     pub effect: u8,
     #[cfg(since_530)]
@@ -40,16 +43,20 @@ impl ClientProtMessage for MessagePublic {
 #[cfg(since_530)]
 impl ClientProtMessage for MessagePublic {
     fn validate(data: &[u8]) -> bool {
-        smart_end(data, 2).is_some()
+        smart_end(data, if cfg!(rev = "592") { 3 } else { 2 }).is_some()
     }
 
     fn decode(buf: &mut Packet, len: usize) -> Self {
+        #[cfg(rev = "592")]
+        let mode = buf.g1();
         let colour = buf.g1();
         let effect = buf.g1();
         let chars = buf.gsmart1or2() as u16;
         let bytes = buf.data[buf.pos..len].to_vec();
         buf.pos = len;
         MessagePublic {
+            #[cfg(rev = "592")]
+            mode,
             colour,
             effect,
             chars,
@@ -63,6 +70,8 @@ impl ClientProtEncode for MessagePublic {
     const PROT: ClientProt = ClientProt::MessagePublic;
 
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        buf.p1(self.mode);
         buf.p1(self.colour);
         buf.p1(self.effect);
         buf.psmart1or2(self.chars as i32);
