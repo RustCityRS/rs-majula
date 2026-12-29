@@ -190,7 +190,6 @@ fn use_on(engine: &mut Engine, client: &mut HarnessClient, item: &str, at: Patch
 fn case(body: impl FnOnce(&mut Engine) + Send + 'static) {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(move |engine| {
-        let _ = tracing_subscriber::fmt().try_init();
         let errors = counters::get(&COUNTERS.script_errors);
         body(engine);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
@@ -351,13 +350,11 @@ fn a_haystack_fills_a_sack() {
     case(|engine| {
         // A hay bale south of Falador (l47_51.jm2, 0 6 32).
         let (x, z, id) = (3014, 3296, loc(engine, "hay_bale"));
-        let stack: Patch = ("hay_bale", (x, z), (x - 1, z), "");
+        let stack: Patch = ("hay_bale", (x, z), (x, z - 1), "");
         let mut client = farmer(engine, "stuffer", stack, 0, &[("sack_empty", 1)]);
         let sack = obj(engine, "sack_empty");
         client.op_loc_t(x, z, id, BACKPACK, 0, sack);
         run(engine, &mut client, 20);
-        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
-        eprintln!("DEBUG stuffer at {} {}", at.x(), at.z());
         assert_eq!(held(engine, &client, "scarecrow_torso"), 1);
         assert_eq!(held(engine, &client, "sack_empty"), 0);
     });
