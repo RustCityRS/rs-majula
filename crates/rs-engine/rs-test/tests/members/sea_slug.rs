@@ -739,6 +739,7 @@ fn the_whole_quest_plays_through() {
         );
         leg(engine, &client, "glass");
         take(engine, &mut client, "broken_glass", GLASS);
+        leg(engine, &client, "glass taken");
         open_door(engine, &mut client, BAILEY_DOOR, false);
         leg(engine, &client, "sticks");
         take(engine, &mut client, "damp_sticks", STICKS);
@@ -821,10 +822,18 @@ fn the_whole_quest_plays_through() {
 /// Names the leg of the path being walked, with where the player is.
 fn leg(engine: &Engine, client: &HarnessClient, name: &str) {
     let at = engine.harness_player(client.pid).map(|p| {
-        (
-            p.pathing.coord.x(),
-            p.pathing.coord.z(),
-            p.pathing.coord.y(),
+        let c = p.pathing.coord;
+        format!(
+            "({}, {}, {}) heard {:?} acted {:?} dropped {} leaving {} {} {}",
+            c.x(),
+            c.z(),
+            c.y(),
+            p.last_response,
+            p.last_active,
+            p.disconnected_at.is_some(),
+            p.logout_requested,
+            p.logout_idle_requested,
+            p.logout_sent,
         )
     });
     let _ = writeln!(std::io::stdout(), "test leg {name}: {at:?}");
