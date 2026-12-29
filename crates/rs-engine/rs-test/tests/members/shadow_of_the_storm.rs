@@ -1137,7 +1137,8 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
 
 /// Takes the weapon off from the worn tab and reads the dialogue that follows.
 fn unequip_sword(engine: &mut Engine, client: &mut HarnessClient) -> rs_test::talk::Conversation {
-    press(engine, client, "wornitems:rhand");
+    // No settle before converse: it reads the message's packets itself.
+    client.if_button(1, com("wornitems:rhand"), 0xFFFF, TypeId::NULL);
     let said = converse(engine, client, &[], 10);
     settle(engine, client, 2);
     said
