@@ -1,0 +1,112 @@
+// The eight bones, in the order of the Odd Old Man's list (transcript "The List", wiki
+// "Transcript:Rag and Bone Man" rev 12167455, 2014-12-26): goblin, bear, big frog, ram, unicorn,
+// monkey, giant rat, giant bat. Cache 786 holds one "given" flag per bone in varp 715
+// (varplayerbit_6308, 2456 to 2462); which flag is which bone is not sourced, this order is ours.
+[proc,rag_bone_given](int $i)(int)
+switch_int ($i) {
+    case 0 : return(%varplayerbit_6308);
+    case 1 : return(%varplayerbit_2456);
+    case 2 : return(%varplayerbit_2457);
+    case 3 : return(%varplayerbit_2458);
+    case 4 : return(%varplayerbit_2459);
+    case 5 : return(%varplayerbit_2460);
+    case 6 : return(%varplayerbit_2461);
+    case 7 : return(%varplayerbit_2462);
+}
+return(0);
+
+[proc,rag_bone_set_given](int $i)
+switch_int ($i) {
+    case 0 : %varplayerbit_6308 = 1;
+    case 1 : %varplayerbit_2456 = 1;
+    case 2 : %varplayerbit_2457 = 1;
+    case 3 : %varplayerbit_2458 = 1;
+    case 4 : %varplayerbit_2459 = 1;
+    case 5 : %varplayerbit_2460 = 1;
+    case 6 : %varplayerbit_2461 = 1;
+    case 7 : %varplayerbit_2462 = 1;
+}
+
+[proc,rag_bone_raw](int $i)(obj)
+switch_int ($i) {
+    case 0 : return(rag_goblin_bone);
+    case 1 : return(rag_bear_bone);
+    case 2 : return(rag_medium_frog_bone);
+    case 3 : return(rag_ram_bone);
+    case 4 : return(rag_unicorn_bone);
+    case 5 : return(rag_monkey_bone);
+    case 6 : return(rag_giant_rat_bone);
+    case 7 : return(rag_giant_bat_bone);
+}
+return(null);
+
+[proc,rag_bone_potted](int $i)(obj)
+switch_int ($i) {
+    case 0 : return(rag_pot_goblin_bone);
+    case 1 : return(rag_pot_bear_bone);
+    case 2 : return(rag_pot_medium_frog_bone);
+    case 3 : return(rag_pot_ram_bone);
+    case 4 : return(rag_pot_unicorn_bone);
+    case 5 : return(rag_pot_monkey_bone);
+    case 6 : return(rag_pot_giant_rat_bone);
+    case 7 : return(rag_pot_giant_bat_bone);
+}
+return(null);
+
+[proc,rag_bone_polished](int $i)(obj)
+switch_int ($i) {
+    case 0 : return(rag_polished_goblin_bone);
+    case 1 : return(rag_polished_bear_bone);
+    case 2 : return(rag_polished_medium_frog_bone);
+    case 3 : return(rag_polished_ram_bone);
+    case 4 : return(rag_polished_unicorn_bone);
+    case 5 : return(rag_polished_monkey_bone);
+    case 6 : return(rag_polished_giant_rat_bone);
+    case 7 : return(rag_polished_giant_bat_bone);
+}
+return(null);
+
+// How many of the eight the Odd Old Man has been given.
+[proc,rag_bones_given]()(int)
+def_int $n = 0;
+def_int $i = 0;
+while ($i < 8) {
+    if (~rag_bone_given($i) = 1) {
+        $n = add($n, 1);
+    }
+    $i = add($i, 1);
+}
+return($n);
+
+// A killed monster's bone. Drop rates and which bear are not sourced: the bone is guaranteed
+// while the quest is started and that bone not yet handed in. Names are the wiki's drop tables
+// (2011 wiki Goblin skull, Bear ribs, Big frog leg).
+[proc,rag_bone_drop]
+if (%varplayerbit_6178 ! ^rag_started) {
+    return;
+}
+def_int $i = -1;
+if (compare(npc_name, "Goblin") = 0) {
+    $i = 0;
+} else if (compare(npc_name, "Black bear") = 0 | compare(npc_name, "Grizzly bear") = 0) {
+    $i = 1;
+} else if (compare(npc_name, "Big frog") = 0) {
+    $i = 2;
+} else if (compare(npc_name, "Ram") = 0) {
+    $i = 3;
+} else if (compare(npc_name, "Unicorn") = 0) {
+    $i = 4;
+} else if (compare(npc_name, "Monkey") = 0) {
+    $i = 5;
+} else if (compare(npc_name, "Giant rat") = 0) {
+    $i = 6;
+} else if (compare(npc_name, "Giant bat") = 0) {
+    $i = 7;
+}
+if ($i = -1) {
+    return;
+}
+if (~rag_bone_given($i) = 1) {
+    return;
+}
+obj_add(npc_coord, ~rag_bone_raw($i), 1, ^lootdrop_duration);

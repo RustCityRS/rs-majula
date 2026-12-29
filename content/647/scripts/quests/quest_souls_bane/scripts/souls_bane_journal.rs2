@@ -1,0 +1,8 @@
+// A Soul's Bane journal. No source gives the stage texts (cache 786 holds none; wiki oldid 517232 and its
+// transcript quote none), so only the title and the completion line show (For-Tyler list).
+[label,questlist_souls_bane]
+if (%soulbane_prog = ^souls_bane_complete) {
+    ~quest_journal("A Soul's Bane", "|@red@QUEST COMPLETE!");
+    return;
+}
+~quest_journal("A Soul's Bane", "");

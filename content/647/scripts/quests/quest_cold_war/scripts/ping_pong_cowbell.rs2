@@ -1,0 +1,127 @@
+// The penguin bards, the cowbell and the bongos. Lines: W = wiki oldid 6552410 (13 Nov 2012),
+// "Penguin Bards", "Follow your Aura" and "Cowbell Concert". Cache: npcs peng_ping, peng_pong
+// (op1 Talk-to), objs peng_cowbell, peng_bongos; the cowbell ops are the cache's: fat_cow op2,
+// fairy_fat_cow op4 and prized_dairy_cow op2 "Steal-cowbell".
+// No source found: the cutscene's camera (simplified to the lines), the Thieving level (15,
+// single source, wiki-quest).
+
+[opnpc1,peng_pong] @cold_war_bards;
+[opnpc1,peng_ping] @cold_war_bards;
+
+[label,cold_war_bards]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_bards) {
+    // No source found: a player outside the quest.
+    ~chatnpc("<p,neutral>Hey man, like, peace.");
+    return;
+}
+if (~cold_war_talk_gate = false) {
+    return;
+}
+switch_int (%peng_quest) {
+    case ^cold_war_bards : @cold_war_bards_first;
+    case ^cold_war_instruments : @cold_war_concert;
+    case default : ~chatnpc("<p,neutral>Hey man, like, peace.");
+}
+
+[label,cold_war_bards_first]
+~chatplayer("<p,neutral>You look like knowledgeable... penguins. What's through those doors at the end of this hall?");
+~chatnpc("<p,neutral>Hey man, don't stress. Those doors open new worlds, man. Like, new rooms too.");
+~chatplayer("<p,neutral>Yes, well, I would like to know what rooms.");
+~chatnpc("<p,neutral>Like, the War Room and stuff like that, dude. Wicked stuff. Too bad only 'the man' gets to go through.");
+~chatplayer("<p,neutral>Humans can go through?");
+~chatnpc("<p,neutral>No, man. He just means the authority. The MAN, you know?");
+~chatplayer("<p,neutral>Who are you? You don't really look like KGP agents.");
+~chatnpc("<p,neutral>Dude, we are bards. We sing of the glories of the common penguin. We are also supposed to record history, but man, it is so HIS story. Like, the MAN's story.");
+~chatplayer("<p,neutral>Penguins have bards?");
+~chatnpc("<p,neutral>Totally, dude. You want to hear one of our songs?");
+~chatplayer("<p,neutral>Sure, I haven't got anything to lose, except my eardrums.");
+~chatnpc("<p,neutral>Well, like, we can't play it in THIS now. Maybe at a later now. WE don't have any instruments to accompany our great song.");
+~chatplayer("<p,neutral>But this room is filled with instruments.");
+~chatnpc("<p,neutral>Yeah man, but they come from the south, where humans have thumbs to play them with. We don't have thumbs. Also, the Pescaling had our old ones confiscated for being too loud.");
+~chatplayer("<p,neutral>Way harsh, man.");
+~chatnpc("<p,neutral>But dude, I was reading, and there are instruments we could play. I read about one called bongos. They just need to be hit.");
+~chatnpc("<p,neutral>But we need two instruments, man, Like, to make it harmonious with the vibes.");
+~chatplayer("<p,neutral>What about a cowbell? You don't need thumbs for that.");
+~chatnpc("<p,neutral>Righteous man. So you'll get a cowbell and bongos for us and we'll rock out. We'll be so harmonious, no Pescallion could complain.");
+~chatplayer("<p,neutral>Wait, why am I getting these instruments?");
+~chatnpc("<p,neutral>Because your aura says you should.");
+~cold_war_set_progress(^cold_war_instruments);
+
+// The player is told to bring both instruments; Larry's hint is a talk on the iceberg
+// (cold_war_aura, larry.rs2). The stage after the bards' request.
+[label,cold_war_concert]
+~chatnpc("<p,neutral>Man, did you bring the instruments to us?");
+def_int $option = ~p_choice2("What did I need to get you?", 1, "Yes.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>What did I need to get you?");
+    ~chatnpc("<p,neutral>A cowbell and bongos, man.");
+    return;
+}
+~chatplayer("<p,neutral>Yes.");
+if (inv_total(inv, peng_cowbell) = 0 | inv_total(inv, peng_bongos) = 0) {
+    // No source found: the bards' reply to a player without both instruments.
+    ~chatnpc("<p,neutral>Dude, like, you don't have both. Bring a cowbell and bongos, man.");
+    return;
+}
+inv_del(inv, peng_cowbell, 1);
+inv_del(inv, peng_bongos, 1);
+~chatnpc("<p,neutral>Dude, good job on the instruments. Just let us set up and we'll get going.");
+~chatnpc("<p,neutral>And a 1 and a 2 and a 3...");
+~chatnpc("<p,neutral>Wait, wait. It needs more cowbell.");
+~chatnpc("<p,neutral>You're right, man. Let's try this again! There once was a Pescallion, who travelled in a galleon.");
+~chatnpc("<p,neutral>Our Pescallion went exploring and found this iceberg.");
+~chatnpc("<p,neutral>He travelled the world, until his toes curled.");
+~chatnpc("<p,neutral>Upon an iceberg he came, and our lives were never the same.");
+~chatnpc("<p,neutral>As an outpost it was approved, so here our people moved.");
+~chatnpc("<p,neutral>To grow and learn, though our hearts did yearn...");
+~chatnpc("<p,neutral>For the motherland.");
+~chatnpc("<p,neutral>Deep inside the 'berg lay a threat, but don't fret!");
+~chatnpc("<p,neutral>For Pescaling Pax trapped those monsters behind a gate, but let's hope they don't mate. Now we have no fear. But shed a small tear for the motherland.");
+~chatnpc("<p,angry>All right, that's enough racket! Shut those instruments up or I'm throwing you in solitary! I don't care if your vibes are harmonious!");
+~chatplayer("<p,neutral>Now might be a good time for me to slip out and get through those doors...");
+~cold_war_set_progress(^cold_war_war_room);
+
+// ---------------------------------------------------------------- the cowbell
+[oploc2,fat_cow] @cold_war_steal_cowbell;
+[oploc4,fairy_fat_cow] @cold_war_steal_cowbell;
+[oploc2,prized_dairy_cow] @cold_war_steal_cowbell;
+
+[label,cold_war_steal_cowbell]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_instruments | %peng_quest >= ^cold_war_war_room) {
+    // No source found: the message for a player not asked for a cowbell.
+    mes("You have no need of a cowbell.");
+    return;
+}
+if (inv_total(inv, peng_cowbell) > 0) {
+    mes("You already have a cowbell.");
+    return;
+}
+if (stat(thieving) < ^cold_war_req_thieving) {
+    mes("You need level 15 Thieving to steal the cowbell.");
+    return;
+}
+inv_add(inv, peng_cowbell, 1);
+mes("You steal the cowbell.");
+
+// ---------------------------------------------------------------- the bongos
+// 2011's: W (Larry): "Mahogany is good for bending, and then just use soft leather for the drum."
+// Hooked from the leather's use-on (skill_crafting/scripts/leather/leather.rs2) and the plank's.
+[opheldu,plank_mahogany]
+if (last_useitem = leather) {
+    @cold_war_make_bongos;
+}
+~displaymessage(^dm_default);
+
+[label,cold_war_make_bongos]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_instruments | %peng_quest >= ^cold_war_war_room) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, peng_bongos) > 0) {
+    mes("You already have bongos.");
+    return;
+}
+inv_del(inv, plank_mahogany, 1);
+inv_del(inv, leather, 1);
+inv_add(inv, peng_bongos, 1);
+mes("You make a set of bongos.");

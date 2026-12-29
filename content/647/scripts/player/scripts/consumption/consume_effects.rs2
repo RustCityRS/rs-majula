@@ -54,6 +54,7 @@ if (~uf_ate($consumable, %life_points > $hp_before) = true) {
 mes("You eat the <lowercase(oc_name($consumable))>.");
 if (%life_points > $hp_before) {
     mes("It heals some health.");
+    ~task_lumbridge_beginner(379);
 }
 
 // Adds life points to the granular pool (varbit %life_points), clamped to the

@@ -1,0 +1,84 @@
+// Sigmund's showdown. 2011's: wiki transcript "Damsel in Distress" and quest page: he changes the style he
+// protects against to the one the player attacks with; the ancient goblin mace's special overcomes it.
+// The cache's forms are slice_sigmund_showdown (opening), _melee, _ranged, _magic (each protecting from that
+// style) and _noprayer (after the mace special).
+// No source found: that a protected hit does nothing at all (0 damage here), the opening only on the first
+// hit, the time he stays unprotected, the extra defence after the special (not built), and Zanik's
+// penalty for being untied mid-fight (not built).
+[ai_queue1,slice_sigmund_showdown]
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+~chatnpc_specific("Sigmund", slice_sigmund_showdown, "<p,angry>We meet again, <displayname>! This time your goblin friend cannot help you. You are on your own and have no way to overcome my prayers!");
+~chatnpc_specific("Zanik", slice_zanik_hostage, "<p,shock>Help! Help!");
+if (%damagetype = ^ranged_style) {
+    npc_changetype(slice_sigmund_ranged, 2000);
+} else if (%damagetype = ^magic_style) {
+    npc_changetype(slice_sigmund_magic, 2000);
+} else {
+    npc_changetype(slice_sigmund_melee, 2000);
+}
+gosub(npc_default_retaliate);
+
+[ai_queue1,slice_sigmund_melee] gosub(npc_default_retaliate);
+[ai_queue1,slice_sigmund_ranged] gosub(npc_default_retaliate);
+[ai_queue1,slice_sigmund_magic] gosub(npc_default_retaliate);
+[ai_queue1,slice_sigmund_noprayer] gosub(npc_default_retaliate);
+
+[ai_queue2,slice_sigmund_showdown] ~npc_default_damage(~combat_hit(0, ^hitmark_melee, 0));
+
+[ai_queue2,slice_sigmund_melee]
+if (finduid(%npc_aggressive_player) = true & %damagetype ! ^ranged_style & %damagetype ! ^magic_style) {
+    ~npc_default_damage(~combat_hit(0, ^hitmark_melee, 0));
+    return;
+}
+~npc_default_damage(last_int);
+
+[ai_queue2,slice_sigmund_ranged]
+if (finduid(%npc_aggressive_player) = true & %damagetype = ^ranged_style) {
+    ~npc_default_damage(~combat_hit(0, ^hitmark_melee, 0));
+    return;
+}
+~npc_default_damage(last_int);
+
+[ai_queue2,slice_sigmund_magic]
+if (finduid(%npc_aggressive_player) = true & %damagetype = ^magic_style) {
+    ~npc_default_damage(~combat_hit(0, ^hitmark_melee, 0));
+    return;
+}
+~npc_default_damage(last_int);
+
+[ai_queue2,slice_sigmund_noprayer] ~npc_default_damage(last_int);
+
+[ai_queue3,slice_sigmund_melee] @slice_sigmund_death;
+[ai_queue3,slice_sigmund_ranged] @slice_sigmund_death;
+[ai_queue3,slice_sigmund_magic] @slice_sigmund_death;
+[ai_queue3,slice_sigmund_noprayer] @slice_sigmund_death;
+
+[label,slice_sigmund_death]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(slice_sigmund_beaten, 0, 0);
+}
+
+[queue,slice_sigmund_beaten]
+if (%slice_quest ! ^slice_sergeants) {
+    return;
+}
+~chatnpc_specific("Sigmund", slice_sigmund_village, "<p,angry>Bah! You win again, <displayname>! But someday, somehow, I will have my revenge!");
+~chatnpc_specific("Zanik", slice_zanik_hostage, "<p,shock>Quick, <displayname>! Untie me before the train comes!");
+~slice_set_progress(^slice_beaten);
+
+// Zanik, tied to the rail: the grand opening.
+[oploc1,slice_zanik_tied_up]
+if (%slice_quest ! ^slice_beaten) {
+    // No source found: untying before Sigmund is beaten.
+    mes("You cannot reach her yet.");
+    return;
+}
+mes("You untie Zanik.");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,happy>It is my great pleasure to declare this new train link open! <displayname>, Zanik has told me about your exploits. It seems that all the Dorgeshuun owe you our lives once again.");
+~chatplayer("<p,happy>All in a day's work for an adventurer like me!");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,happy>As a reward, I suggest you keep the ancient goblin mace that you helped to excavate. Most of the Dorgeshuun would be happy if such a war-like artefact was kept outside the city, and I am sure you will keep it in safe hands.");
+~chatplayer("<p,happy>Thank you, Ur-tag!");
+queue(slice_quest_complete, 0, 0);
