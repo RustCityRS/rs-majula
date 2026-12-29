@@ -885,9 +885,20 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, switch: i32, times: us
 /// Opens the machinery and clicks each `(switch, clicks)`, then rides.
 fn ride(engine: &mut Engine, client: &mut HarnessClient, clicks: &[(i32, usize)]) -> Conversation {
     stand_near(engine, client, CONTROL_BOX, 1);
-    click(engine, client, 1, "keldagrim_track_junction_control_box", CONTROL_BOX, &[]);
+    let loc = "keldagrim_track_junction_control_box";
+    let _opened = click(engine, client, 1, loc, CONTROL_BOX, &[]);
+    let player = engine.harness_player(client.pid).unwrap();
+    assert!(
+        player.is_interface_open(128),
+        "the machinery is open: at {:?}, told {:?}",
+        player.pathing.coord,
+        _opened.messages
+    );
     for &(switch, times) in clicks {
         press(engine, client, switch, times);
+    }
+    if !clicks.is_empty() {
+        assert_ne!(var(engine, client, "forget_puzzle_var"), 0, "stones are placed");
     }
     engine.harness_close_modal(client.pid);
     settle(engine, client, 2);

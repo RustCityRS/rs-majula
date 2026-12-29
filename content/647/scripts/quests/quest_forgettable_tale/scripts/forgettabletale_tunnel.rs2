@@ -66,6 +66,7 @@ if (%forget_start_emptied = 0) {
 
 // STAND-IN: the ride itself, shown as a fade.
 [proc,forgettabletale_ride_fade](coord $to)
+if_close;
 if_openoverlay(fade_to_black);
 p_delay(^forgettabletale_fade_ticks);
 p_telejump($to);
