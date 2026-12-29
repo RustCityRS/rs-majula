@@ -349,20 +349,26 @@ fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
     }
     let (nid, at) = *giants(engine).first().expect("a giant is spawned");
     stand_by(engine, client, at);
+    // Either giant counts: the other one is aggressive, and a player it is fighting cannot
+    // attack the first in single combat.
     let mut fell = at;
     let mut dead = false;
     for tick in 0..200 {
         heal(engine, client);
-        let Some(&(_, c)) = giants(engine).iter().find(|g| g.0 == nid) else {
-            dead = true;
-            break;
-        };
-        fell = c;
-        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
-        if tick % 8 == 0 {
+        let living = giants(engine);
+        for &(n, _) in &living {
+            engine.get_npc_mut(n).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        }
+        if tick % 8 == 0 && living.iter().any(|g| g.0 == nid) {
             client.op_npc(2, nid);
         }
         settle(engine, client, 1);
+        let after = giants(engine);
+        if let Some(&(_, c)) = living.iter().find(|g| after.iter().all(|a| a.0 != g.0)) {
+            fell = c;
+            dead = true;
+            break;
+        }
     }
     assert!(dead, "the giant dies");
     // The death animation, then the drop.
