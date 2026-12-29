@@ -1,0 +1,6 @@
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment %}
+{% call rs_page("Development Board", trail=[["/dev", "Development Board"]], css=["news-3"], robots="noindex, nofollow") %}
+{% call parchment() %}
+                 <p align="center">{{ message }}</p>
+{% endcall %}
+{% endcall %}

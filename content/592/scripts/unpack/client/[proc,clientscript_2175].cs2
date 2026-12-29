@@ -1,0 +1,7 @@
+// 2175
+[proc,clientscript_2175]
+if (%ql4_reverse_list = 1) {
+    ~ql4_sort(1, %ql4_sort_mode, 0, %ql4_filter_doable);
+} else {
+    ~ql4_sort(1, %ql4_sort_mode, 1, %ql4_filter_doable);
+}

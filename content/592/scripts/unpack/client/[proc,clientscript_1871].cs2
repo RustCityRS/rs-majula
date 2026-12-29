@@ -1,0 +1,17 @@
+// 1871
+[proc,clientscript_1871](int $int0, int $int1)
+if (worldlist_switch($int0) = true) {
+    ~loginscreen_setactivemenu(loginscreen:com_395);
+    if ($int1 = 1) {
+        %varclient_545 = false;
+    } else if ($int1 = 2) {
+        %varclient_546 = false;
+    }
+    return;
+}
+if ($int1 = 1) {
+    %varclient_545 = true;
+} else if ($int1 = 2) {
+    %varclient_546 = true;
+}
+~clientscript_1868;

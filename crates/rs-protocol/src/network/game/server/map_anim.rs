@@ -39,7 +39,7 @@ impl ServerProtMessage for MapAnim {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.coord);
         buf.p2(self.spotanim.g2());
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         buf.p1(self.height);
         #[cfg(rev = "742")]
         buf.p2(self.height as u16);
@@ -50,7 +50,7 @@ impl ServerProtMessage for MapAnim {
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         let (height, trailing) = (size_of_val(&self.height), 0);
         #[cfg(rev = "742")]
         let (height, trailing) = (size_of::<u16>(), size_of_val(&self.trailing));

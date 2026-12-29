@@ -1,4 +1,4 @@
-#[cfg(since_647)]
+#[cfg(since_592)]
 use super::client_table;
 use super::config_entry;
 use super::dbtable::{ColumnDef, PROP_LIST, PROP_REQUIRED, parse_column_def};
@@ -62,11 +62,11 @@ pub fn pack_dbrows(
             })
             .collect();
 
-        if !data_lines.is_empty() || cfg!(since_647) && schema.is_some() {
+        if !data_lines.is_empty() || cfg!(since_592) && schema.is_some() {
             let schema =
                 schema.ok_or_else(|| anyhow::anyhow!("No table defined for dbrow: {debugname}"))?;
 
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             for (column, _) in &data_lines {
                 ensure!(
                     schema.iter().any(|col| col.name == *column),
@@ -100,7 +100,7 @@ pub fn pack_dbrows(
                     ));
                 }
 
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 if fields.is_empty() {
                     continue;
                 }
@@ -127,7 +127,7 @@ pub fn pack_dbrows(
                         };
                         // A name that resolves to nothing packs as -1, which only fails
                         // at runtime ("Song not found: -1"): catch it here instead.
-                        #[cfg(before_647)]
+                        #[cfg(before_592)]
                         if matches!(value, ParamValue::Int(-1)) && val != "null" && val != "-1" {
                             return Err(anyhow::anyhow!(
                                 "{debugname}: {col_name} has unknown {} [{val}]",
@@ -167,16 +167,16 @@ pub fn pack_dbrows(
         server.finish_entry();
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let client = None;
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let client = Some(client_table(file_cache, "dbrow", row_pack, constants)?);
 
     Ok(PackedFile { server, client })
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod tests {
     use super::*;
     use crate::pack::config::param::type_name_to_char;
@@ -320,14 +320,9 @@ mod tests {
         assert_eq!(resolve_typed_value("no_such_sound", b'P', &registry), -1);
     }
 
-    /// Every value a 647 dbrow gives a typed column names something there,
-    /// or is a literal, a boolean or `null`; or it is a known gap. The packer
-    /// writes a value that names nothing as -1, without a word: 289's
-    /// `data=stat,runecraft` (2011's stat is `runecrafting`) left 2011's
-    /// Runecrafting level-up without its box, and every boolean (`data=gate,
-    /// true`) read as -1 until the packer learned them. Fails on a value
-    /// `tests/dbrow_refs_647.known.tsv` does not list, and on a listed one
-    /// that now resolves, so the list only shrinks.
+    /// Unresolved dbrow references pack as -1. Check them against this revision's
+    /// known gaps, including any that now resolve. A revision without a list
+    /// must resolve every reference.
     #[test]
     #[cfg(before_742)]
     fn every_dbrow_value_names_something() {
@@ -382,7 +377,7 @@ mod tests {
                 }
             }
         }
-        let known_path = Path::new("tests/dbrow_refs_647.known.tsv");
+        let known_path = Path::new(concat!("tests/dbrow_refs_", env!("REV"), ".known.tsv"));
         let known: BTreeSet<String> = fs::read_to_string(known_path)
             .unwrap_or_default()
             .lines()

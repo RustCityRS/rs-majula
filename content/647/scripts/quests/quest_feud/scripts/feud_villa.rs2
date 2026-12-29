@@ -1,0 +1,116 @@
+// The Feud: the mayor's villa, the clues and the safe. Source tags: T = runescape.wiki
+// Transcript:The Feud rev 9602129. The safe's digit order is the Fibonacci sequence the notes
+// give (1,1,2,3,5,8). The mapping of the interface's nine buttons to the digits 1-9 (components
+// 4-12 in order) and the safe's opening animation are on the PR's For-Tyler list.
+[label,feud_gossip]
+~chatplayer("<p,quiz>I was wondering if you could help me?"); // T
+~chatnpc("<p,neutral>Tell me what your problem is and I'll know if I can."); // T
+~chatplayer("<p,quiz>I'm investigating the possibility of a betrayal in the Menaphites, do you know anything about this?"); // T
+~chatnpc("<p,shock>It wasn't me, I honestly swear."); // T
+~chatplayer("<p,quiz>Really? So do you know anything about this?"); // T
+~chatnpc("<p,neutral>Well there is Traitorous Ali."); // T
+~chatplayer("<p,quiz>Who is he then?"); // T
+~chatnpc("<p,neutral>Possibly the most untrustworthy backstabbing fiend to ever walk Tumeken's fair desert. He'd sell his mother to slavers if he hadn't already betrayed her and had her locked up for the last job he pulled."); // T
+~chatplayer("<p,quiz>I suppose the name is a bit of a give-away then. That was a little too simple, are you sure it was him?"); // T
+~chatnpc("<p,neutral>Positive, he was turned by the offer of a set of waterproofs and a ride on a camel."); // T
+~chatplayer("<p,neutral>I see he drives a hard bargain."); // T
+~chatnpc("<p,happy>Well what can I say, he doesn't have that name for being loyal!"); // T
+if (%feud_var = ^feud_traitor_job) {
+    %feud_var = ^feud_traitor_found;
+    %feud_found_trait = 1;
+    ~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
+}
+
+[oploc1,feud_cactus_row]
+if (%feud_var < ^feud_jewel_job | %feud_var > ^feud_traitor_job) {
+    return;
+}
+mes("I had better be careful, this cactus is prickly!"); // T
+p_delay(2);
+mes("The coast is clear, there appears to be nobody home."); // T
+%feud_var_mayorsdoor = 1;
+
+[oploc1,feud_closed_door_left] @feud_villa_door;
+[oploc1,feud_closed_door_right] @feud_villa_door;
+
+[label,feud_villa_door]
+if (%feud_var_mayorsdoor = 0) {
+    mes("I had better stake the place out first, the mayor or some of his family may be in."); // T
+    return;
+}
+if (inv_total(inv, feud_mayors_house_keys) = 0) {
+    mes("The door is locked.");
+    return;
+}
+// Both door leaves are on x 3370; the player steps through to the far side.
+if (coordx(coord) < coordx(loc_coord)) {
+    p_teleport(movecoord(coord, 2, 0, 0));
+} else {
+    p_teleport(movecoord(coord, -2, 0, 0));
+}
+
+[oploc1,feud_mayors_desk]
+if (%feud_var < ^feud_jewel_job) {
+    return;
+}
+mes("You find an interesting note on the desk."); // T
+if (inv_total(inv, feud_fib_hint) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, feud_fib_hint, 1);
+}
+
+[oploc1,feud_mayors_bed]
+if (%feud_var < ^feud_jewel_job) {
+    return;
+}
+mes("You find a flattened note under the mattress."); // T
+if (inv_total(inv, feud_nos_note) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, feud_nos_note, 1);
+}
+
+[oploc1,feud_mayors_picture]
+if (%feud_var < ^feud_jewel_job) {
+    return;
+}
+mes("On the wall hangs a rather nondescript picture. On closer inspection you notice that it's covering something: a safe."); // T
+if (%feud_given_jewels = 0) {
+    %feud_var_safe = 0;
+    if_openmain(the_feud_safe);
+}
+
+[if_button1,the_feud_safe:feud_safe_close] if_close;
+[if_button1,the_feud_safe:feud_over_model1] ~feud_safe_press(1);
+[if_button1,the_feud_safe:feud_overstate_model2] ~feud_safe_press(2);
+[if_button1,the_feud_safe:feud_overstate_model3] ~feud_safe_press(3);
+[if_button1,the_feud_safe:feud_overstate_model4] ~feud_safe_press(4);
+[if_button1,the_feud_safe:feud_overstate_model5] ~feud_safe_press(5);
+[if_button1,the_feud_safe:feud_overstate_model6] ~feud_safe_press(6);
+[if_button1,the_feud_safe:feud_overstate_model7] ~feud_safe_press(7);
+[if_button1,the_feud_safe:feud_overstate_model8] ~feud_safe_press(8);
+[if_button1,the_feud_safe:feud_overstate_model9] ~feud_safe_press(9);
+[if_button1,the_feud_safe:feud_reset_model] %feud_var_safe = 0;
+
+[proc,feud_safe_press](int $digit)
+def_int $want = 0;
+switch_int (%feud_var_safe) {
+    case 0, 1 : $want = 1;
+    case 2 : $want = 2;
+    case 3 : $want = 3;
+    case 4 : $want = 5;
+    case 5 : $want = 8;
+}
+if ($digit ! $want) {
+    %feud_var_safe = 0;
+    return;
+}
+%feud_var_safe = add(%feud_var_safe, 1);
+if (%feud_var_safe < 6) {
+    return;
+}
+%feud_var_safe = 0;
+%feud_safe_correct = 1;
+if_close;
+if (%feud_given_jewels = 0 & inv_freespace(inv) > 0) {
+    %feud_given_jewels = 1;
+    inv_add(inv, feud_mayors_jewels, 1);
+    mes("You remove the jewels from the safe."); // T
+}

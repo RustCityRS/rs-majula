@@ -1,0 +1,123 @@
+// The Sphinx in Sophanem. Dialogue: wiki transcript oldid 10276741. The desert cutscene (camera, fade, Robert and the dragonkin) is given as dialogue
+// and descriptive boxes only; RuneScript cannot stage the camera (named gap in the PR).
+// Reached from the one [opnpc1,sphinx] (quest_ics/scripts/ics_sphinx.rs2) while %twocats_quest = ^twocats_told_bob.
+// The Sphinx outside the quests is Icthlarin's Little Helper's.
+
+[label,twocats_sphinx]
+def_int $option = ~p_choice2("Ask the Sphinx for help.", 1, "Talk about something else.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Good day.");
+    ~chatnpc("<p,neutral>What is it human?");
+    return;
+}
+~chatplayer("<p,neutral>Good day.");
+~chatnpc("<p,neutral>What is it human?");
+~chatplayer("<p,happy>Sphinx, we need your help!");
+~tc_cat("<p,neutral>Yes, please help.");
+~chatnpc("<p,neutral>Very well, I see you have a close relationship with your cat, I will help you if I can.");
+~chatnpc("<p,quiz>What is the problem?");
+~chatplayer("<p,happy>Thank you!");
+~chatplayer("<p,neutral>Bob is in love with Neite but we need to prove that he used to be Robert the Strong before she will have anything to do with him!");
+~chatnpc("<p,shock>Slow down human!");
+~chatnpc("<p,quiz>Bob has fallen in love?");
+~chatnpc("<p,shock>This I did not foresee!");
+~chatnpc("<p,quiz>Who is this Robert the Strong that you speak of?");
+~chatplayer("<p,happy>He was a mighty hero!");
+~chatnpc("<p,bored>Human myths interest me not.");
+~tc_cat("<p,neutral>Robert the Strong was no ordinary human, though.");
+~chatnpc("<p,neutral>It is true that there is something about Bob... there is the mark of power on him, I have ignored it for too long.");
+~chatplayer("<p,confused>But Bob has no memory of this!");
+~chatnpc("<p,angry>Then it is time for action!");
+~chatnpc("<p,neutral>Come with me into the desert so we are not disturbed.");
+def_int $view = ~p_choice2("View the cutscene (5 mins 20 secs).", 1, "Skip the cutscene and view summary.", 2);
+if ($view = 1) {
+    @twocats_sphinx_cutscene;
+}
+~mesbox("The Sphinx hypnotises Bob, who remembers fighting a dragonkin as Robert the Strong. Neite is summoned, and falls for him.");
+@twocats_sphinx_end(false);
+
+[label,twocats_sphinx_cutscene]
+~mesbox("The screen fades to black. In the desert...");
+~chatnpc("<p,neutral>Quiet please.... I shall summon Bob.");
+~tc_bob("<p,shock>What? What happened?");
+~tc_bob("<p,neutral>I was eating a particularly nice piece of tuna.");
+~chatnpc("<p,neutral>Greetings Bob.");
+~tc_bob("<p,neutral>Oh, hi there Sphinx.");
+~tc_bob("<p,quiz>Hi there, <displayname>. What's going on?");
+~chatnpc("<p,neutral>I have brought you here to find out who you really are.");
+~tc_bob("<p,quiz>So, you buy this Robert the Strong stuff?");
+~chatnpc("<p,neutral>I have long suspected that your appearance as an ordinary cat belies your true nature.");
+~tc_bob("<p,angry>Hey! I'm just this cat, you know?");
+~chatnpc("<p,neutral>Look into my eyes.");
+~tc_bob("<p,bored>Sure, whatever.");
+~chatnpc("<p,neutral>You are now under my influence.");
+~chatnpc("<p,neutral>Let's start with something simple. What is your name?");
+~tc_bob("<p,neutral>My name is Bob.");
+~chatnpc("<p,neutral>Good. Are you or have you ever been called Robert the Strong?");
+~tc_bob("<p,confused>I...I don't know.");
+~chatnpc("<p,neutral>Think back to your earliest memories.");
+~tc_bob("<p,neutral>I see a big cat.");
+~chatnpc("<p,quiz>Where are you now?");
+~tc_bob("<p,neutral>I am in front of a dark tower. The cat is called Odysseus.");
+~chatnpc("<p,quiz>What is your name?");
+~tc_bob("<p,neutral>My name is Robert.");
+~tc_bob("<p,neutral>I am walking towards the tower.");
+~mesbox("A vision of the Dragonkin castle appears.");
+~chatnpc_specific("Robert the Strong", twocats_robert_cutscene, "<p,angry>Come, Odysseus!");
+~mesbox("A dragonkin calls out: 'Hesente!'|Odysseus and Robert the Strong battle the dragonkin. Odysseus lies on the floor; the dragonkin and Robert are very damaged. Robert kneels down.");
+~mesbox("The dragonkin cries: 'Crasortius!'|Robert stands up.");
+~chatnpc_specific("Robert the Strong", twocats_robert_cutscene, "<p,angry>Never!");
+~mesbox("Robert the Strong defeats the dragonkin.");
+~chatnpc("<p,neutral>You are no longer under my influence.");
+~tc_cat("<p,shock>Wow Bob! You really are Robert the Strong!");
+~tc_bob("<p,confused>I am?");
+~tc_cat("<p,happy>Yes! When you were hypnotised you told us of when you defeated a dragonkin!");
+~tc_bob("<p,confused>I did?");
+~tc_cat("<p,happy>Yes! How can Neite refuse you now?");
+~tc_bob("<p,quiz>Really?");
+~tc_cat("<p,neutral>Sphinx, summon Neite, please!");
+~chatnpc("<p,bored>There are more important matters than match making.");
+~tc_cat("<p,neutral>That can wait. Bob has been lovesick, so we have to tell Neite.");
+~chatnpc("<p,neutral>Very well! I shall summon Neite!");
+~chatnpc_specific("Neite", twocats_niete_, "<p,angry>Oh furballs!");
+~tc_cat("<p,happy>Hi, Neite!");
+~chatnpc_specific("Neite", twocats_niete_, "<p,neutral>Hello, to what do I owe this pleasure?");
+~tc_cat("<p,happy>Bob is Robert the Strong!");
+~chatnpc_specific("Neite", twocats_niete_, "<p,confused>What are you talking about?");
+~tc_cat("<p,neutral>The Sphinx hypnotised Bob. Bob told us about when he was Robert the Strong, fighting dragonkin.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,quiz>So you're supposed to be Robert the Strong?");
+~tc_bob("<p,neutral>So they tell me.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,bored>Hmph.");
+~chatnpc("<p,neutral>For too long I have ignored the fact that there is a mark of power on Bob. Under my influence Bob was able to recall memories that had remained hidden until now. It proves he is, or was, Robert the Strong.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,shock>Wow.");
+~chatnpc_specific("Neite", twocats_niete_, "<p,happy>Come here, you.");
+~tc_bob("<p,happy>Meew");
+~mesbox("Neite whispers in Bob's ear.");
+~tc_bob("<p,shock>Neite!");
+~tc_bob("<p,happy>Of course, kitten.");
+~tc_bob("<p,happy>Hey, <displayname>, could you do me a favour?");
+~chatplayer("<p,happy>Of course.");
+~tc_bob("<p,neutral>Neite and I are going away for a few days. Could you look after Unferth for me while I'm away?");
+~chatplayer("<p,confused>Er... sure.");
+~tc_bob("<p,neutral>I'll give you a list of what needs doing.");
+~chatplayer("<p,happy>OK, no problem Bob.");
+~mesbox("The screen fades to black.");
+def_int $where = ~p_choice2("Teleport back to Sophanem.", 1, "Teleport to Unferth's house.", 2);
+@twocats_sphinx_end($where = 2);
+
+[label,twocats_sphinx_end](boolean $teleport)
+%twocats_quest = ^twocats_chores;
+%twocats_chores_tidyhouse = 0;
+%twocats_chores_warmhuman = 0;
+%twocats_chores_feedhuman = 1;
+%twocats_chores_tidyhuman = 4;
+%twocats_chores_tidygarden = 0;
+if (inv_total(inv, twocats_chores) = 0) {
+    inv_add(inv, twocats_chores, 1);
+}
+~send_quest_progress(^questlist_twocats, %twocats_quest, ^twocats_complete);
+mes("Bob has given you a list of chores to help look after Unferth.");
+if ($teleport = true) {
+    // 0_45_55_37_38 is the quest's start coordinate in the cache (struct_615 param_850), a Burthorpe tile.
+    p_teleport(0_45_55_37_38);
+}

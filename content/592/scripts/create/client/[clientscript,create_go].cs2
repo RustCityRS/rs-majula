@@ -1,0 +1,61 @@
+// 2252
+[clientscript,create_go]
+def_boolean $boolean0 = false;
+if (if_gethide(loginscreen:com_164) = false) {
+    $boolean0 = true;
+}
+if ($boolean0 = false) {
+    ~clientscript_2258(1);
+    ~script2264;
+} else {
+    ~clientscript_2275(1);
+    ~clientscript_2271;
+}
+def_int $int1 = 1;
+def_component $component2 = loginscreen:com_305;
+def_component $component3 = loginscreen:com_302;
+def_component $component4 = loginscreen:com_299;
+if ($boolean0 = true) {
+    $component2 = loginscreen:com_237;
+    $component3 = loginscreen:com_234;
+    $component4 = loginscreen:com_231;
+}
+if_settext($component2, "");
+if (if_getgraphic($component3) = graphic_1717 | if_getgraphic($component4) = graphic_1717) {
+    if_settext($component2, "You must agree to our Privacy Policy and Terms & Conditions in order to create an account.");
+    $int1 = 0;
+}
+def_int $int5 = 1;
+def_component $component6 = loginscreen:com_378;
+def_component $component7 = loginscreen:com_391;
+def_component $component8 = loginscreen:com_384;
+if ($boolean0 = true) {
+    $component6 = loginscreen:com_270;
+    $component7 = loginscreen:com_283;
+    $component8 = loginscreen:com_276;
+}
+if_settext($component6, "");
+if_setgraphic($component7, null);
+if_setgraphic($component8, null);
+if (compare(%varclient_1216, "") ! 0 | compare(%varclient_1217, "") ! 0) {
+    if (~create_check_email(%varclient_1216) = false) {
+        if_settext($component6, "Please supply a valid email address.");
+        if_setgraphic($component7, login_cross);
+        $int5 = 0;
+    } else if (~create_check_email(%varclient_1217) = false) {
+        if_settext($component6, "Please supply a valid email address.");
+        if_setgraphic($component8, login_cross);
+        $int5 = 0;
+    } else if (compare(%varclient_1216, %varclient_1217) ! 0) {
+        if_settext($component6, "Please make sure both email addresses match.");
+        if_setgraphic($component8, login_cross);
+        $int5 = 0;
+    }
+}
+if ($int1 = 1 & $int5 = 1) {
+    ~clientscript_2253($boolean0);
+} else if ($boolean0 = false) {
+    ~clientscript_2258(0);
+} else {
+    ~clientscript_2275(0);
+}

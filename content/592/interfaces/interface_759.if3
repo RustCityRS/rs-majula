@@ -1,0 +1,438 @@
+// 759:0
+[title]
+type=text
+x=4
+y=4
+width=180
+height=17
+textfont=q8_full
+text=%1
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+onload=combat_side_title(event_com)
+oninvtransmit=combat_side_title(event_com){worn}
+
+// 759:1
+[combat_level]
+type=text
+x=4
+y=25
+width=180
+height=12
+textfont=p11_full
+text=Combat Lvl: %1
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+onload=combat_side_comlevel(event_com)
+oninvtransmit=combat_side_comlevel(event_com){worn}
+onstattransmit=combat_side_comlevel(event_com){hitpoints, animallore, defence, attack, strength, ranged, magic, prayer}
+onvarctransmit=combat_side_comlevel(event_com){comlevel_potential_varc}
+
+// 759:2
+[sp_attack_layer]
+type=layer
+width=190
+height=261
+onload=combat_side_special("interface_759:sp_attack")
+oninvtransmit=combat_side_special("interface_759:sp_attack"){worn}
+
+// 759:3
+[sp_attack]
+type=layer
+x=19
+y=205
+width=158
+height=64
+layer=sp_attack_layer
+
+// 759:4
+[sp_attack_button]
+type=graphic
+x=2
+width=150
+height=26
+layer=sp_attack
+graphic=combatboxes_special_attack
+colour=0xffffffff
+transmitop=1
+opbase=<col=00ff00>Special Attack
+op1=Use
+opcursor0=cursor_use
+
+// 759:5
+[com_5]
+type=rectangle
+x=6
+y=7
+width=143
+height=13
+layer=sp_attack
+colour=0xff0000
+fill=yes
+
+// 759:6
+[com_6]
+type=rectangle
+x=6
+y=7
+width=143
+height=13
+layer=sp_attack
+colour=0x2f7630
+fill=yes
+transmitop=10
+op10= 
+
+// 759:7
+[com_7]
+type=rectangle
+x=6
+y=7
+width=143
+height=13
+layer=sp_attack
+colour=0x333333
+transmitop=10
+op10=  
+onload=combat_side_special_level(interface_759:com_6, interface_759:sa_text)
+onvartransmit=combat_side_special_level(interface_759:com_6, interface_759:sa_text){sa_energy}
+
+// 759:8
+[sa_text]
+type=text
+x=7
+y=8
+width=141
+height=11
+layer=sp_attack
+textfont=p11_full
+text=S P E C I A L  A T T A C K
+textalignh=centre
+colour=0x000010
+onload=combat_side_special_highlight(event_com)
+onvartransmit=combat_side_special_highlight(event_com){sa_attack}
+
+// 759:9
+[tooltip_bound]
+type=layer
+width=190
+height=261
+
+// 759:10
+[buttons]
+type=layer
+x=4
+y=40
+width=181
+height=221
+layer=tooltip_bound
+onload=combat_side_setup
+oninvtransmit=combat_side_setup{worn}
+
+// 759:11
+[button1]
+type=layer
+x=16
+y=5
+width=70
+height=36
+layer=buttons
+
+// 759:12
+[button2]
+type=layer
+x=16
+y=40
+width=70
+height=36
+layer=buttons
+
+// 759:13
+[button3]
+type=layer
+x=16
+y=75
+width=70
+height=36
+layer=buttons
+
+// 759:14
+[button4]
+type=layer
+x=100
+y=5
+width=70
+height=46
+layer=buttons
+
+// 759:15
+[button5]
+type=layer
+x=100
+y=64
+width=70
+height=46
+layer=buttons
+onvartransmit=clientscript_1145{lastcastspell}
+
+// 759:16
+[auto_retaliate]
+type=layer
+x=17
+y=112
+width=150
+height=46
+layer=buttons
+transmitop=1
+op1=Auto Retaliate
+
+// 759:17
+[optnodef]
+type=graphic
+width=150
+height=46
+layer=auto_retaliate
+graphic="combatboxes_very_large,0"
+colour=0xffffffff
+onload=combat_side_auto_retaliate_graphic(event_com)
+onvartransmit=combat_side_auto_retaliate_graphic(event_com){option_nodef}
+
+// 759:18
+[auto_icon]
+type=graphic
+x=7
+y=4
+width=26
+height=39
+layer=auto_retaliate
+graphic=tutorial_combat_icon
+colour=0xffffffff
+
+// 759:19
+[auto_text]
+type=text
+x=36
+y=2
+width=112
+height=42
+layer=auto_retaliate
+textfont=p12_full
+text=Auto Retaliate <br>(Off)
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+onload=combat_side_auto_retaliate(event_com)
+onvartransmit=combat_side_auto_retaliate(event_com){option_nodef}
+
+// 759:20
+[tooltip]
+type=layer
+x=-4
+y=-40
+width=50
+height=50
+layer=buttons
+
+// 759:21
+[com_21]
+type=graphic
+width=70
+height=46
+layer=button5
+graphic="combatboxes_large,0"
+colour=0xffffffff
+onload=combat_side_button_highlight(event_com, 4)
+onvartransmit=script1135(event_com, 4){com_mode}
+
+// 759:22
+[com_22]
+type=graphic
+x=24
+y=7
+width=22
+height=22
+layer=button5
+graphic="stonemenusideicons,7"
+colour=0xffffffff
+
+// 759:23
+[icon5]
+type=graphic
+x=24
+y=13
+width=24
+height=24
+layer=button5
+colour=0xffffffff
+
+// 759:24
+[text5]
+type=text
+y=30
+width=70
+height=13
+layer=button5
+textfont=p11_full
+text=Spell
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+
+// 759:25
+[button4_back]
+type=graphic
+width=70
+height=46
+layer=button4
+graphic="combatboxes_large,0"
+colour=0xffffffff
+onload=combat_side_button_highlight(event_com, 3)
+onvartransmit=script1135(event_com, 3){com_mode}
+
+// 759:26
+[com_26]
+type=graphic
+x=38
+y=8
+width=22
+height=22
+layer=button4
+graphic="stonemenusideicons,7"
+colour=0xffffffff
+
+// 759:27
+[shield]
+type=graphic
+x=2
+y=6
+width=36
+height=36
+layer=button4
+graphic=combat_shield
+colour=0xffffffff
+
+// 759:28
+[icon4]
+type=graphic
+x=40
+y=6
+width=24
+height=24
+layer=button4
+colour=0xffffffff
+
+// 759:29
+[text4]
+type=text
+y=30
+width=70
+height=13
+layer=button4
+textfont=p11_full
+text=Spell
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+
+// 759:30
+[button3_back]
+type=graphic
+width=72
+height=36
+layer=button3
+graphic="combatboxes,0"
+colour=0xffffffff
+onload=combat_side_button_highlight(event_com, 2)
+onvartransmit=script1135(event_com, 2){com_mode}
+
+// 759:31
+[icon3]
+type=graphic
+x=20
+y=5
+width=34
+height=24
+layer=button3
+colour=0xffffffff
+
+// 759:32
+[text3]
+type=text
+y=20
+width=70
+height=13
+layer=button3
+textfont=p11_full
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+
+// 759:33
+[button2_back]
+type=graphic
+width=72
+height=36
+layer=button2
+graphic="combatboxes,0"
+colour=0xffffffff
+onload=combat_side_button_highlight(event_com, 1)
+onvartransmit=script1135(event_com, 1){com_mode}
+
+// 759:34
+[icon2]
+type=graphic
+x=18
+y=5
+width=34
+height=24
+layer=button2
+colour=0xffffffff
+
+// 759:35
+[text2]
+type=text
+y=21
+width=70
+height=13
+layer=button2
+textfont=p11_full
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+
+// 759:36
+[button1_back]
+type=graphic
+width=72
+height=36
+layer=button1
+graphic="combatboxes,0"
+colour=0xffffffff
+onload=combat_side_button_highlight(event_com, 0)
+onmouseleave=deltooltip(interface_759:tooltip)
+onvartransmit=script1135(event_com, 0){com_mode}
+
+// 759:37
+[icon1]
+type=graphic
+x=20
+y=5
+width=34
+height=24
+layer=button1
+colour=0xffffffff
+
+// 759:38
+[text1]
+type=text
+y=20
+width=70
+height=13
+layer=button1
+textfont=p11_full
+textalignh=centre
+textshadow=yes
+colour=0xff981f

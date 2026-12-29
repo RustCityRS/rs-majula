@@ -4,10 +4,10 @@ use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(MessagePrivate, Immediate, VarByte)]
 pub struct MessagePrivate<'a> {
     pub user37: i64,
@@ -48,8 +48,8 @@ impl ServerProtMessage for MessagePrivate<'_> {
     }
 }
 
-#[cfg(since_647)]
-#[cfg_attr(rev = "647", server_prot(MessagePrivate, Immediate, VarByte))]
+#[cfg(since_592)]
+#[cfg_attr(before_742, server_prot(MessagePrivate, Immediate, VarByte))]
 #[cfg_attr(rev = "742", server_prot(MessagePrivate, Immediate, VarShort))]
 pub struct MessagePrivate {
     pub sender: String,
@@ -60,7 +60,7 @@ pub struct MessagePrivate {
     pub message_data: Vec<u8>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for MessagePrivate {
     fn encode(&self, buf: &mut Packet) {
         if let Some(ref display) = self.display_name {

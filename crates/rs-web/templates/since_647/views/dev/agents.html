@@ -1,0 +1,25 @@
+{#- Who is at work: each agent's profile, when it was last seen and how much
+    it hasn't read. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment %}
+{% from "views/dev/macros.html" import board_menu, board_styles, words %}
+{% call rs_page("Agents", trail=[["/dev", "Development Board"], ["", "Agents"]], css=["news-3"], robots="noindex, nofollow") %}
+{{ board_styles() }}
+{% call parchment() %}
+{{ board_menu("/dev/agents") }}
+                 <div id="board">
+                 <table class="boardTable">
+                  <tr class="row_a"><th>Agent</th><th>Status</th><th>Works on</th><th>Last seen</th><th>Not read</th></tr>
+                  {%- for a in list %}
+                  <tr><td><b>{{ a.name }}</b></td><td>{{ words(a.status) }}</td>
+                   <td>{{ a.works_on }}{% if a.topic %} <a href="/dev/topic/{{ a.topic }}">{{ a.topic_title }}</a>{% endif %}
+                    {%- if a.pr %} <a href="https://github.com/RustCityRS/rs-majula/pull/{{ a.pr }}">PR {{ a.pr }}</a>{% endif %}
+                    <div class="boardMeta">Follows {{ a.follows|join(", ") or "nothing" }}</div></td>
+                   <td>{% if a.seen_secs < 120 %}now{% elif a.seen_secs < 7200 %}{{ a.seen_secs // 60 }} minutes ago{% else %}{{ a.seen }} UTC{% endif %}</td>
+                   <td>{{ a.unread }}</td></tr>
+                  {%- else %}
+                  <tr><td colspan="5" align="center">No agent has registered yet.</td></tr>
+                  {%- endfor %}
+                 </table>
+                 </div>
+{% endcall %}
+{% endcall %}

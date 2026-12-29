@@ -1,9 +1,11 @@
 use crate::archive;
 use crate::pack::names::AssetNames;
-#[cfg(all(since_530, before_647))]
-use crate::pack::other::worldmap_layers;
 #[cfg(since_647)]
-use crate::pack::other::{defaults, loading, worldmap_source};
+use crate::pack::other::loading;
+#[cfg(all(since_530, before_592))]
+use crate::pack::other::worldmap_layers;
+#[cfg(since_592)]
+use crate::pack::other::{defaults, worldmap_source};
 use crate::pack::sound::instrument;
 use crate::pack::text::{Number, TextCodec};
 use anyhow::{Context, Result, bail, ensure};
@@ -19,9 +21,9 @@ pub fn pack_file(
 ) -> Result<Vec<(u32, Vec<u8>)>> {
     let text = fs::read_to_string(path).with_context(|| path.display().to_string())?;
     pack_sections(aid, gid, &text, names, |body| match aid {
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::WORLDMAP => worldmap_source::pack_squares(path, body, names),
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         archive::WORLDMAP => worldmap_layers::pack(path, body, names),
         _ => pack(aid, gid, body, names),
     })
@@ -95,7 +97,7 @@ fn pack_sections(
 /// Whether an asset's file holds a section for each of its group's files.
 pub fn has_sections(aid: u8) -> bool {
     match aid {
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::DEFAULTS => false,
         _ => true,
     }
@@ -105,22 +107,22 @@ pub fn extension(aid: u8) -> Option<&'static str> {
     Some(match aid {
         archive::BINARY => "huffman",
         archive::FONTMETRICS => "fontmetrics",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::DEFAULTS => "defaults",
         archive::SYNTH => "synth",
         archive::INSTRUMENTS => "instrument",
         #[cfg(since_647)]
         archive::LOADING_SCREENS => "screen",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::WORLDMAP => "fm",
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         archive::WORLDMAP => worldmap_layers::EXTENSION,
         _ => return None,
     })
 }
 
 pub fn unpack(aid: u8, gid: u32, data: &[u8], names: &AssetNames) -> Result<String> {
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if aid == archive::DEFAULTS {
         return defaults::unpack(gid, data, names);
     }
@@ -130,7 +132,7 @@ pub fn unpack(aid: u8, gid: u32, data: &[u8], names: &AssetNames) -> Result<Stri
 }
 
 pub fn pack(aid: u8, gid: u32, text: &str, names: &AssetNames) -> Result<Vec<u8>> {
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if aid == archive::DEFAULTS {
         return defaults::pack(gid, text, names);
     }
@@ -150,20 +152,20 @@ fn transcode(aid: u8, gid: u32, c: &mut TextCodec<'_>) -> Result<()> {
         archive::INSTRUMENTS => instrument::transcode(c),
         #[cfg(since_647)]
         archive::LOADING_SCREENS => loading::transcode(gid, c),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::WORLDMAP => worldmap_source::transcode(c),
         _ => bail!("Unsupported text asset {aid}/{gid}"),
     }
 }
 
 fn font(c: &mut TextCodec<'_>) -> Result<()> {
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     c.number("version", Number::U8)?;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let spacing = c.number("has_spacing", Number::U8)? == 1;
     c.array("glyph_widths", Number::U8, 256)?;
     // Without a header, only the length tells the short form from the spaced one.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let spacing = match c.source_len() {
         Some(len) => len != 257,
         None => !c.more("space_height"),
@@ -181,7 +183,7 @@ fn font(c: &mut TextCodec<'_>) -> Result<()> {
     } else {
         c.number("space_height", Number::U8)?;
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     {
         c.array("padding", Number::U8, 2)?;
         c.number("baseline_adjust", Number::U8)?;
