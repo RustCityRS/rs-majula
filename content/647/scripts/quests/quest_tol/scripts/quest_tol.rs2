@@ -3,7 +3,7 @@
 // values is which step is our own reading: no source says.
 
 // Effigy, on the ground by the tower.
-[opnpc1,tol_npc_efergy01]
+[opnpc1,tol_npc_efergy01_multi]
 if (%tol_prog = ^tol_complete) {
     return;
 }
@@ -86,7 +86,7 @@ if (%makinghistory_prog = 4) {
 }
 
 // 'Transmute' The Alchemist.
-[opnpc1,tol_npc_mage01]
+[opnpc1,tol_npc_mage01_multi]
 if (%tol_prog = ^tol_complete) {
     return;
 }
@@ -119,7 +119,7 @@ if (%tol_prog = ^tol_outfit) {
 ~chatplayer("<p,neutral>Well, I think it's a positive step in my career as a courageous adventurer.");
 
 // 'Currency' The Alchemist.
-[opnpc1,tol_npc_mage02]
+[opnpc1,tol_npc_mage02_multi]
 if (%tol_prog = ^tol_complete) {
     return;
 }
