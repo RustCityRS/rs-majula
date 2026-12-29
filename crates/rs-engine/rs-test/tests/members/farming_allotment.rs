@@ -1,7 +1,7 @@
 //! Compost, plant, grow, harvest and clear an allotment, on 2011's Falador farm
 //! (`farming_veg_patch_1`). The player ops the patch as the client does.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
@@ -78,6 +78,23 @@ fn patch(engine: &Engine, client: &HarnessClient, at: Patch) -> i32 {
     var(engine, client, at.3) & 0xff
 }
 
+/// The five-minute growth cycle it is now. The login script reads the clock of the world's
+/// loading, which can lie a cycle or more back, so a farmer's clock is set to this; near the
+/// cycle's end it waits for the next one, so none ends inside a test.
+fn growth_cycle() -> i32 {
+    let now = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+    };
+    let left = 300 - now() % 300;
+    if left < 30 {
+        std::thread::sleep(std::time::Duration::from_secs(left + 1));
+    }
+    (now() / 300) as i32
+}
+
 /// A player beside `at` with `level` Farming, holding `objs` from slot 0, the
 /// patch there raked.
 fn farmer(
@@ -87,11 +104,18 @@ fn farmer(
     level: u16,
     objs: &[(&str, u16)],
 ) -> HarnessClient {
+    let cycle = growth_cycle();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
     engine.harness_telejump(client.pid, at.2.0, 0, at.2.1);
     engine.tick();
+    let clock = varp(engine, "farming_growth_cycle");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(clock.g2(), VarValue::Int(cycle));
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let patches = varp(engine, at.3);
     let ids: Vec<(TypeId, u16)> = objs.iter().map(|(n, c)| (obj(engine, n), *c)).collect();
@@ -141,9 +165,15 @@ fn xp(engine: &Engine, client: &HarnessClient) -> i32 {
 /// Runs `ticks` ticks and returns what the game said.
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
     let mut said = Vec::new();
-    for _ in 0..ticks {
-        // A silent client is logged out after 100 ticks.
-        client.send(ClientProt::NoTimeout, &[]);
+    for tick in 0..ticks {
+        // A long harvest outlasts the idle logout.
+        if tick % 10 == 0 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        let clock = engine.clock;
+        if let Some(player) = engine.harness_player_mut(client.pid) {
+            player.last_active = clock;
+        }
         engine.tick();
         said.extend(
             HarnessClient::game_messages(&client.packets())

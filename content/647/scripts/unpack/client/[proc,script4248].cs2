@@ -1,7 +1,7 @@
 // 4248
-[proc,script4248](string $string0, int $int0, int $int1, int $int2, int $rgb3, graphic $graphic4)
-if ($rgb3 = null) {
-    $rgb3 = ^white;
+[proc,script4248](string $string0, int $int0, int $int1, int $int2, int $colour3, graphic $graphic4)
+if ($colour3 = null) {
+    $colour3 = ^white;
 }
 if ($graphic4 = null) {
     $graphic4 = verdana_11pt_regular_multiline;
@@ -13,7 +13,7 @@ if (compare($string0, "") = 0) {
 }
 if_settext(toplevel_fullscreen:com_238, $string0);
 if_setposition(toplevel_fullscreen:com_182, $int0, $int1, ^setpos_abs_right, ^setpos_abs_bottom);
-if_setcolour(toplevel_fullscreen:com_238, $rgb3);
+if_setcolour(toplevel_fullscreen:com_238, $colour3);
 if_settextfont(toplevel_fullscreen:com_238, $graphic4);
 if ($int2 = 1) {
     if_sethide(toplevel_fullscreen:com_240, false);

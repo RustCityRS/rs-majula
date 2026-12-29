@@ -4,12 +4,13 @@ use crate::session::{EngineHost, HostKind};
 use crate::state::{ExecutionState, ScriptState};
 use crate::util::get_active_player_mut;
 use crate::{Result, ScriptError};
+use runec::opcodes::is_pair_operand;
 use std::marker::PhantomData;
 #[cfg(debug_assertions)]
 use std::time::Instant;
 use tracing::{error, warn};
 
-const MAX_INSTRUCTIONS: i32 = 500_000;
+pub(crate) const MAX_INSTRUCTIONS: i32 = 500_000;
 
 /// Runs the VM's fetch and dispatch loop on `host` until the script halts,
 /// suspends, or fails.
@@ -29,7 +30,7 @@ const MAX_INSTRUCTIONS: i32 = 500_000;
 ///
 /// # Returns
 /// `Ok(())` once a handler stops the loop, or the [`ScriptError`] when the
-/// instruction count reaches `MAX_INSTRUCTIONS` (500,000), the program
+/// next operation would exceed `MAX_INSTRUCTIONS` (500,000), the program
 /// counter leaves the script, an opcode has no registered handler, or a
 /// handler fails.
 ///
@@ -45,7 +46,7 @@ pub fn run<K: HostKind>(
 }
 
 /// [`run`]'s loop. A failure carries the opcode that raised it, or `None`
-/// when it came before an opcode was fetched.
+/// for a failed fetch or an exhausted instruction budget.
 fn dispatch<K: HostKind>(
     state: &mut ScriptState,
     ops: &OpsRegistry<K>,
@@ -53,14 +54,7 @@ fn dispatch<K: HostKind>(
 ) -> std::result::Result<(), (Option<u16>, ScriptError)> {
     state.execution = ExecutionState::Running;
     while state.execution == ExecutionState::Running {
-        if state.opcount >= MAX_INSTRUCTIONS {
-            return Err((
-                None,
-                ScriptError::Runtime(format!("hit the instruction limit ({MAX_INSTRUCTIONS})")),
-            ));
-        }
         state.pc += 1;
-        state.opcount += 1;
         let opcode = state
             .script
             .opcodes
@@ -72,6 +66,14 @@ fn dispatch<K: HostKind>(
                     ScriptError::Runtime(format!("invalid program counter: {}", state.pc)),
                 )
             })?;
+        let cost = 1 + i32::from(is_pair_operand(opcode));
+        if state.opcount + cost > MAX_INSTRUCTIONS {
+            return Err((
+                None,
+                ScriptError::Runtime(format!("hit the instruction limit ({MAX_INSTRUCTIONS})")),
+            ));
+        }
+        state.opcount += cost;
         let handler = ops
             .get(opcode)
             .ok_or((Some(opcode), ScriptError::UnknownOpcode(opcode)))?;

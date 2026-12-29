@@ -1,0 +1,129 @@
+// Fairy Tale II - Cure a Queen. Sources are named in configs/fairytale2.constant.
+
+[proc,fairytale2_set_progress](int $stage)
+%fairy2_queencure_quest = $stage;
+~send_quest_progress(^questlist_fairytale2, %fairy2_queencure_quest, ^fairytale2_complete);
+
+// Whether the quest is under way.
+[proc,fairytale2_in_progress]()(boolean)
+if (%fairy2_queencure_quest = ^fairytale2_not_started | %fairy2_queencure_quest >= ^fairytale2_complete) {
+    return(false);
+}
+return(true);
+
+// Martin, after Fairy Tale I (T). Part 1's [opnpc1,martin_the_master_farmer] sends the finished
+// quest here.
+[label,fairytale2_martin]
+if (%fairy_farmers_quest ! ^fairytale1_complete | %fairy2_queencure_quest ! ^fairytale2_not_started) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%fairy2_martinchat = 0) {
+    ~chatplayer("<p,happy>I've solved your problems! I've returned the Fairy Queen's magical essence.");
+    ~chatnpc("<p,quiz>What are you talking about?");
+    ~chatplayer("<p,neutral>The Fairy Queen was in an enchanted sleep, because the Tanglefoot had taken the secateurs that contained her magic. I fought and killed the Tanglefoot and have given the Godfather the Fairy Queen's secateurs. She'll");
+    ~chatplayer("<p,neutral>wake up now and everything will get back to normal.");
+    ~chatnpc("<p,happy>I'm glad to hear it, but if you don't mind, I'll go and plant some seeds now and wait until they grow before I give you the reward that I promised.");
+    ~chatplayer("<p,neutral>I guess it does sound rather far-fetched. Okay, I'll come back and see you after your crops have had a chance to grow.");
+    ~chatnpc("<p,happy>Great! I'll see you soon then.");
+    %fairy2_martinchat = 1;
+    %fairy2_martin_wait = add(map_clock, ^fairytale2_martin_wait);
+    return;
+}
+if (%fairy2_martin_wait > map_clock) {
+    ~chatplayer("<p,quiz>So have your vegetables grown yet?");
+    ~chatnpc("<p,angry>Stop being so impatient, <displayname()>. They'll grow in their own good time - come back later.");
+    return;
+}
+~chatplayer("<p,neutral>Hello, Martin. You must be the slowest gardener in the world! I don't suppose those crops have grown yet?");
+~chatnpc("<p,angry>Well, you've got a nerve showing up around here again!");
+~chatplayer("<p,quiz>What? What are you talking about?");
+~chatnpc("<p,angry>You told me that you'd solved the problems of the Gardening Group's members. Well, I've planted loads of seeds since then and there's no doubt that even more plants are dying!");
+~chatplayer("<p,sad>But I gave the Fairy Queen's secateurs back to the Godfather; things should be growing again.");
+~chatnpc("<p,angry>Yah, sure, whatever. You know, I didn't believe you when you told me that story about 'the fairies' in the first place. You'd just better solve this problem; when people get hungry, they get angry. You're the person");
+~chatnpc("<p,angry>who said that everything would be all right, so you're the person who they'll get angry with!");
+def_int $choice = ~p_choice2("I suppose I'd better go and see what the problem is, then.", 1, "I've done enough for you. Sort it out yourself!", 2);
+if ($choice = 2) {
+    // T gives no reply to this option.
+    return;
+}
+~chatplayer("<p,neutral>I suppose I'd better go and see what the problem is then.");
+// S: Farming 49, Herblore 57 and Thieving 40 are needed. No source found for what the game says when they
+// are missing: no text is shown.
+if (stat_base(farming) < ^fairytale2_req_farming | stat_base(herblore) < ^fairytale2_req_herblore | stat_base(thieving) < ^fairytale2_req_thieving) {
+    return;
+}
+~fairytale2_set_progress(^fairytale2_started);
+
+// Fairy Nuff's house in Zanaris (T): the door is the cache's fairykit_floor_house_door (category
+// door_closed, so the doors' own [oploc1,_door_closed] opens it).
+[oploc1,fairykit_floor_house_door]
+if (%fairy2_queencure_quest = ^fairytale2_started) {
+    p_delay(0);
+    // T: "(When at Fairy Nuff's house in Zanaris, and attempting to open the door)".
+    // No camera pan is made: the pan of the broken house (varpbit fairy2_trashed_camera_pan) is not built.
+    ~chatplayer("<p,shock>Wow! Somebody has trashed this house! And what's happened to Fairy Nuff and the Fairy Queen?");
+    %fairy2_trashed_camera_pan = 1;
+    %fairy2_nuffvisible = 1;
+    ~fairytale2_set_progress(^fairytale2_trashed);
+    return;
+}
+~open_door(500);
+
+// T: the broken shelf holds Fairy Nuff's certificate.
+[oploc1,fairytale2_shelf_broken]
+@fairytale2_take_certificate;
+
+[oploc1,fairytale2_shelf_var_broken]
+@fairytale2_take_certificate;
+
+[label,fairytale2_take_certificate]
+if (%fairy2_queencure_quest < ^fairytale2_trashed | %fairy2_queencure_quest >= ^fairytale2_potion_explained) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, fairytale2_nuffs_certificate) > 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_add(inv, fairytale2_nuffs_certificate, 1);
+~objbox(fairytale2_nuffs_certificate, "You pick up Fairy Nuff's certificate, being careful not to cut yourself on its broken frame.", 250, 0, 0);
+
+// V11: the certificate's front (interface 423), and the message on its back (424).
+[opheld1,fairytale2_nuffs_certificate]
+if_openmain(fairy2_certificate_broken);
+
+[opheld2,fairytale2_nuffs_certificate]
+mes("You turn the certificate over and look at the back...");
+if_openmain(fairy2_message);
+
+// V11: the Destroy box's line.
+[opheld5,fairytale2_nuffs_certificate]
+~destroyslot_text(last_slot, "Maybe I can find another in Fairy Nuff's grotto.");
+
+// V11: the sign by the Cosmic altar's ruins (interface 425).
+[oploc1,fairy2_runetemple_sign]
+if_openmain(fairy2_runetemple_sign);
+mes("What does that say?");
+
+// V11: the certificate shown to the Fairy chef.
+[opnpcu,fairy_chef]
+if (last_useitem ! fairytale2_nuffs_certificate) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~objbox(fairytale2_nuffs_certificate, "You show the certificate to the Fairy chef.", 250, 0, 0);
+~chatplayer("<p,quiz>Do you know what these strange marks mean?");
+~chatnpc("<p,sad>Sorry dearie, no, but I have seen a sign with similar marks near the mysterious ruins. You know, the ones that lead you to the Cosmic Rune Altar.");
+
+// The finish: the Queen's conversation ends with the lamp (T).
+[queue,fairytale2_quest_complete]
+~fairytale2_set_progress(^fairytale2_complete);
+stat_advance(herblore, ^fairytale2_reward_herblore);
+stat_advance(thieving, ^fairytale2_reward_thieving);
+%fairy2_rewardgiven = 1;
+inv_add(inv, thosf_reward_lamp, 1);
+// V11: the Adventurer's Log line.
+session_log(^log_adventure, "The Fairy Queen hasn't regained her throne...yet. War must be prepared and troops mustered before the Godfather can sleep with the fishes.");
+// V11/V09: the scroll's words and its item, the potion.
+~send_quest_complete2(^questlist_fairytale2, 3dosemagicess, 250, ^fairytale2_questpoints, "You have completed A Fairy Tale Part II-Cure a Queen!", "3500 Herblore XP|2500 Thieving XP|Use of the Fairy Rings|Skill lamp.");

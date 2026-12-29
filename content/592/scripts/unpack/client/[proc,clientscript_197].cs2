@@ -38,7 +38,7 @@ while ($int3 < $int8) {
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     cc_setposition(0, $int11, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize($int5, 15, ^setsize_abs, ^setsize_abs);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settextshadow(false);
     cc_setonop("clientscript_199($string1, event_op)");
     $string0 = "    <$string1>";
@@ -58,7 +58,7 @@ while ($int3 < $int8) {
     cc_setposition(0, $int11, ^setpos_abs_right, ^setpos_abs_top);
     cc_setsize($int6, 15, ^setsize_abs, ^setsize_abs);
     if (clan_getchatuserworld($int3) = map_world) {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     } else {
         cc_setcolour(0xffff64);
     }

@@ -1,6 +1,6 @@
 // 5360
-[proc,clientscript_5360](component $component0, int $int1, int $int2, int $int3, int $int4)
-if ($int4 = 1) {
+[proc,clientscript_5360](component $component0, int $int1, int $int2, int $int3, boolean $boolean4)
+if ($boolean4 = true) {
     if (cc_find($component0, $int1) = true) {
         cc_setgraphic(graphic_7829);
     }

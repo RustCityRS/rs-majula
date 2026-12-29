@@ -2,7 +2,7 @@
 [clientscript,script524](component $component0, component $component1)
 def_int $int2 = 0;
 if (%assist_earned_xp >= 300000) {
-    if_setcolour($component0, 0xff0000);
+    if_setcolour($component0, ^red);
     return;
 }
 if ($component0 = assister_interface:runecraft_text) {

@@ -11,9 +11,9 @@ while ($int0 <= enum_getoutputcount(enum_2119)) {
         if_settext(enum(int, component, enum_2119, $int0), "<tostring($int1)> Coins");
     }
     if (inv_total(inv, coins) >= $int1) {
-        if_setcolour(enum(int, component, enum_2119, $int0), 0x00ff00);
+        if_setcolour(enum(int, component, enum_2119, $int0), ^green);
     } else {
-        if_setcolour(enum(int, component, enum_2119, $int0), 0xff0000);
+        if_setcolour(enum(int, component, enum_2119, $int0), ^red);
     }
     $int0 = calc($int0 + 1);
 }
