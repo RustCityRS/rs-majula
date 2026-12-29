@@ -1,4 +1,9 @@
 [oploc1,_rc_exit_portal]
+// The law temple's exit, with the glowing orb in the pack (no source found for the wording).
+if (loc_type = lawtemple_exit_portal & inv_total(inv, devious_glowingorb) > 0) {
+    mes("The power of Saradomin recognises the orb you're carrying. You cannot take it through the rift like that.");
+    return;
+}
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
 if ($data = null) {
     ~displaymessage(^dm_default);
@@ -10,8 +15,9 @@ p_telejump(map_findsquare(db_getfield($data, runecraft_table:exit_coord, random(
 
 [oplocu,_rc_altar]
 switch_obj(last_useitem) {
-    case blankrune : @runecraft_runes;
+    case blankrune, blankrune_high : @runecraft_runes;
     case tiara : @runecraft_bind_tiara;
+    case dramen_staff : @lunar_staff_enchant;
     case default : ~displaymessage(^dm_default);
 }
 
@@ -66,8 +72,20 @@ if ($level < $levelreq) {
     return;
 }
 
-def_int $total_ess = inv_total(inv, blankrune);
+// Both essences bind at the air to body altars, the ones free worlds have; the
+// members' altars take pure essence alone (wiki "Runecrafting" rev 4290034).
+def_int $rune_ess = inv_total(inv, blankrune);
+if (db_getfield($data, runecraft_table:members, 0) = ^true) {
+    $rune_ess = 0;
+}
+def_int $pure_ess = inv_total(inv, blankrune_high);
+def_int $total_ess = calc($rune_ess + $pure_ess);
 if ($total_ess = 0) {
+    // No source words the refusal of rune essence at a members' altar.
+    if (inv_total(inv, blankrune) > 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
     // osrs has rune essences. But when mining rune ess in this version it says rune stones
     // so this is just a guess
     ~mesbox("You do not have any rune stones to bind.");
@@ -92,13 +110,26 @@ if(sub(^max_32bit_int, inv_total(inv, $rune)) < $craft_count) {
 // if $craft_count uses free_space as the value, it may not round exactly to $rune_count_per_ess
 $total_ess = calc($craft_count / $rune_count_per_ess);
 
-inv_del(inv, blankrune, $total_ess);
+// Every essence that fits the altar is used, so which kind goes first never shows.
+if ($pure_ess > 0) {
+    inv_del(inv, blankrune_high, $pure_ess);
+}
+if ($rune_ess > 0) {
+    inv_del(inv, blankrune, $rune_ess);
+}
 // 289 pays with stat_advance, here and below; 2011's xp counter
 // counts what ~givexp pays (player/scripts/xp.rs2).
 ~givexp(runecraft, calc($total_ess * db_getfield($data, runecraft_table:experience, 0)));
 // later revs they just use oc_name($rune), i think after 2007 or so
 mes("You bind the temple's power into <db_getfield($data, runecraft_table:name, 0)> Runes.");
 inv_add(inv, $rune, calc($total_ess * $rune_count_per_ess));
+// The Explorer's rings' extra runes, each worth an essence's experience (2011 wiki, "Explorer's ring 2").
+def_int $extra = ~explorers_ring_extra_runes($rune, $total_ess);
+if ($extra > 0 & inv_itemspace(inv, $rune, $extra, inv_size(inv)) = true) {
+    ~givexp(runecraft, calc($extra * db_getfield($data, runecraft_table:experience, 0)));
+    inv_add(inv, $rune, $extra);
+}
+~task_lumbridge_runes_crafted($rune, calc($total_ess * $rune_count_per_ess));
 p_delay(3);
 
 

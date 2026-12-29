@@ -1,0 +1,6 @@
+// Reward: the cache lists wanted_solus_trophy; the 5,000 Slayer XP figure is not sourced here
+// (rs-majula-spec wanted_quest.toml has stage 11 only), so the reward text is on the For-Tyler list.
+[queue,wanted_complete]
+%wanted_main = ^wanted_complete;
+session_log(^log_adventure, "Quest complete: Wanted!");
+~send_quest_complete2(^questlist_wanted, wanted_solus_trophy, 250, ^wanted_questpoints, "You have completed Wanted!", "1 Quest Point");

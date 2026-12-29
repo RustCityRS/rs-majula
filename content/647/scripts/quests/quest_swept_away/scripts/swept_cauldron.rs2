@@ -1,0 +1,73 @@
+// Maggie's cauldron (loc 39441, multiloc on swept_quest, cache 786): stir at 30, fill bowls at
+// 50-59. Lines: T; the refusal before she asks as V11c (https://www.youtube.com/watch?v=enVRhjlD8C4)
+// shows it.
+
+[oploc1,swept_cauldron_stir] @swept_stir_cauldron;
+
+[oplocu,swept_cauldron_stir]
+if (last_useitem = swept_broom) {
+    @swept_stir_cauldron;
+}
+~displaymessage(^dm_default);
+
+[label,swept_stir_cauldron]
+if (%swept_quest ! ^swept_stir | (inv_total(inv, swept_broom) = 0 & inv_total(worn, swept_broom) = 0)) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~swept_set_progress(^swept_stirred);
+~chatplayer("<p,happy>There, that should do it.");
+
+[oplocu,swept_cauldron_pre]
+if (last_useitem = swept_broom & %swept_quest > ^swept_not_started & %swept_quest < ^swept_stir) {
+    ~chatnpc_specific("Maggie", swept_maggie, "<p,angry>Cha! What are you trying to do? Don't you know it's polite to talk to a body before you go messin' with her cauldron?");
+    ~chatplayer("<p,neutral>Oh, right. Of course.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,swept_cauldron_post_sip] @swept_fill_goulash;
+
+[oplocu,swept_cauldron_post_sip]
+if (last_useitem = bowl_empty) {
+    @swept_fill_goulash;
+}
+~displaymessage(^dm_default);
+
+// Messages: T. No source found: one stage per bowl.
+[label,swept_fill_goulash]
+if (%swept_quest < ^swept_complete | %swept_quest >= ^swept_bowls_done) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, bowl_empty) = 0) {
+    mes("You need a bowl in order to take goulash from Maggie's cauldron.");
+    return;
+}
+inv_del(inv, bowl_empty, 1);
+inv_add(inv, swept_bowl, 1);
+%swept_quest = calc(%swept_quest + 1);
+mes("You fill a bowl with goulash from Maggie's cauldron.");
+
+// Drink: 2011's lamp, stat level x 10 experience (2011 wiki, revision 556520), an empty bowl left.
+[opheld1,swept_bowl]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_swept;
+if_openmain(interface_134);
+
+[label,swept_goulash_confirm](stat $stat)
+if (inv_total(inv, swept_bowl) = 0) {
+    if_close;
+    return;
+}
+if_close;
+inv_del(inv, swept_bowl, 1);
+inv_add(inv, bowl_empty, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+def_int $xp = multiply(stat_base($stat), 10);
+stat_advance($stat, multiply($xp, 10));
+mes("The goulash gives you a pleasant, warm feeling.");
+mes("You have been awarded <tostring($xp)> <enum(stat, string, stat_names, $stat)> experience.");

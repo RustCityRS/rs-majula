@@ -1,0 +1,103 @@
+[opnpc1,qip_obs_proffesors_assistant]
+switch_int(%itgronigen) {
+    // 2011 wiki, Observatory Quest revision 545684.
+    case ^itgronigen_claimed_wine :
+        ~chatnpc("<p,quiz>How was the wine?");
+        ~chatplayer("<p,happy>That was good stuff, *hic*! Wheresh the professher?");
+    case ^itgronigen_complete :
+        ~chatnpc("<p,happy>Well, hello again.|Thanks for helping out the professor.");
+		~chatnpc("<p,happy>You've made my life much easier!|Have a drink on me!");
+        inv_add(inv, jug_wine, 1);
+        %itgronigen = ^itgronigen_claimed_wine;
+        ~objbox(jug_wine, "The assistant gives you some wine.", 250, 0, ^objbox_height);
+        ~chatplayer("<p,happy>Thanks very much.");
+    case ^itgronigen_sent_telescope :
+        // guides don't mention you can claim the wine before finishing the quest so 
+        // i'm guessing it's the OSRS dialogue without the instructions on how to get there
+        ~chatplayer("<p,neutral>Hello again.");
+        ~chatnpc("<p,happy>Ah, it's the telescope repairman! The professor is waiting for you in the Observatory.");
+    case ^itgronigen_given_mould :
+        ~chatnpc("<p,quiz>How can I help you?");
+        switch_int(~p_choice2("I can't make the lens!", 1, "I don't need any help, thanks.", 2)) {
+            case 1 :
+                ~chatplayer("<p,sad>I can't make the lens!");
+                ~chatnpc("<p,neutral>Crafting objects like this requires skill.|You may need to practice more first...");
+            case 2 : @assistant_dontneedhelp;
+        }          
+    // NVa1b5Ng1wY
+    case ^itgronigen_given_glass :
+        ~chatplayer("<p,quiz>Can I speak with you?");
+        ~chatnpc("<p,neutral>Why, of course. What is it?");
+        ~chatplayer("<p,quiz>Where can I find this lens mould you mentioned?");
+        ~chatnpc("<p,neutral>I'm sure I heard one of those goblins talking about it. I bet they've hidden it somewhere. Probably using it for some strange purpose, I'm sure.");
+        ~chatplayer("<p,quiz>What makes you say that?");
+        ~chatnpc("<p,sad>I had a nice new star chart, until recently. I went out to do an errand for the professor the other day, only to see a goblin using it...");
+        ~chatnpc("<p,angry>...as some kind of makeshift hankey to blow his nose!");
+        ~chatplayer("<p,neutral>Oh dear.");
+        ~chatnpc("<p,neutral>You may want to look through the dungeon they have under their little village.");
+        ~chatplayer("<p,happy>Thanks for the advice.");
+    case ^itgronigen_given_bronze :
+        ~chatnpc("<p,quiz>How can I help you?");
+        switch_int(~p_choice2("I'm having problems getting glass.", 1, "I don't need any help, thanks.", 2)) {
+            case 1 :
+                ~chatplayer("<p,quiz>I'm having problems getting glass.");
+                ~chatnpc("<p,quiz>Don't you know how to make glass?");
+                ~chatnpc("<p,neutral>Unfortunately we dont have those skills.|I remember reading about that somewhere...");
+            case 2 : @assistant_dontneedhelp;
+        }         
+    case ^itgronigen_given_planks :
+        if(inv_total(inv, bronze_bar) > 0) {
+            // NVa1b5Ng1wY
+            ~chatplayer("<p,quiz>Might I have a word?");
+            ~chatnpc("<p,neutral>Sure, how can I help you?");
+            ~chatplayer("<p,happy>The bronze bar is ready, and waiting for the professor.");
+            ~chatnpc("<p,happy>He'll surely be pleased. Go ahead and give it to him.");
+            return;
+        }
+        ~chatnpc("<p,quiz>How can I help you?");
+        switch_int(~p_choice2("I can't see any bronze around.", 1, "I don't need any help, thanks.", 2)) {
+            case 1 :
+                ~chatplayer("<p,quiz>I can't see any bronze around.");
+                ~chatnpc("<p,neutral>You'll need to use tin and copper ore on a furnace|to produce this metal.");
+            case 2 : @assistant_dontneedhelp;
+        }       
+    case ^itgronigen_started :
+        if(inv_total(inv, woodplank) >= 3) {
+            // NVa1b5Ng1wY (2011-04-27)
+            ~chatplayer("<p,quiz>Can I speak with you?");
+            ~chatnpc("<p,neutral>Why, of course. What is it?");
+            ~chatplayer("<p,happy>I've got some planks for the telescope's base.");
+            ~chatnpc("<p,happy>Good work! The professor has been eagerly awaiting them.");
+            return;
+        }
+        ~chatnpc("<p,quiz>How can I help you?");
+        switch_int(~p_choice2("I can't find any planks!", 1, "I don't need any help, thanks.", 2)) {
+            case 1 :
+                ~chatplayer("<p,quiz>I can't find any planks!");
+                ~chatnpc("<p,neutral>I understand planks can be found at the barbarian outpost, to the north east of Ardougne. You will probably have to trek over there to find some...");
+            case 2 : @assistant_dontneedhelp;
+        }
+    case ^itgronigen_not_started :
+        ~chatnpc("<p,neutral>Hello wanderer.|Do you require any assistance?");
+        switch_int(~p_choice3("Yes, what do you two do here?", 1, "No, just looking around thanks.", 2, "Can I have a look through that telescope?", 3)) {
+            case 1 :
+                ~chatplayer("<p,quiz>Yes, what do you two do here?");
+                ~chatnpc("<p,happy>Glad you ask. This is the Observatory reception.");
+                ~chatnpc("<p,happy>Up on the cliff is the Observatory dome,|from which you can view the heavens.");
+                ~chatnpc("<p,sad>That is, before the telescope was damaged by those monsters outside...");
+            case 2 :
+                ~chatplayer("<p,happy>No, just looking around thanks.");
+                ~chatnpc("<p,happy>Okay, just don't break anything.|If you need any help, let me know.");
+                ~mesbox("The assistant continues with his work.");
+            case 3 :
+                ~chatplayer("<p,quiz>Can I have a look through that telescope?");
+                ~chatnpc("<p,neutral>You can. You won't see much though.");
+                ~chatplayer("<p,quiz>And that's because?");
+                ~chatnpc("<p,neutral>Just talk to the professor. He'll fill you in.");
+        }
+}
+
+[label,assistant_dontneedhelp]
+~chatplayer("<p,happy>I don't need any help, thanks.");
+~chatnpc("<p,happy>Oh, okay then if you are sure.");
+~mesbox("The assistant continues with his work.");

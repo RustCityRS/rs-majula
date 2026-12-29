@@ -1,0 +1,32 @@
+// The Feud, start. Source tags: T = runescape.wiki Transcript:The Feud (rev 9602129, 2013-12-17,
+// the earliest revision; no 2011 recording of these lines is found).
+// The transcript's indent tree is ambiguous at the accept/decline branch; the shape built is
+// noted in the PR's For-Tyler list.
+[opnpc1,feud_ali_m]
+if (%feud_var = ^feud_mayor_told) {
+    @feud_realisation;
+}
+if (%feud_var > ^feud_not_started) {
+    ~chatnpc("<p,happy>Good day and welcome back to Al Kharid."); // T
+    ~chatplayer("<p,happy>Hello to you too."); // T
+    return;
+}
+~chatnpc("<p,happy>Good day and welcome back to Al Kharid."); // T
+~chatplayer("<p,happy>Hello to you too."); // T
+~chatnpc("<p,happy>My name is Ali Morrisane - the greatest salesman in the world."); // T
+~chatplayer("<p,quiz>If you are, then why are you still selling goods from a stall?"); // T
+~chatnpc("<p,neutral>Well one can only do and sell so much. If I had more staff I'd be able to sell more, rather than waste my time on menial things I could get on with selling sand to the Bedabin and useless tourist trinkets to everyone."); // T
+if (~p_choice2("I'm far too busy - adventuring is a full time job you know.", 1, "I'd like to help you but......", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm far too busy - adventuring is a full time job you know."); // T
+    return;
+}
+~chatplayer("<p,neutral>I'd like to help you but......"); // T
+~chatnpc("<p,happy>Yes I know, I know - the life of a shop keeper isn't slaying dragons and wooing damsels but it has its charms. Although you can help me in another way, a nephew of mine lives not too far from here in a little town called Pollnivneach. If you could fetch him here I'll give you the first month of his salary!"); // T
+if (~p_choice2("I'll find you your help.", 1, "No, I'm really too busy.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, I'm really too busy."); // T
+    return;
+}
+~chatplayer("<p,happy>I'm far too busy to carry out errands for shopkeepers - maybe later. But you had better become the biggest merchant in RuneScape once I succeed!"); // T
+~chatnpc("<p,happy>Ah, many thanks, my friend. My nephew's name is 'Ali' and he lives to the south in a town called 'Pollnivneach'. Tell him uncle Ali M needs his help up in Al Kharid. Now have a look at my wares."); // T
+%feud_var = ^feud_started;
+~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);

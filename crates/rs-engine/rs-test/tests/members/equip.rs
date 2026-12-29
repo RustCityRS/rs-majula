@@ -64,7 +64,9 @@ fn wield(engine: &mut Engine, name: &str, level: u16) -> bool {
 /// a level message, or for the dragonhide body the Dragon Slayer one that
 /// 289 checks first.
 fn refused() -> bool {
-    !calls_for("mes").is_empty()
+    calls_for("mes").iter().any(|m| {
+        !m.contains("You have completed the Task") && !m.contains("You have now completed")
+    })
 }
 
 #[cfg(since_647)]
@@ -232,5 +234,44 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
             .and_then(|p| p.invs.get(&worn))
             .is_some_and(|w| w.total(obj) == 1);
         assert!(worn_shield, "the shield is worn");
+    });
+}
+
+/// What a worn item hides of the body under it (`wearpos2`/`wearpos3`), server-side
+/// data the 2011 cache doesn't carry. The values come from the first dated cache that has
+/// them, RuneScape build 712 (14 April 2012, openrs2 cache 299), on items whose models match
+/// cache 786; wizards_robe's is derived from cache 786 (its worn model includes the stock arms).
+#[cfg(all(since_647, before_742))]
+#[test]
+fn worn_items_hide_the_body_under_them() {
+    use rs_pack::types::WearPos;
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let hides = |name: &str| {
+            let obj = engine.cache.objs.get_by_id(id(engine, name)).unwrap();
+            (obj.wearpos2, obj.wearpos3)
+        };
+        assert_eq!(hides("khazard_helmet"), (Some(WearPos::Head), None));
+        assert_eq!(hides("gasmask"), (Some(WearPos::Head), Some(WearPos::Jaw)));
+        assert_eq!(
+            hides("plague_jacket"),
+            (Some(WearPos::Arms), Some(WearPos::Hands))
+        );
+        assert_eq!(hides("white_claws"), (Some(WearPos::LeftHand), None));
+        assert_eq!(hides("wizards_robe"), (Some(WearPos::Arms), None));
+        // The disputed head items, settled from dated 2010-11 pictures (see their comments).
+        assert_eq!(
+            hides("rune_full_helm_charged"),
+            (Some(WearPos::Head), Some(WearPos::Jaw))
+        );
+        assert_eq!(hides("viking_helmet_crush"), (Some(WearPos::Head), None));
+        assert_eq!(hides("pvpw_hood"), (Some(WearPos::Head), None));
+        assert_eq!(
+            hides("hvh_black_dhide_coif_80"),
+            (Some(WearPos::Head), None)
+        );
+        assert_eq!(hides("rcguild_hat_green2"), (None, None));
+        // Hats that leave the hair showing, in build 712 as in the 2013 wiki picture.
+        assert_eq!(hides("xmas10_salty_claws_hat"), (None, None));
+        assert_eq!(hides("santa_hat"), (None, None));
     });
 }

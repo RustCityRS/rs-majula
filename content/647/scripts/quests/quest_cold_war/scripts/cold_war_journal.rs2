@@ -1,0 +1,55 @@
+// Cold War's journal, View on the quest list's row 117 (quest_list.rs2).
+// No source found: the journal's wording for every stage (our own, each the shortest line the
+// quest's sourced facts give: who the player is to see or what to bring).
+[label,questlist_cold_war]
+def_string $text;
+if (%peng_quest = ^cold_war_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Larry @dbl@at the @red@Ardougne Zoo@dbl@. I need level @red@10 Hunter@dbl@, @red@34 Construction@dbl@, @red@30 Crafting @dbl@and @red@30 Agility@dbl@.";
+} else if (%peng_quest = ^cold_war_started) {
+    $text = "@dbl@I should take @red@10 oak planks@dbl@, @red@10 steel nails@dbl@, a @red@hammer@dbl@, a @red@spade @dbl@and @red@5 feathers @dbl@to @red@Larry @dbl@at the @red@dock east of Rellekka@dbl@.";
+} else if (%peng_quest = ^cold_war_on_iceberg | %peng_quest = ^cold_war_hide_built) {
+    $text = "@dbl@I am to build a @red@bird hide @dbl@on the iceberg with the @red@planks @dbl@and cover it with the @red@spade@dbl@.";
+} else if (%peng_quest = ^cold_war_hide_covered) {
+    $text = "@dbl@The hide is built. I should speak to @red@Larry @dbl@so we can watch the penguins.";
+} else if (%peng_quest = ^cold_war_cutscene_seen) {
+    $text = "@dbl@I have seen the penguins. I should leave the iceberg and speak to @red@Larry @dbl@in @red@Rellekka@dbl@.";
+} else if (%peng_quest = ^cold_war_craft_suit) {
+    $text = "@dbl@I need to make a @red@clockwork penguin suit@dbl@ and take it to the iceberg.";
+} else if (%peng_quest = ^cold_war_hide_destroyed) {
+    $text = "@dbl@The bird hide was destroyed. I should @red@examine @dbl@the remains.";
+} else if (%peng_quest = ^cold_war_to_zoo) {
+    $text = "@dbl@I should speak to @red@Larry @dbl@at the @red@Ardougne Zoo @dbl@and put on the penguin suit.";
+} else if (%peng_quest = ^cold_war_to_lumbridge) {
+    $text = "@dbl@The penguin gave me a @red@mission report@dbl@. I should tell @red@Larry @dbl@in @red@Lumbridge@dbl@.";
+} else if (%peng_quest = ^cold_war_phrase) {
+    $text = "@dbl@I need a @red@secret phrase @dbl@for the @red@sheep in Lumbridge@dbl@. The @red@penguin at the Zoo @dbl@may tell me for a @red@raw cod@dbl@.";
+} else if (%peng_quest = ^cold_war_fred) {
+    $text = "@dbl@I should speak to the @red@sheep @dbl@in Lumbridge with the @red@phrase@dbl@.";
+} else if (%peng_quest = ^cold_war_password) {
+    $text = "@dbl@The sheep want me to find out about @red@Fred the Farmer@dbl@, then to report back to them.";
+} else if (%peng_quest = ^cold_war_to_iceberg) {
+    $text = "@dbl@I have the sheep's @red@report@dbl@. I should tell @red@Larry@dbl@, who will take me to the iceberg.";
+} else if (%peng_quest = ^cold_war_gear_up) {
+    $text = "@dbl@I need an @red@ID card @dbl@and a @red@mission report @dbl@from @red@Noodle@dbl@, who wants @red@swamp tar @dbl@and @red@5 feathers@dbl@.";
+} else if (%peng_quest = ^cold_war_have_id) {
+    $text = "@dbl@I have an ID card. I should show it to the @red@KGP agent@dbl@.";
+} else if (%peng_quest = ^cold_war_inside) {
+    $text = "@dbl@I should go inside and be @red@debriefed@dbl@.";
+} else if (%peng_quest = ^cold_war_course) {
+    $text = "@dbl@I must complete a lap of the @red@agility course @dbl@and speak to the @red@Agility Instructor@dbl@.";
+} else if (%peng_quest = ^cold_war_next_step) {
+    $text = "@dbl@I should tell @red@Larry @dbl@what I saw.";
+} else if (%peng_quest = ^cold_war_bards) {
+    $text = "@dbl@I need to find a way into the @red@War Room@dbl@. The @red@penguin bards@dbl@, Ping and Pong, may know one.";
+} else if (%peng_quest = ^cold_war_instruments) {
+    $text = "@dbl@Ping and Pong want a @red@cowbell @dbl@and @red@bongos@dbl@.";
+} else if (%peng_quest = ^cold_war_war_room) {
+    $text = "@dbl@The bards have played. I should enter the @red@War Room@dbl@.";
+} else if (%peng_quest = ^cold_war_icelords) {
+    $text = "@dbl@I was caught and thrown in a cage with the @red@Ice Lords@dbl@. I must escape.";
+} else if (%peng_quest = ^cold_war_larry_final) {
+    $text = "@dbl@I should speak to @red@Larry@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Cold War", $text);
