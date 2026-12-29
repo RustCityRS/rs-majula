@@ -495,7 +495,13 @@ fn the_three_drinking_buddies_give_seeds_two_to_four() {
         let pick = var(engine, &client, "forgettabletale_rowdy_item") as usize;
         assert!((1..=24).contains(&pick), "rowdy item {pick}");
         let item = ROWDY_ITEMS[pick - 1];
-        let name = engine.cache.objs.get_by_debugname(item).unwrap().name.clone();
+        let name = engine
+            .cache
+            .objs
+            .get_by_debugname(item)
+            .unwrap()
+            .name
+            .clone();
         let name = name.expect("item name");
         says(
             &t,
@@ -520,7 +526,10 @@ fn the_three_drinking_buddies_give_seeds_two_to_four() {
             "dwarfrock_engineer2",
             &["What if I offer you a drink?"],
         );
-        says(&t, &["Shtout's are just on the table over there, help yourshelf!"]);
+        says(
+            &t,
+            &["Shtout's are just on the table over there, help yourshelf!"],
+        );
         assert_eq!(total(engine, &client, "kelda_hop_seed"), 2);
         give(engine, &client, 1, "dwarven_stout", 1);
         let t = talk(
@@ -551,7 +560,10 @@ fn the_three_drinking_buddies_give_seeds_two_to_four() {
             DWARF,
             &["I need to know about the Red Axe..."],
         );
-        says(&t, &["Not yet, no. I need to grow my seeds into hops first."]);
+        says(
+            &t,
+            &["Not yet, no. I need to grow my seeds into hops first."],
+        );
     });
 }
 
@@ -580,11 +592,20 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
 
 /// Puts the player on a free tile of `level` near a loc.
 fn stand_near(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    let (sx, sz) = [(-1i16, 0i16), (0, -1), (0, 1), (1, 0), (-2, 0), (0, -2), (0, 2), (2, 0)]
-        .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a free tile near {x}, {z}"));
+    let (sx, sz) = [
+        (-1i16, 0i16),
+        (0, -1),
+        (0, 1),
+        (1, 0),
+        (-2, 0),
+        (0, -2),
+        (0, 2),
+        (2, 0),
+    ]
+    .into_iter()
+    .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+    .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+    .unwrap_or_else(|| panic!("a free tile near {x}, {z}"));
     engine.harness_telejump(client.pid, sx, level, sz);
     settle(engine, client, 3);
 }
@@ -663,7 +684,11 @@ fn pass(engine: &mut Engine, client: &HarnessClient, stamp: &str, minutes: i32) 
 fn rind_lets_the_hops_be_planted_and_they_grow() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let varp = engine.cache.varps.get_by_debugname("farming_varp_9").unwrap();
+        let varp = engine
+            .cache
+            .varps
+            .get_by_debugname("farming_varp_9")
+            .unwrap();
         assert_eq!(varp.scope, VarPlayerScope::Perm, "the vat is saved");
         let mut client = login(engine, "ft_patch", 30, PATCH);
         give(engine, &client, 0, "rake", 1);
@@ -672,7 +697,10 @@ fn rind_lets_the_hops_be_planted_and_they_grow() {
         let patch = "farming_hops_patch_keldagrim";
         stand_near(engine, &mut client, PATCH, 0);
         let t = use_on(engine, &mut client, "kelda_hop_seed", patch, PATCH);
-        says(&t, &["I'd better ask the gardener for permission to use this patch first."]);
+        says(
+            &t,
+            &["I'd better ask the gardener for permission to use this patch first."],
+        );
         converse(engine, &mut client, &[], 20);
         stand(engine, &mut client, RIND);
         let t = talk(engine, &mut client, GARDENER, &[]);
@@ -691,7 +719,10 @@ fn rind_lets_the_hops_be_planted_and_they_grow() {
         says(&t, &["Not yet, but I've planted the seeds."]);
         pass(engine, &client, "forget_hop_planted", 20);
         let t = watch(engine, &mut client, 60);
-        says(&t, &["Perhaps I should take a look and see if my Kelda hops have grown..."]);
+        says(
+            &t,
+            &["Perhaps I should take a look and see if my Kelda hops have grown..."],
+        );
         assert_eq!(farming(engine, &client), 8);
         stand_near(engine, &mut client, PATCH, 0);
         operate(engine, &mut client, patch, PATCH);
@@ -719,7 +750,13 @@ fn rinds_letter_earns_two_marrentill_seeds() {
         assert_eq!(total(engine, &client, "forget_gardener_letter"), 1);
         stand(engine, &mut client, ELSTAN);
         let t = talk(engine, &mut client, "elstan", &[]);
-        says(&t, &["Ah, you mean Rind?", "I look forward to the next conference."]);
+        says(
+            &t,
+            &[
+                "Ah, you mean Rind?",
+                "I look forward to the next conference.",
+            ],
+        );
         assert_eq!(total(engine, &client, "forget_gardener_letter"), 0);
         stand(engine, &mut client, RIND);
         let t = talk(engine, &mut client, GARDENER, &[]);
@@ -767,14 +804,29 @@ fn the_vat_brews_the_stout_and_the_dwarf_tells_his_tale() {
         assert_eq!(var(engine, &client, "farming_varp_9") & 0xFF, 69);
         pass(engine, &client, "forget_vat_started", 5);
         let t = watch(engine, &mut client, 60);
-        says(&t, &["Perhaps I should have a look and see if my Kelda Stout has brewed..."]);
+        says(
+            &t,
+            &["Perhaps I should have a look and see if my Kelda Stout has brewed..."],
+        );
         assert_eq!(var(engine, &client, "farming_varp_9") & 0xFF, 71);
         stand_near(engine, &mut client, VALVE, 1);
         let t = operate(engine, &mut client, "vat_valve_1", VALVE);
-        says(&t, &["You turn the valve.", "The barrel now contains 1 pint of Kelda Stout."]);
+        says(
+            &t,
+            &[
+                "You turn the valve.",
+                "The barrel now contains 1 pint of Kelda Stout.",
+            ],
+        );
         stand_near(engine, &mut client, BARREL, 1);
         let t = use_on(engine, &mut client, "beer_glass", "loc_7431", BARREL);
-        says(&t, &["You pour a glass of Kelda stout.", "The barrel is now empty."]);
+        says(
+            &t,
+            &[
+                "You pour a glass of Kelda stout.",
+                "The barrel is now empty.",
+            ],
+        );
         assert_eq!(total(engine, &client, "kelda_stout"), 1);
         assert_eq!(var(engine, &client, "farming_varp_9"), 0);
         assert_eq!(stage(engine, &client), 60);
@@ -798,7 +850,13 @@ fn the_vat_brews_the_stout_and_the_dwarf_tells_his_tale() {
         says(&t, &["I don't know anyshing about the Red Kebabs."]);
         stand(engine, &mut client, VELDABAN);
         let t = talk(engine, &mut client, LEADER, &[]);
-        says(&t, &["I think I'm on to something!", "Please go and check it out!"]);
+        says(
+            &t,
+            &[
+                "I think I'm on to something!",
+                "Please go and check it out!",
+            ],
+        );
     });
 }
 
@@ -807,7 +865,12 @@ fn blandebir_fills_a_pot_and_the_barmaid_replaces_a_lost_stout() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ft_yeast", 60, BARMAID);
-        let t = talk(engine, &mut client, "dwarf_city_barmaid_poor", &["I'd like a Kelda stout please."]);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_barmaid_poor",
+            &["I'd like a Kelda stout please."],
+        );
         says(&t, &["I found a little left over Kelda stout"]);
         assert_eq!(total(engine, &client, "kelda_stout"), 1);
         give(engine, &client, 1, "pot_empty", 1);
@@ -817,7 +880,11 @@ fn blandebir_fills_a_pot_and_the_barmaid_replaces_a_lost_stout() {
             engine,
             &mut client,
             "blandebir",
-            &["Can you sell me any ale yeast?", "Fill your pot", "Nothing, thanks!"],
+            &[
+                "Can you sell me any ale yeast?",
+                "Fill your pot",
+                "Nothing, thanks!",
+            ],
         );
         says(&t, &["I'll want 25 coins for each pot of yeast."]);
         assert_eq!(total(engine, &client, "ale_yeast"), 1);
@@ -898,7 +965,11 @@ fn ride(engine: &mut Engine, client: &mut HarnessClient, clicks: &[(i32, usize)]
         press(engine, client, switch, times);
     }
     if !clicks.is_empty() {
-        assert_ne!(var(engine, client, "forget_puzzle_var"), 0, "stones are placed");
+        assert_ne!(
+            var(engine, client, "forget_puzzle_var"),
+            0,
+            "stones are placed"
+        );
     }
     engine.harness_close_modal(client.pid);
     settle(engine, client, 2);
@@ -913,11 +984,23 @@ fn the_conductor_veldaban_and_the_director_have_the_boards_removed() {
         let mut client = login(engine, "ft_boards", 70, VELDABAN);
         set_var(engine, &client, "giantdwarf_main", 50 | 3 << 19);
         stand(engine, &mut client, KELD_CART);
-        let t = click(engine, &mut client, 1, "keldagrim_train_cart", KELD_CART, &[]);
+        let t = click(
+            engine,
+            &mut client,
+            1,
+            "keldagrim_train_cart",
+            KELD_CART,
+            &[],
+        );
         says(&t, &["That tunnel is inaccessible."]);
 
         stand_near(engine, &mut client, CONDUCTOR_AT, 0);
-        let t = talk(engine, &mut client, CONDUCTOR, &["Ask about closed off tunnel."]);
+        let t = talk(
+            engine,
+            &mut client,
+            CONDUCTOR,
+            &["Ask about closed off tunnel."],
+        );
         says(
             &t,
             &[
@@ -927,7 +1010,12 @@ fn the_conductor_veldaban_and_the_director_have_the_boards_removed() {
             ],
         );
         assert_eq!(stage(engine, &client), 72);
-        let t = talk(engine, &mut client, CONDUCTOR, &["Ask about closed off tunnel."]);
+        let t = talk(
+            engine,
+            &mut client,
+            CONDUCTOR,
+            &["Ask about closed off tunnel."],
+        );
         says(&t, &["I can't help you, sorry."]);
 
         stand(engine, &mut client, VELDABAN);
@@ -943,7 +1031,13 @@ fn the_conductor_veldaban_and_the_director_have_the_boards_removed() {
         let director = "dwarf_city_director_blue_opal";
         stand_by_npc(engine, &mut client, director);
         let t = talk(engine, &mut client, director, &[]);
-        says(&t, &["Have you seen the statue?", "I'll order the removal at once!"]);
+        says(
+            &t,
+            &[
+                "Have you seen the statue?",
+                "I'll order the removal at once!",
+            ],
+        );
         assert_eq!(
             var(engine, &client, "forget_main_var") & BOARDS_GONE,
             BOARDS_GONE
@@ -954,7 +1048,14 @@ fn the_conductor_veldaban_and_the_director_have_the_boards_removed() {
         says(&t, &["And? What of the Red Axe?", "Happy to hear that!"]);
 
         stand(engine, &mut client, KELD_CART);
-        let t = click(engine, &mut client, 1, "keldagrim_train_cart", KELD_CART, &[]);
+        let t = click(
+            engine,
+            &mut client,
+            1,
+            "keldagrim_train_cart",
+            KELD_CART,
+            &[],
+        );
         says(&t, &["I'm deep underground now"]);
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((at.x() >> 6, at.z() >> 6, at.y()), (29, 77, 1));
@@ -968,7 +1069,10 @@ fn the_card_box_gives_two_stones_that_cannot_be_dropped() {
         let mut client = cave(engine, "ft_stones");
         let card_box = "keldagrim_track_junction_card_box";
         let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
-        says(&t, &["You find a green stone and a yellow stone in the storage box."]);
+        says(
+            &t,
+            &["You find a green stone and a yellow stone in the storage box."],
+        );
         assert_eq!(total(engine, &client, GREEN), 1);
         assert_eq!(total(engine, &client, YELLOW), 1);
         let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
@@ -984,7 +1088,14 @@ fn the_card_box_gives_two_stones_that_cannot_be_dropped() {
         assert_eq!(total(engine, &client, GREEN), 1);
 
         stand_near(engine, &mut client, CAVE_CART, 1);
-        click(engine, &mut client, 2, "forget_train_cart", CAVE_CART, &["Yes."]);
+        click(
+            engine,
+            &mut client,
+            2,
+            "forget_train_cart",
+            CAVE_CART,
+            &["Yes."],
+        );
         assert_eq!(total(engine, &client, GREEN), 0);
         assert_eq!(total(engine, &client, YELLOW), 0);
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
@@ -1015,16 +1126,221 @@ fn the_stones_route_the_cart_to_both_checkpoints_and_on() {
         assert_eq!(total(engine, &client, GREEN), 2);
 
         // a = green, b = green, d = yellow: the second (a and c are cleared first).
-        let t = ride(engine, &mut client, &[(1, 1), (3, 2), (1, 1), (2, 1), (4, 1)]);
+        let t = ride(
+            engine,
+            &mut client,
+            &[(1, 1), (3, 2), (1, 1), (2, 1), (4, 1)],
+        );
         says(&t, &["another stone with a yellow marking"]);
         assert_eq!(total(engine, &client, YELLOW), 2);
 
         // Clear a, b, d; then a = yellow, c = yellow, f = green, g = green.
-        ride(
+        let t = ride(
             engine,
             &mut client,
             &[(1, 2), (2, 2), (4, 1), (1, 2), (3, 2), (6, 1), (7, 1)],
         );
+        says(&t, &["Pesky human, huh?"]);
         assert_eq!(stage(engine, &client), 80);
+    });
+}
+
+const STORY_EXIT_2: (u16, u16) = (1889, 4982);
+const STORY_EXIT_4: (u16, u16) = (1914, 4965);
+const CRATE_1: (u16, u16) = (1906, 4965);
+const CRATE_2: (u16, u16) = (1910, 4966);
+const CRATE_3: (u16, u16) = (1903, 4970);
+const BOOK: (u16, u16) = (1908, 4970);
+const OTHER_CASE: (u16, u16) = (1906, 4968);
+const BOOKCASE: &str = "dwarf_keldagrim_metal_bookcase";
+const G: i32 = 1;
+const Y: i32 = 2;
+
+/// Empties the machinery of puzzle `iface`, lays `(switch, colour)` and rides.
+fn lay(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    iface: i32,
+    stones: &[(i32, i32)],
+) -> Conversation {
+    set_var(engine, client, "forget_puzzle_var", 0);
+    set_var(engine, client, "forget_puzzle_var2", 0);
+    stand_near(engine, client, CONTROL_BOX, 1);
+    let loc = "keldagrim_track_junction_control_box";
+    let _opened = click(engine, client, 1, loc, CONTROL_BOX, &[]);
+    let player = engine.harness_player(client.pid).unwrap();
+    assert!(
+        player.is_interface_open(iface as u16),
+        "machinery {iface} is open: told {:?}",
+        _opened.messages
+    );
+    let base = if iface == 129 { 37 } else { 58 };
+    let mut green = total(engine, client, GREEN);
+    for &(switch, colour) in stones {
+        // Empty, green, yellow: a colour with no stone free is passed over.
+        let times = if colour == Y && green > 0 { 2 } else { 1 };
+        if colour == G {
+            green -= 1;
+        }
+        for _ in 0..times {
+            let mut p = ClientPacket::new();
+            p.p4(iface << 16 | (base + switch)).p2_alt3(-1).p2_alt1(-1);
+            client.send(ClientProt::IfButton1, &p.finish());
+            settle(engine, client, 2);
+        }
+    }
+    engine.harness_close_modal(client.pid);
+    settle(engine, client, 2);
+    stand_near(engine, client, CAVE_CART, 1);
+    click(engine, client, 1, "forget_train_cart", CAVE_CART, &[])
+}
+
+fn visit(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    stand_near(engine, client, at, 2);
+    click(engine, client, 1, loc, at, choices)
+}
+
+fn stones(engine: &Engine, client: &HarnessClient) -> (u32, u32) {
+    (total(engine, client, GREEN), total(engine, client, YELLOW))
+}
+
+#[test]
+fn the_player_overhears_the_red_axe_and_crosses_the_second_and_third_chasms() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_rooms", 80 | BOARDS_GONE, VELDABAN);
+
+        let t = visit(
+            engine,
+            &mut client,
+            "forget_story_exit_next",
+            STORY_EXIT_2,
+            &[],
+        );
+        says(
+            &t,
+            &[
+                "I should stay and listen for a bit longer...",
+                "What's the new plan?",
+                "Me dead human!",
+                "if it wasn't for that pesky human.",
+                "I'd better explore the rest of these mines.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 80);
+        let t = visit(
+            engine,
+            &mut client,
+            "forget_story_exit_next",
+            STORY_EXIT_2,
+            &[],
+        );
+        says(&t, &["Looks like another chasm I need to cross."]);
+        assert_eq!(stage(engine, &client), 90);
+
+        stand_near(engine, &mut client, CARD_BOX, 1);
+        let card_box = "keldagrim_track_junction_card_box";
+        let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
+        says(&t, &["a green stone and two yellow stones"]);
+        assert_eq!(stones(engine, &client), (1, 2));
+
+        let t = lay(engine, &mut client, 129, &[(1, G), (2, Y), (5, Y)]);
+        says(&t, &["another stone with a green marking on it."]);
+        assert_eq!(stones(engine, &client), (2, 2));
+        let t = lay(engine, &mut client, 129, &[(1, Y), (3, Y), (6, G), (11, G)]);
+        says(&t, &["yet another stone with a green marking on it."]);
+        assert_eq!(stones(engine, &client), (3, 2));
+        let t = lay(
+            engine,
+            &mut client,
+            129,
+            &[(1, G), (2, G), (4, G), (7, Y), (9, Y)],
+        );
+        says(&t, &["The box turns out to be completely empty."]);
+        lay(
+            engine,
+            &mut client,
+            129,
+            &[(1, G), (2, G), (4, Y), (10, G), (12, Y)],
+        );
+        assert_eq!(stage(engine, &client), 100);
+        assert_eq!(stones(engine, &client), (0, 0));
+
+        let next = "forget_story_exit_next";
+        let t = visit(engine, &mut client, next, STORY_EXIT_4, &[]);
+        says(&t, &["I should explore this room fully before moving on."]);
+        let crate_of = |n: u8| format!("forget_metal_crate_withpapers{n}");
+        let t = visit(engine, &mut client, &crate_of(3), CRATE_3, &[]);
+        says(&t, &["Statistical data, salary structures"]);
+        let t = visit(engine, &mut client, &crate_of(1), CRATE_1, &[]);
+        says(
+            &t,
+            &[
+                "addressed to the boatman",
+                "Colonel Grimsson of the Red Axe",
+            ],
+        );
+        let t = visit(engine, &mut client, &crate_of(2), CRATE_2, &[]);
+        says(
+            &t,
+            &["the drunken dwarf in Keldagrim", "Report on Intruder"],
+        );
+        let t = visit(engine, &mut client, BOOKCASE, OTHER_CASE, &[]);
+        says(&t, &["Statistical data, salary structures"]);
+        let t = visit(engine, &mut client, next, STORY_EXIT_4, &[]);
+        says(&t, &["I should explore this room fully before moving on."]);
+        let t = visit(engine, &mut client, BOOKCASE, BOOK, &[]);
+        says(
+            &t,
+            &["You find an interesting book", "Red Axe Employee Records"],
+        );
+        let t = visit(engine, &mut client, BOOKCASE, BOOK, &[]);
+        says(&t, &["from its shelf again."]);
+        let t = visit(engine, &mut client, BOOKCASE, OTHER_CASE, &[]);
+        says(&t, &["find no other books about the Red Axe."]);
+        visit(engine, &mut client, next, STORY_EXIT_4, &["No."]);
+        assert_eq!(stage(engine, &client), 100);
+        let t = visit(engine, &mut client, next, STORY_EXIT_4, &["Yes."]);
+        says(&t, &["What the Guthix is this? Another chasm?"]);
+        assert_eq!(stage(engine, &client), 110);
+
+        stand_near(engine, &mut client, CARD_BOX, 1);
+        let t = click(engine, &mut client, 1, card_box, CARD_BOX, &[]);
+        says(&t, &["two green stones and two yellow stones"]);
+        let t = lay(engine, &mut client, 130, &[(1, G), (2, G), (4, Y), (6, Y)]);
+        says(&t, &["one green, one yellow."]);
+        assert_eq!(stones(engine, &client), (3, 3));
+        let t = lay(
+            engine,
+            &mut client,
+            130,
+            &[(1, Y), (3, Y), (5, Y), (7, G), (9, G), (12, G)],
+        );
+        says(&t, &["you know what to do with those by now..."]);
+        assert_eq!(stones(engine, &client), (4, 4));
+        lay(
+            engine,
+            &mut client,
+            130,
+            &[
+                (1, G),
+                (2, G),
+                (4, Y),
+                (6, G),
+                (8, Y),
+                (11, G),
+                (14, Y),
+                (17, Y),
+            ],
+        );
+        assert_eq!(stage(engine, &client), 120);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(at.y(), 2, "in the sixth room");
     });
 }
