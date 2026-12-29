@@ -2,6 +2,8 @@
 // Lines: RS3 wiki transcript (Wayback 2025-08-20 of revision 36664020), not a dated 2011 source.
 // During the invasion (stage 70) each citizen offers "Talk about the zombie invasion."; the
 // transcript's other menu entries are those npcs' normal talk, which the hooks fall through to.
+// STAND-IN: the chatheads' expressions are not sourced, picked by the line's tone.
+// STAND-IN: the scrap of paper's objbox zoom is not sourced, 250 as the other quest objboxes here.
 
 // --- Thurgo (hooked from areas/area_port_sarim/scripts/thurgo.rs2) ---
 [proc,defender_thurgo_choice]()(boolean)
@@ -59,6 +61,7 @@ return(true);
 
 // The transcript says one of the four adopted descendants reveals the Fitzharmon marriage, at
 // random: %zemo_descendant 0 = not drawn yet, 1 Prysin, 2 Aeonisig, 3 Haig Halen, 4 Horvik.
+// STAND-IN: the odds of the draw are not sourced, an even 1 in 4, drawn once per player.
 [proc,defender_reveal_draw]()
 if (%zemo_descendant = 0) {
     %zemo_descendant = add(random(4), 1);
@@ -137,7 +140,6 @@ if (%zemo_descendant ! 2) {
 ~chatplayer("<p,neutral>Hi. I need to speak to you. A zombie army invaded the palace and you might be the one who is able to stop them.");
 ~chatnpc("<p,neutral>I'm flattered, but I'm sure I don't have the combat prowess for those kinds of shenanigans.");
 if (inv_total(inv, the_shield_of_arrav) = 0) {
-    ~chatplayer("<p,neutral>I'll see what I can do about them, then.");
     return;
 }
 ~chatplayer("<p,neutral>Ah, but the Shield of Arrav may be able to help here.");
@@ -202,13 +204,12 @@ if (~defender_invasion_choice = true) {
 // --- Dimintheis: the shield answers him; the zombies fall (cutscene not built) ---
 [opnpc1,dimintheis]
 if (%zemo_main ! ^zemo_descendant_hunt) {
-    ~mesbox("Dimintheis is not interested in talking right now.");
+    ~displaymessage(^dm_default);
     return;
 }
 ~chatplayer("<p,neutral>Dimintheis, I need to speak with you about a matter of some urgency. Zombies have invaded the palace and you might be the only one able to stop them.");
 ~chatnpc("<p,neutral>Well, I suppose I could help. I'm getting on a bit now, though; I'm not quite the warrior I used to be.");
 if (inv_total(inv, the_shield_of_arrav) = 0) {
-    ~chatplayer("<p,neutral>I'll come back when I have the Shield of Arrav.");
     return;
 }
 ~chatplayer("<p,neutral>I'm hoping the Shield of Arrav may help a little.");

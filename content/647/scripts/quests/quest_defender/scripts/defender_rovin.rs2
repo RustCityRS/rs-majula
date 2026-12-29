@@ -1,5 +1,7 @@
 // Captain Rovin's Defender of Varrock lines: RS3 wiki transcript (Wayback 2025-08-20 of
 // revision 36664020), not a dated 2011 source.
+// STAND-IN: the chatheads' expressions are not sourced, picked by the line's tone.
+// STAND-IN: the objbox and scroll zoom for the shield is not sourced, 250 as other quests use.
 // Requirements (spec 647/quests/defender_of_varrock.toml): skills may be boosted.
 [proc,defender_requirements_met]()(boolean)
 if (stat(agility) < 51 | stat(hunter) < 51 | stat(smithing) < 54 | stat(mining) < 59) {
@@ -95,6 +97,7 @@ if (%zemo_main < ^zemo_defeated) {
 
 // Hartwin has no spawned npc in the palace (no map work in this PR), so his chat head is the
 // cache's zemo_hartwin_static head1, model_42334.
+// STAND-IN: which chathead 2011 showed for Hartwin here is not sourced, the cache's own for him.
 [proc,defender_hartwin](string $line)
 ~chatnpc_model("Hartwin", 42334, $line);
 
@@ -155,6 +158,7 @@ inv_add(inv, the_shield_of_arrav, 1);
 queue(defender_quest_complete, 0, 0);
 
 // Rewards: spec 647/quests/defender_of_varrock.toml (single source, wiki revid 528073).
+// STAND-IN: whether the shield is taken back at completion is not sourced, the player keeps it.
 [queue,defender_quest_complete]
 %zemo_main = ^zemo_complete;
 stat_advance(hunter, 150000);
