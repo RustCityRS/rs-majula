@@ -22,7 +22,7 @@ if ($int0 = 10) {
     return;
 }
 $int0 = calc($int0 - 1);
-if (testbit(%scab_used_mechanisms, $int0) = 1) {
+if (testbit(%scab_used_mechanisms, $int0) = ^true) {
     return;
 }
 %scab_used_mechanisms = setbit(%scab_used_mechanisms, $int0);

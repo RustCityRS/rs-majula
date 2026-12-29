@@ -41,13 +41,13 @@ while ($int22 <= $int20) {
         cc_setposition(0, $int21, ^setpos_abs_centre, ^setpos_abs_top);
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
-        cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, 0xffff00)");
+        cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, ^yellow)");
         if ($int22 < $int20) {
             cc_setcolour(0xff981f);
             cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0xff981f)");
         } else {
-            cc_setcolour(0xffffff);
-            cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0xffffff)");
+            cc_setcolour(^white);
+            cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
         }
         if ($enum18 ! null) {
             cc_settext(enum(int, string, $enum18, $int22));

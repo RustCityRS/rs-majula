@@ -424,3 +424,26 @@ data=rock_exp,265
 data=rock_successchance,95,310
 data=rock_respawnrate,40
 
+
+// Living Rock Caverns (2011 wiki, "Concentrated coal deposit", rev 526312, and
+// "Concentrated gold deposit", rev 526315): level 77 for 50 xp, level 80 for 65.
+// The rocks never empty (living_rock_caverns.rs2), so they have no respawn rate.
+[concentrated_coal_rock_table]
+table=mining_table
+data=rock,mineral_deposit
+data=ore_name,coal
+data=rock_output,coal
+data=rock_level,77
+data=rock_exp,500
+// STAND-IN: the concentrated rock's success chance, the normal coal rock's.
+data=rock_successchance,16,100
+
+[concentrated_gold_rock_table]
+table=mining_table
+data=rock,mineral_deposit_45076
+data=ore_name,gold
+data=rock_output,gold_ore
+data=rock_level,80
+data=rock_exp,650
+// STAND-IN: the concentrated rock's success chance, the normal gold rock's.
+data=rock_successchance,7,75

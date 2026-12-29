@@ -1,0 +1,65 @@
+// slug2_main (varp quest_slug2 bits 0 to 7, cache varpbit, quest config sea_slug_2, questpoints=1,
+// masterquestvarpbit=slug2_main,1,14, cache 786): the cache pins only 0, 1 and 14. The oniall
+// multinpc shows slug2_oniall_stage1 for 0 to 8, stage2 for 9 to 12 and the empty chair after (cache
+// npc config), which fixes where the quest's own order of 4 to 13 may fall. 2 and 3 are the order of
+// Transcript:The Slug Menace (O'Niall's first talk, then "Who are the important people").
+^slug2_not_started = 0
+^slug2_started = 1
+^slug2_met_oniall = 2
+^slug2_asked_people = 3
+// 4 is the report back to Col. O'Niall that gives the shrine task ("Talking to Col. O'Niall after
+// talking to Holgart, Mayor Hobb and Brother Maledict"). Its number is unsourced; the quest's own
+// order only has to sit between 3 and the 9 to 12 the oniall multinpc pins.
+// STAND-IN: stage number, the next free one after 3.
+^slug2_shrine_task = 4
+// 5 to 8 follow Transcript:The Slug Menace (The shrine, The pages) and sit between 4 and the 9 to 12
+// the oniall multinpc pins; their numbers are unsourced. 5: the hidden wall pushed after the task.
+// 6: the imposing doors scanned (the Door transcription in the pack). 7: Jorral translated it and
+// the Savant told the history. 8: Col. O'Niall told of the Mother Mallum.
+// STAND-IN: stage numbers 5 to 8, counted up in the order of the transcript.
+^slug2_entered = 5
+^slug2_doors_scanned = 6
+^slug2_translated = 7
+^slug2_told_oniall = 8
+// 9 to 11 follow Transcript:The Slug Menace (Approaching Brother Maledict to Talking to Bailey). The
+// cache only pins 0, 1 and 14 (the oniall multinpc shows its second form for 9 to 12), so these three
+// numbers are unsourced. 9: Maledict told of the stolen pages. 10: Col. O'Niall gave the fragments.
+// 11: Bailey made the sea slug glue.
+// STAND-IN: stage numbers 9 to 11, inside the 9 to 12 the oniall multinpc shows.
+^slug2_asked_pages = 9
+^slug2_has_fragments = 10
+^slug2_has_glue = 11
+// 12: the page rejoined (the puzzle done, Page 3 in the pack). 12 is the number the oniall multinpc
+// still shows its second form for (9 to 12), and the quest's own order puts the page puzzle after the
+// glue (11) and before the runes, so 12 follows; the number itself is unsourced.
+// STAND-IN: stage number, follows 11 and stays inside the oniall multinpc's 9 to 12.
+^slug2_has_page = 12
+// 13: all five empowered runes are carried. Unsourced number (no source gives stage numbers; it follows 12).
+// STAND-IN: stage number, follows 12 and stays under the cache's complete value 14.
+^slug2_has_runes = 13
+// No source for how often shaping an essence or empowering a blank rune fails (the wiki only says it
+// is possible): one in this many.
+// STAND-IN: shaping failure chance, one in five keeps failures possible but uncommon.
+^slug2_shape_fail = 5
+// STAND-IN: empowering failure chance, one in five as for shaping.
+^slug2_empower_fail = 5
+// The altar loc param rune_type values (runecraft.constant: air 1, mind 2, water 3, earth 4, fire 5).
+^slug2_altar_air = 1
+^slug2_altar_mind = 2
+^slug2_altar_water = 3
+^slug2_altar_earth = 4
+^slug2_altar_fire = 5
+// slug2_queen_door (cache varpbit, quest_slug2 bits 24 to 25) is the sealed evil's progress. The cache
+// pins only the two bits; the values are this quest's own: 0 the doors unopened, 1 the cutscene
+// has begun and the Slug Prince fights, 2 the Prince is dead and the Mother Mallum scene has played
+// (Sir Tiffy then takes the report). Unsourced numbers.
+// STAND-IN: values of slug2_queen_door, 0 to 2 counted up in the cache's two bits.
+^slug2_door_shut = 0
+^slug2_prince_fight = 1
+^slug2_prince_dead = 2
+// The Slug Prince's prayer drain is "several points with each attack" (the wiki, revid 557440);
+// the number is unsourced.
+// STAND-IN: prayer drained per attack, 3 for the wiki's "several points".
+^slug2_prince_drain = 3
+// STAND-IN: Falador Park arrival tile, a tile of the park.
+^slug2_falador_park = 0_46_52_58_47

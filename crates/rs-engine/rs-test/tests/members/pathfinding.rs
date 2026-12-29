@@ -52,7 +52,7 @@ fn expected(x: u16, z: u16) -> Vec<u32> {
 #[test]
 fn reads_the_lumbridge_signpost_from_six_tiles_away() {
     runner::on_loaded_engine(|engine| {
-        let sign = if cfg!(since_647) { 2754 } else { 18493 };
+        let sign = if cfg!(since_592) { 2754 } else { 18493 };
         for (name, x, z, running) in [
             ("reader", 3235, 3222, false),
             ("northreader", 3236, 3230, false),

@@ -18,7 +18,7 @@ switch_obj ($obj1) {
 }
 if_settext($component2, oc_name($obj1));
 if ($int4 > 0) {
-    if_setcolour($component2, 0xffff00);
+    if_setcolour($component2, ^yellow);
     if_setobject($component0, $obj1, $int4);
 } else {
     if_setcolour($component2, 0xcc0000);

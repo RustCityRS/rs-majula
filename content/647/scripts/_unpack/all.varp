@@ -1758,7 +1758,7 @@ type=coord
 [mm_guards_cooldown]
 
 // 369
-[varplayer_369]
+[fairy2_martin_wait]
 
 // 370
 [varplayer_370]
@@ -2045,6 +2045,7 @@ scope=perm
 
 // 437
 [golem_quest]
+scope=perm
 transmit=yes
 
 // 438
@@ -2215,6 +2216,7 @@ transmit=yes
 // 482
 [giantdwarf_main]
 transmit=yes
+scope=perm
 
 // 483
 [varplayer_483]
@@ -2227,9 +2229,11 @@ transmit=yes
 
 // 486
 [abyssal_pouches1]
+scope=perm
 
 // 487
-[varplayer_487]
+[necklace_of_binding]
+scope=perm
 
 // 488
 [varplayer_488]
@@ -2248,6 +2252,7 @@ scope=perm
 // 492
 [varplayer_492]
 transmit=yes
+scope=perm
 
 // 493
 [roguesden_puzzle]
@@ -2635,6 +2640,7 @@ scope=perm
 // 602
 [agrith_quest_varp]
 transmit=yes
+scope=perm
 
 // 603
 [varplayer_603]
@@ -3068,6 +3074,7 @@ transmit=yes
 
 // 720
 [abyssal_pouches2]
+scope=perm
 
 // 721
 [musicmulti_14]
@@ -3382,6 +3389,7 @@ scope=perm
 
 // 816
 [fairyrings_multi]
+scope=perm
 transmit=yes
 
 // 817
@@ -5564,13 +5572,16 @@ transmit=yes
 // 1415
 [mom2_base1]
 transmit=yes
+scope=perm
 
 // 1416
 [mom2_base2]
+scope=perm
 
 // 1417
 [varplayer_1417]
 transmit=yes
+scope=perm
 
 // 1418
 [arena_cutscene]
@@ -5581,6 +5592,7 @@ transmit=yes
 // 1420
 [peng_rak_main]
 transmit=yes
+scope=perm
 
 // 1421
 [peng_rak_temp]
@@ -6233,6 +6245,7 @@ transmit=yes
 // 1610
 [rm_main]
 transmit=yes
+scope=perm
 
 // 1611
 [rm_temp_var]
@@ -6758,14 +6771,16 @@ transmit=yes
 scope=perm
 
 // 1804
-[varplayer_1804]
+[farming_veg_compost]
+scope=perm
 
 // 1805
 [tutorial3_voice_enabled]
 transmit=yes
 
 // 1806
-[varplayer_1806]
+[farming_veg_lives]
+scope=perm
 
 // 1807
 [varplayer_1807]
@@ -6894,9 +6909,11 @@ scope=perm
 
 // 1845
 [vkq1_varp_temp1]
+transmit=yes
 
 // 1846
 [vkq1_varp_temp2]
+transmit=yes
 
 // 1847
 [varplayer_1847]
@@ -7259,7 +7276,8 @@ transmit=yes
 [varplayer_1952]
 
 // 1953
-[varplayer_1953]
+[cog_bits]
+scope=perm
 
 // 1954
 [varplayer_1954]
@@ -7720,13 +7738,19 @@ transmit=yes
 [varplayer_2073]
 
 // 2074
-[varplayer_2074]
+[fairyrings_visited]
+// The fairy ring log's visited codes 0-31, a bit each (fairyrings/scripts/fairy_rings.rs2).
+// Server-side: no cache script, varbit or multiloc reads this varp.
+scope=perm
 
 // 2075
-[varplayer_2075]
+[fairyrings_visited2]
+// The same for codes 32-63.
+scope=perm
 
 // 2076
-[varplayer_2076]
+[fairyrings_sequence]
+// How far the player is in AIR-DLR-DJQ-AJS; server-side, not kept past logout.
 
 // 2077
 [acs_tempint_1]
@@ -8003,7 +8027,9 @@ transmit=yes
 scope=perm
 
 // 2146
-[varplayer_2146]
+// 2011's cache varp 2146 is unused and untransmitted; the name and scope are ours (the clothes' progress, bits in quest_the_giant_dwarf.constant).
+[giantdwarf_clothes]
+scope=perm
 
 // 2147
 [slayer_last_target]
@@ -8040,16 +8066,23 @@ transmit=no
 scope=temp
 
 // 2153
-[varplayer_2153]
+[slug2_piece_1]
+// Server key, in no cache field: piece 1 of the Slug Menace page puzzle, packed as x + 32 y + 1024 rotation + 4096 flipped + 8192 shown (quest_sea_slug_2/sea_slug_2_puzzle.rs2). Cache 786 has no field and no script reads this varp.
+scope=perm
 
 // 2154
-[varplayer_2154]
+[slug2_piece_2]
+// Piece 2 of the page puzzle, packed as slug2_piece_1.
+scope=perm
 
 // 2155
-[varplayer_2155]
+[slug2_piece_3]
+// Piece 3 of the page puzzle, packed as slug2_piece_1.
+scope=perm
 
 // 2156
-[varplayer_2156]
+[slug2_piece_sel]
+// The selected piece of the page puzzle, 1 to 3 (0 while it is shut).
 
 // 2157
 // Cache 786's varp 2157 has no fields and no script or varbit reads it: the date_minutes of

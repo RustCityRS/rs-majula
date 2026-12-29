@@ -1,0 +1,60 @@
+// Rocking Out's stages: varbit 4797, rocko_quest (bits 0-10 of varp 1236, rocko_var_1).
+// Source: cache 786 (varbit 4797); rs-majula-spec 647/quests/rocking_out.toml.
+// No source found: every stage value except 0, 10 and the completion; our own.
+^rocko_not_started = 0
+// Bill Teach has sent the player to the Rimmington Customs Office (2011's: cache 786, the quest
+// config's start value).
+^rocko_started = 10
+// The Customs Sergeant has been spoken to once ("Huh? What? Who?" then "Oh, it's you.").
+^rocko_met_sergeant = 11
+// Arrested: everything must go in the locker.
+^rocko_under_arrest = 12
+// In the cell on Rock Island.
+^rocko_in_cell = 20
+// No source found: the cache and the spec say 90 for the quest config's completion, but the
+// client's ql4_getprogress (row 139) and lvl_quest_check use 100.
+^rocko_complete = 100
+
+// Part 2: the cell. No source found for any of these stage numbers: the quest varbit carries the
+// cell's small counters so no new varp is needed. 20 to 22 is the tin cup tried 0 to 2 times at
+// Harry's door; 23 to 25 is the same once the player has shouted through the window. The third
+// try ends the count (rocko_used_shirt takes over), so the stage drops back to 20 or 23.
+^rocko_cell_shouted = 23
+^rocko_cell_cups_end = 26
+// Young Ralph has been turned round with the gull in a tube, and has whispered the five captains.
+^rocko_ralph_turned = 30
+^rocko_ralph_told = 31
+// rocko_perch_rock values (cache 786's multiloc has 0 to 4, with the pecking animation on 2 to 4):
+// no source found for which means what. 2 is "the gull is there", 1 is "the gull has gone".
+^rocko_perch_gull = 2
+^rocko_perch_gone = 1
+// rocko_ralph_position: 0, 1, 2 are three npcs with three models (cache 786, 7832/7835/7834). No
+// source found for which faces away; 0 is taken as away and 1 as turned round.
+^rocko_ralph_turned_round = 1
+// How long the tin cup lies in the cell: no source found; the cell is static map here.
+^rocko_cup_duration = 6000
+
+// Part 4: Bill Teach's mark (rocko_teach_quest, varbit 4794) and Brass Hand Harry's
+// (rocko_harry_quest, varbit 4816). Unsourced stage numbers, all of them.
+^rocko_teach_errand = 1
+^rocko_teach_sworn = 2
+^rocko_teach_done = 3
+^rocko_harry_mending = 1
+^rocko_harry_printing = 2
+^rocko_harry_done = 3
+
+// Part 5. Unsourced stage numbers: %rocko_frank_quest (3 bits).
+^rocko_frank_asked = 1
+^rocko_frank_proof = 2
+^rocko_frank_done = 3
+// %rocko_izzy_quest is 2 bits. %rocko_izzy_matress is set once the player is back in the cell.
+^rocko_izzy_task = 1
+^rocko_izzy_arrested = 2
+^rocko_izzy_done = 3
+
+// Part 6, the finale. Unsourced stage numbers, all of them: the folder has been handed out, the
+// confession handed in, the player is back inside, and Ralph is ready to tell his tale.
+^rocko_folder_given = 40
+^rocko_confessed = 41
+^rocko_back_inside = 42
+^rocko_ralph_ready = 43

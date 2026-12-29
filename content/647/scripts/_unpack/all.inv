@@ -3140,20 +3140,154 @@ size=1
 size=40
 
 // 280
+// Stock: wiki "Farming shop" rev 4162039 (2011-04-17); the four sell the same
+// and buy crops, which never restock.
 [farming_shop_1]
 size=29
+scope=temp
+restock=yes
+stackall=yes
+allstock=no
+stock1=basket_empty,10,14400
+stock2=shop_pack_basket_empty,1,3000
+stock3=bucket_compost,300,480
+stock4=sack_empty,10,14400
+stock5=shop_pack_sack_empty,1,144000
+stock6=plant_cure,10,10
+stock7=plantpot_compost,100,1440
+stock8=rake,10,14400
+stock9=secateurs,10,14400
+stock10=dibber,10,14400
+stock11=spade,10,14400
+stock12=gardening_trowel,10,14400
+stock13=bucket_empty,100,1440
+stock14=watering_can_0,30,4800
+stock15=goml_minor_nature_amulet_8,10,14400
+stock16=asgarnian_hops,0,0
+stock17=barley,0,0
+stock18=cabbage,0,0
+stock19=hammerstone_hops,0,0
+stock20=jute_fibre,0,0
+stock21=krandorian_hops,0,0
+stock22=onion,0,0
+stock23=potato,0,0
+stock24=strawberry,0,0
+stock25=sweetcorn,0,0
+stock26=tomato,0,0
+stock27=watermelon,0,0
+stock28=wildblood_hops,0,0
+stock29=yanillian_hops,0,0
 
 // 281
 [farming_shop_2]
 size=29
+scope=temp
+restock=yes
+stackall=yes
+allstock=no
+stock1=basket_empty,10,14400
+stock2=shop_pack_basket_empty,1,3000
+stock3=bucket_compost,300,480
+stock4=sack_empty,10,14400
+stock5=shop_pack_sack_empty,1,144000
+stock6=plant_cure,10,10
+stock7=plantpot_compost,100,1440
+stock8=rake,10,14400
+stock9=secateurs,10,14400
+stock10=dibber,10,14400
+stock11=spade,10,14400
+stock12=gardening_trowel,10,14400
+stock13=bucket_empty,100,1440
+stock14=watering_can_0,30,4800
+stock15=goml_minor_nature_amulet_8,10,14400
+stock16=asgarnian_hops,0,0
+stock17=barley,0,0
+stock18=cabbage,0,0
+stock19=hammerstone_hops,0,0
+stock20=jute_fibre,0,0
+stock21=krandorian_hops,0,0
+stock22=onion,0,0
+stock23=potato,0,0
+stock24=strawberry,0,0
+stock25=sweetcorn,0,0
+stock26=tomato,0,0
+stock27=watermelon,0,0
+stock28=wildblood_hops,0,0
+stock29=yanillian_hops,0,0
 
 // 282
 [farming_shop_3]
 size=29
+scope=temp
+restock=yes
+stackall=yes
+allstock=no
+stock1=basket_empty,10,14400
+stock2=shop_pack_basket_empty,1,3000
+stock3=bucket_compost,300,480
+stock4=sack_empty,10,14400
+stock5=shop_pack_sack_empty,1,144000
+stock6=plant_cure,10,10
+stock7=plantpot_compost,100,1440
+stock8=rake,10,14400
+stock9=secateurs,10,14400
+stock10=dibber,10,14400
+stock11=spade,10,14400
+stock12=gardening_trowel,10,14400
+stock13=bucket_empty,100,1440
+stock14=watering_can_0,30,4800
+stock15=goml_minor_nature_amulet_8,10,14400
+stock16=asgarnian_hops,0,0
+stock17=barley,0,0
+stock18=cabbage,0,0
+stock19=hammerstone_hops,0,0
+stock20=jute_fibre,0,0
+stock21=krandorian_hops,0,0
+stock22=onion,0,0
+stock23=potato,0,0
+stock24=strawberry,0,0
+stock25=sweetcorn,0,0
+stock26=tomato,0,0
+stock27=watermelon,0,0
+stock28=wildblood_hops,0,0
+stock29=yanillian_hops,0,0
 
 // 283
 [farming_shop_4]
 size=29
+scope=temp
+restock=yes
+stackall=yes
+allstock=no
+stock1=basket_empty,10,14400
+stock2=shop_pack_basket_empty,1,3000
+stock3=bucket_compost,300,480
+stock4=sack_empty,10,14400
+stock5=shop_pack_sack_empty,1,144000
+stock6=plant_cure,10,10
+stock7=plantpot_compost,100,1440
+stock8=rake,10,14400
+stock9=secateurs,10,14400
+stock10=dibber,10,14400
+stock11=spade,10,14400
+stock12=gardening_trowel,10,14400
+stock13=bucket_empty,100,1440
+stock14=watering_can_0,30,4800
+stock15=goml_minor_nature_amulet_8,10,14400
+stock16=asgarnian_hops,0,0
+stock17=barley,0,0
+stock18=cabbage,0,0
+stock19=hammerstone_hops,0,0
+stock20=jute_fibre,0,0
+stock21=krandorian_hops,0,0
+stock22=onion,0,0
+stock23=potato,0,0
+stock24=strawberry,0,0
+stock25=sweetcorn,0,0
+stock26=tomato,0,0
+stock27=watermelon,0,0
+stock28=wildblood_hops,0,0
+stock29=yanillian_hops,0,0
 
 // 284
 [skill_guide_cooking_brewing]
@@ -4229,7 +4363,35 @@ size=30
 
 // 538
 [smki_slayershop]
+// Order and stock: youtube LQ6RoIIWum4 (2010-12-24), -WA_za-zEH8 (2010-07-12).
+// No source gives a restock rate, so none is set.
+scope=temp
 size=22
+restock=no
+stackall=yes
+allstock=no
+stock1=slayer_gem,300
+stock2=slayer_mirror_shield,10
+stock3=slayer_leafbladed_spear,10
+stock4=slayer_broad_arrows,3000
+stock5=slayer_bag_of_salt,1000
+stock6=slayer_rock_hammer,10
+stock7=slayer_facemask,10
+stock8=slayer_earmuffs,10
+stock9=slayer_nosepeg,10
+stock10=slayer_staff,10
+stock11=wallbeast_spike_helmet,10
+stock12=fishing_explosive,1000
+stock13=slayer_icy_water,1000
+stock14=deal_slayer_gloves,10
+stock15=slayer_buglan_off,10
+stock16=slayer_boots,10
+stock17=slayer_spray_pump_10,10
+stock18=slayer_fungicide,1000
+stock19=witchwood_icon,10
+stock20=molanisk_bell,10
+stock21=slayer_broad_arrow_head,3000
+stock22=xbows_slayer_bolts_unfinished,3000
 
 // 539
 [inv_539]

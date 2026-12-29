@@ -5,6 +5,7 @@
 // the final entrance gives 20,000 Woodcutting xp (80 Woodcutting needed, bring a hatchet). The
 // shout and the line on clearing the wall too early are the 2021 transcript's (RuneScape Wiki, Transcript:
 // Myths of the White Lands), later than 2011.
+// A cutscene plays on the Shout-in in 2011; what it shows is not found, so none is played.
 // No source found: the Shout-in's animation, the pick-up's message, the fail messages (none are
 // shown), what the cleared wall says (nothing), whether the fainted yeti wakes (here: it stays
 // fainted for the server's run), whether the stage changes on the pick-up (here: no, the imps'
@@ -40,6 +41,8 @@ if (%motwl_main < ^motwl_shouted) {
     ~chatplayer("<p,neutral>This must be the hidden knowledge Explorer Jack was talking about. I should probably focus on getting the stones to Explorer Jack first, though.");
     return;
 }
+// STAND-IN: whether the hatchet must be wielded is disputed (Sal's: "wielding"; others: bring
+// one); worn or carried is accepted.
 if (stat(woodcutting) < ^motwl_woodcutting_level | ~has_axe = false) {
     return;
 }

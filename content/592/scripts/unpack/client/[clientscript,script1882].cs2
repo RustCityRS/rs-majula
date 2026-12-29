@@ -9,19 +9,19 @@ def_int $int13 = 0;
 def_int $int14 = 0;
 def_int $int15 = 0;
 def_int $int16 = 0;
-if (testbit($int2, 0) = 1) {
+if (testbit($int2, 0) = ^true) {
     $int12 = 1;
 }
-if (testbit($int2, 1) = 1) {
+if (testbit($int2, 1) = ^true) {
     $int13 = 1;
 }
-if (testbit($int2, 2) = 1) {
+if (testbit($int2, 2) = ^true) {
     $int14 = 1;
 }
-if (testbit($int2, 3) = 1) {
+if (testbit($int2, 3) = ^true) {
     $int15 = 1;
 }
-if (testbit($int2, 4) = 1) {
+if (testbit($int2, 4) = ^true) {
     $int16 = 1;
 }
 cc_create(loginscreen:com_178, ^iftype_rectangle, if_getnextsubid(loginscreen:com_178));
@@ -58,14 +58,14 @@ cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178
 cc_setsize(60, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition(45, $int0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextfont(p12_full);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 cc_settext("World <tostring($int1)>");
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178));
 cc_setsize(65, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition(85, $int0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextfont(p12_full);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 if ($int4 >= 1980) {
     cc_settext("FULL");
 } else if ($int4 >= 0) {
@@ -81,12 +81,12 @@ cc_setposition(155, calc((18 - cc_getheight) / 2 + $int0), ^setpos_abs_left, ^se
 .cc_setsize(155, 18, ^setsize_abs, ^setsize_abs);
 .cc_setposition(220, $int0, ^setpos_abs_left, ^setpos_abs_top);
 .cc_settextfont(p12_full);
-.cc_setcolour(0xffffff);
+.cc_setcolour(^white);
 .cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 if (map_lang = 0) {
     if ($int16 = 1) {
         cc_setgraphic(enum(int, graphic, enum_730, 1));
-        .cc_setcolour(0xffff00);
+        .cc_setcolour(^yellow);
         .cc_settext($string0);
     } else if (string_length($string0) > 1) {
         cc_setgraphic(enum(int, graphic, enum_730, 1));
@@ -104,7 +104,7 @@ if (map_lang = 0) {
         cc_setgraphic(enum(int, graphic, enum_1810, 31));
     }
     if ($int16 = 1) {
-        .cc_setcolour(0xffff00);
+        .cc_setcolour(^yellow);
         .cc_settext($string0);
     } else if (string_length($string0) > 1) {
         .cc_settext($string0);
@@ -141,7 +141,7 @@ cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178
 cc_setsize(60, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition(540, $int0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextfont(p12_full);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 if ($int12 = 1) {
     cc_settext("Members");
 } else {
@@ -152,7 +152,7 @@ cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178
 cc_setsize(30, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition(600, $int0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextfont(p12_full);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
 if ($int5 = -1) {
     cc_settext("-");
