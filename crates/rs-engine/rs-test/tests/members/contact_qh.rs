@@ -681,7 +681,7 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
 }
 
 /// Comes down the boss ladder, watches the scene and returns the giant scarab's nid and tile.
-fn meet_the_scarab(engine: &mut Engine, client: &mut HarnessClient) -> (u16, (u16, u8, u16)) {
+fn meet_the_scarab(engine: &mut Engine, client: &mut HarnessClient) -> (rs_util::Nid, (u16, u8, u16)) {
     let ladder = id(engine, "loc", "contact_ug_boss_ladder");
     let (x, z) = (51 * 64 + 4, 144 * 64 + 13);
     engine.harness_telejump(client.pid, x, 2, z + 1);
