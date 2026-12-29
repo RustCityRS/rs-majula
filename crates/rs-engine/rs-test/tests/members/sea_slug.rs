@@ -660,6 +660,12 @@ fn the_whole_quest_plays_through() {
         std::panic::set_hook(Box::new(|panic| {
             let _ = writeln!(std::io::stdout(), "test panicked {panic}");
         }));
+        // What the engine warns about (a dropped player says why there).
+        let _ = tracing_subscriber::fmt()
+            .with_max_level(tracing::Level::WARN)
+            .with_ansi(false)
+            .with_writer(|| Tagged)
+            .try_init();
         let mut client = login(engine, "ss_whole", 0);
         set_level(engine, &client, FIREMAKING, 30);
         let fishing = xp(engine, &client, FISHING);
@@ -740,7 +746,22 @@ fn the_whole_quest_plays_through() {
         leg(engine, &client, "glass");
         take(engine, &mut client, "broken_glass", GLASS);
         leg(engine, &client, "glass taken");
-        open_door(engine, &mut client, BAILEY_DOOR, false);
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            "slug2_village_poordoor",
+            BAILEY_DOOR,
+            &[],
+        );
+        for _ in 0..10 {
+            leg(engine, &client, "out of the door");
+            if engine.harness_player(client.pid).is_none() {
+                break;
+            }
+            settle(engine, &mut client, 2);
+        }
+        assert_eq!(coord(engine, &client), BAILEY_DOOR);
         leg(engine, &client, "sticks");
         take(engine, &mut client, "damp_sticks", STICKS);
         leg(engine, &client, "dry the sticks");
@@ -817,6 +838,22 @@ fn the_whole_quest_plays_through() {
         assert_eq!(held(engine, &client, "bigoysterpearls"), 1);
         no_errors(engine);
     });
+}
+
+/// The engine's log lines, past the test capture and marked so they are kept.
+struct Tagged;
+
+impl std::io::Write for Tagged {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        let mut out = std::io::stdout();
+        out.write_all(b"test log ")?;
+        out.write_all(buf)?;
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        std::io::stdout().flush()
+    }
 }
 
 /// Names the leg of the path being walked, with where the player is.
