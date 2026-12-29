@@ -1461,6 +1461,25 @@ fn the_glider_reaches_the_feldip_hills_only_after_the_quest() {
 }
 
 #[cfg(since_647)]
+/// Opens the shut HAM cellar door on (x, z) by its Open option, walking up to it; nothing to do if
+/// it stands open.
+fn open_door(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
+    let door = loc_id(engine, "poordoor");
+    if engine.zones.loc_at(x, 0, z, door).is_none() {
+        return;
+    }
+    rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+    client.op_loc(1, x, z, door);
+    for _ in 0..10 {
+        settle(engine, client, 10);
+        if engine.zones.loc_at(x, 0, z, door).is_none() {
+            return;
+        }
+    }
+    panic!("the door at {x}, {z} never opened; player at {:?}", coord(engine, client));
+}
+
+#[cfg(since_647)]
 /// Picks the HAM trapdoor, climbs down, walks to Johanhus, talks, walks back and climbs up.
 fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     let (sx, sz) = beside(3165, 0, 3252);
@@ -1484,6 +1503,9 @@ fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
     eprintln!("step HAM: Johanhus at {}, {}; player at {:?}", c.x(), c.z(), coord(engine, client));
     let (x, z) = world::beside(c.y(), c.x(), c.z()).unwrap_or_else(|| beside(c.x(), c.y(), c.z()));
+    // The cellar's two shut doors lie on the way; each is opened as a player would.
+    open_door(engine, client, 3158, 9640);
+    open_door(engine, client, 3159, 9620);
     walk_to(engine, client, x, z);
     mark(engine, client, "HAM: beside Johanhus");
     talk_to(client, nid);
@@ -1491,6 +1513,9 @@ fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     mark(engine, client, "HAM: talked");
     assert!(t.unanswered.is_none() && !t.texts.is_empty(), "{:?} {:?}", t.unanswered, t.texts);
     stay_on(engine, client);
+    // A door shuts again by itself after a while.
+    open_door(engine, client, 3159, 9620);
+    open_door(engine, client, 3158, 9640);
     walk_to(engine, client, 3149, 9652);
     let ladder = loc_id(engine, "osf_ham_ladder");
     client.op_loc(1, 3149, 9653, ladder);
@@ -1684,50 +1709,5 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
         let (x, z) = coord(engine, &client);
         assert!(x.abs_diff(2544) <= 2 && z.abs_diff(2975) <= 2, "in the Feldip Hills, at {x}, {z}");
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
-    });
-}
-
-#[cfg(since_647)]
-#[test]
-fn probe_ham_cellar() {
-    use rsmod::rsmod::collision::collision_strategy::CollisionType;
-    let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|engine| {
-        let flood = |start: (u16, u16)| {
-            let mut seen = std::collections::HashSet::from([start]);
-            let mut todo = vec![start];
-            while let Some((x, z)) = todo.pop() {
-                for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
-                    let n = (x.wrapping_add_signed(dx.into()), z.wrapping_add_signed(dz.into()));
-                    if seen.len() < 6000 && rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal) && seen.insert(n) {
-                        todo.push(n);
-                    }
-                }
-            }
-            seen
-        };
-        let a = flood((3149, 9652));
-        let b = flood((3157, 9611));
-        eprintln!("probe: from ladder {}, from Johanhus {}", a.len(), b.len());
-        for z in (9598..=9662u16).rev() {
-            let row: String = (3136..=3196u16)
-                .map(|x| {
-                    if a.contains(&(x, z)) { 'L' } else if b.contains(&(x, z)) { 'J' } else if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) { '#' } else { '.' }
-                })
-                .collect();
-            eprintln!("probe {z} {row}");
-        }
-        for zx in (3136..3196u16).step_by(8) {
-            for zz in (9600..9664u16).step_by(8) {
-                let Some(zone) = engine.zones.zone(zx, 0, zz) else { continue };
-                for loc in &zone.locs {
-                    let c = loc.world_coord(zone.coord);
-                    let Some(t) = engine.cache.locs.get_by_id(loc.id()) else { continue };
-                    if t.op.is_some() {
-                        eprintln!("probe: loc {} {} at {}, {} {:?} {:?} ops {:?}", loc.id().int(), t.debugname, c.x(), c.z(), loc.shape() as u8, loc.angle() as u8, t.op);
-                    }
-                }
-            }
-        }
     });
 }
