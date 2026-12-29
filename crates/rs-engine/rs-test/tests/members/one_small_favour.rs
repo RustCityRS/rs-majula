@@ -201,6 +201,18 @@ fn click(engine: &mut Engine, client: &mut HarnessClient, npc: &str) {
     talk_to(client, nid);
 }
 
+/// Prints the connection's state, so a failure names the step and why it was dropped.
+fn mark(engine: &Engine, client: &HarnessClient, step: &str) {
+    let now = engine.clock;
+    match engine.harness_player(client.pid) {
+        Some(p) => eprintln!(
+            "step {step}: clock {now}, last packet {}, last input {}, disconnected {:?}, logout sent {}, idle {}",
+            p.last_response, p.last_active, p.disconnected_at, p.logout_sent, p.logout_idle_requested
+        ),
+        None => eprintln!("step {step}: clock {now}, no player"),
+    }
+}
+
 /// Talks to `npc`, taking `choices`.
 fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
     // Printed with a failure, to name the last step reached.
@@ -215,6 +227,7 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
         engine.clock,
         talk.texts
     );
+    mark(engine, client, npc);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -1452,15 +1465,19 @@ fn the_glider_reaches_the_feldip_hills_only_after_the_quest() {
 fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     let (sx, sz) = beside(3165, 0, 3252);
     engine.harness_telejump(client.pid, sx, 0, sz);
+    mark(engine, client, "HAM: beside the trapdoor");
     settle(engine, client, 3);
+    mark(engine, client, "HAM: settled");
     let trapdoor = loc_id(engine, "ham_multi_trapdoor");
     // Pick-lock (op5), which the harness's op_loc does not send.
     let mut p = ClientPacket::new();
     p.p2_alt2(trapdoor.int()).p2_alt2(3165).p1_alt1(0).p2_alt1(3252);
     client.send(ClientProt::OpLoc5, &p.finish());
     act(engine, client);
+    mark(engine, client, "HAM: lock picked");
     client.op_loc(1, 3165, 3252, trapdoor);
     settle(engine, client, 8);
+    mark(engine, client, "HAM: climbed down");
     assert!(coord(engine, client).1 > 9000, "down in the HAM cellar");
     let nid = npcs_named(engine, "favour_johanhus_ulsbrecht")[0];
     talk_to(client, nid);
