@@ -760,7 +760,8 @@ fn bard(engine: &mut Engine, client: &mut HarnessClient) {
 /// Peer: the seer's house, in empty handed by one door and out by the other.
 fn seer(engine: &mut Engine, client: &mut HarnessClient) {
     empty(engine, client);
-    talk(engine, client, "viking_peer", &["Yes"]);
+    // Yes to the test, then yes to having what is carried or worn sent to the bank.
+    talk(engine, client, "viking_peer", &["Yes", "Yes"]);
     travel(engine, client, (2631, 3667), 0);
     op_loc(
         engine,
