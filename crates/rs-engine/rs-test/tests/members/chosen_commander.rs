@@ -10,8 +10,9 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -91,7 +92,7 @@ fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.tick();
+        engine.cycle();
     }
     client.packets();
 }
@@ -246,7 +247,12 @@ fn torzek_and_the_children_name_the_foods() {
             engine,
             &mut client,
             "chosen_undak_0",
-            &["I've worked out", "Green gloop"],
+            &["I've worked out"],
+        );
+        assert!(
+            u.said("We need to work out which foods are poisoned."),
+            "{:?}",
+            u.texts
         );
         assert!(
             u.said("Good. I hope you are right about which ones."),
@@ -392,6 +398,60 @@ fn undak_gives_the_ham_robes() {
         );
         assert!(t.said("set of H.A.M. robes"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), HAM_TASK);
+        no_script_errors(engine);
+    });
+}
+
+#[test]
+fn undak_says_nothing_while_the_vendors_are_asked() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_quiet", STARTED);
+        // Leaves the player on a tile that reaches Undak.
+        let t = talk(engine, &mut client, "chosen_undak_0", &[]);
+        assert!(t.said("The nursery is at the top"), "{:?}", t.texts);
+        let want = id(engine, "npc", "chosen_undak_0");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("Undak is spawned");
+        for at in [FOODS_KNOWN, VENDORS_ASKED] {
+            set_stage(engine, &client, at);
+            talk_to(&mut client, nid);
+            let t = converse(engine, &mut client, &[], 20);
+            assert!(t.texts.is_empty(), "{:?}", t.texts);
+            assert_eq!(stage(engine, &client), at);
+        }
+        no_script_errors(engine);
+    });
+}
+
+/// No journal wording has a source: the quest's row opens the scroll with its name and no line.
+#[test]
+fn the_journal_shows_the_name_and_no_text() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "chosen_journal", STARTED);
+        client.if_button(1, com("questlist_v4:quests"), 152, TypeId::NULL);
+        let mut texts = Vec::new();
+        for _ in 0..3 {
+            engine.tick();
+            texts.extend(settexts(&client.packets()));
+        }
+        assert!(
+            texts.iter().any(|(_, t)| t.contains("The Chosen Commander")),
+            "{texts:?}"
+        );
+        let first = com("questjournal_scroll:qj1") as u32;
+        let lines: Vec<_> = texts
+            .iter()
+            .filter(|(c, t)| (first..first + 300).contains(c) && !t.is_empty())
+            .collect();
+        assert!(lines.is_empty(), "{lines:?}");
         no_script_errors(engine);
     });
 }

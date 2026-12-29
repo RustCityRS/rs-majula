@@ -2,9 +2,11 @@
 // Lending an Ear, the sentence, Saying Goodbye, and Undak's new objective. Lines are T's
 // (Transcript:The Chosen Commander, oldid 7000070, 2012-12-31, later than 2011); the places are the
 // cache's npc rows (chosen_zanik_20/40/44, chosen_undak_40) and S's steps.
-// No source found: any chathead expression (neutral), the council members' chatheads (they have no npc
+// STAND-IN: chathead expressions are unknown, every line is neutral.
+// STAND-IN: the Walton fight is not built, Zanik joins at the arrest.
+// No source found: the council members' chatheads (they have no npc
 // in the cache, so their lines are plain message boxes headed with their names), every reply T does
-// not give, the Walton fight (Zanik joins at the arrest here), the cutscenes and Zanik's scenes inside
+// not give, the cutscenes and Zanik's scenes inside
 // Yu'biusk, and the council's sentence past "It is the decision of this council that".
 
 [opnpc1,chosen_zanik_20]
@@ -148,7 +150,7 @@ def_int $o = ~p_choice4("Where should I look?", 1, "Why can't you find her?", 2,
 @chosen_undak_search_option($o);
 
 [label,chosen_undak_search_again]
-~chatnpc("<p,neutral>Please be careful, <displayname>. I think she is somewhere in the caves to the south of the city.");
+// No source found: Undak's greeting on coming back, so the options open at once.
 def_int $o = ~p_choice5("Where should I look?", 1, "Why can't you find her?", 2, "What will you do if you catch her?", 3, "I won't betray her!", 4, "I'll start looking now.", 5);
 @chosen_undak_search_option($o);
 
@@ -328,9 +330,10 @@ if ($t = 2) {
 }
 ~chatplayer("<p,neutral>I'll do it.");
 ~chatnpc("<p,neutral>Thank you. You will need to talk to people in the H.A.M. base until you get to the bottom of their plans. Here is a set of H.A.M. robes we have acquired. You may find them useful.");
-// S: "He will give you a set of H.A.M. robes". The pieces are the cache's ham_* worn items.
+// S: "He will give you a set of H.A.M. robes".
+// STAND-IN: which pieces the set has is not given, the cache's seven ham_* worn items.
 if (inv_freespace(inv) < 7) {
-    mes("You don't have enough inventory space.");
+    ~displaymessage(^dm_invspace);
     return;
 }
 inv_add(inv, ham_hood, 1);

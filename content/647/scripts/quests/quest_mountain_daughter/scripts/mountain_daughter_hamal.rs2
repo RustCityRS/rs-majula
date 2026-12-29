@@ -1,11 +1,10 @@
 // Hamal the Chieftain (npc mdaughter_hamal). Every line is Transcript:Mountain Daughter's
 // "Even More Outerlander" (rev 8377239). The lines the page gives only for a player who has
 // done The Fremennik Trials are not written (no source found for the varp that records it here).
-// No source found: any chathead expression; neutral.
+// STAND-IN: no chathead expression is sourced; neutral.
 [opnpc1,mdaughter_hamal]
 if (%mdaughter_quest_var ! ^mdaughter_not_started) {
-    // No source found: what he says once the quest has started.
-    ~chatnpc("<p,neutral>Have you found my daughter yet?");
+    // No source found: what he says once the quest has started, so he says nothing.
     return;
 }
 ~chatnpc("<p,neutral>Greetings, outerlander, I am Hamal. I am the chieftain of this tribe.");
@@ -31,7 +30,7 @@ if ($reply ! 1) {
     return;
 }
 ~chatplayer("<p,neutral>A damsel in distress! I will search for her!");
-~chatnpc("<p,neutral>Haha, you have spirit, outerlander. But we do not employ outerlanders.");
+~chatnpc("<p,neutral>Haha, you have spirit, <displayname>. But we do not employ outerlanders.");
 ~chatplayer("<p,neutral>You don't need to employ me! Just let me look for her.");
 ~chatnpc("<p,neutral>Hmmm. That seems acceptable to me. Very well, I will allow you to look for her. I will instruct my people to let you roam about the area freely, and give limited consent to them to talk to you.");
 ~chatplayer("<p,neutral>Great! I'll be back with her soon. Just wait here.");

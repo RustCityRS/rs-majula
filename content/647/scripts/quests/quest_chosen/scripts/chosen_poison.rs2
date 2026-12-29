@@ -1,6 +1,7 @@
 // The Chosen Commander, part 1: Undak's request, the nursery, the poisoned foods, the merchants,
 // the accusation. Every line is T's (Transcript:The Chosen Commander, oldid 7000070).
-// No source found: any chathead expression (every line is neutral), the "Other options" and
+// STAND-IN: chathead expressions are unknown, every line is neutral.
+// No source found: the "Other options" and
 // "(Repeat)" branches, Gundik/Tindar/Durgok/Zenkog (the other four vendors) and what the fourth sick
 // child ate, the wrong-merchant accusation's lines past the 5,000 coin fine.
 
@@ -16,8 +17,9 @@ switch_int (%chosen_quest) {
     case ^chosen_not_started : @chosen_undak_start;
     case ^chosen_started : @chosen_undak_nursery;
     case ^chosen_questioning_children : @chosen_undak_foods;
-    case ^chosen_foods_known : @chosen_undak_vendors;
-    case ^chosen_vendors_asked : @chosen_undak_vendors_done;
+    // No source found: Undak's lines while the vendors are asked and before the accusation.
+    case ^chosen_foods_known : return;
+    case ^chosen_vendors_asked : return;
     case ^chosen_zanik_fled : @chosen_undak_search;
     case ^chosen_searching : @chosen_undak_search_again;
     case ^chosen_zanik_banished : @chosen_undak_objective;
@@ -68,12 +70,12 @@ if ($c = 2) {
 ~chatnpc("<p,neutral>The nursery is at the top of the nearby stairs.");
 
 [label,chosen_undak_foods]
-~chatnpc("<p,neutral>Surface-dweller, we should question the children inside and outside the nursery. We need to find foods that were eaten by the sick children, but not by the healthy ones. I think we are looking for two foods in total.");
+~chatnpc("<p,neutral>We need to work out which foods are poisoned.");
 if (~chosen_children_questioned = true) {
     @chosen_undak_worked_out;
 }
 
-// "The Poisoned Foods": the player names the two.
+// "The Poisoned Foods". T gives no step where the player names the two, so none is asked.
 [label,chosen_undak_worked_out]
 def_int $o = ~p_choice2("I've worked out which foods are poisoned.", 1, "I need to do something else.", 2);
 if ($o = 2) {
@@ -81,22 +83,8 @@ if ($o = 2) {
     return;
 }
 ~chatplayer("<p,neutral>I've worked out which foods are poisoned.");
-// The children's foods (T): Andil gloop and gumbo, Delgon burger and gloop, Gerdi burger and gumbo.
-// Each food is eaten by two of three, so a pair the three differ on is the answer; the two foods
-// whose children are all sick, per T's own example, are gloop and gumbo.
-def_int $p = ~p_choice3("Green gloop soup and frogspawn gumbo.", 1, "Frogburger and green gloop soup.", 2, "Frogburger and frogspawn gumbo.", 3);
-if ($p ! 1) {
-    ~chatnpc("<p,neutral>I do not think that is right. Ask the children again.");
-    return;
-}
 ~chatnpc("<p,neutral>Good. I hope you are right about which ones. Now, we should question the vendors who sold those foods. The food vendors have been buying 'exotic' spices from human merchants recently, to add extra flavours to their foods. The poison must have been in one of these special ingredients. We should ask the vendors which merchants they bought ingredients from. If the vendors of the poisoned foods both bought ingredients from the same human merchant, then we will have found our H.A.M. agent.");
 ~chosen_set_progress(^chosen_foods_known);
-
-[label,chosen_undak_vendors]
-~chatnpc("<p,neutral>We should ask the vendors of the poisoned foods which merchants they bought ingredients from.");
-
-[label,chosen_undak_vendors_done]
-~chatnpc("<p,neutral>Both vendors bought from the same merchant. Go and accuse him, surface-dweller.");
 
 // Mernik, and the nursery, are the nursery's own npcs (not built): Torzek is where the talk starts.
 [opnpc1,chosen_torzek]
@@ -236,6 +224,7 @@ if ($r = 1) {
     ~chatplayer("<p,neutral>You think Saradomin wants you to poison children?");
     ~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>They're not children! They're goblins!");
 }
+// STAND-IN: the Walton fight is not built, Zanik appears at the arrest; location 1 is the cache's first row that shows her there.
 // Zanik steps out of the portal beside the arrested agent (cache npc chosen_zanik_20: she is shown
 // at chosen_zanik_location 1 (pendant) or 5).
 %chosen_zanik_location = 1;
@@ -271,6 +260,6 @@ if ($s = 2) {
     return;
 }
 ~chatplayer("<p,neutral>Yes, I'm sure.");
-// No source found: the lines after a wrong accusation; the fine (T, S) is taken.
+// No source found: the lines after a wrong accusation, so none are shown; the fine (T, S) is taken.
+// STAND-IN: what a player with under 5,000 coins pays is unknown, all they carry is taken.
 inv_del(inv, coins, min(inv_total(inv, coins), ^chosen_accusation_fine));
-mes("You pay 5,000 coins in compensation.");
