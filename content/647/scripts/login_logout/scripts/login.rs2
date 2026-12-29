@@ -35,6 +35,9 @@ softtimer(music_end, 1);
 if (%deserttreasure >= ^desert_hunt & %deserttreasure < ^desert_complete) {
     settimer(desert_stranger, ^desert_stranger_clock);
 }
+// Desert Treasure: the ring of visibility's ladder and the Smoke Dungeon's air.
+~desert_ring_sync;
+~desert_smoke_login;
 // random event timer
 settimer(general_macro_events, 500);
 // for logout out during a general macro event, they respawn when you log back in

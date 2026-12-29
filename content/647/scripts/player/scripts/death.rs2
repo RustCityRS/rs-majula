@@ -68,6 +68,9 @@ if (findhero = true) {
     // todo: what npc killed the player
     session_log(^log_moderator, "Player died");
 }
+// Desert Treasure: the warm key for Fareed's gate does not outlast a death.
+inv_del(inv, fd_firekey, inv_total(inv, fd_firekey));
+~desert_ring_sync;
 ~information_signs_new_day;
 %information_signs_deaths = calc(%information_signs_deaths + 1);
 // 2011's respawn points (wiki, Death, revid 527879): Lumbridge or the player's

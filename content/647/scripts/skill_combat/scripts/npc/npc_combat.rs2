@@ -177,6 +177,10 @@ if(npc_type = desertminingcaptain) {
     return (~mercenary_capt_attack(false));
 } 
 
+// Desert Treasure: Fareed's heat (quests/quest_desert_treasure/scripts/smoke.rs2).
+if(npc_type = firediamond_firewarrior & ~desert_fareed_heat = false) {
+    return (false);
+}
 if(npc_type = ikov_firewarrior & (inv_total(worn, ice_arrow) = 0 | %damagetype ! ^ranged_style)) {
     ~chatnpc("<p,angry>Your puny weapons do nothing against me human! Come back when you can give me a real fight!");
     return (false);
@@ -272,6 +276,10 @@ if(npc_type = gorad & (~obj_gettotal(ogretooth) > 0 | getbit_range(%itwatchtower
 if(npc_type = desertminingcaptain) {
     return (~mercenary_capt_attack(true));
 } 
+// Desert Treasure: Fareed's heat (quests/quest_desert_treasure/scripts/smoke.rs2).
+if(npc_type = firediamond_firewarrior & ~desert_fareed_heat = false) {
+    return (false);
+}
 if(npc_type = ikov_firewarrior) { // can't attack with magic
     ~chatnpc("<p,angry>Your puny weapons do nothing against me human! Come back when you can give me a real fight!");
     return (false);

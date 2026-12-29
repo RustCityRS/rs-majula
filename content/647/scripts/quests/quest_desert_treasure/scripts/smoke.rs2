@@ -1,0 +1,270 @@
+// The Diamond of Smoke: the smoky well, its dungeon's smoke, the four standing torches, the
+// burnt chest, the gate and Fareed. The lines are the 2011 transcript's.
+
+[oploc1,sword_haunted_well]
+if (%deserttreasure < ^desert_etchings) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%fd_fw_warningspam = ^false) {
+    %fd_fw_warningspam = ^true;
+    ~chatplayer("<p,neutral>I can see a lot of foul looking smoke at the bottom of this well. I don't think breathing it in directly would be very good for my health.");
+    return;
+}
+def_coord $spot = map_findsquare(0_50_146_5_35, 1, 1, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+p_arrivedelay;
+~climb_ladder($spot, false);
+softtimer(desert_smoke, ^desert_smoke_every);
+
+// STAND-IN: the way up leaves the player beside the well.
+[oploc1,sword_haunted_well_go_up]
+def_coord $spot = map_findsquare(0_51_46_46_18, 1, 2, ^map_findsquare_none);
+if ($spot = null) {
+    return;
+}
+p_arrivedelay;
+~climb_ladder($spot, true);
+
+// The smoke hurts whoever does not cover their face; it never takes the last 10 life points.
+[softtimer,desert_smoke]
+if (~desert_in_smoke = false) {
+    clearsofttimer(desert_smoke);
+    return;
+}
+if (~desert_face_covered = false) {
+    queue(desert_smoke_choke, 0, 0);
+}
+
+[queue,desert_smoke_choke](int $unused)
+if (~desert_in_smoke = false | %life_points <= ^desert_smoke_floor) {
+    return;
+}
+~damage_self(min(^desert_smoke_damage, sub(%life_points, ^desert_smoke_floor)));
+
+[proc,desert_in_smoke]()(boolean)
+if (inzone(0_50_146_0_0, 0_51_146_63_63, coord) = true) {
+    return(true);
+}
+return(false);
+
+[proc,desert_face_covered]()(boolean)
+switch_obj (inv_getobj(worn, ^wearpos_hat)) {
+    case slayer_facemask, gasmask, slayer_helmet_uncharged, slayer_helmet_charged, slayer_helmet_allcombats, slayer_helmet_allcombats_uncharged, slayer_helmet_allcombats_charged, smki_inv_full_slayer_helmet : return(true);
+    case default : return(false);
+}
+
+// The standing torches, numbered as their multilocs: each burns for a while.
+[oplocu,4d_standing_torch1]
+if (~desert_torch_usable(%fd_torch_count1) = false) {
+    return;
+}
+%fd_torch_count1 = 1;
+softtimer(desert_torch1, ^desert_torch_burns);
+~desert_torch_lit;
+
+[oplocu,4d_standing_torch2]
+if (~desert_torch_usable(%fd_torch_count2) = false) {
+    return;
+}
+%fd_torch_count2 = 1;
+softtimer(desert_torch2, ^desert_torch_burns);
+~desert_torch_lit;
+
+[oplocu,4d_standing_torch3]
+if (~desert_torch_usable(%fd_torch_count3) = false) {
+    return;
+}
+%fd_torch_count3 = 1;
+softtimer(desert_torch3, ^desert_torch_burns);
+~desert_torch_lit;
+
+[oplocu,4d_standing_torch4]
+if (~desert_torch_usable(%fd_torch_count4) = false) {
+    return;
+}
+%fd_torch_count4 = 1;
+softtimer(desert_torch4, ^desert_torch_burns);
+~desert_torch_lit;
+
+[proc,desert_torch_usable](int $lit)(boolean)
+if (last_useitem ! tinderbox | $lit = 1) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+return(true);
+
+[proc,desert_torch_lit]
+mes("You light the torch.");
+if (~desert_torches_all_lit = true) {
+    mes("The path is lit, now claim the key...");
+}
+
+[proc,desert_torches_all_lit]()(boolean)
+if (%fd_torch_count1 = 1 & %fd_torch_count2 = 1 & %fd_torch_count3 = 1 & %fd_torch_count4 = 1) {
+    return(true);
+}
+return(false);
+
+[softtimer,desert_torch1]
+clearsofttimer(desert_torch1);
+%fd_torch_count1 = 0;
+mes("The North-east torch burns out...");
+
+[softtimer,desert_torch2]
+clearsofttimer(desert_torch2);
+%fd_torch_count2 = 0;
+mes("The South-east torch burns out...");
+
+[softtimer,desert_torch3]
+clearsofttimer(desert_torch3);
+%fd_torch_count3 = 0;
+mes("The South-west torch burns out...");
+
+[softtimer,desert_torch4]
+clearsofttimer(desert_torch4);
+%fd_torch_count4 = 0;
+mes("The North-west torch burns out...");
+
+// The torches go out on logout; the smoke follows a player who logs back in below.
+[proc,desert_smoke_login]
+%fd_torch_count1 = 0;
+%fd_torch_count2 = 0;
+%fd_torch_count3 = 0;
+%fd_torch_count4 = 0;
+if (~desert_in_smoke = true) {
+    softtimer(desert_smoke, ^desert_smoke_every);
+}
+
+[oploc1,fd_firedungeon_shutchest]
+if (~desert_torches_all_lit = false) {
+    ~mesbox("There seems to be no way to open this chest. Engraved where the keyhole should be is a message;<br />'Light the path, and find the key...'");
+    return;
+}
+if (inv_total(inv, fd_firekey) > 0) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+loc_change(fd_firedungeon_openchest, 3);
+inv_add(inv, fd_firekey, 1);
+mes("You open the chest and take a key.");
+
+[oploc1,fd_fw_metalgateclosed_l]
+@desert_smoke_gate;
+
+[oploc1,fd_fw_metalgateclosed_r]
+@desert_smoke_gate;
+
+// The gate's wall is on its tile's west side: Fareed's room is that tile and east of it.
+[label,desert_smoke_gate]
+if (coordx(coord) >= coordx(loc_coord)) {
+    p_arrivedelay;
+    p_teleport(movecoord(loc_coord, -1, 0, 0));
+    return;
+}
+if (inv_total(inv, fd_firekey) = 0) {
+    ~mesbox("This gate is locked.");
+    return;
+}
+p_arrivedelay;
+mes("You unlock the gate and enter the room.");
+p_teleport(loc_coord);
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
+    return;
+}
+if (%fd_killed_firewarrior = ^true) {
+    if (inv_total(inv, fd_diamond_fire) = 0 & inv_total(bank, fd_diamond_fire) = 0 & inv_total(worn, fd_diamond_fire) = 0 & %fd_column_smoke = 0) {
+        ~desert_give_smoke_diamond;
+        mes("The Diamond of Smoke seems to have mystically found its way back here...");
+    }
+    return;
+}
+if (npc_find(coord, firediamond_firewarrior, 20, 0) = true) {
+    return;
+}
+def_coord $spot = map_findsquare(movecoord(loc_coord, 3, 0, 0), 0, 2, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+}
+if ($spot = null) {
+    return;
+}
+npc_add($spot, firediamond_firewarrior, ^desert_fight_stays);
+%npc_attacking_uid = uid;
+npc_say("You dare trespass in my realm?");
+npc_setmode(opplayer2);
+
+[proc,desert_give_smoke_diamond]
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, fd_diamond_fire, 1, ^lootdrop_duration);
+    return;
+}
+inv_add(inv, fd_diamond_fire, 1);
+
+[opnpc2,firediamond_firewarrior]
+@player_combat_start;
+
+[apnpc2,firediamond_firewarrior]
+@player_combat_start_ap;
+
+[ai_timer,firediamond_firewarrior]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%death = ^true | npc_range(coord) > 20) {
+    npc_del;
+}
+
+[ai_opplayer2,firediamond_firewarrior]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+// His room is too hot to hold a weapon without ice gloves.
+~desert_fareed_heat;
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+~npc_meleeattack;
+
+// True when the player's weapon hand is as his room allows.
+[proc,desert_fareed_heat]()(boolean)
+if (inv_total(worn, ice_gloves) > 0 | inv_getobj(worn, ^wearpos_rhand) = null) {
+    return(true);
+}
+~try_unequip(^wearpos_rhand);
+if (inv_getobj(worn, ^wearpos_rhand) = null) {
+    return(true);
+}
+return(false);
+
+[ai_queue3,firediamond_firewarrior]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_fareed_slain, 0, 0);
+}
+
+[queue,desert_fareed_slain](int $unused)
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete | %fd_killed_firewarrior = ^true) {
+    return;
+}
+%fd_killed_firewarrior = ^true;
+mes("You take the Diamond of Smoke from the ashes of the warrior.");
+~desert_give_smoke_diamond;

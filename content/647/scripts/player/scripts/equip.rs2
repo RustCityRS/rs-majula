@@ -173,6 +173,8 @@ if (p_finduid(uid) = true) {
         sound_synth(oc_param($obj, param_0), 1, 0);
     }
     ~unequip_effect($obj, ^true)
+    // Desert Treasure: the ring of visibility shows the shadow ladder.
+    ~desert_ring_sync;
 }
 
 // 289's player/scripts/equip.rs2, line for line (a bank deposit of worn items
@@ -208,6 +210,8 @@ if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
 //     ~castlewars_flag_drop(inv, $obj);
 // }
+// Desert Treasure: the ring of visibility shows the shadow ladder.
+~desert_ring_sync;
 
 [proc,try_unequip](int $slot)
 if (p_finduid(uid) = true) {
