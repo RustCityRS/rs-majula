@@ -456,12 +456,14 @@ const MIRRORS_UP: i32 = 1 << 20;
 /// `varp:life_points` holds the life points from bit 1.
 const LIFE: u16 = 1240;
 
+/// Keeps a long wait's player alive and logged in: full life points, and neither the
+/// no-response nor the no-input logout.
 fn keep_alive(engine: &mut Engine, client: &HarnessClient) {
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .vars
-        .set(LIFE, VarValue::Int(990 << 1));
+    let now = engine.clock;
+    let active = engine.harness_player_mut(client.pid).unwrap();
+    active.last_response = now;
+    active.last_active = now;
+    active.vars.set(LIFE, VarValue::Int(990 << 1));
 }
 
 /// (logs, steel, glass, bones, ash, charcoal, blood rune) handed to Eblis.
