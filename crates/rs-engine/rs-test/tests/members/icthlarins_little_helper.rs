@@ -13,6 +13,7 @@ use rs_test::names::{BACKPACK, com};
 use rs_test::talk::{converse, talk_to};
 use rs_engine::counters::{self, COUNTERS};
 use rs_pack::cache::VarValue;
+use rs_pack::cache::varp::VarPlayerScope;
 use rs_test::runner;
 use rs_ver::TypeId;
 
@@ -175,6 +176,73 @@ fn give(engine: &mut Engine, pid: Pid, items: &[(&str, u32)]) {
             .or_insert_with(|| rs_inv::Inventory::new(28))
             .set(slot as u16, o, *count);
     }
+}
+
+/// Pot, jar and guardian by ics_little_jar_multi (ics_little_multi bits 0-2), with the pot's tile z.
+const JARS: [(&str, &str, &str, u16); 4] = [
+    ("ics_little_pot_liver_multi", "ics_little_canopic_jar_liver", "ics_little_het", 42),
+    ("ics_little_pot_lungs_multi", "ics_little_canopic_jar_lungs", "ics_little_apmeken", 43),
+    ("ics_little_pot_stomach_multi", "ics_little_canopic_jar_stomach", "ics_little_scabaras", 44),
+    ("ics_little_pot_intestines_multi", "ics_little_canopic_jar_intestines", "ics_little_crondis", 41),
+];
+
+fn multi_var(engine: &Engine, name: &str) -> u16 {
+    engine.cache.varps.get_by_debugname(name).unwrap_or_else(|| panic!("no varp {name}")).id.g2()
+}
+
+fn jar(engine: &Engine, pid: Pid) -> usize {
+    let id = multi_var(engine, "ics_little_multi");
+    (engine.harness_player(pid).expect("player gone").vars.get(id).as_int() & 7) as usize
+}
+
+/// Progress, the jar and the cat talk all have to outlast a logout.
+#[test]
+fn quest_varps_are_saved() {
+    runner::on_loaded_engine(|engine| {
+        for name in ["main_ics_var", "ics_little_multi", "ics_little_multi_extra"] {
+            let varp = engine.cache.varps.get_by_debugname(name).expect("varp");
+            assert!(varp.scope == VarPlayerScope::Perm, "{name} is not saved");
+        }
+    });
+}
+
+/// Each jar has its own guardian, and only your own jar can be taken.
+#[test]
+fn every_jar_wakes_its_own_guardian() {
+    runner::on_loaded_engine(|engine| {
+        for (n, (pot, jar_obj, guardian, z)) in JARS.iter().enumerate() {
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning(&format!("ics_jar{n}")).expect("login");
+            engine.tick();
+            set_main_var(engine, client.pid, 27);
+            let id = multi_var(engine, "ics_little_multi");
+            engine.harness_player_mut(client.pid).unwrap().vars.set(id, VarValue::Int(n as i32));
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in 0..7 {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+            ticks(engine, 1);
+            let (x, z) = at(51, 143, 22, *z);
+            engine.harness_telejump(client.pid, x - 1, 0, z);
+            ticks(engine, 3);
+            client.packets();
+            let errors_before = counters::get(&COUNTERS.script_errors);
+            let other = JARS[(n + 1) % 4];
+            click_loc(engine, &mut client, 1, at(51, 143, 22, other.3), other.0);
+            assert!(!spawned(engine, other.2), "{} woke for another's jar", other.2);
+            click_loc(engine, &mut client, 1, (x, z), pot);
+            kill(engine, &mut client, guardian, 6);
+            assert_eq!(stage(engine, &client), 6, "{guardian}");
+            assert!(slot_of(engine, client.pid, jar_obj).is_some(), "no {jar_obj}");
+            assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+        }
+    });
+}
+
+fn spawned(engine: &Engine, name: &str) -> bool {
+    let id = *engine.cache.npcs.debugnames.get(name).unwrap_or_else(|| panic!("no npc {name}"));
+    engine.npc_list.npcs.iter().flatten().any(|n| n.npc.uid.id() == id)
 }
 
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
@@ -359,6 +427,7 @@ fn quest_plays_from_first_talk_to_reward() {
         assert_eq!(stage(engine, &client), 5);
 
         // Flashback 2: door, pit, west chamber, jar, guardian.
+        let (pot, jar_obj, guardian, pot_z) = JARS[jar(engine, client.pid)];
         travel(engine, &mut client, town(30, 25));
         click_loc(engine, &mut client, 1, town(30, 26), "icthalarins_temple_door");
         assert_eq!(here(engine, &client), tomb(13, 21), "into the pyramid at stage 5");
@@ -366,12 +435,12 @@ fn quest_plays_from_first_talk_to_reward() {
         assert!(here(engine, &client).1 > tomb(0, 44).1, "north of the pit");
         assert_eq!(stage(engine, &client), 27);
         click_loc(engine, &mut client, 1, tomb(16, 47), "icthalarins_ancient_temple_door");
-        click_loc(engine, &mut client, 1, tomb(22, 42), "ics_little_pot_liver_multi");
-        kill(engine, &mut client, "ics_little_het", 6);
+        click_loc(engine, &mut client, 1, tomb(22, pot_z), pot);
+        kill(engine, &mut client, guardian, 6);
         assert_eq!(stage(engine, &client), 6);
         click_loc(engine, &mut client, 1, tomb(16, 47), "icthalarins_ancient_temple_door");
         solve_tiles(engine, &mut client);
-        use_on_loc(engine, &mut client, tomb(22, 42), "ics_little_pot_liver_multi", "ics_little_canopic_jar_liver");
+        use_on_loc(engine, &mut client, tomb(22, pot_z), pot, jar_obj);
         converse(engine, &mut client, &[], 100);
         ticks(engine, 4);
         assert_eq!(stage(engine, &client), 7);

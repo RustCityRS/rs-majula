@@ -39,10 +39,10 @@ mes("The door is firmly shut.");
 // The pit in the burial chamber: jump across; stage decides the flashback
 [oploc2,ics_little_pit_to]
 if (%ics_little_var = ^ics_priest_told) {
-    // Flashback 2. Only the liver jar is given by the Wanderer.
+    // Flashback 2.
     mes("You can feel the flashback coming on as you reach for the jar.");
-    if (inv_total(inv, ics_little_canopic_jar_liver) > 0) {
-        inv_del(inv, ics_little_canopic_jar_liver, 1);
+    if (inv_total(inv, ~ics_jar_obj) > 0) {
+        inv_del(inv, ~ics_jar_obj, 1);
     }
     %ics_little_var = ^ics_flashback2_active;
 } else if (%ics_little_var = ^ics_have_symbol) {
@@ -60,25 +60,53 @@ if (coordz(coord) < coordz(0_51_143_27_43)) {
     p_telejump(movecoord(loc_coord, 0, 0, calc(coordz(0_51_143_27_41) - coordz(loc_coord))));
 }
 
-// Taking the jar in flashback 2 wakes its guardian, Het.
-[oploc1,ics_little_pot_liver]
-if (%ics_little_var = ^ics_flashback2_active) {
+// The player's jar: 0 liver, 1 lungs, 2 stomach, 3 intestines (ics_little_jar_multi).
+[proc,ics_jar_obj]()(obj)
+switch_int (%ics_little_jar_multi) {
+    case ^ics_jar_lungs : return(ics_little_canopic_jar_lungs);
+    case ^ics_jar_stomach : return(ics_little_canopic_jar_stomach);
+    case ^ics_jar_intestines : return(ics_little_canopic_jar_intestines);
+}
+return(ics_little_canopic_jar_liver);
+
+// Taking your own jar in flashback 2 wakes its guardian. Wiki (spec 'Flashback 2'): Apmeken, Het,
+// Crondis or Scabaras by jar, one lid each (ape, man, crocodile, bug); the jar each lid is on follows
+// the order liver Het, lungs Apmeken, stomach Scabaras, intestines Crondis, which is a stand-in.
+[oploc1,ics_little_pot_liver] @ics_take_jar(^ics_jar_liver, ics_little_het);
+[oploc1,ics_little_pot_lungs] @ics_take_jar(^ics_jar_lungs, ics_little_apmeken);
+[oploc1,ics_little_pot_stomach] @ics_take_jar(^ics_jar_stomach, ics_little_scabaras);
+[oploc1,ics_little_pot_intestines] @ics_take_jar(^ics_jar_intestines, ics_little_crondis);
+
+[label,ics_take_jar](int $jar, npc $guardian)
+if (%ics_little_var = ^ics_flashback2_active & %ics_little_jar_multi = $jar) {
     mes("You can feel the flashback coming on as you reach for the jar.");
-    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
+    npc_add(movecoord(coord, 1, 0, 0), $guardian, 500);
     npc_setmode(opplayer2);
     return;
 }
 mes("Nothing interesting happens.");
 
-[ai_queue3,ics_little_het]
+[ai_queue3,ics_little_het] @ics_guardian_dead;
+[ai_queue3,ics_little_apmeken] @ics_guardian_dead;
+[ai_queue3,ics_little_scabaras] @ics_guardian_dead;
+[ai_queue3,ics_little_crondis] @ics_guardian_dead;
+
+[label,ics_guardian_dead]
 gosub(npc_death);
 if (npc_findhero = ^true & %ics_little_var = ^ics_flashback2_active) {
-    inv_add(inv, ics_little_canopic_jar_liver, 1);
-    ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
-    %ics_little_var = ^ics_flashback2_done;
-    // Back outside the west chamber: this port's tile.
-    p_telejump(0_51_143_16_48);
+    // The dialogue and the move need protected access, which the death queue has not.
+    queue(ics_guardian_down, 0, 0);
 }
+
+[queue,ics_guardian_down]
+if (%ics_little_var ! ^ics_flashback2_active) {
+    return;
+}
+inv_add(inv, ~ics_jar_obj, 1);
+%ics_little_var = ^ics_flashback2_done;
+~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
+// Back outside the west chamber: this port's tile.
+p_telejump(0_51_143_16_48);
 
 // Flashback 3: hide the unholy symbol in a sarcophagus
 [oplocu,ics_sarcophigi_door_2]
@@ -97,10 +125,13 @@ mes("Nothing interesting happens.");
 [oplocu,ics_ceremtable] @ics_return_jar;
 
 [oplocu,ics_little_pot_liver] @ics_return_jar;
+[oplocu,ics_little_pot_lungs] @ics_return_jar;
+[oplocu,ics_little_pot_stomach] @ics_return_jar;
+[oplocu,ics_little_pot_intestines] @ics_return_jar;
 
 [label,ics_return_jar]
-if (%ics_little_var = ^ics_flashback2_done & last_useitem = ics_little_canopic_jar_liver) {
-    inv_del(inv, ics_little_canopic_jar_liver, 1);
+if (%ics_little_var = ^ics_flashback2_done & last_useitem = ~ics_jar_obj) {
+    inv_del(inv, ~ics_jar_obj, 1);
     %ics_liverpot_vis = 0;
     mes("You place the canopic jar back where it belongs.");
     ~chatplayer("<p,neutral>I should return to the high priest and tell him that I have returned the jar.");
@@ -161,7 +192,7 @@ if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
         p_telejump(loc_coord);
         return;
     }
-    if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+    if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ~ics_jar_obj) > 0) {
         ~ics_tile_open;
         return;
     }
