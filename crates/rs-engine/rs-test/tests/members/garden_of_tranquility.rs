@@ -370,12 +370,25 @@ fn use_on_loc(
     at: (u16, u16),
     from: (u16, u16),
 ) -> Conversation {
+    send_use_on_loc(engine, client, obj, loc, at, from);
+    talk(engine, client, &[])
+}
+
+/// The use alone, for one that opens no box: `talk` would wait out all its
+/// ticks in silence and the player would be logged out.
+fn send_use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    at: (u16, u16),
+    from: (u16, u16),
+) {
     engine.harness_telejump(client.pid, from.0, 0, from.1);
     settle(engine, client, 2);
     let slot = slot_of(engine, client, obj);
     let (loc, obj) = (id(engine, "loc", loc), id(engine, "obj", obj));
     client.op_loc_t(at.0, at.1, loc, BACKPACK, slot, obj);
-    talk(engine, client, &[])
 }
 
 fn pick(
@@ -649,7 +662,8 @@ fn plant(engine: &mut Engine, client: &mut HarnessClient, patch: &Patch, seed: &
     hold(engine, client, 1, seed, 3);
     set_patch(engine, client, patch, 3, 0);
     let at = patch_at(engine, patch.loc, patch.square);
-    use_on_loc(engine, client, seed, patch.loc, at, beside(at));
+    send_use_on_loc(engine, client, seed, patch.loc, at, beside(at));
+    settle(engine, client, 10);
     assert_ne!(patch_value(engine, client, patch), 3, "{seed} is planted");
 }
 
