@@ -1,0 +1,95 @@
+// The rooms between the chasms: the eavesdropping, the Red Axe's records and the ways on. Lines:
+// runescape.wiki, the quest's transcript (oldids 8084346 and 37098153).
+
+// STAND-IN: the cutscene (the player crouching above the three, the camera) is not staged; only
+// its words are played.
+[proc,forgettabletale_eavesdrop]
+~chatnpc_specific("Red Axe Henchman", forget_redaxe_henchman_cutscene_alt, "<p,neutral>What's the new plan?");
+~chatnpc_specific("Ogre shaman", forget_redaxe_shaman_cutscene_alt, "<p,neutral>Me dead human!");
+~chatnpc_specific("Red Axe Director", forget_redaxe_director_cutscene, "<p,neutral>No, not yet. <text_gender("He", "She")> may still prove useful to us.");
+~chatnpc_specific("Red Axe Henchman", forget_redaxe_henchman_cutscene_alt, "<p,neutral>My axe on <text_gender("his", "her")> head would be more useful!");
+~chatnpc_specific("Red Axe Director", forget_redaxe_director_cutscene, "<p,neutral>Forget about the human and the statue for now. Our experiments are more important.");
+~chatnpc_specific("Red Axe Henchman", forget_redaxe_henchman_cutscene_alt, "<p,neutral>We are nearly ready with our next test.");
+~chatnpc_specific("Ogre shaman", forget_redaxe_shaman_cutscene_alt, "<p,neutral>More little fire lookers?");
+~chatnpc_specific("Red Axe Director", forget_redaxe_director_cutscene, "<p,neutral>This time they'll survive, I hope.");
+~chatnpc_specific("Red Axe Henchman", forget_redaxe_henchman_cutscene_alt, "<p,neutral>Our slaves are too weak, it will never work.");
+~chatnpc_specific("Red Axe Director", forget_redaxe_director_cutscene, "<p,neutral>Yes, things would have been so much easier with the statue.");
+~chatnpc_specific("Red Axe Henchman", forget_redaxe_henchman_cutscene_alt, "<p,neutral>It was a great plan! Sabotaging the base of the statue and bribing that boatman to crash into it!");
+~chatnpc_specific("Red Axe Director", forget_redaxe_director_cutscene, "<p,neutral>And we would have gotten away with it too, if it wasn't for that pesky human.");
+~chatplayer("<p,neutral>Pesky human, huh? Well, I think I have enough info now. I'd better explore the rest of these mines.");
+%forget_room1_listening = 1;
+
+[oploc1,forget_story_exit_next]
+if (%forget_quest = ^forgettabletale_room2) {
+    if (%forget_room1_listening = 0) {
+        ~chatplayer("<p,neutral>I should stay and listen for a bit longer...");
+        ~forgettabletale_eavesdrop;
+        return;
+    }
+    ~forgettabletale_reset_room;
+    ~forgettabletale_set_progress(^forgettabletale_room3);
+    ~forgettabletale_ride_fade(^forgettabletale_cave_arrive);
+    // STAND-IN: the camera's pan across the chasm is not staged.
+    ~chatplayer("<p,neutral>Looks like another chasm I need to cross.");
+    return;
+}
+if (%forget_quest = ^forgettabletale_room4) {
+    if (%forget_room2_paper1 = 0 | %forget_room2_paper2 = 0 | %forget_room2_bookcase = 0) {
+        ~chatplayer("<p,neutral>I should explore this room fully before moving on. I should be able to find out a little bit more.");
+        return;
+    }
+    def_int $option = ~p_choice2_header("Yes", 1, "No", 2, "Move deeper into the mines?");
+    if ($option = 2) {
+        return;
+    }
+    ~forgettabletale_reset_room;
+    ~forgettabletale_set_progress(^forgettabletale_room5);
+    ~forgettabletale_ride_fade(^forgettabletale_cave_arrive);
+    ~chatplayer("<p,neutral>What the Guthix is this? Another chasm? And even more tracks!");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,forget_metal_crate_withpapers1]
+%forget_room2_paper1 = 1;
+~mesbox("You find a copy of a letter, addressed to the boatman that brought you to Keldagrim a while back.");
+~mesbox("I am writing to advise you that our secret preparations to the statue have been completed. All you need to do now is hit it with your boat. Take some gullible human along when you do, the mines are crawling with them these days. The human will surely get the major blame.");
+~mesbox("After this, the statue is going to be rebuilt in the image of our great director. You need not concern yourself with the how and why, but rest assured you will be compensated greatly.|Regards,|Colonel Grimsson of the Red Axe");
+
+[oploc1,forget_metal_crate_withpapers2]
+%forget_room2_paper2 = 1;
+~mesbox("You find something that seems to shed some light on what happened to the drunken dwarf in Keldagrim. You should read it carefully before moving on.");
+~mesbox("Report on Intruder|We found a dwarf wandering in our mines. We weren't sure if he was a spy or simply an explorer, but we couldn't take any risks. We decided to send him back with his memory wiped, rather than put him to use as one of our test subjects.");
+~mesbox("We can't afford having to explain another mysterious disappearance at this point. Additionally, we added something to the spell that would make him hungry for kebabs and thirsty for beer, so that whatever he can remember will be dismissed as the ravings of a drunken fool.");
+~mesbox("Grunsh did a good job, he seems to be fitting in well. Nevertheless, the spell seems to have been a little bit too strong, the subject is unlikely to recover from his condition. His obsession with kebabs is a bit too extreme. Will tell Grunsh to adjust his spell next time.");
+
+[oploc1,forget_metal_crate_withpapers3]
+~chatplayer("<p,neutral>Statistical data, salary structures, shopping lists... no, I don't think there's anything interesting here.");
+
+[oploc1,dwarf_keldagrim_metal_bookcase]
+if (inzone(2_29_77_0_0, 2_29_77_63_63, coord) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (loc_coord ! ^forgettabletale_book) {
+    if (%forget_room2_bookcase = 1) {
+        ~mesbox("You thoroughly search the bookcase but find no other books about the Red Axe.");
+    } else {
+        ~chatplayer("<p,neutral>Statistical data, salary structures, shopping lists... no, I don't think there's anything interesting here.");
+    }
+    return;
+}
+if (%forget_room2_bookcase = 1) {
+    ~mesbox("You take the Red Axe Employee Records book from its shelf again.");
+} else {
+    %forget_room2_bookcase = 1;
+    ~mesbox("You find an interesting book that seems to contain a lot of data about Red Axe employees. You should read it fully before continuing.");
+}
+~mesbox("Red Axe Employee Records|Hreidmar, director of the Red Axe (employee #1)|Information classified.");
+~mesbox("Grimsson, the butcher of Barendir (employee #4297)|Grimsson was once a soldier in the dwarven army and quickly made his way up the ranks, up to colonel. He served with the Black Guard at Ice Mountain and in Kandarin.");
+~mesbox("He was present at the battle of Barendir when he fought against an army of trolls. It was here that he got his nickname, the Butcher of Barendir, as he mercilessly killed the trolls even as they retreated in defeat.");
+~mesbox("Here, also, he got his distinctive scar running across his forehead in a hand-to-hand battle with a particularly ferocious troll. After this battle Grimsson became more and more aggressive, even to his fellow dwarves.");
+~mesbox("Following a particularly vicious attack on a comrade, he was dismissed from the Black Guard. Soon after, he was recruited by the Red Axe. Here he's learned to control his rage and become even stronger.");
+~mesbox("By now, he has become the right hand dwarf of the director. While he holds no official rank, he is still often affectionately referred to as 'The Colonel'.");
+~mesbox("Grunsh, Ogre Shaman (employee #38262)|Found lost and near death in the ice cold mountains above Keldagrim, Grunsh was nearly mistaken for a troll at first. Taken in by the Red Axe and nursed back to health, it turned out that he was in fact a powerful ogre shaman.");
+~mesbox("Intelligent by ogre standards, and steadfastly loyal to his rescuers, he has taken up a prominent position in the ranks of the Red Axe. This is primarily due to the fact that since dwarves cannot use magic, they must rely on other races as spellcasters. Grunsh fits the bill perfectly.");

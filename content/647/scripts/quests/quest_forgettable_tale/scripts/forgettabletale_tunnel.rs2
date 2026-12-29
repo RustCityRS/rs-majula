@@ -59,9 +59,18 @@ if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) !
     ~displaymessage(^dm_default);
     return;
 }
-~forgettabletale_ride_fade(^forgettabletale_cave_arrive);
-if (%forget_start_emptied = 0) {
-    ~chatplayer("<p,neutral>I'm deep underground now, but how am I supposed to get across here?");
+// The ride ends in the room the player has reached.
+switch_int (%forget_quest) {
+    case ^forgettabletale_room2 :
+        ~forgettabletale_ride_fade(^forgettabletale_room2_arrive);
+        if (%forget_room1_listening = 0) ~forgettabletale_eavesdrop;
+    case ^forgettabletale_room4 : ~forgettabletale_ride_fade(^forgettabletale_room4_arrive);
+    case ^forgettabletale_room6 : ~forgettabletale_ride_fade(^forgettabletale_room6_arrive);
+    case default :
+        ~forgettabletale_ride_fade(^forgettabletale_cave_arrive);
+        if (%forget_quest = ^forgettabletale_tunnel & %forget_start_emptied = 0) {
+            ~chatplayer("<p,neutral>I'm deep underground now, but how am I supposed to get across here?");
+        }
 }
 
 // STAND-IN: the ride itself, shown as a fade.
@@ -92,10 +101,21 @@ if (inv_freespace(inv) < 2) {
     ~mesbox("You see some stones in the box, but you can't carry them.");
     return;
 }
-inv_add(inv, turnleft_trackjunction_control_card, 1);
-inv_add(inv, turnright_trackjunction_control_card, 1);
+def_int $green = 1;
+def_int $yellow = 1;
+def_string $found = "You find a green stone and a yellow stone in the storage box. You wonder what you can use these for...";
+if (%forget_quest = ^forgettabletale_room3) {
+    $yellow = 2;
+    $found = "You find a green stone and two yellow stones in the storage box.";
+} else if (%forget_quest = ^forgettabletale_room5) {
+    $green = 2;
+    $yellow = 2;
+    $found = "You find two green stones and two yellow stones in the storage box.";
+}
+inv_add(inv, turnleft_trackjunction_control_card, $green);
+inv_add(inv, turnright_trackjunction_control_card, $yellow);
 %forget_start_emptied = 1;
-~mesbox("You find a green stone and a yellow stone in the storage box. You wonder what you can use these for...");
+~mesbox($found);
 
 [opheld5,turnleft_trackjunction_control_card] ~mesbox("You'd better hang on to this, it looks important.");
 [opheld5,turnright_trackjunction_control_card] ~mesbox("You'd better hang on to this, it looks important.");
@@ -106,10 +126,7 @@ if ($option = 2) {
     return;
 }
 // The stones are taken back, so the boxes and the machinery start again.
-inv_del(inv, turnleft_trackjunction_control_card, inv_total(inv, turnleft_trackjunction_control_card));
-inv_del(inv, turnright_trackjunction_control_card, inv_total(inv, turnright_trackjunction_control_card));
-%forget_puzzle_var = 0;
-%forget_puzzle_var2 = 0;
+~forgettabletale_reset_room;
 ~forgettabletale_ride_fade(^forgettabletale_keld_cart_side);
 
 // The machinery. A switch is 0 empty, 1 green stone (left), 2 yellow stone (right); the stones
@@ -119,7 +136,11 @@ if (inv_total(inv, turnleft_trackjunction_control_card) = 0 & inv_total(inv, tur
     ~mesbox("You look at the strange machinery and feel as if you're missing something... perhaps something to put into those strange holes in the stone slab?");
 }
 ~forgettabletale_count_stones;
-if_openmain(forget_traintrack_puzzle1);
+switch_int (%forget_quest) {
+    case ^forgettabletale_room3 : if_openmain(forget_traintrack_puzzle2);
+    case ^forgettabletale_room5 : if_openmain(forget_traintrack_puzzle3);
+    case default : if_openmain(forget_traintrack_puzzle1);
+}
 
 [if_button1,forget_traintrack_puzzle1:1button_alr] ~forgettabletale_switch(1);
 [if_button1,forget_traintrack_puzzle1:1button_blr] ~forgettabletale_switch(2);
@@ -130,6 +151,39 @@ if_openmain(forget_traintrack_puzzle1);
 [if_button1,forget_traintrack_puzzle1:1button_glr] ~forgettabletale_switch(7);
 [if_button1,forget_traintrack_puzzle1:1button_hlr] ~forgettabletale_switch(8);
 
+[if_button1,forget_traintrack_puzzle2:2button_alr] ~forgettabletale_switch(1);
+[if_button1,forget_traintrack_puzzle2:2button_blr] ~forgettabletale_switch(2);
+[if_button1,forget_traintrack_puzzle2:2button_clr] ~forgettabletale_switch(3);
+[if_button1,forget_traintrack_puzzle2:2button_dlr] ~forgettabletale_switch(4);
+[if_button1,forget_traintrack_puzzle2:2button_elr] ~forgettabletale_switch(5);
+[if_button1,forget_traintrack_puzzle2:2button_flr] ~forgettabletale_switch(6);
+[if_button1,forget_traintrack_puzzle2:2button_glr] ~forgettabletale_switch(7);
+[if_button1,forget_traintrack_puzzle2:2button_hlr] ~forgettabletale_switch(8);
+[if_button1,forget_traintrack_puzzle2:2button_ilr] ~forgettabletale_switch(9);
+[if_button1,forget_traintrack_puzzle2:2button_jlr] ~forgettabletale_switch(10);
+[if_button1,forget_traintrack_puzzle2:2button_klr] ~forgettabletale_switch(11);
+[if_button1,forget_traintrack_puzzle2:2button_llr] ~forgettabletale_switch(12);
+
+[if_button1,forget_traintrack_puzzle3:3button_alr] ~forgettabletale_switch(1);
+[if_button1,forget_traintrack_puzzle3:3button_blr] ~forgettabletale_switch(2);
+[if_button1,forget_traintrack_puzzle3:3button_clr] ~forgettabletale_switch(3);
+[if_button1,forget_traintrack_puzzle3:3button_dlr] ~forgettabletale_switch(4);
+[if_button1,forget_traintrack_puzzle3:3button_elr] ~forgettabletale_switch(5);
+[if_button1,forget_traintrack_puzzle3:3button_flr] ~forgettabletale_switch(6);
+[if_button1,forget_traintrack_puzzle3:3button_glr] ~forgettabletale_switch(7);
+[if_button1,forget_traintrack_puzzle3:3button_hlr] ~forgettabletale_switch(8);
+[if_button1,forget_traintrack_puzzle3:3button_ilr] ~forgettabletale_switch(9);
+[if_button1,forget_traintrack_puzzle3:3button_jlr] ~forgettabletale_switch(10);
+[if_button1,forget_traintrack_puzzle3:3button_klr] ~forgettabletale_switch(11);
+[if_button1,forget_traintrack_puzzle3:3button_llr] ~forgettabletale_switch(12);
+[if_button1,forget_traintrack_puzzle3:3button_mlr] ~forgettabletale_switch(13);
+[if_button1,forget_traintrack_puzzle3:3button_nlr] ~forgettabletale_switch(14);
+[if_button1,forget_traintrack_puzzle3:3button_olr] ~forgettabletale_switch(15);
+[if_button1,forget_traintrack_puzzle3:3button_plr] ~forgettabletale_switch(16);
+[if_button1,forget_traintrack_puzzle3:3button_qlr] ~forgettabletale_switch(17);
+[if_button1,forget_traintrack_puzzle3:3button_rlr] ~forgettabletale_switch(18);
+[if_button1,forget_traintrack_puzzle3:3button_slr] ~forgettabletale_switch(19);
+
 [proc,forgettabletale_get_switch](int $switch)(int)
 switch_int ($switch) {
     case 1 : return(%forget_if1);
@@ -139,7 +193,18 @@ switch_int ($switch) {
     case 5 : return(%forget_if5);
     case 6 : return(%forget_if6);
     case 7 : return(%forget_if7);
-    case default : return(%forget_if8);
+    case 8 : return(%forget_if8);
+    case 9 : return(%forget_if9);
+    case 10 : return(%forget_if10);
+    case 11 : return(%forget_if11);
+    case 12 : return(%forget_if12);
+    case 13 : return(%forget_if13);
+    case 14 : return(%forget_if14);
+    case 15 : return(%forget_if15);
+    case 16 : return(%forget_if16);
+    case 17 : return(%forget_if17);
+    case 18 : return(%forget_if18);
+    case default : return(%forget_if19);
 }
 
 [proc,forgettabletale_set_switch](int $switch, int $value)
@@ -151,13 +216,24 @@ switch_int ($switch) {
     case 5 : %forget_if5 = $value;
     case 6 : %forget_if6 = $value;
     case 7 : %forget_if7 = $value;
-    case default : %forget_if8 = $value;
+    case 8 : %forget_if8 = $value;
+    case 9 : %forget_if9 = $value;
+    case 10 : %forget_if10 = $value;
+    case 11 : %forget_if11 = $value;
+    case 12 : %forget_if12 = $value;
+    case 13 : %forget_if13 = $value;
+    case 14 : %forget_if14 = $value;
+    case 15 : %forget_if15 = $value;
+    case 16 : %forget_if16 = $value;
+    case 17 : %forget_if17 = $value;
+    case 18 : %forget_if18 = $value;
+    case default : %forget_if19 = $value;
 }
 
 [proc,forgettabletale_placed](int $value)(int)
 def_int $switch = 1;
 def_int $count = 0;
-while ($switch <= 8) {
+while ($switch <= 19) {
     if (~forgettabletale_get_switch($switch) = $value) {
         $count = calc($count + 1);
     }
@@ -188,29 +264,86 @@ if ($value = 0 & ~forgettabletale_free(1) > 0) {
 ~forgettabletale_set_switch($switch, $next);
 ~forgettabletale_count_stones;
 
-// Where each junction of the first room leads, read off the interface's track and the
-// walkthrough's three solutions. 1-8 are junctions; 10 and 11 the two blue boxes, 12 the red
-// cross, 13 a dead end.
+// Where each junction leads, read off the interface's track and the walkthrough's three solutions
+// for each room. Positive values below 100 are junctions; 101 and 102 the two checkpoint boxes,
+// 103 the red cross, 104 the third room's empty box, 100 a dead end.
+// STAND-IN: in the third chasm, the branches no walkthrough solution rides are read off pictures
+// that show them only in part.
 [proc,forgettabletale_junction](int $switch, int $value)(int)
-switch_int (calc($switch * 10 + $value)) {
+def_int $key = calc($switch * 10 + $value);
+switch_int (%forget_quest) {
+    case ^forgettabletale_room3 : return(~forgettabletale_junction_two($key));
+    case ^forgettabletale_room5 : return(~forgettabletale_junction_three($key));
+    case default : return(~forgettabletale_junction_one($key));
+}
+
+[proc,forgettabletale_junction_one](int $key)(int)
+switch_int ($key) {
     case 11 : return(2);
     case 12 : return(3);
     case 21 : return(4);
     case 22 : return(5);
-    case 31 : return(10);
+    case 31 : return(101);
     case 32 : return(6);
-    case 42 : return(11);
-    case 51 : return(11);
+    case 42 : return(102);
+    case 51 : return(102);
     case 61 : return(7);
-    case 71 : return(12);
+    case 71 : return(103);
     case 72 : return(8);
-    case default : return(13);
+    case default : return(100);
+}
+
+[proc,forgettabletale_junction_two](int $key)(int)
+switch_int ($key) {
+    case 11 : return(2);
+    case 12 : return(3);
+    case 21 : return(4);
+    case 22 : return(5);
+    case 32 : return(6);
+    case 41 : return(7);
+    case 42 : return(10);
+    case 52 : return(101);
+    case 61 : return(11);
+    case 62 : return(8);
+    case 72 : return(9);
+    case 81 : return(11);
+    case 92 : return(104);
+    case 101 : return(12);
+    case 111 : return(102);
+    case 122 : return(103);
+    case default : return(100);
+}
+
+[proc,forgettabletale_junction_three](int $key)(int)
+switch_int ($key) {
+    case 11 : return(2);
+    case 12 : return(3);
+    case 21 : return(4);
+    case 32 : return(5);
+    case 42 : return(6);
+    case 52 : return(7);
+    case 61 : return(8);
+    case 62 : return(101);
+    case 71 : return(9);
+    case 72 : return(10);
+    case 82 : return(11);
+    case 91 : return(12);
+    case 101 : return(13);
+    case 111 : return(14);
+    case 112 : return(15);
+    case 121 : return(102);
+    case 122 : return(18);
+    case 132 : return(16);
+    case 142 : return(17);
+    case 161 : return(19);
+    case 172 : return(103);
+    case default : return(100);
 }
 
 [oploc1,forget_train_cart]
 def_int $at = 1;
 def_int $value = 0;
-while ($at <= 8) {
+while ($at < 100) {
     $value = ~forgettabletale_get_switch($at);
     if ($value = 0) {
         ~forgettabletale_ride_fade(coord);
@@ -221,34 +354,101 @@ while ($at <= 8) {
 }
 ~forgettabletale_ride_fade(coord);
 switch_int ($at) {
-    case 10 : ~forgettabletale_first_box;
-    case 11 : ~forgettabletale_second_box;
-    // The second room is the next part.
-    case 12 : if (%forget_quest < ^forgettabletale_room2) ~forgettabletale_set_progress(^forgettabletale_room2);
+    case 101 : ~forgettabletale_first_box;
+    case 102 : ~forgettabletale_second_box;
+    case 103 : ~forgettabletale_crossed;
+    case 104 : ~mesbox("The box turns out to be completely empty. And after all that effort to get here!");
     case default : ~chatplayer("<p,neutral>I've come to a dead end. I'd better get back to the start.");
 }
+
+// The red cross: on to the next room.
+[proc,forgettabletale_crossed]
+def_int $stage = %forget_quest;
+~forgettabletale_reset_room;
+if ($stage = ^forgettabletale_room3) {
+    ~forgettabletale_set_progress(^forgettabletale_room4);
+    ~forgettabletale_ride_fade(^forgettabletale_room4_arrive);
+} else if ($stage = ^forgettabletale_room5) {
+    ~forgettabletale_set_progress(^forgettabletale_room6);
+    ~forgettabletale_ride_fade(^forgettabletale_room6_arrive);
+} else if ($stage < ^forgettabletale_room2) {
+    ~forgettabletale_set_progress(^forgettabletale_room2);
+    ~forgettabletale_ride_fade(^forgettabletale_room2_arrive);
+    ~forgettabletale_eavesdrop;
+}
+
+// The stones are taken back and every box and switch starts again.
+[proc,forgettabletale_reset_room]
+inv_del(inv, turnleft_trackjunction_control_card, inv_total(inv, turnleft_trackjunction_control_card));
+inv_del(inv, turnright_trackjunction_control_card, inv_total(inv, turnright_trackjunction_control_card));
+%forget_puzzle_var = 0;
+%forget_puzzle_var2 = 0;
+%forget_start_emptied = 0;
+%forget_box1_emptied = 0;
+%forget_box2_emptied = 0;
 
 // The boxes at the two checkpoints are not in the map: they are searched on arrival.
 [proc,forgettabletale_first_box]
 if (%forget_box1_emptied = 0) {
-    if (inv_total(inv, turnleft_trackjunction_control_card) = 0 & inv_freespace(inv) = 0) {
+    def_int $yellow = 0;
+    if (%forget_quest = ^forgettabletale_room5) {
+        $yellow = 1;
+    }
+    if (~forgettabletale_can_carry(1, $yellow) = false) {
         ~mesbox("You see some stones in the box, but you can't carry them.");
     } else {
-        inv_add(inv, turnleft_trackjunction_control_card, 1);
         %forget_box1_emptied = 1;
-        ~mesbox("You search the box and find another stone with a green marking on it. Perhaps you should take the cart back to the start and see what you can do with it?");
+        inv_add(inv, turnleft_trackjunction_control_card, 1);
+        if (%forget_quest = ^forgettabletale_room3) {
+            ~mesbox("You search the box and find another stone with a green marking on it.");
+        } else if (%forget_quest = ^forgettabletale_room5) {
+            inv_add(inv, turnright_trackjunction_control_card, 1);
+            ~mesbox("You search the box and find another two stones with markings on them: one green, one yellow.");
+        } else {
+            ~mesbox("You search the box and find another stone with a green marking on it. Perhaps you should take the cart back to the start and see what you can do with it?");
+        }
     }
 }
 ~mesbox("You take the cart back to the start point.");
 
 [proc,forgettabletale_second_box]
 if (%forget_box2_emptied = 0) {
-    if (inv_total(inv, turnright_trackjunction_control_card) = 0 & inv_freespace(inv) = 0) {
+    def_int $green = 1;
+    def_int $yellow = 1;
+    if (%forget_quest = ^forgettabletale_room3) {
+        $yellow = 0;
+    } else if (%forget_quest ! ^forgettabletale_room5) {
+        $green = 0;
+    }
+    if (~forgettabletale_can_carry($green, $yellow) = false) {
         ~mesbox("You see some stones in the box, but you can't carry them.");
     } else {
-        inv_add(inv, turnright_trackjunction_control_card, 1);
         %forget_box2_emptied = 1;
-        ~mesbox("You search the box and find another stone with a yellow marking on it.");
+        if (%forget_quest = ^forgettabletale_room3) {
+            inv_add(inv, turnleft_trackjunction_control_card, 1);
+            ~mesbox("You search the box and find yet another stone with a green marking on it.");
+        } else if (%forget_quest = ^forgettabletale_room5) {
+            inv_add(inv, turnleft_trackjunction_control_card, 1);
+            inv_add(inv, turnright_trackjunction_control_card, 1);
+            ~mesbox("You search the box and find another two stones with markings on them. Well, you know what to do with those by now...");
+        } else {
+            inv_add(inv, turnright_trackjunction_control_card, 1);
+            ~mesbox("You search the box and find another stone with a yellow marking on it.");
+        }
     }
 }
 ~mesbox("You take the cart back to the start point.");
+
+// Stones stack, so only a colour not already held needs a slot.
+[proc,forgettabletale_can_carry](int $green, int $yellow)(boolean)
+def_int $slots = 0;
+if ($green > 0 & inv_total(inv, turnleft_trackjunction_control_card) = 0) {
+    $slots = 1;
+}
+if ($yellow > 0 & inv_total(inv, turnright_trackjunction_control_card) = 0) {
+    $slots = calc($slots + 1);
+}
+if (inv_freespace(inv) < $slots) {
+    return(false);
+}
+return(true);
