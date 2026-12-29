@@ -1084,7 +1084,7 @@ fn drozals_journal_turns_its_six_spreads() {
         let mut spreads = Vec::new();
         for spread in 0..6 {
             if spread > 0 {
-                client.if_button(1, com("book_small:right_arrow"), 0xFFFF, TypeId::NULL);
+                client.resume_pausebutton(com("book_small:right_arrow"), 0xFFFF);
             }
             engine.tick();
             let texts: Vec<String> = settexts(&client.packets()).into_iter().map(|(_, t)| t).collect();
@@ -1110,7 +1110,7 @@ fn drozals_journal_turns_its_six_spreads() {
         has(4, "such an attack.");
         has(4, "---28th Raktuber");
         has(5, "threat though.");
-        client.if_button(1, com("book_small:left_arrow"), 0xFFFF, TypeId::NULL);
+        client.resume_pausebutton(com("book_small:left_arrow"), 0xFFFF);
         engine.tick();
         let back = settexts(&client.packets());
         assert!(back.iter().any(|(_, t)| t == "---28th Raktuber"), "{back:?}");

@@ -15,18 +15,6 @@ if_settext(book_small:pagenum_right, tostring(add(multiply(%book_page, 2), 2)));
 [if_button,book_small:close_btn]
 if_close();
 
-[if_button,book_small:left_arrow]
-switch_obj (%open_book) {
-    case makinghistory_journal : @book_flip_page(^book_direction_backward, 0, 5, drozal_book);
-    case default : return;
-}
-
-[if_button,book_small:right_arrow]
-switch_obj (%open_book) {
-    case makinghistory_journal : @book_flip_page(^book_direction_forward, 0, 5, drozal_book);
-    case default : return;
-}
-
 // [if_button,book:com_84]
 // switch_obj (%open_book) {
 //     case baxtorian_book_waterfall_quest : @book_flip_page(^book_direction_backward, 0, 4, book_on_baxtorian_page);

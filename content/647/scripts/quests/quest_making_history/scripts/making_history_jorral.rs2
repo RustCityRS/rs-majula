@@ -79,11 +79,12 @@ if ($think = 2) {
 // "Viewing the outpost": the screen fades to captions over views of the building.
 // STAND-IN: the camera's points and speeds are not measured from a recording; views of the
 // outpost from the south, moving between captions, are used.
-// Not built: the side tabs do not go blank.
+// The side tabs are blank for it, as in both recordings.
 [proc,making_history_outpost_view]
 walktrigger(making_history_outpost_view);
 ~fade_out;
 p_delay(2);
+~demon_slayer_cutscene_tabs(true);
 minimap_toggle(2);
 cam_moveto(0_38_52_5_5, 900, 232, 232);
 cam_lookat(0_38_52_5_22, 200, 232, 232);
@@ -100,12 +101,14 @@ p_delay(2);
 walktrigger(null);
 cam_reset;
 minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
 ~fade_in;
 
-// Walking out of a caption gives the camera and the minimap back.
+// Walking out of a caption gives the camera, the minimap and the tabs back.
 [walktrigger,making_history_outpost_view]
 cam_reset;
 minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
 
 // The three people who may help: one is chosen, then the hub returns.
 [label,making_history_jorral_helpers]
@@ -271,7 +274,7 @@ inv_del(inv, makinghistory_journal, 1);
 %makinghistory_trader_prog = ^making_history_trader_done;
 @making_history_jorral_next;
 
-// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revid 541990).
+// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revision 4271084, 2011-05-12).
 [label,making_history_jorral_deliver]
 if (inv_total(inv, makinghistory_letter2) = 0) {
     ~chatplayer("<p,neutral>I was given a letter to give to you from the king! But I seem to have lost it.");
@@ -287,7 +290,8 @@ mes("Jorral reads the letter.");
 ~fade_out;
 // The museum: every exhibit is a multiloc on makinghistory_objloc (bit 20 of varp 604).
 %makinghistory_objloc = 1;
-// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
+// About 3.4 seconds from the start of the fade to the end (youtube.com/watch?v=Zx3kY_imHmk,
+// 14:45.6-14:49).
 p_delay(2);
 ~fade_in;
 ~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
