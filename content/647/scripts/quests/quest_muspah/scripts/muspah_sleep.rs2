@@ -110,7 +110,7 @@ p_telejump(^muspah_beneath_outside);
 // Jhallan where the player's stage has him, if he is not there already.
 [proc,muspah_jhallan_waits]
 if (%mah1_quest >= ^muspah_entombed) {
-    ~muspah_jhallan_ice;
+    ~muspah_jhallan_frozen;
     return;
 }
 if (%mah1_quest >= ^muspah_resting_found) {

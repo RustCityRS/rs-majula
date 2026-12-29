@@ -37,7 +37,7 @@ if (loc_find($tile, mah1_refrozen_jhallan_sapphire) = true) {
 
 // Jhallan back in the ice. The tail, if lost, is had again here (2011's: the obj's destroy text,
 // "You can get another from the cave where Jhallan is hibernating").
-[proc,muspah_jhallan_ice]
+[proc,muspah_jhallan_frozen]
 if (loc_find(^muspah_jhallan_resting, mah1_refrozen_jhallan) = false) {
     if (loc_find(^muspah_jhallan_resting, mah1_refrozen_jhallan_solid) = false) {
         loc_add(^muspah_jhallan_resting, mah1_refrozen_jhallan_solid, 0, centrepiece_straight, 6000);
@@ -61,7 +61,7 @@ if (%mah1_quest < ^muspah_resting_found) {
 p_arrivedelay;
 if (%mah1_quest >= ^muspah_entombed) {
     npc_del;
-    ~muspah_jhallan_ice;
+    ~muspah_jhallan_frozen;
     return;
 }
 if (testbit(%mah1_perm2, ^muspah_bored_bit) = true) {
