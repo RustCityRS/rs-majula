@@ -1686,3 +1686,36 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors, "script errors");
     });
 }
+
+#[cfg(since_647)]
+#[test]
+fn probe_ham_cellar() {
+    use rsmod::rsmod::collision::collision_strategy::CollisionType;
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|_engine| {
+        let flood = |start: (u16, u16)| {
+            let mut seen = std::collections::HashSet::from([start]);
+            let mut todo = vec![start];
+            while let Some((x, z)) = todo.pop() {
+                for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
+                    let n = (x.wrapping_add_signed(dx.into()), z.wrapping_add_signed(dz.into()));
+                    if seen.len() < 6000 && rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal) && seen.insert(n) {
+                        todo.push(n);
+                    }
+                }
+            }
+            seen
+        };
+        let a = flood((3149, 9652));
+        let b = flood((3157, 9611));
+        eprintln!("probe: from ladder {}, from Johanhus {}", a.len(), b.len());
+        for z in (9598..=9662u16).rev() {
+            let row: String = (3136..=3196u16)
+                .map(|x| {
+                    if a.contains(&(x, z)) { 'L' } else if b.contains(&(x, z)) { 'J' } else if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) { '#' } else { '.' }
+                })
+                .collect();
+            eprintln!("probe {z} {row}");
+        }
+    });
+}
