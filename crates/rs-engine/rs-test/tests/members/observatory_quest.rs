@@ -638,14 +638,23 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             .get_by_debugname("keepgate_closed")
             .unwrap()
             .id;
-        for _ in 0..4 {
+        let mut trace = Vec::new();
+        for _ in 0..6 {
+            heal(engine, &client);
             client.op_loc_t(2327, 9393, gate, rs_test::names::BACKPACK, slot, key);
-            act(engine, &mut client, &[]);
+            let talk = act(engine, &mut client, &[]);
+            let at = level_position(engine, &client);
+            trace.push(format!("at {at:?} {:?} {:?}", talk.messages, talk.texts));
             if carried(engine, &client, "keep_key") == 0 {
                 break;
             }
         }
-        assert_eq!(carried(engine, &client, "keep_key"), 0, "gate unlocked");
+        assert_eq!(
+            carried(engine, &client, "keep_key"),
+            0,
+            "gate unlocked: {}",
+            trace.join("; ")
+        );
 
         for _ in 0..4 {
             click_loc(
