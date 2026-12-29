@@ -364,12 +364,16 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 /// The backpack's first button op on an obj (`[if_button1,inventory:inv]` runs `opheld1`):
 /// Blow, Ring, Blow-on.
 fn use_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    click_item(engine, client, obj);
+    shown(engine, client, &[])
+}
+
+fn click_item(engine: &Engine, client: &mut HarnessClient, obj: &str) {
     let slot = slot_of(engine, client, obj);
     let obj = id(engine, "obj", obj);
     let mut p = ClientPacket::new();
     p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot);
     client.send(ClientProt::IfButton1, &p.finish());
-    shown(engine, client, &[])
 }
 
 fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
@@ -473,8 +477,9 @@ fn dry_sticks_light_the_torch() {
             if var(engine, &client, "seaslugquest") == LIT_TORCH {
                 break;
             }
-            use_item(engine, &mut client, "dry_sticks");
-            settle(engine, &mut client, 2);
+            // No box to wait for: waiting for one would idle the client out.
+            click_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 5);
         }
         assert_eq!(var(engine, &client, "seaslugquest"), LIT_TORCH);
         assert_eq!(held(engine, &client, "torch_lit"), 1);
@@ -612,20 +617,9 @@ fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), in
     client.send(ClientProt::OpLoc1, &p.finish());
     // A door only walks the player through: nothing to talk to, so just let it happen.
     let want = if inwards { (at.0 - 1, at.1) } else { at };
-    let mut seen = (0, 0);
-    for tick in 0..30 {
+    for _ in 0..30 {
         engine.tick();
-        let packets = client.packets();
-        for (_, text) in settexts(&packets) {
-            let _ = writeln!(std::io::stdout(), "test door text {tick}: {text}");
-        }
-        for (_, text) in HarnessClient::game_messages(&packets) {
-            let _ = writeln!(std::io::stdout(), "test door chat {tick}: {text}");
-        }
-        if engine.harness_player(client.pid).is_none() || coord(engine, client) != seen {
-            leg(engine, client, "door");
-            seen = coord(engine, client);
-        }
+        client.packets();
     }
     assert_eq!(coord(engine, client), want, "through the door at {at:?}");
 }
@@ -779,8 +773,9 @@ fn the_whole_quest_plays_through() {
             if stage(engine, &client) == LIT_TORCH {
                 break;
             }
-            use_item(engine, &mut client, "dry_sticks");
-            settle(engine, &mut client, 2);
+            // No box to wait for: waiting for one would idle the client out.
+            click_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 5);
         }
         assert_eq!(
             stage(engine, &client),
