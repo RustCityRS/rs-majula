@@ -1,3 +1,5 @@
+// The 2011 items: rock_sample3 is the teddy (the obj name, and the wiki's later transcript of The Dig Site, revid 37098113).
+// 289's lines say "rock sample"; only the noun is changed. Stand-in wording, listed on the PR.
 [opnpc1,student2]
 // https://youtu.be/TrSlu4__Rt4?t=508
 def_int $itexam_progress = ~itexam_progress;
@@ -31,11 +33,11 @@ if ($errand_state = 0) {
     ~chatplayer("<p,neutral>Can you help me with the Earth Sciences exams at all?");
     ~chatnpc("<p,neutral>I can if you help me...");
     ~chatplayer("<p,quiz>How can I do that?");
-    ~chatnpc("<p,sad>I have lost my rock sample.");
+    ~chatnpc("<p,sad>I have lost my teddy bear. He was my lucky mascot.");
     ~chatplayer("<p,neutral>Do you know where you dropped it?");
     ~chatnpc("<p,quiz>Well, I was doing a lot of walking that day... Oh yes, that's right - we were studying ceramics in fact, near the edge of the digsite.");
     ~chatnpc("<p,neutral>I found some pottery that seemed to match the design on those large urns.");
-    ~chatnpc("<p,sad>I was in the process of checking this out, and when we got back to the centre my rock sample had gone!");
+    ~chatnpc("<p,sad>A few of us were studying that funny looking relic in the centre of the campus.<br>Maybe I lost my lucky mascot around there, perhaps in a bush?");
     ~chatplayer("<p,neutral>Leave it to me, I'll find it.");
     ~chatnpc("<p,happy>Oh great! Thanks!");
     ~itexam_set_errand_progress(^itexam_errand_student2, 1);
@@ -44,7 +46,7 @@ if ($errand_state = 0) {
         @itexam_student2_deliver_sample;
     } else {
         ~chatplayer("<p,happy>How's the study going?");
-        ~chatnpc("<p,neutral>Very well thanks. Have you found my rock sample yet?");
+        ~chatnpc("<p,neutral>Very well thanks. Have you found my lucky mascot yet?");
         ~chatplayer("<p,sad>No sorry, not yet.");
         ~chatnpc("<p,confused>I'm sure it's just outside the digsite somewhere...");
     }
@@ -61,7 +63,7 @@ if ($errand_state = 0) {
 ~chatplayer("<p,happy>Guess what I found.");
 inv_del(inv, rock_sample3, ^max_32bit_int);
 ~itexam_set_errand_progress(^itexam_errand_student2, 2);
-~chatnpc("<p,happy>Hey! My sample! Thanks ever so much. Let me help you with those questions now.");
+~chatnpc("<p,happy>Hey! My lucky mascot! Thanks ever so much. Let me help you with those questions now.");
 ~chatnpc("<p,neutral>The proper health and safety points are:<br>Leather gloves and boots to be worn at all times,<br>proper tools must be used.");
 ~chatplayer("<p,happy>Great, thanks for your advice.");
 

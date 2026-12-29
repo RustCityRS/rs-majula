@@ -1,3 +1,5 @@
+// The 2011 items: rock_sample2 is the special cup (the obj name, and the wiki's later transcript of The Dig Site, revid 37098113).
+// 289's lines say "rock sample"; only the noun is changed. Stand-in wording, listed on the PR.
 [opnpc1,student3]
 // https://youtu.be/TrSlu4__Rt4?t=470
 def_int $itexam_progress = ~itexam_progress;
@@ -33,7 +35,7 @@ def_int $errand_state = ~itexam_errand_progress(^itexam_errand_student3);
 ~chatplayer("<p,happy>Hello there.");
 if ($errand_state = 0) {
     ~chatplayer("<p,neutral>Can you help me with the Earth Sciences exams at all?");
-    ~chatnpc("<p,sad>I can't do anything unless I find my rock sample.");
+    ~chatnpc("<p,sad>I can't do anything unless I find my special cup.");
     ~chatplayer("<p,happy>Hey this rings a bell.");
     ~chatnpc("<p,quiz>?");
     ~chatplayer("<p,quiz>So if I find it you'll help me?");
@@ -47,7 +49,7 @@ if ($errand_state = 0) {
         @itexam_student3_deliver_sample;
     } else {
         ~chatplayer("<p,neutral>How's the study going?");
-        ~chatnpc("<p,neutral>I'm getting there. Have you found my rock sample yet?");
+        ~chatnpc("<p,neutral>I'm getting there. Have you found my special cup yet?");
         ~chatplayer("<p,sad>No sorry, not yet.");
         ~chatnpc("<p,sad>Oh dear, I hope it didn't fall into the stream; I might never find it again.");
     }

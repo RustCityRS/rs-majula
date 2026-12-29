@@ -1,3 +1,5 @@
+// The 2011 items: rock_sample1 is the animal skull (the obj name, and the wiki's later transcript of The Dig Site, revid 37098113).
+// 289's lines say "rock sample"; only the noun is changed. Stand-in wording, listed on the PR.
 [opnpc1,student]
 // https://youtu.be/TrSlu4__Rt4?t=438
 def_int $itexam_progress = ~itexam_progress;
@@ -35,7 +37,7 @@ if ($errand_state = 0) {
     ~chatplayer("<p,neutral>Can you help me with the Earth Sciences exams at all?");
     ~chatnpc("<p,neutral>Well... Maybe I will if you help me with something.");
     ~chatplayer("<p,neutral>What's that?");
-    ~chatnpc("<p,sad>I have lost my rock sample.");
+    ~chatnpc("<p,sad>I have lost my recent good find.");
     ~chatplayer("<p,neutral>What does it look like?");
     ~chatnpc("<p,confused>Err... Like a rock!");
     ~chatplayer("<p,confused>Well, that's not too helpful, there are lots of those around here; can you remember where you last had it?");
@@ -48,7 +50,7 @@ if ($errand_state = 0) {
         @itexam_student1_deliver_sample;
     } else {
         ~chatplayer("<p,happy>How's the study going?");
-        ~chatnpc("<p,neutral>Very well thanks. Have you found my rock sample yet?");
+        ~chatnpc("<p,neutral>Very well thanks. Have you found my animal skull yet?");
         ~chatplayer("<p,happy>No sorry, not yet.");
         ~chatnpc("<p,neutral>Oh well, I am sure it's been picked up. Couldn't you try looking through some pockets?");
     }
@@ -61,7 +63,7 @@ if ($errand_state = 0) {
 }
 
 [label,itexam_student1_deliver_sample]
-~chatplayer("<p,happy>Is this your rock sample?");
+~chatplayer("<p,happy>Is this your animal skull?");
 inv_del(inv, rock_sample1, ^max_32bit_int);
 ~itexam_set_errand_progress(^itexam_errand_student1, 2);
 ~chatnpc("<p,happy>Oh wow! You've found it! Thank you so much. I'll be glad to tell you what I know about the exam.");

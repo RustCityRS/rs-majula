@@ -45,7 +45,7 @@ def_int $rand = random(40);
 if ($rand < 3) {
     if (~itexam_progress = ^itexam_first_exam & inv_total(inv, rock_sample2) = 0) {
         inv_add(inv, rock_sample2, 1);
-        ~objbox(rock_sample2, "You find a rock sample covered in mud.", 250, 0, divide(^objbox_height, 2));
+        ~objbox(rock_sample2, "You find a shiny cup covered in mud.", 250, 0, divide(^objbox_height, 2));
     } else {
         ~objbox(tray_mud, "The tray contains only plain mud.", 250, 0, divide(^objbox_height, 2));
     }
@@ -87,7 +87,7 @@ if (~itexam_progress > ^itexam_first_exam | inv_total(inv, rock_sample3) > 0) {
     // We're inferring the correct sample here because obj 673 in osrs is the teddy bear
     inv_add(inv, rock_sample3, 1);
     // From RSC
-    ~objbox(rock_sample3, "You find a rock sample!", 250, 0, divide(^objbox_height, 2));
+    ~objbox(rock_sample3, "You find something.", 250, 0, divide(^objbox_height, 2));
 }
 
 ////////////////////////////////////////////////
@@ -607,7 +607,7 @@ if (last_useitem = rope) {
         anim(human_pickuptable, 0);
         inv_del(inv, rope, 1);
     } else {
-        @digsite_winch_teleport;
+        @digsite_private_winch_teleport;
     }
 }  else {
     ~displaymessage(^dm_default);
@@ -681,6 +681,10 @@ mes("You lower yourself into the shaft.");
 stat_advance(agility, 20);
 p_delay(1);
 mes("You find yourself in a cavern.");
+// A tablet taken and then lost goes back into the floor.
+if (~itexam_progress < ^itexam_complete & ~obj_gettotal(zarosstonetablet) = 0) {
+    %itdigsitemulti = clearbit(%itdigsitemulti, ^itexam_bit_stone_tablet_taken);
+}
 if (~itexam_progress >= ^itexam_removed_blockage) {
     p_teleport(0_52_152_25_26);
 } else {
@@ -738,10 +742,6 @@ if ($item = digcompound) {
 }
 
 [label,digsite_blockage_run_sequence]
-if (coord ! 0_52_153_51_34) {
-    mes("Eep! Eep! Unexpected player coord!");
-    return;
-}
 p_teleport(0_52_153_51_36);
 p_delay(0);
 p_teleport(0_52_153_51_37);
@@ -769,6 +769,17 @@ cam_reset;
 p_teleport(0_52_152_40_39);
 ~itexam_set_progress(^itexam_removed_blockage);
 ~chatplayer("<p,shock>Wow, that was a big explosion! What's that noise I can hear? Sounds like bones moving or something...");
+
+// 647 keeps the tablet in the cavern floor (varbit itdigsitetablet) where 289 spawns it on the ground.
+[oploc1,qip_digsite_zaros_stone_tablet_multiloc]
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+anim(human_pickupfloor, 0);
+sound_synth(pick, 1, 0);
+inv_add(inv, zarosstonetablet, 1);
+%itdigsitemulti = setbit(%itdigsitemulti, ^itexam_bit_stone_tablet_taken);
 
 [opheld2,zarosstonetablet]
 ~chatplayer("<p,shock>It says: Tremble mortal, before the altar of our dread lord Zaros.");

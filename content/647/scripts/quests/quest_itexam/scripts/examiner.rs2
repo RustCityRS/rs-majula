@@ -1,4 +1,9 @@
-[opnpc1,examiner]
+// The exam centre spawns three examiners.
+[opnpc1,examiner_4566] @itexam_examiner;
+[opnpc1,examiner_4567] @itexam_examiner;
+[opnpc1,examiner] @itexam_examiner;
+
+[label,itexam_examiner]
 if(inv_total(inv, trail_clue_hard_riddle019) > 0) {
     // https://www.youtube.com/watch?v=1OBGZIgwBKA
     if(~obj_gettotal(trail_clue_hard_riddle019_puzzlebox) > 0) {
