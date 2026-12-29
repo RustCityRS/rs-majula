@@ -159,7 +159,7 @@ fn master(
 }
 
 /// Sets the combat stats so the combat level is well above (`99`) or below (`1`) a master's.
-fn set_combat(engine: &mut Engine, client: &HarnessClient, level: u8) {
+fn set_combat(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     for skill in [0, 1, 2] {
         player.stats.levels[skill] = level;
