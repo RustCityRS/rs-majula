@@ -238,6 +238,7 @@ fn eluned_takes_the_player_to_arianwyn() {
         let t = eluned(engine, client, &[ACCEPT]);
         assert!(t.texts.is_empty(), "{:?}", t.texts);
         assert_eq!(var(engine, client, "varplayer_517"), 0);
+        tele(engine, client, (TREES.0 - 1, TREES.1 + 1), 0);
         let t = op_loc(engine, client, 1, "elf_village_treegate", TREES, &[]);
         assert!(t.messages.iter().any(|m| m == "You can see no way past the trees."), "{:?}", t.messages);
 
