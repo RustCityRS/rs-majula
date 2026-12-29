@@ -577,3 +577,140 @@ fn the_seed_is_planted_only_in_the_chalice_room() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+const COMPLETE: i32 = 6;
+const STRENGTH: usize = 2;
+const BOW: &str = "roving_crystal_bow_200";
+const SHIELD: &str = "roving_crystal_shield_200";
+const TAKE_BOW: &str = "Shields are for wimps! Give me the bow!";
+const TAKE_SHIELD: &str = "I don't like running and hiding behind mushrooms. Shield please!";
+
+fn strength_xp(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[STRENGTH] as i32
+}
+
+/// Clicks Wield on the obj in backpack slot 0 and returns the game messages.
+fn wield(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Vec<String> {
+    let o = obj(engine, name);
+    client.if_button(2, BACKPACK, 0, o);
+    let mut out = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        out.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    out
+}
+
+#[test]
+fn islwyn_gives_nothing_to_a_full_backpack() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rove_full", true);
+        set_varp(engine, &client, "varplayer_402", PLANTED);
+        empty_pack(engine, &client);
+        for slot in 0..28 {
+            give(engine, &client, slot, "spade");
+        }
+        let qp = varp(engine, &client, "qp");
+        let xp = strength_xp(engine, &client);
+        let t = islwyn(engine, &mut client, &[TAKE_BOW]);
+        assert!(
+            t.said("Oh, you don't have space to take it. Make some room and talk to me again."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(held(engine, &client, BOW), 0);
+        assert_eq!(varp(engine, &client, "varplayer_402"), PLANTED);
+        assert_eq!(varp(engine, &client, "qp"), qp);
+        assert_eq!(strength_xp(engine, &client), xp);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn islwyn_rewards_the_bow_or_the_shield_and_completes_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, choice, reward, other) in [
+            ("rove_bow", TAKE_BOW, BOW, SHIELD),
+            ("rove_shield", TAKE_SHIELD, SHIELD, BOW),
+        ] {
+            let mut client = login(engine, name, true);
+            set_varp(engine, &client, "varplayer_402", PLANTED);
+            empty_pack(engine, &client);
+            let qp = varp(engine, &client, "qp");
+            let xp = strength_xp(engine, &client);
+
+            let t = islwyn(engine, &mut client, &[choice]);
+            for line in [
+                "You have returned! Thank you for all you have done.",
+                "Islwyn shows you a crystal bow and a crystal shield.",
+                "Revert to seed? What do you mean?",
+                "Now which one of these crystal creations would you like?",
+                "All right. If you ever need a replacement I can sell you another.",
+                "You have completed Roving Elves Quest!",
+                "Used elf equipment.",
+                "10000 Strength XP",
+            ] {
+                assert!(t.said(line), "{line:?}: {:?}", t.texts);
+            }
+            assert_eq!(held(engine, &client, reward), 1);
+            assert_eq!(held(engine, &client, other), 0);
+            assert_eq!(varp(engine, &client, "varplayer_402"), COMPLETE);
+            assert_eq!(varp(engine, &client, "qp"), qp + 1);
+            assert_eq!(strength_xp(engine, &client), xp + 100_000);
+
+            let t = eluned(engine, &mut client);
+            for line in [
+                "Hi there.",
+                "Hi! I hear you finished consecrating Glarial's tomb. Well done.",
+                "It was a worthy deed.",
+            ] {
+                assert!(t.said(line), "{line:?}: {:?}", t.texts);
+            }
+            assert_eq!(varp(engine, &client, "qp"), qp + 1);
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn crystal_equipment_is_wielded_only_after_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, item) in [("rove_wield_bow", BOW), ("rove_wield_shield", SHIELD)] {
+            let mut client = login(engine, name, true);
+            seasoned(engine, &client);
+            set_varp(engine, &client, "varplayer_402", PLANTED);
+            empty_pack(engine, &client);
+            give(engine, &client, 0, item);
+            let out = wield(engine, &mut client, item);
+            assert!(
+                out.iter().any(|m| m == "You have not earned the right to wear this yet."),
+                "{out:?}"
+            );
+            assert_eq!(held(engine, &client, item), 1);
+
+            empty_pack(engine, &client);
+            islwyn(
+                engine,
+                &mut client,
+                &[if item == BOW { TAKE_BOW } else { TAKE_SHIELD }],
+            );
+            // Close the completion scroll before using the backpack.
+            engine.harness_close_modal(client.pid);
+            settle(engine, &mut client, 2);
+            assert_eq!(held(engine, &client, item), 1);
+            let out = wield(engine, &mut client, item);
+            assert_eq!(held(engine, &client, item), 0, "{out:?}");
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
