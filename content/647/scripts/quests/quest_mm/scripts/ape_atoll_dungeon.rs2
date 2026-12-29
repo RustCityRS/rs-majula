@@ -192,7 +192,7 @@ if(inzone(0_42_142_0_0, 0_43_142_63_63, coord) = false) {
 [debugproc,monkey]
 if(p_finduid(uid) = true) {
     p_transmogrify(mm_transmogrification_normal_monkey);
-    readyanim(monkey_ready);
+    readyanim(116); // the normal monkey's BAS (quest_mm.rs2 mm_greegree_bas); 647's readyanim takes a BAS, not a seq
     turnanim(monkey_walk);
     walkanim(monkey_walk);
     walkanim_b(monkey_walk);

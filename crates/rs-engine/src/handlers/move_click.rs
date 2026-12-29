@@ -5,9 +5,9 @@ use rs_entity::MoveSpeed;
 use rs_grid::CoordGrid;
 use rs_protocol::network::game::client::move_gameclick::MoveGameClick;
 use rs_protocol::network::game::client::move_minimapclick::MoveMinimapClick;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::move_opclick::MoveOpClick;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::client::pack_coord;
 use rs_protocol::network::game::client::unpack_coord;
 use rs_vm::ScriptError;
@@ -24,7 +24,7 @@ use rsmod::rsmod::collision::collision_strategy::CollisionType;
 ///
 /// **Called by:** `ActivePlayer::decode_and_handle` (via `ClientGameHandler` dispatch)
 /// **Calls:** [`handle`]
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for MoveGameClick {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         active.watch_walk(&self.path, false);
@@ -32,12 +32,12 @@ impl ClientGameHandler for MoveGameClick {
     }
 }
 
-/// Handles the rev-647 `MoveGameClick` client protocol message.
+/// Handles the `MoveGameClick` client protocol message.
 ///
-/// The rev-647 client sends only the destination tile (no waypoint list);
+/// From 592 the client sends only the destination tile (no waypoint list) and
 /// the server pathfinds to it. Mapped onto the shared [`handle`] as a
 /// single-coordinate path.
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientGameHandler for MoveGameClick {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         handle(vec![pack_coord(self.x, self.z)], self.ctrl, false, active)
@@ -54,7 +54,7 @@ impl ClientGameHandler for MoveGameClick {
 ///
 /// **Called by:** `ActivePlayer::decode_and_handle` (via `ClientGameHandler` dispatch)
 /// **Calls:** [`handle`]
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for MoveMinimapClick {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         active.watch_walk(&self.path, true);
@@ -63,10 +63,10 @@ impl ClientGameHandler for MoveMinimapClick {
     }
 }
 
-/// Handles the rev-647 `MoveMinimapClick` client protocol message.
+/// Handles the `MoveMinimapClick` client protocol message.
 ///
 /// Destination-only, same as [`MoveGameClick`].
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientGameHandler for MoveMinimapClick {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         handle(vec![pack_coord(self.x, self.z)], self.ctrl, false, active)
@@ -84,7 +84,7 @@ impl ClientGameHandler for MoveMinimapClick {
 ///
 /// **Called by:** `ActivePlayer::decode_and_handle` (via `ClientGameHandler` dispatch)
 /// **Calls:** [`handle`]
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for MoveOpClick {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         handle(self.path, self.ctrl, true, active)
@@ -119,7 +119,7 @@ impl ClientGameHandler for MoveOpClick {
 ///
 /// * Updates the player's waypoint queue and sets `move_clicked`, which the
 ///   input phase reads (see `Engine::post_process`).
-/// * Sets `temp_move_speed`: ctrl runs before 647, and at 647 takes the
+/// * Sets `temp_move_speed`: ctrl runs before 530, and from 530 takes the
 ///   other speed from the player's own, as the client inverts run while ctrl
 ///   is held (`ProgressBarElement.method1322`, key 82). A temporary run needs
 ///   1% energy. For non-op clicks, clears pending actions.

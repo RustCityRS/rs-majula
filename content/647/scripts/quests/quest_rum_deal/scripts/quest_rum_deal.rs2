@@ -1,0 +1,48 @@
+// A Rum Deal (2008 quest, not in 289). Dialogue: the 2011-era wiki transcript of the quest (the
+// mirror's copy is the 2015 revision, not May 2011; see the PR's For-Tyler list). Mechanics: the
+// 2011 wiki quest page (8 May 2011, revision 550814) and cache 786 (quest config rum_deal, npcs
+// deal_*, locs deal_*, varp 600 rum_deal_quest, varp 601 rum_deal_var's varbits). The spec is
+// rs-majula-spec 647/quests/rum_deal.toml.
+// The quest's files: deal_pete.rs2 (the start), deal_braindeath.rs2 (the Captain's talks),
+// deal_island.rs2 (brewers, Davey, Luke, Donnie, swabs, protesters), deal_tasks.rs2 (the garden,
+// water, sluglings, controls, spiders, tap), deal_journal.rs2.
+
+[proc,deal_set_progress](int $stage)
+%rum_deal_quest = $stage;
+~send_quest_progress(^questlist_rum_deal, %rum_deal_quest, ^rum_deal_complete);
+
+// Captain Braindeath speaking, whichever npc is the active one (the island scenes have him and
+// Pete talk while the player is not facing either).
+[proc,deal_bd](string $text)
+~chatnpc_specific("Captain Braindeath", captain_braindeath, $text);
+
+[proc,deal_pete_say](string $text)
+~chatnpc_specific("Pirate Pete", deal_island_pete, $text);
+
+[proc,deal_in_progress]()(boolean)
+if (%rum_deal_quest = ^rum_deal_not_started | %rum_deal_quest = ^rum_deal_complete) {
+    return(false);
+}
+return(true);
+
+// 2011's: the wiki's requirements: 40 Farming (boostable), 42 Crafting, 42 Slayer (not
+// boostable), 47 Prayer, 50 Fishing.
+// No source found: any refusal line when they are missing; the quest list's requirements are
+// shown, so Pete simply does not offer the quest.
+[proc,deal_meets_requirements]()(boolean)
+if (stat(farming) < 40 | stat_base(crafting) < 42 | stat_base(slayer) < 42 | stat_base(prayer) < 47 | stat_base(fishing) < 50) {
+    return(false);
+}
+return(true);
+
+// The reward: 2 quest points, 7000 Farming, 7000 Fishing and 7000 Prayer xp, the Holy wrench
+// (kept from the quest), the ability to fish sluglings (a flag in the quest being complete).
+// 2011's: the wiki (8 May 2011).
+[queue,deal_quest_complete]
+~deal_set_progress(^rum_deal_complete);
+~givexp(farming, ^rum_deal_reward_xp);
+~givexp(fishing, ^rum_deal_reward_xp);
+~givexp(prayer, ^rum_deal_reward_xp);
+session_log(^log_adventure, "Quest complete: A Rum Deal");
+// No source found: the scroll's pictured item and the wording of its reward lines.
+~send_quest_complete2(^questlist_rum_deal, deal_wrench_blessed, 250, ^rum_deal_questpoints, "You have completed A Rum Deal!", "7,000 Farming XP.|7,000 Fishing XP.|7,000 Prayer XP.|Holy wrench.|Ability to fish Sluglings.");

@@ -1,5 +1,5 @@
 use crate::LoginResponse;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::server::player_info::player_info_init;
 use rs_crypto::rsa::RsaKey;
 #[cfg(since_647)]
@@ -25,7 +25,15 @@ use std::net::Ipv4Addr;
 #[cfg(before_530)]
 pub const LOGIN_MAX_PAYLOAD: usize = u8::MAX as usize;
 #[cfg(all(since_530, before_647))]
-pub const LOGIN_MAX_PAYLOAD: usize = 159 + MAX_SETTINGS_LEN + 1 + 1 + u8::MAX as usize;
+pub const LOGIN_MAX_PAYLOAD: usize = {
+    let preferences = if cfg!(since_592) {
+        1 + u8::MAX as usize
+    } else {
+        4
+    };
+    let header = 4 + LOGIN_FLAGS_LEN + 6 + 24 + MAX_SETTINGS_LEN + 1 + 4 + preferences + 2;
+    header + ARCHIVE_CRCS * 4 + 1 + u8::MAX as usize
+};
 #[cfg(all(since_647, before_742))]
 pub const LOGIN_MAX_PAYLOAD: usize = 4 + RSA_BLOCK_MAX + MAX_USERNAME_LEN + 1 + 6 + 140 + 8;
 #[cfg(since_742)]
@@ -37,18 +45,22 @@ const MAX_USERNAME_LEN: usize = 320;
 #[cfg(all(since_647, before_742))]
 const RSA_BLOCK_MAX: usize = 2 + 257;
 /// The largest account service request: 647's create account.
-#[cfg(all(since_647, before_742))]
+#[cfg(all(since_592, before_742))]
 pub const ACCOUNT_SERVICE_MAX_PAYLOAD: usize = 1014;
 /// The reply to every account service: the clients show it as an error
 /// contacting the create system. Accounts are made on the website.
 #[cfg(all(since_530, before_742))]
 pub const ACCOUNT_SERVICE_OFFLINE: u8 = 3;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const ARCHIVE_CRCS: usize = 28;
+#[cfg(all(since_592, before_647))]
+const ARCHIVE_CRCS: usize = 30;
 #[cfg(all(since_647, before_742))]
 const ARCHIVE_CRCS: usize = 35;
 #[cfg(since_742)]
 const ARCHIVE_CRCS: usize = 37;
+#[cfg(all(since_530, before_647))]
+const LOGIN_FLAGS_LEN: usize = if cfg!(since_592) { 1 } else { 3 };
 #[cfg(all(since_530, before_647))]
 const MAX_SETTINGS_LEN: usize = 255;
 #[cfg(all(since_530, before_647))]
@@ -134,11 +146,11 @@ impl LoginBlock {
     #[cfg(all(since_530, before_647))]
     pub fn decode(mut buf: Packet, rsa: &'static RsaKey) -> Result<Self, LoginResponse> {
         require(&buf, 4)?;
-        if buf.g4s() != 530 {
+        if buf.g4s().to_string() != env!("REV") {
             return Err(LoginResponse::OutOfDateClientVersion);
         }
-        require(&buf, 3 + 6 + 24)?;
-        buf.pos += 3;
+        require(&buf, LOGIN_FLAGS_LEN + 6 + 24)?;
+        buf.pos += LOGIN_FLAGS_LEN;
         let settings = ClientSettings {
             window_mode: buf.g1(),
             screen_width: buf.g2(),
@@ -148,8 +160,14 @@ impl LoginBlock {
         buf.pos += 24;
         read_string(&mut buf, MAX_SETTINGS_LEN)?;
         let mut archive_crcs = [0; ARCHIVE_CRCS];
-        require(&buf, 4 + 4 + 2 + size_of_val(&archive_crcs))?;
-        buf.pos += 4 + 4 + 2;
+        require(&buf, 4 + 1)?;
+        buf.pos += 4;
+        #[cfg(before_592)]
+        let preferences = 4;
+        #[cfg(since_592)]
+        let preferences = buf.g1() as usize;
+        require(&buf, preferences + 2 + size_of_val(&archive_crcs))?;
+        buf.pos += preferences + 2;
         for crc in &mut archive_crcs {
             *crc = buf.g4s();
         }
@@ -334,7 +352,7 @@ pub fn world_select_reply(world: u16) -> [u8; 3] {
 
 /// The game login reply. `member` is the player's own membership and
 /// `map_members` the world's.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 pub fn game_login_reply(staffmodlevel: u8, pid: Pid, member: bool, map_members: bool) -> Vec<u8> {
     let mut buf = Packet::new(12);
     buf.p1(LoginResponse::LoginOk as u8);
@@ -353,19 +371,19 @@ pub fn game_login_reply(staffmodlevel: u8, pid: Pid, member: bool, map_members: 
 
 /// The player moderator rank the clients give staff level 1: 5 and 6 add
 /// the mute option to reports.
-#[cfg(since_647)]
+#[cfg(since_592)]
 const PLAYER_MOD_LEVEL: u8 = 5;
 
 /// The crown and the player moderator rank a login reply gives staff level
 /// `staff`.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn mod_levels(staff: u8) -> [u8; 2] {
     [staff.min(2), if staff == 1 { PLAYER_MOD_LEVEL } else { 0 }]
 }
 
 /// The game login reply for a player of staff level `staff`. `member` is the
 /// player's own membership and `map_members` the world's.
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub fn game_login_reply(
     staff: u8,
     pid: Pid,
@@ -373,12 +391,16 @@ pub fn game_login_reply(
     map_members: bool,
     #[cfg(since_742)] display_name: &str,
 ) -> Vec<u8> {
-    #[cfg(before_742)]
+    #[cfg(all(since_647, before_742))]
     let len = 13;
     #[cfg(since_742)]
     let len = 13 + Packet::sizejstr(display_name);
+    #[cfg(before_647)]
+    let mut buf = Packet::new(11);
+    #[cfg(since_647)]
     let mut buf = Packet::new(2 + len);
     buf.p1(LoginResponse::LoginOk as u8);
+    #[cfg(since_647)]
     buf.p1(len as u8);
     buf.pdata(&mod_levels(staff), 0, 2);
     buf.p1(0);
@@ -387,6 +409,7 @@ pub fn game_login_reply(
     buf.p1(0);
     buf.p2(pid.raw());
     buf.p1(member.into());
+    #[cfg(since_647)]
     buf.p3(0);
     buf.p1(map_members.into());
     #[cfg(since_742)]
@@ -495,9 +518,9 @@ pub fn lobby_login_reply(account: &LobbyAccount) -> Vec<u8> {
     buf.data
 }
 
-/// A reconnecting 647 client resumes its session from its `PLAYER_INFO`
+/// A reconnecting client resumes its session from its `PLAYER_INFO`
 /// state again: the reply code, then that state behind a two-byte length.
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub fn reconnect_reply(pid: Pid, x: u16, z: u16, level: u8, regions: &[u32]) -> Vec<u8> {
     let init = player_info_init(pid, x, z, level, regions);
     let mut buf = Packet::new(1 + 2 + init.pos);
@@ -592,13 +615,13 @@ Az5KOlJPE6c=
     }
 
     #[cfg(all(since_530, before_647))]
-    fn login_payload(revision: i32, username37: i64) -> Packet {
+    fn login_payload(username37: i64) -> Packet {
         let rsa = rsa_block(username37);
         let mut buf = Packet::new(512);
-        buf.p4(revision);
+        buf.p4(env!("REV").parse().unwrap());
         buf.p1(1);
-        buf.p1(0);
-        buf.p1(0);
+        #[cfg(before_592)]
+        buf.p2(0);
         buf.p1(0);
         buf.p2(765);
         buf.p2(503);
@@ -606,13 +629,23 @@ Az5KOlJPE6c=
         buf.pdata(&[0xFF; 24], 0, 24);
         buf.pjstr("settings", 0);
         buf.p4(0);
+        #[cfg(before_592)]
         buf.p4(0x0041_0000);
+        #[cfg(since_592)]
+        {
+            buf.p1(41);
+            buf.p1(17);
+            buf.pdata(&[0; 40], 0, 40);
+        }
         buf.p2(7);
         for crc in 0..ARCHIVE_CRCS as i32 {
             buf.p4(crc - 13);
         }
         buf.pdata(&rsa.data, 0, rsa.pos);
+        #[cfg(before_592)]
         assert_eq!(buf.pos, 159 + rsa.pos + Packet::sizejstr("settings"));
+        #[cfg(since_592)]
+        assert_eq!(buf.pos, 203 + rsa.pos + Packet::sizejstr("settings"));
         buf.data.truncate(buf.pos);
         buf.pos = 0;
         buf
@@ -703,8 +736,7 @@ Az5KOlJPE6c=
     #[cfg(all(since_530, before_647))]
     #[test]
     fn game_login_keeps_settings_crcs_and_the_base37_name_in_the_rsa_tail() {
-        let login =
-            LoginBlock::decode(login_payload(530, to_userhash("Player") as i64), &KEY).unwrap();
+        let login = LoginBlock::decode(login_payload(to_userhash("Player") as i64), &KEY).unwrap();
         assert_eq!(login.username, "player");
         assert_eq!(login.password, "Password£");
         assert_eq!(login.seed, SEED);
@@ -715,12 +747,15 @@ Az5KOlJPE6c=
         assert_eq!(login.settings.screen_width, 765);
         assert_eq!(login.settings.screen_height, 503);
         assert_eq!(login.settings.detail, 2);
+        let mut stale = login_payload(to_userhash("Player") as i64);
+        stale.p4(529);
+        stale.pos = 0;
         assert!(matches!(
-            LoginBlock::decode(login_payload(529, to_userhash("Player") as i64), &KEY),
+            LoginBlock::decode(stale, &KEY),
             Err(LoginResponse::OutOfDateClientVersion)
         ));
         assert!(matches!(
-            LoginBlock::decode(login_payload(530, 0), &KEY),
+            LoginBlock::decode(login_payload(0), &KEY),
             Err(LoginResponse::BadCredentials)
         ));
     }
@@ -736,11 +771,11 @@ Az5KOlJPE6c=
     fn login_checks_every_reported_archive_crc() {
         #[cfg(before_647)]
         let mut login =
-            LoginBlock::decode(login_payload(530, to_userhash("Player") as i64), &KEY).unwrap();
+            LoginBlock::decode(login_payload(to_userhash("Player") as i64), &KEY).unwrap();
         #[cfg(since_647)]
         let mut login = LoginBlock::decode(login_payload(false, 0), &KEY, false).unwrap();
         #[cfg(before_647)]
-        let archives: Vec<usize> = (0..28).collect();
+        let archives: Vec<usize> = (0..ARCHIVE_CRCS).collect();
         #[cfg(all(since_647, before_742))]
         let archives: Vec<usize> = (0..34).chain([36]).collect();
         #[cfg(since_742)]
@@ -770,7 +805,7 @@ Az5KOlJPE6c=
         #[cfg(before_530)]
         let payload = login_payload(123);
         #[cfg(all(since_530, before_647))]
-        let payload = login_payload(530, to_userhash("Player") as i64);
+        let payload = login_payload(to_userhash("Player") as i64);
         #[cfg(since_647)]
         let payload = login_payload(false, 0);
         #[cfg(before_647)]
@@ -801,7 +836,7 @@ Az5KOlJPE6c=
         assert!(read_string(&mut string, 320).is_err());
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     #[test]
     fn game_login_reply_matches_the_client_fields() {
         for level in 0..=2 {
@@ -810,6 +845,15 @@ Az5KOlJPE6c=
                 [2, level, 0, 0, 0, 0, 0, 0, 1, 0x23, 1, 0]
             );
         }
+    }
+
+    #[cfg(all(since_592, before_647))]
+    #[test]
+    fn game_login_reply_matches_the_client_fields() {
+        assert_eq!(
+            game_login_reply(1, Pid::new(0x123), true, false),
+            [2, 1, 5, 0, 0, 1, 0, 1, 0x23, 1, 0]
+        );
     }
 
     #[cfg(all(since_647, before_742))]
@@ -908,7 +952,7 @@ Az5KOlJPE6c=
         assert_eq!(buf.pos, buf.len());
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[test]
     fn reconnect_reply_is_the_state_the_client_resumes_from() {
         let mut regions = vec![0u32; 2048];

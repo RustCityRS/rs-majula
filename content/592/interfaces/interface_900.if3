@@ -1,0 +1,1033 @@
+// 900:0
+[com_0]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+colour=0x000000
+fill=yes
+
+// 900:1
+[contents]
+type=layer
+width=526
+height=360
+xmode=abs_centre
+ymode=abs_centre
+onload=clientscript_2729
+
+// 900:2
+[com_2]
+type=graphic
+width=6
+height=6
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=contents
+graphic=tradebacking
+tiling=yes
+colour=0xffffffff
+
+// 900:3
+[com_3]
+type=graphic
+width=64
+height=32
+widthmode=minus
+xmode=abs_centre
+layer=contents
+graphic="v2_stone_borders,36"
+tiling=yes
+colour=0xffffffff
+
+// 900:4
+[com_4]
+type=graphic
+y=-12
+width=64
+height=32
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,2"
+tiling=yes
+colour=0xffffffff
+
+// 900:5
+[com_5]
+type=graphic
+x=-13
+width=32
+height=64
+heightmode=minus
+ymode=abs_centre
+layer=contents
+graphic="v2_stone_borders,1"
+tiling=yes
+colour=0xffffffff
+
+// 900:6
+[com_6]
+type=graphic
+x=-12
+width=32
+height=64
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=contents
+graphic="v2_stone_borders,3"
+tiling=yes
+colour=0xffffffff
+
+// 900:7
+[com_7]
+type=graphic
+width=32
+height=32
+layer=contents
+graphic="v2_stone_borders,35"
+colour=0xffffffff
+
+// 900:8
+[com_8]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+layer=contents
+graphic="v2_stone_borders,37"
+colour=0xffffffff
+
+// 900:9
+[com_9]
+type=graphic
+width=32
+height=32
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,6"
+colour=0xffffffff
+
+// 900:10
+[com_10]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,7"
+tiling=yes
+colour=0xffffffff
+
+// 900:11
+[com_11]
+type=text
+height=22
+widthmode=minus
+xmode=abs_centre
+layer=contents
+textfont=b12_full
+text=Character Setup
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:12
+[com_12]
+type=layer
+x=8
+y=25
+width=158
+height=96
+layer=contents
+
+// 900:13
+[com_13]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=com_12
+textfont=tutorial_font
+text=Gender
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:14
+[com_14]
+type=layer
+x=3
+y=3
+width=75
+height=75
+ymode=abs_bottom
+layer=com_12
+
+// 900:15
+[com_15]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_14
+transmitop=1
+op1=Male
+onmouseover=clientscript_2734(interface_900:com_16, interface_900:com_18)
+onmouseleave=clientscript_2735(interface_900:com_16, interface_900:com_18)
+
+// 900:16
+[com_16]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_14
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:17
+[com_17]
+type=graphic
+y=5
+width=46
+height=46
+xmode=abs_centre
+layer=com_14
+graphic=graphic_1447
+colour=0xffffffff
+
+// 900:18
+[com_18]
+type=text
+y=5
+height=14
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=com_14
+textfont=p11_full
+text=Male
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:19
+[com_19]
+type=layer
+x=79
+y=3
+width=74
+height=75
+ymode=abs_bottom
+layer=com_12
+
+// 900:20
+[com_20]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_19
+transmitop=1
+op1=Female
+onmouseover=clientscript_2734(interface_900:com_21, interface_900:com_23)
+onmouseleave=clientscript_2735(interface_900:com_21, interface_900:com_23)
+
+// 900:21
+[com_21]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_19
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:22
+[com_22]
+type=graphic
+y=5
+width=46
+height=46
+xmode=abs_centre
+layer=com_19
+graphic=graphic_1448
+colour=0xffffffff
+
+// 900:23
+[com_23]
+type=text
+y=5
+height=14
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=com_19
+textfont=p11_full
+text=Female
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:24
+[com_24]
+type=layer
+x=168
+y=25
+width=85
+height=96
+layer=contents
+
+// 900:25
+[com_25]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=com_24
+textfont=tutorial_font
+text=Preset
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:26
+[com_26]
+type=layer
+y=3
+width=6
+height=75
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=com_24
+
+// 900:27
+[com_27]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_26
+transmitop=1
+op1=Preset
+onmouseover=clientscript_2734(interface_900:com_28, null)
+onmouseleave=clientscript_2735(interface_900:com_28, null)
+
+// 900:28
+[com_28]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_26
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:29
+[com_29]
+type=graphic
+width=24
+height=36
+xmode=abs_centre
+ymode=abs_centre
+layer=com_26
+graphic=graphic_2251
+colour=0xffffffff
+
+// 900:30
+[com_30]
+type=layer
+x=8
+y=123
+width=245
+height=197
+layer=contents
+
+// 900:31
+[com_31]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=com_30
+textfont=tutorial_font
+text=Model options
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:32
+[com_32]
+type=layer
+x=3
+y=18
+width=70
+height=22
+layer=com_30
+
+// 900:33
+[com_33]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_32
+transmitop=1
+op1=Set hair
+onmouseover=clientscript_2734(interface_900:com_34, interface_900:com_35)
+onmouseleave=clientscript_2735(interface_900:com_34, interface_900:com_35)
+
+// 900:34
+[com_34]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_32
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:35
+[com_35]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_32
+textfont=p11_full
+text=Skin
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:36
+[com_36]
+type=layer
+x=3
+y=40
+width=70
+height=22
+layer=com_30
+
+// 900:37
+[com_37]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_36
+transmitop=1
+op1=Set hair
+onmouseover=clientscript_2734(interface_900:com_38, interface_900:com_39)
+onmouseleave=clientscript_2735(interface_900:com_38, interface_900:com_39)
+
+// 900:38
+[com_38]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_36
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:39
+[com_39]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_36
+textfont=p11_full
+text=Hair
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:40
+[com_40]
+type=layer
+x=3
+y=62
+width=70
+height=22
+layer=com_30
+
+// 900:41
+[com_41]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_40
+transmitop=1
+op1=Set jaw
+onmouseover=clientscript_2734(interface_900:com_42, interface_900:com_43)
+onmouseleave=clientscript_2735(interface_900:com_42, interface_900:com_43)
+
+// 900:42
+[com_42]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_40
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:43
+[com_43]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_40
+textfont=p11_full
+text=Beard
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:44
+[torso_container]
+type=layer
+x=3
+y=84
+width=70
+height=22
+layer=com_30
+
+// 900:45
+[com_45]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=torso_container
+transmitop=1
+op1=Set top
+onmouseover=clientscript_2734(interface_900:com_46, interface_900:com_47)
+onmouseleave=clientscript_2735(interface_900:com_46, interface_900:com_47)
+
+// 900:46
+[com_46]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=torso_container
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:47
+[com_47]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=torso_container
+textfont=p11_full
+text=Top
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:48
+[com_48]
+type=layer
+x=3
+y=106
+width=70
+height=22
+layer=com_30
+
+// 900:49
+[com_49]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_48
+transmitop=1
+op1=Set sleeves
+onmouseover=clientscript_2734(interface_900:com_50, interface_900:com_51)
+onmouseleave=clientscript_2735(interface_900:com_50, interface_900:com_51)
+
+// 900:50
+[com_50]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_48
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:51
+[com_51]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_48
+textfont=p11_full
+text=Sleeves
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:52
+[hands_container]
+type=layer
+x=3
+y=128
+width=70
+height=22
+layer=com_30
+
+// 900:53
+[com_53]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=hands_container
+transmitop=1
+op1=Set hands
+onmouseover=clientscript_2734(interface_900:com_54, interface_900:com_55)
+onmouseleave=clientscript_2735(interface_900:com_54, interface_900:com_55)
+
+// 900:54
+[com_54]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=hands_container
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:55
+[com_55]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=hands_container
+textfont=p11_full
+text=Hands
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:56
+[legs_container]
+type=layer
+x=3
+y=150
+width=70
+height=22
+layer=com_30
+
+// 900:57
+[com_57]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=legs_container
+transmitop=1
+op1=Set legs
+onmouseover=clientscript_2734(interface_900:com_58, interface_900:legs_text)
+onmouseleave=clientscript_2735(interface_900:com_58, interface_900:legs_text)
+
+// 900:58
+[com_58]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=legs_container
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:59
+[legs_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=legs_container
+textfont=p11_full
+text=Legs
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:60
+[feet_container]
+type=layer
+x=3
+y=172
+width=70
+height=22
+layer=com_30
+
+// 900:61
+[com_61]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=feet_container
+transmitop=1
+op1=Set feet
+onmouseover=clientscript_2734(interface_900:com_62, interface_900:com_63)
+onmouseleave=clientscript_2735(interface_900:com_62, interface_900:com_63)
+
+// 900:62
+[com_62]
+type=rectangle
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=feet_container
+hide=yes
+colour=0xffffff
+fill=yes
+trans=240
+
+// 900:63
+[com_63]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=feet_container
+textfont=p11_full
+text=Feet
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:64
+[com_64]
+type=layer
+x=3
+y=3
+width=76
+height=21
+widthmode=minus
+heightmode=minus
+xmode=abs_right
+ymode=abs_bottom
+layer=com_30
+
+// 900:65
+[com_65]
+type=layer
+width=10
+widthmode=minus
+xmode=abs_right
+layer=com_64
+
+// 900:66
+[com_66]
+type=layer
+x=2
+width=20
+height=4
+widthmode=minus
+heightmode=minus
+ymode=abs_centre
+layer=com_65
+
+// 900:67
+[com_67]
+type=layer
+x=2
+width=16
+height=4
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=com_65
+
+// 900:68
+[chathead]
+type=layer
+x=260
+y=25
+width=111
+height=96
+layer=contents
+
+// 900:69
+[com_69]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=chathead
+colour=0x000000
+fill=yes
+trans=200
+
+// 900:70
+[colours_container]
+type=layer
+x=260
+y=123
+width=111
+height=197
+layer=contents
+
+// 900:71
+[com_71]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=colours_container
+textfont=tutorial_font
+text=Colour
+textalignh=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:72
+[com_72]
+type=rectangle
+height=15
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=colours_container
+colour=0x000000
+fill=yes
+trans=200
+
+// 900:73
+[com_73]
+type=layer
+y=3
+width=6
+height=21
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=colours_container
+
+// 900:74
+[player]
+type=layer
+x=8
+y=25
+width=140
+height=295
+xmode=abs_right
+layer=contents
+
+// 900:75
+[com_75]
+type=rectangle
+height=30
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+layer=player
+colour=0x000000
+fill=yes
+trans=200
+
+// 900:76
+[com_76]
+type=layer
+y=2
+height=26
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=player
+
+// 900:77
+[rotate_left]
+type=graphic
+x=10
+width=19
+height=13
+ymode=abs_centre
+layer=com_76
+graphic=graphic_2252
+trans=100
+colour=0xffffffff
+onmouseover=settrans(event_com, 0)
+onmouseleave=settrans(event_com, 100)
+
+// 900:78
+[rotate_right]
+type=graphic
+x=10
+width=19
+height=13
+xmode=abs_right
+ymode=abs_centre
+layer=com_76
+graphic=graphic_2252
+trans=100
+hflip=yes
+colour=0xffffffff
+onmouseover=settrans(event_com, 0)
+onmouseleave=settrans(event_com, 100)
+
+// 900:79
+[com_79]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=com_76
+textfont=p11_full
+text=Model<br>Rotate
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 900:80
+[confirm_container]
+type=layer
+y=8
+width=140
+height=30
+xmode=abs_centre
+ymode=abs_bottom
+layer=contents
+
+// 900:81
+[confirm_button]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=confirm_container
+transmitop=1
+op1=Confirm
+onload=script1150(event_com)
+onmouseover=script1152(event_com)
+onmouseleave=script1150(event_com)
+
+// 900:82
+[confirm_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=confirm_container
+textfont=menu_font_small
+text=Confirm
+textalignh=centre
+textalignv=centre
+textshadow=yes
+
+// 900:83
+[tooltip]
+type=layer

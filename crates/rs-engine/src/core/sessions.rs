@@ -18,7 +18,7 @@ use rs_entity::player::checked_chat_filters;
 use rs_protocol::LoginResponse;
 #[cfg(since_530)]
 use rs_protocol::login::game_login_reply;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::login::reconnect_reply;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::jcoins_update::JcoinsUpdate;
@@ -412,18 +412,18 @@ impl Engine {
 
         let uid = active.player.uid;
 
-        #[cfg(all(since_254, before_647))]
+        #[cfg(all(since_254, before_592))]
         let level = active.staffmodlevel().min(2);
         #[cfg(all(since_254, before_530))]
         let reply = vec![LoginResponse::LoginOk as u8, level, 1];
         // The 530 client reads the first game packet, REBUILD_NORMAL, as part
         // of the reply: `on_login` sends it before anything else.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let reply = {
             active.player.window_mode = request.display_mode;
             game_login_reply(level, pid, active.player.is_member, self.members)
         };
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let reply = {
             active.player.window_mode = request.display_mode;
             active.player.pathing.last_coord = active.player.pathing.coord;
@@ -610,9 +610,9 @@ impl Engine {
             return;
         };
 
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let reply = vec![LoginResponse::ReconnectOk as u8];
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let reply = {
             let last = active.player.pathing.last_coord;
             reconnect_reply(
@@ -660,9 +660,9 @@ impl Engine {
         for pid in active.player.build_area.players.iter().to_vec() {
             active.watch.anticheat.lost(Target::Player(pid), clock);
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         active.player.build_area.players.clear();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         active.player.build_area.init_nsn_state(pid);
         active.player.build_area.npcs.clear();
         active.player.build_area.appearances.fill(Clock::ZERO);

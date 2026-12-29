@@ -261,6 +261,7 @@ if ($deposit > 0) {
     if($inv = worn) {
         ~unequip_effect($obj, ^true);
     }
+    ~task_lumbridge_beginner(370);
 }
 return(true);
 
@@ -307,6 +308,11 @@ if($obj = misc_awful_anthem | $obj = misc_good_anthem) {
 
 if ($obj = mm_monkey_in_backpack) {
     mes("Sorry, you can't bank the monkey!");
+    return(false);
+}
+
+// The Troll King's head cannot be banked (2011 wiki, The Fremennik Isles; no message found).
+if ($obj = frisr_trollkinghead) {
     return(false);
 }
 

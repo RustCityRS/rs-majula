@@ -1,0 +1,146 @@
+// Character Setup (900). Script 2733 selects a part from varbit 6501.
+// Scripts 2743 and 2745 preview the buttons locally. Record the same choices
+// in the twelve playerdesign3 varcs so changing pages keeps the selection.
+[proc,design_open]
+allowdesign(true);
+%character_part = 0;
+// The design panel covers the gameframe. Closing the modal restores it.
+if_opentop(interface_753);
+if_openmain(interface_900);
+minimap_toggle(2);
+softtimer(design_shown, 1);
+
+// Script 2731 registers the preview's varc listeners when the modal opens.
+[softtimer,design_shown]
+clearsofttimer(design_shown);
+~design_outfit;
+// The largest lists are 41 hairstyles and 29 clothing colours.
+if_setevents(interface_900:com_66, 2, 122, ^if_op1, 0, 0, false, false);
+if_setevents(interface_900:com_73, 1, 57, ^if_op1, 0, 0, false, false);
+
+// Male (15), Female (20), Preset (27).
+[if_button1,interface_900:com_15] ~design_gender(0);
+[if_button1,interface_900:com_20] ~design_gender(1);
+[if_button1,interface_900:com_27] ~design_preset;
+
+[proc,design_gender](int $gender)
+if (gender = $gender) return;
+setgender($gender);
+~design_preset;
+
+// The client draws its preview with the player's model. Publish a complete
+// outfit after a gender change, since the old kits may no longer fit.
+[proc,design_preset]
+%character_part = 0;
+~design_outfit;
+
+[proc,design_outfit]
+%playerdesign3_jaw = null;
+def_int $part = 1;
+while ($part <= 7) {
+    ~design_choose_kit($part, -1);
+    $part = calc($part + 1);
+}
+%playerdesign3_haircol = enum(int, int, enum_2345, random(enum_getoutputcount(enum_2345)));
+%playerdesign3_torsocol = enum(int, int, enum_2349, random(enum_getoutputcount(enum_2349)));
+%playerdesign3_legscol = enum(int, int, enum_2351, random(enum_getoutputcount(enum_2351)));
+%playerdesign3_feetcol = random(enum_getoutputcount(enum_753));
+%playerdesign3_skincol = enum(int, int, enum_748, random(enum_getoutputcount(enum_748)));
+applydesign;
+buildappearance(worn);
+
+// Skin (33) through feet (61), in script 2738's order.
+[if_button1,interface_900:com_33] %character_part = 0;
+[if_button1,interface_900:com_37] %character_part = 1;
+[if_button1,interface_900:com_41] %character_part = 2;
+[if_button1,interface_900:com_45] %character_part = 3;
+[if_button1,interface_900:com_49] %character_part = 4;
+[if_button1,interface_900:com_53] %character_part = 5;
+[if_button1,interface_900:com_57] %character_part = 6;
+[if_button1,interface_900:com_61] %character_part = 7;
+
+// Script 2740 creates a radio button, a label and a clickable rectangle.
+[if_button1,interface_900:com_66]
+if (last_slot >= 2 & calc(last_slot % 3) = 2) {
+    ~design_choose_kit(%character_part, calc(last_slot / 3));
+}
+
+// A preset passes -1 to pick an entry from the same list as the buttons.
+// Hair is stored in structs, with param 788 holding the uncovered style.
+[proc,design_choose_kit](int $part, int $index)
+def_enum $choices = null;
+if (gender = 1) {
+    switch_int ($part) {
+        case 1 : $choices = enum_2341;
+        case 3 : $choices = enum_1591;
+        case 4 : $choices = enum_693;
+        case 5 : $choices = enum_751;
+        case 6 : $choices = enum_1607;
+        case 7 : $choices = enum_1137;
+    }
+} else {
+    switch_int ($part) {
+        case 1 : $choices = enum_2338;
+        case 2 : $choices = enum_703;
+        case 3 : $choices = enum_690;
+        case 4 : $choices = enum_711;
+        case 5 : $choices = enum_749;
+        case 6 : $choices = enum_1586;
+        case 7 : $choices = enum_1136;
+    }
+}
+if ($choices = null) return;
+if ($index = -1) {
+    $index = random(enum_getoutputcount($choices));
+}
+if ($index < 0 | $index >= enum_getoutputcount($choices)) return;
+if ($part = 1) {
+    %playerdesign3_head = struct_param(enum(int, struct, $choices, $index), param_788);
+    return;
+}
+def_idkit $kit = enum(int, idkit, $choices, $index);
+switch_int ($part) {
+    case 2 : %playerdesign3_jaw = $kit;
+    case 3 : %playerdesign3_torso = $kit;
+    case 4 : %playerdesign3_arms = $kit;
+    case 5 : %playerdesign3_hands = $kit;
+    case 6 : %playerdesign3_legs = $kit;
+    case 7 : %playerdesign3_feet = $kit;
+}
+
+// Script 2744 creates a swatch then the clickable graphic. Boots take the
+// swatch index directly. The other palettes remap it to a body colour.
+[if_button1,interface_900:com_73]
+if (last_slot < 1 | calc(last_slot % 2) ! 1) return;
+def_int $index = calc(last_slot / 2);
+switch_int (%character_part) {
+    case 0 :
+        if ($index < enum_getoutputcount(enum_748)) {
+            %playerdesign3_skincol = enum(int, int, enum_748, $index);
+        }
+    case 1 :
+        if ($index < enum_getoutputcount(enum_2345)) {
+            %playerdesign3_haircol = enum(int, int, enum_2345, $index);
+        }
+    case 3 :
+        if ($index < enum_getoutputcount(enum_2349)) {
+            %playerdesign3_torsocol = enum(int, int, enum_2349, $index);
+        }
+    case 6 :
+        if ($index < enum_getoutputcount(enum_2351)) {
+            %playerdesign3_legscol = enum(int, int, enum_2351, $index);
+        }
+    case 7 :
+        if ($index < enum_getoutputcount(enum_753)) {
+            %playerdesign3_feetcol = $index;
+        }
+}
+
+// Confirm (81) commits the preview and continues Tutorial Island.
+[if_button1,interface_900:confirm_button]
+applydesign;
+allowdesign(false);
+buildappearance(worn);
+if_close;
+minimap_toggle(0);
+~tutorial_designed_character;

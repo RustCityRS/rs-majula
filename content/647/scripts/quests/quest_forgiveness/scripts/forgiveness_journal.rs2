@@ -1,0 +1,22 @@
+// Journal of Forgiveness of a Chaos Dwarf, on the quest list's row 160 (quest_list.rs2).
+// Requirements are cache 786 struct_738 (hunter 61, firemaking 61, strength 69) and the 2011 wiki
+// (rev 532780, 2011-05-21). No source found: our wording of every line.
+[label,questlist_forgiveness]
+def_string $text;
+if (%ra3_quest = ^forgiveness_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Commander Veldaban @dbl@at the @dre@Black Guard headquarters @dbl@in @dre@Keldagrim@dbl@.|I will need @dre@61 Hunter@dbl@, @dre@61 Firemaking @dbl@and @dre@69 Strength@dbl@, and must be able to defeat a @dre@level 100 @dbl@opponent.";
+} else if (%ra3_quest = ^forgiveness_complete) {
+    $text = "@str@I helped Commander Veldaban investigate the missing dwarves.||@red@QUEST COMPLETE!";
+} else {
+    $text = "@str@I offered to help Commander Veldaban find the missing people of Keldagrim East.|";
+    if (%ra3_quest < ^forgiveness_cannoneer_dead) {
+        $text = append($text, "@dbl@Chaos dwarves are attacking the watchtower in the south mines. I need to @dre@kill the chaos dwarf hand cannoneer@dbl@.");
+    } else if (%ra3_quest = ^forgiveness_cannoneer_dead) {
+        $text = append($text, "@str@I killed the chaos dwarf.|@dbl@The chaos dwarf dropped a @dre@slip of paper@dbl@. I should show it to @dre@Commander Veldaban@dbl@.");
+    } else if (%ra3_quest = ^forgiveness_slip_taken) {
+        $text = append($text, "@str@I killed the chaos dwarf.|@dbl@I should take the @dre@order slip @dbl@to the @dre@Grand Exchange clerk @dbl@in @dre@Varrock@dbl@.");
+    } else {
+        $text = append($text, "@str@I took the order slip to the Grand Exchange.|@dbl@I have a @dre@package @dbl@from the Grand Exchange. @dre@Commander Veldaban @dbl@went off duty, to the @dre@Laughing Miner @dbl@pub in Keldagrim East.");
+    }
+}
+~quest_journal("Forgiveness of a Chaos Dwarf", $text);

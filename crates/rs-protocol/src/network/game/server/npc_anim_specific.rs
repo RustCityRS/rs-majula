@@ -5,7 +5,7 @@ use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 use rs_util::Nid;
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 #[server_prot(NpcAnimSpecific, Buffered, Fixed)]
 pub struct NpcAnimSpecific {
     pub npc_uid: Nid,
@@ -13,12 +13,20 @@ pub struct NpcAnimSpecific {
     pub seq: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for NpcAnimSpecific {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.npc_uid.raw());
         buf.p1_alt3(self.delay);
         buf.p2(self.seq);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.npc_uid.raw());
+        buf.p1_alt1(self.delay);
+        buf.p2_alt1(self.seq);
     }
 
     fn sizeof(&self) -> usize {

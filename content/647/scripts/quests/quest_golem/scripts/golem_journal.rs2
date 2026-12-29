@@ -1,0 +1,63 @@
+// The Golem's journal. No 2011 source shows the journal's text, so every line is written from
+// the 2011 wiki's step list (The Golem, 2011-05-15, oldid 557296) in the colours of 289's
+// journals. The stage numbers are ours (configs/quest_golem.constant).
+[label,questlist_golem]
+def_string $text;
+if (%golem_a = ^golem_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @dre@Clay golem|";
+    $text = append($text, "@dbl@in the ruins of @dre@Uzer@dbl@, south-east of the @dre@Shantay Pass|");
+    $text = append($text, "@dbl@in the @dre@Kharidian Desert.||");
+    $text = append($text, "@dbl@I need @dre@20 Crafting@dbl@ and @dre@25 Thieving@dbl@ to complete this quest.");
+    ~quest_journal("The Golem", $text);
+    return;
+}
+if (%golem_a = ^golem_complete) {
+    $text = "@str@I repaired the clay golem in the ruins of Uzer.|";
+    $text = append($text, "@str@I opened the portal to the lair of the demon Thammaron,|");
+    $text = append($text, "@str@found his skeleton and reprogrammed the golem.||");
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("The Golem", $text);
+    return;
+}
+if (%golem_clay < 4) {
+    $text = "@dbl@The clay golem in @dre@Uzer@dbl@ is badly damaged. I can repair it with|";
+    $text = append($text, "@dre@four pieces of soft clay@dbl@.");
+    ~quest_journal("The Golem", $text);
+    return;
+}
+$text = "@str@I repaired the clay golem with four pieces of soft clay.||";
+if (%golem_a < ^golem_told_of_demon) {
+    $text = append($text, "@dbl@I should talk to the @dre@golem@dbl@ again.");
+} else if (%golem_a < ^golem_portal_open) {
+    $text = append($text, "@dbl@The golem must defeat a great demon, but the portal to it is|");
+    $text = append($text, "@dbl@shut. I need to find a missing @dre@statuette@dbl@ and the pattern to|");
+    $text = append($text, "@dbl@turn the four @dre@statuettes@dbl@ in the temple basement below Uzer.||");
+    if (%golem_statuettestatusd = 0 | %golem_statuettestatusd = 3) {
+        if (%golem_a < ^golem_curator_refused) {
+            $text = append($text, "@dbl@The @dre@Varrock museum@dbl@ has a statuette from Uzer. I could ask|");
+            $text = append($text, "@dre@Curator Haig Halen@dbl@ about it.");
+        } else if (inv_total(inv, golem_statuette) = 0) {
+            $text = append($text, "@dbl@The curator would not give me the statuette. I need to|");
+            $text = append($text, "@dbl@get the @dre@display cabinet key@dbl@ from him and take it from the|");
+            $text = append($text, "@dbl@display case upstairs.");
+        } else {
+            $text = append($text, "@dbl@I need to put the @dre@statuette@dbl@ in the empty alcove in the basement.");
+        }
+    } else {
+        $text = append($text, "@dbl@I need to turn the statuettes in the alcoves towards the|");
+        $text = append($text, "@dbl@double doors at the north end of the basement.");
+    }
+} else {
+    $text = append($text, "@str@I opened the portal to the demon's lair.||");
+    if (%golem_a = ^golem_portal_open) {
+        $text = append($text, "@dbl@I should see what is beyond the doors.");
+    } else if (inv_total(inv, golem_program) = 0) {
+        $text = append($text, "@dbl@The demon is dead. The golem will not believe me, so I need to|");
+        $text = append($text, "@dbl@write it a @dre@program@dbl@: black mushroom ink, a phoenix feather and|");
+        $text = append($text, "@dbl@some papyrus. I also need the @dre@strange implement@dbl@.");
+    } else {
+        $text = append($text, "@dbl@I should use the @dre@strange implement@dbl@ and the @dre@golem program|");
+        $text = append($text, "@dbl@on the clay golem.");
+    }
+}
+~quest_journal("The Golem", $text);

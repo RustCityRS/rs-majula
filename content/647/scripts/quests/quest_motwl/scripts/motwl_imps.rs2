@@ -1,0 +1,55 @@
+// Myths of the White Lands' snow imps: Marvin (motwl_imp_1), Marius (motwl_imp_2) and Benny
+// (motwl_imp_3) turn the stones into enchanted stones.
+// 2011's: the RuneScape Wiki (revid 544800): "Meeting 3 Funny Ice Imps": the imps enchant the
+// stones; the exit portal keeps them. The lines are the 2021 transcript's (RuneScape Wiki,
+// Transcript:Myths of the White Lands, oldid 32992590), LATER than 2011.
+// No source found: where Marvin and Marius stand (the cache's map spawns only Benny, n29_86 39,46:
+// they are placed on the free tiles beside him), how the talk starts (here: Talk-to on any imp
+// while carrying the stones; the transcript opens "there he/she is!"), what an imp says to a
+// player with no stones or with the enchanted ones (nothing is said), the chathead expressions,
+// and what teleporting away with the unenchanted stones does (not implemented).
+
+[opnpc1,motwl_imp_1]
+@motwl_imps_talk;
+
+[opnpc1,motwl_imp_2]
+@motwl_imps_talk;
+
+[opnpc1,motwl_imp_3]
+@motwl_imps_talk;
+
+[label,motwl_imps_talk]
+if (inv_total(inv, motwl_yeti_dung) < 1) {
+    return;
+}
+~chatnpc_specific("Benny", motwl_imp_3, "<p,neutral>Hey, guys, there he/she is!");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>Yer right! What's that in yer bag?");
+~chatnpc_specific("Marvin", motwl_imp_1, "<p,neutral>I know!");
+~chatplayer("<p,quiz>What's going on here?");
+~chatnpc_specific("Marvin", motwl_imp_1, "<p,neutral>We pranked ya!");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>It's quite funny.");
+~chatnpc_specific("Benny", motwl_imp_3, "<p,neutral>Haha!");
+~chatplayer("<p,quiz>Wait a second. Who are you?");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>We's snow imps!");
+~chatnpc_specific("Benny", motwl_imp_3, "<p,neutral>Marius 'ere got questioned by a nosy, greedy and generally annoying explorer when we was on mission in RuneScape.");
+~chatnpc_specific("Marvin", motwl_imp_1, "<p,neutral>I's teching 'im a lesson: ye don't bovver snow imps!");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>I told the explorer about very valuable riches here in the Land of Snow.");
+~chatnpc_specific("Marvin", motwl_imp_1, "<p,neutral>But, in fact, the riches are just yeti dung!");
+~chatplayer("<p,shock>Eeeewwww! Gross!");
+~chatnpc_specific("Marvin", motwl_imp_1, "<p,neutral>They's all right now, but let them thaw and it will be worst smell ever. Haha!");
+~chatnpc_specific("Benny", motwl_imp_3, "<p,neutral>He sent ya though, and yer not so annoying.");
+~chatplayer("<p,neutral>Er, thanks, I guess.");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>So, we's telling ya the truth. Also, we help ya; otherwise, it's you who'll smell! 'E smells already, tho.");
+~chatplayer("<p,angry>Oi!");
+~chatnpc_specific("Benny", motwl_imp_3, "<p,neutral>We's gonna enchant the dung so it only thaws when ya give it to someone else, and so ya can teleport with it.");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>'Cause, if you try ta teleport outta here without it being enchanted, at best it won't let you, and at worst it'll vanish! Weird stuff, yeti dung.");
+if (inv_total(inv, motwl_yeti_dung) < 1) {
+    return;
+}
+inv_del(inv, motwl_yeti_dung, inv_total(inv, motwl_yeti_dung));
+inv_add(inv, motwl_yeti_dung_enchanted, 1);
+if (%motwl_main < ^motwl_imps_met) {
+    %motwl_main = ^motwl_imps_met;
+}
+~mesbox("The dung is enchanted");
+~chatnpc_specific("Marius", motwl_imp_2, "<p,neutral>There ya go! Teach that explorer a good lesson.");

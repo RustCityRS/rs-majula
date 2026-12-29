@@ -5,7 +5,7 @@ use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(UpdateZoneFullFollows, Immediate, Fixed)]
 pub struct UpdateZoneFullFollows {
     pub x: u8,
@@ -36,7 +36,7 @@ impl ServerProtMessage for UpdateZoneFullFollows {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(UpdateZoneFullFollows, Immediate, Fixed)]
 pub struct UpdateZoneFullFollows {
     pub x: u8,
@@ -44,9 +44,14 @@ pub struct UpdateZoneFullFollows {
     pub y: u8,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateZoneFullFollows {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p1_alt2(self.y);
+            buf.p1_alt3(self.x);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1_alt1(self.y);

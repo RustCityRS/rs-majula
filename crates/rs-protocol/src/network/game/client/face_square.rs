@@ -20,9 +20,11 @@ impl ClientProtMessage for FaceSquare {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for FaceSquare {
     fn decode(buf: &mut Packet, _: usize) -> Self {
+        #[cfg(rev = "592")]
+        let (x, z) = (buf.g2_alt2(), buf.g2_alt3());
         #[cfg(rev = "647")]
         let (x, z) = (buf.g2_alt2(), buf.g2_alt1());
         #[cfg(rev = "742")]

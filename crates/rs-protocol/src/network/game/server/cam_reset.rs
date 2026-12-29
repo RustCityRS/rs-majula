@@ -18,13 +18,13 @@ impl ServerProtMessage for CamReset {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 #[server_prot(CamReset, Buffered, Fixed)]
 pub struct CamReset {
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for CamReset {
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.verify);

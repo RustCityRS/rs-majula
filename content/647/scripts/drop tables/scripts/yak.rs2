@@ -1,0 +1,10 @@
+// Yaks always drop bones, yak-hide, hair and raw yak meat (2011 wiki, Yak, oldid 562230).
+[ai_queue3,yak]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+obj_add(npc_coord, yak_hide, 1, ^lootdrop_duration);
+obj_add(npc_coord, yak_hair, 1, ^lootdrop_duration);
+obj_add(npc_coord, yak_meat_raw, 1, ^lootdrop_duration);

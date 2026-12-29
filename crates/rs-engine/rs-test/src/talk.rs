@@ -70,6 +70,38 @@ impl Conversation {
     }
 }
 
+/// Whether `message` is a Task's completion line (content's `task_done.rs2`), which follows
+/// whatever the player did: tests of that other thing leave it out.
+pub fn is_task_line(message: &str) -> bool {
+    message.starts_with("You have completed the Task")
+        || message.starts_with("You have now completed")
+        || message.starts_with("You have made progress towards completing the Task")
+        || task_done(message).is_some()
+}
+
+/// The Task `message` says is completed.
+pub fn task_done(message: &str) -> Option<&str> {
+    match message {
+        "You have completed ten Tasks in the Task System, which is a Task in itself!" => {
+            Some("On Your Way")
+        }
+        "Gaining a total of 10 levels has also completed a Task!" => Some("On the Level"),
+        _ => {
+            let rest = message.strip_prefix("You have completed the Task '")?;
+            // A Task of an area's set goes on to name the set.
+            rest.strip_suffix("'!").or_else(|| {
+                let (task, set) = rest.rsplit_once("' in the ")?;
+                set.ends_with(" set!").then_some(task)
+            })
+        }
+    }
+}
+
+/// Whether `messages` say `task` is completed.
+pub fn completed(messages: &[String], task: &str) -> bool {
+    messages.iter().any(|m| task_done(m) == Some(task))
+}
+
 /// Talk-to on npc `nid` (OPNPC1).
 pub fn talk_to(client: &mut HarnessClient, nid: Nid) {
     client.op_npc(1, nid);
@@ -78,19 +110,21 @@ pub fn talk_to(client: &mut HarnessClient, nid: Nid) {
 /// Each IF_SETTEXT in `packets`: (component hash, text).
 pub fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<(u32, String)> {
     let opcode = ServerProt::IfSetText as u16;
+    let min_len = if cfg!(rev = "592") { 7 } else { 4 };
     packets
         .iter()
-        .filter(|(op, p)| *op == opcode && p.len() >= 4)
+        .filter(|(op, p)| *op == opcode && p.len() >= min_len)
         .map(|(_, p)| {
+            #[cfg(rev = "592")]
+            let (id, text) = (&p[p.len() - 4..], &p[..p.len() - 6]);
+            #[cfg(any(rev = "530", since_647))]
+            let (id, text) = (&p[..4], &p[4..]);
             #[cfg(before_647)]
-            let com = u32::from_be_bytes([p[1], p[0], p[3], p[2]]);
+            let com = u32::from_be_bytes([id[1], id[0], id[3], id[2]]);
             #[cfg(since_647)]
-            let com = u32::from_be_bytes([p[0], p[1], p[2], p[3]]);
-            let end = p[4..]
-                .iter()
-                .position(|&b| b == 0)
-                .map_or(p.len(), |i| 4 + i);
-            (com, cp1252(&p[4..end]))
+            let com = u32::from_be_bytes([id[0], id[1], id[2], id[3]]);
+            let end = text.iter().position(|&b| b == 0).unwrap_or(text.len());
+            (com, cp1252(&text[..end]))
         })
         .collect()
 }
@@ -156,7 +190,8 @@ pub fn converse_until(
     converse_to(engine, client, &[], Some(needle), max)
 }
 
-fn converse_to(
+/// Both: answers `choices` and stops with the chat box that says `stop_at` open.
+pub fn converse_to(
     engine: &mut Engine,
     client: &mut HarnessClient,
     choices: &[&str],
