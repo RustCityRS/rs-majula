@@ -1,7 +1,7 @@
 //! The Darkness of Hallowvale at 647 (`quests/quest_myq3`) part 1: start, boat, chute, push.
 //! From the wikia transcript of the quest (2011 text).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

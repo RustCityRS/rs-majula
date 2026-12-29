@@ -1,7 +1,7 @@
 //! In Aid of the Myreque at 647 (`quests/quest_myreque2`): Florin's gate talk and Aurel's store
 //! talk, from the wikia transcript oldid=16604548 (2016 copy of the 2011 text).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
