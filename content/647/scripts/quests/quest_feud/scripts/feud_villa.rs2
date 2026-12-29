@@ -42,11 +42,12 @@ if (inv_total(inv, feud_mayors_house_keys) = 0) {
     mes("The door is locked.");
     return;
 }
-// Both door leaves are on x 3370; the player steps through to the far side.
-if (coordx(coord) < coordx(loc_coord)) {
-    p_teleport(movecoord(coord, 2, 0, 0));
+// Both door leaves stand on the west side of the wall line (x 3370) and the house is east of
+// it, so the player steps between the door's tile and the one beyond.
+if (coordx(coord) <= coordx(loc_coord)) {
+    p_teleport(movecoord(loc_coord, 1, 0, 0));
 } else {
-    p_teleport(movecoord(coord, -2, 0, 0));
+    p_teleport(loc_coord);
 }
 
 [oploc1,feud_mayors_desk]
