@@ -16,6 +16,7 @@ switch_obj (last_useitem) {
 [opheldu,spicespot]
 switch_obj (last_useitem) {
     case uncooked_stew : @make_curry;
+    case fd_silver_pot_blood, fd_silver_pot_blood_blessed, fd_silver_pot_blood_garlic, fd_silver_pot_blood_garlic_blessed : ~desert_pot_add(spicespot, last_useitem);
 }
 
 [opheld1,burnt_stew]
