@@ -1,0 +1,135 @@
+// Sir Tiffy Cashien's part of The Slug Menace: the start and the Commorb v2. Every line is the
+// runescape.wiki transcript "Transcript:The Slug Menace" (a single source, written after 2011).
+// Requirements: runescape.wiki The Slug Menace revisions 557440 and Template:Questreq 592591 give
+// Sea Slug, Wanted!, 30 Crafting, Runecrafting, Slayer and Thieving; the cache's quest list row
+// (struct_606) gives the same four levels. Unsourced: the message to a player short of them, and the
+// "Gaze of Saradomin" / "Can I buy some armour?" options (the transcript marks them non-quest).
+[label,slug2_tiffy_menu]
+~chatnpc("<p,neutral>Now, how can I help you, young <text_gender("fellow", "mistress")>?");
+def_int $option;
+if (%slug2_main >= ^slug2_complete) {
+    // No source found: anything more about The Slug Menace once it is done.
+    $option = ~p_choice2("Void Knights.", 3, "Goodbye.", 2);
+} else {
+    $option = ~p_choice3("The Slug Menace.", 1, "Void Knights.", 3, "Goodbye.", 2);
+}
+// Quiet Before the Swarm (quest_vkq1_quiet_before_swarm/scripts/vkq1_tiffy.rs2).
+if ($option = 3) {
+    @vkq1_tiffy_topics;
+}
+// STAND-IN: no source for a way out of this menu (the transcript's others are non-quest), its
+// "Goodbye." option and the lines it leads to are used.
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Well, see you around, Tiffy.");
+    ~chatnpc("<p,happy>Ta-ta for now, old bean!");
+    return;
+}
+if (%slug2_main = ^slug2_not_started) {
+    @slug2_tiffy_start;
+}
+if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_dead) {
+    @slug2_tiffy_report;
+}
+~chatplayer("<p,neutral>Hey, Sir Tiffy.");
+~chatnpc("<p,neutral>Greetings, <displayname>. Anything to report?");
+~chatplayer("<p,neutral>Not yet, sir, but I'm working on it.");
+~chatnpc("<p,happy>Good show! That's the spirit.");
+if (inv_total(inv, slug2_crystal_ball) < 1 & inv_total(bank, slug2_crystal_ball) < 1) {
+    // Wiki Commorb v2: "Sir Tiffy will give the player a new one"; no transcript line, so no speech.
+    ~slug2_give_commorb;
+}
+@slug2_tiffy_end;
+
+[label,slug2_tiffy_start]
+~chatplayer("<p,neutral>Okay...");
+~chatplayer("<p,quiz>So when can I start doing missions for the Temple Knights, and get some better Temple Knight armour and weapons and stuff?");
+if (%seaslugquest ! ^seaslug_complete | stat_base(crafting) < 30 | stat_base(runecraft) < 30 | stat_base(slayer) < 30 | stat_base(thieving) < 30) {
+    // No source found: Tiffy's words to a player short of the requirements.
+    return;
+}
+def_int $accept = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($accept = 1) {
+    return;
+}
+~chatnpc("<p,neutral>Well, now that you are a White Knight we can process your application form correctly.");
+~chatplayer("<p,quiz>And how long will that take?");
+~chatnpc("<p,happy>Already done, old bean! The scales of justice never sleep.");
+~chatplayer("<p,neutral>Uh, right.");
+~chatnpc("<p,neutral>So then, dear <text_gender("boy", "gal")>; with that in mind, we have a mission for you.");
+~chatplayer("<p,happy>Really? Great!|Am I to be flung to some far off and exotic land to defeat some evil genius?");
+~chatnpc("<p,quiz>What? Ah, no actually. We're sending you to Ardougne.");
+~chatplayer("<p,quiz>Ardougne?");
+~chatnpc("<p,quiz>Hmm, what's happening in Ardougne?");
+~chatplayer("<p,neutral>I don't know, you were about to tell me.");
+~chatnpc("<p,neutral>No, no, no, nothing happening in Ardougne.|However, there is something going on in Witchaven, to the east of Ardougne.");
+~chatplayer("<p,quiz>Are you sure? I mean, you're not a little... senile, maybe?");
+~chatnpc("<p,happy>Haw, Haw, Haw, very funny old bean. I need you to report to Col O'Niall in Witchaven.|He's a retired Temple Knight, but his clearance is still active. He will be able to fill you in.");
+~chatnpc("<p,neutral>Remember to use the Temple Knight code phrase: 'In Falador, the geese fly backwards on Tuesdays'.");
+~chatplayer("<p,neutral>You know, I'm still not sure this isn't some giant wind up.");
+~chatnpc("<p,neutral>Nonsense, my <text_gender("man", "gal")>, we take our work very seriously. The fate of the world rests in our hands, don't you know.");
+~chatnpc("<p,neutral>Oh, I'll need to update your CommOrb with the new mission parameters.");
+%slug2_main = ^slug2_started;
+~send_quest_progress(^questlist_slug2, %slug2_main, ^slug2_complete);
+if (inv_total(inv, wanted_crystal_ball) > 0) {
+    inv_del(inv, wanted_crystal_ball, 1);
+    ~slug2_give_commorb;
+    ~mesbox("Sir Tiffy updates your CommOrb.");
+} else {
+    ~slug2_give_commorb;
+    ~mesbox("Sir Tiffy hands you a new CommOrb.");
+}
+@slug2_tiffy_end;
+
+[label,slug2_tiffy_end]
+~chatnpc("<p,quiz>Now, is there anything else I can do for you?");
+~chatplayer("<p,neutral>Well, see you around, Tiffy.");
+~chatnpc("<p,happy>Ta-ta for now, old bean!");
+
+[proc,slug2_give_commorb]
+if (inv_freespace(inv) < 1) {
+    obj_add(coord, slug2_crystal_ball, 1, 300);
+    return;
+}
+inv_add(inv, slug2_crystal_ball, 1);
+
+// The report after the Slug Prince (transcript, Talking to Sir Tiffy Cashien).
+[label,slug2_tiffy_report]
+~chatnpc("<p,neutral>Greetings, <displayname>. Anything to report?");
+~chatplayer("<p,shock>Sir Tiffy, it's all gone horribly wrong!");
+~chatnpc("<p,neutral>Nonsense, dear boy, it can't be as bad as all that.");
+~chatnpc("<p,neutral>Why don't you relax a little and tell Sir Tiffy what's wrong, hmm?");
+~chatplayer("<p,sad>The town of Witchaven has been overrun by mind controlling sea slugs!");
+~chatnpc("<p,quiz>Hmm, go on.");
+~chatplayer("<p,neutral>Well, the Mayor of the town was first, then brother Maledict, and finally Colonel O'Niall.");
+~chatnpc("<p,sad>Oh dear, that is a shame. Please go on.");
+~chatplayer("<p,neutral>Well, they tricked me into opening the prison that kept their Queen imprisoned.");
+~chatnpc("<p,shock>Ahh, the Mother Mallum. Dear-oh-dear, this isn't good news at all.");
+~chatplayer("<p,neutral>Well, it isn't all bad. I did manage to kill the Prince.");
+~chatnpc("<p,happy>Excellent! That should delay her plans somewhat. If she follows the same pattern as last time, the important figures of Gielinor will be her next targets.");
+~chatplayer("<p,shock>That cannot be allowed to happen!|What can we do about it?");
+~chatnpc("<p,neutral>I think we are going to have to increase our surveillance somewhat.");
+~chatnpc("<p,neutral>Seeing as you already have a familiarity with the sea slugs, I am going to place you personally in charge of this mission.");
+~chatplayer("<p,neutral>If you think I'm ready for it, Sir Tiffy.");
+~chatnpc("<p,happy>Of course you are, my boy.|Now you will need access to some of the more restricted resources of the Temple Knights.");
+~chatnpc("<p,happy>So with immediate effect, I am promoting you within the Temple Knights. Congratulations!");
+~chatnpc("<p,sad>I only wish it were under better circumstances.");
+~chatplayer("<p,happy>Wow! I am honoured.");
+~chatnpc("<p,happy>Tish, pashaw and nonsense. It's about time you were rewarded for your work.");
+~chatnpc("<p,neutral>Now, with this promotion comes some new responsibilities. In due time you will have access to the Temple Knight headquarters, but for now we need to collate our information and plan ahead.");
+~chatnpc("<p,neutral>Report back to me in a little while and I'll have some new tasks for you.");
+~chatplayer("<p,neutral>Yes sir, I'll keep my eyes open for any signs of sea slug infiltration.");
+~chatnpc("<p,neutral>Good lad. Oh and Colonel O'Niall has been placed on our disavowed list. He should be considered extremely dangerous and is to be killed on sight.");
+~chatplayer("<p,neutral>Right, no problem. Well, I'll see you soon.");
+~chatnpc("<p,happy>Ta ta, old bean.");
+queue(slug2_complete, 0, 0);
+
+// Reward: 1 quest point and 3500 Crafting, Runecrafting and Thieving xp (spec quests/sea_slug_2.toml
+// reward-reward-3, wiki rev 557440, 2011-05-07, whose Reward section the reward lines quote). The
+// cache lists obj slug2_quest_complete_dummy. The heading is the standard quest scroll's.
+[queue,slug2_complete]
+%slug2_main = ^slug2_complete;
+stat_advance(crafting, 35000);
+stat_advance(runecraft, 35000);
+stat_advance(thieving, 35000);
+session_log(^log_adventure, "Quest complete: The Slug Menace");
+~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace!", "1 Quest Point|3500 Crafting experience|3500 Runecrafting experience|3500 Thieving experience");

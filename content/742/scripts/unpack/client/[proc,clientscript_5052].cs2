@@ -1,7 +1,7 @@
 // 5052
-[proc,clientscript_5052](component $component0, int $int1)
+[proc,clientscript_5052](component $component0, boolean $boolean1)
 if (cc_find($component0, 3) = true) {
-    if ($int1 = 1) {
+    if ($boolean1 = true) {
         cc_dragpickup(0, calc(cc_getheight / 2));
     } else {
         cc_dragpickup(calc(cc_getwidth / 2), 0);

@@ -1,5 +1,5 @@
 // 2145
-[proc,script2145](stat $stat0, int $int1, int $int2)(string, any, int)
+[proc,script2145](stat $stat0, int $int1, int $int2)(string, int, int)
 def_struct $struct3 = enum(int, struct, enum_169, $int1);
 def_struct $struct4 = enum(int, struct, struct_param($struct3, param_61), $int2);
 def_int $int5 = stat_base($stat0);
@@ -96,3 +96,4 @@ if (struct_param($struct4, param_893) = $stat0 & $int5 = struct_param($struct4, 
     $string0, $int6, $int7 = ~script2146($stat0, $int1, $int5, $int2, struct_param($struct4, param_845));
     return($string0, $int6, $int7);
 }
+return("", -1, 0);

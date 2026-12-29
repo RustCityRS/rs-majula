@@ -1,0 +1,108 @@
+// The Giant Dwarf's stages: varbit giantdwarf_quest (bits 0-6 of varp 482, giantdwarf_main).
+// 2011's: cache 786 quest config 134 (masterquestvarpbit=giantdwarf_quest,5,50) fixes started at
+// 5 and complete at 50 (^giantdwarf_complete, general/configs/quest.constant).
+^giantdwarf_not_started = 0
+^giantdwarf_started = 5
+// No source found: our own stage value, between started (5) and complete (50): Blasidar's errands
+// are taken on. Later parts of the quest continue from here.
+^giantdwarf_errands = 10
+
+// 2011's: cache 786 npc 2142's multivar giantdwarf_model_state is a number the model's seven
+// forms count up through; read as bits: boots 1, torso 2, axe 4 (children 0-7).
+^giantdwarf_boots = 1
+^giantdwarf_torso = 2
+^giantdwarf_axe = 4
+
+// 2011's: the quest's requirements, 2011 wiki (oldid 557288).
+^giantdwarf_req_crafting = 12
+^giantdwarf_req_firemaking = 16
+^giantdwarf_req_magic = 33
+^giantdwarf_req_thieving = 14
+
+// No source found: the tiles and the camera of the grand entrance, and where the ride lands, are
+// ours, to be checked in the client. The entrance statue (loc dwarf_keldagrim_big_statue_entrance_to)
+// is at 2779,10162 (map l43_158); Veldaban is at 2826,10215; the city boatman at 2888,10227.
+^giantdwarf_cam_a_from = 0_43_158_14_36
+^giantdwarf_cam_a_from_height = 700
+^giantdwarf_cam_a_to = 0_43_158_27_50
+^giantdwarf_cam_a_to_height = 300
+^giantdwarf_cam_b_from = 0_43_158_18_44
+^giantdwarf_cam_b_from_height = 250
+^giantdwarf_cam_b_to = 0_43_158_27_50
+^giantdwarf_cam_b_to_height = 450
+^giantdwarf_veldaban_front = 0_44_159_10_37
+^giantdwarf_city_landing = 0_45_159_8_49
+^giantdwarf_fade_ticks = 1
+
+// Clothes fit for a king: bits of varp giantdwarf_clothes (2011's cache varp 2146, unused there;
+// the use and the layout are ours, no source found).
+^giantdwarf_clothes_librarian = 0
+^giantdwarf_clothes_asked = 1
+^giantdwarf_clothes_coal = 2
+^giantdwarf_clothes_logs = 3
+^giantdwarf_clothes_lit = 4
+// 2011 wiki (oldid 557288), Librarian trivia: the bookcase ladder takes a player carrying
+// less than 30 kg. The unit (grams) is assumed.
+^giantdwarf_clothes_max_weight = 30000
+^giantdwarf_clothes_price = 200
+
+// Boots fit for a king: more bits of varp giantdwarf_clothes (the layout is ours, no source found).
+^giantdwarf_clothes_saro = 5
+^giantdwarf_clothes_dromund = 6
+// No source found: how long Dromund looks at his tables, then faces away (ticks).
+^giantdwarf_dromund_turn = 10
+
+// An axe fit for a king: more bits of varp giantdwarf_clothes (the layout is ours, no source
+// found): Santri has lent the axe, the librarian sent the player to Reldo, Reldo told of the
+// Imcando, Thurgo asked for the bar, Thurgo mended the blade, the sapphires are set.
+^giantdwarf_axe_entrusted = 7
+^giantdwarf_axe_hugi = 8
+^giantdwarf_axe_reldo = 9
+^giantdwarf_axe_bar_asked = 10
+^giantdwarf_axe_sharpened = 11
+^giantdwarf_axe_sapphired = 12
+
+// Unsourced stage numbers (no player sees them), in the sourced order: Blasidar wants a head
+// (the companies' part), and a director has the player's support (the meeting comes next).
+^giantdwarf_head = 15
+^giantdwarf_supporting = 20
+
+// The companies, as giantdwarf_original_company and giantdwarf_current_company count them
+// (no source found for the numbering; ours). The Red Axe can't be joined.
+^giantdwarf_purple_pewter = 1
+^giantdwarf_yellow_fortune = 2
+^giantdwarf_blue_opal = 3
+^giantdwarf_green_gemstone = 4
+^giantdwarf_white_chisel = 5
+^giantdwarf_silver_cog = 6
+^giantdwarf_brown_engine = 7
+// Bits 13-27 of giantdwarf_clothes hold the company tasks (giantdwarf_companies.rs2; ours):
+// 13-16 company worked for, 17-19 secretary tasks done, 20-21 director's, 22-24 material,
+// 25-27 how many are asked (0: no task).
+
+// The Consortium meeting, on the palace's top floor (level 2, the dwarf_consortium_table locs at
+// 2878-2880,10197-10199).
+// STAND-IN: where 2011 stood the player and the cast, and its cameras; tiles round the table and
+// the statue (dwarf_stat_head_multi at 2878,10177) picked from the maps, to be checked in the client.
+^giantdwarf_meeting_table = 2_44_159_63_22
+^giantdwarf_meeting_player = 2_44_159_63_17
+^giantdwarf_meeting_veldaban = 2_45_159_0_17
+^giantdwarf_seat_purple = 2_44_159_61_25
+^giantdwarf_seat_blue = 2_44_159_63_25
+^giantdwarf_seat_yellow = 2_45_159_1_25
+^giantdwarf_seat_green = 2_44_159_61_19
+^giantdwarf_seat_white = 2_44_159_63_19
+^giantdwarf_seat_silver = 2_45_159_1_19
+^giantdwarf_seat_brown = 2_44_159_60_22
+^giantdwarf_seat_red = 2_45_159_2_22
+^giantdwarf_meeting_cam_from = 2_44_159_63_13
+^giantdwarf_meeting_cam_from_height = 800
+^giantdwarf_meeting_cam_to_height = 200
+^giantdwarf_statue_viewer = 0_44_159_56_6
+^giantdwarf_statue_cam_from = 0_44_159_54_7
+^giantdwarf_statue_cam_from_height = 900
+^giantdwarf_statue_cam_to = 0_44_159_62_1
+^giantdwarf_statue_cam_to_height = 600
+^giantdwarf_veldaban_return = 0_44_159_10_37
+// STAND-IN: how long 2011 held the view of the statue (ticks); long enough to see it.
+^giantdwarf_statue_view_ticks = 6

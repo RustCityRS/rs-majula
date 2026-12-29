@@ -10,6 +10,10 @@ mes("Nothing interesting happens.");
 if (last_useitem = rag_vinegar) {
     @rag_make_pot_vinegar;
 }
+// Missing My Mummy's restoring (quest_mom2/scripts/mom2_restore.rs2).
+if (last_useitem = grain & ~mom2_restoring = true) {
+    @mom2_make_pot_of_grain;
+}
 mes("Nothing interesting happens.");
 
 [label,rag_make_pot_vinegar]

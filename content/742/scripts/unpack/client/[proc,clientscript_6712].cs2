@@ -1,5 +1,5 @@
 // 6712
-[proc,clientscript_6712](int $int0)(any, int, int, int, int)
+[proc,clientscript_6712](int $int0)(int, int, int, int, int)
 if (%varclient_1928 = 0) {
     switch_int ($int0) {
         case 9891 :
@@ -23,3 +23,4 @@ if (%varclient_1928 = 0) {
             return(15759, 1, 0, calc(random(20) + 30), 150);
     }
 }
+return(-1, 0, 0, 0, 0);

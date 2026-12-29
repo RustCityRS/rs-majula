@@ -61,7 +61,7 @@ cc_create($component9, ^iftype_rectangle, if_getnextsubid($component9));
 cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
 cc_setfill(true);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 .cc_create($component9, ^iftype_rectangle, if_getnextsubid($component9));
 .cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
 .cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top);
@@ -82,7 +82,7 @@ if (fullscreen_modecount <= 0) {
     if (%selectedresolution < calc(fullscreen_modecount - 1)) {
         .cc_setcolour(0xff981f);
     } else {
-        .cc_setcolour(0xffffff);
+        .cc_setcolour(^white);
     }
     .cc_settext(~graphics_options_resolutions(%selectedresolution));
     .cc_create($component9, ^iftype_graphic, if_getnextsubid($component9));
@@ -106,7 +106,7 @@ def_int $int19 = 0;
 while ($int18 < calc(enum_getoutputcount(enum_201) + 2)) {
     if ($int18 < enum_getoutputcount(enum_201)) {
         $struct15 = enum(int, struct, enum_201, $int18);
-        if (testbit(struct_param($struct15, param_682), $int0) = 1) {
+        if (testbit(struct_param($struct15, param_682), $int0) = ^true) {
             $int14 = ~graphics_options_titlebox(struct_param($struct15, param_845), $int12, $int10, $component8);
             cc_create($component8, ^iftype_rectangle, if_getnextsubid($component8));
             cc_setsize($int13, 16, ^setsize_abs, ^setsize_abs);
@@ -116,7 +116,7 @@ while ($int18 < calc(enum_getoutputcount(enum_201) + 2)) {
                 cc_setposition(calc(224 - $int13), $int10, ^setpos_abs_left, ^setpos_abs_top);
             }
             cc_setfill(true);
-            cc_setcolour(0x000000);
+            cc_setcolour(^black);
             .cc_create($component8, ^iftype_rectangle, if_getnextsubid($component8));
             .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);
             .cc_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
@@ -140,7 +140,7 @@ while ($int18 < calc(enum_getoutputcount(enum_201) + 2)) {
                 if ($int17 < $int19) {
                     .cc_setcolour(0xff981f);
                 } else {
-                    .cc_setcolour(0xffffff);
+                    .cc_setcolour(^white);
                 }
                 .cc_settext(enum(int, string, $enum16, $int17));
                 .cc_create($component8, ^iftype_graphic, if_getnextsubid($component8));

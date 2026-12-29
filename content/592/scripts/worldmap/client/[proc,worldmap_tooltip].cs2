@@ -29,7 +29,7 @@ if (%tooltip_built = 0) {
     cc_create($component2, ^iftype_text, 2);
     cc_setsize(4, 6, ^setsize_minus, ^setsize_minus);
     cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     cc_settextfont(p12_full);
     cc_settext($string0);

@@ -1,6 +1,10 @@
 // 289's quests/quest_eadgar/scripts/eadgar_troll_chief_cook.rs2, line for line.
 /* Moved to the Eadgar's Ruse directory in 274 since this is Burntmeat's first quest-related appearance */
 [opnpc1,eadgar_troll_chief_cook]
+// My Arm's Big Adventure's Burntmeat, ahead of Eadgar's Ruse's (quest_my_arm).
+if (~my_arm_burntmeat_active = true) {
+    @my_arm_burntmeat;
+}
 @eadgar_talk_to_troll_cook;
 
 [opnpcu,eadgar_troll_chief_cook]

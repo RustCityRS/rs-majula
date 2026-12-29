@@ -1,0 +1,401 @@
+// Quiet Before the Swarm, the end of Korasi's memory and of the quest: the ghost knights' riddle,
+// the attack on the ship, the debrief at Temple Knight HQ and the news for Tyr. Lines are the
+// runescape.wiki transcript's ("Korasi's memory", "Back at HQ", "Finishing up").
+// No source found: the wording of the composed "Hear what they're assigned to" readback once
+// something is assigned (built from the hints' own phrases), the headers of the position and saw
+// menus, the pests' stats, how the deck and helm are staged, and what the reward scroll says.
+
+// ---- The riddle ----
+
+[proc,vkq1_enter_riddle]
+def_int $level = 0;
+def_int $x = 0;
+def_int $z = 0;
+region_create(4, 3, 3);
+region_setexitcoord(^vkq1_park);
+while ($level < 4) {
+    $x = 0;
+    while ($x < 3) {
+        $z = 0;
+        while ($z < 3) {
+            region_set($level, $x, $z, movecoord(^vkq1_riddle_src, calc($x * 8), $level, calc($z * 8)), 0);
+            $z = calc($z + 1);
+        }
+        $x = calc($x + 1);
+    }
+    $level = calc($level + 1);
+}
+// Nothing is assigned yet. Bits 15 and up of temp2 are the bridge's.
+%vkq1_ghost_pos1 = 0;
+%vkq1_ghost_pos2 = 0;
+%vkq1_ghost_pos3 = 0;
+%vkq1_ghost_pos4 = 0;
+%vkq1_ghost_pos5 = 0;
+%vkq1_ghost_think1 = 0;
+%vkq1_ghost_think2 = 0;
+%vkq1_ghost_think3 = 0;
+%vkq1_ghost_think4 = 0;
+%vkq1_ghost_think5 = 0;
+%vkq1_ghost_saw1 = 0;
+%vkq1_ghost_saw2 = 0;
+%vkq1_ghost_saw3 = 0;
+%vkq1_ghost_saw4 = 0;
+%vkq1_ghost_saw5 = 0;
+// The torcher of n66_86.jm2.
+npc_add(region_getcoord(0, 10, 9), vkq1_bridge_pest_torcher, 3000);
+p_telejump(region_getcoord(1, ^vkq1_riddle_player_x, ^vkq1_riddle_player_z));
+p_loaddelay;
+
+[oploc1,vkq1_matrix_instructor]
+~mesbox("Greetings.");
+def_int $choice = ~p_choice2("What do I need to do?", 1, "What's going on?", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>What do I need to do?");
+    ~mesbox("Each 'person' remembers a few facts. Listen to what they know, then assign each of them a place on the ship, what they were thinking about, and what they saw.");
+    ~mesbox("Only then will the truth be revealed.");
+    return;
+}
+~chatplayer("<p,quiz>What's going on?");
+~mesbox("You shepherded the memories here. Now you must untangle the memory.");
+
+// The knights: 1 Commodore, 2 Korasi, 3 Diana, 4 Bernard, 5 Ami (the vkq1_ghost_pos* multilocs'
+// own order).
+[oploc1,vkq1_ghost_hint_1]
+~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>The person on deck was thinking about fighting and she saw a seagull fly by. The person who saw clouds was at the helm.");
+@vkq1_ghost_menu(1);
+[oploc1,vkq1_ghost_hint_2]
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Bernard saw the seaweed while he was on watch in the crow's nest. He wasn't thinking about a promotion or his sister.");
+@vkq1_ghost_menu(2);
+[oploc1,vkq1_ghost_hint_3]
+~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>The person thinking about lunch wasn't in the hold. The person in the hold saw the pest.");
+@vkq1_ghost_menu(3);
+[oploc1,vkq1_ghost_hint_4]
+~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>Ami was thinking about her sister while she was working in the rigging. Her sister, Diana, wasn't in the hold or at the helm.");
+@vkq1_ghost_menu(4);
+[oploc1,vkq1_ghost_hint_5]
+~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.");
+@vkq1_ghost_menu(5);
+
+[oploc2,vkq1_ghost_hint_1]
+~vkq1_ghost_assign(1);
+[oploc2,vkq1_ghost_hint_2]
+~vkq1_ghost_assign(2);
+[oploc2,vkq1_ghost_hint_3]
+~vkq1_ghost_assign(3);
+[oploc2,vkq1_ghost_hint_4]
+~vkq1_ghost_assign(4);
+[oploc2,vkq1_ghost_hint_5]
+~vkq1_ghost_assign(5);
+
+[label,vkq1_ghost_menu](int $knight)
+def_int $choice = ~p_choice4_header("Hear the hint again.", 1, "Assign them to something.", 2, "Hear what they're assigned to.", 3, "Nothing.", 4, "What do you want to do?");
+if ($choice = 1) {
+    if ($knight = 1) {
+        ~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>The person on deck was thinking about fighting and she saw a seagull fly by. The person who saw clouds was at the helm.");
+    } else if ($knight = 2) {
+        ~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Bernard saw the seaweed while he was on watch in the crow's nest. He wasn't thinking about a promotion or his sister.");
+    } else if ($knight = 3) {
+        ~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>The person thinking about lunch wasn't in the hold. The person in the hold saw the pest.");
+    } else if ($knight = 4) {
+        ~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>Ami was thinking about her sister while she was working in the rigging. Her sister, Diana, wasn't in the hold or at the helm.");
+    } else {
+        ~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>The Commodore was thinking about Jessika. He didn't see the shark or the seagull and he wasn't in the hold.");
+    }
+    @vkq1_ghost_menu($knight);
+} else if ($choice = 2) {
+    ~vkq1_ghost_assign($knight);
+} else if ($choice = 3) {
+    ~vkq1_ghost_readback($knight);
+    ~vkq1_ghost_assign($knight);
+}
+
+[proc,vkq1_ghost_readback](int $knight)
+def_string $where = "nowhere";
+def_string $think = "nothing";
+def_string $saw = "nothing";
+if (%vkq1_ghost_pos1 = $knight) {
+    $where = "in the hold";
+} else if (%vkq1_ghost_pos2 = $knight) {
+    $where = "on deck";
+} else if (%vkq1_ghost_pos3 = $knight) {
+    $where = "at the helm";
+} else if (%vkq1_ghost_pos4 = $knight) {
+    $where = "in the rigging";
+} else if (%vkq1_ghost_pos5 = $knight) {
+    $where = "in the crow's nest";
+}
+def_int $t = ~vkq1_ghost_think($knight);
+if ($t = 1) {
+    $think = "lunch";
+} else if ($t = 2) {
+    $think = "Jessika";
+} else if ($t = 3) {
+    $think = "a promotion";
+} else if ($t = 4) {
+    $think = "my sister";
+} else if ($t = 5) {
+    $think = "fighting";
+}
+def_int $s = ~vkq1_ghost_saw($knight);
+if ($s = 1) {
+    $saw = "a seagull";
+} else if ($s = 2) {
+    $saw = "a shark";
+} else if ($s = 3) {
+    $saw = "clouds";
+} else if ($s = 4) {
+    $saw = "seaweed";
+} else if ($s = 5) {
+    $saw = "the pest";
+}
+if ($knight = 1) {
+    ~chatnpc_specific("Commodore", vkq1_combat_commodore, "<p,neutral>I am the Commodore. I was standing <$where>, thinking about <$think>. I saw <$saw>.");
+} else if ($knight = 2) {
+    ~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>I am Korasi. I was standing <$where>, thinking about <$think>. I saw <$saw>.");
+} else if ($knight = 3) {
+    ~chatnpc_specific("Diana", vkq1_combat_diana, "<p,neutral>I am Diana. I was standing <$where>, thinking about <$think>. I saw <$saw>.");
+} else if ($knight = 4) {
+    ~chatnpc_specific("Bernard", vkq1_combat_bernard, "<p,neutral>I am Bernard. I was standing <$where>, thinking about <$think>. I saw <$saw>.");
+} else {
+    ~chatnpc_specific("Ami", vkq1_combat_ami, "<p,neutral>I am Ami. I was standing <$where>, thinking about <$think>. I saw <$saw>.");
+}
+
+// One fact about a knight, then the riddle is checked.
+[proc,vkq1_ghost_assign](int $knight)
+def_int $what = ~p_choice4_header("Ship position", 1, "Thinking", 2, "Saw", 3, "Nothing", 4, "What do you want to assign?");
+if ($what = 4) {
+    return;
+}
+def_int $value;
+if ($what = 1) {
+    $value = ~p_choice5("Hold", 1, "Main deck", 2, "Helm", 3, "Rigging", 4, "Crow's nest", 5);
+    ~vkq1_ghost_place($knight, $value);
+} else if ($what = 2) {
+    $value = ~p_choice5_header("Lunch", 1, "Jessika", 2, "Promotion", 3, "Sister", 4, "Fighting", 5, "Set thinking to:");
+    ~vkq1_ghost_set_think($knight, $value);
+} else {
+    $value = ~p_choice5("Seagull", 1, "Shark", 2, "Clouds", 3, "Seaweed", 4, "Pest", 5);
+    ~vkq1_ghost_set_saw($knight, $value);
+}
+~vkq1_ghost_check;
+
+// The position varbits are by place (the multilocs show who stands there); a knight stands in one.
+[proc,vkq1_ghost_place](int $knight, int $place)
+if (%vkq1_ghost_pos1 = $knight) {
+    %vkq1_ghost_pos1 = 0;
+}
+if (%vkq1_ghost_pos2 = $knight) {
+    %vkq1_ghost_pos2 = 0;
+}
+if (%vkq1_ghost_pos3 = $knight) {
+    %vkq1_ghost_pos3 = 0;
+}
+if (%vkq1_ghost_pos4 = $knight) {
+    %vkq1_ghost_pos4 = 0;
+}
+if (%vkq1_ghost_pos5 = $knight) {
+    %vkq1_ghost_pos5 = 0;
+}
+if ($place = 1) {
+    %vkq1_ghost_pos1 = $knight;
+} else if ($place = 2) {
+    %vkq1_ghost_pos2 = $knight;
+} else if ($place = 3) {
+    %vkq1_ghost_pos3 = $knight;
+} else if ($place = 4) {
+    %vkq1_ghost_pos4 = $knight;
+} else {
+    %vkq1_ghost_pos5 = $knight;
+}
+
+// The thinking and saw varbits are by knight.
+[proc,vkq1_ghost_think](int $knight)(int)
+if ($knight = 1) {
+    return(%vkq1_ghost_think1);
+} else if ($knight = 2) {
+    return(%vkq1_ghost_think2);
+} else if ($knight = 3) {
+    return(%vkq1_ghost_think3);
+} else if ($knight = 4) {
+    return(%vkq1_ghost_think4);
+}
+return(%vkq1_ghost_think5);
+
+[proc,vkq1_ghost_saw](int $knight)(int)
+if ($knight = 1) {
+    return(%vkq1_ghost_saw1);
+} else if ($knight = 2) {
+    return(%vkq1_ghost_saw2);
+} else if ($knight = 3) {
+    return(%vkq1_ghost_saw3);
+} else if ($knight = 4) {
+    return(%vkq1_ghost_saw4);
+}
+return(%vkq1_ghost_saw5);
+
+[proc,vkq1_ghost_set_think](int $knight, int $value)
+if ($knight = 1) {
+    %vkq1_ghost_think1 = $value;
+} else if ($knight = 2) {
+    %vkq1_ghost_think2 = $value;
+} else if ($knight = 3) {
+    %vkq1_ghost_think3 = $value;
+} else if ($knight = 4) {
+    %vkq1_ghost_think4 = $value;
+} else {
+    %vkq1_ghost_think5 = $value;
+}
+
+[proc,vkq1_ghost_set_saw](int $knight, int $value)
+if ($knight = 1) {
+    %vkq1_ghost_saw1 = $value;
+} else if ($knight = 2) {
+    %vkq1_ghost_saw2 = $value;
+} else if ($knight = 3) {
+    %vkq1_ghost_saw3 = $value;
+} else if ($knight = 4) {
+    %vkq1_ghost_saw4 = $value;
+} else {
+    %vkq1_ghost_saw5 = $value;
+}
+
+// The one answer the five hints allow: Commodore helm, Korasi hold, Diana main deck, Bernard
+// crow's nest, Ami rigging.
+[proc,vkq1_ghost_check]
+if (%vkq1_ghost_pos1 ! 2 | %vkq1_ghost_pos2 ! 3 | %vkq1_ghost_pos3 ! 1 | %vkq1_ghost_pos4 ! 5 | %vkq1_ghost_pos5 ! 4) {
+    return;
+}
+if (%vkq1_ghost_think1 ! 2 | %vkq1_ghost_think2 ! 3 | %vkq1_ghost_think3 ! 5 | %vkq1_ghost_think4 ! 1 | %vkq1_ghost_think5 ! 4) {
+    return;
+}
+if (%vkq1_ghost_saw1 ! 3 | %vkq1_ghost_saw2 ! 5 | %vkq1_ghost_saw3 ! 1 | %vkq1_ghost_saw4 ! 4 | %vkq1_ghost_saw5 ! 2) {
+    return;
+}
+%vkq1_quest = ^vkq1_riddle_solved;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+// The last menu must not stay up while the ship loads.
+if_close;
+~vkq1_enter_ship;
+
+// ---- The attack ----
+
+// The memory of the attack at the player's stage: the hold, then the deck.
+[proc,vkq1_enter_ship]
+def_int $level = 0;
+def_int $x = 0;
+def_int $z = 0;
+region_create(4, 3, 2);
+region_setexitcoord(^vkq1_park);
+while ($level < 4) {
+    $x = 0;
+    while ($x < 3) {
+        $z = 0;
+        while ($z < 2) {
+            region_set($level, $x, $z, movecoord(^vkq1_ship_src, calc($x * 8), $level, calc($z * 8)), 0);
+            $z = calc($z + 1);
+        }
+        $x = calc($x + 1);
+    }
+    $level = calc($level + 1);
+}
+~music_unlock_play(music_Lortnoc_Tsep);
+if (%vkq1_quest >= ^vkq1_torcher_dead) {
+    npc_add(region_getcoord(1, ^vkq1_ship_shifter_x, ^vkq1_ship_shifter_z), vkq1_pest_shifter_korasis, 3000);
+    p_telejump(region_getcoord(1, ^vkq1_ship_deck_x, ^vkq1_ship_deck_z));
+    p_loaddelay;
+    return;
+}
+npc_add(region_getcoord(0, ^vkq1_ship_torcher_x, ^vkq1_ship_torcher_z), vkq1_pest_torcher_korasis, 3000);
+p_telejump(region_getcoord(0, ^vkq1_ship_hold_x, ^vkq1_ship_hold_z));
+p_loaddelay;
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,quiz>What's going on up there?");
+mes("A torcher appears in the hold.");
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,shock>What the...a pest?");
+
+[oploc1,vkq1_combat_ship_ladder]
+if (%vkq1_quest ! ^vkq1_torcher_dead | region_findbycoord(coord) = false) {
+    return;
+}
+npc_add(region_getcoord(1, ^vkq1_ship_shifter_x, ^vkq1_ship_shifter_z), vkq1_pest_shifter_korasis, 3000);
+p_telejump(region_getcoord(1, ^vkq1_ship_deck_x, ^vkq1_ship_deck_z));
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,shock>Commodore, they're all dead! Commodore?");
+
+[ai_queue3,vkq1_pest_torcher_korasis]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(vkq1_torcher_slain, 0, 0);
+}
+
+[queue,vkq1_torcher_slain]
+if (%vkq1_quest = ^vkq1_riddle_solved) {
+    %vkq1_quest = ^vkq1_torcher_dead;
+    ~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+}
+
+[ai_queue3,vkq1_pest_shifter_korasis]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(vkq1_shifter_slain, 0, 0);
+}
+
+[queue,vkq1_shifter_slain]
+if (%vkq1_quest ! ^vkq1_torcher_dead | region_findbycoord(coord) = false) {
+    return;
+}
+%vkq1_quest = ^vkq1_shifter_dead;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+npc_add(region_getcoord(2, ^vkq1_ship_commodore_x, ^vkq1_ship_helm_z), vkq1_combat_commodore, 100);
+npc_add(region_getcoord(2, ^vkq1_ship_mysterious_x, ^vkq1_ship_helm_z), vkq1_mysterious, 100);
+p_telejump(region_getcoord(2, ^vkq1_ship_helm_x, ^vkq1_ship_helm_z));
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,shock>Commodore!");
+~chatnpc_specific("Commodore Matthias", vkq1_combat_commodore, "<p,angry>Korasi! Get away. Get to shore, NOW!");
+~chatnpc_specific("Mysterious figure", vkq1_mysterious, "<p,angry>Die! Die!");
+~chatnpc_specific("Commodore Matthias", vkq1_combat_commodore, "<p,sad>Aaaauuugh!");
+~chatnpc_specific("Mysterious figure", vkq1_mysterious, "<p,angry>Your turn, girl. Good night, little knight...");
+~chatnpc_specific("Commodore Matthias", vkq1_combat_commodore, "<p,sad>Nooo...");
+mes("Commodore Matthias teleports Korasi away.");
+~vkq1_enter_hq;
+~vkq1_debrief;
+
+// Korasi cannot die in her own memory (wiki 2011).
+[proc,vkq1_in_memory_fight]()(boolean)
+if (%vkq1_quest < ^vkq1_riddle_solved | %vkq1_quest >= ^vkq1_shifter_dead) {
+    return(false);
+}
+if (npc_find(coord, vkq1_pest_torcher_korasis, 16, 0) = true) {
+    return(true);
+}
+return(npc_find(coord, vkq1_pest_shifter_korasis, 16, 0));
+
+[label,vkq1_memory_survive]
+%death = ^false;
+%life_points = calc(stat_base(hitpoints) * 10);
+clearqueue(player_death);
+
+// ---- Back at HQ ----
+
+[proc,vkq1_debrief]
+~chatplayer("<p,sad>Everyone's dead.");
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,sad>Yes. I remember now... The Commodore... We must carry on. There is a greater threat here than we thought.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,quiz>What happened?");
+~chatplayer("<p,sad>There was an attack on the ship. Pests managed to get there somehow and they killed all the knights. The Commodore was fighting...someone - I couldn't make out who. The Commodore was killed, but with his last breath he teleported Korasi away. That's how we found her at Port Sarim.");
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,neutral>Someone doesn't want the Void Knights to find that pest on the mainland.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>We mustn't act rashly. Korasi must return to the Void Knight Outpost and inform Captain Tyr... I mean, Commodore Tyr, of what has happened.");
+~chatnpc_specific("Korasi", vkq1_korasi_tkhq, "<p,sad>I don't know if I can face him just yet. <displayname>, would you do this for me? Please?");
+~chatplayer("<p,neutral>Of course, Korasi.");
+~chatnpc_specific("Sir Tiffy", vkq1_sirtiffy, "<p,neutral>Very well. Korasi, you will stay here and recover. The Temple Knights will quietly begin the hunt for the pest. Right now, this mysterious puppet master thinks he has the upper hand. We must do nothing to suggest otherwise.");
+%vkq1_quest = ^vkq1_debriefed;
+~send_quest_progress(^questlist_vkq1, %vkq1_quest, ^vkq1_complete);
+
+// ---- Telling Tyr ----
+
+[label,vkq1_finish]
+~chatplayer("<p,sad>Tyr, I must speak with you.");
+~chatnpc("<p,neutral>Very well, but you should address me as Captain.");
+~chatplayer("<p,sad>I'm afraid that may no longer be the case. I have some bad news...Commodore Matthias is dead. He died saving Korasi, so she could report to me and Sir Tiffy what had happened. There was a pest attack aboard the boat, but someone was controlling them, and Commodore Matthias was killed. I'm...I'm sorry.");
+~chatnpc("<p,sad>No, it can't... How could this have happened? Matthias...dead? Thank you for telling me, <displayname>. I'll work with Sir Tiffy to determine the best course of action. We'll get in touch with you when we're ready. I'd like to thank you for all the help you have shown the Void Knights.");
+%vkq1_quest = ^vkq1_complete;
+stat_advance(attack, 40000);
+stat_advance(strength, 49000);
+inv_add(inv, pest_seal_8, 1);
+~send_quest_complete2(^questlist_vkq1, pest_seal_8, 220, ^vkq1_questpoints, "You have completed Quiet Before the Swarm!", "4,000 Attack XP|4,900 Strength XP|Void seal");
