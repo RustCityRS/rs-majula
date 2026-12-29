@@ -1,0 +1,107 @@
+// Reporting to Veldaban, the Consortium meeting and the meeting's notes. Lines: the wiki's
+// transcript (The Giant Dwarf, oldid 8117858, sections "Reporting to Veldaban" and "The Meeting");
+// its curly apostrophes and ellipsis are written in ASCII. No source found: any chathead
+// expression (every line is neutral), and the Black Guard berserker of the cutscene (cache 786
+// npc 2231), who is left out.
+
+[label,giantdwarf_veldaban_report]
+def_string $company = ~giantdwarf_company_name(%giantdwarf_current_company);
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>What news from the Consortium, <displayname>?");
+~chatplayer("<p,neutral>I have told the director of the <$company> that I will support their bid to be put upon the statue.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Then perhaps they can finally end their impasse! Well, let's go to the meeting then!");
+~chatplayer("<p,neutral>What, now?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Yes, now! Are you ready?");
+def_int $ready = ~p_choice2("I'm ready.", 1, "No, I need more time.", 2);
+if ($ready = 2) {
+    ~chatplayer("<p,neutral>No, I need more time.");
+    return;
+}
+~chatplayer("<p,neutral>I'm ready.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>I do have to warn you, this meeting may take a while. Do you want to attend the meeting personally, or do you simply want the minutes of the meetings so you can read what happened afterwards?");
+def_int $attend = ~p_choice2("I want to attend, no matter how long it takes!", 1, "I do NOT want to attend, I don't have time to waste.", 2);
+if ($attend = 2) {
+    ~chatplayer("<p,neutral>I do NOT want to attend, I don't have time to waste.");
+    ~giantdwarf_complete;
+    return;
+}
+~chatplayer("<p,neutral>I want to attend, no matter how long it takes!");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Happy to hear that! Let's hurry then, I think the meeting is already starting!");
+@giantdwarf_meeting;
+
+// The meeting, on the palace's top floor, then a view of the rebuilt statue.
+[label,giantdwarf_meeting]
+def_string $company = ~giantdwarf_company_name(%giantdwarf_current_company);
+~giantdwarf_fade_out;
+~giantdwarf_cutscene_open;
+p_telejump(^giantdwarf_meeting_player);
+~giantdwarf_meeting_seat(dwarf_city_director_purple_pewter_cutscene, ^giantdwarf_seat_purple);
+~giantdwarf_meeting_seat(dwarf_city_director_blue_opal_cutscene, ^giantdwarf_seat_blue);
+~giantdwarf_meeting_seat(dwarf_city_director_yellow_fortune_cutscene, ^giantdwarf_seat_yellow);
+~giantdwarf_meeting_seat(dwarf_city_director_green_gemstone_cutscene, ^giantdwarf_seat_green);
+~giantdwarf_meeting_seat(dwarf_city_director_white_chisel_cutscene, ^giantdwarf_seat_white);
+~giantdwarf_meeting_seat(dwarf_city_director_silver_cog_cutscene, ^giantdwarf_seat_silver);
+~giantdwarf_meeting_seat(dwarf_city_director_brown_engine_cutscene, ^giantdwarf_seat_brown);
+~giantdwarf_meeting_seat(dwarf_city_director_red_axe_cutscene, ^giantdwarf_seat_red);
+~giantdwarf_meeting_seat(dwarf_city_black_guard_leader_cutscene, ^giantdwarf_meeting_veldaban);
+facesquare(^giantdwarf_meeting_table);
+cam_moveto(^giantdwarf_meeting_cam_from, ^giantdwarf_meeting_cam_from_height, 0, 100);
+cam_lookat(^giantdwarf_meeting_table, ^giantdwarf_meeting_cam_to_height, 0, 100);
+~giantdwarf_fade_in_under_chat;
+~chatnpc_specific("Brown Engine Director", dwarf_city_director_brown_engine_cutscene, "<p,neutral>Clearly it is I who is most suitable.");
+if_openoverlay(null);
+~chatnpc_specific("Yellow Fortune Director", dwarf_city_director_yellow_fortune_cutscene, "<p,neutral>A male? How preposterous!");
+~chatnpc_specific("Silver Cog Director", dwarf_city_director_silver_cog_cutscene, "<p,neutral>But the statue is clearly male! It can't have a female head!");
+~chatnpc_specific("Red Axe Director", dwarf_city_director_red_axe_cutscene, "<p,neutral>Enough of this, everyone! This bickering is pointless. The Red Axe is the largest and wealthiest mining company, we have all rights here!");
+~chatnpc_specific("White Chisel Director", dwarf_city_director_white_chisel_cutscene, "<p,neutral>The fact that The Red Axe does its accounting behind closed doors makes that claim quite dubious!");
+~chatnpc_specific("Blue Opal Director", dwarf_city_director_blue_opal_cutscene, "<p,neutral>We are not assembled here to squabble over accounting details or the economic state of the Consortium.");
+~chatnpc_specific("Green Gemstone Director", dwarf_city_director_green_gemstone_cutscene, "<p,neutral>Perhaps, then, we should choose a director for the statue at random?");
+~chatnpc_specific("Red Axe Director", dwarf_city_director_red_axe_cutscene, "<p,neutral>No! I will go on top of that statue! I proposed this in the first place!");
+~chatnpc_specific("Commander Veldaban", dwarf_city_black_guard_leader_cutscene, "<p,neutral>Veldaban, Commander of the Black Guard in Keldagrim, presenting himself to the Consortium with a guest.");
+~chatnpc_specific("Red Axe Director", dwarf_city_director_red_axe_cutscene, "<p,neutral>A human, at a Consortium meeting? What is this?");
+~chatnpc_specific("Commander Veldaban", dwarf_city_black_guard_leader_cutscene, "<p,neutral>This human helped to rebuild the statue. He has deserved this honour, surely?");
+~chatnpc_specific("Purple Pewter Director", dwarf_city_director_purple_pewter_cutscene, "<p,neutral>Well then... instead of flipping a coin, why don't we let the human decide?");
+~chatnpc_specific("Brown Engine Director", dwarf_city_director_brown_engine_cutscene, "<p,neutral>Amusing, I accept!");
+~chatnpc_specific("Red Axe Director", dwarf_city_director_red_axe_cutscene, "<p,neutral>This is outrageous! I'm warning you, The Red Axe will boycott the Trade Octagon!");
+~chatnpc_specific("Yellow Fortune Director", dwarf_city_director_yellow_fortune_cutscene, "<p,neutral>Stop your hollow threads and let the human speak.");
+~chatnpc_specific("Commander Veldaban", dwarf_city_black_guard_leader_cutscene, "<p,neutral>Well then, <displayname>, what is it going to be?");
+~chatplayer("<p,neutral>I choose... The <$company>!");
+~chatnpc_specific("Red Axe Director", dwarf_city_director_red_axe_cutscene, "<p,neutral>You'll regret this, all of you!");
+~giantdwarf_fade_out;
+~giantdwarf_meeting_leave(dwarf_city_director_purple_pewter_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_blue_opal_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_yellow_fortune_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_green_gemstone_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_white_chisel_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_silver_cog_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_brown_engine_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_director_red_axe_cutscene);
+~giantdwarf_meeting_leave(dwarf_city_black_guard_leader_cutscene);
+~mesbox("A little while later...");
+p_telejump(^giantdwarf_statue_viewer);
+cam_moveto(^giantdwarf_statue_cam_from, ^giantdwarf_statue_cam_from_height, 0, 100);
+cam_lookat(^giantdwarf_statue_cam_to, ^giantdwarf_statue_cam_to_height, 0, 100);
+~giantdwarf_fade_in;
+p_delay(^giantdwarf_statue_view_ticks);
+~giantdwarf_fade_out;
+p_telejump(^giantdwarf_veldaban_return);
+~giantdwarf_cutscene_close;
+~giantdwarf_fade_in;
+~giantdwarf_complete;
+
+// Adds one of the meeting's cast, held still; it goes by itself if the scene is cut short.
+[proc,giantdwarf_meeting_seat](npc $npc, coord $coord)
+npc_add($coord, $npc, 500);
+npc_setmode(playerface);
+
+[proc,giantdwarf_meeting_leave](npc $npc)
+if (npc_find(^giantdwarf_meeting_table, $npc, 10, ^vis_off) = true) {
+    npc_del;
+}
+
+// The meeting's notes, Read. Text: runescape.wiki, Meeting notes (oldid 4335973, 2011-05-29).
+// STAND-IN: the interface 2011 showed them in, the quest journal's scroll is used (the same
+// revision's page tells of scrolling down past the message).
+[opheld1,dwarf_meeting_notes1]
+def_string $company = ~giantdwarf_company_name(%giantdwarf_current_company);
+def_string $text = "In attendance:|Director of the Purple Pewter|Director of the Blue Opal|Director of the Yellow Fortune|Director of the Green Gemstone|Director of the White Chisel|Director of the Silver Cog|Director of the Brown Engine|Director of the Red Axe||Veldaban of the Black Guard (guest)|The human <displayname> (guest)||Summary:|Many suggestions were heard for whose head was to go on top of King Alvis' new statue, a change of plans proposed from the Director of the Red Axe. He suggested that as the most powerful company in Keldagrim, he should have the honour. This claim, however, cannot be entirely verified for accuracy. After much deliberations, it was proposed to pick a company director at random, but this met with fierce resistance from the Red Axe. At this point, Veldaban, Commander of the Black Guard in Keldagrim, joined the meeting and introduced the human <displayname>. It seemed appropriate that, instead of choosing a company at random, the human would decide. Thus the <$company> was suggested. Despite threats by the Red Axe to boycott the Trade Octagon, the motion was accepted.";
+~quest_journal("Consortium Meeting 43517", $text);

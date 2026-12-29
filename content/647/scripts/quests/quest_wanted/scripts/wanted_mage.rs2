@@ -10,9 +10,8 @@
 
 [label,wanted_mage_talk]
 if (%wanted_main < ^wanted_savant | %wanted_main = ^wanted_complete) {
-    // Not the quest: no source found for the mage's other talk.
-    ~mesbox("The mage is busy with his research and ignores you.");
-    return;
+    // Not the quest: his Enter the Abyss talk (quests/miniquest_abyss/scripts/abyss_mage.rs2).
+    @abyss_mage_varrock;
 }
 def_int $option = ~p_choice2("Solus Dellagar", 1, "Nothing", 2);
 if ($option = 2) {
@@ -77,3 +76,6 @@ if (%wanted_zammy_mage_hint = 1) {
     %wanted_zammy_mage_hint = 2;
     ~wanted_set_progress(^wanted_canifis);
 }
+// The Wilderness mage: the map spawns the multinpc npc_2257, and the engine binds an npc's
+// triggers to that spawned type, not to the one varplayer_492 shows.
+[opnpc1,npc_2257] @abyss_mage_wilderness;

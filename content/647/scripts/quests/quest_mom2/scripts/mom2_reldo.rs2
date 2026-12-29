@@ -1,0 +1,57 @@
+// Missing My Mummy: Reldo gives the Pharaoh Queen's scroll of praises for one of the Al Kharid
+// flyers. Lines are the runescape.wiki transcript's. The flyer comes from Ali the Leaflet Dropper,
+// "at the far northern part of Al Kharid".
+
+[label,mom2_reldo]
+~chatplayer("<p,quiz>I'd like to talk about a pyramid.");
+if (testbit(%varplayer_1417, ^mom2_got_scroll) = ^true) {
+    ~chatnpc("<p,quiz>How goes the matter of the mummy's personality?");
+    if (inv_total(inv, mom2_scroll_of_praises) = 0 & inv_total(bank, mom2_scroll_of_praises) = 0) {
+        ~chatplayer("<p,sad>I've lost the document you provided.");
+        ~chatnpc("<p,neutral>Luckily for you, I have obtained it once more through channels you need not be concerned with. Try not to mislay it again.");
+        inv_add(inv, mom2_scroll_of_praises, 1);
+    } else {
+        ~chatplayer("<p,neutral>I've made no progress since we last met, in fact.");
+        ~chatnpc("<p,neutral>I have important matters to deal with, try not to bother me with idle chit-chat.");
+    }
+    return;
+}
+~chatnpc("<p,neutral>I'm afraid I'm a busy man. I can't just answer general questions, you know.");
+if (testbit(%varplayer_1417, ^mom2_asked_reldo) = ^false) {
+    if (testbit(%varplayer_1417, ^mom2_asked_ali) = ^true) {
+        ~chatplayer("<p,neutral>Ah, but I have reason to believe that you know about certain documents from this pyramid, the ones that Ali Morrisane sold to you.");
+        ~chatnpc("<p,neutral>Oh, sorry, those documents and that pyramid, yes, yes.");
+    } else {
+        ~chatplayer("<p,neutral>I need information about the personality or name of the mummy inhabiting this pyramid - so it is quite specific information.");
+        ~chatnpc("<p,neutral>Oh, yes. I have been sold some documents recently by that rascal Ali Morrisane.");
+    }
+    ~chatplayer("<p,happy>Great, I need this information pretty desperately, could I have them, please?");
+    ~chatnpc("<p,neutral>It's not quite that easy - firstly explain what you need exactly.");
+    ~chatplayer("<p,neutral>Well, I need to know about the name or personality of the Pharaoh Queen who inhabits the pyramid, so I can reconstruct her from her separate parts.");
+    ~chatnpc("<p,happy>Well, that sounds fascinating and I'd love to help. The documents Ali Morrisane sold to me do indeed contain the information you seek.");
+    ~chatplayer("<p,quiz>What's the problem, then, you seem less than happy?");
+    ~chatnpc("<p,neutral>The documents appear to be a partial life history, which would go a long way to explaining the personality of this entity. If I can copy the document you can certainly have the original, but I need to be sure I am copying it correctly. In order to ensure that certain symbols are as they should be in my copies, I would require some other documents of the same period, in the same hand.");
+    ~chatplayer("<p,quiz>Would it matter if the documents were damaged? Ali mentioned that he made some into fliers, but he had the papyrus scraped clean first.");
+    %varplayer_1417 = setbit(%varplayer_1417, ^mom2_asked_reldo);
+}
+~chatnpc("<p,quiz>If you have one of those Al Kharidian flyers I can see what I can do in order to help with my studies. Do you happen to have one in your bags?");
+if (inv_total(inv, leaflet_dropper_flyer) = 0) {
+    ~chatplayer("<p,neutral>Sorry, not at the moment, but it's not so far to get one.");
+    ~chatnpc("<p,neutral>Quite so, I believe the flier lad plies his trade at the far northern part of Al Kharid, a mere stroll from here. I'll wait while you fetch one.");
+    return;
+}
+~chatplayer("<p,happy>I certainly do, feel free to take a look.");
+~chatnpc("<p,happy>Excellent, yes, this is certainly an example of a palimpsest.");
+~chatplayer("<p,quiz>A what?");
+~chatnpc("<p,neutral>A document where you can see several sets of writing on top of one another. Ali's cheap nature means the papyrus wasn't fully cleaned, so I can make out the writing below. This flier looks like it also contains a series of ritual praises for the Pharaoh Queen.");
+~chatplayer("<p,quiz>Is this good?");
+inv_del(inv, leaflet_dropper_flyer, 1);
+inv_add(inv, mom2_scroll_of_praises, 1);
+%varplayer_1417 = setbit(%varplayer_1417, ^mom2_got_scroll);
+~chatnpc("<p,happy>It is great, not only have I some additional script to work with, but my initial copies were accurate. You may take the original if it is of use to you, with my thanks.");
+~chatplayer("<p,happy>Many thanks, Reldo.");
+
+[opnpc3,ali_the_leaflet_dropper]
+if (inv_total(inv, leaflet_dropper_flyer) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, leaflet_dropper_flyer, 1);
+}

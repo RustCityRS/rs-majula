@@ -42,9 +42,9 @@ const LOG: (i32, u16, u16) = (2295, 2474, 3435);
 #[cfg(since_742)]
 const LOG: (i32, u16, u16) = (69526, 2474, 3435);
 /// The course's two pipes, east then west, each entered from the tile south.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const PIPES: [(i32, u16, u16); 2] = [(4058, 2487, 3431), (154, 2484, 3431)];
-#[cfg(all(since_647, before_742))]
+#[cfg(all(since_592, before_742))]
 const PIPES: [(i32, u16, u16); 2] = [(43543, 2487, 3431), (43544, 2483, 3431)];
 #[cfg(since_742)]
 const PIPES: [(i32, u16, u16); 2] = [(69377, 2487, 3431), (69378, 2483, 3431)];

@@ -1,0 +1,35 @@
+// The Port Sarim squire's ferry to the Void Knight Outpost ("Travelling to the Outpost" in the
+// runescape.wiki transcript of Quiet Before the Swarm). Cache npc squire_3801: Talk-to and Travel.
+// No source found: that squire_3801 is the Port Sarim squire, his spawn tile, the ferry's route
+// and sailing message (the trip is a plain teleport to ^vkq1_outpost), and the Pest Control
+// lander talk's "Wow, can I join?" and "Sorry, but I can't." branches (the transcript lists no
+// lines under them).
+[opnpc1,squire_3801]
+~chatnpc("<p,happy>Hi, how can I help you?");
+@vkq1_squire_menu;
+
+[opnpc3,squire_3801]
+@vkq1_squire_travel;
+
+[label,vkq1_squire_menu]
+def_int $option = ~p_choice4("Who are you?", 1, "Where does this ship go?", 2, "I'd like to go to your outpost.", 3, "I'm fine, thanks.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Who are you?");
+    ~chatnpc("<p,happy>I'm a Squire for the Void Knights.");
+    ~chatplayer("<p,quiz>The who?");
+    ~chatnpc("<p,happy>The Void Knights, they are great warriors of balance who do Guthix's work here in Gielinor.");
+    @vkq1_squire_menu;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>Where does this ship go?");
+    ~chatnpc("<p,neutral>To the Void Knight outpost. It's a small island just off Karamja.");
+    @vkq1_squire_menu;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>I'd like to go to your outpost.");
+    @vkq1_squire_travel;
+}
+~chatplayer("<p,neutral>I'm fine, thanks.");
+
+[label,vkq1_squire_travel]
+p_telejump(^vkq1_outpost);

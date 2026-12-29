@@ -1,0 +1,73 @@
+// The potion of magic essence (T, Fairy Nuff: "first you mix a vial of water with a base herb, in this
+// case a Star Flower ... Then we need to add the catalyst ingredient; a powdered Gorak's claw"). Herblore
+// 57 is the quest's requirement (S). V11/V09: the messages, three doses, 130 Herblore experience for the
+// potion. It can still be made after the quest (W, Gorak claws). Drinking it is not built: no potion but
+// antidragon is drunk yet (player/scripts/consumption/consume.rs2).
+
+[opheldu,fairytale2_flower_herbs]
+if (last_useitem = vial_water) {
+    @fairytale2_make_unf;
+}
+mes("Nothing interesting happens.");
+
+[label,fairytale2_make_unf]
+if (%fairy2_queencure_quest < ^fairytale2_potion_explained) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (stat(herblore) < ^fairytale2_req_herblore) {
+    ~mesbox("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to make this potion.");
+    return;
+}
+inv_del(inv, vial_water, 1);
+inv_del(inv, fairytale2_flower_herbs, 1);
+inv_add(inv, fairytale2_starflowervial, 1);
+mes("You put the star flower into the vial of water.");
+
+[opheldu,fairytale2_gorak_claws]
+if (last_useitem = pestle_and_mortar) {
+    if (%fairy2_queencure_quest < ^fairytale2_potion_explained) {
+        mes("Nothing interesting happens.");
+        return;
+    }
+    inv_del(inv, fairytale2_gorak_claws, 1);
+    inv_add(inv, fairytale2_ground_gorak_claws, 1);
+    mes("You grind the gorak claw into dust.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,fairytale2_starflowervial]
+if (last_useitem = fairytale2_ground_gorak_claws) {
+    @fairytale2_make_potion;
+}
+mes("Nothing interesting happens.");
+
+[opheldu,fairytale2_ground_gorak_claws]
+if (last_useitem = fairytale2_starflowervial) {
+    @fairytale2_make_potion;
+}
+mes("Nothing interesting happens.");
+
+[label,fairytale2_make_potion]
+if (stat(herblore) < ^fairytale2_req_herblore) {
+    ~mesbox("You need a Herblore level of at least <tostring(^fairytale2_req_herblore)> to make this potion.");
+    return;
+}
+inv_del(inv, fairytale2_starflowervial, 1);
+inv_del(inv, fairytale2_ground_gorak_claws, 1);
+inv_add(inv, 3dosemagicess, 1);
+stat_advance(herblore, ^fairytale2_potion_xp);
+mes("You mix the ground gorak claw into your potion.");
+
+
+// The Star Flower (cache 786 npc fairy2_starflower_fullgrown, op1 Pick). T (Cosmic Being):
+// "plants grow, flower and die in the space of minutes". No source for the pick animation or message.
+// STAND-IN: the flower's bloom tiles, respawn time and pick animation are unknown; no spawn or animation is made.
+[opnpc1,fairy2_starflower_fullgrown]
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, fairytale2_flower_herbs, 1);
+npc_del;

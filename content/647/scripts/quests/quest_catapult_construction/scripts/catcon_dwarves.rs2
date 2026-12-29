@@ -4,6 +4,13 @@
 // No source found: Rolad's and Thaki's lines at stages below the one the transcript talks about
 // (Rolad says only "Oh, hello...can I help you?").
 [opnpc1,dwarfrock_rolad]
+// Between a Rock... (quest_betweenarock/scripts/betweenarock_others.rs2): his book and its pages.
+if (%dwarfrock_quest = 20 & inv_total(inv, dwarf_rock_page1) > 0 & inv_total(inv, dwarf_rock_page2) > 0 & inv_total(inv, dwarf_rock_page3) > 0) {
+    @rolad_pages;
+}
+if (%dwarfrock_quest >= 10 & %dwarfrock_quest < 20) {
+    @betweenarock_rolad;
+}
 if (%catcon_main < ^catcon_schematics | %catcon_main >= ^catcon_repaired) {
     ~chatnpc("<p,neutral>Oh, hello...can I help you?");
     return;
