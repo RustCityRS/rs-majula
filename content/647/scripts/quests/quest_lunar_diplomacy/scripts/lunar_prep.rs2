@@ -317,20 +317,23 @@ if (%lunar_quest_main < ^lunar_staff_given) {
 }
 ~equip(last_slot);
 
-// The Suqah drops. Items are the ones the Oneiromancer, Meteora and Baba Yaga name; the rates are not sourced.
+// The Suqah drops (2011 Suqah page, rev 4281424): the hide and big bones every time, grimy guam and marrentill.
+// The tooth, herbs and tiara are not certain drops; their rates are not sourced.
 [label,lunar_suqka_drops]
 if (npc_findhero = ^false) {
     return;
 }
-// STAND-IN: Suqah drop rates, one in four (one in two for one of them).
+obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+obj_add(npc_coord, suqka_hide_untanned, 1, ^lootdrop_duration);
+// STAND-IN: the tooth, herb and tiara rates are not sourced (the page says "Common" for the herbs), one in four.
 if (random(4) = 0) {
     obj_add(npc_coord, suqka_tooth, 1, ^lootdrop_duration);
 }
-if (random(2) = 0) {
-    obj_add(npc_coord, suqka_hide_untanned, 1, ^lootdrop_duration);
+if (random(4) = 0) {
+    obj_add(npc_coord, unidentified_guam, 1, ^lootdrop_duration);
 }
 if (random(4) = 0) {
-    obj_add(npc_coord, guam_leaf, 1, ^lootdrop_duration);
+    obj_add(npc_coord, unidentified_marentill, 1, ^lootdrop_duration);
 }
 if (random(4) = 0) {
     obj_add(npc_coord, lunar_tiara, 1, ^lootdrop_duration);
@@ -378,6 +381,13 @@ if (stat(mining) < 60) {
     ~mesbox("You need a Mining level of 60 to mine this rock.");
     return;
 }
+// 2011 Lunar ore and Stalagmite pages (revs 4294410, 4300559): one ore at a time.
+if (inv_total(inv, quest_lunar_magic_ore) > 0) {
+    anim(null, 0);
+    mes("You already have some special ore - you don't need any more.");
+    return;
+}
+// STAND-IN: the full-inventory and success lines are the game's mining lines with "Lunar ore", no source.
 if (inv_freespace(inv) < 1) {
     anim(null, 0);
     ~mesbox("Your inventory is too full to hold any more Lunar ore.");

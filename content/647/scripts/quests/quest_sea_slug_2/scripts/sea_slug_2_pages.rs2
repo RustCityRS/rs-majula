@@ -62,6 +62,12 @@ if (inv_total(inv, slug2_page1) > 0) {
     mes("The desk is empty.");
     return;
 }
+// The pick can fail: youtube xT7Jmwo7MpM 7:40-7:49.
+// STAND-IN: how often, one search in ^slug2_desk_fail.
+if (random(^slug2_desk_fail) = 0) {
+    mes("You try and pick the lock on the drawer but fail.");
+    return;
+}
 mes("You open the locked drawer and find a page of Maledict's holy book.");
 if (inv_freespace(inv) < 1) {
     mes("However, you have no inventory space to store it.");

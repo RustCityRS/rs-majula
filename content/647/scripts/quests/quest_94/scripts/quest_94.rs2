@@ -100,13 +100,15 @@ mes("Nothing interesting happens.");
 // The second workshop's stairs, as the 647 map places them: the hatch comes down beside the
 // stairs on the main floor (level 2), the stairwell there goes down to the extractor room (level
 // 0), and the gantry stairs go up to the walkway that reaches the broken piping (level 3).
-// The arrival tiles are read off the map; no source gives them, except the stairwell's two (the
-// 2011 minimap of the play-test on PR #380: down to 1947,5159, back up to 1950,5158).
+// The arrival tiles are fitted from the minimap of recordings, three for each of the hatch, the
+// stairs and the stairwell: youtu.be/kayhqnFOiUs and youtu.be/EDvvHIqGpek (2011-08-22),
+// youtu.be/FP82LX1KvyE (2009-11-28), youtu.be/hv2rCofydXo (2008-09-09).
+// STAND-IN: the north-east gantry stairs' lower tile, which no recording shows.
 [oploc1,elem2_stairs_door_open]
-p_teleport(2_30_80_33_33);
+p_teleport(2_30_80_35_35);
 
 [oploc1,elem2_stairs1]
-p_teleport(0_42_154_31_33);
+p_teleport(0_42_154_32_36);
 
 [oploc1,elem2_stairs_door_open_no_hatch]
 p_teleport(0_30_80_27_39);
