@@ -143,12 +143,12 @@ fn op_loc(
 /// What an op shows: a short look first (an op that only writes to the chat must not idle the
 /// client out), then the boxes, taking `choices`.
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    let mut first: Vec<String> = Vec::new();
+    let mut first: Vec<(u32, String)> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..12 {
         engine.tick();
         let packets = client.packets();
-        first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        first.extend(settexts(&packets));
         chat.extend(
             HarnessClient::game_messages(&packets)
                 .into_iter()
@@ -162,13 +162,24 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
         messages: chat,
         ..Default::default()
     };
+    // A choice box the op itself opens is in that first look: answer it from there.
+    let answer = choices
+        .first()
+        .and_then(|w| first.iter().find(|(_, o)| o.trim().starts_with(w)))
+        .map(|&(com, _)| com);
+    t.texts = first.iter().map(|(_, text)| text.clone()).collect();
     if !first.is_empty() {
-        let more = converse(engine, client, choices, 400);
+        let more = match answer {
+            Some(com) => {
+                client.resume_pausebutton(com as i32, 0xFFFF);
+                shown(engine, client, &choices[1..])
+            }
+            None => converse(engine, client, choices, 400),
+        };
         assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-        first.extend(more.texts);
+        t.texts.extend(more.texts);
         t.messages.extend(more.messages);
     }
-    t.texts = first;
     t
 }
 
