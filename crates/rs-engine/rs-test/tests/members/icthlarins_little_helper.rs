@@ -44,7 +44,7 @@ fn ladder_leaves_the_burial_chamber() {
             engine.tick();
         }
         assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
-        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        let c = engine.harness_player(client.pid).expect("player gone").pathing.coord;
         assert_eq!((c.x(), c.z()), EXIT);
     });
 }
@@ -158,20 +158,21 @@ fn loc(engine: &Engine, name: &str) -> TypeId {
 fn slot_of(engine: &Engine, pid: Pid, name: &str) -> Option<u16> {
     let o = obj(engine, name);
     let inv = *engine.cache.invs.debugnames.get("inv").expect("inv");
-    let inv = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
+    let inv = engine.harness_player(pid).expect("player gone").invs.get(&inv)?;
     (0..28).find(|&s| inv.get(s).is_some_and(|i| i.obj == o))
 }
 
+/// Fill the backpack from the first slot; a player who has held nothing has no backpack yet.
 fn give(engine: &mut Engine, pid: Pid, items: &[(&str, u32)]) {
     let inv = *engine.cache.invs.debugnames.get("inv").expect("inv");
     for (slot, (name, count)) in items.iter().enumerate() {
         let o = obj(engine, name);
         engine
             .harness_player_mut(pid)
-            .unwrap()
+            .expect("player gone")
             .invs
-            .get_mut(&inv)
-            .unwrap()
+            .entry(inv)
+            .or_insert_with(|| rs_inv::Inventory::new(28))
             .set(slot as u16, o, *count);
     }
 }
@@ -180,18 +181,26 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     main_var(engine, client.pid) & 31
 }
 
+/// Where the walk is, so a failure names its step.
+fn note(engine: &Engine, client: &HarnessClient, step: &str) {
+    let at = here(engine, client);
+    let stage = stage(engine, client);
+    eprintln!("ics step: {step} at {at:?} stage {stage}");
+}
+
 /// Square-local tile as a world tile.
 fn at(sx: u16, sz: u16, x: u16, z: u16) -> (u16, u16) {
     (sx * 64 + x, sz * 64 + z)
 }
 
 fn here(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine.harness_player(client.pid).expect("player gone").pathing.coord;
     (c.x(), c.z())
 }
 
 /// A long journey the test may skip: land beside `(x, z)`.
 fn travel(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    note(engine, client, &format!("travel {x} {z}"));
     let (bx, bz) = rs_test::world::beside(0, x, z).unwrap_or((x, z));
     engine.harness_telejump(client.pid, bx, 0, bz);
     ticks(engine, 3);
@@ -199,12 +208,14 @@ fn travel(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
 }
 
 fn click_loc(engine: &mut Engine, client: &mut HarnessClient, op: u8, (x, z): (u16, u16), name: &str) {
+    note(engine, client, &format!("loc {name} op {op}"));
     let l = loc(engine, name);
     client.op_loc(op, x, z, l);
     ticks(engine, 16);
 }
 
 fn use_on_loc(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), name: &str, item: &str) {
+    note(engine, client, &format!("use {item} on {name}"));
     let l = loc(engine, name);
     let slot = slot_of(engine, client.pid, item).unwrap_or_else(|| panic!("not carrying {item}"));
     let o = obj(engine, item);
@@ -229,6 +240,7 @@ fn find_npc(engine: &Engine, name: &str, near: (u16, u16)) -> rs_util::Nid {
 }
 
 fn chat(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) {
+    note(engine, client, &format!("talk {npc}"));
     let nid = find_npc(engine, npc, here(engine, client));
     talk_to(client, nid);
     converse(engine, client, choices, 600);
@@ -237,6 +249,7 @@ fn chat(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
 
 /// Attack a guardian down to its last hitpoint until the stage moves on.
 fn kill(engine: &mut Engine, client: &mut HarnessClient, npc: &str, next: i32) {
+    note(engine, client, &format!("kill {npc}"));
     let nid = find_npc(engine, npc, here(engine, client));
     for _ in 0..20 {
         if stage(engine, client) == next {
@@ -254,6 +267,7 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, npc: &str, next: i32) {
 
 /// Solve interface 147 from the tiles as they lie: press the set of tiles that turns every clear one.
 fn solve_tiles(engine: &mut Engine, client: &mut HarnessClient) {
+    note(engine, client, "tiles");
     let tiles = (main_var(engine, client.pid) >> 6) & ALL_TILES;
     let turns = |i: i32| {
         let mut m = 0;
@@ -298,6 +312,7 @@ fn quest_plays_from_first_talk_to_reward() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("ics_full").expect("login");
         engine.tick();
+        eprintln!("ics step: logged in");
         // Items from elsewhere: the cat is Gertrude's Cat's, the salt the Slayer shop's (PR #396).
         give(
             engine,
@@ -320,6 +335,7 @@ fn quest_plays_from_first_talk_to_reward() {
         }
         engine.tick();
         let errors_before = counters::get(&COUNTERS.script_errors);
+        eprintln!("ics step: items given");
 
         travel(engine, &mut client, at(51, 44, 51, 33));
         chat(engine, &mut client, "ics_little_multi_wanderer", &["Ok I'll get your supplies."]);
