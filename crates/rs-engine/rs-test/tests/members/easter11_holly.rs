@@ -1257,7 +1257,7 @@ fn the_evil_holly_tree_says_what_2011_said() {
         );
         let tree = tree_id(engine, "eviltree_normal");
         client.packets();
-        op_loc3(&mut client, x, z, tree);
+        op_loc3(&mut client, x, z, tree.g2());
         let texts = converse(engine, &mut client, &[], 20).texts;
         assert_said(
             &texts,
