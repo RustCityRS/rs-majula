@@ -213,7 +213,11 @@ fn reading_the_list_shows_the_items() {
             .p2_alt1(0);
         client.send(ClientProt::IfButton1, &p.finish());
         let t = look(engine, &mut client);
-        assert!(t.said("Delphiniums (see Elstan near Falador)"), "{:?}", t.texts);
+        assert!(
+            t.said("Delphiniums (see Elstan near Falador)"),
+            "{:?}",
+            t.texts
+        );
         assert!(t.said("A statue of a king from outside Lumbridge Castle."));
         no_errors(engine);
     });
@@ -224,15 +228,40 @@ fn a_patch_before_the_start_belongs_to_the_palace() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "gar_patch", 25);
-        engine.harness_telejump(client.pid, 3224, 0, 3475);
-        settle(engine, &mut client, 3);
         let loc = id(engine, "loc", "garden_delphinium_patch");
-        client.op_loc(2, 3225, 3475, loc);
+        // The bed is walled in places, so take the first side that reaches one of its tiles.
+        let mut found = None;
+        for (patch, stand) in [
+            ((3227, 3474), (3228, 3474)),
+            ((3227, 3474), (3227, 3473)),
+            ((3227, 3476), (3228, 3476)),
+            ((3225, 3478), (3225, 3479)),
+            ((3225, 3475), (3224, 3475)),
+        ] {
+            engine.harness_telejump(client.pid, stand.0, 0, stand.1);
+            settle(engine, &mut client, 3);
+            client.op_loc(2, patch.0, patch.1, loc);
+            let t = converse(engine, &mut client, &[], 60);
+            if !t.messages.iter().any(|m| m == "I can't reach that!") {
+                found = Some((patch, t));
+                break;
+            }
+        }
+        let (patch, t) = found.expect("a delphinium patch can be reached");
+        assert!(
+            t.said("property of Varrock palace"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        client.op_loc(1, patch.0, patch.1, loc);
         let t = converse(engine, &mut client, &[], 60);
-        assert!(t.said("property of Varrock palace"), "{:?} {:?}", t.texts, t.messages);
-        client.op_loc(1, 3225, 3475, loc);
-        let t = converse(engine, &mut client, &[], 60);
-        assert!(t.said("doing with that patch"), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            t.said("doing with that patch"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         no_errors(engine);
     });
 }
