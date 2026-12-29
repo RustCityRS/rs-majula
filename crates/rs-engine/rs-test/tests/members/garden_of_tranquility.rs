@@ -61,7 +61,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-fn login(engine: &mut Engine, name: &str, farming: u8) -> HarnessClient {
+fn login(engine: &mut Engine, name: &str, farming: u16) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
