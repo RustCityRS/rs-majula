@@ -286,10 +286,12 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
-if (p_finduid(uid) = ^true) {
-    if (~ahoy_quest_active = ^true) {
-        %ahoy_killed_lobster = 1;
-    }
+// The killer may still be busy with the last swing: a queued script writes the kill when they are free.
+queue(ahoy_lobster_died, 0, 0);
+
+[queue,ahoy_lobster_died]
+if (~ahoy_quest_active = ^true) {
+    %ahoy_killed_lobster = 1;
 }
 
 // ---- The scraps ----

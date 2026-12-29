@@ -2141,7 +2141,8 @@ fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
     };
     assert!(lobster(engine).is_some(), "no lobster, told {opened:?}");
     let mut told = Vec::new();
-    for _ in 0..20 {
+    // Under the npc's 300 ticks, so a lobster gone by now was killed, not despawned.
+    for _ in 0..12 {
         let Some((nid, _)) = lobster(engine) else {
             break;
         };
@@ -2168,7 +2169,8 @@ fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
     assert_eq!(
         held(engine, c, "ahoy_map_scrap_3"),
         1,
-        "third scrap, told {told:?}"
+        "third scrap, told {told:?}, attack xp {}",
+        engine.harness_player(c.pid).unwrap().stats.xp[0]
     );
 }
 
