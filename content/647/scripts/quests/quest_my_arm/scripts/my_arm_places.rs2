@@ -1,0 +1,192 @@
+// Barnaby, Murcaily, the cauldron, the book, the soil: the quest's other doers.
+
+// Death Plateau's cauldron holds the goutweedy lump. The search line is ours (no source).
+[oploc1,death_troll_cauldron]
+if (%myarm = ^my_arm_fetch_lump) {
+    if (inv_freespace(inv) = 0) {
+        ~mesbox("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, myarm_lump, 1);
+    ~my_arm_set(^my_arm_has_lump);
+    ~objbox(myarm_lump, "You find a goutweedy lump in the cauldron.", 200, 0, calc(^objbox_height / 4));
+    return;
+}
+~mesbox("You search the cauldron but find nothing of interest.");
+
+// The book is read in silence; the text is not sourced.
+[opheld1,myarm_book]
+if (%myarm = ^my_arm_has_book) {
+    ~my_arm_set(^my_arm_read_book);
+}
+~mesbox("You read Farmer Gricoller's Farming Manual.");
+
+// Soil preparation on the roof's patch: a spade, three buckets of camel dung, seven of supercompost.
+// Lines: transcript oldid 10631322, "Attempting to prepare the soil without a spade", "...normal or
+// ultra compost", "Adding enough compost to the soil". The order of the checks is ours.
+[oplocu,myarm_fakefarmingpatch]
+def_obj $item = last_useitem;
+if (%myarm != ^my_arm_soil_told & %myarm != ^my_arm_soil_done) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($item = bucket_compost) {
+    ~chatplayer("<p,neutral>Unfortunately the book definitely said SUPERcompost.");
+    return;
+}
+if ($item != feud_camel_pooh_bucket & $item != bucket_supercompost) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (($item = feud_camel_pooh_bucket & %myarm_dung >= ^my_arm_dung_needed) | ($item = bucket_supercompost & %myarm_supercompost >= ^my_arm_compost_needed)) {
+    ~chatplayer("<p,angry>My Arm can tend the patch himself. I'm not growing the goutweed for him.");
+    return;
+}
+if (inv_total(inv, spade) = 0) {
+    if ($item = bucket_supercompost) {
+        ~chatplayer("<p,neutral>I need a spade to dig the supercompost in properly.");
+    } else {
+        ~chatplayer("<p,angry>I'm not mixing dung into the soil with my hands! I need a spade to dig it in properly.");
+    }
+    return;
+}
+inv_del(inv, $item, 1);
+inv_add(inv, bucket_empty, 1);
+if ($item = feud_camel_pooh_bucket) {
+    %myarm_dung = calc(%myarm_dung + 1);
+    if (%myarm_dung >= ^my_arm_dung_needed) {
+        ~chatplayer("<p,happy>Phew - that's enough dung.");
+    }
+} else {
+    %myarm_supercompost = calc(%myarm_supercompost + 1);
+    if (%myarm_supercompost >= ^my_arm_compost_needed) {
+        ~chatplayer("<p,happy>Great, that's enough supercompost.");
+    }
+}
+if (%myarm_dung >= ^my_arm_dung_needed & %myarm_supercompost >= ^my_arm_compost_needed) {
+    ~my_arm_patch_state(^my_arm_patch_soil_half);
+    ~my_arm_set(^my_arm_soil_done);
+}
+
+// Captain Barnaby of the quest (a multi npc shown only while %myarm_barnabyswap is 1).
+[opnpc1,myarm_barnaby]
+if (%myarm = ^my_arm_at_dock) {
+    @my_arm_barnaby_out;
+}
+~displaymessage(^dm_default);
+
+[label,my_arm_barnaby_out]
+~chatnpc("<p,shock>What in the world is that THING?");
+~chatplayer("<p,neutral>That is My Arm. We'd like to go to Karamja.");
+~chatnpc("<p,quiz>This is your what?");
+~chatplayer("<p,neutral>He's a troll. His name is My Arm.");
+~my_arm_say("<p,neutral>Yup, My Arm.");
+~chatnpc("<p,quiz>Whose arm?");
+~chatplayer("<p,neutral>Never mind that now, we just want to go to Karamja. Can you take us?");
+~my_arm_say("<p,neutral>It was my dad's arm.");
+~chatnpc("<p,quiz>What about your dad's arm?");
+~my_arm_say("<p,neutral>My Arm tried to eat it.");
+~chatnpc("<p,quiz>Your arm did what?");
+~chatplayer("<p,quiz>Will you take us to Karamja?");
+~chatnpc("<p,neutral>I don't think I want the mad troll.");
+~chatnpc("<p,neutral>Or his arm.");
+~chatplayer("<p,angry>Either you can take us to Karamja, or you can discuss it with My Arm.");
+~chatnpc("<p,sad>Oh no, not your arm too...");
+~chatplayer("<p,quiz>So you'll take us?");
+~chatnpc("<p,neutral>Alright, just get the arm thing onto the ship.");
+~mesbox("The player and My Arm walk onto the ship.");
+%myarm_barnabyswap = 0;
+@my_arm_ship;
+
+// The ship to Karamja: a cutscene of talk, then My Arm is gone at Brimhaven.
+[label,my_arm_ship]
+p_telejump(^my_arm_ship_coord);
+~my_arm_say("<p,sad>Urrrgh.");
+~chatplayer("<p,quiz>What?");
+~my_arm_say("<p,sad>My Arm not liking dis.");
+~chatplayer("<p,quiz>What's wrong with your ar... What's wrong with you?");
+~my_arm_say("<p,quiz>You ever hear stories of troll sailors or troll pirates?");
+~chatplayer("<p,quiz>Um... can't think of any just now.");
+~my_arm_say("<p,neutral>Dat 'cos trolls don't like da sea. We kinda sink.");
+~chatplayer("<p,quiz>Aren't there... river trolls and sea trolls and things? They seem happy enough in the sea.");
+~my_arm_say("<p,neutral>Them not proper trolls. Proper trolls live in mountains.");
+~chatplayer("<p,shock>But they look just like land trolls!");
+~my_arm_say("<p,angry>We trolls. Them not trolls. 'Nuff said.");
+~chatplayer("<p,angry>Oh, please yourself!");
+~my_arm_say("<p,quiz>Are we dere yet?");
+~chatplayer("<p,angry>No! Look - no land.");
+~my_arm_say("<p,quiz>How 'bout now?");
+~chatplayer("<p,angry>Still. No. Land.");
+~my_arm_say("<p,quiz>You gettin' angry with My Arm, huh?");
+~chatplayer("<p,neutral>No, no.");
+~my_arm_say("<p,quiz>Is it 'cos I is thick?");
+~chatplayer("<p,neutral>I'm not angry with you.");
+~my_arm_say("<p,neutral>Oh, right.");
+~my_arm_say("<p,quiz>Are we dere now?");
+p_telejump(^my_arm_brimhaven_coord);
+npc_add(movecoord(coord, 1, 0, 0), myarm_multi_brimhaven, 100);
+~my_arm_set(^my_arm_at_brimhaven);
+%myarm_barnabyswap = 0;
+@my_arm_talk_brimhaven;
+
+// Murcaily: before and after My Arm has been talked to in the village.
+[opnpc1,tbwcu_murcaily_multinpc]
+if (%myarm < ^my_arm_in_village | %myarm >= ^my_arm_complete) {
+    ~displaymessage(^dm_default);
+}
+~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>Is there anything I can do for you, Bwana?");
+if (%myarm = ^my_arm_in_village) {
+    ~chatplayer("<p,quiz>Have you seen My Arm around here?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>Umm... Bwana... I can see both of them. They are attached to your shoulders, yes?");
+    ~chatplayer("<p,shock>What? Oh, forget I said that! Have you seen a troll around here?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>I do not know what one of those is, Bwana, but I am sure there are none in our village.");
+    ~chatplayer("<p,angry>Dratted creature - where can he be? He was meant to be coming here.");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Well, Bwana, when I am looking for someone, I find it helps to think about where they may be. If your friend was travelling this way, he is surely between here and the place where you last saw him.");
+    ~chatplayer("<p,neutral>Let's see... I saw him in Brimhaven, but he ran off. He was coming this way to your village.");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Then perhaps you should look for your friend along the route to Brimhaven.");
+    ~chatplayer("<p,happy>Thanks!");
+    return;
+}
+if (%myarm = ^my_arm_asked_murcaily) {
+    ~chatplayer("<p,neutral>A troll called My Arm wants a favour from you. He wants to grow goutweed and he thinks you can help.");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>What's a troll? And what was that about your arm, Bwana?");
+    ~chatplayer("<p,neutral>I really don't want to discuss it. Can you help this creature grow goutweed?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>Goutweed? People grow it in farming patches all the time. Have you tried planting a gout tuber in your patch?");
+    ~chatplayer("<p,angry>No, the silly troll won't listen. He had me bring him all the way down from the mountains to ask you about it.");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>You want to grow it in the mountains, Bwana? That might be more difficult. Gout tubers only grow well in warm places with plenty of sun.");
+    ~chatplayer("<p,quiz>You mean we aren't going to be able to grow it in the mountains?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>No, not with a normal gout tuber. Those just won't survive the conditions. You'll need a special hardy gout tuber.");
+    ~chatplayer("<p,neutral>Oh, wonderful. Can you give me some of those, please?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Oh no, Bwana. Those are far too valuable to give away.");
+    ~chatplayer("<p,quiz>You owe me a bit of favour for the work I've been doing around the village. Are you sure you can't let me have some hardy gout tubers for the troll?");
+    ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,quiz>Oh, I hadn't thought of that...");
+    if (%favour_percentage < ^my_arm_favour_needed) {
+        ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,sad>No, Bwana, I'm very sorry, but you'll need to do a bit more work for us before we'll be able to spare you any hardy gout tubers.");
+        ~chatplayer("<p,quiz>Roughly how much more favour do I need?");
+        ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Let me see... I think if you get it up to 60 percent, I'd be able to let you have a hardy gout tuber for your friend.");
+        ~chatplayer("<p,quiz>I don't suppose you'd accept trading sticks instead?");
+        ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Sorry, Bwana, but I don't need those. I get plenty of trading sticks from all the people wanting to use my hardwood grove. Hardy gout tubers are too precious to be bought like that.");
+        ~my_arm_set(^my_arm_hardy_asked);
+        return;
+    }
+    @my_arm_murcaily_give;
+}
+if (%myarm = ^my_arm_hardy_asked) {
+    ~chatplayer("<p,quiz>I was asking you about hardy goutweed...");
+    if (%favour_percentage < ^my_arm_favour_needed) {
+        ~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>Yes, Bwana, I remember. You wanted a hardy gout tuber so your friend could grow goutweed on his mountain. But you only have <tostring(%favour_percentage)> percent favour in our village. Come back to me with at least 60 percent favour and I will let you have what you need.");
+        ~chatplayer("<p,neutral>Fair enough.");
+        return;
+    }
+    @my_arm_murcaily_give;
+}
+~displaymessage(^dm_default);
+
+[label,my_arm_murcaily_give]
+~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,happy>Yes, Bwana, I remember. We owe you big-time for the work you done in Tai Bwo Wannai Village, so I can let you have a hardy gout tuber for your friend to grow on his mountain.");
+~chatplayer("<p,quiz>So this hardy tuber will grow like any other herb seed?");
+~chatnpc_specific("Murcaily", tbwcu_murcaily, "<p,neutral>It grows much faster than any other I have seen, Bwana. But remember, although it is hardy enough to grow in the cold mountain lands, it may still become diseased.");
+inv_add(inv, myarm_hardytubers, 1);
+~objbox(myarm_hardytubers, "Murcaily has given you a hardy gout tuber.", 200, 0, calc(^objbox_height / 4));
+// "Da Rumble in Da Jungle!": the cutscene's camera is not built; My Arm's talk follows.
+~my_arm_set(^my_arm_rumbled);

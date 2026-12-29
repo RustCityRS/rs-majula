@@ -1,0 +1,43 @@
+// The Path of Glouphrie's journal. No 2011 source for the journal text was found; the lines are the
+// quest-log lines of the wiki transcript (Transcript:The Path of Glouphrie, oldid 6944735).
+[label,questlist_pog]
+def_string $x;
+if (%pog_main = ^pog_not_started) {
+    $x = append($x, "@dbl@I can start this quest by talking to @dre@King Bolren@dbl@ in the @dre@Tree Gnome Village@dbl@.|");
+    $x = append($x, "@dbl@I must have completed @dre@The Grand Tree@dbl@, @dre@Waterfall Quest@dbl@ and @dre@The Eyes of Glouphrie@dbl@.|");
+    $x = append($x, "@dbl@I need @dre@45 Agility@dbl@, @dre@47 Ranged@dbl@, @dre@60 Strength@dbl@, @dre@56 Slayer@dbl@ and @dre@56 Thieving@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I told King Bolren his pet is an evil watcher.|");
+if (%pog_main = ^pog_started) {
+    $x = append($x, "@dbl@I should look for an anti-illusion device. @dre@Golrie@dbl@ may keep old elven artefacts.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I spoke to Golrie about anti-illusion devices.|");
+if (%pog_main = ^pog_golrie_told) {
+    $x = append($x, "@dbl@I should enter the storehouse and fix @dre@Yewnock's device@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I fixed Yewnock's device and unmasked the creature.|");
+if (%pog_main = ^pog_device_fixed) {
+    $x = append($x, "@dbl@I should kill the creature and speak to @dre@King Bolren@dbl@ again.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I killed the creature.|");
+if (%pog_main = ^pog_watcher_dead) {
+    $x = append($x, "@dbl@I should speak to @dre@King Bolren@dbl@ again.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@King Bolren told me to ask Gianne jnr. about Longramble.|");
+if (%pog_main = ^pog_gianne) {
+    $x = append($x, "@dbl@I should speak to @dre@Aluft Gianne jnr.@dbl@ about @dre@Longramble the explorer@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@red@QUEST COMPLETE!");
+~quest_journal("The Path of Glouphrie", $x);

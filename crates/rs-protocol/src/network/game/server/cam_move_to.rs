@@ -12,14 +12,14 @@ pub struct CamMoveTo {
     pub height: u16,
     pub rate: u8,
     pub rate2: u8,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
 impl ServerProtMessage for CamMoveTo {
     #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         buf.p2(self.verify);
         buf.p1(self.x);
         buf.p1(self.z);
@@ -54,7 +54,7 @@ impl ServerProtMessage for CamMoveTo {
             + size_of_val(&self.height)
             + size_of_val(&self.rate)
             + size_of_val(&self.rate2);
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         let size = size + size_of_val(&self.verify);
         size
     }

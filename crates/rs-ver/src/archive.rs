@@ -58,9 +58,9 @@ pub const QUICKCHAT_GLOBAL: u8 = 25;
 pub const MATERIALS: u8 = 26;
 #[cfg(since_530)]
 pub const PARTICLES: u8 = 27;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const DEFAULTS: u8 = 28;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const BILLBOARDS: u8 = 29;
 #[cfg(since_647)]
 pub const DLLS: u8 = 30;
@@ -121,17 +121,17 @@ pub const CONFIG_GROUP_STRUCT: u32 = 26;
 pub const CONFIG_GROUP_LIGHT: u32 = 31;
 #[cfg(since_530)]
 pub const CONFIG_GROUP_BAS: u32 = 32;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const CONFIG_GROUP_CURSOR: u32 = 33;
 #[cfg(since_530)]
 pub const CONFIG_GROUP_MSI: u32 = 34;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const CONFIG_GROUP_QUEST: u32 = 35;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const CONFIG_GROUP_MEL: u32 = 36;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const CONFIG_GROUP_DBTABLE: u32 = 40;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const CONFIG_GROUP_DBROW: u32 = 41;
 #[cfg(since_647)]
 pub const CONFIG_GROUP_CONTROLLER: u32 = 42;

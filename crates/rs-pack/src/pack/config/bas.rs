@@ -22,17 +22,17 @@ fn anim_code(key: &str) -> Option<u8> {
         "walkanim_r" => 42,
         "unknown43" => 43,
         "unknown44" => 44,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "crawlturn_l" => 46,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "crawlturn_r" => 47,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "runturn_l" => 48,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "runturn_r" => 49,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "walkturn_l" => 50,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "walkturn_r" => 51,
         _ => return None,
     })
@@ -50,7 +50,7 @@ pub fn pack_bases(
         &registry.bas,
         constants,
         |client, _, props| {
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let mut wrote_random = false;
             for (key, value) in props {
                 if let Some(code) = anim_code(key) {
@@ -92,7 +92,7 @@ pub fn pack_bases(
                     }
 
                     // 28
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "unknown28" => {
                         let values: Vec<u8> = value
                             .split(',')
@@ -165,7 +165,7 @@ pub fn pack_bases(
                     }),
 
                     // 52
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "randomreadyanim" => {
                         if !wrote_random {
                             wrote_random = true;
@@ -186,11 +186,11 @@ pub fn pack_bases(
                     }
 
                     // 53
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "unknown53" => client.p1(53),
 
                     // 54
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "hillrotatelimit" => {
                         let [a, b] = parse_numbers::<u8, 2>(value);
                         client.p1(54);
@@ -199,7 +199,7 @@ pub fn pack_bases(
                     }
 
                     // 55
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "unknown55" => {
                         let [slot, v] = parse_numbers::<u16, 2>(value);
                         client.p1(55);
@@ -208,7 +208,7 @@ pub fn pack_bases(
                     }
 
                     // 56
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "slotoffset" => {
                         let [slot, x, y, z] = parse_numbers::<i32, 4>(value);
                         client.p1(56);

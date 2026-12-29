@@ -4,15 +4,15 @@ use crate::pack::incremental::{
     self, Hash, Key, LOBBY_COMMANDS, Stage, dir_key, files_under, game_files_under,
 };
 use crate::pack::names::{AssetNames, archive_name};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::pack::other::wma;
 use crate::pack::other::{asset, material};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::pack::pack::collect_config_files;
 use crate::pack::pack_dir::PrivatePack;
 use crate::pack::pack_registry::PackFile;
 use anyhow::Result;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use anyhow::{Context, ensure};
 use rayon::prelude::*;
 use rs_crypto::whirlpool;
@@ -286,7 +286,7 @@ const SIMPLE_ARCHIVES: &[u8] = &[
     archive::INSTRUMENTS,
     archive::WORLDMAP,
     archive::MATERIALS,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     archive::DEFAULTS,
     #[cfg(since_647)]
     archive::DLLS,
@@ -318,7 +318,7 @@ pub fn raw_extension(aid: u8) -> Option<&'static str> {
 }
 
 /// The groups the `.wma` configs make: every map's details, and its elements.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn pack_world_maps(
     scripts_dir: &Path,
     pack_dir: &Path,
@@ -487,17 +487,17 @@ pub fn pack_asset_archives(
             // A world map's sources name the squares it packs, so the archive
             // is one unit over every file it could read.
             let mut prepared = if aid == archive::WORLDMAP {
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 let scripts = content_dir.join("scripts");
                 let sources = files_under(slice::from_ref(&dir));
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 let sources = [sources, collect_config_files(&scripts, wma::KIND)].concat();
                 stage.unit_groups(names, 0, &sources, |names| {
                     let groups = group_files
                         .par_iter()
                         .map(|(gid, path)| build(*gid, path, names))
                         .collect::<Result<Vec<_>>>()?;
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     let groups: Vec<_> = groups
                         .into_iter()
                         .chain(pack_world_maps(&scripts, pack_dir, names, versions)?)

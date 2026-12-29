@@ -168,8 +168,8 @@ if ($int3 = 0) {
         cc_setposition(calc($int23 - $int30), $int24, ^setpos_abs_right, ^setpos_abs_top);
         cc_setsize(calc($int30 * 3), $int31, ^setsize_abs, ^setsize_abs);
         cc_setop(1, $string2);
-        cc_setonmouseover(clientscript_5360, $component8, calc($int21 + 1), $int21, calc($int21 - 1), 1, "Iiii1");
-        cc_setonmouseleave(clientscript_5360, $component8, calc($int21 + 1), $int21, calc($int21 - 1), 0, "Iiii1");
+        cc_setonmouseover("clientscript_5360($component8, calc($int21 + 1), $int21, calc($int21 - 1), true)");
+        cc_setonmouseleave("clientscript_5360($component8, calc($int21 + 1), $int21, calc($int21 - 1), false)");
         cc_create($component8, ^iftype_graphic, $int21);
         $int21 = calc($int21 + 1);
         cc_setposition($int23, $int24, ^setpos_abs_right, ^setpos_abs_top);

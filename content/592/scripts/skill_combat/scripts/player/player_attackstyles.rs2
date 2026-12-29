@@ -1,0 +1,45 @@
+[if_button,combat_side:button1] ~set_attackstyle(0);
+[if_button,combat_side:button2] ~set_attackstyle(1);
+[if_button,combat_side:button3] ~set_attackstyle(2);
+[if_button,combat_side:button4] ~set_attackstyle(3);
+
+[if_button,combat_side:auto_retaliate]
+if_close;
+if (p_finduid(uid) = true) {
+    p_stopaction;
+    if (%option_nodef = ^player_auto_retaliate_on) {
+        %option_nodef = ^player_auto_retaliate_off;
+    } else {
+        %option_nodef = ^player_auto_retaliate_on;
+    }
+    return;
+}
+%option_nodef = %option_nodef;
+
+[proc,set_attackstyle](int $style)
+if_close;
+if (p_finduid(uid) = true) {
+    p_clearpendingaction;
+    %com_mode = $style;
+    ~player_combat_stat;
+    return;
+}
+%com_mode = %com_mode;
+
+[proc,update_weapon_category](obj $previous)
+if ($previous ! null & oc_wearpos($previous) ! ^wearpos_rhand) {
+    return;
+}
+def_obj $obj = inv_getobj(worn, ^wearpos_rhand);
+if ($previous = null | $obj = null | oc_category($previous) ! oc_category($obj)) {
+    ~player_autocast_reset;
+}
+
+[proc,.update_weapon_category](obj $previous)
+if ($previous ! null & oc_wearpos($previous) ! ^wearpos_rhand) {
+    return;
+}
+def_obj $obj = .inv_getobj(worn, ^wearpos_rhand);
+if ($previous = null | $obj = null | oc_category($previous) ! oc_category($obj)) {
+    ~.player_autocast_reset;
+}

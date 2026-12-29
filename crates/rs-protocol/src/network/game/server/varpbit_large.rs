@@ -22,8 +22,14 @@ impl ServerProtMessage for VarpBitLarge {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for VarpBitLarge {
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.id);
+        buf.p4_alt1(self.val);
+    }
+
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.id);

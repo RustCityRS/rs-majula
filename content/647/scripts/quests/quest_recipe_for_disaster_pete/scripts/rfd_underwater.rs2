@@ -1,0 +1,225 @@
+// Recipe for Disaster: Freeing Pirate Pete, the sea bed. Sources: the 2011 wiki (mirror of rev 549474, 2011-03-25), 2008 recordings of the quest
+// (youtube LS34yIa2Rzw, sF36219Kv9A, K8P-TYnl0ns, HfPXUP_qjuk) and the modern wiki's transcript (Under the Sea) where neither shows it.
+// The underwater map is region (46,148) (cache 647 maps l46_148/m46_148): the kelp, cave, pen doors and chain stand on its level 1.
+// STAND-IN: the arrival, deck, rock and port tiles are read by eye from the recordings, none measured; how long the rocks last, the pen's and cave's
+// inside tiles and how the rocks are made to be had (the cache has no rock loc nor spawn) are not known.
+// STAND-IN: what dying or logging out under water does is not known.
+
+// STAND-IN: the swim is cache 786's bas 267 (human_real_swimming and _ready), chosen by its name. Its other seqs (frame group 194, beside this quest's crabs
+// and mudskippers) are played at the moment their cache name says; no 2011 recording checks that choice.
+[proc,rfd_fade_out]
+if_openoverlay(fade_to_black);
+p_delay(2);
+
+[proc,rfd_fade_in]
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);
+
+// The boat's deck (the Trawler's deck pieces in l41_49). A walk off the talk there ends it, so the walk takes the player to port.
+[proc,rfd_to_deck]
+p_telejump(1_41_49_46_31);
+walktrigger(rfd_deck_walk);
+
+[walktrigger,rfd_deck_walk]
+if (coord = 1_41_49_46_31) {
+    if_openoverlay(null);
+    p_telejump(0_41_49_45_26);
+    ~update_bas;
+}
+
+// Arrival: two tiles off the chain.
+[label,rfd_dive]
+%hundred_pirate_underwater_onfloor = 0;
+if_close;
+anim(human_real_swimming_into_bombdive, 0);
+p_delay(1);
+p_telejump(1_46_148_20_6);
+if_openoverlay(fade_from_black);
+~update_bas;
+anim(human_real_swimming_bombdive, 0);
+~rfd_spawn_rocks;
+p_delay(1);
+if_openoverlay(null);
+
+// Rocks lie on the sea bed for the diver alone: obj_add shows a ground item to the player it is run for.
+// Scattered before the cave, more than the five needed.
+[proc,rfd_spawn_rocks]
+obj_add(1_46_148_5_42, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_5_41, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_7_41, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_3_40, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_4_40, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_6_40, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_8_40, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_6_42, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_8_42, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_9_41, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_4_39, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_7_39, hundred_pirate_rock, 1, 3000);
+
+[opobj3,hundred_pirate_rock]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+if (~rfd_swimming = true) {
+    anim(human_real_swimming_pickup_floor, 0);
+} else if (distance(coord, obj_coord) ! 0) {
+    p_delay(0);
+    anim(human_pickuptable, 0);
+}
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+mes("You pick up a rock and put it in your pocket.");
+
+// inzone only matches the level of its corners: the sea bed is on level 1.
+[proc,rfd_underwater_zone](coord $c)(boolean)
+return (inzone(1_46_148_0_0, 1_46_148_63_63, $c));
+
+// In the water and not standing on the sea bed.
+[proc,rfd_swimming]()(boolean)
+if (~rfd_underwater_zone(coord) = true & %hundred_pirate_underwater_onfloor = 0) {
+    return (true);
+}
+return (false);
+
+// Chain: climbing back to the boat needs the rocks dropped.
+[oploc1,anchor_middle]
+if (inv_total(inv, hundred_pirate_rock) > 0) {
+    mes("You have to drop all of your rocks to surface.");
+    return;
+}
+anim(human_real_swimming_climb_anchor, 0);
+p_delay(3);
+~rfd_fade_out;
+%hundred_pirate_underwater_onfloor = 0;
+~rfd_to_deck;
+anim(null, 0);
+~update_bas;
+~rfd_fade_in;
+~chatnpc_specific("Murphy", murphy, "<p,neutral>How did it go?");
+~chatplayer("<p,neutral>Not too bad.");
+~chatnpc_specific("Murphy", murphy, "<p,neutral>Great, I'll take us back in.");
+~rfd_fade_out;
+p_telejump(0_41_49_45_26);
+~update_bas;
+~rfd_fade_in;
+mes("You return to port.");
+
+[oploc1,kelp_pickingpoint]
+if (inv_itemspace(inv, hundred_pirate_kelp, 1, inv_size(inv)) = false) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+inv_add(inv, hundred_pirate_kelp, 1);
+mes("You take some Kelp.");
+
+// The pen's doors (Pirate pen walls, level 1, z 42): the player passes by being moved, not through the door.
+[oploc1,pen_wall_doorl]
+@rfd_pen_door;
+
+[oploc1,pen_wall_doorr]
+@rfd_pen_door;
+
+[label,rfd_pen_door]
+def_int $loc_z = coordz(loc_coord);
+// The wall is on the north edge of the loc's own tile: that tile is outside.
+if (coordz(coord) > $loc_z) {
+    // Inside: swim out.
+    mes("You kick off the sea bed and begin swimming again.");
+    %hundred_pirate_underwater_onfloor = 0;
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+    ~update_bas;
+    anim(human_ready_into_real_swimming, 0);
+    return;
+}
+if (%hundred_pirate_quest_var < ^rfd_pete_wire) {
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Hey! Nung says no fishies in da big crunchy claws!");
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>You want crunchies, you talk to him, an' hope he not hungry!");
+    return;
+}
+if (%hundred_pirate_spoken_to_guards = 0) {
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Hey! Nung says no fishies...");
+    ~chatplayer("<p,neutral>I just spoke to Nung, he said it was ok.");
+    ~chatnpc_specific("Mogre Guard", 100_pirate_mogre_guard, "<p,neutral>Well... if Nung say it ok, den go ahead.");
+    %hundred_pirate_spoken_to_guards = 1;
+}
+if (inv_total(inv, hundred_pirate_rock) < 5) {
+    mes("You try to enter the pen, but the current is too strong.");
+    mes("You need to collect 5 rocks to get into the pen.");
+    return;
+}
+mes("With the rocks in your pocket you can quite easily land on the sea bed.");
+mes("It is a little slippery, but you should be able to fight normally.");
+%hundred_pirate_underwater_onfloor = 1;
+p_telejump(movecoord(loc_coord, 0, 0, 1));
+~update_bas;
+anim(human_real_swimming_into_ready, 0);
+
+// The mudskipper cave: Enter at z 44, Exit at z 47.
+[oploc1,seabed2_cavewall_mudskipper_caveentrancel]
+@rfd_cave_enter;
+
+[oploc1,seabed2_cavewall_mudskipper_caveentrancer]
+@rfd_cave_enter;
+
+[label,rfd_cave_enter]
+if (inv_total(inv, hundred_pirate_rock) < 5) {
+    mes("You cannot fight in there while swimming.");
+    mes("You need to collect 5 rocks to get into the pen.");
+    return;
+}
+mes("You enter the cave...");
+%hundred_pirate_underwater_onfloor = 1;
+p_telejump(movecoord(loc_coord, 0, 0, 4));
+~update_bas;
+anim(human_real_swimming_into_ready, 0);
+
+[oploc1,seabed2_cavewall_mudskipper_caveexitl]
+@rfd_cave_exit;
+
+[oploc1,seabed2_cavewall_mudskipper_caveexitr]
+@rfd_cave_exit;
+
+[label,rfd_cave_exit]
+mes("You exit the cave.");
+mes("You kick off the sea bed and begin swimming again.");
+%hundred_pirate_underwater_onfloor = 0;
+p_telejump(movecoord(loc_coord, 0, 0, -4));
+~update_bas;
+anim(human_ready_into_real_swimming, 0);
+
+// The mudskippers drop their hides.
+[ai_queue3,hundred_pirate_giant_mudskipper]
+@rfd_mudskipper_death;
+
+[ai_queue3,hundred_pirate_giant_mudskipper_2]
+@rfd_mudskipper_death;
+
+[label,rfd_mudskipper_death]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, hundred_pirate_mudskipper_hide, 1, ^lootdrop_duration);
+}
+
+// The giant crabs of the pen give their meat to the one who kills them.
+// Source: the 2011 wiki (revs 526842, 544472, 544467): always one, and the mudskippers always one hide.
+[ai_queue3,hundred_pirate_giant_crab]
+@rfd_crab_death;
+
+[ai_queue3,hundred_pirate_giant_crab_2]
+@rfd_crab_death;
+
+[label,rfd_crab_death]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, hundred_pirate_giant_crab_meat, 1, ^lootdrop_duration);
+}
+
+// A death on the sea bed: the player respawns on the surface, not standing on the bed, so the next dive starts swimming.
+// STAND-IN: what dying or logging out under water does is not known; a logout keeps the player where they were (login.rs2 sends the stance again).
+[proc,rfd_underwater_death]
+%hundred_pirate_underwater_onfloor = 0;

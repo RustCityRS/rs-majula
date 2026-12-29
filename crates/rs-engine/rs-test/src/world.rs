@@ -1,7 +1,36 @@
-//! Placing a test's player around the world's npcs, which wander between ticks and runs.
+//! Placing players and locs in a test's world.
 
 use rs_engine::Engine;
+use rs_grid::CoordGrid;
+use rs_pack::types::{LocAngle, LocShape};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
+
+/// Place a test loc with its cached dimensions and collision.
+pub fn place_loc(
+    engine: &mut Engine,
+    name: &str,
+    (x, level, z): (u16, u8, u16),
+    shape: LocShape,
+    angle: LocAngle,
+) {
+    let loc = engine
+        .cache
+        .locs
+        .get_by_debugname(name)
+        .unwrap_or_else(|| panic!("no loc {name}"));
+    engine.add_or_change_loc(
+        CoordGrid::new(x, level, z),
+        loc.id,
+        shape,
+        angle,
+        loc.width,
+        loc.length,
+        loc.blockwalk,
+        loc.blockrange,
+        loc.breakroutefinding,
+        0,
+    );
+}
 
 /// A walkable tile beside (x, z) that (x, z) itself can step to: a walkable tile can be across a
 /// wall or fence from it.

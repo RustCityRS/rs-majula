@@ -29,9 +29,9 @@ pub struct MapProjAnim {
 
 impl ServerProtMessage for MapProjAnim {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         buf.p1(self.coord);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         buf.p1(((self.coord >> 4 & 7) << 3) | (self.coord & 7));
         buf.p1(self.dx as u8);
         buf.p1(self.dz as u8);

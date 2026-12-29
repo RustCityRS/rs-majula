@@ -62,7 +62,7 @@ impl ServerProtMessage for UpdateFriendchatChannelFull<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub struct FriendchatMember {
     pub name: String,
     pub display_name: Option<String>,
@@ -71,7 +71,7 @@ pub struct FriendchatMember {
     pub world_name: String,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl FriendchatMember {
     /// Writes the member as the client reads one, with its world's name
     /// unless it is leaving (`with_world_name` false).
@@ -104,7 +104,7 @@ impl FriendchatMember {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub struct FriendchatChannel {
     pub owner: String,
     pub channel37: i64,
@@ -112,13 +112,13 @@ pub struct FriendchatChannel {
     pub members: Vec<FriendchatMember>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(UpdateFriendchatChannelFull, Buffered, VarShort)]
 pub struct UpdateFriendchatChannelFull {
     pub channel: Option<FriendchatChannel>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateFriendchatChannelFull {
     fn encode(&self, buf: &mut Packet) {
         let Some(channel) = &self.channel else {

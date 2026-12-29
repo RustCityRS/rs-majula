@@ -296,9 +296,9 @@ pub fn emit_npc_props(
     }
     #[cfg(since_530)]
     if opcode == 134 {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let kind = "synth";
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let kind = if def.vorbis { "vorbis" } else { "synth" };
         let sounds = [
             def.background_sound_ready,
@@ -333,7 +333,7 @@ pub fn emit_npc_props(
     if let Some(attack_cursor) = def.attack_cursor {
         p.push((137, "cursorattack".into(), registry.cursor(attack_cursor)));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(icon) = def.icon {
         p.push((
             138,
@@ -341,11 +341,11 @@ pub fn emit_npc_props(
             registry.reference("sprites", icon),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(sprite_id) = def.sprite_id {
         p.push((139, "unknown139".into(), sprite_id.to_string()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 140 {
         p.push((
             140,
@@ -353,11 +353,11 @@ pub fn emit_npc_props(
             def.background_sound_volume.to_string(),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if def.familiar {
         p.push((141, "familiar".into(), "yes".into()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(map_element) = def.map_element {
         p.push((
             142,
@@ -365,11 +365,11 @@ pub fn emit_npc_props(
             registry.reference("mel", map_element),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if def.always_on_bottom {
         p.push((143, "alwaysonbottom".into(), "yes".into()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     for (slot, opt) in def.members_op.iter().enumerate() {
         if let Some(text) = opt {
             p.push((
@@ -379,7 +379,7 @@ pub fn emit_npc_props(
             ));
         }
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 155 {
         p.push((
             155,
@@ -390,7 +390,7 @@ pub fn emit_npc_props(
             ),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(index) = def.reprioritise_attack_op {
         let (op, value) = if index == 1 {
             (158, "yes")
@@ -399,7 +399,7 @@ pub fn emit_npc_props(
         };
         p.push((op, "reprioritiseattackop".into(), value.into()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(quests) = &def.quests {
         let quests: Vec<_> = quests
             .iter()
@@ -407,11 +407,11 @@ pub fn emit_npc_props(
             .collect();
         p.push((160, "quest".into(), quests.join(",")));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(rough_bounding) = def.rough_bounding {
         p.push((163, "roughbounding".into(), rough_bounding.to_string()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 164 {
         p.push((
             164,
@@ -422,11 +422,11 @@ pub fn emit_npc_props(
             ),
         ));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 165 {
         p.push((165, "picksizeshift".into(), def.pick_size_shift.to_string()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 168 {
         p.push((
             168,

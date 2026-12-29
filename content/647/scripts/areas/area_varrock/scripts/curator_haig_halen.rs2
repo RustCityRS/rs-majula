@@ -7,6 +7,9 @@
 // Varrock.", a half used on him goes straight to "Let me have a look at it first.". The Dig Site
 // letters and certificates are 289's (unverified for 2011).
 [opnpc1,curator]
+if (~defender_invasion_choice = true) {
+    @defender_curator;
+}
 ~chatnpc("<p,neutral>Welcome to the museum of Varrock.");
 if (inv_total(inv, digplainletter) > 0) @curator_stamp_letter;
 if (inv_total(inv, level1certificate) > 0) @curator_level_1;
@@ -17,8 +20,15 @@ if(%phoenixgang = ^phoenixgang_joined | %blackarmgang = ^blackarmgang_joined) {
         @curator_arrav_half;
     }
 }
-def_int $option = ~p_choice2("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2);
-if($option = 1) {
+def_int $option = 0;
+if(%golem_a >= ^golem_told_of_demon & %golem_a < ^golem_complete) {
+    $option = ~p_choice3("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2, "I'm looking for a statuette recovered from the city of Uzer.", 3);
+} else {
+    $option = ~p_choice2("Have you any interesting news?", 1, "Do you know where I could find any treasure?", 2);
+}
+if($option = 3) {
+    @curator_golem;
+} else if($option = 1) {
     ~chatplayer("<p,quiz>Have you any interesting news?");
     ~chatnpc("<p,neutral>No, I'm only interested in old stuff.");
 } else if($option = 2) {

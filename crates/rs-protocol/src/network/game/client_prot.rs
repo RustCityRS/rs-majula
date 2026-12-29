@@ -42,7 +42,7 @@ pub use crate::network::game::client::clan_joinchat_leavechat::ClanJoinchatLeave
 pub use crate::network::game::client::clan_kickuser::ClanKickUser;
 #[cfg(since_647)]
 pub use crate::network::game::client::clanchannel_kickuser::ClanchannelKickUser;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub use crate::network::game::client::click_world_map::ClickWorldMap;
 pub use crate::network::game::client::client_cheat::ClientCheat;
 #[cfg(since_530)]
@@ -56,7 +56,7 @@ pub use crate::network::game::client::detect_modified_client::DetectModifiedClie
 pub use crate::network::game::client::event_applet_focus::EventAppletFocus;
 #[cfg(any(rev = "225", since_254))]
 pub use crate::network::game::client::event_camera_position::EventCameraPosition;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub use crate::network::game::client::event_keyboard::EventKeyboard;
 #[cfg(since_254)]
 pub use crate::network::game::client::event_mouse_click::EventMouseClick;
@@ -74,9 +74,9 @@ pub use crate::network::game::client::friendlist_del::FriendListDel;
 pub use crate::network::game::client::gamelogin_continue::GameloginContinue;
 #[cfg(before_530)]
 pub use crate::network::game::client::idk_savedesign::IdkSaveDesign;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::idle_timer::IdleTimer;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::if_button::IfButton;
 #[cfg(since_530)]
 pub use crate::network::game::client::if_button1::IfButton1;
@@ -104,17 +104,17 @@ pub use crate::network::game::client::if_buttond::IfButtonD;
 pub use crate::network::game::client::if_buttont::IfButtonT;
 pub use crate::network::game::client::ignorelist_add::IgnoreListAdd;
 pub use crate::network::game::client::ignorelist_del::IgnoreListDel;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_button1::InvButton1;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_button2::InvButton2;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_button3::InvButton3;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_button4::InvButton4;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_button5::InvButton5;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::inv_buttond::InvButtonD;
 #[cfg(since_254)]
 pub use crate::network::game::client::map_build_complete::MapBuildComplete;
@@ -126,22 +126,22 @@ pub use crate::network::game::client::message_quickchat_private::MessageQuickcha
 pub use crate::network::game::client::message_quickchat_public::MessageQuickchatPublic;
 pub use crate::network::game::client::move_gameclick::MoveGameClick;
 pub use crate::network::game::client::move_minimapclick::MoveMinimapClick;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::move_opclick::MoveOpClick;
 pub use crate::network::game::client::no_timeout::NoTimeout;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheld1::OpHeld1;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheld2::OpHeld2;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheld3::OpHeld3;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheld4::OpHeld4;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheld5::OpHeld5;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheldt::OpHeldT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opheldu::OpHeldU;
 pub use crate::network::game::client::oploc1::OpLoc1;
 pub use crate::network::game::client::oploc2::OpLoc2;
@@ -151,7 +151,7 @@ pub use crate::network::game::client::oploc5::OpLoc5;
 #[cfg(since_530)]
 pub use crate::network::game::client::oploc6::OpLoc6;
 pub use crate::network::game::client::oploct::OpLocT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::oplocu::OpLocU;
 pub use crate::network::game::client::opnpc1::OpNpc1;
 pub use crate::network::game::client::opnpc2::OpNpc2;
@@ -161,7 +161,7 @@ pub use crate::network::game::client::opnpc5::OpNpc5;
 #[cfg(since_530)]
 pub use crate::network::game::client::opnpc6::OpNpc6;
 pub use crate::network::game::client::opnpct::OpNpcT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opnpcu::OpNpcU;
 pub use crate::network::game::client::opobj1::OpObj1;
 pub use crate::network::game::client::opobj2::OpObj2;
@@ -171,7 +171,7 @@ pub use crate::network::game::client::opobj5::OpObj5;
 #[cfg(since_530)]
 pub use crate::network::game::client::opobj6::OpObj6;
 pub use crate::network::game::client::opobjt::OpObjT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opobju::OpObjU;
 pub use crate::network::game::client::opplayer1::OpPlayer1;
 pub use crate::network::game::client::opplayer2::OpPlayer2;
@@ -190,7 +190,7 @@ pub use crate::network::game::client::opplayer9::OpPlayer9;
 #[cfg(since_647)]
 pub use crate::network::game::client::opplayer10::OpPlayer10;
 pub use crate::network::game::client::opplayert::OpPlayerT;
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub use crate::network::game::client::opplayeru::OpPlayerU;
 #[cfg(rev = "225")]
 pub use crate::network::game::client::rebuild_get_maps::RebuildGetMaps;
@@ -225,7 +225,7 @@ pub use crate::network::game::client::url_request::UrlRequest;
 pub use crate::network::game::client::video_end::VideoEnd;
 #[cfg(since_530)]
 pub use crate::network::game::client::window_status::WindowStatus;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub use crate::network::game::client::world_latency::WorldLatency;
 #[cfg(since_647)]
 pub use crate::network::game::client::worldlist_fetch::WorldlistFetch;
@@ -890,6 +890,92 @@ client_prot! {
     OpPlayerU = 248,
     OpHeldT = 253,
     OpLoc1 = 254,
+}
+
+#[cfg(rev = "592")]
+client_prot! {
+    IgnoreListDel = 0,
+    OpObj6 = 1,
+    MessageQuickchatPrivate = 2,
+    MessageQuickchatPublic = 3,
+    ReflectionCheckReply = 4,
+    MoveGameClick = 5,
+    IfButton1 = 6,
+    OpObj1 = 7,
+    IfButton7 = 8,
+    IgnoreListAdd = 9,
+    OpLoc3 = 10,
+    OpLoc5 = 11,
+    DetectModifiedClient = 12,
+    OpNpc1 = 13,
+    OpLoc2 = 14,
+    ClanJoinchatLeavechat = 15,
+    OpLocT = 16,
+    MapBuildComplete = 17,
+    ResumePauseButton = 18,
+    WorldLatency = 19,
+    IfButton9 = 20,
+    EventKeyboard = 21,
+    FaceSquare = 22,
+    ChatSetMode = 23,
+    FriendSetRank = 24,
+    SoundSongPreloaded = 25,
+    OpObj5 = 26,
+    FriendListDel = 27,
+    IfButton8 = 28,
+    OpObj2 = 29,
+    OpNpc3 = 30,
+    OpNpc4 = 31,
+    ClientDetailoptionsStatus = 32,
+    OpNpcT = 33,
+    OpPlayerT = 34,
+    OpNpc2 = 35,
+    OpPlayer5 = 36,
+    OpObjT = 37,
+    IfButton2 = 38,
+    OpObj4 = 39,
+    OpPlayer1 = 40,
+    OpPlayer2 = 41,
+    EventMouseMove = 42,
+    OpNpc6 = 43,
+    MessagePrivate = 44,
+    OpPlayer3 = 45,
+    IfButton4 = 46,
+    OpNpc5 = 47,
+    EventAppletFocus = 48,
+    EventMouseClick = 49,
+    FriendListAdd = 50,
+    EventCameraPosition = 51,
+    SendSnapshot = 52,
+    ResumePNameDialog = 53,
+    ApCoordT = 54,
+    IfButtonT = 55,
+    UrlRequest = 56,
+    ClickWorldMap = 57,
+    WindowStatus = 58,
+    MoveMinimapClick = 59,
+    OpPlayer8 = 60,
+    ResumePObjDialog = 61,
+    IfButton3 = 62,
+    ClanKickUser = 63,
+    IfButton5 = 64,
+    OpPlayer4 = 65,
+    IfButton6 = 66,
+    OpLoc4 = 67,
+    OpPlayer7 = 68,
+    CloseModal = 69,
+    IfButton10 = 70,
+    TransmitvarVerifyId = 71,
+    ResumePStringDialog = 72,
+    OpLoc6 = 73,
+    NoTimeout = 74,
+    IfButtonD = 75,
+    OpPlayer6 = 76,
+    OpLoc1 = 77,
+    ClientCheat = 78,
+    MessagePublic = 79,
+    OpObj3 = 80,
+    ResumePCountDialog = 81,
 }
 
 #[cfg(rev = "647")]

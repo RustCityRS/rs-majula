@@ -23,7 +23,7 @@ use rs_protocol::network::game::info::player::{
 use rs_protocol::network::game::info::player::{
     damage::PlayerInfoDamage2, model_anims::PlayerInfoModelAnims,
 };
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::info::player::{
     move_speed::PlayerInfoMoveSpeed, temp_move_speed::PlayerInfoTempMoveSpeed,
 };
@@ -43,14 +43,16 @@ const MAX_NPCS: usize = 16384;
 #[cfg(since_530)]
 const MAX_NPCS: usize = 32768;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 const SLOT_SIZE: usize = 8;
+#[cfg(rev = "592")]
+const SLOT_SIZE: usize = 9;
 // Two soaked hits are the largest block: a count, then per hit 32767, mark,
 // damage, soak mark, soak, delay and health bar (1 + 2 * 10 bytes). From 742
 // one health bar follows the hits instead (1 + 2 * 9 + 1 + 4 bytes).
 #[cfg(since_647)]
 const SLOT_SIZE: usize = 24;
-#[cfg(since_647)]
+#[cfg(since_592)]
 const DEFAULT_MOVE_SPEED: u8 = 1;
 
 /// The size a player faces from, and before 647 an npc.
@@ -188,30 +190,30 @@ fn add_facing(info: &EntityMasks, coord: CoordGrid, size: u8) -> u8 {
 fn face_coord(
     x: u16,
     z: u16,
-    #[cfg_attr(before_647, allow(unused_variables))] coord: CoordGrid,
+    #[cfg_attr(before_592, allow(unused_variables))] coord: CoordGrid,
 ) -> PlayerInfoFaceCoord {
     PlayerInfoFaceCoord {
         x,
         z,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         from_x: CoordGrid::fine(coord.x(), ONE_TILE),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         from_z: CoordGrid::fine(coord.z(), ONE_TILE),
     }
 }
 
-/// The player a block is written for and, before 647, where its client's
+/// The player a block is written for and, before 592, where its client's
 /// build area starts: an exact move is sent relative to it.
 #[derive(Clone, Copy, Default)]
 pub struct Observer {
     pub pid: Pid,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub origin: CoordGrid,
 }
 
 /// A player's exact move this tick in world tiles, for each observer to get
 /// relative to its build area.
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[derive(Clone, Copy, Default)]
 struct ExactMove {
     start_x: u16,
@@ -223,7 +225,7 @@ struct ExactMove {
     dir: u8,
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ExactMove {
     fn of(info: &EntityMasks) -> ExactMove {
         ExactMove {
@@ -340,7 +342,7 @@ fn hits(info: &EntityMasks, first: bool, second: bool) -> ([Hit; 2], usize) {
 /// copied into each observer's packet.
 ///
 /// Fixed-size blocks live in inline [`Slot`]s, one row per block in the
-/// client's read order, while the appearance, say, chat and on 530 the model
+/// client's read order, while the appearance, say, chat and on 530 and 592 the model
 /// anims use `Vec<u8>` buffers. Each player's blocks are also kept together
 /// under their mask header in one high block, with its length (`highs`) and
 /// the most an add's blocks take (`lows`) for the output phase's capacity
@@ -354,25 +356,27 @@ pub struct PlayerRenderer {
     model_anims: Vec<Option<Vec<u8>>>,
     #[cfg(since_647)]
     chatted: Box<[u64; MAX_PLAYERS >> 6]>,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     exact_moves: Box<[ExactMove; MAX_PLAYERS]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     move_speeds: Box<[u8; MAX_PLAYERS]>,
     #[cfg(since_647)]
     hit_views: Vec<HitView>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     regions: Box<[u32; MAX_PLAYERS]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     next_regions: Box<[u32; MAX_PLAYERS]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     region_moves: Box<[u64; MAX_PLAYERS >> 6]>,
+    #[cfg(rev = "592")]
+    last_local_regions: Box<[u32; MAX_PLAYERS]>,
     blocks: Vec<u8>,
     spans: Box<[Span; MAX_PLAYERS]>,
     highs: Box<[u16; MAX_PLAYERS]>,
     lows: Box<[u16; MAX_PLAYERS]>,
     ticks: Box<[Blocks; MAX_PLAYERS]>,
     low_faces: Box<[LowFace<PlayerInfoFaceCoord>; MAX_PLAYERS]>,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     add_directions: Box<[u8; MAX_PLAYERS]>,
     appearance_clocks: Box<[Option<Clock>; MAX_PLAYERS]>,
     written: Vec<Pid>,
@@ -390,25 +394,27 @@ impl PlayerRenderer {
             model_anims: vec![None; MAX_PLAYERS],
             #[cfg(since_647)]
             chatted: Box::new([0; MAX_PLAYERS >> 6]),
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             exact_moves: Box::new([ExactMove::default(); MAX_PLAYERS]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             move_speeds: Box::new([DEFAULT_MOVE_SPEED; MAX_PLAYERS]),
             #[cfg(since_647)]
             hit_views: vec![HitView::default(); MAX_PLAYERS],
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             regions: Box::new([0; MAX_PLAYERS]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             next_regions: Box::new([0; MAX_PLAYERS]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             region_moves: Box::new([0; MAX_PLAYERS >> 6]),
+            #[cfg(rev = "592")]
+            last_local_regions: Box::new([0; MAX_PLAYERS]),
             blocks: Vec::new(),
             spans: Box::new([Span::default(); MAX_PLAYERS]),
             highs: Box::new([0; MAX_PLAYERS]),
             lows: Box::new([0; MAX_PLAYERS]),
             ticks: Box::new([Blocks::default(); MAX_PLAYERS]),
             low_faces: Box::new([LowFace::default(); MAX_PLAYERS]),
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             add_directions: Box::new([0; MAX_PLAYERS]),
             appearance_clocks: Box::new([None; MAX_PLAYERS]),
             written: Vec::new(),
@@ -431,25 +437,25 @@ impl PlayerRenderer {
             face.coord = next.coord;
         }
         self.appearance_clocks[pid.index()] = info.last_appearance;
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         {
             self.add_directions[pid.index()] = add_facing(info, coord, ONE_TILE);
         }
     }
 
     /// Which way player `pid` faces in its add entry this tick.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     #[inline(always)]
     pub fn add_direction(&self, pid: Pid) -> u8 {
         self.add_directions[pid.index()]
     }
 
-    /// Caches the facing blocks (and on 647 the move speed) that
+    /// Caches the facing blocks (and from 592 the move speed) that
     /// [`cache_low`](Self::cache_low) noted for player `pid`, for its adds.
     #[inline(always)]
     pub fn ready_low(&mut self, pid: Pid) {
         self.cache_face(pid, self.low_faces[pid.index()]);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.cache_move_speed(pid);
     }
 
@@ -460,27 +466,52 @@ impl PlayerRenderer {
     }
 
     /// Records the 18-bit region (`level << 16 | x >> 6 << 8 | z >> 6`)
-    /// player `pid` is in this tick. Every client keeps a region for each slot
-    /// it doesn't track, so one that moved is sent to all of them this tick.
-    #[cfg(since_647)]
+    /// player `pid` is in this tick. Clients keep a region for each slot
+    /// they don't track.
+    #[cfg(since_592)]
     #[inline(always)]
     pub fn track_region(&mut self, pid: Pid, region: u32) {
         let idx = pid.index();
+        self.next_regions[idx] = region;
         if region != self.regions[idx] {
-            self.next_regions[idx] = region;
             self.region_moves[idx >> 6] |= 1 << (idx & 63);
         }
     }
 
-    /// The region every client has for slot `pid`, as of last tick.
-    #[cfg(since_647)]
+    /// The 592 client has a 5000-byte receive buffer. Defer excess region
+    /// changes until the next tick's comparison with the published regions.
+    #[cfg(rev = "592")]
+    pub fn limit_region_moves(&mut self, mut remaining: usize) {
+        for bits in self.region_moves.iter_mut() {
+            if remaining == 0 {
+                *bits = 0;
+                continue;
+            }
+            let count = bits.count_ones() as usize;
+            for _ in remaining..count {
+                *bits &= *bits - 1;
+            }
+            remaining = remaining.saturating_sub(count);
+        }
+    }
+
+    /// Removing a tracked player starts at its last tile, even if the
+    /// client's region for an untracked player would still be older.
+    #[cfg(rev = "592")]
+    #[inline(always)]
+    pub fn last_local_region(&self, pid: Pid) -> u32 {
+        self.last_local_regions[pid.index()]
+    }
+
+    /// The region every client has for untracked slot `pid`, as of last tick.
+    #[cfg(since_592)]
     #[inline(always)]
     pub fn last_region(&self, pid: Pid) -> u32 {
         self.regions[pid.index()]
     }
 
-    /// The region slot `pid` is in this tick.
-    #[cfg(since_647)]
+    /// The region clients will keep for untracked slot `pid` this tick.
+    #[cfg(since_592)]
     #[inline(always)]
     pub fn region(&self, pid: Pid) -> u32 {
         let idx = pid.index();
@@ -492,7 +523,7 @@ impl PlayerRenderer {
     }
 
     /// The slots whose region moved this tick, one bit each.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[inline(always)]
     pub fn region_moves(&self) -> &[u64] {
         &self.region_moves[..]
@@ -500,7 +531,7 @@ impl PlayerRenderer {
 
     /// Every slot's region as of last tick, for a new client's first
     /// `PLAYER_INFO` state.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[inline(always)]
     pub fn regions(&self) -> &[u32] {
         &self.regions[..]
@@ -621,7 +652,7 @@ impl PlayerRenderer {
             order |= self.set(PlayerInfoProt::SpotAnim, pid, &spotanim);
         }
         if masks & PlayerInfoProt::ExactMove as u16 != 0 {
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             {
                 self.exact_moves[slot] = ExactMove::of(info);
                 order |= 1 << PlayerInfoProt::ExactMove.to_index();
@@ -629,7 +660,7 @@ impl PlayerRenderer {
             // The client adds these to the player's own tile, where the move
             // has already put him (`Class244`, mask 0x4000): tile offsets
             // from `coord`, not world coordinates.
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             {
                 let offset = |tile: Option<u16>, here: u16| {
                     (i32::from(tile.unwrap_or(here)) - i32::from(here)) as u8
@@ -671,7 +702,7 @@ impl PlayerRenderer {
                 order |= 1 << PlayerInfoProt::ModelAnims.to_index();
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             if masks & PlayerInfoProt::MoveSpeed as u16 != 0 {
                 let move_speed = info.move_speed.unwrap_or(0);
@@ -690,6 +721,9 @@ impl PlayerRenderer {
                     &PlayerInfoTempMoveSpeed { move_speed },
                 );
             }
+        }
+        #[cfg(since_647)]
+        {
             let first = masks & PlayerInfoProt::Damage as u16 != 0;
             let second = masks & PlayerInfoProt::Damage2 as u16 != 0;
             if first || second {
@@ -736,7 +770,7 @@ impl PlayerRenderer {
         let high = blocks.len() - start;
         self.spans[slot] = Span::new(start, blocks.len());
         self.blocks = blocks;
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let high = if masks & PlayerInfoProt::ExactMove as u16 != 0 {
             high + PlayerInfoExactMove::default().sizeof()
         } else {
@@ -756,7 +790,7 @@ impl PlayerRenderer {
     }
 
     /// Returns the precomputed high-definition block for a player.
-    /// Before 647 it leaves out an exact move, which is relative to the
+    /// Before 592 it leaves out an exact move, which is relative to the
     /// observer.
     #[inline(always)]
     pub fn high_block(&self, pid: Pid) -> &[u8] {
@@ -769,8 +803,8 @@ impl PlayerRenderer {
 
     /// Writes player `pid`'s blocks this tick as `observer` sees them: the
     /// high block, but before 530 a player doesn't get its own chat back (the
-    /// 530 client doesn't show what it sends), and an exact move is relative
-    /// to the observer's build area.
+    /// 530 client doesn't show what it sends), and before 592 an exact
+    /// move is relative to the observer's build area.
     #[cfg(before_647)]
     #[inline(always)]
     pub fn write_high_block_for(&self, buf: &mut Packet, pid: Pid, observer: Observer) {
@@ -814,7 +848,7 @@ impl PlayerRenderer {
     }
 
     /// Writes what `observer` gets of player `pid` as it adds it: this tick's
-    /// blocks, which way the player faces (and on 647 its move speed), and
+    /// blocks, which way the player faces (and from 592 its move speed), and
     /// its appearance if `appearance`.
     #[inline]
     pub fn write_low_block_for(
@@ -828,7 +862,7 @@ impl PlayerRenderer {
         if self.low_faces[pid.index()].entity.is_some() {
             blocks = blocks.with(Blocks::player(PlayerInfoProt::FaceEntity));
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             blocks = blocks.with(Blocks::player(PlayerInfoProt::MoveSpeed));
         }
@@ -866,13 +900,15 @@ impl PlayerRenderer {
     /// Writes `blocks` of player `pid` under their mask header, in the order
     /// the client reads them, as `observer` sees them.
     fn write_blocks(&self, buf: &mut Packet, pid: Pid, blocks: Blocks, observer: Observer) {
+        #[cfg(rev = "592")]
+        let _ = observer;
         let (header, len) = PlayerInfoProt::header(blocks.masks);
         buf.pdata(&header, 0, len);
         let mut order = blocks.order;
         while order != 0 {
             let index = order.trailing_zeros() as usize;
             order &= order - 1;
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             if index == PlayerInfoProt::ExactMove.to_index() {
                 self.exact_moves[pid.index()]
                     .block(observer.origin)
@@ -954,7 +990,7 @@ impl PlayerRenderer {
         let facing = LOW_HEADER
             + PlayerInfoFaceEntity { entity: 0 }.sizeof()
             + PlayerInfoFaceCoord::default().sizeof();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let facing = facing + PlayerInfoMoveSpeed { move_speed: 0 }.sizeof();
         facing
     }
@@ -979,7 +1015,7 @@ impl PlayerRenderer {
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[inline(always)]
     fn cache_move_speed(&mut self, pid: Pid) {
         let move_speed = self.move_speeds[pid.index()];
@@ -1035,7 +1071,10 @@ impl PlayerRenderer {
         self.blocks.clear();
         self.written = written;
         self.written.clear();
-        #[cfg(since_647)]
+        #[cfg(rev = "592")]
+        self.last_local_regions
+            .copy_from_slice(&self.next_regions[..]);
+        #[cfg(since_592)]
         for (w, bits) in self.region_moves.iter_mut().enumerate() {
             while *bits != 0 {
                 let idx = (w << 6) | bits.trailing_zeros() as usize;
@@ -1049,7 +1088,7 @@ impl PlayerRenderer {
     #[inline]
     pub fn remove_permanent(&mut self, pid: Pid) {
         let idx = pid.index();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             self.move_speeds[idx] = DEFAULT_MOVE_SPEED;
         }
@@ -1178,7 +1217,10 @@ impl NpcRenderer {
         #[cfg(all(since_530, before_647))]
         if masks & NpcInfoProt::Damage as u16 != 0 {
             let damage = NpcInfoDamage {
+                #[cfg(rev = "530")]
                 damage: u8::try_from(info.damage_taken.unwrap()).unwrap_or(u8::MAX),
+                #[cfg(rev = "592")]
+                damage: info.damage_taken.unwrap(),
                 damage_type: info.damage_type.unwrap(),
                 health: health(info.damage_current.unwrap(), info.damage_base.unwrap()),
             };
@@ -1217,7 +1259,10 @@ impl NpcRenderer {
         {
             if masks & NpcInfoProt::Damage2 as u16 != 0 {
                 let damage = NpcInfoDamage2 {
+                    #[cfg(rev = "530")]
                     damage: u8::try_from(info.damage2_taken.unwrap()).unwrap_or(u8::MAX),
+                    #[cfg(rev = "592")]
+                    damage: info.damage2_taken.unwrap(),
                     damage_type: info.damage2_type.unwrap(),
                 };
                 order |= self.set(NpcInfoProt::Damage2, nid, &damage);
@@ -1437,7 +1482,7 @@ impl NpcRenderer {
 
     /// The most a low-definition update can be: the face coord is always
     /// sent, and the face entity with it when the NPC has one, under one
-    /// mask header (two bytes on 530, where the face coord's bit is 0x200).
+    /// mask header (two bytes on 530 and 592).
     pub const LOW_LEN: usize =
         NpcInfoProt::header(NpcInfoProt::FaceCoord as u16 | NpcInfoProt::FaceEntity as u16).1
             + size_of::<u16>()
@@ -1506,8 +1551,10 @@ mod face_tests {
         let east = r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid).to_vec();
         #[cfg(before_530)]
         assert_eq!(east, [0x19, 0x2F, 0x19, 0x25]);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         assert_eq!(east, [0x19, 0x2F, 0xA5, 0x19]);
+        #[cfg(rev = "592")]
+        assert_eq!(east, [0x30, 0]);
         #[cfg(all(since_647, before_742))]
         assert_eq!(east, [0x30, 0x80]);
         #[cfg(since_742)]
@@ -1543,7 +1590,7 @@ mod face_tests {
             r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
             [0x19, 0x2D, 0x19, 0x23]
         );
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         assert_eq!(
             r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
             [0x19, 0x2D, 0xA3, 0x19]
@@ -1553,7 +1600,7 @@ mod face_tests {
             r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid),
             [0, 0x80]
         );
-        #[cfg(since_742)]
+        #[cfg(any(rev = "592", since_742))]
         assert_eq!(r.bytes(PlayerInfoProt::FaceCoord.to_index(), pid), [0, 0]);
     }
 }
@@ -1570,7 +1617,7 @@ mod classic_tests {
     }];
 
     #[test]
-    fn a_player_block_follows_the_530_read_order_and_reaches_its_speaker() {
+    fn a_player_block_follows_the_client_read_order_and_reaches_its_speaker() {
         let pid = Pid::new(7);
         let mut r = PlayerRenderer::new();
         let mut info = EntityMasks::new();
@@ -1596,6 +1643,12 @@ mod classic_tests {
         info.spotanim_height = Some(92);
         info.spotanim_delay = Some(5);
         r.compute_info(pid, &info, CoordGrid::new(3222, 0, 3218));
+        #[cfg(rev = "592")]
+        let expected = [
+            0x9E, 0x31, 1, 1, 1, 2, 0x7D, 1, 8, 0x85, 0x80, 3, 0x81, 0x82, 0x83, 2, 0x48, 0x69,
+            0x23, 1, 0, 0x5C, 0, 5, 0x80, 0x12, 0x34, 5, 0x81, 0x2C, 0x81, 0xFF, 7, 0x7E,
+        ];
+        #[cfg(rev = "530")]
         let expected = [
             0x9B, 0x0B, 1, 3, 2, 3, 0x69, 0x48, 2, 0x81, 0x2C, 0x81, 1, 0x12, 0x34, 5, 0x80, 0x85,
             7, 0x7E, 0xFF, 2, 1, 0x83, 8, 1, 0x23, 0x01, 0x5C, 0, 5, 0,
@@ -1608,14 +1661,11 @@ mod classic_tests {
             pid,
             Observer {
                 pid,
-                ..Observer::default()
+                #[cfg(rev = "530")]
+                origin: CoordGrid::default(),
             },
         );
-        assert_eq!(
-            &buf.data[..buf.pos],
-            expected,
-            "the 530 client shows its own chat only from here"
-        );
+        assert_eq!(&buf.data[..buf.pos], expected);
 
         r.remove_temporary();
         info.reset();
@@ -1624,7 +1674,7 @@ mod classic_tests {
     }
 
     #[test]
-    fn an_npc_block_follows_the_530_read_order_under_two_mask_bytes() {
+    fn an_npc_block_follows_the_client_read_order_under_two_mask_bytes() {
         let nid = Nid::new(9);
         let mut r = NpcRenderer::new();
         let mut info = EntityMasks::new();
@@ -1633,6 +1683,7 @@ mod classic_tests {
             | NpcInfoProt::ChangeType as u16
             | NpcInfoProt::Say as u16
             | NpcInfoProt::ModelAnims as u16
+            | NpcInfoProt::SpotAnim as u16
             | NpcInfoProt::FaceCoord as u16;
         info.apply_damage(300, 1, 200, 255, NpcInfoProt::Damage as u16);
         info.damage2_taken = Some(9);
@@ -1644,14 +1695,21 @@ mod classic_tests {
         info.model_anims = Some(Box::new(ANIMS));
         info.face_x = Some(0x192F);
         info.face_z = Some(0x1925);
+        info.spotanim = Some(TypeId::new(0x0123));
+        info.spotanim_height = Some(92);
+        info.spotanim_delay = Some(5);
         r.compute_info(nid, &info);
-        assert_eq!(
-            r.high_block(nid),
-            [
-                0x7B, 0x03, 0xFF, 0xFF, 0xB8, 0xF7, 0x7D, 0x12, 0x34, 5, 0x87, 0x10, b'h', b'i', 0,
-                0xFF, 2, 1, 0x7D, 8, 1, 0x19, 0xAF, 0x19, 0x25,
-            ]
-        );
+        #[cfg(rev = "592")]
+        let expected = [
+            0xF7, 0x14, 0xFF, 1, 2, 0x83, 8, 1, 0x10, 0x87, 9, 0x83, 0x19, 0xAF, 0x25, 0x19, 0x34,
+            0x12, 0x7B, 1, 0xA3, 0x5C, 0, 5, 0, 0x80, b'h', b'i', 0, 0x81, 0x2C, 0x81, 0x48,
+        ];
+        #[cfg(rev = "530")]
+        let expected = [
+            0xFB, 0x03, 0xFF, 0xFF, 0xB8, 0xF7, 0x7D, 0x12, 0x34, 5, 1, 0xA3, 5, 0, 0x5C, 0, 0x87,
+            0x10, b'h', b'i', 0, 0xFF, 2, 1, 0x7D, 8, 1, 0x19, 0xAF, 0x19, 0x25,
+        ];
+        assert_eq!(r.high_block(nid), expected);
         assert_eq!(
             NpcRenderer::LOW_LEN,
             2 + 2 + 4,
@@ -1659,6 +1717,26 @@ mod classic_tests {
         );
     }
 
+    #[cfg(rev = "592")]
+    #[test]
+    fn deferred_regions_keep_the_last_tile_for_removals_and_retry_next_tick() {
+        let mut renderer = PlayerRenderer::new();
+        let (first, second) = (Pid::new(5), Pid::new(71));
+        renderer.track_region(first, 0x1234);
+        renderer.track_region(second, 0x5678);
+        renderer.limit_region_moves(1);
+        assert_eq!(renderer.region(first), 0x1234);
+        assert_eq!(renderer.region(second), 0);
+
+        renderer.remove_temporary();
+        assert_eq!(renderer.last_local_region(second), 0x5678);
+        assert_eq!(renderer.last_region(second), 0);
+        renderer.track_region(second, 0x5678);
+        renderer.limit_region_moves(1);
+        assert_eq!(renderer.region(second), 0x5678);
+    }
+
+    #[cfg(rev = "530")]
     #[test]
     fn adds_carry_the_classic_index_of_the_way_they_face() {
         let pid = Pid::new(7);

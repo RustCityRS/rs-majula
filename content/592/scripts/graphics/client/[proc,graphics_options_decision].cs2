@@ -1,0 +1,71 @@
+// 2705
+[proc,graphics_options_decision](boolean $boolean0, int $int1, int $int2, int $int3)
+if ($int2 = 2) {
+    if_closesubclient(toplevel_fullscreen:graphics_confirm_layer);
+    if_closesubclient(toplevel:graphics_confirm_layer);
+    if_setontimer(toplevel_fullscreen:graphics_confirm_layer, null);
+    if_setontimer(toplevel:graphics_confirm_layer, null);
+    if_sethide(toplevel:minimap_disable, true);
+    if_sethide(toplevel:filterbuttons_disable, true);
+    if_sethide(toplevel:chat_disable, true);
+    if_sethide(toplevel:side_disable, true);
+    if_sethide(toplevel:com_114, true);
+    if_sethide(toplevel:com_67, true);
+} else {
+    if_setontimer(loginscreen:background_layer, null);
+}
+def_int $int4 = 0;
+if ($boolean0 = true) {
+    detail_toolkit_default(detailget_toolkit);
+    if (getwindowmode ! ^windowmode_fullscreen) {
+        setdefaultwindowmode(getwindowmode);
+    }
+    detail_antialiasing_default(detailget_antialiasing);
+    if (testbit($int1, 1) = ^true) {
+        %loginscreen_previousprofiling = 2;
+    }
+} else {
+    if (testbit($int1, 0) = ^true) {
+        $int4 = detailget_toolkit_default;
+        detail_toolkit($int4);
+        ~script2593($int4);
+        if ($int2 ! 2) {
+            if ($int4 ! 0) {
+                if_sethide(loginscreen:com_3, false);
+            } else {
+                if_sethide(loginscreen:com_3, true);
+            }
+        }
+    } else {
+        $int4 = detailget_toolkit;
+    }
+    if (testbit($int1, 1) = ^true & getwindowmode ! getdefaultwindowmode) {
+        setwindowmode(getdefaultwindowmode);
+    }
+    if (testbit($int1, 2) = ^true) {
+        detail_antialiasing(detailget_antialiasing_default);
+    }
+    if (testbit($int1, 3) = ^true) {
+        detail_bloom(0);
+    }
+    if ($int2 = 2) {
+        ~graphics_options_rebuild($int4, getwindowmode, ~graphics_options_reviewoptions($int4), 2);
+        if ($int3 = 1) {
+            mes("The requested change has been cancelled.");
+        }
+    }
+}
+def_string $string0 = "kbase/view.ws?guid=controls_display_options";
+if ($int2 ! 2) {
+    if ($int3 = 1) {
+        if_settext(loginscreen:general_messages_text, "The change of detail mode has been cancelled.<br><br>Perhaps different graphical settings would work better for you?");
+        if_setonclick(loginscreen:general_messages_continue, "loginscreen_setactivemenu(loginscreen_graphics_options:universe)");
+        if_settext(loginscreen:com_400, "Advanced info");
+        if_setonclick(loginscreen:com_400, "openurl_nologin($string0, true)");
+        ~loginscreen_setactivemenu(loginscreen:general_messages);
+    } else if ($int2 ! 0) {
+        ~loginscreen_setactivemenu(loginscreen_graphics_options:universe);
+    } else {
+        ~loginscreen_setactivemenu(loginscreen:com_393);
+    }
+}

@@ -1,20 +1,20 @@
 use crate::active_player::ActivePlayer;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::core::{engine, engine_mut};
 use crate::handlers::ClientGameHandler;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_protocol::network::game::client_prot::GameloginContinue;
 #[cfg(since_647)]
-use rs_protocol::network::game::client_prot::{
-    ClickWorldMap, EventKeyboard, VideoEnd, WorldLatency,
-};
+use rs_protocol::network::game::client_prot::VideoEnd;
+#[cfg(since_592)]
+use rs_protocol::network::game::client_prot::{ClickWorldMap, EventKeyboard, WorldLatency};
 use rs_protocol::network::game::client_prot::{
     ClientDetailoptionsStatus, DetectModifiedClient, SoundSongPreloaded, TransmitvarVerifyId,
 };
 use rs_vm::ScriptError;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_vm::state::ScriptArgument;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_vm::subject::ScriptSubject;
 
 macro_rules! client_status {
@@ -34,19 +34,21 @@ client_status!(
     TransmitvarVerifyId,
 );
 
+#[cfg(since_592)]
+client_status!(EventKeyboard, WorldLatency);
 #[cfg(since_647)]
-client_status!(EventKeyboard, VideoEnd, WorldLatency);
+client_status!(VideoEnd);
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 client_status!(GameloginContinue);
 
-/// Handles `ClickWorldMap`, rev-647 CLICKWORLDMAP (opcode 60): a press on the
+/// Handles `ClickWorldMap`, a press on the
 /// world map (clientcode 1400) with the tile as `level << 28 | x << 14 | z`.
 /// The client sends coord 0 for a press off every map area. What a press
 /// means is content's to decide: this runs `[proc,clickworldmap](coord)`
 /// unprotected, as the map's buttons run, and content without the proc
 /// ignores the packet.
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientGameHandler for ClickWorldMap {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let iface = engine().layout.world_map;

@@ -57,12 +57,12 @@ pub use midi::MIDI_JINGLE_BASE;
 pub mod area;
 #[cfg(since_530)]
 pub mod bas;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod billboard;
 pub mod category;
 #[cfg(since_647)]
 pub mod controller;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod cursor;
 pub mod dbrow;
 pub mod dbtable;
@@ -89,7 +89,7 @@ pub mod light;
 pub mod loader;
 pub mod loc;
 pub mod map;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod mel;
 pub mod mesanim;
 pub mod midi;
@@ -98,12 +98,12 @@ pub mod msi;
 pub mod npc;
 pub mod obj;
 pub mod param;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleeffector;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleemitter;
 pub mod provider;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod quest;
 #[cfg(since_530)]
 pub mod quickchatcat;
@@ -248,13 +248,13 @@ pub enum VarValue {
     Idkit(i32),
     DbRow(i32),
     Midi(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Cursor(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     MapArea(i32),
     #[cfg(since_530)]
     Graphic(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ChatPhrase(i32),
     #[cfg(since_530)]
     Jingle(i32),
@@ -262,13 +262,13 @@ pub enum VarValue {
     ChatCat(i32),
     #[cfg(since_530)]
     Model(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Texture(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Bas(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Vorbis(i32),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     MapElement(i32),
 }
 
@@ -301,13 +301,13 @@ impl VarValue {
             ScriptVarType::Idkit => VarValue::Idkit(value),
             ScriptVarType::DbRow => VarValue::DbRow(value),
             ScriptVarType::Midi => VarValue::Midi(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::Cursor => VarValue::Cursor(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::MapArea => VarValue::MapArea(value),
             #[cfg(since_530)]
             ScriptVarType::Graphic => VarValue::Graphic(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::ChatPhrase => VarValue::ChatPhrase(value),
             #[cfg(since_530)]
             ScriptVarType::Jingle => VarValue::Jingle(value),
@@ -315,13 +315,13 @@ impl VarValue {
             ScriptVarType::ChatCat => VarValue::ChatCat(value),
             #[cfg(since_530)]
             ScriptVarType::Model => VarValue::Model(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::Texture => VarValue::Texture(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::Bas => VarValue::Bas(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::Vorbis => VarValue::Vorbis(value),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             ScriptVarType::MapElement => VarValue::MapElement(value),
         }
     }
@@ -366,7 +366,7 @@ impl VarValue {
             | VarValue::Jingle(v)
             | VarValue::ChatCat(v)
             | VarValue::Model(v) => *v,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             VarValue::Cursor(v)
             | VarValue::MapArea(v)
             | VarValue::ChatPhrase(v)

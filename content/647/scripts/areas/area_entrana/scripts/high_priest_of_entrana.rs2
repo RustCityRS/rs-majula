@@ -1,6 +1,9 @@
 // 289's areas/area_entrana/scripts/high_priest_of_entrana.rs2, line for line.
 [opnpc1,high_priest_of_entrana]
 ~chatnpc("<p,happy>Many greetings. Welcome to our fair island.");
+if (%devious_main >= ^devious_seen_cutscene & %devious_main < ^devious_complete) {
+    @devious_high_priest;
+}
 // Desert Treasure: Malak's pot.
 if (%deserttreasure >= ^desert_hunt & (%fdvw_subquest = ^desert_blood_agreed | %fdvw_subquest = ^desert_blood_asked)) {
     if (inv_total(inv, fd_silver_pot) > 0 | inv_total(inv, fd_silver_pot_blood) > 0) {

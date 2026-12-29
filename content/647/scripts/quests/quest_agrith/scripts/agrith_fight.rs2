@@ -1,0 +1,147 @@
+// Shadow of the Storm: the final ritual and Agrith Naar, stages 120 to 124 (2011 wiki revision
+// 553061, "Defeating Agrith-Naar"). No source has a line of dialogue for this part, and none the
+// cutscene's camera, timing, animations or tiles: those here are ours.
+
+// From the circle: the incantation in the order of the book, the player's own order backwards.
+[label,agrith_final_ritual]
+def_int $right = true;
+def_int $position = 5;
+while ($position >= 1) {
+    def_int $word = ~agrith_chant_pick;
+    ~agrith_chant_say($word);
+    if ($word ! ~agrith_incantation_word($position)) {
+        $right = false;
+    }
+    $position = calc($position - 1);
+}
+if ($right = false) {
+    // Unsourced: the failure message (the first ritual's).
+    ~mesbox("Nothing happens. You must have said the words in the wrong order.");
+    return;
+}
+// One Agrith Naar a player.
+if (npc_find(^agrith_lair_centre, agrith_naar, 15, 0) = true) {
+    if (%npc_aggressive_player = uid) {
+        return;
+    }
+}
+loc_add(^agrith_lair_centre, summon_floor_spotanim_loc, 0, centrepiece_straight, 12);
+sound_synth(agrith_circle, 1, 0);
+p_delay(2);
+sound_synth(agrith_appear, 1, 0);
+npc_add(^agrith_lair_centre, agrith_naar, 1000);
+%npc_aggressive_player = uid;
+npc_setmode(none);
+npc_facesquare(^agrith_lair_matthew);
+p_delay(2);
+npc_anim(npc_param(attack_anim), 0);
+if (.npc_find(^agrith_lair_centre, agrith_matthew, 15, 0) = true) {
+    .npc_anim(human_death, 0);
+}
+p_delay(3);
+~agrith_remove_npc(agrith_matthew);
+npc_settimer(1);
+npc_setmode(applayer2);
+
+// Only the player who called him may attack him.
+[opnpc2,agrith_naar]
+if (%npc_aggressive_player ! uid) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start;
+
+[apnpc2,agrith_naar]
+if (%npc_aggressive_player ! uid) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start_ap;
+
+// He goes when the player who called him leaves.
+[ai_timer,agrith_naar]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (distance(coord, npc_coord) > 17) {
+    npc_del;
+}
+
+[ai_queue1,agrith_naar]
+gosub(npc_default_retaliate_ap);
+
+[ai_opplayer2,agrith_naar]
+~agrith_naar_attack;
+
+[ai_applayer2,agrith_naar]
+~agrith_naar_attack;
+
+// Melee up close and Fire Blast at a distance; against a protection prayer, the other one.
+[proc,agrith_naar_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+def_boolean $melee = false;
+if (npc_range(coord) <= 1) {
+    $melee = true;
+}
+if (~check_protect_prayer(^crush_style) = true) {
+    $melee = false;
+} else if (~check_protect_prayer(^magic_style) = true) {
+    $melee = true;
+}
+if ($melee = false) {
+    npc_setmode(applayer2);
+    ~npc_cast_spell_with_forced_max_hit(^fire_blast, npc_param(attackrate), 100); // 2011 wiki
+    return;
+}
+if (npc_range(coord) > 1) {
+    npc_setmode(opplayer2);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+def_int $damage = 0;
+if (randominc(~npc_melee_attack_roll) > randominc(~player_defence_roll_specific(npc_param(damagetype)))) {
+    $damage = randominc(110); // 2011 wiki: up to 110 life points
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+// The final blow counts only with Silverlight equipped, poison's included (2011 wiki).
+[ai_queue3,agrith_naar]
+if (finduid(%npc_aggressive_player) = true) {
+    if (inv_total(worn, silverlight) > 0 | inv_total(worn, agrith_silverlight_dyed) > 0) {
+        queue(agrith_naar_slain, 0, 0);
+    }
+}
+gosub(npc_death);
+
+[queue,agrith_naar_slain]
+if (%agrith_quest ! ^agrith_final) {
+    return;
+}
+%agrith_quest = ^agrith_calm;
+~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+
+// 2011 wiki: no dwarf multicannon in this battle. Setting one up elsewhere is not built.
+[opheld1,twpart1]
+if (%agrith_quest = ^agrith_final) {
+    if (npc_find(^agrith_lair_centre, agrith_naar, 20, 0) = true) {
+        mes("Some kind of demonic magic prevents the cannon from functioning");
+        return;
+    }
+}
+~displaymessage(^dm_default);

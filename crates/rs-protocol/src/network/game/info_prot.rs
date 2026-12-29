@@ -34,6 +34,27 @@ pub enum PlayerInfoProt {
     ModelAnims = 0x800,
 }
 
+#[cfg(rev = "592")]
+#[repr(u16)]
+#[derive(Clone, Copy, Eq, Hash, PartialEq)]
+pub enum PlayerInfoProt {
+    MoveSpeed = 0x1,
+    FaceEntity = 0x2,
+    BigInfo = 0x4,
+    Anim = 0x8,
+    Damage = 0x10,
+    Appearance = 0x20,
+    FaceCoord = 0x40,
+    Chat = 0x80,
+    Damage2 = 0x100,
+    TempMoveSpeed = 0x200,
+    Say = 0x400,
+    ModelAnims = 0x800,
+    SpotAnim = 0x1000,
+    BigInfo2 = 0x2000,
+    ExactMove = 0x8000,
+}
+
 #[cfg(rev = "647")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
@@ -82,23 +103,32 @@ impl PlayerInfoProt {
     pub const COUNT: usize = 10;
     #[cfg(rev = "530")]
     pub const COUNT: usize = 11;
+    #[cfg(rev = "592")]
+    pub const COUNT: usize = 13;
     #[cfg(since_647)]
     pub const COUNT: usize = 10;
 
     /// The mask header for the blocks in `masks`, and how many of its bytes
     /// are sent.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub const fn header(masks: u16) -> ([u8; 3], usize) {
         short_header(masks, Self::BigInfo as u16)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub const fn header(masks: u16) -> ([u8; 3], usize) {
         mask_header(
             Self::mask(masks),
             Self::BigInfo as u32,
             Self::BigInfo2 as u32,
         )
+    }
+
+    /// Model animations use the third mask byte on the wire.
+    #[cfg(rev = "592")]
+    const fn mask(masks: u16) -> u32 {
+        let anims = masks & Self::ModelAnims as u16;
+        (masks ^ anims) as u32 | ((anims as u32) << 5)
     }
 
     /// The blocks in `masks` as the 647 client reads them: the engine's two
@@ -149,6 +179,27 @@ impl PlayerInfoProt {
             Self::SpotAnim => 9,
             Self::FaceCoord => 10,
             Self::BigInfo => 255,
+        }
+    }
+
+    #[cfg(rev = "592")]
+    #[inline]
+    pub const fn to_index(self) -> usize {
+        match self {
+            Self::FaceCoord => 0,
+            Self::Say => 1,
+            Self::ExactMove => 2,
+            Self::ModelAnims => 3,
+            Self::MoveSpeed => 4,
+            Self::FaceEntity => 5,
+            Self::Chat => 6,
+            Self::SpotAnim => 7,
+            Self::Anim => 8,
+            Self::TempMoveSpeed => 9,
+            Self::Damage => 10,
+            Self::Appearance => 11,
+            Self::Damage2 => 12,
+            Self::BigInfo | Self::BigInfo2 => 255,
         }
     }
 
@@ -220,6 +271,22 @@ pub enum NpcInfoProt {
     FaceCoord = 0x200,
 }
 
+#[cfg(rev = "592")]
+#[repr(u16)]
+#[derive(Clone, Copy, Eq, Hash, PartialEq)]
+pub enum NpcInfoProt {
+    SpotAnim = 0x1,
+    Damage2 = 0x2,
+    Anim = 0x4,
+    FaceEntity = 0x8,
+    ChangeType = 0x10,
+    Damage = 0x20,
+    BigInfo = 0x40,
+    Say = 0x80,
+    FaceCoord = 0x400,
+    ModelAnims = 0x1000,
+}
+
 #[cfg(rev = "647")]
 #[repr(u16)]
 #[derive(Clone, Copy, Eq, Hash, PartialEq)]
@@ -258,7 +325,7 @@ impl NpcInfoProt {
     pub const COUNT: usize = 7;
     #[cfg(all(since_244, before_530))]
     pub const COUNT: usize = 8;
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub const COUNT: usize = 9;
     #[cfg(since_647)]
     pub const COUNT: usize = 7;
@@ -270,7 +337,7 @@ impl NpcInfoProt {
         ([masks as u8, 0, 0], 1)
     }
 
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub const fn header(masks: u16) -> ([u8; 3], usize) {
         short_header(masks, Self::BigInfo as u16)
     }
@@ -330,6 +397,23 @@ impl NpcInfoProt {
         }
     }
 
+    #[cfg(rev = "592")]
+    #[inline]
+    pub const fn to_index(self) -> usize {
+        match self {
+            Self::ModelAnims => 0,
+            Self::ChangeType => 1,
+            Self::Damage2 => 2,
+            Self::FaceCoord => 3,
+            Self::Anim => 4,
+            Self::SpotAnim => 5,
+            Self::FaceEntity => 6,
+            Self::Say => 7,
+            Self::Damage => 8,
+            Self::BigInfo => 255,
+        }
+    }
+
     #[cfg(rev = "647")]
     #[inline]
     pub const fn to_index(self) -> usize {
@@ -372,7 +456,7 @@ const fn short_header(masks: u16, big: u16) -> ([u8; 3], usize) {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 const fn mask_header(mut wire: u32, big: u32, big2: u32) -> ([u8; 3], usize) {
     let len = if wire >> 16 != 0 {
         wire |= big | big2;
@@ -386,9 +470,26 @@ const fn mask_header(mut wire: u32, big: u32, big2: u32) -> ([u8; 3], usize) {
     ([wire as u8, (wire >> 8) as u8, (wire >> 16) as u8], len)
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod tests {
     use super::*;
+
+    #[test]
+    #[cfg(rev = "592")]
+    fn extended_masks_match_the_592_client_readers() {
+        assert_eq!(
+            PlayerInfoProt::header(PlayerInfoProt::ExactMove as u16),
+            ([0x04, 0x80, 0], 2),
+        );
+        assert_eq!(
+            PlayerInfoProt::header(PlayerInfoProt::ModelAnims as u16),
+            ([0x04, 0x20, 1], 3),
+        );
+        assert_eq!(
+            NpcInfoProt::header(NpcInfoProt::ModelAnims as u16),
+            ([0x40, 0x10, 0], 2),
+        );
+    }
 
     #[test]
     #[cfg(rev = "647")]

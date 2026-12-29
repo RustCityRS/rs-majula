@@ -1,0 +1,14 @@
+// 2231
+[proc,clientscript_2231](int $int0)
+if ($int0 = 1) {
+    if_sethide(loginscreen:com_52, true);
+    if_settext(loginscreen:com_53, "Please wait...");
+    if_setonclick(loginscreen:com_53, null);
+    if_setonmouserepeat(loginscreen:com_53, null);
+    if_setcolour(loginscreen:com_53, 0x663300);
+} else {
+    if_sethide(loginscreen:com_52, false);
+    if_settext(loginscreen:com_53, "Continue Account Creation");
+    if_setonclick(loginscreen:com_53, "clientscript_2235");
+    if_setonmouserepeat(loginscreen:com_53, "clientscript_2233(loginscreen:com_53, loginscreen:com_9, loginscreen:background_layer)");
+}

@@ -1,0 +1,49 @@
+// The Tale of the Muspah's journal, View on the quest list's row 150 (quest_list.rs2).
+// 2011's: cache 786 has the quest's list row and requirements only; the journal's words are not in
+// it. The wording below is the RuneScape wiki's journal (rev 31961386, 2020), not 2011-confirmed.
+// No source found: the wording of the not-started entry, and which stages each later entry
+// belongs to (the later parts add theirs).
+[label,questlist_muspah]
+def_string $text;
+if (%mah1_quest = ^muspah_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Erjolf @dbl@outside the cave in the @red@Rellekka Hunter area@dbl@. I will need @red@6 Firemaking@dbl@, @red@8 Mining@dbl@, @red@10 Magic @dbl@and @red@10 Woodcutting@dbl@.";
+} else if (%mah1_quest >= ^muspah_complete) {
+    $text = "@dbl@I've given Erjolf the Muspah's tail. He seems delighted with it, and is sure it'll help him pass the Trials.|@red@QUEST COMPLETE!|";
+    if (%mah1_museum_reward_due = 0) {
+        $text = "<$text>@dbl@The Trollweiss natural historian also gave me an antique lamp.|";
+    }
+    $text = "<$text>@dbl@I promised Ali the Wise that I'd tell him the outcome of my adventure. I can find him at his den in Nardah.";
+} else if (%mah1_quest >= ^muspah_entombed) {
+    $text = "@dbl@I managed to persuade Jhallan to make me a trophy to give to Erjolf. He's given me the Muspah's tail, which he's somehow conjured. Ali the Wise was right, the Mahjarrat must be powerful mages to be able to create an object from thin air!|I should give the Muspah's tail to Erjolf at the canoe I made in the Trollweiss Hunter Area.";
+} else if (%mah1_quest >= ^muspah_resting_found & testbit(%mah1_perm2, ^muspah_bored_bit) = true) {
+    $text = "@dbl@I've bored the sapphires in to the ice around the creature. Next I need to enchant the sapphires.";
+} else if (%mah1_quest >= ^muspah_resting_found) {
+    $text = "@dbl@To hibernate Jhallan I will need:|Four Sapphires.|Four Cosmic runes|Four Water runes|A knife to bore the sapphires into the ice around Jhallan.";
+} else if (%mah1_quest >= ^muspah_beneath) {
+    $text = "@dbl@Jhallan needs me to find a peaceful cave to hibernate in. It needs to be ice cold, can't be too light or too noisy, and must be free of creatures.|I can help by collecting the same supplies I used to wake him up.";
+} else if (%mah1_quest >= ^muspah_canoe_made) {
+    $text = "@dbl@The creature the Muspah turned into is a Mahjarrat named Jhallan. His race have a rejuvenation ritual, but one of their kind is sacrificed following a battle.|Jhallan is too weak to fight, so he hibernated in the ice under the Ritual site to be rejuvenated without fighting. But the ice around him melted and carried him far from the Ritual site. Now he doesn't have the strength to hibernate again.";
+} else if (%mah1_quest >= ^muspah_canoe_told) {
+    $text = "@dbl@I should meet Erjolf on the west coast of the Trollweiss Hunter Area, near where the snow begins. He's going to show me where I can make a canoe to reach the caves under the ritual site.";
+} else if (%mah1_quest >= ^muspah_jhallan) {
+    $text = "@dbl@The Muspah has transformed into another creature! He's a Mahjarrat and was hibernating in the ice to avoid being sacrificed in a ritual of rejuvenation. He wants me to help him hibernate again in the caves under the ritual site. I should talk to Erjolf to find a way of getting there.";
+} else if (%mah1_quest >= ^muspah_awake) {
+    $text = "@dbl@Erjolf tried to cut a trophy from the monster, but it was alive, which scared Erjolf off. The Muspah is just standing there. I suppose I could try talking to it.";
+} else if (%mah1_quest >= ^muspah_ali_ice) {
+    $text = "@dbl@I told Ali about the creature in the ice. He seemed daunted that I had found a creature which looked the same as the statue. He also says the creature is a myth. He tells me that, over time, many races have come to this world, each bringing with them their own tales and folklore. The creature in the ice is a Muspah, a nightmare creature from the imagination of a race which is from a particularly vicious plane. Members of this race are rare, but they are very strong magic users. Ali says that magic is probably involved with this Muspah, and I'll need to use magic to melt the ice around.|To melt the ice I will need four cut Sapphires.|I'll also need four cosmic runes and four water runes to enchant the sapphires.|Finally, I'll need a knife to bore the sapphires into the ice around the monster.";
+} else if (%mah1_quest >= ^muspah_statue_dug) {
+    $text = "@dbl@I found the statue, and just as I was digging the sand from around it, a curious traveller appeared. He seemed quite excited about the statue. I should keep speaking to him until he's told me all he has to say.";
+} else if (%mah1_quest >= ^muspah_described) {
+    $text = "@dbl@The natural historian seems to think the monster is a myth, but did say it matched a statue rumoured to be found in the desert. Apparently, no one has been able to find this statue yet, but it's somewhere east of the Desert Mining Camp. There's a small reward from the historian if I can tell him where the statue is. I should try to find that statue, taking a spade with me in case I need to dig it out of the sand.";
+} else if (%mah1_quest >= ^muspah_described_wrong) {
+    $text = "@dbl@I've spoken to a natural historian at the Trollweiss Hunter Area, but I've not described the monster to him properly yet. If I need to remind myself what it looks like I can always go back to the cave to look at it again. I should try to describe the monster to the natural historian.";
+} else if (%mah1_quest >= ^muspah_historian_sent) {
+    $text = "@dbl@Erjolf suggested I should go to the Trollweiss Hunter Area and speak to the natural historian to find out more about the creature. I should take a good look at it first so I know how to describe the creature once I get there.";
+} else if (%mah1_quest >= ^muspah_ice_melted) {
+    $text = "@dbl@Just as I'd finished melting all the ice in the middle of the pool, Erjolf called me. I should go and speak to him.";
+} else if (%mah1_quest >= ^muspah_crossed_stream) {
+    $text = "@dbl@Erjolf has a plan to reach whatever's in the ice in the middle of the pool. I should listen carefully to his plan.|He's shown me how to make a fire raft by using a knife on some driftwood. I can then launch the fire raft if I have a tinderbox.|To get the fire rafts to reach the ice in the middle of the pool I'll need to adjust the current in the pool. I can use a spade to unblock the streams leading out of the pool, and to block them up again from the ice piles near each stream.|I should continue doing this until I have melted all the ice. I need to adjust the current in the pool by blocking and unblocking streams so that the rafts reach all the ice.";
+} else {
+    $text = "@dbl@I promised to keep @red@Erjolf@dbl@'s secret so he led me into the @red@cave@dbl@. I should follow him through the cave then speak to him.";
+}
+~quest_journal("The Tale of the Muspah", $text);
