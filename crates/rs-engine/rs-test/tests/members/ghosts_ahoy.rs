@@ -2120,6 +2120,8 @@ fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
     for stat in 0..4 {
         p.stats.base_levels[stat] = 99;
         p.stats.levels[stat] = 99;
+        // Level 99's experience (tenths): a hit's stat_advance keeps the level.
+        p.stats.xp[stat] = 130_344_310;
     }
     wear(engine, c, 3, "rune_scimitar");
     stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
