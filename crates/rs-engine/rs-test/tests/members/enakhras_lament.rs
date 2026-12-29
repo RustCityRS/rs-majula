@@ -394,3 +394,150 @@ fn a_chisel_splits_sandstone() {
         no_errors(engine);
     });
 }
+
+const HEAD_STONE: i32 = 30;
+const TEMPLE: i32 = 40;
+
+/// Uses the backpack obj on the statue (`OPLOCT`) and waits for the walk.
+fn use_on_statue(engine: &mut Engine, client: &mut HarnessClient, obj: &str) {
+    let statue = id(engine, "loc", "enakh_statue_east_multiloc");
+    let slot = slot_of(engine, client, obj) as u16;
+    let o = id(engine, "obj", obj);
+    engine.harness_telejump(client.pid, STATUE.0 - 1, 0, STATUE.1);
+    settle(engine, client, 2);
+    client.op_loc_t(STATUE.0, STATUE.1, statue, BACKPACK, slot, o);
+}
+
+fn statue(engine: &Engine, client: &HarnessClient) -> i32 {
+    bits(engine, client, "enakh_multivarbits", 13, 17)
+}
+
+fn tile(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+/// Clicks op 1 on a loc from a free tile beside its south-west corner and waits.
+fn climb(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, level, z): (u16, u8, u16)) {
+    let t = id(engine, "loc", loc);
+    let (ax, az) = [(x - 1, z), (x, z - 1), (x, z + 1), (x + 1, z)]
+        .into_iter()
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .unwrap_or_else(|| panic!("a tile beside {loc}"));
+    engine.harness_telejump(client.pid, ax, level, az);
+    settle(engine, client, 2);
+    client.op_loc(1, x, z, t);
+    settle(engine, client, 8);
+}
+
+/// From the placed base: the 20 kg body, the detail, the head, the fall into the temple, and
+/// the way out and back in through the north-east entrance.
+#[test]
+fn the_body_and_head_drop_the_statue_into_the_temple() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_head", HEAD_STONE);
+        set_var(engine, &client, "enakh_multivarbits", 1 << 13);
+        give(engine, &client, 0, "chisel");
+
+        let t = talk_near(engine, &mut client, LAZIM, &["I'll do it right away!"]);
+        seen(&t, "Twenty kilograms should be enough");
+        give(engine, &client, 1, "enakh_sandstone_large");
+        give(engine, &client, 2, "enakh_sandstone_large");
+        let t = talk_near(
+            engine,
+            &mut client,
+            LAZIM,
+            &[
+                "Yes, I have more stone.",
+                "Here's a large 10 kg block.",
+                "Yes, I have more stone.",
+                "Here's a large 10 kg block.",
+            ],
+        );
+        seen(&t, "enough to use for the statue's body");
+        assert_eq!(held(engine, &client, "enakh_sandstone_huge_body"), 1);
+        let t = talk_near(engine, &mut client, LAZIM, &[]);
+        seen(&t, "Get your chisel ready");
+        use_on_obj(engine, &mut client, "chisel", "enakh_sandstone_huge_body");
+        assert_eq!(held(engine, &client, "enakh_sandstone_crafted_body"), 1);
+        let t = talk_near(engine, &mut client, LAZIM, &[]);
+        seen(&t, "Not as dense as you look");
+        use_on_statue(engine, &mut client, "enakh_sandstone_crafted_body");
+        settle(engine, &mut client, 6);
+        assert_eq!(statue(engine, &client), 2);
+        let t = talk_near(engine, &mut client, LAZIM, &[]);
+        seen(&t, "You utter incompetent!");
+        use_on_statue(engine, &mut client, "chisel");
+        settle(engine, &mut client, 8);
+        assert_eq!(statue(engine, &client), 3);
+
+        // The head: your own is refused, then a god's, then a change of mind.
+        let t = talk_near(
+            engine,
+            &mut client,
+            LAZIM,
+            &[
+                "I think it should have my head!",
+                "I think it should have a god's head.",
+                "I'll use Zamorak's head",
+            ],
+        );
+        seen(&t, "Now choose something sensible.");
+        seen(&t, "Memories like fishing nets.");
+        let t = talk_near(
+            engine,
+            &mut client,
+            LAZIM,
+            &[
+                "Yes, I'd like to change my choice.",
+                "I think it should have a camel's head.",
+            ],
+        );
+        seen(&t, "A human statue with a camel's head?");
+        give(engine, &client, 1, "enakh_granite_medium");
+        let t = talk_near(engine, &mut client, LAZIM, &[]);
+        seen(&t, "Just craft it into the correct head.");
+        use_on_obj(engine, &mut client, "chisel", "enakh_granite_medium");
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "enakh_statue_head_camel"), 1);
+
+        use_on_statue(engine, &mut client, "enakh_statue_head_camel");
+        let mut texts = Vec::new();
+        for _ in 0..4 {
+            texts.extend(converse(engine, &mut client, &[], 300).texts);
+            settle(engine, &mut client, 10);
+        }
+        let t = Conversation {
+            texts,
+            ..Default::default()
+        };
+        seen(&t, "You said you'd make the statue's head look like a camel.");
+        seen(&t, "Argh, my duodenum!");
+        seen(&t, "Lazim has some explaining to do!");
+        assert_eq!(quest(engine, &client), TEMPLE);
+        assert_eq!(held(engine, &client, "enakh_statue_head_camel"), 0);
+        // Camel head over the broken ground, and Lazim in the temple with you.
+        assert_eq!(statue(engine, &client), 31);
+        assert_eq!(bits(engine, &client, "enakh_varbits", 0, 3), 1);
+        assert_eq!(bits(engine, &client, "enakh_multivarbits", 25, 25), 1);
+        let (x, level, z) = tile(engine, &client);
+        assert_eq!((x >> 6, level, z >> 6), (48, 0, 145), "in the temple");
+        assert!(walkable(x, level, z), "landed on open ground");
+
+        // Up the ladder, out by the sand pile, and back in by the boulder.
+        climb(engine, &mut client, "enakh_temple_ladderup", (3127, 0, 9329));
+        assert_eq!(tile(engine, &client).1, 1, "up the ladder");
+        climb(engine, &mut client, "enakh_temple_sand_pile", (3124, 1, 9329));
+        let (x, level, z) = tile(engine, &client);
+        assert_eq!((x >> 6, level, z >> 6), (49, 0, 45), "on the surface");
+        assert!(walkable(x, level, z), "surfaced on open ground");
+        climb(engine, &mut client, "enakh_secret_boulder_multiloc_e", (3194, 0, 2925));
+        let (x, level, z) = tile(engine, &client);
+        assert_eq!((x >> 6, level, z >> 6), (48, 1, 145), "back inside");
+        assert!(walkable(x, level, z), "arrived on open ground");
+        climb(engine, &mut client, "enakh_temple_ladderdown", (3127, 1, 9329));
+        assert_eq!(tile(engine, &client).1, 0, "down the ladder");
+        no_errors(engine);
+    });
+}
