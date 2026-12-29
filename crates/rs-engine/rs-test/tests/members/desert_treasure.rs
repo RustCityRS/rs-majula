@@ -1310,3 +1310,178 @@ fn finish_off_one(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
         converse(engine, client, &[], 3);
     }
 }
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+/// Clicks a loc's first option from a named tile, on any level.
+fn loc_from(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+    from: (u16, u8, u16),
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    engine.harness_telejump(client.pid, from.0, from.1, from.2);
+    settle(engine, client, 3);
+    keep_alive(engine, client);
+    client.op_loc(1, at.0, at.1, loc);
+    converse(engine, client, &[], 12)
+}
+
+/// Stands on a walkable tile beside an npc of that size.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, size: i16) {
+    let c = engine.get_npc(nid).expect("the npc is there").npc.pathing.coord;
+    let at = [(-1, 0), (size, 0), (0, -1), (0, size)]
+        .into_iter()
+        .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, c.y(), z))
+        .expect("a tile beside the npc");
+    engine.harness_telejump(client.pid, at.0, c.y(), at.1);
+    settle(engine, client, 2);
+    keep_alive(engine, client);
+}
+
+/// Smashes an ice block until its varbit frees the troll, then hears out what follows.
+fn smash(engine: &mut Engine, client: &mut HarnessClient, block: &str, bit: i32) -> Conversation {
+    let nid = npcs(engine, block)[0].0;
+    beside(engine, client, nid, 2);
+    let mut said = Conversation::default();
+    for _ in 0..40 {
+        if varbit2(engine, client, bit, 1) == 1 {
+            break;
+        }
+        let npc = engine.get_npc_mut(nid).expect("the block stays");
+        npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        npc.npc.stats.levels[NpcStat::Defence as usize] = 0;
+        client.op_npc(2, nid);
+        keep_alive(engine, client);
+        let c = converse(engine, client, &[], 3);
+        said.texts.extend(c.texts);
+        said.messages.extend(c.messages);
+    }
+    assert_eq!(varbit2(engine, client, bit, 1), 1, "{block} is smashed");
+    let c = converse(engine, client, &[], 300);
+    said.texts.extend(c.texts);
+    said.messages.extend(c.messages);
+    said
+}
+
+#[test]
+fn the_ice_diamond_is_won_by_freeing_the_troll_parents() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_ice", HUNT);
+
+        let t = talk_near(engine, &mut client, "fourdiamonds_troll_child", &[]);
+        says(&t, &["Hello there.", "Waaaaaaa!"]);
+        let t = loc_from(engine, &mut client, "icegate_left", (2838, 3739), (2837, 0, 3739));
+        says(&t, &["The bars are frozen tightly shut"]);
+        assert_eq!(coord(engine, &client), (2837, 0, 3739), "the gate is shut");
+
+        put(engine, &client, "inv", 0, "cake", 1);
+        let child = npcs(engine, "fourdiamonds_troll_child")[0].0;
+        beside(engine, &mut client, child, 1);
+        let cake = id(engine, "obj", "cake");
+        client.op_npc_t(child, BACKPACK, 0, cake);
+        let t = converse(engine, &mut client, &[], 30);
+        says(&t, &["Take this and dry those tears...", "(sniff)"]);
+        assert_eq!(held(engine, &client, "cake"), 0);
+        let t = talk_near(engine, &mut client, "fourdiamonds_troll_child", &["Yes"]);
+        says(&t, &["Do we have a deal?", "Absolutely."]);
+        assert_eq!(varbit2(engine, &client, 19, 5), 2);
+
+        engine.harness_player_mut(client.pid).unwrap().stats.levels[0] = 50;
+        let t = loc_from(engine, &mut client, "icegate_left", (2838, 3739), (2837, 0, 3739));
+        says(&t, &["You are much smaller than most trolls"]);
+        assert_eq!(coord(engine, &client), (2839, 0, 3739), "through the gate");
+        for _ in 0..45 {
+            keep_alive(engine, &client);
+            settle(engine, &mut client, 1);
+        }
+        let attack = engine.harness_player(client.pid).unwrap().stats.levels[0];
+        assert!(attack < 50, "the ice wind drains stats: {attack}");
+
+        let cave = "trollrescue_troll_cave_entrance";
+        let t = loc_from(engine, &mut client, cave, (2868, 3718), (2867, 0, 3719));
+        chatted(
+            &t.messages,
+            "The entrance to the cave is covered in too much ice to get through.",
+        );
+        let mut chat = Vec::new();
+        for _ in 0..12 {
+            if varbit2(engine, &client, 11, 5) >= 5 {
+                break;
+            }
+            let (nid, ..) = (1..=7)
+                .flat_map(|n| npcs(engine, &format!("trollrescue_icetroll_melee{n}")))
+                .next()
+                .expect("ice trolls on the path");
+            beside(engine, &mut client, nid, 2);
+            chat.extend(finish_off(engine, &mut client, nid).messages);
+        }
+        assert_eq!(varbit2(engine, &client, 11, 5), 5);
+        chatted(&chat, "A chunk of ice falls away from the cave entrance...");
+
+        let t = loc_from(engine, &mut client, cave, (2868, 3718), (2867, 0, 3719));
+        chatted(&t.messages, "You can feel an evil presence nearby...");
+        let inside = coord(engine, &client);
+        assert!(walkable(inside.0, inside.1, inside.2), "{inside:?}");
+        let kamil = npcs(engine, "icediamond_icewarrior");
+        assert_eq!(kamil.len(), 1, "Kamil spawns");
+        beside(engine, &mut client, kamil[0].0, 1);
+        let t = finish_off(engine, &mut client, kamil[0].0);
+        says(&t, &["the 'bad man' that the troll kid was on about"]);
+        assert_eq!(varbit2(engine, &client, 10, 1), 1);
+        loc_from(
+            engine,
+            &mut client,
+            "trollrescue_troll_cave_exit",
+            (2872, 3719),
+            inside,
+        );
+        let outside = coord(engine, &client);
+        assert!(outside.0 < 2868 && walkable(outside.0, 0, outside.2), "{outside:?}");
+
+        let ledge = "trollrescue_blankmodel";
+        let t = loc_from(engine, &mut client, ledge, (2837, 3804), (2837, 0, 3805));
+        says(&t, &["without some spiked boots"]);
+        assert_eq!(coord(engine, &client).1, 0);
+        put(engine, &client, "worn", 10, "death_spikedboots", 1);
+        loc_from(engine, &mut client, ledge, (2837, 3804), (2837, 0, 3805));
+        assert_eq!(coord(engine, &client), (2837, 1, 3803), "up the ledge");
+
+        loc_from(engine, &mut client, "icegate_left_small", (2853, 3808), (2852, 1, 3809));
+        let bridge = coord(engine, &client);
+        assert_eq!(bridge, (2851, 2, 3809), "onto the bridge");
+        assert!(walkable(bridge.0, bridge.1, bridge.2));
+        loc_from(engine, &mut client, "trollrescue_blankmodel2", (2852, 3809), bridge);
+        let off = coord(engine, &client);
+        assert_eq!(off, (2855, 1, 3809), "off the bridge");
+        assert!(walkable(off.0, off.1, off.2));
+
+        let t = smash(engine, &mut client, "troll_block_1", 17);
+        says(&t, &["please, you must free my wife as well!"]);
+        let t = smash(engine, &mut client, "troll_block_2", 18);
+        says(
+            &t,
+            &[
+                "Phew! Am I glad to be out of that big ice cube!",
+                "You are transported back to the Ice gate with the trolls.",
+                "Thanks for getting my mom and dad away from the bad man!",
+            ],
+        );
+        assert_eq!(coord(engine, &client), (2837, 0, 3739));
+        assert_eq!(held(engine, &client, "fd_icediamond"), 1);
+        assert_eq!(varbit2(engine, &client, 19, 5), 5);
+
+        empty(engine, &client);
+        let t = talk_near(engine, &mut client, "fourdiamonds_troll_child", &[]);
+        says(&t, &["I lost that diamond of Ice you gave me..."]);
+        assert_eq!(held(engine, &client, "fd_icediamond"), 1);
+        no_errors(engine);
+    });
+}
