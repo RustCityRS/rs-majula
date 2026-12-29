@@ -437,3 +437,106 @@ fn the_laughing_miner_sells_beer_but_no_kelda_stout() {
         says(&t, &["Sorry, we've stopped selling those."]);
     });
 }
+
+const ROWDY: (u16, u16) = (2906, 10198);
+const GAUSS: (u16, u16) = (2838, 10195);
+const KHORVAK: (u16, u16) = (2864, 9876);
+
+/// The Rowdy dwarf's list, in `forgettabletale_rowdy_obj`'s order.
+const ROWDY_ITEMS: [&str; 24] = [
+    "amulet_mould",
+    "acne_potion",
+    "anchovie_pizza",
+    "ashes",
+    "banana",
+    "bat_bones",
+    "broken_glass",
+    "burnt_chicken",
+    "cabbage",
+    "eye_patch",
+    "feud_karidian_fakebeard",
+    "flier",
+    "pink_skirt",
+    "potato",
+    "red_cape",
+    "studded_chaps",
+    "horsey_brown",
+    "vampire_dust",
+    "spinning_plate",
+    "feud_camel_pooh_bucket",
+    "king_worm",
+    "swamp_tar",
+    "white_apron",
+    "steel_dart",
+];
+
+#[test]
+fn the_three_drinking_buddies_give_seeds_two_to_four() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_seeds", 30, ROWDY);
+        give(engine, &client, 0, "kelda_hop_seed", 1);
+
+        let t = talk(engine, &mut client, "dwarf_city_rowdy_dwarf", &[]);
+        let pick = var(engine, &client, "forgettabletale_rowdy_item") as usize;
+        assert!((1..=24).contains(&pick), "rowdy item {pick}");
+        let item = ROWDY_ITEMS[pick - 1];
+        let name = engine.cache.objs.get_by_debugname(item).unwrap().name.clone();
+        let name = name.expect("item name");
+        says(
+            &t,
+            &[
+                "Hold on a second there, I need your help!",
+                &format!("Lemme think... oh yesh. Get me... {name}."),
+                "You can at least make the effort.",
+            ],
+        );
+        let t = talk(engine, &mut client, "dwarf_city_rowdy_dwarf", &[]);
+        says(&t, &["Look a little harder!"]);
+        give(engine, &client, 1, item, 1);
+        let t = talk(engine, &mut client, "dwarf_city_rowdy_dwarf", &[]);
+        says(&t, &["Shplendid! Give that to me please!"]);
+        assert_eq!(total(engine, &client, item), 0);
+        assert_eq!(total(engine, &client, "kelda_hop_seed"), 2);
+
+        stand(engine, &mut client, KHORVAK);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarfrock_engineer2",
+            &["What if I offer you a drink?"],
+        );
+        says(&t, &["Shtout's are just on the table over there, help yourshelf!"]);
+        assert_eq!(total(engine, &client, "kelda_hop_seed"), 2);
+        give(engine, &client, 1, "dwarven_stout", 1);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarfrock_engineer2",
+            &["What if I offer you a drink?"],
+        );
+        says(&t, &["I'm still looking for some Kelda hop seeds."]);
+        assert_eq!(total(engine, &client, "dwarven_stout"), 0);
+        assert_eq!(total(engine, &client, "kelda_hop_seed"), 3);
+
+        stand(engine, &mut client, GAUSS);
+        let t = talk(engine, &mut client, "dwarf_city_dwarf_man6", &[]);
+        says(&t, &["Then go get something from the bar!"]);
+        give(engine, &client, 1, "beer", 1);
+        let t = talk(engine, &mut client, "dwarf_city_dwarf_man6", &[]);
+        says(&t, &["Were you going to have a toast to our good health?"]);
+        assert_eq!(total(engine, &client, "beer_glass"), 1);
+        assert_eq!(total(engine, &client, "kelda_hop_seed"), 4);
+        // Given bits 14-16, told bits 17-19.
+        assert_eq!(var(engine, &client, "forget_main_var") >> 14 & 0x3F, 0x3F);
+
+        stand(engine, &mut client, DRUNK);
+        let t = talk(
+            engine,
+            &mut client,
+            "dwarf_city_drunken_dwarf",
+            &["I need to know about the Red Axe..."],
+        );
+        says(&t, &["Not yet, no. I need to grow my seeds into hops first."]);
+    });
+}
