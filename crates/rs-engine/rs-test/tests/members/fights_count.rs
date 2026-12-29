@@ -8,6 +8,7 @@
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
+use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -58,23 +59,37 @@ fn nids(engine: &Engine, name: &str) -> Vec<Nid> {
         .collect()
 }
 
+/// Runs a staff command as this player, who is staff only for that long.
+fn staff_cheat(engine: &mut Engine, client: &mut HarnessClient, cheat: &str) {
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Maintainer;
+    client.client_cheat(cheat);
+    settle(engine, client, 2);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .staff_mod_level = StaffModLevel::Normal;
+}
+
 /// A strong player on open ground in Lumbridge.
 fn fighter(engine: &mut Engine, name: &str) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
     for stat in ["attack", "strength", "defence"] {
-        client.client_cheat(&format!("setstat {stat} 99"));
-        settle(engine, &mut client, 2);
+        staff_cheat(engine, &mut client, &format!("setstat {stat} 99"));
     }
+    let player = engine.harness_player(client.pid).unwrap();
+    assert_eq!(player.stats.levels[..3], [99; 3], "a strong player");
     client
 }
 
 /// Adds the npc beside the player.
 fn add(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
     let before = nids(engine, name);
-    client.client_cheat(&format!("npcadd {name}"));
-    settle(engine, client, 2);
+    staff_cheat(engine, client, &format!("npcadd {name}"));
     let mut new = nids(engine, name);
     new.retain(|n| !before.contains(n));
     *new.first().unwrap_or_else(|| panic!("{name} is added"))
@@ -215,11 +230,21 @@ fn sigmund_speaks_and_protects_himself() {
         let ladder = engine.cache.locs.get_by_debugname("slice_ladder_train");
         let ladder = ladder.unwrap().id;
         let (x, z) = LADDER;
-        engine.harness_telejump(client.pid, x, 0, z - 1);
-        settle(engine, &mut client, 3);
-        client.op_loc(1, x, z, ladder);
-        settle(engine, &mut client, 4);
-        let sigmund = nids(engine, "slice_sigmund_showdown")[0];
+        for (dx, dz) in [(0i16, 1i16), (1, 0), (0, -1), (-1, 0)] {
+            let (px, pz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+            if rsmod::is_flagged(px, pz, 0, 0x100 | 0x200000)
+                || !nids(engine, "slice_sigmund_showdown").is_empty()
+            {
+                continue;
+            }
+            engine.harness_telejump(client.pid, px, 0, pz);
+            settle(engine, &mut client, 3);
+            client.op_loc(1, x, z, ladder);
+            settle(engine, &mut client, 6);
+        }
+        let sigmund = *nids(engine, "slice_sigmund_showdown")
+            .first()
+            .expect("Sigmund waits up the ladder");
         let mut said = false;
         for tick in 0..200 {
             if said && !nids(engine, "slice_sigmund_melee").is_empty() {

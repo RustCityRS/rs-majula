@@ -169,6 +169,7 @@ fn tokens<'a>(source: &'a str, path: &PathBuf) -> Vec<(usize, &'a str)> {
     let (tokens, spans, errors) = Lexer::new(source, path).tokenize_spanned();
     assert!(errors.is_empty(), "{}: does not lex", path.display());
     let mut out: Vec<(usize, &str)> = Vec::new();
+    let mut kind_before = Kind::EndOfFile;
     for (token, span) in tokens.iter().zip(spans) {
         if matches!(
             token.kind,
@@ -176,15 +177,18 @@ fn tokens<'a>(source: &'a str, path: &PathBuf) -> Vec<(usize, &'a str)> {
         ) {
             continue;
         }
-        // `.%name`, the second player's variable, as one.
-        if token.kind == Kind::GameVar
-            && let Some(last) = out.last_mut()
-            && last.1 == "."
-            && last.0 + 1 == span.start
+        // `%name`, `$name` and the second player's `.%name` come in pieces: as one.
+        if let Some(last) = out.last_mut()
+            && last.0 + last.1.len() == span.start
+            && (matches!(last.1, "%" | "$" | ".%" | ".$")
+                && matches!(kind_before, Kind::GameVar | Kind::LocalVar)
+                || last.1 == "." && token.kind == Kind::GameVar)
         {
             last.1 = &source[last.0..span.end];
+            kind_before = token.kind;
             continue;
         }
+        kind_before = token.kind;
         out.push((span.start, &source[span]));
     }
     out
