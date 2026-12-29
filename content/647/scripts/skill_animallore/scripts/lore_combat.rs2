@@ -186,7 +186,7 @@ if (npc_getmode ! opnpc2 & finduid(%npc_attacking_uid) = true) {
 // while carrying items, they will be dropped on the floor").
 [ai_queue3,_lore_familiar]
 npc_setmode(null);
-npc_anim(npc_param(death_anim), 0);
+~npc_death_fall;
 if (finduid(%npc_attacking_uid) = true) {
     queue(lore_familiar_died, 0, 0);
 }
