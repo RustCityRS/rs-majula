@@ -528,8 +528,6 @@ fn the_stone_slab_vein_needs_training() {
 
 // ---- Part 3: casting, training, slabs, pillars, planks and the tunnel permission ----
 
-/// `Inventory` (149:0).
-const PACK: i32 = 149 << 16;
 
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -654,7 +652,7 @@ fn a_chisel_makes_a_pillar_of_a_slab() {
         give(engine, &client, 2, "dillo_stone_slab");
         let obj = |name: &str| engine.cache.objs.get_by_debugname(name).unwrap().id;
         let (chisel, slab) = (obj("chisel"), obj("dillo_stone_slab"));
-        client.if_button_t(PACK, 0, chisel, PACK, 2, slab);
+        client.if_button_t(rs_test::names::BACKPACK, 0, chisel, rs_test::names::BACKPACK, 2, slab);
         settle(engine, &mut client, 6);
         assert_eq!(have(engine, &client, "dillo_stone_pillar"), 1);
         assert_eq!(have(engine, &client, "dillo_stone_slab"), 0);
