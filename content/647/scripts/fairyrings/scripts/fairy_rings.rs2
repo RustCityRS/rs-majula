@@ -125,6 +125,10 @@ if ($hideout = true) {
     }
     ~fairy_ring_log_visit($code);
 }
+// 2011 puts the player in the middle of the ring as the dial closes, then plays the vanish there
+// (YouTube oTPMnfr0y1g, 2011-06-14, 13 s and 24 s; UnBlX0LVujQ, 2011-07-01, 53 s and 62 s).
+p_teleport(0_37_69_44_18);
+p_delay(0);
 ~player_teleport_fairy($to);
 
 [proc,fairy_ring_has_light]()(boolean)

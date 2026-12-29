@@ -13,7 +13,8 @@
 if (%eadgar_quest < ^eadgar_complete) {
     return(false);
 }
-if (%feud_var < 28) {
+// STAND-IN: how much of The Feud 2011 asked for, spec says "part"; its completion value (28).
+if (%feud_var < ^feud_complete) {
     return(false);
 }
 if (%junglepotion < ^junglepotion_complete) {

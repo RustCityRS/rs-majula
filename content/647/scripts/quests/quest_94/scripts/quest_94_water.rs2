@@ -131,7 +131,7 @@ if (testbit(%elemental_quest_2_water_door, 0) = true) {
     return;
 }
 if (%elemental_quest_2_water_level = 1) {
-    mes("You pull the lever but nothing happens. Maybe the tank needs to be empty first.");
+    ~mesbox("You pull the lever but nothing happens. Maybe the tank needs to be empty first.");
     return;
 }
 %elemental_quest_2_water_door = calc(1 + getbit_range(%elemental_quest_2_water_door, 1, 3) * 2);
@@ -139,7 +139,7 @@ if (%elemental_quest_2_water_level = 1) {
 // The corkscrew lever drives the rack with the jig: into the chamber in two turns, back out in two.
 [oploc1,elem2_corkscrew]
 if (testbit(%elemental_quest_2_water_door, 0) = false) {
-    mes("You cannot extend the rack while the door is closed.");
+    ~mesbox("You cannot extend the rack while the door is closed.");
     return;
 }
 anim(human_elem2_corkscrew, 0);
@@ -153,6 +153,8 @@ if ($rack = 3) {
 }
 %elemental_quest_2_water_door = calc(1 + $rack * 2);
 
+// The valves' "You open the valve." and "You close the valve." are dialog boxes
+// (youtu.be/EDvvHIqGpek 6:28, 2011-08-22).
 // The inlet valve, west of the lever, floods the chamber.
 [oploc1,elem2_valve_1]
 if (testbit(%elemental_quest_2_water_door, 0) = true) {
@@ -161,17 +163,19 @@ if (testbit(%elemental_quest_2_water_door, 0) = true) {
 }
 if (%elemental_quest_2_water_valve_1 = 1) {
     %elemental_quest_2_water_valve_1 = 0;
+    ~mesbox("You close the valve.");
     return;
 }
 %elemental_quest_2_water_valve_1 = 1;
 %elemental_quest_2_water_level = 1;
-mes("You open the valve.");
+~mesbox("You open the valve.");
 
 // The outlet valve, east of the lever, drains it. With the piping broken the air whistles in and
 // nothing drains.
 [oploc1,elem2_valve_2]
 if (%elemental_quest_2_water_valve_2 = 1) {
     %elemental_quest_2_water_valve_2 = 0;
+    ~mesbox("You close the valve.");
     return;
 }
 if (%elemental_quest_2_water_state = 0) {
@@ -179,8 +183,8 @@ if (%elemental_quest_2_water_state = 0) {
     return;
 }
 %elemental_quest_2_water_valve_2 = 1;
-mes("You open the valve.");
 if (%elemental_quest_2_water_level = 0) {
+    ~mesbox("You open the valve.");
     return;
 }
 %elemental_quest_2_water_level = 0;
@@ -190,3 +194,4 @@ mes("The water is drained.");
 if (%elemental_quest_2_jig_pos = 2 & %elemental_quest_2_jig_state = 3 & getbit_range(%elemental_quest_2_water_door, 1, 3) = 2) {
     %elemental_quest_2_jig_state = 4;
 }
+~mesbox("You open the valve.");

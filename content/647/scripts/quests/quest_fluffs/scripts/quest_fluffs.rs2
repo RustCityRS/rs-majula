@@ -44,6 +44,8 @@ if(.npc_find(npc_coord, $other_boy, 3, ^vis_lineofsight) = true) {
     ~chatnpc("<p,neutral>Ohh...well, in that case I might be able to help.|Fluffs followed me to my secret play area,|I haven't seen her since.");
     ~chatplayer("<p,quiz>Where is this play area?");
     ~chatnpc("<p,neutral>If I told you that, it wouldn't be a secret.");
+    // The other boy is out of sight: the offer to pay is still made (stand-in).
+    @fluffs_boy_single;
 }
 
 [label,fluffs_boy_single]
@@ -114,17 +116,31 @@ switch_int ($option) {
 }
 
 [oploc1,qip_gertrude_tall_fence_broken]
-if(coordz(coord) < coordz(loc_coord) & map_members = ^false) {
+// The 2011 map sets this fence on the west side of the lumber mill, so the two sides
+// come from the placement (as in general_use/scripts/fence.rs2).
+def_boolean $entering = ~check_axis(coord, loc_coord, loc_angle);
+if($entering = ^true & map_members = ^false) {
     mes(^mes_members_do_that); // guess
     return; 
 }
 def_coord $start_coord = loc_coord;
-def_int $dir = ^exact_south;
-def_coord $end_coord = movecoord(loc_coord, 0, 0, -1);
-if(coordz(coord) < coordz(loc_coord)) {
-    $start_coord = movecoord(loc_coord, 0, 0, -1);
-    $dir = ^exact_north;
+def_coord $end_coord = ~movecoord_loc_return(~door_open(loc_angle, loc_shape));
+def_int $dir;
+switch_int(loc_angle) {
+    case ^loc_west : $dir = ^exact_west;
+    case ^loc_north : $dir = ^exact_north;
+    case ^loc_east : $dir = ^exact_east;
+    case ^loc_south : $dir = ^exact_south;
+}
+if($entering = ^false) {
+    $start_coord = $end_coord;
     $end_coord = loc_coord;
+    switch_int(loc_angle) {
+        case ^loc_west : $dir = ^exact_east;
+        case ^loc_north : $dir = ^exact_south;
+        case ^loc_east : $dir = ^exact_west;
+        case ^loc_south : $dir = ^exact_north;
+    }
 }
 p_teleport($start_coord);
 p_delay(0);
@@ -160,11 +176,9 @@ if(last_useitem = doogleleaves) {
 }
 ~displaymessage(^dm_default);
 
+// The map spawns gertrudescat at the lumber mill (shown as gertrudescat_multi at
+// %fluffs 2-4) and gertrudescat_done by Gertrude's house (shown at 5-6).
 [opnpc1,gertrudescat]
-if(%fluffs >= ^fluffs_rescued) {
-    ~chatplayer("<p,neutral>Oh, it looks like Fluffs has returned.|I'd better leave her alone."); //OSRS
-    return;
-}
 ~fluffs_attack;
 switch_int(%fluffs) {
     case ^fluffs_paid_boy : 
@@ -192,11 +206,12 @@ p_delay(0);
 say("Ouch!");
 p_delay(3);
 
+// Home again: no 2011 source for any words here, so the ops are silent.
+[opnpc1,gertrudescat_done]
+[opnpc3,gertrudescat_done]
+[opnpcu,gertrudescat_done]
+
 [opnpcu,gertrudescat]
-if(%fluffs >= ^fluffs_rescued) {
-    ~chatplayer("<p,neutral>Oh, it looks like Fluffs has returned.|I'd better leave her alone."); //OSRS
-    return;
-}
 if (last_useitem = bucket_milk) {
     if(%fluffs ! ^fluffs_paid_boy) {
         mes("The cat doesn't seem to be thirsty.");
@@ -218,14 +233,7 @@ if (last_useitem = bucket_milk) {
     p_delay(0);
     npc_say("Mew!");
     %fluffs = ^fluffs_gave_sardine;
-    switch_int (random(6)) {
-        case 0 : %fluffs_crate = 0_51_54_40_44;
-        case 1 : %fluffs_crate = 0_51_54_46_42;
-        case 2 : %fluffs_crate = 0_51_54_38_52;
-        case 3 : %fluffs_crate = 0_51_54_39_53;
-        case 4 : %fluffs_crate = 0_51_54_46_57;
-        case 5 : %fluffs_crate = 0_51_54_38_58;
-    }
+    ~fluffs_pick_crate;
 } else if (%fluffs = ^fluffs_gave_sardine & last_useitem = kittenobject) {
     inv_del(inv, kittenobject, 1);
     anim(human_pickupfloor, 0);
@@ -260,6 +268,17 @@ if (last_useitem = bucket_milk) {
     ~mesbox("The cat doesn't want that <$fishname>.|It seems to be a very fussy cat!");
 } else {
     ~displaymessage(^dm_default);
+}
+
+// The crate that holds the kitten, one of six downstairs (stand-in pick).
+[proc,fluffs_pick_crate]
+switch_int (random(6)) {
+    case 0 : %fluffs_crate = 0_51_54_40_44;
+    case 1 : %fluffs_crate = 0_51_54_46_42;
+    case 2 : %fluffs_crate = 0_51_54_38_52;
+    case 3 : %fluffs_crate = 0_51_54_39_53;
+    case 4 : %fluffs_crate = 0_51_54_46_57;
+    case 5 : %fluffs_crate = 0_51_54_38_58;
 }
 
 [oploc1,gertrudeempty_barrel]
