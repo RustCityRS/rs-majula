@@ -607,20 +607,25 @@ fn talk(
 }
 
 /// Open on a door of the platform (each is its tile's west wall): from one side to the other.
-fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
-    let loc = id(engine, "loc", "slug2_village_poordoor");
+/// Op 1 on a loc that opens no box (a door, the ladder). `op_loc` waits for one, long enough to
+/// idle the client out if the op only updates an interface.
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) {
+    let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
-    p.p2_alt1(at.1 as i32)
+    p.p2_alt1(z as i32)
         .p2_alt1(loc.int())
         .p1(0)
-        .p2_alt2(at.0 as i32);
+        .p2_alt2(x as i32);
     client.send(ClientProt::OpLoc1, &p.finish());
-    // A door only walks the player through: nothing to talk to, so just let it happen.
-    let want = if inwards { (at.0 - 1, at.1) } else { at };
     for _ in 0..30 {
         engine.tick();
         client.packets();
     }
+}
+
+fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
+    click_loc(engine, client, "slug2_village_poordoor", at);
+    let want = if inwards { (at.0 - 1, at.1) } else { at };
     assert_eq!(coord(engine, client), want, "through the door at {at:?}");
 }
 
@@ -646,8 +651,8 @@ fn take(engine: &mut Engine, client: &mut HarnessClient, obj: &str, (x, z): (u16
 }
 
 fn climb(engine: &mut Engine, client: &mut HarnessClient, loc: &str, level: u8) {
-    op_loc(engine, client, 1, loc, LADDER, &[]);
-    settle(engine, client, 40);
+    click_loc(engine, client, loc, LADDER);
+    settle(engine, client, 20);
     assert_eq!(level_of(engine, client), level, "climbed {loc}");
 }
 
