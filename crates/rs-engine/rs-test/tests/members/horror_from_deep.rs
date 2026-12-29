@@ -204,9 +204,9 @@ fn watch(
         );
         // Text is also sent to side panels; `converse` runs its whole limit,
         // silent, unless a box is really open.
-        let open = engine.harness_player(client.pid).is_some_and(|player| {
-            DIALOGUES.iter().any(|i| player.is_interface_open(*i))
-        });
+        let open = engine
+            .harness_player(client.pid)
+            .is_some_and(|player| DIALOGUES.iter().any(|i| player.is_interface_open(*i)));
         t.texts.extend(texts.iter().cloned());
         if !texts.is_empty() && open {
             let more = converse(engine, client, choices, 400);
