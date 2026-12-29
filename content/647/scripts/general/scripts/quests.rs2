@@ -472,6 +472,9 @@ if (%dwarfrock_quest = ^betweenarock_complete) {
 if (%mah3_main = ^curse_of_arrav_complete) {
     $questpoints = add($questpoints, ^curse_of_arrav_questpoints);
 }
+if (%fairy2_queencure_quest = ^fairytale2_complete) {
+    $questpoints = add($questpoints, ^fairytale2_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

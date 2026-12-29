@@ -117153,6 +117153,21 @@ desc=Gorak by name, Gorak by nature.
 param=attack_anim,gorak_attack
 param=defend_anim,gorak_defend
 param=death_anim,gorak_death
+// W (Gorak, 2011-05-18) and Tip.It (2011-10-07): 1,120 life points, aggressive, attack speed of 4 ticks
+// (W's bar of 6), Big bones always. No source for the attack and strength levels, the respawn, the hunt
+// range or the damage type: guesses, the melee stats at the combat level. The animations are the cache's.
+// STAND-IN: attack and strength levels are unknown; 145, the combat level.
+// STAND-IN: defence, magic and ranged levels are unknown; left at the default ("very low defence", wiki).
+// STAND-IN: respawn time, hunt range and damage type are unknown; 50 ticks, 1 tile, crush (kept).
+respawnrate=50
+hitpoints=1120
+attack=145
+strength=145
+param=damagetype,^crush_style
+param=attackrate,4
+param=death_drop,big_bones
+huntmode=aggressive_melee
+huntrange=1
 
 // 4419
 [fairytale2_cosmic_entity]

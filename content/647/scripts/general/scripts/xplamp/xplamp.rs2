@@ -171,6 +171,9 @@ if (%temp = ^xplamp_lamp_senntisten_combat) {
 if (%temp = ^xplamp_lamp_contact) {
     @contact_lamp_confirm($stat);
 }
+if (%temp = ^xplamp_lamp_fairy2) {
+    @fairytale2_lamp_confirm($stat);
+}
 
 if_close;
 inv_del(inv, macro_genilamp, 1);
