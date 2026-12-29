@@ -1,9 +1,9 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::handlers::ClientGameHandler;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::handlers::op_common::transmitted_inv;
 use crate::handlers::op_common::{action_target, in_build_area, spell_component_ok, zone_obj};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::handlers::opobju;
 use crate::watch::{Target, Using};
 use rs_entity::InteractionTarget;
@@ -16,7 +16,7 @@ use rs_vm::trigger::ServerTriggerType;
 impl ClientGameHandler for OpObjT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let com = self.com.into();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if transmitted_inv(active, com).is_some() {
             return opobju::handle(self.x, self.z, self.obj, com, self.slot, self.obj2, active);
         }
@@ -37,7 +37,7 @@ impl ClientGameHandler for OpObjT {
         let slot = u16::MAX;
         #[cfg(since_530)]
         let slot = self.slot;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if !self.obj2.is_null() {
             active.unset_map_flag();
             return Ok(());

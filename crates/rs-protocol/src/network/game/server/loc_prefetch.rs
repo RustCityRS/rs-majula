@@ -14,7 +14,7 @@ pub struct LocPrefetch {
 
 impl ServerProtMessage for LocPrefetch {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         buf.p2(self.id.g2());
         #[cfg(rev = "742")]
         buf.p4(self.id.int());
@@ -22,7 +22,7 @@ impl ServerProtMessage for LocPrefetch {
     }
 
     fn sizeof(&self) -> usize {
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         let id = size_of::<u16>();
         #[cfg(rev = "742")]
         let id = size_of::<i32>();

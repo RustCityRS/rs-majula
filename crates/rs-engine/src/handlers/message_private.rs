@@ -8,8 +8,10 @@ use crate::handlers::ClientGameHandler;
 use crate::handlers::message_public::MAX_CHAT_CHARS;
 #[cfg(since_530)]
 use crate::handlers::message_public::{decode_chat, filtered_chat};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::handlers::social::forged_name;
+#[cfg(rev = "592")]
+use crate::handlers::social::typed_name;
 #[cfg(since_647)]
 use crate::social::{self, CHAT_TEXT, ChatTarget, MAX_PRIVATE_CHARS, name_key};
 #[cfg(before_647)]
@@ -99,12 +101,9 @@ impl ClientGameHandler for MessagePrivate {
 
 /// Handles the `MessagePrivate` client protocol message.
 ///
-/// Rev 530 sends the text huffman-compressed, at most 80 characters, to a
-/// friend's name hash, one message per tick shared with public chat. A muted
-/// player's message is dropped, and one for a name not on the friends list;
-/// a name that is no name comes only from a modified client, which is banned
-/// (`ActivePlayer::auto_ban`). The sender gets the filtered text back as
-/// `MESSAGE_PRIVATE_ECHO`, and the ether relays it to the friend's world.
+/// Revisions 530 and 592 send up to 80 huffman-compressed characters to
+/// a friend, one message per tick shared with public chat. The sender
+/// gets the filtered text back and ether relays it to the friend's world.
 #[cfg(all(since_530, before_647))]
 impl ClientGameHandler for MessagePrivate {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
@@ -117,28 +116,41 @@ impl ClientGameHandler for MessagePrivate {
             counters::add(&COUNTERS.chat_muted[CHAT_PRIVATE], 1);
             return Ok(());
         }
-        if forged_name(active, self.user37) {
+        #[cfg(rev = "530")]
+        let user37 = self.user37;
+        #[cfg(rev = "530")]
+        if forged_name(active, user37) {
             return Ok(());
         }
-        if !active.friends.contains(&self.user37) {
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
+        if !active.friends.contains(&user37) {
             return Ok(());
         }
 
         let text = decode_chat(self.bytes, chars)?;
         let bytes = filtered_chat(&text);
+        #[cfg(rev = "592")]
         active.write(MessagePrivateEcho {
-            user37: self.user37,
+            recipient: self.name,
+            message_data: bytes.clone(),
+        });
+        #[cfg(rev = "530")]
+        active.write(MessagePrivateEcho {
+            user37,
             bytes: &bytes,
         });
         engine.send_ether(EtherOutbound::PrivateMessage {
             sender37: active.uid().username37(),
-            target37: self.user37 as u64,
+            target37: user37 as u64,
             level: active.staffmodlevel(),
             bytes,
         });
         active.last_social = Some(engine.clock);
         counters::add(&COUNTERS.chat[CHAT_PRIVATE], 1);
-        active.log_chat(chat_channel::PRIVATE, Some(self.user37 as u64), text);
+        active.log_chat(chat_channel::PRIVATE, Some(user37 as u64), text);
         Ok(())
     }
 }

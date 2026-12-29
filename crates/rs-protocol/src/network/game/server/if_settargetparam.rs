@@ -11,18 +11,28 @@ pub struct IfSetTargetParam {
     pub slot1: u16,
     pub slot2: u16,
     pub inv: TypeId,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetTargetParam {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt3(self.inv.g2());
         buf.p4_alt1(self.com);
         buf.p2_alt2(self.verify);
         buf.p2_alt1(self.slot2);
         buf.p2_alt2(self.slot1);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.slot2);
+        buf.p2_alt2(self.verify);
+        buf.p4_alt1(self.com);
+        buf.p2_alt1(self.inv.g2());
+        buf.p2(self.slot1);
     }
 
     fn sizeof(&self) -> usize {

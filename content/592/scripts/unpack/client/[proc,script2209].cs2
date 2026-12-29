@@ -1,0 +1,8 @@
+// 2209
+[proc,script2209]
+if_sethide(loginscreen:com_14, true);
+if_sethide(loginscreen:com_15, true);
+if (%varclient_736 ! -1) {
+    ~clientscript_2230(%varclient_736);
+    %varclient_736 = -1;
+}
