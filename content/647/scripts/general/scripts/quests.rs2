@@ -487,6 +487,9 @@ if (%mah1_quest = ^muspah_complete) {
 if (%slug2_main = ^slug2_complete) {
     $questpoints = add($questpoints, ^slug2_questpoints);
 }
+if (%mom2_main = ^mom2_complete) {
+    $questpoints = add($questpoints, ^mom2_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

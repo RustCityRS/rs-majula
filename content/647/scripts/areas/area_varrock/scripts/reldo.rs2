@@ -25,6 +25,11 @@ if (%twocats_quest = ^twocats_asked_gertrude) {
 if (~defender_invasion_choice = true) {
     @defender_reldo;
 }
+if(%mom2_main >= ^mom2_translated & %mom2_personality_progress < 2) {
+    if (~p_choice2("I'd like to talk about a pyramid.", 1, "I'd like to talk about something else.", 2) = 1) {
+        @mom2_reldo;
+    }
+}
 if(%phoenixgang = ^phoenixgang_read_book) {
     @reldo_read_book;
 }

@@ -1,0 +1,121 @@
+// Missing My Mummy: Ali Morrisane sells a copy of Senliten's name papyrus for a glass of sq'irk
+// juice, and a Ring of Charos (a) talks him out of the original. Lines are the runescape.wiki
+// transcript's (its typos mended), the Thieving XP the 2011 wiki's (Sq'irk juice).
+
+[opnpc1,feud_ali_m]
+if (%mom2_main < ^mom2_translated) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,happy>Hello <displayname()>. How's the adventuring going?");
+if (~p_choice2("Hi, Ali. Not bad. How are you?", 1, "I have some questions about a tomb.", 2) = 1) {
+    ~chatplayer("<p,happy>Hi, Ali. Not bad. How are you?");
+    return;
+}
+~chatplayer("<p,quiz>I have some questions about a tomb.");
+if (%mom2_main >= ^mom2_complete & %mom2_name_progress = 2) {
+    ~chatnpc("<p,quiz>What exactly do you need to know, then?");
+    ~chatplayer("<p,happy>I've just come to say that I solved the problem of the mummy, so all has ended well.");
+    ~chatnpc("<p,angry>Bah, where's the profit for me in all of this! Get out of my sight, you gloater!");
+    return;
+}
+if (testbit(%varplayer_1417, ^mom2_asked_ali) = ^false) {
+    %varplayer_1417 = setbit(%varplayer_1417, ^mom2_asked_ali);
+    ~chatnpc("<p,neutral>Well, I'm not sure why you'd think I know anything about tombs, or tell you if I did.");
+    ~chatplayer("<p,neutral>I've come across a journal in the tomb in question - it's conclusive proof that you are organising the looting that's going on there.");
+}
+~chatnpc("<p,quiz>What exactly do you need to know, then?");
+if (testbit(%varplayer_1417, ^mom2_bought_copy) = ^true & %mom2_name_progress = 0 & inv_total(inv, mom2_document_copy) = 0 & inv_total(bank, mom2_document_copy) = 0) {
+    %varplayer_1417 = clearbit(%varplayer_1417, ^mom2_bought_copy);
+    ~chatplayer("<p,sad>I lost the document copy you gave me.");
+    ~chatnpc("<p,neutral>Well, you'll just have to buy it again, I'm not a charity. The official Osman has a great fascination with the juice of sq'irk, which I sense might lead to some profit for me. If you can hand over a glass of sq'irk juice, I'll pass over a copy.");
+}
+if (testbit(%varplayer_1417, ^mom2_got_original) = ^true & %mom2_name_progress < 2 & inv_total(inv, mom2_document_original) = 0 & inv_total(bank, mom2_document_original) = 0) {
+    ~chatplayer("<p,sad>I seem to have misplaced a document you passed to me.");
+    ~chatnpc("<p,neutral>Indeed. You seem to have misplaced these documents and I have a strange urge to pass them to you for no charge.");
+    inv_add(inv, mom2_document_original, 1);
+}
+@mom2_ali_tomb;
+
+[label,mom2_ali_tomb]
+switch_int (~p_choice3("I'm after ways to reunite the mummy in the pyramid.", 1, "What exactly are your men after in the pyramid?", 2, "I can't think of anything sensible to ask.", 3)) {
+    case 1 : @mom2_ali_name;
+    case 2 : @mom2_ali_loot;
+    case 3 : ~chatplayer("<p,neutral>I can't think of anything sensible to ask.");
+}
+
+[label,mom2_ali_name]
+if (testbit(%varplayer_1417, ^mom2_bought_copy) = ^false) {
+    ~chatplayer("<p,quiz>I'm after ways to reunite the mummy in the pyramid. I need to know about the name or personality in particular.");
+    ~chatnpc("<p,neutral>The documents I sold to Reldo might help you with the personality side of things, I don't know, but the name I can certainly aid you with. I have a copy of Senliten's full, official name which I made from the original.");
+    ~chatplayer("<p,neutral>I can see where this is leading. What's your price?");
+    ~chatnpc("<p,happy>The official Osman has a great fascination with the juice of sq'irks, which I sense might lead to some profit for me. If you can hand over a glass of sq'irk juice, I'll pass over a copy.");
+    ~chatplayer("<p,quiz>What's the price for the original, by the way?");
+    ~chatnpc("<p,neutral>Oh, I don't think any human could persuade me to part with it. If you are willing to pay me for a copy, I consider keeping the original an investment.");
+    def_obj $juice = null;
+    def_string $season;
+    def_int $xp;
+    if (inv_total(inv, osman_squirk_j_winter) > 0) {
+        $juice = osman_squirk_j_winter;
+        $season = "Winter";
+        $xp = 3500;
+    } else if (inv_total(inv, osman_squirk_j_spring) > 0) {
+        $juice = osman_squirk_j_spring;
+        $season = "Spring";
+        $xp = 13500;
+    } else if (inv_total(inv, osman_squirk_j_autumn) > 0) {
+        $juice = osman_squirk_j_autumn;
+        $season = "Autumn";
+        $xp = 23500;
+    } else if (inv_total(inv, osman_squirk_j_summer) > 0) {
+        $juice = osman_squirk_j_summer;
+        $season = "Summer";
+        $xp = 30000;
+    }
+    if ($juice = null) {
+        ~chatplayer("<p,quiz>Where should I obtain this juice?");
+        ~chatnpc("<p,neutral>There is a sorceress who lives in a tower to the south of here, within Al Kharid. You should talk to her, or her assistant.");
+    } else {
+        ~chatplayer("<p,happy>I just happen to have a glass of <$season> sq'irk juice here, hand over the document!");
+        inv_del(inv, $juice, 1);
+        inv_add(inv, mom2_document_copy, 1);
+        %varplayer_1417 = setbit(%varplayer_1417, ^mom2_bought_copy);
+        ~chatnpc("<p,happy>There you go, may it profit us both.");
+        mes("You gain <tostring(divide($xp, 10))> Thieving experience for your efforts.");
+        stat_advance(thieving, $xp);
+    }
+    @mom2_ali_tomb;
+}
+~chatnpc("<p,neutral>The documents I sold to Reldo might help you with the personality side of things, I don't know, but the name I can certainly aid you with. The name you have a copy of, but I guess I could part with the original - for a fee, of course. It's a very nice looking item, though, you'd have to be more than humanly persuasive for me to part with it.");
+if (inv_total(worn, ring_of_charos_unlocked) > 0 & testbit(%varplayer_1417, ^mom2_got_original) = ^false) {
+    ~chatplayer("<p,happy>I am sure no one else will ever need it, it's just taking space you could use for more profitable items.");
+    inv_add(inv, mom2_document_original, 1);
+    %varplayer_1417 = setbit(%varplayer_1417, ^mom2_got_original);
+    ~chatnpc("<p,neutral>You are right. Take the old thing away.");
+}
+@mom2_ali_tomb;
+
+[label,mom2_ali_loot]
+~chatplayer("<p,quiz>What exactly are your men after in the pyramid?");
+~chatnpc("<p,neutral>Loot. All they found was some old documents, so I sent them back for gold.");
+~chatplayer("<p,quiz>Can you tell me more about these documents?");
+~chatnpc("<p,neutral>Some I kept - they were quite decorative - some I sold to Reldo for translation as they were gibberish to me, and some I had scraped clean and used as fliers for the businesses of Al Kharid. I get a commission on that last deal, of course.");
+~chatplayer("<p,sad>Well, they seem to be dead now. I think they fell victim to the pyramid's curse.");
+~chatnpc("<p,neutral>Perils of their job, I guess. I suppose it will save me wages, but the lack of loot is very distressing.");
+@mom2_ali_business;
+
+[label,mom2_ali_business]
+switch_int (~p_choice3("You certainly know how to run a business.", 1, "How can you be so callous?", 2, "Did you know that your gear seems to break easily?", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>You certainly know how to run a business.");
+        ~chatnpc("<p,happy>Indeed - no time for squeamishness when you need to make cash. I won't have a comfortable home if I act all soft-hearted.");
+    case 2 :
+        ~chatplayer("<p,angry>How can you be so callous?");
+        ~chatnpc("<p,neutral>It's the case of me versus the world, you know? I'd rather they be dead than me starve, if it comes down to it.");
+    case 3 :
+        ~chatplayer("<p,quiz>Did you know that your gear seems to break easily?");
+        ~chatnpc("<p,quiz>What makes you say this?");
+        ~chatplayer("<p,neutral>The pyramid is littered with broken gear, all AMCE stuff that you supplied.");
+        ~chatnpc("<p,neutral>The men I sent clearly ignored the instructions. I can't be held responsible.");
+}
+@mom2_ali_business;
