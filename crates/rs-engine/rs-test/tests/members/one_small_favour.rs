@@ -1385,7 +1385,7 @@ fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
             [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
     }
     // Single combat: only the dwarf already fighting the player can be hit, and which one that
-    // is varies, so click each one still standing in turn, as a player would.
+    // is varies, so click that one, as a player would, and otherwise each one still standing in turn.
     let alive = |engine: &Engine, (nid, want): (rs_util::Nid, _)| {
         engine.get_npc(nid).is_some_and(|npc| {
             npc.npc.uid.id() == want
@@ -1400,8 +1400,14 @@ fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
             break;
         }
         rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
-        if tick % 8 == 0 {
-            client.op_npc(2, standing[turn % standing.len()].0);
+        if tick % 4 == 0 {
+            let fighting = var(engine, client, "aggressive_npc");
+            let attacker = standing.iter().find(|&&(nid, _)| {
+                engine
+                    .get_npc(nid)
+                    .is_some_and(|npc| npc.npc.uid.raw() as i32 == fighting)
+            });
+            client.op_npc(2, attacker.unwrap_or(&standing[turn % standing.len()]).0);
             turn += 1;
         }
         stay_on(engine, client);
