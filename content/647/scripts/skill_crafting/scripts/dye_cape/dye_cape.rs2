@@ -8,6 +8,7 @@ switch_obj (last_useitem)
     case bluedye : @craft_dyes(purpledye);
     case yellowdye : @craft_dyes(orangedye);
     case black_cape, blue_cape, yellow_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, reddye);
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(0, reddye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 
@@ -18,6 +19,7 @@ switch_obj (last_useitem)
     case yellowdye : @craft_dyes(greendye);
     case black_cape, red_cape, yellow_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, bluedye);
     case goblin_armour : ~dye_goblin_mail_armour(bluedye, goblin_armour_darkblue, "blue");
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(2, bluedye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 
@@ -29,6 +31,7 @@ switch_obj (last_useitem)
     case black_cape, red_cape, blue_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, yellowdye);
     // Prince Ali Rescue's wig waits for the quest's port.
     // case plainwig : @make_blonde_wig;
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(1, yellowdye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 
@@ -36,6 +39,7 @@ switch_obj (last_useitem)
 switch_obj (last_useitem) 
 {
     case black_cape, red_cape, blue_cape, yellow_cape, purple_cape, orange_cape : @craft_capes(last_useitem, greendye);
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(4, greendye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 
@@ -43,6 +47,7 @@ switch_obj (last_useitem)
 switch_obj (last_useitem) 
 {
     case black_cape, red_cape, blue_cape, yellow_cape, green_cape, orange_cape : @craft_capes(last_useitem, purpledye);
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(5, purpledye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 
@@ -51,6 +56,7 @@ switch_obj (last_useitem)
 {
     case black_cape, red_cape, blue_cape, yellow_cape, green_cape, purple_cape : @craft_capes(last_useitem, orangedye);
     case goblin_armour : ~dye_goblin_mail_armour(orangedye, goblin_armour_orange, "orange");
+    case ahoy_toy_boat_repaired : ~ahoy_dye_flag(3, orangedye); // Ghosts Ahoy's flag
     case default : ~displaymessage(^dm_default);
 }
 //----------------------

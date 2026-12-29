@@ -256,7 +256,7 @@ if (%ahoy_subquest_toyboat = 0) {
                 return;
             }
             inv_add(inv, ahoy_toy_boat, 1);
-            %ahoy_subquest_toyboat = 1;
+            %ahoy_subquest_toyboat = 2; // given; 1 once the old man has accepted it
             ~objbox(ahoy_toy_boat, "The old woman gives you a toy boat.", 250, 0, 0);
             ~chatplayer("<p,quiz>Was this his boat?");
             ~chatnpc("<p,sad>Yes, he made it himself. It is a model of the very ship in which he sailed away. The paint has peeled off and it has lost its flag, but I could never throw it away.");

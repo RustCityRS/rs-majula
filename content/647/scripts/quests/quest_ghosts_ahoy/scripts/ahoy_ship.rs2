@@ -1,20 +1,9 @@
 // Ghosts Ahoy, part 2: the flag, the shipwreck, the chests, the rocks and the lobster. The wiki step list
 // and the transcript's "Shipwrecked Surprise" (2011) are the source. Our own, with no source: the colour
 // draw (3 of the 6 dyes, ahoy_flag_target), the dye bookkeeping (ahoy_flag_dyed), the windspeed's odds, the
-// messages the transcript has no line for, which chest holds the lobster, and the rock tiles.
+// messages the transcript has no line for, which chest holds the lobster.
 
-// Colour bits of the two masks: red, yellow, blue, orange, green, purple.
-[proc,ahoy_colour_count](int $mask)(int)
-def_int $n = 0;
-def_int $bit = 0;
-while ($bit < 6) {
-    if (testbit($mask, $bit) = ^true) {
-        $n = calc($n + 1);
-    }
-    $bit = calc($bit + 1);
-}
-return($n);
-
+// The six dye colours.
 [proc,ahoy_colour_name](int $bit)(string)
 switch_int ($bit) {
     case 0 : return("red");
@@ -31,29 +20,39 @@ if (%ahoy_questvar >= ^ahoy_crone_remembers & %ahoy_questvar < ^ahoy_complete) {
 }
 return(^false);
 
-// ---- The dyes ----
+// ---- The flag ----
+// 2011 (Sal's Realm 2011-09-26, text of April 2011; RuneHQ 2012): the flag has three parts, each with its
+// own colour. The sewn flag is dyed part by part. ahoy_flag_dyed and ahoy_flag_target hold three 3-bit
+// colours (colour + 1, 0 = none), top, bottom, skull.
+// STAND-IN: the part names (RuneHQ 2012 only), the part menu's wording and the flag messages.
+[proc,ahoy_part_name](int $part)(string)
+switch_int ($part) {
+    case 0 : return("top");
+    case 1 : return("bottom");
+    case default : return("skull");
+}
+
+[proc,ahoy_part_get](int $mask, int $part)(int)
+def_int $n = 0;
+while ($n < $part) {
+    $mask = divide($mask, 8);
+    $n = calc($n + 1);
+}
+return(modulo($mask, 8));
+
+[proc,ahoy_part_set](int $mask, int $part, int $value)(int)
+def_int $unit = 1;
+def_int $n = 0;
+while ($n < $part) {
+    $unit = calc($unit * 8);
+    $n = calc($n + 1);
+}
+def_int $old = ~ahoy_part_get($mask, $part);
+return(calc($mask - $old * $unit + $value * $unit));
+
 [opheldu,silk]
 if (last_useitem = ahoy_toy_boat) {
     @ahoy_sew_flag;
-}
-if (last_useitem = reddye) {
-    ~ahoy_dye_silk(0, reddye);
-    return;
-} else if (last_useitem = yellowdye) {
-    ~ahoy_dye_silk(1, yellowdye);
-    return;
-} else if (last_useitem = bluedye) {
-    ~ahoy_dye_silk(2, bluedye);
-    return;
-} else if (last_useitem = orangedye) {
-    ~ahoy_dye_silk(3, orangedye);
-    return;
-} else if (last_useitem = greendye) {
-    ~ahoy_dye_silk(4, greendye);
-    return;
-} else if (last_useitem = purpledye) {
-    ~ahoy_dye_silk(5, purpledye);
-    return;
 }
 ~displaymessage(^dm_default);
 
@@ -70,14 +69,38 @@ if (inv_total(inv, silk) = 0) {
 }
 @ahoy_sew_flag;
 
-[proc,ahoy_dye_silk](int $bit, obj $dye)
-if (~ahoy_colour_count(%ahoy_flag_dyed) >= 3) {
-    %ahoy_flag_dyed = 0;
+[opheldu,ahoy_toy_boat_repaired]
+if (last_useitem = reddye) {
+    ~ahoy_dye_flag(0, reddye);
+    return;
+} else if (last_useitem = yellowdye) {
+    ~ahoy_dye_flag(1, yellowdye);
+    return;
+} else if (last_useitem = bluedye) {
+    ~ahoy_dye_flag(2, bluedye);
+    return;
+} else if (last_useitem = orangedye) {
+    ~ahoy_dye_flag(3, orangedye);
+    return;
+} else if (last_useitem = greendye) {
+    ~ahoy_dye_flag(4, greendye);
+    return;
+} else if (last_useitem = purpledye) {
+    ~ahoy_dye_flag(5, purpledye);
+    return;
+}
+~displaymessage(^dm_default);
+
+[proc,ahoy_dye_flag](int $colour, obj $dye)
+def_int $part = ~p_choice3("Top", 0, "Bottom", 1, "Skull", 2);
+if (inv_total(inv, $dye) = 0) {
+    return;
 }
 inv_del(inv, $dye, 1);
-%ahoy_flag_dyed = setbit(%ahoy_flag_dyed, $bit);
-def_string $name = ~ahoy_colour_name($bit);
-mes("You dye the silk <$name>.");
+%ahoy_flag_dyed = ~ahoy_part_set(%ahoy_flag_dyed, $part, calc($colour + 1));
+def_string $name = ~ahoy_colour_name($colour);
+def_string $which = ~ahoy_part_name($part);
+mes("You dye the <$which> of the flag <$name>.");
 
 [label,ahoy_sew_flag]
 if (inv_total(inv, silk) = 0 | inv_total(inv, needle) = 0 | inv_total(inv, thread) = 0) {
@@ -87,44 +110,22 @@ if (inv_total(inv, silk) = 0 | inv_total(inv, needle) = 0 | inv_total(inv, threa
 inv_del(inv, silk, 1);
 inv_del(inv, ahoy_toy_boat, 1);
 inv_add(inv, ahoy_toy_boat_repaired, 1);
+%ahoy_flag_dyed = 0;
 mes("You sew the silk into a flag for the toy boat.");
 
 [opheld1,ahoy_toy_boat_repaired]
-def_int $bit = 0;
+def_int $part = 0;
 def_string $colours = "";
-while ($bit < 6) {
-    if (testbit(%ahoy_flag_dyed, $bit) = ^true) {
-        def_string $name = ~ahoy_colour_name($bit);
-        $colours = "<$colours><$name> ";
+while ($part < 3) {
+    def_int $value = ~ahoy_part_get(%ahoy_flag_dyed, $part);
+    if ($value > 0) {
+        def_string $name = ~ahoy_colour_name(calc($value - 1));
+        def_string $which = ~ahoy_part_name($part);
+        $colours = "<$colours><$which> <$name> ";
     }
-    $bit = calc($bit + 1);
+    $part = calc($part + 1);
 }
 mes("A small wooden ship with a silk flag. The flag is: <$colours>");
-
-// Dye mixing (the wiki, 2011).
-[opheldu,reddye]
-if (last_useitem = yellowdye) {
-    ~ahoy_mix(reddye, yellowdye, orangedye);
-    return;
-}
-if (last_useitem = bluedye) {
-    ~ahoy_mix(reddye, bluedye, purpledye);
-    return;
-}
-~displaymessage(^dm_default);
-
-[opheldu,bluedye]
-if (last_useitem = yellowdye) {
-    ~ahoy_mix(bluedye, yellowdye, greendye);
-    return;
-}
-~displaymessage(^dm_default);
-
-[proc,ahoy_mix](obj $a, obj $b, obj $result)
-inv_del(inv, $a, 1);
-inv_del(inv, $b, 1);
-inv_add(inv, $result, 1);
-mes("You mix the dyes.");
 
 // ---- The mast ----
 [oploc1,ahoy_mast]
@@ -133,8 +134,10 @@ if (~ahoy_quest_active = ^false) {
     return;
 }
 if (%ahoy_flag_target = 0) {
-    while (~ahoy_colour_count(%ahoy_flag_target) < 3) {
-        %ahoy_flag_target = setbit(%ahoy_flag_target, random(6));
+    def_int $i = 0;
+    while ($i < 3) {
+        %ahoy_flag_target = ~ahoy_part_set(%ahoy_flag_target, $i, calc(random(6) + 1));
+        $i = calc($i + 1);
     }
 }
 if_openoverlay(ahoy_windspeed);
@@ -150,12 +153,10 @@ if (random(3) = 0) {
 if_settext(ahoy_windspeed:ahoy_windspeed_indicator, "low");
 p_delay(2);
 if_openoverlay(null);
-def_int $bit = random(6);
-while (testbit(%ahoy_flag_target, $bit) = ^false) {
-    $bit = random(6);
-}
-def_string $name = ~ahoy_colour_name($bit);
-mes("The flag at the top of the mast is <$name>.");
+def_int $part = random(3);
+def_string $name = ~ahoy_colour_name(calc(~ahoy_part_get(%ahoy_flag_target, $part) - 1));
+def_string $which = ~ahoy_part_name($part);
+mes("The <$which> of the flag at the top of the mast is <$name>.");
 
 // ---- The old man ----
 [opnpc1,ahoy_oldman]
@@ -163,7 +164,7 @@ if (%ahoy_questvar < ^ahoy_crone_remembers) {
     return;
 }
 def_int $boat = calc(inv_total(inv, ahoy_toy_boat) + inv_total(inv, ahoy_toy_boat_repaired));
-if ($boat > 0 & %ahoy_subquest_toyboat = 0) {
+if ($boat > 0 & %ahoy_subquest_toyboat ! 1) {
     switch_int (~p_choice3("What is your name?", 1, "Can I have the key to the chest?", 2, "Is this your toy boat?", 3)) {
         case 1 : @ahoy_oldman_name;
         case 2 : @ahoy_oldman_key;
@@ -186,12 +187,13 @@ switch_int (~p_choice2("What is your name?", 1, "Can I have the key to the chest
 ~chatplayer("<p,quiz>Can I have the key to the chest?");
 ~chatnpc("<p,neutral>Hang on, let me ask the Captain...");
 mes("The old man cocks an ear towards the Pirate Captain's skeleton.");
-if (%ahoy_subquest_toyboat = 0) {
+if (%ahoy_subquest_toyboat ! 1) {
     ~chatnpc("<p,neutral>The Captain says no.");
     return;
 }
 ~chatnpc("<p,happy>The Captain says yes.");
-if (inv_total(inv, ahoy_chest_key) > 0) {
+// The key is used up on the chest (W-CK 2011), and there is no second one once the chest was emptied.
+if (inv_total(inv, ahoy_chest_key) > 0 | inv_total(inv, ahoy_map_scrap_1) > 0 | inv_total(inv, ahoy_map_complete) > 0) {
     return;
 }
 @ahoy_oldman_give_key;
@@ -250,6 +252,9 @@ mes("The chest is locked.");
 [oplocu,ahoy_chest_locked]
 if (last_useitem = ahoy_chest_key & loc_coord = 1_56_55_35_25) {
     ~ahoy_scrap(ahoy_map_scrap_1);
+    if (inv_total(inv, ahoy_map_scrap_1) > 0) {
+        inv_del(inv, ahoy_chest_key, 1);
+    }
     return;
 }
 ~displaymessage(^dm_default);
@@ -270,9 +275,8 @@ if (loc_coord = 0_56_55_34_22) {
     ~ahoy_scrap(ahoy_map_scrap_3);
     return;
 }
-if (loc_coord = 1_56_55_22_44) {
+if (loc_coord = 0_56_55_22_44) {
     ~ahoy_scrap(ahoy_map_scrap_2);
-    p_telejump(1_56_55_21_32);
     return;
 }
 @chest_open_search;
@@ -309,26 +313,43 @@ inv_add(inv, ahoy_map_complete, 1);
 mes("You fit the pieces of the map together.");
 
 // ---- The rocks ----
-[oploc1,ahoy_gangplank_shipwreck_on] @ahoy_rocks;
-[oploc1,ahoy_gangplank_shipwreck_off] @ahoy_rocks;
+// The gangplank leads from the deck to the rocks and back. Each pair of rocks is one "Jump-to" (the
+// loc's op1): 10 Agility xp a jump (the wiki, 2011), a slip does 10-40 damage.
+// STAND-IN: the odds of slipping (1 in 5) and the damage step of 10.
+[oploc1,ahoy_gangplank_shipwreck_on]
+if (~ahoy_agile = ^false) {
+    return;
+}
+p_telejump(0_56_55_21_28);
 
-[label,ahoy_rocks]
+[oploc1,ahoy_gangplank_shipwreck_off]
+p_telejump(1_56_55_21_25);
+
+[proc,ahoy_agile]()(boolean)
 if (stat(agility) < ^ahoy_agility_req) {
     mes("You need an Agility level of <tostring(^ahoy_agility_req)> to do this.");
+    return(^false);
+}
+return(^true);
+
+[aploc1,ahoy_rock_invisible]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@ahoy_rock_jump;
+
+[oploc1,ahoy_rock_invisible] @ahoy_rock_jump;
+
+[label,ahoy_rock_jump]
+if (~ahoy_agile = ^false | coord = loc_coord) {
     return;
 }
 p_delay(1);
-def_int $z = 34;
-while ($z <= 40) {
-    if (random(5) = 0) {
-        p_telejump(1_56_55_21_32);
-        ~damage_self(multiply(calc(random(4) + 1), 10));
-        mes("You slip and hurt yourself on the rocks.");
-        return;
-    }
-    p_telejump(movecoord(1_56_55_21_32, 0, 0, calc($z - 32)));
-    stat_advance(agility, 100);
-    p_delay(1);
-    $z = calc($z + 2);
+if (random(5) = 0) {
+    ~damage_self(multiply(calc(random(4) + 1), 10));
+    mes("You slip and hurt yourself on the rocks.");
+    return;
 }
-mes("You make it across the rocks.");
+p_telejump(loc_coord);
+stat_advance(agility, 100);
