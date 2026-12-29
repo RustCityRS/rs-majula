@@ -603,15 +603,31 @@ fn talk(
 
 /// Open on a door of the platform (each is its tile's west wall): from one side to the other.
 fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
-    let t = op_loc(engine, client, 1, "slug2_village_poordoor", at, &[]);
-    settle(engine, client, 20);
+    let loc = id(engine, "loc", "slug2_village_poordoor");
+    let mut p = ClientPacket::new();
+    p.p2_alt1(at.1 as i32)
+        .p2_alt1(loc.int())
+        .p1(0)
+        .p2_alt2(at.0 as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    // A door only walks the player through: nothing to talk to, so just let it happen.
     let want = if inwards { (at.0 - 1, at.1) } else { at };
-    let now = coord(engine, client);
-    assert_eq!(
-        now, want,
-        "through the door at {at:?}, said {:?}",
-        t.messages
-    );
+    let mut seen = (0, 0);
+    for tick in 0..30 {
+        engine.tick();
+        let packets = client.packets();
+        for (_, text) in settexts(&packets) {
+            let _ = writeln!(std::io::stdout(), "test door text {tick}: {text}");
+        }
+        for (_, text) in HarnessClient::game_messages(&packets) {
+            let _ = writeln!(std::io::stdout(), "test door chat {tick}: {text}");
+        }
+        if engine.harness_player(client.pid).is_none() || coord(engine, client) != seen {
+            leg(engine, client, "door");
+            seen = coord(engine, client);
+        }
+    }
+    assert_eq!(coord(engine, client), want, "through the door at {at:?}");
 }
 
 /// The quest's stage after that talk or op.
@@ -746,22 +762,7 @@ fn the_whole_quest_plays_through() {
         leg(engine, &client, "glass");
         take(engine, &mut client, "broken_glass", GLASS);
         leg(engine, &client, "glass taken");
-        op_loc(
-            engine,
-            &mut client,
-            1,
-            "slug2_village_poordoor",
-            BAILEY_DOOR,
-            &[],
-        );
-        for _ in 0..10 {
-            leg(engine, &client, "out of the door");
-            if engine.harness_player(client.pid).is_none() {
-                break;
-            }
-            settle(engine, &mut client, 2);
-        }
-        assert_eq!(coord(engine, &client), BAILEY_DOOR);
+        open_door(engine, &mut client, BAILEY_DOOR, false);
         leg(engine, &client, "sticks");
         take(engine, &mut client, "damp_sticks", STICKS);
         leg(engine, &client, "dry the sticks");
@@ -873,7 +874,11 @@ fn leg(engine: &Engine, client: &HarnessClient, name: &str) {
             p.logout_sent,
         )
     });
-    let _ = writeln!(std::io::stdout(), "test leg {name}: {at:?}");
+    let _ = writeln!(
+        std::io::stdout(),
+        "test leg {name}: clock {:?} {at:?}",
+        engine.clock
+    );
 }
 
 /// Use one backpack obj on another (`IfButtonT`).
