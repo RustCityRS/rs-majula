@@ -717,6 +717,14 @@ fn life(engine: &Engine, client: &HarnessClient) -> i32 {
     (p.vars.get(1240).as_int() >> 1) & 0x7FFF
 }
 
+/// Enough life for several cave-ins.
+fn set_life(engine: &mut Engine, client: &HarnessClient, life: i32) {
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    let old = p.vars.get(1240).as_int();
+    p.vars
+        .set(1240, VarValue::Int((old & !(0x7FFF << 1)) | (life << 1)));
+}
+
 fn clear_inv(engine: &mut Engine, client: &HarnessClient) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
@@ -864,7 +872,7 @@ fn all_three_tunnels_are_repaired_and_mined_through() {
         clear_inv(engine, &client);
         give(engine, &client, 27, "bronze_pickaxe");
         op_local(engine, &mut client, o, 0, (46, 30), (47, 29), &exit(1));
-        assert_eq!(stage(engine, &client), 52);
+        assert_eq!(stage(engine, &client), 50);
         op_local(engine, &mut client, o, 0, (46, 30), (47, 29), &clear(1));
         assert_eq!(here(engine, &client), at(16, 1, 31));
         // And back again.
@@ -876,7 +884,7 @@ fn all_three_tunnels_are_repaired_and_mined_through() {
         clear_inv(engine, &client);
         give(engine, &client, 27, "bronze_pickaxe");
         op_local(engine, &mut client, o, 1, (28, 49), (27, 50), &exit(2));
-        assert_eq!(stage(engine, &client), 54);
+        assert_eq!(stage(engine, &client), 50);
         op_local(engine, &mut client, o, 1, (28, 49), (27, 50), &clear(2));
         assert_eq!(here(engine, &client), at(43, 2, 17));
 
@@ -884,7 +892,7 @@ fn all_three_tunnels_are_repaired_and_mined_through() {
         clear_inv(engine, &client);
         give(engine, &client, 27, "bronze_pickaxe");
         op_local(engine, &mut client, o, 2, (9, 46), (7, 45), &exit(3));
-        assert_eq!(stage(engine, &client), 56);
+        assert_eq!(stage(engine, &client), 55);
         op_local(engine, &mut client, o, 2, (9, 46), (7, 45), &clear(3));
         assert_eq!(here(engine, &client), (2520, 0, 5200), "with the captives");
 
@@ -904,6 +912,7 @@ fn the_wrong_material_and_an_early_mine_through_hurt() {
     runner::on_loaded_engine(|engine| {
         let mut client = tunneller(engine);
         let o = enter(engine, &mut client);
+        set_life(engine, &client, 500);
         let full = life(engine, &client);
         // Spot 2 is severe: planks fall apart on the player.
         use_on_spot(engine, &mut client, o, 2, "dillo_treated_oak_plank");

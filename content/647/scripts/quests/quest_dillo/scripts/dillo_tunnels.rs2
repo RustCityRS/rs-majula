@@ -103,13 +103,13 @@ while ($spot < 24) {
     }
     $spot = calc($spot + 1);
 }
-if (%dillo_quest >= ^dillo_tunnel_1_clear & loc_find(~dillo_tunnel_coord($origin, 0_0_0_47_29), dillo_tzhaar_wall_crack_tunnel_1_exit2) = true) {
+if (testbit(%dillo_repairs, ^dillo_mined_tunnel_1) = true & loc_find(~dillo_tunnel_coord($origin, 0_0_0_47_29), dillo_tzhaar_wall_crack_tunnel_1_exit2) = true) {
     loc_change(dillo_tzhaar_wall_crack_tunnel_1_exit2_clear, ^dillo_tunnel_duration);
 }
-if (%dillo_quest >= ^dillo_tunnel_2_clear & loc_find(~dillo_tunnel_coord($origin, 1_0_0_27_50), dillo_tzhaar_wall_crack_tunnel_2_exit2) = true) {
+if (testbit(%dillo_repairs, ^dillo_mined_tunnel_2) = true & loc_find(~dillo_tunnel_coord($origin, 1_0_0_27_50), dillo_tzhaar_wall_crack_tunnel_2_exit2) = true) {
     loc_change(dillo_tzhaar_wall_crack_tunnel_2_exit2_clear, ^dillo_tunnel_duration);
 }
-if (%dillo_quest >= ^dillo_tunnel_3_clear & loc_find(~dillo_tunnel_coord($origin, 2_0_0_7_45), dillo_tzhaar_wall_crack_tunnel_3_exit2) = true) {
+if (%dillo_quest >= ^dillo_tunnels_open & loc_find(~dillo_tunnel_coord($origin, 2_0_0_7_45), dillo_tzhaar_wall_crack_tunnel_3_exit2) = true) {
     loc_change(dillo_tzhaar_wall_crack_tunnel_3_exit2_clear, ^dillo_tunnel_duration);
 }
 // The 2011 wiki's Lava and Fire monsters. No source for where they stood or how they fought.
@@ -131,7 +131,7 @@ if (%dillo_quest >= ^dillo_tunnels) {
 
 // The captives' side of the third tunnel (loc_31278's Go-through).
 [oploc1,cave_entrance_31292]
-if (loc_coord = 0_39_81_25_15 & %dillo_quest >= ^dillo_tunnel_3_clear) {
+if (loc_coord = 0_39_81_25_15 & %dillo_quest >= ^dillo_tunnels_open) {
     ~dillo_tunnels_enter(2_0_0_9_46);
 }
 
@@ -157,36 +157,44 @@ if (region_findbycoord(coord) = false) {
 p_telejump(~dillo_tunnel_coord(region_getcoord(0, 0, 0), $local));
 
 [oploc1,dillo_tzhaar_wall_crack_tunnel_1_exit2]
-~dillo_mine_through(0, 7, ^dillo_tunnel_1_clear, dillo_tzhaar_wall_crack_tunnel_1_exit2_clear);
+if (~dillo_mine_through(0, 7) = true) {
+    %dillo_repairs = setbit(%dillo_repairs, ^dillo_mined_tunnel_1);
+    loc_change(dillo_tzhaar_wall_crack_tunnel_1_exit2_clear, ^dillo_tunnel_duration);
+}
 
 [oploc1,dillo_tzhaar_wall_crack_tunnel_2_exit2]
-~dillo_mine_through(7, 16, ^dillo_tunnel_2_clear, dillo_tzhaar_wall_crack_tunnel_2_exit2_clear);
+if (~dillo_mine_through(7, 16) = true) {
+    %dillo_repairs = setbit(%dillo_repairs, ^dillo_mined_tunnel_2);
+    loc_change(dillo_tzhaar_wall_crack_tunnel_2_exit2_clear, ^dillo_tunnel_duration);
+}
 
 [oploc1,dillo_tzhaar_wall_crack_tunnel_3_exit2]
-~dillo_mine_through(16, 24, ^dillo_tunnel_3_clear, dillo_tzhaar_wall_crack_tunnel_3_exit2_clear);
+if (~dillo_mine_through(16, 24) = true) {
+    if (%dillo_quest < ^dillo_tunnels_open) {
+        %dillo_quest = ^dillo_tunnels_open;
+    }
+    loc_change(dillo_tzhaar_wall_crack_tunnel_3_exit2_clear, ^dillo_tunnel_duration);
+}
 
-// Spots $spot up to $end must be mended first.
-[proc,dillo_mine_through](int $spot, int $end, int $stage, loc $clear)
+// Spots $spot up to $end must be mended first, or the roof falls on the miner.
+[proc,dillo_mine_through](int $spot, int $end)(boolean)
 if (%dillo_quest < ^dillo_tunnels | region_findbycoord(coord) = false) {
-    return;
+    return(false);
 }
 def_obj $pickaxe = ~pickaxe_checker;
 if ($pickaxe = null) {
     ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
-    return;
+    return(false);
 }
 anim(oc_param($pickaxe, mining_animation), 0);
 while ($spot < $end) {
     if (testbit(%dillo_repairs, $spot) = false) {
         ~damage_self(add(40, random(91)));
-        return;
+        return(false);
     }
     $spot = calc($spot + 1);
 }
-if (%dillo_quest < $stage) {
-    %dillo_quest = $stage;
-}
-loc_change($clear, ^dillo_tunnel_duration);
+return(true);
 
 // ---- Repairs ----
 [oplocu,dillo_wall_cave_in_light]

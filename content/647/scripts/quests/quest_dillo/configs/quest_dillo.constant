@@ -15,10 +15,12 @@
 ^dillo_casting = 41
 ^dillo_trained = 45
 ^dillo_tunnels = 50
-// Unsourced stage numbers: each tunnel mined through. Below 57, where the cache's multilocs turn.
-^dillo_tunnel_1_clear = 52
-^dillo_tunnel_2_clear = 54
-^dillo_tunnel_3_clear = 56
+// All three tunnels mined through. loc_31278's multiloc on %dillo_quest names 55, and shows nothing
+// at the values it leaves out, so the tunnels' own progress is kept in %dillo_repairs.
+^dillo_tunnels_open = 55
+// %dillo_repairs: bits 0-23 are the cave-ins, these two the first two tunnels mined through.
+^dillo_mined_tunnel_1 = 24
+^dillo_mined_tunnel_2 = 25
 // How long a tunnel copy's locs and monsters are set for.
 ^dillo_tunnel_duration = 100000
 
