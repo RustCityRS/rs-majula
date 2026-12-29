@@ -6,8 +6,8 @@
 // down (negative is up, modulo 16) in the high four.
 
 [oploc1,tol_pipe_machine_multi]
+// The finished machine's model has no op.
 if (%tol_pipe_prog = 2) {
-    ~mesbox("This machine is working fine now.");
     return;
 }
 if (%tol_pipe_prog = 0) {
@@ -193,8 +193,8 @@ if (~tol_pipe_solved(1) = false | ~tol_pipe_solved(2) = false | ~tol_pipe_solved
     return;
 }
 %tol_pipe_prog = 2;
-mes("The machine is working!");
 if_close;
+~mesbox("The machine is working!");
 ~tol_machines_done;
 
 [proc,tol_pipe_draw]

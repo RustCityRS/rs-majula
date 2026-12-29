@@ -6,6 +6,10 @@
 // %tol_cage_work: bits 0-11 the gaps filled, 12-13 the view (0 is the one that opens),
 // 14-15 the direction (1 horizontal, 2 vertical), 16-17 the length less one.
 
+// The finished cage still answers, so tol_cage_state (the fixed model, which has no op) is
+// left alone here.
+// STAND-IN: when the cage takes its fixed model is unsourced; after "This cage can be left
+// alone now.", which needs the op.
 [oploc1,tol_cage_multi]
 if (%tol_cage_prog = 2) {
     ~mesbox("This cage can be left alone now.");
@@ -100,7 +104,6 @@ if (getbit_range(%tol_cage_work, 0, 11) ! 4095) {
     return;
 }
 %tol_cage_prog = 2;
-%tol_cage_state = 1;
 mes("It's complete!");
 mes("The cage is complete!");
 if_close;

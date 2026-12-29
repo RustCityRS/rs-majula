@@ -384,7 +384,10 @@ fn the_builder_is_dressed_tested_and_let_in() {
 
         tele(engine, &mut client, DOOR, 0);
         let t = op_loc(engine, &mut client, 1, "tol_tower_wall_door", DOOR, &[]);
-        says(&t, &["You're going to need permission to enter this building."]);
+        says(
+            &t,
+            &["You're going to need permission to enter this building."],
+        );
         tele(engine, &mut client, (PLANTS[1].0 - 1, PLANTS[1].1), 0);
         let t = op_loc(engine, &mut client, 1, "tol_plant4", PLANTS[1], &[]);
         tells(&t, "You have no reason to search the plants at this time.");
@@ -399,7 +402,10 @@ fn the_builder_is_dressed_tested_and_let_in() {
         assert_eq!(stage(engine, &client), STARTED);
 
         let t = talk_near(engine, &mut client, "tol_npc_barry01", &[]);
-        says(&t, &["Come to me kitted out like a builder", "Count me in!"]);
+        says(
+            &t,
+            &["Come to me kitted out like a builder", "Count me in!"],
+        );
         assert_eq!(stage(engine, &client), OUTFIT);
 
         // Black-eye's hat: a wrong answer, then the three right ones.
@@ -425,8 +431,7 @@ fn the_builder_is_dressed_tested_and_let_in() {
             let plant = PLANTS[n % PLANTS.len()];
             tele(engine, &mut client, (plant.0 - 1, plant.1), 0);
             let mut t = op_loc(engine, &mut client, 1, "tol_plant4", plant, &[]);
-            t.messages
-                .extend(watch(engine, &mut client, 4).messages);
+            t.messages.extend(watch(engine, &mut client, 4).messages);
             empty |= t.messages.iter().any(|m| m == "Nope, nothing here.");
             if held(engine, &client, "tol_player_construction_trousers") == 1 {
                 break;
@@ -477,7 +482,10 @@ fn the_builder_is_dressed_tested_and_let_in() {
                 "Carry on, it'll fix itself",
             ],
         );
-        says(&t, &["I canna see no reason why ya can't go in t'tower now."]);
+        says(
+            &t,
+            &["I canna see no reason why ya can't go in t'tower now."],
+        );
         assert_eq!(stage(engine, &client), PERMITTED);
 
         tele(engine, &mut client, DOOR, 0);
@@ -533,7 +541,16 @@ fn work(
     level: u8,
     choices: &[&str],
 ) -> Conversation {
-    let sides = [(0i16, -1i16), (-1, 0), (1, 0), (0, 1), (0, -2), (-2, 0), (2, 0), (0, 2)];
+    let sides = [
+        (0i16, -1i16),
+        (-1, 0),
+        (1, 0),
+        (0, 1),
+        (0, -2),
+        (-2, 0),
+        (2, 0),
+        (0, 2),
+    ];
     let mut last = Conversation::default();
     for (dx, dz) in sides {
         let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
@@ -596,10 +613,32 @@ fn the_stairs_reach_every_floor() {
             ("tol_gapfill01", (2652, 3219), 2, 1),
             ("tol_gapfill01", (2644, 3219), 1, 0),
         ] {
-            work(engine, &mut client, loc, at, level, &[]);
-            settle(engine, &mut client, 3);
-            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-            assert_eq!(c.y(), to, "{loc} from level {level}");
+            // Stairs say nothing, so try each side until the floor changes.
+            let (x, z) = at;
+            let mut now = level;
+            for (dx, dz) in [
+                (0i16, -1i16),
+                (-1, 0),
+                (1, 0),
+                (0, 1),
+                (0, -2),
+                (-2, 0),
+                (2, 0),
+                (0, 2),
+            ] {
+                let side = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+                if !walkable(side.0, level, side.1) {
+                    continue;
+                }
+                tele(engine, &mut client, side, level);
+                op_loc(engine, &mut client, 1, loc, at, &[]);
+                settle(engine, &mut client, 3);
+                now = engine.harness_player(client.pid).unwrap().pathing.coord.y();
+                if now != level {
+                    break;
+                }
+            }
+            assert_eq!(now, to, "{loc} from level {level}");
         }
         no_errors(engine);
     });
@@ -701,10 +740,24 @@ fn the_pressure_machine_is_calibrated() {
         carry(
             engine,
             &client,
-            &[("tol_pressure_ball", 4), ("tol_metal_sheet", 3), ("tol_wheel", 4)],
+            &[
+                ("tol_pressure_ball", 4),
+                ("tol_metal_sheet", 3),
+                ("tol_wheel", 4),
+            ],
         );
-        let t = work(engine, &mut client, "tol_pressure_machine01", PRESSURE, 1, &["Yes"]);
-        says(&t, &["You built the machine! It still needs calibrating, though."]);
+        let t = work(
+            engine,
+            &mut client,
+            "tol_pressure_machine01",
+            PRESSURE,
+            1,
+            &["Yes"],
+        );
+        says(
+            &t,
+            &["You built the machine! It still needs calibrating, though."],
+        );
         assert_eq!(progress(engine, &client, PRES_BIT), 1);
         assert_eq!(held(engine, &client, "tol_wheel"), 0);
 
@@ -753,7 +806,14 @@ fn the_pressure_machine_is_calibrated() {
         let t = turn!("right", "4");
         tells(&t, "The machine is working!");
         assert_eq!(progress(engine, &client, PRES_BIT), 2);
-        let t = work(engine, &mut client, "tol_pressure_machine01", PRESSURE, 1, &[]);
+        let t = work(
+            engine,
+            &mut client,
+            "tol_pressure_machine01",
+            PRESSURE,
+            1,
+            &[],
+        );
         says(&t, &["This machine is working fine now."]);
         no_errors(engine);
     });
@@ -766,8 +826,18 @@ fn the_pipes_are_connected() {
         let mut client = login(engine, "tol_pipes", ENTERED, 10);
         carry(engine, &client, &[("tol_pipe", 4), ("tol_ring", 5)]);
         rivets(engine, &client, 6);
-        let t = work(engine, &mut client, "tol_pipe_machine_multi", PIPE, 2, &["Yes"]);
-        says(&t, &["You built the machine! It still needs calibrating, though."]);
+        let t = work(
+            engine,
+            &mut client,
+            "tol_pipe_machine_multi",
+            PIPE,
+            2,
+            &["Yes"],
+        );
+        says(
+            &t,
+            &["You built the machine! It still needs calibrating, though."],
+        );
         assert_eq!(progress(engine, &client, PIPE_BIT), 1);
         assert_eq!(held(engine, &client, "tol_rivets"), 0);
 
@@ -776,13 +846,23 @@ fn the_pipes_are_connected() {
                 press(engine, &mut client, concat!("tol_pipe_machine:", $c))
             };
         }
-        tells(&click!("tol_move_left01"), "Please select a piece of pipe first.");
+        tells(
+            &click!("tol_move_left01"),
+            "Please select a piece of pipe first.",
+        );
         tells(
             &click!("tol_pipe_rotate_button01"),
             "You need to select a pipe piece before you can rotate it!",
         );
         // Each piece's moves to its place, in clicks.
-        for (piece, x, y) in [(1, -14i32, 3i32), (2, -6, -4), (4, -9, -9), (5, -11, 3), (3, -13, -3)] {
+        let mut last = Conversation::default();
+        for (piece, x, y) in [
+            (1, -14i32, 3i32),
+            (2, -6, -4),
+            (4, -9, -9),
+            (5, -11, 3),
+            (3, -13, -3),
+        ] {
             press(
                 engine,
                 &mut client,
@@ -792,13 +872,13 @@ fn the_pipes_are_connected() {
                 click!("tol_pipe_rotate_button01");
             }
             for _ in 0..x.abs() {
-                click!("tol_move_left01");
+                last = click!("tol_move_left01");
             }
             for _ in 0..y.abs() {
                 if y < 0 {
-                    click!("tol_move_up01");
+                    last = click!("tol_move_up01");
                 } else {
-                    click!("tol_move_down01");
+                    last = click!("tol_move_down01");
                 }
             }
             if piece == 1 {
@@ -809,8 +889,7 @@ fn the_pipes_are_connected() {
             }
         }
         assert_eq!(progress(engine, &client, PIPE_BIT), 2);
-        let t = work(engine, &mut client, "tol_pipe_machine_multi", PIPE, 2, &[]);
-        says(&t, &["This machine is working fine now."]);
+        says(&last, &["The machine is working!"]);
         no_errors(engine);
     });
 }
