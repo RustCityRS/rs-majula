@@ -6,7 +6,9 @@
 use rs_util::{Nid, Pid};
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
+use rs_pack::types::{LocAngle, LocShape, NpcStat};
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
@@ -889,6 +891,18 @@ fn roll(engine: &mut Engine, client: &mut HarnessClient, die: u16, x: u16, z: u1
     }
 }
 
+/// Where die `die`'s loc stands, from the dream's corner.
+fn die_tile(engine: &Engine, die: u16) -> (u16, u16) {
+    let loc = loc_named(engine, &format!("quest_lunar_dice_{die}up_multi"));
+    (0..64u16)
+        .flat_map(|x| (0..64u16).map(move |z| (x, z)))
+        .find(|&(x, z)| {
+            let (x, z) = (DREAM_X + x, DREAM_Z + z);
+            engine.zones.zone(x, 2, z).is_some_and(|zone| zone.get_loc(x, z, loc).is_some())
+        })
+        .unwrap_or_else(|| panic!("die {die} stands in the dream"))
+}
+
 #[test]
 fn lunar_diplomacy_the_brazier_needs_the_worn_clothes_and_the_soaked_kindling() {
     let _turn = runner::take_turn(&TURN);
@@ -932,21 +946,27 @@ fn lunar_diplomacy_the_dream_the_dice_the_numerator_and_the_book() {
         let c = engine.harness_player(pid).unwrap().pathing.coord;
         assert!((c.x() as i32 - (DREAM_X as i32 + 7)).abs() <= 2 && (c.z() as i32 - (DREAM_Z as i32 + 13)).abs() <= 2, "at the dice platform, not {},{}", c.x(), c.z());
 
-        // Ethereal Fluke: the first talk names a number and sets the dice out (1 1 2 2 3 3).
+        // Ethereal Fluke: the first talk names a number and sets the dice out 1 to 6 (2011 quest
+        // page, rev 4305807).
         let (fluke, fx, flevel, fz) = npc_in(engine, "lunar_moon_dream_dice_game_man", 27, 79);
         go_to(engine, pid, fx, flevel, fz);
         let talk = chat(engine, &mut client, fluke, &[]);
         assert!(talk.said("The number you want is:"), "{:?}", talk.texts);
         let target = varbit(engine, pid, "lunar_dice_curnum");
         assert!((20..=30).contains(&target), "the number is between 20 and 30, not {target}");
-        // Four rounds won; the last number is 22 (6 6 2 2 3 3).
+        for die in 1..=6 {
+            // The varbit counts turns from the die's own start face, so 0 is the faces 1 to 6.
+            assert_eq!(varbit(engine, pid, &format!("lunar_quest_dicepos{die}")), 0, "die {die} starts at {die}");
+        }
+        // Four rounds won; the last number is 22.
         set_varbit(engine, pid, "lunar_dice_prog", 4);
         set_varbit(engine, pid, "lunar_dice_curnum", 22);
-        go_to(engine, pid, DREAM_X + 7, 2, DREAM_Z + 8);
-        roll(engine, &mut client, 1, 7, 8); // 6 1 2 2 3 3 = 17: not yet
-        assert_eq!(varbit(engine, pid, "lunar_quest_dicepos1"), 5, "the first die turned to the six; indream {}", varbit(engine, pid, "lunar_pt3_indream"));
+        let (x3, z3) = die_tile(engine, 3);
+        roll(engine, &mut client, 1, 7, 8); // 6 2 3 4 5 6 = 26: not yet
+        assert_eq!(varbit(engine, pid, "lunar_quest_dicepos1"), 5, "the first die turned to the six");
         assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 4, "a wrong total wins nothing");
-        roll(engine, &mut client, 2, 4, 4); // 6 6 2 2 3 3 = 22
+        roll(engine, &mut client, 1, 7, 8); // 1 2 3 4 5 6 = 21
+        roll(engine, &mut client, 3, x3, z3); // 1 2 4 4 5 6 = 22
         assert_eq!(varbit(engine, pid, "lunar_dice_prog"), 5, "the right total wins the round, and the game");
         let talk = chat(engine, &mut client, fluke, &[]);
         assert!(talk.said("You've done it! Good work."), "{:?}", talk.texts);
@@ -1391,14 +1411,149 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
         client.packets();
         let talk = chat(engine, &mut client, oneiro, &[]);
         assert!(talk.said("I understand now!"), "{:?}", talk.texts);
+        let mut packets = talk.packets;
         for _ in 0..3 {
             engine.tick();
+            packets.extend(client.packets());
         }
         assert_eq!(quest(engine, pid), 190, "the quest is complete");
+        // The 2011 reward scroll, from its picture (File:Lunar Diplomacy reward.png, 2010-03-22).
+        let texts = rs_test::talk::settexts(&packets);
+        for (line, want) in [
+            ("quest_title_ver3", "You have completed 'Lunar Diplomacy'!"),
+            ("quest_reward1_ver3", "2 Quest Points, 5000 Magic"),
+            ("quest_reward2_ver3", "and Runecrafting XP, access"),
+            ("quest_reward3_ver3", "to the Lunar Spellbook and 50"),
+            ("quest_reward4_ver3", "Astral Runes!"),
+        ] {
+            let line_com = com(&format!("questscroll_ver3:{line}")) as u32;
+            let shown = texts.iter().rev().find(|(c, _)| *c == line_com).map(|(_, t)| t.as_str());
+            assert_eq!(shown, Some(want), "{line}");
+        }
         let player = engine.harness_player(pid).unwrap();
         assert_eq!(player.stats.xp[MAGIC] - magic, 50_000, "5,000 Magic xp");
         assert_eq!(player.stats.xp[RUNECRAFT] - runecraft, 50_000, "5,000 Runecrafting xp");
         assert!(player.vars.get(qp.g2()).as_int() >= points + 2, "2 quest points");
         assert_eq!(held(engine, pid, "astralrune"), 50);
+    });
+}
+
+#[test]
+fn lunar_diplomacy_every_suqah_drops_its_hide_big_bones_and_grimy_herbs() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let names = ["lunar_suqka", "lunar_suqka2", "lunar_suqka3", "lunar_suqka4", "lunar_suqka5", "lunar_suqka6", "lunar_suqka7"];
+        let (mut guam, mut marrentill) = (0, 0);
+        let mut kills = 0;
+        for name in names {
+            let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+            let spawned = engine.npc_list.npcs.iter().flatten().filter(|n| n.npc.uid.id() == id).count().min(4);
+            assert!(spawned > 0, "{name} is spawned");
+            for i in 0..spawned {
+                engine.harness_reset();
+                let who = format!("lunar_sq{kills}");
+                let mut client = engine.harness_login_returning(&who).expect("login");
+                engine.tick();
+                let pid = client.pid;
+                let (nid, x, level, z) = engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .filter(|n| n.npc.uid.id() == id)
+                    .nth(i)
+                    .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
+                    .map(|(nid, c)| (nid, c.x(), c.y(), c.z()))
+                    .unwrap();
+                for stat in [ATTACK, STRENGTH] {
+                    let player = engine.harness_player_mut(pid).unwrap();
+                    player.stats.levels[stat] = 99;
+                    player.stats.base_levels[stat] = 99;
+                }
+                engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                let (bx, bz) = beside(x, level, z);
+                engine.harness_telejump(pid, bx, level, bz);
+                for _ in 0..3 {
+                    engine.tick();
+                }
+                let mut tile = (x, z);
+                let mut dead = false;
+                for tick in 0..200 {
+                    let Some(npc) = engine.get_npc_mut(nid) else {
+                        dead = true;
+                        break;
+                    };
+                    if npc.npc.stats.levels[NpcStat::Hitpoints as usize] == 0 {
+                        dead = true;
+                        break;
+                    }
+                    tile = (npc.npc.pathing.coord.x(), npc.npc.pathing.coord.z());
+                    if tick % 8 == 0 {
+                        client.op_npc(2, nid);
+                    }
+                    set_varbit(engine, pid, "life_points", 100);
+                    client.send(ClientProt::NoTimeout, &[]);
+                    engine.tick();
+                    client.packets();
+                }
+                assert!(dead, "{name} {i} dies");
+                for _ in 0..10 {
+                    engine.tick();
+                    client.packets();
+                }
+                let mine = Some(rs_util::base37::to_userhash(&who));
+                let lies = |obj: &str| {
+                    let obj = obj_id(engine, obj);
+                    engine
+                        .zones
+                        .zone(tile.0, level, tile.1)
+                        .is_some_and(|zone| zone.get_obj(tile.0, tile.1, obj, mine).is_some())
+                };
+                assert!(lies("big_bones"), "{name} {i} leaves big bones");
+                assert!(lies("suqka_hide_untanned"), "{name} {i} drops its hide");
+                assert!(!lies("guam_leaf"), "{name} {i}: the herbs are grimy");
+                guam += u32::from(lies("unidentified_guam"));
+                marrentill += u32::from(lies("unidentified_marentill"));
+                kills += 1;
+            }
+        }
+        assert!(guam > 0 && marrentill > 0, "{guam} grimy guam and {marrentill} grimy marrentill in {kills} kills");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_a_second_lunar_ore_cannot_be_mined() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("lunar_ore1").expect("login");
+        engine.tick();
+        let pid = client.pid;
+        set_varp(engine, pid, "lunar_quest", 180);
+        harness_stat(engine, pid, MINING, 60);
+        give(engine, pid, 0, "bronze_pickaxe");
+        give(engine, pid, 1, "quest_lunar_magic_ore");
+        let (x, z) = (32 * 64 + 24, 61 * 64 + 7);
+        let rock = loc_named(engine, "lunar_mine_stalagmite_twin");
+        engine.add_or_change_loc(CoordGrid::new(x + 2, 0, z), rock, LocShape::CentrepieceStraight, LocAngle::West, 1, 1, false, false, false, 0);
+        go_to(engine, pid, x + 2, 0, z);
+        client.packets();
+        client.op_loc(1, x + 2, z, rock);
+        let heard = said(engine, &mut client, 30);
+        assert_eq!(held(engine, pid, "quest_lunar_magic_ore"), 1, "one ore at a time");
+        assert!(heard.iter().any(|m| m == "You already have some special ore - you don't need any more."), "{heard:?}");
+    });
+}
+
+#[test]
+fn lunar_diplomacy_the_lunar_clothes_cannot_be_taken_off_in_the_dream() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, pid) = in_dream(engine, "lunar_undress");
+        wear(engine, pid, 4, "lunar_torso");
+        client.if_button(1, com("wornitems:torso"), u16::MAX, rs_ver::TypeId::NULL);
+        let heard = said(engine, &mut client, 3);
+        assert_eq!(held(engine, pid, "lunar_torso"), 0, "the top stays on");
+        assert!(heard.iter().any(|m| m == "You can't take off your clothes in a dream. Sorry."), "{heard:?}");
     });
 }
