@@ -686,6 +686,7 @@ fn a_sheep_is_herded_fed_and_burned() {
         let mut prods = 0;
         let mut jumped = false;
         let mut farthest = 0;
+        let mut trail = Vec::new();
         // Another sheep of its flock in the way holds it up: plan again, up to 80 times.
         'herd: for _ in 0..200 {
             let from = npc_at(engine, nid).expect("the sheep");
@@ -732,6 +733,7 @@ fn a_sheep_is_herded_fed_and_burned() {
                 // A tile a tick from the tick after the prod: two ticks more for the third tile.
                 settle(engine, &mut client, 2);
                 if let Some(now) = npc_at(engine, nid) {
+                    trail.push((at, (dx, dz), now));
                     let along = if dx != 0 {
                         (now.1 == at.1).then(|| now.0.abs_diff(at.0))
                     } else {
@@ -746,7 +748,8 @@ fn a_sheep_is_herded_fed_and_burned() {
         }
         assert!(
             jumped,
-            "the sheep reached the gate and jumped ({prods} prods)"
+            "the sheep reached the gate and jumped ({prods} prods): {:?}",
+            &trail[trail.len().saturating_sub(12)..]
         );
         assert_eq!(
             farthest, PROD_TILES,

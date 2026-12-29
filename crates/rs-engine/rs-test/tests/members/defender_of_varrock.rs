@@ -12,6 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_test::world;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -40,16 +41,13 @@ fn visit(engine: &mut Engine, ready: bool, stage: i32) -> HarnessClient {
 /// The same player, beside the spawned npc `name`.
 fn visit_npc(engine: &mut Engine, name: &str, ready: bool, stage: i32) -> HarnessClient {
     let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
-    let (nid, x, y, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == id)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.y(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{name} is spawned"));
     let _ = engine.script_errors.take();
     engine.harness_reset();
@@ -58,8 +56,11 @@ fn visit_npc(engine: &mut Engine, name: &str, ready: bool, stage: i32) -> Harnes
         engine.tick();
     }
     // The tiles beside King Roald are behind his throne: he is spoken to from the carpet in front.
-    let (px, pz) = if name == "king_roald" { (x, z - 3) } else { (x + 1, z) };
-    engine.harness_telejump(client.pid, px, y, pz);
+    world::meet(engine, client.pid, nid);
+    if name == "king_roald" {
+        let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+        engine.harness_telejump(client.pid, c.x(), c.y(), c.z() - 3);
+    }
     let vars: Vec<(u16, i32)> = [
         ("zemo_base1", stage),
         ("squire", 7),

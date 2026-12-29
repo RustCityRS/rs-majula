@@ -1147,7 +1147,8 @@ fn lunar_diplomacy_the_puff_grid_is_crossed_by_remembering_the_safe_path() {
         let talk = dream_talk(engine, &mut client, "lunar_moon_dream_jumping_game_man", &[]);
         assert!(!talk.texts.is_empty());
         let masks = ["lunar_floor_col_a", "lunar_floor_col_b", "lunar_floor_col_c", "lunar_floor_col_d"].map(|n| varbit(engine, pid, n));
-        assert!(masks.iter().all(|&m| m != 0), "a safe path is laid down: {masks:?}");
+        // The path may miss a column, never a row; `safe_path` checks it can be walked.
+        assert_eq!(masks.iter().fold(0, |rows, m| rows | m), 0xFF, "a safe path is laid down: {masks:?}");
         let path = safe_path(masks);
 
         // Onto the start edge, then an unsafe first puff drops the player back to the start.
@@ -1155,12 +1156,11 @@ fn lunar_diplomacy_the_puff_grid_is_crossed_by_remembering_the_safe_path() {
         assert_eq!(at(engine, pid), (8, 52), "the edge is the start of the grid");
         let first = path[0];
         let wrong = (0..4).map(|c| 3 + 3 * c).find(|&x| x != first.0 && masks[((x - 3) / 3) as usize] & 1 == 0);
-        if let Some(wx) = wrong {
-            click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", wx as u16, 50, 5);
-            let (fx, fz) = at(engine, pid);
-            assert!((fx - 8).abs() <= 2 && (fz - 56).abs() <= 2, "an unreal puff drops the player back, not {fx},{fz}");
-            click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", 8, 52, 4);
-        }
+        let wx = wrong.unwrap_or_else(|| panic!("the first row has an unreal puff: {masks:?}"));
+        click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", wx as u16, 50, 5);
+        let (fx, fz) = at(engine, pid);
+        assert!((fx - 8).abs() <= 2 && (fz - 56).abs() <= 2, "an unreal puff drops the player back, not {fx},{fz}");
+        click_loc(engine, &mut client, "quest_lunar_jumpgame_edge_dummy", 8, 52, 4);
 
         for &(x, z) in &path {
             click_loc(engine, &mut client, "quest_lunar_dream_puff_platform_multi", x as u16, z as u16, 5);

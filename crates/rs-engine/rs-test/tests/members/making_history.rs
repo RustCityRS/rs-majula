@@ -11,6 +11,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -465,19 +466,15 @@ fn wear_ghostspeak(engine: &mut Engine, client: &HarnessClient) {
 /// Walks beside the named ghost (cache 786's map n57_54) and talks to it.
 fn talk_ghost(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&str]) -> Conversation {
     let want = id(engine, "npc", npc);
-    let (nid, x, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
-        .filter(|n| n.npc.uid.id() == want)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.z())
-        })
-        .next()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    engine.harness_telejump(client.pid, x, 0, z - 1);
+    world::meet(engine, client.pid, nid);
     settle(engine, client, 2);
     client.packets();
     talk_to(client, nid);
