@@ -127,6 +127,8 @@ if (%olaf2_gate_completed = 1) {
     return;
 }
 if_openmain(olaf2_skull_puzzle);
+p_delay(0);
+~olaf_disks_show;
 
 [if_button1,olaf2_skull_puzzle:olaf2_lever_right] @olaf_lever(1, 2);
 [if_button1,olaf2_skull_puzzle:olaf2_lever_top] @olaf_lever(2, 3);
@@ -137,6 +139,20 @@ if_openmain(olaf2_skull_puzzle);
 anim(olaf2_skull_lever, 0);
 ~olaf_disk_turn($a);
 ~olaf_disk_turn($b);
+~olaf_disks_show;
+
+// The skull's four disks as they are turned: the interface itself draws the finished skull. The cache's
+// clientscript model_wobble_magnitude with magnitude 0 sets a model's angle.
+// STAND-IN: the disks turn a quarter at a time, clockwise or not is not sourced.
+[proc,olaf_disks_show]
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_right, %olaf2_gate_disk_1);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_top, %olaf2_gate_disk_2);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_left, %olaf2_gate_disk_3);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_bottom, %olaf2_gate_disk_4);
+
+[proc,olaf_disk_show](component $disk, int $state)
+def_int $angle = modulo(calc(($state + 4 - ^olaf_disk_solved) * 512), 2048);
+runclientscript("model_wobble_magnitude($disk, 512, $angle, 0, 0)");
 
 [proc,olaf_disk_turn](int $disk)
 switch_int ($disk) {
