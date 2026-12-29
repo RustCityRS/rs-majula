@@ -1,6 +1,6 @@
 //! The Great Orb Project: joining a team, the portal, orbs moved to the altar,
 //! essence, double experience, barriers, the activity bar and reward tokens.
-//! Sources are with the content, `minigames/game_great_orb/scripts/great_orb.rs2`.
+//! Sources are with the content, `minigames/game_great_orb/scripts/great_orb_game.rs2`.
 
 #![cfg(all(since_647, before_742))]
 
