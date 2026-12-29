@@ -5,7 +5,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
-use rs_entity::StaffModLevel;
+use rs_entity::player::StaffModLevel;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_ver::TypeId;
