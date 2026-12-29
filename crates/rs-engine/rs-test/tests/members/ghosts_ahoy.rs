@@ -1891,7 +1891,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
                     .invs
                     .get_mut(&inv)
                     .unwrap()
-                    .delete(slot);
+                    .delete(slot, 1);
             }
         }
         for obj in ["silk", "needle", "thread"] {
