@@ -1692,7 +1692,7 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
 fn probe_ham_cellar() {
     use rsmod::rsmod::collision::collision_strategy::CollisionType;
     let _turn = runner::take_turn(&TURN);
-    runner::on_loaded_engine(|_engine| {
+    runner::on_loaded_engine(|engine| {
         let flood = |start: (u16, u16)| {
             let mut seen = std::collections::HashSet::from([start]);
             let mut todo = vec![start];
@@ -1716,6 +1716,18 @@ fn probe_ham_cellar() {
                 })
                 .collect();
             eprintln!("probe {z} {row}");
+        }
+        for zx in (3136..3196u16).step_by(8) {
+            for zz in (9600..9664u16).step_by(8) {
+                let Some(zone) = engine.zones.zone(zx, 0, zz) else { continue };
+                for loc in &zone.locs {
+                    let c = loc.world_coord(zone.coord);
+                    let Some(t) = engine.cache.locs.get_by_id(loc.id().int() as u16) else { continue };
+                    if t.op.is_some() {
+                        eprintln!("probe: loc {} {} at {}, {} {:?} {:?} ops {:?}", loc.id().int(), t.debugname, c.x(), c.z(), loc.shape() as u8, loc.angle() as u8, t.op);
+                    }
+                }
+            }
         }
     });
 }
