@@ -1,0 +1,26 @@
+// The temple's north-east entrance (runescape.wiki Enakhra's Temple, oldid=4161970: a pile of
+// sand to the surface, a ladder to the bottom level; the quest opens it). The other three
+// entrances, which open from inside, are not built. The ladder trigger serves all the ladders.
+[oploc1,enakh_secret_boulder_multiloc_e]
+if(%enakh_boulder_e_multivar = 0) {
+    return;
+}
+p_arrivedelay;
+p_telejump(^enakh_entrance_coord);
+
+[oploc1,enakh_temple_sand_pile]
+if(loc_coord ! ^enakh_sand_pile_e_coord) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+%enakh_boulder_e_multivar = 1;
+p_telejump(^enakh_surface_coord);
+
+[oploc1,enakh_temple_ladderup]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, 1, 0), true);
+
+[oploc1,enakh_temple_ladderdown]
+p_arrivedelay;
+~climb_ladder(movecoord(coord, 0, -1, 0), false);

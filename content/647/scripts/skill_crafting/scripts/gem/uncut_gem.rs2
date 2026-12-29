@@ -19,6 +19,8 @@ switch_obj (last_useitem)
     // Enakhra's Lament: the statue's sandstone (quest_enakhras_lament/scripts/lazim.rs2).
     case enakh_sandstone_large, enakh_sandstone_medium, enakh_sandstone_small : @split_sandstone(last_useitem);
     case sandstone__32kg, enakh_sandstone_huge_body : @enakh_chisel_stone(last_useitem);
+    // Enakhra's Lament: quarried granite carved into the statue's head (head.rs2).
+    case enakh_granite_medium : @enakh_carve_head;
     case default :
         if(oc_category(last_useitem) = category_3) @craft_snelm(last_useitem);
         ~displaymessage(^dm_default);
