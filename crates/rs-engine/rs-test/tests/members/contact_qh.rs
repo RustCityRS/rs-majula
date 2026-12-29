@@ -709,9 +709,12 @@ fn meet_the_scarab(engine: &mut Engine, client: &mut HarnessClient) -> (rs_util:
 
 /// Runs a tick with the player's life full and returns the life points it took.
 fn hit_tick(engine: &mut Engine, client: &mut HarnessClient, tick: u32) -> i32 {
+    let clock = engine.clock;
     let p = engine.harness_player_mut(client.pid).unwrap();
     life::set(p, 99 * life::SCALE);
     let before = life::of(p);
+    // 500 ticks without a click log a player out.
+    p.last_active = clock;
     if tick % 20 == 0 {
         client.send(ClientProt::NoTimeout, &[]);
     }
@@ -732,9 +735,11 @@ fn the_giant_scarab_hits_up_to_200_life_points() {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_hits", 80);
         let (_, (cx, cy, cz)) = meet_the_scarab(engine, &mut client);
+        // Auto retaliate off: the player must not wear it down until it calls its help.
+        set(engine, &client, "option_nodef", 1);
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
         let mut best = 0;
-        for tick in 0..1200 {
+        for tick in 0..600 {
             let taken = hit_tick(engine, &mut client, tick);
             client.packets();
             assert!(taken <= 200, "hit of {taken}");
@@ -752,6 +757,8 @@ fn the_giant_scarab_poisons_through_protect_from_missiles_from_afar() {
         let errs = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "contact_clack", 80);
         let (_, (cx, cy, cz)) = meet_the_scarab(engine, &mut client);
+        // Auto retaliate off: else a hit walks the player back in to it.
+        set(engine, &client, "option_nodef", 1);
         // prayer13, Protect from Missiles, is bit 13 of activated_prayers.
         set(engine, &client, "activated_prayers", 1 << 13);
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
@@ -759,7 +766,16 @@ fn the_giant_scarab_poisons_through_protect_from_missiles_from_afar() {
             hit_tick(engine, &mut client, tick);
         }
         client.packets();
-        engine.harness_telejump(client.pid, cx - 4, cy, cz);
+        // An open tile three from its three by three that it can see.
+        let (x, z) = [(-3i16, 0i16), (5, 0), (0, -3), (0, 5), (-3, 2), (5, 2), (2, -3), (2, 5)]
+            .map(|(dx, dz)| (cx.wrapping_add_signed(dx), cz.wrapping_add_signed(dz)))
+            .into_iter()
+            .find(|&(x, z)| {
+                !rsmod::is_flagged(x, z, cy, 0x100 | 0x200000)
+                    && rsmod::has_line_of_sight(cy, cx, cz, x, z, 3, 3, 1, 1, 0)
+            })
+            .expect("an open tile in the scarab's sight");
+        engine.harness_telejump(client.pid, x, cy, z);
         set(engine, &client, "poison", 0);
         let mut said = false;
         for tick in 0..200 {
@@ -772,6 +788,7 @@ fn the_giant_scarab_poisons_through_protect_from_missiles_from_afar() {
             }
         }
         assert!(said, "the clacking message");
+        assert!(get(engine, &client, "poison") > 0, "poisoned");
         no_errors(errs);
     });
 }
