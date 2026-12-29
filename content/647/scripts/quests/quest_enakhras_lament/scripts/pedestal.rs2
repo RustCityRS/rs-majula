@@ -54,6 +54,10 @@ mes("You place the stone head into the hollow. It fits exactly.");
 if_openoverlay(null);
 
 [opnpc1,enakh_lazim_pedestal_multinpc]
+if(~enakh_puzzles_solved = true) {
+    @enakh_lazim_treasure_ahead;
+}
+%enakh_varbits = setbit(%enakh_varbits, ^enakh_told_lazim_bit);
 ~enakh_lazim_chatnpc("<p,happy>Well done unlocking those doors, adventurer. Did you have any problems?");
 ~chatplayer("<p,neutral>I saw some really strange visions. Everything went grey...");
 ~enakh_lazim_chatnpc("<p,neutral>Those are some of the traps to keep people away from this temple. Thankfully, they didn't send you mad this time.");
