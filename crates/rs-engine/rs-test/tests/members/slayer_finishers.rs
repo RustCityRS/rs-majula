@@ -14,7 +14,6 @@ use rs_test::world;
 use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 
-const PRAYER: usize = 5;
 const SLAYER: usize = 18;
 const NPC_HITPOINTS: usize = 3;
 const LIFE: u16 = 1240;
