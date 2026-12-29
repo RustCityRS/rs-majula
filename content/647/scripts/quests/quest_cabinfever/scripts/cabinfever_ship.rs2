@@ -1,0 +1,108 @@
+// Moving about the ships. Layout from the maps in l28_75; landing tiles are this port's picks.
+[oploc1,fever_gangplank]
+if (%varplayer_655 = ^cabinfever_not_started) {
+    mes("You have no business aboard that ship.");
+    return;
+}
+p_teleport(^fever_pp_deck);
+
+[oploc1,fever_gangplank_exit]
+p_teleport(^fever_pp_dock);
+
+[oploc1,fever_gangplank_harmless]
+p_teleport(^fever_mos_dock);
+
+[oploc1,fever_gangplank_exit_harmless]
+p_teleport(^fever_pp_dock);
+
+[oploc1,fever_ship_ladder]
+if (coordx(coord) >= 29) {
+    p_teleport(^fever_enemy_upper);
+    return;
+}
+p_teleport(^fever_deck_below);
+
+[oploc1,fever_ship_laddertop]
+if (coordx(coord) >= 29) {
+    p_teleport(^fever_enemy_hold);
+    return;
+}
+p_teleport(^fever_hold);
+
+[oploc1,fever_shipladder_angled] 
+if (coordx(coord) >= 29) {
+    p_teleport(^fever_enemy_upper);
+    return;
+}
+p_teleport(^fever_deck_below);
+
+[oploc1,fever_shipladder_top_angled]
+if (coordx(coord) >= 29) {
+    p_teleport(^fever_enemy_hold);
+    return;
+}
+p_teleport(^fever_hold);
+
+[oploc1,fever_climbing_net]
+p_teleport(movecoord(coord, 0, 1, 0));
+
+// tie a rope to the hoisted sail
+[oplocu,fever_sail1_hoistedl_climb]
+@fever_tie_rope;
+[oplocu,fever_sail1_hoistedl_climb_nomirror_withrope_]
+@fever_tie_rope;
+[oplocu,fever_sail1_hoistedl_climb_withrope_]
+@fever_tie_rope;
+
+[label,fever_tie_rope]
+if (last_useitem ! fever_rope) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (coordx(coord) >= 29) {
+    if (%fever_swing_2 = 1) {
+        mes("There is already a rope tied to the sail.");
+        return;
+    }
+    p_delay(0);
+    anim(fever_rope_tie, 0);
+    inv_del(inv, fever_rope, 1);
+    %fever_swing_2 = 1;
+    mes("You tie the rope to the sail.");
+    return;
+}
+if (%fever_swing = 1) {
+    mes("There is already a rope tied to the sail.");
+    return;
+}
+p_delay(0);
+anim(fever_rope_tie, 0);
+inv_del(inv, fever_rope, 1);
+%fever_swing = 1;
+mes("You tie the rope to the sail.");
+
+// the climb-down at the top of the net swings across when the rope is tied (the failure case, a
+// fall, has no source and is not here)
+[oploc1,fever_climb_down_location]
+if (coordx(coord) >= 29) {
+    if (%fever_swing_2 = 1) {
+        p_delay(0);
+        anim(fever_player_rope_swing_land_success, 0);
+        p_teleport(^fever_own_deck_net);
+        %fever_swing_2 = 0;
+        return;
+    }
+    p_teleport(^fever_enemy_deck_net);
+    return;
+}
+if (%fever_swing = 1) {
+    p_delay(0);
+    anim(fever_player_rope_swing_land_success, 0);
+    p_teleport(^fever_enemy_deck_net);
+    %fever_swing = 0;
+    if (%varplayer_655 = ^cabinfever_boarded) {
+        mes("You swing across to the enemy ship.");
+    }
+    return;
+}
+p_teleport(^fever_own_deck_net);

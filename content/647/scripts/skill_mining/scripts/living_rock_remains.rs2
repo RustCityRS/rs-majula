@@ -1,0 +1,104 @@
+// Living rock creatures and their remains. 2011 wiki, "Living rock remains" (rev 540910),
+// "Living minerals" (rev 540897), "Living rock protector" (rev 540908), "Living rock striker"
+// (rev 540911) and "Living rock patriarch" (rev 540906). The stats are in _unpack/all.npc.
+
+[ai_queue3,lrc_rock_creature_melee] ~lrc_creature_death(living_rock_remains);
+[ai_queue3,lrc_rock_creature_ranged] ~lrc_creature_death(living_rock_remains_8838);
+[ai_queue3,lrc_rock_creature_rare] ~lrc_creature_death(living_rock_remains_8839);
+
+[proc,lrc_creature_death](npc $remains)
+def_coord $coord = npc_coord;
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+// STAND-IN: the remains lie for 3 minutes (no source; longer than the 1 minute another waits).
+npc_add($coord, $remains, 300);
+npc_setmode(none);
+%lrc_remains_owner = uid;
+// "You must wait at least one minute before you can mine a living rock creature that someone
+// else defeated." (recording vLvQLkEnuao, 2011-05-19).
+%lrc_remains_free = calc(map_clock + 100);
+
+// The striker hits up close and shoots from range.
+[ai_queue1,lrc_rock_creature_ranged] ~npc_default_retaliate_ap;
+
+[ai_applayer2,lrc_rock_creature_ranged]
+if (npc_range(coord) < 2) {
+    npc_setmode(opplayer2);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+def_int $attack_roll = ~npc_ranged_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(^ranged_style);
+def_int $maxhit = ~npc_ranged_maxhit;
+// STAND-IN: the ranged anim (the skeleton's other attack with these sounds); its projectile is not
+// known, so none is drawn and the hit lands after 2 ticks.
+npc_anim(seq_12204, 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    ~playerhit_n_ranged(true, randominc($maxhit), 60, npc_param(attackrate));
+    return;
+}
+~playerhit_n_ranged(true, 0, 60, npc_param(attackrate));
+
+// The remains: mined once, for 5 to 24 living minerals, 7 to 15 the most common.
+[opnpc1,living_rock_remains] @lrc_mine_remains;
+[opnpc1,living_rock_remains_8838] @lrc_mine_remains;
+[opnpc1,living_rock_remains_8839] @lrc_mine_remains;
+
+[label,lrc_mine_remains]
+if (%lrc_remains_owner ! uid & %lrc_remains_free > map_clock) {
+    anim(null, 0);
+    mes("You must wait at least one minute before you can mine a living rock creature that someone else defeated.");
+    return;
+}
+// The mining skill's own lines, as for a rock.
+if (inv_freespace(inv) < 1 & inv_total(inv, lrc_living_minerals) = 0) {
+    anim(null, 0);
+    ~mesbox("Your inventory is too full to hold any more living minerals.");
+    return;
+}
+if (stat(mining) < 73) {
+    anim(null, 0);
+    ~mesbox("You need a Mining level of 73 to mine this rock.");
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    anim(null, 0);
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+// STAND-IN: the remains give way after one swing of the pickaxe; no source gives a chance.
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + ~mining_pickaxe_rate($pickaxe));
+    anim(oc_param($pickaxe, mining_animation), 0);
+    mes("You swing your pick at the rock.");
+    p_opnpc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_opnpc(1);
+    return;
+}
+// STAND-IN: the spread. 7 to 15 seven times in ten, else anywhere from 5 to 24.
+def_int $count = calc(5 + random(20));
+if (random(10) < 7) {
+    $count = calc(7 + random(9));
+}
+anim(null, 0);
+npc_del;
+inv_add(inv, lrc_living_minerals, $count);
+~givexp(mining, 250);
+mes("You manage to mine some living minerals.");

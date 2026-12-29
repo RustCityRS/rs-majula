@@ -10,16 +10,16 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_util::Nid;
 
-#[cfg_attr(before_647, client_prot(Fixed(2), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(3), UserEvent))]
+#[cfg_attr(before_592, client_prot(Fixed(2), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(3), UserEvent))]
 #[derive(Debug)]
 pub struct OpNpc4 {
     pub nid: Nid,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub ctrl: bool,
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientProtMessage for OpNpc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpNpc4 {
@@ -37,9 +37,11 @@ impl ClientProtEncode for OpNpc4 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for OpNpc4 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
+        #[cfg(rev = "592")]
+        let (nid, ctrl) = (Nid::new(buf.g2_alt3()), buf.g1_alt3() != 0);
         #[cfg(rev = "647")]
         let (ctrl, nid) = (buf.g1_alt3() != 0, Nid::new(buf.g2_alt3()));
         #[cfg(rev = "742")]
@@ -48,11 +50,16 @@ impl ClientProtMessage for OpNpc4 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for OpNpc4 {
     const PROT: ClientProt = ClientProt::OpNpc4;
 
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p2_alt3(self.nid.raw());
+            buf.p1_alt3(self.ctrl as u8);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.ctrl as u8);

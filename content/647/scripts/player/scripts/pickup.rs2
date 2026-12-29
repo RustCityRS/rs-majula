@@ -56,6 +56,7 @@ if ($taken < 1) {
     return(false);
 }
 ~starter_weapon_collected($obj, $taken);
+~task_lumbridge_obtained($obj);
 return(true);
 
 [proc,pickup_loc_floor](coord $coord, namedobj $replacement, int $respawn_ticks, boolean $worldpop_dependant)

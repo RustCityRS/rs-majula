@@ -33,24 +33,24 @@ def_int $intarray3(3);
 if (%varplayerbit_9227 > 0) {
     if (%varplayerbit_9226 = 0) {
         if (%varplayerbit_9229 = 1) {
-            $intarray0(0) = ~script4593("You may choose <tostring(%varplayerbit_9227)> of the following items to keep, and all others will be dropped.<br>The <col=bebe00>highlighted</col> items will be chosen by default.", "deathkeep_info:0_header");
+            $intarray0(0) = ~script4593("You may choose <tostring(%varplayerbit_9227)> of the following items to keep, and all others will be dropped.<br>The <col=bebe00>highlighted</col> items will be chosen by default.", deathkeep_info:0_header);
         } else {
-            $intarray0(0) = ~script4593("You may choose <tostring(%varplayerbit_9227)> of the following items to keep, unless you become skulled, and all others will be dropped.<br>The <col=bebe00>highlighted</col> items are chosen by default.", "deathkeep_info:0_header");
+            $intarray0(0) = ~script4593("You may choose <tostring(%varplayerbit_9227)> of the following items to keep, unless you become skulled, and all others will be dropped.<br>The <col=bebe00>highlighted</col> items are chosen by default.", deathkeep_info:0_header);
         }
     } else if (%varplayerbit_9229 = 1) {
-        $intarray0(0) = ~script4593("You will keep the following items:", "deathkeep_info:0_header");
+        $intarray0(0) = ~script4593("You will keep the following items:", deathkeep_info:0_header);
     } else {
-        $intarray0(0) = ~script4593("You will keep the following items, unless you become skulled:", "deathkeep_info:0_header");
+        $intarray0(0) = ~script4593("You will keep the following items, unless you become skulled:", deathkeep_info:0_header);
     }
 } else {
-    $intarray0(0) = ~script4593("You will drop the following items:", "deathkeep_info:0_header");
+    $intarray0(0) = ~script4593("You will drop the following items:", deathkeep_info:0_header);
 }
 if (%varplayerbit_9226 = 0) {
-    $intarray0(1) = ~script4593("You will keep the following items automatically:", "deathkeep_info:1_header");
+    $intarray0(1) = ~script4593("You will keep the following items automatically:", deathkeep_info:1_header);
 } else {
-    $intarray0(1) = ~script4593("You will drop the following items:", "deathkeep_info:1_header");
+    $intarray0(1) = ~script4593("You will drop the following items:", deathkeep_info:1_header);
 }
-$intarray0(2) = ~script4593("The following items are always lost:", "deathkeep_info:2_header");
+$intarray0(2) = ~script4593("The following items are always lost:", deathkeep_info:2_header);
 def_obj $objarray4(4);
 $objarray4(0) = ~script750(%varplayerbit_9222);
 $objarray4(1) = ~script750(%varplayerbit_9223);
@@ -171,20 +171,20 @@ if ($intarray1(2) > 0) {
     $intarray2(2) = 0;
 }
 def_int $int10 = 0;
-if_setsize("deathkeep_info:0_header", 0, $intarray0(0), ^setsize_minus, ^setsize_abs);
-if_setposition("deathkeep_info:0_header", 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
+if_setsize(deathkeep_info:0_header, 0, $intarray0(0), ^setsize_minus, ^setsize_abs);
+if_setposition(deathkeep_info:0_header, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
 $int10 = calc($int10 + $intarray0(0));
 if_setsize(deathkeep_info:com_17, 0, $intarray2(0), ^setsize_minus, ^setsize_abs);
 if_setposition(deathkeep_info:com_17, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
 $int10 = calc($int10 + $intarray2(0) + 5);
-if_setsize("deathkeep_info:1_header", 0, $intarray0(1), ^setsize_minus, ^setsize_abs);
-if_setposition("deathkeep_info:1_header", 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
+if_setsize(deathkeep_info:1_header, 0, $intarray0(1), ^setsize_minus, ^setsize_abs);
+if_setposition(deathkeep_info:1_header, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
 $int10 = calc($int10 + $intarray0(1));
 if_setsize(deathkeep_info:com_20, 0, $intarray2(1), ^setsize_minus, ^setsize_abs);
 if_setposition(deathkeep_info:com_20, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
 $int10 = calc($int10 + $intarray2(1) + 5);
-if_setsize("deathkeep_info:2_header", 0, $intarray0(2), ^setsize_minus, ^setsize_abs);
-if_setposition("deathkeep_info:2_header", 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
+if_setsize(deathkeep_info:2_header, 0, $intarray0(2), ^setsize_minus, ^setsize_abs);
+if_setposition(deathkeep_info:2_header, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);
 $int10 = calc($int10 + $intarray0(2));
 if_setsize(deathkeep_info:com_22, 0, $intarray2(2), ^setsize_minus, ^setsize_abs);
 if_setposition(deathkeep_info:com_22, 0, $int10, ^setpos_abs_centre, ^setpos_abs_top);

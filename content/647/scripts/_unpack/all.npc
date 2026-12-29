@@ -9431,7 +9431,7 @@ unknown119=1
 desc=She looks wealthy.
 
 // 265
-[npc_265]
+[jeremy_servil]
 bas=bas_165
 size=1
 vislevel=0
@@ -13697,6 +13697,8 @@ head2=model_39800
 unknown119=1
 cursor1=1,cursor_talkto
 desc=I can see fish swimming in the water.
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 407
 [lunar_pirate_captain_1op]
@@ -14442,6 +14444,8 @@ cursor1=1,cursor_talkto
 desc=Entrance clerk for the Brimhaven Agility Arena.
 timer=1
 moverestrict=indoors
+// 289's (game_agilityarena/configs/agilityarena.npc)
+wanderrange=1
 
 // 438
 [chosen_torzek_appearance]
@@ -27436,6 +27440,7 @@ moverestrict=nomove
 
 // 824
 [female_slave]
+category=desert_mine_slave
 bas=bas_4
 vislevel=0
 size=1
@@ -51270,9 +51275,22 @@ model1=model_26861
 unknown119=3
 cursorattack=cursor_attack
 desc=A large boisterous bird, a delicacy for ogres.
-param=attack_anim,jubbly_update_attack
-param=defend_anim,jubbly_update_defend
-param=death_anim,jubster_update_death
+// Big Chompy Bird Hunting. Stats, ranges and sounds are 289's chompy_bird
+// (content/289 quest_chompybird.npc); the anims are this npc's own bas_1052
+// chompy_update_* set, where the cache params named the jubbly/jubster anims.
+wanderrange=3
+attack=5
+defence=3
+strength=5
+hitpoints=10
+huntrange=7
+timer=3
+param=attack_anim,chompy_update_attack
+param=defend_anim,chompy_update_defend
+param=death_anim,chompy_update_death
+param=attack_sound,chompy_bird_attack
+param=defend_sound,chompy_bird_hit
+param=death_sound,chompy_bird_death
 
 // 1551
 [hauntedmine_cheeky_ghost]
@@ -52133,6 +52151,14 @@ desc=A creature summoned by Vanstrom to kill the remaining Myreque.
 param=attack_anim,dog_update_small_dog_attack
 param=defend_anim,dog_update_medium_dog_defend
 param=death_anim,dog_update_medium_dog_death
+attack=70
+defence=100
+strength=110
+hitpoints=950
+param=damagetype,^crush_style
+param=attack_sound,skeletal_hellhound_attack
+param=defend_sound,skeletal_hellhound_hit
+param=death_sound,skeletal_hellhound_death
 
 // 1576
 [canafis_stranger]
@@ -53097,6 +53123,7 @@ desc=Flies like a rock.
 param=attack_anim,seq_9454
 param=defend_anim,seq_9455
 param=death_anim,seq_9458
+hitpoints=1050
 
 // 1611
 [slayer_turoth_baby_bossfight]
@@ -53435,6 +53462,7 @@ desc=The slime of evil.
 param=attack_anim,seq_9506
 param=defend_anim,seq_9508
 param=death_anim,seq_9507
+hitpoints=270
 
 // 1632
 [rockslug_1632]
@@ -53447,6 +53475,7 @@ name=Rockslug
 model1=model_34591
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=270
 
 // 1633
 [pyrefiend]
@@ -54219,6 +54248,16 @@ desc=It has a key hanging from its collar.
 param=attack_anim,homolupus_attack
 param=defend_anim,homolupus_defend
 param=death_anim,homolupus_death
+hitpoints=400
+// STAND-IN: Strength approximates the wiki's max hit; Attack, Defence, Magic (1), crush and wander 2 are not known.
+strength=56
+wanderrange=2
+respawnrate=83
+attack=1
+defence=1
+magic=1
+param=damagetype,^crush_style
+param=attackrate,6
 
 // 1677
 [fenk_experiment_2]
@@ -54234,6 +54273,16 @@ desc=One of Fenkenstrain's failed experiments.
 param=attack_anim,waa_homo_arachnus_attack
 param=defend_anim,waa_homo_arachnus_defend
 param=death_anim,waa_homo_arachnus_death
+hitpoints=1000
+// STAND-IN: Strength approximates the wiki's max hit; Attack, Defence, Magic (1), crush and wander 2 are not known.
+strength=4
+wanderrange=2
+respawnrate=83
+attack=1
+defence=1
+magic=1
+param=damagetype,^crush_style
+param=attackrate,6
 
 // 1678
 [fenk_experiment_3]
@@ -54249,6 +54298,16 @@ desc=One of Fenkenstrain's failed experiments.
 param=attack_anim,waa_ovinocanus_attack
 param=defend_anim,waa_ovinocanus_defend
 param=death_anim,waa_ovinocanus_death
+hitpoints=1000
+// STAND-IN: Strength approximates the wiki's max hit; Attack, Defence, Magic (1), crush and wander 2 are not known.
+strength=4
+wanderrange=2
+respawnrate=83
+attack=1
+defence=1
+magic=1
+param=damagetype,^crush_style
+param=attackrate,6
 
 // 1679
 [roving_female_woodelf]
@@ -61659,6 +61718,8 @@ vislevel=0
 multivar=ics_little_priestvis
 multinpc=0,high_priest_1986
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 1986
 [high_priest_1986]
@@ -62372,6 +62433,7 @@ name=Light creature
 model1=model_6541
 unknown119=3
 desc=A shimmering creature of blue light.
+moverestrict=blocked
 
 // 2022
 [tog_light_creature_carrying]
@@ -62894,6 +62956,8 @@ model1=model_46159
 head1=model_31805
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2043
 [zogre_ogre_coffin_guard]
@@ -68151,6 +68215,17 @@ desc=A blood-drinking denizen of the Abyss.
 param=attack_anim,abyssal_leech_attack
 param=defend_anim,abyssal_leech_defend
 param=death_anim,abyssal_leech_death
+// 2011 wiki "Abyssal leech, rev 4290049": life points, speed and max hit (strength = max - 14).
+hitpoints=100
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=41
+strength=7
+defence=10
+param=attackrate,8
+param=damagetype,^crush_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2264
 [abyssal_pyramid]
@@ -68166,6 +68241,17 @@ desc=It seems to have eyes in the back of its head...
 param=attack_anim,abyssal_pyramid_ranged_attack
 param=defend_anim,abyssal_pyramid_defend
 param=death_anim,abyssal_pyramid_death
+// 2011 wiki "Abyssal guardian, rev 4299915": life points, speed and max hit (strength = max - 14).
+hitpoints=500
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=59
+strength=97
+defence=20
+param=attackrate,6
+param=damagetype,^crush_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2265
 [abyssal_walker]
@@ -68181,6 +68267,17 @@ desc=Apparently walks the Abyss.
 param=attack_anim,abyssal_walker_attack
 param=defend_anim,abyssal_walker_defend
 param=death_anim,abyssal_walker_death
+// 2011 wiki "Abyssal walker, rev 4290777": life points, speed and max hit (strength = max - 14).
+hitpoints=950
+// STAND-IN: attack (its combat level), defence, damage type and hunt range.
+attack=81
+strength=117
+defence=80
+param=attackrate,5
+param=damagetype,^stab_style
+param=death_drop,ashes
+huntmode=cowardly
+huntrange=4
 
 // 2266
 [brian_o_richard]
@@ -69453,6 +69550,12 @@ head1=model_39090
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_1
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Sarah's Farming Shop
 
 // 2305
 [farming_shopkeeper_2]
@@ -69480,6 +69583,12 @@ head1=model_39084
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_2
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Vanessa's Farming Shop
 
 // 2306
 [farming_shopkeeper_3]
@@ -69511,6 +69620,12 @@ head2=model_39223
 unknown119=3
 cursor1=1,cursor_talkto
 desc=He sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_3
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Richard's Farming Shop
 
 // 2307
 [farming_shopkeeper_4]
@@ -69540,6 +69655,12 @@ head2=model_38861
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_4
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Alice's Farming Shop
 
 // 2308
 [macro_combilock_pirate]
@@ -72793,6 +72914,7 @@ wanderrange=0
 
 // 2459
 [xmas10_thorvar]
+wanderrange=0
 size=1
 alwaysontop=yes
 turnspeed=0
@@ -72843,6 +72965,8 @@ model1=model_62466
 head1=model_36078
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2463
 [chosen_merchant_2]
@@ -79933,6 +80057,20 @@ param=defend_anim,human_sword_def
 param=death_anim,human_death
 param=defend_sound,steel
 param=death_sound,black_knight_death
+hitpoints=420
+attack=25
+strength=25
+defence=25
+param=attackrate,5
+param=attackbonus,18
+param=strengthbonus,16
+param=stabdefence,73
+param=slashdefence,76
+param=crushdefence,70
+param=magicdefence,-11
+param=rangedefence,72
+param=damagetype,^slash_style
+param=attack_sound,hacksword_slash
 
 // 2778
 [varrock_granny_1]
@@ -80054,6 +80192,25 @@ head3=model_38642
 unknown119=2
 cursorattack=cursor_attack
 desc=A powerful warrior mage.
+hitpoints=540
+attack=25
+strength=25
+defence=25
+param=attackrate,5
+param=attackbonus,18
+param=strengthbonus,16
+param=stabdefence,73
+param=slashdefence,76
+param=crushdefence,70
+param=magicdefence,-11
+param=rangedefence,72
+param=damagetype,^slash_style
+param=attack_sound,hacksword_slash
+param=attack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=death_anim,human_death
+param=defend_sound,steel
+param=death_sound,black_knight_death
 
 // 2781
 [grandtree_spawnedguard]
@@ -80546,6 +80703,7 @@ desc=Run away, it's massive!
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=400
 
 // 2804
 [slayer_lizard_large1_green]
@@ -80579,6 +80737,7 @@ desc=A cold-blooded creature, partial to warmth.
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=250
 
 // 2805
 [slayer_lizard_large2_sandy]
@@ -80607,6 +80766,7 @@ name=Desert Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=250
 
 // 2806
 [slayer_lizard_large3_sandy]
@@ -80635,6 +80795,7 @@ name=Desert Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=250
 
 // 2807
 [slayer_lizard_small1_green]
@@ -80655,6 +80816,7 @@ desc=A small cold-blooded creature, partial to warmth.
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=150
 
 // 2808
 [slayer_lizard_small2_sandy]
@@ -80682,6 +80844,7 @@ name=Small Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=150
 
 // 2809
 [al_the_camel]
@@ -83196,6 +83359,8 @@ head2=model_39518
 head3=model_39256
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2918
 [agrith_patrick_sigil]
@@ -83243,6 +83408,19 @@ cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
 param=death_anim,qip_ds_delrith_banished
+// Agrith Naar's stats are unsourced (listed for Tyler): placeholder life points and levels.
+hitpoints=1000
+attack=100
+strength=100
+defence=100
+magic=100
+param=damagetype,^crush_style
+param=attack_sound,black_demon_attack
+param=defend_sound,black_demon_hit
+param=death_sound,demon_death
+param=magicattack_anim,demon_casting
+param=attackrate,6
+param=demonbane_vulnerable,yes
 
 // 2920
 [agrith_sandstorm]
@@ -83346,6 +83524,8 @@ vislevel=2
 multivar=agrith_quest
 multinpc=90,agrith_tanya
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2930
 [agrith_tanya_ghost]
@@ -83354,6 +83534,8 @@ vislevel=0
 multivar=agrith_quest
 multinpc=90,agrith_noncombat_ghost
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2931
 [agrith_noncombat_ghost]
@@ -85616,6 +85798,14 @@ model3=model_6150
 unknown119=2
 cursorattack=cursor_attack
 desc=An animated clay statue.
+hitpoints=800
+attack=75
+strength=75
+defence=75
+param=damagetype,^crush_style
+param=stabdefence,10000
+param=slashdefence,10000
+param=crushdefence,1
 param=attack_anim,clay_golem_attack
 param=defend_anim,clay_golem_defend
 param=death_anim,clay_golem_death
@@ -85648,6 +85838,14 @@ model3=model_6149
 unknown119=2
 cursorattack=cursor_attack
 desc=An animated clay statue.
+hitpoints=800
+attack=75
+strength=75
+defence=75
+param=damagetype,^crush_style
+param=stabdefence,1
+param=slashdefence,10000
+param=crushdefence,10000
 param=attack_anim,clay_golem_attack
 param=defend_anim,clay_golem_defend
 param=death_anim,clay_golem_death
@@ -85680,6 +85878,14 @@ model3=model_6150
 unknown119=2
 cursorattack=cursor_attack
 desc=An animated clay statue.
+hitpoints=800
+attack=75
+strength=75
+defence=75
+param=damagetype,^crush_style
+param=stabdefence,10000
+param=slashdefence,1
+param=crushdefence,10000
 param=attack_anim,clay_golem_attack
 param=defend_anim,clay_golem_defend
 param=death_anim,clay_golem_death
@@ -87653,6 +87859,8 @@ vislevel=0
 multivar=handsand_sandy_multi
 multinpc=0,handsand_sandy0
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 3111
 [handsand_sandy_looking]
@@ -88675,6 +88883,8 @@ head1=model_39767
 head2=model_39259
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 3157
 [npc_3157]
@@ -93298,6 +93508,19 @@ model1=model_57328
 unknown119=3
 cursorattack=cursor_attack
 desc=A walking thorn bush!
+// No source for any Tanglefoot stat or animation (the spec's Void data is not allowed): these are
+// guesses, hitpoints at ten times the combat level, the melee stats at the combat level, and the
+// baby's animations reused. See the PR's list.
+respawnrate=50
+hitpoints=1110
+attack=111
+strength=111
+defence=111
+param=damagetype,^crush_style
+param=attack_anim,seq_13873
+param=defend_anim,seq_13874
+param=death_anim,seq_13878
+param=death_drop,null
 
 // 3314
 [fairy_queen_multi]
@@ -93379,6 +93602,14 @@ desc=An animated shrub.
 param=attack_anim,seq_13873
 param=defend_anim,seq_13874
 param=death_anim,seq_13878
+// No source for the baby tanglefoot's stats (guess: hitpoints at ten times the combat level).
+respawnrate=50
+hitpoints=450
+attack=45
+strength=45
+defence=45
+param=damagetype,^crush_style
+param=death_drop,null
 
 // 3320
 [fairy_tanglefoot_sml2]
@@ -93395,6 +93626,14 @@ desc=An aggressive bush.
 param=attack_anim,seq_13873
 param=defend_anim,seq_13874
 param=death_anim,seq_13878
+// No source for the baby tanglefoot's stats (guess: hitpoints at ten times the combat level).
+respawnrate=50
+hitpoints=450
+attack=45
+strength=45
+defence=45
+param=damagetype,^crush_style
+param=death_drop,null
 
 // 3321
 [fairy_mindslayer_guard]
@@ -93930,6 +94169,7 @@ desc=A bouncy fungus.
 param=attack_anim,seq_2776
 param=defend_anim,seq_2775
 param=death_anim,seq_2777
+hitpoints=650
 
 // 3347
 [slayer_mutated_zygomite_adult]
@@ -93950,6 +94190,7 @@ desc=A fun guy. No wait, that's awful..
 param=attack_anim,seq_2776
 param=defend_anim,seq_2775
 param=death_anim,seq_2777
+hitpoints=750
 
 // 3348
 [white_knight_3348]
@@ -100797,6 +101038,12 @@ head4=model_39417
 unknown119=3
 cursor1=1,cursor_talkto
 desc=He looks as if he could do with a sip of Amontillado.
+category=shop_keeper
+param=owned_shop,wine_merchant
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,600
+param=shop_delta,10
+param=shop_title,Fortunato's Fine Wine
 
 // 3672
 [ram]
@@ -101265,6 +101512,22 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=Could use a good meal.
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=40
+defence=40
+strength=40
+hitpoints=400
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3698
 [olaf2_undead_viking_lvl40_b]
@@ -101293,6 +101556,22 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=40
+defence=40
+strength=40
+hitpoints=400
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3699
 [olaf2_undead_viking_lvl40_c]
@@ -101319,6 +101598,22 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=40
+defence=40
+strength=40
+hitpoints=400
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3700
 [olaf2_undead_viking_lvl50]
@@ -101337,6 +101632,22 @@ model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=50
+defence=50
+strength=50
+hitpoints=500
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3701
 [olaf2_undead_viking_lvl50_b]
@@ -101363,6 +101674,22 @@ model3=model_24186
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=50
+defence=50
+strength=50
+hitpoints=500
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3702
 [olaf2_undead_viking_lvl50_c]
@@ -101390,6 +101717,22 @@ model4=model_24192
 model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=50
+defence=50
+strength=50
+hitpoints=500
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3703
 [olaf2_undead_viking_lvl60]
@@ -101409,6 +101752,22 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=60
+defence=60
+strength=60
+hitpoints=600
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3704
 [olaf2_undead_viking_lvl60_b]
@@ -101439,6 +101798,22 @@ model3=model_24185
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
+// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+wanderrange=5
+maxrange=8
+attack=60
+defence=60
+strength=60
+hitpoints=600
+magic=1
+attackrange=1
+respawnrate=100
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3705
 [max_3705]
@@ -101480,6 +101855,24 @@ model2=model_24050
 unknown119=3
 cursorattack=cursor_attack
 desc=What could be worse than an angry, undead Fremennik?
+// Life points 600, level 100, melee only, max hit about 280 (2011 wiki "Ulfric" rev 559548). Attack, strength,
+// defence, attack speed, wander range and lifetime are content's own (for-Tyler list).
+wanderrange=5
+maxrange=16
+attack=100
+defence=100
+strength=100
+hitpoints=600
+magic=1
+attackrange=1
+timer=2
+param=strengthbonus,98
+param=attackrate,5
+param=damagetype,^slash_style
+param=attack_anim,olaf2_undead_sword_lunge
+param=defend_anim,olaf2_undead_sword_def
+param=death_anim,skeleton_update_gorilla_death
+param=undead,^true
 
 // 3707
 [olaf2_brine_rats]
@@ -101495,6 +101888,15 @@ desc=Eww, a bald rat!
 param=attack_anim,olaf2_brine_rat_attack
 param=defend_anim,olaf2_brine_rat_defend
 param=death_anim,olaf2_brine_rat_death
+// Content's own lines. Stats and the 93 max hit: 2011 wiki (Brine rat, rev 523294); the melee style is content's own.
+hitpoints=500
+attack=70
+strength=70
+defence=70
+magic=1
+attackrange=1
+param=damagetype,^slash_style
+param=strengthbonus,8
 
 // 3708
 [olaf2_cave_boulder]
@@ -101652,6 +102054,23 @@ cursorattack=cursor_attack
 bas=bas_4
 op2=Attack
 vislevel=64
+// No source found: every stat but the combat level (64, the Sigmund monster page) and the Life Points (700, the same page); our own.
+wanderrange=1
+maxrange=7
+attackrange=1
+respawnrate=100
+hitpoints=700
+attack=60
+strength=60
+defence=60
+ranged=1
+magic=1
+param=attackrate,5
+param=attackbonus,30
+param=strengthbonus,30
+param=attack_anim,human_unarmedpunch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=7329
@@ -101682,6 +102101,23 @@ bas=bas_4
 headicon=0
 op2=Attack
 vislevel=64
+// No source found: every stat but the combat level (64, the Sigmund monster page) and the Life Points (700, the same page); our own.
+wanderrange=1
+maxrange=7
+attackrange=1
+respawnrate=100
+hitpoints=700
+attack=60
+strength=60
+defence=60
+ranged=1
+magic=1
+param=attackrate,5
+param=attackbonus,30
+param=strengthbonus,30
+param=attack_anim,human_unarmedpunch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=7329
@@ -101712,6 +102148,23 @@ bas=bas_4
 headicon=1
 op2=Attack
 vislevel=64
+// No source found: every stat but the combat level (64, the Sigmund monster page) and the Life Points (700, the same page); our own.
+wanderrange=1
+maxrange=7
+attackrange=1
+respawnrate=100
+hitpoints=700
+attack=60
+strength=60
+defence=60
+ranged=1
+magic=1
+param=attackrate,5
+param=attackbonus,30
+param=strengthbonus,30
+param=attack_anim,human_unarmedpunch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=7329
@@ -101742,6 +102195,23 @@ bas=bas_4
 headicon=2
 op2=Attack
 vislevel=64
+// No source found: every stat but the combat level (64, the Sigmund monster page) and the Life Points (700, the same page); our own.
+wanderrange=1
+maxrange=7
+attackrange=1
+respawnrate=100
+hitpoints=700
+attack=60
+strength=60
+defence=60
+ranged=1
+magic=1
+param=attackrate,5
+param=attackbonus,30
+param=strengthbonus,30
+param=attack_anim,human_unarmedpunch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=7329
@@ -101771,6 +102241,23 @@ cursorattack=cursor_attack
 bas=bas_4
 op2=Attack
 vislevel=64
+// No source found: every stat but the combat level (64, the Sigmund monster page) and the Life Points (700, the same page); our own.
+wanderrange=1
+maxrange=7
+attackrange=1
+respawnrate=100
+hitpoints=700
+attack=60
+strength=60
+defence=60
+ranged=1
+magic=1
+param=attackrate,5
+param=attackbonus,30
+param=strengthbonus,30
+param=attack_anim,human_unarmedpunch
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=7329
@@ -107303,9 +107790,27 @@ model1=model_15096
 unknown119=1
 cursorattack=cursor_attack
 desc=A big snake that lives in the sea. How did it get in here?
-param=attack_anim,royal_sea_snake_mother_attack
+param=attack_anim,royal_sea_snake_mother_ranged_attack
 param=defend_anim,royal_sea_snake_mother_defend
 param=death_anim,royal_sea_snake_mother_death
+// 2011 wiki (oldid=534112): 1000 life points, aggressive, poisonous, weak to slash, Big bones.
+hitpoints=1000
+// Stand-ins: combat stats, defence bonuses, attack rate and poison strength.
+attack=120
+strength=131
+defence=100
+ranged=120
+param=stabdefence,40
+param=slashdefence,0
+param=crushdefence,40
+param=magicdefence,40
+param=rangedefence,40
+param=attackrate,5
+param=poison_severity,46
+param=death_drop,big_bones
+huntmode=aggressive_ranged
+huntrange=10
+attackrange=8
 
 // 3944
 [poh_hangman_armour1]
@@ -116770,6 +117275,21 @@ desc=Gorak by name, Gorak by nature.
 param=attack_anim,gorak_attack
 param=defend_anim,gorak_defend
 param=death_anim,gorak_death
+// W (Gorak, 2011-05-18) and Tip.It (2011-10-07): 1,120 life points, aggressive, attack speed of 4 ticks
+// (W's bar of 6), Big bones always. No source for the attack and strength levels, the respawn, the hunt
+// range or the damage type: guesses, the melee stats at the combat level. The animations are the cache's.
+// STAND-IN: attack and strength levels are unknown; 145, the combat level.
+// STAND-IN: defence, magic and ranged levels are unknown; left at the default ("very low defence", wiki).
+// STAND-IN: respawn time, hunt range and damage type are unknown; 50 ticks, 1 tile, crush (kept).
+respawnrate=50
+hitpoints=1120
+attack=145
+strength=145
+param=damagetype,^crush_style
+param=attackrate,4
+param=death_drop,big_bones
+huntmode=aggressive_melee
+huntrange=1
 
 // 4419
 [fairytale2_cosmic_entity]
@@ -118964,6 +119484,14 @@ head1=model_39893
 unknown119=3
 cursorattack=cursor_attack
 desc=It's like looking in the mirror.
+// Lunar Diplomacy's fight (2011 wiki "Me", rev 542613): attack speed 5, the player's life points (taken
+// down from 990 at the spawn). timer: the platform shuffle, "every 15 seconds or so".
+// STAND-IN: attack, strength, defence and attack animation, the engine defaults.
+hitpoints=990
+param=attackrate,5
+timer=25
+wanderrange=0
+maxrange=10
 
 // 4510
 [quest_lunar_mirror_of_player_female]
@@ -118987,6 +119515,14 @@ modeloffset7=3,-11,6
 unknown119=3
 cursorattack=cursor_attack
 desc=It's like looking in the mirror.
+// Lunar Diplomacy's fight (2011 wiki "Me", rev 542613): attack speed 5, the player's life points (taken
+// down from 990 at the spawn). timer: the platform shuffle, "every 15 seconds or so".
+// STAND-IN: attack, strength, defence and attack animation, the engine defaults.
+hitpoints=990
+param=attackrate,5
+timer=25
+wanderrange=0
+maxrange=10
 
 // 4511
 [lunar_oneiromancer]
@@ -128183,6 +128719,10 @@ model1=model_18420
 unknown119=1
 cursorattack=cursor_attack
 desc=A child of aquatic evil.
+// runescape.wiki Slug Prince rev 554027 (2011-05-12): 710 life points, max hit about 60
+// (strength 46). Attack, defence, attack speed and damage type are not sourced.
+hitpoints=710
+strength=46
 param=attack_anim,slug2_prince_attack
 param=defend_anim,slug2_prince_defend
 param=death_anim,slug2_prince_death
@@ -128725,7 +129265,11 @@ multinpc=2,elem2_cart_npc_bar_hot
 multinpc=3,elem2_cart_npc_flat_hot_bar
 multinpc=4,elem2_cart_npc_flat_bar
 multinpc=5,elem2_cart_npc_flat_bar_dry
+moverestrict=nomove
+wanderrange=0
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 4913
 [elem2_cart_npc_empty]
@@ -130068,6 +130612,7 @@ cursor1=1,cursor_talkto
 
 // 4975
 [tourtrap_qip_slave_male_1]
+category=desert_mine_slave
 bas=bas_280
 vislevel=0
 op1=Talk-to
@@ -130093,6 +130638,7 @@ desc=It looks like he's been here a long time.
 
 // 4976
 [tourtrap_qip_mining_slave_male_2]
+category=desert_mine_slave
 bas=bas_280
 vislevel=0
 op1=Talk-to
@@ -130125,6 +130671,7 @@ cursor1=1,cursor_talkto
 
 // 4977
 [tourtrap_qip_mining_slave_female_1]
+category=desert_mine_slave
 bas=bas_280
 vislevel=0
 op1=Talk-to
@@ -130151,6 +130698,7 @@ desc=She looks like she's been down here a long time.
 
 // 4978
 [tourtrap_qip_mining_slave_female_2]
+category=desert_mine_slave
 bas=bas_280
 vislevel=0
 op1=Talk-to
@@ -130284,6 +130832,7 @@ cursor1=1,cursor_talkto
 
 // 4989
 [tourtrap_qip_desert_mining_merc_1]
+category=desert_mine_mercenary
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130342,6 +130891,7 @@ param=defend_sound,blade2_mail
 
 // 4990
 [tourtrap_qip_desert_mining_merc_2]
+category=desert_mine_mercenary
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130401,6 +130951,7 @@ param=defend_sound,blade2_mail
 
 // 4991
 [tourtrap_qip_desert_mining_merc_3]
+category=desert_mine_mercenary
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130458,6 +131009,7 @@ param=defend_sound,blade2_mail
 
 // 4992
 [tourtrap_qip_desert_mining_merc_4]
+category=desert_mine_mercenary
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130512,6 +131064,7 @@ param=defend_sound,blade2_mail
 
 // 4993
 [tourtrap_qip_desert_mining_guard_1]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130566,6 +131119,7 @@ huntmode=cowardly
 
 // 4994
 [tourtrap_qip_desert_mining_guard_2]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130600,6 +131154,7 @@ desc=He looks a bit aggressive.
 
 // 4995
 [tourtrap_qip_desert_mining_guard_3]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130635,6 +131190,7 @@ desc=He looks a bit aggressive.
 
 // 4996
 [tourtrap_qip_desert_mining_guard_4]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130671,6 +131227,7 @@ desc=He looks a bit aggressive.
 
 // 4997
 [tourtrap_qip_desert_mining_guard_5]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130710,6 +131267,7 @@ desc=He looks a bit aggressive.
 
 // 4998
 [tourtrap_qip_desert_mining_guard_6]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130766,6 +131324,7 @@ huntmode=cowardly
 
 // 4999
 [tourtrap_qip_desert_mining_guard_still_1]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130818,6 +131377,7 @@ param=defend_sound,blade2_mail
 
 // 5000
 [tourtrap_qip_desert_mining_guard_still_2]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -130872,6 +131432,7 @@ param=defend_sound,blade2_mail
 
 // 5001
 [tourtrap_qip_desert_mining_guard_still_3]
+category=desert_mine_guard
 bas=bas_4
 op1=Talk-to
 op2=Attack
@@ -133252,6 +133813,11 @@ cursorattack=cursor_attack
 desc=A little bigger than usual...
 param=attack_anim,uber_kebbit_attack
 param=defend_anim,uber_kebbit_defend
+// 2011 (wiki "Kebbit (Eagles' Peak)", rev 4290682, 2011-05-18): 400 life points, max hit about 20,
+// melee. Max hit = strength + 14 with no bonus.
+// STAND-IN: attack and defence, no 2011 source, left unset.
+hitpoints=400
+strength=6
 param=death_anim,uber_kebbit_death
 
 // 5138
@@ -135777,6 +136343,18 @@ desc=Part scarab, part human.
 param=attack_anim,seq_7615
 param=defend_anim,seq_7617
 param=death_anim,seq_7616
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=500
+attack=40
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: the runescape.wiki Scarab mage page, May 2011.
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5251
 [contact_locust_lance]
@@ -135794,6 +136372,18 @@ desc=A mounted lancer.
 param=attack_anim,seq_7584
 param=defend_anim,seq_7585
 param=death_anim,seq_7581
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=900
+attack=54
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5252
 [contact_locust_bow]
@@ -135819,6 +136409,18 @@ desc=A mounted archer.
 param=attack_anim,seq_7584
 param=defend_anim,seq_7585
 param=death_anim,seq_7581
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=900
+attack=40
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5253
 [contact_scarab_boss]
@@ -135835,6 +136437,18 @@ desc=A huge scarab.
 param=attack_anim,contact_boss_attack
 param=defend_anim,contact_boss_defend
 param=death_anim,contact_boss_death
+wanderrange=0
+maxrange=11
+respawnrate=0
+hitpoints=1300
+attack=62
+strength=62
+defence=62
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: the runescape.wiki Giant scarab page, May 2011.
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5254
 [contact_insectoid_mage_b]
@@ -135851,6 +136465,18 @@ desc=Part scarab, part human.
 param=attack_anim,seq_7615
 param=defend_anim,seq_7617
 param=death_anim,seq_7616
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=200
+attack=40
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5255
 [contact_locust_lance_b]
@@ -135867,6 +136493,18 @@ cursorattack=cursor_attack
 param=attack_anim,seq_7584
 param=defend_anim,seq_7585
 param=death_anim,seq_7581
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=200
+attack=54
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5256
 [contact_locust_bow_b]
@@ -135888,6 +136526,18 @@ model2=model_31077
 model3=model_31078
 unknown119=3
 cursorattack=cursor_attack
+wanderrange=0
+maxrange=11
+respawnrate=50
+hitpoints=200
+attack=40
+strength=54
+defence=54
+huntmode=aggressive_melee
+huntrange=5
+// Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
+// STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
+// attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
 
 // 5257
 [contact_banker_male_multi]
@@ -142089,6 +142739,12 @@ head1=model_64485
 unknown119=3
 cursorattack=cursor_attack
 desc=An impressive looking troll.
+// 2011 wiki "Ice Troll King" revid 537611 (2011-05-18): 1500 life points, he does not move.
+// attackrange is the thrower troll's: unsourced.
+hitpoints=1500
+moverestrict=nomove
+wanderrange=0
+attackrange=8
 param=attack_anim,seq_13790
 param=defend_anim,seq_13787
 param=death_anim,seq_13785
@@ -150738,6 +151394,25 @@ resizev=134
 resizeh=134
 op2=Attack
 vislevel=30
+// No source found: every stat but the combat level (30) and the Life Points (350, the 2011 wiki mirror); our own.
+wanderrange=1
+maxrange=7
+attackrange=7
+respawnrate=100
+hitpoints=350
+attack=30
+strength=30
+defence=30
+ranged=30
+magic=1
+param=attackrate,4
+param=rangebonus,10
+param=damagetype,^ranged_style
+param=attack_anim,slice_ham_agent_arrow_launch
+param=proj_travel,slice_ham_agent_arrow_projanim
+param=proj_launch,slice_ham_agent_arrow_launch_spot
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=2340
@@ -150776,6 +151451,23 @@ resizev=134
 resizeh=134
 op2=Attack
 vislevel=30
+// No source found: every stat but the combat level (30) and the Life Points (350, the 2011 wiki mirror); our own.
+wanderrange=1
+maxrange=7
+attackrange=7
+respawnrate=100
+hitpoints=350
+attack=1
+strength=1
+defence=30
+ranged=1
+magic=30
+param=attackrate,5
+param=magicbonus,10
+param=damagetype,^magic_style
+param=magicattack_anim,human_trans_casting
+param=defend_anim,human_unarmedblock
+param=death_anim,human_death
 recol1s=14724
 recol1d=17416
 recol2s=2340
@@ -153599,6 +154291,8 @@ param=death_anim,grim_giant_mouse_death
 
 // 5996
 [grim_glod]
+// 2011 wiki "Glod" (revid 4181271): 1,600 life points.
+hitpoints=1600
 bas=bas_777
 size=4
 op2=Attack
@@ -184224,6 +184918,8 @@ model1=model_46317
 head1=model_44742
 unknown119=3
 cursor1=1,cursor_talkto
+// Ours, as the familiars have it: following the player, he has no home square.
+maxrange=65535
 
 // 7449
 [jhallan_7449]
@@ -184303,6 +184999,8 @@ multinpc=150,mah1_nightmare_creature
 multinpc=155,mah1_nightmare_creature
 multinpc=160,mah1_nightmare_creature
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7455
 [mah1_nightmare_creature]
@@ -184475,6 +185173,8 @@ model1=model_46321
 head1=model_46330
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7463
 [mah1_erjolf_static]
@@ -184637,6 +185337,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=400
+strength=126
 
 // 7476
 [mom2_tumeken_south]
@@ -184649,6 +185351,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=500
+strength=126
 
 // 7477
 [mom2_tumeken_north]
@@ -184660,6 +185364,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=500
+strength=126
 
 // 7478
 [feud_arabian_guard2_multi]
@@ -184682,6 +185388,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=600
+strength=126
 
 // 7480
 [mom2_tumeken_east]
@@ -184694,6 +185402,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=700
+strength=126
 
 // 7481
 [skeleton_looter]
@@ -184719,6 +185429,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7482
 [skeleton_looter_7482]
@@ -184743,6 +185456,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7483
 [skeleton_looter_7483]
@@ -184767,6 +185483,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7484
 [skeleton_looter_7484]
@@ -184792,6 +185511,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7485
 [skeleton_looter_7485]
@@ -184817,6 +185539,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7486
 [skeleton_looter_7486]
@@ -184840,6 +185565,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7487
 [skeleton_looter_7487]
@@ -184864,6 +185592,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7488
 [skeleton_looter_7488]
@@ -184889,6 +185620,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7489
 [skeleton_looter_7489]
@@ -184914,6 +185648,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7490
 [skeleton_looter_7490]
@@ -184938,6 +185675,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7491
 [skeleton_looter_7491]
@@ -184962,6 +185702,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7492
 [mom2_bandit1]
@@ -184990,6 +185733,9 @@ model8=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=A desert dweller taken to banditry.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7493
 [mom2_bandit2]
@@ -185020,6 +185766,9 @@ model8=model_46498
 unknown119=3
 cursorattack=cursor_attack
 desc=Calls himself an archaeologist.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7494
 [mom2_bandit3]
@@ -185038,6 +185787,9 @@ model8=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=He hasn't found much of use, clearly.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7495
 [mom2_bandit4]
@@ -185064,6 +185816,9 @@ model8=model_46498
 unknown119=3
 cursorattack=cursor_attack
 desc=An amateur historian with added greed.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7496
 [mom2_bandit5]
@@ -185080,6 +185835,9 @@ model6=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=It all started with her love of genealogy.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7497
 [mom2_stone_golem]
@@ -185099,6 +185857,8 @@ desc=A rocky horror.
 param=attack_anim,seq_11639
 param=defend_anim,seq_11640
 param=death_anim,seq_11642
+hitpoints=750
+param=attackrate,4
 
 // 7498
 [mom2_golem_head]
@@ -185132,6 +185892,8 @@ multinpc=8,mom2_pharaohess2
 multinpc=9,mom2_pharaohess1
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7500
 [small_scarab]
@@ -193865,6 +194627,8 @@ unknown119=1
 // 7969
 [atlum_explorer_jack]
 bas=bas_1936
+// cache 786 walk mode 1: stands
+wanderrange=0
 size=1
 op1=Talk-to
 op3=Claim-rewards
@@ -202832,6 +203596,8 @@ head1=model_30284
 unknown119=1
 cursor1=1,cursor_talkto
 quest=myths_of_the_white_lands
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 8513
 [motwl_imp_2]
@@ -202848,6 +203614,8 @@ head1=model_30284
 unknown119=1
 cursor1=1,cursor_talkto
 quest=myths_of_the_white_lands
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 8514
 [motwl_imp_3]
@@ -208616,6 +209384,26 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12204
 param=defend_anim,seq_12194
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock protector" (rev 540908): 2000 life points, aggressive, max hit about 120.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2000
+attack=106
+strength=106
+defence=106
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+huntmode=aggressive_melee
+huntrange=3
 
 // 8833
 [lrc_rock_creature_ranged]
@@ -208632,6 +209420,30 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12196
 param=defend_anim,seq_12201
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock striker" (rev 540911): 2750 life points, speed 6, melee under 100, ranged about 140.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2750
+attack=84
+strength=84
+defence=84
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,6
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+// STAND-IN: the ranged level (max hit about 140, the wiki's) and the range.
+ranged=126
+param=attackrange,8
+huntmode=aggressive_melee
+huntrange=1
 
 // 8834
 [lrc_rock_creature_rare]
@@ -208648,6 +209460,25 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12205
 param=defend_anim,seq_12208
 param=death_anim,seq_12206
+// 2011 wiki, "Living rock patriarch" (rev 540906): 4000 life points, speed 3, not aggressive, max hit about 160.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=4000
+attack=146
+strength=146
+defence=146
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,3
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
 
 // 8835
 [elf_squad__light___red_8835]
@@ -222334,6 +223165,33 @@ cursor1=1,cursor_talkto
 
 // 9624
 [reese_9624]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+hitpoints=20
+wanderrange=0
+// He walks out to the doorway (local 26,23) and fights a player at 26,24, three tiles from his
+// place at 25,21, without being hit first (K, https://www.youtube.com/watch?v=6DmJ0a_hqDk,
+// 2011-03-18, @227.8-229.5; M, https://www.youtube.com/watch?v=LZPtFiPXWLk, 2011-07-02, @286-287).
+// One who runs on north he lets go, walking back to his place (G,
+// https://www.youtube.com/watch?v=mnW-_66CABo, 2011-05-20, @338.4-340), and he comes out again on
+// the return, before he is hit (@369-370). Wiki infobox 2011-05-21: "aggressive = Yes". A target
+// may stand maxrange + 1 from his place, so 2 is the one value that does both. The tomb's wall
+// stands between his place and 26,24, so the hunt is the one without the line-of-sight check.
+maxrange=2
+huntmode=aggressive_melee_extra
+huntrange=3
+attackrange=1
+param=damagetype,^slash_style
+// Wiki infobox 2011-05-21 (Reese oldid 549728): max hit 31, attack speed 7, examine as below.
+// Levels stay at 1: (10 * (103 + 64) + 320) / 64 = 31.
+param=strengthbonus,103
+param=attackrate,7
+// His swing: K (6DmJ0a_hqDk, 2011-03-18) @233.8-239.5, sword down, arm out and raised, bent
+// forward. The stab and spike (386, 400) never raise the arm, 395 never bends, 391 starts with the
+// sword upright. No block: K @235.0-235.75, M (LZPtFiPXWLk, 2011-07-02) @300.0-303.25.
+param=attack_anim,human_sword_slash
+param=defend_anim,null
+desc=It looks like he's scarred his face deliberately.
 bas=bas_1381
 size=1
 ambient=25
@@ -222363,6 +223221,28 @@ cursor1=1,cursor_talkto
 
 // 9626
 [caitlin]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+// Casts Wind Strike (quest_bloodpact: Xenia, "the second cultist was using magic").
+hitpoints=20
+wanderrange=0
+maxrange=5
+attackrange=5
+magic=1
+// Her cast: F (trnXcXDKn6Y, 2011-03-08) @312.95-314.1, staff low, both arms up, a hop with the
+// staff straight out, a lunge. Its neighbours 14220, 14222 and 14223 and human_caststrike hold the
+// staff otherwise. No block: hits leave her unmoved (P, boTundvanB4, 2011-03-09, @542.0-542.4; F
+// @312.5-312.9 and 314.2-315.1).
+param=magicattack_anim,seq_14221
+param=defend_anim,null
+// Wiki infobox 2011-04-17 (Caitlin oldid 524288): "aggressive = Yes"; she "attacks the player
+// from across a small chasm". The range is derived: G (mnW-_66CABo) @195.5 has her first spell
+// land with the player at local x28-30 (TYLER list: one recording).
+huntmode=aggressive_ranged
+huntrange=5
+// Wiki infobox 2011-04-17 (Caitlin oldid 524288): examine as below; max hit 3 is forced where
+// she casts (bloodpact_cultists.rs2).
+desc=A cruel-looking wizard.
 bas=bas_28
 size=1
 ambient=25
@@ -222407,6 +223287,39 @@ cursor1=1,cursor_talkto
 
 // 9628
 [kayle]
+// The Blood Pact (quest_bloodpact). No source found for its stats: life points 20 (the summary's
+// hitpoints=20 read as life points, a tenth of a level-2 fighter's), held where it is added.
+hitpoints=20
+wanderrange=0
+// Wiki infobox 2011-04-17 (Kayle oldid 539455): "aggressive = Yes", and he attacks when the player
+// "enters the next chamber". Cache 786 (l60_86): that chamber is his own hall, its south wall on
+// local z26 with the doorway at 37,26 and its first row z27. He stands at 37,39, so a range of 12
+// is exactly z27, held there by his tile (maxrange 0, no move). Crossed with the recordings: G
+// (mnW-_66CABo, 2011-05-20) @141.5 he raises his arms with the player drawn in the doorway; P
+// (boTundvanB4, 2011-03-09) @505.8 and K (6DmJ0a_hqDk, 2011-03-18) about @90 the same, running.
+// quest_bloodpact.rs2 holds the hunt off until Xenia is wounded.
+maxrange=0
+attackrange=12
+huntrange=12
+huntmode=aggressive_ranged
+moverestrict=nomove
+// K (https://www.youtube.com/watch?v=6DmJ0a_hqDk, 2011-03-18): his hits on the player land
+// 2.41 s apart on average over 8 gaps (2.3-2.5 s), so 4 ticks of 0.6 s
+// (~/src/rs-majula-refs/visual-id/results/kayle/).
+param=attackrate,4
+param=damagetype,^ranged_style
+// His throw is in his own seq block (14863-14867, 14863 his ready); 789, the same throw, can't be
+// told from it in footage. His stone is spotanim 2834 (model 61031, seq 14863; his sling is model
+// 61032): bloodpact_cultists.rs2. Nothing plays at the launch or on the hit.
+param=attack_anim,seq_14867
+param=proj_travel,spotanim_2834
+// No block: he stands still under hits (P, boTundvanB4, 2011-03-09, @509.4-510.0; G, mnW-_66CABo,
+// 2011-05-20, @150.7 and 153.0). His fall is in bloodpact_cultists.rs2.
+param=defend_anim,null
+// Wiki infobox 2011-04-17 (Kayle oldid 539455): max hit 10, examine as below. Levels have no
+// source and stay at 1, so the bonus gives the max hit: (10 * (-32 + 64) + 320) / 64 = 10.
+param=rangebonus,-32
+desc=He holds his sling a little nervously.
 bas=bas_1899
 size=1
 vislevel=0
@@ -253900,6 +254813,8 @@ multinpc=75,pest_squire_1
 multinpc=80,pest_squire_1
 multinpc=85,pest_squire_1
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 11503
 [vkq1_korasi_sarim_multi]
@@ -280365,6 +281280,8 @@ model1=model_62459
 head1=model_40260
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13252
 [xmas10_fremennik_woman]
@@ -280380,6 +281297,8 @@ model1=model_62470
 head1=model_31876
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13253
 [xmas10_fremennik_woman_02]
@@ -280395,6 +281314,8 @@ model1=model_62471
 head1=model_31877
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13254
 [xmas10_snow_angel]
@@ -280483,6 +281404,7 @@ desc=Arf arf.
 
 // 13261
 [xmas10_fishing_spot1]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280494,6 +281416,7 @@ unknown119=3
 
 // 13262
 [xmas10_fishing_spot2]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280505,6 +281428,7 @@ unknown119=3
 
 // 13263
 [xmas10_fishing_spot3]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280516,6 +281440,7 @@ unknown119=3
 
 // 13264
 [xmas10_fishing_spot4]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280527,6 +281452,7 @@ unknown119=3
 
 // 13265
 [xmas10_fishing_spot5]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280538,6 +281464,7 @@ unknown119=3
 
 // 13266
 [xmas10_fishing_spot6]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280549,6 +281476,7 @@ unknown119=3
 
 // 13267
 [xmas10_fishing_spot7]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280560,6 +281488,7 @@ unknown119=3
 
 // 13268
 [xmas10_fishing_spot8]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280571,6 +281500,7 @@ unknown119=3
 
 // 13269
 [xmas10_fishing_spot9]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280582,6 +281512,7 @@ unknown119=3
 
 // 13270
 [xmas10_fishing_spot10]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280593,6 +281524,7 @@ unknown119=3
 
 // 13271
 [xmas10_fishing_spot11]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280604,6 +281536,7 @@ unknown119=3
 
 // 13272
 [xmas10_fishing_spot12]
+wanderrange=0
 vislevel=0
 multivar=xmas10_salty_pos
 multinpc=default,xmas10_crab_hiding
@@ -280615,6 +281548,7 @@ unknown119=3
 
 // 13273
 [xmas10_salty_claws]
+wanderrange=0
 vislevel=0
 size=1
 respawndir=0
@@ -280763,6 +281697,8 @@ vislevel=0
 name=Snowman
 model1=model_62374
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13283
 [xmas10_manni]
@@ -284973,6 +285909,8 @@ multivar=sum1_summer_state
 multinpc=0,sum1_ghost_summer_outside_wilderness
 multinpc=1,sum1_ghost_summer_outside_wilderness_named
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13483
 [sum1_ghost_summer_outside_wilderness]
@@ -288795,6 +289733,8 @@ model1=model_65217
 head1=model_65199
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13638
 [rabbit_13638]
@@ -288841,6 +289781,8 @@ model1=model_65184
 head1=model_65198
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13642
 [easter11_queen_of_snow]
@@ -288859,6 +289801,8 @@ model2=model_65174
 head1=model_65195
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13643
 [easter11_queen_of_sunrise]
@@ -288876,6 +289820,8 @@ model1=model_65178
 head1=model_65194
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13645
 [easter11_queen_of_snow_hiding]
@@ -288892,6 +289838,8 @@ model1=model_65188
 head1=model_65195
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13647
 [easter11_spirit_stone]
@@ -288907,6 +289855,8 @@ model1=model_65153
 head1=model_65190
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13648
 [easter11_spirit_river]
@@ -288922,6 +289872,8 @@ model1=model_65187
 head1=model_65191
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13649
 [easter11_spirit_cloud]
@@ -288937,6 +289889,8 @@ model1=model_65154
 head1=model_65189
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13650
 [easter11_jack_frost]
@@ -288954,6 +289908,8 @@ model1=model_45189
 head1=model_45289
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13651
 [easter11_easter_bunny]
@@ -288971,6 +289927,8 @@ model1=model_32970
 head1=model_32814
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13655
 [easter11_eviltree_leprechaun]
@@ -289000,4 +289958,6 @@ model1=model_51337
 head1=model_51336
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 

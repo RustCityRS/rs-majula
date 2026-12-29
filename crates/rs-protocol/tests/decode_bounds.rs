@@ -1,4 +1,4 @@
-//! The client packets of revisions 225 to 530. Rev 647's decoders are
+//! The client packets of revisions 225 to 592. Rev 647's decoders are
 //! bounds-checked in `wire_647_inbound.rs`.
 #![cfg(before_647)]
 
@@ -90,22 +90,56 @@ fn decode_stays_in_bounds() {
         CloseModal,
         FriendListAdd,
         FriendListDel,
-        IdleTimer,
-        IfButton,
         IgnoreListAdd,
         IgnoreListDel,
+        MessagePrivate,
+        MessagePublic,
+        MoveGameClick,
+        MoveMinimapClick,
+        NoTimeout,
+        OpLoc1,
+        OpLoc2,
+        OpLoc3,
+        OpLoc4,
+        OpLoc5,
+        OpLocT,
+        OpNpc1,
+        OpNpc2,
+        OpNpc3,
+        OpNpc4,
+        OpNpc5,
+        OpNpcT,
+        OpObj1,
+        OpObj2,
+        OpObj3,
+        OpObj4,
+        OpObj5,
+        OpObjT,
+        OpPlayer1,
+        OpPlayer2,
+        OpPlayer3,
+        OpPlayer4,
+        OpPlayerT,
+        ResumePCountDialog,
+        ResumePauseButton,
+        SendSnapshot,
+    );
+    #[cfg(rev = "530")]
+    check!(seen, GameloginContinue);
+    #[cfg(since_592)]
+    check!(seen, ClickWorldMap, EventKeyboard, WorldLatency);
+    #[cfg(before_592)]
+    check!(
+        seen,
+        IdleTimer,
+        IfButton,
         InvButton1,
         InvButton2,
         InvButton3,
         InvButton4,
         InvButton5,
         InvButtonD,
-        MessagePrivate,
-        MessagePublic,
-        MoveGameClick,
-        MoveMinimapClick,
         MoveOpClick,
-        NoTimeout,
         OpHeld1,
         OpHeld2,
         OpHeld3,
@@ -113,36 +147,10 @@ fn decode_stays_in_bounds() {
         OpHeld5,
         OpHeldT,
         OpHeldU,
-        OpLoc1,
-        OpLoc2,
-        OpLoc3,
-        OpLoc4,
-        OpLoc5,
-        OpLocT,
         OpLocU,
-        OpNpc1,
-        OpNpc2,
-        OpNpc3,
-        OpNpc4,
-        OpNpc5,
-        OpNpcT,
         OpNpcU,
-        OpObj1,
-        OpObj2,
-        OpObj3,
-        OpObj4,
-        OpObj5,
-        OpObjT,
         OpObjU,
-        OpPlayer1,
-        OpPlayer2,
-        OpPlayer3,
-        OpPlayer4,
-        OpPlayerT,
         OpPlayerU,
-        ResumePCountDialog,
-        ResumePauseButton,
-        SendSnapshot,
     );
     #[cfg(before_530)]
     check!(
@@ -174,7 +182,6 @@ fn decode_stays_in_bounds() {
         ClientDetailoptionsStatus,
         FaceSquare,
         FriendSetRank,
-        GameloginContinue,
         IfButton1,
         IfButton2,
         IfButton3,
@@ -224,6 +231,7 @@ fn decode_stays_in_bounds() {
 
 /// The bounded scan that replaced `gjstr` in `ClientCheat::decode` has to stay
 /// behaviourally identical for well-formed input, terminator included.
+#[cfg(before_592)]
 #[test]
 fn client_cheat_matches_gjstr() {
     for text in ["", "setlevel attack 99", "teleto 3200 3200"] {

@@ -1,0 +1,16 @@
+// Basket pack and Empty sack pack: fifty noted each (wiki "Basket pack" rev
+// 4255207, "Empty sack pack" rev 4230132, May 2011).
+
+[opheld1,shop_pack_basket_empty] ~farming_pack_open(shop_pack_basket_empty, cert_basket_empty, 1);
+[opheld2,shop_pack_basket_empty] ~farming_pack_open(shop_pack_basket_empty, cert_basket_empty, inv_total(inv, shop_pack_basket_empty));
+[opheld1,shop_pack_sack_empty] ~farming_pack_open(shop_pack_sack_empty, cert_sack_empty, 1);
+[opheld2,shop_pack_sack_empty] ~farming_pack_open(shop_pack_sack_empty, cert_sack_empty, inv_total(inv, shop_pack_sack_empty));
+
+[proc,farming_pack_open](namedobj $pack, namedobj $noted, int $packs)
+def_int $count = multiply($packs, 50);
+inv_del(inv, $pack, $packs);
+if (inv_itemspace2(inv, $noted, $count, inv_size(inv)) > 0) {
+    inv_add(inv, $pack, $packs);
+    return;
+}
+inv_add(inv, $noted, $count);

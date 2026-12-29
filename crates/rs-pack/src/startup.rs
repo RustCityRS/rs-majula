@@ -377,12 +377,12 @@ fn load_cache(
     let structs = load_config::<StructTypeRaw, _>(assets, "struct", ())?;
     let varpbits = load_config::<VarpBitType, _>(assets, "varpbit", ())?;
     let varps = load_config::<VarPlayerTypeRaw, _>(assets, "varp", ())?;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let varcs = VarClientTypeProvider::from_indexed_bytes(
         server_config(assets, "varc")?,
         server_config(assets, "varcstr")?,
     )?;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let varcs = VarClientTypeProvider::from_indexed_bytes(
         client_config(assets, "varc")?,
         client_config(assets, "varcstr")?,
@@ -479,9 +479,9 @@ fn load_cache(
 /// Rev-647 chatbox child component that hosts dialogue_box interfaces
 /// (npc/player chat, message box, multi-choice): `chattop:chatmodallarge`,
 /// void's `dialogue_box parent="chat_box" index=13`.
-#[cfg(any(before_530, since_647))]
+#[cfg(any(before_530, since_592))]
 const DIALOGUE_BOX_INDEX: i32 = 13;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const DIALOGUE_BOX_INDEX: i32 = 12;
 
 const CHATBOX_INTERFACE: &str = "chattop";
@@ -496,7 +496,7 @@ const EMAIL_STATUS: &str = "varclient_1324";
 
 /// The varcs of the character design screen, in the order `applydesign`
 /// reads them: seven body kits, then five colours.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const DESIGN: [&str; 12] = [
     "playerdesign2_client_head",
     "playerdesign2_client_jaw",
@@ -512,7 +512,7 @@ const DESIGN: [&str; 12] = [
     "playerdesign2_client_skincol",
 ];
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 const DESIGN: [&str; 12] = [
     "playerdesign3_head",
     "playerdesign3_jaw",
@@ -719,7 +719,7 @@ fn client_config<'a>(
         .with_context(|| format!("Missing {name} client config"))
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn server_config<'a>(
     assets: &'a HashMap<String, PackedFile>,
     name: &str,

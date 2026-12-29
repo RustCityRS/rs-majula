@@ -33,20 +33,16 @@ const HITPOINTS: usize = 3;
 
 /// Lumbridge's oak, Draynor's willow and a Lumbridge tree with its stump:
 /// 742's map has its own trees there.
-#[cfg(all(since_530, before_647))]
-const OAK: (&str, (u16, u16)) = ("oaktree", (3229, 3248));
-#[cfg(all(since_647, before_742))]
-const OAK: (&str, (u16, u16)) = ("oaktree", (3230, 3247));
+#[cfg(before_742)]
+const OAK: (&str, (u16, u16)) = ("oaktree", (3241, 3253));
 #[cfg(since_742)]
 const OAK: (&str, (u16, u16)) = ("oak_38731", (3192, 3213));
 #[cfg(all(since_647, before_742))]
 const WILLOW: (&str, (u16, u16)) = ("willowtree", (3114, 3488));
 #[cfg(since_742)]
 const WILLOW: (&str, (u16, u16)) = ("willow_38627", (3113, 3487));
-#[cfg(all(since_530, before_647))]
-const TREE: (&str, (u16, u16), &str) = ("tree", (3226, 3248), "treestump2");
-#[cfg(all(since_647, before_742))]
-const TREE: (&str, (u16, u16), &str) = ("tree", (3225, 3243), "treestump2");
+#[cfg(before_742)]
+const TREE: (&str, (u16, u16), &str) = ("tree", (3246, 3256), "treestump2");
 /// A dead tree north of Draynor and the stump it falls to.
 #[cfg(all(since_530, before_647))]
 const DEAD_TREE: (&str, (u16, u16), &str) = ("deadtree1", (3074, 3357), "deadtree1_large_stump");
@@ -370,7 +366,9 @@ fn chop(case: Chop) {
                 "You swing your hatchet at the ivy."
             })
         );
-        assert_eq!(said.last().map(String::as_str), Some(case.said));
+        // A Lumbridge task's message may come after it: "It Was Dead Already!" for the swamp's dead tree.
+        let last = said.iter().rfind(|m| !rs_test::talk::is_task_line(m));
+        assert_eq!(last.map(String::as_str), Some(case.said));
         if let Some(stump) = case.falls_to {
             assert!(!loc_here(engine, tree, x, z), "{} still stands", case.tree);
             assert!(

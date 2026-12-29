@@ -14,6 +14,7 @@ if (($attackrange <= 1 & ~player_in_combat_check = false) | npc_range(coord) > $
 @player_combat_start;
 
 [label,player_combat_start]
+~rest_end;
 if (~player_in_combat_check = false) {
     return;
 }
@@ -38,6 +39,7 @@ if (($attackrange <= 1) | npc_range(coord) > $attackrange) {
 @player_combat_start_nomulti;
 
 [label,player_combat_start_nomulti]
+~rest_end;
 if (~sa_enabled = true) {
     @player_special_attack;
 }
@@ -53,11 +55,18 @@ if (~player_autocast_enabled = true) {
 def_int $attack_roll = ~player_attack_roll_specific($damagetype);
 def_int $defence_roll = ~npc_defence_roll_specific($damagetype);
 def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if (~slayer_attack_blocked = true) {
+    return (false);
+}
 if(npc_type = tbwt_beast) {
     // hit will always fail on accuracy roll, this isn't a damage cap
     if($weapon = null | oc_param($weapon, tbwt_karambwan_poison) = ^false | $damagetype = ^magic_style) {
         return (false);
     }
+}
+if (npc_type = slug2_the_slug_prince & ($damagetype = ^ranged_style | $damagetype = ^magic_style)) {
+    // The Slug Prince is melee only (The Slug Menace; runescape.wiki boss notes).
+    return(false);
 }
 if (randominc($attack_roll) > randominc($defence_roll)) {
     return(true);
@@ -96,6 +105,9 @@ switch_int ($damagetype) {
 }
 
 [proc,player_in_combat_check]()(boolean)
+if (stat(slayer) < ~slayer_requirement(npc_type)) {
+    return(false); // no source gives a message: see slayer_protection.rs2
+}
 if (~mm_wearing_greegree = true) {
     ~mesbox("You cannot attack as a monkey.");
     return(false);

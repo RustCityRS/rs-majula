@@ -1,0 +1,42 @@
+// 266
+[proc,clientscript_266](component $component0, component $component1, component $component2, component $component3, component $component4, int $key5, char $char6, enum $enum7, int $int8)
+if (char_isprintable($char6) = false) {
+    return;
+}
+%varclient_194 = clientclock;
+def_int $int9 = enum_getoutputcount($enum7);
+def_int $int10 = 0;
+def_int $int11 = 0;
+def_string $string0 = "";
+def_string $string1 = "";
+if (compare(%varclient_1229, "") ! 0) {
+    %varclient_1229 = lowercase(append_char(%varclient_1229, $char6));
+} else {
+    %varclient_1229 = lowercase(append_char("", $char6));
+}
+def_int $int12 = string_length(%varclient_1229);
+def_int $int13 = -1;
+while ($int10 < $int9) {
+    $string0 = enum(int, string, $enum7, $int10);
+    if (string_length($string0) >= $int12 & compare($string0, "") ! 0) {
+        $string0 = lowercase(substring($string0, 0, $int12));
+        $string1 = lowercase(%varclient_1229);
+        if (compare($string1, $string0) = 0) {
+            $int13 = $int10;
+            $int10 = $int9;
+        }
+    }
+    $int10 = calc($int10 + 1);
+}
+def_string $string2 = enum(int, string, $enum7, 0);
+if ($int13 ! -1) {
+    if (if_gethide($component2) = false) {
+        if (cc_find($component3, 1) = true) {
+            ~scrollbar_vertical_doscroll($component3, $component2, calc(15 * $int13), true);
+        }
+    } else {
+        $string2 = enum(int, string, $enum7, $int13);
+        ~clientscript_260($component0, $component1, $component2, $component3, $component4, $string2, 1, $int13, $int8);
+    }
+    ~script271($int8, $int13);
+}

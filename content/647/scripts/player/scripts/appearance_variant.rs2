@@ -1,0 +1,101 @@
+// The kits worn items ask for. Jagex keeps the variant as the body's real kit (RS3's makeover
+// maps it back through enum_2339/enum_2342), so the style itself is never lost: a part's
+// style_of enum takes every one of a style's kits back to the style.
+// Hiding a body part is not done here: the objs' wearpos2/wearpos3 do that in buildappearance.
+//
+// Cache 786 has one such set, the hair under a hat. Each hairstyle (male enum_2338, female
+// enum_2341; enum_2339 and enum_2342 take a kit back to its style) is a struct with:
+//   param_788  the style's own kit
+//   param_790  pressed down to the skull: for hats with param_624 (151 objs: wizard hats,
+//              partyhats, the Santa hat, the Salty claws hat)
+//   param_791  trimmed at the front and back: for hats with param_625 (76 objs: headbands, bunny
+//              ears, crowns)
+// Every one of those objs is worn on the head. First in build 502 (2 July 2008), unchanged to
+// cache 786; runescape.wiki, Hairstyles, patch 14 December 2010: "The 'punk' hairstyle no longer
+// sticks through hats." No 2011 clientscript reads these enums or params, and the client draws
+// whatever kit it is sent, so the swap is the server's.
+
+// Puts on the kits the worn items ask for. Called from ~update_bas, which every change to the
+// worn items reaches (equip, unequip, death, login and the rest go through ~update_all).
+[proc,appearance_variants]
+~appearance_variants_set(true);
+
+// Puts every style's own kit back: for the make-overs, whose lists know only those.
+[proc,appearance_base_kits]
+~appearance_variants_set(false);
+
+// Every body part whose styles have variants, then the appearance again if a kit changed.
+[proc,appearance_variants_set](boolean $worn)
+// buildappearance mirrors the body kits into the playerdesign3 varcs ~appearance_kit reads.
+buildappearance(worn);
+def_boolean $changed = false;
+if (gender = 1) {
+    $changed = ~appearance_variant(0, enum_2341, enum_2342, $worn);
+} else {
+    $changed = ~appearance_variant(0, enum_2338, enum_2339, $worn);
+}
+if ($changed = true) {
+    buildappearance(worn);
+}
+
+// One body part: the kit it should be, set if it is not already. False if nothing changed or
+// the part's kit is in none of the styles. The worn items' flags and the kit each asks for are
+// tried in turn; the first match wins.
+[proc,appearance_variant](int $part, enum $styles, enum $style_of, boolean $worn)(boolean)
+def_idkit $kit = ~appearance_kit($part);
+if ($kit = null) {
+    return(false);
+}
+def_struct $style = enum(int, struct, $styles, enum(idkit, int, $style_of, $kit));
+if ($style = null) {
+    return(false);
+}
+// style_of answers its default for a kit it does not hold: the kit must be one of the style's.
+if ($kit ! struct_param($style, param_788) & $kit ! struct_param($style, param_790)
+    & $kit ! struct_param($style, param_791)) {
+    return(false);
+}
+def_idkit $want = struct_param($style, param_788);
+if ($worn = true) {
+    def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+    if ($hat ! null) {
+        if (oc_param($hat, param_624) = 1) {
+            $want = struct_param($style, param_790);
+        } else if (oc_param($hat, param_625) = 1) {
+            $want = struct_param($style, param_791);
+        }
+    }
+}
+if ($want = $kit) {
+    return(false);
+}
+setidkit($want, ~appearance_colour($part));
+return(true);
+
+// The part's kit now, from the varcs buildappearance fills.
+[proc,appearance_kit](int $part)(idkit)
+switch_int ($part) {
+    case 0 : return(%playerdesign3_head);
+    case 1 : return(%playerdesign3_jaw);
+    case 2 : return(%playerdesign3_torso);
+    case 3 : return(%playerdesign3_arms);
+    case 4 : return(%playerdesign3_hands);
+    case 5 : return(%playerdesign3_legs);
+    case 6 : return(%playerdesign3_feet);
+}
+return(null);
+
+// The colour setidkit keeps for the part (the engine's colour slots: hair and jaw, torso and
+// arms, legs, feet; hands take the skin's).
+[proc,appearance_colour](int $part)(int)
+switch_int ($part) {
+    case 0, 1 : return(%playerdesign3_haircol);
+    case 2, 3 : return(%playerdesign3_torsocol);
+    case 5 : return(%playerdesign3_legscol);
+    case 6 : return(%playerdesign3_feetcol);
+}
+return(0);
+
+// For the other player (.update_bas): there is no .setidkit, so the kits are set on them.
+[queue,appearance_variants]
+~appearance_variants;

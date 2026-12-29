@@ -1,0 +1,18 @@
+// The Void Stares Back's stages: varpbit vkq3_quest (bits 0-5 of vkq3_varp1).
+// 2011's: cache 786: quest config 180 (masterquestvarpbit=vkq3_quest,2,40) starts the quest at 2
+// and completes it at 40; questpoints=1.
+^vkq3_not_started = 0
+^vkq3_started = 2
+^vkq3_complete = 40
+// 2011's: cache 786: Captain Korasi at Falador Park (npc 12264, vkq3_korasi_falador_multi) shows
+// as vkq3_korasi while bit 19 of vkq3_varp1 (vkq3_korasi_jessika_falador) is 1.
+// 2011's: cache 786, quest row struct_1152 (list row 174): the stat requirements.
+^vkq3_req_attack = 78
+^vkq3_req_construction = 70
+^vkq3_req_crafting = 70
+^vkq3_req_firemaking = 71
+^vkq3_req_magic = 80
+^vkq3_req_smithing = 70
+^vkq3_req_strength = 78
+^vkq3_req_summoning = 55
+^vkq3_req_defence = 10

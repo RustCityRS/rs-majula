@@ -8,7 +8,7 @@ use crate::watch::Target;
 #[cfg(since_530)]
 use rs_entity::MoveSpeed;
 use rs_entity::{BuildArea, MAX_NPCS, MAX_PLAYERS, Npc, PathingEntity, Player};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_entity::{dir_delta, face_dir};
 use rs_grid::CoordGrid;
 use rs_info::Visibility;
@@ -85,18 +85,18 @@ impl PlayerSnapshot {
         }
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn movement(pathing: &PathingEntity) -> (u64, u8) {
         #[cfg(before_530)]
         let (code, bits) = steps(pathing.walk_dir, pathing.run_dir);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let (code, bits) = crawl_steps(pathing, |dir| dir as u16);
         (code as u64, bits)
     }
 
     /// The move from the tile every client has the player on, last tick's:
     /// a teleport within 15 tiles or further, a run, or a walk.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     fn movement(pathing: &PathingEntity) -> (u64, u8) {
         let (coord, last) = (pathing.coord, pathing.last_coord);
         if pathing.tele {
@@ -168,21 +168,21 @@ pub struct PlayerSnapshots {
     xs: Box<[[u16; 64]; MAX_PLAYERS >> 6]>,
     zs: Box<[[u16; 64]; MAX_PLAYERS >> 6]>,
     levels: Box<[[u8; 64]; MAX_PLAYERS >> 6]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     changed: Box<[u64; MAX_PLAYERS >> 6]>,
 }
 
 impl PlayerSnapshots {
-    /// The level of a slot nobody can see: empty, and on 647 also inactive
+    /// The level of a slot nobody can see: empty, and from 592 also inactive
     /// or hard-hidden (before it, the add pass checks those itself).
     const UNSEEN: u8 = u8::MAX;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     const SEEN: u8 = PlayerSnapshot::PRESENT;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const SEEN: u8 = PlayerSnapshot::PRESENT | PlayerSnapshot::ACTIVE;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     const SEEN_MASK: u8 = PlayerSnapshot::PRESENT;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const SEEN_MASK: u8 = Self::SEEN | PlayerSnapshot::VIS_HARD;
 
     pub fn new() -> PlayerSnapshots {
@@ -191,7 +191,7 @@ impl PlayerSnapshots {
             xs: Box::new([[0; 64]; MAX_PLAYERS >> 6]),
             zs: Box::new([[0; 64]; MAX_PLAYERS >> 6]),
             levels: Box::new([[Self::UNSEEN; 64]; MAX_PLAYERS >> 6]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             changed: Box::new([0; MAX_PLAYERS >> 6]),
         }
     }
@@ -200,7 +200,7 @@ impl PlayerSnapshots {
     pub fn reset(&mut self) {
         self.all.fill(PlayerSnapshot::ABSENT);
         self.levels.fill([Self::UNSEEN; 64]);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.changed.fill(0);
     }
 
@@ -215,7 +215,7 @@ impl PlayerSnapshots {
         } else {
             Self::UNSEEN
         };
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let changed = (s.bits != 0 || s.len != 0) as u64;
             self.changed[w] = self.changed[w] & !(1 << b) | changed << b;
@@ -268,7 +268,7 @@ impl PlayerSnapshots {
     }
 
     /// The slots that moved or have an update block this tick.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn changed(&self) -> &[u64; MAX_PLAYERS >> 6] {
         &self.changed
     }
@@ -337,12 +337,12 @@ impl NpcSnapshot {
         steps(pathing.walk_dir, pathing.run_dir)
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     fn movement(pathing: &PathingEntity) -> (u16, u8) {
         crawl_steps(pathing, |dir| dir as u16)
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     fn movement(pathing: &PathingEntity) -> (u16, u8) {
         crawl_steps(pathing, |dir| NPC_DIR_MAP[dir as usize] as u16)
     }
@@ -382,7 +382,7 @@ fn steps(walk_dir: i8, run_dir: i8) -> (u16, u8) {
 }
 
 /// A run, a crawl (a run of one step) or a walk, without the bit saying a
-/// block follows: 530's players and npcs, and 647's npcs, whose directions
+/// block follows: 530's players and all npcs since 530, whose directions
 /// `dir` numbers.
 #[cfg(since_530)]
 #[inline(always)]
@@ -415,15 +415,15 @@ fn write_movement(bw: &mut BitWriter, buf: &mut Packet, code: u64, bits: u8, ext
     bw.pbits(buf, width, code);
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 const MAX_LOCAL_PLAYERS: usize = 255;
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 const WALK_DIR_MAP: [i32; 8] = [5, 6, 7, 3, 4, 0, 1, 2];
-#[cfg(since_647)]
+#[cfg(since_592)]
 const NPC_DIR_MAP: [i32; 8] = [7, 0, 1, 6, 2, 5, 4, 3];
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn update_coordinates(bw: &mut BitWriter, buf: &mut Packet, last: u32, current: u32) {
     let last_plane = (last >> 16) & 0x3;
     let last_rx = (last >> 8) & 0xFF;
@@ -455,7 +455,7 @@ fn update_coordinates(bw: &mut BitWriter, buf: &mut Packet, last: u32, current: 
 /// after it: the 0 flag, a 2-bit size class, then `count - 1` in 0, 5, 8 or
 /// 11 bits. Nothing for an empty run. Without branches, as run lengths are
 /// random.
-#[cfg(since_647)]
+#[cfg(since_592)]
 const fn skip_code(count: usize) -> (u64, u32) {
     const WIDTHS: [u32; 4] = [3, 8, 11, 14];
     let n = (count as u64).wrapping_sub(1);
@@ -469,7 +469,7 @@ const fn skip_code(count: usize) -> (u64, u32) {
 }
 
 /// How many slots in `from..to` are set.
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn slots(bits: &[u64], from: usize, to: usize) -> usize {
     let mut count = 0;
     let mut i = from;
@@ -483,7 +483,7 @@ fn slots(bits: &[u64], from: usize, to: usize) -> usize {
     count
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn run_index(dx: i32, dz: i32) -> Option<i32> {
     Some(match (dx, dz) {
         (-2, -2) => 0,
@@ -515,7 +515,7 @@ fn run_index(dx: i32, dz: i32) -> Option<i32> {
 pub struct PlayerInfo {
     buf: Packet,
     updates: Packet,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     tracked: Vec<Pid>,
     bw: BitWriter,
     observer: Observer,
@@ -524,24 +524,30 @@ pub struct PlayerInfo {
 impl PlayerInfo {
     #[cfg(before_530)]
     const BITS_ADD: usize = 11 + 5 + 5 + 1 + 1;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     const BITS_ADD: usize = 11 + 1 + 5 + 3 + 1 + 5;
     #[cfg(before_530)]
     const BITS_RUN: usize = 1 + 2 + 3 + 3 + 1;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     const BITS_RUN: usize = 1 + 2 + 1 + 3 + 3 + 1;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     const BITS_EXTEND: usize = 1 + 2;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     const BITS_END: usize = 11;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const BITS_LOCAL: usize = 1 + 2 + 11 + 1 + 1 + 2 + 1 + 30;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const BITS_REGION: usize = 1 + 2 + 11 + 1 + 2 + 18;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const BITS_ADD: usize = 1 + 2 + 11 + 1 + 2 + 1 + 2 + 18 + 6 + 6 + 1;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     const BITS_PASS: usize = 1 + 2 + 11 + 7;
+
+    /// Maximum external region changes once all local moves and skips fit.
+    #[cfg(rev = "592")]
+    pub(crate) const MAX_REGION_MOVES: usize =
+        (BYTES_LIMIT * 8 - MAX_LOCAL_PLAYERS * Self::BITS_LOCAL - 4 * Self::BITS_PASS)
+            / Self::BITS_REGION;
 
     /// Creates a new `PlayerInfo` encoder with pre-allocated buffers.
     #[inline(always)]
@@ -549,7 +555,7 @@ impl PlayerInfo {
         PlayerInfo {
             buf: Packet::new(MAX_PACKET_SIZE),
             updates: Packet::new(MAX_PACKET_SIZE),
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             tracked: Vec::with_capacity(BuildArea::PREFERRED_PLAYERS as usize),
             bw: BitWriter::new(),
             observer: Observer::default(),
@@ -576,10 +582,10 @@ impl PlayerInfo {
     ) -> (&[u8], &[u8]) {
         self.observer = Observer {
             pid: active.player.uid.pid(),
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             origin: active.player.build_area.origin,
         };
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         {
             let (px, py, pz) = (
                 active.player.pathing.coord.x(),
@@ -601,7 +607,7 @@ impl PlayerInfo {
                 build.resize();
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             let _ = (dx, dz, rebuild, map);
             active.player.build_area.resize();
@@ -610,7 +616,7 @@ impl PlayerInfo {
         self.updates.pos = 0;
         self.bw.reset();
 
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         {
             self.write_local_player(renderer, snap, active);
             self.write_players(snap, renderer, active);
@@ -620,7 +626,7 @@ impl PlayerInfo {
                     .pbit::<{ Self::BITS_END }>(&mut self.buf, MAX_PLAYERS as i32 - 1);
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         self.write_players(snap, renderer, active);
         self.bw.finish(&mut self.buf);
         debug_assert!(self.buf.pos + self.updates.pos <= BYTES_LIMIT);
@@ -635,7 +641,7 @@ impl PlayerInfo {
     /// The observer's own movement, as a teleport within the build area or
     /// its steps, and its update block.
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn write_local_player(
         &mut self,
         renderer: &mut PlayerRenderer,
@@ -667,7 +673,7 @@ impl PlayerInfo {
     /// block that still fits ahead of the bits every later entry must have.
     /// Players gone from view are removed.
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn write_players(
         &mut self,
         snap: &[PlayerSnapshot],
@@ -704,7 +710,7 @@ impl PlayerInfo {
         active.player.build_area.players.retain_bits();
     }
 
-    /// The four passes 647 reads: tracked players that were active last tick,
+    /// The four passes the client reads: tracked players that were active last tick,
     /// then the ones skipped, then untracked players skipped last tick, then
     /// the rest. Which slots the observer sees is worked out first, as bits,
     /// so each pass only stops at the players that left view, moved, have a
@@ -712,7 +718,7 @@ impl PlayerInfo {
     /// them are counted from the slot bits. `later` holds back the bits every
     /// entry still to come must have, so the blocks and adds that don't fit
     /// wait for a later tick.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     fn write_players(
         &mut self,
         snap: &PlayerSnapshots,
@@ -755,7 +761,7 @@ impl PlayerInfo {
     /// or hard-hidden, and encodes an add-entry for each until the buffer
     /// limit or the preferred player cap is reached.
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn write_new_players(
         &mut self,
         map: &ZoneMap,
@@ -809,7 +815,7 @@ impl PlayerInfo {
     /// with position delta and jump flag, followed by the low-definition
     /// update block.
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn add(
         &mut self,
         renderer: &mut PlayerRenderer,
@@ -826,7 +832,7 @@ impl PlayerInfo {
             (pid.int() << 12) | ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | ((jump as i32) << 1) | 1,
         );
         // 11 + 1 + 5 + 3 + 1 + 5 = 26 bits
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         self.bw.pbit::<26>(
             &mut self.buf,
             (pid.int() << 15)
@@ -848,7 +854,7 @@ impl PlayerInfo {
     /// Only clears the bit (O(1)); the caller reconciles the ID list after
     /// the loop via [`IdBitSet::retain_bits`].
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn remove(&mut self, active: &mut ActivePlayer, other: Pid) {
         // 1 + 2 = 3 bits
         self.bw.pbit::<3>(&mut self.buf, (1 << 2) | 3);
@@ -863,7 +869,7 @@ impl PlayerInfo {
 
     /// A teleport to `x`, `z` within the build area, on level `y`.
     #[inline(always)]
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn teleport(&mut self, x: i32, y: i32, z: i32, jump: bool, extend: bool) {
         // 1 + 2 + 2 + 7 + 7 + 1 + 1 = 21 bits
         #[cfg(before_530)]
@@ -877,7 +883,7 @@ impl PlayerInfo {
                 | (extend as i32),
         );
         // 1 + 2 + 7 + 1 + 2 + 1 + 7 = 21 bits
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         self.bw.pbit::<21>(
             &mut self.buf,
             (((1 << 2) | 3) << 18)
@@ -1006,7 +1012,7 @@ impl PlayerInfo {
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     fn write_local_players(
         &mut self,
         snap: &PlayerSnapshots,
@@ -1079,11 +1085,14 @@ impl PlayerInfo {
     }
 
     /// The client goes back to keeping the player's region, taking it from
-    /// the tile it last had them on: last tick's region, which moves with
-    /// every other client's.
-    #[cfg(since_647)]
+    /// the tile it last had them on and adjusting to the published region.
+    #[cfg(since_592)]
     fn remove_player(&mut self, renderer: &PlayerRenderer, observer: &mut ActivePlayer, pid: Pid) {
-        self.write_region(renderer, pid);
+        #[cfg(rev = "592")]
+        let last = renderer.last_local_region(pid);
+        #[cfg(since_647)]
+        let last = renderer.last_region(pid);
+        self.write_region(last, renderer.region(pid));
         observer.player.build_area.players.remove(pid);
         if observer.watch.checking() {
             observer
@@ -1093,7 +1102,7 @@ impl PlayerInfo {
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[allow(clippy::too_many_arguments)]
     fn write_external_players(
         &mut self,
@@ -1171,7 +1180,7 @@ impl PlayerInfo {
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     fn add_player(
         &mut self,
         snap: &PlayerSnapshots,
@@ -1182,7 +1191,7 @@ impl PlayerInfo {
         let coord = CoordGrid::from(unsafe { *snap.get_unchecked(pid.index()) }.coord);
 
         self.bw.pbit::<2>(&mut self.buf, 0);
-        self.write_region(renderer, pid);
+        self.write_region(renderer.last_region(pid), BuildArea::pack_mapsquare(coord));
         self.bw.pbit::<6>(&mut self.buf, (coord.x() & 0x3F) as i32);
         self.bw.pbit::<6>(&mut self.buf, (coord.z() & 0x3F) as i32);
         self.bw.pbit::<1>(&mut self.buf, 1);
@@ -1194,11 +1203,9 @@ impl PlayerInfo {
         observer.player.build_area.players.insert(pid);
     }
 
-    /// Moves the region a client keeps for `pid` from last tick's to this
-    /// tick's, if it moved.
-    #[cfg(since_647)]
-    fn write_region(&mut self, renderer: &PlayerRenderer, pid: Pid) {
-        let (last, region) = (renderer.last_region(pid), renderer.region(pid));
+    /// The optional change of region on an add or removal.
+    #[cfg(since_592)]
+    fn write_region(&mut self, last: u32, region: u32) {
         self.bw.pbit::<1>(&mut self.buf, (region != last) as i32);
         if region != last {
             update_coordinates(&mut self.bw, &mut self.buf, last, region);
@@ -1226,13 +1233,13 @@ impl NpcInfo {
     const BITS_ADD: usize = 14 + 11 + 5 + 5 + 1;
     #[cfg(all(since_274, before_530))]
     const BITS_ADD: usize = 14 + 11 + 5 + 5 + 1 + 1;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     const BITS_ADD: usize = 15 + 1 + 3 + 1 + 5 + 14 + 5;
     #[cfg(before_530)]
     const BITS_RUN: usize = 1 + 2 + 3 + 3 + 1;
     #[cfg(since_530)]
     const BITS_RUN: usize = 1 + 2 + 1 + 3 + 3 + 1;
-    #[cfg(all(since_647, before_742))]
+    #[cfg(all(since_592, before_742))]
     const BITS_ADD: usize = 15 + 2 + 5 + 1 + 3 + 5 + 14 + 1;
     #[cfg(since_742)]
     const BITS_ADD: usize = 15 + 1 + 2 + 1 + 3 + 5 + 5 + 15;
@@ -1295,7 +1302,7 @@ impl NpcInfo {
 
         self.write_npcs(npcs, nsnap, renderer, active);
         self.write_new_npcs(map, npcs, nsnap, renderer, active);
-        if cfg!(since_647) || self.updates.pos > 0 {
+        if cfg!(since_592) || self.updates.pos > 0 {
             self.bw
                 .pbit::<{ Self::BITS_END }>(&mut self.buf, MAX_NPCS as i32 - 1);
         }
@@ -1435,7 +1442,7 @@ impl NpcInfo {
         self.bw
             .pbit::<11>(&mut self.buf, ((x & 0x1F) << 6) | ((z & 0x1F) << 1) | 1);
         // 15 + 1 + 3 + 1 + 5 = 25 bits, then 14 + 5 = 19 bits
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         {
             let jump = s.flags & NpcSnapshot::JUMP != 0;
             self.bw.pbit::<25>(
@@ -1456,6 +1463,19 @@ impl NpcInfo {
                 &mut self.buf,
                 ((x & 0x1F) << 7) | ((z & 0x1F) << 2) | ((jump as i32) << 1) | 1,
             );
+        }
+        #[cfg(rev = "592")]
+        {
+            self.bw.pbit::<15>(&mut self.buf, nid.int());
+            self.bw
+                .pbit::<1>(&mut self.buf, (s.flags & NpcSnapshot::JUMP != 0) as i32);
+            self.bw.pbit::<2>(&mut self.buf, coord.y() as i32);
+            self.bw.pbit::<1>(&mut self.buf, 1);
+            self.bw.pbit::<5>(&mut self.buf, z);
+            self.bw.pbit::<5>(&mut self.buf, x);
+            self.bw
+                .pbit::<3>(&mut self.buf, renderer.add_direction(nid) as i32);
+            self.bw.pbit::<14>(&mut self.buf, ntype as i32);
         }
         #[cfg(all(since_647, before_742))]
         {

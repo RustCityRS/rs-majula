@@ -31,9 +31,14 @@ impl InfoMessage for NpcInfoFaceCoord {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl InfoMessage for NpcInfoFaceCoord {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
+        #[cfg(rev = "592")]
+        {
+            buf.p2_alt2(self.x);
+            buf.p2_alt1(self.z);
+        }
         #[cfg(rev = "647")]
         {
             buf.p2(self.x);

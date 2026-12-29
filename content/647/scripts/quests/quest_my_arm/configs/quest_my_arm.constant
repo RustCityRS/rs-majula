@@ -1,0 +1,59 @@
+// My Arm's Big Adventure (2011; not in 289): quest config 22, 1 quest point,
+// masterquestvarpbit=myarm,10,320 (cache). The cache fixes where My Arm stands at each value
+// (myarm_multi_kitchen 20-70, _ardougne 150 and 220, _brimhaven 160, _village 170-210, the silent
+// walkers 80, 140 and 160) and the 320 end. No source found gives the numbers in between: they
+// are ours, ordered by the 2014-05-17 wiki transcript (oldid 10631322).
+^my_arm_none = 0
+^my_arm_cutscene_seen = 10
+^my_arm_agreed = 20
+^my_arm_fetch_lump = 30
+^my_arm_has_lump = 40
+^my_arm_lump_eaten = 50
+^my_arm_on_roof = 60
+^my_arm_has_book = 70
+^my_arm_read_book = 80
+^my_arm_soil_told = 90
+^my_arm_soil_done = 100
+^my_arm_at_dock = 150
+^my_arm_at_brimhaven = 160
+^my_arm_in_village = 170
+^my_arm_asked_murcaily = 180
+^my_arm_hardy_asked = 190
+^my_arm_rumbled = 210
+^my_arm_back_dock = 220
+^my_arm_roof_again = 230
+^my_arm_roof_talked = 235
+^my_arm_raked = 240
+^my_arm_tubers_given = 250
+^my_arm_dibber_given = 260
+^my_arm_planted = 270
+^my_arm_cured = 280
+^my_arm_baby_roc = 290
+^my_arm_roc_dead = 300
+^my_arm_harvested = 310
+^my_arm_burnt_meat = 315
+
+^my_arm_dung_needed = 3
+^my_arm_compost_needed = 7
+^my_arm_favour_needed = 60
+
+// The patch's fake-patch values (myarm_fakepatch, cache's myarm_fakefarmingpatch multiloc).
+^my_arm_patch_soil = 0
+^my_arm_patch_soil_half = 1
+^my_arm_patch_weeds = 2
+^my_arm_patch_raked = 6
+^my_arm_patch_seed = 8
+^my_arm_patch_diseased = 10
+^my_arm_patch_growing = 12
+^my_arm_patch_grown = 14
+
+// 2011 wiki rewards (runescape.wiki, My Arm's Big Adventure): 10,000 Herblore and 5,000 Farming xp.
+^my_arm_herblore_xp = 100000
+^my_arm_farming_xp = 50000
+
+// Places. The ship, the Brimhaven landing, the Ardougne deck and the roof tile My Arm waits on are
+// ours (no source gives a tile; the ship's own spawns are n29_76's, the Ardougne ones n41_51's).
+^my_arm_ship_coord = 1_29_76_33_6
+^my_arm_brimhaven_coord = 0_43_50_20_29
+^my_arm_dock_coord = 1_41_51_57_10
+^my_arm_roof_coord = 0_44_57_14_47

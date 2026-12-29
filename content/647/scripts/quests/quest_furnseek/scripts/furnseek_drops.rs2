@@ -1,0 +1,30 @@
+// The furs come from kills. Source W: the animals and where they live. No source found: that a
+// fur drops while the quest is under way and that animal's skin has not been handed in (a fur is
+// one-time per kill, and the player must not already carry one).
+[proc,furnseek_drop_fur](namedobj $raw, int $i)
+if (~furnseek_in_progress = false | ~furnseek_given($i) = true) {
+    return;
+}
+if (inv_total(inv, $raw) > 0 | inv_total(inv, ~furnseek_scrubbed($i)) > 0 | inv_total(inv, ~furnseek_tanned($i)) > 0) {
+    return;
+}
+obj_add(npc_coord, $raw, 1, ^lootdrop_duration);
+
+[proc,furnseek_drop]
+if (npc_findhero = ^false) {
+    return;
+}
+switch_npc (npc_type) {
+    case unicorn : ~furnseek_drop_fur(rag2_unicorn_fur, 0);
+    case brownbear : ~furnseek_drop_fur(rag2_bear_fur, 1);
+    case cave_crawler, cave_crawler_1601, cave_crawler_1602, cave_crawler_1603, cave_crawler_7787, cave_crawler_10695 : ~furnseek_drop_fur(rag2_cave_crawler_fur, 2);
+    case black_unicorn : ~furnseek_drop_fur(rag2_blackunicorn_fur, 3);
+    case slayer_cockatrice : ~furnseek_drop_fur(rag2_cockatrice_fur, 4);
+    case hobgoblin, hobgoblin_armed, hobgoblin_2685, hobgoblin_2686, hobgoblin_2687, hobgoblin_2688 : ~furnseek_drop_fur(rag2_hobgoblin_fur, 5);
+    case viking_fox : ~furnseek_drop_fur(rag2_fox_fur, 6);
+    case viking_wolf : ~furnseek_drop_fur(rag2_wolf_fur, 7);
+    case horror_rockcrab, horror_rockcrab_inactive, horror_rockcrab_small, horror_rockcrab_small_inactive :
+        if (~furnseek_in_progress = true & %varplayerbit_6312 = 0 & inv_total(inv, rag2_rock_crab_fur) = 0 & inv_total(inv, rag2_scrubbed_rock_crab_fur) = 0) {
+            obj_add(npc_coord, rag2_rock_crab_fur, 1, ^lootdrop_duration);
+        }
+}
