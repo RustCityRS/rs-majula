@@ -1,73 +1,12 @@
-// Journal text is this build's wording: no dated source shows the 2011 journal.
+// Journal. No dated source shows the 2011 journal, so no stage lines are written: the journal holds
+// the start line before the quest, nothing while it is under way and the footer once it is done.
 [label,questlist_myq3]
-def_string $text;
-def_int $s = %myq3_main_quest;
-if ($s = ^myq3_not_started) {
+def_string $text = "";
+if (%myq3_main_quest = ^myq3_not_started) {
     $text = "@dbl@I can start this quest by speaking to @dre@Veliaf Hurtz@dbl@ in @dre@Burgh de Rott@dbl@.";
-    ~quest_journal("The Darkness of Hallowvale", $text);
-    return;
 }
-if ($s >= ^myq3_complete) {
+if (%myq3_main_quest >= ^myq3_complete) {
     $text = "@red@QUEST COMPLETE!";
-    ~quest_journal("The Darkness of Hallowvale", $text);
-    return;
-}
-$text = "@str@I spoke to Veliaf Hurtz in Burgh de Rott.|@dbl@I need to find a way into the @dre@Sanguinesti region@dbl@ and make contact with|@dbl@the Sanguinesti order of the @dre@Myreque@dbl@.|";
-if ($s >= ^myq3_ral_told) {
-    $text = append($text, "@str@I found a way into the Sanguinesti region and spoke to Old Man Ral.|");
-}
-if ($s >= ^myq3_hideout_found) {
-    $text = append($text, "@str@I found the Myreque hideout in Meiyerditch.|");
-}
-if ($s >= ^myq3_message_delivered) {
-    $text = append($text, "@str@I gave Vertida's message to Veliaf.|");
-}
-if ($s >= ^myq3_drezel_sent) {
-    $text = append($text, "@str@Veliaf asked me to speak to Drezel at Paterdomus and then to King Roald in Varrock.|");
-}
-if ($s >= ^myq3_drezel_searched) {
-    $text = append($text, "@str@I searched the bushes near Paterdomus and was knocked out.|");
-}
-if ($s >= ^myq3_drezel_reported) {
-    $text = append($text, "@str@I told Drezel, who gave me some runes.|");
-}
-if ($s >= ^myq3_roald_seen) {
-    $text = append($text, "@str@I had an audience with King Roald, who cannot send troops.|");
-}
-if ($s >= ^myq3_drezel_told_back) {
-    $text = append($text, "@str@I told Drezel what King Roald said.|");
-}
-if ($s >= ^myq3_veliaf_told) {
-    $text = append($text, "@str@I told Veliaf the news.|");
-}
-if ($s >= ^myq3_hideout_revisited) {
-    $text = append($text, "@str@I told Vertida the news.|");
-}
-if ($s >= ^myq3_sketches_delivered) {
-    $text = append($text, "@str@I gave Safalaan sketches of Castle Drakan.|");
-}
-if ($s >= ^myq3_message_given) {
-    $text = append($text, "@str@I showed Safalaan the message about a laboratory.|");
-}
-if ($s >= ^myq3_book_delivered) {
-    $text = append($text, "@str@I found a book in the laboratory and gave it to Safalaan.|");
-}
-if ($s < ^myq3_message_delivered) {
-    $text = append($text, "@dbl@I should take Vertida's message to @dre@Veliaf Hurtz@dbl@ in Burgh de Rott.|");
-} else if ($s < ^myq3_veliaf_told) {
-    $text = append($text, "@dbl@I should follow Veliaf's directions: @dre@Drezel@dbl@, then @dre@King Roald@dbl@, then back to @dre@Veliaf@dbl@.|");
-} else if ($s < ^myq3_hideout_revisited) {
-    $text = append($text, "@dbl@I should take the news to @dre@Vertida@dbl@ in the hideout.|");
-} else if ($s < ^myq3_safalaan_met) {
-    $text = append($text, "@dbl@Vertida wants me to find @dre@Safalaan@dbl@ near Castle Drakan.|");
-} else if ($s < ^myq3_sketches_delivered) {
-    $text = append($text, "@dbl@@dre@Safalaan@dbl@ wants sketches of Castle Drakan.|");
-} else if ($s < ^myq3_message_given) {
-    $text = append($text, "@dbl@Sarius spoke of a message hidden near where I met Safalaan. I should show it to @dre@Safalaan@dbl@.|");
-} else if ($s < ^myq3_book_delivered) {
-    $text = append($text, "@dbl@I should look for the laboratory for @dre@Safalaan@dbl@.|");
-} else {
-    $text = append($text, "@dbl@I should take Safalaan's sealed message to @dre@Veliaf Hurtz@dbl@.|");
 }
 ~quest_journal("The Darkness of Hallowvale", $text);
 

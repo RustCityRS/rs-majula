@@ -1,5 +1,5 @@
 // The Sickle logo agility course in the Meiyerditch ghetto (wikia transcript "The Darkness of
-// Hallowvale", 17 steps of 5 Agility xp, 85 in all). Messages are the transcript's.
+// Hallowvale", 17 steps of 5 Agility xp, 85 in all). The course has no messages: no source gives any.
 // UNSOURCED: every landing tile (taken from the loc pairs), the xp being given only in the
 // forward direction (south to north, west to east, up), the way under the table, the crawl-wall
 // and floor-crossing geometry, and the doors.
@@ -9,7 +9,6 @@
 
 // Jumps over gaps: the loc named for the far side is the landing tile.
 [proc,myq3_agil_jump](boolean $forward)
-mes("You jump across.");
 p_telejump(loc_coord);
 if ($forward = true) {
     ~myq3_agil_xp;
@@ -172,7 +171,6 @@ p_telejump(movecoord(loc_coord, 0, -1, 0));
 
 // Crawling under the walls.
 [oploc5,myq3_agil_5_crawl_wall]
-mes("You crawl under the wall.");
 if (coordz(coord) < coordz(loc_coord)) {
     p_telejump(loc_coord);
     ~myq3_agil_xp;
@@ -181,7 +179,6 @@ if (coordz(coord) < coordz(loc_coord)) {
 }
 
 [oploc5,myq3_agil_11_crawl_wall]
-mes("You crawl under the wall.");
 if (coordx(coord) <= coordx(loc_coord)) {
     p_telejump(movecoord(loc_coord, 1, 0, 0));
     ~myq3_agil_xp;
@@ -191,19 +188,16 @@ if (coordx(coord) <= coordx(loc_coord)) {
 
 // Walls that are pushed open to show a floor to walk across.
 [oploc5,myq3_agil_4_pushwall_multi]
-mes("You push the wall.");
 %myq3_agil_4_pushwall_multi = 1;
 p_delay(2);
 %myq3_agil_4_pushwall_multi = 2;
 
 [oploc5,myq3_agil_6_pushwall_multi]
-mes("You push the wall.");
 %myq3_agil_6_pushwall_multi = 1;
 p_delay(2);
 %myq3_agil_6_pushwall_multi = 2;
 
 [oploc5,myq3_agil_24_pushwall_multi]
-mes("You push the wall.");
 %myq3_agil_24_pushwall_multi = 1;
 p_delay(2);
 %myq3_agil_24_pushwall_multi = 2;
@@ -235,7 +229,6 @@ p_delay(2);
 
 // $first is the lower-z tile of the pair.
 [proc,myq3_agil_floor_z](coord $first)
-mes("You walk across the floor.");
 if (coordz(coord) < coordz($first)) {
     p_telejump(movecoord($first, 0, 0, 2));
     ~myq3_agil_xp;
@@ -245,7 +238,6 @@ if (coordz(coord) < coordz($first)) {
 
 // $first is the lower-x tile of the pair.
 [proc,myq3_agil_floor_x](coord $first)
-mes("You walk across the floor.");
 if (coordx(coord) < coordx($first)) {
     p_telejump(movecoord($first, 2, 0, 0));
     ~myq3_agil_xp;
@@ -255,7 +247,6 @@ if (coordx(coord) < coordx($first)) {
 
 // The table trapdoor, once open, is gone under to the far side of the table.
 [proc,myq3_table_under]
-mes("You climb under the table.");
 if (coordz(coord) < coordz(loc_coord)) {
     p_telejump(movecoord(loc_coord, 0, 0, 1));
     ~myq3_agil_xp;
@@ -264,7 +255,6 @@ if (coordz(coord) < coordz(loc_coord)) {
 }
 
 [oploc5,myq3_agil_9_tunnel_south]
-mes("You climb into the tunnel.");
 if (coordz(coord) < coordz(loc_coord)) {
     p_telejump(movecoord(loc_coord, 0, 0, 1));
 } else {
@@ -277,7 +267,6 @@ if (distance(coord, loc_coord) > 4) {
     p_aprange(4);
     return;
 }
-mes("You walk across the washing line.");
 p_telejump(loc_coord);
 ~myq3_agil_xp;
 
@@ -286,7 +275,6 @@ if (distance(coord, loc_coord) > 4) {
     p_aprange(4);
     return;
 }
-mes("You walk across the washing line.");
 p_telejump(loc_coord);
 
 // Ladders, stairs and doors of the ghetto.
@@ -328,7 +316,6 @@ p_telejump(movecoord(coord, 0, -1, 0));
 
 // Doors are walked through to the other side of the wall they stand in.
 [proc,myq3_door]
-mes("You open the door.");
 if (loc_angle = 0 | loc_angle = 2) {
     if (coordx(coord) <= coordx(loc_coord)) {
         p_telejump(movecoord(loc_coord, 1, 0, 0));
