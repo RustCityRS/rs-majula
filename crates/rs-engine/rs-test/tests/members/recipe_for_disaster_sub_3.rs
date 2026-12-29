@@ -19,7 +19,7 @@ use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::server;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::talk::{Conversation, converse, converse_until, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::subject::ScriptSubject;
@@ -1625,5 +1625,35 @@ fn the_scroll_and_the_council_left() {
         ] {
             assert!(said.said(line), "{line}: {said:?}");
         }
+    });
+}
+
+/// A walk click closes the talk on the boat: the player goes back to port, not left on the deck.
+#[test]
+fn walking_off_the_boat_talk_goes_back_to_port() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = at_npc(engine, "rfd_deck_walk", "murphy", 20);
+        set_varpbit(engine, &client, "hundred_pirate_first_dive", 1);
+        wear(
+            engine,
+            &client,
+            &[
+                "hundred_pirate_diving_helmet",
+                "hundred_pirate_diving_backpack",
+            ],
+        );
+        engine.tick();
+        talk_to(&mut client, nid);
+        dive(engine, &mut client);
+        op_loc1(engine, &mut client, "anchor_middle", ANCHOR, 0);
+        converse_until(engine, &mut client, "How did it go?", 100);
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z(), c.y()), (DECK.0, DECK.1, 1), "{c:?}");
+        client.move_gameclick(DECK.0 + 1, DECK.1);
+        for _ in 0..4 {
+            engine.tick();
+        }
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z(), c.y()), (2669, 3162, 0), "{c:?}");
     });
 }
