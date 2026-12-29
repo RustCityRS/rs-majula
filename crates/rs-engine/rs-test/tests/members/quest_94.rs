@@ -280,7 +280,12 @@ fn bookcase(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
         .is_interface_open(QUEST_INTRO);
     if open {
         // The quest-start window (interface 178): "Yes".
-        client.if_button(1, (i32::from(QUEST_INTRO) << 16) | START_YES, 0xFFFF, TypeId::NULL);
+        client.if_button(
+            1,
+            (i32::from(QUEST_INTRO) << 16) | START_YES,
+            0xFFFF,
+            TypeId::NULL,
+        );
         let rest = converse(engine, client, &[], 30);
         t.texts.extend(rest.texts);
         t.messages.extend(rest.messages);
@@ -316,7 +321,10 @@ fn the_bookcase_starts_the_quest() {
 
         // Holding the book, the bookcase has nothing.
         let t = bookcase(engine, &mut client);
-        assert!(said(&t, "The bookcase has nothing in it that interests you."));
+        assert!(said(
+            &t,
+            "The bookcase has nothing in it that interests you."
+        ));
         assert_eq!(held(engine, &client, "elemental_workshop_helm_book"), 1);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
@@ -356,12 +364,26 @@ fn the_book_the_scroll_and_the_key() {
 
         // Before the scroll the machinery gives nothing.
         stand_by(engine, &mut client, BOILER, 0);
-        let t = search(engine, &mut client, "elemental_workshop_2_boiler_multi", BOILER, 4);
-        assert_eq!(held(engine, &client, "elemental_workshop_2_key"), 0, "{:?}", t.messages);
+        let t = search(
+            engine,
+            &mut client,
+            "elemental_workshop_2_boiler_multi",
+            BOILER,
+            4,
+        );
+        assert_eq!(
+            held(engine, &client, "elemental_workshop_2_key"),
+            0,
+            "{:?}",
+            t.messages
+        );
 
         let t = read(engine, &mut client, "elemental_workshop_helm_book");
         assert!(
-            said(&t, "You find a slip of paper that has been used for a bookmark. You put it in your pack to study later."),
+            said(
+                &t,
+                "You find a slip of paper that has been used for a bookmark. You put it in your pack to study later."
+            ),
             "{:?} {:?}",
             t.texts,
             t.messages
@@ -436,6 +458,8 @@ const ROTATE_LEVER: (u16, u16) = (1955, 5148);
 const CLAW_LEVER: (u16, u16) = (1953, 5148);
 const CRANE: (u16, u16) = (1952, 5143);
 const CART: (u16, u16) = (1954, 5147);
+/// The one opening in the railing before the crane and the cart.
+const OPENING: (u16, u16) = (1954, 5148);
 const WORKBENCH: (u16, u16) = (2717, 9887);
 const CRANE_LEVEL: u8 = 2;
 // `elemental_quest_2_bits` fields: jig_pos 7-8, jig_state 9-11, fire_state 12-13, fire_pos 14-15.
@@ -453,7 +477,12 @@ fn field(engine: &Engine, client: &HarnessClient, (shift, width): (i32, i32)) ->
 fn set_field(engine: &mut Engine, client: &HarnessClient, (shift, width): (i32, i32), v: i32) {
     let mask = ((1 << width) - 1) << shift;
     let now = bits(engine, client);
-    set_var(engine, client, "elemental_quest_2_bits", (now & !mask) | (v << shift));
+    set_var(
+        engine,
+        client,
+        "elemental_quest_2_bits",
+        (now & !mask) | (v << shift),
+    );
 }
 
 /// The crane loc the map shows before anything is pulled.
@@ -461,16 +490,26 @@ const CRANE_MAP: &str = "elem2_crane_lava_down_broken";
 
 fn crane_name(engine: &Engine, client: &HarnessClient) -> String {
     let pos = field(engine, client, FIRE_POS);
-    let state = ["broken", "empty", "cool_bar", "hot_bar"][field(engine, client, FIRE_STATE) as usize];
+    let state =
+        ["broken", "empty", "cool_bar", "hot_bar"][field(engine, client, FIRE_STATE) as usize];
     format!(
         "elem2_crane_{}_{}_{}",
-        if pos & OVER_LAVA != 0 { "lava" } else { "track" },
+        if pos & OVER_LAVA != 0 {
+            "lava"
+        } else {
+            "track"
+        },
         if pos & CLAW_DOWN != 0 { "down" } else { "up" },
         state
     )
 }
 
-fn pull(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
+fn pull(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
     stand_by(engine, client, at, CRANE_LEVEL);
     search(engine, client, loc, at, 8)
 }
@@ -496,10 +535,18 @@ fn the_schematic_crate_gives_a_copy() {
         stand_by(engine, &mut client, CRATE, CRANE_LEVEL);
         let loc = id(engine, "loc", "elem2_maintenance_book_crate");
         let mut p = ClientPacket::new();
-        p.p2_alt1(CRATE.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(CRATE.0 as i32);
+        p.p2_alt1(CRATE.1 as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(CRATE.0 as i32);
         client.send(ClientProt::OpLoc1, &p.finish());
         let t = converse(engine, &mut client, &["Crane schematic."], 30);
-        assert!(said(&t, "There are two schematics here..."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "There are two schematics here..."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         assert!(
             said(&t, "You take a copy of the schematic drawing."),
             "{:?} {:?}",
@@ -516,7 +563,10 @@ fn the_schematic_crate_gives_a_copy() {
         }
         stand_by(engine, &mut client, CRATE, CRANE_LEVEL);
         let mut p = ClientPacket::new();
-        p.p2_alt1(CRATE.1 as i32).p2_alt1(loc.int()).p1(0).p2_alt2(CRATE.0 as i32);
+        p.p2_alt1(CRATE.1 as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(CRATE.0 as i32);
         client.send(ClientProt::OpLoc1, &p.finish());
         let t = converse(engine, &mut client, &["Lever schematic."], 30);
         assert!(
@@ -551,7 +601,10 @@ fn the_workbench_smiths_a_claw() {
             10,
         );
         assert!(
-            said(&t, "Following the instructions from the schematic, you make an elemental claw."),
+            said(
+                &t,
+                "Following the instructions from the schematic, you make an elemental claw."
+            ),
             "{:?} {:?}",
             t.texts,
             t.messages
@@ -570,16 +623,33 @@ fn the_claw_repairs_the_crane() {
         qualified(engine, &client);
         give(engine, &client, 0, "elem_broken_finger");
         stand_in_reach(engine, &mut client, CRANE, CRANE_LEVEL, (5, 5, 1, 10));
-        let t = use_on(engine, &mut client, "elem_broken_finger", CRANE_MAP, CRANE, 6);
-        assert!(said(&t, "You can't reach that at the moment."), "{:?} {:?}", t.texts, t.messages);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem_broken_finger",
+            CRANE_MAP,
+            CRANE,
+            6,
+        );
+        assert!(
+            said(&t, "You can't reach that at the moment."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         assert_eq!(held(engine, &client, "elem_broken_finger"), 1);
 
         claw_lever(engine, &mut client);
         assert_eq!(field(engine, &client, FIRE_POS), CLAW_DOWN);
         let name = crane_name(engine, &client);
-        stand_in_reach(engine, &mut client, CRANE, CRANE_LEVEL, (5, 5, 1, 10));
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         let t = use_on(engine, &mut client, "elem_broken_finger", &name, CRANE, 6);
-        assert!(said(&t, "You replace the broken claw."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "You replace the broken claw."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         assert_eq!(held(engine, &client, "elem_broken_finger"), 0);
         assert_eq!(field(engine, &client, FIRE_STATE), 1);
     });
@@ -623,17 +693,29 @@ fn the_bar_is_lifted_heated_dropped_and_moved_on() {
         set_field(engine, &client, JIG_STATE, 1);
 
         claw_lever(engine, &mut client); // down: takes the bar off the cart
-        assert_eq!(field(engine, &client, FIRE_STATE), 2, "a cool bar in the claw");
+        assert_eq!(
+            field(engine, &client, FIRE_STATE),
+            2,
+            "a cool bar in the claw"
+        );
         assert_eq!(field(engine, &client, JIG_STATE), 0);
         claw_lever(engine, &mut client); // up
         rotate_lever(engine, &mut client); // over the lava
         claw_lever(engine, &mut client); // down: the bar is dipped
-        assert_eq!(field(engine, &client, FIRE_STATE), 3, "a hot bar in the claw");
+        assert_eq!(
+            field(engine, &client, FIRE_STATE),
+            3,
+            "a hot bar in the claw"
+        );
         claw_lever(engine, &mut client);
         rotate_lever(engine, &mut client); // back over the track
         claw_lever(engine, &mut client); // down: the bar is dropped on the cart
         assert_eq!(field(engine, &client, FIRE_STATE), 1);
-        assert_eq!(field(engine, &client, JIG_STATE), 2, "a hot bar on the cart");
+        assert_eq!(
+            field(engine, &client, JIG_STATE),
+            2,
+            "a hot bar on the cart"
+        );
         claw_lever(engine, &mut client);
 
         let before = field(engine, &client, JIG_POS);
@@ -658,11 +740,16 @@ fn the_cart_holds_the_bar() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         set_field(engine, &client, JIG_STATE, 2);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
-        assert!(said(&t, "The bar is too hot to touch."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "The bar is too hot to touch."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
     });
 }
 
@@ -729,12 +816,25 @@ fn the_junction_box_joins_and_detaches_pipes() {
         click(engine, &mut client, TOP_C, TOP_B);
         assert_eq!(pipe_states(engine, &client), [8, 13, 0], "TOP 2 to TOP 3");
         click(engine, &mut client, BOT_2, BOT_1);
-        assert_eq!(pipe_states(engine, &client), [8, 13, 4], "BOTTOM 1 to BOTTOM 2");
+        assert_eq!(
+            pipe_states(engine, &client),
+            [8, 13, 4],
+            "BOTTOM 1 to BOTTOM 2"
+        );
         click(engine, &mut client, TOP_A, BOT_3);
-        assert_eq!(pipe_states(engine, &client), [0, 13, 4], "the pipe is taken away again");
+        assert_eq!(
+            pipe_states(engine, &client),
+            [0, 13, 4],
+            "the pipe is taken away again"
+        );
         client.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
         let t = converse(engine, &mut client, &[], 30);
-        assert!(said(&t, "I hope I got that right."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "I hope I got that right."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
     });
 }
 
@@ -749,7 +849,10 @@ fn the_press_lever_flattens_the_bar() {
         set_field(engine, &client, JIG_STATE, 2);
         let t = lever(engine, &mut client);
         assert!(
-            said(&t, "You pull the lever but nothing happens. Maybe it's broken."),
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe it's broken."
+            ),
             "{:?} {:?}",
             t.texts,
             t.messages
@@ -778,11 +881,21 @@ fn the_press_lever_flattens_the_bar() {
         client.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
         converse(engine, &mut client, &[], 30);
         let t = lever(engine, &mut client);
-        assert!(said(&t, "The system is not pressurized."), "{:?} {:?}", t.texts, t.messages);
+        assert!(
+            said(&t, "The system is not pressurized."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         assert_eq!(field(engine, &client, JIG_STATE), 2);
 
         let ew1 = var(engine, &client, "elemental_workshop_bits");
-        set_var(engine, &client, "elemental_workshop_bits", ew1 | WHEEL_AND_BELLOWS);
+        set_var(
+            engine,
+            &client,
+            "elemental_workshop_bits",
+            ew1 | WHEEL_AND_BELLOWS,
+        );
         let t = lever(engine, &mut client);
         assert!(
             said(
@@ -793,7 +906,11 @@ fn the_press_lever_flattens_the_bar() {
             t.texts,
             t.messages
         );
-        assert_eq!(field(engine, &client, JIG_STATE), 3, "a flat, still hot bar");
+        assert_eq!(
+            field(engine, &client, JIG_STATE),
+            3,
+            "a flat, still hot bar"
+        );
     });
 }
 
@@ -850,10 +967,26 @@ fn the_crates_hold_a_pipe_and_three_cogs() {
         qualified(engine, &client);
         for (n, (at, lvl)) in CRATES.iter().enumerate() {
             stand_by(engine, &mut client, *at, *lvl);
-            let t = search(engine, &mut client, &format!("elemental_workshop_2_box_{}", n + 1), *at, 4);
-            assert!(!t.messages.is_empty(), "crate {} said nothing: {:?}", n + 1, t.texts);
+            let t = search(
+                engine,
+                &mut client,
+                &format!("elemental_workshop_2_box_{}", n + 1),
+                *at,
+                4,
+            );
+            assert!(
+                !t.messages.is_empty(),
+                "crate {} said nothing: {:?}",
+                n + 1,
+                t.texts
+            );
         }
-        for obj in ["elem2_spare_pipe", "elem2_smallgear", "elem2_medgear", "elem2_biggear"] {
+        for obj in [
+            "elem2_spare_pipe",
+            "elem2_smallgear",
+            "elem2_medgear",
+            "elem2_biggear",
+        ] {
             assert_eq!(held(engine, &client, obj), 1, "one {obj} across the crates");
         }
     });
@@ -871,16 +1004,38 @@ fn the_pipe_and_the_cooling_tank() {
 
         // The wrong order first.
         let t = at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
-        assert!(said(&t, "You cannot extend the rack while the door is closed."), "{:?}", t.messages);
+        assert!(
+            said(&t, "You cannot extend the rack while the door is closed."),
+            "{:?}",
+            t.messages
+        );
 
         // The piping: another item does nothing, the pipe mends it.
         give(engine, &client, 0, "elem_broken_finger");
         give(engine, &client, 1, "elem2_spare_pipe");
         tele(engine, &mut client, (PIPING.0, PIPING.1 - 1), 3); // no tile reaches the piping; it answers from two tiles off
-        let t = use_on(engine, &mut client, "elem_broken_finger", "elemental_piping_blue_broken_multi", PIPING, 6);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem_broken_finger",
+            "elemental_piping_blue_broken_multi",
+            PIPING,
+            6,
+        );
         assert!(said(&t, "That isn't going to help."), "{:?}", t.messages);
-        let t = use_on(engine, &mut client, "elem2_spare_pipe", "elemental_piping_blue_broken_multi", PIPING, 6);
-        assert!(said(&t, "You replace the section of broken pipe."), "{:?}", t.messages);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem2_spare_pipe",
+            "elemental_piping_blue_broken_multi",
+            PIPING,
+            6,
+        );
+        assert!(
+            said(&t, "You replace the section of broken pipe."),
+            "{:?}",
+            t.messages
+        );
         assert_eq!(held(engine, &client, "elem2_spare_pipe"), 0);
         assert_eq!(field(engine, &client, (28, 1)), 1, "the piping is mended");
 
@@ -888,12 +1043,30 @@ fn the_pipe_and_the_cooling_tank() {
         at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
         assert_eq!(water_door(engine, &client), 1, "the door is open");
         let t = at_tank(engine, &mut client, "elem2_valve_1", VALVE_1);
-        assert!(said(&t, "The valve won't turn, maybe the door needs to be closed first."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "The valve won't turn, maybe the door needs to be closed first."
+            ),
+            "{:?}",
+            t.messages
+        );
         let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
-        assert!(said(&t, "You pull the lever but nothing happens. Maybe the rack needs retracting first."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe the rack needs retracting first."
+            ),
+            "{:?}",
+            t.messages
+        );
         at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
         at_tank(engine, &mut client, "elem2_corkscrew", CORKSCREW);
-        assert_eq!(water_door(engine, &client), 1 + 2 * 2, "the jig is in the chamber");
+        assert_eq!(
+            water_door(engine, &client),
+            1 + 2 * 2,
+            "the jig is in the chamber"
+        );
         at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
         assert_eq!(water_door(engine, &client), 2 * 2, "door shut, jig inside");
 
@@ -901,7 +1074,14 @@ fn the_pipe_and_the_cooling_tank() {
         assert!(said(&t, "You open the valve."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 1, "the chamber is flooded");
         let t = at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
-        assert!(said(&t, "You pull the lever but nothing happens. Maybe the tank needs to be empty first."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe the tank needs to be empty first."
+            ),
+            "{:?}",
+            t.messages
+        );
         let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
         assert!(said(&t, "The water is drained."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 0);
@@ -927,7 +1107,14 @@ fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
         qualified(engine, &client);
         set_var(engine, &client, "elemental_quest_2_bits_2", 1 << 5);
         let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
-        assert!(said(&t, "You open the valve and hear the whistling of air being sucked through a hole above the tank."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "You open the valve and hear the whistling of air being sucked through a hole above the tank."
+            ),
+            "{:?}",
+            t.messages
+        );
         assert_eq!(level(engine, &client), 1, "nothing drained");
 
         set_field(engine, &client, JIG_POS, 2);
@@ -941,10 +1128,14 @@ fn the_broken_piping_does_not_drain_and_the_blue_bar_waits() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
-        assert!(said(&t, "You should finish the process before taking the bar."), "{:?}", t.messages);
+        assert!(
+            said(&t, "You should finish the process before taking the bar."),
+            "{:?}",
+            t.messages
+        );
         pull(engine, &mut client, "elem2_lever_3way", JIG_LEVER);
         assert_eq!(field(engine, &client, JIG_POS), 3, "the cart moves on");
     });
@@ -970,7 +1161,12 @@ fn fan(engine: &Engine, client: &HarnessClient) -> i32 {
     (bits_2(engine, client) >> 13) & 3
 }
 
-fn at_fan(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u16)) -> Conversation {
+fn at_fan(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
     // The low pin is a wall decoration on the high pin's blocked tile: it is worked from beside it.
     if loc.starts_with("elem2_wind_pin") && loc != "elem2_wind_pin_low_multi" {
         stand_in_reach(engine, client, at, TANK_LEVEL, pin_shape(loc));
@@ -990,7 +1186,13 @@ fn pin_shape(pin: &str) -> (u8, u8, u8, i8) {
     }
 }
 
-fn on_pin(engine: &mut Engine, client: &mut HarnessClient, obj: &str, pin: &str, at: (u16, u16)) -> Conversation {
+fn on_pin(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    pin: &str,
+    at: (u16, u16),
+) -> Conversation {
     if pin == "elem2_wind_pin_low_multi" {
         stand_by(engine, client, at, TANK_LEVEL);
     } else {
@@ -1013,7 +1215,14 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
 
         // The water wheel upstairs is not running.
         let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
-        assert!(said(&t, "You pull the lever but nothing happens. Maybe the machine needs powering from somewhere?"), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe the machine needs powering from somewhere?"
+            ),
+            "{:?}",
+            t.messages
+        );
         assert_eq!(running(engine, &client), 0);
 
         // Running with no cogs only rumbles; the lever stops it again.
@@ -1022,28 +1231,75 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
         let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
         assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
         assert_eq!(fan(engine, &client), 0, "no cogs, the fan stays still");
-        let t = on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_high_multi", PIN_HIGH);
-        assert!(said(&t, "You should stop the machine before you try that."), "{:?}", t.messages);
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_smallgear",
+            "elem2_wind_pin_high_multi",
+            PIN_HIGH,
+        );
+        assert!(
+            said(&t, "You should stop the machine before you try that."),
+            "{:?}",
+            t.messages
+        );
         let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
-        assert!(said(&t, "The machine grinds to a standstill."), "{:?}", t.messages);
+        assert!(
+            said(&t, "The machine grinds to a standstill."),
+            "{:?}",
+            t.messages
+        );
 
         // The big cog only fits the long pin.
-        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_high_multi", PIN_HIGH);
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_biggear",
+            "elem2_wind_pin_high_multi",
+            PIN_HIGH,
+        );
         assert!(said(&t, "The big cog won't fit here."), "{:?}", t.messages);
-        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_low_multi", PIN_LOW);
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_biggear",
+            "elem2_wind_pin_low_multi",
+            PIN_LOW,
+        );
         assert!(said(&t, "The big cog won't fit here."), "{:?}", t.messages);
         assert_eq!(held(engine, &client, "elem2_biggear"), 1);
 
         // Wrong: the small cog on the long pin, the fan sucks.
-        let t = on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_left_multi", PIN_LEFT);
-        assert!(said(&t, "You place the small cog on the shaft."), "{:?}", t.messages);
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_smallgear",
+            "elem2_wind_pin_left_multi",
+            PIN_LEFT,
+        );
+        assert!(
+            said(&t, "You put the small cog onto the shaft."),
+            "{:?}",
+            t.messages
+        );
         assert_eq!(cog(engine, &client, 3), 1);
         let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
-        assert!(said(&t, "The fan is sucking, but it really needs to blow instead."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "The fan is sucking, but it really needs to blow instead."
+            ),
+            "{:?}",
+            t.messages
+        );
         assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
         assert_eq!(fan(engine, &client), 2);
         let t = at_fan(engine, &mut client, "elem2_wind_pin_left_multi", PIN_LEFT);
-        assert!(said(&t, "You should stop the machine before you try that."), "{:?}", t.messages);
+        assert!(
+            said(&t, "You should stop the machine before you try that."),
+            "{:?}",
+            t.messages
+        );
         at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
         assert_eq!(running(engine, &client), 0);
 
@@ -1051,16 +1307,59 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
         let t = at_fan(engine, &mut client, "elem2_wind_pin_left_multi", PIN_LEFT);
         assert!(said(&t, "You take the small cog."), "{:?}", t.messages);
         assert_eq!(cog(engine, &client, 3), 0);
-        on_pin(engine, &mut client, "elem2_smallgear", "elem2_wind_pin_high_multi", PIN_HIGH);
-        let t = on_pin(engine, &mut client, "elem2_medgear", "elem2_wind_pin_low_multi", PIN_LOW);
-        assert!(said(&t, "You place the medium-sized cog on the shaft."), "{:?}", t.messages);
-        let t = on_pin(engine, &mut client, "elem2_biggear", "elem2_wind_pin_left_multi", PIN_LEFT);
-        assert!(said(&t, "You place the big cog on the shaft."), "{:?}", t.messages);
+        on_pin(
+            engine,
+            &mut client,
+            "elem2_smallgear",
+            "elem2_wind_pin_high_multi",
+            PIN_HIGH,
+        );
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_medgear",
+            "elem2_wind_pin_low_multi",
+            PIN_LOW,
+        );
+        assert!(
+            said(&t, "You put the medium-sized cog onto the shaft."),
+            "{:?}",
+            t.messages
+        );
+        let t = on_pin(
+            engine,
+            &mut client,
+            "elem2_biggear",
+            "elem2_wind_pin_left_multi",
+            PIN_LEFT,
+        );
+        assert!(
+            said(&t, "You put the big cog onto the shaft."),
+            "{:?}",
+            t.messages
+        );
         // The low cog comes off again from beside the machine.
         let t = at_fan(engine, &mut client, "elem2_wind_pin_low_multi", PIN_LOW);
-        assert!(said(&t, "You take the medium-sized cog."), "{:?}", t.messages);
-        on_pin(engine, &mut client, "elem2_medgear", "elem2_wind_pin_low_multi", PIN_LOW);
-        assert_eq!((cog(engine, &client, 1), cog(engine, &client, 2), cog(engine, &client, 3)), (1, 2, 3));
+        assert!(
+            said(&t, "You take the medium-sized cog."),
+            "{:?}",
+            t.messages
+        );
+        on_pin(
+            engine,
+            &mut client,
+            "elem2_medgear",
+            "elem2_wind_pin_low_multi",
+            PIN_LOW,
+        );
+        assert_eq!(
+            (
+                cog(engine, &client, 1),
+                cog(engine, &client, 2),
+                cog(engine, &client, 3)
+            ),
+            (1, 2, 3)
+        );
 
         // The blue bar waits at the cogs; the fan blows; stopping it primes the bar.
         set_field(engine, &client, JIG_POS, 3);
@@ -1069,9 +1368,17 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
         assert!(said(&t, "The fan starts to blow."), "{:?}", t.messages);
         assert!(said(&t, "The machine starts rumbling."), "{:?}", t.messages);
         assert_eq!(fan(engine, &client), 1);
-        assert_eq!(field(engine, &client, JIG_STATE), 4, "not primed while it runs");
+        assert_eq!(
+            field(engine, &client, JIG_STATE),
+            4,
+            "not primed while it runs"
+        );
         let t = at_fan(engine, &mut client, "elem2_air_lever", FAN_LEVER);
-        assert!(said(&t, "The machine grinds to a standstill."), "{:?}", t.messages);
+        assert!(
+            said(&t, "The machine grinds to a standstill."),
+            "{:?}",
+            t.messages
+        );
         assert_eq!(field(engine, &client, JIG_STATE), 5, "the bar is primed");
 
         let want = id(engine, "npc", "elem2_cart_npc");
@@ -1083,7 +1390,7 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
             .find(|n| n.npc.uid.id() == want)
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
-        stand_by(engine, &mut client, CART, CRANE_LEVEL);
+        tele(engine, &mut client, OPENING, CRANE_LEVEL);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
         assert!(said(&t, "You take the primed bar."), "{:?}", t.messages);
@@ -1093,6 +1400,8 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
 }
 
 const EXTRACTOR_LEVEL: u8 = 0;
+/// The right leaf of the Mind door on level 0.
+const MIND_DOOR: (u16, u16) = (1952, 5150);
 const GUN: (u16, u16) = (1962, 5148);
 const HAT: (u16, u16) = (1962, 5150);
 const CRAFTING: usize = 12;
@@ -1138,15 +1447,36 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         give(engine, &client, 4, "hammer");
         stand_by(engine, &mut client, GUN, EXTRACTOR_LEVEL);
         let t = use_on(engine, &mut client, "hammer", "elem_extractor_gun", GUN, 8);
-        assert!(said(&t, "I don't think the device is made for that."), "{:?} {:?}", t.messages, t.texts);
-        let t = use_on(engine, &mut client, "elem_mind_bar", "elem_extractor_gun", GUN, 8);
-        assert!(said(&t, "The bar is fully charged."), "{:?} {:?}", t.messages, t.texts);
+        assert!(
+            said(&t, "I don't think the device is made for that."),
+            "{:?} {:?}",
+            t.messages,
+            t.texts
+        );
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem_mind_bar",
+            "elem_extractor_gun",
+            GUN,
+            8,
+        );
+        assert!(
+            said(&t, "The bar is fully charged."),
+            "{:?} {:?}",
+            t.messages,
+            t.texts
+        );
 
         // Nothing under the gun: the hat shocks and costs 40 to 100 life points.
         let full = rs_test::life::get(engine, client.pid);
         let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
         let lost = full - rs_test::life::get(engine, client.pid);
-        assert!((40..=100).contains(&lost), "lost {lost} life points {:?}", t.messages);
+        assert!(
+            (40..=100).contains(&lost),
+            "lost {lost} life points {:?}",
+            t.messages
+        );
         assert_eq!(mind_jig(engine, &client), 0);
         {
             let p = engine.harness_player_mut(client.pid).unwrap();
@@ -1154,8 +1484,20 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         }
 
         // The primed bar under the gun, then the hat: the bar turns to a mind bar and Magic drops 20.
-        let t = use_on(engine, &mut client, "elem_primed_bar", "elem_extractor_gun", GUN, 8);
-        assert!(said(&t, "You place the primed bar under the device."), "{:?} {:?}", t.messages, t.texts);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem_primed_bar",
+            "elem_extractor_gun",
+            GUN,
+            8,
+        );
+        assert!(
+            said(&t, "You place the primed bar under the device."),
+            "{:?} {:?}",
+            t.messages,
+            t.texts
+        );
         assert_eq!(held(engine, &client, "elem_primed_bar"), 0);
         assert_eq!(mind_jig(engine, &client), 1);
         let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
@@ -1165,7 +1507,14 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
 
         // Under 20 Magic the chair is refused.
         let t = at_extractor(engine, &mut client, "elem_extractor_hat", HAT);
-        assert!(said(&t, "You must have a Magic level of 20 and above to use the device."), "{:?}", t.messages);
+        assert!(
+            said(
+                &t,
+                "You must have a Magic level of 20 and above to use the device."
+            ),
+            "{:?}",
+            t.messages
+        );
 
         // Taking the mind bar from the gun.
         let before = held(engine, &client, "elem_mind_bar");
@@ -1184,8 +1533,21 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
         }
         give(engine, &client, 5, "elem_mind_bar");
         stand_by(engine, &mut client, WORKBENCH, 0);
-        use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
+        let smithing = engine.harness_player(client.pid).unwrap().stats.xp[SMITHING];
+        use_on(
+            engine,
+            &mut client,
+            "elem_mind_bar",
+            "elemental_workshop_workbench",
+            WORKBENCH,
+            10,
+        );
         assert_eq!(held(engine, &client, "elemental_mind_shield"), 1);
+        assert_eq!(
+            engine.harness_player(client.pid).unwrap().stats.xp[SMITHING],
+            smithing + 300,
+            "30 Smithing xp for the shield"
+        );
         give(engine, &client, 1, "elemental_workshop_helm_book");
 
         // The workbench: the Beaten book makes the helmet and completes the quest.
@@ -1194,8 +1556,23 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
             (p.stats.xp[SMITHING], p.stats.xp[CRAFTING])
         };
         stand_by(engine, &mut client, WORKBENCH, 0);
-        let t = use_on(engine, &mut client, "elem_mind_bar", "elemental_workshop_workbench", WORKBENCH, 10);
-        assert!(said(&t, "Following the instructions in the book you make a mind helmet."), "{:?} {:?}", t.messages, t.texts);
+        let t = use_on(
+            engine,
+            &mut client,
+            "elem_mind_bar",
+            "elemental_workshop_workbench",
+            WORKBENCH,
+            10,
+        );
+        assert!(
+            said(
+                &t,
+                "Following the instructions in the book you make a mind helm."
+            ),
+            "{:?} {:?}",
+            t.messages,
+            t.texts
+        );
         assert_eq!(held(engine, &client, "elem_mind_helm"), 1);
         assert_eq!(bits(engine, &client) & 31, 11, "complete");
         let p = engine.harness_player(client.pid).unwrap();
@@ -1207,18 +1584,19 @@ fn the_mind_bar_is_made_and_the_helm_completes_the_quest() {
     });
 }
 
-/// The tiles a walking player reaches from `from` on one level, within the workshop's square.
+/// The tiles a walking player reaches from `from` on one level, within the map square of `from`.
 fn reachable(from: (u16, u16), level: u8) -> std::collections::HashSet<(u16, u16)> {
     let mut seen = std::collections::HashSet::from([from]);
     let mut open = vec![from];
+    let base = (from.0 & !63, from.1 & !63);
     while let Some((x, z)) = open.pop() {
         for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
             let at = (
                 x.wrapping_add_signed(dx as i16),
                 z.wrapping_add_signed(dz as i16),
             );
-            if (1920..1984).contains(&at.0)
-                && (5120..5184).contains(&at.1)
+            if (base.0..base.0 + 64).contains(&at.0)
+                && (base.1..base.1 + 64).contains(&at.1)
                 && rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal)
                 && walkable(at.0, level, at.1)
                 && seen.insert(at)
@@ -1273,7 +1651,10 @@ fn the_stairs_join_the_hatch_to_every_floor() {
         assert_eq!(y, 2);
         let main = reachable((x, z), 2);
         for goal in [(1949, 5149), (1958, 5159), (1948, 5158)] {
-            assert!(beside(&main, goal), "main floor reaches {goal:?} from {x} {z}");
+            assert!(
+                beside(&main, goal),
+                "main floor reaches {goal:?} from {x} {z}"
+            );
         }
 
         // Back up to the first workshop.
@@ -1288,17 +1669,558 @@ fn the_stairs_join_the_hatch_to_every_floor() {
                 reachable((x, z), 3).contains(&(1953, 5167)),
                 "the walkway reaches the pipe from {x} {z}"
             );
-            let (x, y, z) = climb(engine, c, "elem_gantry_stairs_top", stair, 3, (1, 1, angle, 10));
+            let (x, y, z) = climb(
+                engine,
+                c,
+                "elem_gantry_stairs_top",
+                stair,
+                3,
+                (1, 1, angle, 10),
+            );
             assert_eq!(y, 2);
             assert!(main.contains(&(x, z)), "back on the main floor at {x} {z}");
         }
 
         // Stairwell: down to the extractor room and up again.
-        let (_, y, _) = climb(engine, c, "elem2_stairs_door_open_no_hatch", (1948, 5158), 2, two(0));
+        let (dx, y, dz) = climb(
+            engine,
+            c,
+            "elem2_stairs_door_open_no_hatch",
+            (1948, 5158),
+            2,
+            two(0),
+        );
         assert_eq!(y, 0);
+        assert_eq!(
+            (dx, dz),
+            (1947, 5159),
+            "the stairwell's foot, as the 2011 minimap has it"
+        );
         let (x, y, z) = climb(engine, c, "elem2_stairs2", (1948, 5159), 0, two(2));
         assert_eq!(y, 2);
         assert!(main.contains(&(x, z)), "back on the main floor at {x} {z}");
+        assert_eq!(
+            (x, z),
+            (1950, 5158),
+            "the stairwell's head, as the 2011 minimap has it"
+        );
+
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
+// The whole quest, from the bookcase to the reward.
+const STAIRS_TOP: (u16, u16) = (2710, 3497);
+const FURNACE: (u16, u16) = (2725, 9874);
+/// The first workshop as Elemental Workshop I leaves it (`%elemental_workshop_bits`): book read
+/// and cut, entered, both valves, the wheel turning, the bellows mended and blowing, the furnace
+/// lit, the quest complete.
+const EW1_DONE: i32 = (1 << 1)
+    | (1 << 2)
+    | (1 << 3)
+    | (1 << 4)
+    | (1 << 5)
+    | (1 << 6)
+    | (1 << 7)
+    | (1 << 9)
+    | (1 << 13)
+    | EW1_COMPLETE;
+
+fn here(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+/// Moves to the nearest tile about `at` that `ok` takes, only if it can be walked to from where
+/// the player stands.
+fn walk_where(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (x, z): (u16, u16),
+    span: std::ops::RangeInclusive<i16>,
+    ok: impl Fn(u16, u8, u16) -> bool,
+) {
+    let (px, level, pz) = here(engine, client);
+    let seen = reachable((px, pz), level);
+    let mut tiles: Vec<(i16, i16)> = span
+        .clone()
+        .flat_map(|dx| span.clone().map(move |dz| (dx, dz)))
+        .collect();
+    tiles.sort_by_key(|&(dx, dz)| dx.abs() + dz.abs());
+    let to = tiles
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| seen.contains(&(ax, az)) && ok(ax, level, az))
+        .unwrap_or_else(|| panic!("no walk from ({px}, {pz}) on level {level} to ({x}, {z})"));
+    tele(engine, client, to, level);
+}
+
+fn walk_by(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
+    walk_where(engine, client, at, -2..=2, |x, _, z| (x, z) != at);
+}
+
+fn walk_in_reach(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    at: (u16, u16),
+    (width, length, angle, shape): (u8, u8, u8, i8),
+) {
+    walk_where(engine, client, at, -4..=6, |x, level, z| {
+        rsmod::has_arrived(level, x, z, at.0, at.1, width, length, 1, angle, shape, 0)
+    });
+}
+
+/// Walks to the nearest tile that is next to a `size` square and sees it: where an approach trigger
+/// with range 1 runs.
+fn walk_in_sight(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), size: u8) {
+    walk_where(engine, client, at, -2..=6, |x, level, z| {
+        let near = |p: u16, base: u16| p + 1 >= base && p <= base + size as u16;
+        near(x, at.0)
+            && near(z, at.1)
+            && rsmod::has_line_of_sight(
+                level,
+                x,
+                z,
+                at.0,
+                at.1,
+                1,
+                1,
+                size,
+                size,
+                rsmod::rsmod::flag::collision_flag::CollisionFlag::Player as u32,
+            )
+    });
+}
+
+fn walk_search(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
+    walk_by(engine, client, at);
+    search(engine, client, loc, at, 12)
+}
+
+fn walk_use(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    at: (u16, u16),
+) -> Conversation {
+    walk_by(engine, client, at);
+    use_on(engine, client, obj, loc, at, 10)
+}
+
+/// Walks to a stair or hatch, takes it, and asserts the level it leaves the player on.
+fn take_stairs(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: &str,
+    at: (u16, u16),
+    shape: (u8, u8, u8, i8),
+    to: u8,
+) {
+    walk_in_reach(engine, client, at, shape);
+    search(engine, client, op, at, 6);
+    assert_eq!(here(engine, client).1, to, "{op} at {at:?}");
+}
+
+fn spawned(engine: &Engine, name: &str) -> Vec<(rs_util::Nid, u16, u16)> {
+    let want = id(engine, "npc", name);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z())
+        })
+        .collect()
+}
+
+/// Mines an elemental rock, kills what rises, takes its ore and smelts it with four coal.
+fn mine_and_smelt(engine: &mut Engine, client: &mut HarnessClient) {
+    let (px, level, pz) = here(engine, client);
+    let seen = reachable((px, pz), level);
+    let (rock, rx, rz) = spawned(engine, "elem1_qip_earth_elemental_rock_version_rock")
+        .into_iter()
+        .find(|&(_, x, z)| {
+            [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+                .iter()
+                .any(|t| seen.contains(t))
+        })
+        .expect("an elemental rock that can be walked to");
+    walk_by(engine, client, (rx, rz));
+    talk_to(client, rock);
+    watch(engine, client, 6);
+    let (nid, ..) = spawned(engine, "elem1_qip_earth_elemental_rock_version")
+        .into_iter()
+        .next()
+        .expect("the elemental rises");
+
+    let mut fell = None;
+    for tick in 0..200 {
+        let Some(n) = engine.get_npc_mut(nid) else {
+            break;
+        };
+        let c = n.npc.pathing.coord;
+        let stats = &mut n.npc.stats.levels;
+        let gone = stats[rs_pack::types::NpcStat::Hitpoints as usize] == 0;
+        stats[rs_pack::types::NpcStat::Hitpoints as usize] =
+            stats[rs_pack::types::NpcStat::Hitpoints as usize].min(1);
+        stats[rs_pack::types::NpcStat::Defence as usize] = 1;
+        if gone {
+            fell = Some((c.x(), c.z()));
+        }
+        if tick % 6 == 0 {
+            let mut p = ClientPacket::new();
+            p.p1_alt2(0).p2_alt3(nid.int());
+            client.send(ClientProt::OpNpc2, &p.finish());
+        }
+        engine.tick();
+        client.packets();
+        if fell.is_some() {
+            break;
+        }
+    }
+    let fell = fell.expect("the elemental is killed");
+    settle(engine, client, 8);
+    let ore = id(engine, "obj", "elemental_workshop_ore");
+    let mut p = ClientPacket::new();
+    p.p2_alt1(ore.int())
+        .p2_alt2(fell.1 as i32)
+        .p1(0)
+        .p2(fell.0 as i32);
+    client.send(ClientProt::OpObj3, &p.finish());
+    settle(engine, client, 6);
+    assert_eq!(held(engine, client, "elemental_workshop_ore"), 1, "the ore");
+    walk_use(
+        engine,
+        client,
+        "elemental_workshop_ore",
+        "elemental_workshop_furnace",
+        FURNACE,
+    );
+    assert_eq!(held(engine, client, "elemental_workshop_ore"), 0);
+}
+
+/// Uses the backpack's `obj` on an npc (`OPNPCT`).
+fn use_on_npc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    nid: rs_util::Nid,
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let mut p = ClientPacket::new();
+    p.p2_alt2(id(engine, "obj", obj).int())
+        .p2_alt2(slot)
+        .p2_alt1(nid.int())
+        .p4_alt3(BACKPACK)
+        .p1_alt2(0);
+    client.send(ClientProt::OpNpcT, &p.finish());
+    watch(engine, client, 10)
+}
+
+/// The jig cart, wherever it stands, walked to.
+fn walk_to_cart(engine: &mut Engine, client: &mut HarnessClient) -> rs_util::Nid {
+    let (nid, x, z) = spawned(engine, "elem2_cart_npc")[0];
+    assert_eq!((x, z), CART, "the cart is on the track");
+    walk_in_sight(engine, client, CART, 1);
+    nid
+}
+
+/// From the bookcase to the reward through the real triggers: no quest stage is set, every quest
+/// item comes from its source (the pickaxe, hammer and coal are brought along) and every room is
+/// walked into by its own stairs. Only the skills and Elemental Workshop I are given.
+#[test]
+fn the_quest_plays_from_the_book_to_the_reward() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_whole");
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for skill in 0..p.stats.levels.len() {
+                p.stats.levels[skill] = 99;
+                p.stats.base_levels[skill] = 99;
+                p.stats.xp[skill] = 130_344_310;
+            }
+            rs_test::life::set(p, 99 * rs_test::life::SCALE);
+        }
+        set_var(engine, &client, "elemental_workshop_bits", EW1_DONE);
+        give(engine, &client, 0, "bronze_pickaxe");
+        give(engine, &client, 1, "hammer");
+        for slot in 2..10 {
+            give(engine, &client, slot, "coal");
+        }
+        let c = &mut client;
+        let two = |angle| (2, 2, angle, 10);
+
+        // The book, the scroll, the key.
+        bookcase(engine, c);
+        read(engine, c, "elemental_workshop_helm_book");
+        read(engine, c, "elemental_workshop_2_note");
+        stand_by(engine, c, STAIRS_TOP, 0); // overland to Seers' Village
+        search(
+            engine,
+            c,
+            "elemental_workshop_spiralstairstop",
+            STAIRS_TOP,
+            6,
+        );
+        assert!(here(engine, c).2 > 9800, "down in the workshop");
+        walk_search(engine, c, "elemental_workshop_2_boiler_multi", BOILER);
+        assert_eq!(held(engine, c, "elemental_workshop_2_key"), 1);
+        walk_use(
+            engine,
+            c,
+            "elemental_workshop_2_key",
+            "elem2_stairs_door",
+            HATCH,
+        );
+        assert_ne!(bits(engine, c) & HATCH_OPEN, 0);
+
+        // Two bars: one for the claw, one for the jig.
+        mine_and_smelt(engine, c);
+        mine_and_smelt(engine, c);
+        assert_eq!(held(engine, c, "elemental_workshop_bar"), 2);
+
+        // Down the hatch for the schematic, up again to smith the claw.
+        take_stairs(engine, c, "elem2_stairs_door", HATCH, two(0), 2);
+        walk_by(engine, c, CRATE);
+        let loc = id(engine, "loc", "elem2_maintenance_book_crate");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(CRATE.1 as i32)
+            .p2_alt1(loc.int())
+            .p1(0)
+            .p2_alt2(CRATE.0 as i32);
+        c.send(ClientProt::OpLoc1, &p.finish());
+        converse(engine, c, &["Crane schematic."], 30);
+        take_stairs(engine, c, "elem2_stairs1", (1953, 5154), two(0), 0);
+        walk_use(
+            engine,
+            c,
+            "elemental_workshop_bar",
+            "elemental_workshop_workbench",
+            WORKBENCH,
+        );
+        assert_eq!(held(engine, c, "elem_broken_finger"), 1);
+        take_stairs(engine, c, "elem2_stairs_door", HATCH, two(0), 2);
+
+        // The claw onto the crane.
+        walk_search(engine, c, "elem2_fire_lever_2", CLAW_LEVER);
+        let name = crane_name(engine, c);
+        walk_in_sight(engine, c, CRANE, 5);
+        use_on(engine, c, "elem_broken_finger", &name, CRANE, 6);
+        assert_eq!(field(engine, c, FIRE_STATE), 1, "the crane is mended");
+        walk_search(engine, c, "elem2_fire_lever_2", CLAW_LEVER);
+
+        // A bar onto the cart, through the lava and back.
+        let cart = walk_to_cart(engine, c);
+        use_on_npc(engine, c, "elemental_workshop_bar", cart);
+        assert_eq!(field(engine, c, JIG_STATE), 1, "the bar is on the cart");
+        assert_eq!(held(engine, c, "elemental_workshop_bar"), 0);
+        for lever in [
+            "claw", "claw", "rotate", "claw", "claw", "rotate", "claw", "claw",
+        ] {
+            if lever == "claw" {
+                walk_search(engine, c, "elem2_fire_lever_2", CLAW_LEVER);
+            } else {
+                walk_search(engine, c, "elem2_fire_lever_1", ROTATE_LEVER);
+            }
+        }
+        assert_eq!(field(engine, c, JIG_STATE), 2, "a hot bar on the cart");
+        walk_search(engine, c, "elem2_lever_3way", JIG_LEVER);
+        assert_eq!(field(engine, c, JIG_POS), 1, "under the press");
+
+        // The press: pipes joined upstairs, the lever below.
+        take_stairs(
+            engine,
+            c,
+            "elem_gantry_stairs",
+            (1949, 5149),
+            (1, 1, 0, 10),
+            3,
+        );
+        walk_search(engine, c, "elem2_press_junction_box", JUNCTION_BOX);
+        click(engine, c, TOP_A, BOT_3);
+        click(engine, c, TOP_B, TOP_C);
+        click(engine, c, BOT_1, BOT_2);
+        c.if_button(1, (PIPES_UI << 16) | CLOSE_WIN, 0xFFFF, TypeId::NULL);
+        converse(engine, c, &[], 30);
+        take_stairs(
+            engine,
+            c,
+            "elem_gantry_stairs_top",
+            (1949, 5149),
+            (1, 1, 0, 10),
+            2,
+        );
+        walk_search(engine, c, "elem2_earth_lever_1", PRESS_LEVER);
+        assert_eq!(field(engine, c, JIG_STATE), 3, "a flat bar");
+        walk_search(engine, c, "elem2_lever_3way", JIG_LEVER);
+        assert_eq!(field(engine, c, JIG_POS), 2, "at the tank");
+
+        // The crates of both floors: the pipe and the cogs. Then the piping upstairs.
+        for level in [2u8, 3] {
+            if level == 3 {
+                take_stairs(
+                    engine,
+                    c,
+                    "elem_gantry_stairs",
+                    (1949, 5149),
+                    (1, 1, 0, 10),
+                    3,
+                );
+            }
+            for (n, (at, l)) in CRATES.iter().enumerate() {
+                if *l == level {
+                    walk_search(
+                        engine,
+                        c,
+                        &format!("elemental_workshop_2_box_{}", n + 1),
+                        *at,
+                    );
+                }
+            }
+        }
+        for obj in [
+            "elem2_spare_pipe",
+            "elem2_smallgear",
+            "elem2_medgear",
+            "elem2_biggear",
+        ] {
+            assert_eq!(held(engine, c, obj), 1, "{obj} from the crates");
+        }
+        walk_where(engine, c, PIPING, -2..=0, |x, _, z| {
+            (x, z) == (PIPING.0, PIPING.1 - 1)
+        });
+        use_on(
+            engine,
+            c,
+            "elem2_spare_pipe",
+            "elemental_piping_blue_broken_multi",
+            PIPING,
+            6,
+        );
+        assert_eq!(field(engine, c, (28, 1)), 1, "the piping is mended");
+        take_stairs(
+            engine,
+            c,
+            "elem_gantry_stairs_top",
+            (1949, 5149),
+            (1, 1, 0, 10),
+            2,
+        );
+
+        // Cooling: door, rack in, door, water in and out, door, rack out, door.
+        for (loc, at) in [
+            ("elem2_water_lever", WATER_LEVER),
+            ("elem2_corkscrew", CORKSCREW),
+            ("elem2_corkscrew", CORKSCREW),
+            ("elem2_water_lever", WATER_LEVER),
+            ("elem2_valve_1", VALVE_1),
+            ("elem2_valve_2", VALVE_2),
+            ("elem2_water_lever", WATER_LEVER),
+            ("elem2_corkscrew", CORKSCREW),
+            ("elem2_corkscrew", CORKSCREW),
+            ("elem2_water_lever", WATER_LEVER),
+        ] {
+            walk_where(engine, c, at, -1..=0, |x, _, z| (x, z) == (at.0, at.1 - 1));
+            search(engine, c, loc, at, 10);
+        }
+        assert_eq!(field(engine, c, JIG_STATE), 4, "a blue bar");
+        walk_search(engine, c, "elem2_lever_3way", JIG_LEVER);
+        assert_eq!(field(engine, c, JIG_POS), 3, "at the cogs");
+
+        // The cogs and the fan.
+        walk_in_reach(engine, c, PIN_HIGH, pin_shape("elem2_wind_pin_high_multi"));
+        use_on(
+            engine,
+            c,
+            "elem2_smallgear",
+            "elem2_wind_pin_high_multi",
+            PIN_HIGH,
+            6,
+        );
+        walk_by(engine, c, PIN_LOW);
+        use_on(
+            engine,
+            c,
+            "elem2_medgear",
+            "elem2_wind_pin_low_multi",
+            PIN_LOW,
+            6,
+        );
+        walk_in_reach(engine, c, PIN_LEFT, pin_shape("elem2_wind_pin_left_multi"));
+        use_on(
+            engine,
+            c,
+            "elem2_biggear",
+            "elem2_wind_pin_left_multi",
+            PIN_LEFT,
+            6,
+        );
+        walk_search(engine, c, "elem2_air_lever", FAN_LEVER);
+        walk_search(engine, c, "elem2_air_lever", FAN_LEVER);
+        assert_eq!(field(engine, c, JIG_STATE), 5, "the bar is primed");
+        let cart = walk_to_cart(engine, c);
+        talk_to(c, cart);
+        watch(engine, c, 8);
+        assert_eq!(held(engine, c, "elem_primed_bar"), 1);
+
+        // The extractor downstairs.
+        take_stairs(
+            engine,
+            c,
+            "elem2_stairs_door_open_no_hatch",
+            (1948, 5158),
+            two(0),
+            0,
+        );
+        // The Mind door between the stairwell and the extractor.
+        walk_in_reach(engine, c, MIND_DOOR, (0, 0, 0, 0));
+        search(engine, c, "elem2_door_mind", MIND_DOOR, 6);
+        walk_use(engine, c, "elem_primed_bar", "elem_extractor_gun", GUN);
+        walk_search(engine, c, "elem_extractor_hat", HAT);
+        assert_eq!(mind_jig(engine, c), 2, "the bar is charged");
+        walk_search(engine, c, "elem_extractor_gun", GUN);
+        assert_eq!(held(engine, c, "elem_mind_bar"), 1);
+
+        // Up to the workbench.
+        take_stairs(engine, c, "elem2_stairs2", (1948, 5159), two(2), 2);
+        take_stairs(engine, c, "elem2_stairs1", (1953, 5154), two(0), 0);
+        let (smithing, crafting) = {
+            let p = engine.harness_player(c.pid).unwrap();
+            (p.stats.xp[SMITHING], p.stats.xp[CRAFTING])
+        };
+        let t = walk_use(
+            engine,
+            c,
+            "elem_mind_bar",
+            "elemental_workshop_workbench",
+            WORKBENCH,
+        );
+        assert_eq!(held(engine, c, "elem_mind_helm"), 1);
+        assert_eq!(bits(engine, c) & 31, 11, "complete");
+        assert!(
+            t.texts
+                .iter()
+                .any(|s| s.contains("Ability to make and equip"))
+                && t.texts
+                    .iter()
+                    .any(|s| s.contains("elemental mind equipment")),
+            "the scroll: {:?}",
+            t.texts
+        );
+        let p = engine.harness_player(c.pid).unwrap();
+        assert_eq!(p.stats.xp[SMITHING], smithing + 75_000);
+        assert_eq!(p.stats.xp[CRAFTING], crafting + 75_000);
 
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");

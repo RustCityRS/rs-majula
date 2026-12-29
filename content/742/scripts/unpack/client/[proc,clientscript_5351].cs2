@@ -81,8 +81,8 @@ if ($struct0 ! null) {
     $int6 = calc($int6 + 1);
     cc_setposition(calc($int2 - $int12), $int3, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(calc($int12 * 3), $int4, ^setsize_abs, ^setsize_abs);
-    cc_setonmouseover(clientscript_5359, $component14, event_comsubid, $struct0, 1, "IiJ1");
-    cc_setonmouseleave(clientscript_5359, $component14, event_comsubid, $struct0, 0, "IiJ1");
+    cc_setonmouseover("clientscript_5359($component14, event_comsubid, $struct0, true)");
+    cc_setonmouseleave("clientscript_5359($component14, event_comsubid, $struct0, false)");
     cc_create($component14, ^iftype_graphic, $int6);
     $int6 = calc($int6 + 1);
     cc_setposition($int2, $int3, ^setpos_abs_left, ^setpos_abs_top);

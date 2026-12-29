@@ -1,0 +1,340 @@
+// An axe fit for a king: Santri, the three sapphires, the librarian and Reldo, Thurgo and the
+// hand-in to Riki. Lines: 2013 transcript of The Giant Dwarf (oldid 8117858, "The King's
+// Battleaxe"). The paths it lacks (no Knight's Sword, the librarian, Reldo, the pie, the bar,
+// sapphires, wielding, losing the axe) are from the 2017 transcript (oldid 20383585). Order:
+// 2011 wiki (oldid 557288), "An Axe Fit For a King".
+// No source found: any chathead expression, a Crafting level or xp for the sapphires, the wait
+// at Thurgo's anvil, the tile the ride back lands on.
+[opnpc1,dwarf_city_shop_weapons]
+~chatnpc("<p,neutral>Welcome, human, to the Quality Weapons Shop! Can I interest you in a purchase?");
+def_int $option = 1;
+if (%giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_model_state, 2) = false) {
+    $option = ~p_choice3("Yes, I'm looking for some weapons.", 1, "Yes, I'm looking for a particular battleaxe.", 2, "No thanks.", 3);
+} else {
+    $option = ~p_choice2("Yes, I'm looking for some weapons.", 1, "No thanks.", 3);
+}
+if ($option = 1) {
+    // His shop is not ported.
+    ~chatplayer("<p,neutral>Yes, I'm looking for some weapons.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'm looking for a particular battleaxe.");
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_entrusted) = true) {
+    @giantdwarf_santri_again;
+}
+~chatnpc("<p,neutral>Fancy a particular colour then? Blue is quite popular at the moment, and red is on the rise.");
+~chatplayer("<p,neutral>No, actually, I'm looking for King Alvis' axe.");
+~chatnpc("<p,neutral>The King's axe! What would a human want with it?");
+~chatplayer("<p,neutral>I've been tasked by Veldaban, Commander of the Black Guard in Keldagrim, to assist in every way possible with the rebuilding of King Alvis' statue.");
+~chatnpc("<p,neutral>Oh yes, the statue... a most unfortunate incident. Not that I'm entirely sure that it was merely an accident, of course.");
+~chatplayer("<p,neutral>How do you mean?");
+~chatnpc("<p,neutral>I'm not entirely sure what I mean, human. But the axe, you say, what exactly did you need it for?");
+def_int $why = ~p_choice3("Just give me the axe already, I know you have it!", 1, "Blasidar the sculptor needs it for his statue.", 2, "I don't really care for it after all.", 3);
+if ($why = 1) {
+    ~chatplayer("<p,neutral>Just give me the axe already, I know you have it!");
+    ~chatnpc("<p,neutral>I'll give it to you, embedded into your head!");
+    ~chatplayer("<p,neutral>I've had just about enough of this! Goodbye!");
+    return;
+}
+if ($why = 3) {
+    ~chatplayer("<p,neutral>I don't really care for it after all.");
+    ~chatnpc("<p,neutral>Then stop wasting my time.");
+    return;
+}
+~chatplayer("<p,neutral>Blasidar the sculptor needs it for his statue. He wants a model for the axe, you see, and he believes the original axe still survives.");
+~chatnpc("<p,neutral>And so it does! It's been in my family's care for a few generations now, after it has been lost for a long time.");
+~chatplayer("<p,neutral>What happened to it?");
+~chatnpc("<p,neutral>I do not know how it got list, but my great-grandfather found it at the banks of the Kelda, further downstream from the city.");
+~chatplayer("<p,neutral>Can I see it?");
+~chatnpc("<p,neutral>There is not much left of it, to be honest. The blade has almost completely rusted away, and the sapphires on the hilt were either stolen or were washed away by the river before it was found. I doubt it is useful to Blasidar in this state, master sculptor though he is.");
+~chatplayer("<p,neutral>Are you sure this is the real axe then?");
+~chatnpc("<p,neutral>Not entirely, no, but it matches the description well enough, and the holes for the sapphires are still clearly visible on the hilt. But since no one has a similar claim, I don't really care. It's genuine to me.");
+def_int $next = ~p_choice2("This is tedious, I've lost interest.", 1, "Perhaps I can repair the axe?", 2);
+if ($next = 1) {
+    ~chatplayer("<p,neutral>This is tedious, I've lost interest.");
+    ~chatnpc("<p,neutral>I'll get back to work then.");
+    return;
+}
+~chatplayer("<p,neutral>Perhaps I can repair the axe?");
+// 2011 wiki, trivia: what a player of 99 Smithing is told instead.
+if (stat_base(smithing) >= 99) {
+    ~chatnpc("<p,neutral>Clearly you are a master smith, perhaps one of the best human smiths in all of RuneScape. Yet this is beyond even you. What you need is the skills of an Imcando dwarf... but they must all be dead by now.");
+} else {
+    ~chatnpc("<p,neutral>On your own? I doubt it. The sapphires, perhaps, if you are a skilled enough crafter. But the blade... You are a decent smith, but this is far beyond your capabilities. What you need is the skills of an Imcando dwarf... but they must all be dead by now.");
+}
+if (%squire = ^squire_complete) {
+    ~chatplayer("<p,neutral>Oh, I know where I can find an Imcando dwarf! He actually made a sword for me a while ago. I'm sure I can get him to help me again.");
+    ~chatnpc("<p,neutral>Really? That is amazing news.");
+    ~chatplayer("<p,neutral>He lives on a cliff at the very south end of Asgarnia, just south of Port Sarim. I can visit him again if you like.");
+    ~chatnpc("<p,neutral>Excellent! You can take a cart to Ice Mountain from the station here, that should help you get there faster. I will entrust you with King Alvis' battleaxe, then, human. Help to restore it to its former glory! And please ask Blasidar to return it to me after he's done with it, I would sure love to see the restored blade again.");
+} else {
+    ~chatplayer("<p,neutral>Perhaps I could try and find one?");
+    ~chatnpc("<p,neutral>Yes, perhaps, perhaps... Perhaps the librarian, just due east of here, can help you. Yes, I like the sound of this! I will entrust you with King Alvis' battleaxe, then, human. Help to restore it to its former glory! And please ask Blasidar to return it to me after he's done with it, I would sure love to see the restored blade again.");
+}
+~giantdwarf_give_axe(dwarf_battleaxe_old);
+%giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_entrusted);
+~chatplayer("<p,neutral>Thank you. I will not disappoint you.");
+
+[label,giantdwarf_santri_again]
+~chatnpc("<p,neutral>Ah, you mean King Alvis' axe? You still have it, yes?");
+if (inv_total(inv, dwarf_battleaxe_new) > 0 | inv_total(worn, dwarf_battleaxe_new) > 0) {
+    ~chatplayer("<p,neutral>Yes, and look, it's all fixed up now! I got Thurgo the Imcando dwarf to fix the blade, and I've crafted three sapphires onto the hilt.");
+    ~chatnpc("<p,neutral>That is amazing! Absolutely astounding work! Go and give Blasidar a hand with it then, and make sure to tell him to send it back to me when he's done with it!");
+    return;
+}
+if (inv_total(inv, dwarf_battleaxe_sharpened) > 0 | inv_total(worn, dwarf_battleaxe_sharpened) > 0) {
+    // "Thurog" is the transcript's spelling.
+    ~chatplayer("<p,neutral>Yes, and I got Thurog the Imcando dwarf to fix it up nice and proper! Look!");
+    ~chatnpc("<p,neutral>Oh, that's beautiful! All it needs now is three sapphires crafted onto the hilt.");
+    return;
+}
+if (~giantdwarf_has_axe = true) {
+    // In the bank: no source found for the answer.
+    if (inv_total(inv, dwarf_battleaxe_old) = 0 & inv_total(inv, dwarf_battleaxe_sapphires) = 0 & inv_total(worn, dwarf_battleaxe_old) = 0 & inv_total(worn, dwarf_battleaxe_sapphires) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes, but I was just wondering what I should be doing with this piece of junk.");
+    ~chatnpc("<p,neutral>Piece of junk?? I thought you were going to put sapphires on it and bring it to an Imcando dwarf?");
+    ~chatplayer("<p,neutral>Oh yes, of course, that's what I was going to do!");
+    return;
+}
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened) = true) {
+    ~chatplayer("<p,neutral>Er, well... I had it repaired by and Imcando dwarf, but...");
+    ~chatnpc("<p,neutral>Yes, <displayname>?");
+    ~chatplayer("<p,neutral>I lost it! I don't remember where I put it!");
+    ~chatnpc("<p,neutral>Then you'd better go back to your Imcando dwarf and find out!");
+    return;
+}
+~chatplayer("<p,neutral>I... sort of... ehm... Look, I lost it!");
+~chatnpc("<p,neutral>At least you are honest; human. I found it, actually, after you lost it. I'm not happy with giving it to you again, but the rebuilding of the statue is more important. Be careful with it this time, alright?");
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_sapphired) = true) {
+    ~giantdwarf_give_axe(dwarf_battleaxe_sapphires);
+} else {
+    ~giantdwarf_give_axe(dwarf_battleaxe_old);
+}
+
+[proc,giantdwarf_give_axe](obj $axe)
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, $axe, 1);
+} else {
+    obj_add(coord, $axe, 1, ^lootdrop_duration);
+}
+
+// Whether the player owns the axe in any of its four states.
+[proc,giantdwarf_has_axe]()(boolean)
+if (inv_total(inv, dwarf_battleaxe_old) > 0 | inv_total(inv, dwarf_battleaxe_sharpened) > 0 | inv_total(inv, dwarf_battleaxe_sapphires) > 0 | inv_total(inv, dwarf_battleaxe_new) > 0) {
+    return(true);
+}
+if (inv_total(worn, dwarf_battleaxe_old) > 0 | inv_total(worn, dwarf_battleaxe_sharpened) > 0 | inv_total(worn, dwarf_battleaxe_sapphires) > 0 | inv_total(worn, dwarf_battleaxe_new) > 0) {
+    return(true);
+}
+if (inv_total(bank, dwarf_battleaxe_old) > 0 | inv_total(bank, dwarf_battleaxe_sharpened) > 0 | inv_total(bank, dwarf_battleaxe_sapphires) > 0 | inv_total(bank, dwarf_battleaxe_new) > 0) {
+    return(true);
+}
+return(false);
+
+// The sapphires go on the hilt, before or after Thurgo.
+[opheldu,dwarf_battleaxe_old]
+~giantdwarf_axe_sapphires(dwarf_battleaxe_sapphires);
+[opheldu,dwarf_battleaxe_sharpened]
+~giantdwarf_axe_sapphires(dwarf_battleaxe_new);
+
+[proc,giantdwarf_axe_sapphires](obj $result)
+if (last_useitem = uncut_sapphire) {
+    ~mesbox("This sapphire must be cut before it's the right shape to be crafted onto the hilt.");
+    return;
+}
+if (last_useitem ! sapphire) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, sapphire) < 3) {
+    ~mesbox("You need three sapphires to properly do this job.");
+    ~mesbox("Perhaps you should run to the bank to get some more?");
+    return;
+}
+def_obj $axe = last_item;
+inv_del(inv, sapphire, 3);
+inv_del(inv, $axe, 1);
+inv_add(inv, $result, 1);
+%giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_sapphired);
+if ($result = dwarf_battleaxe_new) {
+    %giantdwarf_player_had_completely_fixed_axe_at_least_once = 1;
+}
+~mesbox("You take three of your sapphires and start your work...");
+if ($result = dwarf_battleaxe_new) {
+    ~mesbox("Excellent, you've restored the battleaxe to its former glory! You'd better bring it to Blasidar the sculptor now.");
+}
+
+[opheld1,dwarf_battleaxe_old]
+@giantdwarf_axe_wield;
+[opheld1,dwarf_battleaxe_sharpened]
+@giantdwarf_axe_wield;
+[opheld1,dwarf_battleaxe_sapphires]
+@giantdwarf_axe_wield;
+[opheld1,dwarf_battleaxe_new]
+~chatplayer("<p,neutral>I went through all this trouble to restore this axe, I'm not going to ruin it now by wielding it and accidentally smashing it to pieces. I'd better take it to the sculptor.");
+
+[label,giantdwarf_axe_wield]
+~chatplayer("<p,neutral>I should be very careful with this battleaxe, it's almost a museum piece! I don't want to damage it by wielding it.");
+
+// A second axe stays on the ground.
+[opobj3,dwarf_battleaxe_old]
+@giantdwarf_axe_take;
+[opobj3,dwarf_battleaxe_sharpened]
+@giantdwarf_axe_take;
+[opobj3,dwarf_battleaxe_sapphires]
+@giantdwarf_axe_take;
+[opobj3,dwarf_battleaxe_new]
+@giantdwarf_axe_take;
+
+[label,giantdwarf_axe_take]
+if (~giantdwarf_has_axe = true) {
+    mes("You already have King Alvis' axe. You're not sure what that axe is for, but you don't need it.");
+    return;
+}
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+p_delay(0);
+anim(human_pickuptable, 0);
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+
+// Thurgo while the axe is wanted: thurgo.rs2 jumps here.
+[proc,giantdwarf_thurgo_wanted]()(boolean)
+if (%giantdwarf_quest ! ^giantdwarf_errands | testbit(%giantdwarf_model_state, 2) = true | testbit(%giantdwarf_clothes, ^giantdwarf_axe_entrusted) = false) {
+    return(false);
+}
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened) = false) {
+    return(true);
+}
+if (~giantdwarf_has_axe = true) {
+    return(false);
+}
+return(true);
+
+[label,giantdwarf_thurgo]
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened) = true) {
+    ~chatplayer("<p,neutral>Err, Thurgo..?");
+    ~chatnpc("<p,neutral>Yes, <displayname>?");
+    ~chatplayer("<p,neutral>I've lost that axe you repaired for me. Have you seen it anywhere?");
+    ~chatnpc("<p,neutral>I did find something washed up on the beach, I think it might be the axe I repaired for you, yes.");
+    ~chatplayer("<p,neutral>Thanks!");
+    if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_sapphired) = true) {
+        ~giantdwarf_give_axe(dwarf_battleaxe_new);
+    } else {
+        ~giantdwarf_give_axe(dwarf_battleaxe_sharpened);
+    }
+    return;
+}
+// The pie: the Knight's Sword's, or one handed over for this.
+def_boolean $friend = false;
+if (%squire = ^squire_complete | %giantdwarf_pie_given = 1) {
+    $friend = true;
+}
+def_int $option = 1;
+// The pie is offered once Reldo has told of it; "Something else." is 2011's Thurgo menu.
+if ($friend = false & testbit(%giantdwarf_clothes, ^giantdwarf_axe_reldo) = true) {
+    $option = ~p_choice4("Hello. Are you an Imcando dwarf?", 1, "Would you like some redberry pie?", 2, "Can you help me with this ancient axe?", 3, "Something else.", 4);
+} else {
+    $option = ~p_choice3("Hello. Are you an Imcando dwarf?", 1, "Can you help me with this ancient axe?", 3, "Something else.", 4);
+}
+if ($option = 4) {
+    @thurgo_talk;
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Hello. Are you an Imcando dwarf?");
+    ~chatnpc("<p,neutral>Maybe. Who wants to know?");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Would you like some redberry pie?");
+    if (inv_total(inv, redberry_pie) = 0) {
+        // No source found: what follows without a pie.
+        return;
+    }
+    ~mesbox("You see Thurgo's eyes light up.");
+    ~chatnpc("<p,neutral>I'd never say no to a redberry pie! They're GREAT stuff!");
+    ~mesbox("You hand over the pie. Thurgo eats the pie. Thurgo pats his stomach.");
+    inv_del(inv, redberry_pie, 1);
+    %giantdwarf_pie_given = 1;
+    ~chatnpc("<p,neutral>By Guthix! THAT was a good pie! Anyone who makes pie like THAT has got to be alright!");
+    return;
+}
+~chatplayer("<p,neutral>Can you help me with this ancient axe?");
+if (inv_total(inv, dwarf_battleaxe_old) = 0 & inv_total(inv, dwarf_battleaxe_sapphires) = 0) {
+    ~chatnpc("<p,neutral>What axe?");
+    ~chatplayer("<p,neutral>Err, never mind.");
+    return;
+}
+if ($friend = false) {
+    ~chatnpc("<p,neutral>No. I don't do that anymore. I'm getting old.");
+    return;
+}
+if (testbit(%giantdwarf_clothes, ^giantdwarf_axe_bar_asked) = false) {
+    ~chatnpc("<p,neutral>You make excellent redberry pies, <displayname>, so how can I refuse? Let me see what's wrong with it then.");
+    ~chatplayer("<p,neutral>Here... the blade of this axe has become extremely dull and brittle. I need it restored to its former glory.");
+    ~chatnpc("<p,neutral>Its former glory eh? May I ask where exactly you got this axe from?");
+    ~chatplayer("<p,neutral>It was given to me by someone in Keldagrim. I prefer not to say any more than that.");
+    ~chatnpc("<p,neutral>Ah, Keldagrim. We have not been there for a long time.");
+    ~chatplayer("<p,neutral>We?");
+    ~chatnpc("<p,neutral>Never mind. Hand me the axe and I'll fix it right up for you.");
+    if (%squire = ^squire_complete) {
+        ~chatplayer("<p,neutral>You don't want any blurite this time?");
+        ~chatnpc("<p,neutral>Oh no, blurite is not appropriate here. No no, this is going to be a very delicate piece of work, requiring only a small amount in the way of raw materials. Can you get me one bar of iron? Then I'll be able to start my work on this.");
+    } else {
+        ~chatplayer("<p,neutral>Will you need any materials?");
+        ~chatnpc("<p,neutral>Can you get me one bar of iron? Then I'll be able to start my work on this.");
+    }
+    %giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_bar_asked);
+    if (inv_total(inv, iron_bar) = 0) {
+        return;
+    }
+} else {
+    ~chatnpc("<p,neutral>Did you get me a bar of iron?");
+    if (inv_total(inv, iron_bar) = 0) {
+        ~chatplayer("<p,neutral>No, not yet.");
+        ~chatnpc("<p,neutral>Better go get one then, huh?");
+        return;
+    }
+}
+~chatplayer("<p,neutral>I've got one right here.");
+~chatnpc("<p,neutral>Good, good! Hand me the axe and I'll get to work.");
+inv_del(inv, iron_bar, 1);
+def_obj $result = dwarf_battleaxe_sharpened;
+if (inv_total(inv, dwarf_battleaxe_sapphires) > 0) {
+    $result = dwarf_battleaxe_new;
+    inv_del(inv, dwarf_battleaxe_sapphires, 1);
+    %giantdwarf_player_had_completely_fixed_axe_at_least_once = 1;
+} else {
+    inv_del(inv, dwarf_battleaxe_old, 1);
+}
+inv_add(inv, $result, 1);
+%giantdwarf_clothes = setbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened);
+if_close;
+~giantdwarf_fade_out;
+~giantdwarf_fade_in;
+if ($result = dwarf_battleaxe_new) {
+    ~chatnpc("<p,neutral>Here you go, <displayname>, good as new.");
+    ~chatplayer("<p,neutral>Thanks for your help Thurgo!");
+    ~mesbox("You have restored the axe to its former glory! You should return to Blasidar in Keldagrim now, do you wish to return at once?");
+} else {
+    ~chatnpc("<p,neutral>Here's your axe, <displayname>. It looks like there's some damage to the hilt as well, probably some sapphires that are missing. But I'm sure you can take care of that little problem yourself.");
+    ~chatplayer("<p,neutral>Thanks for your help Thurgo!");
+    ~mesbox("You are well on your way to restoring the axe. Do you wish to return to Keldagrim now?");
+}
+def_int $back = ~p_choice2("Return to Keldagrim immediately.", 1, "Explore the area before returning.", 2);
+if ($back = 1) {
+    if_close;
+    ~giantdwarf_fade_out;
+    p_telejump(^giantdwarf_city_landing);
+    ~giantdwarf_fade_in;
+}

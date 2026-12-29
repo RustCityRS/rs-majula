@@ -64,7 +64,7 @@ while ($int3 < $int2) {
     cc_create(friends2:com_2, ^iftype_text, $int10);
     cc_setsize($int5, 14, ^setsize_abs, ^setsize_abs);
     cc_setposition(0, $int11, ^setpos_abs_left, ^setpos_abs_top);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settextfont(friendslist_font);
     cc_settextshadow(true);
     cc_setopbase("<col=ffffff><$string0>");
@@ -126,13 +126,13 @@ while ($int3 < $int2) {
     cc_settextfont(friendslist_font);
     if ($int9 = 0) {
         $string0 = "Offline";
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     } else {
         $string0 = friend_getworldname($int3);
         if ($int9 = map_world) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xffff00);
+            cc_setcolour(^yellow);
         }
     }
     $string1 = $string0;

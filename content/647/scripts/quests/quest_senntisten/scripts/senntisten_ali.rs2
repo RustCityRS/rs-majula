@@ -1,6 +1,9 @@
 // Ali the Wise starts the quest (rs-majula-spec 647/quests/senntisten.toml; dialogue: runescape.wiki
 // Transcript:The_Temple_at_Senntisten oldid=8364301, 2013-07-04). The transcript is a 2013 text.
-[opnpc1,mah1_ali_the_wise_multi]
+// He is in his den in Nardah by then: the cache shows the den's Ali once The Tale of the Muspah is
+// done, and his trigger, with the order of the three quests' talks, is The Curse of Arrav's
+// (quest_curse_of_arrav/scripts/curse_of_arrav_ali.rs2).
+[label,senntisten_ali]
 // The 50 Prayer and quest requirements (spec fact wiki-requirements) are not enforced: no source
 // gives what Ali says to a player who lacks them.
 if (%mah4_main >= ^senntisten_started) {

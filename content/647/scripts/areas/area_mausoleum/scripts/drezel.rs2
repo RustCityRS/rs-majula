@@ -1,5 +1,8 @@
 // 289's areas/area_mausoleum/scripts/drezel.rs2, line for line.
 [opnpc1,drezel]
+if (%myreque_2_quest >= ^myreque2_ivan_at_temple & %myreque_2_quest < ^myreque2_complete) {
+    @myreque2_drezel;
+}
 if (%priestperil = ^priestperil_meet_in_mausoleum) {
     @priestperil_drezel_meet_in_mausoleum;
 } else if (%priestperil = ^priestperil_begin_bring_essence) {

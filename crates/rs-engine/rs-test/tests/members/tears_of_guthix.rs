@@ -449,6 +449,11 @@ fn creature_within(engine: &mut Engine, client: &mut HarnessClient, from: u16, t
 fn ride(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
     stand_at_edge(engine, client, !south);
     give(engine, client, 0, "tog_sapphire_lantern_lit");
+    board(engine, client, south)
+}
+
+/// [`ride`] from where the player stands, with the lit lantern in slot 0.
+fn board(engine: &mut Engine, client: &mut HarnessClient, south: bool) -> usize {
     let mut nid = creature_within(engine, client, 0, 7);
     client.op_npc_t(nid, BACKPACK, 0, tid(engine, "obj", "tog_sapphire_lantern_lit"));
     let carrier = tid(engine, "npc", "tog_light_creature_carrying");
@@ -628,5 +633,153 @@ fn the_bowl_completes_the_quest_for_a_quest_point_and_crafting_xp() {
         assert_eq!(held(engine, &client, "tog_bowl"), 0);
         let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;
         assert_eq!(gained, 10000, "1,000 Crafting xp (tenths)");
+    });
+}
+
+/// Ticks until the player is on `to` at `level`, at most `limit`.
+fn arrive(engine: &mut Engine, client: &mut HarnessClient, level: u8, to: (u16, u16), limit: usize) {
+    for _ in 0..limit {
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        if (c.x(), c.z()) == to && c.y() == level {
+            settle(engine, client, 2);
+            return;
+        }
+        engine.tick();
+        client.packets();
+    }
+    panic!("never at {to:?},{level}: at {:?}", engine.harness_player(client.pid).unwrap().pathing.coord);
+}
+
+/// Clicks the floor and walks there: never more than two tiles in a tick.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
+    client.move_gameclick(to.0, to.1);
+    let mut before = coord(engine, client);
+    for tick in 0..100 {
+        engine.tick();
+        client.packets();
+        let now = coord(engine, client);
+        assert!(now.0.abs_diff(before.0).max(now.1.abs_diff(before.1)) <= 2, "walked: {before:?} to {now:?}");
+        if now == to {
+            settle(engine, client, 2);
+            return;
+        }
+        // A click in the tick the last action ends may be lost: click again.
+        if now == before && tick % 5 == 4 {
+            client.move_gameclick(to.0, to.1);
+        }
+        before = now;
+    }
+    panic!("never walked to {to:?}: at {:?}", coord(engine, client));
+}
+
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, at: (u16, u16)) {
+    let id = tid(engine, "loc", name);
+    client.op_loc(1, at.0, at.1, id);
+}
+
+/// The surface tunnel's entrance and the tile in front of it.
+const ENTRANCE: (u16, u16) = (3225, 9540);
+const SURFACE: (u16, u16) = (3226, 9542);
+/// Juna's cave: the tunnel back and the tile below it.
+const CAVE_TUNNEL: (u16, u16) = (3218, 9533);
+const CAVE: (u16, u16) = (3219, 9532);
+
+fn enter_from_surface(engine: &mut Engine, client: &mut HarnessClient) {
+    click_loc(engine, client, "di2_goblin_cave_wall_cave_down_entrance", ENTRANCE);
+    arrive(engine, client, 2, CAVE, 20);
+}
+
+/// From west of the rocks to Juna's side, or back.
+fn climb_north_rocks(engine: &mut Engine, client: &mut HarnessClient, east: bool) {
+    walk(engine, client, if east { (3239, 9524) } else { (3241, 9524) });
+    click_loc(engine, client, "tog_climbing_rocks_up", (3240, 9524));
+    arrive(engine, client, 2, if east { (3241, 9524) } else { (3239, 9524) }, 20);
+}
+
+fn walk_to_juna_and_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    walk(engine, client, (3250, 9516));
+    click_loc(engine, client, "tog_juna", JUNA);
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    settle(engine, client, 10);
+    t
+}
+
+fn surface_login(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, 0);
+    engine.harness_telejump(client.pid, SURFACE.0, 0, SURFACE.1);
+    settle(engine, &mut client, 3);
+    client
+}
+
+#[test]
+fn the_tunnels_lead_into_junas_cave_and_back_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = surface_login(engine, "tog_tunneller");
+        enter_from_surface(engine, &mut client);
+        click_loc(engine, &mut client, "tog_cave_up", CAVE_TUNNEL);
+        arrive(engine, &mut client, 0, SURFACE, 20);
+    });
+}
+
+#[test]
+fn the_north_climbing_rocks_go_both_ways() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = surface_login(engine, "tog_scrambler");
+        enter_from_surface(engine, &mut client);
+        climb_north_rocks(engine, &mut client, true);
+        climb_north_rocks(engine, &mut client, false);
+    });
+}
+
+#[test]
+fn the_quest_plays_through_on_foot_from_the_surface_tunnel_to_the_reward() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = surface_login(engine, "tog_walker");
+        for (slot, name) in ["bullseye_lantern_unlit", "tinderbox", "sapphire", "chisel", "bronze_pickaxe"]
+            .iter()
+            .enumerate()
+        {
+            give(engine, &client, slot as u16, name);
+        }
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
+        item_on_item(engine, &mut client, (2, "sapphire"), (0, "bullseye_lantern_unlit"));
+        item_on_item(engine, &mut client, (1, "tinderbox"), (0, "tog_sapphire_lantern_unlit"));
+        assert_eq!(held(engine, &client, "tog_sapphire_lantern_lit"), 1, "lantern lit");
+
+        enter_from_surface(engine, &mut client);
+        climb_north_rocks(engine, &mut client, true);
+        walk_to_juna_and_talk(engine, &mut client, &["Okay..."]);
+        assert_eq!(stage(engine, &client), 1, "started");
+
+        climb_north_rocks(engine, &mut client, false);
+        walk(engine, &mut client, (3226, 9526));
+        board(engine, &mut client, true);
+
+        walk(engine, &mut client, (3222, 9499));
+        click_loc(engine, &mut client, "tog_blue_stone_rocks1", (3221, 9499));
+        settle(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "tog_stone"), 1, "stone mined");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let stone = tid(engine, "obj", "tog_stone");
+        let slot = (0..28u16)
+            .find(|&s| {
+                engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap().get(s).is_some_and(|o| o.obj == stone)
+            })
+            .expect("the stone's slot");
+        item_on_item(engine, &mut client, (3, "chisel"), (slot, "tog_stone"));
+        assert_eq!(held(engine, &client, "tog_bowl"), 1, "bowl made");
+
+        walk(engine, &mut client, (3224, 9505));
+        board(engine, &mut client, false);
+
+        climb_north_rocks(engine, &mut client, true);
+        walk_to_juna_and_talk(engine, &mut client, &[]);
+        assert_eq!(stage(engine, &client), 2, "complete");
+        assert_eq!(held(engine, &client, "tog_bowl"), 0);
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp, 10000);
     });
 }

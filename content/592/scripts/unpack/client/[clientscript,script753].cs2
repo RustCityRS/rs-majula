@@ -3,9 +3,9 @@
 if (%lore_animal_hunger_percent ! 101) {
     if_settext(lore_stats_side:hunger, "<tostring(%lore_animal_hunger_percent)>%");
     if (%lore_animal_hunger_percent > 74) {
-        if_setcolour(lore_stats_side:hunger, 0xff0000);
+        if_setcolour(lore_stats_side:hunger, ^red);
     } else {
-        if_setcolour(lore_stats_side:hunger, 0xffffff);
+        if_setcolour(lore_stats_side:hunger, ^white);
     }
 } else {
     if_settext(lore_stats_side:hunger, "NA");

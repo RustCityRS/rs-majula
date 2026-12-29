@@ -1,17 +1,18 @@
 // Animal Magnetism: Alice (npc farming_shopkeeper_4) and her husband (anma_ghost_farmer_multi).
 // Lines: Transcript:Animal_Magnetism (RuneScape Wiki, revision 33416290, Wayback 2020-11-25).
-// Alice's three non-quest options (What are you selling? / Farming advice / I'm okay) are not
-// built: the transcript gives them only as "(Non-quest dialogue)" and Farming is not built.
+// Alice's three non-quest options are her shop's (skill_farming/scripts/farming_shopkeepers.rs2).
 [opnpc1,farming_shopkeeper_4]
 if (%anma_main < ^anma_started | %anma_main >= ^anma_chickens_for_sale) {
-    ~chatnpc("<p,happy>Hello. How can I help you?");
-    ~chatplayer("<p,neutral>I'm okay, thank you.");
-    return;
+    @farming_alice_talk;
 }
 ~chatnpc("<p,happy>Hello. How can I help you?");
-switch_int (~p_choice2("I'm here about a quest.", 1, "I'm okay, thank you.", 2)) {
+switch_int (~p_choice4("I'm here about a quest.", 1, "What are you selling?", 2, "Can you give me any farming advice?", 3, "I'm okay, thank you.", 4)) {
     case 1 : @anma_alice_quest;
-    case 2 : ~chatplayer("<p,neutral>I'm okay, thank you.");
+    case 2 : ~openshop_activenpc;
+    case 3 :
+        ~chatplayer("<p,quiz>Can you give me any farming advice?");
+        ~chatnpc("<p,neutral>Yes - ask a gardener.");
+    case 4 : ~chatplayer("<p,neutral>I'm okay, thank you.");
 }
 
 [label,anma_alice_quest]

@@ -5,7 +5,7 @@ def_component $component3 = enum(int, component, enum_1551, 0);
 cc_deleteall($component2);
 cc_deleteall($component3);
 cc_create($component0, ^iftype_text, 0);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_settextfont(p12_full);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
@@ -30,7 +30,7 @@ def_chatphrase $chatphrase9 = null;
 def_int $int10 = 0;
 while ($int5 < $int4) {
     cc_create($component2, ^iftype_text, $int6);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextfont(p12_full);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     $chatphrase9 = chatphrase_getautoresponse($chatphrase1, $int5);

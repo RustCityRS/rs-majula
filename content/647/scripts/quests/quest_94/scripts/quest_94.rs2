@@ -92,7 +92,7 @@ mes("You're unable to open the locked hatch.");
 if (last_useitem = elemental_workshop_2_key & %elemental_quest_2_main ! 0) {
     inv_del(inv, elemental_workshop_2_key, 1);
     %elemental_quest_2_hatch = 1;
-    mes("The key fits the lock in the hatch perfectly.");
+    ~objbox(elemental_workshop_2_key, "The key fits the lock in the hatch perfectly.", 250, 0, 0);
     return;
 }
 mes("Nothing interesting happens.");
@@ -100,7 +100,8 @@ mes("Nothing interesting happens.");
 // The second workshop's stairs, as the 647 map places them: the hatch comes down beside the
 // stairs on the main floor (level 2), the stairwell there goes down to the extractor room (level
 // 0), and the gantry stairs go up to the walkway that reaches the broken piping (level 3).
-// The arrival tiles are read off the map; no source gives them.
+// The arrival tiles are read off the map; no source gives them, except the stairwell's two (the
+// 2011 minimap of the play-test on PR #380: down to 1947,5159, back up to 1950,5158).
 [oploc1,elem2_stairs_door_open]
 p_teleport(2_30_80_33_33);
 
@@ -108,10 +109,10 @@ p_teleport(2_30_80_33_33);
 p_teleport(0_42_154_31_33);
 
 [oploc1,elem2_stairs_door_open_no_hatch]
-p_teleport(0_30_80_28_41);
+p_teleport(0_30_80_27_39);
 
 [oploc1,elem2_stairs2]
-p_teleport(2_30_80_28_37);
+p_teleport(2_30_80_30_38);
 
 [oploc1,elem_gantry_stairs]
 if (loc_coord = 2_30_80_29_29) {
