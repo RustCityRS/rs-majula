@@ -734,7 +734,7 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
         .get(&inv)
         .unwrap();
     (0..28u16)
-        .find(|&s| inv.get(s).is_some_and(|item| item.obj == o.g2()))
+        .find(|&s| inv.get(s).is_some_and(|item| item.obj == o))
         .unwrap_or_else(|| panic!("{name} is carried"))
 }
 
