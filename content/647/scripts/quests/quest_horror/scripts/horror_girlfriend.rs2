@@ -87,7 +87,7 @@ switch_int(%horrorquest) {
 
 [label,larrissa_ok]
 %horrorquest = ^horror_started;
-~send_quest_progress(questlist:horror, %horrorquest, ^horror_complete);
+~send_quest_progress(^questlist_horror, %horrorquest, ^horror_complete);
 ~chatplayer("<p,neutral>Okay, I'll help!");
 ~chatnpc("<p,neutral>OH! THANK YOU SO MUCH! I know my darling would never have left with the lighthouse lights off and without even telling me where he's gone!");
 @multi3("Where is your cousin?", larrissa_cousin, "How can I fix the bridge?", larrissa_bridge, "I'll see what I can do", larrissa_cando);

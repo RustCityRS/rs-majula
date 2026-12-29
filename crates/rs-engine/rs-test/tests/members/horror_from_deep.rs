@@ -387,14 +387,6 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        // TEMPORARY: where a panic came from; the gate's summary drops it.
-        std::panic::set_hook(Box::new(|info| {
-            let trace = std::backtrace::Backtrace::force_capture();
-            let _ = std::fs::write(
-                std::env::temp_dir().join("horror-panic.txt"),
-                format!("{info}\n{trace}"),
-            );
-        }));
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
@@ -559,7 +551,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
             &mut client,
             1,
             "horror_lighthouse_spiralstairs_top",
-            (2506, 3641),
+            (2442, 4600),
             &[],
         );
         op_loc(
@@ -632,5 +624,20 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         assert_eq!(held(engine, &client, "horror_casket"), 1, "the casket");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
+/// The quest's progress and the god books claimed are varbits of these; a save
+/// keeps only perm varps.
+#[test]
+fn horrors_varps_are_saved() {
+    runner::on_loaded_engine(|engine| {
+        for name in ["deephorror", "godbook_multi"] {
+            let varp = engine.cache.varps.get_by_debugname(name).unwrap();
+            assert!(
+                varp.scope == rs_pack::cache::varp::VarPlayerScope::Perm,
+                "{name} is saved"
+            );
+        }
     });
 }
