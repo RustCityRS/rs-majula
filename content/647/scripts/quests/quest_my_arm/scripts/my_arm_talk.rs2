@@ -118,7 +118,7 @@ inv_del(inv, myarm_lump, 1);
 ~chatplayer("<p,angry>So are you.");
 ~my_arm_say("<p,neutral>... but it smelling like goutweed.");
 ~my_arm_set(^my_arm_lump_eaten);
-~mesbox("My Arm eats the goutweedy lump.");
+~mesbox("My Arm has eaten the goutweedy lump.");
 ~chatplayer("<p,shock>You ate it!");
 ~my_arm_say("<p,happy>Yep, it tasting like goutweed too.");
 ~chatplayer("<p,quiz>So what are you going to do now?");
@@ -163,7 +163,6 @@ if (inv_total(inv, feud_camel_pooh_bucket) > 0) {
 [proc,my_arm_give_book]
 if (~my_arm_has_item(myarm_book) = false) {
     inv_add(inv, myarm_book, 1);
-    ~objbox(myarm_book, "My Arm gives you a farming manual.", 200, 0, calc(^objbox_height / 4));
 }
 
 [label,my_arm_talk_book_unread]
@@ -260,7 +259,6 @@ if (%myarm_shipchat = 1) {
 ~my_arm_say("<p,neutral>You take far too long chattin' with Murcaily. My Arm come in to hurry things up.");
 ~chatplayer("<p,shock>You could have really damaged their village!");
 ~my_arm_say("<p,happy>Silly humans got such flimsy homes. One good thump an' der walls come down.");
-~chatplayer("<p,angry>If you ever come to my house, I'm not letting you into it.");
 ~my_arm_say("<p,quiz>Anyway, you got da goutweedy stuff, right?");
 ~chatplayer("<p,neutral>Yes, I've got plenty of hardy gout tubers.");
 ~my_arm_say("<p,neutral>Right. Let's get back to da ship an' go back to Ardougne. My Arm fink you need to go to da bank.");
@@ -272,7 +270,6 @@ if (%myarm_shipchat = 1) {
 ~my_arm_say("<p,neutral>It pretty BIG. You might wanna get some food an' stuff.");
 ~chatplayer("<p,quiz>Are we talking bigger than... a pigeon?");
 ~my_arm_say("<p,neutral>How 'bout we just go back to Ardougne so you can get your fightin' stuff...");
-~mesbox("The player and My Arm take the boat back to Ardougne.");
 ~my_arm_return_boat;
 
 // The Ardougne end of the trip back: My Arm is on the quay (myarm_multi_ardougne shows him at 220).

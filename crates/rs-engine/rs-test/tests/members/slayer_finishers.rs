@@ -132,6 +132,10 @@ fn beat_down(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> Vec<S
     set_hp(engine, nid, 5);
     client.op_npc(2, nid);
     let said = ticks(engine, client, 40);
+    // The blow that beats it down leaves 0 until the tick after, when the script holds it at 1.
+    if hp(engine, nid) == 0 {
+        ticks(engine, client, 1);
+    }
     assert!(!dead(engine, nid), "beaten to death without the finisher");
     assert_eq!(hp(engine, nid), 1);
     said

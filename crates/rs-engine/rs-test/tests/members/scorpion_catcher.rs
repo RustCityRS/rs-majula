@@ -15,11 +15,11 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
 use rs_ver::TypeId;
-use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -124,27 +124,12 @@ fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
 
 /// Stands the player on a tile beside the npc with no wall between them.
 fn stand_by(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Nid {
-    let (nid, x, z, level) = npcs(engine, npc)
+    let (nid, ..) = npcs(engine, npc)
         .into_iter()
         .next()
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    let at = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| {
-            (
-                x.wrapping_add_signed(dx as i16),
-                z.wrapping_add_signed(dz as i16),
-                dx,
-                dz,
-            )
-        })
-        .find(|&(ax, az, dx, dz)| {
-            walkable(ax, level, az)
-                && rsmod::can_travel(level, ax, az, -dx, -dz, 1, 0, CollisionType::Normal)
-        })
-        .map(|(ax, az, ..)| (ax, az))
-        .unwrap_or_else(|| panic!("a tile beside {npc}"));
-    tele(engine, client, at, level);
+    world::meet(engine, client.pid, nid);
+    settle(engine, client, 2);
     nid
 }
 
@@ -524,7 +509,10 @@ fn the_false_wall_and_the_first_scorpion() {
 
         // Picked up by hand, it stings for 30 life points.
         let scorpion = stand_by(engine, &mut client, "questscorpiona");
-        let before = life_points(engine, &client);
+        // 30 over full, so they end full: below it one comes back every ten ticks, and in the
+        // tick of the sting it would hide one of the 30.
+        let before = life_points(engine, &client) + 30;
+        life::set(engine.harness_player_mut(client.pid).unwrap(), before);
         talk_to(&mut client, scorpion);
         let mut said = Vec::new();
         let mut sting = 0;

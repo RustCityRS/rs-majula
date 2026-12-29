@@ -21,6 +21,8 @@ if (%soulbane_prog ! ^souls_bane_tolna_defeated) {
     return;
 }
 %soulbane_prog = ^souls_bane_complete;
+// Launa and her husband are gone after the quest (wiki 4292249, 4292159).
+%soulbane_launa_pres = 1;
 inv_add(inv, coins, 500);
 stat_advance(defence, 5000);
 stat_advance(hitpoints, 5000);
@@ -37,6 +39,7 @@ if_settext(questscroll_ver3:quest_reward5_ver3, split_get(0, 4));
 
 // The Dungeon of Tolna's creatures (spawns n51_153): wiki 517232, "None of the creatures in
 // the rooms drop items", so they die without the default bones.
+// The entrance rat (angry_giant_rat_4940) is the exception: its bones are its default drop (wiki 4106431).
 [ai_queue3,soulbane_less_beast3]
 gosub(npc_death);
 
@@ -58,5 +61,3 @@ gosub(npc_death);
 [ai_queue3,angry_giant_rat_3662]
 gosub(npc_death);
 
-[ai_queue3,angry_giant_rat_4940]
-gosub(npc_death);
