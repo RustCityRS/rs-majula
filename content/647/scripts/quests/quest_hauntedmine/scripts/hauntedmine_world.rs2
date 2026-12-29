@@ -119,8 +119,17 @@ if (%hauntedmine ! ^hauntedmine_boss_dead) {
 inv_add(inv, hauntedmine_reward_key, 1);
 mes("You take the key. It doesn't resist anymore.");
 
+// As 289's: the line in a box, the quest step, and the ghost's own death. YGoGqlfEvvs (2010-07-10,
+// 1:28-1:30): the box opens at the last hit and the ghost sinks away.
 [ai_queue3,hauntedmine_boss_ghost]
+if (finduid(%npc_attacking_uid) = true) {
+    if_close;
+    queue(hauntedmine_boss_death, 0, 0);
+}
+gosub(npc_death);
+
+[queue,hauntedmine_boss_death]
 if (%hauntedmine = ^hauntedmine_started) {
     %hauntedmine = ^hauntedmine_boss_dead;
 }
-mes("As you make the killing strike, the machinery within the room falls silent.");
+~mesbox("As you make the killing strike, the machinery within the room falls silent.");
