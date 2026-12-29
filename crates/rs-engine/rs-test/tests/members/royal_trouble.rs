@@ -12,6 +12,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
 use rs_test::runner;
 use rs_test::names::BACKPACK;
 use rs_test::talk::{converse, talk_to};
@@ -422,12 +423,18 @@ fn the_quest_plays_from_start_to_reward() {
         });
         let snake = npc_nid(engine, "royal_sea_snake_mother_smaller");
         let mut fell = None;
+        let mut snake_life = 0;
         for tick in 0..480 {
             let alive = engine.npc_list.npcs.iter().flatten().find(|n| n.npc.uid.nid() == snake);
             let Some(n) = alive else { break };
             let p = n.npc.pathing.coord;
             fell = Some((p.y(), p.x(), p.z()));
+            snake_life = n.npc.stats.levels[NpcStat::Hitpoints as usize];
             if tick % 20 == 0 {
+                // Stands in for food: unarmed, the fight outlasts one bar of life points.
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                let bit0 = player.vars.get(1240).as_int() & 1;
+                player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
                 client.op_npc(2, snake);
             }
             engine.tick();
@@ -437,7 +444,7 @@ fn the_quest_plays_from_start_to_reward() {
         settle(engine, c, 5);
         assert!(
             !engine.npc_list.npcs.iter().flatten().any(|n| n.npc.uid.nid() == snake),
-            "the snake fell: at {fell:?}, player at {:?}, life {}",
+            "the snake fell: at {fell:?} with {snake_life}, player at {:?}, life {}",
             engine.harness_player(c.pid).unwrap().pathing.coord,
             engine.harness_player(c.pid).unwrap().vars.get(1240).as_int() >> 1,
         );
