@@ -16,10 +16,10 @@ if ($int2 = 1) {
         cc_setonmouseleave(null);
     }
     if (if_gethide(interface_1111:com_18) = true) {
-        ~clientscript_5063($component0, $obj1, 0);
+        ~clientscript_5063($component0, $obj1, false);
         if (cc_find($component0, calc($int3 + 1)) = true) {
-            cc_setonmouseover(clientscript_5061, event_com, $obj1, 1, 0, "Ii11");
-            cc_setonmouseleave(clientscript_5061, event_com, $obj1, 0, 0, "Ii11");
+            cc_setonmouseover(clientscript_5061, event_com, $obj1, true, false, "Ii11");
+            cc_setonmouseleave(clientscript_5061, event_com, $obj1, false, false, "Ii11");
         }
     } else {
         if (cc_find($component0, calc($int3 + 5)) = true) {
@@ -40,14 +40,14 @@ if ($int2 = 1) {
         }
     }
 } else {
-    ~clientscript_5062($component0, $obj1, 0);
-    ~clientscript_5063($component0, $obj1, 0);
+    ~clientscript_5062($component0, $obj1, false);
+    ~clientscript_5063($component0, $obj1, false);
     if (cc_find($component0, $int3) = true) {
-        cc_setonmouseover(clientscript_5060, event_com, $obj1, 1, "Ii1");
-        cc_setonmouseleave(clientscript_5060, event_com, $obj1, 0, "Ii1");
+        cc_setonmouseover(clientscript_5060, event_com, $obj1, true, "Ii1");
+        cc_setonmouseleave(clientscript_5060, event_com, $obj1, false, "Ii1");
     }
     if (cc_find($component0, calc($int3 + 1)) = true) {
-        cc_setonmouseover(clientscript_5061, event_com, $obj1, 1, 1, "Ii11");
-        cc_setonmouseleave(clientscript_5061, event_com, $obj1, 0, 1, "Ii11");
+        cc_setonmouseover(clientscript_5061, event_com, $obj1, true, true, "Ii11");
+        cc_setonmouseleave(clientscript_5061, event_com, $obj1, false, true, "Ii11");
     }
 }

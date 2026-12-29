@@ -15,7 +15,7 @@ cc_create($component1, ^iftype_rectangle, 0);
 cc_setposition(5, $int14, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(180, $int13, ^setsize_abs, ^setsize_abs);
 cc_setfill(true);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_settrans(42);
 cc_create($component1, ^iftype_rectangle, 1);
 cc_setposition(6, calc($int14 + 1), ^setpos_abs_left, ^setpos_abs_top);
@@ -65,9 +65,9 @@ if ($obj3 ! null) {
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     cc_settextfont(p11_full);
     if (~magic_runecount($obj3) >= $int4) {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     } else {
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     }
     cc_settextshadow(false);
     cc_settext("<~magic_tostring(~magic_runecount($obj3))>/<tostring($int4)>");
@@ -83,9 +83,9 @@ if ($obj5 ! null) {
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     cc_settextfont(p11_full);
     if (~magic_runecount($obj5) >= $int6) {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     } else {
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     }
     cc_settextshadow(false);
     cc_settext("<~magic_tostring(~magic_runecount($obj5))>/<tostring($int6)>");
@@ -101,9 +101,9 @@ if ($obj7 ! null) {
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     cc_settextfont(p11_full);
     if (~magic_runecount($obj7) >= $int8) {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     } else {
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     }
     cc_settextshadow(false);
     cc_settext("<~magic_tostring(~magic_runecount($obj7))>/<tostring($int8)>");
@@ -119,9 +119,9 @@ if ($obj9 ! null) {
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     cc_settextfont(p11_full);
     if (~magic_runecount($obj9) >= $int10) {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     } else {
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     }
     cc_settextshadow(false);
     cc_settext("<~magic_tostring(~magic_runecount($obj9))>/<tostring($int10)>");

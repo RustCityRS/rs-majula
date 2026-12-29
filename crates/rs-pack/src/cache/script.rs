@@ -1,5 +1,5 @@
 use rs_io::Packet;
-use runec::opcodes::{PUSH_CONSTANT_STRING, is_large_operand};
+use runec::opcodes::{PUSH_CONSTANT_STRING, is_large_operand, is_pair_operand};
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::fs;
 use std::path::Path;
@@ -212,6 +212,7 @@ pub struct Script {
     pub string_local_count: u16,
     pub opcodes: Box<[u16]>,
     pub int_operands: Box<[i32]>,
+    pub pairs: Box<[[i32; 2]]>,
     pub strings: Box<[Box<str>]>,
     pub switch_tables: Box<[FxHashMap<i32, i32>]>,
     pub info: ScriptInfo,
@@ -287,6 +288,7 @@ impl Script {
 
         let mut opcodes: Vec<u16> = vec![0; instructions];
         let mut int_operands: Vec<i32> = vec![0; instructions];
+        let mut pairs = Vec::new();
         let mut strings: Vec<Box<str>> = Vec::new();
 
         let mut pc: usize = 0;
@@ -296,6 +298,9 @@ impl Script {
             if code == PUSH_CONSTANT_STRING {
                 int_operands[pc] = strings.len() as i32;
                 strings.push(dat.gjstr(0).into_boxed_str());
+            } else if is_pair_operand(code) {
+                int_operands[pc] = pairs.len() as i32;
+                pairs.push([dat.g4s(), dat.g4s()]);
             } else if is_large_operand(code) {
                 int_operands[pc] = dat.g4s();
             } else {
@@ -314,6 +319,7 @@ impl Script {
             string_local_count,
             opcodes: opcodes.into_boxed_slice(),
             int_operands: int_operands.into_boxed_slice(),
+            pairs: pairs.into_boxed_slice(),
             strings: strings.into_boxed_slice(),
             switch_tables: switch_tables.into_boxed_slice(),
             info,

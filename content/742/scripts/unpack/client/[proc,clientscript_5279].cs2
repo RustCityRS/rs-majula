@@ -17,19 +17,19 @@ if_sethide(interface_388:com_200, $boolean1);
 if_sethide(interface_388:com_84, $boolean1);
 if ($boolean1 = true) {
     if_settext($component0, "Theatre Options");
-    if_setonop(interface_388:com_99, clientscript_5293, event_op, 1, 0, "ii1");
-    if_setonop(interface_388:com_112, clientscript_5293, event_op, 2, 0, "ii1");
-    if_setonop(interface_388:com_126, clientscript_5293, event_op, 3, 0, "ii1");
-    if_setonop(interface_388:com_140, clientscript_5293, event_op, 4, 0, "ii1");
-    if_setonop(interface_388:com_154, clientscript_5293, event_op, 5, 0, "ii1");
-    if_setonop(interface_388:com_168, clientscript_5293, event_op, 6, 0, "ii1");
-    if_setonop(interface_388:com_182, clientscript_5293, event_op, 7, 0, "ii1");
-    if_setonop(interface_388:com_196, clientscript_5293, event_op, 8, 0, "ii1");
-    if_setonop(interface_388:com_14, clientscript_5293, event_op, 1, 1, "ii1");
-    if_setonop(interface_388:com_27, clientscript_5293, event_op, 2, 1, "ii1");
-    if_setonop(interface_388:com_40, clientscript_5293, event_op, 3, 1, "ii1");
-    if_setonop(interface_388:com_53, clientscript_5293, event_op, 4, 1, "ii1");
-    if_setonop(interface_388:com_66, clientscript_5293, event_op, 5, 1, "ii1");
+    if_setonop(interface_388:com_99, "clientscript_5293(event_op, 1, false)");
+    if_setonop(interface_388:com_112, "clientscript_5293(event_op, 2, false)");
+    if_setonop(interface_388:com_126, "clientscript_5293(event_op, 3, false)");
+    if_setonop(interface_388:com_140, "clientscript_5293(event_op, 4, false)");
+    if_setonop(interface_388:com_154, "clientscript_5293(event_op, 5, false)");
+    if_setonop(interface_388:com_168, "clientscript_5293(event_op, 6, false)");
+    if_setonop(interface_388:com_182, "clientscript_5293(event_op, 7, false)");
+    if_setonop(interface_388:com_196, "clientscript_5293(event_op, 8, false)");
+    if_setonop(interface_388:com_14, "clientscript_5293(event_op, 1, true)");
+    if_setonop(interface_388:com_27, "clientscript_5293(event_op, 2, true)");
+    if_setonop(interface_388:com_40, "clientscript_5293(event_op, 3, true)");
+    if_setonop(interface_388:com_53, "clientscript_5293(event_op, 4, true)");
+    if_setonop(interface_388:com_66, "clientscript_5293(event_op, 5, true)");
 } else {
     if (%varplayerbit_9887 = 0 | %varplayerbit_9896 = 0) {
         if_settext($component0, "Waiting on technician to select options...");

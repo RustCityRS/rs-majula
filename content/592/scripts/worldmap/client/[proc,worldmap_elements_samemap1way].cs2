@@ -35,7 +35,7 @@ if (cc_find($component5, $int10) = true) {
     cc_create($component5, ^iftype_rectangle, $int10);
     cc_setposition(calc($int13 + 1), calc($int14 + 1), ^setpos_abs_centre, ^setpos_abs_centre);
     cc_setsize($int4, $int4, ^setsize_abs, ^setsize_abs);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_setfill(true);
 }
 def_int $int22 = 0;

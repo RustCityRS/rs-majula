@@ -35,7 +35,7 @@ if (cc_find($component2, $int0) = true) {
     cc_setposition($int29, $int28, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(180, $int27, ^setsize_abs, ^setsize_abs);
     cc_setfill(true);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settrans(42);
     cc_create($component1, ^iftype_rectangle, 1);
     cc_setposition(calc($int29 + 1), calc($int28 + 1), ^setpos_abs_left, ^setpos_abs_top);
@@ -84,9 +84,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj4) >= $int5) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring_pouch(~lore_itemcount($obj4))>/<tostring($int5)>");
@@ -102,9 +102,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj6) >= $int7) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj6))>/<tostring($int7)>");
@@ -120,9 +120,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj8) >= $int9) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj8))>/<tostring($int9)>");
@@ -138,9 +138,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj10) >= $int11) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj10))>/<tostring($int11)>");
@@ -156,9 +156,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj12) >= $int13) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj12))>/<tostring($int13)>");
@@ -174,9 +174,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj14) >= $int15) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj14))>/<tostring($int15)>");
@@ -192,9 +192,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj16) >= $int17) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj16))>/<tostring($int17)>");
@@ -210,9 +210,9 @@ if (cc_find($component2, $int0) = true) {
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
         cc_settextfont(p11_full);
         if (~lore_itemcount($obj18) >= $int19) {
-            cc_setcolour(0x00ff00);
+            cc_setcolour(^green);
         } else {
-            cc_setcolour(0xff0000);
+            cc_setcolour(^red);
         }
         cc_settextshadow(false);
         cc_settext("<~lore_tostring(~lore_itemcount($obj18))>/<tostring($int19)>");
