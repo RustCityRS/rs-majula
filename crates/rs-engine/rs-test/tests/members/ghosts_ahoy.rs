@@ -1644,6 +1644,60 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u16 {
 }
 
 /// Puts `n` separate copies of `obj` into the first free slots.
+/// Five bones ground, five buckets of slime, five worships and the disciple's 25 tokens.
+fn worship_five(engine: &mut Engine, c: &mut HarnessClient) {
+    let tokens = held(engine, c, "ectotoken");
+    supply(engine, c, "dragon_bones", 5);
+    supply(engine, c, "pot_empty", 5);
+    let filled = held(engine, c, "bucket_ectoplasm");
+    supply(engine, c, "bucket_empty", (5 - filled) as u16);
+    for _ in 0..8 {
+        if held(engine, c, "bucket_ectoplasm") == 5 {
+            break;
+        }
+        stand(engine, c, 0, (3683, 9888));
+        use_on_loc(
+            engine,
+            c,
+            "bucket_empty",
+            "ahoy_new_green_floor",
+            (3682, 9888),
+        );
+        settle(engine, c, 6);
+    }
+    stand(engine, c, 1, (3660, 3524));
+    for _ in 0..5 {
+        use_loc(engine, c, "ahoy_grinder_loader", 3660, 3525);
+        settle(engine, c, 20);
+    }
+    assert_eq!(held(engine, c, "pot_bonemeal_dragon"), 5, "ground");
+    stand(engine, c, 0, (3659, 3517));
+    for _ in 0..5 {
+        use_loc(engine, c, "ahoy_ectofuntus", 3658, 3518);
+    }
+    let want = npc_id(engine, "ahoy_disciple");
+    let (disciple, at) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0)
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()),
+            )
+        })
+        .expect("a disciple");
+    stand(engine, c, 0, (at.0 + 1, at.1));
+    c.op_npc(3, disciple);
+    converse(engine, c, &[], 30);
+    assert_eq!(held(engine, c, "ectotoken"), tokens + 25, "worshipped");
+    for junk in ["pot_empty", "bucket_empty", "bowl_empty"] {
+        discard(engine, c, junk);
+    }
+}
+
 /// Drops every one of `obj` from the backpack, as a player clearing junk does.
 fn discard(engine: &mut Engine, client: &HarnessClient, obj: &str) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
@@ -1851,56 +1905,15 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         settle(engine, c, 4);
         assert_eq!(held(engine, c, "ahoy_bedsheetgreen"), 1, "green sheet");
 
-        // Ecto-tokens: five bones ground, five buckets of slime, five worships.
-        supply(engine, c, "dragon_bones", 5);
-        supply(engine, c, "pot_empty", 5);
-        supply(engine, c, "bucket_empty", 4);
-        for _ in 0..5 {
-            if held(engine, c, "bucket_ectoplasm") == 5 {
-                break;
-            }
-            use_on_loc(
-                engine,
-                c,
-                "bucket_empty",
-                "ahoy_new_green_floor",
-                (3682, 9888),
-            );
-            settle(engine, c, 6);
-        }
-        stand(engine, c, 1, (3660, 3524));
-        for _ in 0..5 {
-            use_loc(engine, c, "ahoy_grinder_loader", 3660, 3525);
-            settle(engine, c, 20);
-        }
-        assert_eq!(held(engine, c, "pot_bonemeal_dragon"), 5, "ground");
-        stand(engine, c, 0, (3659, 3517));
-        for _ in 0..5 {
-            use_loc(engine, c, "ahoy_ectofuntus", 3658, 3518);
-        }
-        let want = npc_id(engine, "ahoy_disciple");
-        let (disciple, at) = engine
-            .npc_list
-            .npcs
-            .iter()
-            .flatten()
-            .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0)
-            .map(|n| {
-                (
-                    n.npc.uid.nid(),
-                    (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()),
-                )
-            })
-            .expect("a disciple");
-        stand(engine, c, 0, (at.0 + 1, at.1));
-        c.op_npc(3, disciple);
-        converse(engine, c, &[], 30);
-        assert_eq!(held(engine, c, "ectotoken"), 25, "tokens");
-        for junk in ["pot_empty", "bucket_empty", "bowl_empty"] {
-            discard(engine, c, junk);
-        }
+        // Ecto-tokens. Ten signatures cost up to 30 of them, so two trips.
+        worship_five(engine, c);
+        worship_five(engine, c);
+        assert_eq!(held(engine, c, "ectotoken"), 50, "tokens");
 
         // Ten signatures in the sheet.
+        // Back into the town: the sheet is only worn there.
+        let (_, at) = villager(engine, 0);
+        stand(engine, c, 0, (at.0 + 1, at.1));
         let sheet = obj_type(engine, "ahoy_bedsheetgreen");
         let slot = slot_of(engine, c, "ahoy_bedsheetgreen");
         c.if_button(2, rs_test::names::BACKPACK, slot, sheet);
@@ -2087,6 +2100,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         assert_eq!(held(engine, c, "ahoy_map_complete"), 1, "the map");
 
         // Dragontooth Island and back.
+        worship_five(engine, c);
         supply(engine, c, "spade", 1);
         stand(engine, c, 0, (PORT_CAPTAIN.0, PORT_CAPTAIN.1 - 1));
         let nid = captain_at(engine, PORT_CAPTAIN);
