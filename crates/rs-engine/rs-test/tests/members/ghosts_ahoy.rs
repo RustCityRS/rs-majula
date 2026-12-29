@@ -1416,6 +1416,8 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = player(engine, "ahoy_velorina", true, CRONE_REMEMBERS, &[]);
+        // Vampire juveniles roam the nettle patch and kill a fresh account.
+        strong(engine, &mut client);
         stand(engine, &mut client, 0, (3590, 3481));
         use_loc(engine, &mut client, "nettles", 3591, 3481);
         assert_eq!(held(engine, &client, "nettles_picked"), 0, "bare hands");
@@ -2132,7 +2134,8 @@ fn the_whole_quest_from_velorina_to_the_reward() {
 }
 
 /// Opens the lobster's chest, kills the lobster and takes the third scrap.
-fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
+// 99 in the four melee stats, with the life that goes with them.
+fn strong(engine: &mut Engine, c: &mut HarnessClient) {
     let p = engine.harness_player_mut(c.pid).unwrap();
     for stat in 0..4 {
         p.stats.base_levels[stat] = 99;
@@ -2142,6 +2145,10 @@ fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
     }
     // 647 keeps life in %life_points, not in the hitpoints level: 99's is 990.
     rs_test::life::set(p, 99 * rs_test::life::SCALE);
+}
+
+fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
+    strong(engine, c);
     wear(engine, c, 3, "rune_scimitar");
     stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
     let opened = use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
