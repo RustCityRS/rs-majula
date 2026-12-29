@@ -364,7 +364,7 @@ fn calm_the_undead(engine: &mut Engine) {
             && c.x().abs_diff(GIANTS.0) < 40
             && c.z().abs_diff(GIANTS.1) < 40
         {
-            active.hunt_range = 0;
+            active.npc.hunt_range = 0;
         }
     }
 }
