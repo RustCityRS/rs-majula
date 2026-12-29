@@ -2,10 +2,9 @@
 // transcripts. Chat expressions are stand-ins (none recorded). rd_room1_initiated marks that the
 // player has been to the grounds, for his "Back for another go" (which variable the game used is
 // not known).
-[opnpc1,rd_teleporter_guy]
-if (%rd_main ! ^rd_started) {
-    return;
-}
+// His one [opnpc1] is in quests/quest_wanted/scripts/wanted_tiffy.rs2, which jumps here while
+// %rd_main = ^rd_started.
+[label,rd_tiffy_start]
 if (%rd_room1_initiated = ^true) {
     ~chatnpc("<p,happy>Ah, what ho! Back for another go at the old testing, what?");
     def_int $again = ~p_choice2("Yes, let's go!", 1, "No, I've changed my mind.", 2);

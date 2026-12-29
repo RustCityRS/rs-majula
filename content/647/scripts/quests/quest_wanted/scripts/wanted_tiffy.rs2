@@ -11,6 +11,10 @@
 if (%devious_main = ^devious_told_tiffy) {
     @devious_tiffy_report;
 }
+// Recruitment Drive: the testing comes before his other business (areas/area_falador/scripts/sir_tiffy_cashien.rs2).
+if (%rd_main = ^rd_started) {
+    @rd_tiffy_start;
+}
 if (%wanted_main = ^wanted_not_started) {
     @wanted_tiffy_start;
 }
