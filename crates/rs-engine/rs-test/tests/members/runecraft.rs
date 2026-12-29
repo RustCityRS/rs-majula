@@ -30,18 +30,18 @@ const RUNECRAFT: usize = 20;
 
 /// 2011's air ruins (`airtemple_ruined`, 3x3), west of Varrock; 530's are 289's, south of
 /// Falador.
-#[cfg(before_647)]
+#[cfg(before_592)]
 const AIR_RUINS: (u16, u16, u16) = (2452, 2984, 3291);
-#[cfg(since_647)]
+#[cfg(since_592)]
 const AIR_RUINS: (u16, u16, u16) = (2452, 3126, 3404);
 /// The air altar (`air_altar`, 3x3) and the temple's portal out.
 const AIR_ALTAR: (u16, u16, u16) = (2478, 2843, 4833);
 const AIR_PORTAL: (u16, u16, u16) = (2465, 2841, 4828);
 /// Where `runecraft_air` puts a player: inside the temple, and back outside.
 const AIR_INSIDE: (u16, u16) = (2841, 4830);
-#[cfg(before_647)]
+#[cfg(before_592)]
 const AIR_OUTSIDE: (u16, u16) = (2983, 3288);
-#[cfg(since_647)]
+#[cfg(since_592)]
 const AIR_OUTSIDE: (u16, u16) = (3129, 3406);
 
 /// The four corners of the essence mine, where 2011 leaves 2492's snow.

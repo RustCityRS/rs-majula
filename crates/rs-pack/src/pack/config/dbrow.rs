@@ -320,14 +320,9 @@ mod tests {
         assert_eq!(resolve_typed_value("no_such_sound", b'P', &registry), -1);
     }
 
-    /// Every value a 647 dbrow gives a typed column names something there,
-    /// or is a literal, a boolean or `null`; or it is a known gap. The packer
-    /// writes a value that names nothing as -1, without a word: 289's
-    /// `data=stat,runecraft` (2011's stat is `runecrafting`) left 2011's
-    /// Runecrafting level-up without its box, and every boolean (`data=gate,
-    /// true`) read as -1 until the packer learned them. Fails on a value
-    /// `tests/dbrow_refs_647.known.tsv` does not list, and on a listed one
-    /// that now resolves, so the list only shrinks.
+    /// Unresolved dbrow references pack as -1. Check them against this revision's
+    /// known gaps, including any that now resolve. A revision without a list
+    /// must resolve every reference.
     #[test]
     #[cfg(before_742)]
     fn every_dbrow_value_names_something() {
@@ -382,7 +377,7 @@ mod tests {
                 }
             }
         }
-        let known_path = Path::new("tests/dbrow_refs_647.known.tsv");
+        let known_path = Path::new(concat!("tests/dbrow_refs_", env!("REV"), ".known.tsv"));
         let known: BTreeSet<String> = fs::read_to_string(known_path)
             .unwrap_or_default()
             .lines()

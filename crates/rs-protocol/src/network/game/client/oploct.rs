@@ -1,11 +1,9 @@
-#[cfg(since_530)]
-use crate::network::game::client::ClientProtEncode;
 use crate::network::game::client::ClientProtMessage;
-#[cfg(since_530)]
-use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
+use crate::network::game::{client::ClientProtEncode, client_prot::ClientProt};
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
@@ -32,20 +30,20 @@ impl ClientProtMessage for OpLocT {
     }
 }
 
-#[cfg(since_530)]
+#[cfg(any(rev = "530", rev = "592", rev = "647", rev = "742"))]
 #[cfg_attr(rev = "530", client_prot(Fixed(12), UserEvent))]
-#[cfg_attr(all(since_592, before_742), client_prot(Fixed(15), UserEvent))]
+#[cfg_attr(any(rev = "592", rev = "647"), client_prot(Fixed(15), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(17), UserEvent))]
 #[derive(Debug)]
 pub struct OpLocT {
     pub loc: TypeId,
     pub x: u16,
     pub z: u16,
-    #[cfg(since_592)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub obj: TypeId,
     pub slot: u16,
     pub com: i32,
-    #[cfg(since_592)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub ctrl: bool,
 }
 
@@ -102,6 +100,21 @@ impl ClientProtMessage for OpLocT {
     }
 }
 
+#[cfg(rev = "592")]
+impl ClientProtEncode for OpLocT {
+    const PROT: ClientProt = ClientProt::OpLocT;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.x);
+        buf.p4_alt3(self.com);
+        buf.p2_alt2(self.slot);
+        buf.p2_alt2(self.obj.g2());
+        buf.p1_alt2(self.ctrl as u8);
+        buf.p2(self.z);
+        buf.p2_alt3(self.loc.g2());
+    }
+}
+
 #[cfg(rev = "647")]
 impl ClientProtMessage for OpLocT {
     fn decode(buf: &mut Packet, _: usize) -> Self {
@@ -121,21 +134,6 @@ impl ClientProtMessage for OpLocT {
             com,
             ctrl,
         }
-    }
-}
-
-#[cfg(rev = "592")]
-impl ClientProtEncode for OpLocT {
-    const PROT: ClientProt = ClientProt::OpLocT;
-
-    fn encode(&self, buf: &mut Packet) {
-        buf.p2_alt2(self.x);
-        buf.p4_alt3(self.com);
-        buf.p2_alt2(self.slot);
-        buf.p2_alt2(self.obj.g2());
-        buf.p1_alt2(self.ctrl as u8);
-        buf.p2(self.z);
-        buf.p2_alt3(self.loc.g2());
     }
 }
 

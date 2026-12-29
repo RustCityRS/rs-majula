@@ -25,6 +25,15 @@ impl ClientProtMessage for OpNpc6 {
     }
 }
 
+#[cfg(before_742)]
+impl ClientProtEncode for OpNpc6 {
+    const PROT: ClientProt = ClientProt::OpNpc6;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.npc.g2());
+    }
+}
+
 #[cfg(rev = "742")]
 impl ClientProtMessage for OpNpc6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
@@ -33,15 +42,6 @@ impl ClientProtMessage for OpNpc6 {
             npc: TypeId::from_g2(npc),
             ctrl,
         }
-    }
-}
-
-#[cfg(before_742)]
-impl ClientProtEncode for OpNpc6 {
-    const PROT: ClientProt = ClientProt::OpNpc6;
-
-    fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.npc.g2());
     }
 }
 
