@@ -163,6 +163,8 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        // A client that sends nothing is logged out; a real one sends this while it waits.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
     }
     client.packets();
@@ -223,6 +225,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
         let packets = client.packets();
         t.texts
