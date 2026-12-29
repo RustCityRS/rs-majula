@@ -1,0 +1,84 @@
+// Eluned in Isafdar (roving_female_woodelf) and as she arrives in Lletya
+// (roving_female_woodelf_temp). Lines: the 2014 transcript (rev 12159033); those from
+// after the start are only in the later one (rev 37119334).
+[opnpc1,roving_female_woodelf] @eluned_talk;
+[opnpc1,roving_female_woodelf_temp] @eluned_talk;
+
+[label,eluned_talk]
+if (%varplayer_517 = ^mourning1_not_started) {
+    if (%chompybird < ^chompybird_complete | %sheepherderquest < ^sheepherder_complete | %varplayer_402 < 6) {
+        return;
+    }
+    @eluned_offer;
+}
+if (%varplayer_517 = ^mourning1_started) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~eluned_says("Hello again, how is it going?");
+    ~chatplayer("<p,neutral>Not bad, thank you.");
+    if (inv_total(inv, elf_crystal_tiny) = 0) {
+        ~eluned_says("You don't have any crystals that I can re-enchant.");
+    }
+    ~eluned_says("I understand you did not speak with Arianwyn while in the village, you really should.");
+    ~chatplayer("<p,neutral>I'll go and see him as soon as I have time.");
+    ~eluned_says("As you wish.");
+    return;
+}
+if (%varplayer_517 >= ^mourning1_complete) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~eluned_says("Hello again, how is it going?");
+    ~chatplayer("<p,neutral>Not bad, thank you.");
+    ~eluned_says("I understand you agreed to help us! This is good news indeed.");
+}
+
+[label,eluned_offer]
+~chatplayer("<p,neutral>Hi there.");
+~eluned_says("Hi... I hear you finished consecrating Glarial's tomb. Well done.");
+~chatplayer("<p,neutral>It was a worthy deed.");
+~eluned_says("Oh... I have been asked to inform you, Arianwyn requests a meeting with you in Lletya.");
+~chatplayer("<p,quiz>Lletya?? I know nothing of this place.");
+~eluned_says("I will take you there if you like.");
+if (~p_choice2("Yes, I should go see him now.", 1, "I have a few things to do right now.", 2) = 2) {
+    ~chatplayer("<p,neutral>I have a few things to do right now.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I should go see him now.");
+~eluned_says("Well, let us go then.");
+%varplayer_517 = ^mourning1_started;
+~send_quest_progress(^questlist_mournings_ends_part1, %varplayer_517, ^mourning1_complete);
+// She is seen in Lletya until she leaves.
+%mourning_can_see_eluned = 1;
+~p_telejump_safe(^mourning1_lletya);
+inv_add(inv, mourning_teleport_crystal_4, 1);
+~objbox(mourning_teleport_crystal_4, "Eluned hands you a tiny crystal seed.", 200, 0, 0);
+~eluned_says("Here you go... If you ever need to get back to Lletya, you can use this. Use it sparingly as it only has a few uses. If you need I can re-enchant it but I am not as talented as the singer who originally made this one.");
+~chatplayer("<p,happy>Thanks a lot Eluned!");
+~eluned_says("Now, I had better get going or Islwyn will get worried.");
+%mourning_can_see_eluned = 0;
+
+// Spoken as the npc shown: the spawns are multinpcs.
+[proc,eluned_says](string $line)
+~chatnpc_specific("Eluned", roving_female_woodelf_temp_1, "<p,neutral>$line");
+
+// "She will recharge your Teleport crystal for 150 - 750 coins ... only if it is out of
+// charges ... She will also recharge more than one at the same time and ... act just as if you
+// recharged them one by one" (the 2011 wiki, Eluned, rev 4305529): 750, 600, 450, 300, then
+// 150 each, three charges. The count is kept in mourning_quest_bits' free bits 29-31.
+[opnpc3,roving_female_woodelf]
+if (inv_total(inv, elf_crystal_tiny) = 0) {
+    ~eluned_says("You don't have any crystals that I can re-enchant.");
+    return;
+}
+while (inv_total(inv, elf_crystal_tiny) > 0) {
+    def_int $done = getbit_range(%mourning_quest_bits, 29, 31);
+    def_int $cost = max(150, calc(750 - 150 * $done));
+    if (inv_total(inv, coins) < $cost) {
+        ~eluned_says("You do not have enough coins to cover that cost, sorry.");
+        return;
+    }
+    inv_del(inv, coins, $cost);
+    inv_del(inv, elf_crystal_tiny, 1);
+    inv_add(inv, mourning_teleport_crystal_3, 1);
+    if ($done < 4) {
+        %mourning_quest_bits = setbit_range_toint(%mourning_quest_bits, add($done, 1), 29, 31);
+    }
+}

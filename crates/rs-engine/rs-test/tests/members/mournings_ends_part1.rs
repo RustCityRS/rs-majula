@@ -250,7 +250,7 @@ fn eluned_takes_the_player_to_arianwyn() {
         assert_eq!(var(engine, client, "varplayer_517"), 0);
 
         let t = eluned(engine, client, &[ACCEPT]);
-        says(&t, "Arianwyn is requesting a meeting with you in Lletya.");
+        says(&t, "I have been asked to inform you");
         says(&t, "Thanks a lot Eluned!");
         assert_eq!(var(engine, client, "varplayer_517"), 1);
         assert_eq!(coord(engine, client), LLETYA);

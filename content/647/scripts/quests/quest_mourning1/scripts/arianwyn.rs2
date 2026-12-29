@@ -1,0 +1,30 @@
+// Arianwyn in Lletya (wtl_arianwyn_0, spawned; it shows arianwyn_8913). Lines: the 2014
+// transcript; "Talking to Arianwyn again" repeats from the plan, per the later transcript.
+[opnpc1,wtl_arianwyn_0]
+if (%varplayer_517 = ^mourning1_started) {
+    ~arianwyn_says("Good day <displayname>, I have been hoping to see you. It has come to my attention that there are large numbers of those you know as 'Mourners' crossing the mountain pass through Arandar.");
+    ~chatplayer("<p,quiz>Mourners? Here in Tirannwn? But why?");
+    ~arianwyn_says("Why? It is quite simple really and it is hardly a big secret. Those you know as Mourners are in fact Elves from the city.");
+    ~arianwyn_says("The big question is: Why are they heading to Ardougne in such numbers?");
+    ~chatplayer("<p,quiz>Mourners are Elves? But I thought they were the West Ardougne guard.");
+    ~arianwyn_says("This is what King Lathas would have you believe.");
+    ~arianwyn_says("We have been unable to infiltrate West Ardougne. The Mourner guard could identify us as enemy Elves before we could even get close to the walls. They must be up to something new, something we have not anticipated.");
+    ~chatplayer("<p,neutral>Alright, cut to the chase. What do you need me to do?");
+    ~arianwyn_says("That which we are unable to do, penetrate the Mourners' hide-out in Ardougne without alerting them to your presence, find out why they are there and what they are up to.");
+    %varplayer_517 = ^mourning1_briefed;
+    @arianwyn_plan;
+}
+if (%varplayer_517 = ^mourning1_briefed) {
+    @arianwyn_plan;
+}
+
+[label,arianwyn_plan]
+~chatplayer("<p,quiz>So let me get this right. You want me to infiltrate the Mourners and find out their plans.");
+~arianwyn_says("Yes.");
+~chatplayer("<p,quiz>And just how am I supposed to achieve that?");
+~arianwyn_says("I have no idea, but I know we can count on you. If I had a plan I would share it with you, but I am lost for ideas. You have proved you are capable of such things in the past.");
+~arianwyn_says("As I said before, there have been sightings of Mourners crossing the mountain pass.");
+~chatplayer("<p,neutral>Alright, I'll see what I can do.");
+
+[proc,arianwyn_says](string $line)
+~chatnpc_specific("Arianwyn", arianwyn_8913, "<p,neutral>$line");
