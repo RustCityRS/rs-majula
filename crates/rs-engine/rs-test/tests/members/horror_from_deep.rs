@@ -178,6 +178,11 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .total(o) as i32
 }
 
+/// The chat and choice boxes `rs_test::talk::converse` answers.
+const DIALOGUES: &[u16] = &[
+    64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244, 519,
+];
+
 /// What `ticks` show: the chat, and any box clicked through, taking `choices`.
 fn watch(
     engine: &mut Engine,
@@ -187,6 +192,8 @@ fn watch(
 ) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
+        // As the client does while idle; without it the engine drops the player.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
         let packets = client.packets();
         let texts: Vec<String> = settexts(&packets).into_iter().map(|(_, s)| s).collect();
@@ -195,8 +202,13 @@ fn watch(
                 .into_iter()
                 .map(|(_, m)| m),
         );
-        if !texts.is_empty() {
-            t.texts.extend(texts);
+        // Text is also sent to side panels; `converse` runs its whole limit,
+        // silent, unless a box is really open.
+        let open = engine.harness_player(client.pid).is_some_and(|player| {
+            DIALOGUES.iter().any(|i| player.is_interface_open(*i))
+        });
+        t.texts.extend(texts.iter().cloned());
+        if !texts.is_empty() && open {
             let more = converse(engine, client, choices, 400);
             t.texts.extend(more.texts);
             t.messages.extend(more.messages);
