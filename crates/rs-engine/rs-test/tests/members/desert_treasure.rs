@@ -700,3 +700,282 @@ fn a_stranger_comes_for_a_carried_diamond() {
         no_errors(engine);
     });
 }
+
+/// Inside the Hair of the Dog.
+const PUB: (u16, u16) = (3494, 3476);
+/// Dessous' tomb, a 5x3 loc.
+const TOMB: (u16, u16) = (3568, 3401);
+
+fn subquest(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "deserttreasurevarbit2") >> 3 & 0xF
+}
+
+fn set_subquest(engine: &mut Engine, client: &HarnessClient, n: i32) {
+    set_var(engine, client, "deserttreasurevarbit2", 1 << 2 | n << 3);
+}
+
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(LIFE)
+        .as_int()
+        >> 1
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let inv = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28u16)
+        .find(|&s| inv.get(s).is_some_and(|item| item.obj == o.g2()))
+        .unwrap_or_else(|| panic!("{name} is carried"))
+}
+
+/// Uses the carried `used` on the carried `on`, and returns what the game said.
+fn combine(engine: &mut Engine, client: &mut HarnessClient, used: &str, on: &str) -> Vec<String> {
+    let a = slot_of(engine, client, used);
+    let b = slot_of(engine, client, on);
+    let (x, y) = (id(engine, "obj", used), id(engine, "obj", on));
+    client.if_button_t(BACKPACK, a, x, BACKPACK, b, y);
+    let t = converse(engine, client, &[], 6);
+    settle(engine, client, 2);
+    t.messages
+}
+
+/// Pours the carried pot on the tomb, from the first tile beside it that reaches it.
+fn pour(engine: &mut Engine, client: &mut HarnessClient, pot: &str) -> Vec<String> {
+    let item = id(engine, "obj", pot);
+    let tomb = id(engine, "loc", "vampire_big_grave_noblood");
+    let tiles: Vec<(u16, u16)> = (-1i16..=5)
+        .flat_map(|d| [(d, -1), (d, 3), (-1, d), (5, d)])
+        .map(|(dx, dz)| {
+            (
+                TOMB.0.wrapping_add_signed(dx),
+                TOMB.1.wrapping_add_signed(dz),
+            )
+        })
+        .filter(|&(x, z)| walkable(x, 0, z))
+        .collect();
+    for at in tiles {
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        settle(engine, client, 2);
+        let slot = slot_of(engine, client, pot);
+        client.op_loc_t(TOMB.0, TOMB.1, tomb, BACKPACK, slot, item);
+        let mut chat = Vec::new();
+        for _ in 0..8 {
+            keep_alive(engine, client);
+            engine.tick();
+            chat.extend(
+                HarnessClient::game_messages(&client.packets())
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+        }
+        if chat.iter().any(|m| m.starts_with("You pour")) {
+            return chat;
+        }
+    }
+    panic!("the tomb was never reached with {pot}");
+}
+
+fn chatted(chat: &[String], line: &str) {
+    assert!(chat.iter().any(|m| m == line), "{line:?}: {chat:?}");
+}
+
+#[test]
+fn malak_comes_for_his_tithe_once() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_tithe", HUNT);
+        set_var(engine, &client, "deserttreasurevarbit2", 0);
+        engine.harness_telejump(client.pid, PUB.0, 0, PUB.1);
+        let t = converse(engine, &mut client, &[], 80);
+        says(
+            &t,
+            &[
+                "M-my lord Malak, what brings you here?",
+                "You know very well that your tithe is due, Roavar.",
+                "Is this not Gadderanks job",
+                "You there!",
+                "Come here, I would like to know what you are doing in these lands.",
+            ],
+        );
+        assert!(!server::cam_movetos(&t.packets).is_empty(), "the camera moves");
+        settle(engine, &mut client, 5);
+        engine.harness_telejump(client.pid, PUB.0, 0, PUB.1 + 30);
+        settle(engine, &mut client, 5);
+        engine.harness_telejump(client.pid, PUB.0, 0, PUB.1);
+        let t = converse(engine, &mut client, &[], 20);
+        assert!(t.texts.is_empty(), "only once: {:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_blood_diamond_is_won_from_dessous() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_blood", HUNT);
+        set_subquest(engine, &client, 0);
+        let malak = "fourdiamonds_vampire_lord";
+        let t = talk_near(
+            engine,
+            &mut client,
+            malak,
+            &[
+                "I am looking for a special Diamond",
+                "Yes",
+                "How can I kill Dessous?",
+                "Actually",
+            ],
+        );
+        says(
+            &t,
+            &[
+                "Give me one good reason",
+                "The current owner of this diamond is named Dessous.",
+                "take a silver bar to the man living in the sewers in Draynor.",
+                "Come and see me when you have managed to kill Dessous.",
+            ],
+        );
+        assert_eq!(subquest(engine, &client), 2);
+
+        let t = talk_near(engine, &mut client, "malak", &[]);
+        says(&t, &["I will happily make you thisss pot"]);
+        put(engine, &client, "inv", 0, "silver_bar", 1);
+        let t = talk_near(engine, &mut client, "malak", &[]);
+        says(&t, &["There you are, put it to good usssse..."]);
+        assert_eq!(held(engine, &client, "silver_bar"), 0);
+        assert_eq!(held(engine, &client, "fd_silver_pot"), 1);
+
+        let t = talk_near(engine, &mut client, "high_priest_of_entrana", &[]);
+        says(&t, &["can you quickly bless this for me?", "May Saradomin walk with you."]);
+        assert_eq!(held(engine, &client, "fd_silver_pot_blessed"), 1);
+
+        keep_alive(engine, &client);
+        let t = talk_near(engine, &mut client, malak, &[]);
+        says(
+            &t,
+            &[
+                "Malak cuts you and pours some of your blood into the pot.",
+                "There you go. As fresh as it gets.",
+            ],
+        );
+        assert_eq!(held(engine, &client, "fd_silver_pot_blood_blessed"), 1);
+        let hurt = life(engine, &client);
+        assert!((940..=945).contains(&hurt), "50 life points: {hurt}");
+
+        put(engine, &client, "inv", 1, "garlic", 1);
+        put(engine, &client, "inv", 2, "pestle_and_mortar", 1);
+        put(engine, &client, "inv", 3, "spicespot", 1);
+        let chat = combine(engine, &mut client, "garlic", "fd_silver_pot_blood_blessed");
+        chatted(&chat, "You need to crush the garlic before adding it to the pot.");
+        let chat = combine(engine, &mut client, "pestle_and_mortar", "garlic");
+        chatted(&chat, "You crush the garlic into a fine powder.");
+        let chat = combine(
+            engine,
+            &mut client,
+            "fd_crushed_garlic",
+            "fd_silver_pot_blood_blessed",
+        );
+        chatted(&chat, "You add some crushed garlic to the pot.");
+        let chat = combine(
+            engine,
+            &mut client,
+            "fd_silver_pot_blood_garlic_blessed",
+            "spicespot",
+        );
+        chatted(&chat, "You add some spices to the pot.");
+        let full = "fd_silver_pot_blood_garlic_spiced_blessed";
+        assert_eq!(held(engine, &client, full), 1);
+        assert_eq!(held(engine, &client, "spicespot"), 0);
+
+        assert!(npcs(engine, "dessous").is_empty());
+        let chat = pour(engine, &mut client, full);
+        chatted(&chat, "You pour the blood from the pot onto the tomb.");
+        assert_eq!(held(engine, &client, "fd_silver_pot_blessed"), 1);
+        let found = npcs(engine, "dessous");
+        assert_eq!(found.len(), 1, "Dessous rises");
+        let nid = found[0].0;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Defence as usize] = 0;
+        let mut said = Conversation::default();
+        for _ in 0..30 {
+            if engine.get_npc(nid).is_some() {
+                client.op_npc(2, nid);
+            }
+            keep_alive(engine, &client);
+            let c = converse(engine, &mut client, &[], 5);
+            said.texts.extend(c.texts);
+        }
+        says(
+            &said,
+            &[
+                "Well that's Dessous dead",
+                "If Malak lied to me about it, he is going to pay!",
+            ],
+        );
+        assert!(npcs(engine, "dessous").is_empty(), "he is gone");
+        assert_eq!(subquest(engine, &client), 3);
+
+        let t = talk_near(engine, &mut client, malak, &[]);
+        says(&t, &["Here, take your precious little bauble."]);
+        assert_eq!(held(engine, &client, "fd_blood_diamond"), 1);
+        assert_eq!(held(engine, &client, "fd_silver_pot_blessed"), 0);
+        assert_eq!(subquest(engine, &client), 4);
+        let t = talk_near(engine, &mut client, malak, &[]);
+        says(&t, &["Be lucky I have let you live, meat."]);
+        empty(engine, &client);
+        let t = talk_near(engine, &mut client, malak, &[]);
+        says(&t, &["I know you have it!", "I have no use for it."]);
+        assert_eq!(held(engine, &client, "fd_blood_diamond"), 1);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn an_unfinished_pot_does_nothing_and_dessous_tires_of_a_distant_foe() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_tomb", HUNT);
+        set_subquest(engine, &client, 2);
+        put(engine, &client, "inv", 0, "fd_silver_pot_blood_blessed", 1);
+        let chat = pour(engine, &mut client, "fd_silver_pot_blood_blessed");
+        chatted(&chat, "You pour the blood onto the grave.");
+        chatted(&chat, "Nothing happens.");
+        assert_eq!(held(engine, &client, "fd_silver_pot_blessed"), 1);
+        assert!(npcs(engine, "dessous").is_empty());
+
+        empty(engine, &client);
+        let full = "fd_silver_pot_blood_garlic_spiced_blessed";
+        put(engine, &client, "inv", 0, full, 1);
+        pour(engine, &mut client, full);
+        assert_eq!(npcs(engine, "dessous").len(), 1);
+        for _ in 0..3 {
+            let Some(&(nid, x, z, _)) = npcs(engine, "dessous").first() else {
+                break;
+            };
+            let far = [(x - 8, z), (x + 8, z), (x, z - 8), (x, z + 8)]
+                .into_iter()
+                .find(|&(ax, az)| walkable(ax, 0, az))
+                .expect("a tile away from Dessous");
+            engine.harness_telejump(client.pid, far.0, 0, far.1);
+            client.op_npc(2, nid);
+            for _ in 0..12 {
+                keep_alive(engine, &client);
+                engine.tick();
+            }
+            client.packets();
+        }
+        assert!(npcs(engine, "dessous").is_empty(), "he goes back");
+        assert_eq!(subquest(engine, &client), 2);
+        no_errors(engine);
+    });
+}
