@@ -176,11 +176,9 @@ if (inv_total(inv, fd_firekey) = 0) {
 p_arrivedelay;
 mes("You unlock the gate and enter the room.");
 p_teleport(loc_coord);
-mes("dbg1");
 if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
     return;
 }
-mes("dbg2");
 if (%fd_killed_firewarrior = ^true) {
     if (inv_total(inv, fd_diamond_fire) = 0 & inv_total(bank, fd_diamond_fire) = 0 & inv_total(worn, fd_diamond_fire) = 0 & %fd_column_fire = 0) {
         ~desert_give_smoke_diamond;
@@ -198,12 +196,10 @@ if ($spot = null) {
 if ($spot = null) {
     return;
 }
-mes("dbg3 <tostring(coordx($spot))> <tostring(coordz($spot))>");
 npc_add($spot, firediamond_firewarrior, ^desert_fight_stays);
 %npc_attacking_uid = uid;
 npc_say("You dare trespass in my realm?");
 npc_setmode(opplayer2);
-mes("dbg4");
 
 [proc,desert_give_smoke_diamond]
 if (inv_freespace(inv) = 0) {

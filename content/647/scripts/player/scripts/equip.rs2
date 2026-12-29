@@ -135,6 +135,8 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous)
+    // Desert Treasure: the ring of visibility shows the shadow ladder.
+    ~desert_ring_sync;
     if (oc_wearpos($obj) = ^wearpos_hat) {
         ~rc_tiara_ruins(null);
     }

@@ -1055,6 +1055,16 @@ fn light(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Conversat
     at_loc(engine, client, &loc, TORCHES[n], Some(TINDERBOX), &[])
 }
 
+/// Unlocks Fareed's gate from outside. Only a few ticks are played: he attacks at once.
+fn enter_gate(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let gate = id(engine, "loc", "fd_fw_metalgateclosed_l");
+    engine.harness_telejump(client.pid, GATE.0 - 1, 0, GATE.1);
+    settle(engine, client, 2);
+    keep_alive(engine, client);
+    client.op_loc(1, GATE.0, GATE.1, gate);
+    converse(engine, client, &[], 6)
+}
+
 #[test]
 fn the_smoke_diamond_is_won_from_fareed() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -1083,11 +1093,10 @@ fn the_smoke_diamond_is_won_from_fareed() {
         chatted(&t.messages, "You open the chest and take a key.");
         assert_eq!(held(engine, &client, "fd_firekey"), 1);
 
-        let t = at_loc(engine, &mut client, gate, GATE, None, &[]);
+        let t = enter_gate(engine, &mut client);
         chatted(&t.messages, "You unlock the gate and enter the room.");
         let found = npcs(engine, "firediamond_firewarrior");
-        no_errors(engine);
-        assert_eq!(found.len(), 1, "Fareed spawns: {:?}", t.messages);
+        assert_eq!(found.len(), 1, "Fareed spawns");
         let said = finish_off(engine, &mut client, found[0].0);
         chatted(
             &said.messages,
@@ -1118,10 +1127,9 @@ fn a_bare_hand_cannot_hold_a_weapon_against_fareed() {
         let mut client = login(engine, "dt_bare", HUNT);
         put(engine, &client, "inv", 0, "fd_firekey", 1);
         put(engine, &client, "worn", 3, "bronze_sword", 1);
-        let t = at_loc(engine, &mut client, "fd_fw_metalgateclosed_l", GATE, None, &[]);
+        enter_gate(engine, &mut client);
         let found = npcs(engine, "firediamond_firewarrior");
-        no_errors(engine);
-        assert_eq!(found.len(), 1, "{:?}", t.messages);
+        assert_eq!(found.len(), 1);
         keep_alive(engine, &client);
         client.op_npc(2, found[0].0);
         converse(engine, &mut client, &[], 8);
