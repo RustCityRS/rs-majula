@@ -1,0 +1,89 @@
+// The rotten apples to the toxic powder. Messages: the Mourning's End Part I transcripts (the 2014
+// one where it has the line, else the later one). Which of the three sacks is which poison bit is
+// unsourced.
+[oploc1,mourning_orchard_applepile]
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, rottenapples, 1);
+mes("You take a rotten apple.");
+
+[oplocu,mourning_orchard_applepile]
+if (last_useitem = regicide_barrel_empty) {
+    inv_del(inv, regicide_barrel_empty, 1);
+    inv_add(inv, applebarrel_full, 1);
+    ~objbox(applebarrel_full, "You scoop up a barrel full of the rotten apples.", 250, 0, 0);
+    return;
+}
+if (last_useitem = regicide_barrel_naphtha) {
+    ~mesbox("Maybe it's not a good idea to cover that in rotten apple matter.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oplocu,mourning_orchard_applebarrel_empty]
+@mourning1_press_barrel;
+
+[oplocu,mourning_orchard_applebarrel_tap]
+@mourning1_press_barrel;
+
+// Unsourced: the press has no message of its own in the transcripts.
+[label,mourning1_press_barrel]
+if (last_useitem = applebarrel_full) {
+    inv_del(inv, applebarrel_full, 1);
+    inv_add(inv, mourning_applebarrel_mush, 1);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,regicide_barrel_naphtha]
+if (last_useitem = mourning_applebarrel_mush) {
+    inv_del(inv, regicide_barrel_naphtha, 1);
+    inv_del(inv, mourning_applebarrel_mush, 1);
+    inv_add(inv, mourning_applebarrel_naphtha_mush, 1);
+    inv_add(inv, regicide_barrel_empty, 1);
+    ~doubleobjbox(applebarrel_full, mourning_applebarrel_naphtha_mush, "You mix the naphtha with the apple mush.", 250);
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,mourning_sieve]
+if (last_useitem = mourning_applebarrel_naphtha_mush) {
+    inv_del(inv, mourning_applebarrel_naphtha_mush, 1);
+    inv_add(inv, mourning_toxic_naphtha, 1);
+    ~doubleobjbox(mourning_sieve, mourning_applebarrel_naphtha_mush, "You sieve the solids out of the mixture.", 250);
+    return;
+}
+~displaymessage(^dm_default);
+
+[label,mourning1_evaporate]
+inv_del(inv, mourning_toxic_naphtha, 1);
+inv_add(inv, mourning_apple_toxin, 2);
+inv_add(inv, regicide_barrel_empty, 1);
+~doubleobjbox(mourning_apple_toxin, mourning_toxic_naphtha, "You evaporate the naphtha and you're left with a powdery residue on the insides of the barrel.", 250);
+
+[label,mourning1_burn]
+inv_del(inv, mourning_toxic_naphtha, 1);
+mes("You burn the naphtha on a fire and it explodes in your face!");
+~damage_self(6000);
+
+[oplocu,mourning_sack_full1] @mourning1_sack(22);
+[oplocu,mourning_sack_full2] @mourning1_sack(23);
+[oplocu,mourning_sack_full3] @mourning1_sack(24);
+
+[label,mourning1_sack](int $bit)
+if (last_useitem ! mourning_apple_toxin | %varplayer_517 < ^mourning1_recipe) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (testbit(%mourning_quest_bits, $bit) = true) {
+    ~objbox(mourning_apple_toxin, "I've already poisoned this store.", 250, 0, 0);
+    return;
+}
+inv_del(inv, mourning_apple_toxin, 1);
+%mourning_quest_bits = setbit(%mourning_quest_bits, $bit);
+~objbox(mourning_apple_toxin, "You add the toxin to the grain, after a few seconds of mixing you can't tell the difference.", 250, 0, 0);
+if (%varplayer_517 = ^mourning1_recipe & calc(%mourning_food_poison1 + %mourning_food_poison2 + %mourning_food_poison3) >= 2) {
+    %varplayer_517 = ^mourning1_poisoned;
+}

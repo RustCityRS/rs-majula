@@ -34,6 +34,9 @@ if (~check_axis(coord, loc_coord, loc_angle) = false & inv_total(inv, mourning_g
 if (%varplayer_517 = ^mourning1_sheep_task) {
     @mourning1_sheep_report;
 }
+if (%varplayer_517 >= ^mourning1_plague_task) {
+    @mourning1_head_mourner_plague;
+}
 // The later talks belong to what follows.
 if (%varplayer_517 ! ^mourning1_briefed) {
     return;

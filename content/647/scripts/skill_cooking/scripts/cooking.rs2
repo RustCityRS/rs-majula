@@ -1,5 +1,12 @@
-[oplocu,_cooking_oven] @attempt_cook_item(last_useitem);
+[oplocu,_cooking_oven]
+if(last_useitem = mourning_toxic_naphtha) {
+    @mourning1_evaporate;
+}
+@attempt_cook_item(last_useitem);
 [oplocu,_cooking_fire]
+if(last_useitem = mourning_toxic_naphtha) {
+    @mourning1_burn;
+}
 if(loc_type = viking_house_fire | loc_type = viking_longhall_fire) {
     if(%viking < ^viking_complete) {
         mes("Only members of the Fremennik may use this fire.");

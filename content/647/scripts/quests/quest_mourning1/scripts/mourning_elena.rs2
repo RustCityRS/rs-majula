@@ -1,0 +1,304 @@
+// Elena in her house in East Ardougne, once Mourning's End Part I is under way. The lines are the
+// 2014 transcript where it has them, else the later one.
+// Unsourced internal state, %mourning_elena: 0 nothing, 1 story told, 2 asked for a rotten apple,
+// 3 apple handed over (a one-minute timer runs), 4 tests done, 5 process told and sieve given,
+// 6 spoken to after the poisoning. Which quest stage each branch of her story belongs to is
+// unsourced: stage 1 = not yet spoken to Arianwyn, stage 2 = no way into the hideout yet, later
+// stages = in the hideout. %mourning_elena_plot_update: she has taken the player for a mourner once.
+[proc,mourning1_in_full_gear]()(boolean)
+if (inv_total(worn, gasmask) = 0 | inv_total(worn, mourning_mourner_top) = 0 | inv_total(worn, mourning_mourner_legs) = 0 |
+    inv_total(worn, mourning_mourner_gloves) = 0 | inv_total(worn, mourning_mourner_boots) = 0 | inv_total(worn, mourning_mourner_cloak) = 0) {
+    return(false);
+}
+return(true);
+
+[label,mourning1_elena]
+def_int $stage = %varplayer_517;
+if ($stage >= ^mourning1_complete) {
+    @mourning1_elena_done;
+}
+if ($stage >= ^mourning1_poisoned) {
+    @mourning1_elena_poisoned;
+}
+if ($stage = ^mourning1_recipe) {
+    @mourning1_elena_recipe;
+}
+if ($stage = ^mourning1_plague_task) {
+    @mourning1_elena_plague;
+}
+@mourning1_elena_before;
+
+// Before the Head Mourner's plague task.
+[label,mourning1_elena_before]
+~chatplayer("<p,neutral>Hello again Elena.");
+if (%mourning_elena > 0) {
+    ~chatnpc("<p,happy>Well if you need anything just ask.");
+    ~chatplayer("<p,happy>Thanks, I'd better get back to the task at hand.");
+    return;
+}
+if (%mourning_elena_plot_update = 0 & ~mourning1_in_full_gear() = true) {
+    @mourning1_elena_mistake;
+}
+~chatnpc("<p,happy>Player! How's it going? Have you found out any more about this plague?");
+~chatplayer("<p,neutral>As it goes, yes I have. It's a long story.");
+~chatnpc("<p,neutral>Well I'm not going anywhere, so how about telling me all about it.");
+@mourning1_elena_offer;
+
+[label,mourning1_elena_mistake]
+%mourning_elena_plot_update = 1;
+~chatnpc("<p,angry>How dare you enter my house, Mourner! Get out!");
+~chatplayer("<p,neutral>Elena, it's Player!");
+~chatnpc("<p,quiz>Player? I didn't recognise you in all that Mourner gear!");
+~chatplayer("<p,neutral>It's a long story.");
+~chatnpc("<p,neutral>Well I'm not going anywhere, so how about telling me all about it.");
+@mourning1_elena_offer;
+
+[label,mourning1_elena_offer]
+if (~p_choice2("Well I'll start from...", 1, "I have some things to do, later maybe.", 2) = 2) {
+    ~chatplayer("<p,neutral>I have some things to do, later maybe.");
+    ~chatnpc("<p,neutral>Alright then... But you're going to have to tell me some time.");
+    ~chatplayer("<p,neutral>I will.");
+    return;
+}
+~chatplayer("<p,neutral>Well I'll start from...");
+~mourning1_elena_story;
+
+[proc,mourning1_elena_story]
+~chatplayer("<p,neutral>Well I'll start from when we found out that the plague was a hoax. After returning to Ardougne I visited the King, to tell him of our discovery.");
+~chatplayer("<p,neutral>As you can guess he already knew about the plague being a deception.");
+~chatnpc("<p,quiz>I knew it! But why?");
+~chatplayer("<p,neutral>King Lathas told me that while his brother was exploring the realm west of here, he was taken by the Dark Lord, who forced him to drink from the Chalice of Eternity. I'm told this corrupted him...");
+~chatnpc("<p,quiz>You don't sound too sure about that?");
+~chatplayer("<p,neutral>Where his alignment lay matters little now, you must understand I was acting on the best information I had at the time... but I jump ahead of myself...");
+~chatnpc("<p,neutral>Sorry, I didn't mean to interrupt your story.");
+~chatplayer("<p,neutral>King Lathas explained to me that in order to stop the Dark Lord we needed to stop his brother and to do that we needed to find a way to the west realm.");
+~chatplayer("<p,neutral>I was led through a cave system packed full of traps, that led right under the mountains to the west. At its heart was an evil mage named Iban. He held the Well of Voyage, a way of travelling to the western realm.");
+~chatplayer("<p,neutral>My guide went a little mad and... well to cut a long story short I eventually had to destroy Iban.");
+~chatplayer("<p,neutral>This saved my guide and gave us access to the well. Unfortunately Iban had messed with the magic of the well and mages were needed to repair it.");
+~chatplayer("<p,neutral>I returned to King Lathas who told me he'd see to fixing the well. Some time later I received a summons to meet with Lathas.");
+~chatplayer("<p,neutral>The King informed me the well was repaired and that I was to finally go and deal with his brother. He said I could expect help from his ally when I got there.");
+~chatplayer("<p,neutral>Once more I passed through the warren of traps under the mountain, this time passing through the Well of Voyage.");
+~chatplayer("<p,neutral>This eventually led me to a land known by its inhabitants as Tirannwn.");
+~chatnpc("<p,quiz>There are people beyond the mountain range?");
+~chatplayer("<p,neutral>People yes... But not like you or I. I was just coming to them.");
+~chatplayer("<p,neutral>Where was I... oh yes... I was only in the woods of Tirannwn a short while when I was caught in a fight between two factions of Elves.");
+~chatnpc("<p,quiz>Elves! Really... I thought they'd gone from this land.");
+~chatplayer("<p,neutral>No, they're still here and in some form of civil war too it seems. Anyway getting back to the story...");
+~chatplayer("<p,neutral>Luckily the winning side in the fight was my contact.");
+~chatnpc("<p,quiz>Lathas allied with one of the Elf factions??");
+~chatplayer("<p,neutral>Yes I didn't think about that at the time... But it did strike me as a little odd after I thought about it.");
+~chatplayer("<p,neutral>Anyway a plan was devised to blow up King Tyras. A plan I was successful in carrying out. As I said I was acting on the best information I had available at the time.");
+~chatplayer("<p,neutral>I left Tirannwn to return here and inform King Lathas that his brother was dealt with, carrying a magically sealed message from the Elves.");
+~chatplayer("<p,neutral>On my return journey to Lathas' castle I was confronted by an Elf from the rebel faction.");
+~chatplayer("<p,neutral>He knew a great deal about me and my deeds, he also knew of the message I carried. He cast a spell on the message, that let me open it.");
+~chatnpc("<p,quiz>What did it say?");
+~chatplayer("<p,neutral>It told of how King Lathas wants to reclaim the land given by his father to the Knights of Camelot and of a deal between the Elves and the King promising the help of The Dark Lord in this endeavour.");
+~chatnpc("<p,angry>I knew he was up to no good, but how could he side with anything that calls itself the Dark lord?");
+def_int $stage = %varplayer_517;
+if ($stage < ^mourning1_briefed) {
+    ~chatplayer("<p,neutral>This was my thinking too, so I agreed to go and meet with the leader of the Elven rebellion but I've not made it there yet.");
+    ~chatplayer("<p,neutral>And so my story ends here.");
+    ~chatnpc("<p,quiz>That's some tale. So what now?");
+    ~chatplayer("<p,neutral>I guess I should go and talk with Arianwyn in the Elven village.");
+} else {
+    ~chatplayer("<p,neutral>This was my thinking too, so I agreed to go and meet with the leader of the Elven rebellion.");
+    ~chatplayer("<p,neutral>I was taken to a small village in a hidden valley, where I spoke with an Elf named Arianwyn. He revealed to me that our Mourners are not quite what we thought, in fact they're Elves who follow The Dark Lord.");
+    if ($stage = ^mourning1_briefed) {
+        ~chatplayer("<p,neutral>I have been asked by Arianwyn to infiltrate them and find out their plan, but have yet to try.");
+        ~chatplayer("<p,neutral>And so my story ends here.");
+        ~chatnpc("<p,quiz>That's some tale. So what now?");
+        ~chatplayer("<p,neutral>I guess I should find a way into the Mourner Hideout.");
+    } else {
+        ~chatplayer("<p,neutral>I was asked by Arianwyn to infiltrate them and find out their plan. I managed to fool them into thinking I was a new recruit which was no small task in itself.");
+        ~chatplayer("<p,neutral>I think I need to win the trust of the Head Mourner before they will tell me anything useful.");
+        ~chatplayer("<p,neutral>And so my story ends here.");
+        ~chatnpc("<p,quiz>That's some tale. So what now?");
+        ~chatplayer("<p,neutral>I guess I'll follow the Head Mourner's instructions until they let me in on the plan.");
+    }
+}
+%mourning_elena = max(%mourning_elena, 1);
+if ($stage = ^mourning1_plague_task) {
+    return;
+}
+~chatnpc("<p,happy>Well if you need anything just ask.");
+~chatplayer("<p,happy>Thanks, I'd better get back to the task at hand.");
+~chatnpc("<p,happy>Alright, well I hope we see each other again soon.");
+~chatplayer("<p,happy>We will, I'm sure. Bye Elena.");
+
+// The Head Mourner's plague task, up to the sieve.
+[label,mourning1_elena_plague]
+def_int $state = %mourning_elena;
+if ($state <= 1) {
+    @mourning1_elena_first;
+}
+if ($state = 2) {
+    @mourning1_elena_apple;
+}
+if ($state = 3) {
+    @mourning1_elena_waiting;
+}
+@mourning1_elena_tests;
+
+[label,mourning1_elena_first]
+~chatplayer("<p,neutral>Hello again Elena.");
+if (%mourning_elena_plot_update = 0 & ~mourning1_in_full_gear() = true) {
+    %mourning_elena_plot_update = 1;
+    ~chatnpc("<p,angry>How dare you enter my house, Mourner!<br>Get out!");
+    ~chatplayer("<p,neutral>Elena, it's me...<br>Player");
+    ~chatnpc("<p,quiz>Oh, sorry Player. I didn't recognise you in all that Mourner gear!<br>How's it going?");
+} else {
+    ~chatnpc("<p,happy>Player!<br>How's it going?");
+}
+~chatplayer("<p,neutral>Alright, but I could do with your help.");
+~chatnpc("<p,quiz>What's the problem?");
+~chatplayer("<p,neutral>I've been asked to produce a poison based on rotten apples.");
+~chatnpc("<p,neutral>I doubt any poison based solely on apples, rotten or not, would be very effective.");
+~chatplayer("<p,neutral>Well I put a rotten apple in the Mourners' stew, I'm told that the effect was much like the symptoms of the plague.");
+~chatnpc("<p,neutral>Hmm... That sounds like they were ill from some sort of toxin, I should think it was a mould of some sort that had the effect, not the rotten apple itself. What do you need it for?");
+~chatplayer("<p,neutral>I need to poison a large food store, in order to get the Mourners' trust.");
+~chatnpc("<p,angry>That's awful! I can't help you in such an endeavour.");
+~chatplayer("<p,neutral>If I don't gain the trust of the Mourners then the people of West Ardougne will have a much worse time than the effects of that toxin...<br>Elena, trust me.");
+~chatnpc("<p,neutral>I think you should tell me just what's going on.");
+if (%mourning_elena = 0) {
+    ~mourning1_elena_story;
+    ~chatnpc("<p,neutral>Alright I'll help.");
+}
+~chatnpc("<p,neutral>You'd better be right about this, and I'd better make sure you get this toxin right so no one dies!");
+~chatnpc("<p,neutral>Bring me a sample of rotten apple to examine. I'll also see if I can make a counteractant for the toxin.");
+~chatplayer("<p,neutral>Alright I'll be back shortly with a rotten apple for you.");
+%mourning_elena = 2;
+
+[label,mourning1_elena_apple]
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,quiz>Is that you Player?");
+    ~chatplayer("<p,neutral>Yes it's me.");
+} else {
+    ~chatplayer("<p,neutral>I'm back.");
+}
+~chatnpc("<p,quiz>You have a sample of rotten apple for me?");
+if (inv_total(inv, rottenapples) = 0) {
+    ~chatplayer("<p,sad>No, I forgot to get one.");
+    ~chatnpc("<p,neutral>Well if you bring me one we can get started on this toxin.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I have it right here.");
+inv_del(inv, rottenapples, 1);
+~objbox(rottenapples, "You hand Elena the rotten apple.", 250, 0, 0);
+~chatnpc("<p,sad>Ick... Alright then let's get started.");
+~mesbox("Elena starts some tests on the apple.");
+~chatnpc("<p,neutral>This will take a while. Come back in a bit and I should be able to tell you all about this toxin.");
+~chatplayer("<p,neutral>Alright then. I'd better leave you to it.");
+%mourning_elena = 3;
+settimer(mourning_elena, 100);
+
+[label,mourning1_elena_waiting]
+// Timers end at logout: wait a minute again.
+if (gettimer(mourning_elena) < 1) {
+    settimer(mourning_elena, 100);
+}
+~chatplayer("<p,quiz>How's it going Elena?");
+// Unsourced: without the outfit the transcript has no line for her here.
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,neutral>I do wish you wouldn't wear that gear. Anyway I'm getting there, just a few more tests to run.");
+}
+~chatplayer("<p,neutral>Okay I'll come back in a bit.");
+
+[timer,mourning_elena]
+if (%mourning_elena = 3) {
+    %mourning_elena = 4;
+}
+cleartimer(mourning_elena);
+
+[label,mourning1_elena_tests]
+~chatplayer("<p,quiz>How's it going Elena?");
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,neutral>You shouldn't creep up on people in all that gear... Where was I... Oh yes...");
+}
+~chatnpc("<p,neutral>I've managed to isolate a small sample of the toxin, It's a byproduct of the mould that grows on these apples, it's not fatal so a counteractant shouldn't be necessary.  How big is the store that you're going to affect?");
+~chatplayer("<p,neutral>Well I was instructed to contaminate the two distribution points.");
+~chatnpc("<p,shock>That's over half the food in West Ardougne!<br>You're going to need a huge amount of the toxin to do that. You're also going to need to refine it too, or people will notice rotten apples in amongst the food they're buying.");
+~chatplayer("<p,quiz>This is starting to sound a little tricky, can't you make it for me?");
+~chatnpc("<p,neutral>I would but I don't have the right equipment here to do anything in bulk.");
+~chatplayer("<p,neutral>Alright then tell me the process and I'll get started.");
+~chatnpc("<p,neutral>Right then the first thing to do is mash up a lot of rotten apples, then you will need to dissolve the toxin into a liquid that has a very low evaporation point, some form of solvent.");
+~chatnpc("<p,neutral>I was told about a book on explosives that discussed a solvent perfect for this job, but I don't remember who told me about it! Sorry I can't be of more help.");
+~chatnpc("<p,neutral>Now, where was I? Oh yes - next, the useless solid can be strained out - this should leave you with a solution of the toxin in solvent. Finally, heat the mixture to evaporate off the solvent, be careful of naked flames as the solvent will be highly flammable.");
+~chatnpc("<p,neutral>Once all that's done you'll be left with a white powder, be very careful not to breathe in or ingest this as this is our toxin.");
+~chatplayer("<p,sad>And that's all is it?!? Why isn't anything ever easy?");
+~chatnpc("<p,neutral>Here this may help...");
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mourning_sieve, 1);
+~objbox(mourning_sieve, "Elena hands you a large sieve.", 250, 0, 0);
+// 2014 wording; the later transcript has "may want to check out".
+~chatnpc("<p,neutral>You might want to check out the orchard just north of the city. I hear no one has tended it since the blight affected the trees there.");
+%mourning_elena = 5;
+%varplayer_517 = ^mourning1_recipe;
+
+// After being told how to refine the toxin.
+[label,mourning1_elena_recipe]
+~chatplayer("<p,happy>Hey ya Elena.");
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,neutral>Huh?... Oh... Hello, I just can't get used to a friend being dressed as a Mourner.");
+}
+~chatnpc("<p,quiz>So how's the poisoning going?");
+~chatplayer("<p,sad>Not too well, can you remind me how I should make it again?");
+~chatnpc("<p,neutral>Right, the first thing to do is mash up a lot of rotten apples, then you will need to dissolve the toxin into a liquid that has a very low evaporation point, some form of solvent.");
+~chatnpc("<p,neutral>Next, the useless solid can be strained out - this should leave you with a solution of the toxin in solvent. Finally, heat the mixture to evaporate off the solvent, be careful of naked flames as the solvent will be highly flammable.");
+~chatnpc("<p,neutral>Once all that's done you'll be left with a white powder,<br>This is the toxin you're after.");
+~chatplayer("<p,happy>Thanks Elena.");
+~chatnpc("<p,happy>No problem, you may want to check out the orchard just north of the city. I hear no one has tended it since the blight infected the trees there.");
+@mourning1_elena_replace;
+
+[label,mourning1_elena_replace]
+if (inv_total(inv, mourning_sieve) > 0 | inv_total(bank, mourning_sieve) > 0) {
+    return;
+}
+if (~p_choice2_header("Yes", 1, "No", 2, "Do you wish to ask for a replacement sieve?") = 2) {
+    return;
+}
+~chatplayer("<p,quiz>Do you have another sieve? I lost the last one.");
+~chatnpc("<p,happy>Well it just so happens that by freak accident, I had hundreds delivered the other day!");
+if (inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mourning_sieve, 1);
+~objbox(mourning_sieve, "Elena hands you a large sieve.", 250, 0, 0);
+~chatplayer("<p,happy>Thanks again.");
+
+// After contaminating the food stores.
+[label,mourning1_elena_poisoned]
+~chatplayer("<p,happy>Hey ya Elena.");
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,neutral>Huh?... Oh... Hello, I just can't get used to a friend being dressed as a Mourner.");
+}
+~chatnpc("<p,quiz>So how's the poisoning going?");
+~chatplayer("<p,happy>It's all done.");
+~chatnpc("<p,quiz>So have you found out what those Mourners are up to yet?");
+~chatplayer("<p,neutral>I was just on my way back there.");
+~chatnpc("<p,neutral>Well let me know when you find out.");
+~chatplayer("<p,happy>I will.");
+%mourning_elena = 6;
+
+// After the quest.
+[label,mourning1_elena_done]
+~chatplayer("<p,happy>Hey ya Elena.");
+if (~mourning1_in_full_gear() = true) {
+    ~chatnpc("<p,neutral>Huh?... Oh... Hello, I just can't get used to a friend being dressed as a Mourner.");
+}
+if (%mourning_elena = 6) {
+    ~chatnpc("<p,quiz>Hello Player, so have you found out what those Mourners are up to yet?");
+} else {
+    ~chatnpc("<p,quiz>So how's the poisoning going?");
+    ~chatplayer("<p,happy>It's all done.");
+    ~chatnpc("<p,quiz>So have you found out what those Mourners are up to yet?");
+    %mourning_elena = 6;
+}
+~chatplayer("<p,neutral>Sort of, they seem to be looking for an old temple buried deep under the mountain.");
+~chatplayer("<p,neutral>This temple is meant to give them access to great magical power, but I have no idea what that is yet.");
+~chatnpc("<p,neutral>Well let me know when you find out.");
+~chatplayer("<p,happy>I will.");
+@mourning1_elena_replace;
