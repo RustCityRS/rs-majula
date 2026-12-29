@@ -10,7 +10,7 @@ use rs_ver::{ComId, TypeId};
 pub struct IfSetModel {
     pub com: ComId,
     pub model: TypeId,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -26,12 +26,20 @@ impl ServerProtMessage for IfSetModel {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetModel {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt1(self.com.raw());
         buf.p2_alt3(self.verify);
         buf.p2_alt2(self.model.g2());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.verify);
+        buf.p2_alt3(self.model.g2());
+        buf.p4_alt3(self.com.raw());
     }
 
     fn sizeof(&self) -> usize {

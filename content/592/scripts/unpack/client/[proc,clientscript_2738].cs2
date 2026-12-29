@@ -1,0 +1,93 @@
+// 2738
+[proc,clientscript_2738]
+if_setonop(interface_900:com_33, "script2737(event_op, event_com, 0)");
+if_setonop(interface_900:com_37, "script2737(event_op, event_com, 1)");
+if_setonop(interface_900:com_41, "script2737(event_op, event_com, 2)");
+if_setonop(interface_900:com_45, "script2737(event_op, event_com, 3)");
+if_setonop(interface_900:com_49, "script2737(event_op, event_com, 4)");
+if_setonop(interface_900:com_53, "script2737(event_op, event_com, 5)");
+if_setonop(interface_900:com_57, "script2737(event_op, event_com, 6)");
+if_setonop(interface_900:com_61, "script2737(event_op, event_com, 7)");
+switch_int (%playerdesign3_slotvarc) {
+    case 0 :
+        ~script1166(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 1 :
+        ~script1151(interface_900:com_33);
+        ~script1166(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 2 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1166(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 3 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1166(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 4 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1166(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 5 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1166(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 6 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1166(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+    case 7 :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1166(interface_900:com_61);
+    case default :
+        ~script1151(interface_900:com_33);
+        ~script1151(interface_900:com_37);
+        ~script1151(interface_900:com_41);
+        ~script1151(interface_900:com_45);
+        ~script1151(interface_900:com_49);
+        ~script1151(interface_900:com_53);
+        ~script1151(interface_900:com_57);
+        ~script1151(interface_900:com_61);
+}

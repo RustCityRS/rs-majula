@@ -10,7 +10,7 @@ use rs_ver::{ComId, TypeId};
 pub struct IfSetNpcHead {
     pub com: ComId,
     pub npc: TypeId,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -26,12 +26,20 @@ impl ServerProtMessage for IfSetNpcHead {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetNpcHead {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(self.npc.g2());
         buf.p4_alt1(self.com.raw());
         buf.p2_alt1(self.verify);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4_alt1(self.com.raw());
+        buf.p2(self.verify);
+        buf.p2_alt2(self.npc.g2());
     }
 
     fn sizeof(&self) -> usize {

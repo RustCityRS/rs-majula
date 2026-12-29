@@ -77,7 +77,7 @@ impl ServerProtMessage for LastLoginInfo {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for LastLoginInfo {
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.login);

@@ -24,7 +24,7 @@ impl ServerProtMessage for MidiJingle<'_> {
     }
 }
 
-#[cfg(all(since_244, before_647))]
+#[cfg(all(since_244, before_592))]
 #[server_prot(MidiJingle, Buffered, Fixed)]
 pub struct MidiJingle {
     pub id: u16,
@@ -56,7 +56,7 @@ impl ServerProtMessage for MidiJingle {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(MidiJingle, Buffered, Fixed)]
 pub struct MidiJingle {
     pub song_id: u16,
@@ -64,9 +64,15 @@ pub struct MidiJingle {
     pub volume: u8,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for MidiJingle {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p3(self.duration as i32);
+            buf.p2_alt3(self.song_id);
+            buf.p1(self.volume);
+        }
         #[cfg(rev = "647")]
         {
             buf.p2_alt3(self.song_id);

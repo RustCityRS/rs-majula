@@ -16,7 +16,7 @@ impl InfoMessage for NpcInfoFaceEntity {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl InfoMessage for NpcInfoFaceEntity {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p2_alt2(self.entity);

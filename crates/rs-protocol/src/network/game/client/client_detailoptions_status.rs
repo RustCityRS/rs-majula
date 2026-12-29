@@ -18,14 +18,14 @@ impl ClientProtMessage for ClientDetailoptionsStatus {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[client_prot(VarByte { min: 1 }, ClientEvent)]
 pub struct ClientDetailoptionsStatus {
     pub version: u8,
     pub bytes: Vec<u8>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for ClientDetailoptionsStatus {
     fn decode(buf: &mut Packet, len: usize) -> Self {
         let version = buf.g1();

@@ -12,6 +12,11 @@ pub struct VarpBitSmall {
 
 impl ServerProtMessage for VarpBitSmall {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p2(self.id);
+            buf.p1(self.val);
+        }
         #[cfg(any(rev = "530", rev = "647"))]
         {
             buf.p1_alt1(self.val);

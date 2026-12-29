@@ -14,13 +14,13 @@ pub enum ScriptParam {
 pub struct RunClientScript {
     pub script_id: i32,
     pub params: Vec<ScriptParam>,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
 impl ServerProtMessage for RunClientScript {
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         buf.p2(self.verify);
         let types: String = self
             .params
@@ -48,7 +48,7 @@ impl ServerProtMessage for RunClientScript {
                 ScriptParam::Str(s) => s.len() + 1,
             };
         }
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         {
             n += size_of_val(&self.verify);
         }

@@ -8,16 +8,24 @@ use rs_protocol_macros::server_prot;
 pub struct CamForceangle {
     pub yaw: u16,
     pub pitch: u16,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for CamForceangle {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.yaw);
         buf.p2(self.verify);
         buf.p2(self.pitch);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.verify);
+        buf.p2_alt1(self.yaw);
+        buf.p2_alt2(self.pitch);
     }
 
     fn sizeof(&self) -> usize {

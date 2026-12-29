@@ -11,6 +11,12 @@ pub struct SetMapFlag {
 }
 
 impl ServerProtMessage for SetMapFlag {
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1(self.x);
+        buf.p1_alt2(self.z);
+    }
+
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.x);

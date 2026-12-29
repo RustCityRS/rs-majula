@@ -10,18 +10,28 @@ pub struct IfSetEvents {
     pub slot1: u16,
     pub slot2: u16,
     pub settings: i32,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetEvents {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.verify);
         buf.p2_alt1(self.slot2);
         buf.p4(self.com);
         buf.p2_alt2(self.slot1);
         buf.p4_alt2(self.settings);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.slot1);
+        buf.p4_alt3(self.settings);
+        buf.p2(self.verify);
+        buf.p4(self.com);
+        buf.p2_alt1(self.slot2);
     }
 
     fn sizeof(&self) -> usize {

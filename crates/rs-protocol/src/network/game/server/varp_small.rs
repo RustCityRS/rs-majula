@@ -43,9 +43,14 @@ impl ServerProtMessage for VarpSmall {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for VarpSmall {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p2(self.id);
+            buf.p1_alt2(self.val);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1_alt3(self.val);

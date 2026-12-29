@@ -354,9 +354,9 @@ fn config_registry(aid: u8, group: u32) -> Option<(&'static str, u32)> {
             };
             Some((kind, base))
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::BILLBOARDS => Some(("billboard", 0)),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::PARTICLES => Some((
             *["particleemitter", "particleeffector"].get(group as usize)?,
             0,
@@ -415,7 +415,7 @@ pub fn archive_name(id: u8) -> &'static str {
         archive::INSTRUMENTS => "instrument",
         archive::WORLDMAP => "worldmap",
         archive::MATERIALS => "material",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::DEFAULTS => "defaults",
         #[cfg(since_647)]
         archive::DLLS => "dlls",

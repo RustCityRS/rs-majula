@@ -27,12 +27,20 @@ impl ServerProtMessage for ObjAdd {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for ObjAdd {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.id.g2());
         buf.p1(self.coord);
         buf.p2_alt2(self.count);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.count);
+        buf.p2_alt2(self.id.g2());
+        buf.p1(self.coord);
     }
 
     fn sizeof(&self) -> usize {
