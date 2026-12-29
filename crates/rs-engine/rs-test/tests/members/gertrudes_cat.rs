@@ -130,7 +130,8 @@ impl Play<'_> {
     fn count(&self, name: &str) -> i32 {
         let o = ty(self.engine, "obj", name);
         let inv = self.engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        let player = self.engine.harness_player(self.client.pid).unwrap();
+        let player = self.engine.harness_player(self.client.pid);
+        let player = player.unwrap_or_else(|| panic!("logged out before counting {name}"));
         player.invs.get(&inv).unwrap().total(o) as i32
     }
 
@@ -158,6 +159,7 @@ impl Play<'_> {
 
     /// A long journey between towns.
     fn travel(&mut self, (x, z): (u16, u16)) {
+        eprintln!("travel to {x},{z}");
         self.engine.harness_telejump(self.client.pid, x, 0, z);
         self.settle(3);
     }
@@ -165,6 +167,12 @@ impl Play<'_> {
     fn talk(&mut self, choices: &[&str]) -> Conversation {
         let t = converse(self.engine, &mut self.client, choices, 150);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        eprintln!(
+            "talk {choices:?}: said {:?}, chat {:?}, in game {}",
+            t.texts,
+            t.messages,
+            self.engine.harness_player(self.client.pid).is_some()
+        );
         t
     }
 
