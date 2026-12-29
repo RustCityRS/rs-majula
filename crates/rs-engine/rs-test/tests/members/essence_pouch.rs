@@ -110,7 +110,7 @@ fn beside(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
 
 /// A logged-in player with `level` Runecraft, `pouch` in the first slot and
 /// `essence` loose `blankrune` after it.
-fn holder(engine: &mut Engine, name: &str, level: u8, pouch: &str, essence: u16) -> HarnessClient {
+fn holder(engine: &mut Engine, name: &str, level: u16, pouch: &str, essence: u16) -> HarnessClient {
     let client = player(engine, name);
     let p = engine.harness_player_mut(client.pid).unwrap();
     p.stats.levels[RUNECRAFT] = level;
