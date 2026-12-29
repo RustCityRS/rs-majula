@@ -1,18 +1,19 @@
-// Recipe for Disaster: Freeing Pirate Pete, making the fishcake. Source: the modern wiki's transcript, where the cook says to grind the cod, kelp and crab meat with a
-// pestle and mortar, slice bread with a knife, use the ingredients on each other and cook the fishcakes on a range (not checked against 2011).
-// No source found: that each ingredient waits on the cook having told the player of it (the cod_intro, kelp_intro, meat_intro and crumb_intro bits); the message and animation of each step;
-// the Cooking xp, level and burn chance of the fishcake. A locked step shows the engine's usual "Nothing interesting happens.".
+// Recipe for Disaster: Freeing Pirate Pete, making the fishcake. Sources: 2008 recordings (youtube LS34yIa2Rzw, sF36219Kv9A, K8P-TYnl0ns, HfPXUP_qjuk:
+// the messages), the 2011 wiki (mirror of rev 549474) and Jagex's Knowledge Base (cooking_members_food, 2009-09-25: level 31, 100 xp).
+// Cod and bread wait on the Cook's talk.
+// STAND-IN: that kelp and crab meat wait on it too is not known; a locked step shows the engine's usual "Nothing interesting happens.".
+// STAND-IN: the animations and sounds of the steps are not known.
 
 [opheldu,raw_cod]
-~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_cod_intro, hundred_pirate_ground_cod);
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_cod_intro, hundred_pirate_ground_cod, "You grind the Cod into a paste.");
 
 [opheldu,hundred_pirate_kelp]
-~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_kelp_intro, hundred_pirate_ground_kelp);
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_kelp_intro, hundred_pirate_ground_kelp, "You grind the Kelp into flakes.");
 
 [opheldu,hundred_pirate_giant_crab_meat]
-~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_meat_intro, hundred_pirate_ground_giant_crab_meat);
+~rfd_grind(last_useitem, last_useslot, last_slot, %hundred_pirate_meat_intro, hundred_pirate_ground_giant_crab_meat, "You grind the Giant Crab meat into a paste.");
 
-[proc,rfd_grind](obj $used, int $use_slot, int $slot, int $told, namedobj $ground)
+[proc,rfd_grind](obj $used, int $use_slot, int $slot, int $told, namedobj $ground, string $message)
 if ($used ! pestle_and_mortar | $told = 0) {
     ~displaymessage(^dm_default);
     return;
@@ -21,6 +22,7 @@ inv_del(inv, inv_getobj(inv, $slot), 1);
 inv_add(inv, $ground, 1);
 anim(human_herbing_grind, 0);
 sound_synth(vial_empty, 1, 0);
+mes($message);
 
 // The knife on bread.
 [label,rfd_slice_bread]
@@ -30,6 +32,7 @@ if (%hundred_pirate_crumb_intro = 0) {
 }
 inv_del(inv, bread, 1);
 inv_add(inv, hundred_pirate_breadcrumbs, 1);
+mes("You slice the bread into breadcrumbs.");
 
 // The four ground ingredients used on each other make the raw fishcake.
 [opheldu,hundred_pirate_ground_cod]
@@ -59,10 +62,15 @@ inv_del(inv, hundred_pirate_ground_kelp, 1);
 inv_del(inv, hundred_pirate_ground_giant_crab_meat, 1);
 inv_del(inv, hundred_pirate_breadcrumbs, 1);
 inv_add(inv, hundred_pirate_raw_fishcake, 1);
+mes("You mix all the ingredients together to make an uncooked fishcake.");
 
-// Cooking the raw fishcake (called from cooking.rs2's attempt_cook_item): always cooked, no xp, no level needed.
-// Not ~cook_item, which always writes a message: no source found for any message of this cook.
+// Cooking the raw fishcake (called from cooking.rs2's attempt_cook_item): level 31, 100 xp.
+// STAND-IN: the burn chance is not known, so tuna's (58, 372) is used, and cooking.rs2's usual burn message.
 [label,rfd_cook_fishcake]
+if (stat(cooking) < 31) {
+    ~mesbox("You need a Cooking level of 31 to cook <lowercase(oc_name(hundred_pirate_fishcake))>.");
+    return;
+}
 def_category $source = lc_category(loc_type);
 def_seq $anim = human_firecooking;
 if ($source = cooking_oven) {
@@ -72,4 +80,12 @@ anim($anim, 0);
 sound_synth(fry, 1, 0);
 p_delay(1);
 inv_del(inv, hundred_pirate_raw_fishcake, 1);
+if (stat_random(cooking, 58, 372) = false) {
+    inv_add(inv, hundred_pirate_burned_fishcake, 1);
+    mes("You accidentally burn the <lowercase(oc_name(hundred_pirate_fishcake))>.");
+    return;
+}
 inv_add(inv, hundred_pirate_fishcake, 1);
+mes("You manage to cook a fishcake.");
+// The engine counts xp in tenths.
+~givexp(cooking, 1000);

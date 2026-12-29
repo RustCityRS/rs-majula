@@ -12,3 +12,13 @@ column=enter_coord,coord,int,int,int,LIST
 column=exit_coord,coord,int,int,int,LIST
 column=tiara,namedobj
 column=tiara_experience,int
+
+// Combination runes: the altar's rune_type and the rune used on it.
+[rc_combination_table]
+column=altar,int,INDEXED,REQUIRED
+column=used,obj,REQUIRED
+column=talisman,obj,REQUIRED
+column=product,namedobj,REQUIRED
+column=level,int,REQUIRED
+column=experience,int,REQUIRED
+column=name,string,REQUIRED

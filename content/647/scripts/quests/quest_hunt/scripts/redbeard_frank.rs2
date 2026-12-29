@@ -7,6 +7,9 @@
 //   Task set reward: task 4008). Nobody in the recording takes it, so what he says is unknown and
 //   it is not ported (the Task System's rewards, phase 3).
 [opnpc1,redbeard_frank]
+if (~rocko_frank_talking = true) {
+    @rocko_frank;
+}
 ~chatnpc("<p,laugh>Arr, Matey!");
 
 if (%hunt = ^hunt_fetch_rum) {

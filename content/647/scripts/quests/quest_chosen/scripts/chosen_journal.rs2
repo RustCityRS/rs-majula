@@ -1,0 +1,8 @@
+// The Chosen Commander's journal, the quest list's row 152.
+// No source found: any journal wording (the 2011 wiki quest page has none), so no stage shows text.
+[label,questlist_chosen]
+def_string $text = "";
+if (%chosen_quest = ^chosen_complete) {
+    $text = "@str@QUEST COMPLETE!";
+}
+~quest_journal("The Chosen Commander", $text);
