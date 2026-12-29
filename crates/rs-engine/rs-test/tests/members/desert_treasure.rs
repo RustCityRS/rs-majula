@@ -35,7 +35,6 @@ const HANDED_OVER: i32 = 4;
 const PARTNERS: i32 = 5;
 const DRANK: i32 = 6;
 const DIAMONDS: i32 = 7;
-const HUNT: i32 = 11;
 const PYRAMID: i32 = 13;
 const COMPLETE: i32 = 15;
 
