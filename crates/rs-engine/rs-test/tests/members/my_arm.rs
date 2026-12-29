@@ -54,7 +54,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
     settle(engine, client, 3);
 }
 
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(rs_util::Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -109,7 +109,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -160,7 +160,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -168,7 +168,7 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
         let packets = client.packets();
         t.texts
             .extend(settexts(&packets).into_iter().map(|(_, text)| text));
@@ -275,8 +275,6 @@ fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
         .filter(|&(ax, az)| walkable(ax, level, az))
         .collect()
 }
-
-/// An op on a loc from each tile about it in turn, until it is reached; then its boxes.
 
 fn set_varpbit(engine: &mut Engine, client: &HarnessClient, name: &str, value: u32) {
     let id = engine.cache.varpbits.get_by_debugname(name).unwrap().id;

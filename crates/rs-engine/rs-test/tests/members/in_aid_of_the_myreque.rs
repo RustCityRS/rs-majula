@@ -23,15 +23,6 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
-fn loc_id(engine: &Engine, name: &str) -> TypeId {
-    engine
-        .cache
-        .locs
-        .get_by_debugname(name)
-        .unwrap_or_else(|| panic!("no loc {name}"))
-        .id
-}
-
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = id(engine, "varp", "myreque2_multivar");
     engine
@@ -68,7 +59,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }

@@ -110,7 +110,7 @@ fn talk(
     let (sx, sz) = beside(x, z, y);
     engine.harness_telejump(client.pid, sx, y, sz);
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     talk_to(client, nid);
@@ -125,7 +125,7 @@ fn fight_arena_player_path() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("fightarena").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         let qp = id(engine, "varp", "qp");
         let qp0 = engine
@@ -150,7 +150,7 @@ fn fight_arena_player_path() {
         let (sx, sz) = beside(x, z, level);
         engine.harness_telejump(client.pid, sx, level, sz);
         for _ in 0..3 {
-            engine.cycle();
+            engine.tick();
         }
         client.packets();
         client.op_loc(1, x, z, id(engine, "loc", "chestopen_khazard"));
@@ -202,7 +202,7 @@ fn fight_arena_player_path() {
             t.texts
         );
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(stage(engine, &client), 14, "complete");
         assert_eq!(count(engine, &client, "inv", "coins") - coins, 1000);
@@ -218,7 +218,7 @@ fn fight_arena_player_path() {
     });
 }
 
-fn npc_nid(engine: &Engine, name: &str) -> Option<u16> {
+fn npc_nid(engine: &Engine, name: &str) -> Option<rs_util::Nid> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -235,7 +235,7 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
     let mut seen = false;
     let mut log = String::new();
     for tick in 0..600 {
-        engine.cycle();
+        engine.tick();
         assert!(
             engine.harness_player(client.pid).is_some(),
             "the player is gone at tick {tick} fighting {name} (seen {seen}): {:?}",
@@ -269,7 +269,7 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
             None if seen => {
                 log.push_str(&format!("(gone at {tick})"));
                 for _ in 0..10 {
-                    engine.cycle();
+                    engine.tick();
                 }
                 return log;
             }
@@ -287,12 +287,12 @@ fn fight_arena_fights() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("fightarenab").expect("login");
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         for stat in ["attack", "strength", "defence"] {
             client.client_cheat(&format!("setstat {stat} 99"));
             for _ in 0..2 {
-                engine.cycle();
+                engine.tick();
             }
         }
         let qp = id(engine, "varp", "qp");
@@ -336,7 +336,7 @@ fn fight_arena_fights() {
         let t = talk(engine, &mut client, "lady_servil", &[]);
         assert!(t.said("Please take these coins as a sign of my gratitude."), "{:?}", t.texts);
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(stage(engine, &client), 15, "complete");
         assert_eq!(engine.harness_player(client.pid).unwrap().vars.get(qp.g2()).as_int() - qp0, 2);

@@ -21,7 +21,7 @@ const PRIESTSTART: u16 = 107;
 const START: (u16, u16) = (3257, 3519);
 const SPIRIT_OVERLAY: u16 = 775;
 
-fn ghost(engine: &Engine) -> u16 {
+fn ghost(engine: &Engine) -> rs_util::Nid {
     engine
         .npc_list
         .npcs
@@ -36,7 +36,7 @@ fn player(engine: &mut Engine, levels: [i32; 4], priest: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning("summerfan").expect("login");
     for _ in 0..10 {
-        engine.cycle();
+        engine.tick();
     }
     engine.harness_telejump(client.pid, START.0, 0, START.1 - 1);
     let p = engine.harness_player_mut(client.pid).unwrap();
@@ -47,7 +47,7 @@ fn player(engine: &mut Engine, levels: [i32; 4], priest: i32) -> HarnessClient {
     }
     p.vars.set(PRIESTSTART, VarValue::Int(priest));
     for _ in 0..3 {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
     client
@@ -89,7 +89,7 @@ fn the_spirit_takes_a_player_with_the_requirements_into_the_spirit_realm() {
         );
         // The overlay goes up two ticks after the teleport.
         for _ in 0..6 {
-            engine.cycle();
+            engine.tick();
         }
         assert_eq!(quest(engine, &client), 5);
         let (x, z) = at(engine, &client);

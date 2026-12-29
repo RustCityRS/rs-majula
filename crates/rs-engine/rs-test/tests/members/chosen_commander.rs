@@ -91,7 +91,7 @@ fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
