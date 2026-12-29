@@ -165,6 +165,7 @@ if ($part = ^myreque2_bank_booth & inv_total(inv, swamppaste) = 0) {
 }
 inv_del(inv, woodplank, $planks);
 inv_del(inv, $nail, $nails);
+// STAND-IN: the repair animation is unrecorded, the table pick-up one is used.
 anim(human_pickuptable, 0);
 switch_int ($part) {
     case ^myreque2_store_roof : %burgh_store_roof = 1;
