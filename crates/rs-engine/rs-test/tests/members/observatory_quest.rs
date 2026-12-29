@@ -686,7 +686,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
 
         let (from, glass) = slot_of(engine, &client, "molten_glass");
         let (to, mould) = slot_of(engine, &client, "lens_mould");
-        let backpack = com("inventory:inventory");
+        let backpack = rs_test::names::BACKPACK;
         client.if_button_t(backpack, from, glass, backpack, to, mould);
         act(engine, &mut client, &[]);
         assert_eq!(carried(engine, &client, "lens"), 1);
