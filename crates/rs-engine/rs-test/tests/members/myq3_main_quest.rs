@@ -107,12 +107,23 @@ fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
     panic!("a walkable tile beside {x}, {z}")
 }
 
-/// Sets every skill to `level` (base and current).
+/// The xp, in tenths, that makes level `level` (the 2011 table: the sum of
+/// floor(l + 300 * 2^(l / 7)) / 4).
+fn xp_for_level(level: u16) -> i32 {
+    let mut points = 0.0_f64;
+    for l in 1..level {
+        points += (f64::from(l) + 300.0 * 2.0_f64.powf(f64::from(l) / 7.0)).floor();
+    }
+    ((points / 4.0).floor() as i32) * 10
+}
+
+/// Sets every skill to `level` (base and current), with its experience: a reward works the level out again from that.
 fn set_levels(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let player = engine.harness_player_mut(client.pid).unwrap();
     for skill in 0..player.stats.levels.len() {
         player.stats.levels[skill] = level;
         player.stats.base_levels[skill] = level;
+        player.stats.xp[skill] = xp_for_level(level);
     }
 }
 
