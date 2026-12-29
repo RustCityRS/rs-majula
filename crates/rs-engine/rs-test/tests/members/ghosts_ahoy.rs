@@ -274,6 +274,15 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
     msgs
 }
 
+/// 2011 cooking asks how many (interface 905): answer "All", then the only product.
+fn cook_it(engine: &mut Engine, client: &mut HarnessClient) {
+    settle(engine, client, 8);
+    client.if_button(1, com("skillmulti2010_numbers:all"), 0xFFFF, TypeId::NULL);
+    settle(engine, client, 1);
+    client.resume_pausebutton(com("skillmulti2010:a"), 0xFFFF);
+    settle(engine, client, 20);
+}
+
 fn villager(engine: &Engine, n: usize) -> (Nid, (u16, u16)) {
     let want = npc_id(engine, "ahoy_ghost_villager");
     engine
@@ -1335,7 +1344,20 @@ fn the_rocks_lead_to_the_far_chest_and_back() {
                 let p = engine.harness_player_mut(client.pid).unwrap();
                 p.stats.levels[3] = p.stats.base_levels[3];
             }
-            panic!("never reached the rock ({x}, {z})");
+            let msgs = use_loc(
+                engine,
+                client,
+                "ahoy_rock_invisible",
+                WRECK_X + x,
+                WRECK_Z + z,
+            );
+            let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+            panic!(
+                "never reached the rock ({x}, {z}): at ({}, {}, {}), told {msgs:?}",
+                at.x() - WRECK_X,
+                at.z() - WRECK_Z,
+                at.y()
+            );
         };
         for rock in [(20, 30), (18, 30), (13, 32), (11, 36), (13, 41), (17, 44)] {
             jump(engine, &mut client, rock);
@@ -1416,7 +1438,7 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
             let range = loc_type(engine, "ahoy_range");
             let brew = obj_type(engine, "bowl_nettlewater");
             client.op_loc_t(3676, 3467, range, rs_test::names::BACKPACK, 0, brew);
-            converse(engine, &mut client, &[], 20);
+            cook_it(engine, &mut client);
             if held(engine, &client, "bowl_nettletea") == 1 {
                 break;
             }
@@ -1470,8 +1492,11 @@ fn the_ectofuntus_pays_five_tokens_a_worship() {
             "through the trapdoor"
         );
         use_loc(engine, &mut client, "ahoy_cavern_stairs_top", 3689, 9887);
+        settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_cavern_stairs_top", 3672, 9887);
+        settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_cavern_stairs_top", 3684, 9887);
+        settle(engine, &mut client, 30);
         assert_eq!(
             engine.harness_player(client.pid).unwrap().pathing.coord.y(),
             0,
@@ -1495,8 +1520,11 @@ fn the_ectofuntus_pays_five_tokens_a_worship() {
         settle(engine, &mut client, 6);
         assert_eq!(held(engine, &client, "bucket_ectoplasm"), 1);
         use_loc(engine, &mut client, "ahoy_cavern_stairs", 3684, 9887);
+        settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_cavern_stairs", 3672, 9887);
+        settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_cavern_stairs", 3689, 9887);
+        settle(engine, &mut client, 30);
         use_loc(engine, &mut client, "ahoy_ladder_from_cellar", 3668, 9888);
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!(
@@ -1706,7 +1734,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
                 break;
             }
             use_on_loc(engine, c, "bowl_nettlewater", "ahoy_range", (3676, 3467));
-            converse(engine, c, &[], 20);
+            cook_it(engine, c);
         }
         assert_eq!(held(engine, c, "bowl_nettletea"), 1, "tea");
         chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
@@ -1964,7 +1992,20 @@ fn the_whole_quest_from_velorina_to_the_reward() {
                     return;
                 }
             }
-            panic!("never reached the rock ({x}, {z})");
+            let msgs = use_loc(
+                engine,
+                client,
+                "ahoy_rock_invisible",
+                WRECK_X + x,
+                WRECK_Z + z,
+            );
+            let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+            panic!(
+                "never reached the rock ({x}, {z}): at ({}, {}, {}), told {msgs:?}",
+                at.x() - WRECK_X,
+                at.z() - WRECK_Z,
+                at.y()
+            );
         };
         for rock in [(20, 30), (18, 30), (13, 32), (11, 36), (13, 41), (17, 44)] {
             jump(engine, c, rock);
