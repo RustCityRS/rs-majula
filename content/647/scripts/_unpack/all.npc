@@ -209352,6 +209352,26 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12204
 param=defend_anim,seq_12194
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock protector" (rev 540908): 2000 life points, aggressive, max hit about 120.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2000
+attack=106
+strength=106
+defence=106
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+huntmode=aggressive_melee
+huntrange=3
 
 // 8833
 [lrc_rock_creature_ranged]
@@ -209368,6 +209388,30 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12196
 param=defend_anim,seq_12201
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock striker" (rev 540911): 2750 life points, speed 6, melee under 100, ranged about 140.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2750
+attack=84
+strength=84
+defence=84
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,6
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+// STAND-IN: the ranged level (max hit about 140, the wiki's) and the range.
+ranged=126
+param=attackrange,8
+huntmode=aggressive_melee
+huntrange=1
 
 // 8834
 [lrc_rock_creature_rare]
@@ -209384,6 +209428,25 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12205
 param=defend_anim,seq_12208
 param=death_anim,seq_12206
+// 2011 wiki, "Living rock patriarch" (rev 540906): 4000 life points, speed 3, not aggressive, max hit about 160.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=4000
+attack=146
+strength=146
+defence=146
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,3
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
 
 // 8835
 [elf_squad__light___red_8835]
