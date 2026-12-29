@@ -5,9 +5,9 @@
 //! has the temple where 289 had it (42_75); in 647 it is at 54_75, so the talisman's teleport was
 //! refused with "Invalid teleport!".
 
-use rs_util::Pid;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_util::Pid;
 use rs_ver::TypeId;
 
 const RUNECRAFT: usize = 20;

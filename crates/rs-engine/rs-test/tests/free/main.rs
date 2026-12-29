@@ -38,9 +38,9 @@ mod random_events;
 #[cfg(all(since_647, before_742))]
 #[path = "../members/christmas_2010.rs"]
 mod christmas_2010;
+mod leprechaun_teleport;
 #[cfg(since_647)]
 mod resting;
 #[cfg(since_647)]
 #[path = "../members/ufoundations.rs"]
 mod ufoundations;
-mod leprechaun_teleport;

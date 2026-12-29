@@ -8,7 +8,6 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
@@ -18,6 +17,7 @@ use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
 use rs_test::server;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
@@ -697,9 +697,14 @@ fn room3() {
                 "a seal moves as the seals do"
             );
             let lines = said(&p);
-            steer(engine, &mut client, "xmas10_seal_scoring", presses, 70, |t| {
-                t.1 - 5760
-            });
+            steer(
+                engine,
+                &mut client,
+                "xmas10_seal_scoring",
+                presses,
+                70,
+                |t| t.1 - 5760,
+            );
             (at(engine, &client), lines)
         };
         let (end, lines) = slide(engine, &[]);
