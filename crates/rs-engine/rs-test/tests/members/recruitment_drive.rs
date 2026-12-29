@@ -323,3 +323,193 @@ fn recruitment_drive_start_rooms_and_leaving() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
 }
+
+/// Puts a run standing before `room` and takes the portal into it: the order is set to room 1
+/// then `room`, room 1 marked passed.
+fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
+    talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
+    settle(engine, client, 3);
+    converse(engine, client, &[], 60);
+    let other = if room == 3 { 6 } else { 3 };
+    let low = get(engine, client, "rd_rooms_tempvar") & 0xff;
+    let order = 1 | room << 3 | other << 6 | 6 << 9 | 3 << 12;
+    set(engine, client, "rd_rooms_tempvar", low | order << 8);
+    let v = get(engine, client, "recruitmentdrive");
+    set(engine, client, "recruitmentdrive", v | 1 << 15);
+    engine.harness_telejump(client.pid, local(57, 44).0, 0, local(57, 44).1);
+    settle(engine, client, 3);
+    let (door, portal) = exits(1);
+    click(engine, client, "rd_room1_exitdoor", door, &[]);
+    settle(engine, client, 5);
+    let mut said = click(engine, client, "rd_portal_room1_exit", portal, &[]);
+    said.extend(converse(engine, client, &[], 80).texts);
+    said
+}
+
+/// Puts the player on a free tile beside the loc at (x, z), for a click.
+fn beside(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    engine.harness_telejump(client.pid, x, 0, z - 1);
+    settle(engine, client, 3);
+}
+
+fn statue(engine: &mut Engine, client: &mut HarnessClient, n: u16) -> Vec<String> {
+    let at = local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3);
+    let name = format!("rd_statue_multi_{n}");
+    let id = engine.cache.locs.get_by_debugname(&name).unwrap().id;
+    client.op_loc(1, at.0, at.1, id);
+    let talk = converse(engine, client, &[], 60);
+    let mut out = talk.texts;
+    out.extend(talk.messages);
+    out
+}
+
+fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str) -> Vec<String> {
+    client.if_button(1, rs_test::names::com(com), 0xFFFF, rs_ver::TypeId::NULL);
+    let talk = converse(engine, client, &[], 60);
+    let mut out = talk.texts;
+    out.extend(talk.messages);
+    out
+}
+
+/// The player is back in the park with the run cleared, told off by Sir Tiffy.
+fn thrown_out(engine: &mut Engine, client: &mut HarnessClient, mut said: Vec<String>) {
+    said.extend(converse(engine, client, &[], 60).texts);
+    settle(engine, client, 3);
+    assert_eq!(at(engine, client), PARK, "{said:?}");
+    assert_eq!(passed(engine, client), 0);
+    assert!(said.join(" ").contains("jolly bad luck"), "{said:?}");
+}
+
+/// The statue hidden at each value of rd_room_order (1 to 12).
+const HIDDEN: [u16; 12] = [6, 5, 4, 3, 2, 1, 10, 11, 12, 9, 8, 7];
+
+const WORDS: [[u8; 4]; 6] = [*b"BITE", *b"FISH", *b"LAST", *b"MEAT", *b"RAIN", *b"TIME"];
+
+#[test]
+fn recruitment_drive_table_tinley_itchood_terprett() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("rd_wits").expect("login");
+        let c = &mut client;
+        settle(engine, c, 10);
+        empty(engine, c, "inv");
+        empty(engine, c, "worn");
+        set(engine, c, "spy", 4);
+        set(engine, c, "druidquest", 4);
+        set(engine, c, "recruitmentdrive", 1);
+
+        // Lady Table: the statue that was missing is the one to touch.
+        for right in [true, false] {
+            let said = enter(engine, c, 2).join(" ");
+            assert!(said.contains("test your observation skills"), "{said}");
+            let v = (get(engine, c, "recruitmentdrive") >> 3) & 0xfff;
+            assert!((1..=12).contains(&v), "no statue taken: {v}");
+            settle(engine, c, 20);
+            converse(engine, c, &[], 60);
+            assert_eq!((get(engine, c, "recruitmentdrive") >> 3) & 0xfff, 0);
+            let hidden = HIDDEN[v as usize - 1];
+            let n = if right { hidden } else { hidden % 12 + 1 };
+            beside(engine, c, local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3));
+            let said = statue(engine, c, n);
+            if right {
+                assert_eq!(passed(engine, c), 1 | 2, "{said:?}");
+                engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+                settle(engine, c, 3);
+            } else {
+                thrown_out(engine, c, said);
+            }
+        }
+
+        // Sir Tinley: standing still passes, a step fails.
+        for still in [true, false] {
+            enter(engine, c, 4);
+            let said = talk(engine, c, "rd_observer_room_4", &[]).join(" ");
+            assert!(said.contains("Patience"), "{said}");
+            if still {
+                settle(engine, c, 20);
+                let said = converse(engine, c, &[], 60).texts;
+                assert_eq!(passed(engine, c), 1 | 8, "{said:?}");
+                engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+                settle(engine, c, 3);
+            } else {
+                let (x, z) = at(engine, c);
+                c.move_gameclick(x, z + 3);
+                let said = converse(engine, c, &[], 60).texts;
+                thrown_out(engine, c, said);
+            }
+        }
+
+        // Sir Ren Itchood: the word in his rhyme opens the lock.
+        for right in [true, false] {
+            enter(engine, c, 5);
+            let said = talk(
+                engine,
+                c,
+                "rd_observer_room_5",
+                &["Can I have a different clue?"],
+            );
+            assert!(said.join(" ").contains("Hidden amongst"), "{said:?}");
+            let word = WORDS[(get(engine, c, "rd_rooms_tempvar") & 7) as usize - 1];
+            let (door, _) = exits(5);
+            beside(engine, c, door);
+            engine.harness_telejump(c.pid, door.0 - 1, 0, door.1);
+            settle(engine, c, 3);
+            click(engine, c, "rd_room5_exitdoor", door, &[]);
+            for (i, letter) in ["a", "b", "c", "d"].iter().enumerate() {
+                let mut steps = i32::from(word[i] - b'A');
+                if !right && i == 0 {
+                    steps += 1;
+                }
+                for _ in 0..steps {
+                    let com = rs_test::names::com(&format!("rd_combolock:rd{letter}_right"));
+                    c.if_button(1, com, 0xFFFF, rs_ver::TypeId::NULL);
+                    engine.tick();
+                }
+            }
+            let said = press(engine, c, "rd_combolock:rdenter");
+            if right {
+                assert_eq!(passed(engine, c), 1 | 16, "{said:?}");
+                engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+                settle(engine, c, 3);
+            } else {
+                assert!(said.join(" ").contains("failed to solve"), "{said:?}");
+                thrown_out(engine, c, said);
+            }
+        }
+
+        // Ms Hynn Terprett: each of the five riddles, answered right and then wrong.
+        for riddle in 1..=5 {
+            for right in [true, false] {
+                enter(engine, c, 7);
+                let low = get(engine, c, "rd_rooms_tempvar") & !0xff;
+                set(engine, c, "rd_rooms_tempvar", low | riddle);
+                let choice = match (riddle, right) {
+                    (2, true) => "The number of false statements here is three.",
+                    (2, false) => "The number of false statements here is one.",
+                    (4, true) => "The wolves.",
+                    (4, false) => "The large fire.",
+                    (5, true) => "Bucket A",
+                    (5, false) => "Bucket D",
+                    _ => "",
+                };
+                let mut said = talk(engine, c, "rd_observer_room_7", &[choice]);
+                if riddle == 1 || riddle == 3 {
+                    let answer = if riddle == 1 { 0 } else { 10 };
+                    c.resume_p_countdialog(if right { answer } else { answer + 1 });
+                    said.extend(converse(engine, c, &[], 60).texts);
+                }
+                if right {
+                    assert_eq!(passed(engine, c), 1 | 64, "riddle {riddle}: {said:?}");
+                    engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
+                    settle(engine, c, 3);
+                } else {
+                    thrown_out(engine, c, said);
+                }
+            }
+        }
+
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
