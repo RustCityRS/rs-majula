@@ -121,7 +121,7 @@ pub fn pack_spotanims(
                     server.p1(v);
                 }),
 
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 "hillchange" => {
                     if value != "rotate" {
                         bail!("{debugname}: invalid hillchange '{value}'");
@@ -130,7 +130,7 @@ pub fn pack_spotanims(
                     client.p1(9);
                 }
 
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "hillchange" => {
                     let parts: Vec<_> = value.split(',').map(str::trim).collect();
                     let (code, param) = match parts.as_slice() {
@@ -157,7 +157,7 @@ pub fn pack_spotanims(
                     }
                 }
 
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "allowloop" => {
                     server.p1(10);
                     client.p1(10);

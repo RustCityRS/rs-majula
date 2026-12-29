@@ -172,11 +172,11 @@ impl Engine {
             let following = target_op == Some(ServerTriggerType::ApPlayer3 as u8)
                 || target_op == Some(ServerTriggerType::OpPlayer3 as u8);
             let client_pathfinder = engine().client_pathfinder;
-            // Before 647 the client sends its own route to an op's target, unless the
+            // Before 592 the client sends its own route to an op's target, unless the
             // server paths.
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             let server_route = !client_pathfinder;
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let server_route = !active.player.pathing.has_waypoints() || !client_pathfinder;
             if !following && active.player.opcalled && server_route {
                 Self::path_to_target(active as *mut ActivePlayer, client_pathfinder);

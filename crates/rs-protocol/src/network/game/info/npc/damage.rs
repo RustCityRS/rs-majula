@@ -2,6 +2,10 @@
 use crate::network::game::info::hit::Hit;
 #[cfg(rev = "742")]
 use crate::network::game::info::hit::{HEALTH_BAR_SIZE, encode_health_bar};
+#[cfg(rev = "592")]
+pub use crate::network::game::info::player::damage::PlayerInfoDamage as NpcInfoDamage;
+#[cfg(rev = "592")]
+use crate::network::game::info::player::damage::{SMART_MAX, sizeof_smart};
 use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
 
@@ -65,6 +69,24 @@ impl InfoMessage for NpcInfoDamage2 {
 
     fn sizeof(&self) -> usize {
         size_of_val(&self.damage) + size_of_val(&self.damage_type)
+    }
+}
+
+#[cfg(rev = "592")]
+pub struct NpcInfoDamage2 {
+    pub damage: u16,
+    pub damage_type: u8,
+}
+
+#[cfg(rev = "592")]
+impl InfoMessage for NpcInfoDamage2 {
+    fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
+        buf.psmart1or2(self.damage.min(SMART_MAX) as i32);
+        buf.p1_alt1(self.damage_type);
+    }
+
+    fn sizeof(&self) -> usize {
+        sizeof_smart(self.damage) + size_of_val(&self.damage_type)
     }
 }
 

@@ -9,6 +9,21 @@ use rs_ver::{ComId, TypeId};
 pub struct IfSetGraphic {
     pub com: ComId,
     pub graphic: TypeId,
+    #[cfg(rev = "592")]
+    pub verify: u16,
+}
+
+#[cfg(rev = "592")]
+impl ServerProtMessage for IfSetGraphic {
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.verify);
+        buf.p4_alt3(self.com.raw());
+        buf.p2_alt2(self.graphic.g2());
+    }
+
+    fn sizeof(&self) -> usize {
+        size_of_val(&self.verify) + size_of_val(&self.com) + size_of::<u16>()
+    }
 }
 
 #[cfg(rev = "647")]

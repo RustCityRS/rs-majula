@@ -1,12 +1,12 @@
 use crate::network::game::server::ServerProtMessage;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::server::player_info::player_info_init;
 use crate::network::game::server_prot::ServerProt;
 use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_util::Pid;
 #[cfg(rev = "225")]
 use std::collections::{HashMap, HashSet};
@@ -102,7 +102,7 @@ impl ServerProtMessage for RebuildNormal {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(RebuildNormal, Immediate, VarShort)]
 pub struct RebuildNormal {
     pub self_index: Pid,
@@ -114,7 +114,7 @@ pub struct RebuildNormal {
     pub xtea_keys: Vec<[i32; 4]>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for RebuildNormal {
     fn encode(&self, buf: &mut Packet) {
         if self.login {
@@ -126,6 +126,13 @@ impl ServerProtMessage for RebuildNormal {
                 &self.player_regions,
             );
             buf.pdata(&init.data, 0, init.pos);
+        }
+        #[cfg(rev = "592")]
+        {
+            buf.p1_alt3(0);
+            buf.p2_alt2(self.player_x >> 3);
+            buf.p2_alt3(self.player_z >> 3);
+            buf.p1_alt1(self.login as u8);
         }
         #[cfg(rev = "647")]
         {

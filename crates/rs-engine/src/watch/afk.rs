@@ -85,7 +85,7 @@ impl AntiAfk {
     }
 
     /// The client said it's idle.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub fn idle(&mut self) {
         self.idle = true;
     }
@@ -193,7 +193,7 @@ mod tests {
         }
         assert!(flags(&a, 183 * MIN).is_empty());
         // Away: the client says it's idle.
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         {
             a.activity(200 * MIN);
             a.idle();

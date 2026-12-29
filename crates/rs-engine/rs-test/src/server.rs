@@ -1,5 +1,5 @@
 //! Server messages read the way each rev's client reads them: the inverse of
-//! the rev's encoder in rs-protocol. 530's interface packets carry a verify
+//! the rev's encoder in rs-protocol. 530 and 592 interface packets carry a verify
 //! short, which is skipped.
 
 use rs_io::Packet;
@@ -24,19 +24,25 @@ fn read<T>(packets: &[(u16, Vec<u8>)], prot: ServerProt, f: impl Fn(&mut Packet)
 /// Every IF_SETTEXT as (com, text).
 pub fn settexts(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, String)> {
     read(packets, ServerProt::IfSetText, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let com = b.g4_alt3();
+        #[cfg(rev = "592")]
+        let (text, _, com) = (b.gjstr(STRING_TERMINATOR), b.g2(), b.g4_alt3());
         #[cfg(since_647)]
         let com = b.g4s();
-        (com, b.gjstr(STRING_TERMINATOR))
+        #[cfg(any(rev = "530", since_647))]
+        let text = b.gjstr(STRING_TERMINATOR);
+        (com, text)
     })
 }
 
 /// Every IF_SETHIDE as (com, hidden).
 pub fn hides(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, bool)> {
     read(packets, ServerProt::IfSetHide, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (hidden, _, com) = (b.g1_alt2(), b.g2(), b.g4_alt1());
+        #[cfg(rev = "592")]
+        let (hidden, com) = (b.g1_alt3(), b.g4_alt3());
         #[cfg(all(since_647, before_742))]
         let (com, hidden) = (b.g4_alt3(), b.g1_alt2());
         #[cfg(since_742)]
@@ -48,9 +54,11 @@ pub fn hides(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, bool)> {
 /// Every IF_SETEVENTS as (com, first slot, last slot, events).
 pub fn events(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, u16, u16, i32)> {
     read(packets, ServerProt::IfSetEvents, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (_, to, com, from, events) =
             (b.g2_alt1(), b.g2_alt1(), b.g4s(), b.g2_alt2(), b.g4_alt2());
+        #[cfg(rev = "592")]
+        let (from, events, _, com, to) = (b.g2_alt3(), b.g4_alt3(), b.g2(), b.g4s(), b.g2_alt1());
         #[cfg(all(since_647, before_742))]
         let (from, events, com, to) = (b.g2_alt2(), b.g4_alt3(), b.g4_alt3(), b.g2_alt3());
         #[cfg(since_742)]
@@ -62,8 +70,10 @@ pub fn events(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, u16, u16, i32)> {
 /// Every IF_SETOBJECT as (com, obj).
 pub fn objects(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
     read(packets, ServerProt::IfSetObject, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (_, com, obj) = (b.g4s(), b.g4_alt3(), b.g2_alt3());
+        #[cfg(rev = "592")]
+        let (_, obj, _, com) = (b.g2_alt1(), b.g2_alt2(), b.g4s(), b.g4_alt2());
         #[cfg(all(since_647, before_742))]
         let (com, _, obj) = (b.g4_alt1(), b.g4_alt3(), b.g2());
         #[cfg(since_742)]
@@ -75,8 +85,10 @@ pub fn objects(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
 /// Every IF_SETMODEL as (com, model).
 pub fn models(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
     read(packets, ServerProt::IfSetModel, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (com, _, model) = (b.g4_alt1(), b.g2_alt3(), b.g2_alt2() as i32);
+        #[cfg(rev = "592")]
+        let (_, model, com) = (b.g2_alt1(), b.g2_alt3() as i32, b.g4_alt3());
         #[cfg(all(since_647, before_742))]
         let (model, com) = (b.g2_alt3() as i32, b.g4s());
         #[cfg(since_742)]
@@ -88,8 +100,10 @@ pub fn models(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
 /// Every IF_SETANIM as (com, seq).
 pub fn anims(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
     read(packets, ServerProt::IfSetAnim, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (com, seq) = (b.g4_alt3(), b.g2_alt1() as i32);
+        #[cfg(rev = "592")]
+        let (_, seq, com) = (b.g2_alt2(), b.g2_alt2() as i32, b.g4_alt3());
         #[cfg(all(since_647, before_742))]
         let (com, seq) = (b.g4_alt1(), b.g2_alt1() as i32);
         #[cfg(since_742)]
@@ -113,8 +127,10 @@ pub fn graphics(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i32)> {
 /// Every IF_SETPOSITION as (com, x, y).
 pub fn positions(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i16, i16)> {
     read(packets, ServerProt::IfSetPosition, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (_, com, x, y) = (b.g2_alt2(), b.g4_alt1(), b.g2(), b.g2_alt2());
+        #[cfg(rev = "592")]
+        let (y, com, x) = (b.g2_alt3(), b.g4s(), b.g2_alt3());
         #[cfg(all(since_647, before_742))]
         let (com, x, y) = (b.g4_alt3(), b.g2_alt3(), b.g2_alt3());
         #[cfg(since_742)]
@@ -126,8 +142,10 @@ pub fn positions(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, i16, i16)> {
 /// Every IF_OPENTOP as (interface, mode).
 pub fn tops(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, u8)> {
     read(packets, ServerProt::IfOpentop, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (top, mode) = (b.g2_alt3(), b.g1_alt1());
+        #[cfg(rev = "592")]
+        let (mode, _, top) = (b.g1(), b.g2_alt1(), b.g2_alt1());
         #[cfg(all(since_647, before_742))]
         let (top, mode) = (b.g2_alt1(), b.g1_alt1());
         #[cfg(since_742)]
@@ -139,8 +157,10 @@ pub fn tops(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, u8)> {
 /// Every IF_OPENSUB as (interface, com).
 pub fn subs(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
     read(packets, ServerProt::IfOpensub, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (_, com, _, sub) = (b.g1(), b.g4_alt3(), b.g2_alt2(), b.g2());
+        #[cfg(rev = "592")]
+        let (_, _, com, sub) = (b.g1_alt3(), b.g2_alt2(), b.g4s(), b.g2_alt1());
         #[cfg(all(since_647, before_742))]
         let (sub, com) = (b.g2_alt3(), b.g4_alt3());
         #[cfg(since_742)]
@@ -231,8 +251,10 @@ pub fn varcs(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
             let b = &mut Packet::from(p.clone());
             match *op {
                 op if op == small => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (_, val, id) = (b.g2_alt1(), b.g1_alt2() as i32, b.g2_alt3());
+                    #[cfg(rev = "592")]
+                    let (_, id, val) = (b.g2_alt3(), b.g2(), b.g1_alt3() as i8 as i32);
                     #[cfg(all(since_647, before_742))]
                     let (val, id) = (b.g1_alt2() as i8 as i32, b.g2_alt1());
                     #[cfg(since_742)]
@@ -240,8 +262,10 @@ pub fn varcs(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
                     Some((id, val))
                 }
                 op if op == large => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (_, val, id) = (b.g2_alt3(), b.g4s(), b.g2_alt2());
+                    #[cfg(rev = "592")]
+                    let (_, id, val) = (b.g2_alt2(), b.g2_alt1(), b.g4_alt1());
                     #[cfg(all(since_647, before_742))]
                     let (val, id) = (b.g4_alt1(), b.g2_alt3());
                     #[cfg(since_742)]
@@ -264,8 +288,10 @@ pub fn varps(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
             let b = &mut Packet::from(p.clone());
             match *op {
                 op if op == small => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (id, val) = (b.g2_alt2(), b.g1_alt2());
+                    #[cfg(rev = "592")]
+                    let (id, val) = (b.g2(), b.g1_alt2());
                     #[cfg(all(since_647, before_742))]
                     let (val, id) = (b.g1_alt3(), b.g2());
                     #[cfg(since_742)]
@@ -273,8 +299,10 @@ pub fn varps(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
                     Some((id, val as i8 as i32))
                 }
                 op if op == large => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (val, id) = (b.g4s(), b.g2_alt2());
+                    #[cfg(rev = "592")]
+                    let (val, id) = (b.g4_alt2(), b.g2_alt1());
                     #[cfg(all(since_647, before_742))]
                     let (id, val) = (b.g2(), b.g4_alt2());
                     #[cfg(since_742)]
@@ -290,8 +318,10 @@ pub fn varps(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, i32)> {
 /// Every VARCSTR_SMALL as (varc, value).
 pub fn varcstrs(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, String)> {
     read(packets, ServerProt::VarcStrSmall, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (id, _, val) = (b.g2_alt1(), b.g2_alt2(), b.gjstr(STRING_TERMINATOR));
+        #[cfg(rev = "592")]
+        let (_, val, id) = (b.g2_alt2(), b.gjstr(STRING_TERMINATOR), b.g2_alt2());
         #[cfg(all(since_647, before_742))]
         let (val, id) = (b.gjstr(STRING_TERMINATOR), b.g2_alt3());
         #[cfg(since_742)]
@@ -312,16 +342,19 @@ pub struct Inv {
 /// Every UPDATE_INV_FULL.
 pub fn invs(packets: &[(u16, Vec<u8>)]) -> Vec<Inv> {
     read(packets, ServerProt::UpdateInvFull, |b| {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let (other, inv, capacity) = (b.g4s() == -70001, b.g2(), b.g2());
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let (inv, other, capacity) = (b.g2(), b.g1() != 0, b.g2());
         let slots = (0..capacity)
             .map(|_| {
                 #[cfg(all(since_530, before_647))]
                 let (count, obj) = {
                     let count = match b.g1_alt3() {
+                        #[cfg(rev = "530")]
                         255 => b.g4s(),
+                        #[cfg(rev = "592")]
+                        255 => b.g4_alt1(),
                         n => n as i32,
                     };
                     (count, b.g2())
@@ -360,9 +393,9 @@ pub fn inv_changes(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, bool, Vec<(i32, Opti
     of(packets, ServerProt::UpdateInvPartial)
         .map(|p| {
             let b = &mut Packet::from(p.to_vec());
-            #[cfg(all(since_530, before_647))]
+            #[cfg(rev = "530")]
             let (other, inv) = (b.g4s() == -70001, b.g2());
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             let (inv, other) = (b.g2(), b.g1() != 0);
             let mut changes = Vec::new();
             while b.pos < p.len() {
@@ -386,7 +419,7 @@ pub fn inv_changes(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, bool, Vec<(i32, Opti
 /// text, as type 0.
 pub fn messages(packets: &[(u16, Vec<u8>)]) -> Vec<(i32, Option<String>, String)> {
     read(packets, ServerProt::MessageGame, |b| {
-        if cfg!(since_647) {
+        if cfg!(since_592) {
             let kind = if b.data[b.pos] < 128 {
                 b.g1() as i32
             } else {
@@ -409,6 +442,10 @@ pub fn songs(packets: &[(u16, Vec<u8>)]) -> Vec<u16> {
         } else if cfg!(since_647) {
             b.g1_alt3();
             b.g2_alt3()
+        } else if cfg!(rev = "592") {
+            b.g1_alt1();
+            assert_ne!(b.g1(), 0, "592 divides the volume by the fade duration");
+            b.g2_alt2()
         } else {
             b.g2_alt3()
         }
@@ -422,6 +459,9 @@ pub fn jingles(packets: &[(u16, Vec<u8>)]) -> Vec<u16> {
             b.g1_alt2();
             b.g2_alt3()
         } else if cfg!(since_647) {
+            b.g2_alt3()
+        } else if cfg!(rev = "592") {
+            b.g3();
             b.g2_alt3()
         } else {
             b.g2_alt1();
@@ -458,8 +498,10 @@ pub fn urls(packets: &[(u16, Vec<u8>)]) -> Vec<String> {
 /// The pitch and yaw of each CAM_FORCEANGLE.
 pub fn cam_forceangles(packets: &[(u16, Vec<u8>)]) -> Vec<(u16, u16)> {
     read(packets, ServerProt::CamForceangle, |b| {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let (yaw, _, pitch) = (b.g2_alt1(), b.g2(), b.g2());
+        #[cfg(rev = "592")]
+        let (_, yaw, pitch) = (b.g2(), b.g2_alt1(), b.g2_alt2());
         #[cfg(all(since_647, before_742))]
         let (yaw, pitch) = (b.g2_alt1(), b.g2_alt2());
         #[cfg(since_742)]
@@ -501,7 +543,7 @@ pub fn cam_lookats(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8, u16, u8, u8)> {
 }
 
 /// The zone index (x, z) in the build area of every UPDATE_ZONE_PARTIAL_FOLLOWS and
-/// UPDATE_ZONE_PARTIAL_ENCLOSED, in the order sent. Before 647 the header is the zone's tile
+/// UPDATE_ZONE_PARTIAL_ENCLOSED, in the order sent. Before 592 the header is the zone's tile
 /// offset.
 pub fn zone_partials(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8)> {
     let follows = ServerProt::UpdateZonePartialFollows as u16;
@@ -512,8 +554,10 @@ pub fn zone_partials(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8)> {
             let b = &mut Packet::from(p.clone());
             match *op {
                 op if op == follows => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (x, z) = (b.g1_alt2() >> 3, b.g1() >> 3);
+                    #[cfg(rev = "592")]
+                    let (x, z) = (b.g1_alt3(), b.g1());
                     #[cfg(all(since_647, before_742))]
                     let (_, x, z) = (b.g1_alt2(), b.g1(), b.g1_alt3());
                     #[cfg(since_742)]
@@ -521,8 +565,10 @@ pub fn zone_partials(packets: &[(u16, Vec<u8>)]) -> Vec<(u8, u8)> {
                     Some((x, z))
                 }
                 op if op == enclosed => {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let (z, x) = (b.g1_alt1() >> 3, b.g1_alt3() >> 3);
+                    #[cfg(rev = "592")]
+                    let (x, z) = (b.g1_alt3(), b.g1());
                     #[cfg(all(since_647, before_742))]
                     let (x, _, z) = (b.g1(), b.g1_alt2(), b.g1());
                     #[cfg(since_742)]

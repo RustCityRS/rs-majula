@@ -62,7 +62,7 @@ pub fn pack_flus(
                 "hardshadow" => client.p1(4),
 
                 // 5
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "occlude" => client.p1(5),
 
                 _ => panic!("Unrecognized flu config key: {key}"),

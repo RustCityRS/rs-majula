@@ -447,7 +447,7 @@ pub fn pack_cursor(packed: &mut PackedData, code: u8, value: &str, registry: &Pa
 /// A cursor by name, or by id before 647, whose caches have no cursor table.
 #[cfg(since_530)]
 pub fn parse_cursor(registry: &PackRegistry, value: &str, callback: impl FnOnce(u16)) {
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     {
         let _ = registry;
         if let Some(error) = raw_id_error("cursor", value) {
@@ -458,7 +458,7 @@ pub fn parse_cursor(registry: &PackRegistry, value: &str, callback: impl FnOnce(
             .unwrap_or_else(|| panic!("Unknown cursor: {value}"));
         parse_number(id, callback);
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     parse_ref(&registry.cursor, "cursor", value, callback);
 }
 

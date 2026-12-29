@@ -788,7 +788,8 @@ fn unpack_cache(expected_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Resu
 pub fn unpack_configs_only(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Result<()> {
     fs::create_dir_all(output_dir.join("_unpack"))?;
     let mut results = Vec::new();
-    unpack_configs(&mut results, cache_dir, pack_dir, output_dir);
+    let categories = unpack_configs(&mut results, cache_dir, pack_dir, output_dir);
+    symbols::write_categories(pack_dir, categories)?;
     write_report(&results, &output_dir.join("unpack_report.txt"))
 }
 
@@ -912,7 +913,7 @@ fn unpack_assets(
         archive::FONTMETRICS,
         archive::INSTRUMENTS,
         archive::WORLDMAP,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::DEFAULTS,
         #[cfg(since_647)]
         archive::LOADING_SCREENS,

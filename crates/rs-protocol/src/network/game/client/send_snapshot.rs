@@ -6,14 +6,14 @@ use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::client_prot_message::string_end;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[client_prot(Fixed(10), UserEvent)]
 #[derive(Debug)]
 pub struct SendSnapshot {
@@ -22,7 +22,7 @@ pub struct SendSnapshot {
     pub mute: bool,
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientProtMessage for SendSnapshot {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         SendSnapshot {
@@ -44,7 +44,7 @@ impl ClientProtEncode for SendSnapshot {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[client_prot(VarByte { min: 4 }, UserEvent)]
 #[derive(Debug)]
 pub struct SendSnapshot {
@@ -54,7 +54,7 @@ pub struct SendSnapshot {
     pub text: String,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for SendSnapshot {
     fn validate(data: &[u8]) -> bool {
         string_end(data, 0)
@@ -72,7 +72,7 @@ impl ClientProtMessage for SendSnapshot {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for SendSnapshot {
     const PROT: ClientProt = ClientProt::SendSnapshot;
 

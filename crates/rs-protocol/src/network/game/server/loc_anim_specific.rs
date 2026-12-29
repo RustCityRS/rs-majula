@@ -12,12 +12,20 @@ pub struct LocAnimSpecific {
     pub coord: i32,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for LocAnimSpecific {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.shape_angle);
         buf.p2(self.seq.g2());
         buf.p4(self.coord);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1_alt2(self.shape_angle);
+        buf.p4_alt1(self.coord);
+        buf.p2_alt1(self.seq.g2());
     }
 
     fn sizeof(&self) -> usize {
