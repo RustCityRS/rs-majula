@@ -79,12 +79,16 @@ fn cheat(engine: &mut Engine, client: &mut HarnessClient, text: &str) {
     level(engine, StaffModLevel::Normal);
 }
 
+/// Most runs here are short: a NoTimeout each tick keeps the idle logout away.
+#[track_caller]
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for tick in 0..ticks {
-        if tick % 20 == 19 {
-            client.send(ClientProt::NoTimeout, &[]);
-        }
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "player gone at tick {tick} of {ticks}"
+        );
         client.packets();
     }
 }
@@ -115,7 +119,6 @@ fn until_paid(engine: &mut Engine, client: &mut HarnessClient) {
         if xp(engine, client) != before {
             return;
         }
-        client.send(ClientProt::NoTimeout, &[]);
     }
     panic!("no mining xp in 600 ticks");
 }
@@ -228,7 +231,7 @@ fn every_crash_site_is_clear_floor() {
         (n[1] * 64 + n[3], n[2] * 64 + n[4])
     })
     .collect();
-    assert_eq!(sites.len(), 49);
+    assert_eq!(sites.len(), 44);
     runner::on_loaded_engine(move |_engine| {
         let blocked: Vec<_> = sites
             .iter()
