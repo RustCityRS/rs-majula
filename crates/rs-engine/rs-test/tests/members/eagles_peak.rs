@@ -38,7 +38,7 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
         .harness_player(client.pid)
-        .unwrap()
+        .expect("eagles_peak.rs:41")
         .vars
         .get(v.g2())
         .as_int()
@@ -46,25 +46,35 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
     let o = id(engine, "obj", name);
-    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let inv = engine
+        .cache
+        .invs
+        .get_by_debugname("inv")
+        .expect("eagles_peak.rs:49")
+        .id;
     engine
         .harness_player_mut(client.pid)
-        .unwrap()
+        .expect("eagles_peak.rs:52")
         .invs
         .get_mut(&inv)
-        .unwrap()
+        .expect("eagles_peak.rs:55")
         .set(slot, o, count);
 }
 
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
-    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let inv = engine
+        .cache
+        .invs
+        .get_by_debugname("inv")
+        .expect("eagles_peak.rs:61")
+        .id;
     engine
         .harness_player(client.pid)
-        .unwrap()
+        .expect("eagles_peak.rs:64")
         .invs
         .get(&inv)
-        .unwrap()
+        .expect("eagles_peak.rs:67")
         .total(o) as i32
 }
 
@@ -72,11 +82,17 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         engine.tick();
     }
+    // A real client is never silent for long; the server drops one that is.
+    client.send(ClientProt::NoTimeout, &[]);
     client.packets();
 }
 
 fn at(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine
+        .harness_player(client.pid)
+        .expect("eagles_peak.rs:81")
+        .pathing
+        .coord;
     (c.x(), c.y(), c.z())
 }
 
@@ -135,7 +151,7 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
     let old = varp(engine, client, "eaglepeak");
     engine
         .harness_player_mut(client.pid)
-        .unwrap()
+        .expect("eagles_peak.rs:140")
         .vars
         .set(v.g2(), VarValue::Int((old & !0x3F) | stage));
 }
@@ -151,7 +167,9 @@ fn login_hunter(engine: &mut Engine, name: &str, stage: i32, hunter: u16) -> Har
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    let player = engine.harness_player_mut(client.pid).unwrap();
+    let player = engine
+        .harness_player_mut(client.pid)
+        .expect("eagles_peak.rs:156");
     player.stats.levels[HUNTER] = hunter;
     player.stats.base_levels[HUNTER] = hunter;
     set_stage(engine, &client, stage);
@@ -303,9 +321,16 @@ fn stand_by(engine: &mut Engine, client: &mut HarnessClient, level: u8, (x, z): 
 
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
-    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    let player = engine.harness_player(client.pid).unwrap();
-    let inv = player.invs.get(&inv).unwrap();
+    let inv = engine
+        .cache
+        .invs
+        .get_by_debugname("inv")
+        .expect("eagles_peak.rs:308")
+        .id;
+    let player = engine
+        .harness_player(client.pid)
+        .expect("eagles_peak.rs:309");
+    let inv = player.invs.get(&inv).expect("eagles_peak.rs:310");
     (0..28)
         .find(|&s| inv.has_at(s, o))
         .unwrap_or_else(|| panic!("{name} is held")) as i32
@@ -513,13 +538,18 @@ const FANCY_DRESS: (u16, u16) = (3281, 3398);
 
 fn wear(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
     let o = id(engine, "obj", name);
-    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let worn = engine
+        .cache
+        .invs
+        .get_by_debugname("worn")
+        .expect("eagles_peak.rs:518")
+        .id;
     engine
         .harness_player_mut(client.pid)
-        .unwrap()
+        .expect("eagles_peak.rs:521")
         .invs
         .get_mut(&worn)
-        .unwrap()
+        .expect("eagles_peak.rs:524")
         .set(slot, o, 1);
 }
 
@@ -844,7 +874,12 @@ fn beat_kebbit(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
     // Killed (one life point, defence 1: the test is the drop, not the dice); the player's life
     // stays full.
     {
-        let stats = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
+        let stats = &mut engine
+            .get_npc_mut(nid)
+            .expect("eagles_peak.rs:849")
+            .npc
+            .stats
+            .levels;
         stats[NpcStat::Hitpoints as usize] = 1;
         stats[NpcStat::Defence as usize] = 1;
     }
@@ -852,7 +887,9 @@ fn beat_kebbit(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) {
         if tick % 20 == 0 {
             client.send(ClientProt::NoTimeout, &[]);
         }
-        let p = engine.harness_player_mut(client.pid).unwrap();
+        let p = engine
+            .harness_player_mut(client.pid)
+            .expect("eagles_peak.rs:857");
         rs_test::life::set(p, 99 * rs_test::life::SCALE);
         if tick % 6 == 0 && engine.get_npc(nid).is_some() {
             client.op_npc(2, nid);
@@ -964,7 +1001,12 @@ fn the_silver_feather_trail_and_the_kebbit() {
         assert_eq!(held(engine, &client, "eaglepeak_crystal_feather2"), 0);
         // 2011's kebbit: 400 life points, a strength for a max hit of 20.
         {
-            let stats = &engine.get_npc(nid).unwrap().npc.stats.levels;
+            let stats = &engine
+                .get_npc(nid)
+                .expect("eagles_peak.rs:969")
+                .npc
+                .stats
+                .levels;
             assert_eq!(stats[NpcStat::Hitpoints as usize], 400);
             assert_eq!(stats[NpcStat::Strength as usize], 6);
         }
@@ -1186,14 +1228,23 @@ fn the_player_path_from_the_disguise_to_the_eagle_ride() {
         assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
 
         let qp = varp(engine, &client, "qp");
-        let xp = engine.harness_player(client.pid).unwrap().stats.xp[HUNTER];
+        let xp = engine
+            .harness_player(client.pid)
+            .expect("eagles_peak.rs:1191")
+            .stats
+            .xp[HUNTER];
         stand_by(engine, &mut client, 0, CHARLIE);
         talk(engine, &mut client, &[]);
         settle(engine, &mut client, 5);
         assert_eq!(stage(engine, &client), 40);
         assert_eq!(varp(engine, &client, "qp") - qp, 2, "2 quest points");
         assert_eq!(
-            engine.harness_player(client.pid).unwrap().stats.xp[HUNTER] - xp,
+            engine
+                .harness_player(client.pid)
+                .expect("eagles_peak.rs:1198")
+                .stats
+                .xp[HUNTER]
+                - xp,
             25000
         );
         assert_eq!(held(engine, &client, "hunting_box_trap"), 1);
@@ -1323,12 +1374,12 @@ fn gold_room(engine: &mut Engine, client: &mut HarnessClient) {
         (Lever(0, 1), 0b0001, 0b00100),
         (Lever(1, 1), 0b0101, 0b00100),
         (
-            Feed("eaglepeak_bird_feeder3", (1962, 4894)),
+            Feed("eaglepeak_bird_feeder4", (1966, 4890)),
             0b0101,
-            0b01100,
+            0b10100,
         ),
         (
-            Feed("eaglepeak_bird_feeder4", (1966, 4890)),
+            Feed("eaglepeak_bird_feeder3", (1962, 4894)),
             0b0101,
             0b11100,
         ),
@@ -1476,6 +1527,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             0,
         );
 
+        eprintln!("whole quest: costumes");
         give(engine, &client, 20, "swamp_tar", 1);
         give(engine, &client, 21, "yellowdye", 1);
         give(engine, &client, 22, "coins", 50);
@@ -1492,6 +1544,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         );
         assert_eq!(at(engine, &client).1, 3, "into the cave again");
 
+        eprintln!("whole quest: bronze");
         // Bronze: the net trap and the four winches.
         tunnel(
             engine,
@@ -1524,6 +1577,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             3,
         );
 
+        eprintln!("whole quest: silver");
         // Silver: the trail and the kebbit.
         tunnel(
             engine,
@@ -1557,7 +1611,12 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         let (nid, ..) =
             npc(engine, &client, "eaglepeak_uber_kebbit").expect("the kebbit comes out");
         assert_eq!(
-            engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize],
+            engine
+                .get_npc(nid)
+                .expect("eagles_peak.rs:1562")
+                .npc
+                .stats
+                .levels[NpcStat::Hitpoints as usize],
             400
         );
         beat_kebbit(engine, &mut client, nid);
@@ -1577,6 +1636,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             3,
         );
 
+        eprintln!("whole quest: gold");
         // Gold.
         tunnel(
             engine,
@@ -1594,6 +1654,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             3,
         );
 
+        eprintln!("whole quest: door");
         // The three feathers open the Eagle door.
         for f in [
             "eaglepeak_crystal_feather1",
@@ -1615,6 +1676,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             at(engine, &client)
         );
 
+        eprintln!("whole quest: eagle");
         // Past the guard eagle in the costume, and Nickolaus gets his.
         wear_held(engine, &mut client, "hunting_fake_beak");
         wear_held(engine, &mut client, "hunting_eagle_cape");
@@ -1646,14 +1708,23 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         assert_eq!(held(engine, &client, "hunting_ferret"), 1);
 
         let qp = varp(engine, &client, "qp");
-        let xp = engine.harness_player(client.pid).unwrap().stats.xp[HUNTER];
+        let xp = engine
+            .harness_player(client.pid)
+            .expect("eagles_peak.rs:1651")
+            .stats
+            .xp[HUNTER];
         stand_by(engine, &mut client, 0, CHARLIE);
         talk(engine, &mut client, &[]);
         settle(engine, &mut client, 5);
         assert_eq!(stage(engine, &client), 40);
         assert_eq!(varp(engine, &client, "qp") - qp, 2, "2 quest points");
         assert_eq!(
-            engine.harness_player(client.pid).unwrap().stats.xp[HUNTER] - xp,
+            engine
+                .harness_player(client.pid)
+                .expect("eagles_peak.rs:1658")
+                .stats
+                .xp[HUNTER]
+                - xp,
             25000
         );
         no_script_errors(engine, "whole quest");
