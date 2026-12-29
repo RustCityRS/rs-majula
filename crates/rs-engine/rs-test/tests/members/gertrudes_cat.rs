@@ -361,37 +361,3 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         assert!(errors.is_empty(), "no script errors: {errors:?}");
     });
 }
-
-#[test]
-fn lumberyard_dump() {
-    runner::on_loaded_engine(|_engine| {
-        use rsmod::rsmod::collision::collision_strategy::CollisionType;
-        let mut seen = std::collections::HashSet::new();
-        let mut todo = vec![(3296u16, 3498u16)];
-        seen.insert(todo[0]);
-        while let Some((x, z)) = todo.pop() {
-            for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
-                if !rsmod::can_travel(0, x, z, dx, dz, 1, 0, CollisionType::Normal) {
-                    continue;
-                }
-                let next = ((x as i32 + dx as i32) as u16, (z as i32 + dz as i32) as u16);
-                if (3285..=3325).contains(&next.0)
-                    && (3485..=3525).contains(&next.1)
-                    && seen.insert(next)
-                {
-                    todo.push(next);
-                }
-            }
-        }
-        for z in (3486..=3522u16).rev() {
-            let row: String = (3290..=3322u16)
-                .map(|x| match (seen.contains(&(x, z)), rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)) {
-                    (true, _) => '.',
-                    (false, true) => '#',
-                    (false, false) => ' ',
-                })
-                .collect();
-            println!("MAP {z} {row}");
-        }
-    });
-}
