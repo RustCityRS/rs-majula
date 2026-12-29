@@ -296,8 +296,9 @@ fn veldaban_offers_and_the_player_accepts() {
             ],
         );
         assert_eq!(stage(engine, &client), 5, "started");
+        // 2011's journal text was not found: only the title is shown while in progress.
         let text = journal(engine, &mut client);
-        assert!(text.contains("Blasidar"), "{text}");
+        assert!(text.trim().is_empty(), "{text}");
         no_script_errors(engine, "the offer");
     });
 }
@@ -440,6 +441,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
         "obj" => &engine.cache.objs.debugnames,
         "loc" => &engine.cache.locs.debugnames,
         "varp" => &engine.cache.varps.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
         _ => unreachable!(),
     };
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
@@ -1287,5 +1289,134 @@ fn some_companies_will_not_have_the_player() {
         let t = converse(engine, &mut client, &[], 20);
         assert!(!t.said("And what can I do for you?"), "{:?}", t.texts);
         no_script_errors(engine, "the refusals");
+    });
+}
+
+/// Stage 20 with all three of the model's items given and `company` supported and joined.
+fn supporting(company: i32) -> i32 {
+    20 | (1 << 7) | (1 << 8) | (7 << 11) | (company << 15) | (company << 19)
+}
+
+const COMMANDER: (u16, u16) = (2826, 10215);
+const NOTES: &str = "dwarf_meeting_notes1";
+
+/// Reports to Veldaban with `choices` and checks what the quest's end pays.
+fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
+    let mut client = login(engine, name, supporting(2), COMMANDER);
+    let xp = engine.harness_player(client.pid).unwrap().stats.xp;
+    let qp = named_varp(engine, &client, "qp");
+    let t = talk(
+        engine,
+        &mut client,
+        "dwarf_city_black_guard_leader",
+        choices,
+    );
+    let mut t = t;
+    let after = watch(engine, &mut client, 20);
+    t.texts.extend(after.texts);
+    assert_eq!(stage(engine, &client), 50, "complete; {:?}", t.texts);
+    let gained = engine.harness_player(client.pid).unwrap().stats.xp;
+    for (stat, tenths) in [
+        (CRAFTING, 25000),
+        (14, 25000), // mining
+        (13, 25000), // smithing
+        (FIREMAKING, 15000),
+        (MAGIC, 15000),
+        (THIEVING, 15000),
+    ] {
+        assert_eq!(gained[stat] - xp[stat], tenths, "stat {stat}'s xp");
+    }
+    assert_eq!(named_varp(engine, &client, "qp") - qp, 2, "2 quest points");
+    assert_eq!(held(engine, &client, NOTES), 1, "the meeting's notes");
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    assert!(
+        c.x().abs_diff(COMMANDER.0) <= 3 && c.z().abs_diff(COMMANDER.1) <= 3 && c.y() == 0,
+        "back beside Veldaban"
+    );
+    engine.harness_close_modal(client.pid);
+    settle(engine, &mut client, 2);
+    let mut p = ClientPacket::new();
+    p.p4(149 << 16)
+        .p2_alt2(slot_of(engine, &client, NOTES))
+        .p2_alt1(id(engine, "obj", NOTES).int());
+    client.send(ClientProt::OpHeld1, &p.finish());
+    let notes = watch(engine, &mut client, 3);
+    for line in ["Consortium Meeting 43517", "Yellow Fortune was suggested"] {
+        let all = notes.texts.join(" ");
+        assert!(all.contains(line), "{line:?}; {all}");
+    }
+    no_script_errors(engine, "the finish");
+    t
+}
+
+#[test]
+fn the_meeting_is_attended_and_the_quest_ends() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let t = finish(
+            engine,
+            "gdmeeting",
+            &["I'm ready.", "I want to attend, no matter how long it takes!"],
+        );
+        says(
+            &t,
+            &[
+                "I have told the director of the Yellow Fortune",
+                "Clearly it is I who is most suitable.",
+                "let the human speak.",
+                "I choose... The Yellow Fortune!",
+                "You'll regret this, all of you!",
+                "A little while later...",
+            ],
+        );
+        // The cutscene's tiles are open floor, and its cast does not stay behind.
+        for (x, z) in [
+            (2879, 10193),
+            (2880, 10193),
+            (2877, 10201),
+            (2879, 10201),
+            (2881, 10201),
+            (2877, 10195),
+            (2879, 10195),
+            (2881, 10195),
+            (2876, 10198),
+            (2882, 10198),
+        ] {
+            assert!(
+                !rsmod::is_flagged(x, z, 2, 0x100 | 0x200000),
+                "{x}, {z} is open floor"
+            );
+        }
+        for npc in [
+            "dwarf_city_director_red_axe_cutscene",
+            "dwarf_city_black_guard_leader_cutscene",
+        ] {
+            let want = id(engine, "npc", npc);
+            assert!(
+                !engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .any(|n| n.npc.uid.id() == want.int() as u16),
+                "{npc} is gone"
+            );
+        }
+    });
+}
+
+#[test]
+fn the_meeting_is_skipped_for_its_notes() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let t = finish(
+            engine,
+            "gdnotes",
+            &[
+                "I'm ready.",
+                "I do NOT want to attend, I don't have time to waste.",
+            ],
+        );
+        assert!(!t.said("Clearly it is I"), "no cutscene; {:?}", t.texts);
     });
 }
