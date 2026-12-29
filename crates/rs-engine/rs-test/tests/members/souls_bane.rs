@@ -1213,13 +1213,6 @@ fn talk_on(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Conver
 fn whole_quest_from_launa_to_the_reward() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        std::panic::set_hook(Box::new(|i| {
-            let t = std::backtrace::Backtrace::force_capture();
-            let _ = std::fs::write(
-                "/tmp/claude-1000/s/947325902898/scratchpad/panic376.txt",
-                format!("{i}\n{t}"),
-            );
-        }));
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "sb_whole", 0);
         let rope = *engine.cache.objs.debugnames.get("rope").expect("rope");
@@ -1397,7 +1390,11 @@ fn whole_quest_from_launa_to_the_reward() {
         messages(engine, &mut client, 6, &mut seen);
         converse(engine, &mut client, &[], 400);
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 6, "Tolna defeated");
-        talk_on(engine, &mut client, "soulbane_tolna");
+        // He says nothing as he takes the player up (no transcript line). `converse` sends nothing
+        // while no box opens, which would idle the client out, so tick with `messages` instead.
+        let (tolna, ..) = npcs(engine, "soulbane_tolna")[0];
+        client.op_npc(1, tolna);
+        messages(engine, &mut client, 20, &mut seen);
         assert_eq!(
             rift_top(engine, &client),
             (51 * 64 + 46, 53 * 64 + 59, 0),
