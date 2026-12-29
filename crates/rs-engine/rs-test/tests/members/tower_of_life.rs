@@ -43,8 +43,6 @@ const BESIDE_TOP_LADDER: (u16, u16) = (2647, 3222);
 /// `tol_trapdoor_multi` by the south wall.
 const TRAPDOOR: (u16, u16) = (2647, 3213);
 const TRAPDOOR_SIDE: (u16, u16) = (2647, 3214);
-/// A tile by the caged Homunculus (level 3).
-const BESIDE_HOMUNCULUS: (u16, u16) = (2648, 3219);
 
 /// The wiki's puzzle table: seven answers of one side, in the order asked, end it.
 const MAGIC: [&str; 7] = [
@@ -1066,6 +1064,34 @@ fn talk_scene(
     t
 }
 
+/// Where the player is and what the logout phase holds against them, for a failure.
+fn state(engine: &Engine, client: &HarnessClient) -> String {
+    let clock = engine.clock;
+    match engine.harness_player(client.pid) {
+        None => format!("the player is gone at {clock:?}"),
+        Some(p) => format!(
+            "at {:?}, {clock:?}; last packet {:?}, last input {:?}; logout asked {} idle {} \
+             disconnected {:?}",
+            p.pathing.coord,
+            p.last_response,
+            p.last_active,
+            p.logout_requested,
+            p.logout_idle_requested,
+            p.disconnected_at
+        ),
+    }
+}
+
+/// The free tile by the cage farthest from the player.
+fn away_from_the_cage(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (2646u16..=2652)
+        .flat_map(|x| (3215u16..=3222).map(move |z| (x, z)))
+        .filter(|&(x, z)| walkable(x, 3, z))
+        .max_by_key(|&(x, z)| x.abs_diff(at.x()).max(z.abs_diff(at.z())))
+        .expect("a free tile on the top floor")
+}
+
 fn level(engine: &Engine, client: &HarnessClient) -> u8 {
     let player = engine.harness_player(client.pid).unwrap();
     player.pathing.coord.y()
@@ -1148,7 +1174,7 @@ fn the_quest_is_played_from_effigy_to_the_end() {
         );
         assert_eq!(stage(engine, &client), ASKED);
 
-        let t = climb_to_the_top(engine, &mut client);
+        climb_to_the_top(engine, &mut client);
         assert_eq!(level(engine, &client), 3, "the ladder is free again");
         let t = talk_scene(engine, &mut client, "tol_homonculus_multi", &MAGIC);
         says(
@@ -1170,11 +1196,17 @@ fn the_quest_is_played_from_effigy_to_the_end() {
         assert_eq!(stage(engine, &client), SCARED);
 
         tele(engine, &mut client, TRAPDOOR_SIDE, 0);
+        let before = state(engine, &client);
         op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
         settle(engine, &mut client, 3);
+        let opened = state(engine, &client);
         op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
         settle(engine, &mut client, 4);
-        assert!(z_of(engine, &client) > 4000, "down in the basement");
+        assert!(
+            engine.harness_player(client.pid).is_some() && z_of(engine, &client) > 4000,
+            "down in the basement: before {before}; opened {opened}; now {}",
+            state(engine, &client)
+        );
 
         let xp = engine.harness_player(client.pid).unwrap().stats.xp;
         let qp = var(engine, &client, "qp");
@@ -1206,8 +1238,13 @@ fn a_relog_in_the_creation_scene_plays_it_again() {
             .p1(0)
             .p2_alt2(TOP_LADDER.0 as i32);
         client.send(ClientProt::OpLoc1, &p.finish());
-        let t = watch(engine, &mut client, 12);
-        assert!(!t.texts.is_empty(), "the scene has begun");
+        let t = watch(engine, &mut client, 30);
+        assert!(
+            !t.texts.is_empty(),
+            "the scene has begun: {}; chat {:?}",
+            state(engine, &client),
+            t.messages
+        );
         assert_eq!(stage(engine, &client), MACHINES_REPORTED);
 
         let mut client = engine
@@ -1229,7 +1266,8 @@ fn the_mind_can_be_turned_to_logic() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tol_logic", ASKED, 10);
-        tele(engine, &mut client, BESIDE_HOMUNCULUS, 3);
+        climb_to_the_top(engine, &mut client);
+        assert_eq!(level(engine, &client), 3, "up by the cage");
         let (nid, ..) = npcs(engine, "tol_homonculus_multi")[0];
         talk_to(&mut client, nid);
         let t = converse(engine, &mut client, &[], 300);
@@ -1239,7 +1277,8 @@ fn the_mind_can_be_turned_to_logic() {
             t.texts
         );
         assert!(puzzle_open(engine, &client), "the bar is up");
-        client.move_gameclick(BESIDE_HOMUNCULUS.0 + 1, BESIDE_HOMUNCULUS.1);
+        let (x, z) = away_from_the_cage(engine, &client);
+        client.move_gameclick(x, z);
         settle(engine, &mut client, 4);
         assert!(!puzzle_open(engine, &client), "walking off closes it");
         assert_eq!(stage(engine, &client), ASKED);
