@@ -55,12 +55,7 @@ fn visit_npc(engine: &mut Engine, name: &str, ready: bool, stage: i32) -> Harnes
     for _ in 0..10 {
         engine.tick();
     }
-    // The tiles beside King Roald are behind his throne: he is spoken to from the carpet in front.
     world::meet(engine, client.pid, nid);
-    if name == "king_roald" {
-        let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
-        engine.harness_telejump(client.pid, c.x(), c.y(), c.z() - 3);
-    }
     let vars: Vec<(u16, i32)> = [
         ("zemo_base1", stage),
         ("squire", 7),

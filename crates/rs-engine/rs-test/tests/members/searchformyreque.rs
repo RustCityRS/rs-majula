@@ -331,7 +331,7 @@ fn myreque_cyreg_answers_boat_and_fare() {
             600,
         );
         assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
-        assert!(talk.said("I don't have anything which I can use against them at this time."), "{:?}", talk.texts);
+        assert!(talk.said("I don't have anything which I can use against them at this time."), "{:?} {:?}", talk.texts, talk.messages);
         assert_eq!(get(engine, &client, "routequest"), 15, "boatman agreed");
 
         // Pouch of 5 and 3 planks: he takes the planks and the boat is ready.
@@ -346,7 +346,7 @@ fn myreque_cyreg_answers_boat_and_fare() {
             &["Give wooden planks to Cyreg.", "Give wooden planks to Cyreg."],
             600,
         );
-        assert!(talk.said("Very well, You can take the boat."), "{:?}", talk.texts);
+        assert!(talk.said("Very well, You can take the boat."), "{:?} {:?}", talk.texts, talk.messages);
         assert_eq!(get(engine, &client, "routequest"), 20, "boat repaired");
         assert_eq!(held(engine, &client, "woodplank"), 0, "planks taken");
 
