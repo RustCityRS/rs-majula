@@ -167,6 +167,8 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    // A client silent for 100 ticks is logged out.
+    client.send(ClientProt::NoTimeout, &[]);
     for _ in 0..ticks {
         engine.tick();
     }
@@ -504,8 +506,9 @@ fn the_body_and_head_drop_the_statue_into_the_temple() {
 
         use_on_statue(engine, &mut client, "enakh_statue_head_camel");
         let mut texts = Vec::new();
-        for _ in 0..4 {
-            texts.extend(converse(engine, &mut client, &[], 300).texts);
+        for _ in 0..6 {
+            // converse sends nothing while no box is open: stay under the 100-tick timeout.
+            texts.extend(converse(engine, &mut client, &[], 60).texts);
             settle(engine, &mut client, 10);
         }
         let t = Conversation {
