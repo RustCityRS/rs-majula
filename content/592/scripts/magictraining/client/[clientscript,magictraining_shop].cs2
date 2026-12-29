@@ -25,7 +25,7 @@ while ($int0 <= inv_size(magictraining_inventory)) {
             if_setposition(magictraining_shop:magictraining_shop_upgrade3, calc($int5 - 8), calc($int6 + 94), ^setpos_abs_left, ^setpos_abs_top);
         }
         cc_setobject(inv_getobj(magictraining_inventory, $int0), inv_getnum(magictraining_inventory, $int0));
-        cc_setgraphicshadow(0x000000);
+        cc_setgraphicshadow(^black);
         cc_setopbase("<col=ff9040><oc_name(inv_getobj(magictraining_inventory, $int0))>");
         cc_setoutline(1);
         cc_setop(1, "Value");

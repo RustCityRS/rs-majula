@@ -78,6 +78,7 @@
 ^dragon_questpoints = 2
 ^druid_questpoints = 4
 ^druidspirit_questpoints = 2
+^myreque2_questpoints = 2
 ^drunkmonk_questpoints = 1
 ^elemental_workshop_questpoints = 1
 ^elena_questpoints = 1
@@ -137,6 +138,7 @@
 ^mortton_quest_complete = 85
 ^viking_complete = 10
 ^horror_complete = 10
+^routequest_complete = 105
 ^death_questpoints = 1
 ^troll_questpoints = 1
 ^troll_love_questpoints = 2
@@ -212,8 +214,6 @@
 ^hauntedmine_questpoints = 2
 
 // Devious Minds (2011; not in 289): questpoints=1, master varbit devious_main done at 80.
-^devious_questpoints = 1
-^devious_complete = 80
 
 // Forgiveness of a Chaos Dwarf (2011): quest config 35, questpoints=2, masterquestvarpbit=ra3_quest,10,80.
 ^forgiveness_questpoints = 2
@@ -249,7 +249,7 @@
 ^senntisten_questpoints = 2
 
 // Recipe for Disaster: Freeing Pirate Pete (2011; sub-quest of Recipe for Disaster), varpbit hundred_pirate_quest_var (cache 647: 10 and 110 are the masterquestvarpbit's start and end).
-// No source found: the values between 10 and 110; they only order the steps of the quest.
+// STAND-IN: the values between 10 and 110 (15 to 60) are our own; they only order the steps of the quest.
 ^rfd_pete_questpoints = 1
 // 1,000 xp in each of Cooking, Crafting, Fishing and Smithing (the engine counts tenths of xp).
 ^rfd_pete_reward_xp = 10000
@@ -310,3 +310,57 @@
 // Cache 786: reward qp 3 (2011 wiki, Making History revid 541990: single source).
 ^making_history_questpoints = 3
 ^making_history_complete = 4
+^glo3_questpoints = 1
+
+// Between a Rock... (2008; not in 289): struct_530 param_848 questpoints=2; varp dwarfrock_main progress bits dwarfrock_quest, content stages 10..110.
+^betweenarock_questpoints = 2
+^betweenarock_complete = 110
+
+// The Curse of Arrav (2011, not in 289): quest config 117, questpoints=1, masterquestvarpbit=mah3_main,10,240.
+^curse_of_arrav_questpoints = 1
+^curse_of_arrav_complete = 240
+
+// The Giant Dwarf (2011; not in 289): quest config 134, questpoints=2, masterquestvarpbit=giantdwarf_quest,5,50.
+^giantdwarf_questpoints = 2
+^giantdwarf_complete = 50
+
+// The Tale of the Muspah (2011): quest config 18, questpoints=1, masterquestvarpbit=mah1_quest,5,250.
+^muspah_questpoints = 1
+^muspah_complete = 250
+
+// The Slug Menace: quest config sea_slug_2 (12), questpoints=1, masterquestvarpbit=slug2_main,1,14 (cache 786).
+^slug2_questpoints = 1
+^slug2_complete = 14
+
+// Missing My Mummy (2011, not in 289): quest config 77, questpoints=1, masterquestvarpbit=mom2_main,10,60.
+^mom2_questpoints = 1
+^mom2_complete = 60
+
+// Quiet Before the Swarm (not in 289): quest config 177, questpoints=1, masterquestvarpbit=vkq1_quest,5,90.
+^vkq1_questpoints = 1
+^vkq1_complete = 90
+
+^routequest_questpoints = 2
+
+// Rocking Out: 2 quest points (rs-majula-spec 647/quests/rocking_out.toml).
+^rocko_questpoints = 2
+
+// The Chosen Commander (2011): quest config 114, masterquestvarpbit=chosen_quest,10,110; 3 quest points (spec 647/quests/chosen_commander.toml).
+^chosen_questpoints = 3
+^chosen_complete = 110
+
+// Mountain Daughter (2011; not in 289): quest config, questpoints=2, masterquestvarpbit=mdaughter_quest_var,10,70.
+^mdaughter_questpoints = 2
+^mdaughter_complete = 70
+
+// Rune Mechanics (2011; not in 289): quest 171, questpoints=1, masterquestvarpbit=rm_quest,5,35.
+^rm_questpoints = 1
+^rm_complete = 35
+
+// Spirit of Summer (2011; not in 289): quest 14, questpoints=1, masterquestvarpbit=sum1_quest,5,75.
+^spirit_summer_1_questpoints = 1
+^sum1_complete = 75
+
+// My Arm's Big Adventure (2011; not in 289): quest config 22, questpoints=1, masterquestvarpbit=myarm,10,320.
+^my_arm_questpoints = 1
+^my_arm_complete = 320

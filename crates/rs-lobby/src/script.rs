@@ -27,6 +27,7 @@ impl LobbyVm {
         available.extend(vars::build());
 
         let mut ops = OpsRegistry::<LobbyHost>::new();
+        core::register_pairs(&mut ops);
         for &id in assets.commands.id_to_debugname.keys() {
             if let Ok(opcode) = u16::try_from(id)
                 && let Some(handler) = available.get(opcode)

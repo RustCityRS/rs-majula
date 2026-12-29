@@ -44,6 +44,8 @@
 [oploc1,ame_update_prison_pete_deposit_box] @deposit_box_open;
 [oploc1,ame_update_evil_bob_deopsit_box] @deposit_box_open;
 [oploc1,ame_update_freakyforester_deposit_box] @deposit_box_open;
+// Living Rock Caverns' pulley lift (2011 wiki, Living Rock Caverns, rev 540891).
+[oploc1,lrc_pully_lift] @deposit_box_open;
 
 // An item used on a box: "A window will open in the player's chat screen,
 // asking the number of items" (the wiki, above): the bank's Deposit-X.
@@ -74,6 +76,10 @@ if_setevents(bank_deposit_box:icons, 0, 27, ~inv_ops(^if_op1, ^if_op2, ^if_op3, 
 
 [if_close,bank_deposit_box]
 inv_stoptransmit(bank_deposit_box:icons);
+// Rocking Out: the arrested player's locker closes with everything stored.
+if (%rocko_quest = ^rocko_under_arrest) {
+    queue(rocko_stored, 0, 0);
+}
 
 // The bank's own deposit (bank_deposit.rs2): its amounts, its X (asked, and
 // kept for the bank's Deposit-<X>), its checks and its messages.

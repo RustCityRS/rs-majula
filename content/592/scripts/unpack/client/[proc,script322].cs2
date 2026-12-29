@@ -55,7 +55,7 @@ while ($int7 < 78) {
     cc_setsize(31, 12, ^setsize_abs, ^setsize_abs);
     cc_setposition(calc($int5 + 13), calc($int6 + 39), ^setpos_abs_left, ^setpos_abs_top);
     cc_settextfont(p11_full);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
     cc_settext(tostring(max(1, oc_param($obj13, param_457))));
     cc_settextshadow(true);
