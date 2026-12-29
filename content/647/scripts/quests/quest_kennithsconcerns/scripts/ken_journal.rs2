@@ -1,0 +1,9 @@
+// Kennith's Concerns' journal, View on the quest list's row 134 (quest_list.rs2).
+// No source found: the journal's wording at any stage (no recording or 2011 page of it), so no stage
+// shows text; only the closing line every quest's journal ends with.
+[label,questlist_kennithsconcerns]
+def_string $text = "";
+if (%ken_main = ^ken_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Kennith's Concerns", $text);
