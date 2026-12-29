@@ -425,6 +425,11 @@ fn talk_nickolaus(
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 400);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    assert!(
+        !talk.texts.is_empty(),
+        "Nickolaus said nothing to {:?}",
+        at(engine, client)
+    );
     talk
 }
 
@@ -1524,6 +1529,11 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             OUTCROP,
         );
         assert_eq!(at(engine, &client).1, 3, "into the cave");
+
+        // He is out of sight from the cave's mouth: walk down to the ledge.
+        client.move_gameclick(LEDGE.0, LEDGE.1);
+        arrive(engine, &mut client);
+        assert_eq!(at(engine, &client), (LEDGE.0, 3, LEDGE.1), "to the ledge");
 
         talk_nickolaus(engine, &mut client, &["Oh, but I'd come to rescue you."]);
         eprintln!("whole quest: check 4, tick {}", engine.clock);
