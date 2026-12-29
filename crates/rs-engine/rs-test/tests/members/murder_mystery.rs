@@ -41,7 +41,8 @@ const BACKPACK: i32 = 149 << 16;
 /// The grounds' front gate, its left leaf.
 const GATE: (u16, u16) = (2741, 3555);
 const STAIRS: (u16, u16) = (2736, 3581);
-/// The house's doors on each floor (maps/l42_55): the double front door and the posh doors.
+/// The house's doors on each floor (maps/l42_55): the double front door, the posh doors and the
+/// door of the room with the sacks.
 const DOORS: [&[(&str, u16, u16)]; 2] = [
     &[
         ("kr_mansion_double_door_l", 2740, 3572),
@@ -52,6 +53,7 @@ const DOORS: [&[(&str, u16, u16)]; 2] = [
         ("kr_sin_poshdoor", 2741, 3576),
         ("kr_sin_poshdoor", 2745, 3575),
         ("kr_sin_poshdoor", 2746, 3576),
+        ("kr_sin_poordoor", 2731, 3579),
     ],
     &[
         ("kr_sin_poshdoor", 2735, 3578),
@@ -560,29 +562,8 @@ fn reach(
     if !unreached(&t) {
         return t;
     }
-    let (x, z, level) = at(engine, client);
-    println!("  unreached {loc} {to:?}, at ({x}, {z}, {level})");
-    for dz in (-1..=1i32).rev() {
-        let row: Vec<String> = (-2..=3i32)
-            .map(|dx| {
-                let (fx, fz) = ((to.0 as i32 + dx) as u16, (to.1 as i32 + dz) as u16);
-                let bits: Vec<u32> = (0..32)
-                    .filter(|bit| rsmod::is_flagged(fx, fz, level, 1 << bit))
-                    .collect();
-                format!("({fx},{fz}) {bits:?}")
-            })
-            .collect();
-        println!("  {}", row.join("  "));
-    }
     open_doors(engine, client);
-    let t = op_loc(engine, client, op, loc, to, choices);
-    println!(
-        "  after the doors: texts {:?}, chat {:?}, at {:?}",
-        t.texts,
-        t.messages,
-        at(engine, client)
-    );
-    t
+    op_loc(engine, client, op, loc, to, choices)
 }
 
 /// Up or down the mansion's staircase.
@@ -768,17 +749,6 @@ fn murder_mystery_plays_from_the_gate_to_the_reward() {
                 (2731, 3582),
                 &["Yes, it might be useful."],
             );
-            // There are two sacks side by side; a player who cannot get to one clicks the other.
-            if held(engine, &client, "murderpaper") == 0 {
-                reach(
-                    engine,
-                    &mut client,
-                    2,
-                    "murdersacks",
-                    (2732, 3582),
-                    &["Yes, it might be useful."],
-                );
-            }
             assert_eq!(held(engine, &client, "murderpaper"), 1);
             use_on(engine, &mut client, "pot_flour", obj);
             use_on(engine, &mut client, "murderpaper", &format!("{obj}dust"));
