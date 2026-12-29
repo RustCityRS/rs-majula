@@ -7,7 +7,7 @@
 //! passing test exercises the same script, VM and engine code a client would.
 //!
 //! From rev 530: the test commands are declared by the content's
-//! `engine.rs2`, and the harness is built on the 530, 647 and 742 login paths.
+//! `engine.rs2`, and the harness is built on the 530, 592, 647 and 742 login paths.
 
 #[cfg(before_530)]
 use rs_engine as _;

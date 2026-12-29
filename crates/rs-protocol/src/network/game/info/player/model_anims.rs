@@ -17,11 +17,23 @@ pub struct PlayerInfoModelAnims<'a> {
 
 impl InfoMessage for PlayerInfoModelAnims<'_> {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
+        #[cfg(rev = "530")]
         buf.p1_alt2(self.anims.len() as u8);
+        #[cfg(rev = "592")]
+        buf.p1(self.anims.len() as u8);
         for anim in self.anims {
-            buf.p2_alt1(anim.seq);
-            buf.p1_alt1(anim.delay);
-            buf.p2(anim.slots);
+            #[cfg(rev = "530")]
+            {
+                buf.p2_alt1(anim.seq);
+                buf.p1_alt1(anim.delay);
+                buf.p2(anim.slots);
+            }
+            #[cfg(rev = "592")]
+            {
+                buf.p2(anim.seq);
+                buf.p1_alt3(anim.delay);
+                buf.p2_alt1(anim.slots);
+            }
         }
     }
 

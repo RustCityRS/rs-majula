@@ -1,0 +1,38 @@
+// 2274
+[proc,clientscript_2274](int $int0)
+def_int $int1 = %loginscreen_focus;
+%loginscreen_focus = $int0;
+%loginscreen_focustime = clientclock;
+~clientscript_2278($int0, $int1);
+if_sethide(loginscreen:com_283, false);
+if_sethide(loginscreen:com_276, false);
+~clientscript_2269;
+switch_int ($int0) {
+    case 12 :
+        if (if_getgraphic(loginscreen:com_283) = login_cross) {
+            if_sethide(loginscreen:com_283, true);
+        }
+        if_setontimer(loginscreen:com_164, "clientscript_2270");
+    case 13 :
+        if (if_getgraphic(loginscreen:com_276) = login_cross) {
+            if_sethide(loginscreen:com_276, true);
+        }
+        if_setontimer(loginscreen:com_164, "clientscript_2270");
+    case 19 :
+        if_sethide(loginscreen:com_230, false);
+        ~clientscript_2271;
+    case 20 :
+        if_sethide(loginscreen:com_233, false);
+        ~clientscript_2271;
+    case default :
+        ~clientscript_2271;
+}
+if ($int1 = 12 & $int0 ! 12) {
+    ~clientscript_2287(loginscreen:com_270, loginscreen:com_283);
+    if ($int0 = 13 & compare(%varclient_1216, %varclient_1217) ! 0) {
+        %varclient_1217 = "";
+        ~clientscript_2255(%varclient_1217, loginscreen:com_277, 13, 0);
+    }
+} else if ($int1 = 13 & $int0 ! 13) {
+    ~clientscript_2288(loginscreen:com_270, loginscreen:com_276);
+}

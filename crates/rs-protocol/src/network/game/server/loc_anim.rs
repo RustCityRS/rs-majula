@@ -27,12 +27,20 @@ impl ServerProtMessage for LocAnim {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for LocAnim {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt3(self.coord);
         buf.p1_alt3(self.shape_angle);
         buf.p2_alt1(self.seq.g2());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.seq.g2());
+        buf.p1_alt2(self.coord);
+        buf.p1_alt2(self.shape_angle);
     }
 
     fn sizeof(&self) -> usize {

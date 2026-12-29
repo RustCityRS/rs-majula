@@ -1,15 +1,15 @@
 use crate::active_player::ActivePlayer;
 use crate::clients::client_db::DbRequest;
 use crate::core::engine;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::counters::AutoBan;
 use crate::counters::{self, COUNTERS};
 use crate::handlers::ClientGameHandler;
 use rs_entity::StaffModLevel;
 use rs_protocol::network::game::client::send_snapshot::SendSnapshot;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_util::base37::is_valid_userhash;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_util::base37::to_userhash;
 use rs_vm::ScriptError;
 use rs_vm::engine::ScriptPlayer;
@@ -44,14 +44,14 @@ impl ClientGameHandler for SendSnapshot {
             // 2011's report screen numbers its own rules (fourteen: 2011 wiki,
             // Chat, 2011-05-21): only the jag-era client sending one past the
             // last means a modified client.
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             active.auto_ban(AutoBan::ReportReason);
             return Ok(());
         }
 
-        // Before 647 the client sends the offender's base-37 hash; from 647
+        // Before 592 the client sends the offender's base-37 hash; from 592
         // the name as typed, hashed here as the engine hashes a name.
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let offender37 = {
             if !is_valid_userhash(self.offender as u64) {
                 active.auto_ban(AutoBan::ReportOffender);
@@ -59,7 +59,7 @@ impl ClientGameHandler for SendSnapshot {
             }
             self.offender as u64
         };
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let offender37 = match to_userhash(&self.offender) {
             0 => return Ok(()),
             hash => hash,

@@ -85,6 +85,7 @@ if (db_getfield($data, prayers:prayer, 0) = ^prayer_rapidheal | db_getfield($dat
 }
 
 ~player_combat_stat; // THIS IS VERY IMPORTANT
+~task_lumbridge_beginner(386);
 
 [proc,prayer_deactivate](int $prayer)
 sound_synth(cancel_prayer, 1, 0);

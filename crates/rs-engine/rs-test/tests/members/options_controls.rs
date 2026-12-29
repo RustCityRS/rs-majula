@@ -326,11 +326,13 @@ fn the_logout_tab_logs_out() {
         engine.harness_open_side(client.pid, 182);
         engine.tick();
         // 530's logout button is an if1 one: IF_BUTTON.
-        #[cfg(before_647)]
+        #[cfg(rev = "530")]
         {
             client.if1_button(com("logout:com_6"));
             engine.tick();
         }
+        #[cfg(rev = "592")]
+        click(engine, &mut client, com("logout:com_6"));
         #[cfg(since_647)]
         click(engine, &mut client, com("logout:button2"));
         let mut gone = false;

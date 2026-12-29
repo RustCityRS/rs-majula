@@ -1,4 +1,4 @@
-#[cfg(since_647)]
+#[cfg(since_592)]
 use super::client_table;
 use super::config_entry;
 use super::dbtable::{ColumnDef, PROP_LIST, PROP_REQUIRED, parse_column_def};
@@ -62,11 +62,11 @@ pub fn pack_dbrows(
             })
             .collect();
 
-        if !data_lines.is_empty() || cfg!(since_647) && schema.is_some() {
+        if !data_lines.is_empty() || cfg!(since_592) && schema.is_some() {
             let schema =
                 schema.ok_or_else(|| anyhow::anyhow!("No table defined for dbrow: {debugname}"))?;
 
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             for (column, _) in &data_lines {
                 ensure!(
                     schema.iter().any(|col| col.name == *column),
@@ -100,7 +100,7 @@ pub fn pack_dbrows(
                     ));
                 }
 
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 if fields.is_empty() {
                     continue;
                 }
@@ -127,7 +127,7 @@ pub fn pack_dbrows(
                         };
                         // A name that resolves to nothing packs as -1, which only fails
                         // at runtime ("Song not found: -1"): catch it here instead.
-                        #[cfg(before_647)]
+                        #[cfg(before_592)]
                         if matches!(value, ParamValue::Int(-1)) && val != "null" && val != "-1" {
                             return Err(anyhow::anyhow!(
                                 "{debugname}: {col_name} has unknown {} [{val}]",
@@ -167,16 +167,16 @@ pub fn pack_dbrows(
         server.finish_entry();
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let client = None;
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let client = Some(client_table(file_cache, "dbrow", row_pack, constants)?);
 
     Ok(PackedFile { server, client })
 }
 
-#[cfg(all(test, since_647))]
+#[cfg(all(test, since_592))]
 mod tests {
     use super::*;
     use crate::pack::config::param::type_name_to_char;

@@ -1,4 +1,4 @@
-#[cfg(since_647)]
+#[cfg(since_592)]
 use super::client_table;
 use super::config_entry;
 use super::param::resolve_typed_value;
@@ -108,10 +108,10 @@ pub fn pack_dbtables(
         server.finish_entry();
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let client = None;
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let client = Some(client_table(file_cache, "dbtable", &pack, constants)?);
 
     Ok(PackedFile { server, client })

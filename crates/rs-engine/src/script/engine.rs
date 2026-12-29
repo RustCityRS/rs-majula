@@ -1131,7 +1131,7 @@ impl ScriptEngine for Engine {
                 sound,
                 info,
                 delay,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 volume: 255,
                 #[cfg(since_647)]
                 speed: 256,

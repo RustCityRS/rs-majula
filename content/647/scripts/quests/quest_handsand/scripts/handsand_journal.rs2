@@ -1,0 +1,37 @@
+// The Hand in the Sand's journal, View on the quest list's row 57 (quest_list.rs2).
+// Only pages seen in recordings have text; every other stage shows the title alone. Line breaks
+// in the first page are the recording's; the client wraps the longer sentences itself.
+// youtu.be/70VOK_EHC_8 0:40 (not started), youtu.be/6FyeEDEzhPs 0:57, 3:22 and 12:00,
+// youtu.be/S_wXv8_YRTA 0:37.
+[label,questlist_handsand]
+def_string $text = "";
+def_string $intro = "@red@Bert @dbl@the sandpit worker in Yanille has asked me to investigate the @red@hand @dbl@that he found in the sand.|";
+def_string $shown = "@str@I have spoken to the Guard Captain.|@str@I have shown the hand to the Wizards in Yanille.|";
+if (%handsand_quest = ^handsand_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Bert @dbl@in @red@Yanille @dbl@in the|@dbl@house near the @red@Sandpit|@dbl@Before I begin I will need to:|";
+    if (stat_base(thieving) < ^handsand_req_thieving) {
+        $text = append($text, "@dbl@Have level 17 @red@Thieving.|");
+    } else {
+        $text = append($text, "@str@Have level 17 @red@Thieving.|");
+    }
+    if (stat_base(crafting) < ^handsand_req_crafting) {
+        $text = append($text, "@dbl@Have level 49 @red@Crafting.|");
+    } else {
+        $text = append($text, "@str@Have level 49 @red@Crafting.|");
+    }
+} else if (%handsand_quest = ^handsand_started) {
+    $text = append($intro, "@dbl@I need to speak to the @red@Guard Captain @dbl@who is in the @red@Dragon Inn @dbl@south of the @red@sandpit");
+} else if (%handsand_quest = ^handsand_zavistic_hand) {
+    $text = append($intro, $shown);
+    $text = append($text, "@dbl@Find out why @red@Bert's @dbl@hours have changed.");
+} else if (%handsand_quest = ^handsand_bert_rota) {
+    $text = append($intro, $shown);
+    $text = append($text, "@str@I have Bert's copy of the Rota.|@dbl@I should ask @red@Sandy @dbl@in the @red@Sand Corp @dbl@Offices in @red@Brimhaven @dbl@about Bert's rota.");
+} else if (%handsand_quest = ^handsand_orb & %handsand_serum = ^handsand_serum_made) {
+    $text = append($intro, $shown);
+    $text = append($text, "@str@I have Bert's copy of the Rota.|@str@I have Sandy's copy of the Rota.|@str@I have taken the scroll to @red@Zavistic Rarve.|");
+    $text = append($text, "@red@Betty @dbl@has told me what I need to do to make the @red@Truth Serum@dbl@:|@dbl@Talk to @red@Betty @dbl@to find out how to use the @red@Truth Serum");
+} else if (%handsand_quest = ^handsand_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Hand in the Sand", $text);

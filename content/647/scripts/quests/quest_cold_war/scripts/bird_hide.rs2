@@ -1,0 +1,37 @@
+// The bird hide on the iceberg ridge (C: peng_observer_cabin_multiloc, loc 21246, keyed on varbit
+// peng_multi_hide: 0 not built, 1 built, 2 built and snowy, 3 blown up). Lines: W = wiki oldid
+// 6552410 (13 Nov 2012), "Building a Bird Hide" and "Sabotage!". The planks and nails used are
+// the 10 and 10 the quest asks for (S).
+// No source found: whether the hammer is used up (kept), the animation of building and of
+// covering (none played), and the tool message when an item is missing.
+
+[oplocu,peng_observer_cabin_multiloc]
+if (%peng_quest = ^cold_war_on_iceberg & %peng_multi_hide = ^cold_war_hide_none & last_useitem = plank_oak) {
+    if (inv_total(inv, plank_oak) < ^cold_war_planks | inv_total(inv, nails) < ^cold_war_nails | inv_total(inv, hammer) < 1) {
+        mes("You need 10 oak planks, 10 steel nails and a hammer to build the bird hide.");
+        return;
+    }
+    inv_del(inv, plank_oak, ^cold_war_planks);
+    inv_del(inv, nails, ^cold_war_nails);
+    %peng_multi_hide = ^cold_war_hide_built_loc;
+    ~cold_war_set_progress(^cold_war_hide_built);
+    mes("You create the bird hide structure.");
+    return;
+}
+if (%peng_quest = ^cold_war_hide_built & %peng_multi_hide = ^cold_war_hide_built_loc & last_useitem = spade) {
+    %peng_multi_hide = ^cold_war_hide_snowy;
+    ~cold_war_set_progress(^cold_war_hide_covered);
+    mes("You finish the bird hide.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// 2011's: W "Sabotage!": examining the destroyed hide.
+[oploc1,peng_observer_cabin_multiloc]
+if (%peng_quest = ^cold_war_hide_destroyed & %peng_multi_hide = ^cold_war_hide_blownup) {
+    ~chatplayer("<p,neutral>The hide was destroyed. It's too damaged to rebuild, so we can't use it to observe the penguins any more.");
+    ~cold_war_set_progress(^cold_war_to_zoo);
+    return;
+}
+// No source found: the examine text of the hide in the other states.
+mes("A bird hide.");

@@ -1,0 +1,869 @@
+// 178:0
+[background]
+type=layer
+width=512
+height=334
+transmitop=10
+op10= 
+
+// 178:1
+[com_1]
+type=rectangle
+x=15
+y=16
+width=486
+height=316
+layer=background
+colour=0x000000
+fill=yes
+transmitop=10
+op10=      
+
+// 178:2
+[com_2]
+type=rectangle
+x=16
+y=17
+width=486
+height=316
+layer=background
+colour=0x000000
+fill=yes
+trans=120
+transmitop=10
+op10=       
+
+// 178:3
+[com_3]
+type=rectangle
+x=17
+y=18
+width=486
+height=316
+layer=background
+colour=0x000000
+fill=yes
+trans=150
+transmitop=10
+op10=        
+
+// 178:4
+[com_4]
+type=rectangle
+x=18
+y=19
+width=486
+height=316
+layer=background
+colour=0x000000
+fill=yes
+trans=180
+transmitop=10
+op10=         
+
+// 178:5
+[com_5]
+type=rectangle
+x=19
+y=20
+width=486
+height=316
+layer=background
+colour=0x000000
+fill=yes
+trans=210
+transmitop=10
+op10=          
+
+// 178:6
+[com_6]
+type=graphic
+x=20
+y=16
+width=473
+height=70
+layer=background
+graphic=graphic_2045
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:7
+[com_7]
+type=graphic
+x=20
+y=79
+width=473
+height=202
+layer=background
+graphic=km_middlefillcolour
+colour=0xffffffff
+
+// 178:8
+[com_8]
+type=graphic
+x=20
+y=280
+width=473
+height=46
+layer=background
+graphic=graphic_2044
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:9
+[com_9]
+type=graphic
+y=31
+width=32
+height=273
+layer=background
+graphic="v2_stone_borders,1"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:10
+[com_10]
+type=graphic
+x=480
+y=32
+width=32
+height=271
+layer=background
+graphic="v2_stone_borders,3"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:11
+[com_11]
+type=graphic
+x=45
+y=313
+width=423
+height=32
+layer=background
+graphic="v2_stone_borders,2"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:12
+[com_12]
+type=graphic
+x=13
+y=301
+width=32
+height=32
+layer=background
+graphic="v2_stone_borders,6"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:13
+[com_13]
+type=graphic
+x=468
+y=301
+width=32
+height=32
+layer=background
+graphic="v2_stone_borders,7"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 178:14
+[top]
+type=graphic
+x=45
+y=14
+width=425
+height=32
+layer=background
+graphic="v2_stone_borders,36"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+opbase= 
+op10=  
+
+// 178:15
+[top_left]
+type=graphic
+x=13
+y=14
+width=32
+height=32
+layer=background
+graphic="v2_stone_borders,35"
+colour=0xffffffff
+transmitop=10
+opbase= 
+op10=  
+
+// 178:16
+[top_right]
+type=graphic
+x=468
+y=14
+width=32
+height=32
+layer=background
+graphic="v2_stone_borders,37"
+colour=0xffffffff
+transmitop=10
+opbase= 
+op10=  
+
+// 178:17
+[close_button]
+type=graphic
+x=474
+y=17
+width=16
+height=16
+layer=background
+graphic="v2_stone_close_button,0"
+colour=0xffffffff
+transmitop=1,10
+op1=Close
+op10= 
+onmouseover=graphic_swapper(event_com, "v2_stone_close_button,1")
+onmouseleave=graphic_swapper(event_com, "v2_stone_close_button,0")
+onop=closebutton_click
+
+// 178:18
+[content]
+type=layer
+width=512
+height=334
+
+// 178:19
+[start_point_help]
+type=text
+x=108
+y=64
+width=19
+height=16
+layer=content
+textfont=p11_full
+text=( ? )
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(quest_intro:tooltip)
+onmouserepeat=script1160(event_com, event_comsubid, quest_intro:tooltip, "Start Point: This is where you need to go in order to start the quest.", 0, 180)
+
+// 178:20
+[start_req_help]
+type=text
+x=108
+y=115
+width=19
+height=16
+layer=content
+textfont=p11_full
+text=( ? )
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(quest_intro:tooltip)
+onmouserepeat=script1160(event_com, event_comsubid, quest_intro:tooltip, "Start Requirements: These are the requirements you need in order to start the quest.", 0, 180)
+
+// 178:21
+[req_items_help]
+type=text
+x=109
+y=167
+width=19
+height=16
+layer=content
+textfont=p11_full
+text=( ? )
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(quest_intro:tooltip)
+onmouserepeat=script1160(event_com, event_comsubid, quest_intro:tooltip, "Required Items: It's suggested that you gather these items before starting the quest. You can't count on finding or being given them whilst playing the quest. If you were to set the quest as an objective, you shouldn't rely on finding these items in the blue shaded area on your map.", 0, 180)
+
+// 178:22
+[combat_help]
+type=text
+x=108
+y=203
+width=19
+height=16
+layer=content
+textfont=p11_full
+text=( ? )
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(quest_intro:tooltip)
+onmouserepeat=script1160(event_com, event_comsubid, quest_intro:tooltip, "Combat: This details the main combat that you can expect to encounter during the quest.", 0, 180)
+
+// 178:23
+[rewards_help]
+type=text
+x=109
+y=241
+width=19
+height=16
+layer=content
+textfont=p11_full
+text=( ? )
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(quest_intro:tooltip)
+onmouserepeat=script1160(event_com, event_comsubid, quest_intro:tooltip, "Rewards: These are the rewards you will get during or at the end of the quest.", 0, 180)
+
+// 178:24
+[quest_field]
+type=text
+x=25
+y=16
+width=461
+height=20
+layer=content
+textfont=b12_full
+text=-------------------------------------------
+textlineheight=20
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:25
+[start_point_title]
+type=text
+x=25
+y=50
+width=102
+height=31
+layer=content
+textfont=b12_full
+text=Start point:
+textalignh=right
+textshadow=yes
+colour=0xff991f
+
+// 178:26
+[req_title]
+type=text
+x=25
+y=86
+width=102
+height=31
+layer=content
+textfont=b12_full
+text=Start requirements:
+textalignh=right
+textshadow=yes
+colour=0xff991f
+
+// 178:27
+[rewards_title]
+type=text
+x=26
+y=225
+width=102
+height=31
+layer=content
+textfont=b12_full
+text=Rewards:
+textalignh=right
+textshadow=yes
+colour=0xff991f
+
+// 178:28
+[combat_title]
+type=text
+x=26
+y=188
+width=102
+height=31
+layer=content
+textfont=b12_full
+text=Combat:
+textalignh=right
+textshadow=yes
+colour=0xff991f
+
+// 178:29
+[items_title]
+type=text
+x=26
+y=137
+width=102
+height=31
+layer=content
+textfont=b12_full
+text=Required items:
+textalignh=right
+textshadow=yes
+colour=0xff991f
+
+// 178:30
+[rewards_layer]
+type=layer
+x=133
+y=225
+width=354
+height=34
+layer=content
+
+// 178:31
+[combat_layer]
+type=layer
+x=133
+y=188
+width=354
+height=34
+layer=content
+
+// 178:32
+[items_layer]
+type=layer
+x=133
+y=137
+width=332
+height=48
+layer=content
+scrollheight=200
+
+// 178:33
+[req_layer]
+type=layer
+x=133
+y=86
+width=332
+height=48
+layer=content
+scrollheight=200
+
+// 178:34
+[start_point_layer]
+type=layer
+x=133
+y=49
+width=354
+height=34
+layer=content
+
+// 178:35
+[scroll_layer]
+type=layer
+x=469
+y=86
+width=16
+height=48
+layer=content
+
+// 178:36
+[scroll_layer_item]
+type=layer
+x=469
+y=137
+width=16
+height=48
+layer=content
+transmitop=10
+op10= 
+
+// 178:37
+[com_37]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=start_point_layer
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:38
+[com_38]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=start_point_layer
+colour=0x000000
+
+// 178:39
+[start_point_field]
+type=text
+x=4
+y=2
+width=344
+height=26
+layer=start_point_layer
+textfont=p12_full
+text=abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop
+textshadow=yes
+colour=0xff991f
+
+// 178:40
+[req_rect1]
+type=rectangle
+width=16391
+height=48
+widthmode=proportion
+layer=req_layer
+colour=0x000000
+
+// 178:41
+[req_rect2]
+type=rectangle
+width=16391
+height=48
+widthmode=proportion
+layer=req_layer
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:42
+[req_field]
+type=text
+x=4
+y=1
+width=325
+height=300
+layer=req_layer
+textfont=p12_full
+text=abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop
+textlineheight=14
+textshadow=yes
+colour=0xff991f
+
+// 178:43
+[items_rect1]
+type=rectangle
+width=16391
+height=48
+widthmode=proportion
+layer=items_layer
+colour=0x000000
+
+// 178:44
+[items_rect2]
+type=rectangle
+width=16391
+height=48
+widthmode=proportion
+layer=items_layer
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:45
+[items_field]
+type=text
+x=4
+y=1
+width=325
+height=300
+layer=items_layer
+textfont=p12_full
+text=abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop
+textshadow=yes
+colour=0xff991f
+
+// 178:46
+[com_46]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=combat_layer
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:47
+[com_47]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=combat_layer
+colour=0x000000
+
+// 178:48
+[combat_field]
+type=text
+x=4
+y=2
+width=344
+height=26
+layer=combat_layer
+textfont=p12_full
+text=abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop
+textshadow=yes
+colour=0xff991f
+
+// 178:49
+[com_49]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=rewards_layer
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:50
+[com_50]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=rewards_layer
+colour=0x000000
+
+// 178:51
+[rewards_field]
+type=text
+x=4
+y=2
+width=344
+height=26
+layer=rewards_layer
+textfont=p12_full
+text=abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop abcdefghijklmnop
+textshadow=yes
+colour=0xff991f
+
+// 178:52
+[quest_icon_layer]
+type=layer
+x=25
+y=261
+width=60
+height=60
+layer=content
+
+// 178:53
+[com_53]
+type=layer
+x=67
+y=264
+width=426
+height=61
+layer=content
+
+// 178:54
+[com_54]
+type=layer
+x=88
+y=264
+width=400
+height=61
+layer=content
+hide=yes
+
+// 178:55
+[status_title]
+type=text
+x=47
+y=21
+width=143
+height=18
+layer=com_54
+textfont=b12_full
+text=Quest progress:
+textlineheight=14
+textalignh=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:56
+[com_56]
+type=rectangle
+x=193
+y=14
+width=160
+height=32
+layer=com_54
+colour=0x000000
+
+// 178:57
+[com_57]
+type=rectangle
+x=193
+y=14
+width=160
+height=32
+layer=com_54
+colour=0x000000
+fill=yes
+trans=160
+
+// 178:58
+[status_field]
+type=text
+x=193
+y=22
+width=160
+height=18
+layer=com_54
+textfont=b12_full
+text=.........status............
+textlineheight=14
+textalignh=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:59
+[tooltip_bound]
+type=layer
+width=512
+height=334
+layer=content
+
+// 178:60
+[tooltip]
+type=layer
+width=512
+height=334
+layer=tooltip_bound
+
+// 178:61
+[com_61]
+type=text
+x=21
+y=11
+width=284
+height=16
+layer=com_53
+textfont=b12_full
+text=Start this quest?
+textlineheight=14
+textalignh=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:62
+[startyes_layer]
+type=layer
+x=46
+y=30
+width=104
+height=28
+layer=com_53
+transmitop=1
+op1=Yes
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=v2_stone_button(event_com)
+
+// 178:63
+[startno_layer]
+type=layer
+x=183
+y=30
+width=104
+height=28
+layer=com_53
+transmitop=1
+op1=No
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=v2_stone_button(event_com)
+
+// 178:64
+[objective_set]
+type=graphic
+x=317
+y=24
+width=19
+height=19
+layer=com_53
+graphic="warning_icons,1"
+colour=0xffffffff
+transmitop=1,10
+op1=Set as objective
+op10= 
+onload=quest_intro_tickbox(event_com)
+onvartransmit=quest_intro_tickbox(event_com){varplayer_1502}
+
+// 178:65
+[objective_text]
+type=text
+x=345
+y=18
+width=76
+height=31
+layer=com_53
+textfont=b12_full
+text=Set as objective
+textalignv=centre
+textshadow=yes
+colour=0xff9935
+transmitop=1,10
+op1=Set as objective
+op10= 
+
+// 178:66
+[com_66]
+type=text
+width=16391
+height=16384
+widthmode=proportion
+heightmode=proportion
+layer=startno_layer
+textfont=b12_full
+text=No
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:67
+[com_67]
+type=text
+width=16391
+height=16384
+widthmode=proportion
+heightmode=proportion
+layer=startyes_layer
+textfont=b12_full
+text=Yes
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 178:68
+[quest_icon]
+type=graphic
+width=60
+height=60
+xmode=abs_centre
+ymode=abs_centre
+layer=quest_icon_layer
+graphic=graphic_2387
+colour=0xffffffff
