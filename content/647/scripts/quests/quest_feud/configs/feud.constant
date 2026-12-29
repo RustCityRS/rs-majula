@@ -1,0 +1,54 @@
+// The Feud (cache 786 quest 136, the_feud). %feud_var (main_feud_var bits 0-5) holds the stage.
+// The cache's quest config completes it at 28 (masterquestvarpbit=feud_var,1,28); the client's
+// quest list (ql4_getprogress, case 45) and lvl_quest_check read above 27 as complete.
+// The stages between are the server's own: no 2011 source gives the numbers. Their order is the
+// transcript's (runescape.wiki Transcript:The Feud, rev 9602129).
+^feud_not_started = 0
+// Ali Morrisane has asked the player to fetch his nephew from Pollnivneach.
+^feud_started = 1
+^feud_complete = 28
+// Drunken Ali has told the player the feud is behind the nephew's disappearance (3 beers).
+^feud_drunken_told = 2
+// Both gangs have been spoken to and refused the camel receipts; the Operator will take the
+// player on.
+^feud_gangs_refused = 3
+// The Operator has set the pickpocketing job.
+^feud_pickpocket_job = 4
+// The server's camel-receipt price (the transcript's accepted offer).
+^feud_camel_price = 1000
+// The server's own stages below, in the transcript's order (no 2011 source numbers them).
+// First pickpocket done.
+^feud_pick1_done = 5
+// Second pickpocket (the distraction) done; the Operator gives the oak blackjack.
+^feud_pick2_done = 6
+// Third pickpocket (the knock-out) done; report to the Operator.
+^feud_pick3_done = 7
+// The Operator has given the keys: the villa job.
+^feud_jewel_job = 8
+// The jewels are handed over and the traitor task given.
+^feud_traitor_job = 9
+// The Menaphite Thug has named Traitorous Ali.
+^feud_traitor_found = 10
+// The Operator has been told.
+^feud_operator_told = 11
+// The hag has been asked for poison.
+^feud_hag_asked = 12
+// The snake is with the hag.
+^feud_snake_given = 13
+// The player has the poison.
+^feud_poison_got = 14
+// The beer on the table is poisoned.
+^feud_beer_poisoned = 15
+// The Operator has told the player to meet the leader.
+^feud_meet_leader = 16
+// The Menaphite leader's guard is dead.
+^feud_leader_done = 17
+// A villager has complained.
+^feud_villager_complained = 18
+// The bandit champion is dead.
+^feud_bandit_done = 19
+// The villager has said "A Hero's Work".
+^feud_hero_work = 20
+// The mayor has been told; Ali Morrisane's Realisation is next.
+^feud_mayor_told = 21
+^feud_questpoints = 1

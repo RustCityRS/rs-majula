@@ -1,0 +1,14 @@
+// 1920
+[clientscript,script1920]
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:clan_leader_text, "script1921{varclient_1128}");
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:ally_1_text, "script1921{varclient_1129}");
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:ally_2_text, "script1921{varclient_1130}");
+if_setonvarctransmit(sc_lobby_clan_overlay:clan_leader_text, "script1921{sc_lobby_clan_size}");
+if_setonvarctransmit(sc_lobby_clan_overlay:ally_1_text, "script1921{sc_lobby_ally_size_1}");
+if_setonvarctransmit(sc_lobby_clan_overlay:ally_2_text, "script1921{sc_lobby_ally_size_2}");
+%varclient_1128 = "You have no clan leader.";
+%varclient_1129 = "You have no allied clans.";
+%varclient_1130 = "";
+%sc_lobby_clan_size = 0;
+%sc_lobby_ally_size_1 = 0;
+%sc_lobby_ally_size_2 = 0;

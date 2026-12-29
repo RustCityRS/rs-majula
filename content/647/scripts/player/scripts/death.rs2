@@ -3,7 +3,12 @@
 p_delay(1);
 p_stopaction;
 if_close;
-anim(human_death, 0);
+// Recipe for Disaster: Freeing Pirate Pete: a swimmer's death (cache seq by name).
+if (~rfd_swimming = true) {
+    anim(human_real_swimming_death, 0);
+} else {
+    anim(human_death, 0);
+}
 p_delay(3);
 // %death stays true until the player has chosen and confirmed on the death
 // screen (@death_respawn): 289 had no screen, so it cleared it here.
@@ -81,6 +86,8 @@ p_transmogrify(null);
 ~prayer_deactivate_all;
 // The familiar goes and the special move bar fills (skill_animallore/scripts/lore_familiar.rs2).
 ~lore_death;
+// Recipe for Disaster: Freeing Pirate Pete (quests/quest_recipe_for_disaster_pete/scripts/rfd_underwater.rs2).
+~rfd_underwater_death;
 ~follower_death;
 anim(null, 0);
 p_stopaction;

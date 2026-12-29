@@ -1,0 +1,9 @@
+// Eagles' Peak's journal, View on quest list row 36 (struct_547).
+// No source found: the journal's text while the quest is unstarted or running, so none is written
+// (the title alone shows).
+[label,questlist_eagles_peak]
+def_string $text = "";
+if (%eaglepeak_quest = ^eagles_peak_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Eagles' Peak", $text);
