@@ -696,3 +696,264 @@ fn ket_grol_lets_a_trained_player_into_the_tunnels() {
         no_errors(engine);
     });
 }
+
+// ---- Part 4: the three tunnels ----
+
+/// The city's crack (l39_80), where Ket-Grol sends the player.
+const CRACK: (u16, u16) = (2512, 5167);
+
+fn loc_id(engine: &Engine, name: &str) -> TypeId {
+    engine.cache.locs.get_by_debugname(name).unwrap().id
+}
+
+/// Where the player stands: x, level, z.
+fn here(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    let p = engine.harness_player(client.pid).unwrap();
+    (p.vars.get(1240).as_int() >> 1) & 0x7FFF
+}
+
+fn clear_inv(engine: &mut Engine, client: &HarnessClient) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .clear();
+}
+
+/// The instance's south-west corner: it is a whole 64x64 square.
+fn origin(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
+    let (x, _, z) = here(engine, client);
+    assert!(x > 6400, "in a tunnel instance: {x} {z}");
+    (x & !63, z & !63)
+}
+
+/// Through the city's crack into the player's own tunnels.
+fn enter(engine: &mut Engine, client: &mut HarnessClient) -> (u16, u16) {
+    let crack = loc_id(engine, "dillo_tzhaar_wall_crack_tunnel_1_entrance");
+    engine.harness_telejump(client.pid, CRACK.0, 0, CRACK.1 + 1);
+    settle(engine, client, 3);
+    client.op_loc(1, CRACK.0, CRACK.1, crack);
+    settle(engine, client, 8);
+    origin(engine, client)
+}
+
+/// (level, x, z, loc, takes a stone pillar) in square 32_88: the cave-ins the map places.
+const SPOTS: [(u8, u16, u16, &str, bool); 24] = [
+    (0, 29, 41, "dillo_wall_cave_in_light", false),
+    (0, 18, 26, "dillo_wall_cave_in_medium", false),
+    (0, 35, 18, "dillo_wall_cave_in_severe", true),
+    (0, 41, 26, "dillo_wall_cave_in_severe", true),
+    (0, 41, 19, "dillo_damage_light", false),
+    (0, 26, 32, "dillo_damage_medium", true),
+    (0, 28, 26, "dillo_damage_severe", true),
+    (1, 32, 12, "dillo_wall_cave_in_medium", false),
+    (1, 39, 39, "dillo_wall_cave_in_medium", false),
+    (1, 25, 18, "dillo_wall_cave_in_severe", true),
+    (1, 35, 18, "dillo_wall_cave_in_severe", true),
+    (1, 36, 44, "dillo_wall_cave_in_severe", true),
+    (1, 28, 27, "dillo_damage_light", false),
+    (1, 23, 41, "dillo_damage_medium", true),
+    (1, 24, 45, "dillo_damage_severe", true),
+    (1, 36, 40, "dillo_damage_severe", true),
+    (2, 7, 26, "dillo_wall_cave_in_severe", true),
+    (2, 11, 17, "dillo_wall_cave_in_severe", true),
+    (2, 20, 29, "dillo_wall_cave_in_severe", true),
+    (2, 21, 8, "dillo_wall_cave_in_severe", true),
+    (2, 23, 13, "dillo_wall_cave_in_severe", true),
+    (2, 35, 18, "dillo_wall_cave_in_severe", true),
+    (2, 11, 31, "dillo_damage_light", false),
+    (2, 24, 21, "dillo_damage_severe", true),
+];
+
+/// Uses `obj` on spot `i` from each tile around it until the pack loses it.
+fn use_on_spot(engine: &mut Engine, client: &mut HarnessClient, o: (u16, u16), i: usize, obj: &str) {
+    let (level, lx, lz, name, _) = SPOTS[i];
+    let (x, z) = (o.0 + lx, o.1 + lz);
+    let loc = loc_id(engine, name);
+    let item = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1)] {
+        let (sx, sz) = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if rsmod::is_flagged(sx, sz, level, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, sx, level, sz);
+        settle(engine, client, 2);
+        clear_inv(engine, client);
+        let count = if obj == "dillo_treated_oak_plank" { 2 } else { 1 };
+        for slot in 0..count {
+            give(engine, client, slot, obj);
+        }
+        client.op_loc_t(x, z, loc, rs_test::names::BACKPACK, 0, item);
+        settle(engine, client, 6);
+        if have(engine, client, obj) == 0 {
+            return;
+        }
+    }
+    panic!("spot {i} ({name} {level} {lx},{lz}) takes {obj}");
+}
+
+fn repair(engine: &mut Engine, client: &mut HarnessClient, o: (u16, u16), spots: std::ops::Range<usize>) {
+    for i in spots {
+        let obj = if SPOTS[i].4 {
+            "dillo_stone_pillar"
+        } else {
+            "dillo_treated_oak_plank"
+        };
+        let before = life(engine, client);
+        use_on_spot(engine, client, o, i, obj);
+        assert_eq!(life(engine, client), before, "spot {i} repaired safely");
+    }
+}
+
+/// Ops the loc at local (x, z), standing on local `from` first.
+fn op_local(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    o: (u16, u16),
+    level: u8,
+    from: (u16, u16),
+    at: (u16, u16),
+    name: &str,
+) {
+    let loc = loc_id(engine, name);
+    engine.harness_telejump(client.pid, o.0 + from.0, level, o.1 + from.1);
+    settle(engine, client, 2);
+    client.op_loc(1, o.0 + at.0, o.1 + at.1, loc);
+    settle(engine, client, 10);
+}
+
+fn tunneller(engine: &mut Engine) -> HarnessClient {
+    let (client, _) = visitor(engine, "tzhaar_ket_grol", 50);
+    give(engine, &client, 27, "bronze_pickaxe");
+    client
+}
+
+#[test]
+fn the_crack_leads_into_the_tunnels_and_back() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = tunneller(engine);
+        let o = enter(engine, &mut client);
+        let crack = "dillo_tzhaar_wall_crack_tunnel_1_entrance";
+        op_local(engine, &mut client, o, 0, (30, 42), (30, 43), crack);
+        let (x, _, z) = here(engine, &client);
+        assert!(x < 6400 && (2510..2516).contains(&x), "back in the city: {x} {z}");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn all_three_tunnels_are_repaired_and_mined_through() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = tunneller(engine);
+        let o = enter(engine, &mut client);
+        let at = |x: u16, level: u8, z: u16| (o.0 + x, level, o.1 + z);
+        let exit = |n: u8| format!("dillo_tzhaar_wall_crack_tunnel_{n}_exit2");
+        let clear = |n: u8| format!("dillo_tzhaar_wall_crack_tunnel_{n}_exit2_clear");
+
+        repair(engine, &mut client, o, 0..7);
+        clear_inv(engine, &client);
+        give(engine, &client, 27, "bronze_pickaxe");
+        op_local(engine, &mut client, o, 0, (46, 30), (47, 29), &exit(1));
+        assert_eq!(stage(engine, &client), 52);
+        op_local(engine, &mut client, o, 0, (46, 30), (47, 29), &clear(1));
+        assert_eq!(here(engine, &client), at(16, 1, 31));
+        // And back again.
+        let back = "dillo_tzhaar_wall_crack_tunnel_2_entrance2";
+        op_local(engine, &mut client, o, 1, (16, 31), (14, 30), back);
+        assert_eq!(here(engine, &client), at(46, 0, 30));
+
+        repair(engine, &mut client, o, 7..16);
+        clear_inv(engine, &client);
+        give(engine, &client, 27, "bronze_pickaxe");
+        op_local(engine, &mut client, o, 1, (28, 49), (27, 50), &exit(2));
+        assert_eq!(stage(engine, &client), 54);
+        op_local(engine, &mut client, o, 1, (28, 49), (27, 50), &clear(2));
+        assert_eq!(here(engine, &client), at(43, 2, 17));
+
+        repair(engine, &mut client, o, 16..24);
+        clear_inv(engine, &client);
+        give(engine, &client, 27, "bronze_pickaxe");
+        op_local(engine, &mut client, o, 2, (9, 46), (7, 45), &exit(3));
+        assert_eq!(stage(engine, &client), 56);
+        op_local(engine, &mut client, o, 2, (9, 46), (7, 45), &clear(3));
+        assert_eq!(here(engine, &client), (2520, 0, 5200), "with the captives");
+
+        // Their side's cave entrance leads back to the third tunnel.
+        let cave = loc_id(engine, "loc_31278");
+        client.op_loc(1, 2521, 5199, cave);
+        settle(engine, &mut client, 8);
+        let o = origin(engine, &client);
+        assert_eq!(here(engine, &client), (o.0 + 9, 2, o.1 + 46));
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_wrong_material_and_an_early_mine_through_hurt() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = tunneller(engine);
+        let o = enter(engine, &mut client);
+        let full = life(engine, &client);
+        // Spot 2 is severe: planks fall apart on the player.
+        use_on_spot(engine, &mut client, o, 2, "dillo_treated_oak_plank");
+        let hurt = full - life(engine, &client);
+        assert!((40..=130).contains(&hurt), "{hurt}");
+        let before = life(engine, &client);
+        give(engine, &client, 27, "bronze_pickaxe");
+        let exit = "dillo_tzhaar_wall_crack_tunnel_1_exit2";
+        op_local(engine, &mut client, o, 0, (46, 30), (47, 29), exit);
+        assert!(life(engine, &client) < before, "the cave falls in");
+        assert_eq!(stage(engine, &client), 50);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_pillar_can_be_pushed_over_and_repairs_are_kept() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = tunneller(engine);
+        let o = enter(engine, &mut client);
+        repair(engine, &mut client, o, 2..3);
+        // Spot 2's pillar stands between the wall's two halves.
+        let pillar = "dillo_pillar_support";
+        let id = loc_id(engine, pillar);
+        let (px, pz) = (o.0 + 35, o.1 + 19);
+        assert!(engine.zones.loc_at(px, 0, pz, id).is_some(), "a pillar");
+
+        // Out and in again: the pillar is still there.
+        let crack = "dillo_tzhaar_wall_crack_tunnel_1_entrance";
+        op_local(engine, &mut client, o, 0, (30, 42), (30, 43), crack);
+        let o = enter(engine, &mut client);
+        let (px, pz) = (o.0 + 35, o.1 + 19);
+        assert!(engine.zones.loc_at(px, 0, pz, id).is_some(), "still there");
+
+        let strength = engine.harness_player(client.pid).unwrap().stats.xp[2];
+        for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)] {
+            let (sx, sz) = (px.wrapping_add_signed(dx), pz.wrapping_add_signed(dz));
+            if rsmod::is_flagged(sx, sz, 0, 0x100 | 0x200000) {
+                continue;
+            }
+            engine.harness_telejump(client.pid, sx, 0, sz);
+            settle(engine, &mut client, 2);
+            client.op_loc(1, px, pz, id);
+            settle(engine, &mut client, 6);
+            break;
+        }
+        assert!(engine.zones.loc_at(px, 0, pz, id).is_none(), "pushed over");
+        let gained = engine.harness_player(client.pid).unwrap().stats.xp[2] - strength;
+        assert_eq!(gained, 300, "30 Strength xp");
+        no_errors(engine);
+    });
+}
