@@ -5,13 +5,13 @@ if(inv_freespace(trail_puzzleinv) > 1) {
     inv_clear(trail_puzzleinv); // prob shouldn't ever need this
     ~init_trail_puzzle($puzzle);
 }
-// 2011: the puzzle's layer is com4, the hint's com5 (they transmit invs 140 and 207).
-inv_transmit(trail_puzzleinv, trail_puzzle:puzzletop);
-inv_transmit(trail_puzzlehintinv, trail_puzzle:trail_close);
+// The puzzle and hint use separate layers for invs 140 and 207.
+inv_transmit(trail_puzzleinv, trail_puzzle:puzzle_layer);
+inv_transmit(trail_puzzlehintinv, trail_puzzle:puzzle_complete_layer1);
 if_openmain(trail_puzzle);
 // 2011: the client sends a piece's Move only for slots the server enables
 // (IF_SETEVENTS); 289's puzzle inventory was interactable in its .if.
-if_setevents(trail_puzzle:puzzletop, 0, 24, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(trail_puzzle:puzzle_layer, 0, 24, ^if_op1, 0, 0, ^false, ^false);
 
 [proc,init_trail_puzzle](obj $puzzle)
 def_int $puztype = oc_param($puzzle, trail_puzzle);
@@ -329,11 +329,10 @@ if($puztype = ^trail_puzzleb) {
 }
 return (false);
 
-// 289 moved a piece by its iop5, Move, on the puzzle's inventory. 2011's
-// pieces are client-script children of com4 (clientscript 80), each given op1
-// "Move", so the click is IF_BUTTON1 on com4 with the piece's slot.
+// 289 moved a piece with iop5. In 592 each piece is a child of puzzle_layer
+// with Move on op1, so the client sends IF_BUTTON1 with the piece's slot.
 // [opheld5,_trail_puzzle_piece]
-[if_button1,trail_puzzle:puzzletop]
+[if_button1,trail_puzzle:puzzle_layer]
 def_int $slot = last_slot;
 def_int $open_slot = -1;
     

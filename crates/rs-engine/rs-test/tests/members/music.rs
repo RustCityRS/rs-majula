@@ -228,7 +228,7 @@ fn a_square_plays_its_track_and_unlocks_it() {
 /// Clicks Play on a track of the music player's list: IF_BUTTON1 on 187:1 at
 /// the track's name, its index * 2 (530: its index).
 fn play(client: &mut HarnessClient, track: i32) {
-    let slot = if cfg!(before_647) { track } else { track * 2 };
+    let slot = if cfg!(before_592) { track } else { track * 2 };
     client.if_button(1, tracks(), slot as u16, TypeId::NULL);
 }
 
@@ -244,15 +244,15 @@ fn the_music_player_plays_an_unlocked_track() {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("player").expect("login");
         let sent = ticks(engine, &mut client, 3);
-        // Play and Unlock hint on every name of the list (2 a track, 980
-        // places); the playlist's ops stay off.
+        // Play and Unlock hint on every name of the list.
         let ops = events(&sent)
             .into_iter()
             .find(|e| e.0 == tracks())
             .expect("the list's events");
-        // 530's list ends at 646 (login.rs2).
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let last = 646;
+        #[cfg(all(since_592, before_647))]
+        let last = 1535;
         #[cfg(since_647)]
         let last = 1959;
         assert_eq!((ops.1, ops.2, ops.3 & 0x7fe), (0, last, 0b110));
