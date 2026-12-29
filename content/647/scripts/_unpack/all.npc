@@ -136343,6 +136343,8 @@ hitpoints=500
 attack=40
 strength=54
 defence=54
+param=damagetype,^magic_style
+param=attackrate,10
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: the runescape.wiki Scarab mage page, May 2011.
@@ -136372,6 +136374,7 @@ hitpoints=900
 attack=54
 strength=54
 defence=54
+param=strengthbonus,185
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
@@ -136409,6 +136412,9 @@ hitpoints=900
 attack=40
 strength=54
 defence=54
+ranged=54
+param=rangebonus,162
+param=damagetype,^ranged_style
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
@@ -136437,6 +136443,12 @@ hitpoints=1300
 attack=62
 strength=62
 defence=62
+ranged=54
+param=strengthbonus,112
+param=rangebonus,135
+param=poison_severity,45
+param=slashdefence,40
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: the runescape.wiki Giant scarab page, May 2011.
@@ -136465,6 +136477,9 @@ hitpoints=200
 attack=40
 strength=54
 defence=54
+param=damagetype,^magic_style
+param=attackrate,10
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
@@ -136493,6 +136508,8 @@ hitpoints=200
 attack=54
 strength=54
 defence=54
+param=strengthbonus,84
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
@@ -136526,6 +136543,10 @@ hitpoints=200
 attack=40
 strength=54
 defence=54
+ranged=54
+param=rangebonus,84
+param=damagetype,^ranged_style
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).

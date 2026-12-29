@@ -1,7 +1,7 @@
 // The giant scarab under the river and the scenes either side of it (transcript, runescape.wiki Contact!
 // oldid 10313168, "Beetle Juice" and "After defeating the Giant Scarab").
 // STAND-IN: the tile the scarab is added on and how long it stays (3000 ticks), open floor by the boss
-// ladder and long enough for any fight. Its stats are in all.npc.
+// ladder and long enough for any fight. Its stats are in all.npc, its fight in contact_combat.rs2.
 
 [label,contact_boss_scene]
 ~chatnpc_specific("Osman", osman, "<p,shifty>...and whatever you do, don't risk giving yourself away when you tell the Sophanites to return.");
@@ -14,14 +14,18 @@
 npc_add(0_50_144_9_30, contact_scarab_boss, 3000);
 
 [ai_queue3,contact_scarab_boss]
+def_coord $death_coord = npc_coord;
 gosub(npc_death);
 if (npc_findhero = ^true) {
     obj_add(npc_coord, contact_keris, 1, ^lootdrop_duration);
+    ~contact_remove_summons($death_coord);
     if (p_finduid(uid) = true) {
         @contact_boss_defeated;
     }
     queue(contact_boss_defeated_queue, 0, 0);
+    return;
 }
+~contact_remove_summons($death_coord);
 
 [queue,contact_boss_defeated_queue] @contact_boss_defeated;
 

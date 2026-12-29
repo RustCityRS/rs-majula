@@ -2,7 +2,8 @@
 // stat (spec 647/quests/contact_qh.toml). It opens 2011's lamp interface 134 as romcom's does
 // (general/scripts/xplamp/xplamp.rs2), %temp saying which lamp. The cache's
 // contact_used_reward_lamp (2 bits) counts the wishes used.
-// Summoning (level 30 or more in the spec) has no stat in this engine yet, so it is not offered.
+// Summoning (the stat the engine calls animallore) takes a wish from level 30 (the wiki's Combat
+// lamp, oldid 526152, 8 March 2011, and Tip.It's guide). No source gives the words below 30.
 
 [opheld1,contact_lantern]
 %if1 = ^xplamp_none;
@@ -11,7 +12,10 @@
 if_openmain(interface_134);
 
 [label,contact_lamp_confirm](stat $stat)
-if ($stat ! attack & $stat ! strength & $stat ! defence & $stat ! hitpoints & $stat ! ranged & $stat ! magic) {
+if ($stat ! attack & $stat ! strength & $stat ! defence & $stat ! hitpoints & $stat ! ranged & $stat ! magic & $stat ! animallore) {
+    return;
+}
+if ($stat = animallore & stat_base(animallore) < 30) {
     return;
 }
 if_close;
@@ -21,6 +25,7 @@ if_close;
 %contact_used_reward_lamp = add(%contact_used_reward_lamp, 1);
 if (%contact_used_reward_lamp >= 2) {
     inv_del(inv, contact_lantern, 1);
+    mes("The lamp dissipates into smoke that drifts away."); // the wiki's Combat lamp, 8 March 2011
 }
 stat_advance($stat, 70000);
 sound_synth(found_gem, 1, 0);
