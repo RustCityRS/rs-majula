@@ -456,6 +456,14 @@ const MIRRORS_UP: i32 = 1 << 20;
 /// `varp:life_points` holds the life points from bit 1.
 const LIFE: u16 = 1240;
 
+fn keep_alive(engine: &mut Engine, client: &HarnessClient) {
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(LIFE, VarValue::Int(990 << 1));
+}
+
 /// (logs, steel, glass, bones, ash, charcoal, blood rune) handed to Eblis.
 fn handed(engine: &Engine, client: &HarnessClient) -> [i32; 7] {
     let a = var(engine, client, "deserttreasurevarbit");
@@ -655,7 +663,7 @@ fn a_stranger_comes_for_a_carried_diamond() {
         let wait = |engine: &mut Engine, client: &mut HarnessClient, rounds: usize| {
             for _ in 0..rounds {
                 for _ in 0..100 {
-                    set_var(engine, client, "life_points", 990 << 1);
+                    keep_alive(engine, client);
                     engine.tick();
                 }
                 client.send(ClientProt::NoTimeout, &[]);
@@ -678,7 +686,7 @@ fn a_stranger_comes_for_a_carried_diamond() {
             if engine.get_npc(nid).is_some() {
                 client.op_npc(2, nid);
             }
-            set_var(engine, &client, "life_points", 990 << 1);
+            keep_alive(engine, &client);
             let c = converse(engine, &mut client, &[], 5);
             said.texts.extend(c.texts);
         }
