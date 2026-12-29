@@ -13,7 +13,6 @@ use rs_ver::TypeId;
 #[cfg_attr(before_592, client_prot(Fixed(6), UserEvent))]
 #[cfg_attr(all(since_592, before_742), client_prot(Fixed(7), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
-#[derive(Debug)]
 pub struct OpLoc3 {
     pub x: u16,
     pub z: u16,

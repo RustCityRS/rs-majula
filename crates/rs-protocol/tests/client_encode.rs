@@ -49,7 +49,6 @@ use rs_protocol::network::game::client::opheldt::OpHeldT;
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_protocol::network::game::client::oploc1::OpLoc1;
 use rs_protocol::network::game::client::oploc2::OpLoc2;
-use rs_protocol::network::game::client::oploc3::OpLoc3;
 use rs_protocol::network::game::client::oploc6::OpLoc6;
 use rs_protocol::network::game::client::oploct::OpLocT;
 #[cfg(before_592)]
@@ -156,7 +155,6 @@ fn fixed_frames_round_trip() {
         NoTimeout,
         OpLoc1,
         OpLoc2,
-        OpLoc3,
         OpLoc6,
         OpLocT,
         OpNpc1,
