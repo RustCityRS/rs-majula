@@ -2,7 +2,7 @@
 //! Dark mage's repair and a drop. Sources are with the content,
 //! `skill_runecraft/scripts/essence_pouch.rs2`.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

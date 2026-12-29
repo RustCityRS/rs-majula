@@ -1,0 +1,160 @@
+// Rocking Out, part 5: Redbeard Frank's mark. Dialogue is the current wiki's transcript of the
+// quest ("Redbeard Frank" to "Seeing is Believing"); no 2011 text found for any of it.
+
+// Whether the quest has something for Redbeard Frank to say.
+[proc,rocko_frank_talking]()(boolean)
+if (%rocko_quest < ^rocko_ralph_told | %rocko_quest >= ^rocko_complete) {
+    return(false);
+}
+if (%rocko_frank_quest = ^rocko_frank_proof & inv_total(inv, rocko_frank_complete_plans) = 0) {
+    return(false);
+}
+return(true);
+
+[label,rocko_frank]
+if (%rocko_frank_quest = 0) {
+    ~chatplayer("<p,neutral>Frank, did Hector ever tell you anything about...Rabid Jack?");
+    ~chatnpc("<p,neutral>How do you know that name?");
+    ~chatplayer("<p,neutral>I'll take that as a yes. I need to get your mark to take to Young Ralph. Can I have it?");
+    ~chatnpc("<p,neutral>Hector told me that a day would come when his mark was needed on this matter. Now he's dead, I suppose I could mark in his place.");
+    ~chatplayer("<p,neutral>I already told Young Ralph that Hector was dead, and he agreed to take your mark.");
+    ~chatnpc("<p,neutral>Well, that's good and all, but the thing is-");
+    ~chatplayer("<p,neutral>What?");
+    ~chatnpc("<p,neutral>Well, I don't really think I can just hand over my mark without more proof.");
+    ~chatplayer("<p,neutral>More proof! He ordered the attack on Harmony Monastery! Wait a second... If I get you a letter from the head of the terrorised monks, would that be enough?");
+    ~chatnpc("<p,neutral>I'd have to see it myself, but I suppose so.");
+    ~chatplayer("<p,neutral>Okay, wait right here.");
+    %rocko_frank_quest = ^rocko_frank_asked;
+    return;
+}
+if (%rocko_frank_quest = ^rocko_frank_asked) {
+    if (inv_total(inv, rocko_frank_letter) = 0) {
+        ~chatnpc("<p,neutral>How's that letter coming?");
+        ~chatplayer("<p,neutral>I'll have it for you in a moment.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Frank! Here's the letter.");
+    inv_del(inv, rocko_frank_letter, 1);
+    %rocko_frank_quest = ^rocko_frank_proof;
+    ~chatnpc("<p,neutral>This certainly makes for an interesting reading, but-");
+    ~chatplayer("<p,neutral>I hate those buts and I cannot lie...");
+    ~chatnpc("<p,neutral>This Tranquility fella says that he did not see...him...with his own eyes. I'm sorry, <displayname>, but I need better proof than this.");
+    ~chatplayer("<p,neutral>Well, what sort of proof do you want? I mean, this person seems to have left very few traces. Only me, Tranquility and Captain Donnie- Wait a sec, a plan occurs to me! How about this: if I were to get you proof from one of his captains, would that work?");
+    ~chatnpc("<p,neutral>If you could do that, then I'd be a firm believer.");
+    ~chatplayer("<p,neutral>Right, I'll be aback with proof in a moment.");
+    ~chatnpc("<p,neutral>How do you plan to get this proof?");
+    ~chatplayer("<p,neutral>I have a cunning plan involving a pirate costume, a drunken zombie and a side order of sneaky shenanigans!");
+    ~chatnpc("<p,neutral>Sounds like fun. I'll let you be off, then!");
+    return;
+}
+if (%rocko_frank_quest = ^rocko_frank_proof) {
+    ~chatplayer("<p,neutral>Will these plans do, Frank?");
+    inv_del(inv, rocko_frank_complete_plans, 1);
+    ~rocko_give(rocko_frank_mark);
+    %rocko_frank_quest = ^rocko_frank_done;
+    ~chatnpc("<p,neutral>That's the devil's mark all right! I'm sorry I held ye up in this matter, but I had to be sure! This is a bad business, <displayname>. Here, take my mark and I wish ye luck!");
+    ~chatplayer("<p,neutral>Thanks. I am getting the feeling I will need it.");
+    return;
+}
+if (~obj_gettotal(rocko_frank_mark) = 0 & ~rocko_marks_foldered = false) {
+    ~rocko_give(rocko_frank_mark);
+}
+~chatnpc("<p,neutral>If even half of what I heard about this scurvy knave be true, then yer in fer a world of hurts, <displayname>.");
+~chatplayer("<p,neutral>Oh come on! I'm sure he can't measure up to some of the things I've faced.");
+~chatnpc("<p,neutral>Oh, I wouldn't rest on yer laurels. Not fer a moment.");
+~chatplayer("<p,neutral>I'm going to need to get training.");
+
+[opnpc1,brain_tranquility]
+if (%rocko_frank_quest ! ^rocko_frank_asked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, rocko_frank_letter) > 0) {
+    ~chatnpc("<p,neutral>Was that letter any use?");
+    ~chatplayer("<p,neutral>I still have to deliver it. Fingers crossed!");
+    ~chatnpc("<p,neutral>Saradomin guide your steps, <displayname>.");
+    return;
+}
+~chatplayer("<p,neutral>Brother Tranquility! I have a favour to ask.");
+~chatnpc("<p,neutral>Really? Well, I'll be glad to help repay your good works.");
+~chatplayer("<p,neutral>I need you to write a letter to a friend about what happened. You see, I am going to find out who this Rabid Jack person is and they need more proof that he was behind it.");
+~chatnpc("<p,neutral>Well, I can write you a letter, but I cannot tell a lie and say that I saw Rabid Jack, or even that he was definitely behind it.");
+~chatplayer("<p,neutral>What?");
+~chatnpc("<p,neutral>Well, it's the truth! Not only did I never see Rabid Jack in person, but I only heard his name briefly mentioned in connection to the whole affair. You wouldn't ask me to lie, would you <displayname>?");
+~chatplayer("<p,neutral>No, of course not. I just hope that will be enough proof for him.");
+~chatnpc("<p,neutral>Here you go.");
+~rocko_give(rocko_frank_letter);
+~chatplayer("<p,neutral>Thanks.");
+
+// His trigger is Rum Deal's (quest_rum_deal/scripts/deal_island.rs2).
+[label,rocko_donnie]
+if (inv_total(inv, rocko_frank_complete_plans) > 0) {
+    ~chatnpc("<p,neutral>Have ye read them plans, then?");
+    ~chatplayer("<p,neutral>Arr, Cap'n!");
+    ~chatnpc("<p,neutral>Good, <text_gender("lad", "lass")>. Now, come join me for a quick drink.");
+    return;
+}
+~chatplayer("<p,neutral>Arr, Cap'n! I'm here to review the orders.");
+if (~rocko_pirate_pieces < 3) {
+    ~chatnpc("<p,neutral>The what now? Who be ye? Yer not one of my men! Away with ye!");
+    ~chatplayer("<p,neutral>I guess I'll have to dress a little more like a pirate.");
+    return;
+}
+~chatnpc("<p,neutral>Yer a fresh'un, alright. Orders, did ye say?");
+~chatplayer("<p,neutral>Aye, Cap'n. Just fished me out of the ocean, so they did. Yes, I'm going to need to see the orders so I can help out and pull my weight.");
+~rocko_give(rocko_frank_plans);
+~chatnpc("<p,neutral>Arr! Ye do me cold heart proud, <text_gender("laddie", "lassie")>. Keep good hold on em, you hear! Them's a secret.");
+~chatplayer("<p,neutral>Thanks Cap. But the bottom half - I can't read this.");
+~chatnpc("<p,neutral>Aye, they did get a little damp while we were comin' ashore.");
+~chatplayer("<p,neutral>I can't take this to Frank. You didn't make a copy of these, did you?");
+~chatnpc("<p,neutral>What? No! Not much of one, anyway.");
+~chatplayer("<p,neutral>Not much of one?");
+~chatnpc("<p,neutral>I might of accidentally tripped and carved them into Luke's leg.");
+~chatplayer("<p,neutral>That will do. Wait, how do you accidentally carve several lines of text into someone's leg?");
+~chatnpc("<p,neutral>'Tis a long story! See, I was drinkin' rubbin' alcohol mixed with gunpowder and cinnamon-");
+~chatplayer("<p,neutral>On that note, I leave.");
+
+// 50% Luke's trigger is Rum Deal's (quest_rum_deal/scripts/deal_island.rs2).
+[opnpcu,deal_50luke]
+if (last_useitem = rocko_frank_plans | last_useitem = charcoal) {
+    @rocko_luke_rubbing;
+}
+~displaymessage(^dm_default);
+
+[label,rocko_luke_rubbing]
+if (inv_total(inv, rocko_frank_plans) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, charcoal) = 0) {
+    ~mesbox("You will be unable to make the rubbing without some charcoal and the incomplete plans.");
+    return;
+}
+// No source found: whether the charcoal is used up.
+inv_del(inv, charcoal, 1);
+inv_del(inv, rocko_frank_plans, 1);
+inv_add(inv, rocko_frank_complete_plans, 1);
+~mesbox("While Luke is distracted, you wrap the plans around his leg and make a rubbing, getting a lovely replica of Rabid Jack's signature.");
+~chatnpc("<p,neutral>Did you just-?");
+~chatplayer("<p,neutral>What?");
+~chatnpc("<p,neutral>-take a rubbing of my leg?");
+~chatplayer("<p,neutral>How dare you suggest such a thing!");
+~chatnpc("<p,neutral>But you're holding some paper!");
+~chatplayer("<p,neutral>I was going to blow my nose on it. I have allergies.");
+~chatnpc("<p,neutral>And what about the charcoal?");
+~chatplayer("<p,neutral>It's for a skin condition.");
+~chatnpc("<p,neutral>I never heard of any skin condition that needs charcoal to treat it!");
+~chatplayer("<p,neutral>Well, for your information, Mr. Smarty-peg, I happen to have a skin condition that needs charcoal to treat - one that I'm very sensitive about. It's called Hydro...endo...cardio...spatula...it is...syndrome.");
+~chatnpc("<p,neutral>Hydroendocardiospatulaitis syndrome?");
+~chatplayer("<p,neutral>Yes! So, here I was, lamenting my allergies and hoping to find someplace private to apply my charcoal, and I HAPPEN to trip over. As there was nothing to steady myself on, both my hands HAPPENED to grab your leg...in a rubbing motion. CLEARLY I should have just hurled myself to the ground rather than support myself, eh?");
+~chatnpc("<p,neutral>Look, sorry. Okay?");
+~chatplayer("<p,neutral>Oh, don't you 'sorry' me! Good day to you, sir!");
+
+// Charcoal from the crates behind 50% Luke, through his gate (wiki walkthrough). No source found:
+// which of them, and any message.
+[proc,rocko_charcoal_crate]()(boolean)
+if (%rocko_frank_quest ! ^rocko_frank_proof | loc_coord ! 0_33_79_9_43 | inv_total(inv, charcoal) > 0) {
+    return(false);
+}
+~rocko_give(charcoal);
+return(true);

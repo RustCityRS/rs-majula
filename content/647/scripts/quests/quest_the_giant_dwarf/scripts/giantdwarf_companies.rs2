@@ -1,0 +1,320 @@
+// The Consortium's companies: secretaries, directors, their tasks, joining and support.
+// Lines: transcript of The Giant Dwarf (2013 revision, "Hunt for a Head"); the refusals by
+// company and "How can I prove myself?"'s answer are only in the 2017 revision. Rules: 2011 wiki
+// (oldid 557288): join one of eight; Brown Engine men who did the Fremennik Trials, Yellow
+// Fortune women, never the Red Axe; five secretary tasks of ore, then the director's of bars,
+// 2 to 5 at a time, paid at about a quarter of their price.
+// No source found: any chathead expression (every line is neutral).
+
+[opnpc1,dwarf_city_secretary_purple_pewter] @giantdwarf_secretary(^giantdwarf_purple_pewter);
+[opnpc1,dwarf_city_secretary_yellow_fortune] @giantdwarf_secretary(^giantdwarf_yellow_fortune);
+[opnpc1,dwarf_city_secretary_blue_opal] @giantdwarf_secretary(^giantdwarf_blue_opal);
+[opnpc1,dwarf_city_secretary_green_gemstone] @giantdwarf_secretary(^giantdwarf_green_gemstone);
+[opnpc1,dwarf_city_secretary_white_chisel] @giantdwarf_secretary(^giantdwarf_white_chisel);
+[opnpc1,dwarf_city_secretary_silver_cog] @giantdwarf_secretary(^giantdwarf_silver_cog);
+[opnpc1,dwarf_city_secretary_brown_engine] @giantdwarf_secretary(^giantdwarf_brown_engine);
+[opnpc1,dwarf_city_secretary_red_axe] ~chatnpc("<p,neutral>Don't bother me!");
+[opnpc1,dwarf_city_secretary_red_axe_multi] ~chatnpc("<p,neutral>Don't bother me!");
+
+[opnpc1,dwarf_city_director_purple_pewter] @giantdwarf_director(^giantdwarf_purple_pewter);
+[opnpc1,dwarf_city_director_yellow_fortune] @giantdwarf_director(^giantdwarf_yellow_fortune);
+[opnpc1,dwarf_city_director_blue_opal] @giantdwarf_director(^giantdwarf_blue_opal);
+[opnpc1,dwarf_city_director_green_gemstone] @giantdwarf_director(^giantdwarf_green_gemstone);
+[opnpc1,dwarf_city_director_white_chisel] @giantdwarf_director(^giantdwarf_white_chisel);
+[opnpc1,dwarf_city_director_silver_cog] @giantdwarf_director(^giantdwarf_silver_cog);
+[opnpc1,dwarf_city_director_brown_engine] @giantdwarf_director(^giantdwarf_brown_engine);
+[opnpc1,dwarf_city_director_red_axe] ~chatnpc("<p,neutral>I am conducting a meeting here, begone!");
+[opnpc1,dwarf_city_director_red_axe_multi] ~chatnpc("<p,neutral>I am conducting a meeting here, begone!");
+
+[proc,giantdwarf_company_name](int $company)(string)
+switch_int ($company) {
+    case ^giantdwarf_purple_pewter : return("Purple Pewter");
+    case ^giantdwarf_yellow_fortune : return("Yellow Fortune");
+    case ^giantdwarf_blue_opal : return("Blue Opal");
+    case ^giantdwarf_green_gemstone : return("Green Gemstone");
+    case ^giantdwarf_white_chisel : return("White Chisel");
+    case ^giantdwarf_silver_cog : return("Silver Cog");
+    case default : return("Brown Engine");
+}
+
+// The company's tasks so far: none unless it is the one being worked for.
+[proc,giantdwarf_tasks](int $company, int $start, int $end)(int)
+if (getbit_range(%giantdwarf_clothes, 13, 16) ! $company) {
+    return(0);
+}
+return(getbit_range(%giantdwarf_clothes, $start, $end));
+
+[proc,giantdwarf_material](int $director, int $index)(obj)
+if ($director = 1) {
+    switch_int ($index) {
+        case 0 : return(bronze_bar);
+        case 1 : return(iron_bar);
+        case 2 : return(silver_bar);
+        case 3 : return(gold_bar);
+        case default : return(mithril_bar);
+    }
+}
+switch_int ($index) {
+    case 0 : return(clay);
+    case 1 : return(copper_ore);
+    case 2 : return(tin_ore);
+    case 3 : return(iron_ore);
+    case 4 : return(silver_ore);
+    case 5 : return(coal);
+    case 6 : return(gold_ore);
+    case default : return(mithril_ore);
+}
+
+// Offers a task (the pending one again, else a new one). True if it is taken.
+// STAND-IN: the odds of each material and count, no source found, so all even.
+// STAND-IN: the time limit, no source found, so "10 minutes"; nothing expires.
+[proc,giantdwarf_offer](int $company, int $director)(boolean)
+def_int $index;
+def_int $count = ~giantdwarf_tasks($company, 25, 27);
+if ($count > 0) {
+    $index = getbit_range(%giantdwarf_clothes, 22, 24);
+} else {
+    $count = calc(2 + random(4));
+    if ($director = 1) {
+        $index = random(5);
+    } else {
+        $index = random(8);
+    }
+}
+def_string $material = lowercase(oc_name(~giantdwarf_material($director, $index)));
+if ($director = 1) {
+    ~chatnpc("<p,neutral>Why, certainly. We need <tostring($count)> <$material>s in the next 10 minutes.");
+} else {
+    ~chatnpc("<p,neutral>Yes, I think we do have something for you. We need <tostring($count)> pieces of <$material> in the next 10 minutes.");
+}
+def_int $option = ~p_choice2("I'll take it.", 1, "No thanks.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return(false);
+}
+~chatplayer("<p,neutral>I'll take it.");
+if (getbit_range(%giantdwarf_clothes, 13, 16) ! $company) {
+    // No source found: a company's progress is dropped when another's task is taken.
+    %giantdwarf_clothes = clearbit_range(%giantdwarf_clothes, 13, 27);
+    %giantdwarf_clothes = setbit_range_toint(%giantdwarf_clothes, $company, 13, 16);
+}
+%giantdwarf_clothes = setbit_range_toint(%giantdwarf_clothes, $index, 22, 24);
+%giantdwarf_clothes = setbit_range_toint(%giantdwarf_clothes, $count, 25, 27);
+return(true);
+
+[label,giantdwarf_secretary](int $company)
+if (%giantdwarf_quest ! ^giantdwarf_head | (%giantdwarf_current_company ! 0 & %giantdwarf_current_company ! $company)) {
+    // No source found: what a secretary says at any other time.
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($company = ^giantdwarf_brown_engine & gender() ! 0) {
+    ~chatnpc("<p,neutral>The Brown Engine is a gentleman only society, I'm afraid.");
+    ~chatplayer("<p,neutral>How rude.");
+    return;
+}
+// No source found: the refusal of a man without the Fremennik Trials, or by the Yellow Fortune.
+if (($company = ^giantdwarf_brown_engine & %viking < ^viking_complete) | ($company = ^giantdwarf_yellow_fortune & gender() = 0)) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_string $name = ~giantdwarf_company_name($company);
+def_int $done = ~giantdwarf_tasks($company, 17, 19);
+def_int $count = ~giantdwarf_tasks($company, 25, 27);
+if ($done < 5 & $count > 0) {
+    def_obj $obj = ~giantdwarf_material(0, getbit_range(%giantdwarf_clothes, 22, 24));
+    if (inv_total(inv, $obj) >= $count) {
+        def_string $material = lowercase(oc_name($obj));
+        ~chatplayer("<p,neutral>I've completed your task! Here is your <$material>!");
+        inv_del(inv, $obj, $count);
+        $done = calc($done + 1);
+        %giantdwarf_clothes = setbit_range_toint(%giantdwarf_clothes, $done, 17, 19);
+        %giantdwarf_clothes = clearbit_range(%giantdwarf_clothes, 25, 27);
+        // No source found: a line for the fourth task; the third's is said again.
+        if ($done = 1) {
+            ~chatnpc("<p,neutral>And not a minute too late as well. Well done.");
+        } else if ($done = 2) {
+            ~chatnpc("<p,neutral>The <$name> recognises your performance.");
+        } else if ($done < 5) {
+            ~chatnpc("<p,neutral>Wonderful! I will personally oversee that it goes to the trade floor on time!");
+        } else {
+            ~chatnpc("<p,neutral>I knew you were the right human for the job!");
+        }
+        def_int $next = ~p_choice3("Do you have another task for me?", 1, "I need to speak to the director.", 2, "I have to go!", 3);
+        if ($next = 2) {
+            @giantdwarf_secretary_director($company);
+        }
+        if ($next = 3) {
+            ~chatplayer("<p,neutral>I have to go!");
+            return;
+        }
+        ~chatplayer("<p,neutral>Do you have another task for me?");
+        if ($done = 5) {
+            ~chatnpc("<p,neutral>You should speak directly to the director.");
+            return;
+        }
+        if ($done >= 3) {
+            ~chatnpc("<p,neutral>Of course, we reserve our best tasks just for you, <displayname>!");
+        }
+        ~giantdwarf_offer_thanks($company);
+        return;
+    }
+}
+~chatnpc("<p,neutral>And what can I do for you?");
+def_int $option = ~p_choice5("Who are you?", 1, "Where am I?", 2, "Is there anything I can help you with?", 3, "I need to speak to the director.", 4, "I have to go!", 5);
+// No source found: the answers to who and where.
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Who are you?");
+} else if ($option = 2) {
+    ~chatplayer("<p,neutral>Where am I?");
+} else if ($option = 3) {
+    ~chatplayer("<p,neutral>Is there anything I can help you with?");
+    if ($done = 5) {
+        ~chatnpc("<p,neutral>You should speak directly to the director.");
+        return;
+    }
+    ~giantdwarf_offer_thanks($company);
+} else if ($option = 4) {
+    @giantdwarf_secretary_director($company);
+} else {
+    ~chatplayer("<p,neutral>I have to go!");
+}
+
+[proc,giantdwarf_offer_thanks](int $company)
+if (~giantdwarf_offer($company, 0) = true) {
+    ~chatnpc("<p,neutral>Thanks, it's appreciated.");
+}
+
+[label,giantdwarf_secretary_director](int $company)
+~chatplayer("<p,neutral>I need to speak to the director.");
+def_int $done = ~giantdwarf_tasks($company, 17, 19);
+def_string $name = ~giantdwarf_company_name($company);
+if ($done = 0) {
+    ~chatnpc("<p,neutral>And I would grant you such a request, why? You need to prove yourself to the company first before such a privilege is bestowed on you.");
+    return;
+}
+if ($done = 5) {
+    ~chatnpc("<p,neutral>You should speak directly to the director.");
+    return;
+}
+~chatnpc("<p,neutral>I don't see any reason to grant such a privilege to a lowly worker. No, first you must prove yourself.");
+def_int $option = ~p_choice2("But you don't understand. I've come from Blasidar the sculptor.", 1, "How can I prove myself?", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>But you don't understand. I've come from Blasidar the sculptor.");
+    ~chatnpc("<p,neutral>Blasidar does not command the <$name>.");
+    ~chatplayer("<p,neutral>But... Commander Veldaban of the Black Guard has instructed me to do this!");
+    ~chatnpc("<p,neutral>Nor does the Black Guard. They are under the command of the Consortium, not the other way around.");
+    return;
+}
+~chatplayer("<p,neutral>How can I prove myself?");
+~chatnpc("<p,neutral>It's all very simply. You perform some tasks for us, help us out a little when we need something done urgently, and in reward you will rise in our estimation.");
+
+[label,giantdwarf_director](int $company)
+if (%giantdwarf_quest ! ^giantdwarf_head) {
+    // No source found: what a director says at any other time.
+    ~displaymessage(^dm_default);
+    return;
+}
+def_boolean $member = false;
+if (%giantdwarf_current_company = $company) {
+    $member = true;
+}
+if ($member = false & (%giantdwarf_current_company ! 0 | ~giantdwarf_tasks($company, 17, 19) < 5)) {
+    switch_int ($company) {
+        case ^giantdwarf_yellow_fortune, ^giantdwarf_purple_pewter : ~chatnpc("<p,neutral>I can't help you, go and see my secretary.");
+        case ^giantdwarf_blue_opal, ^giantdwarf_white_chisel : ~chatnpc("<p,neutral>Talk to my secretary, I don't have time to deal with you.");
+        case ^giantdwarf_green_gemstone : ~chatnpc("<p,neutral>My secretary is sitting just over there, thank you.");
+        case ^giantdwarf_silver_cog : ~chatnpc("<p,neutral>My secretary will deal with any inquiries you have about the Silver Cog.");
+        case default : ~chatnpc("<p,neutral>Today is not a good day, can you come back tomorrow?");
+    }
+    return;
+}
+def_string $name = ~giantdwarf_company_name($company);
+def_int $done = ~giantdwarf_tasks($company, 20, 21);
+def_int $count = ~giantdwarf_tasks($company, 25, 27);
+if ($done < 3 & $count > 0) {
+    def_obj $obj = ~giantdwarf_material(1, getbit_range(%giantdwarf_clothes, 22, 24));
+    if (inv_total(inv, $obj) >= $count) {
+        ~chatplayer("<p,neutral>I've completed your task! Here are your bars!");
+        inv_del(inv, $obj, $count);
+        $done = calc($done + 1);
+        %giantdwarf_clothes = setbit_range_toint(%giantdwarf_clothes, $done, 20, 21);
+        %giantdwarf_clothes = clearbit_range(%giantdwarf_clothes, 25, 27);
+        // STAND-IN: the pay, "about 1/4" of the Grand Exchange price (2011 wiki), no price of
+        // the day found, so a quarter of the item's cache value.
+        def_int $pay = divide(multiply(oc_cost($obj), $count), 4);
+        if ($pay > 0) {
+            inv_add(inv, coins, $pay);
+        }
+        if ($done = 1) {
+            ~chatnpc("<p,neutral>You never fail to satisfy, <displayname>!");
+        } else if ($done = 2) {
+            ~chatnpc("<p,neutral>You are a true asset to the <$name>!");
+        } else {
+            ~chatnpc("<p,neutral>Guthix be praised! Have you ever considered joining the <$name>, <displayname>? You would truly make a marvelous member.");
+        }
+        return;
+    }
+}
+~chatnpc("<p,neutral><displayname>! I've been hearing great things about you!");
+def_int $option;
+if ($member = true) {
+    $option = ~p_choice3("It's an honour to meet you!", 1, "Blasidar the sculptor has sent me.", 4, "Thank you for your time.", 5);
+} else if ($done = 3) {
+    $option = ~p_choice4("It's an honour to meet you!", 1, "I'd like to officially join your company.", 2, "Blasidar the sculptor has sent me.", 4, "Thank you for your time.", 5);
+} else {
+    $option = ~p_choice4("It's an honour to meet you!", 1, "Do you have any more tasks for me?", 3, "Blasidar the sculptor has sent me.", 4, "Thank you for your time.", 5);
+}
+switch_int ($option) {
+    case 1 : ~chatplayer("<p,neutral>It's an honour to meet you!");
+    case 2 :
+        ~chatplayer("<p,neutral>I'd like to officially join your company.");
+        ~chatnpc("<p,neutral>Hmm, interesting, a human joining the <$name>. But you have certainly proven yourself to be a most worthwile contributor. I have not seen such dedication in all my years as director of this company. It is agreed then! You are now a 'trusted associate' of the <$name>. Welcome!");
+        %giantdwarf_original_company = $company;
+        %giantdwarf_current_company = $company;
+        ~chatplayer("<p,neutral>I will not disappoint you!");
+    case 3 :
+        ~chatplayer("<p,neutral>Do you have any more tasks for me?");
+        if (~giantdwarf_offer($company, 1) = true) {
+            ~chatnpc("<p,neutral>Then hurry back, <displayname>, I'm counting on you!");
+        }
+    case 4 : @giantdwarf_director_statue($company);
+    case default : ~chatplayer("<p,neutral>Thank you for your time.");
+}
+
+[label,giantdwarf_director_statue](int $company)
+def_string $name = ~giantdwarf_company_name($company);
+~chatplayer("<p,neutral>Blasidar the sculptor has sent me.");
+~chatnpc("<p,neutral>Oh yes? This is in connection with the statue, presumably?");
+~chatplayer("<p,neutral>He says he needs to know what the head of the statue should look like now that it's no longer going to look like King Alvis.");
+~chatnpc("<p,neutral>Oh yes, Hreidmar suggested that it should be one of us. The Era of Kings is long gone, after all. Now the Consortium provides peace and above all prosperity... so the statue should reflect this.");
+~chatplayer("<p,neutral>Hreidmar? Who is Hreidmar?");
+~chatnpc("<p,neutral>He is the Director of the Red Axe. Ha, that old fool quite fancies his own head up on that statue, he thinks he can get away with that just because his company is one of the biggest in the Consortium.");
+~chatplayer("<p,neutral>So I shouldn't tell the sculptor that he should base it on him then?");
+~chatnpc("<p,neutral>Certainly not! The Consortium has yet to make a decision... all the companies are vying for the honour.");
+def_int $option = ~p_choice2("I would support you.", 1, "I hope you lot figure it out soon.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I hope you lot figure it out soon.");
+    return;
+}
+~chatplayer("<p,neutral>I would support you.");
+if (%giantdwarf_current_company ! $company) {
+    ~chatnpc("<p,neutral>Ah, would you now, would you? I'm not altogether sure... much appreciated though you are, you are not really part of the <$name>. Not as such.");
+    ~chatplayer("<p,neutral>What if I were?");
+    ~chatnpc("<p,neutral>Were what? A part of the <$name>? Yes, that might certainly change things...");
+    return;
+}
+~chatnpc("<p,neutral>Ah, would you now, would you? This might well work. Yes, an outsider to the city might have considerably more influence than one might expect, if we play our cards right.");
+~chatplayer("<p,neutral>How do you mean, play our cards right?");
+~chatnpc("<p,neutral>We wait until the most opportune moment for you to show your support. Yes, you must really come along to one of our meetings.");
+~chatplayer("<p,neutral>Now you're really losing me... what meetings?");
+~chatnpc("<p,neutral>A Consortium meeting, when all the directors meet on the top floor of the palace. We have them from time to time. We'll have another one soon, to once and for all solve our little problem with the statue. So what do you say, will you speak out for me at the next meeting, so that they will base the head of the statue on me?");
+def_int $answer = ~p_choice2("Yes! Long live the <$name>!", 1, "I need to have a think about that.", 2);
+if ($answer = 2) {
+    ~chatplayer("<p,neutral>I need to have a think about that.");
+    return;
+}
+~chatplayer("<p,neutral>Yes! Long live the <$name>!");
+~chatnpc("<p,neutral>Hurrah!");
+~giantdwarf_set_progress(^giantdwarf_supporting);
+mes("Now would be a good time to visit Veldaban of the Black Guard, in the west of Keldagrim.");

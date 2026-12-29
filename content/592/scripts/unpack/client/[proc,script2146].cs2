@@ -1,5 +1,5 @@
 // 2146
-[proc,script2146](stat $stat0, int $int1, int $int2, int $int3, string $string0)(string, any, int)
+[proc,script2146](stat $stat0, int $int1, int $int2, int $int3, string $string0)(string, int, int)
 def_string $string1 = null;
 def_int $int4 = -1;
 def_int $int5 = 1;
@@ -12,3 +12,4 @@ if ($int4 = -1) {
     $int4 = 6513;
 }
 return($string1, $int4, $int5);
+return("", -1, 0);

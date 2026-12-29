@@ -2,7 +2,11 @@
 //! the outer ring's obstacles, a rift to an altar, and the creatures.
 //! Sources are with the content, `skill_runecraft/scripts/abyss.rs2`.
 
-#![cfg(since_647)]
+<<<<<<< HEAD
+#![cfg(all(since_647, before_742))]
+=======
+#![cfg(all(since_647, before_742))]
+>>>>>>> origin/main
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

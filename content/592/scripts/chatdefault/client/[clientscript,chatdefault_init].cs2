@@ -46,11 +46,11 @@ if (getwindowmode >= ^windowmode_resizable) {
     if_sethide(chatdefault:divider_graphic_top, false);
     while ($int0 < 100) {
         if_settextshadow(enum(int, component, enum_579, $int0), true);
-        if_setcolour(enum(int, component, enum_579, $int0), 0xffffff);
+        if_setcolour(enum(int, component, enum_579, $int0), ^white);
         $int0 = calc($int0 + 1);
     }
     if_settextshadow(chatdefault:input, true);
-    if_setcolour(chatdefault:input, 0xffffff);
+    if_setcolour(chatdefault:input, ^white);
 } else {
     if_setgraphic(chattop:chat_graphic, chat_background);
     if_sethide(chattop:chat_graphic, false);
@@ -60,11 +60,11 @@ if (getwindowmode >= ^windowmode_resizable) {
     if_sethide(chatdefault:divider_graphic_top, true);
     while ($int0 < 100) {
         if_settextshadow(enum(int, component, enum_579, $int0), false);
-        if_setcolour(enum(int, component, enum_579, $int0), 0x000000);
+        if_setcolour(enum(int, component, enum_579, $int0), ^black);
         $int0 = calc($int0 + 1);
     }
     if_settextshadow(chatdefault:input, false);
-    if_setcolour(chatdefault:input, 0x000000);
+    if_setcolour(chatdefault:input, ^black);
 }
 %chat_lastscrollpos = if_getheight(chatdefault:scrollarea);
 ~redraw_chat_buttons;

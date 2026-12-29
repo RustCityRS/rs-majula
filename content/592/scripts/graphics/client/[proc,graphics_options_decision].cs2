@@ -21,11 +21,11 @@ if ($boolean0 = true) {
         setdefaultwindowmode(getwindowmode);
     }
     detail_antialiasing_default(detailget_antialiasing);
-    if (testbit($int1, 1) = 1) {
+    if (testbit($int1, 1) = ^true) {
         %loginscreen_previousprofiling = 2;
     }
 } else {
-    if (testbit($int1, 0) = 1) {
+    if (testbit($int1, 0) = ^true) {
         $int4 = detailget_toolkit_default;
         detail_toolkit($int4);
         ~script2593($int4);
@@ -39,13 +39,13 @@ if ($boolean0 = true) {
     } else {
         $int4 = detailget_toolkit;
     }
-    if (testbit($int1, 1) = 1 & getwindowmode ! getdefaultwindowmode) {
+    if (testbit($int1, 1) = ^true & getwindowmode ! getdefaultwindowmode) {
         setwindowmode(getdefaultwindowmode);
     }
-    if (testbit($int1, 2) = 1) {
+    if (testbit($int1, 2) = ^true) {
         detail_antialiasing(detailget_antialiasing_default);
     }
-    if (testbit($int1, 3) = 1) {
+    if (testbit($int1, 3) = ^true) {
         detail_bloom(0);
     }
     if ($int2 = 2) {

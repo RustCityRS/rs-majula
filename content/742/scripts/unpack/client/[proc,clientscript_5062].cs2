@@ -1,7 +1,7 @@
 // 5062
-[proc,clientscript_5062](component $component0, obj $obj1, int $int2)
+[proc,clientscript_5062](component $component0, obj $obj1, boolean $boolean2)
 def_int $int3 = calc($obj1 * 12);
-if ($int2 = 1) {
+if ($boolean2 = true) {
     if (cc_find($component0, calc($int3 + 2)) = true) {
         cc_setgraphic(graphic_7552);
     }

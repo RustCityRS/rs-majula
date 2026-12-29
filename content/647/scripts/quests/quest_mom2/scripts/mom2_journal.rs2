@@ -1,0 +1,8 @@
+// Missing My Mummy's journal, opened from the quest list (quest_list.rs2). No source found for the 2011 wording
+// of any stage, so an unfinished quest shows its name alone; "QUEST COMPLETE!" is the usual last line.
+[label,questlist_mom2]
+def_string $text = "";
+if (%mom2_main >= ^mom2_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Missing My Mummy", $text);

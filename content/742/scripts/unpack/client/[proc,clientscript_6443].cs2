@@ -46,9 +46,9 @@ if (%varclient_1968 = 1) {
 if (%varclient_1969 = false) {
     if_setontimer(interface_1311:com_138, "clientscript_6449(event_com, interface_1311:com_55, 0, %varclient_1968)");
 } else {
-    if_setontimer(interface_1311:com_138, clientscript_6450, event_com, interface_1311:com_55, 0, %varclient_1968, "IIii");
+    if_setontimer(interface_1311:com_138, "clientscript_6450(event_com, interface_1311:com_55, 0, %varclient_1968)");
 }
 %varclient_1969 = false;
 def_int $int5 = %varclient_1968;
 if_setonvarctransmit(interface_1311:com_55, "clientscript_6442($int0, $int1, $int5){varclient_1968}");
-if_setonvarctransmit(interface_1311:com_138, clientscript_6445, interface_1311:com_55, %varclient_1969, %varclient_1968, 1969, 1, "I1iY");
+if_setonvarctransmit(interface_1311:com_138, "clientscript_6445(interface_1311:com_55, %varclient_1969, %varclient_1968){varclient_1969}");

@@ -25,7 +25,7 @@ if (cc_find($component2, $int0) = true) {
     cc_setposition($int8, $int7, ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(180, $int6, ^setsize_abs, ^setsize_abs);
     cc_setfill(true);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settrans(42);
     cc_create($component1, ^iftype_rectangle, 1);
     cc_setposition(calc($int8 + 1), calc($int7 + 1), ^setpos_abs_left, ^setpos_abs_top);

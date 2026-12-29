@@ -11,7 +11,7 @@ if_settext($component3, "");
 def_int $int6 = 1;
 def_int $int7 = 0;
 while ($int7 <= 26) {
-    if (testbit(%gravestone_transmit, $int7) = 1) {
+    if (testbit(%gravestone_transmit, $int7) = ^true) {
         ~gravestone_shop_createbutton($component0, calc($int7 + 1), $int6, $component2, $component3, $component4, $component5);
         $int6 = calc($int6 + 1);
     }

@@ -18,6 +18,12 @@ switch_obj(last_useitem) {
     case blankrune, blankrune_high : @runecraft_runes;
     case tiara : @runecraft_bind_tiara;
     case dramen_staff : @lunar_staff_enchant;
+    case slug2_rune_earth_blank : ~slug2_empower(slug2_rune_earth_blank, slug2_rune_earth, ^slug2_altar_earth);
+    case slug2_rune_air_blank : ~slug2_empower(slug2_rune_air_blank, slug2_rune_air, ^slug2_altar_air);
+    case slug2_rune_fire_blank : ~slug2_empower(slug2_rune_fire_blank, slug2_rune_fire, ^slug2_altar_fire);
+    case slug2_rune_water_blank : ~slug2_empower(slug2_rune_water_blank, slug2_rune_water, ^slug2_altar_water);
+    case slug2_rune_mind_blank : ~slug2_empower(slug2_rune_mind_blank, slug2_rune_mind, ^slug2_altar_mind);
+    case airrune, waterrune, earthrune, firerune : @runecraft_combination(last_useitem);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -296,3 +302,89 @@ switch_obj ($hat) {
     case tiara_law : %rc_no_tally_required_law = 1;
     case tiara_death : %rc_no_tally_required_death = 1;
 }
+
+// Combination runes (wiki "Runecrafting" rev 4290034, "Combination runes" rev
+// 3624002): one element's rune used on the other's altar, with pure essence and
+// the used rune's talisman. A talisman goes with every binding. Every essence
+// and rune is spent, and each essence has an even chance to fail without a
+// binding necklace ("Binding necklace" rev 4300271).
+[label,runecraft_combination](obj $used)
+def_dbrow $data = ~get_rc_combination(loc_param(rune_type), $used);
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (map_members = ^false) {
+    mes(^mes_members_do_that); // guess
+    return;
+}
+def_int $levelreq = db_getfield($data, rc_combination_table:level, 0);
+def_namedobj $rune = db_getfield($data, rc_combination_table:product, 0);
+if (stat(runecraft) < $levelreq) {
+    ~mesbox("You need a Runecrafting level of at least <tostring($levelreq)> to craft <oc_name($rune)>.");
+    return;
+}
+def_obj $talisman = db_getfield($data, rc_combination_table:talisman, 0);
+if (inv_total(inv, $talisman) < 1) {
+    // No source words the refusal.
+    ~displaymessage(^dm_default);
+    return;
+}
+// One rune per essence; with fewer runes than essence, the rest stays.
+def_int $count = min(inv_total(inv, blankrune_high), inv_total(inv, $used));
+if ($count = 0) {
+    // STAND-IN: the plain altars' refusal, worded for essence.
+    mes("You do not have any rune essences to bind.");
+    return;
+}
+if (sub(^max_32bit_int, inv_total(inv, $rune)) < $count) {
+    mes("You do not have enough inventory space to craft your essence into <lowercase(oc_name($rune))>s.");
+    return;
+}
+
+anim(human_runecraft, 0);
+spotanim_pl(runecrafting, 96, 0);
+sound_synth(bind_runes, 1, 0);
+
+def_int $made = $count;
+if (inv_total(worn, magic_emerald_necklace) < 1) {
+    $made = 0;
+    def_int $i = 0;
+    while ($i < $count) {
+        $made = add($made, random(2));
+        $i = add($i, 1);
+    }
+} else {
+    ~binding_necklace_lose_charge;
+}
+inv_del(inv, $talisman, 1);
+inv_del(inv, blankrune_high, $count);
+inv_del(inv, $used, $count);
+~givexp(runecraft, calc($made * db_getfield($data, rc_combination_table:experience, 0)));
+mes("You bind the temple's power into <db_getfield($data, rc_combination_table:name, 0)> Runes.");
+if ($made > 0) {
+    inv_add(inv, $rune, $made);
+}
+p_delay(3);
+
+// Fifteen bindings, then the necklace crumbles. The count is the player's, not
+// the necklace's (wiki "Binding necklace" rev 4300271). No source words the
+// charge or the break, so neither says anything.
+[proc,binding_necklace_lose_charge]
+%necklace_of_binding = add(%necklace_of_binding, 1);
+if (%necklace_of_binding >= 15) {
+    %necklace_of_binding = 0;
+    inv_delslot(worn, ^wearpos_front);
+    buildappearance(worn);
+}
+
+[proc,get_rc_combination](int $altar, obj $used)(dbrow)
+db_find(rc_combination_table:altar, $altar);
+def_dbrow $data = db_findnext;
+while ($data ! null) {
+    if (db_getfield($data, rc_combination_table:used, 0) = $used) {
+        return ($data);
+    }
+    $data = db_findnext;
+}
+return (null);

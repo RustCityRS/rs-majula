@@ -9431,7 +9431,7 @@ unknown119=1
 desc=She looks wealthy.
 
 // 265
-[npc_265]
+[jeremy_servil]
 bas=bas_165
 size=1
 vislevel=0
@@ -14444,6 +14444,8 @@ cursor1=1,cursor_talkto
 desc=Entrance clerk for the Brimhaven Agility Arena.
 timer=1
 moverestrict=indoors
+// 289's (game_agilityarena/configs/agilityarena.npc)
+wanderrange=1
 
 // 438
 [chosen_torzek_appearance]
@@ -52149,6 +52151,14 @@ desc=A creature summoned by Vanstrom to kill the remaining Myreque.
 param=attack_anim,dog_update_small_dog_attack
 param=defend_anim,dog_update_medium_dog_defend
 param=death_anim,dog_update_medium_dog_death
+attack=70
+defence=100
+strength=110
+hitpoints=950
+param=damagetype,^crush_style
+param=attack_sound,skeletal_hellhound_attack
+param=defend_sound,skeletal_hellhound_hit
+param=death_sound,skeletal_hellhound_death
 
 // 1576
 [canafis_stranger]
@@ -53113,6 +53123,7 @@ desc=Flies like a rock.
 param=attack_anim,seq_9454
 param=defend_anim,seq_9455
 param=death_anim,seq_9458
+hitpoints=1050
 
 // 1611
 [slayer_turoth_baby_bossfight]
@@ -53451,6 +53462,7 @@ desc=The slime of evil.
 param=attack_anim,seq_9506
 param=defend_anim,seq_9508
 param=death_anim,seq_9507
+hitpoints=270
 
 // 1632
 [rockslug_1632]
@@ -53463,6 +53475,7 @@ name=Rockslug
 model1=model_34591
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=270
 
 // 1633
 [pyrefiend]
@@ -69530,6 +69543,12 @@ head1=model_39090
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_1
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Sarah's Farming Shop
 
 // 2305
 [farming_shopkeeper_2]
@@ -69557,6 +69576,12 @@ head1=model_39084
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_2
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Vanessa's Farming Shop
 
 // 2306
 [farming_shopkeeper_3]
@@ -69588,6 +69613,12 @@ head2=model_39223
 unknown119=3
 cursor1=1,cursor_talkto
 desc=He sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_3
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Richard's Farming Shop
 
 // 2307
 [farming_shopkeeper_4]
@@ -69617,6 +69648,12 @@ head2=model_38861
 unknown119=3
 cursor1=1,cursor_talkto
 desc=She sells Farming equipment.
+category=shop_keeper
+param=owned_shop,farming_shop_4
+param=shop_sell_multiplier,1000
+param=shop_buy_multiplier,700
+param=shop_delta,0
+param=shop_title,Alice's Farming Shop
 
 // 2308
 [macro_combilock_pirate]
@@ -80659,6 +80696,7 @@ desc=Run away, it's massive!
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=400
 
 // 2804
 [slayer_lizard_large1_green]
@@ -80692,6 +80730,7 @@ desc=A cold-blooded creature, partial to warmth.
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=250
 
 // 2805
 [slayer_lizard_large2_sandy]
@@ -80720,6 +80759,7 @@ name=Desert Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=250
 
 // 2806
 [slayer_lizard_large3_sandy]
@@ -80748,6 +80788,7 @@ name=Desert Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=250
 
 // 2807
 [slayer_lizard_small1_green]
@@ -80768,6 +80809,7 @@ desc=A small cold-blooded creature, partial to warmth.
 param=attack_anim,seq_1579
 param=defend_anim,seq_1580
 param=death_anim,seq_1581
+hitpoints=150
 
 // 2808
 [slayer_lizard_small2_sandy]
@@ -80795,6 +80837,7 @@ name=Small Lizard
 model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=150
 
 // 2809
 [al_the_camel]
@@ -83309,6 +83352,8 @@ head2=model_39518
 head3=model_39256
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2918
 [agrith_patrick_sigil]
@@ -83356,6 +83401,19 @@ cursorattack=cursor_attack
 param=attack_anim,demon_attack
 param=defend_anim,demon_block
 param=death_anim,qip_ds_delrith_banished
+// Agrith Naar's stats are unsourced (listed for Tyler): placeholder life points and levels.
+hitpoints=1000
+attack=100
+strength=100
+defence=100
+magic=100
+param=damagetype,^crush_style
+param=attack_sound,black_demon_attack
+param=defend_sound,black_demon_hit
+param=death_sound,demon_death
+param=magicattack_anim,demon_casting
+param=attackrate,6
+param=demonbane_vulnerable,yes
 
 // 2920
 [agrith_sandstorm]
@@ -83459,6 +83517,8 @@ vislevel=2
 multivar=agrith_quest
 multinpc=90,agrith_tanya
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2930
 [agrith_tanya_ghost]
@@ -83467,6 +83527,8 @@ vislevel=0
 multivar=agrith_quest
 multinpc=90,agrith_noncombat_ghost
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 2931
 [agrith_noncombat_ghost]
@@ -94100,6 +94162,7 @@ desc=A bouncy fungus.
 param=attack_anim,seq_2776
 param=defend_anim,seq_2775
 param=death_anim,seq_2777
+hitpoints=650
 
 // 3347
 [slayer_mutated_zygomite_adult]
@@ -94120,6 +94183,7 @@ desc=A fun guy. No wait, that's awful..
 param=attack_anim,seq_2776
 param=defend_anim,seq_2775
 param=death_anim,seq_2777
+hitpoints=750
 
 // 3348
 [white_knight_3348]
@@ -107719,9 +107783,27 @@ model1=model_15096
 unknown119=1
 cursorattack=cursor_attack
 desc=A big snake that lives in the sea. How did it get in here?
-param=attack_anim,royal_sea_snake_mother_attack
+param=attack_anim,royal_sea_snake_mother_ranged_attack
 param=defend_anim,royal_sea_snake_mother_defend
 param=death_anim,royal_sea_snake_mother_death
+// 2011 wiki (oldid=534112): 1000 life points, aggressive, poisonous, weak to slash, Big bones.
+hitpoints=1000
+// Stand-ins: combat stats, defence bonuses, attack rate and poison strength.
+attack=120
+strength=131
+defence=100
+ranged=120
+param=stabdefence,40
+param=slashdefence,0
+param=crushdefence,40
+param=magicdefence,40
+param=rangedefence,40
+param=attackrate,5
+param=poison_severity,46
+param=death_drop,big_bones
+huntmode=aggressive_ranged
+huntrange=10
+attackrange=8
 
 // 3944
 [poh_hangman_armour1]
@@ -117186,6 +117268,21 @@ desc=Gorak by name, Gorak by nature.
 param=attack_anim,gorak_attack
 param=defend_anim,gorak_defend
 param=death_anim,gorak_death
+// W (Gorak, 2011-05-18) and Tip.It (2011-10-07): 1,120 life points, aggressive, attack speed of 4 ticks
+// (W's bar of 6), Big bones always. No source for the attack and strength levels, the respawn, the hunt
+// range or the damage type: guesses, the melee stats at the combat level. The animations are the cache's.
+// STAND-IN: attack and strength levels are unknown; 145, the combat level.
+// STAND-IN: defence, magic and ranged levels are unknown; left at the default ("very low defence", wiki).
+// STAND-IN: respawn time, hunt range and damage type are unknown; 50 ticks, 1 tile, crush (kept).
+respawnrate=50
+hitpoints=1120
+attack=145
+strength=145
+param=damagetype,^crush_style
+param=attackrate,4
+param=death_drop,big_bones
+huntmode=aggressive_melee
+huntrange=1
 
 // 4419
 [fairytale2_cosmic_entity]
@@ -128615,6 +128712,10 @@ model1=model_18420
 unknown119=1
 cursorattack=cursor_attack
 desc=A child of aquatic evil.
+// runescape.wiki Slug Prince rev 554027 (2011-05-12): 710 life points, max hit about 60
+// (strength 46). Attack, defence, attack speed and damage type are not sourced.
+hitpoints=710
+strength=46
 param=attack_anim,slug2_prince_attack
 param=defend_anim,slug2_prince_defend
 param=death_anim,slug2_prince_death
@@ -129157,6 +129258,8 @@ multinpc=2,elem2_cart_npc_bar_hot
 multinpc=3,elem2_cart_npc_flat_hot_bar
 multinpc=4,elem2_cart_npc_flat_bar
 multinpc=5,elem2_cart_npc_flat_bar_dry
+moverestrict=nomove
+wanderrange=0
 unknown119=1
 // cache 786 walk mode 1: stands
 wanderrange=0
@@ -184808,6 +184911,8 @@ model1=model_46317
 head1=model_44742
 unknown119=3
 cursor1=1,cursor_talkto
+// Ours, as the familiars have it: following the player, he has no home square.
+maxrange=65535
 
 // 7449
 [jhallan_7449]
@@ -184887,6 +184992,8 @@ multinpc=150,mah1_nightmare_creature
 multinpc=155,mah1_nightmare_creature
 multinpc=160,mah1_nightmare_creature
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7455
 [mah1_nightmare_creature]
@@ -185059,6 +185166,8 @@ model1=model_46321
 head1=model_46330
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7463
 [mah1_erjolf_static]
@@ -185221,6 +185330,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=400
+strength=126
 
 // 7476
 [mom2_tumeken_south]
@@ -185233,6 +185344,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=500
+strength=126
 
 // 7477
 [mom2_tumeken_north]
@@ -185244,6 +185357,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=500
+strength=126
 
 // 7478
 [feud_arabian_guard2_multi]
@@ -185266,6 +185381,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=600
+strength=126
 
 // 7480
 [mom2_tumeken_east]
@@ -185278,6 +185395,8 @@ name=Tumeken's shadow
 model1=model_46533
 unknown119=3
 cursorattack=cursor_attack
+hitpoints=700
+strength=126
 
 // 7481
 [skeleton_looter]
@@ -185303,6 +185422,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7482
 [skeleton_looter_7482]
@@ -185327,6 +185449,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7483
 [skeleton_looter_7483]
@@ -185351,6 +185476,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7484
 [skeleton_looter_7484]
@@ -185376,6 +185504,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7485
 [skeleton_looter_7485]
@@ -185401,6 +185532,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7486
 [skeleton_looter_7486]
@@ -185424,6 +185558,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7487
 [skeleton_looter_7487]
@@ -185448,6 +185585,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7488
 [skeleton_looter_7488]
@@ -185473,6 +185613,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7489
 [skeleton_looter_7489]
@@ -185498,6 +185641,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7490
 [skeleton_looter_7490]
@@ -185522,6 +185668,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7491
 [skeleton_looter_7491]
@@ -185546,6 +185695,9 @@ cursorattack=cursor_attack
 param=attack_anim,skeleton_attack
 param=defend_anim,skeleton_update_defend
 param=death_anim,skeleton_update_death
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7492
 [mom2_bandit1]
@@ -185574,6 +185726,9 @@ model8=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=A desert dweller taken to banditry.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7493
 [mom2_bandit2]
@@ -185604,6 +185759,9 @@ model8=model_46498
 unknown119=3
 cursorattack=cursor_attack
 desc=Calls himself an archaeologist.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7494
 [mom2_bandit3]
@@ -185622,6 +185780,9 @@ model8=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=He hasn't found much of use, clearly.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7495
 [mom2_bandit4]
@@ -185648,6 +185809,9 @@ model8=model_46498
 unknown119=3
 cursorattack=cursor_attack
 desc=An amateur historian with added greed.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7496
 [mom2_bandit5]
@@ -185664,6 +185828,9 @@ model6=model_46500
 unknown119=3
 cursorattack=cursor_attack
 desc=It all started with her love of genealogy.
+hitpoints=400
+huntmode=aa_aggressive_melee
+param=attackrate,4
 
 // 7497
 [mom2_stone_golem]
@@ -185683,6 +185850,8 @@ desc=A rocky horror.
 param=attack_anim,seq_11639
 param=defend_anim,seq_11640
 param=death_anim,seq_11642
+hitpoints=750
+param=attackrate,4
 
 // 7498
 [mom2_golem_head]
@@ -185716,6 +185885,8 @@ multinpc=8,mom2_pharaohess2
 multinpc=9,mom2_pharaohess1
 unknown119=1
 cursor1=1,cursor_talkto
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 7500
 [small_scarab]
@@ -209206,6 +209377,26 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12204
 param=defend_anim,seq_12194
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock protector" (rev 540908): 2000 life points, aggressive, max hit about 120.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2000
+attack=106
+strength=106
+defence=106
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+huntmode=aggressive_melee
+huntrange=3
 
 // 8833
 [lrc_rock_creature_ranged]
@@ -209222,6 +209413,30 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12196
 param=defend_anim,seq_12201
 param=death_anim,seq_12199
+// 2011 wiki, "Living rock striker" (rev 540911): 2750 life points, speed 6, melee under 100, ranged about 140.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=2750
+attack=84
+strength=84
+defence=84
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,6
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
+// STAND-IN: the ranged level (max hit about 140, the wiki's) and the range.
+ranged=126
+param=attackrange,8
+huntmode=aggressive_melee
+huntrange=1
 
 // 8834
 [lrc_rock_creature_rare]
@@ -209238,6 +209453,25 @@ desc=A being of ore and minerals.
 param=attack_anim,seq_12205
 param=defend_anim,seq_12208
 param=death_anim,seq_12206
+// 2011 wiki, "Living rock patriarch" (rev 540906): 4000 life points, speed 3, not aggressive, max hit about 160.
+// STAND-IN: attack, strength, defence and bonuses (none published); strength is set so the
+// max hit is the wiki's. STAND-IN: stab defence, for the wiki's weakness to crush and slash.
+// STAND-IN: wander, leash, hunt and respawn distances; no source gives them. The anims above
+// carry their own sounds, so the human default sounds are off.
+wanderrange=3
+maxrange=8
+respawnrate=50
+hitpoints=4000
+attack=146
+strength=146
+defence=146
+param=stabdefence,20
+param=damagetype,^crush_style
+param=attackrate,3
+param=attack_sound,null
+param=defend_sound,null
+param=death_sound,null
+param=death_drop,null
 
 // 8835
 [elf_squad__light___red_8835]
@@ -254572,6 +254806,8 @@ multinpc=75,pest_squire_1
 multinpc=80,pest_squire_1
 multinpc=85,pest_squire_1
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 11503
 [vkq1_korasi_sarim_multi]
@@ -285666,6 +285902,8 @@ multivar=sum1_summer_state
 multinpc=0,sum1_ghost_summer_outside_wilderness
 multinpc=1,sum1_ghost_summer_outside_wilderness_named
 unknown119=1
+// cache 786 walk mode 1: stands
+wanderrange=0
 
 // 13483
 [sum1_ghost_summer_outside_wilderness]

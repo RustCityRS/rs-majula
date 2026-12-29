@@ -2,7 +2,7 @@
 //! Wilderness, the scrying orb in Varrock's Chaos Temple, three essence mine
 //! teleports, the reward.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

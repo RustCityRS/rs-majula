@@ -15,4 +15,11 @@ if(last_useitem = bucket_empty) {
     sound_synth(well_fill, 1, 0);
     return;
 }
+// In Aid of the Myreque: the enchanted Silvthrill rod and a rope make the Rod of ivandis (spec 647/quests/in_aid_of_the_myreque.toml).
+if (last_useitem = burgh_rod_command2 & inv_total(inv, rope) > 0 & %myreque_2_quest >= ^myreque2_tomb_found) {
+    inv_del(inv, burgh_rod_command2, 1);
+    inv_add(inv, burgh_rod_command_final_10, 1);
+    ~mesbox("You dip the rod into the well and it fills with power.");
+    return;
+}
 ~displaymessage(^dm_default);

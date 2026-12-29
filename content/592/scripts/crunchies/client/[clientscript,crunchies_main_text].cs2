@@ -6,24 +6,24 @@ def_int $int2 = inv_total(inv, equa_leaves);
 def_int $int3 = inv_total(inv, toads_legs);
 def_int $int4 = inv_total(inv, chocolate_bar);
 if ($int3 >= 2 & $int0 >= 1) {
-    if_setcolour(interface_437:com_37, 0x00ff00);
+    if_setcolour(interface_437:com_37, ^green);
 } else {
-    if_setcolour(interface_437:com_37, 0xff0000);
+    if_setcolour(interface_437:com_37, ^red);
 }
 if ($int2 >= 2 & $int0 >= 1) {
-    if_setcolour(interface_437:com_38, 0x00ff00);
+    if_setcolour(interface_437:com_38, ^green);
 } else {
-    if_setcolour(interface_437:com_38, 0xff0000);
+    if_setcolour(interface_437:com_38, ^red);
 }
 if ($int2 >= 1 & $int0 >= 1 & $int1 >= 2) {
-    if_setcolour(interface_437:com_39, 0x00ff00);
+    if_setcolour(interface_437:com_39, ^green);
 } else {
-    if_setcolour(interface_437:com_39, 0xff0000);
+    if_setcolour(interface_437:com_39, ^red);
 }
 if ($int4 >= 2 & $int0 >= 1) {
-    if_setcolour(interface_437:com_40, 0x00ff00);
+    if_setcolour(interface_437:com_40, ^green);
 } else {
-    if_setcolour(interface_437:com_40, 0xff0000);
+    if_setcolour(interface_437:com_40, ^red);
 }
 if (inv_total(inv, toads_legs) > 1) {
     if_setobject(interface_437:com_4, toads_legs, 100);

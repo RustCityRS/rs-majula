@@ -51,6 +51,11 @@ fn beside_in(
 ) -> (HarnessClient, Nid) {
     engine.harness_reset();
     let lep = id(engine, "npc", npc);
+    // He wanders while the player logs in: his tile is read after it.
+    let mut client = engine.harness_login_returning(who).expect("login");
+    for _ in 0..10 {
+        engine.tick();
+    }
     let (nid, x, z) = engine
         .npc_list
         .npcs
@@ -74,10 +79,6 @@ fn beside_in(
             rsmod::can_travel(0, x, z, dx as i8, dz as i8, 1, 0, CollisionType::Normal)
         })
         .expect("a tile beside the leprechaun");
-    let mut client = engine.harness_login_returning(who).expect("login");
-    for _ in 0..10 {
-        engine.tick();
-    }
     engine.harness_telejump(
         client.pid,
         x.wrapping_add_signed(dx),
@@ -395,12 +396,23 @@ fn ecosystem_leprechaun_stores_six_potions_up_to_thirty() {
                 ("3dosezamorak_potion", 1),
             ],
         );
-        client.op_npc(4, nid);
-        run(engine, &mut client, 6);
+        // He wanders off: a player clicks him again.
+        let store = rs_test::names::iface("ecosystem_potion_storage");
+        let mut said = Vec::new();
+        for _ in 0..5 {
+            client.op_npc(4, nid);
+            said.extend(run(engine, &mut client, 6));
+            let player = engine.harness_player(client.pid).unwrap();
+            if player.is_interface_open(store) {
+                break;
+            }
+        }
+        let at = engine.get_npc(nid).unwrap().npc.pathing.coord;
         let p = engine.harness_player(client.pid).unwrap();
         assert!(
-            p.is_interface_open(rs_test::names::iface("ecosystem_potion_storage")),
-            "the store opened"
+            p.is_interface_open(store),
+            "the store opened: {said:?}, {:?} by {at:?}",
+            p.pathing.coord
         );
         assert!(
             p.is_interface_open(rs_test::names::iface("ecosystem_potion_storage_side")),

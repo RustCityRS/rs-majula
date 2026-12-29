@@ -1,0 +1,30 @@
+// Weaken (2011 wiki, Darklight): a successful hit lowers Strength, Attack and Defence by 5%, or
+// 10% for demons. STAND-IN: Weaken's own animation is not found; the sword's slash.
+[label,pvm_darklight_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+anim(human_sword_slash, 0);
+sound_synth(darklight_weaken, 1, 0);
+~npc_retaliate(0);
+def_int $damage = 0;
+def_int $hit = 0;
+if (~player_npc_hit_roll(%damagetype) = true) {
+    def_int $maxhit = %com_maxhit;
+    def_int $percent = 5;
+    if (npc_param(demonbane_vulnerable) = true) {
+        $maxhit = scale(160, 100, %com_maxhit);
+        $percent = 10;
+    }
+    $damage = randominc(~npc_max_dealt($maxhit, 0));
+    $hit = ~combat_hit($damage, ^hitmark_melee, $maxhit);
+    def_int $damage_capped = min($damage, npc_stat(hitpoints));
+    ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    npc_heropoints($damage_capped);
+    npc_statsub(strength, 0, $percent);
+    npc_statsub(attack, 0, $percent);
+    npc_statsub(defence, 0, $percent);
+}
+npc_queue(2, $hit, 0);
+npc_anim(npc_param(defend_anim), 20);
+if (npc_param(defend_sound) ! null) {
+    sound_synth(npc_param(defend_sound), 1, 20);
+}
