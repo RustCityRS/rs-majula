@@ -72,6 +72,21 @@ fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
         .collect()
 }
 
+/// Ticks until a chat box is open, without reading the packets: the talk that follows needs the
+/// first box's lines, which for a choice box are the choices themselves.
+fn opens(engine: &mut Engine, client: &HarnessClient, ticks: usize) -> bool {
+    (0..ticks).any(|_| {
+        engine.tick();
+        let player = engine.harness_player(client.pid).unwrap();
+        [
+            64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244,
+            519,
+        ]
+        .into_iter()
+        .any(|i| player.is_interface_open(i))
+    })
+}
+
 /// Talks to an npc that wanders or stands in a cell: from each walkable tile near it in turn,
 /// until one reaches it.
 fn talk_near(
@@ -80,6 +95,7 @@ fn talk_near(
     npc: &str,
     choices: &[&str],
 ) -> Conversation {
+    println!("talk_near {npc}");
     let mut last = Conversation::default();
     for attempt in 0..12usize {
         let (nid, x, z, level) = npcs(engine, npc)
@@ -107,33 +123,17 @@ fn talk_near(
         engine.harness_telejump(client.pid, at.0, level, at.1);
         settle(engine, client, 2);
         talk_to(client, nid);
-        // A short look first: a talk that never starts must not idle the client out. The
-        // first box's lines are kept for what the talk said.
-        let mut first: Vec<String> = Vec::new();
-        let mut chat: Vec<String> = Vec::new();
-        for _ in 0..10 {
-            engine.tick();
-            let packets = client.packets();
-            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
-            chat.extend(
-                HarnessClient::game_messages(&packets)
-                    .into_iter()
-                    .map(|(_, m)| m),
-            );
-            if !first.is_empty() {
-                break;
-            }
-        }
-        last = Conversation::default();
-        last.messages = chat;
-        if !first.is_empty() {
-            let more = converse(engine, client, choices, 300);
-            assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-            first.extend(more.texts);
-            last.texts = first;
-            last.messages.extend(more.messages);
+        // A short look first: a talk that never starts must not idle the client out.
+        if opens(engine, client, 10) {
+            last = converse(engine, client, choices, 300);
+            assert!(last.unanswered.is_none(), "{npc}: {:?}", last.unanswered);
             return last;
         }
+        last = Conversation::default();
+        last.messages = HarnessClient::game_messages(&client.packets())
+            .into_iter()
+            .map(|(_, m)| m)
+            .collect();
     }
     panic!("{npc} was never reached: {:?}", last.messages);
 }
@@ -183,6 +183,7 @@ fn op_loc(
     (x, z): (u16, u16),
     choices: &[&str],
 ) -> Conversation {
+    println!("op_loc {loc} {op} {x},{z}");
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
     if op == 1 {
@@ -204,33 +205,18 @@ fn op_loc(
 /// What an op shows: a short look first (an op that only writes to the chat must not idle the
 /// client out), then the boxes, taking `choices`.
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    let mut first: Vec<String> = Vec::new();
-    let mut chat: Vec<String> = Vec::new();
-    for _ in 0..12 {
-        engine.tick();
-        let packets = client.packets();
-        first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
-        chat.extend(
-            HarnessClient::game_messages(&packets)
-                .into_iter()
-                .map(|(_, m)| m),
-        );
-        if !first.is_empty() {
-            break;
-        }
+    if opens(engine, client, 12) {
+        let t = converse(engine, client, choices, 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        return t;
     }
-    let mut t = Conversation {
-        messages: chat,
+    Conversation {
+        messages: HarnessClient::game_messages(&client.packets())
+            .into_iter()
+            .map(|(_, m)| m)
+            .collect(),
         ..Default::default()
-    };
-    if !first.is_empty() {
-        let more = converse(engine, client, choices, 400);
-        assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-        first.extend(more.texts);
-        t.messages.extend(more.messages);
     }
-    t.texts = first;
-    t
 }
 
 /// What the chat is told over `ticks` (an op that opens no box).
@@ -395,6 +381,7 @@ fn op(
 
 /// `OPHELD1` through the backpack's first button.
 fn held_op(engine: &mut Engine, client: &mut HarnessClient, obj: &str) {
+    println!("held_op {obj}");
     let slot = slot_of(engine, client, obj);
     let o = id(engine, "obj", obj);
     let mut p = ClientPacket::new();
@@ -428,6 +415,7 @@ fn use_on_loc(
     loc: &str,
     (x, z): (u16, u16),
 ) -> Conversation {
+    println!("use_on_loc {obj} on {loc}");
     let slot = slot_of(engine, client, obj);
     let mut p = ClientPacket::new();
     p.p2_alt2(id(engine, "obj", obj).int())
@@ -443,6 +431,7 @@ fn use_on_loc(
 
 /// Using an item on an npc (`OPNPCT`), from beside it.
 fn use_on_npc(engine: &mut Engine, client: &mut HarnessClient, obj: &str, npc: &str) {
+    println!("use_on_npc {obj} on {npc}");
     let (nid, x, z, level) = npcs(engine, npc)[0];
     travel(engine, client, (x, z), level);
     let slot = slot_of(engine, client, obj);
@@ -459,6 +448,7 @@ fn use_on_npc(engine: &mut Engine, client: &mut HarnessClient, obj: &str, npc: &
 /// Attacks an npc of that name until it is gone or has turned into something else. Its life and
 /// defence are cut so the fight is short; the blow that ends it is the player's own.
 fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
+    println!("kill {name}");
     let nid = npcs(engine, name)[0].0;
     for tick in 0..300 {
         if !npcs(engine, name).iter().any(|n| n.0 == nid) {
