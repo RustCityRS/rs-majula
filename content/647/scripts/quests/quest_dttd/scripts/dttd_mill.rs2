@@ -1,0 +1,326 @@
+// Phase 3: the Lumbridge water mill, Sigmund, the drilling machine and the return.
+// Source: rs-majula-spec 647/quests/death_to_the_dorgeshuun.toml; RuneScape wiki,
+// Transcript:Death to the Dorgeshuun, "Death to the Dorgeshuun" and "Triumphant Return".
+// No source found: Sigmund's combat stats and the protect prayer swaps (not built), the tiles
+// the player is put on, and the distance that counts as "close to the water mill" (25).
+
+[label,dttd_zanik_mill_talk]
+if (%dttd_main = ^dttd_revived) {
+    if (distance(coord, 0_50_51_30_22) <= 25) {
+        ~dttd_set_progress(^dttd_mill);
+        ~dttd_zanik("<p,shock>We're not too late! They're still assembling the machine. Now we've got to find some way to get down there and stop them.");
+        @dttd_zanik_mill_options;
+    }
+    ~dttd_zanik("<p,shock>Quick, <displayname>! Let's get to the water mill and stop Sigmund from destroying my home!");
+    def_int $o = ~p_choice2("Let's go!", 1, "Not now.", 2);
+    if ($o = 1) {
+        ~chatplayer("<p,happy>Let's go!");
+        ~dttd_zanik("<p,happy>Okay!");
+        ~dttd_spawn_zanik;
+        return;
+    }
+    ~chatplayer("<p,neutral>Not now.");
+    ~dttd_zanik("<p,sad>Oh well.");
+    return;
+}
+if (%dttd_main = ^dttd_mill) {
+    if (coordy(coord) = 0 & coordz(coord) < 6400) {
+        ~dttd_zanik("<p,shock>Quick, <displayname>! Let's get them!");
+        @dttd_zanik_mill_options;
+    }
+    ~dttd_zanik("<p,angry>Let's get them, <displayname>!");
+    return;
+}
+if (inv_total(inv, dttd_zanik_crate) > 0) {
+    return;
+}
+if (npc_find(coord, dttd_sigmund_melee, 15, 0) = true | npc_find(coord, dttd_sigmund_mill, 15, 0) = true) {
+    ~dttd_zanik("<p,angry>Quick, <displayname>, let's smash that drilling machine before Sigmund returns! Then we can return to Dorgesh-Kaan for a hero's welcome!");
+    return;
+}
+~dttd_zanik("<p,happy>We did it, <displayname>! My city is safe! Now we can follow that tunnel south back to the mines!");
+
+[label,dttd_zanik_mill_options]
+def_int $o = ~p_choice4("How can we get down there?", 1, "I need to do something else for a bit.", 2, "What did Sigmund do to you?", 3, "What's it like being dead?", 4);
+if ($o = 1) {
+    ~chatplayer("<p,quiz>How can we get down there?");
+    ~dttd_zanik("<p,quiz>I don't know. But there must be something around here we can use...");
+} else if ($o = 2) {
+    ~chatplayer("<p,neutral>I need to do something else for a bit.");
+    ~dttd_zanik("<p,shock>Do it quickly, <displayname>! We've got to stop Sigmund from destroying my city!");
+    ~dttd_remove_zanik;
+    %dttd_zanik_in_cellar = 1;
+    return;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>What did Sigmund do to you?");
+    ~dttd_zanik("<p,sad>It was horrible, <displayname>!");
+    ~dttd_zanik("<p,sad>They didn't just k-kill me quickly. They were enjoying themselves. The light was so bright I couldn't see but I could hear them laughing...");
+    ~dttd_zanik("<p,angry>Let's get them, <displayname>! I need to save my city and I want to get my revenge!");
+} else {
+    ~chatplayer("<p,quiz>What's it like being dead?");
+    ~dttd_zanik("<p,quiz>It was... it wasn't like anything.");
+    ~dttd_zanik("<p,sad>One moment Sigmund and his thugs were... you know...");
+    ~dttd_zanik("<p,neutral>And then suddenly I was down in the cave and you were here. There was nothing in between.");
+    ~dttd_zanik("<p,neutral>We Dorgeshuun don't believe in an afterlife. At least, if there is one we don't claim to know about it. And if anything happened to me while I was dead then I don't remember it.");
+    ~dttd_zanik("<p,sad>And now my life's a mystery too. What was that destiny Juna talked about?");
+    ~dttd_zanik("<p,neutral>But there's no time for that now. Let's get to the water mill!");
+}
+@dttd_zanik_mill_options;
+
+// The cellar's Zanik after the revival: the same talk, and the hideout again.
+[label,dttd_zanik_cellar_revived]
+~dttd_spawn_zanik;
+@dttd_zanik_mill_talk;
+
+[proc,dttd_wearing_ham_outfit]()(boolean)
+return(~dttd_wearing_ham);
+
+// The dwarf (T, "Talking to the dwarf in the water mill").
+[opnpc1,dttd_delivery_dwarf]
+if (%dttd_main < ^dttd_mill) {
+    ~chatnpc("<p,quiz>What do you want?");
+    @dttd_dwarf_outsider;
+}
+if (~dttd_wearing_ham = true) {
+    ~chatnpc("<p,neutral>Oh, it's another one of you funny people. Okay, grab one of the crates and take it downstairs. I told your boss how to put the parts together.");
+    @dttd_dwarf_options;
+}
+~chatnpc("<p,quiz>What do you want?");
+@dttd_dwarf_outsider;
+
+[label,dttd_dwarf_options]
+def_int $o = ~p_choice4("What's in these crates?", 1, "Where's Sigmund?", 2, "Why are you helping the HAM people?", 3, "Okay.", 4);
+if ($o = 1) {
+    ~chatplayer("<p,quiz>What's in these crates?");
+    ~chatnpc("<p,quiz>Didn't your boss tell you? It's a digging machine. Very special. Digs straight up, and can work without supervision when it's turned on.");
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Where's Sigmund?");
+    ~chatnpc("<p,neutral>What, your boss? He's downstairs waiting for you slackers to carry the rest of the crates down. So get a move on!");
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Why are you helping the HAM people?");
+    ~chatnpc("<p,quiz>Is that what you people call yourselves? Well, it's certainly not out of the goodness of my heart. Your boss paid good money for this machine, plus my fee for transporting it all this way.");
+    ~chatnpc("<p,angry>So get to work and get it downstairs!");
+} else {
+    ~chatplayer("<p,neutral>Okay.");
+    return;
+}
+@dttd_dwarf_options;
+
+[label,dttd_dwarf_outsider]
+def_int $o = ~p_choice3("What's in these crates?", 1, "Where's Sigmund?", 2, "Why are you helping the HAM people?", 3);
+if ($o = 1) {
+    ~chatplayer("<p,quiz>What's in these crates?");
+    ~chatnpc("<p,angry>None of your business! Those funny pink-robed people told me to keep it a secret!");
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Where's Sigmund?");
+    ~chatnpc("<p,angry>The guy who ordered all this? I don't see that's any of your business.");
+} else {
+    ~chatplayer("<p,quiz>Why are you helping the HAM people?");
+    ~chatnpc("<p,quiz>What, these odd pink-robed people? Oh, the normal reason. Because they paid me.");
+    ~chatplayer("<p,quiz>But don't you know what they're planning to do?");
+    ~chatnpc("<p,angry>No, and I don't want to. Now go away!");
+}
+def_int $t = ~p_choice2("Thanks.", 1, "Ask something else.", 2);
+if ($t = 1) {
+    ~chatplayer("<p,neutral>Thanks.");
+    return;
+}
+@dttd_dwarf_outsider;
+
+[opnpc1,dttd_mill_man_crate]
+if (~dttd_wearing_ham = true) {
+    ~chatnpc("<p,sad>These crates are heavy! I could do with some help if that's what you're here for.");
+    return;
+}
+~chatnpc("<p,angry>*pant*<br>Go away, outsider!<br>*pant*");
+
+// The crates (T, "Searching full crates", "Searching empty crates").
+[oploc1,dttd_machine_crate_open_with_lid]
+if (%dttd_main != ^dttd_mill) {
+    mes("The crate is full of machine parts.");
+    return;
+}
+mes("The crate is full of machine parts.");
+~dttd_zanik("<p,shock>Those must be the parts for the machine they're going to use to flood my city!");
+~chatplayer("<p,shock>Hey... if I carried one of these crates I could slip downstairs and stop them!");
+~dttd_zanik("<p,angry>Don't you dare go down there without me, <displayname>! Find some way to get us both down there so I can face Sigmund myself!");
+
+[oploc1,dttd_machine_crate_open_without_lid]
+if (%dttd_main != ^dttd_mill) {
+    mes("The crate is empty.");
+    return;
+}
+mes("The crate is empty.");
+~dttd_zanik("<p,quiz>Are you thinking what I'm thinking, <displayname>?");
+def_int $o = ~p_choice3("I don't know, what are you thinking?", 1, "Not now.", 2, "I doubt it.", 3);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Not now.");
+    return;
+} else if ($o = 3) {
+    ~chatplayer("<p,neutral>I doubt it.");
+    return;
+}
+~chatplayer("<p,quiz>I don't know, what are you thinking?");
+~dttd_zanik("<p,happy>I could hide in one of those crates, and then you could carry me downstairs as if you were carrying some of the machinery.");
+def_int $c = ~p_choice3("Good idea.", 1, "Not now.", 2, "I doubt it.", 3);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Not now.");
+    return;
+} else if ($c = 3) {
+    ~chatplayer("<p,neutral>I doubt it.");
+    return;
+}
+if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) {
+    ~dttd_zanik("<p,neutral>You ought to free both your hands so you can carry the crate. I'm afraid I might be heavy!");
+    return;
+}
+~chatplayer("<p,happy>Good idea.");
+if (inv_freespace(inv) < 1) {
+    mes("You do not have enough room to carry the crate.");
+    return;
+}
+~dttd_remove_zanik;
+inv_add(inv, dttd_zanik_crate, 1);
+mes("You pick up the crate with Zanik in it.");
+
+// Carrying Zanik away from the mill (T): she hops out.
+[opheld5,dttd_zanik_crate]
+inv_del(inv, dttd_zanik_crate, 1);
+~dttd_spawn_zanik;
+
+// The mill's trapdoor (T, "Going down the trapdoor").
+[oploc1,dttd_mill_trapdoor_closed]
+mes("The trapdoor is locked.");
+
+[oploc1,dttd_mill_trapdoor_open]
+if (%dttd_main < ^dttd_mill | %dttd_main > ^dttd_machine) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (~dttd_wearing_ham = false) {
+    ~chatnpc_specific("Dwarf", dttd_delivery_dwarf, "<p,angry>Where do you think you're going? Only people helping assemble the machine are allowed down there!");
+    return;
+}
+if (inv_total(inv, dttd_zanik_crate) < 1) {
+    // After Sigmund's defeat or in the fight, Zanik follows through the trapdoor.
+    if (%dttd_main = ^dttd_mill | %dttd_main = ^dttd_machine) {
+        if (npc_find(coord, dttd_zanik_follower, 12, 0) = true) {
+            p_telejump(^dttd_mill_basement);
+            ~dttd_spawn_zanik;
+            settimer(dttd_mill, 2);
+            return;
+        }
+    }
+    ~chatnpc_specific("Dwarf", dttd_delivery_dwarf, "<p,angry>Hey! No goblins allowed down there!");
+    return;
+}
+inv_del(inv, dttd_zanik_crate, 1);
+p_telejump(^dttd_mill_basement);
+~dttd_spawn_zanik;
+~dttd_zanik("<p,happy>It worked! Now we've just got to deal with Sigmund!");
+settimer(dttd_mill, 2);
+
+[oploc1,dttd_ladder_up_out_of_mill_basement]
+if (%dttd_main = ^dttd_mill & coordz(coord) < 6400) {
+    ~dttd_zanik("<p,angry>Don't leave me, <displayname>! I can't defeat Sigmund without you!");
+    def_int $o = ~p_choice2("Okay, I'll stay!", 1, "Don't worry, I'll be back!", 2);
+    if ($o = 1) {
+        ~chatplayer("<p,happy>Okay, I'll stay!");
+        return;
+    }
+    ~chatplayer("<p,neutral>Don't worry, I'll be back!");
+    ~dttd_zanik("<p,shock>Hurry, <displayname>!");
+    mes("You leave Zanik behind.");
+}
+p_telejump(^dttd_mill_arrive);
+if (%dttd_main = ^dttd_machine) {
+    ~dttd_zanik("<p,neutral>There's no need to go that way, <displayname>! We can go south along the tunnel to the Dorgeshuun mine.");
+}
+
+// Sigmund (T, "Sigmund fight"). He flees at 10 life points (Lost Tribe's 2011 spec).
+[opnpc1,dttd_sigmund_mill]
+~chatnpc("<p,angry><displayname>! You and your goblin friend have interfered for the last time. Guards, kill them!");
+~dttd_zanik("<p,angry>I won't let you destroy my home, Sigmund!");
+
+[timer,dttd_mill]
+if (%dttd_main != ^dttd_mill) {
+    cleartimer(dttd_mill);
+    return;
+}
+npc_findallany(coord, 15, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = dttd_sigmund_melee | npc_type = dttd_sigmund_ranged | npc_type = dttd_sigmund_magic) {
+        if (npc_stat(hitpoints) <= 10) {
+            queue(dttd_sigmund_flees, 0, 0);
+            return;
+        }
+    }
+}
+
+[queue,dttd_sigmund_flees]
+cleartimer(dttd_mill);
+%dttd_ham_sigmund_present = 0;
+~chatnpc_specific("Sigmund", dttd_sigmund_melee, "<p,angry>Curse you, <displayname>, and your goblin friend! You win this time, but we will meet again!");
+~dttd_remove_sigmund;
+~dttd_zanik("<p,shock>What happened? He vanished!");
+~chatplayer("<p,neutral>He must have had a ring of life! It looks like he got away from us this time, Zanik.");
+~dttd_zanik("<p,happy>The important thing is we stopped him! Now let's smash that machine and then get back to Dorgesh-Kaan!");
+~dttd_set_progress(^dttd_machine);
+
+[proc,dttd_remove_sigmund]
+npc_findallany(coord, 15, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = dttd_sigmund_melee | npc_type = dttd_sigmund_ranged | npc_type = dttd_sigmund_magic) {
+        npc_del;
+    }
+}
+
+// The drilling machine (T, "Smashing the drilling machine").
+[oploc1,dttd_drilling_machine]
+if (%dttd_main = ^dttd_mill) {
+    ~dttd_zanik("<p,angry>Don't leave me, <displayname>! Let's finish off Sigmund and his cronies before they flood the city!");
+    return;
+}
+if (%dttd_main != ^dttd_machine) {
+    mes("Nothing interesting happens.");
+    return;
+}
+mes("You smash the machine.");
+~dttd_zanik("<p,happy>Now let's get back to Dorgesh-Kaan to tell them what happened! We can go south along the tunnel Sigmund has dug.");
+%dttd_ham_sigmund_present = 0;
+
+// The tunnel south: the return (T, "Unblocking the tunnel after smashing the drilling machine").
+[oploc1,dttd_cave_walls_cracked]
+if (%dttd_main != ^dttd_machine) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    mes("You need two spaces in your backpack to accept your reward.");
+    return;
+}
+~dttd_zanik("<p,happy>I'll show you the way through to the city. Wait till we tell Mistag about what happened!");
+if_openoverlay(fade_to_black);
+p_delay(2);
+mes("~ <displayname> and Zanik return victorious to the Dorgeshuun mine ~");
+~chatnpc_specific("Ur-tag", dttd_cutscene_man, "<p,neutral>Welcome back, Zanik. What have you to report?");
+~dttd_zanik("<p,happy>The city is safe! The HAM group was plotting against us, but we've stopped them!");
+~chatnpc_specific("Ur-tag", dttd_cutscene_man, "<p,neutral>You stopped them this time, but the surface still poses a danger. The council has been debating how much contact we should have with it, and wants you to make a recommendation.");
+~dttd_zanik("<p,happy>The surface is a strange and wonderful place! We should embrace it, not shut ourselves off!");
+~dttd_zanik("<p,happy>And not all surface-dwellers are bad. Without <displayname> the city would have been destroyed for sure!");
+~chatnpc_specific("Ur-tag", dttd_cutscene_man, "<p,happy>Player, we are in your debt once again. The council has voted that, if Zanik's recommendation was positive, humans from Lumbridge should be allowed into the city. You may now enter Dorgesh-Kaan!");
+~dttd_zanik("<p,happy>This is brilliant! I'm sure you won't regret this!");
+~dttd_zanik("<p,happy>Come find me in the city if you ever want to chat, <displayname>. I'm going to go and think about what Juna said about my destiny. I don't know what it will involve, but I have a feeling we will adventure together again!");
+if_openoverlay(fade_from_black);
+~dttd_remove_zanik;
+queue(dttd_complete, 0, 0);
+
+[queue,dttd_complete]
+~dttd_set_progress(^dttd_complete);
+// Rewards: the spec's 2000 Thieving and 2000 Ranged experience; the transcript's lamps are on
+// the For-Tyler list.
+stat_advance(thieving, 20000);
+stat_advance(ranged, 20000);
+session_log(^log_adventure, "Quest complete: Death to the Dorgeshuun");
+~send_quest_complete2(^questlist_dttd, dttd_bone_crossbow, 250, ^dttd_questpoints, "You have completed Death to the Dorgeshuun!", "1 Quest Point|2000 Thieving XP|2000 Ranged XP|Access to Dorgesh-Kaan");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");

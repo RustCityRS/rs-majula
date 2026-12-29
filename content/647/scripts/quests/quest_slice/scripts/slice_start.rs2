@@ -1,0 +1,47 @@
+// The start: Ur-tag and Ambassador Alvijar, in the house with the quest start icon in Dorgesh-Kaan.
+// Every line is the 2011 wiki transcript's "Quest Start". No source found: any chathead expression
+// (neutral throughout); what they say after the start or once it is done; what is said at a refused start.
+[opnpc1,dorgesh_urtaq]
+@slice_start_talk;
+
+// Alvijar's form for stages 0-10 is slice_dwarf_alvijar (multinpc, cache 786).
+[opnpc1,slice_dwarf_alvijar]
+@slice_start_talk;
+
+[label,slice_start_talk]
+if (%slice_quest ! ^slice_not_started) {
+    // No source found: what either says once the quest is started or done.
+    return;
+}
+~chatnpc_specific("Ambassador Alvijar", slice_dwarf_alvijar, "<p,neutral>Headman Ur-tag, I cannot express enough how important it is that this train link be completed on time. The mining companies have taken out considerable loans...");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,neutral>I understand your concerns, Ambassador, but you must realise that the discoveries must change the whole schedule. To remove them too hurriedly would be a crime against knowledge.");
+def_int $option = ~p_choice3("What are you arguing about?", 1, "What can I do in the city?", 2, "Why did you decide to open the city?", 3);
+if ($option ! 1) {
+    // No source found: the other two options' replies; the talk ends.
+    return;
+}
+~chatplayer("<p,neutral>What are you talking about?");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,neutral>It's the new underground train link being built between our city and the dwarven city of Keldagrim.");
+~chatnpc_specific("Ambassador Alvijar", slice_dwarf_alvijar, "<p,neutral>It will be the pinnacle of dwarven engineering! A great leap forward from the old steam-powered minecarts! A monument to the power and ingenuity of the Consortium! And it would be finished by now, except that they found some old goblin bones they want to dig up.");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,neutral>We've unearthed some very important artefacts that were buried during the Dorgeshuun Civil War. They could shed important light on our history. <displayname>, do you have any experience with archaeology?");
+if (%itexamlevel ! ^itexam_complete) {
+    // No source found: the refusal; the transcript's start line assumes the player passed the exam.
+    ~mesbox("You do not meet all of the requirements to start|the Another Slice of H.A.M. quest.");
+    return;
+}
+~chatplayer("<p,happy>I passed my archaeology exam at the Digsite!");
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,happy>Excellent! We have not had a major archaeological project for generations, so if you could give us some help we would appreciate it.");
+def_int $help = ~p_choice2("I'd love to help!", 1, "Do your own digging!", 2);
+if ($help = 2) {
+    // No source found: the reply to "Do your own digging!"; the talk ends.
+    return;
+}
+~chatplayer("<p,happy>I'd love to help!");
+if (~slice_requirements_met = false) {
+    // No source found: the refusal for the other requirements (spec: Death to the Dorgeshuun, The Giant Dwarf, 15 Attack, 25 Prayer).
+    ~mesbox("You do not meet all of the requirements to start|the Another Slice of H.A.M. quest.");
+    return;
+}
+~chatnpc_specific("Ur-tag", dorgesh_urtaq, "<p,happy>Splendid! The path to the train tunnel is in the south-west of the city.");
+~chatnpc_specific("Ambassador Alvijar", slice_dwarf_alvijar, "<p,neutral>Perhaps now we can get this finished quickly and get on with laying the tracks.");
+~slice_set_progress(^slice_started);

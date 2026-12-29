@@ -1,0 +1,85 @@
+// The enchanted key, the chest it finds and the journal inside (Making History's trader branch).
+// Sources: 2011 wiki for the stage messages and the dig; the 2012-11 transcript for the dig and
+// chest lines and the warmer/colder endings; 2011 recordings for the "already" lines and the
+// steaming line (youtube.com/watch?v=h7wyhX7dVyY 1:52, youtube.com/watch?v=Zx3kY_imHmk 3:54;
+// the journal one only in 2009's youtube.com/watch?v=aki67Pfh42A 1:37).
+// STAND-IN: the chest's tile, no 2011 one found: 2442,3139 is the current wiki's.
+// STAND-IN: the temperature's distance bands (>1000, >400, >100, >30, >4), ours within the 2011
+// wiki's limits.
+// STAND-IN: which synth plays at each reading, the six history_key_* taken in their names' order.
+// The last reading is kept in the shared scratch varp %temp (a new varp would change the
+// client's varp CRC).
+
+// The key's Feel.
+[opheld1,makinghistory_key]
+switch_int (%makinghistory_trader_prog) {
+    case ^making_history_trader_chest : mes("You already have the chest."); return;
+    case ^making_history_trader_journal : mes("You already have the journal."); return;
+    case ^making_history_trader_done : mes("You've already delivered the journal."); return;
+    case default : @making_history_feel;
+}
+
+[label,making_history_feel]
+def_int $distance = distance(coord, 0_38_49_10_3);
+// The reading is one message, ending with how it compares with the last one.
+def_string $change = "";
+if (%temp > 0) {
+    if ($distance < calc(%temp - 1)) {
+        $change = " and warmer than last time";
+    } else if ($distance > calc(%temp - 1)) {
+        $change = " but colder than last time";
+    } else {
+        $change = " and the same temperature as last time";
+    }
+}
+%temp = calc($distance + 1);
+if ($distance > 1000) {
+    sound_synth(history_key_freezing, 1, 0);
+    mes("It's freezing<$change>");
+} else if ($distance > 400) {
+    sound_synth(history_key_cold, 1, 0);
+    mes("It's cold<$change>");
+} else if ($distance > 100) {
+    sound_synth(history_key_warm, 1, 0);
+    mes("It's warm<$change>");
+} else if ($distance > 30) {
+    sound_synth(history_key_hot, 1, 0);
+    mes("It's very hot<$change>");
+} else if ($distance > 4) {
+    sound_synth(history_key_burning, 1, 0);
+    mes("Ouch! It's burning hot<$change>");
+} else {
+    sound_synth(history_key_steaming, 1, 0);
+    mes("The key is steaming. It must be right below your feet.");
+}
+
+// Digging near the chest with the spade (general_use/scripts/spade.rs2 sends it here).
+[label,making_history_dig]
+p_arrivedelay;
+p_stopaction;
+anim(human_dig, 0);
+mes("You dig a hole in the ground...");
+p_delay(1);
+inv_add(inv, makinghistory_chest, 1);
+%makinghistory_trader_prog = ^making_history_trader_chest;
+~mesbox("You use the spade and find a chest. Wonder what's inside?");
+
+// The key used on the chest, from either side.
+[opheldu,makinghistory_key]
+if (last_useitem = makinghistory_chest) {
+    @making_history_open_chest;
+}
+
+[opheldu,makinghistory_chest]
+if (last_useitem = makinghistory_key) {
+    @making_history_open_chest;
+}
+
+[label,making_history_open_chest]
+if (%makinghistory_trader_prog ! ^making_history_trader_chest) {
+    return;
+}
+inv_del(inv, makinghistory_chest, 1);
+inv_add(inv, makinghistory_journal, 1);
+%makinghistory_trader_prog = ^making_history_trader_journal;
+~mesbox("You look in the chest and find a journal, and then you throw away the chest.");

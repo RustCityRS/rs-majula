@@ -1,0 +1,275 @@
+// Ghosts Ahoy, part 4: the Translation Manual. Ak-Haranu wants a bow signed by Robin, who plays Rune-Draw and
+// signs it once he owes 100 coins.
+// Dialogue: the wiki transcript (oldid 12172235, "The Translation Manual"), with its "shieldbow" written as the
+// 2011 "longbow". Rules and rune values: Robin's own words and the wiki's Rune-Draw page (oldid 4084832, 2011):
+// leaving a hand loses it, and Robin never draws the last rune when it is the death rune.
+// Inferred: a lost hand costs the 25 coin stake, and a hand needs 25 coins to start.
+// Our own, with no source: Robin draws once after each of the player's draws, the rune models' scale, and
+// ahoy_runedraw (temp).
+
+// ---- Ak-Haranu ----
+// Triggers sit on the placed multinpc.
+[opnpc1,ahoy_akharanu_multi]
+if (%ahoy_given_manual = 1 | inv_total(inv, ahoy_translation_manual) > 0) {
+    ~chatplayer("<p,happy>Thank you for the translation manual, Ak-Haranu - it may save many souls before long.");
+    ~chatnpc("<p,happy>And Ak-Haranu thanks you for kind gift of longbow.");
+    return;
+}
+if (inv_total(inv, oak_longbow_signed) > 0 | inv_total(worn, oak_longbow_signed) > 0) {
+    @ahoy_akharanu_trade;
+}
+~chatplayer("<p,neutral>It's nice to see a human face around here.");
+~chatnpc("<p,neutral>My name is Ak-Haranu.  I am trader, come from many far across sea in east.");
+~chatplayer("<p,quiz>You come from the lands of the East? Do you have anything that can help me translate a book that is scribed in your language?");
+~chatnpc("<p,neutral>Ak-Haranu may help you. A translation manual I have, much good for reading Eastern language.");
+~chatplayer("<p,quiz>How much do you want for it?");
+~chatnpc("<p,neutral>Ak-Haranu not want money for this book, as is such small thing. But there may be something you could do for me. I am big admirer of Robin, Master Bowman. He staying in village inn.");
+~chatplayer("<p,quiz>What would you like me to do?");
+~chatnpc("<p,neutral>Please get Master Bowman sign an oak longbow for me, so Ak-Haranu can show family and friends when returning home and become much admired. Then I give you book in exchange.");
+if (~p_choice2("Okay, wait here - I'll get you your bow.", 1, "Sorry, I have too much to do at the moment.", 2) = 2) {
+    ~chatplayer("<p,neutral>Sorry, I have too much to do at the moment.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, wait here - I'll get you your bow.");
+
+// A signed bow that is wielded is kept, and the manual still given (the wiki's Ghosts Ahoy trivia, 2011).
+[label,ahoy_akharanu_trade]
+~chatplayer("<p,happy>I have your signed longbow for you.");
+~chatnpc("<p,shock>Ah, can it be true? You have obtained bow from Master Bowman?");
+~chatplayer("<p,neutral>He was more than happy to oblige (cough). Here you are.");
+if (inv_total(inv, oak_longbow_signed) > 0) {
+    inv_del(inv, oak_longbow_signed, 1);
+} else if (inv_total(worn, oak_longbow_signed) = 0) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ahoy_translation_manual, 1);
+~objbox(ahoy_translation_manual, "Ak-Haranu gives you a translation manual in return for the signed oak longbow.", 250, 0, 0);
+~chatnpc("<p,happy>May honour be bestowed upon you and your family!");
+
+// ---- Robin ----
+[label,ahoy_robin_signature]
+if (%ahoy_questvar < ^ahoy_crone_remembers) {
+    return;
+}
+// After the manual or the quest he still asks for a game, but none is played.
+if (%ahoy_questvar >= ^ahoy_complete | %ahoy_given_manual = 1 | inv_total(inv, oak_longbow_signed) > 0 | inv_total(worn, oak_longbow_signed) > 0 | inv_total(inv, ahoy_translation_manual) > 0) {
+    ~chatplayer("<p,neutral>So, still here then.");
+    ~chatnpc("<p,neutral>Do you want another game of Runedraw?");
+    ~chatplayer("<p,neutral>You have a serious gambling problem, you know.");
+    return;
+}
+def_int $wins = %ahoy_subquest_bow;
+if ($wins >= 4) {
+    if (inv_total(inv, oak_longbow) = 0) {
+        return;
+    }
+    ~chatplayer("<p,angry>I've had enough of you not paying up - you owe me 100 gold coins. I'm going to tell the ghosts what you're doing.");
+    ~chatnpc("<p,shock>Please don't do that!!! They will suck the life from my bones!!!");
+    ~chatplayer("<p,quiz>How about you signing my longbow then?");
+    ~chatnpc("<p,shock>Yes, anything!!!");
+    if (inv_total(inv, oak_longbow) = 0) {
+        return;
+    }
+    inv_del(inv, oak_longbow, 1);
+    inv_add(inv, oak_longbow_signed, 1);
+    ~objbox(oak_longbow_signed, "Robin signs the oak longbow for you.", 250, 0, 0);
+    return;
+}
+if ($wins = 0) {
+    if (inv_total(inv, oak_longbow) = 0) {
+        return;
+    }
+    ~chatplayer("<p,quiz>Would you sign this oak longbow for me?");
+    ~chatnpc("<p,neutral>I'm sorry, I don't sign autographs. While you're here though, why don't you have a game of Runedraw with me? If you've got 25 gold pieces I've got a bag of runes we can use.");
+    switch_int (~p_choice3("Yes, I'll give you a game.", 1, "How do you play Runedraw?", 2, "No, I don't approve of gambling.", 3)) {
+        case 1 :
+            @ahoy_runedraw_play;
+        case 2 :
+            ~chatplayer("<p,quiz>How do you play Runedraw?");
+            @ahoy_runedraw_rules;
+        case 3 :
+            ~chatplayer("<p,neutral>No, I don't approve of gambling.");
+    }
+    return;
+}
+def_string $owed = tostring(calc($wins * 25));
+if (testbit(%ahoy_runedraw, 30) = 1) {
+    ~chatplayer("<p,neutral>Well done, you beat me. But you still owe me <$owed> gold pieces.");
+    ~chatnpc("<p,neutral>Err... how about another game? We can settle up after we've finished playing.");
+} else {
+    ~chatplayer("<p,quiz>So are you going to pay up then? You owe me <$owed> gold coins!");
+    ~chatnpc("<p,neutral>How about another game? I'll pay you back with the winnings.");
+    ~chatplayer("<p,quiz>What if you lose again?");
+    ~chatnpc("<p,neutral>Er... we'll deal with that when we come to it.");
+}
+switch_int (~p_choice3("Yes, I'll give you a game.", 1, "How do you play Runedraw.", 2, "No, you didn't pay up the last time you lost.", 3)) {
+    case 1 :
+        @ahoy_runedraw_play;
+    case 2 :
+        ~chatplayer("<p,quiz>How do you play Runedraw.");
+        @ahoy_runedraw_rules;
+    case 3 :
+        ~chatplayer("<p,neutral>No, you didn't pay up the last time you lost.");
+}
+
+[label,ahoy_runedraw_rules]
+~chatnpc("<p,neutral>Two players take turns to draw a rune from a bag, which contains ten runes in total. Each rune has a different value: an air rune is worth one point, up to a Nature rune which is worth nine points. If a player draws the Death rune then the game is over and they have lost. A player can choose to hold if they wish and not draw any more runes, but this runs the risk of the other player drawing more runes until they have a greater points total and win.");
+
+// ---- Rune-Draw ----
+[label,ahoy_runedraw_play]
+~chatplayer("<p,neutral>Yes, I'll give you a game.");
+if (inv_total(inv, coins) < 25) {
+    return;
+}
+if_openmain(ahoy_runedraw);
+%ahoy_runedraw = 1023;
+~ahoy_runedraw_clear;
+
+[if_button1,ahoy_runedraw:runedraw_btn_draw]
+if (getbit_range(%ahoy_runedraw, 0, 9) = 0) {
+    return;
+}
+def_int $rune = ~ahoy_runedraw_take;
+def_int $drawn = calc(getbit_range(%ahoy_runedraw, 22, 25) + 1);
+%ahoy_runedraw = setbit_range_toint(%ahoy_runedraw, $drawn, 22, 25);
+~ahoy_runedraw_show($drawn, $rune);
+if ($rune = 9) {
+    ~ahoy_runedraw_lose;
+    return;
+}
+def_int $total = calc(getbit_range(%ahoy_runedraw, 10, 15) + $rune + 1);
+%ahoy_runedraw = setbit_range_toint(%ahoy_runedraw, $total, 10, 15);
+if_settext(ahoy_runedraw:runedraw_score_l, tostring($total));
+// Only the death rune left: Robin skips his draw.
+if (getbit_range(%ahoy_runedraw, 0, 9) = 512) {
+    return;
+}
+~ahoy_runedraw_robin;
+
+[if_button1,ahoy_runedraw:runedraw_btn_hold]
+if (getbit_range(%ahoy_runedraw, 0, 9) = 0) {
+    return;
+}
+if_sethide(ahoy_runedraw:runedraw_btn_draw, true);
+if_sethide(ahoy_runedraw:runedraw_btn_hold, true);
+// Robin draws until he is ahead. With only the death rune left he never draws: the hand hangs until left.
+while (getbit_range(%ahoy_runedraw, 0, 9) ! 0) {
+    if (getbit_range(%ahoy_runedraw, 16, 21) > getbit_range(%ahoy_runedraw, 10, 15)) {
+        ~ahoy_runedraw_lose;
+        return;
+    }
+    if (getbit_range(%ahoy_runedraw, 0, 9) = 512) {
+        return;
+    }
+    ~ahoy_runedraw_robin;
+}
+
+[if_close,ahoy_runedraw]
+if (getbit_range(%ahoy_runedraw, 0, 9) ! 0 & p_finduid(uid) = true) {
+    ~ahoy_runedraw_lose;
+}
+
+[proc,ahoy_runedraw_robin]
+def_int $rune = ~ahoy_runedraw_take;
+def_int $drawn = calc(getbit_range(%ahoy_runedraw, 26, 29) + 1);
+%ahoy_runedraw = setbit_range_toint(%ahoy_runedraw, $drawn, 26, 29);
+~ahoy_runedraw_show(calc($drawn + 10), $rune);
+if ($rune = 9) {
+    ~ahoy_runedraw_win;
+    return;
+}
+def_int $total = calc(getbit_range(%ahoy_runedraw, 16, 21) + $rune + 1);
+%ahoy_runedraw = setbit_range_toint(%ahoy_runedraw, $total, 16, 21);
+if_settext(ahoy_runedraw:runedraw_score_r, tostring($total));
+
+// Takes a rune out of the bag: 0 air to 8 nature (worth one more than its number), 9 death.
+[proc,ahoy_runedraw_take]()(int)
+def_int $pick = random(bitcount(getbit_range(%ahoy_runedraw, 0, 9)));
+def_int $rune = 0;
+while ($rune < 9) {
+    if (testbit(%ahoy_runedraw, $rune) = 1) {
+        if ($pick = 0) {
+            %ahoy_runedraw = clearbit(%ahoy_runedraw, $rune);
+            return($rune);
+        }
+        $pick = calc($pick - 1);
+    }
+    $rune = calc($rune + 1);
+}
+%ahoy_runedraw = clearbit(%ahoy_runedraw, 9);
+return(9);
+
+[proc,ahoy_runedraw_win]
+%ahoy_runedraw = 0;
+if (%ahoy_subquest_bow < 4) {
+    %ahoy_subquest_bow = calc(%ahoy_subquest_bow + 1);
+}
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "You win!");
+if_sethide(ahoy_runedraw:runedraw_btn_draw, true);
+if_sethide(ahoy_runedraw:runedraw_btn_hold, true);
+
+[proc,ahoy_runedraw_lose]
+%ahoy_runedraw = setbit(0, 30);
+inv_del(inv, coins, 25);
+if_sethide(ahoy_runedraw:runedraw_btn_draw, true);
+if_sethide(ahoy_runedraw:runedraw_btn_hold, true);
+
+[proc,ahoy_runedraw_show](int $slot, int $rune)
+def_obj $obj = ~ahoy_runedraw_obj($rune);
+def_component $com = ~ahoy_runedraw_slot($slot);
+if_setobject($com, $obj, 100);
+if_sethide($com, false);
+
+[proc,ahoy_runedraw_obj](int $rune)(obj)
+switch_int ($rune) {
+    case 0 : return(airrune);
+    case 1 : return(mindrune);
+    case 2 : return(waterrune);
+    case 3 : return(earthrune);
+    case 4 : return(firerune);
+    case 5 : return(bodyrune);
+    case 6 : return(cosmicrune);
+    case 7 : return(chaosrune);
+    case 8 : return(naturerune);
+    case default : return(deathrune);
+}
+
+[proc,ahoy_runedraw_slot](int $slot)(component)
+switch_int ($slot) {
+    case 1 : return(ahoy_runedraw:runedraw_slot_1);
+    case 2 : return(ahoy_runedraw:runedraw_slot_2);
+    case 3 : return(ahoy_runedraw:runedraw_slot_3);
+    case 4 : return(ahoy_runedraw:runedraw_slot_4);
+    case 5 : return(ahoy_runedraw:runedraw_slot_5);
+    case 6 : return(ahoy_runedraw:runedraw_slot_6);
+    case 7 : return(ahoy_runedraw:runedraw_slot_7);
+    case 8 : return(ahoy_runedraw:runedraw_slot_8);
+    case 9 : return(ahoy_runedraw:runedraw_slot_9);
+    case 10 : return(ahoy_runedraw:runedraw_slot_10);
+    case 11 : return(ahoy_runedraw:runedraw_slot_11);
+    case 12 : return(ahoy_runedraw:runedraw_slot_12);
+    case 13 : return(ahoy_runedraw:runedraw_slot_13);
+    case 14 : return(ahoy_runedraw:runedraw_slot_14);
+    case 15 : return(ahoy_runedraw:runedraw_slot_15);
+    case 16 : return(ahoy_runedraw:runedraw_slot_16);
+    case 17 : return(ahoy_runedraw:runedraw_slot_17);
+    case 18 : return(ahoy_runedraw:runedraw_slot_18);
+    case 19 : return(ahoy_runedraw:runedraw_slot_19);
+    case default : return(ahoy_runedraw:runedraw_slot_20);
+}
+
+[proc,ahoy_runedraw_clear]
+if_settext(ahoy_runedraw:runedraw_score_l, "0");
+if_settext(ahoy_runedraw:runedraw_score_r, "0");
+if_settext(ahoy_runedraw:runedraw_totalscore_l, "");
+if_settext(ahoy_runedraw:runedraw_totalscore_r, "");
+def_int $slot = 1;
+while ($slot <= 20) {
+    def_component $com = ~ahoy_runedraw_slot($slot);
+    if_sethide($com, true);
+    $slot = calc($slot + 1);
+}

@@ -1,0 +1,53 @@
+// Cabin Fever's stage varp is the cache's varplayer_655 (quest config 0: masterquestvarp=varplayer_655,10,140;
+// ql4 and lvl read it as 10 to 140). The numbers between 10 and 140 are not in the cache: they are this port's
+// own, in the order the 2014 wiki transcript tells the quest.
+^cabinfever_not_started = 0
+^cabinfever_started = 10
+^cabinfever_boarded = 20
+^cabinfever_enemy_cannon_down = 30
+^cabinfever_holes_plugged = 40
+^cabinfever_plundered = 50
+^cabinfever_cannon_fixed = 60
+^cabinfever_cannon_fired = 70
+^cabinfever_sunk = 130
+
+// fever_cannon (varpbit 1741) states, the loc's multiloc order
+^fever_cannon_ok = 0
+^fever_cannon_broken = 1
+^fever_cannon_no_barrel = 2
+^fever_cannon_loaded = 3
+
+// ammo (varpbit 1744)
+^fever_ammo_none = 0
+^fever_ammo_canister = 1
+^fever_ammo_ball = 2
+
+// hull hole states (varpbits 1751, 1757, 1758)
+^fever_hole_open = 0
+^fever_hole_nailed = 1
+^fever_hole_sealed = 2
+
+^fever_plunder_needed = 10
+^fever_holes_to_sink = 3
+^fever_planks_per_hole = 2
+^fever_tacks_per_hole = 10
+^fever_reward_coins = 10000
+
+// minigame region l28_75's ship
+^fever_start_deck = 1_28_75_22_34
+^fever_hold = 0_28_75_23_35
+^fever_deck_below = 1_28_75_23_35
+^fever_enemy_deck = 1_28_75_31_35
+^fever_enemy_hold = 0_28_75_32_30
+^fever_enemy_mast = 2_28_75_31_33
+^fever_own_mast = 2_28_75_24_32
+^fever_own_deck_net = 1_28_75_24_32
+^fever_enemy_deck_net = 1_28_75_31_33
+
+// Port Phasmatys, the Adventurous and the Green Ghost Inn; Mos Le'Harmless's Other Inn
+^fever_pp_inn = 0_57_54_31_41
+^fever_pp_deck = 1_58_54_2_40
+^fever_pp_dock = 0_57_54_61_40
+^fever_mos_inn = 0_57_46_17_37
+^fever_mos_dock = 0_57_46_35_8
+^fever_enemy_upper = 1_28_75_32_30

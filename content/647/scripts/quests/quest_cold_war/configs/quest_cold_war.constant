@@ -1,0 +1,84 @@
+// Cold War's stages: varbit peng_quest (bits 0-7 of varp peng_var 968).
+// 2011's: cache 647: quest config masterquestvarpbit=peng_quest,5,135 starts the quest at 5 and
+// completes it at 135 (^cold_war_complete, general/configs/quest.constant); every multinpc keyed
+// on peng_quest steps by 5 (Lumbridge Larry shows at 45-95, Noodle at 65-100, the avalanche KGP
+// agent at 70-90).
+^cold_war_not_started = 0
+^cold_war_started = 5
+// No source found: our own stage values from here to ^cold_war_larry_final (only the steps of 5
+// and the visibility windows above are the cache's). Each stage is what the player must do next.
+// On the iceberg: build the hide.
+^cold_war_on_iceberg = 10
+// Planks used: cover the hide with the spade.
+^cold_war_hide_built = 15
+// Hide covered: speak to Larry for the penguin cutscene.
+^cold_war_hide_covered = 20
+// Cutscene seen: leave for the dock.
+^cold_war_cutscene_seen = 25
+// Plan told: make the clockwork suit.
+^cold_war_craft_suit = 30
+// Suit made and back on the iceberg: the hide is destroyed.
+^cold_war_hide_destroyed = 35
+// Hide examined: Larry takes the player to the Zoo.
+^cold_war_to_zoo = 40
+// Zoo penguin's mission report taken: go to Lumbridge.
+^cold_war_to_lumbridge = 45
+// Phrase learned: back to the sheep.
+^cold_war_phrase = 50
+// Sheep want Fred investigated.
+^cold_war_fred = 55
+// Fred done, password known: tell Larry.
+^cold_war_password = 60
+// Larry's relay done: go to the iceberg.
+^cold_war_to_iceberg = 65
+// Suited at the iceberg (cache: the avalanche KGP agent shows from 70): Noodle's ID card and the
+// third report.
+^cold_war_gear_up = 70
+// ID card and third report in hand: the KGP agent.
+^cold_war_have_id = 75
+// Let in: the debriefing.
+^cold_war_inside = 80
+// Debriefed: the agility course.
+^cold_war_course = 85
+// Course done: tell Larry.
+^cold_war_next_step = 90
+// Larry's plan told: Ping and Pong.
+^cold_war_bards = 95
+// Bards' request taken: bring a cowbell and bongos.
+^cold_war_instruments = 100
+// Concert seen: the war room.
+^cold_war_war_room = 105
+// Caught: out of the Icelords' cage through the crack.
+^cold_war_icelords = 110
+// Escaped: Larry's last talk.
+^cold_war_larry_final = 115
+
+// The peng_multi_hide varbit's values (cache 647 loc 21246's states 21179-21182).
+^cold_war_hide_none = 0
+^cold_war_hide_built_loc = 1
+^cold_war_hide_snowy = 2
+^cold_war_hide_blownup = 3
+
+// 2011's: spec 647/quests/cold_war.toml: 10 oak planks, 10 steel nails, 5 feathers.
+^cold_war_planks = 10
+^cold_war_nails = 10
+^cold_war_feathers = 5
+
+// Requirements and rewards (spec 647/quests/cold_war.toml, wiki-quest, single source).
+^cold_war_req_hunter = 10
+^cold_war_req_construction = 34
+^cold_war_req_crafting = 30
+^cold_war_req_agility = 30
+^cold_war_req_thieving = 15
+^cold_war_xp_crafting = 20000
+^cold_war_xp_agility = 50000
+^cold_war_xp_construction = 15000
+
+// Coordinates: level_mx_mz_lx_lz from the cache's spawns (maps n40_51, n42_58, n41_62, n49_51,
+// n41_162, l41_62).
+^cold_war_zoo_coord = 0_40_51_36_3
+^cold_war_rell_coord = 0_42_58_20_22
+^cold_war_ice_coord = 1_41_62_36_22
+^cold_war_lumb_coord = 0_49_51_48_28
+^cold_war_inside_coord = 0_41_162_31_38
+^cold_war_cage_coord = 0_41_162_20_57

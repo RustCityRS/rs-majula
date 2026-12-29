@@ -1,0 +1,15 @@
+// Zogre Flesh Eaters' journal. No recording of its journal is found yet: the not-started line
+// is the 2011 wiki's start step (oldid 562980: "Begin by speaking to Grish, located west of
+// Gu'Tanoth and south of Castle Wars"); the other stages' texts are not sourced.
+[label,questlist_zogre]
+def_string $text;
+
+if (%zogre = ^zogre_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Grish@dbl@, who is|@dbl@west of @dre@Gu'Tanoth@dbl@ and south of @dre@Castle Wars@dbl@.";
+} else if (%zogre = ^zogre_complete) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    $text = "@dbl@Grish has asked me to find out why the @dre@Zogres@dbl@ have|@dbl@appeared at @dre@Jiggig@dbl@ and to find a way of burying them.";
+}
+
+~quest_journal("Zogre Flesh Eaters", $text);

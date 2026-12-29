@@ -1,0 +1,61 @@
+// The Void Stares Back (vkq3_lie_in_ruins) as of May 2011. Sources:
+//   T  = runescape.wiki Transcript:The Void Stares Back, oldid 9217781 (2013-10-29, the oldest
+//        revision; the quest's dialogue was not changed after 2011 that the page's own notes show).
+//   C  = cache 786: quest config 180, quest list row struct_1152 (list row 174), npcs 12264 and
+//        6361, varpbits vkq3_quest, vkq3_korasi_jessika_falador.
+//   W  = rs-majula-spec 647/quests/vkq3_lie_in_ruins.toml (2011 wiki, oldid 557481).
+// Built so far: the quest's registration, journal and the start at Captain Korasi in Falador Park.
+// The security rooms, the Conquest battle, the Pest Queen and the choice are the quest's later
+// parts, each of which needs the earlier Void Knight quests and the Conquest minigame.
+
+[proc,vkq3_set_progress](int $stage)
+%vkq3_quest = $stage;
+~send_quest_progress(^questlist_vkq3, %vkq3_quest, ^vkq3_complete);
+
+// W: "None of the skills can be boosted": the base levels are what count.
+[proc,vkq3_has_requirements]()(boolean)
+if (stat_base(attack) < ^vkq3_req_attack | stat_base(construction) < ^vkq3_req_construction) {
+    return(false);
+}
+if (stat_base(crafting) < ^vkq3_req_crafting | stat_base(firemaking) < ^vkq3_req_firemaking) {
+    return(false);
+}
+if (stat_base(magic) < ^vkq3_req_magic | stat_base(smithing) < ^vkq3_req_smithing) {
+    return(false);
+}
+if (stat_base(strength) < ^vkq3_req_strength | stat_base(animallore) < ^vkq3_req_summoning) {
+    return(false);
+}
+if (stat_base(defence) < ^vkq3_req_defence) {
+    return(false);
+}
+// W: A Void Dance, Druidic Ritual, Wolf Whistle.
+if (%vkq2_quest < 63 | %druidquest < ^druid_complete | %wolf_quest < ^wolf_complete) {
+    return(false);
+}
+return(true);
+
+// Captain Korasi in Falador Park. T: "Beginning the Quest".
+// No source found: what she says to a player who lacks the requirements, or who has finished the
+// quest, or is part-way through it; she does not answer.
+[opnpc1,vkq3_korasi_falador_multi]
+if (%vkq3_quest = ^vkq3_not_started & ~vkq3_has_requirements = true) {
+    @vkq3_korasi_start;
+}
+
+[label,vkq3_korasi_start]
+~chatplayer("<p,happy>Korasi!");
+~chatnpc("<p,happy>Hello, <displayname>.");
+~chatnpc("<p,neutral>I'm glad you turned up. The Temple Knights' efforts to find the cubes have been...less than successful.");
+~chatnpc_model("Sir Tiffy Cashien", 39744, "<p,angry>I don't like your tone, young lady. My agents have tried their best, but we're stretched thin and it's not like you can just waltz right into the Black Knights' Fortress.");
+~chatnpc("<p,neutral>Actually, that's precisely what I had in mind.");
+~chatnpc("<p,neutral>Sir Tiffy told you that you managed to infiltrate the Black Knights' Fortress in nothing but a guard uniform before. Quite daring.");
+~chatnpc("<p,neutral>I think, this time, if we dress you in full Black Knight armour, you might be able to fool them again. Once inside, I'm sure you'll be able to figure something out. Are you up for it?");
+~chatplayer("<p,happy>Yes!");
+~chatnpc("<p,happy>Great! Now, here's my plan. I'm going to give you some specially modified Black Knight armour. You're going to put it on and infiltrate the Black Knights' Fortress.");
+~chatnpc("<p,neutral>Then try to find out anything you can about the cubes.");
+~chatplayer("<p,confused>That's it? That's your plan?");
+~chatnpc("<p,happy>Pretty much. The armour has been modified to follow your movements and listen in. That means Savant can track you and make sure you don't fall into any real danger.");
+~chatplayer("<p,confused>How'd you get hold of the armour?");
+~chatnpc("<p,happy>Oh, I kidnapped a new recruit who'd wandered away from his brother knights. You'd never see such slackness in the Void Knights.");
+~vkq3_set_progress(^vkq3_started);
