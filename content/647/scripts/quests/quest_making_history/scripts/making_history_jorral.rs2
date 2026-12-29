@@ -101,6 +101,7 @@ cam_reset;
 minimap_toggle(0);
 
 // The three people who may help: one is chosen, then the hub returns.
+[label,making_history_jorral_helpers]
 ~chatnpc("<p,neutral>There are three people that may be able to help:");
 def_int $who = ~p_choice3("A trader in Ardougne", 1, "A ghost in Port Phasmatys", 2, "A warrior in Rellekka", 3);
 if ($who = 1) {
