@@ -1,9 +1,18 @@
 // Glod (part 7). Sources: the 2011 wiki "Glod" (revid 4181271, 2011-04-21): level 138, 1,600
 // life points, melee, max hit about 240, aggressive; always two big bones and the golden goblin,
 // uncut ruby, uncut sapphire and a watering can (the quest page, revid 535624, lists these too).
-// Not built, no rate, damage or wording: the long bone, prayer drain, taunts, quakes, heals, the
-// stronger return and the cannon refusal. No source at all: Attack, Strength, Defence, bonuses.
+// He also heals himself, drains Prayer by up to 50 points and taunts, and is stronger when the
+// player leaves and comes back (the same page; Sal's Realm's screenshot "atglodscry.png",
+// 2010-06-26, shows the crying). The heal is up to half his bar (RuneHQ's guide). He needs to be
+// next to the player to strike: melee.
+// Not built, no rate, damage or wording: the long bone, quakes and the cannon refusal. No source at
+// all: Attack, Strength, Defence, bonuses.
 // STAND-IN: Attack, Strength, Defence and bonuses are unsourced; left at the config defaults.
+// STAND-IN: how often a special replaces a blow is unsourced; one time in eight.
+// STAND-IN: which message goes with which shout, and how far the player runs, are unsourced; three
+// tiles.
+// STAND-IN: the heal's size is only "up to half"; 1 to 800 of his 1,600.
+// STAND-IN: the overhead line of the heal rests on one recording.
 
 [ai_opplayer2,grim_glod]
 if (%death = ^true) {
@@ -18,15 +27,63 @@ if (~npc_check_notcombat = false) {
 if (~npc_check_notcombat_self = false) {
     return;
 }
+if (random(8) = 0) {
+    ~grim_glod_special;
+    return;
+}
 anim(%com_defendanim, 0);
 npc_anim(npc_param(attack_anim), 0);
 def_int $attack_roll = ~npc_melee_attack_roll;
 def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+// STAND-IN: how much stronger a returning player finds him is unsourced; his max hit rises by 2
+// for each Strength level gained.
+def_int $max_hit = calc(240 + 2 * sub(npc_stat(strength), npc_basestat(strength)));
 if (randominc($attack_roll) > randominc($defence_roll)) {
-    ~playerhit_n_melee(true, randominc(240), npc_param(attackrate));
+    ~playerhit_n_melee(true, randominc($max_hit), npc_param(attackrate));
     return;
 }
 ~playerhit_n_melee(true, 0, npc_param(attackrate));
+
+[proc,grim_glod_special]
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+npc_anim(grim_giant_taunt, 0);
+sound_synth(grim_giant_taunt, 1, 0);
+switch_int (random(4)) {
+    case 0 :
+        if (npc_stat(hitpoints) < npc_basestat(hitpoints)) {
+            npc_say("Gods, give Glod strength!");
+            npc_statheal(hitpoints, add(random(800), 1), 0);
+        }
+    case 1 :
+        npc_say("Glod smash!");
+        queue(grim_glod_fear, 0, npc_coord);
+    case 2 :
+        npc_say("You wouldn't like Glod when Glod angry");
+        queue(grim_glod_weaken, 0, 0);
+    case 3 :
+        queue(grim_glod_taunted, 0, npc_coord);
+}
+
+[queue,grim_glod_fear](coord $from)
+mes("At Glod's cry, you run in fear! Help!");
+def_int $dx = 3;
+def_int $dz = 3;
+if (coordx(coord) < coordx($from)) {
+    $dx = -3;
+}
+if (coordz(coord) < coordz($from)) {
+    $dz = -3;
+}
+p_walk(movecoord(coord, $dx, 0, $dz));
+
+[queue,grim_glod_weaken]
+mes("You feel weakened and lose concentration.");
+~prayer_deactivate_all;
+stat_sub(prayer, add(random(50), 1), 0);
+
+[queue,grim_glod_taunted](coord $glod)
+mes("You are enraged by Glod's taunts and charge towards him to fight!");
+p_walk($glod);
 
 [ai_queue3,grim_glod]
 gosub(npc_death);

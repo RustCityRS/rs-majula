@@ -109,6 +109,7 @@ switch_obj (last_useitem) {
     case ft3_watering_can : inv_setslot(inv, last_useslot, ft3_watering_can, 1);
 }
 %grim_stalk_state = 2;
+sound_synth(grim_beanstalk_grow, 1, 0);
 
 // W: "Use a shrinking potion on the beanstalk first".
 [label,grim_shrink_stalk]
@@ -120,6 +121,7 @@ if (%grim_stalk_state ! 2 | %grim_dwarfquest < 11) {
 }
 inv_setslot(inv, last_useslot, vial_empty, 1);
 %grim_stalk_state = 3;
+sound_synth(grim_beanstalk_shrinking, 1, 0);
 
 // W: 59 Agility to climb (boosts count, so stat, as the beard does).
 [oploc1,grim_beanstalk_multi]
@@ -143,6 +145,12 @@ if (%grim_dwarfquest < 11 & inv_total(inv, grim_golden_goblin) = 0 & inv_total(b
     if (npc_find(3_33_86_28_29, grim_glod, 30, 0) = false) {
         npc_add(3_33_86_28_29, grim_glod, 500);
         npc_setmode(opplayer2);
+    } else {
+        // W "Glod": stronger when the player leaves and comes back.
+        // STAND-IN: by how much is unsourced; 10 Attack and 10 Strength each return.
+        npc_statadd(attack, 10, 0);
+        npc_statadd(strength, 10, 0);
+        npc_setmode(opplayer2);
     }
 }
 
@@ -158,4 +166,5 @@ if (%grim_stalk_state ! 3 | ~has_axe = false) {
     return;
 }
 %grim_stalk_state = 4;
+sound_synth(grim_beanstalk_fall, 1, 0);
 %grim_stalk_cut = 1;

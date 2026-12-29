@@ -11,6 +11,19 @@ p_telejump(movecoord(loc_coord, 0, 1, 0));
 p_arrivedelay;
 p_telejump(movecoord(loc_coord, 0, -1, 0));
 
+// W: the way in and the grates lead out of the hole, at the player's own size.
+// STAND-IN: where the player comes out is unsourced; beside the witch's hole in her basement.
+[oploc1,grim_mouse_hole_mid]
+@grim_leave_mouse_hole;
+
+[oploc1,grim_mouse_grate_mid]
+@grim_leave_mouse_hole;
+
+[label,grim_leave_mouse_hole]
+p_arrivedelay;
+%grim_small = 0;
+p_telejump(0_45_54_22_11);
+
 // grim_have_pendant is the loc's multivar: 0 shows the pendant, 1 the bare rock.
 [oploc1,grim_pendant_multi]
 if (%grim_have_pendant ! 0) {

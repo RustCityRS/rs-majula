@@ -11,8 +11,9 @@
 // hole (the one west of grim_mouse_hole_mid), the sounds, and the gramophone's and glyph's use.
 
 // STAND-IN: what a wrong note does is unsourced; the tune starts again from the first note.
-// STAND-IN: whether the compartment refills is unsourced; it gives the recipe and list again only
-// once both are gone.
+// STAND-IN: whether the ogleroot comes again is unsourced; only to a player holding neither it nor
+// the potion.
+// STAND-IN: how long the drink's shrinking plays is unsourced; two ticks.
 // STAND-IN: the tile inside the mouse hole is unsourced; 0_35_86_34_24, west of
 // grim_mouse_hole_mid.
 // The notes: C 1, D 2, E 3, F 4, G 5, A 6, B 7; the upper keys add 10.
@@ -30,7 +31,26 @@ switch_int ($step) {
 }
 return(-1);
 
+[proc,grim_piano_sound](int $note)
+switch_int ($note) {
+    case 1 : sound_synth(grim_piano_c4, 1, 0);
+    case 2 : sound_synth(grim_piano_d4, 1, 0);
+    case 3 : sound_synth(grim_piano_e4, 1, 0);
+    case 4 : sound_synth(grim_piano_f4, 1, 0);
+    case 5 : sound_synth(grim_piano_g4, 1, 0);
+    case 6 : sound_synth(grim_piano_a4, 1, 0);
+    case 7 : sound_synth(grim_piano_b4, 1, 0);
+    case 11 : sound_synth(grim_piano_c5, 1, 0);
+    case 12 : sound_synth(grim_piano_d5, 1, 0);
+    case 13 : sound_synth(grim_piano_e5, 1, 0);
+    case 14 : sound_synth(grim_piano_f5, 1, 0);
+    case 15 : sound_synth(grim_piano_g5, 1, 0);
+    case 16 : sound_synth(grim_piano_a5, 1, 0);
+    case 17 : sound_synth(grim_piano_b5, 1, 0);
+}
+
 [proc,grim_piano_press](int $note)
+~grim_piano_sound($note);
 if (%grim_pianotrack >= 9) {
     return;
 }
@@ -55,6 +75,13 @@ inv_add(inv, grim_musicsheet, 1);
 
 [opheld1,grim_musicsheet]
 if_openmain(grim_sheet_music);
+
+// W "Music sheet": destroyed, another is found in the basement.
+[opheld5,grim_musicsheet]
+~destroyslot(last_slot);
+if (inv_total(inv, grim_musicsheet) = 0) {
+    %grim_show_musicsheet = 0;
+}
 
 [if_button1,grim_sheet_music:grim_close_button]
 if_close;
@@ -143,16 +170,34 @@ if_sethide(grim_piano:compartment_layer, false);
 if (%grim_piano_used = 0 | %grim_quest < ^grim_started) {
     return;
 }
-// W: the compartment holds the shrinking recipe, the to-do list and shrunk ogleroot.
-if (inv_total(inv, grim_shrink_recipe) > 0 | inv_total(inv, grim_witch_todolist) > 0) {
+// W: the compartment holds the shrinking recipe, the to-do list and shrunk ogleroot. A lost paper
+// is given again (W "Shrinking recipe", "'to do' list").
+def_int $recipe = inv_total(inv, grim_shrink_recipe);
+def_int $list = inv_total(inv, grim_witch_todolist);
+def_int $need = 0;
+def_int $roots = 0;
+if ($recipe = 0) {
+    $need = calc($need + 1);
+}
+if ($list = 0) {
+    $need = calc($need + 1);
+}
+if (inv_total(inv, grim_turnip) = 0 & inv_total(inv, grim_shrinking_potion) = 0) {
+    $roots = 2;
+}
+if (inv_freespace(inv) < calc($need + $roots)) {
+    ~displaymessage(^dm_invspace);
     return;
 }
-if (inv_freespace(inv) < 2) {
-    return;
+if ($recipe = 0) {
+    inv_add(inv, grim_shrink_recipe, 1);
 }
-inv_add(inv, grim_shrink_recipe, 1);
-inv_add(inv, grim_witch_todolist, 1);
-inv_add(inv, grim_turnip, 2);
+if ($list = 0) {
+    inv_add(inv, grim_witch_todolist, 1);
+}
+if ($roots > 0) {
+    inv_add(inv, grim_turnip, $roots);
+}
 
 [if_button1,grim_piano:searchcompartment]
 @grim_piano_search;
@@ -212,4 +257,7 @@ inv_setslot(inv, last_slot, vial_empty, 1);
 if (inv_total(inv, grim_pendant) = 0 & %grim_dwarfquest < 6) {
     %grim_have_pendant = 0;
 }
+anim(grim_player_shrinking, 0);
+sound_synth(grim_drink_shrinking_potion, 1, 0);
+p_delay(2);
 p_telejump(0_35_86_34_24);
