@@ -9,7 +9,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
-use rs_test::runner;
+use rs_test::{runner, server};
 use rs_test::talk::{Conversation, converse, converse_to, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -843,6 +843,8 @@ fn king_lathas_reads_the_letter_and_replies() {
                 "Take this letter back to him with my kind regards.",
             ],
         );
+        // youtube.com/watch?v=aki67Pfh42A 4:55-4:59.
+        assert!(t.messages.iter().any(|m| m == "The King reads the letter."), "{:?}", t.messages);
         assert_eq!(trader(engine, &client), TRADER_REPLY);
         assert_eq!(held(engine, &client, "makinghistory_letter1"), 0);
         assert_eq!(held(engine, &client, "makinghistory_letter2"), 1);
@@ -974,6 +976,10 @@ fn the_museum_can_be_studied() {
         ] {
             let t = study(engine, &mut client, "makinghistory_bookcase_multiloc", bookcase, 3345, &[book]);
             says(&t, &[line]);
+            if book == "The Mysterious Adventurer." {
+                // youtube.com/watch?v=Zx3kY_imHmk 15:12: "'Book Of Cogs', He has talked".
+                says(&t, &["', He has talked"]);
+            }
         }
         for (loc, at, from, line) in [
             ("makinghistory_shield_display_multiloc", (2437, 0, 3344), 3345, "a giant shield"),
@@ -1043,6 +1049,9 @@ fn the_outpost_view_shows_one_caption_at_a_time() {
         let t = converse_to(engine, &mut client, &["Tell me more."], Some(caption), 400);
         assert!(t.said(caption), "{:?}", t.texts);
         assert!(!t.said("the building has seen much action."), "{:?}", t.texts);
+        // The side tabs are blank for the view (youtube.com/watch?v=h7wyhX7dVyY).
+        let tab = com("toplevel:side0") as i32;
+        assert!(server::closes(&t.packets).contains(&tab), "the side tabs are shut");
         let t = converse(engine, &mut client, &["Ok, I'll", "A trader in Ardougne", "Got to go"], 400);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(
@@ -1054,6 +1063,10 @@ fn the_outpost_view_shows_one_caption_at_a_time() {
                 "before they saw the city of Ardougne.",
                 "If all goes well",
             ],
+        );
+        assert!(
+            server::subs(&t.packets).iter().any(|&(_, parent)| parent == tab),
+            "the side tabs are back"
         );
         assert_eq!(prog(engine, &client), STARTED);
         no_errors(engine);
