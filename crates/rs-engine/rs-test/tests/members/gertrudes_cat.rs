@@ -164,6 +164,13 @@ impl Play<'_> {
         self.settle(3);
     }
 
+    /// Clicks the floor at or beside a thing, as a player does before using it.
+    fn walk(&mut self, (x, z): (u16, u16)) {
+        self.client.send(ClientProt::NoTimeout, &[]);
+        self.client.move_gameclick(x, z);
+        self.settle(30);
+    }
+
     fn talk(&mut self, choices: &[&str]) -> Conversation {
         // An op that opens no box runs the whole count: it must end before the
         // server drops a silent client (100 ticks).
@@ -201,6 +208,10 @@ impl Play<'_> {
 
     fn use_on_npc(&mut self, obj: &str, name: &str) -> Conversation {
         let (nid, slot, id) = (self.nid(name), self.slot(obj), ty(self.engine, "obj", obj));
+        let at = self.engine.npc_list.npcs.iter().flatten();
+        let at = at.into_iter().find(|n| n.npc.uid.nid() == nid).unwrap();
+        let at = at.npc.pathing.coord;
+        self.walk((at.x(), at.z()));
         self.client.op_npc_t(nid, BACKPACK, slot, id);
         self.talk(&[])
     }
@@ -214,6 +225,7 @@ impl Play<'_> {
     /// Searches the crates in turn until one holds the kitten.
     fn search_crates(&mut self) -> (u16, u16) {
         for crate_at in CRATES {
+            self.walk(crate_at);
             self.op_loc1("gertrudeempty_crate", crate_at);
             if self.count("kittenobject") == 1 {
                 return crate_at;
@@ -228,13 +240,15 @@ impl Play<'_> {
     }
 
     fn climb_up(&mut self) {
+        self.walk(LADDER);
         self.op_loc1("fai_varrock_ladder", LADDER);
-        assert_eq!(self.at().1, 1, "up the ladder");
+        assert_eq!(self.at().1, 1, "up the ladder, stood at {:?}", self.at());
     }
 
     fn climb_down(&mut self) {
+        self.walk(LADDER);
         self.op_loc1("fai_varrock_laddertop", LADDER);
-        assert_eq!(self.at().1, 0, "down the ladder");
+        assert_eq!(self.at().1, 0, "down the ladder, stood at {:?}", self.at());
     }
 }
 
@@ -318,6 +332,7 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         p.use_on_npc("kittenobject", "gertrudescat");
         assert_eq!(p.var("fluffs"), 5, "Fluffs went home");
         p.climb_down();
+        p.walk(FENCE);
         p.op_loc1("qip_gertrude_tall_fence_broken", FENCE);
         assert_eq!(p.at(), (FENCE.0, 0, FENCE.1 - 1), "out of the lumber mill");
 
