@@ -1,6 +1,6 @@
 // One Small Favour, the Guthix rest tea (2011 wiki: boil water in a bowl, pour it into a cup, then add
 // clean harralander, clean marrentill and two clean guam; the cache's cup and mix objs are the steps).
-// Unsourced: the messages, that heating always succeeds, and that a wrong herb ruins the tea at once.
+// Unsourced: that heating always succeeds, and that a wrong herb ruins the tea at once.
 
 [opheldu,bowl_hot_water]
 switch_obj (last_useitem) {
@@ -18,7 +18,6 @@ switch_obj (last_useitem) {
 [label,osf_pour_tea](int $bowl_slot, int $cup_slot)
 inv_setslot(inv, $bowl_slot, bowl, 1);
 inv_setslot(inv, $cup_slot, cup_hot_water, 1);
-mes("You pour the hot water into the cup.");
 
 [opheldu,cup_hot_water] @osf_tea_mix(last_useslot, last_slot);
 [opheldu,favour_cup_harralander] @osf_tea_mix(last_useslot, last_slot);
@@ -56,13 +55,6 @@ if (%one_small_favour < ^one_small_favour_sanfew) {
 def_obj $result = ~osf_tea_result($cup, $herb);
 inv_setslot(inv, $cup_slot, $result, 1);
 inv_delslot(inv, $herb_slot);
-if ($result = cup_guthix_rest_4) {
-    mes("You mix the Guthix rest tea.");
-} else if ($result = favour_herbtea_ruined) {
-    mes("You ruin the tea.");
-} else {
-    mes("You add the <lowercase(oc_name($herb))> to the cup.");
-}
 
 [proc,osf_is_tea_herb](obj $o)(boolean)
 if ($o = harralander | $o = guam_leaf | $o = marentill) {
