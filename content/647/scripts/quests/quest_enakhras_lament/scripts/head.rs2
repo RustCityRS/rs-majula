@@ -39,9 +39,9 @@ if(~p_choice2("So how much do different blocks of sandstone weigh?", 1, "I'll do
 }
 ~chatplayer("<p,happy>I'll do it right away!");
 
-// enakh_lazim_head_blurb is set once a head is chosen (an unsourced use of the cache's bit).
+// enakh_lazim_statue_head_blurb is set once a head is chosen (an unsourced use of the cache's bit).
 [label,enakh_lazim_head]
-if(%enakh_lazim_head_blurb = ^false) {
+if(%enakh_lazim_statue_head_blurb = ^false) {
     ~enakh_lazim_chatnpc("<p,neutral>It shouldn't have taken this long... did I miscalculate? Ah, adventurer. As you can see, the statue is nearly complete. All it needs is a head. The head should be made out of granite, which you can find in that quarry nearby. As for whose head... well, perhaps I'll let you impose your own artistic vision on it. Whose head do you think should be on the statue?");
     @enakh_lazim_choose_head;
 }
@@ -118,7 +118,7 @@ if($choice = 1) {
 ~enakh_lazim_chatnpc("<p,happy>Why, that's very generous of you, adventurer. Are you hoping for a bigger reward for saying that?");
 ~chatplayer("<p,neutral>Er, maybe.");
 %enakh_choose_statue_head = ^enakh_head_lazim;
-%enakh_lazim_head_blurb = ^true;
+%enakh_lazim_statue_head_blurb = ^true;
 ~enakh_lazim_chatnpc("<p,happy>Wonderful. Well, at least you have me here for reference. Now, go and find a suitable block of granite and make that head. And do try to remember which one it is you're carving.");
 
 [proc,enakh_lazim_head_god]
@@ -129,13 +129,13 @@ if($choice = 1) {
 if(~p_choice2("I'll use Zamorak's head for the statue.", 1, "I'll use Icthlarin's head for the statue.", 2) = 1) {
     ~chatplayer("<p,neutral>I'll use Zamorak's head for the statue.");
     %enakh_choose_statue_head = ^enakh_head_zamorak;
-    %enakh_lazim_head_blurb = ^true;
+    %enakh_lazim_statue_head_blurb = ^true;
     ~enakh_lazim_chatnpc("<p,happy>Ah, an excellent choice. Now you should find a suitable block of granite, and make that head. Try to remember which head you've decided to carve - I know you adventurers. Memories like fishing nets.");
     return;
 }
 ~chatplayer("<p,neutral>I'll use Icthlarin's head for the statue.");
 %enakh_choose_statue_head = ^enakh_head_icthlarin;
-%enakh_lazim_head_blurb = ^true;
+%enakh_lazim_statue_head_blurb = ^true;
 ~enakh_lazim_chatnpc("<p,neutral>An interesting choice - I'm sure there's some reference material you can use around here. Find a suitable block of granite, and get carving. And make sure to remember which one you're supposed to be carving. I've known some of you adventurers to forget things you were told three seconds ago.");
 
 [proc,enakh_lazim_head_camel]
@@ -143,12 +143,12 @@ if(~p_choice2("I'll use Zamorak's head for the statue.", 1, "I'll use Icthlarin'
 ~enakh_lazim_chatnpc("<p,quiz>A human statue with a camel's head? Is there any particular reason?");
 ~chatplayer("<p,neutral>Er, no. I just thought it would be funny.");
 %enakh_choose_statue_head = ^enakh_head_camel;
-%enakh_lazim_head_blurb = ^true;
+%enakh_lazim_statue_head_blurb = ^true;
 ~enakh_lazim_chatnpc("<p,neutral>Well, it is appropriate, all things considered... Very well, it'll work well in a desert setting. Now, find a suitable block of granite, and carve that head. Make sure you remember which head you're carving. The last adventurer who tried to help me forgot half-way through carving, and produced the strangest mixture of camel and human I've ever seen.");
 
 // A chisel on a 5 kg granite block while the statue waits for its head.
 [label,enakh_carve_head]
-if(%enakh_quest ! ^enakh_body | %enakh_statue_multivar ! 3 | %enakh_lazim_head_blurb = ^false) {
+if(%enakh_quest ! ^enakh_body | %enakh_statue_multivar ! 3 | %enakh_lazim_statue_head_blurb = ^false) {
     ~displaymessage(^dm_default);
     return;
 }

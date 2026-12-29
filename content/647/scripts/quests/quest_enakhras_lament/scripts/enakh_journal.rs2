@@ -8,7 +8,7 @@ if(%enakh_quest = ^enakh_not_started) {
     $x = append($x, "|@dre@Level 50 Crafting@dbl@, @dre@45 Firemaking@dbl@, @dre@43 Prayer@dbl@, @dre@39 Magic@dbl@.");
 } else if(%enakh_quest = ^enakh_base_given) {
     $x = append($x, "@dbl@Put the base on the flat ground.");
-} else if(%enakh_quest = ^enakh_body & %enakh_lazim_head_blurb = ^false) {
+} else if(%enakh_quest = ^enakh_body & %enakh_lazim_statue_head_blurb = ^false) {
     $x = append($x, "@dbl@Craft the body, add it to the statue and chisel it.");
 } else if(%enakh_quest = ^enakh_body) {
     $x = append($x, "@dbl@Craft head and use on statue.");
