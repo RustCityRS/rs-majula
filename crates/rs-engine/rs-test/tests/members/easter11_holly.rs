@@ -1257,13 +1257,23 @@ fn the_evil_holly_tree_says_what_2011_said() {
         );
         let tree = tree_id(engine, "eviltree_normal");
         client.packets();
-        client.op_loc(3, x, z, tree);
+        op_loc3(&mut client, x, z, tree);
         let texts = converse(engine, &mut client, &[], 20).texts;
         assert_said(
             &texts,
             &["There are no Woodcutting or Firemaking requirements to interact with it"],
         );
     });
+}
+
+/// OPLOC3 as 647's client sends it (the harness's `op_loc` covers options 1 and 2 only).
+fn op_loc3(client: &mut HarnessClient, x: u16, z: u16, loc: u16) {
+    let mut buf = rs_io::Packet::new(7);
+    buf.p2_alt2(x);
+    buf.p1_alt3(0);
+    buf.p2_alt1(z);
+    buf.p2(loc);
+    client.send(ClientProt::OpLoc3, &buf.data[..7]);
 }
 
 fn messages(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
