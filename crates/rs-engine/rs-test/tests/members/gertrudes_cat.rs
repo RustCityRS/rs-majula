@@ -159,31 +159,34 @@ impl Play<'_> {
 
     /// A long journey between towns.
     fn travel(&mut self, (x, z): (u16, u16)) {
-        eprintln!("travel to {x},{z}");
+        self.client.send(ClientProt::NoTimeout, &[]);
         self.engine.harness_telejump(self.client.pid, x, 0, z);
         self.settle(3);
     }
 
     fn talk(&mut self, choices: &[&str]) -> Conversation {
-        let t = converse(self.engine, &mut self.client, choices, 150);
+        // An op that opens no box runs the whole count: it must end before the
+        // server drops a silent client (100 ticks).
+        self.client.send(ClientProt::NoTimeout, &[]);
+        let t = converse(self.engine, &mut self.client, choices, 80);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
-        eprintln!(
-            "talk {choices:?}: said {:?}, chat {:?}, in game {}",
-            t.texts,
-            t.messages,
-            self.engine.harness_player(self.client.pid).is_some()
-        );
         t
     }
 
+    /// The nearest npc of the type: shilop is also spawned far away.
     fn nid(&self, name: &str) -> Nid {
         let want = ty(self.engine, "npc", name);
+        let (x, _, z) = self.at();
         self.engine
             .npc_list
             .npcs
             .iter()
             .flatten()
-            .find(|n| n.npc.uid.id() == want)
+            .filter(|n| n.npc.uid.id() == want)
+            .min_by_key(|n| {
+                let c = n.npc.pathing.coord;
+                c.x().abs_diff(x).max(c.z().abs_diff(z))
+            })
             .unwrap_or_else(|| panic!("{name} is spawned"))
             .npc
             .uid
