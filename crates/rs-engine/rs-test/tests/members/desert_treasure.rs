@@ -35,6 +35,9 @@ const HANDED_OVER: i32 = 4;
 const PARTNERS: i32 = 5;
 const DRANK: i32 = 6;
 const DIAMONDS: i32 = 7;
+const HUNT: i32 = 11;
+const PYRAMID: i32 = 13;
+const COMPLETE: i32 = 15;
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
@@ -1482,6 +1485,127 @@ fn the_ice_diamond_is_won_by_freeing_the_troll_parents() {
         let t = talk_near(engine, &mut client, "fourdiamonds_troll_child", &[]);
         says(&t, &["I lost that diamond of Ice you gave me..."]);
         assert_eq!(held(engine, &client, "fd_icediamond"), 1);
+        no_errors(engine);
+    });
+}
+
+const OBELISKS: [(&str, (u16, u16), &str); 4] = [
+    ("desert_treasure_oblix1", (3220, 2909), "fd_blood_diamond"),
+    ("desert_treasure_oblix2", (3244, 2909), "fd_diamond_fire"),
+    ("desert_treasure_oblix3", (3244, 2885), "fd_icediamond"),
+    ("desert_treasure_oblix4", (3220, 2885), "fd_dark_diamond"),
+];
+const PYRAMID_LADDER: (u16, u16) = (3233, 2897);
+const ALL_COLUMNS: i32 = 0xF << 15;
+
+/// Clicks a loc's first option from the first walkable tile beside it.
+fn climb(engine: &mut Engine, client: &mut HarnessClient, loc: &str, at: (u16, u8, u16)) {
+    let from = [(0, -1), (-1, 0), (1, 0), (0, 1)]
+        .into_iter()
+        .map(|(dx, dz)| (at.0.wrapping_add_signed(dx), at.1, at.2.wrapping_add_signed(dz)))
+        .find(|&(x, l, z)| walkable(x, l, z))
+        .unwrap_or_else(|| panic!("a tile beside {loc}"));
+    loc_from(engine, client, loc, (at.0, at.2), from);
+    settle(engine, client, 3);
+}
+
+#[test]
+fn the_diamonds_open_the_pyramid_and_its_traps_throw_one_out() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_pyramid", HUNT);
+        for (slot, (_, _, diamond)) in OBELISKS.iter().enumerate() {
+            put(engine, &client, "inv", slot as u16, diamond, 1);
+        }
+        let (first, at, diamond) = OBELISKS[0];
+        engine.harness_player_mut(client.pid).unwrap().stats.base_levels[6] = 49;
+        let t = at_loc(engine, &mut client, first, at, Some(diamond), &[]);
+        chatted(&t.messages, "You are not a powerful enough mage to breach the protective aura.");
+        chatted(&t.messages, "You need a magic level of at least 50 to enter the Pyramid.");
+        engine.harness_player_mut(client.pid).unwrap().stats.base_levels[6] = 50;
+        let t = at_loc(engine, &mut client, first, at, Some("fd_icediamond"), &[]);
+        chatted(&t.messages, "That doesn't appear to be the correct diamond...");
+
+        for (n, (loc, at, diamond)) in OBELISKS.iter().enumerate() {
+            // Short of four diamonds the way down stays shut.
+            climb(engine, &mut client, "desert_laddertop", (PYRAMID_LADDER.0, 0, PYRAMID_LADDER.1));
+            assert_eq!(coord(engine, &client).1, 0, "shut with {n} diamonds placed");
+            let t = at_loc(engine, &mut client, loc, *at, Some(diamond), &[]);
+            chatted(&t.messages, "The diamond is absorbed into the pillar...");
+            assert_eq!(held(engine, &client, diamond), 0);
+        }
+        assert_eq!(var(engine, &client, "deserttreasuremain") & ALL_COLUMNS, ALL_COLUMNS);
+        assert_eq!(stage(engine, &client), PYRAMID);
+
+        climb(engine, &mut client, "desert_laddertop", (PYRAMID_LADDER.0, 0, PYRAMID_LADDER.1));
+        let inside = coord(engine, &client);
+        assert_eq!(inside.1, 3, "down into the pyramid: {inside:?}");
+        let mut thrown = false;
+        for tick in 0..3000 {
+            if tick % 10 == 0 {
+                keep_alive(engine, &client);
+            }
+            engine.tick();
+            client.packets();
+            if coord(engine, &client).1 == 0 {
+                thrown = true;
+                break;
+            }
+        }
+        assert!(thrown, "a trap throws the player out of the pyramid");
+        let out = coord(engine, &client);
+        assert!(out.2 < 3000 && walkable(out.0, out.1, out.2), "{out:?}");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn azzanadra_rewards_once_and_the_altar_and_staff_follow() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "dt_azzanadra", PYRAMID);
+        set_var(engine, &client, "deserttreasuremain", PYRAMID | ALL_COLUMNS);
+        let altar = (3232u16, 0u8, 9311u16);
+        let pray = |engine: &mut Engine, client: &mut HarnessClient| {
+            at_loc(engine, client, "dt_zaros_altar", (altar.0, altar.2), None, &[])
+        };
+        let t = pray(engine, &mut client);
+        chatted(&t.messages, "You must complete the Desert Treasure quest to do that.");
+
+        let magic = engine.harness_player(client.pid).unwrap().stats.xp[6];
+        let points = var(engine, &client, "qp");
+        let t = talk_near(engine, &mut client, "azzanadra", &[]);
+        says(
+            &t,
+            &[
+                "I knew they could not trap me here for long!",
+                "I should go and let Eblis know what's happened here...",
+            ],
+        );
+        chatted(&t.messages, "A strange wisdom has filled your mind...");
+        settle(engine, &mut client, 3);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp[6];
+        assert_eq!(xp - magic, 200_000, "20,000 Magic experience");
+        assert_eq!(var(engine, &client, "qp") - points, 3);
+
+        let t = pray(engine, &mut client);
+        chatted(&t.messages, "You feel a strange wisdom fill your mind...");
+        assert_eq!(var(engine, &client, "alternate_spells") & 3, 1);
+        let t = pray(engine, &mut client);
+        chatted(&t.messages, "You feel a strange drain upon your memory...");
+        assert_eq!(var(engine, &client, "alternate_spells") & 3, 0);
+
+        put(engine, &client, "inv", 0, "coins", 200_000);
+        let buy = &["Ask about Desert Treasure", "Yes."];
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder2", buy);
+        says(&t, &["So have you spoken to my Lord Azzanadra yet?"]);
+        assert_eq!(held(engine, &client, "staff_of_zaros"), 1);
+        assert_eq!(held(engine, &client, "coins"), 120_000);
+        let t = talk_near(engine, &mut client, "fourdiamonds_elder2", buy);
+        says(&t, &["Greetings. I await the return of my Lord Azzanadra"]);
+        assert_eq!(held(engine, &client, "staff_of_zaros"), 1);
+        assert_eq!(held(engine, &client, "coins"), 120_000);
         no_errors(engine);
     });
 }
