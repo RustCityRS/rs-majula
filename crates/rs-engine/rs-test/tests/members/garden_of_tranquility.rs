@@ -540,3 +540,308 @@ fn the_ring_goes_down_the_well_for_the_rose_seeds_and_is_fished_back() {
         no_errors(engine);
     });
 }
+
+/// A patch loc's origin tile in the map square whose south-west corner is `sw`.
+fn patch_at(engine: &Engine, name: &str, sw: (u16, u16)) -> (u16, u16) {
+    let loc = id(engine, "loc", name);
+    (sw.0..sw.0 + 64)
+        .flat_map(|x| (sw.1..sw.1 + 64).map(move |z| (x, z)))
+        .find(|&(x, z)| {
+            engine
+                .zones
+                .zone(x, 0, z)
+                .is_some_and(|zone| zone.get_loc(x, z, loc).is_some())
+        })
+        .unwrap_or_else(|| panic!("no {name} near {sw:?}"))
+}
+
+fn beside(at: (u16, u16)) -> (u16, u16) {
+    [(-1i16, 0i16), (0, -1), (1, 0), (0, 1)]
+        .into_iter()
+        .map(|(dx, dz)| (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz)))
+        .find(|&(x, z)| walkable(x, 0, z))
+        .expect("a tile beside the patch")
+}
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+/// The five-minute cycle of date_minutes now.
+fn cycle_now() -> i32 {
+    let since = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap();
+    (since.as_secs() / 300) as i32
+}
+
+/// Puts `num` of `obj` in backpack `slot`.
+fn hold(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, num: u32) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let obj = id(engine, "obj", obj);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().set(slot, obj, num);
+}
+
+/// A patch: its loc, its map square, the varp holding its varbit and the bit it starts at.
+struct Patch {
+    loc: &'static str,
+    square: (u16, u16),
+    varp: &'static str,
+    shift: u32,
+}
+
+const LYRA_PATCH: Patch = Patch {
+    loc: "farming_veg_patch_7",
+    square: (3584, 3520),
+    varp: "farming_varp_4",
+    shift: 16,
+};
+const KRAGEN_PATCH: Patch = Patch {
+    loc: "farming_veg_patch_5",
+    square: (2624, 3328),
+    varp: "farming_varp_4",
+    shift: 0,
+};
+const ELSTAN_PATCH: Patch = Patch {
+    loc: "farming_flower_patch_1",
+    square: (3008, 3264),
+    varp: "farming_varp_7",
+    shift: 0,
+};
+
+fn patch_value(engine: &Engine, client: &HarnessClient, patch: &Patch) -> i32 {
+    (var(engine, client, patch.varp) >> patch.shift) & 0xff
+}
+
+/// Sets the patch to `value` with the growth clock `ago` cycles back.
+fn set_patch(
+    engine: &mut Engine,
+    client: &HarnessClient,
+    patch: &Patch,
+    value: i32,
+    ago: i32,
+) {
+    set_var(engine, client, "farming_growth_cycle", cycle_now() - ago);
+    let rest = var(engine, client, patch.varp) & !(0xff << patch.shift);
+    set_var(engine, client, patch.varp, rest | (value << patch.shift));
+}
+
+/// Plants `seed` with the dibber in the weeded patch.
+fn plant(engine: &mut Engine, client: &mut HarnessClient, patch: &Patch, seed: &str) {
+    empty(engine, client);
+    hold(engine, client, 0, "dibber", 1);
+    hold(engine, client, 1, seed, 3);
+    set_patch(engine, client, patch, 3, 0);
+    let at = patch_at(engine, patch.loc, patch.square);
+    use_on_loc(engine, client, seed, patch.loc, at, beside(at));
+    assert_ne!(patch_value(engine, client, patch), 3, "{seed} is planted");
+}
+
+/// Lets the last growth stage pass by the growth timer. The crop may catch a
+/// disease instead, so it tries again; returns the messages of the go that grew.
+fn ripen(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    patch: &Patch,
+    full: i32,
+) -> Vec<String> {
+    for _ in 0..10 {
+        set_patch(engine, client, patch, full - 1, 2);
+        let mut messages = Vec::new();
+        for tick in 0..110 {
+            if tick % 20 == 19 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+            messages.extend(HarnessClient::game_messages(&client.packets()));
+        }
+        if patch_value(engine, client, patch) == full {
+            return messages;
+        }
+    }
+    panic!("the crop never grew");
+}
+
+fn gatherer(engine: &mut Engine, name: &str) -> HarnessClient {
+    let client = login(engine, name, 25);
+    empty(engine, &client);
+    set_stage(engine, &client, 20);
+    wear_ring(engine, &client, "ring_of_charos_unlocked");
+    client
+}
+
+fn said(t: &Conversation, needle: &str) {
+    assert!(t.said(needle), "{needle}: {:?}", t.texts);
+}
+
+#[test]
+fn lyra_gives_orchid_seeds_for_a_patch_of_onions() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "gar_lyra");
+        approach(engine, &mut client, "lyra");
+        let t = talk(
+            engine,
+            &mut client,
+            &[
+                "[Charm] If you tell",
+                "[Charm] Yes, I was",
+                "[Charm] Times must",
+                "[Charm] Whatever",
+                "[Charm] And what",
+                "[Charm] If not yours",
+                "[Charm] How can",
+                "That's a deal",
+            ],
+        );
+        said(&t, "You must grow onions");
+        assert_eq!(varbits(engine, &client, 17), 1);
+
+        plant(engine, &mut client, &LYRA_PATCH, "onion_seed");
+        assert_eq!(varbits(engine, &client, 19) & 1, 1);
+        approach(engine, &mut client, "lyra");
+        said(&talk(engine, &mut client, &[]), "I need you to grow some onions");
+
+        let messages = ripen(engine, &mut client, &LYRA_PATCH, 17);
+        assert!(
+            messages.iter().any(|m| m.contains("the onions that I planted for Lyra")),
+            "{messages:?}"
+        );
+
+        // One free space: the pink seeds, and the yellow ones on the floor.
+        empty(engine, &client);
+        for slot in 0..27 {
+            hold(engine, &client, slot, "dibber", 1);
+        }
+        approach(engine, &mut client, "lyra");
+        let t = talk(engine, &mut client, &[]);
+        said(&t, "you have demonstrated");
+        said(&t, "Lyra gives you some orchid seeds.");
+        assert_eq!(total(engine, &client, "inv", "garden_orchid_pink_seed"), 3);
+        assert_eq!(total(engine, &client, "inv", "garden_orchid_yellow_seed"), 0);
+        assert_eq!(varbits(engine, &client, 17), 2);
+
+        // Lost: both again.
+        empty(engine, &client);
+        approach(engine, &mut client, "lyra");
+        said(&talk(engine, &mut client, &[]), "more orchid seeds");
+        assert_eq!(total(engine, &client, "inv", "garden_orchid_pink_seed"), 3);
+        assert_eq!(total(engine, &client, "inv", "garden_orchid_yellow_seed"), 3);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn kragen_gives_snowdrop_seeds_for_a_patch_of_cabbages() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "gar_kragen");
+        approach(engine, &mut client, "kragen");
+        let t = talk(
+            engine,
+            &mut client,
+            &[
+                "[Charm] You seem",
+                "[Charm] I don't like",
+                "[Charm] So what ails",
+                "[Charm] Well, is there",
+                "[Charm] So what can",
+                "That's a deal",
+            ],
+        );
+        said(&t, "how about cabbages");
+        assert_eq!(varbits(engine, &client, 21), 1);
+
+        plant(engine, &mut client, &KRAGEN_PATCH, "cabbage_seed");
+        assert_eq!(varbits(engine, &client, 23) & 1, 1);
+        // Paying him to watch them: refused.
+        approach(engine, &mut client, "kragen");
+        talk(engine, &mut client, &[]);
+        let want = id(engine, "npc", "kragen");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("kragen is spawned");
+        client.op_npc(3, nid);
+        said(&talk(engine, &mut client, &[]), "I won't look after them");
+
+        ripen(engine, &mut client, &KRAGEN_PATCH, 24);
+        empty(engine, &client);
+        approach(engine, &mut client, "kragen");
+        let t = talk(engine, &mut client, &[]);
+        said(&t, "what fine farming prowess");
+        said(&t, "Kragen gives you some snowdrop seeds.");
+        assert_eq!(total(engine, &client, "inv", "garden_snowdrop_seed"), 4);
+        assert_eq!(varbits(engine, &client, 21), 2);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn elstan_gives_delphinium_seeds_for_marigolds_grown_in_his_patch() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "gar_elstan");
+        approach(engine, &mut client, "elstan");
+        let t = talk(
+            engine,
+            &mut client,
+            &[
+                "[Charm] That is why",
+                "[Charm] Not just",
+                "[Charm] Oh no",
+                "[Charm] Millions",
+                "Okay, I'll grow",
+            ],
+        );
+        said(&t, "I need some marigolds");
+
+        carry(engine, &client, &["marigold"]);
+        approach(engine, &mut client, "elstan");
+        said(
+            &talk(engine, &mut client, &[]),
+            "I didn't see you growing any marigolds",
+        );
+        assert_eq!(total(engine, &client, "inv", "marigold"), 1);
+
+        plant(engine, &mut client, &ELSTAN_PATCH, "marigold_seed");
+        ripen(engine, &mut client, &ELSTAN_PATCH, 12);
+        empty(engine, &client);
+        let at = patch_at(engine, ELSTAN_PATCH.loc, ELSTAN_PATCH.square);
+        let from = beside(at);
+        engine.harness_telejump(client.pid, from.0, 0, from.1);
+        settle(engine, &mut client, 2);
+        let patch = id(engine, "loc", ELSTAN_PATCH.loc);
+        client.op_loc(1, at.0, at.1, patch);
+        settle(engine, &mut client, 10);
+        assert_eq!(total(engine, &client, "inv", "marigold"), 1);
+
+        approach(engine, &mut client, "elstan");
+        let t = talk(engine, &mut client, &[]);
+        said(&t, "Lyra will surely be mine");
+        said(&t, "Elstan gives you some delphinium seeds.");
+        assert_eq!(total(engine, &client, "inv", "marigold"), 0);
+        assert_eq!(total(engine, &client, "inv", "garden_delphinium_seed"), 4);
+        no_errors(engine);
+    });
+}
