@@ -511,6 +511,9 @@ if (%chosen_quest = ^chosen_complete) {
 if (%mdaughter_quest_var = ^mdaughter_complete) {
     $questpoints = add($questpoints, ^mdaughter_questpoints);
 }
+if (%rm_quest = ^rm_complete) {
+    $questpoints = add($questpoints, ^rm_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

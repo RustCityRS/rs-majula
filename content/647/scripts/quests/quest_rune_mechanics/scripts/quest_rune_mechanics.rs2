@@ -1,0 +1,74 @@
+// Rune Mechanics as of May 2011 (cache 786 quest 171; not in 289). Sources:
+//   T = runescape.wiki Transcript:Rune_Mechanics (the quest's only dialogue source; every line
+//       here is the transcript's, "Talking to Apprentice Clerval").
+//   W = the 2011 wiki, Rune Mechanics oldid 550884 (2011-05-06): requirements, start point.
+//   C = cache 786: quest 171 (rm_quest 5 to 35), quest list row 165 (struct_954), varp 1610
+//       rm_main and its varbits 7050-7059, npc 5026 rm_clerval.
+// The quest's files: this one (the quest's helpers and Clerval's first talk) and
+// rune_mechanics_journal.rs2.
+
+[proc,rm_set_progress](int $stage)
+%rm_quest = $stage;
+~send_quest_progress(^questlist_rm, %rm_quest, ^rm_complete);
+
+// Whether the player meets the quest's requirements.
+// 2011's: W: 27 Magic, 20 Runecrafting, 25 Construction, and the quests Rune Mysteries and
+// Wolf Whistle.
+[proc,rm_requirements_met]()(boolean)
+if (stat_base(magic) < ^rm_req_magic | stat_base(runecraft) < ^rm_req_runecraft | stat_base(construction) < ^rm_req_construction) {
+    return(false);
+}
+if (%runemysteries ! ^runemysteries_complete | %wolf_quest ! ^wolf_complete) {
+    return(false);
+}
+return(true);
+
+// Apprentice Clerval, in the Mage Training Arena's basement. Later parts add what he says once
+// the quest is started.
+[opnpc1,rm_clerval]
+if (%rm_quest = ^rm_not_started) {
+    @rm_clerval_start;
+}
+
+// The first talk: the quest starts.
+[label,rm_clerval_start]
+// 2011's: T.
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,neutral>Hello?");
+~chatplayer("<p,neutral>What are you doing down here?");
+~chatnpc("<p,neutral>Well, I'm supposed to be training my magic, but I got a bit...distracted. I came down here to think.");
+~chatplayer("<p,neutral>What are you thinking about?");
+~chatnpc("<p,neutral>Rune guardians! Aren't they just fascinating? I was speaking to one earlier and now I just can't stop thinking about them.");
+~chatplayer("<p,neutral>What exactly is so fascinating about them?");
+~chatnpc("<p,neutral>Can't you see it?");
+~chatnpc("<p,neutral>They're walking, talking ROCKS!");
+~chatnpc("<p,neutral>My brother once convinced me that my pet rock could move, but after sitting there for a couple of days I finally realised he was lying.");
+~chatnpc("<p,neutral>But these rocks really do move! I've been pondering how I could make my own rune guardian, then I would always have a friend with me.");
+~chatnpc("<p,neutral>I just don't know how to go about doing it. I know the other wizards here managed to resurrect them when they rebuilt the Mage Training Arena, but I need to make a new one from scratch.");
+~chatplayer("<p,neutral>Well, why don't you TALK to the wizards? I'm sure they'd be willing to tell you.");
+~chatnpc("<p,neutral>NO! They'd yell at me and tell me to get back to the training rooms. I'm terrible at casting spells under duress. I get nervous and end up casting spell on myself.");
+~chatnpc("<p,neutral>But YOU could go talk to them! They'll see you as an equal, so you could find out what I need to know and come back and tell me. I'll clean up this workshop so we can build the guardian here.");
+~chatnpc("<p,neutral>Will you do it?");
+// No source found: the quest overview's two buttons are the client's; they are a two-option
+// choice here, with the transcript's labels.
+def_int $accept = ~p_choice2("Not Right Now", 0, "Accept Quest", 1);
+if ($accept = 0) {
+    // T: the errand-boy line's wording by gender, "[boy/girl]".
+    if (gender() = 0) {
+        ~chatplayer("<p,neutral>Do I look like some kind of errand boy?");
+    } else {
+        ~chatplayer("<p,neutral>Do I look like some kind of errand girl?");
+    }
+    ~chatplayer("<p,neutral>If you want to build something, do the legwork yourself.");
+    ~chatnpc("<p,neutral>Oh, okay. Well, it was nice speaking to you.");
+    return;
+}
+if (~rm_requirements_met = false) {
+    // T: the red chat line; the pop-up warning that follows it is the client's.
+    mes("You do not meet the requirements to start : 'Rune Mechanics'.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, okay. I'll go talk to the other wizards for you. Any in particular I should speak to?");
+~chatnpc("<p,neutral>Hurray!");
+~chatnpc("<p,neutral>All the wizards who helped rebuild the Mage Training Arena are still working here. There's Wizard Shug - he's usually asleep in the library - Wizard Dougal next door, and Wizard Edvin at the other end of the basement. If you speak to all of them I'm sure we can work out how to build a new rune guardian.");
+~rm_set_progress(^rm_started);

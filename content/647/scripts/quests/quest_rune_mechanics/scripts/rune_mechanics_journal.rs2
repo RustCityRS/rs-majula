@@ -1,0 +1,15 @@
+// Rune Mechanics' journal, View on the quest list's row 165 (quest_list.rs2).
+// 2011's: W (oldid 550884): the start line ("Speak to Apprentice Clerval in the basement of the
+// Mage Training Arena") and the requirements.
+// No source found: the journal's own wording for every stage (no recording or text of the
+// journal is held); each is the shortest line the wiki's walkthrough gives.
+[label,questlist_rm]
+def_string $text;
+if (%rm_quest = ^rm_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Apprentice Clerval @dbl@in the basement of the @red@Mage Training Arena@dbl@.||@dbl@To start I need level @red@27 Magic@dbl@, level @red@20 Runecrafting@dbl@, level @red@25 Construction @dbl@and to have completed @red@Rune Mysteries @dbl@and @red@Wolf Whistle@dbl@.";
+} else if (%rm_quest < ^rm_complete) {
+    $text = "@dbl@I have agreed to help @red@Apprentice Clerval @dbl@build a @red@rune guardian@dbl@. I should speak to the wizards of the @red@Mage Training Arena@dbl@: @red@Wizard Shug@dbl@, @red@Wizard Dougal @dbl@and @red@Wizard Edvin@dbl@.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Rune Mechanics", $text);
