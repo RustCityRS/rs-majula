@@ -14,3 +14,11 @@
 // The compost and the lives left on the eight allotments are kept in the perm
 // varps farming_veg_compost (two bits each; the client has no veg_1 to veg_8
 // compost varbit) and farming_veg_lives (four bits each), in all.varp.
+
+// A patch value is a growing value plus a state times 64 (all.loc multiloc).
+^farming_state = 64
+^farming_watered = 1
+^farming_diseased = 2
+^farming_dead = 3
+// A paid gardener, one bit a patch in farming_veg_compost above the compost.
+^farming_paid_bit = 16

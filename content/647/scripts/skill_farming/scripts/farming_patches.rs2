@@ -9,10 +9,10 @@
 [oploc1,farming_veg_patch_6] @farming_allotment_op1;
 [oploc1,farming_veg_patch_7] @farming_allotment_op1;
 [oploc1,farming_veg_patch_8] @farming_allotment_op1;
-[oploc1,farming_flower_patch_1] @farming_rake;
-[oploc1,farming_flower_patch_2] @farming_rake;
-[oploc1,farming_flower_patch_3] @farming_rake;
-[oploc1,farming_flower_patch_4] @farming_rake;
+[oploc1,farming_flower_patch_1] @farming_flower_op1;
+[oploc1,farming_flower_patch_2] @farming_flower_op1;
+[oploc1,farming_flower_patch_3] @farming_flower_op1;
+[oploc1,farming_flower_patch_4] @farming_flower_op1;
 
 [oploc2,farming_veg_patch_1] @farming_inspect_allotment;
 [oploc2,farming_veg_patch_2] @farming_inspect_allotment;
@@ -61,8 +61,17 @@ switch_obj (last_useitem) {
     case spade : @farming_clear;
     case bucket_compost, bucket_supercompost : @farming_compost;
     case potato_seed, onion_seed, cabbage_seed, tomato_seed, sweetcorn_seed, strawberry_seed, watermelon_seed : @farming_plant;
+    case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8 : @farming_water;
+    case plant_cure : @farming_cure;
     case default : ~displaymessage(^dm_default);
 }
+
+[label,farming_flower_op1]
+~farming_grow;
+if (divide(~farming_patch_value(loc_type), ^farming_state) = ^farming_dead) {
+    @farming_clear;
+}
+@farming_rake;
 
 // One weed a go; p_oploc keeps at it until the patch is weeded.
 [label,farming_rake]
@@ -123,14 +132,14 @@ if ($elapsed <= 0) {
 // minutes; where 2011's ten-minute ticks fell is not known.
 def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
 %farming_growth_cycle = $cycle;
-%farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens);
-%farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens);
-%farming_veg_varbit_3 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_3, $elapsed), $tens);
-%farming_veg_varbit_4 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_4, $elapsed), $tens);
-%farming_veg_varbit_5 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_5, $elapsed), $tens);
-%farming_veg_varbit_6 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_6, $elapsed), $tens);
-%farming_veg_varbit_7 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_7, $elapsed), $tens);
-%farming_veg_varbit_8 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_8, $elapsed), $tens);
+%farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens, 0);
+%farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens, 1);
+%farming_veg_varbit_3 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_3, $elapsed), $tens, 2);
+%farming_veg_varbit_4 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_4, $elapsed), $tens, 3);
+%farming_veg_varbit_5 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_5, $elapsed), $tens, 4);
+%farming_veg_varbit_6 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_6, $elapsed), $tens, 5);
+%farming_veg_varbit_7 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_7, $elapsed), $tens, 6);
+%farming_veg_varbit_8 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_8, $elapsed), $tens, 7);
 %farming_flower_varbit_1 = ~farming_regrow(%farming_flower_varbit_1, $elapsed);
 %farming_flower_varbit_2 = ~farming_regrow(%farming_flower_varbit_2, $elapsed);
 %farming_flower_varbit_3 = ~farming_regrow(%farming_flower_varbit_3, $elapsed);
