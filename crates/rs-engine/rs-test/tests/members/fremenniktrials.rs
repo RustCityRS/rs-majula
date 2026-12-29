@@ -762,7 +762,8 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
     empty(engine, client);
     // Yes to the test, then yes to having what is carried or worn sent to the bank.
     talk(engine, client, "viking_peer", &["Yes", "Yes"]);
-    travel(engine, client, (2631, 3667), 0);
+    // Outside is north of the door; from its own tile the door only offers the way out.
+    tele(engine, client, (2631, 3668), 0);
     op_loc(
         engine,
         client,
