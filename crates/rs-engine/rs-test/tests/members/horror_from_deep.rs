@@ -188,7 +188,7 @@ fn watch(
     engine: &mut Engine,
     client: &mut HarnessClient,
     ticks: usize,
-    choices: &[&str],
+    mut choices: &[&str],
 ) -> Conversation {
     let mut t = Conversation::default();
     for _ in 0..ticks {
@@ -196,7 +196,8 @@ fn watch(
         client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
         let packets = client.packets();
-        let texts: Vec<String> = settexts(&packets).into_iter().map(|(_, s)| s).collect();
+        let set = settexts(&packets);
+        let texts: Vec<String> = set.iter().map(|(_, s)| s.clone()).collect();
         t.messages.extend(
             HarnessClient::game_messages(&packets)
                 .into_iter()
@@ -208,7 +209,22 @@ fn watch(
             .harness_player(client.pid)
             .is_some_and(|player| DIALOGUES.iter().any(|i| player.is_interface_open(*i)));
         t.texts.extend(texts.iter().cloned());
-        if !texts.is_empty() && open {
+        // A choice box that opens with no chat box before it: its option texts
+        // arrive on this tick, so `converse` would not see them.
+        let option = choices.first().and_then(|want| {
+            set.iter().find(|(com, text)| {
+                let iface = (*com >> 16) as u16;
+                matches!(iface, 228 | 230 | 232 | 234)
+                    && text.trim().starts_with(want)
+                    && engine
+                        .harness_player(client.pid)
+                        .is_some_and(|player| player.is_interface_open(iface))
+            })
+        });
+        if let Some(&(com, _)) = option {
+            client.resume_pausebutton(com as i32, u16::MAX);
+            choices = &choices[1..];
+        } else if !texts.is_empty() && open {
             let more = converse(engine, client, choices, 400);
             t.texts.extend(more.texts);
             t.messages.extend(more.messages);
