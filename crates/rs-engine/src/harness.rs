@@ -388,7 +388,7 @@ impl HarnessClient {
                 x,
                 z,
                 loc,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 ctrl: false,
             }),
             _ => panic!("the harness has no OPLOC{op}"),
