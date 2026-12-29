@@ -1,0 +1,346 @@
+// TokTz-Ket-Dill: casting the four roles, Brekt's perfect play, the obsidian walls, the pillars and
+// Frok's planks. Words: runescape.wiki Transcript:TokTz-Ket-Dill (2012 revision 6612126 and the
+// current one). A role or question with no reply there has none here.
+
+// The first talk about roles takes over the miners' dialog varbits. No source for their values:
+// Klag and Kol and Jok: 1 = dislikes the role, 2 = happy with it. Mor: 1 = TokTz-Ket-Ek-Mack,
+// 2 = KetKul-Schmul, 3 = JalYt-Jenny, 4 = TzHaar-Hur, 5 = TzHaar-Hur changed.
+[proc,dillo_begin_casting]
+if (%dillo_quest ! ^dillo_plot_agreed) {
+    return;
+}
+%dillo_quest = ^dillo_casting;
+%dillo_dialog_tzhaar_ket = 0;
+%dillo_dialog_tzhaar_xil = 0;
+%dillo_dialog_tzhaar_mej = 0;
+%dillo_dialog_tzhaar_hur = 0;
+
+[proc,dillo_cast_exit](int $said)(string)
+if ($said = 1) {
+    return("That was it.");
+}
+return("Oh, nothing.");
+
+// Says the line that gives a role and returns it, 1-4.
+[proc,dillo_give_role]()(int)
+def_int $role = ~p_choice4("...TokTz-Ket-Ek-Mack.", 1, "...KetKul-Schmul.", 2, "...JalYt-Jenny.", 3, "...TzHaar-Hur.", 4);
+switch_int ($role) {
+    case 1 : ~chatplayer("<p,neutral>You will play the role of TokTz-Ket-Ek-Mack.");
+    case 2 : ~chatplayer("<p,neutral>You will play the role of KetKul-Schmul.");
+    case 3 : ~chatplayer("<p,neutral>You will play the role of JalYt-Jenny.");
+    case 4 : ~chatplayer("<p,neutral>You will play the role of the TzHaar-Hur.");
+}
+return($role);
+
+// ---- TzHaar-Hur-Klag ----
+[label,dillo_klag_cast]
+~dillo_begin_casting;
+~chatnpc("<p,neutral>What you want now, <~tzhaar_jalyt>?");
+@dillo_klag_roles(0);
+
+[label,dillo_klag_roles](int $said)
+def_int $choice = 0;
+if (%dillo_dialog_tzhaar_hur = 1) {
+    $choice = ~p_choice3("You will play the role...", 1, "We should modify your current role.", 2, ~dillo_cast_exit($said), 3);
+} else {
+    $choice = ~p_choice2("You will play the role...", 1, ~dillo_cast_exit($said), 3);
+}
+if ($choice = 1) {
+    if (~dillo_give_role = 4) {
+        %dillo_dialog_tzhaar_hur = 1;
+        ~chatnpc("<p,neutral>Of course, you cannot possibly let TzHaar-Hur-Klag be anything special!");
+        ~chatplayer("<p,neutral>Hmm?");
+        ~chatnpc("<p,neutral>What?");
+    }
+    @dillo_klag_roles(1);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>We should make some changes to your current role. Maybe we can make it better?");
+    ~chatnpc("<p,neutral>TzHaar-Hur-Klag cannot play this role!");
+    ~chatplayer("<p,neutral>Why not? It's a TzHaar-Hur, it suits you perfectly. I even made the role just because you wanted it.");
+    ~chatnpc("<p,neutral>Yes, but TzHaar-Hur-Klag is not normal TzHaar-Hur. TzHaar-Hur-Klag would not get robbed and beaten like this.");
+    ~chatplayer("<p,neutral>Hm. What if you don't get assaulted then? TokTz-Ket-Ek-Mack can break into your home, but doesn't have to assault you, just look for some items.");
+    ~chatnpc("<p,neutral>Okay, and the great TzHaar-Hur can be called TzHaar-Hur-Klag?");
+    if (~p_choice2("Eh, I guess so.", 1, "No, you can't.", 2) = 1) {
+        ~chatplayer("<p,neutral>Eh, I guess so.");
+        %dillo_dialog_tzhaar_hur = 2;
+        ~chatnpc("<p,neutral>Good, then I am happy with it. TzHaar-Hur-Klag who only gets disturbed, not beaten. Anything else you wanted?");
+    } else {
+        ~chatplayer("<p,neutral>No, you can't.");
+    }
+    @dillo_klag_roles(1);
+}
+
+// ---- TzHaar-Mej-Kol ----
+[label,dillo_kol_cast]
+~dillo_begin_casting;
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+@dillo_kol_roles(0);
+
+[label,dillo_kol_roles](int $said)
+def_int $choice = 0;
+if (%dillo_dialog_tzhaar_mej = 1) {
+    $choice = ~p_choice3("You will play the role...", 1, "We should modify your current role.", 2, ~dillo_cast_exit($said), 3);
+} else {
+    $choice = ~p_choice2("You will play the role...", 1, ~dillo_cast_exit($said), 3);
+}
+if ($choice = 1) {
+    if (~dillo_give_role = 2) {
+        %dillo_dialog_tzhaar_mej = 1;
+        ~chatnpc("<p,neutral>Sure, let the TzHaar-Mej get robbed! How else will you try to ruin my day?");
+    }
+    @dillo_kol_roles(1);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>We should make some changes to your current role. Maybe we can make it better?");
+    ~chatnpc("<p,neutral>TzHaar-Mej-Kol cannot get robbed by criminal. KetKul-Schmul is supposed to be aware of situation, how can it get robbed?");
+    ~chatplayer("<p,neutral>Well, what if it tricks TokTz-Ket-Ek-Mack and it only manages to get away with a small sum of TokKul?");
+    %dillo_dialog_tzhaar_mej = 2;
+    ~chatnpc("<p,neutral>Yes, that would work. Good idea, JalYt. Was there anything else?");
+    @dillo_kol_roles(1);
+}
+
+// ---- TzHaar-Ket-Jok ----
+[label,dillo_jok_cast]
+~dillo_begin_casting;
+~chatnpc("<p,neutral>Can I help you, <~tzhaar_jalyt>?");
+@dillo_jok_roles(0);
+
+[label,dillo_jok_roles](int $said)
+def_int $choice = 0;
+if (%dillo_dialog_tzhaar_ket = 1) {
+    $choice = ~p_choice3("You will play the role...", 1, "We should modify your current role.", 2, ~dillo_cast_exit($said), 3);
+} else {
+    $choice = ~p_choice2("You will play the role...", 1, ~dillo_cast_exit($said), 3);
+}
+if ($choice = 1) {
+    if (~dillo_give_role = 3) {
+        %dillo_dialog_tzhaar_ket = 1;
+        ~chatnpc("<p,neutral>A puny JalYt? That is not good at all. What else you want from me?");
+    }
+    @dillo_jok_roles(1);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>We should make some changes to your current role. Maybe we can make it better?");
+    ~chatnpc("<p,neutral>TzHaar-Ket-Jok cannot play JalYt. Make JalYt-Jenny a strong TzHaar-Ket and I will be happy.");
+    ~chatplayer("<p,neutral>Yeah, I can do that.");
+    ~chatnpc("<p,neutral>Good. And I want to defeat the TzHaar-Xil when it attacks me.");
+    if (~p_choice2("Ugh. Sure, I guess so.", 1, "No, we can't have that. But I can let you at least survive the attack.", 2) = 1) {
+        ~chatplayer("<p,neutral>Ugh. Sure, I guess so.");
+    } else {
+        ~chatplayer("<p,neutral>No, we can't have that. But I can let you at least survive the attack.");
+        %dillo_dialog_tzhaar_ket = 2;
+        ~chatnpc("<p,neutral>Hm. Fine, I guess that is good enough. What else you want?");
+    }
+    @dillo_jok_roles(1);
+}
+
+// ---- TzHaar-Xil-Mor ----
+[label,dillo_mor_cast]
+~dillo_begin_casting;
+~chatnpc("<p,neutral>What do you want now, <~tzhaar_jalyt>?");
+@dillo_mor_roles(0);
+
+[label,dillo_mor_roles](int $said)
+def_int $choice = 0;
+if (%dillo_dialog_tzhaar_xil >= 1 & %dillo_dialog_tzhaar_xil <= 4) {
+    $choice = ~p_choice4("You will play the role...", 1, "What do you think of your current role?", 2, "We should modify your current role.", 3, ~dillo_cast_exit($said), 4);
+} else {
+    $choice = ~p_choice2("You will play the role...", 1, ~dillo_cast_exit($said), 4);
+}
+switch_int ($choice) {
+    case 1 : @dillo_mor_give;
+    case 2 : @dillo_mor_think;
+    case 3 : @dillo_mor_change;
+}
+
+[label,dillo_mor_give]
+switch_int (~dillo_give_role) {
+    case 1 :
+        %dillo_dialog_tzhaar_xil = 1;
+        ~chatnpc("<p,neutral>That is good. Anything else you want?");
+    case 2 :
+        %dillo_dialog_tzhaar_xil = 2;
+        ~chatnpc("<p,neutral>That is good. TzHaar-Xil-Mor will be rich and powerful!");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>That is completely out of line!");
+        ~chatnpc("<p,neutral>Ignore TzHaar-Mej-Kol, <~tzhaar_jalyt>. Role is fine. You want anything else?");
+    case 3 :
+        %dillo_dialog_tzhaar_xil = 3;
+        ~chatnpc("<p,neutral>You want TzHaar-Xil-Mor to play JalYt? That is absurd! If you do not want anything else, you can go now.");
+    case 4 :
+        %dillo_dialog_tzhaar_xil = 4;
+        ~chatnpc("<p,neutral>And be weak and get attacked? Bah...if you do not have better ideas, leave.");
+}
+@dillo_mor_roles(1);
+
+[label,dillo_mor_think]
+~chatplayer("<p,neutral>What is your current role and what do you think about it?");
+switch_int (%dillo_dialog_tzhaar_xil) {
+    case 1 : ~chatnpc("<p,neutral>It is TokTz-Ek-Mack. TzHaar-Xil-Mor likes that role. Anything else you wanted?");
+    case 2 : ~chatnpc("<p,neutral>It is KetKul-Schmul, and I like it. You want anything else, <~tzhaar_jalyt>?");
+    case 3 :
+        ~chatnpc("<p,neutral>It does not matter! You have given out horrible roles and TzHaar-Xil-Mor refuses to be part of the play unless you change them.");
+        ~chatplayer("<p,neutral>Okay, I will see what I can do.");
+        ~chatnpc("<p,neutral>Good! You want anything else?");
+    case 4 :
+        ~chatnpc("<p,neutral>You have given out horrible roles and TzHaar-Xil-Mor refuses to be part of play unless you change them.");
+        ~chatplayer("<p,neutral>Okay, I will see what I can do.");
+        ~chatnpc("<p,neutral>Good! You want anything else?");
+}
+@dillo_mor_roles(1);
+
+[label,dillo_mor_change]
+~chatplayer("<p,neutral>We should make some changes to your current role. Maybe we can make it better?");
+switch_int (%dillo_dialog_tzhaar_xil) {
+    case 1, 2 : ~chatnpc("<p,neutral>Current role is good. No need to change. Anything else?");
+    case 3 :
+        ~chatnpc("<p,neutral>At least you cannot make it worse. JalYt-Jenny is horrible.");
+        ~chatplayer("<p,neutral>What is we make it TzHaar instead?");
+        ~chatnpc("<p,neutral>TzHaar-Xil-Mor would get killed!");
+        ~chatplayer("<p,neutral>But it would at least be by another TzHaar-Xil.");
+        ~chatnpc("<p,neutral>TzHaar-Xil-Mor is best TzHaar-Xil alive. I cannot lose!");
+        ~chatplayer("<p,neutral>What if you survive the attack?");
+        ~chatnpc("<p,neutral>Still bad.");
+        ~chatplayer("<p,neutral>Fine, then.");
+        ~chatnpc("<p,neutral>You want anything else? If not, you can go now.");
+    case 4 :
+        ~chatnpc("<p,neutral>TzHaar-Xil-Mor cannot play someone who gets defeated!");
+        switch_int (~p_choice3("What if you avoid the attacker?", 1, "What if you go down fighting?", 2, "Then I don't know.", 3)) {
+            case 1 :
+                ~chatplayer("<p,neutral>What if the TzHaar-Hur you play discovers and avoids the attacker?");
+                %dillo_dialog_tzhaar_xil = 5;
+                ~chatnpc("<p,neutral>Okay, I guess that is fine. You want anything else?");
+            case 2 :
+                ~chatplayer("<p,neutral>What if you at least put up a good fight before you get defeated?");
+                ~chatnpc("<p,neutral>No, that is still bad!");
+            case 3 :
+                ~chatplayer("<p,neutral>Sorry, but then I don't know.");
+                ~chatnpc("<p,neutral>What else you want?");
+        }
+}
+@dillo_mor_roles(1);
+
+// ---- TzHaar-Ket-Lurk ----
+[label,dillo_lurk_casting]
+def_int $choice = 0;
+if (%dillo_quest = ^dillo_casting & (%dillo_dialog_tzhaar_hur = 1 | %dillo_dialog_tzhaar_mej = 1 | %dillo_dialog_tzhaar_ket = 1 | %dillo_dialog_tzhaar_xil = 3 | %dillo_dialog_tzhaar_xil = 4)) {
+    $choice = ~p_choice2("Could you give me some hints?", 1, "No, thanks.", 3);
+} else {
+    $choice = ~p_choice3("Could you give me some hints?", 1, "What are their current moods?", 2, "No, thanks.", 3);
+}
+switch_int ($choice) {
+    case 1 : @dillo_lurk_hints;
+    case 2 :
+        ~chatplayer("<p,neutral>Could you tell me what the miners' current moods are?");
+        ~chatnpc("<p,neutral>As far as TzHaar-Ket-Lurk can tell, they seem to be happy. You need any more information, JalYt?");
+        @dillo_lurk_casting;
+    case 3 : ~chatplayer("<p,neutral>No, thanks.");
+}
+
+// ---- TzHaar-Hur-Brekt: a perfect play ----
+[label,dillo_brekt_roles]
+~chatnpc("<p,neutral>How is work going, <~tzhaar_jalyt>? Have you given out roles yet?");
+def_int $choice = 0;
+// The casting the 2011 wiki's walkthrough (21 May 2011) gives.
+if (%dillo_quest = ^dillo_casting & %dillo_dialog_tzhaar_hur = 2 & %dillo_dialog_tzhaar_mej = 2 & %dillo_dialog_tzhaar_ket = 2 & %dillo_dialog_tzhaar_xil = 1) {
+    $choice = ~p_choice3("What are the roles?", 1, "Yes, all roles have been given out.", 2, "Not yet.", 3);
+} else {
+    $choice = ~p_choice2("What are the roles?", 1, "Not yet.", 3);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>What are the roles?");
+        ~chatnpc("<p,neutral>The first character is TokTz-Ket-Ek-Mack, the TzHaar-Xil criminal. The second character is KetKul-Schmul, the rich TzHaar-Mej who gets robbed by TokTz-Ket-Ek-Mack. The third character is JalYt-Jenny, the JalYt who gets killed in self defence. The fourth character is the TzHaar-Hur who gets assaulted in its home.");
+    case 2 :
+        ~chatplayer("<p,neutral>Yeah, all of the roles have been given out now.");
+        ~chatnpc("<p,neutral>Good work, JalYt. Are they happy with roles?");
+        ~chatnpc_specific("TzHaar-Ket-Jok", tzhaar_ket_jok, "<p,neutral>TzHaar-Ket-Jok is happy with role.");
+        ~chatnpc_specific("TzHaar-Xil-Mor", tzhaar_xil_mor, "<p,neutral>Yes, TzHaar-Xil-Mor is happy with roles.");
+        ~chatnpc_specific("TzHaar-Mej-Kol", tzhaar_mej_kol, "<p,neutral>Roles are fine with TzHaar-Mej-Kol.");
+        ~chatnpc_specific("TzHaar-Hur-Klag", dillo_tzhaar_hur_klag, "<p,neutral>Yes, roles are just fine with TzHaar-Hur-Klag.");
+        ~chatnpc("<p,neutral>Very good work, JalYt! Now I can start rehearsal.");
+        ~chatplayer("<p,neutral>I don't have to be involved in that, do I? I have a feeling it...eh...won't run as smoothly as it should.");
+        ~chatnpc("<p,neutral>No, JalYt has done what it promised. TzHaar-Hur-Brekt can train you now.");
+        ~mesbox("TzHaar-Hur-Brekt teaches you the technique to safely mine though magma.");
+        %dillo_quest = ^dillo_trained;
+        ~chatplayer("<p,neutral>Thank you very much, now I can finally mine these rocks and then get into the tunnels to start repairing.");
+    case 3 : ~chatplayer("<p,neutral>Not yet.");
+}
+
+// ---- Obsidian walls ----
+// Two slabs a wall, 40 Mining experience each (2011 wiki walkthrough).
+// STAND-IN: the stages 9376 -> 31229 -> 31230, a part-mined wall's 100 ticks and an empty one's
+// 10, and a slab on every swing that lands: no source (the wiki says only "quite fast" respawn).
+[oploc1,obsidian_wall]
+@dillo_mine_slab(obsidian_wall_31229, 100);
+
+[oploc1,obsidian_wall_31229]
+@dillo_mine_slab(obsidian_wall_31230, 10);
+
+[oploc1,obsidian_wall_31230]
+if (%dillo_quest < ^dillo_trained) {
+    mes("You do not know the technique to mine stone slabs.");
+}
+
+[label,dillo_mine_slab](loc $next, int $ticks)
+// No source for this message's condition once the wall can be mined.
+if (%dillo_quest < ^dillo_trained) {
+    mes("You do not know the technique to mine stone slabs.");
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    anim(null, 0);
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + ~mining_pickaxe_rate($pickaxe));
+    anim(oc_param($pickaxe, mining_animation), 0);
+    p_oploc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(1);
+    return;
+}
+anim(null, 0);
+inv_add(inv, dillo_stone_slab, 1);
+~givexp(mining, 400);
+loc_change($next, $ticks);
+
+// ---- Pillars ----
+[label,dillo_make_pillar]
+if (inv_total(inv, hammer) < 1) {
+    return;
+}
+inv_del(inv, dillo_stone_slab, 1);
+inv_add(inv, dillo_stone_pillar, 1);
+~givexp(crafting, 200);
+
+// ---- TzHaar-Hur-Frok: fire-proof planks ----
+[label,dillo_frok_planks]
+~chatnpc("<p,neutral>Are tunnels fixed and TzHaar-Hur safe yet?");
+if (~p_choice2("Can you treat these oak planks for me?", 1, "No, not yet.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, not yet.");
+    return;
+}
+~chatplayer("<p,neutral>Can you treat these oak planks for me? I need them to be fire-resistant before I can start repairing the tunnels.");
+~chatnpc("<p,neutral>Yes, hand them over and I can take care of it.");
+if (~p_choice2("Here you go.", 1, "I've changed my mind.", 2) = 2) {
+    ~chatplayer("<p,neutral>I've changed my mind.");
+    return;
+}
+~chatplayer("<p,neutral>Here you go.");
+def_int $planks = inv_total(inv, plank_oak);
+if ($planks < 1) {
+    return;
+}
+~mesbox("You hand over your planks to TzHaar-Hur-Frok... TzHaar-Hur-Frok treats the planks and hands them back.");
+$planks = inv_total(inv, plank_oak);
+inv_del(inv, plank_oak, $planks);
+inv_add(inv, dillo_treated_oak_plank, $planks);

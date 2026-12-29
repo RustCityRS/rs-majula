@@ -9,7 +9,11 @@ return("JalYt-Ket-<displayname>");
 // The three at the collapsed tunnel: whichever is spoken to, the three answer.
 [opnpc1,tzhaar_xil_tog] @dillo_three;
 [opnpc1,tzhaar_mej_malk] @dillo_three;
-[opnpc1,dillo_tzhaar_hur_frok] @dillo_three;
+[opnpc1,dillo_tzhaar_hur_frok]
+if (%dillo_quest >= ^dillo_trained) {
+    @dillo_frok_planks;
+}
+@dillo_three;
 
 // No source for their lines once the quest is under way, short of the completion report.
 [label,dillo_three]
@@ -82,6 +86,9 @@ if (~p_choice2("What are you then?", 1, "Thanks for explaining it.", 2) = 2) {
 // Ket-Grol, the guard of the tunnel.
 [opnpc1,tzhaar_ket_grol]
 ~chatnpc("<p,neutral>What you want, JalYt?");
+if (%dillo_quest >= ^dillo_trained) {
+    @dillo_tunnels_allowed;
+}
 if (%dillo_quest = ^dillo_started) {
     if (~p_choice2("I was told to talk to you.", 1, "Nothing.", 2) = 1) {
         @dillo_tablet;
@@ -105,13 +112,34 @@ if (%dillo_quest = ^dillo_guide) {
     ~chatplayer("<p,neutral>Nothing at all.");
     return;
 }
-if (%dillo_quest >= ^dillo_quiz_passed & %dillo_quest <= ^dillo_plot_agreed) {
+if (%dillo_quest >= ^dillo_quiz_passed & %dillo_quest < ^dillo_trained) {
     if (~p_choice2("What should I do now?", 1, "Nothing.", 2) = 1) {
         ~chatplayer("<p,neutral>I've forgot what I was supposed to do now.");
         ~chatnpc("<p,neutral>Go to TzHaar mine and learn to mine magma. Then get Tok-Ket-Hurt and come back here.");
         return;
     }
     ~chatplayer("<p,neutral>Nothing.");
+}
+
+[label,dillo_tunnels_allowed]
+def_int $choice = 0;
+if (%dillo_quest < ^dillo_tunnels) {
+    $choice = ~p_choice3("I know how to mine through magma now.", 1, "How do I repair the tunnels?", 2, "Nothing.", 3);
+} else {
+    $choice = ~p_choice2("How do I repair the tunnels?", 2, "Nothing.", 3);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>TzHaar-Hur-Brekt has taught me how to safely mine through magma now, so I should be able to enter the tunnels.");
+        ~chatnpc("<p,neutral>Yes, TzHaar-Ket-Grol has heard. And TzHaar-Hur-Brekt will put up play? That is strange.");
+        ~chatplayer("<p,neutral>Yeah, I found it kind of odd, as well. Anyway, can I enter the tunnels now?");
+        ~chatnpc("<p,neutral>Yes, you may.");
+        %dillo_quest = ^dillo_tunnels;
+    case 2 :
+        ~chatplayer("<p,neutral>You wouldn't happen to have some tips on how to repair the tunnels? I want to be sure I don't make it any worse.");
+        ~chatnpc("<p,neutral>Useless JalYt. Fine, TzHaar-Ket-Grol can give you hints. Different damages require different materials to repair. In cramped spaces, JalYt should only ever repair with pillars if damage is very bad. Otherwise use planks. In open spaces, JalYt should only ever repair with planks if the damage is very light. Otherwise use pillars.");
+        ~chatplayer("<p,neutral>Alright, that's good to know.");
+    case 3 : ~chatplayer("<p,neutral>Nevermind, it was nothing.");
 }
 
 [label,dillo_tablet]

@@ -552,7 +552,7 @@ fn the_roles_are_cast_and_brekt_teaches_magma_mining() {
             KLAG,
             &[
                 "You will play the role",
-                "...the TzHaar-Hur.",
+                "...TzHaar-Hur.",
                 "We should modify your current role.",
                 "Eh, I guess so.",
                 "That was it.",
