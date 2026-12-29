@@ -81,6 +81,14 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
         engine.tick();
+        if engine.harness_player(client.pid).is_none() {
+            let trace = std::backtrace::Backtrace::force_capture().to_string();
+            let from: Vec<&str> = trace
+                .lines()
+                .filter(|l| l.contains("eagles_peak.rs"))
+                .collect();
+            panic!("the player was dropped, from {}", from.join(" | "));
+        }
     }
     // A real client is never silent for long; the server drops one that is.
     client.send(ClientProt::NoTimeout, &[]);
