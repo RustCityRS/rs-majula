@@ -724,7 +724,16 @@ fn olaf_cave_puzzle() {
                 .is_interface_open(253),
             "the skull puzzle opens"
         );
-        // Wrong: confirm with the disks as they stand.
+        // Wrong: confirm with the disks as they stand. A life point comes back every 10 ticks: the
+        // lever is pulled right after one did, so none falls into the hit.
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 98 * life::SCALE);
+        for _ in 0..=10 {
+            engine.tick();
+            if life::get(engine, client.pid) > 98 * life::SCALE {
+                break;
+            }
+        }
+        assert!(life::get(engine, client.pid) > 98 * life::SCALE, "life comes back");
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);
@@ -1148,6 +1157,10 @@ fn olaf_the_client_sees_the_fire_the_walkway_and_the_disks() {
         );
 
         // The disks: half a turn off when the puzzle opens, straight after each lever once.
+        // The walkway can throw the player off in the ticks after the repair: a fall under way ends
+        // first, on the coast, then the player is put at the wall.
+        go(engine, &client, (2707, 10147));
+        settle(engine, &mut client, 6);
         go(engine, &client, (2707, 10147));
         settle(engine, &mut client, 2);
         keep_alive(engine, &client);
