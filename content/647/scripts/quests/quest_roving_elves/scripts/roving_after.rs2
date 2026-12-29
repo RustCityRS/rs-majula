@@ -1,0 +1,162 @@
+// Roving Elves, after the quest. Islwyn's lines are Transcript:Islwyn's (runescape.wiki oldid
+// 16604554), Ilfeen's Transcript:Ilfeen's (oldid 16604544) and her first-meeting lines the quest
+// transcript's (oldid 37107909); all later than 2011. The prices are 2011's (wiki Islwyn revid
+// 4162755, Ilfeen revid 4162716).
+
+[label,roving_islwyn_shop]
+~chatplayer("<p,neutral>Hello again.");
+if (testbit(%roving_elves_bits, ^roving_elves_bit_shield_chosen) = ^true) {
+    ~chatnpc("<p,neutral>Ah, good to see you back. Are you after another shield or one of my bows?");
+} else {
+    ~chatnpc("<p,neutral>Ah, good to see you back. Are you after another bow or one of my shields?");
+}
+switch_int(~p_choice3("One of your bows, please.", 1, "I'd like to buy a shield.", 2, "No, I'm just passing by.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>One of your bows, please.");
+        @roving_islwyn_sell(roving_crystal_bow_new, 900000, "900,000", "bow");
+    case 2 :
+        ~chatplayer("<p,neutral>I'd like to buy a shield.");
+        @roving_islwyn_sell(roving_crystal_shield_new, 750000, "750,000", "shield");
+    case 3 :
+        ~chatplayer("<p,neutral>No, I'm just passing by.");
+        ~chatnpc("<p,happy>Well it's good to see you again. I hope all is going well for you?");
+        ~chatplayer("<p,neutral>As well as can be expected.");
+}
+
+// The transcript's lines name a later price of 1,000,000; 2011's prices stand in them.
+[label,roving_islwyn_sell](namedobj $item, int $price, string $amount, string $kind)
+~chatnpc("<p,neutral>They're <$amount> coins each for new ones.");
+if (~p_choice2("Pay <$amount> coins?", 1, "No, thank you.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, thank you.");
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatplayer("<p,sad>Sorry but I don't have that much.");
+    ~chatnpc("<p,neutral>Well sorry, but I can't let it go for anything less. Oh well... see you later.");
+    return;
+}
+if (inv_freespace(inv) = 0 & inv_total(inv, coins) > $price) {
+    ~chatnpc("<p,neutral>Oh, you don't have space to take it. Make some room and talk to me again.");
+    return;
+}
+~chatplayer("<p,neutral>Here's <$amount> coins.");
+if (inv_total(inv, coins) < $price) {
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+~objbox($item, "You hand over <$amount> coins and get a crystal <$kind> in return.", 250);
+
+// Ilfeen is spawned as glo3_main's multi, which shows her as roving_update_female_woodelf; the
+// engine runs the spawned type's triggers, and her chat box takes the shown form.
+[proc,ilfeen_chatnpc](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Ilfeen", roving_update_female_woodelf, $string);
+
+[opnpc1,glo3_ilfeen_multi_roving]
+if (%varplayer_402 < ^roving_elves_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (testbit(%roving_elves_bits, ^roving_elves_bit_met_ilfeen) = ^false) {
+    ~ilfeen_chatnpc("<p,happy>Hey ya, you're the human that helped my friend Islwyn, aren't you? He told me that he'd given you some crystal equipment.");
+    ~chatplayer("<p,neutral>That's right, why?");
+    ~ilfeen_chatnpc("<p,neutral>When it reverts to seed, bring it to me and I'll chant it for you.");
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_elves_bit_met_ilfeen);
+} else {
+    ~chatplayer("<p,neutral>Hello again. Are you still offering to chant seeds?");
+    ~ilfeen_chatnpc("<p,neutral>I am, but you'll need your own seed.");
+}
+~ilfeen_chatnpc("<p,neutral>Would you like me to enchant anything? Or I could give you a book about crystal singing?");
+switch_int(~p_choice3("Enchant something.", 1, "Crystal singing book.", 2, "Nothing, thanks.", 3)) {
+    case 1 :
+        if (inv_total(inv, crystal_seed_old) > 0) {
+            @roving_ilfeen_enchant;
+        }
+        ~ilfeen_chatnpc("<p,neutral>Show me a crystal seed or crystal item, and I'll see what I can do with it.");
+    case 2 :
+        ~chatplayer("<p,neutral>Could I have the book, please?");
+        // No source gives a line for a full backpack.
+        if (inv_freespace(inv) = 0) {
+            return;
+        }
+        inv_add(inv, roving_crystal_book, 1);
+        ~objbox(roving_crystal_book, "Ilfeen hands you a book.", 250);
+        ~chatplayer("<p,neutral>Thanks, I'll read all about it.");
+        ~ilfeen_chatnpc("<p,happy>Well, good luck.");
+        ~chatplayer("<p,neutral>Goodbye, Ilfeen.");
+    case 3 :
+        ~ilfeen_chatnpc("<p,happy>Well, good luck.");
+        ~chatplayer("<p,neutral>Goodbye, Ilfeen.");
+}
+
+[opnpcu,glo3_ilfeen_multi_roving]
+if (last_useitem ! crystal_seed_old | %varplayer_402 < ^roving_elves_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@roving_ilfeen_enchant;
+
+// STAND-IN: no source shows how 2011 asked for the bow or the shield. The options are the two
+// items' names, and the price prompt and the short-of-coins line are Islwyn's.
+[label,roving_ilfeen_enchant]
+def_int $kind = ~p_choice2("Crystal bow", 1, "Crystal shield", 2);
+def_int $count = getbit_range(%roving_elves_bits, ^roving_elves_enchants_start, ^roving_elves_enchants_end);
+def_int $price = calc(900000 - 180000 * $count);
+def_namedobj $item = roving_crystal_bow_1000;
+if ($kind = 2) {
+    $price = calc(750000 - 150000 * $count);
+    $item = roving_crystal_shield_1000;
+}
+def_string $amount = "<tostring(calc($price / 1000))>,000";
+if (~p_choice2("Pay <$amount> coins?", 1, "No, thank you.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, thank you.");
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatplayer("<p,sad>Sorry but I don't have that much.");
+    return;
+}
+if (inv_total(inv, crystal_seed_old) = 0) {
+    return;
+}
+inv_del(inv, crystal_seed_old, 1);
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+if ($count < 4) {
+    %roving_elves_bits = setbit_range_toint(%roving_elves_bits, calc($count + 1), ^roving_elves_enchants_start, ^roving_elves_enchants_end);
+}
+
+// The elves move between their two clearings (2011 wiki: Ilfeen about every four minutes; no
+// source times Islwyn and Eluned, who take the same 400 ticks here). STAND-IN: every tile but
+// Islwyn's and Eluned's first is chosen from the wiki's description of the place.
+[ai_timer,roving_bowyer]
+npc_say("It is time we left.");
+npc_delay(3);
+if (npc_coord = 0_35_49_51_11) {
+    npc_tele(0_36_49_48_35);
+} else {
+    npc_tele(0_35_49_51_11);
+}
+
+[ai_timer,roving_female_woodelf]
+npc_delay(1);
+npc_say("Yes, let us move on.");
+npc_delay(1);
+if (npc_coord = 0_35_49_49_9) {
+    npc_tele(0_36_49_46_33);
+} else {
+    npc_tele(0_35_49_49_9);
+}
+
+[ai_timer,glo3_ilfeen_multi_roving]
+npc_say("I have things to do.");
+npc_delay(2);
+if (npc_coord = 0_35_49_51_1) {
+    npc_tele(0_35_49_15_61);
+} else {
+    npc_tele(0_35_49_51_1);
+}

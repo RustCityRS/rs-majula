@@ -39,6 +39,7 @@ switch_int(%varplayer_402) {
         ~chatplayer("<p,neutral>Indeed I have, all I need to do now is plant it.");
         ~chatnpc("<p,neutral>This is good to hear. Soon I will be able to sleep without my dreams plaguing me in the woken world.");
     case ^roving_elves_seed_planted : @roving_islwyn_reward;
+    case ^roving_elves_complete : @roving_islwyn_shop;
     case default :
         ~displaymessage(^dm_default);
 }
@@ -100,6 +101,9 @@ if ($choice = 1) {
 }
 ~chatnpc("<p,neutral>All right. If you ever need a replacement I can sell you another. Remember, the better the condition of crystal equipment, the more potential it has. Also, crystal equipment with no remaining condition will be destroyed.");
 inv_add(inv, $reward, 1);
+if ($choice = 2) {
+    %roving_elves_bits = setbit(%roving_elves_bits, ^roving_elves_bit_shield_chosen);
+}
 %varplayer_402 = ^roving_elves_complete;
 stat_advance(strength, 100000);
 // Scroll text: the wiki's 2008-11-23 picture of it (File:Roving Elves reward.png).
