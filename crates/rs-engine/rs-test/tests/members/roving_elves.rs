@@ -586,7 +586,7 @@ const TAKE_BOW: &str = "Shields are for wimps! Give me the bow!";
 const TAKE_SHIELD: &str = "I don't like running and hiding behind mushrooms. Shield please!";
 
 fn strength_xp(engine: &Engine, client: &HarnessClient) -> i32 {
-    engine.harness_player(client.pid).unwrap().stats.xp[STRENGTH] as i32
+    engine.harness_player(client.pid).unwrap().stats.xp[STRENGTH]
 }
 
 /// Clicks Wield on the obj in backpack slot 0 and returns the game messages.
@@ -709,6 +709,33 @@ fn crystal_equipment_is_wielded_only_after_the_quest() {
             assert_eq!(held(engine, &client, item), 1);
             let out = wield(engine, &mut client, item);
             assert_eq!(held(engine, &client, item), 0, "{out:?}");
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+/// Every charge of both is wearable, and the bow takes both hands.
+#[test]
+fn every_charge_of_the_crystal_bow_and_shield_is_wielded() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "rove_charges", true);
+        seasoned(engine, &client);
+        set_varp(engine, &client, "varplayer_402", COMPLETE);
+        for charge in [
+            "new", "1000", "900", "800", "700", "600", "500", "400", "300", "200", "100",
+        ] {
+            for kind in ["shield", "bow"] {
+                let name = format!("roving_crystal_{kind}_{charge}");
+                empty_pack(engine, &client);
+                give(engine, &client, 0, &name);
+                let out = wield(engine, &mut client, &name);
+                assert_eq!(held(engine, &client, &name), 0, "{name}: {out:?}");
+            }
+            // The bow, wielded second, puts the shield back into the backpack.
+            let shield = format!("roving_crystal_shield_{charge}");
+            assert_eq!(held(engine, &client, &shield), 1, "{shield}");
         }
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
