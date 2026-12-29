@@ -1,0 +1,8 @@
+// The pickaxe stuck in the quarry's stone (cache: op1 Take-axe).
+// STAND-IN: which pickaxe it gives (bronze) and how long the stone stays bare (100 ticks).
+[oploc1,enakh_mining_stone]
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, bronze_pickaxe, 1);
+loc_change(enakh_mining_stone2, 100);

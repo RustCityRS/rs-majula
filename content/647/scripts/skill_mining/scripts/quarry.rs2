@@ -1,0 +1,77 @@
+// The desert quarry south of the Bandit Camp: sandstone (rocks_10946) and granite (rocks_10947).
+// Messages: 2011 wiki, Sandstone and Granite. Splitting granite is granite.rs2's.
+// STAND-IN: every block size is equally likely (the wiki only says higher levels get larger
+// blocks more often).
+[oploc1,rocks_10946] @mining_firstswing(get_ore_quarry);
+[oploc3,rocks_10946] @mining_continue(get_ore_quarry);
+[oploc1,rocks_10947] @mining_firstswing(get_ore_quarry);
+[oploc3,rocks_10947] @mining_continue(get_ore_quarry);
+
+[oploc2,rocks_10946] @prospect_rock(finish_prospect_quarry);
+[oploc2,rocks_10947] @prospect_rock(finish_prospect_quarry);
+
+[label,finish_prospect_quarry]
+if (loc_type = rocks_10946) {
+    mes("This rock is sandstone.");
+} else if (loc_type = rocks_10947) {
+    mes("This rock is granite.");
+}
+
+[label,get_ore_quarry]
+db_find(mining_table:rock, loc_type);
+def_dbrow $data = db_findnext;
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// roll for gem, as the other rocks do
+def_int $chance = 256;
+def_obj $neck = inv_getobj(worn, ^wearpos_front);
+if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
+    $chance = 86;
+}
+if (random($chance) = ^true) {
+    def_namedobj $gem = ~mining_gem_table;
+    if ($gem ! null) {
+        inv_add(inv, $gem, 1);
+        db_find(gem_cutting_table:uncut_gem, $gem);
+        $data = db_findnext;
+        mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
+    }
+} else if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = true) {
+    def_namedobj $block = enakh_sandstone_tiny;
+    def_int $xp = 300;
+    def_string $name = db_getfield($data, mining_table:ore_name, 0);
+    if (loc_type = rocks_10946) {
+        def_int $size = random(4);
+        if ($size = 1) {
+            $block = enakh_sandstone_small;
+            $xp = 400;
+        } else if ($size = 2) {
+            $block = enakh_sandstone_medium;
+            $xp = 500;
+        } else if ($size = 3) {
+            $block = enakh_sandstone_large;
+            $xp = 600;
+        }
+    } else {
+        def_int $weight = random(3);
+        $block = enakh_granite_tiny;
+        $xp = 500;
+        if ($weight = 1) {
+            $block = enakh_granite_small;
+            $xp = 600;
+        } else if ($weight = 2) {
+            $block = enakh_granite_medium;
+            $xp = 750;
+        }
+    }
+    def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
+    loc_change(loc_param(next_loc_stage_mining), $respawn);
+    anim(null, 0);
+    inv_add(inv, $block, 1);
+    ~givexp(mining, $xp);
+    mes("You manage to quarry some <$name>.");
+    return;
+}
+p_oploc(3);
