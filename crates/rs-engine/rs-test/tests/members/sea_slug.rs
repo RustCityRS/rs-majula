@@ -585,6 +585,21 @@ fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
     assert_eq!(coord(engine, client), to, "walked there");
 }
 
+/// Kennith wanders behind the crates, and from some tiles they hide him ("I can't reach
+/// that!"): click him again, as a player would, until he answers.
+fn talk_kennith(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let was = var(engine, client, "seaslugquest");
+    let mut t = talk(engine, client, "kennith", &[]);
+    for _ in 0..20 {
+        if var(engine, client, "seaslugquest") != was {
+            break;
+        }
+        settle(engine, client, 7);
+        t = talk(engine, client, "kennith", &[]);
+    }
+    t
+}
+
 /// Talk-to from where the player stands: the server walks them to the npc.
 fn talk(
     engine: &mut Engine,
@@ -606,7 +621,6 @@ fn talk(
     t
 }
 
-/// Open on a door of the platform (each is its tile's west wall): from one side to the other.
 /// Op 1 on a loc that opens no box (a door, the ladder). `op_loc` waits for one, long enough to
 /// idle the client out if the op only updates an interface.
 fn click_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) {
@@ -623,6 +637,7 @@ fn click_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z):
     }
 }
 
+/// Open on a door of the platform (each is its tile's west wall): from one side to the other.
 fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
     click_loc(engine, client, "slug2_village_poordoor", at);
     let want = if inwards { (at.0 - 1, at.1) } else { at };
@@ -712,7 +727,7 @@ fn the_whole_quest_plays_through() {
         // Up to Kennith: no torch is needed yet.
         climb(engine, &mut client, "seaslug_ladder", 1);
         open_door(engine, &mut client, KENNITH_DOOR, true);
-        let t = talk(engine, &mut client, "kennith", &[]);
+        let t = talk_kennith(engine, &mut client);
         at_stage(engine, &client, SPOKEN_KENNITH, &t);
         open_door(engine, &mut client, KENNITH_DOOR, false);
         climb(engine, &mut client, "seaslug_ladder_top", 0);
@@ -801,7 +816,7 @@ fn the_whole_quest_plays_through() {
         // Kennith refuses; the loose wall; he asks how to get down.
         climb(engine, &mut client, "seaslug_ladder", 1);
         open_door(engine, &mut client, KENNITH_DOOR, true);
-        let t = talk(engine, &mut client, "kennith", &[]);
+        let t = talk_kennith(engine, &mut client);
         at_stage(engine, &client, KENNITH_NEEDS_ESCAPE, &t);
         open_door(engine, &mut client, KENNITH_DOOR, false);
         leg(engine, &client, "panel");
@@ -810,7 +825,7 @@ fn the_whole_quest_plays_through() {
         leg(engine, &client, "third talk");
         at_stage(engine, &client, PANEL_OPENED, &t);
         open_door(engine, &mut client, KENNITH_DOOR, true);
-        let t = talk(engine, &mut client, "kennith", &[]);
+        let t = talk_kennith(engine, &mut client);
         at_stage(engine, &client, NEED_KENNITH_PATH, &t);
         open_door(engine, &mut client, KENNITH_DOOR, false);
 
