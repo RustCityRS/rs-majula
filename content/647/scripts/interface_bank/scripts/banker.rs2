@@ -1,11 +1,19 @@
 [opnpc1,fairy_banker] @talk_to_banker;
 [opnpc1,shilobanker] @talk_to_banker;
-[opnpc1,burgh_actual_bank_teller_multinpc] @talk_to_banker;
 
 [opnpc3,fairy_banker] @openbank;
 [opnpc3,shilobanker] @openbank;
 
 [apnpc1,_bank_teller]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@talk_to_banker;
+
+// Burgh de Rott's, across the booth as the others (In Aid of the Myreque). He has no category: a booth
+// used before he is hired would find him.
+[apnpc1,burgh_actual_bank_teller_multinpc]
 if (npc_range(coord) > 2) {
     p_aprange(2);
     return;

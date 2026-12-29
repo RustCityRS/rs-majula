@@ -6,6 +6,7 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_grid::CoordGrid;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -64,26 +65,38 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-/// Stands beside the placed npc of that name and talks to it.
-fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Conversation {
+/// The first npc placed with that name, and where it is now.
+fn placed(engine: &Engine, name: &str) -> (Nid, CoordGrid) {
     let want: TypeId = engine.cache.npcs.get_by_debugname(name).unwrap().id;
-    let (nid, coord) = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.id() == want)
+    let npcs = engine.npc_list.npcs.iter().flatten();
+    npcs.filter(|n| n.npc.uid.id() == want)
         .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
-        .unwrap_or_else(|| panic!("{name} is placed"));
-    let (x, level, z) = (coord.x(), coord.y(), coord.z());
-    let (sx, sz) = [(x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)]
-        .into_iter()
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile beside {name}"));
-    engine.harness_telejump(client.pid, sx, level, sz);
-    settle(engine, client, 3);
-    talk_to(client, nid);
-    converse(engine, client, &[], 60)
+        .next()
+        .unwrap_or_else(|| panic!("{name} is placed"))
+}
+
+/// Stands beside the placed npc of that name and talks to it. Some of them wander, so a side of it
+/// can have a wall between: then the next side.
+fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Conversation {
+    let mut last = None;
+    for (dx, dz) in [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)] {
+        let (nid, at) = placed(engine, name);
+        let (x, level) = (at.x().wrapping_add_signed(dx), at.y());
+        let z = at.z().wrapping_add_signed(dz);
+        if rsmod::is_flagged(x, z, level, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, x, level, z);
+        settle(engine, client, 3);
+        talk_to(client, nid);
+        let t = converse(engine, client, &[], 60);
+        let reached = !t.messages.iter().any(|m| m.contains("I can't reach that"));
+        last = Some(t);
+        if reached {
+            break;
+        }
+    }
+    last.unwrap_or_else(|| panic!("a walkable tile beside {name}"))
 }
 
 #[test]
@@ -103,7 +116,13 @@ fn cornelius_takes_the_job_and_serves_the_bank() {
         let teller = get(engine, &client, "myreque_2_main_var") >> 19 & 3;
         assert_eq!(teller, 1, "he is the bank teller");
 
-        let t = talk(engine, &mut client, "burgh_actual_bank_teller_multinpc");
+        // From the customers' side of the repaired booth.
+        let (x, z) = tile(54, 50, 39, 11);
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, &mut client, 3);
+        let (teller, _) = placed(engine, "burgh_actual_bank_teller_multinpc");
+        talk_to(&mut client, teller);
+        let t = converse(engine, &mut client, &[], 60);
         assert!(
             t.said("How may I help you?"),
             "{:?} {:?}",
