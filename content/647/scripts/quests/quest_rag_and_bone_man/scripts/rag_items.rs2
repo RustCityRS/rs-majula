@@ -14,6 +14,10 @@ if (last_useitem = rag_vinegar) {
 if (last_useitem = grain & ~mom2_restoring = true) {
     @mom2_make_pot_of_grain;
 }
+// One Small Favour's airtight pot (quest_one_small_favour/scripts/osf_tassie.rs2).
+if (last_useitem = potlid | last_useitem = potlid_unfired) {
+    @osf_lid_on_pot(last_useitem);
+}
 mes("Nothing interesting happens.");
 
 [label,rag_make_pot_vinegar]

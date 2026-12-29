@@ -71,7 +71,8 @@ while($option ! 4) {
 }
 ~chatplayer("<p,neutral>Ok, thanks.");
 
-[opnpc1,favour_jimmy]
+// Jimmy's and Johanhus's triggers are in quest_dttd/scripts/dttd_hideout.rs2.
+[label,osf_jimmy]
 if(%one_small_favour >= ^one_small_favour_johanhus_asked & %one_small_favour < ^one_small_favour_johanhus_back) {
     ~chatplayer("<p,quiz>Hiya...you're Jimmy aren't you?");
     ~chatnpc("<p,neutral>That's right.");
@@ -92,11 +93,8 @@ if(%one_small_favour = ^one_small_favour_aggie) {
     ~chatplayer("<p,neutral>Ok, I'll try that.");
     return;
 }
-~chatnpc("<p,quiz>Hey...who are you?");
-~chatplayer("<p,quiz>Oh, just passing...What're you in for?");
-~chatnpc("<p,neutral>We don't talk about why we're in here, we just contemplate the crime we commited...or ways to get out!");
 
-[opnpc1,favour_johanhus_ulsbrecht]
+[label,osf_johanhus]
 ~chatnpc("<p,neutral>Welcome, <text_gender("brother", "sister")>, to our organisation. Ours is a fight for humanity in all its shapes and forms...and to rid mankind of the monsters that exist in our world. We have no quarrel with a fellow <text_gender("brother", "sister")>.");
 if(%one_small_favour = ^one_small_favour_aggie) {
     if(~p_choice2("I'm looking for Jimmy the Chisel.", 1, "Ok, thanks.", 2) = 2) {

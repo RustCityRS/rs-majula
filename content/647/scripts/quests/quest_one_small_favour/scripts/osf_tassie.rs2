@@ -111,11 +111,7 @@ if (stat_random(crafting, 180, 800) = true) {
 }
 
 // A lid on an empty pot, either way round.
-[opheldu,pot_empty]
-switch_obj (last_useitem) {
-    case potlid, potlid_unfired : @osf_lid_on_pot(last_useitem);
-    case default : ~displaymessage(^dm_default);
-}
+// [opheldu,pot_empty] is in quest_rag_and_bone_man/scripts/rag_items.rs2.
 
 [opheldu,potlid]
 switch_obj (last_useitem) {

@@ -67,6 +67,9 @@ if (%dttd_main = ^dttd_in_hideout) {
 mes("Nothing interesting happens.");
 
 [opnpc1,favour_johanhus_ulsbrecht]
+if(%dttd_main ! ^dttd_in_hideout & %dttd_main ! ^dttd_jailed & %dttd_main ! ^dttd_found_body & ~osf_between(^one_small_favour_aggie, ^one_small_favour_johanhus_back) = true) {
+    @osf_johanhus;
+}
 if (%dttd_main = ^dttd_in_hideout) {
     ~chatnpc("<p,neutral>Welcome, brother, to our organisation. Ours is a fight for humanity in all its shapes and forms...and to rid mankind of the monsters that exist in our world. We have no quarrel with a fellow brother.");
     def_int $o = ~p_choice2("Are you planning to do anything about the cave goblins?", 1, "That's good.", 2);
@@ -315,6 +318,9 @@ if_openoverlay(fade_from_black);
 ~chatplayer("<p,quiz>Where's Zanik?");
 
 [opnpc1,favour_jimmy]
+if(%dttd_main ! ^dttd_jailed & ~osf_between(^one_small_favour_aggie, ^one_small_favour_johanhus_back) = true) {
+    @osf_jimmy;
+}
 ~chatnpc("<p,happy>Hello mate!");
 if (%dttd_main = ^dttd_jailed) {
     ~chatplayer("<p,quiz>Did you see what happened to my friend?");

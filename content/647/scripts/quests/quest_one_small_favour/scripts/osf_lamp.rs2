@@ -3,7 +3,8 @@
 // wiki 2011-05-11). It opens 2011's lamp, interface 134, as the mysterious lamp and Gunnar's
 // Ground's do (general/scripts/xplamp/xplamp.rs2); %temp says which lamp it is. The words for a
 // stat below 30 and for the wish granted are the mysterious lamp's, no OSF source gives its own.
-[opheld1,thosf_reward_lamp]
+// The obj's Rub trigger is in quest_fairytale2/scripts/fairytale2_lamp.rs2, which shares it.
+[label,osf_lamp_rub]
 %if1 = ^xplamp_none;
 %if2 = 0;
 %temp = ^xplamp_lamp_osf;

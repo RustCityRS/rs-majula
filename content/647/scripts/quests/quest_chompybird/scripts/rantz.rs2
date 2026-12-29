@@ -2,6 +2,10 @@
 // 2011 (cache): the npc spawned at the ogre camp is thchomp_rantz_multi, drawn as rantz while varbit
 // varplayerbit_1905 is 0 (n41_46.jm2 "0 6 37"). The engine runs the spawned type's trigger.
 [opnpc1,thchomp_rantz_multi]
+// One Small Favour: from Tindel's mattress until it is handed back.
+if(%one_small_favour >= ^one_small_favour_tindel & %one_small_favour <= ^one_small_favour_rantz_back) {
+    @rantz_talk;
+}
 if(%chompybird >= ^chompybird_rantz_gave_player_bow & ~obj_gettotal(ogre_bow) = 0) {
     ~chatplayer("<p,neutral>Hey, Rantz, I've lost the 'stabbie chucker', do you have another one please?");
     def_int $cost = ~random_range(500, 550);
