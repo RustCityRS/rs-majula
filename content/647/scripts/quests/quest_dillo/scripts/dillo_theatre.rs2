@@ -455,7 +455,7 @@ switch_int (%dillo_dialog_plot) {
 // ---- TzHaar-Hur-Klag ----
 [opnpc1,dillo_tzhaar_hur_klag]
 if (%dillo_quest >= ^dillo_plot_agreed & %dillo_quest < ^dillo_trained) {
-    @dillo_klag_cast;
+    @dillo_klag_casting;
 }
 if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
     return;
@@ -539,7 +539,7 @@ switch_int (~p_choice3("Rich TzHaar-Hur uncovers criminal TzHaar.", 1, "TzHaar w
 // ---- TzHaar-Mej-Kol ----
 [opnpc1,tzhaar_mej_kol]
 if (%dillo_quest >= ^dillo_plot_agreed & %dillo_quest < ^dillo_trained) {
-    @dillo_kol_cast;
+    @dillo_kol_casting;
 }
 if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
     return;
@@ -636,7 +636,7 @@ switch_int (~p_choice3("It was a plot staged by a TzHaar-Mej.", 1, "It was all s
 // ---- TzHaar-Xil-Mor ----
 [opnpc1,tzhaar_xil_mor]
 if (%dillo_quest >= ^dillo_plot_agreed & %dillo_quest < ^dillo_trained) {
-    @dillo_mor_cast;
+    @dillo_mor_casting;
 }
 if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
     return;
@@ -757,7 +757,7 @@ switch_int (~p_choice3("The criminal becomes a military leader.", 1, "The plans 
 // ---- TzHaar-Ket-Jok ----
 [opnpc1,tzhaar_ket_jok]
 if (%dillo_quest >= ^dillo_plot_agreed & %dillo_quest < ^dillo_trained) {
-    @dillo_jok_cast;
+    @dillo_jok_casting;
 }
 if (%dillo_quest < ^dillo_theatre | %dillo_quest >= ^dillo_plot_agreed) {
     return;

@@ -33,7 +33,7 @@ switch_int ($role) {
 return($role);
 
 // ---- TzHaar-Hur-Klag ----
-[label,dillo_klag_cast]
+[label,dillo_klag_casting]
 ~dillo_begin_casting;
 ~chatnpc("<p,neutral>What you want now, <~tzhaar_jalyt>?");
 @dillo_klag_roles(0);
@@ -72,7 +72,7 @@ if ($choice = 2) {
 }
 
 // ---- TzHaar-Mej-Kol ----
-[label,dillo_kol_cast]
+[label,dillo_kol_casting]
 ~dillo_begin_casting;
 ~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
 @dillo_kol_roles(0);
@@ -101,7 +101,7 @@ if ($choice = 2) {
 }
 
 // ---- TzHaar-Ket-Jok ----
-[label,dillo_jok_cast]
+[label,dillo_jok_casting]
 ~dillo_begin_casting;
 ~chatnpc("<p,neutral>Can I help you, <~tzhaar_jalyt>?");
 @dillo_jok_roles(0);
@@ -136,7 +136,7 @@ if ($choice = 2) {
 }
 
 // ---- TzHaar-Xil-Mor ----
-[label,dillo_mor_cast]
+[label,dillo_mor_casting]
 ~dillo_begin_casting;
 ~chatnpc("<p,neutral>What do you want now, <~tzhaar_jalyt>?");
 @dillo_mor_roles(0);
