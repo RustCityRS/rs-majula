@@ -1,0 +1,118 @@
+// Queen Ellamaria: the start and the talk after it. Lines: the RuneScape Wiki transcript
+// (2026 revision; no 2011 transcript found). Requirements: wiki, 2011-05-15.
+[opnpc1,ellamaria]
+if (%garden_quest = ^garden_not_started) {
+    @garden_start;
+}
+if (%garden_quest < ^garden_complete) {
+    @garden_ellamaria_menu;
+}
+~displaymessage(^dm_default);
+
+[label,garden_start]
+~chatplayer("<p,neutral>One? I'm not sure I understand you-");
+~chatnpc("<p,neutral>Oh dear - the common classes, oh how they fill one with intolerable levels of exasperation, I swear to be most true.");
+~chatplayer("<p,neutral>Ri-ight ... if you say so, my lady. I'll be off then, if you don't mind-");
+~chatnpc("<p,neutral>Yes, be off with you, before I call the guards.");
+~chatplayer("<p,neutral>No problem, sorry to have bothered you.");
+~chatnpc("<p,neutral>Peasant - WAIT!!!");
+~chatplayer("<p,neutral>Are you speaking to me?");
+~chatnpc("<p,neutral>Who else would I be speaking to, you funny little <text_gender("man", "woman")>? Of course you.");
+~chatplayer("<p,neutral>Well for a moment there I thought there was a dog around here somewhere...");
+~chatnpc("<p,neutral>Oh yes, sarcasm - how amusing. No, no, peasant - I have a question to ask of you, and you are required to answer.");
+~chatplayer("<p,neutral>Well, seeing as you put it so nicely...");
+~chatnpc("<p,neutral>Do you know of anyone who might have some degree of horticultural experience?");
+~chatplayer("<p,neutral>If you're asking me do I know a gardener, then yes I do. I happen to be quite handy at farming myself, as it happens.");
+~chatnpc("<p,neutral>Oh, marvellous! Peasant, I hereby order you to assist me with a little project I have planned.");
+~chatplayer("<p,neutral>You'll have to ask me nicely first.");
+~chatnpc("<p,neutral>Oh, what I have to deal with these days - to think this is what being a Queen has become. Very well then: would you ... good <text_gender("sir", "lady")> help me with a little project of mine?");
+// No source for what she says below Farming 25, so the choice is just not offered.
+if (stat_base(farming) < 25) {
+    return;
+}
+def_int $choice = ~p_choice2("I'd rather jump off the docks at Port Sarim.", 1, "I would be happy to help someone who is so in touch with the people.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>I'd rather jump off the docks at Port Sarim.");
+    ~chatnpc("<p,neutral>Well don't allow one to delay you - it is probably the most constructive thing you could do with your life, to be honest.");
+    return;
+}
+~chatplayer("<p,neutral>I would be happy to help someone who is so in touch with the people.");
+%garden_quest = ^garden_started;
+~send_quest_progress(^questlist_garden, %garden_quest, ^garden_complete);
+~chatnpc("<p,neutral>Ah, more sarcasm - wonderful. Well, it is nice to have a master of the fine art of gardening to assist me; in the absence of any such person, I gladly accept your service.");
+~chatplayer("<p,neutral>I'm not sure if that's a compliment or not. Anyway, what would you like me to do, and what do I get out of it?");
+~chatnpc("<p,neutral>To answer your first question, you have noticed the new farming patches that we have had installed around us. We wish to grow many varied and exotic plants in them, to bring happiness back to my husband.");
+~chatplayer("<p,neutral>King Roald?");
+~chatnpc("<p,neutral>The very same, and that's 'His Most Royal Majesty' to you. Now we come to the plants that one wishes you to grow in these patches. I would tell you all at once, but I fear that your small mind would not cope.");
+~chatplayer("<p,neutral>Thanks, I'm sure. So tell me Queeny, how do I know which plants I am to get for you?");
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, garden_list, 1, ^lootdrop_duration);
+    mes("The list falls to the floor.");
+    return;
+}
+inv_add(inv, garden_list, 1);
+~chatnpc("<p,neutral>I have given you a list of the items that I need in each patch. One is sure that you will know how to use the list with each patch to find out what needs to go in each one. There is one more thing, though.");
+~chatplayer("<p,neutral>One listens with bated breath...");
+~chatnpc("<p,neutral>Obtaining the seeds may prove difficult if you go about it by hacking and slashing everything that moves. No, to gather these items you will need to employ a finer tactic; the art of persuasion.");
+~chatnpc("<p,neutral>You must go at once and converse with the wise old man who is said to dwell in Draynor Village; he may guide you in mastering this delicate and sophisticated ability.");
+
+[label,garden_ellamaria_menu]
+def_int $choice = 0;
+if (inv_total(inv, garden_list) = 0) {
+    $choice = ~p_choice4_header("Can I have another list?", 1, "How am I supposed to move statues all the way here?", 2, "What am I supposed to be getting again?", 3, "Will these patches need much in the way of watering?", 4, "Choose an option:");
+} else {
+    $choice = ~p_choice3_header("How am I supposed to move statues all the way here?", 2, "What am I supposed to be getting again?", 3, "Will these patches need much in the way of watering?", 4, "Choose an option:");
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>Can I have another list?");
+        if (inv_freespace(inv) = 0) {
+            ~chatnpc("<p,neutral>One would give you another, but you do not appear to have room for it.");
+            return;
+        }
+        ~chatnpc("<p,neutral>Take better care with this one.");
+        inv_add(inv, garden_list, 1);
+    case 2 : @garden_ask_statues;
+    case 3 : @garden_ask_list;
+    case 4 :
+        ~chatplayer("<p,neutral>Will these patches need much in the way of watering?");
+        ~chatnpc("<p,neutral>Well, you are supposed to be the gardener here, but I would say not. One had the soil imported from an extremely fertile area at great cost - watering should not be necessary one would have thought.");
+}
+
+[label,garden_ask_statues]
+~chatplayer("<p,neutral>How am I supposed to move statues all the way here?");
+~chatnpc("<p,neutral>You use the dormant object that lies between your ears, that's how. A statue may be far too heavy to carry, but simplicity itself to push.");
+~chatplayer("<p,neutral>Push?");
+if (inv_total(inv, garden_trolley_obj) > 0 | inv_total(bank, garden_trolley_obj) > 0) {
+    ~chatnpc("<p,neutral>What are you talking about?!? You still have the one I gave you!");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Yes peasant, push. One would give you something to help with this task, but you do not appear to have room enough to carry it.");
+    return;
+}
+~chatnpc("<p,neutral>Yes peasant, push. Here - take this trolley. You can use it to push the statues here.");
+inv_add(inv, garden_trolley_obj, 1);
+
+[label,garden_ask_list]
+~chatplayer("<p,neutral>What am I supposed to be getting again?");
+~chatnpc("<p,neutral>Haven't you got that list I gave you?");
+if (inv_total(inv, garden_list) > 0) {
+    ~chatplayer("<p,neutral>Er ... yes I do have a list...");
+    ~chatnpc("<p,neutral>Well read it then! That should tell you everything you need to know!!");
+    return;
+}
+~chatplayer("<p,neutral>Er ... no ... I seem to have lost it.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Oh dear, what a pathetic creature you are. One would give you another list, but you do not appear to have room enough to carry it.");
+    return;
+}
+~chatnpc("<p,neutral>Oh dear, what a pathetic creature you are. Here, have another one.");
+inv_add(inv, garden_list, 1);
+
+[opnpcu,ellamaria]
+if (%garden_quest >= ^garden_started & %garden_quest < ^garden_complete & (last_useitem = garden_list | last_useitem = garden_trolley_obj)) {
+    ~chatnpc("<p,neutral>Very good peasant, thank you for showing one that, but one has given you a job to do. Do it.");
+    return;
+}
+~displaymessage(^dm_default);

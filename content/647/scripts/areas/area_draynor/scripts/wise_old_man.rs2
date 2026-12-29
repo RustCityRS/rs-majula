@@ -1,0 +1,186 @@
+// The Wise Old Man: Garden of Tranquility's diplomacy test. Lines: RuneScape Wiki transcript.
+// His other talk is not built here; merge it into this trigger.
+[opnpc1,wom_multi]
+if (%garden_quest < ^garden_started | %garden_quest >= ^garden_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
+switch_int (%garden_quest) {
+    case ^garden_started : @garden_wom_first;
+    case ^garden_sent_for_ring : @garden_wom_returned;
+    case ^garden_test_taken : @garden_wom_retake;
+    case default : @garden_wom_after;
+}
+
+[label,garden_wom_first]
+~chatplayer("<p,neutral>I have been sent by Queen Ellamaria of Varrock to seek your guidance.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ellamaria? Well, if you're in her service my guidance is this: do the fastest run that you can off the shortest pier you can find.");
+~chatplayer("<p,neutral>You know Queen Ellamaria?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Oh yes, we go way back, long before she married that fool the King of Varrock. She wasn't always royal you know.");
+~chatplayer("<p,neutral>Really?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>No, in her youth she was a barmaid at the Blue Moon Inn. All that fancy talk, that's just for show. No, the Ellamaria I knew was as common as muck, until she lucked onto good King Roald.");
+~chatplayer("<p,neutral>I'll certainly look at her in a different light when I return to Varrock.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>So what sort of guidance has Little-Miss-Hoity-Toity sent you to seek?");
+~chatplayer("<p,neutral>I am supposed to gain some knowledge of diplomacy and persuasion from you.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>That is an area that - luckily for you, young <displayname> - I have studied. Have you heard of the diplomat known as Charos?");
+~chatplayer("<p,neutral>Charos? I must say the name rings a bell...");
+~chatplayer("<p,neutral>Charos...");
+~chatplayer("<p,neutral>Yes, I remember! Once, during my travels to Morytania, I came upon an item of magical jewellery called the Ring of Charos.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>You have found the Ring of Charos?!? Tell me - do you still have it in your possession?");
+if (inv_total(worn, ring_of_charos) > 0) {
+    ~chatplayer("<p,neutral>Yes, I'm wearing it at the moment. Is it important, then?");
+    @garden_charos_power;
+}
+if (inv_total(inv, ring_of_charos) > 0) {
+    ~chatplayer("<p,neutral>Yes, I have it in my bag. Is it important, then?");
+    @garden_charos_power;
+}
+%garden_quest = ^garden_sent_for_ring;
+if (inv_total(bank, ring_of_charos) > 0) {
+    ~chatplayer("<p,neutral>Yes, I have it stored in the bank. Is it important, then?");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Important?!? The ring possesses hidden power beyond belief! Go and get it, and I will tell you its secrets.");
+    return;
+}
+~chatplayer("<p,neutral>No, I'm afraid that I lost it at some point.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Lost the Ring of Charos?!? That is indeed a disastrous turn of events. This ring that you have so casually thrown away possesses hidden power beyond belief.");
+@garden_wom_reobtain;
+
+[label,garden_wom_reobtain]
+~chatplayer("<p,neutral>How can I re-obtain the Ring of Charos?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>If everything I have heard about Charos's ring is true, it will not stay lost forever. Where did you originally find it?");
+~chatplayer("<p,neutral>I ... um ... 'borrowed' it from a rather shady character called Fenkenstrain.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>In order to find the ring it may be wise to return to Fenkenstrain - he may have found a way to regain it. If you manage to reobtain the ring, return to me and I will reveal its secrets to you.");
+
+[label,garden_wom_returned]
+if (inv_total(worn, ring_of_charos) = 0 & inv_total(inv, ring_of_charos) = 0 & inv_total(bank, ring_of_charos) = 0) {
+    @garden_wom_reobtain;
+}
+~chatplayer("<p,neutral>I have the Ring of Charos and have returned to you as instructed. Now will you reveal its 'hidden power beyond belief'?");
+if (inv_total(worn, ring_of_charos) = 0 & inv_total(inv, ring_of_charos) = 0) {
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I don't see it on you - do you have it in your bag?");
+    ~chatplayer("<p,neutral>Er, no - I've left it in the bank.");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well go and get it then, and I will tell you its secrets.");
+    return;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>The Ring of Charos? What's that?");
+~chatplayer("<p,neutral>I thought you told me to-");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Just joking, <displayname> - good good, I will now tell you what this ring is capable of.");
+@garden_charos_power;
+
+[label,garden_charos_power]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Charos rose to power under the rule of Lord Drakan of Morytania; Charos was his only living servant. The vampyre lord suffered the existence of Charos because of the talents that this sophisticated diplomat had to offer.");
+~chatplayer("<p,neutral>The art of persuasion?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Indeed. Charos had many uses - spy, assassin, negotiator - because he could convince anyone to do his wishes. These talents were in some part Charos's own, but greatly enhanced by the ring that he fashioned.");
+~chatplayer("<p,neutral>The Ring of Charos.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Exactly. One who wears the ring must possess some innate ability of their own, which the ring enhances so that the wearer can convince all but the most strong-minded to do their bidding.");
+~chatplayer("<p,neutral>What happened to Charos? And why did Fenkenstrain have the ring?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Charos would visit a castle built on the northern coast of Morytania, in those moments when Drakan didn't require him. None really know what became of him, but some say that he became too certain of his abilities,");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>and turned them on his master. This would have been his ultimate downfall, for the ring's power would have had little or no effect upon Drakan.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Fenkenstrain probably found the ring many years later, buried somewhere within the depths of his castle.");
+~chatplayer("<p,neutral>So what you are telling me is that nobody really knows what happened to Charos? That he could still be alive? And if he is still alive...");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>...he would naturally come looking for the ring that is his by right. But I don't believe that you should worry about that - it has been many years since his disappearance, and the likelyhood is that he is dead.");
+~chatplayer("<p,neutral>Still - it doesn't inspire me with much confidence.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I could activate the power within this ring for you, but for me to do that I must know that you will use it wisely. To do that I must ask you a few questions, to see how good a diplomat you can be.");
+~chatplayer("<p,neutral>Okay, go ahead...");
+@garden_test;
+
+[label,garden_wom_retake]
+~chatplayer("<p,neutral>Can I retake the diplomacy test?");
+if (inv_total(worn, ring_of_charos) = 0 & inv_total(inv, ring_of_charos) = 0) {
+    %garden_quest = ^garden_sent_for_ring;
+    @garden_wom_returned;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well, if you think it will do any good ... here goes then-");
+@garden_test;
+
+// Options and order: the transcript; the answers that pass also match the 2011-05-15 wiki.
+[label,garden_test]
+%garden_quest = ^garden_test_taken;
+if_openmain(garden_quiz);
+def_int $right = 0;
+$right = calc($right + ~garden_question("1/7", "Two goblins are fighting over the colour of their armour. What do you do?", "Show them a range of colours so that they can come to a compromise.", "Leave them to it. Armour's not going to help - any noob can take them.", "Kill them both and steal their bronze spears.", 1));
+$right = calc($right + ~garden_question("2/7", "A Drunken dwarf offers you a kebab. What do you do?", "Run away leaving the lonely dwarf on his own.", "Take his generous gift even though you have no need for it.", "Stand there until he gets annoyed and attacks you.", 2));
+$right = calc($right + ~garden_question("3/7", "Are you enjoying your experience of Farming?", "It's absolutely, unquestionably the most interesting thing I've ever done!", "Yes.", "Definitely.", 1));
+$right = calc($right + ~garden_question("4/7", "A dwarf asks you to put on a silly golden helmet so that you can be fired from a cannon into a wall. What do you do?", "Put the helmet on the dwarf and fire him into the wall.", "Put on the silly helmet and jump into the cannon.", "Refuse this crazy request blankly.", 2));
+$right = calc($right + ~garden_question("5/7", "You meet Pkmaster0036 in the Wilderness. He asks you who is the greatest player killer in the world. How do you reply?", "I am, prepare to meet your doom Pkmaster0036!", "Cower in fear and quickly cast teleport to Varrock.", "You of course Pkmaster0036, no one could ever challenge your greatness!", 3));
+$right = calc($right + ~garden_question("6/7", "Queen Ellamaria orders you to go on a foolish quest without any offer of reward. What do you say?", "Stop ordering me about and get back behind the bar where you belong!", "Ask me nicely and I might consider it.", "I'll do whatever you ask - I just love the monarchy!", 2));
+$right = calc($right + ~garden_question("7/7", "A Draynor bank guard asks you if you've seen any suspicious characters lately, because the bank has been robbed. What do you say?", "If I do I'll let you know.", "Yes, that wise old man over there looks incredibly dodgy.", "No, especially not that wise old man, who doesn't look at all suspicious.", 3));
+if_close;
+~chatplayer("<p,neutral>Okay, I've answered your questions - what's the verdict?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Mmmm, it was close but...");
+if ($right = 7) {
+    @garden_test_passed;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>... but I'm afraid that you don't seem to have the aptitude. To you, the Ring of Charos is but a worthless trinket.");
+def_int $choice = ~p_choice2("I can't believe that - can I have another go?", 1, "Oh well, that's that I suppose.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>I can't believe that - can I have another go?");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well, if you think it will do any good ... here goes then-");
+    @garden_test;
+}
+~chatplayer("<p,neutral>Oh well, that's that I suppose.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now look, don't start making me feel sorry for you...");
+~chatplayer("<p,neutral>No, I'm just a dull-headed moron, you're right about that.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I didn't say that - look, if you want another try, come back and speak to me again.");
+
+// One question on garden_quiz; 1 if the answer clicked is the right one (1-3 for A-C).
+[proc,garden_question](string $number, string $title, string $a, string $b, string $c, int $answer)(int)
+if_settext(garden_quiz:garden_quiz_number, $number);
+if_settext(garden_quiz:garden_quiz_title, $title);
+if_settext(garden_quiz:garden_quiz_a, $a);
+if_settext(garden_quiz:garden_quiz_b, $b);
+if_settext(garden_quiz:garden_quiz_c, $c);
+if_addresumebutton(garden_quiz:garden_quiz_a);
+if_addresumebutton(garden_quiz:garden_quiz_b);
+if_addresumebutton(garden_quiz:garden_quiz_c);
+p_pausebutton;
+def_int $picked = 0;
+switch_component (last_com) {
+    case garden_quiz:garden_quiz_a : $picked = 1;
+    case garden_quiz:garden_quiz_b : $picked = 2;
+    case garden_quiz:garden_quiz_c : $picked = 3;
+}
+if ($picked = $answer) {
+    return (1);
+}
+return (0);
+
+[label,garden_test_passed]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>... Congratulations! You have clearly got what it takes to use the Ring of Charos. Wait a moment, <displayname>...");
+def_boolean $worn = false;
+if (inv_total(worn, ring_of_charos) > 0) {
+    $worn = true;
+    inv_setslot(worn, ^wearpos_ring, ring_of_charos_unlocked, 1);
+} else if (inv_total(inv, ring_of_charos) > 0) {
+    inv_del(inv, ring_of_charos, 1);
+    inv_add(inv, ring_of_charos_unlocked, 1);
+} else {
+    %garden_quest = ^garden_sent_for_ring;
+    return;
+}
+inv_del(bank, ring_of_charos, inv_total(bank, ring_of_charos));
+%garden_quest = ^garden_ring_charmed;
+if ($worn = true) {
+    ~objbox(ring_of_charos_unlocked, "The wise old man passes his hand slowly over the Ring of Charos that encircles your ring-finger. Gradually, you feel the ring begin to vibrate with gentle energy.", 250, 0, 0);
+} else {
+    ~objbox(ring_of_charos_unlocked, "The wise old man passes his hand slowly over the Ring of Charos that lies in your outstretched palm. Gradually, you feel the ring begin to vibrate with gentle energy.", 250, 0, 0);
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>The Ring of Charos has now been opened to you, <displayname>. You may use its power to charm the weak-minded, but it will only work whilst you are wearing it.");
+if ($worn = true) {
+    @garden_wom_after;
+}
+~chatplayer("<p,neutral>Thanks for your help, Wise Old Man.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Funny, I thought you would take the chance to test the power of the ring on me! No matter - leave me be now, I have important surveillance duties to carry out.");
+
+[label,garden_wom_after]
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("Thanks for your help, Wise Old Man.", 1, "[Charm] I think you wanted to give me a thousand coins...", 2);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Thanks for your help, Wise Old Man.");
+    return;
+}
+~chatplayer("<p,neutral>I think you wanted to give me a thousand coins...");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ha ha! I thought you might try that!! But remember, <displayname> - the power of the Ring of Charos will not work with everybody, especially not a wise old bird like me!");

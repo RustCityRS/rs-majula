@@ -1,0 +1,7 @@
+// Garden of Tranquility's journal. No source for its text, so only the completed line shows.
+[label,questlist_garden]
+def_string $text = "";
+if (%garden_quest = ^garden_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Garden of Tranquillity", $text);

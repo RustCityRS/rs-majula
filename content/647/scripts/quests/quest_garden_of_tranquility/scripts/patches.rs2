@@ -1,0 +1,75 @@
+// The garden's patches, plantpots and plinths: Inspect (op2), and Rake before the start.
+// Lines: RuneScape Wiki transcript.
+[oploc1,garden_delphinium_patch]
+@garden_rake_patch;
+
+[oploc1,garden_rosebush_patch_white]
+@garden_rake_patch;
+
+[oploc1,garden_rosebush_patch_red]
+@garden_rake_patch;
+
+[oploc1,garden_rosebush_patch_pink]
+@garden_rake_patch;
+
+[oploc1,garden_snowdrop_patch]
+@garden_rake_patch;
+
+[oploc1,garden_vine_patch]
+@garden_rake_patch;
+
+[oploc1,garden_white_tree_patch]
+@garden_rake_patch;
+
+[oploc2,garden_delphinium_patch]
+@garden_inspect("I want you to grow delphiniums there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_rosebush_patch_white]
+@garden_inspect("I want you to grow white rosebushes there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_rosebush_patch_red]
+@garden_inspect("I want you to grow red rosebushes there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_rosebush_patch_pink]
+@garden_inspect("I want you to grow pink rosebushes there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_snowdrop_patch]
+@garden_inspect("I want you to grow snowdrops there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_vine_patch]
+@garden_inspect("I want you to grow Burthorpe Vines there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_white_tree_patch]
+@garden_inspect("I want you to grow a White Tree there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_orchid_pink_patch]
+@garden_inspect("I want you to grow pink orchids there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_orchid_yellow_patch]
+@garden_inspect("I want you to grow yellow orchids there.", "This patch looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_king_statue_multi]
+@garden_inspect("I want you to place a statue of a Misthalin king there.", "This plinth looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[oploc2,garden_saradomin_statue_multi]
+@garden_inspect("I want you to place a statue of Saradomin there.", "This plinth looks like it's the property of Varrock palace. Maybe I should go and speak to Queen Ellamaria about it.");
+
+[label,garden_inspect](string $wanted, string $unstarted)
+if (%garden_quest = ^garden_not_started) {
+    ~chatplayer("<p,neutral><$unstarted>");
+    return;
+}
+if (%garden_quest < ^garden_complete) {
+    ~chatnpc_specific("Queen Ellamaria", ellamaria, "<p,neutral><$wanted>");
+    return;
+}
+~displaymessage(^dm_default);
+
+// Raking itself is a later part of the quest.
+[label,garden_rake_patch]
+if (%garden_quest = ^garden_not_started) {
+    ~chatnpc_specific("Ellamaria", ellamaria, "<p,angry>...Hey - what are you doing with that patch, peasant?!? One demands that you speak to one's self immediately!!");
+    ~mesbox("[Roughly translated, this means that Queen Ellamaria would like a word.]");
+    return;
+}
+~displaymessage(^dm_default);
