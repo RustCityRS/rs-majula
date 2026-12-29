@@ -151,9 +151,9 @@ if_openoverlay(null);
 // The queued close also lifts the film if the player walks out of the chat boxes.
 [proc,enakh_flashback_start]
 if_openoverlay(enakh_film);
-queue(enakh_flashback_end, 1);
+queue(enakh_flashback_end, 1, 0);
 
-[queue,enakh_flashback_end]
+[queue,enakh_flashback_end](int $_unused)
 if_openoverlay(null);
 
 // The four doors to the middle, each opened by its sigil.
