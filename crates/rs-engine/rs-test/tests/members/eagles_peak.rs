@@ -1590,6 +1590,8 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         walk_op(engine, &mut client, "eaglepeak_net_trap_inactive", TRAP);
         for (winch, to) in WINCHES {
             walk_op(engine, &mut client, winch, to);
+            // The winch turns, and after the last one the pedestal falls.
+            settle(engine, &mut client, 8);
         }
         walk_op(
             engine,
