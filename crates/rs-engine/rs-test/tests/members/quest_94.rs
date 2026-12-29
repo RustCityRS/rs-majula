@@ -1467,6 +1467,37 @@ fn at_extractor(
     search(engine, client, loc, at, 12)
 }
 
+/// The client draws the gun with its "Take-from" option, the cogs, the fan and the mended pipe from
+/// `elemental_quest_2_bits_2`, so it must be sent that varp.
+#[test]
+fn the_client_is_told_of_the_bar_in_the_gun() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "q94_sent");
+        qualified(engine, &client);
+        give(engine, &client, 0, "elem_primed_bar");
+        stand_by(engine, &mut client, GUN, EXTRACTOR_LEVEL);
+        settle(engine, &mut client, 2);
+        let slot = slot_of(engine, &client, "elem_primed_bar");
+        let (bar, gun) = (
+            id(engine, "obj", "elem_primed_bar"),
+            id(engine, "loc", "elem_extractor_gun"),
+        );
+        client.op_loc_t(GUN.0, GUN.1, gun, BACKPACK, slot as u16, bar);
+        let bits_2 = id(engine, "varp", "elemental_quest_2_bits_2").g2();
+        let mut sent = Vec::new();
+        for _ in 0..8 {
+            engine.tick();
+            sent.extend(rs_test::server::varps(&client.packets()));
+        }
+        assert_eq!(mind_jig(engine, &client), 1, "the bar is under the gun");
+        assert!(
+            sent.iter().any(|&(v, n)| v == bits_2 && (n >> 15) & 3 == 1),
+            "the client is told: {sent:?}"
+        );
+    });
+}
+
 /// The extractor: a primed bar under the gun, 20 Magic for the hat, the shock, the mind bar; then
 /// the Beaten book at the workbench makes the helmet and completes the quest, the Slashed book the
 /// shield.
