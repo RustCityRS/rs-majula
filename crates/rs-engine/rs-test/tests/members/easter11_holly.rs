@@ -13,7 +13,7 @@ use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{Conversation, converse, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
 
@@ -126,23 +126,54 @@ fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> u32 {
         .total(id)
 }
 
+/// Interface 178, quest_intro, and its Yes (com 73) and No (com 74) buttons.
+const QUEST_INTRO: u16 = 178;
+const START_YES: u16 = 73;
+const START_NO: u16 = 74;
+
+/// Asks the Queen of Sunrise for her task, answers the quest-start window and reads on.
+fn ask_to_help(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: Nid,
+    button: u16,
+) -> Conversation {
+    talk_to(client, nid);
+    let asked = converse(
+        engine,
+        client,
+        &["Do you have a task for me?", "I'll help you."],
+        80,
+    );
+    assert!(asked.unanswered.is_none(), "{:?}", asked.unanswered);
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(QUEST_INTRO),
+        "the quest-start window opens; {:?}",
+        asked.texts
+    );
+    for line in ["Holly", "Speak to the Queen of Sunrise.", "None."] {
+        assert!(
+            asked.texts.iter().any(|t| t == line),
+            "{line:?} in the window; {:?}",
+            asked.texts
+        );
+    }
+    let com = (i32::from(QUEST_INTRO) << 16) | i32::from(button);
+    client.if_button(1, com, 0xFFFF, TypeId::NULL);
+    converse(engine, client, &[], 80)
+}
+
 #[test]
 fn the_queen_of_sunrise_starts_holly() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
-        talk_to(&mut client, nid);
-        let talk = converse(
-            engine,
-            &mut client,
-            &["Do you have a task for me?", "I'll help you.", "Yes"],
-            80,
-        );
+        let talk = ask_to_help(engine, &mut client, nid, START_YES);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         for line in [
-            "Oh! I haven't met you before!",
-            "Ooh! Yes!",
-            "I want you to kill an evil holly tree and bring me the Year!",
             "I knew you would!",
             "Don't kill the evil hawthorn trees, they're mine.",
             "You can get a hatchet and tinderbox from the Easter Bunny.",
@@ -158,13 +189,7 @@ fn declining_does_not_start_holly() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
-        talk_to(&mut client, nid);
-        let talk = converse(
-            engine,
-            &mut client,
-            &["Do you have a task for me?", "I'll help you.", "No"],
-            80,
-        );
+        let talk = ask_to_help(engine, &mut client, nid, START_NO);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
         assert_eq!(stage(engine, &client), 0, "Holly not started");
     });
@@ -553,6 +578,11 @@ fn completing_holly_gives_the_crown_and_the_emote() {
         assert_eq!(carried(engine, &client, "easter11_sunbeam_crown"), 1);
         assert_eq!(varp(engine, &client, "qp"), qp, "no quest points");
         assert_eq!(earned_crown(engine, &client), 1, "Invoke Spring unlocked");
+        assert_eq!(
+            charges(engine, &client),
+            2,
+            "the crown starts with 2 charges"
+        );
         let texts: Vec<String> = rs_test::server::settexts(&packets)
             .into_iter()
             .map(|(_, t)| t)
@@ -589,14 +619,7 @@ fn the_quest_list_state_follows_the_start_and_the_first_cutscene() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 0);
         assert_eq!(stage(engine, &client), 0, "list: not started");
-        talk_to(&mut client, nid);
-        let talk = converse(
-            engine,
-            &mut client,
-            &["Do you have a task for me?", "I'll help you.", "Yes"],
-            80,
-        );
-        assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+        ask_to_help(engine, &mut client, nid, START_YES);
         assert_eq!(stage(engine, &client), 1, "list: started");
         assert_eq!(earned_crown(engine, &client), 0, "no crown yet");
 
@@ -710,52 +733,107 @@ fn the_three_keys_open_the_rocks_the_pool_and_the_steam_cloud() {
             );
         }
         assert!(
-            said.iter().any(|t| t.contains("Water is flowing around this rock")),
+            said.iter()
+                .any(|t| t.contains("Water is flowing around this rock")),
             "search; said {said:?}"
         );
 
         // The wrong key, and the keys out of order, change nothing.
-        let said = use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_rock_multi", rocks);
+        let said = use_key(
+            engine,
+            &mut client,
+            1,
+            "easter11_key_water",
+            "easter11_door_rock_multi",
+            rocks,
+        );
         assert!(
-            said.iter().any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
+            said.iter()
+                .any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
             "water key on rocks; said {said:?}"
         );
-        let said = use_key(engine, &mut client, 2, "easter11_key_cloud", "easter11_door_rock_multi", rocks);
+        let said = use_key(
+            engine,
+            &mut client,
+            2,
+            "easter11_key_cloud",
+            "easter11_door_rock_multi",
+            rocks,
+        );
         assert!(
-            said.iter().any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
+            said.iter()
+                .any(|t| t.contains("That key doesn't work. Perhaps a different one would.")),
             "cloud key on rocks; said {said:?}"
         );
         assert_eq!(stage(engine, &client), 2);
         stand_at(engine, &client, 1618, 4570);
-        use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_water_multi", pool);
-        assert_eq!(stage(engine, &client), 2, "the pool needs the rocks open first");
+        use_key(
+            engine,
+            &mut client,
+            1,
+            "easter11_key_water",
+            "easter11_door_water_multi",
+            pool,
+        );
+        assert_eq!(
+            stage(engine, &client),
+            2,
+            "the pool needs the rocks open first"
+        );
 
         // Stone key on the rocks: stage 30.
         stand_at(engine, &client, 1551, 4495);
-        let said = use_key(engine, &mut client, 0, "easter11_key_stone", "easter11_door_rock_multi", rocks);
+        let said = use_key(
+            engine,
+            &mut client,
+            0,
+            "easter11_key_stone",
+            "easter11_door_rock_multi",
+            rocks,
+        );
         assert!(
-            said.iter().any(|t| t.contains("You use the key and the stone disappears.")),
+            said.iter()
+                .any(|t| t.contains("You use the key and the stone disappears.")),
             "stone key; said {said:?}"
         );
         assert_eq!(stage(engine, &client), 30);
+        assert_eq!(carried(engine, &client, "easter11_key_stone"), 0, "used up");
 
         // Water key on the pool: stage 31.
         stand_at(engine, &client, 1618, 4570);
-        let said = use_key(engine, &mut client, 1, "easter11_key_water", "easter11_door_water_multi", pool);
+        let said = use_key(
+            engine,
+            &mut client,
+            1,
+            "easter11_key_water",
+            "easter11_door_water_multi",
+            pool,
+        );
         assert!(
-            said.iter().any(|t| t.contains("You use the key and the water drains away.")),
+            said.iter()
+                .any(|t| t.contains("You use the key and the water drains away.")),
             "water key; said {said:?}"
         );
         assert_eq!(stage(engine, &client), 31);
+        assert_eq!(carried(engine, &client, "easter11_key_water"), 0, "used up");
 
         // Cloud key on the steam cloud: stage 32 and the ice cave (map square 27_71).
         stand_at(engine, &client, 1686, 4580);
-        let said = use_key(engine, &mut client, 2, "easter11_key_cloud", "easter11_door_cloud_multi", cloud);
+        let said = use_key(
+            engine,
+            &mut client,
+            2,
+            "easter11_key_cloud",
+            "easter11_door_cloud_multi",
+            cloud,
+        );
         assert!(
-            said.iter().any(|t| t.contains("You use the key and the cloud carries you up a chimney in the rock.")),
+            said.iter().any(|t| t
+                .contains("You use the key and the cloud carries you up a chimney in the rock.")),
             "cloud key; said {said:?}"
         );
         assert_eq!(stage(engine, &client), 32);
+        assert_eq!(carried(engine, &client, "easter11_key_cloud"), 0, "used up");
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(
             (c.x() >> 6, c.z() >> 6) == (27, 71),
@@ -822,7 +900,14 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
             .unwrap()
             .set(0, hammer, 1);
         stand_at(engine, &client, block.0 - 1, block.1);
-        use_key(engine, &mut client, 0, "hammer", "easter11_ice_sculpture_multi", block);
+        use_key(
+            engine,
+            &mut client,
+            0,
+            "hammer",
+            "easter11_ice_sculpture_multi",
+            block,
+        );
         assert_eq!(stage(engine, &client), 50, "no chisel, no sculpture");
         assert_eq!(sculpture(engine, &client), 0, "no chisel, no sculpture");
         engine
@@ -842,9 +927,18 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
             .id;
         client.packets();
         client.op_loc_t(block.0, block.1, loc, rs_test::names::BACKPACK, 0, hammer);
-        let carve = converse(engine, &mut client, &["The Easter Bunny bringing eggs."], 80);
+        let carve = converse(
+            engine,
+            &mut client,
+            &["The Easter Bunny bringing eggs."],
+            80,
+        );
         assert!(carve.unanswered.is_none(), "{:?}", carve.unanswered);
-        assert!(carve.said("What are you going to carve?"), "{:?}", carve.texts);
+        assert!(
+            carve.said("What are you going to carve?"),
+            "{:?}",
+            carve.texts
+        );
         assert_eq!(stage(engine, &client), 51, "the sculpture is made");
         assert_eq!(sculpture(engine, &client), 3, "the Easter Bunny");
 
@@ -866,6 +960,8 @@ fn the_queen_of_snow_in_the_ice_cave_is_found_helped_and_shown_a_sculpture() {
             assert!(scene.said(line), "missing {line:?}; said {:?}", scene.texts);
         }
         assert_eq!(stage(engine, &client), 52, "the cutscene is seen");
+        let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((c.x(), c.z()), (1593, 4522), "back at the Season Tree");
     });
 }
 
@@ -897,10 +993,7 @@ fn assert_said(texts: &[String], lines: &[&str]) {
     // A chat box sets each wrapped line as its own text.
     let joined = texts.join(" ").replace("<br>", " ");
     for line in lines {
-        assert!(
-            joined.contains(line),
-            "missing {line:?}; said {texts:?}"
-        );
+        assert!(joined.contains(line), "missing {line:?}; said {texts:?}");
     }
 }
 
@@ -944,7 +1037,12 @@ fn the_true_year_completes_holly_and_the_aftercare_works() {
         }
 
         let (mut client, nid) = visitor(engine, "easter11_queen_of_sunrise", 60);
-        let texts = scene(engine, &mut client, nid, &["Has spring arrived properly now?"]);
+        let texts = scene(
+            engine,
+            &mut client,
+            nid,
+            &["Has spring arrived properly now?"],
+        );
         assert_said(&texts, &["Yes! Everything is shiny and nice."]);
         retire(engine, &client);
 
@@ -995,9 +1093,6 @@ fn the_true_year_completes_holly_and_the_aftercare_works() {
         assert_eq!((c.x() >> 6, c.z() >> 6), (27, 71), "in the ice cave");
 
         // A searched fallen tree charges the crown, once per tree touched.
-        let charges = |engine: &Engine, client: &HarnessClient| {
-            (varp(engine, client, "easter11_base") >> 2) & 0xff
-        };
         let (tx, tz) = HOME;
         stand_at(engine, &client, tx, tz);
         client.client_cheat("locadd eviltree_sapling_2");
@@ -1018,6 +1113,168 @@ fn the_true_year_completes_holly_and_the_aftercare_works() {
             client.op_loc(1, tx, tz, fallen);
             cycles(engine, 12);
         }
-        assert_eq!(charges(engine, &client), before + 1);
+        assert_eq!(charges(engine, &client), before + 2, "2 a tree");
+
+        // 30 is the most it holds.
+        set_charges(engine, &client, 29);
+        stand_at(engine, &client, tx + 4, tz - 8);
+        client.client_cheat("locadd eviltree_sapling_2");
+        cycles(engine, 3);
+        client.op_loc(1, tx, tz - 8, sapling);
+        cycles(engine, 10);
+        stand_at(engine, &client, tx + 4, tz);
+        client.op_loc(1, tx, tz, fallen);
+        cycles(engine, 12);
+        assert_eq!(charges(engine, &client), 30, "capped");
     });
+}
+
+/// `easter11_sunbeam_crown_charges`: bits 2-9 of varp `easter11_base` (varpbit 9196).
+fn charges(engine: &Engine, client: &HarnessClient) -> i32 {
+    (varp(engine, client, "easter11_base") >> 2) & 0xff
+}
+
+fn set_base_bits(engine: &mut Engine, client: &HarnessClient, shift: u32, mask: i32, value: i32) {
+    let v = engine
+        .cache
+        .varps
+        .get_by_debugname("easter11_base")
+        .unwrap()
+        .id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let base = player.vars.get(v.g2()).as_int();
+    let base = (base & !(mask << shift)) | (value << shift);
+    player.vars.set(v.g2(), VarValue::Int(base));
+}
+
+fn set_charges(engine: &mut Engine, client: &HarnessClient, value: i32) {
+    set_base_bits(engine, client, 2, 0xff, value);
+}
+
+/// A key that has been used on its door is not handed out again.
+#[test]
+fn the_spirits_give_no_second_key_once_it_is_used() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (npc, key, used) in [
+            ("easter11_spirit_stone", "easter11_key_stone", 30),
+            ("easter11_spirit_river", "easter11_key_water", 31),
+            ("easter11_spirit_cloud", "easter11_key_cloud", 32),
+        ] {
+            let (mut client, nid) = visitor(engine, npc, used);
+            talk_to(&mut client, nid);
+            let talk = converse(
+                engine,
+                &mut client,
+                &["Where can I find the true Year?", "Goodbye."],
+                160,
+            );
+            assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
+            assert_eq!(carried(engine, &client, key), 0, "{npc}");
+            assert!(!talk.said("Take this key."), "{:?}", talk.texts);
+            retire(engine, &client);
+        }
+    });
+}
+
+/// The members line on the scroll is for a player who has not finished Hawthorn
+/// (`easter11_miniquest_members`, varpbit 9201, 3 when complete).
+#[test]
+fn the_scroll_drops_the_members_line_once_hawthorn_is_complete() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "easter11_queen_of_sunrise", 50);
+        set_base_bits(engine, &client, 26, 3, 3);
+        client.packets();
+        client.client_cheat("~easter11_holly_complete");
+        cycles(engine, 6);
+        let texts: Vec<String> = rs_test::server::settexts(&client.packets())
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect();
+        assert!(
+            texts.iter().any(|t| t.contains("Invoke Spring emote")),
+            "{texts:?}"
+        );
+        assert!(
+            !texts.iter().any(|t| t.contains("Queen of Snow to earn an")),
+            "{texts:?}"
+        );
+    });
+}
+
+/// The hammer and chisel lie in the ice room for the player to pick up.
+#[test]
+fn the_ice_room_has_a_hammer_and_a_chisel_on_the_floor() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "easter11_queen_of_sunrise", 40);
+        for (name, x, z) in [("hammer", 1765u16, 4581u16), ("chisel", 1765, 4580)] {
+            let obj = engine.cache.objs.get_by_debugname(name).unwrap().id;
+            stand_at(engine, &client, x - 1, z);
+            client.op_obj(3, x, z, obj);
+            cycles(engine, 6);
+            assert_eq!(carried(engine, &client, name), 1, "{name} picked up");
+        }
+    });
+}
+
+/// The tree's messages, read on screen in the 2011 recordings.
+#[test]
+fn the_evil_holly_tree_says_what_2011_said() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "easter11_queen_of_sunrise", 1);
+        client.client_cheat("locadd eviltree_sapling_1");
+        cycles(engine, 3);
+        let (x, z) = HOME;
+        engine.harness_telejump(client.pid, x + 4, 0, z);
+        cycles(engine, 3);
+        let sapling = tree_id(engine, "eviltree_sapling_1");
+        client.packets();
+        client.op_loc(2, x, z, sapling);
+        let inspected = messages(engine, &mut client, 10);
+        assert!(
+            inspected.contains(&"This sapling will grow into an evil holly tree.".to_string()),
+            "{inspected:?}"
+        );
+        client.op_loc(1, x, z, sapling);
+        let nurtured = messages(engine, &mut client, 10);
+        assert!(
+            nurtured.contains(&"You begin tending to the sapling.".to_string()),
+            "{nurtured:?}"
+        );
+        let mut grown = Vec::new();
+        for _ in 0..7 {
+            client.send(ClientProt::NoTimeout, &[]);
+            grown.extend(messages(engine, &mut client, 45));
+        }
+        assert!(
+            grown.contains(
+                &"You dive out of the way as the sapling suddenly grows larger.".to_string()
+            ),
+            "{grown:?}"
+        );
+        let tree = tree_id(engine, "eviltree_normal");
+        client.packets();
+        client.op_loc(3, x, z, tree);
+        let texts = converse(engine, &mut client, &[], 20).texts;
+        assert_said(
+            &texts,
+            &["There are no Woodcutting or Firemaking requirements to interact with it"],
+        );
+    });
+}
+
+fn messages(engine: &mut Engine, client: &mut HarnessClient, n: usize) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..n {
+        engine.tick();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    said
 }
