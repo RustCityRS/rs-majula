@@ -115,6 +115,7 @@ fn talk(
     name: &str,
     choices: &[&str],
 ) -> Vec<String> {
+    eprintln!("TRACE talk {name} alive={}", engine.harness_player(client.pid).is_some());
     let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
     let (nid, level, x, z): (Nid, u8, u16, u16) = engine
         .npc_list
@@ -329,6 +330,7 @@ fn recruitment_drive_start_rooms_and_leaving() {
 
 /// Puts a run in a short passed room and takes its portal into `room`.
 fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
+    eprintln!("TRACE enter {room} alive={}", engine.harness_player(client.pid).is_some());
     talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
     settle(engine, client, 3);
     converse(engine, client, &[], 60);
@@ -358,11 +360,13 @@ fn done(engine: &Engine, client: &HarnessClient, room: i32) -> bool {
 
 /// Puts the player on a free tile beside the loc at (x, z), for a click.
 fn beside(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    eprintln!("TRACE beside alive={}", engine.harness_player(client.pid).is_some());
     engine.harness_telejump(client.pid, x, 0, z - 1);
     settle(engine, client, 3);
 }
 
 fn statue(engine: &mut Engine, client: &mut HarnessClient, n: u16) -> Vec<String> {
+    eprintln!("TRACE statue {n} alive={}", engine.harness_player(client.pid).is_some());
     let at = local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3);
     let name = format!("rd_statue_multi_{n}");
     let id = engine.cache.locs.get_by_debugname(&name).unwrap().id;
@@ -383,6 +387,7 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str) -> Vec<Stri
 
 /// The player is back in the park with the run cleared, told off by Sir Tiffy.
 fn thrown_out(engine: &mut Engine, client: &mut HarnessClient, mut said: Vec<String>) {
+    eprintln!("TRACE thrown_out alive={}", engine.harness_player(client.pid).is_some());
     said.extend(converse(engine, client, &[], 60).texts);
     settle(engine, client, 3);
     assert_eq!(at(engine, client), PARK, "{said:?}");
