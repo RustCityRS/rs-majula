@@ -1381,7 +1381,7 @@ const ROCKS: [(u16, u16); 5] = [
     (2948, 9512),
 ];
 
-fn set_cooking(engine: &mut Engine, client: &HarnessClient, level: u8) {
+fn set_cooking(engine: &mut Engine, client: &HarnessClient, level: u16) {
     let stats = &mut engine.harness_player_mut(client.pid).unwrap().stats;
     stats.levels[COOKING] = level;
     stats.base_levels[COOKING] = level;
@@ -1551,7 +1551,7 @@ fn cook_once(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     converse(engine, client, &[], 20)
 }
 
-fn at_range(engine: &mut Engine, name: &str, level: u8) -> HarnessClient {
+fn at_range(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     let mut client = login(engine, name, 60);
     set_cooking(engine, &client, level);
     engine.harness_telejump(client.pid, 3211, 0, 3214);
