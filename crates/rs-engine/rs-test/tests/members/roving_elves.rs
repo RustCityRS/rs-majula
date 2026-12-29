@@ -349,6 +349,26 @@ fn giants(engine: &Engine) -> Vec<(Nid, (u16, u16))> {
         .collect()
 }
 
+/// Stops the tomb's undead hunting: in single combat a player they are hitting cannot attack a
+/// giant.
+fn calm_the_undead(engine: &mut Engine) {
+    let want = engine
+        .cache
+        .npcs
+        .get_by_debugname("roving_mossgiant")
+        .expect("npc roving_mossgiant")
+        .id;
+    for active in engine.npc_list.npcs.iter_mut().flatten() {
+        let c = active.npc.pathing.coord;
+        if active.npc.uid.id() != want
+            && c.x().abs_diff(GIANTS.0) < 40
+            && c.z().abs_diff(GIANTS.1) < 40
+        {
+            active.hunt_range = 0;
+        }
+    }
+}
+
 /// Kills one giant (waiting for a respawn if need be) and takes `loot` from where it fell.
 fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
     for _ in 0..200 {
@@ -432,6 +452,7 @@ fn the_tombs_moss_giants_attack_and_drop_the_old_seed() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "rove_giant", true);
         seasoned(engine, &client);
+        calm_the_undead(engine);
 
         let spawned = giants(engine);
         assert_eq!(spawned.len(), 2, "{spawned:?}");
