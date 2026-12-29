@@ -668,6 +668,9 @@ fn islwyn_rewards_the_bow_or_the_shield_and_completes_the_quest() {
             assert_eq!(varp(engine, &client, "qp"), total);
             assert_eq!(strength_xp(engine, &client), xp + 100_000);
 
+            // The Strength level-up box is still open.
+            engine.harness_close_modal(client.pid);
+            settle(engine, &mut client, 3);
             let t = eluned(engine, &mut client);
             for line in [
                 "Hi there.",
