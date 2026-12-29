@@ -1,0 +1,117 @@
+// The King's Axe barman (2841,10197) and the Laughing Miner barmaid (2916,10195). Kelda lines:
+// runescape.wiki, the quest's transcript (oldid 37098153). Trade lines: Transcript:Barman and
+// Transcript:Barmaid, both pages later than 2011. The barman's wine is left out: its price is
+// disputed.
+[opnpc1,dwarf_city_barman_rich]
+if (inv_total(inv, coins) > 2000) {
+    ~chatnpc("<p,neutral>And what will it be for you, fine <text_gender("sir", "madam")>?");
+} else {
+    ~chatnpc("<p,neutral>Yes? Can I help you with something?");
+}
+def_int $option;
+if (%forget_quest >= ^forgettabletale_first_seed & %forget_quest < ^forgettabletale_complete) {
+    $option = ~p_choice4("A beer please.", 1, "A dwarven stout please.", 2, "A Kelda stout please.", 3, "Nothing, thanks.", 4);
+} else {
+    $option = ~p_choice3("A beer please.", 1, "A dwarven stout please.", 2, "Nothing, thanks.", 4);
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>A beer please.");
+    ~chatnpc("<p,neutral>That'll be 1 gold coin please.");
+    @forgettabletale_barman_sell(beer, 1, "Here you go. One delicious pint of beer.");
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>A dwarven stout please.");
+    ~chatnpc("<p,neutral>It'll be yours for just 2 gold coins!");
+    @forgettabletale_barman_sell(dwarven_stout, 2, "One dwarven stout, best in all of Keldagrim!");
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>I'd like a Kelda stout please.");
+    ~chatnpc("<p,neutral>We don't serve that sort of brew here, this is a high class establishment!");
+    ~chatplayer("<p,neutral>Oh I'm sorry...perhaps you can tell me where to get some then?");
+    ~chatnpc("<p,neutral>If you insist. You might want to try the Laughing Miner in East. If anyone is selling it, it would be them.");
+    ~chatnpc("<p,neutral>But I doubt it, Kelda stout is very hard to find these days. Fortunately.");
+    ~chatplayer("<p,neutral>Alright, I'll check it out, thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Nothing, thanks.");
+
+[label,forgettabletale_barman_sell](namedobj $drink, int $price, string $served)
+def_int $pay = ~p_choice2("Pay.", 1, "Don't pay.", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,neutral>Sorry, I changed my mind.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    // The source gives the beer's line only.
+    if ($drink = beer) {
+        ~chatnpc("<p,neutral>You don't have room to take a beer.");
+    }
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    ~chatplayer("<p,neutral>I'm sorry, I seem to have run out of money.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, $drink, 1);
+~chatnpc("<p,neutral>$served");
+
+[opnpc1,dwarf_city_barmaid_poor]
+~chatnpc("<p,neutral>Welcome to the Laughing Miner, human traveller.");
+def_int $option;
+if (%forget_quest >= ^forgettabletale_first_seed & %forget_quest < ^forgettabletale_complete) {
+    $option = ~p_choice5("Who is that man walking around outside?", 1, "I'd like a beer please.", 2, "I'd like some food please.", 3, "I'd like a Kelda stout please.", 4, "I have to go.", 5);
+} else {
+    $option = ~p_choice4("Who is that man walking around outside?", 1, "I'd like a beer please.", 2, "I'd like some food please.", 3, "I have to go.", 5);
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Who is that man walking around outside?");
+    ~chatnpc("<p,neutral>What man?");
+    ~chatplayer("<p,neutral>I mean the dwarf, the one with the sign.");
+    ~chatnpc("<p,neutral>Oh, him. Yes, we employ him to advertise our pub, he's the cheapest labour we could find. We don't have a lot of money to spare you know, we pay him in beer.");
+    ~chatplayer("<p,neutral>But what's wrong with him?");
+    ~chatnpc("<p,neutral>Well, he's drunk isn't he? I told you, he's cheap. He couldn't get any other work since the Red Axe fired him. Been drinking ever since.");
+    ~chatplayer("<p,neutral>How did that happen?");
+    ~chatnpc("<p,neutral>I'm not quite sure, I think he kept wearing the wrong coloured cap all the time. They don't much like it if you don't wear your red uniform into work.");
+    ~chatplayer("<p,neutral>They fired him for that??");
+    ~chatnpc("<p,neutral>The Red Axe will fire you for just about anything if they want to.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I'd like a beer please.");
+    ~chatnpc("<p,neutral>That'll be 2 gold coins.");
+    @forgettabletale_barmaid_sell(beer, 2);
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>I'd like some food please.");
+    ~chatnpc("<p,neutral>I can make you a stew for 20 gold coins.");
+    @forgettabletale_barmaid_sell(stew, 20);
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>I'd like a Kelda stout please.");
+    ~chatnpc("<p,neutral>Sorry, we've stopped selling those. The seeds were too hard to get.");
+    ~chatplayer("<p,neutral>Any tips on finding seeds?");
+    ~chatnpc("<p,neutral>Well, we don't stock them anymore, but some of our more frequent visitors may have some left.");
+    ~chatplayer("<p,neutral>And who would those be?");
+    ~chatnpc("<p,neutral>Oh, they're easy enough to spot!");
+    ~chatnpc("<p,neutral>Just look for the dwarves that like their drinks.");
+    ~chatplayer("<p,neutral>Looking just in Keldagrim would do, right?");
+    ~chatnpc("<p,neutral>It should. Although you might want to check White Wolf Mountain as well, the bar underneath it is quite popular too.");
+    ~chatplayer("<p,neutral>Alright, thanks a lot!");
+    return;
+}
+~chatplayer("<p,neutral>I have to go.");
+
+[label,forgettabletale_barmaid_sell](namedobj $item, int $price)
+def_int $pay = ~p_choice2("Pay.", 1, "Don't pay.", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,neutral>Sorry, I changed my mind.");
+    return;
+}
+if (inv_total(inv, coins) < $price) {
+    mes("You can not afford that.");
+    return;
+}
+inv_del(inv, coins, $price);
+inv_add(inv, $item, 1);
+~chatnpc("<p,neutral>Thanks for your custom.");

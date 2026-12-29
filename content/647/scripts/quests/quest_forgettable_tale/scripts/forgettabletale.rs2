@@ -1,0 +1,13 @@
+// Forgettable Tale of a Drunken Dwarf (quest list row 48, 2 quest points), part 1.
+
+[proc,forgettabletale_set_progress](int $stage)
+%forget_quest = $stage;
+~send_quest_progress(^questlist_forgettabletale, %forget_quest, ^forgettabletale_complete);
+
+// No source found: the journal's lines.
+[label,questlist_forgettabletale]
+def_string $text;
+if (%forget_quest = ^forgettabletale_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Forgettable Tale of a Drunken Dwarf", $text);

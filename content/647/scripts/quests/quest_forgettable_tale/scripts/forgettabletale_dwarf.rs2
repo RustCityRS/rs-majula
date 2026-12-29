@@ -1,0 +1,104 @@
+// The Drunken Dwarf at home (2912,10222). Red Axe and seed lines: runescape.wiki, the quest's
+// transcript (oldid 37098153). His standing chat: Transcript:Drunken Dwarf (Keldagrim), a page
+// later than 2011. No source found: how he tells a first talk from a later one (the first-time
+// lines are always played).
+[opnpc1,dwarf_city_drunken_dwarf_multi]
+@forgettabletale_dwarf_talk;
+
+[opnpc1,dwarf_city_drunken_dwarf]
+@forgettabletale_dwarf_talk;
+
+[label,forgettabletale_dwarf_talk]
+if (%forget_quest < ^forgettabletale_accepted | %forget_quest = ^forgettabletale_complete) {
+    @forgettabletale_dwarf_chat;
+}
+def_int $option = ~p_choice2("Hello there! Are you alright?", 1, "I need to know about the Red Axe...", 2);
+if ($option = 1) {
+    @forgettabletale_dwarf_chat;
+}
+~chatplayer("<p,neutral>I need to know about the Red Axe...");
+if (%forget_quest = ^forgettabletale_accepted) {
+    ~chatnpc("<p,neutral>THE RED AXE WILL COME FOR YOU!");
+    ~chatplayer("<p,neutral>What, what do you mean?");
+    ~chatnpc("<p,neutral>I don't know... I c-c-c-can't think straight when I'm *hic* sober.");
+    ~chatplayer("<p,neutral>You don't look very sober to me!");
+    ~chatnpc("<p,neutral>DON'T contradict me! Or I won't tell you about ehm... about the... whatever it is you wanted to know.");
+    ~chatplayer("<p,neutral>Have you ever considered to stop drinking? It's bad for you.");
+    ~chatnpc("<p,neutral>I'll shtop, right after you get me shome of the good shtuff!");
+    ~forgettabletale_set_progress(^forgettabletale_asked_red_axe);
+    return;
+}
+if (%forget_quest = ^forgettabletale_asked_red_axe) {
+    @forgettabletale_dwarf_beer;
+}
+if (%forget_quest = ^forgettabletale_first_seed) {
+    @forgettabletale_dwarf_stout;
+}
+
+[label,forgettabletale_dwarf_beer]
+~chatnpc("<p,neutral>Did you get me shome of the good stuff yet?");
+if (%forget_beer_given = 1) {
+    ~chatplayer("<p,neutral>I gave it to you already, remember?");
+    ~chatnpc("<p,neutral>No no no, not the shtuff you gave me! Nooooooo! I want some of the REALLY good stuff.");
+} else if (inv_total(inv, beer) > 0) {
+    ~chatplayer("<p,neutral>Yes, here you go.");
+    inv_del(inv, beer, 1);
+    %forget_beer_given = 1;
+    ~chatnpc("<p,neutral>What wash that? *hic* No no no, this ish noooooo good! I want some of the REALLY good stuff.");
+} else {
+    ~chatplayer("<p,neutral>No, sorry.");
+    ~chatnpc("<p,neutral>Jusht pop down to the Laughing Miner and get some, will you?");
+    ~chatplayer("<p,neutral>The Laughing Miner?");
+    ~chatnpc("<p,neutral>It'sh the pub to the... er. North. No, shouth. South.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>But go away already, you can't even carry anything... Come back when you can!");
+    return;
+}
+~chatplayer("<p,neutral>What's the REALLY good stuff then?");
+~chatnpc("<p,neutral>Some of them original Kelda Stout! Ash blue ash the river! Ash strong ash ole Dondakan's rock. Ash foul tasting ash ash.");
+~chatplayer("<p,neutral>Hey, er, I don't think that's good for you.");
+~chatnpc("<p,neutral>I know, but get me shome of it anyway. 'ere, have a seed.");
+~chatplayer("<p,neutral>What am I supposed to do with a seed?");
+~chatnpc("<p,neutral>You silly human! Silly shilly silly *hic* human. You need FOUR seeds, and grow them into hops.");
+~chatnpc("<p,neutral>Hop hop hop! *hic*");
+~chatplayer("<p,neutral>Where do I get the other seeds then?");
+~chatnpc("<p,neutral>Some of me drinking buddies might have 'em. They're quite hard to find, you shee. Oh yesh, quite hard to find.");
+~chatnpc("<p,neutral>Drinking buddies. Yes, find me some drinking buddies. No, find the other seeds. Yes.");
+~chatplayer("<p,neutral>Right, I think what you're trying to say is... I need to find some other drunken dwarves, collect Kelda seeds from them until I have four, then grow them into hops so I can make Kelda stout.");
+~chatnpc("<p,neutral>You're awfully smart for a human!");
+~chatplayer("<p,neutral>Maybe that's just because I don't drink as much as you.");
+inv_add(inv, kelda_hop_seed, 1);
+~forgettabletale_set_progress(^forgettabletale_first_seed);
+
+[label,forgettabletale_dwarf_stout]
+~chatnpc("<p,neutral>Got me my Kelda stout?");
+if (inv_total(inv, kelda_hop_seed) > 0) {
+    ~chatplayer("<p,neutral>Not yet, no. I'm still trying to collect all of the seeds.");
+    return;
+}
+~chatplayer("<p,neutral>I'm having some problems with the seeds...");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>You couldn't even... ah... eh... carry sheeds.");
+    return;
+}
+~chatnpc("<p,neutral>Oh, you bothersome human. Here.");
+inv_add(inv, kelda_hop_seed, 1);
+
+[label,forgettabletale_dwarf_chat]
+~chatplayer("<p,neutral>Hello there! Are you alright?");
+~chatnpc("<p,neutral>Of courshe! Why why why *hic* why shouldn't I be?");
+~chatplayer("<p,neutral>Hey, you look vaguely familiar... haven't I seen you somewhere before?");
+~chatnpc("<p,neutral>That'sh not likely... I've been here for eh...");
+~chatnpc("<p,neutral>I've been here for...");
+~chatnpc("<p,neutral>Yearsh!");
+~chatnpc("<p,neutral>I've been looking after thish houshe for my... my coushin? Or wash it my brother? A family member anyway.");
+~chatplayer("<p,neutral>And where is this... family member of yours?");
+~chatnpc("<p,neutral>All over, all over... he shaish he went off to wander all over RuneScape. Don't remember why.");
+~chatplayer("<p,neutral>Hm... I wonder, I may have met him...");
+~chatnpc("<p,neutral>He comesh back sometimesh... saysh he needsh more kebabsh.");
+~chatnpc("<p,neutral>Or ish that just a dream? Sometimesh I dream kebabsh invade Keldi... Keldu..Keldashomething.");
+~chatnpc("<p,neutral>When you eatsh them, they take over your mind, they do! An army of mindlesh kebab eating dwarvesh!");
+~chatplayer("<p,neutral>Er, yes, well, I think I should be off now.");
+~chatnpc("<p,neutral>THE KEBABSH WILL COME FOR YOU!");

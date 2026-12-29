@@ -1,0 +1,129 @@
+// Commander Veldaban's offer and progress talk. Lines: runescape.wiki, the quest's transcript
+// (oldid 37098153).
+[opnpc1,dwarf_city_black_guard_leader]
+@forgettabletale_veldaban_talk;
+
+[opnpc1,commander_veldaban_8821]
+@forgettabletale_veldaban_talk;
+
+[label,forgettabletale_veldaban_talk]
+// No source found: anything he says before The Giant Dwarf is done, or after this quest.
+if (%giantdwarf_quest ! ^forgettabletale_req_giantdwarf | %forget_quest = ^forgettabletale_complete) {
+    return;
+}
+if (%forget_quest >= ^forgettabletale_accepted) {
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>How goes the search for the Red Axe?");
+    ~chatplayer("<p,neutral>Haven't found them yet, sorry.");
+    return;
+}
+if (%forget_veldaban_exposition = 1) {
+    @forgettabletale_veldaban_lead;
+}
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Have you heard?");
+~chatplayer("<p,neutral>What have those grumpy little guys done now?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>They've left the city! They were already boycotting the trade floor, but now they've completely left the city.");
+~chatplayer("<p,neutral>Oh dear, is that serious?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>It's never happened before! At the moment, it's unclear yet if they've left the Consortium as well. The directors are in turmoil!");
+~chatplayer("<p,neutral>So what happens now?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Well... I may require your services again. Are you interested in hearing more?");
+def_int $option = ~p_choice2("Not Right Now", 1, "Accept Quest", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Some other time, perhaps.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Very well.");
+    return;
+}
+// No source found: what he says to a player below the requirements.
+if (%fishingcompo < ^fishingcompo_complete | stat_base(cooking) < 22 | stat_base(farming) < 17) {
+    if_close;
+    return;
+}
+~chatplayer("<p,neutral>Very interested!");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>We need some more information about what the Red Axe is up to.");
+~chatplayer("<p,neutral>Are you asking me to... spy on them? Isn't that treason?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>The other directors of the Consortium don't think so and are likely to expel the Red Axe completely anyway.");
+~chatplayer("<p,neutral>So where would you like me to go?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>That's the problem. We don't know where they moved their headquarters to. But we may have one lead...");
+~chatplayer("<p,neutral>Yes?");
+%forget_veldaban_exposition = 1;
+@forgettabletale_veldaban_lead;
+
+[label,forgettabletale_veldaban_lead]
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>There is a dwarf, all the way to the northeast in Keldagrim-East. He talks about kebabs a lot. Don't suppose you've met him?");
+def_int $met = ~p_choice2("Yes", 1, "No.", 2);
+if ($met = 1) {
+    ~chatplayer("<p,neutral>Yes, I do believe I have. Smashed glasses, wrecked house? Poor personal hygiene standards? Brother or cousin to that other drunken dwarf?");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>That's him, poor fellow. He didn't always used to be like that.");
+} else {
+    ~chatplayer("<p,neutral>No, I don't believe so.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>He lives in his brother's house.");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Or was it his cousin?");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>In any case, he's a bit of a drunk these days. Well, when I say a bit, he's actually smashed all the time.");
+}
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>But he seems to know something about the Red Axe for some odd reason. He speaks of them sometimes in one of his many rants.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Problem is, no one believes him. Everyone thinks he's completely mad. And perhaps they're right.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>But if he indeed knows something about the Red Axe or where their headquarters may be, we need to find out.");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>What do you say, <displayname>? Do you want to help the Black Guard with this?");
+def_int $option = ~p_choice2("Sounds like just the job for me!", 1, "No, I try to stay away from drunken dwarves.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, I try to stay away from drunken dwarves.");
+    ~chatplayer("<p,neutral>Although I wish they would try to stay away from me too...");
+    ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Very well. Come back when you change your mind.");
+    return;
+}
+~chatplayer("<p,neutral>Sounds like just the job for me!");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Excellent, good luck to you in your quest! May Guthix protect you!");
+~forgettabletale_set_progress(^forgettabletale_accepted);
+@forgettabletale_first_cutscene;
+
+// The rebuilt statue from the east, a pan right over Keldagrim East to the house, then the
+// player at its door (same source).
+[label,forgettabletale_first_cutscene]
+if_close;
+minimap_toggle(2);
+~forgettabletale_cutscene_tabs(true);
+cam_moveto(^forgettabletale_cam_from, ^forgettabletale_cam_from_height, 0, 100);
+cam_lookat(^forgettabletale_cam_statue, ^forgettabletale_cam_statue_height, 0, 100);
+p_delay(^forgettabletale_hold_ticks);
+cam_lookat(^forgettabletale_cam_house, ^forgettabletale_cam_house_height, ^forgettabletale_pan_rate, ^forgettabletale_pan_rate);
+p_delay(^forgettabletale_hold_ticks);
+if_openoverlay(fade_to_black);
+p_delay(^forgettabletale_fade_ticks);
+p_telejump(^forgettabletale_door);
+cam_reset;
+if_openoverlay(fade_from_black);
+p_delay(^forgettabletale_fade_ticks);
+if_openoverlay(null);
+minimap_toggle(0);
+~forgettabletale_cutscene_tabs(false);
+~chatplayer("<p,neutral>Well, here I am... at the drunken dwarf's relative's residence, who is also drunken. I wonder what drunken tales he can tell me.");
+
+[proc,forgettabletale_cutscene_tabs](boolean $shut)
+if ($shut = false) {
+    ~initalltabs;
+    return;
+}
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:side0);
+    if_closesub(toplevel:side1);
+    if_closesub(toplevel:side2);
+    if_closesub(toplevel:side3);
+    if_closesub(toplevel:side4);
+    if_closesub(toplevel:side5);
+    if_closesub(toplevel:side6);
+    if_closesub(toplevel:side7);
+    if_closesub(toplevel:side12);
+    if_closesub(toplevel:side13);
+    if_closesub(toplevel:side15);
+} else {
+    if_closesub(toplevel_fullscreen:side0);
+    if_closesub(toplevel_fullscreen:side1);
+    if_closesub(toplevel_fullscreen:side2);
+    if_closesub(toplevel_fullscreen:side3);
+    if_closesub(toplevel_fullscreen:side4);
+    if_closesub(toplevel_fullscreen:side5);
+    if_closesub(toplevel_fullscreen:side6);
+    if_closesub(toplevel_fullscreen:side7);
+    if_closesub(toplevel_fullscreen:side12);
+    if_closesub(toplevel_fullscreen:side13);
+    if_closesub(toplevel_fullscreen:side15);
+}
