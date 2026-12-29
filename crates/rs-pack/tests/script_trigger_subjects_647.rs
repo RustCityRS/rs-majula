@@ -10,7 +10,8 @@
 //!
 //! An npc trigger (`ai_*`, `opnpc*`, `apnpc*`) must name an npc in
 //! `pack/npc.pack`, an obj trigger (`opobj*`, `apobj*`, `opheld*`) an obj, a
-//! loc trigger (`oploc*`, `aploc*`) a loc; `_<name>` must be a category in
+//! loc trigger (`oploc*`, `aploc*`) a loc; a controller trigger (`ai_con*`) a
+//! controller in `pack/controller.pack`; `_<name>` must be a category in
 //! `pack/category.pack`, and `_` alone matches every subject. The targeted
 //! forms (`opnpct`, `apnpct`, ...) name the component a spell or item was
 //! used from, not an npc, and are left out.
@@ -74,7 +75,10 @@ fn script_files() -> Vec<PathBuf> {
 fn subject_kind(trigger: &str) -> Option<&'static str> {
     let targeted = trigger.ends_with('t') || trigger.ends_with('u');
     let starts = |p: &str| trigger.starts_with(p);
-    if starts("ai_") {
+    if starts("ai_con") {
+        // `ai_contimer`, `ai_conqueue*`: controller triggers, not npc ones.
+        Some("controller")
+    } else if starts("ai_") {
         Some("npc")
     } else if targeted {
         None
@@ -95,6 +99,7 @@ fn every_trigger_subject_names_something() {
     let obj = registry("obj");
     let loc = registry("loc");
     let category = registry("category");
+    let controller = registry("controller");
     let root = repo_root();
     let mut checked = 0;
     let mut unknown = Vec::new();
@@ -123,6 +128,7 @@ fn every_trigger_subject_names_something() {
                 None => match kind {
                     "npc" => npc.contains(subject),
                     "obj" => obj.contains(subject),
+                    "controller" => controller.contains(subject),
                     _ => loc.contains(subject),
                 },
             };
