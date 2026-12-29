@@ -326,10 +326,19 @@ fn recruitment_drive_start_rooms_and_leaving() {
 
 /// Puts a run standing before `room` and takes the portal into it: the order is set to room 1
 /// then `room`, room 1 marked passed.
+fn where_now(engine: &Engine, client: &HarnessClient, step: &str) {
+    let coord = engine.harness_player(client.pid).map(|p| {
+        let c = p.pathing.coord;
+        (c.x(), c.z())
+    });
+    eprintln!("{step}: {coord:?}");
+}
+
 fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
     talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
     settle(engine, client, 3);
     converse(engine, client, &[], 60);
+    where_now(engine, client, "after Tiffy");
     let other = if room == 3 { 6 } else { 3 };
     let low = get(engine, client, "rd_rooms_tempvar") & 0xff;
     let order = 1 | room << 3 | other << 6 | 6 << 9 | 3 << 12;
@@ -338,11 +347,15 @@ fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<Stri
     set(engine, client, "recruitmentdrive", v | 1 << 15);
     engine.harness_telejump(client.pid, local(57, 44).0, 0, local(57, 44).1);
     settle(engine, client, 3);
+    where_now(engine, client, "room 1");
     let (door, portal) = exits(1);
     click(engine, client, "rd_room1_exitdoor", door, &[]);
     settle(engine, client, 25);
+    where_now(engine, client, "through the door");
     let mut said = click(engine, client, "rd_portal_room1_exit", portal, &[]);
     said.extend(converse(engine, client, &[], 80).texts);
+    where_now(engine, client, "after the portal");
+    eprintln!("said: {said:?}");
     said
 }
 
