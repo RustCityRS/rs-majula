@@ -51,14 +51,9 @@ session_log(^log_adventure, "Quest complete: Smoking Kills");
 
 [label,smoking_sumona_post]
 ~chatnpc("<p,neutral>'Ello. I'm a Slayer master now.");
-// The transcript's rewards option needs the Slayer reward system: it is left out of the menu.
-switch_int (~p_choice4("I need another assignment.", 3, "Do you have anything for trade?", 4, "I have some questions about your sister.", 1, "Er, nothing.", 2)) {
-    case 3 :
-        ~chatplayer("<p,neutral>I need another assignment.");
-        @slayer_master_get_task(4);
-    case 4 :
-        ~chatplayer("<p,quiz>Do you have anything for trade?");
-        @slayer_shop;
+// The transcript's first three options (assignment, trade, rewards) need the Slayer system, which
+// 647 does not have yet: they are left out of the menu until it exists.
+switch_int (~p_choice2("I have some questions about your sister.", 1, "Er, nothing.", 2)) {
     case 1 :
         ~chatplayer("<p,neutral>I have some questions about your sister.");
         ~chatnpc("<p,neutral>There's not much to say. She's back in a safe place, where no one will see her again.");

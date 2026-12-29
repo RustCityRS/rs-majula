@@ -1,5 +1,5 @@
 // Mazchna (Canifis), Vannaka (Edgeville dungeon) and Chaeldar (Zanaris). %slayer_master:
-// 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar, 4 Sumona, 5 Duradel, 6 Kuradal. No 2011 transcript of Chaeldar was found: she
+// 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar. No 2011 transcript of Chaeldar was found: she
 // speaks the same stand-in lines. STAND-IN: the talk lines are Vannaka's from runescape.wiki "Transcript:Vannaka"
 // (page of 2016), used for both masters; no 2011 transcript of either was found. The new-task
 // and tips lines are the masters' shared ones (tampUNDviEU, 46F9awzZtDc).
@@ -22,43 +22,11 @@
 [opnpc3,slayer_master_4]
 @slayer_master_get_task(3);
 
-// Sumona (Pollnivneach, her Talk-to is in smoking_sumona.rs2), Duradel (Shilo Village) and
-// Kuradal. Their greetings have no 2011 source: Duradel and Kuradal speak the shared stand-in.
-[opnpc3,smki_sumona]
-@slayer_master_get_task(4);
-
-[opnpc3,smki_sumona_multi]
-@slayer_master_get_task(4);
-
-[opnpc1,slayer_master_5_multi]
-@slayer_master_talk(5);
-
-[opnpc3,slayer_master_5_multi]
-@slayer_master_get_task(5);
-
-[opnpc1,slayer_master_5_duradel]
-@slayer_master_talk(5);
-
-[opnpc3,slayer_master_5_duradel]
-@slayer_master_get_task(5);
-
-[opnpc1,slayer_master_5_duradel_luc]
-@slayer_master_talk(5);
-
-[opnpc1,slayer_master_6_kuradal]
-@slayer_master_talk(6);
-
-[opnpc3,slayer_master_6_kuradal]
-@slayer_master_get_task(6);
-
 [proc,slayer_master_say](int $master, string $text)
 switch_int ($master) {
     case 1 : ~chatnpc_specific("Mazchna", mazchna_8464, $text);
     case 2 : ~chatnpc_specific("Vannaka", slayer_master_3, $text);
     case 3 : ~chatnpc_specific("Chaeldar", slayer_master_4, $text);
-    case 4 : ~chatnpc_specific("Sumona", smki_sumona, $text);
-    case 5 : ~chatnpc_specific("Duradel", slayer_master_5_duradel, $text);
-    case 6 : ~chatnpc_specific("Kuradal", slayer_master_6_kuradal, $text);
     case default : ~chatnpc_specific("Turael", turael_8461, $text);
 }
 
@@ -69,16 +37,10 @@ if (%slayer_count = 0 & %slayer_last_target = 0) {
         @slayer_master_who_are_you($master);
     }
     ~chatplayer("<p,quiz>Do you have anything for trade?");
-    if ($master >= 4) {
-        @slayer_shop;
-    }
     return;
 }
 if (~p_choice2("I need another assignment.", 1, "Do you have anything for trade?", 2) = 2) {
     ~chatplayer("<p,quiz>Do you have anything for trade?");
-    if ($master >= 4) {
-        @slayer_shop;
-    }
     return;
 }
 ~chatplayer("<p,neutral>I need another assignment.");
@@ -115,12 +77,6 @@ if ($master = 2) {
     $needed = 40;
 } else if ($master = 3) {
     $needed = 70;
-} else if ($master = 4) {
-    $needed = 85;
-} else if ($master = 5) {
-    $needed = 100;
-} else if ($master = 6) {
-    $needed = 110;
 }
 if (~player_combat_level < $needed) {
     ~slayer_master_say($master, "<p,neutral>Sorry, but you're not strong enough to be taught by me.");
@@ -135,12 +91,6 @@ if ($master = 1 & %priestperil < ^priestperil_complete) {
 }
 // Chaeldar is in Zanaris; no source for what she says without Lost City.
 if ($master = 3 & %zanaris < ^zanaris_complete) {
-    return;
-}
-// Slayer levels and quests of the high masters; no source for what they say without them.
-if (($master = 4 & (%smki < ^smoking_complete | stat_base(slayer) < 35))
-    | ($master = 5 & (%zombiequeen < ^zombiequeen_complete | stat_base(slayer) < 50))
-    | ($master = 6 & stat_base(slayer) < 75)) {
     return;
 }
 def_int $first = %slayer_last_target;
@@ -192,53 +142,10 @@ if ($master = 1) {
         case 56 : %slayer_count = calc(60 + random(30));
         case default : %slayer_count = calc(110 + random(60));
     }
-} else if ($master = 4) {
-    %slayer_count = ~sumona_amount($task);
-} else if ($master = 5) {
-    %slayer_count = ~duradel_amount($task);
-} else if ($master = 6) {
-    %slayer_count = ~kuradal_amount($task);
 } else if ($task = 24 | $task = 54 | $task = 65) {
     %slayer_count = calc(30 + random(30));
 } else {
     %slayer_count = calc(60 + random(60));
-}
-
-// Jagex Knowledge Base (May 2011, "Slayer Masters") amounts of the high masters.
-[proc,sumona_amount](int $task)(int)
-switch_int ($task) {
-    case 56 : return(calc(60 + random(30)));
-    case 26, 59 : return(calc(30 + random(30)));
-    case default : return(calc(120 + random(65)));
-}
-
-[proc,duradel_amount](int $task)(int)
-switch_int ($task) {
-    case 27, 59, 60, 72, 82, 83 : return(calc(40 + random(40)));
-    case 94 : return(calc(4 + random(4)));
-    case default : return(calc(130 + random(70)));
-}
-
-[proc,kuradal_amount](int $task)(int)
-switch_int ($task) {
-    case 41, 42, 46, 49 : return(calc(150 + random(100)));
-    case 30 : return(calc(190 + random(60)));
-    case 27, 72 : return(calc(40 + random(50)));
-    case 48 : return(calc(180 + random(70)));
-    case 25 : return(calc(120 + random(80)));
-    case 35 : return(calc(170 + random(70)));
-    case 16, 53 : return(calc(170 + random(80)));
-    case 29 : return(calc(150 + random(100)));
-    case 31 : return(calc(130 + random(90)));
-    case 59 : return(calc(60 + random(50)));
-    case 106 : return(calc(120 + random(50)));
-    case 94 : return(calc(4 + random(11)));
-    case 52 : return(calc(140 + random(80)));
-    case 91 : return(calc(150 + random(90)));
-    case 60 : return(calc(40 + random(60)));
-    case 83 : return(calc(50 + random(50)));
-    case 101 : return(calc(80 + random(30)));
-    case default : return(calc(170 + random(80)));
 }
 
 // Slayer levels: Slayer.wiki "Slayer assignment" (May 2011).
@@ -264,13 +171,6 @@ switch_int ($task) {
     case 36 : return(55);
     case 41 : return(60);
     case 49 : return(65);
-    case 72 : return(72);
-    case 95 : return(78);
-    case 52 : return(80);
-    case 91 : return(83);
-    case 89 : return(68);
-    case 93 : return(56);
-    case 42 : return(85);
     case default : return(1);
 }
 
@@ -278,9 +178,8 @@ switch_int ($task) {
 // given, or the player cannot do it. STAND-IN: weights are close range (no 2011 table).
 // Not given, since the monsters cannot be fought here: mogres, wall beasts, molanisks,
 // killerwatts, sea snakes, jungle horrors, brine rats, werewolves, warped tortoises (no crystal
-// chime), mutated zygomites (nothing turns the fungi into them), jungle, desert and ice
-// strykewyrms (nothing wakes the mounds), terror dogs (none spawned to attack), dark beasts and
-// scabarites (Mourning's End II and Dealing with Scabaras cannot be done yet).
+// chime), mutated zygomites (nothing turns the fungi into them), jungle strykewyrms (nothing
+// wakes the mounds).
 [proc,slayer_master_weight](int $master, int $task)(int)
 if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task)) {
     return(0);
@@ -288,44 +187,7 @@ if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task))
 if ($master = 1) {
     return(~mazchna_weight($task));
 }
-// The high masters' further requirements: the wiki's Slayer assignment rows (2011).
-if ($master >= 4) {
-    switch_int ($task) {
-        case 42 :
-            if (%priestperil < ^priestperil_complete) {
-                return(0);
-            }
-        case 48 :
-            if (%priestperil < ^priestperil_complete) {
-                return(0);
-            }
-        case 52 :
-            if (%priestperil < ^priestperil_complete & %surok_quest < ^surok_complete) {
-                return(0);
-            }
-        case 72 :
-            if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^false) {
-                return(0);
-            }
-        case 82 :
-            if (%fairy2_queencure_quest < ^fairytale2_complete) {
-                return(0);
-            }
-        case 83 :
-            if (%lunar_quest_main < ^lunar_diplomacy_complete) {
-                return(0);
-            }
-        case 89, 91 :
-            if (stat_base(agility) < 60 & stat_base(strength) < 60) {
-                return(0);
-            }
-        case 93 :
-            if (%pog_main < ^pog_complete) {
-                return(0);
-            }
-    }
-}
-if ($master >= 3) {
+if ($master = 3) {
     // Quest requirements: the fan wiki's 2026 list (a later source). Rum Deal and Lost City
     // are asked in full.
     switch_int ($task) {
@@ -358,12 +220,8 @@ switch_int ($task) {
             return(0);
         }
 }
-switch_int ($master) {
-    case 3 : return(~chaeldar_weight($task));
-    case 4 : return(~sumona_weight($task));
-    case 5 : return(~duradel_weight($task));
-    case 6 : return(~kuradal_weight($task));
-    case default :
+if ($master = 3) {
+    return(~chaeldar_weight($task));
 }
 return(~vannaka_weight($task));
 
@@ -390,39 +248,5 @@ switch_int ($task) {
     case 41, 43, 48, 80, 49, 46, 50, 36, 45 : return(15);
     case 25, 58, 35, 56, 69, 16, 70, 40, 53, 28, 32, 18 : return(10);
     case 38, 37, 39 : return(5);
-    case default : return(0);
-}
-
-// STAND-IN: close range (see the plan's task-odds.md); blue dragons are 5 of a range 5-8.
-[proc,sumona_weight](int $task)(int)
-switch_int ($task) {
-    case 41, 38, 43, 37, 80, 49, 45, 36 : return(15);
-    case 42, 95, 30, 48, 35, 56, 16, 46, 29, 31, 53, 52, 91, 89, 18 : return(10);
-    case 25, 26 : return(5);
-    case 59 : return(7);
-    case default : return(0);
-}
-
-// STAND-IN: close range (see the plan's task-odds.md); bloodvelds are 10 of a range 10-20.
-[proc,duradel_weight](int $task)(int)
-switch_int ($task) {
-    case 41, 30, 48, 35, 49, 16, 46, 29, 53, 52, 91, 88 : return(10);
-    case 42 : return(15);
-    case 95, 27, 31, 59, 93 : return(9);
-    case 82, 72, 83 : return(5);
-    case 94, 60 : return(7);
-    case default : return(0);
-}
-
-// STAND-IN: close range (see the plan's task-odds.md).
-[proc,kuradal_weight](int $task)(int)
-switch_int ($task) {
-    case 41, 30, 48, 35, 49, 16, 106, 52, 91, 31 : return(10);
-    case 42, 46 : return(12);
-    case 27, 53, 72, 83 : return(5);
-    case 25, 101 : return(7);
-    case 29 : return(11);
-    case 59, 60, 88 : return(9);
-    case 94 : return(8);
     case default : return(0);
 }
