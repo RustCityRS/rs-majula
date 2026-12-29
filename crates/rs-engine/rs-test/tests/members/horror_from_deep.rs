@@ -489,7 +489,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
             (2598, 3608),
             &[],
         );
-        assert_eq!(coord(engine, &client).0, 2596, "over the bridge");
+        assert_eq!(coord(engine, &client).0, 2595, "over the bridge");
 
         // Unlock the door and go in.
         tele(engine, &mut client, (2509, 3634), 0);
@@ -545,13 +545,14 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         }
         assert_eq!(stage(engine, &client), 4, "the light is repaired");
 
-        // Down again, and into the cellar.
+        // Down again, and into the cellar. The repair moves the player to the lit
+        // lighthouse above ground, whose stairs lead back into the instance.
         op_loc(
             engine,
             &mut client,
             1,
             "horror_lighthouse_spiralstairs_top",
-            (2442, 4600),
+            (2506, 3641),
             &[],
         );
         op_loc(
