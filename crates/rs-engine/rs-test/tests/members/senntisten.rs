@@ -17,8 +17,6 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const STARTED: i32 = 10;
-const TOLD_OF_NABANIK: i32 = 20;
-const GOT_CERTIFICATE: i32 = 30;
 const IN_TEMPLE: i32 = 50;
 const MISSIONS_GIVEN: i32 = 60;
 const ITEMS_HANDED: i32 = 65;
@@ -67,15 +65,6 @@ fn no_errors(engine: &mut Engine) {
 
 fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
-}
-
-fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    assert!(
-        walkable(x, level, z),
-        "({x}, {z}) on level {level} is walkable"
-    );
-    engine.harness_telejump(client.pid, x, level, z);
-    settle(engine, client, 3);
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
@@ -211,20 +200,6 @@ fn says(t: &Conversation, lines: &[&str]) {
             t.messages
         );
     }
-}
-
-fn tells(t: &Conversation, line: &str) {
-    assert!(
-        t.messages.iter().any(|m| m == line),
-        "289 has {line:?}; chat {:?} (texts {:?})",
-        t.messages,
-        t.texts
-    );
-}
-
-fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    (c.x(), c.z())
 }
 
 /// Ali the Wise starts the quest and sends the player to Dr Nabanik.

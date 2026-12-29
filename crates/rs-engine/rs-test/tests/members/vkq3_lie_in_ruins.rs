@@ -38,15 +38,6 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .set(v.g2(), VarValue::Int(value));
 }
 
-fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
-    let _ = engine.script_errors.take();
-    engine.harness_reset();
-    let mut client = engine.harness_login_returning(name).expect("login");
-    settle(engine, &mut client, 10);
-    set_var(engine, &client, "troll_love", stage);
-    client
-}
-
 fn no_errors(engine: &mut Engine) {
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "no script errors: {errors:?}");
@@ -54,15 +45,6 @@ fn no_errors(engine: &mut Engine) {
 
 fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
-}
-
-fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    assert!(
-        walkable(x, level, z),
-        "({x}, {z}) on level {level} is walkable"
-    );
-    engine.harness_telejump(client.pid, x, level, z);
-    settle(engine, client, 3);
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
@@ -163,17 +145,6 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
         engine.tick();
     }
     client.packets();
-}
-
-fn says(t: &Conversation, lines: &[&str]) {
-    for line in lines {
-        assert!(
-            t.said(line),
-            "289 has {line:?}; {:?} (chat {:?})",
-            t.texts,
-            t.messages
-        );
-    }
 }
 
 

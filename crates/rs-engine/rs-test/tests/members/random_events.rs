@@ -172,6 +172,7 @@ fn relog(engine: &mut Engine, pid: Pid, name: &str) -> HarnessClient {
     engine.harness_relog(pid, name).expect("relog")
 }
 
+#[cfg(rev = "647")]
 fn second_pinball_player(engine: &mut Engine, name: &str) -> HarnessClient {
     let mut client = engine.harness_login_returning(name).expect("login");
     engine

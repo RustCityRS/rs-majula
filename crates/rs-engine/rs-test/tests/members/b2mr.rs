@@ -132,7 +132,7 @@ fn holds(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
         .invs
         .get(&inv)
         .unwrap()
-        .total(id.into())
+        .total(id)
         > 0
 }
 
@@ -248,7 +248,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
             .invs
             .get_mut(&inv)
             .unwrap()
-            .set(0, lid.into(), 1);
+            .set(0, lid, 1);
         let garth = talk(engine, &mut client, "ardounge_wizard", &["Talk about Back to my Roots"]);
         expect(&garth, &["Ah, brilliant, I see you have completed a fine work of art."]);
         assert_eq!(stage(engine, &client), 35);

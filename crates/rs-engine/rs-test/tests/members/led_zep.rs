@@ -17,7 +17,6 @@ use std::sync::Mutex;
 static TURN: Mutex<()> = Mutex::new(());
 
 const AUGUSTE: u16 = 5049;
-const MAGIC: usize = 6;
 
 /// A player beside Auguste, with Imp Catcher at `stage` and `objs` carried.
 fn visitor(engine: &mut Engine, stage: i32, objs: &[&str]) -> (HarnessClient, Nid) {
@@ -112,7 +111,7 @@ fn auguste_rewards_the_flown_balloon() {
         let (mut client, nid) = visitor(engine, 35, &[]);
         let before: Vec<i32> = [CRAFTING, FARMING, WOODCUTTING, FIREMAKING]
             .iter()
-            .map(|&i| engine.harness_player(client.pid).unwrap().stats.xp[i] as i32)
+            .map(|&i| engine.harness_player(client.pid).unwrap().stats.xp[i])
             .collect();
         talk_to(&mut client, nid);
         let _ = converse(engine, &mut client, &[], 80);
@@ -136,7 +135,7 @@ fn auguste_rewards_the_flown_balloon() {
         .enumerate()
         {
             assert_eq!(
-                player.stats.xp[i] as i32 - before[k],
+                player.stats.xp[i] - before[k],
                 want,
                 "xp of stat {i}, in tenths"
             );

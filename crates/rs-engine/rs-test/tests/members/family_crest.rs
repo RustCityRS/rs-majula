@@ -91,13 +91,6 @@ fn talk(
     talk
 }
 
-/// Prod (`OPNPC1`) on a sheep, and what it shows. The sheep wanders while the player is
-fn npc_at(engine: &Engine, nid: Nid) -> Option<(u16, u16)> {
-    engine
-        .get_npc(nid)
-        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
-}
-
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
         "obj" => &engine.cache.objs.debugnames,
@@ -142,11 +135,6 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 
 fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
-}
-
-fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
-    (c.x(), c.z())
 }
 
 fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
@@ -195,21 +183,6 @@ fn tells(t: &Conversation, line: &str) {
     );
 }
 
-fn op_loc1(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    loc: &str,
-    (x, z): (u16, u16),
-) -> Conversation {
-    let loc = id(engine, "loc", loc);
-    let mut p = ClientPacket::new();
-    p.p2_alt1(z as i32)
-        .p2_alt1(loc.int())
-        .p1(0)
-        .p2_alt2(x as i32);
-    client.send(ClientProt::OpLoc1, &p.finish());
-    converse(engine, client, &[], 12)
-}
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();

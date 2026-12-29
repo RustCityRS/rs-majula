@@ -82,18 +82,6 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
     !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
 }
 
-fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
-    let o = id(engine, "obj", name);
-    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
-    engine
-        .harness_player(client.pid)
-        .unwrap()
-        .invs
-        .get(&inv)
-        .unwrap()
-        .total(o) as i32
-}
-
 /// Talks to a spawned npc from each walkable tile near it in turn, until one reaches it.
 fn talk_near(
     engine: &mut Engine,

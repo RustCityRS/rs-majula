@@ -219,7 +219,7 @@ fn present_holds_two_lamps_and_a_mouse_toy() {
         let mut client = login(engine, "tc_gift");
         give(engine, &client, 0, "twocats_present", 1);
         let o = id(engine, "obj", "twocats_present");
-        op_held1(&mut client, o.g2() as u16, 0);
+        op_held1(&mut client, o.g2(), 0);
         settle(engine, &mut client, 6);
         assert_eq!(held(engine, &client, "twocats_rewardlamp"), 2);
         assert_eq!(held(engine, &client, "twocats_mouse_toy"), 1);

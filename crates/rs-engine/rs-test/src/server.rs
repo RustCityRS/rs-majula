@@ -186,6 +186,7 @@ pub fn closes(packets: &[(u16, Vec<u8>)]) -> Vec<i32> {
 }
 
 /// Whether interface `sub` opened and the slot it opened in was closed in a later packet.
+#[cfg(all(since_647, before_742))]
 pub fn closed_after_opening(packets: &[(u16, Vec<u8>)], sub: u16) -> bool {
     packets.iter().enumerate().any(|(i, packet)| {
         sub_kinds(std::slice::from_ref(packet))

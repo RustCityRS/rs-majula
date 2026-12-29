@@ -80,7 +80,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
         .invs
         .get(&inv)
         .unwrap()
-        .total(obj(engine, name)) as u32
+        .total(obj(engine, name))
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {

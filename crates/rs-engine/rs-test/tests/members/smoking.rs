@@ -118,18 +118,6 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
         & 0xff
 }
 
-fn carried(engine: &Engine, client: &HarnessClient, obj: &str) -> i64 {
-    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-    let id = engine.cache.objs.get_by_debugname(obj).unwrap().id;
-    engine
-        .harness_player(client.pid)
-        .unwrap()
-        .invs
-        .get(&inv)
-        .unwrap()
-        .total(id) as i64
-}
-
 
 #[test]
 fn sumona_starts_the_quest() {
