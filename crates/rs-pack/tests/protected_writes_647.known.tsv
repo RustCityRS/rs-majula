@@ -1,0 +1,11 @@
+# Places protected_writes_647 reports that stay for now: the script, the line, and why.
+# Remove a row when the test says that it no longer applies.
+[if_button1,questlist_v4:quests]	case ^questlist_unstable : @questlist_unstable;	no fault: the label writes only when its own p_finduid gave access, which it keeps in $access
+[queue,death_respawn]	~player_death_lose_items;	no fault: the second player is used only with $pvp true, and this call passes false
+[debugproc,huntall_primary]	mes("Hunt found player: <displayname> at distance <tostring(distance(coord, .coord))>")	a staff debug command that measures to a second player it does not have; no player reaches it
+[ai_queue4,elid_golem_black]	[ai_queue4,elid_golem_black] @elid_golem_gone;	nothing queues 4 on the golems, so it never runs; the golems' leaving is still to build
+[ai_queue4,elid_golem_white]	[ai_queue4,elid_golem_white] @elid_golem_gone;	nothing queues 4 on the golems, so it never runs; the golems' leaving is still to build
+[ai_queue4,elid_golem_grey]	[ai_queue4,elid_golem_grey] @elid_golem_gone;	nothing queues 4 on the golems, so it never runs; the golems' leaving is still to build
+[ai_queue3,ics_little_het]	~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");	fixed on feat/647-icthlarins_little_helper-finish (queue ics_guardian_down); remove with it
+[ai_queue3,hauntedmine_boss_ghost]	if (%hauntedmine = ^hauntedmine_started) {	fixed by PR #449 (queue hauntedmine_boss_death); remove with it
+[ai_queue3,hauntedmine_boss_ghost]	%hauntedmine = ^hauntedmine_boss_dead;	fixed by PR #449 (queue hauntedmine_boss_death); remove with it
