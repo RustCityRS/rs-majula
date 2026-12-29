@@ -331,7 +331,7 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
         assert!(!first.said("wish"), "{:?}", first.texts);
         assert_eq!(xp(engine, &client) - before, 70000);
         assert_eq!(total(engine, &client, "contact_lantern"), 1, "one wish left");
-        let summoning = |engine: &mut Engine, client: &HarnessClient, level: u8| {
+        let summoning = |engine: &mut Engine, client: &HarnessClient, level: u16| {
             let p = engine.harness_player_mut(client.pid).unwrap();
             p.stats.base_levels[23] = level;
             p.stats.levels[23] = level;
