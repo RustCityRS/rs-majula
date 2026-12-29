@@ -1,0 +1,96 @@
+// The Abyss's creatures. What each drops and how often in words: 2011 wiki
+// "Abyssal leech" (rev 4290049), "Abyssal guardian" (rev 4299915), "Abyssal
+// walker" (rev 4290777). STAND-IN: the odds in 512 behind those words
+// (uncommon 16, rare 4, very rare 1) and one roll per kill.
+
+[ai_queue3,abyssal_leech]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+def_int $random = random(512);
+if ($random < 16) obj_add(npc_coord, air_talisman, 1, ^lootdrop_duration);
+else if ($random < 32) obj_add(npc_coord, water_talisman, 1, ^lootdrop_duration);
+else if ($random < 48) obj_add(npc_coord, earth_talisman, 1, ^lootdrop_duration);
+else if ($random < 64) obj_add(npc_coord, fire_talisman, 1, ^lootdrop_duration);
+else if ($random < 80) obj_add(npc_coord, cosmic_talisman, 1, ^lootdrop_duration);
+else if ($random < 96) obj_add(npc_coord, chaos_talisman, 1, ^lootdrop_duration);
+else if ($random < 100) obj_add(npc_coord, nature_talisman, 1, ^lootdrop_duration);
+else if ($random < 104) obj_add(npc_coord, law_talisman, 1, ^lootdrop_duration);
+else if ($random < 105) obj_add(npc_coord, elemental_talisman, 1, ^lootdrop_duration);
+else if ($random < 121) obj_add(npc_coord, magic_emerald_necklace, 1, ^lootdrop_duration);
+else if ($random < 125) ~abyss_drop_pouch;
+else if ($random < 141) obj_add(npc_coord, cert_blankrune_high, ~abyss_essence_count, ^lootdrop_duration);
+
+[ai_queue3,abyssal_pyramid]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+def_int $random = random(512);
+if ($random < 16) obj_add(npc_coord, air_talisman, 1, ^lootdrop_duration);
+else if ($random < 32) obj_add(npc_coord, mind_talisman, 1, ^lootdrop_duration);
+else if ($random < 48) obj_add(npc_coord, water_talisman, 1, ^lootdrop_duration);
+else if ($random < 64) obj_add(npc_coord, earth_talisman, 1, ^lootdrop_duration);
+else if ($random < 80) obj_add(npc_coord, fire_talisman, 1, ^lootdrop_duration);
+else if ($random < 96) obj_add(npc_coord, body_talisman, 1, ^lootdrop_duration);
+else if ($random < 112) obj_add(npc_coord, cosmic_talisman, 1, ^lootdrop_duration);
+else if ($random < 128) obj_add(npc_coord, chaos_talisman, 1, ^lootdrop_duration);
+else if ($random < 132) obj_add(npc_coord, nature_talisman, 1, ^lootdrop_duration);
+else if ($random < 136) obj_add(npc_coord, law_talisman, 1, ^lootdrop_duration);
+else if ($random < 137) obj_add(npc_coord, elemental_talisman, 1, ^lootdrop_duration);
+else if ($random < 153) obj_add(npc_coord, magic_emerald_necklace, 1, ^lootdrop_duration);
+else if ($random < 169) ~abyss_drop_pouch;
+else if ($random < 185) obj_add(npc_coord, blankrune_high, 1, ^lootdrop_duration);
+else if ($random < 201) obj_add(npc_coord, cert_blankrune_high, ~abyss_essence_count, ^lootdrop_duration);
+
+[ai_queue3,abyssal_walker]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+def_int $random = random(512);
+if ($random < 16) obj_add(npc_coord, air_talisman, 1, ^lootdrop_duration);
+else if ($random < 32) obj_add(npc_coord, water_talisman, 1, ^lootdrop_duration);
+else if ($random < 48) obj_add(npc_coord, earth_talisman, 1, ^lootdrop_duration);
+else if ($random < 64) obj_add(npc_coord, fire_talisman, 1, ^lootdrop_duration);
+else if ($random < 80) obj_add(npc_coord, mind_talisman, 1, ^lootdrop_duration);
+else if ($random < 96) obj_add(npc_coord, cosmic_talisman, 1, ^lootdrop_duration);
+else if ($random < 112) obj_add(npc_coord, chaos_talisman, 1, ^lootdrop_duration);
+else if ($random < 128) obj_add(npc_coord, body_talisman, 1, ^lootdrop_duration);
+else if ($random < 132) obj_add(npc_coord, nature_talisman, 1, ^lootdrop_duration);
+else if ($random < 136) obj_add(npc_coord, law_talisman, 1, ^lootdrop_duration);
+else if ($random < 140) obj_add(npc_coord, elemental_talisman, 1, ^lootdrop_duration);
+else if ($random < 156) obj_add(npc_coord, magic_emerald_necklace, 1, ^lootdrop_duration);
+else if ($random < 172) ~abyss_drop_pouch;
+else if ($random < 188) obj_add(npc_coord, blankrune_high, 1, ^lootdrop_duration);
+else if ($random < 204) obj_add(npc_coord, cert_blankrune_high, ~abyss_essence_count, ^lootdrop_duration);
+else if ($random < 220) obj_add(npc_coord, plain_pizza, 1, ^lootdrop_duration);
+
+// Noted pure essence comes 1, 5, 10 or 25 at a time (wiki).
+[proc,abyss_essence_count]()(int)
+switch_int (random(4)) {
+    case 0 : return (1);
+    case 1 : return (5);
+    case 2 : return (10);
+    case default : return (25);
+}
+
+// Pouches drop in size order, the next the player lacks (2011 wiki "Abyss").
+[proc,abyss_drop_pouch]
+if (~obj_gettotal(rcu_pouch_small) = 0) {
+    ~pouch_reset(0); // a death takes a pouch with what was in it
+    obj_add(npc_coord, rcu_pouch_small, 1, ^lootdrop_duration);
+} else if (~obj_gettotal(rcu_pouch_medium) = 0 & ~obj_gettotal(rcu_pouch_medium_degrade) = 0) {
+    ~pouch_reset(1); // a death takes a pouch with what was in it
+    obj_add(npc_coord, rcu_pouch_medium, 1, ^lootdrop_duration);
+} else if (~obj_gettotal(rcu_pouch_large) = 0 & ~obj_gettotal(rcu_pouch_large_degrade) = 0) {
+    ~pouch_reset(2); // a death takes a pouch with what was in it
+    obj_add(npc_coord, rcu_pouch_large, 1, ^lootdrop_duration);
+} else if (~obj_gettotal(rcu_pouch_giant) = 0 & ~obj_gettotal(rcu_pouch_giant_degrade) = 0) {
+    ~pouch_reset(3); // a death takes a pouch with what was in it
+    obj_add(npc_coord, rcu_pouch_giant, 1, ^lootdrop_duration);
+}

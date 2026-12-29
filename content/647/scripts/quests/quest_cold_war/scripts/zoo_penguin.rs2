@@ -1,0 +1,101 @@
+// The Ardougne Zoo penguin in the cage (C: npc peng_zoo, 5445), for the player in the suit.
+// Lines: W = wiki oldid 6552410 (13 Nov 2012), "Prattle with a Penguin" and "Back to the Zoo".
+// No source found: what he says to a player who is not in the suit, and a finished greeting
+// continuing the talk by itself (it needs a second click here: the wiki shows no click).
+
+[opnpc1,peng_zoo]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_to_zoo) {
+    // No source found: a player outside the quest talking to the penguin.
+    ~chatnpc("<p,neutral>Squawk.");
+    return;
+}
+if (~cold_war_suited = false) {
+    // No source found: the player's line (the transcript has the suited talk only).
+    ~chatplayer("<p,neutral>I should put on the penguin suit before I talk to him.");
+    return;
+}
+if (%peng_emote_1 = 0) {
+    ~chatplayer("<p,neutral>Squack! Quack, quackity squack, squee.");
+    ~chatnpc("<p,neutral>... What do you think you are doing?");
+    ~chatplayer("<p,neutral>I'm, uh, speaking penguin, I think. WAIT. How come you can speak in the common tongue? You're a penguin!");
+    ~chatnpc("<p,neutral>...So are you. And you are speaking in the common tongue. So, what is your point?");
+    ~chatplayer("<p,neutral>Oh, right. Yes, of course! Uh, I was just, uh, testing you. Making sure you're on your toes, claws, whatever.");
+}
+if (~cold_war_greeted = false) {
+    ~chatnpc("<p,neutral>Operatives must not speak without giving the proper greeting. You have not given the proper greeting and until you do I have nothing more to say.");
+    ~chatplayer("<p,neutral>I better try and get this greeting right.");
+    return;
+}
+%peng_emote_chat = 0;
+switch_int (%peng_quest) {
+    case ^cold_war_to_zoo : @cold_war_zoo_report;
+    case ^cold_war_to_lumbridge : ~chatnpc("<p,neutral>Yes, comrade? Don't you have a report to take to Lumbridge?");
+    case ^cold_war_phrase : @cold_war_zoo_phrase;
+    case default : ~chatnpc("<p,neutral>Yes, comrade?");
+}
+
+// 2011's: W "Prattle with a Penguin".
+[label,cold_war_zoo_report]
+~chatnpc("<p,neutral>Welcome, comrade. Now we may speak properly. What news do you bring? Have you made progress with the main directive?");
+~chatplayer("<p,neutral>Uh, the main directive? Yeah... sure, I made progress with it. It was... easy?");
+~chatnpc("<p,neutral>It was easy?! It was easy to learn how to FLY?");
+~chatplayer("<p,neutral>Uh, yeah. I just kind of jumped off a hill and flapped a lot.");
+~chatnpc("<p,neutral>You flapped a lot? I didn't think we could fly like other birds. This is very amazing. I will make note of it in my mission report.");
+~chatplayer("<p,neutral>Why is this so important? I mean, we're good swimmers, who cares if we can't fly?");
+~chatnpc("<p,neutral>Who cares? It's the entire reason we are in this wretched cage! We need to learn the secret to flight, and the best way is to get these gullible humans to reveal it to us unwittingly. Blast them and their thumbs.");
+~chatplayer("<p,neutral>You sound kind of bitter.");
+~chatnpc("<p,neutral>Yes, I am. I'm tired of observing these humans and being gawked at by nasty little children. I miss the fresh codfish of our motherland.");
+~chatplayer("<p,neutral>Anything I can do?");
+~chatnpc("<p,neutral>You could take my mission report back to the outpost for me. I don't want to risk breaking out and blowing our cover. You should check in with the operatives in Lumbridge before you head to the outpost. They might have some news for you to take as well.");
+if (inv_total(inv, peng_report_1) = 0) {
+    inv_add(inv, peng_report_1, 1);
+}
+~cold_war_set_progress(^cold_war_to_lumbridge);
+
+// 2011's: W "Back to the Zoo": the phrase, for a raw cod. The Ring of Charos that the spec lists
+// has no line in the transcript (For Tyler).
+[label,cold_war_zoo_phrase]
+~chatnpc("<p,neutral>Yes, comrade?");
+def_int $option = ~p_choice3("The penguins in Lumbridge refuse to talk to me. They keep demanding a secret phrase.", 1, "Where is the outpost?", 2, "Never mind.", 3);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Where is the outpost?");
+    // No source found: his reply (the transcript has only the option).
+    ~chatnpc("<p,neutral>You do not know the way to our own outpost, comrade? The operatives in Lumbridge will tell you.");
+    return;
+}
+if ($option = 3) {
+    return;
+}
+~chatplayer("<p,neutral>The penguins in Lumbridge refuse to talk to me. They keep demanding a secret phrase.");
+~chatnpc("<p,neutral>So, tell them the phrase. It's not exactly hard to remember. Pescaling Pax has a strange sense of humour.");
+~chatplayer("<p,neutral>Pesca-what?");
+~chatnpc("<p,neutral>Pescaling Pax. The Pescallion's son. Well, one of them. He's in charge of research and development at our headquarters.");
+~chatplayer("<p,neutral>Oh, where all of the penguins... I mean us... live?");
+~chatnpc("<p,neutral>Comrade! You really do have a funny sense of humour. No, our people live in the great city of Palingrad, of course. Ah, home, I miss it.");
+~chatplayer("<p,neutral>You sound pretty homesick. Can't you go and visit Palingrad?");
+~chatnpc("<p,neutral>If only. The Pescallion has declared that until we have finished our research of the southern species and have developed our great plan, we may not return. So I am stuck here observing humans.");
+~chatplayer("<p,neutral>Gee, I sure would like to get back, too. If only you'd tell me the phrase, so I could get the other mission report and move on.");
+~chatnpc("<p,neutral>How do you not know the phrase, comrade?");
+def_int $why = ~p_choice3("Uh, I forgot what the phrase was.", 1, "I must have left the outpost before they gave out the phrase.", 2, "Is it Rumpelstiltskin?", 3);
+if ($why ! 1) {
+    // No source found: his answer to the other two excuses (the transcript lists them only).
+    ~chatnpc("<p,neutral>That is not the phrase, comrade.");
+    return;
+}
+~chatplayer("<p,neutral>Uh, I forgot what the phrase was.");
+~chatnpc("<p,neutral>That was very careless of you, comrade. But it is your problem, not mine.");
+~chatplayer("<p,neutral>I need that phrase! Isn't there anything you can do?");
+if (inv_total(inv, raw_cod) = 0) {
+    // No source found: what he says when the player has no cod.
+    ~chatnpc("<p,neutral>I might be willing to exchange information for some raw cod, comrade.");
+    return;
+}
+~chatnpc("<p,neutral>I see you have some raw cod with you, comrade. I might be willing to exchange information for it, if you are willing.");
+if (~p_choice2("Sure!", 1, "Hmm, no I'll hang on to it.", 2) = 2) {
+    ~chatplayer("<p,neutral>Hmm, no I'll hang on to it.");
+    return;
+}
+~chatplayer("<p,neutral>Sure!");
+inv_del(inv, raw_cod, 1);
+~chatnpc("<p,neutral>Thank you comrade. This is like a taste of the motherland. The phrase is 'Do not trust the walrus.'");
+~cold_war_set_progress(^cold_war_fred);

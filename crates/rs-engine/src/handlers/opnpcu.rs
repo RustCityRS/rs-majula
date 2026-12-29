@@ -1,19 +1,19 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::handlers::ClientGameHandler;
 use crate::handlers::op_common::{
     HeldCheck, action_target, check_held, members_blocked, npc_target_ok, use_component_ok,
 };
 use crate::watch::{Target, Using};
 use rs_entity::InteractionTarget;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::opnpcu::OpNpcU;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for OpNpcU {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let com = self.com.into();

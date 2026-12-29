@@ -93,6 +93,10 @@ const NOT_THE_BASE_S: &[(&str, &str, &str)] = &[
     // God Wars ogres a plain Attack (op2), so that rule is not theirs.
     ("godwars_ancient_ogre2", "opnpc2", "not a training-camp ogre"),
     ("godwars_ancient_ogre3", "opnpc2", "not a training-camp ogre"),
+    // The scorpion's own death script is Between a Rock...'s, for the page the
+    // Dwarven Mine's scorpions carry.
+    ("sos_pest_scorpion", "ai_queue3", "carries no page of Rolad's book"),
+    ("sos_pest_scorpion2", "ai_queue3", "carries no page of Rolad's book"),
 ];
 
 /// A pack registry (the rev's `pack/<kind>.pack`): name to id.

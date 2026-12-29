@@ -18,7 +18,7 @@ use rs_protocol::LoginResponse;
 use rs_protocol::js5::Js5Cache;
 #[cfg(since_244)]
 use rs_protocol::js5::{Js5Group, Js5Response};
-#[cfg(all(since_647, before_742))]
+#[cfg(all(since_592, before_742))]
 use rs_protocol::login::ACCOUNT_SERVICE_MAX_PAYLOAD;
 #[cfg(all(since_530, before_742))]
 use rs_protocol::login::ACCOUNT_SERVICE_OFFLINE;
@@ -55,19 +55,27 @@ pub enum HandshakeType {
     Reconnect = 18,
     #[cfg(since_647)]
     LobbyLogin = 19,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     CreateAccount = 36,
-    #[cfg(all(since_647, before_742))]
+    #[cfg(all(since_592, before_742))]
     CreateAccount = 22,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "592")]
+    CheckName = 21,
+    #[cfg(rev = "530")]
     CheckName = 186,
     #[cfg(all(since_647, before_742))]
     CheckName = 28,
-    #[cfg(all(since_530, before_647))]
-    Unknown147 = 147,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "592")]
+    CheckDateOfBirth = 20,
+    #[cfg(rev = "530")]
+    CheckDateOfBirth = 147,
+    #[cfg(rev = "592")]
+    WorldSelect = 24,
+    #[cfg(rev = "530")]
     WorldSelect = 210,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "592")]
+    WorldList = 23,
+    #[cfg(rev = "530")]
     WorldList = 255,
 }
 
@@ -288,7 +296,9 @@ pub async fn handshake(mut client: Socket) -> anyhow::Result<()> {
                 .await;
             }
             #[cfg(all(since_530, before_647))]
-            HandshakeType::CreateAccount | HandshakeType::CheckName | HandshakeType::Unknown147 => {
+            HandshakeType::CreateAccount
+            | HandshakeType::CheckName
+            | HandshakeType::CheckDateOfBirth => {
                 break refuse_account_service(&mut client, kind).await;
             }
             #[cfg(all(since_647, before_742))]
@@ -488,8 +498,12 @@ async fn refuse_account_service(
         HandshakeType::CheckName => {
             timeout(HANDSHAKE_TIMEOUT, client.read_exact(8)).await??;
         }
-        HandshakeType::Unknown147 => {
+        HandshakeType::CheckDateOfBirth => {
             timeout(HANDSHAKE_TIMEOUT, client.read_exact(6)).await??;
+        }
+        #[cfg(rev = "592")]
+        HandshakeType::CreateAccount => {
+            read_login_block(client, ACCOUNT_SERVICE_MAX_PAYLOAD).await?;
         }
         _ => skip_service_block(client).await?,
     }

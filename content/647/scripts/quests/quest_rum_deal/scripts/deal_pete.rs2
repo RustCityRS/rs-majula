@@ -1,0 +1,104 @@
+// Pirate Pete, on the dock due north of Port Phasmatys (2011 wiki: "a dock due north of Port
+// Phasmatys"; map spawn 0_57_55_32_17): the quest's start.
+// 2011's: dialogue from the wiki's transcript of the quest ("The Rise of The Usurper and the Dark
+// Demon of Evil, Barrelor the Destroyer", "Or Not").
+// No source found: any chathead expression; every line uses the neutral one.
+[opnpc1,deal_pete]
+if (%rum_deal_quest = ^rum_deal_complete) {
+    @deal_pete_after;
+}
+if (%rum_deal_quest ! ^rum_deal_not_started) {
+    // No source found: what he says to a player who has begun the quest (he is on the island).
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello there!");
+~chatnpc("<p,neutral>Mornin'. Hey...you're an adventurer, right?");
+~chatplayer("<p,neutral>Yes I am! Got any quests for me?");
+~chatnpc("<p,neutral>Yeah, I do, as a matter of fact! [Ahem.] I am a poor, dispossessed nobleman, forced by circumstance to lurk in the middle of nowhere, soliciting help from passers-by. You see, my fiendish half-brother has seized my estates and forced me into exile. The simple lemon farmers suffer under his tyrannous yoke, and only a brave adventurer can lift his iron boot from the neck of the poor. To reclaim my lands, I will need to have my family sword returned to me so that I may present it as proof of my rulership. Will you help me find my family sword?");
+def_int $c = ~p_choice2("Yes! Your uncorroborated sob story has touched my heart. When do we set off?", 1, "No.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>No.");
+    return;
+}
+// No source found: the requirements are not checked in dialogue; a player without them is not
+// stopped (the quest list shows them).
+~chatplayer("<p,neutral>Yes! Your uncorroborated sob story has touched my heart. When do we set off?");
+~chatnpc("<p,neutral>You'll help! Wonderful! But, alas, my half brother has a powerful ally, the mighty demon... Err... Err...Barrelor! Yes, the mighty, fearsome, tall, deadly, oaken, round demon Barrelor the Destroyer.");
+~chatplayer("<p,neutral>Barrelor?");
+~chatnpc("<p,neutral>That's what I said! Barrelor is an awesome opponent, and to reclaim my family sword you will need to defeat him, for he guards it within the deadly Trapped Pit of Barrelor. Wanna give it a shot?");
+$c = ~p_choice2("Of course, I fear no demon!", 1, "Not a chance, this sounds too dangerous.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Not a chance, this sounds too dangerous.");
+    return;
+}
+~chatplayer("<p,neutral>Of course, I fear no demon!");
+~chatnpc("<p,neutral>Atta <text_gender("boy", "girl")>! When I am reinstated in my rightful place, I will not be a very wealthy man, as my half-brother has squandered my family fortune. However, I will gladly give you every bent penny of what is left, and starve in the gutter with my many, many adorable children, if you say you will help me.");
+$c = ~p_choice2("Nonsense! Keep the money! I will dispose of this evil half-brother of yours and leave you what little money is left to feed your family.", 1, "Great, I'll take the cash in used coins please.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Great, I'll take the cash in used coins please.");
+    return;
+}
+~chatplayer("<p,neutral>Nonsense! Keep the money! I will dispose of this evil half-brother of yours and leave you what little money is left to feed your family.");
+~chatnpc("<p,neutral>Wonderful! Just pick up your diversion and we'll leave!");
+~chatplayer("<p,neutral>What diversion?");
+~chatplayer("<p,neutral>Ow!");
+@deal_pete_knockout;
+
+// "Ow!": Pete knocks the player out and rows them to the island.
+// No source found: the fade's length, the animation, the arrival tile (the tile beside Braindeath
+// is used) and Pete's rowing, which no source describes beyond "smacked them with a bottle and
+// rowed them over".
+[label,deal_pete_knockout]
+~fade_out;
+p_delay(3);
+p_telejump(^deal_island_arrival);
+~deal_set_progress(^rum_deal_started);
+// The scene the transcript calls "Or Not", overheard as the player lies unconscious.
+~deal_bd("<p,neutral>Arr... 'Tis lookin' bleak...");
+~deal_pete_say("<p,neutral>Cap'n!");
+~deal_pete_say("<p,neutral>Good news Cap'n! I found us a hero down by the docks!");
+~deal_bd("<p,neutral>Be they heroic, brave and true?");
+~deal_pete_say("<p,neutral>Aye! They also be gullible, tied up and unconscious! They were willing to help out some random stranger with a good enough sob story, so I smacked them with a bottle and rowed them over.");
+~deal_bd("<p,neutral>Brilliant! The island's location will remain a secret! Bring 'em here and wake 'em up. We may make it through this yet...");
+~fade_in;
+@deal_bd_wake;
+
+// 2011's: the wiki transcript's post-quest Pirate Pete (2015 revision of the page; "[Missing more
+// of these]" marks lines the wiki lacks).
+// No source found: the Port Phasmatys lift's teleport tile and the lines the wiki lacks, so
+// the lift stops at the Magical Teleporting Bottle's lines.
+[label,deal_pete_after]
+~chatplayer("<p,neutral>Do I know you?");
+~chatnpc("<p,neutral>Yes, you owe me some money. Want a lift to Port Phasmatys?");
+def_int $c = ~p_choice4("Okay!", 1, "Not now. I'm getting an awful headache talking to you. Any idea why?", 2, "Why do I get a headache every time I see you?", 3, "Are you any relation to Party Pete?", 4);
+if ($c = 1) {
+    ~chatplayer("<p,neutral>Okay!");
+    ~chatnpc("<p,neutral>All right. I'll need to use my Magical Teleporting Bottle.");
+    ~chatplayer("<p,neutral>Magical Teleporting Bottle?");
+    ~chatnpc("<p,neutral>Yes. Just turn around three times, then clap your hands and say the place you want to go.");
+    ~chatplayer("<p,neutral>This I have to see. Oh well, here goes. One... Ow!");
+    ~chatplayer("<p,neutral>Ooooh... my head...");
+    ~chatnpc("<p,neutral>Are you ok? You, err... slipped and fell down some stairs.");
+    ~chatplayer("<p,neutral>Wow... I'm lucky I wasn't seriously hurt!");
+} else if ($c = 2) {
+    ~chatplayer("<p,neutral>Not now. I'm getting an awful headache talking to you. Any idea why?");
+    ~chatnpc("<p,neutral>No idea whatsoever.");
+} else if ($c = 3) {
+    ~chatplayer("<p,neutral>Why do I get a headache every time I see you?");
+    ~chatnpc("<p,neutral>Well, it's possibly the weight of all of your expensive items giving you a sore back. As a doctor I can tell you that sometimes a bad back can manifest as a headache.");
+    ~chatplayer("<p,neutral>You're a doctor?");
+    ~chatnpc("<p,neutral>I'm on a break. Regardless, I can tell you that if you hand me your most expensive items, then the pain will disappear. CoughonceyouturnaroundagainCough!");
+    ~chatplayer("<p,neutral>What was that last bit?");
+    ~chatnpc("<p,neutral>Nothing.");
+} else {
+    ~chatplayer("<p,neutral>Are you any relation to Party Pete?");
+    ~chatnpc("<p,neutral>Yes I am, he's my cousin.");
+    ~chatplayer("<p,neutral>Well, you don't sound too happy about it. What happened?");
+    ~chatnpc("<p,neutral>Well, I arranged with all my friends to have a party at his place. But then I humiliated myself by trying to dance with the knights. All of them collapsed on me in a horrific, jangling pile. I tried to salvage the night by having all the balloons come down...");
+    ~chatplayer("<p,neutral>So what happened?");
+    ~chatnpc("<p,neutral>I didn't know that someone had swapped the balloons with cannonballs! The casualties were horrific... That was the worst fifth birthday party in the history of the world.");
+    ~chatplayer("<p,neutral>I'm sure it wasn't that bad.");
+    ~chatnpc("<p,neutral>Not according to the Official History of RuneScape! Every edition... the pictures bring it all back...");
+    ~chatplayer("<p,neutral>Ouch...");
+}

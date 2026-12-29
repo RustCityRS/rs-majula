@@ -95,9 +95,9 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         archive::SYNTH,
         archive::VORBIS,
         archive::JINGLES,
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         archive::CLIENTSCRIPT,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         archive::DEFAULTS,
     ] {
         report.record(
@@ -263,12 +263,12 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("mesanim", "mesanim", archive::CONFIG_GROUP_MESANIM),
         ("vars", "varworld", archive::CONFIG_GROUP_VARS),
         ("varn", "varnpc", archive::CONFIG_GROUP_VARN),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("dbtable", "dbtable", archive::CONFIG_GROUP_DBTABLE),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("dbrow", "dbrow", archive::CONFIG_GROUP_DBROW),
         ("bas", "bas", archive::CONFIG_GROUP_BAS),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("cursor", "cursor", archive::CONFIG_GROUP_CURSOR),
         #[cfg(since_647)]
         ("hitmark", "hitmark", archive::CONFIG_GROUP_HITMARK),
@@ -278,10 +278,10 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("headbar", "headbar", archive::CONFIG_GROUP_HEADBAR),
         #[cfg(since_647)]
         ("light", "light", archive::CONFIG_GROUP_LIGHT),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("mel", placeholder_prefix("mel"), archive::CONFIG_GROUP_MEL),
         ("msi", "msi", archive::CONFIG_GROUP_MSI),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("quest", "quest", archive::CONFIG_GROUP_QUEST),
         (
             "varc",
@@ -291,11 +291,11 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         ("area", "area", archive::CONFIG_GROUP_AREA),
         ("varobj", "varobject", archive::CONFIG_GROUP_VAROBJ),
         ("varnbit", "varnpcbit", archive::CONFIG_GROUP_VARNBIT),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("config37", "config37", 37),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("config38", "config38", 38),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("config39", "config39", 39),
         #[cfg(since_647)]
         ("controller", "controller", archive::CONFIG_GROUP_CONTROLLER),
@@ -343,7 +343,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
         );
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     report.record(
         "billboard",
         generate_auto_pack_named(
@@ -357,7 +357,7 @@ pub fn discover_symbols(cache_dir: &Path, pack_dir: &Path, force: bool) -> Resul
             force,
         )?,
     );
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     for (name, group) in [("particleemitter", 0), ("particleeffector", 1)] {
         report.record(
             name,

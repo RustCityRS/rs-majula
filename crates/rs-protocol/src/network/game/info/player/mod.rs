@@ -5,11 +5,11 @@ pub mod damage;
 pub mod exactmove;
 pub mod face_coord;
 pub mod face_entity;
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 pub mod model_anims;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod move_speed;
 pub mod say;
 pub mod spotanim;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod temp_move_speed;

@@ -4,7 +4,7 @@ use rs_entity::{InteractionTarget, Loc, Obj};
 use rs_grid::CoordGrid;
 use rs_inv::Inventory;
 use rs_pack::cache::r#if::IfType;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_pack::types::IfButtonType;
 #[cfg(since_530)]
 use rs_pack::types::IfEvents;
@@ -25,11 +25,11 @@ pub mod action_target {
     pub const NPC: u16 = 0x2;
     pub const LOC: u16 = 0x4;
     pub const PLAYER: u16 = 0x8;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub const HELD: u16 = 0x10;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub const HELD: u16 = 0x20;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     pub const COMPONENT: u16 = 0x20;
     #[cfg(since_530)]
     pub const COORD: u16 = 0x40;
@@ -133,9 +133,9 @@ pub fn closed_by_client(active: &ActivePlayer, com: ComId) -> bool {
 #[cfg(since_530)]
 pub fn component_events(active: &ActivePlayer, com: ComId, slot: u16) -> Option<IfEvents> {
     let interface = component(active, com).ok()?;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     let events = interface.active_properties | if1_events(interface);
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let events = interface.active_properties;
     active
         .player
@@ -148,7 +148,7 @@ pub fn component_events(active: &ActivePlayer, com: ComId, slot: u16) -> Option<
 /// (`aj.E`), as far as the checks here read them: its spell targets, the
 /// targetable bit of a normal, toggle or select button, and the pause bit of
 /// a pause button. An if3 component has none of these fields.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 fn if1_events(interface: &IfType) -> u32 {
     let targetable = matches!(
         interface.button_type,
@@ -259,12 +259,12 @@ pub fn loc_target(coord: CoordGrid, loc: &Loc) -> InteractionTarget {
 ///
 /// `true` if the component exists, is flagged usable, and is currently visible
 /// to the player; `false` otherwise (a bad or lagging client).
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub fn use_component_ok(active: &ActivePlayer, com: ComId, _: u16, _: u16) -> bool {
     component(active, com).is_ok_and(|interface| interface.usable)
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub fn use_component_ok(active: &ActivePlayer, com: ComId, slot: u16, target: u16) -> bool {
     component_events(active, com, slot).is_some_and(|events| events.allows_target(target))
 }
@@ -298,7 +298,7 @@ pub fn held_component_ok(active: &ActivePlayer, com: ComId, slot: u16) -> bool {
     }
     // The 530 client aims at an obj in an if1 inventory whose objs have ops,
     // or at an if3 component that takes targets.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(rev = "530")]
     {
         match component(active, com) {
             Ok(interface) if interface.iop.is_some() => interface.operable,
@@ -306,7 +306,7 @@ pub fn held_component_ok(active: &ActivePlayer, com: ComId, slot: u16) -> bool {
             Err(_) => false,
         }
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     {
         component_events(active, com, slot).is_some_and(IfEvents::is_targetable)
     }
@@ -411,7 +411,7 @@ pub fn other_inv(active: &ActivePlayer, com: ComId) -> Option<&'static Inventory
 
 /// The obj at `slot` of the inventory transmitted to `com`, the player's own
 /// or another's, which the 530 client's if3 buttons leave out; null for none.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 pub fn obj_at(active: &mut ActivePlayer, com: ComId, slot: u16) -> TypeId {
     let item = match transmitted_inv(active, com) {
         Some(id) => inventory(active, id).and_then(|inv| inv.get(slot)),

@@ -17,6 +17,8 @@ if (last_useitem = newbielogs) { // tutorial logs (newbielogs); distinct from re
     @tut_light_logs_inv(last_useslot);
 } else if(oc_param(last_useitem, unlit_arrow) = ^true) { // might not work on every fire?
     @light_firearrow(last_useitem);
+} else if(last_useitem = bullseye_lantern_unlit_lunar_quest) { // Lunar Diplomacy's lantern: no product param
+    @lunar_light_lantern;
 } else switch_category(oc_category(last_useitem)) {
     case category_22 : @light_logs_inv(last_useslot);
     case light_source_unlit : @ignite_light_source(last_useitem);
@@ -25,6 +27,11 @@ if (last_useitem = newbielogs) { // tutorial logs (newbielogs); distinct from re
 
 [label,light_logs_ground]
 def_obj $log = obj_type;
+// RuneScape Wiki, Land of Snow, 2011-05-09.
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't light a fire on ice. The ground is too wet.");
+    return;
+}
 // check level first
 def_int $level = oc_param($log, levelrequire);
 if (stat(firemaking) < $level) {
@@ -67,6 +74,11 @@ p_opobj(4); // interact with obj again
 
 [label,light_logs_inv](int $slot)
 def_obj $log = inv_getobj(inv, $slot);
+// RuneScape Wiki, Land of Snow, 2011-05-09.
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't light a fire on ice. The ground is too wet.");
+    return;
+}
 def_int $level = oc_param($log, levelrequire);
 
 if (stat(firemaking) < $level) {

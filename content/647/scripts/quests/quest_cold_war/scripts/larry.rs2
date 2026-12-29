@@ -1,0 +1,447 @@
+// Larry, the zookeeper turned penguin-hunter: all four of his spawns. Lines: W = the wiki's Cold
+// War transcript, oldid 6552410 (13 Nov 2012, https://runescape.wiki/index.php?oldid=6552410),
+// possibly worded after 2011 (For Tyler). Where he stands, by stage: C = cache 647 multinpcs
+// peng_multi_larry_zoo / _rell / _ice (all stages) and peng_multi_larry_lumb (45-95); a multinpc's
+// trigger is its base type's. Op 3 Tuxedo-time (zoo, ice, lumbridge) shrinks or unshrinks; op 4
+// Travel (rell, ice) is the boat.
+// No source found: any chathead expression (every line is neutral), what Larry says when the
+// player talks to him outside the stages the transcript has, and the exact order of two stages the
+// transcript does not number (our stage numbers are our own).
+
+[opnpc1,peng_multi_larry_zoo] @cold_war_larry_zoo;
+[opnpc1,peng_multi_larry_rell] @cold_war_larry_rell;
+[opnpc1,peng_multi_larry_ice] @cold_war_larry_ice;
+[opnpc1,peng_multi_larry_lumb] @cold_war_larry_lumb;
+[opnpc3,peng_multi_larry_zoo] @cold_war_tuxedo;
+[opnpc3,peng_multi_larry_ice] @cold_war_tuxedo;
+[opnpc3,peng_multi_larry_lumb] @cold_war_tuxedo;
+[opnpc4,peng_multi_larry_ice] @cold_war_travel_ice;
+[opnpc4,peng_larry_ice] @cold_war_travel_ice;
+[opnpc4,peng_larry_rell] @cold_war_travel_rell;
+[opnpc1,peng_larry_zoo] @cold_war_larry_zoo;
+[opnpc1,peng_larry_rell] @cold_war_larry_rell;
+[opnpc1,peng_larry_ice] @cold_war_larry_ice;
+[opnpc3,peng_larry_zoo] @cold_war_tuxedo;
+[opnpc3,peng_larry_ice] @cold_war_tuxedo;
+[opnpc4,peng_larry_zoo] @cold_war_larry_zoo;
+
+// A teleport or boat ride, faded. The wiki gives no wording for the fade (No source found).
+[proc,cold_war_ride](coord $dest)
+if_openoverlay(fade_to_black);
+p_delay(3);
+p_telejump($dest);
+if_close;
+p_delay(0);
+
+// Larry will not talk to a penguin: he unshrinks the player first.
+[label,cold_war_larry_suited]
+~chatnpc("<p,neutral>Don't talk to me while you're in the suit! It'll give away your cover. Here, I'll get you out of it.");
+@cold_war_unshrink;
+
+[label,cold_war_unshrink]
+~chatplayer("<p,neutral>Okay, I'm ready to be big again! Please get me out of this.");
+~chatnpc("<p,neutral>All right, keep calm. One growth spurt coming up.");
+~cold_war_suit_off;
+
+// Op 3 Tuxedo-time.
+[label,cold_war_tuxedo]
+if (~cold_war_in_progress = false | %peng_quest < ^cold_war_to_zoo) {
+    // No source found: Larry's offer before the quest reaches the suit.
+    ~chatnpc("<p,neutral>You don't need the suit yet.");
+    return;
+}
+if (~cold_war_suited = true) {
+    @cold_war_unshrink;
+}
+~cold_war_suit_on;
+
+// ---------------------------------------------------------------- the Zoo
+[label,cold_war_larry_zoo]
+if (~cold_war_suited = true) {
+    @cold_war_larry_suited;
+}
+switch_int (%peng_quest) {
+    case ^cold_war_not_started : @cold_war_start;
+    case ^cold_war_to_zoo : @cold_war_suit_up;
+    case ^cold_war_complete : ~chatnpc("<p,neutral>The penguins are still up to something, I know it!");
+    case default : @cold_war_larry_idle;
+}
+
+// No source found: what Larry says outside the transcript's stages.
+[label,cold_war_larry_idle]
+~chatnpc("<p,neutral>Keep your eyes open. They are watching.");
+
+// 2011's: W "A Research Expedition". Requirements (S): 10 Hunter, 34 Construction, 30 Crafting, 30 Agility.
+[label,cold_war_start]
+~chatplayer("<p,neutral>Hello. Do you need any help? I'm looking for a quest.");
+~chatnpc("<p,neutral>Are you working for them?");
+~chatplayer("<p,neutral>Uh, I'm not sure. Who are they?");
+~chatnpc("<p,neutral>EXACTLY!");
+~chatplayer("<p,neutral>Seriously, what are you talking about?");
+~chatnpc("<p,neutral>I think you can be trusted. What do you know about... penguins?");
+~chatplayer("<p,neutral>Uh... they live in the cold? That's about all.");
+~chatnpc("<p,neutral>Would you like to learn more about them? I'm conducting a, uh, research project to, uh, learn more about their social habits in their natural environment.");
+~chatplayer("<p,neutral>What do you need my help for?");
+~chatnpc("<p,neutral>Well, I need to build a shelter to hide from view, and it's always useful to have an extra pair of eyes, you know, for, uh, observing... penguins. So, are you up for it?");
+def_int $option = ~p_choice2("Okay, why not! But first, who are you and why are you researching penguins?", 1, "I don't think so.", 2);
+if ($option = 2) {
+    return;
+}
+~chatplayer("<p,neutral>Okay, why not! But first, who are you and why are you researching penguins?");
+~chatnpc("<p,neutral>I, uh, was a zookeeper here. But, I, uh, am on leave to go research penguins in their native habitat.");
+~chatplayer("<p,neutral>Oh! Okay then. So, what did you need me to do?");
+if (~cold_war_meets_requirements = false) {
+    return;
+}
+~cold_war_set_progress(^cold_war_started);
+@cold_war_gather;
+
+[label,cold_war_gather]
+~chatnpc("<p,neutral>Right. I need you to gather materials for the bird hide, while I arrange for our transport. You need to get 10 oak planks, 10 steel nails, a hammer, and a spade so that we can build a bird hide. Once you have those, meet me up by the entrance to Keldagrim, east of Rellekka. I'll be there with a boat to take us to our destination.");
+~chatplayer("<p,neutral>Right, oak planks, steel nails, hammer, spade, east of Rellekka. Got it.");
+
+// ---------------------------------------------------------------- the dock north of Rellekka
+[label,cold_war_larry_rell]
+if (~cold_war_suited = true) {
+    @cold_war_larry_suited;
+}
+switch_int (%peng_quest) {
+    case ^cold_war_started : @cold_war_rell_items;
+    case ^cold_war_cutscene_seen : @cold_war_rell_plan;
+    case ^cold_war_craft_suit : @cold_war_rell_suit;
+    case default : @cold_war_larry_idle;
+}
+
+[proc,cold_war_has_materials]()(boolean)
+if (inv_total(inv, plank_oak) >= ^cold_war_planks & inv_total(inv, nails) >= ^cold_war_nails & inv_total(inv, hammer) >= 1 & inv_total(inv, spade) >= 1) {
+    return(true);
+}
+return(false);
+
+// 2011's: W "A Research Expedition", the dock: the question, the three player answers, the boat.
+[label,cold_war_rell_items]
+~chatnpc("<p,neutral>Do you have all the items we need?");
+def_int $option = ~p_choice3("Yes, I have them with me.", 1, "What do I need to get?", 2, "Uh, no.", 3);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>What do I need to get?");
+    @cold_war_gather;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Uh, no.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I have them with me.");
+if (~cold_war_has_materials = false) {
+    // No source found: Larry's answer when the player is lacking an item.
+    ~chatnpc("<p,neutral>You don't have everything yet. 10 oak planks, 10 steel nails, a hammer and a spade.");
+    return;
+}
+~chatnpc("<p,neutral>You have all the materials. Off to the iceberg!");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    return;
+}
+~chatnpc("<p,neutral>On the way I'll tell you the 42 ways penguins can torture you using a feather...");
+~cold_war_set_progress(^cold_war_on_iceberg);
+%peng_multi_hide = ^cold_war_hide_none;
+~cold_war_ride(^cold_war_ice_coord);
+
+// 2011's: W "Larry's Plan", at the dock. The book is the cache's peng_book (C).
+[label,cold_war_rell_plan]
+~chatplayer("<p,neutral>How do you plan to infiltrate the penguins?");
+~chatnpc("<p,neutral>I have altered some designs of clockwork toys to make a clockwork penguin suit. We will use this to infiltrate their ranks.");
+~chatplayer("<p,neutral>What? We'll just set it off walking? What good will that do?");
+~chatnpc("<p,neutral>No! I'm going to use a spell to shrink you down so you can control it from the inside.");
+~chatplayer("<p,neutral>Wait a minute, why am I being shrunk? Why can't you get in the suit and annoy the penguins?");
+~chatnpc("<p,neutral>They penguins know my scent. They'd find me out and capture me and... torture me. No, it has to be you. Don't worry. The spell only works if I'm nearby since I have to be constantly casting it. If trouble starts I'll be close by to help.");
+~chatplayer("<p,neutral>Gee, that's comforting.");
+~chatnpc("<p,neutral>Here's the book. It has my designs and a list of things you need to get. Use your Crafting table at your house to build it, just like regular clockwork toys.");
+~cold_war_give_book;
+~chatplayer("<p,neutral>Why do I have to make the suit? I'm tired of doing all the legwork.");
+~chatnpc("<p,neutral>You have to make it, because since I got fired from the Zoo I've been homeless. Thanks for caring.");
+~chatplayer("<p,neutral>Oh, sorry... Hey, you told me you were on leave to do research!");
+~chatnpc("<p,neutral>Well... it's permanent leave, and I am doing research! When I used to work at the Zoo, I noticed the penguins doing odd things, like taking notes or timing things. I asked to have my work detail transferred to their cage and I was fired! I'm sure the penguins are behind it. So I kept spying on them and I'll prove everyone wrong!");
+~chatplayer("<p,neutral>So that's why you can't wear the suit? Because you used to work near them?");
+~chatnpc("<p,neutral>Err, no. I've had a few run-ins since then. But I don't have time for war stories, we need to concentrate on our mission! When you're done making the suit, we'll head back to the iceberg and try it out.");
+~cold_war_set_progress(^cold_war_craft_suit);
+
+[proc,cold_war_give_book]
+if (inv_total(inv, peng_book) = 0) {
+    inv_add(inv, peng_book, 1);
+}
+
+// 2011's: W, the dock, "Do you have the suit?" The suit is the cache's peng_suit_wound (C).
+[label,cold_war_rell_suit]
+~chatnpc("<p,neutral>Do you have the suit?");
+def_int $option = ~p_choice4("Yes, I have it.", 1, "I've lost the clockwork book, could I have another?", 2, "I'm a bit confused. Can you explain how to make the suit?", 3, "No, I'm not done yet.", 4);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I've lost the clockwork book, could I have another?");
+    ~cold_war_give_book;
+    // No source found: Larry's answer when giving a second book.
+    ~chatnpc("<p,neutral>Here. Try not to lose this one.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>I'm a bit confused. Can you explain how to make the suit?");
+    // No source found: Larry's explanation (the transcript has none).
+    ~chatnpc("<p,neutral>It's all in the book. Build it just like a regular clockwork toy.");
+    return;
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>No, I'm not done yet.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I have it.");
+if (inv_total(inv, peng_suit_wound) = 0) {
+    // No source found: when the player says yes without it.
+    ~chatnpc("<p,neutral>You don't seem to have it.");
+    return;
+}
+// "[craftsman/crafter]": the wiki writes both; No source found for which sex gets which. Neutral
+// 'crafter' is used (For Tyler).
+~chatnpc("<p,neutral>That's perfect. You are a very skilled crafter. Now we must return to the iceberg and test it.");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    return;
+}
+~chatnpc("<p,neutral>On the way I'll tell you how I got this great rucksack. I had this paper hat lying around...");
+~cold_war_set_progress(^cold_war_hide_destroyed);
+%peng_multi_hide = ^cold_war_hide_blownup;
+~cold_war_ride(^cold_war_ice_coord);
+
+[label,cold_war_travel_rell]
+if (%peng_quest < ^cold_war_started | %peng_quest = ^cold_war_complete) {
+    @cold_war_larry_idle;
+}
+if (%peng_quest = ^cold_war_started | %peng_quest = ^cold_war_craft_suit | %peng_quest = ^cold_war_cutscene_seen) {
+    @cold_war_larry_rell;
+}
+// No source found: the boat is only offered at the stages where the transcript has Larry sail.
+@cold_war_larry_idle;
+
+[label,cold_war_travel_ice]
+// No source found: sailing back, other than the 'leave the iceberg' request at stage 25.
+if (%peng_quest = ^cold_war_cutscene_seen) {
+    ~chatnpc("<p,neutral>Ready to go back to the dock?");
+    if (~p_choice2("Yes", 1, "No", 2) = 1) {
+        ~cold_war_ride(^cold_war_rell_coord);
+    }
+    return;
+}
+@cold_war_larry_ice;
+
+// ---------------------------------------------------------------- the iceberg
+[label,cold_war_larry_ice]
+if (~cold_war_suited = true & %peng_quest ! ^cold_war_to_iceberg) {
+    @cold_war_larry_suited;
+}
+switch_int (%peng_quest) {
+    case ^cold_war_on_iceberg : @cold_war_ice_how;
+    case ^cold_war_hide_built : @cold_war_ice_how;
+    case ^cold_war_hide_covered : @cold_war_ice_observe;
+    case ^cold_war_cutscene_seen : @cold_war_travel_ice;
+    case ^cold_war_to_zoo : @cold_war_ice_sabotage;
+    case ^cold_war_to_iceberg : @cold_war_ice_gear;
+    case ^cold_war_next_step : @cold_war_next_step;
+    case ^cold_war_instruments : @cold_war_aura;
+    case ^cold_war_larry_final : @cold_war_final;
+    case ^cold_war_complete : ~chatnpc("<p,neutral>The penguins are still up to something, I know it!");
+    case default : @cold_war_larry_idle;
+}
+
+// 2011's: W "Building a Bird Hide".
+[label,cold_war_ice_how]
+~chatplayer("<p,neutral>So how do I make a bird hide?");
+~chatnpc("<p,neutral>Use the planks on the patch of snow on that ridge. Once you have that constructed, use the spade on the snow to cover the hide.");
+
+// 2011's: W "Building a Bird Hide" (the talk, the cutscene lines) and "Larry's Plan" (his first lines, on the iceberg).
+[label,cold_war_ice_observe]
+~chatplayer("<p,neutral>Right, well, the bird hide is done. Are we going to start observing?");
+~chatnpc("<p,neutral>Yes. Let's get in and start observing. You should note down anything interesting the penguins do. I'll include it in my, uh, research.");
+// (Cutscene: two penguins meet and perform a series of emotes.) Simplified: no camera; the
+// penguins are two npcs that play emotes beside the hide (No source found: where they stand).
+def_coord $a = movecoord(coord, 3, 0, 3);
+def_coord $b = movecoord(coord, 5, 0, 3);
+npc_add($a, peng_generic, 30);
+def_npc $one = npc_find($a, peng_generic, 1, 0);
+npc_add($b, peng_generic, 30);
+def_npc $two = npc_find($b, peng_generic, 1, 0);
+~chatnpc("<p,neutral>Look, here come two penguins now.");
+~chatplayer("<p,neutral>Aww, they're cute.");
+~chatnpc("<p,neutral>EVIL. I mean, how fascinating.");
+~chatnpc("<p,neutral>I knew it. I knew they were up to something! Did you see that? They were patrolling!");
+def_int $option = ~p_choice2("That's crazy!", 1, "It did seem rather suspicious.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>That's crazy!");
+    ~chatnpc("<p,neutral>It isn't! They saluted and recognised each other. They're organised!");
+    ~chatplayer("<p,neutral>It looked like one of them shivered and the other one just walked past. Nothing suspicious there, it is really cold here!");
+    ~chatnpc("<p,neutral>I don't care what you think. I know they are doing something. No one ever believes me. But I'll prove them wrong. ALL OF THEM.");
+    ~chatplayer("<p,neutral>Okay, calm down. What do you think we should do now?");
+} else {
+    ~chatplayer("<p,neutral>It did seem rather suspicious.");
+    ~chatnpc("<p,neutral>You believe me?");
+    ~chatplayer("<p,neutral>Of course! I mean, those penguins were acting quite strangely.");
+    ~chatnpc("<p,neutral>No one ever believes me. Can I... hug you?");
+    ~chatplayer("<p,neutral>Whoa there. I don't think this calls for hugging. What do we do next about the penguins?");
+}
+~chatnpc("<p,neutral>We need to get closer to the penguins. Infiltrate them. Learn what they are doing.");
+~chatplayer("<p,neutral>How do you plan to do that?");
+~chatnpc("<p,neutral>We can't discuss it here; there are too many spies. Let's leave the iceberg and then I'll tell you my plans.");
+~cold_war_set_progress(^cold_war_cutscene_seen);
+
+// 2011's: W "Sabotage!".
+[label,cold_war_ice_sabotage]
+~chatnpc("<p,neutral>Look what they did to the bird hide! It's completely destroyed! The savages. The penguins are on to us.");
+def_int $option = ~p_choice2("I don't think it was the penguins.", 1, "It looks like a warning message to keep us away. I didn't think penguins were violent by nature.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I don't think it was the penguins.");
+} else {
+    ~chatplayer("<p,neutral>It looks like a warning message to keep us away. I didn't think penguins were violent by nature.");
+}
+~chatnpc("<p,neutral>Oh, they act like they aren't, but it's all a guise. They wanted to scare us off. We must be on to something.");
+~chatplayer("<p,neutral>Well, there aren't any penguins around now, so we can't try out the suit.");
+~chatnpc("<p,neutral>But we were so close to finding out exactly is going on. It's all ruined now. How will we ever infiltrate them if there are none around to infiltrate?");
+~chatplayer("<p,neutral>There are other penguins. What about the ones at the Zoo? At least we can test the suit on them.");
+~chatnpc("<p,neutral>OF COURSE! You are brilliant. I should have thought of that. It's where all of this started. Let's return to the Zoo. I can teleport us back to the Zoo. It'll be faster.");
+~chatplayer("<p,neutral>Then why the whole malarkey with the boat?");
+~chatnpc("<p,neutral>Boat rides lower my stress level.");
+@cold_war_to_zoo_offer;
+
+[label,cold_war_to_zoo_offer]
+mes("Are you ready to go to the Zoo?");
+if (~p_choice2("Yes", 1, "No", 2) = 2) {
+    return;
+}
+~cold_war_ride(^cold_war_zoo_coord);
+
+// 2011's: W "Gearing Up". The player is shrunk here for the outpost (the transcript has Larry 'do
+// the spell'). No source found: the sound or text of that spell.
+[label,cold_war_ice_gear]
+~chatnpc("<p,neutral>Now you can try and enter the outpost. This is exciting.");
+~chatplayer("<p,neutral>It's fun for you! You're not risking your neck.");
+~chatnpc("<p,neutral>But you don't think penguins are dangerous, anyway. So there's no danger is there? Or are you coming around to my thinking that they are dangerous?");
+~chatplayer("<p,neutral>No.... I mean.... Yes. Oh never mind. Just do the spell. Wait, won't the spell wear off once I'm inside? You'll be too far away.");
+~chatnpc("<p,neutral>Oh, no. The ice magnifies the spell, so it will allow you to go greater distances.");
+if (~cold_war_suited = false) {
+    ~cold_war_suit_on;
+}
+~cold_war_set_progress(^cold_war_gear_up);
+
+// ---------------------------------------------------------------- the Zoo, in the quest
+// 2011's: W "Suiting Up".
+[label,cold_war_suit_up]
+~chatnpc("<p,neutral>After I put you in the suit, use the little gate in the enclosure to get inside. The zookeepers won't notice.");
+~chatplayer("<p,neutral>Guess we should try this out. How do you know a shrinking spell, anyway?");
+~chatnpc("<p,neutral>Well, a while back I was out in the field observing penguins. I worked for the Ardougne Zoo then. I was just quietly observing them when suddenly there was an avalanche.");
+~chatplayer("<p,neutral>Larry, you are one unlucky dude.");
+~chatnpc("<p,neutral>I'm not done! I was trapped, but a passing old man stopped to help. He said he would shrink me so I could crawl out from under the weight of the snow. Then he taught me the spell in case I would have need of it again.");
+~chatplayer("<p,neutral>Seems like a pretty wise old man.");
+~chatnpc("<p,neutral>You see, that incident made me start suspecting the penguins, and my further work with them at the Zoo just confirmed it. I'm sure they got me fired. I know too much.");
+~chatplayer("<p,neutral>Right, well we don't have all day. Time to be a penguin!");
+~chatnpc("<p,neutral>Okay, but remember, if you move too far away from me the spell will break and you'll be normal sized again. Also, if you need to switch back, just ask me and I'll unshrink you.");
+~chatplayer("<p,neutral>Right, right. Let's just get this over with. Penguin time!");
+~cold_war_suit_on;
+
+// ---------------------------------------------------------------- Lumbridge
+[label,cold_war_larry_lumb]
+if (~cold_war_suited = true) {
+    @cold_war_larry_suited;
+}
+switch_int (%peng_quest) {
+    case ^cold_war_to_lumbridge : @cold_war_inform;
+    case ^cold_war_phrase : @cold_war_lumb_phrase;
+    case ^cold_war_fred : @cold_war_lumb_sheep;
+    case ^cold_war_password : @cold_war_lumb_sheep;
+    case ^cold_war_to_iceberg : @cold_war_lumb_relay;
+    case ^cold_war_next_step : @cold_war_next_step;
+    case ^cold_war_instruments : @cold_war_aura;
+    case default : @cold_war_larry_idle;
+}
+
+// 2011's: W "Informing Larry", said at the Lumbridge Larry (he waits there, C: stages 45-95).
+[label,cold_war_inform]
+~chatplayer("<p,neutral>The penguin gave me his mission report and told me to go to Lumbridge to speak to the penguins there and then go to 'the outpost'.");
+~chatnpc("<p,neutral>Lumbridge? There aren't any penguins in Lumbridge. Not that I've seen. Where is this 'outpost'?");
+~chatplayer("<p,neutral>Maybe the penguins in Lumbridge are undercover? I didn't find out where their outpost is. I'm hoping the ones in Lumbridge will tell me. Seems kind of crazy that these penguins have mission reports and operatives.");
+~chatnpc("<p,neutral>They're organised little devils. Don't underestimate them. You go on ahead to Lumbridge. I'll meet you there and put you in the suit.");
+~chatplayer("<p,neutral>They don't even have thumbs. How organised can they be?");
+~cold_war_set_progress(^cold_war_phrase);
+
+// 2011's: W "First Impressions": the player's report that the sheep will not talk, Larry's offer
+// of the Zoo; the reply after the phrase is learned is at stage 55.
+[label,cold_war_lumb_phrase]
+~chatplayer("<p,neutral>The Lumbridge penguins won't talk to me without some stupid secret phrase. These penguins are crazy!");
+~chatnpc("<p,neutral>No, I keep trying to tell you, they aren't crazy, they are dangerous and organised. Well, since the penguin at the Zoo is the only one talking to you, maybe you should ask him. I can teleport us back to the Zoo, but you'll have to make your own way back. Teleports tire me out.");
+@cold_war_to_zoo_offer;
+
+[label,cold_war_lumb_sheep]
+if (%peng_quest = ^cold_war_fred) {
+    ~chatplayer("<p,neutral>I got the phrase! These penguins are so weird. It's something about a walrus.");
+    ~chatnpc("<p,neutral>You aren't taking this seriously! They are dangerous!");
+    ~chatplayer("<p,neutral>Yeah, and organised. I know.");
+    ~chatnpc("<p,neutral>Oh, just go talk to the sheep.");
+    return;
+}
+@cold_war_larry_idle;
+
+// 2011's: W "Relaying the Info"; the player's lines about Fred depend on what the sheep were told
+// (stored in peng_dwarf_fly: 1 for 'enemy', 0 for 'harmless'; No source found for the choice of var).
+[label,cold_war_lumb_relay]
+~chatplayer("<p,neutral>Haa haa, this is fun!");
+~chatnpc("<p,neutral>What? How?");
+if (%peng_dwarf_fly = 1) {
+    ~chatplayer("<p,neutral>I just convinced them Fred the Farmer was the King of Lumbridge!");
+    ~chatnpc("<p,neutral>But there is no King of Lumbridge.");
+    ~chatplayer("<p,neutral>Exactly! They are so gullible. Even if they are organised.");
+    ~chatnpc("<p,neutral>Don't take this so lightly. You might put Fred in danger because you were having a laugh.");
+    ~chatplayer("<p,neutral>Sorry. It was just a bit of fun.");
+} else {
+    ~chatplayer("<p,neutral>I just convinced the penguins that the sheep are agents for the other side.");
+    ~chatnpc("<p,neutral>They are?");
+    ~chatplayer("<p,neutral>No! They're just sheep. But I wanted to confuse the penguins. Put them off our scent.");
+    ~chatnpc("<p,neutral>What a good plan! I just hope the sheep aren't working for the other side.");
+    ~chatplayer("<p,neutral>Larry, we need to get you to hang out with people, not animals.");
+}
+~chatplayer("<p,neutral>I know where their outpost is! The entrance is on the iceberg. It's concealed by an avalanche.");
+~chatnpc("<p,neutral>Great. Let's go back to the iceberg. I'll put you in your suit and we'll really see what these penguins are up to.");
+mes("Are you ready to go to the iceberg?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    return;
+}
+~cold_war_ride(^cold_war_ice_coord);
+
+// 2011's: W "The Next Step", said once the physical is done.
+[label,cold_war_next_step]
+~chatplayer("<p,neutral>Larry, you were right! There's an entire army of them, and they're drilling and... Larry, they're ORGANISED!");
+~chatnpc("<p,neutral>That's what I have been saying from the start! But an entire army? This is just an outpost, so it can't be an entire army.");
+~chatplayer("<p,neutral>I know what I saw! They were doing drills and everything.");
+~chatnpc("<p,neutral>Still, it must only be an invasion party. The main force is on... well, it doesn't matter right now. I've been doing some research of my own, and I think I know what our next step should be. There's a secret room, deep in the glacier. I think that is where they are making their war plans.");
+~chatplayer("<p,neutral>War plans! Who are they going to war with?");
+~chatnpc("<p,neutral>With us, you dolt! They are trying to take over the world. Have you not grasped this yet? You need to find that room. Our future depends on it.");
+~chatplayer("<p,neutral>Where could the room be?");
+~chatnpc("<p,neutral>It's probably the most well-guarded room in the place. You'll need to find a way to get into it without arousing suspicion.");
+~chatplayer("<p,neutral>That's a pretty tall order.");
+~cold_war_set_progress(^cold_war_bards);
+
+// 2011's: W "Follow your Aura" (the stage after Ping and Pong ask for instruments).
+[label,cold_war_aura]
+~chatplayer("<p,neutral>I think I have a lead. These two penguin bards seem to know a lot of the history of the iceberg. I think they might know a way into the War Room.");
+~chatnpc("<p,neutral>Bards? They have bards?");
+~chatplayer("<p,neutral>Yeah, that's what I said. Where would I get a cowbell or a set of bongos?");
+~chatnpc("<p,neutral>I'm not even going to ask why. I think dairy cows have bells, you could steal one from it. Bongos... I suppose you could make them? Mahogany is good for bending, and then just use soft leather for the drum.");
+~chatplayer("<p,neutral>Good plan, Larry.");
+
+// 2011's: W "Preparing for Action": the end of the quest. The cutscene (a giant robot penguin
+// under construction) is a mesbox only: No source found for any camera path.
+[label,cold_war_final]
+~chatnpc("<p,neutral>You're safe! I was really worried for a while there. What happened?");
+~chatplayer("<p,neutral>Ice Lord... hit me... ow...");
+~chatnpc("<p,neutral>Yes, yes, you're very brave. I mean what happened in the War Room?");
+~chatplayer("<p,neutral>Pescaling Pax was there, and he forced me out of the suit and threw me into a cage with the Ice Lords!");
+~chatnpc("<p,neutral>But what was IN the War Room?");
+~chatplayer("<p,neutral>There was a map of the world and a lot of little penguin figures.");
+~chatnpc("<p,neutral>YES! I knew it! I said I'd prove them all wrong. They are organised and invading. OH YEAH, Larry was right. Who was right? Larry was!");
+~chatplayer("<p,neutral>LARRY! We've just uncovered a plot that could destroy everything we hold dear. Don't you think we should focus on stopping them?");
+~chatnpc("<p,neutral>You are such a buzz kill.");
+~chatplayer("<p,neutral>We need to plan our next move, but now they know both our scents and might come after us!");
+~chatnpc("<p,neutral>No, they only know mine. That agility course really stank up the suit and seems to have covered your scent. You might want to consider bathing soon. As for our next move, I've got... friends... elsewhere who should hear of this information, but we have plenty of time. It's not as though they made a break through in their research or something.");
+mes("A panoramic view shows a giant robot penguin of some sort under construction.");
+queue(cold_war_quest_complete, 0, 0);

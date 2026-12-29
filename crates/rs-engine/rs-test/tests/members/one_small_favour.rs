@@ -604,7 +604,7 @@ fn make_lidded_pot(engine: &mut Engine, client: &mut HarnessClient) {
         coord(engine, client),
         around(WHEEL.0, WHEEL.1)
     );
-    client.resume_pausebutton(rs_test::names::com("skillmulti2010:d"), 0xFFFF);
+    client.resume_pausebutton(rs_test::names::com("skillmulti2010:f"), 0xFFFF);
     tick(engine, client, 8);
     assert_eq!(held(engine, client, "potlid_unfired"), 1, "thrown");
     assert_eq!(held(engine, client, "softclay"), 0);

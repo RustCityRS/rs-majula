@@ -359,13 +359,13 @@ pub enum ScriptVarType {
     Idkit = 75,      // K
     DbRow = 208,     // Ð
     Midi = 77,       // M
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Cursor = 64,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     MapArea = 96,
     #[cfg(since_530)]
     Graphic = 100,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ChatPhrase = 101,
     #[cfg(since_530)]
     Jingle = 106,
@@ -373,13 +373,13 @@ pub enum ScriptVarType {
     ChatCat = 107,
     #[cfg(since_530)]
     Model = 109,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Texture = 120,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Bas = 128,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     Vorbis = 171,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     MapElement = 181,
 }
 
@@ -417,13 +417,13 @@ impl ScriptVarType {
             "npc_uid" => Self::NpcUid,
             "dbrow" => Self::DbRow,
             "midi" => Self::Midi,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "cursor" => Self::Cursor,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "maparea" => Self::MapArea,
             #[cfg(since_530)]
             "graphic" => Self::Graphic,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "chatphrase" => Self::ChatPhrase,
             #[cfg(since_530)]
             "jingle" => Self::Jingle,
@@ -431,13 +431,13 @@ impl ScriptVarType {
             "chatcat" => Self::ChatCat,
             #[cfg(since_530)]
             "model" => Self::Model,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "texture" => Self::Texture,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "bas" => Self::Bas,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "vorbis" => Self::Vorbis,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             "mapelement" => Self::MapElement,
             _ => panic!("Unknown script var type: '{name}'"),
         }
@@ -469,13 +469,13 @@ impl ScriptVarType {
             Self::DbRow => "dbrow",
             Self::Interface => "interface",
             Self::Midi => "midi",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::Cursor => "cursor",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::MapArea => "maparea",
             #[cfg(since_530)]
             Self::Graphic => "graphic",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::ChatPhrase => "chatphrase",
             #[cfg(since_530)]
             Self::Jingle => "jingle",
@@ -483,13 +483,13 @@ impl ScriptVarType {
             Self::ChatCat => "chatcat",
             #[cfg(since_530)]
             Self::Model => "model",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::Texture => "texture",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::Bas => "bas",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::Vorbis => "vorbis",
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             Self::MapElement => "mapelement",
         }
     }
@@ -1061,7 +1061,7 @@ impl IfEvents {
 pub enum IfComponentType {
     #[default]
     Layer = 0,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     Unknown1 = 1,
     Inv = 2,
     Rectangle = 3,
@@ -1069,7 +1069,7 @@ pub enum IfComponentType {
     Sprite = 5,
     Model = 6,
     InvText = 7,
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     Unknown8 = 8,
     #[cfg(since_530)]
     Line = 9,
@@ -1079,7 +1079,7 @@ impl IfComponentType {
     pub fn from_config_str(s: &str) -> Self {
         match s {
             "layer" | "overlay" => Self::Layer,
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             "unknown1" => Self::Unknown1,
             "inv" => Self::Inv,
             "rect" => Self::Rectangle,
@@ -1087,7 +1087,7 @@ impl IfComponentType {
             "graphic" => Self::Sprite,
             "model" => Self::Model,
             "invtext" => Self::InvText,
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             "unknown8" => Self::Unknown8,
             #[cfg(since_530)]
             "line" => Self::Line,
@@ -1098,7 +1098,7 @@ impl IfComponentType {
     pub const fn config_str(self) -> &'static str {
         match self {
             Self::Layer => "layer",
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             Self::Unknown1 => "unknown1",
             Self::Inv => "inv",
             Self::Rectangle => "rect",
@@ -1106,7 +1106,7 @@ impl IfComponentType {
             Self::Sprite => "graphic",
             Self::Model => "model",
             Self::InvText => "invtext",
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             Self::Unknown8 => "unknown8",
             #[cfg(since_530)]
             Self::Line => "line",

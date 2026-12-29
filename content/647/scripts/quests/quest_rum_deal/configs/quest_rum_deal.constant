@@ -1,0 +1,68 @@
+// A Rum Deal's stages: varp 600 rum_deal_quest (cache 786's quest config rum_deal:
+// masterquestvarp=rum_deal_quest,1,19), and the varbits of varp 601 rum_deal_var (cache 786:
+// deal_barrel, deal_multi_hopper, deal_slug, deal_thulhu, deal_multi_pirate_a to _f,
+// deal_diversion, deal_farming).
+// 2011's: cache 786 fixes three values: started = 1, complete = 19, 2 quest points.
+^rum_deal_not_started = 0
+^rum_deal_started = 1
+// No source found: our own stage values for 2 to 17; the wiki's order of tasks (rs-majula-spec
+// 647/quests/rum_deal.toml) is what they follow.
+// Seed handed over: grow the Blindweed.
+^rum_deal_seed_given = 2
+// Blindweed shown to the Captain: shove it in the hopper.
+^rum_deal_blindweed_shown = 3
+// Blindweed in the hopper: ask for the next task.
+^rum_deal_blindweed_in = 4
+// Told to fetch stagnant water.
+^rum_deal_water_task = 5
+// Bucket of water shown to the Captain.
+^rum_deal_water_shown = 6
+// Water in the hopper.
+^rum_deal_water_in = 7
+// Told to catch five loads of sluglings; fishbowl and net given.
+^rum_deal_slug_task = 8
+// Five loads pressurised.
+^rum_deal_pressurised = 9
+// Told to clear the spirit; wrench given.
+^rum_deal_wrench_given = 10
+// Wrench blessed by Davey.
+^rum_deal_wrench_blessed = 11
+// Evil Spirit killed.
+^rum_deal_spirit_dead = 12
+// Told to bring a fever spider body.
+^rum_deal_spider_task = 13
+// Spider body in the hopper.
+^rum_deal_spider_in = 14
+// The brew is made; bucket given.
+^rum_deal_brewed = 15
+// Swill taken from the tap.
+^rum_deal_swill_taken = 16
+// Swill given to Captain Donnie.
+^rum_deal_donnie_fed = 17
+^rum_deal_complete = 19
+
+// 2011's: the 2011 wiki, A Rum Deal (8 May 2011): Blindweed takes 4 minutes 35 seconds to grow
+// (275 seconds; a game tick is 0.6 s, so 458 ticks); fishing sluglings is done at the squid
+// spots, five loads to the barrel; Prayer 47 for the blessing.
+^rum_deal_grow_ticks = 458
+^rum_deal_loads = 5
+^rum_deal_prayer_req = 47
+// 2011's: the wiki: 7000 Farming, 7000 Fishing and 7000 Prayer xp (tenths in the engine).
+^rum_deal_reward_xp = 70000
+
+// 2011's: cache 786 deal_farming (varbit, bits 29-31): the multiloc deal_blindweed's forms.
+^deal_patch_weeds3 = 0
+^deal_patch_weeds2 = 1
+^deal_patch_weeds1 = 2
+^deal_patch_empty = 3
+^deal_patch_seed = 4
+^deal_patch_grown = 5
+// 2011's: cache 786 deal_multi_hopper: the multiloc deal_multicontrol shows the control at 0,
+// shaking at 1 and working at 2.
+^deal_control_idle = 0
+^deal_control_spin = 1
+^deal_control_work = 2
+
+// Map coordinates (2011's: the map's spawns, region 33_79; level 0 the basement floor, 1 the
+// first floor, 2 the attic).
+^deal_island_arrival = 1_33_79_32_51

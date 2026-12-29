@@ -15,7 +15,7 @@ pub struct ClickWorldMap {
 impl ClientProtMessage for ClickWorldMap {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         ClickWorldMap {
-            #[cfg(rev = "647")]
+            #[cfg(before_742)]
             coord: buf.g4_alt2() as u32,
             #[cfg(rev = "742")]
             coord: buf.g4_alt1() as u32,
@@ -27,7 +27,7 @@ impl ClientProtEncode for ClickWorldMap {
     const PROT: ClientProt = ClientProt::ClickWorldMap;
 
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         buf.p4_alt2(self.coord as i32);
         #[cfg(rev = "742")]
         buf.p4_alt1(self.coord as i32);

@@ -1,0 +1,42 @@
+// All Fired Up's stages: varbit 5133, firedup_quest (bits 0-6 of varp firedup_1).
+// 2011's: cache 786 fixes two values. Quest config 29 (masterquestvarpbit=firedup_quest,5,90)
+// starts the quest at 5 and completes it at 90 (^firedup_complete, general/configs/quest.constant).
+^firedup_not_started = 0
+^firedup_started = 5
+// No source found: our own stage values from here to ^firedup_reported; the cache holds only 5
+// and 90. Each stage is the point of the transcript (Wayback of runescape.wiki Transcript:All
+// Fired Up, oldid 33539231) the player has reached.
+// Blaze has explained; beacon 1 is to be lit.
+^firedup_met_blaze = 10
+// Beacon 1 lit; Blaze is told.
+^firedup_lit_first = 20
+// Blaze sent the player to Fyre.
+^firedup_to_fyre = 30
+// Fyre met; beacon 2 is to be lit.
+^firedup_met_fyre = 40
+// Beacon 2 lit; Blaze is told.
+^firedup_lit_second = 50
+// Blaze has asked for five logs on beacon 1, now dying.
+^firedup_top_up = 60
+// Beacon 1 topped up; Blaze is told.
+^firedup_topped_up = 70
+// Blaze has sent the player to Roald.
+^firedup_reported = 80
+
+// 2011's: cache 786, varbits 5146-5159 firedup_loc1 to firedup_loc14 (3 bits each of varp
+// firedup_2, bits 0-2 for beacon 1, 3-5 for beacon 2): the multiloc's shown form per value (locs
+// 38448 and 38449): 0 unlit (no op), 1 unlit with Light, 2 burning, 3 dying with Add-logs,
+// 4 warning, 5 emergency.
+^beacon_unlit = 0
+^beacon_laid = 1
+^beacon_burning = 2
+^beacon_dying = 3
+
+// 2011's: the transcript: "twenty logs of the same type" to light a beacon, "five logs" to top
+// up a dying one.
+^firedup_light_logs = 20
+^firedup_topup_logs = 5
+
+// 2011's: cache 786: Blaze (firedup_tender1) is on the cliffs by the River Salve at 53_54 and
+// beacon 1 (loc 38448) is at 3396,3464 (l53_54 4,8); Fyre (firedup_tender2) tends beacon 2
+// (loc 38449) at 3343,3510 (l52_54 15,54).

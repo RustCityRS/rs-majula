@@ -18,12 +18,14 @@ if (p_finduid(uid) = true) {
 }
 
 // A log out and in again, as the harness cannot log a player out: what is not
-// saved (%macro_event) goes, and the login queue runs: `::~macro_event_relog`.
+// saved (%macro_event) goes, every side tab opens, as ~login's, and the login
+// queue runs: `::~macro_event_relog`.
 [debugproc,macro_event_relog]
 if_close;
 if (p_finduid(uid) = true) {
     ~macro_event_logout;
     %macro_event = 0;
+    ~initalltabs;
     queue(macro_event_login, 0, 0);
 } else {
     @please_finish;

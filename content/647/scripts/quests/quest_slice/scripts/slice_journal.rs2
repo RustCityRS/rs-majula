@@ -1,0 +1,32 @@
+// Another Slice of H.A.M.'s journal, the quest list's row 123 (quest_list.rs2).
+// 2011's: the quest's name, requirements and rewards (spec another_slice_of_ham.toml).
+// No source found: every journal line (the wording is ours, each the shortest line the transcript's own
+// facts give), and the struck-through earlier stages.
+[label,questlist_slice]
+def_string $text;
+if (%slice_quest = ^slice_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Ur-tag @dbl@in @red@Dorgesh-Kaan@dbl@, or to @red@Alvijar@dbl@.||@dbl@I need @red@15 Attack@dbl@, @red@25 Prayer@dbl@ and to have completed @red@Death to the Dorgeshuun@dbl@, @red@The Giant Dwarf@dbl@ and @red@Digsite Quest@dbl@.";
+} else if (%slice_quest = ^slice_started) {
+    $text = "@dbl@Ur-tag asked me to help the @red@archaeologist @dbl@Tegdak with a dig near @red@Dorgesh-Kaan@dbl@.";
+} else if (%slice_quest = ^slice_tools) {
+    $text = "@str@Ur-tag asked me to help Tegdak.||@dbl@I need to dig up six @red@artefacts@dbl@ with the @red@trowel@dbl@, clean them with the @red@specimen brush@dbl@ and give them to @red@Tegdak@dbl@.";
+} else if (%slice_quest = ^slice_delivered) {
+    $text = "@str@I have dug up the artefacts.||@dbl@Zanik wants to show the @red@ancient goblin mace @dbl@to the @red@scribe@dbl@.";
+} else if (%slice_quest = ^slice_scribe) {
+    $text = "@str@The scribe could not read the mace.||@dbl@I need to ask @red@Oldak @dbl@for help to reach the @red@Goblin Village@dbl@.";
+} else if (%slice_quest = ^slice_spheres) {
+    $text = "@str@Oldak made me two spheres.||@dbl@I should break a @red@sphere @dbl@to reach the @red@Goblin Village @dbl@and ask the generals about the mace.";
+} else if (%slice_quest = ^slice_village) {
+    $text = "@str@I spoke to the generals.||@dbl@Snipers on the @red@tower @dbl@attacked the village. I need to deal with them.";
+} else if (%slice_quest = ^slice_snipers) {
+    $text = "@str@I killed the snipers.||@dbl@@red@Sigmund @dbl@has taken @red@Zanik@dbl@. I should talk to the @red@generals@dbl@.";
+} else if (%slice_quest = ^slice_kidnapped) {
+    $text = "@str@Sigmund took Zanik.||@dbl@I should meet the goblin @red@sergeants @dbl@in @red@Lumbridge Swamp @dbl@and follow Sigmund through the @red@tunnel@dbl@.";
+} else if (%slice_quest = ^slice_sergeants) {
+    $text = "@str@The sergeants will distract the guards.||@dbl@I need to follow @red@Sigmund @dbl@down the tunnel and @red@rescue Zanik@dbl@.";
+} else if (%slice_quest = ^slice_beaten) {
+    $text = "@str@I defeated Sigmund.||@dbl@I should @red@untie Zanik@dbl@.";
+} else {
+    $text = "@str@I helped the Dorgeshuun dig, escorted Zanik and defeated Sigmund.||@red@QUEST COMPLETE!";
+}
+~quest_journal("Another Slice of H.A.M.", $text);

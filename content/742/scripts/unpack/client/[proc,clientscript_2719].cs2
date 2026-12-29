@@ -29,10 +29,10 @@ cc_setcolour(0xebe0bc);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
 cc_settextshadow(false);
 cc_settext($string0);
-~clientscript_2722($component0, 0, $boolean2);
+~clientscript_2722($component0, false, $boolean2);
 if_setop($component0, 1, $string0);
-if_setonmouseover($component0, clientscript_2721, $component0, 1, $boolean2, "I11");
+if_setonmouseover($component0, "clientscript_2721($component0, true, $boolean2)");
 if (string_length($string1) > 0) {
     if_setonmouserepeat($component0, "playerdesign4_tooltip($string1, event_com, -1, event_mousex)");
 }
-if_setonmouseleave($component0, clientscript_2721, $component0, 0, $boolean2, "I11");
+if_setonmouseleave($component0, "clientscript_2721($component0, false, $boolean2)");

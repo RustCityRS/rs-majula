@@ -56,11 +56,11 @@ impl ServerProtMessage for HintArrow {
 // and its range in 32-tile units: the client draws it on the minimap only
 // while the player is within `range * 32` tiles of it (Linkable_Sub13).
 
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 const SIZE: usize = 12;
 #[cfg(rev = "742")]
 const SIZE: usize = 14;
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 const PADDING: usize = 6;
 #[cfg(rev = "742")]
 const PADDING: usize = 4;
@@ -156,7 +156,7 @@ impl ServerProtMessage for HintArrow {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for HintArrow {
     fn encode(&self, buf: &mut Packet) {
         let head = |kind: u8| (self.slot << 5) | kind;
@@ -213,7 +213,7 @@ impl ServerProtMessage for HintArrow {
                 return;
             }
         }
-        #[cfg(rev = "647")]
+        #[cfg(before_742)]
         buf.p2(self.model_id.g2());
         #[cfg(rev = "742")]
         buf.p4(self.model_id.int());

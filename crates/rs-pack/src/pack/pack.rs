@@ -130,7 +130,7 @@ fn pack_cached_assets(
         "flu",
         #[cfg(since_530)]
         "bas",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "cursor",
         #[cfg(since_647)]
         "hitmark",
@@ -138,19 +138,19 @@ fn pack_cached_assets(
         "skybox",
         #[cfg(since_742)]
         "headbar",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "billboard",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "particleeffector",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "particleemitter",
         #[cfg(since_647)]
         "light",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "mel",
         #[cfg(since_530)]
         "msi",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "quest",
         #[cfg(since_530)]
         "quickchatcat",
@@ -230,7 +230,7 @@ fn pack_cached_assets(
                     "flu" => flu::pack_flus(fc, registry, constants)?,
                     #[cfg(since_530)]
                     "bas" => bas::pack_bases(fc, registry, constants)?,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "cursor" => cursor::pack_cursors(fc, registry, constants)?,
                     #[cfg(since_647)]
                     "hitmark" => hitmark::pack_hitmarks(fc, registry, constants)?,
@@ -238,23 +238,23 @@ fn pack_cached_assets(
                     "skybox" => skybox::pack_skyboxes(fc, registry, constants)?,
                     #[cfg(since_742)]
                     "headbar" => headbar::pack_headbars(fc, registry, constants)?,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "billboard" => billboard::pack_billboards(fc, registry, constants)?,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "particleeffector" => {
                         particleeffector::pack_particleeffectors(fc, registry, constants)?
                     }
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "particleemitter" => {
                         particleemitter::pack_particleemitters(fc, registry, constants)?
                     }
                     #[cfg(since_647)]
                     "light" => light::pack_lights(fc, registry, constants)?,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "mel" => mel::pack_mels(fc, registry, constants, param_types)?,
                     #[cfg(since_530)]
                     "msi" => msi::pack_msis(fc, registry, constants)?,
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "quest" => quest::pack_quests(fc, registry, constants, param_types)?,
                     #[cfg(since_530)]
                     "quickchatcat" => quickchatcat::pack_quickchatcats(fc, registry, constants)?,
@@ -364,7 +364,7 @@ impl FileCache {
         "varpbit",
         #[cfg(since_530)]
         "bas",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "cursor",
         #[cfg(since_647)]
         "hitmark",
@@ -372,19 +372,19 @@ impl FileCache {
         "skybox",
         #[cfg(since_742)]
         "headbar",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "billboard",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "particleeffector",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "particleemitter",
         #[cfg(since_647)]
         "light",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "mel",
         #[cfg(since_530)]
         "msi",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "quest",
         #[cfg(since_530)]
         "quickchatcat",
@@ -412,11 +412,11 @@ impl FileCache {
         "varclan",
         #[cfg(since_647)]
         "itemcode",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "config37",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "config38",
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "config39",
         #[cfg(since_647)]
         "config45",

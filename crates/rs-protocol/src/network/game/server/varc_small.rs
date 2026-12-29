@@ -8,28 +8,35 @@ use rs_protocol_macros::server_prot;
 pub struct VarcSmall {
     pub id: u16,
     pub val: u8,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
 impl VarcSmall {
-    /// Whether `val` fits this packet's byte, which 530 reads unsigned and 647
-    /// signed; a larger one goes as VARC_LARGE.
+    /// The client reads the value as unsigned in 530 and signed from 592.
     pub fn fits(val: i32) -> bool {
         #[cfg(rev = "530")]
         let fits = u8::try_from(val).is_ok();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let fits = i8::try_from(val).is_ok();
         fits
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for VarcSmall {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt1(self.verify);
         buf.p1_alt2(self.val);
         buf.p2_alt3(self.id);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.verify);
+        buf.p2(self.id);
+        buf.p1_alt3(self.val);
     }
 
     fn sizeof(&self) -> usize {

@@ -7,7 +7,7 @@ pub struct PlayerInfoTempMoveSpeed {
 
 impl InfoMessage for PlayerInfoTempMoveSpeed {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
-        #[cfg(rev = "647")]
+        #[cfg(all(since_592, before_742))]
         buf.p1_alt2(self.move_speed);
         #[cfg(rev = "742")]
         buf.p1_alt3(self.move_speed);
