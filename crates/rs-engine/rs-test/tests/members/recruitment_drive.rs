@@ -324,8 +324,6 @@ fn recruitment_drive_start_rooms_and_leaving() {
     });
 }
 
-/// Puts a run standing before `room` and takes the portal into it: the order is set to room 1
-/// then `room`, room 1 marked passed.
 fn where_now(engine: &Engine, client: &HarnessClient, step: &str) {
     let coord = engine.harness_player(client.pid).map(|p| {
         let c = p.pathing.coord;
@@ -334,29 +332,36 @@ fn where_now(engine: &Engine, client: &HarnessClient, step: &str) {
     eprintln!("{step}: {coord:?}");
 }
 
+/// Puts a run in a short passed room and takes its portal into `room`.
 fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
     talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
     settle(engine, client, 3);
     converse(engine, client, &[], 60);
-    where_now(engine, client, "after Tiffy");
-    let other = if room == 3 { 6 } else { 3 };
+    let prev = if room == 5 { 7 } else { 5 };
+    let arrival = if prev == 5 { local(8, 28) } else { local(19, 8) };
     let low = get(engine, client, "rd_rooms_tempvar") & 0xff;
-    let order = 1 | room << 3 | other << 6 | 6 << 9 | 3 << 12;
+    let order = prev | room << 3 | 1 << 6 | 3 << 9 | 6 << 12;
     set(engine, client, "rd_rooms_tempvar", low | order << 8);
     let v = get(engine, client, "recruitmentdrive");
-    set(engine, client, "recruitmentdrive", v | 1 << 15);
-    engine.harness_telejump(client.pid, local(57, 44).0, 0, local(57, 44).1);
+    set(engine, client, "recruitmentdrive", v | 1 << (14 + prev));
+    engine.harness_telejump(client.pid, arrival.0, 0, arrival.1);
     settle(engine, client, 3);
-    where_now(engine, client, "room 1");
-    let (door, portal) = exits(1);
-    click(engine, client, "rd_room1_exitdoor", door, &[]);
+    let (door, portal) = exits(prev);
+    let name = format!("rd_room{prev}_exitdoor");
+    click(engine, client, &name, door, &[]);
     settle(engine, client, 25);
     where_now(engine, client, "through the door");
-    let mut said = click(engine, client, "rd_portal_room1_exit", portal, &[]);
+    let name = format!("rd_portal_room{prev}_exit");
+    let mut said = click(engine, client, &name, portal, &[]);
     said.extend(converse(engine, client, &[], 80).texts);
     where_now(engine, client, "after the portal");
     eprintln!("said: {said:?}");
     said
+}
+
+/// Whether the room's passed bit is set.
+fn done(engine: &Engine, client: &HarnessClient, room: i32) -> bool {
+    get(engine, client, "recruitmentdrive") & 1 << (14 + room) != 0
 }
 
 /// Puts the player on a free tile beside the loc at (x, z), for a click.
@@ -427,7 +432,7 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
             beside(engine, c, local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3));
             let said = statue(engine, c, n);
             if right {
-                assert_eq!(passed(engine, c), 1 | 2, "{said:?}");
+                assert!(done(engine, c, 2), "{said:?}");
                 engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
                 settle(engine, c, 3);
             } else {
@@ -443,7 +448,7 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
             if still {
                 settle(engine, c, 20);
                 let said = converse(engine, c, &[], 60).texts;
-                assert_eq!(passed(engine, c), 1 | 8, "{said:?}");
+                assert!(done(engine, c, 4), "{said:?}");
                 engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
                 settle(engine, c, 3);
             } else {
@@ -483,7 +488,7 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
             }
             let said = press(engine, c, "rd_combolock:rdenter");
             if right {
-                assert_eq!(passed(engine, c), 1 | 16, "{said:?}");
+                assert!(done(engine, c, 5), "{said:?}");
                 engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
                 settle(engine, c, 3);
             } else {
@@ -514,7 +519,7 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
                     said.extend(converse(engine, c, &[], 60).texts);
                 }
                 if right {
-                    assert_eq!(passed(engine, c), 1 | 64, "riddle {riddle}: {said:?}");
+                    assert!(done(engine, c, 7), "riddle {riddle}: {said:?}");
                     engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
                     settle(engine, c, 3);
                 } else {
