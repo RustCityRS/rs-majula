@@ -38,7 +38,18 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
         .harness_player(client.pid)
-        .expect("eagles_peak.rs:41")
+        .unwrap_or_else(|| {
+            let trace = std::backtrace::Backtrace::force_capture().to_string();
+            let from: Vec<&str> = trace
+                .lines()
+                .filter(|l| l.contains("eagles_peak"))
+                .collect();
+            panic!(
+                "no player for {name} at tick {}: {}",
+                engine.clock,
+                from.join(" | ")
+            )
+        })
         .vars
         .get(v.g2())
         .as_int()
@@ -1487,11 +1498,13 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             &mut client,
             &["Ah, you sound like someone who needs a quest doing!"],
         );
+        eprintln!("whole quest: check 1, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 5);
 
         stand_by(engine, &mut client, 0, BOOKS);
         op_loc1(engine, &mut client, "eaglepeak_books_multi", BOOKS);
         op_held(engine, &mut client, "hunting_book_of_birds");
+        eprintln!("whole quest: check 2, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 10);
 
         stand_by(engine, &mut client, 0, OUTCROP);
@@ -1502,6 +1515,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             "eaglepeak_entrance_cave_multi",
             OUTCROP,
         );
+        eprintln!("whole quest: check 3, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 15);
         walk_op(
             engine,
@@ -1512,6 +1526,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         assert_eq!(at(engine, &client).1, 3, "into the cave");
 
         talk_nickolaus(engine, &mut client, &["Oh, but I'd come to rescue you."]);
+        eprintln!("whole quest: check 4, tick {}", engine.clock);
         assert_eq!(
             stage(engine, &client),
             20,
@@ -1521,6 +1536,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         for _ in 0..10 {
             walk_op(engine, &mut client, "eaglepeak_feather_pile", PILE);
         }
+        eprintln!("whole quest: check 5, tick {}", engine.clock);
         assert_eq!(
             held(engine, &client, "hunting_eagle_feather"),
             10,
@@ -1571,6 +1587,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             "eaglepeak_dungeon_pedestal_puzzle3",
             TRAP,
         );
+        eprintln!("whole quest: check 6, tick {}", engine.clock);
         assert_eq!(
             held(engine, &client, "eaglepeak_crystal_feather3"),
             1,
@@ -1602,6 +1619,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         );
         walk_op(engine, &mut client, "eaglepeak_hunting_trail_spawn1", HEAP1);
         walk_op(engine, &mut client, "eaglepeak_hunting_trail_spawn2", HEAP2);
+        eprintln!("whole quest: check 7, tick {}", engine.clock);
         assert_eq!(
             tracking(engine, &client),
             3,
@@ -1618,6 +1636,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         }
         let (nid, ..) =
             npc(engine, &client, "eaglepeak_uber_kebbit").expect("the kebbit comes out");
+        eprintln!("whole quest: check 8, tick {}", engine.clock);
         assert_eq!(
             engine
                 .get_npc(nid)
@@ -1630,6 +1649,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         beat_kebbit(engine, &mut client, nid);
         settle(engine, &mut client, 6);
         walk_op(engine, &mut client, "eaglepeak_kebbit_cavemid", OPENING);
+        eprintln!("whole quest: check 9, tick {}", engine.clock);
         assert_eq!(
             held(engine, &client, "eaglepeak_crystal_feather2"),
             1,
@@ -1690,12 +1710,14 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         wear_held(engine, &mut client, "hunting_eagle_cape");
         walk_past(engine, &mut client);
         arrive(engine, &mut client);
+        eprintln!("whole quest: check 10, tick {}", engine.clock);
         assert_eq!(
             at(engine, &client),
             (EAGLE_NORTH.0, 3, EAGLE_NORTH.1),
             "past the eagle"
         );
         talk_nickolaus(engine, &mut client, &[]);
+        eprintln!("whole quest: check 11, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 25);
         walk_past(engine, &mut client);
         arrive(engine, &mut client);
@@ -1712,6 +1734,7 @@ fn the_whole_quest_from_charlie_to_the_reward() {
             ],
             400,
         );
+        eprintln!("whole quest: check 12, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 35);
         assert_eq!(held(engine, &client, "hunting_ferret"), 1);
 
@@ -1724,8 +1747,10 @@ fn the_whole_quest_from_charlie_to_the_reward() {
         stand_by(engine, &mut client, 0, CHARLIE);
         talk(engine, &mut client, &[]);
         settle(engine, &mut client, 5);
+        eprintln!("whole quest: check 13, tick {}", engine.clock);
         assert_eq!(stage(engine, &client), 40);
         assert_eq!(varp(engine, &client, "qp") - qp, 2, "2 quest points");
+        eprintln!("whole quest: check 14, tick {}", engine.clock);
         assert_eq!(
             engine
                 .harness_player(client.pid)
