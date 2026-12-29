@@ -560,8 +560,29 @@ fn reach(
     if !unreached(&t) {
         return t;
     }
+    let (x, z, level) = at(engine, client);
+    println!("  unreached {loc} {to:?}, at ({x}, {z}, {level})");
+    for dz in (-1..=1i32).rev() {
+        let row: Vec<String> = (-2..=3i32)
+            .map(|dx| {
+                let (fx, fz) = ((to.0 as i32 + dx) as u16, (to.1 as i32 + dz) as u16);
+                let bits: Vec<u32> = (0..32)
+                    .filter(|bit| rsmod::is_flagged(fx, fz, level, 1 << bit))
+                    .collect();
+                format!("({fx},{fz}) {bits:?}")
+            })
+            .collect();
+        println!("  {}", row.join("  "));
+    }
     open_doors(engine, client);
-    op_loc(engine, client, op, loc, to, choices)
+    let t = op_loc(engine, client, op, loc, to, choices);
+    println!(
+        "  after the doors: texts {:?}, chat {:?}, at {:?}",
+        t.texts,
+        t.messages,
+        at(engine, client)
+    );
+    t
 }
 
 /// Up or down the mansion's staircase.
@@ -747,6 +768,17 @@ fn murder_mystery_plays_from_the_gate_to_the_reward() {
                 (2731, 3582),
                 &["Yes, it might be useful."],
             );
+            // There are two sacks side by side; a player who cannot get to one clicks the other.
+            if held(engine, &client, "murderpaper") == 0 {
+                reach(
+                    engine,
+                    &mut client,
+                    2,
+                    "murdersacks",
+                    (2732, 3582),
+                    &["Yes, it might be useful."],
+                );
+            }
             assert_eq!(held(engine, &client, "murderpaper"), 1);
             use_on(engine, &mut client, "pot_flour", obj);
             use_on(engine, &mut client, "murderpaper", &format!("{obj}dust"));
