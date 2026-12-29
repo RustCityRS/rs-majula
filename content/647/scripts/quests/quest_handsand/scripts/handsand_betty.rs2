@@ -153,7 +153,11 @@ if (last_useitem = handsand_truthserum) {
 [aplocu,sarim_counter]
 ~displaymessage(^dm_default);
 
-[aplocu,handsand_counter]
+// Beside the counter the op runs, from further off the ap.
+[oplocu,handsand_counter] @handsand_use_counter;
+[aplocu,handsand_counter] @handsand_use_counter;
+
+[label,handsand_use_counter]
 if (last_useitem ! handsand_rose_lens) {
     ~displaymessage(^dm_default);
     return;

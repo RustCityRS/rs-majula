@@ -16,6 +16,7 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -1057,9 +1058,16 @@ fn level_of(engine: &Engine, client: &HarnessClient) -> u8 {
 
 /// Stands beside `(x, z)` on `level`.
 fn beside_on(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    let at = (1i16..=2)
-        .flat_map(|r| [(0i16, -r), (0, r), (-r, 0), (r, 0), (r, r), (-r, -r)])
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+    let tile = |(dx, dz): (i16, i16)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+    // A side with no wall between first: the npcs wander.
+    let open = [(0i8, -1i8), (0, 1), (-1, 0), (1, 0)]
+        .into_iter()
+        .filter(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(|(dx, dz)| (dx as i16, dz as i16));
+    let any = (1i16..=2).flat_map(|r| [(0i16, -r), (0, r), (-r, 0), (r, 0), (r, r), (-r, -r)]);
+    let at = open
+        .chain(any)
+        .map(tile)
         .find(|&(ax, az)| walkable(ax, level, az))
         .expect("a tile beside");
     engine.harness_telejump(client.pid, at.0, level, at.1);

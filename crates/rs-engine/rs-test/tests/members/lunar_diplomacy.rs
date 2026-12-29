@@ -7,6 +7,7 @@ use rs_util::{Nid, Pid};
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
@@ -1334,10 +1335,15 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
         // Both are moved about the platform.
         let start = coord_of(engine, pid);
         let mut moved = false;
-        for _ in 0..40 {
+        // A shuffle every 25 ticks; one of its three layouts is the start's own, so up to eight.
+        for _ in 0..200 {
             set_varbit(engine, pid, "life_points", 100);
+            client.send(ClientProt::NoTimeout, &[]);
             engine.tick();
             moved |= coord_of(engine, pid) != start;
+            if moved {
+                break;
+            }
         }
         assert!(moved, "the player teleports around the platform");
 

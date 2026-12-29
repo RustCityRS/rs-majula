@@ -375,7 +375,8 @@ fn the_ghostspeaking_gardener_agrees_to_show_the_place() {
             talk_to(&mut client, nid);
             t = converse(engine, &mut client, &["What happened to your head?"], 8);
             if !t.texts.is_empty() {
-                let more = converse(engine, &mut client, &[], 300);
+                // The talk may be over already: a client silent for 100 ticks is logged out.
+                let more = converse(engine, &mut client, &[], 60);
                 t.texts.extend(more.texts);
                 break;
             }

@@ -16,6 +16,7 @@ use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 
 static TURN: Mutex<()> = Mutex::new(());
 
@@ -92,12 +93,17 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     client.packets();
 }
 
-/// A walkable tile beside (x, z) on `level`.
+/// A walkable tile beside (x, z) on `level`, one with no wall between if there is any: the npcs wander.
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
-    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+    let sides = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)];
+    let tile = |(dx, dz): (i8, i8)| (x.wrapping_add_signed(dx as i16), z.wrapping_add_signed(dz as i16));
+    let free = |&(x, z): &(u16, u16)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000);
+    sides
         .into_iter()
-        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .filter(|&(dx, dz)| rsmod::can_travel(level, x, z, dx, dz, 1, 0, CollisionType::Normal))
+        .map(tile)
+        .find(free)
+        .or_else(|| sides.into_iter().map(tile).find(free))
         .unwrap_or_else(|| panic!("a walkable tile beside {x}, {z}"))
 }
 

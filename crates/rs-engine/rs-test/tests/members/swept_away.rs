@@ -494,7 +494,7 @@ fn basement_puzzle_solves_and_gives_the_wand() {
         assert!(talk.said("enchant that broom"), "{:?}", talk.texts);
         assert_eq!(count(engine, &client, "swept_wand"), 0);
         assert_eq!((swept1(engine, &client) >> 27) & 1, 1, "enchanted");
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "{:?}", engine.script_errors.take());
     });
 }
 
@@ -628,7 +628,7 @@ fn sand_pattern_solves_either_way() {
         ];
         sweep(engine, &mut client, base, &lines);
         assert_eq!(puzzle3(engine, &client), 1, "lines 1, 5, 12, 16");
-        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors, "{:?}", engine.script_errors.take());
     });
 }
 

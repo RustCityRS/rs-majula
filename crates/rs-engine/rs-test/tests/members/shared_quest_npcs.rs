@@ -163,8 +163,8 @@ fn shared_items_work_in_both_orders() {
                 give(engine, &client, 1, b);
                 use_on(engine, &mut client, from, to);
                 assert!(held(engine, &client, made), "{} on {}", from.1, to.1);
-                // Shut the box the result may have opened.
-                converse(engine, &mut client, &[], 100);
+                // Shut the box the result may have opened (a client silent for 100 ticks is logged out).
+                converse(engine, &mut client, &[], 10);
             }
         }
     });
