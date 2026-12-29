@@ -32,7 +32,7 @@ npc_statheal(hitpoints, 1, 0);
 // STAND-IN: when the line is said is not shown, said the first time it is beaten down.
 [proc,slayer_hold_zygomite](int $finished)
 ~slayer_hold($finished);
-if ($finished = 1 | %slayer_last_legs = 1) {
+if ($finished = 1 | %slayer_last_legs ! 0) {
     return;
 }
 %slayer_last_legs = 1;
@@ -40,13 +40,18 @@ if (finduid(%npc_aggressive_player) = true) {
     mes("The zygomite is on its last legs! Finish it quickly!");
 }
 
+// A hit landing on the same tick leaves 0 life points before the hold has run:
+// the finisher still kills then, once (%slayer_last_legs = 2).
 [proc,slayer_finish]
-if (npc_stat(hitpoints) = 0) {
+if (%slayer_last_legs = 2) {
     return;
 }
+%slayer_last_legs = 2;
 %npc_aggressive_player = uid;
-npc_heropoints(npc_stat(hitpoints));
-npc_damage(^hitmark_damage, npc_stat(hitpoints));
+if (npc_stat(hitpoints) > 0) {
+    npc_heropoints(npc_stat(hitpoints));
+    npc_damage(^hitmark_damage, npc_stat(hitpoints));
+}
 npc_queue(3, 1, 0);
 
 // Salt: https://runescape.wiki/w/Bag_of_salt?oldid=4300487
