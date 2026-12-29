@@ -1,0 +1,47 @@
+// Glod (part 7). Sources: the 2011 wiki "Glod" (revid 4181271, 2011-04-21): level 138, 1,600
+// life points, melee, max hit about 240, aggressive; always two big bones and the golden goblin,
+// uncut ruby, uncut sapphire and a watering can (the quest page, revid 535624, lists these too).
+// Not built, no rate, damage or wording: the long bone, prayer drain, taunts, quakes, heals, the
+// stronger return and the cannon refusal. No source at all: Attack, Strength, Defence, bonuses.
+// STAND-IN: Attack, Strength, Defence and bonuses are unsourced; left at the config defaults.
+
+[ai_opplayer2,grim_glod]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+def_int $attack_roll = ~npc_melee_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    ~playerhit_n_melee(true, randominc(240), npc_param(attackrate));
+    return;
+}
+~playerhit_n_melee(true, 0, npc_param(attackrate));
+
+[ai_queue3,grim_glod]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    // big bones do not stack
+    // STAND-IN: the dropped can's doses are not given by W; a full "Watering Can (4)" as Sal's
+    // Realm's Grim Tales guide lists it.
+    obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+    obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+    obj_add(npc_coord, uncut_ruby, 1, ^lootdrop_duration);
+    obj_add(npc_coord, uncut_sapphire, 1, ^lootdrop_duration);
+    obj_add(npc_coord, watering_can_4, 1, ^lootdrop_duration);
+    obj_add(npc_coord, grim_golden_goblin, 1, ^lootdrop_duration);
+    queue(grim_glod_killed, 0, 0);
+}
+
+[queue,grim_glod_killed]
+%grim_giant_dead = 1;

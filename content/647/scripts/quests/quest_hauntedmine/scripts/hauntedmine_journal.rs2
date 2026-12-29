@@ -1,0 +1,13 @@
+// Haunted Mine's journal (row 58, struct_569). No 2010-2011 source of the journal's words was
+// found: the 2025 wiki's journal is RS3's. Our wording, the shortest line the quest's own sourced
+// facts give. Stages in the cache: 0 not started, 1 started, 11 complete.
+[label,questlist_hauntedmine]
+def_string $text;
+if (%hauntedmine = ^hauntedmine_not_started) {
+    $text = "@dbl@I can start this quest by speaking to the @red@Saradominist Zealot @dbl@near the @red@Haunted Mine @dbl@in @red@Mort Myre Swamp@dbl@.||@dbl@I must have completed @red@Priest in Peril@dbl@, and have @red@15 Agility @dbl@and @red@35 Crafting@dbl@.";
+} else if (%hauntedmine < ^hauntedmine_complete) {
+    $text = "@dbl@I have spoken to the @red@Saradominist Zealot@dbl@, who wants to recreate the @red@salve amulet@dbl@. I must find a way into the @red@mine @dbl@and cut a @red@Salve shard @dbl@from the crystals in its lowest level.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Haunted Mine", $text);
