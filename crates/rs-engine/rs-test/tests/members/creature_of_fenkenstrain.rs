@@ -13,6 +13,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -396,6 +397,8 @@ fn digging_the_right_grave_in_the_woods_gives_the_empty_head() {
     runner::on_loaded_engine(|engine| {
         let mut client = ready(engine, "fenk_dig", 1);
         kit(engine, &client, &[("spade", 1)], None);
+        // The woods' trees and vampyres attack, and a hit closes the message box.
+        world::calm(engine, 3597, 3493, 32);
         engine.harness_telejump(client.pid, 3608, 0, 3490);
         settle(engine, &mut client, 3);
         let read = op_loc(engine, &mut client, 1, "fenk_grave_poor", (3608, 3491), &[]);

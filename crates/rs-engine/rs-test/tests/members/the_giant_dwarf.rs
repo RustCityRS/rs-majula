@@ -17,6 +17,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -870,25 +871,7 @@ const RIKI: &str = "dwarf_city_shop_sculpture_model_multi";
 /// Teleports beside the nearest spawn of `name`.
 fn go(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     let nid = npc_near(engine, client, name);
-    let c = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.nid() == nid)
-        .unwrap()
-        .npc
-        .pathing
-        .coord;
-    // The Consortium's npcs are upstairs, some behind a desk.
-    let level = c.y();
-    let (x, z) = [1i16, 2]
-        .into_iter()
-        .flat_map(|d| [(d, 0i16), (-d, 0), (0, d), (0, -d)])
-        .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile by {name}"));
-    engine.harness_telejump(client.pid, x, level, z);
+    world::meet(engine, client.pid, nid);
     settle(engine, client, 3);
 }
 

@@ -12,6 +12,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -297,18 +298,19 @@ fn go_beside(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
 /// Goes to the npc and returns its nid.
 fn go_to(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
     let want = ty(engine, "npc", name);
-    let (nid, x, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == want)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{name} spawned"));
-    go_beside(engine, client, x, z);
+    world::meet(engine, client.pid, nid);
+    for _ in 0..3 {
+        engine.tick();
+    }
+    client.packets();
     nid
 }
 
