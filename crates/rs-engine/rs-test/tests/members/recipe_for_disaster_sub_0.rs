@@ -5,7 +5,6 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
@@ -13,6 +12,7 @@ use rs_pack::cache::VarValue;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -25,6 +25,8 @@ const COOKING: usize = 7;
 fn ty(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let id = match kind {
         "obj" => engine.cache.objs.get_by_debugname(name).map(|t| t.id),
+        "npc" => engine.cache.npcs.get_by_debugname(name).map(|t| t.id),
+        "loc" => engine.cache.locs.get_by_debugname(name).map(|t| t.id),
         "varp" => engine.cache.varps.get_by_debugname(name).map(|t| t.id),
         "inv" => engine.cache.invs.get_by_debugname(name).map(|t| t.id),
         _ => unreachable!(),
@@ -199,7 +201,11 @@ fn ashes_on_the_fruit_blast_make_the_disgusting_one() {
             for _ in 0..3 {
                 engine.tick();
             }
-            assert_eq!(total(engine, &client, "hundred_fruit_blast"), made, "{blast}");
+            assert_eq!(
+                total(engine, &client, "hundred_fruit_blast"),
+                made,
+                "{blast}"
+            );
             assert_eq!(total(engine, &client, "ashes"), 1 - made, "{blast}");
         }
     });
@@ -264,5 +270,269 @@ fn cooking_nine_is_not_offered_the_quest() {
         );
         assert!(talk.unanswered.is_some(), "the option is not on the menu");
         assert_eq!(var(engine, &client, "hundred_main_quest_var"), 0);
+    });
+}
+
+const SHOP: u16 = 620;
+const STOCK: i32 = 620 << 16 | 25;
+const SLOT_COMPONENTS: u16 = 6;
+
+fn walkable(x: u16, z: u16) -> bool {
+    !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)
+}
+
+/// Teleports to a walkable square beside (x, z): the long journeys are not walked.
+fn go_beside(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
+    let (bx, bz) = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+        .into_iter()
+        .find(|&(x, z)| walkable(x, z))
+        .unwrap_or_else(|| panic!("a walkable square beside {x}, {z}"));
+    engine.harness_telejump(client.pid, bx, 0, bz);
+    for _ in 0..3 {
+        engine.tick();
+    }
+    client.packets();
+}
+
+/// Goes to the npc and returns its nid.
+fn go_to(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
+    let want = ty(engine, "npc", name);
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z())
+        })
+        .unwrap_or_else(|| panic!("{name} spawned"));
+    go_beside(engine, client, x, z);
+    nid
+}
+
+/// Ticks until the shop is open.
+fn await_shop(engine: &mut Engine, client: &mut HarnessClient) {
+    for _ in 0..15 {
+        engine.tick();
+        if engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(SHOP)
+        {
+            engine.tick();
+            client.packets();
+            return;
+        }
+    }
+    panic!(
+        "the shop opens: {:?}",
+        HarnessClient::game_messages(&client.packets())
+    );
+}
+
+/// Buys one of `obj` from the open shop's stock slot, and closes the shop by leaving.
+fn buy(engine: &mut Engine, client: &mut HarnessClient, slot: u16, obj: &str) {
+    let before = total(engine, client, obj);
+    client.if_button(2, STOCK, slot * SLOT_COMPONENTS, TypeId::NULL);
+    for _ in 0..2 {
+        engine.tick();
+    }
+    assert_eq!(total(engine, client, obj), before + 1, "bought {obj}");
+}
+
+/// Opens the crate's shop from beside the first crate in the mapsquare.
+fn use_crate(engine: &mut Engine, client: &mut HarnessClient, (mx, mz): (u16, u16)) {
+    let id = ty(engine, "loc", "pillory_rotten_tomato_crate");
+    let (x, z) = (mx * 64..mx * 64 + 64)
+        .flat_map(|x| (mz * 64..mz * 64 + 64).map(move |z| (x, z)))
+        .find(|&(x, z)| engine.zones.find_loc(x, 0, z, id).is_some())
+        .unwrap_or_else(|| panic!("a tomato crate in {mx}_{mz}"));
+    go_beside(engine, client, x, z);
+    client.op_loc(1, x, z, id);
+    await_shop(engine, client);
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = ty(engine, "obj", name);
+    let inv = ty(engine, "inv", "inv");
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap()
+        .slots
+        .iter()
+        .position(|s| s.is_some_and(|i| i.obj == o))
+        .unwrap_or_else(|| panic!("{name} in the backpack")) as u16
+}
+
+/// Uses one backpack item on another.
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) {
+    let (a, b) = (
+        slot_of(engine, client, used),
+        slot_of(engine, client, target),
+    );
+    let (ua, ub) = (ty(engine, "obj", used), ty(engine, "obj", target));
+    client.if_button_t(BACKPACK, a, ua, BACKPACK, b, ub);
+    for _ in 0..4 {
+        engine.tick();
+    }
+    client.packets();
+}
+
+fn talk(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, choices: &[&str]) {
+    talk_to(client, nid);
+    let t = converse(engine, client, choices, 200);
+    assert!(t.unanswered.is_none(), "{:?} {:?}", t.unanswered, t.texts);
+}
+
+#[test]
+fn the_quest_plays_from_the_cook_to_the_reward() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        // Cook's Assistant done and Cooking 10; every stage of this quest is played.
+        let (mut client, nid) = by_the_cook(engine, "rfd_whole", 0, 10);
+        // Counted at login, before Cook's Assistant was marked done.
+        let points_before = var(engine, &client, "qp");
+        talk(
+            engine,
+            &mut client,
+            nid,
+            &[
+                "Do you have any other quests for me?",
+                "Angry! It makes me angry!",
+                "What seems to be the problem?",
+            ],
+        );
+        client.if_button(1, ACCEPT, 0xFFFF, TypeId::NULL);
+        for _ in 0..3 {
+            engine.tick();
+        }
+        converse(engine, &mut client, &[], 60);
+        assert_eq!(var(engine, &client, "hundred_main_quest_var"), 1);
+
+        // The cocktail's raw makings, away from the slots the purchases fill.
+        for (slot, item) in [
+            "cocktail_shaker",
+            "pineapple",
+            "lemon",
+            "orange",
+            "cocktail_glass_empty",
+            "lemon_slices",
+            "ashes",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            give(engine, &client, 20 + slot as u16, item, 1);
+        }
+
+        // Eye of newt: Betty's stock9.
+        let betty = go_to(engine, &mut client, "betty");
+        talk(engine, &mut client, betty, &["Can I see your wares?"]);
+        await_shop(engine, &mut client);
+        buy(engine, &mut client, 8, "eye_of_newt");
+
+        let bartender = go_to(engine, &mut client, "dragon_bartender");
+        talk(
+            engine,
+            &mut client,
+            bartender,
+            &["Can I have some Greenman's Ale?"],
+        );
+        assert_eq!(total(engine, &client, "greenmans_ale"), 1);
+
+        // Rotten tomato: Fadli's Buy.
+        let fadli = go_to(engine, &mut client, "duel_fadli");
+        client.op_npc(5, fadli);
+        await_shop(engine, &mut client);
+        buy(engine, &mut client, 0, "rotten_tomato");
+
+        use_on(engine, &mut client, "pineapple", "cocktail_shaker");
+        use_on(engine, &mut client, "lemon", "cocktail_shaker");
+        use_on(engine, &mut client, "orange", "cocktail_shaker");
+        use_on(
+            engine,
+            &mut client,
+            "cocktail_glass_empty",
+            "cocktail_shaker",
+        );
+        use_on(
+            engine,
+            &mut client,
+            "unfinished_fruit_blast1",
+            "lemon_slices",
+        );
+        use_on(engine, &mut client, "ashes", "fruit_blast");
+        assert_eq!(total(engine, &client, "hundred_fruit_blast"), 1);
+
+        let cook = go_to(engine, &mut client, "cook");
+        talk(engine, &mut client, cook, &[]);
+        for _ in 0..5 {
+            engine.tick();
+        }
+        assert_eq!(var(engine, &client, "hundred_main_quest_var"), 2);
+        assert_eq!(
+            var(engine, &client, "qp") - points_before,
+            2,
+            "the points for Cook's Assistant and this one are counted"
+        );
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+    });
+}
+
+#[test]
+fn the_tomato_crates_sell_rotten_tomatoes() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        // Varrock, Yanille, Seers' Village.
+        for (name, square) in [
+            ("rfd_crate_v", (50, 53)),
+            ("rfd_crate_y", (40, 48)),
+            ("rfd_crate_s", (41, 54)),
+        ] {
+            let (mut client, _) = by_the_cook(engine, name, 1, 10);
+            give(engine, &client, 0, "coins", 10);
+            use_crate(engine, &mut client, square);
+            buy(engine, &mut client, 0, "rotten_tomato");
+        }
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+    });
+}
+
+#[test]
+fn fadli_talks_banks_and_collects() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        let (mut client, _) = by_the_cook(engine, "rfd_fadli", 1, 10);
+        let fadli = go_to(engine, &mut client, "duel_fadli");
+        talk_to(&mut client, fadli);
+        let said = converse(engine, &mut client, &["What do you do?"], 100);
+        assert!(
+            said.said("To be honest I'm wasted here."),
+            "{:?}",
+            said.texts
+        );
+        talk_to(&mut client, fadli);
+        converse(engine, &mut client, &["Do you watch any matches?"], 100);
+        await_shop(engine, &mut client);
+        // Bank (interface 762) and Collect (109), each from a fresh login.
+        for (name, op, window) in [("rfd_bank", 3, 762), ("rfd_collect", 4, 109)] {
+            let (mut client, _) = by_the_cook(engine, name, 1, 10);
+            let fadli = go_to(engine, &mut client, "duel_fadli");
+            client.op_npc(op, fadli);
+            for _ in 0..5 {
+                engine.tick();
+            }
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(player.is_interface_open(window), "op {op} opens {window}");
+        }
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
 }
