@@ -345,7 +345,13 @@ fn the_attack_button_sets_the_familiar_on_a_foe_that_fights_back_and_can_kill_it
         engine.get_npc_mut(wolf).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         assert!(
             until(engine, &mut client, 300, |e| familiar_of(e, pid).is_none()),
-            "the wolf dies"
+            "the wolf dies: {:?}",
+            [guard, wolf].map(|n| engine.get_npc(n).map(|a| (
+                a.npc.pathing.coord,
+                a.npc.spawn_coord,
+                a.npc.stats.levels[NpcStat::Hitpoints as usize],
+                attacking(engine, n)
+            )))
         );
         settle(engine, &mut client, 3);
         assert_eq!(
