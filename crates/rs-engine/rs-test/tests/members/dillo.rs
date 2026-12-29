@@ -1036,13 +1036,13 @@ fn a_captive_says_where_the_beast_went() {
     });
 }
 
-fn boss_ids(engine: &Engine) -> [u16; 2] {
+fn boss_ids(engine: &Engine) -> [TypeId; 2] {
     ["toktz_ket_dill", "dillo_armadillo_cracked_armour"]
         .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
 }
 
 /// The beast in its cave: (nid, npc id).
-fn beast(engine: &Engine) -> Option<(Nid, u16)> {
+fn beast(engine: &Engine) -> Option<(Nid, TypeId)> {
     let ids = boss_ids(engine);
     engine
         .npc_list
