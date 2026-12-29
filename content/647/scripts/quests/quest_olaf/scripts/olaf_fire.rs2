@@ -36,9 +36,21 @@ if (inv_freespace(inv) < 1) {
 inv_add(inv, olaf_woodplank, 1);
 ~chatnpc("<p,angry>Well, here, have another load. And get it right this time. I can feel...my life slipping away...cough, cough. Splutter");
 
-// The damp planks used on the embers.
+// The damp planks and a tinderbox make the fire (2011 wiki, Olaf's Quest, revision 545901), by the embers'
+// own "Use-driftwood" option or with either item used on them.
+[oploc1,olaf_embers] @olaf_light_fire;
+
 [oplocu,olaf_embers]
-if (last_useitem ! olaf_woodplank | %olaf_quest_var ! ^olafq_planks_given) {
+if (last_useitem ! olaf_woodplank & last_useitem ! tinderbox) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@olaf_light_fire;
+
+[label,olaf_light_fire]
+if (%olaf_quest_var ! ^olafq_planks_given | inv_total(inv, olaf_woodplank) = 0 | inv_total(inv, tinderbox) = 0) {
+    // STAND-IN: no source gives a line for a missing item.
+    ~displaymessage(^dm_default);
     return;
 }
 inv_del(inv, olaf_woodplank, 1);

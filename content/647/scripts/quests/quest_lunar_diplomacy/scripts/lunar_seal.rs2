@@ -1,9 +1,8 @@
 // The Seal of Passage rule (part 1): a player in the Lunar areas without the seal is sent back
 // to Rellekka. The areas are the Pirates' Cove square (34,59) and the isle and ship squares
 // (33,60) (33,61) (32,60) (32,61).
-// STAND-IN: send-back destination, Lokar's tile.
-// No source found: that Rellekka is where the player is sent (it is Lokar's tile), and the timer
-// is not restored at login; it starts when Lokar sails the player.
+// STAND-IN: the send-back tile (the 2011 quest page says Rellekka; Lokar's tile is ours), and no source for
+// the timer at login: it is not restored; it starts when Lokar sails the player.
 [proc,lunar_areas]()(boolean)
 def_int $sx = divide(coordx(coord), 64);
 def_int $sz = divide(coordz(coord), 64);
