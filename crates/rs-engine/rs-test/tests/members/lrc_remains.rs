@@ -43,7 +43,9 @@ fn minerals(engine: &Engine, client: &HarnessClient) -> u32 {
         .get_by_debugname("lrc_living_minerals")
         .unwrap()
         .id;
-    let player = engine.harness_player(client.pid).expect("the player is gone");
+    let player = engine
+        .harness_player(client.pid)
+        .expect("the player is gone");
     player.invs.get(&inv).unwrap().total(obj)
 }
 
@@ -120,8 +122,8 @@ fn defeat(
     name: &str,
     remains: &str,
 ) -> (Nid, (u16, u16)) {
-    let (nid, x, z) = find(engine, name, (57 * 64, 79 * 64 + 32))
-        .unwrap_or_else(|| panic!("{name} is spawned"));
+    let (nid, x, z) =
+        find(engine, name, (57 * 64, 79 * 64 + 32)).unwrap_or_else(|| panic!("{name} is spawned"));
     let spot = (x, z);
     for _ in 0..40 {
         let Some(n) = engine.get_npc_mut(nid) else {
@@ -149,27 +151,39 @@ fn defeat(
     panic!("{name} left no {remains}");
 }
 
-/// Clicks Mine from beside the remains, returning the messages of the next 20 ticks.
+/// Stands on `tile`, clicks Mine and returns the messages of the next 20 ticks.
+fn click(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    remains: Nid,
+    tile: (u16, u16),
+) -> Vec<String> {
+    let mut said = Vec::new();
+    engine.harness_telejump(client.pid, tile.0, 0, tile.1);
+    ticks(engine, client, 2, &mut said);
+    client.op_npc(1, remains);
+    ticks(engine, client, 20, &mut said);
+    said
+}
+
+/// Clicks Mine from the tiles beside the remains until one of them is answered,
+/// returning the messages and that tile.
 fn mine(
     engine: &mut Engine,
     client: &mut HarnessClient,
     remains: Nid,
     at: (u16, u16),
-) -> Vec<String> {
-    let mut said = Vec::new();
+) -> (Vec<String>, (u16, u16)) {
     for tile in around(at) {
         if engine.get_npc_mut(remains).is_none() {
             break;
         }
-        engine.harness_telejump(client.pid, tile.0, 0, tile.1);
-        ticks(engine, client, 2, &mut said);
-        client.op_npc(1, remains);
-        ticks(engine, client, 20, &mut said);
+        let said = click(engine, client, remains, tile);
         if !said.is_empty() {
-            break;
+            return (said, tile);
         }
     }
-    said
+    (Vec::new(), at)
 }
 
 fn leaves_remains_that_give_minerals(name: &str, remains: &str, who: &str) {
@@ -185,7 +199,7 @@ fn leaves_remains_that_give_minerals(name: &str, remains: &str, who: &str) {
             .vars
             .get(XP_COUNTER)
             .as_int();
-        let said = mine(engine, &mut client, left, at);
+        let (said, _) = mine(engine, &mut client, left, at);
         assert!(
             said.iter()
                 .any(|m| m == "You manage to mine some living minerals."),
@@ -206,11 +220,7 @@ fn leaves_remains_that_give_minerals(name: &str, remains: &str, who: &str) {
 
 #[test]
 fn a_protector_leaves_remains() {
-    leaves_remains_that_give_minerals(
-        "lrc_rock_creature_melee",
-        "living_rock_remains",
-        "remprot",
-    );
+    leaves_remains_that_give_minerals("lrc_rock_creature_melee", "living_rock_remains", "remprot");
 }
 
 #[test]
@@ -236,7 +246,7 @@ fn another_player_waits_a_minute_and_72_mining_is_refused() {
             "living_rock_remains",
         );
         engine.harness_telejump(killer.pid, at.0, 0, at.1 - 20);
-        let said = mine(engine, &mut other, left, at);
+        let (said, tile) = mine(engine, &mut other, left, at);
         assert!(said.iter().any(|m| m == WAIT_LINE), "{said:?}");
         assert_eq!(minerals(engine, &other), 0);
 
@@ -244,12 +254,18 @@ fn another_player_waits_a_minute_and_72_mining_is_refused() {
         let player = engine.harness_player_mut(other.pid).unwrap();
         player.stats.levels[MINING] = 72;
         player.stats.base_levels[MINING] = 72;
-        mine(engine, &mut other, left, at);
+        // The refusal is a dialogue box, not a message: one click, so the remains
+        // do not time out while every other tile is tried.
+        click(engine, &mut other, left, tile);
+        assert!(
+            engine.get_npc_mut(left).is_some(),
+            "the remains are still there"
+        );
         assert_eq!(minerals(engine, &other), 0, "72 Mining mined them");
         let player = engine.harness_player_mut(other.pid).unwrap();
         player.stats.levels[MINING] = 73;
         player.stats.base_levels[MINING] = 73;
-        let said = mine(engine, &mut other, left, at);
+        let said = click(engine, &mut other, left, tile);
         assert!(minerals(engine, &other) >= 5, "{said:?}");
     });
 }
