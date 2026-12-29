@@ -30,7 +30,6 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
-
 fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
@@ -40,8 +39,6 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .get(v.g2())
         .as_int()
 }
-
-/// Bits `from..=to` of varp 1178, `wolf_var`: `wolf_quest` 1-10, `wolf_trapdoor` 11-12,
 
 fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
@@ -61,7 +58,6 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     }
     client.packets();
 }
-
 
 fn beside(x: u16, level: u8, z: u16) -> (u16, u16) {
     [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
