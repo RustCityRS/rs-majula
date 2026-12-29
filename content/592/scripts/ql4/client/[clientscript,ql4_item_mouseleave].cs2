@@ -1,0 +1,23 @@
+// 1949
+[clientscript,ql4_item_mouseleave](int $int0, int $int1, int $int2)
+def_struct $struct3 = enum(int, struct, enum_169, $int0);
+def_component $component4 = struct_param($struct3, param_152);
+def_component $component5 = struct_param($struct3, param_670);
+def_int $int6 = calc(%varplayerbit_697 - 1000 * ($int0 - 1));
+if (struct_param($struct3, param_693) > 0) {
+    $int6 = calc(%varplayerbit_697 - 1000 * (struct_param($struct3, param_693) - 1));
+}
+if (cc_find($component4, $int1) = true) {
+    if ($int6 = $int1) {
+        cc_setcolour(0x00ffff);
+    } else if ($int2 = 0) {
+        cc_setcolour(0xff0000);
+    } else if ($int2 = 1) {
+        cc_setcolour(0xffff00);
+    } else {
+        cc_setcolour(0x00ff00);
+    }
+    if ($component5 ! null) {
+        ~deltooltip_action($component5);
+    }
+}

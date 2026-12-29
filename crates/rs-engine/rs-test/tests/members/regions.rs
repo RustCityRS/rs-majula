@@ -300,9 +300,9 @@ fn players_get_a_region_map_and_leave_with_the_region() {
             .expect("REBUILD_REGION");
         let (templates, bytes) = templates(rebuild);
         // The 530 packet ends with the zone z after the keys.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(rev = "530")]
         let keys = rebuild.len() - 7 - bytes - 2;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let keys = rebuild.len() - 7 - bytes;
         assert_eq!(keys, 16, "one key, for mapsquare 50_50");
         // The player's zone, area zone (1, 1) turned once, came from area

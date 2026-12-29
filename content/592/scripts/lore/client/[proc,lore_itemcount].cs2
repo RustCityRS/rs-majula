@@ -1,0 +1,8 @@
+// 771
+[proc,lore_itemcount](obj $obj0)(int)
+switch_obj ($obj0) {
+    case village_snake_hide :
+        return(calc(inv_total(inv, village_snake_hide) + inv_total(inv, templetrek_swamp_snake_hide)));
+    case default :
+        return(~inv_total_available(inv, $obj0));
+}

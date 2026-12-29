@@ -146,8 +146,16 @@ pub fn pack_flos(
                     client.p1(v);
                 }),
 
+                #[cfg(rev = "592")]
+                "texturealt" => parse_number(value, |v: u16| {
+                    server.p1(15);
+                    server.p2(v);
+                    client.p1(15);
+                    client.p2(v);
+                }),
+
                 // 16
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "waterfogoffset" => parse_number(value, |v: u8| {
                     server.p1(16);
                     server.p1(v);

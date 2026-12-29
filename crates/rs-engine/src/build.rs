@@ -2,11 +2,11 @@ pub use rs_entity::build::*;
 
 use crate::active_npc::ActiveNpc;
 use crate::info::NpcSnapshot;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::info::PlayerSnapshots;
 use rs_grid::CoordGrid;
 use rs_util::Nid;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_util::Pid;
 use rs_zone::zone_map::ZoneMap;
 
@@ -15,7 +15,7 @@ use rs_zone::zone_map::ZoneMap;
 pub trait ActiveBuildArea {
     /// Untracks every player, then finds the players in view again at the
     /// preferred view distance.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn rebuild_players(
         &mut self,
         snap: &PlayerSnapshots,
@@ -35,7 +35,7 @@ pub trait ActiveBuildArea {
     /// order, keeping the closest that fit under
     /// [`BuildArea::PREFERRED_PLAYERS`]. The view says who they are, so the
     /// zones are only walked for their order, and only until all are found.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     fn get_nearby_players(
         &mut self,
         snap: &PlayerSnapshots,
@@ -54,7 +54,7 @@ pub trait ActiveBuildArea {
 }
 
 impl ActiveBuildArea for BuildArea {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[inline]
     fn rebuild_players(
         &mut self,
@@ -84,7 +84,7 @@ impl ActiveBuildArea for BuildArea {
         self.npcs.clear();
     }
 
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[inline]
     fn get_nearby_players(
         &mut self,

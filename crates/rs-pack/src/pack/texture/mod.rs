@@ -6,7 +6,7 @@ use crate::archive::JagArchive;
 use crate::archive::{self, ArchiveVersions};
 #[cfg(since_530)]
 use crate::cache::js5::PackedCache;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use crate::cache::texture::MATERIAL_FIELDS;
 #[cfg(since_530)]
 use crate::cache::texture::{OP_NAMES, TextureDef, TextureOp};
@@ -149,11 +149,11 @@ pub fn encode_texture(def: &TextureDef) -> Vec<u8> {
 
     out.push(def.color_op);
     out.push(def.alpha_op);
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     out.push(def.mod_op);
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     out.extend_from_slice(&def.trailing_material);
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     out.extend_from_slice(&def.material);
 
     out
@@ -309,11 +309,11 @@ pub fn parse_texture_text(text: &str) -> TextureDef {
         connections: Vec::new(),
         color_op: 0,
         alpha_op: 0,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         mod_op: 0,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         trailing_material: Vec::new(),
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         material: [0; 9],
     };
 
@@ -371,11 +371,11 @@ pub fn parse_texture_text(text: &str) -> TextureDef {
             Section::Texture => match key {
                 "color" => def.color_op = parse_op_ref(val),
                 "alpha" => def.alpha_op = parse_op_ref(val),
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "mod" => def.mod_op = parse_op_ref(val),
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "trailing" => def.trailing_material = hex_decode(val),
-                #[cfg(all(since_530, before_647))]
+                #[cfg(all(since_530, before_592))]
                 _ => {
                     if let Some(i) = MATERIAL_FIELDS.iter().position(|&(name, _)| name == key) {
                         def.material[i] = if MATERIAL_FIELDS[i].1 {
@@ -385,7 +385,7 @@ pub fn parse_texture_text(text: &str) -> TextureDef {
                         };
                     }
                 }
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 _ => {}
             },
             Section::Op => {

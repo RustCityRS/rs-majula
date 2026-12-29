@@ -301,7 +301,7 @@ impl Engine {
         // it would queue that single tile as the whole route and walk the
         // player straight into the first wall, so the server always pathfinds.
         // Pre-647 clients do send a full client-side path, which stays trusted.
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let client_pathfinder = {
             let _ = client_pathfinder;
             false

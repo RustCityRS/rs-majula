@@ -4,6 +4,8 @@ use rs_protocol::network::game::MAX_PACKET_SIZE;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_protocol::network::game::server::ServerProtMessage;
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server_prot::ServerProt;
 use std::collections::VecDeque;
 use std::mem;
 use std::sync::Arc;
@@ -114,11 +116,11 @@ pub fn create_io(isaac: IsaacPair) -> ClientIO {
 }
 
 /// Ciphers the opcode that starts `frame` with the next ISAAC values: one
-/// byte, or from 647 two when the first is 128 or more.
+/// byte, or from 592 two when the first is 128 or more.
 pub(crate) fn cipher_opcode(isaac: &mut Isaac, frame: &mut [u8]) {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let len = 1;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let len = if frame[0] < 128 { 1 } else { 2 };
     for byte in &mut frame[..len] {
         *byte = byte.wrapping_add(isaac.take_next_value() as u8);
@@ -131,9 +133,9 @@ impl ClientHandle {
         M: ServerProtMessage,
     {
         let frame = M::FRAME as usize;
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let opcode_bytes = 1;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let opcode_bytes = if (M::PROT as u16) < 128 { 1 } else { 2 };
         let len = opcode_bytes + frame + message.sizeof();
         if len > MAX_PACKET_SIZE
@@ -144,9 +146,9 @@ impl ClientHandle {
         if out.data.len() < out.pos + len {
             out.data.resize(out.pos + len, 0);
         }
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         out.p1(M::PROT as u8);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         out.psmart1or2(M::PROT as i32);
         out.pos += frame;
         let start = out.pos;
@@ -177,6 +179,13 @@ impl ClientHandle {
         }
         cipher_opcode(&mut self.isaac_encode, &mut self.write_queue.data);
         self.gather_written(self.write_queue.pos);
+        #[cfg(rev = "592")]
+        if matches!(M::PROT, ServerProt::UrlOpen) {
+            let start = self.gathered.len() - self.write_queue.pos + 2;
+            for byte in &mut self.gathered[start..] {
+                *byte = byte.wrapping_add(self.isaac_encode.take_next_value() as u8);
+            }
+        }
         true
     }
 
@@ -366,6 +375,32 @@ impl Drop for ClientHandle {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[cfg(rev = "592")]
+    use rs_protocol::network::game::server::{logout::Logout, url_open::UrlOpen};
+
+    #[cfg(rev = "592")]
+    #[test]
+    fn url_open_ciphers_the_url_and_leaves_the_length_plain() {
+        let mut handle = create_io(IsaacPair::new(&[0; 4], &[0; 4])).handle;
+        let mut client = IsaacPair::new(&[0; 4], &[0; 4]).encode;
+        let url = "https://example.org/";
+        assert!(handle.write(UrlOpen { url }));
+        assert_eq!(
+            &handle.write_queue.data[2..handle.write_queue.pos],
+            url.as_bytes()
+        );
+        assert!(handle.write(Logout));
+
+        let mut decode = |byte: u8| byte.wrapping_sub(client.take_next_value() as u8);
+        let bytes = &handle.gathered;
+        assert_eq!(decode(bytes[0]), ServerProt::UrlOpen.id());
+        assert_eq!(bytes[1] as usize, url.len());
+        for (&byte, ch) in bytes[2..].iter().zip(url.bytes()) {
+            assert_eq!(decode(byte), ch);
+        }
+        assert_eq!(decode(bytes[2 + url.len()]), ServerProt::Logout.id());
+        assert_eq!(bytes.len(), 3 + url.len());
+    }
 
     /// The parts land as the one var-short packet the write queue would
     /// have built from their join.

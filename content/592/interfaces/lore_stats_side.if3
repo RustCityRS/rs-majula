@@ -1,0 +1,2444 @@
+// 662:0
+[com_0]
+type=rectangle
+x=8
+y=28
+width=173
+height=111
+colour=0x000000
+fill=yes
+trans=200
+
+// 662:1
+[lore_chathead]
+type=model
+x=53
+y=13
+width=78
+height=86
+layer=lore_chathead_1
+model=null
+modelangle=2033,1833,0
+modelzoom=2168
+modelunknown=0,2168,0
+onvartransmit=lore_head_update{lore_npc_head, lore_incubators_var}
+
+// 662:2
+[com_2]
+type=rectangle
+x=14
+y=31
+width=161
+height=105
+colour=0x000000
+fill=yes
+trans=200
+
+// 662:3
+[com_3]
+type=rectangle
+x=23
+y=36
+width=143
+height=95
+colour=0x000000
+fill=yes
+trans=200
+
+// 662:4
+[lore_chathead_1]
+type=layer
+x=5
+y=26
+width=178
+height=114
+
+// 662:5
+[com_5]
+type=graphic
+x=5
+y=25
+width=32
+height=32
+graphic="v2_stone_borders,28"
+colour=0xffffffff
+
+// 662:6
+[com_6]
+type=graphic
+x=37
+y=12
+width=116
+height=32
+graphic="v2_stone_borders,23"
+tiling=yes
+colour=0xffffffff
+opbase= 
+
+// 662:7
+[com_7]
+type=graphic
+x=152
+y=25
+width=32
+height=32
+graphic="v2_stone_borders,29"
+colour=0xffffffff
+
+// 662:8
+[com_8]
+type=graphic
+x=167
+y=57
+width=32
+height=53
+graphic="v2_stone_borders,24"
+tiling=yes
+colour=0xffffffff
+
+// 662:9
+[com_9]
+type=graphic
+x=152
+y=110
+width=32
+height=32
+graphic="v2_stone_borders,31"
+colour=0xffffffff
+
+// 662:10
+[com_10]
+type=graphic
+x=37
+y=126
+width=115
+height=32
+graphic="v2_stone_borders,23"
+tiling=yes
+colour=0xffffffff
+
+// 662:11
+[com_11]
+type=graphic
+x=5
+y=110
+width=32
+height=32
+graphic="v2_stone_borders,30"
+colour=0xffffffff
+
+// 662:12
+[com_12]
+type=graphic
+x=-9
+y=57
+width=32
+height=53
+graphic="v2_stone_borders,24"
+tiling=yes
+colour=0xffffffff
+
+// 662:13
+[com_13]
+type=graphic
+x=121
+y=169
+width=32
+height=47
+graphic="v2_borders_slim,12"
+tiling=yes
+colour=0xffffffff
+
+// 662:14
+[com_14]
+type=graphic
+x=121
+y=210
+width=32
+height=47
+graphic="v2_borders_slim,12"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 662:15
+[com_15]
+type=graphic
+x=-10
+y=-2
+width=166
+height=20
+layer=com_17
+graphic=lore_stats_box
+colour=0xffffffff
+
+// 662:16
+[lore_magic_button]
+type=rectangle
+width=146
+height=14
+layer=com_17
+colour=0xffff00
+trans=255
+
+// 662:17
+[com_17]
+type=layer
+x=21
+y=5
+width=146
+height=14
+layer=lore_familairs
+
+// 662:18
+[points_icon]
+type=graphic
+x=149
+y=213
+width=25
+height=25
+layer=lore_familairs
+graphic="lore_icons,6"
+colour=0xffffffff
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Summoning points remaining")
+
+// 662:19
+[com_19]
+type=model
+x=3
+width=143
+height=13
+layer=com_17
+model=model_31706
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64284,2306,0
+
+// 662:20
+[com_20]
+type=model
+x=2
+width=9
+height=13
+layer=com_17
+model=model_31717
+modelorigin=67,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64282,2306,0
+
+// 662:21
+[com_21]
+type=model
+x=9
+width=9
+height=13
+layer=com_17
+model=model_31703
+modelorigin=60,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64280,2306,0
+
+// 662:22
+[com_22]
+type=model
+x=16
+width=9
+height=13
+layer=com_17
+model=model_31709
+modelorigin=53,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64278,2306,0
+
+// 662:23
+[com_23]
+type=model
+x=23
+width=9
+height=13
+layer=com_17
+model=model_31718
+modelorigin=46,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64276,2306,0
+
+// 662:24
+[com_24]
+type=model
+x=31
+width=8
+height=13
+layer=com_17
+model=model_31705
+modelorigin=38,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64274,2306,0
+
+// 662:25
+[com_25]
+type=model
+x=38
+width=8
+height=13
+layer=com_17
+model=model_31715
+modelorigin=31,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64272,2306,0
+
+// 662:26
+[com_26]
+type=model
+x=45
+width=8
+height=13
+layer=com_17
+model=model_31714
+modelorigin=24,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64270,2306,0
+
+// 662:27
+[com_27]
+type=model
+x=52
+width=8
+height=13
+layer=com_17
+model=model_31708
+modelorigin=17,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64268,2306,0
+
+// 662:28
+[com_28]
+type=model
+x=59
+width=8
+height=13
+layer=com_17
+model=model_31702
+modelorigin=10,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64266,2306,0
+
+// 662:29
+[com_29]
+type=model
+x=66
+width=8
+height=13
+layer=com_17
+model=model_31711
+modelorigin=3,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64264,2306,0
+
+// 662:30
+[com_30]
+type=model
+x=73
+width=8
+height=13
+layer=com_17
+model=model_31712
+modelorigin=-4,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64262,2306,0
+
+// 662:31
+[com_31]
+type=model
+x=80
+width=8
+height=13
+layer=com_17
+model=model_31704
+modelorigin=-11,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64260,2306,0
+
+// 662:32
+[com_32]
+type=model
+x=87
+width=8
+height=13
+layer=com_17
+model=model_31719
+modelorigin=-18,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64258,2306,0
+
+// 662:33
+[com_33]
+type=model
+x=94
+width=8
+height=13
+layer=com_17
+model=model_31707
+modelorigin=-25,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64256,2306,0
+
+// 662:34
+[com_34]
+type=model
+x=101
+width=8
+height=13
+layer=com_17
+model=model_31716
+modelorigin=-32,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64254,2306,0
+
+// 662:35
+[com_35]
+type=model
+x=108
+width=8
+height=13
+layer=com_17
+model=model_31700
+modelorigin=-39,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64252,2306,0
+
+// 662:36
+[com_36]
+type=model
+x=115
+width=9
+height=13
+layer=com_17
+model=model_31701
+modelorigin=-46,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64250,2306,0
+
+// 662:37
+[com_37]
+type=model
+x=122
+width=9
+height=13
+layer=com_17
+model=model_31699
+modelorigin=-53,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64248,2306,0
+
+// 662:38
+[com_38]
+type=model
+x=129
+width=9
+height=13
+layer=com_17
+model=model_31713
+modelorigin=-60,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64246,2306,0
+
+// 662:39
+[com_39]
+type=model
+x=136
+width=9
+height=13
+layer=com_17
+model=model_31710
+modelorigin=-67,0
+modelangle=500,0,0
+modelzoom=1153
+modelunknown=64244,2306,0
+
+// 662:40
+[lore_magic]
+type=text
+y=-1
+width=146
+height=15
+layer=com_17
+textfont=p11_full
+text=S P E C I A L   M O V E
+textalignh=centre
+textalignv=bottom
+colour=0xffffcc
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onvartransmit=script756{lore_spell_points}
+onstattransmit=script756{animallore}
+onmouserepeat=script777(event_com, lore_stats_side:build_layer, 43384905, 1)
+
+// 662:41
+[points_left]
+type=text
+x=146
+y=240
+width=32
+height=15
+layer=lore_familairs
+textfont=p11_full
+text=9999
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xc4b074
+onstattransmit=lore_points_update{animallore}
+
+// 662:42
+[time_icon]
+type=graphic
+x=149
+y=169
+width=25
+height=25
+layer=lore_familairs
+graphic="lore_icons,2"
+colour=0xffffffff
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Familiar time remaining")
+
+// 662:43
+[animal_time_left]
+type=text
+x=146
+y=196
+width=32
+height=15
+layer=lore_familairs
+textfont=p11_full
+text=9999
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xc4b074
+onvartransmit=lore_timer_values_update{lore_timer_var}
+
+// 662:44
+[size_icon]
+type=graphic
+x=149
+y=169
+width=25
+height=25
+layer=lore_pets
+graphic="lore_icons,1"
+colour=0xffffffff
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet size percentage")
+
+// 662:45
+[size_percentage]
+type=text
+x=146
+y=196
+width=32
+height=15
+layer=lore_pets
+textfont=p11_full
+text=100%
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xc4b074
+transmitop=10
+op10= 
+onvartransmit=script753{lore_npc_stats}
+
+// 662:46
+[size_percent]
+type=text
+x=146
+y=196
+width=32
+height=15
+layer=lore_pets
+textfont=p11_full
+text=100%
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xc4b074
+
+// 662:47
+[hunger_icon]
+type=graphic
+x=149
+y=213
+width=25
+height=25
+layer=lore_pets
+graphic="lore_icons,0"
+colour=0xffffffff
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet hunger percentage")
+
+// 662:48
+[hunger]
+type=text
+x=146
+y=240
+width=32
+height=15
+layer=lore_pets
+textfont=p11_full
+text=9999
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xc4b074
+
+// 662:49
+[call_animal_button]
+type=layer
+x=23
+y=216
+width=38
+height=38
+layer=lore_bounding_box
+transmitop=1
+op1=Call Follower
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=script475(event_com, lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Call familiar")
+
+// 662:50
+[call_animal_button_graphic]
+type=graphic
+x=29
+y=223
+width=25
+height=25
+layer=lore_bounding_box
+graphic="lore_icons,3"
+colour=0xffffffff
+
+// 662:51
+[dismiss_button]
+type=layer
+x=76
+y=216
+width=38
+height=38
+layer=lore_bounding_box
+transmitop=1,2
+op1=Dismiss Familiar
+op2=Dismiss Now
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=script475(event_com, lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Dismiss familiar")
+
+// 662:52
+[dismiss_button_graphic]
+type=graphic
+x=83
+y=223
+width=25
+height=25
+layer=lore_bounding_box
+graphic="lore_icons,5"
+colour=0xffffffff
+
+// 662:53
+[com_53]
+type=graphic
+x=13
+y=145
+width=166
+height=20
+graphic=lore_stats_box
+colour=0xffffffff
+
+// 662:54
+[lore_name]
+type=text
+x=15
+y=145
+width=165
+height=20
+layer=lore_bounding_box
+textfont=b12_full
+textalignh=centre
+textalignv=centre
+colour=0xcc9900
+
+// 662:55
+[com_55]
+type=graphic
+x=8
+y=28
+width=32
+height=45
+layer=lore_familairs
+graphic=tradebacking
+tiling=yes
+colour=0xffffffff
+
+// 662:56
+[com_56]
+type=graphic
+x=26
+y=26
+width=32
+height=32
+layer=lore_familairs
+graphic="v2_stone_borders,24"
+colour=0xffffffff
+
+// 662:57
+[com_57]
+type=graphic
+x=11
+y=44
+width=32
+height=32
+layer=lore_familairs
+graphic="v2_stone_borders,31"
+colour=0xffffffff
+opbase= 
+
+// 662:58
+[com_58]
+type=graphic
+x=-8
+y=60
+width=32
+height=32
+layer=lore_familairs
+graphic="v2_stone_borders,25"
+colour=0xffffffff
+
+// 662:59
+[com_59]
+type=graphic
+x=7
+y=43
+width=32
+height=32
+layer=lore_familairs
+graphic="v2_borders_slim,11"
+colour=0xffffffff
+opbase= 
+
+// 662:60
+[attack_layer]
+type=layer
+x=113
+width=75
+height=93
+layer=lore_familairs
+
+// 662:61
+[com_61]
+type=graphic
+x=34
+y=28
+width=32
+height=45
+layer=attack_layer
+graphic=tradebacking
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 662:62
+[com_62]
+type=graphic
+x=16
+y=26
+width=32
+height=32
+layer=attack_layer
+graphic="v2_stone_borders,24"
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 662:63
+[com_63]
+type=graphic
+x=31
+y=44
+width=32
+height=32
+layer=attack_layer
+graphic="v2_stone_borders,31"
+hflip=yes
+colour=0xffffffff
+transmitop=10
+opbase= 
+op10= 
+
+// 662:64
+[com_64]
+type=graphic
+x=50
+y=60
+width=32
+height=32
+layer=attack_layer
+graphic="v2_stone_borders,25"
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 662:65
+[attack_button]
+type=graphic
+x=35
+y=26
+width=32
+height=45
+layer=attack_layer
+graphic=lore_attack_icon
+colour=0xffffffff
+targetmask=npc,player
+targetverb=Attack
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+ontargetleave=magic_leavetargetmode(event_com)
+ontargetenter=magic_entertargetmode(event_com)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Order your familiar to attack a target")
+
+// 662:66
+[lore_pouch_counter]
+type=text
+x=7
+y=62
+width=32
+height=13
+layer=lore_familairs
+textfont=p11_full
+text=9999
+textalignh=centre
+textshadow=yes
+colour=0xff9933
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+oninvtransmit=lore_pouch_counter{inv}
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Scrolls remaining")
+
+// 662:67
+[bobdump]
+type=layer
+x=23
+y=170
+width=38
+height=38
+layer=lore_familairs
+transmitop=1
+op1=Take BoB
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=script475(event_com, lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Take Beast of Burden items")
+
+// 662:68
+[bobdump_graphic]
+type=graphic
+x=28
+y=179
+width=29
+height=21
+layer=lore_familairs
+graphic="bank_bob_button,0"
+colour=0xffffffff
+
+// 662:69
+[lore_renew_button]
+type=layer
+x=76
+y=170
+width=38
+height=38
+layer=lore_familairs
+transmitop=1,10
+op1=Renew Familiar
+op10= 
+onload=v2_stone_button(event_com)
+onmouseover=v2_stone_button_in(event_com)
+onmouseleave=script475(event_com, lore_stats_side:build_layer)
+onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Renew familiar")
+
+// 662:70
+[lore_renew_button_graphic]
+type=graphic
+x=82
+y=177
+width=25
+height=25
+layer=lore_familairs
+graphic="lore_icons,7"
+colour=0xffffffff
+
+// 662:71
+[lore_pets]
+type=layer
+width=190
+height=261
+layer=lore_bounding_box
+hide=yes
+onvartransmit=script753{lore_npc_stats}
+
+// 662:72
+[lore_familairs]
+type=layer
+width=190
+height=261
+layer=lore_bounding_box
+hide=yes
+
+// 662:73
+[build_layer]
+type=layer
+width=189
+height=260
+layer=lore_bounding_box
+
+// 662:74
+[com_74]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:75
+[com_75]
+type=graphic
+width=32
+height=36
+layer=com_74
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc
+opbase=Wolf Howl
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_74, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 1, "Howl", "Makes NPCs flee for a short time", lore_howl, 1, null, 0, null, 0, null, 0)
+
+// 662:76
+[com_76]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:77
+[com_77]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:78
+[com_78]
+type=graphic
+width=32
+height=36
+layer=com_77
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=obj
+opbase=Rise From The Ashes
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_77, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 72, "Rise From The Ashes", "The miracle of life. Must target 'Ashes'.", lore_rise_from_the_ashes, 1, null, 0, null, 0, null, 0)
+
+// 662:79
+[com_79]
+type=graphic
+width=32
+height=36
+layer=com_76
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Dreadfowl Strike
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_76, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 4, "Dreadfowl Strike", "A magical attack", lore_dreadfowl_strike, 1, null, 0, null, 0, null, 0)
+
+// 662:80
+[com_80]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:81
+[com_81]
+type=graphic
+width=32
+height=36
+layer=com_80
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Vampire Touch
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_80, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 31, "Vampire Touch", "A magical attack that may also heal 2 of your Hitpoints", lore_vampire_touch, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:82
+[com_82]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:83
+[com_83]
+type=graphic
+width=32
+height=32
+layer=com_82
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Herbcall
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_82, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 41, "Herbcall", "Has a chance to produce a grimy herb", lore_herbcall, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:84
+[com_84]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:85
+[com_85]
+type=graphic
+width=32
+height=32
+layer=com_84
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Stony Shell
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_84, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 16, "Stony Shell", "Boosts your Defence by 4.", lore_stony_shell, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:86
+[com_86]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:87
+[com_87]
+type=graphic
+width=32
+height=32
+layer=com_86
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Evil Flames
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_86, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 42, "Evil Flames", "Causes Magic-based damage and drains target's Ranged", lore_evil_flames, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:88
+[com_88]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:89
+[com_89]
+type=graphic
+width=32
+height=36
+layer=com_88
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Fruitfall
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_88, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 69, "Fruitfall", "Produces random fruit nearby", lore_fruitfall, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:90
+[com_90]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:91
+[com_91]
+type=graphic
+width=32
+height=32
+layer=com_90
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Thieving Fingers
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_90, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 47, "Thieving Fingers", "Boosts your Thieving", lore_thieving_fingers, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:92
+[com_92]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:93
+[com_93]
+type=graphic
+width=32
+height=36
+layer=com_92
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Egg Spawn
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_92, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 10, "Egg Spawn", "Spawns red spiders' eggs nearby", lore_egg_spawn, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:94
+[com_94]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:95
+[com_95]
+type=graphic
+width=32
+height=32
+layer=com_94
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Fish Rain
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_94, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 56, "Fish Rain", "Makes fish appear nearby", lore_fish_rain, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:96
+[com_96]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:97
+[com_97]
+type=graphic
+width=32
+height=32
+layer=com_96
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Abyssal Stealth
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_96, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 62, "Abyssal Stealth", "Boosts your Thieving and Agility", lore_abyssal_stealth, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:98
+[com_98]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:99
+[com_99]
+type=graphic
+width=32
+height=32
+layer=com_98
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=loc
+opbase=Multichop
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_98, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 33, "Multichop", "Cuts up to 3 logs from a nearby tree", lore_multichop, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:100
+[com_100]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:101
+[com_101]
+type=graphic
+width=32
+height=36
+layer=com_100
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Unburden
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_100, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 40, "Unburden", "Restores run energy based on your current Agility level", lore_unburden, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:102
+[com_102]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:103
+[com_103]
+type=graphic
+width=32
+height=32
+layer=com_102
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Crushing Claw
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_102, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 74, "Crushing Claw", "Causes Magic-based damage and drains target's Defence", lore_crushing_claw, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:104
+[com_104]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:105
+[com_105]
+type=graphic
+width=32
+height=32
+layer=com_104
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Mantis Strike
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_104, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 75, "Mantis Strike", "Causes Magic-based damage, drains other player's Prayer and binds", lore_mantis_strike, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:106
+[com_106]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+targetmask=player
+
+// 662:107
+[com_107]
+type=graphic
+width=32
+height=32
+layer=com_106
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=player
+opbase=Famine
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_106, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 70, "Famine", "Destroys target player's food", lore_famine, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:108
+[sandstorm]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:109
+[com_109]
+type=graphic
+width=32
+height=32
+layer=sandstorm
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Sandstorm
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:sandstorm, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 25, "Sandstorm", "Deals damage to nearby opponents", lore_sandstorm, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:110
+[com_110]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+targetmask=npc,loc
+
+// 662:111
+[com_111]
+type=graphic
+width=32
+height=32
+layer=com_110
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_110, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 19, "Venom Shot", "Has a chance of making your next Ranged attack poisonous", lore_envenom_weapon, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:112
+[com_112]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:113
+[com_113]
+type=graphic
+width=32
+height=32
+layer=com_112
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Cheese Feast
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_112, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 23, "Cheese Feast", "Generates 4 cheese that appears in the Albino Rat's inventory.", lore_cheese_feast, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:114
+[com_114]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:115
+[com_115]
+type=graphic
+width=32
+height=32
+layer=com_114
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Insane Ferocity
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_114, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 32, "Insane Ferocity", "Boosts the Honey Badgers Attack and Strength, at the expense of Defence.", lore_insane_ferocity, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:116
+[com_116]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:117
+[com_117]
+type=graphic
+width=32
+height=32
+layer=com_116
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Toad Bark
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_116, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 66, "Toad Bark", "Damages a target", lore_toad_bark, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:118
+[com_118]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:119
+[com_119]
+type=graphic
+width=32
+height=36
+layer=com_118
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Arctic Blast
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_118, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 71, "Arctic Blast", "Magical attack that can stun the target", lore_arctic_blast, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:120
+[com_120]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:121
+[com_121]
+type=graphic
+width=32
+height=32
+layer=com_120
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=com
+opbase=Winter Storage
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_120, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 96, "Winter Storage", "Banks one item from your inventory", lore_winter_storage, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onclick=magic_entertargetmode(event_com)
+
+// 662:122
+[com_122]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:123
+[com_123]
+type=graphic
+width=32
+height=32
+layer=com_122
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Healing Aura
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_122, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 88, "Healing Aura", "Heals 15% of your Hitpoints.", lore_healing_aura, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:124
+[com_124]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:125
+[com_125]
+type=graphic
+width=32
+height=32
+layer=com_124
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=com
+opbase=Ophedian Incubation
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_124, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 63, "Ophidian Incubation", "Turns a bird egg into a cockatrice egg", lore_ophedian_incubation, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onclick=magic_entertargetmode(event_com)
+
+// 662:126
+[com_126]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:127
+[com_127]
+type=graphic
+width=32
+height=32
+layer=com_126
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Adamantite Shell
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_126, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 67, "Testudo", "Boosts your Defence by 8.", lore_adamantite_shell, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:128
+[com_128]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:129
+[com_129]
+type=graphic
+width=32
+height=32
+layer=com_128
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Slime Trail
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_128, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 13, "Slime Spray", "Damages an enemy", lore_slime_trail, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:130
+[com_130]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:131
+[com_131]
+type=graphic
+width=32
+height=32
+layer=com_130
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Electric Lash
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_130, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 18, "Electric Lash", "Mild damaging attack that causes a very short stun", lore_electric_lash, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:132
+[com_132]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:133
+[com_133]
+type=graphic
+width=32
+height=32
+layer=com_132
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Dissolve
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_132, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 55, "Dissolve", "Causes Magic-based damage and drains target's Attack", lore_dissolve, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:134
+[com_134]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:135
+[com_135]
+type=graphic
+width=32
+height=32
+layer=com_134
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Dissolve
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_134, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 54, "Abyssal Drain", "Causes Magic-based damage and drains target's Magic", lore_abyssal_drain, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:136
+[com_136]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:137
+[com_137]
+type=graphic
+width=32
+height=32
+layer=com_136
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Dissolve
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_136, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 43, "Petrifying Gaze", "Damages a target and causes combat stat damage, unless target is wielding a mirror shield", lore_petrify, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:138
+[com_138]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:139
+[com_139]
+type=graphic
+width=32
+height=32
+layer=com_138
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Tireless Run
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_138, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 52, "Tireless Run", "Boosts your Agility and restores run energy", lore_tireless_run, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:140
+[com_140]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:141
+[com_141]
+type=graphic
+width=32
+height=32
+layer=com_140
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Blood Drain
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_140, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 49, "Blood Drain", "Heals stat damage, poison and disease at the cost of Hitpoints.", lore_blood_drain, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:142
+[com_142]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:143
+[com_143]
+type=graphic
+width=32
+height=32
+layer=com_142
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Dust Cloud
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_142, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 61, "Dust Cloud", "Affects the area around you, damaging all enemies", lore_dust_cloud, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:144
+[com_144]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:145
+[com_145]
+type=graphic
+width=32
+height=32
+layer=com_144
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Overwhelming Waters
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_144, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 58, "Doomsphere Device", "A water-based magical attack", lore_overwhelming_waters, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:146
+[com_146]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:147
+[com_147]
+type=graphic
+width=32
+height=32
+layer=com_146
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=loc
+opbase=Generate Compost
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_146, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 28, "Generate Compost", "Fills an empty compost bin with compost", lore_generate_compost, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:148
+[com_148]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:149
+[com_149]
+type=graphic
+width=32
+height=32
+layer=com_148
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Nesting
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_148, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 78, "Acorn Missile", "Inflicts up to 11 damage on up to 3 opponents. Chance of acorn being dropped.", lore_nesting, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:150
+[com_150]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:151
+[com_151]
+type=graphic
+width=32
+height=32
+layer=com_150
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Poison Blast
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_150, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 64, "Poisonous Blast", "A poison-inducing attack", lore_poisonous_blast, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:152
+[com_152]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:153
+[com_153]
+type=graphic
+width=32
+height=32
+layer=com_152
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Deadly Claw
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_152, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 77, "Deadly Claw", "Three magical attacks at once", lore_deadly_claw, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:154
+[com_154]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:155
+[com_155]
+type=graphic
+width=32
+height=32
+layer=com_154
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=loc
+opbase=Regrowth
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_154, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 80, "Regrowth", "Will cause a farmed tree that has been chopped down to regrow faster.", lore_regrowth, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:156
+[com_156]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:157
+[com_157]
+type=graphic
+width=32
+height=32
+layer=com_156
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Spike Shot
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_156, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 83, "Spike Shot", "Damaging strike that stuns the target", lore_spike_shot, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:158
+[com_158]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:159
+[com_159]
+type=graphic
+width=32
+height=32
+layer=com_158
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Bull Rush
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_158, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 86, "Bull Rush", "Damages the target with a chance to stun them; damage dealt depends on minotaur type", lore_bull_rush, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:160
+[com_160]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:161
+[com_161]
+type=graphic
+width=32
+height=32
+layer=com_160
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+targetmask=player
+opbase=Magic Might
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_160, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 92, "Magic Focus", "Boosts your Magic by 7.", lore_magic_might, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:162
+[com_162]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:163
+[com_163]
+type=graphic
+width=32
+height=32
+layer=com_162
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=com
+opbase=Swallow Whole
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_162, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 68, "Swallow Whole", "Allows you to eat a fish without having to cook it", lore_swallow_whole, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onclick=magic_entertargetmode(event_com)
+
+// 662:164
+[com_164]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:165
+[com_165]
+type=graphic
+width=32
+height=32
+layer=com_164
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Swamp Plague
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_164, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 85, "Swamp Plague", "Area-effect, magical poison attack", lore_swamp_plague, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:166
+[com_166]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:167
+[com_167]
+type=graphic
+width=32
+height=32
+layer=com_166
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Call To Arms
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_166, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 34, "Call To Arms", "Teleports you to the Pest Control landing boat area", lore_call_to_arms, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:168
+[com_168]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:169
+[com_169]
+type=graphic
+width=32
+height=32
+layer=com_168
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Call To Arms
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_168, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 79, "Titan's Constitution", "Boosts your Defence and Hitpoints significantly", lore_titans_constitution, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:170
+[com_170]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:171
+[com_171]
+type=graphic
+width=32
+height=32
+layer=com_170
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Bull Rush
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_170, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 89, "Boil", "Damages a player, with extra damage based on how much armour they are wearing", lore_boil, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:172
+[com_172]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:173
+[com_173]
+type=graphic
+width=32
+height=32
+layer=com_172
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Steel of Legends
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_172, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 99, "Steel of Legends", "Makes the Steel Titan's next attack 4 attacks at once.", lore_steel_of_legends, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:174
+[com_174]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:175
+[com_175]
+type=graphic
+width=32
+height=32
+layer=com_174
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Explode
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_175, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 29, "Explode", "Detonates the chinchompa", lore_explode, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:176
+[com_176]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:177
+[com_177]
+type=graphic
+width=32
+height=32
+layer=com_176
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Goad
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_176, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 57, "Goad", "Sends your spirit graahk to attack an enemy", lore_goad, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:178
+[com_178]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:179
+[com_179]
+type=graphic
+width=32
+height=32
+layer=com_178
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Ambush
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_178, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 57, "Ambush", "Brings your spirit kyatt to attack an enemy you are fighting.", lore_ambush, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:180
+[com_180]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:181
+[com_181]
+type=graphic
+width=32
+height=32
+layer=com_180
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Obsidian Thunder
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_180, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 83, "Ebon Thunder", "Magical attack that also drains points from the target's Special Attack bar", lore_obsidian_thunder, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:182
+[com_182]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:183
+[com_183]
+type=graphic
+width=32
+height=32
+layer=com_182
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Mountian Strength
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_182, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 73, "Volcanic Strength", "Gives a 9 point Strength boost", lore_mountain_strength, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:184
+[com_184]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:185
+[com_185]
+type=graphic
+width=32
+height=32
+layer=com_184
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Chaotic Runecrafting
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_184, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 93, "Essence Shipment", "Transports all the pure essence from your inventory and all pure essence held by the Abyssal Titan to your bank", lore_chaotic_runecrafting, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:186
+[com_186]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:187
+[com_187]
+type=graphic
+width=32
+height=32
+layer=com_186
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Goad
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_186, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 17, "Pester", "Sends the spirit mosquito to attack an enemy", lore_mosquito_attack, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:188
+[com_188]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:189
+[com_189]
+type=graphic
+width=32
+height=32
+layer=com_188
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Explode
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_188, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 22, "Fireball Assault", "Damages multiple targets", lore_lava_assault, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:190
+[com_190]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:191
+[com_191]
+type=graphic
+width=32
+height=32
+layer=com_190
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Rending
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_190, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 57, "Rending", "Causes Magic-based damage and drains target's Strength", lore_rending, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:192
+[com_192]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:193
+[com_193]
+type=graphic
+width=32
+height=32
+layer=com_192
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Iron Within
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_192, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 95, "Iron Within", "Makes the Iron Titan strike 3 times on its next attack.", lore_iron_within, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:194
+[com_194]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:195
+[com_195]
+type=graphic
+width=32
+height=32
+layer=com_194
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=com
+opbase=Chaotic Runecrafting
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_194, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 46, "Immense Heat", "Smelts a gold bar into an item of jewellery without need of a furnace", lore_immense_heat, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+onclick=magic_entertargetmode(event_com)
+
+// 662:196
+[com_196]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:197
+[com_197]
+type=layer
+x=7
+y=27
+width=32
+height=32
+layer=lore_familairs
+hide=yes
+
+// 662:198
+[com_198]
+type=graphic
+width=32
+height=32
+layer=com_197
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+transmitop=1
+opbase=Clay deposit
+op1=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_197, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 3, "Clay deposit", "Instantly deposits a certain amount of tiers of clay back in the base", sc_lore_clay_deposit, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:199
+[com_199]
+type=graphic
+width=32
+height=32
+layer=com_196
+graphic="lore_stats_side_icons,1"
+colour=0xffffffff
+targetmask=npc,player
+opbase=Inferno
+targetverb=Cast
+onload=clientscript_774(event_com, lore_stats_side:com_196, lore_stats_side:build_layer, "lore_stats_side_icons,0", "lore_stats_side_icons,1", 76, "Inferno", "Damaging magical attack that can disarm the target's weapon or shield", lore_inferno, 1, null, 0, null, 0, null, 0)
+onmouseleave=deltooltip(lore_stats_side:build_layer)
+
+// 662:200
+[lore_bounding_box]
+type=layer
+width=190
+height=261
