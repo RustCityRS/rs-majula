@@ -1,0 +1,98 @@
+// The TokTz-Ket-Dill (2011 wiki, TokTz-Ket-Dill). Its shell takes nothing until the spike of a
+// rune or dragon pickaxe has broken it; then only crushing hurts it. It slams the ceiling down
+// (through prayer, far more often on a player praying while the shell is whole), rarely throws a
+// ranged attack and otherwise hits in melee. No source for its numbers, anims or sounds, nor for
+// the message said while the armour is breaking.
+[label,dillo_boss_cave]
+if (%dillo_quest < ^dillo_boss_dead) {
+    ~mesbox("You hear a big creature moving around just inside the cave. Are you sure you want to enter?");
+    if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+        return;
+    }
+}
+p_telejump(0_39_81_29_46);
+if (%dillo_quest >= ^dillo_boss_dead) {
+    return;
+}
+npc_huntall(0_39_81_28_51, 15, 0);
+while (npc_findnext = true) {
+    if ((npc_type = toktz_ket_dill | npc_type = dillo_armadillo_cracked_armour) & %npc_aggressive_player = uid) {
+        return;
+    }
+}
+npc_add(0_39_81_28_51, toktz_ket_dill, 1000);
+%npc_aggressive_player = uid;
+%aggressive_npc = npc_uid;
+npc_setmode(opplayer2);
+
+[ai_opplayer2,toktz_ket_dill] ~dillo_boss_attack;
+[ai_opplayer2,dillo_armadillo_cracked_armour] ~dillo_boss_attack;
+
+[proc,dillo_boss_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+// STAND-IN: the ceiling's chance (1/10; 1/3 against prayer on a whole shell) and 100-200 damage.
+def_int $slam = 10;
+if (npc_type = toktz_ket_dill & (%prayer13 = ^true | %prayer14 = ^true | %varplayerbit_5954 = ^true)) {
+    $slam = 3;
+}
+if (random($slam) = 0) {
+    ~dillo_boss_blow(add(100, random(101)), ^hitmark_damage);
+    return;
+}
+// STAND-IN: 1/8 ranged; it lands unless protected against, up to 220 ("over 200").
+if (random(8) = 0) {
+    def_int $damage = randominc(220);
+    if (~check_protect_prayer(^ranged_style) = true) {
+        $damage = 0;
+    }
+    ~dillo_boss_blow($damage, ^hitmark_ranged);
+    return;
+}
+~npc_meleeattack;
+
+[proc,dillo_boss_blow](int $damage, int $hitmark)
+if_close;
+~npc_set_attack_vars;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+queue(combat_damage_player, 0, ~combat_hit($damage, $hitmark, 0));
+queue*(playerhit_n_retaliate, 0)(npc_uid);
+
+// What a blow that lands may do to it (~npc_max_dealt).
+[proc,dillo_shell_max](int $maxhit, int $spell)(int)
+if (npc_type = dillo_armadillo_cracked_armour) {
+    if ($spell = 0 & %damagetype = ^crush_style) {
+        return ($maxhit);
+    }
+    return (0);
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if ($spell ! 0 | ($weapon ! rune_pickaxe & $weapon ! dragon_pickaxe) | %damagetype ! ^stab_style | %damagestyle ! ^style_melee_accurate) {
+    return (0);
+}
+%dillo_shell_hits = add(%dillo_shell_hits, 1);
+if (%dillo_shell_hits >= ^dillo_shell_hits) {
+    npc_changetype(dillo_armadillo_cracked_armour, 1000);
+    %npc_aggressive_player = uid;
+}
+return (0);
+
+[ai_queue3,dillo_armadillo_cracked_armour]
+gosub(npc_death);
+if (npc_findhero = ^false) return;
+obj_add(npc_coord, tzhaar_token, 1000, ^lootdrop_duration);
+obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+if (%dillo_quest >= ^dillo_tunnels_open & %dillo_quest < ^dillo_boss_dead) {
+    %dillo_quest = ^dillo_boss_dead;
+}

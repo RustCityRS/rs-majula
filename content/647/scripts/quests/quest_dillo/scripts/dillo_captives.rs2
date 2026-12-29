@@ -1,0 +1,46 @@
+// The trapped TzHaar-Hurs beyond the third tunnel (transcript of TokTz-Ket-Dill).
+[opnpc1,dillo_tzhaar_hur_captive1] @dillo_captive;
+[opnpc1,dillo_tzhaar_hur_captive2] @dillo_captive;
+[opnpc1,dillo_tzhaar_hur_captive3] @dillo_captive;
+
+[label,dillo_captive]
+if (%dillo_quest < ^dillo_tunnels_open) {
+    return;
+}
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+switch_int (~p_choice3("Have you seen a big armadillo?", 1, "What did you call me?", 2, "No, I'm fine, thanks.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Have you seen a big arma- uh...TokTz-Ket-Dill around here? The one who dug all the tunnels under the city.");
+        ~chatnpc("<p,neutral>Yes, it has passed by here. It should be killed, it almost destroyed city!");
+        ~chatplayer("<p,neutral>Yeah, that's what I'm here for. So where did it go?");
+        ~chatnpc("<p,neutral>It has its home in small cave just north from here. It went in there.");
+        ~chatplayer("<p,neutral>Hmm. So it's basically trapped in a corner? Why haven't you killed it yourself?");
+        ~chatnpc("<p,neutral>Do I look like TzHaar-Xil to you? TzHaar-Hur do not hunt or kill, we craft and mine.");
+        ~chatplayer("<p,neutral>I see. Well, I better go and take care of it myself.");
+        ~chatnpc("<p,neutral>Good luck, JalYt.");
+    case 2 :
+        ~chatplayer("<p,neutral>What did you call me?");
+        ~chatnpc("<p,neutral>Are you not JalYt-Hur?");
+        def_int $choice = ~p_choice3("What's a \"JalYt-Hur\"?", 1, "I guess so...", 2, "No, I'm not!", 3);
+        if ($choice = 2) {
+            ~chatplayer("<p,neutral>I guess so...");
+            ~chatnpc("<p,neutral>Well, then. There is not problem.");
+            return;
+        }
+        if ($choice = 3) {
+            ~chatplayer("<p,neutral>No, I'm not!");
+            ~chatnpc("<p,neutral>Whatever you say, JalYt!");
+            return;
+        }
+        ~chatplayer("<p,neutral>What's a \"JalYt-Hur\"?");
+        ~chatnpc("<p,neutral>That what you are...you skilled at making things, no?");
+        ~chatplayer("<p,neutral>Well, yes I suppose I am...");
+        ~chatnpc("<p,neutral>Then you JalYt-Hur!");
+        if (~p_choice2("What are you then?", 1, "Thanks for explaining it.", 2) = 2) {
+            ~chatplayer("<p,neutral>Thanks for explaining it.");
+            return;
+        }
+        ~chatplayer("<p,neutral>What are you then?");
+        ~chatnpc("<p,neutral>Not so, JalYt. I am TzHaar-Hur, one of the crafters for this city. There are also the wise TzHaar-Mej who guide us, the mighty TzHaar-Ket who guards us, and the swift TzHaar-Xil who hunt for our food.");
+    case 3 : ~chatplayer("<p,neutral>No, I'm fine, thanks.");
+}

@@ -129,11 +129,50 @@ if (%dillo_quest >= ^dillo_tunnels) {
     ~dillo_tunnels_enter(0_0_0_30_42);
 }
 
-// The captives' side of the third tunnel (loc_31278's Go-through).
+// Every Go-through of the beast's side. Landing tiles are the free tiles beside each entrance,
+// content's own.
 [oploc1,cave_entrance_31292]
-if (loc_coord = 0_39_81_25_15 & %dillo_quest >= ^dillo_tunnels_open) {
-    ~dillo_tunnels_enter(2_0_0_9_46);
+switch_coord (loc_coord) {
+    // The captives' side of the third tunnel (loc_31278).
+    case 0_39_81_25_15 :
+        if (%dillo_quest >= ^dillo_tunnels_open) {
+            ~dillo_tunnels_enter(2_0_0_9_46);
+        }
+    // The rubble to the bank, both sides (loc_31277 and loc_31276).
+    case 0_39_81_12_7 :
+        if (%dillo_quest >= ^dillo_bank_open) {
+            p_telejump(0_39_80_14_60);
+        }
+    case 0_39_80_13_61 :
+        if (%dillo_quest >= ^dillo_bank_open) {
+            p_telejump(0_39_81_13_9);
+        }
+    // The TokTz-Ket-Dill's cave.
+    case 0_39_81_12_31 :
+        if (%dillo_quest >= ^dillo_tunnels_open) {
+            @dillo_boss_cave;
+        }
+    case 0_39_81_28_44 : p_telejump(0_39_81_13_30);
+    // The TzHaar mine, beside Ket-Rok, who lets the player in after the quiz.
+    case 0_39_80_30_61 :
+        if (%dillo_quest >= ^dillo_quiz_passed) {
+            p_telejump(0_39_81_47_8);
+        }
+    case 0_39_81_46_6 : p_telejump(0_39_80_31_60);
 }
+
+// The rubble to the bank before it is cleared (loc_31277 and loc_31276's Mine-through).
+[oploc1,cave_entrance_31258]
+if (%dillo_quest < ^dillo_tunnels_open | %dillo_quest >= ^dillo_bank_open) {
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+anim(oc_param($pickaxe, mining_animation), 0);
+%dillo_quest = ^dillo_bank_open;
 
 [oploc1,dillo_tzhaar_wall_crack_tunnel_1_exit2_clear]
 ~dillo_tunnel_move(1_0_0_16_31);

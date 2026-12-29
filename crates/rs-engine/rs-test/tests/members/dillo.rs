@@ -1237,7 +1237,7 @@ fn the_tzhaar_mine_has_a_way_in_and_out() {
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "tzhaar_ket_rok", 30);
         let cave = "cave_entrance_31292";
-        click(engine, &mut client, (2527, 5181), (2526, 5181), cave, &[]);
+        click(engine, &mut client, (2527, 5180), (2526, 5181), cave, &[]);
         let (x, _, z) = here(engine, &client);
         assert!((2540..2546).contains(&x) && (5188..5194).contains(&z), "in the mine: {x} {z}");
         click(engine, &mut client, (x, z), (2542, 5190), cave, &[]);

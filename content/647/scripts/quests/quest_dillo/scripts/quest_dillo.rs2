@@ -10,13 +10,16 @@ return("JalYt-Ket-<displayname>");
 [opnpc1,tzhaar_xil_tog] @dillo_three;
 [opnpc1,tzhaar_mej_malk] @dillo_three;
 [opnpc1,dillo_tzhaar_hur_frok]
-if (%dillo_quest >= ^dillo_trained) {
+if (%dillo_quest >= ^dillo_trained & %dillo_quest < ^dillo_boss_dead) {
     @dillo_frok_planks;
 }
 @dillo_three;
 
 // No source for their lines once the quest is under way, short of the completion report.
 [label,dillo_three]
+if (%dillo_quest = ^dillo_boss_dead) {
+    @dillo_report;
+}
 if (%dillo_quest ! ^dillo_not_started) {
     return;
 }
