@@ -16,6 +16,9 @@ use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
 
 const ELUNED_HOME: (u16, u16) = (2289, 3145);
 const LLETYA: (u16, u16) = (2353, 3171);
@@ -222,7 +225,8 @@ fn says(t: &Conversation, line: &str) {
 
 #[test]
 fn eluned_takes_the_player_to_arianwyn() {
-    runner::on_loaded_world(|engine| {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
         let _ = engine.script_errors.take();
         engine.harness_reset();
         let mut client = engine.harness_login_returning("mourning1").expect("login");
