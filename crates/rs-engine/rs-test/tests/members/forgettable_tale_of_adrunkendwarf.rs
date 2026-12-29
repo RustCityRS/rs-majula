@@ -262,8 +262,21 @@ fn declining_keeps_the_quest_unstarted_until_the_player_agrees() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "ft_decline", 0, VELDABAN);
-        let t = talk(engine, &mut client, LEADER, &["Not Right Now"]);
-        says(&t, &["Some other time, perhaps.", "Very well."]);
+        let t = talk(
+            engine,
+            &mut client,
+            LEADER,
+            &["Not Right Now", "Good luck with that."],
+        );
+        // His Forgiveness of a Chaos Dwarf talk stays reachable after declining.
+        says(
+            &t,
+            &[
+                "Some other time, perhaps.",
+                "Very well.",
+                "Yes, what is it human?",
+            ],
+        );
         assert_eq!(var(engine, &client, "forget_main_var"), 0);
         let t = talk(
             engine,
@@ -312,8 +325,9 @@ fn veldaban_wants_the_requirements() {
         let mut client = login(engine, "ft_reqs", 0, VELDABAN);
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.stats.base_levels[FARMING] = 16;
-        let t = talk(engine, &mut client, LEADER, &["Accept Quest"]);
-        assert!(!t.said("Very interested!"), "{:?}", t.texts);
+        let t = talk(engine, &mut client, LEADER, &["Good luck with that."]);
+        says(&t, &["Yes, what is it human?"]);
+        assert!(!t.said("Have you heard?"), "{:?}", t.texts);
         assert_eq!(var(engine, &client, "forget_main_var"), 0);
     });
 }
