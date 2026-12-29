@@ -508,6 +508,9 @@ if (%rocko_quest = ^rocko_complete) {
 if (%chosen_quest = ^chosen_complete) {
     $questpoints = add($questpoints, ^chosen_questpoints);
 }
+if (%mdaughter_quest_var = ^mdaughter_complete) {
+    $questpoints = add($questpoints, ^mdaughter_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

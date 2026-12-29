@@ -1,0 +1,13 @@
+// No source found: our wording for every line (the transcript gives the talks, not the journal).
+[label,questlist_mountain_daughter]
+def_string $text;
+if (%mdaughter_quest_var = ^mdaughter_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Hamal the Chieftain @dbl@at the @red@Fremennik camp @dbl@in the mountains north of Rellekka. I will need to be able to climb at @red@level 20 Agility@dbl@.";
+} else if (%mdaughter_quest_var = ^mdaughter_started) {
+    $text = "@str@I met Hamal the Chieftain, who said his daughter Asleif has gone missing.|@dbl@I have his leave to look for her. I should speak to @red@Ragnar @dbl@by the pool.";
+} else if (%mdaughter_quest_var = ^mdaughter_met_ragnar) {
+    $text = "@str@I met Hamal the Chieftain, who said his daughter Asleif has gone missing.|@str@Ragnar was to marry Asleif and she used to sing at the pool.|@dbl@I should find out where she is.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Mountain Daughter", $text);

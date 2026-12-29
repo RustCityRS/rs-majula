@@ -1,0 +1,39 @@
+// Hamal the Chieftain (npc mdaughter_hamal). Every line is Transcript:Mountain Daughter's
+// "Even More Outerlander" (rev 8377239). The lines the page gives only for a player who has
+// done The Fremennik Trials are not written (no source found for the varp that records it here).
+// No source found: any chathead expression; neutral.
+[opnpc1,mdaughter_hamal]
+if (%mdaughter_quest_var ! ^mdaughter_not_started) {
+    // No source found: what he says once the quest has started.
+    ~chatnpc("<p,neutral>Have you found my daughter yet?");
+    return;
+}
+~chatnpc("<p,neutral>Greetings, outerlander, I am Hamal. I am the chieftain of this tribe.");
+def_int $option = ~p_choice2("Why is everyone being so hostile to me?", 1, "I'm looking for a quest. Do you have any for me?", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I'm looking for a quest. Do you have any for me?");
+    ~chatnpc("<p,neutral>We do not employ outerlanders.");
+    return;
+}
+~chatplayer("<p,neutral>Why is everyone being so hostile to me?");
+~chatnpc("<p,neutral>We are a solitary group, outerlander, and have little experience or interest in outside contact. It is also our custom not to talk to outerlanders without my sanction. And I see no reason to sanction it for you.");
+~chatplayer("<p,neutral>So, what are you lot all doing up here in the mountains?");
+~chatnpc("<p,neutral>We left Rellekka because we wanted to live closer to nature. We feel that the people of Rellekka have grown complacent and rely too much on their tools rather than their skill. And while they share our view of the sanctity of the runestones, they still employ and actively use magic. Their Seer is an affront to the gods!");
+~chatnpc("<p,neutral>Anyway. We do not recognise the council of Rellekka and want nothing more to do with them. We live on rock and stone now, pure and hard. We move on to another part of the mountain slope when the rough land cannot sustain us anymore. That said, we have tarried at this location for too long and should be moving on.");
+~chatplayer("<p,neutral>So why are you still here?");
+~chatnpc("<p,neutral>For one thing, this side of the mountain is mostly free from the menace of the trolls and the delvings of the deformed dwarves.");
+~chatplayer("<p,neutral>And?");
+~chatnpc("<p,neutral>Well, you see... My daughter has gone missing. We have been looking for her and cannot go on without her.");
+def_int $reply = ~p_choice3("A damsel in distress! I will search for her!", 1, "I'm sorry to hear that.", 2, "Maybe the trolls got her?", 3);
+if ($reply ! 1) {
+    // No source found: what Hamal answers to the other two lines.
+    if_close;
+    return;
+}
+~chatplayer("<p,neutral>A damsel in distress! I will search for her!");
+~chatnpc("<p,neutral>Haha, you have spirit, outerlander. But we do not employ outerlanders.");
+~chatplayer("<p,neutral>You don't need to employ me! Just let me look for her.");
+~chatnpc("<p,neutral>Hmmm. That seems acceptable to me. Very well, I will allow you to look for her. I will instruct my people to let you roam about the area freely, and give limited consent to them to talk to you.");
+~chatplayer("<p,neutral>Great! I'll be back with her soon. Just wait here.");
+~chatnpc("<p,neutral>Oh, I'll be waiting here alright.");
+~mdaughter_set_progress(^mdaughter_started);

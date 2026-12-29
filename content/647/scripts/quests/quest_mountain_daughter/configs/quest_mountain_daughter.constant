@@ -1,0 +1,8 @@
+// Mountain Daughter's stages: varbit mdaughter_quest_var (bits 0-7 of varp mdaughter_var).
+// 2011's: cache 786: quest config mountain_daughter (masterquestvarpbit=mdaughter_quest_var,10,70)
+// starts the quest at 10 and completes it at 70 (^mdaughter_complete, general/configs/quest.constant).
+^mdaughter_not_started = 0
+^mdaughter_started = 10
+// No source found: our own stage values between 10 and 70 (the cache fixes only those two).
+// Ragnar spoken to.
+^mdaughter_met_ragnar = 20
