@@ -12,7 +12,9 @@
 switch_int (%ra3_quest) {
     case ^forgiveness_not_started : @forgiveness_start;
     case ^forgiveness_started : @forgiveness_ready;
-    case ^forgiveness_at_tower : ~chatnpc("<p,angry>You said you'd deal with that chaos dwarf! Get to it, soldier.");
+    case ^forgiveness_at_tower :
+        ~chatnpc("<p,angry>You said you'd deal with that chaos dwarf! Get to it, soldier.");
+        @forgiveness_to_tower;
     case ^forgiveness_cannoneer_dead : @forgiveness_slip_talk;
     case default : ~chatnpc("<p,neutral>Yes, what is it human?");
 }
@@ -58,9 +60,16 @@ if ($option = 2) {
 }
 ~chatplayer("<p,neutral>I'm ready.");
 ~forgiveness_set_progress(^forgiveness_at_tower);
+@forgiveness_to_tower;
+
+// To the watchtower: again for a player whose chaos dwarf is gone (he leaves after 500 ticks, and his
+// death did not count before 2026-12-29).
+[label,forgiveness_to_tower]
 p_telejump(0_44_158_56_58);
 // The chaos dwarf holed up in the watchtower (transcript, "Attack on the Watchtower").
-npc_add(0_44_158_55_60, ra3_arquebusier_part1, 500);
+if (npc_find(0_44_158_55_60, ra3_arquebusier_part1, 10, 0) = false) {
+    npc_add(0_44_158_55_60, ra3_arquebusier_part1, 500);
+}
 
 // The hand cannoneer: the transcript's one chaos dwarf left. It drops the order slip.
 [ai_queue3,ra3_arquebusier_part1]
@@ -68,10 +77,19 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
+obj_add(npc_coord, ra3_note, 1, ^lootdrop_duration);
+// The quest's variables need protected access: at once, or as soon as the player is free.
+if (p_finduid(uid) = true) {
+    @forgiveness_cannoneer_falls;
+}
+queue(forgiveness_cannoneer_falls_queue, 0, 0);
+
+[queue,forgiveness_cannoneer_falls_queue] @forgiveness_cannoneer_falls;
+
+[label,forgiveness_cannoneer_falls]
 if (%ra3_quest = ^forgiveness_at_tower) {
     ~forgiveness_set_progress(^forgiveness_cannoneer_dead);
 }
-obj_add(npc_coord, ra3_note, 1, ^lootdrop_duration);
 
 [label,forgiveness_slip_talk]
 ~chatnpc("<p,sad>I don't like this, <displayname>. Chaos dwarves aren't known for their inventiveness. For them to have a new weapon like this...");

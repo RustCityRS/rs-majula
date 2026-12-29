@@ -120,6 +120,11 @@ switch_obj(last_useitem) {
 }
 
 [softtimer,golem_head]
+// Not while the player is busy: the next round tries again.
+if (p_finduid(uid) = false) {
+    return;
+}
+clearsofttimer(golem_head);
 %golem_head_open = 0;
 
 [queue,golem_quest_complete]

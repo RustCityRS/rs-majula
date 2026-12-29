@@ -102,7 +102,7 @@ if ($spell = ^wind_strike & %lumbcat_quest >= ^bloodpact_started & %lumbcat_ques
 // you have this option toggled on."
 [if_button,magic:com_2]
 if (p_finduid(uid) = false) {
-    %autocast_defmode = %autocast_defmode;
+    queue(autocast_defmode_resend, 0, 0);
     return;
 }
 if (%autocast_defmode = 1) {
@@ -139,3 +139,6 @@ if (%autocast_defmode = 1) {
 }
 return(^style_magic_normal);
 
+// The client draws its own click at once: the server's value again, once the player is free.
+[queue,autocast_defmode_resend]
+%autocast_defmode = %autocast_defmode;
