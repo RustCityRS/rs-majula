@@ -395,6 +395,8 @@ fn a_gorak_drops_its_claw_after_the_quest_too() {
             player.stats.levels[skill] = 99;
             player.stats.base_levels[skill] = 99;
         }
+        // Full life points before the walk up: its first kick kills a new account, before the loop below.
+        life::set(player, 99 * life::SCALE);
         let nid = go_beside(engine, &mut client, "fairytale2_gorak");
         let (_, _, mut x, mut z) = spawn_of(engine, "fairytale2_gorak");
         let claws = id(engine, "obj", "fairytale2_gorak_claws");
