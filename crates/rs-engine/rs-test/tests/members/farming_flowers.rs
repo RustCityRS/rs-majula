@@ -90,6 +90,14 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .set(v.g2(), VarValue::Int(value));
 }
 
+/// The five-minute cycle of date_minutes now.
+fn cycle_now() -> i32 {
+    let since = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap();
+    (since.as_secs() / 300) as i32
+}
+
 /// The patch's value: the low byte of its varp (its varbit, bits 0-7).
 fn patch(engine: &Engine, client: &HarnessClient, at: Patch) -> i32 {
     var(engine, client, at.3) & 0xff
@@ -120,6 +128,9 @@ fn farmer(
             .unwrap()
             .set(slot as u16, id, count.into());
     }
+    // The login's own look may carry the loaded world's older date: start the
+    // growth clock at this five-minute cycle, so nothing grows until a test says.
+    set_var(engine, &client, "farming_growth_cycle", cycle_now());
     if !at.3.is_empty() {
         set_var(engine, &client, at.3, value);
     }
@@ -179,6 +190,7 @@ fn use_on(engine: &mut Engine, client: &mut HarnessClient, item: &str, at: Patch
 fn case(body: impl FnOnce(&mut Engine) + Send + 'static) {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(move |engine| {
+        let _ = tracing_subscriber::fmt().try_init();
         let errors = counters::get(&COUNTERS.script_errors);
         body(engine);
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
@@ -344,6 +356,8 @@ fn a_haystack_fills_a_sack() {
         let sack = obj(engine, "sack_empty");
         client.op_loc_t(x, z, id, BACKPACK, 0, sack);
         run(engine, &mut client, 20);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        eprintln!("DEBUG stuffer at {} {}", at.x(), at.z());
         assert_eq!(held(engine, &client, "scarecrow_torso"), 1);
         assert_eq!(held(engine, &client, "sack_empty"), 0);
     });
