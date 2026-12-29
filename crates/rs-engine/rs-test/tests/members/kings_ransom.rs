@@ -1,0 +1,335 @@
+//! King's Ransom at 647 (`quests/quest_kingsransom`): the gossip and the guard, the window,
+//! the three clues in Sinclair Mansion and the hand-in (stage 0 to 15). The spec is
+//! rs-majula-spec 647/quests/kings_ransom.toml; lines are the RSWiki transcript's.
+
+#![cfg(all(since_647, before_742))]
+
+use crate::client_packet;
+
+use client_packet::ClientPacket;
+use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, talk_to};
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const DEFENCE: usize = 1;
+const MAGIC: usize = 6;
+
+/// `kr_varp1`'s varbits.
+const WINDOW: i32 = 9;
+const FORM: i32 = 11;
+const NOTE: i32 = 12;
+const ARMOUR: i32 = 13;
+
+fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
+    let map = match kind {
+        "obj" => &engine.cache.objs.debugnames,
+        "npc" => &engine.cache.npcs.debugnames,
+        "loc" => &engine.cache.locs.debugnames,
+        "varp" => &engine.cache.varps.debugnames,
+        _ => unreachable!(),
+    };
+    *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
+}
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = id(engine, "varp", name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "kr_varp1") & 0xff
+}
+
+fn bit(engine: &Engine, client: &HarnessClient, bit: i32) -> i32 {
+    (var(engine, client, "kr_varp1") >> bit) & 1
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.tick();
+    }
+    client.packets();
+}
+
+fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .map_or(0, |bag| bag.total(o) as i32)
+}
+
+fn drop_all(engine: &mut Engine, client: &HarnessClient) {
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    if let Some(bag) = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+    {
+        bag.clear();
+    }
+}
+
+fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    (c.x(), c.y(), c.z())
+}
+
+fn no_errors(engine: &mut Engine) {
+    let errors = engine.script_errors.take();
+    assert!(errors.is_empty(), "no script errors: {errors:?}");
+}
+
+/// A player with the murder solved and every requirement but `magic` levels met.
+fn login(engine: &mut Engine, name: &str, magic: u8) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    set_var(engine, &client, "spy", 4);
+    set_var(engine, &client, "grail", 10);
+    set_var(engine, &client, "murderquest", 2);
+    set_var(engine, &client, "varplayer_416", 285);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for (skill, level) in [(DEFENCE, 65), (MAGIC, magic)] {
+        player.stats.levels[skill] = level;
+        player.stats.base_levels[skill] = level;
+        player.stats.xp[skill] = 4_600_000;
+    }
+    client
+}
+
+fn tele(engine: &mut Engine, client: &mut HarnessClient, level: u8, (x, z): (u16, u16)) {
+    engine.harness_telejump(client.pid, x, level, z);
+    settle(engine, client, 3);
+}
+
+/// A tile next to (x, z) with nothing on it.
+fn free_beside(level: u8, x: u16, z: u16) -> (u16, u16) {
+    [(1i16, 0i16), (-1, 0), (0, 1), (0, -1)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a free tile beside {x}, {z}"))
+}
+
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.x(), c.z())
+        })
+        .min_by_key(|&(_, x, z)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    tele(engine, client, 0, free_beside(0, x, z));
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 300);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+fn use_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    level: u8,
+    (x, z): (u16, u16),
+    loc: &str,
+) -> Conversation {
+    let _ = level;
+    let loc = id(engine, "loc", loc);
+    client.op_loc(op, x, z, loc);
+    converse(engine, client, &[], 20)
+}
+
+/// Takes the ground obj at (x, z).
+fn take(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    level: u8,
+    (x, z): (u16, u16),
+    obj: &str,
+) -> Conversation {
+    tele(engine, client, level, free_beside(level, x, z));
+    let mut p = ClientPacket::new();
+    p.p2_alt1(id(engine, "obj", obj).int())
+        .p2_alt2(z as i32)
+        .p1(0)
+        .p2(x as i32);
+    client.send(ClientProt::OpObj3, &p.finish());
+    converse(engine, client, &[], 20)
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(t.said(line), "the transcript has {line:?}; {:?}", t.texts);
+    }
+}
+
+fn tells(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "{line:?}; chat {:?} (texts {:?})",
+        t.messages,
+        t.texts
+    );
+}
+
+const WINDOW_AT: (u16, u16) = (2748, 3577);
+const OUTSIDE: (u16, u16) = (2748, 3577);
+const INSIDE: (u16, u16) = (2747, 3577);
+const BOOKCASE: (u16, u16) = (2742, 3580);
+const DOOR: (u16, u16) = (2740, 3572);
+const SCRAP: (u16, u16) = (2740, 3579);
+const ADDRESS: (u16, u16) = (2739, 3581);
+
+#[test]
+fn kings_ransom_is_not_offered_below_its_requirements() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "kr_low", 44);
+        let t = talk(engine, &mut client, "gossipy_man", &["Accept Quest"]);
+        assert!(!t.said("vamoosed"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn kings_ransom_start_break_in_and_hand_in_the_clues() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "kr_start", 45);
+
+        let t = talk(engine, &mut client, "gossipy_man", &["Not Right Now"]);
+        says(&t, &["I'll have to get news from my other sources."]);
+        assert_eq!(stage(engine, &client), 0);
+        let t = talk(engine, &mut client, "gossipy_man", &["Accept Quest"]);
+        says(&t, &["that guard in the garden is also investigating it"]);
+        assert_eq!(stage(engine, &client), 5);
+        let t = talk(engine, &mut client, "gossipy_man", &[]);
+        says(&t, &["Have you spoken to the guard by the mansion?"]);
+
+        // The front door is locked.
+        tele(engine, &mut client, 0, free_beside(0, DOOR.0, DOOR.1));
+        let t = use_loc(engine, &mut client, 1, 0, DOOR, "kr_mansion_double_door_l");
+        says(&t, &["You can't open the door, it's locked tight."]);
+
+        let t = talk(engine, &mut client, "murderguard", &[]);
+        says(&t, &["I'm sure you'll manage to find a way into the house."]);
+        assert_eq!(stage(engine, &client), 10);
+        let t = talk(engine, &mut client, "gossipy_man", &["Tell him."]);
+        says(&t, &["search for clues about where they had gone"]);
+        assert_eq!(bit(engine, &client, 14), 1);
+
+        tele(engine, &mut client, 0, OUTSIDE);
+        let t = use_loc(engine, &mut client, 2, 0, WINDOW_AT, "murderwindow");
+        tells(&t, "A slightly broken window. Could be easily shattered.");
+        use_loc(engine, &mut client, 3, 0, WINDOW_AT, "murderwindow");
+        assert_eq!(coord(engine, &client), (INSIDE.0, 0, INSIDE.1), "climbed in");
+        assert_eq!((var(engine, &client, "kr_varp1") >> WINDOW) & 3, 1);
+        use_loc(engine, &mut client, 3, 0, WINDOW_AT, "murderwindow");
+        assert_eq!(coord(engine, &client), (OUTSIDE.0, 0, OUTSIDE.1), "climbed out");
+
+        take(engine, &mut client, 0, SCRAP, "kr_clue_note");
+        assert_eq!(held(engine, &client, "kr_clue_note"), 1);
+        let t = take(engine, &mut client, 0, SCRAP, "kr_clue_note");
+        tells(&t, "You already have that note.");
+        take(engine, &mut client, 1, ADDRESS, "kr_clue_form");
+        assert_eq!(held(engine, &client, "kr_clue_form"), 1);
+        tele(engine, &mut client, 1, free_beside(1, BOOKCASE.0, BOOKCASE.1));
+        let t = use_loc(engine, &mut client, 1, 1, BOOKCASE, "kr_sin_bookcase2c");
+        says(&t, &["You find a piece of Black Knight armour"]);
+        assert_eq!(held(engine, &client, "kr_clue_armour"), 1);
+
+        // A lost clue can be found again.
+        drop_all(engine, &client);
+        let t = talk(
+            engine,
+            &mut client,
+            "murderguard",
+            &["I have proof that the Sinclairs have left."],
+        );
+        says(&t, &["Errr, I seem to have left it somewhere."]);
+        assert_eq!(bit(engine, &client, FORM), 0);
+        take(engine, &mut client, 0, SCRAP, "kr_clue_note");
+        take(engine, &mut client, 1, ADDRESS, "kr_clue_form");
+        tele(engine, &mut client, 1, free_beside(1, BOOKCASE.0, BOOKCASE.1));
+        use_loc(engine, &mut client, 1, 1, BOOKCASE, "kr_sin_bookcase2c");
+
+        let t = talk(
+            engine,
+            &mut client,
+            "murderguard",
+            &["I have proof that links the Sinclairs to Camelot."],
+        );
+        says(&t, &["For all we know they were going to a party."]);
+        assert_eq!(bit(engine, &client, NOTE), 1);
+        assert_eq!(held(engine, &client, "kr_clue_note"), 0);
+        let t = talk(
+            engine,
+            &mut client,
+            "murderguard",
+            &["I have proof of foul play."],
+        );
+        says(&t, &["we know they had intentions to do harm to King Arthur"]);
+        assert_eq!(bit(engine, &client, ARMOUR), 1);
+        assert_eq!(stage(engine, &client), 10);
+        let t = talk(
+            engine,
+            &mut client,
+            "murderguard",
+            &["I have proof that the Sinclairs have left."],
+        );
+        says(
+            &t,
+            &[
+                "because of the note about the camel",
+                "Good luck, brave adventurer!",
+            ],
+        );
+        assert_eq!(bit(engine, &client, FORM), 1);
+        assert_eq!(held(engine, &client, "kr_clue_form"), 0);
+        assert_eq!(stage(engine, &client), 15);
+
+        let t = talk(engine, &mut client, "murderguard", &[]);
+        says(&t, &["Find out all you can about the Sinclair family history."]);
+        no_errors(engine);
+    });
+}
