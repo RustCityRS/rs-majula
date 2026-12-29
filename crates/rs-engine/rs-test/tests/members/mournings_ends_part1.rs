@@ -999,3 +999,162 @@ fn set_loaded(engine: &mut Engine, client: &HarnessClient, ammo: i32) {
     let bits = var(engine, client, "mourning_quest_bits") & !(7 << 16);
     set_var(engine, client, "mourning_quest_bits", bits | (ammo << 16));
 }
+
+const PILE: (u16, u16) = (2487, 3374);
+const PRESS: (u16, u16) = (2484, 3374);
+const SACKS: [(&str, u16, u16, u8); 3] = [
+    ("mourning_sack_full1", 2517, 3313, 0),
+    ("mourning_sack_full2", 2531, 3290, 1),
+    ("mourning_sack_full3", 2467, 3288, 0),
+];
+const COOKS_RANGE: (u16, u16) = (3212, 3215);
+const HITPOINTS: usize = 3;
+const THIEVING: usize = 17;
+
+/// Uses a carried item on a loc.
+fn use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> Conversation {
+    let slot = slot_of(engine, client, obj) as u16;
+    let (loc, obj) = (id(engine, "loc", loc), id(engine, "obj", obj));
+    client.op_loc_t(x, z, loc, BACKPACK, slot, obj);
+    shown(engine, client, &[])
+}
+
+/// Uses a carried item on another, the target being the one a script is keyed on.
+fn mix(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) -> Conversation {
+    use_on(engine, client, used, target)
+}
+
+fn xp_of(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
+    engine.harness_player(client.pid).unwrap().stats.xp[skill]
+}
+
+/// Mourning's End Part I from the plague task to the end: Elena, the apples, the toxin, the
+/// grain stores, the Head Mourner's discovery, the reward and Arianwyn. The still itself is the
+/// 289 one (regicide) and has its own tests: the barrel of naphtha is handed over.
+#[test]
+fn the_player_makes_the_toxin_and_finishes_the_quest() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("mourning5").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        set_var(engine, client, "varplayer_517", 4);
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            for level in player.stats.levels.iter_mut() {
+                *level = 99;
+            }
+            for level in player.stats.base_levels.iter_mut() {
+                *level = 99;
+            }
+            player.stats.xp[HITPOINTS] = 1_000_000;
+            player.stats.xp[THIEVING] = 1_000_000;
+            rs_test::life::set(player, 990);
+        }
+        let (hp0, thieving0) = (xp_of(engine, client, HITPOINTS), xp_of(engine, client, THIEVING));
+        assert!(
+            on_floor(engine, (2486, 3374), "regicide_barrel_empty") >= 1,
+            "an empty barrel lies by the apples"
+        );
+
+        // An apple from the pile.
+        tele(engine, client, (PILE.0 - 1, PILE.1), 0);
+        let t = op_loc(engine, client, 1, "mourning_orchard_applepile", PILE, &[]);
+        messaged(&t, "You take a rotten apple.");
+        assert_eq!(held(engine, client, "rottenapples"), 1);
+
+        // Elena takes the apple and tests it for a minute.
+        let t = talk(engine, client, "elena2", &["Well I'll start from..."]);
+        says(&t, "You hand Elena the rotten apple.");
+        assert_eq!(held(engine, client, "rottenapples"), 0);
+        assert_eq!(var(engine, client, "mourning_elena"), 3);
+        settle(engine, client, 110);
+        assert_eq!(var(engine, client, "mourning_elena"), 4);
+        let t = talk(engine, client, "elena2", &[]);
+        says(&t, "Elena hands you a large sieve.");
+        assert_eq!(held(engine, client, "mourning_sieve"), 1);
+        assert_eq!(var(engine, client, "varplayer_517"), 5);
+
+        // Apples to mush: a barrel scooped from the pile, pressed in the orchard.
+        give(engine, client, 5, "regicide_barrel_empty", 1);
+        tele(engine, client, (PILE.0 - 1, PILE.1), 0);
+        let slot = slot_of(engine, client, "regicide_barrel_empty") as u16;
+        let (pile, barrel) = (
+            id(engine, "loc", "mourning_orchard_applepile"),
+            id(engine, "obj", "regicide_barrel_empty"),
+        );
+        client.op_loc_t(PILE.0, PILE.1, pile, BACKPACK, slot, barrel);
+        shown(engine, client, &[]);
+        assert_eq!(held(engine, client, "applebarrel_full"), 1);
+        use_on_loc(
+            engine,
+            client,
+            "applebarrel_full",
+            "mourning_orchard_applebarrel_empty",
+            PRESS,
+        );
+        assert_eq!(held(engine, client, "mourning_applebarrel_mush"), 1);
+
+        // Naphtha from the still, the sieve and the range.
+        give(engine, client, 6, "regicide_barrel_naphtha", 1);
+        mix(engine, client, "mourning_applebarrel_mush", "regicide_barrel_naphtha");
+        assert_eq!(held(engine, client, "mourning_applebarrel_naphtha_mush"), 1);
+        assert_eq!(held(engine, client, "regicide_barrel_empty"), 1);
+        mix(engine, client, "mourning_applebarrel_naphtha_mush", "mourning_sieve");
+        assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 1);
+        tele(engine, client, (COOKS_RANGE.0 + 1, COOKS_RANGE.1), 0);
+        use_on_loc(
+            engine,
+            client,
+            "mourning_toxic_naphtha",
+            "cooksquestrange",
+            COOKS_RANGE,
+        );
+        assert_eq!(held(engine, client, "mourning_apple_toxin"), 2);
+        assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 0);
+
+        // Two of the three grain stores take it.
+        for (i, (sack, x, z, level)) in SACKS.iter().take(2).enumerate() {
+            beside(engine, client, (*x, *z), *level);
+            let slot = slot_of(engine, client, "mourning_apple_toxin") as u16;
+            let (loc, obj) = (id(engine, "loc", sack), id(engine, "obj", "mourning_apple_toxin"));
+            client.op_loc_t(*x, *z, loc, BACKPACK, slot, obj);
+            let t = shown(engine, client, &[]);
+            says(&t, "You add the toxin to the grain");
+            assert_eq!(quest_bits(engine, client, 22 + i as u32, 1), 1);
+        }
+        assert_eq!(held(engine, client, "mourning_apple_toxin"), 0);
+        assert_eq!(var(engine, client, "varplayer_517"), 6);
+
+        let t = talk(engine, client, "elena2", &[]);
+        says(&t, "It's all done.");
+        assert_eq!(var(engine, client, "mourning_elena"), 6);
+
+        // The Head Mourner's discovery ends the quest.
+        let t = talk(engine, client, "head_mourner_2372", &[]);
+        says(&t, "This is good news");
+        says(&t, "Report in regularly and I will see that you get a copy");
+        assert_eq!(var(engine, client, "varplayer_517"), 8);
+        settle(engine, client, 5);
+        assert_eq!(xp_of(engine, client, HITPOINTS) - hp0, 250_000);
+        assert_eq!(xp_of(engine, client, THIEVING) - thieving0, 250_000);
+
+        let t = talk(engine, client, "head_mourner_2372", &[]);
+        says(&t, "Do you have the key to the excavation site yet?");
+
+        // Arianwyn: told of the temple once, then reminded.
+        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+        says(&t, "They have rediscovered the Temple of Light?");
+        let t = op_at(engine, client, 1, "wtl_arianwyn_0", (2352, 3172), &[]);
+        says(&t, "We cannot allow the power in the temple of light");
+        no_errors(engine);
+    });
+}
