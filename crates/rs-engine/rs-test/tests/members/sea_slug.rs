@@ -670,7 +670,13 @@ fn the_whole_quest_plays_through() {
         give(engine, &client, 0, "swamppaste");
         talk_near(engine, &mut client, "holgartland", &["Okay, lets do it."]);
         settle(engine, &mut client, 6);
-        assert_eq!(coord(engine, &client), PLATFORM);
+        assert_eq!(
+            coord(engine, &client),
+            PLATFORM,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         assert_eq!(stage(engine, &client), BOAT_REPAIRED);
 
         // Up to Kennith: no torch is needed yet.
@@ -684,23 +690,53 @@ fn the_whole_quest_plays_through() {
         // Holgart rows to Kent's island and back.
         talk(engine, &mut client, "slug2_holgart_jeb", &[]);
         settle(engine, &mut client, 6);
-        assert_eq!(stage(engine, &client), SAILED_KENT);
+        assert_eq!(
+            stage(engine, &client),
+            SAILED_KENT,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         talk(engine, &mut client, "kent", &[]);
         settle(engine, &mut client, 10);
-        assert_eq!(stage(engine, &client), SPOKEN_KENT);
+        assert_eq!(
+            stage(engine, &client),
+            SPOKEN_KENT,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         talk(engine, &mut client, "holgartsunkboat", &[]);
         settle(engine, &mut client, 6);
-        assert_eq!(coord(engine, &client), PLATFORM);
+        assert_eq!(
+            coord(engine, &client),
+            PLATFORM,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
 
         // Bailey's torch, the glass and the sticks.
         open_door(engine, &mut client, BAILEY_DOOR, true);
         talk(engine, &mut client, "bailey", &[]);
-        assert_eq!(held(engine, &client, "torch_unlit"), 1);
+        assert_eq!(
+            held(engine, &client, "torch_unlit"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         take(engine, &mut client, "broken_glass", GLASS);
         open_door(engine, &mut client, BAILEY_DOOR, false);
         take(engine, &mut client, "damp_sticks", STICKS);
         use_on(engine, &mut client, "broken_glass", "damp_sticks");
-        assert_eq!(held(engine, &client, "dry_sticks"), 1);
+        assert_eq!(
+            held(engine, &client, "dry_sticks"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         for _ in 0..80 {
             if stage(engine, &client) == LIT_TORCH {
                 break;
@@ -708,8 +744,20 @@ fn the_whole_quest_plays_through() {
             use_item(engine, &mut client, "dry_sticks");
             settle(engine, &mut client, 2);
         }
-        assert_eq!(stage(engine, &client), LIT_TORCH);
-        assert_eq!(held(engine, &client, "torch_lit"), 1);
+        assert_eq!(
+            stage(engine, &client),
+            LIT_TORCH,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        assert_eq!(
+            held(engine, &client, "torch_lit"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
 
         // Kennith refuses; the loose wall; he asks how to get down.
         climb(engine, &mut client, "seaslug_ladder", 1);
@@ -736,7 +784,13 @@ fn the_whole_quest_plays_through() {
         assert_ne!(coord(engine, &client), PLATFORM);
         talk_near(engine, &mut client, "caroline_multi", &[]);
         settle(engine, &mut client, 6);
-        assert_eq!(stage(engine, &client), COMPLETE);
+        assert_eq!(
+            stage(engine, &client),
+            COMPLETE,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
         assert_eq!(var(engine, &client, "qp") - qp, 1);
         assert_eq!(xp(engine, &client, FISHING) - fishing, 71_750);
         assert_eq!(held(engine, &client, "bigoysterpearls"), 1);
