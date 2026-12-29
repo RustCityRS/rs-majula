@@ -63,8 +63,11 @@ if ($inchurch = true) {
 [proc,ken_in_church]()(boolean)
 return(inzone(^ken_church_sw, ^ken_church_ne, coord));
 
-// Kennith.
-[opnpc1,ken_kennith]
+// Kennith. The map spawns multinpcs, whose trigger is their own (not the shown npc's).
+[opnpc1,ken_kennith_house] @ken_kennith_talk;
+[opnpc1,ken_kennith_fishingplatform] @ken_kennith_talk;
+
+[label,ken_kennith_talk]
 if (%slug2_main < 14 & %ken_main = ^ken_not_started) {
     // No source found: Kennith before Slug Menace is done.
     ~displaymessage(^dm_default);
@@ -152,11 +155,11 @@ if (%ken_main = ^ken_not_started) {
 }
 
 // Kent and Caroline above ground and in the mines.
-[opnpc1,kent]
-@ken_kent_talk;
-
-[opnpc1,ken_kent_no_oar]
-@ken_kent_talk;
+[opnpc1,kent] @ken_kent_talk;
+[opnpc1,ken_kent_house] @ken_kent_talk;
+[opnpc1,ken_kent_legendsguild] @ken_kent_talk;
+[opnpc1,ken_kent_outsidehouse] @ken_kent_talk;
+[opnpc1,ken_kent_mines] @ken_kent_talk;
 
 [label,ken_kent_talk]
 if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
@@ -205,7 +208,12 @@ if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
     @ken_kent_mines;
 }
 
-[opnpc1,caroline]
+[opnpc1,ken_caroline_insidehouse] @ken_caroline_talk;
+[opnpc1,ken_caroline_outsidehouse] @ken_caroline_talk;
+[opnpc1,ken_caroline_outsidehouse_notarguing] @ken_caroline_talk;
+[opnpc1,ken_caroline_mines] @ken_caroline_talk;
+
+[label,ken_caroline_talk]
 if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked | %ken_main = ^ken_rockfall_seen | %ken_main = ^ken_told_kennith | %ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
     // No source found: Caroline's own talk; T has her speak only beside Kent.
     ~displaymessage(^dm_default);
@@ -223,8 +231,9 @@ if (%ken_main = ^ken_note_given) {
 }
 
 // Kimberly in her house.
-[opnpc1,ken_kimberly]
-@ken_kimberly;
+[opnpc1,ken_kimberly] @ken_kimberly;
+[opnpc1,ken_kimberly_house] @ken_kimberly;
+[opnpc1,ken_kimberly_ezekialhouse] @ken_kimberly;
 
 [label,ken_kimberly]
 if (%ken_main = ^ken_at_ezekial | %ken_main = ^ken_ezekial_ahead) {
