@@ -803,36 +803,50 @@ fn rooms_one_to_three_in_order() {
     });
 }
 
-/// Kills hopeless creatures of `name` (at 1 hitpoint) until none are left; bounded per kill.
-fn kill_all_of(
+/// Kills the hopeless creatures (at 1 hitpoint) until none of any size is left; bounded. They are
+/// aggressive and the room is single combat, so only the one that has the player can be attacked:
+/// each is tried in turn, whatever its size. Returns the kills by size, largest first.
+fn kill_hopeless(
     engine: &mut Engine,
     client: &mut HarnessClient,
-    name: &str,
     seen: &mut Vec<String>,
-) {
-    for _ in 0..8 {
-        let before = npcs(engine, name).len();
-        if before == 0 {
-            return;
+) -> [usize; 3] {
+    const SIZES: [&str; 3] = [
+        "soulbane_hope_monst3",
+        "soulbane_hope_monst2",
+        "soulbane_hope_monst1",
+    ];
+    let count = |engine: &Engine| SIZES.map(|name| npcs(engine, name).len());
+    let mut kills = [0; 3];
+    let mut before = count(engine);
+    for tick in 0..2000 {
+        if before == [0; 3] {
+            return kills;
         }
-        for tick in 0..400 {
-            if npcs(engine, name).len() < before {
-                break;
-            }
-            if tick % 8 == 0 {
-                // They are aggressive and the room is single combat: only the one
-                // that has the player can be attacked, so try each in turn.
-                let list = npcs(engine, name);
-                if let Some(&(nid, ..)) = list.get(tick / 8 % list.len().max(1)) {
-                    engine.get_npc_mut(nid).unwrap().npc.stats.levels
-                        [NpcStat::Hitpoints as usize] = 1;
-                    client.op_npc(2, nid);
-                }
-            }
-            messages(engine, client, 1, seen);
-            assert!(tick < 399, "{name} would not die; messages {seen:?}");
+        if tick % 8 == 0 {
+            let list: Vec<_> = SIZES.iter().flat_map(|name| npcs(engine, name)).collect();
+            let (nid, ..) = list[tick / 8 % list.len()];
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+            client.op_npc(2, nid);
         }
+        messages(engine, client, 1, seen);
+        let now = count(engine);
+        for size in 0..3 {
+            if now[size] >= before[size] {
+                continue;
+            }
+            kills[size] += before[size] - now[size];
+            if size < 2 {
+                assert_eq!(
+                    now[size + 1],
+                    before[size + 1] + 1,
+                    "a kill leaves the next smaller creature: {before:?} to {now:?}"
+                );
+            }
+        }
+        before = now;
     }
+    panic!("the creatures would not die: {before:?} left; messages {seen:?}");
 }
 
 #[test]
@@ -860,27 +874,11 @@ fn hope_room_three_kills_each_then_the_bridge() {
             "still in the hope room"
         );
         assert_eq!(bits(engine, &client, "soulbane", 23, 1), 0, "no bridge yet");
-        for (round, (name, next)) in [
-            ("soulbane_hope_monst3", "soulbane_hope_monst2"),
-            ("soulbane_hope_monst2", "soulbane_hope_monst1"),
-            ("soulbane_hope_monst1", ""),
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            kill_all_of(engine, &mut client, name, &mut seen);
-            assert!(
-                npcs(engine, name).is_empty(),
-                "round {round}: all {name} dead"
-            );
-            if !next.is_empty() {
-                assert_eq!(
-                    npcs(engine, next).len(),
-                    5,
-                    "round {round}: each came back smaller"
-                );
-            }
-        }
+        assert_eq!(
+            kill_hopeless(engine, &mut client, &mut seen),
+            [5, 5, 5],
+            "five creatures, each killed three times"
+        );
         messages(engine, &mut client, 10, &mut seen);
         let t = converse(engine, &mut client, &[], 60);
         assert!(
@@ -1215,10 +1213,6 @@ fn talk_on(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Conver
 fn whole_quest_from_launa_to_the_reward() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        std::panic::set_hook(Box::new(|i| {
-            let t = std::backtrace::Backtrace::force_capture();
-            let _ = std::fs::write("/tmp/claude-1000/s/947325902898/scratchpad/panic376.txt", format!("{i}\n{t}"));
-        }));
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "sb_whole", 0);
         let rope = *engine.cache.objs.debugnames.get("rope").expect("rope");
@@ -1364,13 +1358,7 @@ fn whole_quest_from_launa_to_the_reward() {
         );
 
         // Hope: three kills each, then walk the bridge.
-        for name in [
-            "soulbane_hope_monst3",
-            "soulbane_hope_monst2",
-            "soulbane_hope_monst1",
-        ] {
-            kill_all_of(engine, &mut client, name, &mut seen);
-        }
+        assert_eq!(kill_hopeless(engine, &mut client, &mut seen), [5, 5, 5]);
         messages(engine, &mut client, 10, &mut seen);
         converse(engine, &mut client, &[], 60);
         assert_eq!(bits(engine, &client, "soulbane", 0, 5), 5, "hope done");
