@@ -42,32 +42,32 @@ def_string $string0 = "<col=0000ff>";
 def_string $string1 = "<col=800000>";
 def_string $string2 = "<col=800080>";
 def_string $string3 = "<col=00ff00>";
-def_int $rgb13 = ^black;
-def_int $rgb14 = ^black;
-def_int $rgb15 = ^black;
-def_int $rgb16 = ^black;
+def_int $colour13 = ^black;
+def_int $colour14 = ^black;
+def_int $colour15 = ^black;
+def_int $colour16 = ^black;
 def_string $string4 = "<col=000000>";
 if (getwindowmode >= ^windowmode_resizable) {
     $string0 = "<col=7fa9ff>";
     $string1 = "<col=ff5256>";
     $string2 = "<col=ff78d9>";
     $string3 = "<col=96ff7d>";
-    $rgb16 = ^white;
+    $colour16 = ^white;
     $string4 = "<col=ffffff>";
-    $rgb14 = enum(int, int, enum_3724, %varplayerbit_3612);
-    $rgb13 = enum(int, int, enum_3723, %varplayerbit_9188);
-    $rgb15 = enum(int, int, enum_3726, %varplayerbit_9191);
+    $colour14 = enum(int, int, enum_3724, %varplayerbit_3612);
+    $colour13 = enum(int, int, enum_3723, %varplayerbit_9188);
+    $colour15 = enum(int, int, enum_3726, %varplayerbit_9191);
 } else {
-    $rgb14 = enum(int, int, enum_3724, %varplayerbit_3612);
-    $rgb13 = enum(int, int, enum_3723, %varplayerbit_9188);
-    $rgb15 = enum(int, int, enum_3726, %varplayerbit_9191);
+    $colour14 = enum(int, int, enum_3724, %varplayerbit_3612);
+    $colour13 = enum(int, int, enum_3723, %varplayerbit_9188);
+    $colour15 = enum(int, int, enum_3726, %varplayerbit_9191);
 }
 while ($int1 < 100) {
     if (~panetest($int1) = true & ~filtertest($int1, $int4) = true) {
         $int0 = calc($int0 - 1);
         $component3 = enum(int, component, enum_579, $int0);
         $chattype2 = chat_gethistorytype($int1);
-        if_setcolour($component3, $rgb16);
+        if_setcolour($component3, $colour16);
         switch_int ($chattype2) {
             case ^chattype_gamemessage, ^chattype_engine, ^chattype_obj_examine, ^chattype_npc_examine, ^chattype_loc_examine, ^chattype_friendschatnotification, ^chattype_clanmessage, ^chattype_trade_notification, ^chattype_assist_notification, ^chattype_spam, 110, ^chattype_snapshotfeedback, ^chattype_friendnotification, ^chattype_ignorenotification :
                 if_settext($component3, chat_gethistorymessage($int1));
@@ -90,13 +90,13 @@ while ($int1 < 100) {
             case ^chattype_challenge :
                 if_settext($component3, "<col=7e3200><chat_gethistoryname($int1)> <chat_gethistorymessage($int1)>");
             case ^chattype_clanchat :
-                if_setcolour($component3, $rgb14);
+                if_setcolour($component3, $colour14);
                 if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)>: </col><chat_gethistorymessage($int1)>");
             case ^chattype_friendschat :
-                if_setcolour($component3, $rgb13);
+                if_setcolour($component3, $colour13);
                 if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)>: </col><chat_gethistorymessage($int1)>");
             case ^chattype_clanguestchat :
-                if_setcolour($component3, $rgb15);
+                if_setcolour($component3, $colour15);
                 if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)>: </col><chat_gethistorymessage($int1)>");
             case ^chattype_clan_join :
                 if_settext($component3, "<col=7e3200><chat_gethistorymessage($int1)>");
@@ -125,21 +125,21 @@ while ($int1 < 100) {
             case ^chattype_quickchat_private_outgoing :
                 if_settext($component3, "To <chat_gethistoryname($int1)>: <$string1><chat_gethistorymessage($int1)>");
             case ^chattype_quickchat_clanchat :
-                if_setcolour($component3, $rgb14);
+                if_setcolour($component3, $colour14);
                 if (compare(removetags(chat_playername_unfiltered), removetags(chat_gethistoryname($int1))) ! 0 & chatphrase_getautoresponsecount(chat_gethistoryphrase($int1)) > 0) {
                     if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)><img=3>: </col><chat_gethistorymessage($int1)>");
                 } else {
                     if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)>: </col><chat_gethistorymessage($int1)>");
                 }
             case ^chattype_quickchat_clanguestchat :
-                if_setcolour($component3, $rgb15);
+                if_setcolour($component3, $colour15);
                 if (compare(removetags(chat_playername_unfiltered), removetags(chat_gethistoryname($int1))) ! 0 & chatphrase_getautoresponsecount(chat_gethistoryphrase($int1)) > 0) {
                     if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)><img=3>: </col><chat_gethistorymessage($int1)>");
                 } else {
                     if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)>: </col><chat_gethistorymessage($int1)>");
                 }
             case ^chattype_quickchat_friend_chat :
-                if_setcolour($component3, $rgb13);
+                if_setcolour($component3, $colour13);
                 if (compare(removetags(chat_playername_unfiltered), removetags(chat_gethistoryname($int1))) ! 0 & chatphrase_getautoresponsecount(chat_gethistoryphrase($int1)) > 0) {
                     if_settext($component3, "<$string4>[</col><$string0><chat_gethistoryclan($int1)></col><$string4>] <chat_gethistoryname($int1)><img=3>: </col><chat_gethistorymessage($int1)>");
                 } else {

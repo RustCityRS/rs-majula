@@ -13,39 +13,39 @@ def_int $int9 = inv_total(inv, dwellberries);
 def_int $int10 = inv_total(inv, bucket_milk);
 def_int $int11 = inv_total(inv, brandy);
 if ($int0 >= 2 & $int1 >= 1 & $int3 >= 1 & $int6 >= 1 & $int4 >= 1) {
-    if_setcolour(interface_436:com_81, 0x00ff00);
+    if_setcolour(interface_436:com_81, ^green);
 } else {
-    if_setcolour(interface_436:com_81, 0xff0000);
+    if_setcolour(interface_436:com_81, ^red);
 }
 if ($int0 >= 1 & $int6 >= 3) {
-    if_setcolour(interface_436:com_82, 0x00ff00);
+    if_setcolour(interface_436:com_82, ^green);
 } else {
-    if_setcolour(interface_436:com_82, 0xff0000);
+    if_setcolour(interface_436:com_82, ^red);
 }
 if ($int8 >= 1 & $int4 >= 1 & $int3 >= 1) {
-    if_setcolour(interface_436:com_83, 0x00ff00);
+    if_setcolour(interface_436:com_83, ^green);
 } else {
-    if_setcolour(interface_436:com_83, 0xff0000);
+    if_setcolour(interface_436:com_83, ^red);
 }
 if ($int8 >= 2 & $int4 >= 1 & $int3 >= 1) {
-    if_setcolour(interface_436:com_84, 0x00ff00);
+    if_setcolour(interface_436:com_84, ^green);
 } else {
-    if_setcolour(interface_436:com_84, 0xff0000);
+    if_setcolour(interface_436:com_84, ^red);
 }
 if ($int0 >= 1 & $int1 >= 1 & $int9 >= 1) {
-    if_setcolour(interface_436:com_85, 0x00ff00);
+    if_setcolour(interface_436:com_85, ^green);
 } else {
-    if_setcolour(interface_436:com_85, 0xff0000);
+    if_setcolour(interface_436:com_85, ^red);
 }
 if ($int2 >= 1 & $int5 >= 1 & $int10 >= 1 & $int7 >= 1) {
-    if_setcolour(interface_436:com_86, 0x00ff00);
+    if_setcolour(interface_436:com_86, ^green);
 } else {
-    if_setcolour(interface_436:com_86, 0xff0000);
+    if_setcolour(interface_436:com_86, ^red);
 }
 if ($int0 >= 1 & $int1 >= 1 & $int11 >= 1 & $int4 >= 2 & $int3 >= 1) {
-    if_setcolour(interface_436:com_87, 0x00ff00);
+    if_setcolour(interface_436:com_87, ^green);
 } else {
-    if_setcolour(interface_436:com_87, 0xff0000);
+    if_setcolour(interface_436:com_87, ^red);
 }
 if (inv_total(inv, pineapple) > 0) {
     if_setobject(interface_436:com_24, pineapple, 100);

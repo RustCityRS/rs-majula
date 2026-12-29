@@ -7,7 +7,7 @@ def_int $int5 = calc(32 + $int4 + 10);
 cc_setsize(0, $int5, ^setsize_minus, ^setsize_abs);
 cc_setposition(0, $int1, ^setpos_abs_centre, ^setpos_abs_top);
 cc_setfill(true);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_settrans(255);
 cc_setonmouseover("cc_settrans(event_com, event_comsubid, 200)");
 cc_setonmouseleave("cc_settrans(event_com, event_comsubid, 255)");
