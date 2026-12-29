@@ -618,3 +618,232 @@ fn temple_traversal_brings_back_a_new_crystal() {
         no_errors(engine);
     });
 }
+
+/// A tile and its level.
+type Spot = ((u16, u16), u8);
+
+/// An open tile next to `(x, z)`.
+fn beside(((x, z), level): Spot) -> (u16, u16) {
+    [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+        .into_iter()
+        .find(|&(x, z)| walkable(x, level, z))
+        .unwrap_or_else(|| panic!("an open tile beside ({x}, {z}) on level {level}"))
+}
+
+/// Pillar of Light `n` of floor `l` (1 is the ground floor).
+fn pillar(name: &str) -> (String, Spot) {
+    let at = match name {
+        "1_3" => ((1898, 4665), 0),
+        "1_6" => ((1898, 4650), 0),
+        "1_7" => ((1909, 4650), 0),
+        "2_2" => ((1887, 4665), 1),
+        "2_3" => ((1898, 4665), 1),
+        "2_5" => ((1887, 4650), 1),
+        "2_6" => ((1898, 4650), 1),
+        "2_7" => ((1909, 4650), 1),
+        "2_9" => ((1909, 4639), 1),
+        "2_11" => ((1898, 4628), 1),
+        "2_15" => ((1898, 4613), 1),
+        "3_1" => ((1860, 4665), 2),
+        "3_2" => ((1887, 4665), 2),
+        "3_3" => ((1898, 4665), 2),
+        "3_8" => ((1860, 4639), 2),
+        "3_13" => ((1860, 4613), 2),
+        _ => panic!("no pillar {name}"),
+    };
+    (format!("mourning_temple_pillar_{name}"), at)
+}
+
+fn search_pillar(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
+    let (loc, spot) = pillar(name);
+    tele(engine, client, beside(spot), spot.1);
+    op_loc(engine, client, 1, &loc, spot.0, choices)
+}
+
+/// Uses the backpack's `obj` on a pillar (`OPLOCT`, as `waterfall_quest` sends it).
+fn fit(engine: &mut Engine, client: &mut HarnessClient, name: &str, obj: &str) -> Conversation {
+    let (loc, spot) = pillar(name);
+    tele(engine, client, beside(spot), spot.1);
+    let slot = slot_of(engine, client, obj);
+    let mut p = ClientPacket::new();
+    p.p2_alt2(id(engine, "obj", obj).int())
+        .p2_alt2(slot)
+        .p2(spot.0.1 as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(spot.0.0 as i32)
+        .p1_alt1(0)
+        .p2_alt1(id(engine, "loc", &loc).int());
+    client.send(ClientProt::OpLocT, &p.finish());
+    shown(engine, client, &[])
+}
+
+/// The rotate interface's mirror views, in the order its button cycles them.
+const UP: i32 = 1;
+const DOWN: i32 = 2;
+const NORTH: i32 = 3;
+const EAST: i32 = 4;
+const SOUTH: i32 = 5;
+const WEST: i32 = 6;
+
+/// Turns the mirror in a pillar from `from` to `to`.
+fn turn(engine: &mut Engine, client: &mut HarnessClient, name: &str, from: i32, to: i32) {
+    search_pillar(engine, client, name, &["Rotate the mirror."]);
+    for _ in 0..(to - from).rem_euclid(6) {
+        client.resume_pausebutton(com("lighttemple_piller:mirror_rotate") as i32, 0xFFFF);
+        settle(engine, client, 2);
+    }
+    engine.harness_close_modal(client.pid);
+    settle(engine, client, 2);
+}
+
+/// A new mirror faces north.
+fn mirror(engine: &mut Engine, client: &mut HarnessClient, name: &str, to: i32) {
+    let t = fit(engine, client, name, "mourning_mirror");
+    chat(&t, "You place the mirror in the pillar.");
+    if to != NORTH {
+        turn(engine, client, name, NORTH, to);
+    }
+}
+
+/// Whether the light door whose bit is `bit` of `mourning_quest_light_doors` is lit.
+fn lit(engine: &Engine, client: &HarnessClient, bit: i32) -> bool {
+    (var(engine, client, "mourning_quest_light_doors") >> bit) & 1 == 1
+}
+
+/// Pulls the collector's lever and takes everything from the tray.
+fn collect(engine: &mut Engine, client: &mut HarnessClient) {
+    tele(engine, client, (1912, 4639), 1);
+    op_loc(engine, client, 1, "mourning_temple_light_wall_lever", (1913, 4639), &[]);
+    let collector = "mourning_temple_light_wall_collector";
+    let t = op_loc(engine, client, 1, collector, (1914, 4639), &["Take all the items."]);
+    chat(&t, "You take the items from the tray.");
+}
+
+/// Passes a lit door at `at` from `from`.
+fn pass(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    door: &str,
+    at: (u16, u16),
+    (from, level_of): Spot,
+    to: (u16, u16),
+) {
+    tele(engine, client, from, level_of);
+    let t = op_loc(engine, client, 1, door, at, &[]);
+    chat(&t, "You step through the white light.");
+    settle(engine, client, 3);
+    assert_eq!((coord(engine, client), level(engine, client)), (to, level_of), "{door}");
+}
+
+/// Opens the chest at `at` and searches it.
+fn loot(engine: &mut Engine, client: &mut HarnessClient, part: u8, spot: Spot) -> Conversation {
+    tele(engine, client, beside(spot), spot.1);
+    let closed = format!("mourning_temple_light_parts_{part}_closed");
+    op_loc(engine, client, 1, &closed, spot.0, &[]);
+    settle(engine, client, 3);
+    let open = format!("mourning_temple_light_parts_{part}_open");
+    op_loc(engine, client, 1, &open, spot.0, &[])
+}
+
+#[test]
+fn light_beams_open_the_blue_magenta_and_cyan_doors() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        let mut client = engine.harness_login_returning("mourning2c").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        set_var(engine, client, "varplayer_517", 8);
+        set_var(engine, client, "mourning_quest_part2", 40 | (1 << 13));
+        for (x, z) in [
+            (1900, 4639),
+            (1890, 4625),
+            (1905, 4612),
+            (1910, 4665),
+            (1865, 4613),
+            (1865, 4640),
+            (1865, 4660),
+            (1895, 4660),
+        ] {
+            rs_test::world::calm(engine, x, z, 80);
+        }
+        const BLUE: i32 = 13;
+        const MAGENTA: i32 = 10;
+        const CYAN: i32 = 4;
+
+        // The blue door.
+        collect(engine, client);
+        let t = search_pillar(engine, client, "2_9", &[]);
+        chat(&t, "There is nothing in the pillar.");
+        mirror(engine, client, "2_9", NORTH);
+        let t = fit(engine, client, "2_9", "mourning_crystal_yellow");
+        chat(&t, "There's already something in this pillar.");
+        mirror(engine, client, "2_7", WEST);
+        mirror(engine, client, "2_6", SOUTH);
+        fit(engine, client, "2_11", "mourning_crystal_yellow");
+        assert_eq!(held(engine, client, "mourning_crystal_yellow"), 0);
+        mirror(engine, client, "2_15", SOUTH);
+        assert!(!lit(engine, client, BLUE), "a wrong rotation leaves the door shut");
+        turn(engine, client, "2_15", SOUTH, EAST);
+        assert!(lit(engine, client, BLUE), "the blue door is lit");
+        pass(engine, client, "mourning_door_2_16_west", (1912, 4613), ((1911, 4613), 1), (1913, 4613));
+        let t = loot(engine, client, 2, ((1917, 4613), 1));
+        chat(&t, "You find 2 mirrors and a cyan crystal.");
+
+        // The magenta door: the lever empties the pillars into the tray.
+        collect(engine, client);
+        assert!(!lit(engine, client, BLUE), "the lever takes the mirrors back");
+        assert_eq!(held(engine, client, "mourning_mirror"), 6);
+        mirror(engine, client, "2_9", NORTH);
+        mirror(engine, client, "2_7", WEST);
+        fit(engine, client, "2_6", "mourning_crystal_yellow");
+        mirror(engine, client, "2_5", NORTH);
+        mirror(engine, client, "2_2", EAST);
+        assert!(!lit(engine, client, MAGENTA), "yellow light leaves the magenta door shut");
+        fit(engine, client, "2_3", "mourning_crystal_cyan");
+        assert!(lit(engine, client, MAGENTA), "the magenta door is lit");
+        let t = search_pillar(engine, client, "2_3", &["Leave the crystal where it is."]);
+        chat(&t, "There is a cyan crystal in the pillar.");
+        pass(engine, client, "mourning_door_2_4_west", (1912, 4665), ((1911, 4665), 1), (1913, 4665));
+        let t = loot(engine, client, 3, ((1917, 4665), 1));
+        chat(&t, "You find 2 mirrors.");
+
+        // The cyan door.
+        collect(engine, client);
+        assert_eq!(held(engine, client, "mourning_mirror"), 8);
+        mirror(engine, client, "2_9", NORTH);
+        mirror(engine, client, "2_7", DOWN);
+        mirror(engine, client, "1_7", WEST);
+        mirror(engine, client, "1_6", NORTH);
+        mirror(engine, client, "1_3", UP);
+        fit(engine, client, "2_3", "mourning_crystal_yellow");
+        mirror(engine, client, "3_3", WEST);
+        let t = search_pillar(engine, client, "3_2", &[]);
+        chat(&t, "There is a magenta crystal in the pillar.");
+        mirror(engine, client, "3_1", SOUTH);
+        let t = search_pillar(engine, client, "3_8", &[]);
+        chat(&t, "There is nothing in the pillar.");
+        assert!(!lit(engine, client, CYAN));
+        mirror(engine, client, "3_13", DOWN);
+        assert!(lit(engine, client, CYAN), "the cyan door is lit");
+
+        give(engine, client, 20, "rope");
+        tele(engine, client, (1875, 4620), 1);
+        op_loc(engine, client, 1, "mourning_temple_way_down", (1876, 4620), &["Yes"]);
+        let way = ("mourning_temple_way_down", (1876, 4620));
+        assert_eq!(climb(engine, client, way, ((1875, 4620), 1)), ((1876, 4620), 0));
+        pass(engine, client, "mourning_door_1_13_east", (1863, 4613), ((1864, 4613), 0), (1862, 4613));
+        let t = loot(engine, client, 4, ((1858, 4613), 0));
+        chat(&t, "You find a blue crystal.");
+
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+        no_errors(engine);
+    });
+}
