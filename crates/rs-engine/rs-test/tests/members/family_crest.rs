@@ -566,14 +566,17 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
             TypeId::NULL,
         );
         settle(engine, &mut client, 2);
-        let rock = (2737, 9689);
+        // A mined rock stays empty until it respawns, so the second ore comes from another of the
+        // room's rocks.
+        let rocks = [(2737, 9689), (2740, 9684)];
         let mut chat = Vec::new();
         for n in 0..900 {
-            if held(engine, &client, "perfect_gold_ore") == 2 {
+            let ores = held(engine, &client, "perfect_gold_ore");
+            if ores == 2 {
                 break;
             }
             if n % 5 == 0 {
-                click_loc(engine, &mut client, "goldrock2", rock);
+                click_loc(engine, &mut client, "goldrock2", rocks[ores as usize]);
             }
             engine.tick();
             chat.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|m| m.1));
