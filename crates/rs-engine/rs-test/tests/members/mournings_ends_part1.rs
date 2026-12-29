@@ -501,3 +501,169 @@ fn the_player_gets_the_mourner_disguise() {
         no_errors(engine);
     });
 }
+
+const HQ_DOOR: (u16, u16) = (2551, 3320);
+const TORTURE_DOOR: (u16, u16) = (2037, 4633);
+const DESK: (u16, u16) = (2043, 4629);
+const CHEST: (u16, u16) = (2039, 4633);
+const RACK: (u16, u16) = (2035, 4629);
+const FULL_GEAR: [(u16, &str); 6] = [
+    (0, "gasmask"),
+    (1, "mourning_mourner_cloak"),
+    (4, "mourning_mourner_top"),
+    (7, "mourning_mourner_legs"),
+    (9, "mourning_mourner_gloves"),
+    (10, "mourning_mourner_boots"),
+];
+
+fn wear(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("worn").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+/// Uses a carried item on the gnome's rack.
+fn use_on_rack(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    let slot = slot_of(engine, client, obj) as u16;
+    let (loc, obj) = (
+        id(engine, "loc", "mourning_gnome_rack"),
+        id(engine, "obj", obj),
+    );
+    client.op_loc_t(RACK.0, RACK.1, loc, BACKPACK, slot, obj);
+    shown(engine, client, &[])
+}
+
+#[test]
+fn the_player_earns_the_mourners_trust_and_the_gnomes_help() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("mourning3").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        set_var(engine, client, "varplayer_517", 2);
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            for level in player.stats.levels.iter_mut() {
+                *level = 99;
+            }
+            for level in player.stats.base_levels.iter_mut() {
+                *level = 99;
+            }
+            for xp in player.stats.xp.iter_mut() {
+                *xp = 130_344_310;
+            }
+            rs_test::life::set(player, 990);
+        }
+        rs_test::world::calm(engine, 2040, 4632, 32);
+
+        // The headquarters door: nothing without the whole disguise.
+        tele(engine, client, HQ_DOOR, 0);
+        let t = op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
+        says(&t, "Who are you? Go away!");
+        settle(engine, client, 5);
+        assert_eq!(coord(engine, client), HQ_DOOR);
+        for (slot, name) in FULL_GEAR {
+            wear(engine, client, slot, name);
+        }
+        op_loc(engine, client, 1, "mournerstewdoor", HQ_DOOR, &[]);
+        settle(engine, client, 5);
+        assert_eq!(coord(engine, client), (HQ_DOOR.0, HQ_DOOR.1 + 1));
+
+        // Downstairs: the gnome's door is locked until the Head Mourner hands out the key.
+        let outside = (TORTURE_DOOR.0, TORTURE_DOOR.1 + 1);
+        tele(engine, client, outside, 0);
+        let t = op_loc(engine, client, 1, "mourner_hideout_door3", TORTURE_DOOR, &[]);
+        messaged(&t, "This door is locked.");
+        settle(engine, client, 5);
+        assert_eq!(coord(engine, client), outside);
+
+        give(engine, client, 0, "mourning_mourner_message", 1);
+        let t = talk(
+            engine,
+            client,
+            "head_mourner_2372",
+            &["Yes.", "Yes.", "No."],
+        );
+        says(&t, "Lathas");
+        says(&t, "fat green parcels");
+        says(&t, "a tarnished key");
+        assert_eq!(var(engine, client, "varplayer_517"), 3);
+        assert_eq!(held(engine, client, "mourning_mourner_message"), 0);
+        assert_eq!(held(engine, client, "mourning_paint_gun_broken"), 1);
+        assert_eq!(held(engine, client, "mourning_gnome_key"), 1);
+
+        // His desk and chest hand out replacements only.
+        beside(engine, client, DESK, 0);
+        let t = op_loc(engine, client, 1, "mourning_office_table", DESK, &[]);
+        says(&t, "you leave them alone");
+        op_loc(engine, client, 1, "mourning_office_chest_closed", CHEST, &[]);
+        settle(engine, client, 3);
+        let t = op_loc(engine, client, 1, "mourning_office_chest_open", CHEST, &[]);
+        says(&t, "full of broken strange devices");
+
+        tele(engine, client, outside, 0);
+        op_loc(engine, client, 1, "mourner_hideout_door3", TORTURE_DOOR, &[]);
+        settle(engine, client, 5);
+        assert_eq!(coord(engine, client), TORTURE_DOOR);
+
+        // The gnome lets his weakness slip.
+        let t = op_loc(
+            engine,
+            client,
+            1,
+            "mourning_gnome_rack",
+            RACK,
+            &["You said about toad crunchies and being tickled."],
+        );
+        says(&t, "craving toad crunchies");
+        says(&t, "sooner or later");
+
+        give(engine, client, 1, "feather", 1);
+        let t = use_on_rack(engine, client, "feather");
+        says(&t, "This isn't quite working");
+        give(engine, client, 2, "toad_crunchies", 1);
+        let t = use_on_rack(engine, client, "feather");
+        says(&t, "a log from a magic tree");
+        assert_eq!(held(engine, client, "toad_crunchies"), 1);
+
+        let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
+        says(&t, "not making friends");
+        give(engine, client, 3, "leather", 1);
+        give(engine, client, 4, "magic_logs", 1);
+        let t = op_loc(engine, client, 1, "mourning_gnome_rack", RACK, &[]);
+        says(&t, "I have it all here.");
+        let t = op_loc(engine, client, 2, "mourning_gnome_rack", RACK, &[]);
+        says(&t, "proper paperwork");
+        says(&t, "You untie the bonds");
+        for name in [
+            "toad_crunchies",
+            "leather",
+            "magic_logs",
+            "mourning_paint_gun_broken",
+        ] {
+            assert_eq!(held(engine, client, name), 0, "{name}");
+        }
+
+        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+        says(&t, "wait a bit");
+        for _ in 0..40 {
+            engine.tick();
+            client.send(ClientProt::NoTimeout, &[]);
+            client.packets();
+        }
+        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+        says(&t, "here you go");
+        assert_eq!(held(engine, client, "mourning_paint_gun"), 1);
+        let t = talk(engine, client, "mourner_hideout_gnome", &[]);
+        says(&t, "What are you after now?");
+        no_errors(engine);
+    });
+}
