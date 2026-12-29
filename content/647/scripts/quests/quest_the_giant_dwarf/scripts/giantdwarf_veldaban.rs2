@@ -22,6 +22,9 @@ if (%giantdwarf_quest = ^giantdwarf_complete) {
     // No source found: anything he says after the quest.
     return;
 }
+if (%giantdwarf_quest = ^giantdwarf_supporting) {
+    @giantdwarf_veldaban_report;
+}
 @giantdwarf_veldaban_status;
 
 // "Now listen carefully": the offer, also what he says again after a rejection.

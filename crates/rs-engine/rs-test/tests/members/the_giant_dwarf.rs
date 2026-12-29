@@ -1387,6 +1387,10 @@ fn the_meeting_is_attended_and_the_quest_ends() {
                 "{x}, {z} is open floor"
             );
         }
+        assert!(
+            !rsmod::is_flagged(2878, 10171, 0, 0x100 | 0x200000),
+            "the statue's viewer stands on open floor"
+        );
         for npc in [
             "dwarf_city_director_red_axe_cutscene",
             "dwarf_city_black_guard_leader_cutscene",
