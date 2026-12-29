@@ -45,7 +45,7 @@ if (inv_total(inv, coins) < $price) {
 }
 inv_del(inv, coins, $price);
 inv_add(inv, $item, 1);
-~objbox($item, "You hand over <$amount> coins and get a crystal <$kind> in return.", 250);
+~objbox($item, "You hand over <$amount> coins and get a crystal <$kind> in return.", 250, 0, 0);
 
 // Ilfeen is spawned as glo3_main's multi, which shows her as roving_update_female_woodelf; the
 // engine runs the spawned type's triggers, and her chat box takes the shown form.
@@ -84,7 +84,7 @@ switch_int(~p_choice3("Enchant something.", 1, "Crystal singing book.", 2, "Noth
             return;
         }
         inv_add(inv, roving_crystal_book, 1);
-        ~objbox(roving_crystal_book, "Ilfeen hands you a book.", 250);
+        ~objbox(roving_crystal_book, "Ilfeen hands you a book.", 250, 0, 0);
         ~chatplayer("<p,neutral>Thanks, I'll read all about it.");
         ~ilfeen_chatnpc("<p,happy>Well, good luck.");
         ~chatplayer("<p,neutral>Goodbye, Ilfeen.");
