@@ -1,0 +1,423 @@
+// The Ice Diamond. The lines are the 2011 transcript's.
+
+[opnpc1,fourdiamonds_troll_child]
+if (%deserttreasure < ^desert_hunt) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_int (%fd_icewarrior_subquest) {
+    case 0 :
+        ~chatplayer("<p,neutral>Hello there.");
+        ~chatnpc("<p,sad>Waaaaaaa!");
+        ~mesbox("This troll seems very upset about something.<br />Maybe some sweet food would take his mind off things?");
+    case ^desert_ice_fed : @desert_ice_child_deal;
+    case ^desert_ice_agreed, ^desert_ice_gate :
+        if (%fd_icewarrior_dadfree = 1 & %fd_icewarrior_mumfree = 1) {
+            ~desert_ice_reunion;
+            return;
+        }
+        ~chatnpc("<p,sad>You didn't free my mommy and daddy yet?");
+        ~chatplayer("<p,neutral>Not yet...");
+        ~chatnpc("<p,sad>Please try harder!<br />I love my mommy and daddy!");
+    case ^desert_ice_home : ~desert_ice_child_diamond;
+    case default :
+        if (%deserttreasure < ^desert_complete & %fd_column_ice = 0 & inv_total(inv, fd_icediamond) = 0 & inv_total(bank, fd_icediamond) = 0 & inv_total(worn, fd_icediamond) = 0) {
+            ~chatplayer("<p,sad>I lost that diamond of Ice you gave me...");
+            ~desert_give_ice_diamond;
+            ~chatnpc("<p,happy>That's okay, it blew back on an icy wind...<br />It's almost like it wants to stay here!<br />Here, take it back, you've earned it.");
+            return;
+        }
+        ~chatnpc("<p,happy>Thanks for all your help!<br />I'm surprised you managed to survive the blizzard, being a thin skinned fleshy and all!");
+        ~chatplayer("<p,neutral>What can I say?<br />I'm a lot tougher than I look.");
+}
+
+[label,desert_ice_child_deal]
+~chatplayer("<p,neutral>Hello there.");
+~chatnpc("<p,sad>-sniff-<br />H-hello there.");
+~chatplayer("<p,neutral>Why so sad, little troll?");
+~chatnpc("<p,sad>It was the bad man!<br />He hurt my mommy and daddy!<br />He made them all freezey!");
+~chatplayer("<p,neutral>Bad man...?");
+~chatnpc("<p,sad>He said it was because they stole his diamond!<br />But they never did!<br />They found it, and didn't know who it belonged to!");
+~chatnpc("<p,sad>My mommy always told me stealing is wrong, they would never steal from someone!");
+~chatnpc("<p,sad>Then he did some wavey hand thing and my mommy and daddy got frozified!");
+~chatplayer("<p,neutral>A diamond you say?<br />Listen, I think I might be able to help your parents, but I need that Diamond in return.");
+~chatnpc("<p,sad>-sniff-<br />I don't think they really wanted it anyway, they would have given it back to the bad man if he'd asked before freezifying them...");
+~chatnpc("<p,sad>I give you my promise <text_gender("mister", "lady")> that if you unfreeze my mommy and daddy, you can have the stupid diamond.");
+~chatnpc("<p,sad>Do we have a deal?");
+def_int $choice = ~p_choice2("Yes", 1, "No", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,happy>Absolutely.<br />Don't worry kid, I'll get your parents back to you safe and sound.");
+    %fd_icewarrior_subquest = ^desert_ice_agreed;
+    return;
+}
+~chatplayer("<p,neutral>Sorry, I can't make promises any promises about that, and I don't think I have the time to waste trying to defrost some stupid ice trolls.");
+~chatnpc("<p,sad>Waaaaaaa!");
+
+[opnpcu,fourdiamonds_troll_child]
+if (%deserttreasure < ^desert_hunt | %fd_icewarrior_subquest ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem ! cake & last_useitem ! chocolate_cake) {
+    ~chatnpc("<p,sad>WAAAAAAAA!");
+    ~mesbox("It doesn't look like that will cheer him up at all...");
+    return;
+}
+inv_del(inv, last_useitem, 1);
+%fd_icewarrior_subquest = ^desert_ice_fed;
+~chatplayer("<p,neutral>Hey there little troll...<br />Take this and dry those tears...");
+~chatnpc("<p,sad>(sniff)");
+
+[proc,desert_ice_reunion]
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,happy>Phew! Am I glad to be out of that big ice cube! Are you okay too darling?");
+~chatnpc_specific("Troll mother", fd_troll_mum, "<p,happy>Yes, I thought we were done for! Why ever did that nasty Kamil freeze us up there anyway?");
+~chatplayer("<p,neutral>He must have been trying to protect his Diamond...");
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,neutral>You mean that diamond I found the other day belonged to him? But why didn't he just ask for it back? It's not like I really want it or anything! And how did you know we had that diamond anyway, fleshy?");
+~chatplayer("<p,neutral>Your son told me. That's why I rescued you, it is very important that I have that diamond...");
+~chatnpc_specific("Troll mother", fd_troll_mum, "<p,sad>Ooohhhhh, my poor baby! He must have been so worried about us...");
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,happy>Yes, but he certainly inherited his Dad's smarts! If he'd told this fleshy that he had the Diamond and not us, we might never have been rescued!");
+~chatplayer("<p,shock>Wait... what? That stupid little troll kid had the diamond all along?");
+~chatnpc_specific("Troll mother", fd_troll_mum, "<p,angry>Don't you talk about my baby like that!");
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,neutral>Now, now dear, all's well that ends well. We've been freed and this fleshy has certainly earned <text_gender("himself", "herself")> that diamond. Let's get out of this terrible place and see our son!");
+~mesbox("You are transported back to the Ice gate with the trolls.");
+p_teleport(0_44_58_21_27);
+%fd_icewarrior_subquest = ^desert_ice_home;
+~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,happy>Mommy!<br />Daddy!<br /><br />You're free!");
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,happy>That's right son, and it's all thanks to this brave adventurer here.<br />Now, make sure you hand over that diamond <text_gender("he", "she")> was looking for.");
+~chatnpc_specific("Troll father", fd_troll_dad, "<p,neutral>It has been nothing but trouble for us, let's just get back to our cave and have dinner.");
+~chatnpc_specific("Troll mother", fd_troll_mum, "<p,happy>That's right son, it's your favorite tonight too!<br />A big plate of raw mackerel!");
+~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,happy>RAW MACKEREL!<br />YUMMY!");
+~desert_ice_child_diamond;
+
+[proc,desert_ice_child_diamond]
+~desert_give_ice_diamond;
+%fd_icewarrior_subquest = ^desert_ice_won;
+~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,happy>Here ya go <text_gender("mister", "lady")>!<br />Thanks for getting my mom and dad away from the bad man!");
+~chatplayer("<p,neutral>Don't worry about it, just as long as I don't have to go back into that blizzard.");
+
+[proc,desert_give_ice_diamond]
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, fd_icediamond, 1, ^lootdrop_duration);
+    return;
+}
+inv_add(inv, fd_icediamond, 1);
+
+// The Ice Gate. After the quest it lets anyone through who fed the child.
+[oploc1,icegate_left] @desert_ice_gate;
+[oploc1,icegate_right] @desert_ice_gate;
+
+[label,desert_ice_gate]
+if (coordx(coord) > coordx(loc_coord)) {
+    p_teleport(movecoord(coord, -2, 0, 0));
+    return;
+}
+if (%fd_icewarrior_subquest < ^desert_ice_agreed & %deserttreasure < ^desert_complete) {
+    ~mesbox("The bars are frozen tightly shut and a sturdy layer of ice prevents you from slipping through.");
+    return;
+}
+if (%fd_icewarrior_subquest = ^desert_ice_agreed) {
+    ~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,neutral>Oh, I'm sorry.<br />My mommy says, that we ice trolls are so cold we can freeze the air around us when we are upset or angry.");
+    ~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,neutral>I'm afraid I must have frozen those gates too much when I was crying, but since you told me you are going to help rescue my mommy and daddy you should be able to squeeze through the bars.");
+    ~chatnpc_specific("Troll child", fourdiamonds_troll_child_okay, "<p,neutral>You are much smaller than most trolls, it should be easy for you!");
+    %fd_icewarrior_subquest = ^desert_ice_gate;
+} else {
+    mes("You squeeze through the large icy bars of the gate.");
+}
+p_teleport(movecoord(coord, 2, 0, 0));
+softtimer(desert_ice, ^desert_ice_every);
+
+// The ice path: no running, and the wind bites.
+[proc,desert_on_ice_path]()(boolean)
+if (inzone(0_44_58_23_0, 3_44_58_63_63, coord) = true | inzone(0_44_59_0_0, 3_44_59_63_63, coord) = true) {
+    return(true);
+}
+return(false);
+
+[proc,desert_ice_login]
+if (~desert_on_ice_path = true) {
+    softtimer(desert_ice, ^desert_ice_every);
+}
+
+[softtimer,desert_ice]
+if (~desert_on_ice_path = false) {
+    clearsofttimer(desert_ice);
+    return;
+}
+p_run(^player_run_off);
+queue(desert_ice_bite, 0, 0);
+
+[queue,desert_ice_bite](int $unused)
+if (~desert_on_ice_path = false) {
+    return;
+}
+stat_drain(attack, 1, 0);
+stat_drain(defence, 1, 0);
+stat_drain(strength, 1, 0);
+stat_drain(ranged, 1, 0);
+stat_drain(prayer, 1, 0);
+stat_drain(magic, 1, 0);
+stat_drain(cooking, 1, 0);
+stat_drain(woodcutting, 1, 0);
+stat_drain(fletching, 1, 0);
+stat_drain(fishing, 1, 0);
+stat_drain(firemaking, 1, 0);
+stat_drain(crafting, 1, 0);
+stat_drain(smithing, 1, 0);
+stat_drain(mining, 1, 0);
+stat_drain(herblore, 1, 0);
+stat_drain(agility, 1, 0);
+stat_drain(thieving, 1, 0);
+stat_drain(slayer, 1, 0);
+stat_drain(farming, 1, 0);
+stat_drain(runecraft, 1, 0);
+stat_drain(hunter, 1, 0);
+stat_drain(construction, 1, 0);
+stat_drain(animallore, 1, 0);
+if (%life_points > ^desert_ice_floor) {
+    ~damage_self(min(^desert_ice_damage, sub(%life_points, ^desert_ice_floor)));
+}
+
+// The ice trolls: five kills clear the cave's mouth.
+[ai_queue3,trollrescue_icetroll_melee1] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee2] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee3] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee4] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee5] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee6] @desert_icetroll_death;
+[ai_queue3,trollrescue_icetroll_melee7] @desert_icetroll_death;
+
+[label,desert_icetroll_death]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_icetroll_slain, 0, 0);
+}
+
+[queue,desert_icetroll_slain](int $unused)
+if (%fd_icewarrior_subquest < ^desert_ice_agreed | %fd_icewarrior_trollskilled >= ^desert_ice_trolls) {
+    return;
+}
+%fd_icewarrior_trollskilled = add(%fd_icewarrior_trollskilled, 1);
+mes("A chunk of ice falls away from the cave entrance...");
+
+[oploc1,trollrescue_troll_cave_entrance]
+if (%fd_icewarrior_trollskilled < ^desert_ice_trolls) {
+    mes("The entrance to the cave is covered in too much ice to get through.");
+    return;
+}
+p_teleport(0_44_58_58_8);
+if (%fd_icewarrior_dead = 1 | %deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
+    return;
+}
+if (npc_find(coord, icediamond_icewarrior, 20, 0) = true) {
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+mes("You can feel an evil presence nearby...");
+npc_add($spot, icediamond_icewarrior, ^desert_fight_stays);
+%npc_attacking_uid = uid;
+npc_say("Sallamakar Ro!");
+npc_setmode(opplayer2);
+
+[oploc1,trollrescue_troll_cave_exit]
+p_teleport(0_44_58_51_7);
+
+// Kamil: he punches from beside and casts ice from further off.
+[opnpc2,icediamond_icewarrior]
+@player_combat_start;
+
+[apnpc2,icediamond_icewarrior]
+@player_combat_start_ap;
+
+[ai_timer,icediamond_icewarrior]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%death = ^true | npc_range(coord) > 20) {
+    npc_del;
+    return;
+}
+if (npc_range(coord) <= 1 | %npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false | ~npc_check_notcombat_self = false) {
+    return;
+}
+npc_anim(npc_param(attack_anim), 0);
+if_close;
+if (~check_protect_prayer(^magic_style) = false) {
+    queue(combat_damage_player, 1, ~combat_hit(50, ^hitmark_magic, 50));
+    queue(combat_damage_player, 1, ~combat_hit(50, ^hitmark_magic, 50));
+    queue(npc_freeze_player, 0, ^desert_kamil_freeze);
+}
+queue*(playerhit_n_retaliate, 1)(npc_uid);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+~npc_set_attack_vars;
+
+[ai_opplayer2,icediamond_icewarrior]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+~npc_meleeattack;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+~npc_set_attack_vars;
+
+[ai_queue3,icediamond_icewarrior]
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, chocolate_cake, 2, ^lootdrop_duration);
+    obj_add(npc_coord, 4dose2restore, 1, ^lootdrop_duration);
+    queue(desert_kamil_slain, 0, 0);
+}
+gosub(npc_default_death);
+
+[queue,desert_kamil_slain](int $unused)
+if (%fd_icewarrior_dead = 1) {
+    return;
+}
+%fd_icewarrior_dead = 1;
+~chatplayer("<p,neutral>Well, that must have been the 'bad man' that the troll kid was on about... His parents must be up ahead somwhere.");
+
+// The way up.
+[oploc1,trollrescue_blankmodel]
+if (inv_getobj(worn, ^wearpos_feet) ! death_spikedboots) {
+    ~chatplayer("<p,neutral>I don't think I'll make much headway along that icy slope without some spiked boots...");
+    return;
+}
+if (coordy(coord) = 0) {
+    p_teleport(1_44_59_21_27);
+    return;
+}
+p_teleport(0_44_59_21_29);
+
+[oploc1,icegate_left_small]
+p_teleport(2_44_59_35_33);
+
+[oploc1,icegate_right_small]
+p_teleport(2_44_59_35_33);
+
+[oploc1,trollrescue_blankmodel2]
+p_teleport(1_44_59_39_33);
+
+// The frozen parents.
+[opnpc1,troll_block_1]
+if (%fd_icewarrior_dadfree = 0) {
+    @desert_ice_frozen;
+}
+if (%fd_icewarrior_mumfree = 1) {
+    ~chatplayer("<p,neutral>Why did you come back up here?");
+    ~chatnpc("<p,happy>I like the view!");
+    return;
+}
+~chatnpc("<p,happy>Thanks again for freeing me from that ice block!<br />I might be a troll, but it was real uncomfortable in there!");
+
+[opnpc1,troll_block_2]
+if (%fd_icewarrior_mumfree = 0) {
+    @desert_ice_frozen;
+}
+if (%fd_icewarrior_dadfree = 1) {
+    ~chatplayer("<p,neutral>What are you doing up here?");
+    ~chatnpc("<p,neutral>I think I lost an ear ring up here earlier!");
+    return;
+}
+~chatnpc("<p,happy>Thanks again for freeing me from that ice block!<br />I don't know what my little snookums would have done without us!");
+
+[label,desert_ice_frozen]
+~mesbox("There is a thick layer of ice covering this troll. You will have to find some way of shattering it.");
+
+[opnpc1,troll_frozen_1]
+~chatnpc("<p,happy>Thanks again for freeing me from that ice block!<br />I might be a troll, but it was real uncomfortable in there!");
+
+[opnpc1,troll_frozen_2]
+~chatnpc("<p,happy>Thanks again for freeing me from that ice block!<br />I don't know what my little snookums would have done without us!");
+
+[opnpc2,troll_block_1]
+if (~desert_ice_can_smash(%fd_icewarrior_dadfree) = true) {
+    @player_combat_start;
+}
+
+[apnpc2,troll_block_1]
+if (~desert_ice_can_smash(%fd_icewarrior_dadfree) = true) {
+    @player_combat_start_ap;
+}
+
+[opnpc2,troll_block_2]
+if (~desert_ice_can_smash(%fd_icewarrior_mumfree) = true) {
+    @player_combat_start;
+}
+
+[apnpc2,troll_block_2]
+if (~desert_ice_can_smash(%fd_icewarrior_mumfree) = true) {
+    @player_combat_start_ap;
+}
+
+// STAND-IN: the ice holds while Kamil lives.
+[proc,desert_ice_can_smash](int $free)(boolean)
+if ($free = 1) {
+    return(false);
+}
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete | %fd_icewarrior_dead = 0) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+return(true);
+
+[ai_opplayer2,troll_block_1]
+npc_setmode(null);
+
+[ai_opplayer2,troll_block_2]
+npc_setmode(null);
+
+[ai_queue3,troll_block_1]
+npc_statheal(hitpoints, 100, 0);
+npc_setmode(null);
+if (npc_findhero = ^true) {
+    queue(desert_troll_freed, 0, 1);
+}
+
+[ai_queue3,troll_block_2]
+npc_statheal(hitpoints, 100, 0);
+npc_setmode(null);
+if (npc_findhero = ^true) {
+    queue(desert_troll_freed, 0, 2);
+}
+
+[queue,desert_troll_freed](int $parent)
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
+    return;
+}
+if ($parent = 1) {
+    if (%fd_icewarrior_dadfree = 1) {
+        return;
+    }
+    %fd_icewarrior_dadfree = 1;
+    if (%fd_icewarrior_mumfree = 0) {
+        ~chatnpc_specific("Troll father", fd_troll_dad, "<p,happy>Oh thank you! It was really cold in there! But please, you must free my wife as well! Our son is depending on us!");
+        return;
+    }
+} else {
+    if (%fd_icewarrior_mumfree = 1) {
+        return;
+    }
+    %fd_icewarrior_mumfree = 1;
+    if (%fd_icewarrior_dadfree = 0) {
+        ~chatnpc_specific("Troll mother", fd_troll_mum, "<p,happy>Wow, thanks for breaking me out of that ice! But please, my husband is still trapped in there!");
+        return;
+    }
+}
+~desert_ice_reunion;

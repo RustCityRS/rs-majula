@@ -1454,7 +1454,7 @@ fn the_ice_diamond_is_won_by_freeing_the_troll_parents() {
         loc_from(engine, &mut client, ledge, (2837, 3804), (2837, 0, 3805));
         assert_eq!(coord(engine, &client), (2837, 1, 3803), "up the ledge");
 
-        loc_from(engine, &mut client, "icegate_left_small", (2853, 3808), (2852, 1, 3809));
+        loc_from(engine, &mut client, "icegate_left_small", (2853, 3808), (2855, 1, 3809));
         let bridge = coord(engine, &client);
         assert_eq!(bridge, (2851, 2, 3809), "onto the bridge");
         assert!(walkable(bridge.0, bridge.1, bridge.2));
