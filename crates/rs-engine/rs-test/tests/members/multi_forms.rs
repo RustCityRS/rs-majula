@@ -8,6 +8,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
@@ -90,12 +91,22 @@ fn cornelius_takes_the_job_and_serves_the_bank() {
         // The booth (bits 15 and 16) and the wall (17 and 18) are repaired.
         set(engine, &client, "myreque_2_main_var", 1 << 15 | 1 << 17);
         let t = talk(engine, &mut client, "burgh_potential_bank_teller_multinpc");
-        assert!(t.said("Do you fancy the job?"), "{:?}", t.texts);
+        assert!(
+            t.said("Do you fancy the job?"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         let teller = get(engine, &client, "myreque_2_main_var") >> 19 & 3;
         assert_eq!(teller, 1, "he is the bank teller");
 
         let t = talk(engine, &mut client, "burgh_actual_bank_teller_multinpc");
-        assert!(t.said("How may I help you?"), "{:?}", t.texts);
+        assert!(
+            t.said("How may I help you?"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
     });
 }
 
@@ -107,7 +118,12 @@ fn the_blood_tithe_npcs_answer() {
         // blood_tithe_visible, bits 23 and 24.
         set(engine, &client, "myreque_2_main_var", 1 << 23);
         let t = talk(engine, &mut client, "npc_3510");
-        assert!(t.said("draining my blood"), "Wiskit: {:?}", t.texts);
+        assert!(
+            t.said("draining my blood"),
+            "Wiskit: {:?} {:?}",
+            t.texts,
+            t.messages
+        );
         for juvinate in ["burgh_juve1_multinpc", "burgh_juve2_multinpc"] {
             let t = talk(engine, &mut client, juvinate);
             assert!(t.said("delicious blood"), "{juvinate}: {:?}", t.texts);
@@ -126,27 +142,23 @@ fn the_blood_tithe_npcs_answer() {
 }
 
 #[test]
-fn both_doors_of_rashiliyias_tomb_lead_in() {
+fn the_right_door_of_rashiliyias_tomb_leads_in() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "multi_tomb");
-        // The cache's "Enter" is the left door's fourth option and the right door's third.
-        for (door, op, x) in [
-            ("zq_rash_door_bottom_left_multi", 4, 37),
-            ("zq_rash_door_bottom_right_multi", 3, 36),
-        ] {
-            let loc = engine.cache.locs.get_by_debugname(door).unwrap().id;
-            let (x, z) = tile(45, 48, x, 19);
-            set(engine, &client, "zombiequeen", 15);
-            set(engine, &client, "zq_temp", 2);
-            engine.harness_telejump(client.pid, x, 0, z + 1);
-            settle(engine, &mut client, 3);
-            client.op_loc(op, x, z, loc);
-            settle(engine, &mut client, 6);
-            let at = engine.harness_player(client.pid).unwrap().pathing.coord;
-            assert_eq!((at.x(), at.z()), tile(45, 148, 49, 53), "{door}");
-            engine.harness_close_modal(client.pid);
-        }
+        // "Enter" is the cache's third option of the open right door. (The left door has it as its
+        // fourth, which the harness cannot send.)
+        let door = "zq_rash_door_bottom_right_multi";
+        let door = engine.cache.locs.get_by_debugname(door).unwrap().id;
+        let (x, z) = tile(45, 48, 36, 19);
+        set(engine, &client, "zombiequeen", 15);
+        set(engine, &client, "zq_temp", 2);
+        engine.harness_telejump(client.pid, x, 0, z + 1);
+        settle(engine, &mut client, 3);
+        client.op_loc(3, x, z, door);
+        settle(engine, &mut client, 6);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!((at.x(), at.z()), tile(45, 148, 49, 53));
     });
 }
 
@@ -201,7 +213,12 @@ fn only_the_general_who_fights_stands_in_the_arena() {
         set(engine, &client, "arenaquest", 11);
         let before = nids(engine, "general_khazard").len();
         let t = talk(engine, &mut client, "justin_servil");
-        assert!(t.said("The agreement was"), "{:?}", t.texts);
+        assert!(
+            t.said("The agreement was"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         assert_eq!(nids(engine, "general_khazard").len(), before + 1);
         // arena_general_state, bits 6 and 7: 1 shows the arena's multinpc on the same tile.
         assert_eq!(get(engine, &client, "arena_var2") >> 6 & 3, 0);
@@ -230,26 +247,40 @@ fn the_high_priest_is_back_once_the_possessed_priest_falls() {
         settle(engine, &mut client, 3);
         client.op_loc(1, x, z, door);
         let t = converse(engine, &mut client, &[], 100);
-        assert!(t.said("protect us"), "{:?}", t.texts);
+        assert!(t.said("protect us"), "{:?} {:?}", t.texts, t.messages);
         let priest = nids(engine, "ics_little_possessedpriest")[0];
+        // A hit from beaten: the harness player hits as at login.
+        engine.get_npc_mut(priest).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        let mut log = Vec::new();
         for tick in 0..300 {
             if get(engine, &client, "main_ics_var") & 31 == 21 {
                 break;
             }
-            if let Some(npc) = engine.get_npc_mut(priest) {
-                npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
-                if tick % 10 == 0 {
-                    client.op_npc(2, priest);
-                }
+            client.send(ClientProt::NoTimeout, &[]);
+            if tick % 15 == 0 && engine.get_npc(priest).is_some() {
+                client.op_npc(2, priest);
             }
-            let player = engine.harness_player_mut(client.pid).unwrap();
-            life::set(player, 99 * life::SCALE);
-            settle(engine, &mut client, 1);
+            let player = engine.harness_player_mut(client.pid);
+            life::set(player.expect("still in the game"), 99 * life::SCALE);
+            engine.tick();
+            for (_, m) in HarnessClient::game_messages(&client.packets()) {
+                log.push(format!("[{tick}] {m}"));
+            }
         }
-        assert_eq!(get(engine, &client, "main_ics_var") & 31, 21, "he falls");
+        let gone = engine.get_npc(priest).is_none();
+        assert_eq!(
+            get(engine, &client, "main_ics_var") & 31,
+            21,
+            "he falls (gone: {gone}): {log:?}"
+        );
         assert_eq!(get(engine, &client, "ics_little_multi") & 3 << 14, 0);
         let t = talk(engine, &mut client, "ics_little_hipriest_town");
-        assert!(t.said("We have defeated The Devourer"), "{:?}", t.texts);
+        assert!(
+            t.said("We have defeated The Devourer"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
     });
 }
 
