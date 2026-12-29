@@ -1,7 +1,7 @@
 //! One Small Favour at 647 (`quests/quest_one_small_favour`): start with Yanni Salika, and the
 //! hand-in that pays a key ring and two lamps (spec rs-majula-spec 647/quests/one_small_favour.toml).
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use crate::client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -1722,7 +1722,7 @@ fn probe_ham_cellar() {
                 let Some(zone) = engine.zones.zone(zx, 0, zz) else { continue };
                 for loc in &zone.locs {
                     let c = loc.world_coord(zone.coord);
-                    let Some(t) = engine.cache.locs.get_by_id(loc.id().int() as u16) else { continue };
+                    let Some(t) = engine.cache.locs.get_by_id(loc.id()) else { continue };
                     if t.op.is_some() {
                         eprintln!("probe: loc {} {} at {}, {} {:?} {:?} ops {:?}", loc.id().int(), t.debugname, c.x(), c.z(), loc.shape() as u8, loc.angle() as u8, t.op);
                     }
