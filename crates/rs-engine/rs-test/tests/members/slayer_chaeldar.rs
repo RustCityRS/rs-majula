@@ -8,7 +8,6 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
-use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts};
 use rs_util::Nid;
@@ -167,35 +166,52 @@ fn set_combat(engine: &mut Engine, client: &HarnessClient, level: u16) {
     }
 }
 
-/// Kills one `name` while on `task`: (kills left of 2, slayer xp gained).
+/// Kills one `name` while on `task`: (kills left of 2, slayer xp gained). Both monsters here are
+/// two tiles wide, so it starts from each side of one in turn until the kill counts.
 fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, task: i32) -> (i32, i32) {
     set_var(engine, client, "slayer_target", task);
     set_var(engine, client, "slayer_count", 2);
     let before = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
     let (nid, x, z) = npc(engine, name);
-    let at = beside(x, z).next().expect("a tile beside the monster");
-    engine.harness_telejump(client.pid, at.0, 0, at.1);
-    life::set(
-        engine.harness_player_mut(client.pid).unwrap(),
-        99 * life::SCALE,
-    );
-    ticks(engine, client, 3);
-    client.op_npc(2, nid);
-    for tick in 0..120 {
-        // One life point, so a hit kills.
-        if let Some(n) = engine.get_npc_mut(nid) {
-            n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+    let mut heard: Vec<String> = Vec::new();
+    for (dx, dz) in [(-1i16, 0i16), (2, 0), (0, -1), (0, 2), (-1, 1), (2, 1)] {
+        let at = (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz));
+        if rsmod::is_flagged(at.0, at.1, 0, 0x100 | 0x200000) {
+            continue;
         }
-        if let Some(player) = engine.harness_player_mut(client.pid) {
-            life::set(player, 99 * life::SCALE);
-        }
-        engine.tick();
-        if tick % 20 == 0 {
-            client.send(ClientProt::NoTimeout, &[]);
+        engine.harness_telejump(client.pid, at.0, 0, at.1);
+        life::set(
+            engine.harness_player_mut(client.pid).unwrap(),
+            99 * life::SCALE,
+        );
+        ticks(engine, client, 3);
+        client.op_npc(2, nid);
+        for tick in 0..60 {
+            // One life point, so a hit kills.
+            if let Some(n) = engine.get_npc_mut(nid) {
+                n.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] = 1;
+            }
+            if let Some(player) = engine.harness_player_mut(client.pid) {
+                life::set(player, 99 * life::SCALE);
+            }
+            engine.tick();
+            if tick % 20 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            let packets = client.packets();
+            heard.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
+            if var(engine, client, "slayer_count") < 2 {
+                let after = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
+                return (var(engine, client, "slayer_count"), after - before);
+            }
         }
     }
-    let after = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
-    (var(engine, client, "slayer_count"), after - before)
+    let errors = engine.script_errors.take();
+    panic!("{name} at {x},{z} was not killed: {heard:?} {errors:?}");
 }
 
 #[test]
