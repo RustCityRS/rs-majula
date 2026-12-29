@@ -92,7 +92,7 @@ fn start_at(engine: &mut Engine, name: &str, stage: i32, at: (u16, u16)) -> Harn
     client
 }
 
-fn talk(engine: &mut Engine, client: &mut HarnessClient, npc_name: &str) {
+fn click(engine: &Engine, client: &mut HarnessClient, npc_name: &str) {
     let want = id(engine, "npc", npc_name);
     let nid = engine
         .npc_list
@@ -103,8 +103,18 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, npc_name: &str) {
         .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{npc_name} is spawned"));
     talk_to(client, nid);
+}
+
+fn talk(engine: &mut Engine, client: &mut HarnessClient, npc_name: &str) {
+    click(engine, client, npc_name);
     let t = converse(engine, client, &[], 400);
     assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+}
+
+/// Talk-to on an npc that says nothing here (no sourced line): only the walk and the script run.
+fn talk_silent(engine: &mut Engine, client: &mut HarnessClient, npc_name: &str) {
+    click(engine, client, npc_name);
+    settle(engine, client, 10);
 }
 
 #[test]
@@ -112,7 +122,7 @@ fn jimmy_dazzler_hands_over_the_directions() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = start_at(engine, "rc_jimmy", 15, JIMMY);
-        talk(engine, &mut client, "vc_jimmy_dazzler");
+        talk_silent(engine, &mut client, "vc_jimmy_dazzler");
         assert_eq!(ratcatch(engine, &client), 20, "directions given");
         assert_eq!(held(engine, &client, "ratcatchers_party_directions"), 1);
     });
@@ -123,7 +133,7 @@ fn hooknosed_jack_sets_the_poison_job() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = start_at(engine, "rc_jack", 30, JACK);
-        talk(engine, &mut client, "vc_hooknosed_jack");
+        talk_silent(engine, &mut client, "vc_hooknosed_jack");
         assert_eq!(ratcatch(engine, &client), 35, "poison job set");
     });
 }
