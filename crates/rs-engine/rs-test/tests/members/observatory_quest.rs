@@ -450,6 +450,12 @@ fn click_loc(
     act(engine, client, &[])
 }
 
+/// Full %life_points (bits 1-15 of varp 1240) for hitpoints level 99.
+fn heal(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.vars.set(1240, VarValue::Int(990 << 1));
+}
+
 fn level_position(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.y(), c.z())
@@ -546,8 +552,6 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
                 player.stats.base_levels[stat] = 99;
             }
             player.combat_level = player.get_combat_level();
-            // %life_points (bits 1-15 of varp 1240): enough to live through the spider chests.
-            player.vars.set(1240, VarValue::Int(990 << 1));
         }
         let talk = talk_npc(
             engine,
@@ -587,6 +591,8 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         for (x, z) in chests {
             for loc in ["qip_obs_keep_chest_closed", "qip_obs_keep_chest_open"] {
                 for _ in 0..4 {
+                    // The spiders bite and poison: heal up, as a player eats.
+                    heal(engine, &client);
                     let talk = click_loc(engine, &mut client, loc, (x, z));
                     let at = level_position(engine, &client);
                     trace.push(format!("{loc} {x},{z} at {at:?} {:?}", talk.messages));
@@ -606,6 +612,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             trace.join("; ")
         );
 
+        heal(engine, &client);
         let asleep = engine
             .cache
             .npcs
@@ -655,6 +662,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
 
         // Back up by the stairs the player came down.
         for _ in 0..4 {
+            heal(engine, &client);
             click_loc(engine, &mut client, "keepgate_closed", (2327, 9393));
             if level_position(engine, &client).2 > 9393 {
                 break;
@@ -694,6 +702,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         pass_door(engine, &mut client);
         climb_down(engine, &mut client);
         for _ in 0..4 {
+            heal(engine, &client);
             click_loc(engine, &mut client, "keepgate_closed", (2327, 9393));
             if level_position(engine, &client).2 < 9393 {
                 break;
@@ -708,6 +717,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
         let mut scene = Vec::new();
         for _ in 0..4 {
             // A goblin's attack may cut the walk short: click the stairs again.
+            heal(engine, &client);
             client.op_loc(1, 2335, 9351, id);
             for _ in 0..6 {
                 scene.extend(converse(engine, &mut client, &[], 60).texts);
