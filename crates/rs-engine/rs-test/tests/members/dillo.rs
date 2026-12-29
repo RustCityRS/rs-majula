@@ -1074,6 +1074,7 @@ fn the_cave_asks_before_it_lets_the_player_in() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "dillo_tzhaar_hur_captive1", 55);
+        set_life(engine, &client, 990);
         let t = click(engine, &mut client, (2509, 5214), CAVE_IN, "cave_entrance_31292", &["No."]);
         assert!(t.said("big creature moving around"), "{:?}", t.texts);
         assert_eq!(here(engine, &client), (2509, 0, 5214));
@@ -1082,8 +1083,17 @@ fn the_cave_asks_before_it_lets_the_player_in() {
         assert_eq!(here(engine, &client), (2525, 0, 5230), "in the cave");
         let (_, id) = beast(engine).expect("the TokTz-Ket-Dill");
         assert_eq!(id, boss_ids(engine)[0], "its shell is whole");
-        click(engine, &mut client, (2525, 5230), CAVE_OUT, "cave_entrance_31292", &[]);
-        assert_eq!(here(engine, &client), (2509, 0, 5214), "out again");
+        // The beast is at the player all along.
+        set_life(engine, &client, 990);
+        let t = click(engine, &mut client, (2525, 5230), CAVE_OUT, "cave_entrance_31292", &[]);
+        assert_eq!(
+            here(engine, &client),
+            (2509, 0, 5214),
+            "out again, with {} life: {:?} {:?}",
+            life(engine, &client),
+            t.messages,
+            t.texts
+        );
         no_errors(engine);
     });
 }

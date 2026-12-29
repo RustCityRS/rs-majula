@@ -93,6 +93,10 @@ gosub(npc_death);
 if (npc_findhero = ^false) return;
 obj_add(npc_coord, tzhaar_token, 1000, ^lootdrop_duration);
 obj_add(npc_coord, big_bones, 1, ^lootdrop_duration);
+queue(dillo_beast_killed, 0, 0);
+
+// The stage is a protected varbit: only the player's own script may write it.
+[queue,dillo_beast_killed]
 if (%dillo_quest >= ^dillo_tunnels_open & %dillo_quest < ^dillo_boss_dead) {
     %dillo_quest = ^dillo_boss_dead;
 }
