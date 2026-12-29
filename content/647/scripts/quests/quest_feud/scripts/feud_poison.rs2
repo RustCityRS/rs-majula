@@ -183,6 +183,7 @@ if (last_useitem ! bucket_empty) {
 inv_del(inv, bucket_empty, 1);
 if (%feud_used_sauce = 1) {
     inv_add(inv, feud_camel_poison_pooh_bucket, 1);
+    %feud_used_sauce = 0;
 } else {
     inv_add(inv, feud_camel_pooh_bucket, 1);
 }

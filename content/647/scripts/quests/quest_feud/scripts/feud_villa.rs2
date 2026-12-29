@@ -4,17 +4,17 @@
 // 4-12 in order) and the safe's opening animation are on the PR's For-Tyler list.
 [label,feud_gossip]
 ~chatplayer("<p,quiz>I was wondering if you could help me?"); // T
-~chatnpc("<p,neutral>Tell me what your problem is and I'll know if I can."); // T
+~feud_chatnpc("<p,neutral>Tell me what your problem is and I'll know if I can."); // T
 ~chatplayer("<p,quiz>I'm investigating the possibility of a betrayal in the Menaphites, do you know anything about this?"); // T
-~chatnpc("<p,shock>It wasn't me, I honestly swear."); // T
+~feud_chatnpc("<p,shock>It wasn't me, I honestly swear."); // T
 ~chatplayer("<p,quiz>Really? So do you know anything about this?"); // T
-~chatnpc("<p,neutral>Well there is Traitorous Ali."); // T
+~feud_chatnpc("<p,neutral>Well there is Traitorous Ali."); // T
 ~chatplayer("<p,quiz>Who is he then?"); // T
-~chatnpc("<p,neutral>Possibly the most untrustworthy backstabbing fiend to ever walk Tumeken's fair desert. He'd sell his mother to slavers if he hadn't already betrayed her and had her locked up for the last job he pulled."); // T
+~feud_chatnpc("<p,neutral>Possibly the most untrustworthy backstabbing fiend to ever walk Tumeken's fair desert. He'd sell his mother to slavers if he hadn't already betrayed her and had her locked up for the last job he pulled."); // T
 ~chatplayer("<p,quiz>I suppose the name is a bit of a give-away then. That was a little too simple, are you sure it was him?"); // T
-~chatnpc("<p,neutral>Positive, he was turned by the offer of a set of waterproofs and a ride on a camel."); // T
+~feud_chatnpc("<p,neutral>Positive, he was turned by the offer of a set of waterproofs and a ride on a camel."); // T
 ~chatplayer("<p,neutral>I see he drives a hard bargain."); // T
-~chatnpc("<p,happy>Well what can I say, he doesn't have that name for being loyal!"); // T
+~feud_chatnpc("<p,happy>Well what can I say, he doesn't have that name for being loyal!"); // T
 if (%feud_var = ^feud_traitor_job) {
     %feud_var = ^feud_traitor_found;
     %feud_found_trait = 1;

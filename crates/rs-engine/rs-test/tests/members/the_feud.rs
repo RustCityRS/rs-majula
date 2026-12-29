@@ -161,14 +161,14 @@ fn zz_probe() {
             for level in 0..3u8 {
                 for x in 3328..3392u16 {
                     for z in 2944..3008u16 {
-                        if let Some(l) = engine.zones.zone(x, level, z).and_then(|zn| zn.get_loc(x, z, id)) {
-                            out += &format!(" {name}@{level}:{}:{}a{}s{:?}", x - 3328, z - 2944, l.angle(), l.shape());
+                        if let Some(l) = engine.zones.loc_at(x, level, z, id) {
+                            out += &format!(" {name}@{level}:{}:{}a{:?}s{:?}", x - 3328, z - 2944, l.angle(), l.shape());
                         }
                     }
                 }
             }
         }
-        for level in 0..2u8 {
+        for level in 0..3u8 {
             out += &format!(" MAP{level}");
             for z in (2944..3008u16).rev() {
                 out.push('/');

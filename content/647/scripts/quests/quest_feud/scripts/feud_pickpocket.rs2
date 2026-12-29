@@ -1,24 +1,16 @@
 // The Feud: the three pickpockets and the street urchin. The success roll and the messages of
 // the villagers are not in the transcript and are on the PR's For-Tyler list. Source tags:
 // T = runescape.wiki Transcript:The Feud rev 9602129.
-[opnpc3,feud_villager_1_1] @feud_pickpocket;
-[opnpc3,feud_villager_1_2] @feud_pickpocket;
-[opnpc3,feud_villager_1_3] @feud_pickpocket;
-[opnpc3,feud_villager_2_1] @feud_pickpocket;
-[opnpc3,feud_villager_2_2] @feud_pickpocket;
-[opnpc3,feud_villager_2_3] @feud_pickpocket;
-[opnpc3,feud_villager_3_1] @feud_pickpocket;
-[opnpc3,feud_villager_3_2] @feud_pickpocket;
-[opnpc3,feud_villager_3_3] @feud_pickpocket;
-[opnpc4,feud_villager_1_2] @feud_lure;
-[opnpc4,feud_villager_1_3] @feud_lure;
-[opnpc4,feud_villager_2_2] @feud_lure;
-[opnpc4,feud_villager_2_3] @feud_lure;
-[opnpc4,feud_villager_3_2] @feud_lure;
-[opnpc4,feud_villager_3_3] @feud_lure;
-[opnpc5,feud_villager_1_3] @feud_knockout;
-[opnpc5,feud_villager_2_3] @feud_knockout;
-[opnpc5,feud_villager_3_3] @feud_knockout;
+// The town spawns the multinpcs; the engine offers only the ops of the villager being drawn.
+[opnpc3,feud_villager_multi_1] @feud_pickpocket;
+[opnpc3,feud_villager_multi_2] @feud_pickpocket;
+[opnpc3,feud_villager_multi_3] @feud_pickpocket;
+[opnpc4,feud_villager_multi_1] @feud_lure;
+[opnpc4,feud_villager_multi_2] @feud_lure;
+[opnpc4,feud_villager_multi_3] @feud_lure;
+[opnpc5,feud_villager_multi_1] @feud_knockout;
+[opnpc5,feud_villager_multi_2] @feud_knockout;
+[opnpc5,feud_villager_multi_3] @feud_knockout;
 
 [label,feud_pickpocket]
 if (%feud_var < ^feud_pickpocket_job | %feud_var >= ^feud_pick3_done) {
@@ -50,7 +42,7 @@ if (%feud_var < ^feud_pickpocket_job | %feud_var >= ^feud_pick3_done) {
     return;
 }
 ~chatplayer("<p,quiz>Psst. Come here, I want to show you something."); // T
-~chatnpc("<p,quiz>What is it?"); // T
+~feud_chatnpc("<p,quiz>What is it?"); // T
 ~chatplayer("<p,happy>It's a surprise! Follow me."); // T
 %feud_distracted = 1;
 

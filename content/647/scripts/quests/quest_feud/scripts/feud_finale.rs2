@@ -1,22 +1,22 @@
 // The Feud: the leaders, the villagers, the mayor and Ali Morrisane's Realisation. Source tags:
 // T = runescape.wiki Transcript:The Feud rev 9602129 (2013-12-17). The fighters' stats are not
 // in the cache and are on the PR's For-Tyler list.
-[opnpc1,feud_menap_boss_vis]
+[opnpc1,feud_menap_boss]
 if (%feud_var ! ^feud_meet_leader) {
     return;
 }
 ~chatplayer("<p,neutral>Ali the operator told me that you wanted to see me."); // T
-~chatnpc("<p,neutral>That's right, I have been keeping track of your progress. It was impressive."); // T
+~feud_chatnpc("<p,neutral>That's right, I have been keeping track of your progress. It was impressive."); // T
 ~chatplayer("<p,quiz>So what plans for the bandits?"); // T
-~chatnpc("<p,neutral>The bandits? A mere nuisance, insignificant in my overall plans."); // T
+~feud_chatnpc("<p,neutral>The bandits? A mere nuisance, insignificant in my overall plans."); // T
 ~chatplayer("<p,quiz>So if you're not warring with the bandits what then are you planning for?"); // T
-~chatnpc("<p,angry>World domination, first Pollnivneach, then Al Kharid then the whole of Runescape!"); // T
+~feud_chatnpc("<p,angry>World domination, first Pollnivneach, then Al Kharid then the whole of Runescape!"); // T
 ~chatplayer("<p,shock>What?"); // T
-~chatnpc("<p,quiz>You do understand who 'We' are?"); // T
+~feud_chatnpc("<p,quiz>You do understand who 'We' are?"); // T
 ~chatplayer("<p,neutral>Actually I thought you were a ragtag band of good for nothing thieves sucking the life out of this backwater excuse for a town."); // T
-~chatnpc("<p,angry>Silence! We are the chosen, exiled from Menaphos for trying to overthrow the Pharaoh. Loyal servants of Amascut the Devourer, God of Destruction. We are regrouping to launch another offensive against the thrall of Tumeken, using Pollnivneach as a spawning ground for revolution!"); // T
+~feud_chatnpc("<p,angry>Silence! We are the chosen, exiled from Menaphos for trying to overthrow the Pharaoh. Loyal servants of Amascut the Devourer, God of Destruction. We are regrouping to launch another offensive against the thrall of Tumeken, using Pollnivneach as a spawning ground for revolution!"); // T
 ~chatplayer("<p,angry>That's it, I've had it! I'm just going to have to rid the world of you and your mob - I have this irrational hatred for megalomaniacal, despotic, religious zealots! Prepare to meet Icthy-aly-rin or whoever!"); // T
-~chatnpc("<p,angry>Fool! You'll never get to me. Guards protect me. Guards!"); // T
+~feud_chatnpc("<p,angry>Fool! You'll never get to me. Guards protect me. Guards!"); // T
 npc_add(movecoord(coord, 1, 0, 0), feud_menap_toughguy, 300);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
@@ -37,27 +37,21 @@ if (%feud_var = ^feud_meet_leader) {
 }
 
 // The villagers, once the Menaphites are gone and again once the Bandits are.
-[opnpc1,feud_villager_1_1] @feud_villager_talk;
-[opnpc1,feud_villager_1_2] @feud_villager_talk;
-[opnpc1,feud_villager_1_3] @feud_villager_talk;
-[opnpc1,feud_villager_2_1] @feud_villager_talk;
-[opnpc1,feud_villager_2_2] @feud_villager_talk;
-[opnpc1,feud_villager_2_3] @feud_villager_talk;
-[opnpc1,feud_villager_3_1] @feud_villager_talk;
-[opnpc1,feud_villager_3_2] @feud_villager_talk;
-[opnpc1,feud_villager_3_3] @feud_villager_talk;
+[opnpc1,feud_villager_multi_1] @feud_villager_talk;
+[opnpc1,feud_villager_multi_2] @feud_villager_talk;
+[opnpc1,feud_villager_multi_3] @feud_villager_talk;
 
 [label,feud_villager_talk]
 switch_int (%feud_var) {
     case ^feud_leader_done, ^feud_villager_complained :
         ~chatplayer("<p,happy>Hello."); // T
-        ~chatnpc("<p,angry>Good job, you just made everything worse for us poor villagers!"); // T
+        ~feud_chatnpc("<p,angry>Good job, you just made everything worse for us poor villagers!"); // T
         ~chatplayer("<p,shock>What?! I just single-handedly took apart one of the gangs which was subjugating your village."); // T
-        ~chatnpc("<p,angry>You adventurers! You never think, you just act. You think that by killing a powerful bad person, RuneScape will become a better place. It's not that simple, things never are. A vacuum is created - power is available to the person best situated to take it. Who do you think is in the best position to take power, our good mayor or the leader of the bandits?"); // T
+        ~feud_chatnpc("<p,angry>You adventurers! You never think, you just act. You think that by killing a powerful bad person, RuneScape will become a better place. It's not that simple, things never are. A vacuum is created - power is available to the person best situated to take it. Who do you think is in the best position to take power, our good mayor or the leader of the bandits?"); // T
         ~chatplayer("<p,sad>Umm oops, sorry I was just trying to help. So are things really that much worse?"); // T
-        ~chatnpc("<p,angry>Yes. Before your intervention the two gangs pretty much cancelled each other out. They spend most of their energy trying to kill each other. Now that the balance is lost, the Bandits reign unopposed! They no longer have to deal with the Menaphites and inflict nothing but more misery on us. You must finish the job that you have started."); // T
+        ~feud_chatnpc("<p,angry>Yes. Before your intervention the two gangs pretty much cancelled each other out. They spend most of their energy trying to kill each other. Now that the balance is lost, the Bandits reign unopposed! They no longer have to deal with the Menaphites and inflict nothing but more misery on us. You must finish the job that you have started."); // T
         ~chatplayer("<p,confused>You know, this adventuring lark is a lot more complicated than I thought!"); // T
-        ~chatnpc("<p,angry>If you're prepared to change something you must also be prepared to deal with the consequences! Now hurry up and fix this mess you created!"); // T
+        ~feud_chatnpc("<p,angry>If you're prepared to change something you must also be prepared to deal with the consequences! Now hurry up and fix this mess you created!"); // T
         if (~p_choice2("What do you mean by fix the mess I created?", 1, "Ok I'll get to it.", 2) = 1) {
             ~chatplayer("<p,quiz>What do you mean by fix the mess I created?"); // T
         } else {
@@ -70,9 +64,9 @@ switch_int (%feud_var) {
         }
     case ^feud_bandit_done, ^feud_hero_work :
         ~chatplayer("<p,quiz>Now are you satisfied?"); // T
-        ~chatnpc("<p,angry>Oh it's you again!"); // T
+        ~feud_chatnpc("<p,angry>Oh it's you again!"); // T
         ~chatplayer("<p,angry>I have delivered you from two evil tyrants, let's see some gratitude."); // T
-        ~chatnpc("<p,angry>Gratitude? For what? You come into our town and rob, mug, burgle and kill and then expect respect and our gratitude? Look if it's praise and thanks you're looking for, talk to the mayor."); // T
+        ~feud_chatnpc("<p,angry>Gratitude? For what? You come into our town and rob, mug, burgle and kill and then expect respect and our gratitude? Look if it's praise and thanks you're looking for, talk to the mayor."); // T
         ~chatplayer("<p,angry>I wonder why I bother sometimes! Ungrateful layabouts! This place has been nothing but trouble and I still haven't found Ali's nephew."); // T
         if (%feud_var = ^feud_bandit_done) {
             %feud_var = ^feud_hero_work;
@@ -82,17 +76,17 @@ switch_int (%feud_var) {
         ~chatplayer("<p,happy>Hello.");
 }
 
-[opnpc1,feud_bandit_boss_vis]
+[opnpc1,feud_bandit_boss]
 if (%feud_var ! ^feud_villager_complained) {
     return;
 }
-~chatnpc("<p,happy>Come here my friend, so I may embrace you. You have done us a great urn by disposing of those Menaphites."); // T
+~feud_chatnpc("<p,happy>Come here my friend, so I may embrace you. You have done us a great urn by disposing of those Menaphites."); // T
 ~chatplayer("<p,angry>Don't jump to conclusions, I didn't do it for you."); // T
-~chatnpc("<p,neutral>Regardless, I am still very grateful. Now I have the town at my mercy."); // T
+~feud_chatnpc("<p,neutral>Regardless, I am still very grateful. Now I have the town at my mercy."); // T
 ~chatplayer("<p,neutral>That's what I'm here to talk to you about."); // T
-~chatnpc("<p,quiz>Do you want a reward? A fee? I will not begrudge you that."); // T
+~feud_chatnpc("<p,quiz>Do you want a reward? A fee? I will not begrudge you that."); // T
 ~chatplayer("<p,angry>No, I'm here to give you an ultimatum: either leave the town of your own free will or I will make you."); // T
-~chatnpc("<p,angry>How the worm has turned. You who was robbing, looting and poisoning not too long ago are now taking the moral high ground! Or are you trying to keep the whole town for yourself? I will not be run out of my own town without a fight. If you defeat my best warrior I will leave town."); // T
+~feud_chatnpc("<p,angry>How the worm has turned. You who was robbing, looting and poisoning not too long ago are now taking the moral high ground! Or are you trying to keep the whole town for yourself? I will not be run out of my own town without a fight. If you defeat my best warrior I will leave town."); // T
 ~chatplayer("<p,angry>Start packing your bags!"); // T
 npc_add(movecoord(coord, 1, 0, 0), feud_bandit_toughguy, 300);
 %npc_aggressive_player = uid;
@@ -117,14 +111,14 @@ if (%feud_var = ^feud_villager_complained) {
     ~send_quest_progress(^questlist_the_feud, %feud_var, ^feud_complete);
 }
 
-[opnpc1,feud_mayor_geom]
+[opnpc1,feud_mayor]
 if (%feud_var ! ^feud_hero_work) {
     return;
 }
-~chatnpc("<p,happy>My thanks, your methods and motives may be questionable but nonetheless thank you for delivering this town from those wicked individuals. I think now that our problems are at a manageable size, mistakes made in the past will not be repeated. The least that I can do for you is answer your questions about the whereabouts of Ali Morrisane's nephew."); // T
-~chatnpc("<p,neutral>He was asked to leave the town as much for concerns for his health and, as sad as it is to admit, the anger of our towns people. He is a good lad but is too good a salesman for his health. He angered a number of people by coercing them into buying things they really didn't want. He acted completely within the letter of the law... but that could only protect him so long. Once he angered the Menaphites and the Bandits I could no longer protect him and he had to go. I can assure you that he is safe and well and now that the threats to his life no longer hold any water he plans to open some kind of superstore with forty of his disreputable friends. A 'treasure trove' he claims. I will believe it when I see it though. He will probably remain hidden for some time. I hope that helps you in your quest. Will you give my apologies to Ali Morrisane for treating his family so."); // T
+~feud_chatnpc("<p,happy>My thanks, your methods and motives may be questionable but nonetheless thank you for delivering this town from those wicked individuals. I think now that our problems are at a manageable size, mistakes made in the past will not be repeated. The least that I can do for you is answer your questions about the whereabouts of Ali Morrisane's nephew."); // T
+~feud_chatnpc("<p,neutral>He was asked to leave the town as much for concerns for his health and, as sad as it is to admit, the anger of our towns people. He is a good lad but is too good a salesman for his health. He angered a number of people by coercing them into buying things they really didn't want. He acted completely within the letter of the law... but that could only protect him so long. Once he angered the Menaphites and the Bandits I could no longer protect him and he had to go. I can assure you that he is safe and well and now that the threats to his life no longer hold any water he plans to open some kind of superstore with forty of his disreputable friends. A 'treasure trove' he claims. I will believe it when I see it though. He will probably remain hidden for some time. I hope that helps you in your quest. Will you give my apologies to Ali Morrisane for treating his family so."); // T
 ~chatplayer("<p,neutral>I think I may be able to put one more thing to right. I heard that your house was burgled recently. I think you should ask Ali 'The operator' about that, it may prove beneficial."); // T
-~chatnpc("<p,quiz>How do you know this?"); // T
+~feud_chatnpc("<p,quiz>How do you know this?"); // T
 ~chatplayer("<p,happy>Let's just put it down to adventurer's intuition."); // T
 %feud_var = ^feud_mayor_told;
 %feud_mayor_invis = 0;
