@@ -463,6 +463,9 @@ if (%makinghistory_prog = ^making_history_complete) {
 if (%thigui_quest = ^thigui_complete) {
     $questpoints = add($questpoints, ^thigui_questpoints);
 }
+if (%dwarfrock_quest = ^betweenarock_complete) {
+    $questpoints = add($questpoints, ^betweenarock_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

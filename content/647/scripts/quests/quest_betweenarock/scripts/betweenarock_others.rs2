@@ -1,0 +1,137 @@
+// The Keldagrim librarian, the Dwarven Engineer, Rolad and Khorvak; lines from the 2013-06-23
+// wiki transcript (oldid 8273542), word for word. Items and the book are in
+// betweenarock_items.rs2.
+
+[opnpc1,dwarf_city_librarian]
+if (%dwarfrock_quest < 10 | %dwarfrock_quest >= 110) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,happy>Welcome to the Keldagrim library, human traveller!");
+switch_int (~p_choice2("Can you tell me more about the library?", 1, "What do you know about impenetrable rocks?", 2)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can you tell me more about the library?");
+    case 2 :
+        ~chatplayer("<p,quiz>What do you know about impenetrable rocks?");
+        ~chatnpc("<p,confused>You're confusing me, what rock exactly are you talking about?");
+        ~chatplayer("<p,neutral>The big one in the mines south of the city. Dondakan's big rock.");
+        ~chatnpc("<p,neutral>I see, I see. But I don't know much about that rock, I'm afraid. It's baffled us for many generations. There's a dwarf in the mechanics shop, though, who I believe has some connections with a certain scholar.");
+        ~chatplayer("<p,quiz>Where can I find him exactly?");
+        ~chatnpc("<p,neutral>Go south to the palace, the shop there is called Wermund's Wrench Warehouse. He should be working there somewhere.");
+        ~chatplayer("<p,happy>Thanks!");
+}
+
+[opnpc1,dwarfrock_engineer1]
+if (%dwarfrock_quest >= 60 & %dwarfrock_quest < 110) {
+    @engineer_schematics;
+}
+if (%dwarfrock_quest < 10 | %dwarfrock_quest >= 110) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,quiz>Do you know anything about this rock in the mines?");
+~chatnpc("<p,quiz>Now what rock would that be, exactly?");
+~chatplayer("<p,quiz>The big rock in the mines to the south, with an old dwarf standing beside it...?");
+~chatnpc("<p,happy>Ah, Don's rock, right?");
+~chatplayer("<p,confused>Er, yes, I think so. Do you know what it's made of?");
+~chatnpc("<p,neutral>No, no one knows. No one here, anyway. The only one I can think of is Rolad, a renowned scholar. He was part of Dondakan's team once, many years ago.");
+~chatplayer("<p,quiz>So where can I find this Rolad?");
+~chatnpc("<p,neutral>He left to explore the world. Learning by experience, or so he said. Me, I prefer a cold stout at home, but it takes all sorts. I think he's currently with the Black Guard at Ice Mountain.");
+~chatplayer("<p,happy>Great, thanks a lot!");
+%dwarfrock_met_engineer = 1;
+
+[label,engineer_schematics]
+if (inv_total(inv, dwarf_rock_schematic2) > 0 | inv_total(inv, dwarf_rock_schematic_assembled) > 0) {
+    ~chatnpc("<p,happy>Haha, that I would like to see!");
+    return;
+}
+~chatplayer("<p,quiz>Do you have any schematics related to the dwarven multicannon?");
+~chatnpc("<p,quiz>Why, what do you need them for?");
+~chatplayer("<p,happy>Ah, so you do! Dondakan needs schematics to modify his multicannon, to fire a human you see.");
+~chatnpc("<p,quiz>And you'd be the test subject? I mean, the cannonball?");
+~chatplayer("<p,confused>Ehm, yes, I suppose so...");
+~chatnpc("<p,happy>Haha, that I would like to see! Here, take this. Khorvak sent it to me from White Wolf Mountain, kind of as a joke. It's incomplete, of course, doesn't mean anything without other parts. Haha, he's always a laugh, that Khorvak. Shooting humans out of cannons!");
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, dwarf_rock_schematic2, 1);
+} else {
+    obj_add(coord, dwarf_rock_schematic2, 1, ^lootdrop_duration);
+}
+~chatplayer("<p,confused>Thanks... I suppose.");
+
+[opnpc1,dwarfrock_engineer2]
+if (%dwarfrock_quest < 60 | %dwarfrock_quest >= 110) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, dwarf_rock_schematic3) > 0 | inv_total(inv, dwarf_rock_schematic_assembled) > 0) {
+    ~chatnpc("<p,happy>Haha, yesh, I have jusht the shing!");
+    return;
+}
+~chatplayer("<p,quiz>I'm looking for schematics to modify the dwarven multicannon to fire a human. Can you help?");
+~chatnpc("<p,happy>Haha, yesh, I have jusht the shing! I've been working on thish deshign for quite a while now! Never got to test it, love to shee it shoot a real human!");
+~chatplayer("<p,quiz>Well, can you give them to me? I'd be willing to try the experiment.");
+~chatnpc("<p,happy>Oooh, shure, shure... I've only got one part left, though. I have all the other parts away.");
+~chatplayer("<p,quiz>Who did you give them to?");
+~chatnpc("<p,confused>How should I know? I'm only a shimple dwarf.");
+~chatplayer("<p,quiz>Okay, okay, can I have that one schematic then?");
+~chatnpc("<p,happy>Of courshe! Just give me a drink and I'll gladly help you.");
+if (~p_choice2("No, I've had enough of buying drinks for people! It's always like this...", 1, "Oh, alright, what do you want to drink?", 2) = 2) {
+    ~chatplayer("<p,neutral>Oh, alright, what do you want to drink?");
+    return;
+}
+~chatplayer("<p,angry>No, I've had enough of buying drinks for people! It's always like this... Sure, I'll help you <displayname>, just as soon as you get me a drink! And more often than not they actually want a very special drink that can only be gotten in the next town, or beyond. And what is wrong with all you people anyway? Sometimes it seems as if half the population of RuneScape is an alcoholic! So, no, I won't do it anymore, you'll have to get your own drink!");
+~chatnpc("<p,angry>Pffft, I only wanted a dwarven shtout from that table over there. Here, have the shtupid schematic, I've gone right off my drink now.");
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, dwarf_rock_schematic3, 1);
+} else {
+    obj_add(coord, dwarf_rock_schematic3, 1, ^lootdrop_duration);
+}
+
+[opnpc1,dwarfrock_rolad]
+if (%dwarfrock_quest = 20 & inv_total(inv, dwarf_rock_page1) > 0 & inv_total(inv, dwarf_rock_page2) > 0 & inv_total(inv, dwarf_rock_page3) > 0) {
+    @rolad_pages;
+}
+if (%dwarfrock_quest < 10 | %dwarfrock_quest >= 20) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,quiz>Excuse me... would you happen to be Rolad the scholar?");
+~chatnpc("<p,quiz>Why, yes, I think so... who's asking?");
+~chatplayer("<p,neutral><displayname>, and I've come to ask you about a rock.");
+~chatnpc("<p,happy>You're awfully tall for a dwarf, you know, <displayname>. And a rock you say? I suppose I know a fair bit about rocks, yes.");
+~chatplayer("<p,neutral>It's this rock that Dondakan is trying to break open. You know Dondakan, right?");
+~chatnpc("<p,happy>Oh, old Dondakan, sure I know him. And I know his rock too. It's that unbreakable one, isn't it?");
+~chatplayer("<p,neutral>Yeah, that's the one. What can you tell me about it?");
+~chatnpc("<p,happy>Well, as a matter of fact, I picked up an interesting book on one of my travels, from a quite out of the way dwarven outpost. I'm not entirely sure, but it seems to describe this very rock, and how it came to be placed in that cavern. I tore out the most interesting pages for more detailed perusal. Let me get them for you.");
+~chatnpc("<p,sad>Oh dear...");
+~chatplayer("<p,quiz>What's wrong?");
+~chatnpc("<p,sad>I seem to have misplaced the pages... a pity, I had wanted to study them some more. Oh well...");
+~chatplayer("<p,shock>What? No! I need that book!");
+~chatnpc("<p,neutral>Oh, well, if it's that important to you, perhaps you can go and look for the pages? There should be three of them.");
+~chatplayer("<p,quiz>Where should I start looking?");
+~chatnpc("<p,neutral>I probably lost them in the mines below. I don't have them up here in any case.");
+~chatplayer("<p,quiz>What, in the mining guild?");
+~chatnpc("<p,neutral>No, no, I never go there, I'm not a member you know. But I sometimes go down the regular mines to study the conditions of the working dwarf.");
+~chatplayer("<p,happy>Okay, thanks, I'll go and look for the pages then.");
+%dwarfrock_rolad_schematics_heardof = 1;
+%dwarfrock_quest = 20;
+~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+
+[label,rolad_pages]
+~chatplayer("<p,happy>Look, I found all of your missing pages!");
+~chatnpc("<p,quiz>Missing pages...?");
+~chatplayer("<p,quiz>Yes, the missing pages of that book we were talking about earlier?");
+~chatnpc("<p,happy>Oh yes, quite right... let me see them, please, and I'll put the book back together for you.");
+inv_del(inv, dwarf_rock_page1, 1);
+inv_del(inv, dwarf_rock_page2, 1);
+inv_del(inv, dwarf_rock_page3, 1);
+inv_add(inv, dwarf_rock_book, 1);
+%dwarfrock_quest = 30;
+~send_quest_progress(^questlist_betweenarock, %dwarfrock_quest, ^betweenarock_complete);
+~chatnpc("<p,happy>There you go... You will give it back when you've finished with it, won't you? I'd really like to study it in more detail some time.");
+if (~p_choice2("Of course.", 1, "Of course... when I've finished with it I'll give it back to you, sure...", 2) = 1) {
+    ~chatplayer("<p,happy>Of course.");
+} else {
+    ~chatplayer("<p,neutral>Of course... when I've finished with it I'll give it back to you, sure...");
+}
+~chatnpc("<p,happy>Splendid, now, there's a good dwarf!");
