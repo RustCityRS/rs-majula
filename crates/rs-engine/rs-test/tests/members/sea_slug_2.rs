@@ -4,15 +4,19 @@
 
 #![cfg(all(since_647, before_742))]
 
+use crate::client_packet;
+
+use client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_test::life;
 use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
@@ -735,7 +739,7 @@ fn the_desk_gives_page_one_once_and_then_is_empty() {
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_maledict", ASKED_PAGES, true);
         jump(engine, &mut client, (DESK.0, DESK.1 - 1));
-        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        let t = pick_desk(engine, &mut client);
         assert!(
             t.messages.iter().any(|m| m.contains("You open the locked drawer and find a page of Maledict's holy book.")),
             "{:?}",
@@ -756,7 +760,7 @@ fn the_desk_gives_nothing_to_a_full_backpack() {
         let (mut client, _) = visitor(engine, "slug2_maledict", ASKED_PAGES, true);
         leave_free(engine, &client, 0);
         jump(engine, &mut client, (DESK.0, DESK.1 - 1));
-        let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+        let t = pick_desk(engine, &mut client);
         assert!(t.messages.iter().any(|m| m.contains("However, you have no inventory space to store it.")), "{:?}", t.messages);
         assert_eq!(carried(engine, &client, "slug2_page1"), 0);
         no_errors(engine);
@@ -1071,18 +1075,21 @@ fn each_page_shapes_its_blank_rune_and_eats_essence() {
             let mut client = shaper(engine, page, true, true, "blankrune");
             let mut tries = 0;
             let mut said = Vec::new();
+            let xp = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING];
             while carried(engine, &client, &blank) == 0 {
                 tries += 1;
                 assert!(tries <= 50, "{page} op {op}: no blank {rune} rune in 50 tries: {said:?}");
                 said = shape_once(engine, &mut client, page, op);
             }
             assert!(
-                said.iter().any(|m| m == "You managed to shape the rune essence into the desired shape."),
+                said.iter().any(|m| m == "You manage to shape the rune essence into the desired shape."),
                 "{said:?}"
             );
             assert_eq!(carried(engine, &client, &blank), 1);
             assert_eq!(carried(engine, &client, "blankrune"), 60 - tries, "one essence per try");
             assert_eq!(carried(engine, &client, page), 1, "the page is kept");
+            let gained = engine.harness_player(client.pid).unwrap().stats.xp[CRAFTING] - xp;
+            assert_eq!(gained, 20, "2 crafting xp for the shaping that worked, none for a failed one");
             assert_eq!(main_stage(engine, &client), HAS_PAGE);
             no_errors(engine);
         }
@@ -1200,6 +1207,7 @@ fn each_blank_rune_is_empowered_at_its_altar() {
             at_altar(engine, &client, inside);
             let mut said = Vec::new();
             let mut tries = 0;
+            let xp = engine.harness_player(client.pid).unwrap().stats.xp[RUNECRAFT];
             while carried(engine, &client, &done) == 0 {
                 tries += 1;
                 assert!(tries <= 60, "{rune}: never empowered: {said:?}");
@@ -1208,6 +1216,8 @@ fn each_blank_rune_is_empowered_at_its_altar() {
             }
             assert!(said.iter().any(|m| m == &format!("You manage to empower the required {rune} rune.")), "{said:?}");
             assert_eq!(carried(engine, &client, &blank), 0);
+            let gained = engine.harness_player(client.pid).unwrap().stats.xp[RUNECRAFT] - xp;
+            assert_eq!(gained, 20 * tries, "2 runecrafting xp an attempt");
             assert_eq!(main_stage(engine, &client), HAS_PAGE, "one rune is not all five");
             no_errors(engine);
         }
@@ -1427,6 +1437,17 @@ fn sir_tiffy_completes_the_quest_after_the_prince() {
         assert!(t.said("Well, they tricked me into opening the prison that kept their Queen imprisoned."), "{:?}", t.texts);
         assert!(t.said("Ta ta, old bean."), "{:?}", t.texts);
         assert_eq!(main_stage(engine, &client), 14);
+        let scroll = t.texts.join(" ");
+        for line in [
+            "You have completed The Slug Menace",
+            "1 Quest Point",
+            "3,500 Crafting XP",
+            "3,500 Runecrafting XP",
+            "3,500 Thieving XP",
+            "Promotion to Proselyte.",
+        ] {
+            assert!(scroll.contains(line), "{line}: {:?}", t.texts);
+        }
         assert_eq!(qp(engine, &client) - before, 1, "1 quest point");
         // 3500 each (spec quests/sea_slug_2.toml reward-reward-3), stored in tenths.
         let gained: Vec<_> = xp(engine, &client).iter().zip(xp_before).map(|(a, b)| a - b).collect();
@@ -1467,6 +1488,203 @@ fn opening_the_doors_mid_fight_brings_one_prince_back() {
             assert_eq!(princes, 1);
             life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
         }
+        no_errors(engine);
+    });
+}
+
+/// Searches the Mayor's desk until the lock gives.
+fn pick_desk(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    for _ in 0..40 {
+        let t = use_loc(engine, client, "slug2_mayors_desk", DESK);
+        if !t.messages.iter().any(|m| m == DESK_FAIL) {
+            return t;
+        }
+    }
+    panic!("40 picks all failed");
+}
+
+const DESK_FAIL: &str = "You try and pick the lock on the drawer but fail.";
+
+#[test]
+fn the_desk_lock_can_beat_the_pick() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_maledict", ASKED_PAGES, true);
+        jump(engine, &mut client, (DESK.0, DESK.1 - 1));
+        for _ in 0..40 {
+            let t = use_loc(engine, &mut client, "slug2_mayors_desk", DESK);
+            if t.messages.iter().any(|m| m == DESK_FAIL) {
+                assert_eq!(carried(engine, &client, "slug2_page1"), 0);
+                no_errors(engine);
+                return;
+            }
+            empty_pack(engine, &client);
+        }
+        panic!("40 picks never failed");
+    });
+}
+
+#[test]
+fn a_chisel_on_rune_essence_breaks_it_into_shards() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "slug2_oniall", 0, true);
+        empty_pack(engine, &client);
+        give_at(engine, &client, 0, "blankrune");
+        give_at(engine, &client, 1, "chisel");
+        let id = |engine: &Engine, name: &str| engine.cache.objs.get_by_debugname(name).unwrap().id;
+        let (essence, chisel) = (id(engine, "blankrune"), id(engine, "chisel"));
+        client.if_button_t(
+            rs_test::names::BACKPACK,
+            1,
+            chisel,
+            rs_test::names::BACKPACK,
+            0,
+            essence,
+        );
+        let mut said = Vec::new();
+        for _ in 0..3 {
+            engine.tick();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+        }
+        assert!(said.iter().any(|m| m == "You break up the rune essence into shards."), "{said:?}");
+        assert_eq!(carried(engine, &client, "blankrune"), 0);
+        assert_eq!(carried(engine, &client, "rune_shards"), 1);
+        assert_eq!(carried(engine, &client, "chisel"), 1);
+        no_errors(engine);
+    });
+}
+
+/// The orb's op `op` clicked from a pack holding only it: the messages and the text shown.
+fn orb(engine: &mut Engine, stage: i32, op: u8, in_combat: bool) -> Conversation {
+    let (mut client, _) = visitor(engine, "slug2_oniall", stage, true);
+    empty_pack(engine, &client);
+    give_at(engine, &client, 0, "slug2_crystal_ball");
+    if in_combat {
+        set_var(engine, &client, "lastcombat", 1_000_000_000);
+    }
+    let id = engine.cache.objs.get_by_debugname("slug2_crystal_ball").unwrap().id;
+    client.if_button(op, rs_test::names::BACKPACK, 0, id);
+    converse(engine, &mut client, &[], 60)
+}
+
+#[test]
+fn scanning_with_nothing_to_scan_says_so() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let t = orb(engine, STARTED, 1, false);
+        assert!(t.messages.iter().any(|m| m == "You have nothing to scan for..."), "{:?}", t.messages);
+        let t = orb(engine, STARTED, 1, true);
+        assert!(t.messages.iter().any(|m| m == "You can't use the orb while you're in combat!"), "{:?}", t.messages);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn contacting_outside_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let t = orb(engine, 0, 2, false);
+        assert!(t.messages.iter().any(|m| m == "Your Comm Orb remains dark."), "{:?}", t.messages);
+        let t = orb(engine, 14, 2, false);
+        assert!(t.said("Nothing thanks Savant. I was just checking if this thing still worked!"), "{:?}", t.texts);
+        assert!(t.said("You really shouldn't waste my time like this"), "{:?}", t.texts);
+        no_errors(engine);
+    });
+}
+
+/// View on the quest list's row (questlist_v4:quests) and the journal's first line (qj1).
+const QUEST_LIST: i32 = 190 << 16 | 18;
+const SLUG_MENACE: i32 = 95;
+const JOURNAL_LINE_1: u32 = 275 << 16 | 16;
+
+/// The journal as sent, a line each, and the same with its tags off and its lines joined.
+fn journal(engine: &mut Engine, stage: i32, tracks: i32, ready: bool) -> (Vec<String>, String) {
+    let (mut client, _) = visitor(engine, "slug2_oniall", stage, ready);
+    set_var(engine, &client, "quest_slug2", stage | tracks << 11);
+    let mut p = ClientPacket::new();
+    p.p4(QUEST_LIST).p2_alt3(-1).p2_alt1(SLUG_MENACE);
+    client.send(ClientProt::IfButton1, &p.finish());
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(settexts(&client.packets()));
+    }
+    engine.harness_close_modal(client.pid);
+    let lines: Vec<String> = (0..49)
+        .filter_map(|line| texts.iter().find(|(c, _)| *c == JOURNAL_LINE_1 + line))
+        .map(|(_, t)| t.clone())
+        .collect();
+    let mut plain = String::new();
+    let mut tag = false;
+    for ch in lines.join(" ").chars() {
+        match ch {
+            '<' => tag = true,
+            '>' => tag = false,
+            _ if !tag => plain.push(ch),
+            _ => {}
+        }
+    }
+    let plain = plain.split_whitespace().collect::<Vec<_>>().join(" ");
+    (lines, plain)
+}
+
+/// Whether the journal line holding `text` is struck through.
+fn struck(lines: &[String], text: &str) -> bool {
+    lines
+        .iter()
+        .find(|l| l.contains(text))
+        .unwrap_or_else(|| panic!("no line {text}: {lines:?}"))
+        .contains("<str>")
+}
+
+#[test]
+fn the_journal_before_the_quest_lists_the_requirements() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (lines, plain) = journal(engine, 0, 0, false);
+        for text in [
+            "I can start this quest by speaking to Sir Tiffy Cashien in Falador Park.",
+            "Minimum requirements:",
+            "Level 30 Crafting.",
+            "Level 30 Thieving.",
+            "Level 30 Runecrafting.",
+            "Level 30 Slayer.",
+            "I need to have completed the following quests:",
+            "Wanted!",
+            "Sea Slug",
+        ] {
+            assert!(plain.contains(text), "{text}: {plain}");
+        }
+        assert!(struck(&lines, "Wanted!"));
+        assert!(!struck(&lines, "Sea Slug"));
+        assert!(!struck(&lines, "Level 30 Crafting."));
+        let (lines, _) = journal(engine, 0, 0, true);
+        assert!(struck(&lines, "Sea Slug"));
+        assert!(struck(&lines, "Level 30 Crafting."));
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_journal_follows_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (_, plain) = journal(engine, STARTED, 0, true);
+        assert!(plain.contains("I am to report to Col. O'Niall in Witchaven, East of Ardougne."), "{plain}");
+        let (lines, plain) = journal(engine, ASKED_PEOPLE, 1, true);
+        assert!(plain.contains("He recommends I speak to the following people:"), "{plain}");
+        assert!(struck(&lines, "Holgart."));
+        assert!(!struck(&lines, "Brother Maledict."));
+        let (_, plain) = journal(engine, DOORS_SCANNED, 7, true);
+        assert!(plain.contains("Savant has given me a transcript of the glyphs"), "{plain}");
+        let (lines, plain) = journal(engine, TRANSLATED, 7, true);
+        assert!(plain.contains("Savant has revealed that the Mother Mallum is behind that strange door."), "{plain}");
+        assert!(!struck(&lines, "Savant has revealed"));
+        let (_, plain) = journal(engine, HAS_FRAGMENTS, 7, true);
+        assert!(plain.contains("I wonder if swamp paste can stick it back together?"), "{plain}");
+        let (_, plain) = journal(engine, 14, 7, true);
+        assert!(plain.contains("QUEST COMPLETE!"), "{plain}");
         no_errors(engine);
     });
 }

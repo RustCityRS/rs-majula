@@ -1,4 +1,6 @@
-[opnpc1,david_sinclair]
+// The map spawns the kr_ multinpc (42_55), and the engine runs an npc's script by the spawned
+// type, never by the child the player sees: the talk hangs off kr_david_sinclair_multi.
+[opnpc1,kr_david_sinclair_multi]
 switch_int(%murderquest) { 
     case ^murder_not_started : mes("He is ignoring you.");
     case ^murder_started :

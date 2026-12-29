@@ -1,0 +1,31 @@
+// The cave's four mouths (cache 786 map l31_77 level 3: the placed loc di2_eagles_peak_entrance_light,
+// "Entrance", op Enter, at local 1,20 / 1,43 / 8,54 / 39,53) and the three feather rooms' ways back
+// (l30_76 level 2: eaglepeak_puzzle1-3_exitmid). The wiki's dungeon map: north-west the surface,
+// west-north the silver feather, west-south the bronze, north-east the gold.
+// STAND-IN: the landing tiles.
+
+[oploc1,di2_eagles_peak_entrance_light]
+if (loc_coord = 3_31_77_8_54) {
+    p_telejump(^eagles_peak_outside);
+    return;
+}
+if (loc_coord = 3_31_77_39_53) {
+    p_telejump(2_30_76_37_44);
+    return;
+}
+if (loc_coord = 3_31_77_1_43) {
+    p_telejump(2_30_76_27_4);
+    return;
+}
+if (loc_coord = 3_31_77_1_20) {
+    p_telejump(2_30_76_54_44);
+}
+
+[oploc1,eaglepeak_puzzle1_exitmid]
+p_telejump(3_31_77_38_54);
+
+[oploc1,eaglepeak_puzzle2_exitmid]
+p_telejump(3_31_77_3_44);
+
+[oploc1,eaglepeak_puzzle3_exitmid]
+p_telejump(3_31_77_3_21);
