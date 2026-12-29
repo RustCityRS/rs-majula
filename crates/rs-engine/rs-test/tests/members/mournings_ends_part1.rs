@@ -1094,13 +1094,13 @@ fn the_player_makes_the_toxin_and_finishes_the_quest() {
 
         // Elena takes the apple and tests it for a minute.
         talk(engine, client, "elena2", &["Well I'll start from..."]);
-        assert_eq!(var(engine, client, "mourning_elena"), 2);
+        assert_eq!(quest_bits(engine, client, 19, 3), 2);
         let t = talk(engine, client, "elena2", &[]);
         says(&t, "You hand Elena the rotten apple.");
         assert_eq!(held(engine, client, "rottenapples"), 0);
-        assert_eq!(var(engine, client, "mourning_elena"), 3);
+        assert_eq!(quest_bits(engine, client, 19, 3), 3);
         settle(engine, client, 110);
-        assert_eq!(var(engine, client, "mourning_elena"), 4);
+        assert_eq!(quest_bits(engine, client, 19, 3), 4);
         let t = talk(engine, client, "elena2", &[]);
         says(&t, "Elena hands you a large sieve.");
         assert_eq!(held(engine, client, "mourning_sieve"), 1);
@@ -1159,7 +1159,7 @@ fn the_player_makes_the_toxin_and_finishes_the_quest() {
 
         let t = talk(engine, client, "elena2", &[]);
         says(&t, "It's all done.");
-        assert_eq!(var(engine, client, "mourning_elena"), 6);
+        assert_eq!(quest_bits(engine, client, 19, 3), 6);
 
         // The Head Mourner's discovery ends the quest.
         let t = talk(engine, client, "head_mourner_2372", &[]);
