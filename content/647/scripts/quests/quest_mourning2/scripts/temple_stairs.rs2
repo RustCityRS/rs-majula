@@ -1,0 +1,41 @@
+// The Temple of Light's stairs and ladders. Each lands straight through the flight, on the
+// free tile the map leaves at the other end.
+[oploc1,mourning_temple_circle_stairs_base]
+switch_coord(loc_coord) {
+    case 0_29_72_46_30 : ~climb_ladder(1_29_72_45_31, true);
+    case 0_29_72_31_31 : ~climb_ladder(1_29_72_34_31, true);
+    case 1_29_72_34_27 : ~climb_ladder(2_29_72_35_26, true);
+    case 1_29_72_34_33 : ~climb_ladder(2_29_72_35_36, true);
+}
+
+[oploc1,mourning_temple_circle_stairs_top]
+switch_coord(loc_coord) {
+    case 1_29_72_46_30 : ~climb_ladder(0_29_72_49_31, false);
+    case 1_29_72_31_31 : ~climb_ladder(0_29_72_30_31, false);
+    case 2_29_72_34_27 : ~climb_ladder(1_29_72_35_30, false);
+    case 2_29_72_34_33 : ~climb_ladder(1_29_72_35_32, false);
+}
+
+[oploc1,mourning_temple_stairs_base]
+switch_coord(loc_coord) {
+    case 1_29_72_37_12 : ~climb_ladder(2_29_72_36_12, true);
+    case 1_29_72_37_50 : ~climb_ladder(2_29_72_36_50, true);
+}
+
+[oploc1,mourning_temple_stairs_top]
+switch_coord(loc_coord) {
+    case 2_29_72_37_12 : ~climb_ladder(1_29_72_40_12, false);
+    case 2_29_72_37_50 : ~climb_ladder(1_29_72_40_50, false);
+}
+
+[oploc1,mourning_temple_ladder_wall]
+switch_coord(loc_coord) {
+    case 1_29_72_42_2 : ~climb_ladder(2_29_72_42_4, true);
+    case 1_29_72_42_60 : ~climb_ladder(2_29_72_42_58, true);
+}
+
+[oploc1,mourning_temple_ladder_wall_top]
+switch_coord(loc_coord) {
+    case 2_29_72_42_2 : ~climb_ladder(1_29_72_42_3, false);
+    case 2_29_72_42_59 : ~climb_ladder(1_29_72_42_59, false);
+}

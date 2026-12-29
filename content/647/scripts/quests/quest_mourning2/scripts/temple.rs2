@@ -1,0 +1,139 @@
+// Temple of Light: the handholds, the rope, the collector, the chests and the black crystal.
+// Lines: the current transcript of Mourning's End Part II.
+
+// STAND-IN: the success rate and the crossing animation have no source. A fall costs 50 life points.
+[oploc1,mourning_temple_agility_hanging]
+def_coord $dest = 1_29_72_45_4;
+def_int $dir = ^exact_west;
+if (coordx(coord) < coordx(1_29_72_50_4)) {
+    $dest = 1_29_72_55_4;
+    $dir = ^exact_east;
+}
+if (stat_random(agility, 200, 250) = false) {
+    anim(human_walk_logbalance_stumble, 0);
+    sound_synth(stumble_loop, 10, 0);
+    p_delay(1);
+    p_telejump(0_29_72_49_4);
+    ~player_damage(^hitmark_damage, 50);
+    if (%life_points = 0) {
+        queue(player_death, 0, 0);
+    }
+    ~ring_of_life_check;
+    return;
+}
+~agility_exactmove(human_monkeybars_walk, 0, 9, coord, $dest, 0, 300, $dir, false);
+
+[oploc1,mourning_temple_way_down]
+if (%mourning_temple_rope = 1) {
+    ~climb_ladder(0_29_72_20_12, false);
+    return;
+}
+def_int $option = ~p_choice2_header("Yes.", 1, "No.", 2, "Do you want to secure a rope here?");
+if ($option = 1 & inv_total(inv, rope) > 0) {
+    inv_del(inv, rope, 1);
+    %mourning_temple_rope = 1;
+    mes("You secure the rope to the rock.");
+    return;
+}
+mes("You need to secure a rope here before you can climb down.");
+
+[oploc1,mourning_temple_way_rope]
+~climb_ladder(1_29_72_19_12, true);
+
+// Which crystal each tray bit holds is this server's own record; the client never shows it.
+[oploc1,mourning_temple_light_wall_lever]
+mes("You pull the lever");
+def_int $mirrors = 4;
+if (%mourning_temple_parts_2 = 1) $mirrors = add($mirrors, 2);
+if (%mourning_temple_parts_3 = 1) $mirrors = add($mirrors, 2);
+if (%mourning_temple_parts_5 = 1) $mirrors = add($mirrors, 2);
+if (%mourning_temple_parts_6 = 1) $mirrors = add($mirrors, 3);
+%mourning_temple_mirrors_reset_tray = max(sub($mirrors, inv_total(inv, mourning_mirror)), 0);
+// yellow
+%mourning_temple_orange_crystal_reset_tray = ~mourning2_owed(1, inv_total(inv, mourning_crystal_yellow));
+// cyan
+%mourning_temple_red_crystal_reset_tray = ~mourning2_owed(%mourning_temple_parts_2, inv_total(inv, mourning_crystal_cyan));
+%mourning_temple_blue_crystal_reset_tray = ~mourning2_owed(%mourning_temple_parts_4, inv_total(inv, mourning_crystal_blue));
+%mourning_temple_fractured_crystal_1_reset_tray = ~mourning2_owed(%mourning_temple_parts_5, inv_total(inv, mourning_fractured_crystal_1));
+%mourning_temple_fractured_crystal_2_reset_tray = ~mourning2_owed(%mourning_temple_parts_6, inv_total(inv, mourning_fractured_crystal_2));
+
+[proc,mourning2_owed](int $unlocked, int $held)(int)
+if ($unlocked = 1 & $held = 0) {
+    return(1);
+}
+return(0);
+
+[proc,mourning2_tray_crystals]()(int)
+return(add(add(add(%mourning_temple_orange_crystal_reset_tray, %mourning_temple_red_crystal_reset_tray), %mourning_temple_blue_crystal_reset_tray), add(%mourning_temple_fractured_crystal_1_reset_tray, %mourning_temple_fractured_crystal_2_reset_tray)));
+
+[oploc1,mourning_temple_light_wall_collector]
+def_int $mirrors = %mourning_temple_mirrors_reset_tray;
+def_int $crystals = ~mourning2_tray_crystals;
+if ($mirrors = 0 & $crystals = 0) {
+    mes("There is nothing in the tray.");
+    return;
+}
+def_int $option = 0;
+if ($mirrors > 0 & $crystals > 0) {
+    $option = ~p_choice4_header("Take the mirrors.", 1, "Take the crystals.", 2, "Take all the items.", 3, "Leave all the items.", 4, "There are mirrors and crystals in the tray...");
+} else if ($crystals > 0) {
+    $option = ~p_choice2_header("Take the crystals.", 2, "Leave the crystals.", 4, "There are only crystals in the tray...");
+} else {
+    $option = ~p_choice2_header("Take the mirrors.", 1, "Leave the mirrors", 4, "There are only mirrors in the tray...");
+}
+if ($option = 4) {
+    mes("You leave the items in the tray.");
+    return;
+}
+if ($option = 1 | $option = 3) {
+    def_int $taken = min(%mourning_temple_mirrors_reset_tray, inv_freespace(inv));
+    if ($taken > 0) {
+        inv_add(inv, mourning_mirror, $taken);
+        %mourning_temple_mirrors_reset_tray = sub(%mourning_temple_mirrors_reset_tray, $taken);
+    }
+}
+if ($option = 2 | $option = 3) {
+    if (%mourning_temple_orange_crystal_reset_tray = 1 & inv_freespace(inv) > 0) {
+        inv_add(inv, mourning_crystal_yellow, 1);
+        %mourning_temple_orange_crystal_reset_tray = 0;
+    }
+    if (%mourning_temple_red_crystal_reset_tray = 1 & inv_freespace(inv) > 0) {
+        inv_add(inv, mourning_crystal_cyan, 1);
+        %mourning_temple_red_crystal_reset_tray = 0;
+    }
+    if (%mourning_temple_blue_crystal_reset_tray = 1 & inv_freespace(inv) > 0) {
+        inv_add(inv, mourning_crystal_blue, 1);
+        %mourning_temple_blue_crystal_reset_tray = 0;
+    }
+    if (%mourning_temple_fractured_crystal_1_reset_tray = 1 & inv_freespace(inv) > 0) {
+        inv_add(inv, mourning_fractured_crystal_1, 1);
+        %mourning_temple_fractured_crystal_1_reset_tray = 0;
+    }
+    if (%mourning_temple_fractured_crystal_2_reset_tray = 1 & inv_freespace(inv) > 0) {
+        inv_add(inv, mourning_fractured_crystal_2, 1);
+        %mourning_temple_fractured_crystal_2_reset_tray = 0;
+    }
+}
+if ($option = 1) {
+    mes("You take the mirrors from the tray.");
+} else if ($option = 2) {
+    mes("You take the crystals from the tray.");
+} else {
+    mes("You take the items from the tray.");
+}
+
+[oploc1,mourning_temple_obsidian_crystal_dead]
+mes("There are many blackened crystal shards here.");
+def_int $option = ~p_choice2_header("Try to chisel a shard off the crystal.", 1, "Leave the crystal alone.", 2, "What do you want to do?");
+if ($option = 2) {
+    return;
+}
+if (inv_total(inv, mourning_crystal_sample) > 0 | %mourning_quest_main ! ^mourning2_sample_asked) {
+    mes("There are many blackened crystal shards here, but you have no need for them.");
+    return;
+}
+if (inv_total(inv, chisel) = 0 | inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, mourning_crystal_sample, 1);
+mes("You chip off one of the many blackened crystal shards that are here.");

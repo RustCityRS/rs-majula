@@ -39,6 +39,60 @@ if (%mourning_quest_main = ^mourning2_found_team) {
     ~mourning2_arianwyn_says("Luckily our ways have stayed very much the same, somewhere in this temple you will find a huge crystal set in the ground, if I am right this crystal will be darkened somewhat. I need you to bring back a sample of that crystal.");
     ~chatplayer("<p,neutral>Alright then, I'll see what I can do.");
     %mourning_quest_main = ^mourning2_sample_asked;
+    return;
+}
+if (%mourning_quest_main = ^mourning2_sample_asked) {
+    if (inv_total(inv, mourning_crystal_sample) = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Like this one?");
+    ~objbox(mourning_crystal_sample, "You show the blackened crystal to Arianwyn.", 250, 0, 0);
+    ~mourning2_arianwyn_says("Yes! Just like that one... Where did you get it?");
+    ~chatplayer("<p,neutral>I found it on the roof of the temple.");
+    ~mourning2_arianwyn_says("Good, with this sample a good crystal chanter should be able to make a replacement. Just a second, I will summon Eluned. ...");
+    ~mourning2_summon_eluned;
+    %mourning_quest_main = ^mourning2_eluned_summoned;
+    ~mourning2_arianwyn_says("Thank you for responding to my summons Eluned.");
+    ~mourning2_eluned_says("Any time Arianwyn. How can I help?");
+    ~mourning2_arianwyn_says("<displayname> here has an old crystal shard, we need you to make a replacement for it.");
+    ~mourning2_eluned_says("Alright, hand it here and I shall take a look.");
+    return;
+}
+if (%mourning_quest_main = ^mourning2_eluned_summoned) {
+    ~mourning2_summon_eluned;
+    ~mourning2_arianwyn_says("Well done, hand it to Eluned and she shall take a look at it.");
+    return;
+}
+if (%mourning_quest_main = ^mourning2_sample_handed) {
+    ~mourning2_summon_eluned;
+    return;
+}
+if (%mourning_quest_main = ^mourning2_new_crystal) {
+    if (inv_total(inv, mourning_crystal_new_sample) > 0 | inv_total(bank, mourning_crystal_new_sample) > 0) {
+        ~chatplayer("<p,neutral>I have the new crystal, now what am I meant to do with it?");
+        ~mourning2_arianwyn_says("You will need to first take the newly formed crystal to the end of the temple and place it on the old altar. This will imbue the crystal with the power it needs to safeguard the temple.");
+        ~chatplayer("<p,neutral>This is starting to sound hard.");
+        ~mourning2_arianwyn_says("It should be quite simple. Once you have powered-up the newly formed crystal, you will need to return to where you found the darkened crystal and place the new shard with the others. This should restore the safeguards.");
+        ~chatplayer("<p,neutral>And that's it?");
+        ~mourning2_arianwyn_says("Yes that is all.");
+        ~chatplayer("<p,neutral>Right then, I'll get to it.");
+        return;
+    }
+    ~chatplayer("<p,neutral>I need another copy of that crystal for repairing the temple of light.");
+    ~mourning2_summon_eluned;
+    ~mourning2_arianwyn_says("Just a second, I will summon Eluned again. Thank you for responding to my summons again Eluned.");
+    ~mourning2_eluned_says("Any time Arianwyn, how can I help this time?");
+    ~mourning2_arianwyn_says("It seems that <displayname> here misplaced that crystal - could you make <text_gender("him", "her")> another copy?");
+    ~mourning2_eluned_says("Sure...");
+    if (inv_freespace(inv) = 0) {
+        return;
+    }
+    inv_add(inv, mourning_crystal_new_sample, 1);
+    ~objbox(mourning_crystal_new_sample, "Arianwyn gives you a newly formed crystal.", 250, 0, 0);
+    ~mourning2_eluned_says("I had better get going, bye.");
+    if (npc_find(coord, roving_female_woodelf_temp_1, 10, 0) = true) {
+        npc_del;
+    }
 }
 
 [proc,mourning2_arianwyn_says](string $line)

@@ -1,0 +1,40 @@
+// Eluned, summoned to Lletya by Arianwyn to chant a new crystal. Lines: the 2015 transcript
+// ("Crystal Chanting") and the current one.
+[opnpc1,roving_female_woodelf_temp_1]
+if (%mourning_quest_main = ^mourning2_eluned_summoned) {
+    ~mourning2_eluned_says("Hand the blackened crystal here then and I will take a look at it. I should be able to make a copy.");
+    return;
+}
+if (%mourning_quest_main = ^mourning2_sample_handed) {
+    ~chatplayer("<p,neutral>How's that crystal coming on? Are you done with it yet?");
+    ~mourning2_eluned_says("Yes it is ready now, here.");
+    if (inv_freespace(inv) = 0) {
+        return;
+    }
+    inv_add(inv, mourning_crystal_new_sample, 1);
+    %mourning_quest_main = ^mourning2_new_crystal;
+    ~objbox(mourning_crystal_new_sample, "Eluned gives you a newly formed crystal.", 250, 0, 0);
+    ~chatplayer("<p,neutral>Thanks.");
+    ~mourning2_eluned_says("No problem. Arianwyn will tell you what you should do with it. I had better get going, see you round.");
+    npc_del;
+}
+
+[opnpcu,roving_female_woodelf_temp_1]
+if (%mourning_quest_main = ^mourning2_eluned_summoned & last_useitem = mourning_crystal_sample) {
+    inv_delslot(inv, last_useslot);
+    %mourning_quest_main = ^mourning2_sample_handed;
+    ~objbox(mourning_crystal_sample, "You hand Eluned the blackened crystal shard.", 250, 0, 0);
+    ~mourning2_eluned_says("Now, let me see... hmm this may take a few seconds.");
+    return;
+}
+~mourning2_eluned_says("Thanks, but I have no need for that.");
+
+[proc,mourning2_eluned_says](string $line)
+~chatnpc_specific("Eluned", roving_female_woodelf_temp_1, "<p,neutral><$line>");
+
+// Beside Arianwyn, unless she is still there. Called with Arianwyn as the active npc.
+[proc,mourning2_summon_eluned]
+def_coord $beside = movecoord(npc_coord, 0, 0, 1);
+if (npc_find($beside, roving_female_woodelf_temp_1, 5, 0) = false) {
+    npc_add($beside, roving_female_woodelf_temp_1, 500);
+}

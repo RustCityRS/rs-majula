@@ -287,7 +287,7 @@ return(true);
 
 [proc,bank_check_allowed](obj $obj, int $send_mes)(boolean)
 if (oc_param($obj, unbankable) = ^true) {
-    if($send_mes = ^true) mes("A magical force prevents you from banking this item!"); // osrs
+    if($send_mes = ^true & oc_param($obj, unbankable_silent) = ^false) mes("A magical force prevents you from banking this item!"); // osrs
     return(false);
 }
 

@@ -1,0 +1,103 @@
+// The Temple of Light's chests of mirrors and crystals. Each gives its items once.
+[oploc1,mourning_temple_light_parts_2_closed]
+sound_synth(chest_open, 1, 0);
+loc_change(mourning_temple_light_parts_2_open, 300);
+
+[oploc2,mourning_temple_light_parts_2_open]
+sound_synth(chest_close, 1, 0);
+loc_change(mourning_temple_light_parts_2_closed, 300);
+
+[oploc1,mourning_temple_light_parts_2_open]
+if (%mourning_temple_parts_2 = 1) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 3) {
+    return;
+}
+inv_add(inv, mourning_mirror, 2);
+inv_add(inv, mourning_crystal_cyan, 1);
+%mourning_temple_parts_2 = 1;
+mes("You find 2 mirrors and a cyan crystal.");
+
+[oploc1,mourning_temple_light_parts_3_closed]
+sound_synth(chest_open, 1, 0);
+loc_change(mourning_temple_light_parts_3_open, 300);
+
+[oploc2,mourning_temple_light_parts_3_open]
+sound_synth(chest_close, 1, 0);
+loc_change(mourning_temple_light_parts_3_closed, 300);
+
+[oploc1,mourning_temple_light_parts_3_open]
+if (%mourning_temple_parts_3 = 1) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    return;
+}
+inv_add(inv, mourning_mirror, 2);
+%mourning_temple_parts_3 = 1;
+mes("You find 2 mirrors.");
+
+[oploc1,mourning_temple_light_parts_4_closed]
+sound_synth(chest_open, 1, 0);
+loc_change(mourning_temple_light_parts_4_open, 300);
+
+[oploc2,mourning_temple_light_parts_4_open]
+sound_synth(chest_close, 1, 0);
+loc_change(mourning_temple_light_parts_4_closed, 300);
+
+[oploc1,mourning_temple_light_parts_4_open]
+if (%mourning_temple_parts_4 = 1) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, mourning_crystal_blue, 1);
+%mourning_temple_parts_4 = 1;
+mes("You find a blue crystal.");
+
+[oploc1,mourning_temple_light_parts_5_closed]
+sound_synth(chest_open, 1, 0);
+loc_change(mourning_temple_light_parts_5_open, 300);
+
+[oploc2,mourning_temple_light_parts_5_open]
+sound_synth(chest_close, 1, 0);
+loc_change(mourning_temple_light_parts_5_closed, 300);
+
+[oploc1,mourning_temple_light_parts_5_open]
+if (%mourning_temple_parts_5 = 1) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 3) {
+    return;
+}
+inv_add(inv, mourning_mirror, 2);
+inv_add(inv, mourning_fractured_crystal_1, 1);
+%mourning_temple_parts_5 = 1;
+mes("You find 2 mirrors and a fractured crystal.");
+
+[oploc1,mourning_temple_light_parts_6_closed]
+sound_synth(chest_open, 1, 0);
+loc_change(mourning_temple_light_parts_6_open, 300);
+
+[oploc2,mourning_temple_light_parts_6_open]
+sound_synth(chest_close, 1, 0);
+loc_change(mourning_temple_light_parts_6_closed, 300);
+
+[oploc1,mourning_temple_light_parts_6_open]
+if (%mourning_temple_parts_6 = 1) {
+    mes("The chest is empty.");
+    return;
+}
+if (inv_freespace(inv) < 4) {
+    return;
+}
+inv_add(inv, mourning_mirror, 3);
+inv_add(inv, mourning_fractured_crystal_2, 1);
+%mourning_temple_parts_6 = 1;
+mes("You find a fractured crystal and three mirrors.");
