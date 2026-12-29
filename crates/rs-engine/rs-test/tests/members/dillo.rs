@@ -793,7 +793,7 @@ fn use_on_spot(engine: &mut Engine, client: &mut HarnessClient, o: (u16, u16), i
         }
         client.op_loc_t(x, z, loc, rs_test::names::BACKPACK, 0, item);
         settle(engine, client, 6);
-        if have(engine, client, obj) == 0 {
+        if have(engine, client, obj) < i64::from(count) {
             return;
         }
     }

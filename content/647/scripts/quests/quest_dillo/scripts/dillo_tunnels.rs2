@@ -1,0 +1,303 @@
+// TokTz-Ket-Dill's three tunnels (2011 wiki, TokTz-Ket-Dill, 2011-05-21): each player has their
+// own copy of l32_88. Treated oak planks mend the light and medium walls and the light ceiling, a
+// stone pillar the rest; the wrong material, or mining through too early, hurts for 40 to 130.
+// Spots are numbered 0-23 (%dillo_repairs): tunnel 1 is 0-6, tunnel 2 7-15, tunnel 3 16-23.
+// Local coords are written as coords of square 0_0.
+// No source for the landing tiles.
+
+// Both halves of a wall cave-in, or a ceiling's one tile twice, and the loc the map places there.
+[proc,dillo_spot](int $spot)(coord, coord, loc)
+switch_int ($spot) {
+    case 0 : return(0_0_0_29_41, 0_0_0_31_41, dillo_wall_cave_in_light);
+    case 1 : return(0_0_0_18_26, 0_0_0_20_26, dillo_wall_cave_in_medium);
+    case 2 : return(0_0_0_35_18, 0_0_0_35_20, dillo_wall_cave_in_severe);
+    case 3 : return(0_0_0_41_26, 0_0_0_43_26, dillo_wall_cave_in_severe);
+    case 4 : return(0_0_0_41_19, 0_0_0_41_19, dillo_damage_light);
+    case 5 : return(0_0_0_26_32, 0_0_0_26_32, dillo_damage_medium);
+    case 6 : return(0_0_0_28_26, 0_0_0_28_26, dillo_damage_severe);
+    case 7 : return(1_0_0_32_12, 1_0_0_32_14, dillo_wall_cave_in_medium);
+    case 8 : return(1_0_0_39_39, 1_0_0_39_41, dillo_wall_cave_in_medium);
+    case 9 : return(1_0_0_25_18, 1_0_0_27_18, dillo_wall_cave_in_severe);
+    case 10 : return(1_0_0_35_18, 1_0_0_37_18, dillo_wall_cave_in_severe);
+    case 11 : return(1_0_0_36_44, 1_0_0_36_46, dillo_wall_cave_in_severe);
+    case 12 : return(1_0_0_28_27, 1_0_0_28_27, dillo_damage_light);
+    case 13 : return(1_0_0_23_41, 1_0_0_23_41, dillo_damage_medium);
+    case 14 : return(1_0_0_24_45, 1_0_0_24_45, dillo_damage_severe);
+    case 15 : return(1_0_0_36_40, 1_0_0_36_40, dillo_damage_severe);
+    case 16 : return(2_0_0_7_26, 2_0_0_9_26, dillo_wall_cave_in_severe);
+    case 17 : return(2_0_0_11_17, 2_0_0_13_17, dillo_wall_cave_in_severe);
+    case 18 : return(2_0_0_20_29, 2_0_0_22_29, dillo_wall_cave_in_severe);
+    case 19 : return(2_0_0_21_8, 2_0_0_21_10, dillo_wall_cave_in_severe);
+    case 20 : return(2_0_0_23_13, 2_0_0_25_13, dillo_wall_cave_in_severe);
+    case 21 : return(2_0_0_35_18, 2_0_0_35_20, dillo_wall_cave_in_severe);
+    case 22 : return(2_0_0_11_31, 2_0_0_11_31, dillo_damage_light);
+    case 23 : return(2_0_0_24_21, 2_0_0_24_21, dillo_damage_severe);
+    case default : return(null, null, null);
+}
+
+// A local coord in the tunnel copy the player stands in (after region_findbycoord or create).
+[proc,dillo_tunnel_coord](coord $origin, coord $local)(coord)
+return(movecoord($origin, coordx($local), coordy($local), coordz($local)));
+
+[proc,dillo_tunnel_local](coord $coord)(coord)
+def_coord $origin = region_getcoord(0, 0, 0);
+return(movecoord(0_0_0_0_0, calc(coordx($coord) - coordx($origin)), coordy($coord), calc(coordz($coord) - coordz($origin))));
+
+[proc,dillo_midpoint](coord $a, coord $b)(coord)
+return(movecoord($a, calc((coordx($b) - coordx($a)) / 2), 0, calc((coordz($b) - coordz($a)) / 2)));
+
+// Shows spot $spot mended in the copy at $origin.
+[proc,dillo_apply_repair](coord $origin, int $spot)
+def_coord $a;
+def_coord $b;
+def_loc $broken;
+$a, $b, $broken = ~dillo_spot($spot);
+def_coord $first = ~dillo_tunnel_coord($origin, $a);
+def_coord $second = ~dillo_tunnel_coord($origin, $b);
+if ($broken = dillo_wall_cave_in_light | $broken = dillo_wall_cave_in_medium) {
+    def_loc $fixed = dillo_wall_cave_in_light_fixed;
+    if ($broken = dillo_wall_cave_in_medium) {
+        $fixed = dillo_wall_cave_in_medium_fixed;
+    }
+    if (loc_find($first, $broken) = true) {
+        loc_change($fixed, ^dillo_tunnel_duration);
+    }
+    if (loc_find($second, $broken) = true) {
+        loc_change($fixed, ^dillo_tunnel_duration);
+    }
+    return;
+}
+if ($broken = dillo_damage_light) {
+    if (loc_find($first, $broken) = true) {
+        loc_change(dillo_damage_light_fixed, ^dillo_tunnel_duration);
+    }
+    return;
+}
+loc_add(~dillo_midpoint($first, $second), dillo_pillar_support, 0, centrepiece_straight, ^dillo_tunnel_duration);
+
+// Builds the player's copy, as it stands, and puts them on $land.
+[proc,dillo_tunnels_enter](coord $land)
+def_coord $origin = region_create(3, 8, 8);
+region_setexitcoord(0_39_80_16_48);
+def_int $level = 0;
+def_int $a = 0;
+def_int $b = 0;
+while ($level < 3) {
+    $a = 0;
+    while ($a < 8) {
+        $b = 0;
+        while ($b < 8) {
+            region_set($level, $a, $b, movecoord(0_32_88_0_0, calc($a * 8), $level, calc($b * 8)), 0);
+            $b = calc($b + 1);
+        }
+        $a = calc($a + 1);
+    }
+    $level = calc($level + 1);
+}
+p_telejump(~dillo_tunnel_coord($origin, $land));
+p_delay(0);
+def_int $spot = 0;
+while ($spot < 24) {
+    if (testbit(%dillo_repairs, $spot) = true) {
+        ~dillo_apply_repair($origin, $spot);
+    }
+    $spot = calc($spot + 1);
+}
+if (%dillo_quest >= ^dillo_tunnel_1_clear & loc_find(~dillo_tunnel_coord($origin, 0_0_0_47_29), dillo_tzhaar_wall_crack_tunnel_1_exit2) = true) {
+    loc_change(dillo_tzhaar_wall_crack_tunnel_1_exit2_clear, ^dillo_tunnel_duration);
+}
+if (%dillo_quest >= ^dillo_tunnel_2_clear & loc_find(~dillo_tunnel_coord($origin, 1_0_0_27_50), dillo_tzhaar_wall_crack_tunnel_2_exit2) = true) {
+    loc_change(dillo_tzhaar_wall_crack_tunnel_2_exit2_clear, ^dillo_tunnel_duration);
+}
+if (%dillo_quest >= ^dillo_tunnel_3_clear & loc_find(~dillo_tunnel_coord($origin, 2_0_0_7_45), dillo_tzhaar_wall_crack_tunnel_3_exit2) = true) {
+    loc_change(dillo_tzhaar_wall_crack_tunnel_3_exit2_clear, ^dillo_tunnel_duration);
+}
+// The 2011 wiki's Lava and Fire monsters. No source for where they stood or how they fought.
+npc_add(~dillo_tunnel_coord($origin, 2_0_0_21_40), dillo_fire_monster1, ^dillo_tunnel_duration);
+npc_add(~dillo_tunnel_coord($origin, 2_0_0_31_39), dillo_fire_monster1, ^dillo_tunnel_duration);
+npc_add(~dillo_tunnel_coord($origin, 1_0_0_26_38), dillo_fire_monster2, ^dillo_tunnel_duration);
+npc_add(~dillo_tunnel_coord($origin, 2_0_0_36_39), dillo_fire_monster2, ^dillo_tunnel_duration);
+
+// ---- The cracks ----
+[oploc1,dillo_tzhaar_wall_crack_tunnel_1_entrance]
+if (region_findbycoord(coord) = true) {
+    p_telejump(0_39_80_16_48);
+    return;
+}
+// No source for what the crack says to anyone else.
+if (%dillo_quest >= ^dillo_tunnels) {
+    ~dillo_tunnels_enter(0_0_0_30_42);
+}
+
+// The captives' side of the third tunnel (loc_31278's Go-through).
+[oploc1,cave_entrance_31292]
+if (loc_coord = 0_39_81_25_15 & %dillo_quest >= ^dillo_tunnel_3_clear) {
+    ~dillo_tunnels_enter(2_0_0_9_46);
+}
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_1_exit2_clear]
+~dillo_tunnel_move(1_0_0_16_31);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_2_exit2_clear]
+~dillo_tunnel_move(2_0_0_43_17);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_3_exit2_clear]
+p_telejump(0_39_81_24_16);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_2_entrance2]
+~dillo_tunnel_move(0_0_0_46_30);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_3_entrance2]
+~dillo_tunnel_move(1_0_0_28_49);
+
+[proc,dillo_tunnel_move](coord $local)
+if (region_findbycoord(coord) = false) {
+    return;
+}
+p_telejump(~dillo_tunnel_coord(region_getcoord(0, 0, 0), $local));
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_1_exit2]
+~dillo_mine_through(0, 7, ^dillo_tunnel_1_clear, dillo_tzhaar_wall_crack_tunnel_1_exit2_clear);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_2_exit2]
+~dillo_mine_through(7, 16, ^dillo_tunnel_2_clear, dillo_tzhaar_wall_crack_tunnel_2_exit2_clear);
+
+[oploc1,dillo_tzhaar_wall_crack_tunnel_3_exit2]
+~dillo_mine_through(16, 24, ^dillo_tunnel_3_clear, dillo_tzhaar_wall_crack_tunnel_3_exit2_clear);
+
+// Spots $spot up to $end must be mended first.
+[proc,dillo_mine_through](int $spot, int $end, int $stage, loc $clear)
+if (%dillo_quest < ^dillo_tunnels | region_findbycoord(coord) = false) {
+    return;
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return;
+}
+anim(oc_param($pickaxe, mining_animation), 0);
+while ($spot < $end) {
+    if (testbit(%dillo_repairs, $spot) = false) {
+        ~damage_self(add(40, random(91)));
+        return;
+    }
+    $spot = calc($spot + 1);
+}
+if (%dillo_quest < $stage) {
+    %dillo_quest = $stage;
+}
+loc_change($clear, ^dillo_tunnel_duration);
+
+// ---- Repairs ----
+[oplocu,dillo_wall_cave_in_light]
+~dillo_repair;
+
+[oplocu,dillo_wall_cave_in_medium]
+~dillo_repair;
+
+[oplocu,dillo_wall_cave_in_severe]
+~dillo_repair;
+
+[oplocu,dillo_damage_light]
+~dillo_repair;
+
+[oplocu,dillo_damage_medium]
+~dillo_repair;
+
+[oplocu,dillo_damage_severe]
+~dillo_repair;
+
+[proc,dillo_repair]
+def_obj $used = last_useitem;
+if (($used ! dillo_treated_oak_plank & $used ! dillo_stone_pillar) | region_findbycoord(coord) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_coord $origin = region_getcoord(0, 0, 0);
+def_coord $local = ~dillo_tunnel_local(loc_coord);
+def_coord $a;
+def_coord $b;
+def_loc $broken;
+def_int $spot = 0;
+while ($spot < 24) {
+    $a, $b, $broken = ~dillo_spot($spot);
+    if ($broken = loc_type & ($local = $a | $local = $b)) {
+        if (testbit(%dillo_repairs, $spot) = false) {
+            ~dillo_mend($origin, $spot, $a, $b, $broken, $used);
+        }
+        return;
+    }
+    $spot = calc($spot + 1);
+}
+
+[proc,dillo_mend](coord $origin, int $spot, coord $a, coord $b, loc $broken, obj $used)
+def_obj $needed = dillo_stone_pillar;
+def_int $count = 1;
+if ($broken = dillo_wall_cave_in_light | $broken = dillo_wall_cave_in_medium | $broken = dillo_damage_light) {
+    $needed = dillo_treated_oak_plank;
+    $count = 2;
+}
+if ($used ! $needed) {
+    inv_del(inv, $used, 1);
+    ~damage_self(add(40, random(91)));
+    return;
+}
+if (inv_total(inv, $needed) < $count) {
+    return;
+}
+inv_del(inv, $needed, $count);
+%dillo_repairs = setbit(%dillo_repairs, $spot);
+// A pillar goes between a wall's two halves; step out of its way. No source for which side.
+def_coord $pillar = ~dillo_midpoint(~dillo_tunnel_coord($origin, $a), ~dillo_tunnel_coord($origin, $b));
+if ($needed = dillo_stone_pillar & coord = $pillar) {
+    def_int $dx = 0;
+    def_int $dz = 1;
+    if (coordz($a) ! coordz($b)) {
+        $dx = 1;
+        $dz = 0;
+    }
+    if (map_blocked(movecoord($pillar, $dx, 0, $dz)) = false) {
+        p_telejump(movecoord($pillar, $dx, 0, $dz));
+    } else {
+        p_telejump(movecoord($pillar, calc(0 - $dx), 0, calc(0 - $dz)));
+    }
+}
+~dillo_apply_repair($origin, $spot);
+
+// "pushing it down gives 30 strength exp" (2011 wiki).
+[oploc1,dillo_pillar_support]
+if (region_findbycoord(coord) = false) {
+    return;
+}
+def_coord $local = ~dillo_tunnel_local(loc_coord);
+def_coord $a;
+def_coord $b;
+def_loc $broken;
+def_int $spot = 0;
+while ($spot < 24) {
+    $a, $b, $broken = ~dillo_spot($spot);
+    if ($local = ~dillo_midpoint($a, $b) & testbit(%dillo_repairs, $spot) = true) {
+        %dillo_repairs = clearbit(%dillo_repairs, $spot);
+        loc_del(^dillo_tunnel_duration);
+        ~givexp(strength, 300);
+        return;
+    }
+    $spot = calc($spot + 1);
+}
+
+// ---- The fallen ceiling: Jump-over ----
+[oploc1,dillo_damage_light]
+~dillo_jump_over;
+
+[oploc1,dillo_damage_medium]
+~dillo_jump_over;
+
+[oploc1,dillo_damage_severe]
+~dillo_jump_over;
+
+// No source for the jump's animation.
+[proc,dillo_jump_over]
+def_coord $over = movecoord(loc_coord, calc(coordx(loc_coord) - coordx(coord)), 0, calc(coordz(loc_coord) - coordz(coord)));
+if (map_blocked($over) = false) {
+    p_telejump($over);
+}
