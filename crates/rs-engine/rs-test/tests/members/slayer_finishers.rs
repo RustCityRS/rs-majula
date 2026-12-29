@@ -270,8 +270,15 @@ fn fungi_picked_become_a_zygomite_that_fungicide_destroys() {
                 .any(|m| m == "The zygomite is on its last legs! Finish it quickly!"),
             "{said:?}"
         );
-        let said = use_on(engine, &mut client, nid, 0, "slayer_spray_pump_9");
-        assert!(dead(engine, nid));
+        let mut said = use_on(engine, &mut client, nid, 0, "slayer_spray_pump_9");
+        said.extend(ticks(engine, &mut client, 8));
+        assert!(
+            dead(engine, nid),
+            "said {said:?}, life {}, slot 0 {:?}, new script errors {}",
+            hp(engine, nid),
+            held(engine, client.pid, 0),
+            script_errors() - errors
+        );
         assert!(
             said.iter().any(|m| m
                 == "The zygomite is covered in fungicide. It bubbles away to nothing!"),
