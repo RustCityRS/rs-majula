@@ -107686,9 +107686,27 @@ model1=model_15096
 unknown119=1
 cursorattack=cursor_attack
 desc=A big snake that lives in the sea. How did it get in here?
-param=attack_anim,royal_sea_snake_mother_attack
+param=attack_anim,royal_sea_snake_mother_ranged_attack
 param=defend_anim,royal_sea_snake_mother_defend
 param=death_anim,royal_sea_snake_mother_death
+// 2011 wiki (oldid=534112): 1000 life points, aggressive, poisonous, weak to slash, Big bones.
+hitpoints=1000
+// Stand-ins: combat stats, defence bonuses, attack rate and poison strength.
+attack=120
+strength=131
+defence=100
+ranged=120
+param=stabdefence,40
+param=slashdefence,0
+param=crushdefence,40
+param=magicdefence,40
+param=rangedefence,40
+param=attackrate,5
+param=poison_severity,46
+param=death_drop,big_bones
+huntmode=aggressive_ranged
+huntrange=10
+attackrange=8
 
 // 3944
 [poh_hangman_armour1]
