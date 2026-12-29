@@ -75,7 +75,7 @@ impl ClientProtMessage for OpLoc3 {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientProtEncode for OpLoc3 {
     const PROT: ClientProt = ClientProt::OpLoc3;
 
@@ -83,6 +83,18 @@ impl ClientProtEncode for OpLoc3 {
         buf.p2_alt3(self.loc.g2());
         buf.p2_alt3(self.z);
         buf.p2_alt1(self.x);
+    }
+}
+
+#[cfg(rev = "592")]
+impl ClientProtEncode for OpLoc3 {
+    const PROT: ClientProt = ClientProt::OpLoc3;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.x);
+        buf.p1(self.ctrl as u8);
+        buf.p2(self.z);
+        buf.p2_alt3(self.loc.g2());
     }
 }
 
