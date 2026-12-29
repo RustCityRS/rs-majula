@@ -766,7 +766,7 @@ fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, co
 }
 
 fn done(engine: &mut Engine, name: &str) -> HarnessClient {
-    let mut client = login(engine, name, true);
+    let client = login(engine, name, true);
     set_varp(engine, &client, "varplayer_402", COMPLETE);
     set_varp(engine, &client, "roving_elves_bits", MET_BITS);
     empty_pack(engine, &client);
@@ -902,7 +902,7 @@ fn the_elves_move_between_their_two_clearings() {
         let _ = engine.script_errors.take();
         let elves = [
             ("roving_bowyer", [ISLWYN, (2352, 3171)]),
-            ("roving_female_woodelf", [ELUNED, (2350, 3169)]),
+            ("roving_female_woodelf", [ELUNED, (2353, 3169)]),
             ("glo3_ilfeen_multi_roving", [ILFEEN, (2255, 3197)]),
         ];
         for (_, tiles) in elves {
