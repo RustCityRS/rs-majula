@@ -10,6 +10,7 @@ use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_util::Nid;
@@ -237,17 +238,28 @@ fn the_sprite_takes_stardust_once_a_day() {
 fn one_rock(engine: &mut Engine, client: &mut HarnessClient) -> u32 {
     let rock = engine.cache.locs.get_by_debugname(COPPER_ROCK).unwrap().id;
     let before = carried(engine, client, "copper_ore");
+    let mut said = Vec::new();
     for tick in 0..600 {
-        if tick % 10 == 0 {
+        // Again now and then: a click on the rock while it is bare starts nothing.
+        if tick % 50 == 0 {
             client.op_loc(1, COPPER.0, COPPER.1, rock);
         }
-        run(engine, client, 1);
+        client.send(ClientProt::NoTimeout, &[]);
+        engine.tick();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
         let got = carried(engine, client, "copper_ore") - before;
         if got > 0 {
             return got;
         }
     }
-    panic!("no copper in 600 ticks");
+    let at = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+    let errors = COUNTERS.script_errors.load(Ordering::Relaxed);
+    said.dedup();
+    panic!("no copper in 600 ticks at {at:?}, {errors} script errors, the game said {said:?}");
 }
 
 #[test]
@@ -279,8 +291,8 @@ fn the_boost_gives_a_second_ore_sometimes() {
 /// The noticeboard in the Observatory professor's house (maps/l38_49.jm2).
 const BOARD: (u16, u16) = (2442, 3191);
 
-fn line(engine: &Engine, texts: &[(u32, String)], name: &str) -> String {
-    let want = *engine.cache.interfaces.names.get(name).expect(name) as u32;
+fn line(texts: &[(u32, String)], name: &str) -> String {
+    let want = com(name) as u32;
     texts
         .iter()
         .rev()
@@ -328,9 +340,9 @@ fn the_noticeboard_lists_the_last_five_discoveries() {
         }
         let mut ages = Vec::new();
         for row in 1..=5 {
-            let finder = line(engine, &texts, &format!("star_noticeboard:star_finder_{row}"));
+            let finder = line(&texts, &format!("star_noticeboard:star_finder_{row}"));
             assert!(finder.eq_ignore_ascii_case("starfinder"), "{finder:?}");
-            let time = line(engine, &texts, &format!("star_noticeboard:star_time_{row}"));
+            let time = line(&texts, &format!("star_noticeboard:star_time_{row}"));
             let minutes = time.strip_suffix(" minutes ago").expect(&time);
             ages.push(minutes.parse::<i32>().expect(&time));
         }
