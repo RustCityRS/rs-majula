@@ -210,6 +210,9 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>It's all very simply. You perform some tasks for us, help us out a little when we need something done urgently, and in reward you will rise in our estimation.");
 
 [label,giantdwarf_director](int $company)
+if (%forget_quest = ^forgettabletale_tunnel & %forget_boarding_removed = 0 & $company = %giantdwarf_current_company) {
+    @forgettabletale_director;
+}
 if (%giantdwarf_quest ! ^giantdwarf_head) {
     // No source found: what a director says at any other time.
     ~displaymessage(^dm_default);

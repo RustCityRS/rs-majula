@@ -42,7 +42,7 @@ if (%forget_quest = ^forgettabletale_planted) {
 if (%forget_quest = ^forgettabletale_hops | %forget_quest = ^forgettabletale_stout) {
     @forgettabletale_dwarf_kelda;
 }
-if (%forget_quest = ^forgettabletale_story) {
+if (%forget_quest >= ^forgettabletale_story) {
     ~chatnpc("<p,neutral>I don't know anyshing about the Red Kebabs.");
     ~chatplayer("<p,neutral>But that tale you told me!");
     ~chatnpc("<p,neutral>I don't know what you're *hic* talking 'bout.");

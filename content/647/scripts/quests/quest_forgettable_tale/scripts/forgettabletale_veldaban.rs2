@@ -22,6 +22,21 @@ return(true);
 if (%giantdwarf_quest ! ^forgettabletale_req_giantdwarf | %forget_quest = ^forgettabletale_complete) {
     return;
 }
+if (%forget_boarding_removed = 1 & %forget_quest < ^forgettabletale_room2) {
+    ~chatnpc("<p,neutral>And? What of the Red Axe?");
+    ~chatplayer("<p,neutral>I will have lots to tell you soon, Veldaban!");
+    ~chatnpc("<p,neutral>Happy to hear that!");
+    return;
+}
+if (%forget_quest = ^forgettabletale_tunnel) {
+    ~chatnpc("<p,neutral>How goes the search for the Red Axe?");
+    ~chatplayer("<p,neutral>I think I may have a good lead now!");
+    ~chatplayer("<p,neutral>But I need some boarding removed, I need to go through some disused mine cart tunnels.");
+    def_string $company = ~giantdwarf_company_name(%giantdwarf_current_company);
+    ~chatnpc("<p,neutral>I see... I cannot make that decision, I'm afraid. Speak to the director of <$company>, he may be able to help you.");
+    ~chatplayer("<p,neutral>Ah yes, I'm a member now, they must be able to help!");
+    return;
+}
 if (%forget_quest = ^forgettabletale_story) {
     ~chatnpc("<p,neutral>How goes the search for the Red Axe?");
     ~chatplayer("<p,neutral>I think I'm on to something! Something about a disused mine tunnel southeast of town.");

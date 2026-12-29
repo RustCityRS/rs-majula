@@ -54,6 +54,7 @@ if (%forget_quest = ^forgettabletale_planted) {
 // The hops and the vat run on the real clock, logged out or not. A normal timer: the saved
 // varbits need protected access.
 [proc,forgettabletale_login]
+~forgettabletale_leave_cave;
 ~forgettabletale_ripen;
 if (~forgettabletale_waiting = true) {
     settimer(forgettabletale_ferment, 50);

@@ -1,0 +1,253 @@
+// The boarded tunnel, the cart ride and the first stone puzzle. Lines: runescape.wiki, the quest's
+// transcript (oldid 37098153).
+
+[proc,forgettabletale_cart]
+loc_add(^forgettabletale_keld_cart, keldagrim_train_cart, 1, centrepiece_straight, 100000000);
+
+// The southernmost conductor, by the boarded tunnel.
+[opnpc1,cart_conductor_2409]
+if (%forget_boarding_removed = 1 | (%forget_quest ! ^forgettabletale_story & %forget_quest ! ^forgettabletale_tunnel)) {
+    // No source found: what he says at any other time.
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,neutral>Tickets, tickets, get your tickets here!");
+def_int $option = ~p_choice2("Ask about closed off tunnel.", 1, "Ask any other question.", 2);
+if ($option = 2) {
+    // No source found: what follows.
+    return;
+}
+if (%forget_quest = ^forgettabletale_tunnel) {
+    ~chatplayer("<p,neutral>I really need to go through that tunnel.");
+    ~chatnpc("<p,neutral>I can't help you, sorry.");
+    ~chatplayer("<p,neutral>At least tell me who can, please?");
+    ~chatnpc("<p,neutral>I don't know that either. Don't you have any influential friends in the city?");
+    return;
+}
+~chatplayer("<p,neutral>Excuse me, can you tell me what's behind that boarded up tunnel to the south?");
+~chatnpc("<p,neutral>Why, that part of the mines hasn't been used in a long time. I don't rightly know what you would find behind there.");
+~chatplayer("<p,neutral>I need to go through there. Can you open up the tunnel for me?");
+~chatnpc("<p,neutral>I don't have the authority to do that kind of thing.");
+~chatplayer("<p,neutral>Then who do I talk to? I really need to get in.");
+~chatnpc("<p,neutral>I don't know. Perhaps you have an influential friend?");
+~forgettabletale_set_progress(^forgettabletale_tunnel);
+
+// Jumped to from giantdwarf_companies.rs2 by the director of the player's own company.
+[label,forgettabletale_director]
+~chatnpc("<p,neutral>Hello <displayname>! Have you seen the statue? It looks beautiful! It's a pity it's been overshadowed by the departure of the Red Axe.");
+~chatplayer("<p,neutral>Can you help me with a boarded up tunnel?");
+~chatnpc("<p,neutral>Ah, and what would be lurking behind this particular tunnel?");
+~chatplayer("<p,neutral>I think it leads to something that might be related to the Red Axe.");
+~chatnpc("<p,neutral>The Red Axe!");
+~chatnpc("<p,neutral>This is indeed an important issue. They've gone too far this time. A major company willingly leaving the Consortium has never happened before.");
+~chatplayer("<p,neutral>Can you help me get the boarding removed then?");
+~chatnpc("<p,neutral>Forthwith, <displayname>, forthwith! I'll order the removal at once!");
+%forget_boarding_removed = 1;
+~chatplayer("<p,neutral>Thanks! I'll investigate the tunnel immediately!");
+
+[oploc1,keldagrim_train_cart]
+if (loc_coord ! ^forgettabletale_keld_cart) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%forget_boarding_removed = 0 | %forget_quest >= ^forgettabletale_complete) {
+    mes("That tunnel is inaccessible.");
+    return;
+}
+// Hands empty and no familiar (the walkthrough). No source found: the refusal's words.
+if (inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null | ~lore_has_familiar = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~forgettabletale_ride_fade(^forgettabletale_cave_arrive);
+if (%forget_start_emptied = 0) {
+    ~chatplayer("<p,neutral>I'm deep underground now, but how am I supposed to get across here?");
+}
+
+// STAND-IN: the ride itself, shown as a fade.
+[proc,forgettabletale_ride_fade](coord $to)
+if_openoverlay(fade_to_black);
+p_delay(^forgettabletale_fade_ticks);
+p_telejump($to);
+if_openoverlay(fade_from_black);
+p_delay(^forgettabletale_fade_ticks);
+if_openoverlay(null);
+
+[oploc1,forget_puzzle_entrance]
+~forgettabletale_ride_fade(^forgettabletale_keld_cart_side);
+
+// A player who logs out in the cave is put outside it (the walkthrough). Run at login.
+[proc,forgettabletale_leave_cave]
+if (inzone(0_29_77_0_0, 3_29_77_63_63, coord) = true & %forget_quest < ^forgettabletale_complete) {
+    p_telejump(^forgettabletale_keld_cart_side);
+}
+
+[oploc1,keldagrim_track_junction_card_box]
+if (%forget_start_emptied = 1) {
+    ~mesbox("There is nothing more inside this box.");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    ~mesbox("You see some stones in the box, but you can't carry them.");
+    return;
+}
+inv_add(inv, turnleft_trackjunction_control_card, 1);
+inv_add(inv, turnright_trackjunction_control_card, 1);
+%forget_start_emptied = 1;
+~mesbox("You find a green stone and a yellow stone in the storage box. You wonder what you can use these for...");
+
+[opheld5,turnleft_trackjunction_control_card] ~mesbox("You'd better hang on to this, it looks important.");
+[opheld5,turnright_trackjunction_control_card] ~mesbox("You'd better hang on to this, it looks important.");
+
+[oploc2,forget_train_cart]
+def_int $option = ~p_choice2_header("Yes.", 1, "No.", 2, "Return to Keldagrim?");
+if ($option = 2) {
+    return;
+}
+// The stones are taken back, so the boxes and the machinery start again.
+inv_del(inv, turnleft_trackjunction_control_card, inv_total(inv, turnleft_trackjunction_control_card));
+inv_del(inv, turnright_trackjunction_control_card, inv_total(inv, turnright_trackjunction_control_card));
+%forget_puzzle_var = 0;
+%forget_puzzle_var2 = 0;
+~forgettabletale_ride_fade(^forgettabletale_keld_cart_side);
+
+// The machinery. A switch is 0 empty, 1 green stone (left), 2 yellow stone (right); the stones
+// stay in the backpack and the two counters show how many are still free.
+[oploc1,keldagrim_track_junction_control_box]
+if (inv_total(inv, turnleft_trackjunction_control_card) = 0 & inv_total(inv, turnright_trackjunction_control_card) = 0) {
+    ~mesbox("You look at the strange machinery and feel as if you're missing something... perhaps something to put into those strange holes in the stone slab?");
+}
+~forgettabletale_count_stones;
+if_openmain(forget_traintrack_puzzle1);
+
+[if_button1,forget_traintrack_puzzle1:1button_alr] ~forgettabletale_switch(1);
+[if_button1,forget_traintrack_puzzle1:1button_blr] ~forgettabletale_switch(2);
+[if_button1,forget_traintrack_puzzle1:1button_clr] ~forgettabletale_switch(3);
+[if_button1,forget_traintrack_puzzle1:1button_dlr] ~forgettabletale_switch(4);
+[if_button1,forget_traintrack_puzzle1:1button_elr] ~forgettabletale_switch(5);
+[if_button1,forget_traintrack_puzzle1:1button_flr] ~forgettabletale_switch(6);
+[if_button1,forget_traintrack_puzzle1:1button_glr] ~forgettabletale_switch(7);
+[if_button1,forget_traintrack_puzzle1:1button_hlr] ~forgettabletale_switch(8);
+
+[proc,forgettabletale_get_switch](int $switch)(int)
+switch_int ($switch) {
+    case 1 : return(%forget_if1);
+    case 2 : return(%forget_if2);
+    case 3 : return(%forget_if3);
+    case 4 : return(%forget_if4);
+    case 5 : return(%forget_if5);
+    case 6 : return(%forget_if6);
+    case 7 : return(%forget_if7);
+    case default : return(%forget_if8);
+}
+
+[proc,forgettabletale_set_switch](int $switch, int $value)
+switch_int ($switch) {
+    case 1 : %forget_if1 = $value;
+    case 2 : %forget_if2 = $value;
+    case 3 : %forget_if3 = $value;
+    case 4 : %forget_if4 = $value;
+    case 5 : %forget_if5 = $value;
+    case 6 : %forget_if6 = $value;
+    case 7 : %forget_if7 = $value;
+    case default : %forget_if8 = $value;
+}
+
+[proc,forgettabletale_placed](int $value)(int)
+def_int $switch = 1;
+def_int $count = 0;
+while ($switch <= 8) {
+    if (~forgettabletale_get_switch($switch) = $value) {
+        $count = calc($count + 1);
+    }
+    $switch = calc($switch + 1);
+}
+return($count);
+
+[proc,forgettabletale_free](int $value)(int)
+def_obj $stone = turnleft_trackjunction_control_card;
+if ($value = 2) {
+    $stone = turnright_trackjunction_control_card;
+}
+return(max(0, calc(inv_total(inv, $stone) - ~forgettabletale_placed($value))));
+
+[proc,forgettabletale_count_stones]
+%forget_num_left = ~forgettabletale_free(1);
+%forget_num_right = ~forgettabletale_free(2);
+
+// Empty, green, yellow, empty; a colour with no stone free is passed over.
+[proc,forgettabletale_switch](int $switch)
+def_int $value = ~forgettabletale_get_switch($switch);
+def_int $next = 0;
+if ($value = 0 & ~forgettabletale_free(1) > 0) {
+    $next = 1;
+} else if ($value < 2 & ~forgettabletale_free(2) > 0) {
+    $next = 2;
+}
+~forgettabletale_set_switch($switch, $next);
+~forgettabletale_count_stones;
+
+// Where each junction of the first room leads, read off the interface's track and the
+// walkthrough's three solutions. 1-8 are junctions; 10 and 11 the two blue boxes, 12 the red
+// cross, 13 a dead end.
+[proc,forgettabletale_junction](int $switch, int $value)(int)
+switch_int (calc($switch * 10 + $value)) {
+    case 11 : return(2);
+    case 12 : return(3);
+    case 21 : return(4);
+    case 22 : return(5);
+    case 31 : return(10);
+    case 32 : return(6);
+    case 42 : return(11);
+    case 51 : return(11);
+    case 61 : return(7);
+    case 71 : return(12);
+    case 72 : return(8);
+    case default : return(13);
+}
+
+[oploc1,forget_train_cart]
+def_int $at = 1;
+def_int $value = 0;
+while ($at <= 8) {
+    $value = ~forgettabletale_get_switch($at);
+    if ($value = 0) {
+        ~forgettabletale_ride_fade(coord);
+        ~chatplayer("<p,neutral>This junction is blocked. I'd better go back to the start and find some way to make it go left or right.");
+        return;
+    }
+    $at = ~forgettabletale_junction($at, $value);
+}
+~forgettabletale_ride_fade(coord);
+switch_int ($at) {
+    case 10 : ~forgettabletale_first_box;
+    case 11 : ~forgettabletale_second_box;
+    // The second room is the next part.
+    case 12 : if (%forget_quest < ^forgettabletale_room2) ~forgettabletale_set_progress(^forgettabletale_room2);
+    case default : ~chatplayer("<p,neutral>I've come to a dead end. I'd better get back to the start.");
+}
+
+// The boxes at the two checkpoints are not in the map: they are searched on arrival.
+[proc,forgettabletale_first_box]
+if (%forget_box1_emptied = 0) {
+    if (inv_total(inv, turnleft_trackjunction_control_card) = 0 & inv_freespace(inv) = 0) {
+        ~mesbox("You see some stones in the box, but you can't carry them.");
+    } else {
+        inv_add(inv, turnleft_trackjunction_control_card, 1);
+        %forget_box1_emptied = 1;
+        ~mesbox("You search the box and find another stone with a green marking on it. Perhaps you should take the cart back to the start and see what you can do with it?");
+    }
+}
+~mesbox("You take the cart back to the start point.");
+
+[proc,forgettabletale_second_box]
+if (%forget_box2_emptied = 0) {
+    if (inv_total(inv, turnright_trackjunction_control_card) = 0 & inv_freespace(inv) = 0) {
+        ~mesbox("You see some stones in the box, but you can't carry them.");
+    } else {
+        inv_add(inv, turnright_trackjunction_control_card, 1);
+        %forget_box2_emptied = 1;
+        ~mesbox("You search the box and find another stone with a yellow marking on it.");
+    }
+}
+~mesbox("You take the cart back to the start point.");
