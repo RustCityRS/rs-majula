@@ -101,32 +101,23 @@ fn talk_near(
         settle(engine, client, 2);
         talk_to(client, nid);
         // A short look first: a talk that never starts must not idle the client out. The
-        // first box's lines are kept for what the talk said.
-        let mut first: Vec<String> = Vec::new();
-        let mut chat: Vec<String> = Vec::new();
-        for _ in 0..10 {
+        // packets stay unread, so converse sees a first box's options.
+        let pid = client.pid;
+        let opened = (0..10).any(|_| {
             engine.tick();
-            let packets = client.packets();
-            first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
-            chat.extend(
-                HarnessClient::game_messages(&packets)
-                    .into_iter()
-                    .map(|(_, m)| m),
-            );
-            if !first.is_empty() {
-                break;
-            }
+            let player = engine.harness_player(pid).unwrap();
+            CHAT_IFACES.iter().any(|i| player.is_interface_open(*i))
+        });
+        if opened {
+            let talk = converse(engine, client, choices, 300);
+            assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+            return talk;
         }
         last = Conversation::default();
-        last.messages = chat;
-        if !first.is_empty() {
-            let more = converse(engine, client, choices, 300);
-            assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
-            first.extend(more.texts);
-            last.texts = first;
-            last.messages.extend(more.messages);
-            return last;
-        }
+        last.messages = HarnessClient::game_messages(&client.packets())
+            .into_iter()
+            .map(|(_, m)| m)
+            .collect();
     }
     panic!("{npc} was never reached: {:?}", last.messages);
 }
@@ -176,6 +167,11 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
 }
 
 
+
+/// The chat and choice boxes a talk opens.
+const CHAT_IFACES: &[u16] = &[
+    64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244, 519,
+];
 
 const BACKPACK: i32 = 149 << 16;
 const QUEST_MASK: i32 = 0x7f;
@@ -877,7 +873,7 @@ fn bolts_melt_the_ice_and_clear_the_smoke() {
         assert!(flag(engine, &client, "enakh_multivarbits", 1), "ice room");
         assert_eq!(held(engine, &client, "chaosrune"), 99);
         assert!(!flag(engine, &client, "enakh_multivarbits", 2));
-        cast(engine, &mut client, "enakh_dummy_furnace_multinpc", "magic:sb8", &["airrune", "chaosrune"]);
+        cast(engine, &mut client, "enakh_dummy_furnace_multinpc", "magic:sb8", &["firerune", "airrune", "chaosrune"]);
         assert!(flag(engine, &client, "enakh_multivarbits", 2), "smoke room");
         assert_eq!(held(engine, &client, "chaosrune"), 99);
         no_errors(engine);

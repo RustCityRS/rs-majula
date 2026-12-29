@@ -276,12 +276,13 @@ if(~enakh_insects_bite = true) {
 
 [zoneexit,1_48_145_40_24] clearsofttimer(enakh_dark_insects);
 
+// A soft timer runs unprotected, so the hit is queued.
 [softtimer,enakh_dark_insects]
 if(inzone(1_48_145_40_24, 1_48_145_47_31, coord) = false | ~enakh_insects_bite = false) {
     clearsofttimer(enakh_dark_insects);
     return;
 }
-~damage_self(10);
+queue(damage_player, 0, 10);
 
 [proc,enakh_insects_bite]()(boolean)
 if(~enakh_at_puzzles = false | %enakh_shadow_room = 1) {
