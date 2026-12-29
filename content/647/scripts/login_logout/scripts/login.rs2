@@ -38,6 +38,7 @@ if (%life_points < 1 | %life_points > $hp_max) {
 softtimer(music_end, 1);
 ~music_unlock_automatic;
 ~thieving_stall_timers_login;
+~motwl_relog_room;
 ~motwl_slide_arm;
 // random event timer
 settimer(general_macro_events, 500);
