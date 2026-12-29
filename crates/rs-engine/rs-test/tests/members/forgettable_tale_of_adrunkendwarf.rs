@@ -593,7 +593,7 @@ fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conve
 }
 
 fn loc_id(engine: &Engine, loc: &str) -> i32 {
-    engine.cache.locs.get_by_debugname(loc).unwrap().id as i32
+    engine.cache.locs.get_by_debugname(loc).unwrap().id.int()
 }
 
 fn use_on(
@@ -607,7 +607,7 @@ fn use_on(
     let obj = engine.cache.objs.get_by_debugname(obj).unwrap().id;
     let loc = loc_id(engine, loc);
     let mut p = ClientPacket::new();
-    p.p2_alt2(obj as i32)
+    p.p2_alt2(obj.int())
         .p2_alt2(slot as i32)
         .p2(z as i32)
         .p4_alt2(BACKPACK)
