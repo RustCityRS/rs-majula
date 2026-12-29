@@ -600,12 +600,30 @@ fn talk(
     t
 }
 
-/// Open on a door of the platform, from the tile on one side of it to the other.
-fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16)) {
-    let was = coord(engine, client);
-    op_loc(engine, client, 1, "slug2_village_poordoor", at, &[]);
-    settle(engine, client, 8);
-    assert_ne!(coord(engine, client).0, was.0, "through the door at {at:?}");
+/// Open on a door of the platform (each is its tile's west wall): from one side to the other.
+fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
+    let t = op_loc(engine, client, 1, "slug2_village_poordoor", at, &[]);
+    settle(engine, client, 20);
+    let want = if inwards { (at.0 - 1, at.1) } else { at };
+    let now = coord(engine, client);
+    assert_eq!(
+        now, want,
+        "through the door at {at:?}, said {:?}",
+        t.messages
+    );
+}
+
+/// The quest's stage after that talk or op.
+fn at_stage(engine: &Engine, client: &HarnessClient, want: i32, t: &Conversation) {
+    let got = var(engine, client, "seaslugquest");
+    let (at, level) = (coord(engine, client), level_of(engine, client));
+    let kennith = npcs(engine, "kennith");
+    assert!(
+        got == want,
+        "stage {got}, not {want}: at {at:?} level {level}, kennith {kennith:?}, said {:?} {:?}",
+        t.texts,
+        t.messages
+    );
 }
 
 /// Take on a ground obj, walking to it.
@@ -657,10 +675,10 @@ fn the_whole_quest_plays_through() {
 
         // Up to Kennith: no torch is needed yet.
         climb(engine, &mut client, "seaslug_ladder", 1);
-        open_door(engine, &mut client, KENNITH_DOOR);
-        talk(engine, &mut client, "kennith", &[]);
-        assert_eq!(stage(engine, &client), SPOKEN_KENNITH);
-        open_door(engine, &mut client, KENNITH_DOOR);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk(engine, &mut client, "kennith", &[]);
+        at_stage(engine, &client, SPOKEN_KENNITH, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
         climb(engine, &mut client, "seaslug_ladder_top", 0);
 
         // Holgart rows to Kent's island and back.
@@ -675,11 +693,11 @@ fn the_whole_quest_plays_through() {
         assert_eq!(coord(engine, &client), PLATFORM);
 
         // Bailey's torch, the glass and the sticks.
-        open_door(engine, &mut client, BAILEY_DOOR);
+        open_door(engine, &mut client, BAILEY_DOOR, true);
         talk(engine, &mut client, "bailey", &[]);
         assert_eq!(held(engine, &client, "torch_unlit"), 1);
         take(engine, &mut client, "broken_glass", GLASS);
-        open_door(engine, &mut client, BAILEY_DOOR);
+        open_door(engine, &mut client, BAILEY_DOOR, false);
         take(engine, &mut client, "damp_sticks", STICKS);
         use_on(engine, &mut client, "broken_glass", "damp_sticks");
         assert_eq!(held(engine, &client, "dry_sticks"), 1);
@@ -695,22 +713,22 @@ fn the_whole_quest_plays_through() {
 
         // Kennith refuses; the loose wall; he asks how to get down.
         climb(engine, &mut client, "seaslug_ladder", 1);
-        open_door(engine, &mut client, KENNITH_DOOR);
-        talk(engine, &mut client, "kennith", &[]);
-        assert_eq!(stage(engine, &client), KENNITH_NEEDS_ESCAPE);
-        open_door(engine, &mut client, KENNITH_DOOR);
-        op_loc(engine, &mut client, 1, "slug_breakable_panel", PANEL, &[]);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk(engine, &mut client, "kennith", &[]);
+        at_stage(engine, &client, KENNITH_NEEDS_ESCAPE, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
+        let t = op_loc(engine, &mut client, 1, "slug_breakable_panel", PANEL, &[]);
         settle(engine, &mut client, 30);
-        assert_eq!(stage(engine, &client), PANEL_OPENED);
-        open_door(engine, &mut client, KENNITH_DOOR);
-        talk(engine, &mut client, "kennith", &[]);
-        assert_eq!(stage(engine, &client), NEED_KENNITH_PATH);
-        open_door(engine, &mut client, KENNITH_DOOR);
+        at_stage(engine, &client, PANEL_OPENED, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk(engine, &mut client, "kennith", &[]);
+        at_stage(engine, &client, NEED_KENNITH_PATH, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
 
         walk(engine, &mut client, (CRANE.0, CRANE.1 + 3));
-        op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
+        let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
         settle(engine, &mut client, 20);
-        assert_eq!(stage(engine, &client), SAVED_KENNITH);
+        at_stage(engine, &client, SAVED_KENNITH, &t);
 
         climb(engine, &mut client, "seaslug_ladder_top", 0);
         talk(engine, &mut client, "slug2_holgart_jeb", &[]);
