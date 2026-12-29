@@ -253,6 +253,12 @@ fn set_signatures(engine: &mut Engine, client: &HarnessClient, n: i32) {
     );
 }
 
+fn slot_is_empty(engine: &mut Engine, client: &HarnessClient, slot: u16) -> bool {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let p = engine.harness_player(client.pid).unwrap();
+    p.invs.get(&inv).unwrap().get(slot).is_none()
+}
+
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, n: u32) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let id = obj_type(engine, obj);
@@ -1799,7 +1805,11 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         chat(engine, c, "ahoy_ghost_innkeeper", &JOB);
         chat(engine, c, "ahoy_robin", &["Talk about something else."]);
         supply(engine, c, "oak_longbow", 1);
-        supply(engine, c, "coins", 5000);
+        // Coins stack: one slot holds them all.
+        let free = (0..28u16)
+            .find(|&i| slot_is_empty(engine, c, i))
+            .expect("a slot for coins");
+        give(engine, c, free, "coins", 5000);
         let draw = com("ahoy_runedraw:runedraw_btn_draw");
         let hold = com("ahoy_runedraw:runedraw_btn_hold");
         for _ in 0..150 {
