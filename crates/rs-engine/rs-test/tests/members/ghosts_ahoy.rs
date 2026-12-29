@@ -1579,3 +1579,478 @@ fn the_old_man_asks_about_the_boat_the_crone_gave() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+// ---- The whole quest, start to reward, through real triggers ----
+// Only supplies are given and the player is moved between places; no quest var is set.
+
+fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let want = obj_type(engine, obj);
+    let pack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28u16)
+        .find(|&i| pack.get(i).is_some_and(|o| o.obj == want))
+        .unwrap_or_else(|| panic!("no {obj} in the pack"))
+}
+
+/// Puts `n` separate copies of `obj` into the first free slots.
+fn supply(engine: &mut Engine, client: &HarnessClient, obj: &str, n: u16) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    for _ in 0..n {
+        let pack = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .invs
+            .get(&inv)
+            .unwrap();
+        let slot = (0..28u16)
+            .find(|&i| pack.get(i).is_none())
+            .expect("a free slot");
+        give(engine, client, slot, obj, 1);
+    }
+    for _ in 0..2 {
+        engine.tick();
+    }
+}
+
+fn wear(engine: &mut Engine, client: &mut HarnessClient, slot: u16, obj: &str) {
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let id = obj_type(engine, obj);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .set(slot, id, 1);
+    settle(engine, client, 2);
+}
+
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) {
+    let (a, b) = (
+        slot_of(engine, client, used),
+        slot_of(engine, client, target),
+    );
+    let (x, y) = (obj_type(engine, used), obj_type(engine, target));
+    client.if_button_t(
+        rs_test::names::BACKPACK,
+        a,
+        x,
+        rs_test::names::BACKPACK,
+        b,
+        y,
+    );
+}
+
+fn use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+) {
+    let slot = slot_of(engine, client, obj);
+    let (id, held) = (loc_type(engine, loc), obj_type(engine, obj));
+    client.op_loc_t(x, z, id, rs_test::names::BACKPACK, slot, held);
+}
+
+/// Stands beside a spawned npc, talks and answers.
+fn chat(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> (Vec<String>, Vec<String>) {
+    let (nid, at) = beside(engine, npc);
+    stand(engine, client, 0, at);
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 160);
+    (talk.texts, talk.messages)
+}
+
+#[test]
+fn the_whole_quest_from_velorina_to_the_reward() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        const PRAYER: usize = 5;
+        const QP: u16 = 101;
+        let (mut client, _) = player(engine, "ahoy_velorina", true, 0, &[]);
+        let c = &mut client;
+        wear(engine, c, 2, "amulet_of_ghostspeak");
+
+        // Start, the refusal, and the crone's name.
+        chat(engine, c, "ahoy_velorina", &ACCEPT_PATH);
+        c.if_button(1, (178 << 16) | 73, 0xFFFF, TypeId::NULL);
+        converse(engine, c, &[], 30);
+        assert_eq!(questvar(engine, c), 1, "started");
+        chat(engine, c, "ahoy_necrovarus", &[]);
+        assert_eq!(questvar(engine, c), 2, "refused");
+        chat(engine, c, "ahoy_velorina", &[]);
+        assert_eq!(questvar(engine, c), 3, "told of the crone");
+        chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
+
+        // Nettle tea.
+        wear(engine, c, 9, "leather_gloves");
+        stand(engine, c, 0, (3590, 3481));
+        use_loc(engine, c, "nettles", 3591, 3481);
+        supply(engine, c, "bowl_water", 1);
+        use_on(engine, c, "nettles_picked", "bowl_water");
+        settle(engine, c, 4);
+        stand(engine, c, 0, (3676, 3466));
+        for _ in 0..30 {
+            if held(engine, c, "bowl_nettletea") == 1 {
+                break;
+            }
+            use_on_loc(engine, c, "bowl_nettlewater", "ahoy_range", (3676, 3467));
+            converse(engine, c, &[], 20);
+        }
+        assert_eq!(held(engine, c, "bowl_nettletea"), 1, "tea");
+        chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
+        assert_eq!(held(engine, c, "chinacup_empty"), 1, "her cup");
+        use_on(engine, c, "bowl_nettletea", "chinacup_empty");
+        settle(engine, c, 4);
+        supply(engine, c, "bucket_milk", 1);
+        use_on(engine, c, "bucket_milk", "chinacup_of_nettletea");
+        settle(engine, c, 4);
+        chat(
+            engine,
+            c,
+            "old_crone",
+            &[
+                "I'm here about Necrovarus.",
+                "You are doing so much for me - is there anything I can do for you?",
+                "I'll go and search for those items you need.",
+            ],
+        );
+        assert_eq!(questvar(engine, c), CRONE_REMEMBERS, "she remembers");
+        assert_eq!(held(engine, c, "ahoy_toy_boat"), 1, "the toy boat");
+
+        // The petition form.
+        chat(engine, c, "protester_ghostspeak_multi", &[THE_PETITION]);
+        assert_eq!(held(engine, c, "ahoy_petition"), 1, "the form");
+
+        // The bedsheet to Robin, then the signed bow and the manual.
+        const JOB: [&str; 2] = ["Do you have any jobs I can do?", "Yes, I'd be delighted."];
+        chat(
+            engine,
+            c,
+            "ahoy_akharanu_multi",
+            &["Okay, wait here - I'll get you your bow."],
+        );
+        chat(engine, c, "ahoy_ghost_innkeeper", &JOB);
+        chat(engine, c, "ahoy_robin", &["Talk about something else."]);
+        supply(engine, c, "oak_longbow", 1);
+        supply(engine, c, "coins", 5000);
+        let draw = com("ahoy_runedraw:runedraw_btn_draw");
+        let hold = com("ahoy_runedraw:runedraw_btn_hold");
+        for _ in 0..150 {
+            if wins(engine, c) == 4 {
+                break;
+            }
+            chat(engine, c, "ahoy_robin", &[GAME]);
+            for _ in 0..12 {
+                if !drawing(engine, c) {
+                    break;
+                }
+                c.if_button(1, draw, 0xFFFF, TypeId::NULL);
+                settle(engine, c, 3);
+                c.if_button(1, hold, 0xFFFF, TypeId::NULL);
+                settle(engine, c, 3);
+            }
+        }
+        assert_eq!(wins(engine, c), 4, "beaten at Rune-Draw");
+        chat(engine, c, "ahoy_robin", &[]);
+        assert_eq!(held(engine, c, "oak_longbow_signed"), 1, "signed");
+        chat(engine, c, "ahoy_akharanu_multi", &[]);
+        assert_eq!(held(engine, c, "ahoy_translation_manual"), 1, "the manual");
+
+        // Ectoplasm on a second sheet.
+        if held(engine, c, "ahoy_bedsheet") == 0 {
+            chat(engine, c, "ahoy_ghost_innkeeper", &JOB);
+        }
+        supply(engine, c, "bucket_empty", 1);
+        stand(engine, c, 0, (3683, 9888));
+        use_on_loc(
+            engine,
+            c,
+            "bucket_empty",
+            "ahoy_new_green_floor",
+            (3682, 9888),
+        );
+        settle(engine, c, 6);
+        use_on(engine, c, "bucket_ectoplasm", "ahoy_bedsheet");
+        settle(engine, c, 4);
+        assert_eq!(held(engine, c, "ahoy_bedsheetgreen"), 1, "green sheet");
+
+        // Ecto-tokens: five bones ground, five buckets of slime, five worships.
+        supply(engine, c, "dragon_bones", 5);
+        supply(engine, c, "pot_empty", 5);
+        supply(engine, c, "bucket_empty", 4);
+        for _ in 0..5 {
+            if held(engine, c, "bucket_ectoplasm") == 5 {
+                break;
+            }
+            use_on_loc(
+                engine,
+                c,
+                "bucket_empty",
+                "ahoy_new_green_floor",
+                (3682, 9888),
+            );
+            settle(engine, c, 6);
+        }
+        stand(engine, c, 1, (3660, 3524));
+        for _ in 0..5 {
+            use_loc(engine, c, "ahoy_grinder_loader", 3660, 3525);
+            settle(engine, c, 20);
+        }
+        assert_eq!(held(engine, c, "pot_bonemeal_dragon"), 5, "ground");
+        stand(engine, c, 0, (3659, 3517));
+        for _ in 0..5 {
+            use_loc(engine, c, "ahoy_ectofuntus", 3658, 3518);
+        }
+        let want = npc_id(engine, "ahoy_disciple");
+        let (disciple, at) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0)
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()),
+                )
+            })
+            .expect("a disciple");
+        stand(engine, c, 0, (at.0 + 1, at.1));
+        c.op_npc(3, disciple);
+        converse(engine, c, &[], 30);
+        assert_eq!(held(engine, c, "ectotoken"), 25, "tokens");
+
+        // Ten signatures in the sheet.
+        let sheet = obj_type(engine, "ahoy_bedsheetgreen");
+        let slot = slot_of(engine, c, "ahoy_bedsheetgreen");
+        c.if_button(2, rs_test::names::BACKPACK, slot, sheet);
+        settle(engine, c, 3);
+        for attempt in 0..90 {
+            if signatures(engine, c) == 10 {
+                break;
+            }
+            let (nid, at) = villager(engine, attempt % 3);
+            stand(engine, c, 0, (at.0 + 1, at.1));
+            talk_to(c, nid);
+            converse(engine, c, &["Okay, if you insist."], 80);
+        }
+        assert_eq!(signatures(engine, c), 10, "signatures");
+        c.if_button(2, rs_test::names::BACKPACK, slot, sheet);
+        settle(engine, c, 3);
+
+        // Necrovarus burns it and drops the key.
+        chat(engine, c, "ahoy_necrovarus", &[]);
+        assert_eq!(held(engine, c, "ashes"), 1, "burnt");
+        let key = obj_type(engine, "ahoy_bone_key");
+        let me = engine.harness_player(c.pid).unwrap().uid.username37();
+        let (x, z, y) = (3654..=3666u16)
+            .flat_map(|x| (3510..=3522u16).flat_map(move |z| [(x, z, 0u8), (x, z, 1)]))
+            .find(|&(x, z, y)| engine.zones.find_obj(x, y, z, key, Some(me)).is_some())
+            .expect("a bone key");
+        stand(engine, c, y, (x, z));
+        c.op_obj(3, x, z, key);
+        settle(engine, c, 4);
+        assert_eq!(held(engine, c, "ahoy_bone_key"), 1, "picked up");
+
+        // The temple door and the coffin.
+        stand(engine, c, 1, (3655, 3514));
+        use_on_loc(
+            engine,
+            c,
+            "ahoy_bone_key",
+            "ahoy_harbour_door",
+            (3656, 3514),
+        );
+        settle(engine, c, 8);
+        stand(engine, c, 1, (3658, 3514));
+        use_loc(engine, c, "ahoy_coffin", 3659, 3513);
+        use_loc(engine, c, "ahoy_coffin_open", 3659, 3513);
+        converse(engine, c, &[], 30);
+        assert_eq!(held(engine, c, "ahoy_robes_of_necrovarus"), 1, "robes");
+
+        // The ship: the flag, its colours, the key, the three scraps.
+        for obj in ["ashes", "ahoy_bone_key"] {
+            if held(engine, c, obj) > 0 {
+                let slot = slot_of(engine, c, obj);
+                let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+                engine
+                    .harness_player_mut(c.pid)
+                    .unwrap()
+                    .invs
+                    .get_mut(&inv)
+                    .unwrap()
+                    .delete(slot);
+            }
+        }
+        for obj in ["silk", "needle", "thread"] {
+            supply(engine, c, obj, 1);
+        }
+        use_on(engine, c, "silk", "ahoy_toy_boat");
+        settle(engine, c, 6);
+        assert_eq!(held(engine, c, "ahoy_toy_boat_repaired"), 1, "flag sewn");
+
+        stand(engine, c, 1, (3614, 3541));
+        use_loc(engine, c, "ahoy_ghostship_ladder", 3615, 3541);
+        let mut colours: [Option<String>; 3] = [None, None, None];
+        for _ in 0..60 {
+            for m in use_loc(engine, c, "ahoy_mast", 3619, 3543) {
+                for (i, part) in ["top", "bottom", "skull"].iter().enumerate() {
+                    let head = format!("The {part} of the flag at the top of the mast is ");
+                    if let Some(rest) = m.strip_prefix(&head) {
+                        colours[i] = Some(rest.trim_end_matches('.').to_string());
+                    }
+                }
+            }
+            if colours.iter().all(Option::is_some) {
+                break;
+            }
+        }
+        for (i, part) in ["Top", "Bottom", "Skull"].iter().enumerate() {
+            let colour = colours[i].clone().expect("every part seen from the mast");
+            let dye = format!("{colour}dye");
+            supply(engine, c, &dye, 1);
+            use_on(engine, c, &dye, "ahoy_toy_boat_repaired");
+            converse(engine, c, &[part], 20);
+        }
+
+        stand_on_the_wreck(engine, c, 32, 24);
+        let nid = npc_nid(engine, "ahoy_oldman");
+        talk_to(c, nid);
+        converse(engine, c, &["Is this your toy boat?"], 120);
+        assert_eq!(held(engine, c, "ahoy_chest_key"), 1, "chest key");
+        use_on_loc(
+            engine,
+            c,
+            "ahoy_chest_key",
+            "ahoy_chest_locked",
+            (WRECK_X + 35, WRECK_Z + 25),
+        );
+        settle(engine, c, 10);
+        assert_eq!(held(engine, c, "ahoy_map_scrap_1"), 1, "first scrap");
+
+        stand(engine, c, 1, (WRECK_X + 21, WRECK_Z + 25));
+        use_loc(
+            engine,
+            c,
+            "ahoy_gangplank_shipwreck_on",
+            WRECK_X + 21,
+            WRECK_Z + 26,
+        );
+        let jump = |engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)| {
+            for _ in 0..40 {
+                use_loc(
+                    engine,
+                    client,
+                    "ahoy_rock_invisible",
+                    WRECK_X + x,
+                    WRECK_Z + z,
+                );
+                let p = engine.harness_player_mut(client.pid).unwrap();
+                p.stats.levels[3] = p.stats.base_levels[3];
+                let at = p.pathing.coord;
+                if (at.x(), at.z()) == (WRECK_X + x, WRECK_Z + z) {
+                    return;
+                }
+            }
+            panic!("never reached the rock ({x}, {z})");
+        };
+        for rock in [(20, 30), (18, 30), (13, 32), (11, 36), (13, 41), (17, 44)] {
+            jump(engine, c, rock);
+        }
+        use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 22, WRECK_Z + 44);
+        use_loc(engine, c, "ahoy_chest_open", WRECK_X + 22, WRECK_Z + 44);
+        assert_eq!(held(engine, c, "ahoy_map_scrap_2"), 1, "second scrap");
+        for rock in [(15, 44), (13, 39), (11, 34), (15, 32), (20, 30)] {
+            jump(engine, c, rock);
+        }
+        use_loc(
+            engine,
+            c,
+            "ahoy_gangplank_shipwreck_off",
+            WRECK_X + 21,
+            WRECK_Z + 27,
+        );
+
+        // The lobster's chest.
+        let p = engine.harness_player_mut(c.pid).unwrap();
+        for stat in 0..4 {
+            p.stats.base_levels[stat] = 99;
+            p.stats.levels[stat] = 99;
+        }
+        wear(engine, c, 3, "rune_scimitar");
+        stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
+        use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
+        let lobster = npc_id(engine, "giant_lobster");
+        for _ in 0..20 {
+            let Some(nid) = engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .find(|n| n.npc.uid.id() == lobster)
+                .map(|n| n.npc.uid.nid())
+            else {
+                break;
+            };
+            c.op_npc(2, nid);
+            settle(engine, c, 20);
+        }
+        stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
+        use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
+        use_loc(engine, c, "ahoy_chest_open", WRECK_X + 34, WRECK_Z + 22);
+        assert_eq!(held(engine, c, "ahoy_map_scrap_3"), 1, "third scrap");
+        use_on(engine, c, "ahoy_map_scrap_1", "ahoy_map_scrap_2");
+        settle(engine, c, 4);
+        assert_eq!(held(engine, c, "ahoy_map_complete"), 1, "the map");
+
+        // Dragontooth Island and back.
+        supply(engine, c, "spade", 1);
+        stand(engine, c, 0, (PORT_CAPTAIN.0, PORT_CAPTAIN.1 - 1));
+        let nid = captain_at(engine, PORT_CAPTAIN);
+        c.op_npc(3, nid);
+        settle(engine, c, 15);
+        assert!(near(engine, c, ISLAND_CAPTAIN, 3), "on the island");
+        stand(engine, c, 0, BOOK_TILE);
+        let spade = obj_type(engine, "spade");
+        let slot = slot_of(engine, c, "spade");
+        c.if_button(1, rs_test::names::BACKPACK, slot, spade);
+        settle(engine, c, 8);
+        assert_eq!(held(engine, c, "ahoy_book_of_haricanto"), 1, "the book");
+        stand(engine, c, 0, (ISLAND_CAPTAIN.0, ISLAND_CAPTAIN.1 - 1));
+        let nid = captain_at(engine, ISLAND_CAPTAIN);
+        c.op_npc(3, nid);
+        settle(engine, c, 15);
+
+        // The enchantment, the command, the reward.
+        chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
+        assert_eq!(questvar(engine, c), 5, "amulet enchanted");
+        chat(
+            engine,
+            c,
+            "ahoy_necrovarus",
+            &["Let any ghost who so wishes"],
+        );
+        assert_eq!(questvar(engine, c), 6, "commanded");
+        let xp = engine.harness_player(c.pid).unwrap().stats.xp[PRAYER];
+        chat(engine, c, "ahoy_velorina", &[]);
+        settle(engine, c, 10);
+        assert_eq!(questvar(engine, c), 8, "complete");
+        assert_eq!(held(engine, c, "ectophial"), 1);
+        let p = engine.harness_player(c.pid).unwrap();
+        assert_eq!(p.stats.xp[PRAYER] - xp, 24_000);
+        assert_eq!(p.vars.get(QP).as_int(), 5, "quest points");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
