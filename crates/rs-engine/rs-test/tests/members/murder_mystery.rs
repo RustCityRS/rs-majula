@@ -522,6 +522,12 @@ fn speak(
             .unwrap_or_else(|| panic!("{npc} is spawned on level {level}"));
         talk_to(client, nid);
         last = converse(engine, client, choices, 300);
+        println!(
+            "  said {:?} {:?}; still in {}",
+            last.texts,
+            last.messages,
+            engine.harness_player(client.pid).is_some()
+        );
         assert!(last.unanswered.is_none(), "{:?}", last.unanswered);
         if !last.texts.is_empty() {
             return last;
