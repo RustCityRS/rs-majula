@@ -747,3 +747,189 @@ fn every_charge_of_the_crystal_bow_and_shield_is_wielded() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+// After the quest: Islwyn's shop, Ilfeen and her book, and the elves' two clearings.
+
+const ILFEEN: (u16, u16) = (2291, 3137);
+const MET_BITS: i32 = 0;
+
+fn give_n(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
+    let o = obj(engine, name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+fn done(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, true);
+    set_varp(engine, &client, "varplayer_402", COMPLETE);
+    set_varp(engine, &client, "roving_elves_bits", MET_BITS);
+    empty_pack(engine, &client);
+    client
+}
+
+fn ilfeen(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    talk(engine, client, "glo3_ilfeen_multi_roving", ILFEEN, choices)
+}
+
+#[test]
+fn islwyn_sells_new_bows_and_shields() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = done(engine, "rove_shop");
+        give_n(engine, &client, 0, "coins", 1_000_000);
+        let t = islwyn(
+            engine,
+            &mut client,
+            &["One of your bows, please.", "Pay 900,000 coins?"],
+        );
+        for line in [
+            "Ah, good to see you back. Are you after another bow or one of my shields?",
+            "They're 900,000 coins each for new ones.",
+            "You hand over 900,000 coins and get a crystal bow in return.",
+        ] {
+            assert!(t.said(line), "{line:?}: {:?}", t.texts);
+        }
+        assert_eq!(held(engine, &client, "roving_crystal_bow_new"), 1);
+        assert_eq!(held(engine, &client, "coins"), 100_000);
+
+        let t = islwyn(
+            engine,
+            &mut client,
+            &["I'd like to buy a shield.", "Pay 750,000 coins?"],
+        );
+        assert!(
+            t.said("Well sorry, but I can't let it go for anything less."),
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(held(engine, &client, "roving_crystal_shield_new"), 0);
+        assert_eq!(held(engine, &client, "coins"), 100_000);
+
+        let t = islwyn(engine, &mut client, &["No, I'm just passing by."]);
+        assert!(t.said("As well as can be expected."), "{:?}", t.texts);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn ilfeen_gives_the_crystal_book_which_reads() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = done(engine, "rove_book");
+        let t = ilfeen(engine, &mut client, &["Crystal singing book."]);
+        for line in [
+            "He told me that he'd given you some crystal equipment.",
+            "Ilfeen hands you a book.",
+            "Goodbye, Ilfeen.",
+        ] {
+            assert!(t.said(line), "{line:?}: {:?}", t.texts);
+        }
+        assert_eq!(held(engine, &client, "roving_crystal_book"), 1);
+        let t = ilfeen(engine, &mut client, &["Nothing, thanks."]);
+        assert!(
+            t.said("Are you still offering to chant seeds?"),
+            "{:?}",
+            t.texts
+        );
+
+        engine.harness_close_modal(client.pid);
+        settle(engine, &mut client, 3);
+        let book = obj(engine, "roving_crystal_book");
+        client.if_button(1, BACKPACK, 0, book);
+        let mut packets = Vec::new();
+        for _ in 0..3 {
+            engine.tick();
+            packets.extend(client.packets());
+        }
+        let text = settexts(&packets)
+            .into_iter()
+            .map(|(_, t)| t)
+            .collect::<Vec<_>>()
+            .join(" ");
+        assert!(text.contains("Crystal of seren"), "{text}");
+        assert!(text.contains("Chapter 1:"), "{text}");
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn ilfeen_enchants_seeds_at_a_falling_price() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = done(engine, "rove_chant");
+        give_n(engine, &client, 0, "coins", 2_000_000);
+        give(engine, &client, 1, "crystal_seed_old");
+        let t = ilfeen(
+            engine,
+            &mut client,
+            &["Enchant something.", "Crystal bow", "Pay 900,000 coins?"],
+        );
+        assert_eq!(held(engine, &client, "roving_crystal_bow_1000"), 1, "{:?}", t.texts);
+        assert_eq!(held(engine, &client, "crystal_seed_old"), 0);
+        assert_eq!(held(engine, &client, "coins"), 1_100_000);
+
+        // The count is one for bows and shields: a second enchantment, of a shield.
+        give(engine, &client, 2, "crystal_seed_old");
+        let t = ilfeen(
+            engine,
+            &mut client,
+            &["Enchant something.", "Crystal shield", "Pay 600,000 coins?"],
+        );
+        assert_eq!(
+            held(engine, &client, "roving_crystal_shield_1000"),
+            1,
+            "{:?}",
+            t.texts
+        );
+        assert_eq!(held(engine, &client, "coins"), 500_000);
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+#[test]
+fn the_elves_move_between_their_two_clearings() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        let elves = [
+            ("roving_bowyer", [ISLWYN, (2352, 3171)]),
+            ("roving_female_woodelf", [ELUNED, (2350, 3169)]),
+            ("glo3_ilfeen_multi_roving", [ILFEEN, (2255, 3197)]),
+        ];
+        for (_, tiles) in elves {
+            for (x, z) in tiles {
+                assert!(
+                    !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000),
+                    "{x}, {z} is walkable"
+                );
+            }
+        }
+        let mut seen: [std::collections::BTreeSet<(u16, u16)>; 3] = Default::default();
+        for _ in 0..900 {
+            engine.tick();
+            for (i, (name, _)) in elves.iter().enumerate() {
+                let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+                for n in engine.npc_list.npcs.iter().flatten() {
+                    if n.npc.uid.id() == want {
+                        let c = n.npc.pathing.coord;
+                        seen[i].insert((c.x(), c.z()));
+                    }
+                }
+            }
+        }
+        for (i, (name, tiles)) in elves.iter().enumerate() {
+            assert_eq!(seen[i], tiles.iter().copied().collect(), "{name}");
+        }
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
