@@ -176,9 +176,10 @@ if (%mah1_ice_solid_nnw = 1) {
 return(calc(%mah1_ice_solid_nne + %mah1_ice_solid_ne + %mah1_ice_solid_ene + %mah1_ice_solid_ese + %mah1_ice_solid_se + %mah1_ice_solid_sse + %mah1_ice_solid_ssw + %mah1_ice_solid_sw + %mah1_ice_solid_wsw + %mah1_ice_solid_wnw + %mah1_ice_solid_nw + %mah1_ice_solid_nnw));
 
 // 2011's: C: loc 42803, "Driftwood" (Take); obj mah1_driftwood.
+// No source found: any message for taking, carving or launching; none is shown.
 [oploc1,mah1_driftwood_pile]
 if (%mah1_quest < ^muspah_learned_rafts) {
-    mes("You have no need of driftwood yet.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (inv_freespace(inv) < 1) {
@@ -188,23 +189,20 @@ if (inv_freespace(inv) < 1) {
 anim(human_pickuptable, 0);
 p_delay(1);
 inv_add(inv, mah1_driftwood, 1);
-mes("You take a piece of driftwood from the pile.");
 
 // 2011's: C: obj "Driftwood" iop1 "Make-fireraft"; T13: Erjolf uses his knife with it.
 [opheld1,mah1_driftwood]
 if (inv_total(inv, knife) < 1) {
-    mes("You need a knife to make a fire raft.");
+    ~displaymessage(^dm_default);
     return;
 }
 inv_del(inv, mah1_driftwood, 1);
 inv_add(inv, mah1_fire_raft, 1);
-mes("You carve the driftwood into a fire raft.");
 
 [opheldu,mah1_driftwood]
 if (last_useitem = knife) {
     inv_del(inv, mah1_driftwood, 1);
     inv_add(inv, mah1_fire_raft, 1);
-    mes("You carve the driftwood into a fire raft.");
 }
 
 // 2011's: C: obj "Fire raft" iop1 "Launch"; T13: it needs a tinderbox and is launched on the pool.
@@ -214,15 +212,14 @@ if (%mah1_quest < ^muspah_learned_rafts | %mah1_quest >= ^muspah_ice_melted) {
     return;
 }
 if (inzone(^muspah_cave_zone_sw, ^muspah_cave_zone_ne, coord) = false) {
-    mes("You need to launch the raft onto the pool in the cave.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (inv_total(inv, tinderbox) < 1) {
-    mes("You need a tinderbox to light the fire raft.");
+    ~displaymessage(^dm_default);
     return;
 }
 inv_del(inv, mah1_fire_raft, 1);
-mes("You light the raft and launch it onto the water.");
 // C: npc 7452, "Fire raft".
 npc_add(^muspah_pool_tile, mah1_burning_raft_npc, 5);
 p_delay(2);
@@ -236,8 +233,6 @@ if (~muspah_ice_left = 0) {
     }
     ~muspah_set_progress(^muspah_ice_melted);
     ~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Well done, outerlander! You've melted the ice! Come and speak to me when you have a moment.");
-} else {
-    mes("The raft drifts out and the ice in the pool melts a little.");
 }
 
 // 2011's: C: the ice mounds (42800-42802) "Block-stream" and the blockades (42796-42798)
