@@ -20,6 +20,11 @@ if (~check_spell_requirements($spell_data) = false) {
 if (~player_in_combat_check2 = false) {
     return;
 }
+// Enakhra's Lament: the first Boneguard (quest_enakhras_lament/scripts/finale.rs2).
+if (npc_type = npc_3128 & %enakh_quest >= ^enakh_temple & %enakh_quest < ^enakh_guard_freed) {
+    ~enakh_crumble_boneguard($spell_data);
+    return;
+}
 if (npc_hasop(2) = false) {
     mes("You can't attack this npc.");
     return;
