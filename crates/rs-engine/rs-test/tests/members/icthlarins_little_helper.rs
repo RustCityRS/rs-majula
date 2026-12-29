@@ -471,6 +471,29 @@ fn a_wall_crusher_crushes() {
     });
 }
 
+/// Flashback 1's way from the ladder end to the pit's south side, weaving past every crusher: the turns of
+/// a shortest path over l51_143 with the crusher tiles left out.
+const CRUSHER_WEAVE: [(u16, u16); 45] = [
+    (12, 21), (12, 19), (23, 19), (24, 18), (25, 18), (26, 19), (27, 19), (28, 18), (29, 18), (30, 19),
+    (35, 19), (36, 18), (38, 18), (39, 19), (41, 19), (42, 18), (43, 18), (44, 19), (44, 29), (41, 32),
+    (40, 32), (39, 33), (37, 33), (36, 32), (34, 32), (34, 25), (32, 23), (27, 23), (27, 31), (24, 31),
+    (24, 29), (23, 28), (23, 23), (22, 22), (17, 22), (17, 23), (16, 23), (16, 24), (15, 24), (13, 26),
+    (13, 35), (14, 36), (25, 36), (27, 38), (27, 41),
+];
+
+/// Click the ground and wait until the player stands there.
+fn walk_to(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    client.move_gameclick(x, z);
+    for _ in 0..60 {
+        engine.tick();
+        if here(engine, client) == (x, z) {
+            client.packets();
+            return;
+        }
+    }
+    panic!("stopped at {:?} on the way to {:?}", here(engine, client), (x, z));
+}
+
 /// From the Wanderer's first talk to the reward, with no stage set and no teleport inside the pyramid.
 #[test]
 fn quest_plays_from_first_talk_to_reward() {
@@ -516,9 +539,13 @@ fn quest_plays_from_first_talk_to_reward() {
         ticks(engine, 12);
         assert_eq!(here(engine, &client), tomb(13, 21));
         // Past the crushers, over the pit, and the puzzle at the west door.
-        life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+        note(engine, &client, "walk past the crushers");
+        let before = life::get(engine, client.pid);
+        for (x, z) in CRUSHER_WEAVE {
+            walk_to(engine, &mut client, tomb(x, z));
+        }
+        assert!(life::get(engine, client.pid) >= before, "crushed on the way");
         click_loc(engine, &mut client, 2, tomb(27, 42), "ics_little_pit_to");
-        ticks(engine, 80);
         assert!(here(engine, &client).1 > tomb(0, 44).1, "north of the pit");
         click_loc(engine, &mut client, 1, tomb(16, 47), "icthalarins_ancient_temple_door");
         solve_tiles(engine, &mut client);
