@@ -180,7 +180,7 @@ if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
     return;
 }
 if (%fd_killed_firewarrior = ^true) {
-    if (inv_total(inv, fd_diamond_fire) = 0 & inv_total(bank, fd_diamond_fire) = 0 & inv_total(worn, fd_diamond_fire) = 0 & %fd_column_smoke = 0) {
+    if (inv_total(inv, fd_diamond_fire) = 0 & inv_total(bank, fd_diamond_fire) = 0 & inv_total(worn, fd_diamond_fire) = 0 & %fd_column_fire = 0) {
         ~desert_give_smoke_diamond;
         mes("The Diamond of Smoke seems to have mystically found its way back here...");
     }
