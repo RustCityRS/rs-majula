@@ -3385,6 +3385,7 @@ scope=perm
 
 // 816
 [fairyrings_multi]
+scope=perm
 transmit=yes
 
 // 817
@@ -7728,13 +7729,19 @@ transmit=yes
 [varplayer_2073]
 
 // 2074
-[varplayer_2074]
+[fairyrings_visited]
+// The fairy ring log's visited codes 0-31, a bit each (fairyrings/scripts/fairy_rings.rs2).
+// Server-side: no cache script, varbit or multiloc reads this varp.
+scope=perm
 
 // 2075
-[varplayer_2075]
+[fairyrings_visited2]
+// The same for codes 32-63.
+scope=perm
 
 // 2076
-[varplayer_2076]
+[fairyrings_sequence]
+// How far the player is in AIR-DLR-DJQ-AJS; server-side, not kept past logout.
 
 // 2077
 [acs_tempint_1]
