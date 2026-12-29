@@ -426,8 +426,8 @@ fn the_player_gets_the_mourner_disguise() {
             let player = engine.harness_player(client.pid).unwrap();
             if !drained && player.stats.levels[0] <= 20 {
                 // attack, defence, strength, hitpoints, ranged, prayer, magic
-                for stat in 0..7 {
-                    assert_eq!(player.stats.levels[stat], 20, "stat {stat}");
+                for (stat, level) in player.stats.levels.iter().enumerate().take(7) {
+                    assert_eq!(*level, 20, "stat {stat}");
                 }
                 assert!(rs_test::life::of(player) <= 200);
                 drained = true;

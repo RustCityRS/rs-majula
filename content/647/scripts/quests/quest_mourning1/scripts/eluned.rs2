@@ -57,7 +57,7 @@ inv_add(inv, mourning_teleport_crystal_4, 1);
 
 // Spoken as the npc shown: the spawns are multinpcs.
 [proc,eluned_says](string $line)
-~chatnpc_specific("Eluned", roving_female_woodelf_temp_1, "<p,neutral>$line");
+~chatnpc_specific("Eluned", roving_female_woodelf_temp_1, "<p,neutral><$line>");
 
 // "She will recharge your Teleport crystal for 150 - 750 coins ... only if it is out of
 // charges ... She will also recharge more than one at the same time and ... act just as if you
