@@ -85,6 +85,17 @@ fn stand_by(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16))
     settle(engine, client, 3);
 }
 
+/// Moves the player beside a moss giant, which covers two tiles each way from (x, z).
+fn beside_giant(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
+    let (x, z) = [(-1i16, 0i16), (2, 0), (0, -1), (0, 2)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a walkable tile beside the giant at {x}, {z}"));
+    engine.harness_telejump(client.pid, x, 0, z);
+    settle(engine, client, 3);
+}
+
 /// Searches the fire remains and returns the game messages.
 fn search(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     stand_by(engine, client, FIRE);
@@ -348,11 +359,12 @@ fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
         settle(engine, client, 1);
     }
     let (nid, at) = *giants(engine).first().expect("a giant is spawned");
-    stand_by(engine, client, at);
+    beside_giant(engine, client, at);
     // Either giant counts: the other one is aggressive, and a player it is fighting cannot
     // attack the first in single combat.
     let mut fell = at;
     let mut dead = false;
+    let mut said = Vec::new();
     for tick in 0..200 {
         heal(engine, client);
         let living = giants(engine);
@@ -362,7 +374,12 @@ fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
         if tick % 8 == 0 && living.iter().any(|g| g.0 == nid) {
             client.op_npc(2, nid);
         }
-        settle(engine, client, 1);
+        engine.tick();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
         let after = giants(engine);
         if let Some(&(_, c)) = living.iter().find(|g| after.iter().all(|a| a.0 != g.0)) {
             fell = c;
@@ -370,7 +387,16 @@ fn kill_giant(engine: &mut Engine, client: &mut HarnessClient, loot: &[&str]) {
             break;
         }
     }
-    assert!(dead, "the giant dies");
+    said.dedup();
+    let me = engine.harness_player(client.pid).unwrap().pathing.coord;
+    assert!(
+        dead,
+        "the giant dies: player ({}, {}), giants {:?}, said {said:?}, errors {:?}",
+        me.x(),
+        me.z(),
+        giants(engine),
+        engine.script_errors.take()
+    );
     // The death animation, then the drop.
     settle(engine, client, 6);
     for name in loot {
@@ -417,7 +443,7 @@ fn the_tombs_moss_giants_attack_and_drop_the_old_seed() {
         }
 
         // Aggressive: it comes for a player who does nothing, and hits for up to 140.
-        stand_by(engine, &mut client, spawned[0].1);
+        beside_giant(engine, &mut client, spawned[0].1);
         let mut worst = 0;
         for _ in 0..300 {
             heal(engine, &client);
