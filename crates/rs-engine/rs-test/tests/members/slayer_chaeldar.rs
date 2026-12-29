@@ -205,6 +205,8 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, task: i32) 
                     .map(|(_, m)| m),
             );
             if var(engine, client, "slayer_count") < 2 {
+                // The xp is queued on the killer, so it lands after the count.
+                ticks(engine, client, 3);
                 let after = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
                 return (var(engine, client, "slayer_count"), after - before);
             }
