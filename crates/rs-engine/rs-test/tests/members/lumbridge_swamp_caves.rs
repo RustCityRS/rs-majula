@@ -163,7 +163,13 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
         let hole = loc(engine, "goblin_cave_entrance");
 
         client.op_loc_t(HOLE.0, HOLE.1, hole, BACKPACK, 0, obj(engine, "rope"));
-        listen(engine, &mut client, 10);
+        // The walk to the hole comes first; nothing is said when the rope is tied.
+        for _ in 0..100 {
+            if held(engine, &client, "rope") == 0 {
+                break;
+            }
+            listen(engine, &mut client, 1);
+        }
         assert_eq!(
             held(engine, &client, "rope"),
             0,
