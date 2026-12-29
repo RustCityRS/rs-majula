@@ -22,6 +22,9 @@ if (%twocats_quest = ^twocats_asked_gertrude) {
 @reldo_talk_other;
 
 [label,reldo_talk_other]
+if (~defender_invasion_choice = true) {
+    @defender_reldo;
+}
 if(%phoenixgang = ^phoenixgang_read_book) {
     @reldo_read_book;
 }

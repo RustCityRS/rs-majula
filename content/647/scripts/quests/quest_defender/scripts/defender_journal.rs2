@@ -1,0 +1,8 @@
+// 2011's journal text is not sourced, so no stage shows any line of ours: the journal opens with the
+// quest's name only, and the completed quest with the usual completion mark.
+[label,questlist_defender]
+def_string $text = "";
+if (%zemo_main = ^zemo_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Defender of Varrock", $text);
