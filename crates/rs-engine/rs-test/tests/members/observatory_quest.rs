@@ -447,7 +447,16 @@ fn click_loc(
 ) -> Conversation {
     let id = engine.cache.locs.get_by_debugname(loc).expect("loc").id;
     client.op_loc(1, x, z, id);
-    act(engine, client, &[])
+    // Healed every few ticks, as a player eats: spiders and goblins attack on the way.
+    heal(engine, client);
+    let mut talk = converse(engine, client, &[], 10);
+    for _ in 0..8 {
+        heal(engine, client);
+        let more = converse(engine, client, &[], 10);
+        talk.messages.extend(more.messages);
+        talk.texts.extend(more.texts);
+    }
+    talk
 }
 
 /// Full %life_points (bits 1-15 of varp 1240) for hitpoints level 99.
