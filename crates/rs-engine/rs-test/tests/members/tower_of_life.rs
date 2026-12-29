@@ -259,6 +259,19 @@ fn op_loc(
     (x, z): (u16, u16),
     choices: &[&str],
 ) -> Conversation {
+    send_loc(engine, client, op, loc, (x, z));
+    shown(engine, client, choices)
+}
+
+/// The click alone, for one that opens no dialogue: arriving somewhere can
+/// send interface text that `shown` would wait on.
+fn send_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    op: u8,
+    loc: &str,
+    (x, z): (u16, u16),
+) {
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
     if op == 1 {
@@ -274,7 +287,6 @@ fn op_loc(
             .p2_alt3(x as i32);
         client.send(ClientProt::OpLoc2, &p.finish());
     }
-    shown(engine, client, choices)
 }
 
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
@@ -1197,11 +1209,11 @@ fn the_quest_is_played_from_effigy_to_the_end() {
 
         tele(engine, &mut client, TRAPDOOR_SIDE, 0);
         let before = state(engine, &client);
-        op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
+        send_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR);
         settle(engine, &mut client, 3);
         let opened = state(engine, &client);
-        op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
-        settle(engine, &mut client, 4);
+        send_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR);
+        settle(engine, &mut client, 6);
         assert!(
             engine.harness_player(client.pid).is_some() && z_of(engine, &client) > 4000,
             "down in the basement: before {before}; opened {opened}; now {}",
