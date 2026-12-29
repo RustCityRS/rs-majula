@@ -1,0 +1,114 @@
+// The ThreeTokKul Opera, shown by TzHaar-Hur-Brekt after TokTz-Ket-Dill.
+// Words: runescape.wiki Transcript:TokTz-Ket-Dill, "Post-Quest Dialogue" of revision 6612126
+// (2012); the offer before the cutscene is in revision 36847695 only. Heads are neutral.
+// STAND-IN: the fades, the camera, the view tile, the grouping of the verses into boxes, and that
+// the play can be watched again: no source for any of them.
+
+[label,dillo_brekt_opera]
+~chatnpc("<p,neutral>You need help, <~tzhaar_jalyt>?");
+if (~p_choice2("How is the play coming along?", 1, "What did you call me?", 2) = 2) {
+    @dillo_brekt_call_me;
+}
+~chatplayer("<p,neutral>How is the play coming along, TzHaar-Hur-Brekt?");
+~chatnpc("<p,neutral>It is done now! We have not yet shown it to rest of TzHaar, but since you helped with it, maybe you want to see it?");
+if (~p_choice2("Yeah, I'd love to.", 1, "Not right now.", 2) = 2) {
+    ~chatplayer("<p,neutral>Although it does sound very interesting. I'm not sure if I have time right now.");
+    ~chatnpc("<p,neutral>That is okay, <~tzhaar_jalyt>. Just come talk to me again when you have time.");
+    ~chatplayer("<p,neutral>Alright, I'll do that.");
+    return;
+}
+def_coord $back = coord;
+// Waits while a box of the play is open, so it runs only if the player walks out of the play.
+queue*(dillo_opera_exit, 0)($back);
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump(0_37_81_30_25);
+cam_moveto(0_37_81_31_21, 800, 100, 100);
+cam_lookat(0_37_81_32_34, 200, 100, 100);
+if_openoverlay(fade_from_black);
+~dillo_opera_play;
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($back);
+cam_reset;
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);
+~dillo_opera_after;
+
+[queue,dillo_opera_exit](coord $back)
+if (inzone(0_37_81_22_16, 0_37_81_45_40, coord) = false) {
+    return;
+}
+cam_reset;
+p_telejump($back);
+if_openoverlay(null);
+
+// Logging out in the theatre: the player is put back beside Brekt.
+[proc,dillo_opera_logout]()
+if (inzone(0_37_81_22_16, 0_37_81_45_40, coord) = true) {
+    p_telejump(0_39_81_48_12);
+}
+
+[proc,dillo_brekt_says](string $line)
+~chatnpc_specific(nc_name(dillo_tzhaar_hur_brekt_play), dillo_tzhaar_hur_brekt_play, $line);
+
+[proc,dillo_mor_says](string $line)
+~chatnpc_specific(nc_name(tzhaar_xil_mor_7762), tzhaar_xil_mor_7762, $line);
+
+[proc,dillo_kol_says](string $line)
+~chatnpc_specific(nc_name(tzhaar_mej_kol_7764), tzhaar_mej_kol_7764, $line);
+
+[proc,dillo_jok_says](string $line)
+~chatnpc_specific(nc_name(tzhaar_ket_jok_7760), tzhaar_ket_jok_7760, $line);
+
+[proc,dillo_klag_says](string $line)
+~chatnpc_specific(nc_name(dillo_tzhaar_hur_senior_play), dillo_tzhaar_hur_senior_play, $line);
+
+[proc,dillo_opera_play]()
+~dillo_brekt_says("<p,neutral>Welcome, <~tzhaar_jalyt>, to this exclusive preview of ThreeTokKul Opera! It is written by TzHaar-Hur-Brekt and in the roles you will see TzHaar-Xil-Mor as TokTz-Ket-Ek-Mack, TzHaar-Mej-Kol in role of KetKul-Schmul, TzHaar-Ket-Jok in role of TzHaar-Ket-Jenny, and TzHaar-Hur-Klag in role of TzHaar-Hur-Klag. Make yourself comfortable, JalYt, and enjoy the performance.");
+~dillo_brekt_says("<p,neutral>And the TzTok-Jad, it has teeth|And it wears them in its face|And TokTz-Ket-Ek-Mack, it has a TokTz-Ket-Ek|But the TokTz-Ket-Ek one does not see.");
+~dillo_brekt_says("<p,neutral>On a hot fire red day|Lies dead a weak JalYt in TzHaar city|And a mighty TzHaar walks around the corner|Whom they call TokTz-Ket-Ek-Mack");
+~dillo_mor_says("<p,neutral>Tremble in my presence, JalYt!");
+~dillo_brekt_says("<p,neutral>And KetKul-Schmul stays gone");
+~dillo_kol_says("<p,neutral>Or so it wants them to believe!");
+~dillo_brekt_says("<p,neutral>And so do some rich TzHaar|And some of its TokKul has TokTz-Ket-Ek-Mack");
+~dillo_kol_says("<p,neutral>But far from it all!");
+~dillo_brekt_says("<p,neutral>On whom they cannot pin anything");
+~dillo_mor_says("<p,neutral>TokTz-Ket-Ek-Mack is far too smart!");
+~dillo_brekt_says("<p,neutral>TzHaar-Ket-Jenny was found|With a TokTz-Ket-Ek in its chest");
+~dillo_jok_says("<p,neutral>But completely unharmed!");
+~dillo_brekt_says("<p,neutral>And on the solid magma walks TokTz-Ket-Ek-Mack|Who knows nothing about all this");
+~dillo_jok_says("<p,neutral>Because it is afraid of mighty TzHaar-Ket-Jenny!");
+~dillo_mor_says("<p,neutral>TokTz-Ket-Ek-Mack fears no prey!");
+~dillo_jok_says("<p,neutral>TzHaar-Ket-Jenny challenges you!");
+~dillo_mor_says("<p,neutral>TzHaar-Ket-Jenny is dead!");
+~dillo_jok_says("<p,neutral>It is not!");
+~dillo_brekt_says("<p,neutral>And then they both shut up!");
+~dillo_brekt_says("<p,neutral>And the very old and wise TzHaar-Hur-Klag|Whose name everyone knows");
+~dillo_klag_says("<p,neutral>For its fine craftsmanship!");
+~dillo_brekt_says("<p,neutral>Woke up and was not feeling its best");
+~dillo_klag_says("<p,neutral>But it feels better now!");
+~dillo_brekt_says("<p,neutral>TokTz-Ket-Ek-Mack, what was your price?");
+~dillo_mor_says("<p,neutral>Price for what?");
+~dillo_jok_says("<p,neutral>Why does TokTz-Ket-Ek-Mack get TokKul?");
+~dillo_brekt_says("<p,neutral>The end.");
+~dillo_mor_says("<p,neutral>Price for what? TokTz-Ket-Ek-Mack is no merchant!");
+~dillo_jok_says("<p,neutral>Do not make TzHaar-Ket-Jenny club you down!");
+~dillo_kol_says("<p,neutral>KetKul-Schmul wants TokKul!");
+~dillo_klag_says("<p,neutral>There are not enough TzHaar-Hur in this play!");
+~dillo_brekt_says("<p,neutral>The end!");
+
+[proc,dillo_opera_after]()
+~dillo_brekt_now("<p,neutral>So what do you think, <~tzhaar_jalyt>?");
+~chatplayer("<p,neutral>Um... it was different.");
+~dillo_brekt_now("<p,neutral>Yes, this is TzHaar theatre. Probably different from what JalYt is used to.");
+~chatplayer("<p,neutral>Yes, definitely. How long did you say you've been rehearsing it?");
+~dillo_brekt_now("<p,neutral>For very long. I wanted to get everything just right.");
+~chatplayer("<p,neutral>Oh, of course. Any less wouldn't have been acceptable.");
+~dillo_brekt_now("<p,neutral>That is how TzHaar-Hur-Brekt always thinks when it writes plays.");
+~chatplayer("<p,neutral>And the actors were just...outstanding. Anyway, I should be going now.");
+~dillo_brekt_now("<p,neutral>Goodbye, <~tzhaar_jalyt>.");
+
+[proc,dillo_brekt_now](string $line)
+~chatnpc_specific(nc_name(dillo_tzhaar_hur_brekt), dillo_tzhaar_hur_brekt, $line);

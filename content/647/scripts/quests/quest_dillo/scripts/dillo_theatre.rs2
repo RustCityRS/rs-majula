@@ -122,6 +122,9 @@ if (%dillo_dialog_tzhaar_ket = ^dillo_jok_captures) {
 
 // ---- TzHaar-Hur-Brekt ----
 [opnpc1,dillo_tzhaar_hur_brekt]
+if (%dillo_quest = ^dillo_complete) {
+    @dillo_brekt_opera;
+}
 if (%dillo_quest >= ^dillo_plot_agreed & %dillo_quest < ^dillo_trained) {
     @dillo_brekt_roles;
 }
