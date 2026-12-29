@@ -7,12 +7,18 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
+use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
+
+/// The bank's interface.
+const BANK: u16 = 762;
 
 /// `^routequest_complete`: In Search of the Myreque, without which Veliaf says nothing.
 const ROUTEQUEST_COMPLETE: i32 = 105;
@@ -153,5 +159,146 @@ fn sandy_stands_at_the_window_too() {
         let id = looking.unwrap().id;
         let placed = engine.npc_list.npcs.iter().flatten();
         assert_eq!(placed.filter(|n| n.npc.uid.id() == id).count(), 1);
+    });
+}
+
+/// The npcs of that name in the world.
+fn nids(engine: &Engine, name: &str) -> Vec<Nid> {
+    let want = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+    let npcs = engine.npc_list.npcs.iter().flatten();
+    npcs.filter(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .collect()
+}
+
+#[test]
+fn burgh_de_rotts_repaired_booth_opens_the_bank() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "multi_booth");
+        // The booth and the wall are repaired and Cornelius is hired.
+        let hired = 1 << 15 | 1 << 17 | 1 << 19;
+        set(engine, &client, "myreque_2_main_var", hired);
+        let booth = "burgh_bank_booth_multiloc";
+        let booth = engine.cache.locs.get_by_debugname(booth).unwrap().id;
+        let (x, z) = tile(54, 50, 38, 11);
+        engine.harness_telejump(client.pid, x + 1, 0, z);
+        settle(engine, &mut client, 3);
+        // Use-quickly.
+        client.op_loc(2, x, z, booth);
+        settle(engine, &mut client, 5);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert!(player.is_interface_open(BANK), "the bank is open");
+    });
+}
+
+#[test]
+fn only_the_general_who_fights_stands_in_the_arena() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "multi_general");
+        // Bouncer is beaten: Justin's talk brings the General.
+        set(engine, &client, "arenaquest", 11);
+        let before = nids(engine, "general_khazard").len();
+        let t = talk(engine, &mut client, "justin_servil");
+        assert!(t.said("The agreement was"), "{:?}", t.texts);
+        assert_eq!(nids(engine, "general_khazard").len(), before + 1);
+        // arena_general_state, bits 6 and 7: 1 shows the arena's multinpc on the same tile.
+        assert_eq!(get(engine, &client, "arena_var2") >> 6 & 3, 0);
+    });
+}
+
+/// `ics_little_priestvis`, bits 14 and 15 of `ics_little_multi`: 1 hides Sophanem's High Priest.
+const PRIEST_HIDDEN: i32 = 1 << 14;
+
+#[test]
+fn the_high_priest_is_back_once_the_possessed_priest_falls() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "multi_priest");
+        for stat in ["attack", "strength", "defence"] {
+            client.client_cheat(&format!("setstat {stat} 99"));
+            settle(engine, &mut client, 2);
+        }
+        // The ceremony (19), at the east chamber's door.
+        set(engine, &client, "main_ics_var", 19);
+        set(engine, &client, "ics_little_multi", PRIEST_HIDDEN);
+        let door = "icthalarins_ancient_temple_door";
+        let door = engine.cache.locs.get_by_debugname(door).unwrap().id;
+        let (x, z) = tile(51, 143, 42, 47);
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, x, z, door);
+        let t = converse(engine, &mut client, &[], 100);
+        assert!(t.said("protect us"), "{:?}", t.texts);
+        let priest = nids(engine, "ics_little_possessedpriest")[0];
+        for tick in 0..300 {
+            if get(engine, &client, "main_ics_var") & 31 == 21 {
+                break;
+            }
+            if let Some(npc) = engine.get_npc_mut(priest) {
+                npc.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                if tick % 10 == 0 {
+                    client.op_npc(2, priest);
+                }
+            }
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            life::set(player, 99 * life::SCALE);
+            settle(engine, &mut client, 1);
+        }
+        assert_eq!(get(engine, &client, "main_ics_var") & 31, 21, "he falls");
+        assert_eq!(get(engine, &client, "ics_little_multi") & 3 << 14, 0);
+        let t = talk(engine, &mut client, "ics_little_hipriest_town");
+        assert!(t.said("We have defeated The Devourer"), "{:?}", t.texts);
+    });
+}
+
+/// Saves the varps with those values, then logs in again.
+fn after_login(engine: &mut Engine, name: &str, saved: [(&str, i32); 2]) -> HarnessClient {
+    let client = login(engine, name);
+    for (varp, value) in saved {
+        set(engine, &client, varp, value);
+    }
+    let mut client = engine.harness_relog(client.pid, name).expect("relog");
+    settle(engine, &mut client, 10);
+    client
+}
+
+#[test]
+fn an_older_save_gets_the_high_priest_back() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // Back in the chamber (25) and complete (26): both need him.
+        for stage in [25, 26] {
+            let saved = [("main_ics_var", stage), ("ics_little_multi", PRIEST_HIDDEN)];
+            let mut client = after_login(engine, "multi_save", saved);
+            assert_eq!(get(engine, &client, "ics_little_multi") & 3 << 14, 0);
+            let t = talk(engine, &mut client, "ics_little_hipriest_town");
+            assert!(!t.texts.is_empty(), "he answers at {stage}");
+        }
+        // With the symbol just made (18) he is away at the ceremony.
+        let saved = [("main_ics_var", 18), ("ics_little_multi", PRIEST_HIDDEN)];
+        let client = after_login(engine, "multi_save", saved);
+        assert_eq!(
+            get(engine, &client, "ics_little_multi") & 3 << 14,
+            PRIEST_HIDDEN
+        );
+    });
+}
+
+#[test]
+fn an_older_save_s_blood_tithe_is_over() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        // The station (260) stands; after the fight (300) it is Veliaf; at the end (430) nobody.
+        for (stage, form) in [(260, 1), (300, 2), (430, 3)] {
+            let saved = [
+                ("myreque2_multivar", stage),
+                ("myreque_2_main_var", 1 << 23),
+            ];
+            let client = after_login(engine, "multi_tithe2", saved);
+            let now = get(engine, &client, "myreque_2_main_var") >> 23 & 3;
+            assert_eq!(now, form, "at {stage}");
+        }
     });
 }

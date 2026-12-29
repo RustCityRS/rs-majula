@@ -318,6 +318,10 @@ fn fight_arena_fights() {
         kill(engine, &mut client, "arena_bouncer");
         assert_eq!(stage(engine, &client), 11, "defeated Bouncer");
         assert!(npc_nid(engine, "general_khazard").is_some(), "the General steps in");
+        // arena_general_state (bits 6 and 7): 1 would show a second General on his tile.
+        let v = id(engine, "varp", "arena_var2");
+        let shown = engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int() >> 6 & 3;
+        assert_eq!(shown, 0, "one General");
 
         // The General frees the Servils (12) and is fought.
         // The General's speech after Bouncer: read on to the end.
