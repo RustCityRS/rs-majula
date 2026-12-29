@@ -789,6 +789,8 @@ fn press(client: &mut HarnessClient, button: &str) {
 /// Fires the worn device at the player's own tile moved by `(dx, dz)`, all in one tick.
 fn fire(engine: &mut Engine, client: &mut HarnessClient, dx: i32, dz: i32) -> Conversation {
     press(client, "combat_side:button1");
+    // The sights open on the script's tick; the aim buttons need them visible.
+    shown(engine, client, &[]);
     for _ in 0..dx.abs() {
         press(
             client,
@@ -1091,7 +1093,9 @@ fn the_player_makes_the_toxin_and_finishes_the_quest() {
         assert_eq!(held(engine, client, "rottenapples"), 1);
 
         // Elena takes the apple and tests it for a minute.
-        let t = talk(engine, client, "elena2", &["Well I'll start from..."]);
+        talk(engine, client, "elena2", &["Well I'll start from..."]);
+        assert_eq!(var(engine, client, "mourning_elena"), 2);
+        let t = talk(engine, client, "elena2", &[]);
         says(&t, "You hand Elena the rotten apple.");
         assert_eq!(held(engine, client, "rottenapples"), 0);
         assert_eq!(var(engine, client, "mourning_elena"), 3);
