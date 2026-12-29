@@ -7,6 +7,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_util::Nid;
@@ -100,6 +101,8 @@ fn in_grounds(engine: &Engine, client: &HarnessClient) -> bool {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        // As the real client: an idle one still says it is there.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
     }
     client.packets();
