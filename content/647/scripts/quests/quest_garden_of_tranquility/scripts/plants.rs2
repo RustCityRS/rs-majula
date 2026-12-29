@@ -1,0 +1,287 @@
+// Garden of Tranquility, "Gathering the Plants": Dantaera and the White Tree, Brother Althric's
+// rose seeds and the Ring of Charos down the Edgeville well. Lines: RuneScape Wiki transcript.
+
+[proc,garden_gathering]()(boolean)
+if (%garden_quest >= ^garden_ring_charmed & %garden_quest < ^garden_complete) {
+    return(true);
+}
+return(false);
+
+// Dantaera
+[label,garden_dantaera_fairytale]
+~chatplayer("<p,neutral>Hiya. Could you help me with a quest, please?");
+~chatnpc("<p,happy>Yes, certainly. I'll help if I can. Which quest would you like help with?");
+if (~p_choice2("Fairy Tale Part I - Growing Pains", 1, "Garden of Tranquility", 2) = 1) {
+    if (~fairytale1_gardener(10) = ^true) {
+        @fairytale1_gardener_theory;
+    }
+    return;
+}
+@garden_dantaera;
+
+[label,garden_dantaera]
+if (%garden_dantaera_varbit = 1) {
+    ~chatplayer("<p,quiz>Can you remind me what we agreed about the White Tree?");
+    ~chatnpc("<p,neutral>The last of the White Trees stands dying atop Ice Mountain. I would greatly desire that you take her last cutting - although she is then certain to die - and cultivate her offspring.");
+    ~chatplayer("<p,neutral>Oh yes, that was it. Off to Ice Mountain then, I suppose.");
+    return;
+}
+if (%garden_dantaera_varbit = 2) {
+    if (~garden_has_cutting = false) {
+        ~chatplayer("<p,sad>I have lost the cutting from the White Tree.");
+        ~chatnpc("<p,angry>I do not believe what I am hearing, after everything you said to me before!");
+        ~chatplayer("<p,sad>Er, yes I know ... sorry ...");
+        ~chatnpc("<p,neutral>Maybe - just maybe - there might be another shoot somewhere on the Tree that you can take as a cutting. Go and have a look, before she dies without offspring!");
+        return;
+    }
+    ~chatplayer("<p,neutral>I have taken the the cutting from the White Tree.");
+    ~chatnpc("<p,sad>Then it is done now, whatever happens. Though I am eager for offspring to be planted I am doubly sorrowful that she will now die.");
+    ~chatplayer("<p,happy>Don't worry - this White Tree cutting is safe with me.");
+    return;
+}
+~chatplayer("<p,quiz>Do you know how I could grow a White Tree?");
+~chatnpc("<p,sad>There are no more White Trees left in the world - they have all been chopped down, and their beauty has forever left this world.");
+def_int $choice = 2;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("Then my quest is over - I cannot grow a White Tree.", 1, "[Charm] I think that there is something that you are not telling me.", 2);
+} else {
+    $choice = 1;
+}
+if ($choice = 1) {
+    ~chatplayer("<p,sad>Then my quest is over - I cannot grow a White Tree.");
+    ~chatnpc("<p,sad>Even if there were a White Tree somewhere I would not tell you, for as soon as it would grow then it would be slaughtered in its prime. Man's hunger for fire is greater than his admiration of beauty.");
+    return;
+}
+~chatplayer("<p,neutral>I think that there is something that you are not telling me.");
+~chatnpc("<p,sad>Am I so transparent? You have seen through me; there is something I would rather not tell you.");
+if (~p_choice2("You need to chill out and stop taking yourself so seriously.", 1, "[Charm] A secret is a dreadful burden to have to keep to yourself.", 2) = 1) {
+    ~chatplayer("<p,neutral>You need to chill out and stop taking yourself so seriously.");
+    ~chatnpc("<p,sad>Leave me in peace then, if you are so unable to understand my grief.");
+    return;
+}
+~chatplayer("<p,neutral>A secret is a dreadful burden to have to keep to yourself.");
+~chatnpc("<p,neutral>It is not hard to keep this secret - to give it away would cause me great sorrow.");
+~chatplayer("<p,neutral>I don't see how. Tell me your secret, and I will keep it as well as you have done.");
+~chatnpc("<p,neutral>Very well - I feel deep trust in you for some reason. It is the White Tree, last survivor of a race of Trees that have disappeared from our landscape. Once they covered the land; now there is only one.");
+~chatplayer("<p,quiz>What happened to them?");
+~chatnpc("<p,sad>Man desired the wood of the White Tree, because of its wood of pure white. Need I tell you more?");
+~chatplayer("<p,quiz>I can fill in the rest. So where is the remaining White Tree?");
+~chatnpc("<p,sad>She stands atop Ice Mountain, alone and sorrowful; and, I fear, that she is dying.");
+~chatplayer("<p,quiz>If I took a cutting from ... her ... then I could grow another one.");
+~chatnpc("<p,sad>Yes, but she only has life enough to produce one shoot. Cut this shoot, and she will die, last of her kind gone forever. If you failed to grow this shoot, there would be no more White Trees.");
+if (~p_choice2("You should get out a bit more and quit worrying about trees.", 1, "[Charm] Unless you allow me to do this she will die anyway.", 2) = 1) {
+    ~chatplayer("<p,neutral>You should get out a bit more and quit worrying about trees.");
+    ~chatnpc("<p,sad>No, I am afraid I cannot do that. She is the last White Tree, and I am the last to care about her. I will not let her pass away alone and unloved.");
+    return;
+}
+~chatplayer("<p,neutral>Unless you allow me to do this she will die anyway.");
+~chatnpc("<p,sad>I know, but I try not to think about that. You speak truly - she does not have much time left.");
+~chatplayer("<p,quiz>Then will you allow me to take this cutting?");
+~chatnpc("<p,neutral>Do so with my blessing. I wish you good fortune, <displayname>. Go now, and save the beauty of the White Tree.");
+%garden_dantaera_varbit = 1;
+
+// The White Tree on Ice Mountain
+[proc,garden_has_cutting]()(boolean)
+if (inv_total(inv, garden_white_tree_shoot) > 0 | inv_total(inv, garden_white_tree_plantpot_shoot) > 0 | inv_total(inv, garden_white_tree_plantpot_shoot_watered) > 0 | inv_total(inv, garden_white_tree_plantpot_sapling) > 0) {
+    return(true);
+}
+return(false);
+
+[oplocu,garden_white_tree_dead]
+if (last_useitem ! secateurs & last_useitem ! fairy_enchanted_secateurs) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~garden_gathering = false | %garden_white_tree_varbit ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%garden_dantaera_varbit = 0) {
+    ~chatplayer("<p,sad>There is one shoot on this tree that I might cut off, but I don't have the heart to do it. If I cut this shoot off, this tree will probably die.");
+    return;
+}
+if (~garden_has_cutting = true) {
+    ~chatplayer("<p,neutral>I have already cut the shoot from the White Tree. I should quickly grow a new tree in Queen Ellamaria's garden.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to do that.");
+    return;
+}
+// No source for the 2011 animation: the picking one stands in.
+anim(human_pickuptable, 0);
+if (%garden_dantaera_varbit = 2) {
+    inv_add(inv, garden_white_tree_shoot, 1);
+    ~chatplayer("<p,happy>Ah, luckily there is another shoot here that I can cut. Better not lose this one...");
+    return;
+}
+~chatplayer("<p,neutral>Here is the shoot that Dantaera spoke of. Everything she told me is true - this tree will die once I cut this shoot. Well, here goes...");
+inv_add(inv, garden_white_tree_shoot, 1);
+%garden_dantaera_varbit = 2;
+mes("You cut a shoot from the White Tree.");
+
+// Pot the shoot, water it, and it grows into a sapling.
+[opheldu,garden_white_tree_shoot]
+if (last_useitem ! plantpot_compost) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, garden_white_tree_plantpot_shoot, 1);
+inv_del(inv, garden_white_tree_shoot, 1);
+
+[opheldu,garden_white_tree_plantpot_shoot]
+switch_obj (last_useitem) {
+    case watering_can_1 : inv_setslot(inv, last_useslot, watering_can_0, 1);
+    case watering_can_2 : inv_setslot(inv, last_useslot, watering_can_1, 1);
+    case watering_can_3 : inv_setslot(inv, last_useslot, watering_can_2, 1);
+    case watering_can_4 : inv_setslot(inv, last_useslot, watering_can_3, 1);
+    case watering_can_5 : inv_setslot(inv, last_useslot, watering_can_4, 1);
+    case watering_can_6 : inv_setslot(inv, last_useslot, watering_can_5, 1);
+    case watering_can_7 : inv_setslot(inv, last_useslot, watering_can_6, 1);
+    case watering_can_8 : inv_setslot(inv, last_useslot, watering_can_7, 1);
+    case default :
+        ~displaymessage(^dm_default);
+        return;
+}
+inv_setslot(inv, last_slot, garden_white_tree_plantpot_shoot_watered, 1);
+// STAND-IN: 3 minutes is the current quick guide's figure; no 2011 source.
+settimer(garden_sapling, 300);
+
+[timer,garden_sapling]
+cleartimer(garden_sapling);
+def_int $count = inv_total(inv, garden_white_tree_plantpot_shoot_watered);
+if ($count > 0) {
+    inv_del(inv, garden_white_tree_plantpot_shoot_watered, $count);
+    inv_add(inv, garden_white_tree_plantpot_sapling, $count);
+}
+$count = inv_total(bank, garden_white_tree_plantpot_shoot_watered);
+if ($count > 0) {
+    inv_del(bank, garden_white_tree_plantpot_shoot_watered, $count);
+    inv_add(bank, garden_white_tree_plantpot_sapling, $count);
+}
+
+[proc,garden_login]
+if (inv_total(inv, garden_white_tree_plantpot_shoot_watered) > 0 | inv_total(bank, garden_white_tree_plantpot_shoot_watered) > 0) {
+    settimer(garden_sapling, 300);
+}
+
+// Brother Althric
+[label,garden_althric]
+if (%garden_althric_varbit = 0) {
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>Why are you messing about with my rosebushes?");
+    def_int $choice = 1;
+    if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+        $choice = ~p_choice2("Um..I'm just... savouring their sweet perfume...", 1, "[Charm] These are the most beautiful rosebushes I've ever seen.", 2);
+    }
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>Um..I'm just... savouring their sweet perfume...");
+        ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>No you're not - you're trying to steal some seeds. Well, you can leave them alone. It's taken me many months of tending to bring them to this fine state of near-perfection.");
+        ~chatplayer("<p,sad>Please?");
+        ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>No. Now leave me in peace.");
+        return;
+    }
+    ~chatplayer("<p,happy>These are the most beautiful rosebushes I've ever seen.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,neutral>Nice of you to say so, but I sense the use of some unnatural power underneath your fine words. You are concealing something of great evil, an evil that cannot touch someone of my purity.");
+    ~chatplayer("<p,shock>Oh ... no, that's not true ...");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>Nonsense, you reek of this evil power! I suggest that you throw whatever dark talisman it is that you are using down the Edgeville well, and never think of it again! Either that or just simply destroy it!");
+    %garden_althric_varbit = 1;
+    return;
+}
+if (inv_total(inv, ring_of_charos_unlocked) > 0 | inv_total(worn, ring_of_charos_unlocked) > 0 | inv_total(bank, ring_of_charos_unlocked) > 0) {
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>Are you messing about with my rosebushes again?");
+    ~chatplayer("<p,neutral>Er ... no ... I was just admiring them.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>You still have not gotten rid of the evil thing that you carried! Do as I said to you before, and throw the thing down the Edgeville well, or simply destroy it!");
+    return;
+}
+if (%garden_ring_in_well_varbit = 1) {
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,angry>Are you messing about with my rosebushes again?");
+    ~chatplayer("<p,neutral>Er ... no ... I was just admiring them.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,happy>Ah, I sense that you speak so without the use of the evil power you carried before. That is good. As you have taken the road back towards the light, you may take any seeds that you wish.");
+    ~chatplayer("<p,neutral>I threw it down the Edgeville well like you told me.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,neutral>That is good. Although it could always be regained by someone using an implement long enough to reach the bottom of the well, something with a hook on the end to catch the ring with.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,neutral>I hope I haven't put any ideas into your head.");
+    ~chatplayer("<p,happy>Oh no, I definitely wouldn't try something like that...");
+} else {
+    ~chatplayer("<p,neutral>I destroyed it like you told me.");
+    ~chatnpc_specific("Brother Althric", brother_althric, "<p,neutral>That is good. Although I sense that an evil talisman like that cannot truly be destroyed - it will probably try to find it's way back to it's master. I pray that you don't try and seek it out again.");
+    ~chatplayer("<p,happy>Oh no, I definitely wouldn't try something like that...");
+}
+%garden_althric_varbit = 2;
+
+[oploc1,garden_roses_red]
+@garden_take_seed(garden_rosebush_seed_red, "You take some seeds from the red rosebush.");
+
+[oploc1,garden_roses_pink]
+@garden_take_seed(garden_rosebush_seed_pink, "You take some seeds from the pink rosebush.");
+
+[oploc1,garden_roses_white]
+@garden_take_seed(garden_rosebush_seed_white, "You take some seeds from the white rosebush.");
+
+[label,garden_take_seed](obj $seed, string $taken)
+if (%garden_althric_varbit ! 2) {
+    if (~garden_gathering = false) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    @garden_althric;
+}
+if (inv_total(inv, $seed) = 0 & inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to do that.");
+    return;
+}
+// No source for the 2011 animation: the picking one stands in.
+anim(human_pickupfloor, 0);
+inv_add(inv, $seed, 4);
+~objbox($seed, $taken, 250, 0, 0);
+
+// The Edgeville well
+[label,garden_well]
+if (loc_coord ! 0_48_54_11_44) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = ring_of_charos_unlocked) {
+    if (~garden_gathering = false | %garden_althric_varbit = 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, ring_of_charos_unlocked, 1);
+    %garden_ring_in_well_varbit = 1;
+    mes("You throw the Ring of Charos down the well.");
+    ~mesbox("You throw the Ring of Charos down the well.");
+    mes("You hear a splash from down below.");
+    ~mesbox("You hear a splash from down below.");
+    return;
+}
+if (%garden_ring_in_well_varbit = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("<col=eb2f2f>You don't have enough inventory space, even if you did catch something.");
+    ~mesbox("You don't have enough inventory space, even if you did catch something.");
+    return;
+}
+mes("You cast out your line into the well...");
+// No source for the cast animation or the gaps between the lines.
+anim(human_fishing_casting, 0);
+p_delay(2);
+say("la-de-da");
+p_delay(2);
+say("dum-de-dum");
+p_delay(2);
+say("Nice day for it.");
+p_delay(2);
+say("(whistles a happy tune)");
+p_delay(2);
+mes("The hook catches onto something...");
+~mesbox("The hook catches onto something...");
+// STAND-IN: an even chance; no source gives the odds.
+if (random(2) = 0) {
+    mes("<col=eb2f2f>But it drops back into the water with a splash.");
+    ~mesbox("But it drops back into the water with a splash.");
+    return;
+}
+inv_add(inv, ring_of_charos_unlocked, 1);
+%garden_ring_in_well_varbit = 0;
+~objbox(ring_of_charos_unlocked, "You retrieve the Ring of Charos!", 250, 0, 0);
