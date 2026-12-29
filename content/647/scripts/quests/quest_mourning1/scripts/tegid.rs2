@@ -1,0 +1,63 @@
+// Tegid, his soap and the bloody mourner top. Lines: the 2014 transcript.
+// mourning_quest_bits bit 1: Tegid has spoken of his soap.
+[label,mourning_tegid]
+~chatplayer("<p,happy>So, you're doing laundry, eh?");
+~chatnpcnoturn("<p,neutral>Yes. What is it to you?");
+~chatplayer("<p,happy>Nice day for it.");
+~chatnpcnoturn("<p,neutral>I suppose it is.");
+~chatplayer("<p,quiz>Do you know any way to remove blood stains?");
+~chatnpcnoturn("<p,neutral>Blood stains is it... Well, the soap I use can clean almost any stain.");
+~chatplayer("<p,happy>Really?!? That sounds like just the thing I need, can I use some?");
+~chatnpcnoturn("<p,neutral>No, I don't have very much soap left and I still have lots to get clean.");
+~chatplayer("<p,quiz>Alright can you tell me where I can buy some?");
+~chatnpcnoturn("<p,neutral>You can't... I make it to my own secret recipe.");
+%mourning_quest_bits = setbit(%mourning_quest_bits, 1);
+~chatplayer("<p,angry>Could you be less helpful?");
+if (%eadgar_quest = ^eadgar_complete) {
+    ~chatnpcnoturn("<p,neutral>Like you were, taking those robes from my washing line??");
+    ~chatplayer("<p,neutral>So yes, if you know a way I can be less helpful just tell me. I'll try it.");
+} else {
+    ~chatplayer("<p,neutral>If you know a way just tell me, I'll give it a try.");
+}
+
+[oploc1,eadgar_laundry_basket]
+if (testbit(%mourning_quest_bits, 1) = ^false | inv_total(inv, mourning_soap) > 0) {
+    ~mesbox("You search the laundry basket... It's full of dirty robes.");
+    return;
+}
+~mesbox("You search the laundry basket... It's full of dirty robes, on top you see a bar of soap.");
+if (~p_choice2("Steal the soap.", 1, "Leave the soap.", 2) = 2) {
+    ~mesbox("You leave the soap where it is.");
+    return;
+}
+~mesbox("You wait until Tegid is looking the other way... Yoink!");
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, mourning_soap, 1);
+    mes("You steal the soap.");
+}
+
+[opheldu,mourning_soap]
+if (last_useitem = bucket_water) {
+    mes("Making soapy water isn't going to help here.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,mourning_bloody_mourner_top]
+if (last_useitem = bucket_water) {
+    mes("Just wetting the top will not remove the bloodstains.");
+    return;
+}
+if (last_useitem ! mourning_soap) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, bucket_water) = 0) {
+    mes("The dry soap has no effect.");
+    return;
+}
+inv_del(inv, mourning_bloody_mourner_top, 1);
+inv_del(inv, bucket_water, 1);
+inv_add(inv, mourning_mourner_top, 1);
+inv_add(inv, bucket_empty, 1);
+~mesbox("You give the top a good scrub with the soap and rinse away the bloody suds with water.");

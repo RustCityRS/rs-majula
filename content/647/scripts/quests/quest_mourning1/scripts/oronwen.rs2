@@ -1,0 +1,123 @@
+// Oronwen mends the ripped mourner trousers for two silk and one bear fur. Lines: the 2014
+// transcript. Her shop's stock is unsourced, so the offer to see it is left out.
+// mourning_quest_bits bits 2-4: 0 none; 1 + silk held (0-2) + 3 * fur held (0-1); 7 sewing.
+// Bit 6: the trousers are ready.
+[opnpc1,oronwen]
+def_int $state = getbit_range(%mourning_quest_bits, 2, 4);
+if ($state = 7) {
+    if (testbit(%mourning_quest_bits, 6) = ^true) {
+        ~chatnpc("<p,happy>I have your trousers ready.");
+        if (inv_freespace(inv) < 1) {
+            return;
+        }
+        inv_add(inv, mourning_mourner_legs, 1);
+        %mourning_quest_bits = setbit_range_toint(%mourning_quest_bits, 0, 2, 4);
+        ~mesbox("Oronwen hands you the Mourner trousers, they look as good as new.");
+        ~chatplayer("<p,happy>Thanks a lot.");
+        ~chatnpc("<p,happy>Any time.");
+        return;
+    }
+    // Soft timers end at logout: sew from the start again.
+    if (gettimer(mourning_trousers) < 1) {
+        softtimer(mourning_trousers, 100);
+    }
+}
+~chatnpc("<p,happy>Hello, can I help?");
+if ($state = 0) {
+    if (inv_total(inv, mourning_ripped_mourner_legs) = 0) {
+        ~chatplayer("<p,neutral>No thanks.");
+        return;
+    }
+    if (~p_choice2("No thanks.", 1, "Do you mend clothes?", 2) = 1) {
+        ~chatplayer("<p,neutral>No thanks.");
+        return;
+    }
+    @oronwen_offer;
+}
+if ($state = 7) {
+    if (~p_choice2("How are you doing with my trousers?", 1, "No thanks.", 2) = 2) {
+        ~chatplayer("<p,neutral>No thanks.");
+        return;
+    }
+    ~chatplayer("<p,quiz>How are you doing with my trousers?");
+    ~chatnpc("<p,neutral>They will be done soon.");
+    return;
+}
+if ($state = 6) {
+    if (~p_choice2("I have all I need to mend my trousers.", 1, "No thanks.", 2) = 2) {
+        ~chatplayer("<p,neutral>No thanks.");
+        return;
+    }
+    ~chatplayer("<p,happy>I have all I need to mend my trousers.");
+    ~chatnpc("<p,happy>Pass it all here then, and I will get started. Come back in a minute and I will have them done.");
+    %mourning_quest_bits = setbit_range_toint(%mourning_quest_bits, 7, 2, 4);
+    %mourning_quest_bits = clearbit(%mourning_quest_bits, 6);
+    softtimer(mourning_trousers, 100);
+    return;
+}
+if (~p_choice2("What do you need to mend my trousers?", 1, "No thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks.");
+    return;
+}
+@oronwen_materials;
+
+[label,oronwen_offer]
+~chatplayer("<p,quiz>Do you mend clothes?");
+~chatnpc("<p,neutral>I do, but human clothes are too hard to mend. They do not have the finesse of Elven garments.");
+~chatplayer("<p,neutral>I need you to repair some Elven clothing as it goes.");
+~chatnpc("<p,neutral>Let me take a look at it then.");
+if (inv_total(inv, mourning_ripped_mourner_legs) = 0) {
+    return;
+}
+inv_del(inv, mourning_ripped_mourner_legs, 1);
+%mourning_quest_bits = setbit_range_toint(%mourning_quest_bits, 1, 2, 4);
+~objbox(mourning_ripped_mourner_legs, "You show the seamstress the Mourner trousers.", 250, 0, 0);
+~chatnpc("<p,neutral>There's something disturbingly familiar about the design of these trousers. They are made for an Elf, even if they are not made by an Elf.");
+~chatplayer("<p,quiz>But can you fix them?");
+~chatnpc("<p,happy>Of course I can, but I will need 2 sheets of silk and some bear fur.");
+
+[label,oronwen_materials]
+~chatplayer("<p,quiz>What do you need to mend my trousers?");
+def_int $held = sub(getbit_range(%mourning_quest_bits, 2, 4), 1);
+def_int $silk = modulo($held, 3);
+def_int $fur = divide($held, 3);
+if ($fur = 0) {
+    if ($silk = 0) {
+        ~chatnpc("<p,neutral>I need bear fur and two sheets of silk.");
+    } else if ($silk = 1) {
+        ~chatnpc("<p,neutral>I need bear fur and one sheet of silk.");
+    } else {
+        ~chatnpc("<p,neutral>I just need bear fur.");
+    }
+} else if ($silk = 0) {
+    ~chatnpc("<p,neutral>I just need two sheets of silk.");
+} else {
+    ~chatnpc("<p,neutral>I just need a sheet of silk.");
+}
+~chatplayer("<p,neutral>Alright.");
+def_boolean $gave_fur = false;
+def_boolean $gave_silk = false;
+if ($fur = 0 & inv_total(inv, fur) > 0) {
+    inv_del(inv, fur, 1);
+    $fur = 1;
+    $gave_fur = true;
+}
+while ($silk < 2 & inv_total(inv, silk) > 0) {
+    inv_del(inv, silk, 1);
+    $silk = add($silk, 1);
+    $gave_silk = true;
+}
+%mourning_quest_bits = setbit_range_toint(%mourning_quest_bits, add(1, add($silk, multiply($fur, 3))), 2, 4);
+if ($gave_fur = true) {
+    ~mesbox("You hand Oronwen some fur.");
+}
+if ($gave_silk = true) {
+    ~mesbox("You hand Oronwen some silk.");
+}
+if ($fur = 1 & $silk = 2) {
+    ~chatnpc("<p,happy>I have all I need to mend your trousers, hand them over and I will get started right away.");
+}
+
+[softtimer,mourning_trousers]
+%mourning_quest_bits = setbit(%mourning_quest_bits, 6);
+clearsofttimer(mourning_trousers);
