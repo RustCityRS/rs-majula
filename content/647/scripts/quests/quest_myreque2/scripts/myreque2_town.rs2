@@ -2,8 +2,7 @@
 // Counts and loc ops come from spec 647/quests/in_aid_of_the_myreque.toml (wiki rev 537833 quest page:
 // 15 piles of rubble, 3 shovels per bucket, 6 planks for the shop, 5 planks + 1 swamp paste for the bank,
 // 10 bronze hatchets + 3 tinderboxes + 10 raw mackerel/snails for the crate).
-// The wiki gives no per-piece plank or nail split and no game messages for these steps; the split
-// and the short messages below are this port's own (on the PR's For-Tyler list).
+// No source gives the game messages for these steps, so they show no text.
 
 [proc,myreque2_has_pickaxe]()(boolean)
 return(inv_total(inv, bronze_pickaxe) > 0 | inv_total(inv, iron_pickaxe) > 0 | inv_total(inv, steel_pickaxe) > 0 | inv_total(inv, mithril_pickaxe) > 0 | inv_total(inv, adamant_pickaxe) > 0 | inv_total(inv, rune_pickaxe) > 0 | inv_total(inv, dragon_pickaxe) > 0);
@@ -40,30 +39,25 @@ return(null);
 @myreque2_clear_wall(null);
 
 [label,myreque2_clear_wall](obj $item)
-if (%burgh_inn_colapsed_wall = 1) {
-    ~mesbox("The rubble has already been cleared.");
+if (%burgh_inn_colapsed_wall = 1 | ~myreque2_has_pickaxe = false) {
     return;
 }
-if (~myreque2_has_pickaxe = false) {
-    ~mesbox("You need a pickaxe in your pack to mine the rubble.");
-    return;
-}
+// STAND-IN: the mining animation and delay for this wall are unrecorded, the bronze pickaxe swing is used.
 anim(human_mining_bronze_pickaxe, 0);
 p_delay(3);
 %burgh_inn_colapsed_wall = 1;
-~mesbox("You mine away the rubble.");
 
 [oploc1,burgh_inn_climb_over]
-// Over the wall to the far side of the loc.
+// STAND-IN: the climb-over destination is unrecorded, the player is put on the far side of the wall.
 p_telejump(movecoord(loc_coord, calc(coordx(loc_coord) - coordx(coord)), 0, calc(coordz(loc_coord) - coordz(coord))));
 
 [oploc1,burgh_inn_trapdoor_closed]
 if (%burgh_inn_colapsed_wall = 0) {
-    ~mesbox("The trapdoor is covered by rubble.");
     return;
 }
 %burgh_inn_trapdoor = 1;
 
+// STAND-IN: the trapdoor and ladder destination tiles are unrecorded, hand-picked tiles are used.
 [oploc1,burgh_inn_trapdoor_open]
 p_telejump(0_54_150_36_32);
 [oploc2,burgh_inn_trapdoor_open]
@@ -75,10 +69,9 @@ p_telejump(0_54_50_35_32);
 // Plaque in the basement (wiki: "discover a plaque in the basement"); the plaque read is a varbit.
 [oploc1,burgh_inn_wall_plaque]
 %burgh_wall_plaque_read = 1;
-~mesbox("You read the plaque.");
 
 // Shovel the rubble: use a spade on an empty bucket in the basement. One bucket holds 3 shovels.
-// The wiki locs for the piles are not placed in the map data, so the pack is the target here.
+// STAND-IN: the rubble pile locs are not placed in the map data, so a spade used on a bucket shovels.
 [opheldu,bucket_empty]
 @myreque2_shovel(bucket_empty, last_useitem);
 [opheldu,burgh_rubble_bucket_1]
@@ -92,7 +85,6 @@ if ($with ! spade | inzone(0_54_150_0_0, 0_54_150_63_63, coord) = false | %burgh
     return;
 }
 if (%burgh_inn_rubble_pile >= ^myreque2_rubble_total) {
-    ~mesbox("There is no more rubble to shovel.");
     return;
 }
 def_obj $next = burgh_rubble_bucket_1;
@@ -111,7 +103,6 @@ if (%burgh_inn_rubble_pile = ^myreque2_rubble_total) {
     if (%myreque_2_quest < ^myreque2_basement_cleared) {
         %myreque_2_quest = ^myreque2_basement_cleared;
     }
-    ~mesbox("The basement is cleared. You find a plaster fragment and a dusty scroll.");
 }
 
 // A bucket of rubble is emptied out.
@@ -132,6 +123,8 @@ p_telejump(movecoord(coord, 0, 1, 0));
 p_telejump(movecoord(coord, 0, -1, 0));
 
 // Roof then wall: planks, nails and a hammer.
+// STAND-IN: the wiki gives only totals (6 planks for the shop, 5 for the bank), no per-piece plank or nail
+// split, so roof and wall take 3 planks and 12 nails each, booth 2 and 10, bank wall 3 and 10.
 [oplocu,burgh_store_roof_broken]
 @myreque2_plank(last_useitem, ^myreque2_store_roof, 3, 12);
 [oplocu,burgh_boared_up_wall_clickzone]
@@ -151,28 +144,23 @@ if ($with = swamppaste & $part ! ^myreque2_bank_booth) {
     return;
 }
 if (%myreque_2_quest < ^myreque2_store_started) {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (inv_total(inv, hammer) = 0) {
-    ~mesbox("You need a hammer to do that.");
     return;
 }
 if ($part = ^myreque2_store_wall & %burgh_store_roof = 0) {
-    ~mesbox("Fix the roof first.");
     return;
 }
 if ($part = ^myreque2_bank_wall & %burgh_bank_booth_open = 0) {
-    ~mesbox("Fix the booth first.");
     return;
 }
 def_namedobj $nail = ~myreque2_nails($nails);
 if (inv_total(inv, woodplank) < $planks | $nail = null) {
-    ~mesbox("You need <tostring($planks)> planks and <tostring($nails)> nails.");
     return;
 }
 if ($part = ^myreque2_bank_booth & inv_total(inv, swamppaste) = 0) {
-    ~mesbox("You need some swamp paste as well.");
     return;
 }
 inv_del(inv, woodplank, $planks);
@@ -193,7 +181,6 @@ switch_int ($part) {
             %myreque_2_quest = ^myreque2_wall_fixed;
         }
 }
-~mesbox("You repair it.");
 
 // Aurel's crate: search it to pack the stock.
 [opheld1,burgh_generalstore_crate]
@@ -201,7 +188,6 @@ switch_int ($part) {
 [label,myreque2_crate]
 def_int $food = calc(inv_total(inv, raw_mackerel) + inv_total(inv, snail_corpse1) + inv_total(inv, snail_corpse2) + inv_total(inv, snail_corpse3));
 if (inv_total(inv, tinderbox) < 3 | $food < 10 | inv_total(inv, bronze_axe) < 10) {
-    ~mesbox("Aurel needs 3 tinderboxes, 10 raw mackerel or raw snails and 10 bronze hatchets.");
     return;
 }
 inv_del(inv, tinderbox, 3);
@@ -222,14 +208,10 @@ inv_del(inv, burgh_generalstore_crate, 1);
 if (%myreque_2_quest < ^myreque2_store_stocked) {
     %myreque_2_quest = ^myreque2_store_stocked;
 }
-~mesbox("You pack the crate and take it back to Aurel.");
 
-// Cornelius hired: the bank booth opens when stage is past the wall.
+// STAND-IN: the casting step has no recording; it takes one of each bar and the sapphire, with no animation or xp.
 [oplocu,burgh_furnace_fired]
 @myreque2_smelt(last_useitem);
-[oploc2,burgh_furnace_fired]
-~mesbox("Use a silver bar, a mithril bar and a sapphire on the furnace with the rod clay mould.");
-
 [label,myreque2_smelt](obj $with)
 if (inv_total(inv, burgh_rod_clay) = 0 | inv_total(inv, silver_bar) = 0 | inv_total(inv, mithril_bar) = 0 | inv_total(inv, sapphire) = 0) {
     ~displaymessage(^dm_default);
@@ -243,4 +225,3 @@ inv_del(inv, silver_bar, 1);
 inv_del(inv, mithril_bar, 1);
 inv_del(inv, sapphire, 1);
 inv_add(inv, burgh_rod_command1, 1);
-~mesbox("You cast a Silvthrill rod from the clay mould.");

@@ -1,0 +1,65 @@
+// The entries are the recordings' journal (V4 to V8): each step is struck through as the next
+// appears.
+// STAND-IN: which entry each stage value shows is not known; they follow the recordings' order
+// against our own stage numbers.
+// STAND-IN: the exact words coloured red are not known; names, places and items are.
+// Before the quest starts there is no journal text: 2011 opens the overview window instead.
+[label,questlist_thigui]
+def_string $text;
+def_int $stage = %thigui_humble;
+
+if (%thigui_quest = ^thigui_not_started) {
+    ~quest_journal("Buyers and Cellars", "");
+    return;
+}
+// The number of the entry the player is on.
+def_int $entry = 1;
+if (%thigui_quest = ^thigui_complete) {
+    $entry = 12;
+} else if ($stage >= ^thigui_humble_chalice) {
+    $entry = 10;
+} else if ($stage >= ^thigui_humble_key) {
+    $entry = 9;
+} else if ($stage >= ^thigui_humble_fire) {
+    $entry = 8;
+} else if ($stage >= ^thigui_humble_looked) {
+    $entry = 7;
+} else if ($stage >= ^thigui_humble_briefed) {
+    $entry = 6;
+} else if ($stage >= ^thigui_humble_sent) {
+    $entry = 5;
+} else if ($stage >= ^thigui_humble_word) {
+    $entry = 4;
+} else if ($stage >= ^thigui_humble_picked) {
+    $entry = 2;
+}
+$text = ~thigui_journal_entry(1, $entry, "Darren Lightfinger, in his cellar under the house north of Lumbridge's forge, has offered to test my pickpocketing skills and offer advice.", "@dbl@@dre@Darren Lightfinger@dbl@, in his @dre@cellar@dbl@ under the @dre@house@dbl@ north of Lumbridge's @dre@forge@dbl@, has offered to test my @dre@pickpocketing@dbl@ skills and offer advice.");
+$text = append($text, ~thigui_journal_entry(2, $entry, "I should practise my thieving technique and return to the Thieves' Guild when I am ready.", "@dbl@I should @dre@practise@dbl@ my thieving technique and return to the @dre@Thieves' Guild@dbl@ when I am ready."));
+$text = append($text, ~thigui_journal_entry(3, $entry, "I should return for further testing.", "@dbl@I should return for @dre@further testing@dbl@."));
+$text = append($text, ~thigui_journal_entry(4, $entry, "Darren can now tell me his plan.", "@dbl@@dre@Darren@dbl@ can now tell me @dre@his plan@dbl@."));
+$text = append($text, ~thigui_journal_entry(5, $entry, "I should go to the grounds of Lumbridge Castle and discover the identity of the chalice's owner from Robin.", "@dbl@I should go to the grounds of @dre@Lumbridge Castle@dbl@ and discover the identity of the chalice's owner from @dre@Robin@dbl@."));
+$text = append($text, ~thigui_journal_entry(6, $entry, "Robin tells me that the chalice has been taken into Lumbridge Swamp by an irritable old man.", "@dbl@@dre@Robin@dbl@ tells me that the chalice has been taken into @dre@Lumbridge Swamp@dbl@ by an irritable old man."));
+$text = append($text, ~thigui_journal_entry(7, $entry, "I need to find a way to divert Father Urhney's attention so I can get the key off him. Maybe Robin can advise me.", "@dbl@I need to find a way to divert @dre@Father Urhney@dbl@'s attention so I can get the @dre@key@dbl@ off him. Maybe @dre@Robin@dbl@ can advise me."));
+$text = append($text, ~thigui_journal_entry(8, $entry, "If I light a fire outside one of the windows of Father Urhney's house, it might distract him enough for me to be able to pick his pocket.", "@dbl@If I light a @dre@fire@dbl@ outside one of the @dre@windows@dbl@ of @dre@Father Urhney@dbl@'s @dre@house@dbl@, it might distract him enough for me to be able to pick his pocket."));
+$text = append($text, ~thigui_journal_entry(9, $entry, "I acquired Urhney's key. Now to steal the chalice from its display case...", "@dbl@I acquired Urhney's @dre@key@dbl@. Now to steal the chalice from its @dre@display case@dbl@..."));
+$text = append($text, ~thigui_journal_entry(10, $entry, "I have stolen the golden chalice. I should deliver it to Darren.", "@dbl@I have stolen the @dre@golden chalice@dbl@. I should deliver it to @dre@Darren@dbl@."));
+$text = append($text, ~thigui_journal_entry(11, $entry, "I have given the chalice to Darren Lightfinger, Guildmaster of the Thieves' Guild.", "@dbl@I have given the chalice to @dre@Darren Lightfinger@dbl@, Guildmaster of the @dre@Thieves' Guild@dbl@."));
+if (%thigui_quest = ^thigui_complete) {
+    $text = append($text, "||@red@QUEST COMPLETE!|@dbl@As a reward I was given @dre@three pamphlets worth 175 Thieving XP each@dbl@, @dre@1 Quest Point@dbl@ and @dre@access to trainers and Hanky Points at the Thieves' Guild@dbl@.|I should speak to Darren again in the Thieves' Guild for another assignment.");
+}
+
+~quest_journal("Buyers and Cellars", $text);
+
+// Entry $number with the player on entry $entry: struck through once passed, shown while current.
+[proc,thigui_journal_entry](int $number, int $entry, string $plain, string $current)(string)
+if ($number > $entry) {
+    return("");
+}
+def_string $line = $current;
+if ($number < $entry) {
+    $line = append("@str@", $plain);
+}
+if ($number = 1) {
+    return($line);
+}
+return(append("|", $line));

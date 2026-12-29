@@ -1,0 +1,621 @@
+// 882:0
+[universe]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+
+// 882:1
+[contents]
+type=layer
+width=480
+height=235
+xmode=abs_centre
+ymode=abs_centre
+layer=universe
+
+// 882:2
+[header]
+type=layer
+height=60
+widthmode=minus
+xmode=abs_centre
+layer=contents
+
+// 882:3
+[body]
+type=layer
+height=60
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=contents
+
+// 882:4
+[options]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=body
+
+// 882:5
+[toolkit_layer]
+type=layer
+height=80
+widthmode=minus
+xmode=abs_centre
+layer=options
+
+// 882:6
+[com_6]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=toolkit_layer
+colour=0x8c785f
+fill=yes
+
+// 882:7
+[com_7]
+type=graphic
+height=76
+widthmode=minus
+xmode=abs_centre
+layer=toolkit_layer
+graphic=graphic_2040
+tiling=yes
+colour=0xffffffff
+
+// 882:8
+[com_8]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=toolkit_layer
+colour=0x4f3b26
+
+// 882:9
+[com_9]
+type=text
+y=5
+width=10
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=toolkit_layer
+textfont=b12_full
+text=Display mode
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 882:10
+[toolkit_0_button]
+type=layer
+x=-120
+y=25
+width=110
+height=50
+xmode=abs_centre
+layer=toolkit_layer
+
+// 882:11
+[com_11]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_0_button
+textfont=p11_full
+text=Safe Mode
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:12
+[com_12]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_0_button
+colour=0xffffffff
+
+// 882:13
+[toolkit_1_button]
+type=layer
+x=120
+y=25
+width=110
+height=50
+xmode=abs_centre
+layer=toolkit_layer
+
+// 882:14
+[com_14]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_1_button
+textfont=p11_full
+text=High Detail
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:15
+[com_15]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_1_button
+colour=0xffffffff
+
+// 882:16
+[toolkit_2_button]
+type=layer
+y=25
+width=110
+height=50
+xmode=abs_centre
+layer=toolkit_layer
+
+// 882:17
+[com_17]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_2_button
+textfont=p11_full
+text=Standard Detail
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:18
+[com_18]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_2_button
+colour=0xffffffff
+
+// 882:19
+[windowmode_layer]
+type=layer
+y=83
+height=70
+widthmode=minus
+xmode=abs_centre
+layer=options
+
+// 882:20
+[com_20]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_layer
+colour=0x8c785f
+fill=yes
+op10= 
+
+// 882:21
+[com_21]
+type=graphic
+height=76
+widthmode=minus
+xmode=abs_centre
+layer=windowmode_layer
+graphic=graphic_2040
+tiling=yes
+colour=0xffffffff
+op10= 
+
+// 882:22
+[com_22]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_layer
+colour=0x4f3b26
+op10= 
+
+// 882:23
+[com_23]
+type=text
+y=5
+width=10
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=windowmode_layer
+textfont=b12_full
+text=Screen Sizing
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 882:24
+[windowmode_1_button]
+type=layer
+x=-90
+y=5
+width=75
+height=60
+xmode=abs_centre
+layer=windowmode_layer
+
+// 882:25
+[windowmode_1_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_1_button
+colour=0xffffffff
+
+// 882:26
+[windowmode_1_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_1_button
+textfont=p11_full
+text=Fixed
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:27
+[windowmode_2_button]
+type=layer
+y=5
+width=75
+height=60
+xmode=abs_centre
+layer=windowmode_layer
+
+// 882:28
+[windowmode_2_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_2_button
+colour=0xffffffff
+
+// 882:29
+[windowmode_2_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_2_button
+textfont=p11_full
+text=Resizeable
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:30
+[windowmode_3_button]
+type=layer
+x=90
+y=5
+width=75
+height=60
+xmode=abs_centre
+layer=windowmode_layer
+
+// 882:31
+[windowmode_3_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_3_button
+colour=0xffffffff
+
+// 882:32
+[windowmode_3_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_3_button
+textfont=p11_full
+text=Fullscreen
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 882:33
+[resolutions]
+type=layer
+x=180
+y=49
+width=75
+height=16
+xmode=abs_centre
+layer=windowmode_layer
+
+// 882:34
+[advanced_layer]
+type=layer
+y=156
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=options
+
+// 882:35
+[com_35]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=advanced_layer
+colour=0x8c785f
+fill=yes
+op10= 
+
+// 882:36
+[com_36]
+type=graphic
+height=76
+widthmode=minus
+xmode=abs_centre
+layer=advanced_layer
+graphic=graphic_2040
+tiling=yes
+colour=0xffffffff
+op10= 
+
+// 882:37
+[com_37]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=advanced_layer
+colour=0x4f3b26
+op10= 
+
+// 882:38
+[com_38]
+type=text
+y=5
+width=10
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=advanced_layer
+textfont=b12_full
+text=Advanced
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 882:39
+[advanced]
+type=layer
+y=25
+width=20
+widthmode=minus
+xmode=abs_centre
+layer=advanced_layer
+
+// 882:40
+[brightness_container]
+type=layer
+y=25
+width=128
+height=16
+layer=advanced_layer
+noclickthrough=yes
+op10= 
+
+// 882:41
+[com_41]
+type=graphic
+widthmode=minus
+heightmode=minus
+ymode=abs_centre
+layer=brightness_container
+graphic=km_sliderbase
+colour=0xffffffff
+op10= 
+onclick=loginscreen_slider_click(loginscreen_graphics_options:brightness_dragzone, loginscreen_graphics_options:brightness_slider, 0, 3)
+
+// 882:42
+[brightness_max]
+type=layer
+width=8199
+widthmode=proportion
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=brightness_container
+noclickthrough=yes
+op10= 
+onclick=loginscreen_slider_click(loginscreen_graphics_options:brightness_dragzone, loginscreen_graphics_options:brightness_slider, -1, 3)
+
+// 882:43
+[brightness_dragzone]
+type=layer
+width=16
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=brightness_container
+noclickthrough=yes
+op10= 
+onclick=loginscreen_slider_click(loginscreen_graphics_options:brightness_dragzone, loginscreen_graphics_options:brightness_slider, event_mousex, 3)
+
+// 882:44
+[brightness_slider]
+type=layer
+width=16
+height=16
+ymode=abs_centre
+layer=brightness_dragzone
+noclickthrough=yes
+ondragcomplete=loginscreen_slider_drag(loginscreen_graphics_options:brightness_dragzone, event_com, event_mousex, 3)
+
+// 882:45
+[com_45]
+type=graphic
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=brightness_slider
+graphic=km_sliderbutton
+colour=0xffffffff
+
+// 882:46
+[cancel]
+type=graphic
+width=26
+height=23
+xmode=abs_right
+ymode=abs_centre
+layer=header
+graphic="close_buttons,6"
+colour=0xffffffff
+onmouseover=graphic_swapper(event_com, "close_buttons,7")
+onmouseleave=graphic_swapper(event_com, "close_buttons,6")
+
+// 882:47
+[com_47]
+type=text
+height=27
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+layer=header
+textfont=welcome_font_large
+text=Graphics Options
+textalignh=centre
+textshadow=yes
+colour=0x692f07
+
+// 882:48
+[messages]
+type=text
+height=27
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=header
+textfont=p11_full
+text=If the game runs slowly on your computer, please try reducing these settings.
+textalignh=centre
+textalignv=centre
+colour=0x362918
+
+// 882:49
+[dropdown]
+type=layer
+width=100
+height=50
+hide=yes
+noclickthrough=yes
+op10= 
+
+// 882:50
+[com_50]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=dropdown
+colour=0x000000
+fill=yes
+op10= 
+
+// 882:51
+[com_51]
+type=line
+heightmode=minus
+ymode=abs_centre
+layer=dropdown
+colour=0xffff7f
+op10= 
+
+// 882:52
+[com_52]
+type=line
+x=1
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=dropdown
+colour=0xffff7f
+op10= 
+
+// 882:53
+[com_53]
+type=line
+y=1
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=dropdown
+colour=0xffff7f
+op10= 
+
+// 882:54
+[dropdown_list]
+type=layer
+x=1
+width=18
+height=1
+widthmode=minus
+heightmode=minus
+layer=dropdown
+op10= 
+
+// 882:55
+[dropdown_scrollbar]
+type=layer
+x=1
+width=16
+height=1
+heightmode=minus
+xmode=abs_right
+layer=dropdown
+op10= 

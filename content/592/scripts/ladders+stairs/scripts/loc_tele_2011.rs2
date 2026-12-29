@@ -1,0 +1,79 @@
+// 2011's ladders, stairs and trapdoors 289's scripts do not reach: 2011
+// re-placed many of 289's and re-issued some under new ids (the Lumbridge
+// castle cellar's ladder is 2011's 29355). tools/loc_teles_2011.py turns
+// void-634's record of each climb (its own data, not proven 2011's) into
+// loc_tele_2011 rows: a row per placement, and per loc and op a default (the
+// delta most of its placements share). A loc no script names carries
+// category loc_tele_2011; 289's stairs fall back here where they would say
+// "unhandled". 530 keeps the rows whose loc its cache has as 647's (same name
+// and ops) and, for a placement row, whose 530 map places it there or the
+// loc it opens from.
+[oploc1,_loc_tele_2011] @loc_tele_2011_op(1);
+[oploc2,_loc_tele_2011] @loc_tele_2011_op(2);
+[oploc3,_loc_tele_2011] @loc_tele_2011_op(3);
+[oploc4,_loc_tele_2011] @loc_tele_2011_op(4);
+[oploc5,_loc_tele_2011] @loc_tele_2011_op(5);
+
+[label,loc_tele_2011_op](int $op)
+if (~loc_tele_2011($op) = false) {
+    mes("Nothing interesting happens.");
+}
+
+[proc,loc_tele_2011](int $op)(boolean)
+def_dbrow $row = ~loc_tele_2011_row($op);
+if ($row = null & $op = 1) {
+    def_dbrow $up = ~loc_tele_2011_row(2);
+    def_dbrow $down = ~loc_tele_2011_row(3);
+    if ($up ! null & $down ! null) {
+        if (~p_choice2_header("Climb up.", 1, "Climb down.", 2, "Climb up or down?") = 1) {
+            $row = $up;
+        } else {
+            $row = $down;
+        }
+        if_close;
+    }
+}
+if ($row = null) {
+    return(false);
+}
+~loc_tele_2011_go($row);
+return(true);
+
+// Prefer the route for this placement over the loc's default for the same op.
+[proc,loc_tele_2011_row](int $op)(dbrow)
+def_dbrow $default = null;
+db_find(loc_tele_2011:loc, loc_type);
+def_dbrow $row = db_findnext;
+while ($row ! null) {
+    if (db_getfield($row, loc_tele_2011:op, 0) = $op) {
+        if (db_getfieldcount($row, loc_tele_2011:coord) = 0) {
+            if ($default = null) {
+                $default = $row;
+            }
+        } else if (db_getfield($row, loc_tele_2011:coord, 0) = loc_coord) {
+            return($row);
+        }
+    }
+    $row = db_findnext;
+}
+return($default);
+
+// A delta is from the player's tile, as 289's ladders move (and void-634's).
+// Ladders climb as 289's do (~climb_ladder); stairs are walked onto the floor.
+[proc,loc_tele_2011_go](dbrow $row)
+def_coord $dest;
+if (db_getfield($row, loc_tele_2011:delta, 0) = true) {
+    $dest = movecoord(coord, db_getfield($row, loc_tele_2011:dx, 0), db_getfield($row, loc_tele_2011:dlevel, 0), db_getfield($row, loc_tele_2011:dz, 0));
+} else {
+    $dest = db_getfield($row, loc_tele_2011:dest, 0);
+}
+p_arrivedelay;
+if (db_getfield($row, loc_tele_2011:ladder, 0) = true) {
+    def_boolean $up = false;
+    if (coordy($dest) > coordy(coord) | coordz($dest) < sub(coordz(coord), 3000)) {
+        $up = true;
+    }
+    ~climb_ladder($dest, $up);
+    return;
+}
+p_telejump($dest);
