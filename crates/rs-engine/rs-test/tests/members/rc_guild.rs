@@ -106,7 +106,7 @@ fn portal(engine: &mut Engine, client: &mut HarnessClient, x: u16, z: u16) {
         .get_by_debugname("rcguild_wiztower_portal")
         .expect("the portal")
         .id;
-    client.op_loc(1, x, z, TypeId::from_int(i32::from(loc)));
+    client.op_loc(1, x, z, loc);
     for _ in 0..6 {
         engine.tick();
     }
