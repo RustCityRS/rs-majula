@@ -76,7 +76,6 @@ fn set_level(engine: &mut Engine, pid: Pid, stat: usize, level: u16) {
     let player = engine.harness_player_mut(pid).unwrap();
     player.stats.levels[stat] = level;
     player.stats.base_levels[stat] = level;
-    player.stats.base_levels[stat] = level;
 }
 
 fn run(engine: &mut Engine, client: &mut HarnessClient, ticks: u32) -> Vec<String> {
