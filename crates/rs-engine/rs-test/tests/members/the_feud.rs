@@ -9,6 +9,7 @@ use rs_util::Nid;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_engine::counters::{self, COUNTERS};
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
@@ -170,6 +171,8 @@ fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str, n: u3
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        // The client's keepalive: a silent client is logged out after 100 cycles.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
     }
     client.packets();
@@ -205,7 +208,6 @@ fn npc_at(engine: &Engine, name: &str) -> Option<(Nid, u8, u16, u16)> {
 
 /// Puts the player on a free tile beside `name`: the walking between places is not under test.
 fn go_to(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
-    println!("step: go to {name}");
     let (nid, level, x, z) = npc_at(engine, name).unwrap_or_else(|| panic!("{name} is spawned"));
     let (sx, sz) = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
@@ -247,7 +249,6 @@ fn click(
     (x, z): (u16, u16),
     item: Option<&str>,
 ) {
-    println!("step: click {loc}");
     let id = engine.cache.locs.get_by_debugname(loc).expect(loc).id;
     match item {
         Some(item) => {
@@ -265,14 +266,12 @@ fn stand(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), le
 }
 
 fn press(engine: &mut Engine, client: &mut HarnessClient, button: &str) {
-    println!("step: press {button}");
     client.if_button(1, com(&format!("the_feud_safe:{button}")), u16::MAX, TypeId::NULL);
     settle(engine, client, 2);
 }
 
 /// Attacks the spawned champion until the stage reaches `until`.
 fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, until: i32) {
-    println!("step: kill {name}");
     let errors = counters::get(&COUNTERS.script_errors);
     for tick in 0..1000 {
         if stage(engine, client) >= until {
