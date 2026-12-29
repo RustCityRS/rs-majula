@@ -84,13 +84,6 @@ fn login(engine: &mut Engine, name: &str, x: u16, z: u16) -> HarnessClient {
     client
 }
 
-fn beside(x: u16, z: u16) -> impl Iterator<Item = (u16, u16)> {
-    [(0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (-1, -1)]
-        .into_iter()
-        .map(move |(dx, dz): (i16, i16)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .filter(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
-}
-
 /// A spawned npc of that name: its nid and tile (level in `y`).
 fn npc(engine: &Engine, name: &str) -> (Nid, u16, u8, u16) {
     let want = *engine.cache.npcs.debugnames.get(name).unwrap();
