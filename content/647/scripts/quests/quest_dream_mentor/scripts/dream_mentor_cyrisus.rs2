@@ -1,0 +1,36 @@
+// The Fallen Man. Text: runescape.wiki Transcript:Dream Mentor (oldid 9792134). Requirements:
+// runescape.wiki Dream Mentor (oldid 529457).
+[opnpc1,dream_cyrisus_unconscious]
+// No source gives the refusal, or what he says once started (later parts add the feeding), so both are
+// the default message.
+if (%dream_prog > ^dream_mentor_not_started | ~dream_mentor_requirements = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~p_choice2_header("Yes.", 1, "No.", 2, "This guy seems a little down on his luck. Do you want to help him?") = 2) {
+    return;
+}
+%dream_prog = ^dream_mentor_started;
+~mesbox("Torn clothes, covered in bruises and cuts... This man must have been down here a long time. He seems to have a pulse. And he's definitely breathing, although very weakly. Let's have a closer inspection of this man. The following screen will show you the man's stats. You can find out more information by clicking on the stat names. His stats will need improving to the bar markers to progress.");
+~dream_mentor_status;
+
+[opnpc3,dream_cyrisus_unconscious]
+~dream_mentor_status;
+
+// Lunar Diplomacy, Eadgar's Ruse and combat level 85.
+[proc,dream_mentor_requirements]()(boolean)
+if (%lunar_quest_main = ^lunar_diplomacy_complete & %eadgar_quest >= ^eadgar_complete & ~player_combat_level >= 85) {
+    return(true);
+}
+return(false);
+
+// Interface 521: each bar is a 200 px rectangle that starts 195 px or 194 px left of its frame and
+// slides right 2 px per percent (positions from the cache's layout).
+[proc,dream_mentor_status]
+if_openmain(dream_cyrisus);
+if_settext(dream_cyrisus:dream_health_text, "<tostring(%dream_health)>%");
+if_settext(dream_cyrisus:dream_spirit_text, "<tostring(%dream_spirit)>%");
+if_settext(dream_cyrisus:dream_armament_text, "<tostring(%dream_armament)>%");
+if_setposition(dream_cyrisus:dream_health_bar, calc(2 * %dream_health - 195), 6);
+if_setposition(dream_cyrisus:dream_spirit_bar, calc(2 * %dream_spirit - 195), 8);
+if_setposition(dream_cyrisus:dream_armament_bar, calc(2 * %dream_armament - 194), 6);

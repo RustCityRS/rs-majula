@@ -157,6 +157,9 @@ if (%zemo_main = ^zemo_complete) {
 if (%princequest = ^prince_complete) {
     $questpoints = add($questpoints, ^prince_questpoints); 
 }
+if (%dream_prog = ^dream_mentor_complete) {
+    $questpoints = add($questpoints, ^dream_mentor_questpoints);
+}
 if (%contact = ^contact_complete) {
     $questpoints = add($questpoints, ^contact_questpoints);
 }

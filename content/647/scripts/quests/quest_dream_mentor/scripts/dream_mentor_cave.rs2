@@ -1,0 +1,13 @@
+// The crawl into the cave under Lunar Isle and back out (cache 786 maps l36_161 and m36_161: the two
+// dream_cave_wall_entrance locs). Neither arrival tile is sourced: each is the open tile in front of the
+// other entrance. The instance copy of the first entrance has no partner and does nothing.
+[oploc1,dream_cave_wall_entrance]
+if (loc_coord = 2_36_161_31_42) {
+    p_telejump(2_36_161_37_52);
+    return;
+}
+if (loc_coord = 2_36_161_37_51) {
+    p_telejump(2_36_161_31_41);
+    return;
+}
+~displaymessage(^dm_default);
