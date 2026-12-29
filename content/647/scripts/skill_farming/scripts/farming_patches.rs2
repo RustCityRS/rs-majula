@@ -61,6 +61,8 @@ switch_obj (last_useitem) {
     case spade : @farming_clear;
     case bucket_compost, bucket_supercompost : @farming_compost;
     case potato_seed, onion_seed, cabbage_seed, tomato_seed, sweetcorn_seed, strawberry_seed, watermelon_seed : @farming_plant;
+    case marigold_seed, rosemary_seed, nasturtium_seed, woad_seed, limpwurt_seed, atfal_lily_seed : @farming_plant_flower;
+    case scarecrow_complete : @farming_place_scarecrow;
     case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8 : @farming_water;
     case plant_cure : @farming_cure;
     case default : ~displaymessage(^dm_default);
@@ -71,12 +73,20 @@ switch_obj (last_useitem) {
 if (divide(~farming_patch_value(loc_type), ^farming_state) = ^farming_dead) {
     @farming_clear;
 }
+if (~farming_flower_grown(~farming_patch_value(loc_type)) = true) {
+    @farming_pick_flower;
+}
 @farming_rake;
 
 // One weed a go; p_oploc keeps at it until the patch is weeded.
 [label,farming_rake]
 ~farming_grow;
-if (~farming_patch_value(loc_type) >= ^farming_weeded | inv_total(inv, rake) < 1) {
+// Weeds round a scarecrow are raked back up to the bare scarecrow.
+def_int $bare = ^farming_weeded;
+if (~farming_patch_value(loc_type) >= ^farming_scarecrow_weeds) {
+    $bare = ^farming_scarecrow;
+}
+if (~farming_patch_value(loc_type) >= $bare | inv_total(inv, rake) < 1) {
     return;
 }
 anim(farming_raking, 0);
@@ -90,7 +100,7 @@ if (inv_freespace(inv) > 0) {
     inv_add(inv, weeds, 1);
 }
 stat_advance(farming, ^farming_weed_xp);
-if ($value < ^farming_weeded) {
+if ($value < $bare) {
     p_oploc(1);
 }
 
@@ -131,6 +141,8 @@ if ($elapsed <= 0) {
 // STAND-IN: crops grow a stage on each second five-minute cycle, the sourced ten
 // minutes; where 2011's ten-minute ticks fell is not known.
 def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
+// White lilies grow a stage each twenty minutes.
+def_int $twenties = calc($cycle / 4 - %farming_growth_cycle / 4);
 %farming_growth_cycle = $cycle;
 %farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens, 0);
 %farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens, 1);
@@ -140,10 +152,10 @@ def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
 %farming_veg_varbit_6 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_6, $elapsed), $tens, 5);
 %farming_veg_varbit_7 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_7, $elapsed), $tens, 6);
 %farming_veg_varbit_8 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_8, $elapsed), $tens, 7);
-%farming_flower_varbit_1 = ~farming_regrow(%farming_flower_varbit_1, $elapsed);
-%farming_flower_varbit_2 = ~farming_regrow(%farming_flower_varbit_2, $elapsed);
-%farming_flower_varbit_3 = ~farming_regrow(%farming_flower_varbit_3, $elapsed);
-%farming_flower_varbit_4 = ~farming_regrow(%farming_flower_varbit_4, $elapsed);
+%farming_flower_varbit_1 = ~farming_flower_advance(%farming_flower_varbit_1, $elapsed, $twenties, 0);
+%farming_flower_varbit_2 = ~farming_flower_advance(%farming_flower_varbit_2, $elapsed, $twenties, 1);
+%farming_flower_varbit_3 = ~farming_flower_advance(%farming_flower_varbit_3, $elapsed, $twenties, 2);
+%farming_flower_varbit_4 = ~farming_flower_advance(%farming_flower_varbit_4, $elapsed, $twenties, 3);
 
 [proc,farming_regrow](int $value, int $elapsed)(int)
 if ($value > ^farming_weeded) {

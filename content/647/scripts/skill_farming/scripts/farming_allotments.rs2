@@ -141,7 +141,7 @@ if (calc($new - $crop) >= $cycles) {
 }
 // Water lasts one cycle. STAND-IN: watering stops disease for that cycle; the
 // 2011 Knowledge Base only says it reduces the chance, by no stated amount.
-if ($state = ^farming_watered | testbit(%farming_veg_compost, calc(^farming_paid_bit + $patch)) = ^true) {
+if ($state = ^farming_watered | testbit(%farming_veg_compost, calc(^farming_paid_bit + $patch)) = ^true | ~farming_veg_protected($crop, $patch) = ^true) {
     return($new);
 }
 // STAND-IN: disease chance a cycle, in 1000: 65 untreated, 55 compost, 46
@@ -195,8 +195,7 @@ if (~farming_veg_grown(~farming_patch_value(loc_type)) = true) {
 ~farming_grow;
 def_int $patch = ~farming_veg_index(loc_type);
 if ($patch < 0) {
-    ~displaymessage(^dm_default);
-    return;
+    @farming_compost_flower;
 }
 if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_veg_compost($patch) > 0) {
     return;
@@ -310,9 +309,11 @@ if (inv_total(inv, spade) < 1) {
 def_int $value = ~farming_patch_value(loc_type);
 def_boolean $flower = false;
 if (~farming_veg_index(loc_type) < 0) {
-    // Flowers are planted in a later part; only their dead are cleared here.
-    if (divide($value, ^farming_state) ! ^farming_dead) {
-        ~displaymessage(^dm_default);
+    if ($value >= ^farming_scarecrow_weeds & $value <= ^farming_scarecrow) {
+        @farming_take_scarecrow;
+    }
+    // Weeds are raked, not dug.
+    if ($value <= ^farming_weeded) {
         return;
     }
     $flower = true;
@@ -324,7 +325,7 @@ mes("You start digging the farming patch...");
 // STAND-IN: clearing time, 3 ticks.
 p_delay(2);
 if ($flower = true) {
-    ~farming_set_patch(loc_type, ^farming_weeded);
+    ~farming_flower_empty(loc_type);
 } else {
     ~farming_veg_empty(loc_type);
 }
