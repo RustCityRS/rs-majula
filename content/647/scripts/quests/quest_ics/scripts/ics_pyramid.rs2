@@ -3,8 +3,8 @@
 // puzzle data): flashback 1's crushers/traps and tile puzzle, flashback 2's guardian god fight.
 // Wake, chamber and exit tiles are this port's: no source gives them (PR list).
 
-// Pyramid door, flashback 1: touching the door with a cat. The walk (crushers, pit traps, mummies, scarabs)
-// is not built: no source gives its coordinates. The tile puzzle (interface 147) is.
+// Pyramid door, flashback 1: touching the door with a cat, then the walk (crushers below), the pit and the
+// tile puzzle (interface 147) at the west door. Floor traps, mummies and scarabs are not built (PR list).
 // The pyramid and the ground up to the door are blocked in m51_43 (rows to z 27); the door is used from the north,
 // so every way out of the pyramid lands at 30,29.
 [oploc1,icthalarins_temple_door]
@@ -21,9 +21,10 @@ if (%ics_little_var = ^ics_sophanem) {
     mes("Your vision begins to swim before you collapse.");
     p_delay(2);
     mes("Before you can settle, you feel your body moving as if it were on strings.");
-    p_telejump(0_51_143_36_43);
+    // The ladder end (l51_143): from here the player walks the crushers to the pit.
+    p_telejump(0_51_143_13_21);
+    softtimer(ics_crushers, 1);
     ~chatplayer("<p,sad>I must go to the heart of the pyramid. Did I say that? Something strange is going on. Perhaps I should just go with it...for now.");
-    ~ics_tile_open;
     return;
 }
 // From the High Priest's word on, a cat opens the door into the burial chamber (l51_143: the ladder end).
@@ -201,6 +202,10 @@ if (coordz(coord) <= coordz(loc_coord)) {
     return;
 }
 if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
+    if (%ics_little_var = ^ics_sophanem) {
+        ~ics_tile_open;
+        return;
+    }
     if (%ics_little_var = ^ics_flashback2_active) {
         p_telejump(loc_coord);
         return;
@@ -225,6 +230,37 @@ if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
     return;
 }
 mes("The door is firmly shut.");
+
+// Flashback 1's wall crushers, on the tiles l51_143 puts them: "If you touch them, you will receive 80 damage"
+// (wiki, spec 'Flashback 1'). Checked once a tick, so a running player's middle tile is missed, and a
+// player who stands on one is hit again each tick: stand-ins, as no source gives the timing.
+[softtimer,ics_crushers]
+if (%ics_little_var ! ^ics_sophanem | inzone(0_51_143_0_0, 0_51_143_63_63, coord) = false) {
+    clearsofttimer(ics_crushers);
+    return;
+}
+switch_coord (coord) {
+    case 0_51_143_24_19, 0_51_143_25_19, 0_51_143_26_18, 0_51_143_27_18,
+         0_51_143_28_19, 0_51_143_29_19, 0_51_143_30_18, 0_51_143_31_18 :
+        queue(damage_player, 0, 80);
+    case 0_51_143_32_36, 0_51_143_33_36, 0_51_143_35_33, 0_51_143_35_37,
+         0_51_143_36_33, 0_51_143_36_37, 0_51_143_38_32, 0_51_143_38_36,
+         0_51_143_39_32, 0_51_143_39_36 :
+        queue(damage_player, 0, 80);
+}
+
+// The Wanderer's passage (l51_44 rock at 59,41, open once she has shown it: ics_ent_open) into the east
+// side of the city, and the crack in the city's north-east wall (l51_43 57,44) the wiki leaves by. The
+// tile inside is this port's.
+[oploc1,icthal_entrance_open]
+p_telejump(0_51_43_55_44);
+
+[oploc1,ics_wall_crack]
+if (coordx(coord) < coordx(loc_coord)) {
+    p_telejump(loc_coord);
+    return;
+}
+p_telejump(movecoord(loc_coord, -1, 0, 0));
 
 [oploc1,ics_ladder]
 p_telejump(0_51_43_30_29);

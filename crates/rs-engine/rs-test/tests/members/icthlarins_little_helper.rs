@@ -399,6 +399,78 @@ fn solve_tiles(engine: &mut Engine, client: &mut HarnessClient) {
     ticks(engine, 4);
 }
 
+fn login_at(engine: &mut Engine, name: &str, (x, z): (u16, u16), var: i32) -> HarnessClient {
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    engine.tick();
+    set_main_var(engine, client.pid, var);
+    life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+    engine.harness_telejump(client.pid, x, 0, z);
+    ticks(engine, 3);
+    client.packets();
+    client
+}
+
+/// The salt lake west of the city fills an empty bucket.
+#[test]
+fn the_salt_lake_fills_a_bucket() {
+    runner::on_loaded_engine(|engine| {
+        let water = at(51, 44, 25, 28);
+        let mut client = login_at(engine, "ics_lake", (water.0 + 1, water.1), 8);
+        give(engine, client.pid, &[("bucket_empty", 1)]);
+        engine.tick();
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        use_on_loc(engine, &mut client, water, "icthalarins_waters_edge", "bucket_empty");
+        assert!(slot_of(engine, client.pid, "ics_little_saltwaterbucket").is_some());
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+    });
+}
+
+/// Once the Wanderer has shown it, the rock is a way into the city; the wall crack leads out.
+#[test]
+fn the_rock_passage_and_the_wall_crack() {
+    runner::on_loaded_engine(|engine| {
+        let rock = at(51, 44, 59, 41);
+        let mut client = login_at(engine, "ics_rock", (rock.0 - 1, rock.1), 2);
+        let id = multi_var(engine, "ics_little_multi");
+        engine.harness_player_mut(client.pid).unwrap().vars.set(id, VarValue::Int(1 << 20));
+        ticks(engine, 2);
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        click_loc(engine, &mut client, 1, rock, "ics_little_entrance_multi");
+        assert_eq!(here(engine, &client), at(51, 43, 55, 44));
+        click_loc(engine, &mut client, 1, at(51, 43, 57, 44), "ics_wall_crack");
+        assert_eq!(here(engine, &client), at(51, 43, 57, 44));
+        click_loc(engine, &mut client, 1, at(51, 43, 57, 44), "ics_wall_crack");
+        assert_eq!(here(engine, &client), at(51, 43, 56, 44));
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+    });
+}
+
+/// Standing on a wall crusher's tile in flashback 1 hurts.
+#[test]
+fn a_wall_crusher_crushes() {
+    runner::on_loaded_engine(|engine| {
+        // The door is what starts the watch.
+        let outside = at(51, 43, 30, 29);
+        let mut client = login_at(engine, "ics_crush", outside, 2);
+        give(engine, client.pid, &[("kittenobject", 1)]);
+        engine.tick();
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        click_loc(engine, &mut client, 1, at(51, 43, 30, 26), "icthalarins_temple_door");
+        converse(engine, &mut client, &[], 100);
+        ticks(engine, 12);
+        assert_eq!(here(engine, &client), at(51, 143, 13, 21));
+        let before = life::get(engine, client.pid);
+        let (x, z) = at(51, 143, 24, 19);
+        engine.harness_telejump(client.pid, x, 0, z);
+        ticks(engine, 1);
+        engine.harness_telejump(client.pid, x - 1, 0, z);
+        ticks(engine, 3);
+        assert!(before - life::get(engine, client.pid) >= 80, "not crushed");
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+    });
+}
+
 /// From the Wanderer's first talk to the reward, with no stage set and no teleport inside the pyramid.
 #[test]
 fn quest_plays_from_first_talk_to_reward() {
@@ -409,7 +481,7 @@ fn quest_plays_from_first_talk_to_reward() {
         let mut client = engine.harness_login_returning("ics_full").expect("login");
         engine.tick();
         eprintln!("ics step: logged in");
-        // Items from elsewhere: the cat is Gertrude's Cat's, the salt the Slayer shop's (PR #396).
+        // Items from elsewhere: the cat is Gertrude's Cat's, the salt from the lake and the font.
         give(
             engine,
             client.pid,
@@ -421,7 +493,6 @@ fn quest_plays_from_first_talk_to_reward() {
                 ("willow_logs", 1),
                 ("knife", 1),
                 ("bucket_empty", 1),
-                ("slayer_bag_of_salt", 1),
             ],
         );
         let p = engine.harness_player_mut(client.pid).unwrap();
@@ -443,7 +514,13 @@ fn quest_plays_from_first_talk_to_reward() {
         click_loc(engine, &mut client, 1, town(30, 26), "icthalarins_temple_door");
         converse(engine, &mut client, &[], 100);
         ticks(engine, 12);
-        assert_eq!(here(engine, &client), tomb(36, 43));
+        assert_eq!(here(engine, &client), tomb(13, 21));
+        // Past the crushers, over the pit, and the puzzle at the west door.
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+        click_loc(engine, &mut client, 2, tomb(27, 42), "ics_little_pit_to");
+        ticks(engine, 80);
+        assert!(here(engine, &client).1 > tomb(0, 44).1, "north of the pit");
+        click_loc(engine, &mut client, 1, tomb(16, 47), "icthalarins_ancient_temple_door");
         solve_tiles(engine, &mut client);
         assert_eq!(stage(engine, &client), 3);
 
@@ -481,6 +558,14 @@ fn quest_plays_from_first_talk_to_reward() {
         travel(engine, &mut client, town(17, 24));
         chat(engine, &mut client, "ics_little_hipriest_town", &[]);
         assert_eq!(stage(engine, &client), 8);
+        // The salt: the lake, the font, the font again.
+        travel(engine, &mut client, at(51, 44, 26, 28));
+        use_on_loc(engine, &mut client, at(51, 44, 25, 28), "icthalarins_waters_edge", "bucket_empty");
+        let font = town(41, 4);
+        travel(engine, &mut client, font);
+        use_on_loc(engine, &mut client, font, "icthalarins_suntrap_centre", "ics_little_saltwaterbucket");
+        click_loc(engine, &mut client, 1, font, "icthalarins_suntrap_centre");
+        assert!(slot_of(engine, client.pid, "ics_little_pileofsalt").is_some());
         travel(engine, &mut client, town(18, 14));
         chat(engine, &mut client, "embalmer", &[]);
         travel(engine, &mut client, town(40, 37));
