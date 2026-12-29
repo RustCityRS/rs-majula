@@ -18,6 +18,11 @@ switch_obj(last_useitem) {
     case blankrune, blankrune_high : @runecraft_runes;
     case tiara : @runecraft_bind_tiara;
     case dramen_staff : @lunar_staff_enchant;
+    case slug2_rune_earth_blank : ~slug2_empower(slug2_rune_earth_blank, slug2_rune_earth, ^slug2_altar_earth);
+    case slug2_rune_air_blank : ~slug2_empower(slug2_rune_air_blank, slug2_rune_air, ^slug2_altar_air);
+    case slug2_rune_fire_blank : ~slug2_empower(slug2_rune_fire_blank, slug2_rune_fire, ^slug2_altar_fire);
+    case slug2_rune_water_blank : ~slug2_empower(slug2_rune_water_blank, slug2_rune_water, ^slug2_altar_water);
+    case slug2_rune_mind_blank : ~slug2_empower(slug2_rune_mind_blank, slug2_rune_mind, ^slug2_altar_mind);
     case default : ~displaymessage(^dm_default);
 }
 
