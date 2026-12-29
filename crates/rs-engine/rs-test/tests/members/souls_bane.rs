@@ -820,7 +820,10 @@ fn kill_all_of(
                 break;
             }
             if tick % 8 == 0 {
-                if let Some((nid, ..)) = npcs(engine, name).into_iter().next() {
+                // They are aggressive and the room is single combat: only the one
+                // that has the player can be attacked, so try each in turn.
+                let list = npcs(engine, name);
+                if let Some(&(nid, ..)) = list.get(tick / 8 % list.len().max(1)) {
                     engine.get_npc_mut(nid).unwrap().npc.stats.levels
                         [NpcStat::Hitpoints as usize] = 1;
                     client.op_npc(2, nid);
