@@ -1,0 +1,120 @@
+// Olaf's Quest, back to Olaf: the damp planks, the fire and Sven's last map. Every line is the 2011
+// wiki's Olaf's Quest dialogue transcript, "Back to Olaf Hradson" and after. The wiki gives no
+// free-space line for the first planks beyond Olaf's, nor a fire timer: none is made up.
+
+// Both carvings delivered.
+[label,olaf_return]
+~chatplayer("<p,quiz>Olaf, are you all right?");
+~chatnpc("<p,sad>So...cold...need...fire.");
+~chatplayer("<p,neutral>I delivered your carvings as you asked. Your family would like to see you again.");
+~chatplayer("<p,neutral>Here, let me get you to the village before you freeze to death.");
+~chatnpc("<p,sad>I won't...go...anywhere until...I'm ready. I don't...care if I...freeze.");
+~chatnpc("<p,sad>I'd rather...die...than suffer...the shame.");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,sad>Just get the...fire burning again. I have...some driftwood...you can use...when you can carry it.");
+    return;
+}
+~chatnpc("<p,sad>Just get the...fire burning. Use...these.");
+inv_add(inv, olaf_woodplank, 1);
+%olaf_quest_var = ^olafq_planks_given;
+~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
+~chatplayer("<p,angry>Well, at least give me the map like you promised!");
+~chatnpc("<p,sad>Too...cold...to...hear...whining.");
+
+// The planks given, the fire not lit.
+[label,olaf_planks]
+if (inv_total(inv, olaf_woodplank) > 0) {
+    ~chatplayer("<p,sad>So...very...cold. Almost cold enough to tear up an old map with my fevered shivering. Cough, cough.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~chatplayer("<p,neutral>Hey, Olaf. I dropped those slimy planks you gave me. They were not going to burn at all.");
+    ~chatnpc("<p,sad>Well...when you feel...like helping me...I'll give you some more. But you will need...to be able...to carry them.");
+    return;
+}
+~chatplayer("<p,sad>Hey, Olaf. I dropped those slimy planks you gave me. Sorry, they were just too slippery to hold on to.");
+inv_add(inv, olaf_woodplank, 1);
+~chatnpc("<p,angry>Well, here, have another load. And get it right this time. I can feel...my life slipping away...cough, cough. Splutter");
+
+// The damp planks used on the embers.
+[oplocu,olaf_embers]
+if (last_useitem ! olaf_woodplank | %olaf_quest_var ! ^olafq_planks_given) {
+    return;
+}
+inv_del(inv, olaf_woodplank, 1);
+%olaf_fire_multi = 0;
+%olaf_quest_var = ^olafq_fire_lit;
+~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
+mes("You managed to get the fire going!");
+
+// The fire lit.
+[label,olaf_after_fire]
+~chatnpc("<p,happy>Ahhhhhhhh... Much better.");
+~chatplayer("<p,happy>Well, I'm glad you're happy. Can I have that map now?");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,angry>I'll hand it over when you have the space to carry it, and not before!");
+    return;
+}
+def_int $slot = ~olaf_food_slot;
+if ($slot >= 0) {
+    ~chatnpc("<p,quiz>Well, okay...but could I have a little of that food first? I've had nothing but seaweed and biscuits for the past week.");
+    if (~p_choice2("Alright, here, have some food. Now give me the map.", 1, "Not a chance.", 2) = 1) {
+        ~chatplayer("<p,neutral>All right, here, have some food. Now give me the map.");
+        // The slot is looked up again: the choice can change the backpack.
+        $slot = ~olaf_food_slot;
+        if ($slot >= 0) {
+            inv_delslot(inv, $slot);
+        }
+        ~chatnpc("<p,happy>Oh... That was a banquet compared to the stuff I've been living off.");
+        ~chatnpc("<p,neutral>Look, I have a bit of a confession. I think that the map may well be cursed.");
+        ~chatplayer("<p,angry>What? All this running about for a cursed map! Couldn't you have made this little revelation before I fed you?");
+        ~chatnpc("<p,sad>Look, I'm sorry, okay. Remember that I followed this map and ended up on the rocks.");
+        ~chatnpc("<p,neutral>It may be nothing, after all, but I think you should be very careful if you go looking for the treasure.");
+    } else {
+        ~chatplayer("<p,neutral>Not a chance.");
+        ~chatnpc("<p,neutral>Okay, okay, I was only asking.");
+    }
+}
+~chatnpc("<p,neutral>Well, regardless, you've more than earned this map. It was the last one my grandfather, Sven the Helmsman, ever made.");
+~chatnpc("<p,neutral>It supposed to show the location of one of his stashes of treasure, but I have never been able to decipher the strange, runic inscriptions that point the way.");
+~chatnpc("<p,happy>I wish you luck!");
+~chatplayer("<p,quiz>Well, thanks. What will you do now?");
+~chatnpc("<p,neutral>I'll sit here and practice carving.");
+~chatnpc("<p,neutral>If you pass this way again, I'll be glad if you drop my next load of work off with my family.");
+~chatnpc("<p,neutral>That or bring me some food before I starve. Whichever.");
+inv_add(inv, olaf_treasuremap, 1);
+%olaf_quest_var = ^olafq_map_given;
+~send_quest_progress(^questlist_olaf, %olaf_quest_var, ^olafq_complete);
+
+// The first food in the backpack, bread or cooked fish; -1 for none.
+[proc,olaf_food_slot]()(int)
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $o = inv_getobj(inv, $slot);
+    if ($o ! null) {
+        if (~is_food_item($o) = true) {
+            return ($slot);
+        }
+    }
+    $slot = calc($slot + 1);
+}
+return (-1);
+
+// Sven's last map given.
+[label,olaf_map]
+if (inv_total(inv, olaf_treasuremap) > 0) {
+    ~chatnpc("<p,angry>Hey! I'm trying to carve and you're standing in my light! Move it!");
+    return;
+}
+~chatplayer("<p,sad>Olaf, I seem to have lost your map, can I have another?");
+~chatnpc("<p,angry>You lost the treasured map of Sven the Helmsman? How dare you!");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,angry>You don't even have free space for a new one! Go away and don't bother me until you do.");
+    return;
+}
+inv_add(inv, olaf_treasuremap, 1);
+~chatnpc("<p,angry>You'd best take better care of this one, or else!");
+
+// Reading Sven's last map.
+[opheld1,olaf_treasuremap]
+if_openmain(olaf2_treasuremap);

@@ -11,7 +11,7 @@ use std::path::PathBuf;
 pub const KIND: &str = "texture";
 pub const EXTENSION: &str = "material";
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const FIELDS: [(&str, Number); 9] = [
     ("unknown0", Number::U8),
     ("unknown1", Number::U8),
@@ -24,7 +24,7 @@ const FIELDS: [(&str, Number); 9] = [
     ("unknown8", Number::U16),
 ];
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 const FIELDS: [(&str, Number); 19] = [
     ("highdetail", Number::U8),
     ("lowmem", Number::U8),

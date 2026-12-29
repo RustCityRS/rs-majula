@@ -167,6 +167,23 @@ fn mark(engine: &Engine, client: &HarnessClient) -> i32 {
         & 1
 }
 
+/// %varplayerbit_6913, the quest whose area the minimap marks: bits 0-8 of varp 1593 (cache 786).
+fn marked(engine: &Engine, client: &HarnessClient) -> i32 {
+    let varp = engine
+        .cache
+        .varps
+        .get_by_debugname("varplayer_1593")
+        .unwrap()
+        .id;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(varp.g2())
+        .as_int()
+        & 0x1FF
+}
+
 fn cookquest(engine: &Engine, client: &HarnessClient) -> i32 {
     let varp = engine.cache.varps.get_by_debugname("cookquest").unwrap().id;
     engine
@@ -299,6 +316,11 @@ fn yes_starts_cooks_assistant_where_2011s_dialogue_goes_on() {
             "2011-05-20, 86.3s; {said:?}"
         );
         assert_eq!(cookquest(engine, &client), 1, "Cook's Assistant started");
+        assert_eq!(
+            marked(engine, &client),
+            1,
+            "ticked, the kitchen is marked: struct_512's param_847"
+        );
     });
 }
 

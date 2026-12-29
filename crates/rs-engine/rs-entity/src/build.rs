@@ -152,14 +152,14 @@ pub struct BuildArea {
     pub force_view_distance: bool,
     pub view_distance: u8,
     pub last_resize: u32,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub nearby_players: Vec<Pid>,
     pub nearby_npcs: Vec<Nid>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub skipped: Box<[u64; MAX_PLAYERS >> 6]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub skipping: Box<[u64; MAX_PLAYERS >> 6]>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub locals: Box<[u64; MAX_PLAYERS >> 6]>,
     #[cfg(since_530)]
     pub rebuild: bool,
@@ -194,14 +194,14 @@ impl BuildArea {
             force_view_distance: false,
             view_distance: BuildArea::PREFERRED_VIEW_DISTANCE,
             last_resize: 0,
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             nearby_players: Vec::with_capacity(BuildArea::PREFERRED_PLAYERS as usize),
             nearby_npcs: Vec::with_capacity(BuildArea::PREFERRED_NPCS as usize),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             skipped: Box::new([0; MAX_PLAYERS >> 6]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             skipping: Box::new([0; MAX_PLAYERS >> 6]),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             locals: Box::new([0; MAX_PLAYERS >> 6]),
             #[cfg(since_530)]
             rebuild: false,
@@ -210,8 +210,8 @@ impl BuildArea {
         }
     }
 
-    /// Rev-647: the state a new client starts from, tracking only itself.
-    #[cfg(since_647)]
+    /// Rev-592: the state a new client starts from, tracking only itself.
+    #[cfg(since_592)]
     pub fn init_nsn_state(&mut self, self_pid: Pid) {
         self.skipping.fill(0);
         self.players.clear();
@@ -219,9 +219,9 @@ impl BuildArea {
         self.cycle_nsn_flags();
     }
 
-    /// Rev-647: what was skipped this tick is what was skipped last tick next
+    /// Rev-592: what was skipped this tick is what was skipped last tick next
     /// tick, and the tracked players are the next tick's locals.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn cycle_nsn_flags(&mut self) {
         *self.skipped = *self.skipping;
         self.skipping.fill(0);
@@ -232,8 +232,8 @@ impl BuildArea {
         }
     }
 
-    /// Rev-647: 18-bit packed region `level << 16 | x/64 << 8 | z/64`.
-    #[cfg(since_647)]
+    /// Rev-592: 18-bit packed region `level << 16 | x/64 << 8 | z/64`.
+    #[cfg(since_592)]
     pub fn pack_mapsquare(coord: CoordGrid) -> u32 {
         ((coord.y() as u32) << 16) | ((coord.x() as u32 >> 6) << 8) | (coord.z() as u32 >> 6)
     }

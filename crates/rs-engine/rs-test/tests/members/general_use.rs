@@ -7,6 +7,8 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+#[cfg(all(since_592, before_647))]
+use rs_pack::types::{LocAngle, LocShape};
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::converse;
@@ -220,12 +222,12 @@ fn morgan_s_drawers_hold_289_s_garlic() {
     runner::on_loaded_engine(|engine| {
         const DRAWERS: (u16, u8, u16) = (3096, 1, 3269);
         // 530's map has a cupboard there (33502, opening into 33503; cupboards.rs2).
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let (shut, open) = (
             "xmas09_landofsnow_fence_02_mirror",
             "xmas09_landofsnow_fence_03",
         );
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let (shut, open) = ("drawers_46250", "drawers_12961");
         let garlic = obj(engine, "garlic");
         let mut client = beside_loc(engine, "morgan", DRAWERS, &[]);
@@ -262,6 +264,15 @@ fn two_thousand_eleven_s_bookcases_and_coffins_on_289_s_spots() {
 
         // coffin_32290 opens into coffin_32291, which closes it again.
         const COFFIN: (u16, u8, u16) = (2878, 0, 9803);
+        // 592 lacks l44_153. The coffin has the same placement in 530 and 647.
+        #[cfg(all(since_592, before_647))]
+        rs_test::world::place_loc(
+            engine,
+            COFFIN_SHUT,
+            COFFIN,
+            LocShape::CentrepieceStraight,
+            LocAngle::North,
+        );
         let mut client = beside_loc(engine, "undertaker", COFFIN, &[]);
         op_loc1(&mut client, loc_id(COFFIN_SHUT), COFFIN.0, COFFIN.2);
         ticks(engine, 6);
@@ -487,9 +498,9 @@ fn a_locked_chest_and_a_locked_gate_stay_shut() {
         #[cfg(before_742)]
         {
             // 530's map has it a tile east.
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             const CHEST: (u16, u16) = (2621, 3893);
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             const CHEST: (u16, u16) = (2620, 3893);
             let mut client = holding(engine, "lockpick", CHEST.0 - 1, CHEST.1, &[]);
             op_loc1(&mut client, loc_id("chestlocked"), CHEST.0, CHEST.1);

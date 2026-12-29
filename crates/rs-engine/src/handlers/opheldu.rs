@@ -1,13 +1,13 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::core::{engine, engine_mut};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::handlers::ClientGameHandler;
 use crate::handlers::op_common::{
     action_target, held_component_ok, require_held, use_component_ok,
 };
 use crate::watch::{Target, Using};
 use rs_pack::cache::script::ScriptProvider;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::opheldu::OpHeldU;
 use rs_ver::TypeId;
 use rs_vm::engine::{ScriptEngine, ScriptPlayer};
@@ -17,7 +17,7 @@ use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 use std::mem::swap;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for OpHeldU {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let (com, com2) = (self.com.into(), self.com2.into());

@@ -1,7 +1,7 @@
 #![allow(clippy::needless_range_loop)]
 #[cfg(since_530)]
 use crate::archive::TEXTURES as TEXTURE_ARCHIVE;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use crate::cache::texture::MATERIAL_FIELDS;
 #[cfg(since_530)]
 use crate::cache::texture::{OP_NAMES, TextureDef, parse_texture};
@@ -370,16 +370,16 @@ pub fn emit_texture_text(def: &TextureDef) -> String {
     out.push_str("[texture]\n");
     out.push_str(&format!("color=op{}\n", def.color_op));
     out.push_str(&format!("alpha=op{}\n", def.alpha_op));
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     out.push_str(&format!("mod=op{}\n", def.mod_op));
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if !def.trailing_material.is_empty() {
         out.push_str(&format!(
             "trailing={}\n",
             hex_encode(&def.trailing_material)
         ));
     }
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     for (&(key, signed), &value) in MATERIAL_FIELDS.iter().zip(&def.material) {
         if signed {
             out.push_str(&format!("{key}={}\n", value as i8));

@@ -51,8 +51,9 @@ impl ServerProtMessage for LocMerge {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for LocMerge {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.shape_angle);
         buf.p1(self.coord);
@@ -64,6 +65,20 @@ impl ServerProtMessage for LocMerge {
         buf.p1(self.west as u8);
         buf.p2(self.start);
         buf.p2_alt3(!self.pid.raw());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.end);
+        buf.p1_alt2(self.north as u8);
+        buf.p1_alt2(self.shape_angle);
+        buf.p1_alt1(self.coord);
+        buf.p1_alt1(self.east as u8);
+        buf.p2_alt1(!self.pid.raw());
+        buf.p1_alt2(self.west as u8);
+        buf.p2_alt3(self.start);
+        buf.p2_alt3(self.id.g2());
+        buf.p1_alt2(self.south as u8);
     }
 
     fn sizeof(&self) -> usize {

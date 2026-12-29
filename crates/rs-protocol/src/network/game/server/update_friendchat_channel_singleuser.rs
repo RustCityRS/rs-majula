@@ -1,4 +1,4 @@
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::server::update_friendchat_channel_full::FriendchatMember;
 use crate::network::game::server_prot::ServerProt;
 use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMessageInfo};
@@ -41,16 +41,16 @@ impl ServerProtMessage for UpdateFriendchatChannelSingleuser<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub const FRIENDCHAT_REMOVED: i8 = -128;
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(UpdateFriendchatChannelSingleuser, Buffered, VarByte)]
 pub struct UpdateFriendchatChannelSingleuser {
     pub member: FriendchatMember,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateFriendchatChannelSingleuser {
     fn encode(&self, buf: &mut Packet) {
         self.member
