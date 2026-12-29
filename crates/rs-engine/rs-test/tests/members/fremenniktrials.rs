@@ -819,39 +819,6 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
     settle(engine, client, 5);
     assert!(coord(engine, client).1 <= 3667, "in the house");
 
-    // DIAG (temporary)
-    let names = [
-        "viking_seer_up_ladder",
-        "viking_seer_trapdoor_closed",
-        "viking_unimountedhead",
-        "viking_bullmountedhead",
-        "viking_seer_bookcase",
-        "viking_cupboardhigh",
-        "viking_seer_chest_closed",
-        "viking_seer_chest_closed_scales",
-        "viking_seers_tap",
-        "viking_seers_drain",
-        "viking_seer_range",
-        "viking_seers_mural",
-        "viking_small_table_frozen",
-        "viking_seers_door2",
-    ]
-    .map(|n| (n, id(engine, "loc", n)));
-    for level in [0u8, 2] {
-        for lx in 2625..2643u16 {
-            for lz in 3655..3670u16 {
-                let Some(zone) = engine.zones.zone(lx, level, lz) else {
-                    continue;
-                };
-                for loc in zone.locs.iter().filter(|l| l.visible() && l.is_at(lx, lz)) {
-                    if let Some((name, _)) = names.iter().find(|n| n.1 == loc.id()) {
-                        println!("DIAG {name} {lx},{lz},{level} angle {}", loc.angle() as u8);
-                    }
-                }
-            }
-        }
-    }
-
     let up = |engine: &mut Engine, client: &mut HarnessClient| {
         beside(engine, client, (2631, 3663));
         op(engine, client, 1, "viking_seer_up_ladder", (2631, 3663));
@@ -859,20 +826,29 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         assert_eq!(here(engine, client).1, 2, "upstairs");
     };
     let down = |engine: &mut Engine, client: &mut HarnessClient| {
-        beside(engine, client, (2631, 3663));
-        op(engine, client, 1, "viking_seer_trapdoor_open", (2631, 3663));
+        let trapdoor = (2636, 3663);
+        beside(engine, client, trapdoor);
+        let closed = id(engine, "loc", "viking_seer_trapdoor_closed");
+        // It stays open for a while after the first time down.
+        let shut = engine
+            .zones
+            .zone(trapdoor.0, 2, trapdoor.1)
+            .is_some_and(|zone| {
+                zone.locs
+                    .iter()
+                    .any(|l| l.visible() && l.is_at(trapdoor.0, trapdoor.1) && l.id() == closed)
+            });
+        if shut {
+            op(engine, client, 1, "viking_seer_trapdoor_closed", trapdoor);
+            settle(engine, client, 3);
+        }
+        op(engine, client, 1, "viking_seer_trapdoor_open", trapdoor);
         settle(engine, client, 4);
         assert_eq!(here(engine, client).1, 0, "downstairs");
     };
     let get = |engine: &mut Engine, client: &mut HarnessClient, loc: &str, at, obj: &str| {
         beside(engine, client, at);
-        let c = op(engine, client, 1, loc, at);
-        println!(
-            "DIAG {loc} from {:?} {:?} {:?}",
-            here(engine, client),
-            c.texts,
-            c.messages
-        );
+        op(engine, client, 1, loc, at);
         settle(engine, client, 4);
         assert_eq!(held(engine, client, obj), 1, "{loc} gave {obj}");
     };
@@ -882,6 +858,7 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         settle(engine, client, 4);
     };
 
+    up(engine, client);
     get(
         engine,
         client,
@@ -896,7 +873,6 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         (2634, 3660),
         "viking_uncoloured_wooden_coin",
     );
-    up(engine, client);
     get(
         engine,
         client,
@@ -934,7 +910,6 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
     );
     assert_eq!(held(engine, client, "viking_airtight_vase"), 1);
 
-    down(engine, client);
     on(
         engine,
         client,
@@ -948,6 +923,7 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         "viking_red_splat",
         "viking_uncoloured_wooden_coin",
     );
+    down(engine, client);
     for _ in 0..2 {
         on(
             engine,
@@ -982,7 +958,6 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         (2638, 3665),
     );
     assert_eq!(held(engine, client, "viking_key_in_ice"), 1);
-    down(engine, client);
     on(
         engine,
         client,
@@ -991,6 +966,7 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         (2629, 3663),
     );
     assert_eq!(held(engine, client, "viking_key"), 1);
+    down(engine, client);
     beside(engine, client, (2636, 3667));
     op(engine, client, 1, "viking_seers_door2", (2636, 3667));
     settle(engine, client, 6);
