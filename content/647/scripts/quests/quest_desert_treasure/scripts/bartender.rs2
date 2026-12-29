@@ -1,8 +1,7 @@
 // His Trade option's stock is not sourced.
 [opnpc1,fourdiamonds_bartender]
 if (%deserttreasure >= ^desert_complete) {
-    ~displaymessage(^dm_default); // part 6
-    return;
+    @fd_bartender_hero;
 }
 if (%deserttreasure >= ^desert_drank) {
     @fd_bartender_again;
@@ -68,3 +67,16 @@ switch_int ($choice) {
         ~chatnpc("<p,neutral>I don't recall it particularly well, other than they are said to contain an incredible power.");
         ~chatnpc("<p,neutral>If you really want to hear more about it you'd be best off finding someone who cares about the past, and the history of this area, and stop bothering me.");
 }
+
+// STAND-IN: 2011 opens a shop here, whose stock is not sourced; the one beer he sells instead.
+[label,fd_bartender_hero]
+~chatnpc("<p,neutral>So you're the <text_gender("fella", "lass")> that freed Azzanadra, huh? Fair play to ya. What will you have?");
+if (~p_choice2_header("Buy a beer", 1, "Don't buy anything", 2, "Select an Option") = 2) {
+    ~chatnpc("<p,neutral>Didn't feel like a drink after all, huh? Well, stop by anytime, hero.");
+    return;
+}
+if (inv_freespace(inv) < 1 | inv_total(inv, coins) < 650) {
+    return;
+}
+inv_del(inv, coins, 650);
+inv_add(inv, bandit_brew, 1);

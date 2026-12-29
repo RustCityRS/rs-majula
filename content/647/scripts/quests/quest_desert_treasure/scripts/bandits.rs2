@@ -20,6 +20,10 @@
 [ai_timer,fourdiamonds_sword_bandit_free] ~fd_bandit_timer;
 
 [label,fd_bandit_talk]
+if (%deserttreasure >= ^desert_complete) {
+    ~chatnpc("<p,neutral>So you're the one who freed Azzanadra from his prison? Thank you, kind <text_gender("sir", "lady")>!");
+    return;
+}
 ~chatnpc("<p,neutral>What do you want <text_gender("lad", "lass")>?");
 ~chatplayer("<p,neutral>I'm here on an archaeological expedition for the Museum of Varrock.");
 ~chatplayer("<p,neutral>I believe there may be some interesting artefacts in the area.");

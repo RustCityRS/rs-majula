@@ -200,7 +200,7 @@ if(oc_category($obj) = mm_greegree) {
     spotanim_pl(spotanim_160, 124, 0);
     // 289's oc_param($obj, revert_sound): cache 786 has no such param (quest_mm.rs2).
     sound_synth(~mm_greegree_sound($obj, true), 0, 0);
-    if_settab(magic, ^tab_magic);
+    ~desert_magic_settab;
 }
 if($obj = trollromance_toboggon_waxed) {
     %wearing_sled = ^false;

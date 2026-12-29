@@ -1,0 +1,266 @@
+// Desert Treasure, part 6: the obelisks, Azzanadra's pyramid, Azzanadra, the altar and the
+// ancient staff. Lines are the 2011 wiki's Transcript:Desert Treasure.
+
+[oplocu,desert_treasure_oblix1]
+if (~desert_obelisk_takes(fd_blood_diamond, %fd_column_blood) = true) {
+    %fd_column_blood = 1;
+    ~desert_obelisk_absorbed;
+}
+
+[oplocu,desert_treasure_oblix2]
+if (~desert_obelisk_takes(fd_diamond_fire, %fd_column_fire) = true) {
+    %fd_column_fire = 1;
+    ~desert_obelisk_absorbed;
+}
+
+[oplocu,desert_treasure_oblix3]
+if (~desert_obelisk_takes(fd_icediamond, %fd_column_ice) = true) {
+    %fd_column_ice = 1;
+    ~desert_obelisk_absorbed;
+}
+
+[oplocu,desert_treasure_oblix4]
+if (~desert_obelisk_takes(fd_dark_diamond, %fd_column_shadow) = true) {
+    %fd_column_shadow = 1;
+    ~desert_obelisk_absorbed;
+}
+
+// Takes the diamond used on a pillar, if it is that pillar's.
+[proc,desert_obelisk_takes](obj $diamond, int $column)(boolean)
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete | $column = 1) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+if (stat_base(magic) < 50) {
+    mes("You are not a powerful enough mage to breach the protective aura.");
+    mes("You need a magic level of at least 50 to enter the Pyramid.");
+    return(false);
+}
+if (last_useitem ! $diamond) {
+    mes("That doesn't appear to be the correct diamond...");
+    return(false);
+}
+inv_del(inv, $diamond, 1);
+return(true);
+
+[proc,desert_obelisk_absorbed]
+mes("The diamond is absorbed into the pillar...");
+if (%fd_column_blood = 1 & %fd_column_fire = 1 & %fd_column_ice = 1 & %fd_column_shadow = 1) {
+    ~desert_stage(^desert_pyramid);
+    mes("The force preventing access to the Pyramid has now vanished.");
+}
+
+// The ladders. The first is shut until all four pillars hold their diamonds.
+[oploc1,desert_laddertop]
+if (%deserttreasure < ^desert_pyramid) {
+    return;
+}
+~desert_pyramid_climb(3_45_77_33_25, false);
+settimer(desert_pyramid_traps, ^desert_trap_clock);
+
+[oploc1,desert_ladder]
+~desert_pyramid_climb(0_50_45_33_17, true);
+cleartimer(desert_pyramid_traps);
+
+[oploc1,desert_laddertop3_2]
+~desert_pyramid_climb(2_44_77_29_36, false);
+
+[oploc1,desert_ladder2_3]
+~desert_pyramid_climb(3_45_77_29_36, true);
+
+[oploc1,desert_laddertop2_1]
+~desert_pyramid_climb(1_43_77_30_45, false);
+
+[oploc1,desert_ladder1_2]
+~desert_pyramid_climb(2_44_77_30_45, true);
+
+[oploc1,desert_laddertop1_0]
+~desert_pyramid_climb(0_50_145_32_13, false);
+
+[oploc1,desert_ladder0_1]
+~desert_pyramid_climb(1_43_77_32_13, true);
+
+[proc,desert_pyramid_climb](coord $dest, boolean $up)
+p_arrivedelay;
+~climb_ladder(map_findsquare($dest, 1, 1, ^map_findsquare_none), $up);
+
+// The pyramid's inside, the altar room (safe) left out.
+[proc,desert_in_pyramid]()(boolean)
+if (inzone(3_45_77_0_0, 3_45_77_63_63, coord) = true | inzone(2_44_77_0_0, 2_44_77_63_63, coord) = true) {
+    return(true);
+}
+if (inzone(1_43_77_0_0, 1_43_77_63_63, coord) = true | inzone(0_50_145_0_44, 0_50_145_63_63, coord) = true) {
+    return(true);
+}
+return(false);
+
+[proc,desert_pyramid_login]
+if (~desert_in_pyramid = true) {
+    settimer(desert_pyramid_traps, ^desert_trap_clock);
+}
+
+// The floor traps and the scarab swarms. The timer runs on in the altar room, which is safe.
+[timer,desert_pyramid_traps]
+if (~desert_in_pyramid = false) {
+    if (inzone(0_50_145_0_0, 0_50_145_63_63, coord) = false) {
+        cleartimer(desert_pyramid_traps);
+    }
+    return;
+}
+if (random(^desert_scarab_odds) = 0) {
+    npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), scarab_swarm, ^desert_monster_stays);
+    npc_setmode(opplayer2);
+}
+def_int $odds = ^desert_trap_odds;
+if (weight <= 0) {
+    $odds = ^desert_trap_odds_none;
+} else if (weight <= ^desert_trap_light) {
+    $odds = ^desert_trap_odds_light;
+}
+if (random($odds) ! 0) {
+    return;
+}
+loc_add(coord, deserttreasure_pitfall, 0, centrepiece_straight, ^desert_pit_stays);
+spotanim_pl(deserttreasure_cracks_floor_spotanim, 0, 0);
+cleartimer(desert_pyramid_traps);
+~desert_leave_pyramid;
+
+[proc,desert_leave_pyramid]
+p_teleport(map_findsquare(^desert_pyramid_outside, 0, 2, ^map_findsquare_none));
+
+[oploc1,deserttreasure_sarcophigi_door]
+~desert_sarcophagus;
+
+[oploc1,deserttreasure_sarcophigi_door_2]
+~desert_sarcophagus;
+
+[oploc1,deserttreasure_sarcophigi_door_3]
+~desert_sarcophagus;
+
+[oploc1,deserttreasure_sarcophigi_door_4]
+~desert_sarcophagus;
+
+[oploc1,deserttreasure_sarcophigi_door_5]
+~desert_sarcophagus;
+
+[oploc1,deserttreasure_sarcophigi_door_6]
+~desert_sarcophagus;
+
+// Its empty-handed line and its treasure are not sourced.
+[proc,desert_sarcophagus]
+p_arrivedelay;
+if (random(^desert_sarcophagus_odds) ! 0) {
+    return;
+}
+npc_add(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk), deserttreasure_mummy_1, ^desert_monster_stays);
+npc_setmode(opplayer2);
+
+[oploc1,dt_ancient_temple_door_open]
+~desert_temple_door;
+
+[oploc1,dt_ancient_temple_door_open_mirror]
+~desert_temple_door;
+
+// The doors stand on their tiles' south edge.
+[proc,desert_temple_door]
+p_arrivedelay;
+def_int $z = 0;
+if (coordz(coord) < coordz(loc_coord)) {
+    $z = 1;
+} else {
+    $z = -1;
+}
+p_teleport(movecoord(coord, 0, 0, $z));
+
+[oploc1,dt_portal]
+p_arrivedelay;
+~desert_leave_pyramid;
+
+// The line 2011 shows before the quest is done is not sourced.
+[oploc1,desert_trasure_back_door_skew]
+if (%deserttreasure < ^desert_complete) {
+    return;
+}
+p_arrivedelay;
+p_teleport(^desert_altar_entry);
+
+[opnpc1,azzanadra]
+if (%deserttreasure < ^desert_pyramid | %deserttreasure >= ^desert_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,neutral>I knew they could not trap me here for long!");
+~chatnpc("<p,neutral>Well done, soldier, tell me, how goes the battle?");
+~chatplayer("<p,neutral>Battle?");
+~chatnpc("<p,neutral>You do not know of the battle?");
+~chatnpc("<p,neutral>More time must have passed than I had thought...");
+~chatnpc("<p,neutral>Tell me, what news of great Paddewwa?<br>Do the shining spires of Lassar still stand?<br>And what of glorious Annakarl? The fortress is still intact?");
+~chatplayer("<p,neutral>Uh...<br>Sorry, I've never heard of them...");
+~chatnpc("<p,neutral>No!");
+~chatnpc("<p,neutral>My lord...<br>What has become of you?<br>I cannot hear your voice in my mind anymore!");
+~chatnpc("<p,neutral>My thanks to you brave warrior for your help in freeing me from this accursed tomb, but it seems I have much to do to make amends.");
+~chatnpc("<p,neutral>If the shining cities no longer stand, then it means that we must have failed my lord...");
+~chatnpc("<p,neutral>How long have I been trapped here?<br>Master... Have you truly been dispatched from this world?");
+~chatnpc("<p,neutral>Warrior, for your efforts in freeing me, I offer you the gift of knowledge.");
+~chatnpc("<p,neutral>I bestow upon you the ancient magicks, taught me by my Lord before his disappearance, may you use them well in battle for our people!");
+~chatnpc("<p,neutral>They will replace the knowledge you previously had, but you may switch between them by praying at the altar in this room at any time.");
+~chatnpc("<p,neutral>I trust that we shall meet again adventurer, I offer you the blessings of myself and my master in all of your endeavours!");
+~chatnpc("<p,neutral>Now, I must leave you, for there must be some trace of my master's power left somewhere.<br>Feel free to use the portal I shall create to return here easily in the future!");
+mes("A strange wisdom has filled your mind...");
+~chatplayer("<p,neutral>I should go and let Eblis know what's happened here...");
+~desert_complete;
+
+// STAND-IN: the scroll's title, reward lines and item scale; the rewards are the 2011 wiki's.
+[proc,desert_complete]
+~desert_stage(^desert_complete);
+stat_advance(magic, 200000);
+session_log(^log_adventure, "Quest complete: Desert Treasure");
+~send_quest_complete2(^questlist_desert_treasure, staff_of_zaros, 250, ^desert_questpoints, "You have completed the<br>Desert Treasure Quest!", "3 Quest Points|20,000 Magic XP|Ancient Magicks|Ancient staff from Eblis|Ring of visibility");
+
+[oploc1,dt_zaros_altar]
+if (%deserttreasure < ^desert_complete) {
+    mes("You must complete the Desert Treasure quest to do that.");
+    return;
+}
+p_arrivedelay;
+if (%varplayerbit_357 = 1) {
+    mes("You feel a strange drain upon your memory...");
+    %varplayerbit_357 = 0;
+} else {
+    mes("You feel a strange wisdom fill your mind...");
+    %varplayerbit_357 = 1;
+}
+~desert_magic_settab;
+stat_sub(prayer, stat(prayer), 0);
+
+// The magic tab of the spellbook in use.
+[proc,desert_magic_settab]
+if (%varplayerbit_357 = 1) {
+    if_settab(magic_zaros, ^tab_magic);
+    return;
+}
+if_settab(magic, ^tab_magic);
+
+[proc,desert_open_magic](component $side)
+if (%varplayerbit_357 = 1) {
+    if_opensub(magic_zaros, $side);
+    return;
+}
+if_opensub(magic, $side);
+
+[label,levelrequire_zaros_staff](int $slot)
+if (stat_base(magic) < 50) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a Magic level of 50.");
+    return;
+}
+if (stat_base(attack) < 50) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have an Attack level of 50.");
+    return;
+}
+if (%deserttreasure < ^desert_complete) {
+    mes("You have not earned the right to wear this yet.");
+    return;
+}
+~equip($slot);

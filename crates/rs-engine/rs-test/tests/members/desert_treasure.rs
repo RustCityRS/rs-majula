@@ -1596,7 +1596,7 @@ fn azzanadra_rewards_once_and_the_altar_and_staff_follow() {
         assert_eq!(var(engine, &client, "alternate_spells") & 3, 0);
 
         put(engine, &client, "inv", 0, "coins", 200_000);
-        let buy = &["Ask about Desert Treasure", "Yes."];
+        let buy = &["Yes."];
         let t = talk_near(engine, &mut client, "fourdiamonds_elder2", buy);
         says(&t, &["So have you spoken to my Lord Azzanadra yet?"]);
         assert_eq!(held(engine, &client, "staff_of_zaros"), 1);

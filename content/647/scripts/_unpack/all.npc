@@ -61214,6 +61214,18 @@ model8=model_20935
 unknown119=3
 cursorattack=cursor_attack
 desc=Highly flammable!
+// 910 life points, melee, no poison and a max hit of 170 are the 2011 wiki's Mummy page.
+// STAND-IN: attack, strength, defence and the strength bonus (for that max hit).
+hitpoints=910
+attack=75
+strength=87
+defence=75
+param=strengthbonus,50
+param=damagetype,^crush_style
+maxrange=32
+param=attack_anim,mummy_update_civillian_attack
+param=defend_anim,mummy_update_civillian_defend
+param=death_anim,mummy_update_turn_to_ash
 
 // 1959
 [acs_battleships_emptyship]
@@ -61257,6 +61269,15 @@ desc=A tightly-wrapped monster.
 param=attack_anim,mummy_update_civillian_attack
 param=defend_anim,mummy_update_civillian_defend
 param=death_anim,mummy_update_turn_to_ash
+// 910 life points, melee, no poison and a max hit of 240 are the 2011 wiki's Mummy page.
+// STAND-IN: attack, strength, defence and the strength bonus (for that max hit).
+hitpoints=910
+attack=85
+strength=95
+defence=85
+param=strengthbonus,86
+param=damagetype,^crush_style
+maxrange=32
 
 // 1962
 [deserttreasure_mummy_3]
@@ -61380,6 +61401,14 @@ cursorattack=cursor_attack
 desc=I think they're some kind of beetle...
 param=attack_anim,scarab_attack
 param=death_anim,scarab_spiral_rev
+// STAND-IN: life points, combat stats and poison; the 2011 wiki says only that they poison.
+hitpoints=250
+attack=70
+strength=40
+defence=60
+param=damagetype,^crush_style
+param=poison_severity,34
+maxrange=32
 
 // 1970
 [azzanadra]

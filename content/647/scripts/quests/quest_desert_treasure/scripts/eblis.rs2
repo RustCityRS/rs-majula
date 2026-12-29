@@ -285,6 +285,17 @@ if (~eblis_needs($obj) < 1) {
 
 // By the mirrors (cache 786 shows him there from stage 10).
 [opnpc1,fourdiamonds_elder2]
+if (%deserttreasure >= ^desert_complete) {
+    @eblis_after_quest;
+}
+if (%deserttreasure >= ^desert_pyramid) {
+    ~chatplayer("<p,neutral>I used the Four Diamonds on the pillars surrounding the pyramid...");
+    ~chatnpc("<p,neutral>Yes? And what happened?");
+    ~chatplayer("<p,neutral>Er... they changed colour.");
+    ~chatnpc("<p,neutral>Ah, that was the power being re-absorbed back into them. That should have been sufficient to break the magic seal preventing anyone exiting or entering the structure. Quickly, you must let Lord Azzanadra know that he is free again after these many years!");
+    ~chatnpc("<p,neutral>Please, when you have freed Azzanadra, let me know what words he has for his faithful followers...");
+    return;
+}
 if (%deserttreasure < ^desert_hunt) {
     ~chatnpc("<p,neutral>Ah, so you got here at last.");
     ~chatnpc("<p,neutral>As you may have noticed, I have made the mirrors for the spell, and cast the enchantment upon them.");
@@ -297,6 +308,17 @@ if (%deserttreasure < ^desert_hunt) {
     return;
 }
 def_int $diamonds = ~desert_diamonds_carried;
+if ($diamonds = 4) {
+    ~chatplayer("<p,neutral>So I have all four of these Diamonds of Azzanadra, now what?");
+    ~chatnpc("<p,neutral>Azzanadra was our greatest ever hero.<br>He was unkillable, and the cowardly traitors who stole our lands did not know what to do with him, for his hatred for them was as strong as his magics.");
+    ~chatnpc("<p,neutral>In the end, they cast a spell upon him, to trap him in the stone structure to the South of here.");
+    ~chatnpc("<p,neutral>They stole his very life force, the essence of his power, and trapped it within four crystals - the very same Four Diamonds which you have now recovered from the brigands who stole from us.");
+    ~chatnpc("<p,neutral>The four pillars surrounding the structure are keeping the containment spell intact.<br>By placing a diamond into each, you will breach the magical defenses and begin to restore Azzanadra's power, and be able to enter the structure.");
+    ~chatnpc("<p,neutral>Go, place the diamonds, and free my lord Azzanadra!");
+    ~chatnpc("<p,neutral>The path will be hard, for his prison is full of traps and danger to prevent his rescue, but he will reward you beyond your wildest dreams when freed!");
+    ~chatnpc("<p,neutral>Quickly...<br>After all these centuries, Lord Azzanadra is nearly free! You must spare no time, place the Diamonds upon the pillars and enter the pyramid so that you may free him!");
+    return;
+}
 if ($diamonds > 0) {
     ~chatplayer("<p,neutral>I have collected <tostring($diamonds)> of the Diamonds so far!");
     ~chatnpc("<p,neutral>That is a good start... but Azzanadra is still imprisoned!");
@@ -325,3 +347,29 @@ if (inv_total(inv, fd_dark_diamond) > 0) {
     $n = add($n, 1);
 }
 return($n);
+
+// The staff is sold once. The line for too few coins is not sourced.
+[label,eblis_after_quest]
+if (%fd_got_zaros_staff = 1) {
+    ~chatplayer("<p,neutral>Hello again.");
+    ~chatnpc("<p,neutral>Greetings. I await the return of my Lord Azzanadra and of our god. I do not know why, but I feel this spot has some significance...");
+    return;
+}
+~chatnpc("<p,neutral>So have you spoken to my Lord Azzanadra yet?");
+~chatplayer("<p,neutral>Yes I have.");
+~chatnpc("<p,neutral>And what words did he have for his followers?");
+~chatplayer("<p,neutral>Er... He didn't really mention you at all, but he did teach me some cool new magic spells.");
+~chatnpc("<p,neutral>It is understandable perhaps...<br>His poor mind must be addled after all of those years of confinement, he would not willingly ignore his followers...");
+~chatnpc("<p,neutral>Anyway, if he has taught you our ancient magics, you may be interested in purchasing an ancient heirloom that was passed down to me.<br>My ancestor fought in the ancient battles using the magic of our god.<br>This heirloom will improve the effects of your spell-casting.");
+~chatnpc("<p,neutral>Normally I could not bear to part with such a priceless relic, but for your help in freeing my Lord Azzanadra, I will be prepared to sell it to you for a mere 80,000 gold.<br>Are you interested?");
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Buy the Ancient Staff for 80,000 coins?") = 2) {
+    ~chatnpc("<p,neutral>As you wish. Bear my offer in mind. Should you ever change your decision, you may find me here.");
+    return;
+}
+if (inv_total(inv, coins) < 80000 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_del(inv, coins, 80000);
+inv_add(inv, staff_of_zaros, 1);
+%fd_got_zaros_staff = 1;
+~chatnpc("<p,neutral>Take care of it, it is the only heirloom from those times I possess, although rumour has it many of our ancient warriors were buried with identical weapons so that they could continue to fight for my Lord in their deaths.");
