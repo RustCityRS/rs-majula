@@ -39,6 +39,19 @@ fn every_shared_quest_varp_is_saved() {
     });
 }
 
+/// Family Crest's levers, spells and gauntlet choice: the gauntlets picked are kept.
+#[test]
+fn family_crests_second_varp_is_saved() {
+    runner::on_loaded_engine(|engine| {
+        let varp = engine
+            .cache
+            .varps
+            .get_by_debugname("crest_spells_levers_gauntlets")
+            .expect("registered");
+        assert_eq!(varp.scope, VarPlayerScope::Perm);
+    });
+}
+
 /// Tai Bwo Wannai Trio's sub-varps are on 289's ids, 321-324, and tbwt_bits,
 /// which 289 lacks, on a free one: all cache 786's own, and saved.
 #[test]
