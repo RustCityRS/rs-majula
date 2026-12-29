@@ -63,6 +63,7 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
     }
     client.packets();
@@ -134,7 +135,11 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let want = engine.cache.npcs.get_by_debugname(npc).unwrap().id;
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine
+        .harness_player(client.pid)
+        .unwrap_or_else(|| panic!("logged in to talk to {npc}"))
+        .pathing
+        .coord;
     let nid = engine
         .npc_list
         .npcs
@@ -901,6 +906,8 @@ const CONDUCTOR_AT: (u16, u16) = (2922, 10166);
 const KELD_CART: (u16, u16) = (2926, 10162);
 const CARD_BOX: (u16, u16) = (1862, 4954);
 const CONTROL_BOX: (u16, u16) = (1860, 4955);
+/// East of the box: a cave wall closes off its west side.
+const CONTROL_SIDE: (u16, u16) = (1861, 4955);
 const CAVE_CART: (u16, u16) = (1864, 4957);
 const GREEN: &str = "turnleft_trackjunction_control_card";
 const YELLOW: &str = "turnright_trackjunction_control_card";
@@ -951,7 +958,8 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, switch: i32, times: us
 
 /// Opens the machinery and clicks each `(switch, clicks)`, then rides.
 fn ride(engine: &mut Engine, client: &mut HarnessClient, clicks: &[(i32, usize)]) -> Conversation {
-    stand_near(engine, client, CONTROL_BOX, 1);
+    engine.harness_telejump(client.pid, CONTROL_SIDE.0, 1, CONTROL_SIDE.1);
+    settle(engine, client, 3);
     let loc = "keldagrim_track_junction_control_box";
     let _opened = click(engine, client, 1, loc, CONTROL_BOX, &[]);
     let player = engine.harness_player(client.pid).unwrap();
@@ -1165,7 +1173,8 @@ fn lay(
 ) -> Conversation {
     set_var(engine, client, "forget_puzzle_var", 0);
     set_var(engine, client, "forget_puzzle_var2", 0);
-    stand_near(engine, client, CONTROL_BOX, 1);
+    engine.harness_telejump(client.pid, CONTROL_SIDE.0, 1, CONTROL_SIDE.1);
+    settle(engine, client, 3);
     let loc = "keldagrim_track_junction_control_box";
     let _opened = click(engine, client, 1, loc, CONTROL_BOX, &[]);
     let player = engine.harness_player(client.pid).unwrap();
