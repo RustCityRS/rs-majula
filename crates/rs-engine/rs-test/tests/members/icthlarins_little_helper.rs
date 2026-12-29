@@ -159,7 +159,7 @@ fn slot_of(engine: &Engine, pid: Pid, name: &str) -> Option<u16> {
     let o = obj(engine, name);
     let inv = *engine.cache.invs.debugnames.get("inv").expect("inv");
     let inv = engine.harness_player(pid).unwrap().invs.get(&inv).unwrap();
-    (0..28).find(|&s| inv.get(s).is_some_and(|i| i.id == o.id()))
+    (0..28).find(|&s| inv.get(s).is_some_and(|i| i.obj == o))
 }
 
 fn give(engine: &mut Engine, pid: Pid, items: &[(&str, u32)]) {
@@ -172,7 +172,7 @@ fn give(engine: &mut Engine, pid: Pid, items: &[(&str, u32)]) {
             .invs
             .get_mut(&inv)
             .unwrap()
-            .set(slot as u16, o.id(), *count);
+            .set(slot as u16, o, *count);
     }
 }
 
@@ -219,7 +219,7 @@ fn find_npc(engine: &Engine, name: &str, near: (u16, u16)) -> rs_util::Nid {
         .npcs
         .iter()
         .flatten()
-        .filter(|n| n.npc.uid.id() == id.id())
+        .filter(|n| n.npc.uid.id() == id)
         .min_by_key(|n| {
             let c = n.npc.pathing.coord;
             c.x().abs_diff(near.0) as u32 + c.z().abs_diff(near.1) as u32
