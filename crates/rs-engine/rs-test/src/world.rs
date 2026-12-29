@@ -76,7 +76,10 @@ pub fn hold(engine: &mut Engine, nid: Nid) {
     if ROAMS.contains(&npc.default_mode) {
         npc.default_mode = NpcMode::None;
     }
-    if ROAMS.map(|m| Some(m as u8)).contains(&npc.interaction.target_op) {
+    if ROAMS
+        .map(|m| Some(m as u8))
+        .contains(&npc.interaction.target_op)
+    {
         npc.interaction.target_op = Some(NpcMode::None as u8);
         npc.pathing.clear_waypoints();
     }
