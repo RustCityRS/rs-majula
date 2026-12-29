@@ -5,3 +5,29 @@
 ^farming_cycle_minutes = 5
 // Tenths of experience for each weed raked (2011 wiki, Farming).
 ^farming_weed_xp = 40
+// Tenths of experience for each bucket put on a patch (2011 wiki, Compost).
+^farming_compost_xp = 180
+^farming_supercompost_xp = 260
+// STAND-IN: the yield formula, 3 lives (one more a compost grade) each lost at
+// (400 - 2 x level) in 1000 a pick.
+^farming_lives = 3
+// The compost and the lives left on the eight allotments are kept in the perm
+// varps farming_veg_compost (two bits each; the client has no veg_1 to veg_8
+// compost varbit) and farming_veg_lives (four bits each), in all.varp.
+
+// A patch value is a growing value plus a state times 64 (all.loc multiloc).
+^farming_state = 64
+^farming_watered = 1
+^farming_diseased = 2
+^farming_dead = 3
+// A paid gardener, one bit a patch in farming_veg_compost above the compost.
+^farming_paid_bit = 16
+
+// The flower patch's scarecrow: 33 to 35 are its three weed stages, 36 is bare.
+^farming_scarecrow_weeds = 33
+^farming_scarecrow = 36
+// The first of the white lily's five values; 41 is fully grown.
+^farming_lily = 37
+// Flower patch compost: two bits a patch in farming_veg_compost, above the
+// paid bits.
+^farming_flower_compost_bit = 24
