@@ -57,7 +57,9 @@ fn visit_npc(engine: &mut Engine, name: &str, ready: bool, stage: i32) -> Harnes
     for _ in 0..10 {
         engine.tick();
     }
-    engine.harness_telejump(client.pid, x + 1, y, z);
+    // The tiles beside King Roald are behind his throne: he is spoken to from the carpet in front.
+    let (px, pz) = if name == "king_roald" { (x, z - 3) } else { (x + 1, z) };
+    engine.harness_telejump(client.pid, px, y, pz);
     let vars: Vec<(u16, i32)> = [
         ("zemo_base1", stage),
         ("squire", 7),
