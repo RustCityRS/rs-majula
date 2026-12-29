@@ -14,6 +14,9 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
+/// `^routequest_complete`: In Search of the Myreque, without which Veliaf says nothing.
+const ROUTEQUEST_COMPLETE: i32 = 105;
+
 /// A tile of map square (`mx`, `mz`).
 fn tile(mx: u16, mz: u16, x: u16, z: u16) -> (u16, u16) {
     (mx * 64 + x, mz * 64 + z)
@@ -103,6 +106,16 @@ fn the_blood_tithe_npcs_answer() {
             let t = talk(engine, &mut client, juvinate);
             assert!(t.said("delicious blood"), "{juvinate}: {:?}", t.texts);
         }
+        // Form 2, after the fight (300): Veliaf stands in Wiskit's place.
+        set(engine, &client, "myreque_2_main_var", 2 << 23);
+        set(engine, &client, "myreque2_multivar", 300);
+        set(engine, &client, "routequest", ROUTEQUEST_COMPLETE);
+        let t = talk(engine, &mut client, "npc_3510");
+        assert!(
+            t.said("Hey there, how's it going?"),
+            "Veliaf: {:?}",
+            t.texts
+        );
     });
 }
 
