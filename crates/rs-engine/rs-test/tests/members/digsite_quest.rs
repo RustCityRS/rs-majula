@@ -44,7 +44,7 @@ impl Run<'_> {
     fn loc_id(&self, name: &str) -> TypeId {
         self.engine.cache.locs.get_by_debugname(name).unwrap_or_else(|| panic!("loc {name}")).id
     }
-    fn inv_id(&self, name: &str) -> u16 {
+    fn inv_id(&self, name: &str) -> TypeId {
         self.engine.cache.invs.get_by_debugname(name).unwrap().id
     }
     fn varp(&self, name: &str) -> i32 {
