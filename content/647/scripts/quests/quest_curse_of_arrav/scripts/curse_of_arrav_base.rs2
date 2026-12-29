@@ -12,11 +12,12 @@ def_int $option = ~p_choice2("Yes.", 1, "No.", 2);
 if ($option = 2) {
     return;
 }
-// No source found: the arrival tile (^coa_base_arrival) and the fade.
+// STAND-IN: the arrival tile is unknown (^coa_base_arrival, inside the base); no fade is shown.
 p_telejump(^coa_base_arrival);
 
 // The kitchen's wall entrance to the sewers (two of them, with an exit each).
-// No source found: the boots' absence message, and which entrance leads to which exit.
+// STAND-IN: which entrance leads to which exit is unknown, so they are paired by number. Without
+// boots the player stays put; no source found for a message.
 [oploc1,mah3_sewer_wall_entrance]
 ~coa_sewer_enter(^coa_sewer_in1);
 [oploc1,mah3_sewer_wall_entrance2]
@@ -24,7 +25,6 @@ p_telejump(^coa_base_arrival);
 
 [proc,coa_sewer_enter](coord $to)
 if (inv_total(worn, slayer_boots) < 1) {
-    mes("You need something to protect you from the electricity.");
     return;
 }
 mes("You squeeze through the pipe. It's rather smelly.");
@@ -40,7 +40,8 @@ p_telejump(^coa_sewer_out2);
 mes("You find a label that reads 'Oddenstein Labs security systems'. Well, this explains how Zemouregal has made electricity run through his sewers.");
 
 // The pipe at the end of the sewers. T: with no remote-view familiar the player says why not.
-// No source found: where the pipe leads, the ravenous locust's line and the macaw's expression;
+// STAND-IN: where the pipe leads is unknown, so the player stays where they are. The locust has no
+// sourced line;
 // the macaw is not a familiar the zombies' patrols act on (they are not built).
 [oploc1,mah3_base_pipe_junction]
 ~coa_pipe;
@@ -60,7 +61,7 @@ mes("You wait until the patrolling zombies have moved away from the other end of
 mes("...And then climb through the pipe.");
 
 // The vault's chest: Open, then Search.
-// No source found: the key the chest needs, and Pick-lock.
+// STAND-IN: the key the chest needs and Pick-lock are unknown, so it opens freely, for 100 ticks.
 [oploc1,mah3_base_chest_closed]
 loc_change(mah3_base_chest_open, 100);
 
@@ -76,8 +77,8 @@ if (inv_freespace(inv) < 1) {
 inv_add(inv, mah3_code_key, 1);
 ~objbox(mah3_code_key, "You find a piece of card with four letters on it.", 250, 0, 0);
 
-// No source found: which table holds which (the strips on charts1, the notes on charts2), and that
-// charts3 and charts4 hold nothing.
+// STAND-IN: which table holds which is unknown, so (the strips on charts1, the notes on charts2), and that
+// charts3 and charts4 hold nothing. The object boxes' zoom (250, throughout the quest) is unknown too.
 [oploc1,mah3_base_table_charts1]
 if (inv_total(inv, mah3_decoder_strips) > 0) {
     mes("You already have some strips.");
@@ -108,10 +109,9 @@ mes("You don't find anything interesting.");
 mes("You don't find anything interesting.");
 
 // The heart (cache 786: the pedestal shows mah3_base_pedestal_no_heart at 230 and 240).
-// No source found: the message without the prepared jar.
+// Without the prepared jar nothing happens: no source found for a message.
 [oploc1,mah3_base_pedestal_heart]
 if (inv_total(inv, mah3_canopic_jar_complete) < 1) {
-    mes("You need a jar prepared with the preservatives to carry the heart.");
     return;
 }
 inv_del(inv, mah3_canopic_jar_complete, 1);

@@ -12,8 +12,10 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -90,7 +92,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), lev
 }
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -558,6 +560,34 @@ fn ali_takes_the_heart_and_rewards() {
             assert_eq!(xp(engine, &client, s) - before[i], gained[i], "skill {s}");
         }
         assert_eq!(held(engine, &client, "mah3_canopic_jar_liquid_heart"), 0);
+        no_errors(engine);
+    });
+}
+
+/// The berries, the jar used on them (gnome cooking owns their trigger), then the ring.
+#[test]
+fn the_jar_takes_the_berries_and_the_ring() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "coa_jar", JAR_GIVEN);
+        seasoned(engine, &client);
+        clear_backpack(engine, &client);
+        give(engine, &client, 0, "mah3_canopic_jar_oil");
+        for slot in 1..=3 {
+            give(engine, &client, slot, "dwellberries");
+        }
+        let jar = id(engine, "obj", "mah3_canopic_jar_oil");
+        let berries = id(engine, "obj", "dwellberries");
+        client.if_button_t(BACKPACK, 0, jar, BACKPACK, 1, berries);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "mah3_canopic_jar_oil_berries"), 1);
+        assert_eq!(held(engine, &client, "dwellberries"), 0);
+        give(engine, &client, 1, "ring_of_life");
+        let jar = id(engine, "obj", "mah3_canopic_jar_oil_berries");
+        let ring = id(engine, "obj", "ring_of_life");
+        client.if_button_t(BACKPACK, 1, ring, BACKPACK, 0, jar);
+        settle(engine, &mut client, 3);
+        assert_eq!(held(engine, &client, "mah3_canopic_jar_complete"), 1);
         no_errors(engine);
     });
 }

@@ -29,5 +29,5 @@ stat_advance(strength, ^coa_xp_strength);
 stat_advance(animallore, ^coa_xp_summoning);
 stat_advance(slayer, ^coa_xp_slayer);
 session_log(^log_adventure, "Quest complete: The Curse of Arrav");
-// No source found: which item the scroll shows, and its zoom.
+// STAND-IN: which item the scroll shows and its zoom are unknown, so the prepared jar at 250.
 ~send_quest_complete2(^questlist_curse_of_arrav, mah3_canopic_jar_complete, 250, ^curse_of_arrav_questpoints, "You have completed The Curse of Arrav!", "30,000 Mining XP.|14,000 Thieving XP.|9,000 Ranged XP.|9,000 Agility XP.|9,000 Strength XP.|4,000 Summoning XP.|2,500 Slayer XP.");
