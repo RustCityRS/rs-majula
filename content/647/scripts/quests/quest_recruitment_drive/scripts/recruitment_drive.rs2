@@ -126,6 +126,7 @@ return(false);
 // STAND-IN: whether the two portals and doors animate or delay is not recorded.
 [label,rd_quit_portal]
 def_int $quit = ~p_choice2_header("YES", 1, "NO", 0, "Quit the training grounds?");
+if_close;
 if ($quit = 0) {
     return;
 }
