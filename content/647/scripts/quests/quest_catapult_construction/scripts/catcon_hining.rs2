@@ -1,0 +1,112 @@
+// General Hining (regicide_general_hining). T = Transcript:Catapult Construction, rev 36858469,
+// marked Incomplete for his talk after the letter; every line below is the transcript's.
+// No source found: his lines when the player carries on after "I'd better carry on trying to fix
+// the catapult."; "(other)" in T sends the player back to the menu, which we do.
+[opnpc1,regicide_general_hining]
+if (%catcon_main >= ^catapult_construction_complete) {
+    ~chatplayer("<p,neutral>Hello.");
+    ~chatnpc("<p,neutral>Ah, adventurer, good job repairing the catapult.  You've done the Tyras Camp a great service. You'll probably find you're more skilled at using them as a result, eh? However... This is not a good place to be, go and prepare for the coming darkness.");
+    ~chatplayer("<p,quiz>What do you mean?");
+    ~chatnpc("<p,angry>There is no great hero left to fight back the forces that face us now... Go, leave, prepare for the darkness. While you still have time!");
+    return;
+}
+if (%catcon_main < ^catcon_agreed) {
+    ~mesbox("The General seems deep in thought, and doesn't respond to you.");
+    return;
+}
+if (%catcon_main >= ^catcon_permission) {
+    @catcon_hining_again;
+}
+~chatplayer("<p,neutral>Hello, General.");
+~chatnpc("<p,angry>I'm too busy to talk now. Vile forces are afoot and I have many problems to resolve before the coming darkness.");
+~chatplayer("<p,quiz>Is one of your problems catapult-shaped?");
+~chatnpc("<p,angry>That blabbermouth guard! Even left outside the camp he causes botheration.");
+@catcon_hining_menu;
+
+[label,catcon_hining_menu]
+def_int $option = ~p_choice2("So, the Tyras Camp catapult is broken?", 1, "Are you going to fire the Catapult Guard?", 2);
+if ($option = 2) {
+    ~chatplayer("<p,quiz>Are you going to fire the catapult guard?");
+    ~chatnpc("<p,angry>We have few enough resources as it is, I won't waste my rations on men who cannot be relied upon. One more mistake and that guard is out on his ear.");
+    $option = ~p_choice2("So, the Tyras Camp catapult is broken?", 1, "I guess that's fair.", 2);
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>I guess that's fair.");
+        ~chatnpc("<p,angry>Fair has nothing to do with it! We're talking about survival. The battlefield is no place for sympathy. As seasoned soldiers say, 'Do or die'.");
+        $option = ~p_choice2("So, the Tyras Camp catapult is broken?", 1, "Goodbye.", 2);
+        if ($option = 2) {
+            ~chatplayer("<p,neutral>Goodbye.");
+            return;
+        }
+    }
+}
+~chatplayer("<p,quiz>So, the Tyras Camp catapult is broken?");
+~chatnpc("<p,angry>It is, but I don't see how that is any concern of yours.");
+~chatplayer("<p,neutral>I'm just wondering how I can help, there's no need to get annoyed.");
+~chatnpc("<p,sad>My apologies...that catapult is an essential part of our defences. Our future was uncertain even when it was working, but now, without the catapult, we are certainly doomed.");
+$option = ~p_choice2("Perhaps I can help to repair it?", 1, "Are you going to fire the catapult guard?", 2);
+if ($option = 2) {
+    @catcon_hining_menu;
+}
+~chatplayer("<p,quiz>Perhaps I can help to repair it?");
+~chatnpc("<p,neutral>I doubt it: catapults can only be worked on by an experienced carpenter. You would need good Construction and Fletching skills to make the repair parts, as they must be strong as well as accurate. I've drafted in a catapult engineer to come and take a look, but he seems rather lacking in the brains department.");
+$option = ~p_choice2("What makes you say that?", 1, "General, I believe I can be of service to you.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What makes you say that?");
+    ~chatnpc("<p,neutral>He arrived without tools or materials. Even now, he's fumbling his way around the forest looking for suitable timber. I doubt he'll find any wood strong enough in this region, though.");
+    $option = ~p_choice2("Well, good luck fixing the catapult.", 1, "General, I believe I can be of service to you.", 2);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Well, good luck fixing the catapult.");
+        ~chatnpc("<p,angry>It will take much more than luck to fend off the depraved foes that are to come.");
+        ~chatplayer("<p,neutral>Sure. Well, good luck with that.");
+        return;
+    }
+}
+~chatplayer("<p,happy>General, I believe I can be of service to you.");
+~chatnpc("<p,neutral>Well, if you think you are up to the task, you may assist in repairing the Tyras Camp catapult.");
+~chatplayer("<p,happy>I can handle it. What should I do first?");
+~chatnpc("<p,neutral>Start by finding that idiotic catapult engineer. He'll have the schematics and information needed to make repair parts for the catapult.");
+~chatplayer("<p,neutral>Okay, I'll go and find him.");
+~chatnpc("<p,angry>Not so fast! A letter has arrived for the engineer. My guess is it's from his commanding officer, I can only assume it's a dressing-down. A good tongue-lashing will hopefully have some impact on that scatterbrain.");
+// T: the stage moves on whether or not the letter fits; the "again" talk gives it later.
+~catcon_raise(^catcon_permission);
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>You don't have room for the letter now, come and get it from me again when you're ready.");
+    return;
+}
+inv_add(inv, catcon_letter, 1);
+~chatplayer("<p,neutral>Alright, I'll take him the letter.");
+~chatnpc("<p,neutral>And be sure to move with urgency, our ballistic weapon is essential to our line of defence.");
+
+[label,catcon_hining_again]
+~chatplayer("<p,quiz>Hello, I'm meant to take a letter to the catapult engineer, aren't I?");
+~chatnpc("<p,neutral>Yes, you'll find him somewhere in the forest.");
+// No source found: whether the letter returns after the engineer has taken it (T shows the
+// re-give only "if the player doesn't have the engineer's letter"); we give it only while the
+// engineer has not yet taken it (stage 10).
+if (%catcon_main = ^catcon_permission & inv_total(inv, catcon_letter) = 0) {
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc("<p,neutral>You don't have room for the letter now, come and get it from me again when you're ready.");
+        return;
+    }
+    inv_add(inv, catcon_letter, 1);
+    ~chatnpc("<p,neutral>Here's the letter you need to deliver.");
+}
+@catcon_hining_again_menu;
+
+[label,catcon_hining_again_menu]
+def_int $option = ~p_choice3("Why did you send the catapult guard outside the camp?", 1, "What exactly is the problem with the catapult engineer?", 2, "I'd better carry on trying to fix the catapult.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Why did you send the catapult guard outside the camp?");
+    ~chatnpc("<p,angry>Catapult guard? Pah! He's not fit to guard a dog's dinner. Such a clumsy, lazy man!");
+    ~chatplayer("<p,laugh>He isn't the sharpest scimitar in the smithy, is he?");
+    ~chatnpc("<p,angry>He's downright dangerous to the other men. I sent him out to guard the catapult just to keep him out of trouble. I should just have sent him on his way.");
+    @catcon_hining_again_menu;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>What exactly is the problem with the catapult engineer?");
+    ~chatnpc("<p,neutral>The man is well-meaning, but incompetent. I'm sure he passed his engineer's training with flying colours but there are some things you can only learn by being out in the field.");
+    ~chatplayer("<p,quiz>Surely, catapults are the same wherever you build them?");
+    ~chatnpc("<p,neutral>Yes, but the resources available are different everywhere you go. Our young engineer hasn't grasped that. No doubt that's why he arrived so ill-equipped.");
+    @catcon_hining_again_menu;
+}
+~chatplayer("<p,neutral>I'd better carry on trying to fix the catapult.");

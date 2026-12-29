@@ -62,7 +62,8 @@ if (%ratcatch_var = ^ratcatch_to_jack) {
     %ratcatch_var = ^ratcatch_pox_sick;
 }
 
-[opnpc1,apothecary]
+// Reached from [opnpc1,apothecary] (areas/area_varrock).
+[label,rat_catchers_apothecary]
 if (%ratcatch_var = ^ratcatch_pox_sick) {
     if (inv_total(inv, bucket_milk) > 0 & inv_total(inv, unicorn_horn_dust) > 0 & inv_total(inv, marentill) > 0) {
         inv_del(inv, bucket_milk, 1);

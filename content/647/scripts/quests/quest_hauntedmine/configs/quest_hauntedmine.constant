@@ -1,0 +1,22 @@
+// Haunted Mine's stages: varp hauntedmine (382). 2011's: cache 786, quest struct_569 (Haunted Mine,
+// param_847 = 58); rs-majula-spec 647/quests/haunted_mine.toml fact varp-progress: 0 not started,
+// 1 started, 11 complete. No other stage value is in the cache; the rest is in the bit varps.
+^hauntedmine_not_started = 0
+^hauntedmine_started = 1
+^hauntedmine_complete = 11
+// Our own value, no source: Dayth killed, key not yet cut from the crystals.
+^hauntedmine_boss_dead = 10
+
+// Entrances and exits: each pair is the placement of the loc outside (map square 53,50) and of its
+// _inside twin (squares 53,150 and 43,71) in the cache's maps. The tile a player lands on is the
+// loc's own tile: no source found for the tile in front of it.
+^hauntedmine_secondary_out = 0_53_50_48_32
+^hauntedmine_secondary_in = 0_53_150_45_37
+^hauntedmine_back1_out = 0_53_50_38_33
+^hauntedmine_back1_in = 0_53_150_12_31
+^hauntedmine_main_out = 0_53_50_60_43
+^hauntedmine_main_in = 0_43_71_38_45
+
+// Ladders pair by the same tile in the map square of the level above (laddertop) and below
+// (ladder): 53,150 and 43,71 (21,33 and 30,25); 43,71 and 42,70 (45,55 and 46,23); 42,70 and 43,70
+// (8,17, 22,60, 37,6 and 44,49). The landing is the other loc's own tile.

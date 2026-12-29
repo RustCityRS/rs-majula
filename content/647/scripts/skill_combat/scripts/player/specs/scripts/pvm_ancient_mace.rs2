@@ -1,0 +1,29 @@
+// Ancient goblin mace special attack. 2011's: wiki transcript "Another Slice of H.A.M.": "This weapon is
+// overcoming Saradomin's protection! You've taken away the last of my prayer energy!", the generals: the
+// mace steals the favour of a god; the item's spec bar (sa_energy 1000, all.obj) is 2011's.
+// No source found: the damage and accuracy boost (plain damage and accuracy here), the animation, the
+// prayer drain of other targets (not built), and how long Sigmund stays unprotected (1000 ticks here).
+[label,pvm_ancient_mace_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+def_int $damage = 0;
+def_int $maxhit = %com_maxhit;
+def_int $damage_capped = 0;
+def_int $attack_roll = ~player_attack_roll_specific(%damagetype);
+def_int $defence_roll = ~npc_defence_roll_specific(^crush_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = randominc(~npc_max_dealt($maxhit, 0));
+    $damage_capped = min($damage, npc_stat(hitpoints));
+    ~give_combat_experience(%damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    npc_heropoints($damage_capped);
+}
+anim(slice_player_mace_special_attack, 0);
+spotanim_pl(slice_player_mace_special_attack_spotanim, 96, 0);
+if (npc_type = slice_sigmund_melee | npc_type = slice_sigmund_ranged | npc_type = slice_sigmund_magic) {
+    npc_changetype(slice_sigmund_noprayer, 1000);
+}
+~npc_retaliate(0);
+npc_queue(2, ~combat_hit($damage, ^hitmark_melee, $maxhit), 0);
+npc_anim(npc_param(defend_anim), 20);
+if (npc_param(defend_sound) ! null) {
+    sound_synth(npc_param(defend_sound), 1, 20);
+}

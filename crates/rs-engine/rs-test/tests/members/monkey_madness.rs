@@ -1384,7 +1384,9 @@ fn the_fall_under_the_crate_hits_up_to_300() {
                 last.texts, last.messages
             )
         });
-        assert_eq!(hits.first().map(|h| h.1), Some(300), "{hits:?}");
+        // The cavern's monsters' hits have their style's hitmark, the fall's the plain one.
+        let fall = hits.iter().find(|h| h.0 == HITMARK_DAMAGE);
+        assert_eq!(fall.map(|h| h.1), Some(300), "{hits:?}");
     });
 }
 

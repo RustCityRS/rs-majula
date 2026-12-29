@@ -59,6 +59,9 @@ switch_int (%fluffs) {
         p_delay(3);
         queue(fluffs_complete, 0, 0);
     case ^fluffs_complete :
+        if (%twocats_quest = ^twocats_found_bob) {
+            @twocats_gertrude;
+        }
         // Rat Catchers: the menu's two options, from the wiki's transcript.
         if (~p_choice2("Do you have any more kittens?", 2, "Talk about the 'Ratcatchers' quest.", 1) = 1) {
             @rat_catchers_gertrude;

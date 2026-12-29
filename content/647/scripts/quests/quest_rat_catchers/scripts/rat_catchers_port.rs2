@@ -114,7 +114,8 @@ if (%ratcatch_var = ^ratcatch_felkrash) {
 }
 
 // 2011's: haggled music scroll price: coins in the pouch + 1; 100 after walking away; 50 with a ring of charos (a).
-[opnpc1,ali_the_snake_charmer]
+// Reached from [opnpc1,ali_the_snake_charmer] (quest_feud).
+[label,rat_catchers_snake_charmer]
 if (%ratcatch_var ! ^ratcatch_story) {
     return;
 }

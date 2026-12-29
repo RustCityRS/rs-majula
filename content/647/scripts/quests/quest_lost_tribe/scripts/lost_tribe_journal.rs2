@@ -1,0 +1,30 @@
+// The Lost Tribe's journal, View on the quest list's row 69 (quest_list.rs2).
+// No source found for any wording: ours, each the shortest line the sourced facts give (T, Q).
+[label,questlist_lost_tribe]
+def_string $text;
+if (%lost_tribe_quest = ^lost_tribe_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @red@Sigmund @dbl@in @red@Lumbridge Castle@dbl@. I will need @red@17 Mining@dbl@, @red@13 Agility@dbl@ and @red@13 Thieving@dbl@, and to have completed @red@Goblin Diplomacy @dbl@and @red@Rune Mysteries@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_started) {
+    $text = "@dbl@Part of the wall in the cellar of @red@Lumbridge Castle @dbl@has collapsed. I should ask the @red@townsfolk @dbl@if they saw anything.";
+} else if (%lost_tribe_quest = ^lost_tribe_witness_believed) {
+    $text = "@dbl@A witness saw a goblin-like creature in the cellar. I should tell @red@Sigmund @dbl@and the @red@Duke@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_duke_permission) {
+    $text = "@dbl@The @red@Duke @dbl@has given me permission to investigate. I should dig through the @red@rubble @dbl@in the cellar.";
+} else if (%lost_tribe_quest = ^lost_tribe_tunnel_dug) {
+    $text = "@dbl@I dug through the rubble and found a tunnel and a @red@brooch@dbl@. I should show it to the @red@Duke@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_brooch_shown) {
+    $text = "@dbl@The @red@Duke @dbl@wants to know more about the brooch. @red@Reldo @dbl@in the @red@Varrock Library @dbl@might help.";
+} else if (%lost_tribe_quest = ^lost_tribe_book_taken) {
+    $text = "@dbl@I found a book about goblins. I should ask the @red@generals @dbl@in the @red@Goblin Village@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_emotes_taught) {
+    $text = "@dbl@The generals told me about the @red@Dorgeshuun@dbl@. I should tell the @red@Duke@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_war_warned) {
+    $text = "@dbl@I should find the @red@cave goblins @dbl@in the tunnel and greet them, then tell the @red@Duke@dbl@. Something may be missing from the cellar.";
+} else if (%lost_tribe_quest = ^lost_tribe_treaty_given) {
+    $text = "@dbl@Sigmund has been sacked. I should take the @red@peace treaty @dbl@to the @red@cave goblins@dbl@.";
+} else if (%lost_tribe_quest = ^lost_tribe_treaty_shown) {
+    $text = "@dbl@The treaty is being signed.";
+} else {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Lost Tribe", $text);

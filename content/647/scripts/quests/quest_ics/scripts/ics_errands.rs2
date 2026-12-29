@@ -1,0 +1,233 @@
+// Raetul, the Embalmer, the Carpenter. Dialogue: 2016 Wayback copy of the RuneScape Wiki transcript.
+// Sale prices (willow 40 gp, sap 30 gp, groups of 1/2/5/10/20) are not scripted here: no source for
+// the post-quest buy lists beyond the transcript's "grey economy" line; see the PR list.
+[opnpc1,raetul]
+if (%ics_little_var < ^ics_ceremony_prep) {
+    ~chatnpc("<p,angry>Clear off you despicable vagabond.");
+    return;
+}
+if (%ics_little_var = ^ics_complete) {
+    @ics_raetul_post;
+}
+~chatnpc("<p,happy>Good afternoon.");
+~chatplayer("<p,quiz>Is it?");
+~chatnpc("<p,happy>It's hot and sunny, which is good enough for me. So can I help you with anything?");
+if (%ics_metembalmer = 1 & %ics_gotlinen = 0 & inv_total(inv, ics_little_linen) = 0) {
+    ~chatplayer("<p,neutral>I've met with the town's embalmer and he mentioned that he needed a few things, linen being one of them.");
+    ~chatnpc("<p,happy>Ah yes, very good... very good... have I just the thing for you. That will be 30 coins please and thank you.");
+    if (inv_total(inv, coins) < 30) {
+        mes("You don't have enough coins.");
+        return;
+    }
+    inv_del(inv, coins, 30);
+    inv_add(inv, ics_little_linen, 1);
+    mes("The merchant takes your money and hands you a sheet of linen before you realise that a transaction has been agreed.");
+    ~chatplayer("<p,shock>What the...?");
+    ~chatnpc("<p,happy>Thank you come again.");
+}
+
+[label,ics_raetul_post]
+~chatplayer("<p,neutral>Hello.");
+~chatnpc("<p,angry>I see you have managed to mess things up again.");
+~chatplayer("<p,quiz>Why do you say that?");
+~chatnpc("<p,angry>Well the ceremony should have been over by now, yet the plagues remain.");
+~chatplayer("<p,sad>Unfortunately some other hapless adventurer was tricked in the same manner as me.");
+~chatnpc("<p,angry>All you adventurers are alike!");
+~chatplayer("<p,quiz>In what way?");
+~chatnpc("<p,neutral>You're all trouble. Well I could hold it against you, but then again adventurers are my best customers and because of this quarantine my only customers. So may I interest you in any of my wares?");
+def_int $o = ~p_choice2("What do you have?", 1, "No thanks.", 2);
+if ($o = 1) {
+    ~chatplayer("<p,quiz>What do you have?");
+} else {
+    ~chatplayer("<p,neutral>No thanks.");
+}
+
+[opnpc1,embalmer]
+if (%ics_little_var < ^ics_ceremony_prep) {
+    ~chatnpc("<p,angry>Clear off, you evil body snatcher. You won't get any of my wares.");
+    return;
+}
+if (%ics_little_var = ^ics_complete) {
+    @ics_embalmer_post;
+}
+if (%ics_metembalmer = 0) {
+    ~chatnpc("<p,neutral>Good day to you. I won't say you're welcome into my workplace, because you're not. However, I must apologise if I was outrightly hostile towards you earlier.");
+    ~chatplayer("<p,neutral>Don't worry about it...too much. We've got to work together now to put that dreadful spirit to rest.");
+    ~chatnpc("<p,neutral>I'll admit that I shed no tears when he passed away. He was a rather cruel and hard leader. Well, there's no point in complaining about him. I want rid of his cursed plague as soon as possible and, according to the high priest, the best way to do that is to carry out the final ceremony.");
+    ~chatplayer("<p,neutral>Of course you're right. Now, can I help you with anything?");
+    ~chatnpc("<p,neutral>Yes, because of the quarantine I cannot leave Sophanem. You seem to have been left unaffected by it so perhaps the guards will let you out of the city.");
+    ~chatplayer("<p,neutral>I think entering and leaving the city shouldn't be a problem.");
+    ~chatnpc("<p,happy>Good, that's what I like to hear. Now, to carry out the ceremony, I need three things. I need some linen to wrap the corpse up with. That should be easily obtained from a cloth salesman here in the town. I also need some salt and some sap.");
+    ~chatplayer("<p,quiz>Where will I get those?");
+    ~chatnpc("<p,neutral>Well, the salt should be easy enough to get from the salt lake, north of the city. You can get salty water from the lake with a bucket.");
+    ~chatplayer("<p,quiz>How about the sap?");
+    ~chatnpc("<p,neutral>The sap you should be able to get easily enough from any coniferous tree.");
+    ~chatplayer("<p,confused>Coniferous?");
+    ~chatnpc("<p,neutral>Evergreen, cone shaped, you know the ones I'm talking about.");
+    ~chatplayer("<p,quiz>But how can I get it out?");
+    ~chatnpc("<p,neutral>Well, you'll probably need something to cut the tree's bark and something else to collect the sap in.");
+    ~chatplayer("<p,quiz>But where would I find one of those trees here in the desert?");
+    ~chatnpc("<p,neutral>I have no idea.");
+    %ics_metembalmer = 1;
+    return;
+}
+// bringing supplies
+if (%ics_gotlinen = 0 & inv_total(inv, ics_little_linen) > 0) {
+    ~chatnpc("<p,quiz>Have you got the linen I asked for?");
+    inv_del(inv, ics_little_linen, 1);
+    mes("You hand a sheet of linen to the embalmer.");
+    %ics_gotlinen = 1;
+}
+if (%ics_gotsalt = 0 & inv_total(inv, slayer_bag_of_salt) > 0) {
+    ~chatnpc("<p,quiz>Have you got the salt I asked for?");
+    inv_del(inv, slayer_bag_of_salt, 1);
+    mes("You hand the embalmer a bag of salt.");
+    %ics_gotsalt = 1;
+}
+if (%ics_gotsalt = 0 & inv_total(inv, ics_little_pileofsalt) > 0) {
+    ~chatnpc("<p,quiz>Have you got the salt I asked for?");
+    inv_del(inv, ics_little_pileofsalt, 1);
+    mes("You hand the embalmer the salt.");
+    %ics_gotsalt = 1;
+}
+if (%ics_gotsap = 0 & inv_total(inv, ics_little_sap_bucket) > 0) {
+    ~chatnpc("<p,quiz>Have you got the sap I asked for?");
+    inv_del(inv, ics_little_sap_bucket, 1);
+    inv_add(inv, bucket_empty, 1);
+    mes("You hand the bucket of sap to the embalmer.");
+    %ics_gotsap = 1;
+}
+if (%ics_gotlinen = 1 & %ics_gotsalt = 1 & %ics_gotsap = 1) {
+    ~chatnpc("<p,happy>That's everything I need to get the ceremony underway. I'll send word to the high priest to get things started.");
+    ~chatplayer("<p,neutral>I don't think everything's ready just yet, the carpenter still has to finish some work.");
+    ~chatnpc("<p,neutral>Never-the-less, I'll let the high priest know that everything's sorted from this side.");
+    return;
+}
+~chatnpc("<p,neutral>I still need linen, salt and sap for the ceremony.");
+
+[label,ics_embalmer_post]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>Hello.");
+~chatplayer("<p,sad>I can see you're a bit down. I'm sorry that the plague hasn't lifted just yet.");
+~chatnpc("<p,sad>Well, I suppose that's only to be expected. The old high priest was a vindictive sort. He could hold a grudge forever.");
+~chatplayer("<p,sad>I really hope for your sake he cannot.");
+~chatnpc("<p,sad>He might just make this city of the dead a dead city if he does carry on for much longer. Anyway, I'm rambling.");
+
+[opnpc1,carpenter]
+if (%ics_little_var < ^ics_ceremony_prep) {
+    ~chatplayer("<p,neutral>Good day.");
+    ~chatnpc("<p,angry>Get away from me you filthy grave robber.");
+    ~chatplayer("<p,angry>I did no such thing.");
+    ~chatnpc("<p,angry>So explain why that spectre is accusing you of such a crime. The dead rarely have need for lies.");
+    return;
+}
+if (%ics_little_var = ^ics_complete) {
+    @ics_carpenter_post;
+}
+~chatplayer("<p,happy>Good afternoon.");
+if (%ics_metcarpenter = 0) {
+    ~chatnpc("<p,neutral>Hello, adventurer. Apologies if I was a little on the cold side earlier, but the high priest said that you're working with him and that's good enough for me.");
+    ~chatplayer("<p,neutral>Thank you for your understanding. If I had been given a dose of acne, had my business ruined and my town turned upside-down by hordes of plague creatures by some outsider, I would be more than a little angry too.");
+    ~chatnpc("<p,quiz>So, does the high priest have any instructions for me?");
+    ~chatplayer("<p,neutral>He said he needs you to craft a new holy symbol for the ceremony.");
+    ~chatnpc("<p,neutral>Yes. I remember he gave me some drawings a few days ago. Now what would was it to be made of again? Give me a second. Ah yes, I remember now, it was to be made of willow. Though there's a small problem with that.");
+    ~chatplayer("<p,bored>Oh, great. Here's the bit where you say you need me to get you something.");
+    ~chatnpc("<p,happy>Wow, you're quick. I'm all out of willow wood and seeing as I'm unable to get any more due to the quarantine, I'm going to need some help with this.");
+    def_int $o = ~p_choice2("Why should I help?", 1, "Alright, I'll get the wood for you.", 2);
+    if ($o = 1) {
+        ~chatplayer("<p,quiz>Why should I help?");
+        return;
+    }
+    ~chatplayer("<p,neutral>Alright, I'll get the wood for you.");
+    ~chatnpc("<p,happy>Great.");
+    ~chatplayer("<p,quiz>Now do you have any idea where I might find some willow trees around here?");
+    ~chatnpc("<p,neutral>Not a notion.");
+    ~chatplayer("<p,bored>Great.");
+    %ics_metcarpenter = 1;
+    return;
+}
+if (%ics_little_carpenter_multi = 0) {
+    ~chatnpc("<p,neutral>Hello, adventurer. Have you got the logs yet?");
+    if (inv_total(inv, willow_logs) < 1) {
+        ~chatplayer("<p,neutral>I have some in the bank. I'd better nip off and get them then.");
+        ~chatnpc("<p,neutral>In your own good time, don't rush on my behalf. I'm only half crippled with these pus-filled pustules of penance.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes, I have some here for you.");
+    inv_del(inv, willow_logs, 1);
+    %ics_little_carpenter_multi = 1;
+    ~chatnpc("<p,happy>That's good I'll have the symbol ready for you shortly. I'm sure you have plenty of other important things to do in the meanwhile.");
+    ~chatplayer("<p,confused>Hang on, what do you mean you'll have it ready for me shortly?");
+    ~chatnpc("<p,neutral>Well, last time I checked, the job description for a carpenter is to craft things out of wood, while you, being an adventurer, need to run around doing thankless tasks for people in need, and right now I need you to do this.");
+    ~chatplayer("<p,neutral>Okay, I'll be back.");
+    return;
+}
+// symbol ready only once the Embalmer has everything
+~chatnpc("<p,neutral>Hello, adventurer.");
+~chatplayer("<p,quiz>Is the symbol ready yet?");
+if (%ics_gotlinen = 0 | %ics_gotsalt = 0 | %ics_gotsap = 0) {
+    ~chatnpc("<p,neutral>Just adding the finishing touches.");
+    return;
+}
+~chatnpc("<p,happy>Just adding the finishing touches. Okay, it's finished here you go.");
+inv_add(inv, ics_little_holy_symbol, 1);
+~chatplayer("<p,neutral>Thanks, I guess.");
+~chatnpc("<p,neutral>You should get that to the high priest as soon as possible. We're all ready getting sick of these plagues.");
+~chatplayer("<p,bored>Yeah, yeah, yeah.");
+~chatnpc("<p,neutral>Oh, one more thing. I think that the high priest has had a particularly bad dose of these spots so he's gone off to start the ceremony already.");
+%ics_little_priestvis = 1;
+%ics_little_var = ^ics_have_symbol;
+
+[label,ics_carpenter_post]
+~chatplayer("<p,happy>Hey there, how're you holding up?");
+~chatnpc("<p,sad>Well, I suppose things could be worse, though I really did have my hopes up I thought you could fix things up.");
+~chatplayer("<p,sad>I suppose that makes two of us.");
+~chatnpc("<p,neutral>Well, I've got a business to run here. I can't keep feeling sorry for myself for ever.");
+~chatplayer("<p,quiz>Are you in need of any willow logs at the moment, or any other wood for that matter?");
+~chatnpc("<p,neutral>Sorry, no. I've recently worked out a decent supply which bypasses the grey economy.");
+~chatplayer("<p,quiz>Grey economy?");
+~chatnpc("<p,neutral>It's selling bits and pieces through unofficial channels, avoiding taxes and import duty. Since I'm trying to keep on the good side of our esteemed rulers, I don't trade that way these days.");
+
+// Sap: a bucket used on a coniferous tree needs a knife in the inventory (transcript: "something to cut
+// the tree's bark and something else to collect the sap in"). Tree locs, salt-lake font and the salt
+// bucket are not scripted: no source here names them. See the PR list.
+
+// Sap: a knife used on an evergreen tree while holding an empty bucket (spec line 122). Tree names: the cache's evergreens.
+[oplocu,evergreen] @ics_sap(last_useitem);
+[oplocu,evergreen_large] @ics_sap(last_useitem);
+[oplocu,evergreen_snowy_large] @ics_sap(last_useitem);
+[oplocu,evergreen_vsnowy_large] @ics_sap(last_useitem);
+
+[label,ics_sap](obj $item)
+if ($item ! knife | %ics_little_var < ^ics_ceremony_prep) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, bucket_empty) < 1) {
+    mes("You need an empty bucket to collect the sap.");
+    return;
+}
+inv_del(inv, bucket_empty, 1);
+inv_add(inv, ics_little_sap_bucket, 1);
+mes("You cut the tree and collect the sap in your bucket.");
+
+// Salt: pour the salt water bucket into the font (the centrepiece in the south-east of Sophanem), then search it.
+// The lake that fills the bucket is not placed: no source gives its loc (PR list).
+[oplocu,icthalarins_suntrap_centre]
+if (last_useitem = ics_little_saltwaterbucket) {
+    inv_del(inv, ics_little_saltwaterbucket, 1);
+    inv_add(inv, bucket_empty, 1);
+    %ics_suntrapgotsalt = 1;
+    mes("You pour the bucket of water into the font, and the water evaporates, leaving salt behind.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oploc1,icthalarins_suntrap_centre]
+if (%ics_suntrapgotsalt = 1) {
+    %ics_suntrapgotsalt = 0;
+    inv_add(inv, ics_little_pileofsalt, 1);
+    mes("You search the font and take the salt.");
+    return;
+}
+mes("You search the font but find nothing.");

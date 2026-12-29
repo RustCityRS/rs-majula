@@ -11,6 +11,7 @@
 ^questlist_squire = 8
 ^questlist_hunt = 9
 ^questlist_prince = 10
+^questlist_contact = 24 // enum_2252 val=24,struct_535 (param_845 "Contact!")
 ^questlist_priest = 11
 ^questlist_runemysteries = 13 // 289: Rune Mysteries Quest
 ^questlist_blackarmgang = 15
@@ -21,6 +22,8 @@
 // (param_845 "Unstable Foundations", param_847 147). 131 is its quest config, another id space:
 // row 131 is Wolf Whistle's (struct_642).
 ^questlist_unstable = 147
+// The Feud: the quest enum row (struct_556, thieving 30).
+^questlist_the_feud = 45
 ^questlist_chompybird = 20
 ^questlist_biohazard = 21
 ^questlist_cog = 23
@@ -30,14 +33,18 @@
 ^questlist_mcannon = 34
 ^questlist_eadgar = 35
 ^questlist_elemental_workshop = 37 // 289: Elemental Workshop
+^questlist_quest_94 = 38 // Elemental Workshop II (cache struct_549 param_847)
 ^questlist_crest = 44
 ^questlist_arena = 46
 ^questlist_fishingcompo = 47
 ^questlist_viking = 49
 ^questlist_waterfall = 50
 ^questlist_fluffs = 52
+^questlist_twocats = 104
 ^questlist_grandtree = 56
 ^questlist_hazeelcult = 59
+^questlist_cabinfever = 22
+^questlist_souls_bane = 100
 ^questlist_hero = 60 // 289: Hero's Quest
 ^questlist_grail = 61
 ^questlist_horror = 62
@@ -73,9 +80,108 @@
 ^questlist_upass = 114
 // 2011's: cache 786, struct_642 param_847 (Wolf Whistle's row; not one of 289's quests).
 ^questlist_wolf = 131
+// 2011's: cache 786, struct_968 param_847=170, param_845 "The Blood Pact".
+^questlist_bloodpact = 170
+^questlist_in_pyre_need = 146
+// struct_488 param_847 = 154 is Fur 'n' Seek's row.
+^questlist_furnseek = 154
+// 2011's: cache 786, struct_553 param_847 (Fairy Tale I - Growing Pains' row).
+^questlist_fairytale1 = 42
+// 2011's: cache 647 quest list; id 117 is the next after Watch Tower (116) and unused here. No source found: the row's own struct (not read).
+^questlist_cold_war = 117
+// 2011's: cache 786, struct_603 param_847 (A Rum Deal's row; not one of 289's quests).
+^questlist_rum_deal = 92
+// 2011's: cache 786, struct_580 param_847 (The Lost Tribe's row).
+^questlist_lost_tribe = 69
+// 2011's: cache 786, struct_634 param_847 (Another Slice of H.A.M.'s row).
+^questlist_slice = 123
+^questlist_dttd = 28 // 2011's Death to the Dorgeshuun (struct 539, param_847)
+// 2011's: cache 786, quest list row 133 (struct_644, Catapult Construction); not one of 289's quests.
+^questlist_catapult_construction = 133
+// 2011's: cache 786, struct_569 param_847 (Haunted Mine's row; not one of 289's quests).
+^questlist_hauntedmine = 58
+// Recipe for Disaster: Another Cook's Quest: struct_598 param_847 (the quest's row).
+^questlist_recipe_for_disaster = 87
+// 2011's: cache 786, struct_1152 param_847 (The Void Stares Back's row).
+^questlist_vkq3 = 174
+// The Temple at Senntisten: cache struct 887 param_847.
+^questlist_senntisten = 157
+// 2011's: cache 786, struct_633 param_847 (Olaf's Quest's row; not one of 289's quests).
+^questlist_olaf = 122
+// 2011's: cache 786, struct_658 param_847 (Myths of the White Lands' row; not one of 289's quests).
+^questlist_motwl = 148
+// 2011's: cache 786, struct_547 param_847 (Eagles' Peak's row).
+^questlist_eagles_peak = 36
+// 2011's: cache 786, struct_632 param_847 (What Lies Below's row).
+^questlist_what_lies_below = 121
+// 2011's: ql4_getprogress case 125 (Grim Tales; not one of 289's quests).
+^questlist_grim = 125
+// 2011's: cache 786, struct_629 param_847 (The Fremennik Isles' row).
+^questlist_fris = 118
+
 // 2011's: cache 786 quest list row for Rat Catchers.
 ^questlist_rat_catchers = 86
 ^questlist_itwatchtower = 116 // 289: Watch Tower
 ^questlist_fortress = 159 // 289: Black Knight's Fortress
 ^questlist_sheep = 263 // 289: Sheep Shearer
+^questlist_rag = 85 // struct_596 param_847; 289 has no Rag and Bone Man
 ^questlist_hetty = 264 // 289: Witch's Potion
+^questlist_ics = 63 // Icthlarin's Little Helper (client ql4_getprogress case 63)
+
+// 2011's: cache 786, struct_566 (The Golem's row, location 0_54_48_34_17; not one of 289's quests).
+^questlist_golem = 55
+
+// 2011's: cache struct_647 param_847 = 136 (Perils of Ice Mountain's row; 109 is its quest config id).
+^questlist_perils = 136
+
+// Wanted!: cache 786, struct_626 param_847 (quest list row 115; param_845 "Wanted!").
+^questlist_wanted = 115
+^questlist_animal_magnetism = 18
+// All Fired Up: row key 142 = struct_653 param_847 (all.struct); the 29 in all.quest is the quest config id.
+^questlist_firedup = 142
+^questlist_zep = 40
+
+// Devious Minds (2011; not in 289): struct_542 param_847 = 31, quest points 1, master varbit devious_main done at 80.
+^questlist_devious_minds = 31
+^questlist_zep = 40
+
+// 2011's: cache 786, struct_566 (The Golem's row, location 0_54_48_34_17; not one of 289's quests).
+^questlist_golem = 55
+// Devious Minds (2011; not in 289): struct_542 param_847 = 31, quest points 1, master varbit devious_main done at 80.
+^questlist_devious_minds = 31
+
+// Wanted!: cache 786, struct_626 param_847 (quest list row 115; param_845 "Wanted!").
+^questlist_wanted = 115
+^questlist_eyes_glouphrie = 41 // cache 786 struct_552 param_847
+^questlist_forgiveness = 160 // cache 786: struct_738 param_847 (Forgiveness of a Chaos Dwarf row)
+
+// 2011's: cache 786, struct_639 param_847 (Back to my Roots' row; not one of 289's quests).
+^questlist_roots = 128
+// Recipe for Disaster's subquests (quest 161 Freeing the Mountain Dwarf has parent=recipe_for_disaster
+// in cache 786's all.quest) have no row of their own: the list is struct_598 param_847 = 87 only, so
+// their completion scrolls use ^questlist_recipe_for_disaster too.
+^questlist_smoking = 138
+// Spirits of the Elid: struct_612 param_847=101 in the cache.
+^questlist_elid = 101
+^questlist_pog = 127 // cache struct_638: The Path of Glouphrie
+^questlist_zogre = 25 // cache 786 struct_536 param_847
+// Recipe for Disaster: Freeing Pirate Pete: cache 786 quest 164 (varpbit hundred_pirate_quest_var, 10 to 110).
+^questlist_rfd_pete = 164
+^questlist_tog = 105 // Tears of Guthix: struct_616's param_847
+// 2011's: cache 786 struct_602 (Royal Trouble's row).
+^questlist_royal = 91
+
+// 2011's: cache 786, struct_564 param_847 (Ghosts Ahoy's row; not one of 289's quests).
+^questlist_ghosts_ahoy = 53
+// 2011's: cache 786, struct_659 param_847 (Swept Away's row; the quest enum's alphabetical key 123 is another id space).
+^questlist_swept = 153
+// 2011's: cache 786, enum_2252 val=26,struct_537 (param_845 Creature of Fenkenstrain, param_847 26).
+^questlist_fenk = 26
+
+// 2011's: cache 786, struct_581 param_847 (Lunar Diplomacy's row).
+^questlist_lunar_diplomacy = 70
+// 2011's: cache 786, struct_568 param_847 (The Hand in the Sand's row; not one of 289's quests).
+^questlist_handsand = 57
+// 2011's: cache 786, struct_582 param_847 (Making History's row; not one of 289's quests).
+^questlist_making_history = 71
+^questlist_thigui = 167
