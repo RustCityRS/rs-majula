@@ -1,0 +1,143 @@
+// Mourning's End Part I in the Mourner headquarters: the door, the basement doors, the Head
+// Mourner, his desk and his chest. Lines: the 2014 transcript, the later one where 2014 has none.
+// Unsourced, so left out: the mourners' small talk, the attack on a player without the gear and
+// being thrown out for having no letter.
+[label,mourning1_hq_door]
+if (inv_total(worn, gasmask) = 0 | inv_total(worn, mourning_mourner_top) = 0 | inv_total(worn, mourning_mourner_legs) = 0 |
+    inv_total(worn, mourning_mourner_gloves) = 0 | inv_total(worn, mourning_mourner_boots) = 0 | inv_total(worn, mourning_mourner_cloak) = 0) {
+    ~chatnpc_specific(nc_name(mourner_armed), mourner_armed, "<p,angry>Who are you? Go away!");
+    return;
+}
+if (sub(inv_size(worn), inv_freespace(worn)) > 6) {
+    ~chatnpc_specific(nc_name(mourner_armed), mourner_armed, "<p,neutral>You should know better than to wear non-regulation gear.");
+    ~chatplayer("<p,sad>Sorry, I'm new around here.");
+    ~chatnpc_specific(nc_name(mourner_armed), mourner_armed, "<p,neutral>Well you know the drill - lose the gear, I will let it pass this time.");
+}
+if_close;
+~open_and_close_door2(mournerstewdooropen, ~check_axis(coord, loc_coord, loc_angle), door_open);
+
+[oploc1,mourner_hideout_door1]
+~open_and_close_door2(mourner_hideout_door1_open, ~check_axis(coord, loc_coord, loc_angle), door_open);
+
+[oploc1,mourner_hideout_door2]
+~open_and_close_door2(mourner_hideout_door2_open, ~check_axis(coord, loc_coord, loc_angle), door_open);
+
+// The torture room: locked from outside, open from within.
+[oploc1,mourner_hideout_door3]
+if (~check_axis(coord, loc_coord, loc_angle) = false & inv_total(inv, mourning_gnome_key) = 0) {
+    mes("This door is locked.");
+    return;
+}
+~open_and_close_door2(mourner_hideout_door3_open, ~check_axis(coord, loc_coord, loc_angle), door_open);
+
+[opnpc1,head_mourner_2372]
+// The later talks belong to the sheep and what follows.
+if (%varplayer_517 ! ^mourning1_briefed) {
+    return;
+}
+~chatplayer("<p,neutral>Hello, I'm...");
+~chatnpc("<p,neutral>Ah... I take it you are one of the new recruits?");
+~chatplayer("<p,neutral>Well I'm...");
+~chatnpc("<p,neutral>Come on, let us have a look at your paper work then.");
+if (inv_total(inv, mourning_mourner_message) = 0) {
+    ~chatplayer("<p,sad>Erm... I seem to have misplaced it.");
+    ~chatnpc("<p,angry>GET OUT! Return to Prifddinas in shame.");
+    ~chatnpc("<p,angry>If the Death Guard see fit to re-issue you with a letter of recommendation then maybe we will find a use for you.");
+    return;
+}
+// The stage moves with the letter, so the desk and chest cover a dialogue closed early.
+inv_del(inv, mourning_mourner_message, 1);
+%varplayer_517 = ^mourning1_sheep_task;
+~mesbox("You hand over the letter of recommendation.");
+~chatnpc("<p,neutral>This seems to be all in order. Welcome to the Death Guard.");
+~chatnpc("<p,neutral>As you may know, part of what we do here is keep the people believing in a plague...");
+~chatplayer("<p,quiz>Why?");
+~chatnpc("<p,neutral>Hmm... This could take some time, do you really want me to explain it all?");
+if (~p_choice2("No.", 1, "Yes.", 2) = 1) {
+    ~chatplayer("<p,neutral>No.");
+    @mourning1_sheep_orders;
+}
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,neutral>Are you sure?");
+if (~p_choice2("No.", 1, "Yes.", 2) = 1) {
+    ~chatplayer("<p,neutral>No.");
+    @mourning1_sheep_orders;
+}
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,neutral>Can you not just follow orders, without the need of an explanation?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes.");
+    @mourning1_sheep_orders;
+}
+~chatplayer("<p,neutral>No.");
+~chatnpc("<p,neutral>Oh alright, if I must.");
+~chatnpc("<p,neutral>Well as you undoubtedly know the original aim of the Death Guard was to secure a foothold here in the east, in preparation for 'His' arrival.");
+~chatnpc("<p,neutral>Now though our objective has become little more... how shall I put it... proactive.");
+~chatnpc("<p,neutral>That fool King thinks we are here as his ally, we duped him into thinking that Iban was enough of a threat that he let us setup here.");
+~chatnpc("<p,neutral>Lathas even thinks 'He' will help him dispose of the Knights of Camelot.");
+~chatnpc("<p,neutral>The plague was actually fabricated by King Lathas to justify the building of the city wall. But it has also worked in our favour too.");
+~chatnpc("<p,neutral>We help him keep the people of Ardougne believing in the plague, but now after the discovery we have bigger fish to fry here.");
+~chatplayer("<p,quiz>Discovery?");
+~chatnpc("<p,neutral>Yes... I can say no more until you fully prove your commitment to the Death Guard.");
+~chatnpc("<p,quiz>Now... Are you ready to hear your first assignment?");
+~chatplayer("<p,neutral>I guess so.");
+@mourning1_sheep_orders;
+
+[label,mourning1_sheep_orders]
+~chatnpc("<p,neutral>Good... Now let us get on with it. One of the things we do to keep the rumours of the plague active is to keep that old fool farmer Brumty believing his sheep are infected.");
+~chatnpc("<p,neutral>The old halfwit thinks just because his sheep are an abnormal colour, that they are all ill with plague. It's amazing what a bit of dye can do.");
+~chatplayer("<p,shock>You dyed them?!?");
+~chatnpc("<p,neutral>You do not think they end up those ridiculous colours naturally do you? ...");
+~chatnpc("<p,neutral>Anyway, shame of it is we have yet to find a way to stop the dye from washing out. So we need someone, i.e. you, to go and re-dye them.");
+~chatplayer("<p,quiz>Simple enough, you want me to give a blue rinse to a load of old sheep?");
+~chatnpc("<p,neutral>Not quite, for starters the sheep need to be dyed red, yellow, green and blue. But most important is that you are not seen doing this by anyone.");
+~chatnpc("<p,neutral>Also you will need to re-dye them the colours they already are or the farmer may notice the change.");
+~chatplayer("<p,quiz>That sounds a little more tricky. How did you do it before?");
+~chatnpc("<p,neutral>We have a Gnomic device that fires fat green parcels that rupture on impact.");
+~chatnpc("<p,neutral>Unfortunately we have run out of the parcels and the device is broken.");
+~chatplayer("<p,quiz>Can I take a look at it?");
+~chatnpc("<p,neutral>Sure. We have a Gnome inventor here too, unfortunately he is not being very helpful about fixing it, but you can talk to him if you like. Here is the key, he is next door.");
+if (inv_total(inv, mourning_paint_gun_broken) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, mourning_paint_gun_broken, 1);
+}
+if (inv_total(inv, mourning_gnome_key) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, mourning_gnome_key, 1);
+}
+~doubleobjbox(mourning_paint_gun_broken, mourning_gnome_key, "The Head Mourner hands you a strange object and a tarnished key.", 250);
+
+[oploc1,mourning_office_table]
+if (%varplayer_517 < ^mourning1_sheep_task) {
+    ~chatnpc_specific(nc_name(head_mourner_2372), head_mourner_2372, "<p,angry>Get away from my desk!");
+    return;
+}
+if (inv_total(inv, mourning_gnome_key) > 0) {
+    ~mesbox("The desk has a few copies of the tarnished key on it, but as you have one you leave them alone.");
+    return;
+}
+if (~p_choice2_header("Take one.", 1, "Leave them.", 2, "There are some keys here, do you wish to...") = 2) {
+    ~objbox(mourning_gnome_key, "You leave the keys on the desk.", 250, 0, 0);
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, mourning_gnome_key, 1);
+~objbox(mourning_gnome_key, "You take one of the tarnished keys.", 250, 0, 0);
+
+[oploc1,mourning_office_chest_open]
+if (%varplayer_517 < ^mourning1_sheep_task) {
+    @chest_open_search;
+}
+if (inv_total(inv, mourning_paint_gun_broken) > 0) {
+    ~mesbox("The chest is full of broken strange devices, but as you have one you leave them alone.");
+    return;
+}
+if (~p_choice2_header("Take it.", 1, "Leave it.", 2, "Inside you find a strange device, do you wish to...") = 2) {
+    ~objbox(mourning_paint_gun_broken, "You leave the strange device in the chest.", 250, 0, 0);
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, mourning_paint_gun_broken, 1);
+~objbox(mourning_paint_gun_broken, "You take the strange device.", 250, 0, 0);
