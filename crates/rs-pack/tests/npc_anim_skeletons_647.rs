@@ -233,9 +233,10 @@ fn attackable_npcs_fight_and_die_on_their_own_skeleton() {
     let mut wrong: BTreeMap<String, BTreeMap<String, String>> = BTreeMap::new();
     let mut attackable = 0;
     for (npc, keys) in &npcs {
-        if !keys.iter().any(|(k, v)| {
-            k.len() == 3 && k.starts_with("op") && v.to_ascii_lowercase().starts_with("attack")
-        }) {
+        if !keys
+            .iter()
+            .any(|(k, v)| k.len() == 3 && k.starts_with("op") && v.eq_ignore_ascii_case("attack"))
+        {
             continue;
         }
         attackable += 1;
