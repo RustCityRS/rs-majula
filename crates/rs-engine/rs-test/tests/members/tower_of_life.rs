@@ -1,5 +1,5 @@
-//! Tower of Life at 647 (`quests/quest_tol`), part 1: Effigy's offer, the builder's outfit,
-//! Bonafido's test and the tower door. Words are the wiki transcript's (37098200); the
+//! Tower of Life at 647 (`quests/quest_tol`): Effigy's offer, the builder's outfit, Bonafido's
+//! test, the tower, its machines, the Homunculus and the reward. Words are the wiki transcript's (37098200); the
 //! pickpocket overhead and "You're stunned." are the 2010 recording QNN6eEOf_Ec's.
 
 #![cfg(all(since_647, before_742))]
@@ -27,6 +27,60 @@ const STARTED: i32 = 2;
 const OUTFIT: i32 = 3;
 const PERMITTED: i32 = 4;
 const ENTERED: i32 = 6;
+const MACHINES_REPORTED: i32 = 7;
+const CREATED: i32 = 8;
+const ASKED: i32 = 12;
+const MIND_FIXED: i32 = 14;
+const SCARED: i32 = 16;
+const COMPLETE: i32 = 18;
+
+const CRAFTING: usize = 12;
+const THIEVING: usize = 17;
+
+/// The ladder to the top floor (n41_50, level 2) and a tile beside it.
+const TOP_LADDER: (u16, u16) = (2647, 3221);
+const BESIDE_TOP_LADDER: (u16, u16) = (2647, 3222);
+/// `tol_trapdoor_multi` by the south wall.
+const TRAPDOOR: (u16, u16) = (2647, 3213);
+const TRAPDOOR_SIDE: (u16, u16) = (2647, 3214);
+/// A tile by the caged Homunculus (level 3).
+const BESIDE_HOMUNCULUS: (u16, u16) = (2648, 3219);
+
+/// The wiki's puzzle table: seven answers of one side, in the order asked, end it.
+const MAGIC: [&str; 7] = [
+    "With the aid of 5 fire runes.",
+    "With the help of the magical dragonstones!",
+    "Runecraft, enchant jewellery",
+    "Turn them into bananas",
+    "Depends where you are headed",
+    "Yes, you can make magic potions",
+    "By harnessing the power of the gods!",
+];
+const LOGIC: [&str; 7] = [
+    "Get some logs and a tinderbox.",
+    "By ignition of gas",
+    "Fletching, Crafting, Smithing.",
+    "Bury them.",
+    "Run, run as fast as you can.",
+    "People mix together ingredients",
+    "Take a rune stone to an altar",
+];
+const NEITHER: [&str; 14] = [
+    "That's impossible!",
+    "Not too sure, I've never seen it happen.",
+    "Eat, sleep, nothing that exciting.",
+    "I'd like to think you wouldn't",
+    "I'm not really much of a traveller",
+    "Yes, liquid-filled vials.",
+    "Never seen one personally.",
+    "Perhaps. I've never seen it myself",
+    "It's beyond me!",
+    "Yeah, they were cool!",
+    "That's up to you",
+    "Don't be silly!",
+    "Probably a bit of both.",
+    "I'm too laid back",
+];
 
 /// `tol_tower_wall_door` (n41_50): a wall on the south side of the tile.
 const DOOR: (u16, u16) = (2649, 3225);
@@ -375,6 +429,120 @@ fn effigy_starts_only_a_willing_builder() {
     });
 }
 
+/// From Effigy's offer to the far side of the tower door.
+fn dress_and_get_in(engine: &mut Engine, client: &mut HarnessClient) {
+    tele(engine, client, DOOR, 0);
+    let t = op_loc(engine, client, 1, "tol_tower_wall_door", DOOR, &[]);
+    says(
+        &t,
+        &["You're going to need permission to enter this building."],
+    );
+    tele(engine, client, (PLANTS[1].0 - 1, PLANTS[1].1), 0);
+    let t = op_loc(engine, client, 1, "tol_plant4", PLANTS[1], &[]);
+    tells(&t, "You have no reason to search the plants at this time.");
+
+    let t = talk_near(
+        engine,
+        client,
+        "tol_npc_efergy01_multi",
+        &["Sure, why not."],
+    );
+    says(&t, &["Go have a word with Bonafido the head builder."]);
+    assert_eq!(stage(engine, client), STARTED);
+
+    let t = talk_near(engine, client, "tol_npc_barry01", &[]);
+    says(
+        &t,
+        &["Come to me kitted out like a builder", "Count me in!"],
+    );
+    assert_eq!(stage(engine, client), OUTFIT);
+
+    // Black-eye's hat: a wrong answer, then the three right ones.
+    let t = talk_near(engine, client, "tol_npc_builder01", &["One"]);
+    says(&t, &["How do you suppose to use a single nail?"]);
+    assert_eq!(held(engine, client, "tol_player_construction_hardhat"), 0);
+    let t = talk_near(
+        engine,
+        client,
+        "tol_npc_builder01",
+        &["Three", "Torn curtains", "10 clay pieces"],
+    );
+    says(&t, &["Is there blood on this helmet?"]);
+    tells(
+        &t,
+        "Try the beckon emote while wearing an item of builders' clothing!",
+    );
+    assert_eq!(held(engine, client, "tol_player_construction_hardhat"), 1);
+
+    // Trousers in one of the bushes.
+    let mut empty = false;
+    for n in 0..60 {
+        let plant = PLANTS[n % PLANTS.len()];
+        tele(engine, client, (plant.0 - 1, plant.1), 0);
+        let mut t = op_loc(engine, client, 1, "tol_plant4", plant, &[]);
+        t.messages.extend(watch(engine, client, 4).messages);
+        empty |= t.messages.iter().any(|m| m == "Nope, nothing here.");
+        if held(engine, client, "tol_player_construction_trousers") == 1 {
+            break;
+        }
+    }
+    assert!(empty, "some bush was empty");
+    assert_eq!(held(engine, client, "tol_player_construction_trousers"), 1);
+
+    // The Guns' shirt for a beer.
+    let t = talk_near(engine, client, "tol_npc_builder04", &[]);
+    says(&t, &["Simple, cheap beer. No problem."]);
+    give(engine, client, 5, "beer");
+    let t = talk_near(engine, client, "tol_npc_builder04", &[]);
+    says(&t, &["Well, today's your lucky day!"]);
+    assert_eq!(held(engine, client, "beer"), 0);
+    assert_eq!(held(engine, client, "tol_player_construction_shirt"), 1);
+
+    // No fingers' boots, out of his pocket.
+    for _ in 0..40 {
+        pickpocket(engine, client);
+        if held(engine, client, "tol_player_construction_boots") == 1 {
+            break;
+        }
+    }
+    assert_eq!(held(engine, client, "tol_player_construction_boots"), 1);
+    settle(engine, client, 12);
+
+    // Not dressed yet.
+    let t = talk_near(engine, client, "tol_npc_barry01", &[]);
+    says(&t, &["What clothes do I need?"]);
+
+    clear(engine, client, "inv");
+    wear(engine, client, 0, "tol_player_construction_hardhat");
+    let t = beckon(engine, client);
+    tells(&t, "You whistle for attention.");
+    wear(engine, client, 4, "tol_player_construction_shirt");
+    wear(engine, client, 7, "tol_player_construction_trousers");
+    wear(engine, client, 10, "tol_player_construction_boots");
+
+    let t = talk_near(
+        engine,
+        client,
+        "tol_npc_barry01",
+        &[
+            "Tea",
+            "Whistle for attention",
+            "Your legs are getting a bit cold",
+            "Carry on, it'll fix itself",
+        ],
+    );
+    says(
+        &t,
+        &["I canna see no reason why ya can't go in t'tower now."],
+    );
+    assert_eq!(stage(engine, client), PERMITTED);
+
+    tele(engine, client, DOOR, 0);
+    let t = op_loc(engine, client, 1, "tol_tower_wall_door", DOOR, &[]);
+    says(&t, &["Wow, this place looks special."]);
+    assert_eq!(stage(engine, client), ENTERED);
+}
+
 /// Effigy, Bonafido, the four pieces of clothing, the whistle and the door.
 #[test]
 fn the_builder_is_dressed_tested_and_let_in() {
@@ -382,116 +550,7 @@ fn the_builder_is_dressed_tested_and_let_in() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tol_path", 0, 10);
 
-        tele(engine, &mut client, DOOR, 0);
-        let t = op_loc(engine, &mut client, 1, "tol_tower_wall_door", DOOR, &[]);
-        says(
-            &t,
-            &["You're going to need permission to enter this building."],
-        );
-        tele(engine, &mut client, (PLANTS[1].0 - 1, PLANTS[1].1), 0);
-        let t = op_loc(engine, &mut client, 1, "tol_plant4", PLANTS[1], &[]);
-        tells(&t, "You have no reason to search the plants at this time.");
-
-        let t = talk_near(
-            engine,
-            &mut client,
-            "tol_npc_efergy01_multi",
-            &["Sure, why not."],
-        );
-        says(&t, &["Go have a word with Bonafido the head builder."]);
-        assert_eq!(stage(engine, &client), STARTED);
-
-        let t = talk_near(engine, &mut client, "tol_npc_barry01", &[]);
-        says(
-            &t,
-            &["Come to me kitted out like a builder", "Count me in!"],
-        );
-        assert_eq!(stage(engine, &client), OUTFIT);
-
-        // Black-eye's hat: a wrong answer, then the three right ones.
-        let t = talk_near(engine, &mut client, "tol_npc_builder01", &["One"]);
-        says(&t, &["How do you suppose to use a single nail?"]);
-        assert_eq!(held(engine, &client, "tol_player_construction_hardhat"), 0);
-        let t = talk_near(
-            engine,
-            &mut client,
-            "tol_npc_builder01",
-            &["Three", "Torn curtains", "10 clay pieces"],
-        );
-        says(&t, &["Is there blood on this helmet?"]);
-        tells(
-            &t,
-            "Try the beckon emote while wearing an item of builders' clothing!",
-        );
-        assert_eq!(held(engine, &client, "tol_player_construction_hardhat"), 1);
-
-        // Trousers in one of the bushes.
-        let mut empty = false;
-        for n in 0..60 {
-            let plant = PLANTS[n % PLANTS.len()];
-            tele(engine, &mut client, (plant.0 - 1, plant.1), 0);
-            let mut t = op_loc(engine, &mut client, 1, "tol_plant4", plant, &[]);
-            t.messages.extend(watch(engine, &mut client, 4).messages);
-            empty |= t.messages.iter().any(|m| m == "Nope, nothing here.");
-            if held(engine, &client, "tol_player_construction_trousers") == 1 {
-                break;
-            }
-        }
-        assert!(empty, "some bush was empty");
-        assert_eq!(held(engine, &client, "tol_player_construction_trousers"), 1);
-
-        // The Guns' shirt for a beer.
-        let t = talk_near(engine, &mut client, "tol_npc_builder04", &[]);
-        says(&t, &["Simple, cheap beer. No problem."]);
-        give(engine, &client, 5, "beer");
-        let t = talk_near(engine, &mut client, "tol_npc_builder04", &[]);
-        says(&t, &["Well, today's your lucky day!"]);
-        assert_eq!(held(engine, &client, "beer"), 0);
-        assert_eq!(held(engine, &client, "tol_player_construction_shirt"), 1);
-
-        // No fingers' boots, out of his pocket.
-        for _ in 0..40 {
-            pickpocket(engine, &mut client);
-            if held(engine, &client, "tol_player_construction_boots") == 1 {
-                break;
-            }
-        }
-        assert_eq!(held(engine, &client, "tol_player_construction_boots"), 1);
-        settle(engine, &mut client, 12);
-
-        // Not dressed yet.
-        let t = talk_near(engine, &mut client, "tol_npc_barry01", &[]);
-        says(&t, &["What clothes do I need?"]);
-
-        clear(engine, &client, "inv");
-        wear(engine, &client, 0, "tol_player_construction_hardhat");
-        let t = beckon(engine, &mut client);
-        tells(&t, "You whistle for attention.");
-        wear(engine, &client, 4, "tol_player_construction_shirt");
-        wear(engine, &client, 7, "tol_player_construction_trousers");
-        wear(engine, &client, 10, "tol_player_construction_boots");
-
-        let t = talk_near(
-            engine,
-            &mut client,
-            "tol_npc_barry01",
-            &[
-                "Tea",
-                "Whistle for attention",
-                "Your legs are getting a bit cold",
-                "Carry on, it'll fix itself",
-            ],
-        );
-        says(
-            &t,
-            &["I canna see no reason why ya can't go in t'tower now."],
-        );
-        assert_eq!(stage(engine, &client), PERMITTED);
-
-        tele(engine, &mut client, DOOR, 0);
-        let t = op_loc(engine, &mut client, 1, "tol_tower_wall_door", DOOR, &[]);
-        says(&t, &["Wow, this place looks special."]);
-        assert_eq!(stage(engine, &client), ENTERED);
+        dress_and_get_in(engine, &mut client);
         no_errors(engine);
     });
 }
@@ -732,80 +791,85 @@ fn a_machine_wants_its_materials() {
     });
 }
 
+/// The pressure machine, built and calibrated.
+fn calibrate_pressure(engine: &mut Engine, client: &mut HarnessClient) {
+    carry(
+        engine,
+        client,
+        &[
+            ("tol_pressure_ball", 4),
+            ("tol_metal_sheet", 3),
+            ("tol_wheel", 4),
+        ],
+    );
+    let t = work(
+        engine,
+        client,
+        "tol_pressure_machine01",
+        PRESSURE,
+        1,
+        &["Yes"],
+    );
+    says(
+        &t,
+        &["You built the machine! It still needs calibrating, though."],
+    );
+    assert_eq!(progress(engine, client, PRES_BIT), 1);
+    assert_eq!(held(engine, client, "tol_wheel"), 0);
+
+    macro_rules! turn {
+        ($way:literal, $n:literal) => {
+            press(
+                engine,
+                client,
+                concat!("tol_pressure_machine:tol_valve_turn_", $way, "0", $n),
+            )
+        };
+    }
+    tells(
+        &turn!("left", "2"),
+        "Pipe 2: The wheel won't budge. A lever will release it...",
+    );
+    tells(
+        &turn!("right", "1"),
+        "Pipe 1: There isn't enough pressure because of the hole!",
+    );
+    turn!("left", "1");
+    tells(&turn!("left", "1"), "Pipe 1: The leak is blocked!");
+    tells(
+        &turn!("left", "1"),
+        "Pipe 1: You can't lower the pressure any further.",
+    );
+    for _ in 0..4 {
+        turn!("right", "1");
+    }
+    tells(&turn!("right", "1"), "Pipe 1: That pipe is now fixed.");
+    tells(&turn!("left", "3"), "Pipe 3: The leak is blocked!");
+    for _ in 0..5 {
+        turn!("right", "3");
+    }
+    press(engine, client, "tol_pressure_machine:tol_lever01");
+    press(engine, client, "tol_pressure_machine:tol_lever02");
+    turn!("left", "2");
+    turn!("left", "2");
+    for _ in 0..5 {
+        turn!("right", "2");
+    }
+    tells(&turn!("left", "4"), "Pipe 4: The leak is blocked!");
+    for _ in 0..4 {
+        turn!("right", "4");
+    }
+    let t = turn!("right", "4");
+    tells(&t, "The machine is working!");
+    assert_eq!(progress(engine, client, PRES_BIT), 2);
+}
+
 #[test]
 fn the_pressure_machine_is_calibrated() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tol_pres", ENTERED, 10);
-        carry(
-            engine,
-            &client,
-            &[
-                ("tol_pressure_ball", 4),
-                ("tol_metal_sheet", 3),
-                ("tol_wheel", 4),
-            ],
-        );
-        let t = work(
-            engine,
-            &mut client,
-            "tol_pressure_machine01",
-            PRESSURE,
-            1,
-            &["Yes"],
-        );
-        says(
-            &t,
-            &["You built the machine! It still needs calibrating, though."],
-        );
-        assert_eq!(progress(engine, &client, PRES_BIT), 1);
-        assert_eq!(held(engine, &client, "tol_wheel"), 0);
-
-        macro_rules! turn {
-            ($way:literal, $n:literal) => {
-                press(
-                    engine,
-                    &mut client,
-                    concat!("tol_pressure_machine:tol_valve_turn_", $way, "0", $n),
-                )
-            };
-        }
-        tells(
-            &turn!("left", "2"),
-            "Pipe 2: The wheel won't budge. A lever will release it...",
-        );
-        tells(
-            &turn!("right", "1"),
-            "Pipe 1: There isn't enough pressure because of the hole!",
-        );
-        turn!("left", "1");
-        tells(&turn!("left", "1"), "Pipe 1: The leak is blocked!");
-        tells(
-            &turn!("left", "1"),
-            "Pipe 1: You can't lower the pressure any further.",
-        );
-        for _ in 0..4 {
-            turn!("right", "1");
-        }
-        tells(&turn!("right", "1"), "Pipe 1: That pipe is now fixed.");
-        tells(&turn!("left", "3"), "Pipe 3: The leak is blocked!");
-        for _ in 0..5 {
-            turn!("right", "3");
-        }
-        press(engine, &mut client, "tol_pressure_machine:tol_lever01");
-        press(engine, &mut client, "tol_pressure_machine:tol_lever02");
-        turn!("left", "2");
-        turn!("left", "2");
-        for _ in 0..5 {
-            turn!("right", "2");
-        }
-        tells(&turn!("left", "4"), "Pipe 4: The leak is blocked!");
-        for _ in 0..4 {
-            turn!("right", "4");
-        }
-        let t = turn!("right", "4");
-        tells(&t, "The machine is working!");
-        assert_eq!(progress(engine, &client, PRES_BIT), 2);
+        calibrate_pressure(engine, &mut client);
         let t = work(
             engine,
             &mut client,
@@ -819,79 +883,127 @@ fn the_pressure_machine_is_calibrated() {
     });
 }
 
+/// The pipe machine, built and connected.
+fn connect_pipes(engine: &mut Engine, client: &mut HarnessClient) {
+    carry(engine, client, &[("tol_pipe", 4), ("tol_ring", 5)]);
+    rivets(engine, client, 6);
+    let t = work(engine, client, "tol_pipe_machine_multi", PIPE, 2, &["Yes"]);
+    says(
+        &t,
+        &["You built the machine! It still needs calibrating, though."],
+    );
+    assert_eq!(progress(engine, client, PIPE_BIT), 1);
+    assert_eq!(held(engine, client, "tol_rivets"), 0);
+
+    macro_rules! click {
+        ($c:literal) => {
+            press(engine, client, concat!("tol_pipe_machine:", $c))
+        };
+    }
+    tells(
+        &click!("tol_move_left01"),
+        "Please select a piece of pipe first.",
+    );
+    tells(
+        &click!("tol_pipe_rotate_button01"),
+        "You need to select a pipe piece before you can rotate it!",
+    );
+    // Each piece's moves to its place, in clicks.
+    let mut last = Conversation::default();
+    for (piece, x, y) in [
+        (1, -14i32, 3i32),
+        (2, -6, -4),
+        (4, -9, -9),
+        (5, -11, 3),
+        (3, -13, -3),
+    ] {
+        press(
+            engine,
+            client,
+            &format!("tol_pipe_machine:tol_pipe_piece0{piece}"),
+        );
+        if piece == 3 {
+            click!("tol_pipe_rotate_button01");
+        }
+        for _ in 0..x.abs() {
+            last = click!("tol_move_left01");
+        }
+        for _ in 0..y.abs() {
+            if y < 0 {
+                last = click!("tol_move_up01");
+            } else {
+                last = click!("tol_move_down01");
+            }
+        }
+        if piece == 1 {
+            tells(
+                &click!("tol_pipe_piece01"),
+                "You've already solved that piece!",
+            );
+        }
+    }
+    assert_eq!(progress(engine, client, PIPE_BIT), 2);
+    says(&last, &["The machine is working!"]);
+}
+
 #[test]
 fn the_pipes_are_connected() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tol_pipes", ENTERED, 10);
-        carry(engine, &client, &[("tol_pipe", 4), ("tol_ring", 5)]);
-        rivets(engine, &client, 6);
-        let t = work(
-            engine,
-            &mut client,
-            "tol_pipe_machine_multi",
-            PIPE,
-            2,
-            &["Yes"],
-        );
-        says(
-            &t,
-            &["You built the machine! It still needs calibrating, though."],
-        );
-        assert_eq!(progress(engine, &client, PIPE_BIT), 1);
-        assert_eq!(held(engine, &client, "tol_rivets"), 0);
-
-        macro_rules! click {
-            ($c:literal) => {
-                press(engine, &mut client, concat!("tol_pipe_machine:", $c))
-            };
-        }
-        tells(
-            &click!("tol_move_left01"),
-            "Please select a piece of pipe first.",
-        );
-        tells(
-            &click!("tol_pipe_rotate_button01"),
-            "You need to select a pipe piece before you can rotate it!",
-        );
-        // Each piece's moves to its place, in clicks.
-        let mut last = Conversation::default();
-        for (piece, x, y) in [
-            (1, -14i32, 3i32),
-            (2, -6, -4),
-            (4, -9, -9),
-            (5, -11, 3),
-            (3, -13, -3),
-        ] {
-            press(
-                engine,
-                &mut client,
-                &format!("tol_pipe_machine:tol_pipe_piece0{piece}"),
-            );
-            if piece == 3 {
-                click!("tol_pipe_rotate_button01");
-            }
-            for _ in 0..x.abs() {
-                last = click!("tol_move_left01");
-            }
-            for _ in 0..y.abs() {
-                if y < 0 {
-                    last = click!("tol_move_up01");
-                } else {
-                    last = click!("tol_move_down01");
-                }
-            }
-            if piece == 1 {
-                tells(
-                    &click!("tol_pipe_piece01"),
-                    "You've already solved that piece!",
-                );
-            }
-        }
-        assert_eq!(progress(engine, &client, PIPE_BIT), 2);
-        says(&last, &["The machine is working!"]);
+        connect_pipes(engine, &mut client);
         no_errors(engine);
     });
+}
+
+/// The cage, built and completed.
+fn build_cage(engine: &mut Engine, client: &mut HarnessClient) {
+    carry(engine, client, &[("tol_bar", 5), ("tol_glue", 4)]);
+    let t = work(engine, client, "tol_cage_multi", CAGE, 3, &["Yes"]);
+    says(&t, &["You built the cage!"]);
+    assert_eq!(progress(engine, client, CAGE_BIT), 1);
+    assert_eq!(held(engine, client, "tol_bar"), 0);
+
+    macro_rules! click {
+        ($c:literal) => {
+            press(engine, client, concat!("tol_cage_puzzle:", $c))
+        };
+    }
+    tells(
+        &click!("tol_cage_confirm"),
+        "You need to select either horizontal or vertical first.",
+    );
+    click!("tol_cage_vert");
+    tells(&click!("tol_cage_confirm"), "That's not going to work.");
+
+    // The four views in turn from the one that opens, each with its (vertical, size) bars.
+    let views: [&[(bool, u8)]; 4] = [
+        &[(true, 2), (false, 2), (false, 1)],
+        &[(true, 2), (true, 2), (false, 2)],
+        &[(false, 2), (true, 2), (true, 2)],
+        &[(false, 2), (false, 1), (true, 2)],
+    ];
+    let mut last = Conversation::default();
+    for (v, bars) in views.iter().enumerate() {
+        for &(vertical, size) in *bars {
+            if vertical {
+                click!("tol_cage_vert");
+            } else {
+                click!("tol_cage_horiz");
+            }
+            if size == 2 {
+                click!("tol_cage_plus");
+            }
+            last = click!("tol_cage_confirm");
+            tells(&last, "You fix the part of the cage!");
+        }
+        if v < 3 {
+            click!("tol_cage_right");
+        }
+    }
+    tells(&last, "It's complete!");
+    tells(&last, "The cage is complete!");
+    assert_eq!(progress(engine, client, CAGE_BIT), 2);
 }
 
 #[test]
@@ -899,54 +1011,248 @@ fn the_cage_is_completed() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "tol_cage", ENTERED, 10);
-        carry(engine, &client, &[("tol_bar", 5), ("tol_glue", 4)]);
-        let t = work(engine, &mut client, "tol_cage_multi", CAGE, 3, &["Yes"]);
-        says(&t, &["You built the cage!"]);
-        assert_eq!(progress(engine, &client, CAGE_BIT), 1);
-        assert_eq!(held(engine, &client, "tol_bar"), 0);
-
-        macro_rules! click {
-            ($c:literal) => {
-                press(engine, &mut client, concat!("tol_cage_puzzle:", $c))
-            };
-        }
-        tells(
-            &click!("tol_cage_confirm"),
-            "You need to select either horizontal or vertical first.",
-        );
-        click!("tol_cage_vert");
-        tells(&click!("tol_cage_confirm"), "That's not going to work.");
-
-        // The four views in turn from the one that opens, each with its (vertical, size) bars.
-        let views: [&[(bool, u8)]; 4] = [
-            &[(true, 2), (false, 2), (false, 1)],
-            &[(true, 2), (true, 2), (false, 2)],
-            &[(false, 2), (true, 2), (true, 2)],
-            &[(false, 2), (false, 1), (true, 2)],
-        ];
-        let mut last = Conversation::default();
-        for (v, bars) in views.iter().enumerate() {
-            for &(vertical, size) in *bars {
-                if vertical {
-                    click!("tol_cage_vert");
-                } else {
-                    click!("tol_cage_horiz");
-                }
-                if size == 2 {
-                    click!("tol_cage_plus");
-                }
-                last = click!("tol_cage_confirm");
-                tells(&last, "You fix the part of the cage!");
-            }
-            if v < 3 {
-                click!("tol_cage_right");
-            }
-        }
-        tells(&last, "It's complete!");
-        tells(&last, "The cage is complete!");
-        assert_eq!(progress(engine, &client, CAGE_BIT), 2);
+        build_cage(engine, &mut client);
         let t = work(engine, &mut client, "tol_cage_multi", CAGE, 3, &[]);
         says(&t, &["This cage can be left alone now."]);
+        no_errors(engine);
+    });
+}
+
+/// What a scene says after its first box, through its fades.
+fn scene(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    first: Conversation,
+    choices: &[&str],
+) -> Conversation {
+    let mut all = first;
+    for _ in 0..20 {
+        let more = shown(engine, client, choices);
+        let done = more.texts.is_empty();
+        all.texts.extend(more.texts);
+        all.messages.extend(more.messages);
+        if done {
+            break;
+        }
+    }
+    all
+}
+
+/// The top floor's ladder, climbed from the floor below.
+fn climb_to_the_top(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    tele(engine, client, BESIDE_TOP_LADDER, 2);
+    let t = op_loc(
+        engine,
+        client,
+        1,
+        "area_sanguine_ghetto_ladder_up",
+        TOP_LADDER,
+        &[],
+    );
+    let t = scene(engine, client, t, &[]);
+    settle(engine, client, 4);
+    t
+}
+
+fn talk_scene(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let t = talk_near(engine, client, npc, choices);
+    let t = scene(engine, client, t, choices);
+    settle(engine, client, 4);
+    t
+}
+
+fn level(engine: &Engine, client: &HarnessClient) -> u8 {
+    let player = engine.harness_player(client.pid).unwrap();
+    player.pathing.coord.y()
+}
+
+fn z_of(engine: &Engine, client: &HarnessClient) -> u16 {
+    let player = engine.harness_player(client.pid).unwrap();
+    player.pathing.coord.z()
+}
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = id(engine, "varp", name);
+    let vars = &engine.harness_player(client.pid).unwrap().vars;
+    vars.get(v.g2()).as_int()
+}
+
+fn puzzle_open(engine: &Engine, client: &HarnessClient) -> bool {
+    let iface = (com("tol_homonculus_overlay:neutral_arrow_7") >> 16) as u16;
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(iface)
+}
+
+/// The whole quest, from Effigy's offer to the reward, with every machine worked.
+#[test]
+fn the_quest_is_played_from_effigy_to_the_end() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_full", 0, 10);
+        dress_and_get_in(engine, &mut client);
+        calibrate_pressure(engine, &mut client);
+        connect_pipes(engine, &mut client);
+        build_cage(engine, &mut client);
+        clear(engine, &client, "worn");
+        clear(engine, &client, "inv");
+
+        let t = talk_scene(engine, &mut client, "tol_npc_efergy01_multi", &[]);
+        says(
+            &t,
+            &[
+                "I've fixed all the machinery.",
+                "To the top of the tower, fellow alchemists!",
+                "Best I follow them, I suppose.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), MACHINES_REPORTED);
+
+        let t = climb_to_the_top(engine, &mut client);
+        says(
+            &t,
+            &[
+                "It begins! The first day of creation!",
+                "Flee for your lives!",
+                "They've run away.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), CREATED);
+        assert_eq!(level(engine, &client), 2, "back on the floor below");
+        assert!(
+            npcs(engine, "tol_homonculus").is_empty(),
+            "the scene cleans up"
+        );
+
+        let t = climb_to_the_top(engine, &mut client);
+        says(&t, &["I should go and talk to Effigy outside first."]);
+        assert_eq!(level(engine, &client), 2);
+
+        tele(engine, &mut client, TRAPDOOR_SIDE, 0);
+        let t = op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
+        says(&t, &["It seems to be locked."]);
+
+        let t = talk_scene(engine, &mut client, "tol_npc_efergy01_multi", &[]);
+        says(
+            &t,
+            &[
+                "Maybe you could go have a talk with it?",
+                "experience teaches fools.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), ASKED);
+
+        let t = climb_to_the_top(engine, &mut client);
+        assert_eq!(level(engine, &client), 3, "the ladder is free again");
+        let t = talk_scene(engine, &mut client, "tol_homonculus_multi", &MAGIC);
+        says(
+            &t,
+            &[
+                "Don't fear. I shall fix your mind!",
+                "That it! Make sense now, thank you!",
+                "I decided to root for magic.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), MIND_FIXED);
+        assert!(!puzzle_open(engine, &client), "the bar closes");
+
+        let t = talk_scene(engine, &mut client, "tol_npc_efergy01_multi", &[]);
+        says(
+            &t,
+            &["You've killed it?", "Boo.", "Right away, right away!"],
+        );
+        assert_eq!(stage(engine, &client), SCARED);
+
+        tele(engine, &mut client, TRAPDOOR_SIDE, 0);
+        op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
+        settle(engine, &mut client, 3);
+        op_loc(engine, &mut client, 1, "tol_trapdoor_multi", TRAPDOOR, &[]);
+        settle(engine, &mut client, 4);
+        assert!(z_of(engine, &client) > 4000, "down in the basement");
+
+        let xp = engine.harness_player(client.pid).unwrap().stats.xp;
+        let qp = var(engine, &client, "qp");
+        let t = talk_scene(engine, &mut client, "tol_homonculus_nocage", &[]);
+        says(&t, &["This place is bizarre!", "I makes monsters."]);
+        assert_eq!(stage(engine, &client), COMPLETE);
+        let now = engine.harness_player(client.pid).unwrap().stats.xp;
+        assert_eq!(now[CONSTRUCTION] - xp[CONSTRUCTION], 10_000);
+        assert_eq!(now[CRAFTING] - xp[CRAFTING], 5_000);
+        assert_eq!(now[THIEVING] - xp[THIEVING], 5_000);
+        assert_eq!(var(engine, &client, "qp") - qp, 2, "2 quest points");
+
+        let t = talk_scene(engine, &mut client, "tol_homonculus_nocage", &[]);
+        says(&t, &["Good! I gain know from alchemists and builders."]);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_relog_in_the_creation_scene_plays_it_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_relog", MACHINES_REPORTED, 10);
+        tele(engine, &mut client, BESIDE_TOP_LADDER, 2);
+        let ladder = id(engine, "loc", "area_sanguine_ghetto_ladder_up");
+        let mut p = ClientPacket::new();
+        p.p2_alt1(TOP_LADDER.1 as i32)
+            .p2_alt1(ladder.int())
+            .p1(0)
+            .p2_alt2(TOP_LADDER.0 as i32);
+        client.send(ClientProt::OpLoc1, &p.finish());
+        let t = watch(engine, &mut client, 12);
+        assert!(!t.texts.is_empty(), "the scene has begun");
+        assert_eq!(stage(engine, &client), MACHINES_REPORTED);
+
+        let mut client = engine
+            .harness_relog(client.pid, "tol_relog")
+            .expect("relog");
+        settle(engine, &mut client, 10);
+        assert_eq!(stage(engine, &client), MACHINES_REPORTED);
+        let t = climb_to_the_top(engine, &mut client);
+        says(&t, &["They've run away."]);
+        assert_eq!(stage(engine, &client), CREATED);
+        no_errors(engine);
+    });
+}
+
+/// "Neither" leaves the arrow where it is, the questions come round again, and logic ends
+/// it as well as magic does. Walking off puts the bar away.
+#[test]
+fn the_mind_can_be_turned_to_logic() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "tol_logic", ASKED, 10);
+        tele(engine, &mut client, BESIDE_HOMUNCULUS, 3);
+        let (nid, ..) = npcs(engine, "tol_homonculus_multi")[0];
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &[], 300);
+        assert!(
+            t.unanswered.is_some(),
+            "the first question waits: {:?}",
+            t.texts
+        );
+        assert!(puzzle_open(engine, &client), "the bar is up");
+        client.move_gameclick(BESIDE_HOMUNCULUS.0 + 1, BESIDE_HOMUNCULUS.1);
+        settle(engine, &mut client, 4);
+        assert!(!puzzle_open(engine, &client), "walking off closes it");
+        assert_eq!(stage(engine, &client), ASKED);
+
+        let choices: Vec<&str> = NEITHER.iter().chain(LOGIC.iter()).copied().collect();
+        let t = talk_scene(engine, &mut client, "tol_homonculus_multi", &choices);
+        says(
+            &t,
+            &["It's me again, Homunculus.", "I decided to root for logic."],
+        );
+        assert_eq!(stage(engine, &client), MIND_FIXED);
+        let t = talk_scene(engine, &mut client, "tol_homonculus_multi", &[]);
+        says(&t, &["You been mine angel."]);
         no_errors(engine);
     });
 }
