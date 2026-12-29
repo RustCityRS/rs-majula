@@ -139,6 +139,9 @@ fn click(
     let l = loc(engine, name);
     client.op_loc(1, at.0, at.1, l);
     arrive(engine, client, to, 30);
+    // The landing tile is set before the jump ends, and a click made while still
+    // in the air is dropped.
+    listen(engine, client, 3);
 }
 
 fn login(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
