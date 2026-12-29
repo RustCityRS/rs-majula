@@ -11,8 +11,7 @@ if (%slug2_main >= ^slug2_complete) {
     return;
 }
 def_int $option = ~p_choice2("The Slug Menace.", 1, "Goodbye.", 2);
-// STAND-IN: no source for a way out of this menu (the transcript's others are non-quest), its
-// "Goodbye." option and the lines it leads to are used.
+// The menu's "Goodbye." and its lines: youtube gpyFy-KhFtE 1:14 and 07AXwRE2BxI 9:40 (2011-06-07).
 if ($option = 2) {
     ~chatplayer("<p,neutral>Well, see you around, Tiffy.");
     ~chatnpc("<p,happy>Ta-ta for now, old bean!");
@@ -118,12 +117,14 @@ inv_add(inv, slug2_crystal_ball, 1);
 queue(slug2_complete, 0, 0);
 
 // Reward: 1 quest point and 3500 Crafting, Runecrafting and Thieving xp (spec quests/sea_slug_2.toml
-// reward-reward-3, wiki rev 557440, 2011-05-07, whose Reward section the reward lines quote). The
-// cache lists obj slug2_quest_complete_dummy. The heading is the standard quest scroll's.
+// reward-reward-3, wiki rev 557440, 2011-05-07). The cache lists obj slug2_quest_complete_dummy.
+// STAND-IN: the scroll's wording is the last dated before the build (youtube upmgWuDrvj8 4:50,
+// 2010-10-17, and the wiki's image of 2011-03-31); videos from 2011-07-21 instead end "Access to
+// Melee Proselyte armour."
 [queue,slug2_complete]
 %slug2_main = ^slug2_complete;
 stat_advance(crafting, 35000);
 stat_advance(runecraft, 35000);
 stat_advance(thieving, 35000);
 session_log(^log_adventure, "Quest complete: The Slug Menace");
-~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace!", "1 Quest Point|3500 Crafting experience|3500 Runecrafting experience|3500 Thieving experience");
+~send_quest_complete2(^questlist_slug2, slug2_quest_complete_dummy, 250, ^slug2_questpoints, "You have completed The Slug Menace", "1 Quest Point|3,500 Crafting XP|3,500 Runecrafting XP|3,500 Thieving XP|Promotion to Proselyte.");
