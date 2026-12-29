@@ -490,6 +490,9 @@ if (%slug2_main = ^slug2_complete) {
 if (%mom2_main = ^mom2_complete) {
     $questpoints = add($questpoints, ^mom2_questpoints);
 }
+if (%vkq1_quest = ^vkq1_complete) {
+    $questpoints = add($questpoints, ^vkq1_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

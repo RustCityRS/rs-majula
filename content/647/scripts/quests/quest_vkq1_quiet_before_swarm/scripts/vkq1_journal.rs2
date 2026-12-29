@@ -1,0 +1,27 @@
+// Quiet Before the Swarm's journal, View on the quest list's row 171 (quest_list.rs2).
+// No source found: the 2011 journal wording of the unfinished stages, so none is written. Shown:
+// the checklist of the nine people spoken to (the 2011-05 wiki says the journal lists them) and
+// the completion entry (wiki 2011, Adventurer's Log).
+[label,questlist_vkq1]
+def_string $text = "";
+if (%vkq1_quest >= ^vkq1_complete) {
+    $text = "@str@Overcoming many challenges, I unlocked Korasi's memory and learned of the pest attack on the Void Knight ship.||@red@QUEST COMPLETE!";
+} else if (%vkq1_quest >= ^vkq1_interviewing & %vkq1_quest < ^vkq1_all_spoken) {
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus1, "Knight Ami"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus2, "Knight Bernard"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus3, "Knight Diana"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus4, "Knight Mikhal"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus5, "Jessika"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus6, "Mariah"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus7, "Mrs Gord"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus8, "Squire Sam"));
+    $text = append($text, ~vkq1_journal_name(%vkq1_usualsus9, "Terry Gord"));
+}
+~quest_journal("Quiet Before the Swarm", $text);
+
+// One line of the interview checklist: struck through once the person is spoken to.
+[proc,vkq1_journal_name](int $done, string $name)(string)
+if ($done = 1) {
+    return("@str@<$name>@dbl@|");
+}
+return("@dbl@<$name>|");
