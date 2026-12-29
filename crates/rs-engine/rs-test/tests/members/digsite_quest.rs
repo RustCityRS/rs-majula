@@ -35,6 +35,7 @@ const KEEP: &[&str] = &[
 struct Run<'a> {
     engine: &'a mut Engine,
     client: HarnessClient,
+    log: Vec<String>,
 }
 
 impl Run<'_> {
@@ -103,6 +104,7 @@ impl Run<'_> {
             self.at()
         );
         self.settle(2);
+        self.log.extend(t.messages.iter().cloned());
         let errors = self.engine.script_errors.take();
         assert!(errors.is_empty(), "{what}: {errors:?}");
         t
@@ -174,6 +176,15 @@ impl Run<'_> {
         self.client.if_button(op, BACKPACK, slot, o);
         self.follow(&[], obj)
     }
+    /// A click on a digsite workman; a caught hand hurts, so life is topped up first.
+    fn pickpocket(&mut self) {
+        let nid = self.near("digsite_workman");
+        let player = self.engine.harness_player_mut(self.client.pid).unwrap();
+        rs_test::life::set(player, 99 * rs_test::life::SCALE);
+        self.client.op_npc(3, nid);
+        self.follow(&[], "pickpocket");
+        self.settle(8);
+    }
     fn take(&mut self, obj: &str, (x, z): (u16, u16)) {
         let o = self.obj(obj);
         let before = self.held(obj);
@@ -189,7 +200,17 @@ impl Run<'_> {
             act(self);
             self.tidy();
         }
-        panic!("no {obj} after {tries} tries, at {:?}", self.at());
+        let carried: Vec<&str> = KEEP.iter().copied().filter(|n| self.held(n) > 0).collect();
+        let last = &self.log[self.log.len().saturating_sub(20)..];
+        let player = self.engine.harness_player(self.client.pid).unwrap();
+        panic!(
+            "no {obj} after {tries} tries, at {:?}; progress {}, errands {}, thieving {}, life {}, carried {carried:?}, last {last:?}",
+            self.at(),
+            self.progress(),
+            self.varp("itexam_errands"),
+            player.stats.levels[THIEVING],
+            rs_test::life::of(player),
+        );
     }
 }
 
@@ -235,13 +256,15 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         let mut client = engine.harness_login_returning("digger").expect("login");
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
-            for (stat, level) in [(HERBLORE, 10), (AGILITY, 10), (THIEVING, 25)] {
+            // Experience is held at ten to a point; a level follows from it at the next gain.
+            for (stat, level, xp) in [(HERBLORE, 10, 11_540), (AGILITY, 10, 11_540), (THIEVING, 25, 78_420)] {
+                player.stats.xp[stat] = xp;
                 player.stats.levels[stat] = level;
                 player.stats.base_levels[stat] = level;
             }
         }
         client.packets();
-        let mut run = Run { engine, client };
+        let mut run = Run { engine, client, log: Vec::new() };
         run.settle(10);
 
         // The exam centre, and the letter to the museum.
@@ -255,10 +278,7 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         // The three students' lost things.
         run.talk("student", &[]);
         run.until("rock_sample1", 200, |run| {
-            let nid = run.near("digsite_workman");
-            run.client.op_npc(3, nid);
-            run.follow(&[], "pickpocket");
-            run.settle(8);
+            run.pickpocket();
         });
         run.talk("student", &[]);
         run.talk("student2", &[]);
@@ -327,16 +347,14 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         let jar = centre(26, 4);
         run.journey(jar.0, 0, jar.1);
         run.op_loc(1, "qip_digsite_cupboardshut", jar);
+        run.op_loc(2, "qip_digsite_cupboardopen", jar);
         assert_eq!(run.held("specimen_jar"), 1, "the cupboard's specimen jar");
         let cupboard = centre(27, 9);
         run.op_loc(1, "cupboard_35222", cupboard);
         run.op_loc(2, "cupboard_35223", cupboard);
         assert_eq!(run.held("rockpick"), 1, "the cupboard's rock pick");
         run.until("specimen_brush", 300, |run| {
-            let nid = run.near("digsite_workman");
-            run.client.op_npc(3, nid);
-            run.follow(&[], "pickpocket");
-            run.settle(8);
+            run.pickpocket();
         });
         {
             let (gloves, boots, worn) = (run.obj("leather_gloves"), run.obj("leather_boots"), run.inv_id("worn"));
