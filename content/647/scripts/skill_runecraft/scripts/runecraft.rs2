@@ -61,6 +61,12 @@ if (oc_members($rune) = true) {
         return;
     }
 }
+// The astral altar stands on Lunar Isle, unlocked by Lunar Diplomacy (wiki
+// "Runecrafting" rev 4290034). No source words its refusal.
+if ($rune = astralrune & %lunar_quest_main < ^lunar_diplomacy_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
 def_int $level = stat(runecraft);
 if ($level < $levelreq) {
     ~mesbox("You need a Runecrafting level of at least <tostring($levelreq)> to craft <oc_name($rune)>.");
@@ -114,7 +120,13 @@ if ($rune_ess > 0) {
 }
 // 289 pays with stat_advance, here and below; 2011's xp counter
 // counts what ~givexp pays (player/scripts/xp.rs2).
-~givexp(runecraft, calc($total_ess * db_getfield($data, runecraft_table:experience, 0)));
+def_int $xp = calc($total_ess * db_getfield($data, runecraft_table:experience, 0));
+// An astral essence gives 8.75 xp (the same rev); the row holds 8.7, and each
+// pair of essence makes up the tenth.
+if ($rune = astralrune) {
+    $xp = calc($xp + $total_ess / 2);
+}
+~givexp(runecraft, $xp);
 // later revs they just use oc_name($rune), i think after 2007 or so
 mes("You bind the temple's power into <db_getfield($data, runecraft_table:name, 0)> Runes.");
 inv_add(inv, $rune, calc($total_ess * $rune_count_per_ess));
@@ -205,7 +217,8 @@ return ($data);
 // to do is click on the ruins").
 [label,runecraft_bind_tiara]
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
-if ($data = null) {
+// The astral altar has no talisman, so no tiara.
+if ($data = null | db_getfield($data, runecraft_table:talisman, 0) = null) {
     ~displaymessage(^dm_default);
     return;
 }

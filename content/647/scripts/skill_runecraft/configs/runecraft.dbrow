@@ -182,3 +182,16 @@ data=enter_coord,0_34_75_32_30,0,2,0
 data=exit_coord,0_29_72_7_31,0,2,0
 data=tiara,tiara_death
 data=tiara_experience,500
+
+// Lunar Isle's altar_17010: no talisman, ruins or tiara (wiki "Astral altar"
+// rev 4161204). 40, 8.75 xp (runecraft.rs2 adds the .05), two from 82
+// ("Runecrafting" rev 4290034).
+[runecraft_astral]
+table=runecraft_table
+data=type,12
+data=members,1
+data=level,40
+data=experience,87
+data=rune,astralrune
+data=name,Astral
+data=multiplier,82
