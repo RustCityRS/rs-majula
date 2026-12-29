@@ -14,6 +14,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
@@ -1084,25 +1085,26 @@ fn the_cave_asks_before_it_lets_the_player_in() {
     });
 }
 
-fn wield(engine: &mut Engine, client: &HarnessClient, obj: &str) {
-    let inv = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+/// Wields `obj` through the backpack, so the combat stats are worked out again.
+fn wield(engine: &mut Engine, client: &mut HarnessClient, obj: &str) {
     let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .invs
-        .get_mut(&inv)
-        .unwrap()
-        .set(3, o, 1);
+    give(engine, client, 0, obj);
+    client.if_button(2, BACKPACK, 0, o);
+    engine.tick();
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let p = engine.harness_player(client.pid).unwrap();
+    assert!(p.invs.get(&worn).unwrap().has_at(3, o), "{obj} is wielded");
 }
 
-fn set_style(engine: &mut Engine, client: &HarnessClient, mode: i32) {
-    let v = engine.cache.varps.get_by_debugname("com_mode").unwrap().id;
-    engine
-        .harness_player_mut(client.pid)
-        .unwrap()
-        .vars
-        .set(v.g2(), VarValue::Int(mode));
+/// Picks an attack style on the combat tab: button1 is Spike, button3 Smash.
+fn set_style(engine: &mut Engine, client: &mut HarnessClient, button: u8) {
+    client.if_button(
+        1,
+        com(&format!("combat_side:button{button}")),
+        0xFFFF,
+        TypeId::NULL,
+    );
+    engine.tick();
 }
 
 /// Attacks the beast for up to `ticks`, the player kept alive, until `done`.
@@ -1147,14 +1149,14 @@ fn the_shell_is_broken_with_a_pickaxe_and_the_beast_dies_to_crushing() {
         assert!(full > 0);
 
         // A crush weapon does nothing to the whole shell.
-        wield(engine, &client, "rune_pickaxe");
-        set_style(engine, &client, 2);
+        wield(engine, &mut client, "rune_pickaxe");
+        set_style(engine, &mut client, 3);
         fight(engine, &mut client, 60, |_| false);
         assert_eq!(beast(engine).unwrap().1, whole);
         assert_eq!(boss_hitpoints(engine), full);
 
         // The spike breaks it, without hurting.
-        set_style(engine, &client, 0);
+        set_style(engine, &mut client, 1);
         fight(engine, &mut client, 600, |e| beast(e).unwrap().1 == cracked);
         assert_eq!(beast(engine).unwrap().1, cracked, "the shell breaks");
         let full = boss_hitpoints(engine);
@@ -1164,7 +1166,7 @@ fn the_shell_is_broken_with_a_pickaxe_and_the_beast_dies_to_crushing() {
         assert_eq!(boss_hitpoints(engine), full);
 
         // Crushing kills it.
-        set_style(engine, &client, 2);
+        set_style(engine, &mut client, 3);
         fight(engine, &mut client, 3000, |e| beast(e).is_none());
         assert!(beast(engine).is_none(), "dead: {}", boss_hitpoints(engine));
         for _ in 0..5 {
