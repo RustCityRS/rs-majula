@@ -103,7 +103,11 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
-    for _ in 0..ticks {
+    for tick in 0..ticks {
+        // A silent client is logged out after 100 ticks.
+        if tick % 50 == 49 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
         engine.tick();
     }
     client.packets();
@@ -789,8 +793,9 @@ fn press(client: &mut HarnessClient, button: &str) {
 /// Fires the worn device at the player's own tile moved by `(dx, dz)`, all in one tick.
 fn fire(engine: &mut Engine, client: &mut HarnessClient, dx: i32, dz: i32) -> Conversation {
     press(client, "combat_side:button1");
-    // The sights open on the script's tick; the aim buttons need them visible.
-    shown(engine, client, &[]);
+    // The sights open on the script's tick; the aim buttons need them visible. Nothing here
+    // opens a chat box, so no `shown`: it would wait for one until the player is logged out.
+    settle(engine, client, 2);
     for _ in 0..dx.abs() {
         press(
             client,
@@ -812,7 +817,16 @@ fn fire(engine: &mut Engine, client: &mut HarnessClient, dx: i32, dz: i32) -> Co
         );
     }
     press(client, "paint_cannon:toad_gun_fire");
-    shown(engine, client, &[])
+    let mut t = Conversation::default();
+    for _ in 0..12 {
+        engine.tick();
+        t.messages.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    t
 }
 
 /// Stands beside the first spawned `sheep` and fires at it, again while it has not been hit:
