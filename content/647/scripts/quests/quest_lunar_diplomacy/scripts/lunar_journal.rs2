@@ -1,0 +1,9 @@
+// Lunar Diplomacy's journal, row 70 of the quest list (cache 786 struct_581 param_847 = 70).
+// No 2011 journal wording is known (the cache quest struct has no stage text), so the stages in progress
+// show no text.
+[label,questlist_lunar_diplomacy]
+def_string $text = "";
+if (%lunar_quest_main = ^lunar_diplomacy_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Lunar Diplomacy", $text);

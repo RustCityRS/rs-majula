@@ -1,0 +1,399 @@
+// Recipe for Disaster: Freeing the Mountain Dwarf (cache all.quest 161, questpoints=1,
+// masterquestvarpbit=hundred_dwarf_quest,10,60). Progress %hundred_dwarf_quest: 0 not started,
+// 10 started (^rfd_sub1_*), 60 complete; 20 to 50 are our own steps in the transcript's order.
+// Dialogue: the RuneScape Wiki's "Transcript:Recipe for Disaster: Freeing the Mountain Dwarf"
+// (earliest revision 2015-04-12, id 13306084; later than 2011, so the wording is not checked
+// against a 2011 recording). Stages, requirements and rewards: the wiki's quest page,
+// oldid 4349550 (2011-06-02). The dining-room hub, the Fortuneteller's entry talk and the
+// instance the dwarf stands in are the main quest's and are not built here.
+
+// ---------------------------------------------------------------------------------------------
+// The Fortuneteller's inspect of the dwarf in the banquet hall (transcript: "Inspecting the
+// Mountain Dwarf"), and using the cake on him.
+// ---------------------------------------------------------------------------------------------
+[oploc1,hundred_dwarf_ambassador_base]
+if (%hundred_dwarf_quest >= ^rfd_sub1_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,quiz>How do I protect you I wonder....");
+~chatnpc_specific("Fortuneteller", gypsy, "<p,neutral>To protect our short angry friend from the culinaromancer's magics, I suggest that you seek out his father within the mountain tunnel that he guards.");
+~chatnpc_specific("Fortuneteller", gypsy, "<p,neutral>His fondness for rock cakes could prove key in freeing him.");
+if (%hundred_dwarf_quest = 0) {
+    %hundred_dwarf_quest = ^rfd_sub1_started;
+}
+
+[oplocu,hundred_dwarf_ambassador_base]
+if (%hundred_dwarf_quest >= ^rfd_sub1_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_obj (last_useitem) {
+    case hundred_dwarf_hot_rockcake :
+        ~chatnpc_specific("Fortuneteller", gypsy, "<p,angry>STOP! What do you think you're doing!");
+        ~chatnpc_specific("Fortuneteller", gypsy, "<p,angry>You can't feed him red hot rock cakes! You'll kill him! Find a way to cool them down.");
+        ~chatplayer("<p,neutral>Oh, ok, I'll find a way to cool them down then.");
+        ~chatnpc_specific("Fortuneteller", gypsy, "<p,neutral>I hear there's a rather chilly reception on top of a rather icey mountain.");
+    case hundred_dwarf_cool_rockcake :
+        if (%hundred_dwarf_quest < ^rfd_sub1_baked) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        ~chatnpc_specific("Fortuneteller", gypsy, "<p,happy>Good work adventurer, I've teleported them away to safety!");
+        queue(rfd_sub1_complete, 0, 0);
+    case default : ~displaymessage(^dm_default);
+}
+
+[queue,rfd_sub1_complete]
+inv_del(inv, hundred_dwarf_cool_rockcake, inv_total(inv, hundred_dwarf_cool_rockcake));
+%hundred_dwarf_quest = ^rfd_sub1_complete;
+// 2011 wiki (oldid 4349550): 1,000 Slayer and 1,000 Cooking experience; xp is scaled by ten.
+stat_advance(slayer, 10000);
+stat_advance(cooking, 10000);
+session_log(^log_adventure, "Quest complete: Recipe for Disaster: Freeing the Mountain Dwarf");
+~send_quest_complete2(^questlist_recipe_for_disaster, hundred_dwarf_cool_rockcake, 250, ^rfd_sub1_questpoints, "You have completed Recipe for Disaster: Freeing the Mountain Dwarf!", "1 Quest Point|1,000 Slayer XP|1,000 Cooking XP|Access to the Culinaromancer's chest");
+
+// ---------------------------------------------------------------------------------------------
+// The barmaids of the Rising Sun (Emily, Kaylee and Tina), entered from barmaid.rs2.
+// ---------------------------------------------------------------------------------------------
+[label,rfd_dwarf_barmaid]
+~chatnpc("<p,happy>Hi! What can I get you?");
+def_int $option = ~p_choice2("What ales are you serving?", 1, "What can you tell me about dwarves and ale?", 2);
+if ($option = 1) {
+    @risingsun_barmaid_what_ales;
+}
+~chatplayer("<p,quiz>What can you tell me about dwarves and ale?");
+if (%hundred_dwarf_quest >= ^rfd_sub1_secret) {
+    ~chatnpc("<p,neutral>Oh it's you again. Forgotten the secret already?");
+    ~chatplayer("<p,sad>No... I just... misplaced it.");
+    @rfd_dwarf_secret_told;
+}
+~chatnpc("<p,quiz>Erm...they like it?");
+~chatplayer("<p,neutral>No no no...I mean what kind of ale do they drink?");
+~chatnpc("<p,neutral>Well I know for sure that they enjoy my special recipe.");
+~chatplayer("<p,quiz>Oh? Would you tell me?");
+~chatnpc("<p,angry>And lose money? I think not!");
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $option = ~p_choice3("I could offer you some in return, how about 100 gold?", 1, "I could offer you some in return, how about 200 gold?", 2, "(Persuade) I'm really quite trustworthy once you get to know me.", 3);
+} else {
+    $option = ~p_choice2("I could offer you some in return, how about 100 gold?", 1, "I could offer you some in return, how about 200 gold?", 2);
+}
+if ($option = 3) {
+    ~chatplayer("<p,happy>Oh go on, I'm really quite trustworthy once you get to know me.");
+    ~chatnpc("<p,happy>Mmmmm... the secret is in the gold. Drop a gold coin into asgarnian ale and you'll get this weird golden ale that the dwarves seem to love. I think they're genetically attracted to gold.");
+    ~chatplayer("<p,happy>Thanks.");
+    ~chatnpc("<p,shock>Wait... what am I saying? I just gave you the secret!");
+    if (%hundred_dwarf_quest = ^rfd_sub1_started) {
+        %hundred_dwarf_quest = ^rfd_sub1_secret;
+    }
+    return;
+}
+if ($option = 2) {
+    if (inv_total(inv, coins) < 200) {
+        mes("You can not afford that.");
+        ~chatplayer("<p,sad>But I don't have the money on me. I'll have to come back.");
+        return;
+    }
+    ~chatplayer("<p,quiz>I could offer you some in return, how about 200 gold?");
+    ~chatnpc("<p,quiz>You sure you haven't got anymore?");
+    ~chatplayer("<p,neutral>Just 200... honest!");
+    ~chatnpc("<p,neutral>Hand it over then and I'll tell you the secret.");
+    inv_del(inv, coins, 200);
+    ~objbox(coins, "You hand over 200 gold.", 250, 0, 0);
+    @rfd_dwarf_secret_told;
+}
+~chatplayer("<p,quiz>I could offer you some in return, how about 100 gold?");
+if (inv_total(inv, chocolate_bar) > 0) {
+    ~chatnpc("<p,happy>You have CHOCOLATE in your pack, I can smell it! 50 gold and chocolate and the secret is yours!!");
+    def_int $deal = ~p_choice2("You have a deal.", 1, "Sorry, that chocolate is mine.", 2);
+    if ($deal = 2) {
+        ~chatplayer("<p,neutral>Sorry, no deal.");
+        ~chatnpc("<p,angry>Your loss! Next customer please!");
+        return;
+    }
+    if (inv_total(inv, coins) < 50) {
+        mes("You can not afford that.");
+        ~chatplayer("<p,sad>Oh, I don't have enough money on me.");
+        return;
+    }
+    inv_del(inv, coins, 50);
+    ~chatplayer("<p,neutral>You have a deal. Here you go...");
+    inv_del(inv, chocolate_bar, 1);
+    ~doubleobjbox(chocolate_bar, coins, "You hand over the chocolate and money.", 150);
+    @rfd_dwarf_secret_told;
+}
+if (inv_total(inv, plain_pizza) > 0) {
+    ~chatnpc("<p,quiz>Welll... maybe... look.. I'm on duty here at the bar so I can't get anything to eat, I could murder a pizza.");
+    ~chatplayer("<p,happy>I just happen to have some on me.");
+    ~chatnpc("<p,happy>Pizza and 100 gold and the secret is yours!");
+    def_int $deal2 = ~p_choice2("You have a deal.", 1, "Sorry, that pizza is mine.", 2);
+    if ($deal2 = 2) {
+        ~chatplayer("<p,neutral>Sorry, no deal.");
+        ~chatnpc("<p,angry>Your loss! Next customer please!");
+        return;
+    }
+    if (inv_total(inv, coins) < 100) {
+        mes("You can not afford that.");
+        ~chatplayer("<p,sad>Oh, I don't have enough money on me.");
+        return;
+    }
+    inv_del(inv, coins, 100);
+    ~chatplayer("<p,neutral>You have a deal. Here you go...");
+    inv_del(inv, plain_pizza, 1);
+    ~doubleobjbox(plain_pizza, coins, "You hand over the pizza and money.", 150);
+    @rfd_dwarf_secret_told;
+}
+~chatnpc("<p,angry>Sorry, no deal, that wouldn't even cover my expenses.");
+
+[label,rfd_dwarf_secret_told]
+~chatnpc("<p,happy>Mmmmm... the secret is in the gold. Drop a gold coin into asgarnian ale and you'll get this weird golden ale that the dwarves seem to love, I think they're genetically attracted to gold.");
+if (%hundred_dwarf_quest = ^rfd_sub1_started) {
+    %hundred_dwarf_quest = ^rfd_sub1_secret;
+    return;
+}
+~chatplayer("<p,happy>Thanks, I won't forg...err.. misplace it, this time.");
+
+// A coin dropped in an Asgarnian ale makes the Asgoldian ale (transcript: "Using a coin on an
+// Asgarnian ale"). Not gated on the quest: the transcript gives no gate.
+[opheldu,asgarnian_ale]
+switch_obj (last_useitem) {
+    case coins :
+        inv_del(inv, coins, 1);
+        inv_del(inv, asgarnian_ale, 1);
+        inv_add(inv, hundred_dwarf_asgarnian_ale, 1);
+        mes("You drop a coin into the ale and watch it dissolve.");
+    case default : ~displaymessage(^dm_default);
+}
+
+// ---------------------------------------------------------------------------------------------
+// The old dwarf in the tunnel under White Wolf Mountain: "An old Dwarf" until met, then Rohak,
+// and Rohak drunk (hundred_dwarf_multi_dad 0, 1, 2).
+// ---------------------------------------------------------------------------------------------
+// The map spawns the multinpc npc_3401 (all.npc: multinpc 0 an_old_dwarf, 1 hundred_dwarf_dad_rohak).
+[opnpc1,npc_3401] @rfd_dwarf_talk;
+[opnpcu,npc_3401] @rfd_dwarf_use;
+
+[label,rfd_dwarf_talk]
+// No source found: what he says before the quest is started or once it is done.
+if (%hundred_dwarf_quest < ^rfd_sub1_started | %hundred_dwarf_quest >= ^rfd_sub1_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Drunk until he is spoken to again: the transcript's "Talking to Rohak further" has him
+// sober ("That wasn't a dream?"). No source found for a timer, so it is the next talk.
+if (%hundred_dwarf_multi_dad = 2) {
+    %hundred_dwarf_multi_dad = 1;
+}
+if (%hundred_dwarf_multi_dad = 0) {
+    ~chatplayer("<p,shock>...son...time bubble...culinaromancer...freeze...rockcakes!");
+    ~chatnpc("<p,neutral>...");
+    ~chatnpc("<p,quiz>I have absolutely no clue what you are on about. Sit down, catch your breath and explain please!");
+    ~chatplayer("<p,neutral>Ok. Your son, the one who guards the tunnel entrance?");
+    ~chatnpc("<p,happy>Oh aye. Good lad he is.");
+    ~chatplayer("<p,neutral>Well he's at a special meeting and he's frozen by the culinaromancer!");
+    ~chatnpc("<p,confused>Ok... you lost me again. I just got back from visitin' him up top, he's fine.");
+    ~chatplayer("<p,angry>He's in a TIME BUBBLE!");
+    ~chatnpc("<p,neutral>Oh that. No no, he's quite ok. That was last week.");
+    ~chatplayer("<p,neutral>I need your rock cakes to free him from it.");
+    %hundred_dwarf_multi_dad = 1;
+    ~chatnpc_specific("Rohak", hundred_dwarf_dad_rohak, "<p,angry>You're delusional. Never would old Rohak give away his special recipe, not for all the golden nectar from the Rising Sun!");
+    return;
+}
+if (%hundred_dwarf_quest <= ^rfd_sub1_secret) {
+    ~chatnpc("<p,angry>I would never give away me special rock cake recipe, not for all the golden nectar from the Rising Sun!");
+    return;
+}
+if (%hundred_dwarf_quest = ^rfd_sub1_agreed) {
+    @rfd_dwarf_price;
+}
+if (%hundred_dwarf_quest = ^rfd_sub1_paid) {
+    @rfd_dwarf_ingredients;
+}
+@rfd_dwarf_after_cake;
+
+// Using an Asgoldian ale on him: four ales, one more drunk each time.
+[label,rfd_dwarf_use]
+if (last_useitem ! hundred_dwarf_asgarnian_ale) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%hundred_dwarf_quest < ^rfd_sub1_started | %hundred_dwarf_quest >= ^rfd_sub1_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%hundred_dwarf_multi_dad = 0) {
+    %hundred_dwarf_multi_dad = 1;
+}
+inv_del(inv, hundred_dwarf_asgarnian_ale, 1);
+%hundred_dwarf_drunk = add(%hundred_dwarf_drunk, 1);
+def_int $ales = %hundred_dwarf_drunk;
+if ($ales = 1) {
+    ~chatplayer("<p,happy>Here, have a drink.");
+    ~objbox(hundred_dwarf_asgarnian_ale, "You hand the ale to the dwarf who slurps it with a noise of a thousand seals celebrating a rain of fish.", 250, 0, 0);
+    ~chatnpc("<p,quiz>Is that what I think it is?");
+    ~chatplayer("<p,happy>Maybe!");
+    ~chatnpc("<p,happy>That's from the Rising Sun, the barmaid there will never tell me the recipe she uses. It's divine!");
+    ~chatplayer("<p,neutral>Speaking of recipes....");
+    ~chatnpc("<p,angry>No! I shwears I'll never tell...");
+    ~objbox(hundred_dwarf_asgarnian_ale, "The dwarf nurses the very last drops of the pint as if he'd really like more.", 250, 0, 0);
+} else if ($ales = 2) {
+    ~chatplayer("<p,happy>Here, have another.");
+    ~chatnpc("<p,happy>Don't mind if I do!");
+    mes("Rohak the dwarf looks a bit drunk.");
+} else if ($ales = 3) {
+    ~chatplayer("<p,happy>I think you deserve another pint.");
+    ~chatnpc("<p,happy>Don't mind if I do!");
+    mes("Rohak the dwarf looks a little more drunk.");
+} else {
+    ~chatplayer("<p,happy>I'm sure another pint will go down nicely.");
+    ~chatnpc("<p,happy>Don't mind if I do!");
+    ~mesbox("Several beers later...");
+    %hundred_dwarf_multi_dad = 2;
+    %hundred_dwarf_drunk = 0;
+    mes("Rohak the dwarf looks very drunk.");
+    ~chatnpc_specific("Rohak", hundred_dwarf_dad_drunk, "<p,drunk>Ahhh, yer me besht mate... mate.");
+    ~chatplayer("<p,happy>You're a good friend Rohak, do you think you could do me a favour?");
+    ~chatnpc_specific("Rohak", hundred_dwarf_dad_drunk, "<p,drunk>Fer you <displayname>? Fer you I'd... I'd... shlide down a shlope of thishtlesh wif no 'elmet on!");
+    ~chatplayer("<p,neutral>I don't need you to do that ... friend. Just something as simple as baking me some of your wonderful rock cakes. Hmm? For your good friend?");
+    ~chatnpc_specific("Rohak", hundred_dwarf_dad_drunk, "<p,drunk>Fer you! Anyfin'! Fer a price of course!");
+    ~chatplayer("<p,happy>Good. I'm sure I have some gold somewhere!");
+    %hundred_dwarf_quest = ^rfd_sub1_agreed;
+}
+
+// "Talking to Rohak further": the price of the cake.
+[label,rfd_dwarf_price]
+~chatplayer("<p,quiz>How much gold do you want to make the cake?");
+~chatnpc("<p,shock>WHAT?! That wasn't a dream? Oh my aching head....");
+~chatplayer("<p,neutral>No, not a dream, you agreed to make me your special rock cake, for a fee.");
+~chatnpc("<p,sad>Oh.");
+if (inv_total(inv, coins) < 100) {
+    mes("You can not afford that.");
+    ~chatplayer("<p,sad>Maybe I should have some more money with me, he did say he'd want payment...");
+    return;
+}
+~chatnpc("<p,angry>100 gold, no less!");
+inv_del(inv, coins, 100);
+~chatnpc("<p,neutral>Also... you'll need to get the ingredients too. Milk, flour, egg and bowl of water, mind it's a bowl and not a dirty bucket.");
+~objbox(coins, "You hand over 100 gold.", 250, 0, 0);
+~chatplayer("<p,neutral>You didn't say I'd have to run around... but ok! Milk, flour, egg, bowl of water....I'll be back!");
+%hundred_dwarf_quest = ^rfd_sub1_paid;
+
+// "Hot Off the Stove": the ingredients, then the cake on the table.
+[label,rfd_dwarf_ingredients]
+def_int $egg = inv_total(inv, egg);
+def_int $flour = inv_total(inv, pot_flour);
+def_int $milk = inv_total(inv, bucket_milk);
+def_int $water = inv_total(inv, bowl_water);
+if ($egg > 0 & $flour > 0 & $milk > 0 & $water > 0) {
+    ~chatplayer("<p,quiz>I have all the items you asked for...is that it? I could make these!");
+    ~chatnpc("<p,angry>No you couldn't, there's a special ingredient, but I'm not going to tell you what it is!");
+    ~chatplayer("<p,neutral>Well... here's the ingredients anyway.");
+    inv_del(inv, egg, 1);
+    inv_del(inv, pot_flour, 1);
+    inv_del(inv, bucket_milk, 1);
+    inv_del(inv, bowl_water, 1);
+    ~objbox(egg, "You hand over the ingredients and watch the dwarf make the cake.", 250, 0, 0);
+    mes("Rohak cooks on the fire next to him, then sets something on the nearby table.");
+    %hundred_dwarf_quest = ^rfd_sub1_baked;
+    // No source found: which table; the nearer of the two beside the fires.
+    obj_add(0_44_154_51_19, hundred_dwarf_hot_rockcake, 1, ^lootdrop_duration);
+    mes("Rohak places the cake on the table.");
+    ~chatnpc("<p,happy>There, as good as my word. Hot rock cakes to my special recipe.");
+    return;
+}
+~chatnpc("<p,quiz>Have you forgotten the ingredients list? I'll need an egg, a pot of flour, a bucket of milk and a bowl of water to make these cakes for you.");
+if ($egg = 0 & $flour = 0 & $milk = 0 & $water = 0) {
+    ~chatplayer("<p,neutral>Ok, I'll see about getting them.");
+    return;
+}
+// The transcript gives the four single-item replies; these are their parts, joined in order.
+def_string $reply = "";
+if ($egg > 0) {
+    $reply = "I have the egg, ";
+} else {
+    $reply = "I don't have an egg, I'll look for some chickens, ";
+}
+if ($flour > 0) {
+    $reply = "<$reply>I have a pot of flour, ";
+} else {
+    $reply = "<$reply>I don't have a pot of flour, but I'll investigate the windmills, ";
+}
+if ($milk > 0) {
+    $reply = "<$reply>I have the bucket of milk, ";
+} else {
+    $reply = "<$reply>I don't have any milk but I'll check out the cows, ";
+}
+if ($water > 0) {
+    $reply = "<$reply>I have the bowl of water!";
+} else {
+    $reply = "<$reply>I don't have a bowl of water.";
+}
+~chatplayer("<p,neutral><$reply>");
+~chatnpc("<p,neutral>That's all well and good...but come back when you have all the ingredients. You're lucky Dwarves stick to their word else I might not make these cakes for you.");
+~chatplayer("<p,neutral>Okay okay I'll get right on it! Keep your beard on!");
+~chatnpc("<p,angry>What did you say?");
+~chatplayer("<p,shock>N..n...nothing honest!");
+
+// "Talking to Rohak after picking up the cake".
+[label,rfd_dwarf_after_cake]
+~chatnpc("<p,quiz>Got any use out of that rock cake I made you <displayname>?");
+if (inv_total(inv, hundred_dwarf_hot_rockcake) > 0 | inv_total(inv, hundred_dwarf_cool_rockcake) > 0) {
+    ~chatplayer("<p,neutral>Not yet but I will. I'm going to save your son.");
+    ~chatnpc("<p,angry>I keep tellin you, he's fine!");
+    return;
+}
+~chatplayer("<p,sad>I appear to have lost it somewhere, can you make me another?");
+~chatnpc("<p,neutral>I suppose so, but you'll need all the ingredients like last time.");
+%hundred_dwarf_quest = ^rfd_sub1_paid;
+
+// ---------------------------------------------------------------------------------------------
+// The rock cake: hot on the table, cooled by ice gloves or an icefiend's dying breath.
+// ---------------------------------------------------------------------------------------------
+[opobj3,hundred_dwarf_hot_rockcake]
+if (%hundred_dwarf_quest ! ^rfd_sub1_baked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(worn, ice_gloves) > 0) {
+    if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+        return;
+    }
+    obj_takeitem(inv);
+    inv_del(inv, hundred_dwarf_hot_rockcake, inv_total(inv, hundred_dwarf_hot_rockcake));
+    inv_add(inv, hundred_dwarf_cool_rockcake, 1);
+    mes("Your ice gloves cool the hot rock cake as you pick it up.");
+    return;
+}
+// No source found: which worn items count as gloves; whatever fills the hands slot.
+if (inv_getobj(worn, ^wearpos_hands) ! null) {
+    if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+        return;
+    }
+    obj_takeitem(inv);
+    mes("Your gloves sizzle with the heat from the hot rock cake.");
+    return;
+}
+// Transcript: 20 life points, the cake dropped, "Ow! Ow! That's hot!".
+~damage_self(20);
+mes("You burn your hands on the hot rock cake then drop it.");
+say("Ow! Ow! That's hot!");
+
+[opheld1,hundred_dwarf_hot_rockcake]
+// Transcript: "Attempting to eat the dwarven rock cake", 100 life points.
+~damage_self(100);
+mes("You burn your mouth on the hot rock cake.");
+say("Ow! Ow! That's hot!");
+
+// 2011 wiki (Dwarven rock cake, oldid 4362470): the cooled cake is bitten for 10.
+[opheld1,hundred_dwarf_cool_rockcake]
+~damage_self(10);
+say("Ow! I almost broke a tooth!");
+
+// The icefiend's dying breath cools a hot cake the killer carries.
+[ai_queue3,icefiend]
+~npc_default_death;
+if (npc_findhero = ^true & inv_total(inv, hundred_dwarf_hot_rockcake) > 0) {
+    inv_del(inv, hundred_dwarf_hot_rockcake, inv_total(inv, hundred_dwarf_hot_rockcake));
+    inv_add(inv, hundred_dwarf_cool_rockcake, 1);
+    mes("The dying breath of the icefiend cools your hot rock cake.");
+}

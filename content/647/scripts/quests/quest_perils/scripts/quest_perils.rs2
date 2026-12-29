@@ -1,0 +1,111 @@
+// Perils of Ice Mountain (2011): start, the crate, helpers and completion. The dialogue is the
+// 2011-era transcript's (Transcript:Perils_of_Ice_Mountain, Wayback 2017-03-27; see the PR).
+[proc,perils_set_progress](int $stage)
+%icemt_quest = $stage;
+~send_quest_progress(^questlist_perils, %icemt_quest, ^perils_complete);
+
+// Speech of an npc that is not the one clicked (the cutscenes' and the multi parents' speakers).
+[proc,perils_say](npc $npc, string $name, string $text)
+split_init($text, 380, 4, q8_full);
+def_int $page = 0;
+def_int $total = split_pagecount;
+while ($page < $total) {
+    ~chatnpc_page($name, $npc, $page);
+    p_pausebutton;
+    if_close;
+    $page = calc($page + 1);
+}
+
+[queue,perils_quest_complete]
+~perils_set_progress(^perils_complete);
+inv_del(inv, icemt_plans, inv_total(inv, icemt_plans));
+stat_advance(construction, ^perils_reward_xp);
+stat_advance(farming, ^perils_reward_xp);
+stat_advance(hunter, ^perils_reward_xp);
+stat_advance(thieving, ^perils_reward_xp);
+session_log(^log_adventure, "Quest complete: Perils of Ice Mountain");
+// 2011's: the rewards are the wiki's (2011-05-14): 1 quest point, 500 XP in Construction, Farming, Hunter and
+// Thieving, and the ability to smith pickaxes. No source found: the scroll's picture and zoom.
+~send_quest_complete2(^questlist_perils, icemt_plans, 200, ^perils_questpoints, "You have completed Perils of Ice Mountain!", "500 Construction XP|500 Farming XP|500 Hunter XP|500 Thieving XP|Ability to smith pickaxes");
+
+// Lakki, the delivery dwarf (the multi parent's trigger; he stands only while icemt_delivery_guy_gone is 0).
+[opnpc1,icemt_delivery_guy]
+if (%icemt_quest ! ^perils_not_started) {
+    return;
+}
+def_npc $lakki = lakki_the_delivery_dwarf;
+~perils_say($lakki, "Lakki the delivery dwarf", "<p,sad>Oh dear, oh dear.");
+~chatplayer("<p,quiz>What's the matter?");
+~perils_say($lakki, "Lakki the delivery dwarf", "<p,sad>I'm going to lose my job! One crate is missing. I have to get them all to Drorkar's power station. He'll kill me!");
+def_int $loop = 0;
+while ($loop = 0) {
+    def_int $choice = ~p_choice3("Maybe you should get a less stressful job.", 1, "I could help you find the crate.", 2, "I don't have the time to talk to you.", 3);
+    if ($choice = 1) {
+        ~chatplayer("<p,neutral>Maybe you should get a less stressful job.");
+        ~perils_say($lakki, "Lakki the delivery dwarf", "<p,sad>I won't have a job at all, at this rate.");
+    } else if ($choice = 2) {
+        ~chatplayer("<p,neutral>I could help you find the crate.");
+        ~perils_say($lakki, "Lakki the delivery dwarf", "<p,happy>Could you? Thank you! I've just come up the western road. It must be along the road somewhere. When you find it, please take it to Drorkar in the power station by the mine. I can't wait any longer. I'll deliver these crates and tell him you're coming.");
+        ~perils_start;
+        $loop = 1;
+        @perils_lakki_questions;
+    } else {
+        ~chatplayer("<p,neutral>I don't have the time to talk to you.");
+        return;
+    }
+}
+
+[label,perils_lakki_questions]
+def_npc $lakki = lakki_the_delivery_dwarf;
+def_int $loop = 0;
+while ($loop = 0) {
+    def_int $choice = ~p_choice3("Drorkar? Power station?", 1, "What's in the crates?", 2, "I don't have the time to talk to you.", 3);
+    if ($choice = 1) {
+        ~chatplayer("<p,quiz>Drorkar? Power station?");
+        ~perils_say($lakki, "Lakki the delivery dwarf", "<p,neutral>Drorkar's my boss. He needs these...crates...for his power station. It's powering Nurmof's pickaxe machine.");
+    } else if ($choice = 2) {
+        ~chatplayer("<p,quiz>What's in the crates?");
+        ~perils_say($lakki, "Lakki the delivery dwarf", "<p,neutral>Oh, just...parts. Replacement parts for Drorkar's power station.");
+    } else {
+        ~chatplayer("<p,neutral>I don't have the time to talk to you.");
+        return;
+    }
+}
+
+// Lakki leaves with his cart; the crate waits in one of the eight bushes on the road to the west.
+[proc,perils_start]
+%icemt_crate_location = random(8);
+%icemt_delivery_guy_gone = 1;
+~perils_set_progress(^perils_started);
+
+// 2011's: the eight bushes are loc 31018 to 31025, one for each value of icemt_crate_location (the spec: "the
+// bush differs per player"). No source found: that bush 31018 + n is location n.
+[oploc1,bush_31018] ~perils_search_bush(0);
+[oploc1,bush_31019] ~perils_search_bush(1);
+[oploc1,bush_31020] ~perils_search_bush(2);
+[oploc1,bush_31021] ~perils_search_bush(3);
+[oploc1,bush_31022] ~perils_search_bush(4);
+[oploc1,bush_31023] ~perils_search_bush(5);
+[oploc1,bush_31024] ~perils_search_bush(6);
+[oploc1,bush_31025] ~perils_search_bush(7);
+
+[proc,perils_search_bush](int $where)
+if (%icemt_quest >= ^perils_started & %icemt_quest < ^perils_letter_taken & %icemt_crate_location = $where & inv_total(inv, icemt_crate) = 0) {
+    if (inv_freespace(inv) = 0) {
+        mes("You have no room to carry the crate.");
+        return;
+    }
+    inv_add(inv, icemt_crate, 1);
+    ~perils_set_progress(^perils_crate_found);
+    mes("You find a crate in the bush.");
+    return;
+}
+// No source found: our wording.
+mes("You search the bush but find nothing.");
+
+[opheld1,icemt_crate]
+mes("You look through a crack in the crate. Inside you can see what looks like a large egg of some kind.");
+
+[opheld1,icemt_letter]
+// No source found: the letter's text beyond Bordiss reading it out in the transcript.
+mes("'My coal-dragon power station is now running at full capacity. You said this could never be done, but I have proved to be the better dwarf.'");

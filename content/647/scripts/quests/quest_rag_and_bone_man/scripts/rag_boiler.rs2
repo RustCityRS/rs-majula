@@ -1,0 +1,84 @@
+// The Odd Old Man's pot boiler (rag_multi_potboiler, multiloc on varbit rag_boiler). The order is
+// the 2011 wiki's: logs first, then the bone in vinegar, then light it; any logs work; 12 seconds
+// a bone. The messages and what Remove-pot hands back are not sourced.
+[oploc1,rag_potboiler_nologs]
+@rag_add_logs;
+
+[oplocu,rag_potboiler_nologs]
+if (last_useitem = logs) {
+    @rag_add_logs;
+}
+mes("Nothing interesting happens.");
+
+[label,rag_add_logs]
+if (inv_total(inv, logs) < 1) {
+    mes("You need some logs.");
+    return;
+}
+inv_del(inv, logs, 1);
+%rag_boiler = ^rag_boiler_nopot;
+mes("You put the logs in the boiler.");
+
+[oploc1,rag_potboiler_nopot]
+def_int $i = 0;
+while ($i < 8) {
+    if (inv_total(inv, ~rag_bone_potted($i)) > 0) {
+        ~rag_add_pot($i);
+        return;
+    }
+    $i = add($i, 1);
+}
+mes("You need a pot with a bone in vinegar.");
+
+[oplocu,rag_potboiler_nopot]
+def_int $i = 0;
+while ($i < 8) {
+    if (last_useitem = ~rag_bone_potted($i)) {
+        ~rag_add_pot($i);
+        return;
+    }
+    $i = add($i, 1);
+}
+mes("Nothing interesting happens.");
+
+[proc,rag_add_pot](int $i)
+inv_del(inv, ~rag_bone_potted($i), 1);
+%rag_potboiler = add($i, 1);
+%rag_boiler = ^rag_boiler_with_pot;
+mes("You put the pot in the boiler.");
+
+[oploc1,rag_potboiler_with_pot]
+if (inv_total(inv, tinderbox) < 1) {
+    mes("You need a tinderbox to light the logs.");
+    return;
+}
+%rag_boiler = ^rag_boiler_onfire;
+mes("You light the logs.");
+p_delay(^rag_boil_ticks);
+%rag_boiler = ^rag_boiler_boiled;
+
+[oploc2,rag_potboiler_with_pot]
+@rag_take_pot;
+
+[label,rag_take_pot]
+def_int $i = calc(%rag_potboiler - 1);
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ~rag_bone_potted($i), 1);
+%rag_potboiler = 0;
+%rag_boiler = ^rag_boiler_nopot;
+mes("You take the pot out of the boiler.");
+
+[oploc1,rag_potboiler_with_pot_boiled]
+def_int $i = calc(%rag_potboiler - 1);
+if (inv_freespace(inv) < 2) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ~rag_bone_polished($i), 1);
+inv_add(inv, pot_empty, 1);
+%rag_potboiler = 0;
+%rag_boiler = ^rag_boiler_nologs;
+mes("You take the bone out of the boiler.");

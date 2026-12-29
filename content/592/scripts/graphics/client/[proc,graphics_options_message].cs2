@@ -1,0 +1,19 @@
+// 2694
+[proc,graphics_options_message](int $int0, string $string0, string $string1, string $string2)
+def_int $int1 = 0;
+if ($int0 = 2) {
+    if (string_length($string0) > 0) {
+        $int1 = string_indexof_string($string0, "<br>", 0);
+        if ($int1 = -1) {
+            mes($string0);
+            return;
+        }
+        mes(substring($string0, 0, $int1));
+    }
+    return;
+}
+if_settext(loginscreen:general_messages_text, $string0);
+if_setonclick(loginscreen:general_messages_continue, "loginscreen_setactivemenu(loginscreen_graphics_options:universe)");
+if_settext(loginscreen:com_400, $string1);
+if_setonclick(loginscreen:com_400, "openurl_nologin($string2, true)");
+~loginscreen_setactivemenu(loginscreen:general_messages);
