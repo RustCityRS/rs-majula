@@ -1709,12 +1709,14 @@ fn the_whole_quest_from_charlie_to_the_reward() {
                 at(engine, &client)
             );
         }
-        walk_op(engine, &mut client, "eaglepeak_gate", DOOR);
+        // The main cave is west of the door, the eagle's side east of it.
         assert!(
             at(engine, &client).0 < DOOR.0,
-            "through the door, {:?}",
+            "before the door, {:?}",
             at(engine, &client)
         );
+        walk_op(engine, &mut client, "eaglepeak_gate", DOOR);
+        assert_eq!(at(engine, &client), (DOOR.0, 3, DOOR.1), "through the door");
 
         eprintln!("whole quest: eagle");
         // Past the guard eagle in the costume, and Nickolaus gets his.
