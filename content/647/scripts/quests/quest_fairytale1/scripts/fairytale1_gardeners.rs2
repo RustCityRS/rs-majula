@@ -203,6 +203,13 @@ if (~fairytale1_gardener(9) = ^true) {
 }
 
 [opnpc1,dantaera]
+// Garden of Tranquility (quest_garden_of_tranquility/scripts/plants.rs2).
+if (~garden_gathering = true & %garden_white_tree_varbit = 0) {
+    if (%fairy_farmers_quest = ^fairytale1_started) {
+        @garden_dantaera_fairytale;
+    }
+    @garden_dantaera;
+}
 if (~fairytale1_gardener(10) = ^true) {
     @fairytale1_gardener_theory;
 }
