@@ -1,0 +1,155 @@
+// In Aid of the Myreque: the blood tithe station, Gadderanks, the band and Ivan.
+// Lines: 2016 wikia transcript (oldid=16604548), sections Gadderanks, Wiskit, Vampyre Juvinate, The fight,
+// Talking to Gadderanks, After the fight, Radigad, Polmafi, Ivan, The journey, At the temple.
+// Stage numbers, the fight trigger and the reduced escort are this port's own (PR For-Tyler list).
+
+[opnpc1,burgh_gadderanks]
+@myreque2_gadderanks;
+[opnpc1,burgh_gadderanks_multinpc]
+@myreque2_gadderanks;
+
+[label,myreque2_gadderanks]
+if (%myreque_2_quest < ^myreque2_tithe_station) {
+    return;
+}
+~chatplayer("<p,quiz>What's going on here?");
+if (%myreque_2_quest > ^myreque2_tithe_station) {
+    ~chatnpc("<p,angry>Do I need to explain it all again! Stand in line ready to pay your blood tithe! Oh yes, and many thanks for lighting that smokey furnace. The locals were more than obliging in letting me know it was you who gave away the position of this village.");
+} else {
+    ~chatnpc("<p,happy>Oh happy days! It's so good we came across this village! If it hadn't been for some good soul lighting that smokey furnace we'd have never known about this place! Now I should be able to make my blood tithe quota...especially after you pay your tithe.");
+}
+~chatplayer("<p,angry>I don't have any intentions of paying a blood tithe!");
+~chatnpc("<p,angry>Ha, ha ha, We'll see about that!");
+@myreque2_start_fight;
+
+[opnpc1,burgh_vampire_juve1_blood_tithe]
+@myreque2_juvinate;
+[opnpc1,burgh_vampire_juve2_blood_tithe]
+@myreque2_juvinate;
+
+[label,myreque2_juvinate]
+~chatplayer("<p,quiz>What's going on here?");
+~chatnpc("<p,happy>Haa...we're getting some delicious blood tithes from these sacks of food...yum.");
+
+[opnpc1,burgh_villager_blood_tithe]
+~chatplayer("<p,quiz>What's going on here?");
+~chatnpc("<p,scared>They're draining my blood, that's what they're doing...else they say I'm done for!");
+
+[label,myreque2_start_fight]
+~chatnpc("<p,angry>I've had enough of you poking your nose in here! If you think you can stop us, go ahead!");
+if (%myreque_2_quest = ^myreque2_tithe_station) {
+    npc_changetype(burgh_gadderanks_attackable, 500);
+}
+npc_setmode(opplayer2);
+
+[ai_queue3,burgh_gadderanks_attackable]
+def_coord $at = npc_coord;
+gosub(npc_death);
+if (%myreque_2_quest = ^myreque2_tithe_station) {
+    %myreque_2_quest = ^myreque2_gadderanks_wounded;
+}
+npc_add($at, burgh_gadderanks_wounded, 500);
+
+// Gadderanks, dying: the transcript's death talk, then Aurel hands over the Gadderhammer.
+[opnpc1,burgh_gadderanks_wounded]
+if (%myreque_2_quest ! ^myreque2_gadderanks_wounded) {
+    ~chatnpc("<p,sad>Yes, flee from me and my Juvinates...we'll be ready next time.");
+    return;
+}
+~chatplayer("<p,sad>You don't look too well, 'Gadderanks', and against my better judgement I feel sorry for you.");
+~chatnpc("<p,sad>You do...you feel sorry for me (cough)?");
+~chatplayer("<p,neutral>Yes I do. I understand that you wanted to feel strong, but you took the wrong side.");
+~chatnpc("<p,sad>But...(cough)! I just didn't want my family (cough)...you understand (cough)...I wanted to do my best by them (cough)...and be strong.");
+~chatplayer("<p,neutral>You need to take a second and think of them then, think of why you did this in the first place. You needed to provide for your family and you wanted to protect them, but all of that will count for nothing if you don't help us!");
+~chatnpc("<p,sad>Then...will you do me a favour (cough) and try to save them (cough)...please I beg you.");
+~chatplayer("<p,neutral>We're all trying our best to overthrow Drakan, but it seems that our foe is almost entirely invulnerable.");
+~chatnpc("<p,sad>I have some information which may help...(cough), they fear some things...silver dust...garlic (cough) to name some. Also outlawed are (cough)...ralander and (cough)...ders eggs, so is the potion which you make with them.");
+~chatplayer("<p,neutral>Take it easy Gadderanks...let's see if we can sort you out.");
+~chatnpc("<p,sad>It's too late for me (cough)...though with what I have told you (cough), perhaps you can find a way to (cough) bring light once again to Morytania.");
+mes("Gadderanks passes away and the bustle of the village increases slightly.");
+npc_del;
+%myreque_2_quest = ^myreque2_fight_won;
+inv_add(inv, gadderanks_warhammer, 1);
+~chatnpc_specific("Aurel", burgh_general_store_owner, "<p,happy>Hey there! Gadderanks dropped this warhammer, I guess it belongs to you now!");
+mes("Aurel gives you Gadderanks' Warhammer.");
+
+// Radigad and Polmafi, told about the new base.
+[opnpc1,radigad_ponfit]
+if (%myreque_2_quest = ^myreque2_fight_won) {
+    ~chatplayer("<p,neutral>Veliaf has asked me to ask you to go down to the new Burgh de Rott base. Can you let Polmafi know as well, I'm taking Ivan to the temple.");
+    ~chatnpc("<p,happy>Ok then, I will.");
+    %myreque_2_quest = ^myreque2_told_band;
+    return;
+}
+if (%myreque_2_quest >= ^myreque2_ivan_at_temple) {
+    ~chatnpc("<p,happy>Thanks for doing such good work on the new base, it looks great. Of course, we've tidied up a bit as you can see!");
+}
+
+[opnpc1,polmafi_ferdygris]
+if (%myreque_2_quest = ^myreque2_fight_won) {
+    ~chatplayer("<p,neutral>Veliaf has asked me to ask you to go down to the new Burgh de Rott base.");
+    ~chatnpc("<p,neutral>Don't worry, I'm just getting my stuff together before leaving, good luck with the trip to the temple.");
+    %myreque_2_quest = ^myreque2_told_band;
+    return;
+}
+if (%myreque_2_quest >= ^myreque2_ivan_at_temple) {
+    ~chatnpc("<p,happy>Hey there...it's good of you to do all this work for Veliaf. I've heard him say one or two good things about you! Keep up the good work");
+}
+
+// Ivan: ready once the band is told, then the temple (escort reduced to the ambush and the walk).
+[opnpc1,ivan]
+if (%myreque_2_quest = ^myreque2_told_band) {
+    ~chatplayer("<p,neutral>Veliaf has asked me to take you to the temple.");
+    ~chatnpc("<p,neutral>Very well, I'm ready, lead the way.");
+    %myreque_2_quest = ^myreque2_ivan_escorting;
+}
+
+[opnpc1,burgh_ivan_strom_temple_ambush]
+if (%myreque_2_quest = ^myreque2_ivan_escorting) {
+    ~chatnpc("<p,happy>Many thanks for bringing me safely to the temple, I'm going to rush on ahead as I'm eager to get out of these muddy clothes. It might be worth chatting to Drezel, even if it's just to inform him I've arrived.");
+    %myreque_2_quest = ^myreque2_ivan_at_temple;
+}
+
+// Temple library key, bookcases, tomb door, coffin.
+[oplocu,burgh_library_keyhole]
+if (last_useitem = burgh_key) {
+    %burgh_temple_trapdoor = 1;
+    if (%myreque_2_quest < ^myreque2_library_opened) {
+        %myreque_2_quest = ^myreque2_library_opened;
+    }
+    ~mesbox("You unlock the library trapdoor.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oploc1,burgh_library_bookcase_history]
+if (inv_total(inv, burgh_book_historiesofhallowland) = 0) {
+    inv_add(inv, burgh_book_historiesofhallowland, 1);
+}
+if (inv_total(inv, burgh_book_moderndaymorytania) = 0) {
+    inv_add(inv, burgh_book_moderndaymorytania, 1);
+}
+[oploc1,burgh_library_bookcase_ivandis]
+if (inv_total(inv, burgh_book_sevenwarriors) = 0) {
+    inv_add(inv, burgh_book_sevenwarriors, 1);
+}
+
+[oplocu,burgh_ivandis_boardedupdoor]
+if (last_useitem = hammer & inv_total(inv, burgh_book_sevenwarriors) > 0 & %myreque_2_quest >= ^myreque2_library_opened) {
+    %ivandis_tomb_boards = 1;
+    if (%myreque_2_quest < ^myreque2_tomb_found) {
+        %myreque_2_quest = ^myreque2_tomb_found;
+    }
+    ~mesbox("You prise the boards from the door.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oplocu,burgh_ancient_coffin]
+if (last_useitem = softclay & inv_total(inv, burgh_rod_clay) = 0) {
+    inv_del(inv, softclay, 1);
+    inv_add(inv, burgh_rod_clay, 1);
+    ~mesbox("You press the soft clay against the carving.");
+} else {
+    ~displaymessage(^dm_default);
+}

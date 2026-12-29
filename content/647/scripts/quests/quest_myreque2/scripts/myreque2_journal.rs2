@@ -1,0 +1,41 @@
+// Journal text is this build's wording: no dated source shows the 2011 journal.
+[label,questlist_myreque2]
+def_string $text;
+def_int $s = %myreque_2_quest;
+if ($s = ^myreque2_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Veliaf Hurtz@dbl@ in @dre@Burgh de Rott@dbl@.";
+    ~quest_journal("In Aid of the Myreque", $text);
+    return;
+}
+if ($s >= ^myreque2_complete) {
+    $text = "@str@I helped the people of Burgh de Rott, defeated Gadderanks|@str@and found Ivandis' tomb. I returned the rod to Veliaf.|";
+    $text = append($text, "@red@QUEST COMPLETE!");
+    ~quest_journal("In Aid of the Myreque", $text);
+    return;
+}
+$text = "@str@I spoke to Veliaf Hurtz in Burgh de Rott.|";
+if ($s < ^myreque2_chest_filled) {
+    $text = append($text, "@dbl@I need to put some @dre@food@dbl@ in the chest by the gate.|");
+} else if ($s < ^myreque2_basement_cleared) {
+    $text = append($text, "@str@I put food in the chest.|@dbl@I need to clear the @dre@Inn's cellar@dbl@ of rubble.|");
+} else if ($s < ^myreque2_store_stocked) {
+    $text = append($text, "@str@I cleared the Inn's cellar.|@dbl@I need to fix up the @dre@general store@dbl@.|");
+} else if ($s < ^myreque2_furnace_fixed) {
+    $text = append($text, "@str@I fixed up the general store.|@dbl@I need to fix up the @dre@bank@dbl@ and the @dre@furnace@dbl@.|");
+} else if ($s < ^myreque2_fight_won) {
+    $text = append($text, "@str@I fixed up the town.|@dbl@I need to deal with @dre@Gadderanks@dbl@ and his vampyres.|");
+} else if ($s < ^myreque2_ivan_at_temple) {
+    $text = append($text, "@str@I defeated Gadderanks.|@dbl@I need to bring @dre@Ivan Strom@dbl@ to the temple.|");
+} else {
+    $text = append($text, "@str@I brought Ivan Strom to the temple.|@dbl@I need to find @dre@Ivandis' tomb@dbl@ and make the rod.|");
+}
+~quest_journal("In Aid of the Myreque", $text);
+
+[queue,myreque2_complete]
+%myreque_2_quest = ^myreque2_complete;
+stat_advance(attack, 20000);
+stat_advance(strength, 20000);
+stat_advance(crafting, 20000);
+stat_advance(defence, 20000);
+session_log(^log_adventure, "Quest complete: In Aid of the Myreque");
+~send_quest_complete2(^questlist_myreque2, burgh_rod_command_final_10, 250, ^myreque2_questpoints, "'In Aid of the Myreque' Quest Complete!", "2,000 Attack XP|2,000 Strength XP|2,000 Crafting XP|2,000 Defence XP");
