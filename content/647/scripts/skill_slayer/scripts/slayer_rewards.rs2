@@ -1,0 +1,299 @@
+// Slayer reward points (runescape.wiki "Slayer reward point", revision 4311212) and the
+// Rewards windows: assignment (cancel, block), buy and learn. Prices are the windows' own.
+// The task message is from two July 2011 recordings (lJONq8CFoB4, ggAT3k2DOR8).
+// STAND-IN: Rewards opens on the assignment window; the learn window is smki_learn2 (six
+// abilities); the streak is only counted after Smoking Kills.
+
+[opnpc5,turael] @slayer_rewards;
+[opnpc5,turael_8461] @slayer_rewards;
+[opnpc5,mazchna] @slayer_rewards;
+[opnpc5,mazchna_8464] @slayer_rewards;
+[opnpc5,slayer_master_2_multi] @slayer_rewards;
+[opnpc5,slayer_master_3] @slayer_rewards;
+[opnpc5,slayer_master_4] @slayer_rewards;
+[opnpc5,smki_sumona] @slayer_rewards;
+[opnpc5,smki_sumona_multi] @slayer_rewards;
+[opnpc5,slayer_master_5_duradel] @slayer_rewards;
+[opnpc5,slayer_master_5_duradel_luc] @slayer_rewards;
+[opnpc5,slayer_master_6_kuradal] @slayer_rewards;
+
+// Called when the last monster of a task dies, on the player whose task it was.
+// %slayer_master: 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar, 4 Sumona, 5 Duradel, 6 Kuradal.
+[proc,slayer_reward_task_done]
+if (%slayer_master = 0 | %smki < ^smoking_complete) {
+    return;
+}
+%slayer_streak = calc(%slayer_streak + 1);
+def_int $points = 0;
+if (%slayer_streak >= 5) {
+    switch_int (%slayer_master) {
+        case 1 : $points = 1;
+        case 2 : $points = 4;
+        case 3 : $points = 10;
+        case 4 : $points = 12;
+        case 5 : $points = 15;
+        case 6 : $points = 18;
+        case default : $points = 0;
+    }
+    if (calc(%slayer_streak % 50) = 0) {
+        $points = calc($points * 15);
+    } else if (calc(%slayer_streak % 10) = 0) {
+        $points = calc($points * 5);
+    }
+}
+%slayer_points = min(64011, calc(%slayer_points + $points));
+mes("You've completed <tostring(%slayer_streak)> tasks in a row and gain <tostring($points)> points. Return to a Slayer Master.");
+
+[label,slayer_rewards]
+~slayer_open_assignment;
+
+[proc,slayer_open_assignment]
+if_openmain(smki_assignment);
+~slayer_refresh_assignment;
+
+[proc,slayer_refresh_assignment]
+if_settext(smki_assignment:xxxx, tostring(%slayer_points));
+if_settext(smki_assignment:a, ~slayer_blocked_name(%slayer_blocked1));
+if_settext(smki_assignment:b, ~slayer_blocked_name(%slayer_blocked2));
+if_settext(smki_assignment:c, ~slayer_blocked_name(%slayer_blocked3));
+if_settext(smki_assignment:d, ~slayer_blocked_name(%slayer_blocked4));
+if_settext(smki_assignment:e, ~slayer_blocked_name(%slayer_blocked5));
+
+// STAND-IN: an empty slot shows nothing.
+[proc,slayer_blocked_name](int $task)(string)
+if ($task = 0) {
+    return("");
+}
+return(enum(int, string, enum_1563, $task));
+
+[proc,slayer_blocked](int $task)(int)
+if ($task = %slayer_blocked1 | $task = %slayer_blocked2 | $task = %slayer_blocked3 | $task = %slayer_blocked4 | $task = %slayer_blocked5) {
+    return(^true);
+}
+return(^false);
+
+[proc,slayer_open_buy]
+if_openmain(smki_buy);
+if_settext(smki_buy:xxxx, tostring(%slayer_points));
+
+[proc,slayer_open_learn]
+if_openmain(smki_learn2);
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_assignment:close_button] if_close;
+[if_button1,smki_buy:close_button] if_close;
+[if_button1,smki_learn2:close_button] if_close;
+[if_button1,smki_assignment:buy_tab] ~slayer_open_buy;
+[if_button1,smki_assignment:learn_tab] ~slayer_open_learn;
+[if_button1,smki_buy:assign_layer] ~slayer_open_assignment;
+[if_button1,smki_buy:learn_layer] ~slayer_open_learn;
+[if_button1,smki_learn2:assignment_tab] ~slayer_open_assignment;
+[if_button1,smki_learn2:buy_tab] ~slayer_open_buy;
+
+// Cancel and block. No line for too few points or no free slot is known, so nothing happens.
+[if_button1,smki_assignment:reassign_current] @slayer_cancel_task;
+[if_button1,smki_assignment:reassign_points] @slayer_cancel_task;
+[if_button1,smki_assignment:permanently_remove] @slayer_block_task;
+[if_button1,smki_assignment:permanent_points] @slayer_block_task;
+
+[label,slayer_cancel_task]
+if (%slayer_count = 0 | %slayer_points < 30) {
+    return;
+}
+%slayer_points = calc(%slayer_points - 30);
+%slayer_count = 0;
+%slayer_target = 0;
+~slayer_refresh_assignment;
+
+// One slot for every 50 quest points, five at most.
+[label,slayer_block_task]
+if (%slayer_count = 0 | %slayer_points < 100) {
+    return;
+}
+def_int $slots = min(5, calc(%qp / 50));
+if (%slayer_blocked1 = 0 & $slots >= 1) {
+    %slayer_blocked1 = %slayer_target;
+} else if (%slayer_blocked2 = 0 & $slots >= 2) {
+    %slayer_blocked2 = %slayer_target;
+} else if (%slayer_blocked3 = 0 & $slots >= 3) {
+    %slayer_blocked3 = %slayer_target;
+} else if (%slayer_blocked4 = 0 & $slots >= 4) {
+    %slayer_blocked4 = %slayer_target;
+} else if (%slayer_blocked5 = 0 & $slots >= 5) {
+    %slayer_blocked5 = %slayer_target;
+} else {
+    return;
+}
+%slayer_points = calc(%slayer_points - 100);
+%slayer_count = 0;
+%slayer_target = 0;
+~slayer_refresh_assignment;
+
+[if_button1,smki_assignment:abox]
+%slayer_blocked1 = 0;
+~slayer_refresh_assignment;
+
+[if_button1,smki_assignment:bbox]
+%slayer_blocked2 = 0;
+~slayer_refresh_assignment;
+
+[if_button1,smki_assignment:cbox]
+%slayer_blocked3 = 0;
+~slayer_refresh_assignment;
+
+[if_button1,smki_assignment:dbox]
+%slayer_blocked4 = 0;
+~slayer_refresh_assignment;
+
+[if_button1,smki_assignment:ebox]
+%slayer_blocked5 = 0;
+~slayer_refresh_assignment;
+
+// Buy.
+[if_button1,smki_buy:buy_xp] @slayer_buy_xp;
+[if_button1,smki_buy:xp] @slayer_buy_xp;
+[if_button1,smki_buy:xp_points] @slayer_buy_xp;
+[if_button1,smki_buy:buy_ring] @slayer_buy_ring;
+[if_button1,smki_buy:ring] @slayer_buy_ring;
+[if_button1,smki_buy:ring_points] @slayer_buy_ring;
+[if_button1,smki_buy:buy_runes] @slayer_buy_runes;
+[if_button1,smki_buy:runes1] @slayer_buy_runes;
+[if_button1,smki_buy:runes2] @slayer_buy_runes;
+[if_button1,smki_buy:runes_points] @slayer_buy_runes;
+[if_button1,smki_buy:buy_bolts] @slayer_buy_ammo(xbows_slayer_bolts);
+[if_button1,smki_buy:bolts] @slayer_buy_ammo(xbows_slayer_bolts);
+[if_button1,smki_buy:bolts_points] @slayer_buy_ammo(xbows_slayer_bolts);
+[if_button1,smki_buy:buy_arrows] @slayer_buy_ammo(slayer_broad_arrows);
+[if_button1,smki_buy:arrows] @slayer_buy_ammo(slayer_broad_arrows);
+[if_button1,smki_buy:arrows_points] @slayer_buy_ammo(slayer_broad_arrows);
+
+// True when the points were there and have been taken.
+[proc,slayer_spend](int $cost)(int)
+if (%slayer_points < $cost) {
+    return(^false);
+}
+%slayer_points = calc(%slayer_points - $cost);
+return(^true);
+
+[label,slayer_buy_xp]
+if (~slayer_spend(400) = ^false) {
+    return;
+}
+~givexp(slayer, 100000);
+if_settext(smki_buy:xxxx, tostring(%slayer_points));
+
+[label,slayer_buy_ring]
+if (inv_freespace(inv) < 1 | ~slayer_spend(75) = ^false) {
+    return;
+}
+inv_add(inv, smki_ring_of_slaying_8, 1);
+if_settext(smki_buy:xxxx, tostring(%slayer_points));
+
+// 250 casts of Magic Dart.
+[label,slayer_buy_runes]
+def_int $needed = 0;
+if (inv_total(inv, deathrune) = 0) {
+    $needed = calc($needed + 1);
+}
+if (inv_total(inv, mindrune) = 0) {
+    $needed = calc($needed + 1);
+}
+if (inv_freespace(inv) < $needed | ~slayer_spend(35) = ^false) {
+    return;
+}
+inv_add(inv, deathrune, 250);
+inv_add(inv, mindrune, 1000);
+if_settext(smki_buy:xxxx, tostring(%slayer_points));
+
+[label,slayer_buy_ammo](namedobj $ammo)
+if ((inv_total(inv, $ammo) = 0 & inv_freespace(inv) < 1) | ~slayer_spend(35) = ^false) {
+    return;
+}
+inv_add(inv, $ammo, 250);
+if_settext(smki_buy:xxxx, tostring(%slayer_points));
+
+// Learn. The unlocks' effects are part 9 of the Slayer work.
+[if_button1,smki_learn2:ability_missiles] @slayer_learn_smki_missile_make;
+[if_button1,smki_learn2:missile_points] @slayer_learn_smki_missile_make;
+[if_button1,smki_learn2:missiles_button] @slayer_learn_smki_missile_make;
+
+[label,slayer_learn_smki_missile_make]
+if (%smki_missile_make ! 0) {
+    return;
+}
+if (~slayer_spend(300) = ^false) {
+    return;
+}
+%smki_missile_make = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_learn2:ability_ring] @slayer_learn_smki_ring_make;
+[if_button1,smki_learn2:ring_points] @slayer_learn_smki_ring_make;
+[if_button1,smki_learn2:ring_button] @slayer_learn_smki_ring_make;
+
+[label,slayer_learn_smki_ring_make]
+if (%smki_ring_make ! 0) {
+    return;
+}
+if (~slayer_spend(300) = ^false) {
+    return;
+}
+%smki_ring_make = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_learn2:ability_helm] @slayer_learn_smki_head_make;
+[if_button1,smki_learn2:helm_points] @slayer_learn_smki_head_make;
+[if_button1,smki_learn2:helmet_button] @slayer_learn_smki_head_make;
+
+[label,slayer_learn_smki_head_make]
+if (%smki_head_make ! 0) {
+    return;
+}
+if (~slayer_spend(400) = ^false) {
+    return;
+}
+%smki_head_make = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_learn2:com_84] @slayer_learn_slayer_aquanites;
+[if_button1,smki_learn2:aquanite_points] @slayer_learn_slayer_aquanites;
+[if_button1,smki_learn2:com_73] @slayer_learn_slayer_aquanites;
+
+[label,slayer_learn_slayer_aquanites]
+if (%slayer_aquanites ! 0) {
+    return;
+}
+if (~slayer_spend(50) = ^false) {
+    return;
+}
+%slayer_aquanites = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_learn2:com_85] @slayer_learn_slayer_quickkill;
+[if_button1,smki_learn2:com_97] @slayer_learn_slayer_quickkill;
+[if_button1,smki_learn2:com_74] @slayer_learn_slayer_quickkill;
+
+[label,slayer_learn_slayer_quickkill]
+if (%slayer_quickkill ! 0) {
+    return;
+}
+if (~slayer_spend(400) = ^false) {
+    return;
+}
+%slayer_quickkill = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
+[if_button1,smki_learn2:com_86] @slayer_learn_smki_ice_strykewyrm_nofire;
+[if_button1,smki_learn2:com_98] @slayer_learn_smki_ice_strykewyrm_nofire;
+[if_button1,smki_learn2:com_75] @slayer_learn_smki_ice_strykewyrm_nofire;
+
+[label,slayer_learn_smki_ice_strykewyrm_nofire]
+if (%smki_ice_strykewyrm_nofire ! 0) {
+    return;
+}
+if (~slayer_spend(2000) = ^false) {
+    return;
+}
+%smki_ice_strykewyrm_nofire = 1;
+if_settext(smki_learn2:xxxx, tostring(%slayer_points));
+
