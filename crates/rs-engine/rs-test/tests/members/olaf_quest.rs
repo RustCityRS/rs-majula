@@ -18,6 +18,7 @@ use rs_pack::types::NpcStat;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::server::Arg;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
 use rs_ver::TypeId;
@@ -1096,35 +1097,95 @@ fn olaf_gate_opens_from_the_east_without_a_key() {
     });
 }
 
-/// The skull puzzle takes a click made the moment its window is up.
+/// The client draws the fire pit and the walkway from the quest's own varps, so it must be sent them;
+/// and the skull's disks stand turned until each lever is pulled once.
 #[test]
-fn olaf_skull_puzzle_answers_the_first_click() {
+fn olaf_the_client_sees_the_fire_the_walkway_and_the_disks() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let mut client = login(engine, "olaf_f");
+        let mut client = login(engine, "olaf_v");
+        set_varp(engine, &client, "olaf_var", 30);
+        set_varp(engine, &client, "olaf_extra_var", 1);
+        set_varp(engine, &client, "olaf2_extra_var", 0);
+        give(engine, &client, 0, "olaf_woodplank", 1);
+        go(engine, &client, (FIRE.0, FIRE.1 - 1));
+        settle(engine, &mut client, 2);
+
+        // The embers' own option: a tinderbox is needed (2011 wiki, revision 545901).
+        let fire = id(engine, "loc", "olaf_multi_fire");
+        client.op_loc(1, FIRE.0, FIRE.1, fire);
+        run(engine, &mut client, 4);
+        assert_eq!(stage(engine, &client), 30, "no tinderbox, no fire");
+        give(engine, &client, 1, "tinderbox", 1);
+        client.op_loc(1, FIRE.0, FIRE.1, fire);
+        let extra = id(engine, "varp", "olaf_extra_var").g2();
+        let mut sent = Vec::new();
+        for _ in 0..4 {
+            engine.tick();
+            sent.extend(rs_test::server::varps(&client.packets()));
+        }
+        assert_eq!(stage(engine, &client), 40, "the fire is lit");
+        assert!(sent.contains(&(extra, 0)), "the client is told: {sent:?}");
+
+        // A repaired gap.
         set_varp(engine, &client, "olaf_var", 60);
-        keep_alive(engine, &client);
+        give(engine, &client, 0, "olaf2_walkway_repair_barrel_inv", 1);
+        go(engine, &client, walk_at(33));
+        settle(engine, &mut client, 1);
+        let barrel = id(engine, "obj", "olaf2_walkway_repair_barrel_inv");
+        let hotspot = id(engine, "loc", "olaf2_invis_hotspot_barrel1");
+        let (hx, hz) = walk_at(34);
+        client.op_loc_t(hx, hz, hotspot, BACKPACK, 0, barrel);
+        let walkway = id(engine, "varp", "olaf2_extra_var").g2();
+        let mut sent = Vec::new();
+        for _ in 0..4 {
+            engine.tick();
+            sent.extend(rs_test::server::varps(&client.packets()));
+        }
+        assert!(
+            sent.iter().any(|&(v, n)| v == walkway && (n >> 3) & 1 == 1),
+            "the client is told of the repair: {sent:?}"
+        );
+
+        // The disks: half a turn off when the puzzle opens, straight after each lever once.
         go(engine, &client, (2707, 10147));
         settle(engine, &mut client, 2);
+        keep_alive(engine, &client);
         client.op_loc(1, 2707, 10147, id(engine, "loc", "olaf2_skull_puzzle_wall"));
-        for _ in 0..5 {
-            engine.tick();
-            if engine
-                .harness_player(client.pid)
-                .unwrap()
-                .is_interface_open(253)
-            {
-                break;
+        let mut angles = std::collections::HashMap::new();
+        let mut see = |engine: &mut Engine, client: &mut HarnessClient| {
+            for _ in 0..4 {
+                engine.tick();
+                for (_, args) in rs_test::server::scripts(&client.packets()) {
+                    if let [
+                        Arg::Int(com),
+                        Arg::Int(512),
+                        Arg::Int(angle),
+                        Arg::Int(0),
+                        Arg::Int(0),
+                    ] = args[..]
+                    {
+                        angles.insert(com, angle);
+                    }
+                }
             }
+            let mut now: Vec<i32> = angles.values().copied().collect();
+            now.sort_unstable();
+            now
+        };
+        assert_eq!(see(engine, &mut client), [1024; 4], "half a turn off");
+        for name in ["right", "top", "left", "bottom"] {
+            client.if_button(
+                1,
+                com(&format!("olaf2_skull_puzzle:olaf2_lever_{name}")),
+                0xFFFF,
+                TypeId::NULL,
+            );
+            let now = see(engine, &mut client);
+            assert_eq!(now.len(), 4, "{name}");
         }
-        let said = lever(engine, &mut client, "olaf2_lever_confirm");
-        assert!(
-            said.iter().any(|m| {
-                m == "A rock on a stick swings out of the wall and strikes you in the head."
-            }),
-            "{said:?}"
-        );
-        no_script_errors(engine, "skull puzzle");
+        assert_eq!(see(engine, &mut client), [0; 4], "the skull is whole");
+        no_script_errors(engine, "what the client sees");
     });
 }
 
