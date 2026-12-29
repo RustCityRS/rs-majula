@@ -277,12 +277,13 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<
 }
 
 /// 2011 cooking asks how many (interface 905): answer "All", then the only product.
-fn cook_it(engine: &mut Engine, client: &mut HarnessClient) {
-    settle(engine, client, 8);
+fn cook_it(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let mut msgs = settle(engine, client, 8);
     client.if_button(1, com("skillmulti2010_numbers:all"), 0xFFFF, TypeId::NULL);
-    settle(engine, client, 1);
+    msgs.extend(settle(engine, client, 1));
     client.resume_pausebutton(com("skillmulti2010:a"), 0xFFFF);
-    settle(engine, client, 20);
+    msgs.extend(settle(engine, client, 20));
+    msgs
 }
 
 fn villager(engine: &Engine, n: usize) -> (Nid, (u16, u16)) {
@@ -1432,7 +1433,8 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
         );
         settle(engine, &mut client, 4);
         assert_eq!(held(engine, &client, "bowl_nettlewater"), 1);
-        stand(engine, &mut client, 0, (3676, 3466));
+        stand(engine, &mut client, 0, (3676, 3469));
+        let mut said = Vec::new();
         for _ in 0..30 {
             empty_pack(engine, &client);
             give(engine, &client, 0, "bowl_nettlewater", 1);
@@ -1440,12 +1442,19 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
             let range = loc_type(engine, "ahoy_range");
             let brew = obj_type(engine, "bowl_nettlewater");
             client.op_loc_t(3676, 3467, range, rs_test::names::BACKPACK, 0, brew);
-            cook_it(engine, &mut client);
+            said = cook_it(engine, &mut client);
             if held(engine, &client, "bowl_nettletea") == 1 {
                 break;
             }
         }
-        assert_eq!(held(engine, &client, "bowl_nettletea"), 1);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(
+            held(engine, &client, "bowl_nettletea"),
+            1,
+            "at ({}, {}), told {said:?}",
+            at.x(),
+            at.z()
+        );
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
@@ -1731,7 +1740,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         supply(engine, c, "bowl_water", 1);
         use_on(engine, c, "nettles_picked", "bowl_water");
         settle(engine, c, 4);
-        stand(engine, c, 0, (3676, 3466));
+        stand(engine, c, 0, (3676, 3469));
         for _ in 0..30 {
             if held(engine, c, "bowl_nettletea") == 1 {
                 break;
