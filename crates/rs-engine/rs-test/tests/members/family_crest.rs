@@ -4,15 +4,13 @@
 
 #![cfg(all(since_647, before_742))]
 
-use crate::client_packet;
-
-use client_packet::ClientPacket;
 use rs_engine::harness::HarnessClient;
 use rs_engine::Engine;
-use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::npc_id::Nid;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -90,13 +88,6 @@ fn talk(
     talk
 }
 
-/// Prod (`OPNPC1`) on a sheep, and what it shows. The sheep wanders while the player is
-fn npc_at(engine: &Engine, nid: u16) -> Option<(u16, u16)> {
-    engine
-        .get_npc(nid)
-        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
-}
-
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
         "obj" => &engine.cache.objs.debugnames,
@@ -134,7 +125,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -155,7 +146,7 @@ fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
 }
 
 /// Every spawned npc of that name: its nid and tile.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -200,13 +191,7 @@ fn op_loc1(
     loc: &str,
     (x, z): (u16, u16),
 ) -> Conversation {
-    let loc = id(engine, "loc", loc);
-    let mut p = ClientPacket::new();
-    p.p2_alt1(z as i32)
-        .p2_alt1(loc.int())
-        .p1(0)
-        .p2_alt2(x as i32);
-    client.send(ClientProt::OpLoc1, &p.finish());
+    client.op_loc(1, x, z, id(engine, "loc", loc));
     converse(engine, client, &[], 12)
 }
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -228,16 +213,11 @@ fn use_on_npc(
     engine: &mut Engine,
     client: &mut HarnessClient,
     obj: &str,
-    nid: u16,
+    nid: Nid,
 ) -> Conversation {
     let slot = slot_of(engine, client, obj);
-    let mut p = ClientPacket::new();
-    p.p2_alt2(id(engine, "obj", obj).int())
-        .p2_alt2(slot)
-        .p2_alt1(nid as i32)
-        .p4_alt3(BACKPACK)
-        .p1_alt2(0);
-    client.send(ClientProt::OpNpcT, &p.finish());
+    let o = id(engine, "obj", obj);
+    client.op_npc_t(nid, BACKPACK, slot as u16, o);
     converse(engine, client, &[], 12)
 }
 
