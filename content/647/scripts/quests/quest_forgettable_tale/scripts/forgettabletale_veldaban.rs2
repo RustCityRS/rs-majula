@@ -19,7 +19,9 @@ if (%forget_quest >= ^forgettabletale_accepted) {
 if (%forget_veldaban_exposition = 1) {
     @forgettabletale_veldaban_lead;
 }
-~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>Have you heard?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral><displayname>! Have you heard?");
+~chatplayer("<p,neutral>You mean, half the world has suddenly become a farmer?");
+~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>No, not that. It's the Red Axe!");
 ~chatplayer("<p,neutral>What have those grumpy little guys done now?");
 ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>They've left the city! They were already boycotting the trade floor, but now they've completely left the city.");
 ~chatplayer("<p,neutral>Oh dear, is that serious?");

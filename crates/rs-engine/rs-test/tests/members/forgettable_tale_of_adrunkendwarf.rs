@@ -160,6 +160,16 @@ fn talk(
     t
 }
 
+/// The camera run has no chat box for longer than `converse` waits: take the talk up again.
+fn after_cutscene(engine: &mut Engine, client: &mut HarnessClient) {
+    let t = converse(engine, client, &[], 100);
+    says(
+        &t,
+        &["Well, here I am... at the drunken dwarf's relative's residence, who is also drunken."],
+    );
+    settle(engine, client, 3);
+}
+
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
         assert!(
@@ -231,11 +241,10 @@ fn veldaban_offers_and_the_player_goes_to_the_drunken_dwarf() {
                 "We need some more information about what the Red Axe is up to.",
                 "That's him, poor fellow.",
                 "Excellent, good luck to you in your quest! May Guthix protect you!",
-                "Well, here I am... at the drunken dwarf's relative's residence, who is also drunken.",
             ],
         );
         assert_eq!(stage(engine, &client), 10);
-        settle(engine, &mut client, 3);
+        after_cutscene(engine, &mut client);
         let at = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert!(
             at.x().abs_diff(DRUNK.0) <= 3 && at.z().abs_diff(DRUNK.1) <= 3,
@@ -283,6 +292,7 @@ fn declining_keeps_the_quest_unstarted_until_the_player_agrees() {
         says(&t, &["He talks about kebabs a lot."]);
         assert!(!t.said("Have you heard?"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), 10);
+        after_cutscene(engine, &mut client);
         stand(engine, &mut client, VELDABAN);
         let t = talk(engine, &mut client, LEADER, &[]);
         says(

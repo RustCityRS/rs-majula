@@ -54,7 +54,7 @@ if (inv_total(inv, coins) < $price) {
 }
 inv_del(inv, coins, $price);
 inv_add(inv, $drink, 1);
-~chatnpc("<p,neutral>$served");
+~chatnpc("<p,neutral><$served>");
 
 [opnpc1,dwarf_city_barmaid_poor]
 ~chatnpc("<p,neutral>Welcome to the Laughing Miner, human traveller.");
