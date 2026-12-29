@@ -74,6 +74,10 @@ inv_add(inv, kelda_hop_seed, 1);
 
 [label,forgettabletale_dwarf_stout]
 ~chatnpc("<p,neutral>Got me my Kelda stout?");
+if (%forget_seed2_given = 1 & %forget_seed3_given = 1 & %forget_seed4_given = 1 & inv_total(inv, kelda_hop_seed) >= 4) {
+    ~chatplayer("<p,neutral>Not yet, no. I need to grow my seeds into hops first.");
+    return;
+}
 if (inv_total(inv, kelda_hop_seed) > 0) {
     ~chatplayer("<p,neutral>Not yet, no. I'm still trying to collect all of the seeds.");
     return;

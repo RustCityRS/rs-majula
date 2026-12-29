@@ -1,0 +1,248 @@
+// Forgettable Tale of a Drunken Dwarf, part 2: Kelda seeds two to four. Lines: runescape.wiki, the
+// quest's transcript (oldid 37098153). No source found: what the three say outside this part of the
+// quest (the default message is shown).
+
+[proc,forgettabletale_wants_seed](int $given)(boolean)
+if (%forget_quest >= ^forgettabletale_first_seed & %forget_quest < ^forgettabletale_complete & $given = 0) {
+    return(true);
+}
+return(false);
+
+// The four seeds are one stacking obj.
+[proc,forgettabletale_give_seed]
+if (inv_freespace(inv) = 0 & inv_total(inv, kelda_hop_seed) = 0) {
+    obj_add(coord, kelda_hop_seed, 1, ^lootdrop_duration);
+    mes("The Kelda seed falls to the floor.");
+    return;
+}
+inv_add(inv, kelda_hop_seed, 1);
+
+// Rowdy dwarf. The items: the 2011 quest page's list. STAND-IN: even odds; and, for the option the
+// page describes without its wording, a new item on the first talk after a relog if the player has
+// not got the old one.
+[opnpc1,dwarf_city_rowdy_dwarf]
+if (~forgettabletale_wants_seed(%forget_seed2_given) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%forget_seed2_told = 0) {
+    ~chatplayer("<p,neutral>Hold on a second there, I need your help!");
+    ~chatnpc("<p,neutral>Help, from me? You musht be more drunk than I am.");
+    ~chatplayer("<p,neutral>No, I try not to get drunk, it's not good for you. But I do need help in brewing some beer.");
+    ~chatnpc("<p,neutral>Mmmm, beer.");
+    ~chatplayer("<p,neutral>I need to brew Kelda stout, but I haven't got enough seeds to grow the hops.");
+    ~chatnpc("<p,neutral>Mmmm, Kelda stout.");
+    ~chatplayer("<p,neutral>Do you know where I can find any seeds?");
+    ~chatnpc("<p,neutral>I might... oh yesh, I jusht might have a sheed like that.");
+    ~chatplayer("<p,neutral>But you're not going to just give it to me, are you?");
+    ~chatnpc("<p,neutral>No.");
+    ~chatplayer("<p,neutral>Alright then, what do you want for it?");
+    %forgettabletale_rowdy_item = calc(random(24) + 1);
+    %forgettabletale_rowdy_asked = 1;
+    %forget_seed2_told = 1;
+    ~chatnpc("<p,neutral>Lemme think... oh yesh. Get me... <oc_name(~forgettabletale_rowdy_obj)>.");
+    ~chatplayer("<p,neutral>What?? Where am I going to get that?");
+    ~chatnpc("<p,neutral>You can at least make the effort.");
+    return;
+}
+if (%forgettabletale_rowdy_asked = 0) {
+    def_namedobj $old = ~forgettabletale_rowdy_obj;
+    if (~forgettabletale_rowdy_held = null & inv_total(bank, $old) = 0) {
+        %forgettabletale_rowdy_item = calc(random(24) + 1);
+    }
+    %forgettabletale_rowdy_asked = 1;
+}
+~chatplayer("<p,neutral>Do you have any Kelda seeds?");
+~chatnpc("<p,neutral>Where's my ehm... What wash it again? Oh yesh... <oc_name(~forgettabletale_rowdy_obj)>.");
+if (~forgettabletale_rowdy_held = null) {
+    ~chatplayer("<p,neutral>I'm still looking for that.");
+    ~chatnpc("<p,neutral>Look a little harder!");
+    return;
+}
+~chatplayer("<p,neutral>Look, I've got it here!");
+~chatnpc("<p,neutral>Shplendid! Give that to me please!");
+~chatplayer("<p,neutral>Now how about those seeds?");
+def_namedobj $held = ~forgettabletale_rowdy_held;
+if ($held = null) {
+    return;
+}
+inv_del(inv, $held, 1);
+%forget_seed2_given = 1;
+~forgettabletale_give_seed;
+~chatnpc("<p,neutral>Well, I've got a Kelda hop seed right here! Pashed down generation after generation in my family...");
+~chatplayer("<p,neutral>Wow, really?");
+~chatnpc("<p,neutral>Nah, I'm just kidding! Here, have the seed, you won't catch me farming in shome dirt patch anyway!");
+~chatplayer("<p,neutral>I suppose you wouldn't ever have a proper job or do some decent hard work, no.");
+~chatnpc("<p,neutral>What wash that?");
+~chatplayer("<p,neutral>Nothing...");
+
+// The asked-for obj, as carried; any colour of toy horsey will do.
+[proc,forgettabletale_rowdy_held]()(namedobj)
+def_namedobj $obj = ~forgettabletale_rowdy_obj;
+if (inv_total(inv, $obj) > 0) {
+    return($obj);
+}
+if ($obj = horsey_brown) {
+    if (inv_total(inv, horsey_black) > 0) {
+        return(horsey_black);
+    }
+    if (inv_total(inv, horsey_white) > 0) {
+        return(horsey_white);
+    }
+    if (inv_total(inv, horsey_grey) > 0) {
+        return(horsey_grey);
+    }
+}
+return(null);
+
+[proc,forgettabletale_rowdy_obj]()(namedobj)
+switch_int (%forgettabletale_rowdy_item) {
+    case 1 : return(amulet_mould);
+    case 2 : return(acne_potion);
+    case 3 : return(anchovie_pizza);
+    case 4 : return(ashes);
+    case 5 : return(banana);
+    case 6 : return(bat_bones);
+    case 7 : return(broken_glass);
+    case 8 : return(burnt_chicken);
+    case 9 : return(cabbage);
+    case 10 : return(eye_patch);
+    case 11 : return(feud_karidian_fakebeard);
+    case 12 : return(flier);
+    case 13 : return(pink_skirt);
+    case 14 : return(potato);
+    case 15 : return(red_cape);
+    case 16 : return(studded_chaps);
+    case 17 : return(horsey_brown);
+    case 18 : return(vampire_dust);
+    case 19 : return(spinning_plate);
+    case 20 : return(feud_camel_pooh_bucket);
+    case 21 : return(king_worm);
+    case 22 : return(swamp_tar);
+    case 23 : return(white_apron);
+    case default : return(steel_dart);
+}
+
+// Khorvak. His talk after Between a Rock (`betweenarock_others.rs2`, PR #324) takes the same
+// trigger: join the two with a guarded jump when both are in.
+[opnpc1,dwarfrock_engineer2]
+@forgettabletale_khorvak;
+
+[label,forgettabletale_khorvak]
+if (~forgettabletale_wants_seed(%forget_seed3_given) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%forget_seed3_told = 1) {
+    ~chatplayer("<p,neutral>I'm still looking for some Kelda hop seeds.");
+    ~chatnpc("<p,neutral>Oh, I've got a sheed you might like to borrow!");
+} else {
+    // betweenarock's finished stage, from the cache's quest config.
+    if (%dwarfrock_quest >= 110) {
+        ~chatnpc("<p,neutral>Hey it's you again! Didn't someone shoot you out of a cannon?");
+        ~chatnpc("<p,neutral>Haha, that still cracks me up!");
+        ~chatplayer("<p,neutral>Strangely enough I survived my ordeal.");
+        ~chatnpc("<p,neutral>Hahahaha, you must tell me about it sometime!");
+        ~chatplayer("<p,neutral>I'd rather not...");
+        ~chatplayer("<p,neutral>Anyway, I'm looking for some Kelda hop seeds.");
+    } else {
+        ~chatplayer("<p,neutral>Hello there. I'm looking for some Kelda hop seeds.");
+    }
+    ~chatnpc("<p,neutral>Oh, we've got an expert here! Kelda shtout is delishious!");
+    ~chatplayer("<p,neutral>It sounds ghastly to me. But I want to brew some to help out, errr, a friend of mine.");
+    ~chatnpc("<p,neutral>Oh, I've got a sheed you might like to borrow!");
+    %forget_seed3_told = 1;
+}
+~chatplayer("<p,neutral>Borrow?? How can I borrow a seed? I can hardly give it back once I've grown it.");
+~chatnpc("<p,neutral>Then we've got no deal!");
+def_int $option = ~p_choice2("What if I offer you a drink?", 1, "No wait, I want to borrow it after all.", 2);
+if ($option = 1) {
+    @forgettabletale_khorvak_drink;
+}
+~chatplayer("<p,neutral>No wait, I want to borrow it after all.");
+if (inv_freespace(inv) = 0 & inv_total(inv, kelda_hop_seed) = 0) {
+    ~chatplayer("<p,neutral>Err, except I don't have any space to carry it anymore... I'll be right back.");
+    return;
+}
+~chatnpc("<p,neutral>You are going to give it back after you're done widdit, right?");
+~chatplayer("<p,neutral>Of course, of course! After I've grown my Kelda seeds into hops, then harvested the hops and brewed my Kelda stout... sure, I'll give you back your seed!");
+~chatnpc("<p,neutral>That'sh very deshent of you, human.");
+~chatplayer("<p,neutral>Only too happy to help!");
+~chatnpc("<p,neutral>Hey, err... wait... wait a second! Hey, wait!");
+~chatplayer("<p,neutral>Err, yes?");
+~chatnpc("<p,neutral>How are you goin' to give me back my sheed once you've made the Kelda stout?");
+~chatnpc("<p,neutral>You'll be too drunk to find your way back here!");
+~chatplayer("<p,neutral>Oh, don't worry... like I said, it's not for myself, it's for a friend.");
+%forget_seed3_given = 1;
+~forgettabletale_give_seed;
+~chatnpc("<p,neutral>That'sh alright then, here you go.");
+
+// The transcript heads both of the drink's answers "With a dwarven stout"; the first is what the
+// player says without one.
+[label,forgettabletale_khorvak_drink]
+~chatplayer("<p,neutral>What if I offer you a drink?");
+~chatnpc("<p,neutral>Ah, err, are you offering?");
+if (inv_total(inv, dwarven_stout) = 0) {
+    ~chatplayer("<p,neutral>Er, well, I was going to offer you a dwarven stout, but I seem to have left it in my other pants.");
+    ~chatnpc("<p,neutral>Haha, you make me laugh human!");
+    ~chatnpc("<p,neutral>Shtout's are just on the table over there, help yourshelf!");
+    return;
+}
+~chatplayer("<p,neutral>I just thought I'd save myself the trouble of waiting for you to ask me this time.");
+~chatnpc("<p,neutral>Whaddayamean? I've only ever asked you to get me a drink once.");
+~chatplayer("<p,neutral>It's not just you, it's everyone!");
+~chatnpc("<p,neutral>Well it'sh hardly a big deal, ish it? We've got a huge shupply of dwarven shtouts right here.");
+~chatplayer("<p,neutral>That's not the point!");
+~chatnpc("<p,neutral>And a dwarven shtout against a Kelda hop seed? I'm not sure if that'sh a fair trade.");
+~chatplayer("<p,neutral>Look!");
+~chatplayer("<p,neutral>Dwarven stout, here!");
+~chatplayer("<p,neutral>Now do you want it or not? I'm not asking you again!");
+~chatnpc("<p,neutral>Alright, you talked me into it.");
+if (inv_total(inv, dwarven_stout) = 0) {
+    return;
+}
+inv_del(inv, dwarven_stout, 1);
+%forget_seed3_given = 1;
+~forgettabletale_give_seed;
+~chatnpc("<p,neutral>Hmm, that shtout was delicious... here, have my invaluable Kelda hop sheed now, it wash my lasht one.");
+
+// Gauss. A beer is drunk for the toast and leaves its glass, a dwarven stout is kept (the 2011
+// quest page). No source found: the toast's animation; which is used with both carried.
+[opnpc1,dwarf_city_dwarf_man6]
+if (~forgettabletale_wants_seed(%forget_seed4_given) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%forget_seed4_told = 1) {
+    ~chatplayer("<p,neutral>So did you have any Kelda seeds?");
+    ~chatnpc("<p,neutral>Were you going to have a toast to our good health?");
+} else {
+    ~chatnpc("<p,neutral>A good day to you, <text_gender("sir", "madam")>!");
+    ~chatplayer("<p,neutral>And to you! Say, you know a lot about beer, right?");
+    ~chatnpc("<p,neutral>A fair bit if I say so myself, yes. What do you want to know?");
+    ~chatplayer("<p,neutral>Do you know anything about Kelda stout?");
+    ~chatnpc("<p,neutral>Ah, very hard to find that is! This place doesn't stock it. Don't think the Laughing Miner does either.");
+    ~chatplayer("<p,neutral>Yes, that's what I heard, so I'm going to brew it myself.");
+    ~chatnpc("<p,neutral>Then you'll probably need some seeds!");
+    ~chatplayer("<p,neutral>Have you got any?");
+    ~chatnpc("<p,neutral>Have a toast to our good health with me and I'll tell you!");
+    %forget_seed4_told = 1;
+}
+if (inv_total(inv, beer) = 0 & inv_total(inv, dwarven_stout) = 0) {
+    ~chatplayer("<p,neutral>I don't have anything suitable to toast with.");
+    ~chatnpc("<p,neutral>Then go get something from the bar!");
+    return;
+}
+~chatplayer("<p,neutral>Drinking is bad for you, but I'll make an exception this time.");
+~chatnpc("<p,neutral>Hurrah for the human!");
+~chatplayer("<p,neutral>Cheers!");
+~chatnpc("<p,neutral>Cheers!");
+if (inv_total(inv, beer) > 0) {
+    inv_del(inv, beer, 1);
+    inv_add(inv, beer_glass, 1);
+} else if (inv_total(inv, dwarven_stout) = 0) {
+    return;
+}
+%forget_seed4_given = 1;
+~forgettabletale_give_seed;
+~chatnpc("<p,neutral>That was fun! Here, I've got one Kelda seed left. A sociable <text_gender("chap", "lass")> like you is more than welcome to it.");
