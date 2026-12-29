@@ -568,6 +568,7 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
         settle(engine, &mut client, 2);
         // The same rock twice: it stays empty until it respawns, and the player waits beside it.
         // The hellhounds gather round and block the way to the other rocks.
+        let mut said: Vec<String> = Vec::new();
         for n in 0..900 {
             if held(engine, &client, "perfect_gold_ore") == 2 {
                 break;
@@ -580,7 +581,11 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
                     client.send(ClientProt::NoTimeout, &[]);
                 }
                 engine.tick();
-                client.packets();
+                for (_, _, m) in rs_test::server::messages(&client.packets()) {
+                    if !said.contains(&m) {
+                        said.push(m);
+                    }
+                }
                 let p = engine.harness_player_mut(client.pid).unwrap();
                 p.stats.levels[HITPOINTS] = 99;
                 rs_test::life::set(p, 99 * rs_test::life::SCALE);
@@ -612,10 +617,22 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
                 )
             })
             .collect();
+        let state = {
+            let p = engine.harness_player(client.pid).unwrap();
+            format!(
+                "delayed {} target {} op {:?} modal {} action_delay {} macro_event {} said {said:?}",
+                p.state.delayed,
+                p.interaction.target.is_some(),
+                p.interaction.target_op,
+                p.modal_state,
+                var(engine, &client, "action_delay"),
+                var(engine, &client, "macro_event"),
+            )
+        };
         assert_eq!(
             held(engine, &client, "perfect_gold_ore"),
             2,
-            "two perfect gold ore mined; carried {carried:?}; at {:?}; clock {:?}; rock {rock:?}",
+            "two perfect gold ore mined; {state}; carried {carried:?}; at {:?}; clock {:?}; rock {rock:?}",
             coord(engine, &client),
             engine.clock
         );
