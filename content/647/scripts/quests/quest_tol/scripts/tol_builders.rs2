@@ -76,6 +76,7 @@ if ($drink = 3) {
 ~chatnpc("<p,neutral>Now, let's hear you whistle!");
 def_int $whistle = ~p_choice3("Do a little dance and whistle as loud as you can", 1, "Whistle a pretty tune", 2, "Whistle for attention", 3);
 if ($whistle = 1) {
+    if_close;
     mes("You do a little dance and whistle as loud as you can.");
     anim(emote_dance, 0);
     p_delay(3);
@@ -83,6 +84,7 @@ if ($whistle = 1) {
     return;
 }
 if ($whistle = 2) {
+    if_close;
     mes("You whistle a tune.");
     anim(emote_cheer, 0);
     p_delay(3);
@@ -92,6 +94,7 @@ if ($whistle = 2) {
     ~chatplayer("<p,neutral>Oh.");
     return;
 }
+if_close;
 mes("You whistle for attention.");
 anim(tol_player_whistle_beckon, 0);
 p_delay(3);
@@ -157,6 +160,7 @@ mes("Try the beckon emote while wearing an item of builders' clothing!");
 // The Beckon emote is a whistle while any of the clothing is on.
 [label,tol_beckon]
 if (inv_total(worn, tol_player_construction_hardhat) > 0 | inv_total(worn, tol_player_construction_shirt) > 0 | inv_total(worn, tol_player_construction_trousers) > 0 | inv_total(worn, tol_player_construction_boots) > 0) {
+    if_close;
     mes("You whistle for attention.");
     @controls_emote(tol_player_whistle_beckon);
 }
