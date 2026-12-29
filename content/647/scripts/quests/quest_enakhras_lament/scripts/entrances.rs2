@@ -1,6 +1,6 @@
-// The temple's north-east entrance (runescape.wiki Enakhra's Temple, oldid=4161970: a pile of
-// sand to the surface, a ladder to the bottom level; the quest opens it). The other three
-// entrances, which open from inside, are not built. The ladder trigger serves all the ladders.
+// The temple's entrances (runescape.wiki Enakhra's Temple, oldid=4161970: piles of sand to the
+// surface, ladders to the bottom level). The quest opens the north-east one; each of the others
+// opens from inside. The ladder trigger serves all the ladders.
 [oploc1,enakh_secret_boulder_multiloc_e]
 if(%enakh_boulder_e_multivar = 0) {
     return;
@@ -8,14 +8,48 @@ if(%enakh_boulder_e_multivar = 0) {
 p_arrivedelay;
 p_telejump(^enakh_entrance_coord);
 
-[oploc1,enakh_temple_sand_pile]
-if(loc_coord ! ^enakh_sand_pile_e_coord) {
-    ~displaymessage(^dm_default);
+[oploc1,enakh_secret_boulder_multiloc_w]
+if(%enakh_boulder_w_multivar = 0) {
     return;
 }
 p_arrivedelay;
-%enakh_boulder_e_multivar = 1;
-p_telejump(^enakh_surface_coord);
+p_telejump(^enakh_entrance_w_coord);
+
+[oploc1,enakh_secret_boulder_multiloc_n]
+if(%enakh_boulder_n_multivar = 0) {
+    return;
+}
+p_arrivedelay;
+p_telejump(^enakh_entrance_n_coord);
+
+[oploc1,enakh_secret_boulder_multiloc_s]
+if(%enakh_boulder_s_multivar = 0) {
+    return;
+}
+p_arrivedelay;
+p_telejump(^enakh_entrance_s_coord);
+
+[oploc1,enakh_temple_sand_pile]
+def_coord $pile = loc_coord;
+if($pile = ^enakh_sand_pile_e_coord) {
+    p_arrivedelay;
+    %enakh_boulder_e_multivar = 1;
+    p_telejump(^enakh_surface_coord);
+} else if($pile = ^enakh_sand_pile_w_coord) {
+    p_arrivedelay;
+    %enakh_boulder_w_multivar = 1;
+    p_telejump(^enakh_surface_w_coord);
+} else if($pile = ^enakh_sand_pile_n_coord) {
+    p_arrivedelay;
+    %enakh_boulder_n_multivar = 1;
+    p_telejump(^enakh_surface_n_coord);
+} else if($pile = ^enakh_sand_pile_s_coord) {
+    p_arrivedelay;
+    %enakh_boulder_s_multivar = 1;
+    p_telejump(^enakh_surface_s_coord);
+} else {
+    ~displaymessage(^dm_default);
+}
 
 [oploc1,enakh_temple_ladderup]
 p_arrivedelay;

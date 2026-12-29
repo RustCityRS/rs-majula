@@ -1,0 +1,222 @@
+// The temple's bottom floor (walkthrough, runescape.wiki 2011-05-20): the M sigil, the statue's
+// limbs, the four limb doors with their flashbacks, the other sigils and the sigil doors.
+
+// Chisel or pickaxe on the fallen statue takes one limb at a time (that it is one at a time, and
+// the order, are unsourced). The limbs can only be destroyed, so a lost one can be taken again.
+[oplocu,enakh_fallen_statue_east_multiloc]
+if(last_useitem ! chisel & oc_category(last_useitem) ! weapon_pickaxe) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(%enakh_quest < ^enakh_temple) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+if(%enakh_left_armlock = 0 & add(inv_total(inv, enakh_arm_left), inv_total(bank, enakh_arm_left)) = 0) {
+    %enakh_left_arm_taken = 1;
+    inv_add(inv, enakh_arm_left, 1);
+} else if(%enakh_right_armlock = 0 & add(inv_total(inv, enakh_arm_right), inv_total(bank, enakh_arm_right)) = 0) {
+    %enakh_right_arm_taken = 1;
+    inv_add(inv, enakh_arm_right, 1);
+} else if(%enakh_left_leglock = 0 & add(inv_total(inv, enakh_leg_left), inv_total(bank, enakh_leg_left)) = 0) {
+    %enakh_left_leg_taken = 1;
+    inv_add(inv, enakh_leg_left, 1);
+} else if(%enakh_right_leglock = 0 & add(inv_total(inv, enakh_leg_right), inv_total(bank, enakh_leg_right)) = 0) {
+    %enakh_right_leg_taken = 1;
+    inv_add(inv, enakh_leg_right, 1);
+} else {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(enakh_player_chisel, 0);
+sound_synth(enak_chisel, 1, 0); // STAND-IN:
+
+[oploc1,enakh_pedestal_sigil_m]
+~enakh_take_sigil(enakh_sigil_m, %enakh_m_door);
+[oploc1,enakh_pedestal_sigil_z]
+~enakh_take_sigil(enakh_sigil_z, %enakh_z_door);
+[oploc1,enakh_pedestal_sigil_r]
+~enakh_take_sigil(enakh_sigil_r, %enakh_r_door);
+[oploc1,enakh_pedestal_sigil_k]
+~enakh_take_sigil(enakh_sigil_k, %enakh_k_door);
+
+[proc,enakh_take_sigil](obj $sigil, int $unlocked)
+if($unlocked = 1 | add(inv_total(inv, $sigil), inv_total(bank, $sigil)) > 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+p_arrivedelay;
+inv_add(inv, $sigil, 1);
+
+// The limb doors. A locked one says nothing sourced on Open; its examine names the recess. That
+// the limb stays in the recess is unsourced.
+[oploc1,enakh_door_left_arm]
+if(%enakh_left_armlock = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_right_arm]
+if(%enakh_right_armlock = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_left_leg]
+if(%enakh_left_leglock = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_right_leg]
+if(%enakh_right_leglock = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[proc,enakh_through_door]
+~open_and_close_door(loc_param(next_loc_stage), ~check_axis(coord, loc_coord, loc_angle), false);
+
+// The flashbacks are their lines under the grey film (transcript oldid=9179113); no camera or
+// actors are sourced.
+[oplocu,enakh_door_right_arm]
+if(last_useitem ! enakh_arm_right | %enakh_right_armlock = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_arm_right, 1);
+%enakh_right_armlock = 1;
+sound_synth(enak_door, 1, 0); // STAND-IN:
+~enakh_flashback_start;
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>At last, it's complete. A temple fit for my lord.");
+if_openoverlay(null);
+
+[oplocu,enakh_door_right_leg]
+if(last_useitem ! enakh_leg_right | %enakh_right_leglock = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_leg_right, 1);
+%enakh_right_leglock = 1;
+sound_synth(enak_door, 1, 0); // STAND-IN:
+~enakh_flashback_start;
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,neutral>Surely this would make a good weapon...");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,angry>No, no! Curse it, that doesn't work!");
+if_openoverlay(null);
+
+[oplocu,enakh_door_left_arm]
+if(last_useitem ! enakh_arm_left | %enakh_left_armlock = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_arm_left, 1);
+%enakh_left_armlock = 1;
+sound_synth(enak_door, 1, 0); // STAND-IN:
+~enakh_flashback_start;
+~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,quiz>Well, why would Zamorak want a temple? You said he needed weapons instead.");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,sad>I wish I'd never supported him.");
+~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,quiz>So you've seen sense? You'll join our side?");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>Of course.");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>Heh heh heh...");
+if_openoverlay(null);
+
+[oplocu,enakh_door_left_leg]
+if(last_useitem ! enakh_leg_left | %enakh_left_leglock = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_leg_left, 1);
+%enakh_left_leglock = 1;
+sound_synth(enak_door, 1, 0); // STAND-IN:
+~enakh_flashback_start;
+~chatnpc_specific("Knight", enakh_cutscene_knight, "<p,angry>All right, men, destroy that evil sorceress... and her temple with her!");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,angry>You will never have this temple - it belongs to my lord!");
+~chatnpc_specific("Knight", enakh_cutscene_knight, "<p,shock>F-for Avarrocka!");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>Ah ha ha ha ha!");
+~chatnpc_specific("Knight", enakh_cutscene_knight, "<p,shock>Aaaaaargh!");
+if_openoverlay(null);
+
+// The queued close also lifts the film if the player walks out of the chat boxes.
+[proc,enakh_flashback_start]
+if_openoverlay(enakh_film);
+queue(enakh_flashback_end, 1);
+
+[queue,enakh_flashback_end]
+if_openoverlay(null);
+
+// The four doors to the middle, each opened by its sigil.
+[oploc1,enakh_door_m_sigil]
+if(%enakh_m_door = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_z_sigil]
+if(%enakh_z_door = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_r_sigil]
+if(%enakh_r_door = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oploc1,enakh_door_k_sigil]
+if(%enakh_k_door = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~enakh_through_door;
+
+[oplocu,enakh_door_m_sigil]
+if(last_useitem ! enakh_sigil_m | %enakh_m_door = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_sigil_m, 1);
+%enakh_m_door = 1;
+sound_synth(enak_place_sigil, 1, 0); // STAND-IN:
+
+[oplocu,enakh_door_z_sigil]
+if(last_useitem ! enakh_sigil_z | %enakh_z_door = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_sigil_z, 1);
+%enakh_z_door = 1;
+sound_synth(enak_place_sigil, 1, 0); // STAND-IN:
+
+[oplocu,enakh_door_r_sigil]
+if(last_useitem ! enakh_sigil_r | %enakh_r_door = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_sigil_r, 1);
+%enakh_r_door = 1;
+sound_synth(enak_place_sigil, 1, 0); // STAND-IN:
+
+[oplocu,enakh_door_k_sigil]
+if(last_useitem ! enakh_sigil_k | %enakh_k_door = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, enakh_sigil_k, 1);
+%enakh_k_door = 1;
+sound_synth(enak_place_sigil, 1, 0); // STAND-IN:
