@@ -1,8 +1,8 @@
 // 5051
-[proc,clientscript_5051](component $component0, int $int1, int $int2, int $int3)
+[proc,clientscript_5051](component $component0, int $int1, boolean $boolean2, boolean $boolean3)
 def_int $int4 = if_getwidth(interface_1111:com_12);
 if (cc_find($component0, 3) = true) {
-    if ($int3 = 1) {
+    if ($boolean3 = true) {
         if (.cc_find($component0, 4) = true) {
             .cc_setposition(0, calc($int1 + 16), ^setpos_abs_centre, ^setpos_abs_top);
         }
@@ -20,6 +20,6 @@ if (cc_find($component0, 3) = true) {
         if_setscrollpos(interface_1111:com_12, scale($int1, max(calc($int4 - 32 - cc_getwidth), 1), calc(if_getscrollwidth(interface_1111:com_12) - $int4)), if_getscrolly(interface_1111:com_12));
     }
 }
-if ($int2 = 1) {
+if ($boolean2 = true) {
     ~clientscript_5053(0, 0);
 }

@@ -26,8 +26,8 @@ if (coordx(coord) >= coordx(0_43_86_0_0) & coordx(coord) <= coordx(3_44_87_63_63
     if ($int6 = 0 & calc(clientclock % 50) ! 0) {
         return;
     }
-    if_setcolour($component3, 0xffff00);
-    if_setcolour($component4, 0xffff00);
+    if_setcolour($component3, ^yellow);
+    if_setcolour($component4, ^yellow);
     if_setgraphic($component1, tex_red);
     if_settext($component4, "ITEMS ARE<br>DROPPED");
 } else {

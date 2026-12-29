@@ -32,14 +32,14 @@ while ($int1 <= 767) {
             .cc_setopbase(enum_string(enum_1345, $int0));
             cc_settextshadow(false);
             cc_settextfont(p11_full);
-            cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, 0xffffff)");
+            cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
             .cc_setsize(12, 12, ^setsize_abs, ^setsize_abs);
             .cc_setposition(2, calc(5 + $int2 * 15 + 1), ^setpos_abs_left, ^setpos_abs_top);
-            if (~music_getvar($int0) = 1) {
+            if (~music_getvar($int0) = ^true) {
                 cc_setop(1, "Play");
                 $int3 = calc($int3 + 1);
-                cc_setcolour(0x00ff00);
-                cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0x00ff00)");
+                cc_setcolour(^green);
+                cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^green)");
                 .cc_sethide(false);
                 .cc_setonop("script2885(event_com, event_comsubid, 150, 0, 20, event_op)");
                 if ($int0 = %playlist_0 | $int0 = %playlist_1 | $int0 = %varplayerbit_7083 | $int0 = %varplayerbit_7084 | $int0 = %varplayerbit_7085 | $int0 = %varplayerbit_7086 | $int0 = %varplayerbit_7087 | $int0 = %varplayerbit_7088 | $int0 = %varplayerbit_7089 | $int0 = %varplayerbit_7090 | $int0 = %varplayerbit_7091 | $int0 = %varplayerbit_7092) {
@@ -57,8 +57,8 @@ while ($int1 <= 767) {
                     .cc_setonmouseleave("deltooltip(music_v3:music_tooltip_layer)");
                 }
             } else {
-                cc_setcolour(0xff0000);
-                cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0xff0000)");
+                cc_setcolour(^red);
+                cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^red)");
                 .cc_sethide(true);
                 .cc_setonop(null);
             }

@@ -12,7 +12,7 @@ if (%objreq_price = 0) {
 }
 if_settext(obj_info:buy_text, $string0);
 if ($int1 > $int0) {
-    if_setcolour(obj_info:player_has, 0xff0000);
+    if_setcolour(obj_info:player_has, ^red);
 } else {
     if_setcolour(obj_info:player_has, 0xff9900);
 }
