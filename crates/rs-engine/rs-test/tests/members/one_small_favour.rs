@@ -1480,9 +1480,18 @@ fn ham_talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) {
     mark(engine, client, "HAM: climbed down");
     assert!(coord(engine, client).1 > 9000, "down in the HAM cellar");
     let nid = npcs_named(engine, "favour_johanhus_ulsbrecht")[0];
+    // Across the cellar on foot, as a player goes, then talk to him beside him.
+    let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+    eprintln!("step HAM: Johanhus at {}, {}; player at {:?}", c.x(), c.z(), coord(engine, client));
+    let (x, z) = world::beside(c.y(), c.x(), c.z()).unwrap_or_else(|| beside(c.x(), c.y(), c.z()));
+    walk_to(engine, client, x, z);
+    mark(engine, client, "HAM: beside Johanhus");
     talk_to(client, nid);
-    let t = converse(engine, client, choices, 300);
-    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    let t = converse(engine, client, choices, 90);
+    mark(engine, client, "HAM: talked");
+    assert!(t.unanswered.is_none() && !t.texts.is_empty(), "{:?} {:?}", t.unanswered, t.texts);
+    stay_on(engine, client);
+    walk_to(engine, client, 3149, 9652);
     let ladder = loc_id(engine, "osf_ham_ladder");
     client.op_loc(1, 3149, 9653, ladder);
     settle(engine, client, 40);
