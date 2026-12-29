@@ -691,6 +691,8 @@ fn a_sheep_is_herded_fed_and_burned() {
         'herd: for _ in 0..200 {
             let from = npc_at(engine, nid).expect("the sheep");
             let Some(mut steps) = route(from) else {
+                // Until it wanders on; a silent client is logged out after 100 ticks.
+                client.send(ClientProt::NoTimeout, &[]);
                 settle(engine, &mut client, 2);
                 continue;
             };
