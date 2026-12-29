@@ -17,6 +17,10 @@
 #[path = "water_altar.rs"]
 mod water_altar;
 
+#[cfg(all(since_647, before_742))]
+#[path = "canoes.rs"]
+mod canoes;
+
 // Pottery: the wheel's and oven's menus have no plant pot.
 #[cfg(since_647)]
 #[path = "../members/pottery.rs"]
