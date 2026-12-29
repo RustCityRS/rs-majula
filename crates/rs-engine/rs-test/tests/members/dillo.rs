@@ -16,7 +16,7 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::talk::{Conversation, converse, converse_to, settexts, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
 
@@ -1274,4 +1274,72 @@ fn the_tzhaar_mine_has_a_way_in_and_out() {
         assert!((2524..2529).contains(&x) && (5179..5184).contains(&z), "out: {x} {z}");
         no_errors(engine);
     });
+}
+
+// Part 6, the ThreeTokKul Opera after the quest.
+
+/// The theatre in l37_81, where the play npcs stand.
+fn in_theatre(engine: &Engine, client: &HarnessClient) -> bool {
+    let (x, level, z) = here(engine, client);
+    level == 0 && (2390..=2413).contains(&x) && (5200..=5224).contains(&z)
+}
+
+#[test]
+fn brekt_shows_his_opera_after_the_quest() {
+    let _turn = runner::take_turn(&TURN);
+    let engine = runner::engine();
+    let (mut client, nid) = visitor(engine, BREKT, 63);
+    let from = here(engine, &client);
+
+    let t = talk(
+        engine,
+        &mut client,
+        nid,
+        &["How is the play coming along?", "Not right now."],
+    );
+    assert!(t.said("Just come talk to me again"), "{:?}", t.texts);
+    assert_eq!(here(engine, &client), from);
+
+    let nid = beside(engine, &mut client, BREKT);
+    let from = here(engine, &client);
+    let t = talk(
+        engine,
+        &mut client,
+        nid,
+        &["How is the play coming along?", "Yeah, I'd love to."],
+    );
+    for line in [
+        "exclusive preview of ThreeTokKul Opera",
+        "Tremble in my presence, JalYt!",
+        "There are not enough TzHaar-Hur in this play!",
+        "So what do you think",
+        "Goodbye",
+    ] {
+        assert!(t.said(line), "{line}: {:?}", t.texts);
+    }
+    settle(engine, &mut client, 5);
+    assert_eq!(here(engine, &client), from, "back where they asked");
+    assert_eq!(stage(engine, &client), 63);
+    no_errors(engine);
+}
+
+#[test]
+fn walking_out_of_the_opera_brings_the_player_back() {
+    let _turn = runner::take_turn(&TURN);
+    let engine = runner::engine();
+    let (mut client, nid) = visitor(engine, BREKT, 63);
+    let from = here(engine, &client);
+    talk_to(&mut client, nid);
+    converse_to(
+        engine,
+        &mut client,
+        &["How is the play coming along?", "Yeah, I'd love to."],
+        Some("Tremble in my presence"),
+        100,
+    );
+    assert!(in_theatre(engine, &client), "{:?}", here(engine, &client));
+    client.move_gameclick(2399, 5209);
+    settle(engine, &mut client, 6);
+    assert_eq!(here(engine, &client), from, "back where they asked");
+    no_errors(engine);
 }
