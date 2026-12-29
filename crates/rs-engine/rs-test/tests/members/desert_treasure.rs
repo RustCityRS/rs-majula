@@ -1365,7 +1365,17 @@ fn smash(engine: &mut Engine, client: &mut HarnessClient, block: &str, bit: i32)
         said.texts.extend(c.texts);
         said.messages.extend(c.messages);
     }
-    assert_eq!(varbit2(engine, client, bit, 1), 1, "{block} is smashed");
+    let (at, me) = (
+        engine.get_npc(nid).map(|n| n.npc.pathing.coord),
+        coord(engine, client),
+    );
+    assert_eq!(
+        varbit2(engine, client, bit, 1),
+        1,
+        "{block} is smashed: block {at:?}, player {me:?}, {:?} {:?}",
+        said.messages,
+        said.texts
+    );
     let c = converse(engine, client, &[], 300);
     said.texts.extend(c.texts);
     said.messages.extend(c.messages);
@@ -1572,7 +1582,6 @@ fn azzanadra_rewards_once_and_the_altar_and_staff_follow() {
         chatted(&t.messages, "You must complete the Desert Treasure quest to do that.");
 
         let magic = engine.harness_player(client.pid).unwrap().stats.xp[6];
-        let points = var(engine, &client, "qp");
         let t = talk_near(engine, &mut client, "azzanadra", &[]);
         says(
             &t,
@@ -1586,7 +1595,9 @@ fn azzanadra_rewards_once_and_the_altar_and_staff_follow() {
         assert_eq!(stage(engine, &client), COMPLETE);
         let xp = engine.harness_player(client.pid).unwrap().stats.xp[6];
         assert_eq!(xp - magic, 200_000, "20,000 Magic experience");
-        assert_eq!(var(engine, &client, "qp") - points, 3);
+        // Completion recounts every finished quest: Dig Site 2, the Tourist Trap 2, Temple of
+        // Ikov, Priest in Peril, Troll Stronghold and Waterfall 1 each, and Desert Treasure 3.
+        assert_eq!(var(engine, &client, "qp"), 11);
 
         let t = pray(engine, &mut client);
         chatted(&t.messages, "You feel a strange wisdom fill your mind...");
