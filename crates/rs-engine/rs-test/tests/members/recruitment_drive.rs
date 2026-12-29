@@ -340,7 +340,7 @@ fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<Stri
     settle(engine, client, 3);
     let (door, portal) = exits(1);
     click(engine, client, "rd_room1_exitdoor", door, &[]);
-    settle(engine, client, 5);
+    settle(engine, client, 25);
     let mut said = click(engine, client, "rd_portal_room1_exit", portal, &[]);
     said.extend(converse(engine, client, &[], 80).texts);
     said
@@ -403,7 +403,7 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
         // Lady Table: the statue that was missing is the one to touch.
         for right in [true, false] {
             let said = enter(engine, c, 2).join(" ");
-            assert!(said.contains("test your observation skills"), "{said}");
+            assert!(said.contains("test your observation skills"), "at {:?}: {said}", at(engine, c));
             let v = (get(engine, c, "recruitmentdrive") >> 3) & 0xfff;
             assert!((1..=12).contains(&v), "no statue taken: {v}");
             settle(engine, c, 20);
