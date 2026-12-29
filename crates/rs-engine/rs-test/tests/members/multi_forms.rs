@@ -18,6 +18,9 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
+/// The backpack's component.
+const BACKPACK: i32 = 149 << 16;
+
 /// The bank's interface.
 const BANK: u16 = 762;
 
@@ -292,6 +295,35 @@ fn gadderanks_falls_and_lies_wounded() {
         );
         settle(engine, &mut client, 3);
         assert_eq!(nids(engine, "burgh_gadderanks_wounded").len(), 1);
+    });
+}
+
+#[test]
+fn the_brewing_control_stops_when_the_evil_spirit_falls() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "multi_spirit");
+        strong(engine, &mut client);
+        // The wrench is blessed (11).
+        set(engine, &client, "rum_deal_quest", 11);
+        let wrench = engine.cache.objs.get_by_debugname("deal_wrench_blessed");
+        let wrench = wrench.unwrap().id;
+        let backpack = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.invs.get_mut(&backpack).unwrap().set(0, wrench, 1);
+        let control = engine.cache.locs.get_by_debugname("deal_multicontrol");
+        let control = control.unwrap().id;
+        let (x, z) = tile(33, 79, 31, 44);
+        engine.harness_telejump(client.pid, x + 1, 1, z - 1);
+        settle(engine, &mut client, 3);
+        client.op_loc_t(x, z, control, BACKPACK, 0, wrench);
+        settle(engine, &mut client, 4);
+        // deal_multi_hopper, bits 5 and 6 of deal_var: 1 spins.
+        assert_eq!(get(engine, &client, "deal_var") >> 5 & 3, 1, "it spins");
+        let spirit = nids(engine, "deal_evil_spirit")[0];
+        beat(engine, &mut client, spirit, "rum_deal_quest", !0, 12);
+        settle(engine, &mut client, 3);
+        assert_eq!(get(engine, &client, "deal_var") >> 5 & 3, 0, "it stops");
     });
 }
 
