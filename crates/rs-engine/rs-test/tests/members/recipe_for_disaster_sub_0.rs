@@ -396,6 +396,8 @@ fn the_quest_plays_from_the_cook_to_the_reward() {
         let errors_before = counters::get(&COUNTERS.script_errors);
         // Cook's Assistant done and Cooking 10; every stage of this quest is played.
         let (mut client, nid) = by_the_cook(engine, "rfd_whole", 0, 10);
+        // Counted at login, before Cook's Assistant was marked done.
+        let points_before = var(engine, &client, "qp");
         talk(
             engine,
             &mut client,
@@ -475,9 +477,9 @@ fn the_quest_plays_from_the_cook_to_the_reward() {
         }
         assert_eq!(var(engine, &client, "hundred_main_quest_var"), 2);
         assert_eq!(
-            var(engine, &client, "qp"),
+            var(engine, &client, "qp") - points_before,
             2,
-            "Cook's Assistant and this one"
+            "the points for Cook's Assistant and this one are counted"
         );
         assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
     });
