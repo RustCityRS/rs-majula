@@ -499,6 +499,9 @@ if (%vkq1_quest = ^vkq1_complete) {
 if (%peng_rak_quest = ^red_raktuber_complete) {
     $questpoints = add($questpoints, ^red_raktuber_questpoints);
 }
+if (%rocko_quest = ^rocko_complete) {
+    $questpoints = add($questpoints, ^rocko_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
