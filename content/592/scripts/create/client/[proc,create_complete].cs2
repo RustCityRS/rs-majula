@@ -1,0 +1,52 @@
+// 2223
+[proc,create_complete](boolean $boolean0)
+%varclient_1212 = "";
+%varclient_1213 = "";
+~loginscreen_setactivemenu(loginscreen:create_success);
+def_string $string0 = "";
+def_int $int1 = 0;
+def_int $int2 = 0;
+def_int $int3 = 0;
+$string0 = "Your account <col=ffbb22><%varclient_1210></col> has now been created with the password you have chosen. We recommend that you make a note of it on a bit of paper and keep it somewhere safe, in case you forget it.";
+if_settext(loginscreen:com_211, $string0);
+$int1 = if_getwidth(loginscreen:com_211);
+$int2 = calc(paraheight($string0, $int1, b12_full) * 14);
+if_setsize(loginscreen:com_211, $int1, $int2, ^setsize_abs, ^setsize_abs);
+if ($boolean0 = true) {
+    if_sethide(loginscreen:com_212, false);
+    $string0 = if_gettext(loginscreen:com_212);
+    $int1 = if_getwidth(loginscreen:com_212);
+    $int2 = calc(paraheight($string0, $int1, b12_full) * 14);
+    if_setsize(loginscreen:com_212, $int1, $int2, ^setsize_abs, ^setsize_abs);
+    $int3 = calc(if_gety(loginscreen:com_211) + if_getheight(loginscreen:com_211) + 13);
+    if_setposition(loginscreen:com_212, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+    if_sethide(loginscreen:com_213, false);
+    $string0 = if_gettext(loginscreen:com_213);
+    $int1 = if_getwidth(loginscreen:com_213);
+    $int2 = calc(paraheight($string0, $int1, b12_full) * 14);
+    if_setsize(loginscreen:com_213, $int1, $int2, ^setsize_abs, ^setsize_abs);
+    $int3 = calc(if_gety(loginscreen:com_212) + if_getheight(loginscreen:com_212) + 13);
+    if_setposition(loginscreen:com_213, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+    $string0 = if_gettext(loginscreen:com_214);
+    $int1 = if_getwidth(loginscreen:com_214);
+    $int2 = calc(paraheight($string0, $int1, b12_full) * 14);
+    if_setsize(loginscreen:com_214, $int1, $int2, ^setsize_abs, ^setsize_abs);
+    $int3 = calc(if_gety(loginscreen:com_213) + if_getheight(loginscreen:com_213) + 13);
+    if_setposition(loginscreen:com_214, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+} else {
+    if_sethide(loginscreen:com_212, true);
+    if_sethide(loginscreen:com_213, true);
+    $string0 = if_gettext(loginscreen:com_214);
+    $int1 = if_getwidth(loginscreen:com_214);
+    $int2 = calc(paraheight($string0, $int1, b12_full) * 14);
+    if_setsize(loginscreen:com_214, $int1, $int2, ^setsize_abs, ^setsize_abs);
+    $int3 = calc(if_gety(loginscreen:com_211) + if_getheight(loginscreen:com_211) + 13);
+    if_setposition(loginscreen:com_214, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+}
+$int3 = calc(if_gety(loginscreen:com_214) + if_getheight(loginscreen:com_214) + 13);
+if_setposition(loginscreen:com_215, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+$int3 = calc(if_gety(loginscreen:com_215) + if_getheight(loginscreen:com_215) + 13);
+if_setposition(loginscreen:com_216, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
+$int2 = calc(if_gety(loginscreen:com_216) + if_getheight(loginscreen:com_216) + 4);
+if_setsize(loginscreen:create_success, if_getwidth(loginscreen:create_success), $int2, ^setsize_abs, ^setsize_abs);
+if_setsize(loginscreen:com_9, if_getwidth(loginscreen:com_9), calc($int2 + 85), ^setsize_abs, ^setsize_abs);

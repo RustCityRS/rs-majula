@@ -7,7 +7,7 @@ switch_int (%princequest) {
     case ^prince_started : @osman_instructions;
     case ^prince_spoken_osman, ^prince_prep_finished, ^prince_guard_drunk, ^prince_tied_keli : @osman_items;
     case ^prince_saved : ~chatnpc("<p,shifty>The prince is safe and on his way home with Leela.|You can pick up your payment from the chancellor.");
-    case ^prince_complete : ~chatnpc("<p,shifty>Well done, A great rescue.|I will remember you if I have anything dangerous to do.");
+    case ^prince_complete : ~chatnpc("<p,shifty>Well done, A great rescue.|I will remember you if I have anything dangerous to do."); @contact_osman_alkharid;
 }
 
 [label,osman_prequest]
@@ -141,5 +141,8 @@ if(inv_total(inv, rope) >= 1) {
 [opnpcu,npc_5282]
 if(%princequest = ^prince_spoken_osman & (last_useitem = bronze_bar | last_useitem = keyprint)) {
     @osman_items;
+}
+if (%contact = ^contact_complete & last_useitem = coins) {
+    @contact_osman_keris;
 }
 ~displaymessage(^dm_default);

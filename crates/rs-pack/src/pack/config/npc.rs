@@ -241,7 +241,7 @@ pub fn pack_npcs(
 
                     // 30-39
                     "op1" | "op2" | "op3" | "op4" | "op5" => parse_number(&key[2..], |v: u8| {
-                        if cfg!(before_647) || value != "hidden" {
+                        if cfg!(before_592) || value != "hidden" {
                             client.p1(29 + v);
                             client.pjstr(value);
                         } else {
@@ -544,9 +544,9 @@ pub fn pack_npcs(
                         }
                         parse_number(range.trim(), |v: u8| client.p1(v));
                         if vorbis {
-                            #[cfg(all(since_530, before_647))]
+                            #[cfg(all(since_530, before_592))]
                             panic!("{debugname}: vorbis bgsound '{value}' needs 647");
-                            #[cfg(since_647)]
+                            #[cfg(since_592)]
                             client.p1(162);
                         }
                     }
@@ -567,28 +567,28 @@ pub fn pack_npcs(
                     }),
 
                     // 138
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "covermarker" => parse_bigid(&registry.sprites, "sprites", value, |v| {
                         client.p1(138);
                         client.pbigid(v);
                     }),
 
                     // 139
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "unknown139" => parse_number(value, |v: u16| {
                         client.p1(139);
                         client.p2(v);
                     }),
 
                     // 140
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "bgsoundvolume" => parse_number(value, |v: u8| {
                         client.p1(140);
                         client.p1(v);
                     }),
 
                     // 141
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "familiar" => parse_bool(value, |v| {
                         if v {
                             client.p1(141);
@@ -596,14 +596,14 @@ pub fn pack_npcs(
                     }),
 
                     // 142
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "mapelement" => parse_ref(&registry.mel, "mel", value, |v| {
                         client.p1(142);
                         client.p2(v);
                     }),
 
                     // 143
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "alwaysonbottom" => parse_bool(value, |v| {
                         if v {
                             client.p1(143);
@@ -611,14 +611,14 @@ pub fn pack_npcs(
                     }),
 
                     // 150-154
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "membersop1" | "membersop2" | "membersop3" | "membersop4" | "membersop5" => {
                         client.p1(149 + key.as_bytes()["membersop".len()] - b'0');
                         client.pjstr(value);
                     }
 
                     // 155
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "tint" => {
                         let values = parse_numbers::<i8, 4>(value);
                         client.p1(155);
@@ -628,20 +628,20 @@ pub fn pack_npcs(
                     }
 
                     // 158 or 159
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "reprioritiseattackop" => {
                         parse_bool(value, |v| client.p1(if v { 158 } else { 159 }))
                     }
 
                     // 163
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "roughbounding" => parse_number(value, |v: u8| {
                         client.p1(163);
                         client.p1(v);
                     }),
 
                     // 164
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "bgsoundrate" => {
                         let values = parse_numbers::<u16, 2>(value);
                         client.p1(164);
@@ -651,14 +651,14 @@ pub fn pack_npcs(
                     }
 
                     // 165
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "picksizeshift" => parse_number(value, |v: u8| {
                         client.p1(165);
                         client.p1(v);
                     }),
 
                     // 168
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     "bgsounddropoffrange" => parse_number(value, |v: u8| {
                         client.p1(168);
                         client.p1(v);
@@ -763,7 +763,7 @@ pub fn pack_npcs(
             server.dat.extend_from_slice(&client.dat[start..]);
         }
 
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         for slot in 1..=5 {
             if let Some((_, value)) = props
                 .iter()
@@ -841,7 +841,7 @@ fn batch_code(key: &str) -> u8 {
         if config_key_index(key, "modeloffset").is_some() {
             return 121;
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if key == "quest" {
             return 160;
         }
@@ -905,7 +905,7 @@ fn pack_batch(
                 }
             }
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         160 => {
             let quests: Vec<_> = props
                 .iter()

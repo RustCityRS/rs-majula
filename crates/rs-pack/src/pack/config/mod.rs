@@ -29,12 +29,12 @@ use std::path::Path;
 pub mod area;
 #[cfg(since_530)]
 pub mod bas;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod billboard;
 pub mod category;
 #[cfg(since_647)]
 pub mod controller;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod cursor;
 pub mod dbrow;
 pub mod dbtable;
@@ -52,7 +52,7 @@ pub mod inv;
 #[cfg(since_647)]
 pub mod light;
 pub mod loc;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod mel;
 #[cfg(all(since_274, before_530))]
 pub mod mes;
@@ -62,11 +62,11 @@ pub mod msi;
 pub mod npc;
 pub mod obj;
 pub mod param;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleeffector;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleemitter;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod quest;
 #[cfg(since_530)]
 pub mod quickchatcat;
@@ -157,16 +157,16 @@ pub fn pack_archives(
         }
     }
     write_config_archive(store, archive::CONFIG, versions, config_groups)?;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     write_config_archive(
         store,
         archive::BILLBOARDS,
         versions,
         BTreeMap::from([(0, read_config_entries(config, "billboard")?)]),
     )?;
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     write_config_archive(store, archive::PARTICLES, versions, BTreeMap::new())?;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     write_config_archive(
         store,
         archive::PARTICLES,

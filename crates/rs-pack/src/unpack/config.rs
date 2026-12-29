@@ -13,9 +13,9 @@ use crate::archive;
 use crate::archive::config_jag_name;
 #[cfg(since_530)]
 use crate::cache::bas::BasType;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::billboard::BillboardType;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::cursor::CursorType;
 #[cfg(since_530)]
 use crate::cache::r#enum::EnumTypeRaw;
@@ -32,7 +32,7 @@ use crate::cache::inv::InvTypeRaw;
 #[cfg(since_647)]
 use crate::cache::light::LightType;
 use crate::cache::loc::LocTypeRaw;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::mel::MapElementType;
 #[cfg(since_530)]
 use crate::cache::msi::MsiType;
@@ -40,12 +40,12 @@ use crate::cache::npc::NpcTypeRaw;
 use crate::cache::obj::ObjTypeRaw;
 #[cfg(since_530)]
 use crate::cache::param::{ParamType, ParamTypeRaw};
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::particleeffector::ParticleEffectorType;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::particleemitter::ParticleEmitterType;
 use crate::cache::provider::CacheType;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::cache::quest::QuestType;
 #[cfg(since_530)]
 use crate::cache::quickchatcat::QuickChatCatType;
@@ -92,9 +92,9 @@ use tracing::debug;
 
 #[cfg(since_530)]
 pub mod bas;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod billboard;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod cursor;
 #[cfg(since_530)]
 pub mod r#enum;
@@ -111,7 +111,7 @@ pub mod inv;
 #[cfg(since_647)]
 pub mod light;
 pub mod loc;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod mel;
 #[cfg(since_530)]
 pub mod msi;
@@ -119,11 +119,11 @@ pub mod npc;
 pub mod obj;
 #[cfg(since_530)]
 pub mod param;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleeffector;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod particleemitter;
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub mod quest;
 #[cfg(since_530)]
 pub mod quickchatcat;
@@ -238,17 +238,17 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
         }),
         #[cfg(since_530)]
         ("varn", |buf, _, _, _| decode_empty_record("varn", buf)),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("dbtable", |buf, _, _, _| {
             decode_empty_record("dbtable", buf)
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("dbrow", |buf, _, _, _| decode_empty_record("dbrow", buf)),
         #[cfg(since_530)]
         ("bas", |buf, id, hsl, packs| {
             decode_record::<BasType>(buf, id, hsl, packs, bas::emit_bas_props)
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("cursor", |buf, id, hsl, packs| {
             decode_record::<CursorType>(buf, id, hsl, packs, cursor::emit_cursor_props)
         }),
@@ -264,7 +264,7 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
         ("headbar", |buf, id, hsl, packs| {
             decode_record::<HeadbarType>(buf, id, hsl, packs, headbar::emit_headbar_props)
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("billboard", |buf, id, hsl, packs| {
             decode_record::<BillboardType>(buf, id, hsl, packs, billboard::emit_billboard_props)
         }),
@@ -288,7 +288,7 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
                 quickchatphrase::emit_quickchatphrase_props,
             )
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("particleeffector", |buf, id, hsl, packs| {
             decode_record::<ParticleEffectorType>(
                 buf,
@@ -298,7 +298,7 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
                 particleeffector::emit_particleeffector_props,
             )
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("particleemitter", |buf, id, hsl, packs| {
             decode_record::<ParticleEmitterType>(
                 buf,
@@ -312,7 +312,7 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
         ("light", |buf, id, hsl, packs| {
             decode_record::<LightType>(buf, id, hsl, packs, light::emit_light_props)
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("mel", |buf, id, hsl, packs| {
             decode_record::<MapElementType>(buf, id, hsl, packs, mel::emit_mel_props)
         }),
@@ -320,7 +320,7 @@ pub(crate) fn config_decoders() -> Vec<(&'static str, ConfigDecoder)> {
         ("msi", |buf, id, hsl, packs| {
             decode_record::<MsiType>(buf, id, hsl, packs, msi::emit_msi_props)
         }),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         ("quest", |buf, id, hsl, packs| {
             decode_record::<QuestType>(buf, id, hsl, packs, quest::emit_quest_props)
         }),
@@ -444,7 +444,7 @@ impl UnpackedPacks {
     }
 
     /// As [`Self::reference`], for an id held as an `i32` where -1 is null.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub fn id_ref(&self, kind: &str, id: i32) -> String {
         if id < 0 {
             "null".to_owned()
@@ -1130,7 +1130,7 @@ pub(super) fn unpack_config(
                 "seq" => (archive::CONFIG_SEQ, 128),
                 "spotanim" => (archive::CONFIG_SPOTANIM, 256),
                 "varpbit" => (archive::CONFIG_VARPBIT, 1024),
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 "billboard" => (archive::BILLBOARDS, 256),
                 "particleemitter" | "particleeffector" => (archive::PARTICLES, 0),
                 "quickchatcat" | "quickchatphrase" => (archive::QUICKCHAT, 0),

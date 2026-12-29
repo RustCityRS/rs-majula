@@ -1,0 +1,9 @@
+// Creature of Fenkenstrain's journal, View on the quest list's row 26 (quest_list.rs2).
+// No 2011 recording or page found shows the journal's stage entries, so none are written: the
+// journal opens with the quest's name alone until the quest is complete.
+[label,questlist_fenk]
+def_string $text;
+if (%fenk_quest >= ^fenk_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Creature of Fenkenstrain", $text);

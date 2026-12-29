@@ -1,0 +1,32 @@
+// Neitiznot's arctic pines. Cut once the Trials are done and The Fremennik Isles is started (2011 wiki,
+// oldid 519375).
+// No source found: any message to a player who may not cut them, so nothing is said.
+[proc,fris_pine_allowed]()(boolean)
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return(false);
+}
+if (%viking < ^viking_complete | %fris_quest < ^fris_started) {
+    return(false);
+}
+return(true);
+
+[oploc1,arctic_pine]
+if (~fris_pine_allowed = true) {
+    @attempt_cut_tree;
+}
+
+[oploc3,arctic_pine]
+if (~fris_pine_allowed = true) {
+    @cut_tree;
+}
+
+[oplocu,arctic_pine]
+switch_obj (last_useitem)
+{
+    case bronze_axe, iron_axe, steel_axe, black_axe, mithril_axe, adamant_axe, rune_axe, dragon_axe, firedup_adze :
+        if (~fris_pine_allowed = true) {
+            p_oploc(1);
+        }
+    case default : ~displaymessage(^dm_default);
+}

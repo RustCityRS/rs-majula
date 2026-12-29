@@ -1,0 +1,28 @@
+// 1183
+[proc,clientscript_1183]
+if (string_length(%varclient_1120) = 0) {
+    %loginscreen_focus = 1;
+    return;
+}
+if (string_length(%varclient_1121) = 0) {
+    %loginscreen_focus = 2;
+    return;
+}
+if (~script1431 = 1 & %loginscreen_pvp_warned = 0) {
+    %loginscreen_focus = 24;
+    ~script2709(430, 337, 49);
+    if_sethide(loginscreen:com_396, false);
+    sound_jingle(jingle_349, 0);
+    if (~pvpwild_world_check = 1) {
+        if_settext(loginscreen:pvp_warning_text_title, "Bounty World");
+        if_settext(loginscreen:pvp_warning_text_main, "Warning: This is a Bounty World. Players can attack you throughout the Wilderness.<br><br>If you die, you may lose all of your items.<br><br>You have been warned.");
+    }
+    if_sethide(loginscreen:com_395, true);
+    return;
+}
+%loginscreen_hopblocked_time = 0;
+%loginscreen_videoad = 0;
+if_settext(loginscreen:com_446, "Performing login...");
+if_sethide(loginscreen:login_button, true);
+if_sethide(loginscreen:com_460, true);
+login_request(%varclient_1120, %varclient_1121, 0);

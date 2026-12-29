@@ -1,0 +1,46 @@
+// Animal Magnetism's journal (View on the quest list row, quest_list.rs2). No 2011 journal
+// text is sourced; the stage lines below are written from the transcript's events (listed in
+// the PR), in the layout of the other quests' journals.
+[label,questlist_animal_magnetism]
+def_string $text;
+if (%anma_main = ^anma_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Ava@dbl@ in the house north of @dre@Draynor Manor||@dbl@I need @dre@18 Slayer@dbl@, @dre@19 Crafting@dbl@, @dre@30 Ranged@dbl@ and @dre@35 Woodcutting@dbl@, the @dre@Restless Ghost@dbl@ and @dre@Ernest the Chicken@dbl@ quests done, and I must be able to wear an @dre@amulet of ghostspeak";
+} else {
+    $text = "@str@I agreed to help Ava with her experiments at Draynor Manor.|";
+    if (%anma_main < ^anma_chickens_for_sale) {
+        $text = append($text, "@dbl@I need to buy two undead chickens from the ghost farmer, who lives in the north-west of the manor's grounds. His wife Alice runs the farm shop.");
+    } else {
+        $text = append($text, "@str@I got the ghost farmer an amulet he could use to talk to Alice.|");
+        if (%anma_main < ^anma_both_chickens) {
+            $text = append($text, "@dbl@I need to buy two undead chickens from the ghost farmer and give them to Ava.");
+        } else {
+            $text = append($text, "@str@I bought two undead chickens and gave them to Ava.|");
+            if (%anma_main < ^anma_selected_iron) {
+                $text = append($text, "@dbl@I should take 5 iron bars to Helda, the witch in Draynor Manor.");
+            } else if (%anma_main < ^anma_magnet_made) {
+                $text = append($text, "@str@Helda gave me a selected iron bar.|");
+                $text = append($text, "@dbl@I should hammer it in the mine north-east of Rimmington and bring the magnet to Ava.");
+            } else if (%anma_main < ^anma_trees_open) {
+                $text = append($text, "@str@I made the magnet.|");
+                $text = append($text, "@dbl@I should hand the magnet to Ava.");
+            } else if (%anma_main < ^anma_turael_spoken) {
+                $text = append($text, "@str@I gave Ava the magnet.|");
+                $text = append($text, "@dbl@I need some wood from the undead trees in the garden. My hatchet bounced off; Ava thinks Turael, the Slayer Master near Burthorpe, can help.");
+            } else if (%anma_main < ^anma_twigs_delivered) {
+                $text = append($text, "@str@I gave Ava the magnet.|");
+                $text = append($text, "@dbl@Turael will swap me a blessed hatchet for a mithril hatchet and a holy symbol of Saradomin. I can cut the undead trees with it and take the twigs to Ava.");
+            } else if (%anma_main < ^anma_pattern_given) {
+                $text = append($text, "@str@I gave Ava the magnet and the undead twigs.|");
+                $text = append($text, "@dbl@I should ask Ava for her research notes and translate them.");
+            } else if (%anma_main < ^anma_complete) {
+                $text = append($text, "@str@I gave Ava the magnet and the undead twigs, and translated her notes.|");
+                $text = append($text, "@dbl@I should combine the pattern with hard leather and polished buttons, and take the container to Ava.");
+            } else {
+                $text = append($text, "@str@I gave Ava the magnet and the undead twigs, and translated her notes.|");
+                $text = append($text, "@str@I made the container and gave it to Ava.||");
+                $text = append($text, "@red@QUEST COMPLETE!");
+            }
+        }
+    }
+}
+~quest_journal("Animal Magnetism", $text);

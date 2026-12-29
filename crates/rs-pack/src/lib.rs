@@ -301,6 +301,44 @@ pub(crate) mod config_crc {
     pub const VAROBJ: i32 = 368092874;
 }
 
+#[cfg(rev = "592")]
+pub(crate) mod config_crc {
+    pub const SEQ: i32 = 2102989998;
+    pub const LOC: i32 = -2109254065;
+    pub const FLO: i32 = 976425951;
+    pub const SPOTANIM: i32 = -951801182;
+    pub const OBJ: i32 = 2146473852;
+    pub const NPC: i32 = -296922439;
+    pub const IDK: i32 = -1265798724;
+    pub const VARP: i32 = 560383110;
+    pub const VARPSTR: i32 = 1481820782;
+    pub const VARPBIT: i32 = 783844402;
+    pub const PARAM: i32 = 202829526;
+    pub const ENUM: i32 = -1129687330;
+    pub const INV: i32 = -1175996686;
+    pub const STRUCT: i32 = -732081805;
+    pub const FLU: i32 = 585671037;
+    pub const HUNT: i32 = 1517653961;
+    pub const MESANIM: i32 = -314080488;
+    pub const VARS: i32 = 911004005;
+    pub const VARSSTR: i32 = 1476628207;
+    pub const VARN: i32 = 2129060492;
+    pub const DBTABLE: i32 = 583011186;
+    pub const DBROW: i32 = 1785821863;
+    pub const BAS: i32 = -1895158160;
+    pub const CURSOR: i32 = -1421545887;
+    pub const PARTICLEEFFECTOR: i32 = 520817220;
+    pub const PARTICLEEMITTER: i32 = -966257513;
+    pub const BILLBOARD: i32 = -57466342;
+    pub const MEL: i32 = 506429828;
+    pub const MSI: i32 = -1445738561;
+    pub const QUEST: i32 = 1307411177;
+    pub const VARC: i32 = -1456400804;
+    pub const VARCSTR: i32 = 807332561;
+    pub const AREA: i32 = -258249756;
+    pub const VAROBJ: i32 = 1642637819;
+}
+
 #[cfg(rev = "647")]
 pub(crate) mod config_crc {
     pub const SEQ: i32 = -66602266;
@@ -419,29 +457,29 @@ pub(crate) const CONFIG_TYPE_CRCS: &[(&str, i32)] = &[
     ("varsstr", config_crc::VARSSTR),
     #[cfg(since_530)]
     ("varn", config_crc::VARN),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("dbtable", config_crc::DBTABLE),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("dbrow", config_crc::DBROW),
     #[cfg(since_530)]
     ("bas", config_crc::BAS),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("cursor", config_crc::CURSOR),
     #[cfg(since_647)]
     ("hitmark", config_crc::HITMARK),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("billboard", config_crc::BILLBOARD),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("particleeffector", config_crc::PARTICLEEFFECTOR),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("particleemitter", config_crc::PARTICLEEMITTER),
     #[cfg(since_647)]
     ("light", config_crc::LIGHT),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("mel", config_crc::MEL),
     #[cfg(since_530)]
     ("msi", config_crc::MSI),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     ("quest", config_crc::QUEST),
     #[cfg(since_530)]
     ("varc", config_crc::VARC),

@@ -1,0 +1,30 @@
+{#- What's missing, for review: how many of each, filters, and the items. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment %}
+{% from "views/dev/macros.html" import board_menu, board_styles, gap_table, words %}
+{% call rs_page("Gaps to review", trail=[["/dev", "Development Board"], ["", "Gaps to review"]], css=["news-3"], robots="noindex, nofollow") %}
+{{ board_styles() }}
+{% call parchment() %}
+{{ board_menu("/dev/gaps") }}
+                 <div id="board">
+                 <table class="boardTable">
+                  <tr class="row_a"><th></th>{% for c in categories %}<th>{{ words(c) }}</th>{% endfor %}<th>All</th></tr>
+                  {%- for s, row in counts %}
+                  <tr><th>{{ words(s) }}</th>{% for n in row %}<td>{{ n }}</td>{% endfor %}</tr>
+                  {%- endfor %}
+                 </table>
+                 <form action="/dev/gaps" method="get">
+                  <select name="topic"><option value="">Every feature</option>
+                   {%- for t in topics %}<option value="{{ t.slug }}"{% if t.slug == topic %} selected{% endif %}>{{ t.title }}</option>{% endfor %}</select>
+                  <select name="category"><option value="">Every category</option>
+                   {%- for c in categories %}<option value="{{ c }}"{% if c == category %} selected{% endif %}>{{ words(c) }}</option>{% endfor %}</select>
+                  <select name="state"><option value="all">Every state</option>
+                   {%- for s in states %}<option value="{{ s }}"{% if s == state %} selected{% endif %}>{{ words(s) }}</option>{% endfor %}</select>
+                  <input type="submit" value="Show">
+                 </form>
+{{ gap_table(gaps, form, states, verdicts, back) }}
+                 {%- if next %}
+                 <p align="center"><a href="{{ next }}">More &gt;</a></p>
+                 {%- endif %}
+                 </div>
+{% endcall %}
+{% endcall %}

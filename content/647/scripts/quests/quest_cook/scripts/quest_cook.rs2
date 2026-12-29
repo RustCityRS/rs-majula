@@ -135,8 +135,16 @@ if ($option = 2) {
 
 [label,cooks_assistant_completed]
 ~chatnpc("<p,happy>Hello, friend, how is the adventuring going?");
-def_int $option = ~p_choice3("I'm getting strong and mighty.", 1, "I keep on dying.", 2, "Can I use your range?", 3);
-if ($option = 1) {
+def_int $option;
+// Recipe for Disaster: Another Cook's Quest (rfd_start.rs2): Cooking 10 to start it.
+if (%hundred_main_quest_var = 0 & stat_base(cooking) >= 10) {
+    $option = ~p_choice4("Do you have any other quests for me?", 4, "I'm getting strong and mighty.", 1, "I keep on dying.", 2, "Can I use your range?", 3);
+} else {
+    $option = ~p_choice3("I'm getting strong and mighty.", 1, "I keep on dying.", 2, "Can I use your range?", 3);
+}
+if ($option = 4) {
+    @rfd_cook_start;
+} else if ($option = 1) {
     ~chatplayer("<p,happy>I'm getting strong and mighty. Grr.");
     ~chatnpc("<p,happy>Glad to hear it.");
 } else if ($option = 2) {

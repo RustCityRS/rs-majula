@@ -1,0 +1,12 @@
+// 2021
+[clientscript,script2021](component $component0)
+if (if_gethide(interface_378:com_31) = true) {
+    if_setvflip(interface_378:com_38, true);
+    if_sethide(interface_378:com_31, false);
+} else {
+    if ($component0 = interface_378:com_34 | $component0 = interface_378:com_35) {
+        if_settext(interface_378:com_39, if_gettext($component0));
+    }
+    if_setvflip(interface_378:com_38, false);
+    if_sethide(interface_378:com_31, true);
+}

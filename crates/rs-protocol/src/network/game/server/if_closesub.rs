@@ -7,12 +7,19 @@ use rs_protocol_macros::server_prot;
 #[server_prot(IfClosesub, Buffered, Fixed)]
 pub struct IfClosesub {
     pub com: i32,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfClosesub {
+    #[cfg(rev = "530")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.verify);
+        buf.p4(self.com);
+    }
+
+    #[cfg(rev = "592")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.verify);
         buf.p4(self.com);

@@ -1,0 +1,76 @@
+// 2778
+[clientscript,tutorial3_chatoverlay_build](component $component0, component $component1, component $component2)
+def_string $string0 = %varclient_1282;
+if (string_length(%varclient_1283) > 0 & %option_mouse = 1) {
+    $string0 = %varclient_1283;
+}
+def_obj $obj3 = null;
+if (cc_find($component0, 0) = true) {
+    $obj3 = cc_getinvobject;
+}
+def_graphic $graphic4 = null;
+if (cc_find($component0, 1) = true) {
+    $graphic4 = cc_getgraphic;
+}
+if (cc_find($component1, 0) = true & compare($string0, cc_gettext) = 0 & $obj3 = %tutorial3_object & $graphic4 = %tutorial3_graphic) {
+    return;
+}
+cc_deleteall($component0);
+cc_deleteall($component1);
+cc_deleteall($component2);
+def_int $int5 = if_getwidth($component0);
+def_int $int6 = 0;
+def_int $int7 = 0;
+if (%tutorial3_object ! null) {
+    cc_create($component0, ^iftype_model, 0);
+    cc_setsize(%tutorial3_imagewidth, %tutorial3_imageheight, ^setsize_abs, ^setsize_abs);
+    if (%tutorial3_imagewidth < 70) {
+        $int7 = calc((70 - %tutorial3_imagewidth) / 2);
+    }
+    cc_setposition($int7, 0, ^setpos_abs_left, ^setpos_abs_centre);
+    cc_setobject_nonum(%tutorial3_object, 1);
+    $int6 = calc(max(%tutorial3_imagewidth, 70) + 5);
+    $int5 = calc($int5 - $int6);
+    cc_create($component0, ^iftype_rectangle, 1);
+    cc_setsize(0, 0, ^setsize_abs, ^setsize_abs);
+    cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_centre);
+    cc_sethide(true);
+} else if (%tutorial3_graphic ! null) {
+    cc_create($component0, ^iftype_rectangle, 0);
+    cc_setsize(0, 0, ^setsize_abs, ^setsize_abs);
+    cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_centre);
+    cc_sethide(true);
+    cc_create($component0, ^iftype_graphic, 1);
+    cc_setsize(%tutorial3_imagewidth, %tutorial3_imageheight, ^setsize_abs, ^setsize_abs);
+    if (%tutorial3_imagewidth < 70) {
+        $int7 = calc((70 - %tutorial3_imagewidth) / 2);
+    }
+    cc_setposition($int7, 0, ^setpos_abs_left, ^setpos_abs_centre);
+    cc_setgraphic(%tutorial3_graphic);
+    $int6 = calc(max(%tutorial3_imagewidth, 70) + 5);
+    $int5 = calc($int5 - $int6);
+}
+if_setscrollpos($component1, 0, 0);
+if_setposition($component1, $int6, 0, ^setpos_abs_left, ^setpos_abs_centre);
+def_int $int8 = calc(paraheight($string0, $int5, tutorial_font) * 12 + 3);
+if ($int8 > if_getheight($component0)) {
+    $int5 = calc($int5 - (if_getwidth($component2) + 5));
+    if_setsize($component1, $int5, 0, ^setsize_abs, ^setsize_minus);
+    $int8 = calc(paraheight($string0, $int5, tutorial_font) * 12 + 3);
+    if_setscrollsize($component1, 0, $int8);
+    if_sethide($component2, false);
+    ~scrollbar_vertical($component2, $component1, "scrollbar_dragger_v2,3", "scrollbar_dragger_v2,0", "scrollbar_dragger_v2,1", "scrollbar_dragger_v2,2", "scrollbar_v2,0", "scrollbar_v2,1");
+} else {
+    $int8 = if_getheight($component0);
+    if_setsize($component1, $int5, 0, ^setsize_abs, ^setsize_minus);
+    if_setscrollsize($component1, 0, 0);
+    if_sethide($component2, true);
+}
+cc_create($component1, ^iftype_text, 0);
+cc_setsize(0, $int8, ^setsize_minus, ^setsize_abs);
+cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top);
+cc_settextfont(tutorial_font);
+cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
+cc_setcolour(0x000000);
+cc_settextshadow(false);
+cc_settext($string0);

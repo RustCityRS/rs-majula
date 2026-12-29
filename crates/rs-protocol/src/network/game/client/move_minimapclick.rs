@@ -1,5 +1,7 @@
 use crate::network::game::client::ClientProtMessage;
-#[cfg(before_647)]
+#[cfg(since_592)]
+use crate::network::game::client::move_gameclick::MoveGameClick;
+#[cfg(before_592)]
 use crate::network::game::client::pack_coord;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
@@ -18,7 +20,7 @@ pub struct MinimapTrailer {
     pub magic2: u8,
     pub fine_x: u16,
     pub fine_z: u16,
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub nearest: u8,
     pub magic3: u8,
 }
@@ -35,14 +37,14 @@ impl MinimapTrailer {
             magic2: buf.g1(),
             fine_x: buf.g2(),
             fine_z: buf.g2(),
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             nearest: buf.g1(),
             magic3: buf.g1(),
         }
     }
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[client_prot(VarByte { min: 19 }, UserEvent)]
 pub struct MoveMinimapClick {
     pub path: Vec<u32>,
@@ -139,7 +141,7 @@ mod tests {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[client_prot(Fixed(18), UserEvent)]
 pub struct MoveMinimapClick {
     pub x: u16,
@@ -148,13 +150,10 @@ pub struct MoveMinimapClick {
     pub trailer: MinimapTrailer,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for MoveMinimapClick {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(rev = "647")]
-        let (x, ctrl, z) = (buf.g2_alt1(), buf.g1_alt1() != 0, buf.g2());
-        #[cfg(rev = "742")]
-        let (x, z, ctrl) = (buf.g2_alt2(), buf.g2_alt3(), buf.g1_alt3() != 0);
+        let MoveGameClick { x, z, ctrl } = MoveGameClick::decode(buf, 5);
         let trailer = MinimapTrailer::decode(buf);
         MoveMinimapClick {
             x,

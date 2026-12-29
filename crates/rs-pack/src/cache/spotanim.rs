@@ -32,7 +32,7 @@ pub struct SpotAnimTypeRaw {
     pub hillskew: u8,
     #[cfg(since_530)]
     pub hillskew_param: Option<i32>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obey_extra_seq_settings: bool,
     pub recol_s: Option<Box<[u16]>>,
     pub recol_d: Option<Box<[u16]>>,
@@ -65,7 +65,7 @@ impl CacheType for SpotAnimTypeRaw {
             hillskew: 0,
             #[cfg(since_530)]
             hillskew_param: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             obey_extra_seq_settings: false,
             recol_s: None,
             recol_d: None,
@@ -97,25 +97,25 @@ impl CacheType for SpotAnimTypeRaw {
                 self.hillskew = 3;
                 self.hillskew_param = Some(8224);
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             10 => self.obey_extra_seq_settings = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             11 => self.hillskew = 1,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             12 => self.hillskew = 4,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             13 => self.hillskew = 5,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             14 => {
                 self.hillskew = 2;
                 self.hillskew_param = Some((buf.g1() as i32) << 8);
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             15 => {
                 self.hillskew = 3;
                 self.hillskew_param = Some(buf.g2() as i32);
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             16 => {
                 self.hillskew = 3;
                 let param = buf.g4s();

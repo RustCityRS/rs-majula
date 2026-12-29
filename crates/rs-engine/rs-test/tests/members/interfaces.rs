@@ -127,9 +127,9 @@ fn a_returning_login_opens_the_gameframe(engine: &mut Engine) {
 /// refused and run stays as it was.
 fn a_button_on_a_closed_interface_does_nothing(engine: &mut Engine) {
     let mut client = fresh(engine, "iface_button");
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let orb = com("topstat_run:button");
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let orb = com("topstat_run:run_background");
     button1(&mut client, orb);
     engine.tick();

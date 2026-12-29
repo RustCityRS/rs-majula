@@ -1,0 +1,70 @@
+// The penguin greeting: three emotes in order, from the interface peng_emote (C: 223) that
+// replaces the emotes tab while it is asked for.
+// 2011's: W: "Perform the first emote", "Perform the second emote", "Perform the third emote"; C:
+// varbits peng_emote_1/2/3 (4 bits each: the code), peng_emote_check (how many are right),
+// peng_doing_greeting, peng_emote_chat (greeting done; talk allowed). The eight components are
+// numbered 1-8: shiver, spin, clap, bow, cheer, wave, preen, flap.
+// No source found: that the code is random per player (it is a stored 3-emote code, so it differs
+// by player); what a wrong emote does (the count starts again).
+
+// Starts the greeting for the next talk: picks the code once.
+[proc,cold_war_start_greeting]
+if (%peng_emote_1 = 0) {
+    %peng_emote_1 = add(random(8), 1);
+    %peng_emote_2 = add(random(8), 1);
+    %peng_emote_3 = add(random(8), 1);
+}
+%peng_doing_greeting = 1;
+%peng_emote_check = 0;
+if_settab(peng_emote, ^tab_emotes);
+
+// Whether the greeting is done; if not, starts it. Cleared when the talk ends.
+[proc,cold_war_greeted]()(boolean)
+if (%peng_emote_chat = 1) {
+    return(true);
+}
+~cold_war_start_greeting;
+return(false);
+
+[proc,cold_war_emote](int $emote, seq $seq)
+anim($seq, 0);
+if (%peng_doing_greeting ! 1) {
+    return;
+}
+def_int $want = 0;
+if (%peng_emote_check = 0) {
+    $want = %peng_emote_1;
+} else if (%peng_emote_check = 1) {
+    $want = %peng_emote_2;
+} else {
+    $want = %peng_emote_3;
+}
+if ($want ! $emote) {
+    %peng_emote_check = 0;
+    return;
+}
+%peng_emote_check = add(%peng_emote_check, 1);
+if (%peng_emote_check = 1) {
+    // 2011's: W.
+    ~chatplayer("<p,neutral>*Whew, that was right. Two more moves to do. If I get those right, he should speak to me.*");
+} else if (%peng_emote_check = 2) {
+    ~chatplayer("<p,neutral>*I just need to do one more move and I'll have gotten the greeting right.*");
+} else {
+    %peng_emote_check = 0;
+    %peng_doing_greeting = 0;
+    %peng_emote_chat = 1;
+    if_settab(emotes, ^tab_emotes);
+}
+
+[if_button,peng_emote:peng_emote_shiver] ~cold_war_emote(1, peng_emote_shiver);
+[if_button,peng_emote:peng_emote_spin] ~cold_war_emote(2, peng_emote_spin);
+[if_button,peng_emote:peng_emote_clap] ~cold_war_emote(3, peng_emote_clap);
+[if_button,peng_emote:peng_emote_bow] ~cold_war_emote(4, peng_emote_bow);
+[if_button,peng_emote:peng_emote_cheer] ~cold_war_emote(5, peng_emote_cheer);
+[if_button,peng_emote:peng_emote_wave] ~cold_war_emote(6, peng_emote_wave);
+[if_button,peng_emote:peng_emote_preen] ~cold_war_emote(7, peng_emote_preen);
+[if_button,peng_emote:peng_emote_flap] ~cold_war_emote(8, peng_emote_flap);
+
+// A talk is over: the greeting is spent.
+[proc,cold_war_greeting_spent]
+%peng_emote_chat = 0;

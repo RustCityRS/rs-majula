@@ -3,12 +3,13 @@
 //! flower patch `farming_flower_patch_1`. The player ops the patch as the
 //! client does (OPLOC1 rake, OPLOC2 inspect, OPLOCT an item on the patch).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_ver::TypeId;
@@ -228,6 +229,28 @@ fn the_weeds_grow_back_one_stage_every_five_minutes() {
             op(engine, &mut client, 2, ALLOTMENT, 6);
             assert_eq!(patch(engine, &client, ALLOTMENT), left);
         }
+    });
+}
+
+/// The player's own timer brings them back too, with no op on the patch.
+#[test]
+fn the_weeds_grow_back_while_the_player_stands_by() {
+    case(|engine| {
+        let mut client = farmer(engine, "raker", ALLOTMENT, &["rake"]);
+        op(engine, &mut client, 1, ALLOTMENT, 30);
+        assert_eq!(patch(engine, &client, ALLOTMENT), 3);
+        let clock = varp(engine, "farming_growth_cycle");
+        let now = var(engine, &client, "farming_growth_cycle");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(clock.g2(), VarValue::Int(now - 5));
+        for _ in 0..11 {
+            client.send(ClientProt::NoTimeout, &[]);
+            run(engine, &mut client, 10);
+        }
+        assert_eq!(patch(engine, &client, ALLOTMENT), 0);
     });
 }
 
