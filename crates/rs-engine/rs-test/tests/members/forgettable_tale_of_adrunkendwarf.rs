@@ -534,7 +534,7 @@ fn the_three_drinking_buddies_give_seeds_two_to_four() {
         let t = talk(
             engine,
             &mut client,
-            "dwarf_city_drunken_dwarf",
+            DWARF,
             &["I need to know about the Red Axe..."],
         );
         says(&t, &["Not yet, no. I need to grow my seeds into hops first."]);
