@@ -623,6 +623,20 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             trace.join("; ")
         );
 
+        // The key is used from the north of the gate: walk back the way the search came.
+        for (x, z) in chests[..=reached].iter().rev().copied() {
+            for _ in 0..4 {
+                let at = level_position(engine, &client);
+                if at.0.abs_diff(x) <= 2 && at.2.abs_diff(z) <= 2 {
+                    break;
+                }
+                heal(engine, &client);
+                for loc in ["qip_obs_keep_chest_closed", "qip_obs_keep_chest_open"] {
+                    click_loc(engine, &mut client, loc, (x, z));
+                }
+            }
+        }
+        // He dozes off again after a while: prod him on arriving.
         heal(engine, &client);
         let asleep = engine
             .cache
@@ -641,19 +655,6 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
                 break;
             }
             talk_npc(engine, &mut client, "qip_obs_goblin_guard", &[]);
-        }
-        // The key is used from the north of the gate: walk back the way the search came.
-        for (x, z) in chests[..=reached].iter().rev().copied() {
-            for _ in 0..4 {
-                let at = level_position(engine, &client);
-                if at.0.abs_diff(x) <= 2 && at.2.abs_diff(z) <= 2 {
-                    break;
-                }
-                heal(engine, &client);
-                for loc in ["qip_obs_keep_chest_closed", "qip_obs_keep_chest_open"] {
-                    click_loc(engine, &mut client, loc, (x, z));
-                }
-            }
         }
         let (slot, key) = slot_of(engine, &client, "keep_key");
         let gate = engine
