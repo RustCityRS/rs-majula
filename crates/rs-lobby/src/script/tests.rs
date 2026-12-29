@@ -23,8 +23,8 @@ use rs_vm::ScriptError;
 use rs_vm::engine::ScriptVars;
 use rs_vm::trigger::ServerTriggerType;
 use runec::opcodes::{
-    CONSOLE, ERROR, IF_OPENOVERLAY, IF_SETCOLOUR, IF_SETEVENTS, IF_SETRESUMEBUTTONS, IF_SETTAB,
-    P_LOGOUT, PUSH_VARC_INT,
+    BRANCH_NOT_CONSTANT, CONSOLE, ERROR, IF_OPENOVERLAY, IF_SETCOLOUR, IF_SETEVENTS,
+    IF_SETRESUMEBUTTONS, IF_SETTAB, P_LOGOUT, PUSH_CONSTANT_INT_PAIR, PUSH_VARC_INT, SET_INT_LOCAL,
 };
 use runec::project::{Options, Project, Target};
 use runec::sources::{Scope, Visibility};
@@ -219,8 +219,16 @@ fn unset_varcs_read_their_types_default() {
 #[test]
 fn compiled_login_calls_lobby_proc_and_sends_rgb15() {
     let assets = assets(
-        "[login,_]\n~paint(65553);\n[proc,paint](int $com)\nif_setcolour($com, 16711680);\nif_setresumebuttons(65553, 2, 3, 4, 5);",
+        "[login,_]\n~paint(65553);\n\
+         [proc,paint](int $com)\n\
+         def_int $colour = 16711680;\n\
+         if ($com = 65553) { if_setcolour($com, $colour); }\n\
+         if_setresumebuttons(65553, 2, 3, 4, 5);",
     );
+    let paint = assets.scripts.get_by_name("[proc,paint]").unwrap();
+    for opcode in [SET_INT_LOCAL, BRANCH_NOT_CONSTANT, PUSH_CONSTANT_INT_PAIR] {
+        assert!(paint.opcodes.contains(&opcode), "{opcode}");
+    }
     let vm = LobbyVm::new(&assets);
     let mut conn = connection();
     let mut player = lobby_player(conn.handle, 1);
