@@ -942,7 +942,11 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
             "viking_vase_lid",
         );
     }
-    up(engine, client);
+    // The trapdoor lands in the other half of the house; its own ladder leads back up.
+    beside(engine, client, (2636, 3663));
+    op(engine, client, 1, "viking_seer_down_ladder", (2636, 3663));
+    settle(engine, client, 4);
+    assert_eq!(here(engine, client).1, 2, "upstairs again");
     combine(engine, client, "viking_bucket_4", "viking_airtight_vase");
     combine(
         engine,
