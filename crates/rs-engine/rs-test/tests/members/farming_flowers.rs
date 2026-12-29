@@ -9,7 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
-use rs_test::{runner, server};
+use rs_test::runner;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -167,7 +167,12 @@ fn op(engine: &mut Engine, client: &mut HarnessClient, op: u8, at: Patch, ticks:
 fn use_on(engine: &mut Engine, client: &mut HarnessClient, item: &str, at: Patch) {
     let id = loc(engine, at.0);
     let item = obj(engine, item);
-    client.op_loc_t(at.1.0, at.1.1, id, BACKPACK, 0, item);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let items = &engine.harness_player(client.pid).unwrap().invs[&inv];
+    let slot = (0..28)
+        .find(|&slot| items.get(slot).is_some_and(|i| i.obj == item))
+        .expect("the item is held");
+    client.op_loc_t(at.1.0, at.1.1, id, BACKPACK, slot, item);
     run(engine, client, 12);
 }
 
@@ -332,19 +337,9 @@ fn a_scarecrow_is_made_from_a_hay_sack() {
 #[test]
 fn a_haystack_fills_a_sack() {
     case(|engine| {
-        let ids: Vec<TypeId> = ["haystack", "haystack2", "haystack3", "haybail", "hay_bale"]
-            .iter()
-            .map(|n| loc(engine, n))
-            .collect();
-        let (x, z, id) = (3150..3300u16)
-            .flat_map(|x| (3230..3330u16).map(move |z| (x, z)))
-            .find_map(|(x, z)| {
-                ids.iter()
-                    .find(|&&id| engine.zones.find_loc(x, 0, z, id).is_some())
-                    .map(|&id| (x, z, id))
-            })
-            .expect("a haystack near Lumbridge");
-        let stack: Patch = ("haystack", (x, z), (x - 1, z), "");
+        // A hay bale south of Falador (l47_51.jm2, 0 6 32).
+        let (x, z, id) = (3014, 3296, loc(engine, "hay_bale"));
+        let stack: Patch = ("hay_bale", (x, z), (x - 1, z), "");
         let mut client = farmer(engine, "stuffer", stack, 0, &[("sack_empty", 1)]);
         let sack = obj(engine, "sack_empty");
         client.op_loc_t(x, z, id, BACKPACK, 0, sack);
@@ -369,7 +364,9 @@ fn a_scarecrow_is_placed_raked_round_and_taken_back() {
         assert_eq!(held(engine, &client, "scarecrow_complete"), 0);
         tick_flowers(engine, &mut client, 5);
         assert_eq!(patch(engine, &client, FLOWERS), SCARECROW - 3);
-        op(engine, &mut client, 1, FLOWERS, 30);
+        for _ in 0..3 {
+            use_on(engine, &mut client, "rake", FLOWERS);
+        }
         assert_eq!(patch(engine, &client, FLOWERS), SCARECROW);
         use_on(engine, &mut client, "spade", FLOWERS);
         assert_eq!(patch(engine, &client, FLOWERS), WEEDED);
