@@ -201,6 +201,10 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 fn tick(engine: &mut Engine, client: &mut HarnessClient) {
     client.send(ClientProt::NoTimeout, &[]);
     engine.tick();
+    assert!(
+        engine.harness_player(client.pid).is_some(),
+        "the player was logged out"
+    );
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
@@ -329,6 +333,7 @@ fn click_loc(
     loc: &str,
     (x, z): (u16, u16),
 ) {
+    println!("op{op} {loc} ({x}, {z}) from {:?}", at(engine, client));
     let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
     if op == 1 {
@@ -508,6 +513,7 @@ fn speak(
 ) -> Conversation {
     let mut last = Conversation::default();
     for attempt in 0..3 {
+        println!("speak {npc} from {:?}", at(engine, client));
         let (px, pz, level) = at(engine, client);
         let (nid, ..) = npcs(engine, npc)
             .into_iter()
