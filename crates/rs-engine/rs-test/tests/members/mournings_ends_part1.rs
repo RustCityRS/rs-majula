@@ -303,3 +303,201 @@ fn eluned_takes_the_player_to_arianwyn() {
         no_errors(engine);
     });
 }
+
+const OVERPASS: (u16, u16) = (2376, 3334);
+const BASKET: (u16, u16) = (2912, 3418);
+const DISGUISE: [&str; 7] = [
+    "gasmask",
+    "mourning_bloody_mourner_top",
+    "mourning_ripped_mourner_legs",
+    "mourning_mourner_gloves",
+    "mourning_mourner_boots",
+    "mourning_mourner_cloak",
+    "mourning_mourner_message",
+];
+
+/// Teleports to the first walkable tile orthogonal to (x, z).
+fn beside(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    let at = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+        .into_iter()
+        .find(|&(a, b)| walkable(a, level, b))
+        .unwrap_or_else(|| panic!("a free tile beside ({x}, {z})"));
+    tele(engine, client, at, level);
+}
+
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
+    let (nid, x, z, level) = *npcs(engine, name)
+        .first()
+        .unwrap_or_else(|| panic!("{name} is spawned"));
+    beside(engine, client, (x, z), level);
+    client.op_npc(1, nid);
+    shown(engine, client, choices)
+}
+
+/// Uses one carried item on another.
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    from: &str,
+    to: &str,
+) -> Conversation {
+    let (from_slot, to_slot) = (
+        slot_of(engine, client, from) as u16,
+        slot_of(engine, client, to) as u16,
+    );
+    let (from, to) = (id(engine, "obj", from), id(engine, "obj", to));
+    client.if_button_t(BACKPACK, from_slot, from, BACKPACK, to_slot, to);
+    shown(engine, client, &[])
+}
+
+/// Of obj `name` on the floor within 10 tiles of (x, z), level 0.
+fn on_floor(engine: &Engine, (x, z): (u16, u16), name: &str) -> u32 {
+    let o = id(engine, "obj", name);
+    let mut count = 0;
+    for tx in x - 10..=x + 10 {
+        for tz in z - 10..=z + 10 {
+            let Some(zone) = engine.zones.zone(tx, 0, tz) else {
+                continue;
+            };
+            for obj in zone
+                .objs
+                .iter()
+                .filter(|ob| ob.is_at(tx, tz) && ob.id() == o)
+            {
+                count += obj.count();
+            }
+        }
+    }
+    count
+}
+
+fn messaged(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "{line:?} in chat {:?} ({:?})",
+        t.messages,
+        t.texts
+    );
+}
+
+#[test]
+fn the_player_gets_the_mourner_disguise() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("mourning2").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        set_var(engine, client, "varplayer_517", 2);
+        {
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            for level in player.stats.levels.iter_mut() {
+                *level = 99;
+            }
+            for level in player.stats.base_levels.iter_mut() {
+                *level = 99;
+            }
+            for xp in player.stats.xp.iter_mut() {
+                *xp = 130_344_310;
+            }
+            rs_test::life::set(player, 990);
+        }
+
+        // A mourner by the overpass drains whoever fights it and carries the disguise.
+        rs_test::world::calm(engine, OVERPASS.0, OVERPASS.1, 16);
+        let (nid, x, z, level) = npcs(engine, "mourner_2349")
+            .into_iter()
+            .find(|&(_, x, z, _)| x.abs_diff(OVERPASS.0) + z.abs_diff(OVERPASS.1) <= 12)
+            .expect("an Arandar mourner");
+        beside(engine, client, (x, z), level);
+        client.op_npc(2, nid);
+        let mut drained = false;
+        let mut dropped = false;
+        for _ in 0..1000 {
+            engine.tick();
+            client.send(ClientProt::NoTimeout, &[]);
+            client.packets();
+            let player = engine.harness_player(client.pid).unwrap();
+            if !drained && player.stats.levels[0] <= 20 {
+                // attack, defence, strength, hitpoints, ranged, prayer, magic
+                for stat in 0..7 {
+                    assert_eq!(player.stats.levels[stat], 20, "stat {stat}");
+                }
+                assert!(rs_test::life::of(player) <= 200);
+                drained = true;
+            }
+            if on_floor(engine, (x, z), "gasmask") > 0 {
+                dropped = true;
+                break;
+            }
+        }
+        assert!(drained, "the potion drains the player");
+        assert!(dropped, "the mourner dies and drops the gas mask");
+        for name in DISGUISE {
+            assert_eq!(on_floor(engine, (x, z), name), 1, "{name}");
+        }
+        settle(engine, client, 10);
+
+        // The inventory the rest of the step starts with (life topped up to walk away).
+        for (slot, name) in DISGUISE.into_iter().enumerate() {
+            give(engine, client, slot as u16, name, 1);
+        }
+
+        // Tegid, his soap, and the bloody top.
+        let t = talk(engine, client, "eadgar_druid_washing", &[]);
+        says(&t, "laundry");
+        says(&t, "secret recipe");
+        beside(engine, client, BASKET, 0);
+        let here = coord(engine, client);
+        assert!(here.0.abs_diff(BASKET.0) + here.1.abs_diff(BASKET.1) == 1);
+        op_loc(engine, client, 1, "eadgar_laundry_basket", BASKET, &["Steal the soap."]);
+        assert_eq!(held(engine, client, "mourning_soap"), 1);
+
+        let t = use_on(engine, client, "mourning_soap", "mourning_bloody_mourner_top");
+        messaged(&t, "The dry soap has no effect.");
+        give(engine, client, 10, "bucket_water", 1);
+        let t = use_on(engine, client, "bucket_water", "mourning_bloody_mourner_top");
+        messaged(&t, "Just wetting the top will not remove the bloodstains.");
+        use_on(engine, client, "mourning_soap", "mourning_bloody_mourner_top");
+        assert_eq!(held(engine, client, "mourning_mourner_top"), 1);
+        assert_eq!(held(engine, client, "mourning_bloody_mourner_top"), 0);
+        assert_eq!(held(engine, client, "bucket_empty"), 1);
+        assert_eq!(held(engine, client, "mourning_soap"), 1);
+
+        // Oronwen mends the trousers for two sheets of silk and some bear fur.
+        let t = talk(engine, client, "oronwen", &["Do you mend clothes?"]);
+        says(&t, "some bear fur");
+        assert_eq!(held(engine, client, "mourning_ripped_mourner_legs"), 0);
+        give(engine, client, 11, "silk", 1);
+        give(engine, client, 12, "silk", 1);
+        give(engine, client, 13, "fur", 1);
+        let ask = "What do you need to mend my trousers?";
+        let t = talk(engine, client, "oronwen", &[ask]);
+        says(&t, "I have all I need");
+        assert_eq!(held(engine, client, "silk"), 0);
+        assert_eq!(held(engine, client, "fur"), 0);
+        talk(engine, client, "oronwen", &["I have all I need to mend my trousers."]);
+        let t = talk(
+            engine,
+            client,
+            "oronwen",
+            &["How are you doing with my trousers?"],
+        );
+        says(&t, "They will be done soon.");
+        for _ in 0..120 {
+            engine.tick();
+            client.send(ClientProt::NoTimeout, &[]);
+            client.packets();
+        }
+        let t = talk(engine, client, "oronwen", &[]);
+        says(&t, "trousers ready");
+        assert_eq!(held(engine, client, "mourning_mourner_legs"), 1);
+        no_errors(engine);
+    });
+}
