@@ -27,6 +27,47 @@ if (%tol_prog = ^tol_outfit) {
     ~chatnpc("<p,neutral>Tough.");
     return;
 }
+if (%tol_prog = ^tol_entered & %tol_pres_prog = 2 & %tol_pipe_prog = 2 & %tol_cage_prog = 2) {
+    @tol_effigy_report;
+}
+if (%tol_prog = ^tol_created) {
+    ~chatplayer("<p,neutral>Effigy!");
+    ~chatnpc("<p,neutral>I know, I know. This is a truly dangerous creation, of all proportions.");
+    ~chatplayer("<p,neutral>I hope you learn from this.");
+    ~chatnpc("<p,neutral>I will. I will. Next time we'll use a stronger cage.");
+    ~chatplayer("<p,neutral>What?");
+    ~chatnpc("<p,neutral>A bad joke.");
+    ~chatplayer("<p,neutral>I'll just ignore that.");
+    ~chatplayer("<p,neutral>So, what about that Homunculus up there? You can't just leave it.");
+    ~chatnpc("<p,neutral>Maybe you could go have a talk with it?");
+    ~chatplayer("<p,neutral>Why me? You created it!");
+    ~chatnpc("<p,neutral>Pleeeaaase.");
+    ~chatplayer("<p,neutral>No.");
+    ~chatnpc("<p,neutral>Pretty please with a cherry on top?");
+    ~chatplayer("<p,neutral>No way!");
+    ~chatnpc("<p,neutral>I'll make sure you're compensated. You won't be forgotten for this!");
+    ~chatplayer("<p,neutral>Why do I get the feeling I'm doomed to go face that creature on my own?");
+    ~chatnpc("<p,neutral>Good lad! I knew you would help us!");
+    ~chatplayer("<p,neutral>Oh well. My mum did always tell me that experience teaches fools.");
+    %tol_pipe_work1 = 0;
+    %tol_prog = ^tol_asked;
+    return;
+}
+if (%tol_prog = ^tol_asked) {
+    ~chatplayer("<p,neutral>Hi, Effigy.");
+    ~chatnpc("<p,neutral>Have you spoken to our wondrously fabulous creation yet?");
+    ~chatplayer("<p,neutral>I haven't spoken to it at all. Give me a chance. And please stop your overuse of adjectives.");
+    ~chatnpc("<p,neutral>What a hideously, unforgiveable and insensitive combination of dialogue to supply to a friend!");
+    ~chatplayer("<p,neutral>I swear you'll get a knuckle sandwich sometime soon if you don't shut up.");
+    ~chatnpc("<p,neutral>Charming.");
+    return;
+}
+if (%tol_prog = ^tol_mind_fixed) {
+    @tol_effigy_scared;
+}
+if (%tol_prog >= ^tol_machines_reported) {
+    return;
+}
 ~chatplayer("<p,neutral>Guess what!");
 ~chatnpc("<p,neutral>What?");
 ~chatplayer("<p,neutral>I'm a fully-fledged builder!");
@@ -114,6 +155,33 @@ if (%tol_prog = ^tol_outfit) {
     ~chatplayer("<p,neutral>Interesting.");
     return;
 }
+if (%tol_prog = ^tol_created) {
+    ~chatplayer("<p,neutral>I can't believe what you guys have done.");
+    ~chatnpc("<p,neutral>Marvellous.");
+    ~chatplayer("<p,neutral>No. Scary!");
+    ~chatnpc("<p,neutral>That too.");
+    return;
+}
+if (%tol_prog = ^tol_asked) {
+    ~chatplayer("<p,neutral>I'm off to talk to the Homunculus.");
+    ~chatnpc("<p,neutral>Rather you than me. Can't say you look like you'll make it out alive.");
+    ~chatplayer("<p,neutral>Thanks for the support. How about saying something encouraging.");
+    ~chatnpc("<p,neutral>Like?");
+    ~chatplayer("<p,neutral>I don't know. How about 'You can do it!' or 'That Homunculus is in for a surprise'.");
+    ~chatnpc("<p,neutral>So, you want me to lie?");
+    ~chatplayer("<p,neutral>Forget it.");
+    return;
+}
+if (%tol_prog = ^tol_mind_fixed | %tol_prog = ^tol_scared) {
+    ~chatplayer("<p,neutral>Well, I've sat down and had a good chat with the Homunculus.");
+    ~chatnpc("<p,neutral>And?");
+    ~chatplayer("<p,neutral>You'll soon find out!");
+    ~chatnpc("<p,neutral>Huh?");
+    return;
+}
+if (%tol_prog >= ^tol_machines_reported) {
+    return;
+}
 ~chatplayer("<p,neutral>I'm a builder!");
 ~chatnpc("<p,neutral>I question why you are so pleased about this.");
 ~chatplayer("<p,neutral>Well, I think it's a positive step in my career as a courageous adventurer.");
@@ -147,6 +215,34 @@ if (%tol_prog = ^tol_outfit) {
     ~chatnpc("<p,neutral>Yes, if by interesting you mean lazy, slow and worthless.");
     ~chatplayer("<p,neutral>My skills tell me you're not the best of friends.");
     ~chatnpc("<p,neutral>Bingo.");
+    return;
+}
+if (%tol_prog = ^tol_created) {
+    ~chatplayer("<p,neutral>That is one very sad creature.");
+    ~chatnpc("<p,neutral>It'll be alright; it just needs a pat on the back.");
+    ~chatplayer("<p,neutral>Why am I suddenly glad that you're not responsible for sorting out this mess?");
+    return;
+}
+if (%tol_prog = ^tol_asked) {
+    ~chatplayer("<p,neutral>Okay, I'm going to go chat with the Homunculus.");
+    ~chatnpc("<p,neutral>Very good.");
+    ~chatnpc("<p,neutral>Could you do us a favour?");
+    ~chatplayer("<p,neutral>I probably have enough on my plate, but go ahead; what?");
+    ~chatnpc("<p,neutral>Could you ask it a question?");
+    ~chatplayer("<p,neutral>Which is?");
+    ~chatnpc("<p,neutral>Does it have any spare cash?");
+    ~chatplayer("<p,neutral>Let me think how I can phrase this...");
+    ~chatplayer("<p,neutral>No.");
+    ~chatnpc("<p,neutral>Oh.");
+    return;
+}
+if (%tol_prog = ^tol_mind_fixed | %tol_prog = ^tol_scared) {
+    ~chatplayer("<p,neutral>The Homunculus is a bit better off now.");
+    ~chatnpc("<p,neutral>Excellent. So we can go back in.");
+    ~chatplayer("<p,neutral>Not just yet.");
+    return;
+}
+if (%tol_prog >= ^tol_machines_reported) {
     return;
 }
 ~chatplayer("<p,neutral>Hi. Sorry, but why do they call you 'Currency'?");

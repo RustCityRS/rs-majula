@@ -1,0 +1,60 @@
+// The alchemists scared off, the trapdoor and the basement below. Lines are the wiki transcript
+// (revision 37098200). Arrival tiles and the scroll model's zoom are unsourced.
+
+[label,tol_effigy_scared]
+%tol_homonc_pres = 1;
+~chatplayer("<p,neutral>Effigy, I need a word with you.");
+~chatnpc("<p,neutral>You've killed it?");
+~chatplayer("<p,neutral>Not quite...");
+~chatnpc_specific("Homunculus", tol_homonculus_nocage, "<p,neutral>Boo.");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>Oh no, look!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Arrghhh! Have mercy!");
+~chatnpc("<p,neutral>You set it free. Oh, please don't hurt me!");
+~chatnpc_specific("Homunculus", tol_homonculus_nocage, "<p,neutral>Hahaha.");
+~chatnpc_specific("Homunculus", tol_homonculus_nocage, "<p,neutral>Me not hurt. Now tell. What you plans? What you do with me?");
+~chatnpc("<p,neutral>Please, we just wanted to experiment. We wanted to create life. There's a dungeon under the tower. Long ago we found a strange source of energy that we believe was left behind by the great Guthix. He used to create life with such ease. We realised we should be able to use this powerful substance, but we needed to bring together our magic along with the logical construction of the builders. It seemed through our experiments that even magic needs a certain level of rules and laws to work.");
+~chatnpc_specific("Homunculus", tol_homonculus_nocage, "<p,neutral>Bad play with. Naughty men. Go! Go, never return!");
+~chatnpc("<p,neutral>Right away, right away!");
+~chatnpc_specific("Homunculus", tol_homonculus_nocage, "<p,neutral>Me look dungeon, <displayname>. Please meet there.");
+%tol_prog = ^tol_scared;
+%tol_homonc_pres = 0;
+
+[oploc1,tol_trapdoor_multi]
+if (%tol_prog < ^tol_scared) {
+    ~mesbox("It seems to be locked.");
+    return;
+}
+if (%tol_trapdoor_open = 0) {
+    %tol_trapdoor_open = 1;
+    return;
+}
+~climb_ladder(0_47_68_30_24, false);
+
+[oploc2,tol_trapdoor_multi]
+%tol_trapdoor_open = 0;
+
+[opnpc1,tol_homonculus_nocage]
+if (%tol_prog < ^tol_scared) {
+    return;
+}
+if (%tol_prog >= ^tol_complete) {
+    ~chatplayer("<p,neutral>Hi there, you mentioned something about creating monsters...?");
+    ~chatnpc("<p,neutral>Good! I gain know from alchemists and builders. Me make beings.");
+    ~chatplayer("<p,neutral>Interesting. Tell me if I'm right. By the alchemists and builders creating you, you have inherited their combined knowledge in much the same way that a child might inherit the looks of their parents.");
+    ~chatnpc("<p,neutral>Yes, you right!");
+    ~chatplayer("<p,neutral>So what do you need me to do?");
+    ~chatnpc("<p,neutral>Inspect symbol of life altars around dungeon. You see item give. Use item on altar. Activate altar to create, you fight.");
+    ~chatplayer("<p,neutral>Okay. Sounds like a challenge.");
+    return;
+}
+~chatplayer("<p,neutral>This place is bizarre!");
+~chatnpc("<p,neutral>Me do know. Pleased you rescue.");
+~chatplayer("<p,neutral>My pleasure. So what is this place?");
+~chatnpc("<p,neutral>They use essence of Guthix power. Create tower pump this from ground. Make me with godly power. Dangerous.");
+~chatplayer("<p,neutral>Oh dear, but you're okay now. You have this place to reside in.");
+~chatnpc("<p,neutral>Thrank you. For reward you speak me, I makes monsters.");
+%tol_prog = ^tol_complete;
+stat_advance(construction, 10000);
+stat_advance(crafting, 5000);
+stat_advance(thieving, 5000);
+~send_quest_complete2(^questlist_tol, tol_player_construction_shirt, 250, ^tol_questpoints, "You have completed Tower of Life!", "1000 Construction XP|500 Crafting XP, 500 Thieving XP|and access to Creature|Creation!");

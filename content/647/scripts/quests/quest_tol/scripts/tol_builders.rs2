@@ -37,6 +37,33 @@ if (%tol_prog = ^tol_started) {
 if (%tol_prog = ^tol_outfit) {
     @tol_bonafido_test;
 }
+if (%tol_prog = ^tol_machines_reported) {
+    ~chatplayer("<p,neutral>I'm really getting annoyed with those alchemists.");
+    ~chatnpc("<p,neutral>Why?");
+    ~chatplayer("<p,neutral>Well, I completed the tower and I still have no idea what it does, and then as soon as I tell Effigy of my hard work, he doesn't say one word of thanks and legs it off into the tower!");
+    ~chatnpc("<p,neutral>Well, I'll be a rabbit in da eyes of a fox! Best ya chase after 'im then and get us our dosh! Don't you do a runner, now!");
+    ~chatplayer("<p,neutral>Don't worry, I'm not about to let Effigy get away with treating us builders like this!");
+    return;
+}
+if (%tol_prog = ^tol_created | %tol_prog = ^tol_asked) {
+    ~chatplayer("<p,neutral>You won't BELIEVE what I just saw!");
+    ~chatnpc("<p,neutral>What? What?");
+    ~chatplayer("<p,neutral>That tower is... a tower of life! I just witnessed with my very own eyes the creation of an homunculus!");
+    ~chatnpc("<p,neutral>A homanque-what?");
+    ~chatplayer("<p,neutral>Homunculus! They have found a way of creating life itself, but the creature they have made is not a happy being.");
+    ~chatnpc("<p,neutral>And our money?");
+    ~chatplayer("<p,neutral>Are you listening at all? This creature is very dangerous, it needs to be stopped! And fast!");
+    ~chatnpc("<p,neutral>I'm glad you've got the money sorted.");
+    return;
+}
+if (%tol_prog >= ^tol_mind_fixed) {
+    ~chatplayer("<p,neutral>Hi, Bonafido.");
+    ~chatnpc("<p,neutral>Hi. How's the tower?");
+    ~chatplayer("<p,neutral>Finished, really.");
+    ~chatnpc("<p,neutral>Looks like we're out of a job then.");
+    ~chatplayer("<p,neutral>Oh, I wouldn't worry about it. There are frequently new buildings required around Gielinor. I'm sure your services will be called upon again.");
+    return;
+}
 ~chatplayer("<p,neutral>Hi again Bonafido.");
 ~chatnpc("<p,neutral>Hi, '<displayname> the Builder'! Been into the tower yet?");
 ~chatplayer("<p,neutral>Not yet, I'll go when I'm ready. I'm taking my time, may have a quick cup of tea first.");

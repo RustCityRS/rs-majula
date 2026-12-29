@@ -1,0 +1,184 @@
+// The Homunculus's mind (interface 508): the arrow starts in the middle of its fifteen places; a
+// magic answer moves it left, a logic answer right, until it reaches an end. Lines are the wiki
+// transcript (revision 37098200), which answer is which the "Tower of Life" wiki page's table.
+// The camera tiles are unsourced. %tol_pipe_work1 (saved, and unused once the pipes are built)
+// keeps whether the Homunculus has been spoken to.
+
+[opnpc1,tol_homonculus_multi]
+if (%tol_prog = ^tol_mind_fixed | %tol_prog = ^tol_scared) {
+    ~chatplayer("<p,neutral>How are you?");
+    ~chatnpc("<p,neutral>Better. You been mine angel. I now have the understanding I need.");
+    ~chatplayer("<p,neutral>My pleasure.");
+    ~chatnpc("<p,neutral>Please, alchemists you speak, me appear to surprise.");
+    ~chatplayer("<p,neutral>I'm not sure I understand, but okay, I will go have a word with them.");
+    ~chatnpc("<p,neutral>Thank you.");
+    return;
+}
+if (%tol_prog ! ^tol_asked) {
+    return;
+}
+if (%tol_pipe_work1 = 0) {
+    %tol_pipe_work1 = 1;
+    ~chatplayer("<p,neutral>Hello?");
+    ~chatnpc("<p,neutral>Leeet mwwe free. Argyyghh.");
+    ~chatplayer("<p,neutral>It's okay, I'm here to help you.");
+    ~chatnpc("<p,neutral>Lieees. Grahhh");
+    ~chatplayer("<p,neutral>No, honest. I helped the alchemists, but I had no idea what their plans involved.");
+    ~chatnpc("<p,neutral>Arggh, so alchemist create me, now I trapped for experiments. But still I confused.");
+    ~chatplayer("<p,neutral>About what?");
+    ~chatnpc("<p,neutral>Me see logic, feeeel magic. A mix of the two.");
+    ~chatplayer("<p,neutral>Hmmm. A creature created of logic and magic.");
+    ~chatplayer("<p,neutral>Don't fear. I shall fix your mind!");
+    ~chatnpc("<p,neutral>No so sure it is easy to do. No one canna 'elp. Arghhh.");
+    ~chatplayer("<p,neutral>Watch me.");
+} else {
+    ~chatplayer("<p,neutral>It's me again, Homunculus.");
+    ~chatplayer("<p,neutral>Do you remember?");
+    ~chatnpc("<p,neutral>Stranger... nooo, help meee.");
+    ~chatplayer("<p,neutral>Stay calm, let's do this.");
+}
+walktrigger(tol_mind_broken);
+cam_moveto(3_41_50_25_23, 700, 0, 100);
+cam_lookat(3_41_50_25_18, 200, 0, 100);
+~mesbox("You must now make sense of the Homunculus's mind. Force him to either follow the line of logic or the line of magic.");
+if_openoverlay(tol_homonculus_overlay);
+def_int $mind = 7;
+~tol_mind_arrow($mind);
+~chatplayer("<p,neutral>You tell me that you're confused, so ask me some questions!");
+~chatnpc("<p,neutral>Ah, please...");
+def_int $question = 0;
+while ($mind > 0 & $mind < 14) {
+    $mind = add($mind, ~tol_ask($question));
+    ~tol_mind_arrow($mind);
+    $question = modulo(add($question, 1), 14);
+}
+walktrigger(null);
+if_openoverlay(null);
+cam_reset;
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>That it! Make sense now, thank you!");
+
+if ($mind = 0) {
+    ~chatplayer("<p,neutral>I decided to root for magic.");
+} else {
+    ~chatplayer("<p,neutral>I decided to root for logic.");
+}
+%tol_prog = ^tol_mind_fixed;
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>No does matter which you chose. Me needed organise my thoughts. I see there is truth in both.");
+~chatplayer("<p,neutral>Okay.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Now we go scare alchemies - they have been wrong to do this! Although I have life, they mustn't go about this again.");
+~chatplayer("<p,neutral>Sounds like a good plan. Can you get out of that cage?");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Easy. You run down and I watching from here. I surprise right moment.");
+~chatplayer("<p,neutral>Okay.");
+
+[walktrigger,tol_mind_broken]
+cam_reset;
+if_openoverlay(null);
+
+[proc,tol_ask](int $question)(int)
+switch_int ($question) {
+    case 0 : return(~tol_question("How can I make fire appear at my fingertips?", "Get some logs and a tinderbox.", 1, "With the aid of 5 fire runes.", -1, "That's impossible! No one can do that!", 0));
+    case 1 : return(~tol_question("How do dragons breathe fire?", "Not too sure, I've never seen it happen.", 0, "With the help of the magical dragonstones!", -1, "By ignition of gas in their belly as they exhale.", 1));
+    case 2 : return(~tol_question("What do people do, day-in, day-out?", "Runecraft, enchant jewellery, perform alchemy.", -1, "Eat, sleep, nothing that exciting.", 0, "Fletching, Crafting, Smithing.", 1));
+    case 3 : return(~tol_question("What could I do with unwanted bones?", "Bury them.", 1, "I'd like to think you wouldn't be carrying bones around.", 0, "Turn them into bananas or peaches!", -1));
+    case 4 : return(~tol_question("What's the best way to travel?", "I'm not really much of a traveller, sorry.", 0, "Run, run as fast as you can.", 1, "Depends where you are headed, but teleport spells are a safe bet.", -1));
+    case 5 : return(~tol_question("I hear people whisper of potions...", "Yes, you can make magic potions to boost your skills.", -1, "People mix together ingredients in vials. The nutrients will help you.", 1, "Yes, liquid-filled vials. Big deal.", 0));
+    case 6 : return(~tol_question("How are rune stones created?", "By harnessing the power of the gods!", -1, "Never seen one personally.", 0, "Take a rune stone to an altar and use a talisman.", 1));
+    case 7 : return(~tol_question("Can people move things with the power of the mind?", "Perhaps. I've never seen it myself, though.", 0, "Yep, you can use the Telekinetic Grab spell.", -1, "Sure. Use your brain to tell someone to move it!", 1));
+    case 8 : return(~tol_question("How can I possibly exist?", "Through the power of alchemy.", -1, "It's beyond me!", 0, "It's a simple case of combining materials.", 1));
+    case 9 : return(~tol_question("Explain those flashing sparks that scared the alchemists.", "You have special powers - no surprise seeing how you were created.", -1, "Coincidence - there is a lot of loose metal around.", 1, "Yeah, they were cool! Nice one.", 0));
+    case 10 : return(~tol_question("I want to learn more - what should I study?", "Try some Mining followed by Smithing.", 1, "How about Magic and Runecrafting?", -1, "That's up to you; depends on what you find interesting.", 0));
+    case 11 : return(~tol_question("If I can reach out far enough I can grab the sun.", "Don't be silly! You'd get burnt!", 0, "Can't see why not, anything is possible.", -1, "Well the sun is not actually there, it's where it used to be!", 1));
+    case 12 : return(~tol_question("Am I a creature of magic or a creature of logic?", "Everything has a reason, even if you don't know what it is.", 1, "Probably a bit of both.", 0, "Your very existense speaks of mystical forces.", -1));
+    case 13 : return(~tol_question("Which do you believe in?", "Magic.", -1, "I'm too laid back to really care, mate.", 0, "Logic.", 1));
+}
+return(0);
+
+[proc,tol_question](string $question, string $a, int $va, string $b, int $vb, string $c, int $vc)(int)
+def_int $pick = ~p_choice3_header($a, 1, $b, 2, $c, 3, $question);
+if ($pick = 1) {
+    ~chatplayer("<p,neutral><$a>");
+    return($va);
+}
+if ($pick = 2) {
+    ~chatplayer("<p,neutral><$b>");
+    return($vb);
+}
+~chatplayer("<p,neutral><$c>");
+return($vc);
+
+[proc,tol_mind_arrow](int $n)
+if ($n ! 0) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_0, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_0, false);
+}
+if ($n ! 1) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_1, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_1, false);
+}
+if ($n ! 2) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_2, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_2, false);
+}
+if ($n ! 3) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_3, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_3, false);
+}
+if ($n ! 4) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_4, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_4, false);
+}
+if ($n ! 5) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_5, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_5, false);
+}
+if ($n ! 6) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_6, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_6, false);
+}
+if ($n ! 7) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_7, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_7, false);
+}
+if ($n ! 8) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_8, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_8, false);
+}
+if ($n ! 9) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_9, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_9, false);
+}
+if ($n ! 10) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_10, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_10, false);
+}
+if ($n ! 11) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_11, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_11, false);
+}
+if ($n ! 12) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_12, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_12, false);
+}
+if ($n ! 13) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_13, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_13, false);
+}
+if ($n ! 14) {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_14, true);
+} else {
+    if_sethide(tol_homonculus_overlay:neutral_arrow_14, false);
+}
