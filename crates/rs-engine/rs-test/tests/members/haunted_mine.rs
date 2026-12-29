@@ -137,8 +137,14 @@ fn treus_dayth_dies_and_is_gone() {
         let mut client = engine.harness_login_returning("hm_ghost").expect("login");
         settle(engine, &mut client, 10);
         let step = id(engine, "varp", "hauntedmine").g2();
-        let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
-        vars.set(step, VarValue::Int(1));
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(step, VarValue::Int(1));
+        // Attack, defence and strength, so that the blows land.
+        for skill in 0..3 {
+            player.stats.levels[skill] = 99;
+            player.stats.base_levels[skill] = 99;
+            player.stats.xp[skill] = 130_344_310;
+        }
         let (key, x, z) = npc(engine, "hauntedmine_boss_key").expect("the key");
         engine.harness_telejump(client.pid, x, 0, z - 1);
         settle(engine, &mut client, 3);
@@ -146,7 +152,7 @@ fn treus_dayth_dies_and_is_gone() {
         settle(engine, &mut client, 4);
         let (ghost, ..) = npc(engine, "hauntedmine_boss_ghost").expect("the key wakes the ghost");
 
-        let (mut box_shown, mut gone) = (false, false);
+        let (mut box_shown, mut gone, mut seen) = (false, false, Vec::new());
         for tick in 0..400 {
             life::set(
                 engine.harness_player_mut(client.pid).unwrap(),
@@ -155,19 +161,26 @@ fn treus_dayth_dies_and_is_gone() {
             if !box_shown && tick % 8 == 0 {
                 let ghost = engine.get_npc_mut(ghost).expect("alive until it dies");
                 ghost.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                ghost.npc.stats.levels[NpcStat::Defence as usize] = 1;
                 client.op_npc(2, ghost.npc.uid.nid());
             }
             client.send(ClientProt::NoTimeout, &[]);
             engine.tick();
-            box_shown |= settexts(&client.packets())
+            let packets = client.packets();
+            box_shown |= settexts(&packets)
                 .iter()
                 .any(|(_, t)| t.contains("the machinery within the room falls"));
+            seen.extend(HarnessClient::game_messages(&packets));
             gone = npc(engine, "hauntedmine_boss_ghost").is_none();
             if gone {
                 break;
             }
         }
-        assert!(gone, "the ghost goes");
+        assert!(
+            gone,
+            "the ghost goes; its box shown: {box_shown}; you {:?}; messages {seen:?}",
+            coord(engine, &client)
+        );
         assert!(box_shown, "the line is in a box");
         let vars = &engine.harness_player(client.pid).unwrap().vars;
         assert_eq!(vars.get(step).as_int(), 10, "the boss is dead");
