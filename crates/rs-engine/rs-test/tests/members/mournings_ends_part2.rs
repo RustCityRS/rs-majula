@@ -364,3 +364,241 @@ fn head_mourner_sends_the_player_to_the_dead_dig_team() {
         no_errors(engine);
     });
 }
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().set(slot, o, 1);
+}
+
+fn clear(engine: &mut Engine, client: &HarnessClient, name: &str) {
+    let slot = slot_of(engine, client, name) as u16;
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().delete_slot(slot);
+}
+
+fn level(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+/// %life_points: bits 1-15 of varp 1240.
+fn life_points(engine: &Engine, client: &HarnessClient) -> i32 {
+    (engine.harness_player(client.pid).unwrap().vars.get(1240).as_int() >> 1) & 0x7FFF
+}
+
+/// Ops `loc` from `from` and gives where the player ends up.
+fn climb(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (loc, at): (&str, (u16, u16)),
+    (from, from_level): ((u16, u16), u8),
+) -> ((u16, u16), u8) {
+    tele(engine, client, from, from_level);
+    op_loc(engine, client, 1, loc, at, &[]);
+    settle(engine, client, 6);
+    (coord(engine, client), level(engine, client))
+}
+
+fn chat(t: &Conversation, line: &str) {
+    assert!(
+        t.said(line) || t.messages.iter().any(|m| m.contains(line)),
+        "{line:?} in {:?} (chat {:?})",
+        t.texts,
+        t.messages
+    );
+}
+
+/// Talks to the summoned Eluned.
+fn eluned(engine: &mut Engine, client: &mut HarnessClient, obj: Option<&str>) -> Conversation {
+    let (nid, x, z, _) = npcs(engine, "roving_female_woodelf_temp_1")
+        .into_iter()
+        .next()
+        .expect("Eluned is summoned");
+    tele(engine, client, (x - 1, z), 0);
+    match obj {
+        None => {
+            client.op_npc(1, nid);
+        }
+        Some(obj) => {
+            let slot = slot_of(engine, client, obj);
+            let mut p = ClientPacket::new();
+            p.p2_alt2(id(engine, "obj", obj).int())
+                .p2_alt2(slot)
+                .p2_alt1(nid.int())
+                .p4_alt3(BACKPACK)
+                .p1_alt2(0);
+            client.send(ClientProt::OpNpcT, &p.finish());
+        }
+    }
+    shown(engine, client, &[])
+}
+
+#[test]
+fn temple_traversal_brings_back_a_new_crystal() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        let mut client = engine.harness_login_returning("mourning2b").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        set_var(engine, client, "varplayer_517", 8);
+        set_var(engine, client, "mourning_quest_part2", 30 | (1 << 13));
+        for (x, z) in [(1900, 4639), (1890, 4625), (1905, 4612), (1910, 4639)] {
+            rs_test::world::calm(engine, x, z, 80);
+        }
+
+        // Stairs and ladders, both ways: (loc, tile), from, to.
+        type At = ((u16, u16), u8);
+        let base = "mourning_temple_circle_stairs_base";
+        let top = "mourning_temple_circle_stairs_top";
+        let up = "mourning_temple_stairs_base";
+        let down = "mourning_temple_stairs_top";
+        let climbs: [(&str, (u16, u16), At, At); 14] = [
+            (base, (1902, 4638), ((1905, 4639), 0), ((1901, 4639), 1)),
+            (top, (1902, 4638), ((1901, 4639), 1), ((1905, 4639), 0)),
+            (base, (1887, 4638), ((1886, 4639), 0), ((1890, 4639), 1)),
+            (top, (1887, 4638), ((1890, 4639), 1), ((1886, 4639), 0)),
+            (base, (1890, 4635), ((1891, 4638), 1), ((1891, 4634), 2)),
+            (top, (1890, 4635), ((1891, 4634), 2), ((1891, 4638), 1)),
+            (base, (1890, 4641), ((1891, 4640), 1), ((1891, 4644), 2)),
+            (top, (1890, 4641), ((1891, 4644), 2), ((1891, 4640), 1)),
+            (up, (1893, 4620), ((1896, 4620), 1), ((1892, 4620), 2)),
+            (down, (1893, 4620), ((1892, 4620), 2), ((1896, 4620), 1)),
+            (up, (1893, 4658), ((1896, 4658), 1), ((1892, 4658), 2)),
+            (down, (1893, 4658), ((1892, 4658), 2), ((1896, 4658), 1)),
+            ("mourning_temple_ladder_wall", (1898, 4610), ((1898, 4611), 1), ((1898, 4612), 2)),
+            ("mourning_temple_ladder_wall_top", (1898, 4610), ((1898, 4612), 2), ((1898, 4611), 1)),
+        ];
+        for (loc, at, from, to) in climbs {
+            assert_eq!(climb(engine, client, (loc, at), from), to, "{loc} {at:?}");
+        }
+
+        // The rope down the rocks.
+        let way = ("mourning_temple_way_down", (1876, 4620));
+        give(engine, client, 1, "rope");
+        tele(engine, client, (1875, 4620), 1);
+        let t = op_loc(engine, client, 1, way.0, way.1, &["No"]);
+        chat(&t, "You need to secure a rope here before you can climb down.");
+        assert_eq!(held(engine, client, "rope"), 1);
+        let t = op_loc(engine, client, 1, way.0, way.1, &["Yes"]);
+        chat(&t, "You secure the rope to the rock.");
+        assert_eq!(held(engine, client, "rope"), 0);
+        assert_eq!(climb(engine, client, way, ((1875, 4620), 1)), ((1876, 4620), 0));
+        let rope = ("mourning_temple_way_ropemulti", (1877, 4620));
+        assert_eq!(climb(engine, client, rope, ((1876, 4620), 0)), ((1875, 4620), 1));
+
+        // The lever fills the tray, the collector hands it over once.
+        tele(engine, client, (1912, 4639), 1);
+        let collector = "mourning_temple_light_wall_collector";
+        let t = op_loc(engine, client, 1, collector, (1914, 4639), &[]);
+        chat(&t, "There is nothing in the tray.");
+        let t = op_loc(engine, client, 1, "mourning_temple_light_wall_lever", (1913, 4639), &[]);
+        chat(&t, "You pull the lever");
+        let t = op_loc(engine, client, 1, collector, (1914, 4639), &["Take all the items."]);
+        chat(&t, "You take the items from the tray.");
+        assert_eq!(held(engine, client, "mourning_mirror"), 4);
+        assert_eq!(held(engine, client, "mourning_crystal_yellow"), 1);
+        op_loc(engine, client, 1, "mourning_temple_light_wall_lever", (1913, 4639), &[]);
+        let t = op_loc(engine, client, 1, collector, (1914, 4639), &[]);
+        chat(&t, "There is nothing in the tray.");
+
+        // The south-eastern chest.
+        tele(engine, client, (1916, 4613), 1);
+        op_loc(engine, client, 1, "mourning_temple_light_parts_2_closed", (1917, 4613), &[]);
+        settle(engine, client, 3);
+        let open = "mourning_temple_light_parts_2_open";
+        let t = op_loc(engine, client, 1, open, (1917, 4613), &[]);
+        chat(&t, "You find 2 mirrors and a cyan crystal.");
+        assert_eq!(held(engine, client, "mourning_mirror"), 6);
+        assert_eq!(held(engine, client, "mourning_crystal_cyan"), 1);
+        let t = op_loc(engine, client, 1, open, (1917, 4613), &[]);
+        chat(&t, "The chest is empty.");
+
+        // The bank takes the logs and leaves the mirrors, without a line.
+        give(engine, client, 20, "logs");
+        engine.harness_telejump(client.pid, 3208, 2, 3220);
+        settle(engine, client, 2);
+        client.op_loc(2, 3208, 3221, TypeId::from_int(36786));
+        settle(engine, client, 4);
+        client.if_button(1, com("bank_v2_main:bank_inv_button"), 0xFFFF, TypeId::NULL);
+        let mut said = Vec::new();
+        for _ in 0..3 {
+            engine.tick();
+            said.extend(HarnessClient::game_messages(&client.packets()));
+        }
+        assert_eq!(held(engine, client, "logs"), 0, "{said:?}");
+        assert_eq!(held(engine, client, "mourning_mirror"), 6);
+        assert!(said.iter().all(|(_, m)| !m.contains("magical force")), "{said:?}");
+        engine.harness_close_modal(client.pid);
+        for name in ["mourning_mirror"; 6] {
+            clear(engine, client, name);
+        }
+
+        // Across the handholds; a slip drops to the floor below for 50 life points.
+        let (mut crossed, mut fell) = (false, false);
+        for _ in 0..80 {
+            set_var(engine, client, "varplayer_1240", 990 << 1);
+            tele(engine, client, (1901, 4612), 1);
+            op_loc(engine, client, 1, "mourning_temple_agility_hanging", (1902, 4612), &[]);
+            settle(engine, client, 14);
+            match (coord(engine, client), level(engine, client)) {
+                ((1911, 4612), 1) => crossed = true,
+                ((1905, 4612), 0) => {
+                    assert_eq!(life_points(engine, client), 940);
+                    fell = true;
+                }
+                other => panic!("ended at {other:?}"),
+            }
+            if crossed && fell {
+                break;
+            }
+        }
+        assert!(crossed && fell, "crossed {crossed}, fell {fell}");
+
+        // The black crystal on the roof.
+        give(engine, client, 0, "chisel");
+        tele(engine, client, (1907, 4639), 2);
+        let crystal = "mourning_temple_obsidian_crystal";
+        let t = op_loc(engine, client, 1, crystal, (1908, 4638), &["Try to chisel"]);
+        chat(&t, "You chip off one of the many blackened crystal shards that are here.");
+        assert_eq!(held(engine, client, "mourning_crystal_sample"), 1);
+        let t = op_loc(engine, client, 1, crystal, (1908, 4638), &["Try to chisel"]);
+        chat(&t, "but you have no need for them.");
+        assert_eq!(held(engine, client, "mourning_crystal_sample"), 1);
+
+        let t = arianwyn(engine, client);
+        says(&t, "Where did you get it?");
+        says(&t, "Thank you for responding to my summons Eluned.");
+        says(&t, "Alright, hand it here");
+        assert_eq!(stage(engine, client), 35);
+
+        let t = eluned(engine, client, Some("mourning_crystal_sample"));
+        chat(&t, "You hand Eluned the blackened crystal shard.");
+        says(&t, "this may take a few seconds.");
+        assert_eq!(stage(engine, client), 38);
+        assert_eq!(held(engine, client, "mourning_crystal_sample"), 0);
+
+        let t = eluned(engine, client, None);
+        says(&t, "Yes it is ready now, here.");
+        assert_eq!(stage(engine, client), 40);
+        assert_eq!(held(engine, client, "mourning_crystal_new_sample"), 1);
+        settle(engine, client, 3);
+        assert!(npcs(engine, "roving_female_woodelf_temp_1").is_empty());
+
+        let t = arianwyn(engine, client);
+        says(&t, "what am I meant to do with it?");
+
+        clear(engine, client, "mourning_crystal_new_sample");
+        let t = arianwyn(engine, client);
+        says(&t, "I need another copy of that crystal");
+        assert_eq!(held(engine, client, "mourning_crystal_new_sample"), 1);
+        assert_eq!(stage(engine, client), 40);
+
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+        no_errors(engine);
+    });
+}
