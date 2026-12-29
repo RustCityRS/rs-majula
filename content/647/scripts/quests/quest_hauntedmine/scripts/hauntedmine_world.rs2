@@ -113,7 +113,9 @@ if (npc_find(npc_coord, hauntedmine_boss_ghost, 16, 0) = true) {
     return;
 }
 if (%hauntedmine ! ^hauntedmine_boss_dead) {
-    npc_add(npc_coord, hauntedmine_boss_ghost, 500);
+    // Not on the key's crate, where no blow reaches him. STAND-IN: 289 has him appear at 0_43_69_36_42 and
+    // drift off to 0_43_69_28_44; until that scene is built he comes up beside the player.
+    npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), hauntedmine_boss_ghost, 500);
     return;
 }
 inv_add(inv, hauntedmine_reward_key, 1);
