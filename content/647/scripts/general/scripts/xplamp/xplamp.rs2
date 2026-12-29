@@ -182,6 +182,9 @@ if (%temp = ^xplamp_lamp_contact) {
 if (%temp = ^xplamp_lamp_fairy2) {
     @fairytale2_lamp_confirm($stat);
 }
+if (%temp = ^xplamp_lamp_muspah) {
+    @muspah_lamp_confirm($stat);
+}
 
 if_close;
 inv_del(inv, macro_genilamp, 1);
