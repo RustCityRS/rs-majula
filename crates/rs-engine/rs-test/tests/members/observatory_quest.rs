@@ -639,7 +639,7 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             .unwrap()
             .id;
         for _ in 0..4 {
-            client.op_loc_t(2327, 9393, gate, com("inventory:inventory"), slot, key);
+            client.op_loc_t(2327, 9393, gate, rs_test::names::BACKPACK, slot, key);
             act(engine, &mut client, &[]);
             if carried(engine, &client, "keep_key") == 0 {
                 break;
