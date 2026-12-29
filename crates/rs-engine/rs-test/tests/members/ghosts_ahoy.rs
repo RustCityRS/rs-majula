@@ -1638,6 +1638,21 @@ fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u16 {
 }
 
 /// Puts `n` separate copies of `obj` into the first free slots.
+/// Drops every one of `obj` from the backpack, as a player clearing junk does.
+fn discard(engine: &mut Engine, client: &HarnessClient, obj: &str) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    while held(engine, client, obj) > 0 {
+        let slot = slot_of(engine, client, obj);
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .delete_slot(slot);
+    }
+}
+
 fn supply(engine: &mut Engine, client: &HarnessClient, obj: &str, n: u16) {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     for _ in 0..n {
@@ -1649,7 +1664,7 @@ fn supply(engine: &mut Engine, client: &HarnessClient, obj: &str, n: u16) {
             .unwrap();
         let slot = (0..28u16)
             .find(|&i| pack.get(i).is_none())
-            .expect("a free slot");
+            .unwrap_or_else(|| panic!("no free slot for {obj}"));
         give(engine, client, slot, obj, 1);
     }
     for _ in 0..2 {
@@ -1871,6 +1886,9 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         c.op_npc(3, disciple);
         converse(engine, c, &[], 30);
         assert_eq!(held(engine, c, "ectotoken"), 25, "tokens");
+        for junk in ["pot_empty", "bucket_empty", "bowl_empty"] {
+            discard(engine, c, junk);
+        }
 
         // Ten signatures in the sheet.
         let sheet = obj_type(engine, "ahoy_bedsheetgreen");
@@ -1922,17 +1940,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
 
         // The ship: the flag, its colours, the key, the three scraps.
         for obj in ["ashes", "ahoy_bone_key"] {
-            if held(engine, c, obj) > 0 {
-                let slot = slot_of(engine, c, obj);
-                let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-                engine
-                    .harness_player_mut(c.pid)
-                    .unwrap()
-                    .invs
-                    .get_mut(&inv)
-                    .unwrap()
-                    .delete_slot(slot);
-            }
+            discard(engine, c, obj);
         }
         for obj in ["silk", "needle", "thread"] {
             supply(engine, c, obj, 1);
