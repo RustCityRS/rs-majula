@@ -375,6 +375,14 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        // TEMPORARY: where a panic came from; the gate's summary drops it.
+        std::panic::set_hook(Box::new(|info| {
+            let trace = std::backtrace::Backtrace::force_capture();
+            let _ = std::fs::write(
+                "/tmp/claude-1000/s/947325902898/scratchpad/horror-panic.txt",
+                format!("{info}\n{trace}"),
+            );
+        }));
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
