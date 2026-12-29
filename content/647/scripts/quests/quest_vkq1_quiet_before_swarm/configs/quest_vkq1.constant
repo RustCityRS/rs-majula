@@ -1,0 +1,142 @@
+// Quiet Before the Swarm's stages: varbit 7958, vkq1_quest (bits 0-7 of varp 1844, vkq1_varp1).
+// 2011's: cache 786 fixes quest config 177 (masterquestvarpbit=vkq1_quest,5,90): started at 5,
+// complete at 90 (^vkq1_complete, general/configs/quest.constant). The Matthias, Tyr and Korasi
+// multis list 10 between them (vkq1_matthias_multi, vkq1_tyr_multi, vkq1_korasi_vkpost_multi).
+^vkq1_not_started = 0
+^vkq1_started = 5
+// Spoke to Commodore Matthias, who sent the player to Captain Tyr.
+^vkq1_sent_to_tyr = 10
+
+// Requirements: the 2011 wiki's (Quiet Before the Swarm, 2011-05) Strength 42 and Attack 35,
+// and Imp Catcher and Wanted! (spec 647/quests/vkq1_quiet_before_swarm.toml).
+^vkq1_req_strength = 42
+^vkq1_req_attack = 35
+// Wanted!'s wanted_main value for a finished quest (quest_wanted.constant, own copy: that file is
+// not on every branch).
+^vkq1_wanted_complete = 11
+
+// No source found: the Outpost landing (world 2681, 2664) and the three spawn tiles in
+// content/647/maps/n41_41.jm2, and the Port Sarim squire's ferry.
+^vkq1_outpost = 0_41_41_57_40
+
+// The investigation's stages (Quiet Before the Swarm part 2).
+// No source found: the values 12, 15, 17, 20 and 25 and what each means. The multis list them
+// (the Outpost's residents show 0-40, Jessika 0-20), and the transcript's order fixes the sequence:
+// Tyr's briefing, the nine interviews, Tyr's summary, confronting Jessika, Tyr's send-off.
+^vkq1_interviewing = 12
+^vkq1_all_spoken = 15
+^vkq1_summarised = 17
+^vkq1_confronted = 20
+^vkq1_report_to_matthias = 25
+
+// Part 3: the interrogation, Jessika's mind and the arrest.
+// No source found: the value 35 and what it means. The cache's jessika_arrested and squire multis
+// start at 35, the first after 25 on their lists, and the transcript's order puts the arrest next.
+^vkq1_jessika_arrested = 35
+// No source found: the tile the player comes back to (a tile south of Commodore Matthias, 2681,
+// 2669 at the 0_41_41_57_46 spawn) and the slider's start tile, west of its border.
+^vkq1_mind_return = 0_41_41_57_45
+// Jessika's mind is the cache's map square 67_86, level 1 (the vkq1_slide_border locs, a
+// vkq1_cutscene_escape_slide exit and nine vkq1_slide_* npc spawns in n67_86.jm2). Four zones are
+// copied (tiles 24-39 east and north of the square's south-west corner) onto a region.
+^vkq1_mind_src_sw = 1_67_86_24_24
+^vkq1_mind_src_se = 1_67_86_32_24
+^vkq1_mind_src_nw = 1_67_86_24_32
+^vkq1_mind_src_ne = 1_67_86_32_32
+// The slider's 3x3 slots, tiles from the region's south-west corner: column x = 7, 9, 11 and row
+// z = 2, 4, 6, taken from the nine vkq1_slide_* spawns in n67_86.jm2 (the solved picture).
+^vkq1_slide_x0 = 7
+^vkq1_slide_z0 = 2
+// The empty slot is the centre one in the solved picture (wiki: "the empty space should be in the
+// middle at the end"). No source found: the start shuffle, the empty slot's route from the centre
+// (slots 1, 0, 3, 6, 7, 8, 5, 2, 1, numbered west to east, south to north).
+^vkq1_slide_hole_solved = 4
+^vkq1_slide_hole_start = 1
+
+// Part 4: the plan of action and Sir Tiffy's report.
+// No source found: the values 40 and 45 and what each means. The cache multis hold the Outpost's
+// knights (Matthias, Tyr, Korasi, Diana, Bernard, Ami, Mikhal, Sam) from 0 through 40 and drop
+// them from 45 (the landing party has left), so 40 is the last stage with them there (the plan of
+// action held, sent to Sir Tiffy) and 45 the first without (Tiffy told).
+^vkq1_plan_done = 40
+^vkq1_tiffy_reported = 45
+
+// Part 2 of the Temple Knights' side: Port Sarim, Temple Knight HQ and Korasi's mind.
+// No source found: the values 47 and 50 and what each means. The cache multis give 45 and 47 to
+// vkq1_korasi_sarim_multi and vkq1_tiffy_sarim_multi and only 47 to vkq1_ladytable_sarim_multi,
+// so 47 is Lady Table's arrival (Korasi at HQ, the player back in Falador); 50 is the first stage
+// past it, the player having agreed to enter Korasi's mind.
+^vkq1_korasi_at_hq = 47
+^vkq1_korasi_mind = 50
+// No source found: the Port Sarim tiles. They lie beside the cache's Karamja ferry sailors
+// (seaman_thresnor, captain_tobias, seaman_lorris, map square 47_50), the only dock spawns there.
+^vkq1_sarim_player = 0_47_50_19_18
+^vkq1_sarim_korasi = 0_47_50_20_18
+^vkq1_sarim_tiffy = 0_47_50_18_18
+^vkq1_sarim_squire = 0_47_50_20_19
+^vkq1_sarim_table = 0_47_50_19_19
+// No source found: where the player is put back in Falador Park (beside Sir Tiffy's n46_52
+// spawn, 2997, 3373).
+^vkq1_park = 0_46_52_53_46
+// Temple Knight HQ is the room in the cache's map square 67_87 (level 0, tiles 27-34 by 27-31, its
+// wall door vkq1_falador_dungeon_wall_door at 37, 29). Four zones are copied onto a region.
+// No source found: the tiles the player, Sir Tiffy and Korasi stand on in it.
+^vkq1_hq_src_sw = 0_67_87_24_24
+^vkq1_hq_src_se = 0_67_87_32_24
+^vkq1_hq_src_nw = 0_67_87_24_32
+^vkq1_hq_src_ne = 0_67_87_32_32
+^vkq1_hq_player_x = 8
+^vkq1_hq_player_z = 5
+^vkq1_hq_tiffy_x = 7
+^vkq1_hq_tiffy_z = 6
+^vkq1_hq_korasi_x = 6
+^vkq1_hq_korasi_z = 5
+// The bridge of Korasi's mind is level 1 of the cache's map square 68_86 (vkq1_bridge_* start and
+// end multis at x 41 and 25, z 24-26, and a vkq1_cutscene_escape_bridge exit at each end), tiles
+// 24-41 by 21-30: a 3x2 block of zones copied onto a region. The player enters at the start (east)
+// end, (41, 25). No source found: that arrival tile.
+^vkq1_bridge_src_a = 1_68_86_24_16
+^vkq1_bridge_src_b = 1_68_86_32_16
+^vkq1_bridge_src_c = 1_68_86_40_16
+^vkq1_bridge_src_d = 1_68_86_24_24
+^vkq1_bridge_src_e = 1_68_86_32_24
+^vkq1_bridge_src_f = 1_68_86_40_24
+// No source found: the tiles the player arrives and crosses to, one step along the bridge from
+// Knight Ami's two places.
+^vkq1_bridge_start_x = 16
+^vkq1_bridge_start_z = 9
+^vkq1_bridge_end_x = 2
+^vkq1_bridge_end_z = 9
+// Unsourced stage number: everyone is across the bridge. Any value between ^vkq1_korasi_mind and
+// ^vkq1_complete keeps the order.
+^vkq1_bridge_done = 55
+
+// Part 5: the riddle, Korasi's memory of the attack and the finish.
+// Unsourced stage numbers: the riddle solved (the torcher in the hold), the torcher dead (the
+// deck), the shifter dead (the helm and the debrief) and the debrief heard.
+^vkq1_riddle_solved = 60
+^vkq1_torcher_dead = 65
+^vkq1_shifter_dead = 70
+^vkq1_debriefed = 75
+// The riddle is in the cache's map square 66_86 (vkq1_ghost_hint_* and vkq1_matrix_instructor on
+// level 1), tiles 24-47 by 16-39: a 3x3 block of zones. The five knights stand at x 6-10, z 19 of
+// the region. No source found: the tile the player arrives on.
+^vkq1_riddle_src = 0_66_86_24_16
+^vkq1_riddle_player_x = 8
+^vkq1_riddle_player_z = 20
+// The ship is in the cache's map square 66_87 (vkq1_combat_ship_ladder), tiles 24-47 by 16-31: a
+// 3x2 block of zones. No source found: the tiles the player, the pests, the Commodore and the
+// mysterious figure stand on.
+^vkq1_ship_src = 0_66_87_24_16
+^vkq1_ship_hold_x = 9
+^vkq1_ship_hold_z = 10
+^vkq1_ship_torcher_x = 6
+^vkq1_ship_torcher_z = 10
+^vkq1_ship_deck_x = 11
+^vkq1_ship_deck_z = 9
+^vkq1_ship_shifter_x = 8
+^vkq1_ship_shifter_z = 9
+^vkq1_ship_helm_x = 4
+^vkq1_ship_helm_z = 10
+^vkq1_ship_commodore_x = 2
+^vkq1_ship_mysterious_x = 1

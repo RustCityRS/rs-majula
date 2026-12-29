@@ -1,0 +1,255 @@
+// Enter the Abyss (2005), as 2011 had it. Dialogue: runescape.wiki Transcript:Enter_the_Abyss and
+// Transcript:Mage_of_Zamorak; where the transcript was later rewritten for Rune Mysteries, its
+// "Outdated Dialogue" section (oldid 12401336), which 2010 footage shows (YouTube Ts3x3mHQr-c,
+// A2IeZAuqyjU). Walkthrough and rewards: Enter_the_Abyss revid 4161015 (2011-04-17).
+// STAND-IN: the Wilderness mage's spawn tile (maps/n48_55.jm2, 3104,3557) and roam box, no exact source gives them; see the PR
+
+// The Wilderness mage. After the miniquest op4 teleports (part 3, the Abyss).
+[label,abyss_mage_wilderness]
+if (%varplayer_492 >= ^abyss_complete) {
+    ~chatnpc("<p,neutral>This is no place to talk! If you need help getting out of my sight I can send you to the Abyss?");
+    return;
+}
+if (%varplayer_492 >= ^abyss_met) {
+    ~chatnpc("<p,neutral>I already told you! Meet me in the Varrock Chaos Temple!");
+    return;
+}
+if (%runemysteries < ^runemysteries_complete) {
+    return;
+}
+~chatnpc("<p,neutral>Meet me in Varrock's Chaos Temple. Here is not the place to talk.");
+%varplayer_492 = ^abyss_met;
+
+// The mage in Varrock's Chaos Temple.
+[label,abyss_mage_varrock]
+if (%varplayer_492 = ^abyss_met) {
+    ~chatnpc("<p,neutral>Ah, you again. What was it you wanted? The Wilderness is hardly the appropriate place for a conversation now, is it?");
+    @abyss_offer_menu(false);
+}
+if (%varplayer_492 = ^abyss_scrying) {
+    @abyss_progress;
+}
+if (%varplayer_492 = ^abyss_handed_in) {
+    @abyss_reward;
+}
+if (%varplayer_492 >= ^abyss_complete) {
+    @abyss_after;
+}
+
+[label,abyss_offer_menu](boolean $annoying)
+def_int $option;
+if ($annoying = true) {
+    $option = ~p_choice5("I'd like to buy some runes!", 1, "I'm going to stand here annoying you.", 2, "Where do you get your runes from?", 3, "All hail Zamorak!", 4, "Nothing, thanks.", 5);
+} else {
+    $option = ~p_choice4("I'd like to buy some runes!", 1, "Where do you get your runes from?", 3, "All hail Zamorak!", 4, "Nothing, thanks.", 5);
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>I'd really like to buy some runes!");
+    ~chatnpc("<p,neutral>I do not conduct business in this pathetic city. Speak to me in the wilderness if you desire to purchase runes from me.");
+    ~chatplayer("<p,neutral>Oh, please!");
+    ~chatnpc("<p,neutral>No.");
+    ~chatplayer("<p,neutral>Please?");
+    ~chatnpc("<p,neutral>No!");
+    ~chatplayer("<p,neutral>Pretty please with sugar and cherries on top?");
+    ~chatnpc("<p,neutral>NO!");
+    ~chatplayer("<p,neutral>Pleeeeeeeeeease!");
+    ~chatnpc("<p,neutral>Stranger, I warn you I have a low tolerance for idiocy.");
+    ~chatnpc("<p,neutral>Now are you going to stand here all day annoying me, or was there something that you actually wanted?");
+    @abyss_offer_menu(true);
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Actually, that standing here annoying you thing sounds pretty good.");
+    ~chatplayer("<p,neutral>PLEEEEEEEEEAAAASE? pleasepleasepleaseplease pleasepleasepleaseplease pleasepleasepleaseplease");
+    ~chatnpc("<p,neutral>Be QUIET or be DEAD!");
+    ~chatplayer("<p,neutral>Wow, what a grouch...");
+    return;
+}
+if ($option = 3) {
+    @abyss_where_runes;
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>All hail Zamorak! He's the man! If he can't do it, maybe some other guy can!");
+    ~chatnpc("<p,neutral>...Okay. I appreciate your enthusiasm for Lord Zamorak stranger, but what exactly was it that you wanted?");
+    @abyss_offer_menu($annoying);
+}
+~chatplayer("<p,neutral>I didn't really want anything, thanks. I just like talking to random people I meet around the world.");
+~chatnpc("<p,neutral>...I see. Well, in the future, do not waste my time, or you will feel the wrath of Zamorak upon you.");
+
+[label,abyss_where_runes]
+~chatplayer("<p,neutral>Where do you get your runes from? No offence, but people around here don't exactly like 'your type'.");
+~chatnpc("<p,neutral>My 'type'? Explain.");
+~chatplayer("<p,neutral>You know... Scary bearded men in dark clothing with unhealthy obsessions with destruction and stuff.");
+~chatnpc("<p,neutral>Hmm. Well, you may be right, the foolish Saradominists that own this pathetic city don't appreciate loyal Zamorakians, it is true.");
+~chatplayer("<p,neutral>So you can't be getting your runes anywhere around here...");
+~chatnpc("<p,neutral>That is correct stranger. The mysteries of manufacturing Runes is a closely guarded secret of the Zamorakian brotherhood.");
+~chatplayer("<p,neutral>Oh, you mean the whole teleporting to the rune essence mine, mining some essence, then using the talismans to locate the Rune Temples, then binding runes there? I know all about it...");
+~chatnpc("<p,neutral>WHAT? I... but... you... Tell me, this is important: You know of the ancient temples? You have been to a place where this 'rune essence' material is freely available? How did you get to such a place?");
+~chatplayer("<p,neutral>Well, I helped deliver some research notes to Sedridor at the Wizard's Tower, and he teleported me to a huge mine he said was hidden off to the North somewhere where I could mine essence.");
+~chatnpc("<p,neutral>And there is an abundant supply of this 'essence' there you say?");
+~chatplayer("<p,neutral>Yes, but I thought you said that you knew how to make runes? All this stuff is fairly basic knowledge I thought.");
+~chatnpc("<p,neutral>No. No, not at all. We occasionally manage to plunder small samples of this 'essence' and we have recently discovered these temples you speak of, but I have never heard of these talismans before, and I was certainly not aware that this essence substance is a heavily stockpiled resource at the Wizard's Tower. This changes everything.");
+~chatplayer("<p,neutral>How do you mean?");
+~chatnpc("<p,neutral>For many years there has been a struggle for power on this world. You may dispute the morality of each side as you wish, but the stalemate that exists between my Lord Zamorak and that pathetic meddling fool Saradomin has meant that our struggles have become more secretive.");
+~chatnpc("<p,neutral>We exist in a 'cold war' if you will, each side fearful of letting the other gain too much power, and each side equally fearful of entering into open warfare for fear of bringing our struggles to the attention of... other beings.");
+~chatplayer("<p,neutral>You mean Guthix?");
+~chatnpc("<p,neutral>Indeed. Amongst others. But you now tell me that the Saradominist wizards have the capability to mass produce runes, I can only conclude that they may have been doing so secretly for some time now.");
+~chatnpc("<p,neutral>I implore you adventurer, you may or may not agree with my aims, but you cannot allow such a one-sided shift in the balance of power to occur. Will you help me and my fellow Zamorakians to access this 'essence' mine? In return I will share with you the research we have gathered.");
+def_int $option = ~p_choice2("Yes", 1, "No", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, I don't want anything to do with you and trying to bribe me into helping isn't going to work on me.");
+    ~chatnpc("<p,neutral>As you wish, stranger. I will achieve my goals elsewhere.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, I'll help you. What can I do?");
+~chatnpc("<p,neutral>All I need from you is the spell that will teleport me to this essence mine. That should be sufficient for the armies of Zamorak to once more begin stockpiling magic for war.");
+~chatplayer("<p,neutral>Oh. Erm.... I don't actually know that spell.");
+~chatnpc("<p,neutral>What? Then how do you access this location?");
+~chatplayer("<p,neutral>Oh, well, people who do know the spell teleport me there directly. Apparently they wouldn't teach it to me to try and keep the location secret.");
+~chatnpc("<p,neutral>Hmmm. Yes, yes I see. Very well then, you may still assist us in finding this mysterious essence mine.");
+~chatplayer("<p,neutral>How would I do that?");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Come and speak to me again when you have some free space in your inventory.");
+    return;
+}
+~abyss_new_orb;
+%varplayer_492 = ^abyss_scrying;
+~chatnpc("<p,neutral>Here, take this scrying orb. I have cast a standard cypher spell upon it, so that it will absorb mystical energies that it is exposed to.");
+~chatnpc("<p,neutral>Bring it with you and teleport to the rune essence location, and it will absorb the mechanics of the spell and allow us to reverse engineer the magic behind it.");
+~chatnpc("<p,neutral>The important part is that you must teleport to the essence location from three entirely separate locations.");
+~chatnpc("<p,neutral>More than three may be helpful to us, but we need a minimum of three in order to triangulate the position of this essence mine.");
+~chatnpc("<p,neutral>Is that all clear, stranger?");
+~chatplayer("<p,neutral>Yeah, I think so.");
+~chatnpc("<p,neutral>Good. If you encounter any difficulties speak to me again.");
+
+[label,abyss_progress]
+~chatnpc("<p,neutral>Well? Have you managed to use my scrying orb to obtain the information yet?");
+if (inv_total(inv, scrying_orb_full) > 0) {
+    ~chatplayer("<p,neutral>Yes I have! I've got it right here!");
+    inv_del(inv, scrying_orb_full, 1);
+    %varplayer_492 = ^abyss_handed_in;
+    ~chatnpc("<p,neutral>Excellent. Give it here, and I shall examine the findings. Speak to me in a small while.");
+    return;
+}
+if (inv_total(bank, scrying_orb_full) > 0) {
+    ~chatplayer("<p,neutral>Yes I have, but the orb is in my bank.");
+    ~chatnpc("<p,neutral>Then bring it here, fool!");
+    return;
+}
+if (inv_total(inv, scrying_orb_empty) = 0 & inv_total(bank, scrying_orb_empty) = 0) {
+    ~chatplayer("<p,neutral>Uh... No.... I kind of lost that orb thingy that you gave me...");
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc("<p,neutral>I can offer a replacement, but not if you have no room to accept it, fool.");
+        return;
+    }
+    ~abyss_new_orb;
+    ~chatnpc("<p,neutral>What? Incompetent fool. Take this. And do not make me regret allying myself with you.");
+    ~chatplayer("<p,neutral>Actually, I had something I wanted to ask you...");
+} else {
+    ~chatplayer("<p,neutral>No... Actually, I had something I wanted to ask you...");
+}
+~chatnpc("<p,neutral>I assumed the task to be self-explanatory. What is it you wish to know?");
+def_int $option = ~p_choice5("What am I supposed to be doing again?", 1, "What's in this for me, anyway?", 2, "You're not going to use this for evil are you?", 3, "Can I have another crystal ball thing?", 4, "Nope, that's it!", 5);
+@abyss_question($option);
+
+[label,abyss_question](int $question)
+if ($question = 1) {
+    ~chatplayer("<p,neutral>Please excuse me, I have a very bad short term memory. What exactly am I supposed to be doing again?");
+    ~chatnpc("<p,neutral>I am slightly concerned about your capability for this mission, if you cannot even recall such a simple task...");
+    ~chatnpc("<p,neutral>All I wish for you to do is to teleport to this 'rune essence' location from three different locations while carrying the scrying orb I gave you. It will collect the data as you teleport, and if you then bring it to me I will be able to use it to further my own investigations.");
+    ~chatplayer("<p,neutral>So you want me to teleport to the rune essence mine while carrying the scrying ball?");
+    ~chatnpc("<p,neutral>That is correct.");
+    ~chatplayer("<p,neutral>And I need to teleport into the essence mine from three different locations?");
+    ~chatnpc("<p,neutral>That is also correct.");
+    ~chatplayer("<p,neutral>Okay... I think I understand that...");
+    ~chatnpc("<p,neutral>That is good to know. Is there something else you need clarifying?");
+    def_int $next1 = ~p_choice4("What's in this for me, anyway?", 2, "You're not going to use this for evil are you?", 3, "Can I have another crystal ball thing?", 4, "Nope, that's it!", 5);
+    @abyss_question($next1);
+}
+if ($question = 2) {
+    ~chatplayer("<p,neutral>I just want to know one thing: What's in this for me?");
+    ~chatnpc("<p,neutral>Well now, I can certainly understand that attitude.");
+    ~chatnpc("<p,neutral>From what you tell me, the Saradominist wizards have given you access to the rune essence mine, but your method of reaching the temples used to bind this essence is random and counter-productive.");
+    ~chatnpc("<p,neutral>I, on the other hand, have information on quickly accessing these temples, yet my methods of procuring essence are time consuming and useless as a means of mass production.");
+    ~chatnpc("<p,neutral>I think you can see for yourself how this may benefit both of us: you allow me the knowledge of finding plentiful essence, and I will in return show you the secret of these temples.");
+    ~chatplayer("<p,neutral>Yeah, okay, fair enough.");
+    ~chatnpc("<p,neutral>Was there anything else?");
+    def_int $next2 = ~p_choice4("What am I supposed to be doing again?", 1, "You're not going to use this for evil are you?", 3, "Can I have another crystal ball thing?", 4, "Nope, that's it!", 5);
+    @abyss_question($next2);
+}
+if ($question = 3) {
+    ~chatplayer("<p,neutral>If I help you with this... I'd just like to keep my conscience clear and know that you're not going to use whatever information I give to you in the pursuit of evil and badness and stuff.");
+    ~chatnpc("<p,neutral>Very well, if it makes you feel any better; I promise you that any knowledge you provide me with, absolutely will not be used in the service of anything more evil than what I was already planning on doing anyway.");
+    ~chatnpc("<p,neutral>I hope that sets your conscience at rest.");
+    ~chatplayer("<p,neutral>You know... In a weird way it actually does...");
+    def_int $next3 = ~p_choice4("What am I supposed to be doing again?", 1, "What's in this for me, anyway?", 2, "Can I have another crystal ball thing?", 4, "Nope, that's it!", 5);
+    @abyss_question($next3);
+}
+if ($question = 4) {
+    ~chatplayer("<p,neutral>This crystal ball thingy is kind of nifty. Can I have another one?");
+    ~chatnpc("<p,neutral>It is not a 'crystal ball thingy'. It is a precision made magical instrument called a scrying orb. Do you have some particular need for another one?");
+    ~chatplayer("<p,neutral>Not really, I just like to fill up my bank with cool looking stuff.");
+    ~chatnpc("<p,neutral>Then no, no you may not have another one. One will be sufficient for the task at hand.");
+    ~chatplayer("<p,neutral>Erm... But I lost the one you gave me... Can I have another one then?");
+    if (inv_total(inv, scrying_orb_empty) > 0) {
+        ~chatnpc("<p,neutral>No you haven't. I can see that you have it there in your backpack. Now quit your foolishness and get on with the task in hand!");
+    } else {
+        ~chatnpc("<p,neutral>No you haven't. You have it in your bank. Now get on with it!");
+    }
+    return;
+}
+~chatplayer("<p,neutral>No, I think I have everything clear in my head now.");
+~chatnpc("<p,neutral>That is good to hear, stranger. Bring me my orb back when you have successfully made those teleports.");
+~chatplayer("<p,neutral>Sure thing, boss.");
+~chatnpc("<p,neutral>And don't call me 'boss'.");
+
+[label,abyss_reward]
+~chatplayer("<p,neutral>So... that's my end of the deal upheld. What do I get in return?");
+if (inv_freespace(inv) < 2) {
+    ~chatnpc("<p,neutral>You do not have the free space for your reward. Go to the bank and free-up some space, I shall remain here until your return.");
+    return;
+}
+%varplayer_492 = ^abyss_complete;
+stat_advance(runecraft, 10000);
+inv_add(inv, rcu_instruction_book, 1);
+inv_add(inv, rcu_pouch_small, 1);
+~chatnpc("<p,neutral>Indeed, a deal is always a deal.");
+~chatnpc("<p,neutral>I offer you three things as a reward for your efforts on behalf of my Lord Zamorak;");
+~chatnpc("<p,neutral>The first is knowledge. I offer you my collected research on the abyss. I also offer you 1000 points of experience in RuneCrafting for your trouble.");
+~chatnpc("<p,neutral>Your second gift is convenience. Here, you may take this pouch I discovered amidst my research. You will find it to have certain... interesting properties.");
+~chatnpc("<p,neutral>Your final gift is that of movement. I will from now on offer you a teleport to the abyss whenever you should require it.");
+~chatplayer("<p,neutral>Huh? Abyss? What are you talking about? You told me that you would help me with RuneCrafting!");
+~chatnpc("<p,neutral>And so I have done. Read my research notes, they may enlighten you somewhat.");
+
+[label,abyss_after]
+~chatplayer("<p,neutral>So... This 'abyss' place... Is it dangerous?");
+~chatnpc("<p,neutral>Well, the creatures there ARE particularly offensive...");
+~chatplayer("<p,neutral>You mean they smell?");
+~chatnpc("<p,neutral>No, I mean they hunt and attack any visitors to their dimension on sight. This is not the danger however.");
+~chatplayer("<p,neutral>It's not?");
+~chatnpc("<p,neutral>No. Unfortunately the magic we have had to use to retain a portal to the abyss open and effective is derived from Lord Zamorak himself.");
+~chatplayer("<p,neutral>And that's a bad thing somehow...?");
+~chatnpc("<p,neutral>Well, he has his occasional quirks. In this case it means that when you enter this dimension your prayer will be drained. This makes it somewhat more dangerous than other places you may be used to.");
+~chatplayer("<p,neutral>I see...");
+~chatnpc("<p,neutral>Was there anything else you wanted?");
+@abyss_after_menu;
+
+[label,abyss_after_menu]
+def_int $option = ~p_choice3("So what is this 'abyss' stuff?", 1, "Can you teleport me there now?", 2, "No, nothing else, thanks.", 3);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Uh... I really don't see how this talk about an 'abyss' relates to RuneCrafting in the slightest...");
+    ~chatnpc("<p,neutral>My primary research responsibility was not towards the manufacture of runes, this is true.");
+    ~chatnpc("<p,neutral>Rather, I was investigating an error that occurred to one of our initiates in a routine teleport experiment.");
+    ~chatnpc("<p,neutral>My discovery was this 'abyssal' space, and as a side effect, as documented in the research notes I have given you, I discovered the existence of these 'temples' used to create runes.");
+    ~chatnpc("<p,neutral>Fortunate for both of us, I would say. As I say, read my research notes, it should all become clear.");
+    ~chatnpc("<p,neutral>My colleague inside the abyss may be of help to you as well.");
+    @abyss_after_menu;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Well, I reckon I'm prepared to go there now. Beam me there, or whatever it is that you do!");
+    ~chatnpc("<p,neutral>No, not from here. The use of my Lord Zamorak's magic in this land will draw too much attention to myself. Meet me in the wilderness where you spoke to me before, and right click to find the 'teleport' option. I trust you do not wish to have too lengthy a conversation in such a dangerous place.");
+    ~chatplayer("<p,neutral>You're right, I don't!");
+    ~chatnpc("<p,neutral>I should be able to improve my stock of runes thanks to your assistance locating the essence site too, so feel free to stop by if you require any specific runes.");
+    ~chatplayer("<p,neutral>Okay, thanks!");
+    return;
+}
+~chatplayer("<p,neutral>No, nothing else, thanks.");

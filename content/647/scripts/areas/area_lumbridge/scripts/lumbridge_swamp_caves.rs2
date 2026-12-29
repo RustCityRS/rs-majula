@@ -1,0 +1,143 @@
+// The Lumbridge Swamp Caves. 2011 wiki, "Lumbridge Swamp Caves" (rev 4790824,
+// 2011-09-27): a rope is needed to get in. No 2011 source found gives any text
+// for the hole without a rope or for tying one, so it says nothing.
+// STAND-IN: each rope lands one free tile beside the other (maps l49_149, l49_49);
+// no source says which of the free tiles.
+
+[oploc1,goblin_cave_entrance]
+p_arrivedelay;
+if (%swamp_caves_roped_entrance = 0) {
+    if (inv_total(inv, rope) > 0) {
+        @swamp_caves_tie_rope;
+    }
+    return;
+}
+anim(human_pickupfloor, 0);
+p_delay(1);
+p_telejump(0_49_149_32_36);
+
+[oplocu,goblin_cave_entrance]
+if (last_useitem ! rope | %swamp_caves_roped_entrance = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+@swamp_caves_tie_rope;
+
+[label,swamp_caves_tie_rope]
+inv_del(inv, rope, 1);
+anim(human_pickupfloor, 0);
+%swamp_caves_roped_entrance = 1;
+
+[oploc1,swamp_cave_climbing_rope]
+p_arrivedelay;
+anim(human_reachforladder, 0);
+p_delay(0);
+p_telejump(0_49_49_32_35);
+
+// The stones stand in water, so they are jumped from two tiles off. The eastern
+// one (3221, 9554) is on the only walk to Juna's tunnel; the western one
+// (3206, 9572) is a shortcut. 2011 wiki, Light sources (rev 4756070) says a slip
+// here could put a light out; no 2011 source gives the chance, so none slips.
+// The message and the two hops by way of the stone are in the recording
+// youtube.com/watch?v=6kxr-vJvHtY (uploaded 2011-07-14).
+// STAND-IN: the exactmove timing values; not measured exactly from the recording.
+[aploc1,swamp_cave_steppingstone_a]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (coordx(coord) < coordx(loc_coord)) {
+    ~swamp_caves_leap(movecoord(loc_coord, -2, 0, 0), loc_coord, movecoord(loc_coord, 2, 0, 0), ^exact_east);
+} else {
+    ~swamp_caves_leap(movecoord(loc_coord, 2, 0, 0), loc_coord, movecoord(loc_coord, -2, 0, 0), ^exact_west);
+}
+
+[aploc1,swamp_cave_steppingstone_b]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (coordz(coord) < coordz(loc_coord)) {
+    ~swamp_caves_leap(movecoord(loc_coord, 0, 0, -2), loc_coord, movecoord(loc_coord, 0, 0, 2), ^exact_north);
+} else {
+    ~swamp_caves_leap(movecoord(loc_coord, 0, 0, 2), loc_coord, movecoord(loc_coord, 0, 0, -2), ^exact_south);
+}
+
+[proc,swamp_caves_leap](coord $start, coord $stone, coord $end, int $direction)
+def_int $steps = distance(coord, $start);
+if ($steps > 0) {
+    p_walk($start);
+    p_delay(sub($steps, 1));
+}
+mes("You leap across with a mighty leap!");
+~agility_exactmove(human_steppingstonejump, 30, 2, $start, $stone, 58, 70, $direction, false);
+~agility_exactmove(human_steppingstonejump, 30, 2, $stone, $end, 58, 70, $direction, false);
+
+// Darkness. 2011 wiki, Light sources (rev 4756070, 2011-09-21): without a light,
+// "You hear tiny insects skittering over the ground...", a few seconds later
+// "Tiny biting insects swarm all over you!", then hits of up to 10 life points
+// very quickly until death or a light. Its trivia: "a grace period of roughly 10
+// seconds", used as the 17 ticks before the swarm.
+// STAND-IN: a hit of 10 every tick; the page gives "10 life points or below" and
+// "very quickly", with no interval or spread.
+// The watch is started by the map squares' mapzone (music/scripts/move.rs2).
+[proc,swamp_caves_enter]
+softtimer(swamp_caves_dark, 1);
+
+[softtimer,swamp_caves_dark]
+def_boolean $in_caves = inzone(0_49_149_0_0, 0_50_149_63_63, coord);
+if ($in_caves = false) {
+    clearsofttimer(swamp_caves_dark);
+}
+if ($in_caves = false | ~has_lit_light_source = true) {
+    if (getsofttimer(swamp_insects_gather) ! -1 | getsofttimer(swamp_insects_bite) ! -1) {
+        clearsofttimer(swamp_insects_gather);
+        clearsofttimer(swamp_insects_bite);
+        if_openoverlay(null);
+    }
+    return;
+}
+if (getsofttimer(swamp_insects_gather) = -1 & getsofttimer(swamp_insects_bite) = -1) {
+    if_openoverlay(darkness_dark);
+    mes("You hear tiny insects skittering over the ground...");
+    softtimer(swamp_insects_gather, 17);
+}
+
+[softtimer,swamp_insects_gather]
+clearsofttimer(swamp_insects_gather);
+mes("Tiny biting insects swarm all over you!");
+sound_synth(insect_swarm, 1, 0);
+softtimer(swamp_insects_bite, 1);
+
+[softtimer,swamp_insects_bite]
+sound_synth(insect_bites, 1, 0);
+// A soft timer runs unprotected, so the hit is queued.
+queue(damage_player, 0, 10);
+
+// The light sources of the 2011 wiki's table (Light sources, rev 4756070), which
+// says a bug lantern is not one. STAND-IN: a mining helmet or headband counts
+// carried as well as worn; the page does not say.
+[proc,has_lit_light_source]()(boolean)
+if (inv_total(inv, lit_candle) > 0 | inv_total(inv, lit_black_candle) > 0 | inv_total(inv, torch_lit) > 0) {
+    return(true);
+}
+if (inv_total(inv, candle_lantern_lit) > 0 | inv_total(inv, candle_lantern_black_lit) > 0 | inv_total(inv, oil_lamp_lit) > 0) {
+    return(true);
+}
+if (inv_total(inv, oil_lantern_lit) > 0 | inv_total(inv, bullseye_lantern_lit) > 0 | inv_total(inv, tog_sapphire_lantern_lit) > 0) {
+    return(true);
+}
+if (inv_total(inv, bullseye_lantern_lit_lunar_quest) > 0 | inv_total(inv, cave_goblin_mining_helmet_lit) > 0) {
+    return(true);
+}
+if (inv_total(inv, atseer_seers_headband) > 0 | inv_total(inv, atseer_seers_headband2) > 0 | inv_total(inv, atseer_seers_headband3) > 0 | inv_total(inv, atseer_seers_headband4) > 0) {
+    return(true);
+}
+if (inv_total(worn, cave_goblin_mining_helmet_lit) > 0) {
+    return(true);
+}
+if (inv_total(worn, atseer_seers_headband) > 0 | inv_total(worn, atseer_seers_headband2) > 0 | inv_total(worn, atseer_seers_headband3) > 0 | inv_total(worn, atseer_seers_headband4) > 0) {
+    return(true);
+}
+return(false);
