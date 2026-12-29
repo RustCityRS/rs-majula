@@ -131,7 +131,10 @@ while ($topic ! 4) {
         ~chatnpc("<p,neutral>Find it...human...");
         ~chatnpc("<p,neutral>...so...I may...");
         ~chatnpc("<p,neutral>...be warm.");
-        ~holly_give_key(easter11_key_stone, "The stone spirit gives you a key.");
+        // A used key is not handed out again.
+        if (%easter11_miniquest < ^easter11_stone_key_used) {
+            ~holly_give_key(easter11_key_stone, "The stone spirit gives you a key.");
+        }
     } else if ($topic = 2) {
         ~chatplayer("<p,neutral>Wow! A talking stone!");
         ~chatnpc("<p,neutral>Hah...hah...hah...");
@@ -164,7 +167,7 @@ while ($topic ! 4) {
         ~chatnpc("<p,neutral>The true Year. It's in the water. It's under the water. It's downstream. It's in a place where the water flows into the rocks.");
         if (inv_total(inv, easter11_key_water) > 0) {
             ~chatnpc("<p,neutral>I gave you my key. You have my key.");
-        } else {
+        } else if (%easter11_miniquest < ^easter11_water_key_used) {
             ~chatnpc("<p,neutral>You'll need a key. I'll give you a key. Take this key.");
             ~holly_give_key(easter11_key_water, "The water spirit gives you a key.");
         }
@@ -199,7 +202,9 @@ while ($topic ! 4) {
         ~chatnpc("<p,neutral>It is high in the air! High above the land of Holly and Hawthorn in which I reside! Oh yes.");
         ~chatnpc("<p,neutral>Furthermore, in my infinite benevolence, I shall grant you a boon to help you on your quest!");
         ~chatnpc("<p,neutral>No, there is no need to supplicate yourself in gratitude. It is a gift freely given out of the overflowing goodness of my heart. My generosity expands to fill whatever bounds it!");
-        ~holly_give_key(easter11_key_cloud, "The cloud spirit gives you a key.");
+        if (%easter11_miniquest < ^easter11_cloud_key_used) {
+            ~holly_give_key(easter11_key_cloud, "The cloud spirit gives you a key.");
+        }
     } else if ($topic = 2) {
         ~chatplayer("<p,neutral>Wow! A talking cloud!");
         ~chatnpc("<p,neutral>Ahaha! You are rightly amazed by my marvellous magnificence!");

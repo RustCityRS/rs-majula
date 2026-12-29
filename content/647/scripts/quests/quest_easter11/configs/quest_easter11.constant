@@ -12,13 +12,15 @@
 // from the first interaction until it falls (the wiki's "An Evil holly tree").
 ^easter11_tree_grow_ticks = 300
 ^easter11_tree_fall_ticks = 700
-// No source found: how long the fallen tree stays before a seedling grows beside it again.
+// STAND-IN: how long the fallen tree stays, 100 ticks; the wiki gives only 3 minutes to grow and
+// 7 to fall.
 ^easter11_tree_fallen_ticks = 100
 // Holly is quest 189 (quest.pack), not a row of the quest list: cache 786's quest list enum
 // (enum_2252) has no Holly row (the structs hold none), so the list shows it from its own var.
 // Only the scroll and the colouring proc take this number.
 ^easter11_holly_quest = 189
-// How big the sunbeam crown is on the scroll. No source found: our scale (Wolf Whistle's pouch).
+// STAND-IN: the sunbeam crown's scale on the scroll, not readable off a recording; Wolf Whistle's
+// pouch scale.
 ^easter11_scroll_scale = 250
 // The stages of the keys, from the cache's multiloc stage lists (the rocks open at 30, the
 // pool at 31, the steam cloud at 32): the stone key used on the rocks, the water key used on
@@ -26,10 +28,11 @@
 ^easter11_stone_key_used = 30
 ^easter11_water_key_used = 31
 ^easter11_cloud_key_used = 32
-// No source found: how long the fade to black and back lasts (ticks each).
+// STAND-IN: how long the fade to black and back lasts (ticks each), no timed source; the same
+// as the water draining.
 ^easter11_fade_ticks = 2
-// No source found: where the cloud sets the player down in the ice cave (map square 27_71,
-// level 0, beside the steam tunnel at 38,36).
+// STAND-IN: where the cloud sets the player down, no source gives the tile; beside the steam
+// tunnel (map square 27_71, at 38,36).
 ^easter11_ice_cave_landing = 0_27_71_36_36
 // The stages inside the ice cave. The cache's multiloc stage lists show the rocks and the cloud
 // open at 40 and 50 (the player is in the cave); the numbers' meanings are ours (derived): 40
@@ -39,6 +42,7 @@
 ^easter11_help_offered = 50
 ^easter11_statue_made = 51
 ^easter11_cutscene_seen = 52
+// STAND-IN: which value is which statue, the recordings show the menu order only.
 // easter11_sculpture (varpbit 9203) values, in the cache's multiloc order for the ice sculpture:
 // 0 the block, 1 a stag (the wiki's first choice), 2 cute baby animals, 3 the Easter Bunny
 // bringing eggs, 4 the hunter statue (the fourth choice).
@@ -46,5 +50,9 @@
 ^easter11_sculpture_critters = 2
 ^easter11_sculpture_bunny = 3
 ^easter11_sculpture_hunter = 4
-// No source found: where the ice cave's exits set the player down (beside the steam cloud).
+// STAND-IN: where the ice cave's exits set the player down, no source gives the tile; beside the
+// steam cloud.
 ^easter11_ice_cave_way_out = 0_26_71_22_36
+// STAND-IN: where the player stands after the Queen's cutscene, youtube.com/watch?v=Bt2vC28BoDk
+// shows the Season Tree but no tile; beside the Queen of Sunrise.
+^easter11_season_tree = 0_24_70_57_42
