@@ -1312,15 +1312,14 @@ fn the_ship_ladders_reach_the_mast_deck() {
         for z in [3541u16, 3545] {
             stand(engine, &mut client, 1, (3614, z));
             use_loc(engine, &mut client, "ahoy_ghostship_ladder", 3615, z);
-            assert!(near(engine, &client, (3616, z), 2), "up at {z}");
+            let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert_eq!((at.x(), at.y(), at.z()), (3616, 2, z), "up at {z}");
             let told = use_loc(engine, &mut client, "ahoy_ghostship_laddertop", 3615, z);
             let at = engine.harness_player(client.pid).unwrap().pathing.coord;
-            assert!(
-                near(engine, &client, (3614, z), 1),
-                "down at {z}: at ({}, {}, {}), told {told:?}",
-                at.x(),
-                at.y(),
-                at.z()
+            assert_eq!(
+                (at.x(), at.y(), at.z()),
+                (3614, 1, z),
+                "down at {z}, told {told:?}"
             );
         }
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
