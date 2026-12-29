@@ -18,11 +18,11 @@ if_openoverlay(null);
 
 // The boat's deck (the Trawler's deck pieces in l41_49). A walk off the talk there ends it, so the walk takes the player to port.
 [proc,rfd_to_deck]
-p_telejump(1_41_49_47_31);
+p_telejump(1_41_49_46_31);
 walktrigger(rfd_deck_walk);
 
 [walktrigger,rfd_deck_walk]
-if (coord = 1_41_49_47_31) {
+if (coord = 1_41_49_46_31) {
     if_openoverlay(null);
     p_telejump(0_41_49_45_26);
     ~update_bas;
@@ -45,14 +45,14 @@ if_openoverlay(null);
 // Rocks lie on the sea bed for the diver alone: obj_add shows a ground item to the player it is run for.
 // Scattered before the cave, more than the five needed.
 [proc,rfd_spawn_rocks]
-obj_add(1_46_148_3_41, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_5_42, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_5_41, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_7_41, hundred_pirate_rock, 1, 3000);
-obj_add(1_46_148_2_40, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_3_40, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_4_40, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_6_40, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_8_40, hundred_pirate_rock, 1, 3000);
-obj_add(1_46_148_3_42, hundred_pirate_rock, 1, 3000);
+obj_add(1_46_148_6_42, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_8_42, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_9_41, hundred_pirate_rock, 1, 3000);
 obj_add(1_46_148_4_39, hundred_pirate_rock, 1, 3000);

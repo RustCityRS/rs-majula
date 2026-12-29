@@ -1054,8 +1054,8 @@ fn the_whole_quest_from_start_to_pete() {
             "{:?}",
             coord_of(engine, &client)
         );
-        for i in 0..5 {
-            take(engine, &mut client, "hundred_pirate_rock", ROCKS[i]);
+        for rock in ROCKS {
+            take(engine, &mut client, "hundred_pirate_rock", rock);
         }
 
         // Nung asks for hides.
@@ -1374,10 +1374,10 @@ const TOPIC: &str = "Talk about Recipe";
 const DIVE: &[&str] = &["Talk about Recipe", "Yes, Let's go diving"];
 /// Rocks before the cave, as `rfd_spawn_rocks` lays them.
 const ROCKS: [(u16, u16); 5] = [
-    (2947, 9513),
+    (2949, 9514),
     (2949, 9513),
     (2951, 9513),
-    (2946, 9512),
+    (2947, 9512),
     (2948, 9512),
 ];
 
@@ -1455,7 +1455,7 @@ fn murphy_talks_on_the_boat_both_ways() {
 }
 
 /// Murphy's deck, where the boat talk is held.
-const DECK: (u16, u16) = (2671, 3167);
+const DECK: (u16, u16) = (2670, 3167);
 
 /// At least ten rocks lie before the cave after a dive.
 #[test]
@@ -1554,6 +1554,8 @@ fn cook_once(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
 fn at_range(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     let mut client = login(engine, name, 60);
     set_cooking(engine, &client, level);
+    // The castle range is the Cook's until his quest is done.
+    set_varp_named(engine, &client, "cookquest", 2);
     engine.harness_telejump(client.pid, 3211, 0, 3214);
     wait(engine, &mut client, 3);
     client
@@ -1649,7 +1651,7 @@ fn walking_off_the_boat_talk_goes_back_to_port() {
         converse_until(engine, &mut client, "How did it go?", 100);
         let c = engine.harness_player(client.pid).unwrap().pathing.coord;
         assert_eq!((c.x(), c.z(), c.y()), (DECK.0, DECK.1, 1), "{c:?}");
-        client.move_gameclick(DECK.0 + 1, DECK.1);
+        client.move_gameclick(DECK.0, DECK.1 + 1);
         for _ in 0..4 {
             engine.tick();
         }
