@@ -1,0 +1,53 @@
+// Nickolaus at the camp (npc eaglepeak_nickolaus_campsite): the ferret lesson and his two later
+// lines, all from the transcript (T, revision 12242469, section "Campsite").
+// STAND-IN: the lesson's cutscene camera and animations, no source (the lines are spoken in place).
+// No source found: when
+// the ferret and box trap are given (before his last line), what a full pack shows (nothing happens),
+// teaching it again if the ferret is lost (offered, so the quest cannot stick), and anything he says
+// before the disguise is handed over (nothing).
+[opnpc1,eaglepeak_nickolaus_campsite]
+if (%eaglepeak_quest < ^eagles_peak_disguised) {
+    return;
+}
+~chatplayer("<p,neutral>Hello again Nickolaus.");
+~chatnpc("<p,neutral>Ah, hello again. Can I help at all?");
+def_int $option = 0;
+if (%eaglepeak_quest < ^eagles_peak_ferret_caught | (%eaglepeak_quest = ^eagles_peak_ferret_caught & inv_total(inv, hunting_ferret) < 1)) {
+    $option = ~p_choice3("Well I was originally sent to find you because of a ferret. Can you get me one at all?", 1, "I was just wondering how you got on with those eagles.", 2, "No thanks. I was just dropping by, wanted to make sure you hadn't been abducted again.", 3);
+} else {
+    $option = ~p_choice2("I was just wondering how you got on with those eagles.", 2, "No thanks. I was just dropping by, wanted to make sure you hadn't been abducted again.", 3);
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>I was just wondering how you got on with those eagles.");
+    ~chatnpc("<p,neutral>Ah wonderfully. They're actually most cooperative creatures once they get used to you. With some rope I'm sure you could find some way to tame them... maybe even fly on them.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>No thanks. I was just dropping by, wanted to make sure you hadn't been abducted again.");
+    ~chatnpc("<p,neutral>No such luck I'm afraid, but I'm sure I'll make another discovery soon enough. I always seem to.");
+    return;
+}
+~chatplayer("<p,neutral>Well I was originally sent to find you because of a ferret. Can you get me one at all?");
+~chatnpc("<p,neutral>I'll do better than that. I'll teach you how to capture one yourself.");
+~chatplayer("<p,neutral>That sounds good to me. What do I do.");
+~chatnpc("<p,neutral>Come with me and I'll show you.");
+def_int $slots = 1;
+if (inv_total(inv, hunting_box_trap) < 1) {
+    $slots = 2;
+}
+if (inv_freespace(inv) < $slots) {
+    return;
+}
+~eagles_peak_set_progress(^eagles_peak_ferret_lesson);
+~chatplayer("<p,neutral>Okay, so we've baited the trap with meat, now what?");
+~chatnpc("<p,neutral>And now... we wait. Quietly!");
+~chatplayer("<p,neutral>But what if I don't like waiting for things?");
+~chatnpc("<p,neutral>Did I mention we wait quietly? Shhh, here comes something.");
+~chatnpc("<p,neutral>Ha ha, there you go! One gift-wrapped ferret ready for delivery.");
+inv_add(inv, hunting_ferret, 1);
+if ($slots = 2) {
+    inv_add(inv, hunting_box_trap, 1);
+}
+~eagles_peak_set_progress(^eagles_peak_ferret_caught);
+~chatnpc("<p,neutral>See, it's all just a matter of patience.");
+~chatplayer("<p,neutral>Great, thanks!");

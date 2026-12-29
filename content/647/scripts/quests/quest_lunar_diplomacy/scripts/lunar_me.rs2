@@ -1,0 +1,120 @@
+// Lunar Diplomacy: the fight with Me. 2011 quest page (rev 541375, "Me fight") and "Me" (rev 542613, 2011-04-23):
+// level 79, as many life points as the player, the player's max hit, melee, attack speed 5, both teleported
+// about the platform every 15 seconds or so. Its attack, strength and defence levels are not sourced.
+
+[label,lunar_me_challenge]
+// The hatchet blocks the final battle. No source gives a message.
+if (inv_total(inv, bronze_axe) > 0 | inv_total(worn, bronze_axe) > 0) {
+    return;
+}
+p_telejump(^lunar_me_player);
+if (compare(text_gender("m", "f"), "m") = 0) {
+    npc_add(^lunar_me_spawn, quest_lunar_mirror_of_player, 1000);
+} else {
+    npc_add(^lunar_me_spawn, quest_lunar_mirror_of_player_female, 1000);
+}
+// 990 in the config, taken down to the player's own life points.
+npc_statsub(hitpoints, sub(npc_basestat(hitpoints), multiply(stat_base(hitpoints), 10)), 0);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+npc_say("Are you me? Am I you?");
+
+[ai_opplayer2,quest_lunar_mirror_of_player] ~lunar_me_attack;
+
+[ai_opplayer2,quest_lunar_mirror_of_player_female] ~lunar_me_attack;
+
+// ~npc_default_attack with the player's own max hit.
+[proc,lunar_me_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+def_int $damage = 0;
+if (randominc(~npc_melee_attack_roll) > randominc(~player_defence_roll_specific(npc_param(damagetype)))) {
+    $damage = randominc(%com_maxhit);
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+[ai_timer,quest_lunar_mirror_of_player] ~lunar_me_shuffle;
+
+[ai_timer,quest_lunar_mirror_of_player_female] ~lunar_me_shuffle;
+
+// STAND-IN: shuffle tiles, the 25 tick interval and when each line is said.
+// The island's shuffle, every 25 ticks (15 seconds). The tiles and the moment of each line are not sourced.
+[proc,lunar_me_shuffle]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (inzone(2_28_79_0_0, 2_28_79_63_63, coord) = false) {
+    npc_del;
+    return;
+}
+if (p_finduid(uid) = false) {
+    return;
+}
+switch_int(random(3)) {
+    case 0 :
+        p_telejump(2_28_79_31_29);
+        npc_telejump(2_28_79_31_31);
+        npc_say("You do know those clothes make you look fat!");
+    case 1 :
+        p_telejump(2_28_79_31_34);
+        npc_telejump(2_28_79_31_32);
+        npc_say("Call that an attack? Try this one on for size!");
+    case default :
+        p_telejump(2_28_79_30_30);
+        npc_telejump(2_28_79_32_31);
+        npc_say("Oooo. Get you! Strong words from such a weed!");
+}
+npc_setmode(opplayer2);
+
+[ai_queue3,quest_lunar_mirror_of_player] ~lunar_me_death;
+
+[ai_queue3,quest_lunar_mirror_of_player_female] ~lunar_me_death;
+
+// "Always drops nothing".
+[proc,lunar_me_death]
+if (npc_findhero = ^true) {
+    queue(lunar_me_won, 0, 0);
+}
+gosub(npc_death);
+
+[queue,lunar_me_won]
+if (%lunar_quest_main >= ^lunar_prep_done & %lunar_quest_main < ^lunar_diplomacy_complete) {
+    %lunar_quest_main = ^lunar_me_beaten;
+    p_telejump(^lunar_dream_arrival);
+}
+
+// A login on the island, where no Me waits any more, goes back to the dream.
+[proc,lunar_me_login]
+if (inzone(2_28_79_0_0, 2_28_79_63_63, coord) = true) {
+    p_telejump(^lunar_dream_arrival);
+}
+
+[label,lunar_oneiro_open_mind]
+~chatplayer("<p,happy>I've done it! I understand now!");
+~lunar_oneiro("<p,neutral>You do, I'm not sure I believe you. Tell me what you've learnt.");
+~chatplayer("<p,neutral>To start with, six very important things I needed to know of myself: Make sense of others to understand yourself, you must be able to relate to others, you must use your abilities to progress, you must be aware of your past and present to help you in the future, you must harness your confidence, and you must appreciate the unknown.");
+~lunar_oneiro("<p,happy>That's great! I would never have imagined someone from mainland could have had such an open mind to learn such things! I shall spread the word among our people. After this I can't see why we can't start to get along.");
+~chatplayer("<p,happy>Excellent. I think if you make contact with the Fremennik, and tell them your willingness to communicate and share, you'll find plenty of eager ears.");
+~lunar_oneiro("<p,happy>Well done! You must be rewarded for this great deed. You're now more than welcome to use the altar behind me to craft the astral runes that we use here on the island. These runes will allow you to use a new set of spells. Simply pray at the altar behind me to gain the knowledge.");
+~chatplayer("<p,happy>Thanks!");
+if (%lunar_quest_main ! ^lunar_me_beaten) {
+    return;
+}
+%lunar_quest_main = ^lunar_diplomacy_complete;
+stat_advance(magic, 50000);
+stat_advance(runecraft, 50000);
+inv_add(inv, astralrune, 50);
+~send_quest_complete(^questlist_lunar_diplomacy, astralrune, 250, ^lunar_diplomacy_questpoints, "You have completed the Lunar Diplomacy Quest!");
