@@ -1,0 +1,81 @@
+// The key desk, the tunnel door, the dead dig team. Lines: the later transcript (rev 36910527),
+// the cut scene's line the 2015 one.
+[oploc1,mourning_office_table]
+if (%mourning_quest_main = ^mourning2_not_started) {
+    return;
+}
+def_int $tarnished = ~obj_gettotal(mourning_gnome_key);
+def_int $new = ~obj_gettotal(mourning_excavation_key);
+if ($tarnished > 0 & $new > 0) {
+    // No line found for holding both.
+    return;
+}
+def_int $choice;
+if ($tarnished > 0) {
+    ~mesbox("The desk has a few copies of both the tarnished key and the new key on it, you already have a tarnished key...");
+    $choice = ~p_choice2("Take a new key.", 2, "Leave the new key.", 0);
+} else if ($new > 0) {
+    ~mesbox("The desk has a few copies of both the tarnished key and the new key on it, you already have a new key...");
+    $choice = ~p_choice2("Take a tarnished key.", 1, "Leave the tarnished key.", 0);
+} else {
+    ~mesbox("The desk has a few copies of both the tarnished key and the new key on it...");
+    $choice = ~p_choice3("Take a tarnished key.", 1, "Take a new key.", 2, "Leave the keys.", 0);
+}
+if ($choice = 1) {
+    inv_add(inv, mourning_gnome_key, 1);
+    ~mesbox("You take one of the tarnished keys.");
+} else if ($choice = 2) {
+    inv_add(inv, mourning_excavation_key, 1);
+    ~mesbox("You take one of the new keys.");
+} else {
+    ~mesbox("You leave the keys on the desk.");
+}
+
+// The tunnel door needs the new key from the basement side; leaving the tunnel is free (no
+// source). No line found for the locked door, so it only stays shut.
+[oploc1,mourner_hideout_door4]
+if (coordx(coord) >= coordx(loc_coord) & inv_total(inv, mourning_excavation_key) = 0) {
+    return;
+}
+~open_and_close_door(loc_param(next_loc_stage), ~check_axis(coord, loc_coord, loc_angle), false);
+
+// The way to the bodies, both rows of zones across the tunnel.
+[zone,0_30_72_16_24] @mourning2_find_team;
+[zone,0_30_72_16_32] @mourning2_find_team;
+
+[label,mourning2_find_team]
+if (%mourning_quest_main ! ^mourning2_started) {
+    return;
+}
+%mourning_quest_main = ^mourning2_found_team;
+// STAND-IN: camera positions, heights and timing, no recording measured
+cam_moveto(0_30_72_18_30, 1000, 10, 3);
+cam_lookat(0_30_72_5_30, 200, 10, 3);
+p_delay(3);
+cam_lookat(0_30_72_5_24, 200, 10, 3);
+p_delay(3);
+~chatplayer("<p,neutral>Well this looks like the digteam, I should hurry and tell Arianwyn! I'd better make sure that the Head Mourner doesn't find out.");
+cam_reset;
+
+[oploc1,mourning_dead_guard2] mes("The man died with nothing.");
+[oploc1,mourning_dead_guard3] mes("The man died with nothing.");
+[oploc1,mourning_dead_slave1] mes("The man died with nothing.");
+[oploc1,mourning_dead_slave2] mes("The man died with nothing.");
+
+// Nissyen Edern: derived, the only sitting guard one tile wide.
+[oploc1,mourning_dead_guard1]
+def_int $wheel = ~obj_gettotal(mourning_colour_wheel);
+def_int $journal = ~obj_gettotal(mourning_ederns_journal);
+if ($wheel = 0 & $journal = 0) {
+    inv_add(inv, mourning_colour_wheel, 1);
+    inv_add(inv, mourning_ederns_journal, 1);
+    ~mesbox("You find a colour wheel and a journal.");
+} else if ($wheel = 0) {
+    inv_add(inv, mourning_colour_wheel, 1);
+    ~mesbox("You find a colour wheel.");
+} else if ($journal = 0) {
+    inv_add(inv, mourning_ederns_journal, 1);
+    ~mesbox("You find a journal.");
+} else {
+    ~mesbox("The dead mourner has nothing other than the journal and colour wheel which you've taken.");
+}

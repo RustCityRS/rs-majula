@@ -1,0 +1,45 @@
+// Arianwyn in Lletya. Lines: the 2015 transcript ("Grave News", "A Simple Task") and the later
+// one ("After being given access to the Mourner tunnels").
+[opnpc1,wtl_arianwyn_0]
+if (%varplayer_517 < ^mourning2_mep1_complete) {
+    return;
+}
+if (%mourning_arianwyn_told = 0) {
+    ~mourning2_arianwyn_says("How goes it <displayname>?");
+    ~chatplayer("<p,neutral>I think I got the information you're after, it seems they're searching for an ancient temple of some sort under the mountains.");
+    ~mourning2_arianwyn_says("Dear Seren no. They rediscovered the Temple of Light?");
+    ~chatplayer("<p,neutral>I don't think they've found this temple yet, but they know it's down there.");
+    ~mourning2_arianwyn_says("You must stop them, at all costs! If they harness the power secured in that temple, they will be able to start the end game before we can be ready.");
+    ~chatplayer("<p,neutral>What do you expect me to do about it?");
+    ~mourning2_arianwyn_says("Whatever you can, we cannot allow that power to fall into their hands!");
+    ~chatplayer("<p,neutral>Right then, I'm on it. As soon as I can get a key to the excavation site.");
+    %mourning_arianwyn_told = 1;
+    return;
+}
+if (%mourning_quest_main = ^mourning2_started) {
+    ~mourning2_arianwyn_says("How goes it <displayname>?");
+    ~chatplayer("<p,neutral>Good, I have just been given access to the Mourners' excavation site, I can now start the search for this temple you spoke of, what can you tell me about it?");
+    ~mourning2_arianwyn_says("The Temple of Light was created thousands of years ago, It was built to protect an ancient altar.");
+    ~chatplayer("<p,neutral>What do you know about this altar?");
+    ~mourning2_arianwyn_says("It is something that dates back to before we walked this land. It has certain powers over life.");
+    ~chatplayer("<p,neutral>So I guess it would be bad news for the Mourners to find it?");
+    ~mourning2_arianwyn_says("That would be an understatement. It is vitally important that the temple's safeguards remain intact, you must discover it and make sure the Mourners cannot get access to it.");
+    ~chatplayer("<p,neutral>I'll do what I can");
+    return;
+}
+if (%mourning_quest_main = ^mourning2_found_team) {
+    ~mourning2_arianwyn_says("What is the latest news?");
+    ~chatplayer("<p,neutral>I have found the entrance to the temple. I was asked to investigate when one of the dig crews went missing. I found them, massacred at the entrance to the temple, surrounded by strange shadows.");
+    ~mourning2_arianwyn_says("So they are one step away from finding it... I was hoping I would not need to ask you this, but I need your help again. We need to restore the safeguards on the Temple of Light.");
+    ~chatplayer("<p,neutral>Tell me about this temple.");
+    ~mourning2_arianwyn_says("The Temple was created thousands of years ago, to protect an altar that dates back to a time before we walked this land. This altar has certain powers over life.");
+    ~chatplayer("<p,neutral>And you need me to fix it?");
+    ~mourning2_arianwyn_says("You really can be quite perceptive at times. Normally it would not matter, but if the shadows are free to roam outside of the temple then the safeguards must have failed.");
+    ~chatplayer("<p,neutral>Okay, I don't know about you but I have no idea how to fix ancient elven technology.");
+    ~mourning2_arianwyn_says("Luckily our ways have stayed very much the same, somewhere in this temple you will find a huge crystal set in the ground, if I am right this crystal will be darkened somewhat. I need you to bring back a sample of that crystal.");
+    ~chatplayer("<p,neutral>Alright then, I'll see what I can do.");
+    %mourning_quest_main = ^mourning2_sample_asked;
+}
+
+[proc,mourning2_arianwyn_says](string $line)
+~chatnpc_specific("Arianwyn", arianwyn_8913, "<p,neutral>$line");

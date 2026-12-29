@@ -1,0 +1,48 @@
+// The Head Mourner in the headquarters' basement. Lines: the 2015 transcript and the later one.
+[opnpc1,head_mourner_2372]
+if (%mourning_quest_main = ^mourning2_not_started) {
+    if (%varplayer_517 < ^mourning2_mep1_complete | %mourning_arianwyn_told = 0) {
+        return;
+    }
+    ~chatplayer("<p,neutral>Do you have the key to the excavation site yet?");
+    ~chatnpc("<p,neutral>The guard has finally returned, seems it took him so long because he had ten times as many cut as we needed.");
+    ~chatplayer("<p,neutral>That's useful I'm always losing keys.");
+    ~chatnpc("<p,neutral>Well I have plenty now.");
+    ~chatplayer("<p,neutral>So... You mentioned a task you had for me, something to do with a temple.");
+    ~chatnpc("<p,neutral>That is right, we have been excavating for some time now, digging far under the mountains in search of an ancient temple as I said before.");
+    ~chatplayer("<p,neutral>That's right you said something about an altar that will give us access to some very powerful magic.");
+    ~chatnpc("<p,neutral>Indeed it will, once we find it.");
+    ~chatplayer("<p,neutral>So how do you want me to help?");
+    ~chatnpc("<p,neutral>One of our dig teams has recently gone missing, I need you to find out what happened to them.");
+    ~chatplayer("<p,neutral>Sounds easy enough.");
+    ~chatnpc("<p,neutral>You say that now but it seems our digging disturbed some of the beasts that dwell in the deep crevasses under the mountain. We've tried but we are unable to damage the creatures, it seems we need some sort of beast slayer to help kill them.");
+    ~chatplayer("<p,neutral>It's never easy...");
+    ~chatnpc("<p,neutral>Pardon... What was that?");
+    ~chatplayer("<p,neutral>Err... Nothing Sir... I'll get to it.");
+    ~chatnpc("<p,neutral>Here - you will need this.");
+    inv_add(inv, mourning_excavation_key, 1);
+    %mourning_quest_main = ^mourning2_started;
+    ~mesbox("The Head Mourner hands you a newly cut key.");
+    ~chatplayer("<p,neutral>Thanks... Err... I think.");
+    ~chatnpc("<p,neutral>Good Luck!");
+    return;
+}
+if (%mourning_quest_main = ^mourning2_started) {
+    ~chatnpc("<p,neutral>Any news yet on our missing dig team?");
+    ~chatplayer("<p,neutral>Not yet.");
+    if (~obj_gettotal(mourning_excavation_key) = 0) {
+        ~chatplayer("<p,neutral>I've lost the key to the excavation site.");
+        ~chatnpc("<p,neutral>Have a new one then, if you lose it help yourself to one from my desk.");
+        inv_add(inv, mourning_excavation_key, 1);
+        ~mesbox("The Head Mourner hands you a newly cut key.");
+    }
+    return;
+}
+if (%mourning_quest_main < ^mourning2_complete) {
+    ~chatnpc("<p,neutral>Any news yet on our missing dig team?");
+    ~chatplayer("<p,neutral>No, I have looked everywhere, but I can see no sign of them.");
+    ~chatnpc("<p,neutral>This is not good news, did you find anything else down there?");
+    ~chatplayer("<p,neutral>Nothing other than the beasts you spoke of.");
+    ~chatnpc("<p,neutral>I must ask you to return to the search and remember if you see anything elven-made down there you must let me know. After all that is what we are here for.");
+    ~chatplayer("<p,neutral>I'll come to you as soon as I dig any thing up.");
+}
