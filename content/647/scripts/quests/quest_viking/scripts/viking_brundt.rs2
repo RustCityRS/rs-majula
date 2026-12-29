@@ -3,6 +3,7 @@ def_int $op;
 def_int $votes = max(0, sub(%viking, 1));
 switch_int(%viking) {
     case ^viking_complete :
+        if (%lunar_quest_main = ^lunar_diplomacy_started) @lunar_brundt_seal;
         ~chatnpc("<p,neutral>Hello again <text_gender("brother", "sister")> <~get_viking_name>! I hope your travels have brought you wealth and joy! What compels you to visit me on this day?");
         @multi4("I just came to say hello", brundt_hello, "Do you have any quests?", brundt_quests, "Nice hat!", brundt_hat, "Can I hear the history of your people?", brundt_history);
     case default :
