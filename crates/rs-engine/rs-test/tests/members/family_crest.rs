@@ -185,15 +185,6 @@ fn tells(t: &Conversation, line: &str) {
     );
 }
 
-fn op_loc1(
-    engine: &mut Engine,
-    client: &mut HarnessClient,
-    loc: &str,
-    (x, z): (u16, u16),
-) -> Conversation {
-    client.op_loc(1, x, z, id(engine, "loc", loc));
-    converse(engine, client, &[], 12)
-}
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
@@ -356,13 +347,14 @@ fn use_item_on_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str, 
 /// Where an npc's script's loot lands, the player's level, and a tick that keeps the
 /// session alive and the player on 99 hitpoints (the dungeons' monsters attack).
 fn tick(engine: &mut Engine, client: &mut HarnessClient, n: usize) {
-    if n % 4 == 0 {
+    if n.is_multiple_of(4) {
         client.send(ClientProt::NoTimeout, &[]);
     }
     engine.tick();
     client.packets();
     if let Some(p) = engine.harness_player_mut(client.pid) {
         p.stats.levels[HITPOINTS] = 99;
+        rs_test::life::set(p, 99 * rs_test::life::SCALE);
     }
 }
 
