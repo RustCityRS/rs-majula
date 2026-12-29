@@ -614,7 +614,7 @@ fn the_stairs_reach_every_floor() {
             ("tol_gapfill01", (2644, 3219), 1, 0),
         ] {
             // Stairs say nothing, so try each side until the floor changes.
-            let (x, z) = at;
+            let (x, z): (u16, u16) = at;
             let mut now = level;
             for (dx, dz) in [
                 (0i16, -1i16),
