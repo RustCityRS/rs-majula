@@ -1015,7 +1015,14 @@ fn the_player_dyes_the_sheep_with_the_fixed_device() {
                     coord(engine, client)
                 );
             }
-            assert_eq!(dyed(engine, client)[i], 1, "{sheep} is dyed {colour}");
+            assert_eq!(
+                dyed(engine, client)[i],
+                1,
+                "{sheep} is dyed {colour}: sheep {:?}, player {:?}, aim {}",
+                npcs(engine, &sheep),
+                coord(engine, client),
+                var(engine, client, "mourning_gun_aim")
+            );
             unwield(engine, client);
         }
 
