@@ -48,7 +48,7 @@ while ($int6 < $int2) {
     cc_create($component0, ^iftype_rectangle, calc($int6 + $int2));
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
     cc_setposition(calc($int6 % 4 * (36 + $int4)), calc($int6 / 4 * (32 + $int5)), ^setpos_abs_left, ^setpos_abs_top);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settrans(255);
     cc_sethide(false);
     $int6 = calc($int6 + 1);

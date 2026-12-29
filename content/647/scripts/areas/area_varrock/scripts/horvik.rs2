@@ -1,4 +1,7 @@
 [opnpc1,horvik_the_armourer]
+if (~defender_invasion_choice = true) {
+    @defender_horvik;
+}
 ~chatnpc("<p,happy>Hello, do you need any help?");
 def_int $option = ~p_choice2("No thanks. I'm just looking around.", 1, "Do you want to trade?", 2);
 if($option = 1) {

@@ -22,7 +22,7 @@ cc_settiling(true);
 cc_create(loginscreen:com_29, ^iftype_rectangle, 1);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(if_getwidth(loginscreen:com_29), if_getheight(loginscreen:com_29), ^setsize_abs, ^setsize_abs);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 def_int $int0 = enum_getoutputcount(enum_1626);
 if_setscrollsize(loginscreen:com_30, if_getwidth(loginscreen:com_30), calc($int0 * 15 + 15));
 def_int $int1 = 0;

@@ -33,7 +33,7 @@ if (inv_freespace(tradeoffer) < inv_size(tradeoffer)) {
             .cc_sethide(false);
             .cc_settextalign(^settextalign_centre, ^settextalign_top, 0);
             .cc_settextfont(p11_full);
-            .cc_setcolour(0xffffff);
+            .cc_setcolour(^white);
             .cc_settextshadow(true);
             $int8 = ~script2185($int5);
             if ($int7 > 1) {
@@ -55,7 +55,7 @@ if (inv_freespace(tradeoffer) < inv_size(tradeoffer)) {
     cc_create($component0, ^iftype_text, 0);
     cc_setsize(0, if_getheight($component0), ^setsize_minus, ^setsize_abs);
     cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_top);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settextshadow(true);
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     cc_settextfont(p12_full);
@@ -78,7 +78,7 @@ if ($int9 > if_getheight($component0)) {
 if_settext($component2, "Total value:<br><tostring_localised(%trade_pricechecker_totalvalue, true)>");
 if_settext($component3, "Current trade limit:<br><tostring_localised(%varclient_729, true)>");
 if (%trade_pricechecker_totalvalue > %varclient_729) {
-    if_setcolour($component3, 0xff0000);
+    if_setcolour($component3, ^red);
 } else {
-    if_setcolour($component3, 0xffffff);
+    if_setcolour($component3, ^white);
 }

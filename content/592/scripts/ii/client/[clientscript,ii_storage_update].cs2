@@ -19,7 +19,7 @@ if_settext($component3, "<oc_name($obj1)><br>(<tostring($int5)>/<tostring($int2)
 if_setobject_nonum($component0, $obj1, -1);
 if_setoutline($component0, 1);
 if ($int5 > 0) {
-    if_setcolour($component3, 0xffff00);
+    if_setcolour($component3, ^yellow);
 } else {
     if_setcolour($component3, 0xcc0000);
 }

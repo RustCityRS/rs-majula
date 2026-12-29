@@ -6,8 +6,7 @@
 %ra3_quest = $stage;
 ~send_quest_progress(^questlist_forgiveness, %ra3_quest, ^forgiveness_complete);
 
-[opnpc1,dwarf_city_black_guard_leader] @forgiveness_veldaban;
-[opnpc1,commander_veldaban_8821] @forgiveness_veldaban;
+// Commander Veldaban's triggers are The Giant Dwarf's (quest_the_giant_dwarf/scripts/giantdwarf_veldaban.rs2).
 
 [label,forgiveness_veldaban]
 switch_int (%ra3_quest) {

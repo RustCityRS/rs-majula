@@ -8,7 +8,7 @@ if ($component5 = null) {
     return;
 }
 cc_create($component0, ^iftype_text, $int1);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_settextfont(p12_full);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
 def_string $string0 = chatcat_getdesc($chatcat2);
@@ -47,7 +47,7 @@ def_char $char15 = null;
 def_int $int16 = 0;
 while ($int9 < $int7) {
     cc_create($component5, ^iftype_text, $int10);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextfont(p12_full);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     $chatcat13 = chatcat_getsubcat($chatcat2, $int9);
@@ -75,7 +75,7 @@ while ($int9 < $int7) {
 $int9 = 0;
 while ($int9 < $int8) {
     cc_create($component5, ^iftype_text, $int10);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextfont(p12_full);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     $chatphrase14 = chatcat_getphrase($chatcat2, $int9);
@@ -99,7 +99,7 @@ while ($int9 < $int8) {
 }
 if ($chatcat3 ! null) {
     cc_create($component5, ^iftype_text, $int10);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextfont(p12_full);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     $string0 = chatcat_getdesc($chatcat3);
@@ -119,7 +119,7 @@ if ($chatcat3 ! null) {
 }
 if ($int4 = 1) {
     cc_create($component5, ^iftype_text, $int10);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextfont(p12_full);
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     cc_setonop("quickchat_enter_search($component5, $component6, $int10, $int1)");

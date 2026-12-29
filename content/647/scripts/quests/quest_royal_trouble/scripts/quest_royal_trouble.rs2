@@ -6,8 +6,8 @@
 //   W = the 2011 wiki, Royal Trouble (oldid=550654, 21 May 2011): rewards and requirements.
 //   C = cache 786: quest 127 (royal_quest 10 to 30), questlist row 91, the npcs and objs.
 // Built here: the start (Advisor Ghrim), King Vargas's briefing, Queen Sigrid taking the stolen
-// goods back, the finale. Not built: the investigations and the dungeon between them, so the
-// Heavy box cannot be got in play yet.
+// goods back, the finale. royal_middle.rs2 has the investigations, the lift, the dungeon and
+// the sea snake.
 // Chat expressions: not sourced, neutral throughout.
 
 [proc,royal_set_progress](int $stage)
@@ -27,6 +27,13 @@ if_settext(questscroll_ver3:quest_reward1_ver3, "1 QP, 20000 Coins");
 // Advisor Ghrim starts it (R09, R12; the fifth option R11, R12). Throne of Miscellania is needed
 // to start (W; misc_quest 100 = done). Agility and Slayer 40 are needed to complete, not to start.
 [opnpc1,misc_advisor_ghrim]
+if (%royal_quest = ^royal_started & %royal_misc = 60) {
+    // Her line is sourced (2011 wiki); what he says after it is not.
+    ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
+    ~chatplayer("<p,neutral>King Vargas asked me to talk to you.");
+    %royal_misc = 70;
+    return;
+}
 if (%royal_quest > ^royal_not_started) {
     ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
     return;
@@ -73,6 +80,9 @@ if ($go = 2) {
 
 [opnpc1,misc_king_vargas]
 if (%royal_quest = ^royal_started) {
+    if (%royal_misc > 20 | (%royal_misc = 20 & %royal_misc_villagers_aboutthefts = 1)) {
+        @royal_vargas_middle;
+    }
     @royal_vargas_briefing;
 }
 if (%royal_quest = ^royal_has_letter) {
@@ -103,6 +113,9 @@ if ($go = 2) {
     return;
 }
 ~chatplayer("<p,neutral>Right away, Your Majesty.");
+if (%royal_misc < 20) {
+    %royal_misc = 20;
+}
 ~chatnpc("<p,neutral>I'm glad to see the kingdom in such capable hands.");
 ~chatnpc("<p,neutral>All you need to do for the moment is to talk to the citizens of Miscellania, and find out what has been happening.");
 ~chatnpc("<p,neutral>It might also be useful to interrogate the citizens of Etceteria to see what they know.");
@@ -163,7 +176,16 @@ if (%royal_quest = ^royal_has_letter) {
     }
     return;
 }
-if (%royal_quest ! ^royal_started | inv_total(inv, royal_box) = 0) {
+if (%royal_quest ! ^royal_started) {
+    return;
+}
+if (inv_total(inv, royal_box) = 0) {
+    // What she says about the thefts is not sourced.
+    if (%royal_misc = 30) {
+        %royal_misc = 40;
+    } else if (%royal_misc = 40 & %royal_etc_villagers_aboutthefts = 1) {
+        %royal_misc = 50;
+    }
     return;
 }
 ~chatplayer("<p,neutral>Your Majesty!");

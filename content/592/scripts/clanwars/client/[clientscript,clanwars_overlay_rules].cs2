@@ -6,8 +6,8 @@ if (%clanwars_rules_itemloss = 0) {
     if_setgraphic($component1, tex_brown);
     if_settext($component4, "ITEMS ARE<br>SAFE");
 } else {
-    if_setcolour($component3, 0xffff00);
-    if_setcolour($component4, 0xffff00);
+    if_setcolour($component3, ^yellow);
+    if_setcolour($component4, ^yellow);
     if_setgraphic($component1, tex_red);
     if_settext($component4, "ITEMS ARE<br>DROPPED");
 }

@@ -9,13 +9,13 @@ if (struct_param($struct3, param_693) > 0) {
 }
 if (cc_find($component4, $int1) = true) {
     if ($int6 = $int1) {
-        cc_setcolour(0x00ffff);
+        cc_setcolour(^cyan);
     } else if ($int2 = 0) {
-        cc_setcolour(0xff0000);
+        cc_setcolour(^red);
     } else if ($int2 = 1) {
-        cc_setcolour(0xffff00);
+        cc_setcolour(^yellow);
     } else {
-        cc_setcolour(0x00ff00);
+        cc_setcolour(^green);
     }
     if ($component5 ! null) {
         ~deltooltip_action($component5);
