@@ -47,6 +47,7 @@ return(^rd_park);
 
 // The hook for a room's set-up: add the room's case before the player lands in it.
 [proc,rd_room_enter](int $room)
+~rd_wits_setup($room);
 p_telejump(~rd_room_arrival($room));
 
 // Ends a run: the rooms' marks, their variables and every puzzle item go. Each room's own reset
@@ -59,7 +60,7 @@ p_telejump(~rd_room_arrival($room));
 %rd_room5_complete = ^false;
 %rd_room6_complete = ^false;
 %rd_room7_complete = ^false;
-%rd_templock_1 = 0;
+~rd_wits_reset;
 %rd_templock_2 = 0;
 ~rd_take_item(rd_cupric_sulphate);
 ~rd_take_item(rd_acetic_acid);
@@ -142,11 +143,18 @@ p_delay(1);
 // A room is failed: its own npc (the one being talked to) sends the player back.
 [label,rd_room_failed]
 ~chatnpc("<p,sad>No... I am very sorry. Apparently you are not up to the challenge. I will return you where you came from, better luck in the future.");
+@rd_failed_out;
+
+// Every failed room ends at Sir Tiffy (the transcript's "tiffy-exit").
+[label,rd_failed_out]
 ~fade_out;
 p_delay(1);
 ~rd_reset_run;
 p_telejump(^rd_park);
 ~fade_in;
+p_delay(1);
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Oh, jolly bad luck, what? Not quite the brainbox you thought you were, eh?");
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Well, never mind! You have an open invitation to join our organisation, so when you're feeling a little smarter, come back and talk to me again.");
 
 // The exit portal of a passed room: the next of the five, and after the fifth the park.
 [label,rd_exit_portal](int $room)
@@ -157,6 +165,7 @@ def_int $place = 0;
 while ($place < 4) {
     if (~rd_room_at($place) = $room) {
         ~rd_room_enter(~rd_room_at(add($place, 1)));
+        ~rd_room_intro(~rd_room_at(add($place, 1)));
         return;
     }
     $place = add($place, 1);
@@ -189,6 +198,6 @@ if (~rd_room_passed($room) = false) {
 [oploc1,rd_room2_exitdoor] @rd_exit_door(2);
 [oploc1,rd_room3_exitdoor] @rd_exit_door(3);
 [oploc1,rd_room4_exitdoor] @rd_exit_door(4);
-[oploc1,rd_room5_exitdoor] @rd_exit_door(5);
+[oploc1,rd_room5_exitdoor] @rd_combolock_door;
 [oploc1,rd_room6_exitdoor] @rd_exit_door(6);
 [oploc1,rd_room7_exitdoor] @rd_exit_door(7);

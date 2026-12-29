@@ -132,6 +132,7 @@ if (~inzone_coord_pair_table(trawler_wreck_zones, coord) = true) {
 }
 p_stopaction;
 anim($anim, 20);
+~rd_patience_act; // Recruitment Drive: an emote breaks Sir Tinley's test.
 // p_delay(~seqlength20ms($anim));
 // 289 tells Throne of Miscellania of the emote (~misc_quest_handle_emote):
 // waits for the Throne of Miscellania port.
