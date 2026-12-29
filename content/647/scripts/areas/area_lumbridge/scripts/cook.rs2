@@ -1,7 +1,19 @@
 [opnpc1,cook]
+// The Lost Tribe: questioning the citizens.
+if (~lost_tribe_citizen(0) = true) {
+    return;
+}
+if (~dttd_touring = true) {
+    @dttd_tour_cook;
+}
 // https://www.youtube.com/watch?v=mtPhS3n2dAo
 if(map_members = ^true &inv_total(inv, trail_clue_medium_anagram002) > 0) {
     @trail_cook;
+}
+
+// Recipe for Disaster: Freeing Pirate Pete, once Aris has sent the player to the cook.
+if(%cookquest = ^cook_complete & %hundred_pirate_quest_var >= ^rfd_pete_started & %hundred_pirate_quest_var < ^rfd_pete_complete) {
+    @rfd_pete_cook;
 }
 
 if(%cookquest = 0) {
@@ -10,6 +22,11 @@ if(%cookquest = 0) {
 } else if(%cookquest = 1) {
     @cooks_assistant_inprogress;
 } else if(%cookquest = ^cook_complete) {
+    if (%hundred_main_quest_var = 1) {
+        @rfd_cook_inprogress;
+    } else if (%hundred_main_quest_var >= 2) {
+        @rfd_cook_after;
+    }
     // 2011's (void-634 Cook, the quest's rework of 15 December 2009): his range
     // is the Cook-o-Matic 25, and its manual is his to give (2011 wiki, Range,
     // 2011-05-21).

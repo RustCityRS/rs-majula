@@ -1,0 +1,10 @@
+// Between a Rock... journal. No dated source has been found for the 2011 journal wording, so the
+// unfinished stages show the quest name only. "QUEST COMPLETE!" is the journal's standard line.
+[label,questlist_betweenarock]
+def_string $text = "";
+
+if (%dwarfrock_quest >= ^betweenarock_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+
+~quest_journal("Between a Rock...", $text);

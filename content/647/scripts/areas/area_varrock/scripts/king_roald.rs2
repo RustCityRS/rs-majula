@@ -16,6 +16,9 @@ if(last_useitem = arravcertificate) {
 if (%myq3_main_quest >= ^myq3_drezel_reported & %myq3_main_quest < ^myq3_hideout_revisited & inv_total(inv, arravcertificate) = 0 & inv_total(inv, arravshield1) = 0 & inv_total(inv, arravshield2) = 0) {
     @myq3_roald_audience;
 }
+if (~defender_invasion_choice = true) {
+    @defender_roald;
+}
 ~chatplayer("<p,happy>Greetings, your majesty.");
 if(inv_total(inv, arravcertificate) > 0) {
     ~chatplayer("<p,happy>Your majesty, I have come to claim the reward for the return of the Shield Of Arrav.");
@@ -42,6 +45,9 @@ if(inv_total(inv, arravshield1) > 0 | inv_total(inv, arravshield2) > 0) {
     ~chatnpc("<p,neutral>Very well.");
     ~chatnpc("<p,neutral>If you get the authenticity of the shield verified by the curator at the museum and then return here with authentication, I will grant you your reward.");
     return;
+}
+if (%firedup_quest > ^firedup_not_started | ~firedup_can_start = true) {
+    @firedup_roald;
 }
 if (%priestperil >= ^priestperil_not_started & %priestperil < ^priestperil_complete) {
     @roald_priestperil_dialogue;

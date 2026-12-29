@@ -21,6 +21,8 @@
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+#[cfg(all(since_592, before_647))]
+use rs_pack::types::{LocAngle, LocShape};
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(since_647)]
 use rs_test::life;
@@ -248,6 +250,15 @@ fn lumbridge_dining_room_doors_let_the_player_through_then_shut() {
 #[test]
 fn swamp_hut_and_piscatoris_doors_close_to_their_original_locs() {
     runner::on_loaded_engine(|engine| {
+        // 592 keeps Father Urhney's door script but has only grass at the hut.
+        #[cfg(since_592)]
+        rs_test::world::place_loc(
+            engine,
+            "door_15056",
+            (3147, 0, 3172),
+            LocShape::WallStraight,
+            LocAngle::North,
+        );
         let mut client = visitor(engine, "swampwalker", 3147, 3172);
         for (closed, x, z) in [("door_15056", 3147, 3172), ("door_14923", 2319, 3677)] {
             engine.harness_telejump(client.pid, x, 0, z);

@@ -164,11 +164,7 @@ if (%myq3_sketches_given = 1) {
 @myq3_safalaan_menu;
 
 // The sketches: charcoal on papyrus, standing on a sickle logo.
-[opheldu,papyrus]
-if (last_useitem = charcoal) {
-    @myq3_sketch;
-}
-~displaymessage(^dm_default);
+// papyrus used with charcoal is handled in quest_golem.rs2's [opheldu,papyrus], which jumps here.
 
 [opheldu,charcoal]
 if (last_useitem = papyrus) {

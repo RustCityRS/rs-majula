@@ -1,0 +1,44 @@
+// 2262
+[proc,clientscript_2262](int $int0, int $int1)
+if ($int0 = 10 | $int0 = 11) {
+    %varclient_738 = $int0;
+}
+if_sethide(loginscreen:com_337, true);
+if_sethide(loginscreen:com_338, true);
+if_sethide(loginscreen:com_309, true);
+if_sethide(loginscreen:com_310, true);
+if_setcolour(loginscreen:com_386, 0x9d845c);
+if_setcolour(loginscreen:com_379, 0x9d845c);
+if (enum(int, boolean, enum_2253, affiliate) = false) {
+    if ($int0 = 10) {
+        if_sethide(loginscreen:com_337, false);
+        if_setcolour(loginscreen:com_386, 0x9c7b48);
+    } else if ($int0 = 11) {
+        if_sethide(loginscreen:com_338, false);
+        if_setcolour(loginscreen:com_379, 0x9c7b48);
+    } else {
+        if (%varclient_738 = 10) {
+            if_sethide(loginscreen:com_337, false);
+            if_setcolour(loginscreen:com_386, 0x9c7b48);
+        }
+        if (%varclient_738 = 11) {
+            if_sethide(loginscreen:com_338, false);
+            if_setcolour(loginscreen:com_379, 0x9c7b48);
+        }
+    }
+} else if ($int0 = 10) {
+    if_sethide(loginscreen:com_309, false);
+    if_setcolour(loginscreen:com_386, 0x9c7b48);
+} else if ($int0 = 11) {
+    if_sethide(loginscreen:com_310, false);
+    if_setcolour(loginscreen:com_379, 0x9c7b48);
+} else {
+    if (%varclient_738 = 10) {
+        if_sethide(loginscreen:com_309, false);
+        if_setcolour(loginscreen:com_386, 0x9c7b48);
+    }
+    if (%varclient_738 = 11) {
+        if_sethide(loginscreen:com_310, false);
+        if_setcolour(loginscreen:com_379, 0x9c7b48);
+    }
+}

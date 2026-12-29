@@ -73,8 +73,9 @@ inv_add(inv, gadderanks_warhammer, 1);
 ~chatnpc_specific("Aurel", burgh_general_store_owner, "<p,happy>Hey there! Gadderanks dropped this warhammer, I guess it belongs to you now!");
 mes("Aurel gives you Gadderanks' Warhammer.");
 
-// Radigad and Polmafi, told about the new base.
-[opnpc1,radigad_ponfit]
+// Radigad and Polmafi, told about the new base. Their triggers are In Search of the Myreque's
+// (quest_routequest/scripts/routequest_myreque.rs2).
+[label,myreque2_radigad]
 if (%myreque_2_quest = ^myreque2_fight_won) {
     ~chatplayer("<p,neutral>Veliaf has asked me to ask you to go down to the new Burgh de Rott base. Can you let Polmafi know as well, I'm taking Ivan to the temple.");
     ~chatnpc("<p,happy>Ok then, I will.");
@@ -85,7 +86,7 @@ if (%myreque_2_quest >= ^myreque2_ivan_at_temple) {
     ~chatnpc("<p,happy>Thanks for doing such good work on the new base, it looks great. Of course, we've tidied up a bit as you can see!");
 }
 
-[opnpc1,polmafi_ferdygris]
+[label,myreque2_polmafi]
 // After The Darkness of Hallowvale (RuneScape Wiki transcript revision 7537415).
 if (%myq3_main_quest >= ^myq3_complete) {
     ~chatnpc("<p,happy>Hey there, it's brilliant that you've been made up into a full member of the Myreque! Proud to know you <displayname>, I do hope we get to work together in the future! Keep up the good work, I'm sure Veliaf appreciates it.");

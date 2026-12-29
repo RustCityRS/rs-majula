@@ -1,0 +1,4 @@
+{% from "views/dev/macros.html" import message %}
+{%- for m in messages %}
+{{ message(m, form, in_topic=in_topic) }}
+{%- endfor %}

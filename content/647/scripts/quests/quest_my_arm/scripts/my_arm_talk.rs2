@@ -1,0 +1,286 @@
+// My Arm's talks, one per stage; every dialogue line is the 2014-05-17 wiki transcript's
+// (oldid 10631322). "You" is the player: ~chatplayer. My Arm is always the talked-to npc, whichever
+// of the myarm / myarm_multi_* types the stage shows him as.
+[opnpc1,myarm] @my_arm_talk;
+[opnpc1,myarm_multi_kitchen] @my_arm_talk;
+[opnpc1,myarm_multi_ardougne] @my_arm_talk;
+[opnpc1,myarm_multi_brimhaven] @my_arm_talk;
+[opnpc1,myarm_multi_village] @my_arm_talk;
+[opnpcu,myarm] @my_arm_use;
+[opnpcu,myarm_multi_kitchen] @my_arm_use;
+[opnpcu,myarm_multi_ardougne] @my_arm_use;
+[opnpcu,myarm_multi_village] @my_arm_use;
+
+[label,my_arm_talk]
+if (%myarm = ^my_arm_agreed) {
+    @my_arm_talk_first;
+}
+if (%myarm = ^my_arm_fetch_lump) {
+    @my_arm_talk_lump_again;
+}
+if (%myarm = ^my_arm_has_lump) {
+    @my_arm_talk_lump;
+}
+if (%myarm = ^my_arm_on_roof) {
+    @my_arm_talk_roof;
+}
+if (%myarm = ^my_arm_has_book) {
+    @my_arm_talk_book_unread;
+}
+if (%myarm = ^my_arm_read_book) {
+    @my_arm_talk_book_read;
+}
+if (%myarm = ^my_arm_soil_told) {
+    @my_arm_talk_soil_again;
+}
+if (%myarm = ^my_arm_soil_done) {
+    @my_arm_talk_soil_done;
+}
+if (%myarm = ^my_arm_at_dock) {
+    @my_arm_talk_dock;
+}
+if (%myarm = ^my_arm_at_brimhaven) {
+    @my_arm_talk_brimhaven;
+}
+if (%myarm = ^my_arm_in_village) {
+    @my_arm_talk_village;
+}
+if (%myarm = ^my_arm_asked_murcaily | %myarm = ^my_arm_hardy_asked) {
+    ~my_arm_say("<p,neutral>You done spoken to Murcaily 'bout goutweed yet?");
+    ~chatplayer("<p,neutral>I'll get around to it.");
+    ~my_arm_say("<p,angry>You slow. My Arm gettin' bored.");
+    return;
+}
+if (%myarm = ^my_arm_rumbled) {
+    @my_arm_talk_rumbled;
+}
+if (%myarm = ^my_arm_back_dock) {
+    @my_arm_talk_back_dock;
+}
+if (%myarm >= ^my_arm_roof_again & %myarm < ^my_arm_roc_dead) {
+    @my_arm_talk_farming;
+}
+if (%myarm = ^my_arm_roc_dead) {
+    @my_arm_talk_harvest;
+}
+if (%myarm = ^my_arm_harvested) {
+    ~my_arm_say("<p,quiz>Did Burntmeat give you nice reward?");
+    ~chatplayer("<p,neutral>No, I haven't asked him yet.");
+    ~my_arm_say("<p,neutral>He downstairs in da kitchen. An' if he give you somefing rubbish, come tell My Arm. Maybe I can reward you better.");
+    return;
+}
+if (%myarm = ^my_arm_burnt_meat) {
+    @my_arm_talk_finish;
+}
+~displaymessage(^dm_default);
+
+[label,my_arm_talk_first]
+~chatplayer("<p,quiz>Before I start helping you with the whole farming thing, could you just explain why you're called My Arm?");
+~my_arm_say("<p,happy>Dat's easy! You know we trolls named after der first thing wot we try to eat when we young?");
+~chatplayer("<p,quiz>Okay, so what did you try to eat?");
+~my_arm_say("<p,neutral>It were my dad's arm. I remember it look so big holding me, I just gotta give it a chew. So he done named me My Arm.");
+~chatplayer("<p,quiz>And no one thinks it's a silly name?");
+~my_arm_say("<p,neutral>Well, I seen worse. Most humans come through here, dey got names with like all numbers and things wot aren't even words!");
+~chatplayer("<p,happy>Okay, okay, I'm sorry! (snigger)");
+~my_arm_say("<p,neutral>If you happy 'bout my name now, I tell you 'bout dis farming job.");
+~chatplayer("<p,happy>Alright, My Arm (snigger snigger), tell me about it.");
+~my_arm_say("<p,happy>Okieday. Now, I heard 'bout dese gouty things before. Da cooks up on Death Plateau were saying dey cooked a man wot had a lump in his pocket dat tasted like goutweed, but wasn't goutweed.");
+~my_arm_say("<p,neutral>My Arm is thinking this is da thingy we need.");
+~chatplayer("<p,quiz>So what do we do about it?");
+~my_arm_say("<p,happy>You go to Death Plateau and search da big cooking pot for da goutweedy lump!");
+~my_arm_set(^my_arm_fetch_lump);
+
+[label,my_arm_talk_lump_again]
+~my_arm_say("<p,quiz>You got da goutweedy lump yet?");
+if (~p_choice2("No, not yet.", 1, "What was it you wanted?", 2) = 1) {
+    ~chatplayer("<p,neutral>No, not yet.");
+    ~my_arm_say("<p,angry>You go getting yourself a move on, yah? My Arm getting bored. Ask Burntmeat if you needin' help findin' da place.");
+    return;
+}
+~chatplayer("<p,quiz>What was it you wanted?");
+~my_arm_say("<p,happy>You is a bit forgetful. If you like, My Arm give you nice tap on head to clear out cobbiewebs from brain.");
+~chatplayer("<p,shock>No! Just tell me what it was you wanted.");
+~my_arm_say("<p,neutral>Okieday, maybe some other time. Now, what you gotta do is go to Death Plateau and fetch me da goutweedy lump from da big cooking pot.");
+~chatplayer("<p,neutral>Oh yes, how could I forget?");
+~my_arm_say("<p,neutral>Perhaps you is a bit thick in da head. Ask Burntmeat if you needin' help findin' da place.");
+
+// $given is 1 when the lump was used on him; either way it must be in the backpack to be handed over.
+[label,my_arm_talk_lump]
+~my_arm_say("<p,quiz>You got da goutweedy lump yet?");
+if (inv_total(inv, myarm_lump) = 0) {
+    ~chatplayer("<p,neutral>No, not yet.");
+    ~my_arm_say("<p,angry>You go getting yourself a move on, yah? My Arm getting bored. Ask Burntmeat if you needin' help findin' da place.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I have it. Here, take the thing.");
+inv_del(inv, myarm_lump, 1);
+~my_arm_say("<p,quiz>Huh. It looking a bit tatty...");
+~chatplayer("<p,angry>So are you.");
+~my_arm_say("<p,neutral>... but it smelling like goutweed.");
+~my_arm_set(^my_arm_lump_eaten);
+~mesbox("My Arm eats the goutweedy lump.");
+~chatplayer("<p,shock>You ate it!");
+~my_arm_say("<p,happy>Yep, it tasting like goutweed too.");
+~chatplayer("<p,quiz>So what are you going to do now?");
+~my_arm_say("<p,happy>Well, now My Arm know dese goutweedy lump things exist, you help me grow one, yah?");
+~chatplayer("<p,neutral>Alright. Where do you need me to start?");
+~my_arm_say("<p,neutral>My Arm done tried farming before. I stick all kindsa things in da ground, but nothing ever grow, not even when I water 'em.");
+~chatplayer("<p,quiz>What did you plant?");
+~my_arm_say("<p,neutral>I bin planting everythin', <displayname>. Sticks, rocks, dead goats... you name it.");
+~chatplayer("<p,quiz>And none of those things grew?");
+~my_arm_say("<p,neutral>Nope, not even a smidgen. My Arm dug 'em up again to see.");
+~chatplayer("<p,quiz>So did you try getting help from someone who knows about farming?");
+~my_arm_say("<p,neutral>Yah, My Arm found a nice farmer and ate him, but he not help much. He taste kinda boring too.");
+~chatplayer("<p,angry>You're not very clever, are you?");
+~my_arm_say("<p,quiz>My ol' mum say I clever enough. What you getting at?");
+~chatplayer("<p,neutral>Oh, nothing. Maybe I should see where you've been doing all this farming?");
+~my_arm_say("<p,happy>Sure t'ing, <displayname>. I show you...");
+~mesbox("My Arm leads you through the Troll Stronghold...");
+~my_arm_set(^my_arm_on_roof);
+p_telejump(^my_arm_roof_coord);
+
+[label,my_arm_talk_roof]
+~my_arm_say("<p,neutral>Dis is my quiet place. No other trolls come up here. It where I bin trying to grow stuff.");
+~chatplayer("<p,neutral>It's a bit windy up here.");
+if (inv_total(inv, feud_camel_pooh_bucket) > 0) {
+    ~my_arm_say("<p,happy>Dat is good, cos you smellin' distinctly whiffy. It like you got all dung in your pockets or something. Or maybe you needing a wash.");
+    ~chatplayer("<p,angry>I wash more than enough!");
+    ~my_arm_say("<p,happy>Okieday, maybe My Arm imagining da smell.");
+} else {
+    ~my_arm_say("<p,neutral>Yup, but My Arm not mind. We trolls not get blown around by wind like diddy little humans.");
+}
+~chatplayer("<p,quiz>So you think you could grow things here?");
+~my_arm_say("<p,neutral>I t'ink so, yah. I got book 'bout farming for you to read.");
+~chatplayer("<p,shock>Where in the world did YOU get a book?");
+~my_arm_say("<p,neutral>Dat farmer I ate had a book with him. My Arm is hopin' you knows how to read.");
+~chatplayer("<p,quiz>Farmer Gricoller's Farming Manual?");
+~my_arm_say("<p,neutral>My Arm not know what in book, so you read it, yuh? Perhaps it tell you how to grow t'ings up on mountain.");
+~chatplayer("<p,neutral>Alright, I'll have a look inside.");
+~my_arm_set(^my_arm_has_book);
+~my_arm_give_book;
+
+// The book: handed over once, and again from him if it is lost.
+[proc,my_arm_give_book]
+if (~my_arm_has_item(myarm_book) = false) {
+    inv_add(inv, myarm_book, 1);
+    ~objbox(myarm_book, "My Arm gives you a farming manual.", 200, 0, calc(^objbox_height / 4));
+}
+
+[label,my_arm_talk_book_unread]
+~my_arm_say("<p,quiz>You know how to read book I got off farmer?");
+~chatplayer("<p,happy>Of course I can read it! Just give me a moment.");
+~my_arm_say("<p,neutral>If you forget how to read, it not a problem. My Arm give you little tap on head and maybe you remember again, no trouble.");
+~chatplayer("<p,neutral>No thanks, that won't be necessary.");
+~my_arm_give_book;
+
+[label,my_arm_talk_book_read]
+~my_arm_say("<p,quiz>You know how to read book I got off farmer?");
+~chatplayer("<p,happy>Of course; I've been reading it.");
+~my_arm_say("<p,happy>Dat's good. Is it any use?");
+~chatplayer("<p,happy>There's a useful section about preparing soil for growing crops. For a mountain area, it says we need to mix three buckets of camel dung and seven buckets of supercompost into the soil.");
+~my_arm_say("<p,angry>Urgh. Dat's a lotta camel dung.");
+if (inv_total(inv, feud_camel_pooh_bucket) >= ^my_arm_dung_needed) {
+    ~chatplayer("<p,happy>Fortunately, I've got enough dung with me.");
+    ~my_arm_say("<p,neutral>My Arm not like to say so earlier, but you bin smellin' like you done a whoopsie.");
+    ~chatplayer("<p,angry>Thanks a lot!");
+    ~my_arm_set(^my_arm_soil_told);
+    return;
+}
+~chatplayer("<p,quiz>Have you any dung in the Stronghold I could use?");
+~my_arm_say("<p,angry>Why you think trolls keep dung in Stronghold? Do you keep dung in your house?");
+~chatplayer("<p,neutral>It was worth a try.");
+~my_arm_say("<p,neutral>You could go ask a camel for some dung. I bet dey got plenty.");
+~chatplayer("<p,quiz>Ask a camel for dung?");
+~my_arm_say("<p,happy>Best way to get somefing: find someone who got plenty of it wot they don't want.");
+~my_arm_set(^my_arm_soil_told);
+if (inv_total(worn, camulet) > 0) {
+    ~chatplayer("<p,happy>How handy - I've got an amulet that lets me talk to camels.");
+    ~my_arm_say("<p,happy>Clever human. Off you go now.");
+} else if (inv_total(inv, camulet) > 0) {
+    ~chatplayer("<p,happy>How handy - I'm already carrying my Camulet.");
+    ~my_arm_say("<p,happy>Clever human. Off you go now.");
+} else if (inv_total(bank, camulet) > 0) {
+    ~chatplayer("<p,neutral>Okay, I guess it's time for me to dig that old Camulet out of the bank.");
+    ~my_arm_say("<p,neutral>That could help. Off you go now.");
+}
+
+[label,my_arm_talk_soil_again]
+~my_arm_say("<p,quiz>You put all dat dung and stuff in da soil yet?");
+~chatplayer("<p,neutral>No, not yet. I'm working on it.");
+~my_arm_say("<p,angry>You be getting move on, <displayname>.");
+
+[label,my_arm_talk_soil_done]
+~chatplayer("<p,happy>I've finished treating that soil patch for you.");
+~my_arm_say("<p,happy>Good, good. Always I bin wanting a farming patch to grow things in. Da soggy bits south of here, they not work at all.");
+~chatplayer("<p,quiz>So what do we need to do now?");
+~my_arm_say("<p,neutral>Now we do like dat man say to Burntmeat. We gotta go to Tai Bwo Wannai Village and see Murcaily 'bout growing goutweed.");
+if (~my_arm_has_item(village_rare_tuber) = true) {
+    ~chatplayer("<p,neutral>We don't need to go there. I've got a gout tuber.");
+    ~my_arm_say("<p,angry>I not wanna be gettin' confused with your tuber. Man tell Burntmeat we need to go see Murcaily to grow goutweed, so dat where we going.");
+    ~chatplayer("<p,angry>You really need to be more flexible.");
+    ~my_arm_say("<p,angry>Trolls not flexible creatures. Humans too flexible; dey got little necks wot snap easy as anything.");
+}
+~chatplayer("<p,neutral>It's a long way to Tai Bwo Wannai Village. We're going to need a boat...");
+~my_arm_set(^my_arm_at_dock);
+%myarm_barnabyswap = 1;
+
+[label,my_arm_talk_dock]
+~my_arm_say("<p,quiz>What we waitin' for here?");
+~chatplayer("<p,neutral>I have to ask Captain Barnaby to let us onto his ship.");
+~my_arm_say("<p,neutral>Okieday, My Arm gonna let you do the talking. He not seem to like me standin' here.");
+
+[label,my_arm_talk_brimhaven]
+~my_arm_say("<p,sad>Urrrgh! My Arm feeling sick...");
+~my_arm_say("<p,neutral>We will meet at da village, yah?");
+~chatplayer("<p,quiz>What?");
+~my_arm_set(^my_arm_in_village);
+~chatplayer("<p,neutral>Oh, he's gone. I hope he knows the way to Tai Bwo Wannai Village.");
+
+[label,my_arm_talk_village]
+if (%myarm_shipchat = 1) {
+    ~my_arm_say("<p,quiz>You done spoken to Murcaily 'bout goutweed yet?");
+    ~chatplayer("<p,neutral>I'll get around to it.");
+    ~my_arm_say("<p,angry>You slow. My Arm gettin' bored.");
+    return;
+}
+~my_arm_say("<p,quiz>So dis is Tai Bwo Wannai Village, huh?");
+~chatplayer("<p,neutral>Yes, that's right. I've been here before when the villagers thought their village was cursed. I had to fetch some special herbs for their shaman.");
+~my_arm_say("<p,quiz>You doin' a lot of favours for people. Is dere anything in it for you?");
+~chatplayer("<p,neutral>I usually get something. Except that time when Burntmeat made me fetch him a 'tasty human' for his stew. All he gave me was some burnt meat.");
+~my_arm_say("<p,quiz>You not like Burntmeat's cooking?");
+~chatplayer("<p,neutral>Believe it or not, I didn't like it at all.");
+~my_arm_say("<p,neutral>Dat a pity. He planning to give you more burnt meat when you done helpin' me. Maybe My Arm think of something better for you. But first you go find Murcaily - he gotta help us grow goutweed.");
+~chatplayer("<p,neutral>Murcaily, right.");
+%myarm_shipchat = 1;
+~my_arm_set(^my_arm_asked_murcaily);
+
+// After "Da Rumble in Da Jungle!".
+[label,my_arm_talk_rumbled]
+~chatplayer("<p,angry>What the heck was all THAT about?");
+~my_arm_say("<p,neutral>You take far too long chattin' with Murcaily. My Arm come in to hurry things up.");
+~chatplayer("<p,shock>You could have really damaged their village!");
+~my_arm_say("<p,happy>Silly humans got such flimsy homes. One good thump an' der walls come down.");
+~chatplayer("<p,angry>If you ever come to my house, I'm not letting you into it.");
+~my_arm_say("<p,quiz>Anyway, you got da goutweedy stuff, right?");
+~chatplayer("<p,neutral>Yes, I've got plenty of hardy gout tubers.");
+~my_arm_say("<p,neutral>Right. Let's get back to da ship an' go back to Ardougne. My Arm fink you need to go to da bank.");
+~chatplayer("<p,quiz>What do you think I need from the bank?");
+~my_arm_say("<p,neutral>See, <displayname>, My Arm done tried planting stuff before, an' da birds around Trollheim Mountain, dey got... interested.");
+~chatplayer("<p,quiz>The birds got interested in watching your farm?");
+~my_arm_say("<p,neutral>Yuh, an' dere was a great BIG one wot started trying to eat whatever I planted.");
+~chatplayer("<p,quiz>Exactly how BIG was this bird?");
+~my_arm_say("<p,neutral>It pretty BIG. You might wanna get some food an' stuff.");
+~chatplayer("<p,quiz>Are we talking bigger than... a pigeon?");
+~my_arm_say("<p,neutral>How 'bout we just go back to Ardougne so you can get your fightin' stuff...");
+~mesbox("The player and My Arm take the boat back to Ardougne.");
+~my_arm_return_boat;
+
+// The Ardougne end of the trip back: My Arm is on the quay (myarm_multi_ardougne shows him at 220).
+[label,my_arm_talk_back_dock]
+~my_arm_say("<p,neutral>You probably wanna go to bank now to fetch yer fightin' stuff. When you finished, go back to da Troll Stronghold. My Arm gonna be waitin' by our farming patch on da roof.");
+~chatplayer("<p,quiz>How are you going to get back to the Troll Stronghold?");
+~my_arm_say("<p,angry>Dat not your problem.");
+~chatplayer("<p,neutral>Alright, I'll see you there.");
+~my_arm_set(^my_arm_roof_again);
+~my_arm_patch_state(^my_arm_patch_weeds);
+%myarm_barnabyswap = 0;

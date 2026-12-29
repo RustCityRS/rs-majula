@@ -9,7 +9,7 @@ use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_util::Pid;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::TypeId;
 
 #[cfg(before_530)]
@@ -32,15 +32,15 @@ impl ClientProtMessage for OpPlayerT {
 
 #[cfg(since_530)]
 #[cfg_attr(rev = "530", client_prot(Fixed(8), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(11), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(11), UserEvent))]
 #[derive(Debug)]
 pub struct OpPlayerT {
     pub pid: Pid,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj: TypeId,
     pub slot: u16,
     pub com: i32,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub ctrl: bool,
 }
 
@@ -65,8 +65,24 @@ impl ClientProtEncode for OpPlayerT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for OpPlayerT {
+    #[cfg(rev = "592")]
+    fn decode(buf: &mut Packet, _: usize) -> Self {
+        let com = buf.g4_alt3();
+        let pid = Pid::new(buf.g2_alt3());
+        let obj = TypeId::from_g2(buf.g2());
+        let slot = buf.g2();
+        let ctrl = buf.g1_alt1() != 0;
+        OpPlayerT {
+            pid,
+            obj,
+            slot,
+            com,
+            ctrl,
+        }
+    }
+
     #[cfg(rev = "647")]
     fn decode(buf: &mut Packet, _: usize) -> Self {
         let pid = Pid::new(buf.g2_alt2());
@@ -100,9 +116,18 @@ impl ClientProtMessage for OpPlayerT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for OpPlayerT {
     const PROT: ClientProt = ClientProt::OpPlayerT;
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4_alt3(self.com);
+        buf.p2_alt3(self.pid.raw());
+        buf.p2(self.obj.g2());
+        buf.p2(self.slot);
+        buf.p1_alt1(self.ctrl as u8);
+    }
 
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {

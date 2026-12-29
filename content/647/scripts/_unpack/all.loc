@@ -1063,7 +1063,7 @@ name=Door
 desc=Securely fastened shut.
 
 // 78
-[loc_78]
+[arena_inactivegate_r]
 active=no
 blockwalk=no
 ambient=15
@@ -22743,7 +22743,7 @@ category=loc_tele_2011
 // 2114
 [coal_truck]
 active=yes
-multivar=crate_rum
+multivar=coal_truck
 multiloc=default,ctu_coal_truck_140
 multiloc=0,ctu_coal_truck_0
 multiloc=1,ctu_coal_truck_1
@@ -29681,7 +29681,7 @@ occlude=yes
 // 289's potterywheel (2642, 2011's potter_s_wheel), potteryoven (2643,
 // pottery_oven) and the Fremenniks' keep their ids. Their examines moved here
 // from examine.loc; those without one take 289's. 289's wheel has no op;
-// 2011's Form is left unanswered, as void-634 leaves it. 289's
+// 2011's Form opens the menu soft clay does (pottery.rs2). 289's
 // forceapproach and ops are the client's, so they are left to the cache.
 desc=Used for fashioning clay items.
 category=potters_wheel
@@ -29824,6 +29824,7 @@ model=8,model_24521
 name=Sinclair family fountain
 occlude=yes
 desc=This fountain suits the garden.
+category=watersource
 
 // 2655
 [murdersign]
@@ -67366,6 +67367,7 @@ width=3
 length=2
 hillskew=yes
 op1=Mine
+op3=hidden
 op4=Prospect
 recolhsl1s=9147
 recolhsl1d=21635
@@ -130216,6 +130218,7 @@ occlude=yes
 width=3
 anim=summon_portal_end
 op1=Enter
+desc=It looks like the magic is failing
 recol1s=13675
 recol1d=5285
 recol2s=11561
@@ -256527,6 +256530,8 @@ model=8,model_16293
 model=8,model_16294
 name=Arctic Pine
 cursor1=1,cursor_woodcutting
+// The pine shows Cut down alone; woodcut.rs2 carries a cut on through the third op, which trees hide (#114).
+op3=hidden
 occlude=yes
 desc=A hardy evergreen pine.
 
@@ -548273,6 +548278,7 @@ width=3
 length=2
 hillskew=yes
 op1=Mine
+op3=hidden
 op4=Prospect
 model=8,model_49407
 name=Mineral deposit

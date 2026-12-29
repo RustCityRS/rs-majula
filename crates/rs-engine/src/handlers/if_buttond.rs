@@ -6,13 +6,13 @@ use crate::handlers::op_common::component_events;
 use crate::handlers::op_common::{component, component_protected, inventory, transmitted_inv};
 #[cfg(since_530)]
 use rs_protocol::network::game::client::if_buttond::IfButtonD;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::inv_buttond::InvButtonD;
 use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for InvButtonD {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let com = self.com.into();
@@ -34,7 +34,7 @@ impl ClientGameHandler for IfButtonD {
     }
 }
 
-/// A drag on an if1 inventory (INV_BUTTOND, before 647) or between if3
+/// A drag on an if1 inventory (INV_BUTTOND, before 592) or between if3
 /// components (IF_BUTTOND, from 530); 530 has both.
 fn handle(
     com: ComId,
@@ -46,7 +46,7 @@ fn handle(
 ) -> Result<(), ScriptError> {
     let _interface = component(active, com)?;
     component(active, com2)?;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     if !if3 && !_interface.draggable {
         return Err(ScriptError::Client(format!(
             "Interface is not draggable: {com}"
@@ -63,7 +63,7 @@ fn handle(
     }
 
     let source_inv = transmitted_inv(active, com);
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     if !if3 && source_inv.is_none() {
         return Err(ScriptError::Client(format!(
             "No inv transmit for interface with id: {com}"
@@ -166,13 +166,13 @@ fn resync(active: &mut ActivePlayer, com: ComId, slot: u16, com2: ComId, slot2: 
                     .collect();
                 slots.dedup_by_key(|(slot, _)| *slot);
                 if !slots.is_empty() {
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     active.update_inv_partial(
                         if Some(id) == source { com } else { com2 },
                         id,
                         &slots,
                     );
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     active.update_inv_partial(id.g2(), &slots);
                 }
             }

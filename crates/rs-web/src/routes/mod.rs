@@ -2,6 +2,8 @@ mod account;
 mod appeal;
 mod create;
 #[cfg(since_647)]
+mod dev;
+#[cfg(since_647)]
 mod email_register;
 #[cfg(before_647)]
 mod hiscores;
@@ -19,7 +21,7 @@ mod recovery_questions;
 mod screenshots;
 mod sign_in;
 #[cfg(since_647)]
-mod weblogin;
+pub(crate) mod weblogin;
 
 use crate::app::{App, AppError};
 use crate::metrics;
@@ -169,6 +171,11 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
                     .layer(no_store()),
             );
     }
+    // The development board: this site's own, not a 2011 page.
+    #[cfg(since_647)]
+    {
+        router = router.merge(dev::router(&app).layer(no_store()));
+    }
     #[cfg(before_647)]
     {
         router = router
@@ -234,9 +241,6 @@ pub fn router(app: Arc<App>, public: &Path) -> Router {
         .with_state(app)
 }
 
-/// Keeps a page out of the browser's cache and history snapshots: a
-/// signed-in page (an account, its messages) shouldn't come back on the
-/// back button after it's left.
 /// The player the 2011 site's login cookie says is logged in, by name, for
 /// the menu's "Log Out". The sites before 2011 have no such login.
 #[cfg(since_647)]
@@ -251,6 +255,20 @@ pub(crate) async fn web_user(_: &App, _: &HeaderMap) -> Result<Option<String>, A
     Ok(None)
 }
 
+/// Whether the menu links the development board: for staff who are logged in.
+#[cfg(since_647)]
+pub(crate) async fn shows_board(app: &App, headers: &HeaderMap) -> Result<bool, AppError> {
+    Ok(dev::viewer(app, headers).await?.staff)
+}
+
+#[cfg(before_647)]
+pub(crate) async fn shows_board(_: &App, _: &HeaderMap) -> Result<bool, AppError> {
+    Ok(false)
+}
+
+/// Keeps a page out of the browser's cache and history snapshots: a
+/// signed-in page (an account, its messages) shouldn't come back on the
+/// back button after it's left.
 fn no_store() -> SetResponseHeaderLayer<HeaderValue> {
     SetResponseHeaderLayer::overriding(header::CACHE_CONTROL, HeaderValue::from_static("no-store"))
 }

@@ -23,16 +23,6 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     id.unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
-#[allow(dead_code)]
-fn loc_id(engine: &Engine, name: &str) -> TypeId {
-    engine
-        .cache
-        .locs
-        .get_by_debugname(name)
-        .unwrap_or_else(|| panic!("no loc {name}"))
-        .id
-}
-
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     let v = id(engine, "varp", "myreque2_multivar");
     engine

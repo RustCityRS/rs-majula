@@ -18,7 +18,7 @@ pub struct RebuildRegion {
     pub xtea_keys: Vec<[i32; 4]>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(RebuildRegion, Immediate, VarShort)]
 pub struct RebuildRegion {
     pub player_x: u16,
@@ -85,9 +85,17 @@ impl ServerProtMessage for RebuildRegion {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for RebuildRegion {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p1(self.map_type);
+            buf.p2_alt3(self.player_z >> 3);
+            buf.p1_alt3(self.force as u8);
+            buf.p2_alt2(self.player_x >> 3);
+            buf.p1_alt3(self.size);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1_alt1(self.size);

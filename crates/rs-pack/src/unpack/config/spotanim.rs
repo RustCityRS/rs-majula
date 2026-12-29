@@ -72,7 +72,7 @@ pub fn emit_spotanim_props(
     if opcode == 8 {
         p.push((8, "contrast".into(), def.contrast.to_string()));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     {
         if def.obey_extra_seq_settings {
             p.push((10, "allowloop".into(), "yes".into()));
@@ -93,7 +93,7 @@ pub fn emit_spotanim_props(
             p.push((opcode, "hillchange".into(), value));
         }
     }
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     if opcode == 9 {
         p.push((9, "hillchange".into(), "rotate".into()));
     }

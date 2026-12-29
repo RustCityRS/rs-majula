@@ -1,0 +1,25 @@
+// 2278
+[proc,clientscript_2278](int $int0, int $int1)
+if ($int0 = 12 | $int0 = 13) {
+    %varclient_738 = $int0;
+}
+if_sethide(loginscreen:com_239, true);
+if_sethide(loginscreen:com_240, true);
+if_setcolour(loginscreen:com_278, 0x9d845c);
+if_setcolour(loginscreen:com_271, 0x9d845c);
+if ($int0 = 12) {
+    if_sethide(loginscreen:com_239, false);
+    if_setcolour(loginscreen:com_278, 0x9c7b48);
+} else if ($int0 = 13) {
+    if_sethide(loginscreen:com_240, false);
+    if_setcolour(loginscreen:com_271, 0x9c7b48);
+} else {
+    if (%varclient_738 = 12) {
+        if_sethide(loginscreen:com_239, false);
+        if_setcolour(loginscreen:com_278, 0x9c7b48);
+    }
+    if (%varclient_738 = 13) {
+        if_sethide(loginscreen:com_240, false);
+        if_setcolour(loginscreen:com_271, 0x9c7b48);
+    }
+}

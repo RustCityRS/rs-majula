@@ -1,0 +1,328 @@
+// The Tale of the Muspah, part 5: A Place to Sleep. Erjolf's advice, the canoe, the cave under the
+// ritual site and Jhallan led to a new resting place.
+// Sources: TC = the current wiki's transcript (2020s), T13 = the OSRS wiki's (2013), W = the 2011
+// wiki's quest guide, C = cache 786.
+// No source found: the carving animation, whether the ride takes longer than the map's sequence, any
+// chathead expression, and how 2011 instanced the cave for one player (C: varbits
+// mah1_instance_on_logout, mah1_instance_x and mah1_instance_z).
+
+// TC, T13: "Advice".
+[label,muspah_erjolf_advice]
+~chatplayer("<p,neutral>Hey, Erjolf?");
+~chatnpc("<p,neutral>Is it gone yet? The monster? Only...I really need a trophy from it.");
+~chatplayer("<p,neutral>Listen, I need to find some way of travelling round the coast.");
+~chatnpc("<p,neutral>The mountains are really steep and slippy, you'll fall for sure!");
+~chatplayer("<p,neutral>Then how about travelling by water?");
+~chatnpc("<p,neutral>Well, I don't have a boat, but you could always make a canoe.");
+~chatnpc("<p,neutral>You did a good job making those fire rafts, a canoe should be no problem.");
+~chatplayer("<p,neutral>Any idea where I can find a log to make one?");
+~chatnpc("<p,neutral>Yes, I keep my eyes open, not like you oldies!");
+~chatnpc("<p,neutral>Meet me on the west coast on the Trollweiss Hunter Area, near where all the land all turns to snow. And bring a hatchet with you!");
+%mah1_canoe_state = ^muspah_canoe_log;
+~muspah_set_progress(^muspah_canoe_told);
+~fade_out;
+p_delay(3);
+~fade_in;
+~chatplayer("<p,neutral>I had better go and find Erjolf.");
+
+// 2011's: C: npc 7405 is a multinpc showing Erjolf (7463) by the fallen log.
+[opnpc1,mah1_erjolf_canoe_multi]
+@muspah_erjolf_coast;
+
+[opnpc1,mah1_erjolf_static]
+@muspah_erjolf_coast;
+
+[label,muspah_erjolf_coast]
+if (%mah1_quest < ^muspah_canoe_told) {
+    return;
+}
+if (%mah1_quest >= ^muspah_complete) {
+    @muspah_erjolf_after;
+}
+if (%mah1_quest = ^muspah_entombed & inv_total(inv, mah1_trophy) > 0) {
+    @muspah_erjolf_trophy;
+}
+if (%mah1_quest < ^muspah_canoe_made) {
+    // TC: "The Canoe".
+    ~chatplayer("<p,neutral>Hi again.");
+    ~chatnpc("<p,neutral>Ha! I got here much faster than you.  I've been waiting ages!");
+    ~chatplayer("<p,neutral>You seem a bit out of breath to be honest.");
+    ~chatnpc("<p,neutral>No, I'm not! I didn't run here really fast just to beat you.");
+    ~chatplayer("<p,neutral>Anyway, I'm more interested in making a canoe.");
+    ~chatnpc("<p,neutral>You should use the great big log over there.");
+    ~chatplayer("<p,neutral>Okay, I'll get to work.");
+    ~chatnpc("<p,neutral>Yes, and don't forget about my trophy!");
+    return;
+}
+// TC: "Talking to Erjolf after making the canoe".
+~chatnpc("<p,neutral>Nice canoe! I knew you'd do a good job. I'd have made a better one though.");
+~chatplayer("<p,neutral>I'm sure you would.");
+~chatnpc("<p,neutral>Anyway, how are you doing at getting me a trophy?");
+~chatplayer("<p,neutral>I'm still working on it.");
+
+// 2011's: C: loc 'mah1_canoe_multi': the fallen log, then the canoe.
+[oploc1,mah1_canoe_multi]
+if (%mah1_quest < ^muspah_canoe_told) {
+    return;
+}
+p_arrivedelay;
+if (%mah1_quest < ^muspah_canoe_made) {
+    // W: a hatchet is needed.
+    def_namedobj $axe = ~woodcutting_axe_checker(true);
+    if ($axe = null) {
+        return;
+    }
+    // TC: "Attempt to make a canoe at the fallen log".
+    ~chatplayer("<p,neutral>Here I go again, making boats.");
+    ~chatplayer("<p,neutral>I better not set fire to this one though.");
+    %mah1_canoe_state = ^muspah_canoe_carved;
+    ~muspah_set_progress(^muspah_canoe_made);
+    return;
+}
+// 2011's: C: interface 'mah1_map_journey' and its outward and return layers.
+if_openmain(mah1_map_journey);
+if_sethide(mah1_map_journey:map_out_layer, false);
+p_delay(7);
+p_telejump(^muspah_canoe_ritual_shore);
+if_close;
+
+[oploc1,mah1_return_canoe]
+p_arrivedelay;
+if_openmain(mah1_map_journey);
+if_sethide(mah1_map_journey:map_return_layer, false);
+p_delay(7);
+p_telejump(^muspah_canoe_home_shore);
+if_close;
+
+// No source found: what the cave says to a player who has not come by canoe.
+[oploc1,mah1_burial_cave_entrance]
+if (%mah1_quest < ^muspah_canoe_made) {
+    return;
+}
+p_arrivedelay;
+p_telejump(^muspah_beneath_arrival);
+~muspah_jhallan_waits;
+
+[oploc1,mah1_burial_cave_exit]
+p_arrivedelay;
+p_telejump(^muspah_beneath_outside);
+
+// Jhallan where the player's stage has him, if he is not there already.
+[proc,muspah_jhallan_waits]
+if (%mah1_quest >= ^muspah_entombed) {
+    ~muspah_jhallan_frozen;
+    return;
+}
+if (%mah1_quest >= ^muspah_resting_found) {
+    ~muspah_jhallan_settled;
+    return;
+}
+if (npc_find(^muspah_jhallan_centre, jhallan, 0, 0) = false) {
+    npc_add(^muspah_jhallan_centre, jhallan, ^max_32bit_int);
+    npc_setmode(none);
+}
+
+[label,muspah_jhallan_later]
+if (inzone(^muspah_beneath_sw, ^muspah_beneath_ne, coord) = false) {
+    if (%mah1_quest >= ^muspah_canoe_told & %mah1_quest <= ^muspah_canoe_made) {
+        @muspah_jhallan_canoe;
+    }
+    return;
+}
+if (%mah1_quest >= ^muspah_resting_found) {
+    // TC's lines on settling, said again.
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Now, if you would be so kind as to bore...the sapphires in around me.");
+    ~chatplayer("<p,neutral>Okay, here I go again.");
+    return;
+}
+if (npc_uid = %follower_uid) {
+    @muspah_jhallan_following;
+}
+if (npc_getmode = playerfollow) {
+    // Following someone else.
+    return;
+}
+if (%mah1_quest = ^muspah_canoe_made) {
+    // TC: "Beneath the Ritual Site".
+    ~chatplayer("<p,neutral>Hello, I made it!");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>And not a moment too soon. My...legs are about to give way, I...can scarcely even think.");
+    ~chatplayer("<p,neutral>You seem to be in pretty bad shape.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes, but now I have arrived!");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>This central point is...directly beneath the ritual stone.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>You can even feel its force...seeping through the mountain.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>You will need to do my thinking for me here. Guide me...to a place where I can rest.");
+    ~chatplayer("<p,neutral>Well, how about right here?");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I'm afraid not. I need somewhere that's...ice cold, where I won't be disturbed by running water or creatures, and that...isn't too light.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>And not in a tunnel, either! I don't want to be...disturbed while sleeping!");
+    ~muspah_set_progress(^muspah_beneath);
+} else {
+    ~chatplayer("<p,neutral>Hello again.");
+}
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Are you ready to guide me to a peaceful...hibernation spot now?");
+def_int $ready = ~p_choice2("Yes, follow me. We'll find somewhere you can rest.", 1, "No, I don't have time for this right now.", 2);
+if ($ready = 2) {
+    ~chatplayer("<p,neutral>No, I don't have time for this right now.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, follow me. We'll find somewhere you can rest.");
+// TC: "If the player has a follower".
+if (~lore_has_familiar = true | npc_finduid(%follower_uid) = true) {
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Be so kind as to remove the...creature that is already following you. Then come and...talk to me again.");
+    return;
+}
+~muspah_set_progress(^muspah_guiding);
+npc_del;
+npc_add(coord, jhallan, ^max_32bit_int);
+%follower_uid = npc_uid;
+%npc_attacking_uid = uid;
+npc_setmode(playerfollow);
+npc_settimer(1);
+
+// Jhallan behind the player. No source found: how far he lags before he catches up, or what
+// becomes of him when the player leaves the cave (ours: he goes, and waits in the middle again).
+[ai_timer,jhallan]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%follower_uid ! npc_uid) {
+    npc_del;
+    return;
+}
+if (inzone(^muspah_beneath_sw, ^muspah_beneath_ne, coord) = false) {
+    %follower_uid = null;
+    npc_del;
+    return;
+}
+if (npc_range(coord) > 15) {
+    npc_tele(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
+    npc_setmode(playerfollow);
+} else if (npc_getmode = null) {
+    npc_setmode(playerfollow);
+}
+
+// TC: "Talking to Jhallan again while he is following the player".
+[label,muspah_jhallan_following]
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes, oh brave adventurer?");
+def_int $option = ~p_choice3("Is this spot peaceful enough for you?", 1, "Can you stop following me?", 2, "Never mind.", 3);
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Can you stop following me? I have something else to do.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>As you wish. Pray...be swift, I feel my strength draining...as we speak.");
+    if (npc_finduid(%follower_uid) = true) {
+        npc_del;
+    }
+    %follower_uid = null;
+    ~muspah_jhallan_waits;
+    return;
+}
+~chatplayer("<p,neutral>Is this spot peaceful enough for you?");
+if (npc_finduid(%follower_uid) = false) {
+    return;
+}
+def_int $spot = ~muspah_spot(npc_coord);
+if ($spot = 1) {
+    // TC: he walks to the middle of the place. Settled before the lines, so that a shut box
+    // leaves no follower behind.
+    npc_settimer(0);
+    npc_setmode(none);
+    npc_walk(^muspah_jhallan_resting);
+    p_delay(3);
+    if (npc_finduid(%follower_uid) = true) {
+        npc_del;
+    }
+    %follower_uid = null;
+    ~muspah_set_progress(^muspah_resting_found);
+    ~muspah_jhallan_waits;
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>How wonderful. Yes, I think this...shall do very nicely.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Now, if you would be so kind as to bore...the sapphires in around me.");
+    ~chatplayer("<p,neutral>Okay, here I go again.");
+    return;
+}
+// No source found: TC's tunnel reply, since no tiles can be told to be a tunnel.
+if ($spot = 2) {
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I'm afraid not, here it is too light. The rays would...penetrate the ice around me, and cause me...to dream again. Who knows what I would...become were that to occur again!");
+} else if ($spot = 3) {
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I'm afraid not. The sound from the streams would disturb...me in my slumber. I must have complete peace. You saw with your own...eyes what became of me the last time I was disturbed.");
+} else if ($spot = 4) {
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I'm afraid not, the hideous creatures here would...disturb me in my slumber. I must have complete peace. You saw with your own...eyes what became of me last time I was disturbed.");
+    ~muspah_jhallan_needs;
+    ~chatplayer("<p,neutral>Perhaps if I killed the creatures first?");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>That will not do at all. They would soon...return, as creatures do. Instead you must find me somewhere completely...peaceful.");
+} else if ($spot = 5) {
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I'm afraid not, here it is too warm. Do you not see...the absence of ice? I could not sustain hibernation here.");
+}
+~muspah_jhallan_needs;
+
+[proc,muspah_jhallan_needs]
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I need somewhere that's...ice cold, where I won't be disturbed by running water or creatures, and that...isn't too light. And not in a tunnel, either! I don't want...to be disturbed while sleeping!");
+
+// What is wrong with a spot: 1 nothing, 2 light, 3 a stream, 4 jellies, 5 little ice, 0 none of
+// these. No source found: every area's bounds (ours, from the maps).
+[proc,muspah_spot](coord $at)(int)
+if (inzone(0_44_161_0_0, 0_44_161_8_7, $at) = true) {
+    return(1);
+}
+if (inzone(0_44_161_7_46, 0_44_161_18_56, $at) = true | inzone(0_44_161_26_38, 0_44_161_32_44, $at) = true | inzone(0_44_161_0_29, 0_44_161_8_40, $at) = true | inzone(0_44_161_54_38, 0_44_161_63_48, $at) = true) {
+    return(2);
+}
+if (inzone(0_44_161_39_37, 0_44_161_46_48, $at) = true | inzone(0_44_161_23_22, 0_44_161_34_29, $at) = true | inzone(0_44_161_46_0, 0_44_161_59_10, $at) = true) {
+    return(3);
+}
+if (inzone(0_44_161_15_31, 0_44_161_24_39, $at) = true | inzone(0_44_161_48_15, 0_44_161_56_23, $at) = true | inzone(0_44_161_23_8, 0_44_161_30_14, $at) = true) {
+    return(4);
+}
+if (inzone(0_44_161_39_53, 0_44_161_50_63, $at) = true | inzone(0_44_161_7_5, 0_44_161_19_19, $at) = true | inzone(0_44_161_33_16, 0_44_161_42_23, $at) = true | inzone(0_44_161_3_25, 0_44_161_8_31, $at) = true) {
+    return(5);
+}
+return(0);
+
+// TC: "Returning to Jhallan", once Erjolf has spoken of the canoe.
+[label,muspah_jhallan_canoe]
+while (true) {
+    def_int $option = ~p_choice5("Erjolf is going to show me where to make a canoe.", 1, "What happened? You were a strange creature before...", 2, "You look a bit...unusual.", 3, "What were you doing in the ice?", 4, "Never mind.", 5);
+    if ($option = 1) {
+        ~chatplayer("<p,neutral>Erjolf is going to show me where to make a canoe.");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Splendid. You can use it to travel to the caves under the ritual site.");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I shall teleport myself there, rather than risking sea travel.");
+        ~chatplayer("<p,neutral>I'll see you there.");
+        return;
+    } else if ($option = 2) {
+        ~muspah_jhallan_happened;
+    } else if ($option = 3) {
+        ~muspah_jhallan_unusual;
+    } else if ($option = 4) {
+        ~muspah_jhallan_ice;
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}
+
+// TC: "Returning to Ali the Wise".
+[label,muspah_ali_told_truth]
+while (true) {
+    def_int $option = ~p_choice4("Who are you?", 1, "What will you do now?", 2, "The Muspah! It's not what it appeared to be!", 3, "Never mind.", 4);
+    if ($option = 1) {
+        ~muspah_ali_who;
+    } else if ($option = 2) {
+        ~muspah_ali_plans;
+    } else if ($option = 3) {
+        ~chatplayer("<p,neutral>The Muspah isn't what it appeared to be!");
+        ~chatnpc("<p,neutral>Oh! So you have some information for me? I must record this!");
+        ~chatplayer("<p,neutral>It's changed into another creature. It turned out to be alive all along, and once I'd freed it, it... changed.");
+        ~chatplayer("<p,neutral>It told me it was a Mahjarrat.  It was quite a shock to suddenly see its head was a skull.");
+        ~chatnpc("<p,neutral>I did not confide in you earlier, adventurer, but I did perhaps wonder if that would be the case.");
+        ~chatnpc("<p,neutral>Remember I said the creature was a myth? I wondered if one of the powerful mages I mentioned had somehow changed in to Muspah form.");
+        ~chatplayer("<p,neutral>He's called Jhallan. He says he's weak and wants to hibernate under the Mahjarrat ritual site.");
+        ~chatplayer("<p,neutral>Apparently the Mahjarrat perform a ritual there which will rejuvinate them.");
+        ~chatnpc("<p,neutral>I advise you to make the most of this opportunity. You should try to communicate further with the creature to see what you can learn.");
+        ~chatplayer("<p,neutral>Okay, I'll go and find out all I can.");
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}

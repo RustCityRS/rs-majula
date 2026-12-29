@@ -1,7 +1,7 @@
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::network::game::server_prot::ServerProt;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[repr(u8)]
 #[derive(Debug)]
 pub enum ZoneProt {
@@ -21,6 +21,27 @@ pub enum ZoneProt {
     MapProjAnimHalfsq = ServerProt::MapProjAnimHalfsq as u8,
     #[cfg(rev = "530")]
     MapProjAnimHalfsqSrc = ServerProt::MapProjAnimHalfsqSrc as u8,
+}
+
+#[cfg(rev = "592")]
+#[repr(u8)]
+#[derive(Debug)]
+pub enum ZoneProt {
+    MapProjAnim = 0,
+    ObjReveal = 1,
+    SoundArea = 2,
+    ObjCount = 3,
+    TextCoord = 4,
+    LocMerge = 5,
+    LocAnim = 6,
+    MapProjAnimHalfsq = 7,
+    ObjDel = 8,
+    LocDel = 9,
+    ObjAdd = 10,
+    MapProjAnimHalfsqSrc = 11,
+    LocAddChange = 12,
+    LocPrefetch = 13,
+    MapAnim = 14,
 }
 
 #[cfg(rev = "647")]

@@ -7,7 +7,7 @@ use rs_io::Packet;
 use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
-#[cfg_attr(any(rev = "530", rev = "647"), client_prot(Fixed(2), UserEvent))]
+#[cfg_attr(before_742, client_prot(Fixed(2), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(7), UserEvent))]
 #[derive(Debug)]
 pub struct OpObj6 {
@@ -29,12 +29,30 @@ impl ClientProtMessage for OpObj6 {
     }
 }
 
-#[cfg(rev = "647")]
+#[cfg(rev = "530")]
+impl ClientProtEncode for OpObj6 {
+    const PROT: ClientProt = ClientProt::OpObj6;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt3(self.obj.g2());
+    }
+}
+
+#[cfg(any(rev = "592", rev = "647"))]
 impl ClientProtMessage for OpObj6 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
         OpObj6 {
             obj: TypeId::from_g2(buf.g2()),
         }
+    }
+}
+
+#[cfg(any(rev = "592", rev = "647"))]
+impl ClientProtEncode for OpObj6 {
+    const PROT: ClientProt = ClientProt::OpObj6;
+
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2(self.obj.g2());
     }
 }
 
@@ -46,24 +64,6 @@ impl ClientProtMessage for OpObj6 {
         let obj = TypeId::from_g2(buf.g2_alt2());
         let z = buf.g2_alt3();
         OpObj6 { obj, x, z, ctrl }
-    }
-}
-
-#[cfg(rev = "530")]
-impl ClientProtEncode for OpObj6 {
-    const PROT: ClientProt = ClientProt::OpObj6;
-
-    fn encode(&self, buf: &mut Packet) {
-        buf.p2_alt3(self.obj.g2());
-    }
-}
-
-#[cfg(rev = "647")]
-impl ClientProtEncode for OpObj6 {
-    const PROT: ClientProt = ClientProt::OpObj6;
-
-    fn encode(&self, buf: &mut Packet) {
-        buf.p2(self.obj.g2());
     }
 }
 
