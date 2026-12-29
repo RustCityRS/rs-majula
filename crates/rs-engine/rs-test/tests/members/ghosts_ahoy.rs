@@ -2068,33 +2068,7 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         );
 
         // The lobster's chest.
-        let p = engine.harness_player_mut(c.pid).unwrap();
-        for stat in 0..4 {
-            p.stats.base_levels[stat] = 99;
-            p.stats.levels[stat] = 99;
-        }
-        wear(engine, c, 3, "rune_scimitar");
-        stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
-        use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
-        let lobster = npc_id(engine, "giant_lobster");
-        for _ in 0..20 {
-            let Some(nid) = engine
-                .npc_list
-                .npcs
-                .iter()
-                .flatten()
-                .find(|n| n.npc.uid.id() == lobster)
-                .map(|n| n.npc.uid.nid())
-            else {
-                break;
-            };
-            c.op_npc(2, nid);
-            settle(engine, c, 20);
-        }
-        stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
-        use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
-        use_loc(engine, c, "ahoy_chest_open", WRECK_X + 34, WRECK_Z + 22);
-        assert_eq!(held(engine, c, "ahoy_map_scrap_3"), 1, "third scrap");
+        lobster_chest(engine, c);
         use_on(engine, c, "ahoy_map_scrap_1", "ahoy_map_scrap_2");
         settle(engine, c, 4);
         assert_eq!(held(engine, c, "ahoy_map_complete"), 1, "the map");
@@ -2136,6 +2110,72 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         let p = engine.harness_player(c.pid).unwrap();
         assert_eq!(p.stats.xp[PRAYER] - xp, 24_000);
         assert_eq!(p.vars.get(QP).as_int(), 5, "quest points");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+/// Opens the lobster's chest, kills the lobster and takes the third scrap.
+fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
+    let p = engine.harness_player_mut(c.pid).unwrap();
+    for stat in 0..4 {
+        p.stats.base_levels[stat] = 99;
+        p.stats.levels[stat] = 99;
+    }
+    wear(engine, c, 3, "rune_scimitar");
+    stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
+    let opened = use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
+    let want = npc_id(engine, "giant_lobster");
+    let lobster = |engine: &Engine| {
+        engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| {
+                let at = n.npc.pathing.coord;
+                (n.npc.uid.nid(), (at.x(), at.z()))
+            })
+    };
+    assert!(lobster(engine).is_some(), "no lobster, told {opened:?}");
+    let mut told = Vec::new();
+    for _ in 0..20 {
+        let Some((nid, _)) = lobster(engine) else {
+            break;
+        };
+        c.op_npc(2, nid);
+        told.extend(settle(engine, c, 20));
+    }
+    let at = engine.harness_player(c.pid).unwrap().pathing.coord;
+    assert!(
+        lobster(engine).is_none(),
+        "lobster alive at {:?}, player at ({}, {}), told {told:?}",
+        lobster(engine).map(|l| l.1),
+        at.x(),
+        at.z()
+    );
+    stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
+    let mut told = use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
+    told.extend(use_loc(
+        engine,
+        c,
+        "ahoy_chest_open",
+        WRECK_X + 34,
+        WRECK_Z + 22,
+    ));
+    assert_eq!(
+        held(engine, c, "ahoy_map_scrap_3"),
+        1,
+        "third scrap, told {told:?}"
+    );
+}
+
+#[test]
+fn the_lobster_guards_the_third_scrap() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = player(engine, "ahoy_velorina", true, CRONE_REMEMBERS, &[]);
+        lobster_chest(engine, &mut client);
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
