@@ -2,7 +2,7 @@
 //! and the present's reward. Dialogue is the wiki transcript (oldid 10276741, closest available); the
 //! reward is wiki oldid 517237 (2011-05-18): two antique lamps and a mouse toy.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

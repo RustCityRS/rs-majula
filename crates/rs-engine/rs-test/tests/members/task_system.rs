@@ -233,10 +233,12 @@ fn five_plantation_bananas_complete_five_a_day() {
             .count();
         assert_eq!(picked, 5, "five bananas: {per_tree:?}");
         assert_eq!(bits(varp(engine, &client, 1000), 0, 2), 5, "varpbit 3566");
+        #[cfg(before_742)]
+        let done = "You have completed the Task 'Five a Day' in the Easy Karamja set!";
+        #[cfg(since_742)]
+        let done = "You have completed the Task 'Five a Day'!";
         assert!(
-            messages
-                .iter()
-                .any(|m| m == "You have completed the Task 'Five a Day' in the Easy Karamja set!"),
+            messages.iter().any(|m| m == done),
             "the task's message: {messages:?}"
         );
         assert_eq!(overall(engine, &client), 1, "one task in total");

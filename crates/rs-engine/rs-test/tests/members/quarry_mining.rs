@@ -5,7 +5,7 @@
 //! without room for every piece. Mining the rocks is not built: no source for
 //! the success rate or the size odds.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

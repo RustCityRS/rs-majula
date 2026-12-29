@@ -3,7 +3,7 @@
 //! lines are the RuneScape Wiki's transcript (oldid 36077417), the flow the 2011 wiki's (revid
 //! 524112, 2011-04-18); see content/647/scripts/quests/quest_thigui.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

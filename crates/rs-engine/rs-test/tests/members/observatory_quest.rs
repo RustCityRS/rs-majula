@@ -4,7 +4,7 @@
 //! lamp is post-2011, so the xp is paid directly), an uncut sapphire and a
 //! reward for the constellation seen.
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

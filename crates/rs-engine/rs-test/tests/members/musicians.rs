@@ -2,7 +2,7 @@
 //! branch, the ghostly piper without a ghostspeak amulet, Listen-to's rest by
 //! the music, the run orb's Rest, and what ends a rest.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;
@@ -613,10 +613,8 @@ fn taking_an_item_ends_the_rest() {
 }
 
 /// Using an inventory item ends the rest (Rest 549877: anything but talking).
-/// Open: no walktrigger or other hook fires for an inventory op, so ending
-/// the rest would mean a call in each item script; listed in the PR.
+/// Every backpack op goes through ~handle_inv_button, which ends it.
 #[test]
-#[ignore = "open: no generic hook for inventory ops"]
 fn using_an_item_ends_the_rest() {
     runner::on_loaded_engine(|engine| {
         let mut client = resting_on(engine, 3222, 3218);
@@ -630,9 +628,12 @@ fn using_an_item_ends_the_rest() {
             .unwrap()
             .set(0, bones, 1);
         cycles(engine, 1);
+        // Examining one does not.
+        client.if_button(10, BACKPACK, 0, bones);
+        cycles(engine, 2);
+        assert!(rested_through(engine, &client), "examine ended the rest");
         client.if_button(1, BACKPACK, 0, bones);
         cycles(engine, 4);
         assert!(stood_up(engine, &client), "item: rested through");
-        let _ = rested_through;
     });
 }

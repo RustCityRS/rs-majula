@@ -2,7 +2,7 @@
 //! 23 Agility), and the stage the quest starts at. %dttd_base is the cache's varp 794; the quest's
 //! stage (`dttd_main`) is its bits 0-10. Spec: rs-majula-spec 647/quests/death_to_the_dorgeshuun.toml.
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

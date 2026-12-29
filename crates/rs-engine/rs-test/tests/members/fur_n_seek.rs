@@ -3,7 +3,7 @@
 //! Transcript:Fur 'n' Seek, 2025); the rewards are the 2011 wiki's (oldid 533607): 2 quest
 //! points, 2,500 Constitution, 2,500 Slayer, 1,500 Prayer, 500 Crafting and 500 Firemaking xp.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

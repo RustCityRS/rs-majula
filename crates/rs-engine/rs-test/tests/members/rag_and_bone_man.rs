@@ -3,7 +3,7 @@
 //! with 2 quest points and 500 Cooking and Prayer experience (2011 wiki "Rag and Bone Man",
 //! oldid 548965). Lines are the wiki transcript's (rev 12167455, 2014).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

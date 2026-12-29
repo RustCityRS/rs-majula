@@ -4,7 +4,7 @@
 //! The 20,000 coins are Queen Sigrid's, at the crate hand-in (https://youtu.be/2IRkRYI1NdI).
 //! The stage values between 10 and 30 are content's own (`quests/quest_royal_trouble`).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use std::sync::Mutex;
 

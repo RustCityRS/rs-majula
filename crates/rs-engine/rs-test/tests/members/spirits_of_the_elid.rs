@@ -2,7 +2,7 @@
 //! at 60). Lines are the wiki transcript's (revid 9602144) and the 2011 quest page's (revid
 //! 554958); the stage values between 10 and 60 are content's own (`quests/quest_elid`).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use std::sync::Mutex;

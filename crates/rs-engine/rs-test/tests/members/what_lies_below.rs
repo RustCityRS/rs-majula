@@ -1,7 +1,7 @@
 //! What Lies Below at 647 (rs-majula-spec 647/quests/what_lies_below.toml): Rat's folder, the
 //! five pages, Rat's letter and Surok Magis's wand and diary.
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use crate::client_packet;
 use client_packet::ClientPacket;

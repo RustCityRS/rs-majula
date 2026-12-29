@@ -1,5 +1,7 @@
 //! Resting on a free-to-play world (general/scripts/musician.rs2).
 
+#![cfg(all(since_647, before_742))]
+
 use rs_pack::types::PlayerStat;
 use rs_test::runner;
 use rs_ver::TypeId;

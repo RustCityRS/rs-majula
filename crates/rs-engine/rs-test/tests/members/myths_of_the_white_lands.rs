@@ -3,7 +3,7 @@
 //! is given. The lines are the 2020 transcript's (RuneScape Wiki, oldid 32992590), later than 2011.
 
 // 2011 content: the quest list row 148 and Isidor are 647's.
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

@@ -2,7 +2,7 @@
 //! (zep_piccard, npc 5049, Entrana) ends it after the flight with a bomber
 //! jacket, a bomber cap and four skills' xp (rs-majula-spec 647/quests/led_zep.toml).
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

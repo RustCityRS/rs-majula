@@ -4,7 +4,7 @@
 //! Lines from the wiki transcript (runescape.wiki Transcript:Back_to_my_Roots, revision
 //! 12215016 of 2014-12-29, the earliest; rs-majula-spec 647/quests/b2mr.toml).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

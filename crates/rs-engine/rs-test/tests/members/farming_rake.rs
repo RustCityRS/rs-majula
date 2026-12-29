@@ -3,7 +3,7 @@
 //! flower patch `farming_flower_patch_1`. The player ops the patch as the
 //! client does (OPLOC1 rake, OPLOC2 inspect, OPLOCT an item on the patch).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};

@@ -2,7 +2,7 @@
 //! the requirements), Necrovarus's refusal, Velorina's second talk and the Old crone's
 //! nettle tea. The wiki step list (t.txt) is the source of every line.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};

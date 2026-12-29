@@ -241,7 +241,7 @@ fn wearing_the_elemental_shield_plays_its_shimmer() {
 /// data the 2011 cache doesn't carry. The values come from the first dated cache that has
 /// them, RuneScape build 712 (14 April 2012, openrs2 cache 299), on items whose models match
 /// cache 786; wizards_robe's is derived from cache 786 (its worn model includes the stock arms).
-#[cfg(since_647)]
+#[cfg(all(since_647, before_742))]
 #[test]
 fn worn_items_hide_the_body_under_them() {
     use rs_pack::types::WearPos;

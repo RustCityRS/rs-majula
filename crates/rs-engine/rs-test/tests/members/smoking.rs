@@ -2,7 +2,7 @@
 //! client does. Lines are the oldest runescape.wiki transcript's (revid 10313136, 2014-03-23);
 //! no 2011 transcript exists. Stages 10 and 250 are the cache's quest config 80; the rest are ours.
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

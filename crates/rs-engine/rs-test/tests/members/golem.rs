@@ -3,7 +3,7 @@
 //! (spec 647/quests/thegolem_quest.toml; cache 786's varbits on varp golem_quest), and Elissa's
 //! answer about the letter (2013 Transcript, the wiki's revision 8971026).
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

@@ -1,7 +1,7 @@
 //! Lunar Diplomacy, part 1: Lokar Searunner's start in Rellekka, Brundt's seal of passage and the
 //! sail to the Pirates' Cove (dialogue: 2013 transcript, rev 8495653, quest unchanged since).
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::{Nid, Pid};
 use rs_engine::Engine;

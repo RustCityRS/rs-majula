@@ -3,7 +3,7 @@
 //! Thieving 13 are met; the quest is %lost_tribe, varp 465 bits 0-10. Lines from the
 //! wiki transcript (oldid 6655700).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

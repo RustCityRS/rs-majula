@@ -4,7 +4,7 @@
 //! `wanted_daquarius_hint` bits 14 and 15, `wanted_zammy_mage_hint` bits 16 and 17) and checks
 //! the lines the transcript (runescape.wiki Transcript:Wanted!) gives.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

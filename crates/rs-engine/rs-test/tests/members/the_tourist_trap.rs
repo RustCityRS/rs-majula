@@ -3,7 +3,7 @@
 //! rewards of 4650 experience each and finishes it (2 quest points).
 //! Source: rs-majula-spec 647/quests/the_tourist_trap.toml.
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

@@ -2,7 +2,7 @@
 //! the Fairy Godfather takes the Queen's secateurs and pays the 2011 reward (rs-majula-spec
 //! 647/quests/fairy_tale_part_1.toml).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

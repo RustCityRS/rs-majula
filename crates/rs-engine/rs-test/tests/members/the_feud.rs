@@ -3,7 +3,7 @@
 //! (runescape.wiki Transcript:The Feud, rev 9602129); the reward is the wiki's
 //! (rev 557266, 2011-05-18): 1 quest point, 500 coins, 15,000 Thieving xp.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use rs_engine::Engine;

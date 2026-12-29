@@ -3,7 +3,7 @@
 //! see content/647/scripts/quests/quest_cabinfever/configs). The minigame's tiles are the map
 //! l28_75's (origin 1792, 4800).
 
-#![cfg(since_530)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

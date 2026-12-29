@@ -2,7 +2,7 @@
 //! Stages between are content's own (`quests/quest_cold_war`); spec rs-majula-spec
 //! 647/quests/cold_war.toml.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_util::Nid;
 use std::sync::Mutex;

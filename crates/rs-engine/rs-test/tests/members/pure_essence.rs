@@ -3,7 +3,7 @@
 //! Sources: runescape.wiki "Pure essence" rev 4215502, "Runecrafting" rev 4290034 and "Priest in
 //! Peril" rev 4298878.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;

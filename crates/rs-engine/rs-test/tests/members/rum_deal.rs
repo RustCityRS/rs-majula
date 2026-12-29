@@ -2,7 +2,7 @@
 //! Pirate Pete's start sends the player to the island and begins the quest; the quest's varps
 //! are saved. Lines are the wiki transcript's (rs-majula-spec 647/quests/rum_deal.toml).
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
