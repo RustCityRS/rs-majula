@@ -95,6 +95,7 @@ while ($roll >= 0) {
     $task = calc($task + 1);
     $roll = calc($roll - ~turael_weight($task));
 }
+%slayer_master = 0;
 %slayer_target = $task;
 %slayer_last_target = $task;
 // Jagex Knowledge Base (2011): 15-50 kills, 10-20 for icefiends.
