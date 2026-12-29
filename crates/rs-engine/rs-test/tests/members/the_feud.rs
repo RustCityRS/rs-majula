@@ -140,3 +140,49 @@ fn the_realisation_pays_the_reward() {
         assert!(errors.is_empty(), "{errors:?}");
     });
 }
+
+/// TEMPORARY probe: where the town's locs stand.
+#[test]
+fn zz_probe() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut out = String::from("PROBE");
+        for name in [
+            "feud_insidestairs_base", "feud_insidestairs_top", "feud_outsidestairs_base",
+            "feud_outsidestairs_top", "feud_ladder", "feud_laddertop_norim", "feud_cactus_row",
+            "feud_closed_door_left", "feud_closed_door_right", "feud_mayors_desk", "feud_mayors_bed",
+            "feud_mayors_picture", "feud_money_bowl", "feud_foodtrough", "feud_foodtrough2",
+            "feud_poison_beer_table",
+        ] {
+            let Some(id) = engine.cache.locs.get_by_debugname(name).map(|l| l.id) else {
+                out += &format!(" NOID:{name}");
+                continue;
+            };
+            for level in 0..3u8 {
+                for x in 3328..3392u16 {
+                    for z in 2944..3008u16 {
+                        if let Some(l) = engine.zones.zone(x, level, z).and_then(|zn| zn.get_loc(x, z, id)) {
+                            out += &format!(" {name}@{level}:{}:{}a{}s{:?}", x - 3328, z - 2944, l.angle(), l.shape());
+                        }
+                    }
+                }
+            }
+        }
+        for level in 0..2u8 {
+            out += &format!(" MAP{level}");
+            for z in (2944..3008u16).rev() {
+                out.push('/');
+                for x in 3328..3392u16 {
+                    out.push(if rsmod::is_flagged(x, z, level, 0x100 | 0x200000) {
+                        '#'
+                    } else if rsmod::is_flagged(x, z, level, 0xff) {
+                        'w'
+                    } else {
+                        '.'
+                    });
+                }
+            }
+        }
+        panic!("{out}");
+    });
+}
