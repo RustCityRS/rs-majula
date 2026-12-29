@@ -323,8 +323,6 @@ fn about((x, z): (u16, u16), level: u8) -> Vec<(u16, u16)> {
         .collect()
 }
 
-/// With Death Plateau and Troll Stronghold done and 31 Herblore, Sanfew asks for goutweed.
-
 /// The loc is on the map at its tile (a failed op then is the script's, not the map's).
 fn on_map(engine: &Engine, loc: &str, (x, z): (u16, u16), level: u8) {
     let ty = id(engine, "loc", loc);
