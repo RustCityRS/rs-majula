@@ -56,7 +56,11 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, value: i32) {
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
-    for _ in 0..ticks {
+    for tick in 0..ticks {
+        // The client's keep-alive: over 100 silent ticks would log the player out.
+        if tick % 20 == 19 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
         engine.tick();
     }
     client.packets();
