@@ -525,3 +525,176 @@ fn the_stone_slab_vein_needs_training() {
         no_errors(engine);
     });
 }
+
+// ---- Part 3: casting, training, slabs, pillars, planks and the tunnel permission ----
+
+/// `Inventory` (149:0).
+const PACK: i32 = 149 << 16;
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, obj: &str) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, 1);
+}
+
+#[test]
+fn the_roles_are_cast_and_brekt_teaches_magma_mining() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, KLAG, 40);
+        let t = say(
+            engine,
+            &mut client,
+            KLAG,
+            &[
+                "You will play the role",
+                "...the TzHaar-Hur.",
+                "We should modify your current role.",
+                "Eh, I guess so.",
+                "That was it.",
+            ],
+        );
+        assert!(t.said("who only gets disturbed"), "{:?}", t.texts);
+        let t = say(
+            engine,
+            &mut client,
+            "tzhaar_mej_kol",
+            &[
+                "You will play the role",
+                "...KetKul-Schmul.",
+                "We should modify your current role.",
+                "That was it.",
+            ],
+        );
+        assert!(t.said("Good idea, JalYt."), "{:?}", t.texts);
+        let t = say(
+            engine,
+            &mut client,
+            "tzhaar_ket_jok",
+            &[
+                "You will play the role",
+                "...JalYt-Jenny.",
+                "We should modify your current role.",
+                "No, we can't have that.",
+                "That was it.",
+            ],
+        );
+        assert!(t.said("I guess that is good enough"), "{:?}", t.texts);
+        // Not everyone has a role yet, so Brekt cannot be told they have.
+        say(engine, &mut client, BREKT, &["Not yet."]);
+        assert_eq!(stage(engine, &client), 41);
+        let t = say(
+            engine,
+            &mut client,
+            "tzhaar_xil_mor",
+            &[
+                "You will play the role",
+                "...TokTz-Ket-Ek-Mack.",
+                "What do you think of your current role?",
+                "That was it.",
+            ],
+        );
+        assert!(t.said("likes that role"), "{:?}", t.texts);
+        let t = say(
+            engine,
+            &mut client,
+            BREKT,
+            &["Yes, all roles have been given out."],
+        );
+        assert!(t.said("Very good work, JalYt!"), "{:?}", t.texts);
+        assert!(t.said("safely mine though magma"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 45);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_trained_player_takes_two_slabs_from_a_wall() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, KLAG, 45);
+        let loc = |engine: &Engine, name: &str| engine.cache.locs.get_by_debugname(name).unwrap().id;
+        let walls = [
+            loc(engine, "obsidian_wall"),
+            loc(engine, "obsidian_wall_31229"),
+        ];
+        give(engine, &client, 0, "bronze_pickaxe");
+        engine.harness_telejump(client.pid, 2537, 0, 5200);
+        settle(engine, &mut client, 3);
+        for (taken, wall) in walls.into_iter().enumerate() {
+            client.op_loc(1, 2536, 5200, wall);
+            settle(engine, &mut client, 20);
+            assert_eq!(
+                have(engine, &client, "dillo_stone_slab"),
+                taken as i64 + 1
+            );
+        }
+        // The wall is now empty.
+        let empty = loc(engine, "obsidian_wall_31230");
+        client.op_loc(1, 2536, 5200, empty);
+        settle(engine, &mut client, 6);
+        assert_eq!(have(engine, &client, "dillo_stone_slab"), 2);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_chisel_makes_a_pillar_of_a_slab() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, KLAG, 45);
+        give(engine, &client, 0, "chisel");
+        give(engine, &client, 1, "hammer");
+        give(engine, &client, 2, "dillo_stone_slab");
+        let obj = |name: &str| engine.cache.objs.get_by_debugname(name).unwrap().id;
+        let (chisel, slab) = (obj("chisel"), obj("dillo_stone_slab"));
+        client.if_button_t(PACK, 0, chisel, PACK, 2, slab);
+        settle(engine, &mut client, 6);
+        assert_eq!(have(engine, &client, "dillo_stone_pillar"), 1);
+        assert_eq!(have(engine, &client, "dillo_stone_slab"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn frok_treats_oak_planks() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "dillo_tzhaar_hur_frok", 45);
+        give(engine, &client, 0, "plank_oak");
+        give(engine, &client, 1, "plank_oak");
+        let t = say(
+            engine,
+            &mut client,
+            "dillo_tzhaar_hur_frok",
+            &["Can you treat these oak planks", "Here you go."],
+        );
+        assert!(t.said("treats the planks"), "{:?}", t.texts);
+        assert_eq!(have(engine, &client, "plank_oak"), 0);
+        assert_eq!(have(engine, &client, "dillo_treated_oak_plank"), 2);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn ket_grol_lets_a_trained_player_into_the_tunnels() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "tzhaar_ket_grol", 45);
+        let t = say(
+            engine,
+            &mut client,
+            "tzhaar_ket_grol",
+            &["I know how to mine through magma now."],
+        );
+        assert!(t.said("Yes, you may."), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 50);
+        no_errors(engine);
+    });
+}
