@@ -958,6 +958,7 @@ fn an_unfinished_pot_does_nothing_and_dessous_tires_of_a_distant_foe() {
         put(engine, &client, "inv", 0, full, 1);
         pour(engine, &mut client, full);
         assert_eq!(npcs(engine, "dessous").len(), 1);
+        let mut trail = Vec::new();
         for _ in 0..3 {
             let Some(&(nid, x, z, _)) = npcs(engine, "dessous").first() else {
                 break;
@@ -968,13 +969,18 @@ fn an_unfinished_pot_does_nothing_and_dessous_tires_of_a_distant_foe() {
                 .expect("a tile away from Dessous");
             engine.harness_telejump(client.pid, far.0, 0, far.1);
             client.op_npc(2, nid);
+            trail.push(format!("from {x},{z} to {},{}:", far.0, far.1));
             for _ in 0..12 {
                 keep_alive(engine, &client);
                 engine.tick();
+                if let Some(&(_, x, z, _)) = npcs(engine, "dessous").first() {
+                    trail.push(format!("{x},{z}"));
+                }
             }
             client.packets();
         }
-        assert!(npcs(engine, "dessous").is_empty(), "he goes back");
+        let left = npcs(engine, "dessous");
+        assert!(left.is_empty(), "he goes back: {}", trail.join(" "));
         assert_eq!(subquest(engine, &client), 2);
         no_errors(engine);
     });
