@@ -1,0 +1,22 @@
+// 195
+[proc,clientscript_195](component $component0)
+%client_timer = 0;
+if_setonclantransmit($component0, "script196(event_com)");
+if_setonfriendtransmit($component0, "script196(event_com)");
+if_setscrollsize($component0, 0, 0);
+if_setscrollpos($component0, 0, 0);
+~scrollbar_vertical(interface_589:clanlistscrollbar, $component0, "scrollbar_dragger_v2,3", "scrollbar_dragger_v2,0", "scrollbar_dragger_v2,1", "scrollbar_dragger_v2,2", "scrollbar_v2,0", "scrollbar_v2,1");
+if_setopcursor(interface_589:drag_layer, 1, friends_arrow_cursor);
+if (%clan_line_pos = -1) {
+    %clan_line_pos = if_getx(interface_589:drag_layer);
+}
+def_int $int1 = calc(if_getwidth($component0) - 25);
+if (%clan_line_pos < 25) {
+    %clan_line_pos = 25;
+} else if (%clan_line_pos > $int1) {
+    %clan_line_pos = $int1;
+}
+~clientscript_197($component0, %clan_line_pos);
+~clientscript_1633;
+if_setonvarcstrtransmit($component0, "clientscript_1632(event_com){varclient_1290}");
+if_setonvarctransmit($component0, "clientscript_1632(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}");

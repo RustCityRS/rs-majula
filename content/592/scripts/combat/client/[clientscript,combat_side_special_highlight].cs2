@@ -1,0 +1,7 @@
+// 1138
+[clientscript,combat_side_special_highlight](component $component0)
+if (%sa_attack > 0) {
+    if_setcolour($component0, 0xffff00);
+} else {
+    if_setcolour($component0, 0x000000);
+}

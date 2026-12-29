@@ -1,7 +1,7 @@
 #[cfg(since_530)]
 use crate::archive::INTERFACES as INTERFACE_ARCHIVE;
 use crate::cache::r#if::IfTypeRaw;
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 use crate::cache::r#if::{COMPARATORS, SCRIPT_OPS};
 #[cfg(since_530)]
 use crate::cache::r#if::{
@@ -16,7 +16,7 @@ use crate::pack::names::AssetNames;
 use crate::pack::pack_registry::PackRegistry;
 #[cfg(before_530)]
 use crate::pack::util::walk;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::types::IfButtonType;
 use crate::types::IfComponentType;
 #[cfg(before_530)]
@@ -733,17 +733,17 @@ pub fn write_interfaces(
     let dir = output_dir.join("interfaces");
     fs::create_dir_all(&dir)?;
     for interface in interfaces {
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let if1 = interface.components.first().is_some_and(|comp| comp.if1);
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         ensure!(
             interface.components.iter().all(|comp| comp.if1 == if1),
             "Interface {} mixes if1 and if3 components",
             interface.id
         );
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let extension = if if1 { "if1" } else { "if3" };
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let extension = "if3";
         let mut text = String::new();
         for (position, component) in interface.components.iter().enumerate() {
@@ -766,7 +766,7 @@ pub fn write_interfaces(
             interface.id,
             names,
             registry,
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             if1,
         )
         .with_context(|| format!("Reading interface {}", interface.id))?;
@@ -824,7 +824,7 @@ fn emit_component(
         IfComponentType::Sprite => "graphic",
         IfComponentType::Model => "model",
         IfComponentType::Line => "line",
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         IfComponentType::Unknown1
         | IfComponentType::Inv
         | IfComponentType::InvText
@@ -896,7 +896,7 @@ fn emit_component(
     if comp.no_click_through && comp.com_type != IfComponentType::Layer {
         writeln!(out, "noclickthrough=yes")?;
     }
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     if comp.if1 {
         return emit_if1(out, comp, group, names);
     }
@@ -1017,7 +1017,7 @@ fn emit_text(out: &mut String, comp: &IfTypeRaw, names: &AssetNames) -> Result<(
     if comp.colour != DEFAULT_COLOUR {
         writeln!(out, "colour={}", format_colour(comp.colour))?;
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if comp.trans != 0 {
         writeln!(out, "trans={}", comp.trans)?;
     }
@@ -1077,7 +1077,7 @@ fn emit_graphic(out: &mut String, comp: &IfTypeRaw, names: &AssetNames) -> Resul
     if comp.click_mask {
         writeln!(out, "clickmask=yes")?;
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if comp.colour != DEFAULT_COLOUR {
         writeln!(out, "colour={}", format_colour(comp.colour))?;
     }
@@ -1189,7 +1189,7 @@ fn emit_ops(out: &mut String, comp: &IfTypeRaw, names: &AssetNames) -> Result<()
     if !comp.op_base.is_empty() {
         writeln!(out, "opbase={}", comp.op_base)?;
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if !comp.pause_text.is_empty() {
         writeln!(out, "pausetext={}", comp.pause_text)?;
     }
@@ -1261,7 +1261,7 @@ fn emit_hooks(
 }
 
 /// An if1 component's own keys, after the ones it shares with if3.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn emit_if1(out: &mut String, comp: &IfTypeRaw, group: u32, names: &AssetNames) -> Result<()> {
     if comp.button_type != IfButtonType::None {
         writeln!(out, "buttontype={}", comp.button_type.config_str())?;
@@ -1403,7 +1403,7 @@ fn emit_if1(out: &mut String, comp: &IfTypeRaw, group: u32, names: &AssetNames) 
     Ok(())
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn emit_margin(out: &mut String, comp: &IfTypeRaw) -> Result<()> {
     if comp.margin_x != 0 || comp.margin_y != 0 {
         writeln!(out, "margin={},{}", comp.margin_x, comp.margin_y)?;
@@ -1411,7 +1411,7 @@ fn emit_margin(out: &mut String, comp: &IfTypeRaw) -> Result<()> {
     Ok(())
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn emit_iops(out: &mut String, comp: &IfTypeRaw) -> Result<()> {
     for (op, text) in comp.iop.iter().enumerate() {
         if !text.is_empty() {
@@ -1422,7 +1422,7 @@ fn emit_iops(out: &mut String, comp: &IfTypeRaw) -> Result<()> {
 }
 
 /// An if1 script, one op to a line: its words without the closing 0.
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 fn emit_script(out: &mut String, script: usize, words: &[u16], names: &AssetNames) -> Result<()> {
     let (&end, ops) = words.split_last().context("Script without its closing 0")?;
     ensure!(end == 0, "Script without its closing 0");
@@ -1467,7 +1467,7 @@ fn emit_script(out: &mut String, script: usize, words: &[u16], names: &AssetName
     Ok(())
 }
 
-#[cfg(all(test, since_530, before_647))]
+#[cfg(all(test, since_530, before_592))]
 mod tests {
     use super::{Interface, write_interfaces};
     use crate::cache::r#if::IfTypeRaw;

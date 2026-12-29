@@ -73,11 +73,11 @@ fn drag(
         .find(|(s, _)| *s == to)
         .map_or(-1, |(_, obj)| *obj as i32);
 
-    // 647's backpack has a backing sprite under each slot (28 + slot); 530's if1 backpack has
+    // 592's backpack has a backing sprite under each slot (28 + slot); 530's if1 backpack has
     // none.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let slot2 = to;
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let slot2 = if backing { 28 + to } else { to };
     client.if_button_d(
         BACKPACK,

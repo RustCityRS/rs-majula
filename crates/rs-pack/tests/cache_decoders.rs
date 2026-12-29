@@ -433,21 +433,21 @@ fn server_param_packer_writes_type_before_key() {
 
 #[test]
 fn loc_models_preserve_shapes_and_groups() {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let data = [1, 2, 1, 35, 10, 4, 86, 4, 14, 3, 0];
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let data = [1, 2, 10, 2, 1, 35, 4, 86, 255, 0, 14, 3, 0];
     let loc: LocTypeRaw = decode(&data);
     let models = loc.models.as_ref().unwrap();
     assert_eq!(models.len(), 2);
     assert_eq!(models[0].shape, 10);
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     {
         assert_eq!(models[0].model, TypeId::new(291));
         assert_eq!(models[1].model, TypeId::new(1110));
         assert_eq!(models[1].shape, 4);
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     {
         assert_eq!(models[0].models.as_ref(), [291, 1110].map(TypeId::new));
         assert!(models[1].models.is_empty());
@@ -456,7 +456,7 @@ fn loc_models_preserve_shapes_and_groups() {
     assert_eq!(loc.width, 3);
     let mut locs = vec![loc];
     LocTypeRaw::post_decode(&mut locs, &());
-    assert_eq!(locs[0].active, Some(u8::from(cfg!(before_647))));
+    assert_eq!(locs[0].active, Some(u8::from(cfg!(before_592))));
     let empty: LocTypeRaw = decode(&[1, 0, 14, 7, 0]);
     assert!(empty.models.unwrap().is_empty());
     assert_eq!(empty.width, 7);
@@ -465,20 +465,20 @@ fn loc_models_preserve_shapes_and_groups() {
 #[cfg(since_254)]
 #[test]
 fn loc_opcode_five_preserves_each_model_list() {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     let data = [5, 2, 1, 35, 4, 86, 14, 3, 0];
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let data = [5, 1, 10, 2, 1, 35, 4, 86, 2, 4, 0, 10, 1, 7, 137, 14, 3, 0];
     let loc: LocTypeRaw = decode(&data);
     let models = loc.models.unwrap();
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     {
         assert_eq!(models.len(), 2);
         assert_eq!(models[0].model, TypeId::new(291));
         assert_eq!(models[1].model, TypeId::new(1110));
         assert!(models.iter().all(|model| model.shape == 10));
     }
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     {
         assert_eq!(models.len(), 1);
         assert_eq!(models[0].models.as_ref(), [291, 1110].map(TypeId::new));

@@ -1,0 +1,19 @@
+// 2228
+[proc,clientscript_2228](string $string0)
+cc_deleteall(loginscreen:com_61);
+if_setscrollpos(loginscreen:com_60, 0, 0);
+if_setscrollsize(loginscreen:com_60, 0, 0);
+if_settext(loginscreen:com_62, $string0);
+def_int $int0 = paraheight($string0, 254, b12_full);
+def_int $int1 = 0;
+if ($int0 > 16) {
+    $int0 = paraheight($string0, 238, b12_full);
+    $int1 = calc(15 * $int0 + 5);
+    if_setsize(loginscreen:com_62, 238, $int1, ^setsize_abs, ^setsize_abs);
+    if_setsize(loginscreen:com_60, 238, 243, ^setsize_abs, ^setsize_abs);
+    if_setscrollsize(loginscreen:com_60, 0, $int1);
+    ~scrollbar_vertical(loginscreen:com_61, loginscreen:com_60, "scrollbar_parchment_dragger_v2,3", "scrollbar_parchment_dragger_v2,0", "scrollbar_parchment_dragger_v2,1", "scrollbar_parchment_dragger_v2,2", "scrollbar_parchment_v2,0", "scrollbar_parchment_v2,1");
+} else {
+    if_setsize(loginscreen:com_62, 254, calc(15 * $int0 + 5), ^setsize_abs, ^setsize_abs);
+    if_setsize(loginscreen:com_60, 254, 243, ^setsize_abs, ^setsize_abs);
+}

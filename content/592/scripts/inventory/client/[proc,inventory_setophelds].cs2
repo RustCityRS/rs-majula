@@ -1,0 +1,32 @@
+// 2833
+[proc,inventory_setophelds](obj $obj0)
+def_string $string0 = oc_iop($obj0, 1);
+if (string_length($string0) > 0) {
+    cc_setop(1, $string0);
+    ~inventory_setcursor(1, 1, $obj0);
+}
+$string0 = oc_iop($obj0, 2);
+if (string_length($string0) > 0) {
+    cc_setop(2, $string0);
+    ~inventory_setcursor(2, 2, $obj0);
+}
+$string0 = oc_iop($obj0, 3);
+if (string_length($string0) > 0) {
+    cc_setop(3, $string0);
+    ~inventory_setcursor(3, 3, $obj0);
+}
+cc_settargetverb("Use");
+cc_settargetopcursor(cursor_use);
+cc_settargetcursors(cursor_use, cursor_default);
+cc_setop(10, "Examine");
+$string0 = oc_iop($obj0, 4);
+if (string_length($string0) > 0) {
+    cc_setop(7, $string0);
+    ~inventory_setcursor(4, 7, $obj0);
+}
+$string0 = oc_iop($obj0, 5);
+if (string_length($string0) > 0) {
+    cc_setop(8, $string0);
+    ~inventory_setcursor(5, 8, $obj0);
+}
+cc_setopbase("<col=ff9040><oc_name($obj0)>");

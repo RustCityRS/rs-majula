@@ -1,0 +1,27 @@
+// 109
+[clientscript,meslayer_mode8](string $string0)
+if (getwindowmode >= ^windowmode_resizable) {
+    if_sethide(toplevel_fullscreen:chattop, false);
+}
+if_sethide(chattop:mes_layer, false);
+if_sethide(chattop:mes_layer_large, true);
+if_sethide(chattop:mes_layer_hide, true);
+if_settext(chattop:mes_text, $string0);
+%meslayermode = 8;
+~meslayer_setupinput("");
+if_setonclick(chattop:mes_layer, null);
+~script2026;
+if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
+if_setondialogabort(chattop:mes_text2, "meslayer_ondialogabort");
+if (%last_namedialog_init = true & string_length(%varclient_1289) > 0) {
+    cc_create(chattop:mes_layer, ^iftype_text, 0);
+    ~meslayer_setupdynamicbutton;
+    cc_settext("Last name entered: <%varclient_1289>");
+    cc_setop(1, "Use:");
+    cc_setopbase("<col=ff9040><removetags(%varclient_1289)></col>");
+    cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %varclient_1289)");
+} else {
+    %varclient_1289 = "";
+    %last_namedialog_init = true;
+}
+~script1188;

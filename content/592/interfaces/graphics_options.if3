@@ -1,0 +1,664 @@
+// 742:0
+[shadow]
+type=rectangle
+x=5
+y=5
+width=500
+height=195
+xmode=abs_centre
+ymode=abs_centre
+colour=0x000000
+fill=yes
+trans=200
+
+// 742:1
+[universe]
+type=layer
+width=500
+height=187
+xmode=abs_centre
+ymode=abs_centre
+onload=graphics_options_init
+
+// 742:2
+[com_2]
+type=rectangle
+width=6
+height=6
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=universe
+colour=0x453c31
+fill=yes
+
+// 742:3
+[com_3]
+type=graphic
+y=20
+width=6
+height=70
+widthmode=minus
+xmode=abs_centre
+layer=universe
+graphic=graphic_2042
+tiling=yes
+colour=0xffffffff
+
+// 742:4
+[com_4]
+type=graphic
+x=3
+y=3
+width=6
+height=46
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=universe
+graphic=graphic_2038
+colour=0xffffffff
+
+// 742:5
+[com_5]
+type=layer
+y=22
+width=6
+height=66
+widthmode=minus
+xmode=abs_centre
+layer=universe
+
+// 742:6
+[com_6]
+type=text
+width=12
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=com_5
+textfont=b12_full
+text=Display mode
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 742:7
+[toolkit_buttons]
+type=layer
+height=17
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=com_5
+
+// 742:8
+[toolkit_0_button]
+type=layer
+x=-120
+width=115
+height=50
+xmode=abs_centre
+ymode=abs_centre
+layer=toolkit_buttons
+
+// 742:9
+[com_9]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_0_button
+textfont=p11_full
+text=Safe Mode
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:10
+[com_10]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_0_button
+graphic=graphic_2438
+colour=0xffffffff
+
+// 742:11
+[toolkit_1_button]
+type=layer
+x=120
+width=115
+height=50
+xmode=abs_centre
+ymode=abs_centre
+layer=toolkit_buttons
+
+// 742:12
+[com_12]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_1_button
+textfont=p11_full
+text=High Detail
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:13
+[com_13]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_1_button
+graphic=graphic_2188
+colour=0xffffffff
+
+// 742:14
+[toolkit_2_button]
+type=layer
+width=115
+height=50
+xmode=abs_centre
+ymode=abs_centre
+layer=toolkit_buttons
+
+// 742:15
+[com_15]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=toolkit_2_button
+textfont=p11_full
+text=Standard Detail
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:16
+[com_16]
+type=graphic
+width=57
+height=35
+xmode=abs_centre
+layer=toolkit_2_button
+graphic=graphic_2185
+colour=0xffffffff
+
+// 742:17
+[com_17]
+type=layer
+y=90
+width=6
+height=65
+widthmode=minus
+xmode=abs_centre
+layer=universe
+
+// 742:18
+[com_18]
+type=graphic
+x=-2
+height=32
+widthmode=minus
+xmode=abs_centre
+layer=com_17
+graphic="v2_stone_borders,33"
+tiling=yes
+colour=0xffffffff
+
+// 742:19
+[com_19]
+type=text
+y=3
+width=12
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=com_17
+textfont=b12_full
+text=Screen Sizing
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 742:20
+[windowmode_1_button]
+type=layer
+x=-90
+y=1
+width=75
+height=60
+xmode=abs_centre
+ymode=abs_centre
+layer=com_17
+
+// 742:21
+[windowmode_1_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_1_button
+graphic=graphic_2174
+colour=0xffffffff
+
+// 742:22
+[windowmode_1_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_1_button
+textfont=p11_full
+text=Fixed
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:23
+[windowmode_2_button]
+type=layer
+y=1
+width=75
+height=60
+xmode=abs_centre
+ymode=abs_centre
+layer=com_17
+
+// 742:24
+[windowmode_2_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_2_button
+graphic=graphic_2175
+colour=0xffffffff
+
+// 742:25
+[windowmode_2_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_2_button
+textfont=p11_full
+text=Resizeable
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:26
+[windowmode_3_button]
+type=layer
+x=90
+y=1
+width=75
+height=60
+xmode=abs_centre
+ymode=abs_centre
+layer=com_17
+
+// 742:27
+[windowmode_3_icon]
+type=graphic
+width=54
+height=46
+xmode=abs_centre
+layer=windowmode_3_button
+graphic=graphic_2176
+colour=0xffffffff
+
+// 742:28
+[windowmode_3_text]
+type=text
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=windowmode_3_button
+textfont=p11_full
+text=Fullscreen
+textalignh=centre
+textalignv=bottom
+textshadow=yes
+colour=0xff991f
+
+// 742:29
+[com_29]
+type=layer
+x=180
+width=75
+height=60
+xmode=abs_centre
+ymode=abs_centre
+layer=com_17
+
+// 742:30
+[resolutions]
+type=layer
+height=16
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=com_29
+
+// 742:31
+[com_31]
+type=layer
+y=155
+width=6
+height=28
+widthmode=minus
+xmode=abs_centre
+layer=universe
+
+// 742:32
+[com_32]
+type=graphic
+height=32
+widthmode=minus
+xmode=abs_centre
+layer=com_31
+graphic="v2_stone_borders,33"
+tiling=yes
+colour=0xffffffff
+
+// 742:33
+[com_33]
+type=text
+y=3
+width=12
+height=17
+widthmode=minus
+xmode=abs_centre
+layer=com_31
+textfont=b12_full
+text=Advanced options
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 742:34
+[advanced]
+type=layer
+y=22
+width=24
+widthmode=minus
+xmode=abs_centre
+layer=com_31
+
+// 742:35
+[brightness_container]
+type=layer
+y=22
+width=128
+height=16
+layer=com_31
+noclickthrough=yes
+
+// 742:36
+[com_36]
+type=graphic
+widthmode=minus
+heightmode=minus
+ymode=abs_centre
+layer=brightness_container
+graphic=km_sliderbase
+colour=0xffffffff
+onclick=loginscreen_slider_click(graphics_options:brightness_dragzone, graphics_options:brightness_slider, 0, 3)
+
+// 742:37
+[brightness_max]
+type=layer
+width=8199
+widthmode=proportion
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=brightness_container
+noclickthrough=yes
+onclick=loginscreen_slider_click(graphics_options:brightness_dragzone, graphics_options:brightness_slider, -1, 3)
+
+// 742:38
+[brightness_dragzone]
+type=layer
+width=16
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=brightness_container
+noclickthrough=yes
+onclick=loginscreen_slider_click(graphics_options:brightness_dragzone, graphics_options:brightness_slider, event_mousex, 3)
+
+// 742:39
+[brightness_slider]
+type=layer
+width=16
+heightmode=minus
+ymode=abs_centre
+layer=brightness_dragzone
+noclickthrough=yes
+dragdepth=1
+ondragcomplete=loginscreen_slider_drag(graphics_options:brightness_dragzone, graphics_options:brightness_slider, event_mousex, 3)
+
+// 742:40
+[com_40]
+type=graphic
+width=16
+height=16
+xmode=abs_centre
+ymode=abs_centre
+layer=brightness_slider
+graphic=km_sliderbutton
+colour=0xffffffff
+
+// 742:41
+[com_41]
+type=graphic
+width=60
+height=32
+widthmode=minus
+xmode=abs_centre
+layer=universe
+graphic="v2_stone_borders,36"
+tiling=yes
+colour=0xffffffff
+
+// 742:42
+[com_42]
+type=graphic
+width=32
+height=32
+layer=universe
+graphic="v2_stone_borders,35"
+colour=0xffffffff
+
+// 742:43
+[com_43]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+layer=universe
+graphic="v2_stone_borders,37"
+colour=0xffffffff
+
+// 742:44
+[com_44]
+type=graphic
+x=-13
+width=32
+height=60
+heightmode=minus
+ymode=abs_centre
+layer=universe
+graphic="v2_stone_borders,1"
+tiling=yes
+colour=0xffffffff
+
+// 742:45
+[com_45]
+type=graphic
+x=-12
+width=32
+height=60
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=universe
+graphic="v2_stone_borders,3"
+tiling=yes
+colour=0xffffffff
+
+// 742:46
+[com_46]
+type=graphic
+y=-12
+width=60
+height=32
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=universe
+graphic="v2_stone_borders,2"
+tiling=yes
+colour=0xffffffff
+
+// 742:47
+[com_47]
+type=graphic
+width=32
+height=32
+ymode=abs_bottom
+layer=universe
+graphic="v2_stone_borders,6"
+colour=0xffffffff
+
+// 742:48
+[com_48]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+ymode=abs_bottom
+layer=universe
+graphic="v2_stone_borders,7"
+colour=0xffffffff
+
+// 742:49
+[com_49]
+type=graphic
+x=10
+y=3
+width=16
+height=16
+xmode=abs_right
+layer=universe
+graphic="v2_stone_close_button,0"
+colour=0xffffffff
+transmitop=1
+op1=Close
+onmouseover=graphic_swapper(event_com, "v2_stone_close_button,1")
+onmouseleave=graphic_swapper(event_com, "v2_stone_close_button,0")
+onop=closebutton_click
+
+// 742:50
+[com_50]
+type=text
+height=22
+widthmode=minus
+xmode=abs_centre
+layer=universe
+textfont=b12_full
+text=Graphics Settings
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff991f
+
+// 742:51
+[dropdown]
+type=layer
+width=100
+height=50
+hide=yes
+noclickthrough=yes
+
+// 742:52
+[com_52]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=dropdown
+colour=0x000000
+fill=yes
+
+// 742:53
+[com_53]
+type=line
+heightmode=minus
+ymode=abs_centre
+layer=dropdown
+colour=0xffff7f
+
+// 742:54
+[com_54]
+type=line
+x=1
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=dropdown
+colour=0xffff7f
+
+// 742:55
+[com_55]
+type=line
+y=1
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=dropdown
+colour=0xffff7f
+
+// 742:56
+[dropdown_list]
+type=layer
+x=1
+width=18
+height=1
+widthmode=minus
+heightmode=minus
+layer=dropdown
+
+// 742:57
+[dropdown_scrollbar]
+type=layer
+x=1
+width=16
+height=1
+heightmode=minus
+xmode=abs_right
+layer=dropdown

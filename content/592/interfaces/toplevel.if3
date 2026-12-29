@@ -1,0 +1,1965 @@
+// 548:0
+[filterbuttons_container]
+type=layer
+y=480
+width=519
+height=23
+
+// 548:1
+[main]
+type=layer
+x=4
+y=4
+width=512
+height=334
+onload=toplevel_init
+
+// 548:2
+[com_2]
+type=graphic
+x=1
+y=1
+width=1
+height=1
+layer=main
+colour=0xffffffff
+opkey1=98,0,1
+opkey2=99,0,1
+opkey3=97,0,1
+opkey4=96,0,1
+onop=camera_control(event_op)
+
+// 548:3
+[maingame]
+type=layer
+clientcode=1337
+width=512
+height=334
+layer=main
+
+// 548:4
+[maindebug]
+type=layer
+clientcode=1405
+x=364
+y=2
+width=145
+height=90
+layer=main
+
+// 548:5
+[mainoverlay]
+type=layer
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=main
+
+// 548:6
+[mainoverlay_clipped]
+type=layer
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=main
+
+// 548:7
+[com_7]
+type=text
+x=431
+y=301
+width=53
+height=19
+layer=main
+textfont=p12_full
+textalignh=centre
+textshadow=yes
+colour=0xff981d
+onload=script1141
+
+// 548:8
+[com_8]
+type=text
+x=431
+y=319
+width=53
+height=19
+layer=main
+textfont=p12_full
+textalignh=centre
+textshadow=yes
+colour=0xff981d
+transmitop=10
+op10= 
+onload=script2433
+onvarcstrtransmit=script2433{varclient_1236}
+
+// 548:9
+[gravestone_layer]
+type=layer
+x=432
+y=258
+width=52
+height=20
+layer=main
+
+// 548:10
+[gravestone_background]
+type=graphic
+width=52
+height=20
+layer=gravestone_layer
+hide=yes
+graphic=gravestone_background
+colour=0xffffffff
+
+// 548:11
+[gravestone_timer]
+type=text
+y=5
+width=48
+height=17
+layer=gravestone_layer
+hide=yes
+textfont=p11_full
+text=00:00
+textalignh=right
+textshadow=yes
+colour=0xff981d
+onmouseleave=statusicons_deltooltip
+onmouserepeat=statusicons_addtooltip(event_com, "Time Until Grave Marker Collapses", event_mousex, event_mousey)
+
+// 548:12
+[statusicons]
+type=layer
+x=15
+y=32
+width=82
+height=25
+xmode=abs_right
+ymode=abs_bottom
+layer=main
+
+// 548:13
+[statusicon_tooltip]
+type=layer
+x=414
+y=263
+width=84
+height=66
+layer=main
+hide=yes
+transmitop=10
+op10=  
+
+// 548:14
+[pmchat]
+type=layer
+width=512
+height=69
+ymode=abs_bottom
+layer=main
+
+// 548:15
+[pvp_warning]
+type=layer
+width=512
+height=69
+ymode=abs_bottom
+layer=main
+
+// 548:16
+[mainmodal]
+type=layer
+width=512
+height=334
+layer=main
+
+// 548:17
+[graphics_confirm_layer]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=main
+
+// 548:18
+[minimap]
+type=layer
+x=516
+width=249
+height=168
+opbase= 
+
+// 548:19
+[com_19]
+type=graphic
+width=519
+height=23
+layer=filterbuttons_container
+graphic=main_stones_bottom
+colour=0xffffffff
+
+// 548:20
+[filterbuttons]
+type=layer
+width=519
+height=23
+layer=filterbuttons_container
+
+// 548:21
+[filterbuttons_disable]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=filterbuttons_container
+hide=yes
+noclickthrough=yes
+
+// 548:22
+[backbase2]
+type=layer
+x=519
+y=466
+width=246
+height=37
+
+// 548:23
+[com_23]
+type=graphic
+width=3
+height=37
+layer=backbase2
+graphic=graphic_1839
+colour=0xffffffff
+
+// 548:24
+[com_24]
+type=graphic
+width=3
+height=37
+xmode=abs_right
+layer=backbase2
+graphic=graphic_1839
+colour=0xffffffff
+
+// 548:25
+[bg_stone8]
+type=graphic
+x=3
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 548:26
+[bg_stone9]
+type=graphic
+x=33
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:27
+[bg_stone10]
+type=graphic
+x=63
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:28
+[bg_stone11]
+type=graphic
+x=93
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:29
+[bg_stone12]
+type=graphic
+x=123
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:30
+[bg_stone13]
+type=graphic
+x=153
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:31
+[bg_stone14]
+type=graphic
+x=183
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 548:32
+[bg_stone15]
+type=graphic
+x=213
+width=30
+height=37
+layer=backbase2
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10=     
+
+// 548:33
+[backbase2_hide]
+type=layer
+width=269
+height=37
+layer=backbase2
+
+// 548:34
+[backbase2_stonehighlight]
+type=layer
+x=-519
+y=-466
+width=765
+height=503
+layer=backbase2
+
+// 548:35
+[stonehighlightalpha8]
+type=graphic
+x=513
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:36
+[stonehighlight8]
+type=graphic
+x=513
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:37
+[stonehighlightalpha9]
+type=graphic
+x=543
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:38
+[stonehighlight9]
+type=graphic
+x=543
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:39
+[stonehighlightalpha10]
+type=graphic
+x=573
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:40
+[stonehighlight10]
+type=graphic
+x=573
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:41
+[stonehighlightalpha11]
+type=graphic
+x=603
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:42
+[stonehighlight11]
+type=graphic
+x=603
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:43
+[stonehighlightalpha12]
+type=graphic
+x=633
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:44
+[stonehighlight12]
+type=graphic
+x=633
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:45
+[stonehighlightalpha13]
+type=graphic
+x=663
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:46
+[stonehighlight13]
+type=graphic
+x=663
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:47
+[stonehighlightalpha14]
+type=graphic
+x=693
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:48
+[stonehighlight14]
+type=graphic
+x=693
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:49
+[stonehighlightalpha15]
+type=graphic
+x=723
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:50
+[stonehighlight15]
+type=graphic
+x=723
+y=-7
+width=48
+height=48
+ymode=abs_bottom
+layer=backbase2_stonehighlight
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 548:51
+[stone8]
+type=graphic
+x=3
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Objectives
+op10=  
+onop=switchside_op(8)
+
+// 548:52
+[stone9]
+type=graphic
+x=33
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Friends List
+op10=   
+onop=switchside_op(9)
+
+// 548:53
+[stone10]
+type=graphic
+x=63
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Ignore List
+op10=   
+onop=switchside_op(10)
+
+// 548:54
+[stone11]
+type=graphic
+x=93
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Clan Chat
+op10=   
+onop=switchside_op(11)
+
+// 548:55
+[stone12]
+type=graphic
+x=123
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Options
+op10=   
+onop=switchside_op(12)
+
+// 548:56
+[stone13]
+type=graphic
+x=153
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Emotes
+op10=   
+onop=switchside_op(13)
+
+// 548:57
+[stone14]
+type=graphic
+x=183
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Music Player
+op10=   
+onop=switchside_op(14)
+
+// 548:58
+[stone15]
+type=graphic
+x=213
+width=30
+height=37
+layer=backbase2_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1,10
+op1=Notes
+op10=    
+onop=switchside_op(15)
+
+// 548:59
+[icon8]
+type=graphic
+x=7
+y=10
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,8"
+colour=0xffffffff
+
+// 548:60
+[icon9]
+type=graphic
+x=37
+y=9
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,9"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:61
+[icon10]
+type=graphic
+x=67
+y=9
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,10"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:62
+[icon11]
+type=graphic
+x=97
+y=9
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,11"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:63
+[icon12]
+type=graphic
+x=127
+y=9
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,12"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:64
+[icon13]
+type=graphic
+x=157
+y=9
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,13"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:65
+[icon14]
+type=graphic
+x=186
+y=8
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,14"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:66
+[icon15]
+type=graphic
+x=217
+y=10
+width=22
+height=22
+layer=backbase2_hide
+graphic="stonemenusideicons,15"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:67
+[com_67]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=backbase2
+hide=yes
+noclickthrough=yes
+
+// 548:68
+[backhmid1]
+type=layer
+x=516
+y=168
+width=249
+height=37
+onvarctransmit=if_side_stone_set{if_side_combat, if_side_stats, if_side_journal, if_side_achievements, if_side_inv, if_side_worn, if_side_prayer, if_side_magic, if_side_objectives, if_side_friends, if_side_ignore, if_side_clanchat, if_side_options1, if_side_options2, if_side_music, if_side_notes}
+
+// 548:69
+[com_69]
+type=graphic
+width=3
+height=37
+layer=backhmid1
+graphic=graphic_1838
+colour=0xffffffff
+
+// 548:70
+[com_70]
+type=graphic
+x=3
+width=3
+height=37
+layer=backhmid1
+graphic=graphic_1839
+colour=0xffffffff
+
+// 548:71
+[com_71]
+type=graphic
+width=3
+height=37
+xmode=abs_right
+layer=backhmid1
+graphic=graphic_1839
+colour=0xffffffff
+
+// 548:72
+[bg_stone0]
+type=graphic
+x=6
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:73
+[bg_stone1]
+type=graphic
+x=36
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:74
+[bg_stone2]
+type=graphic
+x=66
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:75
+[bg_stone3]
+type=graphic
+x=96
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:76
+[bg_stone4]
+type=graphic
+x=126
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:77
+[bg_stone5]
+type=graphic
+x=156
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:78
+[bg_stone6]
+type=graphic
+x=186
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:79
+[bg_stone7]
+type=graphic
+x=216
+width=30
+height=37
+layer=backhmid1
+graphic=graphic_1835
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:80
+[backhmid1_hide]
+type=layer
+width=249
+height=37
+layer=backhmid1
+transmitop=10
+op10= 
+onload=switchside_init
+
+// 548:81
+[stone0]
+type=graphic
+x=6
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Combat Styles
+opkey1=5,0
+onop=switchside_op(0)
+
+// 548:82
+[stone1]
+type=graphic
+x=36
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Stats
+onop=switchside_op(1)
+
+// 548:83
+[stone2]
+type=graphic
+x=66
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Quest List
+onop=switchside_op(2)
+
+// 548:84
+[stone3]
+type=graphic
+x=96
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Achievement Diaries
+onop=switchside_op(3)
+
+// 548:85
+[stone4]
+type=graphic
+x=126
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Inventory
+opkey1=1,0
+onop=switchside_op(4)
+
+// 548:86
+[stone5]
+type=graphic
+x=156
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Worn Equipment
+opkey1=2,0
+onop=switchside_op(5)
+
+// 548:87
+[stone6]
+type=graphic
+x=186
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Prayer List
+opkey1=3,0
+onop=switchside_op(6)
+
+// 548:88
+[stone7]
+type=graphic
+x=216
+width=30
+height=37
+layer=backhmid1_hide
+graphic=graphic_1836
+colour=0xffffffff
+transmitop=1
+op1=Magic Spellbook
+opkey1=4,0
+onop=switchside_op(7)
+
+// 548:89
+[icon0]
+type=graphic
+x=9
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,0"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:90
+[icon1]
+type=graphic
+x=40
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,1"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:91
+[icon2]
+type=graphic
+x=70
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,2"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:92
+[icon3]
+type=graphic
+x=100
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,3"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:93
+[icon4]
+type=graphic
+x=130
+y=9
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,4"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:94
+[icon5]
+type=graphic
+x=159
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,5"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:95
+[icon6]
+type=graphic
+x=190
+y=8
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,6"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:96
+[icon7]
+type=graphic
+x=220
+y=9
+width=22
+height=22
+layer=backhmid1_hide
+graphic="stonemenusideicons,7"
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:97
+[com_97]
+type=layer
+width=765
+height=503
+layer=backhmid1
+
+// 548:98
+[stonehighlightalpha0]
+type=graphic
+x=-3
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+
+// 548:99
+[stonehighlight0]
+type=graphic
+x=-3
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+
+// 548:100
+[stonehighlightalpha1]
+type=graphic
+x=27
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:101
+[stonehighlight1]
+type=graphic
+x=27
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:102
+[stonehighlightalpha2]
+type=graphic
+x=57
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:103
+[stonehighlight2]
+type=graphic
+x=57
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:104
+[stonehighlightalpha3]
+type=graphic
+x=87
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:105
+[stonehighlight3]
+type=graphic
+x=87
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:106
+[stonehighlightalpha4]
+type=graphic
+x=117
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:107
+[stonehighlight4]
+type=graphic
+x=117
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:108
+[stonehighlightalpha5]
+type=graphic
+x=147
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:109
+[stonehighlight5]
+type=graphic
+x=147
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:110
+[stonehighlightalpha6]
+type=graphic
+x=177
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:111
+[stonehighlight6]
+type=graphic
+x=177
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:112
+[stonehighlightalpha7]
+type=graphic
+x=207
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1841
+alpha=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:113
+[stonehighlight7]
+type=graphic
+x=207
+y=-4
+width=48
+height=48
+layer=com_97
+graphic=graphic_1840
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 548:114
+[com_114]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=backhmid1
+hide=yes
+noclickthrough=yes
+
+// 548:115
+[backleft1]
+type=layer
+y=4
+width=4
+height=334
+
+// 548:116
+[com_116]
+type=graphic
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=backleft1
+graphic=backleft1
+colour=0xffffffff
+
+// 548:117
+[backright2]
+type=layer
+x=737
+y=205
+width=28
+height=261
+
+// 548:118
+[com_118]
+type=graphic
+width=28
+height=261
+layer=backright2
+graphic=side_background_right
+colour=0xffffffff
+
+// 548:119
+[backtop1]
+type=layer
+width=516
+height=4
+
+// 548:120
+[mainborder_right]
+type=layer
+x=516
+y=205
+width=3
+height=133
+
+// 548:121
+[com_121]
+type=graphic
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=mainborder_right
+graphic=graphic_1120
+colour=0xffffffff
+
+// 548:122
+[com_122]
+type=graphic
+width=516
+height=4
+layer=backtop1
+graphic=main_top
+colour=0xffffffff
+
+// 548:123
+[backvmid2]
+type=layer
+x=519
+y=205
+width=28
+height=261
+
+// 548:124
+[com_124]
+type=graphic
+width=28
+height=133
+layer=backvmid2
+graphic=side_background_left1
+colour=0xffffffff
+
+// 548:125
+[com_125]
+type=graphic
+y=133
+width=28
+height=128
+layer=backvmid2
+graphic=side_background_left2
+colour=0xffffffff
+
+// 548:126
+[com_126]
+type=graphic
+width=249
+height=4
+layer=minimap
+graphic=main_top2
+tiling=yes
+colour=0xffffffff
+
+// 548:127
+[map]
+type=graphic
+clientcode=1338
+x=35
+y=9
+width=152
+height=152
+layer=minimap
+graphic=mapmask
+colour=0xffffffff
+
+// 548:128
+[compass]
+type=graphic
+clientcode=1339
+x=11
+y=8
+width=33
+height=33
+layer=minimap
+graphic=compassmask
+colour=0xffffffff
+
+// 548:129
+[compass_clickzone]
+type=layer
+x=10
+y=7
+width=35
+height=35
+layer=minimap
+noclickthrough=yes
+transmitop=1
+op1=Face North
+onload=script2758(event_com)
+
+// 548:130
+[worldmap_icon]
+type=graphic
+x=10
+y=124
+width=34
+height=34
+layer=minimap
+graphic="toplevel_worldmap_button,0"
+colour=0xffffffff
+transmitop=1
+op1=World Map
+onmouseover=graphic_swapper(event_com, "toplevel_worldmap_button,1")
+onmouseleave=graphic_swapper(event_com, "toplevel_worldmap_button,0")
+
+// 548:131
+[mapback]
+type=graphic
+y=4
+width=249
+height=157
+layer=minimap
+graphic=mapback
+colour=0xffffffff
+
+// 548:132
+[com_132]
+type=graphic
+y=161
+width=249
+height=7
+layer=minimap
+graphic=minimap_bottom
+colour=0xffffffff
+
+// 548:133
+[logoutbutton]
+type=graphic
+x=228
+width=21
+height=21
+layer=minimap
+graphic="km_helpandexit21x21,3"
+colour=0xffffffff
+transmitop=1
+op1=Log Out
+onmouseover=graphic_swapper(event_com, "km_helpandexit21x21,4")
+onmouseleave=graphic_swapper(event_com, "km_helpandexit21x21,3")
+onop=switchside(99)
+onclick=graphic_swapper(event_com, "km_helpandexit21x21,5")
+
+// 548:134
+[topstat_hitpoints]
+type=layer
+x=174
+y=14
+width=57
+height=34
+layer=minimap
+
+// 548:135
+[advisorbutton]
+type=graphic
+x=208
+width=21
+height=21
+layer=minimap
+graphic="km_helpandexit21x21,0"
+colour=0xffffffff
+transmitop=1
+op1=Advisor
+onmouseover=graphic_swapper(event_com, "km_helpandexit21x21,1")
+onmouseleave=graphic_swapper(event_com, "km_helpandexit21x21,0")
+onclick=graphic_swapper(event_com, "km_helpandexit21x21,2")
+
+// 548:136
+[topstat_prayer]
+type=layer
+x=190
+y=53
+width=57
+height=34
+layer=minimap
+
+// 548:137
+[topstat_run]
+type=layer
+x=190
+y=92
+width=57
+height=34
+layer=minimap
+
+// 548:138
+[com_138]
+type=graphic
+x=10
+y=75
+width=64
+height=64
+xmode=abs_right
+layer=minimap
+graphic="topstat_alpha_glow,0"
+alpha=yes
+colour=0xffffffff
+onload=topstat_run_glow_onload(event_com)
+onvarctransmit=topstat_run_glow_timer_init(event_com){option_run_status_varc}
+
+// 548:139
+[topstat_lore]
+type=layer
+x=174
+y=127
+width=57
+height=34
+layer=minimap
+
+// 548:140
+[com_140]
+type=model
+width=65
+height=65
+layer=minimap
+hide=yes
+model=model_41760
+modelangle=512,256,0
+modelzoom=1000
+modelanim=seq_10221
+modelunknown=0,3000,0
+
+// 548:141
+[minimap_disable]
+type=layer
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=minimap
+hide=yes
+noclickthrough=yes
+
+// 548:142
+[chattop_container]
+type=layer
+y=338
+width=519
+height=142
+onload=subchanged_init(event_com)
+
+// 548:143
+[chattop]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=chattop_container
+
+// 548:144
+[chat_disable]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=chattop_container
+hide=yes
+noclickthrough=yes
+
+// 548:145
+[side]
+type=layer
+x=547
+y=205
+width=190
+height=261
+
+// 548:146
+[com_146]
+type=graphic
+width=190
+height=261
+layer=side
+graphic=side_background
+colour=0xffffffff
+
+// 548:147
+[sidemodal]
+type=layer
+width=190
+height=261
+layer=side
+
+// 548:148
+[sidemodal2]
+type=layer
+width=190
+height=261
+layer=side
+hide=yes
+
+// 548:149
+[side_hide]
+type=layer
+width=190
+height=261
+layer=side
+
+// 548:150
+[com_150]
+type=model
+width=65
+height=65
+layer=side
+hide=yes
+model=model_41760
+modelangle=512,256,0
+modelzoom=1000
+modelanim=seq_10221
+modelunknown=0,3000,0
+
+// 548:151
+[side_disable]
+type=layer
+widthmode=minus
+heightmode=minus
+layer=side
+hide=yes
+noclickthrough=yes
+
+// 548:152
+[side0]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:153
+[side1]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:154
+[side2]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:155
+[side3]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:156
+[side4]
+type=layer
+width=190
+height=261
+layer=side_hide
+
+// 548:157
+[side5]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:158
+[side6]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:159
+[side7]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:160
+[side8]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:161
+[side9]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:162
+[side10]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:163
+[side11]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:164
+[side12]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:165
+[side13]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:166
+[side14]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+transmitop=10
+op10= 
+
+// 548:167
+[side15]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+transmitop=10
+op10= 
+
+// 548:168
+[side94]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+transmitop=10
+op10= 
+
+// 548:169
+[side95]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:170
+[side99]
+type=layer
+width=190
+height=261
+layer=side_hide
+hide=yes
+
+// 548:171
+[statusicon_tooltip_bg]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=statusicon_tooltip
+colour=0xffffa0
+fill=yes
+transmitop=10
+op10=  
+
+// 548:172
+[statusicon_tooltip_outline]
+type=rectangle
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=statusicon_tooltip
+colour=0x000000
+transmitop=10
+op10=  
+
+// 548:173
+[statusicon_tooltip_text]
+type=text
+width=16391
+height=16391
+widthmode=proportion
+heightmode=proportion
+layer=statusicon_tooltip
+textfont=p12_full
+textalignh=centre
+textalignv=centre
+colour=0x000000
+transmitop=10
+op10=  

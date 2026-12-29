@@ -63,16 +63,27 @@ impl InfoMessage for PlayerInfoExactMove {
     }
 }
 
-#[cfg(rev = "647")]
+#[cfg(all(since_592, before_742))]
 impl InfoMessage for PlayerInfoExactMove {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
         buf.p1_alt3(self.start_x);
         buf.p1(self.start_z);
-        buf.p1_alt2(self.end_x);
-        buf.p1_alt3(self.end_z);
-        buf.p2_alt2(self.begin);
-        buf.p2(self.finish);
-        buf.p1_alt2(self.dir);
+        #[cfg(rev = "592")]
+        {
+            buf.p1_alt3(self.end_x);
+            buf.p1(self.end_z);
+            buf.p2(self.begin);
+            buf.p2_alt2(self.finish);
+            buf.p1_alt1(self.dir);
+        }
+        #[cfg(rev = "647")]
+        {
+            buf.p1_alt2(self.end_x);
+            buf.p1_alt3(self.end_z);
+            buf.p2_alt2(self.begin);
+            buf.p2(self.finish);
+            buf.p1_alt2(self.dir);
+        }
     }
 
     fn sizeof(&self) -> usize {

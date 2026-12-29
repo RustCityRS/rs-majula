@@ -1,0 +1,10 @@
+// The Fremennik Isles' journal, row 118 of the quest list (struct_629).
+// 2011's: cache 786 struct_629 param_845 "The Fremennik Isles".
+// No source found: any journal wording, so a stage shows no text. The completed marker is the one
+// every quest journal ends with.
+[label,questlist_fris]
+def_string $text = "";
+if (%fris_quest >= ^fris_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Fremennik Isles", $text);

@@ -1,4 +1,8 @@
 [opnpc1,ned]
+// The Medium Lumbridge and Draynor Tasks' rewards (tasks/scripts/task_rewards.rs2).
+if (~taskmaster_topic(3) = true) {
+    return;
+}
 // Treasure Trail
 if(map_members = ^true & inv_total(inv, trail_clue_easy_simple021) = 1) {
     @trail_ned;
@@ -79,6 +83,7 @@ if(inv_total(inv, coins) < 15) {
 ~mesbox("You hand Ned 15 coins.|Ned gives you a coil of rope.");
 inv_del(inv, coins, 15);
 inv_add(inv, rope, 1);
+~fris_ned_extra_rope;
 
 [label,ned_decline_rope]
 ~chatplayer("<p,neutral>No thanks, Ned, I don't need any.");
@@ -98,6 +103,7 @@ inv_add(inv, rope, 1);
 ~mesbox("You hand over 4 balls of wool.|Ned gives you a coil of rope.");
 inv_del(inv, ball_of_wool, 4);
 inv_add(inv, rope, 1);
+~fris_ned_extra_rope;
 
 [label,ned_sweater]
 ~chatplayer("<p,neutral>Could you knit me a sweater?");

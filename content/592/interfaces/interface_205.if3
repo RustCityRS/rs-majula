@@ -1,0 +1,498 @@
+// 205:0
+[contents]
+type=layer
+width=475
+height=300
+xmode=abs_centre
+ymode=abs_centre
+
+// 205:1
+[com_1]
+type=graphic
+width=2
+height=2
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=contents
+graphic=tradebacking
+colour=0x000000
+
+// 205:2
+[com_2]
+type=graphic
+width=32
+height=32
+layer=contents
+graphic="v2_stone_borders,35"
+colour=0x000000
+
+// 205:3
+[com_3]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+layer=contents
+graphic="v2_stone_borders,37"
+colour=0x000000
+
+// 205:4
+[com_4]
+type=graphic
+width=32
+height=32
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,6"
+colour=0x000000
+
+// 205:5
+[com_5]
+type=graphic
+width=32
+height=32
+xmode=abs_right
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,7"
+colour=0x000000
+
+// 205:6
+[com_6]
+type=graphic
+x=-13
+width=32
+height=64
+heightmode=minus
+ymode=abs_centre
+layer=contents
+graphic="v2_stone_borders,1"
+tiling=yes
+colour=0x000000
+
+// 205:7
+[com_7]
+type=graphic
+x=-12
+width=32
+height=64
+heightmode=minus
+xmode=abs_right
+ymode=abs_centre
+layer=contents
+graphic="v2_stone_borders,3"
+tiling=yes
+colour=0x000000
+
+// 205:8
+[com_8]
+type=graphic
+width=64
+height=32
+widthmode=minus
+xmode=abs_centre
+layer=contents
+graphic="v2_stone_borders,36"
+tiling=yes
+colour=0x000000
+
+// 205:9
+[com_9]
+type=graphic
+y=-12
+width=64
+height=32
+widthmode=minus
+xmode=abs_centre
+ymode=abs_bottom
+layer=contents
+graphic="v2_stone_borders,2"
+tiling=yes
+colour=0x000000
+
+// 205:10
+[com_10]
+type=text
+height=22
+widthmode=minus
+xmode=abs_centre
+layer=contents
+textfont=b12_full
+text=Select skin colour and gender
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 205:11
+[close]
+type=graphic
+x=9
+y=3
+width=16
+height=16
+xmode=abs_right
+layer=contents
+graphic="v2_stone_close_button,0"
+colour=0x000000
+transmitop=1,10
+op1=Close
+op10= 
+onmouseover=graphic_swapper(event_com, "v2_stone_close_button,1")
+onmouseleave=graphic_swapper(event_com, "v2_stone_close_button,0")
+onop=closebutton_click
+
+// 205:12
+[malehead]
+type=model
+x=80
+y=147
+width=32
+height=32
+layer=contents
+model=null
+modelangle=0,1800,0
+modelzoom=1550
+modelunknown=0,1550,0
+onload=makeover_headsetup(event_com, karamja_man)
+
+// 205:13
+[femalehead]
+type=model
+x=80
+y=148
+width=32
+height=32
+xmode=abs_right
+layer=contents
+model=null
+modelangle=0,200,0
+modelzoom=1400
+modelunknown=0,1400,0
+onload=makeover_headsetup(event_com, the_lady_of_the_lake)
+
+// 205:14
+[choosemale]
+type=text
+x=40
+y=245
+width=115
+height=15
+layer=contents
+textfont=b12_full
+text=MALE
+textalignh=centre
+colour=0x000000
+transmitop=1
+op1=Select Male
+onload=makeover_gender_resynch(interface_205:choosemale, interface_205:choosefemale)
+onvartransmit=makeover_gender_resynch(interface_205:choosemale, interface_205:choosefemale){gimp_temp_var}
+onop=makeover_gender_force(event_op, 0, interface_205:choosemale, interface_205:choosefemale)
+
+// 205:15
+[choosefemale]
+type=text
+x=40
+y=245
+width=115
+height=15
+xmode=abs_right
+layer=contents
+textfont=b12_full
+text=FEMALE
+textalignh=centre
+colour=0x000000
+transmitop=1
+op1=Select Female
+onop=makeover_gender_force(event_op, 1, interface_205:choosemale, interface_205:choosefemale)
+
+// 205:16
+[choosemale2]
+type=layer
+x=35
+y=70
+width=120
+height=160
+layer=contents
+transmitop=1
+op1=Select Male
+onop=makeover_gender_force(event_op, 0, interface_205:choosemale, interface_205:choosefemale)
+
+// 205:17
+[choosefemale2]
+type=layer
+x=35
+y=70
+width=120
+height=160
+xmode=abs_right
+layer=contents
+transmitop=1
+op1=Select Female
+onop=makeover_gender_force(event_op, 1, interface_205:choosemale, interface_205:choosefemale)
+
+// 205:18
+[colours]
+type=layer
+y=47
+width=34
+height=202
+xmode=abs_centre
+layer=contents
+onload=makeover_colour_resynch(interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+onvartransmit=makeover_colour_resynch(interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28){gimp_temp_var}
+
+// 205:19
+[com_19]
+type=rectangle
+widthmode=minus
+heightmode=minus
+xmode=abs_centre
+ymode=abs_centre
+layer=colours
+colour=0x000000
+fill=yes
+
+// 205:20
+[colour7]
+type=rectangle
+y=1
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0xd5a985
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 7, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:21
+[colour0]
+type=rectangle
+y=26
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0xbb8f6a
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 0, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:22
+[colour1]
+type=rectangle
+y=51
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0xa47f5d
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 1, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:23
+[colour2]
+type=rectangle
+y=76
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0x9e7a49
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 2, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:24
+[colour3]
+type=rectangle
+y=101
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0x8e6e42
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 3, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:25
+[colour4]
+type=rectangle
+y=126
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0x79582a
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 4, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:26
+[colour5]
+type=rectangle
+y=151
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0x644e24
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 5, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:27
+[colour6]
+type=rectangle
+y=176
+width=2
+height=25
+widthmode=minus
+xmode=abs_centre
+layer=colours
+colour=0x4c3d09
+fill=yes
+transmitop=1
+op1=Select
+onop=makeover_colour_force(event_op, 6, interface_205:com_29, interface_205:com_30, interface_205:com_31, interface_205:com_32, interface_205:com_33, interface_205:com_34, interface_205:com_35, interface_205:com_28)
+
+// 205:28
+[com_28]
+type=graphic
+x=1
+y=9
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:29
+[com_29]
+type=graphic
+x=1
+y=34
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:30
+[com_30]
+type=graphic
+x=1
+y=59
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:31
+[com_31]
+type=graphic
+x=1
+y=84
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:32
+[com_32]
+type=graphic
+x=1
+y=109
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:33
+[com_33]
+type=graphic
+x=1
+y=134
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:34
+[com_34]
+type=graphic
+x=1
+y=159
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:35
+[com_35]
+type=graphic
+x=1
+y=184
+width=17
+height=17
+xmode=abs_right
+layer=colours
+hide=yes
+graphic=graphic_1584
+colour=0x000000
+
+// 205:36
+[confirm]
+type=text
+y=275
+width=300
+height=18
+xmode=abs_centre
+layer=contents
+textfont=b12_full
+text=CONFIRM (3000 Gold)
+textalignh=centre
+textshadow=yes
+colour=0xff981f
+transmitop=1
+op1=Confirm
+onmouseover=text_colour_swapper(event_com, 0xffffff)
+onmouseleave=text_colour_swapper(event_com, 0xff981f)

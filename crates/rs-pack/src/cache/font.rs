@@ -324,9 +324,9 @@ impl FontTypeProvider {
     }
 }
 
-#[cfg(all(since_530, before_647))]
+#[cfg(all(since_530, before_592))]
 const METRICS_HEADER: usize = 0;
-#[cfg(since_647)]
+#[cfg(since_592)]
 const METRICS_HEADER: usize = 2;
 
 #[cfg(since_530)]
