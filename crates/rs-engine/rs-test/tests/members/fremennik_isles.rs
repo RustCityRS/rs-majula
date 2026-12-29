@@ -1402,6 +1402,8 @@ fn protect_from_melee_throws_the_player() {
         beside_on(engine, &mut client, (x, z), level);
         let mut far = 0;
         for tick in 0..20 {
+            // Full life: a dead player wakes far from the King too.
+            seasoned(engine, &client);
             if tick % 5 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
@@ -1409,7 +1411,8 @@ fn protect_from_melee_throws_the_player() {
             client.packets();
             far = far.max(gap(coord(engine, &client)));
         }
-        assert!(far >= 2, "thrown back, not {far} tiles from the King");
+        assert!((2..=11).contains(&far), "thrown back in the chamber, not {far} tiles from the King");
+        assert_eq!(level_of(engine, &client), 1);
         let (_, kx, kz, _) = npcs(engine, "fris_troll_king_true")[0];
         assert_eq!((kx, kz), (x, z));
         no_errors(engine);

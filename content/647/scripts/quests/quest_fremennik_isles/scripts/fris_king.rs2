@@ -98,7 +98,8 @@ anim(%com_defendanim, multiply($delay, 30));
 queue(combat_damage_player, $delay, ~combat_hit($damage, $hitmark, $maxhit));
 queue*(playerhit_n_retaliate, $delay)(npc_uid);
 
-// Straight away from him, along the axis he is furthest off, until a wall.
+// Straight away from him, along the axis he is furthest off, until a wall or the bridge's foot (the
+// bridge starts north of z19).
 // STAND-IN: the most tiles thrown (10) and the slide's speed: no source gives them.
 [queue,fris_king_throw](coord $king)
 def_int $x = sub(coordx(coord), coordx($king));
@@ -126,7 +127,7 @@ def_coord $end = coord;
 def_int $tiles = 0;
 while ($tiles < 10) {
     def_coord $next = movecoord($end, $dx, 0, $dz);
-    if (map_blocked($next) = true | lineofwalk($end, $next) = false) {
+    if (map_blocked($next) = true | lineofwalk($end, $next) = false | coordz($next) > coordz(1_37_160_17_19)) {
         $tiles = 10;
     } else {
         $end = $next;
