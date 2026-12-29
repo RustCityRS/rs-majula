@@ -1,3 +1,5 @@
+#[cfg(since_592)]
+use crate::network::game::client::if_button::{decode_button, encode_button};
 use crate::network::game::client::{ClientProtEncode, ClientProtMessage};
 use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
@@ -5,16 +7,16 @@ use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::TypeId;
 
 #[cfg_attr(rev = "530", client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(since_647, client_prot(Fixed(8), UserEvent))]
+#[cfg_attr(since_592, client_prot(Fixed(8), UserEvent))]
 #[derive(Debug)]
 pub struct IfButton2 {
     pub com: i32,
     pub slot: u16,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub obj: TypeId,
 }
 
@@ -27,18 +29,11 @@ impl ClientProtMessage for IfButton2 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for IfButton2 {
     fn decode(buf: &mut Packet, _: usize) -> Self {
-        #[cfg(rev = "647")]
-        let (com, obj, slot) = (buf.g4s(), buf.g2_alt3(), buf.g2_alt1());
-        #[cfg(rev = "742")]
-        let (obj, slot, com) = (buf.g2(), buf.g2_alt3(), buf.g4_alt2());
-        IfButton2 {
-            com,
-            slot,
-            obj: TypeId::from_g2(obj),
-        }
+        let (com, slot, obj) = decode_button(buf);
+        IfButton2 { com, slot, obj }
     }
 }
 
@@ -52,22 +47,11 @@ impl ClientProtEncode for IfButton2 {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for IfButton2 {
     const PROT: ClientProt = ClientProt::IfButton2;
 
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "647")]
-        {
-            buf.p4(self.com);
-            buf.p2_alt3(self.obj.g2());
-            buf.p2_alt1(self.slot);
-        }
-        #[cfg(rev = "742")]
-        {
-            buf.p2(self.obj.g2());
-            buf.p2_alt3(self.slot);
-            buf.p4_alt2(self.com);
-        }
+        encode_button(buf, self.com, self.slot, self.obj);
     }
 }

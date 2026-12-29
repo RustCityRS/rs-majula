@@ -1,0 +1,7 @@
+// 1176
+[proc,script1176](component $component0, component $component1)
+if (%loginscreen_camera_disabled = true) {
+    if_setsize($component0, ~clientscript_2711($component0, $component1), ^setsize_abs, ^setsize_abs);
+} else {
+    if_setsize($component0, 0, 0, ^setsize_minus, ^setsize_minus);
+}

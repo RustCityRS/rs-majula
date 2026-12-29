@@ -12,16 +12,24 @@ use rs_ver::STRING_TERMINATOR;
 pub struct VarcStrLarge<'a> {
     pub id: u16,
     pub val: &'a str,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for VarcStrLarge<'_> {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.verify);
         buf.pjstr(self.val, STRING_TERMINATOR);
         buf.p2_alt3(self.id);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.id);
+        buf.pjstr(self.val, STRING_TERMINATOR);
+        buf.p2(self.verify);
     }
 
     fn sizeof(&self) -> usize {

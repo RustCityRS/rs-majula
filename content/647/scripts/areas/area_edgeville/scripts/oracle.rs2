@@ -6,6 +6,9 @@
 // https://oldschool.runescape.wiki/w/Transcript:Oracle
 
 [opnpc1,oracle]
+if (%icemt_quest >= ^perils_avalanche & %icemt_quest < ^perils_drorkar_argued) {
+    @perils_oracle;
+}
 if(map_members = ^true & inv_total(inv, trail_clue_medium_anagram007) > 0) {
     @trail_oracle;
 }

@@ -15,7 +15,7 @@ pub fn emit_loc_props(
     _reverse_hsl: &HashMap<u16, u16>,
 ) -> Vec<(String, String)> {
     let mut p: Vec<(u8, String, String)> = Vec::new();
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     {
         #[cfg(before_530)]
         if let Some(models) = &def.models {
@@ -73,7 +73,7 @@ pub fn emit_loc_props(
         }
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     if opcode == 1 || opcode == 5 {
         let (key, models) = match &def.hd_models {
             Some(models) => ("modelsd", models),
@@ -92,9 +92,9 @@ pub fn emit_loc_props(
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let model_code = if opcode == 5 { 5 } else { 1 };
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     for (key, models) in [
         (
             if model_code == 5 { "modelhd" } else { "model" },
@@ -479,12 +479,12 @@ pub fn emit_loc_props(
         p.push((102, "msi".into(), registry.reference("msi", msi_id)));
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 103 {
         p.push((103, "occlude".into(), "no".into()));
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if opcode == 104 {
         p.push((
             104,
@@ -493,12 +493,12 @@ pub fn emit_loc_props(
         ));
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if def.msimirror {
         p.push((105, "msimirror".into(), "yes".into()));
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let (Some(ids), Some(weights)) = (&def.random_anim_ids, &def.random_anim_weights) {
         for (&id, weight) in ids.iter().zip(weights.iter()) {
             p.push((
@@ -509,7 +509,7 @@ pub fn emit_loc_props(
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(map_element) = def.map_element {
         p.push((
             107,
@@ -518,7 +518,7 @@ pub fn emit_loc_props(
         ));
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     for (slot, opt) in def.members_op.iter().enumerate() {
         if let Some(text) = opt {
             p.push((
@@ -529,7 +529,7 @@ pub fn emit_loc_props(
         }
     }
 
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     if let Some(quests) = &def.quest_ids {
         let quests: Vec<_> = quests
             .iter()

@@ -1,0 +1,167 @@
+// The Feud: Drunken Ali, the gangs and the camel man. Source tags: T = runescape.wiki
+// Transcript:The Feud rev 9602129 (2013-12-17). Lines the transcript lacks are not built and are
+// on the PR's For-Tyler list.
+[opnpc1,drunken_ali]
+if (%feud_var < ^feud_started) {
+    return;
+}
+if (%feud_var >= ^feud_drunken_told) {
+    ~chatnpc("<p,neutral>I don't know exactly, he disappeared last week, either those Bandits or Menaphites have something to do with it. Perhaps their feuding has something to do with it, perhaps if you were to solve that problem..."); // T
+    return;
+}
+~chatnpc("<p,neutral>Ahh, a kind stranger. Get this old man a drink, so that he may wet his throat and tell you of strange happenings in this town."); // T
+mes("Give him a beer.");
+
+[opnpcu,drunken_ali]
+if (last_useitem = beer & %feud_var = ^feud_started) {
+    inv_del(inv, beer, 1);
+    %feud_var_drink = add(%feud_var_drink, 1);
+    switch_int (%feud_var_drink) {
+        case 1 :
+            ~chatnpc("<p,neutral>I happen to know that you are looking for somebody."); // T
+            ~chatplayer("<p,quiz>How do you know that?"); // T
+            ~chatnpc("<p,neutral>Well, you're not here sightseeing, that's for certain. Anyway it's not really important how I know what I know. What is important is that I know all about the person you're looking for."); // T
+            ~chatplayer("<p,quiz>You do? How do you know I'm looking for Ali Morrisane's nephew, Ali?"); // T
+            ~chatnpc("<p,neutral>I'd tell you more, but my throat is drying up and my lips are dry. This desert climate is an inhospitable one. Get me another beer so that I can continue."); // T
+        case 2 :
+            ~chatnpc("<p,happy>You are too kind, now what were we talking about?"); // T
+            ~chatplayer("<p,neutral>Ali Morrisane's nephew."); // T
+            ~chatnpc("<p,neutral>I've known him since he was a wee lad. A right little mischievous beggar......"); // T
+            ~chatplayer("<p,neutral>That's all fine and well, but do you know any more useful information about him, such as his whereabouts?"); // T
+            ~chatnpc("<p,neutral>Well now, if you had just asked me about that in the first place I would have told you directly."); // T
+            ~chatplayer("<p,neutral>I'm sorry if I was a little sharp with you, but do you know where he is?"); // T
+            ~chatnpc("<p,neutral>I'd tell you more, but my throat is drying up and my lips are dry. This desert climate is an inhospitable one. Get me another beer so that I can continue."); // T
+        case default :
+            ~chatnpc("<p,neutral>It's yourself again, isn't it? Get this old man another drink so that he may wet his lips and continue."); // T
+            ~chatnpc("<p,neutral>That's kind of getting a little deep for me, existential reasoning or justification was never my strong suit. So what can I do for you?"); // T
+            ~chatplayer("<p,confused>Um, what? Look, all I want to know is the whereabouts of Ali Morrisane's nephew."); // T
+            ~chatnpc("<p,neutral>Now is that his nephew from his side or his wife's? They have a huge family you see. I remember........"); // T
+            ~chatplayer("<p,angry>No no no stop. You are not going to fool me into buying you another beer without first giving me some useful information."); // T
+            ~chatnpc("<p,sad>But my lips are dry, how can I possibly continue?"); // T
+            ~chatplayer("<p,angry>Well if you can't continue, I will just have to wring you like a wet cloth and squeeze out enough booze to fill another tankard. I'd reckon it would hurt though."); // T
+            ~chatnpc("<p,neutral>I see. Don't worry about me, I'll just have to soldier on. Now what do you want to know?"); // T
+            ~chatplayer("<p,angry>For the last time, where is Ali Morrisane's nephew?"); // T
+            ~chatnpc("<p,neutral>I don't know exactly, he disappeared last week, either those Bandits or Menaphites have something to do with it. Perhaps their feuding has something to do with it, perhaps if you were to solve that problem... Anyway is there any chance of another beer?"); // T
+            %feud_var = ^feud_drunken_told;
+    }
+    return;
+}
+~chatnpc("<p,neutral>No thanks, I don't want that right now.");
+
+// The two gangs. The same lines for each side: the Menaphite Thug is the doorman, the Bandit the guard.
+[opnpc1,feud_egyptian_doorman_1] @feud_menaphite_talk;
+[opnpc1,feud_egyptian_doorman_2] @feud_menaphite_talk;
+[opnpc1,feud_arabian_guard1_1] @feud_bandit_talk;
+[opnpc1,feud_arabian_guard1_2] @feud_bandit_talk;
+
+[label,feud_menaphite_talk]
+if (%feud_var >= ^feud_traitor_job & %feud_var < ^feud_complete) {
+    @feud_gossip;
+}
+if (%feud_var < ^feud_drunken_told) {
+    ~chatplayer("<p,happy>Hello.");
+    ~chatnpc("<p,angry>What do you want?"); // T
+    return;
+}
+~chatplayer("<p,happy>Hello."); // T
+~chatnpc("<p,angry>What do you want?"); // T
+~chatplayer("<p,neutral>I am trying to figure out the feud that exists between you and the Bandits."); // T
+~chatnpc("<p,neutral>Not much to figure out there, the problem is those thieving bandits."); // T
+~chatplayer("<p,quiz>In what way?"); // T
+~chatnpc("<p,angry>They are always stealing, starting fights and causing disruption to the life of the people in this town."); // T
+~chatplayer("<p,neutral>Word has it that the Menaphites are also involved in unsavoury behaviour."); // T
+~chatnpc("<p,neutral>Admittedly, we are far better than them at that sort of thing, but they did start the cycle."); // T
+~chatplayer("<p,quiz>How did 'they' start it?"); // T
+~chatnpc("<p,neutral>I cannot remember, as it's been going on for so long."); // T
+~chatplayer("<p,neutral>Go on try."); // T
+~chatnpc("<p,neutral>I think our leader once mentioned that they robbed one of our camels. A heinous crime around here, worthy of a stoning."); // T
+~chatplayer("<p,quiz>So if they offered a camel as a gesture of goodwill would the Menaphites cease hostilities?"); // T
+~chatnpc("<p,neutral>Those bandits would never agree to that. They're such bad thieves they couldn't afford to buy even the mangiest excuse of a camel, never mind the desert traversing four legged beauty that we would demand."); // T
+~chatplayer("<p,quiz>But if they did?"); // T
+~chatnpc("<p,neutral>Well I suppose so."); // T
+%feud_var_talk_gangs = or(%feud_var_talk_gangs, 1);
+
+[label,feud_bandit_talk]
+if (%feud_var < ^feud_drunken_told) {
+    ~chatplayer("<p,happy>Hello.");
+    ~chatnpc("<p,angry>What do you want?"); // T
+    return;
+}
+~chatplayer("<p,happy>Hello."); // T
+~chatnpc("<p,angry>What do you want?"); // T
+~chatplayer("<p,neutral>I am trying to figure out the feud that exists between you and the Menaphites."); // T
+~chatnpc("<p,angry>What's it to you?"); // T
+~chatplayer("<p,neutral>Nothing much I'm just trying to understand why thieves of your repute would stoop to the level of the Menaphites."); // T
+~chatnpc("<p,neutral>Well if memory serves me correctly, I think my granddad mentioned that they robbed one of our camels. A heinous crime."); // T
+~chatplayer("<p,quiz>So if they offered a camel as a gesture of goodwill would you and the rest of the bandits cease your hostilities?"); // T
+~chatnpc("<p,neutral>Those Menaphites would never do that. They have no sense of honour."); // T
+~chatplayer("<p,quiz>But if they did?"); // T
+~chatnpc("<p,neutral>Well I suppose so."); // T
+~chatplayer("<p,neutral>Maybe if I got both gangs a camel, I could use the mutual goodwill to find out what happened to Ali's nephew."); // T
+%feud_var_talk_gangs = or(%feud_var_talk_gangs, 2);
+
+// Handing the receipts to the gangs.
+[opnpcu,feud_egyptian_doorman_1] @feud_menaphite_receipt;
+[opnpcu,feud_egyptian_doorman_2] @feud_menaphite_receipt;
+[opnpcu,feud_arabian_guard1_1] @feud_bandit_receipt;
+[opnpcu,feud_arabian_guard1_2] @feud_bandit_receipt;
+
+[label,feud_menaphite_receipt]
+if (last_useitem = feud_camel_receipt & %feud_var >= ^feud_drunken_told & %feud_var < ^feud_pickpocket_job) {
+    ~chatplayer("<p,happy>Good news, the bandits have agreed to give you a camel in order to restore peace."); // T
+    mes("You hand the doorman a sales receipt for the camel."); // T
+    inv_del(inv, feud_camel_receipt, 1);
+    ~chatnpc("<p,neutral>Really? I knew they were cowards. Tell them that we have changed our minds and demand 10 camels in return for our mercy."); // T
+    ~chatplayer("<p,angry>Ahhh why do I bother!"); // T
+    %feud_var_comp_gangs = or(%feud_var_comp_gangs, 1);
+    @feud_check_gangs_refused;
+}
+~chatnpc("<p,neutral>No thanks, I don't want that right now.");
+
+[label,feud_bandit_receipt]
+if (last_useitem = feud_camel_receipt & %feud_var >= ^feud_drunken_told & %feud_var < ^feud_pickpocket_job) {
+    ~chatplayer("<p,happy>Good news, the Menaphites have agreed to give you a camel in order to restore peace."); // T
+    mes("You hand the guard a sales receipt for the camel."); // T
+    inv_del(inv, feud_camel_receipt, 1);
+    ~chatnpc("<p,neutral>Really? I knew they were cowards. Tell them that we have changed our minds and demand 10 camels in return for our mercy."); // T
+    ~chatplayer("<p,angry>Ahhh why do I bother! This approach doesn't seem to be working, perhaps I should be more direct and try join one of the gangs."); // T
+    %feud_var_comp_gangs = or(%feud_var_comp_gangs, 2);
+    @feud_check_gangs_refused;
+}
+~chatnpc("<p,neutral>No thanks, I don't want that right now.");
+
+[label,feud_check_gangs_refused]
+if (%feud_var_comp_gangs = 3 & %feud_var = ^feud_drunken_told) {
+    %feud_var = ^feud_gangs_refused;
+}
+
+// Ali the Camel Man.
+[opnpc1,ali_the_camel_man]
+~chatnpc("<p,happy>Welcome to my discount camel store. Can I help you with anything?"); // T
+switch_int (~p_choice4("A discount camel store?", 1, "Tell me about this town.", 2, "Are those camels around the side for sale?", 3, "I'm looking for Ali from Pollnivneach.", 4)) {
+    case 3 :
+        ~chatplayer("<p,quiz>Are those camels around the side for sale?"); // T
+        ~chatnpc("<p,neutral>Those two camels around the side are already sold. But you are in luck - I have another two beautiful camels arriving in soon from the best stable in all of Al Kharid."); // T
+        ~chatplayer("<p,confused>Camels, beautiful? I worry about you."); // T
+        if (~p_choice2("Can you tell me a little about them?", 1, "What price do you want for both of them?", 2) = 2) {
+            ~chatplayer("<p,quiz>What price do you want for both of them?"); // T
+            ~chatnpc("<p,neutral>One cannot put a price on life, they are precious beyond the worth of the crass value of gold coins!"); // T
+            @feud_camel_offer;
+        }
+    case default :
+}
+
+[label,feud_camel_offer]
+switch_int (~p_choice4("So can I have them for free then?", 1, "Would 200 gold coins for the pair of them do?", 2, "Would 500 gold coins for the pair of them do?", 3, "Would 1000 gold coins for the pair of them do?", 4)) {
+    case 4 :
+        ~chatplayer("<p,quiz>Would 1000 gold coins for the pair of them do?"); // T
+        if (inv_total(inv, coins) < ^feud_camel_price | inv_freespace(inv) < 2) {
+            return;
+        }
+        ~chatnpc("<p,happy>You are too generous, I would have sold for half of that!"); // T
+        inv_del(inv, coins, ^feud_camel_price);
+        inv_add(inv, feud_camel_receipt, 2);
+        mes("Ali the discount camel seller gives you a receipt for the camels in return for 1000 gold coins."); // T
+        ~chatnpc("<p,happy>Here are the receipts for the camels so that you can pick them up as soon as I get them in. Is there anything else I can help you with?"); // T
+    case default :
+}

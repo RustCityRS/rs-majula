@@ -1,0 +1,32 @@
+// 2654
+[proc,topstat_hitpoints_update]
+if (%poison > 0) {
+    if_setgraphic(topstat_hitpoints:com_3, "topstat_fill_full,10");
+    if_sethide(topstat_hitpoints:background, true);
+    if_sethide(topstat_hitpoints:background_op, false);
+    if_setop(topstat_hitpoints:background_op, 1, "Use cure (p)");
+} else if (%varplayer_456 > 0) {
+    if_setgraphic(topstat_hitpoints:com_3, "topstat_fill_full,9");
+    if_sethide(topstat_hitpoints:background, true);
+    if_sethide(topstat_hitpoints:background_op, false);
+    if_setop(topstat_hitpoints:background_op, 1, "Use cure (d)");
+} else {
+    if_setgraphic(topstat_hitpoints:com_3, "topstat_fill_full,0");
+    if_sethide(topstat_hitpoints:background, false);
+    if_sethide(topstat_hitpoints:background_op, true);
+}
+if (getwindowmode >= ^windowmode_resizable) {
+    if_setgraphic(topstat_hitpoints:background, graphic_1207);
+    if_setgraphic(topstat_hitpoints:background_op, graphic_1207);
+    if_setposition(topstat_hitpoints:com_3, 25, 1, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_4, 25, 1, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_5, 3, 15, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_6, 31, 7, ^setpos_abs_left, ^setpos_abs_top);
+} else {
+    if_setgraphic(topstat_hitpoints:background, graphic_1206);
+    if_setgraphic(topstat_hitpoints:background_op, graphic_1206);
+    if_setposition(topstat_hitpoints:com_3, 1, 1, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_4, 1, 1, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_5, 31, 15, ^setpos_abs_left, ^setpos_abs_top);
+    if_setposition(topstat_hitpoints:com_6, 7, 7, ^setpos_abs_left, ^setpos_abs_top);
+}

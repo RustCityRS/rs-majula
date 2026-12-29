@@ -1,0 +1,5 @@
+// 1302
+[clientscript,switchside_varc]
+def_int $int0 = ~current_side_if;
+~if_switchside(%if_switchside_varc);
+%last_switchsided_stone = calc($int0 + 100);

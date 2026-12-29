@@ -1,0 +1,57 @@
+#testscript
+
+// A new character (setup_player's) logs in on Tutorial Island on the design screen (interface 900,
+// tutorial/scripts/player_design.rs2), a main modal: while it is open the player is busy, runs
+// no normal queue, and p_finduid cannot take the player back after a tick. Tests that need the
+// player free leave the island as a finished character comes back, without the kit: in Lumbridge,
+// with every tab.
+[proc,test_skip_design]
+clearsofttimer(design_shown);
+%tutorial = 1000;
+if_close;
+minimap_toggle(0);
+~tutorial_close_instructions;
+~tutorial_progress_close;
+~initalltabs;
+p_telejump(0_50_50_22_18);
+
+[label,test_a_new_character_starts_on_tutorial_island_on_the_design_screen]
+setup_player("test_player");
+assert_eq(coordx(coord), 3094);
+assert_eq(coordz(coord), 3106);
+assert_eq(%tutorial, 0);
+assert_true(busy);
+
+[label,test_skipping_the_design_screen_gives_no_kit]
+def_player_uid $uid = setup_player("test_player");
+~test_skip_design;
+assert_false(busy);
+test_tick(2);
+assert_true(p_finduid($uid));
+assert_eq(inv_total(inv, bronze_axe), 0);
+
+// A gender change replaces the outfit. Clicking the selected gender keeps the current choices.
+[label,test_a_gender_switch_starts_the_other_s_default_look]
+setup_player("test_player");
+~design_gender(1);
+assert_eq(gender, 1);
+assert_true(%playerdesign3_jaw = null);
+assert_true(%playerdesign3_head ! null);
+%character_part = 3;
+~design_gender(1);
+assert_eq(%character_part, 3);
+~design_gender(0);
+assert_eq(gender, 0);
+assert_eq(%character_part, 0);
+assert_true(%playerdesign3_jaw ! null);
+
+// The preset and manual hair choices use the same list of structs.
+[label,test_a_preset_uses_the_hair_kit_from_the_chosen_style]
+setup_player("test_player");
+~design_preset;
+assert_true(%playerdesign3_head ! null);
+assert_true(%playerdesign3_feet ! null);
+~design_choose_kit(1, 0);
+assert_true(%playerdesign3_head = struct_param(enum(int, struct, enum_2338, 0), param_788));
+~design_choose_kit(1, enum_getoutputcount(enum_2338));
+assert_true(%playerdesign3_head = struct_param(enum(int, struct, enum_2338, 0), param_788));

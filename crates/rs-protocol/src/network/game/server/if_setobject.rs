@@ -14,7 +14,7 @@ pub struct IfSetObject {
     pub scale: u16,
     #[cfg(since_530)]
     pub scale: i32,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -31,13 +31,22 @@ impl ServerProtMessage for IfSetObject {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetObject {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p4(self.scale);
         buf.p4_alt3(self.com.raw());
         buf.p2_alt3(self.obj.g2());
         buf.p2_alt1(self.verify);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt1(self.verify);
+        buf.p2_alt2(self.obj.g2());
+        buf.p4(self.scale);
+        buf.p4_alt2(self.com.raw());
     }
 
     fn sizeof(&self) -> usize {
