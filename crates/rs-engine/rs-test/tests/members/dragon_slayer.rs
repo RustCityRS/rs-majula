@@ -1027,9 +1027,9 @@ fn ned_on_crandor_talks() {
 /// low wall.", the 2011-05-04 recording mYqjoMQCOHI, 290-295.4s); and 289's secret door, which
 /// is found from one side (%dragon_wall) and then opens.
 /// 530's map puts the hole a tile south-west.
-#[cfg(before_647)]
+#[cfg(before_592)]
 const CRANDOR_HOLE: (u16, u16, u16) = (25154, 2832, 3254);
-#[cfg(since_647)]
+#[cfg(since_592)]
 const CRANDOR_HOLE: (u16, u16, u16) = (25154, 2833, 3255);
 const CRANDOR_ROPE: (u16, u16, u16) = (25213, 2833, 9657);
 const CRANDOR_WALL: (u16, u16, u16) = (25161, 2846, 9635);

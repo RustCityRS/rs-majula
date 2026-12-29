@@ -5,7 +5,7 @@ use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(UpdateZonePartialEnclosed, Immediate, VarShort)]
 pub struct UpdateZonePartialEnclosed<'a> {
     pub x: u8,
@@ -39,7 +39,7 @@ impl ServerProtMessage for UpdateZonePartialEnclosed<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(UpdateZonePartialEnclosed, Immediate, VarShort)]
 pub struct UpdateZonePartialEnclosed<'a> {
     pub x: u8,
@@ -48,9 +48,15 @@ pub struct UpdateZonePartialEnclosed<'a> {
     pub bytes: &'a [u8],
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for UpdateZonePartialEnclosed<'_> {
     fn encode(&self, buf: &mut Packet) {
+        #[cfg(rev = "592")]
+        {
+            buf.p1_alt3(self.x);
+            buf.p1(self.z);
+            buf.p1_alt2(self.y);
+        }
         #[cfg(rev = "647")]
         {
             buf.p1(self.x);

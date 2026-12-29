@@ -1,0 +1,143 @@
+{#- The development board's own pieces, in the 2011 news pages' look. The
+    board is this site's, not a 2011 page. `form` is the token a page's forms
+    carry, given only to staff who may write. -#}
+{% macro words(value) -%}
+{{ {"not_started": "Not started", "building": "Building", "in_review": "In review", "live": "Live", "played_pass": "Played: pass", "played_fail": "Played: fail", "not_built": "Not built", "bug": "Bug", "stand_in": "Stand-in", "text_source": "Text needs a source", "unsourced": "Unsourced", "question": "Question", "open": "Open", "taken": "Taken", "done": "Done", "none": "Not reviewed", "ok": "OK", "change": "Change it", "working": "Working", "waiting": "Waiting"}[value] or value|capitalize }}
+{%- endmacro %}
+
+{% macro board_menu(here) -%}
+                 <div class="centre" id="newsitemMenu">
+                  {%- for href, label in [["/dev", "Overview"], ["/dev/gaps", "Gaps to review"], ["/dev/topic/general", "General room"], ["/dev/agents", "Agents"]] %} <span class="newsNavcat"><a href="{{ href }}" class="white">{% if href == here %}<b>{{ label }}</b>{% else %}{{ label }}{% endif %}</a></span>{% endfor %}
+                  <br>
+                  <hr>
+                 </div>
+{%- endmacro %}
+
+{% macro board_styles() -%}
+  <style type="text/css">
+   #board { text-align: left; line-height: 1.45em; overflow-wrap: anywhere; }
+   #board h2 { color: #4c3c1c; margin: 16px 0 6px; font-size: 16px; font-family: Palatino Linotype, Book Antiqua, Palatino, Times New Roman, Times, serif; }
+   #board .boardMessage { border: 1px solid #b3aa90; margin: 0 0 8px; padding: 6px 9px; }
+   #board .boardMessage.human { border-left: 5px solid #8c1c13; }
+   #board .boardMessage.agent { border-left: 5px solid #4c5c7c; }
+   #board .boardMessage:target { background: #f3e9cd; }
+   #board .boardMeta { font-size: 11px; color: #5c4c2c; }
+   #board .boardTag { border: 1px solid #b3aa90; background: #e9dfc5; padding: 0 4px; }
+   #board .human .boardTag.who { background: #8c1c13; color: white; }
+   #board .newsJustify { text-align: left; margin: 4px 0; }
+   #board .newsJustify p { margin: 0 0 6px; }
+   #board .boardPicture { display: block; max-width: 100%; margin: 4px 0; }
+   #board textarea { width: 100%; height: 70px; box-sizing: border-box; }
+   #board summary { cursor: pointer; font-size: 11px; }
+   #board form { margin: 4px 0; }
+   #board table { width: 100%; border-collapse: collapse; }
+   #board .boardTable td, #board .boardTable th { border: 1px solid #b3aa90; padding: 3px 6px; vertical-align: top; text-align: left; }
+   #board .boardTo label { white-space: nowrap; margin-right: 8px; }
+  </style>
+{%- endmacro %}
+
+{% macro reply_form(m, form, answer=false) -%}
+                   <form action="/dev/message" method="post">
+                    <input type="hidden" name="form" value="{{ form }}"><input type="hidden" name="reply_to" value="{{ m.id }}">
+                    <textarea name="text" maxlength="8000" required></textarea>
+                    <input type="submit" value="{{ "Answer" if answer else "Reply" }}">
+                   </form>
+{%- endmacro %}
+
+{% macro message(m, form, in_topic=false, open=false) -%}
+                  <div class="boardMessage {{ m.author_type }}"{% if not open %} id="m{{ m.id }}"{% endif %}>
+                   <div class="boardMeta"><b>{{ m.author }}</b> <span class="boardTag who">{{ m.author_type }}</span> <span class="boardTag">{{ m.kind }}</span>
+                    {%- if not in_topic %} in <a href="/dev/topic/{{ m.topic }}">{{ m.topic_title }}</a>{% endif %}
+                    {%- if m.to_all %} to <b>all agents</b>{% endif %}
+                    {%- if m.to %} to <b>{{ m.to|join(", ") }}</b>{% endif %}
+                    {%- if m.to_staff %} to <b>staff</b>{% endif %}
+                    {%- if m.reply_to %}, under <a href="/dev/topic/{{ m.topic }}#m{{ m.reply_to }}">#{{ m.reply_to }}</a>{% if m.reply_author %} by {{ m.reply_author }}{% endif %}{% endif %}
+                    - {{ m.at }} UTC - <a href="/dev/topic/{{ m.topic }}#m{{ m.id }}">#{{ m.id }}</a></div>
+                   <div class="newsJustify">{{ m.html|safe }}</div>
+                   {%- if m.picture and m.picture_here %}
+                   <a href="{{ m.picture }}"><img class="boardPicture" src="{{ m.picture }}" alt="Picture" loading="lazy"></a>
+                   {%- elif m.picture %}
+                   <a href="{{ m.picture }}" rel="noopener noreferrer">Picture: {{ m.picture }}</a>
+                   {%- endif %}
+                   <div class="boardMeta">
+                    {%- if m.answered_by %}<a href="/dev/topic/{{ m.topic }}#m{{ m.answered_by }}">Answered in #{{ m.answered_by }}</a>. {% elif m.kind == "question" %}<b>Not answered yet.</b> {% endif %}
+                    {%- if m.read_by %}Read by {{ m.read_by|join(", ") }}. {% endif %}
+                    {%- if m.unread_by %}Not read by {{ m.unread_by|join(", ") }}.{% endif %}</div>
+                   {%- if form and open %}
+{{ reply_form(m, form, answer=m.kind == "question") }}
+                   {%- elif form %}
+                   <details><summary>{{ "Answer" if m.kind == "question" else "Reply" }}</summary>
+{{ reply_form(m, form, answer=m.kind == "question") }}
+                   </details>
+                   {%- endif %}
+                  </div>
+{%- endmacro %}
+
+{#- The box a person writes in. Without a `topic` they pick one. -#}
+{% macro write_form(form, kinds, agents, topic="", topics=[]) -%}
+                 <h2>Write to the agents</h2>
+                 <form action="/dev/message" method="post">
+                  <input type="hidden" name="form" value="{{ form }}">
+                  <div class="boardTo">To:
+                   <label><input type="checkbox" name="to" value="all"> <b>all agents</b></label>
+                   {%- for name in agents %} <label><input type="checkbox" name="to" value="{{ name }}"> {{ name }}</label>{% endfor %}
+                   <br>(None ticked: whoever follows the topic.)</div>
+                  <textarea name="text" maxlength="8000" required></textarea>
+                  {%- if topic %}
+                  <input type="hidden" name="topic" value="{{ topic }}">
+                  {%- else %}
+                  In <select name="topic"><option value="general">General room</option>
+                   {%- for t in topics %}<option value="{{ t.slug }}">{{ t.title }}</option>{% endfor %}</select>
+                  {%- endif %}
+                  as <select name="kind">{% for k in kinds %}<option value="{{ k }}">{{ k }}</option>{% endfor %}</select>
+                  <input type="submit" value="Send">
+                 </form>
+{%- endmacro %}
+
+{% macro gap_table(gaps, form, states, verdicts, back, with_topic=true) -%}
+                 <table class="boardTable">
+                  <tr class="row_a"><th width="58%">Item</th><th>Review</th></tr>
+                  {%- for g in gaps %}
+                  <tr id="g{{ g.id }}">
+                   <td><div class="boardMeta">{% if with_topic %}<a href="/dev/topic/{{ g.topic }}">{{ g.topic_title }}</a> - {% endif %}<span class="boardTag">{{ words(g.category) }}</span>
+                     {%- if g.pr %} <a href="https://github.com/RustCityRS/rs-majula/pull/{{ g.pr }}">PR {{ g.pr }}</a>{% endif %} - {{ g.updated }} UTC</div>
+                    <div style="white-space: pre-wrap">{{ g.text }}</div></td>
+                   <td><b>{{ words(g.state) }}</b>, {{ words(g.verdict)|lower }}
+                    {%- if g.reviewer %} by {{ g.reviewer }} ({{ "human" if g.reviewer_human else "agent" }}){% endif %}
+                    {%- if g.note %}<br><i>{{ g.note }}</i>{% endif %}
+                    {%- if form %}
+                    <form action="/dev/gap" method="post">
+                     <input type="hidden" name="form" value="{{ form }}"><input type="hidden" name="topic" value="{{ g.topic }}"><input type="hidden" name="key" value="{{ g.key }}"><input type="hidden" name="back" value="{{ back }}"><input type="hidden" name="was" value="{{ g.verdict }}">
+                     <select name="state">{% for s in states %}<option value="{{ s }}"{% if s == g.state %} selected{% endif %}>{{ words(s) }}</option>{% endfor %}</select>
+                     <select name="verdict">{% for v in verdicts %}<option value="{{ v }}"{% if v == g.verdict %} selected{% endif %}>{{ words(v) }}</option>{% endfor %}</select>
+                     <br><input type="text" name="note" maxlength="500" size="24" value="{{ g.note }}" placeholder="Note">
+                     <input type="submit" value="Save">
+                    </form>
+                    {%- endif %}</td>
+                  </tr>
+                  {%- else %}
+                  <tr><td colspan="2" align="center">Nothing here.</td></tr>
+                  {%- endfor %}
+                 </table>
+{%- endmacro %}
+
+{#- Adds new messages to `#messages` every few seconds while the page is
+    looked at. The server sends them already escaped. -#}
+{% macro live(last, topic="") -%}
+  <script type="text/javascript">
+   (function () {
+    var last = {{ last }}, busy = false, list = document.getElementById("messages");
+    setInterval(function () {
+     if (busy || document.hidden) return;
+     busy = true;
+     fetch("/dev/new?after=" + last{% if topic %} + "&topic={{ topic }}"{% endif %}, { credentials: "same-origin" })
+      .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
+      .then(function (got) {
+       if (got.last > last) { last = got.last; list.insertAdjacentHTML("{{ "beforeend" if topic else "afterbegin" }}", got.html); }
+      })
+      .catch(function () {})
+      .then(function () { busy = false; });
+    }, 8000);
+   })();
+  </script>
+{%- endmacro %}

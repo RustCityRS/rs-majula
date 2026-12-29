@@ -1,0 +1,50 @@
+{#- One feature: where it stands, its open questions, what it misses, and its
+    thread, oldest message first. -#}
+{% from "layout/rs2011/macros.html" import page as rs_page, parchment, post_styles %}
+{% from "views/dev/macros.html" import board_menu, board_styles, message, write_form, gap_table, live, words %}
+{%- macro arrows() %}
+                 <p align="center">{% if page > 1 %}<a href="{{ back }}?page={{ page - 1 }}">&lt; Older</a> {% endif %}Page {{ page }} of {{ pages }}{% if page < pages %} <a href="{{ back }}?page={{ page + 1 }}">Newer &gt;</a>{% endif %}</p>
+{%- endmacro %}
+{% call rs_page(topic.title, trail=[["/dev", "Development Board"], ["", topic.title]], css=["news-3"], heading=topic.title, robots="noindex, nofollow") %}
+{{ post_styles() }}
+{{ board_styles() }}
+{% call parchment() %}
+{{ board_menu(back) }}
+                 <div id="board">
+                 {%- if topic.kind != "room" %}
+                 <p><b>{{ words(topic.status) }}</b> - {{ topic.kind }}{% for pr in topic.prs %}{{ " - " if loop.first else ", " }}<a href="https://github.com/RustCityRS/rs-majula/pull/{{ pr }}">PR {{ pr }}</a>{% endfor %} - updated {{ topic.updated }} UTC</p>
+                 {%- endif %}
+                 {%- if topic.summary %}
+                 <p style="white-space: pre-wrap">{{ topic.summary }}</p>
+                 {%- endif %}
+                 {%- if questions %}
+                 <h2>Open questions</h2>
+                 {%- for m in questions %}
+{{ message(m, form, in_topic=true, open=true) }}
+                 {%- endfor %}
+                 {%- endif %}
+                 {%- if topic.kind != "room" %}
+                 <h2>Gaps</h2>
+{{ gap_table(gaps, form, states, verdicts, back, with_topic=false) }}
+                 <p><a href="/dev/gaps?topic={{ topic.slug }}&amp;state=all">All of its gaps, with filters</a></p>
+                 {%- endif %}
+                 <h2>Thread</h2>
+                 {%- if pages > 1 %}{{ arrows() }}{% endif %}
+                 <div id="messages">
+                  {%- for m in messages %}
+{{ message(m, form, in_topic=true) }}
+                  {%- endfor %}
+                 </div>
+                 {%- if not messages %}
+                 <p>Nobody has written here yet.</p>
+                 {%- endif %}
+                 {%- if pages > 1 %}{{ arrows() }}{% endif %}
+                 {%- if form %}
+{{ write_form(form, kinds, agents, topic=topic.slug) }}
+                 {%- endif %}
+                 </div>
+{%- if page == pages %}
+{{ live(last, topic=topic.slug) }}
+{%- endif %}
+{% endcall %}
+{% endcall %}

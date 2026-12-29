@@ -405,15 +405,8 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         says(&t, &["The tree seems to have a ominous aura to it."]);
         assert_eq!(find_npc(engine, "tree_spirit"), None);
 
-        // After Shamus: the spirit appears (R 325s).
-        set_stage(engine, &client, 2);
-        client.op_loc(1, DRAMEN_TREE.0, DRAMEN_TREE.1, tree);
-        ticks(engine, &mut client, 6);
-        let (nid, _, _) = find_npc(engine, "tree_spirit").expect("the spirit appears");
-        assert_eq!(total(engine, &client, "inv", "dramen_branch"), 0);
-
-        // Beaten, it lets the tree be cut: 1 life point and defence 1, so the first hit that
-        // lands beats it (the test is the defeat's trigger, not the fight's dice).
+        // Strong and at full life before it appears: it is aggressive, and a fresh player can die
+        // in the ticks the appearing takes, which leaves %death set and the spirit idle for good.
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             for skill in [0, 1, 2, 3] {
@@ -423,14 +416,30 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
             }
             life::set(player, 99 * life::SCALE);
         }
+        // After Shamus: the spirit appears (R 325s).
+        set_stage(engine, &client, 2);
+        client.op_loc(1, DRAMEN_TREE.0, DRAMEN_TREE.1, tree);
+        ticks(engine, &mut client, 6);
+        let (nid, _, _) = find_npc(engine, "tree_spirit").expect("the spirit appears");
+        assert_eq!(total(engine, &client, "inv", "dramen_branch"), 0);
+
+        // Beaten, it lets the tree be cut: 1 life point and defence 1, so the first hit that
+        // lands beats it (the test is the defeat's trigger, not the fight's dice).
         let stats = &mut engine.get_npc_mut(nid).unwrap().npc.stats.levels;
         stats[NpcStat::Hitpoints as usize] = 1;
         stats[NpcStat::Defence as usize] = 1;
         client.op_npc(2, nid);
         let mut texts = Vec::new();
-        for tick in 0..300 {
+        for tick in 0..600 {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
+            }
+            // 647 takes hits off %life_points, not the hitpoints level: keep them full, or a run
+            // of high rolls kills the player and the spirit rightly stops.
+            life::set(engine.harness_player_mut(client.pid).unwrap(), 99 * life::SCALE);
+            // A miss is a dice roll: keep attacking until a hit lands.
+            if tick % 10 == 9 && stage(engine, &client) != 3 {
+                client.op_npc(2, nid);
             }
             engine.tick();
             texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
@@ -499,18 +508,23 @@ fn the_shed_takes_a_staff_wielder_to_zanaris_and_completes_the_quest() {
         // ZANARIS is the centre of the northern fairy ring (cache 786 loc fairy_mushroom_ring, an
         // active ground decoration, so blocked to walking): R 415s shows the player standing in
         // it, the Chicken Shrine to the north-east.
-        // From outside the shed, east of its door.
-        let mut client = login(engine, "lost_city_f", 5, (SHED_DOOR.0 + 1, 0, SHED_DOOR.1));
+        // From outside the shed: the door is on the east edge of its own tile, the floor past it.
+        let mut client = login(engine, "lost_city_f", 5, (SHED_DOOR.0, 0, SHED_DOOR.1));
         let door = ty(engine, "loc", "zanarisdoor");
 
         // Without the staff, the door only opens.
         client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
         ticks(engine, &mut client, 8);
-        assert!(at(engine, &client).1 < 4000, "no staff, no Zanaris");
+        let inside = (SHED_DOOR.0 + 1, SHED_DOOR.1);
+        assert_eq!(at(engine, &client), inside, "no staff, only the shed");
 
-        engine.harness_telejump(client.pid, SHED_DOOR.0 + 1, 0, SHED_DOOR.1);
-        ticks(engine, &mut client, 3);
+        // Nor does the staff take a player who is walking out.
         give(engine, &client, "worn", 3, "dramen_staff");
+        client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
+        ticks(engine, &mut client, 12);
+        assert_eq!(at(engine, &client), SHED_DOOR, "out of the shed");
+
+        ticks(engine, &mut client, 3);
         client.op_loc(1, SHED_DOOR.0, SHED_DOOR.1, door);
         let t = converse(engine, &mut client, &[], 30);
         assert!(

@@ -1,0 +1,13 @@
+// Myths of the White Lands' journal, View on the quest list's row 148 (quest_list.rs2).
+// 2011's: cache 786, quest enum row 148 (struct_658, struct_1252): "You can begin this quest by
+// talking to Explorer Jack in his house in Lumbridge."
+// No source found for any later stage's lines, so none are written; a finished quest shows the
+// standard footer.
+[label,questlist_motwl]
+def_string $text = "";
+if (%motwl_main = ^motwl_not_started) {
+    $text = "@dbl@You can begin this quest by talking to @red@Explorer Jack @dbl@in his house in @red@Lumbridge@dbl@.";
+} else if (%motwl_main = ^motwl_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Myths of the White Lands", $text);

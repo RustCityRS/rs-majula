@@ -8,16 +8,24 @@ use rs_protocol_macros::server_prot;
 pub struct IfMovesub {
     pub com: i32,
     pub com2: i32,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfMovesub {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p4_alt2(self.com);
         buf.p2_alt2(self.verify);
         buf.p4_alt2(self.com2);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4_alt1(self.com2);
+        buf.p4_alt3(self.com);
+        buf.p2_alt1(self.verify);
     }
 
     fn sizeof(&self) -> usize {

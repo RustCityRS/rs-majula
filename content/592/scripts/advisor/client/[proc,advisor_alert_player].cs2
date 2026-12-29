@@ -1,0 +1,9 @@
+// 1888
+[proc,advisor_alert_player]
+if (~script2728 = 1 & %advisor_tutorial_id = 0) {
+    if (%tutorial < 1000) {
+        return;
+    }
+    mes("Your hitpoints are low! Find a safe place away from your attacker");
+    mes("and speak to your advisor to find out what to do.");
+}

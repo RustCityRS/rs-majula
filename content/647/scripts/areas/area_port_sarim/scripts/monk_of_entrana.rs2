@@ -19,6 +19,15 @@ if($option = 1){
     ~chatplayer("<p,happy>Yes, okay, I'm ready to go.");
     ~chatnpc("<p,neutral>Very well. One moment please.");
     ~mesbox("The monk quickly searches you.");
+    if (inv_total(inv, devious_glowingorb) > 0 | inv_total(inv, devious_glowingpouch) > 0) {
+        if (inv_total(inv, devious_glowingorb) > 0) {
+            ~chatnpc("<p,quiz>What's this large orb?");
+        } else {
+            ~chatnpc("<p,quiz>What's this large pouch?");
+        }
+        ~chatplayer("<p,sad>Err...nothing. I'll be going now.");
+        return;
+    }
     if(~has_entrana_restricted_items = true) {
         ~chatnpc("<p,angry>NO WEAPONS OR ARMOUR are permitted on holy Entrana AT ALL. We will not allow you to travel there in breach of mighty Saradomin's edict.");
         ~chatnpc("<p,neutral>Do not try and deceive us again. Come back when you have laid down your Zamorakian instruments of death.");

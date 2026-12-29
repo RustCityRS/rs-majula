@@ -27,12 +27,20 @@ impl ServerProtMessage for LocAddChange {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for LocAddChange {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt1(self.shape_angle);
         buf.p1(self.coord);
         buf.p2_alt2(self.id.g2());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1_alt3(self.shape_angle);
+        buf.p2_alt2(self.id.g2());
+        buf.p1_alt1(self.coord);
     }
 
     fn sizeof(&self) -> usize {

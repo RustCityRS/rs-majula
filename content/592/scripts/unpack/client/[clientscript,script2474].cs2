@@ -1,0 +1,12 @@
+// 2474
+[clientscript,script2474](component $component0, component $component1, component $component2, int $int3, string $string0, string $string1, obj $obj4, int $int5, obj $obj6, int $int7, obj $obj8, int $int9, obj $obj10, int $int11)
+switch_obj ($obj4) {
+    case lore_bull_rush :
+        $int3, $string0, $obj4 = ~lore_minotaur_changes;
+}
+if_setopbase($component0, "<col=00ff00><$string0>");
+$string0 = append($string0, " (<tostring(%varplayerbit_4288)> Special Move points)");
+if (%varplayerbit_6454 = 1) {
+    if_setonmouserepeat($component0, "magic_addtooltip($component0, lore_stats_side:build_layer, $int3, $string0, $string1, $obj4, $int5, $obj6, $int7, $obj8, $int9, $obj10, $int11)");
+    if_setonmouseleave($component0, "lore_deltooltip(lore_stats_side:build_layer)");
+}

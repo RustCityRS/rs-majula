@@ -107,17 +107,41 @@ if(testbit(%emote_access, ^macro_mime_lean) = ^false) {
 [if_button,emotes:emote_ya_boo_sucks] @controls_emote(emote_raspberry);
 [if_button,emotes:emote_fremmenik_salute] @controls_emote(seq_2112);
 
+// Explore, the Beginner Lumbridge and Draynor Tasks' reward (tasks/scripts/task_rewards.rs2): map, telescope and
+// sextant, 5.2 seconds (B80EUs5ZI0w, 2008-09-13, seq_9990's 5,220 ms), with its telescope's spotanim (seq_9991).
+[if_button,emotes:com_43]
+if (%emote_atlum = 0) {
+    @lockemote_mime_event;
+}
+if (p_finduid(uid) = true & ~inzone_coord_pair_table(trawler_wreck_zones, coord) = false) {
+    spotanim_pl(spotanim_1734, 0, 0);
+}
+@controls_emote(seq_9990);
+
 // The goblin pair unlock with Lost Tribe's reward (cache 786's clientscript
 // emote_unlock lights them at %lost_tribe_quest >= 7). Locked, the click does
 // nothing: no source gives 2011's text for it.
 [if_button,emotes:emote_goblin_bow]
 if (%lost_tribe_quest >= 7) {
+    // The Lost Tribe: bowing to Mistag in the cave greets him (no source for the trigger).
+    if (~lost_tribe_bow_to_mistag = true) {
+        if_close;
+        anim(seq_2127, 0);
+        p_delay(3);
+        @lost_tribe_mistag_greets;
+    }
     @controls_emote(seq_2127);
 }
 
 [if_button,emotes:emote_goblin_salute]
 if (%lost_tribe_quest >= 7) {
     @controls_emote(seq_2128);
+}
+
+// Seal of Approval, the 2010 Christmas event's. Locked, as above.
+[if_button,emotes:emote_seal]
+if (%varplayerbit_8688 = 1) {
+    @xmas10_seal_of_approval;
 }
 
 [label,controls_emote](seq $anim)
@@ -130,7 +154,12 @@ if (~inzone_coord_pair_table(trawler_wreck_zones, coord) = true) {
     mes("You cannot perform that emote whilst swimming."); // osrs
     return;
 }
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't do that while on ice."); // RuneScape Wiki, Land of Snow, 2011-05-09
+    return;
+}
 p_stopaction;
+~lunar_emote_copy($anim); // Lunar Diplomacy's Ethereal Mimic
 anim($anim, 20);
 ~rd_patience_act; // Recruitment Drive: an emote breaks Sir Tinley's test.
 // p_delay(~seqlength20ms($anim));

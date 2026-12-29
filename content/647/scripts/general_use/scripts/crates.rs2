@@ -1,4 +1,7 @@
 [oploc1,_empty_crate]
+if (~rocko_charcoal_crate = true) {
+    return;
+}
 // Treasure Trail
 if(map_members = ^true) {
     def_obj $clue = ~trail_getclue_inv;

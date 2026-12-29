@@ -93,6 +93,11 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
     %if1 = ^xplamp_none;
     return;
 }
+// Shadow of the Storm's reward takes only its combat skills.
+if (%if2 = ^xplamp_darklight & ~agrith_reward_skill($stat) = false) {
+    %if1 = ^xplamp_none;
+    return;
+}
 switch_stat ($stat) {
     case attack : @xplamp_select_stat(^xplamp_attack);
     case strength : @xplamp_select_stat(^xplamp_strength);
@@ -147,11 +152,38 @@ if (map_members = ^false & ~stat_members($stat) = ^true) {
     return;
 }
 
+if (%if2 = ^xplamp_darklight) {
+    @agrith_reward_confirm($stat);
+}
 if (%if2 = 1) {
     @xplamp_confirm_mysterious($stat);
 }
+if (%temp = ^xplamp_lamp_swept) {
+    @swept_goulash_confirm($stat);
+}
 if (%temp = ^xplamp_lamp_romcom) {
     @romcom_lamp_confirm($stat);
+}
+if (%temp >= ^xplamp_lamp_explorer1 & %temp <= ^xplamp_lamp_explorer3) {
+    @explorers_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_twocats) {
+    @twocats_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_senntisten) {
+    @senntisten_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_senntisten_combat) {
+    @senntisten_combat_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_contact) {
+    @contact_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_fairy2) {
+    @fairytale2_lamp_confirm($stat);
+}
+if (%temp = ^xplamp_lamp_muspah) {
+    @muspah_lamp_confirm($stat);
 }
 
 if_close;

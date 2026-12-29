@@ -1,6 +1,6 @@
-//! Rev-647 abuse reports reach the 289 handler.
+//! Abuse reports from rev 592 reach the 289 handler.
 //!
-//! 647 reports by name (SEND_SNAPSHOT, CS2 command 5002:
+//! 592 reports by name (SEND_SNAPSHOT, CS2 command 5002:
 //! `pjstr(offender) p1(rule - 1) p1(mute) pjstr(text)`) where 289 sent the
 //! name as a base-37 hash. Under its old name, `EventTracking3`, the packet
 //! fell through to the unhandled catch-all and the report was never
@@ -12,7 +12,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client::send_snapshot::SendSnapshot;
 use rs_test::runner;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_util::base37::to_userhash;
 
 const RECEIVED: &str = "Thank-you, your abuse report has been received";
@@ -37,13 +37,13 @@ fn report(engine: &mut Engine, rule: u8) -> Vec<(i32, String)> {
     client.packets();
 
     client.send_msg(&SendSnapshot {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         offender: to_userhash("offender") as i64,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         offender: "offender".into(),
         reason: rule,
         mute: false,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         text: String::new(),
     });
     engine.tick();

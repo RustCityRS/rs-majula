@@ -1,0 +1,9 @@
+// Brine rats: bones and raw rat meat always (2011 wiki, Brine rat). The brine sabre and the other
+// drops have no sourced rate and are left out.
+[ai_queue3,olaf2_brine_rats]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+obj_add(npc_coord, raw_rat_meat, 1, ^lootdrop_duration);

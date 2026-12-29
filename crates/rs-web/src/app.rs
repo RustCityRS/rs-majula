@@ -41,6 +41,9 @@ pub struct App {
     /// Sends the email registration pages' codes; `None` if no key is set.
     #[cfg(since_647)]
     pub mail: Option<crate::mail::Mailer>,
+    /// The development board's settings (`/dev`).
+    #[cfg(since_647)]
+    pub dev: crate::dev_board::DevBoard,
     /// Registration's person check; `None` leaves it off.
     pub turnstile: Option<Turnstile>,
     /// `/create` submissions, each of which checks a username.

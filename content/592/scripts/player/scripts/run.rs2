@@ -1,0 +1,23 @@
+[if_button1,topstat_run:run_background]
+if (p_finduid(uid) = true) {
+    p_clearpendingaction; // https://youtu.be/XhJ0tjJ9J60?t=62
+    @toggle_run;
+}
+%option_run = %option_run; // resync varp
+
+[label,toggle_run]
+if (%option_run = ^player_run_on | runenergy < 100) {
+    p_run(^player_run_off);
+    return;
+}
+if (%tutorial < ^tutorial_performed_emote & ~in_tutorial_island(coord) = true) {
+    %option_run = %option_run;
+    return;
+}
+// A save from 289 can be at its controls-tab step (195).
+if (%tutorial >= ^tutorial_performed_emote & %tutorial < ^tutorial_has_toggled_on_run) {
+    %varplayerbit_3756 = 0;
+    %tutorial = ^tutorial_has_toggled_on_run;
+    ~set_tutorial_progress;
+}
+p_run(^player_run_on);
