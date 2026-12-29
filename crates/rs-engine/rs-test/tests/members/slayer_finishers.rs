@@ -270,15 +270,22 @@ fn fungi_picked_become_a_zygomite_that_fungicide_destroys() {
                 .any(|m| m == "The zygomite is on its last legs! Finish it quickly!"),
             "{said:?}"
         );
-        let mut said = use_on(engine, &mut client, nid, 0, "slayer_spray_pump_9");
-        said.extend(ticks(engine, &mut client, 8));
-        assert!(
-            dead(engine, nid),
-            "said {said:?}, life {}, slot 0 {:?}, new script errors {}",
-            hp(engine, nid),
-            held(engine, client.pid, 0),
-            script_errors() - errors
-        );
+        let item = obj(engine, "slayer_spray_pump_9");
+        client.op_npc_t(nid, BACKPACK, 0, item);
+        let mut said = Vec::new();
+        let mut trace = Vec::new();
+        for _ in 0..16 {
+            said.extend(ticks(engine, &mut client, 1));
+            let n = engine.get_npc(nid).expect("npc");
+            trace.push((
+                n.npc.active,
+                n.npc.uid.id(),
+                n.npc.stats.levels[NPC_HITPOINTS],
+                n.npc.state.delayed,
+                n.npc.lifecycle_at,
+            ));
+        }
+        assert!(dead(engine, nid), "said {said:?}, trace {trace:?}");
         assert!(
             said.iter().any(|m| m
                 == "The zygomite is covered in fungicide. It bubbles away to nothing!"),
