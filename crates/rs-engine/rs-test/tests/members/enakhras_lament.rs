@@ -750,3 +750,195 @@ fn the_other_sand_piles_open_their_boulders() {
         no_errors(engine);
     });
 }
+
+const HEAD_IN: i32 = 1 << 4;
+const MAGIC: usize = 6;
+
+/// In the temple with the camel head in the pedestal.
+fn login_puzzles(engine: &mut Engine, name: &str) -> HarnessClient {
+    let client = login(engine, name, TEMPLE);
+    set_var(engine, &client, "enakh_multivarbits", HEAD_IN);
+    set_var(engine, &client, "enakh_varbits", 2);
+    client
+}
+
+/// Stands `back` tiles from the npc on a free tile.
+fn stand_by(engine: &mut Engine, client: &mut HarnessClient, npc: &str, back: i16) -> Nid {
+    let (nid, x, z, level) = npcs(engine, npc)
+        .into_iter()
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    let (ax, az) = [(-back, 0), (0, -back), (0, back + 1), (back + 1, 0)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(ax, az)| walkable(ax, level, az))
+        .unwrap_or_else(|| panic!("a tile near {npc}"));
+    engine.harness_telejump(client.pid, ax, level, az);
+    settle(engine, client, 3);
+    nid
+}
+
+/// Waits out what a click started and answers its boxes.
+fn hear(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let mut out = Conversation::default();
+    for _ in 0..12 {
+        engine.tick();
+        let packets = client.packets();
+        out.texts
+            .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        out.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+        if !out.texts.is_empty() {
+            let more = converse(engine, client, choices, 200);
+            assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
+            out.texts.extend(more.texts);
+            out.messages.extend(more.messages);
+            break;
+        }
+    }
+    settle(engine, client, 4);
+    out
+}
+
+fn feed(engine: &mut Engine, client: &mut HarnessClient, food: &str, choices: &[&str]) -> Conversation {
+    give(engine, client, 0, food);
+    let nid = stand_by(engine, client, "enakh_pentyn", 1);
+    let o = id(engine, "obj", food);
+    client.op_npc_t(nid, BACKPACK, 0, o);
+    hear(engine, client, choices)
+}
+
+/// Pentyn refuses the wrong food, takes bread, and feeding him lights the first globe.
+#[test]
+fn pentyn_is_fed_and_the_blood_globe_lights() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_pentyn");
+        let t = talk_near(engine, &mut client, "enakh_pentyn", &[]);
+        seen(&t, "Have you come to torture me again?");
+        seen(&t, "So very, very hungry.");
+        let t = feed(engine, &mut client, "cabbage", &[]);
+        seen(&t, "What do you take me for, a rabbit?");
+        assert_eq!(held(engine, &client, "cabbage"), 1, "kept");
+        assert!(!flag(engine, &client, "enakh_multivarbits", 0));
+        let t = feed(engine, &mut client, "bread", &[]);
+        seen(&t, "My daughter was learning to cook this when I left.");
+        assert_eq!(held(engine, &client, "bread"), 0, "eaten");
+        assert!(flag(engine, &client, "enakh_multivarbits", 0), "blood room");
+        let t = talk_near(
+            engine,
+            &mut client,
+            "enakh_pentyn",
+            &["Tell me about the room with the furnace."],
+        );
+        seen(&t, "Are you feeling better now?");
+        seen(&t, "A good breeze should do the trick.");
+        no_errors(engine);
+    });
+}
+
+fn cast(engine: &mut Engine, client: &mut HarnessClient, npc: &str, spell: &str, runes: &[&str]) {
+    for (slot, rune) in runes.iter().enumerate() {
+        let o = id(engine, "obj", rune);
+        let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(slot as u16, o, 100);
+    }
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.stats.base_levels[MAGIC] = 99;
+    player.stats.levels[MAGIC] = 99;
+    let nid = stand_by(engine, client, npc, 3);
+    client.op_npc_t(nid, rs_test::names::com(spell), 0xFFFF, TypeId::NULL);
+    settle(engine, client, 10);
+}
+
+/// Fire Bolt melts the fountain's ice and Wind Bolt clears the furnace's smoke, once Lazim and
+/// Pentyn have been spoken to.
+#[test]
+fn bolts_melt_the_ice_and_clear_the_smoke() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_bolts");
+        cast(engine, &mut client, "enakh_dummy_fountain_multinpc", "magic:sb17", &["firerune", "airrune", "chaosrune"]);
+        assert!(!flag(engine, &client, "enakh_multivarbits", 1), "not told yet");
+        assert_eq!(held(engine, &client, "chaosrune"), 100, "no runes used");
+
+        talk_near(engine, &mut client, "enakh_lazim_pedestal_multinpc", &[]);
+        talk_near(engine, &mut client, "enakh_pentyn", &[]);
+        cast(engine, &mut client, "enakh_dummy_fountain_multinpc", "magic:sb17", &["firerune", "airrune", "chaosrune"]);
+        assert!(flag(engine, &client, "enakh_multivarbits", 1), "ice room");
+        assert_eq!(held(engine, &client, "chaosrune"), 99);
+        assert!(!flag(engine, &client, "enakh_multivarbits", 2));
+        cast(engine, &mut client, "enakh_dummy_furnace_multinpc", "magic:sb8", &["airrune", "chaosrune"]);
+        assert!(flag(engine, &client, "enakh_multivarbits", 2), "smoke room");
+        assert_eq!(held(engine, &client, "chaosrune"), 99);
+        no_errors(engine);
+    });
+}
+
+/// The dark room's insects bite until a brazier is lit; all six light the fourth globe.
+#[test]
+fn six_braziers_light_the_dark_room() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_braziers");
+        let full = var(engine, &client, "life_points");
+        engine.harness_telejump(client.pid, 3115, 1, 9307);
+        settle(engine, &mut client, 20);
+        assert!(var(engine, &client, "life_points") < full, "bitten");
+
+        give(engine, &client, 1, "tinderbox");
+        for (n, fuel, at) in [
+            (1, "logs", (3114, 1, 9306)),
+            (2, "oak_logs", (3116, 1, 9306)),
+            (3, "willow_logs", (3118, 1, 9306)),
+            (4, "maple_logs", (3114, 1, 9309)),
+            (5, "unlit_candle", (3116, 1, 9309)),
+            (6, "coal", (3118, 1, 9309)),
+        ] {
+            assert!(!flag(engine, &client, "enakh_multivarbits", 3));
+            give(engine, &client, 0, fuel);
+            act(engine, &mut client, Some(fuel), &format!("enakh_brazier_{n}_multiloc"), at);
+            assert_eq!(held(engine, &client, fuel), 0, "brazier {n} takes {fuel}");
+            assert!(flag(engine, &client, "enakh_multivarbits", 4 + n), "brazier {n} lit");
+        }
+        assert!(flag(engine, &client, "enakh_multivarbits", 3), "shadow room");
+        let now = var(engine, &client, "life_points");
+        settle(engine, &mut client, 20);
+        assert!(var(engine, &client, "life_points") >= now, "no more bites");
+        no_errors(engine);
+    });
+}
+
+/// The barrier holds until the four globes are lit; then Lazim warns of the skeletons and the
+/// barrier lets the player through.
+#[test]
+fn the_barrier_opens_when_the_four_rooms_are_solved() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_barrier");
+        let wall = id(engine, "loc", "enakh_magic_wall");
+        engine.harness_telejump(client.pid, 3104, 1, 9318);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3104, 9319, wall);
+        settle(engine, &mut client, 8);
+        assert!(tile(engine, &client).2 <= 9319, "held back");
+
+        set_var(engine, &client, "enakh_multivarbits", HEAD_IN | 0xf);
+        client.op_loc(1, 3104, 9319, wall);
+        settle(engine, &mut client, 8);
+        assert!(tile(engine, &client).2 >= 9320, "through: {:?}", tile(engine, &client));
+
+        let t = talk_near(engine, &mut client, "enakh_lazim_pedestal_multinpc", &[]);
+        seen(&t, "huge skeletons");
+        no_errors(engine);
+    });
+}
