@@ -393,17 +393,6 @@ if(~get_viking_peer_progress < ^peer_completed_riddle) {
 %seer_c = 0;
 %seer_d = 0;
 if_openmain(seer_combolock);
-// The cache gives these if3 buttons no events: without these the client turns the letters
-// by itself and sends nothing.
-if_setevents(seer_combolock:seera_left, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seera_right, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerb_left, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerb_right, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerc_left, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerc_right, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerd_left, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerd_right, -1, -1, ^if_op1, 0, 0, false, false);
-if_setevents(seer_combolock:seerenter, -1, -1, ^if_op1, 0, 0, false, false);
 if_settext(seer_combolock:seera, "A");
 if_settext(seer_combolock:seerb, "A");
 if_settext(seer_combolock:seerc, "A");

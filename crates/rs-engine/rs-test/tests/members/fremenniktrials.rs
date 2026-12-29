@@ -788,12 +788,27 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
         client.send(ClientProt::IfButton1, &p.finish());
         settle(engine, client, 1);
     };
+    assert!(
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(298),
+        "the combination lock is open (riddle {riddle})"
+    );
     for (com, n) in [40, 36, 32, 28].into_iter().zip(clicks) {
         for _ in 0..n {
             press(engine, client, com);
         }
     }
+    // `%temp` holds the four letters, five bits each, from bit 1.
+    let set = clicks
+        .iter()
+        .enumerate()
+        .fold(0, |t, (i, &n)| t | (n << (5 * i + 1)));
+    assert_eq!(var(engine, client, "temp"), set, "riddle {riddle} letters");
     press(engine, client, 1);
+    // `^viking_peer_start..` progress moves on when the answer is right.
+    assert_ne!(var(engine, client, "viking_bits"), bits, "riddle {riddle} solved");
     shown(engine, client, &[]);
     op(engine, client, 1, "viking_seers_door1", (2631, 3667));
     settle(engine, client, 5);
