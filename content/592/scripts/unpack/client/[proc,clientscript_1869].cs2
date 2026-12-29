@@ -1,0 +1,17 @@
+// 1869
+[proc,clientscript_1869](int $int0)
+if (%varclient_545 = true) {
+    if_settext(loginscreen:com_500, "<col=7f0000>N/A</col>");
+    if_setgraphic(loginscreen:com_499, graphic_1555);
+    if_setonclick(loginscreen:com_494, null);
+    if_setonmouseover(loginscreen:com_494, null);
+    if_setonmouseleave(loginscreen:com_494, null);
+    return;
+}
+def_graphic $graphic1 = graphic_1551;
+def_graphic $graphic2 = graphic_1552;
+if_settext(loginscreen:com_500, tostring($int0));
+if_setgraphic(loginscreen:com_499, $graphic1);
+if_setonclick(loginscreen:com_494, "clientscript_1871($int0, 1)");
+if_setonmouseover(loginscreen:com_494, "clientscript_1872(loginscreen:com_499, $graphic2, loginscreen:com_500, 0xffe1be)");
+if_setonmouseleave(loginscreen:com_494, "clientscript_1872(loginscreen:com_499, $graphic1, loginscreen:com_500, 0x461e00)");

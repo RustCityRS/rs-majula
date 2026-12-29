@@ -99,8 +99,14 @@ impl CacheType for MapElementType {
             15 => {
                 let count = buf.g1() as usize;
                 let points = (0..count).map(|_| (buf.g2s(), buf.g2s())).collect();
+                #[cfg(before_647)]
+                let palette = vec![buf.g4s()];
+                #[cfg(before_647)]
+                let outline = vec![0; count];
                 let fill = buf.g4s();
+                #[cfg(since_647)]
                 let palette = (0..buf.g1()).map(|_| buf.g4s()).collect();
+                #[cfg(since_647)]
                 let outline = (0..count).map(|_| buf.g1s()).collect();
                 self.polygon = Some(Polygon {
                     points,

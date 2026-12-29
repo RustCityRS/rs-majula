@@ -39,9 +39,12 @@ impl ClientProtMessage for EventMouseClick {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for EventMouseClick {
     fn decode(buf: &mut Packet, _: usize) -> Self {
+        #[cfg(rev = "592")]
+        let (at, info) = (Cursor::unpack(buf.g4s() as u32), buf.g2_alt2());
+        #[cfg(since_647)]
         let info = buf.g2();
         #[cfg(rev = "647")]
         let at = Cursor::unpack(buf.g4_alt2() as u32);

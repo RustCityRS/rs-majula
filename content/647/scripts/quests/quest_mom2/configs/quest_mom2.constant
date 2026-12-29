@@ -1,0 +1,35 @@
+// Missing My Mummy's stages: varbit mom2_main (bits 0-5 of mom2_base1). Quest config 77
+// (masterquestvarpbit=mom2_main,10,60) starts the quest at 10 and completes it at 60.
+^mom2_not_started = 0
+^mom2_started = 10
+// Leela has been shown the scroll of the dead (inferred from mom2_completion.cs2: "if mom2_main = 20 & pct > 75 then 50").
+^mom2_translated = 20
+// More than 75% of Senliten's mummy restored: back to Leela for the reward.
+^mom2_restored = 50
+
+// 2011 wiki (Missing My Mummy, 13 May 2011): the rewards.
+^mom2_reward_coins = 5000
+^mom2_reward_xp = 70000
+
+// Which of the documents the player has asked for and been given: bits of varplayer_1417, the
+// spirit's varp, above the last one the cache's varbits use (19). Internal encoding.
+^mom2_asked_ali = 20
+^mom2_asked_reldo = 21
+^mom2_bought_copy = 22
+^mom2_got_original = 23
+^mom2_got_scroll = 24
+
+// Floor puzzle: the colour last stepped from (mom2_colour_stepped_from); 0 is none. Internal encoding.
+^mom2_floor_none = 0
+^mom2_floor_blue = 1
+^mom2_floor_red = 2
+^mom2_floor_green = 3
+^mom2_floor_yellow = 4
+
+// 2011 wiki (Missing My Mummy, oldid 543328) and the runescape.wiki transcript: XP for the body double,
+// in tenths.
+^mom2_table_xp = 21000
+^mom2_grain_xp = 21000
+^mom2_statue_poor_xp = 4500
+^mom2_statue_medium_xp = 9000
+^mom2_statue_good_xp = 20000

@@ -8,16 +8,24 @@ use rs_protocol_macros::server_prot;
 pub struct VarcLarge {
     pub id: u16,
     pub val: i32,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for VarcLarge {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt3(self.verify);
         buf.p4(self.val);
         buf.p2_alt2(self.id);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.verify);
+        buf.p2_alt1(self.id);
+        buf.p4_alt1(self.val);
     }
 
     fn sizeof(&self) -> usize {

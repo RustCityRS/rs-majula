@@ -1,0 +1,125 @@
+// 1174
+[proc,loginscreen_setactivemenu](component $component0)
+%loginscreen_focustime = clientclock;
+~deltooltip_action(loginscreen:tooltip);
+%tooltip_time = 0;
+if_setontimer(loginscreen:com_10, null);
+%loginscreen_focus = 0;
+if ($component0 = loginscreen:com_393) {
+    if (map_world ! -1) {
+        if_settext(loginscreen:com_469, ~world_x_pvp);
+    } else {
+        if_settext(loginscreen:com_469, "World Select");
+    }
+    ~clientscript_1868;
+    %loginscreen_pvp_warned = 0;
+    if_setonclick(loginscreen:graphics_options, "loginscreen_setactivemenu(loginscreen_graphics_options:universe)");
+    ~graphics_options_rebuild(detailget_toolkit, getwindowmode, -1, -1, 0);
+    ~loginscreen_musicvol(loginscreen:com_492, loginscreen:music_slider);
+    if_sethide(loginscreen:com_393, false);
+    ~script2709(290, 338, 49);
+} else {
+    if_sethide(loginscreen:com_393, true);
+}
+if ($component0 = loginscreen:windowmode_confirm) {
+    %loginscreen_focus = 23;
+    if_sethide(loginscreen:windowmode_confirm, false);
+    ~script2709(290, 338, 49);
+} else {
+    if_sethide(loginscreen:windowmode_confirm, true);
+    if_setonclick(loginscreen:windowmode_confirm_yes, null);
+    if_setonclick(loginscreen:windowmode_confirm_no, null);
+}
+if ($component0 = loginscreen:com_395) {
+    if_sethide(loginscreen:com_395, false);
+    if_setonclick(loginscreen:com_446, null);
+    if_setontimer(loginscreen:com_10, "script1180");
+    if (map_world = -1) {
+        if_settext(loginscreen:com_445, "World: Auto");
+    } else {
+        if_settext(loginscreen:com_445, ~world_x_pvp);
+    }
+    if_settext(loginscreen:username, %varclient_1120);
+    %varclient_1121 = "";
+    if_settext(loginscreen:password, %varclient_1121);
+    if (compare(%varclient_1120, "") ! 0) {
+        %loginscreen_focus = 2;
+    } else {
+        %loginscreen_focus = 1;
+    }
+    ~script2709(290, 338, 49);
+} else {
+    if_sethide(loginscreen:com_395, true);
+    %varclient_1121 = "";
+    login_resetreply;
+}
+def_string $string0 = "";
+def_string $string1 = "";
+if ($component0 = loginscreen:general_messages) {
+    if_setsize(loginscreen:general_messages_text, 0, calc(paraheight(if_gettext(loginscreen:general_messages_text), if_getwidth(loginscreen:general_messages_text), p12_full) * 15 + 5), ^setsize_minus, ^setsize_abs);
+    if_setposition(loginscreen:general_messages_continue, 0, min(calc((if_getheight(loginscreen:general_messages) + if_getheight(loginscreen:general_messages_text)) / 2 + 45), calc(if_getheight(loginscreen:general_messages) - if_getheight(loginscreen:general_messages_continue))), ^setpos_abs_centre, ^setpos_abs_top);
+    $string0 = if_gettext(loginscreen:com_400);
+    if (string_length($string0) > 0) {
+        $string1 = "<col=461e00><u=461e00><$string0></u></col>";
+        if_settext(loginscreen:com_400, $string1);
+        if_setonmouseleave(loginscreen:com_400, "text_swapper(loginscreen:com_400, $string1)");
+        $string1 = "<col=ffffff><u=ffffff><$string0></u></col>";
+        if_setonmouseover(loginscreen:com_400, "text_swapper(loginscreen:com_400, $string1)");
+        if_setposition(loginscreen:com_400, 0, min(calc((if_getheight(loginscreen:general_messages) + if_getheight(loginscreen:general_messages_text)) / 2 + 15), calc(if_gety(loginscreen:general_messages_continue) - if_getheight(loginscreen:com_400))), ^setpos_abs_centre, ^setpos_abs_top);
+        if_sethide(loginscreen:com_400, false);
+    } else {
+        if_setonmouseover(loginscreen:com_400, null);
+        if_setonmouseleave(loginscreen:com_400, null);
+        if_setonclick(loginscreen:com_400, null);
+        if_sethide(loginscreen:com_400, true);
+    }
+    if_sethide(loginscreen:general_messages, false);
+    ~script2709(290, 338, 49);
+} else {
+    if_sethide(loginscreen:general_messages, true);
+    if_settext(loginscreen:com_400, "");
+    if_setonclick(loginscreen:com_400, null);
+}
+if ($component0 = loginscreen:com_11) {
+    if_sethide(loginscreen:com_11, false);
+    ~script2709(754, 425, 10);
+    ~create_setup;
+} else {
+    if_sethide(loginscreen:com_11, true);
+}
+if ($component0 = loginscreen_graphics_options:universe) {
+    if_sethide(loginscreen:com_166, false);
+    if_opensubclient(loginscreen:com_166, loginscreen_graphics_options);
+    ~graphics_options_init(1);
+    if_setonclick(loginscreen_graphics_options:cancel, "loginscreen_setactivemenu(loginscreen:com_393)");
+} else {
+    if_closesubclient(loginscreen:com_166);
+    if_sethide(loginscreen:com_166, true);
+}
+if ($component0 = loginscreen:com_397) {
+    ~loginscreen_soundvol(loginscreen:com_410, loginscreen:com_437);
+    ~loginscreen_musicvol(loginscreen:com_419, loginscreen:com_436);
+    ~loginscreen_bgsoundvol(loginscreen:com_428, loginscreen:com_435);
+    ~loginscreen_stereo;
+    if_sethide(loginscreen:com_397, false);
+    ~script2709(290, 338, 49);
+} else {
+    if_sethide(loginscreen:com_397, true);
+}
+if ($component0 = loginscreen:com_167) {
+    ~clientscript_1873;
+    if_sethide(loginscreen:com_167, false);
+    if_sethide(loginscreen:com_166, true);
+    ~script2709(754, -10, 0);
+    worldlist_pingworlds(true);
+} else {
+    if_sethide(loginscreen:com_167, true);
+    worldlist_pingworlds(false);
+}
+if ($component0 = loginscreen:create_success) {
+    %loginscreen_focus = 22;
+    if_sethide(loginscreen:create_success, false);
+    ~script2709(754, 440, 0);
+} else {
+    if_sethide(loginscreen:create_success, true);
+}

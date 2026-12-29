@@ -10,18 +10,28 @@ pub struct IfSetAngle {
     pub x: u16,
     pub y: u16,
     pub zoom: u16,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetAngle {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2(self.x);
         buf.p2_alt2(self.verify);
         buf.p2_alt3(self.zoom);
         buf.p2_alt3(self.y);
         buf.p4(self.com);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p2_alt2(self.verify);
+        buf.p2_alt2(self.zoom);
+        buf.p4(self.com);
+        buf.p2_alt1(self.x);
+        buf.p2(self.y);
     }
 
     fn sizeof(&self) -> usize {

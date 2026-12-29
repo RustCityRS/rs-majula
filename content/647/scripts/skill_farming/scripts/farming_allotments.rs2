@@ -1,0 +1,279 @@
+// Allotment crops: compost, plant, grow, harvest and clear. Levels, experience
+// and growth times: 2011 wiki, Seed (rev 4293090). The varbit values are the
+// patch locs' multiloc (all.loc). A crop is named here by its seed's value.
+
+// The patch's place in the compost and lives varps; -1 for a flower patch.
+[proc,farming_veg_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_veg_patch_1 : return(0);
+    case farming_veg_patch_2 : return(1);
+    case farming_veg_patch_3 : return(2);
+    case farming_veg_patch_4 : return(3);
+    case farming_veg_patch_5 : return(4);
+    case farming_veg_patch_6 : return(5);
+    case farming_veg_patch_7 : return(6);
+    case farming_veg_patch_8 : return(7);
+}
+return(-1);
+
+[proc,farming_veg_seed](obj $seed)(int)
+switch_obj ($seed) {
+    case potato_seed : return(6);
+    case onion_seed : return(13);
+    case cabbage_seed : return(20);
+    case tomato_seed : return(27);
+    case sweetcorn_seed : return(34);
+    case strawberry_seed : return(43);
+    case watermelon_seed : return(52);
+}
+return(0);
+
+// The crop a patch value belongs to, seed to fully grown; 0 for weeds.
+[proc,farming_veg_crop](int $value)(int)
+if ($value >= 6 & $value <= 10) {
+    return(6);
+}
+if ($value >= 13 & $value <= 17) {
+    return(13);
+}
+if ($value >= 20 & $value <= 24) {
+    return(20);
+}
+if ($value >= 27 & $value <= 31) {
+    return(27);
+}
+if ($value >= 34 & $value <= 40) {
+    return(34);
+}
+if ($value >= 43 & $value <= 49) {
+    return(43);
+}
+if ($value >= 52 & $value <= 60) {
+    return(52);
+}
+return(0);
+
+// (level, planting xp, harvest xp an item (tenths), ten-minute cycles, fully
+// grown value). The cache has one more sweetcorn and watermelon stage than the
+// wiki's time allows; the sourced time is kept.
+[proc,farming_veg_stats](int $crop)(int, int, int, int, int)
+switch_int ($crop) {
+    case 6 : return(1, 80, 95, 4, 10);
+    case 13 : return(5, 95, 105, 4, 17);
+    case 20 : return(7, 100, 115, 4, 24);
+    case 27 : return(12, 125, 140, 4, 31);
+    case 34 : return(20, 170, 190, 5, 40);
+    case 43 : return(31, 260, 290, 6, 49);
+    case 52 : return(47, 485, 545, 7, 60);
+}
+return(0, 0, 0, 0, 0);
+
+[proc,farming_veg_produce](int $crop)(obj)
+switch_int ($crop) {
+    case 13 : return(onion);
+    case 20 : return(cabbage);
+    case 27 : return(tomato);
+    case 34 : return(sweetcorn);
+    case 43 : return(strawberry);
+    case 52 : return(watermelon);
+}
+return(potato);
+
+// Template of the sourced line, "You plant 3 watermelon seeds in the allotment."
+[proc,farming_veg_name](int $crop)(string)
+switch_int ($crop) {
+    case 13 : return("onion");
+    case 20 : return("cabbage");
+    case 27 : return("tomato");
+    case 34 : return("sweetcorn");
+    case 43 : return("strawberry");
+    case 52 : return("watermelon");
+}
+return("potato");
+
+[proc,farming_veg_grown](int $value)(boolean)
+def_int $crop = ~farming_veg_crop($value);
+if ($crop = 0) {
+    return(false);
+}
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $cycles, $full = ~farming_veg_stats($crop);
+if ($value = $full) {
+    return(true);
+}
+return(false);
+
+[proc,farming_veg_advance](int $value, int $tens)(int)
+def_int $crop = ~farming_veg_crop($value);
+if ($crop = 0 | ~farming_veg_grown($value) = true) {
+    return($value);
+}
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $cycles, $full = ~farming_veg_stats($crop);
+def_int $new = calc($value + min($tens, $cycles));
+if (calc($new - $crop) >= $cycles) {
+    return($full);
+}
+return($new);
+
+[proc,farming_veg_compost](int $patch)(int)
+if ($patch < 0) {
+    return(0);
+}
+return(getbit_range(%farming_veg_compost, calc($patch * 2), calc($patch * 2 + 1)));
+
+[proc,farming_veg_set_compost](int $patch, int $compost)
+%farming_veg_compost = setbit_range_toint(%farming_veg_compost, $compost, calc($patch * 2), calc($patch * 2 + 1));
+
+[proc,farming_veg_set_lives](int $patch, int $lives)
+%farming_veg_lives = setbit_range_toint(%farming_veg_lives, $lives, calc($patch * 4), calc($patch * 4 + 3));
+
+// Back to bare, weeded soil.
+[proc,farming_veg_empty](loc $patch)
+def_int $index = ~farming_veg_index($patch);
+~farming_set_patch($patch, ^farming_weeded);
+~farming_veg_set_compost($index, 0);
+~farming_veg_set_lives($index, 0);
+
+[label,farming_allotment_op1]
+~farming_grow;
+if (~farming_veg_grown(~farming_patch_value(loc_type)) = true) {
+    @farming_harvest;
+}
+@farming_rake;
+
+[label,farming_compost]
+~farming_grow;
+def_int $patch = ~farming_veg_index(loc_type);
+if ($patch < 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_veg_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    ~farming_veg_set_compost($patch, 2);
+    stat_advance(farming, ^farming_supercompost_xp);
+    mes("You treat the allotment with supercompost.");
+    return;
+}
+~farming_veg_set_compost($patch, 1);
+stat_advance(farming, ^farming_compost_xp);
+// Template of the supercompost line.
+mes("You treat the allotment with compost.");
+
+[label,farming_plant]
+~farming_grow;
+def_int $patch = ~farming_veg_index(loc_type);
+if ($patch < 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $seed = last_useitem;
+def_int $crop = ~farming_veg_seed($seed);
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $cycles, $full = ~farming_veg_stats($crop);
+// No sourced lines for a missing level, dibber or seeds: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level) {
+    return;
+}
+if (inv_total(inv, dibber) < 1 | inv_total(inv, $seed) < 3) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $seed, 3);
+~farming_set_patch(loc_type, $crop);
+~farming_veg_set_lives($patch, 0);
+stat_advance(farming, $plant_xp);
+mes("You plant 3 <~farming_veg_name($crop)> seeds in the allotment.");
+
+// One item a go; p_oploc keeps at it until the patch or the pack gives out.
+[label,farming_harvest]
+if (inv_total(inv, spade) < 1) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: harvest animation and time, human_dig and 3 ticks a pick.
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 3);
+    anim(human_dig, 0);
+    mes("You begin to harvest the allotment.");
+    p_oploc(1);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(1);
+    return;
+}
+def_int $patch = ~farming_veg_index(loc_type);
+def_int $crop = ~farming_veg_crop(~farming_patch_value(loc_type));
+def_int $level;
+def_int $plant_xp;
+def_int $harvest_xp;
+def_int $cycles;
+def_int $full;
+$level, $plant_xp, $harvest_xp, $cycles, $full = ~farming_veg_stats($crop);
+def_int $lives = getbit_range(%farming_veg_lives, calc($patch * 4), calc($patch * 4 + 3));
+if ($lives = 0) {
+    $lives = calc(^farming_lives + ~farming_veg_compost($patch));
+}
+inv_add(inv, ~farming_veg_produce($crop), 1);
+stat_advance(farming, $harvest_xp);
+// STAND-IN: chance to lose a life (^farming_lives). Magic secateurs raise the
+// yield a tenth (2009 Knowledge Base 1885).
+def_int $chance = calc(400 - 2 * stat(farming));
+if (inv_total(worn, fairy_enchanted_secateurs) > 0) {
+    $chance = calc($chance * 10 / 11);
+}
+if (random(1000) < $chance) {
+    $lives = calc($lives - 1);
+}
+if ($lives = 0) {
+    ~farming_veg_empty(loc_type);
+    anim(null, 0);
+    mes("The allotment is now empty.");
+    return;
+}
+~farming_veg_set_lives($patch, $lives);
+%action_delay = calc(map_clock + 3);
+anim(human_dig, 0);
+p_oploc(1);
+
+[label,farming_clear]
+~farming_grow;
+if (~farming_veg_index(loc_type) < 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~farming_veg_crop(~farming_patch_value(loc_type)) = 0) {
+    return;
+}
+anim(human_dig, 0);
+mes("You start digging the farming patch...");
+// STAND-IN: clearing time, 3 ticks.
+p_delay(2);
+~farming_veg_empty(loc_type);
+anim(null, 0);
+mes("You have successfully cleared this patch for new crops.");

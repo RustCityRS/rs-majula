@@ -1,0 +1,55 @@
+// 1613
+[clientscript,inventory_init](component $component0, int $int1)
+if ($int1 = 1) {
+    %inventory_target = 0;
+}
+def_int $int2 = inv_size(inv);
+cc_deleteall($component0);
+def_int $int3 = calc($int2 / 4);
+def_int $int4 = calc((if_getwidth($component0) - 4 * 36) / 3);
+def_int $int5 = calc((if_getheight($component0) - $int3 * 32) / 6);
+def_int $int6 = 0;
+def_obj $obj7 = null;
+def_int $int8 = calc(%inventory_target - 1);
+while ($int6 < $int2) {
+    cc_create($component0, ^iftype_graphic, $int6);
+    cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
+    cc_setposition(calc($int6 % 4 * (36 + $int4)), calc($int6 / 4 * (32 + $int5)), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setgraphicshadow(0x302020);
+    cc_setontargetenter("inventory_targetmode(true, event_com, event_comsubid)");
+    cc_setontargetleave("inventory_targetmode(false, event_com, event_comsubid)");
+    cc_setdragrenderbehaviour(2);
+    cc_setdragdeadzone(5);
+    cc_setdragdeadtime(5);
+    cc_setondragcomplete("inventory_drag(event_com, event_comsubid, event_com2, event_comsubid2)");
+    cc_setonop("script1620(event_com, event_comsubid, 100, 0, 8)");
+    $obj7 = inv_getobj(inv, $int6);
+    if ($obj7 ! null) {
+        cc_sethide(false);
+        cc_setobject($obj7, inv_getnum(inv, $int6));
+        if ($int6 = $int8) {
+            cc_setoutline(2);
+        } else {
+            cc_setoutline(1);
+        }
+        ~inventory_setophelds($obj7);
+        cc_setdraggable($component0, -1);
+    } else {
+        cc_sethide(true);
+        cc_setoutline(1);
+        if ($int6 = $int8) {
+            %inventory_target = 0;
+        }
+    }
+    $int6 = calc($int6 + 1);
+}
+$int6 = 0;
+while ($int6 < $int2) {
+    cc_create($component0, ^iftype_rectangle, calc($int6 + $int2));
+    cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
+    cc_setposition(calc($int6 % 4 * (36 + $int4)), calc($int6 / 4 * (32 + $int5)), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setcolour(^black);
+    cc_settrans(255);
+    cc_sethide(false);
+    $int6 = calc($int6 + 1);
+}

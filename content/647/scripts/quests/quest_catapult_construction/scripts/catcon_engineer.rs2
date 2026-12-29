@@ -1,0 +1,162 @@
+// The catapult engineer (catcon_catapult_engineer, a multinpc). T = Transcript:Catapult
+// Construction, rev 36858469. Every line is the transcript's.
+// No source found: the player having no letter at stage 10 (we run the talk and take no letter),
+// and "See you later" after "Why do you need replacement orders?" ("above" in T: we go back to the
+// first menu).
+[opnpc1,catcon_catapult_engineer]
+if (%catcon_main = ^catcon_permission) {
+    ~chatplayer("<p,quiz>Hello, are you the catapult engineer?");
+    ~chatnpc("<p,happy>Oh, yes, I am.");
+    ~chatplayer("<p,neutral>I've brought you a letter which was delivered to the Tyras Camp.");
+    inv_del(inv, catcon_letter, 1);
+    ~catcon_raise(^catcon_letter_delivered);
+    ~chatnpc("<p,happy>Thank you, it's probably from the chief catapult engineer. Hopefully it contains my replacement orders. I'll read it in a moment.");
+    @catcon_eng_first_menu;
+}
+if (%catcon_main = ^catcon_letter_delivered) {
+    ~chatnpc("<p,neutral>I read the letter you delivered: it's a telling-off from the chief engineer.");
+    @catcon_eng_again_menu;
+}
+if (%catcon_main = ^catcon_told_engineer | %catcon_main = ^catcon_complicated) {
+    @catcon_eng_complicated;
+}
+// Stages 20 and up.
+if (inv_total(inv, catcon_catapult_plans) = 0) {
+    if (inv_freespace(inv) = 0) {
+        // No source found: the no-room line.
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    ~chatnpc("<p,neutral>You need another copy of the schematics, yes? Here's a copy of the catapult schematics. I hope you have better luck than me.");
+    inv_add(inv, catcon_catapult_plans, 1);
+}
+~chatnpc("<p,neutral>I read the letter you delivered: it's a telling-off from the chief engineer.");
+@catcon_eng_plans_menu;
+
+[proc,catcon_eng_outhere]
+~chatplayer("<p,quiz>What are you doing out here?");
+~chatnpc("<p,sad>I need to find good, strong timber to repair the Tyras Camp catapult. It's proving difficult, though - this forest doesn't have a very good selection of wood. It's really most inconvenient.");
+
+[proc,catcon_eng_toolbox]
+~chatplayer("<p,quiz>How can you work without a toolbox?");
+~chatnpc("<p,sad>I'm not sure. The tools are basic, and usually easy to get hold of: a saw, a hammer and a knife. But, out here, I'm not sure where I can get replacements. I went back to the ship to get my tools, but it had already set sail.");
+
+[label,catcon_eng_first_menu]
+def_int $option = ~p_choice3("What are you doing out here?", 1, "Why do you need replacement orders?", 2, "General Hining asked me to find you.", 3);
+if ($option = 3) {
+    @catcon_eng_hining_asked;
+}
+if ($option = 1) {
+    ~catcon_eng_outhere;
+    $option = ~p_choice3("Why do you need replacement orders?", 1, "General Hining asked me to find you.", 2, "See you later.", 3);
+    if ($option = 2) {
+        @catcon_eng_hining_asked;
+    }
+    if ($option = 3) {
+        ~chatplayer("<p,neutral>See you later.");
+        ~chatnpc("<p,neutral>Bye, mate.");
+        return;
+    }
+}
+~chatplayer("<p,quiz>Why do you need replacement orders?");
+~chatnpc("<p,sad>Oh...well...it's a little embarrassing... I left the orders in my pocket...");
+~chatplayer("<p,quiz>...and?");
+~chatnpc("<p,sad>I forgot they were there and washed my clothes. I wrote to the chief engineer to ask for another set of orders.");
+$option = ~p_choice3("What are you doing out here?", 1, "General Hining asked me to find you.", 2, "See you later.", 3);
+if ($option = 2) {
+    @catcon_eng_hining_asked;
+}
+if ($option = 3) {
+    @catcon_eng_first_menu;
+}
+~catcon_eng_outhere;
+$option = ~p_choice3("Why do you need replacement orders?", 1, "General Hining asked me to find you.", 2, "See you later.", 3);
+if ($option = 2) {
+    @catcon_eng_hining_asked;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>See you later.");
+    ~chatnpc("<p,neutral>Bye, mate.");
+    return;
+}
+@catcon_eng_first_menu;
+
+[label,catcon_eng_again_menu]
+def_int $option = ~p_choice4("Can I read the letter?", 1, "What are you doing out here?", 2, "How can you work without a toolbox?", 3, "General Hining asked me to find you.", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Can I read the letter?");
+    ~chatnpc("<p,neutral>Sorry, no. Some of the information enclosed is secret: only catapult engineers are allowed to know.");
+    @catcon_eng_again_menu;
+}
+if ($option = 2) {
+    ~catcon_eng_outhere;
+    @catcon_eng_again_menu;
+}
+if ($option = 3) {
+    ~catcon_eng_toolbox;
+    @catcon_eng_again_menu;
+}
+@catcon_eng_hining_asked;
+
+[label,catcon_eng_plans_menu]
+def_int $option = ~p_choice4("Can I read the letter?", 1, "Where can I find Rolad the dwarf?", 2, "What are you doing out here?", 3, "How can you work without a toolbox?", 4);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>Can I read the letter?");
+    ~chatnpc("<p,neutral>It isn't very flattering about me, but you can read it if you think it will help.");
+    if_openmain(catcon_engineer_letter);
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>Where can I find Rolad the dwarf?");
+    ~chatnpc("<p,neutral>If I remember my training correctly, Rolad's workshop is on Ice Mountain.");
+    ~chatplayer("<p,neutral>That's quite some distance to travel.");
+    ~chatnpc("<p,happy>Yes, but well worth it. The dwarves make the finest metal parts, you know.");
+    ~chatplayer("<p,neutral>I see.");
+    return;
+}
+if ($option = 3) {
+    ~catcon_eng_outhere;
+    @catcon_eng_plans_menu;
+}
+~catcon_eng_toolbox;
+@catcon_eng_plans_menu;
+
+[label,catcon_eng_hining_asked]
+~chatplayer("<p,neutral>General Hining asked me to find you.");
+~chatnpc("<p,sad>Oh dear, I imagine the General isn't very happy with me.");
+~chatplayer("<p,neutral>I think he just wants a working catapult.");
+~catcon_raise(^catcon_told_engineer);
+~chatnpc("<p,sad>It all looked so straight-forward during training, but this job is harder than it seems. I've had some rotten luck, too. I managed to leave my toolbox on the ship that brought me to the Tyras Camp.");
+@catcon_eng_complicated;
+
+[label,catcon_eng_complicated]
+~chatplayer("<p,neutral>I've heard that catapults are complicated. That's why General Hining asked me to help you out.");
+~catcon_raise(^catcon_complicated);
+~chatnpc("<p,sad>Oh dear, I don't think that would work. It takes lots of training before you are skilled enough to work on a catapult.");
+@catcon_eng_complicated_menu;
+
+[label,catcon_eng_complicated_menu]
+def_int $option = ~p_choice3("How can you work without a toolbox?", 1, "I'm quite an experienced carpenter.", 2, "Never mind, it sounds too difficult.", 3);
+if ($option = 1) {
+    ~catcon_eng_toolbox;
+    @catcon_eng_complicated_menu;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Never mind, it sounds too difficult.");
+    return;
+}
+~chatplayer("<p,neutral>I'm quite an experienced carpenter.");
+~chatnpc("<p,sad>I don't know...I should really be able to repair it on my own.");
+~chatplayer("<p,neutral>Still, you've had some bad luck, it would be a shame if you were judged on that.");
+~chatnpc("<p,neutral>I suppose it would. And two heads are better than one. Alright, you've convinced me.");
+~chatplayer("<p,happy>Great! Thank you.");
+~chatnpc("<p,quiz>Oh...and...you won't tell the chief engineer, will you? I'll be in deep trouble if he finds out I had help.");
+~chatplayer("<p,neutral>Don't worry, he won't hear about this from me.");
+if (inv_freespace(inv) = 0) {
+    // No source found: the no-room line.
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, catcon_catapult_plans, 1);
+~catcon_raise(^catcon_schematics);
+~chatnpc("<p,happy>Here's a copy of the catapult schematics. I hope you have better luck than me.");

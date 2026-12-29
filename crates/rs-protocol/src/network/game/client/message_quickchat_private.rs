@@ -3,11 +3,11 @@ use crate::network::game::client_prot::ClientProt;
 use crate::network::game::client_prot_category::ClientProtCategory;
 use crate::network::game::client_prot_frame::ClientProtFrame;
 use crate::network::game::client_prot_message::ClientProtMessageInfo;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::network::game::client_prot_message::string_end;
 use rs_io::Packet;
 use rs_protocol_macros::client_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 use rs_ver::TypeId;
 
@@ -42,7 +42,7 @@ impl ClientProtEncode for MessageQuickchatPrivate {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[client_prot(VarByte { min: 3 }, UserEvent)]
 #[derive(Debug)]
 pub struct MessageQuickchatPrivate {
@@ -51,7 +51,7 @@ pub struct MessageQuickchatPrivate {
     pub bytes: Vec<u8>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtMessage for MessageQuickchatPrivate {
     fn validate(data: &[u8]) -> bool {
         string_end(data, 0).is_some_and(|end| end + 2 <= data.len())
@@ -66,7 +66,7 @@ impl ClientProtMessage for MessageQuickchatPrivate {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientProtEncode for MessageQuickchatPrivate {
     const PROT: ClientProt = ClientProt::MessageQuickchatPrivate;
 

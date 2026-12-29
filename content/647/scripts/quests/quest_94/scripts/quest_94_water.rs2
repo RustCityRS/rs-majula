@@ -1,0 +1,192 @@
+// Elemental Workshop II, part 4: the secondary-workshop crates, the spare pipe and the water tank
+// that cools the bar. Sources: the runescape.wiki Transcript of Elemental Workshop II ("Searching
+// the crates", "Using pipe on piping", "Turn valve for water tank", the lever and corkscrew lines),
+// the quest_94.toml steps "step-the-pipe" and "step-cooling-the-bar", and the cache locs.
+// Crates: the eight elemental_workshop_2_box_1 to 8 locs. Our own encoding (the cache gives only
+// names): bits 18 to 28 of elemental_quest_2_bits_2 (unused by any cache varbit) hold the player's
+// layout 1 to 1680 (0 not yet rolled): the pipe, small cog, medium cog and big cog each in a
+// different crate (8 * 7 * 6 * 5 = 1680 layouts).
+// Tank: water_state (cache multiloc of elemental_piping_blue_broken_multi) 1 once the piping is
+// mended. water_door holds the door in bit 0 (1 open) and the rack in bits 1 to 3: 0 out with the
+// jig on the track, 1 half in, 2 in (the jig is in the chamber), 3 half out; the door only shuts on
+// the rack at 2 (transcript: "Maybe the rack needs retracting first"). water_level 1 while the tank is flooded.
+// Cooling: a bar drained at rack 2 on the cart at the tank (jig_pos 2) is blue (jig_state 4).
+
+// The nth crate (0 to 7) not yet in the used mask.
+[proc,elem2_crate_nth](int $used, int $nth)(int)
+def_int $c = 0;
+def_int $left = $nth;
+while ($c < 8) {
+    if (testbit($used, $c) = false) {
+        if ($left = 0) {
+            return($c);
+        }
+        $left = calc($left - 1);
+    }
+    $c = calc($c + 1);
+}
+return(0);
+
+// What crate 0 to 7 holds: 0 nothing, 1 pipe, 2 small cog, 3 medium cog, 4 big cog.
+[proc,elem2_crate_item](int $crate)(int)
+def_int $idx = calc(getbit_range(%elemental_quest_2_bits_2, 18, 28) - 1);
+def_int $used = 0;
+def_int $left = 8;
+def_int $item = 1;
+def_int $pick = 0;
+while ($item <= 4) {
+    $pick = ~elem2_crate_nth($used, calc($idx % $left));
+    if ($pick = $crate) {
+        return($item);
+    }
+    $used = setbit_range_toint($used, 1, $pick, $pick);
+    $idx = calc($idx / $left);
+    $left = calc($left - 1);
+    $item = calc($item + 1);
+}
+return(0);
+
+[label,elem2_crate_search](int $crate)
+if (getbit_range(%elemental_quest_2_bits_2, 18, 28) = 0) {
+    %elemental_quest_2_bits_2 = setbit_range_toint(%elemental_quest_2_bits_2, calc(random(1680) + 1), 18, 28);
+}
+def_int $item = ~elem2_crate_item($crate);
+if ($item = 0) {
+    if (random(2) = 0) {
+        mes("You search the crate but find nothing.");
+    } else {
+        mes("It's empty.");
+    }
+    return;
+}
+def_obj $obj = elem2_spare_pipe;
+def_string $name = "pipe";
+def_string $found = "You find a pipe.";
+if ($item = 2) {
+    $obj = elem2_smallgear;
+    $name = "cog";
+    $found = "You find a small cog.";
+} else if ($item = 3) {
+    $obj = elem2_medgear;
+    $name = "cog";
+    $found = "You find a medium-sized cog.";
+} else if ($item = 4) {
+    $obj = elem2_biggear;
+    $name = "cog";
+    $found = "You find a big cog.";
+}
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, $obj, 1, ^lootdrop_duration);
+    mes("The <$name> falls to the floor.");
+    return;
+}
+inv_add(inv, $obj, 1);
+mes($found);
+
+[oploc1,elemental_workshop_2_box_1] @elem2_crate_search(0);
+[oploc1,elemental_workshop_2_box_2] @elem2_crate_search(1);
+[oploc1,elemental_workshop_2_box_3] @elem2_crate_search(2);
+[oploc1,elemental_workshop_2_box_4] @elem2_crate_search(3);
+[oploc1,elemental_workshop_2_box_5] @elem2_crate_search(4);
+[oploc1,elemental_workshop_2_box_6] @elem2_crate_search(5);
+[oploc1,elemental_workshop_2_box_7] @elem2_crate_search(6);
+[oploc1,elemental_workshop_2_box_8] @elem2_crate_search(7);
+
+// The broken section of the piping above the tank. A rail runs along the south of its tile and the
+// tiles beside it are blocked (l30_80.jm2: elem2_rail_open on 0_30_80_33_48 level 3), so no tile
+// reaches it; it answers from two tiles off, as the garlic pipes of Fishing Contest do. How 2011
+// let a player reach it is not in any source found.
+[aplocu,elemental_piping_blue_broken]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_pipe_mend;
+
+[oplocu,elemental_piping_blue_broken] @elem2_pipe_mend;
+
+[label,elem2_pipe_mend]
+if (last_useitem = elem2_spare_pipe) {
+    inv_del(inv, elem2_spare_pipe, 1);
+    %elemental_quest_2_water_state = 1;
+    mes("You replace the section of broken pipe.");
+    return;
+}
+mes("That isn't going to help.");
+
+// The old lever opens and closes the door of the cooling chamber.
+[oploc1,elem2_water_lever]
+anim(human_elem2_lever_3way_right, 0);
+p_delay(2);
+if (testbit(%elemental_quest_2_water_door, 0) = true) {
+    // Shut with the jig inside, or with the rack back out once the bar is cooled (spec step-cooling-the-bar);
+    // with the rack out before that the transcript refuses (our own reading of when).
+    def_int $rack = getbit_range(%elemental_quest_2_water_door, 1, 3);
+    if ($rack ! 2 & (%elemental_quest_2_jig_state ! 4 | $rack ! 0)) {
+        mes("You pull the lever but nothing happens. Maybe the rack needs retracting first.");
+        return;
+    }
+    // The door shuts; the rack stays in with the jig.
+    %elemental_quest_2_water_door = calc(getbit_range(%elemental_quest_2_water_door, 1, 3) * 2);
+    return;
+}
+if (%elemental_quest_2_water_level = 1) {
+    mes("You pull the lever but nothing happens. Maybe the tank needs to be empty first.");
+    return;
+}
+%elemental_quest_2_water_door = calc(1 + getbit_range(%elemental_quest_2_water_door, 1, 3) * 2);
+
+// The corkscrew lever drives the rack with the jig: into the chamber in two turns, back out in two.
+[oploc1,elem2_corkscrew]
+if (testbit(%elemental_quest_2_water_door, 0) = false) {
+    mes("You cannot extend the rack while the door is closed.");
+    return;
+}
+anim(human_elem2_corkscrew, 0);
+loc_anim(elem2_corkscrew);
+p_delay(3);
+def_int $rack = getbit_range(%elemental_quest_2_water_door, 1, 3);
+if ($rack = 3) {
+    $rack = 0;
+} else {
+    $rack = calc($rack + 1);
+}
+%elemental_quest_2_water_door = calc(1 + $rack * 2);
+
+// The inlet valve, west of the lever, floods the chamber.
+[oploc1,elem2_valve_1]
+if (testbit(%elemental_quest_2_water_door, 0) = true) {
+    mes("The valve won't turn, maybe the door needs to be closed first.");
+    return;
+}
+if (%elemental_quest_2_water_valve_1 = 1) {
+    %elemental_quest_2_water_valve_1 = 0;
+    return;
+}
+%elemental_quest_2_water_valve_1 = 1;
+%elemental_quest_2_water_level = 1;
+mes("You open the valve.");
+
+// The outlet valve, east of the lever, drains it. With the piping broken the air whistles in and
+// nothing drains.
+[oploc1,elem2_valve_2]
+if (%elemental_quest_2_water_valve_2 = 1) {
+    %elemental_quest_2_water_valve_2 = 0;
+    return;
+}
+if (%elemental_quest_2_water_state = 0) {
+    mes("You open the valve and hear the whistling of air being sucked through a hole above the tank.");
+    return;
+}
+%elemental_quest_2_water_valve_2 = 1;
+mes("You open the valve.");
+if (%elemental_quest_2_water_level = 0) {
+    return;
+}
+%elemental_quest_2_water_level = 0;
+%elemental_quest_2_water_valve_1 = 0;
+mes("The water is drained.");
+// The jig in the chamber is cooled blue.
+if (%elemental_quest_2_jig_pos = 2 & %elemental_quest_2_jig_state = 3 & getbit_range(%elemental_quest_2_water_door, 1, 3) = 2) {
+    %elemental_quest_2_jig_state = 4;
+}

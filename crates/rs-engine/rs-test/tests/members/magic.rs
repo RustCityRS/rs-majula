@@ -210,9 +210,9 @@ fn high_alchemy_turns_an_item_to_coins() {
         let packets = ticks(engine, &mut client, 3);
         // 289 turns back to the spellbook: 2011's selected tab, varc 168, is
         // the magic tab (7; 530's is 6).
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let magic_tab = 6;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let magic_tab = 7;
         assert!(
             varcs(&packets).contains(&(168, magic_tab)),

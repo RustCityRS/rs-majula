@@ -1,0 +1,23 @@
+// Brundt the Chieftain: the Seal of Passage (2013 transcript, rev 8495653, "Ambassador Again";
+// the quest is not known to have changed since 2011).
+// No source found: his wording beyond the transcript, and re-issuing a lost seal (he gives it
+// whenever the quest is at the started stage and the player holds none).
+[opnpc1,viking_brundt]
+if (%lunar_quest_main ! ^lunar_diplomacy_started) {
+    // No source found: his talk outside the quest.
+    return;
+}
+~chatplayer("<p,neutral>Hi there, Brundt. Could you help me out with a seal of passage?");
+~chatnpc("<p,neutral>A seal of passage? Whatever for?");
+~chatplayer("<p,neutral>Well, I've heard that there have been great troubles between your people and those of the Moon Clan. I was hoping to help, so I need a seal of passage to show my intentions.");
+~chatnpc("<p,neutral>Ah, <~get_viking_name>, many have tried, but the Moon Clan are by no means a sharing group of people. They do everything by magic, which is something we never use. But they are so secretive about it - if only they would share, we wouldn't have to kill them all the time!");
+~chatplayer("<p,neutral>I will see what I can do. Can I have the seal then?");
+~chatnpc("<p,neutral>If you are to bring peace to our two warring clans, then perhaps it is best that you do...");
+if (~lunar_seal_held = true) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space to do that.");
+    return;
+}
+inv_add(inv, lunar_seal_of_passage, 1);

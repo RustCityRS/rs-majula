@@ -12,6 +12,10 @@ switch_obj (last_useitem)
             return;
         }
         @string_amulet(last_useslot);
+    case papyrus :
+        if (%zep_quest = ^zep_origami) {
+            @zep_make_structure;
+        }
     case regicide_barrel_lid :
         mes("The wool is too thin to fit well, maybe if I weave a load of it together it will work.");
         return;
@@ -69,6 +73,7 @@ inv_del(inv, ball_of_wool, 1);
 
 // give item
 inv_add(inv, struct_param($struct, strung), 1);
+~task_lumbridge_strength_step(struct_param($struct, strung));
 
 // always 4 crafting xp
 // 289 pays with stat_advance, here and below; 2011's xp counter

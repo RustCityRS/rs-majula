@@ -1,0 +1,8 @@
+// The Prisoner of Glouphrie's journal, View on the quest list's row (quest_list.rs2). No dated source of the
+// journal's text was found, so the stages show the title only.
+[label,questlist_prisoner_of_glouphrie]
+if (%glo3_main >= ^glo3_complete) {
+    ~quest_journal("The Prisoner of Glouphrie", "@red@QUEST COMPLETE!");
+    return;
+}
+~quest_journal("The Prisoner of Glouphrie", "");

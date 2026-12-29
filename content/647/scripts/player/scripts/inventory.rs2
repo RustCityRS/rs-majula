@@ -10,6 +10,8 @@ if ($op = 10) {
 }
 if_close;
 if (p_finduid(uid) = false) { return; }
+// "If you do anything other than talk, you will stop resting" (the musicians, musician.rs2).
+~rest_end;
 p_opheld($op, inv, $slot);
 
 [proc,inv_examine](int $slot)

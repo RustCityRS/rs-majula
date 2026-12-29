@@ -40,7 +40,9 @@ pub struct FloTypeRaw {
     pub waterfogcolour: u32,
     #[cfg(since_530)]
     pub waterfogscale: u8,
-    #[cfg(since_647)]
+    #[cfg(rev = "592")]
+    pub texture_alt: u16,
+    #[cfg(since_592)]
     pub waterfogoffset: u8,
     #[cfg(since_742)]
     pub waterfogunknowna: Option<u16>,
@@ -81,7 +83,9 @@ impl CacheType for FloTypeRaw {
             waterfogcolour: 1190717,
             #[cfg(since_530)]
             waterfogscale: 16,
-            #[cfg(since_647)]
+            #[cfg(rev = "592")]
+            texture_alt: 0,
+            #[cfg(since_592)]
             waterfogoffset: 127,
             #[cfg(since_742)]
             waterfogunknowna: None,
@@ -130,7 +134,9 @@ impl CacheType for FloTypeRaw {
             13 => self.waterfogcolour = buf.g3() as u32,
             #[cfg(since_530)]
             14 => self.waterfogscale = buf.g1(),
-            #[cfg(since_647)]
+            #[cfg(rev = "592")]
+            15 => self.texture_alt = buf.g2(),
+            #[cfg(since_592)]
             16 => self.waterfogoffset = buf.g1(),
             #[cfg(since_742)]
             20 => self.waterfogunknowna = Some(buf.g2()),

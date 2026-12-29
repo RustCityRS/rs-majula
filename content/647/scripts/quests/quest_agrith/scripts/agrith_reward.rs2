@@ -1,0 +1,53 @@
+// Shadow of the Storm's reward (stage 124 to 125). The message is the 2013 Wikia Transcript's
+// (revision 9602138, after 2011); the steps and rewards are the 2011 wiki's (revision 553061).
+
+[queue,agrith_calm_sword]
+if (%agrith_quest ! ^agrith_calm | ~agrith_has_silverlight = false) {
+    return;
+}
+~mesbox("You try to wipe Silverlight clean, but Agrith-Naar's blood has fused with the blade. You heft the sword and sense that it has become more powerful. You feel the power flowing up into your arm. You can direct it into any combat skill...");
+// STAND-IN: 2011's "[List of skills]" screen is not found; this is 2011's lamp screen (134), which
+// takes only the combat skills here (%if2 = ^xplamp_darklight).
+%if1 = ^xplamp_none;
+%if2 = ^xplamp_darklight;
+if_openmain(interface_134);
+
+[proc,agrith_has_silverlight]()(boolean)
+if (inv_total(inv, silverlight) > 0 | inv_total(inv, agrith_silverlight_dyed) > 0) {
+    return(true);
+}
+if (inv_total(worn, silverlight) > 0 | inv_total(worn, agrith_silverlight_dyed) > 0) {
+    return(true);
+}
+return(false);
+
+// Any combat skill but Prayer and Summoning (2011 wiki).
+[proc,agrith_reward_skill](stat $stat)(boolean)
+switch_stat ($stat) {
+    case attack, strength, defence, hitpoints, ranged, magic : return(true);
+    case default : return(false);
+}
+
+[label,agrith_reward_confirm](stat $stat)
+if (%agrith_quest ! ^agrith_calm | ~agrith_reward_skill($stat) = false | ~agrith_has_silverlight = false) {
+    return;
+}
+if_close;
+%if1 = ^xplamp_none;
+%if2 = 0;
+if (inv_total(inv, silverlight) > 0) {
+    inv_del(inv, silverlight, 1);
+    inv_add(inv, darklight, 1);
+} else if (inv_total(inv, agrith_silverlight_dyed) > 0) {
+    inv_del(inv, agrith_silverlight_dyed, 1);
+    inv_add(inv, darklight, 1);
+} else {
+    inv_setslot(worn, ^wearpos_rhand, darklight, 1);
+    ~update_all(darklight);
+}
+stat_advance($stat, 100000);
+%agrith_quest = ^agrith_complete;
+session_log(^log_adventure, "Quest complete: Shadow of the Storm");
+~send_quest_progress(^questlist_agrith, %agrith_quest, ^agrith_complete);
+// STAND-IN: 2011's scroll is not found; the usual sentence, and the 2011 wiki's rewards.
+~send_quest_complete2(^questlist_agrith, darklight, 250, ^agrith_questpoints, "You have completed the<br>Shadow of the Storm Quest!", "10,000 Combat XP|Darklight");

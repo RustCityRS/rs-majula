@@ -1,0 +1,590 @@
+// 890:0
+[sword_left]
+type=graphic
+x=10
+y=5
+width=57
+height=13
+graphic="sworddecor,1"
+colour=0xffffffff
+onload=clientscript_1202
+onvarctransmit=clientscript_1202{skill_multi_num}
+
+// 890:1
+[sword_right]
+type=graphic
+x=10
+y=5
+width=57
+height=13
+xmode=abs_right
+graphic="sworddecor,0"
+colour=0xffffffff
+
+// 890:2
+[title]
+type=text
+y=1
+width=464
+height=17
+xmode=abs_centre
+textfont=q8_full
+text=What would you like to sell?
+textalignh=centre
+colour=0x800000
+onload=clientscript_1201(event_com)
+onvarcstrtransmit=clientscript_1201(event_com){varclient_1219}
+
+// 890:3
+[layer1]
+type=layer
+x=-210
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:4
+[layer2]
+type=layer
+x=-124
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:5
+[layer3]
+type=layer
+x=-42
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:6
+[layer4]
+type=layer
+x=42
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:7
+[layer5]
+type=layer
+x=124
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:8
+[layer6]
+type=layer
+x=210
+y=23
+width=85
+height=105
+xmode=abs_centre
+onmouseover=clientscript_1206(event_com)
+onmouseleave=clientscript_1208(event_com)
+
+// 890:9
+[model1]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer1
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj1}
+
+// 890:10
+[model2]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer2
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj2}
+
+// 890:11
+[model3]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer3
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj3}
+
+// 890:12
+[model4]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer4
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj4}
+
+// 890:13
+[model5]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer5
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj5}
+
+// 890:14
+[model6]
+type=model
+y=1
+width=63
+height=82
+xmode=abs_centre
+layer=layer6
+model=null
+modelzoom=394
+modelunknown=0,394,0
+onload=script1199(event_com)
+onvarctransmit=script1199(event_com){skill_multi_obj6}
+
+// 890:15
+[text1]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer1
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1220}
+
+// 890:16
+[text2]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer2
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1221}
+
+// 890:17
+[text3]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer3
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1222}
+
+// 890:18
+[text4]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer4
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1223}
+
+// 890:19
+[text5]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer5
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1224}
+
+// 890:20
+[text6]
+type=text
+y=4
+width=16384
+height=40
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_bottom
+layer=layer6
+textfont=q8_full
+textalignh=centre
+textalignv=bottom
+colour=0x000000
+onload=clientscript_1200(event_com)
+onvarcstrtransmit=clientscript_1200(event_com){varclient_1225}
+
+// 890:21
+[makex_1]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer1
+pausebutton=yes
+pausetext=Make X
+
+// 890:22
+[makex_2]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer2
+pausebutton=yes
+pausetext=Make X
+
+// 890:23
+[makex_3]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer3
+pausebutton=yes
+pausetext=Make X
+
+// 890:24
+[makex_4]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer4
+pausebutton=yes
+pausetext=Make X
+
+// 890:25
+[makex_5]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer5
+pausebutton=yes
+pausetext=Make X
+
+// 890:26
+[makex_6]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer6
+pausebutton=yes
+pausetext=Make X
+
+// 890:27
+[make10_1]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer1
+pausebutton=yes
+pausetext=Make 10
+
+// 890:28
+[make10_2]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer2
+pausebutton=yes
+pausetext=Make 10
+
+// 890:29
+[make10_3]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer3
+pausebutton=yes
+pausetext=Make 10
+
+// 890:30
+[make10_4]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer4
+pausebutton=yes
+pausetext=Make 10
+
+// 890:31
+[make10_5]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer5
+pausebutton=yes
+pausetext=Make 10
+
+// 890:32
+[make10_6]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer6
+pausebutton=yes
+pausetext=Make 10
+
+// 890:33
+[make5_1]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer1
+pausebutton=yes
+pausetext=Make 5
+
+// 890:34
+[make5_2]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer2
+pausebutton=yes
+pausetext=Make 5
+
+// 890:35
+[make5_3]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer3
+pausebutton=yes
+pausetext=Make 5
+
+// 890:36
+[make5_4]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer4
+pausebutton=yes
+pausetext=Make 5
+
+// 890:37
+[make5_5]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer5
+pausebutton=yes
+pausetext=Make 5
+
+// 890:38
+[make5_6]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer6
+pausebutton=yes
+pausetext=Make 5
+
+// 890:39
+[make1_1]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer1
+pausebutton=yes
+pausetext=Make 1
+
+// 890:40
+[make1_2]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer2
+pausebutton=yes
+pausetext=Make 1
+
+// 890:41
+[make1_3]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer3
+pausebutton=yes
+pausetext=Make 1
+
+// 890:42
+[make1_4]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer4
+pausebutton=yes
+pausetext=Make 1
+
+// 890:43
+[make1_5]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer5
+pausebutton=yes
+pausetext=Make 1
+
+// 890:44
+[make1_6]
+type=layer
+width=16384
+height=105
+widthmode=proportion
+xmode=abs_centre
+ymode=abs_centre
+layer=layer6
+pausebutton=yes
+pausetext=Make 1
+
+// 890:45
+[right_click_text]
+type=text
+y=18
+width=464
+height=17
+xmode=abs_centre
+textfont=p11_full
+text=Right click the object to see more options
+textalignh=centre
+colour=0x800000
+onload=clientscript_1209(event_com)
+onvartransmit=clientscript_1209(event_com){option_mouse}

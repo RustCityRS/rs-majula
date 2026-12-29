@@ -1,0 +1,53 @@
+// The spirit outside the Wilderness wall (map spawn l50_54 local 57,63 = 3257,3519, cache 786
+// struct_651 param_850): starts Spirit of Summer and draws the player into the spirit realm.
+// Wiki transcript oldid 10803848: the spirit says "...with...", a box asks "It looks like she wants
+// you to go with her. Do you want to go?" (Yes / No), then "You feel as if something is pulling at
+// your consciousness. Do you allow it to drag you away?" (Yes / No).
+// The multinpc's trigger is its own type's (as Pikkupstix, npc_6988).
+// No source found: the refusal line, the tile each Yes takes the player to, setting sum1_quest at the
+// first Yes, the talk with the quest already started, the chathead expression, and the spirit
+// realm teleport's animation and graphic.
+[opnpc1,sum1_ghost_summer_outside_wilderness_multi]
+if (%sum1_quest >= ^sum1_complete) {
+    // No source found: after the quest.
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%sum1_quest = ^sum1_not_started) {
+    // Cache 786 struct_651: The Restless Ghost, 19 Summoning, 26 Farming, 35 Prayer, 40 Construction.
+    // The wiki says Farming may be boosted; the others are base levels.
+    if (%prieststart < ^priest_complete | stat_base(animallore) < ^sum1_req_summoning | stat(farming) < ^sum1_req_farming | stat_base(prayer) < ^sum1_req_prayer | stat_base(construction) < ^sum1_req_construction) {
+        // No source found: what a player without the requirements sees.
+        mes("Nothing interesting happens.");
+        return;
+    }
+    ~chatnpc("<p,neutral>...with...");
+    ~mesbox("It looks like she wants you to go with her. Do you want to go?");
+    if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+        return;
+    }
+    %sum1_quest = ^sum1_started;
+    p_telejump(^sum1_real_village);
+}
+~sum1_enter_spirit_realm;
+
+// The second prompt; a player who started the quest and left may be asked again.
+[proc,sum1_enter_spirit_realm]
+~mesbox("You feel as if something is pulling at your consciousness. Do you allow it to drag you away?");
+if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
+    return;
+}
+// No source found: the teleport's animation and graphic.
+p_telejump(^sum1_spirit_village);
+// The real village lies in the Wilderness: leaving it queues wilderness_exit, which closes the one
+// overlay slot a tick later, so the spirit overlay goes up after it.
+queue(sum1_open_spirit_overlay, 2, 0);
+
+[queue,sum1_open_spirit_overlay]
+if_openoverlay(sum1_spirit_overlay);
+
+// For later parts: back to the real world. The real village is in the Wilderness, whose
+// wilderness_enter then replaces this overlay in the one overlay slot.
+[proc,sum1_leave_spirit_realm]
+if_openoverlay(sum1_spirit_overlay_fade_out);
+p_telejump(^sum1_real_village);

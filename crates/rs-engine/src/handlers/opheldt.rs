@@ -1,12 +1,12 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::core::engine_mut;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::handlers::ClientGameHandler;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::handlers::op_common::action_target;
 use crate::handlers::op_common::{held_component_ok, require_held, spell_component_ok};
 use crate::watch::{Target, Using};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::opheldt::OpHeldT;
 use rs_ver::TypeId;
 use rs_vm::engine::ScriptPlayer;
@@ -14,7 +14,7 @@ use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for OpHeldT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         #[cfg(before_530)]
