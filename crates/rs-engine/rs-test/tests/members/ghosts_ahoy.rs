@@ -1313,8 +1313,15 @@ fn the_ship_ladders_reach_the_mast_deck() {
             stand(engine, &mut client, 1, (3614, z));
             use_loc(engine, &mut client, "ahoy_ghostship_ladder", 3615, z);
             assert!(near(engine, &client, (3616, z), 2), "up at {z}");
-            use_loc(engine, &mut client, "ahoy_ghostship_laddertop", 3615, z);
-            assert!(near(engine, &client, (3614, z), 1), "down at {z}");
+            let told = use_loc(engine, &mut client, "ahoy_ghostship_laddertop", 3615, z);
+            let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+            assert!(
+                near(engine, &client, (3614, z), 1),
+                "down at {z}: at ({}, {}, {}), told {told:?}",
+                at.x(),
+                at.level(),
+                at.z()
+            );
         }
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
@@ -1423,8 +1430,15 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
             .unwrap()
             .set(9, gloves, 1);
         empty_pack(engine, &client);
-        use_loc(engine, &mut client, "nettles", 3591, 3481);
-        assert_eq!(held(engine, &client, "nettles_picked"), 1);
+        let told = use_loc(engine, &mut client, "nettles", 3591, 3481);
+        let at = engine.harness_player(client.pid).unwrap().pathing.coord;
+        assert_eq!(
+            held(engine, &client, "nettles_picked"),
+            1,
+            "picking at ({}, {}), told {told:?}",
+            at.x(),
+            at.z()
+        );
         give(engine, &client, 5, "bowl_water", 1);
         settle(engine, &mut client, 2);
         let picked = obj_type(engine, "nettles_picked");
@@ -1437,8 +1451,12 @@ fn nettle_tea_is_brewed_from_picked_nettles() {
             5,
             water,
         );
-        settle(engine, &mut client, 4);
-        assert_eq!(held(engine, &client, "bowl_nettlewater"), 1);
+        let told = settle(engine, &mut client, 4);
+        assert_eq!(
+            held(engine, &client, "bowl_nettlewater"),
+            1,
+            "nettles on water, told {told:?}"
+        );
         stand(engine, &mut client, 0, (3676, 3469));
         let mut said = Vec::new();
         for _ in 0..30 {
@@ -2123,6 +2141,8 @@ fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
         // Level 99's experience (tenths): a hit's stat_advance keeps the level.
         p.stats.xp[stat] = 130_344_310;
     }
+    // 647 keeps life in %life_points, not in the hitpoints level: 99's is 990.
+    rs_test::life::set(p, 99 * rs_test::life::SCALE);
     wear(engine, c, 3, "rune_scimitar");
     stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
     let opened = use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
