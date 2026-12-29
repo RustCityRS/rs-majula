@@ -324,14 +324,6 @@ fn recruitment_drive_start_rooms_and_leaving() {
     });
 }
 
-fn where_now(engine: &Engine, client: &HarnessClient, step: &str) {
-    let coord = engine.harness_player(client.pid).map(|p| {
-        let c = p.pathing.coord;
-        (c.x(), c.z())
-    });
-    eprintln!("{step}: {coord:?}");
-}
-
 /// Puts a run in a short passed room and takes its portal into `room`.
 fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<String> {
     talk(engine, client, "rd_teleporter_guy", &["Yes, let's go!"]);
@@ -350,12 +342,9 @@ fn enter(engine: &mut Engine, client: &mut HarnessClient, room: i32) -> Vec<Stri
     let name = format!("rd_room{prev}_exitdoor");
     click(engine, client, &name, door, &[]);
     settle(engine, client, 25);
-    where_now(engine, client, "through the door");
     let name = format!("rd_portal_room{prev}_exit");
     let mut said = click(engine, client, &name, portal, &[]);
     said.extend(converse(engine, client, &[], 80).texts);
-    where_now(engine, client, "after the portal");
-    eprintln!("said: {said:?}");
     said
 }
 
@@ -421,8 +410,8 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
         // Lady Table: the statue that was missing is the one to touch.
         for right in [true, false] {
             let said = enter(engine, c, 2).join(" ");
-            assert!(said.contains("test your observation skills"), "at {:?}: {said}", at(engine, c));
-            let v = (get(engine, c, "recruitmentdrive") >> 3) & 0xfff;
+            assert!(said.contains("test your observation"), "{said}");
+            let v = get(engine, c, "rd_rooms_tempvar") & 0xff;
             assert!((1..=12).contains(&v), "no statue taken: {v}");
             settle(engine, c, 20);
             converse(engine, c, &[], 60);
