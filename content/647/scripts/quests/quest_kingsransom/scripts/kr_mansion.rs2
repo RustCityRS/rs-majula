@@ -1,0 +1,81 @@
+// King's Ransom: the way into Sinclair Mansion and the three clues.
+
+// The window, from quest_murder's `murderwindow` once the quest has begun.
+[label,kr_window_investigate]
+mes("A slightly broken window. Could be easily shattered.");
+
+[oploc3,murderwindow]
+if (%kr_quest < ^kr_spoken_guard) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+sound_synth(kr_smash_window, 1, 0);
+%kr_window = 1;
+// The window is the west edge of its tile; inside is west of it.
+if (coordx(coord) >= coordx(loc_coord)) {
+    p_teleport(movecoord(loc_coord, -1, 0, 0));
+} else {
+    p_teleport(loc_coord);
+}
+
+[oploc1,kr_mansion_double_door_l]
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_complete) {
+    ~mesbox("You can't open the door, it's locked tight.");
+    return;
+}
+~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
+
+[oploc1,kr_mansion_double_door_r]
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_complete) {
+    ~mesbox("You can't open the door, it's locked tight.");
+    return;
+}
+~open_double_doors_right(500, door_left_closed, loc_param(open_sound));
+
+// The library's bookcases, upstairs, hold the helm.
+[oploc1,kr_sin_bookcase2c] @kr_bookcase;
+[oploc1,kr_sin_bookcase2d] @kr_bookcase;
+[oploc1,kr_sin_bookcase3a] @kr_bookcase;
+[oploc1,kr_sin_bookcase3b] @kr_bookcase;
+[oploc1,kr_sin_bookcase4a] @kr_bookcase;
+[oploc1,kr_sin_bookcase4b] @kr_bookcase;
+
+[label,kr_bookcase]
+~mesbox("You search the bookcase...");
+if (coordy(loc_coord) ! 1 | %kr_quest < ^kr_spoken_guard | %kr_quest >= ^kr_evidence_given) {
+    return;
+}
+if (%kr_clue_armour = 1 | ~obj_gettotal(kr_clue_armour) > 0 | inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, kr_clue_armour, 1);
+~mesbox("You find a piece of Black Knight armour, which seems very out of place in the Sinclair Mansion.");
+
+[opobj3,kr_clue_note]
+if (~obj_gettotal(kr_clue_note) > 0) {
+    mes("You already have that note.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, kr_clue_note, 1);
+
+[opobj3,kr_clue_form]
+if (~obj_gettotal(kr_clue_form) > 0) {
+    mes("You already have that form.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, kr_clue_form, 1);
+
+[opheld1,kr_clue_note]
+if_openmain(kr_scrap_paper);
+
+[opheld1,kr_clue_form]
+if_openmain(kr_address_form);

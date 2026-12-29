@@ -1,0 +1,193 @@
+// King's Ransom: the gossip and the guard. Lines: RSWiki Transcript:King's Ransom.
+
+[proc,kr_requirements_met]()(boolean)
+if (%spy < ^blackknight_complete | %grail < ^grail_complete | %murderquest < ^murder_complete) {
+    return(false);
+}
+// One Small Favour.
+if (%varplayer_416 < 285) {
+    return(false);
+}
+if (stat_base(magic) < 45 | stat_base(defence) < 65) {
+    return(false);
+}
+return(true);
+
+// Whether the gossip has King's Ransom lines for this player now.
+[proc,kr_gossip_talks]()(boolean)
+if (%kr_quest = ^kr_not_started) {
+    return(~kr_requirements_met);
+}
+if (%kr_quest = ^kr_started) {
+    return(true);
+}
+if (%kr_quest >= ^kr_spoken_guard & %kr_quest <= ^kr_evidence_given & %kr_chat_choice = 0) {
+    return(true);
+}
+return(false);
+
+[label,kr_gossip]
+if (%kr_quest = ^kr_started) {
+    ~chatnpc("<p,neutral>Have you spoken to the guard by the mansion? He won't tell me much, he called me a gossip - the nerve - but he might be willing to speak to you.");
+    return;
+}
+if (%kr_quest >= ^kr_spoken_guard) {
+    ~chatnpc("<p,quiz>Soooooo? What did the guard have to say?");
+    ~chatplayer("<p,neutral>Promise you won't tell?");
+    ~chatnpc("<p,happy>Of course, of course.");
+    if (~p_choice2("Tell him.", 1, "Don't tell him.", 2) = 1) {
+        ~chatplayer("<p,neutral>The guard asked me to break into the Sinclair Mansion and search for clues about where they had gone.");
+        %kr_chat_choice = 1;
+        return;
+    }
+    ~chatplayer("<p,neutral>He said...");
+    ~chatplayer("<p,neutral>that you were a gossip and I shouldn't divulge privileged information.");
+    return;
+}
+~chatnpc("<p,neutral>Oh, I remember you. You're the one that discovered Lord Sinclair's murderer. Well, I can tell you, strange things are afoot once again.");
+~chatplayer("<p,quiz>Really? What's happened?");
+~chatnpc("<p,neutral>Well, you didn't hear it from me, but I've heard the Sinclair family have vamoosed! Just up and left the mansion.");
+~chatplayer("<p,shock>You mean they let the murderer get away?");
+~chatnpc("<p,neutral>Of course not! Anna's safely locked in the Seers' Village jail. She'll be going to trial soon, so I've heard.");
+~chatplayer("<p,confused>Anna? Is that who they arrested? I thought...hmm, never mind.");
+~chatnpc("<p,neutral>Yes, the guards received evidence from one of the family members that conclusively proved Anna did it. All other evidence was thrown out, it was that good.");
+~chatnpc("<p,neutral>So they arrested her and soon the case will go to court.");
+~chatplayer("<p,quiz>So, why is it a big deal that the Sinclairs have left, then? Maybe they wanted to get away from the memory of their father's death.");
+~chatnpc("<p,neutral>Well, it wouldn't be suspicious at all, but King Arthur has also disappeared.");
+~chatnpc("<p,neutral>No one has seen him or the knights in quite a while. Quite a coincidence, don't you think?");
+if (~p_choice2("Accept Quest", 1, "Not Right Now", 2) = 2) {
+    ~chatplayer("<p,neutral>Very odd coincidence, but I don't really have time to look into it now.");
+    ~chatnpc("<p,sad>Ah, too bad. I'll have to get news from my other sources.");
+    return;
+}
+~chatplayer("<p,neutral>How curious. Maybe I should investigate it.");
+%kr_quest = ^kr_started;
+~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+~chatnpc("<p,neutral>You didn't hear it from me, but I believe that guard in the garden is also investigating it. He might be able to tell you more.");
+
+[label,kr_guard]
+if (%kr_quest = ^kr_started) {
+    ~chatnpc("<p,neutral>Good day, <displayname>. I'm afraid we meet under strange circumstances again.");
+    ~chatplayer("<p,neutral>So I have heard. The town gossip informed me that something was amiss. I've come to offer my assistance.");
+    ~chatnpc("<p,neutral>Finally, that man serves a purpose. I'm glad to have your help. I'm baffled again and my hands are tied.");
+    ~chatplayer("<p,quiz>How so?");
+    ~chatnpc("<p,neutral>The Sinclairs have disappeared, though I'm not sorry to see them go, but what worries me is the disappearance of King Arthur and his knights around the same time.");
+    ~chatplayer("<p,quiz>They haven't returned to their other realm have they?");
+    ~chatnpc("<p,neutral>No, there's no evidence to suggest that. It never sat well with the Sinclair children when their old man gave the castle to King Arthur and");
+    ~chatnpc("<p,neutral>moved the family to this mansion. I suspect the murder of old Sinclair was just the the first step in a deeper plot to retake their 'birthright'.");
+    ~chatplayer("<p,quiz>How goes the investigation, then? What evidence have you gathered so far?");
+    ~chatnpc("<p,sad>That's the problem. The Seers' Village council has forbidden the guards from breaking into Camelot or the Sinclair Mansion for further investigation.");
+    ~chatnpc("<p,sad>They claim it's a breach of privacy or something like that. My suspicions mean nothing without proof to back them up, but I can't get proof without losing my job.");
+    ~chatplayer("<p,neutral>Which is why you're happy to see me, right? A rough party could break into the mansion and investigate further, without the fear of losing their job. Am I right?");
+    %kr_quest = ^kr_spoken_guard;
+    ~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+    ~chatnpc("<p,happy>Exactly! I'm sure you'll manage to find a way into the house.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,quiz>What should I be doing again?");
+    ~chatnpc("<p,neutral>Find out all you can about the Sinclair family history. I'm sure there is a clue or two there.");
+    return;
+}
+~chatnpc("<p,quiz>Any luck getting into the mansion? Did you get some evidence?");
+// Each proof is offered until it has been handed in.
+def_int $choice = 0;
+if (%kr_clue_form = 0 & %kr_clue_note = 0 & %kr_clue_armour = 0) {
+    $choice = ~p_choice4("I have proof that the Sinclairs have left.", 1, "I have proof that links the Sinclairs to Camelot.", 2, "I have proof of foul play.", 3, "Never mind.", 4);
+} else if (%kr_clue_form = 0 & %kr_clue_note = 0) {
+    $choice = ~p_choice3("I have proof that the Sinclairs have left.", 1, "I have proof that links the Sinclairs to Camelot.", 2, "Never mind.", 4);
+} else if (%kr_clue_form = 0 & %kr_clue_armour = 0) {
+    $choice = ~p_choice3("I have proof that the Sinclairs have left.", 1, "I have proof of foul play.", 3, "Never mind.", 4);
+} else if (%kr_clue_note = 0 & %kr_clue_armour = 0) {
+    $choice = ~p_choice3("I have proof that links the Sinclairs to Camelot.", 2, "I have proof of foul play.", 3, "Never mind.", 4);
+} else if (%kr_clue_form = 0) {
+    $choice = ~p_choice2("I have proof that the Sinclairs have left.", 1, "Never mind.", 4);
+} else if (%kr_clue_note = 0) {
+    $choice = ~p_choice2("I have proof that links the Sinclairs to Camelot.", 2, "Never mind.", 4);
+} else if (%kr_clue_armour = 0) {
+    $choice = ~p_choice2("I have proof of foul play.", 3, "Never mind.", 4);
+}
+switch_int($choice) {
+    case 1 : @kr_guard_form;
+    case 2 : @kr_guard_note;
+    case 3 : @kr_guard_armour;
+    case 4 : ~chatplayer("<p,neutral>Never mind.");
+    // All three handed in.
+    case default : @kr_guard_evidence;
+}
+
+[label,kr_guard_form]
+~chatplayer("<p,neutral>I have proof that the Sinclairs have left.");
+if (inv_total(inv, kr_clue_form) < 1) {
+    @kr_guard_no_proof;
+}
+inv_del(inv, kr_clue_form, 1);
+%kr_clue_form = 1;
+~objbox(kr_clue_form, "You present the guard with the change of address form.");
+~chatnpc("<p,quiz>A form? What does this prove?");
+~chatplayer("<p,neutral>Don't you see? The Sinclairs have left for good. They premeditated their departure from the mansion.");
+if (%kr_clue_note = 0) {
+    ~chatnpc("<p,neutral>Ah! Of course. Unfortunately, they filled in all of the form except where their new address is.");
+} else {
+    ~chatnpc("<p,happy>Ah! Of course. And we know where they've gone because of the note about the camel.");
+}
+@kr_guard_evidence;
+
+[label,kr_guard_note]
+~chatplayer("<p,neutral>I have proof that links the Sinclairs to Camelot.");
+if (inv_total(inv, kr_clue_note) < 1) {
+    @kr_guard_no_proof;
+}
+inv_del(inv, kr_clue_note, 1);
+%kr_clue_note = 1;
+~objbox(kr_clue_note, "You present the guard with the scrap of paper.");
+~chatnpc("<p,happy>Aha! They've gone to the desert. They're meeting up with a camel.");
+~chatplayer("<p,neutral>No...It's not a camel, like the animal. The note isn't whole, they were writing the word Camelot. They were meeting at Camelot, this is our evidence to connect the Sinclairs to King Arthur.");
+if (%kr_clue_armour = 0) {
+    ~chatnpc("<p,neutral>Oh, right. Well, it connects them to King Arthur, but it doesn't prove that they had any bad intent towards him. For all we know they were going to a party.");
+} else {
+    ~chatnpc("<p,happy>Oh right! With this evidence and the armour you brought me, we know they had intentions to do harm to King Arthur.");
+}
+@kr_guard_evidence;
+
+[label,kr_guard_armour]
+~chatplayer("<p,neutral>I have proof of foul play.");
+if (inv_total(inv, kr_clue_armour) < 1) {
+    @kr_guard_no_proof;
+}
+inv_del(inv, kr_clue_armour, 1);
+%kr_clue_armour = 1;
+~objbox(kr_clue_armour, "You present the guard with the black full helm.");
+~chatnpc("<p,neutral>Hmm, this armour resembles Black Knight armour. The only Black Knights on this side of White Wolf Mountain are those that work for Morgan Le Faye.");
+~chatplayer("<p,neutral>Exactly. And we know Morgan Le Faye has a history of harassing Merlin and King Arthur.");
+~chatplayer("<p,neutral>Since there is no sign of a struggle inside the Sinclair Mansion, we can only assume the knights were there by request.");
+if (%kr_clue_note = 1) {
+    ~chatnpc("<p,happy>Oh right! With this evidence and the note you brought me, we know they had intentions to do harm to King Arthur.");
+}
+@kr_guard_evidence;
+
+[label,kr_guard_no_proof]
+~chatnpc("<p,quiz>Really? Where?");
+~chatplayer("<p,confused>Errr, I seem to have left it somewhere.");
+
+// The closing speech, once the third proof is in.
+[label,kr_guard_evidence]
+if (%kr_clue_form = 0 | %kr_clue_note = 0 | %kr_clue_armour = 0) {
+    return;
+}
+~chatnpc("<p,happy>Thank you, <displayname>. We have all the proof we need to present to the Seers' Village council that something suspicious is going on.");
+~chatnpc("<p,neutral>They'll review the evidence and hopefully give me permission to take a team to Camelot. It shouldn't be too difficult to get to the bottom of this.");
+~chatplayer("<p,quiz>When do you expect to go to Camelot? Perhaps I could assist you?");
+~chatnpc("<p,neutral>Oh the Seers' Village council convenes in a month or so, I'll present it then. No doubt they'll want a few days to review the evidence.");
+~chatnpc("<p,neutral>We'll go sometime after that...if none of the other guards are on holiday. There are only four of us, ya know.");
+~chatplayer("<p,shock>WHAT?");
+~chatplayer("<p,angry>A month or more? King Arthur could be in grave danger. Morgan Le Faye is involved and she is not one to be trifled with. One of the Sinclairs has already committed murder, who's to say another won't?");
+~chatplayer("<p,angry>And you're going to wait a MONTH?");
+~chatnpc("<p,sad>I have to follow procedure, my hands are tied.");
+~chatnpc("<p,neutral>However, were a rogue adventurer to take the matter in to their own hands...");
+~chatplayer("<p,quiz>Aye, what then?");
+~chatnpc("<p,neutral>Well, if I were <text_gender("him", "her")>, I would learn as much as I can about the Sinclair family history.");
+~chatplayer("<p,quiz>That's all the advice you can give?");
+%kr_quest = ^kr_evidence_given;
+~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+~chatnpc("<p,neutral>Well, often the best historians are the town gossips. I'd start there. Good luck, brave adventurer!");

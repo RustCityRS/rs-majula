@@ -1,4 +1,7 @@
 [opnpc1,murderguard]
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_complete) {
+    @kr_guard;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatplayer("<p,neutral>What's going on here?");
