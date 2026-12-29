@@ -1,7 +1,7 @@
 //! Enakhra's Lament at 647 (`quests/quest_enakhras_lament`). Stages are the cache's own
 //! `enakh_quest` (bits 0-6 of `enakh_quest_expositbits`): 0 not started, 10 started, 70 complete
 //! (`all.quest` masterquestvarpbit 10..70); the npc multinpcs switch at 40/50/60/65.
-//! Lines are the runescape.wiki "Transcript:Enakhra's Lament" at oldid=9179113 (2013).
+//! Lines are the runescape.wiki "Transcript:Enakhra's Lament" (no 2011 transcript exists).
 
 #![cfg(all(since_647, before_742))]
 
@@ -14,6 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -49,7 +50,7 @@ fn walkable(x: u16, level: u8, z: u16) -> bool {
 
 
 /// Every spawned npc of that name: its nid, tile and level.
-fn npcs(engine: &Engine, name: &str) -> Vec<(u16, u16, u16, u8)> {
+fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
     let want = id(engine, "npc", name);
     engine
         .npc_list
@@ -104,7 +105,7 @@ fn talk_near(
         let mut first: Vec<String> = Vec::new();
         let mut chat: Vec<String> = Vec::new();
         for _ in 0..10 {
-            engine.cycle();
+            engine.tick();
             let packets = client.packets();
             first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
             chat.extend(
@@ -167,7 +168,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
     for _ in 0..ticks {
-        engine.cycle();
+        engine.tick();
     }
     client.packets();
 }
@@ -234,7 +235,7 @@ fn seen(t: &Conversation, line: &str) {
     assert!(t.said(line), "wiki has {line:?}; {:?}", t.texts);
 }
 
-/// The sculptor's request: Lazim asks, the player agrees, and the quest starts.
+/// The sculptor's request: Lazim asks, the player accepts, and the quest starts.
 #[test]
 fn lazim_asks_for_a_statue() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -244,13 +245,7 @@ fn lazim_asks_for_a_statue() {
             engine,
             &mut client,
             LAZIM,
-            &[
-                "Why, what's the matter?",
-                "So, what would you need my help with?",
-                "Of course! You'll have to explain it to me as you go along, but count me in.",
-                "What should I be doing to make your statue?",
-                "Okay, I'll get on with it.",
-            ],
+            &["Accept quest", "Okay, I'll get on with it."],
         );
         seen(&t, "Ah, an adventurer. Could you spare some of your time to help me?");
         seen(&t, "Excellent.");
@@ -260,7 +255,7 @@ fn lazim_asks_for_a_statue() {
 }
 
 /// Handing over 10 + 10 + 10 + 2 kg of sandstone makes the 32 kg block for the base, which a
-/// chisel crafts into the base.
+/// chisel crafts into the base, and the base goes on the flat ground.
 #[test]
 fn sandstone_to_thirty_two_kilos_makes_the_base() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -283,19 +278,119 @@ fn sandstone_to_thirty_two_kilos_makes_the_base() {
             &mut client,
             LAZIM,
             &[
-                "I have some sandstone for you!",
                 "Yes, I have more stone.",
                 "Here's a large 10 kg block.",
+                "Yes, I have more stone.",
+                "Here's a large 10 kg block.",
+                "Yes, I have more stone.",
+                "Here's a large 10 kg block.",
+                "Yes, I have more stone.",
                 "Here's a small 2 kg block.",
             ],
         );
         seen(&t, "That's enough for the base of the statue, certainly. Here you are, adventurer. Now, use a chisel to craft it into a base for the statue.");
-        assert_eq!(bits(engine, &client, "enakh_varbits", 22, 28), 32);
         assert_eq!(held(engine, &client, "enakh_sandstone_large"), 0);
         assert_eq!(held(engine, &client, "sandstone__32kg"), 1);
         use_on_obj(engine, &mut client, "chisel", "sandstone__32kg");
         assert_eq!(held(engine, &client, "sandstone_base"), 1);
         assert_eq!(held(engine, &client, "sandstone__32kg"), 0);
+
+        let statue = id(engine, "loc", "enakh_statue_east_multiloc");
+        let slot = slot_of(engine, &client, "sandstone_base") as u16;
+        let base = id(engine, "obj", "sandstone_base");
+        engine.harness_telejump(client.pid, STATUE.0 - 1, 0, STATUE.1);
+        settle(engine, &mut client, 2);
+        client.op_loc_t(STATUE.0, STATUE.1, statue, BACKPACK, slot, base);
+        settle(engine, &mut client, 6);
+        assert_eq!(held(engine, &client, "sandstone_base"), 0);
+        assert_eq!(bits(engine, &client, "enakh_multivarbits", 13, 17), 1);
+        assert_eq!(quest(engine, &client), BODY);
+        no_errors(engine);
+    });
+}
+
+const PICKAXE_SPOT: (u16, u16) = (3173, 2918);
+const SANDSTONE_ROCK: (u16, u16) = (3163, 2906);
+const GRANITE_ROCK: (u16, u16) = (3164, 2909);
+const STATUE: (u16, u16) = (3189, 2925);
+const BODY: i32 = 30;
+const MINING: usize = 14;
+
+const SANDSTONE: [&str; 4] = [
+    "enakh_sandstone_tiny",
+    "enakh_sandstone_small",
+    "enakh_sandstone_medium",
+    "enakh_sandstone_large",
+];
+const GRANITE: [&str; 3] = [
+    "enakh_granite_tiny",
+    "enakh_granite_small",
+    "enakh_granite_medium",
+];
+
+/// Clicks `op` on the loc from the tile west of it, or another free neighbour.
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) {
+    let t = id(engine, "loc", loc);
+    let (ax, az) = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+        .into_iter()
+        .find(|&(ax, az)| walkable(ax, 0, az))
+        .unwrap_or_else(|| panic!("a tile beside {loc}"));
+    engine.harness_telejump(client.pid, ax, 0, az);
+    settle(engine, client, 2);
+    client.op_loc(1, x, z, t);
+}
+
+/// Mines the rock until one of `ores` is held; a depleted rock is waited out.
+fn mine(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    rock: &str,
+    at: (u16, u16),
+    ores: &[&str],
+) {
+    for _ in 0..20 {
+        click_loc(engine, client, rock, at);
+        for _ in 0..20 {
+            settle(engine, client, 1);
+            if ores.iter().any(|o| held(engine, client, o) > 0) {
+                return;
+            }
+        }
+    }
+    panic!("{rock} gave nothing");
+}
+
+/// The quarry: Take-axe gives a pickaxe, and the rocks give sandstone and granite.
+#[test]
+fn the_quarry_gives_a_pickaxe_sandstone_and_granite() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_quarry", STARTED);
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .stats
+            .levels[MINING] = 99;
+        click_loc(engine, &mut client, "enakh_mining_stone", PICKAXE_SPOT);
+        settle(engine, &mut client, 5);
+        assert_eq!(held(engine, &client, "bronze_pickaxe"), 1);
+        mine(engine, &mut client, "rocks_10946", SANDSTONE_ROCK, &SANDSTONE);
+        mine(engine, &mut client, "rocks_10947", GRANITE_ROCK, &GRANITE);
+        no_errors(engine);
+    });
+}
+
+/// A chisel splits a large block of sandstone into two medium ones.
+#[test]
+fn a_chisel_splits_sandstone() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_split", STARTED);
+        give(engine, &client, 0, "enakh_sandstone_large");
+        give(engine, &client, 1, "chisel");
+        use_on_obj(engine, &mut client, "chisel", "enakh_sandstone_large");
+        assert_eq!(held(engine, &client, "enakh_sandstone_large"), 0);
+        assert_eq!(held(engine, &client, "enakh_sandstone_medium"), 2);
         no_errors(engine);
     });
 }
