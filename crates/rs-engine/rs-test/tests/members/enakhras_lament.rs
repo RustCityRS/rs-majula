@@ -938,3 +938,119 @@ fn the_barrier_opens_when_the_four_rooms_are_solved() {
         no_errors(engine);
     });
 }
+
+/// From the first Boneguard to completion: Crumble Undead, the second Boneguard's talk under
+/// Protect from Melee, three trimmed loads on the wall, Akthanakos and the rewards.
+#[test]
+fn the_wall_frees_akthanakos_and_completes_the_quest() {
+    const XP: [usize; 4] = [6, 11, 12, 14];
+    const AKTH: &str = "enakh_akthanakos_multinpc";
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_finale");
+        for _ in 0..20 {
+            if quest(engine, &client) == 50 {
+                break;
+            }
+            for (slot, rune) in ["earthrune", "airrune", "chaosrune"].iter().enumerate() {
+                give_many(engine, &client, slot as u16, rune, 100);
+            }
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.stats.base_levels[MAGIC] = 99;
+            player.stats.levels[MAGIC] = 99;
+            let nid = stand_by(engine, &mut client, "npc_3128", 3);
+            client.op_npc_t(nid, rs_test::names::com("magic:sb19"), 0xFFFF, TypeId::NULL);
+            let t = hear(engine, &mut client, &[]);
+            if quest(engine, &client) == 50 {
+                seen(&t, "I no longer need these bones of mine");
+            }
+        }
+        assert_eq!(quest(engine, &client), 50, "crumble undead freed the guard");
+
+        let nid = stand_by(engine, &mut client, "npc_3128", 1);
+        let tile = |engine: &Engine, client: &HarnessClient| {
+            let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+            (c.x(), c.z())
+        };
+        let from = tile(engine, &client);
+        client.op_npc(1, nid);
+        settle(engine, &mut client, 6);
+        let to = tile(engine, &client);
+        assert!(
+            from.0.abs_diff(to.0).max(from.1.abs_diff(to.1)) >= 3,
+            "climbed over the pile: {from:?} {to:?}"
+        );
+
+        set_var(engine, &client, "activated_prayers", 1 << 14);
+        let t = talk_near(
+            engine,
+            &mut client,
+            AKTH,
+            &[
+                "About this wall...",
+                "Where do I get the stone?",
+                "Could you tell me more about yourself?",
+                "Okay, I'll start building.",
+            ],
+        );
+        seen(&t, "I am impressed");
+        seen(&t, "pile of rubble nearby");
+        assert_eq!(quest(engine, &client), 60);
+        set_var(engine, &client, "activated_prayers", 0);
+
+        let t = talk_near(engine, &mut client, "enakh_enakhra_multinpc", &[]);
+        seen(&t, "determined to meddle");
+
+        give(engine, &client, 3, "chisel");
+        let mut said_no = Conversation::default();
+        for load in 1..=3 {
+            act(engine, &mut client, None, "enakh_rubblepile_by_largewall", (3108, 1, 9295));
+            assert_eq!(held(engine, &client, "enakh_sandstone_large"), 1, "load {load}");
+            on_wall(engine, &mut client, "enakh_sandstone_large");
+            assert_eq!(held(engine, &client, "enakh_sandstone_large"), 0, "load {load} placed");
+            said_no = on_wall(engine, &mut client, "chisel");
+        }
+        seen(&said_no, "No! What have you done?");
+        assert_eq!(quest(engine, &client), 65);
+
+        let xp: Vec<_> = XP
+            .iter()
+            .map(|&s| engine.harness_player(client.pid).unwrap().stats.xp[s])
+            .collect();
+        let qp = var(engine, &client, "qp");
+        let t = talk_near(engine, &mut client, AKTH, &[]);
+        seen(&t, "please take this amulet of mine");
+        seen(&t, "end your worthless existence");
+        assert_eq!(quest(engine, &client), 70);
+        assert_eq!(held(engine, &client, "camulet"), 1);
+        for (&s, before) in XP.iter().zip(xp) {
+            let now = engine.harness_player(client.pid).unwrap().stats.xp[s];
+            assert_eq!(now - before, 70000, "stat {s}");
+        }
+        assert_eq!(var(engine, &client, "qp") - qp, 2, "two quest points");
+        no_errors(engine);
+    });
+}
+
+fn give_many(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(slot, o, count);
+}
+
+/// Uses a held item on the wall from its north side.
+fn on_wall(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    engine.harness_telejump(client.pid, 3102, 1, 9292);
+    settle(engine, client, 3);
+    let t = id(engine, "loc", "enakh_largewall_r_multiloc");
+    let slot = slot_of(engine, client, obj) as u16;
+    let o = id(engine, "obj", obj);
+    client.op_loc_t(3100, 9291, t, BACKPACK, slot, o);
+    hear(engine, client, &[])
+}
