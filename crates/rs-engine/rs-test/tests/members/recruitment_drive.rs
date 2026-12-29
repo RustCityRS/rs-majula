@@ -294,7 +294,9 @@ fn recruitment_drive_start_rooms_and_leaving() {
         assert!(in_grounds(engine, &client), "from {x},{z}");
         let v = get(engine, &client, "recruitmentdrive");
         set(engine, &client, "recruitmentdrive", v | 1 << (14 + first));
-        let out = click(engine, &mut client, &portal, entrance, &["YES"]);
+        let mut out = click(engine, &mut client, &portal, entrance, &["YES"]);
+        // Sir Tiffy speaks once the fade back to the park is over.
+        out.extend(converse(engine, &mut client, &[], 40).texts);
         settle(engine, &mut client, 3);
         assert_eq!(at(engine, &client), PARK);
         assert!(out.join(" ").contains("jolly bad luck"), "{out:?}");
