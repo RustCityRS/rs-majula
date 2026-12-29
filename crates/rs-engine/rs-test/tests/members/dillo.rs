@@ -12,6 +12,8 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_pack::types::NpcStat;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
@@ -963,6 +965,284 @@ fn a_pillar_can_be_pushed_over_and_repairs_are_kept() {
         assert!(engine.zones.loc_at(px, 0, pz, id).is_none(), "pushed over");
         let gained = engine.harness_player(client.pid).unwrap().stats.xp[2] - strength;
         assert_eq!(gained, 300, "30 Strength xp");
+        no_errors(engine);
+    });
+}
+
+// ---- Part 5: the captives, the boss, the finish and the post-quest mine ----
+
+/// The rubble to the bank, the captives' side and the city's.
+const RUBBLE_IN: (u16, u16) = (2508, 5191);
+const RUBBLE_OUT: (u16, u16) = (2509, 5181);
+/// The beast's cave: the captives' side, and the way out.
+const CAVE_IN: (u16, u16) = (2508, 5215);
+const CAVE_OUT: (u16, u16) = (2524, 5228);
+
+/// A click on the loc at `at` from (x, z), then the pages it opens.
+fn click(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    from: (u16, u16),
+    at: (u16, u16),
+    loc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let id = loc_id(engine, loc);
+    engine.harness_telejump(client.pid, from.0, 0, from.1);
+    settle(engine, client, 3);
+    client.op_loc(1, at.0, at.1, id);
+    for _ in 0..6 {
+        engine.tick();
+    }
+    let t = converse(engine, client, choices, 120);
+    settle(engine, client, 4);
+    t
+}
+
+#[test]
+fn the_rubble_is_mined_through_to_the_bank() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "dillo_tzhaar_hur_captive1", 55);
+        // No pickaxe: nothing happens.
+        click(engine, &mut client, (2509, 5193), RUBBLE_IN, "loc_31277", &[]);
+        assert_eq!(stage(engine, &client), 55);
+        give(engine, &client, 27, "bronze_pickaxe");
+        click(engine, &mut client, (2509, 5193), RUBBLE_IN, "loc_31277", &[]);
+        assert_eq!(stage(engine, &client), 57);
+        // Through, and back.
+        click(engine, &mut client, (2509, 5193), RUBBLE_IN, "loc_31277", &[]);
+        assert_eq!(here(engine, &client), (2510, 0, 5180), "the city side");
+        click(engine, &mut client, (2510, 5180), RUBBLE_OUT, "loc_31276", &[]);
+        assert_eq!(here(engine, &client), (2509, 0, 5193), "the captives' side");
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn a_captive_says_where_the_beast_went() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for name in [
+            "dillo_tzhaar_hur_captive1",
+            "dillo_tzhaar_hur_captive2",
+            "dillo_tzhaar_hur_captive3",
+        ] {
+            let (mut client, nid) = visitor(engine, name, 55);
+            let t = talk(engine, &mut client, nid, &["Have you seen a big armadillo?"]);
+            assert!(t.said("small cave just north"), "{name}: {:?}", t.texts);
+        }
+        no_errors(engine);
+    });
+}
+
+fn boss_ids(engine: &Engine) -> [u16; 2] {
+    ["toktz_ket_dill", "dillo_armadillo_cracked_armour"]
+        .map(|n| engine.cache.npcs.get_by_debugname(n).unwrap().id)
+}
+
+/// The beast in its cave: (nid, npc id).
+fn beast(engine: &Engine) -> Option<(Nid, u16)> {
+    let ids = boss_ids(engine);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| ids.contains(&n.npc.uid.id()))
+        .map(|n| (n.npc.uid.nid(), n.npc.uid.id()))
+}
+
+fn boss_hitpoints(engine: &Engine) -> i32 {
+    let ids = boss_ids(engine);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| ids.contains(&n.npc.uid.id()))
+        .map(|n| i32::from(n.npc.stats.levels[NpcStat::Hitpoints as usize]))
+        .unwrap_or(0)
+}
+
+#[test]
+fn the_cave_asks_before_it_lets_the_player_in() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "dillo_tzhaar_hur_captive1", 55);
+        let t = click(engine, &mut client, (2509, 5214), CAVE_IN, "cave_entrance_31292", &["No."]);
+        assert!(t.said("big creature moving around"), "{:?}", t.texts);
+        assert_eq!(here(engine, &client), (2509, 0, 5214));
+        assert!(beast(engine).is_none());
+        click(engine, &mut client, (2509, 5214), CAVE_IN, "cave_entrance_31292", &["Yes."]);
+        assert_eq!(here(engine, &client), (2525, 0, 5230), "in the cave");
+        let (_, id) = beast(engine).expect("the TokTz-Ket-Dill");
+        assert_eq!(id, boss_ids(engine)[0], "its shell is whole");
+        click(engine, &mut client, (2525, 5230), CAVE_OUT, "cave_entrance_31292", &[]);
+        assert_eq!(here(engine, &client), (2509, 0, 5214), "out again");
+        no_errors(engine);
+    });
+}
+
+fn wield(engine: &mut Engine, client: &HarnessClient, obj: &str) {
+    let inv = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .set(3, o, 1);
+}
+
+fn set_style(engine: &mut Engine, client: &HarnessClient, mode: i32) {
+    let v = engine.cache.varps.get_by_debugname("com_mode").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(mode));
+}
+
+/// Attacks the beast for up to `ticks`, the player kept alive, until `done`.
+fn fight(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    ticks: usize,
+    done: impl Fn(&Engine) -> bool,
+) {
+    for tick in 0..ticks {
+        if done(engine) {
+            return;
+        }
+        set_life(engine, client, 990);
+        if tick % 8 == 0 {
+            if let Some((nid, _)) = beast(engine) {
+                client.op_npc(2, nid);
+            }
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.tick();
+        client.packets();
+    }
+}
+
+#[test]
+fn the_shell_is_broken_with_a_pickaxe_and_the_beast_dies_to_crushing() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "dillo_tzhaar_hur_captive1", 55);
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for i in [0, 1, 2, 3] {
+                p.stats.levels[i] = 99;
+                p.stats.base_levels[i] = 99;
+            }
+        }
+        set_life(engine, &client, 990);
+        click(engine, &mut client, (2509, 5214), CAVE_IN, "cave_entrance_31292", &["Yes."]);
+        let [whole, cracked] = boss_ids(engine);
+        let full = boss_hitpoints(engine);
+        assert!(full > 0);
+
+        // A crush weapon does nothing to the whole shell.
+        wield(engine, &client, "rune_pickaxe");
+        set_style(engine, &client, 2);
+        fight(engine, &mut client, 60, |_| false);
+        assert_eq!(beast(engine).unwrap().1, whole);
+        assert_eq!(boss_hitpoints(engine), full);
+
+        // The spike breaks it, without hurting.
+        set_style(engine, &client, 0);
+        fight(engine, &mut client, 600, |e| beast(e).unwrap().1 == cracked);
+        assert_eq!(beast(engine).unwrap().1, cracked, "the shell breaks");
+        let full = boss_hitpoints(engine);
+
+        // Stabbing does nothing now.
+        fight(engine, &mut client, 60, |_| false);
+        assert_eq!(boss_hitpoints(engine), full);
+
+        // Crushing kills it.
+        set_style(engine, &client, 2);
+        fight(engine, &mut client, 3000, |e| beast(e).is_none());
+        assert!(beast(engine).is_none(), "dead: {}", boss_hitpoints(engine));
+        for _ in 0..5 {
+            engine.tick();
+        }
+        assert_eq!(stage(engine, &client), 60);
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        for (obj, count) in [("tzhaar_token", 1000), ("big_bones", 1)] {
+            let o = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+            let found = (2520..2536)
+                .flat_map(|x| (5228..5242).map(move |z| (x, z)))
+                .find_map(|(x, z)| engine.zones.obj_at(x, 0, z, o, Some(me)))
+                .unwrap_or_else(|| panic!("{obj} on the ground"));
+            assert_eq!(found.count(), count, "{obj}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_report_finishes_the_quest_and_pays_the_rewards() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, "tzhaar_xil_tog", 60);
+        let qp = engine.cache.varps.get_by_debugname("qp").unwrap().id;
+        let points = |e: &Engine, c: &HarnessClient| {
+            e.harness_player(c.pid).unwrap().vars.get(qp.g2()).as_int()
+        };
+        let before = engine.harness_player(client.pid).unwrap().stats.xp;
+        let had = points(engine, &client);
+        let t = talk(engine, &mut client, nid, &[]);
+        assert!(t.said("Are tunnels fixed"), "{:?}", t.texts);
+        assert!(t.said("Yes, very impressive."), "{:?}", t.texts);
+        settle(engine, &mut client, 5);
+        assert_eq!(stage(engine, &client), 63);
+        assert_eq!(points(engine, &client), had + 1, "1 quest point");
+        let after = engine.harness_player(client.pid).unwrap().stats.xp;
+        for (i, gain) in [(0, 50000), (2, 50000), (12, 100000), (14, 150000), (22, 200000)] {
+            assert_eq!(after[i] - before[i], gain, "stat {i}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_mine_behind_the_captives_has_its_rocks() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let cat = engine
+            .cache
+            .categories
+            .get_by_debugname("mining_rock_normal")
+            .unwrap()
+            .id;
+        for n in [31167, 31168, 31169, 31170, 31173, 31174] {
+            let rock = engine
+                .cache
+                .locs
+                .get_by_debugname(&format!("rocks_{n}"))
+                .unwrap();
+            assert_eq!(rock.category, Some(cat), "rocks_{n}");
+        }
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_tzhaar_mine_has_a_way_in_and_out() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = visitor(engine, "tzhaar_ket_rok", 30);
+        let cave = "cave_entrance_31292";
+        click(engine, &mut client, (2527, 5181), (2526, 5181), cave, &[]);
+        let (x, _, z) = here(engine, &client);
+        assert!((2540..2546).contains(&x) && (5188..5194).contains(&z), "in the mine: {x} {z}");
+        click(engine, &mut client, (x, z), (2542, 5190), cave, &[]);
+        let (x, _, z) = here(engine, &client);
+        assert!((2524..2529).contains(&x) && (5179..5184).contains(&z), "out: {x} {z}");
         no_errors(engine);
     });
 }
