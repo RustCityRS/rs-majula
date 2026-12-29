@@ -1,6 +1,6 @@
 // The Prisoner of Glouphrie: the npc dialogue. Source for every line: runescape.wiki
 // Transcript:The Prisoner of Glouphrie, oldid 6991216 (2012-12-30; earliest revision, no 2011 transcript found).
-// The transcript's [He/She] is dropped; the chat faces (<p,...>) are chosen from the line's mood, no video checked.
+// STAND-IN: the chat faces (<p,...>) have no checked video, each is chosen from the line's mood.
 
 [opnpc1,glo3_golrie_tgv]
 ~glo3_golrana_scene;
@@ -12,11 +12,13 @@ if (%glo3_main < ^glo3_meet_at_mountains) {
 }
 if (%glo3_main >= ^glo3_complete) {
     ~glo3_golrana_after;
-    return;
 }
-~chatnpc("<p,neutral>I'll meet you just before the Galarpos Mountains. They're the mountain range to the west of here.");
 
 [proc,glo3_golrana_scene]
+// Only after Gramps' letter and before the meeting is set: talking again must not move the stage.
+if (%glo3_main < ^glo3_letter_read | %glo3_main >= ^glo3_meet_at_mountains) {
+    return;
+}
 %glo3_main = ^glo3_golrana_met;
 ~glo3_golrana_lines;
 %glo3_main = ^glo3_meet_at_mountains;
@@ -33,11 +35,9 @@ if (%glo3_main = ^glo3_meet_at_mountains) {
     } else {
         ~chatplayer("<p,neutral>I have a few things to do first.");
     }
-} else if (%glo3_main >= ^glo3_reached_lletya & %glo3_main < ^glo3_gathered) {
-    ~chatnpc("<p,neutral>Ilfeen is waiting; you know the way.");
 } else if (%glo3_main = ^glo3_told_golrana | %glo3_main = ^glo3_ready_to_go) {
     ~glo3_golrana_ready;
-} else {
+} else if (%glo3_main < ^glo3_reached_lletya | %glo3_main >= ^glo3_gathered) {
     ~chatnpc("<p,neutral>Onwards! It can't be far to the other side.");
 }
 
@@ -132,7 +132,8 @@ if ($c = 1) {
 ~chatnpc("<p,neutral>Questions, huh? I think I can do that.");
 %glo3_main = ^glo3_spoke_bolrie;
 
-// "I don't remember" is allowed; the transcript does not say what happens after it, so it asks again.
+// STAND-IN: what a wrong answer or "I don't remember" does is not in the transcript; the question is asked
+// again, with no line.
 [proc,glo3_bolrie_quiz]
 def_int $a = 0;
 while ($a ! 1) {
@@ -140,8 +141,6 @@ while ($a ! 1) {
     $a = ~p_choice5("Teclyn.", 0, "Ilfeen.", 1, "Arianwyn.", 0, "Oronwen.", 0, "I don't remember.", 0);
     if ($a = 1) {
         ~chatplayer("<p,neutral>Ilfeen.");
-    } else {
-        ~chatnpc("<p,neutral>That is not right. Think again.");
     }
 }
 $a = 0;
@@ -150,8 +149,6 @@ while ($a ! 1) {
     $a = ~p_choice5("Golrie.", 0, "Golrana.", 0, "Gena.", 1, "Bolren.", 0, "I don't remember.", 0);
     if ($a = 1) {
         ~chatplayer("<p,neutral>Gena.");
-    } else {
-        ~chatnpc("<p,neutral>That is not right. Think again.");
     }
 }
 ~chatnpc("<p,neutral>How did you find Arposandra?");
@@ -162,8 +159,6 @@ while ($a ! 1) {
     $a = ~p_choice5("28.", 0, "35.", 0, "42.", 1, "64.", 0, "I don't remember.", 0);
     if ($a = 1) {
         ~chatplayer("<p,neutral>42.");
-    } else {
-        ~chatnpc("<p,neutral>That is not right. Think again.");
     }
 }
 $a = 0;
@@ -172,8 +167,6 @@ while ($a ! 1) {
     $a = ~p_choice5("The Grand Tree.", 1, "Mountains.", 0, "Gena.", 0, "The sea.", 0, "I don't remember.", 0);
     if ($a = 1) {
         ~chatplayer("<p,neutral>The Grand Tree.");
-    } else {
-        ~chatnpc("<p,neutral>That is not right. Think again.");
     }
 }
 ~chatnpc("<p,happy>Not one answer wrong! I'm sorry for being so rude, human. Let's go and find my daughter.");
@@ -193,8 +186,9 @@ stat_advance(thieving, 600000);
 stat_advance(agility, 600000);
 stat_advance(construction, 500000);
 stat_advance(runecraft, 450000);
-// The scroll's sentence and reward lines are not sourced to a 2011 capture.
-~send_quest_complete2(^questlist_prisoner_of_glouphrie, glo3_research_notes, 250, ^glo3_questpoints, "You have completed The Prisoner of Glouphrie!", "1 Quest Point|60,000 Thieving XP|60,000 Agility XP|50,000 Construction XP|45,000 Runecrafting XP");
+// The scroll's sentence and lines: runescape.wiki File:The Prisoner of Glouphrie reward.png, the 2011-02 upload.
+// STAND-IN: the model and zoom beside the text; the screenshot shows a purple hexagon, so the violet hexagon coin at 250.
+~send_quest_complete2(^questlist_prisoner_of_glouphrie, glo3_violet_hexagon, 250, ^glo3_questpoints, "You have completed Prisoner of Glouphrie", "1 Quest Point|60,000 Thieving XP|60,000 Agility XP|50,000 Construction XP|45,000 Runecrafting XP.|Spirit tree seed storage|(Golrana)|New Tree Gnome Village glider.");
 
 [opnpc1,glo3_bolrie_tgv]
 if (%glo3_main = ^glo3_reunion) {
