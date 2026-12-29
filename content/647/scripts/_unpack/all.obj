@@ -11903,9 +11903,10 @@ category=weapon_crossbow
 param=rangeattack,6
 param=levelrequire,1
 param=attackrate,6
-param=rangeattack_anim,human_crossbow
+// 289's human_crossbow (seq 427) is on another skeleton in cache 786 and tears the player apart. This is Jagex's name for
+// the shot that goes with the crossbow stance (bas_175, xbows_human_ready); the shot's sound is in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
 param=defend_anim,human_unarmedblock
-param=rangeattack_sound,crossbow
 // 2011's: wiki "Phoenix crossbow" rev 547084 (2011-04-23), Infobox Bonuses; no attack speed given, so 289's above stays.
 // Reach 7 squares: wiki "Attack range" rev 520053 (2011-03-23). The bolts it fires come from the cache's param_23 (player_ranged.rs2).
 param=attackrange,7
@@ -13957,9 +13958,10 @@ param=rangeattack,6
 param=levelrequire,1
 param=attackrate,6
 param=attackrange,7
-param=rangeattack_anim,human_crossbow
+// 289's human_crossbow (seq 427) is on another skeleton in cache 786 and tears the player apart. This is Jagex's name for
+// the shot that goes with the crossbow stance (bas_175, xbows_human_ready); the shot's sound is in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
 param=defend_anim,human_unarmedblock
-param=rangeattack_sound,crossbow
 
 // 838
 [cert_crossbow]
@@ -72495,6 +72497,11 @@ param=param_0,equip_whip
 param=slashattack,82
 param=strengthbonus,82
 param=attackrate,4
+// Its stance (bas_1578) is seqs 11973-11977; 11968-11970 beside them are its three swings, the same frames
+// at three speeds, with the whip's sounds in them, and 11974 is its block. The swing is that of a recording uploaded 2010-11-18
+// (https://www.youtube.com/watch?v=2Phk1uWaxt4, 2:00). STAND-IN: one speed, the first, for Flick, Lash and Deflect.
+param=slashattack_anim,seq_11968
+param=defend_anim,seq_11974
 
 // 4152
 [cert_abyssal_whip]
@@ -72536,6 +72543,11 @@ param=param_0,equip_blunt
 param=crushattack,81
 param=strengthbonus,79
 param=attackrate,7
+// Jagex's names: slayer_granite_maul_attack (seq) and granite_maul (synth). seq_1666, next to it, is the block that goes with its stance (seqs 1662-1664).
+category=weapon_blunt
+param=crushattack_anim,slayer_granite_maul_attack
+param=defend_anim,seq_1666
+param=crush_sound,granite_maul
 
 // 4154
 [cert_granite_maul]
@@ -72638,6 +72650,15 @@ param=stabdefence,1
 param=slashdefence,1
 param=strengthbonus,50
 param=attackrate,5
+// Fights as the rune spear does: the cache gives it the same combat buttons (param_686 14) and stance (bas_28).
+category=weapon_spear
+param=stabattack_anim,human_spear_spike
+param=slashattack_anim,human_scythe_sweep
+param=crushattack_anim,human_spear_lunge
+param=defend_anim,human_spear_block
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 
 // 4159
 [cert_slayer_leafbladed_spear]
@@ -72888,6 +72909,11 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,35
 param=attackrate,4
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 4171
 [cert_slayer_staff]
@@ -79473,6 +79499,12 @@ param=crushattack,-2
 param=slashdefence,1
 param=strengthbonus,66
 param=attackrate,4
+// Its stance (bas_1928) is seqs 15069-15077; among them 15071 is the slash, 15072 the lunge and 15074 the block, with their
+// sounds. A recording uploaded 2010-12-01 (https://www.youtube.com/watch?v=4kD3WXF3PsE, 0:19 Slash, 0:28 Lunge) shows both with the combat tab open.
+category=weapon_slash
+param=stabattack_anim,seq_15072
+param=slashattack_anim,seq_15071
+param=defend_anim,seq_15074
 
 // 4588
 [cert_dragon_scimitar]
@@ -80808,6 +80840,11 @@ param=magicdefence,15
 param=strengthbonus,50
 param=prayerbonus,-1
 param=attackrate,4
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 4676
 [cert_staff_of_zaros]
@@ -81401,6 +81438,11 @@ param=crushdefence,2
 param=magicdefence,15
 param=strengthbonus,68
 param=attackrate,6
+// Jagex's name: barrows_quarterstaff_attack. STAND-IN: the block, seq_2079 next to it, and the sound of the other staves.
+category=weapon_staff
+param=crushattack_anim,barrows_quarterstaff_attack
+param=defend_anim,seq_2079
+param=crush_sound,staff_hit
 
 // 4711
 [cert_barrows_ahrim_weapon]
@@ -81553,6 +81595,13 @@ param=magicattack,-4
 param=rangedefence,-1
 param=strengthbonus,105
 param=attackrate,7
+// Its stance (bas_1580) is seqs 11999-12001; 12002 and 12003 beside them are its swings, with their sounds, and 12004 its block.
+// 12003 is the swing of a recording uploaded 2010-08-19 (https://www.youtube.com/watch?v=8W54ph9qwLE, 0:52). STAND-IN: that it is the slash and
+// 12002 the crush; the recording does not show its style.
+category=weapon_axe
+param=slashattack_anim,seq_12003
+param=crushattack_anim,seq_12002
+param=defend_anim,seq_12004
 
 // 4719
 [cert_barrows_dharok_weapon]
@@ -81717,6 +81766,16 @@ param=slashdefence,7
 param=crushdefence,7
 param=strengthbonus,75
 param=attackrate,5
+// Jagex's names: barrows_war_spear_slash and barrows_war_spear_crush. STAND-IN: the stab, seq_2080 next to them, and the block and
+// sounds of the other spears, which have its combat buttons (param_686 14) and stance (bas_28).
+category=weapon_spear
+param=stabattack_anim,seq_2080
+param=slashattack_anim,barrows_war_spear_slash
+param=crushattack_anim,barrows_war_spear_crush
+param=defend_anim,human_spear_block
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 
 // 4727
 [cert_barrows_guthan_weapon]
@@ -82159,6 +82218,11 @@ param=crushattack,85
 param=magicattack,-4
 param=strengthbonus,72
 param=attackrate,5
+// Jagex's names: barrow_torag_crush and torag_crush. STAND-IN: the block, the warhammers', which have its combat buttons (param_686 10).
+category=weapon_blunt
+param=crushattack_anim,barrow_torag_crush
+param=defend_anim,human_blunt_block
+param=crush_sound,torag_crush
 
 // 4748
 [cert_barrows_torag_weapon]
@@ -82315,6 +82379,14 @@ param=crushattack,82
 param=strengthbonus,72
 param=prayerbonus,6
 param=attackrate,5
+// Jagex's names, except that the cache calls the flail's seqs barrow_guthan_*: its stance (bas_373) is barrow_guthan_ready and
+// barrow_guthan_walk. The sounds are verac_crush and verac_stab.
+category=weapon_spiked
+param=stabattack_anim,barrow_guthan_crush
+param=crushattack_anim,barrow_guthan_crush
+param=defend_anim,barrow_guthan_defend
+param=stab_sound,verac_stab
+param=crush_sound,verac_crush
 
 // 4756
 [cert_barrows_verac_weapon]
@@ -84239,6 +84311,11 @@ param=crushdefence,2
 param=magicdefence,15
 param=strengthbonus,68
 param=attackrate,6
+// Jagex's name: barrows_quarterstaff_attack. STAND-IN: the block, seq_2079 next to it, and the sound of the other staves.
+category=weapon_staff
+param=crushattack_anim,barrows_quarterstaff_attack
+param=defend_anim,seq_2079
+param=crush_sound,staff_hit
 
 // 4863
 [barrows_ahrim_weapon_75]
@@ -84833,6 +84910,13 @@ param=magicattack,-4
 param=rangedefence,-1
 param=strengthbonus,105
 param=attackrate,7
+// Its stance (bas_1580) is seqs 11999-12001; 12002 and 12003 beside them are its swings, with their sounds, and 12004 its block.
+// 12003 is the swing of a recording uploaded 2010-08-19 (https://www.youtube.com/watch?v=8W54ph9qwLE, 0:52). STAND-IN: that it is the slash and
+// 12002 the crush; the recording does not show its style.
+category=weapon_axe
+param=slashattack_anim,seq_12003
+param=crushattack_anim,seq_12002
+param=defend_anim,seq_12004
 
 // 4887
 [barrows_dharok_weapon_75]
@@ -85415,6 +85499,16 @@ param=slashdefence,7
 param=crushdefence,7
 param=strengthbonus,75
 param=attackrate,5
+// Jagex's names: barrows_war_spear_slash and barrows_war_spear_crush. STAND-IN: the stab, seq_2080 next to them, and the block and
+// sounds of the other spears, which have its combat buttons (param_686 14) and stance (bas_28).
+category=weapon_spear
+param=stabattack_anim,seq_2080
+param=slashattack_anim,barrows_war_spear_slash
+param=crushattack_anim,barrows_war_spear_crush
+param=defend_anim,human_spear_block
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 
 // 4911
 [barrows_guthan_weapon_75]
@@ -86728,6 +86822,11 @@ param=crushattack,85
 param=magicattack,-4
 param=strengthbonus,72
 param=attackrate,5
+// Jagex's names: barrow_torag_crush and torag_crush. STAND-IN: the block, the warhammers', which have its combat buttons (param_686 10).
+category=weapon_blunt
+param=crushattack_anim,barrow_torag_crush
+param=defend_anim,human_blunt_block
+param=crush_sound,torag_crush
 
 // 4959
 [barrows_torag_weapon_75]
@@ -87322,6 +87421,14 @@ param=crushattack,82
 param=strengthbonus,72
 param=prayerbonus,6
 param=attackrate,5
+// Jagex's names, except that the cache calls the flail's seqs barrow_guthan_*: its stance (bas_373) is barrow_guthan_ready and
+// barrow_guthan_walk. The sounds are verac_crush and verac_stab.
+category=weapon_spiked
+param=stabattack_anim,barrow_guthan_crush
+param=crushattack_anim,barrow_guthan_crush
+param=defend_anim,barrow_guthan_defend
+param=stab_sound,verac_stab
+param=crush_sound,verac_crush
 
 // 4983
 [barrows_verac_weapon_75]
@@ -110785,6 +110892,13 @@ param=stabdefence,2
 param=slashdefence,3
 param=strengthbonus,49
 param=attackrate,4
+// Fights as the rune dagger does: the cache gives it the same combat buttons (param_686 5) and no stance of its own.
+category=weapon_stab
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,farmersfork_stab
+param=slash_sound,armed_skeleton
 
 // 6524
 [tzhaar_spikeshield]
@@ -110846,6 +110960,13 @@ param=stabattack,16
 param=slashattack,48
 param=strengthbonus,39
 param=attackrate,4
+// Fights as the Fremennik blade does: the cache gives it the same combat buttons (param_686 6) and no stance of its own.
+category=weapon_slash
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,hacksword_stab
+param=slash_sound,hacksword_slash
 
 // 6526
 [tzhaar_staff]
@@ -110890,6 +111011,12 @@ param=magicdefence,15
 param=strengthbonus,55
 param=prayerbonus,5
 param=attackrate,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+// Sound: Jagex's name.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,tzhaar_staff_crush
 
 // 6527
 [tzhaar_mace]
@@ -110923,6 +111050,11 @@ param=slashattack,-4
 param=crushattack,62
 param=strengthbonus,56
 param=attackrate,5
+// STAND-IN: the warhammers' swing and block, which have its combat buttons (param_686 10), with a mace's sound.
+category=weapon_blunt
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,mace_crush
 
 // 6528
 [tzhaar_maul]
@@ -110959,6 +111091,12 @@ param=crushattack,80
 param=magicattack,-4
 param=strengthbonus,85
 param=attackrate,7
+// The overhead swing of a recording uploaded 2011-05-07 (https://www.youtube.com/watch?v=S8G1x0zxd3c, 1:21), which is the two-handed
+// sword's 7048 and not the granite maul's. Sound: Jagex's name. STAND-IN: the block, the granite maul's, whose stance (bas_27) it has.
+category=weapon_blunt
+param=crushattack_anim,seq_7048
+param=defend_anim,seq_1666
+param=crush_sound,tzhaar_ket_om_crush
 
 // 6529
 [tzhaar_token]
@@ -111983,6 +112121,13 @@ param=crushdefence,2
 param=strengthbonus,14
 param=prayerbonus,1
 param=attackrate,4
+// Fights as the steel claw does: the cache gives it the same combat buttons (param_686 9) and no stance of its own.
+category=weapon_claws
+param=stabattack_anim,claws_punch
+param=slashattack_anim,human_axe_chop
+param=defend_anim,human_axe_block
+param=stab_sound,farmersfork_stab
+param=slash_sound,armed_skeleton
 
 // 6588
 [cert_white_claws]
@@ -112028,6 +112173,13 @@ param=rangedefence,-1
 param=strengthbonus,24
 param=prayerbonus,1
 param=attackrate,6
+// Fights as the steel battleaxe does: the cache gives it the same combat buttons (param_686 2) and no stance of its own.
+category=weapon_axe
+param=slashattack_anim,human_axe_hack
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_axe_block
+param=slash_sound,baxe_slash
+param=crush_sound,dwarf_attack
 
 // 6590
 [cert_white_battleaxe]
@@ -112081,6 +112233,13 @@ param=magicdefence,1
 param=strengthbonus,7
 param=prayerbonus,1
 param=attackrate,4
+// Fights as the rune dagger does: the cache gives it the same combat buttons (param_686 5) and no stance of its own.
+category=weapon_stab
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,farmersfork_stab
+param=slash_sound,armed_skeleton
 
 // 6592
 [cert_white_dagger]
@@ -112266,6 +112425,13 @@ param=prayerbonus,1
 param=attackrate,7
 // 2011's: wiki "Halberd" rev 536378 (2011-04-17): "halberds can hit opponents two squares away".
 param=attackrange,2
+// Fights as the steel halberd does: the cache gives it the same combat buttons (param_686 15) and stance (bas_28).
+category=weapon_polearm
+param=stabattack_anim,human_spear_spike
+param=slashattack_anim,human_scythe_sweep
+param=defend_anim,human_spear_block
+param=stab_sound,staff_stab
+param=slash_sound,scythe_slash
 
 // 6600
 [cert_white_halberd]
@@ -112311,6 +112477,13 @@ param=crushattack,16
 param=strengthbonus,13
 param=prayerbonus,3
 param=attackrate,5
+// Fights as the steel mace does: the cache gives it the same combat buttons (param_686 8) and no stance of its own.
+category=weapon_spiked
+param=stabattack_anim,human_blunt_spike
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=stab_sound,mace_stab
+param=crush_sound,mace_crush
 
 // 6602
 [cert_white_mace]
@@ -112364,6 +112537,11 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,13
 param=prayerbonus,1
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 6604
 [cert_white_magic_staff]
@@ -112418,6 +112596,13 @@ param=crushdefence,1
 param=strengthbonus,12
 param=prayerbonus,1
 param=attackrate,4
+// Fights as the rune sword does: the cache gives it the same combat buttons (param_686 5) and stance (bas_1381).
+category=weapon_stab
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,farmersfork_stab
+param=slash_sound,armed_skeleton
 
 // 6606
 [cert_white_sword]
@@ -112462,6 +112647,13 @@ param=crushdefence,2
 param=strengthbonus,16
 param=prayerbonus,1
 param=attackrate,5
+// Fights as the steel longsword does: the cache gives it the same combat buttons (param_686 6) and stance (bas_1629).
+category=weapon_slash
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,hacksword_stab
+param=slash_sound,hacksword_slash
 
 // 6608
 [cert_white_longsword]
@@ -112518,6 +112710,13 @@ param=rangedefence,-1
 param=strengthbonus,26
 param=prayerbonus,1
 param=attackrate,7
+// Fights as the steel two-handed sword does: the cache gives it the same combat buttons (param_686 7) and stance (bas_124).
+category=weapon_2h_sword
+param=slashattack_anim,human_dhsword_slash
+param=crushattack_anim,human_dhsword_chop
+param=defend_anim,human_sword_def
+param=slash_sound,2H_slash
+param=crush_sound,2H_crush
 
 // 6610
 [cert_white_2h_sword]
@@ -112572,6 +112771,13 @@ param=slashdefence,1
 param=strengthbonus,14
 param=prayerbonus,1
 param=attackrate,4
+// Fights as the steel scimitar does: the cache gives it the same combat buttons (param_686 6) and stance (bas_1629).
+category=weapon_slash
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,hacksword_stab
+param=slash_sound,hacksword_slash
 
 // 6612
 [cert_white_scimitar]
@@ -112617,6 +112823,11 @@ param=magicattack,-4
 param=strengthbonus,19
 param=prayerbonus,1
 param=attackrate,6
+// Fights as the steel warhammer does: the cache gives it the same combat buttons (param_686 10).
+category=weapon_blunt
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,warhammer_crush
 
 // 6614
 [cert_white_warhammer]
@@ -117612,6 +117823,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Beginner wand" rev 521393 (2011-05-05), Infobox Bonuses.
 param=magicattack,5
 param=magicdefence,5
+// Sound: Jagex's name, wand_crush. STAND-IN: the staves' swing and block, which have its combat buttons (param_686 1) but another stance.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,wand_crush
 
 // 6909
 [cert_magictraining_wand_beg]
@@ -117646,6 +117862,11 @@ wearpos=righthand
 // 2011's: wiki "Apprentice wand" rev 519208 (2011-04-13), Infobox Bonuses.
 param=magicattack,10
 param=magicdefence,10
+// Sound: Jagex's name, wand_crush. STAND-IN: the staves' swing and block, which have its combat buttons (param_686 1) but another stance.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,wand_crush
 
 // 6911
 [cert_magictraining_wand_appr]
@@ -117680,6 +117901,11 @@ wearpos=righthand
 // 2011's: wiki "Teacher wand" rev 556828 (2011-05-09), Infobox Bonuses.
 param=magicattack,15
 param=magicdefence,15
+// Sound: Jagex's name, wand_crush. STAND-IN: the staves' swing and block, which have its combat buttons (param_686 1) but another stance.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,wand_crush
 
 // 6913
 [cert_magictraining_wand_teach]
@@ -117716,6 +117942,11 @@ wearpos=righthand
 // 2011's: wiki "Master wand" rev 542499 (2011-05-13), Infobox Bonuses.
 param=magicattack,20
 param=magicdefence,20
+// Sound: Jagex's name, wand_crush. STAND-IN: the staves' swing and block, which have its combat buttons (param_686 1) but another stance.
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,wand_crush
 
 // 6915
 [cert_magictraining_wand_master]
@@ -120727,6 +120958,13 @@ param=magicattack,-4
 param=rangedefence,-1
 param=strengthbonus,93
 param=attackrate,7
+// Its stance (bas_124) is seqs 7039-7047; 7041, 7042, 7048 and 7049 beside them are its swings, with their sounds, and 7050 its block:
+// the godswords' frames, in the same order (Chop 7042, Slash 7041, Smash 7048, Block 7049). A recording uploaded 2010-05-25
+// (https://www.youtube.com/watch?v=09r3gf2T7to, 1:34) shows 7048; its style is not on screen.
+category=weapon_2h_sword
+param=slashattack_anim,seq_7041
+param=crushattack_anim,seq_7048
+param=defend_anim,seq_7050
 
 // 7159
 [slayer_boots]
@@ -128329,6 +128567,11 @@ param=crushdefence,1
 param=magicdefence,4
 param=strengthbonus,3
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 7640
 [burgh_rod_command_final_9]
@@ -128369,6 +128612,11 @@ param=crushdefence,1
 param=magicdefence,4
 param=strengthbonus,3
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 7641
 [burgh_rod_command_final_8]
@@ -146528,6 +146776,12 @@ param=rangedefence,2
 param=strengthbonus,38
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the Saradomin staff does: the cache gives it the same combat buttons (param_686 1) and no stance of its own.
+// Sound: a mace's.
+category=weapon_staff
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,mace_crush
 
 // 8842
 [pest_void_knight_gloves]
@@ -150669,6 +150923,11 @@ param=rangedefence,1
 param=strengthbonus,15
 param=prayerbonus,3
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 9085
 [lunar_moonclan_liminal_vial_empty]
@@ -150810,6 +151069,11 @@ param=slashdefence,3
 param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,10
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 9092
 [dramen_staff_fire]
@@ -150843,6 +151107,11 @@ param=slashdefence,3
 param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,10
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 9093
 [dramen_staff_water]
@@ -150876,6 +151145,11 @@ param=slashdefence,3
 param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,10
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 9094
 [lunar_moonclan_kindling]
@@ -152433,6 +152707,9 @@ category=weapon_crossbow
 param=rangeattack,18
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9175
 [cert_xbows_crossbow_bronze]
@@ -152484,6 +152761,9 @@ category=weapon_crossbow
 param=rangeattack,30
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9177
 [xbows_crossbow_iron]
@@ -152530,6 +152810,9 @@ category=weapon_crossbow
 param=rangeattack,42
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9178
 [cert_xbows_crossbow_iron]
@@ -152581,6 +152864,9 @@ category=weapon_crossbow
 param=rangeattack,54
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9180
 [cert_xbows_crossbow_steel]
@@ -152631,6 +152917,9 @@ category=weapon_crossbow
 param=rangeattack,66
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9182
 [cert_xbows_crossbow_mithril]
@@ -152682,6 +152971,9 @@ category=weapon_crossbow
 param=rangeattack,78
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9184
 [cert_xbows_crossbow_adamantite]
@@ -152734,6 +153026,9 @@ category=weapon_crossbow
 param=rangeattack,90
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 9186
 [cert_xbows_crossbow_runite]
@@ -175487,6 +175782,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 10441
 [cert_trail_saradomin_staff]
@@ -175529,6 +175829,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 10443
 [cert_trail_guthix_staff]
@@ -175572,6 +175877,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 10445
 [cert_trail_zamorak_staff]
@@ -177832,6 +178142,14 @@ param=magicdefence,2
 param=strengthbonus,30
 param=prayerbonus,2
 param=attackrate,4
+// Fights as the rune dagger does: the cache gives it the same combat buttons (param_686 5) and no stance of its own.
+// Sounds: Jagex's names.
+category=weapon_stab
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,keris_stab
+param=slash_sound,keris_slash
 
 // 10582
 [contact_keris_p]
@@ -186606,6 +186924,14 @@ param=slashattack,47
 param=crushattack,-2
 param=strengthbonus,46
 param=attackrate,4
+// Fights as the Fremennik blade does: the cache gives it the same combat buttons (param_686 6) and no stance of its own.
+// Sounds: Jagex's names.
+category=weapon_slash
+param=stabattack_anim,human_sword_stab
+param=slashattack_anim,human_sword_slash
+param=defend_anim,human_sword_def
+param=stab_sound,olaf2_brinesabre_stab
+param=slash_sound,olaf2_brinesabre_slash
 
 // 11038
 [cert_olaf2_brine_sabre]
@@ -196720,6 +197046,13 @@ param=crushattack,80
 param=strengthbonus,132
 param=prayerbonus,8
 param=attackrate,6
+// Its stance (bas_1579) is seqs 11982-11988; 11978-11981 beside them are its swings, with their sounds, and 12022 its block.
+// The first two are human_dhsword_chop and human_dhsword_slash's frames, so in button order they are Chop, Slash, Smash and Block.
+// It has the Saradomin godsword's stance. The slash is that of a recording uploaded 2011-04-18 (https://www.youtube.com/watch?v=_V32lqOr9cw, 1:11).
+category=weapon_2h_sword
+param=slashattack_anim,seq_11979
+param=crushattack_anim,seq_11980
+param=defend_anim,seq_12022
 
 // 11695
 [cert_godwars_armadyl_completed_godsword]
@@ -196764,6 +197097,13 @@ param=crushattack,80
 param=strengthbonus,132
 param=prayerbonus,8
 param=attackrate,6
+// Its stance (bas_1579) is seqs 11982-11988; 11978-11981 beside them are its swings, with their sounds, and 12022 its block.
+// The first two are human_dhsword_chop and human_dhsword_slash's frames, so in button order they are Chop, Slash, Smash and Block.
+// It has the Saradomin godsword's stance. The slash is that of a recording uploaded 2011-04-18 (https://www.youtube.com/watch?v=_V32lqOr9cw, 1:11).
+category=weapon_2h_sword
+param=slashattack_anim,seq_11979
+param=crushattack_anim,seq_11980
+param=defend_anim,seq_12022
 
 // 11697
 [cert_godwars_bandos_completed_godsword]
@@ -196808,6 +197148,13 @@ param=crushattack,80
 param=strengthbonus,132
 param=prayerbonus,8
 param=attackrate,6
+// Its stance (bas_1579) is seqs 11982-11988; 11978-11981 beside them are its swings, with their sounds, and 12022 its block.
+// The first two are human_dhsword_chop and human_dhsword_slash's frames, so in button order they are Chop, Slash, Smash and Block.
+// The slash is that of a recording uploaded 2011-04-18 (https://www.youtube.com/watch?v=_V32lqOr9cw, 1:11).
+category=weapon_2h_sword
+param=slashattack_anim,seq_11979
+param=crushattack_anim,seq_11980
+param=defend_anim,seq_12022
 
 // 11699
 [cert_godwars_saradomin_completed_godsword]
@@ -196852,6 +197199,13 @@ param=crushattack,80
 param=strengthbonus,132
 param=prayerbonus,8
 param=attackrate,6
+// Its stance (bas_1579) is seqs 11982-11988; 11978-11981 beside them are its swings, with their sounds, and 12022 its block.
+// The first two are human_dhsword_chop and human_dhsword_slash's frames, so in button order they are Chop, Slash, Smash and Block.
+// It has the Saradomin godsword's stance. The slash is that of a recording uploaded 2011-04-18 (https://www.youtube.com/watch?v=_V32lqOr9cw, 1:11).
+category=weapon_2h_sword
+param=slashattack_anim,seq_11979
+param=crushattack_anim,seq_11980
+param=defend_anim,seq_12022
 
 // 11701
 [cert_godwars_zamorak_completed_godsword]
@@ -197043,6 +197397,16 @@ param=rangedefence,13
 param=strengthbonus,75
 param=prayerbonus,2
 param=attackrate,4
+// Its stance (bas_1581) is seqs 12010-12016; 12005, 12006 and 12009 beside them are its swings and 12008 its block.
+// STAND-IN: which swing is which, taken in the order of its buttons (Lunge, Swipe, Pound), and the sounds of the other spears.
+category=weapon_spear
+param=stabattack_anim,seq_12005
+param=slashattack_anim,seq_12006
+param=crushattack_anim,seq_12009
+param=defend_anim,seq_12008
+param=stab_sound,staff_stab
+param=slash_sound,staff_crush
+param=crush_sound,staff_hit
 
 // 11717
 [cert_godwars_zamorak_spear]
@@ -197289,6 +197653,13 @@ param=crushattack,60
 param=strengthbonus,82
 param=prayerbonus,2
 param=attackrate,4
+// Its stance (bas_1579) is seqs 11982-11988; 11978-11981 beside them are its swings, with their sounds, and 12022 its block.
+// The first two are human_dhsword_chop and human_dhsword_slash's frames, so in button order they are Chop, Slash, Smash and Block.
+// The slash is that of a recording uploaded 2011-05-30 (https://www.youtube.com/watch?v=8bYyvPIk3Xk, 0:23).
+category=weapon_2h_sword
+param=slashattack_anim,seq_11979
+param=crushattack_anim,seq_11980
+param=defend_anim,seq_12022
 
 // 11731
 [cert_godwars_saradomin_sword]
@@ -221272,6 +221643,9 @@ category=weapon_crossbow
 param=rangeattack,60
 param=attackrate,6
 param=attackrange,7
+// Jagex's name: xbows_human_fire_and_reload, which goes with the crossbow stance (bas_175, xbows_human_ready) and has the shot's sound in it.
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
 
 // 13082
 [cert_trail_black_crossbow]
@@ -222030,6 +222404,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13118
 [myq4_flail_of_ivandis_inv_29]
@@ -222074,6 +222453,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13119
 [myq4_flail_of_ivandis_inv_28]
@@ -222118,6 +222502,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13120
 [myq4_flail_of_ivandis_inv_27]
@@ -222162,6 +222551,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13121
 [myq4_flail_of_ivandis_inv_26]
@@ -222206,6 +222600,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13122
 [myq4_flail_of_ivandis_inv_25]
@@ -222250,6 +222649,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13123
 [myq4_flail_of_ivandis_inv_24]
@@ -222294,6 +222698,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13124
 [myq4_flail_of_ivandis_inv_23]
@@ -222338,6 +222747,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13125
 [myq4_flail_of_ivandis_inv_22]
@@ -222382,6 +222796,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13126
 [myq4_flail_of_ivandis_inv_21]
@@ -222426,6 +222845,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13127
 [myq4_flail_of_ivandis_inv_20]
@@ -222470,6 +222894,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13128
 [myq4_flail_of_ivandis_inv_19]
@@ -222514,6 +222943,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13129
 [myq4_flail_of_ivandis_inv_18]
@@ -222558,6 +222992,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13130
 [myq4_flail_of_ivandis_inv_17]
@@ -222602,6 +223041,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13131
 [myq4_flail_of_ivandis_inv_16]
@@ -222646,6 +223090,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13132
 [myq4_flail_of_ivandis_inv_15]
@@ -222690,6 +223139,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13133
 [myq4_flail_of_ivandis_inv_14]
@@ -222734,6 +223188,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13134
 [myq4_flail_of_ivandis_inv_13]
@@ -222778,6 +223237,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13135
 [myq4_flail_of_ivandis_inv_12]
@@ -222822,6 +223286,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13136
 [myq4_flail_of_ivandis_inv_11]
@@ -222866,6 +223335,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13137
 [myq4_flail_of_ivandis_inv_10]
@@ -222910,6 +223384,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13138
 [myq4_flail_of_ivandis_inv_09]
@@ -222954,6 +223433,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13139
 [myq4_flail_of_ivandis_inv_08]
@@ -222998,6 +223482,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13140
 [myq4_flail_of_ivandis_inv_07]
@@ -223042,6 +223531,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13141
 [myq4_flail_of_ivandis_inv_06]
@@ -223086,6 +223580,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13142
 [myq4_flail_of_ivandis_inv_05]
@@ -223130,6 +223629,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13143
 [myq4_flail_of_ivandis_inv_04]
@@ -223174,6 +223678,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13144
 [myq4_flail_of_ivandis_inv_03]
@@ -223218,6 +223727,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13145
 [myq4_flail_of_ivandis_inv_02]
@@ -223262,6 +223776,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13146
 [myq4_flail_of_ivandis_inv_01]
@@ -223306,6 +223825,11 @@ param=magicdefence,6
 param=strengthbonus,26
 param=prayerbonus,5
 param=attackrate,7
+// seq_9047 and seq_9048 hold the Ivandis flail itself (their replaceheldright is obj 13117) and stand beside its stance's seqs
+// (bas_712, 9049-9053): the swing and the block. No sound of its own is known.
+param=slashattack_anim,seq_9047
+param=crushattack_anim,seq_9047
+param=defend_anim,seq_9048
 
 // 13147
 [myq4_flail_of_ivandis_dust]
@@ -230364,6 +230888,11 @@ param=crushdefence,1
 param=magicdefence,15
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13631
 [rcguild_staff_mind]
@@ -230397,6 +230926,11 @@ param=crushdefence,1
 param=magicdefence,15
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13632
 [rcguild_staff_water]
@@ -230430,6 +230964,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13633
 [rcguild_staff_earth]
@@ -230463,6 +231002,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13634
 [rcguild_staff_fire]
@@ -230496,6 +231040,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13635
 [rcguild_staff_body]
@@ -230529,6 +231078,11 @@ param=crushdefence,1
 param=magicdefence,15
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13636
 [rcguild_staff_cosmic]
@@ -230563,6 +231117,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13637
 [rcguild_staff_chaos]
@@ -230597,6 +231156,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13638
 [rcguild_staff_nature]
@@ -230631,6 +231195,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13639
 [rcguild_staff_law]
@@ -230688,6 +231257,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13641
 [rcguild_staff_blood]
@@ -230722,6 +231296,11 @@ param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13642
 [rcguild_staff_omni]
@@ -230756,6 +231335,11 @@ param=slashdefence,3
 param=crushdefence,1
 param=magicdefence,16
 param=strengthbonus,33
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13643
 [rcguild_attracter_yellow]
@@ -234055,6 +234639,11 @@ param=crushdefence,4
 param=magicdefence,18
 param=strengthbonus,72
 param=attackrate,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13868
 [cert_pvpw_staff]
@@ -235605,6 +236194,11 @@ param=crushdefence,4
 param=magicdefence,18
 param=strengthbonus,72
 param=attackrate,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13942
 [cert_pvpw_staff_20]
@@ -235650,6 +236244,11 @@ param=crushdefence,4
 param=magicdefence,18
 param=strengthbonus,72
 param=attackrate,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 13944
 [pvpw_leather_body_20]
@@ -238283,6 +238882,11 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,50
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14118
 [sc_reward_leather_body]
@@ -241814,6 +242418,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Staff (class 1)" rev 555113 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
 param=magicattack,55
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14378
 [cert_sc_staff_1]
@@ -241853,6 +242462,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Staff (class 2)" rev 555114 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
 param=magicattack,90
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14380
 [cert_sc_staff_2]
@@ -241892,6 +242506,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Staff (class 3)" rev 555115 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
 param=magicattack,135
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14382
 [cert_sc_staff_3]
@@ -241931,6 +242550,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Staff (class 4)" rev 555116 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
 param=magicattack,180
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14384
 [cert_sc_staff_4]
@@ -241970,6 +242594,11 @@ param=param_0,equip_staff
 // 2011's: wiki "Staff (class 5)" rev 555117 (2011-05-22), Infobox Bonuses; aspeed 5 is a 5-tick attack (Attack speed rev 520055).
 param=magicattack,225
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 14386
 [cert_sc_staff_5]
@@ -243490,6 +244119,14 @@ param=slashdefence,26
 param=crushdefence,7
 param=strengthbonus,56
 param=attackrate,4
+// Fights as the rune claw does: the cache gives it the same combat buttons (param_686 9) and no stance of its own.
+// Sound: Jagex's name.
+category=weapon_claws
+param=stabattack_anim,claws_punch
+param=slashattack_anim,human_axe_chop
+param=defend_anim,human_axe_block
+param=stab_sound,dragonclaws_normal
+param=slash_sound,dragonclaws_normal
 
 // 14485
 [cert_luc2_dragon_claws]
@@ -246971,6 +247608,11 @@ param=magicattack,2
 param=strengthbonus,45
 param=prayerbonus,4
 param=attackrate,5
+// STAND-IN: the warhammers' swing and block, which have its combat buttons (param_686 10) but another stance, with a mace's sound.
+category=weapon_blunt
+param=crushattack_anim,human_blunt_pound
+param=defend_anim,human_blunt_block
+param=crush_sound,mace_crush
 
 // 14680
 [cert_chosen_granite_mace]
@@ -327956,6 +328598,11 @@ param=crushdefence,2
 param=magicdefence,15
 param=strengthbonus,65
 param=prayerbonus,7
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19309
 [cert_trail_prayer_staff]
@@ -328149,6 +328796,11 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,50
 param=prayerbonus,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19324
 [cert_trail_animal_fire_staff]
@@ -328200,6 +328852,11 @@ param=crushdefence,1
 param=magicdefence,10
 param=strengthbonus,50
 param=prayerbonus,6
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19326
 [cert_trail_animal_water_staff]
@@ -328252,6 +328909,11 @@ param=magicdefence,10
 param=strengthbonus,50
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19328
 [cert_trail_animal_air_staff]
@@ -328304,6 +328966,11 @@ param=magicdefence,10
 param=strengthbonus,50
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19330
 [cert_trail_animal_earth_staff]
@@ -328356,6 +329023,11 @@ param=magicdefence,10
 param=strengthbonus,50
 param=prayerbonus,6
 param=attackrate,4
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19332
 [cert_trail_animal_plain_staff]
@@ -328877,6 +329549,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19363
 [cert_trail_armadyl_staff]
@@ -328921,6 +329598,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19365
 [cert_trail_bandos_staff]
@@ -328965,6 +329647,11 @@ param=magicdefence,10
 param=strengthbonus,32
 param=prayerbonus,6
 param=attackrate,5
+// Fights as the magic staff does: the cache gives it the same combat buttons (param_686 1) and stance (bas_28).
+category=weapon_staff
+param=crushattack_anim,human_stafforb_pummel
+param=defend_anim,human_stafforb_block
+param=crush_sound,staff_hit
 
 // 19367
 [cert_trail_zaros_staff]
@@ -335666,6 +336353,12 @@ param=crushattack,-2
 param=slashdefence,1
 param=strengthbonus,70
 param=attackrate,4
+// STAND-IN: the dragon scimitar's swings. Its stance (bas_1582) is the same seqs, 15069-15077; no recording found shows
+// Korasi's sword in a normal attack.
+category=weapon_slash
+param=stabattack_anim,seq_15072
+param=slashattack_anim,seq_15071
+param=defend_anim,seq_15074
 
 // 19781
 [vkq3_black_platebody]
@@ -335788,6 +336481,12 @@ param=crushattack,-2
 param=slashdefence,1
 param=strengthbonus,70
 param=attackrate,4
+// STAND-IN: the dragon scimitar's swings. Its stance (bas_1582) is the same seqs, 15069-15077; no recording found shows
+// Korasi's sword in a normal attack.
+category=weapon_slash
+param=stabattack_anim,seq_15072
+param=slashattack_anim,seq_15071
+param=defend_anim,seq_15074
 
 // 19785
 [vkq3_reward_torso_black]
