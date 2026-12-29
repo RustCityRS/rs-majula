@@ -2,6 +2,8 @@
 // In Sophanem he is the multi npc ics_little_hipriest_town, whose own trigger runs: it is in
 // quest_contact/scripts/contact_priest.rs2 and comes here while this quest is under way.
 [opnpc1,high_priest_1986] @ics_hipriest_talk;
+// In the pyramid the map spawns the multi npc, whose own trigger runs.
+[opnpc1,ics_little_hipriest] @ics_hipriest_talk;
 
 [label,ics_hipriest_talk]
 if (%ics_little_var < ^ics_have_token) {

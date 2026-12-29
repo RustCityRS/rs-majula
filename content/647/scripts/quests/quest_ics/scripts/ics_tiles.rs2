@@ -54,6 +54,9 @@ if (%ics_tilechecker = 33554431) {
         ~chatplayer("<p,confused>What in the name of Guthix is going on? Was I just dreaming there?");
     } else {
         mes("The last tile turns gold and the way opens.");
+        if (%ics_little_var = ^ics_flashback2_done) {
+            p_telejump(0_51_143_16_47);
+        }
     }
 }
 

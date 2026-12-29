@@ -24,40 +24,51 @@ if (%ics_little_var = ^ics_sophanem) {
     ~ics_tile_open;
     return;
 }
-if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
-    ~ics_tile_open;
-    return;
-}
-if (%ics_little_var >= ^ics_priest_told & ~ics_has_any_cat = false) {
-    mes("The door is firmly shut. Perhaps a cat could open it.");
+// From the High Priest's word on, a cat opens the door into the burial chamber (l51_143: the ladder end).
+if (%ics_little_var >= ^ics_priest_told & %ics_little_var ! ^ics_complete) {
+    if (~ics_has_any_cat = false) {
+        mes("The door is firmly shut. Perhaps a cat could open it.");
+        return;
+    }
+    mes("The door of the temple opens and you step through.");
+    p_telejump(0_51_143_13_21);
     return;
 }
 mes("The door is firmly shut.");
 
 // The pit in the burial chamber: jump across; stage decides the flashback
 [oploc2,ics_little_pit_to]
-if (%ics_little_var = ^ics_priest_told | %ics_little_var = ^ics_flashback2_active) {
-    // Flashback 2: the liver jar is taken and its guardian (Het, from the jar's lid) attacks. Only the liver jar is given by the Wanderer.
+if (%ics_little_var = ^ics_priest_told) {
+    // Flashback 2. Only the liver jar is given by the Wanderer.
     mes("You can feel the flashback coming on as you reach for the jar.");
     if (inv_total(inv, ics_little_canopic_jar_liver) > 0) {
         inv_del(inv, ics_little_canopic_jar_liver, 1);
     }
     %ics_little_var = ^ics_flashback2_active;
-    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
-    npc_setmode(opplayer2);
-    return;
 } else if (%ics_little_var = ^ics_have_symbol) {
     mes("You can feel the now familiar feeling of a flashback coming on again.");
     ~chatplayer("<p,neutral>I must hide the mistress's symbol somewhere in the ceremonial room so that she can enter the pyramid whenever she pleases.");
     inv_add(inv, ics_little_unholy_symbol, 1);
     %ics_little_var = ^ics_flashback3_active;
+} else if (%ics_little_var = ^ics_flashback3_active & inv_total(inv, ics_little_unholy_symbol) = 0) {
+    inv_add(inv, ics_little_unholy_symbol, 1);
+}
+// Over the pit's three rows (l51_143 z 42 to 44), north or south.
+if (coordz(coord) < coordz(0_51_143_27_43)) {
+    p_telejump(movecoord(loc_coord, 0, 0, calc(coordz(0_51_143_27_45) - coordz(loc_coord))));
+} else {
+    p_telejump(movecoord(loc_coord, 0, 0, calc(coordz(0_51_143_27_41) - coordz(loc_coord))));
+}
+
+// Taking the jar in flashback 2 wakes its guardian, Het.
+[oploc1,ics_little_pot_liver]
+if (%ics_little_var = ^ics_flashback2_active) {
+    mes("You can feel the flashback coming on as you reach for the jar.");
+    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
+    npc_setmode(opplayer2);
     return;
 }
-if (coordx(coord) < 33) {
-    p_telejump(movecoord(coord, 8, 0, 0));
-} else {
-    p_telejump(movecoord(coord, -8, 0, 0));
-}
+mes("Nothing interesting happens.");
 
 [ai_queue3,ics_little_het]
 gosub(npc_death);
@@ -65,6 +76,8 @@ if (npc_findhero = ^true & %ics_little_var = ^ics_flashback2_active) {
     inv_add(inv, ics_little_canopic_jar_liver, 1);
     ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
     %ics_little_var = ^ics_flashback2_done;
+    // Back outside the west chamber: this port's tile.
+    p_telejump(0_51_143_16_48);
 }
 
 // Flashback 3: hide the unholy symbol in a sarcophagus
@@ -79,8 +92,13 @@ if (%ics_little_var = ^ics_flashback3_active & last_useitem = ics_little_unholy_
 }
 mes("Nothing interesting happens.");
 
-// Returning the jar: use it on the ceremonial table (the wiki says "drop the jar where you found it")
-[oplocu,ics_ceremtable]
+// Returning the jar: use it where it was taken from (the wiki says "drop the jar where you found it")
+// or on the ceremonial table.
+[oplocu,ics_ceremtable] @ics_return_jar;
+
+[oplocu,ics_little_pot_liver] @ics_return_jar;
+
+[label,ics_return_jar]
 if (%ics_little_var = ^ics_flashback2_done & last_useitem = ics_little_canopic_jar_liver) {
     inv_del(inv, ics_little_canopic_jar_liver, 1);
     %ics_liverpot_vis = 0;
@@ -128,11 +146,39 @@ p_delay(2);
 ~mesbox("Icthlarin: Arise, spirit of Klenter, protect your soul.");
 mes("You despairingly reach for the ladder before your vision fades out.");
 p_telejump(0_51_143_36_43);
+%ics_little_priestvis = 0;
 %ics_little_var = ^ics_back_in_chamber;
 
+// The two chamber doors (north walls of z 47): west holds the jar, east the ceremony.
 [oploc1,icthalarins_ancient_temple_door]
-if (%ics_little_var = ^ics_flashback3_done) {
+if (coordz(coord) <= coordz(loc_coord)) {
+    // From inside it always opens.
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+    return;
+}
+if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
+    if (%ics_little_var = ^ics_flashback2_active) {
+        p_telejump(loc_coord);
+        return;
+    }
+    if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
+        ~ics_tile_open;
+        return;
+    }
+} else if (%ics_little_var = ^ics_flashback3_active | %ics_little_var = ^ics_priest_dead) {
+    p_telejump(loc_coord);
+    return;
+} else if (%ics_little_var = ^ics_flashback3_done) {
+    p_telejump(loc_coord);
+    p_delay(1);
     @ics_ceremony;
+} else if (%ics_little_var = ^ics_priest_fight) {
+    p_telejump(loc_coord);
+    if (npc_find(coord, ics_little_possessedpriest, 10, 0) = false) {
+        npc_add(movecoord(coord, 1, 0, 0), ics_little_possessedpriest, 500);
+        npc_setmode(opplayer2);
+    }
+    return;
 }
 mes("The door is firmly shut.");
 
