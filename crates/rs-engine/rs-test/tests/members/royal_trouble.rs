@@ -330,6 +330,14 @@ fn the_quest_plays_from_start_to_reward() {
             let bit0 = player.vars.get(1240).as_int() & 1;
             player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
         }
+        // Wielding works the combat varps out from the new levels, as the client does it.
+        let scimitar = id(engine, "obj", "rune_scimitar");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.invs.get_mut(&inv).expect("backpack").set(27, scimitar, 1);
+        client.if_button(2, BACKPACK, 27, scimitar);
+        engine.tick();
+        client.packets();
         let c = &mut client;
 
         // The start, the heirs and the citizens.
@@ -431,7 +439,7 @@ fn the_quest_plays_from_start_to_reward() {
             fell = Some((p.y(), p.x(), p.z()));
             snake_life = n.npc.stats.levels[NpcStat::Hitpoints as usize];
             if tick % 20 == 0 {
-                // Stands in for food: unarmed, the fight outlasts one bar of life points.
+                // Stands in for food: the fight can outlast one bar of life points.
                 let player = engine.harness_player_mut(client.pid).unwrap();
                 let bit0 = player.vars.get(1240).as_int() & 1;
                 player.vars.set(1240, VarValue::Int((990 << 1) | bit0));
