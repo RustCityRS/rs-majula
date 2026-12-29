@@ -9,8 +9,8 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::names::{BACKPACK, com};
-use rs_test::runner;
-use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::{runner, server};
+use rs_test::talk::{Conversation, converse, converse_to, settexts, talk_to};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -122,8 +122,7 @@ fn jorral_starts_the_quest_and_names_the_three_helpers() {
                 "Tell me more.",
                 "Ok, I'll",
                 "A trader in Ardougne",
-                "A ghost in Port Phasmatys",
-                "A warrior in Rellekka",
+                "Got to go",
             ],
         );
         says(
@@ -134,8 +133,6 @@ fn jorral_starts_the_quest_and_names_the_three_helpers() {
                 "If all goes well, I hope to be able to turn it into a museum",
                 "Oh, thank you so much, you really are my saviour!",
                 "There is a silver trader in East Ardougne called Erin",
-                "It's Droalak.",
-                "in Rellekka is a warrior called Dron",
             ],
         );
         assert_eq!(prog(engine, &client), STARTED);
@@ -182,12 +179,23 @@ fn jorral_hub_while_the_quest_runs() {
             &mut client,
             &[
                 "What do I need to do now?",
-                "A trader in Ardougne",
                 "A ghost in Port Phasmatys",
-                "A warrior in Rellekka",
+                "Got to go",
             ],
         );
-        says(&t, &["There is a silver trader in East Ardougne called Erin"]);
+        says(&t, &["It's Droalak."]);
+
+        let mut client = login(engine, "mh_hub4", true, STARTED);
+        let t = talk_jorral(
+            engine,
+            &mut client,
+            &[
+                "What do I need to do now?",
+                "A warrior in Rellekka",
+                "Got to go",
+            ],
+        );
+        says(&t, &["in Rellekka is a warrior called Dron"]);
 
         let mut client = login(engine, "mh_hub3", true, STARTED);
         let t = talk_jorral(engine, &mut client, &["Got to go"]);
@@ -835,6 +843,8 @@ fn king_lathas_reads_the_letter_and_replies() {
                 "Take this letter back to him with my kind regards.",
             ],
         );
+        // youtube.com/watch?v=aki67Pfh42A 4:55-4:59.
+        assert!(t.messages.iter().any(|m| m == "The King reads the letter."), "{:?}", t.messages);
         assert_eq!(trader(engine, &client), TRADER_REPLY);
         assert_eq!(held(engine, &client, "makinghistory_letter1"), 0);
         assert_eq!(held(engine, &client, "makinghistory_letter2"), 1);
@@ -966,6 +976,10 @@ fn the_museum_can_be_studied() {
         ] {
             let t = study(engine, &mut client, "makinghistory_bookcase_multiloc", bookcase, 3345, &[book]);
             says(&t, &[line]);
+            if book == "The Mysterious Adventurer." {
+                // youtube.com/watch?v=Zx3kY_imHmk 15:12: "'Book Of Cogs', He has talked".
+                says(&t, &["', He has talked"]);
+            }
         }
         for (loc, at, from, line) in [
             ("makinghistory_shield_display_multiloc", (2437, 0, 3344), 3345, "a giant shield"),
@@ -1010,6 +1024,96 @@ fn the_journal_shows_only_recorded_lines() {
         ] {
             assert!(text.contains(line), "{line:?}: {text}");
         }
+        no_errors(engine);
+    });
+}
+
+/// "Viewing the outpost": five captions, each in its own box.
+#[test]
+fn the_outpost_view_shows_one_caption_at_a_time() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_view", true, 0);
+        let want = id(engine, "npc", "makinghistory_jorral");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("Jorral is spawned");
+        tele(engine, &mut client, 2437, 3346);
+        talk_to(&mut client, nid);
+        let caption = "With many occupants over the years,";
+        let t = converse_to(engine, &mut client, &["Tell me more."], Some(caption), 400);
+        assert!(t.said(caption), "{:?}", t.texts);
+        assert!(!t.said("the building has seen much action."), "{:?}", t.texts);
+        // The side tabs are blank for the view (youtube.com/watch?v=h7wyhX7dVyY).
+        let tab = com("toplevel:side0") as i32;
+        assert!(server::closes(&t.packets).contains(&tab), "the side tabs are shut");
+        let t = converse(engine, &mut client, &["Ok, I'll", "A trader in Ardougne", "Got to go"], 400);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        says(
+            &t,
+            &[
+                "the building has seen much action.",
+                "It started life as an outpost.",
+                "Its sole purpose: to see incoming armies",
+                "before they saw the city of Ardougne.",
+                "If all goes well",
+            ],
+        );
+        assert!(
+            server::subs(&t.packets).iter().any(|&(_, parent)| parent == tab),
+            "the side tabs are back"
+        );
+        assert_eq!(prog(engine, &client), STARTED);
+        no_errors(engine);
+    });
+}
+
+/// Drozal's journal pages as the 2011 book shows them: six spreads, eleven lines a page.
+#[test]
+fn drozals_journal_turns_its_six_spreads() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "mh_pages", true, STARTED | (TRADER_JOURNAL << 3));
+        give(engine, &client, 0, "makinghistory_journal");
+        op_held1(engine, &mut client, "makinghistory_journal", 0);
+        let mut spreads = Vec::new();
+        for spread in 0..6 {
+            if spread > 0 {
+                client.resume_pausebutton(com("book_small:right_arrow"), 0xFFFF);
+            }
+            engine.tick();
+            let texts: Vec<String> = settexts(&client.packets()).into_iter().map(|(_, t)| t).collect();
+            spreads.push(texts);
+        }
+        let has = |spread: usize, line: &str| {
+            assert!(
+                spreads[spread].iter().any(|t| t == line),
+                "spread {spread} has {line:?}: {:?}",
+                spreads[spread]
+            )
+        };
+        has(0, "---1st Bennath");
+        has(0, "My life is full of changes");
+        has(0, "ultimate power and");
+        has(0, "I can hardly wait!");
+        has(1, "---15th Bennath");
+        has(1, "---20th Bennath");
+        has(2, "stealthily setting fire to");
+        has(2, "---32nd Bennath");
+        has(3, "could invent.");
+        has(3, "---20th Raktuber");
+        has(4, "such an attack.");
+        has(4, "---28th Raktuber");
+        has(5, "threat though.");
+        client.resume_pausebutton(com("book_small:left_arrow"), 0xFFFF);
+        engine.tick();
+        let back = settexts(&client.packets());
+        assert!(back.iter().any(|(_, t)| t == "---28th Raktuber"), "{back:?}");
         no_errors(engine);
     });
 }
