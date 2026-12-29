@@ -144,7 +144,7 @@ fn a_dialled_code_is_travelled_and_logged() {
         dial(engine, &mut client, AIR);
         assert_eq!(at(engine, &client), (AIR_RING.1, AIR_RING.2));
         let p = engine.harness_player(client.pid).unwrap();
-        assert!(matches!(p.vars.get(2177), VarValue::Int(4)), "AIR is bit 2");
+        assert!(matches!(p.vars.get(2074), VarValue::Int(4)), "AIR is bit 2");
 
         // DJQ leads nowhere, and CIP needs the Fremennik Trials.
         for code in [DJQ, CIP] {
@@ -152,7 +152,7 @@ fn a_dialled_code_is_travelled_and_logged() {
             assert_eq!(at(engine, &client), NEAR_MAIN);
         }
         let p = engine.harness_player(client.pid).unwrap();
-        assert!(matches!(p.vars.get(2177), VarValue::Int(4)));
+        assert!(matches!(p.vars.get(2074), VarValue::Int(4)));
     });
 }
 
