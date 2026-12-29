@@ -540,3 +540,273 @@ fn the_three_drinking_buddies_give_seeds_two_to_four() {
         says(&t, &["Not yet, no. I need to grow my seeds into hops first."]);
     });
 }
+
+// Part 3: the hop patch, Rind's letter, the vat and the long story. Stage values 40 (planted), 50
+// (hops picked), 60 (stout poured) and 70 (story heard) are content's own.
+
+const BACKPACK: i32 = 149 << 16;
+const PATCH: (u16, u16) = (2853, 10203);
+const RIND: (u16, u16) = (2854, 10195);
+const ELSTAN: (u16, u16) = (3053, 3308);
+const VAT: (u16, u16) = (2917, 10194);
+const BARREL: (u16, u16) = (2917, 10193);
+const VALVE: (u16, u16) = (2918, 10193);
+const BLANDEBIR: (u16, u16) = (2915, 10194);
+const GARDENER: &str = "dwarf_city_gardener_dwarf";
+
+fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
+    let o = engine.cache.objs.get_by_debugname(name).unwrap().id;
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player(client.pid).unwrap();
+    let inv = player.invs.get(&inv).unwrap();
+    (0..28)
+        .find(|&s| inv.has_at(s, o))
+        .unwrap_or_else(|| panic!("{name} is held"))
+}
+
+/// Puts the player on a free tile of `level` near a loc.
+fn stand_near(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
+    let (sx, sz) = [(-1i16, 0i16), (0, -1), (0, 1), (1, 0), (-2, 0), (0, -2), (0, 2), (2, 0)]
+        .into_iter()
+        .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
+        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
+        .unwrap_or_else(|| panic!("a free tile near {x}, {z}"));
+    engine.harness_telejump(client.pid, sx, level, sz);
+    settle(engine, client, 3);
+}
+
+/// What the player is told over `ticks`.
+fn watch(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Conversation {
+    let mut t = Conversation::default();
+    for _ in 0..ticks {
+        engine.tick();
+        let packets = client.packets();
+        t.texts
+            .extend(settexts(&packets).into_iter().map(|(_, text)| text));
+        t.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    t
+}
+
+fn loc_id(engine: &Engine, loc: &str) -> i32 {
+    engine.cache.locs.get_by_debugname(loc).unwrap().id as i32
+}
+
+fn use_on(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let obj = engine.cache.objs.get_by_debugname(obj).unwrap().id;
+    let loc = loc_id(engine, loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt2(obj as i32)
+        .p2_alt2(slot as i32)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(loc);
+    client.send(ClientProt::OpLocT, &p.finish());
+    watch(engine, client, 12)
+}
+
+fn operate(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    (x, z): (u16, u16),
+) -> Conversation {
+    let loc = loc_id(engine, loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32).p2_alt1(loc).p1(0).p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    watch(engine, client, 12)
+}
+
+fn main_var(stage: i32, farming: i32, task: i32) -> i32 {
+    stage | farming << 8 | task << 20
+}
+
+fn farming(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "forget_main_var") >> 8 & 0xF
+}
+
+/// Winds a saved clock reading back, as if `minutes` had passed.
+fn pass(engine: &mut Engine, client: &HarnessClient, stamp: &str, minutes: i32) {
+    let then = var(engine, client, stamp);
+    set_var(engine, client, stamp, then - minutes);
+}
+
+#[test]
+fn rind_lets_the_hops_be_planted_and_they_grow() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let varp = engine.cache.varps.get_by_debugname("farming_varp_9").unwrap();
+        assert_eq!(varp.scope, VarPlayerScope::Perm, "the vat is saved");
+        let mut client = login(engine, "ft_patch", 30, PATCH);
+        give(engine, &client, 0, "rake", 1);
+        give(engine, &client, 1, "dibber", 1);
+        give(engine, &client, 2, "kelda_hop_seed", 4);
+        let patch = "farming_hops_patch_keldagrim";
+        stand_near(engine, &mut client, PATCH, 0);
+        let t = use_on(engine, &mut client, "kelda_hop_seed", patch, PATCH);
+        says(&t, &["I'd better ask the gardener for permission to use this patch first."]);
+        converse(engine, &mut client, &[], 20);
+        stand(engine, &mut client, RIND);
+        let t = talk(engine, &mut client, GARDENER, &[]);
+        says(&t, &["There is a patch in the palace garden"]);
+        stand_near(engine, &mut client, PATCH, 0);
+        for _ in 0..3 {
+            use_on(engine, &mut client, "rake", patch, PATCH);
+        }
+        assert_eq!(farming(engine, &client), 3);
+        use_on(engine, &mut client, "kelda_hop_seed", patch, PATCH);
+        assert_eq!(farming(engine, &client), 4);
+        assert_eq!(total(engine, &client, "kelda_hop_seed"), 0);
+        assert_eq!(stage(engine, &client), 40);
+        stand(engine, &mut client, DRUNK);
+        let t = talk(engine, &mut client, DWARF, &[RED_AXE]);
+        says(&t, &["Not yet, but I've planted the seeds."]);
+        pass(engine, &client, "forget_hop_planted", 20);
+        let t = watch(engine, &mut client, 60);
+        says(&t, &["Perhaps I should take a look and see if my Kelda hops have grown..."]);
+        assert_eq!(farming(engine, &client), 8);
+        stand_near(engine, &mut client, PATCH, 0);
+        operate(engine, &mut client, patch, PATCH);
+        assert_eq!(total(engine, &client, "kelda_hops"), 1);
+        assert_eq!(stage(engine, &client), 50);
+        stand(engine, &mut client, RIND);
+        let t = talk(engine, &mut client, GARDENER, &[]);
+        says(&t, &["You will have to bring your hops to a brewery."]);
+    });
+}
+
+#[test]
+fn rinds_letter_earns_two_marrentill_seeds() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_letter", main_var(40, 4, 1), RIND);
+        set_var(engine, &client, "forget_hop_planted", i32::MAX / 2);
+        let t = talk(
+            engine,
+            &mut client,
+            GARDENER,
+            &["Alright, I'll deliver that letter for you."],
+        );
+        says(&t, &["he lives just south of Falador."]);
+        assert_eq!(total(engine, &client, "forget_gardener_letter"), 1);
+        stand(engine, &mut client, ELSTAN);
+        let t = talk(engine, &mut client, "elstan", &[]);
+        says(&t, &["Ah, you mean Rind?", "I look forward to the next conference."]);
+        assert_eq!(total(engine, &client, "forget_gardener_letter"), 0);
+        stand(engine, &mut client, RIND);
+        let t = talk(engine, &mut client, GARDENER, &[]);
+        says(&t, &["Here, have these two seeds as a reward."]);
+        assert_eq!(total(engine, &client, "marrentill_seed"), 2);
+        let t = talk(engine, &mut client, GARDENER, &[]);
+        says(&t, &["How are you getting along"]);
+        assert_eq!(total(engine, &client, "marrentill_seed"), 2);
+    });
+}
+
+#[test]
+fn the_vat_brews_the_stout_and_the_dwarf_tells_his_tale() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_vat", main_var(50, 3, 1), DRUNK);
+        set_var(engine, &client, "farming_varp_9", 0);
+        for (slot, name) in [
+            "bucket_water",
+            "bucket_water",
+            "barley_malt",
+            "barley_malt",
+            "kelda_hops",
+            "ale_yeast",
+            "beer_glass",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            give(engine, &client, slot as u16, name, 1);
+        }
+        stand_near(engine, &mut client, VAT, 1);
+        let vat = "loc_7494";
+        for (obj, line) in [
+            ("bucket_water", "You add some water to the vat."),
+            ("barley_malt", "You add some barley malt to the vat."),
+            ("kelda_hops", "You add some Kelda hops to the vat."),
+            ("ale_yeast", "You add a pot of ale yeast to the vat."),
+        ] {
+            let t = use_on(engine, &mut client, obj, vat, VAT);
+            says(&t, &[line]);
+        }
+        assert_eq!(total(engine, &client, "bucket_empty"), 2);
+        assert_eq!(total(engine, &client, "pot_empty"), 1);
+        assert_eq!(var(engine, &client, "farming_varp_9") & 0xFF, 69);
+        pass(engine, &client, "forget_vat_started", 5);
+        let t = watch(engine, &mut client, 60);
+        says(&t, &["Perhaps I should have a look and see if my Kelda Stout has brewed..."]);
+        assert_eq!(var(engine, &client, "farming_varp_9") & 0xFF, 71);
+        stand_near(engine, &mut client, VALVE, 1);
+        let t = operate(engine, &mut client, "vat_valve_1", VALVE);
+        says(&t, &["You turn the valve.", "The barrel now contains 1 pint of Kelda Stout."]);
+        stand_near(engine, &mut client, BARREL, 1);
+        let t = use_on(engine, &mut client, "beer_glass", "loc_7431", BARREL);
+        says(&t, &["You pour a glass of Kelda stout.", "The barrel is now empty."]);
+        assert_eq!(total(engine, &client, "kelda_stout"), 1);
+        assert_eq!(var(engine, &client, "farming_varp_9"), 0);
+        assert_eq!(stage(engine, &client), 60);
+        stand(engine, &mut client, DRUNK);
+        let mut t = talk(engine, &mut client, DWARF, &[RED_AXE]);
+        for _ in 0..4 {
+            let more = converse(engine, &mut client, &[], 100);
+            t.texts.extend(more.texts);
+        }
+        says(
+            &t,
+            &[
+                "Now there'sh a good human, gimme that!",
+                "...pink dragons...",
+                "I just want to smash up shome shtuff now.",
+            ],
+        );
+        assert_eq!(total(engine, &client, "kelda_stout"), 0);
+        assert_eq!(stage(engine, &client), 70);
+        let t = talk(engine, &mut client, DWARF, &[RED_AXE]);
+        says(&t, &["I don't know anyshing about the Red Kebabs."]);
+        stand(engine, &mut client, VELDABAN);
+        let t = talk(engine, &mut client, LEADER, &[]);
+        says(&t, &["I think I'm on to something!", "Please go and check it out!"]);
+    });
+}
+
+#[test]
+fn blandebir_fills_a_pot_and_the_barmaid_replaces_a_lost_stout() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "ft_yeast", 60, BARMAID);
+        let t = talk(engine, &mut client, "dwarf_city_barmaid_poor", &["I'd like a Kelda stout please."]);
+        says(&t, &["I found a little left over Kelda stout"]);
+        assert_eq!(total(engine, &client, "kelda_stout"), 1);
+        give(engine, &client, 1, "pot_empty", 1);
+        give(engine, &client, 2, "coins", 30);
+        stand_near(engine, &mut client, BLANDEBIR, 1);
+        let t = talk(
+            engine,
+            &mut client,
+            "blandebir",
+            &["Can you sell me any ale yeast?", "Fill your pot", "Nothing, thanks!"],
+        );
+        says(&t, &["I'll want 25 coins for each pot of yeast."]);
+        assert_eq!(total(engine, &client, "ale_yeast"), 1);
+        assert_eq!(total(engine, &client, "coins"), 5);
+    });
+}
