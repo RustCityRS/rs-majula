@@ -1,0 +1,55 @@
+// Buyers and Cellars (cache 786's thigui), the first of the Thieves' Guild quests. Sources:
+//   S = rs-majula-spec 647/quests/thigui.toml: the 2011 wiki, Buyers and Cellars (revid 524112,
+//       2011-04-18): the steps and the rewards.
+//   T = the RuneScape Wiki's transcript of the quest (Transcript:Buyers_and_Cellars, oldid
+//       36077417, 8 June 2023, via the Wayback Machine 2025-09-17): the lines. It is later than
+//       2011, so its flyer start (the Man and the dodgy flyer) is not built; the 2011 wiki starts
+//       with Darren.
+//   Recordings of the quest, which confirm the lines and boxes of T that are used here:
+//   V1 = youtube.com/watch?v=mSrhmLx9h4Y (3 May 2010), V2 = youtube.com/watch?v=vjhfsnwEQf4
+//   (27 June 2011), V3 = youtube.com/watch?v=1_61Z4FK-OU (11 May 2010), V4 =
+//   youtube.com/watch?v=NSTCmtfKoG0 (15 May 2010), V5 = youtube.com/watch?v=0g-cHqgDvk0 (18
+//   August 2010), V6 = youtube.com/watch?v=qSVyMt5QCEY (9 December 2010), V7 =
+//   youtube.com/watch?v=TKfYuXC_6sU (8 August 2010), V8 = youtube.com/watch?v=ifhcHmoM400 (28
+//   April 2010).
+//   KB = web.archive.org/web/20111109031540/http://www.runescape.com/kbase/guid/sym_buyers_and_cellars_members_a_m
+//   NEWS = rs.runescape.com/news/2887-buyers-and-cellars-and-thieves-guild
+//   W = runescape.wiki revisions up to 23 May 2011 (one source).
+//   C = cache 786: quest config 174, varpbits thigui_quest, thigui_humble, thigui_firefire,
+//       thigui_chaliceheld and thigui_beingtrained, npcs 11269-11299, objs 18645-18648.
+// STAND-IN: the chathead expressions are not sourced; each is chosen by the line's tone.
+// The quest's files: thigui_darren.rs2, thigui_robin.rs2, thigui_urhney.rs2, thigui_world.rs2
+// (the dummy, the case, the trapdoor, the pamphlet) and thigui_journal.rs2.
+
+[proc,thigui_set_humble](int $stage)
+%thigui_humble = $stage;
+~send_quest_progress(^questlist_thigui, %thigui_humble, ^thigui_humble_done);
+
+// Whether the quest is under way.
+[proc,thigui_in_progress]()(boolean)
+if (%thigui_quest = ^thigui_started) {
+    return(true);
+}
+return(false);
+
+[queue,thigui_quest_complete]
+%thigui_quest = ^thigui_complete;
+%thigui_chaliceheld = 0;
+~thigui_set_humble(^thigui_humble_done);
+inv_add(inv, thigui_pamphlet, 3);
+session_log(^log_adventure, "Quest complete: Buyers and Cellars");
+// W only: the adventurer's log line.
+session_log(^log_adventure, "With stealth and misdirection I secured the funds to get the Thieves' Guild of Lumbridge up and running.");
+// The scroll's item and reward lines are the recordings'.
+// STAND-IN: the scroll item's zoom is not measured; 200.
+~send_quest_complete2(^questlist_thigui, thigui_chalice, 200, ^thigui_questpoints, "You have completed Buyers and Cellars!", "Thieves' Guild literature|Access to the expanded|Thieves' Guild and ability to|collect Hanky Points");
+
+// The screen fades to and from black around the move (recordings).
+// STAND-IN: the ticks of each part are not measured; 2 and 1, near V3's 1.25 to 1.5 seconds.
+[proc,thigui_fade_to](coord $coord)
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($coord);
+if_openoverlay(fade_from_black);
+p_delay(1);
+if_openoverlay(null);

@@ -26,6 +26,7 @@ if ($random < 32) {       // The least common music that plays when completing a
     ~music_jingle("quest complete 1");
 }
 ~update_questpoints;
+~task_lumbridge_quest_points;
 // Send Quest Scroll: the quest's own points first among the rewards, the rest
 // below it, and the total (277's "Quest Points:", com7), as every 2011 scroll
 // found shows (Doric's, Cook's, Imp Catcher's, ...; void-634's Cook.kt too).
@@ -90,11 +91,20 @@ def_int $questpoints = 0;
 if (%tutorial >= 1000) {
     $questpoints = add($questpoints, 1);
 }
+if (%devious_main = ^devious_complete) {
+    $questpoints = add($questpoints, ^devious_questpoints);
+}
 if (%runemysteries = ^runemysteries_complete) {
     $questpoints = add($questpoints, ^runemysteries_questpoints); 
 }
 if (%doricquest = ^doric_complete) {
     $questpoints = add($questpoints, ^doric_questpoints); 
+}
+if (%varplayerbit_6178 = ^rag_complete) {
+    $questpoints = add($questpoints, ^rag_questpoints);
+}
+if (%smki = ^smoking_complete) {
+    $questpoints = add($questpoints, ^smoking_questpoints);
 }
 if (%cookquest = ^cook_complete) {
     $questpoints = add($questpoints, ^cook_questpoints); 
@@ -135,11 +145,17 @@ if (%sheep = ^sheep_complete) {
 if (%fluffs = ^fluffs_complete) {
     $questpoints = add($questpoints, ^fluffs_questpoints); 
 }
+if (%twocats_quest = ^twocats_complete) {
+    $questpoints = add($questpoints, ^twocats_questpoints);
+}
 if (%demonslayer_main = ^demon_complete) {
     $questpoints = add($questpoints, ^demon_questpoints); 
 }
 if (%princequest = ^prince_complete) {
     $questpoints = add($questpoints, ^prince_questpoints); 
+}
+if (%contact = ^contact_complete) {
+    $questpoints = add($questpoints, ^contact_questpoints);
 }
 if (%spy = ^blackknight_complete) {
     $questpoints = add($questpoints, ^blackknight_questpoints); 
@@ -186,6 +202,9 @@ if (%arthur = ^arthur_complete) {
 if (%treequest = ^tree_complete) {
     $questpoints = add($questpoints, ^tree_questpoints); 
 }
+if (%pog_main = ^pog_complete) {
+    $questpoints = add($questpoints, ^pog_questpoints);
+}
 if (%waterfall_quest = ^waterfall_complete) {
     $questpoints = add($questpoints, ^waterfall_questpoints); 
 }
@@ -198,8 +217,17 @@ if (%ballquest = ^ball_complete) {
 if (%murderquest = ^murder_complete) {
     $questpoints = add($questpoints, ^murder_questpoints); 
 }
+if (%varplayer_655 = ^cabinfever_complete) {
+    $questpoints = add($questpoints, ^cabinfever_questpoints);
+}
 if (%hazeelcultquest = ^hazeelcult_complete) {
     $questpoints = add($questpoints, ^hazeelcult_questpoints); 
+}
+if (%elidquest = ^elid_complete) {
+    $questpoints = add($questpoints, ^elid_questpoints);
+}
+if (%soulbane_prog = ^souls_bane_complete) {
+    $questpoints = add($questpoints, ^souls_bane_questpoints);
 }
 if (%heroquest = ^hero_complete) {
     $questpoints = add($questpoints, ^hero_questpoints); 
@@ -255,6 +283,12 @@ if (%legendsquest = ^legends_complete) {
 if (testbit(%elemental_workshop_bits, ^elemental_workshop_complete) = ^true) {
     $questpoints = add($questpoints, ^elemental_workshop_questpoints); 
 }
+if (%anma_main = ^anma_complete) {
+    $questpoints = add($questpoints, ^anma_questpoints);
+}
+if (%elemental_quest_2_main = ^quest_94_complete) {
+    $questpoints = add($questpoints, ^quest_94_questpoints);
+}
 if (%priestperil >= ^priestperil_complete) {
     $questpoints = add($questpoints, ^priestperil_questpoints); 
 }
@@ -288,14 +322,146 @@ if (%eadgar_quest = ^eadgar_complete) {
 if (%troll_love = ^troll_love_complete) {
     $questpoints = add($questpoints, ^troll_love_questpoints);
 }
+if (%royal_quest = ^royal_complete) {
+    $questpoints = add($questpoints, ^royal_questpoints);
+}
 if (%mm_main >= ^mm_complete) {
     $questpoints = add($questpoints, ^mm_questpoints); 
+}
+if (%eyeglo_quest = ^eyeglo_complete) {
+    $questpoints = add($questpoints, ^eyeglo_questpoints);
+}
+if (%ra3_quest = ^forgiveness_complete) {
+    $questpoints = add($questpoints, ^forgiveness_questpoints);
 }
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
 }
 if (%garden_quest = ^garden_complete) {
     $questpoints = add($questpoints, ^garden_questpoints);
+}
+if (%lumbcat_quest = ^bloodpact_complete) {
+    $questpoints = add($questpoints, ^bloodpact_questpoints);
+}
+if (%phoenix_quest_var = ^pyre_complete) {
+    $questpoints = add($questpoints, ^pyre_questpoints);
+}
+if (%ics_little_var = ^ics_complete) {
+    $questpoints = add($questpoints, ^ics_questpoints);
+}
+if (%varplayerbit_6307 = ^furnseek_complete) {
+    $questpoints = add($questpoints, ^furnseek_questpoints);
+}
+if (%golem_a = ^golem_complete) {
+    $questpoints = add($questpoints, ^golem_questpoints);
+}
+if (%icemt_quest = ^perils_complete) {
+    $questpoints = add($questpoints, ^perils_questpoints);
+}
+if (%fairy_farmers_quest = ^fairytale1_complete) {
+    $questpoints = add($questpoints, ^fairytale1_questpoints);
+}
+if (%wanted_main = ^wanted_complete) {
+    $questpoints = add($questpoints, ^wanted_questpoints);
+}
+if (%peng_quest = ^cold_war_complete) {
+    $questpoints = add($questpoints, ^cold_war_questpoints);
+}
+if (%rum_deal_quest = ^rum_deal_complete) {
+    $questpoints = add($questpoints, ^rum_deal_questpoints);
+}
+if (%slice_quest = ^slice_complete) {
+    $questpoints = add($questpoints, ^slice_questpoints);
+}
+if (%firedup_quest = ^firedup_complete) {
+    $questpoints = add($questpoints, ^firedup_questpoints);
+}
+if (%dttd_main = ^dttd_complete) {
+    $questpoints = add($questpoints, ^dttd_questpoints);
+}
+if (%catcon_main = ^catapult_construction_complete) {
+    $questpoints = add($questpoints, ^catapult_construction_questpoints);
+}
+if (%hauntedmine = ^hauntedmine_complete) {
+    $questpoints = add($questpoints, ^hauntedmine_questpoints);
+}
+if (%zep_quest = ^zep_complete) {
+    $questpoints = add($questpoints, ^zep_questpoints);
+}
+if (%zep_quest = ^zep_complete) {
+    $questpoints = add($questpoints, ^zep_questpoints);
+}
+if (%golem_a = ^golem_complete) {
+    $questpoints = add($questpoints, ^golem_questpoints);
+}
+if (%roots_quest = ^roots_complete) {
+    $questpoints = add($questpoints, ^roots_questpoints);
+}
+if (%hundred_dwarf_quest = ^rfd_sub1_complete) {
+    $questpoints = add($questpoints, ^rfd_sub1_questpoints);
+}
+if (%hundred_main_quest_var >= ^rfd_sub0_complete) {
+    $questpoints = add($questpoints, ^rfd_sub0_questpoints);
+}
+if (%roots_quest = ^roots_complete) {
+    $questpoints = add($questpoints, ^roots_questpoints);
+}
+if (%fairy_farmers_quest = ^fairytale1_complete) {
+    $questpoints = add($questpoints, ^fairytale1_questpoints);
+}
+if (%vkq3_quest = ^vkq3_complete) {
+    $questpoints = add($questpoints, ^vkq3_questpoints);
+}
+if (%zogre = ^zogre_complete) {
+    $questpoints = add($questpoints, ^zogre_questpoints);
+}
+if (%mah4_main = ^senntisten_complete) {
+    $questpoints = add($questpoints, ^senntisten_questpoints);
+}
+if (%hundred_pirate_quest_var = ^rfd_pete_complete) {
+    $questpoints = add($questpoints, ^rfd_pete_questpoints);
+}
+if (%olaf_quest_var = ^olafq_complete) {
+    $questpoints = add($questpoints, ^olafq_questpoints);
+}
+if (%tog_juna_bowl >= ^tog_complete) {
+    $questpoints = add($questpoints, ^tog_questpoints);
+}
+if (%motwl_main = ^motwl_complete) {
+    $questpoints = add($questpoints, ^motwl_questpoints);
+}
+if (%eaglepeak_quest = ^eagles_peak_complete) {
+    $questpoints = add($questpoints, ^eagles_peak_questpoints);
+}
+if (%surok_quest = ^surok_complete) {
+    $questpoints = add($questpoints, ^surok_questpoints);
+}
+if (%ahoy_questvar = ^ahoy_complete) {
+    $questpoints = add($questpoints, ^ahoy_questpoints);
+}
+if (%swept_quest >= ^swept_complete) {
+    $questpoints = add($questpoints, ^swept_questpoints);
+}
+if (%fenk_quest = ^fenk_complete) {
+    $questpoints = add($questpoints, ^fenk_questpoints);
+}
+if (%lunar_quest_main = ^lunar_diplomacy_complete) {
+    $questpoints = add($questpoints, ^lunar_diplomacy_questpoints);
+}
+if (%handsand_quest = ^handsand_complete) {
+    $questpoints = add($questpoints, ^handsand_questpoints);
+}
+if (%grim_quest = ^grim_complete) {
+    $questpoints = add($questpoints, ^grim_questpoints);
+}
+if (%fris_quest >= ^fris_king_slain) {
+    $questpoints = add($questpoints, ^fris_questpoints);
+}
+if (%makinghistory_prog = ^making_history_complete) {
+    $questpoints = add($questpoints, ^making_history_questpoints);
+}
+if (%thigui_quest = ^thigui_complete) {
+    $questpoints = add($questpoints, ^thigui_questpoints);
 }
 return ($questpoints);
 

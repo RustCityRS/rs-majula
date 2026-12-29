@@ -136,3 +136,195 @@ fn unstable_foundations_progress_bits_are_saved() {
         }
     });
 }
+
+/// What a tool leprechaun holds is saved: the tools, the scarecrows and the
+/// Herblore Habitat's potions are taken from the backpack, so a store that
+/// was lost at logout lost the items.
+#[cfg(before_742)]
+#[cfg(since_647)]
+#[test]
+fn a_tool_leprechauns_stores_are_saved() {
+    runner::on_loaded_engine(|engine| {
+        let mut temp = Vec::new();
+        for name in [
+            "farming_tools_rake",
+            "farming_tools_dibber",
+            "farming_tools_spade",
+            "farming_tools_trowel",
+            "farming_tools_secateurs",
+            "farming_tools_fairysecateurs",
+            "farming_tools_wateringcan",
+            "farming_tools_buckets",
+            "farming_tools_compost",
+            "farming_tools_supercompost",
+            "varplayerbit_1778",
+            "varplayerbit_8399",
+            "varplayerbit_8400",
+            "varplayerbit_8401",
+            "varplayerbit_8402",
+            "varplayerbit_8403",
+            "varplayerbit_8404",
+        ] {
+            let bit = engine
+                .cache
+                .varpbits
+                .get_by_debugname(name)
+                .unwrap_or_else(|| panic!("{name} is not registered"));
+            let varp = engine
+                .cache
+                .varps
+                .get_by_id(TypeId::new(bit.basevar))
+                .unwrap();
+            if varp.scope != VarPlayerScope::Perm {
+                temp.push(name);
+            }
+        }
+        assert!(temp.is_empty(), "lost at logout: {temp:?}");
+    });
+}
+
+/// The quest varps 647's quest scripts write that 289 does not share: progress,
+/// permissions, once-only rewards and counts, all saved. Interface, cutscene,
+/// timer and session values are left temp and are not listed.
+#[cfg(before_742)]
+#[cfg(since_647)]
+#[test]
+fn quest_progress_varps_are_saved() {
+    const SAVED: [&str; 120] = [
+        "fenk_quest",
+        "fenk_flags",
+        "ahoy_varbits_1",
+        "onesmallfavourmulti",
+        "mdaughter_var",
+        "dwarfrock_main",
+        "main_feud_var",
+        "feud_var_multi",
+        "deserttreasuremain",
+        "ics_little_multi",
+        "main_ics_var",
+        "ics_little_multi_extra",
+        "tog_minigame",
+        "zombie_ogre",
+        "lost_tribe",
+        "quest_wanted",
+        "quest_wanted2",
+        "makinghistory",
+        "main_ratcatch_var",
+        "ratcatch_var_multi",
+        "elid_main",
+        "devious_base",
+        "handsand_transmit",
+        "enakh_quest_expositbits",
+        "enakh_varbits",
+        "varplayer_655",
+        "fever_cannon_var",
+        "fever_extra_var",
+        "fever_storage_var",
+        "fairytale_multi",
+        "varplayer_678",
+        "varplayer_679",
+        "hundred_dave",
+        "hundred_dwarf",
+        "varplayer_683",
+        "myreque_2_main_var",
+        "myreque2_multivar",
+        "soulbane",
+        "soulbane2",
+        "soulbane_unprotected",
+        "soulbane_unprotected2",
+        "rag_quest",
+        "varplayer_715",
+        "rag_bone_2",
+        "royal_questvarbits",
+        "royal_varbits",
+        "dttd_base",
+        "queencure_multi",
+        "lunar_quest",
+        "lunar_quest1",
+        "lunar_quest2",
+        "lunar_quest3",
+        "lunar_quest4",
+        "lunar_quest5",
+        "farming_varp_16",
+        "eyeglo_var1",
+        "eyeglo_var2",
+        "myreque_3_main_var",
+        "myreque3_multivar",
+        "quest_slug2",
+        "elemental_quest_2_bits",
+        "elemental_quest_2_bits_2",
+        "myarm_quest",
+        "tourtrap_qip_var",
+        "zep_var",
+        "eaglepeak",
+        "eaglepeak2",
+        "anma_base_1",
+        "contact_master",
+        "peng_var",
+        "peng_var2",
+        "fris_r1",
+        "fris_r2",
+        "surok_main",
+        "olaf_var",
+        "olaf_extra_var",
+        "olaf2_extra_var",
+        "slice_base",
+        "grim_main",
+        "grim_second",
+        "pog_var1",
+        "roots",
+        "scab_1",
+        "catcon_1",
+        "catcon_4",
+        "ken_var1",
+        "icemt_base",
+        "smki_1",
+        "rocko_var_1",
+        "rocko_var_2",
+        "rocko_harry_hand_varp",
+        "sum1_var1",
+        "firedup_1",
+        "firedup_2",
+        "firedup_6",
+        "zemo_base1",
+        "swept1",
+        "swept2",
+        "arena_var2",
+        "motwl_xmas08",
+        "phoenix_main_var",
+        "phoenix_dungeon_var",
+        "chosen_base",
+        "chosen_bits",
+        "mah1_perm1",
+        "mah1_perm2",
+        "mah3_base1",
+        "ra3_base",
+        "mah4_base1",
+        "mah4_base2",
+        "mah4_base3",
+        "mah4_base4",
+        "thigui_main",
+        "thigui_values",
+        "thigui_hanky",
+        "vkq1_varp1",
+        "vkq3_varp1",
+        "glo3_var1",
+        "lunarfm_main3",
+        "easter11_base",
+    ];
+    runner::on_loaded_engine(|engine| {
+        let temp: Vec<&str> = SAVED
+            .into_iter()
+            .filter(|name| {
+                engine
+                    .cache
+                    .varps
+                    .get_by_debugname(name)
+                    .unwrap_or_else(|| panic!("{name} is not registered"))
+                    .scope
+                    != VarPlayerScope::Perm
+            })
+            .collect();
+        assert!(temp.is_empty(), "a save would drop these: {temp:?}");
+    });
+}

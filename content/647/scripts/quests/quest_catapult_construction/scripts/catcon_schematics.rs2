@@ -1,0 +1,47 @@
+// The catapult schematics (catcon_catapult_plans), Read/click menu. T = Transcript: "Reading the
+// catapult schematics", the menu and the three messages.
+// No source found: the requirement levels (^catcon_construction_level, ^catcon_fletching_level), the
+// saw that counts (poh_saw, eyeglo_crystal_saw), the nails that count (mithril, adamant, rune), the
+// planks (plank_mahogany: the transcript says "mahogany planks" in the item note), and the
+// missing-requirement and already-have-parts messages.
+[opheld1,catcon_catapult_plans]
+def_int $option = ~p_choice3_header("Study the required planks.", 1, "Study the required nails.", 2, "Make the repair parts.", 3, "What would you like to do?");
+if ($option = 1) {
+    mes("It looks like you will need 10 planks to make the parts. It's unclear what type of wood these should be made from.");
+    return;
+}
+if ($option = 2) {
+    mes("It looks like you will need 90 nails to make the parts. It's unclear what type of metal these should be made from.");
+    return;
+}
+if (stat_base(construction) < ^catcon_construction_level | stat_base(fletching) < ^catcon_fletching_level) {
+    mes("You need level 44 Construction and level 42 Fletching to make the repair parts.");
+    return;
+}
+if (~catcon_has_wooden_parts = true) {
+    mes("You already have the wooden parts.");
+    return;
+}
+if (inv_total(inv, plank_mahogany) < ^catcon_planks) {
+    mes("You need 10 mahogany planks to make the repair parts.");
+    return;
+}
+def_namedobj $nails = nails_mithril;
+if (inv_total(inv, nails_rune) >= ^catcon_nails) {
+    $nails = nails_rune;
+} else if (inv_total(inv, nails_adamant) >= ^catcon_nails) {
+    $nails = nails_adamant;
+} else if (inv_total(inv, nails_mithril) < ^catcon_nails) {
+    mes("You need 90 nails of mithril or better to make the repair parts.");
+    return;
+}
+if (inv_total(inv, hammer) = 0 | inv_total(inv, knife) = 0 | (inv_total(inv, poh_saw) = 0 & inv_total(inv, eyeglo_crystal_saw) = 0)) {
+    mes("You need a hammer, a saw and a knife to make the repair parts.");
+    return;
+}
+// The parts replace the planks and the nails; a free-slot check is not needed: 10 planks go and
+// 10 parts come, nails free more.
+inv_del(inv, plank_mahogany, ^catcon_planks);
+inv_del(inv, $nails, ^catcon_nails);
+~catcon_give_wooden_parts;
+mes("You carefully make the wooden parts to repair the catapult.");

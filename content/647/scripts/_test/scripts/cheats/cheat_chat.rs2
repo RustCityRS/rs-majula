@@ -35,6 +35,15 @@ if (p_finduid(uid) = true) {
     @multi5_header("One", chat_picked_one, "Two", chat_picked_two, "Three", chat_picked_three, "Four", chat_picked_four, "Five", chat_picked_five, "Pick again");
 }
 
+// A choice, a wait with its box still up, then a box with one button.
+[debugproc,chat_choice_then_box]
+if (p_finduid(uid) = true) {
+    def_int $choice = ~p_choice2("One", 1, "Two", 2);
+    p_delay(1);
+    ~objbox(bronze_dagger, "You picked <tostring($choice)>.", 250, 0, 0);
+    mes("chat_choice_then_box done");
+}
+
 [label,chat_picked_one] mes("label one");
 [label,chat_picked_two] mes("label two");
 [label,chat_picked_three] mes("label three");
