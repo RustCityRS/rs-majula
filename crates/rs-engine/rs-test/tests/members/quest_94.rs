@@ -741,6 +741,14 @@ fn the_cart_holds_the_bar() {
             .map(|n| n.npc.uid.nid())
             .expect("the jig cart is spawned");
         tele(engine, &mut client, OPENING, CRANE_LEVEL);
+        give(engine, &client, 0, "hammer");
+        let t = use_on_npc(engine, &mut client, "hammer", cart);
+        assert!(
+            said(&t, "The jig isn't made to hold that."),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
         set_field(engine, &client, JIG_STATE, 2);
         talk_to(&mut client, cart);
         let t = watch(engine, &mut client, 8);
@@ -896,6 +904,18 @@ fn the_press_lever_flattens_the_bar() {
             "elemental_workshop_bits",
             ew1 | WHEEL_AND_BELLOWS,
         );
+        set_field(engine, &client, JIG_POS, 0);
+        let t = lever(engine, &mut client);
+        assert!(
+            said(
+                &t,
+                "You pull the lever but nothing happens. Maybe the jig needs to be under the press first."
+            ),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        set_field(engine, &client, JIG_POS, 1);
         let t = lever(engine, &mut client);
         assert!(
             said(
@@ -1086,6 +1106,9 @@ fn the_pipe_and_the_cooling_tank() {
         assert!(said(&t, "The water is drained."), "{:?}", t.messages);
         assert_eq!(level(engine, &client), 0);
         assert_eq!(field(engine, &client, JIG_STATE), 4, "the bar is blue");
+        assert!(said(&t, "You open the valve."), "{:?}", t.texts);
+        let t = at_tank(engine, &mut client, "elem2_valve_2", VALVE_2);
+        assert!(said(&t, "You close the valve."), "{:?}", t.texts);
 
         // Door open, the rack back out, door shut.
         at_tank(engine, &mut client, "elem2_water_lever", WATER_LEVER);
@@ -1173,7 +1196,12 @@ fn at_fan(
     } else {
         stand_by(engine, client, at, TANK_LEVEL);
     }
-    search(engine, client, loc, at, 10)
+    let mut t = search(engine, client, loc, at, 10);
+    // The lever's lines are dialog boxes, one after the other.
+    let rest = converse(engine, client, &[], 10);
+    t.texts.extend(rest.texts);
+    t.messages.extend(rest.messages);
+    t
 }
 
 /// The map's (width, length, angle, shape) of each pin: high and left are shape 10 at angle 2 (left is
@@ -1338,6 +1366,22 @@ fn the_cogs_start_the_fan_and_give_the_primed_bar() {
             "{:?}",
             t.messages
         );
+        // Every pin now holds a cog: another one stays in the pack (2011-08 recording).
+        give(engine, &client, 5, "elem2_smallgear");
+        for (pin, at) in [
+            ("elem2_wind_pin_high_multi", PIN_HIGH),
+            ("elem2_wind_pin_low_multi", PIN_LOW),
+            ("elem2_wind_pin_left_multi", PIN_LEFT),
+        ] {
+            let t = on_pin(engine, &mut client, "elem2_smallgear", pin, at);
+            assert!(
+                said(&t, "There's something on the shaft already."),
+                "{pin}: {:?} {:?}",
+                t.messages,
+                t.texts
+            );
+            assert_eq!(held(engine, &client, "elem2_smallgear"), 1, "{pin}");
+        }
         // The low cog comes off again from beside the machine.
         let t = at_fan(engine, &mut client, "elem2_wind_pin_low_multi", PIN_LOW);
         assert!(
@@ -1992,6 +2036,7 @@ fn the_quest_plays_from_the_book_to_the_reward() {
 
         // Down the hatch for the schematic, up again to smith the claw.
         take_stairs(engine, c, "elem2_stairs_door", HATCH, two(0), 2);
+        assert_eq!(here(engine, c), (1955, 2, 5155), "the hatch's lower end");
         walk_by(engine, c, CRATE);
         let loc = id(engine, "loc", "elem2_maintenance_book_crate");
         let mut p = ClientPacket::new();
@@ -2002,6 +2047,7 @@ fn the_quest_plays_from_the_book_to_the_reward() {
         c.send(ClientProt::OpLoc1, &p.finish());
         converse(engine, c, &["Crane schematic."], 30);
         take_stairs(engine, c, "elem2_stairs1", (1953, 5154), two(0), 0);
+        assert_eq!(here(engine, c), (2720, 0, 9892), "beside the hatch");
         walk_use(
             engine,
             c,
