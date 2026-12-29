@@ -194,8 +194,9 @@ cleartimer(draugen_timer);
 mes("You have already captured the Draugen.");
 
 [proc,draugen_locate]
-def_int $delta_x = calc(coordx(npc_coord) - coordx(coord));
-def_int $delta_z = calc(coordz(npc_coord) - coordz(coord));
+def_coord $butterfly = npc_coord; // the hunt below moves the active npc off the butterfly
+def_int $delta_x = calc(coordx($butterfly) - coordx(coord));
+def_int $delta_z = calc(coordz($butterfly) - coordz(coord));
 if(~get_viking_sigli_progress > ^sigli_started) {
     inv_del(inv, viking_draugen_talisman_uncharged, ^max_32bit_int);
     inv_del(bank, viking_draugen_talisman_uncharged, ^max_32bit_int);
@@ -208,7 +209,7 @@ while (npc_findnext = true) {
         return;
     }
 }
-if(distance(coord, npc_coord) < 4) {
+if(distance(coord, $butterfly) < 4) {
     mes("The Draugen is here! Beware!");
     npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), viking_draugen, 1000);
     %aggressive_npc = npc_uid;

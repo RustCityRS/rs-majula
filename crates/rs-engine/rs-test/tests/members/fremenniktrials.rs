@@ -627,6 +627,12 @@ fn hunter(engine: &mut Engine, client: &mut HarnessClient) {
         held_op(engine, client, "viking_draugen_talisman_uncharged");
         settle(engine, client, 2);
     }
+    assert!(
+        !npcs(engine, "viking_draugen").is_empty(),
+        "no Draugen came out: butterfly {:?}, player {:?}",
+        npcs(engine, "viking_draugen_safe"),
+        here(engine, client)
+    );
     kill(engine, client, "viking_draugen");
     settle(engine, client, 6);
     assert_eq!(held(engine, client, "viking_draugen_talisman"), 1);
