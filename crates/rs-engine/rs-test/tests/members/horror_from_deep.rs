@@ -7,6 +7,7 @@
 use crate::client_packet::ClientPacket;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_inv::{Inventory, StackMode};
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
@@ -154,12 +155,14 @@ fn heal(engine: &mut Engine, client: &HarnessClient) {
 fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str, count: u32) {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    // The backpack as first use would make it (Engine::get_or_create_inv).
+    let size = engine.cache.invs.get_by_id(inv).unwrap().size as usize;
     engine
         .harness_player_mut(client.pid)
         .unwrap()
         .invs
-        .get_mut(&inv)
-        .unwrap()
+        .entry(inv)
+        .or_insert_with(|| Inventory::with_stack_mode(size, StackMode::Normal))
         .set(slot, o, count);
 }
 
