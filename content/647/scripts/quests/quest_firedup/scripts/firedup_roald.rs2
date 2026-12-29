@@ -1,0 +1,113 @@
+// King Roald's All Fired Up talk, jumped to from roald_dialogue (areas/area_varrock) ahead of the
+// Priest in Peril lines. Lines are T's. The activity's rewards (ring, gloves, Inferno Adze) are
+// only talked of here; the activity is not built.
+// No source found: Roald's talk to a player who has Priest in Peril done but under 43 Firemaking;
+// he gives his usual talk.
+[label,firedup_roald]
+if (%firedup_quest = ^firedup_not_started) {
+    ~chatnpc("<p,neutral>Well hello there. What do you want? Ah, it's you again. Hello there.");
+    ~chatplayer("<p,neutral>Hello, Your Majesty. I am happy to report that the situation at the Temple of Paterdomus has been sorted. Misthalin's borders should once again be fully protected against the threats from Morytania.");
+    ~chatnpc("<p,neutral>Excellent, excellent. The Kingdom of Misthalin is in your debt.");
+    ~chatplayer("<p,neutral>In my debt? Does that mean you're going to give me fabulous rewards for my efforts?");
+    ~chatnpc("<p,neutral>Of course not; however, if it's rewards you're after, it occurs to me that you could be of even more service to the kingdom...and this time, there's payment in it for you.");
+    if (~p_choice2("Oh? Tell me more!", 1, "Not right now", 2) = 1) {
+        @firedup_roald_offer;
+    }
+    ~chatplayer("<p,neutral>Actually, I'm a bit busy right now.");
+    ~chatnpc("<p,neutral>Then why are you wasting my time? Can you not appreciate that I have a kingdom to run?");
+    return;
+}
+if (%firedup_quest = ^firedup_started) {
+    ~chatnpc("<p,neutral>Ah, it's you again. Hello there. So? Are you here to bring me news of the beacons?");
+    ~chatplayer("<p,neutral>Yes, about that: could you remind me where to go and what I need to do?");
+    ~chatnpc("<p,neutral>Just talk to Blaze Sharpeye, the finest fire tender this side of the River Salve. You'll find him near the Temple of Paterdomus. He'll tell you everything you need to know.");
+    ~chatplayer("<p,neutral>Okay, thanks.");
+    return;
+}
+if (%firedup_quest < ^firedup_reported) {
+    ~chatnpc("<p,neutral>Ah, it's you again. Hello there. So? Are you here to bring me news of the beacons?");
+    ~chatplayer("<p,neutral>Well, I've met with Blaze, but we've not finished testing the system.");
+    ~chatnpc("<p,neutral>Then what are you doing talking to me? Don't you realise the security of Misthalin is at stake?");
+    ~chatplayer("<p,neutral>Sorry; I'll get right back to it.");
+    ~chatnpc("<p,neutral>See that you do, and be quick about it!");
+    return;
+}
+if (%firedup_quest = ^firedup_reported) {
+    ~chatnpc("<p,neutral>Ah, it's you again. Hello there.");
+    ~chatplayer("<p,neutral>I'm happy to report that the beacon network seems to be working as expected.");
+    ~chatnpc("<p,neutral>Excellent! I'm delighted to hear it.");
+    ~chatplayer("<p,neutral>So, about that reward you promised?");
+    ~chatnpc("<p,neutral>What happened to the days when adventurers felt rewarded in full by the knowledge of a job well done?");
+    ~chatplayer("<p,neutral>Well, before my time, I'm afraid.");
+    ~chatnpc("<p,neutral>Hmph. Well, I suppose a king must stick to his word. Mind you, let me stress how grateful we are - and how grateful we'd be if you could continue helping us test the beacons. There is much more to be done and this is but a pittance compared to what I'm willing to offer for further assistance!");
+    queue(firedup_quest_complete, 0, 0);
+    return;
+}
+@firedup_roald_after;
+
+[label,firedup_roald_offer]
+~chatplayer("<p,neutral>Oh? Tell me more.");
+~chatnpc("<p,neutral>Well, you see, because of the mounting threats from Morytania and the Wilderness, the southern kingdoms have banded together to take action. We have constructed a network of beacons that stretch all the way from the source of the River Salve to the northwestern-most edge of the Wilderness. Should there be any threat from these uncivilized lands, we'll be able to spread the word as fast as the light of the flames can travel.");
+~chatplayer("<p,neutral>So, how could I be of help?");
+~chatnpc("<p,neutral>The task itself should be rather straightforward: I need you to help us test the network of beacons to make sure everything is in order, in case the worst should occur.");
+if (~p_choice2("Accept Quest", 1, "Sorry, not interested.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'd be happy to help.");
+    ~chatnpc("<p,neutral>Excellent! The kingdom of Misthalin is eternally grateful.");
+    ~chatplayer("<p,neutral>So, what do I need to do?");
+    ~chatnpc("<p,neutral>Talk to the head fire tender, Blaze Sharpeye - he'll explain everything. He is stationed just south of the Temple of Paterdomus, on the cliffs by the River Salve.");
+    ~chatplayer("<p,neutral>Thank you, Your Majesty, I'll seek out Blaze straight away.");
+    ~chatnpc("<p,neutral>With speed, <displayname()>. The security of Misthalin is in your hands.");
+    ~firedup_set_progress(^firedup_started);
+    return;
+}
+~chatplayer("<p,neutral>Sorry, not interested. I'm much more interested in receiving rewards than I am in working for them.");
+~chatnpc("<p,neutral>Then why are you wasting my time? Can you not appreciate that I have a kingdom to run?");
+
+[label,firedup_roald_after]
+~chatplayer("<p,neutral>I was wondering if you could tell me more about the beacons.");
+~chatnpc("<p,neutral>Of course. What would you like to know?");
+@firedup_roald_menu;
+
+[label,firedup_roald_menu]
+switch_int (~p_choice3("What else needs to be done to test the beacon network?", 1, "Tell me more about rewards.", 2, "I'd like a few more details, please.", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What else needs to be done to test the beacon network?");
+        ~chatnpc("<p,neutral>What *doesn't* need to be done is more like it! We need to make sure the entire beacon network is as robust as possible. I'd be extremely grateful if you'd help us by trying to keep as many beacons alight simultaneously as you possibly can.");
+        ~chatplayer("<p,neutral>How does that help?");
+        ~chatnpc("<p,neutral>Well, obviously, it helps us verify that all the beacons are in good working order, of course. The more testing, the better, <displayname()>. I have generous rewards for you if you manage to keep six, ten and all fourteen beacons alight simultaneously. However, I'd be positively delighted if you continued on testing them day and night, over and over, relentlessly and without ceasing!");
+        ~chatplayer("<p,neutral>I see this means a great deal to you.");
+        ~chatnpc("<p,neutral>Oh, it does. The safety of one's kingdom is of paramount importance, you know. Do you have any other question for me, <displayname()>?");
+        @firedup_roald_menu;
+    case 2 :
+        ~chatplayer("<p,neutral>Tell me about rewards.");
+        ~chatnpc("<p,neutral>Ahem, well, it's all well and good having a network of beacons, but it's important to make sure it works properly...and remains working. Thus, I'm willing to offer various rewards if you are willing to help me out. There are rewards available for keeping six, ten and all fourteen beacons alight simultaneously. For keeping six beacons alight, I'm prepared to grant you a ring that will aid you in Firemaking. For keeping ten beacons alight, I will grant you a pair of gloves that will work in combination with the ring. For keeping all fourteen beacons alight, well, I have the magnificent Inferno Adze - a fire-enchanting tool for both Woodcutting and Mining - that I'm prepared to part with. I think you'll find it of great use.");
+        ~chatplayer("<p,neutral>How do I claim these rewards?");
+        ~chatnpc("<p,neutral>Just light the beacons! If you manage to keep the requisite number alight simultaneously, return to me and I'll have your reward waiting.");
+        ~chatplayer("<p,neutral>But how will you know I've kept them lit?");
+        ~chatnpc("<p,neutral>Oh, don't you worry about that. I have my eyes and ears. Is there anything else?");
+        @firedup_roald_menu;
+    case 3 :
+        ~chatplayer("<p,neutral>I'd like a few more details, please.");
+        @firedup_roald_details;
+}
+
+[label,firedup_roald_details]
+switch_int (~p_choice4("Why have you created all these beacons?", 1, "How will these beacons work in an emergency?", 2, "Who are these fire tenders?", 3, "I don't have anything more to talk about, actually.", 4)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Why have you created all these beacons?");
+        ~chatnpc("<p,neutral>You've already had a glimpse of the dangers we face from Morytania. Further dangers threaten from the wilderness in the north. Because of these mounting threats, the southern kingdoms have banded together to take action. We have constructed a network of beacons that stretch all the way from the source of the River Salve to the northwestern-most edge of the Wilderness. Should there be any threat from these uncivilized lands, we'll be able to spread the word as fast as the light of the flames can travel.");
+        @firedup_roald_details;
+    case 2 :
+        ~chatplayer("<p,neutral>How will these beacons work in an emergency?");
+        ~chatnpc("<p,neutral>Simple. I've equipped each fire tender with a stockpile of gnomish firelighters. In case of a real emergency, the beacons will burn with coloured flame.");
+        ~chatplayer("<p,neutral>I see. I don't suppose you have any extra firelighters lying around that you want to get rid of, do you?");
+        ~chatnpc("<p,neutral>Don't bother me with idle chatter. Is there anything else?");
+        @firedup_roald_details;
+    case 3 :
+        ~chatplayer("<p,neutral>Who are these tire tenders?");
+        ~chatnpc("<p,neutral>These are special recruits from all around the civilized world. They've been carefully selected for their sharp eyes and long-distance vision. Not to mention their dedication and reliability. We couldn't entrust such an important job to anyone, you know?");
+        @firedup_roald_details;
+    case 4 :
+        ~chatplayer("<p,neutral>I don't have anything more to talk about, actually?");
+        ~chatnpc("<p,neutral>Then begone; I am a busy man.");
+}

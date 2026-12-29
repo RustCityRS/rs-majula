@@ -21,7 +21,7 @@ impl ClientGameHandler for ApCoordT {
         );
         // A source holding an obj is an item, and no item is aimed at a tile:
         // the backpack can't target one.
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if !self.obj.is_null() {
             active.unset_map_flag();
             return Ok(());

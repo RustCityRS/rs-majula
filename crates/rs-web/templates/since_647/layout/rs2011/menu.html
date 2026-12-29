@@ -24,6 +24,9 @@
   <li class="top"><a id="community" class="tl" href="/news"><span class="ts">Dev Log</span><!--[if gt IE 6]><!--></a><!--<![endif]--> <!--[if lte IE 6]><table><tr><td><![endif]-->
    <ul>
     <li><a href="/news" class="fly"><span>All Posts</span></a></li>
+    {%- if dev_board %}
+    <li><a href="/dev" class="fly"><span>Development Board</span></a></li>
+    {%- endif %}
     <li><a href="/kbase/guid/Downloads_and_Wallpapers.html" class="fly"><span>Downloads &amp; Wallpapers</span></a></li>
    </ul> <!--[if lte IE 6]></td></tr></table></a><![endif]--> </li>
   {%- if user %}

@@ -40,8 +40,16 @@ impl ServerProtMessage for SetPlayerOp<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for SetPlayerOp<'_> {
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1_alt3(self.op);
+        buf.p1_alt2(self.primary);
+        buf.p2_alt2(0xFFFF);
+        buf.pjstr(self.value, STRING_TERMINATOR);
+    }
+
     #[cfg(rev = "647")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt2(0xFFFF);

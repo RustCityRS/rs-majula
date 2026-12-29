@@ -2,12 +2,18 @@
 // controls-tab buttons (interface_controls/scripts/player_controls.rs2, com_4
 // off and com_5 on) with one: op1 toggles, its label flipping between "Turn
 // run mode on" and "off" client-side (clientscript 1741, from varp 173). op2
-// "Rest" is not handled here.
+// "Rest" sits the player down (~rest_here, general/scripts/musician.rs2);
+// while resting (%option_run 3 or 4) op1 does nothing, as the Rest page
+// (revid 549877, 2011-04-29) says only moving or acting ends a rest.
 //
 // Running out of energy turns run off in the engine (Player::update_energy),
 // which pushes %option_run back to the orb itself.
 [if_button1,topstat_run:run_background]
 if (p_finduid(uid) = true) {
+    if (%option_run >= ^player_run_rest) {
+        %option_run = %option_run; // resync varp
+        return;
+    }
     p_clearpendingaction; // https://youtu.be/XhJ0tjJ9J60?t=62
     if (%option_run = ^player_run_on) {
         p_run(^player_run_off);
@@ -31,3 +37,9 @@ if (p_finduid(uid) = true) {
     return;
 }
 %option_run = %option_run; // resync varp
+
+[if_button2,topstat_run:run_background]
+if (p_finduid(uid) = true) {
+    p_clearpendingaction;
+    ~rest_here;
+}

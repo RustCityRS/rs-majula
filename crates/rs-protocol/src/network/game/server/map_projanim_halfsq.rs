@@ -24,7 +24,7 @@ pub struct MapProjAnimHalfsq {
     pub start_delay: u16,
     pub end_delay: u16,
     pub peak: u8,
-    #[cfg(rev = "530")]
+    #[cfg(before_647)]
     pub arc: u8,
     #[cfg(since_647)]
     pub arc: u16,
@@ -32,10 +32,12 @@ pub struct MapProjAnimHalfsq {
     pub trailing: i16,
 }
 
-#[cfg(rev = "530")]
+#[cfg(before_647)]
 impl ServerProtMessage for MapProjAnimHalfsq {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.coord);
+        #[cfg(rev = "592")]
+        buf.p1(0);
         buf.p1(self.dx as u8);
         buf.p1(self.dz as u8);
         buf.p2(self.target as u16);
@@ -49,7 +51,12 @@ impl ServerProtMessage for MapProjAnimHalfsq {
     }
 
     fn sizeof(&self) -> usize {
+        #[cfg(rev = "530")]
+        let ground = 0;
+        #[cfg(rev = "592")]
+        let ground = size_of::<u8>();
         size_of_val(&self.coord)
+            + ground
             + size_of_val(&self.dx)
             + size_of_val(&self.dz)
             + size_of_val(&self.target)
@@ -63,7 +70,7 @@ impl ServerProtMessage for MapProjAnimHalfsq {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(before_647)]
 #[server_prot(MapProjAnimHalfsqSrc, Immediate, Fixed)]
 #[derive(Debug, Clone)]
 pub struct MapProjAnimHalfsqSrc {
@@ -82,7 +89,7 @@ pub struct MapProjAnimHalfsqSrc {
     pub arc: u8,
 }
 
-#[cfg(rev = "530")]
+#[cfg(before_647)]
 impl ServerProtMessage for MapProjAnimHalfsqSrc {
     fn encode(&self, buf: &mut Packet) {
         let source = match self.source {
@@ -100,6 +107,8 @@ impl ServerProtMessage for MapProjAnimHalfsqSrc {
             }
         };
         buf.p1(self.coord);
+        #[cfg(rev = "592")]
+        buf.p1(0);
         buf.p1(self.dx as u8);
         buf.p1(self.dz as u8);
         buf.p2(source);
@@ -114,7 +123,12 @@ impl ServerProtMessage for MapProjAnimHalfsqSrc {
     }
 
     fn sizeof(&self) -> usize {
+        #[cfg(rev = "530")]
+        let ground = 0;
+        #[cfg(rev = "592")]
+        let ground = size_of::<u8>();
         size_of_val(&self.coord)
+            + ground
             + size_of_val(&self.dx)
             + size_of_val(&self.dz)
             + size_of_val(&self.source)

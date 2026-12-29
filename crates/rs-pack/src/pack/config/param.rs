@@ -210,19 +210,19 @@ pub fn get_param_value_for_type(
             ));
         }
         "player_uid" | "npc_uid" => return Some(ParamValue::Int(-1)),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "mapelement" => &registry.mel,
         #[cfg(since_530)]
         "graphic" => &registry.sprites,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "cursor" => &registry.cursor,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "bas" => &registry.bas,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "fontmetrics" => &registry.fontmetrics,
         #[cfg(since_530)]
         "chatcat" => &registry.chatcat,
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "chatphrase" => &registry.chatphrase,
         #[cfg(since_530)]
         "jingle" => &registry.jingle,
@@ -344,7 +344,7 @@ pub fn type_name_to_char(name: &str) -> char {
         "fontmetrics" => 'f',
         "interface" => 'a',
         "namedobj" => ScriptVarType::NamedObj.to_char(),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         "wma" => ScriptVarType::MapArea.to_char(),
         _ => ScriptVarType::from_type_name(name).to_char(),
     }

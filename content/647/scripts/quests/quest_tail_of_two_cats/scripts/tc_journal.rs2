@@ -1,0 +1,54 @@
+// Journal wording is ours (no dated source for the text); the structure follows the wiki walkthrough in rs-majula-spec 647/quests/tail_of_two_cats.toml.
+[label,questlist_twocats]
+def_string $text;
+
+switch_int(%twocats_quest) {
+    case ^twocats_not_started :
+        $text = "@dbl@I can start this quest by talking to @dre@Unferth@dbl@ in his house south of the anvils in @dre@Burthorpe@dbl@.|";
+        $text = append($text, "@dbl@I need to have completed @dre@Gertrude's Cat@dbl@ and @dre@Icthlarin's Little Helper@dbl@, to wear my @dre@Catspeak amulet@dbl@ and to have @dre@a cat@dbl@ with me.");
+    case ^twocats_started :
+        $text = "@str@I offered to help Unferth find his cat, Bob.||";
+        $text = append($text, "@dbl@I need to @dre@talk to Hild@dbl@, who lives just up the road. I will need to take @dre@five death runes@dbl@ and my @dre@Catspeak amulet@dbl@.");
+    case ^twocats_enchanted :
+        $text = "@str@I offered to help Unferth find his cat, Bob.|";
+        $text = append($text, "@str@Hild enchanted my Catspeak amulet.||");
+        $text = append($text, "@dbl@I need to @dre@use the amulet to find Bob@dbl@ and speak to him.");
+    case ^twocats_found_bob :
+        $text = "@str@I offered to help Unferth find his cat, Bob.|";
+        $text = append($text, "@str@Hild enchanted my Catspeak amulet.|");
+        $text = append($text, "@str@I found Bob.||");
+        $text = append($text, "@dbl@Bob is in love with Neite, but she wants to know where he comes from. I need to @dre@ask Gertrude@dbl@ about Bob's parents.");
+    case ^twocats_asked_gertrude :
+        $text = "@str@I found Bob, who is in love with Neite.|";
+        $text = append($text, "@str@Gertrude knew nothing of Bob's parents.||");
+        $text = append($text, "@dbl@My cat thinks Bob might be @dre@Robert the Strong@dbl@. I need to @dre@ask Reldo@dbl@ in Varrock Palace library.");
+    case ^twocats_reldo_done :
+        $text = "@str@Reldo told me about Robert the Strong, a hero of the Fourth Age.||";
+        $text = append($text, "@dbl@I need to @dre@tell Bob@dbl@ what I found out.");
+    case ^twocats_told_bob :
+        $text = "@str@Bob does not remember being Robert the Strong.||";
+        $text = append($text, "@dbl@My cat thinks the @dre@Sphinx@dbl@ in @dre@Sophanem@dbl@ might be able to help me recover Bob's memories.");
+    case ^twocats_chores :
+        $text = "@str@The Sphinx hypnotised Bob, and he remembered being Robert the Strong.|";
+        $text = append($text, "@str@Neite fell for him.||");
+        $text = append($text, "@dbl@Bob has asked me to look after Unferth while he is away. I must do the chores on @dre@Bob's list@dbl@ without telling Unferth.");
+    case ^twocats_ill :
+        $text = "@str@I did all of the chores on Bob's list.||";
+        $text = append($text, "@dbl@Unferth says he is ill and needs a doctor. I should @dre@ask the Apothecary@dbl@ in @dre@Varrock@dbl@ for help.");
+    case ^twocats_hat :
+        $text = "@str@The Apothecary says Unferth is a hypochondriac.||";
+        $text = append($text, "@dbl@I need to @dre@wear white robes and a hat@dbl@, hold nothing in my hands and give Unferth @dre@a vial of water@dbl@.");
+    case ^twocats_cured :
+        $text = "@str@I cured Unferth of his imaginary illness.||";
+        $text = append($text, "@dbl@Bob should be back by now. I need to @dre@find Bob@dbl@ with my Catspeak amulet.");
+    case ^twocats_cutscene_seen :
+        $text = "@str@Bob told me about his travels with Neite.||";
+        $text = append($text, "@dbl@I should @dre@talk to Unferth@dbl@ again.");
+    case default :
+        $text = "@str@I found Bob and discovered he was Robert the Strong,|";
+        $text = append($text, "@str@and helped him and Neite get together.|");
+        $text = append($text, "@str@I looked after Unferth while they were away.||");
+        $text = append($text, "@red@QUEST COMPLETE!");
+}
+
+~quest_journal("A Tail of Two Cats", $text);

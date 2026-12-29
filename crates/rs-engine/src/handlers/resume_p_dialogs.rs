@@ -5,7 +5,7 @@ use rs_pack::types::DummyItem;
 #[cfg(since_647)]
 use rs_protocol::network::game::client_prot::{ResumePClanforumqfcDialog, ResumePHslDialog};
 use rs_protocol::network::game::client_prot::{ResumePNameDialog, ResumePObjDialog};
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use rs_util::base37::{is_valid_userhash, to_raw_username, to_screen_name};
 use rs_vm::ScriptError;
 use rs_vm::engine::ScriptEngine;
@@ -17,7 +17,7 @@ use rs_vm::subject::ScriptSubject;
 /// The 530 client sends the typed name as its base37 hash (0 for none),
 /// whose screen name becomes `last_string` for the script waiting in
 /// `p_namedialog`.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientGameHandler for ResumePNameDialog {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let user37 = self.user37 as u64;
@@ -36,7 +36,7 @@ impl ClientGameHandler for ResumePNameDialog {
 ///
 /// The name typed into `meslayer_mode8` (at most 12 printable characters)
 /// becomes `last_string` for the script waiting in `p_namedialog`.
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientGameHandler for ResumePNameDialog {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         if self.name.chars().count() > 12 || !self.name.chars().all(printable) {
@@ -138,7 +138,7 @@ fn resume(
 }
 
 /// Whether the client's text input takes `c` (its `char_isprintable`).
-#[cfg(since_647)]
+#[cfg(since_592)]
 fn printable(c: char) -> bool {
     matches!(c, ' '..='~' | '\u{a0}'..='\u{ff}' | '€' | 'Œ' | '—' | 'œ' | 'Ÿ')
 }

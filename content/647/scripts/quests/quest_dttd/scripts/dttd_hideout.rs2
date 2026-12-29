@@ -1,0 +1,423 @@
+// Phase 2: the HAM hideout, the store rooms, the jail, Zanik's body and Juna.
+// Source: rs-majula-spec 647/quests/death_to_the_dorgeshuun.toml; RuneScape wiki,
+// Transcript:Death to the Dorgeshuun, "At the H.A.M. Hideout" and "Zanik's Destiny".
+// No source found: the five guards' sight (they are talked to, not seen by); where a player is put
+// after the jail and the store rooms (the constants); the crack and 23 Agility.
+
+[label,dttd_zanik_hideout_talk]
+if (%dttd_main = ^dttd_in_hideout) {
+    if (%dttd_ham_trapdoor_state >= 1) {
+        ~dttd_zanik("<p,neutral>What are we waiting for? We ought to go down that trapdoor and find out where the HAM people are making their plans!");
+        def_int $o = ~p_choice2("I need to do something else for a bit.", 1, "How do you know they're down there?", 2);
+        if ($o = 1) {
+            ~chatplayer("<p,neutral>I need to do something else for a bit.");
+            ~dttd_zanik_dismiss;
+            return;
+        }
+        ~chatplayer("<p,quiz>How do you know they're down there?");
+        ~dttd_zanik("<p,neutral>It's got to be somewhere. Down there is worth a try!");
+        return;
+    }
+    if (%dttd_tour_ham_deacon = 1) {
+        if (%dttd_tour_ham_johanhus = 1) {
+            ~dttd_zanik("<p,neutral>Let's have another look around the main area. Maybe there's something we missed.");
+            ~dttd_zanik_hideout_options("Not yet. There must be another area where HAM people make their plans. We should try to find it.");
+            return;
+        }
+        ~dttd_zanik("<p,neutral>Let's get this over with, <displayname>. Let's just find whoever is in charge.");
+        ~dttd_zanik_hideout_options("Perhaps we should talk to whoever is in charge of the HAM group.");
+        return;
+    }
+    if (%dttd_tour_ham_civilians = 1) {
+        ~dttd_zanik("<p,neutral>We're not going to find much out from these people. We need to get deeper into the cave.");
+        ~dttd_zanik_hideout_options("We should go deeper into the HAM cave and see what's going on.");
+        return;
+    }
+    ~dttd_zanik("<p,sad>So this is the HAM hideout. It's so squalid and dirty! I don't know how they can bear to live here.");
+    ~dttd_zanik_hideout_options("We ought to talk to some of the HAM people. That's what we're here for, after all!");
+    return;
+}
+if (%dttd_main = ^dttd_storerooms) {
+    @dttd_zanik_storerooms_talk;
+}
+if (%dttd_main = ^dttd_listened | %dttd_main = ^dttd_jailed) {
+    ~dttd_zanik("<p,neutral>The room where the HAM members make their plans must be down here somewhere. We've got to find it without getting caught!");
+    return;
+}
+@dttd_zanik_mill_talk;
+
+[proc,dttd_zanik_hideout_options](string $answer)
+def_int $o = ~p_choice2("I need to do something else for a bit.", 1, "Have you seen enough?", 2);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>I need to do something else for a bit.");
+    ~dttd_zanik_dismiss;
+            return;
+}
+~chatplayer("<p,quiz>Have you seen enough?");
+~dttd_zanik($answer);
+
+// The deacon, Johanhus and the civilians in the main room mark what Zanik says next.
+[opnpc1,favour_deacon]
+if (%dttd_main = ^dttd_in_hideout) {
+    ~dttd_zanik("<p,shock>Listen to what that speaker's saying, <displayname>!");
+    ~dttd_zanik("<p,angry>And they're all lapping it up! No one challenges him or even asks questions. They're just sitting there while he fills their minds with hate!");
+    %dttd_tour_ham_deacon = 1;
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opnpc1,favour_johanhus_ulsbrecht]
+if (%dttd_main = ^dttd_in_hideout) {
+    ~chatnpc("<p,neutral>Welcome, brother, to our organisation. Ours is a fight for humanity in all its shapes and forms...and to rid mankind of the monsters that exist in our world. We have no quarrel with a fellow brother.");
+    def_int $o = ~p_choice2("Are you planning to do anything about the cave goblins?", 1, "That's good.", 2);
+    if ($o = 1) {
+        ~chatplayer("<p,quiz>Are you planning to do anything about the cave goblins?");
+        ~chatnpc("<p,neutral>You should know, brother...we don't let ordinary members in on all our plans...but rest assured those foul creatures will be dealt with very soon!");
+        def_int $q = ~p_choice2("Can't you please tell me?", 1, "Is it really necessary?", 2);
+        if ($q = 1) {
+            ~chatplayer("<p,quiz>Can't you please tell me?");
+            ~chatnpc("<p,angry>No! That kind of information is for...only senior members of the group. Ordinary members like you must learn to...trust your leaders.");
+        } else {
+            ~chatplayer("<p,quiz>Is it really necessary?");
+            ~chatnpc("<p,angry>How can you even...ask that? Right beneath Lumbridge is a whole cave system full of those creatures! They've got a passage leading right up into the castle kitchen!");
+            ~chatnpc("<p,angry>And I've heard that theres a whole city of those things down there, not that anyone has ever seen it. What have they got in there? What are they planning?");
+            ~chatnpc("<p,angry>We've got to get them before they get us!");
+        }
+    } else {
+        ~chatplayer("<p,happy>That's good.");
+    }
+    %dttd_tour_ham_johanhus = 1;
+    return;
+}
+if (%dttd_main = ^dttd_jailed | %dttd_main = ^dttd_found_body) {
+    ~chatnpc("<p,angry>So, you got out of the cell? No matter...your goblin friend has already been dealt with...and Sigmund is on his way to deal with rest of her foul brood!");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[opnpc1,dttd_cutscene_sigmund]
+~chatnpc("<p,angry>So you've brought a friend down here to mock me, <displayname>? Well soon I will be the one mocking you!");
+~dttd_zanik("<p,shock>Is that Sigmund? The one who tried to start the war between Lumbridge and the cave goblins?");
+~chatnpc("<p,angry>Yes, I am! And I'm not ashamed of it! Those cave goblins are an abomination in the eyes of Holy Saradomin!");
+~chatnpc("<p,angry>But I have another plan to destroy them. Soon Johanhus and I will be meeting to discuss the details.");
+~chatnpc("<p,angry>And there's nothing you can do about it!");
+
+// The hidden trapdoor: seen by Zanik once the deacon and Johanhus are done.
+[opnpc1,dttd_cutscene_man]
+~chatnpc("<p,neutral>Hello [brother]!");
+
+[oploc1,dttd_ham_trapdoor_closed]
+if (%dttd_main = ^dttd_in_hideout) {
+    mes("You try to open the trap door.");
+    mes("This trapdoor seems totally locked.");
+    return;
+}
+mes("This trapdoor seems totally locked.");
+
+[oploc2,dttd_ham_trapdoor_closed]
+if (%dttd_main = ^dttd_in_hideout & %dttd_ham_trapdoor_state = 1) {
+    if (stat(thieving) < ^dttd_thieving) {
+        mes("You need a Thieving level of at least 23 to pick this lock.");
+        return;
+    }
+    mes("You pick the lock on the trapdoor.");
+    %dttd_ham_trapdoor_state = 2;
+    return;
+}
+mes("This trapdoor seems totally locked.");
+
+[oploc1,dttd_ham_trapdoor_open]
+if (%dttd_main >= ^dttd_in_hideout & %dttd_main <= ^dttd_jailed) {
+    if (%dttd_main = ^dttd_in_hideout) {
+        ~dttd_set_progress(^dttd_storerooms);
+    }
+    p_telejump(^dttd_storerooms_arrive);
+    ~dttd_zanik_cellar_say_arrive;
+    return;
+}
+mes("Nothing interesting happens.");
+
+[proc,dttd_zanik_cellar_say_arrive]
+if (%dttd_main = ^dttd_storerooms) {
+    ~dttd_zanik("<p,neutral>The room where the HAM members make their plans must be down here somewhere. We've got to find it without getting caught!");
+}
+
+[oploc1,dttd_ladder_up_out_of_ham_storerooms]
+p_telejump(^dttd_ham_exit);
+
+// Zanik tells the player the trapdoor is there.
+[label,dttd_zanik_find_trapdoor]
+~dttd_zanik("<p,neutral>Look, there.");
+~chatplayer("<p,quiz>Where?");
+~dttd_zanik("<p,neutral>Over there. There's a trapdoor hidden by dirt.");
+~chatplayer("<p,happy>You cave goblins must have better eyesight than humans. I would never have noticed it without you!");
+%dttd_ham_trapdoor_state = 1;
+
+// The guards (T, "Getting caught by the guard in the southern corridor" and the four after).
+// A guard's death is Zanik's shot, once the player has talked to him with her out of his sight.
+[label,dttd_zanik_storerooms_talk]
+if (%dttd_guard_5_dead = 1) {
+    ~chatplayer("<p,happy>There's no more guards! We've got them all!");
+    ~dttd_zanik("<p,neutral>I think I can hear something happening behind the double doors. We should listen.");
+    @dttd_zanik_storeroom_options;
+}
+if (%dttd_guard_4_dead = 1) {
+    ~chatplayer("<p,neutral>There's just one guard left.");
+    ~dttd_zanik("<p,quiz>I don't think that guard's going to move away from the door. I think we need to approach him from different directions...");
+    @dttd_zanik_storeroom_options;
+}
+if (%dttd_guard_3_dead = 1) {
+    ~chatplayer("<p,neutral>There are two more guards but I don't know how to get behind them.");
+    ~dttd_zanik("<p,quiz>That guard in the east corridor... if I wait at the end of the corridor then you could lead him past me...");
+    @dttd_zanik_storeroom_options;
+}
+if (%dttd_guard_1_dead = 1) {
+    ~dttd_zanik("<p,neutral>If you can get to the other side of that guard you can make him turn around so I can shoot him. Make sure another guard doesn't catch you though!");
+    @dttd_zanik_storeroom_options;
+}
+~dttd_zanik("<p,neutral>The room where the HAM members make their plans must be down here somewhere. We've got to find it without getting caught!");
+
+[label,dttd_zanik_storeroom_options]
+def_int $o = ~p_choice4("Okay.", 1, "Wait here.", 2, "Isn't shooting people in the back wrong?", 3, "How did you kill that guard in one hit?", 4);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>Okay.");
+    return;
+} else if ($o = 2) {
+    ~chatplayer("<p,neutral>Wait here.");
+    ~dttd_zanik("<p,neutral>Okay.");
+    ~dttd_remove_zanik;
+    npc_add(coord, dttd_zanik_follower, 500);
+    return;
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Isn't shooting people in the back wrong?");
+    ~dttd_zanik("<p,quiz>Why more so than shooting them in the front?");
+} else {
+    ~chatplayer("<p,quiz>How did you kill that guard in one hit? I want to learn how to do that!");
+    ~dttd_zanik("<p,happy>It's a special technique with the bone crossbow. If we both get out of this alive I'll teach you, <displayname>!");
+}
+@dttd_zanik_storeroom_options;
+
+[proc,dttd_guard_dead](int $n)(boolean)
+if ($n = 1) {
+    return(%dttd_guard_1_dead = 1);
+} else if ($n = 2) {
+    return(%dttd_guard_2_dead = 1);
+} else if ($n = 3) {
+    return(%dttd_guard_3_dead = 1);
+} else if ($n = 4) {
+    return(%dttd_guard_4_dead = 1);
+}
+return(%dttd_guard_5_dead = 1);
+
+[proc,dttd_guard_kill](int $n)
+if ($n = 1) {
+    %dttd_guard_1_dead = 1;
+} else if ($n = 2) {
+    %dttd_guard_2_dead = 1;
+} else if ($n = 3) {
+    %dttd_guard_3_dead = 1;
+} else if ($n = 4) {
+    %dttd_guard_4_dead = 1;
+} else {
+    %dttd_guard_5_dead = 1;
+}
+npc_del;
+
+// Caught: a guard sees the player with no cover from Zanik (T, "Getting caught by another guard").
+[proc,dttd_jail]
+~chatnpc("<p,angry>You there! You aren't allowed in here!");
+if_openoverlay(fade_to_black);
+p_delay(2);
+%dttd_ham_trapdoor_state = 2;
+p_telejump(^dttd_cell);
+if (%dttd_main = ^dttd_storerooms) {
+    ~dttd_set_progress(^dttd_jailed);
+}
+if_openoverlay(fade_from_black);
+~dttd_zanik("<p,shock><displayname>! Wake up!");
+~chatplayer("<p,quiz>Where am I?");
+~dttd_zanik("<p,neutral>The guards caught you but I managed to slip away. Here, I'll let you out!");
+~dttd_zanik("<p,happy>Let's go!");
+
+// A guard's talk: Zanik shoots him when the player is out of her cover, as in the transcript's
+// "talking to the guard ... making him face away from Zanik". The first guard always gives the
+// warning; the others call the jail unless Zanik is out with the player (not waiting).
+[proc,dttd_guard_talk](int $n)
+if (%dttd_main != ^dttd_storerooms) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (~dttd_guard_dead($n) = true) {
+    return;
+}
+if ($n = 1 & npc_find(coord, dttd_zanik_follower, 6, 0) = false) {
+    ~chatnpc("<p,angry>Hey! Where do you think you're going?");
+    ~dttd_guard_kill(1);
+    ~dttd_zanik("<p,neutral>We can get through this if we work together, <displayname>. But I can't get too close to the guards or they'll see I'm not human.");
+    ~dttd_zanik("<p,neutral>You've got to get them to turn their backs on me so I can shoot them without them seeing me draw my crossbow.");
+    return;
+}
+if ($n = 1) {
+    ~chatnpc("<p,angry>Hey! Ordinary members aren't allowed here!");
+    ~chatnpc("<p,angry>Go back upstairs and I'll say nothing about it. But if any of the other guards see you you're in big trouble!");
+    ~dttd_zanik("<p,quiz>*whispers* Get him to face away from me...");
+    return;
+}
+if (npc_find(coord, dttd_zanik_follower, 6, 0) = true) {
+    ~dttd_jail;
+    return;
+}
+~chatnpc("<p,angry>Hey! What are you--");
+~dttd_guard_kill($n);
+if ($n = 2) {
+    ~dttd_zanik("<p,happy>Thanks, <displayname>!");
+} else if ($n = 3) {
+    ~dttd_zanik("<p,happy>Another one down!");
+} else if ($n = 4) {
+    ~chatnpc("<p,angry>Hey! You there!");
+    ~dttd_zanik("<p,happy>That's the last of them! Now to listen to what's happening in the meeting room!");
+}
+
+[opnpc1,dttd_ham_guard_1]
+~dttd_guard_talk(1);
+[opnpc1,dttd_ham_guard_2]
+~dttd_guard_talk(2);
+[opnpc1,dttd_ham_guard_3]
+~dttd_guard_talk(3);
+[opnpc1,dttd_ham_guard_4]
+~dttd_guard_talk(4);
+[opnpc1,dttd_ham_guard_5]
+~dttd_guard_talk(5);
+
+// The double doors (T, "Listening at the door").
+[oploc1,dttd_ham_door]
+if (%dttd_main != ^dttd_storerooms | %dttd_guard_5_dead = 0) {
+    mes("The door is locked.");
+    return;
+}
+mes("You listen at the door...");
+~chatplayer("<p,sad>I can't hear anything.");
+~dttd_zanik("<p,shock>Shh! I can hear them.");
+mes("Zanik listens...");
+~dttd_zanik("<p,shock>They're saying something about... they're planning something... something about a machine...");
+~dttd_zanik("<p,shock>Oh! Oh no!");
+~chatplayer("<p,shock>What are they saying?");
+~dttd_zanik("<p,shock>We've got to do something, <displayname>! They're going to--");
+~chatnpc_specific("Guard", dttd_ham_guard_5, "<p,angry>Got you, you spy!");
+if_openoverlay(fade_to_black);
+p_delay(2);
+~dttd_remove_zanik;
+p_telejump(^dttd_cell);
+~dttd_set_progress(^dttd_jailed);
+if_openoverlay(fade_from_black);
+~chatplayer("<p,sad>Ow... my head...");
+~chatplayer("<p,quiz>Zanik?");
+~chatplayer("<p,quiz>Where's Zanik?");
+
+[opnpc1,favour_jimmy]
+~chatnpc("<p,happy>Hello mate!");
+if (%dttd_main = ^dttd_jailed) {
+    ~chatplayer("<p,quiz>Did you see what happened to my friend?");
+    ~chatnpc("<p,neutral>There was a lot of commotion when they dragged you in here. There was someone else, she was struggling like anything. They said they'd take her outside. Dunno what happened to her then.");
+    ~chatplayer("<p,shock>Oh no! I've got to find her!");
+}
+
+// The cave's exit, Zanik's body (T, "Exiting the HAM cave into Lumbridge", "Inspecting Zanik").
+[oploc1,dttd_zanik_dead_body]
+@dttd_zanik_body;
+
+[label,dttd_zanik_body]
+if (%dttd_main != ^dttd_jailed) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,quiz>Zanik? Are you okay?");
+~chatplayer("<p,shock>Zanik!");
+mes("Zanik is not breathing...");
+mes("But you notice that the mark on her forehead is glowing brightly.");
+~chatplayer("<p,neutral>Juna told Zanik that when the mark glowed again she should go to see her.");
+~chatplayer("<p,neutral>Perhaps I should take Zanik's body to Juna. I can't leave her here anyway!");
+if (inv_freespace(inv) < 1) {
+    ~chatplayer("<p,neutral>But I'll have to free up an inventory slot first.");
+    return;
+}
+inv_add(inv, dttd_dead_zanik, 1);
+%dttd_zanik_corpse = 1;
+~dttd_set_progress(^dttd_found_body);
+mes("You pick up Zanik's body.");
+
+[opheld5,dttd_dead_zanik]
+~chatplayer("<p,sad>I can't just leave Zanik's body lying around! I should take her to Juna.");
+
+// Juna (T, "Talking to Juna with Zanik in the backpack").
+[opnpc1,tog_juna_dummy]
+if (%dttd_main = ^dttd_found_body | %dttd_main = ^dttd_juna) {
+    @dttd_juna_zanik;
+}
+mes("Nothing interesting happens.");
+
+[label,dttd_juna_zanik]
+if (%dttd_main = ^dttd_found_body) {
+    ~chatnpc("<p,neutral>Tell me... a story...");
+    ~chatplayer("<p,sad>Zanik is dead!");
+    ~chatnpc("<p,shock>That cannot be. She had not yet returned to learn of her destiny. The mark that the tears gave her had not begun to glow again.");
+    ~chatplayer("<p,sad>It's glowing now. Look...");
+    inv_del(inv, dttd_dead_zanik, 1);
+    mes("You lay Zanik's corpse in front of Juna.");
+    ~chatnpc("<p,neutral>This is indeed strange. I must commune with mighty Guthix and the forces of destiny.");
+    mes("Juna meditates for a few moments.");
+    ~chatnpc("<p,neutral>Zanik's death was premature. The gods will allow it to be reversed.");
+    ~chatplayer("<p,shock>You can just bring her back to life?!");
+    ~chatnpc("<p,neutral>The Tears of Guthix have powers beyond the understanding of mortals. They can restore her to life, with the gods' permission.");
+    ~chatnpc("<p,neutral>You must collect some of the tears using Zanik's tear-bowl. Although I would not normally deem you worthy to collect the tears, I will let you into the cave for this special purpose.");
+    %dttd_zanik_corpse = 0;
+    ~dttd_set_progress(^dttd_juna);
+} else {
+    ~chatnpc("<p,neutral>Zanik has not yet fulfilled her destiny, so the gods will allow her to be resurrected. You must collect some of the Tears of Guthix to allow this to happen.");
+}
+~chatnpc("<p,neutral>Are you ready?");
+def_int $o = ~p_choice2("Yes.", 1, "No.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>No.");
+    ~chatnpc("<p,neutral>Then the forces of destiny must wait until a time that is more convenient for you.");
+    return;
+}
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,neutral>Twenty tears should be sufficient. Collect twenty blue tears, but remember that green tears will decrease the amount of blue.");
+%dttd_collecting_tears = 1;
+
+// The tears: Tears of Guthix is not built in this branch, so what it must call when the twenty
+// blue tears are in: Zanik's revival (T, "After collecting 20 tears for Zanik").
+[proc,dttd_tears_collected]
+%dttd_collecting_tears = 0;
+~chatplayer("<p,happy>I have the Tears.");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>Then I will call upon their power.");
+~dttd_zanik("<p,shock>Uuuhhh!");
+~dttd_zanik("<p,angry>Get off me, you monsters!");
+~dttd_zanik("<p,shock>What are you doing? Noo! Don't kill me! <displayname>, help me!");
+~dttd_zanik("<p,shock>Oh!");
+~dttd_zanik("<p,sad>They killed me, didn't they, <displayname>?");
+~chatplayer("<p,sad>Yes.");
+~dttd_zanik("<p,quiz>Then what am I doing here?");
+~chatplayer("<p,neutral>Juna brought you back from the dead.");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>Listen to me, Zanik. You are marked for a special purpose, and you have been granted a new life so that you can carry it out. Your destiny is to lead all goblins into a new age.");
+~dttd_zanik("<p,quiz>But what does that mean?");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>Someday you will know. But today you must hurry to foil the plot that even now threatens your home!");
+~dttd_zanik("<p,shock>The plot! <displayname>, I've got to tell you what I heard outside the meeting room!");
+if_openoverlay(fade_to_black);
+p_delay(2);
+~chatplayer("<p,sad>I can't hear anything.");
+~dttd_zanik("<p,shock>Shh! I can hear them.");
+~chatnpc_specific("Sigmund", dttd_cutscene_sigmund, "<p,happy>Good news, brothers! Our tunnel from the water mill has reached the cave goblin tunnels, and the last shipment of machinery is on its way from Keldagrim.");
+~chatnpc_specific("Johanhus Ulsbrecht", dttd_cutscene_johanhus, "<p,neutral>Do we have to deal with the dwarves? They may not exactly be monsters but they're still not human.");
+~chatnpc_specific("HAM member", dttd_cutscene_man, "<p,angry>If it wasn't for the King's tolerance of monsters, we humans would have a better industry than the dwarves!");
+~chatnpc_specific("H.A.M. Deacon", dttd_cutscene_deacon, "<p,happy>Well said, brother!");
+~chatnpc_specific("Sigmund", dttd_cutscene_sigmund, "<p,neutral>I'll need to take some of the low-level members to help unload the machinery at the Lumbridge water mill.");
+~chatnpc_specific("Johanhus Ulsbrecht", dttd_cutscene_johanhus, "<p,neutral>By all means. It's about time that lot made themselves useful.");
+~chatnpc_specific("Sigmund", dttd_cutscene_sigmund, "<p,angry>Soon the mighty River Lum will wash away those evil goblins forever!");
+~chatnpc_specific("H.A.M. Deacon", dttd_cutscene_deacon, "<p,happy>Saradomin will surely bless us for destroying those abominations!");
+~mesbox("All: Death to the Dorgeshuun!");
+if_openoverlay(fade_from_black);
+~dttd_set_progress(^dttd_revived);
+~dttd_spawn_zanik;
+~dttd_zanik("<p,neutral>Let's go, <displayname>! We've got to get to the Lumbridge water mill so we can foil Sigmund's plan!");
