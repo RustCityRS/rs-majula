@@ -4,12 +4,14 @@
 #![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
+use rs_engine::counters::COUNTERS;
 use rs_engine::harness::HarnessClient;
 use rs_entity::player::StaffModLevel;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_ver::TypeId;
 use std::sync::Mutex;
+use std::sync::atomic::Ordering;
 
 const MINING: usize = 14;
 /// Site 0 of shooting_star_sites.rs2 (the Crafting Guild).
@@ -111,16 +113,28 @@ fn click(engine: &Engine, client: &mut HarnessClient, name: &str) {
     client.op_loc(1, SITE.0, SITE.1, id);
 }
 
-/// Mines until the player's mining xp moves.
-fn until_paid(engine: &mut Engine, client: &mut HarnessClient) {
+/// Mines until the player's mining xp moves. A failure says which wait, and what was heard.
+fn until_paid(engine: &mut Engine, client: &mut HarnessClient, what: &str) {
     let before = xp(engine, client);
-    for _ in 0..600 {
-        run(engine, client, 1);
-        if xp(engine, client) != before {
+    let mut heard = Vec::new();
+    for tick in 0..200 {
+        client.send(ClientProt::NoTimeout, &[]);
+        engine.tick();
+        heard.extend(HarnessClient::game_messages(&client.packets()));
+        let Some(player) = engine.harness_player(client.pid) else {
+            panic!("{what}: player gone at tick {tick}, heard {heard:?}");
+        };
+        if player.stats.xp[MINING] != before {
             return;
         }
     }
-    panic!("no mining xp in 600 ticks");
+    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let errors = COUNTERS.script_errors.load(Ordering::Relaxed);
+    panic!(
+        "{what}: no mining xp in 200 ticks at {},{}, {errors} script errors, heard {heard:?}",
+        c.x(),
+        c.z()
+    );
 }
 
 #[test]
@@ -152,7 +166,7 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         player.invs.get_mut(&pack).unwrap().set(0, pickaxe, 1);
         let before = xp(engine, &client);
         click(engine, &mut client, "crashed_star");
-        until_paid(engine, &mut client);
+        until_paid(engine, &mut client, "size 9");
         assert_eq!(xp(engine, &client) - before, 2100, "size 9 gives 210 xp");
         assert_eq!(held(engine, &client, pack, dust), 1);
 
@@ -160,7 +174,7 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         cheat(engine, &mut client, "~star_dust_mined 14");
         run(engine, &mut client, 1);
         click(engine, &mut client, "crashed_star");
-        until_paid(engine, &mut client);
+        until_paid(engine, &mut client, "the fifteenth");
         run(engine, &mut client, 1);
         assert!(!has_loc(engine, "crashed_star"), "the layer sloughs off");
         assert!(has_loc(engine, "crashed_star_38661"), "size 8 is left");
@@ -176,7 +190,7 @@ fn a_star_lands_is_tagged_and_gives_stardust() {
         assert_eq!(held_before, 2);
         let before = xp(engine, &client);
         click(engine, &mut client, "crashed_star_38661");
-        until_paid(engine, &mut client);
+        until_paid(engine, &mut client, "size 8");
         assert_eq!(xp(engine, &client) - before, 1450, "size 8 gives 145 xp");
         assert_eq!(held(engine, &client, pack, dust), held_before, "capped");
 
