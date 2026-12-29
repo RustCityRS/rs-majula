@@ -481,6 +481,16 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
             player.stats.levels[stat] = 99;
         }
 
+        // The scorpions and hellhounds on the way hit the player, and auto retaliate would
+        // replace a talk or a swing: turned off on the combat tab.
+        client.if_button(
+            1,
+            rs_test::names::com("combat_side:auto_retaliate"),
+            0xFFFF,
+            TypeId::NULL,
+        );
+        settle(engine, &mut client, 2);
+
         talk(
             engine,
             &mut client,
@@ -557,18 +567,12 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
         through(engine, &mut client, "famcrest_doorg2h1", g2, (2722, 9671), g2);
         through(engine, &mut client, "famcrest_doori2h1", i2, i2, (2728, 9690));
 
-        // The hellhounds beside the rock hit the player: auto retaliate off on the combat
-        // tab, and the rock clicked again often, as a player mines here.
-        client.if_button(
-            1,
-            rs_test::names::com("combat_side:auto_retaliate"),
-            0xFFFF,
-            TypeId::NULL,
-        );
-        settle(engine, &mut client, 2);
+        // The hellhounds beside the rock hit the player: the rock is clicked again often, as a
+        // player mines here.
         // The same rock twice: it stays empty until it respawns, and the player waits beside it.
         // The hellhounds gather round and block the way to the other rocks.
         let mut said: Vec<String> = Vec::new();
+        let mut trace: std::collections::VecDeque<String> = Default::default();
         for n in 0..900 {
             if held(engine, &client, "perfect_gold_ore") == 2 {
                 break;
@@ -581,9 +585,24 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
                     client.send(ClientProt::NoTimeout, &[]);
                 }
                 engine.tick();
+                let mut now = Vec::new();
                 for (_, _, m) in rs_test::server::messages(&client.packets()) {
+                    now.push(m.clone());
                     if !said.contains(&m) {
                         said.push(m);
+                    }
+                }
+                if n % 5 == 0 || !now.is_empty() {
+                    let delay = var(engine, &client, "action_delay");
+                    let p = engine.harness_player(client.pid).unwrap();
+                    trace.push_back(format!(
+                        "n {n}.{t} clock {:?} target {} op {:?} delay {delay} {now:?}",
+                        engine.clock,
+                        p.interaction.target.is_some(),
+                        p.interaction.target_op,
+                    ));
+                    if trace.len() > 14 {
+                        trace.pop_front();
                     }
                 }
                 let p = engine.harness_player_mut(client.pid).unwrap();
@@ -620,7 +639,7 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
         let state = {
             let p = engine.harness_player(client.pid).unwrap();
             format!(
-                "delayed {} target {} op {:?} modal {} action_delay {} macro_event {} said {said:?}",
+                "delayed {} target {} op {:?} modal {} action_delay {} macro_event {} said {said:?} trace {trace:?}",
                 p.state.delayed,
                 p.interaction.target.is_some(),
                 p.interaction.target_op,
