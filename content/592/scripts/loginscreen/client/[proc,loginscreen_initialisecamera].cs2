@@ -8,7 +8,7 @@ if_setoncamfinished($component0, null);
 if_sethide($component0, true);
 detail_removeroofs_option_override(1);
 if_setontimer($component1, null);
-if_setcolour($component1, 0x000000);
+if_setcolour($component1, ^black);
 if_settrans($component1, 0);
 if_sethide($component1, false);
 if (%loginscreen_previousprofiling = 1) {
@@ -36,7 +36,7 @@ if (%loginscreen_camera_disabled = true) {
     return;
 }
 def_coord $coord5 = null;
-def_int $colour6 = 0x000000;
+def_int $colour6 = ^black;
 $coord5, $colour6 = ~script1239(0);
 cam_moveto($coord5, 1000, 100, 100);
 cam_lookat($coord5, 0, 100, 100);

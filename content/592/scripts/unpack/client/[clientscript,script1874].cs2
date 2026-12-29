@@ -13,7 +13,7 @@ def_string $string1 = "";
 def_int $int2 = 0;
 def_int $int3 = 0;
 $int0, $string0, $int1, $string1, $int2, $int3 = worldlist_specific(map_world);
-if (testbit($int0, 0) = 1) {
+if (testbit($int0, 0) = ^true) {
     if_setgraphic(loginscreen:com_209, "world_select_stars,0");
 } else {
     if_setgraphic(loginscreen:com_209, "world_select_stars,1");

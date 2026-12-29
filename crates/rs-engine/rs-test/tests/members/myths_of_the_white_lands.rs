@@ -8,9 +8,10 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_util::Nid;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_util::Nid;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -100,7 +101,11 @@ fn declining_leaves_the_quest_unstarted() {
             "atlum_explorer_jack",
             &["Myths of the White Lands.", "No."],
         );
-        assert!(talk.said("don't underestimate yourself"), "{:?}", talk.texts);
+        assert!(
+            talk.said("don't underestimate yourself"),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(main_stage(engine, &client), 0);
     });
 }
@@ -166,7 +171,11 @@ fn the_ice_slides_the_player_on_until_something_blocks() {
         settle(engine, &mut client, 20);
         let (x, y, z) = coord_of(engine, &client);
         assert_eq!((x, y), (2048 + 45, 0));
-        assert!(z > 5760 + 36, "slid on past the clicked tile: z {}", z - 5760);
+        assert!(
+            z > 5760 + 36,
+            "slid on past the clicked tile: z {}",
+            z - 5760
+        );
         // It has stopped: another few ticks leave it where it is.
         settle(engine, &mut client, 5);
         assert_eq!(coord_of(engine, &client), (x, y, z));
@@ -190,8 +199,8 @@ fn squeezing_through_the_cave_entrance_enters_the_first_room() {
             .id;
         client.op_loc(1, 2048 + 46, 5760 + 35, loc);
         settle(engine, &mut client, 10);
-        // Map square 31_89's tile 2,6: beside the first room's archway.
-        assert_eq!(coord_of(engine, &client), (1984 + 2, 0, 5696 + 6));
+        // Map square 31_89's tile 1,6: the snow patch beside the first room's archway.
+        assert_eq!(coord_of(engine, &client), (1984 + 1, 0, 5696 + 6));
         assert_eq!(room(engine, &client), 1);
         assert!(engine.script_errors.take().is_empty());
     });
@@ -368,8 +377,8 @@ fn exit_room_on_an_archway_goes_back_a_room_and_tracks_it() {
         let arch = loc_id(engine, "motwl_archway");
         client.op_loc(1, 1984 + 32, 5696 + 6, arch);
         settle(engine, &mut client, 10);
-        // The previous room's start: map square 31_89's tile 18,6.
-        assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 6));
+        // The previous room's start: map square 31_89's tile 17,6.
+        assert_eq!(coord_of(engine, &client), (1984 + 17, 0, 5696 + 6));
         assert_eq!(room(engine, &client), 2);
         assert!(engine.script_errors.take().is_empty());
     });
@@ -386,12 +395,16 @@ fn the_cave_floor_slides_like_the_ice() {
         let loc = loc_id(engine, "motwl_crevice_entrance");
         client.op_loc(1, 2048 + 46, 5760 + 35, loc);
         settle(engine, &mut client, 10);
-        assert_eq!(coord_of(engine, &client), (1984 + 2, 0, 5696 + 6));
+        assert_eq!(coord_of(engine, &client), (1984 + 1, 0, 5696 + 6));
         client.move_gameclick(1984 + 3, 5696 + 6);
         settle(engine, &mut client, 25);
         let (x, y, z) = coord_of(engine, &client);
         assert_eq!((y, z), (0, 5696 + 6));
-        assert!(x > 1984 + 3, "slid on past the clicked tile: x {}", x - 1984);
+        assert!(
+            x > 1984 + 3,
+            "slid on past the clicked tile: x {}",
+            x - 1984
+        );
         assert_eq!(room(engine, &client), 1);
         assert!(engine.script_errors.take().is_empty());
     });
@@ -458,7 +471,7 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
             client.move_gameclick(1984 + 30, 5696 + 23);
             settle(engine, &mut client, 25);
             // Back at room 6's start, the stones loosened, the tries counted.
-            assert_eq!(coord_of(engine, &client), (1984 + 18, 0, 5696 + 23));
+            assert_eq!(coord_of(engine, &client), (1984 + 17, 0, 5696 + 23));
             assert_eq!(main_stage(engine, &client), 10);
             assert_eq!(room(engine, &client), 6);
             assert_eq!(hint_tries(engine, &client), tries);
@@ -469,7 +482,12 @@ fn the_yetis_scream_throws_the_player_back_and_the_third_try_sets_the_hint() {
 
 /// The npc id of the `motwl_stone` standing on the given tile of map square 31_89.
 fn stone_at(engine: &Engine, x: u16, z: u16) -> Option<Nid> {
-    let id = engine.cache.npcs.get_by_debugname("motwl_stone").unwrap().id;
+    let id = engine
+        .cache
+        .npcs
+        .get_by_debugname("motwl_stone")
+        .unwrap()
+        .id;
     engine
         .npc_list
         .npcs
@@ -504,7 +522,10 @@ fn pushing_both_blocks_into_the_niches_sets_their_varbits_and_the_stage() {
             settle(engine, &mut client, 6);
             assert_eq!(coord_of(engine, &client), (1984 + 21, 0, 5696 + z - 1));
         }
-        assert!(stone_at(engine, 21, 30).is_none(), "the block fills the niche");
+        assert!(
+            stone_at(engine, 21, 30).is_none(),
+            "the block fills the niche"
+        );
         assert_eq!((varp_1365(engine, &client) >> 10) & 3, 1);
         assert_eq!(main_stage(engine, &client), 10);
         // The second block, from 24,18 north to the niche at 24,30.
@@ -551,7 +572,11 @@ fn the_crevices_lead_to_the_north_ledge_once_the_blocks_are_in_place() {
         client.op_loc(1, 1984 + 32, 5696 + 30, c);
         settle(engine, &mut client, 6);
         let (_, level, z) = coord_of(engine, &client);
-        assert_eq!((level, z), (1, 5696 + 30), "on the ledge (the ice may carry the player along it)");
+        assert_eq!(
+            (level, z),
+            (1, 5696 + 30),
+            "on the ledge (the ice may carry the player along it)"
+        );
         let b = loc_id(engine, "motwl_crevice_56_2");
         engine.harness_telejump(client.pid, 1984 + 17, 1, 5696 + 30);
         settle(engine, &mut client, 3);
@@ -625,7 +650,11 @@ fn the_woodcutting_wall_pays_20000_xp_once() {
         settle(engine, &mut client, 2);
         client.op_loc(1, 1984 + 31, 5696 + 27, wall);
         settle(engine, &mut client, 10);
-        assert_eq!(xp_of(engine, &client, WOODCUTTING), 20_000_000, "no hatchet");
+        assert_eq!(
+            xp_of(engine, &client, WOODCUTTING),
+            20_000_000,
+            "no hatchet"
+        );
         give(engine, &client, &["bronze_axe"]);
         // Before the yeti has fainted the player only remarks on the wall.
         client.op_loc(1, 1984 + 31, 5696 + 27, wall);
@@ -671,7 +700,11 @@ fn imps_enchant_the_stones() {
         let talk = talk_with(engine, &mut client, "motwl_imp_1", &[]);
         assert!(talk.said("We's snow imps!"), "{:?}", talk.texts);
         assert!(talk.said("The dung is enchanted"), "{:?}", talk.texts);
-        assert!(talk.said("Teach that explorer a good lesson."), "{:?}", talk.texts);
+        assert!(
+            talk.said("Teach that explorer a good lesson."),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(count_of(engine, &client, "motwl_yeti_dung"), 0);
         assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 1);
         assert_eq!(main_stage(engine, &client), 50);
@@ -745,6 +778,16 @@ fn finishing_with_jack_completes_the_quest() {
             assert!(talk.said("Have you found the stones?"), "{:?}", talk.texts);
             assert!(talk.said(line), "{:?}", talk.texts);
             assert!(talk.said("this old lamp"), "{:?}", talk.texts);
+            // The 2008-12-16 scroll, without its "!": one reward line, the lamp.
+            assert!(
+                talk.texts
+                    .iter()
+                    .any(|t| t == "You have completed Myths of the White Lands"),
+                "{:?}",
+                talk.texts
+            );
+            assert!(talk.said("500 xp reward lamp"), "{:?}", talk.texts);
+            assert!(!talk.said("5,000 coins"), "{:?}", talk.texts);
             assert_eq!(main_stage(engine, &client), 60, "complete");
             assert_eq!(count_of(engine, &client, "atlum_easy_lamp"), 1);
             assert_eq!(count_of(engine, &client, "motwl_yeti_dung_enchanted"), 0);
@@ -809,6 +852,177 @@ fn relog_pays_5000_coins_once() {
         );
         assert!(talk.said("come back later"), "{:?}", talk.texts);
         assert_eq!(count_of(engine, &client, "coins"), 5000);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+// ---- 2011 facts found after the port ----
+
+/// The game messages of the next `cycles` ticks.
+fn messages_of(engine: &mut Engine, client: &mut HarnessClient, cycles: usize) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..cycles {
+        engine.tick();
+        said.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, t)| t),
+        );
+    }
+    said
+}
+
+/// The cave rooms' circular snow patches (`motwl_ice_cave_platform`, map square 31_89, level 0).
+const PATCHES: [(u16, u16); 20] = [
+    (1, 6),
+    (1, 22),
+    (12, 23),
+    (17, 6),
+    (17, 23),
+    (18, 14),
+    (18, 26),
+    (19, 20),
+    (21, 28),
+    (22, 21),
+    (23, 18),
+    (24, 25),
+    (27, 20),
+    (28, 29),
+    (29, 17),
+    (30, 21),
+    (33, 6),
+    (49, 6),
+    (60, 1),
+    (62, 12),
+];
+
+#[test]
+fn a_snow_patch_stops_the_slide() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_patch");
+        enter_room_six(engine, &mut client, 0, 17, 23);
+        // A patch with two open tiles before it and two past it in a straight line, so only the
+        // patch can stop a slide there.
+        let open = |x: i32, z: i32| {
+            (0..64).contains(&x)
+                && (0..64).contains(&z)
+                && !rsmod::is_flagged(
+                    1984 + x as u16,
+                    5696 + z as u16,
+                    0,
+                    0x100 | 0x200000 | 0x1ff,
+                )
+        };
+        let (patch, (dx, dz)) = PATCHES
+            .iter()
+            .flat_map(|&(x, z)| {
+                [(1, 0), (-1, 0), (0, 1), (0, -1)].map(|d| ((i32::from(x), i32::from(z)), d))
+            })
+            .find(|&((x, z), (dx, dz))| (-3..=2).all(|i| open(x + i * dx, z + i * dz)))
+            .expect("a patch in open ice");
+        let at = |i: i32| {
+            (
+                (1984 + patch.0 + i * dx) as u16,
+                (5696 + patch.1 + i * dz) as u16,
+            )
+        };
+        let (x, z) = at(-3);
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, &mut client, 3);
+        let (x, z) = at(-2);
+        client.move_gameclick(x, z);
+        settle(engine, &mut client, 20);
+        let (x, z) = at(0);
+        assert_eq!(
+            coord_of(engine, &client),
+            (x, 0, z),
+            "patch {patch:?} {dx},{dz}"
+        );
+        // A click from the patch slides on past it.
+        let (x, z) = at(1);
+        client.move_gameclick(x, z);
+        settle(engine, &mut client, 20);
+        assert_ne!(
+            coord_of(engine, &client),
+            (x, 0, z),
+            "slid on from the patch"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn relogging_in_a_cave_room_restarts_it() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning_at("motwl_relog", 1984 + 40, 5696 + 6)
+            .expect("login");
+        settle(engine, &mut client, 10);
+        assert_eq!(coord_of(engine, &client), (1984 + 33, 0, 5696 + 6));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn a_teleport_off_the_ice_ends_the_slide() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_telestop");
+        arrive(engine, &mut client);
+        engine.harness_telejump(client.pid, 2048 + 45, 0, 5760 + 35);
+        settle(engine, &mut client, 3);
+        client.move_gameclick(2048 + 45, 5760 + 36);
+        engine.tick();
+        engine.harness_telejump(client.pid, 3222, 0, 3218);
+        settle(engine, &mut client, 10);
+        assert_eq!(coord_of(engine, &client), (3222, 0, 3218));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn no_emotes_or_fires_on_the_ice() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_onice");
+        arrive(engine, &mut client);
+        // emotes (464), emote_wave (com 7).
+        client.if_button(1, (464 << 16) | 7, 0xFFFF, rs_ver::TypeId::NULL);
+        let said = messages_of(engine, &mut client, 3);
+        assert!(
+            said.iter().any(|m| m == "You can't do that while on ice."),
+            "{said:?}"
+        );
+        give(engine, &client, &["tinderbox", "logs"]);
+        let id = |n: &str| engine.cache.objs.get_by_debugname(n).unwrap().id;
+        let (tinderbox, logs) = (id("tinderbox"), id("logs"));
+        client.if_button_t(BACKPACK, 0, tinderbox, BACKPACK, 1, logs);
+        let said = messages_of(engine, &mut client, 3);
+        assert!(
+            said.iter()
+                .any(|m| m == "You can't light a fire on ice. The ground is too wet."),
+            "{said:?}"
+        );
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn isidor_will_not_teleport_a_sled() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "motwl_sled");
+        give(engine, &client, &["trollromance_toboggon_waxed"]);
+        let talk = talk_with(engine, &mut client, "motwl_isidor", &["Ectosum glissendo."]);
+        assert!(talk.said("a phobia of sleds"), "{:?}", talk.texts);
+        settle(engine, &mut client, 4);
+        assert!(
+            coord_of(engine, &client).2 > 9000,
+            "still in the tower's basement"
+        );
         assert!(engine.script_errors.take().is_empty());
     });
 }

@@ -14,7 +14,7 @@ def_int $int2 = 0;
 $int1 = calc(paraheight($string1, 400, p12_full) * 12);
 $int2 = if_getheight(quickchat_tutorial:text);
 $int2 = calc(if_getheight(quickchat_tutorial:text) / 2 - $int1 / 2);
-~quickchat_tutorial_addtext(0, 35, $int2, 400, 100, $string1, 0xffffff);
+~quickchat_tutorial_addtext(0, 35, $int2, 400, 100, $string1, ^white);
 cc_create(quickchat_tutorial:text, ^iftype_graphic, 1);
 cc_setgraphic("v2_borders_slim,11");
 cc_setposition(35, calc($int2 - 25), ^setpos_abs_left, ^setpos_abs_top);

@@ -1,0 +1,241 @@
+// Missing My Mummy: Senliten, the Pharaoh Queen. She takes the two name papyri and the scroll of
+// praises, and answers questions. Lines are the runescape.wiki transcript's (its typos mended).
+// Zaros is only named after Desert Treasure, so the line from before it is used.
+
+[opnpc1,mom2_pharaohess_multi]
+if (%mom2_main < ^mom2_translated) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,neutral>Greetings, traveller.");
+def_int $percent;
+if (inv_total(inv, mom2_document_copy) > 0 & %mom2_name_progress = 0) {
+    ~chatplayer("<p,quiz>Greetings, your Majesty. Is this papyrus of any use to you?");
+    inv_del(inv, mom2_document_copy, 1);
+    %mom2_name_progress = 1;
+    $percent = ~mom2_restored_part;
+    mes("You hand over the papyrus. Your actions have partially restored the mummy's name. She is now <tostring($percent)>% complete.");
+    ~chatnpc("<p,neutral>Yes indeed, this reminds me of my name, although I can tell there is much wrong in this version.");
+}
+if (inv_total(inv, mom2_document_original) > 0 & %mom2_name_progress < 2) {
+    if (%mom2_name_progress = 0) {
+        ~chatplayer("<p,quiz>Greetings, your Majesty. Is this papyrus of any use to you?");
+    } else {
+        ~chatplayer("<p,happy>I also have this papyrus, even better than the last.");
+    }
+    inv_del(inv, mom2_document_original, 1);
+    %mom2_name_progress = 2;
+    $percent = ~mom2_restored_part;
+    mes("You hand over the papyrus. Your actions have restored the mummy's name. She is now <tostring($percent)>% complete.");
+    ~chatnpc("<p,happy>Yes indeed, this reminds me of my name, this version seems perfect.");
+}
+if (inv_total(inv, mom2_scroll_of_praises) > 0 & %mom2_personality_progress < 2) {
+    ~chatplayer("<p,quiz>Furthermore, is this scroll of any use to you?");
+    inv_del(inv, mom2_scroll_of_praises, 1);
+    %mom2_personality_progress = 2;
+    $percent = ~mom2_restored_part;
+    mes("You hand over the papyrus. Your actions have restored the mummy's personality. She is now <tostring($percent)>% complete.");
+    ~chatnpc("<p,happy>Yes indeed, this reminds me of my personality and deeds. I thank you for this gift.");
+}
+@mom2_queen_menu;
+
+[label,mom2_queen_menu]
+def_int $choice;
+if (~mom2_percent < 100) {
+    $choice = ~p_choice5("Can I talk to you about your reconstruction?", 1, "Can I talk to you about Leela?", 2, "Can I talk to you about tomb robbers?", 3, "Can I talk to you about history?", 4, "I have nothing more to say.", 5);
+} else {
+    $choice = ~p_choice4("Can I talk to you about Leela?", 2, "Can I talk to you about tomb robbers?", 3, "Can I talk to you about history?", 4, "I have nothing more to say.", 5);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can I talk to you about your reconstruction?");
+        ~chatnpc("<p,neutral>I am anxious to converse with the one who sent you and see why she seeks my wisdom. What is it you wish to work upon?");
+        @mom2_queen_rebuild;
+    case 2 : @mom2_queen_leela;
+    case 3 : @mom2_queen_robbers;
+    case 4 : @mom2_queen_history;
+    case 5 :
+        ~chatplayer("<p,neutral>I have nothing more to say.");
+        ~chatnpc("<p,neutral>Tread softly in the land of the living.");
+}
+
+[label,mom2_queen_rebuild]
+switch_int (~p_choice5("Can you tell me about the body and body double?", 1, "What would you know about bolstering your spirit?", 2, "Personality and name? How can I find these?", 3, "How can I reunite your shadow?", 4, "I think I can deal with this myself.", 5)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Can you tell me about the body and body double?");
+        if (%mom2_mummy_body_progress < 2 | %mom2_mummy_hand_progress < 2 | %mom2_mummy_jar_1_progress = 0 | %mom2_mummy_jar_2_progress = 0 | %mom2_mummy_jar_3_progress = 0 | %mom2_mummy_jar_4_progress = 0) {
+            ~chatnpc("<p,neutral>You must restore all four canopic jars, my body and my hand to their places in this chamber. By this I will be physically complete.");
+        } else {
+            ~chatnpc("<p,happy>My body is restored fully, there is no more you can do.");
+            if (%mom2_mummy_ushabti_progress < 3 | %mom2_furniture_progress < 2 | %mom2_wine_progress < 2 | %mom2_grain_progress < 2) {
+                ~chatnpc("<p,neutral>By restoring all of my grave goods, my body double will be able to replace me in the afterlife so that I may concentrate upon the realm of the living. You must restore the statue of me, the ushabti, to its former glory. You must also replenish the spiced wine and the pot of wheat, and repair my furniture. When all of this is done, you will have served well.");
+            } else {
+                ~chatnpc("<p,happy>My body double is restored fully, there is no more you can do.");
+            }
+        }
+    case 2 :
+        ~chatplayer("<p,quiz>What would you know about bolstering your spirit?");
+        if (~mom2_spirit_count < 5) {
+            ~chatnpc("<p,neutral>By restoring all of the altars in this place by the power of Prayer you will restore my links to the deities of this land.");
+            ~chatnpc("<p,neutral>When all of this is done, you will have served well.");
+        } else {
+            ~chatnpc("<p,happy>My spiritual place is restored fully, there is no more you can do.");
+        }
+    case 3 :
+        ~chatplayer("<p,quiz>Personality and name? How can I find these?");
+        if (%mom2_name_progress = 0) {
+            ~chatnpc("<p,neutral>My use-name, Senliten, is not the full name that identifies me in the great scheme. This name was written upon a papyrus on the upper level of this tomb. You must recover this and return it to me or its contents in order to give me a sense of my place in the cosmos.");
+        } else if (%mom2_name_progress = 1) {
+            ~chatnpc("<p,neutral>My use-name, Senliten, is not the full name that identifies me in the great scheme and the papyrus you have supplied is flawed. This name was written upon a papyrus on the upper level of this tomb. You must recover this and return it to me or its contents in order to give me a sense of my place in the cosmos.");
+        } else {
+            ~chatnpc("<p,happy>My name is restored fully, there is no more you can do.");
+            if (%mom2_personality_progress < 2) {
+                ~chatnpc("<p,neutral>The deeds of my life are forgotten with the passing of years. These deeds were written upon a papyrus on the upper level of this tomb. You must recover this and return it to me or its contents in order to remind me what I once was.");
+            } else {
+                ~chatnpc("<p,happy>I am fully reminded of my past deeds, there is no more you can do.");
+            }
+        }
+    case 4 :
+        ~chatplayer("<p,quiz>How can I reunite your shadow?");
+        if (%mom2_shadow_progress < 9) {
+            ~chatnpc("<p,neutral>Even a Pharaoh is but a shadow of Tumeken's glory. Go to the shrine of Tumeken, ignite the flames there and defeat the shadows. This will reinforce my shadows as you symbolically defeat the darkness.");
+        } else {
+            ~chatnpc("<p,happy>I am fully reunited with my shadow, there is no more you can do.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>I think I can deal with this myself.");
+        ~chatnpc("<p,neutral>Tread softly in the land of the living.");
+        return;
+}
+@mom2_queen_rebuild;
+
+[label,mom2_queen_leela]
+~chatplayer("<p,quiz>Can I talk to you about Leela?");
+if (~mom2_percent < 100) {
+    ~chatnpc("<p,quiz>I have no memory of such a name.");
+    ~chatplayer("<p,neutral>She is the one who sent me here to make contact with you.");
+    ~chatnpc("<p,happy>I am glad to be remembered. The solitude of the centuries weighs heavily upon the bearing of a Queen.");
+} else {
+    ~chatnpc("<p,neutral>I have talked with Leela now, she should be treated with respect by those who wish to go far.");
+    ~chatplayer("<p,quiz>Why did she contact you and what is all this about respect?");
+    ~chatnpc("<p,neutral>All will be revealed when the momentous times are come. Have patience and ancient wrongs will be righted.");
+}
+@mom2_queen_menu;
+
+[label,mom2_queen_robbers]
+~chatplayer("<p,quiz>Can I talk to you about the tomb robbers?");
+if (~mom2_percent < 100) {
+    ~chatnpc("<p,neutral>The ones who seek to steal are beset by my curses and become guardians. Irony is served as revenge.");
+    ~chatplayer("<p,quiz>Will I be cursed, too? I don't want to become a skeleton.");
+    ~chatnpc("<p,neutral>You were protected before you set foot in here, young one. There are conclusions to be made which may or may not be reached.");
+    ~chatplayer("<p,happy>Well that is a relief, at least.");
+} else {
+    ~chatnpc("<p,neutral>The ones who seek to steal are beset by my curses and become guardians. Irony is served as revenge. With the coming of my rebirth, the mortal, too, will protect me as befits my station.");
+    ~chatplayer("<p,quiz>Will I be cursed, too? I don't want to become a skeleton.");
+    ~chatnpc("<p,neutral>You were protected before you set foot in here, young one. Once I would have said an excess, now my silence may tell you more than my words once did.");
+    ~chatplayer("<p,happy>Well that is a relief, at least, while still remaining confusing.");
+}
+@mom2_queen_menu;
+
+[label,mom2_queen_history]
+~chatplayer("<p,quiz>Can I talk to you about history?");
+if (~mom2_percent < 100) {
+    ~chatnpc("<p,neutral>I will answer to the best of my ability, but note well that until reunited my faculties are dulled.");
+} else {
+    ~chatnpc("<p,happy>What history would you like to know?");
+}
+@mom2_queen_history_menu;
+
+[label,mom2_queen_history_menu]
+switch_int (~p_choice5("Can you tell me about your lands and palaces?", 1, "Can you tell me of religion?", 2, "Can you tell me of your life and deeds?", 3, "Can you tell me of life after death?", 4, "I have nothing more to say.", 5)) {
+    case 1 : @mom2_queen_lands;
+    case 2 : @mom2_queen_religion;
+    case 3 : @mom2_queen_deeds;
+    case 4 : @mom2_queen_afterlife;
+    case 5 :
+        ~chatplayer("<p,neutral>I have nothing more to say.");
+        ~chatnpc("<p,neutral>Tread softly in the land of the living.");
+}
+
+[label,mom2_queen_lands]
+~chatplayer("<p,quiz>Can you tell me about your lands and palaces?");
+~chatnpc("<p,neutral>I was, in life, ruler of these lands from the plains of Uzer to the forests of Ullek. From the new settlement of Sophanem to the untamed hunting grounds of the Bedabin.");
+~chatplayer("<p,quiz>You talk of forests and plains, what kind of lands were these?");
+~chatnpc("<p,neutral>Lands rich in resources, granite, sandstone, timber and game. You seem surprised by this?");
+~chatplayer("<p,neutral>Well the lands are now mostly deserts and, although Sophanem is a town, the rest are ruins, I think.");
+~chatnpc("<p,sad>I fear our enemies must have fallen upon us after my demise. We were ever beset from the North.");
+~chatplayer("<p,quiz>Who would these enemies be, then?");
+~chatnpc("<p,neutral>Dark forces of which you are happily not fully aware. Ever plotting in the dark lands of Morytania. During my reign we defeated them temporarily with the aid of the Stern Judges. Icthlarin be praised for his strength and wisdom.");
+~chatplayer("<p,quiz>I thought that Zamorak was always the root of evil?");
+if (~mom2_percent < 100) {
+    ~chatnpc("<p,neutral>If you wish to know more, you must further restore my faculties.");
+    @mom2_queen_history_menu;
+}
+~chatnpc("<p,quiz>I have never heard of this Zamorak you speak of, I assume he is a newcomer to this world.");
+~chatplayer("<p,neutral>Well, he's an immortal deity, I guess you'll find out about him soon enough. What was that about Stern Judges?");
+~chatnpc("<p,neutral>The Stern Judges, the faceless ones, are Icthlarin's workers in the lands of the living. They see all, wield great power and are reborn through death. What more fitting servants could he have?");
+~chatplayer("<p,quiz>What was that about rebirth through death, and why are they called faceless ones?");
+~chatnpc("<p,neutral>The Judges have a central mystery in that one of their numbers must die in order to give life to the others. You can see how this appealed to Icthlarin.");
+~chatnpc("<p,neutral>They can also take any form they choose, any face that is of use. The power to rule is much enhanced when one's advisors can speak with traitors using the face of another.");
+~chatplayer("<p,quiz>I don't doubt. Were these Judges minor deities, spirits or something else? It all seems a bit strange that I haven't heard of them before.");
+~chatnpc("<p,neutral>Like many of the servants of the gods, and indeed like the newcomer gods worshipped by most in the North, the stern Judges were not native to this world.");
+~chatnpc("<p,neutral>Icthlarin, in his wisdom, foresaw that he would need servants to do his bidding among mortals. He thus transported the faceless ones to these lands.");
+~chatplayer("<p,quiz>So, where are they now?");
+~chatnpc("<p,neutral>I am still recovering my knowledge in some areas and must admit that I do not know.");
+~chatnpc("<p,neutral>Perhaps they were no longer needed and returned to their own plane. Perhaps they were freed by Icthlarin from their vows of obedience.");
+~chatnpc("<p,neutral>It is a subject I will look into in due time.");
+@mom2_queen_history_menu;
+
+[label,mom2_queen_religion]
+~chatplayer("<p,quiz>Can you tell me of religion?");
+~chatnpc("<p,neutral>As you will know, the chief deities of these lands are Tumeken, the sun that gives life and punishes, and Elidinis, the water that gives life and soothes.");
+~chatplayer("<p,neutral>Icthlarin seems very popular, too.");
+~chatnpc("<p,neutral>Icthlarin is indeed powerful and exerts his force on the mortal world. While he is the force that brings life through death, Amascut is she who brings death through life. Together they maintain the balance.");
+~chatplayer("<p,quiz>Amascut and Icthlarin seem to be in opposition now. Amascut is known as 'The Devourer' and didn't seem very friendly to me at all.");
+~chatnpc("<p,neutral>You may think this, yet mortals do not always see the purpose behind the ways of the immortal.");
+~chatnpc("<p,neutral>For all that death is undesirable to the living, we must die or the lands would be overrun with our children and our children's children.");
+~chatnpc("<p,neutral>Do not judge the deathbringer lest she judges you.");
+~chatplayer("<p,quiz>What do you know of Scabaras?");
+~chatnpc("<p,neutral>Scabaras cleanses mind and body through solitude. His followers are always deep thinkers, coming to conclusions tempered by lack of distractions.");
+~chatnpc("<p,neutral>If you wish for a life of study, you can do no better than to follow his ways.");
+~chatnpc("<p,neutral>By the example of the dung beetle we learn that the unpalatable may be transformed into life through a proper attitude.");
+~chatplayer("<p,neutral>I think that, like Amascut, Scabaras has changed since you last were able to communicate with the world.");
+if (~mom2_percent < 100) {
+    ~chatnpc("<p,neutral>If you wish to know more, you must further restore my faculties.");
+    @mom2_queen_history_menu;
+}
+~chatnpc("<p,sad>I sense things are not as they were, that there is dissent where there once was cooperation. The ways of the greater powers are mysterious, yet this is something that worries me greatly. Perhaps the situation is able to be altered by you mortals, we will see in time.");
+~chatplayer("<p,neutral>I am pretty sure I have annoyed Amascut and having a deity as an enemy isn't my idea of sensible. I would hope to be involved if ever you plan to return her to her old, friendly ways.");
+~chatnpc("<p,neutral>Friendly is not the phrase I would use to describe Amascut. You will be contacted, however, if ever I have plans to investigate this situation.");
+@mom2_queen_history_menu;
+
+[label,mom2_queen_deeds]
+~chatplayer("<p,quiz>Can you tell me of your life and deeds?");
+~chatnpc("<p,neutral>I lived in defence of my realm, as all rulers do. I provided an heir in my son Osmumten, as a good ruler does, and guaranteed the continuation of both the realm and the bloodline.");
+~chatplayer("<p,quiz>Were there any notable occurrences in your reign?");
+~chatnpc("<p,happy>I pride myself that no notable occurrences occurred. This mastaba, however, my burial place and testament to my power; this was a thing not seen before.");
+~chatplayer("<p,quiz>So this is the first pyramid? Do you know that they are quite common now?");
+~chatnpc("<p,neutral>That is gratifying, imitation is flattery indeed. It is disappointing, however, that my creation of such a thing is blurred by these later copies.");
+~chatplayer("<p,neutral>Well, the others are somewhat differently shaped, so you are distinguished by that, at least. Is there any other legacy you are proud of?");
+~chatnpc("<p,neutral>I mention my bloodline, the power that is transmitted to this day. Interruptions and diversions are inflicted upon the true flow of power but you are righting the course, albeit unwittingly.");
+~chatplayer("<p,neutral>I see, or rather I see the extent that you seem to wish me to.");
+@mom2_queen_history_menu;
+
+[label,mom2_queen_afterlife]
+~chatplayer("<p,quiz>Can you tell me of life after death?");
+~chatnpc("<p,neutral>Icthlarin takes those who die into new life. Whether this is new life after death or new life instead of death is something only he can decide.");
+~chatplayer("<p,quiz>Why were you split up when you died, though? It all seems rather odd to me.");
+~chatnpc("<p,neutral>In order to enter the afterlife in a full existence and not be reborn as a mortal, the deceased must be both mentally prepared and physically treated in the correct fashion.");
+~chatnpc("<p,neutral>As a member of the royal bloodline, I was prepared mentally and destined to be worthy.");
+~chatplayer("<p,quiz>What effect does reassembling you have?");
+~chatnpc("<p,neutral>As you will have realised, I am merely being returned to my proper state of burial. It is sometimes the case, for wise rulers such as I, to make themselves available to their descendants.");
+~chatnpc("<p,neutral>By reassembling my burial place you will make it possible for me to contact the world of the living, even to talk to those not directly related such as yourself.");
+~chatplayer("<p,quiz>Who performs these rituals?");
+~chatnpc("<p,neutral>A priest of Icthlarin is trained from their earliest days to be adept in these operations, which they will only perform upon the devout and deserving. In most cases, of course, simple burial suffices. Most are not worthy enough to enter the afterlife.");
+~chatplayer("<p,quiz>What if mistakes are made by the priest?");
+~chatnpc("<p,neutral>The process is more often twisted rather than mistakes being made - after all, Icthlarin is a deity and thus rather able to make good any minor mistakes by his devout followers.");
+~chatplayer("<p,quiz>Twisted? What sort of effect would this have?");
+~chatnpc("<p,neutral>If certain parts of the separation process are performed out of order or upon a living victim, the victim will be caught in a state between living and death. They may also be bound to the will of a person who controls certain parts of the ritual or physical portions of the one so afflicted. Such things are not good to discuss without good reason however.");
+~chatplayer("<p,sad>Quite so, it sounds horrible.");
+~chatnpc("<p,neutral>Horrible, maybe; although the Stern Judges were masters of the art. Sometimes foul deeds must be done in the pursuit of further good.");
+@mom2_queen_history_menu;

@@ -1,5 +1,5 @@
 // 5114
-[proc,clientscript_5114](component $component0, component $component1, component $component2, int $int3, int $int4, component $component5, int $int6)
+[proc,clientscript_5114](component $component0, component $component1, component $component2, int $int3, int $int4, component $component5, boolean $boolean6)
 if_sethide(interface_1116:com_85, true);
 if_settext(interface_1116:com_600, if_gettext($component0));
 if_setgraphic(interface_1116:com_602, if_getgraphic($component1));
@@ -29,7 +29,7 @@ switch_graphic (if_getgraphic($component5)) {
 if_setonmouserepeat(interface_1116:com_591, "aif_tooltip(interface_1116:com_51, interface_1116:com_591, -1, $string0, 180, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)");
 if_setonmouseleave(interface_1116:com_591, "deltooltip(interface_1116:com_51)");
 ~clientscript_5106;
-if ($int6 = 1) {
+if ($boolean6 = true) {
     if (if_gethide(interface_1116:com_3) = true) {
         if_sethide(interface_1116:com_4, false);
     } else {

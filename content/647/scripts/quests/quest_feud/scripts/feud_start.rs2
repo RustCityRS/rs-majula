@@ -6,6 +6,13 @@
 if (%feud_var = ^feud_mayor_told) {
     @feud_realisation;
 }
+// Missing My Mummy (quest_mom2/scripts/mom2_ali.rs2).
+if (%mom2_main >= ^mom2_translated) {
+    @mom2_ali_m;
+}
+@feud_ali_m_talk;
+
+[label,feud_ali_m_talk]
 if (%feud_var > ^feud_not_started) {
     ~chatnpc("<p,happy>Good day and welcome back to Al Kharid."); // T
     ~chatplayer("<p,happy>Hello to you too."); // T

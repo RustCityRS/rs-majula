@@ -19,7 +19,7 @@ if (%meslayermode <= 1) {
     if_setonclick(chattop:mes_layer, "meslayer_close");
     if_setonkey(chattop:mes_text2, null);
     if_setcolour(chattop:mes_text2, 0x000080);
-    if_setonmouserepeat(chattop:mes_text2, "text_colour_swapper(event_com, 0xffffff)");
+    if_setonmouserepeat(chattop:mes_text2, "text_colour_swapper(event_com, ^white)");
     if_setonmouseleave(chattop:mes_text2, "text_colour_swapper(event_com, 0x000080)");
     ~script1188;
     if_sethide(chattop:caret, true);

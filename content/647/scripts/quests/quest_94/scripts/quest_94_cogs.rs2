@@ -22,13 +22,13 @@ if ($size = 3 & $pin ! 3) {
     return;
 }
 def_obj $obj = elem2_smallgear;
-def_string $line = "You place the small cog on the shaft.";
+def_string $line = "You put the small cog onto the shaft.";
 if ($size = 2) {
     $obj = elem2_medgear;
-    $line = "You place the medium-sized cog on the shaft.";
+    $line = "You put the medium-sized cog onto the shaft.";
 } else if ($size = 3) {
     $obj = elem2_biggear;
-    $line = "You place the big cog on the shaft.";
+    $line = "You put the big cog onto the shaft.";
 }
 inv_del(inv, $obj, 1);
 if ($pin = 1) {
@@ -38,7 +38,7 @@ if ($pin = 1) {
 } else {
     %elemental_quest_2_air_cog3 = $size;
 }
-mes($line);
+~objbox($obj, $line, 250, 0, 0);
 
 [label,elem2_cog_use](int $pin)
 if (last_useitem = elem2_smallgear) {

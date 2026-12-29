@@ -2,7 +2,7 @@
 // Called from cook.rs2's [opnpc1,cook] once Cook's Assistant is done and the quest has started (Aris sent the player).
 [label,rfd_pete_cook]
 if (%hundred_pirate_quest_var >= ^rfd_pete_wire & (inv_total(inv, hundred_pirate_raw_fishcake) > 0 | inv_total(inv, hundred_pirate_fishcake) > 0)) {
-    // No source found: a fishcake made before the second talk moves the quest on here, so the player is not stuck.
+    // STAND-IN: the case is not known; a fishcake made before the second talk moves the quest on here, so the player is not stuck.
     if (%hundred_pirate_quest_var < ^rfd_pete_cook_ready) {
         %hundred_pirate_quest_var = ^rfd_pete_cook_ready;
     }
@@ -36,10 +36,11 @@ if (inv_total(inv, hundred_pirate_ground_cod) > 0 & inv_total(inv, hundred_pirat
 ~chatplayer("<p,neutral>Don't be silly, that would never work.");
 ~chatplayer("<p,neutral>Can you check to see if there is a recipe for them?");
 ~chatnpc("<p,neutral>Of course.");
+mes("The Chef checks one of his cookbooks.");
 ~chatnpc("<p,neutral>Found it!");
 ~chatnpc("<p,neutral>Apparently you need Ground Cod, Ground Kelp, Ground Giant Crab Meat and Breadcrumbs.");
 if (%hundred_pirate_quest_var = ^rfd_pete_started) {
-    // No source found: the stage at which the cook's recipe is known; it is set here, where he reads it out.
+    // STAND-IN: the stage at which the cook's recipe is known is our own; it is set here, where he reads it out.
     %hundred_pirate_quest_var = ^rfd_pete_recipe;
 }
 def_int $last = 0;

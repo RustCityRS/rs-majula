@@ -1,0 +1,57 @@
+// The fort and the tunnel (cache 786 locs; T messages).
+// 2011's: T: "You find a key and some plans attached to the back of the tapestry." Needs the quest
+// at Arrav met.
+// STAND-IN: the free slots it needs (2, one per item) and that it can be searched again once both
+// are lost are unknown; the two refusals are the game's usual lines.
+[oploc1,mah3_fort_tapestry1]
+if (%mah3_main ! ^coa_arrav_met) {
+    mes("You find nothing interesting.");
+    return;
+}
+if (inv_total(inv, mah3_base_plans) > 0 | inv_total(inv, mah3_base_key) > 0) {
+    mes("You find nothing interesting.");
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mah3_base_plans, 1);
+inv_add(inv, mah3_base_key, 1);
+~objbox(mah3_base_plans, "You find a key and some plans attached to the back of the tapestry.", 250, 0, 0);
+
+// STAND-IN: which bookcase gives the notes and from which stage are unknown (the cache gives the
+// locs; the transcript the notes' item), so all three do, once Arrav is met.
+[oploc1,mah3_cellar_bookcase1]
+~coa_bookcase;
+[oploc1,mah3_cellar_bookcase2]
+~coa_bookcase;
+[oploc1,mah3_cellar_bookcase3]
+~coa_bookcase;
+
+[proc,coa_bookcase]
+if (%mah3_main < ^coa_arrav_met | %mah3_main = ^curse_of_arrav_complete | inv_total(inv, mah3_ritual_notes) > 0) {
+    mes("You don't find anything interesting.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, mah3_ritual_notes, 1);
+~objbox(mah3_ritual_notes, "You find some interesting-looking notes.", 250, 0, 0);
+
+// The tunnel (cache 786: mah3_tunnel_entrance shows mah3_vistunnel, Enter, once the quest is started).
+// STAND-IN: where it leads is unknown (^coa_tunnel_inside).
+[oploc1,mah3_vistunnel]
+p_telejump(^coa_tunnel_inside);
+
+[oploc1,mah3_tunnel_exit]
+p_telejump(^coa_tunnel_outside);
+
+// STAND-IN: the cellar stairs' pairing and arrival tiles are unknown.
+[oploc1,mah3_cellar_stairs]
+p_telejump(^coa_cellar_bottom);
+
+[oploc1,mah3_cellar_stairs_down]
+p_telejump(^coa_cellar_top);

@@ -289,6 +289,10 @@ inv_add(inv, deal_wrench_blessed, 1);
 
 // 2011's: "The Tale o' 50% Luke" (the wiki transcript), with the Ring of Charos branch.
 [opnpc1,deal_50luke]
+// Rocking Out (quest_rocking_out/scripts/rocking_out_frank.rs2).
+if (inv_total(inv, rocko_frank_plans) > 0) {
+    @rocko_luke_rubbing;
+}
 ~chatplayer("<p,neutral>Are you all right?");
 ~chatnpc("<p,neutral>Who goes there? Arr! A landlubber! Begone afore I take my cutlass to ye! I've been charged with guardin' this gate and no noodle-armed landlubbers will make it past me alive!");
 ~chatplayer("<p,neutral>That's not a cutlass. I think it's a twig.");
@@ -343,6 +347,13 @@ if ($c = 1) {
 
 // 2011's: Captain Donnie (the wiki transcript): the options, the swill, and after the quest.
 [opnpc1,deal_captian_donnie]
+// Rocking Out (quest_rocking_out/scripts/rocking_out_frank.rs2).
+if (inv_total(inv, rocko_frank_complete_plans) > 0) {
+    @rocko_donnie;
+}
+if (%rocko_frank_quest = ^rocko_frank_proof & inv_total(inv, rocko_frank_plans) = 0) {
+    @rocko_donnie;
+}
 if (%rum_deal_quest = ^rum_deal_complete) {
     ~chatnpc("<p,neutral>Hey! You!");
     ~chatplayer("<p,neutral>Who? Me?");
