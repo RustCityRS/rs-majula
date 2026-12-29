@@ -9,7 +9,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
-use rs_test::{runner, server};
+use rs_test::runner;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -104,6 +104,8 @@ fn farmer(
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[FARMING] = 50;
     player.stats.levels[FARMING] = 50;
+    // Experience for level 50, so a gain does not recompute the level from nothing.
+    player.stats.xp[FARMING] = 1_013_330;
     for (slot, (id, count)) in ids.into_iter().enumerate() {
         player
             .invs
