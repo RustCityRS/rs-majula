@@ -1011,13 +1011,15 @@ fn the_trials_play_from_brundt_to_the_fremennik_name() {
         seer(engine, client);
 
         empty(engine, client);
+        // The fights on the way gave some combat xp of their own.
+        let attack = xp(engine, client, 0);
         talk(engine, client, "viking_brundt", &[]);
         for _ in 0..4 {
             shown(engine, client, &[]);
             watch(engine, client, 5);
         }
         assert_eq!(var(engine, client, "viking"), 10, "complete");
-        assert_eq!(xp(engine, client, 0), 130_344_310 + 28124, "attack xp");
+        assert_eq!(xp(engine, client, 0) - attack, 28124, "attack xp");
         no_errors(engine);
     });
 }
