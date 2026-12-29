@@ -523,7 +523,8 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
             (2442, 4600),
             &[],
         );
-        op_loc(
+        let half = coord(engine, &client);
+        let up = op_loc(
             engine,
             &mut client,
             1,
@@ -531,7 +532,14 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
             (2442, 4600),
             &["Climb Up."],
         );
-        assert_eq!(coord(engine, &client).2, 2, "at the top");
+        assert_eq!(
+            coord(engine, &client).2,
+            2,
+            "at the top, from {half:?}: {:?} {:?} {:?}",
+            up.texts,
+            up.messages,
+            up.unanswered
+        );
         let cog = (2443, 4599);
         for obj in ["swamp_tar", "tinderbox", "molten_glass"] {
             use_on(
