@@ -1335,11 +1335,13 @@ fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
     );
     engine.harness_close_modal(client.pid);
     settle(engine, &mut client, 2);
+    // the backpack's first button op (`[if_button1,inventory:inv]` runs `opheld1`): Read
+    let slot = slot_of(engine, &client, NOTES);
     let mut p = ClientPacket::new();
     p.p4(149 << 16)
-        .p2_alt2(slot_of(engine, &client, NOTES))
-        .p2_alt1(id(engine, "obj", NOTES).int());
-    client.send(ClientProt::OpHeld1, &p.finish());
+        .p2_alt3(id(engine, "obj", NOTES).int())
+        .p2_alt1(slot);
+    client.send(ClientProt::IfButton1, &p.finish());
     let notes = watch(engine, &mut client, 3);
     for line in ["Consortium Meeting 43517", "Yellow Fortune was suggested"] {
         let all = notes.texts.join(" ");
@@ -1402,7 +1404,7 @@ fn the_meeting_is_attended_and_the_quest_ends() {
                     .npcs
                     .iter()
                     .flatten()
-                    .any(|n| n.npc.uid.id() == want.int() as u16),
+                    .any(|n| n.npc.uid.id() == want),
                 "{npc} is gone"
             );
         }
