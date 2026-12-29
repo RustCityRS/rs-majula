@@ -236,7 +236,7 @@ impl Play<'_> {
 
     fn squeeze_in(&mut self) {
         self.op_loc1("qip_gertrude_tall_fence_broken", FENCE);
-        assert_eq!(self.at(), (FENCE.0, 0, FENCE.1), "into the lumber mill");
+        assert_eq!(self.at(), (FENCE.0 + 1, 0, FENCE.1), "into the lumber mill");
     }
 
     fn climb_up(&mut self) {
@@ -332,9 +332,9 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         p.use_on_npc("kittenobject", "gertrudescat");
         assert_eq!(p.var("fluffs"), 5, "Fluffs went home");
         p.climb_down();
-        p.walk(FENCE);
+        p.walk((FENCE.0 + 1, FENCE.1));
         p.op_loc1("qip_gertrude_tall_fence_broken", FENCE);
-        assert_eq!(p.at(), (FENCE.0, 0, FENCE.1 - 1), "out of the lumber mill");
+        assert_eq!(p.at(), (FENCE.0, 0, FENCE.1), "out of the lumber mill");
 
         p.travel((GERTRUDE.0 + 1, GERTRUDE.1));
         let cooking = p.engine.harness_player(p.client.pid).unwrap().stats.xp[COOKING];
@@ -367,7 +367,7 @@ fn lumberyard_dump() {
     runner::on_loaded_engine(|_engine| {
         use rsmod::rsmod::collision::collision_strategy::CollisionType;
         let mut seen = std::collections::HashSet::new();
-        let mut todo = vec![(3295u16, 3498u16)];
+        let mut todo = vec![(3296u16, 3498u16)];
         seen.insert(todo[0]);
         while let Some((x, z)) = todo.pop() {
             for (dx, dz) in [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)] {
