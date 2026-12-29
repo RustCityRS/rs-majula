@@ -1,0 +1,276 @@
+// The Chosen Commander, part 1: Undak's request, the nursery, the poisoned foods, the merchants,
+// the accusation. Every line is T's (Transcript:The Chosen Commander, oldid 7000070).
+// No source found: any chathead expression (every line is neutral), the "Other options" and
+// "(Repeat)" branches, Gundik/Tindar/Durgok/Zenkog (the other four vendors) and what the fourth sick
+// child ate, the wrong-merchant accusation's lines past the 5,000 coin fine.
+
+[opnpc1,chosen_undak_0]
+@chosen_undak_talk;
+[opnpc1,chosen_undak_40]
+@chosen_undak_talk;
+[opnpc1,chosen_undak_90]
+@chosen_undak_talk;
+
+[label,chosen_undak_talk]
+switch_int (%chosen_quest) {
+    case ^chosen_not_started : @chosen_undak_start;
+    case ^chosen_started : @chosen_undak_nursery;
+    case ^chosen_questioning_children : @chosen_undak_foods;
+    case ^chosen_foods_known : @chosen_undak_vendors;
+    case ^chosen_vendors_asked : @chosen_undak_vendors_done;
+    case ^chosen_zanik_fled : @chosen_undak_search;
+    case ^chosen_searching : @chosen_undak_search_again;
+    case ^chosen_zanik_banished : @chosen_undak_objective;
+    case ^chosen_ham_task : @chosen_undak_ham_task_again;
+    case default : @chosen_undak_idle;
+}
+
+[label,chosen_undak_idle]
+~chatnpc("<p,neutral>Surface-dweller. Have a good day.");
+
+[label,chosen_undak_start]
+~chatnpc("<p,neutral>Surface-dweller. Have a good day.");
+def_int $o = ~p_choice2("Who are you?", 1, "Can I help with anything?", 2);
+if ($o = 1) {
+    // No source found: Undak's answer.
+    return;
+}
+~chatplayer("<p,neutral>Can I help with anything?");
+~chatnpc("<p,neutral>Actually, yes. Tell me, surface-dweller: do you know how we Dorgeshuun raise our children?");
+def_int $a = ~p_choice3("Yes.", 1, "No.", 2, "What's this got to do with me?", 3);
+if ($a = 1) {
+    ~chatplayer("<p,neutral>Yes.");
+} else if ($a = 2) {
+    ~chatplayer("<p,neutral>No.");
+} else {
+    ~chatplayer("<p,neutral>What's this got to do with me?");
+    ~chatnpc("<p,neutral>I am coming to that. Please indulge me.");
+}
+~chatnpc("<p,neutral>Children of the city are not raised by their natural parents. They are raised together in the city nursery. Every child has the same start in life. No one in Dorgesh-Kaan is rich or poor from birth. Their achievements in life are their own. I am captain of the guard not because of some family tradition, but because that is where my talent lay and that is what I chose.");
+def_int $b = ~p_choice2("That's horrible!", 1, "Okay. What's your point?", 2);
+if ($b = 1) {
+    ~chatplayer("<p,neutral>That's horrible!");
+    ~chatnpc("<p,neutral>It is different from your way. I am not judging you; please do not judge us. I merely wished to impress onto you how important the nursery is.");
+} else {
+    ~chatplayer("<p,neutral>Okay. What's your point?");
+}
+~chatnpc("<p,neutral>A whole future generation is raised together. If anything were to happen to them... I am sure you understand. Lately, some of the children have fallen ill. It could be nothing... but it could be another plot by the H.A.M. movement. I do not like asking for your help, surface-dweller, but this matter is more important than my pride. You have dealt with the H.A.M. movement before and may be able to help me. Will you accompany me to the nursery?");
+def_int $c = ~p_choice2("Let's go.", 1, "Not now.", 2);
+if ($c = 2) {
+    ~chatplayer("<p,neutral>Not now.");
+    return;
+}
+~chatplayer("<p,neutral>Let's go.");
+~chatnpc("<p,neutral>The nursery is at the top of the nearby stairs.");
+~chosen_set_progress(^chosen_started);
+
+[label,chosen_undak_nursery]
+~chatnpc("<p,neutral>The nursery is at the top of the nearby stairs.");
+
+[label,chosen_undak_foods]
+~chatnpc("<p,neutral>Surface-dweller, we should question the children inside and outside the nursery. We need to find foods that were eaten by the sick children, but not by the healthy ones. I think we are looking for two foods in total.");
+if (~chosen_children_questioned = true) {
+    @chosen_undak_worked_out;
+}
+
+// "The Poisoned Foods": the player names the two.
+[label,chosen_undak_worked_out]
+def_int $o = ~p_choice2("I've worked out which foods are poisoned.", 1, "I need to do something else.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>I need to do something else.");
+    return;
+}
+~chatplayer("<p,neutral>I've worked out which foods are poisoned.");
+// The children's foods (T): Andil gloop and gumbo, Delgon burger and gloop, Gerdi burger and gumbo.
+// Each food is eaten by two of three, so a pair the three differ on is the answer; the two foods
+// whose children are all sick, per T's own example, are gloop and gumbo.
+def_int $p = ~p_choice3("Green gloop soup and frogspawn gumbo.", 1, "Frogburger and green gloop soup.", 2, "Frogburger and frogspawn gumbo.", 3);
+if ($p ! 1) {
+    ~chatnpc("<p,neutral>I do not think that is right. Ask the children again.");
+    return;
+}
+~chatnpc("<p,neutral>Good. I hope you are right about which ones. Now, we should question the vendors who sold those foods. The food vendors have been buying 'exotic' spices from human merchants recently, to add extra flavours to their foods. The poison must have been in one of these special ingredients. We should ask the vendors which merchants they bought ingredients from. If the vendors of the poisoned foods both bought ingredients from the same human merchant, then we will have found our H.A.M. agent.");
+~chosen_set_progress(^chosen_foods_known);
+
+[label,chosen_undak_vendors]
+~chatnpc("<p,neutral>We should ask the vendors of the poisoned foods which merchants they bought ingredients from.");
+
+[label,chosen_undak_vendors_done]
+~chatnpc("<p,neutral>Both vendors bought from the same merchant. Go and accuse him, surface-dweller.");
+
+// Mernik, and the nursery, are the nursery's own npcs (not built): Torzek is where the talk starts.
+[opnpc1,chosen_torzek]
+if (%chosen_quest < ^chosen_started | %chosen_quest > ^chosen_walton_arrested) {
+    ~chatnpc("<p,neutral>Oh hello, surface-dweller.");
+    return;
+}
+~chatnpc("<p,neutral>Oh hello, surface-dweller. H-hello, Captain. I'm afraid some of the children are a bit poorly.");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Torzek. We're here to investigate.");
+~chatnpc("<p,neutral>Investigate? But... why would the city Guard be interested in sick children?");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>We suspect that the children have been poisoned.");
+~chatnpc("<p,neutral>P-poisoned? B-but who could have done this? Why? They're just children!");
+~chatplayer("<p,neutral>Have they eaten anything unusual lately?");
+~chatnpc("<p,neutral>Come to think of it, we did buy them all food from the market yesterday as a special treat. But they all ate it, not just the ones who got ill.");
+~chatplayer("<p,neutral>What did they have?");
+~chatnpc("<p,neutral>Each of them had two different things. Maybe you should ask them all what they had.");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Thank you, Torzek. That is what we were looking for. Surface-dweller, we should now question the children inside and outside the nursery. We need to find foods that were eaten by the sick children, but not by the healthy ones. I think we are looking for two foods in total.");
+if (%chosen_quest = ^chosen_started) {
+    ~chosen_set_progress(^chosen_questioning_children);
+}
+
+[opnpc1,chosen_sick_child_1]
+@chosen_child_andil;
+[opnpc1,chosen_sick_child_2]
+@chosen_child_delgon;
+[opnpc1,chosen_sick_child_3]
+@chosen_child_gerdi;
+
+[label,chosen_child_andil]
+~chatnpc("<p,neutral>Are you <displayname>? Zanik's friend?");
+if (%chosen_quest < ^chosen_questioning_children) {
+    return;
+}
+def_int $o = ~p_choice2("What food did you eat yesterday?", 1, "Yes.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Yes.");
+    return;
+}
+~chatplayer("<p,neutral>What food did you eat yesterday?");
+~chatnpc("<p,neutral>I had the green gloop soup and the *cough* frogspawn gumbo.");
+%chosen_talked_to_child_sick_1 = 1;
+
+[label,chosen_child_delgon]
+~chatnpc("<p,neutral>Ooooh...");
+if (%chosen_quest < ^chosen_questioning_children) {
+    return;
+}
+def_int $o = ~p_choice2("What food did you have yesterday?", 1, "Hang in there.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Hang in there.");
+    return;
+}
+~chatplayer("<p,neutral>What food did you have yesterday?");
+~chatnpc("<p,neutral>I had the frogburger and... oooh... the green gloop soup.");
+%chosen_talked_to_child_sick_2 = 1;
+
+[label,chosen_child_gerdi]
+~chatnpc("<p,neutral>I think I'm going to be sick...");
+if (%chosen_quest < ^chosen_questioning_children) {
+    return;
+}
+def_int $o = ~p_choice2("What food did you eat yesterday?", 1, "Hang in there.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Hang in there.");
+    return;
+}
+~chatplayer("<p,neutral>What food did you eat yesterday?");
+~chatnpc("<p,neutral>I had the frogburger and the frogspawn gumbo.");
+%chosen_talked_to_child_sick_3 = 1;
+
+// The two poisoned foods' vendors (Markog sells gumbo, Turgok the soup).
+[opnpc1,dorgesh_market_male2]
+if (%chosen_quest < ^chosen_foods_known | %chosen_quest > ^chosen_vendors_asked) {
+    ~chatnpc("<p,neutral>Frogspawn gumbo! Lovely, chewy and wet. Only 10gp a bowl. Do you want some, surface-dweller?");
+    return;
+}
+~chatnpc("<p,neutral>Frogspawn gumbo! Lovely, chewy and wet. Only 10gp a bowl. Do you want some, surface-dweller?");
+def_int $o = ~p_choice2("Which merchants have you bought ingredients from?", 1, "No, thanks.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>No, thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Which merchants have you bought ingredients from?");
+~chatnpc("<p,neutral>Yuir and Walton.");
+// No source found: 13 and 14 are our own stages.
+if (%chosen_quest = ^chosen_foods_known) {
+    ~chosen_set_progress(^chosen_markog_asked);
+}
+
+[opnpc1,dorgesh_market_male1]
+if (%chosen_quest < ^chosen_foods_known | %chosen_quest > ^chosen_vendors_asked) {
+    ~chatnpc("<p,neutral>Cave slime soup! Do you want to buy some soup? Only 10 coins a bowl.");
+    return;
+}
+~chatnpc("<p,neutral>Cave slime soup! Do you want to buy some soup? Only 10 coins a bowl.");
+def_int $o = ~p_choice2("Which merchants have you bought ingredients from?", 1, "No, thanks.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>No, thanks.");
+    return;
+}
+~chatplayer("<p,neutral>Which merchants have you bought ingredients from?");
+~chatnpc("<p,neutral>Walton and Xenia.");
+if (%chosen_quest = ^chosen_markog_asked) {
+    ~chosen_set_progress(^chosen_vendors_asked);
+}
+
+// Merchant Walton, merchant 1 (T's "Agent Unmasked").
+[opnpc1,chosen_merchant_1]
+if (%chosen_quest ! ^chosen_vendors_asked) {
+    ~chatnpc("<p,neutral>What do you want?");
+    return;
+}
+~chatnpc("<p,neutral>What do you want?");
+def_int $o = ~p_choice2("This is the one, Captain.", 1, "Goodbye.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+~chatplayer("<p,neutral>This is the one, Captain.");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Are you sure? If you accuse incorrectly, you will have to pay 5,000 coins as compensation.");
+def_int $s = ~p_choice2("Yes, I'm sure.", 1, "No, I'm not sure.", 2);
+if ($s = 2) {
+    ~chatplayer("<p,neutral>No, I'm not sure.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'm sure.");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Very well. Merchant, you are under arrest for the suspected poisoning of the city's food supply.");
+~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>Get your hands off me, goblin! I heard about you, <displayname>. You're a traitor to Saradomin.");
+def_int $r = ~p_choice3("How could you do this?", 1, "I never claimed to worship Saradomin.", 2, "You think Saradomin wants you to poison children?", 3);
+if ($r = 1) {
+    ~chatplayer("<p,neutral>How could you do this?");
+    ~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>Because, unlike you, I have the courage to stand up for my species and my god! These goblins will poison our society with their godless ways!");
+} else if ($r = 2) {
+    ~chatplayer("<p,neutral>I never claimed to worship Saradomin.");
+    ~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>Heathen! Humans like you are as bad as monsters! You should die down here along with your precious goblins!");
+} else {
+    ~chatplayer("<p,neutral>You think Saradomin wants you to poison children?");
+    ~chatnpc_specific("H.A.M. agent Walton", chosen_merchant_ham_arrested, "<p,neutral>They're not children! They're goblins!");
+}
+// Zanik steps out of the portal beside the arrested agent (cache npc chosen_zanik_20: she is shown
+// at chosen_zanik_location 1 (pendant) or 5).
+%chosen_zanik_location = 1;
+~chosen_set_progress(^chosen_walton_arrested);
+
+// The five other merchants: accusing one is wrong and costs 5,000 coins (T, S).
+[opnpc1,chosen_merchant_2]
+@chosen_wrong_merchant;
+[opnpc1,chosen_merchant_3]
+@chosen_wrong_merchant;
+[opnpc1,chosen_merchant_4]
+@chosen_wrong_merchant;
+[opnpc1,chosen_merchant_5]
+@chosen_wrong_merchant;
+[opnpc1,chosen_merchant_6]
+@chosen_wrong_merchant;
+
+[label,chosen_wrong_merchant]
+~chatnpc("<p,neutral>What do you want?");
+if (%chosen_quest ! ^chosen_vendors_asked) {
+    return;
+}
+def_int $o = ~p_choice2("This is the one, Captain.", 1, "Goodbye.", 2);
+if ($o = 2) {
+    ~chatplayer("<p,neutral>Goodbye.");
+    return;
+}
+~chatplayer("<p,neutral>This is the one, Captain.");
+~chatnpc_specific("Captain Undak", chosen_undak_0, "<p,neutral>Are you sure? If you accuse incorrectly, you will have to pay 5,000 coins as compensation.");
+def_int $s = ~p_choice2("Yes, I'm sure.", 1, "No, I'm not sure.", 2);
+if ($s = 2) {
+    ~chatplayer("<p,neutral>No, I'm not sure.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'm sure.");
+// No source found: the lines after a wrong accusation; the fine (T, S) is taken.
+inv_del(inv, coins, min(inv_total(inv, coins), ^chosen_accusation_fine));
+mes("You pay 5,000 coins in compensation.");

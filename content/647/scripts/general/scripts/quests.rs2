@@ -505,6 +505,9 @@ if (%peng_rak_quest = ^red_raktuber_complete) {
 if (%rocko_quest = ^rocko_complete) {
     $questpoints = add($questpoints, ^rocko_questpoints);
 }
+if (%chosen_quest = ^chosen_complete) {
+    $questpoints = add($questpoints, ^chosen_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]
