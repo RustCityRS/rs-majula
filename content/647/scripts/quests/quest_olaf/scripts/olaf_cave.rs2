@@ -59,7 +59,12 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
-// Any of the five keys, each fitting one lock shape. Content's own: no source says how the drop is picked.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+// A key only for a killer who carries none of the five (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11).
+if (~olaf_keys_held > 0) {
+    return;
+}
+// "The key is randomly selected from one of the five available" (2011 wiki "Key (Olaf's Quest)" 4074564, 2011-03-28).
 def_obj $key = olaf2_gate_key_1;
 switch_int (random(5)) {
     case 1 : $key = olaf2_gate_key_2;
@@ -68,6 +73,9 @@ switch_int (random(5)) {
     case 4 : $key = olaf2_gate_key_5;
 }
 obj_add(npc_coord, $key, 1, ^lootdrop_duration);
+
+[proc,olaf_keys_held]()(int)
+return(calc(inv_total(inv, olaf2_gate_key_1) + inv_total(inv, olaf2_gate_key_2) + inv_total(inv, olaf2_gate_key_3) + inv_total(inv, olaf2_gate_key_4) + inv_total(inv, olaf2_gate_key_5)));
 
 [opobj3,olaf2_gate_key_1] @olaf_key_take(olaf2_gate_key_1);
 [opobj3,olaf2_gate_key_2] @olaf_key_take(olaf2_gate_key_2);
@@ -83,16 +91,22 @@ if (inv_total(inv, $key) > 0) {
 @pickup_obj;
 
 // The rusty gate in the middle of the walkway: choose the lock shape that matches the key handle (2011 wiki,
-// Olaf's Quest). Key n answers to the n-th shape of interface 252 (content's own: no source pairs them).
+// Olaf's Quest). The handle of each key's cache model (24144, 24145, 24147, 24143, 24146) is a cross, a square,
+// a triangle, a star and a round one; the locks of interface 252 are square, cross, triangle, round, star.
+// "You do not need a key to open the gate when travelling in the other direction (east-to-west)."
+// (2011 wiki "Brine Rat Cavern" 4207092, 2011-04-27).
 [oploc1,olaf2_rusty_gate_puzzle]
+if (coordx(coord) > coordx(loc_coord)) {
+    ~open_and_close_door(olaf2_rusty_gate_puzzle_open, false, false);
+    return;
+}
 if_openmain(olaf2_lock_gate);
-p_delay(0);
 
-[if_button1,olaf2_lock_gate:olaf2_square_lock_button] @olaf_lock(olaf2_gate_key_1);
-[if_button1,olaf2_lock_gate:olaf2_cross_lock_button] @olaf_lock(olaf2_gate_key_2);
+[if_button1,olaf2_lock_gate:olaf2_square_lock_button] @olaf_lock(olaf2_gate_key_2);
+[if_button1,olaf2_lock_gate:olaf2_cross_lock_button] @olaf_lock(olaf2_gate_key_1);
 [if_button1,olaf2_lock_gate:olaf2_triangle_lock_button] @olaf_lock(olaf2_gate_key_3);
-[if_button1,olaf2_lock_gate:olaf2_circle_lock_button] @olaf_lock(olaf2_gate_key_4);
-[if_button1,olaf2_lock_gate:olaf2_star_lock_button] @olaf_lock(olaf2_gate_key_5);
+[if_button1,olaf2_lock_gate:olaf2_circle_lock_button] @olaf_lock(olaf2_gate_key_5);
+[if_button1,olaf2_lock_gate:olaf2_star_lock_button] @olaf_lock(olaf2_gate_key_4);
 
 [label,olaf_lock](obj $key)
 if (inv_total(inv, $key) < 1) {
@@ -113,7 +127,6 @@ if (%olaf2_gate_completed = 1) {
     return;
 }
 if_openmain(olaf2_skull_puzzle);
-p_delay(0);
 
 [if_button1,olaf2_skull_puzzle:olaf2_lever_right] @olaf_lever(1, 2);
 [if_button1,olaf2_skull_puzzle:olaf2_lever_top] @olaf_lever(2, 3);
