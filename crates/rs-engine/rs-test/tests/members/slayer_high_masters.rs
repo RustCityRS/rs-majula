@@ -105,6 +105,8 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
     for _ in 0..12 {
+        // Trying every side twice outlasts the silent-client logout.
+        client.send(ClientProt::NoTimeout, &[]);
         engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -205,6 +207,8 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, task: i32) 
             99 * life::SCALE,
         );
         ticks(engine, client, 3);
+        // Single combat: whatever else is biting must not stop the attack.
+        set_var(engine, client, "lastcombat", 0);
         client.op_npc(2, nid);
         for tick in 0..60 {
             // One life point, so a hit kills.
@@ -214,6 +218,7 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, task: i32) 
             if let Some(player) = engine.harness_player_mut(client.pid) {
                 life::set(player, 99 * life::SCALE);
             }
+            set_var(engine, client, "lastcombat", 0);
             engine.tick();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
