@@ -8,6 +8,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::BACKPACK;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
@@ -2147,9 +2148,25 @@ fn strong(engine: &mut Engine, c: &mut HarnessClient) {
     rs_test::life::set(p, 99 * rs_test::life::SCALE);
 }
 
+// Wield through the backpack's own option: that is what works out the attack
+// bonus and max hit, which an item put straight into `worn` never does.
+fn wield(engine: &mut Engine, client: &mut HarnessClient, obj: &str) {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let id = obj_type(engine, obj);
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let backpack = player.invs.get_mut(&inv).unwrap();
+    let slot = (0..28)
+        .find(|s| backpack.get(*s).is_none())
+        .expect("a free slot");
+    backpack.set(slot, id, 1);
+    settle(engine, client, 1);
+    client.if_button(2, BACKPACK, slot, id);
+    settle(engine, client, 2);
+}
+
 fn lobster_chest(engine: &mut Engine, c: &mut HarnessClient) {
     strong(engine, c);
-    wear(engine, c, 3, "rune_scimitar");
+    wield(engine, c, "rune_scimitar");
     stand(engine, c, 0, (WRECK_X + 34, WRECK_Z + 23));
     let opened = use_loc(engine, c, "ahoy_chest_closed", WRECK_X + 34, WRECK_Z + 22);
     let want = npc_id(engine, "giant_lobster");
