@@ -1,0 +1,170 @@
+// Drorkar at the power station (and Bordiss in his place from stage 150, when the multi shows Bordiss).
+[opnpc1,icemt_bordiss_drorkar_multi]
+if (%icemt_quest = ^perils_complete) {
+    return;
+}
+if (%icemt_quest = ^perils_crate_found & inv_total(inv, icemt_crate) > 0) {
+    @perils_drorkar_delivery;
+}
+if (%icemt_quest >= ^perils_oracle_warned & %icemt_quest < ^perils_plans) {
+    @perils_drorkar_argue;
+}
+if (%icemt_quest < ^perils_letter_taken) {
+    ~chatnpc("<p,angry>If you see the delivery guy, tell him he'd better get here or he's out of a job. Now, what do you want?");
+} else {
+    ~chatnpc("<p,angry>You again? What is it now?");
+}
+@perils_drorkar_menu;
+
+[label,perils_drorkar_delivery]
+~chatnpc("<p,neutral>Are you here with the last part of the delivery?");
+~chatplayer("<p,neutral>Yes.");
+~chatnpc("<p,happy>About time. Now I can finally bring the station up to full capacity.");
+inv_del(inv, icemt_crate, 1);
+~mesbox("Drorkar's assistant takes a large egg from the crate and carries it to the other room of the power station.");
+~chatnpc("<p,neutral>Now, since you're here, I've got another job for you. Take this letter to Brother Bordiss in the Monastery, to the north-east of here.");
+inv_add(inv, icemt_letter, 1);
+~perils_set_progress(^perils_letter_taken);
+def_int $choice = ~p_choice3("I'm not your errand <text_gender("boy", "girl")>.", 1, "Okay.", 2, "What are you doing to those poor hatchling dragons?", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>I'm not your errand <text_gender("boy", "girl")>.");
+    ~chatnpc("<p,angry>Oh, honestly. It's a quest, then. Deliver it and you'll get a Quest Point and a bunch of 'Letter-delivering' XP, or something. Now get going!");
+} else if ($choice = 2) {
+    ~chatplayer("<p,neutral>Okay.");
+} else {
+    @perils_drorkar_dragons;
+}
+
+[label,perils_drorkar_menu]
+def_int $choice;
+if (%icemt_quest < ^perils_letter_taken) {
+    $choice = ~p_choice5("What is this place?", 1, "What is it powering?", 2, "Do you have a quest for me?", 3, "What is the delivery?", 4, "What are you doing to those poor hatchling dragons?", 5);
+} else {
+    $choice = ~p_choice5("What is this place?", 1, "What is it powering?", 2, "Do you have a quest for me?", 3, "Will the delivery guy lose his job?", 4, "What are you doing to those poor hatchling dragons?", 5);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>What is this place?");
+    ~chatnpc("<p,neutral>This, human, is the future. This generator provides power for the mine's machinery, all day, every day! It will dramatically increase industrial productivity and enhance the dwarven economy.");
+    def_int $c2 = ~p_choice2("How does it work?", 1, "Forget it. I don't care, anyway.", 2);
+    if ($c2 = 1) {
+        ~chatplayer("<p,quiz>How does it work?");
+        ~chatnpc("<p,neutral>It uses a turbine driven by the hot air from people asking stupid questions.");
+        ~chatplayer("<p,quiz>Really?");
+        ~chatnpc("<p,angry>Of course not, you idiot! But I'm hardly going to give industrial secrets to anyone who turns up. Now, leave me alone.");
+        ~chatplayer("<p,sad>There's no need to be sarcastic.");
+        ~chatnpc("<p,angry>Then don't ask stupid questions! This is cutting-edge dwarven technology and I'm not going to give away its secrets to anyone who turns up.");
+    } else {
+        ~chatplayer("<p,neutral>Forget it. I don't care, anyway.");
+    }
+} else if ($choice = 2) {
+    ~chatplayer("<p,quiz>What is it powering?");
+    ~chatnpc("<p,neutral>At the moment, Nurmof's pickaxe machine. He was having trouble meeting demand, so he automated the construction process. His machine needed a power source and that's where we came in. That's just the start! As there are more pickaxes, there will be more metal being mined. This metal will need to be turned into products. So, there will be more machines and more power stations like this one to power them, and so on, towards a prosperous future!");
+} else if ($choice = 3) {
+    ~chatplayer("<p,quiz>Do you have a quest for me?");
+    ~chatnpc("<p,angry>Oh, yes, a quest for a brave adventurer. I want you to fetch me the Helmet of the Dwarf Lords from the Mountains of Gold. Then I will reward you with a magic pickaxe. No, I don't have a quest! Do I look like some layabout who needs passing adventurers to do his work for him? Now, I've got work to do, so let me get to it.");
+} else if ($choice = 4) {
+    if (%icemt_quest < ^perils_letter_taken) {
+        ~chatplayer("<p,quiz>What is the delivery?");
+        ~chatnpc("<p,neutral>New resources for the power station.");
+        ~chatplayer("<p,quiz>What resources?");
+        ~chatnpc("<p,angry>Oh, yes, like I'm going to give industrial details to anyone who walks in.");
+    }
+    ~chatplayer("<p,quiz>Will the delivery guy lose his job?");
+    ~chatnpc("<p,neutral>I'm not sure yet. It depends what mood I'm in when I get back to Keldagrim and speak to his manager.");
+    ~chatplayer("<p,sad>It wasn't his fault.");
+    ~chatnpc("<p,angry>Of course it was his fault! He should have been more careful.");
+    ~chatplayer("<p,sad>That's horrible.");
+    ~chatnpc("<p,neutral>It's a privilege of being rich and powerful.");
+    ~chatplayer("<p,neutral>Fair enough.");
+} else {
+    @perils_drorkar_dragons;
+}
+
+[label,perils_drorkar_dragons]
+~chatplayer("<p,sad>What are you doing to those poor hatchling dragons?");
+~chatnpc("<p,angry>Oh, honestly. Another bleeding-heart human 'hero' thinks <text_gender("he", "she")> can tell me what I can or can't do. Listen, dragons' stomachs are some of the most efficient heat production systems in the world. Normally, only adult dragons breathe fire, but if the young are force-fed coal then they can burn it more efficiently than any furnace.");
+def_int $choice = ~p_choice2("But it's cruel!", 1, "Fair enough.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>But it's cruel!");
+    ~chatnpc("<p,angry>I don't have to justify myself to you! These dragons are the property of the Keldagrim Mining Consortium and we can do what we like with them. Concern over animal welfare cannot be allowed to hold back the glorious march of industrial progress!");
+    ~chatplayer("<p,neutral>Goodbye.");
+} else {
+    ~chatplayer("<p,neutral>Fair enough.");
+}
+
+// The argument after the Oracle's warning (stage 120 and on, until the plans are in hand).
+[label,perils_drorkar_argue]
+~chatnpc("<p,angry>You again? What is it now?");
+def_int $loop = 0;
+while ($loop = 0) {
+    def_int $choice = ~p_choice4("You've got to shut down this power station!", 1, "I gave your letter to Brother Bordiss.", 2, "What are you doing to those poor hatchling dragons?", 3, "Nothing.", 4);
+    if ($choice = 1) {
+        ~perils_drorkar_shutdown;
+        return;
+    } else if ($choice = 2) {
+        ~chatplayer("<p,neutral>I gave your letter to Brother Bordiss.");
+        ~chatnpc("<p,happy>Good! About time.");
+        ~chatplayer("<p,neutral>He says he didn't say the power station couldn't be built; he said it shouldn't be built.");
+        ~chatnpc("<p,angry>Oh dear, oh dear! I suppose we'd better pull it down now because Brother Bordiss thinks we might be doing a bad thing.");
+        ~chatplayer("<p,quiz>Really?");
+        ~chatnpc("<p,angry>Don't be stupid!");
+    } else if ($choice = 3) {
+        @perils_drorkar_dragons;
+    } else {
+        ~chatplayer("<p,neutral>Nothing.");
+        return;
+    }
+}
+
+[proc,perils_drorkar_shutdown]
+~chatplayer("<p,angry>You've got to shut down this power station!");
+~chatnpc("<p,quiz>Really? Why is that, then?");
+// Each argument the player makes in the order of the transcript; the last is the Oracle's.
+~chatplayer("<p,neutral>Bordiss said it shouldn't have been built.");
+~chatnpc("<p,angry>Bordiss? Pah! Bordiss is a failure. He's not fit to call himself a dwarf. He was too drunk and disorganised to finish his plans for an alternative power station. Now, he sits around all day with his little holier-than-thou club and thinks he can lecture ME?");
+~chatplayer("<p,quiz>What alternative power station?");
+~chatnpc("<p,neutral>Oh, it was a crazy idea. It was clear it would never have worked. Forget I even mentioned it.");
+~chatplayer("<p,neutral>It's making the monks' flowers die.");
+~chatnpc("<p,quiz>Monks' flowers? Who cares about some stupid monks' flowers?");
+~chatplayer("<p,neutral>Well, the monks do.");
+~chatnpc("<p,angry>Monks? Flowers? Pah! Things like natural beauty and spiritual fulfillment cannot be allowed to get in the way of industry! Ahem. I mean, naturally the death of the flowers is a bad thing but there is no conclusive evidence linking it to this power station.");
+~chatplayer("<p,angry>It's making the icefiends extinct. It's so much hotter than before, so they're melting.");
+~chatnpc("<p,neutral>That's nothing to do with us. It's all due to cows breaking wind. Oh, and volcanoes.");
+~chatplayer("<p,angry>But cows have always done that and there aren't any more volcanoes than before. Why is it getting hotter now?");
+~chatnpc("<p,angry>What I mean is, things that we dwarves or humans do can't possibly have an effect on the environment. The atmosphere and the ocean are endless reservoirs that can be dumped into without any repercussions! Now, leave me alone. I'm trying to increase the station's output.");
+~chatplayer("<p,angry>The Oracle predicted it would cause the end of civilisation!");
+~chatnpc("<p,quiz>The Oracle?");
+~chatplayer("<p,angry>Yes! She talked about icebergs melting, Entrana being flooded and Varrock turning into a desert!");
+~chatnpc("<p,angry>Oh, honestly. The idea that emissions from a station like this could affect the world's temperature are plain unfounded. These so-called 'oracles' are just out to make a quick gold piece out of your gullibility.");
+~chatplayer("<p,quiz>How does that work? She didn't even ask for any money!");
+~chatnpc("<p,angry>-whereas, I'm paid by the people who designed this power station, so you know I'm impartial. I say that this power station can't possibly be the problem. Anyway, it's not my decision. If you want to shut us down so badly then talk to Nurmof. I'm sure he'll be delighted that you want to shut down the power source for his new pickaxe machine.");
+~chatplayer("<p,neutral>I'll go and talk to Nurmof, then.");
+~chatnpc("<p,neutral>You do that. You'll find him down inside the Dwarven Mine, right underneath this power station.");
+if (%icemt_quest < ^perils_drorkar_argued) {
+    ~perils_set_progress(^perils_drorkar_argued);
+}
+
+// Pickpocketing Drorkar for the key (the spec: "Drorkar is pickpocketed for a Dwarven key"; Thieving 11).
+// No source found: the stage it opens at, that the key comes once, and that the attempt never fails, costs
+// no hitpoints and gives no Thieving XP (the quest's reward is the XP).
+[opnpc3,icemt_bordiss_drorkar_multi]
+if (%icemt_quest < ^perils_roses_withering | %icemt_quest >= ^perils_plans) {
+    mes("You can't pick this person's pocket.");
+    return;
+}
+if (stat(thieving) < 11) {
+    mes("You need a Thieving level of 11 to pick Drorkar's pocket.");
+    return;
+}
+if (inv_total(inv, icemt_key) > 0 | %icemt_bordiss_shown_items > 0) {
+    mes("You search Drorkar's pockets but find nothing.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You have no room to take anything.");
+    return;
+}
+mes("You attempt to pick Drorkar's pocket.");
+p_delay(2);
+inv_add(inv, icemt_key, 1);
+mes("You steal a Dwarven key from Drorkar's pocket.");

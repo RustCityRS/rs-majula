@@ -1,0 +1,282 @@
+// Jorral, at the outpost (2437,3347; cache 786's map n38_52): Making History's start and hub.
+// Lines are the 2012-11 runescape.wiki transcript's ("Transcript:Making History", The Outpost),
+// which is after the 2011 build: no earlier transcript was found, so every line is a candidate
+// to check. The transcript's curly quotes are plain here and its en dash is a hyphen.
+// Requirements (2011 wiki, Template:Questreq revid 592591): The Restless Ghost, Priest in Peril.
+// No source found: what Jorral says to a player who lacks them; the offer is not made.
+// No source found: the cutscene "Viewing the outpost" (skipped; its line is spoken in place).
+// No source found: whether the three helpers' menu is left after one choice (it repeats until all
+// three are heard); the "What do I need to do now?" answer (taken as the same three helpers).
+// Stages after the first are the later parts' (Erin, Droalak, Dron, the letters).
+[opnpc1,makinghistory_jorral]
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_journal & inv_total(inv, makinghistory_journal) > 0) {
+    @making_history_jorral_journal;
+}
+if (%makinghistory_prog = ^making_history_started & %makinghistory_ghost_prog = ^making_history_ghost_scroll & inv_total(inv, makinghistory_scroll1) > 0) {
+    @making_history_jorral_scroll;
+}
+if (%makinghistory_prog = ^making_history_started & %makinghistory_warr_prog = ^making_history_warr_story) {
+    @making_history_jorral_dron;
+}
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_letter) {
+    @making_history_jorral_letter;
+}
+if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_reply) {
+    @making_history_jorral_deliver;
+}
+switch_int (%makinghistory_prog) {
+    case ^making_history_not_started : @making_history_jorral_start;
+    case ^making_history_started : @making_history_jorral_hub;
+    case ^making_history_complete : @making_history_jorral_after;
+    case default : return;
+}
+
+[label,making_history_jorral_start]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>All is lost!");
+~chatplayer("<p,neutral>Sorry?");
+~chatnpc("<p,neutral>Just look around you! This great building will soon be in ruin.");
+~chatplayer("<p,neutral>Great building?");
+~chatnpc("<p,neutral>Of course! This building has a history spanning generations!");
+~chatplayer("<p,neutral>Ah, I see, a great history. But why will it be in ruin?");
+~chatnpc("<p,neutral>It's to be ripped apart to make way for King Lathas' new alchemists' lab.");
+~chatplayer("<p,neutral>Does the king not respect the outpost's G R E A T history?");
+~chatnpc("<p,neutral>Well, actually nobody knows what the history is. But there must be something. Wait a minute. You could help me!");
+~chatplayer("<p,neutral>Me?");
+if (%prieststart ! ^priest_complete | %priestperil < ^priestperil_complete) {
+    return;
+}
+~chatnpc("<p,neutral>Yes! Uncover the history of this building to convince King Lathas to leave it alone. Do you want to know more?");
+def_int $more = ~p_choice2("Tell me more.", 1, "I don't care about some dusty building.", 2);
+if ($more = 2) {
+    ~chatplayer("<p,neutral>I don't care about some dusty building.");
+    return;
+}
+~chatplayer("<p,neutral>Tell me more.");
+~chatnpc("<p,neutral>That's what I like to hear.");
+~chatnpc("<p,neutral>With many occupants over the years, the building has seen much action. It started life as an outpost. Its sole purpose: to see incoming armies before they saw the city of Ardougne.");
+~chatnpc("<p,neutral>If all goes well, I hope to be able to turn it into a museum as a monument to the area's history. What do you think?");
+def_int $think = ~p_choice2("Ok, I'll make a stand for history!", 1, "I don't care about some dusty building.", 2);
+if ($think = 2) {
+    ~chatplayer("<p,neutral>I don't care about some dusty building.");
+    return;
+}
+~chatplayer("<p,neutral>OK - I will make a stand for history!");
+~chatnpc("<p,neutral>Oh, thank you so much, you really are my saviour!");
+%makinghistory_prog = ^making_history_started;
+~send_quest_progress(^questlist_making_history, %makinghistory_prog, ^making_history_complete);
+~chatplayer("<p,neutral>But where should I start? What do I need to do now?");
+@making_history_jorral_helpers;
+
+// The three people who may help, one menu entry each; every entry is heard before the talk ends.
+[label,making_history_jorral_helpers]
+~chatnpc("<p,neutral>There are three people that may be able to help:");
+def_int $trader = 0;
+def_int $ghost = 0;
+def_int $warrior = 0;
+while ($trader = 0 | $ghost = 0 | $warrior = 0) {
+    def_int $who = ~p_choice3("A trader in Ardougne", 1, "A ghost in Port Phasmatys", 2, "A warrior in Rellekka", 3);
+    if ($who = 1) {
+        $trader = 1;
+        ~chatplayer("<p,neutral>A trader in Ardougne");
+        ~chatnpc("<p,neutral>There is a silver trader in East Ardougne called Erin, who I believe can help.");
+        ~chatplayer("<p,neutral>In what way can he help?");
+        ~chatnpc("<p,neutral>His Great Grandfather lived in this outpost according to the records. He must know something!");
+        ~chatplayer("<p,neutral>OK, I'll see what he has to say.");
+    } else if ($who = 2) {
+        $ghost = 1;
+        ~chatplayer("<p,neutral>A ghost in Port Phasmatys");
+        ~chatnpc("<p,neutral>I've been told that there's a ghost far off in Port Phasmatys that moans of losing his life to this place.");
+        ~chatplayer("<p,neutral>Sounds ominous. Does he have a name?");
+        ~chatnpc("<p,neutral>He does indeed. It's Droalak.");
+        ~chatplayer("<p,neutral>I'll track him down.");
+        ~chatnpc("<p,neutral>It might not be so simple! You'll need an amulet of ghostspeak to talk to him!");
+        ~chatplayer("<p,neutral>I've conversed with the dead before, that shouldn't be too much of a problem.");
+    } else {
+        $warrior = 1;
+        ~chatplayer("<p,neutral>A warrior in Rellekka");
+        ~chatnpc("<p,neutral>Up near the mountains, in Rellekka is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
+        ~chatplayer("<p,neutral>And how's he related to this outpost?");
+        ~chatnpc("<p,neutral>He isn't directly, but he's studied many wars, and as this used to be an outpost it should have been involved in some war.");
+        ~chatplayer("<p,neutral>That sounds simple enough.");
+        ~chatnpc("<p,neutral>He isn't the easiest person to talk to so you may need to speak to his brother, Blanin, first.");
+    }
+}
+
+// "Speak to Jorral again" (quest action in the transcript): the hub while the quest runs.
+// The menu returns after each answer, as the transcript's "initial" links show.
+[label,making_history_jorral_hub]
+def_int $choice = ~p_choice3("What's the story so far?", 1, "What do I need to do now?", 2, "Got to go, bye!", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>What's the story so far?");
+    ~making_history_story_so_far;
+    @making_history_jorral_hub;
+} else if ($choice = 2) {
+    ~chatplayer("<p,neutral>What do I need to do now?");
+    @making_history_jorral_helpers;
+} else {
+    ~chatplayer("<p,neutral>Got to go, bye!");
+}
+
+// The story so far by what Jorral has been given. The transcript has no line for the scroll
+// alone, the warrior's story alone, the scroll and the warrior's story together, nor for all
+// three once the letter is given: Jorral says nothing for those (listed for Tyler).
+[proc,making_history_story_so_far]
+def_int $journal = ~making_history_has_journal;
+def_int $scroll = ~making_history_has_scroll;
+def_int $warrior = ~making_history_has_warrior;
+if ($journal = 0 & $scroll = 0 & $warrior = 0) {
+    ~chatnpc("<p,neutral>What do you mean? You've discovered nothing!");
+} else if ($journal = 1 & $scroll = 0 & $warrior = 0) {
+    ~chatnpc("<p,neutral>From the journal you received detailing the experiences of a follower of Zamorak, we know that Zamorak followers were living in the outpost at some point, and that they were being a nuisance to Ardougne but the Journal ends abruptly, I think they were halted by someone, some force.");
+} else if ($journal = 1 & $scroll = 1 & $warrior = 0) {
+    ~chatnpc("<p,neutral>From the two pieces of evidence, we know that the outpost was lived in by followers of Zamorak, whom caused havoc to the nearby city of Ardougne. This must be the time of 'The Dreadful Years of Tragedy', which was stopped in 'The Great battle'. One of the survivors became King, which must be the current King Lathas' Great Grandfather and the other started the market place. But who stopped the Zamorakian followers?");
+} else if ($journal = 1 & $scroll = 0 & $warrior = 1) {
+    ~chatnpc("<p,neutral>From the two pieces of evidence, we know that the outpost was occupied by followers of Zamorak who caused havoc to the nearby city of Ardougne. Ardougne called in some Saradomin followers to deal with the problem. The two sides were led by ex-friends who settled their differences and decided to worship Guthix. But who survived and what happened to them?");
+}
+
+// Handed in: the journal (trader branch), scroll (ghost branch), Dron's story (warrior branch).
+[proc,making_history_has_journal]()(int)
+if (%makinghistory_trader_prog >= ^making_history_trader_done) {
+    return(1);
+}
+return(0);
+
+[proc,making_history_has_scroll]()(int)
+if (%makinghistory_ghost_prog = ^making_history_ghost_done) {
+    return(1);
+}
+return(0);
+
+[proc,making_history_has_warrior]()(int)
+if (%makinghistory_warr_prog = ^making_history_warr_done) {
+    return(1);
+}
+return(0);
+
+// Talking to Jorral with the scroll.
+[label,making_history_jorral_scroll]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>How's it going?");
+~chatplayer("<p,neutral>I have been in contact with the ghost you suggested, and I've recovered this:");
+mes("Jorral skims over the contents of the scroll.");
+~chatnpc("<p,neutral>Very interesting. So there was a great battle at the outpost. Then one of the survivors became king, and the other started the market place. Good work.");
+inv_del(inv, makinghistory_scroll1, 1);
+%makinghistory_ghost_prog = ^making_history_ghost_done;
+@making_history_jorral_next;
+
+// Talking to Jorral after getting Dron's information.
+[label,making_history_jorral_dron]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>How's it going?");
+~chatplayer("<p,neutral>I've talked to the warrior.");
+~chatnpc("<p,neutral>Excellent! What did he say?");
+~chatplayer("<p,neutral>Well...");
+~fade_out;
+// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
+p_delay(2);
+~fade_in;
+~chatplayer("<p,neutral>And then I asked him about getting the blood stains out of his clothes, but he didn't like that!");
+~chatnpc("<p,neutral>It seems you're lucky he didn't beat you up! Well done, that's another piece of the puzzle.");
+%makinghistory_warr_prog = ^making_history_warr_done;
+@making_history_jorral_next;
+
+// After a hand-in: the last piece brings the whole story and the letter, else the hub.
+[label,making_history_jorral_next]
+if (~making_history_has_journal = 1 & ~making_history_has_scroll = 1 & ~making_history_has_warrior = 1) {
+    @making_history_jorral_full_story;
+}
+@making_history_jorral_hub;
+
+// Upon giving Jorral the last piece of information.
+[label,making_history_jorral_full_story]
+~chatnpc("<p,neutral>It all makes sense now, I never realised there was quite so much history to this place, it was more than I could have hoped.");
+~chatplayer("<p,neutral>I'm glad to hear. What's the whole story?");
+~chatnpc("<p,neutral>Many years ago, there were two friends who fell out over their difference of opinion in religion. One decided to dedicate his life to Saradomin, the other to Zamorak. Years passed and the follower of Zamorak moved into this outpost with a group of others to cause havoc for the city of Ardougne. The people of the city called upon some Saradomin followers, who happened to be led by the other friend. A battle ensued that ended with the two ex-friends at the top of the outpost as the sole survivors. Realising their mistakes they made friends again. One decided to become King and spread the word of equality, and the other chose to start up a market where all could trade their wares equally and fairly. The one that became king is the great grandfather of the King Lathas that we know!");
+~chatplayer("<p,neutral>So what should I do now?");
+~chatnpc("<p,neutral>Well, what I'll do is write down the details you have provided in a more easy to digest manner, along with my plans for using this building as a museum.");
+~chatplayer("<p,neutral>Then I suppose you want ME to deliver it to the king?");
+~chatnpc("<p,neutral>You've got that right!");
+// The stage is set before the hand-over, so a full backpack falls to the "again" path, whose
+// full-pack line is sourced; no source for what Jorral says at this first hand-over when full.
+%makinghistory_trader_prog = ^making_history_trader_letter;
+if (inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, makinghistory_letter1, 1);
+
+// Talking to Jorral again, the letter given: held, or lost (or in the bank, or no room).
+[label,making_history_jorral_letter]
+if (inv_total(inv, makinghistory_letter1) > 0) {
+    ~chatnpc("<p,neutral>Have you taken that letter to King Lathas in Ardougne yet?");
+    ~chatplayer("<p,neutral>No, sorry.");
+    ~chatnpc("<p,neutral>Any time soon would be great.");
+    return;
+}
+~chatplayer("<p,neutral>Don't suppose you could give me the letter again?");
+if (inv_total(bank, makinghistory_letter1) > 0) {
+    ~chatnpc("<p,neutral>I bet you do have it. I bet you put it in your bank!");
+}
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Well I would give you the letter if you had space to carry it.");
+    return;
+}
+~chatnpc("<p,neutral>Ok. Just don't lose it again");
+inv_add(inv, makinghistory_letter1, 1);
+
+// Returning to Jorral with Drozal's journal (the transcript's "Returning to Jorral").
+[label,making_history_jorral_journal]
+~chatplayer("<p,neutral>Hi there.");
+~chatnpc("<p,neutral>How's it going?");
+~chatplayer("<p,neutral>I found a journal!");
+~chatnpc("<p,neutral>Good work. Let's see what it says.");
+mes("Jorral reads through the journal.");
+~chatnpc("<p,neutral>The person who wrote the journal spent time living in the outpost, following the order of Zamorak.");
+~chatplayer("<p,neutral>I see.");
+~chatnpc("<p,neutral>He talks of all the nasty things they did to the people of Ardougne, which I don't care to mention! It looks like they were stopped by someone. But it doesn't say who.");
+~chatplayer("<p,neutral>Interesting.");
+inv_del(inv, makinghistory_journal, 1);
+%makinghistory_trader_prog = ^making_history_trader_done;
+@making_history_jorral_next;
+
+// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revid 541990).
+[label,making_history_jorral_deliver]
+if (inv_total(inv, makinghistory_letter2) = 0) {
+    ~chatplayer("<p,neutral>I was given a letter to give to you from the king! But I seem to have lost it.");
+    ~chatnpc("<p,neutral>Perhaps he will give you another one.");
+    return;
+}
+~chatplayer("<p,neutral>I've been to see the king and he gave me this letter.");
+~chatnpc("<p,neutral>Quick, let me see.");
+mes("Jorral reads the letter.");
+~chatnpc("<p,neutral>Hurrah! Good work, you've done it. You've saved the outpost!");
+~chatplayer("<p,neutral>My pleasure.");
+~chatnpc("<p,neutral>I can now continue with my plans for this place. Thank you.");
+~fade_out;
+// The museum: every exhibit is a multiloc on makinghistory_objloc (bit 20 of varp 604).
+%makinghistory_objloc = 1;
+// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
+p_delay(2);
+~fade_in;
+~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
+queue(making_history_complete, 0, 0);
+
+// After the quest (the transcript's "Post-quest"). Its menu's other entry, the Meeting History
+// quest's, is left out, so the line is said without a menu.
+[label,making_history_jorral_after]
+~chatplayer("<p,neutral>How's the outpost?");
+~chatnpc("<p,neutral>It's perfectly good. Thanks for the help again. Feel free to browse the room next door!");
+
+// 3 quest points, 1,000 Crafting and 1,000 Prayer experience, 750 coins (2011 wiki revision
+// 4271084). The scroll's title, key and text: youtube.com/watch?v=h7wyhX7dVyY (2011, 6:36) and
+// youtube.com/watch?v=Zx3kY_imHmk (14:51). The coins are given on the scroll as on the other
+// quests, the stage set first so a full backpack cannot undo the end.
+// STAND-IN: the key's zoom on the scroll, not measured: 200.
+[queue,making_history_complete]
+inv_del(inv, makinghistory_letter2, 1);
+%makinghistory_prog = ^making_history_complete;
+inv_add(inv, coins, 750);
+stat_advance(crafting, 10000);
+stat_advance(prayer, 10000);
+session_log(^log_adventure, "Quest complete: Making History");
+~send_quest_complete2(^questlist_making_history, makinghistory_key, 200, ^making_history_questpoints, "You have completed 'Making History'!", "1000 Prayer XP, 1000 Crafting XP, 750 gold coins. Use the enchanted key all over RuneScape! Visit the silver trader for help.");

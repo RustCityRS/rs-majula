@@ -1,11 +1,11 @@
 use crate::core::Engine;
 use crate::info::{NpcSnapshot, PlayerSnapshot};
 use crate::phases::shared::panic_message;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_entity::BuildArea;
 use rs_entity::InteractionTarget;
 use rs_grid::CoordGrid;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_info::Visibility;
 use rs_protocol::network::game::info_prot::PlayerInfoProt;
 use rs_util::{Nid, Pid};
@@ -51,6 +51,9 @@ impl Engine {
                 }
             }
         }
+        #[cfg(rev = "592")]
+        self.player_renderer
+            .limit_region_moves(crate::info::PlayerInfo::MAX_REGION_MOVES);
         self.player_list.put_pids(pids);
     }
 
@@ -67,7 +70,7 @@ impl Engine {
         };
 
         active.player.reorient(pathing_face);
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             active.player.sync_move_speeds();
             if active.player.info.vis != Visibility::Hard {

@@ -24,11 +24,18 @@ impl ServerProtMessage for LocDel {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for LocDel {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1_alt2(self.shape_angle);
         buf.p1(self.coord);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1_alt1(self.shape_angle);
+        buf.p1_alt3(self.coord);
     }
 
     fn sizeof(&self) -> usize {

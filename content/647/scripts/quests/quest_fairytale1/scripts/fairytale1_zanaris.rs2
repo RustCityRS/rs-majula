@@ -1,0 +1,136 @@
+// Sources: T = 2015 transcript, W = 2011 wiki copy (see configs/fairytale1.constant).
+// Stages 20 to 80 are inferred from the cache multis (fairy_*_multi), see the PR.
+
+// T: Slim Louie and Fat Rocco brush the player off before the Godfather.
+[opnpc1,fairy_henchman2_multi]
+~chatnpc_specific("Slim Louie", fairy_henchman2, "<p,angry>Don' say nuffin' to me! Say it to da boss!");
+
+[opnpc1,fairy_henchman1_multi]
+~chatnpc_specific("Fat Rocco", fairy_henchman1, "<p,angry>Ah don' talk to humans! Yous wanna talk, talk to da boss!");
+
+[opnpc1,fairy_godfather_multi]
+switch_int(%fairy_farmers_quest) {
+    case ^fairytale1_to_zanaris : @fairytale1_godfather_start;
+    case ^fairytale1_have_list, ^fairytale1_zandar_read, ^fairytale1_skull_asked, ^fairytale1_items_named, ^fairytale1_enchanted : @fairytale1_godfather_busy;
+    case ^fairytale1_have_queens : @fairytale1_godfather_finish;
+    case default : mes("Nothing interesting happens.");
+}
+
+[label,fairytale1_godfather_busy]
+~chatnpc_specific("Fat Rocco", fairy_henchman1, "<p,angry>Da Boss is a busy fairy! He don' have time to talk to yous humans. Vamoose!");
+
+[label,fairytale1_godfather_start]
+~chatplayer("<p,quiz>Who are you? Where's the Fairy Queen? What's going on here? Where's the Fairy Queen's throne gone?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Ciao esploratore! So many questions. Whicha one would you hava me answer first?");
+@fairytale1_godfather_menu;
+
+[label,fairytale1_godfather_menu]
+@multi5("Who are you?", fairytale1_godfather_who, "Where's the Fairy Queen?", fairytale1_godfather_queen, "What's going on here?", fairytale1_godfather_going, "Where's the Fairy Queen's throne gone?", fairytale1_godfather_throne, "That's all, thanks.", fairytale1_godfather_done);
+
+[label,fairytale1_godfather_who]
+~chatplayer("<p,quiz>Who are you?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Me?! I am-a da Fairy Godfather.");
+~chatplayer("<p,confused>...?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>I see-a by your face dat you have-a not-a heard of-a me. Irrispettoso, eet iz of no eemportance. You weesh-a to know sometheeng else or no?");
+@fairytale1_godfather_menu;
+
+[label,fairytale1_godfather_queen]
+~chatplayer("<p,quiz>Where's the Fairy Queen?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,sad>Ah, eet iz a trageec-a tale. Da Queen Bee she is-a, how-you-say, seek?");
+~chatplayer("<p,quiz>You mean sick? What happened?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,sad>Ah, a tragedy to be-a struck-a down so young. How-a much do ya know about-a da fairy folk, my beeg friend?");
+~chatplayer("<p,neutral>Not actually a whole deal, I'm afraid.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Well, let-a me enlighten yous. Zanaris iz-a nexus of-a da worlds. Da Queen Bee, she iz-a da guardian of-a all da folk dat live-a in Zanaris. So when-a these Tanglefoot arrives, da Queen Bee she-a goes to da Cosmic Temple area to kill-a eet, but something goes-a wrong. Da Queen Bee, she gets-a hurt and is-a now inna da magic sleep. She is-a being cared for by-a Fairy Nuff, who lives-a just north of-a da bank.");
+~chatplayer("<p,happy>Thanks. I'll go see her then. Goodbye.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Ciao. Oh, and <displayname()>...");
+~chatplayer("<p,quiz>Yes?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,angry>A word-a of advice. You be-a careful not to cause da trouble for da folk while you are in Zanaris. Ciao.");
+~chatplayer("<p,confused>What?");
+
+[label,fairytale1_godfather_going]
+~chatplayer("<p,quiz>What's going on here?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Hmm, an eenteresting question, my friend. I am-a trying to run-a da fairy kingdom, and youz iz-a being da irritating adventurer.");
+~chatplayer("<p,angry>That's not what I mean!");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>No, but-a dat iz da question I answered. Now iz-a dere anything else?");
+@fairytale1_godfather_menu;
+
+[label,fairytale1_godfather_throne]
+~chatplayer("<p,quiz>Where's the Fairy Queen's throne gone?");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>An eenteresting place to start... I am-a here, ze Queen Bee iz not. So my chair - eet iz-a here, her throne - eet iz-a not. Eez there anytheeng else? Ima a bizy fairy.");
+@fairytale1_godfather_menu;
+
+[label,fairytale1_godfather_done]
+~chatplayer("<p,neutral>That's all, thanks.");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,neutral>Eef there iz anytheeng I can-a help you weeth whilst you are-a veesiting Zanaris, plsi, do not-a trouble to bother me.");
+
+// T: Finishing Up. The Godfather takes the Queen's secateurs and the quest ends.
+[label,fairytale1_godfather_finish]
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Caio, <displayname()>. I am-a glad to see yous back! I was-a worried that the Tanglefoot would-a kill-a you too.");
+~chatplayer("<p,happy>You needn't have worried I managed to kill it!");
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Ben fatto, my friend! Da folk-a dey owe yous a great-a deal! So did-a yous getta back da Queen Bee's magic power?");
+if (inv_total(inv, fairy_queen_secateurs) = 0) {
+    // No source: the Godfather's reply when the player has not got them.
+    ~chatplayer("<p,sad>Not yet.");
+    return;
+}
+~chatplayer("<p,happy>I retrieved this pair of Enchanted secateurs. I think they must contain the Queen's missing magic.");
+inv_del(inv, fairy_queen_secateurs, 1);
+~chatnpc_specific("Fairy Godfather", fairy_godfather, "<p,happy>Grazie infinite! I will give them to da healing fairy. Da Queen Bee, she will-a soon be strong again!");
+queue(fairytale1_quest_complete, 0, 0);
+
+// T: Fairy Nuff gives the list of symptoms.
+[opnpc1,fairy_nuff_multi]
+@fairytale1_nuff;
+
+[opnpc1,fairy_nuff_multi2]
+@fairytale1_nuff;
+
+[label,fairytale1_nuff]
+switch_int(%fairy_farmers_quest) {
+    case ^fairytale1_to_zanaris : @fairytale1_nuff_list;
+    case ^fairytale1_complete : @fairytale1_nuff_after;
+    case default : mes("Nothing interesting happens.");
+}
+
+[label,fairytale1_nuff_after]
+~chatplayer("<p,quiz>How is the Fairy Queen doing?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>Not too well; the Godfather hasn't given me those secateurs yet.");
+
+[label,fairytale1_nuff_list]
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,sad>Sorry, I'm very busy and can't chat. If you want to know something go and talk to the Godfather.");
+~chatplayer("<p,neutral>I did, he said I should come and talk to you!");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,shock>Oh! Sorry, I didn't realize. What can I help you with then?");
+~chatplayer("<p,neutral>Actually it's more a case of what can I help you with? I told the Fairy Godfather that I would help you find a cure for the Queen.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,happy>Oh, thank you! I really need help. I have no idea what ails the Queen. You must be a mighty healer!");
+~chatplayer("<p,confused>Err... no, not me.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>A great druid then?");
+~chatplayer("<p,confused>Umm... 'fraid not.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>A shaman?");
+~chatplayer("<p,neutral>No.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>A surgeon?");
+~chatplayer("<p,neutral>No.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>A doctor, medic, nurse?");
+~chatplayer("<p,angry>No, no and no.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>So what are you then?");
+~chatplayer("<p,happy>I'm a mighty adventurer!");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,shock>A what?!");
+~chatplayer("<p,happy>A mighty adventurer!");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>Yes, I heard. It's just not what I was expecting to hear. But hang on, you might be just the sort of person I need to help me!");
+~chatplayer("<p,quiz>How is that, then?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,quiz>I'm sure the Godfather told you that the Queen is in an enchanted sleep?");
+~chatplayer("<p,neutral>Well sort of, I couldn't really understand everything he was talking about.");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>Shhh, somebody might hear. Look you're a visitor, so I'll tell you this much: it doesn't pay to talk about the Godfather behind his back. But back to the problem at hand - the Fairy Queen. She was brought here after her battle with the Tanglefoot in a terrible state, extremely weak and barely able to fly! Here. I've written down a list of her symptoms. When the Queen got back here, she was clearly weakening fast. It appears as if the magic force that is her life essence is slowly unraveling. I have put her in a state of tempus fugit, that will slow time down for her, and thus prolong the amount of time that she remains alive. Now, what I need you to do is find a mage by the name of Zandar Horfyre. He has spent many years studying magical illness. Take the list to him and ask him if he knows what ails the Queen, please.");
+inv_add(inv, fairy_symptoms_list, 1);
+~objbox(fairy_symptoms_list, "Fairy Nuff gives you a list of symptoms.", 250, 0, 0);
+~chatplayer("<p,quiz>That doesn't sound too difficult, where will I find him?");
+~chatnpc_specific("Fairy Nuff", fairy_nuff2, "<p,neutral>I believe he now resides in the Dark Wizards' tower near Falador, and <displayname()>, please hurry, I fear the Queen doesn't have much time left!");
+~fairytale1_set_progress(^fairytale1_have_list);
+
+// T: the Gatekeeper at the grove.
+[opnpc1,fairy_mindslayer_guard_multi]
+if (%fairy_farmers_quest < ^fairytale1_items_named) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,quiz>What are you doing all the way over here? Shouldn't you be at the market door?");
+~chatnpc_specific("Gatekeeper", fairy_mindslayer_guard, "<p,neutral>Yes, that's my usual spot, but the Godfather said I should be here, so here I am.");

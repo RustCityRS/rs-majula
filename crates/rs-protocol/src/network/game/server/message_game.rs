@@ -7,10 +7,10 @@ use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
 use rs_ver::STRING_TERMINATOR;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use std::borrow::Cow;
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(MessageGame, Immediate, VarByte)]
 pub struct MessageGame<'a> {
     pub text: &'a str,
@@ -38,14 +38,14 @@ impl ServerProtMessage for MessageGame<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(MessageGame, Immediate, VarByte)]
 pub struct MessageGame<'a> {
     pub kind: i32,
     pub text: &'a str,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl MessageGame<'_> {
     /// The message as 2011's client takes it: type, the name it is from (a
     /// request's) and its text. 289's client read a trade request off the
@@ -71,7 +71,7 @@ impl MessageGame<'_> {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for MessageGame<'_> {
     fn encode(&self, buf: &mut Packet) {
         let (msg_type, name, text) = self.parts();

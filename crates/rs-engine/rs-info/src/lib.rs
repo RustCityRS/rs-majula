@@ -134,9 +134,9 @@ pub struct EntityMasksCold {
     pub changetype: Option<TypeId>,
     #[cfg(all(since_530, before_647))]
     pub model_anims: Option<Box<[ModelAnim]>>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub move_speed: Option<u8>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub temp_move_speed: Option<u8>,
 }
 
@@ -221,9 +221,9 @@ impl EntityMasks {
                 changetype: None,
                 #[cfg(all(since_530, before_647))]
                 model_anims: None,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 move_speed: None,
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 temp_move_speed: None,
             }),
         }
@@ -392,7 +392,7 @@ impl EntityMasks {
         {
             self.model_anims = None;
         }
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         {
             self.move_speed = None;
             self.temp_move_speed = None;

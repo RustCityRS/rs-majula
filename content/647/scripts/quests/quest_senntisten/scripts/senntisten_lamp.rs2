@@ -1,0 +1,49 @@
+// The Temple at Senntisten's reward lamps (rs-majula-spec 647/quests/senntisten.toml, wiki-quest):
+// an experience lamp for 23,000 XP in a skill of level 50 or more, and two combat lamps for 20,000
+// XP each in a combat skill of level 50 or more. The interface is the genie lamp's (134).
+
+[opheld1,mah4_reward_lamp]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_senntisten;
+if_openmain(interface_134);
+
+[opheld1,mah4_reward_lamp_combat]
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_senntisten_combat;
+if_openmain(interface_134);
+
+[label,senntisten_lamp_confirm](stat $stat)
+if (stat_base($stat) < 50) {
+    ~mesbox("@red@This skill is not high enough to gain experience from this lamp.");
+    return;
+}
+if_close;
+inv_del(inv, mah4_reward_lamp, 1);
+%mah4_reward_lamp_used = 1;
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, 230000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 23000 <enum(stat, string, stat_names, $stat)> experience!");
+
+[label,senntisten_combat_lamp_confirm](stat $stat)
+if ($stat = prayer | stat_base($stat) < 50) {
+    ~mesbox("@red@This lamp can only be used on a combat skill of level 50 or more.");
+    return;
+}
+if ($stat ! attack & $stat ! strength & $stat ! defence & $stat ! hitpoints & $stat ! ranged & $stat ! magic) {
+    ~mesbox("@red@This lamp can only be used on a combat skill of level 50 or more.");
+    return;
+}
+if_close;
+inv_del(inv, mah4_reward_lamp_combat, 1);
+%mah4_combat_reward_lamps_used = add(%mah4_combat_reward_lamps_used, 1);
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = ^xplamp_lamp_genie;
+stat_advance($stat, 200000);
+sound_synth(found_gem, 1, 0);
+~mesbox("@dbl@Your wish has been granted!|You have been awarded 20000 <enum(stat, string, stat_names, $stat)> experience!");

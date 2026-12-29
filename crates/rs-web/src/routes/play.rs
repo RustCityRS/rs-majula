@@ -84,9 +84,10 @@ pub async fn title(State(app): State<Arc<App>>, headers: HeaderMap) -> Result<Re
         });
     let player_count: u32 = app.worlds_now().iter().map(|w| w.players).sum();
     let user = super::web_user(&app, &headers).await?;
+    let dev_board = super::shows_board(&app, &headers).await?;
     let html = app.templates.render(
         "views/title.html",
-        context! { news => Serde(news.as_slice()), player_count, user },
+        context! { news => Serde(news.as_slice()), player_count, user, dev_board },
     )?;
     Ok(html.into_response())
 }

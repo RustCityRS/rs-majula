@@ -1,0 +1,163 @@
+// A Soul's Bane, Tolna's room (l46_81, level 1): wiki oldid 517232 "Tolna": after the bridge a short
+// cutscene (Tolna's father pleads with his son), then the three-headed monster, three level 46 heads;
+// when they are beaten Tolna is human again and thanks the player; "Talk to him and he will return
+// you to the surface". Dialogue: transcript wayback 2016-04-30 ("Tolna").
+// Unsourced (For-Tyler list): head tiles, Tolna's and Brana's tiles, camera, the heads' hitpoints,
+// max hit, attack split, poison and aggression (the cache npcs carry no combat stats), the synths
+// being played on each death, Brana not standing in the room after the talk, and the dialogue
+// starting at once on the last head's death (the wiki only says to talk to him to leave).
+
+[proc,soulbane_tolna_head_tile](int $n)(coord)
+switch_int ($n) {
+    case 1 : return(1_46_81_26_34);
+    case 2 : return(1_46_81_29_34);
+}
+return(1_46_81_32_34);
+
+[proc,soulbane_tolna_head_type](int $n)(npc)
+switch_int ($n) {
+    case 1 : return(soulbane_final_tolna1);
+    case 2 : return(soulbane_final_tolna2);
+}
+return(soulbane_final_tolna3);
+
+[proc,soulbane_tolna_head_dead](int $n)(int)
+switch_int ($n) {
+    case 1 : return(%soulbane_final_tol1dead);
+    case 2 : return(%soulbane_final_tol2dead);
+}
+return(%soulbane_final_tol3dead);
+
+// A head not yet beaten and not already standing is put in the room.
+[proc,soulbane_tolna_spawn_head](int $n)
+if (~soulbane_tolna_head_dead($n) = 1) {
+    return;
+}
+def_coord $tile = ~soulbane_tolna_head_tile($n);
+if (npc_find($tile, ~soulbane_tolna_head_type($n), 2, 0) = true) {
+    return;
+}
+npc_add($tile, ~soulbane_tolna_head_type($n), 3000);
+
+[proc,soulbane_tolna_spawn_heads]
+~soulbane_tolna_spawn_head(1);
+~soulbane_tolna_spawn_head(2);
+~soulbane_tolna_spawn_head(3);
+
+// Arriving in the room: the first time at stage 5 the cutscene plays; later the heads simply stand.
+[proc,soulbane_tolna_arrive]
+if (%soulbane_prog = ^souls_bane_hope_done) {
+    if (%soulbane_final_seencut = 0) {
+        queue(soulbane_tolna_cutscene, 0, 0);
+        return;
+    }
+    ~soulbane_tolna_spawn_heads;
+    return;
+}
+if (%soulbane_prog = ^souls_bane_tolna_defeated) {
+    ~soulbane_tolna_spawn_human;
+}
+
+[proc,soulbane_tolna_spawn_human]
+if (npc_find(1_46_81_24_32, soulbane_tolna, 25, 0) = true) {
+    return;
+}
+npc_add(1_46_81_26_31, soulbane_tolna, 3000);
+
+[queue,soulbane_tolna_cutscene]
+def_coord $here = coord;
+npc_add(movecoord($here, 2, 0, 1), soulbane_brana, 100);
+cam_moveto(movecoord($here, 0, 0, -3), 600, 10, 3);
+cam_lookat(movecoord($here, 3, 0, 1), 150, 10, 3);
+p_delay(2);
+~chatnpc_specific("Brana", soulbane_brana, "<p,sad>Son! Is that you? Please speak to me! Tolna?");
+~chatnpc_specific("Tolna", soulbane_final_tolna1, "<p,angry>Why should I speak to you? Besides, I'm no longer the boy you once knew.");
+~chatnpc_specific("Brana", soulbane_brana, "<p,shock>What do you mean? You'll always be my son!");
+~chatnpc_specific("Tolna", soulbane_final_tolna1, "<p,angry>No. Something evil in this dungeon has morphed my body and mind.");
+~chatnpc_specific("Brana", soulbane_brana, "<p,sad>There must be a way. Don't give up so easily!");
+~chatnpc_specific("Tolna", soulbane_final_tolna1, "<p,angry>Don't give up? You had your chance to help me, 25 years it's taken you!");
+~chatnpc_specific("Brana", soulbane_brana, "<p,sad>Sorry, but your mother and I... tried so hard to find you!");
+~chatnpc_specific("Tolna", soulbane_final_tolna1, "<p,angry>Lies! Ah, we have a visitor!");
+~chatplayer("<p,neutral>Your father isn't lying.");
+~chatnpc_specific("Tolna", soulbane_final_tolna1, "<p,angry>Hah! If that's the way you think, then you shall both die!");
+cam_reset;
+if (npc_find(coord, soulbane_brana, 6, 0) = true) {
+    npc_del;
+}
+%soulbane_final_seencut = 1;
+~soulbane_tolna_spawn_heads;
+
+// A head falls: the player counts it (a queue, as an npc script cannot write a varp).
+[ai_queue3,soulbane_final_tolna1]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(soulbane_tolna_head_dead1, 0, 0);
+}
+
+[ai_queue3,soulbane_final_tolna2]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(soulbane_tolna_head_dead2, 0, 0);
+}
+
+[ai_queue3,soulbane_final_tolna3]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    queue(soulbane_tolna_head_dead3, 0, 0);
+}
+
+[queue,soulbane_tolna_head_dead1]
+%soulbane_final_tol1dead = 1;
+~soulbane_tolna_head_fell;
+
+[queue,soulbane_tolna_head_dead2]
+%soulbane_final_tol2dead = 1;
+~soulbane_tolna_head_fell;
+
+[queue,soulbane_tolna_head_dead3]
+%soulbane_final_tol3dead = 1;
+~soulbane_tolna_head_fell;
+
+[proc,soulbane_tolna_head_fell]
+if (%soulbane_final_tol1dead = 0 | %soulbane_final_tol2dead = 0 | %soulbane_final_tol3dead = 0) {
+    sound_synth(bane_tolna_death, 0, 0);
+    return;
+}
+if (%soulbane_prog ! ^souls_bane_hope_done) {
+    return;
+}
+sound_synth(bane_tolna_final_death, 0, 0);
+%soulbane_prog = ^souls_bane_tolna_defeated;
+~send_quest_progress(^questlist_souls_bane, %soulbane_prog, ^souls_bane_complete);
+~soulbane_tolna_spawn_human;
+def_coord $here = coord;
+npc_add(movecoord($here, 1, 0, 1), soulbane_brana, 100);
+~chatplayer("<p,neutral>Tolna?");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,confused>Sorry? What happened?");
+~chatplayer("<p,neutral>You've been trapped down here for years, I've come to rescue you on behalf of your parents.");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,neutral>Oh yeah. I was looking for the legacy of a civilisation that used to live down here.");
+~chatnpc_specific("Brana", soulbane_brana, "<p,happy>Son!");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,sad>Father? Oh. I'm so sorry, can you ever forgive me?");
+~chatnpc_specific("Brana", soulbane_brana, "<p,happy>Don't worry, I'm just glad you're back to yourself. Are you OK?");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,neutral>I'm fine, my memories are slowly returning. How's mother?");
+~chatnpc_specific("Brana", soulbane_brana, "<p,happy>She misses you dearly!");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,neutral>Where is she?");
+~chatplayer("<p,neutral>She's up at the surface waiting for you.");
+~chatnpc_specific("Brana", soulbane_brana, "<p,happy>Thank you traveller, I'm glad my wife and I never gave up hope. We should return to her and tell her the good news.");
+~chatnpc_specific("Tolna", soulbane_tolna, "<p,happy>Thank you so much, I truly owe you for your help.");
+~chatplayer("<p,happy>I'm just glad I could help!");
+if (npc_find(coord, soulbane_brana, 8, 0) = true) {
+    npc_del;
+}
+
+// "Talk to him and he will return you to the surface" (wiki 517232). He says nothing more here: the
+// transcript has no line for it. Tolna waits at the top of the rift from then on (soulbane_tolna_pres).
+[opnpc1,soulbane_tolna]
+if (%soulbane_prog ! ^souls_bane_tolna_defeated) {
+    return;
+}
+%soulbane_tolna_pres = 1;
+~soulbane_exit_rift;
+
+[oploc1,soul_bane_tolna_void_small]
+~soulbane_exit_rift;

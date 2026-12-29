@@ -12,8 +12,16 @@ pub struct NpcInfoAnim {
 #[cfg(before_647)]
 impl InfoMessage for NpcInfoAnim {
     fn encode<T: AsRef<[u8]> + AsMut<[u8]>>(&self, buf: &mut Packet<T>) {
-        buf.p2(self.seq.g2());
-        buf.p1(self.delay);
+        #[cfg(before_592)]
+        {
+            buf.p2(self.seq.g2());
+            buf.p1(self.delay);
+        }
+        #[cfg(rev = "592")]
+        {
+            buf.p2_alt1(self.seq.g2());
+            buf.p1_alt3(self.delay);
+        }
     }
 
     fn sizeof(&self) -> usize {

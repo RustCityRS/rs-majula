@@ -1,0 +1,182 @@
+// Bob's list of chores (the cache obj twocats_chores). Chore text is ours; the tasks are the wiki's (rs-majula-spec 647/quests/tail_of_two_cats.toml).
+[opheld1,twocats_chores]
+~mesbox("Bob's list:|1. Tidy the house: make Unferth's bed.|2. Warm the human: light the fire.|3. Feed the human: put a chocolate cake and a bucket of milk on the table.|4. Tidy the human: cut Unferth's hair.|5. Tidy the garden: weed Unferth's patch and plant four potato seeds.");
+
+[opheld1,twocats_recipe]
+~mesbox("A recipe for a chocolate cake.");
+
+// Bed (varbit twocats_chores_tidyhouse: 0 unmade, 1 made)
+[oploc1,twocats_bed_unmade]
+if (%twocats_quest ! ^twocats_chores) {
+    mes("Nothing interesting happens.");
+    return;
+}
+anim(human_pickupfloor, 0);
+p_delay(2);
+%twocats_chores_tidyhouse = ^twocats_bed_made;
+mes("You make the bed.");
+~tc_chores_check;
+
+// Fireplace (varbit twocats_chores_warmhuman: 0 gone out, 1 got wood, 2 lit)
+[oplocu,twocats_fireplace_gone_out]
+if (%twocats_quest ! ^twocats_chores | last_useitem ! logs) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, logs, 1);
+%twocats_chores_warmhuman = 1;
+mes("You place the logs in the fireplace.");
+
+[oplocu,twocats_fireplace_got_wood]
+if (%twocats_quest ! ^twocats_chores | last_useitem ! tinderbox) {
+    mes("Nothing interesting happens.");
+    return;
+}
+p_delay(2);
+%twocats_chores_warmhuman = ^twocats_fire_lit;
+mes("You light the fire.");
+~tc_chores_check;
+
+// Table (varbit twocats_chores_feedhuman: 0 bare, 1 empty, 2 milk, 3 cake, 4 cake and milk, 5 empty again once Unferth has eaten)
+[oplocu,twocats_table_empty] @twocats_table_use;
+[oplocu,twocats_table_milk] @twocats_table_use;
+[oplocu,twocats_table_cake] @twocats_table_use;
+[oplocu,twocats_table_bare] @twocats_table_use;
+
+[label,twocats_table_use]
+if (%twocats_quest ! ^twocats_chores | %twocats_chores_feedhuman >= ^twocats_table_fed) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (last_useitem = chocolate_cake) {
+    if (%twocats_chores_feedhuman = 1) {
+        inv_del(inv, chocolate_cake, 1);
+        %twocats_chores_feedhuman = 3;
+        mes("You put the cake on the table.");
+        return;
+    }
+    if (%twocats_chores_feedhuman = 2) {
+        inv_del(inv, chocolate_cake, 1);
+        %twocats_chores_feedhuman = 4;
+        mes("You put the cake on the table.");
+        ~twocats_table_eaten;
+        return;
+    }
+}
+if (last_useitem = bucket_milk) {
+    if (%twocats_chores_feedhuman = 1) {
+        inv_del(inv, bucket_milk, 1);
+        inv_add(inv, bucket_empty, 1);
+        %twocats_chores_feedhuman = 2;
+        mes("You put the milk on the table.");
+        return;
+    }
+    if (%twocats_chores_feedhuman = 3) {
+        inv_del(inv, bucket_milk, 1);
+        inv_add(inv, bucket_empty, 1);
+        %twocats_chores_feedhuman = 4;
+        mes("You put the milk on the table.");
+        ~twocats_table_eaten;
+        return;
+    }
+}
+mes("Nothing interesting happens.");
+
+// Unferth eats, leaving the table empty: five means the chore is done.
+[proc,twocats_table_eaten]
+p_delay(2);
+%twocats_chores_feedhuman = ^twocats_table_fed;
+mes("Unferth eats the cake and drinks the milk.");
+~tc_chores_check;
+
+[oploc1,twocats_table_empty]
+mes("It's a table.");
+[oploc1,twocats_table_milk]
+mes("It's a table with a bucket of milk on it.");
+[oploc1,twocats_table_cake]
+mes("It's a table with a chocolate cake on it.");
+[oploc1,twocats_table_cake_milk]
+mes("It's a table with a chocolate cake and a bucket of milk on it.");
+[oploc1,twocats_table_bare]
+mes("It's a bare table.");
+
+// Bookcase: the cake recipe (obj twocats_recipe).
+[oploc1,twocats_bookcase]
+if (%twocats_quest ! ^twocats_chores) {
+    mes("You search the bookcase but find nothing of interest.");
+    return;
+}
+if (inv_total(inv, twocats_recipe) > 0) {
+    mes("You search the bookcase but find nothing else of interest.");
+    return;
+}
+inv_add(inv, twocats_recipe, 1);
+mes("You find a recipe for a chocolate cake.");
+
+// Unferth's hair (varbit twocats_chores_tidyhuman: 4 long ... 8 bald; each cut steps it on)
+[opnpcu,twocats_unferth_longhair] @twocats_shear;
+[opnpcu,twocats_unferth_spikeyhair] @twocats_shear;
+[opnpcu,twocats_unferth_mediumhair] @twocats_shear;
+[opnpcu,twocats_unferth_shorthair] @twocats_shear;
+[opnpcu,twocats_unferth_bald] @twocats_shear;
+
+[label,twocats_shear]
+if (last_useitem ! shears | %twocats_quest ! ^twocats_chores | %twocats_chores_tidyhuman >= ^twocats_hair_bald) {
+    mes("Nothing interesting happens.");
+    return;
+}
+anim(human_shearing_unferth, 0);
+p_delay(4);
+%twocats_chores_tidyhuman = ^twocats_hair_bald;
+mes("You cut Unferth's hair.");
+~tc_chores_check;
+
+// Potato patch (varbit twocats_chores_tidygarden: 0-2 weeds, 3 weeded, 4 planted, 5-8 growing, 8 ripe)
+[oploc1,twocats_patch_weed3] @twocats_rake;
+[oploc1,twocats_patch_weed2] @twocats_rake;
+[oploc1,twocats_patch_weed1] @twocats_rake;
+
+[label,twocats_rake]
+if (%twocats_quest ! ^twocats_chores) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_total(inv, rake) = 0) {
+    mes("You need a rake to clear the weeds.");
+    return;
+}
+anim(human_farming, 0);
+p_delay(4);
+%twocats_chores_tidygarden = calc(%twocats_chores_tidygarden + 1);
+mes("You rake some of the weeds.");
+
+[oplocu,twocats_patch_weeded]
+if (last_useitem ! potato_seed | %twocats_quest ! ^twocats_chores) {
+    @twocats_patch_other;
+}
+if (inv_total(inv, dibber) = 0) {
+    mes("You need a seed dibber to plant seeds.");
+    return;
+}
+if (inv_total(inv, potato_seed) < 4) {
+    mes("You need four potato seeds to plant the patch.");
+    return;
+}
+anim(human_farming, 0);
+p_delay(4);
+inv_del(inv, potato_seed, 4);
+%twocats_chores_tidygarden = 4;
+mes("You plant the potato seeds in the patch.");
+
+[label,twocats_patch_other]
+if (last_useitem = compost | last_useitem = supercompost) {
+    mes("This soil is very rich and does not need compost.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[oplocu,twocats_patch_potato1] @twocats_patch_other;
+[oplocu,twocats_patch_potato2] @twocats_patch_other;
+[oplocu,twocats_patch_weed1] @twocats_patch_other;
+[oplocu,twocats_patch_weed2] @twocats_patch_other;
+[oplocu,twocats_patch_weed3] @twocats_patch_other;
