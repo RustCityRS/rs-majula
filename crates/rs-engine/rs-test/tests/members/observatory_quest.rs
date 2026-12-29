@@ -461,12 +461,14 @@ fn click_loc(
 
 /// Full %life_points (bits 1-15 of varp 1240) for hitpoints level 99.
 fn heal(engine: &mut Engine, client: &HarnessClient) {
-    let player = engine.harness_player_mut(client.pid).unwrap();
+    let player = engine
+        .harness_player_mut(client.pid)
+        .expect("still logged in (heal)");
     player.vars.set(1240, VarValue::Int(990 << 1));
 }
 
 fn level_position(engine: &Engine, client: &HarnessClient) -> (u16, u8, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine.harness_player(client.pid).expect("still logged in (position)").pathing.coord;
     (c.x(), c.y(), c.z())
 }
 
@@ -754,8 +756,11 @@ fn observatory_quest_plays_from_the_first_talk_to_the_reward() {
             heal(engine, &client);
             client.op_loc(1, 2335, 9351, id);
             for _ in 0..6 {
-                scene.extend(converse(engine, &mut client, &[], 60).texts);
-                if scene.join(" ").contains("Looking good.") {
+                let more = converse(engine, &mut client, &[], 60).texts;
+                // Click again after a quiet stretch: a client that sends nothing is logged out.
+                let quiet = more.is_empty();
+                scene.extend(more);
+                if quiet || scene.join(" ").contains("Looking good.") {
                     break;
                 }
             }
