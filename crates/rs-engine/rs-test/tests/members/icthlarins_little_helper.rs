@@ -318,11 +318,13 @@ fn chat(engine: &mut Engine, client: &mut HarnessClient, npc: &str, choices: &[&
 /// Attack a guardian down to its last hitpoint until the stage moves on.
 fn kill(engine: &mut Engine, client: &mut HarnessClient, npc: &str, next: i32) {
     note(engine, client, &format!("kill {npc}"));
-    let nid = find_npc(engine, npc, here(engine, client));
+    // A strong player's auto-retaliate may have finished it during the ticks that woke it.
+    let near = here(engine, client);
     for _ in 0..20 {
         if stage(engine, client) == next {
             break;
         }
+        let nid = find_npc(engine, npc, near);
         if let Some(n) = engine.get_npc_mut(nid) {
             n.npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
             client.op_npc(2, nid);
@@ -428,7 +430,7 @@ fn quest_plays_from_first_talk_to_reward() {
 
         // Flashback 2: door, pit, west chamber, jar, guardian.
         let (pot, jar_obj, guardian, pot_z) = JARS[jar(engine, client.pid)];
-        travel(engine, &mut client, town(30, 25));
+        travel(engine, &mut client, town(30, 29));
         click_loc(engine, &mut client, 1, town(30, 26), "icthalarins_temple_door");
         assert_eq!(here(engine, &client), tomb(13, 21), "into the pyramid at stage 5");
         click_loc(engine, &mut client, 2, tomb(27, 42), "ics_little_pit_to");
@@ -447,7 +449,7 @@ fn quest_plays_from_first_talk_to_reward() {
         click_loc(engine, &mut client, 1, tomb(16, 47), "icthalarins_ancient_temple_door");
         click_loc(engine, &mut client, 2, tomb(27, 44), "ics_little_pit_to");
         click_loc(engine, &mut client, 1, tomb(13, 20), "ics_ladder");
-        assert_eq!(here(engine, &client), town(30, 25));
+        assert_eq!(here(engine, &client), town(30, 29));
 
         // The errands.
         travel(engine, &mut client, town(17, 24));
@@ -469,7 +471,7 @@ fn quest_plays_from_first_talk_to_reward() {
         assert_eq!(stage(engine, &client), 18);
 
         // Flashback 3: the unholy symbol in the east chamber.
-        travel(engine, &mut client, town(30, 25));
+        travel(engine, &mut client, town(30, 29));
         click_loc(engine, &mut client, 1, town(30, 26), "icthalarins_temple_door");
         click_loc(engine, &mut client, 2, tomb(31, 42), "ics_little_pit_to");
         converse(engine, &mut client, &[], 100);
@@ -498,7 +500,7 @@ fn quest_plays_from_first_talk_to_reward() {
         click_loc(engine, &mut client, 1, tomb(42, 47), "icthalarins_ancient_temple_door");
         click_loc(engine, &mut client, 2, tomb(31, 44), "ics_little_pit_to");
         click_loc(engine, &mut client, 1, tomb(13, 20), "ics_ladder");
-        assert_eq!(here(engine, &client), town(30, 25));
+        assert_eq!(here(engine, &client), town(30, 29));
         travel(engine, &mut client, town(17, 24));
         chat(engine, &mut client, "ics_little_hipriest_town", &[]);
         ticks(engine, 6);

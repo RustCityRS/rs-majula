@@ -5,6 +5,8 @@
 
 // Pyramid door, flashback 1: touching the door with a cat. The walk (crushers, pit traps, mummies, scarabs)
 // is not built: no source gives its coordinates. The tile puzzle (interface 147) is.
+// The pyramid and the ground up to the door are blocked in m51_43 (rows to z 27); the door is used from the north,
+// so every way out of the pyramid lands at 30,29.
 [oploc1,icthalarins_temple_door]
 if (%ics_little_var = ^ics_sophanem) {
     if (~ics_has_any_cat = false) {
@@ -214,7 +216,7 @@ if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
 mes("The door is firmly shut.");
 
 [oploc1,ics_ladder]
-p_telejump(0_51_43_30_25);
+p_telejump(0_51_43_30_29);
 
 [queue,ics_quest_complete]
 session_log(^log_adventure, "Quest complete: Icthlarin's Little Helper");
