@@ -40,3 +40,22 @@ mes("Chronozon weakens...");
 npc_statheal(hitpoints, 0, 100);
 npc_setmode(opplayer2);
 mes("Chronozon regenerates...");
+
+// Stand-in: 289 has Chronozon on the map at 0 15 17 of n48_155 (by the Obelisk of Air's
+// dungeon); 786's n48_155 has no line for him and adding one changes the map's CRC. So
+// he is added by script when a player enters the area, on 289's tile. npc_add'd npcs do
+// not respawn: after a kill he is back once a player enters a zone around the tile again.
+[proc,crest_chronozon_appear]
+if (npc_find(^crest_chronozon_coord, chronozon, 20, ^vis_off) = false) {
+    npc_add(^crest_chronozon_coord, chronozon, ^crest_chronozon_duration);
+}
+
+[zone,0_48_155_0_8] ~crest_chronozon_appear;
+[zone,0_48_155_0_16] ~crest_chronozon_appear;
+[zone,0_48_155_0_24] ~crest_chronozon_appear;
+[zone,0_48_155_8_8] ~crest_chronozon_appear;
+[zone,0_48_155_8_16] ~crest_chronozon_appear;
+[zone,0_48_155_8_24] ~crest_chronozon_appear;
+[zone,0_48_155_16_8] ~crest_chronozon_appear;
+[zone,0_48_155_16_16] ~crest_chronozon_appear;
+[zone,0_48_155_16_24] ~crest_chronozon_appear;
