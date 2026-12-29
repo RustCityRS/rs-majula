@@ -274,7 +274,11 @@ fn chaeldars_monsters_count_and_pay_slayer_xp() {
         set_combat(engine, &client, 99);
         let giant = kill(engine, &mut client, "firegiant", FIRE_GIANTS);
         assert_eq!(giant, (1, 1110));
-        // A fever spider is a spider to Turael and a fever spider to Chaeldar.
+        // A fever spider is a spider to Turael and a fever spider to Chaeldar. It takes Slayer 42
+        // to fight (skill_slayer/scripts/slayer_protection.rs2).
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.stats.levels[SLAYER] = 42;
+        player.stats.base_levels[SLAYER] = 42;
         let spider = kill(engine, &mut client, "deal_fever_spiders1", SPIDERS_FEVER);
         assert_eq!(spider, (1, 400));
         let errors = engine.script_errors.take();
