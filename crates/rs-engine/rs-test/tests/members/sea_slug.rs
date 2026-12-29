@@ -6,8 +6,8 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_util::Nid;
 use crate::client_packet;
+use std::io::Write as _;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
@@ -17,6 +17,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -34,6 +35,8 @@ const FIREMAKING: usize = 11;
 const STARTED: i32 = 1;
 const SPOKEN_HOLGART: i32 = 2;
 const BOAT_REPAIRED: i32 = 3;
+const SPOKEN_KENNITH: i32 = 4;
+const SAILED_KENT: i32 = 5;
 const SPOKEN_KENT: i32 = 6;
 const LIT_TORCH: i32 = 7;
 const KENNITH_NEEDS_ESCAPE: i32 = 8;
@@ -320,7 +323,8 @@ fn op_loc(
 fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
     let mut first: Vec<String> = Vec::new();
     let mut chat: Vec<String> = Vec::new();
-    for _ in 0..12 {
+    // Long enough for the server to walk the player to the target first.
+    for _ in 0..40 {
         engine.tick();
         let packets = client.packets();
         first.extend(settexts(&packets).into_iter().map(|(_, t)| t));
@@ -360,12 +364,16 @@ fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 /// The backpack's first button op on an obj (`[if_button1,inventory:inv]` runs `opheld1`):
 /// Blow, Ring, Blow-on.
 fn use_item(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    click_item(engine, client, obj);
+    shown(engine, client, &[])
+}
+
+fn click_item(engine: &Engine, client: &mut HarnessClient, obj: &str) {
     let slot = slot_of(engine, client, obj);
     let obj = id(engine, "obj", obj);
     let mut p = ClientPacket::new();
     p.p4(BACKPACK).p2_alt3(obj.int()).p2_alt1(slot);
     client.send(ClientProt::IfButton1, &p.finish());
-    shown(engine, client, &[])
 }
 
 fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
@@ -469,8 +477,9 @@ fn dry_sticks_light_the_torch() {
             if var(engine, &client, "seaslugquest") == LIT_TORCH {
                 break;
             }
-            use_item(engine, &mut client, "dry_sticks");
-            settle(engine, &mut client, 2);
+            // No box to wait for: waiting for one would idle the client out.
+            click_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 5);
         }
         assert_eq!(var(engine, &client, "seaslugquest"), LIT_TORCH);
         assert_eq!(held(engine, &client, "torch_lit"), 1);
@@ -561,4 +570,347 @@ fn caroline_rewards_the_quest() {
         assert!(lines.contains("QUEST COMPLETE!"), "{lines}");
         no_errors(engine);
     });
+}
+
+/// Walks there with a click on the ground: closed doors and walls stop it.
+fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
+    client.move_gameclick(to.0, to.1);
+    for _ in 0..80 {
+        if coord(engine, client) == to {
+            break;
+        }
+        engine.tick();
+    }
+    client.packets();
+    assert_eq!(coord(engine, client), to, "walked there");
+}
+
+/// Kennith wanders behind the crates, and from some tiles they hide him ("I can't reach
+/// that!"): click him again, as a player would, until he answers.
+fn talk_kennith(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    let was = var(engine, client, "seaslugquest");
+    let mut t = talk(engine, client, "kennith", &[]);
+    for _ in 0..20 {
+        if var(engine, client, "seaslugquest") != was {
+            break;
+        }
+        settle(engine, client, 7);
+        t = talk(engine, client, "kennith", &[]);
+    }
+    t
+}
+
+/// Talk-to from where the player stands: the server walks them to the npc.
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let level = level_of(engine, client);
+    let (px, pz) = coord(engine, client);
+    let nid = npcs(engine, npc)
+        .into_iter()
+        .filter(|n| n.3 == level)
+        .min_by_key(|n| n.1.abs_diff(px).max(n.2.abs_diff(pz)))
+        .unwrap_or_else(|| panic!("{npc} is spawned on level {level}"))
+        .0;
+    talk_to(client, nid);
+    let t = shown(engine, client, choices);
+    settle(engine, client, 6);
+    t
+}
+
+/// Op 1 on a loc that opens no box (a door, the ladder). `op_loc` waits for one, long enough to
+/// idle the client out if the op only updates an interface.
+fn click_loc(engine: &mut Engine, client: &mut HarnessClient, loc: &str, (x, z): (u16, u16)) {
+    let loc = id(engine, "loc", loc);
+    let mut p = ClientPacket::new();
+    p.p2_alt1(z as i32)
+        .p2_alt1(loc.int())
+        .p1(0)
+        .p2_alt2(x as i32);
+    client.send(ClientProt::OpLoc1, &p.finish());
+    for _ in 0..30 {
+        engine.tick();
+        client.packets();
+    }
+}
+
+/// Open on a door of the platform (each is its tile's west wall): from one side to the other.
+fn open_door(engine: &mut Engine, client: &mut HarnessClient, at: (u16, u16), inwards: bool) {
+    click_loc(engine, client, "slug2_village_poordoor", at);
+    let want = if inwards { (at.0 - 1, at.1) } else { at };
+    assert_eq!(coord(engine, client), want, "through the door at {at:?}");
+}
+
+/// The quest's stage after that talk or op.
+fn at_stage(engine: &Engine, client: &HarnessClient, want: i32, t: &Conversation) {
+    let got = var(engine, client, "seaslugquest");
+    let (at, level) = (coord(engine, client), level_of(engine, client));
+    let kennith = npcs(engine, "kennith");
+    assert!(
+        got == want,
+        "stage {got}, not {want}: at {at:?} level {level}, kennith {kennith:?}, said {:?} {:?}",
+        t.texts,
+        t.messages
+    );
+}
+
+/// Take on a ground obj, walking to it.
+fn take(engine: &mut Engine, client: &mut HarnessClient, obj: &str, (x, z): (u16, u16)) {
+    let o = id(engine, "obj", obj);
+    client.op_obj(3, x, z, o);
+    settle(engine, client, 40);
+    assert_eq!(held(engine, client, obj), 1, "took {obj} at ({x}, {z})");
+}
+
+fn climb(engine: &mut Engine, client: &mut HarnessClient, loc: &str, level: u8) {
+    click_loc(engine, client, loc, LADDER);
+    settle(engine, client, 20);
+    assert_eq!(level_of(engine, client), level, "climbed {loc}");
+}
+
+/// The ground floor doors (Bailey's room) and the upper one (Kennith's room).
+const BAILEY_DOOR: (u16, u16) = (2768, 3276);
+const KENNITH_DOOR: (u16, u16) = (2767, 3285);
+/// 289's spawns: the broken glass in Bailey's room and the damp sticks by the ladder.
+const GLASS: (u16, u16) = (2765, 3278);
+const STICKS: (u16, u16) = (2784, 3289);
+
+/// The whole quest as a player does it, from Caroline to her reward: no stage set by hand,
+/// every stage through the spawned npcs, the doors, the ladder, the ground items, the wall
+/// and the crane. Only the walks across country and the swamp paste are given.
+#[test]
+fn the_whole_quest_plays_through() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        // Written past the test capture: the run is in a forked process, and only what
+        // reaches its real stdout comes back.
+        std::panic::set_hook(Box::new(|panic| {
+            let _ = writeln!(std::io::stdout(), "test panicked {panic}");
+        }));
+        // What the engine warns about (a dropped player says why there).
+        let _ = tracing_subscriber::fmt()
+            .with_max_level(tracing::Level::WARN)
+            .with_ansi(false)
+            .with_writer(|| Tagged)
+            .try_init();
+        let mut client = login(engine, "ss_whole", 0);
+        set_level(engine, &client, FIREMAKING, 30);
+        let fishing = xp(engine, &client, FISHING);
+        let qp = var(engine, &client, "qp");
+        let stage = |engine: &Engine, client: &HarnessClient| var(engine, client, "seaslugquest");
+
+        leg(engine, &client, "caroline starts");
+        talk_near(
+            engine,
+            &mut client,
+            "caroline_multi",
+            &["I suppose so, how do I get there?"],
+        );
+        assert_eq!(stage(engine, &client), STARTED);
+        leg(engine, &client, "holgart sails out");
+        give(engine, &client, 0, "swamppaste");
+        talk_near(engine, &mut client, "holgartland", &["Okay, lets do it."]);
+        settle(engine, &mut client, 6);
+        assert_eq!(
+            coord(engine, &client),
+            PLATFORM,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        assert_eq!(stage(engine, &client), BOAT_REPAIRED);
+
+        leg(engine, &client, "up to kennith");
+        // Up to Kennith: no torch is needed yet.
+        climb(engine, &mut client, "seaslug_ladder", 1);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk_kennith(engine, &mut client);
+        at_stage(engine, &client, SPOKEN_KENNITH, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
+        climb(engine, &mut client, "seaslug_ladder_top", 0);
+
+        leg(engine, &client, "kent island");
+        // Holgart rows to Kent's island and back.
+        talk(engine, &mut client, "slug2_holgart_jeb", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(
+            stage(engine, &client),
+            SAILED_KENT,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        talk(engine, &mut client, "kent", &[]);
+        settle(engine, &mut client, 10);
+        assert_eq!(
+            stage(engine, &client),
+            SPOKEN_KENT,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        talk(engine, &mut client, "holgartsunkboat", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(
+            coord(engine, &client),
+            PLATFORM,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+
+        leg(engine, &client, "bailey");
+        // Bailey's torch, the glass and the sticks.
+        open_door(engine, &mut client, BAILEY_DOOR, true);
+        talk(engine, &mut client, "bailey", &[]);
+        assert_eq!(
+            held(engine, &client, "torch_unlit"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        leg(engine, &client, "glass");
+        take(engine, &mut client, "broken_glass", GLASS);
+        leg(engine, &client, "glass taken");
+        open_door(engine, &mut client, BAILEY_DOOR, false);
+        leg(engine, &client, "sticks");
+        take(engine, &mut client, "damp_sticks", STICKS);
+        leg(engine, &client, "dry the sticks");
+        use_on(engine, &mut client, "broken_glass", "damp_sticks");
+        assert_eq!(
+            held(engine, &client, "dry_sticks"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        leg(engine, &client, "light the torch");
+        for _ in 0..80 {
+            if stage(engine, &client) == LIT_TORCH {
+                break;
+            }
+            // No box to wait for: waiting for one would idle the client out.
+            click_item(engine, &mut client, "dry_sticks");
+            settle(engine, &mut client, 5);
+        }
+        assert_eq!(
+            stage(engine, &client),
+            LIT_TORCH,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        assert_eq!(
+            held(engine, &client, "torch_lit"),
+            1,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+
+        leg(engine, &client, "kennith refuses");
+        // Kennith refuses; the loose wall; he asks how to get down.
+        climb(engine, &mut client, "seaslug_ladder", 1);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk_kennith(engine, &mut client);
+        at_stage(engine, &client, KENNITH_NEEDS_ESCAPE, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
+        leg(engine, &client, "panel");
+        let t = op_loc(engine, &mut client, 1, "slug_breakable_panel", PANEL, &[]);
+        settle(engine, &mut client, 30);
+        leg(engine, &client, "third talk");
+        at_stage(engine, &client, PANEL_OPENED, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, true);
+        let t = talk_kennith(engine, &mut client);
+        at_stage(engine, &client, NEED_KENNITH_PATH, &t);
+        open_door(engine, &mut client, KENNITH_DOOR, false);
+
+        leg(engine, &client, "crane");
+        // The crane itself blocks the tile straight north of it at this distance.
+        walk(engine, &mut client, (CRANE.0 - 1, CRANE.1 + 3));
+        let t = op_loc(engine, &mut client, 1, "seaslug_crane", CRANE, &[]);
+        settle(engine, &mut client, 20);
+        at_stage(engine, &client, SAVED_KENNITH, &t);
+
+        leg(engine, &client, "home");
+        climb(engine, &mut client, "seaslug_ladder_top", 0);
+        talk(engine, &mut client, "slug2_holgart_jeb", &[]);
+        settle(engine, &mut client, 6);
+        assert_ne!(coord(engine, &client), PLATFORM);
+        talk_near(engine, &mut client, "caroline_multi", &[]);
+        settle(engine, &mut client, 6);
+        assert_eq!(
+            stage(engine, &client),
+            COMPLETE,
+            "at {:?} stage {}",
+            coord(engine, &client),
+            stage(engine, &client)
+        );
+        assert_eq!(var(engine, &client, "qp") - qp, 1);
+        assert_eq!(xp(engine, &client, FISHING) - fishing, 71_750);
+        assert_eq!(held(engine, &client, "bigoysterpearls"), 1);
+        no_errors(engine);
+    });
+}
+
+/// The engine's log lines, past the test capture and marked so they are kept.
+struct Tagged;
+
+impl std::io::Write for Tagged {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        let mut out = std::io::stdout();
+        out.write_all(b"test log ")?;
+        out.write_all(buf)?;
+        Ok(buf.len())
+    }
+
+    fn flush(&mut self) -> std::io::Result<()> {
+        std::io::stdout().flush()
+    }
+}
+
+/// Names the leg of the path being walked, with where the player is.
+fn leg(engine: &Engine, client: &HarnessClient, name: &str) {
+    let at = engine.harness_player(client.pid).map(|p| {
+        let c = p.pathing.coord;
+        format!(
+            "({}, {}, {}) heard {:?} acted {:?} dropped {} leaving {} {} {}",
+            c.x(),
+            c.z(),
+            c.y(),
+            p.last_response,
+            p.last_active,
+            p.disconnected_at.is_some(),
+            p.logout_requested,
+            p.logout_idle_requested,
+            p.logout_sent,
+        )
+    });
+    let _ = writeln!(
+        std::io::stdout(),
+        "test leg {name}: clock {:?} {at:?}",
+        engine.clock
+    );
+}
+
+/// Use one backpack obj on another (`IfButtonT`).
+fn use_on(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: &str) {
+    let (us, ts) = (
+        slot_of(engine, client, used),
+        slot_of(engine, client, target),
+    );
+    let (uo, to) = (id(engine, "obj", used), id(engine, "obj", target));
+    let mut p = ClientPacket::new();
+    p.p4(BACKPACK)
+        .p2_alt1(ts)
+        .p2_alt1(us)
+        .p2_alt2(uo.int())
+        .p4_alt1(BACKPACK)
+        .p2(to.int());
+    client.send(ClientProt::IfButtonT, &p.finish());
+    settle(engine, client, 6);
 }

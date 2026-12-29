@@ -100685,6 +100685,7 @@ vislevel=0
 multivar=soulbane_launa_pres
 multinpc=0,soulbane_launa
 unknown119=1
+wanderrange=0
 
 // 3639
 [soulbane_launa]
@@ -100876,6 +100877,12 @@ cursorattack=cursor_attack
 param=attack_anim,bear_rework_attack
 param=defend_anim,bear_rework_defend
 param=death_anim,bear_rework_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 40 approx (4290949)
+hitpoints=2000
+attack=40
+strength=26
+defence=40
+param=attackrate,6
 
 // 3646
 [angry_unicorn]
@@ -100904,6 +100911,12 @@ cursorattack=cursor_attack
 param=attack_anim,unicorn_rework_attack
 param=defend_anim,unicorn_rework_defend
 param=death_anim,unicorn_rework_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: max hit unsourced, the bear's 40 (life points 4290950)
+hitpoints=2000
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3647
 [angry_giant_rat]
@@ -100936,6 +100949,12 @@ cursorattack=cursor_attack
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: life points and max hit unsourced for this one, the bear's and unicorn's 2000/40
+hitpoints=2000
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3648
 [soulbane_anger_goblin]
@@ -100955,6 +100974,12 @@ cursorattack=cursor_attack
 param=attack_anim,slice_surface_goblin_squat_unarmed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: life points unsourced, the bear's 2000; max hit 50 from a page that says approx
+hitpoints=2000
+attack=45
+strength=36
+defence=45
+param=attackrate,6
 
 // 3649
 [soulbane_fear_reaper]
@@ -100972,6 +100997,15 @@ desc=AHHHHH!
 param=attack_anim,fear_attack
 param=defend_anim,fear_parry
 param=death_anim,fear_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 60 approx (4290709)
+hitpoints=250
+attack=42
+strength=46
+defence=42
+param=attackrate,6
+param=attack_sound,bane_reaper_attack
+param=death_sound,bane_reaper_death
+param=defend_sound,bane_reaper_hit
 
 // 3650
 [soulbane_confu_creeper]
@@ -100988,6 +101022,17 @@ cursorattack=cursor_attack
 param=attack_anim,confrange
 param=defend_anim,confparry
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 60 approx (4290847); poison 10 (4277708); STAND-IN: the size of the slash weakness
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 
 // 3651
 [soulbane_confu_creeper_fake1]
@@ -101002,6 +101047,17 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 param=attack_anim,confrange
 param=defend_anim,confparry
 
@@ -101018,6 +101074,17 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 param=attack_anim,confrange
 param=defend_anim,confparry
 
@@ -101034,6 +101101,17 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 param=attack_anim,confrange
 param=defend_anim,confparry
 
@@ -101050,6 +101128,17 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 param=attack_anim,confrange
 param=defend_anim,confparry
 
@@ -101067,6 +101156,21 @@ desc=A hopeless poor creature.
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3656
 [soulbane_hope_monst2]
@@ -101083,6 +101187,21 @@ cursorattack=cursor_attack
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3657
 [soulbane_hope_monst1]
@@ -101099,6 +101218,21 @@ cursorattack=cursor_attack
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3658
 [soulbane_final_tolna1]
@@ -101114,6 +101248,18 @@ desc=Is that really Tolna?
 param=attack_anim,neckattack
 param=defend_anim,neckparry
 param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3659
 [soulbane_final_tolna2]
@@ -101129,6 +101275,18 @@ desc=Is that really Tolna?
 param=attack_anim,neckattack
 param=defend_anim,neckparry
 param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3660
 [soulbane_final_tolna3]
@@ -101144,6 +101302,18 @@ desc=Is that really Tolna?
 param=attack_anim,neckattack
 param=defend_anim,neckparry
 param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3661
 [angry_unicorn_3661]
@@ -101173,6 +101343,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,unicorn_rework_attack
 param=defend_anim,unicorn_rework_defend
 param=death_anim,unicorn_rework_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=510
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3662
 [angry_giant_rat_3662]
@@ -101206,6 +101382,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3663
 [soulbane_goblin]
@@ -101226,6 +101408,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,slice_surface_goblin_squat_unarmed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=36
+defence=45
+param=attackrate,6
 
 // 3664
 [soulbane_bear]
@@ -101253,6 +101441,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,bear_rework_attack
 param=defend_anim,bear_rework_defend
 param=death_anim,bear_rework_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=40
+strength=26
+defence=40
+param=attackrate,6
 
 // 3665
 [soulbane_fear_beast]
@@ -101268,6 +101462,15 @@ desc=AHHHH!
 param=attack_anim,fear_attack
 param=defend_anim,fear_parry
 param=death_anim,fear_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=570
+attack=55
+strength=46
+defence=55
+param=attackrate,6
+param=attack_sound,bane_reaper_attack
+param=death_sound,bane_reaper_death
+param=defend_sound,bane_reaper_hit
 
 // 3666
 [soulbane_conf_beast]
@@ -101285,6 +101488,12 @@ desc=What on Gielinor is that?!?
 param=attack_anim,confrange
 param=defend_anim,confparry
 param=death_anim,confdeath
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=550
+attack=63
+strength=46
+defence=63
+param=attackrate,6
 
 // 3667
 [soulbane_less_beast3]
@@ -101300,6 +101509,15 @@ desc=A hopeless poor creature.
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=710
+attack=71
+strength=56
+defence=71
+param=attackrate,6
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3671
 [rag_wine_merchant]
@@ -101813,16 +102031,18 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=Could use a good meal.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -101858,16 +102078,18 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -101901,16 +102123,18 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -101936,16 +102160,18 @@ model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -101979,16 +102205,18 @@ model3=model_24186
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -102023,16 +102251,18 @@ model4=model_24192
 model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -102059,16 +102289,18 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 400, max hit 80, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=60
 defence=60
 strength=60
-hitpoints=600
+hitpoints=400
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,6
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -102106,16 +102338,18 @@ model3=model_24185
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 400, max hit 80, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=60
 defence=60
 strength=60
-hitpoints=600
+hitpoints=400
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,6
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
@@ -130317,6 +130551,13 @@ cursorattack=cursor_attack
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=26
+defence=45
+param=attackrate,6
+param=death_drop,bones
 
 // 4941
 [blessed_giantrat2]

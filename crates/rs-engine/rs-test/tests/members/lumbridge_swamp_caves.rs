@@ -8,6 +8,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -157,6 +158,10 @@ fn login(engine: &mut Engine, name: &str, at: (u16, u16)) -> HarnessClient {
 fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        // The life points show whether the insects bite: nothing else in the caves may.
+        world::calm(engine, 3190, 9568, 50);
+        // Nor a rat of the swamp above.
+        world::calm(engine, HOLE.0, HOLE.1, 24);
         let mut client = login(engine, "swamp_walker", SURFACE);
         give(engine, &client, 0, "rope");
         give(engine, &client, 1, "oil_lantern_lit");

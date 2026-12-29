@@ -16,6 +16,7 @@ use rs_pack::types::NpcMode;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_util::{Nid, Pid};
 use rs_vm::subject::ScriptSubject;
 use rs_ver::TypeId;
@@ -545,8 +546,12 @@ fn matthias_refuses_without_consent() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "vkq1_mind_no", OUTPOST, 25, true);
         go(engine, &mut client, "vkq1_matthias_multi");
+        let nid = npc(engine, &client, "vkq1_matthias_multi");
+        world::meet(engine, client.pid, nid);
+        settle(engine, &mut client, 3);
         let before = engine.harness_player(client.pid).unwrap().pathing.coord;
-        let t = talk_at(engine, &mut client, "vkq1_matthias_multi", &["No."]);
+        let t = talk_once(engine, &mut client, "vkq1_matthias_multi", &["No."]);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         says(&t, &["That's unfortunate. I will not proceed with this line of enquiry"]);
         assert_eq!(stage(engine, &client), 25);
         let after = engine.harness_player(client.pid).unwrap().pathing.coord;

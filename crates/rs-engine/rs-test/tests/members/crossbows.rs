@@ -20,6 +20,7 @@ use rs_pack::ParamValue;
 use rs_pack::types::{NpcStat, WearPos};
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
@@ -142,6 +143,9 @@ fn cow_in_range(engine: &mut Engine, client: &HarnessClient) -> Nid {
         })
         .map(|(nid, _, c)| (nid, c.x(), c.z()))
         .expect("a cow in the Lumbridge field");
+    // It stays in range while the player settles, and nothing else picks a fight.
+    world::hold(engine, nid);
+    world::calm(engine, x, z, 16);
     engine.harness_telejump(client.pid, x - 2, 0, z);
     for _ in 0..10 {
         engine.tick();

@@ -18,6 +18,7 @@ use rs_pack::types::NpcStat;
 use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::server::Arg;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
 use rs_ver::TypeId;
@@ -646,7 +647,10 @@ fn olaf_cave_puzzle() {
         for _ in 0..30 {
             {
                 let player = engine.harness_player_mut(client.pid).unwrap();
+                // The xp too: xp paid for a kill sets the level from it, and no life comes back
+                // above the level's own.
                 for s in [0usize, 1, 2, 3, 4, 6] {
+                    player.stats.xp[s] = 130_344_310;
                     player.stats.levels[s] = 99;
                     player.stats.base_levels[s] = 99;
                 }
@@ -714,6 +718,21 @@ fn olaf_cave_puzzle() {
         go(engine, &client, (2707, 10146));
         settle(engine, &mut client, 2);
         let wall = id(engine, "loc", "olaf2_skull_puzzle_wall");
+        // A life point comes back every 10 ticks, but not while the window is open: one that falls
+        // due then comes with the hit, which closes the window. Open it right after one came back.
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 98 * life::SCALE);
+        for _ in 0..=10 {
+            run(engine, &mut client, 1);
+            if life::get(engine, client.pid) > 98 * life::SCALE {
+                break;
+            }
+        }
+        assert!(
+            life::get(engine, client.pid) > 98 * life::SCALE,
+            "a life point comes back: life {}, level {}",
+            life::get(engine, client.pid),
+            engine.harness_player(client.pid).unwrap().stats.levels[3]
+        );
         client.op_loc(1, 2707, 10147, wall);
         run(engine, &mut client, 4);
         assert!(
@@ -895,7 +914,10 @@ fn olaf_walkway() {
             set_varp(engine, &client, "option_run", 1);
             go(engine, &client, walk_at(40));
             said = run(engine, &mut client, 3);
-            if said.iter().any(|m| m.starts_with("You can't run on this walkway")) {
+            if said
+                .iter()
+                .any(|m| m.starts_with("You can't run on this walkway"))
+            {
                 break;
             }
         }
@@ -944,6 +966,10 @@ fn gate_is(engine: &Engine, name: &str) -> bool {
         .is_some_and(|zone| zone.get_loc(GATE.0, GATE.1, loc).is_some())
 }
 
+/// The lock each of the five keys fits, by the handle its cache model draws (24144 a cross, 24145 a square,
+/// 24147 a triangle, 24143 a star, 24146 the round one): "it must be matched with the key handle" (2011 wiki).
+const KEY_SHAPES: [&str; 5] = ["cross", "square", "triangle", "star", "circle"];
+
 /// The rusty gate at l42_158 local (37, 56).
 const GATE: (u16, u16) = (2725, 10168);
 
@@ -975,14 +1001,7 @@ fn olaf_gate() {
         // Both gaps repaired: nobody stands at the gate otherwise.
         set_extra(engine, &client, 3, 4, 3);
         let gate = id(engine, "loc", "olaf2_rusty_gate_puzzle");
-        // Key n answers to the n-th shape of the interface.
-        let shapes = [
-            "olaf2_square_lock_button",
-            "olaf2_cross_lock_button",
-            "olaf2_triangle_lock_button",
-            "olaf2_circle_lock_button",
-            "olaf2_star_lock_button",
-        ];
+        let shapes = KEY_SHAPES.map(|shape| format!("olaf2_{shape}_lock_button"));
         for (n, shape) in shapes.iter().enumerate() {
             let key = format!("olaf2_gate_key_{}", n + 1);
             // A slip off the walkway puts the player by the tree: that key starts again.
@@ -1062,6 +1081,189 @@ fn olaf_gate() {
             assert!(opened, "{key}: through the gate");
         }
         no_script_errors(engine, "gate");
+    });
+}
+
+/// "You do not need a key to open the gate when travelling in the other direction (east-to-west)."
+/// (2011 wiki "Brine Rat Cavern", revision 4207092.)
+#[test]
+fn olaf_gate_opens_from_the_east_without_a_key() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_e");
+        set_varp(engine, &client, "olaf_var", 50);
+        set_extra(engine, &client, 3, 4, 3);
+        let gate = id(engine, "loc", "olaf2_rusty_gate_puzzle");
+        // A slip off the walkway puts the player by the tree: try again.
+        let mut through = false;
+        for _ in 0..40 {
+            keep_alive(engine, &client);
+            go(engine, &client, (GATE.0 + 1, GATE.1));
+            settle(engine, &mut client, 1);
+            client.op_loc(1, GATE.0, GATE.1, gate);
+            for _ in 0..6 {
+                engine.tick();
+                assert!(!lock_open(engine, &client), "no lock from the east");
+                through |= coord(engine, &client) == (GATE.0, 0, GATE.1);
+            }
+            if through {
+                break;
+            }
+        }
+        assert!(through, "through the gate, east to west");
+        no_script_errors(engine, "gate from the east");
+    });
+}
+
+/// The client draws the fire pit and the walkway from the quest's own varps, so it must be sent them;
+/// and the skull's disks stand turned until each lever is pulled once.
+#[test]
+fn olaf_the_client_sees_the_fire_the_walkway_and_the_disks() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_v");
+        set_varp(engine, &client, "olaf_var", 30);
+        set_varp(engine, &client, "olaf_extra_var", 1);
+        set_varp(engine, &client, "olaf2_extra_var", 0);
+        give(engine, &client, 0, "olaf_woodplank", 1);
+        go(engine, &client, (FIRE.0, FIRE.1 - 1));
+        settle(engine, &mut client, 2);
+
+        // The embers' own option: a tinderbox is needed (2011 wiki, revision 545901).
+        let fire = id(engine, "loc", "olaf_multi_fire");
+        client.op_loc(1, FIRE.0, FIRE.1, fire);
+        run(engine, &mut client, 4);
+        assert_eq!(stage(engine, &client), 30, "no tinderbox, no fire");
+        give(engine, &client, 1, "tinderbox", 1);
+        client.op_loc(1, FIRE.0, FIRE.1, fire);
+        let extra = id(engine, "varp", "olaf_extra_var").g2();
+        let mut sent = Vec::new();
+        for _ in 0..4 {
+            engine.tick();
+            sent.extend(rs_test::server::varps(&client.packets()));
+        }
+        assert_eq!(stage(engine, &client), 40, "the fire is lit");
+        assert!(sent.contains(&(extra, 0)), "the client is told: {sent:?}");
+
+        // A repaired gap.
+        set_varp(engine, &client, "olaf_var", 60);
+        give(engine, &client, 0, "olaf2_walkway_repair_barrel_inv", 1);
+        go(engine, &client, walk_at(33));
+        settle(engine, &mut client, 1);
+        let barrel = id(engine, "obj", "olaf2_walkway_repair_barrel_inv");
+        let hotspot = id(engine, "loc", "olaf2_invis_hotspot_barrel1");
+        let (hx, hz) = walk_at(34);
+        client.op_loc_t(hx, hz, hotspot, BACKPACK, 0, barrel);
+        let walkway = id(engine, "varp", "olaf2_extra_var").g2();
+        let mut sent = Vec::new();
+        for _ in 0..4 {
+            engine.tick();
+            sent.extend(rs_test::server::varps(&client.packets()));
+        }
+        assert!(
+            sent.iter().any(|&(v, n)| v == walkway && (n >> 3) & 1 == 1),
+            "the client is told of the repair: {sent:?}"
+        );
+
+        // The disks: half a turn off when the puzzle opens, straight after each lever once.
+        // The walkway can throw the player off in the ticks after the repair: a fall under way ends
+        // first, on the coast, then the player is put at the wall.
+        go(engine, &client, (2707, 10147));
+        settle(engine, &mut client, 6);
+        go(engine, &client, (2707, 10147));
+        settle(engine, &mut client, 2);
+        keep_alive(engine, &client);
+        client.op_loc(1, 2707, 10147, id(engine, "loc", "olaf2_skull_puzzle_wall"));
+        let mut angles = std::collections::HashMap::new();
+        let mut see = |engine: &mut Engine, client: &mut HarnessClient| {
+            for _ in 0..4 {
+                engine.tick();
+                for (_, args) in rs_test::server::scripts(&client.packets()) {
+                    if let [
+                        Arg::Int(com),
+                        Arg::Int(512),
+                        Arg::Int(angle),
+                        Arg::Int(0),
+                        Arg::Int(0),
+                    ] = args[..]
+                    {
+                        angles.insert(com, angle);
+                    }
+                }
+            }
+            let mut now: Vec<i32> = angles.values().copied().collect();
+            now.sort_unstable();
+            now
+        };
+        assert_eq!(see(engine, &mut client), [1024; 4], "half a turn off");
+        for name in ["right", "top", "left", "bottom"] {
+            client.if_button(
+                1,
+                com(&format!("olaf2_skull_puzzle:olaf2_lever_{name}")),
+                0xFFFF,
+                TypeId::NULL,
+            );
+            let now = see(engine, &mut client);
+            assert_eq!(now.len(), 4, "{name}");
+        }
+        assert_eq!(see(engine, &mut client), [0; 4], "the skull is whole");
+        no_script_errors(engine, "what the client sees");
+    });
+}
+
+/// A skeleton leaves its bones every time, and no second key to a player who carries one (2011 wiki
+/// "Skeleton fremennik", revision 4133720, with its life points of 250, 350 and 400).
+#[test]
+fn olaf_skeleton_leaves_bones_and_no_second_key() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "olaf_s");
+        set_varp(engine, &client, "olaf_var", 60);
+        for (level, life) in [(40, 250), (50, 350), (60, 400)] {
+            let nid = npc_nid(engine, &format!("olaf2_undead_viking_lvl{level}"));
+            let levels = &engine.get_npc(nid).unwrap().npc.stats.levels;
+            assert_eq!(levels[NpcStat::Hitpoints as usize], life, "level {level}");
+        }
+        give(engine, &client, 1, "olaf2_gate_key_1", 1);
+        let nid = npc_nid(engine, "olaf2_undead_viking_lvl50");
+        let at = engine.get_npc(nid).unwrap().npc.pathing.coord;
+        go(engine, &client, (at.x() + 1, at.z()));
+        settle(engine, &mut client, 2);
+        let me = engine.harness_player(client.pid).unwrap().uid.username37();
+        let bones = id(engine, "obj", "bones");
+        let keys: Vec<TypeId> = (1..=5)
+            .map(|n| id(engine, "obj", &format!("olaf2_gate_key_{n}")))
+            .collect();
+        let lies = |engine: &Engine, obj: TypeId| {
+            (at.x() - 8..=at.x() + 8).any(|x| {
+                (at.z() - 8..=at.z() + 8).any(|z| {
+                    engine
+                        .zones
+                        .zone(x, 0, z)
+                        .is_some_and(|zn| zn.get_obj(x, z, obj, Some(me)).is_some())
+                })
+            })
+        };
+        for _ in 0..40 {
+            keep_alive(engine, &client);
+            if let Some(npc) = engine.get_npc_mut(nid) {
+                let levels = &mut npc.npc.stats.levels;
+                if levels[NpcStat::Hitpoints as usize] > 0 {
+                    levels[NpcStat::Hitpoints as usize] = 1;
+                    levels[NpcStat::Defence as usize] = 1;
+                }
+            }
+            client.op_npc(2, nid);
+            run(engine, &mut client, 8);
+            if lies(engine, bones) {
+                break;
+            }
+        }
+        assert!(lies(engine, bones), "the skeleton's bones");
+        for key in keys {
+            assert!(!lies(engine, key), "no key for a player who has one");
+        }
+        no_script_errors(engine, "skeleton");
     });
 }
 
@@ -1559,7 +1761,7 @@ fn olaf_whole_quest() {
                 // A fall past the gate costs another key.
                 key = skeleton_key(engine, &mut client);
             } else if walk(engine, &mut client, walk_at(36)) {
-                let shape = ["square", "cross", "triangle", "circle", "star"][key - 1];
+                let shape = KEY_SHAPES[key - 1];
                 client.op_loc(1, GATE.0, GATE.1, gate);
                 run(engine, &mut client, 4);
                 lock(engine, &mut client, &format!("olaf2_{shape}_lock_button"));
