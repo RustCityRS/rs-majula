@@ -41,11 +41,8 @@ return(false);
 ~chatnpc_specific("Captain Braindeath", captain_braindeath, $text);
 
 // Captain Braindeath, on the level above the ground of the 'rum' factory on Braindeath Island.
-[opnpc1,captain_braindeath]
-if (%rocko_quest < ^rocko_ralph_told | %rocko_quest >= ^rocko_complete) {
-    ~displaymessage(^dm_default);
-    return;
-}
+// His trigger is Rum Deal's (quest_rum_deal/scripts/deal_braindeath.rs2).
+[label,rocko_braindeath]
 if (%rocko_brain_quest = ^rocko_brain_none) {
     @rocko_braindeath_trust;
 }

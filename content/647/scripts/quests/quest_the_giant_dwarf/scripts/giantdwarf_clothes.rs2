@@ -3,11 +3,25 @@
 // the Book", "Giving Riki the items") and the 2011 wiki (oldid 557288).
 // No source found: any chathead expression (every line is neutral).
 [opnpc1,dwarf_city_librarian]
+// Between a Rock...'s question (quest_betweenarock/scripts/betweenarock_others.rs2).
+def_boolean $rocks = false;
+if (%dwarfrock_quest >= 10 & %dwarfrock_quest < ^betweenarock_complete) {
+    $rocks = true;
+}
+if ($rocks = true & %giantdwarf_quest ! ^giantdwarf_errands) {
+    @betweenarock_librarian;
+}
 ~chatnpc("<p,neutral>Welcome to the Keldagrim library, human traveller!");
 def_int $option = 1;
 // The Imcando question, while Santri's axe still wants its blade (2017 transcript, "Research").
 if (%giantdwarf_quest = ^giantdwarf_errands & testbit(%giantdwarf_clothes, ^giantdwarf_axe_entrusted) = true & testbit(%giantdwarf_clothes, ^giantdwarf_axe_sharpened) = false & %squire ! ^squire_complete) {
-    $option = ~p_choice3("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2, "Can you help me find an Imcando dwarf?", 4);
+    if ($rocks = true) {
+        $option = ~p_choice4("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2, "Can you help me find an Imcando dwarf?", 4, "What do you know about impenetrable rocks?", 5);
+    } else {
+        $option = ~p_choice3("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2, "Can you help me find an Imcando dwarf?", 4);
+    }
+} else if ($rocks = true) {
+    $option = ~p_choice3("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2, "What do you know about impenetrable rocks?", 5);
 } else if (%giantdwarf_quest = ^giantdwarf_errands) {
     $option = ~p_choice2("Can you tell me more about the library?", 1, "Do you know anything about King Alvis's clothes?", 2);
 } else {
@@ -20,6 +34,9 @@ if ($option = 1) {
 }
 if ($option = 3) {
     return;
+}
+if ($option = 5) {
+    @betweenarock_librarian_rocks;
 }
 if ($option = 4) {
     ~chatplayer("<p,neutral>Can you help me find an Imcando dwarf?");

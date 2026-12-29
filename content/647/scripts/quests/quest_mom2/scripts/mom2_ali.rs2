@@ -2,14 +2,15 @@
 // juice, and a Ring of Charos (a) talks him out of the original. Lines are the runescape.wiki
 // transcript's (its typos mended), the Thieving XP the 2011 wiki's (Sq'irk juice).
 
-[opnpc1,feud_ali_m]
-if (%mom2_main < ^mom2_translated) {
-    ~displaymessage(^dm_default);
-    return;
-}
+// His trigger is The Feud's (quest_feud/scripts/feud_start.rs2).
+[label,mom2_ali_m]
 ~chatnpc("<p,happy>Hello <displayname()>. How's the adventuring going?");
 if (~p_choice2("Hi, Ali. Not bad. How are you?", 1, "I have some questions about a tomb.", 2) = 1) {
     ~chatplayer("<p,happy>Hi, Ali. Not bad. How are you?");
+    // The Feud can still be started here.
+    if (%feud_var = ^feud_not_started) {
+        @feud_ali_m_talk;
+    }
     return;
 }
 ~chatplayer("<p,quiz>I have some questions about a tomb.");

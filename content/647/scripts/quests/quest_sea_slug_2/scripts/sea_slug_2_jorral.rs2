@@ -1,10 +1,10 @@
 // Jorral (cache npc makinghistory_jorral) for The Slug Menace: Transcript:The Slug Menace, "Talking
-// to Jorral". Making History is not built, so only the Translations topic exists; History has no
-// dialogue in the transcript.
-[opnpc1,makinghistory_jorral]
+// to Jorral". The History topic is Making History's talk, whose file has his trigger
+// (quest_making_history/scripts/making_history_jorral.rs2).
+[label,slug2_jorral]
 def_int $topic = ~p_choice2_header("History", 1, "Translations", 2, "What do you want to talk about?");
-if ($topic = 1 | %slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
-    return;
+if ($topic = 1) {
+    @making_history_jorral_talk;
 }
 ~chatplayer("<p,quiz>Excuse me?");
 ~chatnpc("<p,quiz>Yes, can I help you?");

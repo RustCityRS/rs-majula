@@ -2,6 +2,10 @@
 // guide. His lines are the wiki transcript's; the stage each belongs to follows the wiki's order
 // of tasks (the stages themselves are ours, quest_rum_deal.constant).
 [opnpc1,captain_braindeath]
+// Rocking Out (quest_rocking_out/scripts/rocking_out_brain.rs2), which needs this quest done.
+if (%rocko_quest >= ^rocko_ralph_told & %rocko_quest < ^rocko_complete) {
+    @rocko_braindeath;
+}
 switch_int (%rum_deal_quest) {
     case ^rum_deal_started : @deal_bd_wake;
     case ^rum_deal_seed_given : @deal_bd_blindweed;

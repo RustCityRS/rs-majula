@@ -6,11 +6,17 @@
 // "Gaze of Saradomin" / "Can I buy some armour?" options (the transcript marks them non-quest).
 [label,slug2_tiffy_menu]
 ~chatnpc("<p,neutral>Now, how can I help you, young <text_gender("fellow", "mistress")>?");
+def_int $option;
 if (%slug2_main >= ^slug2_complete) {
-    // No source found: anything more once the quest is done.
-    return;
+    // No source found: anything more about The Slug Menace once it is done.
+    $option = ~p_choice2("Void Knights.", 3, "Goodbye.", 2);
+} else {
+    $option = ~p_choice3("The Slug Menace.", 1, "Void Knights.", 3, "Goodbye.", 2);
 }
-def_int $option = ~p_choice2("The Slug Menace.", 1, "Goodbye.", 2);
+// Quiet Before the Swarm (quest_vkq1_quiet_before_swarm/scripts/vkq1_tiffy.rs2).
+if ($option = 3) {
+    @vkq1_tiffy_topics;
+}
 // STAND-IN: no source for a way out of this menu (the transcript's others are non-quest), its
 // "Goodbye." option and the lines it leads to are used.
 if ($option = 2) {

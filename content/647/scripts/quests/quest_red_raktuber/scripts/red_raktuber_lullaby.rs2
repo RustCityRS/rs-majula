@@ -69,8 +69,7 @@ if (%peng_rak_word5 < 3) {
 return(true);
 
 // Ping and Pong.
-[opnpc1,peng_ping] @red_raktuber_bards;
-[opnpc1,peng_pong] @red_raktuber_bards;
+// Their triggers are Cold War's (quest_cold_war/scripts/ping_pong_cowbell.rs2).
 
 [label,red_raktuber_bards]
 if (%peng_rak_quest < ^red_raktuber_reported | %peng_rak_quest >= ^red_raktuber_asleep) {
@@ -157,8 +156,7 @@ if (%peng_rak_quest < ^red_raktuber_lyrics) {
 ~rak_ping("<p,happy>You can defeat these terrible foes, with your secret weapon: a <~rak_word(5, %peng_rak_word5)> on the nose.");
 ~rak_ping("<p,happy>Rockhopper penguin, king of the sea, you are way cooler than <~rak_word(6, %peng_rak_word6)> ever could be.");
 
-// The guard at the doors.
-[opnpc1,peng_multi_kgp_booth] @red_raktuber_guard;
+// The guard at the doors: his trigger is Cold War's (quest_cold_war/scripts/noodle_kgp.rs2).
 [opnpc1,peng_rak_multi_kgp_booth_asleep] @red_raktuber_guard;
 
 [label,red_raktuber_guard]

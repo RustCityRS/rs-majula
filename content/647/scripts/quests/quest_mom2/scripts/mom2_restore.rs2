@@ -184,11 +184,7 @@ if (last_useitem = pot_empty & ~mom2_restoring = true) {
 }
 ~displaymessage(^dm_default);
 
-[opheldu,pot_empty]
-if (last_useitem = grain & ~mom2_restoring = true) {
-    @mom2_make_pot_of_grain;
-}
-~displaymessage(^dm_default);
+// Grain on an empty pot: the pot's trigger is Rag and Bone Man's (quest_rag_and_bone_man/scripts/rag_items.rs2).
 
 [label,mom2_make_pot_of_grain]
 inv_del(inv, grain, 1);

@@ -186,10 +186,7 @@ if ($option = 1) {
 ~chatnpc("<p,neutral>That is true. Perhaps if you opened my head and removed the instruction concerning the portal I would be able to help you. But there must have been a reason why my builders imposed this restriction. I do not know what would happen to me if I went through the portal.");
 
 // The strange implement opens the golem's head (2011 wiki, revision 553061).
-[opnpcu,golem_golem]
-if (last_useitem ! golem_golemkey | %agrith_quest < ^agrith_backwards | %agrith_quest >= ^agrith_all_convinced | %agrith_convinced_golem ! 0) {
-    ~displaymessage(^dm_default);
-    return;
-}
+// The trigger is The Golem's (quest_golem/scripts/quest_golem.rs2), which sends the key here at this stage.
+[label,agrith_golem_open]
 ~mesbox("You open the golem's head and search through the dusty scrolls inside... You find one that says 'THOU SHALT NOT ENTER THE PORTAL OF THAMMARON', and remove it.");
 %agrith_convinced_golem = ^agrith_golem_unlocked;

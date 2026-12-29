@@ -86,15 +86,12 @@ if (inv_total(inv, rocko_frank_letter) > 0) {
 ~rocko_give(rocko_frank_letter);
 ~chatplayer("<p,neutral>Thanks.");
 
-[opnpc1,deal_captian_donnie]
+// His trigger is Rum Deal's (quest_rum_deal/scripts/deal_island.rs2).
+[label,rocko_donnie]
 if (inv_total(inv, rocko_frank_complete_plans) > 0) {
     ~chatnpc("<p,neutral>Have ye read them plans, then?");
     ~chatplayer("<p,neutral>Arr, Cap'n!");
     ~chatnpc("<p,neutral>Good, <text_gender("lad", "lass")>. Now, come join me for a quick drink.");
-    return;
-}
-if (%rocko_frank_quest ! ^rocko_frank_proof | inv_total(inv, rocko_frank_plans) > 0) {
-    ~displaymessage(^dm_default);
     return;
 }
 ~chatplayer("<p,neutral>Arr, Cap'n! I'm here to review the orders.");
@@ -117,7 +114,7 @@ if (~rocko_pirate_pieces < 3) {
 ~chatnpc("<p,neutral>'Tis a long story! See, I was drinkin' rubbin' alcohol mixed with gunpowder and cinnamon-");
 ~chatplayer("<p,neutral>On that note, I leave.");
 
-[opnpc1,deal_50luke] @rocko_luke_rubbing;
+// 50% Luke's trigger is Rum Deal's (quest_rum_deal/scripts/deal_island.rs2).
 [opnpcu,deal_50luke]
 if (last_useitem = rocko_frank_plans | last_useitem = charcoal) {
     @rocko_luke_rubbing;

@@ -10,6 +10,11 @@
 @giantdwarf_veldaban_talk;
 
 [label,giantdwarf_veldaban_talk]
+// Forgiveness of a Chaos Dwarf (quest_forgiveness/scripts/quest_forgiveness.rs2) follows this quest;
+// a player who had already begun it goes on with it.
+if (%giantdwarf_quest = ^giantdwarf_complete | %ra3_quest ! ^forgiveness_not_started) {
+    @forgiveness_veldaban;
+}
 if (%giantdwarf_quest = ^giantdwarf_not_started) {
     if (%giantdwarf_veldaban_introduced = 0) {
         // Not met in the cutscene: no talk the wiki gives.
@@ -17,10 +22,6 @@ if (%giantdwarf_quest = ^giantdwarf_not_started) {
         return;
     }
     @giantdwarf_veldaban_offer;
-}
-if (%giantdwarf_quest = ^giantdwarf_complete) {
-    // No source found: anything he says after the quest.
-    return;
 }
 if (%giantdwarf_quest = ^giantdwarf_supporting) {
     @giantdwarf_veldaban_report;

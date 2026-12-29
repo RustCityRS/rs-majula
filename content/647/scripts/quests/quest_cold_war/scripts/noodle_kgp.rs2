@@ -25,7 +25,10 @@ if (coordz(coord) >= 10000) {
 return(false);
 
 [opnpc1,peng_kgp] @cold_war_kgp;
-[opnpc1,peng_multi_kgp_booth] @cold_war_kgp;
+[opnpc1,peng_multi_kgp_booth]
+// Hunt for Red Raktuber's guard (quest_red_raktuber/scripts/red_raktuber_lullaby.rs2).
+if (~cold_war_in_progress = false & %peng_rak_quest >= ^red_raktuber_released) @red_raktuber_guard;
+@cold_war_kgp;
 [opnpc1,peng_multi_kgp_avalanche] @cold_war_kgp;
 
 [label,cold_war_kgp]
@@ -65,6 +68,7 @@ if (%peng_quest = ^cold_war_have_id) {
 // 2011's: W "Enter the outpost" (the entrance is hidden under the avalanche); C: loc peng_aval_l
 // (op1 Investigate).
 [oploc1,peng_aval_l]
+if (~cold_war_in_progress = false & %peng_rak_quest >= ^red_raktuber_released) @red_raktuber_avalanche;
 if (~cold_war_in_progress = false | %peng_quest < ^cold_war_inside | ~cold_war_suited = false) {
     // No source found: the avalanche for a player the agent has not let in.
     mes("You find nothing of interest.");

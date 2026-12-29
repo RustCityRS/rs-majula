@@ -69,8 +69,9 @@ if (%peng_rak_quest >= ^red_raktuber_released) {
 [oploc1,peng_boat_ice] p_telejump(^red_raktuber_rell_coord);
 [oploc1,peng_row_boat_clickzone] p_telejump(^red_raktuber_rell_coord);
 
-// The avalanche is the way into the lair, in the suit only.
-[oploc1,peng_aval_l]
+// The avalanche is the way into the lair, in the suit only. Its trigger is Cold War's
+// (quest_cold_war/scripts/noodle_kgp.rs2).
+[label,red_raktuber_avalanche]
 if (%peng_rak_quest >= ^red_raktuber_released & %peng_transmog = 1) {
     p_telejump(^red_raktuber_inside_coord);
     mes("You enter the secret lair.");

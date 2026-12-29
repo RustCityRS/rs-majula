@@ -3,7 +3,8 @@
 // the 2018 Wikia transcript's, post-2011, flagged in the PR.
 
 // The golem the map spawns is the multi-npc golem_golem; The Golem's quest sets its look by %golem_clay.
-[opnpc1,golem_golem]
+// Its Talk-to is quest_golem/scripts/quest_golem.rs2, which sends the player here during this quest.
+[label,agrith_golem_talk]
 if (%agrith_quest >= ^agrith_complete) {
     ~chatnpc("<p,sad>Demon is dead... regret... could not assist.");
     ~chatplayer("<p,neutral>Don't worry, Golem, you've done enough demon-slaying!");

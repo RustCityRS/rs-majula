@@ -4,16 +4,10 @@
 // No source found: what he says to a player short of the requirements, and what he says once the
 // quest is done. The "More..." option, which the transcript lists with nothing under it, just
 // ends the talk.
-// Wanted! (open PR, quest_wanted) defines [opnpc1,rd_teleporter_guy] as well: its handler has to
-// call @vkq1_tiffy_topics for its "Void Knights." topic once both are on main.
-[opnpc1,rd_teleporter_guy]
-@vkq1_tiffy_topics;
+// This is the "Void Knights." topic of his menu (quest_sea_slug_2's @slug2_tiffy_menu), which he has
+// once Wanted!, a requirement of this quest, is done (quest_wanted/scripts/wanted_tiffy.rs2).
 
 [label,vkq1_tiffy_topics]
-def_int $option = ~p_choice2("Void Knights.", 1, "More...", 2);
-if ($option = 2) {
-    return;
-}
 switch_int (%vkq1_quest) {
     case ^vkq1_not_started : @vkq1_tiffy_offer;
     case ^vkq1_started : @vkq1_tiffy_again;

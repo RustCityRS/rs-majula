@@ -189,10 +189,8 @@ if (%mah1_museum_reward_due = 1) {
 ~chatplayer("<p,neutral>Perhaps you'll have better luck with the desert statue.");
 ~chatnpc("<p,neutral>I do hope so.");
 
-// Ali the Wise in his den in Nardah, after the quest.
-[opnpc1,mah3_ali_the_wise_multi]
-@muspah_ali_den;
-
+// Ali the Wise in his den in Nardah, after the quest. His trigger is The Curse of Arrav's
+// (quest_curse_of_arrav/scripts/curse_of_arrav_ali.rs2).
 [opnpc1,mah3_ali_the_wise]
 @muspah_ali_den;
 
@@ -200,6 +198,7 @@ if (%mah1_museum_reward_due = 1) {
 if (%mah1_quest < ^muspah_complete) {
     return;
 }
+%mah1_perm2 = setbit(%mah1_perm2, ^muspah_den_bit);
 ~chatplayer("<p,neutral>So this is your place?");
 ~chatnpc("<p,neutral>Humble but homely, I think. It suits me well. How good to see you again!");
 ~chatplayer("<p,neutral>You told me how to thaw out the Muspah, I thought I should keep my part of the bargain.");

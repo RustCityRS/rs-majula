@@ -47,8 +47,10 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    // mah1_quest (bits 0-9 of mah1_perm1) 100 shows Ali; mah4_main is bits 0-6 of mah4_base1.
-    set_var(engine, &client, "mah1_perm1", 100);
+    // mah1_quest (bits 0-9 of mah1_perm1) 250, The Tale of the Muspah done, shows Ali in his den;
+    // mah3_main 240 is The Curse of Arrav done; mah4_main is bits 0-6 of mah4_base1.
+    set_var(engine, &client, "mah1_perm1", 250);
+    set_var(engine, &client, "mah3_base1", 240);
     set_var(engine, &client, "mah4_base1", stage);
     client
 }
@@ -211,7 +213,7 @@ fn ali_starts_the_quest() {
         let t = talk_near(
             engine,
             &mut client,
-            "mah1_ali_the_wise_multi",
+            "mah3_ali_the_wise_multi",
             &[
                 "Zaros sounds like a worthy deity to me.",
                 "See you later, then.",

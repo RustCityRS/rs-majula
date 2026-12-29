@@ -43,8 +43,8 @@ if ($choice = 1) {
     ~chatplayer("<p,neutral>I'm okay, thank you.");
 }
 
-// Alice
-[opnpc1,farming_shopkeeper_4]
+// Alice. Her trigger is Animal Magnetism's (quest_animal_magnetism/scripts/alice.rs2).
+[label,farming_alice_talk]
 ~chatnpc("<p,neutral>Hello. How can I help you?");
 def_int $choice = ~p_choice3("What are you selling?", 1, "Can you give me any farming advice?", 2, "I'm okay, thank you.", 3);
 if ($choice = 1) {

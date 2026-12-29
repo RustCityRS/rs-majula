@@ -9,6 +9,10 @@
 // 4 fixed), and an op on a multi-npc runs the spawned type's script. That type has no name or
 // head, so its lines are said as the shown type.
 [opnpc1,golem_golem]
+// Shadow of the Storm's talks (quest_agrith/scripts/agrith_kilns.rs2).
+if (%agrith_quest >= ^agrith_complete) @agrith_golem_talk;
+if (%agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_all_convinced) @agrith_golem_talk;
+if (%agrith_quest >= ^agrith_book_hunt & %agrith_quest < ^agrith_ritual) @agrith_golem_talk;
 if (%golem_clay < 4) @golem_talk_broken;
 @golem_talk_fixed;
 
@@ -69,6 +73,8 @@ if ($option = 1) {
 // Soft clay on the golem, one piece a use (wiki: four pieces of soft clay; the four messages
 // are the Transcript's).
 [opnpcu,golem_golem]
+// Shadow of the Storm: the portal's order comes out of the golem's head.
+if (last_useitem = golem_golemkey & %agrith_quest >= ^agrith_backwards & %agrith_quest < ^agrith_all_convinced & %agrith_convinced_golem = 0) @agrith_golem_open;
 @golem_use_on_golem;
 
 [label,golem_use_on_golem]

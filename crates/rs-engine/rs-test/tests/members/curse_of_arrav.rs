@@ -70,6 +70,8 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     settle(engine, &mut client, 10);
     set_var(engine, &client, "mah3_base1", stage);
     set_var(engine, &client, "mah1_perm1", 250);
+    // Bit 30: Ali has had The Tale of the Muspah's last talk (^muspah_den_bit).
+    set_var(engine, &client, "mah1_perm2", 1 << 30);
     client
 }
 

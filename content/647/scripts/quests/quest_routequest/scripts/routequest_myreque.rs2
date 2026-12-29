@@ -256,6 +256,10 @@ while($op ! null) {
     $op = ~p_choice5("What's your job here?", 1, "What can you tell me about your squad?", 2, "What's your grasp of the situation soldier?", 3, "Have you heard any rumours?", 4, "Ok, thanks.", 5);
 }
 [opnpc1,radigad_ponfit]
+// In Aid of the Myreque (quest_myreque2/scripts/myreque2_fight.rs2).
+if (%myreque_2_quest = ^myreque2_fight_won | %myreque_2_quest >= ^myreque2_ivan_at_temple) {
+    @myreque2_radigad;
+}
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Greetings, friend! Once you've introduced yourself to Veliaf please feel free to chat with me...");
 } else if(%routequest < ^routequest_enter_cutscene) {
@@ -304,6 +308,10 @@ while($op ! null) {
     $op = ~p_choice5("What's your job here?", 1, "What can you tell me about the Myreque?", 2, "What're your plans for the future?", 3, "Have you heard any rumours?", 4, "Ok, thanks.", 5);
 }
 [opnpc1,polmafi_ferdygris]
+// In Aid of the Myreque (quest_myreque2/scripts/myreque2_fight.rs2).
+if (%myreque_2_quest = ^myreque2_fight_won | %myreque_2_quest >= ^myreque2_ivan_at_temple) {
+    @myreque2_polmafi;
+}
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatnpc("<p,happy>Good day. You should quickly introduce yourself to Veliaf - after that I'll be happy to have a chat with you.");
 } else if(%routequest < ^routequest_enter_cutscene) {
@@ -406,6 +414,10 @@ while($op ! null) {
     $op = ~p_choice5("What are you doing here?", 1, "What can you tell me about the Myreque?", 2, "What do you know about Morytania?", 3, "Have you heard any rumours?", 4, "Ok, thanks.", 5);
 }
 [opnpc1,route_veliaf_hurtz]
+// In Aid of the Myreque (quest_myreque2/scripts/myreque2_veliaf.rs2) follows this quest.
+if (%routequest >= ^routequest_complete) {
+    @myreque2_veliaf;
+}
 if(%routequest < ^routequest_introduced_veliaf) {
     ~chatplayer("<p,neutral>Hello there...");
     ~chatnpc("<p,neutral>Hello there...how did you get in here?|Who are you?");

@@ -2,6 +2,14 @@
 // Every line is T (see quest_curse_of_arrav.rs2).
 // STAND-IN: the chathead expressions are unknown, so every line in this quest is neutral.
 [opnpc1,mah3_ali_the_wise_multi]
+// The Tale of the Muspah's last talk comes before this quest's first.
+if (%mah3_main = ^coa_not_started & testbit(%mah1_perm2, ^muspah_den_bit) = false) {
+    @muspah_ali_den;
+}
+// The Temple at Senntisten starts here once this quest is done.
+if (%mah3_main = ^curse_of_arrav_complete) {
+    @senntisten_ali;
+}
 switch_int (%mah3_main) {
     case ^coa_not_started : @coa_ali_start;
     case ^coa_started, ^coa_arrav_met : @coa_ali_tunnels;

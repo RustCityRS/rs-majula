@@ -2,24 +2,23 @@
 // wiki transcript (oldid 8273542), word for word. Items and the book are in
 // betweenarock_items.rs2.
 
-[opnpc1,dwarf_city_librarian]
-if (%dwarfrock_quest < 10 | %dwarfrock_quest >= 110) {
-    ~displaymessage(^dm_default);
-    return;
-}
+// The librarian's trigger is The Giant Dwarf's (quest_the_giant_dwarf/scripts/giantdwarf_clothes.rs2).
+[label,betweenarock_librarian]
 ~chatnpc("<p,happy>Welcome to the Keldagrim library, human traveller!");
 switch_int (~p_choice2("Can you tell me more about the library?", 1, "What do you know about impenetrable rocks?", 2)) {
     case 1 :
         ~chatplayer("<p,quiz>Can you tell me more about the library?");
-    case 2 :
-        ~chatplayer("<p,quiz>What do you know about impenetrable rocks?");
-        ~chatnpc("<p,confused>You're confusing me, what rock exactly are you talking about?");
-        ~chatplayer("<p,neutral>The big one in the mines south of the city. Dondakan's big rock.");
-        ~chatnpc("<p,neutral>I see, I see. But I don't know much about that rock, I'm afraid. It's baffled us for many generations. There's a dwarf in the mechanics shop, though, who I believe has some connections with a certain scholar.");
-        ~chatplayer("<p,quiz>Where can I find him exactly?");
-        ~chatnpc("<p,neutral>Go south to the palace, the shop there is called Wermund's Wrench Warehouse. He should be working there somewhere.");
-        ~chatplayer("<p,happy>Thanks!");
+    case 2 : @betweenarock_librarian_rocks;
 }
+
+[label,betweenarock_librarian_rocks]
+~chatplayer("<p,quiz>What do you know about impenetrable rocks?");
+~chatnpc("<p,confused>You're confusing me, what rock exactly are you talking about?");
+~chatplayer("<p,neutral>The big one in the mines south of the city. Dondakan's big rock.");
+~chatnpc("<p,neutral>I see, I see. But I don't know much about that rock, I'm afraid. It's baffled us for many generations. There's a dwarf in the mechanics shop, though, who I believe has some connections with a certain scholar.");
+~chatplayer("<p,quiz>Where can I find him exactly?");
+~chatnpc("<p,neutral>Go south to the palace, the shop there is called Wermund's Wrench Warehouse. He should be working there somewhere.");
+~chatplayer("<p,happy>Thanks!");
 
 [opnpc1,dwarfrock_engineer1]
 if (%dwarfrock_quest >= 60 & %dwarfrock_quest < 110) {
@@ -87,14 +86,8 @@ if (inv_freespace(inv) > 0) {
     obj_add(coord, dwarf_rock_schematic3, 1, ^lootdrop_duration);
 }
 
-[opnpc1,dwarfrock_rolad]
-if (%dwarfrock_quest = 20 & inv_total(inv, dwarf_rock_page1) > 0 & inv_total(inv, dwarf_rock_page2) > 0 & inv_total(inv, dwarf_rock_page3) > 0) {
-    @rolad_pages;
-}
-if (%dwarfrock_quest < 10 | %dwarfrock_quest >= 20) {
-    ~displaymessage(^dm_default);
-    return;
-}
+// Rolad's trigger is Catapult Construction's (quest_catapult_construction/scripts/catcon_dwarves.rs2).
+[label,betweenarock_rolad]
 ~chatplayer("<p,quiz>Excuse me... would you happen to be Rolad the scholar?");
 ~chatnpc("<p,quiz>Why, yes, I think so... who's asking?");
 ~chatplayer("<p,neutral><displayname>, and I've come to ask you about a rock.");
