@@ -493,7 +493,11 @@ fn dress_and_get_in(engine: &mut Engine, client: &mut HarnessClient) {
         t.messages.extend(watch(engine, client, 4).messages);
         empty |= t.messages.iter().any(|m| m == "Nope, nothing here.");
         if held(engine, client, "tol_player_construction_trousers") == 1 {
-            break;
+            if empty {
+                break;
+            }
+            // Found before any bush came up empty: throw them away and search on.
+            clear(engine, client, "inv");
         }
     }
     assert!(empty, "some bush was empty");
