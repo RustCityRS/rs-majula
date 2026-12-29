@@ -130,9 +130,10 @@ return(max(0, calc($value - $elapsed)));
 
 [proc,farming_login]
 ~farming_grow;
-softtimer(farming_growth, 100);
+settimer(farming_growth, 100);
 
-[softtimer,farming_growth]
+// Not a soft timer: the patches' varps are saved ones, and writing them needs the player's protected access.
+[timer,farming_growth]
 ~farming_grow;
 
 [proc,farming_patch_value](loc $patch)(int)
