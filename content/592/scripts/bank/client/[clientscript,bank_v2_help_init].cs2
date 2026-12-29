@@ -1,0 +1,7 @@
+// 1444
+[clientscript,bank_v2_help_init]
+~bank_v2_help_showpage(0);
+~bank_v2_help_slotsused(bank_v2_help:bank_space_f2p_current, bank_v2_help:bank_space_mem_current);
+if_setonvarctransmit(bank_v2_help:main, "bank_v2_help_slotsused(bank_v2_help:bank_space_f2p_current, bank_v2_help:bank_space_mem_current){varclient_192, varclient_1038}");
+if_setonvartransmit(bank_v2_help:main, "script1655{swansong_temp}");
+~script1656;

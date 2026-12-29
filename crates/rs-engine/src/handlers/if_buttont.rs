@@ -1,17 +1,17 @@
 use crate::active_player::ActivePlayer;
 use crate::handlers::ClientGameHandler;
 use crate::handlers::op_common::action_target;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use crate::handlers::op_common::obj_at;
 use crate::handlers::opheldt;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::handlers::{op_common::transmitted_inv, opheldu};
 use rs_protocol::network::game::client::if_buttont::IfButtonT;
 use rs_vm::ScriptError;
 
 /// The 530 client sends IF_BUTTONT only for a spell cast on an if3
 /// component, and leaves the obj in the target's slot out.
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 impl ClientGameHandler for IfButtonT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let (com, com2) = (self.com.into(), self.com2.into());
@@ -28,7 +28,7 @@ impl ClientGameHandler for IfButtonT {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ClientGameHandler for IfButtonT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let (com, com2) = (self.com.into(), self.com2.into());

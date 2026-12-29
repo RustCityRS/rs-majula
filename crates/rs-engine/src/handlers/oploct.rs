@@ -1,11 +1,11 @@
 use crate::active_player::{ActivePlayer, EnginePlayer};
 use crate::handlers::ClientGameHandler;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::handlers::op_common::transmitted_inv;
 use crate::handlers::op_common::{
     action_target, in_build_area, loc_target, spell_component_ok, zone_loc,
 };
-#[cfg(since_647)]
+#[cfg(since_592)]
 use crate::handlers::oplocu;
 use crate::watch::{Target, Using};
 use rs_grid::CoordGrid;
@@ -17,7 +17,7 @@ impl ClientGameHandler for OpLocT {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let com = self.com.into();
         let loc = self.loc;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if transmitted_inv(active, com).is_some() {
             return oplocu::handle(self.x, self.z, loc, com, self.slot, self.obj.g2(), active);
         }
@@ -38,7 +38,7 @@ impl ClientGameHandler for OpLocT {
         let slot = u16::MAX;
         #[cfg(since_530)]
         let slot = self.slot;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         if !self.obj.is_null() {
             active.unset_map_flag();
             return Ok(());

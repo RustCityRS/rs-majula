@@ -9,13 +9,13 @@ use rs_protocol_macros::server_prot;
 ///
 /// Status values: `0` loading, `1` connecting to the friend server, `2` online
 /// (loaded). Anything else shows "Please wait...".
-#[cfg(before_647)]
+#[cfg(before_592)]
 #[server_prot(FriendListLoaded, Buffered, Fixed)]
 pub struct FriendListLoaded {
     pub status: u8,
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ServerProtMessage for FriendListLoaded {
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.status);
@@ -26,11 +26,11 @@ impl ServerProtMessage for FriendListLoaded {
     }
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 #[server_prot(FriendlistLoaded, Buffered, Fixed)]
 pub struct FriendlistLoaded;
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for FriendlistLoaded {
     fn encode(&self, _buf: &mut Packet) {}
 

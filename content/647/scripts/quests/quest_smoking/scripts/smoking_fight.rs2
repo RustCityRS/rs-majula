@@ -1,0 +1,52 @@
+// Smoking Kills' banshee barrier and the fight beneath the well. Dialogue: Transcript:Smoking Kills
+// (revid 10313136, 2014). Spawn tiles, the cutscene and the mistress's attacks are not sourced (see the PR).
+
+// The mighty banshees carry the Banshee voice for a player who has the masked earmuffs.
+[ai_queue3,smki_new_banshee]
+gosub(npc_death);
+if (npc_findhero = ^true & %smki >= ^smoking_earmuffs & %smki < ^smoking_fight & inv_total(inv, smki_banshee_key) = 0) {
+    obj_add(npc_coord, smki_banshee_key, 1, ^lootdrop_duration);
+}
+
+[oplocu,smki_banshee_magic_door]
+if (last_useitem ! smki_banshee_key) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%smki < ^smoking_earmuffs | %smki >= ^smoking_fight) {
+    mes("Nothing interesting happens.");
+    return;
+}
+inv_del(inv, smki_banshee_key, 1);
+%smki = ^smoking_fight;
+~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);
+mes("The banshee's voice erupts in a final cry, then dissipates into nothingness. The barrier loses some of its stability and you can pass through. Your goal stands before you.");
+def_coord $spot = map_findsquare(coord, 2, 4, ^map_findsquare_lineofwalk);
+npc_add($spot, smki_jesmona, 500);
+~chatplayer("<p,neutral>What's going on here, then?");
+~chatnpc_specific("Jesmona", smki_jesmona, "<p,neutral>Save me!");
+npc_add(map_findsquare(coord, 2, 4, ^map_findsquare_lineofwalk), smki_scabarite, 500);
+~chatnpc_specific("Insectoid assassin", smki_scabarite, "<p,neutral>This woman belongs to us now and we shall not free her. No puny adventurer can interfere.");
+~chatplayer("<p,neutral>Free her or face my righteous wrath!");
+npc_add(map_findsquare(coord, 2, 4, ^map_findsquare_lineofwalk), smki_boss_banshee, 500);
+npc_say("Eeeeeeeeeeeeaaaaaaaah!");
+npc_setmode(opplayer2);
+
+[ai_queue3,smki_boss_banshee]
+gosub(npc_death);
+if (npc_findhero = ^true & %smki = ^smoking_fight) {
+    queue(smoking_slain, 0, 0);
+}
+
+[queue,smoking_slain]
+%smki = ^smoking_slain;
+~chatplayer("<p,neutral>Once more, I am victorious and save the day.");
+~chatnpc_specific("Jesmona", smki_jesmona, "<p,neutral>My shackles! Now, freedom is mine. I am rescued, it seems. My sister will deal with this.");
+~chatplayer("<p,neutral>Now I really am confused.");
+~chatnpc_specific("Catolax", smki_catolax, "<p,neutral>My heartfelt thanks, adventurer. With the death of the banshee mistress, my soul is freed.");
+~chatplayer("<p,neutral>Can you tell me what just happened, though?");
+~chatnpc_specific("Catolax", smki_catolax, "<p,neutral>You have thwarted an attempt upon your life by the scourge of the desert lands. Her power will now be lessened once more. Fortunately for you, you have a promise of a reward, so will be safe from her vengeance. As I only answered your direct questions, I too will be able to exist without her torments. Only she loses.");
+~chatplayer("<p,neutral>That's a bit less confusing, but what about the book and the vanishing twin?");
+~chatnpc_specific("Catolax", smki_catolax, "<p,neutral>The book granted my murderess powers over the creatures here. I am sure that its destruction was simply to deny you its powers. As for the sister, I am sure you have realised that such a twin is far too convenient to actually exist. Now, my power to contact you through your mind is fading, as the immediacy of your victory passes. Once you have spoken with Sumona, I will await you below the well. Talk with me there if you have more questions.");
+%smki = ^smoking_told;
+~send_quest_progress(^questlist_smoking, %smki, ^smoking_complete);

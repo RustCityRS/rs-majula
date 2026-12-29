@@ -2,7 +2,7 @@ use crate::active_player::ActivePlayer;
 #[cfg(before_647)]
 use crate::clients::client_ether::{EtherOutbound, MAX_IGNORES, max_friends_cap};
 use crate::core::engine;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::counters::AutoBan;
 use crate::handlers::ClientGameHandler;
 #[cfg(since_647)]
@@ -16,16 +16,39 @@ use rs_protocol::network::game::client_prot::{
 use rs_protocol::network::game::client_prot::{
     FriendListAdd, FriendListDel, IgnoreListAdd, IgnoreListDel,
 };
-#[cfg(before_647)]
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server::update_ignorelist_full::IgnoreEntry;
+#[cfg(rev = "592")]
+use rs_protocol::network::game::server::update_ignorelist_partial::{
+    IGNORE_TEMPORARY, UpdateIgnorelistPartial,
+};
+#[cfg(before_592)]
 use rs_util::base37::is_valid_userhash;
+#[cfg(rev = "592")]
+use rs_util::base37::{to_screen_name, to_userhash};
 use rs_vm::ScriptError;
 #[cfg(before_647)]
 use rs_vm::engine::ScriptPlayer;
 
+/// Rev 592 sends typed names while the world and ether still use base37.
+/// Exclude names that would silently alias a different account.
+#[cfg(rev = "592")]
+pub(crate) fn typed_name(name: &str) -> Option<i64> {
+    if name.chars().count() > 12
+        || !name
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | ' ' | '-' | '\u{a0}'))
+    {
+        return None;
+    }
+    let hash = to_userhash(name);
+    (hash != 0).then_some(hash as i64)
+}
+
 /// Whether `user37` is a name hash no real client sends, banning the player
-/// who sent it. Before 647 the client sends only names it encoded itself or
+/// who sent it. Before 592 the client sends only names it encoded itself or
 /// took from its own lists, and checks the lists before it sends a change.
-#[cfg(before_647)]
+#[cfg(before_592)]
 pub(crate) fn forged_name(active: &mut ActivePlayer, user37: i64) -> bool {
     if is_valid_userhash(user37 as u64) {
         return false;
@@ -40,11 +63,18 @@ pub(crate) fn forged_name(active: &mut ActivePlayer, user37: i64) -> bool {
 #[cfg(before_647)]
 impl ClientGameHandler for FriendListAdd {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        #[cfg(before_592)]
         let user37 = self.user37;
+        #[cfg(before_592)]
         if forged_name(active, user37) {
             return Ok(());
         }
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
         if active.ignores.contains(&user37) {
+            #[cfg(before_592)]
             active.auto_ban(AutoBan::PrivateName);
             return Ok(());
         }
@@ -68,11 +98,17 @@ impl ClientGameHandler for FriendListAdd {
 #[cfg(before_647)]
 impl ClientGameHandler for FriendListDel {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        #[cfg(before_592)]
         let user37 = self.user37;
-        if forged_name(active, user37)
-            || active.uid().username37() == user37 as u64
-            || !active.friends.contains(&user37)
-        {
+        #[cfg(before_592)]
+        if forged_name(active, user37) {
+            return Ok(());
+        }
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
+        if active.uid().username37() == user37 as u64 || !active.friends.contains(&user37) {
             return Ok(());
         }
         active.friends.retain(|&f| f != user37);
@@ -91,11 +127,18 @@ impl ClientGameHandler for FriendListDel {
 #[cfg(before_647)]
 impl ClientGameHandler for IgnoreListAdd {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        #[cfg(before_592)]
         let user37 = self.user37;
+        #[cfg(before_592)]
         if forged_name(active, user37) {
             return Ok(());
         }
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
         if active.friends.contains(&user37) {
+            #[cfg(before_592)]
             active.auto_ban(AutoBan::PrivateName);
             return Ok(());
         }
@@ -103,6 +146,19 @@ impl ClientGameHandler for IgnoreListAdd {
             return Ok(());
         }
         active.ignores.push(user37);
+        #[cfg(rev = "592")]
+        if self.temporary {
+            active.write(UpdateIgnorelistPartial {
+                flags: IGNORE_TEMPORARY,
+                entry: IgnoreEntry {
+                    display_name: to_screen_name(&self.name),
+                    name: self.name,
+                    prev_name: String::new(),
+                    prev_display_name: String::new(),
+                },
+            });
+            return Ok(());
+        }
         engine().send_ether(EtherOutbound::IgnoreAdd {
             owner37: active.uid().username37(),
             ignore37: user37 as u64,
@@ -115,8 +171,17 @@ impl ClientGameHandler for IgnoreListAdd {
 #[cfg(before_647)]
 impl ClientGameHandler for IgnoreListDel {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
+        #[cfg(before_592)]
         let user37 = self.user37;
-        if forged_name(active, user37) || !active.ignores.contains(&user37) {
+        #[cfg(before_592)]
+        if forged_name(active, user37) {
+            return Ok(());
+        }
+        #[cfg(rev = "592")]
+        let Some(user37) = typed_name(&self.name) else {
+            return Ok(());
+        };
+        if !active.ignores.contains(&user37) {
             return Ok(());
         }
         active.ignores.retain(|&i| i != user37);
@@ -128,9 +193,8 @@ impl ClientGameHandler for IgnoreListDel {
     }
 }
 
-/// From 647 the client sends names as typed and leaves the checks to the
-/// server: each request goes to ether as its [`SocialRequest`] message, and
-/// ether answers with the change or the reason it can't be made.
+/// From 647 ether checks each [`SocialRequest`] and answers with the change
+/// or the reason it can't be made.
 #[cfg(since_647)]
 macro_rules! social_requests {
     ($($(#[$meta:meta])* $request:ty),* $(,)?) => {$(

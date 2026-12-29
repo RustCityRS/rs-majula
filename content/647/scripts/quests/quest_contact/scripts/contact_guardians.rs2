@@ -1,0 +1,29 @@
+// The Sophanem dungeon's guardians: the scarab mage and the two locust riders. Killing one sets its flag
+// (cache 786 varpbits contact_got_mage / contact_got_lance / contact_got_bow; the wiki, Contact! Dungeon and
+// Lower Dungeon sections, only says they are fought on the way). Their stats are in all.npc.
+// No source found: what each flag is read for; this build only sets it on a kill by a player.
+// The flag is set through the hero (protected access), as the giant scarab's death does.
+
+[ai_queue3,contact_insectoid_mage]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_mage = 1;
+    }
+}
+
+[ai_queue3,contact_locust_lance]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_lance = 1;
+    }
+}
+
+[ai_queue3,contact_locust_bow]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    if (p_finduid(uid) = true) {
+        %contact_got_bow = 1;
+    }
+}

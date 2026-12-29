@@ -43,12 +43,12 @@ fn pack_table(
     }
     let count = entries.last_key_value().map_or(0, |(&id, _)| id + 1);
     let mut packed = PackedData::new(count);
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let mut empty = PackedData::new(count);
     for id in 0..count {
         let Some(props) = entries.get(&id) else {
             packed.skip_entry();
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             empty.skip_entry();
             continue;
         };
@@ -74,16 +74,16 @@ fn pack_table(
             }
         }
         packed.finish_entry();
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         {
             empty.start_entry();
             empty.finish_entry();
         }
     }
     // The 530 cache's varc tables are empty records: the types are the server's.
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     let (server, client) = (packed, empty);
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     let (server, client) = (PackedData::default(), packed);
     Ok(PackedFile {
         server,

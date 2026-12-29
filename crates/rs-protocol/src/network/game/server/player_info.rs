@@ -2,11 +2,11 @@
 use crate::network::game::server_prot::ServerProt;
 use crate::network::game::server_prot_message::ServerProtMessageInfo;
 use crate::network::game::server_prot_priority::ServerProtPriority;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_io::packet::BitWriter;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_util::Pid;
 
 #[server_prot(PlayerInfo, Immediate, VarShort)]
@@ -27,7 +27,7 @@ impl ServerProtMessage for PlayerInfo<'_> {
 /// The `PLAYER_INFO` state a client starts from, read with its first
 /// `REBUILD_NORMAL` and on a reconnect: its own tile, then the region it
 /// keeps for every other slot.
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub fn player_info_init(pid: Pid, x: u16, z: u16, level: u8, regions: &[u32]) -> Packet {
     let mut buf = Packet::new((30 + 18 * regions.len().saturating_sub(2) + 7) >> 3);
     let mut bits = BitWriter::new();

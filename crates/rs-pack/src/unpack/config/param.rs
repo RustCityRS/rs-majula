@@ -50,11 +50,11 @@ pub(super) fn char_to_type_name(c: u8) -> String {
         b'c' => Some("coord"),
         #[cfg(since_530)]
         b'd' => Some("graphic"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         0xa7 => Some("long"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'@' => Some("cursor"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'`' => Some("wma"),
         #[cfg(since_530)]
         b'M' => Some("midi"),
@@ -62,17 +62,17 @@ pub(super) fn char_to_type_name(c: u8) -> String {
         b'j' => Some("jingle"),
         #[cfg(since_530)]
         b'k' => Some("chatcat"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'e' => Some("chatphrase"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         0xab => Some("vorbis"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'x' => Some("texture"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         0x80 => Some("bas"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'a' => Some("interface"),
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         b'f' => Some("fontmetrics"),
         b'o' => Some("obj"),
         b'O' => Some("namedobj"),

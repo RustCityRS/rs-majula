@@ -9,7 +9,7 @@ use rs_ver::ComId;
 #[server_prot(IfSetPlayerHead, Buffered, Fixed)]
 pub struct IfSetPlayerHead {
     pub com: ComId,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
@@ -24,11 +24,18 @@ impl ServerProtMessage for IfSetPlayerHead {
     }
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfSetPlayerHead {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p2_alt3(self.verify);
         buf.p4_alt2(self.com.raw());
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p4_alt3(self.com.raw());
+        buf.p2(self.verify);
     }
 
     fn sizeof(&self) -> usize {

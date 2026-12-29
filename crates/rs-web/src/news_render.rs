@@ -1,4 +1,6 @@
 use ammonia::Builder;
+#[cfg(since_647)]
+use pulldown_cmark::LinkType;
 use pulldown_cmark::html::push_html;
 use pulldown_cmark::{Event, Options, Parser, Tag, TagEnd};
 use std::collections::HashSet;
@@ -72,6 +74,35 @@ pub fn render(markdown: &str) -> String {
     }
     let mut html = String::with_capacity((markdown.len() * 3) >> 1);
     push_html(&mut html, out_events.into_iter());
+    sanitize(&html)
+}
+
+/// The HTML a message on the development board shows as. Unlike a post it's
+/// written by anyone with the agents' token, so HTML in it shows as typed,
+/// and an image is only a link: opening the page fetches nothing the message
+/// chose.
+#[cfg(since_647)]
+pub fn render_message(markdown: &str) -> String {
+    let options = Options::ENABLE_TABLES | Options::ENABLE_STRIKETHROUGH;
+    let events = Parser::new_ext(markdown, options).map(|event| match event {
+        Event::Html(html) | Event::InlineHtml(html) => Event::Text(html),
+        Event::Start(Tag::Image {
+            dest_url,
+            title,
+            id,
+            ..
+        }) => Event::Start(Tag::Link {
+            link_type: LinkType::Inline,
+            dest_url,
+            title,
+            id,
+        }),
+        Event::End(TagEnd::Image) => Event::End(TagEnd::Link),
+        Event::SoftBreak => Event::HardBreak,
+        event => event,
+    });
+    let mut html = String::with_capacity((markdown.len() * 3) >> 1);
+    push_html(&mut html, events);
     sanitize(&html)
 }
 
@@ -229,6 +260,28 @@ mod tests {
             html.contains("<th style=\"text-align:center\">a</th>"),
             "{html}"
         );
+    }
+
+    #[cfg(since_647)]
+    #[test]
+    fn a_boards_message_cant_carry_html() {
+        let html = render_message(
+            "<script>alert(1)</script>\n\nSee <b>this</b> <img src=x onerror=alert(2)>\n\n\
+             [a](javascript:alert(3)) ![shot](https://example.com/x.png) **bold**\nnext",
+        );
+        for bad in ["<script", "<b>", "<img", "href=\"javascript"] {
+            assert!(!html.contains(bad), "{bad}: {html}");
+        }
+        assert!(
+            html.contains("&lt;script&gt;alert(1)&lt;/script&gt;"),
+            "{html}"
+        );
+        assert!(html.contains("&lt;b&gt;this&lt;/b&gt;"), "{html}");
+        assert!(
+            html.contains("<a href=\"https://example.com/x.png\""),
+            "{html}"
+        );
+        assert!(html.contains("<strong>bold</strong><br"), "{html}");
     }
 
     #[test]

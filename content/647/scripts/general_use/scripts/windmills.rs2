@@ -74,6 +74,7 @@ if (inv_total(inv, pot_empty) < 1) {
         return;
     }
     inv_add(inv, pot_flour, 1);
+    ~task_lumbridge_obtained(pot_flour);
 
     if (%millcheck_multi > 1) {
         %millcheck_multi = sub(%millcheck_multi, 1);
@@ -144,6 +145,9 @@ if(%hopper_full = ^true) {
     }
 
     mes("You operate the hopper. The grain slides down the chute.");
+    // Grinding My Gears, "Grind flour in Lumbridge's mill" (cache 786 task 68): the only hopper controls
+    // 2011 configures here are Lumbridge's (the others are commented out above).
+    ~task_lumbridge_complete(68);
     sound_synth(mill, 1, 0);
     sound_synth(lever, 1, 0); // this sound plays twice
 

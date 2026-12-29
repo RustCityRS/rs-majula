@@ -9,19 +9,28 @@ pub struct IfOpensub {
     pub interface: u16,
     pub com: i32,
     pub walkable: u8,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
     #[cfg(rev = "742")]
     pub xtea_keys: [i32; 4],
 }
 
-#[cfg(rev = "530")]
+#[cfg(all(since_530, before_647))]
 impl ServerProtMessage for IfOpensub {
+    #[cfg(rev = "530")]
     fn encode(&self, buf: &mut Packet) {
         buf.p1(self.walkable);
         buf.p4_alt3(self.com);
         buf.p2_alt2(self.verify);
         buf.p2(self.interface);
+    }
+
+    #[cfg(rev = "592")]
+    fn encode(&self, buf: &mut Packet) {
+        buf.p1_alt3(self.walkable);
+        buf.p2_alt2(self.verify);
+        buf.p4(self.com);
+        buf.p2_alt1(self.interface);
     }
 
     fn sizeof(&self) -> usize {

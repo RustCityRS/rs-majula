@@ -3,7 +3,7 @@ use crate::network::game::server_prot_message::{ServerProtMessage, ServerProtMes
 use crate::network::game::server_prot_priority::ServerProtPriority;
 use rs_io::{Packet, PacketFrame};
 use rs_protocol_macros::server_prot;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 
 #[cfg(rev = "530")]
@@ -25,15 +25,15 @@ impl ServerProtMessage for MessagePrivateEcho<'_> {
     }
 }
 
-#[cfg(since_647)]
-#[cfg_attr(rev = "647", server_prot(MessagePrivateEcho, Immediate, VarByte))]
+#[cfg(since_592)]
+#[cfg_attr(before_742, server_prot(MessagePrivateEcho, Immediate, VarByte))]
 #[cfg_attr(rev = "742", server_prot(MessagePrivateEcho, Immediate, VarShort))]
 pub struct MessagePrivateEcho {
     pub recipient: String,
     pub message_data: Vec<u8>,
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 impl ServerProtMessage for MessagePrivateEcho {
     fn encode(&self, buf: &mut Packet) {
         buf.pjstr(&self.recipient, STRING_TERMINATOR);

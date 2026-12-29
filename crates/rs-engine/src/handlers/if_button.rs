@@ -5,16 +5,16 @@ use crate::core::engine_mut;
 use crate::handlers::ClientGameHandler;
 #[cfg(since_647)]
 use crate::handlers::op_common::closed_by_client;
-#[cfg(all(since_530, before_647))]
+#[cfg(rev = "530")]
 use crate::handlers::op_common::obj_at;
 use crate::handlers::op_common::{component, component_protected, require_held, transmitted_inv};
 #[cfg(since_530)]
 use crate::handlers::op_common::{component_events, other_inv};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use crate::watch::Op;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_pack::types::IfButtonType;
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::{
     if_button::IfButton, inv_button1::InvButton1, inv_button2::InvButton2, inv_button3::InvButton3,
     inv_button4::InvButton4, inv_button5::InvButton5,
@@ -35,7 +35,7 @@ use rs_vm::subject::ScriptSubject;
 use rs_vm::trigger::ServerTriggerType;
 use rs_vm::{ComId, ScriptError};
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl ClientGameHandler for IfButton {
     fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
         let com = self.com.into();
@@ -44,7 +44,7 @@ impl ClientGameHandler for IfButton {
     }
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 macro_rules! impl_inv_button_handler {
     ($($ty:ty => $op:expr),* $(,)?) => {
         $(
@@ -70,9 +70,9 @@ macro_rules! impl_if_button_handler {
             impl ClientGameHandler for $ty {
                 fn handle(self, active: &mut ActivePlayer) -> Result<(), ScriptError> {
                     let com = self.com.into();
-                    #[cfg(all(since_530, before_647))]
+                    #[cfg(rev = "530")]
                     let obj = obj_at(active, com, self.slot);
-                    #[cfg(since_647)]
+                    #[cfg(since_592)]
                     let obj = self.obj;
                     handle($op, com, self.slot, obj, true, active)
                 }
@@ -81,7 +81,7 @@ macro_rules! impl_if_button_handler {
     };
 }
 
-#[cfg(before_647)]
+#[cfg(before_592)]
 impl_inv_button_handler!(
     InvButton1 => 1, InvButton2 => 2, InvButton3 => 3, InvButton4 => 4, InvButton5 => 5,
 );
@@ -91,7 +91,7 @@ impl_if_button_handler!(
     IfButton6 => 6, IfButton7 => 7, IfButton8 => 8, IfButton9 => 9, IfButton10 => 10,
 );
 
-/// A button on an if1 component (IF_BUTTON and INV_BUTTON1-5, before 647)
+/// A button on an if1 component (IF_BUTTON and INV_BUTTON1-5, before 592)
 /// or on an if3 one (IF_BUTTON1-10, from 530); 530 has both.
 fn handle(
     op: u8,
@@ -101,7 +101,7 @@ fn handle(
     if3: bool,
     active: &mut ActivePlayer,
 ) -> Result<(), ScriptError> {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     if !if3 && op != 0 && active.player.state.delayed {
         return Ok(());
     }
@@ -114,7 +114,7 @@ fn handle(
     }
 
     let _interface = component(active, com)?;
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     if !if3 {
         if op == 0 {
             if _interface.button_type == IfButtonType::None {

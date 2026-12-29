@@ -14,20 +14,20 @@ pub struct CamShake {
     /// The wobble's starting phase.
     #[cfg(since_530)]
     pub cycle: u16,
-    #[cfg(rev = "530")]
+    #[cfg(all(since_530, before_647))]
     pub verify: u16,
 }
 
 impl ServerProtMessage for CamShake {
     #[cfg(before_647)]
     fn encode(&self, buf: &mut Packet) {
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         buf.p2(self.verify);
         buf.p1(self.axis);
         buf.p1(self.ran);
         buf.p1(self.amp);
         buf.p1(self.rate);
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         buf.p2(self.cycle);
     }
 
@@ -56,7 +56,7 @@ impl ServerProtMessage for CamShake {
             + size_of_val(&self.rate);
         #[cfg(since_530)]
         let size = size + size_of_val(&self.cycle);
-        #[cfg(rev = "530")]
+        #[cfg(all(since_530, before_647))]
         let size = size + size_of_val(&self.verify);
         size
     }

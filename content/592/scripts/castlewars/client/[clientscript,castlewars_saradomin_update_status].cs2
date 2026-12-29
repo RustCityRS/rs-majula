@@ -1,0 +1,60 @@
+// 1367
+[clientscript,castlewars_saradomin_update_status]
+if_settext(castlewars_status_overlay_saradomin:zamorak_score, "Zamorak = <tostring(%castlewars_zamorak_score)>");
+if_settext(castlewars_status_overlay_saradomin:saradomin_score, "<tostring(%castlewars_saradomin_score)> = Saradomin");
+if_settext(castlewars_status_overlay_saradomin:time_remaining, "<tostring(%castlewars_timer)> Min");
+if (%castlewars_saradomin_maindoor = 0) {
+    if_settext(castlewars_status_overlay_saradomin:health, "Health <tostring(%castlewars_saradomin_maindoor)>%");
+    if_setcolour(castlewars_status_overlay_saradomin:health, 0xff0000);
+} else {
+    if_settext(castlewars_status_overlay_saradomin:health, "Health <tostring(%castlewars_saradomin_maindoor)>%");
+    if_setcolour(castlewars_status_overlay_saradomin:health, 0x00ff00);
+}
+if (%castlewars_saradomin_flag = 0) {
+    if_settext(castlewars_status_overlay_saradomin:saradomin_flag, "Safe");
+    if_setcolour(castlewars_status_overlay_saradomin:saradomin_flag, 0x00ff00);
+} else if (%castlewars_saradomin_flag = 1) {
+    if_settext(castlewars_status_overlay_saradomin:saradomin_flag, "Taken");
+    if_setcolour(castlewars_status_overlay_saradomin:saradomin_flag, 0xff0000);
+} else if (%castlewars_saradomin_flag = 2) {
+    if_settext(castlewars_status_overlay_saradomin:saradomin_flag, "Dropped");
+    if_setcolour(castlewars_status_overlay_saradomin:saradomin_flag, 0xffff00);
+}
+if (%castlewars_zamorak_flag = 0) {
+    if_settext(castlewars_status_overlay_saradomin:zamorak_flag, "Safe");
+    if_setcolour(castlewars_status_overlay_saradomin:zamorak_flag, 0x00ff00);
+} else if (%castlewars_zamorak_flag = 1) {
+    if_settext(castlewars_status_overlay_saradomin:zamorak_flag, "Taken");
+    if_setcolour(castlewars_status_overlay_saradomin:zamorak_flag, 0xff0000);
+} else if (%castlewars_zamorak_flag = 2) {
+    if_settext(castlewars_status_overlay_saradomin:zamorak_flag, "Dropped");
+    if_setcolour(castlewars_status_overlay_saradomin:zamorak_flag, 0xffff00);
+}
+if (%castlewars_saradomin_sidedoor = 1) {
+    if_settext(castlewars_status_overlay_saradomin:door, "Unlocked");
+    if_setcolour(castlewars_status_overlay_saradomin:door, 0xff0000);
+} else {
+    if_settext(castlewars_status_overlay_saradomin:door, "Locked");
+    if_setcolour(castlewars_status_overlay_saradomin:door, 0x00ff00);
+}
+if (%castlewars_saradomin_tunnel1 = 1) {
+    if_settext(castlewars_status_overlay_saradomin:tunnel1, "Cleared");
+    if_setcolour(castlewars_status_overlay_saradomin:tunnel1, 0xff0000);
+} else {
+    if_settext(castlewars_status_overlay_saradomin:tunnel1, "Collapsed");
+    if_setcolour(castlewars_status_overlay_saradomin:tunnel1, 0x00ff00);
+}
+if (%castlewars_saradomin_tunnel2 = 1) {
+    if_settext(castlewars_status_overlay_saradomin:tunnel2, "Cleared");
+    if_setcolour(castlewars_status_overlay_saradomin:tunnel2, 0xff0000);
+} else {
+    if_settext(castlewars_status_overlay_saradomin:tunnel2, "Collapsed");
+    if_setcolour(castlewars_status_overlay_saradomin:tunnel2, 0x00ff00);
+}
+if (%castlewars_saradomin_catapult = 1) {
+    if_settext(castlewars_status_overlay_saradomin:catapult, "Destroyed");
+    if_setcolour(castlewars_status_overlay_saradomin:catapult, 0xff0000);
+} else {
+    if_settext(castlewars_status_overlay_saradomin:catapult, "Operational");
+    if_setcolour(castlewars_status_overlay_saradomin:catapult, 0x00ff00);
+}

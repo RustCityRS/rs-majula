@@ -250,43 +250,43 @@ pub struct NpcTypeRaw {
     pub secondary_cursor: Option<TypeId>,
     #[cfg(since_530)]
     pub attack_cursor: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub icon: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub sprite_id: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub background_sound_volume: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub familiar: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub map_element: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub always_on_bottom: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub members_op: [Option<Box<str>>; 5],
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub hue: i8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub saturation: i8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub lightness: i8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub opacity: i8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub reprioritise_attack_op: Option<i8>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub quests: Option<Box<[i16]>>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub vorbis: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub rough_bounding: Option<u8>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub background_sound_rate_min: i32,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub background_sound_rate_max: i32,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub pick_size_shift: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub background_sound_dropoff_range: u8,
     #[cfg(since_742)]
     pub antimacro: bool,
@@ -423,43 +423,43 @@ impl CacheType for NpcTypeRaw {
             secondary_cursor: None,
             #[cfg(since_530)]
             attack_cursor: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             icon: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             sprite_id: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             background_sound_volume: 255,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             familiar: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             map_element: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             always_on_bottom: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             members_op: [const { None }; 5],
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             hue: 0,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             saturation: 0,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             lightness: 0,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             opacity: 0,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             reprioritise_attack_op: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             quests: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             vorbis: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             rough_bounding: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             background_sound_rate_min: 256,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             background_sound_rate_max: 256,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             pick_size_shift: 0,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             background_sound_dropoff_range: 0,
             #[cfg(since_742)]
             antimacro: true,
@@ -608,48 +608,48 @@ impl CacheType for NpcTypeRaw {
             }
             #[cfg(since_530)]
             137 => self.attack_cursor = Some(read_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             138 => self.icon = Some(read_big_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             139 => self.sprite_id = Some(read_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             140 => self.background_sound_volume = buf.g1(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             141 => self.familiar = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             142 => self.map_element = Some(read_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             143 => self.always_on_bottom = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             150..=154 => {
                 let slot = (code - 150) as usize;
                 self.members_op[slot] = Some(buf.gjstr(STRING_TERMINATOR).into_boxed_str());
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             155 => {
                 self.hue = buf.g1s();
                 self.saturation = buf.g1s();
                 self.lightness = buf.g1s();
                 self.opacity = buf.g1s();
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             158 => self.reprioritise_attack_op = Some(1),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             159 => self.reprioritise_attack_op = Some(0),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             160 => self.quests = Some(read_array(buf, Packet::g2s)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             162 => self.vorbis = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             163 => self.rough_bounding = Some(buf.g1()),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             164 => {
                 self.background_sound_rate_min = buf.g2() as i32;
                 self.background_sound_rate_max = buf.g2() as i32;
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             165 => self.pick_size_shift = buf.g1(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             168 => self.background_sound_dropoff_range = buf.g1(),
             #[cfg(since_742)]
             169 => self.antimacro = false,

@@ -1,0 +1,33 @@
+// 2285
+[proc,clientscript_2285]
+if_settext(loginscreen:com_136, "");
+if_setgraphic(loginscreen:com_151, null);
+%varclient_735 = -1;
+if (compare(%varclient_1212, "") = 0) {
+    return;
+}
+def_int $int0 = string_length(%varclient_1212);
+if ($int0 < 5) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Password is too short, it must be at least 5 characters long.");
+    %varclient_735 = 5;
+    ~clientscript_2230(%loginscreen_focus);
+    return;
+} else if ($int0 > 20) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Password is too long, it must be no more than 20 characters.");
+    %varclient_735 = 5;
+    ~clientscript_2230(%loginscreen_focus);
+    return;
+} else if (~script2202(%varclient_1212) = true) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Passwords may only contain letters and numbers.");
+    %varclient_735 = 5;
+    ~clientscript_2230(%loginscreen_focus);
+    return;
+} else if (compare(%varclient_1212, %varclient_1210) = 0) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Your password is too similar to your username.");
+    ~clientscript_2230(%loginscreen_focus);
+    return;
+}

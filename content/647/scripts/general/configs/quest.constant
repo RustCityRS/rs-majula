@@ -22,6 +22,7 @@
 ^elena_complete = 29
 ^fishingcompo_complete = 5
 ^fluffs_complete = 6
+^twocats_complete = 70
 ^gobdip_complete = 6
 ^grail_complete = 10
 ^grandtree_complete = 160
@@ -33,6 +34,7 @@
 ^ikov_completed_armadyl = 80
 ^ikov_completed_lucien = 90
 ^imp_complete = 2
+^thigui_complete = 10
 ^itexam_complete = 9
 ^itgronigen_complete = 7
 ^itwatchtower_complete = 13
@@ -42,6 +44,7 @@
 ^murder_complete = 2
 ^priest_complete = 5
 ^prince_complete = 110
+^contact_complete = 130
 ^romeojuliet_complete = 100
 ^runemysteries_complete = 6
 ^scorpcatcher_complete = 6
@@ -80,16 +83,19 @@
 ^elena_questpoints = 1
 ^fishingcompo_questpoints = 1
 ^fluffs_questpoints = 1
+^twocats_questpoints = 2
 ^gobdip_questpoints = 5
 ^grail_questpoints = 2
 ^grandtree_questpoints = 5
 ^haunted_questpoints = 4
 ^hazeelcult_questpoints = 1
+^souls_bane_questpoints = 1
 ^hero_questpoints = 1
 ^hetty_questpoints = 0 // a miniquest since 24 June 2010: cache 786's quest 178 has none
 ^hunt_questpoints = 2
 ^ikov_questpoints = 1
 ^imp_questpoints = 1
+^thigui_questpoints = 1
 ^itexam_questpoints = 2
 ^itgronigen_questpoints = 2
 ^itwatchtower_questpoints = 4
@@ -102,6 +108,7 @@
 ^priest_questpoints = 1
 ^priestperil_questpoints = 1
 ^prince_questpoints = 3
+^contact_questpoints = 1
 ^romeojuliet_questpoints = 5
 ^runemysteries_questpoints = 1
 ^scorpcatcher_questpoints = 1
@@ -143,6 +150,167 @@
 // Wolf Whistle (2008; not in 289): quest config 52, questpoints=1, masterquestvarpbit=wolf_quest,10,110.
 ^wolf_questpoints = 1
 ^wolf_complete = 110
+// The Blood Pact (2011; not in 289): quest config 172, questpoints=1, masterquestvarpbit=lumbcat_quest,10,60.
+^bloodpact_questpoints = 1
+^bloodpact_complete = 60
+
+// In Pyre Need (2011): quest config 87, questpoints=1, masterquestvarpbit=phoenix_quest_var,10,30.
+^pyre_questpoints = 1
+^pyre_complete = 30
+// Fur 'n' Seek: quest config 33, masterquestvarpbit=varplayerbit_6307,1,5; 2 quest points (2011 wiki).
+^furnseek_complete = 5
+
+// The Golem (not in 289): quest config 3, questpoints=1, masterquestvarpbit=golem_a,1,10.
+^golem_questpoints = 1
+^golem_complete = 10
+
+// Perils of Ice Mountain (2011; not in 289): questpoints=1. The cache's own client scripts complete it
+// at 150 (ql4/global/[proc,ql4_getprogress].gs2 case 136: ~ql4_getprogress_basic(%icemt_quest, 150);
+// lvl/client/[proc,lvl_quest_check].cs2: %icemt_quest = 150); the quest config's
+// masterquestvarpbit=icemt_quest,10,140 disagrees.
+^perils_questpoints = 1
+^perils_complete = 150
+
+// Devious Minds (2011; not in 289): questpoints=1, master varbit devious_main done at 80.
+^devious_questpoints = 1
+^devious_complete = 80
+
+// Wanted! (May 2011): quest config wanted_quest (103), questpoints=1,
+// masterquestvarpbit=wanted_main,1,11 (cache 786).
+^wanted_questpoints = 1
+^wanted_complete = 11
+
+// Cabin Fever (2008; not in 289): quest config 0, questpoints=2, masterquestvarp=varplayer_655,10,140.
+^cabinfever_questpoints = 2
+^cabinfever_complete = 140
+
+// Cold War (2011; not in 289): cache 647 quest config [cold_war], masterquestvarpbit=peng_quest,5,135; the quest point is spec 647/quests/cold_war.toml's (single source).
+^cold_war_questpoints = 1
+^cold_war_complete = 135
+
+// A Rum Deal (not in 289): quest config rum_deal, questpoints=2, masterquestvarp=rum_deal_quest,1,19.
+^rum_deal_questpoints = 2
+^rum_deal_complete = 19
+
+// Another Slice of H.A.M.: quest config 155, questpoints=1, masterquestvarpbit=slice_quest,1,11 (cache 786).
+^slice_questpoints = 1
+^slice_complete = 11
+
+// All Fired Up (2008; not in 289): quest config 29, questpoints=1, masterquestvarpbit=firedup_quest,5,90 (all.quest).
+^firedup_questpoints = 1
+^firedup_complete = 90
+
+// Death to the Dorgeshuun (2011; not in 289): quest config 13, questpoints=1, masterquestvarpbit=dttd_main,1,13.
+^dttd_questpoints = 1
+^dttd_complete = 13
+
+// Catapult Construction (2011; not in 289): quest config 23, questpoints=2, masterquestvarpbit=catcon_main,2,60.
+^catapult_construction_questpoints = 2
+^catapult_construction_complete = 60
+
+// Haunted Mine (2011; not in 289): struct_569 points 2 (spec 647/quests/haunted_mine.toml).
+^hauntedmine_questpoints = 2
+
+// Devious Minds (2011; not in 289): questpoints=1, master varbit devious_main done at 80.
+^devious_questpoints = 1
+^devious_complete = 80
+
+// Forgiveness of a Chaos Dwarf (2011): quest config 35, questpoints=2, masterquestvarpbit=ra3_quest,10,80.
+^forgiveness_questpoints = 2
+^forgiveness_complete = 80
+
+// Back to my Roots (2005; not in 289): quest config 49, questpoints=1, masterquestvarpbit=roots_quest,1,65.
+^roots_questpoints = 1
+^roots_complete = 65
+
+// Recipe for Disaster: Freeing the Mountain Dwarf: quest config 161, questpoints=1,
+// masterquestvarpbit=hundred_dwarf_quest,10,60 (cache all.quest). Only 10 (started) and 60
+// (complete) are the cache's; 20 to 50 are our own steps between them (the transcript's order).
+^rfd_sub1_questpoints = 1
+^rfd_sub1_started = 10
+^rfd_sub1_secret = 20
+^rfd_sub1_agreed = 30
+^rfd_sub1_paid = 40
+^rfd_sub1_baked = 50
+^rfd_sub1_complete = 60
+// Recipe for Disaster: Another Cook's Quest: masterquestvarpbit=hundred_main_quest_var,1,2; 1 QP
+// (the 2011 wiki's Recipe for Disaster, oldid 549470; the quest's page).
+^rfd_sub0_questpoints = 1
+^rfd_sub0_complete = 2
+
+// Spirits of the Elid (2005; not in 289): quest config 46, masterquestvarpbit=elidquest,10,60. 2 quest points (2011 wiki, revid 554958).
+^elid_questpoints = 2
+^elid_complete = 60
+// The Void Stares Back: quest config 180, questpoints=1.
+^vkq3_questpoints = 1
+
+// Zogre Flesh Eaters: quest row masterquestvarpbit=zogre,1,14; questpoints=1 (cache quest row).
+^zogre_questpoints = 1
+^senntisten_questpoints = 2
+
+// Recipe for Disaster: Freeing Pirate Pete (2011; sub-quest of Recipe for Disaster), varpbit hundred_pirate_quest_var (cache 647: 10 and 110 are the masterquestvarpbit's start and end).
+// No source found: the values between 10 and 110; they only order the steps of the quest.
+^rfd_pete_questpoints = 1
+// 1,000 xp in each of Cooking, Crafting, Fishing and Smithing (the engine counts tenths of xp).
+^rfd_pete_reward_xp = 10000
+^rfd_pete_started = 10
+^rfd_pete_recipe = 15
+^rfd_pete_murphy = 20
+^rfd_pete_nung_asked = 30
+^rfd_pete_hides = 40
+^rfd_pete_wire = 50
+^rfd_pete_cook_ready = 60
+^rfd_pete_complete = 110
+
+// Olaf's Quest (2011; not in 289): quest config 153, questpoints=1, masterquestvarpbit=olaf_quest_var,10,80.
+^olafq_questpoints = 1
+^olafq_complete = 80
+
+// Eagles' Peak (2011; not in 289): quest config 149, questpoints=2, masterquestvarpbit=eaglepeak_quest,5,40.
+^eagles_peak_questpoints = 2
+
+// Holly (2011 Easter event, quest 189): free-to-play, 0 quest points; complete at easter11_miniquest = 60.
+^easter11_questpoints = 0
+^easter11_complete = 60
+
+// Royal Trouble: cache 786 quest 127, questpoints=1, masterquestvarpbit=royal_quest,10,30.
+^royal_questpoints = 1
+^royal_complete = 30
+
+// What Lies Below (2011): quest 144, questpoints=1, masterquestvarpbit=surok_quest,5,150.
+^surok_questpoints = 1
+
+// Ghosts Ahoy (2008; not in 289): ahoy_questvar counts to 8 (the quest list's ql4_getprogress, case 53: %ahoy_questvar, 8); 2 quest points.
+^ahoy_complete = 8
+^ahoy_questpoints = 2
+
+// Swept Away (2008; not in 289): quest config 20, questpoints=2, masterquestvarpbit=swept_quest,5,50.
+^swept_questpoints = 2
+^swept_complete = 50
+
+// Creature of Fenkenstrain (2011; not in 289): quest config 92, questpoints=2, masterquestvarp=fenk_quest,1,8.
+^fenk_questpoints = 2
+^fenk_complete = 8
+
+// Lunar Diplomacy (2011's; not in 289): cache 786 quest 'lunar_diplomacy' questpoints=2,
+// masterquestvarpbit=lunar_quest_main,10,190. 10 is the cache's first value; Lokar's start sets it.
+^lunar_diplomacy_questpoints = 2
+^lunar_diplomacy_complete = 190
+^lunar_diplomacy_started = 10
+
+// The Hand in the Sand (2011; not in 289): quest config 150, questpoints=1, masterquestvarpbit=handsand_quest,10,160.
+^handsand_questpoints = 1
+^handsand_complete = 160
+
+// The Fremennik Isles: quest config 148, questpoints=1, masterquestvarpbit=fris_quest,5,340.
+^fris_questpoints = 1
+^fris_complete = 340
+
+// Making History (2005; not in 289): quest config 124, questpoints=3, masterquestvarpbit=makinghistory_prog,1,4.
+// Cache 786: reward qp 3 (2011 wiki, Making History revid 541990: single source).
+^making_history_questpoints = 3
+^making_history_complete = 4
+
 // Quest config [dillo]: masterquestvarpbit=dillo_quest,5,63 and questpoints=1.
 ^dillo_complete = 63
 ^dillo_questpoints = 1
