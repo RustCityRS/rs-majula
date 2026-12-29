@@ -1393,9 +1393,20 @@ fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
         })
     };
     let mut heard = vec![];
+    // A dwarf that has died comes back with full hitpoints, so remember each death.
+    let mut dead = vec![];
     let mut turn = 0;
     for tick in 0..360 {
-        let standing: Vec<_> = gang.iter().copied().filter(|&g| alive(engine, g)).collect();
+        for &g in &gang {
+            if !alive(engine, g) && !dead.contains(&g.0) {
+                dead.push(g.0);
+            }
+        }
+        let standing: Vec<_> = gang
+            .iter()
+            .copied()
+            .filter(|g| !dead.contains(&g.0))
+            .collect();
         if standing.is_empty() {
             break;
         }
@@ -1415,7 +1426,7 @@ fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
     }
     let left: Vec<_> = gang
         .iter()
-        .filter(|&&g| alive(engine, g))
+        .filter(|g| !dead.contains(&g.0))
         .map(|&(nid, _)| {
             let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
             (nid, c.x(), c.z())
