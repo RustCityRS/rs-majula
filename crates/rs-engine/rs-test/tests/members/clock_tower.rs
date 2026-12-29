@@ -168,6 +168,12 @@ fn the_four_cogs_go_back_in_the_clock() {
         for _ in 0..5 {
             engine.tick();
         }
+        // The test waits long among the dungeon's monsters.
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for stat in [1, 3] {
+            player.stats.levels[stat] = 99;
+            player.stats.base_levels[stat] = 99;
+        }
         let coins = held(engine, &client, "coins");
 
         // A cog cannot be taken before the quest.
@@ -221,17 +227,6 @@ fn the_four_cogs_go_back_in_the_clock() {
         }
         assert_eq!(stage(engine, &client) & 0xf, 3, "poisoning is not a cog");
         let (talk, x) = push(engine, &mut client, "ctratgatec", (2579, 9656), (2579, 9656));
-        let near: Vec<_> = (2577..2582)
-            .flat_map(|x| (9654..9659).map(move |z| (x, z)))
-            .filter_map(|(x, z)| engine.zones.zone(x, 0, z).map(|zone| (x, z, zone)))
-            .flat_map(|(x, z, zone)| {
-                zone.locs
-                    .iter()
-                    .filter(move |l| l.is_at(x, z) && l.visible())
-                    .map(move |l| (x, z, l.id().int(), l.angle() as u8))
-            })
-            .collect();
-        eprintln!("GATE locs {near:?} x {x} talk {:?} {:?}", talk.texts, talk.messages);
         expect(&talk, "shaken the door");
         assert!(x < 2579, "through the gate, at {x}");
         take(engine, &mut client, "whitecog", 2577, 9655);
