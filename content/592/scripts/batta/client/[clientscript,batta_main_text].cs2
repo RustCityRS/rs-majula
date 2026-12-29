@@ -13,29 +13,29 @@ def_int $int9 = inv_total(inv, pineapple_chunks);
 def_int $int10 = inv_total(inv, orange_chunks);
 def_int $int11 = inv_total(inv, lime_chunks);
 if ($int7 >= 4 & $int9 >= 1 & $int10 >= 1 & $int11 >= 1) {
-    if_setcolour(interface_434:com_59, 0x00ff00);
+    if_setcolour(interface_434:com_59, ^green);
 } else {
-    if_setcolour(interface_434:com_59, 0xff0000);
+    if_setcolour(interface_434:com_59, ^red);
 }
 if ($int7 >= 1 & $int2 >= 1 & $int8 >= 1 & $int0 >= 1) {
-    if_setcolour(interface_434:com_60, 0x00ff00);
+    if_setcolour(interface_434:com_60, ^green);
 } else {
-    if_setcolour(interface_434:com_60, 0xff0000);
+    if_setcolour(interface_434:com_60, ^red);
 }
 if ($int3 >= 1 & $int2 >= 1 & $int0 >= 1) {
-    if_setcolour(interface_434:com_61, 0x00ff00);
+    if_setcolour(interface_434:com_61, ^green);
 } else {
-    if_setcolour(interface_434:com_61, 0xff0000);
+    if_setcolour(interface_434:com_61, ^red);
 }
 if ($int1 >= 2 & $int4 >= 1 & $int5 >= 1 & $int6 >= 1 & $int0 >= 1) {
-    if_setcolour(interface_434:com_62, 0x00ff00);
+    if_setcolour(interface_434:com_62, ^green);
 } else {
-    if_setcolour(interface_434:com_62, 0xff0000);
+    if_setcolour(interface_434:com_62, ^red);
 }
 if ($int1 >= 1 & $int0 >= 1) {
-    if_setcolour(interface_434:com_63, 0x00ff00);
+    if_setcolour(interface_434:com_63, ^green);
 } else {
-    if_setcolour(interface_434:com_63, 0xff0000);
+    if_setcolour(interface_434:com_63, ^red);
 }
 if (inv_total(inv, equa_leaves) > 3) {
     if_setobject(interface_434:com_4, equa_leaves, 120);

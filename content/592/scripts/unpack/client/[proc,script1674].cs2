@@ -30,14 +30,14 @@ cc_settrans(255);
 cc_setfill(true);
 if ($int0 ! 0) {
     cc_setop(1, $string0);
-    cc_setonmouseover("cc_text_colour_swapper(event_com, .cc_getid, 0xffffff)");
+    cc_setonmouseover("cc_text_colour_swapper(event_com, .cc_getid, ^white)");
     cc_setonmouseleave("cc_text_colour_swapper(event_com, .cc_getid, 0xff981f)");
     cc_setonop("champions_onop(event_op, 0, $int0)");
 }
 $int3 = calc($int3 + cc_getheight);
 $int5 = 1;
 while ($int2 < enum_getoutputcount($enum1)) {
-    if (testbit(%champions_defeated, calc($int2 - 1)) = 1) {
+    if (testbit(%champions_defeated, calc($int2 - 1)) = ^true) {
         $string0 = enum(int, string, $enum1, $int2);
         cc_create(champions2_bannerselect:listbox_text, ^iftype_graphic, calc($int5 * 3));
         cc_setsize(17, 17, ^setsize_abs, ^setsize_abs);
@@ -62,7 +62,7 @@ while ($int2 < enum_getoutputcount($enum1)) {
         cc_setfill(true);
         if ($int2 ! $int0) {
             cc_setop(1, $string0);
-            cc_setonmouseover("cc_text_colour_swapper(event_com, .cc_getid, 0xffffff)");
+            cc_setonmouseover("cc_text_colour_swapper(event_com, .cc_getid, ^white)");
             cc_setonmouseleave("cc_text_colour_swapper(event_com, .cc_getid, 0xff981f)");
             cc_setonop("champions_onop(event_op, $int2, $int0)");
         }

@@ -49,6 +49,8 @@ switch_obj (last_useitem)
 switch_obj (last_useitem)
 {
     case jug_water, bowl_water : @water_fill(last_useslot, last_slot);
+    // In Aid of the Myreque's rubble (quest_myreque2/scripts/myreque2_town.rs2).
+    case spade : @myreque2_shovel(bucket_empty, last_useitem);
     case default : ~displaymessage(^dm_default);
 }
 

@@ -20,6 +20,8 @@ def_coord $coord = enum(int, coord, essence_mine_teleports, random(enum_getoutpu
 // select random coord at a radius of 1
 $coord = map_findsquare($coord, 0, 1, ^map_findsquare_lineofsight);
 p_telejump($coord);
+// Enter the Abyss: a carried scrying orb reads this teleport.
+~abyss_scry($tele_back_coord);
 // 2011's Task System: Sedridor's teleport completes "What Is This Place?" (task 97, "Have Sedridor
 // teleport you to the Rune Essence Mine.", cache 786's struct_1243).
 if ($tele_back_coord = ^essence_mine_to_sedridor) {

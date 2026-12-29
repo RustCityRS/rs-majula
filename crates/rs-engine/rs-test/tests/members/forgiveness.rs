@@ -85,6 +85,13 @@ fn forgiveness_start_and_order_slip() {
             engine.tick();
         }
 
+        // The Giant Dwarf is done (giantdwarf_quest, the low bits of giantdwarf_main).
+        let v = engine.cache.varps.get_by_debugname("giantdwarf_main").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(v.g2(), VarValue::Int(50));
         let nid = to_npc(engine, &client, "dwarf_city_black_guard_leader");
         client.packets();
         talk_to(&mut client, nid);

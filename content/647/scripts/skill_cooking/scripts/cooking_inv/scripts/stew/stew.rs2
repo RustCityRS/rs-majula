@@ -16,6 +16,10 @@ switch_obj (last_useitem) {
 [opheldu,spicespot]
 switch_obj (last_useitem) {
     case uncooked_stew : @make_curry;
+    // Missing My Mummy's spiced wine (quest_mom2).
+    case jug_wine :
+        if (~mom2_restoring = true) @mom2_make_spiced_wine;
+        ~displaymessage(^dm_default);
 }
 
 [opheld1,burnt_stew]
