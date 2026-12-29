@@ -544,3 +544,209 @@ fn the_body_and_head_drop_the_statue_into_the_temple() {
         no_errors(engine);
     });
 }
+
+/// Starts an op on a loc from a free tile beside it (or `from`), then reads every box and message.
+fn act(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: Option<&str>,
+    loc: &str,
+    (x, level, z): (u16, u8, u16),
+) -> Conversation {
+    let t = id(engine, "loc", loc);
+    let tiles: Vec<(u16, u16)> = [(x - 1, z), (x, z - 1), (x, z + 1), (x + 1, z)]
+        .into_iter()
+        .filter(|&(ax, az)| walkable(ax, level, az))
+        .collect();
+    let (ax, az) = *tiles.first().unwrap_or_else(|| panic!("a tile beside {loc}"));
+    engine.harness_telejump(client.pid, ax, level, az);
+    settle(engine, client, 3);
+    match obj {
+        Some(obj) => {
+            let slot = slot_of(engine, client, obj) as u16;
+            let o = id(engine, "obj", obj);
+            client.op_loc_t(x, z, t, BACKPACK, slot, o);
+        }
+        None => client.op_loc(1, x, z, t),
+    }
+    let mut out = Conversation::default();
+    for _ in 0..12 {
+        engine.tick();
+        let packets = client.packets();
+        out.texts
+            .extend(settexts(&packets).into_iter().map(|(_, t)| t));
+        out.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+        if !out.texts.is_empty() {
+            let more = converse(engine, client, &[], 80);
+            out.texts.extend(more.texts);
+            out.messages.extend(more.messages);
+            break;
+        }
+    }
+    settle(engine, client, 6);
+    out
+}
+
+fn said(t: &Conversation, line: &str) {
+    assert!(
+        t.messages.iter().any(|m| m == line),
+        "message {line:?}; {:?}",
+        t.messages
+    );
+}
+
+fn flag(engine: &Engine, client: &HarnessClient, varp: &str, bit: u32) -> bool {
+    bits(engine, client, varp, bit, bit) == 1
+}
+
+const FALLEN: (u16, u8, u16) = (3129, 0, 9325);
+const PEDESTAL: (u16, u8, u16) = (3104, 1, 9312);
+const FALLEN_LAZIM: &str = "enakh_lazim_fallen_statue_east_multinpc";
+
+/// From the landing to the camel head: limbs, limb doors and flashbacks, sigils and their doors,
+/// the mould, the second head, Lazim and the mask.
+#[test]
+fn the_limbs_sigils_and_camel_head_open_the_way() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_temple", TEMPLE);
+        // The state the head's fall leaves: Lazim below, a camel's head, the north-east way out.
+        set_var(engine, &client, "enakh_varbits", 1 | (3 << 16));
+        set_var(engine, &client, "enakh_multivarbits", (31 << 13) | (1 << 25));
+        engine.harness_telejump(client.pid, 3128, 0, 9324);
+        give(engine, &client, 0, "chisel");
+        give(engine, &client, 1, "softclay");
+        give(engine, &client, 2, "softclay");
+        give(engine, &client, 3, "enakh_granite_medium");
+
+        let t = talk_near(engine, &mut client, FALLEN_LAZIM, &[]);
+        seen(&t, "Ah, excellent, it's all gone as planned.");
+        seen(&t, "rather large limbs");
+
+        act(engine, &mut client, None, "enakh_pedestal_sigil_m", (3128, 0, 9319));
+        assert_eq!(held(engine, &client, "enakh_sigil_m"), 1);
+        for limb in ["enakh_arm_left", "enakh_arm_right", "enakh_leg_left", "enakh_leg_right"] {
+            act(engine, &mut client, Some("chisel"), "enakh_fallen_statue_east_multiloc", FALLEN);
+            assert_eq!(held(engine, &client, limb), 1, "{limb}");
+        }
+        assert_eq!(bits(engine, &client, "enakh_multivarbits", 16, 21), 63);
+
+        let t = talk_near(
+            engine,
+            &mut client,
+            FALLEN_LAZIM,
+            &["Could you make these stone limbs easier to carry?"],
+        );
+        seen(&t, "Adversity builds character");
+        let t = talk_near(
+            engine,
+            &mut client,
+            FALLEN_LAZIM,
+            &["Do you know where the statue's head is?"],
+        );
+        seen(&t, "I've been keeping it safe");
+        assert_eq!(held(engine, &client, "enakh_statue_head_camel"), 1);
+
+        // The limb doors: locked, then opened with the limb, and walked through.
+        let locked = act(engine, &mut client, None, "enakh_door_left_leg", (3079, 0, 9334));
+        said(&locked, "Nothing interesting happens.");
+        for (door, at, limb, bit, line) in [
+            ("enakh_door_left_leg", (3079, 0, 9334), "enakh_leg_left", 10, "F-for Avarrocka!"),
+            ("enakh_door_left_arm", (3082, 0, 9287), "enakh_arm_left", 8, "Heh heh heh..."),
+            ("enakh_door_right_leg", (3129, 0, 9290), "enakh_leg_right", 11, "that doesn't work!"),
+            ("enakh_door_right_arm", (3126, 0, 9337), "enakh_arm_right", 9, "A temple fit for my lord."),
+        ] {
+            let t = act(engine, &mut client, Some(limb), door, at);
+            seen(&t, line);
+            assert!(flag(engine, &client, "enakh_varbits", bit), "{door} unlocked");
+            assert_eq!(held(engine, &client, limb), 0);
+            let before = [(at.0 - 1, at.2), (at.0, at.2 - 1), (at.0, at.2 + 1), (at.0 + 1, at.2)]
+                .into_iter()
+                .find(|&(x, z)| walkable(x, 0, z))
+                .unwrap();
+            act(engine, &mut client, None, door, at);
+            let (x, _, z) = tile(engine, &client);
+            assert_ne!((x, z), before, "through {door}");
+        }
+
+        for (sigil, at) in [
+            ("z", (3097, 0, 9336)),
+            ("r", (3111, 0, 9288)),
+            ("k", (3080, 0, 9305)),
+        ] {
+            let pedestal = format!("enakh_pedestal_sigil_{sigil}");
+            act(engine, &mut client, None, &pedestal, at);
+            assert_eq!(held(engine, &client, &format!("enakh_sigil_{sigil}")), 1);
+        }
+        for (sigil, at, bit) in [
+            ("m", (3097, 0, 9312), 13),
+            ("z", (3104, 0, 9305), 12),
+            ("r", (3104, 0, 9319), 14),
+            ("k", (3111, 0, 9312), 15),
+        ] {
+            let door = format!("enakh_door_{sigil}_sigil");
+            act(engine, &mut client, Some(&format!("enakh_sigil_{sigil}")), &door, at);
+            assert!(flag(engine, &client, "enakh_varbits", bit), "{door} unlocked");
+            act(engine, &mut client, None, &door, at);
+        }
+
+        climb(engine, &mut client, "enakh_temple_ladderup", (3104, 0, 9309));
+        assert_eq!(tile(engine, &client).1, 1, "up the middle ladder");
+
+        let t = act(engine, &mut client, Some("enakh_statue_head_camel"), "enakh_pedestal_multiloc", PEDESTAL);
+        said(&t, "The head almost fits into the hollow, but there's a gap at one end.");
+        let t = talk_near(
+            engine,
+            &mut client,
+            FALLEN_LAZIM,
+            &["Can you help me with this pedestal I've found?"],
+        );
+        seen(&t, "make a mould of the recess");
+        let t = act(engine, &mut client, Some("softclay"), "enakh_pedestal_multiloc", PEDESTAL);
+        said(&t, "You press the soft clay into the hollow, and make a positive mould of it.");
+        assert_eq!(held(engine, &client, "enakh_camel_mould_positive"), 1);
+        use_on_obj(engine, &mut client, "chisel", "enakh_granite_medium");
+        assert_eq!(held(engine, &client, "enakh_stone_head_akthanakos"), 1);
+        let t = act(engine, &mut client, Some("enakh_stone_head_akthanakos"), "enakh_pedestal_multiloc", PEDESTAL);
+        said(&t, "You place the stone head into the hollow. It fits exactly.");
+        seen(&t, "I would never desert my lord!");
+        assert!(flag(engine, &client, "enakh_multivarbits", 4), "the head is in");
+        assert_eq!(bits(engine, &client, "enakh_varbits", 0, 3), 2);
+        let t = talk_near(engine, &mut client, "enakh_lazim_pedestal_multinpc", &[]);
+        seen(&t, "Well done unlocking those doors");
+        seen(&t, "The globes on the pedestal here");
+        let t = act(engine, &mut client, Some("softclay"), "enakh_pedestal_multiloc", PEDESTAL);
+        said(&t, "You press the soft clay onto the head, and make a camel mask from it.");
+        assert_eq!(held(engine, &client, "enakh_camel_mask"), 1);
+        no_errors(engine);
+    });
+}
+
+/// Each of the other sand piles leads out, and opens its boulder as a way back in.
+#[test]
+fn the_other_sand_piles_open_their_boulders() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_piles", TEMPLE);
+        for (side, pile, boulder) in [
+            ("w", (3081, 1, 9306), (3146, 0, 2908)),
+            ("n", (3087, 1, 9333), (3148, 0, 2937)),
+            ("s", (3120, 1, 9289), (3189, 0, 2888)),
+        ] {
+            climb(engine, &mut client, "enakh_temple_sand_pile", pile);
+            let (x, level, z) = tile(engine, &client);
+            assert_eq!((x >> 6, level, z >> 6), (49, 0, 45), "{side}: on the surface");
+            assert!(walkable(x, level, z), "{side}: surfaced on open ground");
+            let name = format!("enakh_secret_boulder_multiloc_{side}");
+            climb(engine, &mut client, &name, boulder);
+            let (x, level, z) = tile(engine, &client);
+            assert_eq!((x >> 6, level, z >> 6), (48, 1, 145), "{side}: back inside");
+            assert!(walkable(x, level, z), "{side}: arrived on open ground");
+        }
+        no_errors(engine);
+    });
+}
