@@ -7,7 +7,7 @@ if_sethide($component2, false);
 if_setobject($component2, null, -1);
 if_setgraphic($component2, "bank_misc_graphics,1");
 if_setoutline($component2, 0);
-if_setgraphicshadow($component2, 0x000000);
+if_setgraphicshadow($component2, ^black);
 if_clearops($component1);
 if_setonclick($component1, "bank_v2_clickaddbutton");
 def_string $string0 = "Drag an item here to create a new tab";

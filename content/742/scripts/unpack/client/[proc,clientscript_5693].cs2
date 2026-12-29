@@ -1,11 +1,11 @@
 // 5693
-[proc,clientscript_5693](int $int0, int $int1)
+[proc,clientscript_5693](int $int0, boolean $boolean1)
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_string $string0 = "Members only";
 if (cc_find(interface_1218:com_72, $int0) = true) {
     if_setposition(interface_1218:com_81, cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
-    if ($int1 = 1) {
+    if ($boolean1 = true) {
         $string0 = "Level up to unlock this item!";
     }
     $int2 = calc(stringwidth($string0, verdana_11pt_regular) + 10);

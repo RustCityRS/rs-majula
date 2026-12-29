@@ -1,0 +1,196 @@
+// Burntmeat (eadgar_troll_chief_cook) for My Arm's Big Adventure; entered from his op1 in
+// quest_eadgar/scripts/eadgar_troll_chief_cook.rs2.
+[label,my_arm_burntmeat]
+if (%myarm = ^my_arm_none) {
+    @my_arm_burntmeat_start;
+}
+if (%myarm = ^my_arm_cutscene_seen) {
+    @my_arm_burntmeat_again;
+}
+if (%myarm = ^my_arm_harvested) {
+    @my_arm_burntmeat_reward;
+}
+if (%myarm = ^my_arm_burnt_meat) {
+    @my_arm_burntmeat_secret;
+}
+~chatnpc("<p,quiz>How you an' My Arm getting on with da goutweed?");
+if (%myarm < ^my_arm_has_lump) {
+    @my_arm_burntmeat_plateau;
+}
+if (%myarm = ^my_arm_has_lump) {
+    ~chatplayer("<p,neutral>So far he's had me go to Death Plateau to fetch a weird lump from the cauldron there.");
+    ~chatnpc("<p,neutral>Da cooks on da plateau not as good as Burntmeat.");
+    return;
+}
+if (%myarm = ^my_arm_lump_eaten) {
+    ~chatplayer("<p,neutral>So far he's had me fetch some kind of lump from a pot on Death Plateau. I can't imagine what he'll want next.");
+    ~chatnpc("<p,neutral>Huh... Let me know when we got goutweed growing.");
+    ~chatplayer("<p,neutral>Yeah, whatever.");
+    return;
+}
+if (%myarm = ^my_arm_on_roof) {
+    ~chatplayer("<p,neutral>He's shown me a place on the roof where he wants to grow the goutweed.");
+    ~chatnpc("<p,happy>Good, good. You get up there an' help him with dat.");
+    return;
+}
+if (%myarm = ^my_arm_has_book | %myarm = ^my_arm_read_book) {
+    ~chatplayer("<p,neutral>He gave me a book to read.");
+    ~chatnpc("<p,shock>Urrrgh. You know how to read?");
+    ~chatplayer("<p,angry>Of course I can read!");
+    ~chatnpc("<p,neutral>Phew. Burntmeat got worried there for a moment.");
+    return;
+}
+if (%myarm = ^my_arm_soil_told) {
+    ~chatplayer("<p,neutral>I have to make a farming patch on the roof.");
+    ~chatnpc("<p,happy>Dat soundin' like fun.");
+    if (inv_total(inv, feud_camel_pooh_bucket) = 0) {
+        ~chatplayer("<p,neutral>Not really. I need camel dung. Have you got any?");
+        ~chatnpc("<p,angry>Dis is kitchen! It hy-geen-ik place, an' Burntmeat not keep dung in it. What kinda place you from where dey keep dung in da kitchen?");
+        ~chatplayer("<p,neutral>Oh well, can't blame a guy for trying.");
+    } else {
+        ~chatplayer("<p,neutral>I suppose I've done worse things before.");
+    }
+    return;
+}
+if (%myarm = ^my_arm_soil_done | %myarm = ^my_arm_at_dock) {
+    ~chatplayer("<p,happy>Well, I've made a farming patch on the roof.");
+    ~chatnpc("<p,happy>Nice work! Keep it up.");
+    return;
+}
+if (%myarm < ^my_arm_rumbled) {
+    ~chatplayer("<p,neutral>He's somewhere near Tai Bwo Wannai Village. There's a man there called Murcaily whom we need to ask for help.");
+    return;
+}
+if (%myarm < ^my_arm_baby_roc) {
+    ~chatplayer("<p,neutral>Our little trip to Karamja was a bit... hectic. We just have to grow the goutweed now.");
+    ~chatnpc("<p,happy>It sound like it coming on good. You doin' well. Burntmeat give you nice reward when you finished.");
+    return;
+}
+if (%myarm = ^my_arm_baby_roc) {
+    ~chatplayer("<p,neutral>The birds around here are a bit strange.");
+    ~chatnpc("<p,neutral>Huh - Burntmeat is sure you can handle 'em.");
+    return;
+}
+~chatplayer("<p,happy>It's ready for harvesting.");
+~chatnpc("<p,happy>Burntmeat glad to hear it. I gotta finish cooking your reward quick. Dis gotta be good 'cos you help us so much.");
+~chatplayer("<p,neutral>Thanks a lot... Probably.");
+
+[label,my_arm_burntmeat_plateau]
+~chatplayer("<p,neutral>He wants me to fetch something from a cauldron on Death Plateau.");
+~chatnpc("<p,quiz>Death Plateau, huh? Dat's quite a long way. Do you know how to get dere?");
+if (~p_choice2("I am a navigational genius; I'll be fine.", 1, "This place is a maze - got any advice?", 2) = 1) {
+    ~chatplayer("<p,happy>I am a navigational genius; I'll be fine.");
+    ~chatnpc("<p,neutral>Okieday. Just you mind out for dem troll cooks on Death Plateau - dey not as friendly as Burntmeat.");
+    return;
+}
+~chatplayer("<p,quiz>This place is a maze - got any advice?");
+~chatnpc("<p,happy>Okieday, listen up an' Burntmeat tell you da best way to Death Plateau...");
+~chatnpc("<p,neutral>You go out da north door of my kitchen an' walk all da way down da corridor.");
+~chatnpc("<p,neutral>Turn right at da end, and go down da stairs to da prison where we keep meat fresh.");
+~chatplayer("<p,quiz>A prison where you keep meat fresh?");
+~chatnpc("<p,neutral>Yup. Can't keep people in crates like goutweed, dey go all dead an' smelly. Burntmeat tried it.");
+~chatplayer("<p,neutral>...");
+~chatnpc("<p,neutral>Walk straight through da prison. Da back door of da Stronghold is at da south end.");
+~chatplayer("<p,quiz>Okay, so I've gone northwards up the corridor, down the stairs, then southwards through the prison.");
+~chatnpc("<p,happy>Dat is correct. Now you gettin' outside...");
+~chatnpc("<p,neutral>When you outside, you turn left an' go long way south-east along path.");
+~chatnpc("<p,neutral>At the end, you gotta turn left for Death Plateau. You got da special boots, so you gonna be okay on da rocks there.");
+~chatplayer("<p,neutral>Thanks, you've been remarkably helpful, considering that you're a horrible monster who eats innocent people.");
+~chatnpc("<p,sad>Aww! You hurry up an' get My Arm what he wanting.");
+
+// The reward: a full inventory of burnt meat.
+[label,my_arm_burntmeat_reward]
+~chatplayer("<p,happy>We've done it! My Arm's managed to grow some goutweed on the roof of the Stronghold!");
+~chatnpc("<p,quiz>So now we can grow goutweed whenever we want it?");
+~chatplayer("<p,happy>Yes, he's got plenty of hardy gout tubers to grow in his little farming patch.");
+~chatnpc("<p,happy>T'ank you so much! I dunno what we'd have done if you not come through here to help us.");
+~chatplayer("<p,quiz>So... you mentioned a reward?");
+~chatnpc("<p,happy>Oh yup, Burntmeat cooked you SPECIAL reward.");
+inv_add(inv, burnt_meat, inv_freespace(inv));
+~my_arm_set(^my_arm_burnt_meat);
+~mesbox("Burntmeat gives you a full inventory of burnt meat.");
+~chatnpc("<p,happy>LOTS of burnt meat!");
+~chatplayer("<p,neutral>...");
+~chatnpc("<p,happy>See, Burntmeat promised you a reward! Anyway, it been nice to see you again, <displayname>. Enjoy your meal.");
+
+[label,my_arm_burntmeat_secret]
+~chatnpc("<p,happy>Burntmeat hope you like your reward. It very special recipe Burntmeat learned when much younger troll.");
+if (~p_choice2("Yes, it was very... kind of you.", 1, "That was the worst quest reward EVER!", 2) = 1) {
+    ~chatplayer("<p,neutral>Yes, it was very... kind of you.");
+    ~chatnpc("<p,happy>Ah, you polite human. Off you go now and see what My Arm want.");
+    return;
+}
+~chatplayer("<p,angry>That was the worst quest reward EVER! I get better things from killing goblins! I get better things from killing SPIDERS! Why in the world did I ever do a quest for a troll? I could have been training my skills instead! I could have trained a cat and got a load of death runes! But no, I did a quest for a troll, and what did I get? BURNT MEAT! What am I meant to do with burnt meat? I don't WANT burnt meat!");
+~chatnpc("<p,laugh>Human so funny, pretending he don't like lovely burnt meat! Off you go now and see what My Arm want.");
+
+[label,my_arm_burntmeat_start]
+~chatnpc("<p,neutral>Oh, it you again. I bin thinking 'bout you.");
+~chatplayer("<p,quiz>I probably won't feel happy for knowing the answer to this, but why have you been thinking about me?");
+~chatnpc("<p,happy>Well, Burntmeat need big important job doing, and you bin helpful before. You fetch Burntmeat tasty human for stew that time.");
+if (~p_choice2("What do you want now?", 1, "You're disgusting! I'm not helping you again.", 2) = 2) {
+    ~chatplayer("<p,angry>You're disgusting! I'm not helping you again.");
+    ~chatnpc("<p,sad>Aww, now you done hurt Burntmeat's feelings.");
+    return;
+}
+~chatplayer("<p,neutral>What do you want now?");
+~chatnpc("<p,neutral>You remember you come in here asking me questions about goutweed, yah?");
+~chatplayer("<p,neutral>Yes, you told me trolls had picked it all until there wasn't any left.");
+@my_arm_burntmeat_cutscene;
+
+[label,my_arm_burntmeat_again]
+~chatplayer("<p,quiz>You were about to tell me about some job...");
+~chatnpc("<p,neutral>Yep, I remember. See, when you come here asking me 'bout goutweed dat other time, I tell you how we trolls had picked it all, and it not grow no more.");
+~chatplayer("<p,neutral>Right, you told me the only goutweed anywhere in the world was in your storage room.");
+@my_arm_burntmeat_cutscene;
+
+// The adventurer cutscene, told as the conversation it is (the camera and the animations of the
+// 2011 cutscene are not reproduced: nothing in the sources fixes them).
+[label,my_arm_burntmeat_cutscene]
+// Interrupted here, the quest stays at the cutscene stage and the next talk repeats it.
+~my_arm_set(^my_arm_cutscene_seen);
+~chatnpc("<p,happy>Yah. But Burntmeat is hearing where goutweed is growing again.");
+~chatplayer("<p,quiz>Oh? How did you hear that?");
+~chatnpc("<p,happy>Well, I was cooking dis adventurer...");
+~mesbox("Adventurer: You like my armour? If you let me go, I'll let you keep it!");
+~chatnpc("<p,neutral>Nah, silly red metal just hurt troll teeth.");
+~mesbox("Burntmeat finds goutweed underneath dragon platelegs.");
+~chatnpc("<p,quiz>Huh? What dis? You got goutweed here!");
+~mesbox("Adventurer: You can have that too! Just let me go!");
+~chatnpc("<p,angry>Only place find goutweed is my storeroom. You bin stealing?");
+~mesbox("Adventurer: No! I-I-I grew that myself!");
+~chatnpc("<p,quiz>What say? Goutweed not grow now. Trolls pick it all.");
+~mesbox("Adventurer: No, no; I grew it.");
+~chatnpc("<p,angry>Humans grow goutweed? You lying to Burntmeat!");
+~mesbox("Adventurer: You can get the gout tuber from Tai Bwo Wannai Village. Go there and ask Murcaily. Then you plant it in a farming patch.");
+~chatnpc("<p,happy>Mmmm. Burntmeat think that sound good. But Burntmeat cook you first.");
+~mesbox("Adventurer: Oh b...");
+~chatplayer("<p,angry>You killed that poor chap! What had he ever done to you?");
+~chatnpc("<p,neutral>Well, he give me mighty sore tummy later. I think I forget to wash his feet.");
+~chatplayer("<p,quiz>Anyway, why did you tell me about all that?");
+~chatnpc("<p,happy>Ah! Der man I cooked, he say humans growing goutweed again. Now, if humans growing goutweed, maybe trolls can grow goutweed too, yah?");
+~chatplayer("<p,quiz>You want to become a farmer?");
+~chatnpc("<p,neutral>No, not me. Burntmeat stick to what he best at doing. But I got me an assistant wanting to learn farming. He called My Arm.");
+~chatplayer("<p,shock>Your assistant's called WHAT?");
+~chatnpc("<p,neutral>He called My Arm.");
+~chatplayer("<p,quiz>My...?");
+~chatnpc("<p,neutral>My Arm.");
+~my_arm_say("<p,happy>Yep, My Arm.");
+~chatplayer("<p,quiz>But why is he called...");
+~chatnpc("<p,neutral>It a perfectly good troll name.");
+~chatplayer("<p,angry>Alright, enough! What do you want me to do for this Arm person?");
+~chatnpc("<p,happy>You gonna help My Arm grow goutweed.");
+~chatplayer("<p,angry>Look, you're a vicious monster who eats innocent people! Why should I ever help you again?");
+~chatnpc("<p,happy>See, <displayname>, if My Arm learns to grow goutweed, I get as much goutweed as I ever want. If dat happens, I promise you I never cook another human in my life.");
+~chatplayer("<p,quiz>Never?");
+~chatnpc("<p,happy>Never. Burntmeat promises. Goat taste just as good as human if you add enough goutweed. Now you go talk to My Arm; he tell you what to do.");
+if (~p_choice2("Can I have all that dragon stuff as my reward?", 1, "Alright, I'll lend him a hand.", 2) = 1) {
+    ~chatplayer("<p,happy>Can I have all that dragon stuff as my reward?");
+    ~chatnpc("<p,quiz>What dragon stuff you talking 'bout?");
+    ~chatplayer("<p,happy>When you were telling me about the man you cooked who talked about goutweed, there was loads of valuable stuff on the floor. Can I have it? PLEASE!");
+    ~chatnpc("<p,neutral>Sorry, <displayname> - Burntmeat chucked dat stuff away. It no good to eat. Red metal clothes hurt troll teeth, and big whip thing get stuck in throat.");
+    ~chatplayer("<p,neutral>...");
+    ~chatnpc("<p,neutral>You go help My Arm now.");
+} else {
+    ~chatplayer("<p,neutral>Alright, I'll lend him a hand.");
+}
+~my_arm_set(^my_arm_agreed);

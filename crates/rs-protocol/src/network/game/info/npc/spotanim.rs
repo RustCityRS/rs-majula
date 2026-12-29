@@ -1,10 +1,8 @@
+#[cfg(since_592)]
+use crate::network::game::info::SPOTANIM_FLAGS;
 use crate::network::game::info_prot_message::InfoMessage;
 use rs_io::Packet;
 use rs_ver::TypeId;
-
-/// Type 0 and label 15: the spotanim isn't attached to a model point.
-#[cfg(since_592)]
-const UNATTACHED: u8 = 15 << 3;
 
 pub struct NpcInfoSpotAnim {
     pub spotanim: TypeId,
@@ -45,9 +43,9 @@ impl InfoMessage for NpcInfoSpotAnim {
         buf.p2_alt3(self.spotanim.g2());
         buf.p4_alt3(((self.height as i32) << 16) | self.delay as i32);
         #[cfg(rev = "592")]
-        buf.p1_alt3(UNATTACHED);
+        buf.p1_alt3(SPOTANIM_FLAGS);
         #[cfg(since_647)]
-        buf.p1_alt1(UNATTACHED);
+        buf.p1_alt1(SPOTANIM_FLAGS);
     }
 
     fn sizeof(&self) -> usize {

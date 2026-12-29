@@ -9,6 +9,13 @@
 // three are heard); the "What do I need to do now?" answer (taken as the same three helpers).
 // Stages after the first are the later parts' (Erin, Droalak, Dron, the letters).
 [opnpc1,makinghistory_jorral]
+// The Slug Menace adds a topic (quest_sea_slug_2/scripts/sea_slug_2_jorral.rs2).
+if (%slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+    @slug2_jorral;
+}
+@making_history_jorral_talk;
+
+[label,making_history_jorral_talk]
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_journal & inv_total(inv, makinghistory_journal) > 0) {
     @making_history_jorral_journal;
 }

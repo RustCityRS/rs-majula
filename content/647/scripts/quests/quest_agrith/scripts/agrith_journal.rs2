@@ -1,0 +1,8 @@
+// Shadow of the Storm's journal, opened from the quest list (quest_list.rs2). No source found for the 2011 wording
+// of any stage, so an unfinished quest shows its name alone; "QUEST COMPLETE!" is the usual last line.
+[label,questlist_agrith]
+def_string $text = "";
+if (%agrith_quest >= ^agrith_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Shadow of the Storm", $text);
