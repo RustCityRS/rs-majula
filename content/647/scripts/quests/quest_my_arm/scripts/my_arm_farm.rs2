@@ -22,7 +22,6 @@ if ($item = myarm_lump & %myarm = ^my_arm_has_lump) {
     @my_arm_talk_lump;
 }
 if ($item = rake & (%myarm = ^my_arm_roof_again | %myarm = ^my_arm_roof_talked)) {
-    ~chatplayer("<p,neutral>Here, use this rake.");
     ~my_arm_patch_state(^my_arm_patch_raked);
     ~my_arm_set(^my_arm_raked);
     ~my_arm_say("<p,happy>T'anks, <displayname>.");
@@ -133,7 +132,6 @@ inv_del(inv, plant_cure, 1);
 ~my_arm_say("<p,happy>T'anks, <displayname>.");
 
 [label,my_arm_dwarf]
-~mesbox("The drunken dwarf appears.");
 ~npc_say_dwarf;
 %myarm_dwarfjoke = 1;
 ~my_arm_patch_state(^my_arm_patch_seed);
@@ -148,12 +146,13 @@ if (%myarm_herbpatch_compost = 1) {
 [proc,npc_say_dwarf]
 ~chatnpc_specific("Drunken dwarf", myarm_troll_deaddwarf, "<p,happy>'Ello, matey!");
 ~my_arm_say("<p,angry>You a dwarf. You not my matey!");
-~mesbox("My Arm throws the dwarf off the mountain.");
 ~chatnpc_specific("Drunken dwarf", myarm_troll_deaddwarf, "<p,shock>Aaaargh - matey!");
 ~chatnpc_specific("Troll child", myarm_troll_child, "<p,happy>Ooh. Food for me?");
 
 // Baby roc (transcript "Baby Roc").
 [label,my_arm_roc_baby]
+// STAND-IN: the rocs' spawn tile and lifetime, unsourced; one tile east, 1000 ticks.
+// STAND-IN: the rocs' combat stats, the cache npcs carry none we load; engine defaults.
 ~my_arm_say("<p,shock>Save da goutweed!");
 ~chatnpc_specific("Tool leprechaun", myarm_leprechaun, "<p,laugh>Heheh - ickle birdie!");
 ~chatplayer("<p,quiz>You're worried about that?");
@@ -186,7 +185,6 @@ if (npc_finduid($npc) = true) {
 @my_arm_roc_giant_spawn;
 
 [label,my_arm_roc_giant_spawn]
-~mesbox("The Giant Roc lands and screeches before attacking.");
 npc_add(movecoord(coord, 1, 0, 0), myarm_giant_roc, 1000);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
@@ -223,7 +221,6 @@ if (npc_finduid($npc) = true) {
 ~my_arm_say("<p,happy>T'ank you so much for all da help! Burntmeat gonna be very pleased.");
 ~chatplayer("<p,happy>I'm just glad the goutweed grew up okay.");
 ~my_arm_say("<p,neutral>My Arm just check dis da right stuff...");
-~mesbox("My Arm eats the goutweed.");
 ~my_arm_say("<p,happy>Yup, dis is goutweed. It lovverley.");
 ~chatplayer("<p,shock>Don't eat it all!");
 ~my_arm_say("<p,sad>Aww, too late.");

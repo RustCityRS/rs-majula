@@ -12,6 +12,7 @@ use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{converse, settexts, talk_to};
+use rs_test::world;
 use rs_vm::subject::ScriptSubject;
 use std::sync::Mutex;
 
@@ -62,27 +63,18 @@ fn reach_npc_on(engine: &mut Engine, client: &mut HarnessClient, debugname: &str
         .get_by_debugname(debugname)
         .expect("the npc")
         .id;
-    let (nid, x, y, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == vanstrom && level.is_none_or(|l| n.npc.pathing.coord.y() == l))
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.y(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .expect("Vanstrom is spawned");
     let mut reached = false;
     let mut msgs = Vec::new();
-    for attempt in 0..12usize {
-        let tiles: Vec<(u16, u16)> = (1i16..=2)
-            .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
-            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-            .filter(|&(ax, az)| !rsmod::is_flagged(ax, az, y, 0x100 | 0x200000))
-            .collect();
-        let at = tiles[attempt % tiles.len()];
-        engine.harness_telejump(client.pid, at.0, y, at.1);
+    for _ in 0..12 {
+        world::meet(engine, client.pid, nid);
         for _ in 0..3 {
             engine.tick();
         }
@@ -339,7 +331,7 @@ fn myreque_cyreg_answers_boat_and_fare() {
             600,
         );
         assert_eq!(talk.unanswered, None, "{:?}", talk.texts);
-        assert!(talk.said("I don't have anything which I can use against them at this time."), "{:?}", talk.texts);
+        assert!(talk.said("I don't have anything which I can use against them at this time."), "{:?} {:?}", talk.texts, talk.messages);
         assert_eq!(get(engine, &client, "routequest"), 15, "boatman agreed");
 
         // Pouch of 5 and 3 planks: he takes the planks and the boat is ready.
@@ -354,7 +346,7 @@ fn myreque_cyreg_answers_boat_and_fare() {
             &["Give wooden planks to Cyreg.", "Give wooden planks to Cyreg."],
             600,
         );
-        assert!(talk.said("Very well, You can take the boat."), "{:?}", talk.texts);
+        assert!(talk.said("Very well, You can take the boat."), "{:?} {:?}", talk.texts, talk.messages);
         assert_eq!(get(engine, &client, "routequest"), 20, "boat repaired");
         assert_eq!(held(engine, &client, "woodplank"), 0, "planks taken");
 

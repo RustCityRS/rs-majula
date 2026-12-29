@@ -122,3 +122,10 @@ p_telejump(0_47_81_52_26);
 
 [oploc1,soulbane_door_multi5]
 ~soulbane_confu_door;
+
+// The sixth door opens with the fifth real kill; the cutscene already leads on, this is the door itself.
+[oploc1,soulbane_door_multi6]
+if (%soulbane_confu_door6open = 0) {
+    return;
+}
+~soulbane_enter_hope;

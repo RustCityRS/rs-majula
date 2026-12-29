@@ -19,6 +19,10 @@ if ($task = 0) {
 }
 def_int $xp = enum(npc, int, slayer_npc_xp, npc_type);
 def_player_uid $killer = %npc_aggressive_player;
+// A fever spider is a spider to Turael and a fever spider (task 69) to Chaeldar.
+if (npc_type = deal_fever_spiders1 & ~slayer_on_task($killer, 69) = ^true) {
+    $task = 69;
+}
 def_int $killer_on_task = ~slayer_on_task($killer, $task);
 if (npc_findhero = ^true) {
     def_player_uid $hero = uid;

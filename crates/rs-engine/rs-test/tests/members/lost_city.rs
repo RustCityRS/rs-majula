@@ -17,6 +17,7 @@ use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -399,6 +400,8 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         set_level(engine, &client, WOODCUTTING, 36);
         let tree = ty(engine, "loc", "dramentree");
 
+        // The dungeon's own monsters: a swing from one makes the spirit wait its turn.
+        world::calm(engine, DRAMEN_TREE.0, DRAMEN_TREE.1, 24);
         // Before Shamus: the tree is left alone (289).
         client.op_loc(1, DRAMEN_TREE.0, DRAMEN_TREE.1, tree);
         let t = converse(engine, &mut client, &[], 40);
@@ -430,6 +433,7 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
         stats[NpcStat::Defence as usize] = 1;
         client.op_npc(2, nid);
         let mut texts = Vec::new();
+        let mut said = Vec::new();
         for tick in 0..600 {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
@@ -442,12 +446,14 @@ fn the_dramen_tree_is_guarded_until_its_spirit_is_beaten() {
                 client.op_npc(2, nid);
             }
             engine.tick();
-            texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+            let packets = client.packets();
+            texts.extend(settexts(&packets).into_iter().map(|(_, t)| t));
+            said.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, t)| t));
             if stage(engine, &client) == 3 {
                 break;
             }
         }
-        assert_eq!(stage(engine, &client), 3, "the spirit is beaten: {texts:?}");
+        assert_eq!(stage(engine, &client), 3, "the spirit is beaten: {texts:?} {said:?}");
         let t = converse(engine, &mut client, &[], 40);
         texts.extend(t.texts);
         assert!(

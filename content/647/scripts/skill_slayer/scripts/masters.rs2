@@ -1,5 +1,6 @@
-// Mazchna (Canifis) and Vannaka (Edgeville dungeon). %slayer_master: 0 Turael, 1 Mazchna,
-// 2 Vannaka. STAND-IN: the talk lines are Vannaka's from runescape.wiki "Transcript:Vannaka"
+// Mazchna (Canifis), Vannaka (Edgeville dungeon) and Chaeldar (Zanaris). %slayer_master:
+// 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar. No 2011 transcript of Chaeldar was found: she
+// speaks the same stand-in lines. STAND-IN: the talk lines are Vannaka's from runescape.wiki "Transcript:Vannaka"
 // (page of 2016), used for both masters; no 2011 transcript of either was found. The new-task
 // and tips lines are the masters' shared ones (tampUNDviEU, 46F9awzZtDc).
 
@@ -15,10 +16,17 @@
 [opnpc3,slayer_master_3]
 @slayer_master_get_task(2);
 
+[opnpc1,slayer_master_4]
+@slayer_master_talk(3);
+
+[opnpc3,slayer_master_4]
+@slayer_master_get_task(3);
+
 [proc,slayer_master_say](int $master, string $text)
 switch_int ($master) {
     case 1 : ~chatnpc_specific("Mazchna", mazchna_8464, $text);
     case 2 : ~chatnpc_specific("Vannaka", slayer_master_3, $text);
+    case 3 : ~chatnpc_specific("Chaeldar", slayer_master_4, $text);
     case default : ~chatnpc_specific("Turael", turael_8461, $text);
 }
 
@@ -67,6 +75,8 @@ if (%slayer_count > 0) {
 def_int $needed = 20;
 if ($master = 2) {
     $needed = 40;
+} else if ($master = 3) {
+    $needed = 70;
 }
 if (~player_combat_level < $needed) {
     ~slayer_master_say($master, "<p,neutral>Sorry, but you're not strong enough to be taught by me.");
@@ -77,6 +87,10 @@ if (~player_combat_level < $needed) {
 }
 // Mazchna also asks for Priest in Peril; no source for what he says without it.
 if ($master = 1 & %priestperil < ^priestperil_complete) {
+    return;
+}
+// Chaeldar is in Zanaris; no source for what she says without Lost City.
+if ($master = 3 & %zanaris < ^zanaris_complete) {
     return;
 }
 def_int $first = %slayer_last_target;
@@ -122,6 +136,12 @@ if ($master = 1) {
     } else {
         %slayer_count = calc(40 + random(30));
     }
+} else if ($master = 3) {
+    switch_int ($task) {
+        case 58 : %slayer_count = calc(30 + random(30));
+        case 56 : %slayer_count = calc(60 + random(30));
+        case default : %slayer_count = calc(110 + random(60));
+    }
 } else if ($task = 24 | $task = 54 | $task = 65) {
     %slayer_count = calc(30 + random(30));
 } else {
@@ -132,6 +152,10 @@ if ($master = 1) {
 [proc,slayer_task_level](int $task)(int)
 switch_int ($task) {
     case 39 : return(5);
+    case 69 : return(42);
+    case 46 : return(75);
+    case 80 : return(58);
+    case 45 : return(70);
     case 37 : return(10);
     case 38 : return(15);
     case 62 : return(17);
@@ -153,7 +177,9 @@ switch_int ($task) {
 // The task's weight for this player: 0 when the master does not give it, it was the last one
 // given, or the player cannot do it. STAND-IN: weights are close range (no 2011 table).
 // Not given, since the monsters cannot be fought here: mogres, wall beasts, molanisks,
-// killerwatts, sea snakes, jungle horrors, brine rats, werewolves.
+// killerwatts, sea snakes, jungle horrors, brine rats, werewolves, warped tortoises (no crystal
+// chime), mutated zygomites (nothing turns the fungi into them), jungle strykewyrms (nothing
+// wakes the mounds).
 [proc,slayer_master_weight](int $master, int $task)(int)
 if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task)) {
     return(0);
@@ -164,9 +190,31 @@ if (~slayer_blocked($task) = ^true) {
 if ($master = 1) {
     return(~mazchna_weight($task));
 }
+if ($master = 3) {
+    // Quest requirements: the fan wiki's 2026 list (a later source). Rum Deal and Lost City
+    // are asked in full.
+    switch_int ($task) {
+        case 35 :
+            if (%horrorquest < ^horror_complete) {
+                return(0);
+            }
+        case 56 :
+            if (%regicide_quest < ^regicide_complete) {
+                return(0);
+            }
+        case 69 :
+            if (%rum_deal_quest < ^rum_deal_complete) {
+                return(0);
+            }
+        case 80 :
+            if (%varplayer_655 < ^cabinfever_complete) {
+                return(0);
+            }
+    }
+}
 // Slayer Tower, vampyres and Mort'ton are behind Priest in Peril; otherworldly beings are in Zanaris.
 switch_int ($task) {
-    case 34, 38, 40, 41, 64 :
+    case 34, 38, 39, 40, 41, 46, 64 :
         if (%priestperil < ^priestperil_complete) {
             return(0);
         }
@@ -174,6 +222,9 @@ switch_int ($task) {
         if (%zanaris < ^zanaris_complete) {
             return(0);
         }
+}
+if ($master = 3) {
+    return(~chaeldar_weight($task));
 }
 return(~vannaka_weight($task));
 
@@ -191,5 +242,14 @@ switch_int ($task) {
     case 48, 70, 50 : return(20);
     case 38, 54, 34, 36 : return(15);
     case 79, 43, 44, 65, 108, 23, 24, 14, 15, 19, 40, 28, 17, 20, 55, 47, 64, 32, 33 : return(10);
+    case default : return(0);
+}
+
+// STAND-IN: close range (see the plan's task-odds.md).
+[proc,chaeldar_weight](int $task)(int)
+switch_int ($task) {
+    case 41, 43, 48, 80, 49, 46, 50, 36, 45 : return(15);
+    case 25, 58, 35, 56, 69, 16, 70, 40, 53, 28, 32, 18 : return(10);
+    case 38, 37, 39 : return(5);
     case default : return(0);
 }

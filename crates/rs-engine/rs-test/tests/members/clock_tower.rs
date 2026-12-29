@@ -8,10 +8,11 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
-use rs_test::world::calm;
+use rs_test::world::{calm, meet};
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -65,10 +66,15 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
 }
 
 fn go(engine: &mut Engine, client: &mut HarnessClient, x: u16, level: u8, z: u16) {
+    // The cellar's strange beasts are not what is tested, and those that die (the poisoned rats)
+    // come back aggressive: full life, ten points to each of the 99 hitpoints, for every step.
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    life::set(player, 99 * life::SCALE);
+    // Before arriving: the two ticks are time enough to be found.
+    calm(engine, x, z, 16);
     engine.harness_telejump(client.pid, x, level, z);
     engine.tick();
     engine.tick();
-    calm(engine, x, z, 16);
     client.packets();
 }
 
@@ -143,18 +149,18 @@ fn push(
 }
 
 fn kojo(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
-    let (nid, x, z): (Nid, u16, u16) = engine
+    let nid: Nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == TypeId::new(KOJO))
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .expect("Brother Kojo is spawned");
-    go(engine, client, x + 1, 0, z);
+    meet(engine, client.pid, nid);
+    engine.tick();
+    engine.tick();
+    client.packets();
     talk_to(client, nid);
     converse(engine, client, choices, 60)
 }
