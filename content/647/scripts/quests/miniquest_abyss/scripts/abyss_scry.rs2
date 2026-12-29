@@ -1,0 +1,32 @@
+// The scrying orb: one reading for each essence teleporter, three different ones fill it
+// (Scrying_orb, runescape.wiki revid 4306034). The five rcu_essencespot varpbits are the cache's;
+// which bit is which teleporter is ours.
+[proc,abyss_scry](coord $tele_back_coord)
+if (%varplayer_492 ! ^abyss_scrying | inv_total(inv, scrying_orb_empty) = 0) {
+    return;
+}
+if ($tele_back_coord = ^essence_mine_to_aubury) {
+    %rcu_essencespot1 = 1;
+} else if ($tele_back_coord = ^essence_mine_to_sedridor) {
+    %rcu_essencespot2 = 1;
+} else if ($tele_back_coord = ^essence_mine_to_disentor) {
+    %rcu_essencespot3 = 1;
+} else if ($tele_back_coord = ^essence_mine_to_cromperty) {
+    %rcu_essencespot4 = 1;
+} else if ($tele_back_coord = ^essence_mine_to_brimstail) {
+    %rcu_essencespot5 = 1;
+}
+if (calc(%rcu_essencespot1 + %rcu_essencespot2 + %rcu_essencespot3 + %rcu_essencespot4 + %rcu_essencespot5) < 3) {
+    return;
+}
+inv_del(inv, scrying_orb_empty, 1);
+inv_add(inv, scrying_orb_full, 1);
+mes("Your scrying orb has absorbed enough teleport information.");
+
+[proc,abyss_new_orb]
+%rcu_essencespot1 = 0;
+%rcu_essencespot2 = 0;
+%rcu_essencespot3 = 0;
+%rcu_essencespot4 = 0;
+%rcu_essencespot5 = 0;
+inv_add(inv, scrying_orb_empty, 1);

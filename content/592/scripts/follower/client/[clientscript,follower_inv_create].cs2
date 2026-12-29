@@ -18,7 +18,7 @@ while ($int0 <= inv_size(ttrek_follower_inv)) {
     }
     cc_create(trek_follower_inv:trek_follower_text_layer, ^iftype_text, $int0);
     cc_settextfont(p11_full);
-    cc_setcolour(0xffff00);
+    cc_setcolour(^yellow);
     cc_setsize(15, 15, ^setsize_abs, ^setsize_abs);
     cc_setposition(calc(5 + 70 * $int1), calc(40 * $int2), ^setpos_abs_left, ^setpos_abs_top);
     $int0 = calc($int0 + 1);

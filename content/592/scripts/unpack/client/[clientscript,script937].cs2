@@ -22,7 +22,7 @@ while ($int4 < inv_size(tradeoffer)) {
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
     cc_setposition(calc((36 + $int0) * ($int4 % $int2)), calc($int4 / $int2 * (32 + $int1)), ^setpos_abs_left, ^setpos_abs_top);
     cc_setfill(true);
-    cc_setcolour(0xff0000);
+    cc_setcolour(^red);
     cc_settrans(255);
     $int4 = calc($int4 + 1);
 }

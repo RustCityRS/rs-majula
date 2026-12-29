@@ -20,12 +20,12 @@ cc_setsize(400, 32, ^setsize_abs, ^setsize_abs);
 $int4 = calc($int4 + 1);
 while ($int2 < $int1) {
     $int2 = calc($int2 + 1);
-    ~quickchat_tutorial_addtext($int4, 35, $int3, 400, 100, enum(int, string, $enum0, $int5), 0xffff00);
+    ~quickchat_tutorial_addtext($int4, 35, $int3, 400, 100, enum(int, string, $enum0, $int5), ^yellow);
     $int4 = calc($int4 + 1);
     $int5 = calc($int5 + 1);
     $string0 = enum(int, string, $enum0, $int5);
     $int6 = calc(paraheight($string0, 300, p12_full) * 12);
-    ~quickchat_tutorial_addtext($int4, 150, $int3, 300, $int6, $string0, 0xffffff);
+    ~quickchat_tutorial_addtext($int4, 150, $int3, 300, $int6, $string0, ^white);
     $int4 = calc($int4 + 1);
     $int5 = calc($int5 + 1);
     $int3 = calc($int3 + $int6 + 10);

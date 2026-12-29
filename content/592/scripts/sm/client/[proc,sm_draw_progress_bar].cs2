@@ -3,7 +3,7 @@
 cc_create($component5, ^iftype_rectangle, $int6);
 cc_setposition($int0, $int1, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_setfill(false);
 def_string $string0 = null;
 if (stockmarket_isofferempty($int4) = false) {
@@ -59,10 +59,10 @@ cc_setposition($int9, $int10, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize($int11, 3, ^setsize_abs, ^setsize_abs);
 cc_setfill(true);
 cc_settrans(200);
-cc_setcolour(0x000000);
+cc_setcolour(^black);
 cc_create($component5, ^iftype_rectangle, calc($int6 + 4));
 cc_setposition($int9, calc($int10 + 3), ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(3, calc($int12 - 3), ^setsize_abs, ^setsize_abs);
 cc_setfill(true);
 cc_settrans(200);
-cc_setcolour(0x000000);
+cc_setcolour(^black);

@@ -149,6 +149,10 @@ switch_int ($damagetype) {
 // 289's damage is whole hitpoints, ten tenths of xp each; 2011's is life points,
 // each already a tenth of a hitpoint, so a life point is a tenth of xp.
 def_int $base = $damage;
+// Half combat experience in the Abyss (2011 wiki "Abyss", rev 4296271).
+if (inzone(0_47_75_0_0, 0_47_75_63_63, coord) = true) {
+    $base = divide($base, 2);
+}
 // not a multiplier (some npcs have that), but exactly 1xp * hit for all cb styles (including controlled), prob a better way of doing this
 // not sure if this is the only npc that has this mechanic (not 100% sure if this existed in 2004 either)
 if(npc_type = black_knight_titan) { 

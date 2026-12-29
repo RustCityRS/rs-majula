@@ -151,6 +151,9 @@ if (%twocats_quest = ^twocats_complete) {
 if (%demonslayer_main = ^demon_complete) {
     $questpoints = add($questpoints, ^demon_questpoints); 
 }
+if (%zemo_main = ^zemo_complete) {
+    $questpoints = add($questpoints, ^zemo_questpoints);
+}
 if (%princequest = ^prince_complete) {
     $questpoints = add($questpoints, ^prince_questpoints); 
 }
@@ -295,6 +298,9 @@ if (%priestperil >= ^priestperil_complete) {
 if (%druidspirit = ^druidspirit_complete) {
     $questpoints = add($questpoints, ^druidspirit_questpoints); 
 }
+if (%myreque_2_quest = ^myreque2_complete) {
+    $questpoints = add($questpoints, ^myreque2_questpoints);
+}
 if (%death_equiproom = ^death_complete) {
     $questpoints = add($questpoints, ^death_questpoints); 
 }
@@ -325,6 +331,9 @@ if (%troll_love = ^troll_love_complete) {
 if (%royal_quest = ^royal_complete) {
     $questpoints = add($questpoints, ^royal_questpoints);
 }
+if (%glo3_main = ^glo3_complete) {
+    $questpoints = add($questpoints, ^glo3_questpoints);
+}
 if (%mm_main >= ^mm_complete) {
     $questpoints = add($questpoints, ^mm_questpoints); 
 }
@@ -333,6 +342,9 @@ if (%eyeglo_quest = ^eyeglo_complete) {
 }
 if (%ra3_quest = ^forgiveness_complete) {
     $questpoints = add($questpoints, ^forgiveness_questpoints);
+}
+if (%routequest >= ^routequest_complete) {
+    $questpoints = add($questpoints, ^routequest_questpoints);
 }
 if (%wolf_quest = ^wolf_complete) {
     $questpoints = add($questpoints, ^wolf_questpoints);
@@ -388,12 +400,6 @@ if (%hauntedmine = ^hauntedmine_complete) {
 if (%zep_quest = ^zep_complete) {
     $questpoints = add($questpoints, ^zep_questpoints);
 }
-if (%zep_quest = ^zep_complete) {
-    $questpoints = add($questpoints, ^zep_questpoints);
-}
-if (%golem_a = ^golem_complete) {
-    $questpoints = add($questpoints, ^golem_questpoints);
-}
 if (%roots_quest = ^roots_complete) {
     $questpoints = add($questpoints, ^roots_questpoints);
 }
@@ -402,12 +408,6 @@ if (%hundred_dwarf_quest = ^rfd_sub1_complete) {
 }
 if (%hundred_main_quest_var >= ^rfd_sub0_complete) {
     $questpoints = add($questpoints, ^rfd_sub0_questpoints);
-}
-if (%roots_quest = ^roots_complete) {
-    $questpoints = add($questpoints, ^roots_questpoints);
-}
-if (%fairy_farmers_quest = ^fairytale1_complete) {
-    $questpoints = add($questpoints, ^fairytale1_questpoints);
 }
 if (%vkq3_quest = ^vkq3_complete) {
     $questpoints = add($questpoints, ^vkq3_questpoints);
@@ -462,6 +462,54 @@ if (%makinghistory_prog = ^making_history_complete) {
 }
 if (%thigui_quest = ^thigui_complete) {
     $questpoints = add($questpoints, ^thigui_questpoints);
+}
+if (%dwarfrock_quest = ^betweenarock_complete) {
+    $questpoints = add($questpoints, ^betweenarock_questpoints);
+}
+if (%mah3_main = ^curse_of_arrav_complete) {
+    $questpoints = add($questpoints, ^curse_of_arrav_questpoints);
+}
+if (%fairy2_queencure_quest = ^fairytale2_complete) {
+    $questpoints = add($questpoints, ^fairytale2_questpoints);
+}
+if (%giantdwarf_quest = ^giantdwarf_complete) {
+    $questpoints = add($questpoints, ^giantdwarf_questpoints);
+}
+if (%agrith_quest >= ^agrith_complete) {
+    $questpoints = add($questpoints, ^agrith_questpoints);
+}
+if (%mah1_quest = ^muspah_complete) {
+    $questpoints = add($questpoints, ^muspah_questpoints);
+}
+if (%slug2_main = ^slug2_complete) {
+    $questpoints = add($questpoints, ^slug2_questpoints);
+}
+if (%mom2_main = ^mom2_complete) {
+    $questpoints = add($questpoints, ^mom2_questpoints);
+}
+if (%vkq1_quest = ^vkq1_complete) {
+    $questpoints = add($questpoints, ^vkq1_questpoints);
+}
+if (%peng_rak_quest = ^red_raktuber_complete) {
+    $questpoints = add($questpoints, ^red_raktuber_questpoints);
+}
+if (%rocko_quest = ^rocko_complete) {
+    $questpoints = add($questpoints, ^rocko_questpoints);
+}
+if (%chosen_quest = ^chosen_complete) {
+    $questpoints = add($questpoints, ^chosen_questpoints);
+}
+if (%mdaughter_quest_var = ^mdaughter_complete) {
+    $questpoints = add($questpoints, ^mdaughter_questpoints);
+}
+if (%rm_quest = ^rm_complete) {
+    $questpoints = add($questpoints, ^rm_questpoints);
+}
+if (%sum1_quest = ^sum1_complete) {
+    $questpoints = add($questpoints, ^spirit_summer_1_questpoints);
+}
+if (%myarm = ^my_arm_complete) {
+    $questpoints = add($questpoints, ^my_arm_questpoints);
 }
 return ($questpoints);
 
