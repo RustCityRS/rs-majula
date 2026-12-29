@@ -566,55 +566,24 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
             TypeId::NULL,
         );
         settle(engine, &mut client, 2);
-        // A mined rock stays empty until it respawns, so the second ore comes from another of the
-        // room's rocks.
-        let rocks = [(2737, 9689), (2740, 9684)];
-        // Both engine ticks' messages are kept (`tick` drains the second one's), with the
-        // state whenever it changes, so that a failure says what the player was doing.
-        let mut log = Vec::new();
-        let mut last = String::new();
+        // The same rock twice: it stays empty until it respawns, and the player waits beside it.
+        // The hellhounds gather round and block the way to the other rocks.
         for n in 0..900 {
-            let ores = held(engine, &client, "perfect_gold_ore");
-            if ores == 2 {
+            if held(engine, &client, "perfect_gold_ore") == 2 {
                 break;
             }
-            // Walk over to the second rock first, then click it, as a player does.
             if n % 5 == 0 {
-                if ores == 1 && coord(engine, &client) != (2740, 9685) {
-                    client.move_gameclick(2740, 9685);
-                } else {
-                    click_loc(engine, &mut client, "goldrock2", rocks[ores as usize]);
-                }
+                click_loc(engine, &mut client, "goldrock2", (2737, 9689));
             }
             for t in 0..2 {
                 if t == 1 && n % 4 == 0 {
                     client.send(ClientProt::NoTimeout, &[]);
                 }
                 engine.tick();
-                let msgs: Vec<String> = HarnessClient::game_messages(&client.packets())
-                    .into_iter()
-                    .map(|m| m.1)
-                    .collect();
+                client.packets();
                 let p = engine.harness_player_mut(client.pid).unwrap();
                 p.stats.levels[HITPOINTS] = 99;
                 rs_test::life::set(p, 99 * rs_test::life::SCALE);
-                let pl = engine.harness_player(client.pid).unwrap();
-                let state = format!(
-                    "ores {ores} at {:?} delayed {} modal {} chat {:?} target {} errors {} msgs {msgs:?}",
-                    (pl.pathing.coord.x(), pl.pathing.coord.z()),
-                    pl.state.delayed,
-                    pl.modal_state,
-                    pl.modal_chat,
-                    pl.interaction.target.is_some(),
-                    rs_engine::counters::get(&rs_engine::counters::COUNTERS.script_errors),
-                );
-                if state != last && ores == 1 && log.len() < 40 {
-                    log.push(format!(
-                        "n {n}.{t} delay {} {state}",
-                        var(engine, &client, "action_delay")
-                    ));
-                    last = state;
-                }
             }
         }
         let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
@@ -628,7 +597,8 @@ fn family_crest_plays_from_the_first_talk_to_the_reward() {
         assert_eq!(
             held(engine, &client, "perfect_gold_ore"),
             2,
-            "two perfect gold ore mined; carried {carried:?}; log {log:#?}"
+            "two perfect gold ore mined; carried {carried:?}; at {:?}",
+            coord(engine, &client)
         );
 
         // Al Kharid's furnace: two bars, then a ruby ring and necklace.
