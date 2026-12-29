@@ -25,8 +25,8 @@ return(true);
 // are 0 until a script sets them. T: Kennith is at home from the start talk until the dungeon scene
 // (Kent takes him away at the end), Kent is out of the house while he waits outside the church or
 // at the Legends Guild (stages 20 to 30, C: ken_kent_outsidehouse and ken_kent_legendsguild).
-// No source found: that Kennith is in his house the moment Slug Menace is done (C: slug2_main 14),
-// and Kent's hours; the rest follows from the transcript.
+// STAND-IN: no source that Kennith is in his house the moment Slug Menace is done (C: slug2_main 14),
+// or for Kent's hours; the rest follows from the transcript.
 [proc,ken_sync_house]
 if (%slug2_main < 14) {
     return;
@@ -64,11 +64,13 @@ if (%ken_siege = ^ken_siege_lure_two) {
 stat_advance(mining, ^ken_reward_mining_xp);
 stat_advance(agility, ^ken_reward_agility_xp);
 session_log(^log_adventure, "Quest complete: Kennith's Concerns");
-// No source found: the scroll's picture, the quest's own obj ken_inv_toy_train, and its scale.
-~send_quest_complete2(^questlist_kennithsconcerns, ken_inv_toy_train, 250, ^ken_questpoints, "You have completed Kennith's Concerns!", "12,000 Mining XP.|5,000 Agility XP.|Access to the Witchaven rubium mine.");
-if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
+// 2011's: wiki "File:Kennith's Concerns new reward scroll.png": the three reward lines and the toy train.
+// STAND-IN: the picture's scale, 250 by eye.
+~send_quest_complete2(^questlist_kennithsconcerns, ken_inv_toy_train, 250, ^ken_questpoints, "You have completed Kennith's Concerns!", "12,000 Mining XP|5,000 Agility XP");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point");
 
 // The fades and the hidden side tabs of the scenes (the same as Wolf Whistle's, which this quest does not wait on).
+// STAND-IN: no source for the fade timings (3 ticks) or which tabs hide; as other quests' scenes.
 [proc,ken_fade_out]
 if_openoverlay(fade_to_black);
 p_delay(3);

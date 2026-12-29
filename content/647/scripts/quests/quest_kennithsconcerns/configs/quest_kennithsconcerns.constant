@@ -8,7 +8,7 @@
 // Caroline in the house and Kennith on the fishing platform at 100.
 ^ken_not_started = 0
 ^ken_started = 5
-// No source found: our own stage values, from here to ^ken_train_known. The order follows the
+// STAND-IN: no source for the stages between; our own values, from here to ^ken_train_known. The order follows the
 // 2011 wiki walkthrough (rs-majula-spec 647/quests/kennithsconcerns.toml) and the transcript
 // (Wayback of the RuneScape Wiki transcript, oldid 36244625, saved 2023).
 // Talked to the guard villagers once.
@@ -57,7 +57,7 @@
 ^ken_train_known = 90
 
 // ken_siege (3 bits of ken_var1): where the villagers' lure has got to.
-// No source found: our own values. The transcript has two lures (Kimberly's house to the church,
+// STAND-IN: no source for these; our own values. The transcript has two lures (Kimberly's house to the church,
 // then Kennith's house to the church).
 ^ken_siege_none = 0
 ^ken_siege_lure_one = 1
@@ -77,23 +77,24 @@
 // The mining level for rubium: cache 786 skill_advance_guide_entry_mining.cs2, "Rubium ore (after
 // Kennith's Concerns)" at 46.
 ^ken_rubium_level = 46
-// No source found: 1 in this many swings gets rubium.
+// STAND-IN: no source for the chance; 1 in this many swings gets rubium.
 ^ken_rubium_rate = 4
 
-// No source found: the church's tiles in Witchaven (our fit to the town's map: the church south of
+// STAND-IN: no source for the church's tiles in Witchaven (our fit to the town's map: the church south of
 // Kennith's house) and the villagers that follow the player.
 ^ken_church_sw = 0_42_51_28_10
 ^ken_church_ne = 0_42_51_38_20
 ^ken_lure_villagers = 4
-// Kennith's house, where the second lure begins.
+// STAND-IN: no source for the lure's villager count, or the tile in Kennith's house where the second
+// lure begins; fitted to the map.
 ^ken_kennith_house_coord = 0_42_51_22_17
-// The dungeon's entrance chamber: where the guards stand and the player arrives.
+// STAND-IN: no dated source for the tile; fitted to the map. The dungeon's entrance chamber: where the guards stand and the player arrives.
 ^ken_dungeon_entrance = 0_41_76_8_28
-// No source found: where Kennith and Kimberly stand in the dungeon for the rage scene (our fit to
+// STAND-IN: no source for where Kennith and Kimberly stand in the dungeon for the rage scene (our fit to
 // the lever's room in l41_76.jm2: the lever at 37,37 and the door at x=35).
 ^ken_kennith_boss = 0_41_76_40_38
 ^ken_kimberly_boss = 0_41_76_40_40
-// No source found: the steam vents of rooms two (plane 1) and three (plane 2); the map has none
+// STAND-IN: no source for the steam vents of rooms two (plane 1) and three (plane 2); the map has none
 // (our fit to the rooms' rubium in l41_76.jm2).
 ^ken_vent_2a = 1_41_76_10_52
 ^ken_vent_2b = 1_41_76_14_52
@@ -103,6 +104,6 @@
 ^ken_vent_3b = 2_41_76_14_50
 ^ken_vent_3c = 2_41_76_10_56
 ^ken_vent_3d = 2_41_76_14_56
-// No source found: where the large crack in room one's east wall lets out (our fit: beside the
+// STAND-IN: no source for where the large crack in room one's east wall lets out (our fit: beside the
 // lever at 37,37 of l41_76.jm2).
 ^ken_crack_exit = 0_41_76_38_37

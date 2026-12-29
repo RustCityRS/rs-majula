@@ -1,5 +1,5 @@
 // Kennith's Concerns above ground: Kennith, Kent and Caroline, Kimberly and the lures, the note.
-// Every line is T (see ken_quest.rs2) unless a comment says "No source found".
+// Every line is T (see ken_quest.rs2). Where we have no sourced text, none shows.
 
 // 2011's: T: the villagers' lines "Leave this place!" ... "You're not wanted!" as they follow the
 // player; the second lure's villagers at Kennith's house say "Nobody can protect you..." and,
@@ -25,7 +25,8 @@ return("You're not wanted!");
 
 // The villagers come out and follow the player.
 // 2011's: T: "After exiting the house, when the villagers follow you".
-// No source found: how many there are, where they appear and how long they last.
+// STAND-IN: no source for how many there are, where they appear or how long they last; four beside
+// the player, 3000 ticks.
 [proc,ken_lure_begin](int $siege)
 %ken_siege = $siege;
 def_int $i = 0;
@@ -53,7 +54,8 @@ while (npc_findnext = true) {
     }
 }
 if ($inchurch = true) {
-    // No source found: the villagers are locked in at the church's door; ours has them go in.
+    // STAND-IN: no source for how they are shut in (T: at the church's door); they vanish once the
+    // player is inside.
     cleartimer(ken_lure);
     %ken_siege = add(%ken_siege, 1);
 }
@@ -175,14 +177,13 @@ if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
     ~chatnpc("<p,neutral>We're glad  you agree. I'm sorry, Player, but I nned to be going...somewhere. Maybe I'll see you later.");
     // 2011's: T "Kent apruptly stops talking, slips a piece of paper into your hand and runs away"
     // after the screen fades out.
-    // No source found: a full pack: the note is then dropped under the player.
+    // STAND-IN: no source for a full pack; inv_add drops the note under the player.
     p_delay(0);
     ~ken_fade_out;
     inv_add(inv, ken_inv_kents_note, 1);
     ~ken_set_progress(^ken_note_given);
     ~ken_sync_house;
     ~ken_fade_in;
-    mes("Kent slips a piece of paper into your hand and runs away.");
 } else if (%ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
     ~chatplayer("<p,neutral>Hello, Kent.");
     ~chatnpc("<p,neutral>Oh, hi, Player. Thanks for coming. I'm sorry for running off earlier - you must have thought it rather odd, but it's difficult to talk openly in Witchaven.");
@@ -206,8 +207,8 @@ if (%ken_main = ^ken_not_started | %ken_main = ^ken_complete) {
 
 [opnpc1,caroline]
 if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked | %ken_main = ^ken_rockfall_seen | %ken_main = ^ken_told_kennith | %ken_main = ^ken_note_given | %ken_main = ^ken_note_read) {
-    // No source found: Caroline's own talk; T has her speak only beside Kent, so Kent answers.
-    ~chatnpc("<p,neutral>Kennith!");
+    // No source found: Caroline's own talk; T has her speak only beside Kent.
+    ~displaymessage(^dm_default);
 } else if (%ken_main >= ^ken_lever_pulled & %ken_main < ^ken_complete) {
     @ken_kent_mines;
 } else {
@@ -215,11 +216,8 @@ if (%ken_main = ^ken_started | %ken_main = ^ken_guard_talked | %ken_main = ^ken_
 }
 
 // Kent's note.
-// No source found: the note's words (T says only that Kent "slips a piece of paper into your hand";
-// S: "It will tell you to meet Kent at the entra[nce of the Legends Guild]"); ours is the shortest
-// text that sends the player there.
+// No source found: the note's words, so reading it shows nothing; it still sends the quest on.
 [opheld1,ken_inv_kents_note]
-mes("Meet me outside the Legends Guild. Tell no one. - Kent");
 if (%ken_main = ^ken_note_given) {
     ~ken_set_progress(^ken_note_read);
 }
@@ -262,7 +260,7 @@ if (%ken_main = ^ken_at_ezekial | %ken_main = ^ken_ezekial_ahead) {
         def_int $choice = ~p_choice2("What did I have to do again?", 1, "Okay, I've locked them all up.", 2);
         if ($choice = 1) {
             ~chatplayer("<p,neutral>What was it I had to do again?");
-            // No source found: the second lure's reminder (T: "missing"); the first lure's is used.
+            // STAND-IN: the second lure's reminder is missing from T; the first lure's T line is used.
             ~chatnpc("<p,neutral>Lure them to the church and lock them in! The power of Saradomin is the only thing that can save their souls!");
         } else {
             ~chatplayer("<p,neutral>Okay, I've got them all locked in the church.");
@@ -272,7 +270,7 @@ if (%ken_main = ^ken_at_ezekial | %ken_main = ^ken_ezekial_ahead) {
         ~chatplayer("<p,neutral>Okay, I've locked them all up in the church.");
         ~chatnpc("<p,neutral>Well done! I feel much braver now. Let's go to Kennith's house first to see if he has seen my parents.");
         // 2011's: T: Kimberly goes with the player to Kennith's house.
-        // No source found: how she gets there; she is replaced by a Kimberly at his door.
+        // STAND-IN: no source for how she gets there; a Kimberly appears at his door.
         %ken_siege = ^ken_siege_at_kennith;
         npc_add(movecoord(^ken_kennith_house_coord, 1, 0, 1), ken_kimberly, 3000);
     } else if (%ken_siege = ^ken_siege_at_kennith) {
@@ -286,7 +284,6 @@ if (%ken_main = ^ken_at_ezekial | %ken_main = ^ken_ezekial_ahead) {
             ~chatplayer("<p,neutral>Aren't you worried?");
             ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>No, because I'm not a silly little wimp like she is.");
             ~chatnpc("<p,neutral>Player! Player! Erm, do you hear something outside?");
-            mes("Villagers appear outside banging on the walls.");
             ~chatnpc("<p,neutral>Oh no, they're back! Can you get rid of them again? Please?");
             ~chatnpc_specific("Kennith", ken_kennith, "<p,neutral>You are such a wimp!");
             ~chatplayer("<p,neutral>Ignore him. Don't worry, I'll get rid of the villagers.");

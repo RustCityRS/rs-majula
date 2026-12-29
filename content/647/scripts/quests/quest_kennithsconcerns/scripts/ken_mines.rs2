@@ -19,7 +19,7 @@ if (%ken_main = ^ken_started) {
     ~chatplayer("<p,neutral>Can I come in yet? I'd really like to see this 'work'.");
     ~chatnpc("<p,neutral>Please leave. Our work is not yet complete.");
     // 2011's: T "Cutscene, rock falls".
-    // No source found: the cutscene's camera and the rock's own animation; ours is a fade.
+    // STAND-IN: no source for the cutscene's camera or the rock's animation; a fade.
     p_delay(0);
     ~ken_fade_out;
     %ken_seenrockfall = 1;
@@ -27,7 +27,7 @@ if (%ken_main = ^ken_started) {
     ~ken_fade_in;
     ~chatplayer("<p,neutral>That was close!");
 } else if (%ken_main = ^ken_rockfall_seen | %ken_main = ^ken_told_kennith | %ken_main = ^ken_note_given | %ken_main = ^ken_note_read | %ken_main = ^ken_kent_heard | %ken_main = ^ken_kimberly_agreed | %ken_main = ^ken_at_ezekial) {
-    // No source found: T gives the guards only the two refusals above; the second is repeated.
+    // STAND-IN: T gives the guards no line after the two refusals above; the second is repeated.
     ~chatplayer("<p,neutral>Can I come in yet? I'd really like to see this 'work'.");
     ~chatnpc("<p,neutral>Please leave. Our work is not yet complete.");
 } else if (%ken_main = ^ken_ezekial_ahead) {
@@ -59,7 +59,6 @@ if (%ken_main = ^ken_ezekial_ahead) {
 } else if (%ken_main = ^ken_past_guards) {
     ~chatplayer("<p,neutral>Okay, you've the sea slug expert. What's our next move?");
     ~chatnpc("<p,neutral>Oh, Player, no one's ever called me an 'expert' before. You've made me very happy. Hang on, I'll go and have a look.");
-    mes("Ezekial walks up and peeks through the wooden door.");
     ~chatnpc("<p,neutral>Oh dear, this looks tricky. I don't think we can both go through - you're younger and fitter than me, Player, so I suggest you make your way through the next cavern and try to find a way to unlock the metal door over there. It's not going to be easy, though.");
     ~chatplayer("<p,neutral>Do you have any advice?");
     ~chatnpc("<p,neutral>Yes, it looks to me like those minecarts are high enough for you to crouch behind. I would recommend you use them as cover to hide from the villagers. It also looks like there is some weakness in the cavern's eastern wall, I've seen walls like it before - in my experience there is bound to be a tunnel behind some part of it, I know you're skilled in prospecting, so study the east wall until you find a section that is weak, then knock a hole in it with a pickaxe and escape through. Be careful, though! I don't think the villagers will take to kindly to seeing you in there.");
@@ -69,7 +68,6 @@ if (%ken_main = ^ken_ezekial_ahead) {
 } else if (%ken_main = ^ken_lever_pulled | %ken_main = ^ken_parents_met) {
     // 2011's: T "Room with Kent and Caroline", "Talking to Ezekial".
     ~chatplayer("<p,neutral>So, how am I supposed to get through this next section?");
-    mes("Ezekial goes to the door and peeks through.");
     ~chatnpc("<p,neutral>This is tricky... very tricky. We know that slugs are not very fond of heat... What I suggest is that you look for an element called rubium in the walls of the cave. Prospect the red patches in the walls and you should find some. The interesting thing about rubium is that it reacts with water and, unless I'm very much mistaken, those are steam vents in the floor. So, what you need to do is mine some rubium and place a piece in each of those steam vents. It should cause a reaction and increase the temperature in the cavern, eventually overwhelming the villagers and making the");
     ~chatplayer("<p,neutral>Very impressive, Ezekial, but I have got to ask; where did you learn all of this stuff? I thought you were just a humble seller of bait.");
     ~chatnpc("<p,neutral>Appearances can be deceptive... I have had many adventures in my time and seen many things.");
@@ -79,7 +77,6 @@ if (%ken_main = ^ken_ezekial_ahead) {
     ~chatnpc("<p,neutral>Mine some rubium from the red patches in the walls and place a piece in each of the steam vents.");
 } else if (%ken_main = ^ken_room_two_done) {
     ~chatplayer("<p,neutral>Any advice as to how I'm going to get through this next section, Ezekial?");
-    mes("Ezekial checks the next room.");
     ~chatnpc("<p,neutral>Oh, this should be easy for you. There is certain to be a rich source of rubium in these cave walls. Just find some and place it in each of the steam vents - that should be more than sufficient to knock the villagers out.");
     ~ken_set_progress(^ken_room_three);
     ~ken_spawn_vents(3);
@@ -100,7 +97,7 @@ if (%ken_main = ^ken_ezekial_ahead) {
     }
 } else if (%ken_main = ^ken_complete) {
     ~chatplayer("<p,neutral>Hello again, Ezekial.");
-    // No source found: Ezekial's talk after the quest beyond the rubium sale below.
+    // STAND-IN: no source for Ezekial's talk after the quest; his T line from the ending is repeated.
     ~chatnpc("<p,neutral>If you manage to collect any more rubium, come see me in my shop - I'll happily buy it off you. Be warned: as you've seen, it's dangerous stuff, so don't give it to anyone else.");
 } else {
     ~displaymessage(^dm_default);
@@ -119,7 +116,7 @@ inv_add(inv, coins, calc($count * ^ken_rubium_price));
 ~chatnpc("<p,neutral>Splendid! Thank you, Player. Here are your coins.");
 
 // The steam vents of the second and third rooms.
-// No source found: the map has no vents; they are placed when Ezekial has advised the room.
+// STAND-IN: the map has no vents; they are added for 3000 ticks when Ezekial has advised the room.
 [proc,ken_spawn_vents](int $room)
 if ($room = 2) {
     loc_add(^ken_vent_2a, ken_mine_vent, 0, centrepiece_straight, 3000);
@@ -145,13 +142,11 @@ if (%ken_main ! ^ken_rubium_advised & %ken_main ! ^ken_room_three) {
     return;
 }
 inv_del(inv, ken_robidium_ore, 1);
-mes("You place the rubium in the vent and it hisses.");
 loc_del(3000);
 if (%ken_patrolareaventstate < 3) {
     %ken_patrolareaventstate = add(%ken_patrolareaventstate, 1);
 } else {
     %ken_patrolareaventstate = 0;
-    mes("The temperature in the room becomes so great that the villagers collapse.");
     if (%ken_main = ^ken_rubium_advised) {
         ~ken_set_progress(^ken_room_two_done);
     } else {
@@ -160,12 +155,12 @@ if (%ken_patrolareaventstate < 3) {
 }
 
 [oploc1,ken_mine_vent]
-mes("You need some rubium to use on the vent.");
+~displaymessage(^dm_default);
 
 // Room one: the wall, the carts, the lever.
-// No source found: the villagers' patrol and sight; the hiding and the "caught" outcome have no route.
+// STAND-IN: no source for the villagers' patrol and sight; the hiding and the "caught" outcome have no route.
 [oploc1,ken_patrol_cart]
-mes("You crouch behind the cart.");
+~displaymessage(^dm_default);
 
 [oploc2,ken_mines_wall_small_crack]
 ~ken_prospect_wall;
@@ -174,13 +169,7 @@ mes("You crouch behind the cart.");
 ~ken_prospect_wall;
 
 [proc,ken_prospect_wall]
-mes("You examine the rock for any sign of weakness.");
-p_delay(3);
-if (loc_type = ken_mines_wall_small_crack) {
-    mes("This section of the wall looks weak.");
-} else {
-    mes("This section of the wall looks solid.");
-}
+~displaymessage(^dm_default);
 
 [oploc1,ken_mines_wall_small_crack_breakable]
 if (%ken_main ! ^ken_room_one) {
@@ -189,20 +178,18 @@ if (%ken_main ! ^ken_room_one) {
 }
 def_obj $pickaxe = ~pickaxe_checker;
 if ($pickaxe = null) {
-    mes("You need a pickaxe to mine this rock.");
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
     return;
 }
 anim(oc_param($pickaxe, mining_animation), 0);
 p_delay(4);
-mes("You knock a hole in the weak wall.");
 ~ken_set_progress(^ken_room_one_done);
 
 [oploc1,ken_mines_wall_large_crack]
 if (%ken_main < ^ken_room_one_done) {
-    mes("You can't get through that.");
+    ~displaymessage(^dm_default);
     return;
 }
-mes("You squeeze through the gap.");
 p_telejump(^ken_crack_exit);
 
 // The lever opens the metal door.
@@ -212,7 +199,6 @@ if (%ken_main ! ^ken_room_one_done) {
     mes("Nothing interesting happens.");
     return;
 }
-mes("You pull the lever.");
 p_delay(2);
 mes("You hear a distinctive click and the door unlocks.");
 ~ken_set_progress(^ken_lever_pulled);
@@ -220,9 +206,10 @@ mes("You hear a distinctive click and the door unlocks.");
 
 // Rubium.
 // 2011's: T "Prospect the red patches in the walls and you should find some".
-// No source found: the success chance, the experience and the level (see ken_quest.rs2).
+// STAND-IN: no source for the success chance (^ken_rubium_rate) or rubium's mining xp (none is
+// given). The level is cache 786's.
 [oploc2,rubium]
-mes("You examine the rock for ore...");
+mes("You examine the rock for ores...");
 p_delay(3);
 mes("This rock contains rubium.");
 
@@ -232,19 +219,19 @@ if (%ken_main < ^ken_lever_pulled & %ken_main ! ^ken_complete) {
     return;
 }
 if (stat(mining) < ^ken_rubium_level) {
-    mes("You need a Mining level of <tostring(^ken_rubium_level)> to mine this rock.");
+    ~mesbox("You need a Mining level of <tostring(^ken_rubium_level)> to mine this rock.");
     return;
 }
 def_obj $pickaxe = ~pickaxe_checker;
 if ($pickaxe = null) {
-    mes("You need a pickaxe to mine this rock.");
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
     return;
 }
 if (inv_freespace(inv) = 0) {
-    mes("Your inventory is too full to hold any more rubium.");
+    ~mesbox("Your inventory is too full to hold any more rubium.");
     return;
 }
-mes("You swing your pickaxe at the rock.");
+mes("You swing your pick at the rock.");
 anim(oc_param($pickaxe, mining_animation), 0);
 p_delay(4);
 if (random(^ken_rubium_rate) = 0) {
@@ -278,7 +265,7 @@ if (%ken_main = ^ken_lever_pulled) {
     ~chatplayer("<p,neutral>Yes...Kennith. I guess I'll go and find him myself.");
     if (%ken_main = ^ken_clive_found) {
         ~ken_set_progress(^ken_way_back);
-        // No source found: where Kennith stands; he appears when the player has passed Kent and Caroline.
+        // STAND-IN: no source for where Kennith stands; he appears when the player has passed Kent and Caroline.
         npc_add(^ken_kennith_boss, ken_kennith_levitate, 3000);
     }
 } else if (%ken_main = ^ken_rage_seen | %ken_main = ^ken_train_known) {
@@ -355,8 +342,7 @@ p_delay(0);
 ~ken_cutscene_open;
 ~ken_fade_out;
 ~chatnpc("<p,neutral>So, you want to help Kimberly, do you? Let's see you help her out of this!");
-mes("Kimberly is teleported into the room and trapped in an energy bubble. Ezekial enters the room.");
-// No source found: where Ezekial and Kimberly stand; they are fitted to the boss room.
+// STAND-IN: no source for where Ezekial and Kimberly stand; fitted to the boss room.
 npc_add(^ken_kimberly_boss, ken_kimberly_levitate, 3000);
 ~chatnpc_specific("Ezekial Lovecraft", ezekial_lovecraft_7184, "<p,neutral>What's going on in... Oh my!");
 ~chatplayer("<p,neutral>Stand back, Ezekial. I don't know what he's going to do next!");
@@ -377,7 +363,8 @@ if (%ken_main = ^ken_rage_seen) {
     ~chatnpc("<p,neutral>It was definitely in Witchaven.");
     ~chatplayer("<p,neutral>Okay, that's good! Anything more specific?");
     // 2011's: T "Possible responses": two of them; the rest are missing.
-    // No source found: the other responses; the train's place is chosen at random from the three.
+    // STAND-IN: the other responses are missing; the train's place is chosen at random from three and
+    // does not follow the answer.
     %ken_toytrain_position = add(random(3), 1);
     if (random(2) = 0) {
         ~chatnpc("<p,neutral>I think I was near Ezekial's house.");
@@ -402,11 +389,11 @@ if (%ken_main = ^ken_rage_seen) {
 // 2011's: T "Kimberly ... lost his favorite toy train"; the wiki's "Toy train" page for where it lies.
 [oploc1,ken_toytrain]
 if (%ken_main ! ^ken_train_known) {
-    mes("You have no reason to take that.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (inv_total(inv, ken_inv_toy_train) > 0) {
-    mes("You already have the train.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (inv_freespace(inv) = 0) {
@@ -414,7 +401,6 @@ if (inv_freespace(inv) = 0) {
     return;
 }
 inv_add(inv, ken_inv_toy_train, 1);
-mes("You pick up the toy train.");
 
 // Kennith, with or without the train.
 [opnpc1,ken_kennith_levitate]
@@ -422,7 +408,7 @@ if (%ken_main = ^ken_clive_found | %ken_main = ^ken_way_back) {
     @ken_confession;
 } else if (%ken_main = ^ken_train_known) {
     // 2011's: T "If you talk to Kennith instead of using the train on him: You are electrocuted".
-    // No source found: the damage.
+    // STAND-IN: no source for the damage; 50 life points.
     mes("You are electrocuted!");
     ~damage_self(50);
 } else {
@@ -438,13 +424,10 @@ p_delay(0);
 ~ken_cutscene_open;
 ~chatplayer("<p,neutral>Key, Kennith! 'Toy' with this!");
 inv_del(inv, ken_inv_toy_train, 1);
-mes("You throw the toy train at Kennith. He catches it and his rage subsides, and he starts playing with his train.");
 ~chatplayer("<p,neutral>Kimberly, can you leave us alone for a moment, please? Your parents are just a few chambers away - go to them.");
 ~chatnpc_specific("Kimberly", ken_kimberly_levitate, "<p,neutral>Oh, Player, you're my hero! I won't forget what you've done for me.");
-mes("Kimberly leaves the room.");
 ~chatplayer("<p,neutral>Erm...Kennith? Can you hear me Kennith?");
 ~chatnpc("<p,neutral>Choo! Choo!");
-mes("Kent walks into the room.");
 ~chatnpc_specific("Kent", ken_kent_mines, "<p,neutral>Oh, Kennith! There you are! We were worried sick!");
 ~chatplayer("<p,neutral>Leave him for a moment, Kent. He's been through a lot, but he's quiet now, and I'd prefer it if he stayed that way for now.");
 ~chatnpc_specific("Kent", ken_kent_mines, "<p,neutral>Ah, I assume you've been our saviour once more? I don't know how things could have gone so terribly wrong. Kennith was just so powerful; We couldn't control him.");
