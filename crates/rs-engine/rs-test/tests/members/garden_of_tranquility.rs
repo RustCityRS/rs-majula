@@ -1,5 +1,6 @@
-//! Garden of Tranquility at 647, part 1 (`quests/quest_garden_of_tranquility`): the start,
-//! the list, the patches before the start and the Wise Old Man's diplomacy test.
+//! Garden of Tranquility at 647 (`quests/quest_garden_of_tranquility`): the start,
+//! the list, the patches before the start, the Wise Old Man's diplomacy test, the White
+//! Tree shoot, the rose seeds and the ring in the Edgeville well.
 
 #![cfg(all(since_647, before_742))]
 
@@ -307,6 +308,231 @@ fn a_wrong_answer_leaves_the_ring_and_the_test_can_be_retaken() {
         take_test(engine, &mut client, RIGHT, &["Thanks for your help"]);
         assert_eq!(total(engine, &client, "inv", "ring_of_charos_unlocked"), 1);
         assert_eq!(total(engine, &client, "inv", "ring_of_charos"), 0);
+        no_errors(engine);
+    });
+}
+
+const ROSE_RED: (u16, u16, u16) = (3048, 3503, 3047);
+const ROSE_PINK: (u16, u16, u16) = (3050, 3506, 3050);
+const ROSE_WHITE: (u16, u16, u16) = (3055, 3503, 3056);
+
+fn varbits(engine: &Engine, client: &HarnessClient, start: u32) -> i32 {
+    let v = id(engine, "varp", "garden_varp_1");
+    let value = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int();
+    (value >> start) & 3
+}
+
+fn empty(engine: &mut Engine, client: &HarnessClient) {
+    for inv in ["inv", "worn"] {
+        let inv = engine.cache.invs.get_by_debugname(inv).unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        if let Some(i) = player.invs.get_mut(&inv) {
+            i.clear();
+        }
+    }
+}
+
+fn slot_of(engine: &Engine, client: &HarnessClient, obj: &str) -> u16 {
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let want = id(engine, "obj", obj);
+    let backpack = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
+    (0..28)
+        .find(|&s| backpack.get(s).is_some_and(|i| i.id == want.g2()))
+        .unwrap_or_else(|| panic!("{obj} is not carried"))
+}
+
+fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let t = converse(engine, client, choices, 400);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+/// Uses the carried `obj` on the loc from the tile beside it.
+fn use_on_loc(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    at: (u16, u16),
+    from: (u16, u16),
+) -> Conversation {
+    engine.harness_telejump(client.pid, from.0, 0, from.1);
+    settle(engine, client, 2);
+    let slot = slot_of(engine, client, obj);
+    let (loc, obj) = (id(engine, "loc", loc), id(engine, "obj", obj));
+    client.op_loc_t(at.0, at.1, loc, BACKPACK, slot, obj);
+    talk(engine, client, &[])
+}
+
+fn pick(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    bush: (u16, u16, u16),
+    choices: &[&str],
+) -> Conversation {
+    let (x, z, from) = bush;
+    engine.harness_telejump(client.pid, from, 0, z);
+    settle(engine, client, 2);
+    let loc = id(engine, "loc", loc);
+    client.op_loc(1, x, z, loc);
+    talk(engine, client, choices)
+}
+
+fn use_on_obj(engine: &mut Engine, client: &mut HarnessClient, used: &str, on: &str) {
+    let (a, b) = (slot_of(engine, client, used), slot_of(engine, client, on));
+    let (used, on) = (id(engine, "obj", used), id(engine, "obj", on));
+    client.if_button_t(BACKPACK, a, used, BACKPACK, b, on);
+    settle(engine, client, 6);
+}
+
+#[test]
+fn the_white_tree_shoot_is_potted_watered_and_grows_into_a_sapling() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gar_tree", 25);
+        empty(engine, &client);
+        set_stage(engine, &client, 20);
+        wear_ring(engine, &client, "ring_of_charos_unlocked");
+        carry(
+            engine,
+            &client,
+            &["secateurs", "plantpot_compost", "watering_can_8"],
+        );
+        let tree = ((3007, 3497), (3006, 3497));
+        let t = use_on_loc(
+            engine,
+            &mut client,
+            "secateurs",
+            "garden_white_tree_dead",
+            tree.0,
+            tree.1,
+        );
+        assert!(t.said("I don't have the heart"), "{:?}", t.texts);
+        assert_eq!(total(engine, &client, "inv", "garden_white_tree_shoot"), 0);
+
+        approach(engine, &mut client, "dantaera");
+        talk(
+            engine,
+            &mut client,
+            &["[Charm] I think", "[Charm] A secret", "[Charm] Unless"],
+        );
+        assert_eq!(varbits(engine, &client, 27), 1);
+
+        use_on_loc(
+            engine,
+            &mut client,
+            "secateurs",
+            "garden_white_tree_dead",
+            tree.0,
+            tree.1,
+        );
+        assert_eq!(total(engine, &client, "inv", "garden_white_tree_shoot"), 1);
+
+        use_on_obj(
+            engine,
+            &mut client,
+            "garden_white_tree_shoot",
+            "plantpot_compost",
+        );
+        assert_eq!(
+            total(engine, &client, "inv", "garden_white_tree_plantpot_shoot"),
+            1
+        );
+        use_on_obj(
+            engine,
+            &mut client,
+            "watering_can_8",
+            "garden_white_tree_plantpot_shoot",
+        );
+        assert_eq!(total(engine, &client, "inv", "watering_can_7"), 1);
+        assert_eq!(
+            total(
+                engine,
+                &client,
+                "inv",
+                "garden_white_tree_plantpot_shoot_watered"
+            ),
+            1
+        );
+        settle(engine, &mut client, 320);
+        assert_eq!(
+            total(engine, &client, "inv", "garden_white_tree_plantpot_sapling"),
+            1
+        );
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn the_ring_goes_down_the_well_for_the_rose_seeds_and_is_fished_back() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "gar_well", 25);
+        empty(engine, &client);
+        set_stage(engine, &client, 20);
+        wear_ring(engine, &client, "ring_of_charos_unlocked");
+        approach(engine, &mut client, "brother_althric");
+        talk(engine, &mut client, &["[Charm] These are"]);
+        assert_eq!(varbits(engine, &client, 29), 1);
+        let t = pick(engine, &mut client, "garden_roses_red", ROSE_RED, &[]);
+        assert!(t.said("You still have not"), "{:?}", t.texts);
+
+        empty(engine, &client);
+        carry(engine, &client, &["ring_of_charos_unlocked"]);
+        let well = ((3083, 3500), (3082, 3500));
+        use_on_loc(
+            engine,
+            &mut client,
+            "ring_of_charos_unlocked",
+            "well_26945",
+            well.0,
+            well.1,
+        );
+        assert_eq!(total(engine, &client, "inv", "ring_of_charos_unlocked"), 0);
+
+        pick(engine, &mut client, "garden_roses_red", ROSE_RED, &[]);
+        assert_eq!(varbits(engine, &client, 29), 2);
+        for (loc, bush, seed) in [
+            ("garden_roses_red", ROSE_RED, "garden_rosebush_seed_red"),
+            ("garden_roses_pink", ROSE_PINK, "garden_rosebush_seed_pink"),
+            (
+                "garden_roses_white",
+                ROSE_WHITE,
+                "garden_rosebush_seed_white",
+            ),
+        ] {
+            pick(engine, &mut client, loc, bush, &[]);
+            assert_eq!(total(engine, &client, "inv", seed), 4, "{seed}");
+        }
+
+        empty(engine, &client);
+        carry(engine, &client, &["fishing_rod"]);
+        for _ in 0..30 {
+            use_on_loc(
+                engine,
+                &mut client,
+                "fishing_rod",
+                "well_26945",
+                well.0,
+                well.1,
+            );
+            settle(engine, &mut client, 30);
+            if total(engine, &client, "inv", "ring_of_charos_unlocked") > 0 {
+                break;
+            }
+        }
+        assert_eq!(total(engine, &client, "inv", "ring_of_charos_unlocked"), 1);
         no_errors(engine);
     });
 }
