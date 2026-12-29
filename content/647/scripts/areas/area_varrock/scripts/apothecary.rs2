@@ -1,6 +1,8 @@
 [opnpc1,apothecary]
 if(%twocats_quest >= ^twocats_ill & %twocats_quest <= ^twocats_hat) {
     @twocats_apothecary;
+} else if(%ratcatch_var = ^ratcatch_pox_sick) {
+    @rat_catchers_apothecary;
 } else if(%rjquest = ^romeojuliet_spoken_father) {
     @apothecary_lawrence_sent;
 } else if(%rjquest = ^romeojuliet_spoken_apothecary) {

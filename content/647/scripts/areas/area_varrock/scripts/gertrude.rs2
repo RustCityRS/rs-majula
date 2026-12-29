@@ -62,6 +62,10 @@ switch_int (%fluffs) {
         if (%twocats_quest = ^twocats_found_bob) {
             @twocats_gertrude;
         }
+        // Rat Catchers: the menu's two options, from the wiki's transcript.
+        if (~p_choice2("Do you have any more kittens?", 2, "Talk about the 'Ratcatchers' quest.", 1) = 1) {
+            @rat_catchers_gertrude;
+        }
         if (getbit_range(%cat_growth, 20, 26) = 100 & inv_total(inv, felinemedal) = 0) {
             ~chatplayer("<p,happy>Hello again Gertrude!");
             ~chatnpc("<p,neutral>Well, hello adventurer! How are you?");

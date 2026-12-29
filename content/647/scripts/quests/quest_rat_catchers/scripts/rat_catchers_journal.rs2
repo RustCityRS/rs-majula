@@ -1,0 +1,9 @@
+[label,questlist_rat_catchers]
+// No journal text is sourced for any stage, so the scroll holds only the quest's name.
+~quest_journal("Rat Catchers", "");
+
+[queue,rat_catchers_complete]
+session_log(^log_adventure, "Quest complete: Rat Catchers");
+%qp = calc(%qp + ^rat_catchers_questpoints);
+stat_advance(thieving, calc(^ratcatch_reward_xp * 10));
+~send_quest_complete(^questlist_rat_catchers, null, 0, ^rat_catchers_questpoints, null);

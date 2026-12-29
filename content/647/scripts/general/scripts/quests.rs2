@@ -460,6 +460,9 @@ if (%makinghistory_prog = ^making_history_complete) {
 if (%thigui_quest = ^thigui_complete) {
     $questpoints = add($questpoints, ^thigui_questpoints);
 }
+if (%ratcatch_var = ^rat_catchers_complete) {
+    $questpoints = add($questpoints, ^rat_catchers_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

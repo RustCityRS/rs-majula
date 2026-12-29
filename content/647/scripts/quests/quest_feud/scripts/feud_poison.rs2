@@ -99,6 +99,9 @@ if (last_useitem = feud_camel_poison_pooh_bucket & %feud_var = ^feud_snake_given
 
 // Ali the Snake Charmer.
 [opnpc1,ali_the_snake_charmer]
+if (%ratcatch_var = ^ratcatch_story) {
+    @rat_catchers_snake_charmer;
+}
 ~chatplayer("<p,happy>Wow a snake charmer. Can I have a go? Can I have a go? Please?"); // T
 mes("The snake charmer fails to acknowledge you, he seems too deep into the music to notice you."); // T
 
