@@ -31,7 +31,10 @@ if (~check_axis(coord, loc_coord, loc_angle) = false & inv_total(inv, mourning_g
 ~open_and_close_door2(mourner_hideout_door3_open, ~check_axis(coord, loc_coord, loc_angle), door_open);
 
 [opnpc1,head_mourner_2372]
-// The later talks belong to the sheep and what follows.
+if (%varplayer_517 = ^mourning1_sheep_task) {
+    @mourning1_sheep_report;
+}
+// The later talks belong to what follows.
 if (%varplayer_517 ! ^mourning1_briefed) {
     return;
 }

@@ -5,6 +5,7 @@
 [opheldu,reddye]
 switch_obj (last_useitem) 
 {
+    case empty_ogre_bellows : @mourning1_dye_bellows(reddye);
     case bluedye : @craft_dyes(purpledye);
     case yellowdye : @craft_dyes(orangedye);
     case black_cape, blue_cape, yellow_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, reddye);
@@ -14,6 +15,7 @@ switch_obj (last_useitem)
 [opheldu,bluedye]
 switch_obj (last_useitem) 
 {
+    case empty_ogre_bellows : @mourning1_dye_bellows(bluedye);
     case reddye : @craft_dyes(purpledye);
     case yellowdye : @craft_dyes(greendye);
     case black_cape, red_cape, yellow_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, bluedye);
@@ -24,6 +26,7 @@ switch_obj (last_useitem)
 [opheldu,yellowdye]
 switch_obj (last_useitem) 
 {
+    case empty_ogre_bellows : @mourning1_dye_bellows(yellowdye);
     case reddye : @craft_dyes(orangedye);
     case bluedye : @craft_dyes(greendye);
     case black_cape, red_cape, blue_cape, green_cape, purple_cape, orange_cape : @craft_capes(last_useitem, yellowdye);
@@ -35,6 +38,7 @@ switch_obj (last_useitem)
 [opheldu,greendye]
 switch_obj (last_useitem) 
 {
+    case empty_ogre_bellows : @mourning1_dye_bellows(greendye);
     case black_cape, red_cape, blue_cape, yellow_cape, purple_cape, orange_cape : @craft_capes(last_useitem, greendye);
     case default : ~displaymessage(^dm_default);
 }
