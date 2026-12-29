@@ -37,10 +37,9 @@ const BACKPACK: i32 = 621 << 16;
 const TITLE: i32 = 620 << 16 | 20;
 #[cfg(since_647)]
 const SHOP_VARP: u16 = 118;
-/// The steel axe's name: 2011 renamed it.
-#[cfg(all(since_530, before_647))]
+#[cfg(before_592)]
 const STEEL_AXE: &str = "Steel axe";
-#[cfg(since_647)]
+#[cfg(since_592)]
 const STEEL_AXE: &str = "Steel hatchet";
 #[cfg(since_647)]
 const BASE_VARC: u16 = 946;
