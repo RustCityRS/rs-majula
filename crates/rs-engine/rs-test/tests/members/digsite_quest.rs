@@ -109,7 +109,8 @@ impl Run<'_> {
     }
     /// The long journeys between the exam centre, Varrock and the digsite.
     fn journey(&mut self, x: u16, level: u8, z: u16) {
-        let (x, z) = beside(x, level, z);
+        rs_test::world::calm(self.engine, x, z, 20);
+        let (x, z) = rs_test::world::beside(level, x, z).unwrap_or_else(|| beside(x, level, z));
         self.engine.harness_telejump(self.client.pid, x, level, z);
         self.settle(3);
     }

@@ -1,4 +1,8 @@
 [opnpc1,archaeological_expert]
+// Temple at Senntisten asks him about Dr Nabanik; its own dialogue runs in that window.
+if (%mah4_main >= ^senntisten_told_of_nabanik & %mah4_main <= ^senntisten_got_certificate) {
+    @senntisten_archaeological_expert;
+}
 def_int $progress = ~itexam_progress;
 
 if ($progress = ^itexam_complete) {

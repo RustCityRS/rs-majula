@@ -114,7 +114,8 @@ if (inv_total(inv, rope) > 0) {
 %mah4_azza_topvis = 0;
 ~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
 
-[opnpc1,archaeological_expert]
+// Reached from [opnpc1,archaeological_expert] in quest_itexam: an npc has one Talk-to trigger.
+[label,senntisten_archaeological_expert]
 if (%mah4_main < ^senntisten_told_of_nabanik | %mah4_main > ^senntisten_got_certificate) {
     return;
 }
