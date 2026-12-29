@@ -427,7 +427,12 @@ fn eluned(engine: &mut Engine, client: &mut HarnessClient, obj: Option<&str>) ->
         .into_iter()
         .next()
         .expect("Eluned is summoned");
-    tele(engine, client, (x - 1, z), 0);
+    // Arianwyn wanders, so take whichever side of her is open.
+    let beside = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+        .into_iter()
+        .find(|&(x, z)| walkable(x, 0, z))
+        .expect("an open tile beside Eluned");
+    tele(engine, client, beside, 0);
     match obj {
         None => {
             client.op_npc(1, nid);

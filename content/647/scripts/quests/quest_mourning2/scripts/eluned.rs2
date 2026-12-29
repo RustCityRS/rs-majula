@@ -34,7 +34,10 @@ if (%mourning_quest_main = ^mourning2_eluned_summoned & last_useitem = mourning_
 
 // Beside Arianwyn, unless she is still there. Called with Arianwyn as the active npc.
 [proc,mourning2_summon_eluned]
-def_coord $beside = movecoord(npc_coord, 0, 0, 1);
-if (npc_find($beside, roving_female_woodelf_temp_1, 5, 0) = false) {
+def_coord $beside = map_findsquare(npc_coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($beside = null) {
+    $beside = npc_coord;
+}
+if (npc_find(npc_coord, roving_female_woodelf_temp_1, 5, 0) = false) {
     npc_add($beside, roving_female_woodelf_temp_1, 500);
 }
