@@ -225,18 +225,82 @@ fn only_the_general_who_fights_stands_in_the_arena() {
     });
 }
 
+fn strong(engine: &mut Engine, client: &mut HarnessClient) {
+    for stat in ["attack", "strength", "defence"] {
+        client.client_cheat(&format!("setstat {stat} 99"));
+        settle(engine, client, 2);
+    }
+}
+
+/// Fights the npc, a hit from beaten, until the bits `mask` of the varp are `want`.
+fn beat(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: Nid,
+    varp: &str,
+    mask: i32,
+    want: i32,
+) {
+    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+    let mut log = Vec::new();
+    for tick in 0..300 {
+        if get(engine, client, varp) & mask == want {
+            break;
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        if tick % 15 == 0 && engine.get_npc(nid).is_some() {
+            client.op_npc(2, nid);
+        }
+        let player = engine.harness_player_mut(client.pid);
+        life::set(player.expect("still in the game"), 99 * life::SCALE);
+        engine.tick();
+        for (_, m) in HarnessClient::game_messages(&client.packets()) {
+            log.push(format!("[{tick}] {m}"));
+        }
+    }
+    let now = get(engine, client, varp) & mask;
+    assert_eq!(now, want, "{varp} after the fight: {log:?}");
+}
+
 /// `ics_little_priestvis`, bits 14 and 15 of `ics_little_multi`: 1 hides Sophanem's High Priest.
 const PRIEST_HIDDEN: i32 = 1 << 14;
+
+#[test]
+fn gadderanks_falls_and_lies_wounded() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "multi_gadder");
+        strong(engine, &mut client);
+        // The station (260) stands: his talk ends in the fight.
+        set(engine, &client, "myreque2_multivar", 260);
+        set(engine, &client, "myreque_2_main_var", 1 << 23);
+        let gadderanks = nids(engine, "burgh_gadderanks_multinpc")[0];
+        let t = talk(engine, &mut client, "burgh_gadderanks_multinpc");
+        assert!(
+            t.said("We'll see about that"),
+            "{:?} {:?}",
+            t.texts,
+            t.messages
+        );
+        beat(
+            engine,
+            &mut client,
+            gadderanks,
+            "myreque2_multivar",
+            511,
+            280,
+        );
+        settle(engine, &mut client, 3);
+        assert_eq!(nids(engine, "burgh_gadderanks_wounded").len(), 1);
+    });
+}
 
 #[test]
 fn the_high_priest_is_back_once_the_possessed_priest_falls() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "multi_priest");
-        for stat in ["attack", "strength", "defence"] {
-            client.client_cheat(&format!("setstat {stat} 99"));
-            settle(engine, &mut client, 2);
-        }
+        strong(engine, &mut client);
         // The ceremony (19), at the east chamber's door.
         set(engine, &client, "main_ics_var", 19);
         set(engine, &client, "ics_little_multi", PRIEST_HIDDEN);
@@ -249,30 +313,7 @@ fn the_high_priest_is_back_once_the_possessed_priest_falls() {
         let t = converse(engine, &mut client, &[], 100);
         assert!(t.said("protect us"), "{:?} {:?}", t.texts, t.messages);
         let priest = nids(engine, "ics_little_possessedpriest")[0];
-        // A hit from beaten: the harness player hits as at login.
-        engine.get_npc_mut(priest).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
-        let mut log = Vec::new();
-        for tick in 0..300 {
-            if get(engine, &client, "main_ics_var") & 31 == 21 {
-                break;
-            }
-            client.send(ClientProt::NoTimeout, &[]);
-            if tick % 15 == 0 && engine.get_npc(priest).is_some() {
-                client.op_npc(2, priest);
-            }
-            let player = engine.harness_player_mut(client.pid);
-            life::set(player.expect("still in the game"), 99 * life::SCALE);
-            engine.tick();
-            for (_, m) in HarnessClient::game_messages(&client.packets()) {
-                log.push(format!("[{tick}] {m}"));
-            }
-        }
-        let gone = engine.get_npc(priest).is_none();
-        assert_eq!(
-            get(engine, &client, "main_ics_var") & 31,
-            21,
-            "he falls (gone: {gone}): {log:?}"
-        );
+        beat(engine, &mut client, priest, "main_ics_var", 31, 21);
         assert_eq!(get(engine, &client, "ics_little_multi") & 3 << 14, 0);
         let t = talk(engine, &mut client, "ics_little_hipriest_town");
         assert!(
