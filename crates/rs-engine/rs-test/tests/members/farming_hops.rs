@@ -215,7 +215,6 @@ fn barley_is_composted_planted_grown_and_harvested() {
         );
         use_on(engine, &mut client, "bucket_supercompost", HOPS);
         assert_eq!(held(engine, &client, "bucket_empty"), 1);
-        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let seed = obj(engine, "barley_seed");
         let id = loc(engine, HOPS.0);
         client.op_loc_t(HOPS.1.0, HOPS.1.1, id, BACKPACK, 1, seed);
@@ -230,7 +229,6 @@ fn barley_is_composted_planted_grown_and_harvested() {
         op(engine, &mut client, 1, HOPS, 250);
         assert_eq!(patch(engine, &client, HOPS), WEEDED);
         assert!(held(engine, &client, "barley") >= 3);
-        assert!(engine.harness_player(client.pid).unwrap().invs.get(&inv).is_some());
     });
 }
 

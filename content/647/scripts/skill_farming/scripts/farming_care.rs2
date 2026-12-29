@@ -18,6 +18,11 @@ if (~farming_veg_index(loc_type) < 0) {
 if ($growing = false) {
     return;
 }
+@farming_pour;
+
+// The can loses a charge and the patch is watered.
+[label,farming_pour]
+def_int $value = ~farming_patch_value(loc_type);
 def_obj $can = watering_can_0;
 switch_obj (last_useitem) {
     case watering_can_2 : $can = watering_can_1;
