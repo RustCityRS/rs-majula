@@ -71,6 +71,16 @@ fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16)> {
         .collect()
 }
 
+/// The game controller's phase, ticks left, round and team sizes, by Elriss.
+fn controller(engine: &Engine) -> String {
+    let coord = rs_grid::CoordGrid::new(26 * 64 + 28, GUILD, 85 * 64 + 25);
+    let Some(c) = engine.controllers.first_at(coord) else {
+        return "none".to_owned();
+    };
+    let vars: Vec<i32> = (100u16..105).map(|id| c.vars.get(id).as_int()).collect();
+    format!("{vars:?} timer {:?}", c.timer_interval)
+}
+
 /// Ticks `n` times. `busy` players have their activity bar kept full.
 fn ticks(engine: &mut Engine, clients: &mut [HarnessClient], busy: &[usize], n: usize) {
     for _ in 0..n {
@@ -140,12 +150,21 @@ fn a_game_of_the_great_orb_project() {
         assert_eq!(count(engine, ga, "inv", "rcguild_barrier_green"), 1);
 
         // The lobby counts down, then the portal opens by Elriss.
-        for _ in 0..150 {
+        let mut seen = String::new();
+        for i in 0..150 {
             if !npcs(engine, "rcguild_portal_teleporter").is_empty() {
                 break;
             }
             ticks(engine, &mut clients, &[], 1);
+            if i % 25 == 0 {
+                seen += &format!(" [{i}: {}]", controller(engine));
+            }
         }
+        assert!(
+            !npcs(engine, "rcguild_portal_teleporter").is_empty(),
+            "no portal; controller{seen}; errors {:?}",
+            engine.script_errors.take()
+        );
         click(engine, &mut clients, 0, "rcguild_portal_teleporter", 1);
         let at = coord(engine, ya);
         assert!(
