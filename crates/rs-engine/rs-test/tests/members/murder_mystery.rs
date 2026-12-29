@@ -20,6 +20,10 @@ use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
 
+/// The longest a talk is waited for: `converse` sends no keepalive, and a client silent for 100
+/// ticks is dropped.
+const TALK: usize = 90;
+
 const CRAFTING: usize = 12;
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
@@ -153,7 +157,7 @@ fn talk_near(
         settle(engine, client, 2);
         talk_to(client, nid);
         // (the box's texts are read from the first tick: a menu that opens at once keeps them)
-        last = converse(engine, client, choices, 300);
+        last = converse(engine, client, choices, TALK);
         assert!(last.unanswered.is_none(), "{:?}", last.unanswered);
         if !last.texts.is_empty() {
             return last;
@@ -235,7 +239,7 @@ fn shown(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> C
         ..Default::default()
     };
     if !first.is_empty() {
-        let more = converse(engine, client, choices, 400);
+        let more = converse(engine, client, choices, TALK);
         assert!(more.unanswered.is_none(), "{:?}", more.unanswered);
         first.extend(more.texts);
         t.messages.extend(more.messages);
@@ -503,6 +507,10 @@ fn open_doors(engine: &mut Engine, client: &mut HarnessClient) {
     }
 }
 
+fn unreached(t: &Conversation) -> bool {
+    t.messages.iter().any(|m| m == "I can't reach that!")
+}
+
 /// Talks to the nearest spawn of an npc on the player's floor, walking there: never moved by
 /// the test. Opens the house's doors if it cannot be reached.
 fn speak(
@@ -521,7 +529,7 @@ fn speak(
             .min_by_key(|n| n.1.abs_diff(px) + n.2.abs_diff(pz))
             .unwrap_or_else(|| panic!("{npc} is spawned on level {level}"));
         talk_to(client, nid);
-        last = converse(engine, client, choices, 300);
+        last = converse(engine, client, choices, TALK);
         println!(
             "  said {:?} {:?}; still in {}",
             last.texts,
@@ -529,7 +537,7 @@ fn speak(
             engine.harness_player(client.pid).is_some()
         );
         assert!(last.unanswered.is_none(), "{:?}", last.unanswered);
-        if !last.texts.is_empty() {
+        if !last.texts.is_empty() && !unreached(&last) {
             return last;
         }
         assert!(attempt < 2, "{npc} was never reached: {:?}", last.messages);
@@ -549,7 +557,7 @@ fn reach(
     choices: &[&str],
 ) -> Conversation {
     let t = op_loc(engine, client, op, loc, to, choices);
-    if !t.texts.is_empty() || !t.messages.iter().all(|m| m == "I can't reach that!") {
+    if !unreached(&t) {
         return t;
     }
     open_doors(engine, client);
@@ -671,7 +679,7 @@ fn murder_mystery_plays_from_the_gate_to_the_reward() {
             engine,
             &mut client,
             &["Who did you sell Poison to at the house?"],
-            300,
+            TALK,
         );
         assert_eq!(var(engine, &client, "murder_poisonproof_progress"), 1);
         tele(engine, &mut client, (home.0, home.1), home.2);
