@@ -89,6 +89,19 @@ if ($option = 3) {
 }
 if ($option = 4) {
     ~chatplayer("<p,neutral>I'd like a Kelda stout please.");
+    // A poured glass that was lost.
+    if (%forget_quest = ^forgettabletale_stout & inv_total(inv, kelda_stout) = 0) {
+        if (inv_freespace(inv) = 0) {
+            ~chatnpc("<p,neutral>I may have some for you, but you don't seem to be able to carry it.");
+            return;
+        }
+        ~chatnpc("<p,neutral>Here, I found a little left over Kelda stout, just enough for a glass. Take it.");
+        ~chatplayer("<p,neutral>Wow, for free?");
+        inv_add(inv, kelda_stout, 1);
+        ~chatnpc("<p,neutral>I don't think I'd be able to sell it to anyone.");
+        ~chatnpc("<p,neutral>So yes, go ahead.");
+        return;
+    }
     ~chatnpc("<p,neutral>Sorry, we've stopped selling those. The seeds were too hard to get.");
     ~chatplayer("<p,neutral>Any tips on finding seeds?");
     ~chatnpc("<p,neutral>Well, we don't stock them anymore, but some of our more frequent visitors may have some left.");

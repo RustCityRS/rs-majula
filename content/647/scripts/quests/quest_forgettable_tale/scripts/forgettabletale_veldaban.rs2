@@ -11,6 +11,12 @@
 if (%giantdwarf_quest ! ^forgettabletale_req_giantdwarf | %forget_quest = ^forgettabletale_complete) {
     return;
 }
+if (%forget_quest = ^forgettabletale_story) {
+    ~chatnpc("<p,neutral>How goes the search for the Red Axe?");
+    ~chatplayer("<p,neutral>I think I'm on to something! Something about a disused mine tunnel southeast of town.");
+    ~chatnpc("<p,neutral>Happy to hear that, <displayname>! Please go and check it out!");
+    return;
+}
 if (%forget_quest >= ^forgettabletale_accepted) {
     ~chatnpc_specific("Commander Veldaban", commander_veldaban_8821, "<p,neutral>How goes the search for the Red Axe?");
     ~chatplayer("<p,neutral>Haven't found them yet, sorry.");

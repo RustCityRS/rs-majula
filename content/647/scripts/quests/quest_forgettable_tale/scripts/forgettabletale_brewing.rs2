@@ -1,0 +1,372 @@
+// Forgettable Tale of a Drunken Dwarf, part 3: the Kelda patch, Rind's letter and the vat. Lines:
+// runescape.wiki, the quest's transcript (oldid 37098153); Blandebir: Transcript:Blandebir
+// (revid 36592323). Both are later than 2011. No source found: what happens on a wrong or early
+// use, weeding xp, and the spacing of the growth stages (spread evenly).
+//
+// %forget_gardener_task: 1 may use the patch, 2 carries the letter, 3 delivered, 4 rewarded,
+// 5 gave the letter up (content's own numbers).
+
+[oplocu,farming_hops_patch_keldagrim]
+if (last_useitem = bucket_supercompost | last_useitem = bucket_compost) {
+    mes("The soil in this patch is very rich - it doesn't need compost.");
+    return;
+}
+if (%forget_quest < ^forgettabletale_first_seed | %forget_quest >= ^forgettabletale_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = rake) {
+    if (%forget_farming < 3) {
+        %forget_farming = calc(%forget_farming + 1);
+        return;
+    }
+}
+if (last_useitem = kelda_hop_seed & %forget_quest = ^forgettabletale_first_seed) {
+    if (%forget_gardener_task = 0) {
+        ~chatplayer("<p,neutral>I'd better ask the gardener for permission to use this patch first.");
+        return;
+    }
+    if (%forget_farming = 3 & inv_total(inv, kelda_hop_seed) >= 4 & inv_total(inv, dibber) > 0) {
+        inv_del(inv, kelda_hop_seed, 4);
+        %forget_farming = 4;
+        %forget_hop_planted = date_minutes;
+        ~forgettabletale_set_progress(^forgettabletale_planted);
+        softtimer(forgettabletale_ferment, 50);
+        return;
+    }
+}
+~displaymessage(^dm_default);
+
+[oploc1,farming_hops_patch_keldagrim]
+if (%forget_farming ! 8) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, kelda_hops, 1);
+%forget_farming = 3;
+if (%forget_quest = ^forgettabletale_planted) {
+    ~forgettabletale_set_progress(^forgettabletale_hops);
+}
+
+// The hops and the vat run on the real clock, logged out or not.
+[proc,forgettabletale_login]
+~forgettabletale_ripen;
+if (~forgettabletale_waiting = true) {
+    softtimer(forgettabletale_ferment, 50);
+}
+
+[softtimer,forgettabletale_ferment]
+~forgettabletale_ripen;
+if (~forgettabletale_waiting = false) {
+    clearsofttimer(forgettabletale_ferment);
+}
+
+[proc,forgettabletale_waiting]()(boolean)
+if (%forget_farming >= 4 & %forget_farming < 8) {
+    return(true);
+}
+if (%brewing_vat_varbit_1 = 69 | %brewing_vat_varbit_1 = 70) {
+    return(true);
+}
+return(false);
+
+[proc,forgettabletale_ripen]
+if (%forget_farming >= 4 & %forget_farming < 8) {
+    def_int $stage = calc(4 + (date_minutes - %forget_hop_planted) / (^forgettabletale_hop_minutes / 4));
+    if ($stage >= 8) {
+        %forget_farming = 8;
+        mes("Perhaps I should take a look and see if my Kelda hops have grown...");
+    } else if ($stage > %forget_farming) {
+        %forget_farming = $stage;
+    }
+}
+if (%brewing_vat_varbit_1 = 69 | %brewing_vat_varbit_1 = 70) {
+    def_int $minutes = calc(date_minutes - %forget_vat_started);
+    if ($minutes >= ^forgettabletale_vat_minutes) {
+        %brewing_vat_varbit_1 = 71;
+        mes("Perhaps I should have a look and see if my Kelda Stout has brewed...");
+    } else if ($minutes >= calc(^forgettabletale_vat_minutes / 2)) {
+        %brewing_vat_varbit_1 = 70;
+    }
+}
+
+[opnpc1,dwarf_city_gardener_dwarf]
+if (%forget_quest < ^forgettabletale_first_seed | %forget_quest >= ^forgettabletale_stout) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%forget_gardener_task = 0 & inv_total(inv, kelda_hop_seed) < 4) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>I need some help.");
+~chatnpc("<p,neutral>Yes, <displayname>? What can a humble gardener like myself help you with?");
+if (%forget_gardener_task = 0) {
+    ~chatplayer("<p,neutral>I have four Kelda seeds here, but need some advice on growing them.");
+    ~chatnpc("<p,neutral>Marvelous, those seeds are quite scarce don't you know!");
+    ~chatnpc("<p,neutral>First of all, you must remember that these seeds only grow underground. Sunlight is harmful to them, for some strange reason.");
+    ~chatnpc("<p,neutral>There is a patch in the palace garden that you're more than welcome to use.");
+    ~chatplayer("<p,neutral>Thanks! Is there anything else I need to know?");
+    ~chatnpc("<p,neutral>Just take care of the weed in the patch and plant your seeds. They'll grow into hops very quickly, if you're lucky. Kelda seeds have a remarkably fast grow rate.");
+    ~chatnpc("<p,neutral>Also, if you need a rake, you'll find one just south of here, I left it there 5 minutes ago.");
+    %forget_gardener_task = 1;
+    ~chatplayer("<p,neutral>Thank you! Your advice is much appreciated!");
+    return;
+}
+if (%forget_gardener_task = 3) {
+    ~chatplayer("<p,neutral>I've delivered your letter to Elstan, he told me to give you his regards.");
+    ~chatnpc("<p,neutral>Wonderful, that's just wonderful! Here, have these two seeds as a reward. They may not be Kelda hop seeds, but you should be able to grow a decent amount of herbs with them.");
+    if (inv_freespace(inv) > 0 | inv_total(inv, marrentill_seed) > 0) {
+        inv_add(inv, marrentill_seed, 2);
+        %forget_gardener_task = 4;
+    }
+    return;
+}
+if (%forget_quest = ^forgettabletale_hops) {
+    @forgettabletale_rind_brewery;
+}
+if (%forget_farming = 8) {
+    @forgettabletale_rind_grown;
+}
+if (%forget_gardener_task = 1) {
+    @forgettabletale_rind_offer;
+}
+if (%forget_gardener_task = 2) {
+    @forgettabletale_rind_letter;
+}
+~chatnpc("<p,neutral>How are you getting along with growing your seeds into hops, <displayname>?");
+~chatplayer("<p,neutral>Hmm, I'm not sure... let me check the patch.");
+
+[label,forgettabletale_rind_grown]
+~chatplayer("<p,neutral>I've grown my seeds into hops, but I have no idea what to do with them. Can you turn them into stout for me please?");
+~chatnpc("<p,neutral>Haha, it doesn't quite work like that, I'm afraid!");
+~chatnpc("<p,neutral>You will have to bring your hops to a brewery.");
+~chatplayer("<p,neutral>Where's the nearest brewery then?");
+~chatnpc("<p,neutral>Oh, there's one in Keldagrim-East, upstairs in the Laughing Miner. They brew their own beer, they do.");
+~chatplayer("<p,neutral>How does it work though?");
+~chatnpc("<p,neutral>I'm sure someone there will be able to help you out, it's not my specialty, you see.");
+~chatplayer("<p,neutral>Alright, thanks a lot!");
+
+// The hops are picked: the vat says which of Rind's lines is left.
+[label,forgettabletale_rind_brewery]
+if (%brewing_vat_varbit_1 = 71 | %brewing_barrel_varbit_1 = 3) {
+    ~chatplayer("<p,neutral>I'm just so angry, my hops aren't fermenting at all. I want my Kelda stout!");
+    ~chatnpc("<p,neutral>Now now, my young human friend! Are you sure about that?");
+    ~chatnpc("<p,neutral>Perhaps you should go back to the brewery, I wouldn't be surprised if your stout has fermented by now.");
+    return;
+}
+if (%brewing_vat_varbit_1 >= 68) {
+    ~chatplayer("<p,neutral>I'm brewing my hops into Kelda stout, but it seems to be taking an awfully long time.");
+    ~chatnpc("<p,neutral>Just have patience, my young friend! Have a wander around town, see if anyone has jobs for you!");
+    return;
+}
+if (inv_total(inv, kelda_hops) > 0) {
+    @forgettabletale_rind_grown;
+}
+~chatplayer("<p,neutral>I've grown my seeds into hops, but I seem to have mislaid them.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Well, I might have some for you, but you can't carry anything more.");
+    return;
+}
+~chatnpc("<p,neutral>Ah! Fortunately I found some hops after your recent harvest. Here, I believe this belongs to you.");
+inv_add(inv, kelda_hops, 1);
+
+[label,forgettabletale_rind_offer]
+~chatplayer("<p,neutral>I think I need some more help with this whole farming business.");
+~chatnpc("<p,neutral>Just get rid of the weeds in the patch, plant your seeds and wait for the hops to grow. The miracle of nature will do the rest!");
+~chatplayer("<p,neutral>Do I have to wait here all this time then?");
+~chatnpc("<p,neutral>Yea and no. Yes, you do have to wait, but no, you don't have to stay here. You can help out people in the city, for instance, there's always someone who needs help with an urgent job.");
+~chatplayer("<p,neutral>You mean the mining companies? I did jobs for them, they're not very profitable.");
+~chatnpc("<p,neutral>No no, just people like shopkeepers and such, they're quite willing to teach you things in exchange for the jobs as well. But here, tell you what, I'll give you some seeds if you can deliver this letter to a friend in Falador.");
+~chatplayer("<p,neutral>Do I have to do that? I just want to grow my hops and get on with my quest for Veldaban.");
+~chatnpc("<p,neutral>Oh no, you don't have to do it all, I just thought you wanted something to do while you were waiting.");
+if (~p_choice2("Alright, I'll deliver that letter for you.", 1, "I'd rather just sit here and stare at this patch, thanks.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'd rather just sit here and stare at this patch, thanks.");
+    ~chatnpc("<p,neutral>Very well. THat can be quite relaxing, actually, I often do it myself.");
+    return;
+}
+~chatplayer("<p,neutral>Alright, I'll deliver that letter for you.");
+~chatnpc("<p,neutral>Happy to hear that! His name is Elstan, he lives just south of Falador.");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Oh, you don't have enough space to carry the letter. Speak to me when you do.");
+    return;
+}
+inv_add(inv, forget_gardener_letter, 1);
+%forget_gardener_task = 2;
+~chatplayer("<p,neutral>I'll be right back!");
+
+[label,forgettabletale_rind_letter]
+~chatnpc("<p,neutral>Hello again, <displayname>! Have you been able to deliver that letter yet?");
+def_int $option;
+if (inv_total(inv, forget_gardener_letter) > 0) {
+    $option = ~p_choice2("No, I haven't been to Falador yet, but I will soon.", 1, "No, I've decided not to deliver it after all.", 3);
+} else {
+    $option = ~p_choice2("No, sorry, I've lost your letter.", 2, "No, I've decided not to deliver it after all.", 3);
+}
+if ($option = 1) {
+    ~chatplayer("<p,neutral>No, I haven't been to Falador yet, but I will soon.");
+    ~chatnpc("<p,neutral>Much appreciated, <displayname>!");
+    return;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>No, sorry, I lost your letter.");
+    if (inv_freespace(inv) = 0) {
+        ~chatnpc("<p,neutral>That's not good. Fortunately I have a copy, I'll give it to you when you can carry it.");
+        return;
+    }
+    ~chatnpc("<p,neutral>That's a little clumsy, <displayname>! Here, I've got a copy, please deliver this one instead.");
+    inv_add(inv, forget_gardener_letter, 1);
+    return;
+}
+~chatplayer("<p,neutral>No, I've decided not to deliver it after all.");
+~chatnpc("<p,neutral>Oh, I'm sad to hear that.");
+%forget_gardener_task = 5;
+~chatnpc("<p,neutral>Oh well, I'll see if I can find someone else instead.");
+
+[opnpc1,elstan]
+if (%forget_gardener_task ! 2 | inv_total(inv, forget_gardener_letter) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello there. Are you Elstan?");
+~chatnpc("<p,neutral>Why yes, I am. Have I become that well known?");
+~chatplayer("<p,neutral>Well, I've got a letter here from your friend in Keldagrim.");
+~chatnpc("<p,neutral>Ah, you mean Rind? Great to hear from the little fellow again. Can I see it please?");
+~chatplayer("<p,neutral>Of course.");
+if (inv_total(inv, forget_gardener_letter) = 0) {
+    return;
+}
+inv_del(inv, forget_gardener_letter, 1);
+%forget_gardener_task = 3;
+~chatnpc("<p,neutral>Most enlightening. Please give him my regards next time you see him, I look forward to the next conference.");
+
+// The Kelda recipe on the Laughing Miner's vat. The vat has one look per ingredient, so both
+// buckets (and both malts) go in at once.
+[oplocu,loc_7494]
+if (%forget_quest < ^forgettabletale_hops | %forget_quest >= ^forgettabletale_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%brewing_vat_varbit_1 = 0 & last_useitem = bucket_water & inv_total(inv, bucket_water) >= 2) {
+    inv_del(inv, bucket_water, 2);
+    inv_add(inv, bucket_empty, 2);
+    %brewing_vat_varbit_1 = 1;
+    mes("You add some water to the vat.");
+    return;
+}
+if (%brewing_vat_varbit_1 = 1 & last_useitem = barley_malt & inv_total(inv, barley_malt) >= 2) {
+    inv_del(inv, barley_malt, 2);
+    %brewing_vat_varbit_1 = 2;
+    mes("You add some barley malt to the vat.");
+    return;
+}
+if (%brewing_vat_varbit_1 = 2 & last_useitem = kelda_hops) {
+    inv_del(inv, kelda_hops, 1);
+    %brewing_vat_varbit_1 = 68;
+    mes("You add some Kelda hops to the vat.");
+    return;
+}
+if (%brewing_vat_varbit_1 = 68 & last_useitem = ale_yeast) {
+    inv_del(inv, ale_yeast, 1);
+    inv_add(inv, pot_empty, 1);
+    %brewing_vat_varbit_1 = 69;
+    %forget_vat_started = date_minutes;
+    softtimer(forgettabletale_ferment, 50);
+    mes("You add a pot of ale yeast to the vat.");
+    mes("The contents have started to ferment.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,vat_valve_1]
+if (%brewing_vat_varbit_1 ! 71 | %brewing_barrel_varbit_1 ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%brewing_vat_varbit_1 = 0;
+%brewing_barrel_varbit_1 = 3;
+mes("You turn the valve.");
+mes("The barrel now contains 1 pint of Kelda Stout.");
+
+[oplocu,loc_7431]
+if (last_useitem ! beer_glass | %brewing_barrel_varbit_1 ! 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, beer_glass, 1);
+inv_add(inv, kelda_stout, 1);
+%brewing_barrel_varbit_1 = 0;
+mes("You pour a glass of Kelda stout.");
+mes("The barrel is now empty.");
+if (%forget_quest = ^forgettabletale_hops) {
+    ~forgettabletale_set_progress(^forgettabletale_stout);
+}
+
+[opheld1,kelda_stout]
+~chatplayer("<p,neutral>This stout seems absolutely vile and disgusting. Besides, I'm supposed to bring it to my drunken, kebab obsessed friend.");
+
+[opnpc1,blandebir]
+~chatnpc("<p,neutral>Hello. Do you need any help with brewing?");
+@forgettabletale_blandebir;
+
+[label,forgettabletale_blandebir]
+def_int $option = ~p_choice5("How do I brew ales?", 1, "How do I brew cider?", 2, "What do I do once my ale has matured?", 5, "Can you sell me any ale yeast?", 3, "Nothing, thanks!", 4);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>How do I brew ales?");
+    ~chatnpc("<p,neutral>Well first off you need to fill the vat with water - two bucketfuls should do the trick. Then you'll need to put in two handfuls of barley malt - that's roasted barley by the way.");
+    ~chatnpc("<p,neutral>After that you'll be putting your main ingredient in - this will decide which ale it is you're brewing. There should be some good guides around with recipes in.");
+    ~chatnpc("<p,neutral>Lastly you pour a pot full of ale yeast in, which'll start it off fermenting. Then all you have to do is wait for the good stuff.");
+    @forgettabletale_blandebir;
+}
+if ($option = 2) {
+    ~chatplayer("<p,neutral>How do I brew cider?");
+    ~chatnpc("<p,neutral>First you'll need some apples. You'll need to crush them using this cider-press - four apples should make a full bucket of apple-mush. Take four buckets of mush and fill up the vat.");
+    ~chatnpc("<p,neutral>After that you pour a pot full of ale yeast in, which'll start it off fermenting. Then all you have to do is wait for the good stuff.");
+    @forgettabletale_blandebir;
+}
+if ($option = 5) {
+    ~chatplayer("<p,neutral>What do I do once my ale has matured?");
+    ~chatnpc("<p,neutral>Well, once you've got a full vat of the good stuff, just turn the valve and your barrel will fill up with eight pints of whatever your chosen tipple is. Mind it's an empty barrel, though.");
+    @forgettabletale_blandebir;
+}
+if ($option = 4) {
+    ~chatplayer("<p,neutral>Nothing, thanks!");
+    return;
+}
+~chatplayer("<p,neutral>Can you sell me any ale yeast?");
+if (inv_total(inv, pot_empty) = 0) {
+    ~chatnpc("<p,neutral>I'm afraid you'll need a pot for me to put the yeast in.");
+    return;
+}
+if (inv_total(inv, coins) < 25) {
+    ~chatnpc("<p,neutral>I'm afraid you'll need 25 coins to pay me for the yeast.");
+    return;
+}
+~chatnpc("<p,neutral>I'll want 25 coins for each pot of yeast.");
+def_int $fill;
+if (inv_total(inv, pot_empty) > 1) {
+    $fill = ~p_choice3_header("Fill your pot", 1, "Fill all your pots", 2, "Ask about something else.", 3, "Fill a pot with yeast for 25 coins?");
+} else {
+    $fill = ~p_choice2_header("Fill your pot", 1, "Ask about something else.", 3, "Fill a pot with yeast for 25 coins?");
+}
+if ($fill = 3) {
+    @forgettabletale_blandebir;
+}
+def_int $pots = 1;
+if ($fill = 2) {
+    $pots = inv_total(inv, pot_empty);
+}
+while ($pots > 0 & inv_total(inv, pot_empty) > 0 & inv_total(inv, coins) >= 25) {
+    inv_del(inv, coins, 25);
+    inv_del(inv, pot_empty, 1);
+    inv_add(inv, ale_yeast, 1);
+    $pots = calc($pots - 1);
+}
+if ($fill = 2 & $pots > 0) {
+    mes("You can not afford that.");
+    ~chatnpc("<p,neutral>I'm afraid you seem to have run out of money. Can I help you with anything else?");
+}
+@forgettabletale_blandebir;

@@ -34,6 +34,70 @@ if (%forget_quest = ^forgettabletale_asked_red_axe) {
 if (%forget_quest = ^forgettabletale_first_seed) {
     @forgettabletale_dwarf_stout;
 }
+if (%forget_quest = ^forgettabletale_planted) {
+    ~chatnpc("<p,neutral>Got me my Kelda stout?");
+    ~chatplayer("<p,neutral>Not yet, but I've planted the seeds. I should have your stout soon!");
+    return;
+}
+if (%forget_quest = ^forgettabletale_hops | %forget_quest = ^forgettabletale_stout) {
+    @forgettabletale_dwarf_kelda;
+}
+if (%forget_quest = ^forgettabletale_story) {
+    ~chatnpc("<p,neutral>I don't know anyshing about the Red Kebabs.");
+    ~chatplayer("<p,neutral>But that tale you told me!");
+    ~chatnpc("<p,neutral>I don't know what you're *hic* talking 'bout.");
+}
+
+[label,forgettabletale_dwarf_kelda]
+~chatnpc("<p,neutral>I want my Kelda shtout!");
+if (inv_total(inv, kelda_stout) = 0) {
+    if (%forget_quest = ^forgettabletale_hops) {
+        ~chatplayer("<p,neutral>My hops still need fermenting, sorry.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Haven't got any on me, sorry.");
+    ~chatnpc("<p,neutral>Well hurry up! I'm dying of thirsht!");
+    return;
+}
+~chatplayer("<p,neutral>I've got some Kelda stout right here. I just brewed it in the Laughing Miner!");
+~chatnpc("<p,neutral>Now there'sh a good human, gimme that!");
+~chatplayer("<p,neutral>Are you sure? This is pretty bad stuff.");
+~chatnpc("<p,neutral>You want to hear about the Red Kebabsh or what? I mean... the Red Axe.");
+if (inv_total(inv, kelda_stout) = 0) {
+    return;
+}
+inv_del(inv, kelda_stout, 1);
+~forgettabletale_set_progress(^forgettabletale_story);
+~chatplayer("<p,neutral>Here you go then.");
+~chatnpc("<p,neutral>Ooooh, THAT'sh the good shtuff!");
+~chatnpc("<p,neutral>The Red Axe? You want to know about them, do you? Then let me tell you my tale. It is long and quite unforgettable...");
+~chatnpc("<p,neutral>A long time ago, quite a while ago, yes... I resigned from my mining company, the Magenta Accordion.");
+~chatplayer("<p,neutral>The what? The Magenta Accordion? That's not a mining company!");
+~chatnpc("<p,neutral>It is, it is! It's one of the many minor companies, not part of the Consortium.");
+~chatplayer("<p,neutral>Alright, if you say so...");
+~chatnpc("<p,neutral>Right, so I had just left my company. I'd had enough of slaving away in the mines and decided to become an explorer. Oh yes, like my cousin.");
+~chatnpc("<p,neutral>I explored this old mine, you know, just south of Keldagrim. I think it's boarded up now. Some amazing things I saw there.");
+~chatnpc("<p,neutral>First of all...");
+~forgettabletale_story_fade;
+~chatnpc("<p,neutral>...and then I nearly fell into the abyss! But I...");
+~forgettabletale_story_fade;
+~chatnpc("<p,neutral>...so I had to run for my life, but then...");
+~forgettabletale_story_fade;
+~chatnpc("<p,neutral>...pink dragons...");
+~forgettabletale_story_fade;
+~chatnpc("<p,neutral>...and I don't really remember anything after that. People think I'm a drunken fool.");
+~chatplayer("<p,neutral>That was very interesting! I'll ignore that part with the pink dragons though...");
+~chatplayer("<p,neutral>But I shall investigate that tunnel immediately! South of the cart station, just south of the carts to White Wolf mountain?");
+~chatnpc("<p,neutral>If you shay sho... I just want to smash up shome shtuff now.");
+
+// STAND-IN: the fades' length is the first cutscene's.
+[proc,forgettabletale_story_fade]
+if_close;
+if_openoverlay(fade_to_black);
+p_delay(^forgettabletale_fade_ticks);
+if_openoverlay(fade_from_black);
+p_delay(^forgettabletale_fade_ticks);
+if_openoverlay(null);
 
 [label,forgettabletale_dwarf_beer]
 ~chatnpc("<p,neutral>Did you get me shome of the good stuff yet?");

@@ -31,6 +31,8 @@ if (%life_points < 1 | %life_points > $hp_max) {
 softtimer(music_end, 1);
 ~music_unlock_automatic;
 ~thieving_stall_timers_login;
+// Forgettable Tale of a Drunken Dwarf: Kelda hops and stout still on the way.
+~forgettabletale_login;
 // random event timer
 settimer(general_macro_events, 500);
 // for logout out during a general macro event, they respawn when you log back in
