@@ -41,6 +41,8 @@ if (%rocko_quest = ^rocko_confessed) {
     inv_setslot(worn, ^wearpos_torso, rocko_prison_top, 1);
     inv_setslot(worn, ^wearpos_legs, rocko_prison_legs, 1);
     buildappearance(worn);
+    // Izzy's lockpicks are in the mattress again.
+    %rocko_izzy_matress = 1;
     ~rocko_set_progress(^rocko_back_inside);
     return;
 }
