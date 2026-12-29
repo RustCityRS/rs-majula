@@ -10,9 +10,9 @@ while ($int0 <= enum_getoutputcount(enum_2120)) {
     if_setobject(enum(int, component, enum_2117, $int0), $obj1, 1);
     if_setopbase($component2, enum(int, string, enum_2023, $int0));
     if (inv_total(inv, $obj1) > 0) {
-        if_setcolour(enum(int, component, enum_2118, $int0), 0x00ff00);
+        if_setcolour(enum(int, component, enum_2118, $int0), ^green);
     } else {
-        if_setcolour(enum(int, component, enum_2118, $int0), 0xff0000);
+        if_setcolour(enum(int, component, enum_2118, $int0), ^red);
     }
     $int0 = calc($int0 + 1);
 }

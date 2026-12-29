@@ -84,9 +84,9 @@ switch_int ($int0) {
     case 36 :
         return(~ql4_getprogress_basic(%eaglepeak_quest, 40));
     case 37 :
-        if (testbit(%elemental_workshop_bits, 20) = 1) {
+        if (testbit(%elemental_workshop_bits, 20) = ^true) {
             return(2);
-        } else if (testbit(%elemental_workshop_bits, 1) = 0) {
+        } else if (testbit(%elemental_workshop_bits, 1) = ^false) {
             return(0);
         } else {
             return(1);
@@ -247,7 +247,7 @@ switch_int ($int0) {
         if (%upass = 10) {
             return(2);
         }
-        if (testbit(%ibanmulti, 11) = 0) {
+        if (testbit(%ibanmulti, 11) = ^false) {
             return(0);
         }
         return(1);

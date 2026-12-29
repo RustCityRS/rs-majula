@@ -1,0 +1,267 @@
+// Slayer level requirements and protective gear.
+//
+// Levels: 2011 wiki, "Slayer monsters", revision 4301567 (2011-05-21).
+// https://runescape.wiki/w/Slayer_monsters?oldid=4301567
+// The monster's own Slayer masters' tasks use the same npcs. Quest bosses are
+// left to their quests. No source gives the text of the refusal, so an
+// under-level attack is refused without a message.
+
+[proc,slayer_requirement](npc $npc)(int)
+switch_npc($npc) {
+    case slayer_crawling_hand_1, slayer_crawling_hand_2, slayer_crawling_hand_3, slayer_crawling_hand_4, slayer_crawling_hand_5, slayer_crawling_hand_big_1, slayer_crawling_hand_big_2, slayer_crawling_hand_big_3, slayer_crawling_hand_big_4, slayer_crawling_hand_big_5 : return(5);
+    case swamp_cave_bug, molanisk_giant_cave_bug : return(7);
+    case cave_crawler, cave_crawler_1601, cave_crawler_1602, cave_crawler_1603, cave_crawler_7787, cave_crawler_10695, monstrous_cave_crawler : return(10);
+    case slayer_banshee_1 : return(15);
+    case swamp_cave_slime, rand_cave_slime : return(17);
+    case rockslug, rockslug_1632 : return(20);
+    case slayer_lizard_large1_green, slayer_lizard_large2_sandy, slayer_lizard_large3_sandy : return(22);
+    case slayer_cockatrice : return(25);
+    case pyrefiend, pyrefiend_1634, pyrefiend_1635, pyrefiend_1636, pyrefiend_6216, pyrefiend_8598, pyrefiend_8616, pyrefiend_10697 : return(30);
+    case mudskipper_ogre : return(32);
+    case slayer_harpiebugswarm : return(33);
+    case swamp_wallbeast_combat : return(35);
+    case slayer_killerwatt, slayer_killerwatt_ball : return(37);
+    case molanisk : return(39);
+    case basilisk, basilisk_1617, lotr_terror_dog_large, lotr_terror_dog_small : return(40);
+    case deal_fever_spiders1 : return(42);
+    case slayer_infernal_mage_1, slayer_infernal_mage_2, slayer_infernal_mage_3, slayer_infernal_mage_4, slayer_infernal_mage_5 : return(45);
+    case olaf2_brine_rats : return(47);
+    case bloodveld, bloodveld_1619, godwars_bloodveld, myq4_mutated_bloodveld, myq4_mutated_bloodveld_strong : return(50);
+    case jelly, jelly_1638, jelly_1639, jelly_1640, jelly_7459, jelly_7460, jelly_8599, jelly_8617, jelly_10699, slayer_jelly_5, slayer_jelly_6 : return(52);
+    case slayer_turoth_baby, slayer_turoth_child, slayer_turoth_mum, slayer_turoth_dad, slayer_turoth_dad2, slayer_turoth_dad3 : return(55);
+    case pog_mutated_terror_bird1, pog_mutated_terror_bird2, pog_mutated_terror_bird3, pog_mutated_terror_bird4, pog_mutated_terror_bird5, pog_mutated_terror_bird6, pog_mutated_terror_bird7, pog_mutated_terror_bird8, pog_mutated_tortoise_invulnerable, pog_mutated_tortoise_vulnerable : return(56);
+    case slayer_mutated_zygomite_adolescent, slayer_mutated_zygomite_adult : return(57);
+    case cave_horror, cave_horror_4354, cave_horror_4356, cave_horror_4357 : return(58);
+    case slayer_abberant_spectre_1, slayer_abberant_spectre_2, slayer_abberant_spectre_3, slayer_abberant_spectre_4 : return(60);
+    case godwars_spiritual_zamorak_ranger, godwars_spiritual_saradomin_ranger, spiritual_ranger_6230, spiritual_ranger_6276 : return(63);
+    case dust_devil : return(65);
+    case godwars_spiritual_zamorak_warrior, godwars_spiritual_saradomin_warrior, spiritual_warrior_6229, spiritual_warrior_6277 : return(68);
+    case kurask, kurask_1609, kurask_overlord, kurask_minion : return(70);
+    case skeletal_wyvern1, skeletal_wyvern2, skeletal_wyvern3, skeletal_wyvern4 : return(72);
+    case strykewyrm : return(73);
+    case gargoyle : return(75);
+    case strykewyrm_desert : return(77);
+    case slayer_aquanite : return(78);
+    case slayer_nechryael, nechryael_10702 : return(80);
+    case godwars_spiritual_zamorak_mage, godwars_spiritual_saradomin_mage, spiritual_mage_6231, spiritual_mage_6278 : return(83);
+    case slayer_abyssal : return(85);
+    case mourning_dark_beast : return(90);
+    case strykewyrm_ice : return(93);
+    case default : return(0);
+}
+// What protects (2011 wiki, May 2011 revisions of each monster's and item's
+// page). A Slayer helmet joins earmuffs, nose peg and face mask; masked
+// earmuffs join earmuffs and face mask.
+[proc,slayer_helmet_worn]()(boolean)
+if (inv_total(worn, smki_inv_full_slayer_helmet) > 0 | inv_total(worn, slayer_helmet_uncharged) > 0 | inv_total(worn, slayer_helmet_charged) > 0) {
+    return(true);
+}
+if (inv_total(worn, slayer_helmet_allcombats) > 0 | inv_total(worn, slayer_helmet_allcombats_uncharged) > 0 | inv_total(worn, slayer_helmet_allcombats_charged) > 0) {
+    return(true);
+}
+return(false);
+
+[proc,slayer_has_earmuffs]()(boolean)
+if (inv_total(worn, slayer_earmuffs) > 0 | inv_total(worn, smki_earmuff_mask) > 0) {
+    return(true);
+}
+return(~slayer_helmet_worn);
+
+[proc,slayer_has_facemask]()(boolean)
+if (inv_total(worn, slayer_facemask) > 0 | inv_total(worn, smki_earmuff_mask) > 0) {
+    return(true);
+}
+return(~slayer_helmet_worn);
+
+[proc,slayer_has_nosepeg]()(boolean)
+if (inv_total(worn, slayer_nosepeg) > 0) {
+    return(true);
+}
+return(~slayer_helmet_worn);
+
+// Attacks that cannot land: a dust devil "cannot be damaged" without a face
+// mask, and hits on a harpie bug swarm miss without a lit bug lantern (poison
+// still works). 2011 wiki, "Dust devil" and "Harpie Bug Swarm".
+[proc,slayer_attack_blocked]()(boolean)
+switch_npc(npc_type) {
+    case dust_devil :
+        if (~slayer_has_facemask = false) {
+            return(true);
+        }
+    case slayer_harpiebugswarm :
+        if (inv_total(worn, slayer_buglan_on) = 0) {
+            return(true);
+        }
+}
+return(false);
+
+// The checks of npc_default_attack, for an attack that replaces its swing.
+[proc,slayer_attack_ready]()(boolean)
+if (%death = ^true) {
+    npc_setmode(null);
+    return(false);
+}
+if (%npc_action_delay > map_clock) {
+    return(false);
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return(false);
+}
+if (~npc_check_notcombat_self = false) {
+    return(false);
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+return(true);
+
+// Lower a stat to `$level`, if it is above it.
+[proc,slayer_lower](stat $stat, int $level)
+if (stat($stat) > $level) {
+    stat_sub($stat, sub(stat($stat), $level), 0);
+}
+
+// STAND-IN: how far each stat falls per attack. The wiki says a quarter only
+// of the cockatrice ("1/4 of the player's" levels); banshee, basilisk and
+// spectre are "severely"/"dangerously"/"drastically" reduced, so they take the
+// same quarter. It happens on the monster's own attacks (no interval is given).
+[proc,slayer_quarter_combat_stats]
+~slayer_lower(attack, divide(stat_base(attack), 4));
+~slayer_lower(strength, divide(stat_base(strength), 4));
+~slayer_lower(defence, divide(stat_base(defence), 4));
+~slayer_lower(ranged, divide(stat_base(ranged), 4));
+~slayer_lower(magic, divide(stat_base(magic), 4));
+
+// STAND-IN: penalty hit chance, always lands (no source gives a roll).
+// STAND-IN: Protect from Melee, honoured by every penalty here but the
+// spectre's (no source for cockatrice, basilisk, killerwatt or dust devil).
+
+// Banshee without earmuffs: "damaged by your Constitution divided by 10" and
+// "Attack, Strength, Defence, Ranged, Prayer, Magic, Agility and Summoning"
+// fall. https://runescape.wiki/w/Banshee (May 2011)
+// The Summoning stat is `animallore`; `summoning` names an interface component.
+[ai_opplayer2,slayer_banshee_1] gosub(slayer_banshee_attack);
+
+[proc,slayer_banshee_attack]
+if (~slayer_has_earmuffs = true) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~slayer_quarter_combat_stats;
+~slayer_lower(prayer, divide(stat_base(prayer), 4));
+~slayer_lower(agility, divide(stat_base(agility), 4));
+~slayer_lower(animallore, divide(stat_base(animallore), 4));
+~playerhit_n_melee(true, stat_base(hitpoints), npc_param(attackrate));
+
+// Cockatrice without a mirror shield: a quarter of combat stats and agility,
+// "up to 110 life points per hit". https://runescape.wiki/w/Cockatrice
+[ai_opplayer2,slayer_cockatrice] gosub(slayer_cockatrice_attack);
+
+[proc,slayer_cockatrice_attack]
+if (inv_total(worn, slayer_mirror_shield) > 0) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~slayer_quarter_combat_stats;
+~slayer_lower(agility, divide(stat_base(agility), 4));
+~playerhit_n_melee(true, randominc(110), npc_param(attackrate));
+
+// Basilisk without a mirror shield: "constantly hit from 90 to 110 LP" and
+// stats drained. https://runescape.wiki/w/Basilisk
+// STAND-IN: basilisk maximum, 110 from the text; its infobox says 120.
+[ai_opplayer2,basilisk] gosub(slayer_basilisk_attack);
+[ai_opplayer2,basilisk_1617] gosub(slayer_basilisk_attack);
+
+[proc,slayer_basilisk_attack]
+if (inv_total(worn, slayer_mirror_shield) > 0) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~slayer_quarter_combat_stats;
+~playerhit_n_melee(true, add(90, randominc(20)), npc_param(attackrate));
+
+// Aberrant spectre without a nose peg: "hit for 160 every hit and stats
+// lowered drastically", through Protect from Magic.
+// https://runescape.wiki/w/Aberrant_spectre
+[ai_opplayer2,slayer_abberant_spectre_1] gosub(slayer_spectre_attack);
+[ai_opplayer2,slayer_abberant_spectre_2] gosub(slayer_spectre_attack);
+[ai_opplayer2,slayer_abberant_spectre_3] gosub(slayer_spectre_attack);
+[ai_opplayer2,slayer_abberant_spectre_4] gosub(slayer_spectre_attack);
+
+[proc,slayer_spectre_attack]
+if (~slayer_has_nosepeg = true) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~slayer_quarter_combat_stats;
+~slayer_lower(prayer, divide(stat_base(prayer), 4));
+~playerhit_n_melee(false, 160, npc_param(attackrate));
+
+// Dust devil without a face mask: "constant 145's", prayer and summoning
+// drained and combat stats to 0. https://runescape.wiki/w/Dust_devil
+// STAND-IN: prayer and summoning fall to 0 at once; no amount is given.
+// STAND-IN: dust devil hit, 145 from the text; another figure says 150.
+[ai_opplayer2,dust_devil] gosub(slayer_dust_devil_attack);
+
+[proc,slayer_dust_devil_attack]
+if (~slayer_has_facemask = true) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~slayer_lower(attack, 0);
+~slayer_lower(strength, 0);
+~slayer_lower(defence, 0);
+~slayer_lower(ranged, 0);
+~slayer_lower(magic, 0);
+~slayer_lower(prayer, 0);
+~slayer_lower(animallore, 0);
+~playerhit_n_melee(true, 145, npc_param(attackrate));
+
+// Fever spider without Slayer gloves: 90 (Slayer gloves page) to 110 (Fever
+// spider page) life points, again and again, unless Protect from Melee.
+// https://runescape.wiki/w/Fever_spider
+// STAND-IN: fever spider hit, the two pages disagree, so a roll of 90 to 110.
+[ai_opplayer2,deal_fever_spiders1] gosub(slayer_fever_spider_attack);
+
+[proc,slayer_fever_spider_attack]
+if (inv_total(worn, deal_slayer_gloves) > 0) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~playerhit_n_melee(true, add(90, randominc(20)), npc_param(attackrate));
+
+// Killerwatt without insulated boots: "up to 140 life points".
+// https://runescape.wiki/w/Killerwatt
+[ai_opplayer2,slayer_killerwatt] gosub(slayer_killerwatt_attack);
+[ai_opplayer2,slayer_killerwatt_ball] gosub(slayer_killerwatt_attack);
+
+[proc,slayer_killerwatt_attack]
+if (inv_total(worn, slayer_boots) > 0) {
+    gosub(npc_default_attack);
+    return;
+}
+if (~slayer_attack_ready = false) {
+    return;
+}
+~playerhit_n_melee(true, randominc(140), npc_param(attackrate));

@@ -1,4 +1,10 @@
 [opnpc1,leela_child]
+// Missing My Mummy (quests/quest_mom2): her second quest, after Prince Ali Rescue.
+if (%princequest = ^prince_complete) {
+    if (~mom2_leela_available = true) {
+        @mom2_leela;
+    }
+}
 switch_int (%princequest) {
     case ^prince_not_started, ^prince_started :
         ~chatplayer("<p,happy>What are you waiting here for?");

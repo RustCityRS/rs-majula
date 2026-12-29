@@ -2,6 +2,16 @@
 // "What would you like to ask about?" (Skillcape of Smithing / Something else.), which is not
 // ported: 289 has no skillcapes.
 [opnpc1,thurgo]
+if (~defender_thurgo_choice = true) {
+    @defender_thurgo;
+}
+// The Giant Dwarf's axe (giantdwarf_axe.rs2).
+if (~giantdwarf_thurgo_wanted = true) {
+    @giantdwarf_thurgo;
+}
+@thurgo_talk;
+
+[label,thurgo_talk]
 switch_int (%squire) {
     case ^squire_spoken_reldo : @thurgo_inquire;
     case ^squire_given_pie : @thurgo_special_sword_post_pie;

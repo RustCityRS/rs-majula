@@ -100,13 +100,16 @@ if (inv_total(inv, $key) < 1) {
 }
 inv_del(inv, $key, 1);
 if_close;
+// The player is walked through: the open gate would stand in the way.
 if (loc_find(0_42_158_37_56, olaf2_rusty_gate_puzzle) = true) {
-    loc_change(olaf2_rusty_gate_puzzle_open, ^olaf_gate_open_ticks);
+    ~open_and_close_door(olaf2_rusty_gate_puzzle_open, coordx(coord) <= coordx(loc_coord), false);
 }
 
 // The picture wall of skulls: four levers each turn two of the four skull disks.
 [oploc1,olaf2_skull_puzzle_wall]
+// Once solved, searching the wall lets the player through either way.
 if (%olaf2_gate_completed = 1) {
+    ~open_and_close_door(olaf2_skull_puzzle_wall_open, coordx(coord) >= coordx(loc_coord), false);
     return;
 }
 if_openmain(olaf2_skull_puzzle);
@@ -135,9 +138,6 @@ if (%olaf2_gate_disk_1 = ^olaf_disk_solved & %olaf2_gate_disk_2 = ^olaf_disk_sol
     %olaf2_gate_completed = 1;
     mes("Something in the wall goes 'clunk'.");
     if_close;
-    if (loc_find(0_42_158_19_35, olaf2_skull_puzzle_wall) = true) {
-        loc_change(olaf2_skull_puzzle_wall_open, 100);
-    }
     return;
 }
 %olaf2_gate_disk_1 = 0;

@@ -1,0 +1,190 @@
+// Rocking Out, part 4: Bill Teach's mark. The letter of introduction, 50 Ships Mufassah, the
+// dive off Dragontooth Island, the Karamthulhu's key, the chest's crowbar and the idol under the
+// wreck's mess.
+// Sources: the wiki's quest transcript and walkthrough; cache 786 (varbits 4794-4796, npcs
+// 7825-7827 and 7858, the locs of map squares 59_55 and 59_155).
+// No source found: the 2011 wording, any message of the key, the chest, the digging or a refused
+// dive, the tiles a climb or a swim lands on, and the weight between 27 and 28 kg.
+
+// From [opnpc1,bill_teach], once Young Ralph has named the captains.
+[label,rocko_teach_task]
+if (%rocko_teach_quest = 0) {
+    ~chatplayer("<p,neutral>I've been to see Young Ralph, and now I need your mark.");
+    ~chatnpc("<p,neutral>Okay <text_gender("lad", "lass")>, but before I can give it to ye, ye'll need t' do a little errand for me.");
+    ~chatplayer("<p,neutral>What?");
+    ~chatnpc("<p,neutral>'Tis purely symbolic. To give ye my mark, I'll need ye to do a little task. Nothing too serious, mind.");
+    ~chatplayer("<p,neutral>Okay, what do you want me to do?");
+    ~chatnpc("<p,neutral>Simple: there is a pirate in port called 50 Ships Mufassah. He's almost as bad a pirate as you.");
+    ~chatplayer("<p,neutral>Well, thanks.");
+    ~chatnpc("<p,neutral>He's got an idol called the Idol of Many Heads, which is pretty much the only piece of treasure he hasn't lost, buried someplace obvious or sold fer 'rum'. If you bring it back to me, I'll give you my mark.");
+    ~chatplayer("<p,neutral>Is that it?");
+    ~chatnpc("<p,neutral>Aye, that's all. See, nothing t' get worked up over, just a little task to satisfy tradition.");
+    ~chatplayer("<p,neutral>I suppose so.");
+    ~chatnpc("<p,neutral>While yer collectin' our marks, ye'll need this.");
+    ~chatplayer("<p,neutral>What is it?");
+    ~chatnpc("<p,neutral>'Tis a letter of introduction to Brass Hand Harry. He's a little old-fashioned and won't talk to anyone that ain't been vouched fer yet.");
+    ~rocko_give(rocko_harry_introduction);
+    %rocko_teach_quest = ^rocko_teach_errand;
+    return;
+}
+// A lost letter or mark is given again without a word: no source found for how.
+if (%rocko_harry_quest = 0 & ~obj_gettotal(rocko_harry_introduction) = 0) {
+    ~rocko_give(rocko_harry_introduction);
+}
+if (%rocko_teach_quest = ^rocko_teach_done) {
+    if (~obj_gettotal(rocko_teach_mark) = 0 & ~rocko_marks_foldered = false) {
+        ~rocko_give(rocko_teach_mark);
+    }
+    return;
+}
+if (inv_total(inv, rocko_teach_many_headed_idol) > 0) {
+    ~chatplayer("<p,neutral>I know where the Idol of Many Heads is!");
+    ~chatnpc("<p,neutral>Where?");
+    ~chatplayer("<p,neutral>Right here in my hands!");
+    ~chatnpc("<p,neutral>See, nice and simple! Here is my mark, <displayname>, and I wish ye luck with this little endeavour.");
+    ~chatplayer("<p,neutral>Thanks, Bill. I appreciate that.");
+    inv_del(inv, rocko_teach_many_headed_idol, 1);
+    inv_add(inv, rocko_teach_mark, 1);
+    %rocko_teach_quest = ^rocko_teach_done;
+    return;
+}
+if (%rocko_teach_quest = ^rocko_teach_errand) {
+    ~chatnpc("<p,neutral>How's the treasure-huntin'?");
+    ~chatplayer("<p,neutral>Not too good. I have not spoken to Mufassah yet.");
+    ~chatnpc("<p,neutral>Well he's not too hard te pin down. I hear he's moving slowly since he busted his leg.");
+    ~chatplayer("<p,neutral>Well, how am I supposed to find a pirate with a gimpy leg? That's a terrifying needle-haystack scenario.");
+    ~chatnpc("<p,neutral>He just broke it, ye lummox. He's on crutches!");
+    ~chatplayer("<p,neutral>Well, that will make it easier to track him down.");
+    ~chatnpc("<p,neutral>Fer most people, aye.");
+}
+
+[opnpc1,rocko_teach_50_ships]
+if (%rocko_teach_quest = ^rocko_teach_errand) {
+    ~chatplayer("<p,neutral>Are you 50 Ships Mufassah?");
+    ~chatnpc("<p,neutral>Look, I don't have time to get mocked by some wet-behind-the-ears-");
+    ~chatplayer("<p,neutral>I'm not here to mock you. I merely wanted to meet the man who owns the Idol of Many Heads. It's a real honour!");
+    ~chatnpc("<p,neutral>Really?");
+    ~chatplayer("<p,neutral>Yeah! I mean, you are him, aren't you?");
+    ~chatnpc("<p,neutral>Yes I am!");
+    ~chatplayer("<p,neutral>Wow! I'd love to see this idol of yours.");
+    ~chatnpc("<p,neutral>That's not really possible, you see, as only a member of my crew would be allowed to see it, anyway. Will you swear to join my crew, stranger?");
+    def_int $sworn = ~p_choice2("Yes! Where do I sign up?", 1, "No, thanks.", 2);
+    if ($sworn = 2) {
+        ~chatplayer("<p,neutral>No, thanks.");
+        return;
+    }
+    ~chatplayer("<p,neutral>Yes! Where do I sign up?");
+    ~chatnpc("<p,neutral>Oh, I'll take that as an oath. Welcome aboard!");
+    ~chatplayer("<p,neutral>Huzzah! Now, about that idol.");
+    ~chatnpc("<p,neutral>Well, I'm afraid you can't see it unless you can hold your breath for a very long time.");
+    ~chatplayer("<p,neutral>What do you mean?");
+    ~chatnpc("<p,neutral>There is a reason that nobody has ever stolen that last great treasure from me. It was on a ship I accidentally scuttled in a 'rum'-and-lobster-related accident of hilarious proportions.");
+    ~chatplayer("<p,neutral>What?");
+    ~chatnpc("<p,neutral>Well, anyway, it's still down there off the North-east coast of Dragontooth Island, still chained to a mooring post. Anyway, down to business. First, I need you to-");
+    ~chatplayer("<p,neutral>Sorry, Captain, I have to go ash my hair.");
+    ~chatnpc("<p,neutral>Awww.");
+    %rocko_teach_quest = ^rocko_teach_sworn;
+    return;
+}
+if (%rocko_teach_quest = ^rocko_teach_sworn) {
+    ~chatnpc("<p,neutral>OH, so you're back then. Well, now I need you to scrub the deck of my latest acquisition.");
+    ~chatplayer("<p,neutral>Sorry, but I can't scrub anything for you.");
+    ~chatnpc("<p,neutral>What? What kind of useless excuse do you have for this?");
+    ~chatplayer("<p,neutral>My entire family was wiped out by a bloodthirsty pack of scrubbing brush-themed bandits. I can't even look at a scrubbing brush without having terrible flashbacks. The bristles! The bristles!");
+    ~chatnpc("<p,neutral>How ignorant of me! Very well, you can work on the bilges.");
+    ~chatplayer("<p,neutral>I can't.");
+    ~chatnpc("<p,neutral>Why not?");
+    ~chatplayer("<p,neutral>My entire ADOPTED family was sucked into a bilge pump and killed.");
+    ~chatnpc("<p,neutral>What?");
+    ~chatplayer("<p,neutral>It's true! It was a very big, very lethal bilge pump.");
+    ~chatnpc("<p,neutral>I think I'm being taken for a ride here.");
+    ~chatplayer("<p,neutral>Would I lie to you?");
+    ~chatnpc("<p,neutral>I get the feeling you would.");
+    return;
+}
+if (%rocko_teach_quest = ^rocko_teach_done) {
+    ~chatnpc("<p,neutral>Oh, good! You're just in time to help swab the-");
+    ~chatplayer("<p,neutral>Sorry, I have a swab allergy.");
+    ~chatnpc("<p,neutral>Or is it a work allergy?");
+    ~chatplayer("<p,neutral>Hey! I work hard. It's not my fault you happen to keep assigning me tasks I can't complete on medical and/or emotional grounds.");
+    ~chatnpc("<p,neutral>Load the cannons!");
+    ~chatplayer("<p,neutral>I have cannonio-loadio-phobia.");
+    ~chatnpc("<p,neutral>Repair the sails!");
+    ~chatplayer("<p,neutral>I faint if I see needles.");
+    ~chatnpc("<p,neutral>Trim the rigging!");
+    ~chatplayer("<p,neutral>With my bad back?");
+    ~chatnpc("<p,neutral>Man the rudder!");
+    ~chatplayer("<p,neutral>My doctor says I can't, after the last time.");
+    ~chatnpc("<p,neutral>Arrange the mess!");
+    ~chatplayer("<p,neutral>My kitten was killed by a giant rabid mess when I was a child, you monster!");
+    ~chatnpc("<p,neutral>Stand still on deck and look attentive!");
+    ~chatplayer("<p,neutral>I have too many things to do.");
+    ~chatnpc("<p,neutral>It's a pity none of them have anything to do with being part of my crew.");
+    ~chatplayer("<p,neutral>Hey! You asked me to join and I joined. If you had a nice, easy, well-paying job I could do.");
+    ~chatnpc("<p,neutral>If you keep this up, I'm going to find the worst, the filthiest, most foul job on the ship I can think of. You'll rue the day you slacked off on 50-Ships Mufassah's watch, <displayname>.");
+    ~chatplayer("<p,neutral>I'm sure I will. I'd best tighten my laces now to prevent excess boot-trembling.");
+}
+
+// The chain off Dragontooth Island's north-east shore: helmet, apparatus and under 28 kg.
+[oploc1,rocko_dragontooth_diving_point]
+if (inv_getobj(worn, ^wearpos_hat) ! hundred_pirate_diving_helmet | inv_getobj(worn, ^wearpos_back) ! hundred_pirate_diving_backpack) {
+    return;
+}
+if (weight >= 28000) {
+    return;
+}
+// With the key, the crowbar and the idol all gone the Karamthulhu can be caught again.
+if (~obj_gettotal(rocko_teach_cabin_key) = 0 & ~obj_gettotal(rocko_teach_crowbar) = 0 & ~obj_gettotal(rocko_teach_many_headed_idol) = 0) {
+    %rocko_teach_key_karamthulhu = 0;
+}
+p_delay(0);
+p_telejump(0_59_155_19_18);
+
+[oploc1,rocko_anchor_bottom] p_delay(0); p_telejump(0_59_55_42_50);
+[oploc1,rocko_anchor_middle] p_delay(0); p_telejump(0_59_55_42_50);
+[oploc1,rocko_anchor_middle2] p_delay(0); p_telejump(0_59_55_42_50);
+
+[opnpc1,rocko_teach_multi_key_karamthulhu]
+if (%rocko_teach_quest ! ^rocko_teach_sworn | %rocko_teach_key_karamthulhu = 1 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, rocko_teach_cabin_key, 1);
+%rocko_teach_key_karamthulhu = 1;
+
+[oploc1,rocko_treasure_chest]
+if (%rocko_teach_quest ! ^rocko_teach_sworn | inv_total(inv, rocko_teach_cabin_key) = 0) {
+    return;
+}
+if (~obj_gettotal(rocko_teach_crowbar) = 0) {
+    ~rocko_give(rocko_teach_crowbar);
+}
+
+// The mess: planks (0), sand (1 to 3), the idol (4).
+[oploc1,rocko_multi_rubble]
+if (%rocko_teach_quest ! ^rocko_teach_sworn) {
+    return;
+}
+if (%rocko_teach_rubble = 4) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough space in your backpack.");
+        return;
+    }
+    inv_add(inv, rocko_teach_many_headed_idol, 1);
+    %rocko_teach_rubble = 0;
+    return;
+}
+if (inv_total(inv, rocko_teach_crowbar) = 0) {
+    return;
+}
+p_delay(0);
+%rocko_teach_rubble = calc(%rocko_teach_rubble + 1);
+
+// The wreck's ladder and stairs.
+[oploc1,brain_boat_loc_ladder_bottom] ~climb_ladder(movecoord(coord, 0, 1, 0), true);
+[oploc1,brain_boat_loc_ladder_top] ~climb_ladder(movecoord(coord, 0, -1, 0), false);
+[oploc1,brain_boat_upperfloor_stairs_side_02] p_delay(0); p_telejump(movecoord(loc_coord, -2, 1, 1));
+[oploc1,brain_boat_upperfloor_stairs_side_02_mirror] p_delay(0); p_telejump(movecoord(loc_coord, -2, 1, -1));
+[oploc1,brain_boat_upperfloor_stairs_mid_02] p_delay(0); p_telejump(movecoord(loc_coord, -2, 1, 0));
+[oploc1,brain_boat_stairs_down] p_delay(0); p_telejump(movecoord(loc_coord, 2, -1, 0));
+[oploc1,brain_boat_stairs_down_side] p_delay(0); p_telejump(movecoord(loc_coord, 2, -1, 1));
+[oploc1,brain_boat_stairs_down_side_mirror] p_delay(0); p_telejump(movecoord(loc_coord, 2, -1, -1));

@@ -21,7 +21,7 @@ const MAX_ARRAY_SIZE: i32 = 5000;
 /// # Opcodes Registered
 ///
 /// Key opcodes include:
-/// - **Constants:** `PUSH_CONSTANT_INT`, `PUSH_CONSTANT_STRING`
+/// - **Constants:** `PUSH_CONSTANT_INT`, `PUSH_CONSTANT_INT_PAIR`, `PUSH_CONSTANT_STRING`
 /// - **NPC variables:** `PUSH_VARN`, `POP_VARN`
 /// - **Shared variables:** `PUSH_VARS`, `POP_VARS`
 /// - **Controller variables (647):** `PUSH_VARCON`, `POP_VARCON`, on the active controller
@@ -31,7 +31,7 @@ const MAX_ARRAY_SIZE: i32 = 5000;
 ///   `BRANCH_GREATER_THAN`, `BRANCH_LESS_THAN_OR_EQUALS`, `BRANCH_GREATER_THAN_OR_EQUALS`
 /// - **Flow control:** `RETURN`, `GOSUB`, `JUMP`, `SWITCH`,
 ///   `GOSUB_WITH_PARAMS`, `JUMP_WITH_PARAMS`
-/// - **Locals:** `PUSH_INT_LOCAL`, `POP_INT_LOCAL`, `PUSH_STRING_LOCAL`, `POP_STRING_LOCAL`
+/// - **Locals:** `PUSH_INT_LOCAL`, `POP_INT_LOCAL`, `SET_INT_LOCAL`, `PUSH_STRING_LOCAL`, `POP_STRING_LOCAL`
 /// - **Stack housekeeping:** `POP_INT_DISCARD`, `POP_STRING_DISCARD`, `JOIN_STRING`
 /// - **Arrays:** `DEFINE_ARRAY`, `PUSH_ARRAY_INT`, `POP_ARRAY_INT`
 ///
@@ -288,6 +288,8 @@ where
         // 10
         m.insert(BRANCH_GREATER_THAN, |s, _| branch_if(s, |a, b| a > b));
 
+        register_pairs(&mut m);
+
         // 21
         none!(m, RETURN => |s| {
             if s.gosub_frame_stack.is_empty() {
@@ -392,12 +394,46 @@ where
     }
 }
 
-/// Pops two integers from the script stack and conditionally advances the
-/// program counter by the current operand if `pred(a, b)` returns `true`.
-///
-/// This is the shared implementation behind all conditional branch opcodes
-/// (`BRANCH_NOT`, `BRANCH_EQUALS`, `BRANCH_LESS_THAN`, `BRANCH_GREATER_THAN`,
-/// `BRANCH_LESS_THAN_OR_EQUALS`, `BRANCH_GREATER_THAN_OR_EQUALS`).
+pub fn register_pairs<K: HostKind>(m: &mut OpsRegistry<K>) {
+    none!(m, PUSH_CONSTANT_INT_PAIR => |s| {
+        let [first, second] = s.pair_operand();
+        s.push_int(first);
+        s.push_int(second);
+    });
+
+    none!(m, SET_INT_LOCAL => |s| {
+        let [value, local] = s.pair_operand();
+        s.int_locals[s.int_base + local as usize] = value;
+    });
+
+    m.insert(BRANCH_NOT_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a != b)
+    });
+    m.insert(BRANCH_EQUALS_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a == b)
+    });
+    m.insert(BRANCH_LESS_THAN_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a < b)
+    });
+    m.insert(BRANCH_GREATER_THAN_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a > b)
+    });
+    m.insert(BRANCH_LESS_THAN_OR_EQUALS_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a <= b)
+    });
+    m.insert(BRANCH_GREATER_THAN_OR_EQUALS_CONSTANT, |s, _| {
+        branch_constant(s, |a, b| a >= b)
+    });
+}
+
+fn branch_constant(s: &mut ScriptState, pred: fn(i32, i32) -> bool) -> Result<()> {
+    let [constant, offset] = s.pair_operand();
+    if pred(s.pop_int(), constant) {
+        s.pc += offset;
+    }
+    Ok(())
+}
+
 fn branch_if(s: &mut ScriptState, pred: fn(i32, i32) -> bool) -> Result<()> {
     let b = s.pop_int();
     let a = s.pop_int();
@@ -457,6 +493,7 @@ fn array_element(s: &mut ScriptState, id: i32, index: i32) -> Result<&mut i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::vm::{self, MAX_INSTRUCTIONS};
     use rs_pack::cache::script::ScriptProvider;
     use runec::project::{Options, Project, Target};
     use runec::sources::Scope;
@@ -465,9 +502,9 @@ mod tests {
     use runec::writer::encode_bundle;
     use std::sync::Arc;
 
-    fn compile_arrays(body: &str) -> ScriptState {
+    fn compile_script(body: &str) -> ScriptState {
         let mut project = Project::new(Target::Rune, SymbolRegistry::new(), Options::default());
-        project.open("arrays.rs2", Scope::Rune, 1, format!("[proc,test]\n{body}"));
+        project.open("test.rs2", Scope::Rune, 1, format!("[proc,test]\n{body}"));
         let result = project.compile();
         assert!(
             !result.analysis.diagnostics.has_errors(),
@@ -479,29 +516,83 @@ mod tests {
         ScriptState::init(Arc::clone(scripts.get_by_id(0).unwrap()), None, None, None)
     }
 
-    fn run_arrays(s: &mut ScriptState) -> Result<()> {
-        loop {
-            s.pc += 1;
-            match s.script.opcodes[s.pc as usize] {
-                PUSH_CONSTANT_INT => s.push_int(s.int_operand()),
-                DEFINE_ARRAY => define_array(s)?,
-                PUSH_ARRAY_INT => push_array_int(s)?,
-                POP_ARRAY_INT => pop_array_int(s)?,
-                RETURN => return Ok(()),
-                opcode => panic!("Unexpected opcode: {opcode}"),
+    struct NoHost;
+
+    impl HostKind for NoHost {
+        type Host<'a> = ();
+    }
+
+    fn run_script(s: &mut ScriptState) -> Result<()> {
+        let mut ops = OpsRegistry::<NoHost>::new();
+        register_pairs(&mut ops);
+        none!(ops, PUSH_CONSTANT_INT => |s| { s.push_int(s.int_operand()); });
+        ops.insert(DEFINE_ARRAY, |s, _| define_array(s));
+        ops.insert(PUSH_ARRAY_INT, |s, _| push_array_int(s));
+        ops.insert(POP_ARRAY_INT, |s, _| pop_array_int(s));
+        none!(ops, RETURN => |s| { s.execution = ExecutionState::Finished; });
+        vm::run(s, &ops, &mut ())
+    }
+
+    #[test]
+    fn paired_instructions_keep_stack_order_frame_locals_and_cost() {
+        let mut s = compile_script("");
+        let script = Arc::get_mut(&mut s.script).unwrap();
+        script.opcodes = Box::new([
+            PUSH_CONSTANT_INT_PAIR,
+            BRANCH_NOT_CONSTANT,
+            SET_INT_LOCAL,
+            RETURN,
+        ]);
+        script.int_operands = Box::new([0, 1, 2, 0]);
+        script.pairs = Box::new([[42, 0], [0, 1], [-7, 0]]);
+        s.int_base = 1;
+        for (opcode, taken) in [
+            (BRANCH_NOT_CONSTANT, [true, false, true]),
+            (BRANCH_EQUALS_CONSTANT, [false, true, false]),
+            (BRANCH_LESS_THAN_CONSTANT, [true, false, false]),
+            (BRANCH_GREATER_THAN_CONSTANT, [false, false, true]),
+            (BRANCH_LESS_THAN_OR_EQUALS_CONSTANT, [true, true, false]),
+            (BRANCH_GREATER_THAN_OR_EQUALS_CONSTANT, [false, true, true]),
+        ] {
+            for (value, taken) in [-1, 0, 1].into_iter().zip(taken) {
+                let script = Arc::get_mut(&mut s.script).unwrap();
+                script.opcodes[1] = opcode;
+                script.pairs[0][1] = value;
+                s.pc = -1;
+                s.opcount = 0;
+                s.int_locals = vec![99, 0];
+                run_script(&mut s).unwrap();
+                assert_eq!(s.int_locals, [99, if taken { 0 } else { -7 }]);
+                assert_eq!(s.opcount, if taken { 5 } else { 7 });
+                assert_eq!(s.isp, 1);
+                assert_eq!(s.pop_int(), 42);
             }
         }
     }
 
     #[test]
+    fn paired_store_requires_two_instructions_before_it_runs() {
+        let mut s = compile_script("def_int $value = 42;");
+        assert_eq!(s.script.opcodes[0], SET_INT_LOCAL);
+        s.opcount = MAX_INSTRUCTIONS - 1;
+        assert!(matches!(run_script(&mut s), Err(ScriptError::Runtime(_))));
+        assert_eq!(s.int_locals, [0]);
+        s.pc = -1;
+        s.opcount = MAX_INSTRUCTIONS - 3;
+        run_script(&mut s).unwrap();
+        assert_eq!(s.int_locals, [42]);
+        assert_eq!(s.opcount, MAX_INSTRUCTIONS);
+    }
+
+    #[test]
     fn arrays_execute_compiled_definitions_reads_and_writes() {
-        let mut s = compile_arrays(
+        let mut s = compile_script(
             "def_int $ints(3); def_obj $objs(2); def_boolean $bools(1);\n\
              def_coord $coords(1); def_component $components(5000);\n\
              $ints(2) = 42; $ints(0) = $ints(2); $objs(1) = null;\n\
              $components(4999) = $components(0);",
         );
-        run_arrays(&mut s).unwrap();
+        run_script(&mut s).unwrap();
         assert_eq!(s.arrays[0], [42, 0, 42]);
         assert_eq!(s.arrays[1], [-1, -1]);
         assert_eq!(s.arrays[2], [-1]);
@@ -509,8 +600,8 @@ mod tests {
         assert_eq!(s.arrays[4], vec![-1; 5000]);
         assert_eq!((s.isp, s.ssp), (0, 0));
 
-        let mut s = compile_arrays("def_int $intarray4(1); $intarray4(0) = 5;");
-        run_arrays(&mut s).unwrap();
+        let mut s = compile_script("def_int $intarray4(1); $intarray4(0) = 5;");
+        run_script(&mut s).unwrap();
         assert!(s.arrays[..4].iter().all(Vec::is_empty));
         assert_eq!(s.arrays[4], [5]);
     }
@@ -522,11 +613,11 @@ mod tests {
             if ty.base_type() != BaseVarType::Integer {
                 continue;
             }
-            let mut s = compile_arrays(&format!(
+            let mut s = compile_script(&format!(
                 "def_{} $items(2); $items(1) = $items(0);",
                 ty.name(),
             ));
-            run_arrays(&mut s).unwrap();
+            run_script(&mut s).unwrap();
             let default = if kind == 'i' { 0 } else { -1 };
             assert_eq!(s.arrays[0], [default; 2], "{}", ty.name());
             assert_eq!((s.isp, s.ssp), (0, 0), "{}", ty.name());
@@ -535,11 +626,11 @@ mod tests {
 
     #[test]
     fn arrays_reinitialize_values_and_enforce_runtime_bounds() {
-        let mut s = compile_arrays("def_int $items(3); $items(1) = 42; def_int $items(2);");
-        run_arrays(&mut s).unwrap();
+        let mut s = compile_script("def_int $items(3); $items(1) = 42; def_int $items(2);");
+        run_script(&mut s).unwrap();
         assert_eq!(s.arrays[0], [0, 0]);
-        let mut s = compile_arrays("def_int $items(0);");
-        run_arrays(&mut s).unwrap();
+        let mut s = compile_script("def_int $items(0);");
+        run_script(&mut s).unwrap();
         assert!(s.arrays[0].is_empty());
 
         for body in [
@@ -553,11 +644,11 @@ mod tests {
             "def_int $items(2); def_int $items(1); $items(1) = 1;",
             "def_int $items(); $items(0) = 1;",
         ] {
-            let mut s = compile_arrays(body);
-            assert!(run_arrays(&mut s).is_err(), "{body}");
+            let mut s = compile_script(body);
+            assert!(run_script(&mut s).is_err(), "{body}");
         }
 
-        let mut s = compile_arrays("def_int $items(1);");
+        let mut s = compile_script("def_int $items(1);");
         for id in [-1, 5, i32::MAX] {
             assert!(array_element(&mut s, id, 0).is_err());
             let mut script = Arc::try_unwrap(s.script).unwrap();

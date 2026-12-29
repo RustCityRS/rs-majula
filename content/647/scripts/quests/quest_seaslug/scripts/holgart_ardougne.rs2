@@ -1,5 +1,8 @@
 // Holgart at Witchaven (289's areas/area_ardougne_east/scripts/holgart_ardougne.rs2).
 [opnpc1,holgartland]
+if (%slug2_main >= ^slug2_asked_people & %slug2_main < ^slug2_complete) {
+    @slug2_holgart_talk;
+}
 switch_int (%seaslugquest) {
     case ^seaslug_not_started : @holgart_prequest;
     case ^seaslug_started : @holgart_wantboat;

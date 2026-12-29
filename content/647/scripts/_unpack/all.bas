@@ -6368,7 +6368,7 @@ readyanim=seq_7893,seq_7899
 
 // 1303
 [bas_1303]
-runanim=seq_1502
+runanim=wings_summon
 hillrotate=64,16
 readyanim=seq_7793,seq_7792
 
@@ -6500,7 +6500,7 @@ readyanim=seq_8204,seq_8207
 
 // 1328
 [bas_1328]
-runanim=seq_1501
+runanim=wings_launch
 hillrotate=64,32
 readyanim=seq_8155,seq_8158
 

@@ -3,6 +3,11 @@ pub mod hit;
 pub mod npc;
 pub mod player;
 
+/// 592 reads the whole byte as rotation. From 647, label 15 in bits 3–6
+/// leaves the effect unattached to a model point.
+#[cfg(since_592)]
+const SPOTANIM_FLAGS: u8 = if cfg!(since_647) { 15 << 3 } else { 0 };
+
 /// A full health bar.
 #[cfg(since_530)]
 const FULL: u32 = 255;

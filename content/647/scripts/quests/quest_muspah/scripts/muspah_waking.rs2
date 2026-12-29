@@ -1,0 +1,409 @@
+// The Tale of the Muspah, part 4, "Waking the Beast": Erjolf's bridge, the sapphires, the creature
+// waking as Jhallan, and the sapphire rocks. Sources: TC = the current OSRS wiki's transcript (the
+// only one that has this part's lines); W = the 2011 wiki's quest page; C = cache 786.
+// No source found: any chathead expression; the boring and enchanting animations, sounds and
+// effects; Erjolf's walk over the bridge and away (he only appears on the island and goes); the
+// transformation's animation.
+
+// TC: "Waking the Beast".
+[label,muspah_erjolf_report]
+~chatnpc("<p,neutral>You're back! What did the natural historian say about the creature?");
+~chatplayer("<p,neutral>It was most curious. The natural historian said the creature was a myth, and couldn't really exist.");
+~chatnpc("<p,neutral>Of course it exists, it's right here! What else did you find out?");
+~chatplayer("<p,neutral>I met Ali the Wise in the desert. He told me even more...");
+~fade_out;
+~mesbox("You repeat to Erjolf everything that Ali the Wise told you.");
+~fade_in;
+~chatnpc("<p,neutral>By the gods! So what we have here is a mythical creature? With a trophy from that I'll pass my Trials, for sure.");
+~chatplayer("<p,neutral>Doesn't it bother you? Not knowing how it came to be here, I mean.");
+~chatnpc("<p,neutral>Oh, it'll be something to do with those powerful mages you mentioned. Don't worry about that, I don't!");
+~chatplayer("<p,neutral>Err...if you're sure.");
+~chatnpc("<p,neutral>Now, you said Ali told you how to thaw the creature? I've managed to build a small bridge out to it.");
+~chatplayer("<p,neutral>Yes. I can bore gemstones in to the ice and then enchant them.");
+~chatnpc("<p,neutral>Hmmm...I'm not much of a magic user, so I can't help you there. Looks like another job for you. Hop to it!");
+~chatplayer("<p,neutral>Ha! You're becoming quite bossy, aren't you?");
+~chatnpc("<p,neutral>Yes, I'm practising in case I become the Chieftain one day.");
+~muspah_set_progress(^muspah_bridge_built);
+// No source found: when the player is moved to the cave's second copy; it is done here.
+if (coordx(coord) < ^muspah_bridge_cave_west) {
+    p_teleport(movecoord(coord, 64, 0, 0));
+}
+~muspah_add_ice_block;
+
+// TC: "Talking to Erjolf after boring the sapphires into the ice block". No source found: his line
+// before they are bored; this one stands.
+[label,muspah_erjolf_thawing]
+~chatnpc("<p,neutral>How are you getting on with thawing out the creature?");
+~chatplayer("<p,neutral>I'm still working on it.");
+~chatnpc("<p,neutral>Good stuff. Please hurry, though, there's a bitter chill in here.");
+
+// TC: "Talking to Erjolf after he flees".
+[label,muspah_erjolf_fled]
+if (%mah1_quest < ^muspah_awake) {
+    ~muspah_set_progress(^muspah_awake);
+}
+~chatplayer("<p,neutral>What are you doing out here?");
+~chatnpc("<p,neutral>Is it gone yet? The monster? Only...");
+~chatplayer("<p,neutral>What?");
+~chatnpc("<p,neutral>I really need a trophy from it to help me pass my trials.");
+~chatplayer("<p,neutral>I'll see what I can do.");
+
+// 2011's: C: loc mah1_pier_raft_top, "Cross".
+[oploc1,mah1_pier_raft_top_south]
+if (%mah1_quest < ^muspah_bridge_built) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+p_teleport(^muspah_bridge_north);
+~muspah_add_ice_block;
+
+[oploc1,mah1_pier_raft_top_north]
+if (%mah1_quest < ^muspah_bridge_built) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+p_teleport(^muspah_bridge_south);
+// The waking was broken off after the ice was gone.
+if (%mah1_quest >= ^muspah_melted & %mah1_quest < ^muspah_awake) {
+    ~muspah_set_progress(^muspah_awake);
+}
+
+// 2011's: C: locs mah1_frozen_creature_bore and _enchant. No source found: where the block is put,
+// and whether 2011 gave each player their own cave; the block is shared.
+[proc,muspah_add_ice_block]
+if (%mah1_quest >= ^muspah_melted) {
+    return;
+}
+if (loc_find(^muspah_ice_block, mah1_frozen_creature_bore) = false) {
+    if (loc_find(^muspah_ice_block, mah1_frozen_creature_enchant) = false) {
+        loc_add(^muspah_ice_block, mah1_frozen_creature_bore, 0, centrepiece_straight, 6000);
+    }
+}
+
+[oploc1,mah1_frozen_creature_bore]
+@muspah_ice_block_use;
+
+[oploc1,mah1_frozen_creature_enchant]
+@muspah_ice_block_use;
+
+[label,muspah_ice_block_use]
+if (%mah1_quest < ^muspah_bridge_built | %mah1_quest >= ^muspah_melted) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+if (testbit(%mah1_perm2, ^muspah_bored_bit) = false) {
+    // TC.
+    if (inv_total(inv, sapphire) < 4) {
+        ~mesbox("You need four cut sapphires before you can bore in to the ice.");
+        return;
+    }
+    if (inv_total(inv, knife) < 1) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, sapphire, 4);
+    %mah1_perm2 = setbit(%mah1_perm2, ^muspah_bored_bit);
+    loc_change(mah1_frozen_creature_enchant, 6000);
+    return;
+}
+// W: the runes of an Enchant Sapphire cast for each gem, or that spell's tablets. No source found:
+// a staff standing in for the water runes, the cast's experience and its animation; none is given.
+if (inv_total(inv, waterrune) >= 4 & inv_total(inv, cosmicrune) >= 4) {
+    inv_del(inv, waterrune, 4);
+    inv_del(inv, cosmicrune, 4);
+} else if (inv_total(inv, poh_tablet_enchantsapphire) >= 4) {
+    inv_del(inv, poh_tablet_enchantsapphire, 4);
+} else {
+    ~mesbox("To enchant the jewels in the ice you need 4 water runes and 4 cosmic runes.");
+    return;
+}
+%mah1_perm2 = clearbit(%mah1_perm2, ^muspah_bored_bit);
+~muspah_set_progress(^muspah_melted);
+loc_del(100);
+// TC: "Upon melting the ice".
+npc_add(^muspah_bridge_north, mah1_erjolf, 30);
+~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>You've done it! You've really done it! Thank you so much! Wait there, I'm coming across to you.");
+~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Finally I can get my trophy! Just think of the respect I'll get now!");
+~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>It's...it's alive!");
+~muspah_set_progress(^muspah_awake);
+~chatnpc_specific("Erjolf", mah1_erjolf, "<p,neutral>Er...I think it's time for my dinner. I really should go.");
+~chatplayer("<p,neutral>Wait, come back! What about your trophy?");
+~chatplayer("<p,neutral>He's young; I suppose I should have expected him to run at the first sign of trouble.");
+
+[proc,muspah_ali_who]
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc("<p,neutral>They call me Ali the Wise, and I explore the desert in my eternal quest for knowledge.");
+~chatplayer("<p,neutral>And this statue is knowledge?");
+~chatnpc("<p,neutral>Indeed, from my cursory glance I can see that it is incredibly old...");
+~chatnpc("<p,neutral>Perhaps it can tell us something about the beings who created the statue.");
+
+[proc,muspah_ali_plans]
+~chatplayer("<p,neutral>What will you do now?");
+~chatnpc("<p,neutral>I will continue to study and sketch the statue for a while, before returning to Nardah to archive my findings. Then I shall be off out in to the desert again to find out what other treasures it holds.");
+~chatplayer("<p,neutral>Is that how you spend all your time? Wandering the desert?");
+~chatnpc("<p,neutral>Yes, although I have my den in Nardah, I am not there often. I usually only return there to store artefacts I find and to write up my notes.");
+~chatplayer("<p,neutral>Perhaps I'll see you in Nardah one day, then.");
+~chatnpc("<p,neutral>Indeed. If I am not here when you return then you'll find me waiting in Nardah, eager to hear about your adventure. And now, if you'll excuse me, I shall record this magnificent find before another sand storm conceals it again.");
+
+// TC: "Talking to Ali the Wise after waking the Muspah".
+[label,muspah_ali_after_waking]
+while (true) {
+    def_int $option = ~p_choice4("Who are you?", 1, "What will you do now?", 2, "I cleared the ice from around the Muspah!", 3, "Never mind.", 4);
+    if ($option = 1) {
+        ~muspah_ali_who;
+    } else if ($option = 2) {
+        ~muspah_ali_plans;
+    } else if ($option = 3) {
+        ~chatplayer("<p,neutral>I cleared the ice from around the Muspah!");
+        ~chatplayer("<p,neutral>I enchanted sapphires around it, just like you said.");
+        ~chatnpc("<p,neutral>I'm glad to see my advice helped you.");
+        ~chatplayer("<p,neutral>And yet...it's the oddest thing: it's alive!");
+        ~chatnpc("<p,neutral>I did not confide in you earlier, adventurer, but I did perhaps wonder if that would be the case.");
+        ~chatnpc("<p,neutral>It sounded rather like some form of protective magic was at work, causing the creature to hibernate, protecting it within the ice.");
+        ~chatplayer("<p,neutral>Thanks for the warning, I don't think!");
+        ~chatnpc("<p,neutral>Do not fret, such hibernation leaves the subject in a weakened state. I would have advised you if I believed you to be in any danger.");
+        ~chatnpc("<p,neutral>Besides, you're an adventurer, you should love danger - it's what you people do!");
+        ~chatplayer("<p,neutral>Yes, I suppose I would have woken the Muspah even if you told me it was far too dangerous to try.");
+        ~chatnpc("<p,neutral>I advise you to make the most of this opportunity. You should try to communicate with the Muspah to see what you can learn.");
+        ~chatplayer("<p,neutral>Okay, I'll go and speak to the Muspah.");
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}
+
+// TC: "Not as He Seems". 2011's: C: npcs 'Muspah' (mah1_nightmare_creature) and 'Jhallan'. No
+// source found: whether others saw the creature change.
+[opnpc1,mah1_nightmare_creature_multi]
+if (%mah1_quest >= ^muspah_canoe_told & %mah1_quest < ^muspah_beneath) {
+    @muspah_jhallan_later;
+}
+if (%mah1_quest < ^muspah_awake | %mah1_quest > ^muspah_needs_help) {
+    return;
+}
+if (%mah1_quest = ^muspah_awake) {
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>Rrarggh... My head!");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>I feel terrible, so confused...");
+    ~chatplayer("<p,neutral>You... you can talk!");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>Rrarggh!");
+    ~chatplayer("<p,neutral>(Perhaps if I edge slowly out of the cave...)");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>You there!");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>What is the meaning of this? Why do I feel like I have too many arms?");
+    ~chatplayer("<p,neutral>Oh, hello there. Er...you have got quite a few arms. I should know, I counted them.");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>Speak clearly, you trembling fool! I don't understand. Where am I?");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>What am I?");
+    ~chatplayer("<p,neutral>Now I can answer those questions, at least.");
+    ~chatplayer("<p,neutral>You're somewhere near Trollweiss Mountain, where you were found sleeping in a block of ice.");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>Hmmm....that doesn't remind me of anything. Carry on.");
+    ~chatplayer("<p,neutral>As for what kind of creature you are, I had to get some expert help on that.");
+    ~chatplayer("<p,neutral>And the expert says that you're a Muspah.");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>I'm a Muspah? But...");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>But how did I...");
+    ~chatnpc_specific("Muspah", mah1_nightmare_creature, "<p,neutral>Of course! Now I recall it all!");
+    ~chatplayer("<p,neutral>Er...good?");
+    npc_changetype(jhallan, 200);
+    ~muspah_set_progress(^muspah_jhallan);
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Do you see, human? Does your mind race to comprehend what I have become?");
+    ~chatplayer("<p,neutral>Er...");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Know, then, the majesty of Jhallan, before whom you are but a speck.");
+    ~chatplayer("<p,neutral>Your...head...what are you?");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Begone, human, I have plans to make.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I do not need your bleating to distract me.");
+    ~chatplayer("<p,neutral>Okay, don't worry, I'm going.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Hmmm...beneath me my legs buckle so.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Have I lost so much strength through my slumbering years?");
+    ~chatplayer("<p,neutral>Feeling weak, eh? Well, whether you're strong or not, it costs nothing to show a little gratitude.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Do you still plague me with your feeble mind?");
+}
+@muspah_jhallan_talk;
+
+[opnpc1,jhallan]
+if (%mah1_quest > ^muspah_needs_help & %mah1_quest < ^muspah_complete) {
+    @muspah_jhallan_later;
+}
+if (%mah1_quest < ^muspah_jhallan | %mah1_quest > ^muspah_needs_help) {
+    return;
+}
+@muspah_jhallan_talk;
+
+[label,muspah_jhallan_talk]
+def_int $first = ~p_choice3("I only wanted to help!", 1, "Fine! You're on your own!", 2, "Never mind.", 3);
+if ($first = 2) {
+    ~chatplayer("<p,neutral>Fine! You're on your own!");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes, and I rather prefer things that way.");
+    return;
+}
+if ($first = 3) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,neutral>I only wanted to help!");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Help, eh? Now, let me think...");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I suppose in this weakened state I could use a drudge such as this.");
+~chatplayer("<p,neutral>Hey!");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Oh! Did I say that aloud? Forgive me, I am tired. I was merely admiring your patience, adventurer. I apologise for my ill manners - I was rather startled, you see.");
+def_int $sorry = ~p_choice2("That's okay.", 1, "It'll take more than that to make amends.", 2);
+if ($sorry = 2) {
+    ~chatplayer("<p,neutral>It'll take more than that to make amends.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I understand your rage. I regret I have nothing to offer you as recompense.");
+    ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Perhaps you could wait until you've calmed down, then speak to me again?");
+    ~chatplayer("<p,neutral>We'll see.");
+    return;
+}
+~chatplayer("<p,neutral>That's okay.");
+~chatplayer("<p,neutral>I guess some people just find it difficult to wake up.");
+while (true) {
+    def_int $ask = ~p_choice4("What happened? You were a strange creature before...", 1, "You look a bit...unusual.", 2, "What were you doing in the ice?", 3, "Never mind.", 4);
+    if ($ask = 1) {
+        ~muspah_jhallan_happened;
+    } else if ($ask = 2) {
+        ~muspah_jhallan_unusual;
+    } else if ($ask = 3) {
+        ~muspah_jhallan_ice;
+        def_int $ritual = ~p_choice3("Tell me about the rejuvenation ritual.", 1, "Never mind.", 2, "Talk about something else.", 3);
+        if ($ritual = 2) {
+            ~chatplayer("<p,neutral>Never mind.");
+            return;
+        }
+        if ($ritual = 1) {
+            @muspah_jhallan_ritual;
+        }
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}
+
+[proc,muspah_jhallan_happened]
+~chatplayer("<p,neutral>What happened? You were a strange creature before...");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes, I was also taken by surprise by that, if you recall. During my slumber, I must have dreamt of the Muspah: an horrific creature from my people's imagination.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>It is a mythical being from our folk tales.");
+~chatplayer("<p,neutral>And when you started to dream about it you changed into it?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes. My race is highly skilled at taking on the shape of other beings. It is incredibly strenuous to achieve, though; I weep when I think about how much of my power the transformation must have consumed.");
+
+[proc,muspah_jhallan_unusual]
+~chatplayer("<p,neutral>You look a bit...unusual.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>This is what we Mahjarrat become in the long, tired years leading up to our rejuvenation.");
+~chatplayer("<p,neutral>Rejuvenation?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes, for years I have been waiting in the ice, growing ever weaker, waiting to be filled with power once more.");
+
+[proc,muspah_jhallan_ice]
+~chatplayer("<p,neutral>What were you doing in the ice?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I was hibernating, a most difficult feat.");
+~chatplayer("<p,neutral>But why?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>It is to do with our ritual of rejuvenation.");
+
+[label,muspah_jhallan_ritual]
+~chatplayer("<p,neutral>Tell me about the rejuvenation ritual.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Ah, the ritual that brings energy anew to us Mahjarrat. Such a shame that one of our kind must be sacrificed, but it is a small price to pay really.");
+~chatplayer("<p,neutral>You mean to say that the Mahjarrat kill each other?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Oh, it's nothing as uncivilised as slaughter. We do battle, although I fear my enemies plot and scheme against me.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>This is why I could not take part in the ritual. I am too weak to fend off my foes. And, so, I concealed myself under the ritual site, that I may be rejuvenated without fear.");
+~chatplayer("<p,neutral>Ah! So, you've been hiding in the ice!");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>How long have you been in this realm, human? I have been here many years. I stopped counting after a few thousand.");
+~chatplayer("<p,neutral>You've been alive for thousands of years?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Yes. And, in that time, can you imagine the destruction I have seen?");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>There was a time when what you call the Wilderness was a paradise blessed by the gods.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>There was a time when this whole world was at war. I have seen Zamorak stride across the battlefield, a storm of hate and wrath and fire.");
+~chatplayer("<p,neutral>I...I had no idea. You must have seen so much.");
+~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Indeed, and what I have seen has tempered me somewhat. I am weary of battle now.");
+while (true) {
+    def_int $next = ~p_choice5("So what do you need now?", 1, "What happened? You were a strange creature before...", 2, "You look a bit...unusual.", 3, "What were you doing in the ice?", 4, "Never mind.", 5);
+    if ($next = 1) {
+        ~chatplayer("<p,neutral>So what do you need now?");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>I must hibernate again under the ritual site. There are caves beneath it, but this time I must choose my resting place with more care.");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>This time my rest must not be disturbed. I must not dream of the Muspah again.");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Transforming into that creature used almost all the energy I have.");
+        ~chatplayer("<p,neutral>Good luck with hibernating, then.");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Wait there, human! I do not have the power to go into hibernation again. I need you to help me.");
+        if (%mah1_quest < ^muspah_needs_help) {
+            ~muspah_set_progress(^muspah_needs_help);
+        }
+        ~chatplayer("<p,neutral>I've started, so I may as well finish. What do I need to do?");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Use the same process you used to awaken me. That should allow me to focus the remaining power I have to send me into a slumber again.");
+        ~chatplayer("<p,neutral>Okay, I need four sapphires, the runes to enchant them and a knife?");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Exactly. You learn well, for a human.");
+        ~chatplayer("<p,neutral>And where should I meet you?");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>You will need to find a way to the caves beneath the ritual site.");
+        ~chatplayer("<p,neutral>How will I do that?");
+        ~chatnpc_specific("Jhallan", jhallan, "<p,neutral>Why not ask your little Fremennik friend? He waits just without this cave. I smell his fear!");
+        ~chatplayer("<p,neutral>Good for you.");
+    } else if ($next = 2) {
+        ~muspah_jhallan_happened;
+    } else if ($next = 3) {
+        ~muspah_jhallan_unusual;
+    } else if ($next = 4) {
+        ~muspah_jhallan_ice;
+    } else {
+        ~chatplayer("<p,neutral>Never mind.");
+        return;
+    }
+}
+
+// 2011's: C: the eight ice sapphire rocks, "Mine", each emptied for the player by its varbit
+// (mah1_sapphire_rock_1 to 8). W: sapphires are mined in the cave. No source found: the swing's
+// length, its experience, and whether a rock fills again; one sapphire a rock, no experience.
+[oploc1,mah1_gemrock_ice_sapphire_01_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_1) = true) {
+    %mah1_sapphire_rock_1 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_02_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_2) = true) {
+    %mah1_sapphire_rock_2 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_03_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_3) = true) {
+    %mah1_sapphire_rock_3 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_04_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_4) = true) {
+    %mah1_sapphire_rock_4 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_05_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_5) = true) {
+    %mah1_sapphire_rock_5 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_06_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_6) = true) {
+    %mah1_sapphire_rock_6 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_07_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_7) = true) {
+    %mah1_sapphire_rock_7 = 1;
+}
+
+[oploc1,mah1_gemrock_ice_sapphire_08_multi]
+if (~muspah_mine_sapphire(%mah1_sapphire_rock_8) = true) {
+    %mah1_sapphire_rock_8 = 1;
+}
+
+[proc,muspah_mine_sapphire](int $emptied)(boolean)
+if ($emptied ! 0 | %mah1_quest < ^muspah_ali_ice | %mah1_quest >= ^muspah_complete) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if ($pickaxe = null) {
+    ~mesbox("You need a Pickaxe to mine this rock. You do not have a Pickaxe which you have the Mining level to use.");
+    return(false);
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_invspace);
+    return(false);
+}
+p_arrivedelay;
+anim(oc_param($pickaxe, mining_animation), 0);
+mes("You swing your pick at the rock.");
+p_delay(2);
+inv_add(inv, uncut_sapphire, 1);
+anim(null, 0);
+return(true);

@@ -13,10 +13,10 @@ if (cc_find(music_v3:playlist, $int0) = true & .cc_find(music_v3:playlist, calc(
         cc_setcolour(0xffff66);
         cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0xffff66)");
     } else {
-        cc_setcolour(0x00ffff);
-        cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, 0x00ffff)");
+        cc_setcolour(^cyan);
+        cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^cyan)");
     }
-    cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, 0xffffff)");
+    cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
     cc_settext(enum_string(enum_1345, $int1));
     cc_setsize(150, 15, ^setsize_abs, ^setsize_abs);
     cc_setop(1, "Play");

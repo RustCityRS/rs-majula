@@ -1,0 +1,17 @@
+// In Aid of the Myreque's journal, opened from the quest list (quest_list.rs2). No source found for the 2011 wording
+// of any stage, so an unfinished quest shows its name alone; "QUEST COMPLETE!" is the usual last line.
+[label,questlist_myreque2]
+def_string $text = "";
+if (%myreque_2_quest >= ^myreque2_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("In Aid of the Myreque", $text);
+
+[queue,myreque2_complete]
+%myreque_2_quest = ^myreque2_complete;
+stat_advance(attack, 20000);
+stat_advance(strength, 20000);
+stat_advance(crafting, 20000);
+stat_advance(defence, 20000);
+session_log(^log_adventure, "Quest complete: In Aid of the Myreque");
+~send_quest_complete2(^questlist_myreque2, burgh_rod_command_final_10, 250, ^myreque2_questpoints, "'In Aid of the Myreque' Quest Complete!", "2,000 Attack XP|2,000 Strength XP|2,000 Crafting XP|2,000 Defence XP");
