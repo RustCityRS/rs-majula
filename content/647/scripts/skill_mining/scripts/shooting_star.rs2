@@ -82,7 +82,7 @@ while (huntnext = true) {
     }
 }
 
-[weakqueue,shooting_star_walkout](coord $tile)
+[queue,shooting_star_walkout](coord $tile)
 if (controller_findexact(^shooting_star_controller, controller_100) = false) {
     return;
 }

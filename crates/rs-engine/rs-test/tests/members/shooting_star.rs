@@ -66,9 +66,10 @@ fn login(engine: &mut Engine, name: &str, (x, z): (u16, u16)) -> HarnessClient {
 /// Sends `text` as a developer. The level is put back at once: logging out an isolated level set
 /// after login underflows the engine's count.
 fn cheat(engine: &mut Engine, client: &mut HarnessClient, text: &str) {
+    let pid = client.pid;
     let level = |engine: &mut Engine, level| {
         engine
-            .harness_player_mut(client.pid)
+            .harness_player_mut(pid)
             .unwrap()
             .staff_mod_level = level;
     };
