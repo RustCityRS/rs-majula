@@ -1,0 +1,208 @@
+// Zanik as the player's follower (T: "Talking to Zanik after visiting a place other than the
+// ground floor of Lumbridge Castle", "Walking too far from Lumbridge", "Bringing Zanik near a
+// goblin", "A Mysterious Symbol", "Talking to Zanik before entering the H.A.M. lair").
+// No source found: how often the tour's timer looks (^dttd_tour_timer), the goblins' range, the
+// castle's bounds and the cutscene's camera; ours.
+
+[opnpc1,dttd_zanik_follower] @dttd_zanik_talk;
+[opnpc1,dttd_zanik_follower_ham] @dttd_zanik_talk;
+
+[label,dttd_zanik_talk]
+if (%dttd_main = ^dttd_touring) {
+    @dttd_zanik_tour_talk;
+}
+if (%dttd_main = ^dttd_tour_done) {
+    @dttd_zanik_before_lair;
+}
+@dttd_zanik_hideout_talk;
+
+// Zanik goes to wait in the cellar (T, "All right. I'll wait for you in the castle cellar.").
+[proc,dttd_zanik_dismiss]
+~dttd_zanik("<p,neutral>All right. I'll wait for you in the castle cellar.");
+~dttd_remove_zanik;
+%dttd_zanik_in_cellar = 1;
+
+[label,dttd_zanik_tour_talk]
+// T: ten remarks, picked "trandom"; those that need an earlier stop fall back to the first.
+def_int $r = random(10);
+if ($r = 1) {
+    ~dttd_zanik("<p,quiz>So far on the surface we haven't seen any... you know... gods.");
+    ~chatplayer("<p,laugh>Of course not! The gods don't just wander around Lumbridge!");
+    ~dttd_zanik("<p,quiz>Don't they? I have no idea what to expect!");
+} else if ($r = 2) {
+    ~dttd_zanik("<p,neutral>I ought to visit the Duke of Lumbridge while I'm here. Ur-tag asked me to give him his regards.");
+} else if ($r = 3) {
+    ~dttd_zanik("<p,neutral>Why don't you take me to a shop? I promised Tignik I would bring back a souvenir from the surface.");
+} else if ($r = 4) {
+    ~dttd_zanik("<p,quiz>Are there still goblins living on the surface, <displayname>? Are there any near Lumbridge?");
+    ~dttd_zanik("<p,happy>I should reunite the two sides of the race!");
+} else if ($r = 5 & %dttd_tour_citizens = 1) {
+    ~dttd_zanik("<p,sad>It's a pity some people up here don't like me. I suppose I should have expected that.");
+    ~dttd_zanik("<p,happy>But at least you're friendly, <displayname>!");
+} else if ($r = 6 & %dttd_tour_duke = 1) {
+    ~dttd_zanik("<p,neutral>Duke Horacio seemed nice. But politics is just as boring up here as it is at home!");
+} else if ($r = 7 & %dttd_tour_priest = 1) {
+    ~dttd_zanik("<p,quiz>That priest seemed friendly. I thought any servant of a god would be much more aggressive.");
+} else if ($r = 8 & %dttd_tour_goblins = 1) {
+    ~dttd_zanik("<p,sad>Those poor goblins. It's hard to believe I'm the same species as them. No wonder the HAM people hate us if they assume we're like them.");
+} else if ($r = 9 & %dttd_tour_shop = 1) {
+    ~dttd_zanik("<p,quiz>This 'wood' is an odd material. It's heavier than bone but it doesn't seem to be as brittle. It would be good for making crossbows out of!");
+} else {
+    ~dttd_zanik("<p,quiz>There are so many people around! You must introduce me to them, <displayname>!");
+}
+@dttd_zanik_tour_options;
+
+[label,dttd_zanik_tour_options]
+def_int $o = ~p_choice4("I need to do something else for a bit.", 1, "Have you seen enough of Lumbridge yet?", 2, "Will you tell me about the mark on your forehead?", 3, "Follow me!", 4);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>I need to do something else for a bit.");
+    ~dttd_zanik_dismiss;
+    return;
+} else if ($o = 2) {
+    ~chatplayer("<p,quiz>Have you seen enough of Lumbridge yet?");
+    if (%dttd_tour_shop = 1) {
+        ~dttd_zanik("<p,happy>I think I've seen enough of Lumbridge now. If you like I'll tell you about the mark on my forehead.");
+        @dttd_zanik_forehead_offer;
+    }
+    if (%dttd_tour_goblins = 1) {
+        ~dttd_zanik("<p,neutral>I promised Tignik I would bring a souvenir back from the surface. Will you take me to a shop?");
+    } else if (%dttd_tour_priest = 1) {
+        ~dttd_zanik("<p,quiz>Are there any goblins living up on the surface? I'd like to see them, to see how they're different from the Dorgeshuun.");
+    } else if (%dttd_tour_duke = 1) {
+        ~dttd_zanik("<p,quiz>Well... our legends all talk about the gods living on the surface, but since I've been up here I haven't seen any. Is there anyone around here who might know about them?");
+    } else {
+        ~dttd_zanik("<p,neutral>Perhaps we could talk to the Duke of Lumbridge. Headman Ur-Tag asked me to give him his regards.");
+    }
+} else if ($o = 3) {
+    ~chatplayer("<p,quiz>Will you tell me about the mark on your forehead?");
+    if (%dttd_tour_shop = 1) {
+        @dttd_zanik_forehead_cutscene;
+    }
+} else {
+    ~chatplayer("<p,happy>Follow me!");
+    return;
+}
+@dttd_zanik_tour_options;
+
+[label,dttd_zanik_forehead_offer]
+def_int $o = ~p_choice2("Yes please!", 1, "Actually I'm not interested!", 2);
+if ($o = 1) {
+    ~chatplayer("<p,happy>Yes please!");
+    @dttd_zanik_forehead_cutscene;
+}
+~chatplayer("<p,neutral>Actually I'm not interested!");
+~dttd_zanik("<p,angry>You don't care about me at all!");
+
+// T, "A Mysterious Symbol". Two fades; Zanik and Juna speak in a text box's frame.
+[label,dttd_zanik_forehead_cutscene]
+if_openoverlay(fade_to_black);
+p_delay(2);
+~mesbox("It was about the same time the passage to the surface opened up. I was visiting Juna, the Story-Snake. She likes to hear of my adventures and she sometimes lets me drink the Tears of Guthix.");
+~dttd_zanik("<p,happy>...And when they opened up the giant frog's stomach they found all the missing silver, and Mistag's brooch!");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>Your stories have entertained me. I will let you into the cave for a short time.");
+~mesbox("I collected the tears like I had before...");
+~dttd_zanik("<p,happy>I hope I get ranging XP!");
+~dttd_zanik("<p,shock>Aaaah!");
+~dttd_zanik("<p,shock>What -- what's happening?");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>It is not normal for the Tears to have that effect.");
+~dttd_zanik("<p,shock>I know! What happened?");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>It is a sign. The power of the Tears has marked you for a special purpose.");
+~chatnpc_specific("Juna", tog_juna_dummy, "<p,neutral>I cannot tell you more now. That mark will soon fade, but someday it will glow again, and on that day you should return to me so that I can tell you more about your destiny.");
+~dttd_zanik("<p,shock>Wow...");
+if_openoverlay(fade_from_black);
+~dttd_zanik("<p,neutral>Ever since then I've wondered what the sign meant. But perhaps you will help me to find out, <displayname>!");
+~dttd_zanik("<p,happy>I've seen enough of Lumbridge now. Let's get to the HAM lair and see if they're up to anything!");
+// T: "Zanik puts on the H.A.M. robes."
+~dttd_remove_zanik;
+npc_add(coord, dttd_zanik_follower_ham, ^max_32bit_int);
+npc_setmode(playerfollow);
+~dttd_set_progress(^dttd_tour_done);
+
+// T, "Talking to Zanik before entering the H.A.M. lair".
+[label,dttd_zanik_before_lair]
+if (~dttd_wearing_ham = true) {
+    ~dttd_zanik("<p,happy>What are we waiting for? Let's get to the HAM hideout and find out what they're planning!");
+    def_int $o = ~p_choice2("I need to do something else for a bit.", 1, "Okay.", 2);
+    if ($o = 1) {
+        ~chatplayer("<p,neutral>I need to do something else for a bit.");
+        ~dttd_zanik_dismiss;
+        return;
+    }
+    ~chatplayer("<p,neutral>Okay.");
+    return;
+}
+~dttd_zanik("<p,quiz>Aren't you going to put on your HAM disguise? You might be able to do without one but I don't want you giving me away!");
+def_int $o = ~p_choice3("I need to do something else for a bit.", 1, "Okay.", 2, "I've lost my HAM disguise!", 3);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>I need to do something else for a bit.");
+    ~dttd_zanik_dismiss;
+    return;
+} else if ($o = 3) {
+    ~chatplayer("<p,sad>I've lost my HAM disguise!");
+    ~dttd_zanik("<p,neutral>You'll have to find a new one from somewhere then.");
+}
+
+// No source found: whether worn pieces are all seven of the set; ours, every one of the seven.
+[proc,dttd_wearing_ham]()(boolean)
+if (inv_total(worn, ham_shirt) < 1 | inv_total(worn, ham_robe) < 1 | inv_total(worn, ham_hood) < 1 | inv_total(worn, ham_cloak) < 1 | inv_total(worn, ham_gloves) < 1 | inv_total(worn, ham_boots) < 1 | inv_total(worn, ham_badge) < 1) {
+    return(false);
+}
+return(true);
+
+// The tour's own timer: Zanik says the sun's line once outdoors, a goblin talk near goblins and
+// the "too far" line past the radius. Set when the tour starts or the player logs back in.
+[timer,dttd_tour]
+if (%dttd_main = ^dttd_tour_done) {
+    // Entering the hideout starts the hideout's stage.
+    if (inzone(^dttd_ham_sw, ^dttd_ham_ne, coord) = true) {
+        ~dttd_set_progress(^dttd_in_hideout);
+        cleartimer(dttd_tour);
+    }
+    return;
+}
+if (~dttd_touring = false) {
+    cleartimer(dttd_tour);
+    return;
+}
+// The cellar and other floors are out of the tour's reach.
+if (coordz(coord) >= 6400 | coordy(coord) ! 0) {
+    return;
+}
+if (distance(coord, ^lumbridge_spawn) > ^dttd_tour_radius) {
+    queue(dttd_tour_far, 0, 0);
+    return;
+}
+if (%dttd_tour_sun = 0 & inzone(^dttd_castle_sw, ^dttd_castle_ne, coord) = false) {
+    queue(dttd_tour_sun, 0, 0);
+    return;
+}
+if (%dttd_tour_goblins = 0) {
+    npc_findallany(coord, ^dttd_goblin_range, ^vis_off);
+    while (npc_findnext = true) {
+        if (npc_type = goblin_12353 | npc_type = goblin_12354 | npc_type = goblin_12355 | npc_type = goblin_12356 | npc_type = goblin_12357 | npc_type = goblin_12358) {
+            queue(dttd_tour_goblin, 0, 0);
+            return;
+        }
+    }
+}
+
+[queue,dttd_tour_sun]
+%dttd_tour_sun = 1;
+~dttd_zanik("<p,shock>So this is the surface! What's that? The giant light?");
+~chatplayer("<p,happy>That's the sun.");
+~dttd_zanik("<p,shock>It's so bright! I can't look at it! But it's amazing to think that there's nothing above me. Just the sun and the air and empty space, forever... For generations my people have lived with rock over our heads. But now I can see the sky!");
+
+[queue,dttd_tour_goblin]
+~dttd_tour_goblin;
+
+[queue,dttd_tour_far]
+~dttd_zanik("<p,sad>We're getting a bit far away from Lumbridge, <displayname>. I'd like to see the rest of the world someday but not right now. Let's stick to Lumbridge for now.");
+def_int $o = ~p_choice2("Okay.", 1, "I'm going anyway.", 2);
+if ($o = 1) {
+    ~chatplayer("<p,neutral>Okay.");
+    return;
+}
+~chatplayer("<p,neutral>I'm going anyway.");
+~dttd_zanik("<p,sad>All right. I'll wait for you in the castle cellar.");
+~dttd_remove_zanik;
+%dttd_zanik_in_cellar = 1;

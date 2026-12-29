@@ -1,5 +1,12 @@
 [opnpc1,hans]
+// The Lost Tribe: questioning the citizens.
+if (~lost_tribe_citizen(1) = true) {
+    return;
+}
 ~chatnpc("<p,neutral>Hello. What are you doing here?")
+if (~dttd_touring = true) {
+    ~dttd_tour_hans;
+}
 
 def_string $option1 = "I'm looking for whoever is in charge of this place.";
 def_string $option2 = "I have come to kill everyone in this castle!";
