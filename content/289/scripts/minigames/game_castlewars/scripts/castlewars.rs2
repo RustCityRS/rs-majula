@@ -64,10 +64,16 @@ if (~castlewars_conflicting_god(^castlewars_team_guthix) = true) {
 }
 
 [oploc1,castlewars_zamorak_exit]
+if (%castlewars_team = ^castlewars_team_zamorak) {
+    ~castlewars_decrement_zamorak_count;
+}
 ~castlewars_transmog_reset;
 ~castlewars_exit_tele;
 
 [oploc1,castlewars_saradomin_exit]
+if (%castlewars_team = ^castlewars_team_saradomin) {
+    ~castlewars_decrement_saradomin_count;
+}
 ~castlewars_transmog_reset;
 ~castlewars_exit_tele;
 
@@ -195,7 +201,7 @@ if (~in_castlewars_waitingroom(coord) = true) {
 }
 if (%castlewars_team = ^castlewars_team_saradomin) {
     if_openoverlay(castlewars_status_overlay_saradomin);
-} else {
+} else if (%castlewars_team = ^castlewars_team_zamorak) {
     if_openoverlay(castlewars_status_overlay_zamorak);
 }
 set_player_op("Attack", 2, ^true);
@@ -219,9 +225,12 @@ set_player_op(null, 5, ^false);
 [mapzoneexit,0_37_148] ~castlewars_mapzoneexit;
 
 [proc,castlewars_logout]
+if (~in_castlewars_game(coord) = false) {
+    return;
+}
 if (%castlewars_team = ^castlewars_team_saradomin) {
     ~castlewars_decrement_saradomin_count;
-} else {
+} else if (%castlewars_team = ^castlewars_team_zamorak) {
     ~castlewars_decrement_zamorak_count;
 }
 if (~castlewars_has_flag = true) {
@@ -278,7 +287,10 @@ return(false);
 [proc,castlewars_waitingroom_saradomin_count]()(int) return (map_playercount(0_37_148_0_0, 0_37_148_25_25));
 [proc,castlewars_waitingroom_zamorak_count]()(int) return (map_playercount(0_37_148_40_40, 0_37_148_63_63));
 
-// [proc,in_castlewars_spawnroom]
+[proc,in_castlewars_spawnroom](coord $coord)(boolean)
+if (%castlewars_team = ^castlewars_team_saradomin) return(inzone(1_37_48_55_0, 1_37_48_63_8, $coord));
+if (%castlewars_team = ^castlewars_team_zamorak) return(inzone(1_37_48_0_55, 1_37_48_8_63, $coord));
+return(false);
 
 [proc,castlewars_del_items]
 ~inv_delenum(inv, castlewars_tools);
@@ -300,7 +312,6 @@ settimer(castlewars_timer, 5);
 buildappearance(worn);
 
 [proc,castlewars_in_base]()(boolean)
-return(false);
 if (%castlewars_team = ^castlewars_team_saradomin & inzone(0_37_48_49_0, 3_37_48_63_14, coord) = true) {
     return(true);
 }
