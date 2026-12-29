@@ -33,6 +33,11 @@ switch_int(%varplayer_402) {
         ~chatnpc("<p,neutral>Good day. Have you spoken to Eluned yet?");
         ~chatplayer("<p,neutral>Yes, she told me I must retrieve a crystal seed from Glarial's old tomb.");
         ~chatnpc("<p,neutral>Well I wish I could help but the east lands are no place for my kind.");
+    case ^roving_elves_seed_enchanted : // later transcript
+        ~chatplayer("<p,neutral>Hello there.");
+        ~chatnpc("<p,neutral>Good day. I hear you managed to retrieve the crystal seed.");
+        ~chatplayer("<p,neutral>Indeed I have, all I need to do now is plant it.");
+        ~chatnpc("<p,neutral>This is good to hear. Soon I will be able to sleep without my dreams plaguing me in the woken world.");
     case default :
         ~displaymessage(^dm_default);
 }
@@ -87,9 +92,26 @@ switch_int(%varplayer_402) {
     case ^roving_elves_spoken_to_eluned : // later transcript
         ~chatplayer("<p,neutral>Hello.");
         ~eluned_chatnpc("<p,neutral>Hello. Any luck finding the consecration seed?");
+        if (inv_total(inv, roving_old_consecration_seed) > 0) {
+            @roving_eluned_enchant;
+        }
         ~chatplayer("<p,neutral>No, not yet.");
         ~eluned_chatnpc("<p,neutral>Well, bring it here as soon as you find it, then I can re-enchant it.");
         ~chatplayer("<p,neutral>Okay. I'll see what I can do.");
+    case ^roving_elves_seed_enchanted : // later transcript
+        if (inv_total(inv, roving_new_consecration_seed) = 0 & inv_total(bank, roving_new_consecration_seed) = 0) {
+            @roving_eluned_replace;
+        }
+        ~chatplayer("<p,neutral>Hello.");
+        ~eluned_chatnpc("<p,neutral>Hey, how's it going? Have you managed to reconsecrate Glarial's resting place?");
+        ~chatplayer("<p,neutral>No, not yet.");
+        ~eluned_chatnpc("<p,neutral>I'm sure her family will appreciate your effort. Plant the seed in Glarial's new tomb close to her remains and she will rest in peace.");
+        ~chatplayer("<p,neutral>Well I'll go finish the job then. See you later.");
+    case ^roving_elves_seed_planted : // later transcript
+        ~chatplayer("<p,neutral>Hello.");
+        ~eluned_chatnpc("<p,neutral>Hey, how's it going? Have you managed to reconsecrate Glarial's resting place?");
+        ~chatplayer("<p,neutral>Yes, it's done.");
+        ~eluned_chatnpc("<p,neutral>Well done! You should go see Islwyn, but I'd guess he already knows.");
     case default :
         ~displaymessage(^dm_default);
 }
@@ -100,3 +122,52 @@ if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
     npc_setmode(playerfaceclose);
 }
 ~chatnpc_specific("Eluned", roving_female_woodelf_2ops, $string);
+
+// Eluned's own line here is shown on her lips only ("there's no sound"), so it has no box.
+[label,roving_eluned_enchant]
+~chatplayer("<p,neutral>Yes I have it here.");
+if (inv_total(inv, roving_old_consecration_seed) = 0) {
+    return;
+}
+inv_del(inv, roving_old_consecration_seed, 1);
+~mesbox("You hand the crystal seed to Eluned.");
+~chatplayer("<p,neutral>How odd. I can see her lips moving... But there's no sound.");
+inv_add(inv, roving_new_consecration_seed, 1);
+%varplayer_402 = ^roving_elves_seed_enchanted;
+~send_quest_progress(^questlist_roving_elves, %varplayer_402, ^roving_elves_complete);
+~mesbox("Eluned hands you an enchanted crystal seed.");
+~eluned_chatnpc("<p,neutral>Plant this seed in Glarial's new tomb, close to her remains and she will rest in peace.");
+~chatplayer("<p,neutral>OK.");
+
+[label,roving_eluned_replace]
+~chatplayer("<p,neutral>Hello. I lost the crystal seed.");
+~eluned_chatnpc("<p,neutral>Not to worry. Now I know the harmonic of Glarial's crystal I can reproduce another one.");
+~chatplayer("<p,neutral>How odd. I can see her lips moving, but there's no sound.");
+// No source gives a line for a full backpack, so the seed is only given when it fits.
+if (inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, roving_new_consecration_seed, 1);
+~mesbox("Eluned hands you another enchanted crystal seed.");
+~eluned_chatnpc("<p,neutral>Plant this seed in Glarial's new tomb close to her remains and she will rest in peace.");
+
+[opheld1,roving_new_consecration_seed]
+if (inzone(^roving_elves_chalice_room_sw, ^roving_elves_chalice_room_ne, coord) = false) {
+    mes("This seed may only be planted close to Glarial's remains.");
+    return;
+}
+if (%varplayer_402 ! ^roving_elves_seed_enchanted | inv_total(inv, spade) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// STAND-IN: the dig animation is the spade's, the growth stands on the player's tile and its 5
+// ticks are chosen; no source gives them.
+anim(human_dig, 0);
+mes("You dig a small hole with your spade.");
+p_delay(2);
+mes("You drop the crystal seed in the hole.");
+inv_del(inv, roving_new_consecration_seed, 1);
+loc_add(coord, roving_crystal_growth, 0, centrepiece_straight, 5);
+%roving_elves_bits = setbit(%roving_elves_bits, ^roving_elves_bit_seed_planted);
+%varplayer_402 = ^roving_elves_seed_planted;
+~send_quest_progress(^questlist_roving_elves, %varplayer_402, ^roving_elves_complete);

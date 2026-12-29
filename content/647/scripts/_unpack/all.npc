@@ -54308,6 +54308,27 @@ param=death_anim,seq_4659
 param=attack_sound,moss_giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
+// Roving Elves' level-84 giant (2011 wiki Moss giant, revid 544258): 1200 life points, attack
+// every 4 ticks, always big bones, respawns in about 30 seconds (50 ticks).
+// STAND-IN: the two spawns (maps/n39_153.jm2) are 289's moss giant tiles in the tomb; no 2011
+// source gives the tiles, and the wiki says two.
+// STAND-IN: attack, strength, defence and magic 60 are not sourced; with 1200 life points they
+// give the cache's combat level 84.
+// STAND-IN: wander and max range are 289's [mossgiant]'s, and the hunt range of 4 is chosen; no
+// source gives them.
+wanderrange=3
+maxrange=5
+respawnrate=50
+hitpoints=1200
+attack=60
+strength=60
+defence=60
+magic=60
+param=attackrate,4
+param=damagetype,^crush_style
+param=death_drop,big_bones
+huntmode=aggressive_melee
+huntrange=4
 
 // 1682
 [roving_golrie]
