@@ -1376,31 +1376,53 @@ fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
     rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
     talk(engine, client, "favour_hammerspike_stoutbeard", &[]);
     assert_eq!(stage(engine, client), 175, "the gang attacks");
-    for (n, name) in GANG.iter().enumerate() {
-        assert_eq!(stage(engine, client), 175, "{n} of the gang down");
-        let nid = npcs_named(engine, name)[0];
+    let gang: Vec<_> = GANG
+        .iter()
+        .map(|name| (npcs_named(engine, name)[0], id(engine, "npc", name)))
+        .collect();
+    for &(nid, _) in &gang {
         engine.get_npc_mut(nid).unwrap().npc.stats.levels
             [rs_pack::types::NpcStat::Hitpoints as usize] = 1;
-        let want = id(engine, "npc", name);
-        for tick in 0..120 {
-            let alive = engine.get_npc(nid).is_some_and(|npc| {
-                npc.npc.uid.id() == want
-                    && npc.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] > 0
-            });
-            if !alive {
-                break;
-            }
-            rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
-            if tick % 10 == 0 {
-                client.op_npc(2, nid);
-            }
-            stay_on(engine, client);
-            converse(engine, client, &[], 1);
+    }
+    // Single combat: only the dwarf already fighting the player can be hit, and which one that
+    // is varies, so click each one still standing in turn, as a player would.
+    let alive = |engine: &Engine, (nid, want): (rs_util::Nid, _)| {
+        engine.get_npc(nid).is_some_and(|npc| {
+            npc.npc.uid.id() == want
+                && npc.npc.stats.levels[rs_pack::types::NpcStat::Hitpoints as usize] > 0
+        })
+    };
+    let mut heard = vec![];
+    let mut turn = 0;
+    for tick in 0..360 {
+        let standing: Vec<_> = gang.iter().copied().filter(|&g| alive(engine, g)).collect();
+        if standing.is_empty() {
+            break;
         }
-        // The death and the lines after the last one.
-        for _ in 0..8 {
-            act_for(engine, client, 3);
+        rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        if tick % 8 == 0 {
+            client.op_npc(2, standing[turn % standing.len()].0);
+            turn += 1;
         }
+        stay_on(engine, client);
+        heard.extend(converse(engine, client, &[], 1).messages);
+    }
+    let left: Vec<_> = gang
+        .iter()
+        .filter(|&&g| alive(engine, g))
+        .map(|&(nid, _)| {
+            let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+            (nid, c.x(), c.z())
+        })
+        .collect();
+    assert!(
+        left.is_empty(),
+        "the gang dies: left {left:?}, player at {:?}, heard {heard:?}",
+        coord(engine, client)
+    );
+    // The death and the lines after the last one.
+    for _ in 0..8 {
+        act_for(engine, client, 3);
     }
     assert_eq!(stage(engine, client), 180, "Hammerspike gives up");
 }
