@@ -26,7 +26,7 @@ const LUNAR: i32 = 190;
 fn set_varp(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let id = engine.cache.varps.get_by_debugname(name).unwrap().id;
     let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
-    vars.set(id, VarValue::Int(value));
+    vars.set(id.g2(), VarValue::Int(value));
 }
 
 fn set_bit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
@@ -51,8 +51,8 @@ fn login(engine: &mut Engine, who: &str, lunar: i32, eadgar: i32, level: u8) -> 
     engine.tick();
     let player = engine.harness_player_mut(client.pid).unwrap();
     for stat in STATS {
-        player.stats.levels[stat] = level;
-        player.stats.base_levels[stat] = level;
+        player.stats.levels[stat] = level as _;
+        player.stats.base_levels[stat] = level as _;
     }
     set_bit(engine, &client, "lunar_quest_main", lunar);
     set_varp(engine, &client, "eadgar_quest", eadgar);
