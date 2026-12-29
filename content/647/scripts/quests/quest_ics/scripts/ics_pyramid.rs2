@@ -40,6 +40,17 @@ mes("The door is firmly shut.");
 
 // The pit in the burial chamber: jump across; stage decides the flashback
 [oploc2,ics_little_pit_to]
+// The wiki (spec 'Flashback 1'): the jump needs 20 run energy; a fall takes 50 life points. With
+// something in a hand it can still be made, at odds no source gives: one fall in two is a stand-in,
+// and so is staying on the side jumped from (the wiki puts you back past the floor traps).
+if (runenergy < 2000) {
+    ~damage_self(50);
+    return;
+}
+if ((inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) & random(2) = 0) {
+    ~damage_self(50);
+    return;
+}
 if (%ics_little_var = ^ics_priest_told) {
     // Flashback 2.
     mes("You can feel the flashback coming on as you reach for the jar.");

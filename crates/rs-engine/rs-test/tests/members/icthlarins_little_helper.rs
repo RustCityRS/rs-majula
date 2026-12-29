@@ -14,6 +14,7 @@ use rs_test::talk::{converse, talk_to};
 use rs_engine::counters::{self, COUNTERS};
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
+use rs_test::life;
 use rs_test::runner;
 use rs_ver::TypeId;
 
@@ -92,6 +93,31 @@ fn pit_jump_at_stage_five_starts_flashback_two() {
         }
         assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
         assert_eq!(main_var(engine, client.pid) & 31, 27);
+    });
+}
+
+/// Under 20 run energy the jump fails: 50 life points, and the player has not crossed.
+#[test]
+fn a_tired_player_falls_into_the_pit() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("ics_fall").expect("login");
+        engine.tick();
+        set_main_var(engine, client.pid, 5);
+        engine.tick();
+        engine.harness_telejump(client.pid, PIT.0, 0, PIT.1 - 1);
+        ticks(engine, 2);
+        engine.harness_player_mut(client.pid).unwrap().runenergy = 1000;
+        let before = life::get(engine, client.pid);
+        client.packets();
+        let l = loc(engine, "ics_little_pit_to");
+        let errors_before = counters::get(&COUNTERS.script_errors);
+        client.op_loc(2, PIT.0, PIT.1, l);
+        ticks(engine, 6);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors_before);
+        assert_eq!(before - life::get(engine, client.pid), 50);
+        assert!(here(engine, &client).1 < PIT.1, "crossed the pit");
+        assert_eq!(stage(engine, &client), 5);
     });
 }
 
