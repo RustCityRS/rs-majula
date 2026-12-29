@@ -267,8 +267,6 @@ fn xp(engine: &Engine, client: &HarnessClient, skill: usize) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[skill]
 }
 
-/// With Troll Stronghold done, Ug tells of Aga and the player offers to help.
-
 fn add(engine: &mut Engine, client: &HarnessClient, name: &str, count: u32) {
     let o = id(engine, "obj", name);
     let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
@@ -422,7 +420,7 @@ fn combine(engine: &mut Engine, client: &mut HarnessClient, used: &str, target: 
     shown(engine, client, &[]);
 }
 
-/// `OPLOCU`.
+/// Using an item on a loc: the client's `OPLOCT` with the backpack as the source.
 fn use_on_loc(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -431,31 +429,30 @@ fn use_on_loc(
     (x, z): (u16, u16),
 ) -> Conversation {
     let slot = slot_of(engine, client, obj);
-    let o = id(engine, "obj", obj);
-    let loc = id(engine, "loc", loc);
     let mut p = ClientPacket::new();
-    p.p2_alt2(x as i32)
-        .p2(o.int())
-        .p2_alt1(z as i32)
-        .p2(slot)
-        .p4_alt3(BACKPACK)
-        .p2_alt2(loc.int());
-    client.send(ClientProt::OpLocU, &p.finish());
+    p.p2_alt2(id(engine, "obj", obj).int())
+        .p2_alt2(slot)
+        .p2(z as i32)
+        .p4_alt2(BACKPACK)
+        .p2_alt2(x as i32)
+        .p1_alt1(0)
+        .p2_alt1(id(engine, "loc", loc).int());
+    client.send(ClientProt::OpLocT, &p.finish());
     shown(engine, client, &[])
 }
 
-/// `OPNPCU`, from beside the npc.
+/// Using an item on an npc (`OPNPCT`), from beside it.
 fn use_on_npc(engine: &mut Engine, client: &mut HarnessClient, obj: &str, npc: &str) {
     let (nid, x, z, level) = npcs(engine, npc)[0];
     travel(engine, client, (x, z), level);
     let slot = slot_of(engine, client, obj);
-    let o = id(engine, "obj", obj);
     let mut p = ClientPacket::new();
-    p.p4_alt3(BACKPACK)
-        .p2_alt1(slot)
+    p.p2_alt2(id(engine, "obj", obj).int())
+        .p2_alt2(slot)
         .p2_alt1(nid.int())
-        .p2_alt3(o.int());
-    client.send(ClientProt::OpNpcU, &p.finish());
+        .p4_alt3(BACKPACK)
+        .p1_alt2(0);
+    client.send(ClientProt::OpNpcT, &p.finish());
     shown(engine, client, &[]);
 }
 
