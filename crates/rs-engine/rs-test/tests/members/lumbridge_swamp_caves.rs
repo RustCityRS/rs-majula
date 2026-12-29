@@ -162,7 +162,14 @@ fn a_rope_and_a_lantern_take_a_player_to_junas_tunnel_and_back() {
 
         client.op_loc_t(HOLE.0, HOLE.1, hole, BACKPACK, 0, obj(engine, "rope"));
         let tie = converse(engine, &mut client, &["Yes."], 100);
-        assert!(tie.unanswered.is_none(), "{:?}", tie.unanswered);
+        assert!(
+            tie.unanswered.is_none(),
+            "{:?}, ropes held {}, texts {:?}, messages {:?}",
+            tie.unanswered,
+            held(engine, &client, "rope"),
+            tie.texts,
+            tie.messages
+        );
         assert!(
             tie.said("You tie the rope to the top of the hole and throw it down."),
             "{:?}",

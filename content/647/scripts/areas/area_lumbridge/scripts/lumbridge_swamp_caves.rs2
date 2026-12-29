@@ -26,6 +26,7 @@ p_arrivedelay;
 
 [label,swamp_caves_tie_rope]
 def_int $choice = ~p_choice2_header("Yes.", 1, "No.", 2, "Attach a rope to the top of the hole?");
+if_close;
 if ($choice ! 1 | inv_total(inv, rope) = 0) {
     return;
 }
@@ -112,7 +113,8 @@ softtimer(swamp_insects_bite, 1);
 
 [softtimer,swamp_insects_bite]
 sound_synth(insect_bites, 1, 0);
-~damage_self(10);
+// A soft timer runs unprotected, so the hit is queued.
+queue(damage_player, 0, 10);
 
 // Lit sources carried, or worn: the helmet, bug lantern and Firemaking cape
 // (void-634, gap fill, Light.kt).
