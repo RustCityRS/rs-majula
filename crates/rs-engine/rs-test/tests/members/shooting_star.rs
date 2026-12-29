@@ -17,11 +17,11 @@ const SITE: (u16, u16) = (2940, 3280);
 /// Cases share one loaded engine and each starts with a reset: one at a time.
 static TURN: Mutex<()> = Mutex::new(());
 
-fn obj(engine: &Engine, name: &str) -> u16 {
+fn obj(engine: &Engine, name: &str) -> TypeId {
     engine.cache.objs.get_by_debugname(name).expect(name).id
 }
 
-fn inv(engine: &Engine, name: &str) -> u16 {
+fn inv(engine: &Engine, name: &str) -> TypeId {
     engine.cache.invs.get_by_debugname(name).expect(name).id
 }
 
@@ -30,7 +30,7 @@ fn has_loc(engine: &Engine, name: &str) -> bool {
     engine
         .zones
         .zone(SITE.0, 0, SITE.1)
-        .is_some_and(|zone| zone.get_loc(SITE.0, SITE.1, TypeId::new(id)).is_some())
+        .is_some_and(|zone| zone.get_loc(SITE.0, SITE.1, id).is_some())
 }
 
 fn shadows(engine: &Engine) -> usize {
@@ -81,18 +81,18 @@ fn xp(engine: &Engine, client: &HarnessClient) -> i32 {
     engine.harness_player(client.pid).unwrap().stats.xp[MINING]
 }
 
-fn held(engine: &Engine, client: &HarnessClient, inv: u16, obj: u16) -> u32 {
+fn held(engine: &Engine, client: &HarnessClient, inv: TypeId, obj: TypeId) -> u32 {
     engine
         .harness_player(client.pid)
         .unwrap()
         .invs
         .get(&inv)
-        .map_or(0, |i| i.total(obj) as u32)
+        .map_or(0, |i| i.total(obj))
 }
 
 fn click(engine: &Engine, client: &mut HarnessClient, name: &str) {
     let id = engine.cache.locs.get_by_debugname(name).expect(name).id;
-    client.op_loc(1, SITE.0, SITE.1, TypeId::from_int(id as i32));
+    client.op_loc(1, SITE.0, SITE.1, id);
 }
 
 /// Mines until the player's mining xp moves.

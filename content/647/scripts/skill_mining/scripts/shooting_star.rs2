@@ -1,0 +1,232 @@
+// Shooting Star (2011 wiki, rev 553246, 2011-05-22; members). One star per world, kept on a
+// controller:
+//   %config43_0  0 none, 1 shadow, 2 landed
+//   %config43_1  crash site (shooting_star_sites.rs2)
+//   %config43_2  size, 9..1
+//   %config43_3  stardust mined from this layer
+//   %config43_4  ticks to the next step (landing, or the next star's fall)
+//   %config43_5  1 once the first miner's tag is taken
+// A restart or update clears it, as on the 2011 wiki. The star sprite and the reward are not
+// built: ~shooting_star_core is where the sprite comes out.
+
+[proc,shooting_star_start]
+if (map_members = ^false) {
+    return;
+}
+if (controller_findexact(^shooting_star_controller, controller_100) = true) {
+    return;
+}
+controller_add(^shooting_star_controller, controller_100, 0);
+// STAND-IN: the wait for the first star after a restart, not sourced; the two-hour cycle.
+%config43_4 = 12000;
+controller_settimer(1);
+
+[ai_contimer,controller_100]
+%config43_4 = calc(%config43_4 - 1);
+if (%config43_4 > 0) {
+    return;
+}
+if (%config43_0 = 1) {
+    ~shooting_star_land;
+    return;
+}
+// STAND-IN: the chance of each size, not sourced; all nine alike.
+~shooting_star_fall(random(^shooting_star_sites), calc(random(9) + 1));
+
+// The shadow of the next star; one still on the ground vanishes without its bonus.
+[proc,shooting_star_fall](int $site, int $size)
+~shooting_star_remove;
+%config43_0 = 1;
+%config43_1 = $site;
+%config43_2 = $size;
+%config43_3 = 0;
+%config43_5 = 0;
+// STAND-IN: how long the shadow shows, the wiki says only "seconds"; 10 ticks.
+%config43_4 = 10;
+def_coord $tile = ~shooting_star_site($site);
+npc_add($tile, shooting_star_shadow, 10);
+npc_setmode(none);
+sound_area($tile, 15, star_meteor_falling, 1, 0);
+
+[proc,shooting_star_remove]
+if (%config43_0 ! 2) {
+    return;
+}
+def_coord $tile = ~shooting_star_site(%config43_1);
+if (loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
+    sound_area($tile, 15, star_meteor_despawn, 1, 0);
+    loc_del(20000);
+}
+
+// Stars fall every two hours or so, within fifteen minutes of each other across worlds (wiki).
+[proc,shooting_star_land]
+%config43_0 = 2;
+%config43_4 = calc(10500 + random(3001));
+def_coord $tile = ~shooting_star_site(%config43_1);
+loc_add($tile, ~shooting_star_loc(%config43_2), 0, centrepiece_straight, 20000);
+sound_area($tile, 15, star_meteor_landing, 1, 0);
+// Whoever is under it walks out and begins to mine (wiki).
+huntall($tile, 2, 0);
+while (huntnext = true) {
+    if (coordx(coord) >= coordx($tile) & coordx(coord) <= calc(coordx($tile) + 1)
+        & coordz(coord) >= coordz($tile) & coordz(coord) <= calc(coordz($tile) + 1)) {
+        if (p_finduid(uid) = true & loc_find($tile, ~shooting_star_loc(%config43_2)) = true) {
+            p_oploc(1);
+        }
+    }
+}
+
+[proc,shooting_star_core](coord $tile)
+%config43_0 = 0;
+if (loc_find($tile, crashed_star_38668) = true) {
+    loc_del(20000);
+}
+
+[proc,shooting_star_loc](int $size)(loc)
+switch_int ($size) {
+    case 9 : return (crashed_star);
+    case 8 : return (crashed_star_38661);
+    case 7 : return (crashed_star_38662);
+    case 6 : return (crashed_star_38663);
+    case 5 : return (crashed_star_38664);
+    case 4 : return (crashed_star_38665);
+    case 3 : return (crashed_star_38666);
+    case 2 : return (crashed_star_38667);
+}
+return (crashed_star_38668);
+
+// XP and stardust per layer: the wiki's star sizes table.
+[proc,shooting_star_layer](int $size)(int, int)
+switch_int ($size) {
+    case 9 : return (210, 15);
+    case 8 : return (145, 25);
+    case 7 : return (114, 40);
+    case 6 : return (71, 80);
+    case 5 : return (47, 175);
+    case 4 : return (32, 250);
+    case 3 : return (29, 430);
+    case 2 : return (25, 700);
+}
+return (14, 1250);
+
+[oploc1,crashed_star] @shooting_star_firstswing;
+[oploc1,crashed_star_38661] @shooting_star_firstswing;
+[oploc1,crashed_star_38662] @shooting_star_firstswing;
+[oploc1,crashed_star_38663] @shooting_star_firstswing;
+[oploc1,crashed_star_38664] @shooting_star_firstswing;
+[oploc1,crashed_star_38665] @shooting_star_firstswing;
+[oploc1,crashed_star_38666] @shooting_star_firstswing;
+[oploc1,crashed_star_38667] @shooting_star_firstswing;
+[oploc1,crashed_star_38668] @shooting_star_firstswing;
+[oploc3,crashed_star] @shooting_star_swing;
+[oploc3,crashed_star_38661] @shooting_star_swing;
+[oploc3,crashed_star_38662] @shooting_star_swing;
+[oploc3,crashed_star_38663] @shooting_star_swing;
+[oploc3,crashed_star_38664] @shooting_star_swing;
+[oploc3,crashed_star_38665] @shooting_star_swing;
+[oploc3,crashed_star_38666] @shooting_star_swing;
+[oploc3,crashed_star_38667] @shooting_star_swing;
+[oploc3,crashed_star_38668] @shooting_star_swing;
+
+// No tag, level or pickaxe message is sourced for a star, so none is shown.
+[label,shooting_star_firstswing]
+if (controller_findexact(^shooting_star_controller, controller_100) = false) {
+    return;
+}
+// The first to try gets 75 xp per Mining level, pickaxe or not (wiki).
+if (%config43_5 = 0) {
+    %config43_5 = 1;
+    ~givexp(mining, calc(stat_base(mining) * 750));
+}
+def_obj $pickaxe = ~pickaxe_checker;
+if (stat(mining) < calc(%config43_2 * 10) | $pickaxe = null) {
+    anim(null, 0);
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + ~mining_pickaxe_rate($pickaxe));
+    p_oploc(1);
+    return;
+}
+anim(oc_param($pickaxe, mining_animation), 0);
+mes("You swing your pick at the rock.");
+if (%action_delay = map_clock) {
+    @shooting_star_swing;
+}
+p_oploc(3);
+
+[label,shooting_star_swing]
+if (controller_findexact(^shooting_star_controller, controller_100) = false) {
+    return;
+}
+def_int $size = %config43_2;
+def_obj $pickaxe = ~pickaxe_checker;
+if (stat(mining) < calc($size * 10) | $pickaxe = null) {
+    anim(null, 0);
+    return;
+}
+// The 200 stardust a player may have counts the bank; xp goes on past it (wiki).
+def_boolean $dust = false;
+if (calc(inv_total(inv, star_dust) + inv_total(bank, star_dust)) < 200) {
+    $dust = true;
+}
+// STAND-IN: a full backpack with no stardust in it stops the mining; what 2011 did is not sourced.
+if ($dust = true & inv_total(inv, star_dust) = 0 & inv_freespace(inv) < 1) {
+    anim(null, 0);
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + ~mining_pickaxe_rate($pickaxe));
+    p_oploc(3);
+    return;
+}
+if (%action_delay > map_clock) {
+    p_oploc(3);
+    return;
+}
+anim(oc_param($pickaxe, mining_animation), 0);
+// STAND-IN: the chance of a stardust on a swing, not sourced; high, as the 2008 videos' rate.
+if (stat_random(mining, 120, 256) = false) {
+    p_oploc(3);
+    return;
+}
+def_int $xp;
+def_int $needed;
+$xp, $needed = ~shooting_star_layer($size);
+~givexp(mining, calc($xp * 10));
+if ($dust = true) {
+    inv_add(inv, star_dust, 1);
+}
+// STAND-IN: the gem chance on a star, not sourced; the chance on rocks (1/256, glory 1/86).
+def_int $chance = 256;
+def_obj $neck = inv_getobj(worn, ^wearpos_front);
+if ($neck ! null & oc_category($neck) = category_557) {
+    $chance = 86;
+}
+if (random($chance) = 0) {
+    def_namedobj $gem = ~mining_gem_table;
+    if ($gem ! null) {
+        inv_add(inv, $gem, 1);
+        db_find(gem_cutting_table:uncut_gem, $gem);
+        def_dbrow $data = db_findnext;
+        mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
+    }
+}
+%config43_3 = calc(%config43_3 + 1);
+if (%config43_3 < $needed) {
+    p_oploc(3);
+    return;
+}
+// The outer layer sloughs off.
+def_coord $tile = ~shooting_star_site(%config43_1);
+anim(null, 0);
+%config43_3 = 0;
+if ($size = 1) {
+    ~shooting_star_core($tile);
+    return;
+}
+%config43_2 = calc($size - 1);
+if (loc_find($tile, ~shooting_star_loc($size)) = true) {
+    sound_area($tile, 15, star_meteor_change, 1, 0);
+    loc_change(~shooting_star_loc(calc($size - 1)), 20000);
+}
