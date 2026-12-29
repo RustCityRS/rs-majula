@@ -13,7 +13,6 @@ use rs_pack::cache::VarValue;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
-use rs_util::Nid;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());

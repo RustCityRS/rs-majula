@@ -17,7 +17,6 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
-use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
