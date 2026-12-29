@@ -361,3 +361,24 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         assert!(errors.is_empty(), "no script errors: {errors:?}");
     });
 }
+
+#[test]
+fn lumberyard_dump() {
+    runner::on_loaded_engine(|engine| {
+        for x in 3285..=3325u16 {
+            for z in 3485..=3525u16 {
+                let Some(zone) = engine.zones.zone(x, 0, z) else {
+                    continue;
+                };
+                for loc in zone.locs.iter().filter(|l| l.visible() && l.is_at(x, z)) {
+                    let t = engine.cache.locs.get_by_id(loc.id()).unwrap();
+                    let name: &str = &t.debugname;
+                    let ops = t.op.as_ref().map(|o| format!("{o:?}")).unwrap_or_default();
+                    if ops.contains("Some") || name.contains("door") || name.contains("ladder") {
+                        println!("LOC {x} {z} {name} {ops}");
+                    }
+                }
+            }
+        }
+    });
+}
