@@ -1,6 +1,6 @@
 //! Between a Rock... at 2011 (cache 786 quest 19, `dwarfrock_quest` 10 started, 110 done).
 //! Lines are the 2013-06-23 wiki transcript's (runescape.wiki oldid 8273542); the rewards and
-//! requirements are the 2011-05-19 wiki quest page's (revid 521543): 2 quest points, 5,000
+//! requirements are the 2011-05-19 wiki quest page's (revision 4295363): 2 quest points, 5,000
 //! Defence, Mining and Smithing xp, and a rune pickaxe. The stages between are content's own.
 
 #![cfg(since_647)]
@@ -20,6 +20,8 @@ static TURN: Mutex<()> = Mutex::new(());
 const DEFENCE: usize = 1;
 const SMITHING: usize = 13;
 const MINING: usize = 14;
+/// Quoted on the 2011-05-19 quest page.
+const FORGED: &str = "You forge a beautiful and very heavy golden helmet out of solid gold. Who knows, this might become a new fashion rage?";
 
 fn varp_id(engine: &Engine) -> TypeId {
     engine
@@ -367,13 +369,14 @@ fn only_one_gold_cannonball_is_carried() {
 fn three_gold_bars_on_an_anvil_make_the_gold_helmet() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        let (client, _) = use_on_loc(
+        let (client, said) = use_on_loc(
             engine,
             ANVIL,
             60,
             &[("hammer", 1), ("gold_bar", 4)],
             "gold_bar",
         );
+        assert!(said.iter().any(|m| m == FORGED), "{said:?}");
         assert_eq!(carried(engine, &client, "dwarf_goldrock_helmet"), 1);
         assert_eq!(carried(engine, &client, "gold_bar"), 1);
     });
@@ -390,10 +393,8 @@ fn only_one_gold_helmet_is_carried() {
             &[("hammer", 1), ("gold_bar", 3), ("dwarf_goldrock_helmet", 1)],
             "gold_bar",
         );
-        assert!(
-            said.iter().any(|m| m == "One gold helmet is enough!"),
-            "{said:?}"
-        );
+        assert!(!said.iter().any(|m| m == FORGED), "{said:?}");
+        assert_eq!(carried(engine, &client, "dwarf_goldrock_helmet"), 1);
         assert_eq!(carried(engine, &client, "gold_bar"), 3);
     });
 }

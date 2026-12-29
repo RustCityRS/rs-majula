@@ -2,8 +2,9 @@
 // dwarfrock_quest: 0 not started, 10 started, 110 complete). Sources:
 //   T = the 2013-06-23 wiki transcript (oldid 8273542), word for word; its gaps are listed
 //       in the PR's "For Tyler" list.
-//   Q = the 2011-05-19 wiki quest page (revid 521543).
-// The stages between 10 and 110 are content's own:
+//   Q = the 2011-05-19 wiki quest page (revision 4295363).
+// STAND-IN: the 2011 stage numbers between 10 and 110 are unknown; these are content's own, in
+// the order the quest page gives the steps:
 //   10 started, 20 Rolad has sent the player for the pages, 30 Rolad has bound the book,
 //   40 Dondakan has been told what the book says, 50 the gold cannonball has been fired,
 //   60 Dondakan has given his schematic, 90 the Arzinian avatar is dead, 110 complete.
@@ -301,4 +302,5 @@ stat_advance(defence, 50000);
 stat_advance(mining, 50000);
 stat_advance(smithing, 50000);
 session_log(^log_adventure, "Quest complete: Between a Rock...");
+// STAND-IN: the reward scroll's model zoom is unsourced; 250.
 ~send_quest_complete2(^questlist_betweenarock, rune_pickaxe, 250, ^betweenarock_questpoints, "You have completed Between a Rock...!", "2 Quest Points|5000 Defence XP|5000 Mining XP|5000 Smithing XP|Rune pickaxe");
