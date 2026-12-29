@@ -1,3 +1,12 @@
 // From rs-majula content/289/scripts/interface_controls/configs/player_controls.constant.
 ^player_run_off = 0
 ^player_run_on = 1
+// The orb's resting modes (cache 786, clientscript 1741
+// topstat_run_button_update: %option_run 3 draws the resting icon, 4 the
+// resting-by-a-musician icon). Set by general/scripts/musician.rs2.
+^player_run_rest = 3
+^player_run_rest_musician = 4
+// How close Listen-to walks the player, and how close a musician must be for
+// the orb's Rest to count as resting by him: "within 3 squares of a Musician"
+// (Musician page, revid 544568, 2011-05-14).
+^musician_listen_range = 3

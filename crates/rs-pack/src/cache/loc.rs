@@ -12,11 +12,11 @@ use rustc_hash::FxHashMap;
 
 pub type LocTypeProvider = TypeProvider<LocType>;
 
-#[cfg_attr(since_647, derive(Debug, Clone, PartialEq))]
+#[cfg_attr(since_592, derive(Debug, Clone, PartialEq))]
 pub struct LocModelShape {
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     pub model: TypeId,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub models: Box<[TypeId]>,
     pub shape: u8,
 }
@@ -132,7 +132,7 @@ impl From<LocTypeRaw> for LocType {
         #[cfg(since_647)]
         let look = pack_look(&raw);
         let op = raw.op;
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let op = {
             let mut op = op;
             for (index, members_op) in raw.members_op.into_iter().enumerate() {
@@ -264,19 +264,19 @@ pub struct LocTypeRaw {
     pub msi_rotate_offset: Option<u8>,
     #[cfg(since_530)]
     pub msi_id: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub background_sound_volume: u8,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub msimirror: bool,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub random_anim_ids: Option<Box<[TypeId]>>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub random_anim_weights: Option<Box<[u8]>>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub map_element: Option<TypeId>,
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub members_op: [Option<Box<str>>; 5],
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     pub quest_ids: Option<Box<[TypeId]>>,
     #[cfg(since_647)]
     pub tint: [i8; 4],
@@ -405,19 +405,19 @@ impl CacheType for LocTypeRaw {
             msi_rotate_offset: None,
             #[cfg(since_530)]
             msi_id: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             background_sound_volume: 255,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             msimirror: false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             random_anim_ids: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             random_anim_weights: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             map_element: None,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             members_op: [const { None }; 5],
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             quest_ids: None,
             #[cfg(since_647)]
             tint: [0; 4],
@@ -460,7 +460,7 @@ impl CacheType for LocTypeRaw {
             #[cfg(since_254)]
             5 => {
                 self.set_models(read_models(buf, code));
-                #[cfg(since_647)]
+                #[cfg(since_592)]
                 {
                     self.hd_models = Some(read_models(buf, code));
                 }
@@ -593,13 +593,13 @@ impl CacheType for LocTypeRaw {
             101 => self.msi_rotate_offset = Some(buf.g1()),
             #[cfg(since_530)]
             102 => self.msi_id = Some(read_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             103 => self.occlude = false,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             104 => self.background_sound_volume = buf.g1(),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             105 => self.msimirror = true,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             106 => {
                 let count = buf.g1() as usize;
                 let mut ids = Vec::with_capacity(count);
@@ -611,9 +611,9 @@ impl CacheType for LocTypeRaw {
                 self.random_anim_ids = Some(ids.into_boxed_slice());
                 self.random_anim_weights = Some(weights.into_boxed_slice());
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             107 => self.map_element = Some(read_id(buf)),
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             150..=154 => {
                 let slot = (code - 150) as usize;
                 let s = buf.gjstr(STRING_TERMINATOR);
@@ -623,7 +623,7 @@ impl CacheType for LocTypeRaw {
                     Some(s.into_boxed_str())
                 };
             }
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             160 => self.quest_ids = Some(read_array(buf, read_id)),
             #[cfg(since_647)]
             162 => {
@@ -675,14 +675,14 @@ impl CacheType for LocTypeRaw {
         for loc in locs.iter_mut() {
             if loc.active.is_none() {
                 let active = loc.models.as_deref().is_some_and(|models| {
-                    (cfg!(before_647) || models.len() == 1)
+                    (cfg!(before_592) || models.len() == 1)
                         && models
                             .first()
                             .is_some_and(|m| m.shape == LocShape::CentrepieceStraight as u8)
                 }) || loc
                     .op
                     .as_deref()
-                    .is_some_and(|op| cfg!(before_647) || op.iter().any(Option::is_some));
+                    .is_some_and(|op| cfg!(before_592) || op.iter().any(Option::is_some));
                 loc.active = Some(active as u8);
             }
             #[cfg(since_530)]
@@ -692,7 +692,7 @@ impl CacheType for LocTypeRaw {
         }
     }
 
-    #[cfg(all(since_530, before_647))]
+    #[cfg(all(since_530, before_592))]
     fn rewind(&mut self) {
         self.models = None;
         self.hd_models = None;
@@ -706,7 +706,7 @@ impl CacheType for LocTypeRaw {
 impl LocTypeRaw {
     fn set_models(&mut self, models: Box<[LocModelShape]>) {
         // A repeated model opcode is the low detail set.
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         if self.models.is_some() {
             self.hd_models = Some(models);
             return;
@@ -778,22 +778,22 @@ mod multiloc_tests {
 
 fn read_models(buf: &mut Packet, _code: u8) -> Box<[LocModelShape]> {
     read_array(buf, |buf| {
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let model = read_id(buf);
-        #[cfg(before_647)]
+        #[cfg(before_592)]
         let shape = if _code == 1 {
             buf.g1()
         } else {
             LocShape::CentrepieceStraight as u8
         };
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let shape = buf.g1();
-        #[cfg(since_647)]
+        #[cfg(since_592)]
         let models = read_array(buf, read_big_id);
         LocModelShape {
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             model,
-            #[cfg(since_647)]
+            #[cfg(since_592)]
             models,
             shape,
         }

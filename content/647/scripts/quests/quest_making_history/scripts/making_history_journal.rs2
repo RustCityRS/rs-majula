@@ -1,0 +1,24 @@
+// Making History's journal, View on the quest list's row 71 (quest_list.rs2).
+// Only the lines and strikes seen in recordings are shown: youtube.com/watch?v=aki67Pfh42A (2009,
+// 2:10 and 3:51) and youtube.com/watch?v=Zx3kY_imHmk (2011-04-23, 12:45). Every other state,
+// the quest not started and complete included, was not seen and shows the title only.
+[label,questlist_making_history]
+def_string $text = "";
+if (%makinghistory_prog = ^making_history_started) {
+    if (%makinghistory_trader_prog = ^making_history_trader_chest | %makinghistory_trader_prog = ^making_history_trader_journal) {
+        $text = "@str@Erin gave me an enchanted key.|@str@I found a chest.|@dbl@I must take the chest's contents to Jorral|";
+    }
+    if (%makinghistory_ghost_prog = ^making_history_ghost_none) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@dbl@Droalak the ghost in Port Phasmatys|");
+    } else if (%makinghistory_ghost_prog = ^making_history_ghost_spoken) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@str@Droalak lost his life to the outpost|@dbl@I must make a strung sapphire amulet for Melina in Port Phasmatys|");
+    } else if (%makinghistory_ghost_prog = ^making_history_ghost_amulet) {
+        $text = append($text, "@dbl@--Droalak the ghost--|@str@Droalak lost his life to the outpost|@str@I gave the amulet to Melina. She left to rest in peace.|@dbl@I must go tell Droalak my progress with Melina|");
+    }
+    if (%makinghistory_warr_prog = ^making_history_warr_facts) {
+        $text = append($text, "@dbl@--Dron the warrior--|@str@Blanin told me about his brother.|@dbl@I must talk to Dron in Rellekka.");
+    } else if (%makinghistory_warr_prog = ^making_history_warr_story) {
+        $text = append($text, "@dbl@--Dron the warrior--|@str@Blanin told me about his brother.|@str@Dron revealed some important information.|@dbl@I need to talk to Jorral about the information I learnt.");
+    }
+}
+~quest_journal("Making History", $text);

@@ -200,7 +200,10 @@ fn the_al_kharid_silver_rock_gives_one_ore_to_each_player() {
             "said {said:?}"
         );
         assert!(
-            said.contains(&"You have completed the Task 'Hi Ho, Silver'!".to_string()),
+            said.contains(
+                &"You have completed the Task 'Hi Ho, Silver' in the Medium Lumbridge/Draynor set!"
+                    .to_string()
+            ),
             "mining it counts toward the Task; said {said:?}"
         );
 

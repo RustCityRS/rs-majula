@@ -35,6 +35,7 @@ if (npc_range(coord) > 2) {
 // 2011 (m1QiE5YwItY @33-41, 6 May 2011): the greeting, then four options under
 // "What would you like to say?". The PIN settings open with nothing more said.
 ~chatnpcrange("<p,quiz>Good day. How may I help you?");
+~task_lumbridge_beginner(369);
 
 def_int $option = ~p_choice4_header("I'd like to access my bank account, please.", 1, "I'd like to check my PIN settings.", 2, "I'd like to see my collection box.", 3, "What is this place?", 4, "What would you like to say?");
 switch_int ($option) {

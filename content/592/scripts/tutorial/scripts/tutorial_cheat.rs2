@@ -1,0 +1,9 @@
+// Starts Tutorial Island over (tutorial.rs2), at its first step: the design
+// screen in the RuneScape Guide's house.
+[debugproc,tutorial_island]
+if_close;
+if (p_finduid(uid) = false) {
+    return;
+}
+%tutorial = ^newbie_basics_instructor_start;
+@start_tutorial;

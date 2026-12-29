@@ -1,0 +1,18 @@
+// Smoking Kills' journal. The lines are ours, built from the 2011 wiki quest page (revid 554180)
+// and the transcript; the exact 2011 journal text is not sourced.
+[label,questlist_smoking]
+def_string $text;
+if (%smki = 0) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Sumona@dbl@ in @dre@Pollnivneach@dbl@.||@dbl@I need level 35 Slayer, 25 Crafting and a combat level of 85, and to have completed The Restless Ghost and Icthlarin's Little Helper.";
+} else if (%smki < ^smoking_warned) {
+    $text = "@str@I have spoken to Sumona.||@dbl@Her twin sister is held down the @dre@well@dbl@ in Pollnivneach. I should go and rescue her.";
+} else if (%smki < ^smoking_catolax) {
+    $text = "@str@I have spoken to Sumona.|@str@Ali Cat warned me about the smoke and the banshees below.||@dbl@I must seek out @dre@Catolax@dbl@ in the tombs of Ullek, east of the Agility Pyramid.";
+} else if (%smki < ^smoking_fight) {
+    $text = "@str@I have spoken to Sumona.|@str@Ali Cat warned me about the smoke and the banshees below.|@str@I have spoken to Catolax.||@dbl@I need to combine my @dre@earmuffs@dbl@ and @dre@Slayer face mask@dbl@, then descend the well and free @dre@Jesmona@dbl@.";
+} else if (%smki < ^smoking_complete) {
+    $text = "@str@I have spoken to Sumona, Ali Cat and Catolax.||@dbl@I need to deal with the @dre@banshee mistress@dbl@ below the well, then tell @dre@Sumona@dbl@.";
+} else {
+    $text = "@str@I rescued Jesmona and told Sumona.||@str@Sumona rewarded me for all my hard work.|@red@QUEST COMPLETE!";
+}
+~quest_journal("Smoking Kills", $text);

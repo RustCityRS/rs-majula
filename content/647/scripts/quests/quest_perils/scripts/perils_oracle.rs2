@@ -1,0 +1,145 @@
+// The Oracle's tent and warning. Dialogue: Transcript:Perils_of_Ice_Mountain ("A wrecked tent", "Fetching the
+// remains", "A dire warning"). The tent is the loc multis icemt_oracle_tent_bottom (the wrecked tent, var 1) and
+// icemt_oracle_tent_top (0 the tent, 1 its remains, 2 the tent being built).
+// No source found: the stage between agreeing and fetching (we let the wrecked tent be taken from the avalanche
+// on), where the planks, nails, hammer and saw are checked (the 2011 wiki: 2 planks of one type, 2 nails of any
+// metal, hammer, saw), and the message of a shortfall.
+[label,perils_oracle]
+if (%icemt_quest = ^perils_oracle_warned) {
+    @perils_oracle_repeat;
+}
+if (%icemt_quest = ^perils_tent_remains & %icemt_oracle_tent_top = 0) {
+    @perils_oracle_warning;
+}
+~chatnpc("<p,shock>A terrible event! Oracle's tent is gone. An Oracle without a tent is like a...me without...my tent!");
+def_int $choice = ~p_choice2("What happened to your tent?", 1, "Never mind.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,quiz>What happened to your tent?");
+~chatnpc("<p,shock>Ground shakes! Ice moves! Oracle's tent is at the bottom of the mountain.");
+~chatplayer("<p,happy>I could fix your tent for you.");
+~chatnpc("<p,happy>In future language, <text_gender("man", "woman")> is a word meaning kindness.");
+
+[label,perils_oracle_repeat]
+~chatplayer("<p,neutral>Tell me what you saw again.");
+~chatnpc("<p,sad>Future can still be decided.");
+
+[label,perils_oracle_warning]
+~chatplayer("<p,happy>There, that's your tent fixed.");
+~chatnpc("<p,happy>You have a noble soul! Oh! Oh no.");
+~chatplayer("<p,quiz>What's the matter?");
+~chatnpc("<p,shock>The snow! Where has the snow gone?");
+~chatplayer("<p,quiz>What? It's right here!");
+~chatnpc("<p,sad>No, it's...gone...in the future. There is no ice on Ice Mountain...or the other ice mountains.");
+~chatplayer("<p,quiz>What other ice mountains?");
+~chatnpc("<p,sad>I'm mountains of ice. In...in the water. The sea. I'm mostly underwater. But I melt...I split, and...and then the sea gets hotter, because the ice is gone.");
+~chatplayer("<p,quiz>The sea gets hotter?");
+~chatnpc("<p,sad>Ice reflects? I am a sunbeam. White ice makes me turn around, but dark water lets me in and it rises and rises and the firebird-");
+~chatplayer("<p,quiz>The firebird? What are you talking about?");
+~chatnpc("<p,shock>My feathers! Extinguished! Island gone beneath the waves. Monks and priests must find another home. Is Varrock a desert?");
+~chatplayer("<p,quiz>Um...no?");
+~chatnpc("<p,sad>Desert stretches from Varrock to Lumbridge. Crops die. People fight over last food...all dead. Has...has this happened already?");
+~chatplayer("<p,neutral>No...I think I would have noticed.");
+~chatnpc("<p,angry>Then you must stop it!");
+~chatplayer("<p,quiz>But how?");
+~chatnpc("<p,sad>I...I can't remember. Wait, I see you stopped it somehow!");
+~perils_set_progress(^perils_oracle_warned);
+def_int $choice = ~p_choice4("It must be Drorkar's power station!", 1, "Maybe it can't be stopped.", 2, "It's a natural process. How can we change it?", 3, "Shut up, you crazy woman!", 4);
+if ($choice = 1) {
+    ~chatplayer("<p,angry>It must be Drorkar's power station!");
+    ~chatnpc("<p,sad>Our hunger will exhaust the earth and our waste will exhaust the sky.");
+} else if ($choice = 2) {
+    ~chatplayer("<p,sad>Maybe it can't be stopped.");
+    ~chatnpc("<p,sad>Future is not certain. I see future but future is confused, so I am confused.");
+} else if ($choice = 3) {
+    ~chatplayer("<p,quiz>It's a natural process. How can we change it?");
+    ~chatnpc("<p,sad>From here I could take one step and fall all the way down the mountain.");
+} else {
+    ~chatplayer("<p,angry>Shut up, you crazy woman!");
+    ~chatnpc("<p,shock>Frogs!");
+    return;
+}
+~chatplayer("<p,neutral>I'm going to go and do something!");
+~chatnpc("<p,neutral>Future can still be decided.");
+
+// The wrecked tent at the bottom of the mountain.
+[oploc1,icemt_oracle_tent_bottom]
+if (%icemt_quest ! ^perils_avalanche) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You have no room to carry the tent.");
+    return;
+}
+inv_add(inv, icemt_tent, 1);
+%icemt_oracle_tent = 0;
+~perils_set_progress(^perils_tent_remains);
+mes("You pick up the remains of the tent. You could repair it with two wooden planks, two nails, a hammer and a saw.");
+
+// The tent on its remains.
+[oplocu,icemt_oracle_tent_top]
+if (last_useitem ! icemt_tent | %icemt_quest ! ^perils_tent_remains) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%icemt_oracle_tent_top ! 1) {
+    mes("Nothing interesting happens.");
+    return;
+}
+def_obj $plank = null;
+if (inv_total(inv, woodplank) >= 2) {
+    $plank = woodplank;
+} else if (inv_total(inv, plank_oak) >= 2) {
+    $plank = plank_oak;
+} else if (inv_total(inv, plank_teak) >= 2) {
+    $plank = plank_teak;
+} else if (inv_total(inv, plank_mahogany) >= 2) {
+    $plank = plank_mahogany;
+}
+def_obj $nails = ~perils_nails;
+if ($plank = null | $nails = null | inv_total(inv, hammer) = 0 | inv_total(inv, poh_saw) = 0) {
+    mes("You need two planks of the same type, two nails, a hammer and a saw to repair the tent.");
+    return;
+}
+inv_del(inv, $plank, 2);
+inv_del(inv, $nails, 2);
+inv_del(inv, icemt_tent, 1);
+%icemt_oracle_tent_top = 2;
+p_delay(3);
+%icemt_oracle_tent_top = 0;
+mes("You repair the Oracle's tent.");
+
+// The tent on any other place (the 2011 wiki).
+[oplocu,icemt_oracle_tent_bottom]
+if (last_useitem = icemt_tent & %icemt_quest = ^perils_tent_remains) {
+    mes("You can't just rebuild the Oracle's tent anywhere. You should use the tent on the place where it used to stand.");
+    return;
+}
+mes("Nothing interesting happens.");
+
+[proc,perils_nails]()(obj)
+if (inv_total(inv, nails_bronze) >= 2) {
+    return (nails_bronze);
+}
+if (inv_total(inv, nails_iron) >= 2) {
+    return (nails_iron);
+}
+if (inv_total(inv, nails) >= 2) {
+    return (nails);
+}
+if (inv_total(inv, nails_black) >= 2) {
+    return (nails_black);
+}
+if (inv_total(inv, nails_mithril) >= 2) {
+    return (nails_mithril);
+}
+if (inv_total(inv, nails_adamant) >= 2) {
+    return (nails_adamant);
+}
+if (inv_total(inv, nails_rune) >= 2) {
+    return (nails_rune);
+}
+return (null);

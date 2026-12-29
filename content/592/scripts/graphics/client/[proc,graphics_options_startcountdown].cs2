@@ -1,0 +1,13 @@
+// 2700
+[proc,graphics_options_startcountdown](int $int0, int $int1)
+def_int $int2 = calc(clientclock + 500);
+if ($int1 = 2) {
+    if_setontimer(toplevel_fullscreen:graphics_confirm_layer, "graphics_options_countdown($int2, $int0, $int1)");
+    if_setontimer(toplevel:graphics_confirm_layer, "graphics_options_countdown($int2, $int0, $int1)");
+    ~graphics_options_opencountdown($int0);
+} else {
+    if_setontimer(loginscreen:background_layer, "graphics_options_countdown($int2, $int0, $int1)");
+    ~loginscreen_setactivemenu(loginscreen:windowmode_confirm);
+    if_setonclick(loginscreen:windowmode_confirm_yes, "graphics_options_decision(true, $int0, $int1)");
+    if_setonclick(loginscreen:windowmode_confirm_no, "graphics_options_decision(false, $int0, $int1)");
+}

@@ -90,7 +90,7 @@ if ($int8 > $int7) {
             cc_setsize(540, 40, ^setsize_abs, ^setsize_abs);
             cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
             cc_setontimer("clientscript_5692(event_comsubid, $int3, $struct9)");
-            cc_setonclick(clientscript_5697, event_comsubid, $struct9, struct_param($struct9, param_2211), "iJs");
+            cc_setonclick("clientscript_5697(event_comsubid, $struct9, struct_param($struct9, param_2211))");
             $int3 = calc(cc_getheight + $int3);
         }
         $int6 = calc($int6 + 1);
@@ -126,7 +126,7 @@ while ($int6 < $int5) {
     cc_setposition(5, 5, ^setpos_abs_left, ^setpos_abs_top);
     cc_setonmouseover("clientscript_5695(event_comsubid)");
     cc_setonmouseleave("clientscript_5696(event_comsubid)");
-    cc_setonclick(clientscript_5697, event_comsubid, $struct9, struct_param($struct9, param_2211), "iJs");
+    cc_setonclick("clientscript_5697(event_comsubid, $struct9, struct_param($struct9, param_2211))");
     $intarray0($int6) = $int6;
     $int6 = calc($int6 + 1);
 }

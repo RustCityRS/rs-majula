@@ -1,4 +1,4 @@
-#[cfg(before_647)]
+#[cfg(before_592)]
 use super::anticheat::plausible;
 use rs_io::Packet;
 use rs_protocol::network::game::client::ClientProtMessage;
@@ -12,15 +12,15 @@ use rs_protocol::network::game::client::event_mouse_click::EventMouseClick;
 use rs_protocol::network::game::client::event_mouse_move::{Cursor, EventMouseMove, MouseMoved};
 #[cfg(before_274)]
 use rs_protocol::network::game::client::event_tracking::{EventTracking, TrackedEvent};
-#[cfg(before_647)]
+#[cfg(before_592)]
 use rs_protocol::network::game::client::move_minimapclick::MoveMinimapClick;
 use rs_protocol::network::game::client_prot::ClientProt;
 
-/// The unit `EVENT_MOUSE_MOVE` times its samples in: before 647 the cursor
-/// is sampled this often, and 647 reports each of the mouse's own events.
-#[cfg(all(since_254, before_647))]
+/// The unit `EVENT_MOUSE_MOVE` times its samples in: before 592 the cursor
+/// is sampled this often, and 592 reports each of the mouse's own events.
+#[cfg(all(since_254, before_592))]
 const SAMPLE_MS: u32 = 50;
-#[cfg(since_647)]
+#[cfg(since_592)]
 const SAMPLE_MS: u32 = 20;
 /// A move report covers at most this long: the client sends one by then.
 #[cfg(since_254)]
@@ -148,7 +148,7 @@ impl InputDecoder {
                     self.tracking(at, &msg, out);
                 }
             }
-            #[cfg(before_647)]
+            #[cfg(before_592)]
             ClientProt::MoveMinimapClick => {
                 if let Some(msg) = decode::<MoveMinimapClick>(data)
                     && plausible(&msg.trailer)
@@ -198,9 +198,9 @@ impl InputDecoder {
                 }
             };
             // The 530 client counts the samples it skipped before this one.
-            #[cfg(any(before_530, since_647))]
+            #[cfg(any(before_530, since_592))]
             let units = u32::from(sample.gap);
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             let units = u32::from(sample.gap) + 1;
             ms = (ms + units * SAMPLE_MS).min(at);
             out.push(Timed { ms, input });
@@ -404,12 +404,12 @@ mod tests {
         assert_eq!(out[2].input, Input::Outside);
     }
 
-    /// 647's `EVENT_MOUSE_MOVE`: its three sizes of sample, 20ms a unit, and
+    /// 592's `EVENT_MOUSE_MOVE`: its three sizes of sample, 20ms a unit, and
     /// a cursor that leaves by the frame's left edge. A report cut short
     /// keeps what came whole.
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     #[test]
-    fn decodes_647_mouse_moves() {
+    fn decodes_592_mouse_moves() {
         #[cfg(before_742)]
         let mut buf = Packet::new(11);
         #[cfg(since_742)]
@@ -447,11 +447,18 @@ mod tests {
         let mut out = Vec::new();
         #[cfg(before_530)]
         let data = ((12 << 20) + (1 << 19) + 300 * 765 + 400_u32).to_be_bytes();
-        #[cfg(all(since_530, before_647))]
+        #[cfg(all(since_530, before_592))]
         let data = {
             let mut buf = Packet::new(6);
             buf.p2_alt3((1 << 15) | 12);
             buf.p4_alt3((300 << 16) | 400);
+            buf.data
+        };
+        #[cfg(rev = "592")]
+        let data = {
+            let mut buf = Packet::new(6);
+            buf.p4((300 << 16) | 400);
+            buf.p2_alt2((1 << 15) | 12);
             buf.data
         };
         #[cfg(since_647)]
@@ -487,8 +494,10 @@ mod tests {
         {
             #[cfg(before_530)]
             let data = [0x01, 0x80, 0x02, 0x00, 0, 0];
-            #[cfg(all(since_530, before_647))]
+            #[cfg(all(since_530, before_592))]
             let data = [0x01, 0x00, 0x00, 0x02];
+            #[cfg(rev = "592")]
+            let data = [0x02, 0x80, 0x00, 0x01];
             #[cfg(all(since_647, before_742))]
             let data = [0x02, 0x80, 0x80, 0x01];
             #[cfg(since_742)]
@@ -525,7 +534,7 @@ mod tests {
 
     /// A minimap click's trailer goes to the replay, unless no real client
     /// could have sent it.
-    #[cfg(before_647)]
+    #[cfg(before_592)]
     #[test]
     fn decodes_minimap_clicks() {
         let mut decoder = InputDecoder::default();

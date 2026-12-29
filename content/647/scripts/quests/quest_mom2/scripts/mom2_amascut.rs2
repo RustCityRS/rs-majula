@@ -1,0 +1,30 @@
+// Missing My Mummy: with Senliten's spirit restored, "Amascut's altar will boost your prayer up
+// to 4 points over maximum at the cost of 30 life points per prayer point" (2011 wiki, oldid
+// 543328). The map places her statue broken.
+
+[oploc1,mom2_statue_god_amascut_broken]
+~mom2_amascut_altar;
+
+[oploc1,mom2_statue_god_amascut]
+~mom2_amascut_altar;
+
+[proc,mom2_amascut_altar]
+if (~mom2_spirit_count < 5) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $from = max(stat(prayer), stat_base(prayer));
+def_int $extra = min(calc(stat_base(prayer) + 4 - $from), calc((%life_points - 1) / 30));
+if ($extra < 0) {
+    $extra = 0;
+}
+def_int $gain = calc($from + $extra - stat(prayer));
+if ($gain <= 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_pray, 0);
+stat_add(prayer, $gain, 0);
+if ($extra > 0) {
+    ~damage_self(calc($extra * 30));
+}

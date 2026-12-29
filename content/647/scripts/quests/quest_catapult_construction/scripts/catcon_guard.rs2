@@ -1,0 +1,141 @@
+// The Tyras guard (regicide_tyras_lazy_guard). Every line is T (Transcript:Catapult Construction,
+// rev 36858469); the emotes are ours (the transcript has none).
+// No source found: the "Alright, I'll go and speak" branch's stage (5) and the stages the guard's
+// talk changes (see quest_catapult_construction.constant).
+[opnpc1,regicide_tyras_lazy_guard]
+if (%catcon_main >= ^catapult_construction_complete) {
+    ~chatnpc("<p,happy>Thanks for yer help with the catapult. Ya got me out of some hot water there, I can tell you!");
+    ~chatplayer("<p,happy>No problem.");
+    return;
+}
+if (%catcon_main = ^catcon_not_started) {
+    @catcon_guard_start;
+}
+if (%catcon_main = ^catcon_accepted) {
+    ~chatplayer("<p,neutral>It's a shame about the broken catapult, and you losing your job and all.");
+    @catcon_guard_help;
+}
+if (%catcon_main = ^catcon_tested) {
+    @catcon_guard_reward;
+}
+if (%catcon_main = ^catcon_testing) {
+    ~chatnpc("<p,quiz>Are ya ready to test the catapult yet?");
+    @catcon_guard_ready_test;
+}
+if (%catcon_main = ^catcon_repaired) {
+    @catcon_guard_fixed;
+}
+// Stages 5 to 35: "Hello again." (T, "After agreeing to talk to General Hining" and "with the required items").
+~chatplayer("<p,neutral>Hello again.");
+~chatnpc("<p,quiz>Are ya ready to fix the catapult yet?");
+if (%catcon_main = ^catcon_metal_parts & ~catcon_has_wooden_parts = true & inv_total(inv, catcon_metal_parts) > 0) {
+    ~chatplayer("<p,happy>Yes, I've collected everything I need to repair it.");
+    @catcon_guard_repair;
+}
+~chatplayer("<p,neutral>Not yet, no.");
+~chatnpc("<p,neutral>General Hining should have a plan to fix it. Please hurry, I feel a bit silly guarding a load of rotten wood.");
+def_int $option = ~p_choice2("What will you do if you lose your job?", 1, "See you later.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,quiz>What will you do if you lose your job?");
+    ~chatnpc("<p,sad>I dunno, mate, being a guard is all I know. I ain't got no trade, no home, no money. I can't make armour, or chop wood, or fish... Perhaps I can be a tin miner, I tried that once before. It's hard work, though, and the pay is lousy.");
+    ~chatplayer("<p,neutral>It can't be much worse than standing around out here all the time.");
+    ~chatnpc("<p,neutral>I've gotten used to this way of life, see? Standing around doing nothing for hours just seems to suit me.");
+    ~chatplayer("<p,happy>I'll do what I can to help.");
+    ~chatnpc("<p,happy>Thanks, mate, yer a star, that's for sure!");
+} else {
+    ~chatplayer("<p,neutral>See you later.");
+}
+
+[label,catcon_guard_start]
+~chatplayer("<p,neutral>Hello there.");
+~chatnpc("<p,neutral>Oh, 'ello again. Thanks for that roast rabbit, filled me up a treat, that did.");
+~chatplayer("<p,quiz>So, can you keep your mind on the job now?");
+~chatnpc("<p,sad>Well, that's just it, mate. I don't think I'll have a job for much longer if General Hining has his way.");
+~chatplayer("<p,shock>The General wants to throw you out? Why?");
+~chatnpc("<p,sad>He asked me to treat the catapult wood. Stops it going rotten, see? Only trouble is, I forgot, and now the catapult frame is damp and rotted away. Yup, I'm in for it this time, the General's already cut me pay in half.");
+if (~quest_intro(struct_644) = false) {
+    return;
+}
+~catcon_raise(^catcon_accepted);
+~chatplayer("<p,quiz>Isn't there some way to repair the catapult?");
+~chatnpc("<p,quiz>I dunno, it looks a bit complicated to me. General Hining has had a catapult engineer sent to us, but, between you and me, it doesn't look like he knows what he's doing.");
+def_int $option = ~p_choice2("I guess you're going to get fired, then.", 1, "What will you do if you lose your job?", 2);
+if ($option = 1) {
+    @catcon_guard_fired;
+}
+~chatnpc("<p,sad>I dunno, lassie, being a guard is all I know. I ain't got no trade, no home, no money. I can't make armour, or chop wood, or fish... Perhaps I can be a tin miner, I tried that once before. It's hard work, though, and the pay is lousy.");
+~chatplayer("<p,neutral>It can't be much worse than standing around out here all the time.");
+~chatnpc("<p,neutral>I've gotten used to this way of life, see? Standing around doing nothing for hours just seems to suit me.");
+$option = ~p_choice2("I guess you're going to get fired, then.", 1, "Well, good luck in your future career.", 2);
+if ($option = 1) {
+    @catcon_guard_fired;
+}
+~chatplayer("<p,neutral>Well, good luck in your future career.");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>...");
+@catcon_guard_help;
+
+[label,catcon_guard_fired]
+~chatplayer("<p,neutral>I guess you're going to get fired, then.");
+~chatnpc("<p,neutral>I reckon.");
+~chatplayer("<p,neutral>...");
+~chatnpc("<p,neutral>...");
+@catcon_guard_help;
+
+[label,catcon_guard_help]
+~chatnpc("<p,quiz>Look, are ya sure there's nothing ya can do to help?");
+def_int $option = ~p_choice2("What do you suggest?", 1, "Sorry, I really don't have time for this.", 2);
+if ($option = 2) {
+    @catcon_guard_no_time;
+}
+~chatplayer("<p,quiz>What do you suggest?");
+~chatnpc("<p,neutral>If ya can repair the catapult, that'd get the General off my back. The way I figure it, I can't fix the catapult, I ain't got the skills. The engineer can't fix it, he ain't got the brains. So that only leaves you. If ya speak to General Hining, I'm sure he'd let ya work on the catapult.");
+$option = ~p_choice2("Alright, I'll go and speak to General Hining.", 1, "Sorry, I really don't have time for this.", 2);
+if ($option = 2) {
+    @catcon_guard_no_time;
+}
+~chatplayer("<p,happy>Alright, I'll go and speak to General Hining.");
+~catcon_raise(^catcon_agreed);
+~chatnpc("<p,happy>Cheers, mate! He's inside the camp, towards the back.");
+
+[label,catcon_guard_no_time]
+~chatplayer("<p,neutral>Sorry, I don't really have time for this.");
+~chatnpc("<p,sad>Oh. Well, it was nice knowing you, mate. Come back if ya have a change of heart.");
+
+// T, "Talking to the Tyras guard with the required items".
+[label,catcon_guard_repair]
+~chatnpc("<p,happy>Great! Now, there's two sides for ya to repair, remember that, so yer gonna need to use all of the parts ya have. Well, go ahead...");
+~catcon_open_repair;
+
+// T, "Talking to the Tyras guard after fixing the catapult".
+[label,catcon_guard_fixed]
+~chatnpc("<p,happy>Wow, you've made a good job of the catapult. It looks good as new! Better than new, actually. It's pretty useless, of course, but it looks nice.");
+~chatplayer("<p,shock>Useless? Give me a break, I just fixed it!");
+~chatnpc("<p,neutral>Take it easy, mate! I mean, we need to check the aim is on target. When yer launching boulders through the air, ya want to be sure where they're gonna land.");
+~chatplayer("<p,quiz>Shouldn't the catapult engineer be doing that?");
+~chatnpc("<p,neutral>That'd be difficult, General Hining sent him away. The General says there's enough idiots out in the forest without one more wandering round. I'm not sure what he meant by that, though.");
+~chatplayer("<p,quiz>Okay, so, if we test the catapult the General will be happy again?");
+~chatnpc("<p,quiz>Yeah, you aim the catapult and fire it, and I'll load and wind it. Are ya ready to test the catapult?");
+@catcon_guard_ready_test;
+
+[label,catcon_guard_ready_test]
+def_int $option = ~p_choice2("Yes, I'll have a go.", 1, "Not right now, I'm a bit busy.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Not right now, I'm a bit busy.");
+    ~chatnpc("<p,neutral>Let me know as soon as yer ready, then I can get the General off my back.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I'll have a go.");
+~chatnpc("<p,happy>Cheers, this will stop the General complaining. Okay, yer aiming for the three boulders, the ones with a large red cross on. Ya can aim the catapult left and right, and use the counterweight to change how far the shot goes. Remember, yer trying to destroy the three boulders.");
+~catcon_raise(^catcon_testing);
+~catcon_open_calibration;
+
+// T, "Talking to the Tyras guard after hitting all rocks".
+[label,catcon_guard_reward]
+~chatnpc("<p,happy>Wow, ya done a splendid job, there. The General will be happy when he hears the catapult is working again. Ya done me a real favour.");
+~chatnpc("<p,happy>I don't have much to give as a reward, but here's some stuff I found around the camp.");
+if (inv_freespace(inv) < 2) {
+    ~chatnpc("<p,sad>Oh, ya don't have enough space in your inventory. Come and see me when ya have 2 more free spaces.");
+    return;
+}
+queue(catcon_quest_complete, 0, 0);

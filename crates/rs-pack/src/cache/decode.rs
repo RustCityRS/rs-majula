@@ -1,5 +1,5 @@
 use rs_io::Packet;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_ver::STRING_TERMINATOR;
 use rs_ver::TypeId;
 
@@ -25,7 +25,7 @@ pub(super) fn read_array<T>(buf: &mut Packet, mut read: impl FnMut(&mut Packet) 
     (0..buf.g1()).map(|_| read(buf)).collect()
 }
 
-#[cfg(since_647)]
+#[cfg(since_592)]
 pub(super) fn read_versioned_str(buf: &mut Packet) -> String {
     let version = buf.g1();
     assert_eq!(version, 0, "Unknown versioned string: {version}");

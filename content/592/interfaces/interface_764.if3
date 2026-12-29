@@ -1,0 +1,974 @@
+// 764:0
+[background]
+type=layer
+width=512
+height=334
+transmitop=10
+op10= 
+
+// 764:1
+[title]
+type=text
+x=91
+y=3
+width=344
+height=17
+textfont=b12_full
+text=Choose an Objective:
+textalignh=centre
+textshadow=yes
+colour=0xf2aa3e
+transmitop=10
+op10=     
+
+// 764:2
+[closebutton]
+type=graphic
+x=479
+y=3
+width=16
+height=16
+graphic="v2_stone_close_button,0"
+colour=0xffffffff
+transmitop=1,10
+op1=Close
+op10= 
+onmouseover=graphic_swapper(event_com, "v2_stone_close_button,1")
+onmouseleave=graphic_swapper(event_com, "v2_stone_close_button,0")
+onop=closebutton_click
+
+// 764:3
+[com_3]
+type=text
+x=59
+y=25
+width=76
+height=15
+textfont=p11_full
+text=(Recommended)
+textshadow=yes
+colour=0xcc0033
+
+// 764:4
+[com_4]
+type=layer
+x=180
+y=300
+width=100
+height=18
+xmode=abs_centre
+
+// 764:5
+[com_5]
+type=rectangle
+width=100
+height=18
+layer=com_4
+colour=0x000000
+
+// 764:6
+[com_6]
+type=rectangle
+width=98
+height=16
+xmode=abs_centre
+ymode=abs_centre
+layer=com_4
+colour=0x453b2c
+fill=yes
+transmitop=10
+op10= 
+
+// 764:7
+[com_7]
+type=text
+y=1
+width=100
+height=16
+xmode=abs_centre
+layer=com_4
+textfont=p11_full
+text=More objectives...
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xf2aa3e
+transmitop=1,10
+op1=More objectives
+op10= 
+onmouseover=text_colour_swapper(event_com, 0xffcd3e)
+onmouseleave=text_colour_swapper(event_com, 0xf2aa3e)
+
+// 764:8
+[com_8]
+type=layer
+x=9
+y=36
+width=158
+height=130
+transmitop=1
+op1=Select
+onmouseover=clientscript_1890(1, event_com)
+onmouseleave=clientscript_1891(1)
+
+// 764:9
+[com_9]
+type=graphic
+width=8
+height=130
+layer=com_8
+graphic=graphic_2283
+colour=0xffffffff
+
+// 764:10
+[com_10]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_8
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 764:11
+[com_11]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_8
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 764:12
+[icon1]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_8
+graphic="staticons_high_res_clean,15"
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:13
+[com_13]
+type=text
+x=55
+y=4
+width=96
+height=52
+layer=com_8
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=   
+
+// 764:14
+[com_14]
+type=text
+x=4
+y=57
+width=148
+height=72
+layer=com_8
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.Plus the French bit!
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=   
+
+// 764:15
+[com_15]
+type=layer
+x=175
+y=36
+width=158
+height=130
+transmitop=1,10
+op1=Select
+op10= 
+onmouseover=clientscript_1890(2, event_com)
+onmouseleave=clientscript_1891(2)
+
+// 764:16
+[com_16]
+type=graphic
+width=8
+height=128
+layer=com_15
+graphic=graphic_2283
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 764:17
+[com_17]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_15
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:18
+[com_18]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_15
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:19
+[icon2]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_15
+graphic="staticons_high_res_clean,13"
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:20
+[com_20]
+type=layer
+x=339
+y=36
+width=158
+height=130
+transmitop=1,10
+op1=Select
+op10= 
+onmouseover=clientscript_1890(3, event_com)
+onmouseleave=clientscript_1891(3)
+
+// 764:21
+[com_21]
+type=graphic
+width=8
+height=130
+layer=com_20
+graphic=graphic_2283
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:22
+[com_22]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_20
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:23
+[com_23]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_20
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:24
+[icon3]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_20
+graphic="staticons_high_res_clean,3"
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:25
+[com_25]
+type=layer
+x=9
+y=170
+width=158
+height=130
+transmitop=1,10
+op1=Select
+op10= 
+onmouseover=clientscript_1890(4, event_com)
+onmouseleave=clientscript_1891(4)
+
+// 764:26
+[com_26]
+type=graphic
+width=8
+height=130
+layer=com_25
+graphic=graphic_2283
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 764:27
+[com_27]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_25
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:28
+[com_28]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_25
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:29
+[icon4]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_25
+graphic="staticons_high_res_clean,17"
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:30
+[com_30]
+type=text
+x=55
+y=2
+width=96
+height=52
+layer=com_25
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=    
+
+// 764:31
+[com_31]
+type=text
+x=3
+y=57
+width=148
+height=72
+layer=com_25
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=    
+
+// 764:32
+[com_32]
+type=layer
+x=175
+y=170
+width=158
+height=130
+transmitop=1,10
+op1=Select
+op10=  
+onmouseover=clientscript_1890(5, event_com)
+onmouseleave=clientscript_1891(5)
+
+// 764:33
+[com_33]
+type=graphic
+width=8
+height=130
+layer=com_32
+graphic=graphic_2283
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:34
+[com_34]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_32
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:35
+[com_35]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_32
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:36
+[icon5]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_32
+graphic="staticons_high_res_clean,11"
+colour=0xffffffff
+transmitop=10
+op10=     
+
+// 764:37
+[com_37]
+type=text
+x=55
+y=2
+width=96
+height=52
+layer=com_32
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=     
+
+// 764:38
+[com_38]
+type=text
+x=3
+y=57
+width=147
+height=72
+layer=com_32
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=     
+
+// 764:39
+[com_39]
+type=layer
+x=339
+y=170
+width=158
+height=130
+transmitop=1,10
+op1=Select
+op10=  
+onmouseover=clientscript_1890(6, event_com)
+onmouseleave=clientscript_1891(6)
+
+// 764:40
+[com_40]
+type=layer
+x=10
+y=34
+width=159
+height=132
+hide=yes
+
+// 764:41
+[com_41]
+type=graphic
+y=-1
+width=8
+height=134
+layer=com_40
+graphic=graphic_2285
+colour=0xffffffff
+transmitop=10
+op10= 
+
+// 764:42
+[com_42]
+type=graphic
+x=1
+width=8
+height=134
+xmode=abs_right
+ymode=abs_centre
+layer=com_40
+graphic=graphic_2285
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:43
+[com_43]
+type=graphic
+x=7
+width=143
+height=134
+ymode=abs_centre
+layer=com_40
+graphic=graphic_2286
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:44
+[com_44]
+type=graphic
+width=8
+height=130
+layer=com_39
+graphic=graphic_2283
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:45
+[com_45]
+type=graphic
+width=8
+height=130
+xmode=abs_right
+layer=com_39
+graphic=graphic_2283
+hflip=yes
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:46
+[com_46]
+type=graphic
+x=8
+width=142
+height=130
+layer=com_39
+graphic=graphic_2284
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:47
+[icon6]
+type=graphic
+x=4
+y=5
+width=52
+height=52
+layer=com_39
+graphic="staticons_high_res_clean,2"
+colour=0xffffffff
+transmitop=10
+op10=     
+
+// 764:48
+[com_48]
+type=text
+x=55
+y=2
+width=95
+height=52
+layer=com_39
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=     
+
+// 764:49
+[com_49]
+type=text
+x=3
+y=57
+width=147
+height=72
+layer=com_39
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=     
+
+// 764:50
+[com_50]
+type=text
+x=55
+y=1
+width=95
+height=52
+layer=com_20
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=    
+
+// 764:51
+[com_51]
+type=text
+x=3
+y=56
+width=147
+height=72
+layer=com_20
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=    
+
+// 764:52
+[com_52]
+type=text
+x=55
+y=4
+width=96
+height=52
+layer=com_15
+textfont=p11_full
+text=Increase Cooking from level 5 to level 10
+textlineheight=13
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xcd9b00
+transmitop=10
+op10=    
+
+// 764:53
+[com_53]
+type=text
+x=3
+y=57
+width=148
+height=72
+layer=com_15
+textfont=p11_full
+text= I am a test sentence to demonstrate how much space we have to write reasons for doing objectives. Not very much. Much much.
+textlineheight=11
+textalignh=centre
+textalignv=centre
+colour=0xcdcdcd
+transmitop=10
+op10=    
+
+// 764:54
+[drop_shadow]
+type=rectangle
+width=506
+height=329
+layer=background
+colour=0x000000
+fill=yes
+transmitop=10
+opbase=  
+op10= 
+
+// 764:55
+[drop_shadow_1]
+type=rectangle
+x=1
+y=1
+width=506
+height=329
+layer=background
+colour=0x000000
+fill=yes
+trans=180
+transmitop=10
+opbase=  
+op10=  
+
+// 764:56
+[drop_shadow_2]
+type=rectangle
+x=2
+y=2
+width=506
+height=329
+layer=background
+colour=0x000000
+fill=yes
+trans=180
+transmitop=10
+opbase=  
+op10=   
+
+// 764:57
+[drop_shadow_3]
+type=rectangle
+x=3
+y=3
+width=506
+height=329
+layer=background
+colour=0x000000
+fill=yes
+trans=180
+transmitop=10
+opbase=  
+op10=    
+
+// 764:58
+[drop_shadow_4]
+type=rectangle
+x=4
+y=4
+width=506
+height=329
+layer=background
+colour=0x000000
+fill=yes
+trans=180
+transmitop=10
+opbase=  
+op10=     
+
+// 764:59
+[background_top]
+type=graphic
+x=8
+y=22
+width=22
+height=70
+widthmode=minus
+layer=background
+graphic=graphic_2042
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:60
+[background_mid]
+type=graphic
+x=8
+y=92
+width=22
+height=150
+widthmode=minus
+heightmode=minus
+layer=background
+graphic=km_middlefillcolour
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=   
+
+// 764:61
+[background_bot]
+type=graphic
+x=8
+y=12
+width=22
+height=46
+widthmode=minus
+ymode=abs_bottom
+layer=background
+graphic=graphic_2038
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=  
+
+// 764:62
+[background_border]
+type=rectangle
+x=7
+y=22
+width=20
+height=34
+widthmode=minus
+heightmode=minus
+layer=background
+colour=0x000000
+transmitop=10
+op10= 
+
+// 764:63
+[border_left]
+type=graphic
+x=-13
+y=32
+width=32
+height=69
+heightmode=minus
+layer=background
+graphic="v2_stone_borders,1"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:64
+[border_right]
+type=graphic
+x=-6
+y=32
+width=32
+height=69
+heightmode=minus
+xmode=abs_right
+layer=background
+graphic="v2_stone_borders,3"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:65
+[border_top]
+type=graphic
+x=32
+width=70
+height=32
+widthmode=minus
+layer=background
+graphic="v2_stone_borders,36"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=        
+
+// 764:66
+[border_bottom]
+type=graphic
+x=32
+y=-7
+width=70
+height=32
+widthmode=minus
+ymode=abs_bottom
+layer=background
+graphic="v2_stone_borders,2"
+tiling=yes
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:67
+[border_top_left]
+type=graphic
+width=32
+height=32
+layer=background
+graphic="v2_stone_borders,35"
+colour=0xffffffff
+transmitop=10
+op10=        
+
+// 764:68
+[border_top_right]
+type=graphic
+x=6
+width=32
+height=32
+xmode=abs_right
+layer=background
+graphic="v2_stone_borders,37"
+colour=0xffffffff
+transmitop=10
+op10=        
+
+// 764:69
+[border_bottom_left]
+type=graphic
+y=5
+width=32
+height=32
+ymode=abs_bottom
+layer=background
+graphic="v2_stone_borders,6"
+colour=0xffffffff
+transmitop=10
+op10=    
+
+// 764:70
+[border_bottom_right]
+type=graphic
+x=6
+y=5
+width=32
+height=32
+xmode=abs_right
+ymode=abs_bottom
+layer=background
+graphic="v2_stone_borders,7"
+colour=0xffffffff
+transmitop=10
+op10=    

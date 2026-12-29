@@ -1,0 +1,101 @@
+// Living Rock Caverns mining. 2011 wiki, "Living Rock Caverns" (rev 540891),
+// "Concentrated coal deposit" (rev 526312) and "Concentrated gold deposit"
+// (rev 526315). The rope down is in the Dwarven Mine; the rocks stand
+// collapsed in cache 786's map and are replenished for a while; the ore can
+// be deposited at the pulley lift.
+
+[oploc1,lrc_entrance_rope]
+if (map_members = ^false) {
+    mes("You need to be on a members' world to access this content.");
+    return;
+}
+p_arrivedelay;
+// STAND-IN: the landing tile and climb anim, south of the exit rope and the ladder's.
+~climb_ladder(0_57_80_3_2, false);
+
+[oploc1,lrc_exit_rope]
+p_arrivedelay;
+// STAND-IN: the landing tile and climb anim, on the soil east of the rock the
+// entrance rope is tied to (the tiles around the rope are chasm) and the ladder's.
+~climb_ladder(0_47_153_6_39, true);
+
+// The rocks. A click while collapsed has no option (cache 786).
+[oploc1,mineral_deposit] @mining_firstswing(get_ore_concentrated);
+[oploc3,mineral_deposit] @mining_continue(get_ore_concentrated);
+[oploc4,mineral_deposit]
+// STAND-IN: the concentrated rock's prospect line, the normal rock's.
+@prospect_rock(finish_prospect_normal);
+[oploc1,mineral_deposit_45076] @mining_firstswing(get_ore_concentrated);
+[oploc3,mineral_deposit_45076] @mining_continue(get_ore_concentrated);
+[oploc4,mineral_deposit_45076]
+@prospect_rock(finish_prospect_normal);
+
+// "These rocks never deplete" until they collapse: no loc_change and no gem.
+[label,get_ore_concentrated]
+db_find(mining_table:rock, loc_type);
+def_dbrow $data = db_findnext;
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = false) {
+    p_oploc(3);
+    return;
+}
+def_namedobj $output = db_getfield($data, mining_table:rock_output, 0);
+def_int $count = 1;
+// STAND-IN: the chance of two ores, 1 in 10 (the recordings show about 2 in 23 and 2 in 10).
+if (random(10) = 0) {
+    $count = 2;
+}
+def_int $room = inv_freespace(inv);
+inv_add(inv, $output, 1);
+if ($count = 2) {
+    // With one slot left the second ore falls to the ground.
+    if ($room > 1) {
+        inv_add(inv, $output, 1);
+    } else {
+        obj_add(coord, $output, 1, ^lootdrop_duration);
+    }
+}
+~givexp(mining, multiply(db_getfield($data, mining_table:rock_exp, 0), $count));
+// The recordings' double line is for coal; no 2011 source gives gold's.
+if ($count = 2 & $output = coal) {
+    mes("You manage to mine two pieces of coal!");
+} else {
+    mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
+}
+p_oploc(3);
+
+// The replenishing. The map has no driver npc, so one of the cavern's own
+// creatures, which stands there from the start, carries the timer.
+[ai_spawn,lrc_rock_creature_critter]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+if (npc_coord = 0_56_79_25_58) {
+    npc_settimer(10);
+}
+
+[ai_timer,lrc_rock_creature_critter]
+~lrc_replenish(0_56_79_31_34, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_56_79_41_51, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_56_80_63_22, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_57_79_16_34, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_57_79_26_42, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_57_79_39_51, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_57_80_42_5, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_57_80_42_26, collapsed_mineral_deposit, mineral_deposit);
+~lrc_replenish(0_56_79_53_38, collapsed_mineral_deposit_45075, mineral_deposit_45076);
+~lrc_replenish(0_56_80_45_28, collapsed_mineral_deposit_45075, mineral_deposit_45076);
+~lrc_replenish(0_57_79_19_19, collapsed_mineral_deposit_45075, mineral_deposit_45076);
+~lrc_replenish(0_57_80_29_40, collapsed_mineral_deposit_45075, mineral_deposit_45076);
+
+[proc,lrc_replenish](coord $rock, loc $collapsed, loc $live)
+if (loc_find($rock, $collapsed) = false) {
+    return;
+}
+// STAND-IN: how often a collapsed rock is replenished (1 in 10 each 6 seconds)
+// and how long it stays (1 to 3 minutes); no source gives either.
+if (random(10) = 0) {
+    loc_change($live, calc(100 + random(201)));
+}

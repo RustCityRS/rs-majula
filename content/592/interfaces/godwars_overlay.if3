@@ -1,0 +1,135 @@
+// 601:0
+[killcounts]
+type=layer
+x=10
+y=10
+width=100
+height=75
+xmode=abs_right
+onload=godwars_overlay_init(event_com, godwars_overlay:title, godwars_overlay:armadyl, godwars_overlay:bandos, godwars_overlay:saradomin, godwars_overlay:zamorak, godwars_overlay:armadyl_total, godwars_overlay:bandos_total, godwars_overlay:saradomin_total, godwars_overlay:zamorak_total)
+
+// 601:1
+[title]
+type=text
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=killcounts
+textfont=p11_full
+text=Killcounts
+textalignh=centre
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 601:2
+[armadyl]
+type=text
+y=15
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=killcounts
+textfont=p11_full
+text=Armadyl kills:
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 601:3
+[bandos]
+type=text
+y=30
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=killcounts
+textfont=p11_full
+text=Bandos kills:
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 601:4
+[saradomin]
+type=text
+y=45
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=killcounts
+textfont=p11_full
+text=Saradomin kills:
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 601:5
+[zamorak]
+type=text
+y=60
+height=15
+widthmode=minus
+xmode=abs_centre
+layer=killcounts
+textfont=p11_full
+text=Zamorak kills:
+textalignv=centre
+textshadow=yes
+colour=0xff981f
+
+// 601:6
+[armadyl_total]
+type=text
+y=15
+height=15
+widthmode=minus
+xmode=abs_right
+layer=killcounts
+textfont=p11_full
+textalignh=right
+textalignv=centre
+textshadow=yes
+colour=0x66ffff
+
+// 601:7
+[bandos_total]
+type=text
+y=30
+height=15
+widthmode=minus
+xmode=abs_right
+layer=killcounts
+textfont=p11_full
+textalignh=right
+textalignv=centre
+textshadow=yes
+colour=0x66ffff
+
+// 601:8
+[saradomin_total]
+type=text
+y=45
+height=15
+widthmode=minus
+xmode=abs_right
+layer=killcounts
+textfont=p11_full
+textalignh=right
+textalignv=centre
+textshadow=yes
+colour=0x66ffff
+
+// 601:9
+[zamorak_total]
+type=text
+y=60
+height=15
+widthmode=minus
+xmode=abs_right
+layer=killcounts
+textfont=p11_full
+textalignh=right
+textalignv=centre
+textshadow=yes
+colour=0x66ffff

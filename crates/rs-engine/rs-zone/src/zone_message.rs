@@ -7,7 +7,7 @@ use rs_protocol::network::game::server::loc_customise::LocCustomise;
 use rs_protocol::network::game::server::loc_del::LocDel;
 #[cfg(before_647)]
 use rs_protocol::network::game::server::loc_merge::LocMerge;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::loc_prefetch::LocPrefetch;
 use rs_protocol::network::game::server::map_anim::MapAnim;
 use rs_protocol::network::game::server::map_projanim::MapProjAnim;
@@ -23,7 +23,7 @@ use rs_protocol::network::game::server::obj_reveal::ObjReveal;
 use rs_protocol::network::game::server::sound_area::SoundArea;
 #[cfg(since_647)]
 use rs_protocol::network::game::server::sound_vorbis_area::SoundVorbisArea;
-#[cfg(since_647)]
+#[cfg(since_592)]
 use rs_protocol::network::game::server::text_coord::TextCoord;
 use rs_protocol::network::game::zone_prot::ZoneProt;
 
@@ -59,13 +59,17 @@ macro_rules! zone_messages {
             ///
             /// # Side Effects
             ///
-            /// Advances `buf.pos` by `1 + message.sizeof()` bytes.
+            /// Advances the packet cursor by `sizeof_zone()` bytes.
             pub fn encode_zone(&self, buf: &mut Packet) {
                 match self {
                     $($(#[$meta])* Self::$variant(m) => {
                         buf.p1(ZoneProt::$variant as u8);
                         m.encode(buf);
                     },)+
+                }
+                #[cfg(rev = "592")]
+                if matches!(self, Self::MapAnim(_)) {
+                    buf.p1(0);
                 }
             }
 
@@ -74,14 +78,13 @@ macro_rules! zone_messages {
             /// Includes the 1-byte protocol opcode prefix plus the message-specific payload size.
             /// Used to pre-allocate the shared byte buffer in
             /// [`Zone::compute_shared`](crate::zone::Zone::compute_shared).
-            ///
-            /// # Returns
-            ///
-            /// The total byte count: `1 + message.sizeof()`.
             pub fn sizeof_zone(&self) -> usize {
-                1 + match self {
+                let size = 1 + match self {
                     $($(#[$meta])* Self::$variant(m) => m.sizeof(),)+
-                }
+                };
+                #[cfg(rev = "592")]
+                let size = size + usize::from(matches!(self, Self::MapAnim(_)));
+                size
             }
         }
     };
@@ -99,7 +102,7 @@ zone_messages! {
     LocMerge(LocMerge),
     #[cfg(since_647)]
     LocCustomise(LocCustomise),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     LocPrefetch(LocPrefetch),
     MapAnim(MapAnim),
     MapProjAnim(MapProjAnim),
@@ -111,6 +114,28 @@ zone_messages! {
     SoundArea(SoundArea),
     #[cfg(since_647)]
     SoundVorbisArea(SoundVorbisArea),
-    #[cfg(since_647)]
+    #[cfg(since_592)]
     TextCoord(TextCoord),
+}
+
+#[cfg(all(test, rev = "592"))]
+mod tests {
+    use super::*;
+    use rs_ver::TypeId;
+
+    #[test]
+    fn enclosed_map_anim_carries_an_extra_byte() {
+        let anim = MapAnim {
+            coord: 0x21,
+            spotanim: TypeId::new(0x1234),
+            height: 5,
+            delay: 0x6789,
+        };
+        assert_eq!(anim.sizeof(), 6);
+        let message = ZoneMessage::MapAnim(anim);
+        let mut buf = Packet::new(message.sizeof_zone());
+        message.encode_zone(&mut buf);
+        assert_eq!(buf.pos, message.sizeof_zone());
+        assert_eq!(buf.data, [14, 0x21, 0x12, 0x34, 5, 0x67, 0x89, 0]);
+    }
 }

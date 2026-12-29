@@ -1,0 +1,505 @@
+// Hunt for Red Raktuber, part 5: the submarine, the brig, the deserted island and Chuck.
+// Dialogue and messages are the later wiki's transcript (rev 37051625).
+
+[proc,rak_captain](string $string)
+~chatnpc_specific("Captain Marlin", peng_rak_penguin_sub_captain, $string);
+
+[proc,rak_pax](string $string)
+~chatnpc_specific("Pescaling Pax", peng_pescaling_cutscene, $string);
+
+[proc,rak_traitor](string $string)
+~chatnpc_specific("Penguin (dwarf)", peng_rak_disguise_penguin_dwarf, $string);
+
+[proc,rak_chuck](string $string)
+~chatnpc_specific("Chuck", chuck, $string);
+
+// Larry at Yanille, with the telegram read.
+[opnpc1,peng_rak_multi_larry_yan]
+if (%peng_rak_quest < ^red_raktuber_telegram_shown | %peng_rak_quest >= ^red_raktuber_sabotaged) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (%peng_transmog = 1) {
+    ~rak_larry_ice("<p,neutral>Well, blow on the conch shell already!");
+    return;
+}
+~rak_larry_ice("<p,neutral>Well, now you embark on an exciting adventure. Enclosed spaces, surrounded by enemies, trapped under hundreds of feet of water. No, I don't envy you one bit.");
+~chatplayer("<p,sad>Gee, thanks, Larry. You're really great for my morale.");
+~rak_larry_ice("<p,happy>That's what I'm here for! To remind you of the impending doom you face. Now then, do you have everything you need?");
+def_boolean $hat = false;
+if (%peng_rak_hat = 1 & (inv_total(inv, peng_rak_hat_pufferfish) > 0 | inv_total(worn, peng_rak_hat_pufferfish) > 0)) {
+    $hat = true;
+} else if (%peng_rak_hat = 2 & (inv_total(inv, peng_rak_hat_octopus) > 0 | inv_total(worn, peng_rak_hat_octopus) > 0)) {
+    $hat = true;
+} else if (%peng_rak_hat = 3 & (inv_total(inv, peng_rak_hat_monkfish) > 0 | inv_total(worn, peng_rak_hat_monkfish) > 0)) {
+    $hat = true;
+} else if (%peng_rak_hat = 4 & (inv_total(inv, peng_rak_hat_stingray) > 0 | inv_total(worn, peng_rak_hat_stingray) > 0)) {
+    $hat = true;
+}
+if (inv_total(inv, peng_suit_wound) = 0) {
+    ~chatplayer("<p,sad>I've forgotten to bring the penguin suit.");
+} else if ($hat = false) {
+    ~chatplayer("<p,sad>I've forgotten to bring the fish hat the captured penguin was wearing in the interrogation room.");
+} else if (inv_total(inv, peng_rak_conch) = 0) {
+    ~chatplayer("<p,sad>I've forgotten to bring the conch shell to call the submarine.");
+} else if (inv_total(inv, peng_rak_toolbox) = 0) {
+    ~chatplayer("<p,sad>I've forgotten to bring the toolbox the dwarves gave me.");
+} else {
+    ~chatplayer("<p,happy>I have everything I need. Now I just need to call the submarine! The prisoner said I needed to blow the conch and then do a signal to let the submarine know I want to board.");
+    ~rak_larry_ice("<p,neutral>Good, good.");
+    ~rak_larry_ice("<p,neutral>I'm, um, going to hide when you do the call. I don't want to see that...I mean, be seen.");
+    ~rak_larry_ice("<p,neutral>Yes, I don't want to be seen by it and give away your secret.");
+    ~rak_larry_ice("<p,neutral>We'd better get you into that penguin suit. Are you ready?");
+    @red_raktuber_ready;
+}
+~rak_larry_ice("<p,angry>Well you can't go on the submarine without all your equipment!");
+
+// The conch and the greeting.
+[opheld1,peng_rak_conch]
+if (%peng_rak_quest < ^red_raktuber_telegram_shown | %peng_rak_quest = ^red_raktuber_complete | distance(coord, ^red_raktuber_periscope) > 8) {
+    mes("Nothing responds to the conch's call.");
+    return;
+}
+if (%peng_transmog ! 1) {
+    ~chatplayer("<p,neutral>I should probably get in the penguin suit before calling the submarine.");
+    return;
+}
+if (inv_total(worn, peng_rak_hat_pufferfish) = 0 & inv_total(worn, peng_rak_hat_octopus) = 0 & inv_total(worn, peng_rak_hat_monkfish) = 0 & inv_total(worn, peng_rak_hat_stingray) = 0) {
+    ~chatplayer("<p,neutral>I need to be wearing the fish hat the captured penguin was wearing in the interrogation room.");
+    ~chatplayer("<p,neutral>I probably shouldn't get aboard without it.");
+    return;
+}
+%peng_emote_check = 0;
+%peng_rak_sub_periscope = 1;
+if_openside(peng_emote);
+
+[if_button1,peng_emote:peng_emote_shiver] @red_raktuber_signal(1);
+[if_button1,peng_emote:peng_emote_spin] @red_raktuber_signal(2);
+[if_button1,peng_emote:peng_emote_clap] @red_raktuber_signal(3);
+[if_button1,peng_emote:peng_emote_bow] @red_raktuber_signal(4);
+[if_button1,peng_emote:peng_emote_cheer] @red_raktuber_signal(5);
+[if_button1,peng_emote:peng_emote_wave] @red_raktuber_signal(6);
+[if_button1,peng_emote:peng_emote_preen] @red_raktuber_signal(7);
+[if_button1,peng_emote:peng_emote_flap] @red_raktuber_signal(8);
+
+[label,red_raktuber_signal](int $emote)
+if (%peng_rak_sub_periscope ! 1) {
+    return;
+}
+def_int $expected = %peng_emote_1;
+if (%peng_emote_check = 1) {
+    $expected = %peng_emote_2;
+} else if (%peng_emote_check = 2) {
+    $expected = %peng_emote_3;
+}
+if ($emote ! $expected) {
+    if_close;
+    %peng_rak_sub_periscope = 0;
+    mes("That is not the right greeting.");
+    ~chatplayer("<p,sad>I don't think that was the right signal. The submarine is leaving...");
+    mes("The submarine sinks back into the water.");
+    return;
+}
+if (%peng_emote_check = 0) {
+    %peng_emote_check = 1;
+    ~chatplayer("<p,happy>Whew, that was right. Two more moves to do. If I get those right, They should let me onboard.");
+    if_openside(peng_emote);
+    return;
+}
+if (%peng_emote_check = 1) {
+    %peng_emote_check = 2;
+    ~chatplayer("<p,happy>I just need to do one more move and I'll have gotten the greeting right.");
+    if_openside(peng_emote);
+    return;
+}
+def_boolean $hat = false;
+if (%peng_rak_hat = 1 & inv_total(worn, peng_rak_hat_pufferfish) > 0) {
+    $hat = true;
+} else if (%peng_rak_hat = 2 & inv_total(worn, peng_rak_hat_octopus) > 0) {
+    $hat = true;
+} else if (%peng_rak_hat = 3 & inv_total(worn, peng_rak_hat_monkfish) > 0) {
+    $hat = true;
+} else if (%peng_rak_hat = 4 & inv_total(worn, peng_rak_hat_stingray) > 0) {
+    $hat = true;
+}
+if_close;
+%peng_rak_sub_periscope = 0;
+if ($hat = false) {
+    ~chatplayer("<p,confused>I don't understand. I did the signal right! Why is the submarine leaving?");
+    ~rak_larry_ice("<p,neutral>Maybe there's something different. Did the captive penguin look different in any way?");
+    return;
+}
+if (%peng_rak_quest >= ^red_raktuber_sabotaged) {
+    p_telejump(^red_raktuber_island_coord);
+    return;
+}
+if (%peng_rak_quest = ^red_raktuber_brig) {
+    p_telejump(^red_raktuber_brig_coord);
+} else {
+    p_telejump(^red_raktuber_sub_coord);
+}
+mes("You enter the submarine.");
+mes("The water pressure of the ocean exhausts you.<br>You couldn't run even if you wanted to.");
+healenergy(-10000);
+if (%peng_rak_quest < ^red_raktuber_aboard) {
+    ~red_raktuber_set_progress(^red_raktuber_aboard);
+}
+
+// The captain stands behind his desk on blocked tiles (l55_90 1 50 42), so no tile beside
+// him can be walked to; he is spoken to across it.
+[opnpc1,peng_rak_penguin_sub_captain] @red_raktuber_captain;
+[apnpc1,peng_rak_penguin_sub_captain]
+if (npc_range(coord) > 4) {
+    p_aprange(4);
+    return;
+}
+@red_raktuber_captain;
+
+[label,red_raktuber_captain]
+if (%peng_rak_quest ! ^red_raktuber_aboard) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~rak_captain("<p,neutral>So, you've come to see me.");
+~chatplayer("<p,neutral>Yes, sir. I've come to report.");
+~rak_captain("<p,angry>No, you've come to destroy me.");
+~chatplayer("<p,confused>No...no, really sir. I delivered your message to HQ and now I'm reporting back to you.");
+~rak_captain("<p,neutral>You came back all the way from the Iceberg, just to report? No, you are here to fulfill your mission.");
+~chatplayer("<p,confused>I don't know what you mean, sir.");
+~rak_captain("<p,neutral>You were approached; perhaps because you're insignificant and merely their errand boy, or perhaps because they underestimate you, and you are very important. You were to carry out this task of vital importance: to save everyone...to save yourself. That is why you're here, isn't it? There's no point in lying about it. Honesty is a virtue, isn't that what we're taught?");
+def_int $choice = ~p_choice2_header("Honest", 1, "Lie", 2, "Tell him the truth or keep lying?");
+if ($choice = 1) {
+    ~chatplayer("<p,sad>Okay, you're right. How could you know my purpose? How do you know why I'm here?");
+} else {
+    ~chatplayer("<p,neutral>Sir, I've returned from the mission you sent me on. I successfully delivered your message to HQ and came back.");
+    ~rak_captain("<p,neutral>How much truth can you handle?");
+    ~chatplayer("<p,confused>I suppose it depends on what the truth is.");
+    ~rak_captain("<p,neutral>How true.<br> The truth that you don't seem to be able to handle, nor speak of, is that you were sent here to wreck my plans. Who sent you, doesn't really matter.");
+    ~chatplayer("<p,confused>How can you possibly know that?");
+}
+~rak_captain("<p,neutral>You would have fooled any soldier who'd merely spent time in the water. I have not merely spent time in it, I have become one with it.");
+~chatplayer("<p,confused>That sounds a bit crazy.");
+~rak_captain("<p,angry>No, it's not crazy. My thinking is crystal clear. Everyone else is mad.");
+~rak_captain("<p,neutral>Did you even stop to consider why? Why you were sent to stop me? Did you ponder if what you were doing was right, or if what I was doing was wrong? Did anything you've done even make sense?");
+~rak_captain("<p,neutral>Look outside that window. You can look, but you don't understand. The sea is always at war, it is terrible and beautiful in its battles. So terrible, that at times you cannot look at it, not through your own eyes. That is what I have learned to do. I have learned to see the sea, and the world, with new eyes.");
+~chatplayer("<p,confused>That doesn't make sense.");
+~rak_captain("<p,angry>Sense! Of course it doesn't make sense to you. Your senses are dull. They are dulled with the lies and orders that you follow without thinking. For too long, penguins have been the servants of the landed. We have been dominated by humans, by polar bears, by those who could never compete with us once we are in the sea. Our Pescaling is obsessed with dominating them, even adopting their tactics of war. But to truly succeed and begin anew, we must become one with the sea. We must harness its power and become a force of nature. Only then will we wipe out the wrongs done to us. You were sent here to destroy me, but you don't even know me. You will never sea.");
+~chatplayer("<p,confused>Don't you mean see?");
+~rak_captain("<p,neutral>No. For you cannot sea nor see. Every night I dream that I slither along the edge of a knife. At times I am certain I shall fall, but I still slither. At the end of the dream I see myself. Do you know what I see?");
+~chatplayer("<p,confused>You, uh, see yourself?");
+~rak_captain("<p,neutral>No, I see...");
+~rak_captain("<p,neutral>That we are all but slugs. Slugs, the lowliest and highest of life forms, all at once. I am a slug, and one day, you and all your kind will be as well. My men already have begun their journey, though they have taken to wearing fish on their heads, but it is a start. Then, all penguins will join us and together we will bring the world to the mercy of the sea.");
+~rak_captain("<p,angry>I grow tired of your presence. Your mission has failed, but as we are on our way to complete our mission, I can't take the time to dispose of you as I would like. So, you will enjoy some time in the brig.");
+~rak_captain("<p,angry>Guards!");
+inv_del(inv, peng_rak_toolbox, 1);
+~red_raktuber_set_progress(^red_raktuber_brig);
+p_telejump(^red_raktuber_brig_coord);
+~chatplayer("<p,confused>That was a slug on his head! No wonder he's gone mad...");
+~chatplayer("<p,sad>Aww, they took my toolbox. How am I going to disable the sub now?");
+
+// The brig.
+[oploc1,peng_rak_sub_brig_bars_door_closed]
+if (inv_total(inv, peng_rak_tool_swordfish) = 0) {
+    ~chatplayer("<p,sad>It's locked. I need to find something to use on this lock, if I'm going to get out of here!");
+    return;
+}
+mes("You use the swordfish to pick the lock.");
+if (%peng_rak_sub_unlock = 0) {
+    %peng_rak_sub_unlock = 1;
+    stat_advance(thieving, 1000);
+}
+if (coordx(coord) >= ^red_raktuber_brig_door_x) {
+    p_telejump(^red_raktuber_brig_inside);
+} else {
+    p_telejump(^red_raktuber_brig_outside);
+}
+
+[oploc1,peng_rak_sub_hatstand]
+if (%peng_rak_quest ! ^red_raktuber_brig) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,neutral>They seem to be storing spare hats and other weird things on this hatstand. I wonder if there's anything useful.");
+mes("You search the hatstand.");
+def_int $missing = 0;
+if (inv_total(inv, peng_rak_tool_crab) = 0) {
+    $missing = add($missing, 1);
+}
+if (inv_total(inv, peng_rak_tool_sharktooth) = 0) {
+    $missing = add($missing, 1);
+}
+if (inv_total(inv, peng_rak_tool_eel) = 0) {
+    $missing = add($missing, 1);
+}
+if (inv_total(inv, peng_rak_tool_seaweed) = 0) {
+    $missing = add($missing, 1);
+}
+if (inv_total(inv, peng_rak_tool_swordfish) = 0) {
+    $missing = add($missing, 1);
+}
+if ($missing = 0) {
+    mes("You don't find anything of use.");
+    return;
+}
+if (inv_freespace(inv) < $missing) {
+    ~chatplayer("<p,sad>You don't have enough inventory space.");
+    return;
+}
+if (inv_total(inv, peng_rak_tool_crab) = 0) {
+    inv_add(inv, peng_rak_tool_crab, 1);
+}
+if (inv_total(inv, peng_rak_tool_sharktooth) = 0) {
+    inv_add(inv, peng_rak_tool_sharktooth, 1);
+}
+if (inv_total(inv, peng_rak_tool_eel) = 0) {
+    inv_add(inv, peng_rak_tool_eel, 1);
+}
+if (inv_total(inv, peng_rak_tool_seaweed) = 0) {
+    inv_add(inv, peng_rak_tool_seaweed, 1);
+}
+if (inv_total(inv, peng_rak_tool_swordfish) = 0) {
+    inv_add(inv, peng_rak_tool_swordfish, 1);
+}
+mes("You find a great deal of odd items on the hatstand.");
+
+// The real engine. The client varcs peng_rak_eng_tools and peng_rak_eng_state drive the
+// interface's models; the varbits are the server's copy.
+[oploc1,peng_rak_sub_engine_panel]
+if (%peng_rak_quest = ^red_raktuber_aboard) {
+    ~chatnpc_specific("Penguin", peng_rak_penguin_pufferfish, "<p,angry>Hey, don't touch that! You need to report to the Captain before you can resume work.");
+    return;
+}
+if (%peng_rak_quest = ^red_raktuber_sabotaged) {
+    @red_raktuber_island;
+}
+if (%peng_rak_quest ! ^red_raktuber_brig) {
+    ~chatplayer("<p,neutral>I don't need to look at that right now.");
+    return;
+}
+%peng_rak_tool_used = 0;
+%peng_rak_engine_state = 0;
+%peng_rak_gauge = 0;
+%peng_rak_eng_tools = 0;
+%peng_rak_eng_state = 0;
+if_openmain(peng_rak_engine);
+if_sethide(peng_rak_engine:lever_up, true);
+
+[proc,rak_tool](int $tool)
+%peng_rak_tool_used = $tool;
+%peng_rak_eng_tools = $tool;
+
+[if_button1,peng_rak_engine:wrench] ~rak_tool(1);
+[if_button1,peng_rak_engine:wirecutter] ~rak_tool(2);
+[if_button1,peng_rak_engine:sparewire] ~rak_tool(3);
+[if_button1,peng_rak_engine:tape] ~rak_tool(4);
+[if_button1,peng_rak_engine:bellows] ~rak_tool(5);
+[if_button1,peng_rak_engine:swordfish] ~rak_tool(6);
+[if_button1,peng_rak_engine:crab] ~rak_tool(7);
+[if_button1,peng_rak_engine:sharktooth] ~rak_tool(8);
+[if_button1,peng_rak_engine:eel] ~rak_tool(9);
+[if_button1,peng_rak_engine:seaweed] ~rak_tool(10);
+[if_button1,peng_rak_engine:blowfish] ~rak_tool(11);
+[if_button1,peng_rak_engine:octopus] ~rak_tool(12);
+
+[proc,rak_engine_state](int $state)
+%peng_rak_engine_state = $state;
+%peng_rak_eng_state = $state;
+
+[proc,rak_gauge](int $value)
+%peng_rak_gauge = $value;
+if ($value = 1) {
+    if_setanim(peng_rak_engine:gauge, seq_11761);
+} else if ($value = 2) {
+    if_setanim(peng_rak_engine:gauge, seq_11760);
+} else if ($value = 3) {
+    if_setanim(peng_rak_engine:gauge, seq_11759);
+} else if ($value = 4) {
+    if_setanim(peng_rak_engine:gauge, seq_11763);
+} else if ($value = 5) {
+    if_setanim(peng_rak_engine:gauge, seq_11764);
+} else if ($value = 6) {
+    if_setanim(peng_rak_engine:gauge, seq_11765);
+} else {
+    if_setanim(peng_rak_engine:gauge, seq_11762);
+}
+
+[if_button1,peng_rak_engine:wirebox_cover]
+if (%peng_rak_tool_used = 7 & %peng_rak_engine_state = 0) {
+    ~rak_engine_state(1);
+    mes("You open the lid.");
+} else if (%peng_rak_tool_used = 0) {
+    mes("You attempt to pry it open but can't. You need a tool.");
+} else {
+    mes("The tool has no effect on that.");
+}
+
+[if_button1,peng_rak_engine:wirebox]
+if (%peng_rak_tool_used = 8 & %peng_rak_engine_state = 1) {
+    ~rak_engine_state(2);
+    mes("You cut the wires.");
+} else if (%peng_rak_tool_used = 9 & %peng_rak_engine_state = 2) {
+    ~rak_engine_state(3);
+    mes("You replace the wire.");
+} else if (%peng_rak_tool_used = 10 & %peng_rak_engine_state = 3) {
+    ~rak_engine_state(4);
+    mes("You tape the wire.");
+} else if (%peng_rak_tool_used = 0) {
+    mes("It's a nest of wires. Probably controls something in the sub.");
+} else {
+    mes("The tool has no effect on that.");
+}
+
+[if_button1,peng_rak_engine:pipes] @red_raktuber_pump;
+[if_button1,peng_rak_engine:blowfish_demo] @red_raktuber_pump;
+
+[label,red_raktuber_pump]
+if (%peng_rak_tool_used = 0) {
+    mes("Air is pumped through here.");
+} else if (%peng_rak_tool_used = 11 & %peng_rak_engine_state >= 4) {
+    if (add(%peng_rak_gauge, 2) > 6) {
+        mes("The air pressure becomes too great and the panel shuts down.");
+        if_close;
+        return;
+    }
+    mes("You pump in air.");
+    if_sethide(peng_rak_engine:blowfish_demo, false);
+    ~rak_gauge(add(%peng_rak_gauge, 2));
+} else {
+    mes("The tool has no effect on that.");
+}
+
+[if_button1,peng_rak_engine:gauge]
+if (%peng_rak_gauge = 0) {
+    mes("Gauge reads: Very low pressure");
+} else if (%peng_rak_gauge = 2) {
+    mes("Gauge reads: Low pressure");
+}
+
+[if_button1,peng_rak_engine:valve_wheel]
+if (%peng_rak_tool_used ! 12) {
+    mes("It won't budge, it's encrusted with sea salt. I can't grip it well enough in this penguin suit.");
+} else if (%peng_rak_gauge = 0 | %peng_rak_gauge = 2) {
+    mes("Nothing happens. Perhaps you need to do something else to the engine first.");
+} else {
+    ~rak_gauge(sub(%peng_rak_gauge, 1));
+    if (%peng_rak_gauge = 3) {
+        mes("You channel enough air into the engine to change direction.");
+    } else if (%peng_rak_gauge < 3) {
+        mes("Too much air pressure escapes and the pressure drops.");
+    }
+}
+
+[if_button1,peng_rak_engine:no_lever]
+if (%peng_rak_tool_used = 6 & %peng_rak_engine_state >= 4) {
+    ~rak_engine_state(5);
+    if_sethide(peng_rak_engine:no_lever, true);
+    if_sethide(peng_rak_engine:lever_up_fish, false);
+}
+
+[if_button1,peng_rak_engine:lever_up_fish]
+if (%peng_rak_quest ! ^red_raktuber_brig | %peng_rak_engine_state ! 5 | %peng_rak_gauge ! 3) {
+    mes("Nothing happens. Perhaps you need to do something else to the engine first.");
+    return;
+}
+if_close;
+~red_raktuber_set_progress(^red_raktuber_sabotaged);
+~chatplayer("<p,happy>I did it! That should disable the submarine.");
+~chatplayer("<p,happy>There goes the engine. Land ho!");
+@red_raktuber_island;
+
+// The deserted island.
+[label,red_raktuber_island]
+p_telejump(^red_raktuber_island_coord);
+~red_raktuber_set_progress(^red_raktuber_marooned);
+~chatplayer("<p,happy>Yes! I did it, I disabled the submarine. Larry? This doesn't look like Yanille. Where are we? Larry?");
+~chatplayer("<p,sad>Ugh, I can't see anything in this suit.");
+~rak_suit_off;
+~rak_pax("<p,neutral>I'm afraid Larry can't speak to you just now. A gag is preventing him.");
+~chatplayer("<p,confused>What? Where did you come from? What did you do to Larry?");
+~rak_pax("<p,neutral>One question at a time, please. I'll start with 'Where did you come from?' I can't resist enlightening your puny brain.");
+~rak_pax("<p,neutral>After our last encounter, when I took that clever suit of yours, we have been hard at work.");
+~rak_pax("<p,neutral>We constructed this submarine, and had great plans for what we could do with it.");
+~rak_pax("<p,neutral>But the captain went a bit mad and stole the submarine. Fortunately, I realised that you and your intrepid explorer friend here were sniffing around again. I decided to let you do all the leg work for us, and track down the submarine.");
+~chatplayer("<p,angry>But not everything went according to your plans! The dwarves helped me. It's just too bad you caught up with us so quickly, or we would have gotten away with it.");
+~rak_pax("<p,neutral>You humans are naive. Do you really think I'd let you speak to my top researchers if I wasn't sure they were loyal to me?");
+~chatplayer("<p,confused>But...");
+~rak_traitor("<p,happy>Yes, you were rather gullible. We even got these suits out of the deal!");
+~rak_traitor("<p,neutral>It was a simple matter of telling you we were teaching you to disable the submarine, when really you were simply recalibrating the end destination.");
+~rak_traitor("<p,neutral>You told it to come to this deserted island, where we've been awaiting your arrival.");
+~chatplayer("<p,angry>But how could you? Why would the dwarves join forces with the penguins? Can't you see it won't benefit you in the long run?");
+~rak_traitor("<p,neutral>Not all dwarves have joined with us. Our small group fractured from our main party, the Red Axe. We got tired of waiting for our great leader to strike against you humans.");
+~rak_traitor("<p,neutral>The penguins are much more eager to achieve their world domination.");
+~rak_pax("<p,neutral>I'm growing bored. Say your last goodbyes to your explorer friend. We'll be taking him to the Motherland for a long interrogation session.");
+~rak_pax("<p,neutral>You, on the other hand, will meet your fate here, on this deserted island. I hope you enjoy your slow death.");
+~chatplayer("<p,angry>Don't worry, Larry! I'll get off this island and rescue you! I swear it.");
+~chatnpc_specific("Larry", peng_rak_larry_zoo_insane_gag, "<p,neutral>Mumble mumble mumble MUMBLE!");
+~chatplayer("<p,angry>That's right; you tell him, Larry! I'll make sure the penguins' evil plans never come to fruition.");
+~rak_pax("<p,happy>I love the empty threats of humans.");
+~rak_pax("<p,happy>Time to go. So long, <displayname()>. It's been fun manipulating you.");
+~chatplayer("<p,sad>They've gone. How am I going to get out of here?");
+
+// Chuck, in his palm tree and then in Larry's cage at the zoo.
+[opnpc1,peng_rak_polar_bear_palm_tree]
+if (%peng_rak_quest < ^red_raktuber_sabotaged | %peng_rak_quest > ^red_raktuber_marooned) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~chatplayer("<p,confused>What are you doing here?");
+~rak_chuck("<p,neutral>Woooosh. Trees can't talk.");
+~chatplayer("<p,neutral>Look, I know you're a polar bear. Will you just talk to me?");
+~rak_chuck("<p,confused>But...I'm in disguise, you can't see a polar bear in disguise.");
+~chatplayer("<p,angry>In snow! You can't see a polar bear when they're in snow! We're on a tropical island!");
+~rak_chuck("<p,neutral>Hmmm...we may need to have a meeting about that.");
+~chatplayer("<p,confused>What are you doing here? Why are you dressed like a tree?");
+~rak_chuck("<p,neutral>A palm tree, to be exact. I'm here because we've been tracking your and Larry's movements. We knew you were about to make a breakthrough and wanted to be standing by.");
+~chatplayer("<p,confused>Who is this 'we' you referred to? Are you working with the penguins?");
+~rak_chuck("<p,angry>Those plebeians? I think not! I'm Chuck and I'm from the PBJ. We've been working with Larry to stop these insane penguins from taking over the world.");
+~chatplayer("<p,confused>Why didn't Larry tell me?");
+~rak_chuck("<p,neutral>For your safety. Larry was trying to protect us and you. As long as we weren't connected, the penguins wouldn't be interested in you.");
+~rak_chuck("<p,neutral>But, Larry said should anything happen to him, we should trust you and work with you to make things right. He says you're the only one he trusts.");
+~chatplayer("<p,sad>What will happen to him? Where have they taken him?");
+~rak_chuck("<p,neutral>The penguins know their outpost is no longer secure, so they won't take him there. They'll take him to the Motherland and interrogate him.");
+~rak_chuck("<p,neutral>But don't worry about him. He expected this to happen eventually and will use it to his advantage. Larry is very, very clever.");
+~chatplayer("<p,angry>We should go after them! We can rescue him before...");
+~rak_chuck("<p,angry>No! You are not ready to go to the Motherland, and neither are we. It is not something to approach unprepared. What we must do now is pool our resources and wait for the right moment.");
+~rak_chuck("<p,neutral>And our first plan of action is to get off this blastedly hot island...");
+~chatplayer("<p,neutral>Well, this is an interesting way to travel...");
+~red_raktuber_set_progress(^red_raktuber_at_zoo);
+p_telejump(^red_raktuber_zoo_coord);
+@red_raktuber_zoo;
+
+[opnpc1,peng_rak_polar_bear_multi]
+if (%peng_rak_quest ! ^red_raktuber_at_zoo) {
+    mes("Nothing interesting happens.");
+    return;
+}
+@red_raktuber_zoo;
+
+[label,red_raktuber_zoo]
+~rak_chuck("<p,happy>Ah, this is a much more comfortable place to speak.");
+~chatplayer("<p,confused>Uh, what happened? Why are you in that cage?");
+~rak_chuck("<p,neutral>This is my new assignment. I am to take over Larry's post at the zoo until he returns. I will be keeping an eye on the penguins from here.");
+~chatplayer("<p,sad>What's going to happen? I can't believe I helped those blasted penguins.");
+~rak_chuck("<p,happy>Don't regret it! All is not lost. With Larry on the inside, we may finally have the advantage we need. Chin up, my human friend, things are always darkest before the end.");
+~red_raktuber_set_progress(^red_raktuber_complete);
+stat_advance(construction, 30000);
+stat_advance(thieving, 20000);
+stat_advance(hunter, 15000);
+~send_quest_complete2(^questlist_red_raktuber, peng_rak_hat_pufferfish, 250, ^red_raktuber_questpoints, "You have completed Hunt for Red Raktuber!", "3,000 Construction XP|2,000 Thieving XP|1,500 Hunter XP");
+
+// Between the submarine's two decks.
+[oploc1,peng_rak_sub_ladder]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, 1, 0), true);
+
+[oploc1,peng_rak_sub_ladder2]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, 1, 0), true);
+
+[oploc1,peng_rak_sub_ladder_hatch]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, -1, 0), false);
+
+[oploc1,peng_rak_sub_ladder_top]
+p_arrivedelay;
+~climb_ladder(movecoord(coord(), 0, -1, 0), false);

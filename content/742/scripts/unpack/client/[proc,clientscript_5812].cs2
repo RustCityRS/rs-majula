@@ -1,5 +1,5 @@
 // 5812
-[proc,clientscript_5812](int $int0, int $int1)(any)
+[proc,clientscript_5812](int $int0, int $int1)(int)
 def_int $int2 = 0;
 switch_int ($int0) {
     case default :
@@ -258,3 +258,4 @@ switch_int ($int0) {
         }
 }
 return($int2);
+return(-1);

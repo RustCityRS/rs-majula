@@ -1,0 +1,20 @@
+// 334
+[proc,clientscript_334]
+if_sethide(player_kit_tailor:legs_layer, true);
+if_sethide(player_kit_tailor:com_86, true);
+if_sethide(player_kit_tailor:com_83, false);
+if_sethide(player_kit_tailor:com_84, false);
+if_sethide(player_kit_tailor:torso_layer, true);
+if_sethide(player_kit_tailor:com_82, true);
+if_setgraphic(player_kit_tailor:legs_tab, "player_kit_fancy_off,2");
+if_setgraphic(player_kit_tailor:arms_tab, "player_kit_fancy,1");
+if_setgraphic(player_kit_tailor:torso_tab, "player_kit_fancy_off,0");
+%player_kit_body_layer = 1;
+if (gender = 1) {
+    %player_kit_scroll_length = 350;
+} else {
+    %player_kit_scroll_length = 350;
+}
+~script339(player_kit_tailor:com_83);
+~script2364(player_kit_tailor:com_84, player_kit_tailor:com_83);
+~player_kit_select(player_kit_tailor:com_83, %player_kit_arms_client, ~script336(1));

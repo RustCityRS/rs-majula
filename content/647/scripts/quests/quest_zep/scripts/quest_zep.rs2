@@ -1,0 +1,111 @@
+// Enlightened Journey (2011's quest 107, debugname led_zep), built from rs-majula-spec
+// 647/quests/led_zep.toml and the quest's dialogue transcript (runescape.wiki, "Transcript:
+// Enlightened Journey", oldid 12963474, 2015: the oldest revision there is; it is cited as T).
+// 289 has no version of it. Files: zep_auguste.rs2 (his talks and the hand-ins), zep_flight.rs2 (the
+// balloon's flight on interfaces 470 and 471), zep_journal.rs2.
+
+// Whether the quest is under way.
+[proc,zep_in_progress]()(boolean)
+if (%zep_quest = ^zep_not_started | %zep_quest = ^zep_complete) {
+    return(false);
+}
+return(true);
+
+[proc,zep_set_progress](int $stage)
+%zep_quest = $stage;
+~send_quest_progress(^questlist_zep, %zep_quest, ^zep_complete);
+
+// Sand pits fill empty sacks as they do buckets (T: "Sandbags can be made by getting empty sacks
+// and filling them at the sand pit"; the pits in Entrana, Yanille, Rellekka and Zanaris).
+// No source found: the animation and the message, taken from the bucket's.
+[label,zep_fill_sandbag]
+if (map_members = ^false) {
+    mes(^mes_members_feature);
+    return;
+}
+anim(human_fillbucket_sandpit, 0);
+inv_del(inv, sack_empty, 1);
+inv_add(inv, zep_sandbag, 1);
+mes("You fill the sack with sand.");
+
+// The metal frame on Entrana's platform takes the willow branches (T: "cut twelve branches ...
+// Bring the branches back here and use them on the metal frame on the platform to create the
+// basket").
+// 2011's: cache 786, varbit zep_multi_basket: 0 the frame, 1 the basket, 2 the basket and balloon.
+[oplocu,zep_basket_metal_frame]
+if (%zep_quest ! ^zep_willow | last_useitem ! willow_branch) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, willow_branch) < ^zep_branches) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, willow_branch, ^zep_branches);
+%zep_multi_basket = 1;
+~zep_set_progress(^zep_instructions);
+// No source found: the message.
+mes("You weave the branches into a basket.");
+
+// The finish: the reward.
+// 2011's: cache 786, quest config 107: 1 quest point. Reward values: rs-majula-spec 647/quests/
+// led_zep.toml (reward 1-6): Crafting, Farming, Woodcutting and Firemaking experience, the bomber
+// jacket and the bomber cap.
+[queue,zep_quest_complete]
+%zep_quest = ^zep_complete;
+inv_add(inv, zep_bomber_jacket, 1);
+inv_add(inv, zep_bomber_cap, 1);
+stat_advance(crafting, ^zep_reward_crafting);
+stat_advance(farming, ^zep_reward_farming);
+stat_advance(woodcutting, ^zep_reward_woodcutting);
+stat_advance(firemaking, ^zep_reward_firemaking);
+session_log(^log_adventure, "Quest complete: Enlightened Journey");
+// No source found: the scroll's reward lines (rs-majula-spec lists the rewards, not the scroll).
+~send_quest_complete2(^questlist_zep, zep_bomber_jacket, 200, ^zep_questpoints, "You have completed Enlightened Journey!", "1 Quest Point|2,000 Crafting XP|3,000 Farming XP|1,500 Woodcutting XP|4,000 Firemaking XP|Bomber jacket|Bomber cap");
+
+// Crafting the test balloon (T, Origami Experiments): "use the papyrus on the ball of wool. The
+// papyrus is folded into an origami box and the yarn will support the heat source. Next, add the
+// unlit candle to the balloon structure."
+// One handler per trigger: papyrus is used in quest_golem.rs2's [opheldu,papyrus], which jumps here.
+[label,zep_papyrus_use]
+if (%zep_quest = ^zep_origami & last_useitem = ball_of_wool) {
+    @zep_make_structure;
+}
+~displaymessage(^dm_default);
+
+// One handler per trigger: a tinderbox used on the candle is the Firemaking handler's light source
+// (firemaking.rs2 [opheldu,tinderbox]), so it jumps there.
+[opheldu,unlit_candle]
+if (last_useitem = tinderbox) {
+    @ignite_light_source(unlit_candle);
+}
+if (%zep_quest = ^zep_origami & last_useitem = zep_test_balloon_struc) {
+    @zep_make_balloon;
+}
+~displaymessage(^dm_default);
+
+[opheldu,zep_test_balloon_struc]
+if (%zep_quest = ^zep_origami & last_useitem = unlit_candle) {
+    @zep_make_balloon;
+}
+~displaymessage(^dm_default);
+
+[label,zep_make_structure]
+if (inv_total(inv, papyrus) < 1 | inv_total(inv, ball_of_wool) < 1) {
+    return;
+}
+inv_del(inv, papyrus, 1);
+inv_del(inv, ball_of_wool, 1);
+inv_add(inv, zep_test_balloon_struc, 1);
+// No source found: the message.
+mes("You fold the papyrus around the wool.");
+
+[label,zep_make_balloon]
+if (inv_total(inv, unlit_candle) < 1 | inv_total(inv, zep_test_balloon_struc) < 1) {
+    return;
+}
+inv_del(inv, unlit_candle, 1);
+inv_del(inv, zep_test_balloon_struc, 1);
+inv_add(inv, zep_test_balloon, 1);
+// No source found: the message.
+mes("You add the candle to the balloon structure.");

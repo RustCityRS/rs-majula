@@ -1,0 +1,417 @@
+// Royal Trouble between the briefing and Queen Sigrid's hand-in. %royal_quest stays at
+// ^royal_started; %royal_misc counts the steps. Sources: W and R09/R12 (see the other file) for
+// the order, cache 786 for locs, objs and varbits. No 2011 dialogue was found for these talks, so
+// they are silent.
+
+// The prince or princess (W).
+[opnpc1,misc_prince_brand] ~royal_heir_talk;
+[opnpc1,misc_princess_astrid] ~royal_heir_talk;
+
+[proc,royal_heir_talk]
+if (%royal_quest ! ^royal_started | %royal_misc >= 10) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%royal_misc = 10;
+
+// Asking the citizens: one in Miscellania, one in Etceteria (W).
+[opnpc1,misc_gardener]
+if (%royal_quest ! ^royal_started | %royal_misc ! 20) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%royal_misc_villagers_aboutthefts = 1;
+
+[opnpc1,misc_etc_woman_2]
+if (%royal_quest ! ^royal_started | %royal_misc ! 40) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%royal_etc_villagers_aboutthefts = 1;
+
+// His option is cut off in every source ("I'm looking for a sailor ..."), so it is not offered.
+[opnpc1,misc_sailor]
+if (%royal_quest ! ^royal_started | %royal_misc ! 70) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%royal_misc = 80;
+
+// The King between the briefing and the dungeon, and the scroll for the guard (W).
+[label,royal_vargas_middle]
+if (%royal_misc = 20) {
+    %royal_misc = 30;
+} else if (%royal_misc = 50) {
+    %royal_misc = 60;
+} else if (%royal_misc = 80) {
+    if (inv_freespace(inv) = 0) {
+        return;
+    }
+    inv_add(inv, royal_official_scroll, 1);
+    %royal_misc = 90;
+} else if (%royal_misc = 90 & inv_total(inv, royal_official_scroll) = 0 & inv_total(bank, royal_official_scroll) = 0) {
+    inv_add(inv, royal_official_scroll, 1);
+}
+
+// The way down under Miscellania. The guard takes the scroll. Agility and Slayer 40 are needed to
+// complete the quest (W); checking them here is a stand-in.
+[oploc1,royal_ladder_down]
+if (%royal_misc < 100) {
+    if (%royal_quest ! ^royal_started | %royal_misc ! 90 | inv_total(inv, royal_official_scroll) = 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    if (stat_base(agility) < 40 | stat_base(slayer) < 40) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, royal_official_scroll, 1);
+    %royal_misc = 100;
+}
+p_telejump(0_39_160_13_7);
+
+[oploc1,royal_ladderup]
+p_telejump(0_39_60_13_7);
+
+[opnpc1,royal_dwarf_drunk]
+if (%royal_quest ! ^royal_started | %royal_misc < 100 | %royal_misc_usedminingprop = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, royal_mining_prop) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, royal_mining_prop, 1);
+    if (%royal_misc < 110) {
+        %royal_misc = 110;
+    }
+}
+
+// The crack to the lift.
+[oplocu,royal_cavewall_crack]
+if (last_useitem ! royal_mining_prop) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, royal_mining_prop, 1);
+%royal_misc_usedminingprop = 1;
+
+[oploc1,royal_cavewall_crack]
+if (%royal_misc_usedminingprop = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(0_39_160_9_43);
+~royal_lay_lift_parts;
+
+[oploc1,royal_cavewall_crack_exit]
+p_telejump(0_39_160_9_40);
+
+// Where the pulley planks and the engine come from is not sourced: they lie in the chamber.
+[proc,royal_lay_lift_parts]
+if (%royal_liftstage < 3) {
+    def_int $need = sub(3, %royal_liftstage);
+    def_int $held = add(inv_total(inv, royal_plank_pulley), add(inv_total(inv, royal_plank_pulley_long), inv_total(inv, royal_plank_pulley_longer)));
+    if ($held < $need) {
+        obj_add(0_39_160_9_45, royal_plank_pulley, 1, ^lootdrop_duration);
+    }
+}
+if (%royal_liftstage < 6 & inv_total(inv, royal_coal_engine) = 0) {
+    obj_add(0_39_160_10_45, royal_coal_engine, 1, ^lootdrop_duration);
+}
+
+[oploc1,royal_crate_planks] ~royal_take(royal_beam);
+[oploc1,royal_crate_rope] ~royal_take(rope);
+[oploc1,royal_mining_stone_pickaxe] ~royal_take(bronze_pickaxe);
+
+[proc,royal_take](obj $obj)
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, $obj, 1);
+
+// A beam on a pulley plank makes it longer, twice.
+[opheldu,royal_beam] ~royal_join(last_useitem);
+[opheldu,royal_plank_pulley] ~royal_join_beam(royal_plank_pulley, royal_plank_pulley_long);
+[opheldu,royal_plank_pulley_long] ~royal_join_beam(royal_plank_pulley_long, royal_plank_pulley_longer);
+
+[proc,royal_join](obj $other)
+if ($other = royal_plank_pulley) {
+    inv_del(inv, royal_beam, 1);
+    inv_del(inv, royal_plank_pulley, 1);
+    inv_add(inv, royal_plank_pulley_long, 1);
+} else if ($other = royal_plank_pulley_long) {
+    inv_del(inv, royal_beam, 1);
+    inv_del(inv, royal_plank_pulley_long, 1);
+    inv_add(inv, royal_plank_pulley_longer, 1);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[proc,royal_join_beam](obj $from, obj $to)
+if (last_useitem ! royal_beam) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, royal_beam, 1);
+inv_del(inv, $from, 1);
+inv_add(inv, $to, 1);
+
+// The scaffold: three pulley beams, then a rope (W, cache 786 royal_liftstage).
+[oplocu,royal_side_scaffold_broken]
+if (last_useitem ! royal_plank_pulley) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, royal_plank_pulley, 1);
+%royal_liftstage = 1;
+
+[oplocu,royal_side_scaffold_crossbar]
+if (%royal_liftstage = 1 & last_useitem = royal_plank_pulley_longer) {
+    inv_del(inv, royal_plank_pulley_longer, 1);
+    %royal_liftstage = 2;
+} else if (%royal_liftstage = 2 & last_useitem = royal_plank_pulley) {
+    inv_del(inv, royal_plank_pulley, 1);
+    %royal_liftstage = 3;
+} else if (%royal_liftstage = 3 & last_useitem = rope) {
+    inv_del(inv, rope, 1);
+    %royal_liftstage = 4;
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// The platform, the engine and five coal.
+[oplocu,royal_coal_lift_platform_broken]
+if (%royal_liftstage ! 4 | last_useitem ! royal_beam) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, royal_beam, 1);
+%royal_liftstage = 5;
+
+[oplocu,royal_coal_lift_engine_platform_broken_rope_trail]
+if (%royal_liftstage ! 5 | last_useitem ! royal_coal_engine) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, royal_coal_engine, 1);
+%royal_liftstage = 6;
+
+[oplocu,royal_coal_lift_engine_platform_engine_off]
+if (%royal_liftstage ! 6 | last_useitem ! coal) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $count = sub(5, %royal_coalinengine);
+if (inv_total(inv, coal) < $count) {
+    $count = inv_total(inv, coal);
+}
+inv_del(inv, coal, $count);
+%royal_coalinengine = add(%royal_coalinengine, $count);
+if (%royal_coalinengine >= 5) {
+    %royal_liftstage = 7;
+}
+
+// Riding the lift. A plank for the slippery rocks waits at the top (stand-in).
+[oploc1,royal_coal_lift_platform_useable]
+%royal_liftstage = 9;
+p_telejump(1_39_160_13_47);
+if (inv_total(inv, woodplank) = 0) {
+    obj_add(1_39_160_13_47, woodplank, 1, ^lootdrop_duration);
+}
+
+[oploc1,royal_lift_platform_at_top]
+%royal_liftstage = 7;
+p_telejump(0_39_160_11_47);
+
+[oploc1,royal_small_cave]
+p_telejump(0_39_160_18_51);
+
+[oploc1,royal_small_cave_exit]
+p_telejump(1_39_160_14_47);
+
+// The rope swing.
+[oplocu,royal_obstical_rockswing_mid_no_rope]
+if (last_useitem ! rope) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, rope, 1);
+%royal_misc_ropeloc = 1;
+
+[oploc1,royal_ropeswing_mid]
+if (coordz(coord) >= coordz(0_39_160_43_58)) {
+    p_telejump(0_39_160_45_56);
+} else {
+    p_telejump(0_39_160_42_59);
+}
+~royal_hazards_start;
+
+// The diary pages in the old fires, in order (cache 786 royal_misc_numberofchapters).
+[oploc1,royal_fire_remains1] ~royal_search_fire(1);
+[oploc1,royal_fire_remains2] ~royal_search_fire(2);
+[oploc1,royal_fire_remains3] ~royal_search_fire(3);
+[oploc1,royal_fire_remains4] ~royal_search_fire(4);
+[oploc1,royal_fire_remains5] ~royal_search_fire(5);
+
+[proc,royal_search_fire](int $chapter)
+if ($chapter = add(%royal_misc_numberofchapters, 1)) {
+    %royal_misc_numberofchapters = $chapter;
+    ~royal_drop_diaries;
+}
+if (%royal_misc_numberofchapters < $chapter | ~royal_has_diary = true | inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~royal_give_diary;
+
+[proc,royal_has_diary]()(boolean)
+if (inv_total(inv, royal_diary1) > 0 | inv_total(inv, royal_diary2) > 0 | inv_total(inv, royal_diary3) > 0 | inv_total(inv, royal_diary4) > 0 | inv_total(inv, royal_diary5) > 0) {
+    return(true);
+}
+return(false);
+
+[proc,royal_drop_diaries]
+inv_del(inv, royal_diary1, inv_total(inv, royal_diary1));
+inv_del(inv, royal_diary2, inv_total(inv, royal_diary2));
+inv_del(inv, royal_diary3, inv_total(inv, royal_diary3));
+inv_del(inv, royal_diary4, inv_total(inv, royal_diary4));
+
+[proc,royal_give_diary]
+if (%royal_misc_numberofchapters = 1) {
+    inv_add(inv, royal_diary1, 1);
+} else if (%royal_misc_numberofchapters = 2) {
+    inv_add(inv, royal_diary2, 1);
+} else if (%royal_misc_numberofchapters = 3) {
+    inv_add(inv, royal_diary3, 1);
+} else if (%royal_misc_numberofchapters = 4) {
+    inv_add(inv, royal_diary4, 1);
+} else {
+    inv_add(inv, royal_diary5, 1);
+}
+
+// The pages' text is not sourced from 2011.
+[opheld1,royal_diary1] %royal_misc_diarychapter1read = 1;
+[opheld1,royal_diary2] %royal_misc_diarychapter2read = 1;
+[opheld1,royal_diary3] %royal_misc_diarychapter3read = 1;
+[opheld1,royal_diary4] %royal_misc_diarychapter4read = 1;
+[opheld1,royal_diary5] %royal_misc_diarychapter5read = 1;
+
+// Slippery rocks and steam vents. The damage (W gives it in life points) falls when a player is
+// on the tile; how often is a stand-in. The falling rocks' tiles are not known and are left out.
+[zone,0_39_160_40_40] ~royal_hazards_start;
+[zone,0_39_160_48_40] ~royal_hazards_start;
+[zone,0_39_160_48_48] ~royal_hazards_start;
+[zone,0_39_160_48_24] ~royal_hazards_start;
+[zone,0_39_160_48_32] ~royal_hazards_start;
+[zone,0_39_160_56_24] ~royal_hazards_start;
+[zone,0_39_160_56_32] ~royal_hazards_start;
+
+[proc,royal_hazards_start]
+settimer(royal_hazards, 1);
+
+[timer,royal_hazards]
+if (coordx(coord) < coordx(0_39_160_40_24) | coordx(coord) > coordx(0_39_160_63_24) | coordz(coord) < coordz(0_39_160_40_24) | coordz(coord) > coordz(0_39_160_40_55)) {
+    cleartimer(royal_hazards);
+    return;
+}
+settimer(royal_hazards, 1);
+switch_coord (coord) {
+    case 0_39_160_43_46, 0_39_160_46_47, 0_39_160_49_47, 0_39_160_52_48 :
+        // Running carries a player over, and so does a plank (W).
+        if (%option_run = ^player_run_off & inv_total(inv, woodplank) = 0) {
+            settimer(royal_hazards, 5);
+            ~player_damage(^hitmark_damage, 90);
+        }
+    case 0_39_160_53_25, 0_39_160_55_28, 0_39_160_55_33, 0_39_160_56_28, 0_39_160_56_33, 0_39_160_57_30, 0_39_160_58_27, 0_39_160_58_32, 0_39_160_59_26, 0_39_160_60_31 :
+        settimer(royal_hazards, 5);
+        ~player_damage(^hitmark_damage, 80);
+}
+
+// The other crevices, the teenagers and the sea snake's chamber.
+[oploc1,royal_cavewall_crack_fremenniks_in]
+p_telejump(0_40_160_25_22);
+
+[oploc1,royal_cavewall_crack_fremenniks_out]
+p_telejump(0_40_160_25_19);
+
+[opnpc1,royal_fremennik_teen1] ~royal_teen_talk;
+[opnpc1,royal_fremennik_teen2] ~royal_teen_talk;
+[opnpc1,royal_fremennik_teen3] ~royal_teen_talk;
+[opnpc1,royal_fremennik_teen4] ~royal_teen_talk;
+[opnpc1,royal_fremennik_teen5] ~royal_teen_talk;
+
+[proc,royal_teen_talk]
+if (%royal_quest ! ^royal_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%royal_meddlingkids_cutscene = 1;
+%royal_etc_knowaboutteens = 1;
+
+[oploc1,royal_cavewall_crack_seasnake_in]
+if (%royal_quest ! ^royal_started | %royal_etc_knowaboutteens = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(0_40_160_57_34);
+if (inv_total(inv, royal_box) = 0 & npc_find(0_40_160_57_38, royal_sea_snake_mother_smaller, 15, ^vis_off) = false) {
+    npc_add(0_40_160_57_38, royal_sea_snake_mother_smaller, 500);
+    npc_setmode(applayer2);
+}
+
+[oploc1,royal_cavewall_crack_seasnake_out]
+if (%royal_quest = ^royal_started & inv_total(inv, royal_box) > 0 & %royal_misc < 120) {
+    %royal_misc = 120;
+}
+p_telejump(0_40_160_57_31);
+
+[ai_opplayer2,royal_sea_snake_mother_smaller] npc_setmode(applayer2);
+
+// It spits from range and poisons (W). Its melee attack is not built.
+[ai_applayer2,royal_sea_snake_mother_smaller]
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+def_int $attack_roll = ~npc_ranged_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(^ranged_style);
+def_int $maxhit = ~npc_ranged_maxhit;
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, royal_sea_snake_poison_spit_travel, 40, 36, 32, 15, 0, 11, 5);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    ~playerhit_n_ranged(true, randominc($maxhit), $duration, npc_param(attackrate));
+    ~npc_poison_player;
+    return;
+}
+~playerhit_n_ranged(true, 0, $duration, npc_param(attackrate));
+
+// Its Heavy box, always (W), until Queen Sigrid has had it.
+[ai_queue3,royal_sea_snake_mother_smaller]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    if (%royal_quest = ^royal_started & inv_total(inv, royal_box) = 0 & inv_total(bank, royal_box) = 0) {
+        obj_add(npc_coord, royal_box, 1, ^lootdrop_duration);
+    }
+}
+
+// The guard above the way out hands back a lost box (W).
+[opnpc1,royal_etc_guard]
+if (%royal_quest ! ^royal_started | %royal_misc < 120 | inv_total(inv, royal_box) > 0 | inv_total(bank, royal_box) > 0 | inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, royal_box, 1);
+
+// The rope at the way out, once the snake is dealt with.
+[oploc1,royal_light_exit_with_rope]
+p_telejump(0_40_60_60_24);
+
+[oploc1,royal_cave_exit_hole_with_rope]
+p_telejump(0_40_160_58_24);
