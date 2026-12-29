@@ -50,8 +50,9 @@ switch_int (%fluffs) {
         ~chatnpc("<p,happy>Here you go, look after her and thank you again!");
         ~mesbox("Gertrude gives you a kitten.");
         if_close;
-        %fluffs = ^fluffs_complete;
+        // The stage moves only once a kitten is chosen: closing the picker ends the script.
         ~gertrude_give_cat;
+        %fluffs = ^fluffs_complete;
         p_delay(3);
         mes("... and some food!");
         inv_add(inv, chocolate_cake, 1);
@@ -96,8 +97,10 @@ switch_int (%fluffs) {
                     ~chatplayer("<p,happy>Yes please.");
                     ~chatnpc("<p,happy>Okay then, here you go.");
                     ~chatplayer("<p,happy>Thanks.");
-                    inv_del(inv, coins, 100);
+                    if_close;
+                    // Paid after the pick, so a closed picker costs nothing.
                     ~gertrude_give_cat;
+                    inv_del(inv, coins, 100);
                     ~mesbox("Gertrude gives you another kitten.");
                 case 2 :
                     ~chatplayer("<p,neutral>No thanks, I've paid that boy enough already.");
@@ -125,17 +128,31 @@ if($option = 1) {
 
 [proc,gertrude_give_cat]
 if (inv_totalcat(inv, kitten) = 0 | inv_totalcat(bank, kitten) = 0 | inv_totalcat(inv, cat) = 0 | inv_totalcat(bank, cat) = 0 | npc_finduid(%follower_uid) = false | %follower_obj ! null & oc_category(%follower_obj) ! kitten | %follower_obj ! null & oc_category(%follower_obj) ! cat) {
-    def_npc $cat;
-    switch_int (random(6)) {
-        case 0 : $cat = kittenpet1;
-        case 1 : $cat = kittenpet_light;
-        case 2 : $cat = kittenpet_brown;
-        case 3 : $cat = kittenpet_black;
-        case 4 : $cat = kittenpet_browngrey;
-        case 5 : $cat = kittenpet_bluegrey;
-    }
+    def_npc $cat = ~gertrude_pick_kitten;
     %cat_growth = 0;
     ~cat_spawn($cat);
     p_delay(1);
     npc_say("Meeow!");
+}
+
+// 647's interface 737 "Pick a Kitten" (cache): six heads with the op "Pick me", each named for its kitten.
+// STAND-IN: the same picker is used when another kitten is bought.
+[proc,gertrude_pick_kitten]()(npc)
+if_openmain(gertrudes_qip_pickcat);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead_light);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead_brown);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead_black);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead_browngrey);
+if_addresumebutton(gertrudes_qip_pickcat:kittenhead_bluegrey);
+p_pausebutton;
+def_component $com = last_com;
+if_close;
+switch_component ($com) {
+    case gertrudes_qip_pickcat:kittenhead_light : return(kittenpet_light);
+    case gertrudes_qip_pickcat:kittenhead_brown : return(kittenpet_brown);
+    case gertrudes_qip_pickcat:kittenhead_black : return(kittenpet_black);
+    case gertrudes_qip_pickcat:kittenhead_browngrey : return(kittenpet_browngrey);
+    case gertrudes_qip_pickcat:kittenhead_bluegrey : return(kittenpet_bluegrey);
+    case default : return(kittenpet1);
 }

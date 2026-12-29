@@ -13,7 +13,7 @@ use crate::client_packet::ClientPacket;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse};
 use rs_util::Nid;
@@ -341,6 +341,12 @@ fn gertrudes_cat_plays_from_gertrude_to_the_reward() {
         let qp = p.var("qp");
         p.talk_npc("gertrude", &[]);
         p.settle(10);
+        assert_eq!(p.var("fluffs"), 5, "not complete until a kitten is picked");
+        let black = com("gertrudes_qip_pickcat:kittenhead_black");
+        p.client
+            .if_button(1, black, 0xFFFF, TypeId::NULL);
+        p.settle(10);
+        p.nid("kittenpet_black");
         assert_eq!(p.var("fluffs"), 6, "complete");
         assert_eq!(p.var("qp"), qp + 1);
         let player = p.engine.harness_player(p.client.pid).unwrap();
