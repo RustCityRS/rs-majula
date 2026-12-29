@@ -1,0 +1,25 @@
+// The enchanted gem. Lines from Turael's chathead in Slayer.wiki "Enchanted gem" (May 2011); the
+// greeting and boxes from https://www.youtube.com/watch?v=46F9awzZtDc at 280-290 s. No 2011 source
+// for the replies to "Who are you?" and "Where are you?".
+[opheld1,slayer_gem]
+if (%slayer_count = 0) {
+    return;
+}
+~chatnpc_specific("Turael", turael_8461, "<p,neutral>Hello there, <displayname>, what can I help you with?");
+def_int $choice = ~p_choice3("How am I doing so far?", 1, "Who are you?", 2, "Where are you?", 3);
+if ($choice = 1) {
+    ~chatplayer("<p,quiz>How am I doing so far?");
+    ~chatnpc_specific("Turael", turael_8461, "<p,neutral>You're currently assigned to kill <~slayer_task_name(%slayer_target)>; only <tostring(%slayer_count)> more to go.");
+    $choice = ~p_choice2("Who are you?", 2, "Where are you?", 3);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,quiz>Who are you?");
+    return;
+}
+~chatplayer("<p,quiz>Where are you?");
+
+[opheld2,slayer_gem]
+if (%slayer_count = 0) {
+    return;
+}
+mes("Your current assignment is: <~slayer_task_name(%slayer_target)>; only <tostring(%slayer_count)> more to go.");

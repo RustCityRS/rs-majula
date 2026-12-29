@@ -1,0 +1,287 @@
+// Dialogue: 2011 recording NVa1b5Ng1wY (2011-04-27, https://www.youtube.com/watch?v=NVa1b5Ng1wY) unless noted.
+// Head animations were not compared. Lines no 2011 source shows (replies with nothing to hand over,
+// refusals, after the quest) are 289's.
+[opnpc1,observatory_professor_multi]
+if(~observatory_professor_topic = 2) {
+    @professor_trails;
+}
+switch_int(%itgronigen) {
+    case ^itgronigen_complete, ^itgronigen_claimed_wine : @professor_returns;
+    case ^itgronigen_sent_telescope : ~chatnpc("<p,happy>The telescope is now repaired!|Let's go to the Observatory.");
+    case ^itgronigen_given_mould : @professor_lens;
+    case ^itgronigen_given_glass : @professor_mould;
+    case ^itgronigen_given_bronze : @professor_glass;
+    case ^itgronigen_given_planks : @professor_bronze;
+    case ^itgronigen_started : @professor_planks;
+    case ^itgronigen_not_started : @professor_initial;
+}
+
+// The professor offers both topics at every stage.
+[proc,observatory_professor_topic]()(int)
+~chatnpc("<p,quiz>What would you like to talk about?");
+return(~p_choice2_header("Talk about the Observatory Quest.", 1, "Talk about Treasure Trails.", 2, "Choose an option:"));
+
+[label,professor_initial]
+~chatplayer("<p,neutral>Hi, I was...");
+~chatnpc("<p,happy>Welcome to the magnificent wonder of the Observatory, where wonder is all around you, where the stars can be clutched from the heavens!");
+~chatplayer("<p,happy>Wow, nice intro.");
+~chatnpc("<p,happy>Why, thanks! How might I help you?");
+// The lost reply is 289's; the third option's reply is in no source.
+switch_int(~p_choice3("I'm totally lost.", 1, "An Observatory?", 2, "I'm just passing through.", 3)) {
+    case 1 :
+        ~chatplayer("<p,sad>I'm totally lost.");
+        ~chatnpc("<p,neutral>Lost? It must have been those gnomes that led you astray.");
+        ~chatnpc("<p,neutral>Head north-east to find the city of Ardougne.");
+        ~chatplayer("<p,neutral>I'm sure I'll find the way.");
+        ~chatplayer("<p,happy>Thanks for all your help.");
+        ~chatnpc("<p,neutral>No problem at all. Come and visit again!");
+    case 2 : @professor_observatory;
+    case 3 : ~chatplayer("<p,neutral>I'm just passing through.");
+}
+
+[label,professor_observatory]
+~chatplayer("<p,quiz>An Observatory?");
+~chatnpc("<p,neutral>Of course. We have a superb telescope up in the Observatory, on the hill.");
+~chatnpc("<p,happy>A truly marvellous invention, the likes of which you'll never behold again.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Well, it would be if it worked.");
+~chatnpc("<p,angry>Don't interrupt!");
+~chatplayer("<p,quiz>What? It doesn't work?");
+~chatnpc("<p,shifty>Oh, no, no, no. Don't listen to him, he's joking. Aren't you, my FAITHFUL assistant?");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Nope, dead serious. Hasn't been working for a long time.");
+~chatnpc("<p,angry>Arghhh! Get back to work and stop sticking your nose in!");
+~chatplayer("<p,quiz>So, it's broken. How come?");
+~chatnpc("<p,sad>Oh, I suppose there's no use keeping it secret. Did you see those houses outside?");
+~chatplayer("<p,neutral>Up on the hill? Yes, I've seen them.");
+~chatnpc("<p,neutral>It's a horde of goblins.");
+~chatnpc("<p,sad>Since they moved here they have caused nothing but trouble.");
+~chatnpc("<p,neutral>Last week, my telescope was tampered with.");
+~chatnpc("<p,angry>Now, parts need replacing before it can be used again. They've even been messing around in the dungeons under this area. Something needs to be done.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Strikes me that this visitor could help us.");
+~chatnpc("<p,angry>Stop being so rude.");
+~chatnpc("<p,neutral>...");
+~chatnpc("<p,quiz>Although, he has a point. What do you say?");
+~chatplayer("<p,quiz>What, me?");
+if(~p_choice2("Sounds interesting. How can I help?", 1, "Oh, sorry, I don't have time for that.", 2) = 2) {
+    ~chatplayer("<p,neutral>Oh, sorry, I don't have time for that.");
+    ~chatnpc("<p,sad>Oh dear. I really do need some help.");
+    ~chatnpc("<p,neutral>If you see anyone who can help then please send them my way.");
+    return;
+}
+~chatplayer("<p,happy>Sounds interesting, what can I do for you?");
+~chatnpc("<p,happy>Oh, thanks so much.");
+~chatnpc("<p,neutral>I shall need some materials for the telescope, so it can be used again.");
+~chatnpc("<p,neutral>Let's start with three planks of wood for the telescope base. My assistant will help with obtaining these, won't you?");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,sad>As if I don't have enough work to do. Seems I don't have a choice.");
+~chatnpc("<p,neutral>Go talk to him if you need some advice.");
+~chatplayer("<p,happy>Okay, I'll be right back.");
+%itgronigen = ^itgronigen_started;
+~send_quest_progress(^questlist_itgronigen, %itgronigen, ^itgronigen_complete);
+
+[label,professor_planks]
+~chatplayer("<p,happy>Hi again!");
+~chatnpc("<p,happy>It's my helping hand, back again.");
+~chatnpc("<p,quiz>Do you have the planks yet?");
+if(inv_total(inv, woodplank) < 3) {
+    ~chatplayer("<p,happy>Sorry, not yet. Three planks was it?");
+    ~chatnpc("<p,happy>It was indeed.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I've got them. Here they are.");
+inv_del(inv, woodplank, 3);
+%itgronigen = ^itgronigen_given_planks;
+~chatnpc("<p,happy>Well done. This will make a big difference.");
+~chatnpc("<p,happy>Now, the bronze for the tube. Oh, assistant!");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Okay, okay, ask me if you need any help, <displayname>.");
+
+[label,professor_bronze]
+~chatplayer("<p,neutral>Hi.");
+~chatnpc("<p,happy>The traveller returns!");
+~chatplayer("<p,quiz>Still working hard?");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Some of us are.");
+~chatnpc("<p,angry>What did I tell you about speaking when spoken to?");
+~chatnpc("<p,quiz>So, <displayname>, you have the bronze bar?");
+if(inv_total(inv, bronze_bar) = 0) {
+    ~chatplayer("<p,sad>Not yet.");
+    ~chatnpc("<p,neutral>Please bring me one, then.");
+    return;
+}
+~chatplayer("<p,happy>I certainly do. Here you go.");
+inv_del(inv, bronze_bar, 1);
+%itgronigen = ^itgronigen_given_bronze;
+~chatnpc("<p,happy>Great. Now all I need is the lens made.");
+~chatnpc("<p,happy>Please get me some molten glass.");
+~chatnpc("<p,angry>Oi! Lazy bones!");
+~chatplayer("<p,quiz>What? I'm not lazy.");
+~chatnpc("<p,angry>Not you! I'm talking to my assistant.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Calm down old man, I heard. <displayname>, I'm here if you need any help.");
+~chatnpc("<p,quiz>Thank you. Wait a minute, who you calling 'old'?");
+
+[label,professor_glass]
+~chatnpc("<p,quiz>How are you getting on finding me some molten glass?");
+if(inv_total(inv, molten_glass) = 0) {
+    ~chatplayer("<p,neutral>Still working on it.");
+    ~chatnpc("<p,neutral>I really need it. Please hurry.");
+    return;
+}
+~chatplayer("<p,happy>Here it is.");
+// rsc version doesn't ever remove the molten glass, old guides say he removes and gives it back (same as post-rework)
+// so we'll do something similar here
+inv_del(inv, molten_glass, 1);
+%itgronigen = ^itgronigen_given_glass;
+~chatnpc("<p,happy>Excellent work, let's make the lens.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>It'll need to be made to an exact shape and size.");
+~chatnpc("<p,neutral>Well, obviously, hence why we have a lens mould.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,neutral>Not any more. One of those goblins took it.");
+~chatnpc("<p,sad>Great, just what I need. <displayname>, I don't suppose you could find it?");
+~chatplayer("<p,quiz>I'll have a look - where should I start?");
+~chatnpc("<p,angry>No idea. You could ask my USELESS assistant if you want.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,sad>What have I done to deserve this?");
+
+[label,professor_mould]
+~chatnpc("<p,quiz>Did you bring me the mould?");
+if(inv_total(inv, lens_mould) = 0) {
+    ~chatplayer("<p,neutral>I haven't found it yet.");
+    ~chatnpc("<p,neutral>Perhaps the goblins have stolen it?");
+    return;
+}
+~chatplayer("<p,happy>I certainly have. You'll never guess what they were doing with it.");
+~chatnpc("<p,neutral>Well, from the smell I'd guess cooking some vile concoction.");
+~chatplayer("<p,happy>Wow, good guess. Well, here you go.");
+~chatnpc_specific(nc_name(qip_obs_proffesors_assistant), qip_obs_proffesors_assistant, "<p,scared>Please don't give that to him. Last time he tried any Crafting, I had to spend a week cleaning up after the explosion.");
+~chatplayer("<p,quiz>Explosion?");
+~chatnpc("<p,shifty>Erm, yes. I think in this instance you had probably better do it.");
+~chatplayer("<p,neutral>I suppose it's better I don't ask.");
+~chatnpc("<p,happy>You can use the mould with molten glass to make a new lens.");
+// Full-inventory lines: not seen in any 2011 source.
+if(inv_freespace(inv) = 0) {
+    ~chatplayer("<p,neutral>Hold on a second. I don't have space to carry it all.");
+    ~chatnpc("<p,neutral>Hurry and free up some space, then.");
+    return;
+}
+%itgronigen = ^itgronigen_given_mould;
+inv_add(inv, molten_glass, 1);
+~objbox(molten_glass, "The professor gives you back the molten glass.", 250, 0, 0);
+
+[label,professor_lens]
+~chatnpc("<p,quiz>Is the lens finished?");
+if(inv_total(inv, lens) = 0) {
+    ~chatplayer("<p,neutral>I haven't finished it yet.");
+    ~chatnpc("<p,neutral>Oh, okay please hurry.");
+    return;
+}
+inv_del(inv, lens, 1);
+%itgronigen = ^itgronigen_sent_telescope;
+if(inv_total(inv, lens_mould) > 0) {
+    ~chatplayer("<p,happy>Yes, here it is. You may as well take this mould too.");
+    inv_del(inv, lens_mould, 1);
+} else {
+    ~chatplayer("<p,happy>Yes, here it is.");
+}
+~chatnpc("<p,happy>Wonderful, at last I can fix the telescope.");
+~chatnpc("<p,happy>Would you accompany me to the Observatory? You simply must see the telescope in operation.");
+~chatplayer("<p,happy>Sounds interesting. Count me in.");
+~chatnpc("<p,happy>Superb. You'll have to go via the dungeon under the goblin settlement, seeing as the bridge is broken. You'll find stairs up to the Observatory from there.");
+~chatplayer("<p,happy>Okay. See you there.");
+~mesbox("The professor has gone ahead to the Observatory dome. Best you follow him to see the finished telescope.");
+
+[label,professor_friend_of_gods]
+~chatnpc("<p,happy>By Saradomin's earlobes!|You must be a friend of the gods indeed.");
+~chatnpc("<p,happy>Look in your backpack for your reward,|in payment for your work.");
+
+[label,professor_returns]
+~chatnpc("<p,happy>Aha, my friend returns.");
+~chatnpc("<p,happy>Thanks for all your help with the telescope.|What can I do for you?");
+switch_int (~p_choice2("Do you need any more help with the telescope?", 1, "Nothing, thanks.", 2)) {
+    case 1 :
+        ~chatplayer("<p,happy>Do you need any more help with the telescope?");
+        ~chatnpc("<p,happy>Not right now,");
+        ~chatnpc("<p,happy>but the stars may hold a secret for you.");
+    case 2 :
+        ~chatplayer("<p,happy>Nothing, thanks.");
+        ~chatnpc("<p,happy>Okay, no problem. See you again.");
+}
+
+[opnpcu,observatory_professor_multi]
+def_obj $used_item = last_useitem;
+if(last_useitem = woodplank | last_useitem = molten_glass | last_useitem = bronze_bar | last_useitem = lens_mould | last_useitem = lens) {
+    if(oc_cert($used_item) = $used_item & oc_uncert($used_item) ! $used_item) {
+        ~chatplayer("<p,happy>What do you think of this!");
+        ~chatnpc("<p,neutral>I'd rather you show me the actual item, as opposed to the note form.");
+        return;
+    }
+}
+if(last_useitem = woodplank & %itgronigen = ^itgronigen_started) {
+    @professor_planks;
+} else if(last_useitem = bronze_bar & %itgronigen = ^itgronigen_given_planks) {
+    @professor_bronze;
+} else if(last_useitem = molten_glass & %itgronigen = ^itgronigen_given_bronze) {
+    @professor_glass;
+} else if(last_useitem = lens_mould & %itgronigen = ^itgronigen_given_glass) {
+    @professor_mould;
+} else if(last_useitem = lens & %itgronigen = ^itgronigen_given_mould) {
+    @professor_lens;
+}
+~chatplayer("<p,happy>What do you think of this!");
+~chatnpc("<p,neutral>Wonderful. You must be very proud to have it.");
+
+// Not in any 2011 source (OSRS/RS3 text); kept because it is the only way to get the navigation chart.
+[label,professor_trails]
+switch_int(~get_chart_progress) {
+    case ^trail_chart_not_started :
+        // OSRS mesanims with rs3 dialogue
+        ~chatplayer("<p,quiz>Can you teach me to solve treasure trail clues?");
+        ~chatnpc("<p,happy>Ah, I get asked about Treasure Trails all the time! Listen carefully and I shall tell you what I know.");
+        ~chatnpc("<p,neutral>Lots of clues have @dre@degrees@bla@ and @dre@minutes@bla@ written on them. These are coordinates of the place where the treasure is buried.");
+        ~chatnpc("<p,neutral>You have to walk to the correct spot, so that your coordinates are exactly the same as the values written on the clue scroll.");
+        ~chatnpc("<p,neutral>To do this, you must use a @dre@sextant@bla@, a @dre@watch@bla@ and a @dre@chart@bla@ to find the coordinates of where you are.");
+        ~chatnpc("<p,happy>Once you know the coordinates of your position, you know which way you have to walk to get to the treasure's coordinates!");
+        ~chatplayer("<p,neutral>Riiight. So, where do I get these items from?");
+        ~chatnpc("<p,happy>I think Murphy, the owner of the Fishing Trawler moored at Port Khazard, might be able to spare you a sextant. After that, the nearest clock tower is south of Ardougne - you could probably get a watch there.");
+        ~chatnpc("<p,happy>I've got plenty of charts myself; just come back here when you've got the sextant and watch, and I'll give you one and teach you how to use them.");
+        %trail_status = setbit_range_toint(%trail_status, ^trail_chart_spoken_prof, 5, 8);
+        ~chatplayer("<p,confused>Thanks, I'll see you later.");
+    // https://youtu.be/yu_DOQ2vv10?si=CBKnNXojB7y5oxS-&t=35
+    case ^trail_chart_spoken_prof, ^trail_chart_spoken_murphy :
+        ~chatnpc("<p,happy>Hello. Having any luck getting the sextant and watch?");
+        if(~get_chart_progress = ^trail_chart_spoken_murphy) {
+            // todo: complete guess based off the sextant + chart dialogue, try to verify (doesn't exist anymore on either game or rs3, removed from OSRS in 2014)
+            ~chatplayer("<p,happy>I've got the sextant!");
+            ~chatnpc("<p,neutral>The nearest clock tower is south of Ardougne - you could probably get a watch there.");
+        } else {
+            ~chatplayer("<p,sad>No, I don't have either yet.");
+            ~chatnpc("<p,neutral>I think Murphy, the owner of the Fishing Trawler moored at Port Khazard, might be able to spare you a sextant. After that, the nearest clock tower is south of Ardougne - you could probably get a watch there.");
+        }
+        ~chatplayer("<p,happy>Thanks, I'll get right onto it.");
+    case ^trail_chart_spoken_kojo :
+        // https://youtu.be/yu_DOQ2vv10?si=JbvxbB36pIgjT4Ka&t=215
+        ~chatplayer("<p,happy>I've got the sextant and watch!");
+        ~chatnpc("<p,happy>Well done!");
+        ~chatnpc("<p,neutral>You use the sextant to measure the angle that the sun is currently at. You need the watch so that you know what the time is back here at the Observatory.");
+        ~chatnpc("<p,neutral>You then need this chart to work out your position. Your position is recorded in terms of latitude and longitude. Latitude is your position above the equator and longitude is your position relative to here.");
+        inv_add(inv, trail_chart, 1);
+        %trail_status = setbit_range_toint(%trail_status, ^trail_chart_complete, 5, 8);
+        ~objbox(trail_chart, "The professor has given you a navigation chart.", 250, 0, divide(^objbox_height, 2));
+        ~chatnpc("<p,neutral>So, if you have your sextant, watch and chart with you, then you can work out exactly where you are!");
+    case ^trail_chart_complete :
+        ~chatnpc("<p,happy>Welcome back! How can I help you today?");
+        if(~obj_gettotal(trail_chart) = 0) {
+            @multi2_header("I've lost my navigation chart.", observatory_professor_lostchart, "Can you remind me how to navigate?", observatory_professor_remind_navigate, "What would you like to say?");
+        }
+        @observatory_professor_remind_navigate;
+}
+
+
+[label,observatory_professor_remind_navigate]
+~chatplayer("<p,neutral>Can you remind me how to navigate?");
+~chatnpc("<p,happy>Certainly, it's not difficult.");
+~chatnpc("<p,neutral>Lots of clues have @dre@degrees@bla@ and @dre@minutes@bla@ written on them. These are coordinates of the place where the treasure is buried.");
+~chatnpc("<p,neutral>You have to walk to the correct spot, so that your coordinates are exactly the same as the values written on the clue scroll.");
+~chatnpc("<p,neutral>To do this, you must use a @dre@sextant@bla@, a @dre@watch@bla@ and a @dre@chart@bla@ to find the coordinates of where you are.");
+~chatnpc("<p,happy>Once you know the coordinates of your position, you know which way you have to walk to get to the treasure's coordinates!");
+
+[label,observatory_professor_lostchart]
+~chatplayer("<p,sad>I've lost my navigation chart.");
+~chatnpc("<p,neutral>That's not a problem, I've got lots of copies.");
+inv_add(inv, trail_chart, 1);
+~objbox(trail_chart, "The professor has given you a navigation chart.", 250, 0, divide(^objbox_height, 2));
+

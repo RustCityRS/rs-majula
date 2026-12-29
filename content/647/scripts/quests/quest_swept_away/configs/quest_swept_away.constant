@@ -1,0 +1,23 @@
+// Swept Away's stages: varbit 5448, swept_quest (bits 0-5 of varp 1327, swept1).
+// 2011's: cache 786. Quest config 20 (masterquestvarpbit=swept_quest,5,50) starts the quest at 5
+// and completes it at 50 (^swept_complete, general/configs/quest.constant).
+^swept_not_started = 0
+^swept_started = 5
+// Cache 786 (world map): 20-29 is the witch-visiting stage. No source found: the value within it.
+^swept_visiting = 20
+// Cache 786 (loc 39441, swept_cauldron's multiloc): 30 is the cauldron to stir, 50-59 the bowls,
+// 60 finished.
+^swept_stir = 30
+// No source found: our own value, between the stir and Maggie's finish.
+^swept_stirred = 31
+// Cache 786 multiloc. No source found: one stage per bowl (ten bowls, 50 to 60).
+^swept_bowls_done = 60
+
+// No source found: our own %swept_puzzle1 values (varbit 5457, the Hetty and Gus crates puzzle).
+^swept_hetty_none = 0
+^swept_hetty_cellar = 1
+^swept_hetty_deal = 2
+^swept_hetty_labelled = 3
+^swept_hetty_newt = 4
+^swept_hetty_ointment = 5
+^swept_hetty_applied = 6

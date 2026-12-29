@@ -1,0 +1,23 @@
+// The not-started entry as R09 (https://youtu.be/uJf62k64c_E) and R12
+// (https://youtu.be/Jlm6ftWh-KM) show it, met requirements struck out. No source good enough for
+// the entries while the quest is under way or after it: only the closing line is shown.
+[label,questlist_royal]
+def_string $text = "";
+if (%royal_quest = ^royal_not_started) {
+    def_string $throne = "@dbl@";
+    def_string $slayer = "@dbl@";
+    def_string $agility = "@dbl@";
+    if (%misc_quest >= 100) {
+        $throne = "@str@";
+    }
+    if (stat_base(slayer) >= 40) {
+        $slayer = "@str@";
+    }
+    if (stat_base(agility) >= 40) {
+        $agility = "@str@";
+    }
+    $text = "@dbl@I can start this quest by talking to @red@Advisor Ghrim @dbl@in|@red@Miscellania@dbl@. To start this quest I need to have completed:|<$throne>Throne of Miscellania||@dbl@Also, to complete the quest I need the following:|<$slayer>Level 40 Slayer|<$agility>Level 40 Agility|@dbl@I must also be able to defeat a @red@level 150 enemy";
+} else if (%royal_quest = ^royal_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("Royal Trouble", $text);
