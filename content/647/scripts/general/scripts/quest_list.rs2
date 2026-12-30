@@ -4,6 +4,7 @@
 // quest's port adds its row here.
 [if_button1,questlist_v4:quests]
 switch_int (last_slot) {
+    case ^questlist_dillo : @questlist_dillo;
     case ^questlist_cook : @questlist_cook;
     case ^questlist_rag : @questlist_rag;
     case ^questlist_arena : @questlist_arena;

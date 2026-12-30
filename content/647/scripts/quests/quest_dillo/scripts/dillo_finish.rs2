@@ -1,0 +1,22 @@
+// The report to the three at the collapsed tunnel, the rewards (2011 wiki, TokTz-Ket-Dill).
+[label,dillo_report]
+~chatnpc_specific("TzHaar-Xil-Tog", tzhaar_xil_tog, "<p,neutral>Are tunnels fixed and TokTz-Ket-Dill killed?");
+~chatplayer("<p,neutral>Yes, the TokTz-Ket-Dill is dead now and I have repaired all the damage it caused.");
+~chatnpc_specific("TzHaar-Mej-Malk", tzhaar_mej_malk, "<p,neutral>That is very good news, JalYt. You have done TzHaar a great favour.");
+~chatnpc_specific("TzHaar-Xil-Tog", tzhaar_xil_tog, "<p,neutral>TzHaar-Xil-Tog is impressed, <~tzhaar_jalyt>. I did not take you for a hunter.");
+~chatnpc_specific("TzHaar-Hur-Frok", dillo_tzhaar_hur_frok, "<p,neutral>Yes, very impressive. And you saved the TzHaar-Hur. Well done.");
+queue(dillo_quest_complete, 0, 0);
+
+[queue,dillo_quest_complete]
+if (%dillo_quest ! ^dillo_boss_dead) {
+    return;
+}
+%dillo_quest = ^dillo_complete;
+stat_advance(attack, 50000);
+stat_advance(strength, 50000);
+stat_advance(crafting, 100000);
+stat_advance(mining, 150000);
+stat_advance(construction, 200000);
+session_log(^log_adventure, "Quest complete: TokTz-Ket-Dill");
+// STAND-IN: the scroll's object and wording, no 2011 picture of it.
+~send_quest_complete2(^questlist_dillo, big_bones, 200, ^dillo_questpoints, "You have completed the TokTz-Ket-Dill Quest!", "5,000 Attack XP|5,000 Strength XP|10,000 Crafting XP|15,000 Mining XP|20,000 Construction XP");

@@ -1,0 +1,52 @@
+// TokTz-Ket-Dill. %dillo_quest is bits 0-5 of dillo_var1; the quest config [dillo] ends at 63.
+// No source for the values between: the cache's multilocs only fix 57 and later as Go-through.
+^dillo_not_started = 0
+^dillo_started = 5
+^dillo_tablet = 10
+^dillo_library = 15
+^dillo_reldo = 20
+^dillo_guide = 25
+^dillo_quiz_passed = 30
+// Unsourced stage numbers: Brekt has asked for help; the plot is agreed and the roles named.
+^dillo_theatre = 35
+^dillo_plot_agreed = 40
+// Unsourced stage numbers: the roles are being given out; Brekt has taught magma mining; Ket-Grol
+// lets the player into the tunnels.
+^dillo_casting = 41
+^dillo_trained = 45
+^dillo_tunnels = 50
+// All three tunnels mined through. loc_31278's multiloc on %dillo_quest names 55, and shows nothing
+// at the values it leaves out, so the tunnels' own progress is kept in %dillo_repairs.
+^dillo_tunnels_open = 55
+// %dillo_repairs: bits 0-23 are the cave-ins, these two the first two tunnels mined through.
+^dillo_mined_tunnel_1 = 24
+^dillo_mined_tunnel_2 = 25
+// How long a tunnel copy's locs and monsters are set for.
+^dillo_tunnel_duration = 100000
+
+// The dillo_dialog varbits of dillo_var1. No source for their values, content's own.
+// dillo_dialog_plot: the story, then its three endings (each on top of "the humans started it").
+^dillo_plot_original = 0
+^dillo_plot_robs = 1
+^dillo_plot_humans = 2
+^dillo_plot_only_humans = 3
+^dillo_plot_no_humans = 4
+^dillo_plot_foiled = 5
+^dillo_plot_joint = 6
+^dillo_plot_killed = 7
+// dillo_dialog_tzhaar_hur (Klag), _mej (Kol), _xil (Mor), _ket (Jok): the change each holds.
+^dillo_klag_assaulted = 1
+^dillo_klag_rich = 2
+^dillo_kol_aware = 1
+^dillo_kol_staged = 2
+^dillo_mor_criminal = 1
+^dillo_mor_leader = 2
+^dillo_mor_occasionally = 3
+^dillo_jok_captures = 2
+
+// Unsourced stage numbers: the rubble to the bank is mined through (the cache's multilocs show
+// Go-through from 57 on); the TokTz-Ket-Dill is dead.
+^dillo_bank_open = 57
+^dillo_boss_dead = 60
+// STAND-IN: blows of the pickaxe's spike that break the shell, no source.
+^dillo_shell_hits = 5

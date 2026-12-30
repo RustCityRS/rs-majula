@@ -22,6 +22,12 @@ if (%twocats_quest = ^twocats_asked_gertrude) {
 @reldo_talk_other;
 
 [label,reldo_talk_other]
+if(%dillo_quest = ^dillo_library) {
+    @dillo_reldo_ask;
+}
+if(%dillo_quest = ^dillo_reldo) {
+    @dillo_reldo_again;
+}
 if (~defender_invasion_choice = true) {
     @defender_reldo;
 }
