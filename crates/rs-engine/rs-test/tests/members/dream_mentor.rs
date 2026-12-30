@@ -153,9 +153,9 @@ fn the_fallen_man_is_left_alone_without_the_requirements() {
     runner::on_loaded_engine(|engine| {
         let before = errors();
         for (who, lunar, eadgar, level) in [
-            ("dream_req_lunar", LUNAR - 1, EADGAR, 99),
-            ("dream_req_eadgar", LUNAR, EADGAR - 1, 99),
-            ("dream_req_combat", LUNAR, EADGAR, 40),
+            ("dreq_lunar", LUNAR - 1, EADGAR, 99),
+            ("dreq_eadgar", LUNAR, EADGAR - 1, 99),
+            ("dreq_combat", LUNAR, EADGAR, 40),
         ] {
             let mut client = login(engine, who, lunar, eadgar, level);
             let t = talk(engine, &mut client, &["Yes."]);
