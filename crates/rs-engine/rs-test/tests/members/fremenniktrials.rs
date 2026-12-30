@@ -646,10 +646,13 @@ fn warrior(engine: &mut Engine, client: &mut HarnessClient, username: &str) {
     assert_eq!(here(engine, client), (2666, 0, 3694), "put back outside");
     votes(engine, client, 1);
     assert_eq!(held(engine, client, "coins"), 1000);
+    // It stays its thousand ticks, twice the idle limit: the player keeps clicking meanwhile.
     for _ in 0..130 {
         if koschei(engine, &[1, 2, 3, 4]).is_none() {
             break;
         }
+        let clock = engine.clock;
+        engine.harness_player_mut(client.pid).unwrap().last_active = clock;
         settle(engine, client, 10);
     }
     assert!(koschei(engine, &[1, 2, 3, 4]).is_none(), "the old one left");
