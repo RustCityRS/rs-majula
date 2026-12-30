@@ -388,7 +388,13 @@ fn the_staff_of_lights_special_does_not_stop_a_lethal_hit() {
         let vars = &mut engine.harness_player_mut(target.pid).unwrap().vars;
         let rest = vars.get(varp).as_int() & !(mask << lsb);
         vars.set(varp, VarValue::Int(rest | (10 << lsb)));
-        let death = engine.cache.varps.get_by_debugname("death").unwrap().id;
+        let death = engine
+            .cache
+            .varps
+            .get_by_debugname("death")
+            .unwrap()
+            .id
+            .g2();
         attacker.packets();
         attacker.op_player(2, target.pid);
         // The shield lasts 100 ticks.
