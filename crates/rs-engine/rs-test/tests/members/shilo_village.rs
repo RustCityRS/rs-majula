@@ -322,10 +322,10 @@ fn slay(engine: &mut Engine, client: &mut HarnessClient, name: &str, bit: i32) {
     for tick in 0..300 {
         if let Some(npc) = engine.get_npc_mut(nid) {
             use rs_pack::types::NpcStat;
-            if npc.uid.id() == want {
-                npc.stats.levels[NpcStat::Hitpoints as usize] =
-                    npc.stats.levels[NpcStat::Hitpoints as usize].min(1);
-                npc.stats.levels[NpcStat::Defence as usize] = 0;
+            if npc.npc.uid.id() == want {
+                npc.npc.stats.levels[NpcStat::Hitpoints as usize] =
+                    npc.npc.stats.levels[NpcStat::Hitpoints as usize].min(1);
+                npc.npc.stats.levels[NpcStat::Defence as usize] = 0;
             }
         }
         if tick % 6 == 0 {
