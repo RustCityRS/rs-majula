@@ -597,7 +597,7 @@ fn koschei(engine: &Engine, shapes: &[u8]) -> Option<String> {
 fn beat(engine: &mut Engine, client: &mut HarnessClient, shapes: &[u8], next: Option<u8>) {
     for tick in 0..600 {
         if next.is_some_and(|n| koschei(engine, &[n]).is_some())
-            || (next.is_none() && var(engine, client, "viking") == 3)
+            || (next.is_none() && var(engine, client, "viking") == 2)
         {
             return;
         }
