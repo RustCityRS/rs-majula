@@ -37,8 +37,6 @@ mod blood_pact;
 mod random_events;
 #[path = "../members/wind_rush.rs"]
 mod wind_rush;
-#[path = "../members/wind_rush.rs"]
-mod wind_rush;
 
 #[cfg(all(since_647, before_742))]
 #[path = "../members/christmas_2010.rs"]
