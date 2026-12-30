@@ -522,8 +522,8 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
         }
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
-        for _ in 0..4 {
-            engine.tick();
+        for tick in 0..4 {
+            hit_tick(engine, &mut client, tick);
             client.packets();
         }
         for tick in 0..400 {
@@ -654,8 +654,8 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
         }
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
-        for _ in 0..4 {
-            engine.tick();
+        for tick in 0..4 {
+            hit_tick(engine, &mut client, tick);
             client.packets();
         }
         for tick in 0..400 {

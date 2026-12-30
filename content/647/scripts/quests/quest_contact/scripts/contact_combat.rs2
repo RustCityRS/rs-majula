@@ -69,14 +69,21 @@ if (npc_range(coord) <= 1) {
     ~npc_default_attack;
     return;
 }
-~contact_ranged_attack;
-// 2011 wiki, Giant scarab: out of melee range with Protect from Missiles it poisons anyway.
-// STAND-IN: the message's closing full stop.
-if (~check_protect_prayer(^ranged_style) = true & %poison = 0 & map_members = ^true) {
-    mes("The scarab clacks its mandibles and you are mystically poisoned.");
-    ~set_poison_timer;
-    %poison = npc_param(poison_severity);
+// 2011 wiki, Giant scarab: out of melee range with Protect from Missiles it poisons anyway. Queued
+// before the shot's own poison, whose message would be the ordinary one.
+if (~check_protect_prayer(^ranged_style) = true & map_members = ^true) {
+    queue(contact_scarab_clack, 0, npc_param(poison_severity));
 }
+~contact_ranged_attack;
+
+// STAND-IN: the message's closing full stop.
+[queue,contact_scarab_clack](int $severity)
+if (%poison ! 0) {
+    return;
+}
+mes("The scarab clacks its mandibles and you are mystically poisoned.");
+~set_poison_timer;
+%poison = $severity;
 
 [proc,contact_rider_shoot]
 if (~contact_attack_ready = false) {
