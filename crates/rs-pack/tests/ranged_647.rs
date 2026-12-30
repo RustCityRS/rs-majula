@@ -13,6 +13,7 @@
 
 #![cfg(all(since_647, before_742))]
 
+use std::collections::BTreeMap;
 use std::collections::{BTreeSet, HashMap};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -239,6 +240,100 @@ fn a_weapon_with_its_own_missile_uses_it() {
             }
         }
         assert!(weapons > 0, "nothing wears {worn}");
+    }
+    assert!(
+        wrong.is_empty(),
+        "{} wrong:\n  {}",
+        wrong.len(),
+        wrong.into_iter().collect::<Vec<_>>().join("\n  ")
+    );
+}
+
+/// Ammunition whose own missile is told by its name: Dungeoneering arrows by tier and poison,
+/// sacred clay arrows by class, Treasure Trails god arrows, adamant javelins. Each launch and
+/// flight is the named spotanim at its id in cache 786.
+#[test]
+fn ammunition_with_its_own_missile_uses_it() {
+    let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
+    let objs = sections(&scripts, "obj");
+    let pack = fs::read_to_string(scripts.join("../pack/spotanim.pack")).unwrap();
+    let ids: BTreeMap<&str, u32> = pack
+        .lines()
+        .filter_map(|line| line.split_once('='))
+        .map(|(id, name)| (name, id.parse().unwrap()))
+        .collect();
+
+    // obj, param, spotanim id, spotanim name
+    let mut want: Vec<(String, &str, u32, String)> = Vec::new();
+    for tier in 1..=11 {
+        for (poison, base, suffixes) in [
+            ("", 2466, &["", "_b"][..]),
+            (
+                "_p",
+                2488,
+                &["_p", "_pp", "_ppp", "_p_b", "_pp_b", "_ppp_b"][..],
+            ),
+        ] {
+            let id = base + 2 * (tier - 1);
+            let name = format!("rand_arrow_{tier}{poison}");
+            for suffix in suffixes {
+                let obj = format!("rand_arrow_{tier}{suffix}");
+                want.push((obj.clone(), "proj_launch", id, format!("{name}_launch")));
+                want.push((obj, "proj_travel", id + 1, format!("{name}_travel")));
+            }
+        }
+    }
+    for (god, launch, double, travel) in [
+        ("guthix", 95, 124, 98),
+        ("saradomin", 96, 125, 99),
+        ("zamorak", 97, 126, 100),
+    ] {
+        let obj = format!("trail_{god}_arrow");
+        for (param, id, part) in [
+            ("proj_launch", launch, "launch"),
+            ("proj_launch_double", double, "double_launch"),
+            ("proj_travel", travel, "travel"),
+        ] {
+            want.push((obj.clone(), param, id, format!("{obj}_{part}")));
+        }
+    }
+    for class in 1..=5 {
+        let name = format!("sc_arrow_{class}");
+        let sets = (1..=5).map(|set| format!("sc_arrows{class}_set{set}"));
+        for obj in sets.chain([name.clone()]) {
+            want.push((
+                obj.clone(),
+                "proj_launch",
+                1871 + class,
+                format!("{name}_launch"),
+            ));
+            want.push((obj, "proj_travel", 1876 + class, format!("{name}_travel")));
+        }
+    }
+    for obj in [
+        "adamant_javelin_p",
+        "adamant_javelin__p_5646",
+        "adamant_javelin__p_5652",
+    ] {
+        for (param, part) in [("proj_launch", "launch"), ("proj_travel", "travel")] {
+            let name = format!("adamant_javelin_{part}");
+            let id = ids[name.as_str()];
+            want.push((obj.to_string(), param, id, name));
+        }
+    }
+
+    let mut wrong = BTreeSet::new();
+    for (obj, param, id, name) in want {
+        let has = objs
+            .get(&obj)
+            .and_then(|keys| keys.iter().find(|(k, _)| k == param))
+            .map(|(_, v)| v.as_str());
+        if has != Some(name.as_str()) {
+            wrong.insert(format!("{obj}: {param} is {}", has.unwrap_or("nothing")));
+        }
+        if ids.get(name.as_str()) != Some(&id) {
+            wrong.insert(format!("{name}: not spotanim {id}"));
+        }
     }
     assert!(
         wrong.is_empty(),
