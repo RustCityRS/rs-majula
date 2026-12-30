@@ -215,9 +215,10 @@
 
 // Devious Minds (2011; not in 289): questpoints=1, master varbit devious_main done at 80.
 
-// Forgiveness of a Chaos Dwarf (2011): quest config 35, questpoints=2, masterquestvarpbit=ra3_quest,10,80.
+// Forgiveness of a Chaos Dwarf (2011): quest config 35, questpoints=2, masterquestvarpbit=ra3_quest,10,80. The
+// 2011 client's quest list counts it complete at 90, not 80 (ql4_getprogress case 160).
 ^forgiveness_questpoints = 2
-^forgiveness_complete = 80
+^forgiveness_complete = 90
 
 // Back to my Roots (2005; not in 289): quest config 49, questpoints=1, masterquestvarpbit=roots_quest,1,65.
 ^roots_questpoints = 1
