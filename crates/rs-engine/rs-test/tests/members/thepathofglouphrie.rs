@@ -183,7 +183,7 @@ fn quest_varps_are_saved() {
     runner::on_loaded_engine(|engine| {
         for name in ["pog_var1", "pog_var2"] {
             let v = id(engine, "varp", name);
-            let varp = engine.cache.varps.get_by_id(v.g2()).unwrap();
+            let varp = engine.cache.varps.get_by_id(v).unwrap();
             assert_eq!(
                 varp.scope,
                 rs_pack::cache::varp::VarPlayerScope::Perm,
@@ -305,7 +305,7 @@ fn coord(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     (c.x(), c.z())
 }
 
-fn inv(engine: &Engine) -> u16 {
+fn inv(engine: &Engine) -> TypeId {
     *engine.cache.invs.debugnames.get("inv").unwrap()
 }
 
@@ -337,7 +337,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> u32 {
     let o = id(engine, "obj", name);
     let inv = inv(engine);
     let player = engine.harness_player(client.pid).unwrap();
-    player.invs.get(&inv).unwrap().total(o) as u32
+    player.invs.get(&inv).unwrap().total(o)
 }
 
 /// Ticks until `done`, collecting the chat; dialogue boxes are clicked through.
@@ -388,7 +388,7 @@ fn use_on_loc(
     client.op_loc_t(x, z, loc, BACKPACK, slot, obj);
 }
 
-fn npc_nid(engine: &Engine, npc: &str, near: (u16, u16)) -> rs_entity::Nid {
+fn npc_nid(engine: &Engine, npc: &str, near: (u16, u16)) -> rs_util::Nid {
     let want = id(engine, "npc", npc);
     engine
         .npc_list
@@ -404,7 +404,7 @@ fn npc_nid(engine: &Engine, npc: &str, near: (u16, u16)) -> rs_entity::Nid {
         .unwrap_or_else(|| panic!("{npc} is spawned"))
 }
 
-fn npc_at(engine: &Engine, nid: rs_entity::Nid) -> (u16, u16) {
+fn npc_at(engine: &Engine, nid: rs_util::Nid) -> (u16, u16) {
     let c = engine
         .npc_list
         .npcs
