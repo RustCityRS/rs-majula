@@ -263,3 +263,34 @@ fn a_barrows_weapon_keeps_its_bonuses_and_swings_as_it_wears_down() {
         }
     }
 }
+
+/// The seqs of their own that footage or the stance's frame group shows; the
+/// sources are on the objs in `_unpack/all.obj`.
+#[test]
+fn the_staff_of_light_flagstaff_and_candy_cane_have_their_own_seqs() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let objs = sections(&content.join("scripts"), "obj");
+    let want: [(&str, &str, &str); 11] = [
+        ("staff_of_light", "category", "weapon_staff"),
+        ("staff_of_light", STAB, "seq_15072"),
+        ("staff_of_light", SLASH, "seq_15071"),
+        ("staff_of_light", BLOCK, "seq_12806"),
+        ("redeem_runefestbanner", STAB, "seq_13823"),
+        ("redeem_runefestbanner", SLASH, "seq_13823"),
+        ("redeem_runefestbanner", CRUSH, "seq_13823"),
+        ("redeem_runefestbanner", BLOCK, "seq_13824"),
+        ("xmas09_candy_cane", CRUSH, "seq_12662"),
+        ("xmas09_candy_cane", BLOCK, "seq_12667"),
+        // Stand-in: nothing shows its Fend.
+        ("staff_of_light", CRUSH, "human_spear_lunge"),
+    ];
+    let wrong: Vec<String> = want
+        .iter()
+        .filter_map(|&(obj, key, value)| {
+            let found = objs[obj].iter().find(|(k, _)| k == key).map(|(_, v)| v);
+            (found.map(String::as_str) != Some(value))
+                .then(|| format!("{obj}: {key} is {found:?}, want {value}"))
+        })
+        .collect();
+    assert!(wrong.is_empty(), "{}", wrong.join("\n  "));
+}
