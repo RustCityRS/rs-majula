@@ -1,0 +1,441 @@
+// Fruit trees: the five fruit tree patches (2011 wiki, Fruit tree patch and
+// Seed). The ops are on the base loc; its varbit picks what the client shows.
+
+[oploc1,farming_fruit_tree_patch_1] @farming_fruit_op1;
+[oploc1,farming_fruit_tree_patch_2] @farming_fruit_op1;
+[oploc1,farming_fruit_tree_patch_3] @farming_fruit_op1;
+[oploc1,farming_fruit_tree_patch_4] @farming_fruit_op1;
+[oploc1,loc_28919] @farming_fruit_op1;
+
+[oplocu,farming_fruit_tree_patch_1] @farming_fruit_use;
+[oplocu,farming_fruit_tree_patch_2] @farming_fruit_use;
+[oplocu,farming_fruit_tree_patch_3] @farming_fruit_use;
+[oplocu,farming_fruit_tree_patch_4] @farming_fruit_use;
+[oplocu,loc_28919] @farming_fruit_use;
+
+// No sourced Inspect line for a fruit tree patch: it says nothing.
+[oploc2,farming_fruit_tree_patch_1] ~farming_grow;
+[oploc2,farming_fruit_tree_patch_2] ~farming_grow;
+[oploc2,farming_fruit_tree_patch_3] ~farming_grow;
+[oploc2,farming_fruit_tree_patch_4] ~farming_grow;
+[oploc2,loc_28919] ~farming_grow;
+
+[oploc4,farming_fruit_tree_patch_1] @skill_guide(farming, 3);
+[oploc4,farming_fruit_tree_patch_2] @skill_guide(farming, 3);
+[oploc4,farming_fruit_tree_patch_3] @skill_guide(farming, 3);
+[oploc4,farming_fruit_tree_patch_4] @skill_guide(farming, 3);
+[oploc4,loc_28919] @skill_guide(farming, 3);
+
+[opheldu,apple_tree_seed] @farming_seed_pot;
+[opheldu,banana_tree_seed] @farming_seed_pot;
+[opheldu,orange_tree_seed] @farming_seed_pot;
+[opheldu,curry_tree_seed] @farming_seed_pot;
+[opheldu,pineapple_tree_seed] @farming_seed_pot;
+[opheldu,papaya_tree_seed] @farming_seed_pot;
+[opheldu,palm_tree_seed] @farming_seed_pot;
+[opheldu,plantpot_apple_seed] @farming_water_seedling;
+[opheldu,plantpot_banana_seed] @farming_water_seedling;
+[opheldu,plantpot_orange_seed] @farming_water_seedling;
+[opheldu,plantpot_curry_seed] @farming_water_seedling;
+[opheldu,plantpot_pineapple_seed] @farming_water_seedling;
+[opheldu,plantpot_papaya_seed] @farming_water_seedling;
+[opheldu,plantpot_palm_seed] @farming_water_seedling;
+
+// The cache's "Pay" op on each fruit tree gardener.
+[opnpc3,farming_gardener_fruit_1] @farming_pay_fruit(farming_fruit_tree_patch_1);
+[opnpc3,gileth] @farming_pay_fruit(farming_fruit_tree_patch_2);
+[opnpc3,garth] @farming_pay_fruit(farming_fruit_tree_patch_3);
+[opnpc3,farming_gardener_fruit_4] @farming_pay_fruit(farming_fruit_tree_patch_4);
+[opnpc3,amaethwr] @farming_pay_fruit(loc_28919);
+
+[proc,farming_fruit_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_fruit_tree_patch_1 : return(0);
+    case farming_fruit_tree_patch_2 : return(1);
+    case farming_fruit_tree_patch_3 : return(2);
+    case farming_fruit_tree_patch_4 : return(3);
+    case loc_28919 : return(4);
+}
+return(-1);
+
+// A patch value's tree: 1 apple to 7 palm; 0 for weeds. Each tree has 27 values
+// in the cache's multiloc, from its seedling on.
+[proc,farming_fruit_kind](int $value)(int)
+if ($value >= 200 & $value < 227) {
+    return(7);
+}
+if ($value >= 163 & $value < 190) {
+    return(6);
+}
+if ($value >= 136 & $value < 163) {
+    return(5);
+}
+if ($value >= 99 & $value < 126) {
+    return(4);
+}
+if ($value >= 72 & $value < 99) {
+    return(3);
+}
+if ($value >= 35 & $value < 62) {
+    return(2);
+}
+if ($value >= 8 & $value < 35) {
+    return(1);
+}
+return(0);
+
+// The offsets in a tree's block: 0 seedling, 1 to 5 growing, 6 grown with 0 fruit
+// to 12 with 6, 13 to 17 diseased, 19 to 23 dead, 25 stump, 26 check health.
+[proc,farming_fruit_start](int $kind)(int)
+switch_int ($kind) {
+    case 1 : return(8);
+    case 2 : return(35);
+    case 3 : return(72);
+    case 4 : return(99);
+    case 5 : return(136);
+    case 6 : return(163);
+}
+return(200);
+
+// Level, planting, check-health and picking experience in tenths (2011 wiki, Seed).
+[proc,farming_fruit_stats](int $kind)(int, int, int, int)
+switch_int ($kind) {
+    case 1 : return(27, 220, 11995, 85);
+    case 2 : return(33, 280, 17505, 105);
+    case 3 : return(39, 355, 24702, 135);
+    case 4 : return(42, 400, 29069, 150);
+    case 5 : return(51, 570, 46057, 215);
+    case 6 : return(57, 720, 61464, 270);
+}
+return(68, 1105, 101501, 415);
+
+[proc,farming_fruit_sapling](obj $sapling)(int)
+switch_obj ($sapling) {
+    case plantpot_apple_sapling : return(1);
+    case plantpot_banana_sapling : return(2);
+    case plantpot_orange_sapling : return(3);
+    case plantpot_curry_sapling : return(4);
+    case plantpot_pineapple_sapling : return(5);
+    case plantpot_papaya_sapling : return(6);
+    case plantpot_palm_sapling : return(7);
+}
+return(0);
+
+[proc,farming_fruit_produce](int $kind)(namedobj)
+switch_int ($kind) {
+    case 1 : return(cooking_apple);
+    case 2 : return(banana);
+    case 3 : return(orange);
+    case 4 : return(curry_leaf);
+    case 5 : return(pineapple);
+    case 6 : return(papaya);
+}
+return(coconut);
+
+// Five-minute cycles for one fruit to grow back. Sourced: coconut about 45
+// minutes, curry leaf about 30, all six papayas in 3 to 5 hours (2011 wiki).
+// STAND-IN: 45 minutes for apple, banana, orange and pineapple.
+[proc,farming_fruit_regrow_cycles](int $kind)(int)
+switch_int ($kind) {
+    case 4 : return(6);
+    case 6 : return(7);
+}
+return(9);
+
+// Called by ~farming_grow with the five-minute cycle last grown to and now.
+[proc,farming_fruit_grow](int $last, int $now)
+%farming_fruit_tree_varbit_1 = ~farming_fruit_advance(%farming_fruit_tree_varbit_1, $last, $now, 0);
+%farming_fruit_tree_varbit_2 = ~farming_fruit_advance(%farming_fruit_tree_varbit_2, $last, $now, 1);
+%farming_fruit_tree_varbit_3 = ~farming_fruit_advance(%farming_fruit_tree_varbit_3, $last, $now, 2);
+%farming_fruit_tree_varbit_4 = ~farming_fruit_advance(%farming_fruit_tree_varbit_4, $last, $now, 3);
+%farming_fruit_tree_varbit_5 = ~farming_fruit_advance(%farming_fruit_tree_varbit_5, $last, $now, 4);
+
+[proc,farming_fruit_advance](int $value, int $last, int $now, int $patch)(int)
+def_int $new = ~farming_regrow($value, calc($now - $last));
+def_int $kind = ~farming_fruit_kind($new);
+if ($kind = 0) {
+    return($new);
+}
+def_int $start = ~farming_fruit_start($kind);
+def_int $offset = calc($new - $start);
+if ($offset >= 6 & $offset <= 11) {
+    def_int $cycles = ~farming_fruit_regrow_cycles($kind);
+    return(calc($start + min(12, $offset + $now / $cycles - $last / $cycles)));
+}
+// A growth stage is 160 minutes (2011 wiki, Seed: 16 hours over six stages).
+def_int $stages = min(12, calc($now / 32 - $last / 32));
+def_int $i = 0;
+while ($i < $stages) {
+    $new = calc($start + ~farming_fruit_cycle(calc($new - $start), $patch));
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_fruit_cycle](int $offset, int $patch)(int)
+// A diseased tree left alone dies (2011 wiki, Farming).
+if ($offset >= 13 & $offset <= 17) {
+    return(calc($offset + 6));
+}
+if ($offset > 5) {
+    return($offset);
+}
+if ($offset = 5) {
+    return(26);
+}
+def_int $new = calc($offset + 1);
+if (testbit(%farming_tree_state, calc(^farming_fruit_paid_bit + $patch)) = ^true) {
+    return($new);
+}
+// STAND-IN: disease chance a stage, in 1000, the allotment's: 65 untreated, 55
+// compost, 46 supercompost. No source gives a fruit tree's.
+def_int $chance = 65;
+def_int $compost = ~farming_fruit_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($new + 12));
+}
+return($new);
+
+[proc,farming_fruit_compost](int $patch)(int)
+def_int $bit = calc(^farming_fruit_compost_bit + $patch * 2);
+return(getbit_range(%farming_tree_state, $bit, calc($bit + 1)));
+
+[proc,farming_fruit_empty](loc $patch)
+def_int $index = ~farming_fruit_index($patch);
+def_int $bit = calc(^farming_fruit_compost_bit + $index * 2);
+~farming_set_patch($patch, ^farming_weeded);
+%farming_tree_state = setbit_range_toint(%farming_tree_state, 0, $bit, calc($bit + 1));
+%farming_tree_state = clearbit(%farming_tree_state, calc(^farming_fruit_paid_bit + $index));
+
+[label,farming_fruit_op1]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_fruit_kind($value);
+if ($kind = 0) {
+    if ($value < ^farming_weeded) {
+        @farming_rake;
+    }
+    return;
+}
+def_int $start = ~farming_fruit_start($kind);
+def_int $offset = calc($value - $start);
+def_int $level;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $plant_xp, $check_xp, $pick_xp = ~farming_fruit_stats($kind);
+if ($offset >= 19 & $offset <= 25) {
+    @farming_fruit_clear;
+}
+if ($offset = 26) {
+    ~farming_set_patch(loc_type, calc($start + 12));
+    mes("You examine the tree for signs of disease and find that it is in perfect health.");
+    stat_advance(farming, $check_xp);
+    return;
+}
+if ($offset = 6) {
+    @farming_fruit_chop;
+}
+// No sourced line for a full pack: the fruit stays.
+if ($offset < 7 | $offset > 12 | inv_freespace(inv) < 1) {
+    return;
+}
+anim(farming_pick_mushroom, 0);
+// STAND-IN: picking time, 3 ticks, one fruit a click.
+p_delay(2);
+anim(null, 0);
+~farming_set_patch(loc_type, calc($value - 1));
+inv_add(inv, ~farming_fruit_produce($kind), 1);
+stat_advance(farming, $pick_xp);
+// Only the papaya's line is sourced.
+if ($kind = 6) {
+    mes("You pick a papaya fruit.");
+}
+
+// A grown tree with its fruit picked is chopped with a hatchet, leaving a stump.
+// STAND-IN: one swing of 3 ticks, no logs and no experience.
+[label,farming_fruit_chop]
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+anim(oc_param($axe, woodcutting_anim), 0);
+mes("You swing your hatchet at the tree.");
+p_delay(2);
+anim(null, 0);
+def_int $value = ~farming_patch_value(loc_type);
+~farming_set_patch(loc_type, calc(~farming_fruit_start(~farming_fruit_kind($value)) + 25));
+mes("You chop down the fruit tree.");
+
+// Dead trees and stumps are dug out (2011 knowledge base, Farming).
+[label,farming_fruit_clear]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_fruit_kind($value);
+if ($kind = 0 | inv_total(inv, spade) < 1) {
+    return;
+}
+def_int $offset = calc($value - ~farming_fruit_start($kind));
+if ($offset < 19 | $offset > 25) {
+    return;
+}
+anim(human_dig, 0);
+if ($offset = 25) {
+    mes("You start digging up the fruit tree stump.");
+} else {
+    mes("You start digging the farming patch...");
+}
+// STAND-IN: digging time, 3 ticks.
+p_delay(2);
+~farming_fruit_empty(loc_type);
+anim(null, 0);
+if ($offset = 25) {
+    mes("You dig up the tree stump.");
+    return;
+}
+mes("You have successfully cleared this patch for new crops.");
+
+[label,farming_fruit_use]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+switch_obj (last_useitem) {
+    case rake :
+        if ($value < ^farming_weeded) {
+            @farming_rake;
+        }
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_fruit_clear;
+    case bucket_compost, bucket_supercompost : @farming_fruit_compost_patch;
+    case plantpot_apple_sapling, plantpot_banana_sapling, plantpot_orange_sapling, plantpot_curry_sapling, plantpot_pineapple_sapling, plantpot_papaya_sapling, plantpot_palm_sapling : @farming_fruit_plant;
+    case secateurs, fairy_enchanted_secateurs : @farming_fruit_prune;
+    case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8, plant_cure : return;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,farming_fruit_compost_patch]
+def_int $patch = ~farming_fruit_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_fruit_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+def_int $compost = 1;
+if ($bucket = bucket_supercompost) {
+    $compost = 2;
+}
+def_int $bit = calc(^farming_fruit_compost_bit + $patch * 2);
+%farming_tree_state = setbit_range_toint(%farming_tree_state, $compost, $bit, calc($bit + 1));
+// Templates of the sourced "You treat the ... patch with supercompost." line.
+if ($compost = 2) {
+    stat_advance(farming, ^farming_supercompost_xp);
+    mes("You treat the fruit tree patch with supercompost.");
+    return;
+}
+stat_advance(farming, ^farming_compost_xp);
+mes("You treat the fruit tree patch with compost.");
+
+[label,farming_fruit_plant]
+def_obj $sapling = last_useitem;
+def_int $slot = last_useslot;
+def_int $kind = ~farming_fruit_sapling($sapling);
+def_int $level;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $plant_xp, $check_xp, $pick_xp = ~farming_fruit_stats($kind);
+// No sourced line for a missing level or spade: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level | inv_total(inv, spade) < 1) {
+    return;
+}
+anim(human_dig, 0);
+// STAND-IN: planting time, 3 ticks.
+p_delay(2);
+// STAND-IN: the empty pot comes back; no source says either way.
+inv_setslot(inv, $slot, plantpot_empty, 1);
+~farming_set_patch(loc_type, ~farming_fruit_start($kind));
+stat_advance(farming, $plant_xp);
+anim(null, 0);
+// The papaya's line is sourced; the others are its template.
+def_string $tree = "palm";
+switch_int ($kind) {
+    case 1 : $tree = "apple";
+    case 2 : $tree = "banana";
+    case 3 : $tree = "orange";
+    case 4 : $tree = "curry";
+    case 5 : $tree = "pineapple";
+    case 6 : $tree = "papaya";
+}
+mes("You plant the <$tree> tree sapling in the fruit tree patch.");
+
+// Secateurs cure a diseased tree (2011 wiki, Farming).
+[label,farming_fruit_prune]
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_fruit_kind($value);
+if ($kind = 0) {
+    return;
+}
+def_int $offset = calc($value - ~farming_fruit_start($kind));
+if ($offset < 13 | $offset > 17) {
+    return;
+}
+anim(pruning_all, 0);
+sound_synth(farming_prune, 1, 0);
+// STAND-IN: pruning time, 3 ticks.
+p_delay(2);
+~farming_set_patch(loc_type, calc($value - 12));
+
+// Payments: 2011 wiki, Seed.
+[proc,farming_fruit_payment](int $kind)(obj, int)
+switch_int ($kind) {
+    case 1 : return(sweetcorn, 9);
+    case 2 : return(basket_apple_5, 4);
+    case 3 : return(basket_strawberry_5, 3);
+    case 4 : return(basket_banana_5, 5);
+    case 5 : return(watermelon, 10);
+    case 6 : return(pineapple, 10);
+}
+return(papaya, 15);
+
+// A grown tree is felled for 200 coins, a growing one watched for its payment,
+// as at the tree gardeners. Anything else has no sourced line.
+[label,farming_pay_fruit](loc $patch)
+~farming_grow;
+def_int $value = ~farming_patch_value($patch);
+def_int $kind = ~farming_fruit_kind($value);
+if ($kind = 0) {
+    return;
+}
+def_int $offset = calc($value - ~farming_fruit_start($kind));
+if (($offset >= 6 & $offset <= 12) | $offset = 26) {
+    if (~p_choice2_header("Yes, get rid of the tree.", 1, "No thanks.", 2, "Pay 200 gp to have the tree chopped down?") = 1) {
+        if (inv_total(inv, coins) < 200) {
+            return;
+        }
+        inv_del(inv, coins, 200);
+        ~farming_fruit_empty($patch);
+    }
+    return;
+}
+def_int $index = ~farming_fruit_index($patch);
+if ($offset > 5 | testbit(%farming_tree_state, calc(^farming_fruit_paid_bit + $index)) = ^true) {
+    return;
+}
+def_obj $payment;
+def_int $count;
+$payment, $count = ~farming_fruit_payment($kind);
+// Notes are accepted; items are taken first (2011 wiki, Farming).
+if (inv_total(inv, $payment) < $count) {
+    $payment = oc_cert($payment);
+    if (inv_total(inv, $payment) < $count) {
+        return;
+    }
+}
+inv_del(inv, $payment, $count);
+%farming_tree_state = setbit(%farming_tree_state, calc(^farming_fruit_paid_bit + $index));
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you.");
+}
