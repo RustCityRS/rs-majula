@@ -445,6 +445,13 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         assert_eq!(xp(&run, MINING) - mining, 153_000, "15,300 Mining xp");
         assert_eq!(xp(&run, HERBLORE) - herblore, 20_000, "2,000 Herblore xp");
 
+        // The player shuts the scroll, then each level-up box that was waiting behind it. A box
+        // that opens as they click the curator would take the click's place.
+        for _ in 0..4 {
+            run.engine.harness_close_modal(run.client.pid);
+            run.settle(5);
+        }
+
         // The curator takes the three certificates and offers something to eat or drink.
         let certificates = ["level1certificate", "level2certificate", "level3certificate"];
         let held = |run: &Run| certificates.map(|c| run.held(c));
