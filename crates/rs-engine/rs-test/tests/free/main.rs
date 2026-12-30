@@ -11,6 +11,7 @@
 //!   from `maps/free2play_server.csv` too.
 //! - Random events: the events' squares that free2play.csv leaves out, a free
 //!   world loads from the server's own `maps/free2play_server.csv`.
+//! - Wind Rush: a free spell, cast on a free world.
 //! - A tool leprechaun's Teleport: Vinesweeper is in a members' square.
 
 #[cfg(all(since_647, before_742))]
@@ -32,6 +33,8 @@ mod idle_energy;
 #[cfg(since_647)]
 #[path = "../members/blood_pact.rs"]
 mod blood_pact;
+#[path = "../members/wind_rush.rs"]
+mod wind_rush;
 #[path = "../members/random_events.rs"]
 mod random_events;
 
