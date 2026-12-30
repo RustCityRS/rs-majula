@@ -122,7 +122,7 @@ if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
 // A weapon with a missile of its own needs no ammunition: the slings (2011 wiki "Sling", rev
-// 554011; "Kayle's sling", rev 4162816; knowledge base, Ranged - Alternative Weapons), the
+// 554011; "Kayle's sling", rev 539459; knowledge base, Ranged - Alternative Weapons), the
 // crystal bow and the Zaryte bow. It stands in as its own ammo.
 if (oc_param($rhand, proj_travel) ! null) return($rhand);
 def_obj $ammo = inv_getobj(worn, ^wearpos_quiver);
