@@ -16,4 +16,6 @@ if(%misc_visited = ^false) {
 @miscellania_left_island;
 
 [label,miscellania_left_island]
-if (inzone(0_39_60_0_0, 3_40_60_63_63, coord) = false & 
+if (inzone(0_39_60_0_0, 3_40_60_63_63, coord) = false & %misc_quest > ^misc_not_started & %misc_quest < ^misc_complete) {
+    %misc_approval = ^MISC_APPROVAL_25_PERCENT;
+}
