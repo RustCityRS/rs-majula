@@ -1287,59 +1287,61 @@ fn in_theatre(engine: &Engine, client: &HarnessClient) -> bool {
 #[test]
 fn brekt_shows_his_opera_after_the_quest() {
     let _turn = runner::take_turn(&TURN);
-    let engine = runner::engine();
-    let (mut client, nid) = visitor(engine, BREKT, 63);
-    let from = here(engine, &client);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, BREKT, 63);
+        let from = here(engine, &client);
 
-    let t = talk(
-        engine,
-        &mut client,
-        nid,
-        &["How is the play coming along?", "Not right now."],
-    );
-    assert!(t.said("Just come talk to me again"), "{:?}", t.texts);
-    assert_eq!(here(engine, &client), from);
+        let t = talk(
+            engine,
+            &mut client,
+            nid,
+            &["How is the play coming along?", "Not right now."],
+        );
+        assert!(t.said("Just come talk to me again"), "{:?}", t.texts);
+        assert_eq!(here(engine, &client), from);
 
-    let nid = beside(engine, &mut client, BREKT);
-    let from = here(engine, &client);
-    let t = talk(
-        engine,
-        &mut client,
-        nid,
-        &["How is the play coming along?", "Yeah, I'd love to."],
-    );
-    for line in [
-        "exclusive preview of ThreeTokKul Opera",
-        "Tremble in my presence, JalYt!",
-        "There are not enough TzHaar-Hur in this play!",
-        "So what do you think",
-        "Goodbye",
-    ] {
-        assert!(t.said(line), "{line}: {:?}", t.texts);
-    }
-    settle(engine, &mut client, 5);
-    assert_eq!(here(engine, &client), from, "back where they asked");
-    assert_eq!(stage(engine, &client), 63);
-    no_errors(engine);
+        let nid = beside(engine, &mut client, BREKT);
+        let from = here(engine, &client);
+        let t = talk(
+            engine,
+            &mut client,
+            nid,
+            &["How is the play coming along?", "Yeah, I'd love to."],
+        );
+        for line in [
+            "exclusive preview of ThreeTokKul Opera",
+            "Tremble in my presence, JalYt!",
+            "There are not enough TzHaar-Hur in this play!",
+            "So what do you think",
+            "Goodbye",
+        ] {
+            assert!(t.said(line), "{line}: {:?}", t.texts);
+        }
+        settle(engine, &mut client, 5);
+        assert_eq!(here(engine, &client), from, "back where they asked");
+        assert_eq!(stage(engine, &client), 63);
+        no_errors(engine);
+    });
 }
 
 #[test]
 fn walking_out_of_the_opera_brings_the_player_back() {
     let _turn = runner::take_turn(&TURN);
-    let engine = runner::engine();
-    let (mut client, nid) = visitor(engine, BREKT, 63);
-    let from = here(engine, &client);
-    talk_to(&mut client, nid);
-    converse_to(
-        engine,
-        &mut client,
-        &["How is the play coming along?", "Yeah, I'd love to."],
-        Some("Tremble in my presence"),
-        100,
-    );
-    assert!(in_theatre(engine, &client), "{:?}", here(engine, &client));
-    client.move_gameclick(2399, 5209);
-    settle(engine, &mut client, 6);
-    assert_eq!(here(engine, &client), from, "back where they asked");
-    no_errors(engine);
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = visitor(engine, BREKT, 63);
+        let from = here(engine, &client);
+        talk_to(&mut client, nid);
+        converse_to(
+            engine,
+            &mut client,
+            &["How is the play coming along?", "Yeah, I'd love to."],
+            Some("Tremble in my presence"),
+            100,
+        );
+        assert!(in_theatre(engine, &client), "{:?}", here(engine, &client));
+        client.move_gameclick(2399, 5209);
+        settle(engine, &mut client, 6);
+        assert_eq!(here(engine, &client), from, "back where they asked");
+        no_errors(engine);
+    });
 }
