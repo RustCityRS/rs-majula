@@ -81,7 +81,7 @@ def_int $duration = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow :
-        $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, ~ranged_release($rhand), 15, 5, 11, 5);
+        $delay = add(~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, ~ranged_release($rhand), 15, 5, 11, 5), ~ranged_hold($rhand));
         if ($ammo ! $rhand) ~ranged_dropammo_pvp($ammo, calc($delay / 30)); // a sling has no ammo to drop
     case weapon_thrown, weapon_javelin :
         $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
