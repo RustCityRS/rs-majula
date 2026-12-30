@@ -1209,6 +1209,69 @@ fn strange_object(engine: &mut Engine, client: &mut HarnessClient) {
     panic!("it never went off");
 }
 
+/// The fourth shape has 2000 ticks: after them Koschei leaves and says so.
+#[test]
+fn koschei_leaves_when_the_time_runs_out() {
+    runner::on_loaded_engine(|engine| {
+        let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+        engine.harness_reset();
+        let errors = script_errors();
+        let mut client = engine.harness_login_returning("fremennik3").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        seasoned(engine, client);
+        talk(
+            engine,
+            client,
+            "viking_brundt",
+            &[
+                "Do you have any quests?",
+                "Yes, I am interested.",
+                "I want to become a Fremennik!",
+            ],
+        );
+        talk(engine, client, "viking_thorvald", &["Yes"]);
+        down_the_ladder(engine, client);
+        let retaliate = id(engine, "varp", "option_nodef");
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .vars
+            .set(retaliate.g2(), VarValue::Int(1));
+        beat(engine, client, &[1, 2, 3], Some(4));
+        settle(engine, client, 3);
+        engine.harness_close_modal(client.pid);
+        let start = engine.clock;
+        let mut said = Vec::new();
+        for _ in 0..2200 {
+            // Kept alive and clicking, so only the time limit ends the fight.
+            seasoned(engine, client);
+            let clock = engine.clock;
+            engine.harness_player_mut(client.pid).unwrap().last_active = clock;
+            said.extend(watch(engine, client, 1).messages);
+            if said.iter().any(|m| m.contains("left in disgust")) {
+                break;
+            }
+        }
+        let waited = engine.clock - start;
+        assert!((1900..=2100).contains(&waited), "after {waited} ticks");
+        assert!(
+            said.iter()
+                .any(|m| m.contains("failed to impress Koschei. He has left in disgust")),
+            "{said:?}"
+        );
+        assert!(
+            said.iter()
+                .any(|m| m.contains("improve your combat skills before challenging him again")),
+            "{said:?}"
+        );
+        settle(engine, client, 10);
+        assert!(koschei(engine, &[1, 2, 3, 4]).is_none(), "Koschei left");
+        votes(engine, client, 0);
+        no_errors(errors);
+    });
+}
+
 /// Koschei's fourth shape can be beaten too, and then gives his sword.
 #[test]
 fn koschei_can_be_beaten_for_his_sword() {

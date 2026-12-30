@@ -35,6 +35,7 @@ if(last_useitem = jug_bad_wine | last_useitem = jug_wine | last_useitem = half_f
     ~chatnpc("<p,neutral>No ta, not a big wine fan, me.");
     return;
 }
+// STAND-IN: which drinks the workman takes is unconfirmed (289's TODO).
 if(last_useitem = vodka | last_useitem = whisky | last_useitem = gin | last_useitem = brandy) { // TODO: check karamjan rum
     ~chatnpc("<p,neutral>No ta, not a big wine fan, me.");
     return;

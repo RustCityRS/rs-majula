@@ -163,6 +163,7 @@ if(finduid(%npc_aggressive_player) = true) {
     if_close;
     if(p_finduid(uid) = true) { // fails if no prot access
         mes("You absorb the Draugen's essence into your talisman.");
+        // STAND-IN: the talisman check after the Draugen trial is unconfirmed (289's TODO).
         // TODO: test to make sure this actually has this check, need to use uncharged talismans again after trial to spawn draugen
         // it will despawn every time you use
         if(~get_viking_sigli_progress = ^sigli_started) ~set_viking_sigli_progress(^sigli_defeated_draugen);
@@ -202,6 +203,7 @@ if(~get_viking_sigli_progress > ^sigli_started) {
     inv_del(bank, viking_draugen_talisman_uncharged, ^max_32bit_int);
     mes("You have already captured the Draugen."); // yes you will still find the draugen here lol
 }
+// STAND-IN: the Draugen's 15-tile radius is 289's, from OSRS.
 npc_huntall(coord, 15, 0); // 15 tiles osrs
 while (npc_findnext = true) {
     if(%npc_aggressive_player = uid & npc_type = viking_draugen) {
@@ -211,6 +213,7 @@ while (npc_findnext = true) {
 }
 if(distance(coord, $butterfly) < 4) {
     mes("The Draugen is here! Beware!");
+    // STAND-IN: the Draugen's 1000-tick lifetime is 289's, from OSRS.
     npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), viking_draugen, 1000);
     %aggressive_npc = npc_uid;
     // this prevents other players from attacking w/manual cast, this might've been a later change
@@ -238,6 +241,7 @@ if ($delta_x < 0 & $delta_z > 0) {
 }
 
 [proc,spawn_draugen_butterfly]
+// STAND-IN: where the Draugen appears, its 1000 ticks and the timer are 289's guesses.
 // TODO: kind of a guess, need more data, seems like there is a west bias, it usually shows around the west side of the mapsquares
 def_coord $coord = 0_42_58_24_0; // by rock crabs
 switch_int(random(4)) {

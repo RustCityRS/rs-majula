@@ -32,6 +32,7 @@ if(coordz(coord) > coordz($loc_coord)) {
 mes("You search the chest...");
 p_delay(3);
 def_int $rand = random(128);
+// STAND-IN: the odds of searching the chest in Peer's house are 289's, from OSRS samples.
 // 151 atttempts on osrs, 18 on outcome 1, 133 for outcome 2, 1 for outcome 3
 if($rand < 16) {
     mes("You don't find anything interesting.");
@@ -145,6 +146,7 @@ stat_advance(thieving, 28124);
 %viking = ^viking_complete;
 session_log(^log_adventure, "Quest complete: The Fremennik Trials");
 queue(fremennik_name, 0, 0);
+// STAND-IN: 2011's reward lines on the scroll are missing.
 // 289's scroll lines: the sentence and the quest points. 289 lists no rewards; 2011's own reward
 // lines are not known, so none are made up.
 ~send_quest_complete(^questlist_viking, viking_helmet, 150, ^viking_questpoints, "You have completed the Trials Of The Fremennik Quest!");

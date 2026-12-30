@@ -146,11 +146,13 @@ switch_int(~get_viking_sigmund_progress) {
 
 [oploc1,viking_musical_tree]
 if(stat(woodcutting) < 40) {
+    // STAND-IN: 289 takes this level message from OSRS.
     ~mesbox("You are not a high enough Woodcutting level to chop a branch from this tree. You need a Woodcutting level of 40."); // osrs
     return;
 }
 def_namedobj $axe = ~woodcutting_axe_checker(false);
 if($axe = null) {
+    // STAND-IN: the axe requirement and its message are unconfirmed (289's TODO).
     mes("You need an axe to chop down this tree."); // TODO: was this added in 2005 with axe req?
     mes("You do not have an axe that you have the Woodcutting level to use.");
     return;
@@ -173,6 +175,7 @@ if(last_useitem = knife) @craft_unstrung_lyre;
 
 [label,craft_unstrung_lyre]
 if(stat(crafting) < 40) {
+    // STAND-IN: 289 takes this level message from OSRS.
     ~mesbox("You need to have a Crafting level of 40 to make a lyre."); // osrs
     return;
 }
