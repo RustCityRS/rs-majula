@@ -80,6 +80,7 @@ fn shoots_and_blocks(
         };
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let ra3 = engine.cache.varps.get_by_debugname("ra3_base").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
         for stat in 0..player.stats.base_levels.len() {
             player.stats.base_levels[stat] = 99;
@@ -88,7 +89,6 @@ fn shoots_and_blocks(
         player
             .vars
             .set(ROVING_ELVES, VarValue::Int(ROVING_ELVES_COMPLETE));
-        let ra3 = engine.cache.varps.get_by_debugname("ra3_base").unwrap().id;
         player
             .vars
             .set(ra3.g2(), VarValue::Int(FORGIVENESS_COMPLETE));
