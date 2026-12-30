@@ -148,7 +148,7 @@ fn a_snare_from_aleck_catches_a_crimson_swift() {
         ticks(engine, &mut client, 1);
         assert_eq!(count(engine, &client, SNARE), 1);
         assert_eq!(count(engine, &client, "coins"), 94);
-        client.close_modal();
+        engine.harness_close_modal(client.pid);
         ticks(engine, &mut client, 2);
 
         let bird = npc(engine, "hunting_bird_jungle");
@@ -183,7 +183,7 @@ fn a_snare_from_aleck_catches_a_crimson_swift() {
 #[test]
 fn one_snare_at_level_1_and_it_falls() {
     runner::on_loaded_engine(|engine| {
-        // Aleck's shop floor has no birds: the snare only waits.
+        // Nardah's shop has no birds by it: the snare only waits.
         let (mut client, _, at) = hunter(
             engine,
             "snarelimit",
