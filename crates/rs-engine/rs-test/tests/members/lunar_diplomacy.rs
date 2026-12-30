@@ -1320,6 +1320,14 @@ fn on_island(engine: &Engine, name: &str) -> Option<Nid> {
         .map(|n| n.npc.uid.nid())
 }
 
+/// A click on the first combat style, which works out the attack roll and max hit from levels that
+/// were set without `[changestat]`; without it the player fights like a level 1.
+fn ready_to_fight(engine: &mut Engine, client: &mut HarnessClient) {
+    client.if_button(1, com("combat_side:button1"), 0xFFFF, TypeId::NULL);
+    engine.tick();
+    client.packets();
+}
+
 fn finish_setup(engine: &mut Engine, who: &str) -> (HarnessClient, Pid) {
     let (client, pid) = in_dream(engine, who);
     for lesson in ["lunar_skill_prog", "lunar_tree_prog", "lunar_floor_prog", "lunar_dice_prog", "lunar_emote_prog", "lunar_num_prog"] {
@@ -1347,6 +1355,7 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
             player.stats.levels[stat] = 99;
             player.stats.base_levels[stat] = 99;
         }
+        ready_to_fight(engine, &mut client);
         dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
         for _ in 0..3 {
             engine.tick();
@@ -1473,6 +1482,7 @@ fn lunar_diplomacy_every_suqah_drops_its_hide_big_bones_and_grimy_herbs() {
                     player.stats.levels[stat] = 99;
                     player.stats.base_levels[stat] = 99;
                 }
+                ready_to_fight(engine, &mut client);
                 engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
                 let (bx, bz) = beside(x, level, z);
                 engine.harness_telejump(pid, bx, level, bz);
