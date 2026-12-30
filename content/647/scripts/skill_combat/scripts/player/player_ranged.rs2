@@ -87,10 +87,10 @@ def_category $weapon_cat = oc_category($rhand);
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
-// Kayle's sling needs no ammunition: the 2011 wiki (rev 4162816, 17 April 2011) and the
+// Neither sling needs ammunition (the Sling: 2011 wiki rev 554011). Kayle's sling: the 2011 wiki (rev 4162816, 17 April 2011) and the
 // 2011 knowledge base, Ranged - Alternative Weapons (Wayback 2010-12-27), "they do not
-// require you to have ammunition". The sling stands in as its own ammo.
-if ($rhand = lumbcat_bow) return($rhand);
+// require you to have ammunition". A sling stands in as its own ammo.
+if ($rhand = lumbcat_bow | $rhand = sling) return($rhand);
 def_obj $ammo = inv_getobj(worn, ^wearpos_quiver);
 if ($ammo = null) {
     if($rhand = ogre_bow) mes("There is no ammo left in your quiver");
@@ -126,7 +126,7 @@ else if (oc_param($ammo, proj_launch) ! null) spotanim_pl(oc_param($ammo, proj_l
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow : 
-        $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
+        $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, ~ranged_release($rhand), 15, 5, 11, 5);
         if ($ammo ! $rhand) ~ranged_dropammo_npc($ammo, divide($delay, 30)); // the sling has no ammo to drop
     case weapon_thrown, weapon_javelin : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
@@ -138,6 +138,12 @@ switch_category(oc_category($rhand)) {
         }
 }
 return($delay);
+
+// The client cycle the missile leaves on. 35: the stone's, fitted on the quest's Kayle
+// (quest_bloodpact/scripts/bloodpact_cultists.rs2).
+[proc,ranged_release](obj $rhand)(int)
+if ($rhand = lumbcat_bow | $rhand = sling) return(35);
+return(41);
 
 [proc,ranged_dropammo_npc](obj $ammo, int $delay)
 if($ammo = holy_water) {
