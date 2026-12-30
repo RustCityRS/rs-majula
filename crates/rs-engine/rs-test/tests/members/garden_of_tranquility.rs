@@ -1002,6 +1002,42 @@ fn bernalds_vines_are_cured_with_alains_strong_plant_cure() {
     });
 }
 
+/// Plants `obj` in the Queen's garden bed `loc`, whose varbit is `(shift, mask)`. A wall
+/// can cut a bed off from one side, so it tries every side of its tiles.
+fn plant(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    (shift, mask): (u32, i32),
+) {
+    let id_loc = id(engine, "loc", loc);
+    let tiles: Vec<(u16, u16)> = (3200..3264)
+        .flat_map(|x| (3456..3520).map(move |z| (x, z)))
+        .filter(|&(x, z)| {
+            engine
+                .zones
+                .zone(x, 0, z)
+                .is_some_and(|zone| zone.get_loc(x, z, id_loc).is_some())
+        })
+        .collect();
+    let mut tries = Vec::new();
+    for &at in &tiles {
+        for (dx, dz) in [(-1i16, 0i16), (0, -1), (1, 0), (0, 1)] {
+            let from = (at.0.wrapping_add_signed(dx), at.1.wrapping_add_signed(dz));
+            if !walkable(from.0, 0, from.1) {
+                continue;
+            }
+            send_use_on_loc(engine, client, obj, loc, at, from);
+            tries.push((at, from, heard(engine, client, 12)));
+            if plot(engine, client, shift, mask) >= 4 {
+                return;
+            }
+        }
+    }
+    panic!("{obj} is not planted: {tiles:?} {tries:?}");
+}
+
 #[test]
 fn every_patch_and_pot_in_the_queens_garden_is_planted_and_grows() {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -1136,22 +1172,20 @@ fn every_patch_and_pot_in_the_queens_garden_is_planted_and_grows() {
             empty(engine, &client);
             hold(engine, &client, 0, "dibber", 1);
             hold(engine, &client, 1, seed, num);
-            use_at(engine, &mut client, seed, loc, GARDEN);
-            assert!(plot(engine, &client, shift, mask) >= 4, "{seed} is planted");
+            plant(engine, &mut client, seed, loc, (shift, mask));
             assert_eq!(total(engine, &client, "inv", seed), 0, "{seed}");
         }
 
         empty(engine, &client);
         hold(engine, &client, 0, "spade", 1);
         hold(engine, &client, 1, "garden_white_tree_plantpot_sapling", 1);
-        use_at(
+        plant(
             engine,
             &mut client,
             "garden_white_tree_plantpot_sapling",
             "garden_white_tree_patch",
-            GARDEN,
+            (18, 15),
         );
-        assert!(plot(engine, &client, 18, 15) >= 4, "the sapling is planted");
         assert_eq!(total(engine, &client, "inv", "plantpot_empty"), 1);
 
         heard(engine, &mut client, 500);
