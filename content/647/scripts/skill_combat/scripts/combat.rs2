@@ -122,8 +122,14 @@ switch_int($damagestyle) {
 
 // returns the swing anim to use for this weapon and selected style.
 [proc,combat_swing_anim_and_synth](obj $weapon, int $damagetype, int $damagestyle, int $attackstyle)(seq, synth)
-// unarmed
-if ($weapon = null | (map_members = ^false & oc_members($weapon) = true) | oc_category($weapon) = null) {
+// unarmed. 289 knows a weapon by its category; the whip and the Ivandis flail are
+// of kinds 289 has no category for, so an obj without one that has a swing of
+// its own is a weapon too.
+if ($weapon = null | (map_members = ^false & oc_members($weapon) = true)
+    | (oc_category($weapon) = null
+        & oc_param($weapon, stabattack_anim) = human_unarmedpunch
+        & oc_param($weapon, slashattack_anim) = human_unarmedpunch
+        & oc_param($weapon, crushattack_anim) = human_unarmedkick)) {
     switch_int ($attackstyle) {
         case 0 : return(human_unarmedpunch, human_attack);
         case 1 : return(human_unarmedkick, unarmed_kick);

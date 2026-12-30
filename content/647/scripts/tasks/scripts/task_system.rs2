@@ -150,12 +150,12 @@ if (%task_tut4_how_to_2 = 1 | stat_base(mining) < 2) {
 // Tasks 371 "Just Can't Get the Staff" (struct 1532: "Equip a staff.") and 374 "Reach Out and Touch
 // Someone" (struct 1535: "Equip a ranged weapon."): mnW-_66CABo (2011-05-20) @246 on wielding
 // Caitlin's staff, trnXcXDKn6Y (2011-03-08) @290 on wielding Kayle's sling and @457 the staff. From
-// equip.rs2.
+// equip.rs2. Wands and rods fight as staves do but are none: task_lumbridge.rs2's list.
 [proc,task_equip_weapon](obj $obj)
 if (%tutorial < 1000) {
     return;
 }
-if (%varplayerbit_8531 = 0 & ($obj = lumbcat_staff | oc_category($obj) = weapon_staff)) {
+if (%varplayerbit_8531 = 0 & ($obj = lumbcat_staff | (oc_category($obj) = weapon_staff & ~task_lumbridge_is_staff($obj) = true))) {
     %varplayerbit_8531 = 1;
     ~task_complete(371);
 }

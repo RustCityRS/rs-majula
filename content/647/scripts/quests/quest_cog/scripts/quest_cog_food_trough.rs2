@@ -44,5 +44,5 @@ npc_queue(12, 0, $rand);
 [label,cog_rat_die]
 def_seq $death_anim = nc_param(clocktower_rat, death_anim);
 npc_anim($death_anim, 0);
-npc_delay(1);
+npc_delay(calc(enum(seq, int, npc_death_ticks, $death_anim) - 1));
 npc_del;

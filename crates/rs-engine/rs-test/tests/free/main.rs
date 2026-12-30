@@ -33,10 +33,12 @@ mod idle_energy;
 #[cfg(since_647)]
 #[path = "../members/blood_pact.rs"]
 mod blood_pact;
-#[path = "../members/wind_rush.rs"]
-mod wind_rush;
 #[path = "../members/random_events.rs"]
 mod random_events;
+#[path = "../members/wind_rush.rs"]
+mod wind_rush;
+#[path = "../members/wind_rush.rs"]
+mod wind_rush;
 
 #[cfg(all(since_647, before_742))]
 #[path = "../members/christmas_2010.rs"]

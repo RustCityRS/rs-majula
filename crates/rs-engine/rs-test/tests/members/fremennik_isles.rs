@@ -1310,6 +1310,10 @@ fn yaks_drop_their_hide() {
             })
         };
         for tick in 0..300 {
+            // Drops lie for 200 ticks: look while they do.
+            if lying(engine) == [true; 4] {
+                break;
+            }
             if tick % 10 == 0 {
                 client.op_npc(2, nid);
                 client.send(ClientProt::NoTimeout, &[]);
