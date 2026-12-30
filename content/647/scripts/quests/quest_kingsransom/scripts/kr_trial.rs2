@@ -13,7 +13,16 @@ cam_reset;
 %kr_court_witness = 0;
 %kr_court_good = 0;
 %kr_court_bad = 0;
-%kr_trial_seen = 0;
+~kr_trial_forget;
+
+// The answers already heard sit in kr_varp3's bits above the cache's varbits
+// (23 to 29): a varp of our own would change the client's varp config.
+[proc,kr_trial_forget]
+def_int $bit = ^kr_seen_start;
+while ($bit < calc(^kr_seen_start + 7)) {
+    %kr_varp3 = clearbit(%kr_varp3, $bit);
+    $bit = calc($bit + 1);
+}
 
 // A logout in the courtroom ends the trial.
 [proc,kr_trial_logout]
@@ -29,12 +38,12 @@ p_telejump(0_42_54_48_13);
 // The answers the jury agreed with: the thread, Pierre on the poison, Hobbes on
 // the dagger and Mary on the night.
 [proc,kr_trial_good]()(int)
-return(calc(testbit(%kr_trial_seen, 0) + testbit(%kr_trial_seen, 1) + testbit(%kr_trial_seen, 2) + testbit(%kr_trial_seen, 3)));
+return(calc(testbit(%kr_varp3, calc(^kr_seen_start + 0)) + testbit(%kr_varp3, calc(^kr_seen_start + 1)) + testbit(%kr_varp3, calc(^kr_seen_start + 2)) + testbit(%kr_varp3, calc(^kr_seen_start + 3))));
 
 // And those it did not: Donovan on the dagger, Louisa on the night and Stanford
 // on the poison.
 [proc,kr_trial_bad]()(int)
-return(calc(testbit(%kr_trial_seen, 4) + testbit(%kr_trial_seen, 5) + testbit(%kr_trial_seen, 6)));
+return(calc(testbit(%kr_varp3, calc(^kr_seen_start + 4)) + testbit(%kr_varp3, calc(^kr_seen_start + 5)) + testbit(%kr_varp3, calc(^kr_seen_start + 6))));
 
 [proc,kr_trial_decided]()(boolean)
 if (~kr_trial_good >= 4 | ~kr_trial_bad >= 3) {
@@ -53,6 +62,7 @@ return(false);
 ~objbox(murderpot2, "The prosecution presents the poison as evidence.", 250, 0, 0);
 
 [label,kr_trial_enter]
+if_close;
 ~fade_out;
 p_delay(2);
 p_telejump(0_28_66_27_45);
@@ -115,10 +125,10 @@ if ($who = 4) {
 
 // The jury answers each telling point once.
 [proc,kr_jury_react](int $bit, int $count, string $first, string $second, string $third)
-if (testbit(%kr_trial_seen, $bit) = 1) {
+if (testbit(%kr_varp3, calc(^kr_seen_start + $bit)) = 1) {
     return;
 }
-%kr_trial_seen = setbit(%kr_trial_seen, $bit);
+%kr_varp3 = setbit(%kr_varp3, calc(^kr_seen_start + $bit));
 %kr_court_good = min(~kr_trial_good, 3);
 %kr_court_bad = min(~kr_trial_bad, 3);
 ~kr_trial_view(0_28_66_27_47, 0_28_66_22_47);
@@ -143,6 +153,7 @@ if (~kr_trial_bad >= 3) {
 ~mesbox("GUILTY");
 ~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Perhaps you should have signed up as prosecutor instead of defence, <text_gender("Mr", "Miss")> <displayname>. The idea is to disprove what the prosecution presents, not confirm it.");
 ~chatplayer("<p,neutral>I guess I'll have to make an appeal and try again.");
+if_close;
 cam_reset;
 ~fade_out;
 p_delay(2);

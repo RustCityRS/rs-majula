@@ -13,6 +13,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -63,6 +64,11 @@ fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
 
 fn bit(engine: &Engine, client: &HarnessClient, bit: i32) -> i32 {
     (var(engine, client, "kr_varp1") >> bit) & 1
+}
+
+/// The trial answers already heard.
+fn seen(engine: &Engine, client: &HarnessClient) -> i32 {
+    (var(engine, client, "kr_varp3") >> 23) & 0x7f
 }
 
 fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
@@ -138,6 +144,31 @@ fn free_beside(level: u8, x: u16, z: u16) -> (u16, u16) {
         .unwrap_or_else(|| panic!("a free tile beside {x}, {z}"))
 }
 
+/// Talks to the npc from whichever side of it gets a chat box: walls and counters
+/// stand beside some of them.
+fn approach(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    nid: Nid,
+    (level, x, z): (u8, u16, u16),
+    size: u8,
+    choices: &[&str],
+) -> Conversation {
+    let size = u16::from(size);
+    for side in [(x + size, z), (x - 1, z), (x, z + size), (x, z - 1)] {
+        if rsmod::is_flagged(side.0, side.1, level, 0x100 | 0x200000) {
+            continue;
+        }
+        tele(engine, client, level, side);
+        talk_to(client, nid);
+        let talk = converse(engine, client, choices, 600);
+        if !talk.texts.is_empty() {
+            return talk;
+        }
+    }
+    panic!("no side of the npc at {x}, {z} reaches it");
+}
+
 fn talk(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -157,11 +188,7 @@ fn talk(
         })
         .min_by_key(|&(_, _, x, z, _)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    // The footprint's east edge: the court clerk is two tiles wide.
-    let east = x + u16::from(size) - 1;
-    tele(engine, client, level, free_beside(level, east, z));
-    talk_to(client, nid);
-    let talk = converse(engine, client, choices, 600);
+    let talk = approach(engine, client, nid, (level, x, z), size, choices);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
     talk
 }
@@ -174,7 +201,7 @@ fn ask(
     questions: &[&str],
 ) -> Conversation {
     let want = id(engine, "npc", npc);
-    let (nid, level, x, z) = engine
+    let (nid, level, x, z, size) = engine
         .npc_list
         .npcs
         .iter()
@@ -182,13 +209,11 @@ fn ask(
         .filter(|n| n.npc.uid.id() == want)
         .map(|n| {
             let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.y(), c.x(), c.z())
+            (n.npc.uid.nid(), c.y(), c.x(), c.z(), n.npc.pathing.size)
         })
         .next()
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    tele(engine, client, level, free_beside(level, x, z));
-    talk_to(client, nid);
-    let talk = converse(engine, client, questions, 600);
+    let talk = approach(engine, client, nid, (level, x, z), size, questions);
     let menu = talk.unanswered.as_ref().map(Vec::len);
     assert_eq!(menu, Some(5), "{npc}: {:?}", talk.texts);
     talk
@@ -633,7 +658,7 @@ fn kings_ransom_trial_can_be_lost_left_and_retried() {
         tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
         court(engine, &mut client, GATE, "kr_court_fence_door", &[]);
         assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
-        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+        assert_eq!(seen(engine, &client), 0);
 
         stairs(engine, &mut client, &[READY, "Handyman"]);
         question(engine, &mut client, &[ASK_DAGGER], false);
@@ -652,7 +677,7 @@ fn kings_ransom_trial_can_be_lost_left_and_retried() {
         assert!(!t.said("NOT GUILTY"), "{:?}", t.texts);
         assert_eq!(stage(engine, &client), 25);
         assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
-        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+        assert_eq!(seen(engine, &client), 0);
 
         // And a logout in the courtroom puts the player back downstairs.
         stairs(engine, &mut client, &[READY, "Handyman"]);
@@ -661,7 +686,7 @@ fn kings_ransom_trial_can_be_lost_left_and_retried() {
             .expect("logs back in");
         settle(engine, &mut client, 5);
         assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
-        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+        assert_eq!(seen(engine, &client), 0);
         no_errors(engine);
     });
 }
