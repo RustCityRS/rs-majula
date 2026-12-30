@@ -194,7 +194,7 @@ fn swap_takes_pouches_noted_or_not_for_shards() {
 fn scrolls_swap_in_lots_of_the_cache_count() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let (mut client, _) = at_bogrog(engine, "bogrog_scroll", 99, 4);
+        let (mut client, _) = at_bogrog(engine, "bogrog_scr", 99, 4);
         let pouch = obj(engine, "lore_spirit_wolf");
         let slot = slot_of(engine, 1277, pouch);
         let scroll = enum_obj(engine, 1188, slot).unwrap();
