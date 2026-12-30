@@ -4,7 +4,16 @@
 switch_obj(last_useitem) {
     case knife : @make_ogre_shafts;
     case tinderbox : @light_achey_inv(last_slot);
-    case default : ~displaymessage(^dm_default);
+    case default :
+        def_int $kind = ~barbfire_bow_kind(last_useitem);
+        if ($kind > 0) {
+            @barbfire_light_inv($kind, last_useitem, last_slot);
+        }
+        if (oc_category(last_useitem) = unstrung_bow & ~inzone_coord_pair_table(bank_zones, coord) = true) {
+            mes("You can't light a fire here.");
+            return;
+        }
+        ~displaymessage(^dm_default);
 }
 
 // In osrs, achey logs are special. when you tinderbox -> log, it goes through a different firemaking script.

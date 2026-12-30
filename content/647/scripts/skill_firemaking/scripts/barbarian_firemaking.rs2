@@ -1,0 +1,191 @@
+// Barbarian firemaking (Barbarian Training): Otto Godblessed's lesson, and lighting logs
+// with a strung bow. %brut_fire (cache 786's varbit): 1 asked, 2 lit oak logs with a bow,
+// 3 told Otto (unsourced stage numbers).
+// Lines: RuneScape Wiki, Transcript:Barbarian_Training, rev 33626340.
+// Bows, refusals and levels: RuneScape Wiki, Barbarian Training, rev 520769 (2011-05-06).
+
+[opnpc1,brut_otto]
+if (%brut_fire > 0) {
+    ~barbfire_book;
+    @barbfire_menu;
+}
+~chatnpc("<p,neutral>Good day, you seem a hearty warrior. Maybe even some barbarian blood in that body of yours?");
+def_int $choice = ~p_choice4("I really don't think I am related to any barbarian.", 1, "You think so?", 2, "Who are you?", 3, "Sorry, I'm too busy to talk about genealogy today.", 4);
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Who are you and why are you here?");
+    ~chatnpc("<p,neutral>Me? I am Otto, known as the Godblessed. I follow the ways of our barbarian ancestors, communing with the spirits of the dead and teaching their ways to worthy disciples. Maybe there's even some barbarian blood in that body of yours? You look a likely sort to learn of these ways.");
+    $choice = ~p_choice3("I really don't think I am related to any barbarian.", 1, "You think so?", 2, "Sorry, I'm too busy to talk about genealogy today.", 4);
+}
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>I really don't think I am related to any barbarian.");
+        ~chatnpc("<p,neutral>Your scepticism will be your loss.");
+    case 2 :
+        ~chatplayer("<p,neutral>You think so?");
+        ~chatnpc("<p,neutral>Who can tell? My forefathers weren't averse to travelling, so it is possible. They tended to cause too much trouble in your so-called civilised lands, however, so most returned to their ancestral lands. In any case, I think you are ready to learn our more secret tribal feats for yourself.");
+        ~chatplayer("<p,neutral>Oh, that sounds interesting, what sort of skills would these be?");
+        ~chatnpc("<p,neutral>To begin with I can supply knowledge in the ways of firemaking, our special rod fishing tricks and a selection of spear skills.");
+        ~chatplayer("<p,neutral>There are more advanced stages though, to judge by your description?");
+        ~chatnpc("<p,neutral>Your perception is creditable. I can eventually teach of more advanced firemaking techniques, and the rod fishing skills are but a preliminary to our special potions and brews. These secrets must, however, wait until you have learned of the more basic skills.");
+        @barbfire_menu;
+    case 4 :
+        ~chatplayer("<p,neutral>Sorry, I'm too busy to talk about genealogy today.");
+        ~chatnpc("<p,neutral>We will talk when you learn to be less impetuous.");
+}
+
+[proc,barbfire_book]
+if (inv_total(inv, brut_logbook_main) > 0 | inv_total(bank, brut_logbook_main) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    return;
+}
+inv_add(inv, brut_logbook_main, 1);
+~chatnpc("<p,neutral>I see you have free space and no record of the tasks I have set you. Please take this book as a record of your progress - between the spirits and your diligence, I expect it will always be up to date.");
+
+[label,barbfire_menu]
+// Once the bow fire is told, the firemaking option becomes the pyre ships' (not built).
+if (%brut_fire >= 3) {
+    @barbfire_farewell;
+}
+@multi2("My mind is ready for your Firemaking wisdom, please instruct me.", barbfire_lesson, "I have no more questions at this time.", barbfire_farewell);
+
+[label,barbfire_farewell]
+~chatplayer("<p,neutral>I have no more questions at this time.");
+~chatnpc("<p,neutral>In that case, farewell.");
+
+[label,barbfire_lesson]
+if (%brut_fire = 2) {
+    ~chatplayer("<p,neutral>My mind is ready for your Firemaking wisdom, please instruct me. The Firemaking with my bow worked!");
+    %brut_fire = 3;
+    ~chatnpc("<p,neutral>Fine news indeed, secrets of our spirit boats now await your attention.");
+} else {
+    ~chatplayer("<p,neutral>My mind is ready for your Firemaking wisdom, please instruct me.");
+    if (%brut_fire = 0) {
+        ~chatnpc("<p,neutral>The first point in your progression is that of lighting fires without a tinderbox.");
+        ~chatplayer("<p,neutral>That sounds pretty useful, tell me more.");
+        ~chatnpc("<p,neutral>For this process you will require a strung bow. You use the bow to quickly rotate pieces of wood against one another. As you rub the wood becomes hot, eventually springing into flame.");
+        ~chatplayer("<p,neutral>No more secret details?");
+        %brut_fire = 1;
+        ~chatnpc("<p,neutral>The spirits will aid you, the power they supply will guide your hands. Go and benefit from their guidance upon an oaken log.");
+    } else {
+        ~chatnpc("<p,neutral>By now you know my response.");
+        ~chatplayer("<p,neutral>Go and light some oak logs using a strung bow?");
+        ~chatnpc("<p,neutral>Exactly.");
+    }
+}
+@multi2("I seek more answers.", barbfire_more, "I have no more questions at this time.", barbfire_farewell);
+
+[label,barbfire_more]
+~chatplayer("<p,neutral>I seek more answers.");
+@barbfire_menu;
+
+// The Barbarian skills book. Its firemaking entry: RuneScape Wiki, Barbarian skills, rev
+// 4296856 (2011-05-20). The other skills' entries come with their lessons.
+[opheld1,brut_logbook_main]
+def_string $text = "I have noted down what Otto has told me in this journal, so that I may not forget my tasks. His instructions are thus faithfully recorded for posterity.";
+if (%brut_fire >= 1) {
+    $text = "<$text>||Otto's words on Firemaking||The first point in your progression is that of lighting fires without a tinderbox. For this process you will require a strung bow. You use the bow to quickly rotate pieces of wood against one another. As you rub the wood becomes hot, eventually springing into flame. The spirits will aid you, the power they supply you will guide your hands. Go benefit from their guidance upon an oaken log.";
+}
+if (%brut_fire >= 3) {
+    $text = "<$text>||Firemaking with your bow worked - fine news indeed, secrets our spirit boats now await your attention.";
+}
+~book("Barbarian skills", $text);
+
+// What a bow does to logs: 0 it is no bow, 1 it lights them, 2 a crystal bow, 3 a dark bow.
+// The ogre bows are no good either, with no message of their own.
+[proc,barbfire_bow_kind](obj $obj)(int)
+switch_obj($obj) {
+    case ogre_bow, zogre_bow : return(0);
+    case roving_crystal_bow_new, roving_crystal_bow_1000, roving_crystal_bow_900, roving_crystal_bow_800, roving_crystal_bow_700, roving_crystal_bow_600, roving_crystal_bow_500, roving_crystal_bow_400, roving_crystal_bow_300, roving_crystal_bow_200, roving_crystal_bow_100 : return(2);
+    case darkbow, lent_darkbow, barbassault_darkbow_yellow, barbassault_darkbow_blue, barbassault_darkbow_white, barbassault_darkbow_green : return(3);
+    case aide_shortbow, daganoth_cave_magic_shortbow, lent_daganoth_cave_magic_shortbow, trail_composite_bow_willow, trail_composite_bow_yew, trail_composite_bow_magic, lent_trail_composite_bow_willow, lent_trail_composite_bow_yew, lent_trail_composite_bow_magic : return(1);
+    case trail_saradomin_godbow, trail_guthix_godbow, trail_zamorak_godbow, lent_trail_saradomin_godbow, lent_trail_guthix_godbow, lent_trail_zamorak_godbow, godwars2_zaryte_bow_100, godwars2_zaryte_bow_50, sc_reward_bow, oak_longbow_signed, lent_maple_longbow, lent_maple_shortbow, lent_yew_longbow, lent_yew_shortbow, lent_magic_longbow, lent_magic_shortbow, rand_shortbow_45_reward, rand_reward_scoped_maple_longbow, rand_reward_scoped_magic_longbow : return(1);
+}
+if (oc_category($obj) = weapon_bow) {
+    return(1);
+}
+return(0);
+
+// The seq of each wood's bow; a longbow takes its shortbow's.
+[proc,barbfire_anim](obj $bow)(seq)
+switch_obj($bow) {
+    case oak_shortbow, oak_longbow, oak_longbow_signed : return(brut_player_firemaking_oak_shortbow);
+    case willow_shortbow, willow_longbow, trail_composite_bow_willow, lent_trail_composite_bow_willow : return(brut_player_firemaking_willow_shortbow);
+    case maple_shortbow, maple_longbow, lent_maple_shortbow, lent_maple_longbow, rand_reward_scoped_maple_longbow : return(brut_player_firemaking_maple_shortbow);
+    case yew_shortbow, yew_longbow, trail_composite_bow_yew, lent_trail_composite_bow_yew, lent_yew_shortbow, lent_yew_longbow : return(brut_player_firemaking_yew_shortbow);
+    case magic_shortbow, magic_longbow, trail_composite_bow_magic, lent_trail_composite_bow_magic, lent_magic_shortbow, lent_magic_longbow, rand_reward_scoped_magic_longbow : return(brut_player_firemaking_magic_shortbow);
+    case aide_shortbow : return(brut_player_firemaking_aide_shortbow);
+    case daganoth_cave_magic_shortbow, lent_daganoth_cave_magic_shortbow : return(brut_player_firemaking_daganoth_bow);
+}
+// STAND-IN: the seq for the other bows, the plain shortbow's.
+return(brut_player_firemaking_shortbow);
+
+// The Firemaking level each log asks of a bow; -1 for a log the table does not list.
+[proc,barbfire_level](obj $log)(int)
+switch_obj($log) {
+    case logs, achey_tree_logs : return(21);
+    case oak_logs : return(35);
+    case willow_logs : return(50);
+    case teak_logs : return(55);
+    case arctic_pine_log : return(62);
+    case maple_logs : return(65);
+    case mahogany_logs : return(70);
+    case eucalyptus_logs : return(78);
+    case yew_logs : return(80);
+    case magic_logs : return(95);
+}
+return(-1);
+
+// The first held bow that lights logs, or null.
+[proc,barbfire_held_bow]()(obj)
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $obj = inv_getobj(inv, $slot);
+    if ($obj ! null) {
+        if (~barbfire_bow_kind($obj) = 1) {
+            return($obj);
+        }
+    }
+    $slot = calc($slot + 1);
+}
+return(null);
+
+// A bow used on held logs.
+[label,barbfire_light_inv](int $kind, obj $bow, int $slot)
+if ($kind = 2) {
+    mes("The bow resists all attempts to light the fire. It seems that the sentient tools of the elves don't approve of you burning down forests.");
+    return;
+}
+if ($kind = 3) {
+    mes("The innate darkness of the bow sucks all the heat from your firemaking attempt. You realise that this type of bow is useless for firelighting.");
+    return;
+}
+def_obj $log = inv_getobj(inv, $slot);
+def_int $level = ~barbfire_level($log);
+if (%brut_fire = 0 | $level = -1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// RuneScape Wiki, Land of Snow, 2011-05-09.
+if (~motwl_on_ice(coord) = true) {
+    mes("You can't light a fire on ice. The ground is too wet.");
+    return;
+}
+if (stat(firemaking) < $level) {
+    mes("You need a Firemaking level of <tostring($level)> to burn <oc_name($log)>.");
+    return;
+}
+if (~area_allow_loc_add(coord) = false) {
+    mes("You can't light a fire here.");
+    return;
+}
+inv_dropslot(inv, coord, $slot, ^lootdrop_duration);
+%barbfire_log = coord;
+if (%action_delay < map_clock) {
+    p_stopaction;
+    anim(~barbfire_anim($bow), 0);
+    mes("You attempt to light the logs.");
+    %action_delay = calc(map_clock + 3);
+}
+p_opobj(4);
