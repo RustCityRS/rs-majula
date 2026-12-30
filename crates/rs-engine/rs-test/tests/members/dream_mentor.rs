@@ -148,12 +148,16 @@ fn errors() -> u64 {
     counters::get(&COUNTERS.script_errors)
 }
 
-/// One login per test: a second login in the same test panicked in the harness.
+/// A refusal opens no box, and `converse` then ticks to its limit: keep it short,
+/// or the idle player is logged out.
 fn left_alone(who: &'static str, lunar: i32, eadgar: i32, level: u8) {
     runner::on_loaded_engine(move |engine| {
         let before = errors();
         let mut client = login(engine, who, lunar, eadgar, level);
-        let t = talk(engine, &mut client, &["Yes."]);
+        let nid = fallen(engine);
+        stand(engine, &mut client, 2347, 10362);
+        talk_to(&mut client, nid);
+        let t = converse(engine, &mut client, &["Yes."], 20);
         assert!(!t.said("Torn clothes"), "{who}: {:?}", t.texts);
         assert!(
             t.messages.iter().any(|m| m == "Nothing interesting happens."),
