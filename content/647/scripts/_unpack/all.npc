@@ -145664,9 +145664,11 @@ model1=model_22165
 unknown119=3
 cursorattack=cursor_attack
 desc=A hairy, smelly, grazing animal.
-param=attack_anim,cow_update_attack
-param=defend_anim,cow_update_defend
-param=death_anim,cow_update_death
+// STAND-IN: 548, 549 and 580 are on its stance's (544, 543) skeleton; which is which by motion.
+// Seq 580 carries the pack name chatgoblin1, a name kept from an older revision.
+param=attack_anim,chatgoblin1
+param=defend_anim,seq_548
+param=death_anim,seq_549
 
 // 5530
 [fris_r_burgher]
@@ -172200,7 +172202,7 @@ ranged=137
 magic=137
 maxrange=65535
 param=damagetype,^crush_style
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
+// OSRS cache 218 names these ids lore_ent_defend/attack/death (7852/7853/7854), frame delays as in cache 786.
 param=attack_anim,seq_7853
 param=defend_anim,seq_7852
 param=death_anim,seq_7854
@@ -172224,7 +172226,7 @@ param=param_394,78
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
+// OSRS cache 218 names these ids lore_ent_defend/attack/death (7852/7853/7854), frame delays as in cache 786.
 param=attack_anim,seq_7853
 param=defend_anim,seq_7852
 param=death_anim,seq_7854
@@ -172373,9 +172375,9 @@ ranged=26
 magic=26
 maxrange=65535
 param=damagetype,^ranged_style
-// STAND-IN: block chosen by motion; attack and death as slayc_snail uses them
+// STAND-IN: attack, block and death chosen by motion and priority (6, 6, 10); 8145 is its walk.
 param=attack_anim,seq_8143
-param=defend_anim,seq_8145
+param=defend_anim,seq_8147
 param=death_anim,seq_8144
 
 // 6807
@@ -172397,9 +172399,9 @@ param=param_1323,1
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-// STAND-IN: block chosen by motion; attack and death as slayc_snail uses them
+// STAND-IN: attack, block and death chosen by motion and priority (6, 6, 10); 8145 is its walk.
 param=attack_anim,seq_8143
-param=defend_anim,seq_8145
+param=defend_anim,seq_8147
 param=death_anim,seq_8144
 
 // 6808
@@ -172453,9 +172455,10 @@ ranged=95
 magic=95
 maxrange=65535
 param=damagetype,^ranged_style
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_7962
-param=defend_anim,seq_7963
+// attack and block: recording uoDMEp84sX8 (uploaded 2010-03-21), 1.8-2.4 s and 7.6-8.4 s.
+// STAND-IN: death chosen from the seqs of cache 786 on this skeleton by its motion.
+param=attack_anim,seq_7972
+param=defend_anim,seq_7962
 param=death_anim,seq_7964
 
 // 6810
@@ -172479,9 +172482,10 @@ param=param_394,58
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_7962
-param=defend_anim,seq_7963
+// attack and block: recording uoDMEp84sX8 (uploaded 2010-03-21), 1.8-2.4 s and 7.6-8.4 s.
+// STAND-IN: death chosen from the seqs of cache 786 on this skeleton by its motion.
+param=attack_anim,seq_7972
+param=defend_anim,seq_7962
 param=death_anim,seq_7964
 
 // 6811
@@ -172705,9 +172709,9 @@ ranged=86
 magic=86
 maxrange=65535
 param=damagetype,^magic_style
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_7670
-param=defend_anim,seq_7669
+// STAND-IN: attack, block and death chosen by motion; 7670 is the set's priority-6 seq, 7669 an idle loop.
+param=attack_anim,seq_7675
+param=defend_anim,seq_7670
 param=death_anim,seq_7671
 
 // 6819
@@ -172729,9 +172733,9 @@ param=param_394,54
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_7670
-param=defend_anim,seq_7669
+// STAND-IN: attack, block and death chosen by motion; 7670 is the set's priority-6 seq, 7669 an idle loop.
+param=attack_anim,seq_7675
+param=defend_anim,seq_7670
 param=death_anim,seq_7671
 
 // 6820
@@ -174397,9 +174401,10 @@ ranged=175
 magic=175
 maxrange=65535
 param=damagetype,^crush_style
-param=attack_anim,cow_update_attack
-param=defend_anim,cow_update_defend
-param=death_anim,cow_update_death
+// STAND-IN: 851 to 853 follow its stance (850, 849); which is attack, block and death is by motion.
+param=attack_anim,seq_853
+param=defend_anim,seq_851
+param=death_anim,seq_852
 
 // 6874
 [pack_yak_6874]
@@ -174421,9 +174426,10 @@ param=param_1323,1
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-param=attack_anim,cow_update_attack
-param=defend_anim,cow_update_defend
-param=death_anim,cow_update_death
+// STAND-IN: 851 to 853 follow its stance (850, 849); which is attack, block and death is by motion.
+param=attack_anim,seq_853
+param=defend_anim,seq_851
+param=death_anim,seq_852
 
 // 6875
 [lore_cockatrice]
@@ -185503,8 +185509,8 @@ ranged=46
 magic=46
 maxrange=65535
 param=damagetype,^crush_style
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_8093
+// STAND-IN: attack, block and death chosen by motion; 8086 to 8092 run as the titans' sets do.
+param=attack_anim,seq_8086
 param=defend_anim,seq_8088
 param=death_anim,seq_8087
 
@@ -185526,8 +185532,8 @@ param=param_394,4
 unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
-// STAND-IN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
-param=attack_anim,seq_8093
+// STAND-IN: attack, block and death chosen by motion; 8086 to 8092 run as the titans' sets do.
+param=attack_anim,seq_8086
 param=defend_anim,seq_8088
 param=death_anim,seq_8087
 
@@ -193489,7 +193495,9 @@ unknown119=3
 cursorattack=cursor_attack
 desc=It oozes venom from every pore.
 param=attack_anim,seq_9414
-param=defend_anim,seq_9416
+// STAND-IN: seq_9416 is its own stance (bas_297). seq_9417 (priority 6, same
+// skeleton) is read from the render as the flinch; no recording found.
+param=defend_anim,seq_9417
 param=death_anim,seq_9418
 
 // 7799
@@ -206985,9 +206993,10 @@ magic=124
 maxrange=65535
 param=damagetype,^magic_style
 // STAND-IN: LEAST CERTAIN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
+// STAND-IN: attack, block and death chosen by motion from this body's seqs, 11092 to 11108.
 param=attack_anim,seq_11093
-param=defend_anim,seq_11095
-param=death_anim,seq_11078
+param=defend_anim,seq_11097
+param=death_anim,seq_11108
 
 // 8576
 [lore_phoenix_combat]
@@ -207011,9 +207020,10 @@ unknown119=1
 cursorattack=cursor_attack
 category=lore_familiar
 // STAND-IN: LEAST CERTAIN: attack, block and death chosen from the seqs of cache 786 on this skeleton by their motion
+// STAND-IN: attack, block and death chosen by motion from this body's seqs, 11092 to 11108.
 param=attack_anim,seq_11093
-param=defend_anim,seq_11095
-param=death_anim,seq_11078
+param=defend_anim,seq_11097
+param=death_anim,seq_11108
 
 // 8577
 [lore_phoenix_evil_eggling]
@@ -253347,8 +253357,8 @@ model1=model_30435
 unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,seq_8143
-param=defend_anim,seq_8145
-param=death_anim,seq_8143
+param=defend_anim,seq_8147
+param=death_anim,seq_8144
 
 // 11267
 [musa_point_fish_exchanger]

@@ -23,6 +23,12 @@
 //! once (`$a, $b = ~proc`), and what a cheat (`debugproc`) is given.
 //!
 //! The right skeleton is needed, not proof that the seq is the one 2011 used.
+//! Two more checks catch a wrong seq of the right skeleton:
+//! - no npc attacks or blocks with a seq of its own stance (its walk as a
+//!   block);
+//! - an attack, block and death set standing next to an npc's stance that no
+//!   config or script uses is in `npc_anim_sets_647.known.tsv` (an npc given
+//!   another creature's set while its own lies unused).
 //!
 //! ```text
 //! cargo test -p rs-pack --test npc_anim_skeletons_647
@@ -626,6 +632,197 @@ fn attackable_npcs_fight_and_die_on_their_own_skeleton() {
         faults.is_empty(),
         "{} faults (list candidates: every seq on the npc's own skeleton; which one 2011 used \
          needs a source or a marked stand-in):\n  {}",
+        faults.len(),
+        faults.join("\n  ")
+    );
+}
+
+/// Npc, param, why it may name a seq of the npc's own stance.
+const OWN_STANCE: [(&str, &str, &str); 1] = [(
+    "plague_frog",
+    "attack_anim",
+    "bas_274 has only stand, walk, death and explode seqs on this skeleton",
+)];
+const SETS: &str = "tests/npc_anim_sets_647.known.tsv";
+
+/// The seqs an npc stands, turns, walks and runs with: its `bas` and its own
+/// `*anim` keys.
+fn stance_seqs<'a>(keys: &'a [(String, String)], stances: &'a Sections) -> BTreeSet<&'a str> {
+    let bas = keys
+        .iter()
+        .filter(|(k, _)| k == "bas")
+        .filter_map(|(_, b)| stances.get(b))
+        .flatten();
+    keys.iter()
+        .filter(|(k, _)| k != "param")
+        .chain(bas)
+        .filter(|(k, _)| k.contains("anim"))
+        .flat_map(|(_, v)| v.split(','))
+        .map(str::trim)
+        .collect()
+}
+
+/// The `attack_anim`, `defend_anim` and `death_anim` an npc names.
+fn combat_params(keys: &[(String, String)]) -> impl Iterator<Item = (&str, &str)> {
+    keys.iter()
+        .filter(|(k, _)| k == "param")
+        .filter_map(|(_, v)| v.split_once(','))
+        .map(|(p, s)| (p, s.trim()))
+        .filter(|(p, _)| PARAMS.contains(p))
+}
+
+#[test]
+fn no_npc_attacks_or_blocks_with_its_stance() {
+    let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
+    let npcs = sections(&scripts, "npc");
+    let stances = sections(&scripts, "bas");
+    let mut found = BTreeSet::new();
+    let mut read = 0;
+    for (npc, keys) in &npcs {
+        let stance = stance_seqs(keys, &stances);
+        for (param, seq) in combat_params(keys) {
+            read += 1;
+            if param != "death_anim" && stance.contains(seq) {
+                found.insert((npc.as_str(), param, seq));
+            }
+        }
+    }
+    assert!(read > 5000, "only {read} combat params read");
+    let mut faults = Vec::new();
+    for (npc, param, seq) in &found {
+        if !OWN_STANCE.iter().any(|(n, p, _)| n == npc && p == param) {
+            faults.push(format!("{npc}: {param} {seq} is part of its own stance"));
+        }
+    }
+    for (npc, param, _) in OWN_STANCE {
+        if !found.iter().any(|(n, p, _)| *n == npc && *p == param) {
+            faults.push(format!("{npc}: {param} is right now; take it out of OWN_STANCE"));
+        }
+    }
+    assert!(faults.is_empty(), "{}", faults.join("\n  "));
+}
+
+#[test]
+fn no_unused_combat_set_stands_next_to_a_stance() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let scripts = content.join("scripts");
+    let npcs = sections(&scripts, "npc");
+    let seqs = sections(&scripts, "seq");
+    let stances = sections(&scripts, "bas");
+    let names = pack(&content, "seq");
+    let ids: HashMap<&str, i64> = names
+        .iter()
+        .map(|(id, name)| (name.as_str(), id.parse().unwrap()))
+        .collect();
+
+    // Every word of every config and script, the seqs' own apart.
+    let mut used = HashSet::new();
+    let mut todo = vec![scripts.clone()];
+    while let Some(dir) = todo.pop() {
+        for entry in fs::read_dir(dir).unwrap().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                todo.push(path);
+            } else if path.extension().is_some_and(|e| e != "seq") {
+                let text = fs::read(path).unwrap();
+                used.extend(words(&String::from_utf8_lossy(&text)).map(String::from));
+            }
+        }
+    }
+
+    let mut frames = Frames {
+        dir: content.join("animations"),
+        bases: HashMap::new(),
+    };
+    // A seq whose group file is not in the checkout cannot be compared.
+    let mut skeletons = |seq: &str| {
+        let here = seqs.get(seq).is_some_and(|keys| {
+            keys.iter()
+                .filter_map(|(_, v)| v.strip_prefix("animframe_"))
+                .all(|rest| {
+                    let group = rest.split('_').next().unwrap();
+                    frames.dir.join(format!("anim_{group}.anim")).exists()
+                })
+        });
+        if here {
+            frames.seq(&seqs, seq).unwrap_or_default()
+        } else {
+            BTreeSet::new()
+        }
+    };
+
+    // Unused set, seqs in id order -> the first npc it stands next to.
+    let mut found: BTreeMap<String, &str> = BTreeMap::new();
+    let ordered: BTreeMap<_, _> = npcs.iter().collect();
+    for (npc, keys) in ordered {
+        let fights = combat_params(keys).next().is_some()
+            || keys.iter().any(|(k, v)| {
+                k.len() == 3 && k.starts_with("op") && v.eq_ignore_ascii_case("attack")
+            });
+        if !fights {
+            continue;
+        }
+        let stance = stance_seqs(keys, &stances);
+        let near: BTreeSet<i64> = stance
+            .iter()
+            .filter_map(|s| ids.get(s))
+            .flat_map(|id| id - 4..=id + 4)
+            .collect();
+        let mut on = BTreeSet::new();
+        for seq in &stance {
+            on.extend(skeletons(seq));
+        }
+        let (mut set, mut blocks, mut deaths) = (Vec::new(), 0, 0);
+        for id in near {
+            let Some(seq) = names.get(&id.to_string()) else {
+                continue;
+            };
+            if used.contains(seq) || stance.contains(seq.as_str()) {
+                continue;
+            }
+            let own = skeletons(seq);
+            if own.is_empty() || !own.is_subset(&on) {
+                continue;
+            }
+            let priority = seqs[seq].iter().find(|(k, _)| k == "priority");
+            match priority.map(|(_, p)| p.as_str()) {
+                Some("6") => blocks += 1,
+                Some("10") => deaths += 1,
+                _ => {}
+            }
+            set.push(seq.as_str());
+        }
+        // An attack and a block are both priority 6, a death is 10.
+        if blocks >= 2 && deaths >= 1 {
+            found.entry(set.join(",")).or_insert(npc.as_str());
+        }
+    }
+
+    let mut listed = BTreeSet::new();
+    let mut faults = Vec::new();
+    for row in fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(SETS))
+        .unwrap()
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+    {
+        let cols: Vec<&str> = row.split('\t').collect();
+        assert!(
+            cols.len() == 3 && !cols[2].is_empty(),
+            "{SETS}: want seqs, an npc beside them, reason: {row:?}"
+        );
+        assert!(listed.insert(cols[0].to_string()), "{SETS}: twice: {row:?}");
+    }
+    for (set, npc) in &found {
+        if !listed.remove(set) {
+            faults.push(format!("{npc}: unused set {set} next to its stance"));
+        }
+    }
+    for set in listed {
+        faults.push(format!("{set}: no longer found; remove its row from {SETS}"));
+    }
+    assert!(
+        faults.is_empty(),
+        "{} faults (give the npc its set, or list it with why not):\n  {}",
         faults.len(),
         faults.join("\n  ")
     );
