@@ -624,3 +624,169 @@ fn a_first_resort_eucalyptus_is_cut_at_58_and_burns() {
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
+
+const PLANTS: [&str; 5] = [
+    "afr_fever_grass",
+    "afr_primweed",
+    "afr_tansymum",
+    "afr_stinkbloom",
+    "afr_lavender",
+];
+/// The plant each stone colour (green, red, yellow, orange, purple) stands for,
+/// by `%afr_insect_puzzle_setting`. STAND-IN: the script's own eight mappings.
+const SETTINGS: [[usize; 5]; 8] = [
+    [1, 2, 3, 4, 0],
+    [4, 0, 1, 2, 3],
+    [2, 3, 4, 0, 1],
+    [3, 4, 0, 1, 2],
+    [1, 3, 4, 2, 0],
+    [2, 4, 1, 0, 3],
+    [3, 0, 1, 4, 2],
+    [4, 2, 3, 0, 1],
+];
+/// The stone colours of the mud, sulphur, copper, salt and thermal piles (pits 1 to 5).
+const PILES: [&[usize]; 5] = [&[2, 1], &[4, 0], &[4, 1, 3], &[0, 1], &[2]];
+
+fn pit_state(engine: &Engine, client: &HarnessClient, pit: usize) -> i32 {
+    (var(engine, client, "afr_extra") >> (19 + 2 * pit)) & 3
+}
+
+/// Uses the tinderbox on that pit and reads whatever follows.
+fn light(engine: &mut Engine, client: &mut HarnessClient, pit: &str) -> Conversation {
+    let (x, z) = place(engine, pit);
+    engine.harness_telejump(client.pid, x - 1, 0, z);
+    settle(engine, client, 2);
+    let (id, slot, tinder) = (
+        loc(engine, pit),
+        slot_of(engine, client, "tinderbox"),
+        obj(engine, "tinderbox"),
+    );
+    client.op_loc_t(x, z, id, rs_test::names::BACKPACK, slot, tinder);
+    converse(engine, client, &[], 40)
+}
+
+fn heard(t: &Conversation, line: &str) -> bool {
+    t.messages.iter().any(|m| m == line)
+}
+
+#[test]
+fn a_first_resort_clears_the_insects_from_seeguds_five_pools() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "afr_spa", false);
+        let c = &mut client;
+        let t = talk(engine, c, "afr_ogress_shamen", &[]);
+        says(&t, &["When you get old, you understand."]);
+
+        set_var(engine, c, "afr_base", 130);
+        let t = talk(engine, c, "afr_ogress_shamen", &[]);
+        says(
+            &t,
+            &[
+                "When you see yellow, egg-shaped rock: put in tansymum.",
+                "Come back if you forget.",
+            ],
+        );
+        assert_eq!(stage(engine, c), 140);
+        let setting = SETTINGS[((var(engine, c, "afr_base") >> 29) & 7) as usize];
+
+        for plant in PLANTS {
+            let bush = format!("{plant}_bush");
+            let id = loc(engine, &bush);
+            let (x, z) = (2430..2660u16)
+                .flat_map(|x| (2780..2920u16).map(move |z| (x, z)))
+                .find(|&(x, z)| engine.zones.loc_at(x, 0, z, id).is_some())
+                .unwrap_or_else(|| panic!("{bush} is placed"));
+            pack(engine, c, &[]);
+            engine.harness_telejump(c.pid, x - 1, 0, z);
+            settle(engine, c, 2);
+            c.op_loc(1, x, z, id);
+            run(engine, c, 12);
+            assert_eq!(held(engine, c, plant), 1, "{bush}");
+        }
+
+        let pile = "afr_pile_thermal_pool";
+        let desc = engine.cache.locs.get_by_debugname(pile).unwrap().desc.clone();
+        assert_eq!(
+            desc.as_deref(),
+            Some("A pile of long brown and yellow egg-shaped stones.")
+        );
+
+        // Seegud's own recipe fails: the children have swapped the stones.
+        pack(engine, c, &["eucalyptus_logs", "afr_tansymum", "tinderbox"]);
+        let said = use_on(engine, c, "eucalyptus_logs", "afr_pit5");
+        assert!(said.iter().any(|m| m == "You place the eucalyptus logs in the fire pit."), "{said:?}");
+        let said = use_on(engine, c, "afr_tansymum", "afr_pit5");
+        assert!(said.iter().any(|m| m == "You place the tansymum in the fire pit."), "{said:?}");
+        assert_eq!(pit_state(engine, c, 1), 0);
+        assert_eq!(pit_state(engine, c, 5), 1);
+        let (x, z) = place(engine, "afr_pit5");
+        let id = loc(engine, "afr_pit5");
+        c.op_loc(2, x, z, id);
+        let said = run(engine, c, 6);
+        for line in [
+            "You have put the following items into the fire pit:",
+            "Tansymum",
+        ] {
+            assert!(said.iter().any(|m| m == line), "{said:?}");
+        }
+        let t = light(engine, c, "afr_pit5");
+        says(
+            &t,
+            &[
+                "followed Seegud's instructions perfectly",
+                "Hee hee hee",
+                "Perhaps I should talk to Seegud",
+            ],
+        );
+        assert!(heard(&t, "You let the fire die out."), "{:?}", t.messages);
+        assert_eq!(stage(engine, c), 150);
+        assert_eq!(pit_state(engine, c, 5), 0);
+        assert_eq!(held(engine, c, "afr_tansymum"), 0);
+
+        let t = talk(engine, c, "afr_ogress_shamen", &[]);
+        says(&t, &["mix up my rocks", "Dat right, human. Good luck!"]);
+        assert_eq!(stage(engine, c), 160);
+
+        let wrong = PLANTS[(setting[2] + 1) % 5];
+        pack(engine, c, &["eucalyptus_logs", wrong, "tinderbox"]);
+        use_on(engine, c, wrong, "afr_pit5");
+        use_on(engine, c, "eucalyptus_logs", "afr_pit5");
+        let t = light(engine, c, "afr_pit5");
+        for line in [
+            "You attempt to light the fire.",
+            "Perhaps I need to try a different combination of materials.",
+            "You let the fire die out.",
+        ] {
+            assert!(heard(&t, line), "{:?}", t.messages);
+        }
+        assert_eq!(pit_state(engine, c, 5), 0);
+
+        for (n, colours) in (1..).zip(PILES) {
+            let pit = format!("afr_pit{n}");
+            let mut load = vec!["eucalyptus_logs"];
+            load.extend(colours.iter().map(|&colour| PLANTS[setting[colour]]));
+            let mut carried = load.clone();
+            carried.push("tinderbox");
+            pack(engine, c, &carried);
+            for item in load {
+                use_on(engine, c, item, &pit);
+            }
+            let t = light(engine, c, &pit);
+            assert!(
+                heard(&t, "The pungent smell makes the insects disperse."),
+                "{pit} {:?}",
+                t.messages
+            );
+            assert_eq!(pit_state(engine, c, n), 3, "{pit}");
+        }
+
+        let t = talk(engine, c, "afr_ogress_shamen", &[]);
+        says(&t, &["buzzed their last"]);
+        assert_eq!(stage(engine, c), 170);
+        let t = talk(engine, c, "afr_balnea_final_graphics", &[]);
+        says(&t, &["there's still one last outstanding matter"]);
+        assert_eq!(stage(engine, c), 180);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
