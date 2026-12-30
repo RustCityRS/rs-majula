@@ -1403,6 +1403,10 @@ fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> b
             )
         })
         .expect("a goblin there");
+    // The spell is for this goblin where it stands: one that wanders off can leave the town, or put
+    // a wall between.
+    world::hold(engine, nid);
+    world::calm(engine, x, z, 16);
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let player = engine.harness_player_mut(client.pid).unwrap();
     // Combat 99s, so no goblin or spider is aggressive and nothing else holds the player in combat.
@@ -1423,8 +1427,11 @@ fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> b
     let (sx, sz) = [(2i16, 0i16), (-2, 0), (0, 2), (0, -2)]
         .into_iter()
         .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
-        .expect("a walkable tile near the goblin");
+        .find(|&(sx, sz)| {
+            !rsmod::is_flagged(sx, sz, 0, 0x100 | 0x200000)
+                && rsmod::has_line_of_sight(0, sx, sz, x, z, 1, 1, 1, 1, 0)
+        })
+        .expect("a walkable tile in sight of the goblin");
     engine.harness_telejump(client.pid, sx, 0, sz);
     engine.tick();
     client.packets();
@@ -1441,6 +1448,9 @@ fn fire_blast_goblin(engine: &mut Engine, name: &str, at: impl Fn(u16, u16) -> b
             client.send(ClientProt::NoTimeout, &[]);
         }
     }
+    let player = engine.harness_player(client.pid).unwrap();
+    let deaths = player.invs.get(&inv).unwrap().total(TypeId::new(560));
+    assert_eq!(deaths, 9, "one Fire Blast was cast: {said:?}");
     completed(&said, "Blast and Hellfire")
 }
 
@@ -1622,7 +1632,7 @@ fn every_step_of_an_amulet_of_strength_in_lumbridge_completes_building_up_streng
                     let c = n.npc.pathing.coord;
                     (n.npc.uid.nid(), c.x(), c.z())
                 })
-                .find(|&(_, x, z)| (3194..=3210).contains(&x) && (3265..=3274).contains(&z))
+                .find(|&(_, x, z)| (3194..=3211).contains(&x) && (3254..=3274).contains(&z))
                 .expect("an unshorn sheep in the pen");
             engine.harness_telejump(client.pid, x, 0, z + 1);
             tick_said(engine, &mut client, 3);

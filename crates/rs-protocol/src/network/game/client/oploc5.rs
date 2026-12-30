@@ -7,13 +7,13 @@ use rs_protocol_macros::client_prot;
 use rs_ver::TypeId;
 
 #[cfg_attr(before_592, client_prot(Fixed(6), UserEvent))]
-#[cfg_attr(all(since_592, before_742), client_prot(Fixed(7), UserEvent))]
+#[cfg_attr(any(rev = "592", rev = "647"), client_prot(Fixed(7), UserEvent))]
 #[cfg_attr(rev = "742", client_prot(Fixed(9), UserEvent))]
 pub struct OpLoc5 {
     pub x: u16,
     pub z: u16,
     pub loc: TypeId,
-    #[cfg(since_592)]
+    #[cfg(any(rev = "592", rev = "647", rev = "742"))]
     pub ctrl: bool,
 }
 

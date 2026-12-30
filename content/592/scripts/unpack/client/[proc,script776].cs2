@@ -11,7 +11,7 @@ cc_setsize($int1, 18, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, $int0, ^setpos_abs_left, ^setpos_abs_top);
 $int0 = calc($int0 + 18);
 cc_settextfont(b12_full);
-cc_setcolour(0xffffff);
+cc_setcolour(^white);
 cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
 def_int $int3 = ~script1853;
 def_int $int4 = ~script1854;
@@ -84,7 +84,7 @@ if ($int11 = 0 & $int3 > 0) {
     cc_setsize(calc($int1 - 30), 18, ^setsize_abs, ^setsize_abs);
     cc_setposition(30, 18, ^setpos_abs_left, ^setpos_abs_top);
     cc_settextfont(p12_full);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settext("World <tostring($int3)> is running in a different language or is unavailable.");
     cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
     cc_create(loginscreen:com_178, ^iftype_graphic, if_getnextsubid(loginscreen:com_178));
@@ -108,7 +108,7 @@ if ($int12 = 0 & $int4 > 0) {
     cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178));
     cc_setsize(calc($int1 - 30), 18, ^setsize_abs, ^setsize_abs);
     cc_settextfont(p12_full);
-    cc_setcolour(0xffffff);
+    cc_setcolour(^white);
     cc_settext("World <tostring($int4)> is running in a different language or is unavailable.");
     cc_setposition(30, $int18, ^setpos_abs_left, ^setpos_abs_top);
     cc_create(loginscreen:com_178, ^iftype_graphic, if_getnextsubid(loginscreen:com_178));

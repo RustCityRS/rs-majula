@@ -1,0 +1,20 @@
+// The Slayer masters' equipment shop: every master runs the same one at the
+// same prices (2011 wiki "Slayer equipment" rev 4206847). Title, order and
+// stock as recorded at Turael (youtube LQ6RoIIWum4, 2010-12-24) and Chaeldar
+// (-WA_za-zEH8, 2010-07-12). It buys nothing back: no source gives what it pays.
+[opnpc4,turael] @slayer_shop;
+[opnpc4,turael_8461] @slayer_shop;
+[opnpc4,mazchna] @slayer_shop;
+[opnpc4,mazchna_8464] @slayer_shop;
+// The one the Canifis map spawns.
+[opnpc4,slayer_master_2_multi] @slayer_shop;
+[opnpc4,slayer_master_3] @slayer_shop;
+[opnpc4,slayer_master_4] @slayer_shop;
+[opnpc4,smki_sumona] @slayer_shop;
+[opnpc4,smki_sumona_multi] @slayer_shop;
+[opnpc4,slayer_master_5_duradel] @slayer_shop;
+[opnpc4,slayer_master_5_duradel_luc] @slayer_shop;
+[opnpc4,slayer_master_6_kuradal] @slayer_shop;
+
+[label,slayer_shop]
+~openshop(smki_slayershop, 0, 0, 0, "Slayer Equipment");

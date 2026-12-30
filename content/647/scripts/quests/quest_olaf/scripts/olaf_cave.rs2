@@ -59,7 +59,12 @@ gosub(npc_death);
 if (npc_findhero = ^false) {
     return;
 }
-// Any of the five keys, each fitting one lock shape. Content's own: no source says how the drop is picked.
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+// A key only for a killer who carries none of the five (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11).
+if (~olaf_keys_held > 0) {
+    return;
+}
+// "The key is randomly selected from one of the five available" (2011 wiki "Key (Olaf's Quest)" 4074564, 2011-03-28).
 def_obj $key = olaf2_gate_key_1;
 switch_int (random(5)) {
     case 1 : $key = olaf2_gate_key_2;
@@ -68,6 +73,9 @@ switch_int (random(5)) {
     case 4 : $key = olaf2_gate_key_5;
 }
 obj_add(npc_coord, $key, 1, ^lootdrop_duration);
+
+[proc,olaf_keys_held]()(int)
+return(calc(inv_total(inv, olaf2_gate_key_1) + inv_total(inv, olaf2_gate_key_2) + inv_total(inv, olaf2_gate_key_3) + inv_total(inv, olaf2_gate_key_4) + inv_total(inv, olaf2_gate_key_5)));
 
 [opobj3,olaf2_gate_key_1] @olaf_key_take(olaf2_gate_key_1);
 [opobj3,olaf2_gate_key_2] @olaf_key_take(olaf2_gate_key_2);
@@ -83,16 +91,22 @@ if (inv_total(inv, $key) > 0) {
 @pickup_obj;
 
 // The rusty gate in the middle of the walkway: choose the lock shape that matches the key handle (2011 wiki,
-// Olaf's Quest). Key n answers to the n-th shape of interface 252 (content's own: no source pairs them).
+// Olaf's Quest). The handle of each key's cache model (24144, 24145, 24147, 24143, 24146) is a cross, a square,
+// a triangle, a star and a round one; the locks of interface 252 are square, cross, triangle, round, star.
+// "You do not need a key to open the gate when travelling in the other direction (east-to-west)."
+// (2011 wiki "Brine Rat Cavern" 4207092, 2011-04-27).
 [oploc1,olaf2_rusty_gate_puzzle]
+if (coordx(coord) > coordx(loc_coord)) {
+    ~open_and_close_door(olaf2_rusty_gate_puzzle_open, false, false);
+    return;
+}
 if_openmain(olaf2_lock_gate);
-p_delay(0);
 
-[if_button1,olaf2_lock_gate:olaf2_square_lock_button] @olaf_lock(olaf2_gate_key_1);
-[if_button1,olaf2_lock_gate:olaf2_cross_lock_button] @olaf_lock(olaf2_gate_key_2);
+[if_button1,olaf2_lock_gate:olaf2_square_lock_button] @olaf_lock(olaf2_gate_key_2);
+[if_button1,olaf2_lock_gate:olaf2_cross_lock_button] @olaf_lock(olaf2_gate_key_1);
 [if_button1,olaf2_lock_gate:olaf2_triangle_lock_button] @olaf_lock(olaf2_gate_key_3);
-[if_button1,olaf2_lock_gate:olaf2_circle_lock_button] @olaf_lock(olaf2_gate_key_4);
-[if_button1,olaf2_lock_gate:olaf2_star_lock_button] @olaf_lock(olaf2_gate_key_5);
+[if_button1,olaf2_lock_gate:olaf2_circle_lock_button] @olaf_lock(olaf2_gate_key_5);
+[if_button1,olaf2_lock_gate:olaf2_star_lock_button] @olaf_lock(olaf2_gate_key_4);
 
 [label,olaf_lock](obj $key)
 if (inv_total(inv, $key) < 1) {
@@ -100,17 +114,21 @@ if (inv_total(inv, $key) < 1) {
 }
 inv_del(inv, $key, 1);
 if_close;
+// The player is walked through: the open gate would stand in the way.
 if (loc_find(0_42_158_37_56, olaf2_rusty_gate_puzzle) = true) {
-    loc_change(olaf2_rusty_gate_puzzle_open, ^olaf_gate_open_ticks);
+    ~open_and_close_door(olaf2_rusty_gate_puzzle_open, coordx(coord) <= coordx(loc_coord), false);
 }
 
 // The picture wall of skulls: four levers each turn two of the four skull disks.
 [oploc1,olaf2_skull_puzzle_wall]
+// Once solved, searching the wall lets the player through either way.
 if (%olaf2_gate_completed = 1) {
+    ~open_and_close_door(olaf2_skull_puzzle_wall_open, coordx(coord) >= coordx(loc_coord), false);
     return;
 }
 if_openmain(olaf2_skull_puzzle);
 p_delay(0);
+~olaf_disks_show;
 
 [if_button1,olaf2_skull_puzzle:olaf2_lever_right] @olaf_lever(1, 2);
 [if_button1,olaf2_skull_puzzle:olaf2_lever_top] @olaf_lever(2, 3);
@@ -121,6 +139,20 @@ p_delay(0);
 anim(olaf2_skull_lever, 0);
 ~olaf_disk_turn($a);
 ~olaf_disk_turn($b);
+~olaf_disks_show;
+
+// The skull's four disks as they are turned: the interface itself draws the finished skull. The cache's
+// clientscript model_wobble_magnitude with magnitude 0 sets a model's angle.
+// STAND-IN: the disks turn a quarter at a time, clockwise or not is not sourced.
+[proc,olaf_disks_show]
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_right, %olaf2_gate_disk_1);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_top, %olaf2_gate_disk_2);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_left, %olaf2_gate_disk_3);
+~olaf_disk_show(olaf2_skull_puzzle:olaf2_skull_bottom, %olaf2_gate_disk_4);
+
+[proc,olaf_disk_show](component $disk, int $state)
+def_int $angle = modulo(calc(($state + 4 - ^olaf_disk_solved) * 512), 2048);
+runclientscript("model_wobble_magnitude($disk, 512, $angle, 0, 0)");
 
 [proc,olaf_disk_turn](int $disk)
 switch_int ($disk) {
@@ -135,9 +167,6 @@ if (%olaf2_gate_disk_1 = ^olaf_disk_solved & %olaf2_gate_disk_2 = ^olaf_disk_sol
     %olaf2_gate_completed = 1;
     mes("Something in the wall goes 'clunk'.");
     if_close;
-    if (loc_find(0_42_158_19_35, olaf2_skull_puzzle_wall) = true) {
-        loc_change(olaf2_skull_puzzle_wall_open, 100);
-    }
     return;
 }
 %olaf2_gate_disk_1 = 0;

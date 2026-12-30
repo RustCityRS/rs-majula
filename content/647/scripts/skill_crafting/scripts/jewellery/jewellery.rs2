@@ -455,7 +455,7 @@ if (map_members = ^true) {
 // Creature of Fenkenstrain's conductor: its row shows with the mould.
 ~craft_silver_row(crafting_silver_casting:silvercast_lightning, crafting_silver_casting:silvercast_lightning_model, crafting_silver_casting:com_40, crafting_silver_casting:com_41, fenk_lightning_mould, fenk_conductor);
 if_sethide(crafting_silver_casting:silvercast_commandrod, true);
-if_sethide(crafting_silver_casting:silvercast_agrith, true);
+~craft_silver_row(crafting_silver_casting:silvercast_agrith, crafting_silver_casting:silvercast_agrith_model, crafting_silver_casting:com_62, crafting_silver_casting:com_63, agrith_sigil_mould, agrith_sigil);
 if_sethide(crafting_silver_casting:com_65, true);
 if_sethide(crafting_silver_casting:com_72, true);
 if_sethide(crafting_silver_casting:com_78, true);
@@ -485,6 +485,11 @@ if (inv_total(inv, $mould) > 0) {
 [if_button2,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, 5);
 [if_button3,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, ^crafting_make_all);
 [if_button4,crafting_silver_casting:com_23] @craft_silver_make(nostringsnake, ^crafting_make_x);
+// Demonic sigil (Shadow of the Storm)
+[if_button1,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, 1);
+[if_button2,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, 5);
+[if_button3,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, ^crafting_make_all);
+[if_button4,crafting_silver_casting:com_59] @craft_silver_make(agrith_sigil, ^crafting_make_x);
 // Silver sickle
 [if_button1,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, 1);
 [if_button2,crafting_silver_casting:silver_sickle_x] @craft_silver_make(silver_sickle, 5);
@@ -496,14 +501,15 @@ if (inv_total(inv, $mould) > 0) {
 [if_button3,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_all);
 [if_button4,crafting_silver_casting:com_44] @craft_silver_make(tiara, ^crafting_make_x);
 
-// The lightning conductor (Creature of Fenkenstrain): a silver bar each, no Crafting level or xp
-// (no source found for either).
-// STAND-IN: the conductor's level, xp, make-X prompt, animation and sound are not known; no level or xp,
-// STAND-IN: make-X acts as make-all, the furnace animation and sound.
+// The lightning conductor (Creature of Fenkenstrain): a silver bar each, Crafting 20, 50 xp, and
+// Make X asks how many. Sources: the cache's skill guide (cs2 skill_advance_guide_entry_crafting)
+// and crafting_silver_casting com_37's level hide (20); the Knowledge Base, 2009-12-28 and
+// 2011-06-03.
+// STAND-IN: the animation and sound are not known; the furnace's.
 [if_button1,crafting_silver_casting:com_37] @fenk_cast_conductor(1);
 [if_button2,crafting_silver_casting:com_37] @fenk_cast_conductor(5);
 [if_button3,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_all);
-[if_button4,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_all);
+[if_button4,crafting_silver_casting:com_37] @fenk_cast_conductor(^crafting_make_x);
 
 [label,fenk_cast_conductor](int $count)
 if_close;
@@ -511,7 +517,15 @@ if (inv_total(inv, fenk_lightning_mould) < 1) {
     ~mesbox("You require a mould to make that.");
     return;
 }
-if ($count = ^crafting_make_all) {
+if (stat(crafting) < 20) {
+    ~mesbox("You need at least level 20 Crafting to make that.");
+    return;
+}
+if ($count = ^crafting_make_x) {
+    p_countdialog;
+    if (last_int <= 0) return;
+    $count = last_int;
+} else if ($count = ^crafting_make_all) {
     $count = inv_total(inv, silver_bar);
 }
 if (inv_total(inv, silver_bar) < 1) {
@@ -520,6 +534,8 @@ if (inv_total(inv, silver_bar) < 1) {
 $count = min($count, inv_total(inv, silver_bar));
 inv_del(inv, silver_bar, $count);
 inv_add(inv, fenk_conductor, $count);
+// 50 xp a conductor, in tenths.
+~givexp(crafting, multiply(500, $count));
 anim(seq_899, 0);
 sound_synth(furnace, 1, 0);
 

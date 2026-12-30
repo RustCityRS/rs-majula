@@ -11,7 +11,7 @@ if ($int3 = -1) {
     cc_settextfont(p12_full);
     cc_settext("Too many results. Please refine your search.");
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextshadow(false);
     if_setscrollsize($component1, 0, 0);
     ~quickchat_phrase_search_doscrollbar($component1, $component2);
@@ -24,7 +24,7 @@ if ($int3 = 0) {
     cc_settextfont(p12_full);
     cc_settext("No matching items found.");
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextshadow(false);
     if_setscrollsize($component1, 0, 0);
     ~quickchat_phrase_search_doscrollbar($component1, $component2);
@@ -40,7 +40,7 @@ while ($chatphrase7 ! null) {
         cc_create($component1, ^iftype_text, $int6);
         cc_setposition(4, calc(14 * ($int6 - 1)), ^setpos_abs_left, ^setpos_abs_top);
         cc_setsize($int5, 14, ^setsize_abs, ^setsize_abs);
-        cc_setcolour(0x000000);
+        cc_setcolour(^black);
         cc_settext(chatphrase_gettext($chatphrase7));
         cc_settextfont(p12_full);
         cc_settextshadow(false);
@@ -57,7 +57,7 @@ if ($int6 = 1) {
     cc_settextfont(p12_full);
     cc_settext("No matching items found.");
     cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
-    cc_setcolour(0x000000);
+    cc_setcolour(^black);
     cc_settextshadow(false);
     if_setscrollsize($component1, 0, 0);
     ~quickchat_phrase_search_doscrollbar($component1, $component2);

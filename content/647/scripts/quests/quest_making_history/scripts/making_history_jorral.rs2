@@ -4,11 +4,18 @@
 // to check. The transcript's curly quotes are plain here and its en dash is a hyphen.
 // Requirements (2011 wiki, Template:Questreq revid 592591): The Restless Ghost, Priest in Peril.
 // No source found: what Jorral says to a player who lacks them; the offer is not made.
-// No source found: the cutscene "Viewing the outpost" (skipped; its line is spoken in place).
-// No source found: whether the three helpers' menu is left after one choice (it repeats until all
-// three are heard); the "What do I need to do now?" answer (taken as the same three helpers).
+// "Viewing the outpost" and the single choice of helper: recordings of 2009-01-07
+// (https://www.youtube.com/watch?v=aki67Pfh42A) and 2011-05-20
+// (https://www.youtube.com/watch?v=h7wyhX7dVyY).
 // Stages after the first are the later parts' (Erin, Droalak, Dron, the letters).
 [opnpc1,makinghistory_jorral]
+// The Slug Menace adds a topic (quest_sea_slug_2/scripts/sea_slug_2_jorral.rs2).
+if (%slug2_main >= ^slug2_started & %slug2_main < ^slug2_complete) {
+    @slug2_jorral;
+}
+@making_history_jorral_talk;
+
+[label,making_history_jorral_talk]
 if (%makinghistory_prog = ^making_history_started & %makinghistory_trader_prog = ^making_history_trader_journal & inv_total(inv, makinghistory_journal) > 0) {
     @making_history_jorral_journal;
 }
@@ -54,7 +61,7 @@ if ($more = 2) {
 }
 ~chatplayer("<p,neutral>Tell me more.");
 ~chatnpc("<p,neutral>That's what I like to hear.");
-~chatnpc("<p,neutral>With many occupants over the years, the building has seen much action. It started life as an outpost. Its sole purpose: to see incoming armies before they saw the city of Ardougne.");
+~making_history_outpost_view;
 ~chatnpc("<p,neutral>If all goes well, I hope to be able to turn it into a museum as a monument to the area's history. What do you think?");
 def_int $think = ~p_choice2("Ok, I'll make a stand for history!", 1, "I don't care about some dusty building.", 2);
 if ($think = 2) {
@@ -65,43 +72,71 @@ if ($think = 2) {
 ~chatnpc("<p,neutral>Oh, thank you so much, you really are my saviour!");
 %makinghistory_prog = ^making_history_started;
 ~send_quest_progress(^questlist_making_history, %makinghistory_prog, ^making_history_complete);
-~chatplayer("<p,neutral>But where should I start? What do I need to do now?");
+~chatplayer("<p,neutral>But where should I start?");
+~chatplayer("<p,neutral>What do I need to do now?");
 @making_history_jorral_helpers;
 
-// The three people who may help, one menu entry each; every entry is heard before the talk ends.
+// "Viewing the outpost": the screen fades to captions over views of the building.
+// STAND-IN: the camera's points and speeds are not measured from a recording; views of the
+// outpost from the south, moving between captions, are used.
+// The side tabs are blank for it, as in both recordings.
+[proc,making_history_outpost_view]
+walktrigger(making_history_outpost_view);
+~fade_out;
+p_delay(2);
+~demon_slayer_cutscene_tabs(true);
+minimap_toggle(2);
+cam_moveto(0_38_52_5_5, 900, 232, 232);
+cam_lookat(0_38_52_5_22, 200, 232, 232);
+~fade_in;
+~mesbox("With many occupants over the years,");
+cam_moveto(0_38_52_1_8, 900, 3, 3);
+~mesbox("the building has seen much action.");
+~mesbox("It started life as an outpost.");
+cam_moveto(0_38_52_9_8, 900, 3, 3);
+~mesbox("Its sole purpose: to see incoming armies");
+~mesbox("before they saw the city of Ardougne.");
+~fade_out;
+p_delay(2);
+walktrigger(null);
+cam_reset;
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+~fade_in;
+
+// Walking out of a caption gives the camera, the minimap and the tabs back.
+[walktrigger,making_history_outpost_view]
+cam_reset;
+minimap_toggle(0);
+~demon_slayer_cutscene_tabs(false);
+
+// The three people who may help: one is chosen, then the hub returns.
 [label,making_history_jorral_helpers]
 ~chatnpc("<p,neutral>There are three people that may be able to help:");
-def_int $trader = 0;
-def_int $ghost = 0;
-def_int $warrior = 0;
-while ($trader = 0 | $ghost = 0 | $warrior = 0) {
-    def_int $who = ~p_choice3("A trader in Ardougne", 1, "A ghost in Port Phasmatys", 2, "A warrior in Rellekka", 3);
-    if ($who = 1) {
-        $trader = 1;
-        ~chatplayer("<p,neutral>A trader in Ardougne");
-        ~chatnpc("<p,neutral>There is a silver trader in East Ardougne called Erin, who I believe can help.");
-        ~chatplayer("<p,neutral>In what way can he help?");
-        ~chatnpc("<p,neutral>His Great Grandfather lived in this outpost according to the records. He must know something!");
-        ~chatplayer("<p,neutral>OK, I'll see what he has to say.");
-    } else if ($who = 2) {
-        $ghost = 1;
-        ~chatplayer("<p,neutral>A ghost in Port Phasmatys");
-        ~chatnpc("<p,neutral>I've been told that there's a ghost far off in Port Phasmatys that moans of losing his life to this place.");
-        ~chatplayer("<p,neutral>Sounds ominous. Does he have a name?");
-        ~chatnpc("<p,neutral>He does indeed. It's Droalak.");
-        ~chatplayer("<p,neutral>I'll track him down.");
-        ~chatnpc("<p,neutral>It might not be so simple! You'll need an amulet of ghostspeak to talk to him!");
-        ~chatplayer("<p,neutral>I've conversed with the dead before, that shouldn't be too much of a problem.");
-    } else {
-        $warrior = 1;
-        ~chatplayer("<p,neutral>A warrior in Rellekka");
-        ~chatnpc("<p,neutral>Up near the mountains, in Rellekka is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
-        ~chatplayer("<p,neutral>And how's he related to this outpost?");
-        ~chatnpc("<p,neutral>He isn't directly, but he's studied many wars, and as this used to be an outpost it should have been involved in some war.");
-        ~chatplayer("<p,neutral>That sounds simple enough.");
-        ~chatnpc("<p,neutral>He isn't the easiest person to talk to so you may need to speak to his brother, Blanin, first.");
-    }
+def_int $who = ~p_choice3("A trader in Ardougne", 1, "A ghost in Port Phasmatys", 2, "A warrior in Rellekka", 3);
+if ($who = 1) {
+    ~chatplayer("<p,neutral>A trader in Ardougne");
+    ~chatnpc("<p,neutral>There is a silver trader in East Ardougne called Erin, who I believe can help.");
+    ~chatplayer("<p,neutral>In what way can he help?");
+    ~chatnpc("<p,neutral>His Great Grandfather lived in this outpost according to the records. He must know something!");
+    ~chatplayer("<p,neutral>OK, I'll see what he has to say.");
+} else if ($who = 2) {
+    ~chatplayer("<p,neutral>A ghost in Port Phasmatys");
+    ~chatnpc("<p,neutral>I've been told that there's a ghost far off in Port Phasmatys that moans of losing his life to this place.");
+    ~chatplayer("<p,neutral>Sounds ominous. Does he have a name?");
+    ~chatnpc("<p,neutral>He does indeed. It's Droalak.");
+    ~chatplayer("<p,neutral>I'll track him down.");
+    ~chatnpc("<p,neutral>It might not be so simple! You'll need an amulet of ghostspeak to talk to him!");
+    ~chatplayer("<p,neutral>I've conversed with the dead before, that shouldn't be too much of a problem.");
+} else {
+    ~chatplayer("<p,neutral>A warrior in Rellekka");
+    ~chatnpc("<p,neutral>Up near the mountains, in Rellekka is a warrior called Dron whom I have spoken to in the past. He is always on the lookout for information that can improve his fighting and commanding skills.");
+    ~chatplayer("<p,neutral>And how's he related to this outpost?");
+    ~chatnpc("<p,neutral>He isn't directly, but he's studied many wars, and as this used to be an outpost it should have been involved in some war.");
+    ~chatplayer("<p,neutral>That sounds simple enough.");
+    ~chatnpc("<p,neutral>He isn't the easiest person to talk to so you may need to speak to his brother, Blanin, first.");
 }
+@making_history_jorral_hub;
 
 // "Speak to Jorral again" (quest action in the transcript): the hub while the quest runs.
 // The menu returns after each answer, as the transcript's "initial" links show.
@@ -239,7 +274,7 @@ inv_del(inv, makinghistory_journal, 1);
 %makinghistory_trader_prog = ^making_history_trader_done;
 @making_history_jorral_next;
 
-// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revid 541990).
+// Delivering the Good News (transcript, 2012-11; 2011 reward list: wiki revision 4271084, 2011-05-12).
 [label,making_history_jorral_deliver]
 if (inv_total(inv, makinghistory_letter2) = 0) {
     ~chatplayer("<p,neutral>I was given a letter to give to you from the king! But I seem to have lost it.");
@@ -255,7 +290,8 @@ mes("Jorral reads the letter.");
 ~fade_out;
 // The museum: every exhibit is a multiloc on makinghistory_objloc (bit 20 of varp 604).
 %makinghistory_objloc = 1;
-// STAND-IN: the length of the black screen, camera tour not built: 2 ticks.
+// About 3.4 seconds from the start of the fade to the end (youtube.com/watch?v=Zx3kY_imHmk,
+// 14:45.6-14:49).
 p_delay(2);
 ~fade_in;
 ~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");

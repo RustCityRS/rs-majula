@@ -1,0 +1,457 @@
+// The fairy ring network, as 2011 had it: a ring takes its user to the main ring in Zanaris,
+// where a code is dialled on the three wheels (interface 734) or picked from the travel log
+// (interface 735). The 2011 wiki (Fairy ring, rev 531673) gives the staff rule, the codes, the
+// log names, the dead codes' landing back by the main ring and the Fairy Resistance HQ's
+// four-code sequence. Using a ring needs %fairyring_permission, which Fairytale II sets when
+// the Godfather gives leave.
+//
+// Stand-ins, no source found:
+// - a user without that leave is told "Nothing interesting happens.";
+// - a dead code lands 4 tiles west of the main ring (the wiki says "a few squares");
+// - the warning screen's "Don't ask me this again" box does nothing, as at the Wilderness wall.
+
+// The leave and the staff, asked at every ring. 2011 also lets through a player who has
+// finished Fairytale III, which this server does not have.
+[proc,fairy_ring_may_use]()(boolean)
+if (%fairyring_permission < 1) {
+    mes("Nothing interesting happens.");
+    return(false);
+}
+if (inv_total(worn, dramen_staff) = 0 & inv_total(worn, lunar_moonclan_liminal_staff) = 0) {
+    mes("The fairy ring only works for those who wield fairy magic.");
+    return(false);
+}
+return(true);
+
+// Any other ring goes to the main ring.
+[label,fairy_ring_to_zanaris]
+if (~fairy_ring_may_use = false) {
+    return;
+}
+p_teleport(loc_coord);
+p_delay(0);
+~player_teleport_fairy(0_37_69_44_18);
+
+// The main ring opens the dial and the travel log.
+[oploc1,64_fairy_mushroom_ring]
+if (~fairy_ring_may_use = false) {
+    return;
+}
+if_openmain_side(interface_734, interface_735);
+if_setevents(interface_734:left_clockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:left_anticlockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:middle_clockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:middle_anticlockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:right_clockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:right_anticlockwise, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_734:confirm_now, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+~fairy_ring_log_events;
+~fairy_ring_log_fill;
+
+// Each wheel's letters by value are the cache's (enum 1467): the client turns a wheel a
+// quarter clockwise for each step up (clientscript fairyrings_vartransmit).
+[if_button,interface_734:left_clockwise] %fairyring1 = modulo(calc(%fairyring1 + 1), 4);
+[if_button,interface_734:left_anticlockwise] %fairyring1 = modulo(calc(%fairyring1 + 3), 4);
+[if_button,interface_734:middle_clockwise] %fairyring2 = modulo(calc(%fairyring2 + 1), 4);
+[if_button,interface_734:middle_anticlockwise] %fairyring2 = modulo(calc(%fairyring2 + 3), 4);
+[if_button,interface_734:right_clockwise] %fairyring3 = modulo(calc(%fairyring3 + 1), 4);
+[if_button,interface_734:right_anticlockwise] %fairyring3 = modulo(calc(%fairyring3 + 3), 4);
+
+// A code is its three wheels' values: left * 16 + middle * 4 + right.
+[proc,fairy_ring_dial](int $code)
+%fairyring1 = divide($code, 16);
+%fairyring2 = modulo(divide($code, 4), 4);
+%fairyring3 = modulo($code, 4);
+
+// The Fairy Resistance HQ: AIR, DLR, DJQ, AJS dialled in turn, coming back between each.
+[proc,fairy_ring_sequence_code](int $step)(int)
+switch_int($step) {
+    case 1 : return(22); // DLR
+    case 2 : return(31); // DJQ
+    case 3 : return(13); // AJS
+    case default : return(2); // AIR
+}
+return(2);
+
+// The log's Resistance HQ line dials the sequence's next code.
+[if_button,interface_735:com_78] ~fairy_ring_dial(~fairy_ring_sequence_code(%fairyrings_sequence));
+
+[if_button,interface_734:confirm_now]
+if (p_finduid(uid) = false) {
+    return;
+}
+if (~fairy_ring_may_use = false) {
+    if_close;
+    return;
+}
+def_int $code = calc(%fairyring1 * 16 + %fairyring2 * 4 + %fairyring3);
+def_coord $to = ~fairy_ring_destination($code);
+def_boolean $hideout = false;
+if ($code = ~fairy_ring_sequence_code(%fairyrings_sequence)) {
+    %fairyrings_sequence = calc(%fairyrings_sequence + 1);
+} else if ($code = 2) {
+    %fairyrings_sequence = 1;
+} else {
+    %fairyrings_sequence = 0;
+}
+if (%fairyrings_sequence = 4) {
+    %fairyrings_sequence = 0;
+    if (inv_total(inv, fairytale2_nuffs_certificate) > 0) {
+        $hideout = true;
+    }
+}
+if_close;
+if ($hideout = true) {
+    %fairyrings_log_hideout = 1;
+    $to = 0_35_69_14_10;
+} else if ($to = null) {
+    $to = 0_37_69_40_18;
+} else {
+    // AJQ, the dark cave: the warning comes to a player with no light.
+    if ($code = 15 & ~fairy_ring_has_light = false) {
+        if_openmain(cws_warning_15);
+        if_addresumebutton(cws_warning_15:warn1);
+        if_addresumebutton(cws_warning_15:warn2);
+        if_addresumebutton(cws_warning_15:cws_close);
+        p_pausebutton;
+        def_boolean $sure = false;
+        if (last_com = cws_warning_15:warn1) {
+            $sure = true;
+        }
+        if_close;
+        if ($sure = false) {
+            return;
+        }
+    }
+    ~fairy_ring_log_visit($code);
+}
+// 2011 puts the player in the middle of the ring as the dial closes, then plays the vanish there
+// (YouTube oTPMnfr0y1g, 2011-06-14, 13 s and 24 s; UnBlX0LVujQ, 2011-07-01, 53 s and 62 s).
+p_teleport(0_37_69_44_18);
+p_delay(0);
+~player_teleport_fairy($to);
+
+[proc,fairy_ring_has_light]()(boolean)
+if (inv_total(inv, lit_candle) > 0 | inv_total(inv, lit_black_candle) > 0 | inv_total(inv, torch_lit) > 0
+    | inv_total(inv, candle_lantern_lit) > 0 | inv_total(inv, candle_lantern_black_lit) > 0 | inv_total(inv, oil_lamp_lit) > 0
+    | inv_total(inv, oil_lantern_lit) > 0 | inv_total(inv, bullseye_lantern_lit) > 0 | inv_total(inv, tog_sapphire_lantern_lit) > 0
+    | inv_total(inv, bullseye_lantern_lit_lunar_quest) > 0 | inv_total(worn, cave_goblin_mining_helmet_lit) > 0
+    | inv_total(worn, slayer_buglan_on) > 0) {
+    return(true);
+}
+return(false);
+
+[proc,fairy_ring_log_visit](int $code)
+if ($code < 32) {
+    %fairyrings_visited = setbit(%fairyrings_visited, $code);
+} else {
+    %fairyrings_visited2 = setbit(%fairyrings_visited2, calc($code - 32));
+}
+
+// Every other ring in the map. The rings of Fairytale III are here too: they only lead back.
+[oploc1,1_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,3_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,4_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,6_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,7_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,10_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,14_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,15_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,18_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,19_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,23_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,24_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,25_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,27_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,29_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,30_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,31_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,33_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,36_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,37_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,38_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,42_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,45_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,47_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,49_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,50_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,53_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,55_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,56_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,57_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,59_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,63_fairy_mushroom_ringb] @fairy_ring_to_zanaris;
+[oploc1,65_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,67_slayguild_fairy_mushroom_ring_multi] @fairy_ring_to_zanaris;
+[oploc1,67_slayguild_fairy_mushroom_ring_notthere] @fairy_ring_to_zanaris;
+[oploc1,67_slayguild_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,66_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,lotg_wired_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,lotg_wired_fairy_mushroom_ring_there] @fairy_ring_to_zanaris;
+[oploc1,tzhaar_fairy_mushroom_ring_lava] @fairy_ring_to_zanaris;
+[oploc1,ft3_67_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,ft3_68_fairy_mushroom_ring] @fairy_ring_to_zanaris;
+[oploc1,ft3_mushroom_ring_42_42] @fairy_ring_to_zanaris;
+
+// The destination of a dialled code, or null where the code leads nowhere for this player:
+// no ring in the 2011 map for it, or its quest is not done. A ring's tile is its own loc's
+// in the 647 map; which code each ring is, is the 2011 wiki's (Fairy ring, rev 531673).
+[proc,fairy_ring_destination](int $code)(coord)
+switch_int($code) {
+    case 2 : return(0_42_50_12_47); // AIR
+    case 3 : return(0_46_48_52_42); // AIQ
+    case 5 : return(0_41_54_20_39); // ALS
+    case 6 : return(0_47_76_51_11); // ALR
+    case 7 : return(0_56_54_13_39); // ALQ
+    case 9 : return(0_40_46_11_12); // AKS
+    case 11 : return(0_36_56_15_35); // AKQ
+    case 13 : return(0_39_60_4_56); // AJS
+    case 14 : return(0_43_56_28_29); // AJR
+    case 15 : // AJQ
+        if (%dttd_main >= 13) {
+            return(0_42_81_47_37);
+        }
+    case 17 : return(0_48_49_36_13); // DIS
+    case 18 : return(0_47_83_30_36); // DIR
+    case 21 : // DLS
+        if (%routequest >= 105) {
+            return(3_54_153_45_29);
+        }
+    case 22 : return(0_34_48_37_27); // DLR
+    case 23 : return(0_53_47_31_8); // DLQ
+    case 24 : return(0_45_48_20_39); // DKP
+    case 25 : return(0_42_58_56_7); // DKS
+    case 26 : return(0_48_54_57_40); // DKR
+    case 28 : return(0_41_50_34_30); // DJP
+    case 30 : return(0_41_56_52_3); // DJR
+    case 32 : // CIP
+        if (%viking >= ^viking_complete) {
+            return(0_39_60_17_44);
+        }
+    case 35 : return(0_39_48_32_55); // CIQ
+    case 36 : return(0_48_50_10_6); // CLP
+    case 37 : return(0_41_48_58_9); // CLS
+    case 40 : return(1_32_75_27_48); // CKP
+    case 41 : return(0_53_54_55_14); // CKS
+    case 42 : return(0_43_46_49_59); // CKR
+    case 46 : return(0_42_55_17_56); // CJR
+    case 48 : return(0_53_51_18_60); // BIP
+    case 49 : return(0_41_51_11_2); // BIS
+    case 51 : return(0_50_48_51_23); // BIQ
+    case 52 : return(0_38_80_5_6); // BLP
+    case 54 : return(0_42_52_52_23); // BLR
+    case 56 : return(0_37_47_17_27); // BKP
+    case 58 : return(0_54_53_13_39); // BKR
+    case 59 : return(0_47_70_33_52); // BKQ
+    case 62 : // BJR
+        if (%grail >= ^grail_complete) {
+            return(0_41_73_26_58);
+        }
+    case 63 : // BJQ
+        if (%fairyrings_slayguild_ring = 1) {
+            return(0_27_83_9_30);
+        }
+    case default : return(null);
+}
+return(null);
+
+// The travel log: each visited code's line, under the name the 2011 wiki gives for it in the
+// ring's logbook. The client draws the code's letters and lists only the lines with text.
+[proc,fairy_ring_log_fill]
+if (testbit(%fairyrings_visited, 2) = ^true) {
+    if_settext(interface_735:text_air, "Islands: South of Witchaven");
+}
+if (testbit(%fairyrings_visited, 3) = ^true) {
+    if_settext(interface_735:text_aiq, "Asgarnia: Mudskipper Point");
+}
+if (testbit(%fairyrings_visited, 5) = ^true) {
+    if_settext(interface_735:text_als, "Kandarin: McGrubor's Wood");
+}
+if (testbit(%fairyrings_visited, 6) = ^true) {
+    if_settext(interface_735:text_alr, "Other Realms: Abyss");
+}
+if (testbit(%fairyrings_visited, 7) = ^true) {
+    if_settext(interface_735:text_alq, "Morytania: Haunted Woods east of Canifis");
+}
+if (testbit(%fairyrings_visited, 9) = ^true) {
+    if_settext(interface_735:text_aks, "Feldip Hills: Feldip Hunter area");
+}
+if (testbit(%fairyrings_visited, 11) = ^true) {
+    if_settext(interface_735:text_akq, "Kandarin: Piscatoris Hunter area");
+}
+if (testbit(%fairyrings_visited, 13) = ^true) {
+    if_settext(interface_735:text_ajs, "Islands: Penguins near Miscellania");
+}
+if (testbit(%fairyrings_visited, 14) = ^true) {
+    if_settext(interface_735:text_ajr, "Kandarin: Slayer cave south-east of Rellekka");
+}
+if (testbit(%fairyrings_visited, 15) = ^true) {
+    if_settext(interface_735:text_ajq, "Dungeons: Dark cave south of Dorgesh-Kaan");
+}
+if (testbit(%fairyrings_visited, 17) = ^true) {
+    if_settext(interface_735:text_dis, "Misthalin: Wizards' Tower");
+}
+if (testbit(%fairyrings_visited, 18) = ^true) {
+    if_settext(interface_735:text_dir, "Other Realms: The Gorak Plane");
+}
+if (testbit(%fairyrings_visited, 21) = ^true) {
+    if_settext(interface_735:text_dls, "Dungeons: Myreque hideout under The Hollows");
+}
+if (testbit(%fairyrings_visited, 22) = ^true) {
+    if_settext(interface_735:text_dlr, "Islands: Poison Waste south of Isafdar");
+}
+if (testbit(%fairyrings_visited, 23) = ^true) {
+    if_settext(interface_735:text_dlq, "Kharidian Desert: North of Nardah");
+}
+if (testbit(%fairyrings_visited, 24) = ^true) {
+    if_settext(interface_735:text_dkp, "Karamja: South of Musa Point");
+}
+if (testbit(%fairyrings_visited, 25) = ^true) {
+    if_settext(interface_735:text_dks, "Kandarin: Snowy Hunter area");
+}
+if (testbit(%fairyrings_visited, 26) = ^true) {
+    if_settext(interface_735:text_dkr, "Misthalin: Varrock");
+}
+if (testbit(%fairyrings_visited, 28) = ^true) {
+    if_settext(interface_735:text_djp, "Kandarin: Tower of Life");
+}
+if (testbit(%fairyrings_visited, 30) = ^true) {
+    if_settext(interface_735:text_djr, "Kandarin: Sinclair Mansion (west)");
+}
+if (testbit(%fairyrings_visited2, 0) = ^true) {
+    if_settext(interface_735:text_cip, "North-west Miscellania");
+}
+if (testbit(%fairyrings_visited2, 3) = ^true) {
+    if_settext(interface_735:text_ciq, "Kandarin: North-west of Yanille");
+}
+if (testbit(%fairyrings_visited2, 4) = ^true) {
+    if_settext(interface_735:text_clp, "Islands: South of Draynor Village");
+}
+if (testbit(%fairyrings_visited2, 5) = ^true) {
+    if_settext(interface_735:text_cls, "Islands: Jungle spiders near Yanille");
+}
+if (testbit(%fairyrings_visited2, 8) = ^true) {
+    if_settext(interface_735:text_ckp, "Other Realms: Cosmic Entity's plane");
+}
+if (testbit(%fairyrings_visited2, 9) = ^true) {
+    if_settext(interface_735:text_cks, "Morytania: Canifis");
+}
+if (testbit(%fairyrings_visited2, 10) = ^true) {
+    if_settext(interface_735:text_ckr, "Karamja: South of Tai Bwo Wannai Village");
+}
+if (testbit(%fairyrings_visited2, 14) = ^true) {
+    if_settext(interface_735:text_cjr, "Kandarin: Sinclair Mansion (east)");
+}
+if (testbit(%fairyrings_visited2, 16) = ^true) {
+    if_settext(interface_735:text_bip, "Islands: South-west of Mort Myre");
+}
+if (testbit(%fairyrings_visited2, 17) = ^true) {
+    if_settext(interface_735:text_bis, "Kandarin: Ardougne Zoo unicorns");
+}
+if (testbit(%fairyrings_visited2, 19) = ^true) {
+    if_settext(interface_735:text_biq, "Kharidian Desert: Near Kalphite Hive");
+}
+if (testbit(%fairyrings_visited2, 20) = ^true) {
+    if_settext(interface_735:text_blp, "Dungeons: TzHaar area");
+}
+if (testbit(%fairyrings_visited2, 22) = ^true) {
+    if_settext(interface_735:text_blr, "Kandarin: Legends' Guild");
+}
+if (testbit(%fairyrings_visited2, 24) = ^true) {
+    if_settext(interface_735:text_bkp, "Feldip Hills: South of Castle Wars");
+}
+if (testbit(%fairyrings_visited2, 26) = ^true) {
+    if_settext(interface_735:text_bkr, "Morytania: Mort Myre, south of Canifis");
+}
+if (testbit(%fairyrings_visited2, 27) = ^true) {
+    if_settext(interface_735:text_bkq, "Other Realms: Enchanted Valley");
+}
+if (testbit(%fairyrings_visited2, 30) = ^true) {
+    if_settext(interface_735:text_bjr, "Fisher Realm");
+}
+if (testbit(%fairyrings_visited2, 31) = ^true) {
+    if_settext(interface_735:text_bjq, "Dungeons: Ancient cavern");
+}
+if (%fairyrings_log_hideout = 1) {
+    if_settext(interface_735:com_78, "Fairy Resistance HQ");
+}
+
+[if_button,interface_735:text_air] ~fairy_ring_dial(2);
+[if_button,interface_735:text_aiq] ~fairy_ring_dial(3);
+[if_button,interface_735:text_als] ~fairy_ring_dial(5);
+[if_button,interface_735:text_alr] ~fairy_ring_dial(6);
+[if_button,interface_735:text_alq] ~fairy_ring_dial(7);
+[if_button,interface_735:text_aks] ~fairy_ring_dial(9);
+[if_button,interface_735:text_akq] ~fairy_ring_dial(11);
+[if_button,interface_735:text_ajs] ~fairy_ring_dial(13);
+[if_button,interface_735:text_ajr] ~fairy_ring_dial(14);
+[if_button,interface_735:text_ajq] ~fairy_ring_dial(15);
+[if_button,interface_735:text_dis] ~fairy_ring_dial(17);
+[if_button,interface_735:text_dir] ~fairy_ring_dial(18);
+[if_button,interface_735:text_dls] ~fairy_ring_dial(21);
+[if_button,interface_735:text_dlr] ~fairy_ring_dial(22);
+[if_button,interface_735:text_dlq] ~fairy_ring_dial(23);
+[if_button,interface_735:text_dkp] ~fairy_ring_dial(24);
+[if_button,interface_735:text_dks] ~fairy_ring_dial(25);
+[if_button,interface_735:text_dkr] ~fairy_ring_dial(26);
+[if_button,interface_735:text_djp] ~fairy_ring_dial(28);
+[if_button,interface_735:text_djr] ~fairy_ring_dial(30);
+[if_button,interface_735:text_cip] ~fairy_ring_dial(32);
+[if_button,interface_735:text_ciq] ~fairy_ring_dial(35);
+[if_button,interface_735:text_clp] ~fairy_ring_dial(36);
+[if_button,interface_735:text_cls] ~fairy_ring_dial(37);
+[if_button,interface_735:text_ckp] ~fairy_ring_dial(40);
+[if_button,interface_735:text_cks] ~fairy_ring_dial(41);
+[if_button,interface_735:text_ckr] ~fairy_ring_dial(42);
+[if_button,interface_735:text_cjr] ~fairy_ring_dial(46);
+[if_button,interface_735:text_bip] ~fairy_ring_dial(48);
+[if_button,interface_735:text_bis] ~fairy_ring_dial(49);
+[if_button,interface_735:text_biq] ~fairy_ring_dial(51);
+[if_button,interface_735:text_blp] ~fairy_ring_dial(52);
+[if_button,interface_735:text_blr] ~fairy_ring_dial(54);
+[if_button,interface_735:text_bkp] ~fairy_ring_dial(56);
+[if_button,interface_735:text_bkr] ~fairy_ring_dial(58);
+[if_button,interface_735:text_bkq] ~fairy_ring_dial(59);
+[if_button,interface_735:text_bjr] ~fairy_ring_dial(62);
+[if_button,interface_735:text_bjq] ~fairy_ring_dial(63);
+
+[proc,fairy_ring_log_events]
+if_setevents(interface_735:text_air, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_aiq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_als, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_alr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_alq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_aks, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_akq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ajs, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ajr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ajq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dis, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dir, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dls, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dlr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dlq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dkp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dks, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_dkr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_djp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_djr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_cip, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ciq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_clp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_cls, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ckp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_cks, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_ckr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_cjr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bip, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bis, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_biq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_blp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_blr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bkp, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bkr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bkq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bjr, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:text_bjq, -1, -1, ^if_op1, 0, 0, ^false, ^false);
+if_setevents(interface_735:com_78, -1, -1, ^if_op1, 0, 0, ^false, ^false);

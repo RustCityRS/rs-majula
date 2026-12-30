@@ -14,6 +14,10 @@ p_delay(3);
 // screen (@death_respawn): 289 had no screen, so it cleared it here.
 
 [queue,player_death]
+// Korasi's memory (quest_vkq1_quiet_before_swarm) cannot kill the player.
+if (~vkq1_in_memory_fight = true) {
+    @vkq1_memory_survive;
+}
 // Retribution goes off as the player dies (skill_prayer/prayer_effects.rs2).
 ~prayer_retribution;
 // A death in the arena ends the duel (duel_arena_finish.rs2).

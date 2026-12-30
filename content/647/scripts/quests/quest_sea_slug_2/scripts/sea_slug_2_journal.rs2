@@ -1,0 +1,121 @@
+// The Slug Menace's journal. Wording as read off 2009-2011 recordings:
+// - before the start: youtube Q-GSqwNmR8g 0:16-0:24 (2011-09-18);
+// - started to asked for the pages: youtube aR5It67NODA 0:13-5:33 (2009), 5Ui1gagoJH8 2:59
+//   (the report line struck once done).
+// STAND-IN: these recordings are the only dated ones found, none the build's own week.
+// STAND-IN: no journal text was seen for the shrine task, the glue made, the page joined or
+// the runes; those stages show the history so far.
+// STAND-IN: where each line breaks, and which parts are struck at each stage.
+// STAND-IN: "QUEST COMPLETE!" is this repo's standard journal end, not seen for this quest.
+[label,questlist_slug2]
+def_string $text = "";
+if (%slug2_main = ^slug2_not_started) {
+    $text = "@dbl@I can start this quest by speaking to Sir Tiffy Cashien|@dbl@in Falador Park.||@dbl@Minimum requirements:|";
+    if (stat_base(crafting) >= 30) {
+        $text = append($text, "@str@Level 30 Crafting.|");
+    } else {
+        $text = append($text, "@dbl@Level 30 Crafting.|");
+    }
+    if (stat_base(thieving) >= 30) {
+        $text = append($text, "@str@Level 30 Thieving.|");
+    } else {
+        $text = append($text, "@dbl@Level 30 Thieving.|");
+    }
+    if (stat_base(runecraft) >= 30) {
+        $text = append($text, "@str@Level 30 Runecrafting.|");
+    } else {
+        $text = append($text, "@dbl@Level 30 Runecrafting.|");
+    }
+    if (stat_base(slayer) >= 30) {
+        $text = append($text, "@str@Level 30 Slayer.|");
+    } else {
+        $text = append($text, "@dbl@Level 30 Slayer.|");
+    }
+    $text = append($text, "@dbl@I need to have completed the following quests:|");
+    if (%wanted_main = ^wanted_complete) {
+        $text = append($text, "@str@Wanted!|");
+    } else {
+        $text = append($text, "@dbl@Wanted!|");
+    }
+    if (%seaslugquest >= ^seaslug_complete) {
+        $text = append($text, "@str@Sea Slug|");
+    } else {
+        $text = append($text, "@dbl@Sea Slug|");
+    }
+} else {
+    if (%slug2_main >= ^slug2_met_oniall) {
+        $text = append($text, "@str@Sir Tiffy Cashien has given me a new task for the|@str@Temple Knights.||");
+    } else {
+        $text = append($text, "@dbl@Sir Tiffy Cashien has given me a new task for the|@dbl@Temple Knights.||");
+    }
+    if (%slug2_main >= ^slug2_met_oniall) {
+        $text = append($text, "@str@I am to report to Col. O'Niall in Witchaven, East of|@str@Ardougne.||");
+    } else {
+        $text = append($text, "@dbl@I am to report to Col. O'Niall in Witchaven, East of|@dbl@Ardougne.||");
+    }
+    if (%slug2_main >= ^slug2_met_oniall) {
+        if (%slug2_main >= ^slug2_shrine_task) {
+            $text = append($text, "@str@Col. O'Niall has explained that some of the people in|@str@Witchaven are acting very strangely. The mayor has been|@str@buying large quantities of items that Witchaven|@str@shouldn't need. He recommends I speak to the following|@str@people:|");
+        } else {
+            $text = append($text, "@dbl@Col. O'Niall has explained that some of the people in|@dbl@Witchaven are acting very strangely. The mayor has been|@dbl@buying large quantities of items that Witchaven|@dbl@shouldn't need. He recommends I speak to the following|@dbl@people:|");
+        }
+        if (%slug2_npc_track1 = 1 | %slug2_main >= ^slug2_shrine_task) {
+            $text = append($text, "@str@Holgart.|");
+        } else {
+            $text = append($text, "@dbl@Holgart.|");
+        }
+        if (%slug2_npc_track2 = 1 | %slug2_main >= ^slug2_shrine_task) {
+            $text = append($text, "@str@Mayor Eustace Hobb.|");
+        } else {
+            $text = append($text, "@dbl@Mayor Eustace Hobb.|");
+        }
+        if (%slug2_npc_track3 = 1 | %slug2_main >= ^slug2_shrine_task) {
+            $text = append($text, "@str@Brother Maledict.|");
+        } else {
+            $text = append($text, "@dbl@Brother Maledict.|");
+        }
+        $text = append($text, "|");
+    }
+    if (%slug2_main >= ^slug2_doors_scanned) {
+        if (%slug2_main >= ^slug2_translated) {
+            $text = append($text, "@str@Savant has given me a transcript of the glyphs and|@str@directed me to Jorral north-west of Ardougne. If I lose|@str@this copy I should be able to get another copy through|@str@the CommOrb.||");
+        } else {
+            $text = append($text, "@dbl@Savant has given me a transcript of the glyphs and|@dbl@directed me to Jorral north-west of Ardougne. If I lose|@dbl@this copy I should be able to get another copy through|@dbl@the CommOrb.||");
+        }
+    }
+    if (%slug2_main >= ^slug2_translated) {
+        if (%slug2_main >= ^slug2_told_oniall) {
+            $text = append($text, "@str@Both Jorral and Savant reckon that this threat is very,|@str@very old. Savant has been able to research the Mother|@str@Mallum and will let me know some more information in|@str@due time.||");
+        } else {
+            $text = append($text, "@dbl@Both Jorral and Savant reckon that this threat is very,|@dbl@very old. Savant has been able to research the Mother|@dbl@Mallum and will let me know some more information in|@dbl@due time.||");
+        }
+        if (%slug2_main >= ^slug2_told_oniall) {
+            $text = append($text, "@str@Savant has revealed that the Mother Mallum is behind|@str@that strange door. Col. O'Niall needs to be informed of|@str@this.||");
+        } else {
+            $text = append($text, "@dbl@Savant has revealed that the Mother Mallum is behind|@dbl@that strange door. Col. O'Niall needs to be informed of|@dbl@this.||");
+        }
+    }
+    if (%slug2_main >= ^slug2_asked_pages) {
+        if (%slug2_main >= ^slug2_has_fragments) {
+            $text = append($text, "@str@Aside from acting very strangely, Brother Maledict has|@str@informed me that the ritual to restore the Mother|@str@Mallum's prison is contained within his holy book.|@str@However, the relevant pages have been stolen. I should|@str@go looking for them.||");
+        } else {
+            $text = append($text, "@dbl@Aside from acting very strangely, Brother Maledict has|@dbl@informed me that the ritual to restore the Mother|@dbl@Mallum's prison is contained within his holy book.|@dbl@However, the relevant pages have been stolen. I should|@dbl@go looking for them.||");
+        }
+    }
+    if (%slug2_main >= ^slug2_has_fragments) {
+        if (%slug2_main >= ^slug2_has_page) {
+            $text = append($text, "@str@One of the recovered pages has been torn into pieces. I|@str@wonder if swamp paste can stick it back together?||");
+        } else {
+            $text = append($text, "@dbl@One of the recovered pages has been torn into pieces. I|@dbl@wonder if swamp paste can stick it back together?||");
+        }
+        if (%slug2_main >= ^slug2_has_page) {
+            $text = append($text, "@str@Savant thinks I can make some clear glue, from a boiled|@str@down sea slug, to fix the torn pages. Perhaps Bailey at|@str@the Fishing Platform could help me?||");
+        } else {
+            $text = append($text, "@dbl@Savant thinks I can make some clear glue, from a boiled|@dbl@down sea slug, to fix the torn pages. Perhaps Bailey at|@dbl@the Fishing Platform could help me?||");
+        }
+    }
+}
+if (%slug2_main >= ^slug2_complete) {
+    $text = append($text, "@red@QUEST COMPLETE!");
+}
+~quest_journal("The Slug Menace", $text);

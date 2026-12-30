@@ -3,7 +3,9 @@
 // fenk_head_empty and fenk_head_full (cache 786); Transcript:Creature_of_Fenkenstrain
 // oldid=12401228 ("Using the empty head on Dr. Fenkenstrain": the head is missing "the old grey
 // matter"; the brain is bought from Roavar).
-// No source found: the message when the pieces are joined (none is shown).
+// The joining, clock and letter lines: the recordings listed on the PR
+// (https://youtu.be/RoR6zLGrRoY, https://youtu.be/WGQt2sgmC-U).
+// No source found: what the letter says.
 [opheldu,fenk_marble_amulet]
 switch_obj(last_useitem) {
     case fenk_obsidian_amulet : @fenk_join_amulets;
@@ -20,6 +22,7 @@ switch_obj(last_useitem) {
 inv_del(inv, fenk_marble_amulet, 1);
 inv_del(inv, fenk_obsidian_amulet, 1);
 inv_add(inv, fenk_star_amulet, 1);
+~objbox(fenk_star_amulet, "The marble and obsidian amulets snap together tightly to form a six-pointed amulet.", 250, 0, 0);
 
 [opheldu,fenk_brain]
 switch_obj(last_useitem) {
@@ -37,3 +40,20 @@ switch_obj(last_useitem) {
 inv_del(inv, fenk_brain, 1);
 inv_del(inv, fenk_head_empty, 1);
 inv_add(inv, fenk_head_full, 1);
+~mesbox("You squeeze the pickled brain into the decapitated head.");
+
+// The castle's old clock (fenk_clock, op1 Wind) hides a letter.
+[oploc1,fenk_clock]
+// STAND-IN: what gates the letter is not known; quest started and none in the pack or bank.
+if (%fenk_quest < ^fenk_started | inv_total(inv, fenk_letter) > 0 | inv_total(bank, fenk_letter) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+inv_add(inv, fenk_letter, 1);
+~objbox(fenk_letter, "As you wind the old clock a letter falls out. Judging by the thick covering of dust it must have been hidden here for some time.", 250, 0, 0);
+
+[opheld1,fenk_letter]
+mes("You read the letter.");

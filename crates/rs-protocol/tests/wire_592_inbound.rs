@@ -1,8 +1,8 @@
 #![cfg(rev = "592")]
 
 use rs_io::Packet;
-use rs_protocol::network::game::client::ClientProtMessage;
-use rs_protocol::network::game::client_prot::{ClientProt, IfButtonD, MessagePublic};
+use rs_protocol::network::game::client::{ClientProtEncode, ClientProtMessage};
+use rs_protocol::network::game::client_prot::{ClientProt, IfButtonD, MessagePublic, OpLoc3};
 use rs_protocol::network::game::client_prot_frame::ClientProtFrame;
 use rs_ver::TypeId;
 
@@ -23,6 +23,22 @@ fn client_prot_frames_match_the_592_writers() {
             ClientProtFrame::VarShort { .. } => panic!("{prot:?}"),
         }
     }
+}
+
+#[test]
+fn oploc3_writes_ctrl_between_x_and_z() {
+    let mut buf = Packet::new(7);
+    OpLoc3 {
+        x: 0x0C96,
+        z: 0x0C92,
+        loc: TypeId::new(0x1A2B),
+        ctrl: true,
+    }
+    .encode(&mut buf);
+    assert_eq!(
+        &buf.data[..buf.pos],
+        &[0x96, 0x0C, 1, 0x0C, 0x92, 0xAB, 0x1A]
+    );
 }
 
 /// Lazarus class_99.method_1653 sends the target obj before the source obj.
