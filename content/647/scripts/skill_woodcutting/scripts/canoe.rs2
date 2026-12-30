@@ -1,0 +1,358 @@
+// Canoe stations. 2011 wiki, Canoe (oldid 4310841, 23 May 2011), and the F2P recording
+// https://www.youtube.com/watch?v=FWQICFYoCtg (20 February 2011).
+// A station's varbit: 0 tree, 1-4 a shaped canoe, 5-8 it being pushed in, 9 the tree falling,
+// 10 the fallen tree, 11-14 the canoe in the water. 1-4, 5-8 and 11-14 follow ^canoe_log..waka.
+
+[proc,canoe_station_at](coord $coord)(int)
+switch_coord ($coord) {
+    case ^canoe_lumbridge_station : return (^canoe_lumbridge);
+    case ^canoe_champions_station : return (^canoe_champions);
+    case ^canoe_barbarian_station : return (^canoe_barbarian);
+    case ^canoe_edgeville_station : return (^canoe_edgeville);
+    case default : return (0);
+}
+
+[proc,canoe_station_coord](int $station)(coord)
+switch_int ($station) {
+    case ^canoe_lumbridge : return (^canoe_lumbridge_station);
+    case ^canoe_champions : return (^canoe_champions_station);
+    case ^canoe_barbarian : return (^canoe_barbarian_station);
+    case ^canoe_edgeville : return (^canoe_edgeville_station);
+    case default : return (null);
+}
+
+[proc,canoe_state](int $station)(int)
+switch_int ($station) {
+    case ^canoe_lumbridge : return (%canoestation_state_lumbridge);
+    case ^canoe_champions : return (%canoestation_state_championsguild);
+    case ^canoe_barbarian : return (%canoestation_state_barbarianvillage);
+    case ^canoe_edgeville : return (%canoestation_state_edgeville);
+    case default : return (0);
+}
+
+[proc,canoe_set_state](int $station, int $state)
+switch_int ($station) {
+    case ^canoe_lumbridge : %canoestation_state_lumbridge = $state;
+    case ^canoe_champions : %canoestation_state_championsguild = $state;
+    case ^canoe_barbarian : %canoestation_state_barbarianvillage = $state;
+    case ^canoe_edgeville : %canoestation_state_edgeville = $state;
+}
+
+// Levels: Log 12, Dugout 27, Stable Dugout 42, Waka 57 (the wiki).
+[proc,canoe_level](int $type)(int)
+switch_int ($type) {
+    case ^canoe_log : return (12);
+    case ^canoe_dugout : return (27);
+    case ^canoe_stable_dugout : return (42);
+    case default : return (57);
+}
+
+// A log goes one station, a dugout two, a stable dugout any but the Wilderness, a waka any.
+[proc,canoe_reaches](int $from, int $to, int $type)(boolean)
+if ($from = $to) {
+    return (false);
+}
+if ($to = ^canoe_wilderness) {
+    if ($type = ^canoe_waka) {
+        return (true);
+    }
+    return (false);
+}
+if ($type >= ^canoe_stable_dugout) {
+    return (true);
+}
+def_int $distance = sub($to, $from);
+if ($distance <= $type & $distance >= sub(0, $type)) {
+    return (true);
+}
+return (false);
+
+// --- chopping the tree down -----------------------------------------------------------
+
+[oploc1,canoestation_tree]
+def_int $station = ~canoe_station_at(loc_coord);
+// No sourced refusal message below the level, so nothing is said.
+if ($station = 0 | stat(woodcutting) < 12) {
+    return;
+}
+p_arrivedelay;
+// STAND-IN: the chop's length, "about 3-6 s" for one's own hatchet; twice that with the
+// lent one, which the wiki calls "quite slow".
+def_int $rounds = add(2, random(2));
+def_namedobj $axe = ~woodcutting_axe_checker(false);
+if ($axe = null) {
+    $rounds = multiply($rounds, 2);
+    $axe = iron_axe;
+}
+facesquare(loc_coord);
+anim(oc_param($axe, woodcutting_anim), 0);
+weakqueue*(canoe_chop, 2)($station, $rounds);
+
+[queue,canoe_chop](int $station, int $rounds)
+if (~canoe_state($station) ! 0) {
+    return;
+}
+if ($rounds > 1) {
+    def_namedobj $axe = ~woodcutting_axe_checker(false);
+    if ($axe = null) {
+        $axe = iron_axe;
+    }
+    anim(oc_param($axe, woodcutting_anim), 0);
+    weakqueue*(canoe_chop, 2)($station, sub($rounds, 1));
+    return;
+}
+anim(null, 0);
+~canoe_set_state($station, 9);
+p_delay(1);
+~canoe_set_state($station, 10);
+
+// --- shaping the canoe ----------------------------------------------------------------
+
+[oploc1,canoestation_fallen_tree]
+def_int $station = ~canoe_station_at(loc_coord);
+def_int $level = stat(woodcutting);
+if ($station = 0 | $level < 12) {
+    return;
+}
+p_arrivedelay;
+%canoe_startfrom = $station;
+if_openmain(canoe);
+if ($level >= 27) {
+    if_sethide(canoe:can_dug_layer, false);
+    if_sethide(canoe:canoe_dugout_greyed_out, true);
+}
+if ($level >= 42) {
+    if_sethide(canoe:can_cat_layer, false);
+    if_sethide(canoe:canoe_catamaran_greyed_out, true);
+}
+if ($level >= 57) {
+    if_sethide(canoe:can_waka_layer, false);
+    if_sethide(canoe:waka_canoe_greyed_out, true);
+}
+
+[if_button1,canoe:can_log_button]
+~canoe_shape(^canoe_log);
+
+[if_button1,canoe:can_dug_button]
+~canoe_shape(^canoe_dugout);
+
+[if_button1,canoe:can_cat_button]
+~canoe_shape(^canoe_stable_dugout);
+
+[if_button1,canoe:can_waka_button]
+~canoe_shape(^canoe_waka);
+
+[proc,canoe_shape](int $type)
+def_int $station = %canoe_startfrom;
+if (stat(woodcutting) < ~canoe_level($type) | ~canoe_state($station) ! 10) {
+    return;
+}
+if (distance(coord, ~canoe_station_coord($station)) > 8) {
+    return;
+}
+if_close;
+// STAND-IN: the carve's length, 4.5-20 s on the recording; twice that with the lent hatchet.
+def_int $rounds = add(3, random(9));
+if (~woodcutting_axe_checker(false) = null) {
+    $rounds = multiply($rounds, 2);
+}
+anim(~canoe_carve_anim, 0);
+sound_synth(build_canoe, 1, 0);
+weakqueue*(canoe_carve, 3)($station, $type, $rounds);
+
+[proc,canoe_carve_anim]()(seq)
+def_namedobj $axe = ~woodcutting_axe_checker(false);
+if ($axe = dragon_axe | $axe = firedup_adze) {
+    return (brut_human_canoeing_carve_dragon_axe);
+}
+if ($axe = rune_axe) {
+    return (brut_human_canoeing_carve_rune_axe);
+}
+if ($axe = adamant_axe) {
+    return (brut_human_canoeing_carve_adamant_axe);
+}
+if ($axe = mithril_axe) {
+    return (brut_human_canoeing_carve_mithril_axe);
+}
+if ($axe = black_axe) {
+    return (brut_human_canoeing_carve_black_axe);
+}
+if ($axe = steel_axe) {
+    return (brut_human_canoeing_carve_steel_axe);
+}
+if ($axe = bronze_axe) {
+    return (brut_human_canoeing_carve_bronze_axe);
+}
+return (brut_human_canoeing_carve_iron_axe);
+
+[queue,canoe_carve](int $station, int $type, int $rounds)
+if (~canoe_state($station) ! 10) {
+    return;
+}
+if ($rounds > 1) {
+    anim(~canoe_carve_anim, 0);
+    weakqueue*(canoe_carve, 3)($station, $type, sub($rounds, 1));
+    return;
+}
+anim(null, 0);
+~canoe_set_state($station, $type);
+%canoe_type = $type;
+// 30, 60, 90 and 150 xp (the wiki).
+switch_int ($type) {
+    case ^canoe_log : ~givexp(woodcutting, 300);
+    case ^canoe_dugout : ~givexp(woodcutting, 600);
+    case ^canoe_stable_dugout : ~givexp(woodcutting, 900);
+    case default : ~givexp(woodcutting, 1500);
+}
+
+// --- floating it ----------------------------------------------------------------------
+
+[oploc1,canoestation_log]
+~canoe_float(^canoe_log);
+
+[oploc1,canoestation_dugout]
+~canoe_float(^canoe_dugout);
+
+[oploc1,canoestation_stabledugout]
+~canoe_float(^canoe_stable_dugout);
+
+[oploc1,canoestation_waka]
+~canoe_float(^canoe_waka);
+
+[proc,canoe_float](int $type)
+def_int $station = ~canoe_station_at(loc_coord);
+if ($station = 0) {
+    return;
+}
+p_arrivedelay;
+facesquare(loc_coord);
+~canoe_set_state($station, add($type, 4));
+anim(canoeing_pushing_into_water, 0);
+sound_synth(canoe_roll, 1, 0);
+p_delay(2);
+~canoe_set_state($station, add($type, 10));
+
+// --- the map and the journey ----------------------------------------------------------
+
+[oploc1,canoestation_log_inwater]
+~canoe_paddle(^canoe_log);
+
+[oploc1,canoestation_dugout_inwater]
+~canoe_paddle(^canoe_dugout);
+
+[oploc1,canoestation_stabledugout_inwater]
+~canoe_paddle(^canoe_stable_dugout);
+
+[oploc1,canoestation_waka_inwater]
+~canoe_paddle(^canoe_waka);
+
+[proc,canoe_paddle](int $type)
+def_int $station = ~canoe_station_at(loc_coord);
+// No travel with a familiar (the wiki); no sourced refusal message.
+if ($station = 0 | ~lore_has_familiar = true) {
+    return;
+}
+p_arrivedelay;
+%canoe_startfrom = $station;
+%canoe_type = $type;
+if_openmain(canoe_stations_map);
+switch_int ($station) {
+    case ^canoe_lumbridge : if_sethide(canoe_stations_map:you_are_here_lumbridge, false);
+    case ^canoe_champions : if_sethide(canoe_stations_map:you_are_here_champion, false);
+    case ^canoe_barbarian : if_sethide(canoe_stations_map:you_are_here_barbarian_village, false);
+    case ^canoe_edgeville : if_sethide(canoe_stations_map:you_are_here_edgeville, false);
+}
+if (~canoe_reaches($station, ^canoe_lumbridge, $type) = false) {
+    if_sethide(canoe_stations_map:canoeing_lumbridge_canoe, true);
+}
+if (~canoe_reaches($station, ^canoe_champions, $type) = false) {
+    if_sethide(canoe_stations_map:canoeing_champions_canoe, true);
+}
+if (~canoe_reaches($station, ^canoe_barbarian, $type) = false) {
+    if_sethide(canoe_stations_map:canoeing_barbarian_canoe, true);
+}
+if (~canoe_reaches($station, ^canoe_edgeville, $type) = false) {
+    if_sethide(canoe_stations_map:canoeing_edgeville_canoe, true);
+}
+if ($type ! ^canoe_waka) {
+    if_sethide(canoe_stations_map:canoeing_wilderness_layer, true);
+}
+
+[if_button1,canoe_stations_map:canoeing_lumbridge_button]
+~canoe_travel(^canoe_lumbridge);
+
+[if_button1,canoe_stations_map:canoeing_champions_button]
+~canoe_travel(^canoe_champions);
+
+[if_button1,canoe_stations_map:canoeing_barbarian_button]
+~canoe_travel(^canoe_barbarian);
+
+[if_button1,canoe_stations_map:canoeing_edgeville_button]
+~canoe_travel(^canoe_edgeville);
+
+[if_button1,canoe_stations_map:canoeing_wilderness_button]
+~canoe_travel(^canoe_wilderness);
+
+[proc,canoe_travel](int $to)
+def_int $from = %canoe_startfrom;
+def_int $type = %canoe_type;
+if (~canoe_reaches($from, $to, $type) = false | ~canoe_state($from) ! add($type, 10)) {
+    return;
+}
+if (distance(coord, ~canoe_station_coord($from)) > 8 | ~lore_has_familiar = true) {
+    return;
+}
+~canoe_set_state($from, 0);
+if_close;
+if_openmain(canoe_travel);
+minimap_toggle(2);
+sound_synth(canoe_paddle_loop, 1, 0);
+// STAND-IN: the journey's length.
+p_delay(8);
+def_coord $arrive;
+def_coord $wreck;
+// STAND-IN: the wrecks' angles, along each bank.
+def_int $angle;
+switch_int ($to) {
+    case ^canoe_lumbridge :
+        $arrive = ^canoe_lumbridge_arrive;
+        $wreck = ^canoe_lumbridge_wreck;
+        $angle = 1;
+    case ^canoe_champions :
+        $arrive = ^canoe_champions_arrive;
+        $wreck = ^canoe_champions_wreck;
+        $angle = 2;
+    case ^canoe_barbarian :
+        $arrive = ^canoe_barbarian_arrive;
+        $wreck = ^canoe_barbarian_wreck;
+        $angle = 3;
+    case ^canoe_edgeville :
+        $arrive = ^canoe_edgeville_arrive;
+        $wreck = ^canoe_edgeville_wreck;
+        $angle = 3;
+    case default :
+        $arrive = ^canoe_wilderness_arrive;
+        $wreck = null;
+}
+p_telejump($arrive);
+// STAND-IN: how long the wreck stays.
+if ($wreck ! null) {
+    switch_int ($type) {
+        case ^canoe_log : loc_add($wreck, canoeing_log_sinking, $angle, centrepiece_straight, 4);
+        case ^canoe_dugout : loc_add($wreck, canoeing_dugout_sinking, $angle, centrepiece_straight, 4);
+        case ^canoe_stable_dugout : loc_add($wreck, canoeing_catamaran_sinking, $angle, centrepiece_straight, 4);
+        case default : loc_add($wreck, canoeing_waka_sinking, $angle, centrepiece_straight, 4);
+    }
+    sound_synth(canoe_sink, 1, 0);
+}
+if_close;
+minimap_toggle(0);
+// The recording shows the arrival line first. It has none for Lumbridge or the Wilderness.
+switch_int ($to) {
+    case ^canoe_champions : mes("You arrive at the Champions' Guild.");
+    case ^canoe_barbarian : mes("You arrive at the Barbarian Village.");
+    case ^canoe_edgeville : mes("You arrive at Edgeville.");
+}
+if ($to ! ^canoe_wilderness) {
+    mes("Your canoe sinks into the water after the hard journey.");
+}
