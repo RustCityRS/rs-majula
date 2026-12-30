@@ -8,6 +8,7 @@ use crate::client_packet;
 use client_packet::ClientPacket;
 use rs_engine::harness::HarnessClient;
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
@@ -180,14 +181,14 @@ fn op_loc(engine: &mut Engine, client: &mut HarnessClient, op: u8, loc: &str, x:
 fn op_held(engine: &mut Engine, client: &mut HarnessClient, op: u8, name: &str) {
     let obj = id(engine, "obj", name).int();
     let slot = slot_of(engine, client, name);
-    world::hold(client, op, obj, slot);
+    client.if_button(op, BACKPACK, slot as u16, TypeId::from_int(obj));
 }
 
 #[test]
 fn the_quest_plays_from_radimus_to_the_reward() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
-        let _ = engine.script_errors.take();
+        let errors_before = counters::get(&COUNTERS.script_errors);
         engine.harness_reset();
         let mut client = engine.harness_login_returning("legends_one").expect("login");
         settle(engine, &mut client, 10);
@@ -297,7 +298,7 @@ fn the_quest_plays_from_radimus_to_the_reward() {
         settle(engine, &mut client, 2);
         let item = id(engine, "obj", "thkaramjamapcomp").int();
         let slot = slot_of(engine, &client, "thkaramjamapcomp");
-        world::use_on_npc(&mut client, nid, item, slot);
+        client.op_npc_t(nid, BACKPACK, slot as u16, TypeId::from_int(item));
         boxes(engine, &mut client, &["Yes, go ahead make a copy!"]);
         assert_eq!(held(engine, &client, "bullroarer"), 1);
 
@@ -328,8 +329,8 @@ fn the_quest_plays_from_radimus_to_the_reward() {
         second_part(engine, &mut client);
         third_part(engine, &mut client);
 
-        let errors = engine.script_errors.take();
-        assert!(errors.is_empty(), "no script errors: {errors:?}");
+        let errors = counters::get(&COUNTERS.script_errors) - errors_before;
+        assert_eq!(errors, 0, "no script errors");
     });
 }
 
@@ -371,7 +372,7 @@ fn supply(engine: &mut Engine, client: &HarnessClient, name: &str, count: i32) {
 fn find(engine: &Engine, client: &HarnessClient, name: &str) -> (u16, u16) {
     let loc = id(engine, "loc", name);
     let (px, pz) = at(engine, client);
-    let mut best = None;
+    let mut best: Option<(u16, u16, u16)> = None;
     for x in px - 100..=px + 100 {
         for z in pz - 100..=pz + 100 {
             if engine.zones.find_loc(x, 0, z, loc).is_some() {
