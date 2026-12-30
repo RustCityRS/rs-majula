@@ -114,6 +114,7 @@ fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     *map.get(name).unwrap_or_else(|| panic!("no {kind} {name}"))
 }
 
+#[track_caller]
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
     engine
@@ -125,6 +126,7 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 }
 
 /// `%horrorquest`: the low bits of `deephorror`.
+#[track_caller]
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     var(engine, client, "deephorror") & 0x7ff
 }
@@ -183,6 +185,15 @@ const DIALOGUES: &[u16] = &[
     64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244, 519,
 ];
 
+/// Whether a chat or choice box is open. Text is also sent to side panels, and
+/// `converse` runs its whole limit, silent, unless a box is really open; the
+/// engine drops a silent player before that limit is over.
+fn boxed(engine: &Engine, client: &HarnessClient) -> bool {
+    engine
+        .harness_player(client.pid)
+        .is_some_and(|player| DIALOGUES.iter().any(|i| player.is_interface_open(*i)))
+}
+
 /// What `ticks` show: the chat, and any box clicked through, taking `choices`.
 fn watch(
     engine: &mut Engine,
@@ -203,11 +214,7 @@ fn watch(
                 .into_iter()
                 .map(|(_, m)| m),
         );
-        // Text is also sent to side panels; `converse` runs its whole limit,
-        // silent, unless a box is really open.
-        let open = engine
-            .harness_player(client.pid)
-            .is_some_and(|player| DIALOGUES.iter().any(|i| player.is_interface_open(*i)));
+        let open = boxed(engine, client);
         t.texts.extend(texts.iter().cloned());
         // A choice box that opens with no chat box before it: its option texts
         // arrive on this tick, so `converse` would not see them.
@@ -386,7 +393,7 @@ fn watch_fight(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
         engine.harness_player(client.pid).is_some(),
         "the player was dropped at {before:?}, foe {foe:?}: {chat:?}"
     );
-    if !settexts(&packets).is_empty() {
+    if !settexts(&packets).is_empty() && boxed(engine, client) {
         chat.extend(converse(engine, client, &[], 400).messages);
     }
     chat
@@ -411,22 +418,6 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        // TEMPORARY: every panic, the engine's caught ones too.
-        static AT: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
-        std::panic::set_hook(Box::new(|info| {
-            let mut at = AT.lock().unwrap();
-            at.push_str(&info.to_string());
-            at.push('\n');
-        }));
-        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| play(engine))).is_err() {
-            let at = AT.lock().unwrap().clone();
-            panic!("{at}");
-        }
-    });
-}
-
-fn play(engine: &mut Engine) {
-    {
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
@@ -674,7 +665,7 @@ fn play(engine: &mut Engine) {
         assert_eq!(held(engine, &client, "horror_casket"), 1, "the casket");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
-    }
+    });
 }
 
 /// The quest's progress and the god books claimed are varbits of these; a save
