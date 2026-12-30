@@ -103,7 +103,7 @@ fn slings(weapon: &'static str) {
         }
         set_recording(false);
         let throw = engine.cache.seqs.get_by_debugname("seq_14867").unwrap().id;
-        let throw = format!("{},0", throw.index());
+        let throw = throw.index().to_string();
         assert!(anims.contains(&throw), "{weapon} throws: {anims:?}");
         let thrown = thrown.unwrap_or_else(|| panic!("{weapon}: no stone flew"));
         let hit = hit.unwrap_or_else(|| panic!("{weapon}: the cow is not hit"));
