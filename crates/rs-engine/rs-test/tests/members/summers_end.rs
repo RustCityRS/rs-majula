@@ -25,8 +25,7 @@ const SUM1_COMPLETE: i32 = 75;
 const FARM: (u16, u16) = (3232, 3736);
 const SPIRIT_FARM: (u16, u16) = (2945, 4286);
 /// Summoning, woodcutting, hunter, mining, firemaking, prayer: the cache's requirements.
-const REQUIREMENTS: [(usize, u16); 6] =
-    [(23, 23), (8, 37), (21, 35), (14, 45), (11, 47), (5, 55)];
+const REQUIREMENTS: [(usize, u16); 6] = [(23, 23), (8, 37), (21, 35), (14, 45), (11, 47), (5, 55)];
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
@@ -69,7 +68,7 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .harness_player_mut(client.pid)
         .unwrap()
         .vars
-        .set(varp, VarValue::Int(value));
+        .set(varp.g2(), VarValue::Int(value));
 }
 
 fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
@@ -78,7 +77,7 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .harness_player(client.pid)
         .unwrap()
         .vars
-        .get(varp)
+        .get(varp.g2())
         .as_int()
 }
 
@@ -105,9 +104,7 @@ fn tick(engine: &mut Engine, n: usize) {
 /// A player at the wall, Spirit of Summer done, with the requirements unless `short`.
 fn player(engine: &mut Engine, short: bool) -> HarnessClient {
     engine.harness_reset();
-    let client = engine
-        .harness_login_returning("summersend")
-        .expect("login");
+    let client = engine.harness_login_returning("summersend").expect("login");
     tick(engine, 10);
     engine.harness_telejump(client.pid, AT_WALL.0, 0, AT_WALL.1);
     set_var(engine, &client, SUM1_VAR1, SUM1_COMPLETE);
@@ -121,7 +118,11 @@ fn player(engine: &mut Engine, short: bool) -> HarnessClient {
     client
 }
 
-fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> rs_test::talk::Conversation {
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    choices: &[&str],
+) -> rs_test::talk::Conversation {
     let nid = engine
         .npc_list
         .npcs
@@ -133,12 +134,22 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> rs
     client.packets();
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 120);
-    assert!(talk.unanswered.is_none(), "{:?} {:?}", talk.unanswered, talk.texts);
+    assert!(
+        talk.unanswered.is_none(),
+        "{:?} {:?}",
+        talk.unanswered,
+        talk.texts
+    );
     talk
 }
 
-fn operate_ring(engine: &mut Engine, client: &mut HarnessClient) {
-    client.if_button(2, rs_test::names::com("wornitems:ring"), NO_SLOT, TypeId::NULL);
+fn operate_ring(client: &mut HarnessClient) {
+    client.if_button(
+        2,
+        rs_test::names::com("wornitems:ring"),
+        NO_SLOT,
+        TypeId::NULL,
+    );
 }
 
 #[test]
@@ -174,7 +185,12 @@ fn the_ring_comes_out_of_the_rubble_once() {
         client.packets();
         client.op_loc(1, RUBBLE.0, RUBBLE.1, rubble);
         let found = converse(engine, &mut client, &[], 40);
-        assert!(found.said("find Jennica's ring"), "{:?} {:?}", found.texts, found.messages);
+        assert!(
+            found.said("find Jennica's ring"),
+            "{:?} {:?}",
+            found.texts,
+            found.messages
+        );
         assert_eq!(count(engine, &client, "inv", "sum1_jennicas_ring"), 1);
         client.op_loc(1, RUBBLE.0, RUBBLE.1, rubble);
         let again = converse(engine, &mut client, &[], 40);
@@ -199,17 +215,30 @@ fn summer_takes_the_player_to_the_farm_and_the_ring_leads_to_the_elders() {
         assert!(near(engine, &client, FARM), "at {:?}", at(engine, &client));
 
         client.packets();
-        operate_ring(engine, &mut client);
+        operate_ring(&mut client);
         tick(engine, 2);
-        assert!(at(engine, &client).0 > 6400, "not in the void: {:?}", at(engine, &client));
+        assert!(
+            at(engine, &client).0 > 6400,
+            "not in the void: {:?}",
+            at(engine, &client)
+        );
         let said = converse(
             engine,
             &mut client,
             &["Oh no, I'm not putting my faith in him."],
             300,
         );
-        assert!(said.unanswered.is_none(), "{:?} {:?}", said.unanswered, said.texts);
-        assert!(said.said("thank you for coming") || said.said("Thank you for coming"), "{:?}", said.texts);
+        assert!(
+            said.unanswered.is_none(),
+            "{:?} {:?}",
+            said.unanswered,
+            said.texts
+        );
+        assert!(
+            said.said("thank you for coming") || said.said("Thank you for coming"),
+            "{:?}",
+            said.texts
+        );
         assert!(said.said("lure the Beast inside"), "{:?}", said.texts);
         tick(engine, 3);
         assert_eq!(stage(engine, &client), 10);
@@ -217,16 +246,25 @@ fn summer_takes_the_player_to_the_farm_and_the_ring_leads_to_the_elders() {
         assert_eq!(var(engine, &client, "qp"), qp);
 
         // From stage 10 the ring goes to the spirit farm and back.
-        operate_ring(engine, &mut client);
+        operate_ring(&mut client);
         tick(engine, 6);
-        assert!(near(engine, &client, SPIRIT_FARM), "at {:?}", at(engine, &client));
-        operate_ring(engine, &mut client);
+        assert!(
+            near(engine, &client, SPIRIT_FARM),
+            "at {:?}",
+            at(engine, &client)
+        );
+        operate_ring(&mut client);
         tick(engine, 6);
         assert!(near(engine, &client, FARM), "at {:?}", at(engine, &client));
 
         // The journal (quest list row 143).
         client.packets();
-        client.if_button(1, rs_test::names::com("questlist_v4:quests"), 143, TypeId::NULL);
+        client.if_button(
+            1,
+            rs_test::names::com("questlist_v4:quests"),
+            143,
+            TypeId::NULL,
+        );
         tick(engine, 3);
         let journal: String = settexts(&client.packets())
             .into_iter()
