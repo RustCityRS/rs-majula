@@ -696,7 +696,9 @@ fn no_npc_attacks_or_blocks_with_its_stance() {
     }
     for (npc, param, _) in OWN_STANCE {
         if !found.iter().any(|(n, p, _)| *n == npc && *p == param) {
-            faults.push(format!("{npc}: {param} is right now; take it out of OWN_STANCE"));
+            faults.push(format!(
+                "{npc}: {param} is right now; take it out of OWN_STANCE"
+            ));
         }
     }
     assert!(faults.is_empty(), "{}", faults.join("\n  "));
@@ -818,7 +820,9 @@ fn no_unused_combat_set_stands_next_to_a_stance() {
         }
     }
     for set in listed {
-        faults.push(format!("{set}: no longer found; remove its row from {SETS}"));
+        faults.push(format!(
+            "{set}: no longer found; remove its row from {SETS}"
+        ));
     }
     assert!(
         faults.is_empty(),
