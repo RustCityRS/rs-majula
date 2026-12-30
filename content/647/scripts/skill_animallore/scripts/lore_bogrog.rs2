@@ -1,0 +1,207 @@
+// Bogrog, the ogre by Gu'Tanoth's obelisk: swaps Summoning pouches and scrolls for spirit shards
+// in interface 78, "Summoning Pouch Trade-In" (pouches in 78:14, scrolls in 78:15).
+//
+// 2010's: the recording https://www.youtube.com/watch?v=TIsfG7Cubms (28 Oct 2010): Swap opens
+// the window at once with its game message; a pouch's menu is Value, Trade, Trade-5, Trade-10,
+// Trade-All, Trade-X (no Examine); a swap gives "You swapped 254 pouches and received 19558
+// shards." and leaves the window open. Its "Value" line is the 2009 recording's,
+// https://www.youtube.com/watch?v=1hbfIWQqaSE, which also has "You swapped 1 pouches and
+// received 32 shards." and Bogrog's line.
+// 2011's: cache 786: clientscripts 317 (pouch grid) and 320 (scroll grid) take (component,
+// columns, rows, first slot, last slot, op1-op5, op7); the slots are enums 1182 and 1277 / 1188,
+// five children each; the shards are param 457 and the scrolls per exchange param 599, both 1
+// where unset (script 322). op6 is the clientscript's own Examine, left out of the events.
+// STAND-IN: the scroll side has the pouch side's ops, no recording shows its menu.
+// STAND-IN: a scroll's Trade-5 is five exchanges of its cache count, no source for which it was.
+// No source found, so nothing is said: a pouch above the player's level, none held, no room
+// for the shards, a scroll's Value, a scroll swap.
+// Not built: his Trade shop, no source for its stock.
+
+// STAND-IN: the line is sourced (shown after Swap in 2009); its use on Talk-To is our placement.
+[opnpc1,wolf_bogrog_ogre]
+~chatnpc("<p,neutral>Hello da yooman, you tell bogrog what trade to shardies.");
+~lore_bogrog_open;
+
+[opnpc4,wolf_bogrog_ogre]
+~lore_bogrog_open;
+
+[proc,lore_bogrog_open]
+if_openmain(interface_78);
+runclientscript("script317(interface_78:lore_pouch_layer, 8, 10, 1, 78, \"Value\<col=ff9040>\", \"Trade\<col=ff9040>\", \"Trade-5\<col=ff9040>\", \"Trade-10\<col=ff9040>\", \"Trade-All\<col=ff9040>\", \"Trade-X\<col=ff9040>\")");
+runclientscript("script320(interface_78:lore_scroll_layer, 8, 10, 1, 78, \"Value\<col=ff9040>\", \"Trade\<col=ff9040>\", \"Trade-5\<col=ff9040>\", \"Trade-10\<col=ff9040>\", \"Trade-All\<col=ff9040>\", \"Trade-X\<col=ff9040>\")");
+// 78 slots of five children.
+if_setevents(interface_78:lore_pouch_layer, 0, 389, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op7), 0, 0, false, false);
+if_setevents(interface_78:lore_scroll_layer, 0, 389, calc(^if_op1 + ^if_op2 + ^if_op3 + ^if_op4 + ^if_op5 + ^if_op7), 0, 0, false, false);
+~lore_bogrog_side(false);
+mes("Pick the pouches and scrolls you wish to trade for shards.");
+
+// Shows the window's scroll side ($scrolls true) or its pouch side.
+[proc,lore_bogrog_side](boolean $scrolls)
+def_boolean $pouches = true;
+if ($scrolls = true) {
+    $pouches = false;
+}
+if_sethide(interface_78:pouch_label, $scrolls);
+if_sethide(interface_78:lore_pouch_layer, $scrolls);
+if_sethide(interface_78:pouch_scroller, $scrolls);
+if_sethide(interface_78:com_20, $scrolls);
+if_sethide(interface_78:com_21, $scrolls);
+if_sethide(interface_78:com_22, $scrolls);
+if_sethide(interface_78:com_23, $scrolls);
+if_sethide(interface_78:scroll_label, $pouches);
+if_sethide(interface_78:lore_scroll_layer, $pouches);
+if_sethide(interface_78:scroll_scroller, $pouches);
+if_sethide(interface_78:com_24, $pouches);
+if_sethide(interface_78:com_25, $pouches);
+if_sethide(interface_78:com_26, $pouches);
+if_sethide(interface_78:com_27, $pouches);
+
+[if_button1,interface_78:com_20]
+if (p_finduid(uid) = false) {
+    return;
+}
+~lore_bogrog_side(true);
+
+[if_button1,interface_78:com_24]
+if (p_finduid(uid) = false) {
+    return;
+}
+~lore_bogrog_side(false);
+
+[if_button1,interface_78:lore_pouch_layer]
+def_obj $pouch = ~lore_pouch_at(last_slot);
+if ($pouch ! null) {
+    def_int $shards = max(1, oc_param($pouch, param_457));
+    mes("You'll receive <tostring($shards)> shards in exchange for one <oc_name($pouch)>.");
+}
+
+[if_button2,interface_78:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_pouch(1);
+}
+
+[if_button3,interface_78:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_pouch(5);
+}
+
+[if_button4,interface_78:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_pouch(10);
+}
+
+[if_button5,interface_78:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_pouch(^lore_make_all);
+}
+
+[if_button7,interface_78:lore_pouch_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_pouch(^lore_make_x);
+}
+
+[if_button2,interface_78:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_scroll(1);
+}
+
+[if_button3,interface_78:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_scroll(5);
+}
+
+[if_button4,interface_78:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_scroll(10);
+}
+
+[if_button5,interface_78:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_scroll(^lore_make_all);
+}
+
+[if_button7,interface_78:lore_scroll_layer]
+if (p_finduid(uid) = true) {
+    ~lore_bogrog_scroll(^lore_make_x);
+}
+
+// Swaps $count of the clicked pouch, unnoted first: ^lore_make_x / ^lore_make_all.
+[proc,lore_bogrog_pouch](int $count)
+def_obj $pouch = ~lore_pouch_at(last_slot);
+if ($pouch = null) {
+    return;
+}
+if (stat_base(animallore) < oc_param($pouch, param_394)) {
+    return;
+}
+if ($count = ^lore_make_x) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $count = last_int;
+}
+def_obj $note = oc_cert($pouch);
+def_int $loose = inv_total(inv, $pouch);
+def_int $noted = 0;
+if ($note ! $pouch) {
+    $noted = inv_total(inv, $note);
+}
+def_int $held = calc($loose + $noted);
+if ($count = ^lore_make_all | $count > $held) {
+    $count = $held;
+}
+if ($count < 1) {
+    return;
+}
+def_int $from_loose = min($count, $loose);
+def_int $from_noted = calc($count - $from_loose);
+if (inv_total(inv, lore_spirit_shard) = 0 & inv_freespace(inv) = 0 & $from_loose = 0 & $from_noted < $noted) {
+    return;
+}
+if ($from_loose > 0) {
+    inv_del(inv, $pouch, $from_loose);
+}
+if ($from_noted > 0) {
+    inv_del(inv, $note, $from_noted);
+}
+def_int $shards = multiply($count, max(1, oc_param($pouch, param_457)));
+inv_add(inv, lore_spirit_shard, $shards);
+mes("You swapped <tostring($count)> pouches and received <tostring($shards)> shards.");
+
+// Swaps the clicked scroll in $count lots of its cache count, ^lore_make_x / ^lore_make_all.
+[proc,lore_bogrog_scroll](int $count)
+if (calc(last_slot % 5) ! 2) {
+    return;
+}
+def_int $slot = calc(last_slot / 5 + 1);
+def_obj $pouch = enum(int, obj, enum_1277, $slot);
+def_obj $scroll = enum(int, obj, enum_1188, $slot);
+if ($pouch = null | $scroll = null | $scroll = lore_pouch_spell_grey) {
+    return;
+}
+if (stat_base(animallore) < oc_param($pouch, param_394)) {
+    return;
+}
+if ($count = ^lore_make_x) {
+    p_countdialog;
+    if (last_int <= 0) {
+        return;
+    }
+    $count = last_int;
+}
+def_int $lot = max(1, oc_param($scroll, param_599));
+def_int $held = inv_total(inv, $scroll);
+def_int $lots = calc($held / $lot);
+if ($count = ^lore_make_all | $count > $lots) {
+    $count = $lots;
+}
+if ($count < 1) {
+    return;
+}
+def_int $used = multiply($count, $lot);
+if (inv_total(inv, lore_spirit_shard) = 0 & inv_freespace(inv) = 0 & $used < $held) {
+    return;
+}
+inv_del(inv, $scroll, $used);
+inv_add(inv, lore_spirit_shard, multiply($count, max(1, oc_param($scroll, param_457))));
