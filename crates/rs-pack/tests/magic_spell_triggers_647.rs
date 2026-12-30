@@ -20,7 +20,10 @@ use std::path::{Path, PathBuf};
 
 /// Spells with no script yet, each with why.
 const UNBUILT: &[(&str, &str)] = &[
-    ("teleport_to_your_house", "Construction houses are not built"),
+    (
+        "teleport_to_your_house",
+        "Construction houses are not built",
+    ),
     ("com_56", "Magic Dart is not built"),
     ("wind_surge", "the surge spells are not built"),
     ("water_surge", "the surge spells are not built"),
