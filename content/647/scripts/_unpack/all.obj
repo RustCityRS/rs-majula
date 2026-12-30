@@ -72433,8 +72433,8 @@ param=slashattack,82
 param=strengthbonus,82
 param=attackrate,4
 // Its stance (bas_1578) is seqs 11973-11977; 11968-11970 beside them are its three swings, the same frames
-// at three speeds, with the whip's sounds in them, and 11974 is its block. The swing is that of a recording uploaded 2010-11-18
-// (https://www.youtube.com/watch?v=2Phk1uWaxt4, 2:00). STAND-IN: one speed, the first, for Flick, Lash and Deflect.
+// at three speeds, with the whip's sounds in them, and 11974 is its block. The swing is that of a recording uploaded 2011-07-07
+// (https://www.youtube.com/watch?v=Ha9w0iHB20c&t=99s, Flick, no special attack energy). STAND-IN: one speed, the first, for Flick, Lash and Deflect.
 param=slashattack_anim,seq_11968
 param=defend_anim,seq_11974
 
@@ -82137,7 +82137,8 @@ param=rangeattack,84
 param=rangebonus,0
 param=levelrequire,70
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
+// Karil's own shot: https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s (2011-08-10).
+param=rangeattack_anim,seq_2075
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_rack
@@ -86552,7 +86553,8 @@ param=rangeattack,84
 param=rangebonus,0
 param=levelrequire,70
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
+// Karil's own shot: https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s (2011-08-10).
+param=rangeattack_anim,seq_2075
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_rack
@@ -86596,7 +86598,8 @@ param=rangeattack,84
 param=rangebonus,0
 param=levelrequire,70
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
+// Karil's own shot: https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s (2011-08-10).
+param=rangeattack_anim,seq_2075
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_rack
@@ -86640,7 +86643,8 @@ param=rangeattack,84
 param=rangebonus,0
 param=levelrequire,70
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
+// Karil's own shot: https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s (2011-08-10).
+param=rangeattack_anim,seq_2075
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_rack
@@ -86684,7 +86688,8 @@ param=rangeattack,84
 param=rangebonus,0
 param=levelrequire,70
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
+// Karil's own shot: https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s (2011-08-10).
+param=rangeattack_anim,seq_2075
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_rack
@@ -261474,8 +261479,11 @@ param=rangebonus,0
 param=levelrequire,75
 param=attackrate,6
 param=attackrange,7
-param=rangeattack_anim,xbows_human_fire_and_reload
-param=defend_anim,human_unarmedblock
+// https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s (2011-09-20): the shot is seq_12152 or 12174, which look
+// the same. STAND-IN: 12152 for every style; neither length (210 and 188 client cycles) gives the rapid one.
+param=rangeattack_anim,seq_12152
+// The block: the same clip, t=153s.
+param=defend_anim,seq_12156
 param=damagetype,^ranged_style
 param=ammo_group,^ammo_group_cannon
 // 15242
@@ -261506,8 +261514,10 @@ desc=The bag contains shot and powder for the hand cannon.
 category=bolts
 param=rangebonus,150
 param=levelrequire,75
-param=proj_travel,crossbowbolt_travel
-param=proj_launch,crossbowbolt_launch
+// The flying ball is model 48589 (spotanim 2143), as in
+// https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s. STAND-IN: the muzzle flame is 2138; 2137 has the same model.
+param=proj_travel,ra3_arquebus_travel
+param=proj_launch,ra3_arquebus_launch
 param=ammo_group,^ammo_group_cannon
 // 15244
 [ra3_veldaban_follower_obj]
