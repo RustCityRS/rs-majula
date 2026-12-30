@@ -13,7 +13,7 @@ use rs_pack::types::NpcStat;
 use rs_test::runner;
 use rs_test::names::BACKPACK;
 use rs_test::talk::{Conversation, converse, talk_to};
-use rs_test::world::{beside, meet};
+use rs_test::world::meet;
 use rs_test::life;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -218,7 +218,8 @@ fn go(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level
 fn use_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, z: u16) {
     let id = loc(engine, name);
     client.op_loc(1, x, z, id);
-    wait(engine, client, 12);
+    // The walk from the dwarf round the banquet table to the barrier takes over 12 ticks.
+    wait(engine, client, 40);
 }
 
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
@@ -242,23 +243,19 @@ fn talk(
     converse(engine, client, choices, 120)
 }
 
-/// The first spawned npc of that type, the player moved beside it.
+/// The first spawned npc of that type, the player moved to where it can be reached.
 fn approach(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Nid {
     let want = engine.cache.npcs.get_by_debugname(npc).expect(npc).id;
-    let (nid, x, z, level) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == want)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.z(), c.y())
-        })
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{npc} is not spawned"));
     meet(engine, client.pid, nid);
-    let (bx, bz) = beside(level, x, z).expect("a tile beside the npc");
-    go(engine, client, (bx, bz), level);
+    wait(engine, client, 3);
     nid
 }
 
