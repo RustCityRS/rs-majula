@@ -1070,7 +1070,16 @@ fn camulet(engine: &mut Engine, client: &mut HarnessClient, op: u8, choices: &[&
     let slot = slot_of(engine, client, "camulet") as u16;
     let o = id(engine, "obj", "camulet");
     client.if_button(op, BACKPACK, slot, o);
-    hear(engine, client, choices)
+    answer(engine, client, choices)
+}
+
+/// Reads what a Camulet click opens. Its menu comes on the first tick, so the packets must reach
+/// `converse` unread: [`hear`] would take the option texts first.
+fn answer(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    let t = converse(engine, client, choices, 30);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    settle(engine, client, 4);
+    t
 }
 
 /// Rubbing offers Enakhra's Temple, takes a charge and lands on the top floor; with none left it
@@ -1130,7 +1139,7 @@ fn the_worn_camulet_can_be_rubbed() {
         assert_eq!(held(engine, &client, "camulet"), 0, "worn");
 
         client.if_button(2, rs_test::names::com("wornitems:front"), 0xFFFF, TypeId::NULL);
-        hear(engine, &mut client, &["Enakhra's Temple."]);
+        answer(engine, &mut client, &["Enakhra's Temple."]);
         settle(engine, &mut client, 8);
         assert_eq!(tile(engine, &client).1, 2, "{:?}", tile(engine, &client));
         assert_eq!(used_charges(engine, &client), 1);
