@@ -10,6 +10,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -275,6 +276,7 @@ fn kill_rat(name: &'static str, there: fn(u16, u16) -> bool, expect: bool) {
         for stat in 0..4 {
             level(engine, &client, stat, 99);
         }
+        world::ready_to_fight(&mut client);
         tick_said(engine, &mut client, 3);
         client.op_npc(2, nid);
         let mut said = Vec::new();

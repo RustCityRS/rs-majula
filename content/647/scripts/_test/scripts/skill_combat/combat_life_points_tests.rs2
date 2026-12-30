@@ -12,20 +12,21 @@ assert_eq(~combat_maxhit(1000), 20)
 assert_eq(~combat_maxhit(1100), 22)
 
 // An npc's hitpoints are life points: 289's times ten (Kolodion's human form,
-// 3 hitpoints, is 30), or void-634's value (the dagannoth, 1200).
+// 3 hitpoints, is 30), or 2011's (the level 74 dagannoth, 700: 2011 wiki,
+// Dagannoth (Lighthouse), revid 527538).
 [label,test_npc_hitpoints_are_life_points]
 setup_player("test_player")
 npc_add(movecoord(coord, 2, 0, 0), kolhuman, 50)
 assert_eq(npc_basestat(hitpoints), 30)
 npc_add(movecoord(coord, 0, 0, 2), horror_dagganoth_jr, 50)
-assert_eq(npc_basestat(hitpoints), 1200)
+assert_eq(npc_basestat(hitpoints), 700)
 
-// A hit past a byte lands whole on an npc: 300 of the dagannoth's 1200.
+// A hit past a byte lands whole on an npc: 300 of the dagannoth's 700.
 [label,test_a_hit_past_255_lands_whole_on_an_npc]
 setup_player("test_player")
 npc_add(movecoord(coord, 0, 0, 2), horror_dagganoth_jr, 50)
 npc_damage(^hitmark_damage, 300)
-assert_eq(npc_stat(hitpoints), 900)
+assert_eq(npc_stat(hitpoints), 400)
 
 // An npc's hit on a player takes life points, on any life point.
 [label,test_an_npc_hit_takes_life_points]
