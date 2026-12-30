@@ -97,6 +97,9 @@ if(inzone(0_41_157_0_0, 3_41_157_63_63, coord) = true) {
 ~mm_login;
 // Lunar Diplomacy: the island of the Me fight.
 ~lunar_me_login;
+// Forms an older save has wrong: Sophanem's High Priest and Burgh de Rott's blood tithe.
+~ics_login;
+~myreque2_login;
 // 289's login.rs2: Charlie is back in his cell for a player who logs in beside it (The Grand Tree).
 if(inzone(movecoord(^grandtree_jail_coord, 0, 0, -2), movecoord(^grandtree_jail_coord, 3, 0, 2), coord) = true) {
     ~grandtree_spawn_charlie;
@@ -134,6 +137,7 @@ def_int $animallore = ^false;
 if (map_members = ^true) {
     $animallore = ^true;
     %lore_lore_available = ^true;
+    ~shooting_star_start;
 }
 
 if (getwindowmode = 1) {

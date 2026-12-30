@@ -46,17 +46,17 @@ if (%myreque_2_quest < ^myreque2_chest_filled) {
 
 [label,myreque2_chest_food]
 if (%myreque_2_quest < ^myreque2_started | %myreque_2_quest >= ^myreque2_chest_filled) {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
     return;
 }
 if (~is_food_item(last_useitem) = false) {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
     return;
 }
 inv_del(inv, last_useitem, 1);
 ~mesbox("You gingerly place the food item into the chest.");
 %myreque_2_quest = ^myreque2_chest_filled;
-~chatnpc_specific("Florin", florin, "<p,happy>Blimey, did you see that, someone put some food into the casket for us! They're probably not after anything!");
+~chatnpc_specific("Florin", florin, "<p,happy>Blimey, did you see that, <text_gender("he", "she")> put some food into the casket for us! <text_gender("He's", "She's")> probably not after anything!");
 
 // Aurel, the general store owner.
 [opnpc1,burgh_general_store_owner]
@@ -84,7 +84,7 @@ if (%burgh_store_stocked = 0) {
         ~chatnpc("<p,neutral>How about a nice bit of stock in order to get the punters in? Just some basic commodities, nothing too fancy like.");
         inv_add(inv, burgh_generalstore_crate, 1);
         %myreque_2_quest = ^myreque2_crate_given;
-        ~objbox(burgh_generalstore_crate, "Aurel gives you a crate.", 250, 0, 0);
+        ~objbox(burgh_generalstore_crate, "The store owner gives you a crate.", 250, 0, 0);
         return;
     }
     ~chatplayer("<p,neutral>Have you got any tips?");
@@ -93,13 +93,27 @@ if (%burgh_store_stocked = 0) {
 }
 ~chatplayer("<p,neutral>Can you open the shop for me please?");
 ~chatnpc("<p,happy>Certainly!");
-~openshop(burgh_general_store, 550, 1000, 20, "Burgh de Rott General Store");
+// STAND-IN: the shop's sell, buy and change rates are unrecorded, the general-store-like 550, 1000, 20 are used.
+// Title: the wiki's "Aurel's Supplies" (stockconfigname burgh_general_store).
+~openshop(burgh_general_store, 550, 1000, 20, "Aurel's Supplies");
 
 // Cornelius, the bank teller.
+// An npc's click runs the trigger of the npc that is placed, the multinpc, not of the form it shows.
+[opnpc1,burgh_potential_bank_teller_multinpc]
+@myreque2_teller;
 [opnpc1,burgh_potential_bank_teller]
-~chatnpc("<p,neutral>Do you fancy the job? I'd be happy to work as a bank teller if the bank were mended.");
-if (%burgh_bank_booth_open >= 1 & %burgh_bank_wall >= 1) {
+@myreque2_teller;
+
+[label,myreque2_teller]
+if (%burgh_bank_booth_open = 0) {
+    ~chatplayer("<p,neutral>What should I do now?");
+    ~chatnpc("<p,angry>Fix the floopin bank would ya! We's not had a place to store our valuables in ages! Get on with ya and get that booth fixed!");
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+if (%burgh_bank_wall >= 1) {
     ~chatplayer("<p,neutral>Do you fancy the job?");
+    ~chatnpc("<p,happy>Me...why, I guess I could...yes, in fact, I'm sure I could...ok then! Yeah, Ok, I'd best go and get changed now...");
     %burgh_bank_teller = 1;
     if (%myreque_2_quest < ^myreque2_teller_hired) {
         %myreque_2_quest = ^myreque2_teller_hired;
@@ -107,22 +121,21 @@ if (%burgh_bank_booth_open >= 1 & %burgh_bank_wall >= 1) {
 }
 
 // Furnace repairs: hammer and 2 steel bars, then coal, then a tinderbox.
+// STAND-IN: no dated source for the furnace's materials; 2 steel bars and 1 coal are this port's values.
 [oplocu,burgh_furnace_broken]
 if (last_useitem = hammer & inv_total(inv, steel_bar) >= 2) {
     inv_del(inv, steel_bar, 2);
     %burgh_furnace_fix = 1;
-    ~mesbox("You repair the furnace.");
 } else {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
 }
 
 [oplocu,burgh_furnace_repaired]
 if (last_useitem = coal) {
     inv_del(inv, coal, 1);
     %burgh_furnace_fix = 2;
-    ~mesbox("You load the furnace with coal.");
 } else {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
 }
 
 [oplocu,burgh_furnace_coal_loaded]
@@ -130,7 +143,6 @@ if (last_useitem = tinderbox) {
     %burgh_furnace_fix = 3;
     %myreque_2_quest = ^myreque2_tithe_station;
     %blood_tithe_visible = 1;
-    ~mesbox("You light the furnace.");
 } else {
-    ~mesbox("Nothing interesting happens.");
+    ~displaymessage(^dm_default);
 }

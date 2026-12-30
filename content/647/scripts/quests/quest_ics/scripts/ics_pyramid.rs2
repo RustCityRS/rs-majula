@@ -113,8 +113,28 @@ npc_setmode(opplayer2);
 
 [ai_queue3,ics_little_possessedpriest]
 gosub(npc_death);
-if (npc_findhero = ^true & %ics_little_var = ^ics_priest_fight) {
+if (npc_findhero = ^true) {
+    // The quest's variables need protected access: at once, or as soon as the player is free.
+    if (p_finduid(uid) = true) {
+        @ics_priest_falls;
+    }
+    queue(ics_priest_falls_queue, 0, 0);
+}
+
+[queue,ics_priest_falls_queue] @ics_priest_falls;
+
+[label,ics_priest_falls]
+if (%ics_little_var = ^ics_priest_fight) {
     %ics_little_var = ^ics_priest_dead;
+    // Back in the town, where the next talk is.
+    %ics_little_priestvis = 0;
+}
+
+// He was not put back before 2026-12-29: a save from then has him hidden at the stages that need him,
+// and after the quest, when Contact! starts with him.
+[proc,ics_login]
+if (%ics_little_var >= ^ics_priest_dead & %ics_little_var <= ^ics_complete) {
+    %ics_little_priestvis = 0;
 }
 
 // Flashback 4, from the High Priest's talk at stage 21

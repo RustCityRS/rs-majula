@@ -211,3 +211,18 @@ default=1000
 [npc_forcemulti]
 type=int
 default=0
+
+// What the dark bow's second arrow leaves with (the cache's double_*_arrow_launch).
+[proj_launch_double]
+type=spotanim
+default=null
+
+// Ammunition only one kind of weapon takes, ^ammo_group_*.
+[ammo_group]
+type=int
+default=0
+
+// The dark bow looses two arrows (2011 wiki "Dark bow", rev 527741).
+[double_shot]
+type=int
+default=0

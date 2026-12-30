@@ -134,8 +134,17 @@ fn farmer(
     client
 }
 
-/// Ten-minute growth cycles go by, and the patch is looked at again.
+/// Ten-minute growth cycles go by, and the patch is looked at again. The gardener watches it (bit
+/// 16 and up of farming_veg_compost, one a patch), so it never falls ill: farming_disease.rs has
+/// that.
 fn grow(engine: &mut Engine, client: &mut HarnessClient, at: Patch, cycles: i32) {
+    let paid = varp(engine, "farming_veg_compost");
+    let watched = var(engine, client, "farming_veg_compost") | 0xff << 16;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(paid.g2(), VarValue::Int(watched));
     let clock = varp(engine, "farming_growth_cycle");
     let now = var(engine, client, "farming_growth_cycle");
     engine

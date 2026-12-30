@@ -11,9 +11,9 @@ use crate::pack::other::{asset, material};
 use crate::pack::pack::collect_config_files;
 use crate::pack::pack_dir::PrivatePack;
 use crate::pack::pack_registry::PackFile;
-use anyhow::Result;
 #[cfg(since_592)]
-use anyhow::{Context, ensure};
+use anyhow::Context;
+use anyhow::{Result, ensure};
 use rayon::prelude::*;
 use rs_crypto::whirlpool;
 use rs_io::js5::compression::compress_best;
@@ -302,12 +302,11 @@ const SIMPLE_ARCHIVES: &[u8] = &[
     archive::CUTSCENES,
 ];
 
-/// The extension of an archive whose groups are their raw bytes.
+/// The extension shared by every raw group in an archive.
 pub fn raw_extension(aid: u8) -> Option<&'static str> {
     Some(match aid {
         archive::ANIMS => "anim",
         archive::BASES => "base",
-        archive::MODELS => "ob2",
         archive::VORBIS => "vorbis",
         #[cfg(since_742)]
         archive::TEXTURES | archive::TEXTURES_HDR => "png",
@@ -315,6 +314,24 @@ pub fn raw_extension(aid: u8) -> Option<&'static str> {
         archive::CUTSCENES => "cutscene",
         _ => return None,
     })
+}
+
+pub fn model_extension(data: &[u8]) -> &'static str {
+    if data.ends_with(&[0xff, 0xff]) {
+        "ob3"
+    } else {
+        "ob2"
+    }
+}
+
+fn check_model_extension(path: &Path, data: &[u8]) -> Result<()> {
+    let extension = model_extension(data);
+    ensure!(
+        path.extension().is_some_and(|ext| ext == extension),
+        "{} has a model footer that requires .{extension}",
+        path.display()
+    );
+    Ok(())
 }
 
 /// The groups the `.wma` configs make: every map's details, and its elements.
@@ -399,7 +416,7 @@ pub fn pack_asset_archives(
                 })?;
                 let scripts = PackFile::load(&private.path().join("clientscript.pack"))?;
                 for group in &prepared {
-                    anyhow::ensure!(
+                    ensure!(
                         scripts
                             .get_by_id(group.id)
                             .is_some_and(|name| !name.is_empty()),
@@ -453,6 +470,7 @@ pub fn pack_asset_archives(
 
             let group_files = match (asset::extension(aid).or(raw_extension(aid)), aid) {
                 (Some(extension), _) => names.files(&dir, archive_name(aid), &[extension])?,
+                (None, archive::MODELS) => names.files(&dir, archive_name(aid), &["ob2", "ob3"])?,
                 #[cfg(since_647)]
                 (None, archive::DLLS) => names.files(&dir, "dlls", &["dll", "dylib", "so"])?,
                 _ => Vec::new(),
@@ -478,6 +496,9 @@ pub fn pack_asset_archives(
                 } else {
                     fs::read(path)?
                 };
+                if aid == archive::MODELS {
+                    check_model_extension(path, &data)?;
+                }
                 let mut group = PreparedGroup::new(aid, gid, &data, versions)?;
                 if let Some(ids) = file_ids {
                     group.set_files(ids);
@@ -597,10 +618,28 @@ pub fn prepare_group(
 
 #[cfg(test)]
 mod tests {
-    use super::{PreparedGroup, insert_archive};
+    use super::{PreparedGroup, check_model_extension, insert_archive, model_extension};
     use crate::archive::{self, ArchiveVersions};
     use crate::cache::js5::PackedCache;
     use std::collections::{HashMap, HashSet};
+    use std::path::Path;
+
+    #[test]
+    fn model_extension_follows_the_footer() {
+        let mut ob2 = [0; 18];
+        ob2[17] = 0xff;
+        let mut ob3 = [0; 23];
+        ob3[21..].fill(0xff);
+        assert_eq!(model_extension(&ob2), "ob2");
+        assert_eq!(model_extension(&ob3), "ob3");
+
+        let old = Path::new("model_25.ob2");
+        let new = Path::new("model_25.ob3");
+        check_model_extension(old, &ob2).unwrap();
+        check_model_extension(new, &ob3).unwrap();
+        assert!(check_model_extension(old, &ob3).is_err());
+        assert!(check_model_extension(new, &ob2).is_err());
+    }
 
     #[test]
     fn absent_groups_enter_the_table_without_data() {
