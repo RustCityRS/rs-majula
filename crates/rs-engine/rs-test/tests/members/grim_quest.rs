@@ -1526,7 +1526,8 @@ fn a_destroyed_music_sheet_is_back_on_the_stand() {
         give(engine, &client, 0, "grim_musicsheet", 1);
         settle(engine, &mut client, 1);
         let sheet = grim_obj(engine, "grim_musicsheet");
-        client.if_button(5, BACKPACK, 0, sheet);
+        // The backpack's button 8 is the obj's fifth op, Destroy.
+        client.if_button(8, BACKPACK, 0, sheet);
         let mut shown = false;
         for _ in 0..4 {
             engine.tick();
