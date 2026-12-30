@@ -63,6 +63,7 @@ struct Calls {
     spotanim_npc: Vec<String>,
     npc_hit_by: Vec<String>,
     npc_anim: Vec<String>,
+    sound_synth: Vec<String>,
     packets: Vec<(u16, Vec<u8>)>,
     /// Script errors during the cast. The harness has no database, so
     /// `engine.script_errors` keeps none: count them with the engine's
@@ -93,8 +94,9 @@ fn cow(engine: &mut Engine) -> Nid {
 }
 
 /// Casts `spell` at a field cow from 2 tiles west, as a new player with 99
-/// Magic, and records the calls of the next 10 ticks.
-fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
+/// Magic and `attack` as their magic attack roll, and records the calls of the
+/// next 10 ticks.
+fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell, attack: i32) -> Calls {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     engine.tick();
@@ -113,7 +115,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
         engine.tick();
     }
     let player = engine.harness_player_mut(client.pid).unwrap();
-    player.vars.set(COM_MAGICATTACK, VarValue::Int(100_000_000));
+    player.vars.set(COM_MAGICATTACK, VarValue::Int(attack));
     // The cow may have wandered: stand 2 west of it again.
     let npc = &mut engine.get_npc_mut(nid).unwrap().npc;
     npc.stats.levels = npc.stats.base_levels;
@@ -138,6 +140,7 @@ fn cast_at_cow(engine: &mut Engine, name: &str, spell: &Spell) -> Calls {
         calls.spotanim_npc.extend(calls_for("spotanim_npc"));
         calls.npc_hit_by.extend(calls_for("npc_hit_by"));
         calls.npc_anim.extend(calls_for("npc_anim"));
+        calls.sound_synth.extend(calls_for("sound_synth"));
         forget_calls();
     }
     set_recording(false);
@@ -170,7 +173,7 @@ fn check(spells: Vec<(&'static str, Spell)>) {
     // The test runs in a fork of the loaded world, so it asserts there.
     runner::on_loaded_engine(move |engine| {
         for (name, spell) in spells {
-            let calls = cast_at_cow(engine, name, &spell);
+            let calls = cast_at_cow(engine, name, &spell, 100_000_000);
         let s = spell.com;
         assert_eq!(calls.errors, 0, "{s}: script errors during the cast");
         assert!(
@@ -429,4 +432,66 @@ fn stun_lands() {
             damages: false,
         },
     )]);
+}
+
+/// The id `synth.pack` gives a sound.
+fn synth(name: &str) -> String {
+    let pack = format!(
+        "{}/../../../{}/pack/synth.pack",
+        env!("CARGO_MANIFEST_DIR"),
+        rs_pack::CONTENT_DIR
+    );
+    std::fs::read_to_string(&pack)
+        .expect(&pack)
+        .lines()
+        .find_map(|l| l.strip_suffix(&format!("={name}")).map(str::to_owned))
+        .expect(name)
+}
+
+/// The repeat counts `sound` was sent with. The client plays nothing for 0.
+fn loops_of(calls: &Calls, sound: &str) -> Vec<String> {
+    let id = synth(sound);
+    calls
+        .sound_synth
+        .iter()
+        .filter_map(|c| c.split_once(','))
+        .filter(|(sent, _)| *sent == id)
+        .map(|(_, rest)| rest.split(',').next().unwrap().to_string())
+        .collect()
+}
+
+#[test]
+fn a_wind_strike_cast_and_splash_are_heard() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let strike = spell("magic:sb0", &[(MIND, 1), (AIR, 1)], 457, 458, 463);
+        let hit = cast_at_cow(engine, "heardhit", &strike, 100_000_000);
+        assert_eq!(
+            loops_of(&hit, "windstrike_cast_and_fire"),
+            ["1"],
+            "the cast: {:?}",
+            hit.sound_synth
+        );
+        assert_eq!(
+            loops_of(&hit, "windstrike_hit"),
+            ["1"],
+            "the hit: {:?}",
+            hit.sound_synth
+        );
+
+        let miss = cast_at_cow(engine, "heardsplash", &strike, 0);
+        assert!(
+            miss.spotanim_npc
+                .iter()
+                .any(|c| c.starts_with(&format!("{SPLASH},"))),
+            "the cast splashes: {:?}",
+            miss.spotanim_npc
+        );
+        assert_eq!(
+            loops_of(&miss, "wind_wave_fail"),
+            ["1"],
+            "the splash: {:?}",
+            miss.sound_synth
+        );
+    });
 }

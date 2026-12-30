@@ -414,7 +414,7 @@ if(~check_protect_prayer(^magic_style) = true) {
 // and ~npc_spell_fail do (npc_combat_magic.rs2): the cast now, the hit on landing.
 if (~npc_player_hit_roll(^magic_style) = true) {
     if_close;
-    sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
     if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
         sound_synth(db_getfield($spell_data, magic_spell_table:sound_hit, 0), 1, $duration);
     }
@@ -435,9 +435,9 @@ if (~npc_player_hit_roll(^magic_style) = true) {
 } else {
     if_close;
     if (db_getfieldcount($spell_data, magic_spell_table:sound_fail) > 0) {
-        sound_synth(db_getfield($spell_data, magic_spell_table:sound_fail, 0), 0, $duration);
+        sound_synth(db_getfield($spell_data, magic_spell_table:sound_fail, 0), 1, $duration);
     } else {
-        sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+        sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
     }
     // splash sound would play here (still plays here even though the spells use old sounds)
     spotanim_pl(failedspell_impact, 92, $duration);

@@ -87,7 +87,7 @@ if (%handsand_sandy_multi ! ^handsand_sandy_window) {
 inv_del(inv, handsand_truthserum, 1);
 %handsand_sandy_multi = ^handsand_sandy_desk;
 ~handsand_set_progress(^handsand_mug);
-sound_synth(handsand_serum, 0, 0);
+sound_synth(handsand_serum, 1, 0);
 // R: the mug stays on the table, and the message is a box.
 ~mesbox("You pour the serum into Sandy's coffee, then a little while later watch him drink it.");
 
@@ -100,5 +100,5 @@ if (%handsand_quest ! ^handsand_mug) {
 inv_del(inv, handsand_orb_storage, 1);
 inv_add(inv, handsand_orb_recording, 1);
 ~handsand_set_progress(^handsand_recording);
-sound_synth(handsand_orb, 0, 0);
+sound_synth(handsand_orb, 1, 0);
 ~objbox(handsand_orb_recording, "You rub the magical scrying orb as the Wizard told you, it starts to glow, recording everything it sees and hears, now you can talk to Sandy in Brimhaven.", ^handsand_objbox_scale, 0, ^objbox_height);
