@@ -220,7 +220,7 @@ if (inv_total(inv, kr_clue_form) < 1) {
 }
 inv_del(inv, kr_clue_form, 1);
 %kr_clue_form = 1;
-~objbox(kr_clue_form, "You present the guard with the change of address form.");
+~objbox(kr_clue_form, "You present the guard with the change of address form.", 250, 0, 0);
 ~chatnpc("<p,quiz>A form? What does this prove?");
 ~chatplayer("<p,neutral>Don't you see? The Sinclairs have left for good. They premeditated their departure from the mansion.");
 if (%kr_clue_note = 0) {
@@ -237,7 +237,7 @@ if (inv_total(inv, kr_clue_note) < 1) {
 }
 inv_del(inv, kr_clue_note, 1);
 %kr_clue_note = 1;
-~objbox(kr_clue_note, "You present the guard with the scrap of paper.");
+~objbox(kr_clue_note, "You present the guard with the scrap of paper.", 250, 0, 0);
 ~chatnpc("<p,happy>Aha! They've gone to the desert. They're meeting up with a camel.");
 ~chatplayer("<p,neutral>No...It's not a camel, like the animal. The note isn't whole, they were writing the word Camelot. They were meeting at Camelot, this is our evidence to connect the Sinclairs to King Arthur.");
 if (%kr_clue_armour = 0) {
@@ -254,7 +254,7 @@ if (inv_total(inv, kr_clue_armour) < 1) {
 }
 inv_del(inv, kr_clue_armour, 1);
 %kr_clue_armour = 1;
-~objbox(kr_clue_armour, "You present the guard with the black full helm.");
+~objbox(kr_clue_armour, "You present the guard with the black full helm.", 250, 0, 0);
 ~chatnpc("<p,neutral>Hmm, this armour resembles Black Knight armour. The only Black Knights on this side of White Wolf Mountain are those that work for Morgan Le Faye.");
 ~chatplayer("<p,neutral>Exactly. And we know Morgan Le Faye has a history of harassing Merlin and King Arthur.");
 ~chatplayer("<p,neutral>Since there is no sign of a struggle inside the Sinclair Mansion, we can only assume the knights were there by request.");
