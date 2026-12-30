@@ -1,0 +1,123 @@
+// Bird nests from woodcutting (2011 wiki, "Bird's nest" rev 521650). The nest's kind is settled as
+// it falls (each kind is its own obj); what is inside is settled when it is searched (Talk:Bird's
+// nests rev 4041158).
+
+// One roll for each successful chop, logs or ivy.
+[proc,birdnest_roll]
+if (map_members = ^false) {
+    return;
+}
+// STAND-IN: the drop rate. No source counts it; Talk:Bird's nests rev 4041158 (2009-10-30) has about
+// 15 nests in about 2700 yew logs.
+def_int $rate = 180;
+// The strung rabbit foot raises the chance (Knowledge Base article 1727; wiki rev 4305271).
+// STAND-IN: by how much: no source gives a number.
+if (inv_total(worn, hunting_strung_rabbit_foot) > 0) {
+    $rate = 150;
+}
+if (random($rate) > 0) {
+    return;
+}
+// STAND-IN: the weights of the kinds, out of 1000. Recordings (yt:MZpwagm4Mqo 2010-05-15,
+// yt:uZY2UDzvPpY 2011-04-30, yt:IQaRhtyjxXs 2010-03-30) show seeds about 6 in 10, rings 3 to 4 in
+// 10 and a few eggs; the raven's egg is the rarest.
+def_int $roll = random(1000);
+def_namedobj $nest = bird_nest_egg_raven;
+if ($roll < 620) {
+    $nest = bird_nest_seeds;
+} else if ($roll < 960) {
+    $nest = bird_nest_ring;
+} else if ($roll < 973) {
+    $nest = bird_nest_egg_red;
+} else if ($roll < 986) {
+    $nest = bird_nest_egg_green;
+} else if ($roll < 999) {
+    $nest = bird_nest_egg_blue;
+}
+// STAND-IN: how long the nest lies there: as long as a kill's drop.
+obj_add(coord, $nest, 1, ^lootdrop_duration);
+mes("a bird's nest falls out of the tree");
+// STAND-IN: the chirp. The wiki says it is the sound a magpie makes; this is the one magpie sound in
+// the cache (the Summoning familiar's).
+sound_synth(lore_magpie, 1, 0);
+
+[opheld1,bird_nest_egg_red] ~birdnest_search_egg(bird_egg_red);
+[opheld1,bird_nest_egg_green] ~birdnest_search_egg(bird_egg_green);
+[opheld1,bird_nest_egg_blue] ~birdnest_search_egg(bird_egg_blue);
+[opheld1,bird_nest_egg_raven] ~birdnest_search_egg(lore_raven_egg);
+
+// STAND-IN: the pooled tallies of 223 rings, rounded to 100.
+[opheld1,bird_nest_ring]
+if (~birdnest_has_room = false) {
+    return;
+}
+def_int $roll = random(100);
+if ($roll < 45) {
+    ~birdnest_take(sapphire_ring, "a sapphire ring");
+} else if ($roll < 80) {
+    ~birdnest_take(gold_ring, "a gold ring");
+} else if ($roll < 91) {
+    ~birdnest_take(emerald_ring, "an emerald ring");
+} else if ($roll < 99) {
+    ~birdnest_take(ruby_ring, "a ruby ring");
+} else {
+    ~birdnest_take(diamond_ring, "a diamond ring");
+}
+
+// STAND-IN: the seeds' weights (the wiki gives common to very rare in words): 200 common,
+// 60 uncommon, 15 rare, 3 very rare; 1073 together.
+[opheld1,bird_nest_seeds]
+if (~birdnest_has_room = false) {
+    return;
+}
+def_int $roll = random(1073);
+if ($roll < 200) {
+    ~birdnest_take(acorn, "an acorn");
+} else if ($roll < 400) {
+    ~birdnest_take(apple_tree_seed, "an apple tree seed");
+} else if ($roll < 600) {
+    ~birdnest_take(banana_tree_seed, "a banana tree seed");
+} else if ($roll < 800) {
+    ~birdnest_take(willow_seed, "a willow tree seed");
+} else if ($roll < 860) {
+    ~birdnest_take(orange_tree_seed, "an orange tree seed");
+} else if ($roll < 920) {
+    ~birdnest_take(curry_tree_seed, "a curry tree seed");
+} else if ($roll < 980) {
+    ~birdnest_take(maple_seed, "a maple tree seed");
+} else if ($roll < 995) {
+    ~birdnest_take(calquat_tree_seed, "a calquat tree seed");
+} else if ($roll < 1010) {
+    ~birdnest_take(palm_tree_seed, "a palm tree seed");
+} else if ($roll < 1025) {
+    ~birdnest_take(papaya_tree_seed, "a papaya tree seed");
+} else if ($roll < 1040) {
+    ~birdnest_take(pineapple_tree_seed, "a pineapple plant seed");
+} else if ($roll < 1055) {
+    ~birdnest_take(spirit_tree_seed, "a spirit tree seed");
+} else if ($roll < 1070) {
+    ~birdnest_take(yew_seed, "a yew tree seed");
+} else {
+    ~birdnest_take(magic_tree_seed, "a magic tree seed");
+}
+
+[proc,birdnest_has_room]()(boolean)
+if (inv_freespace(inv) < 1) {
+    mes("Your inventory is too full to take anything out of the bird's nest.");
+    return(false);
+}
+return(true);
+
+// The empty nest stays in the searched nest's slot.
+[proc,birdnest_take](namedobj $content, string $what)
+inv_setslot(inv, last_slot, bird_nest_empty, 1);
+inv_add(inv, $content, 1);
+mes("You take <$what> out of the bird's nest.");
+
+// No source gives a message for taking an egg out, so there is none.
+[proc,birdnest_search_egg](namedobj $egg)
+if (~birdnest_has_room = false) {
+    return;
+}
+inv_setslot(inv, last_slot, bird_nest_empty, 1);
+inv_add(inv, $egg, 1);

@@ -265,7 +265,10 @@ fn chopping_drops_a_nest_to_take_and_search() {
             .find(|&slot| bag.has_at(slot, id))
             .expect("in the backpack") as u16;
         let said = search(engine, &mut client, slot, nest);
-        assert!(in_slot(engine, &client, slot, "bird_nest_empty"), "{said:?}");
+        assert!(
+            in_slot(engine, &client, slot, "bird_nest_empty"),
+            "{said:?}"
+        );
         assert_eq!(
             contents
                 .iter()
