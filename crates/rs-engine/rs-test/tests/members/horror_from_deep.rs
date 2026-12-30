@@ -185,6 +185,8 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
 const CHAT: &[u16] = &[
     64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 241, 242, 243, 244, 519,
 ];
+/// What [`fight`] saw of its target.
+static FIGHT_LOG: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
 /// The choice boxes: (interface, option count).
 const MULTI: &[(u16, u16)] = &[(228, 2), (230, 3), (232, 4), (234, 5)];
 
@@ -232,11 +234,15 @@ fn step(
     t.messages.extend(said.into_iter().map(|(_, m)| m));
     let Some(player) = engine.harness_player(client.pid) else {
         panic!(
-            "the player was dropped on tick {:?}: {before:?}; panics {:?}; script errors {:?}; {:?}",
+            "the player was dropped on tick {:?}: {before:?}; panics {:?}; script errors {:?}; {:?}; fight {:?}",
             engine.clock,
             panics.lock().unwrap(),
             engine.script_errors.take(),
-            t.messages
+            t.messages,
+            // The last changes: what the target did before the end.
+            FIGHT_LOG
+                .lock()
+                .map(|log| log[log.len().saturating_sub(30)..].to_vec())
         );
     };
     if let Some(&(iface, n)) = MULTI.iter().find(|(i, _)| player.is_interface_open(*i)) {
@@ -411,7 +417,7 @@ fn talk(
 /// Attacks until `until` is the stage, healing between blows.
 fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until: i32) {
     let mut seen: Vec<String> = Vec::new();
-    // Printed when it changes, so a failed run tells what became of the fight.
+    // Kept when it changes, for step()'s panic, so a failed run tells what became of the fight.
     let mut last = String::new();
     for tick in 0..8000usize {
         if stage(engine, client) == until {
@@ -431,11 +437,11 @@ fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until:
         });
         let now = format!("{target:?}");
         if now != last {
-            eprintln!(
+            FIGHT_LOG.lock().unwrap().push(format!(
                 "tick {:?}: {now}, player at {:?}",
                 engine.clock,
                 coord(engine, client)
-            );
+            ));
             last = now;
         }
         if tick % 4 == 0 {
