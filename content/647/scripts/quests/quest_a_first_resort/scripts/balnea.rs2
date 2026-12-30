@@ -1,0 +1,137 @@
+// Balnea. Dialogue: youtube H5bwrsnotqU (2009-02-09) @172-221. The replies to the options that
+// recording never picks are not sourced: they leave the menu as it was. Her npc has no name in the
+// cache, so her box is named here.
+[opnpc1,afr_balnea_final_graphics]
+if (%afr_quest ! ^afr_started) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hi, there. My name is <displayname> and I've just been talking to Chief Tess. I have no idea what's going on, but I get the feeling that there are some, um, communication difficulties between you and the chief?");
+~afr_balnea("<p,neutral>Oh, thank goodness - another proactive, forward-thinking human! I can't tell you how happy I am to make the acquaintance of someone who is on my wavelength!");
+@afr_balnea_around;
+
+[label,afr_balnea_around]
+if (~p_choice2("Um, yes. So, what's going on around here?", 1, "And you are?", 2) ! 1) {
+    @afr_balnea_around;
+}
+~chatplayer("<p,neutral>Um, yes. So, what's going on around here?");
+~afr_balnea("<p,neutral>Look, there's lots to do around here and I could really use a hand. You seem like a mover and shaker - can I run an idea up the flagpole?");
+~chatplayer("<p,neutral>Can you what now?");
+~afr_balnea("<p,neutral>Can we have a quick mindstorm together? I have a proposition.");
+~chatplayer("<p,neutral>Are you feeling okay?");
+~afr_balnea("<p,neutral>Well, I'll feel better when we have a firm grasp of incentivizing the hospitality market, but a couple of setbacks have cropped up.");
+@afr_balnea_problem;
+
+[label,afr_balnea_problem]
+if (~p_choice2("And I'll feel better when I quit talking to you.", 1, "What's the problem?", 2) ! 2) {
+    @afr_balnea_problem;
+}
+~chatplayer("<p,neutral>What's the problem?");
+~afr_balnea("<p,neutral>The bottom line is that upper management is a bit overstretched at the moment.");
+~chatplayer("<p,neutral>Who's upper management?");
+~chatplayer("<p,neutral>Ah, of course.");
+~afr_balnea("<p,neutral>See, we don't have the human resources we need to get this place up-and-running and ready for business.");
+~chatplayer("<p,neutral>So, why are you telling me all this?");
+~afr_balnea("<p,neutral>Let me level with you: I need someone who can big-picture an organic growth solution around here - someone who can envisioneer the way forward. Can you bring it to the table and make it happen?");
+~afr_balnea("<p,neutral>Are you on board? Can you take it to the next level?");
+~chatplayer("<p,neutral>Nope, sorry, still not following.");
+~chatplayer("<p,neutral>You're just making up a lot of words that don't mean anything at all, aren't you?");
+~afr_balnea("<p,neutral>Not at all! We've moved the goalposts and it's time to make it pop. Are you ready to be a key player? We'd love to welcome you to the team.");
+@afr_balnea_bite;
+
+[label,afr_balnea_bite]
+if (~p_choice2("Okay, I'll bite. Tell me more.", 1, "Sorry, when you talk my brain hurts.", 2) ! 1) {
+    @afr_balnea_bite;
+}
+~chatplayer("<p,neutral>Okay, I'll bite. Tell me more.");
+~afr_balnea("<p,neutral>This is all in the strictest confidence, mind you - can I count on your discretion?");
+@afr_balnea_discretion;
+
+[label,afr_balnea_discretion]
+if (~p_choice2("But of course!", 1, "Actually, I'm a bit of a blabbermouth.", 2) ! 1) {
+    @afr_balnea_discretion;
+}
+~chatplayer("<p,neutral>But of course! I won't tell a soul - cross my heart, and all that.");
+~afr_balnea("<p,neutral>Excellent. So, here's the deal.");
+~afr_balnea("<p,neutral>I used to work at my father's tavern in Yanille. It's a...viable business, but he's hardly a visionary when it comes to expansion and franchise.");
+~afr_balnea("<p,neutral>My father missed so many chances to actualize his opportunities, it was unreal. No matter how much I pushed or how much I tried, I couldn't even get him to consider implementing a basic marketing strategy.");
+~afr_balnea("<p,neutral>When he refused to let me institute a beer-pulling mentorship programme, it was the last straw. I realised that if I didn't find some release for my frustration, I'd end up a raging sociopath.");
+~chatplayer("<p,neutral>So what did you do?");
+~afr_balnea("<p,neutral>I took a holiday!");
+~chatplayer("<p,neutral>And this helped, did it?");
+~afr_balnea("<p,neutral>Oooohhhh, yes. I gathered up all my things and went on an extended hunting expedition.");
+~chatplayer("<p,neutral>Hunting? You? You hardly look the type.");
+~afr_balnea("<p,neutral>Oh, there's nothing I enjoy more than tracking and trapping small, defenseless creatures or matching wits and strength against the larger, more clever ones.");
+~afr_balnea("<p,neutral>Relentlessly following one's prey and slowly luring it to its ultimate demise is so...very...gratifying.");
+~chatplayer("<p,neutral>I am somewhat alarmed by the way you're licking your lips.");
+~afr_balnea("<p,neutral>Nonsense. It's just a matter of exercising good business practice: one needs to annihilate one's competitors without hesitancy or compassion.");
+~chatplayer("<p,neutral>Riiiiight...");
+~afr_balnea("<p,neutral>So, anyway, I came upon this encampment of ogresses when I was out on my hunting trip.");
+~afr_balnea("<p,neutral>It may be a bit crude and primitive, but they've got an amazing thing going for them.");
+~chatplayer("<p,neutral>What's that?");
+~afr_balnea("<p,neutral>Have you seen those pools and springs around the place?");
+~chatplayer("<p,neutral>Yeah, they're pretty hard to miss.");
+~afr_balnea("<p,neutral>Well, they have some pretty amazing properties.");
+~chatplayer("<p,neutral>Like what?");
+~afr_balnea("<p,neutral>When you bathe in the waters, they have all manner of benefits to one's health and performance.");
+~chatplayer("<p,neutral>Oh, I see!");
+~chatplayer("<p,neutral>Or rather, I don't see. What's this have to do with me?");
+~afr_balnea("<p,neutral>Don't you get it? I'm offering you a chance to get in on the ground floor of what's sure to be the biggest new marketing opportunity this side of the River Lum!");
+~afr_balnea("<p,neutral>This place has the potential to be the ultimate holiday destination - a spa where everyone can come to relax, get away from it all and take to the waters!");
+~chatplayer("<p,neutral>But...have you looked around? There's nothing here but a lot of nasty bugs and surly ogres.");
+~afr_balnea("<p,neutral>Oh, that's nothing some good project management can't fix. With a little imagineering and some nose-to-the-grindstone developmentation, I'm convinced we can transform this place into the most luxurious of resorts.");
+~afr_balnea("<p,neutral>Now, I'm an expert at supervisory administration, but these ogres require more hands-on training than I'd initially time-costed.");
+~afr_balnea("<p,neutral>I'm up to my ears in customer relations training and, well, it's HARD to teach those bankers that it's bad form to club a client over the head and take their stuff.");
+~chatplayer("<p,neutral>I can see how that might be problematic.");
+~afr_balnea("<p,neutral>What I really need is someone at the frontline. Someone who can interface between me and the ogres who have signed on to help out in this enterprize.");
+~chatplayer("<p,neutral>So, the ogres are helping you out, are they?");
+~afr_balnea("<p,neutral>But of course. These ladies like 'shiny pretties' just as much as the next.");
+~afr_balnea("<p,neutral>Yeah, that about sums it up.");
+@afr_balnea_offer;
+
+[label,afr_balnea_offer]
+def_int $option = ~p_choice4("Well, why not? I've nothing better to do.", 1, "What's in this for me, then?", 2, "I'd rather fill my bank with cabbages.", 3, "Shame on you!", 4);
+if ($option = 4) {
+    ~chatplayer("<p,neutral>Shame on you! Don't you feel bad about exploiting these ogres for your own financial gain?");
+    @afr_balnea_offer;
+}
+if ($option ! 1) {
+    @afr_balnea_offer;
+}
+~chatplayer("<p,neutral>Well, why not? I've nothing better to do.");
+~afr_balnea("<p,neutral>Excellent! Glad to have you on board. Feel free to use the bank if you think it would pool your resources more effectively. I can't guarantee good customer service, but they won't lose your things.");
+%afr_quest = ^afr_agreed;
+~send_quest_progress(^questlist_a_first_resort, %afr_quest, ^afr_complete_stage);
+~chatplayer("<p,neutral>Okay, so now we have all the chit-chat over with, what needs to be done first?");
+~afr_balnea("<p,neutral>I'm so glad you asked! Our first target is to establish the catering facilities.");
+~chatplayer("<p,neutral>Catering? Please tell me you're not going to teach ogres how to bake crunchies, or something.");
+~afr_balnea("<p,neutral>No, no. I'm afraid our concessionary services will be a bit more...basic.");
+~chatplayer("<p,neutral>What are you planning, then? A nice little tavern like your father's - a friendly atmosphere, good beer and maybe some food on the side?");
+~afr_balnea("<p,neutral>A little simpler than that, I'm afraid.");
+~chatplayer("<p,neutral>Ogre cocktails with pool-side service?");
+~afr_balnea("<p,neutral>Um, not quite that either.");
+~chatplayer("<p,neutral>A little restaurant offering light bites and refreshments?");
+~afr_balnea("<p,neutral>Uh, no.");
+~chatplayer("<p,neutral>What do you have in mind, then?");
+~afr_balnea("<p,neutral>Actually, I'll feel like we're doing well if we can get our chef outfitted with a spit and cooking fire.");
+~chatplayer("<p,neutral>Ah, right. And you think this will go over well, do you?");
+~afr_balnea("<p,neutral>I'm hoping the rustic charm will compensate for the risk of food poisoning.");
+~chatplayer("<p,neutral>Oh, it's sounding better and better.");
+~afr_balnea("<p,neutral>So, can you go talk to Chargurr and see if you can set her up with the basics? I don't think much progress has been made on that front.");
+@afr_balnea_sure;
+
+[label,afr_balnea_sure]
+if (~p_choice2("Sure thing.", 1, "Actually, I'm not sure I want to be involved with this anymore.", 2) ! 1) {
+    @afr_balnea_sure;
+}
+~chatplayer("<p,neutral>Sure thing.");
+~afr_balnea("<p,neutral>Thank you so much, <displayname>, and good luck; the ball's now in your court. I'm sure, with a little proactivity, you'll effect a big-win solution.");
+~chatplayer("<p,neutral>Yeah, sure. Here's hoping this Chargurr is a better conversationalist than some around here.");
+~afr_balnea("<p,neutral>Sorry, I missed that...");
+~chatplayer("<p,neutral>Oh, nothing.");
+
+[proc,afr_balnea](string $line)
+if (npc_finduid(npc_uid) = true) {
+    npc_facesquare(coord);
+}
+~chatnpc_specific("Balnea", afr_balnea_final_graphics, $line);

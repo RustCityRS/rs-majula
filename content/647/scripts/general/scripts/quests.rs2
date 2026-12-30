@@ -414,6 +414,9 @@ if (%vkq3_quest = ^vkq3_complete) {
 if (%zogre = ^zogre_complete) {
     $questpoints = add($questpoints, ^zogre_questpoints);
 }
+if (%afr_quest = ^afr_complete_stage) {
+    $questpoints = add($questpoints, ^a_first_resort_questpoints);
+}
 if (%mah4_main = ^senntisten_complete) {
     $questpoints = add($questpoints, ^senntisten_questpoints);
 }

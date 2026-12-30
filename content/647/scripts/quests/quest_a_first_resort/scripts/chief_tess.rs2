@@ -1,0 +1,81 @@
+// Chief Tess. Dialogue: youtube H5bwrsnotqU (2009-02-09) @123-171. The replies to the options that
+// recording never picks are not sourced: they leave the menu as it was.
+[opnpc1,afr_ogress_chief]
+if (%afr_quest >= ^afr_started) {
+    ~chatnpc("<p,neutral>Hello, again, human. What you want now?");
+    return;
+}
+if (%zogre ! ^zogre_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello, there.");
+~chatnpc("<p,neutral>What you want, skinny creature? We not open yet.");
+~chatplayer("<p,quiz>Not open?");
+~chatnpc("<p,neutral>Nope, not open until dat other human say we ready.");
+~chatplayer("<p,quiz>Other human?");
+~chatnpc("<p,neutral>Yeah, de bossy one in de bank. She say there is lot to do before we can open, so we not open.");
+~chatnpc("<p,quiz>Which bring me back to question: what you want, human?");
+@afr_tess_what;
+
+[label,afr_tess_what]
+def_int $option = ~p_choice5("What exactly is going on around here?", 1, "Where exactly am I?", 2, "Who are you and what's that thing on your head?", 3, "Do you know there's a larupia loose in this hut?", 4, "Bye!", 5);
+switch_int ($option) {
+    case 1 : @afr_tess_going_on;
+    case 5 : ~chatplayer("<p,neutral>Bye!");
+    case default : @afr_tess_what;
+}
+
+[label,afr_tess_going_on]
+~chatplayer("<p,quiz>What exactly is going on around here?");
+~chatnpc("<p,neutral>Well, it long story. See, dis lady human come to Oo'glog. She look around village a little, got very excited, then start talking at me very fast. Started asking for many things.");
+~chatplayer("<p,quiz>What did she want?");
+~chatnpc("<p,neutral>Dat woman, she very confusing, very bossy. Says lots but make no sense. Hard to understand. All I know is I agree to help her in thing she call 'business venture'.");
+~chatplayer("<p,quiz>You what?");
+~chatnpc("<p,neutral>I know, I know. It such a mess - cause so much trouble, me not know what to do. I not even know what a 'business venture' looks like.");
+@afr_tess_venture;
+
+[label,afr_tess_venture]
+def_int $option = ~p_choice5("So, about this 'business venture'...", 1, "Where exactly am I?", 2, "Who are you and what's that thing on your head?", 3, "Do you know there's a larupia loose in this hut?", 4, "Bye!", 5);
+switch_int ($option) {
+    case 1 : @afr_tess_plan;
+    case 5 : ~chatplayer("<p,neutral>Bye!");
+    case default : @afr_tess_venture;
+}
+
+[label,afr_tess_plan]
+~chatplayer("<p,neutral>So, about this 'business venture' - let me get this straight.");
+~chatplayer("<p,quiz>Some woman shows up out of nowhere, talks to you for a while and you agree to help her with some random plan of hers, without having any idea what she's talking about?");
+~chatnpc("<p,neutral>Uh, when you put it dat way, it sound less good.");
+~chatnpc("<p,neutral>But de lady say dat many creatures give us lots of shiny pretties to sit in de pools and mud of Oo'glog! She go on about dis 'business plan' thing - she say it guarantee shiny pretties for everyone if we help her.");
+~chatplayer("<p,quiz>And you...believed this, did you?");
+~chatnpc("<p,neutral>Well, it sound good at de time... She talk very fast and sound very sure about de shiny pretties.");
+~chatnpc("<p,neutral>Besides, me had to agree - it was only way to make her stop talking.");
+~chatplayer("<p,quiz>So, when are you going to get these shiny pretties, then?");
+~chatnpc("<p,neutral>That just the problem. Human lady say much stuffs need be done before everything is ready for customer. We try to help, but, thing is, we no can understand what she wants.");
+~chatnpc("<p,neutral>We still have to listen to her nonsense talking, and there be no shiny pretties yet for anybody.");
+@afr_tess_offer;
+
+[label,afr_tess_offer]
+def_int $option = ~p_choice5("Can I help at all?", 1, "Where exactly am I?", 2, "Who are you and what's that thing on your head?", 3, "Do you know there's a larupia loose in this hut?", 4, "Bye!", 5);
+switch_int ($option) {
+    case 1 : @afr_tess_help;
+    case 5 : ~chatplayer("<p,neutral>Bye!");
+    case default : @afr_tess_offer;
+}
+
+[label,afr_tess_help]
+~chatplayer("<p,quiz>Can I help at all?");
+~chatnpc("<p,neutral>Dat so very nice of you, skinny creature. Can you go talk to bossy lady at de bank - see what she want? Maybe human have better chance than ogre of understanding her.");
+~chatplayer("<p,happy>I'd be happy to.");
+%afr_quest = ^afr_started;
+~send_quest_progress(^questlist_a_first_resort, %afr_quest, ^afr_complete_stage);
+@afr_tess_after;
+
+[label,afr_tess_after]
+def_int $option = ~p_choice5("Where exactly is this bossy lady?", 1, "Where exactly am I?", 2, "Who are you and what's that thing on your head?", 3, "Do you know there's a larupia loose in this hut?", 4, "Bye!", 5);
+if ($option = 5) {
+    ~chatplayer("<p,neutral>Bye!");
+    return;
+}
+@afr_tess_after;

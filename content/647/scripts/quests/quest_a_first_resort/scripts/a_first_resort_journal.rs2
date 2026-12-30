@@ -1,0 +1,37 @@
+// As a First Resort...'s journal. The not-started page is youtube H5bwrsnotqU (2009-02-09) @0-30;
+// the started journal's own text is not sourced, so it shows that page with the start struck.
+[label,questlist_a_first_resort]
+def_string $text;
+
+if (%afr_quest >= ^afr_complete_stage) {
+    $text = "@red@QUEST COMPLETE!";
+} else {
+    if (%afr_quest = ^afr_not_started) {
+        $text = "@dbl@I can start this quest by speaking to @dre@Chief Tess@dbl@, the chief|@dbl@of @dre@Oo'glog@dbl@, the ogress encampment south of the @dre@Feldip|@dre@Hills@dbl@.||@dbl@To start this quest, I need to complete:|";
+    } else {
+        $text = "@str@I can start this quest by speaking to Chief Tess, the chief|@str@of Oo'glog, the ogress encampment south of the Feldip|@str@Hills.||@dbl@To start this quest, I need to complete:|";
+    }
+    if (%zogre = ^zogre_complete) {
+        $text = append($text, "@str@Zogre Flesh Eaters");
+    } else {
+        $text = append($text, "@dre@Zogre Flesh Eaters");
+    }
+    $text = append($text, "||@dbl@To complete this quest I need:|");
+    if (stat_base(hunter) >= 48) {
+        $text = append($text, "@str@Level 48 Hunter|");
+    } else {
+        $text = append($text, "@dre@Level 48 Hunter|");
+    }
+    if (stat_base(firemaking) >= 51) {
+        $text = append($text, "@str@Level 51 Firemaking|");
+    } else {
+        $text = append($text, "@dre@Level 51 Firemaking|");
+    }
+    if (stat_base(woodcutting) >= 58) {
+        $text = append($text, "@str@Level 58 Woodcutting");
+    } else {
+        $text = append($text, "@dre@Level 58 Woodcutting");
+    }
+}
+
+~quest_journal("As a First Resort...", $text);

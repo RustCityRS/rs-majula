@@ -1,0 +1,50 @@
+// Oo'glog's bank opens once Balnea has said so (youtube H5bwrsnotqU @201: "Feel free to use the
+// bank"). What it answered before that is not sourced: the default message stands in.
+[oploc1,afr_bankbooth]
+if (%afr_quest < ^afr_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@openbank;
+
+[oploc2,afr_bankbooth]
+if (%afr_quest < ^afr_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@openbank;
+
+[oploc3,afr_bankbooth]
+if (%afr_quest < ^afr_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@stockcollect_open;
+
+// The ogresses serve across the counter.
+[apnpc3,afr_ogress_banker1] @afr_banker_bank;
+[apnpc3,afr_ogress_banker2] @afr_banker_bank;
+[apnpc4,afr_ogress_banker1] @afr_banker_collect;
+[apnpc4,afr_ogress_banker2] @afr_banker_collect;
+
+[label,afr_banker_bank]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (%afr_quest < ^afr_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@openbank;
+
+[label,afr_banker_collect]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+if (%afr_quest < ^afr_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@stockcollect_open;
