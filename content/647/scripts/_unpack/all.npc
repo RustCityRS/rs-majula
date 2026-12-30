@@ -4360,7 +4360,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 name=Hill Giant
 model1=model_17463
@@ -41132,11 +41132,11 @@ op1=Talk-to
 op2=Attack
 vislevel=4
 hitpoints=70
-// 2011 wiki (Gardener, mirror revid 533836, 2011-05-20): max hit 10 (approx). STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=3
-strength=3
-defence=3
-param=strengthbonus,-37
+// 2011 wiki (Gardener, mirror revid 533836, 2011-05-20): max hit 10 (approx). Lost City 291 (_unpack/274/all.npc, falador_gardener): levels, bonuses. STAND-IN: the set is that of 2004's level 3; it does not give 4.
+attack=2
+strength=1
+defence=5
+param=strengthbonus,-32
 param=damagetype,^stab_style
 recol1s=14724
 recol1d=12580
@@ -52114,7 +52114,7 @@ cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
 wanderrange=5
 respawnrate=100
-// Lost City: 1200 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 1200 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=1200
 attack=120
 strength=80
@@ -52156,7 +52156,7 @@ cursorattack=cursor_attack
 desc=Brrrrr...he must be cold!
 wanderrange=5
 respawnrate=100
-// Lost City: 800 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 800 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=800
 attack=80
 strength=120
@@ -53398,12 +53398,17 @@ roughbounding=1
 op2=Attack
 vislevel=96
 hitpoints=900
-// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=84
-strength=80
-defence=82
-magic=82
-param=strengthbonus,18
+// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6, aggressive. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_abberant_spectre_1): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base). STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=1
+strength=1
+defence=90
+magic=105
+param=strengthbonus,666
+param=damagetype,^magic_style
+param=rangedefence,15
+param=crushdefence,20
+param=slashdefence,20
+param=stabdefence,20
 huntmode=cowardly
 huntrange=2
 recolhsl1s=3369
@@ -54376,12 +54381,13 @@ size=1
 op2=Attack
 vislevel=66
 hitpoints=600
-// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=57
-strength=57
-defence=57
-magic=57
-param=strengthbonus,18
+// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_infernal_mage_1): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base).
+attack=1
+strength=1
+defence=60
+magic=75
+param=strengthbonus,474
+param=damagetype,^magic_style
 name=Infernal Mage
 model1=model_34392
 unknown119=3
@@ -54395,12 +54401,13 @@ size=1
 op2=Attack
 vislevel=66
 hitpoints=600
-// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=57
-strength=57
-defence=57
-magic=57
-param=strengthbonus,18
+// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_infernal_mage_2): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base).
+attack=1
+strength=1
+defence=60
+magic=75
+param=strengthbonus,474
+param=damagetype,^magic_style
 name=Infernal Mage
 model1=model_34394
 unknown119=3
@@ -54413,12 +54420,13 @@ size=1
 op2=Attack
 vislevel=66
 hitpoints=600
-// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=57
-strength=57
-defence=57
-magic=57
-param=strengthbonus,18
+// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_infernal_mage_3): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base).
+attack=1
+strength=1
+defence=60
+magic=75
+param=strengthbonus,474
+param=damagetype,^magic_style
 name=Infernal Mage
 model1=model_34390
 unknown119=3
@@ -54431,12 +54439,13 @@ size=1
 op2=Attack
 vislevel=66
 hitpoints=600
-// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=57
-strength=57
-defence=57
-magic=57
-param=strengthbonus,18
+// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_infernal_mage_4): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base).
+attack=1
+strength=1
+defence=60
+magic=75
+param=strengthbonus,474
+param=damagetype,^magic_style
 name=Infernal Mage
 model1=model_34393
 unknown119=3
@@ -54449,12 +54458,13 @@ size=1
 op2=Attack
 vislevel=66
 hitpoints=600
-// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=57
-strength=57
-defence=57
-magic=57
-param=strengthbonus,18
+// 2011 wiki (Infernal Mage, mirror revid 537896, 2011-05-22): max hit 89, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_infernal_mage_5): levels, bonuses. The Magic attack is in skill_slayer/scripts (fix/647-slayer-lostcity-base).
+attack=1
+strength=1
+defence=60
+magic=75
+param=strengthbonus,474
+param=damagetype,^magic_style
 name=Infernal Mage
 model1=model_34391
 unknown119=3
@@ -61886,9 +61896,9 @@ resizeh=128
 resizev=128
 op2=Attack
 vislevel=123
-// Lost City: 800 life points, which give combat level 123. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 800 life points, which give combat level 123. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=800
-// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee2): levels, bonuses.
+// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250 (approx), aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee2): levels, bonuses.
 attack=120
 strength=120
 defence=100
@@ -61958,9 +61968,9 @@ resizeh=134
 resizev=134
 op2=Attack
 vislevel=121
-// Lost City: 800 life points, which give combat level 121. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 800 life points, which give combat level 121. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=800
-// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee4): levels, bonuses.
+// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250 (approx), aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee4): levels, bonuses.
 attack=100
 strength=120
 defence=120
@@ -61994,7 +62004,7 @@ resizeh=138
 resizev=138
 op2=Attack
 vislevel=120
-// Lost City: 1200 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 1200 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=1200
 // 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250 (approx), aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee5): levels, bonuses.
 attack=120
@@ -62030,7 +62040,7 @@ resizeh=125
 resizev=125
 op2=Attack
 vislevel=120
-// Lost City: 800 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 800 life points, which give combat level 120. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=800
 // 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250 (approx), aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee6): levels, bonuses.
 attack=80
@@ -62065,9 +62075,9 @@ resizeh=134
 resizev=134
 op2=Attack
 vislevel=121
-// Lost City: 800 life points, which give combat level 121. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; it says the level 124s have fewer; no second dated source.
+// Lost City: 800 life points, which give combat level 121. 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): 1000; no second dated source.
 hitpoints=800
-// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee7): levels, bonuses.
+// 2011 wiki (Ice troll, mirror revid 537673, 2011-05-14): max hit 250 (approx), aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee7): levels, bonuses.
 attack=100
 strength=120
 defence=120
@@ -72473,7 +72483,7 @@ size=1
 op2=Attack
 vislevel=90
 hitpoints=1050
-// 2011 wiki (Elf warrior, mirror revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses.
+// 2011 wiki (Elf warrior, mirror revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=10
 strength=80
 defence=10
@@ -72513,7 +72523,7 @@ size=1
 op2=Attack
 vislevel=90
 hitpoints=1050
-// 2011 wiki (Elf warrior, mirror revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses.
+// 2011 wiki (Elf warrior, mirror revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=10
 strength=80
 defence=10
@@ -118549,7 +118559,7 @@ size=2
 op2=Attack
 vislevel=70
 hitpoints=450
-// 2011 wiki (Jungle horror, mirror revid 538988, 2011-05-20): max hit 84, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Jungle horror, mirror revid 538988, 2011-05-20): max hit 84, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs). GAP: the page has it "spot a player from quite a large distance", without a number.
 attack=66
 strength=66
 defence=66
@@ -127182,7 +127192,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 name=Hill Giant
 model1=model_17462
@@ -127214,7 +127224,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 recol1s=26221
 recol1d=26222
@@ -127252,7 +127262,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 recol1s=26221
 recol1d=21960
@@ -127296,7 +127306,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 recol1s=23084
 recol1d=11525
@@ -127334,7 +127344,7 @@ param=strengthbonus,25
 param=attackbonus,18
 param=damagetype,^crush_style
 param=attackrate,6
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 recol1s=26221
 recol1d=21960
@@ -138473,7 +138483,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138492,7 +138502,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138566,7 +138576,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138585,7 +138595,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138629,7 +138639,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138648,7 +138658,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138681,7 +138691,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138700,7 +138710,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138738,7 +138748,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138757,7 +138767,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138791,7 +138801,7 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -138810,7 +138820,7 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+// 2011 wiki (Ogre shaman, mirror revid 545855, 2011-05-18): max hit 300 (approx). Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=99
 strength=99
 defence=99
@@ -148363,7 +148373,7 @@ attack=70
 strength=68
 defence=69
 param=strengthbonus,79
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 name=Ice troll male
 model1=model_64512
@@ -148396,7 +148406,7 @@ strength=68
 defence=69
 ranged=69
 param=strengthbonus,79
-huntmode=cowardly
+huntmode=cowardly_but_peaceful_place
 huntrange=2
 name=Ice troll female
 model1=model_64511
@@ -158952,8 +158962,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man1): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -158991,8 +159001,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man2): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -159025,8 +159035,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man3): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -159189,8 +159199,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman1): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -159229,8 +159239,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman2): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -159269,8 +159279,8 @@ bas=bas_190
 size=1
 op2=Attack
 vislevel=88
-// Lost City: 1000 life points, which give combat level 88. 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900; no second dated source.
-hitpoints=1000
+// 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): 900 life points, and 90 Slayer experience. Lost City has 1000.
+hitpoints=900
 // 2011 wiki (Werewolf, mirror revid 561083, 2011-05-20): max hit 89 (approx), speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman3): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
 attack=70
 strength=70
@@ -197505,7 +197515,7 @@ ambient=30
 op2=Attack
 vislevel=96
 hitpoints=900
-// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs). GAP: they fight in melee; when they cast, they take the levels of slayer_abberant_spectre_1 (Lost City).
 attack=84
 strength=80
 defence=82
@@ -197540,7 +197550,7 @@ resizev=120
 op2=Attack
 vislevel=96
 hitpoints=900
-// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs). GAP: they fight in melee; when they cast, they take the levels of slayer_abberant_spectre_1 (Lost City).
 attack=84
 strength=80
 defence=82
@@ -197575,7 +197585,7 @@ resizev=110
 op2=Attack
 vislevel=96
 hitpoints=900
-// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs). GAP: they fight in melee; when they cast, they take the levels of slayer_abberant_spectre_1 (Lost City).
 attack=84
 strength=80
 defence=82
@@ -197610,7 +197620,7 @@ resizev=115
 op2=Attack
 vislevel=96
 hitpoints=900
-// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Aberrant spectre, mirror revid 517346, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs). GAP: they fight in melee; when they cast, they take the levels of slayer_abberant_spectre_1 (Lost City).
 attack=84
 strength=80
 defence=82
@@ -207305,7 +207315,7 @@ vislevel=0
 // STAND-IN: life points: its form Lucien has 170 in our content
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=170
-// Lost City 291 (quests/quest_ikov/configs/quest_ikov.npc, ikov_lucien2): levels, bonuses.
+// Lost City 291 (quests/quest_ikov/configs/quest_ikov.npc, ikov_lucien2): levels, bonuses. STAND-IN: the set does not give the 2011 combat level with these life points.
 attack=12
 strength=11
 defence=10
@@ -216782,7 +216792,7 @@ op2=Attack
 vislevel=7
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=120
-// Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
+// 2011 wiki (Dark wizard, mirror revid 527776, 2011-05-17): hits up to 20 with spells. GAP: these four have no spell attack yet and hit less, in melee. Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
 attack=5
 strength=2
 defence=5
@@ -216822,7 +216832,7 @@ op2=Attack
 vislevel=7
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=120
-// Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
+// 2011 wiki (Dark wizard, mirror revid 527776, 2011-05-17): hits up to 20 with spells. GAP: these four have no spell attack yet and hit less, in melee. Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
 attack=5
 strength=2
 defence=5
@@ -216861,7 +216871,7 @@ op2=Attack
 vislevel=20
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=240
-// Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
+// 2011 wiki (Dark wizard, mirror revid 527776, 2011-05-17): hits up to 60 with spells. GAP: these four have no spell attack yet and hit less, in melee. Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
 attack=17
 strength=17
 defence=14
@@ -216901,7 +216911,7 @@ op2=Attack
 vislevel=20
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=240
-// Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
+// 2011 wiki (Dark wizard, mirror revid 527776, 2011-05-17): hits up to 60 with spells. GAP: these four have no spell attack yet and hit less, in melee. Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
 attack=17
 strength=17
 defence=14

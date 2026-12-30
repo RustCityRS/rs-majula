@@ -53,6 +53,26 @@ use std::path::Path;
 
 const KNOWN: &str = "tests/npc_combat_stats_647.known.tsv";
 const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
+const COLUMNS: [&str; 18] = [
+    "npc",
+    "life",
+    "attack",
+    "strength",
+    "defence",
+    "hit",
+    "ticks",
+    "first",
+    "ranged",
+    "magic",
+    "attackbonus",
+    "stabdefence",
+    "slashdefence",
+    "crushdefence",
+    "magicdefence",
+    "rangedefence",
+    "type",
+    "sources",
+];
 const PARAMS: [&str; 11] = [
     "damagetype",
     "attackbonus",
@@ -146,9 +166,9 @@ fn attackable_npcs_in_the_world_can_fight() {
 }
 
 /// A value of an npc's `param=<name>,<value>`.
-fn param(npcs: &Sections, npc: &str, name: &str) -> Option<i32> {
+fn param<'a>(npcs: &'a Sections, npc: &str, name: &str) -> Option<&'a str> {
     let mut params = npcs[npc].iter().filter(|(k, _)| k == "param");
-    params.find_map(|(_, v)| v.strip_prefix(name)?.strip_prefix(',')?.parse().ok())
+    params.find_map(|(_, v)| v.strip_prefix(name)?.strip_prefix(','))
 }
 
 /// `npc_melee_maxhit`: the level plus 9 times the bonus plus 64, plus 320, over 64.
@@ -156,10 +176,34 @@ fn max_hit(strength: i32, bonus: i32) -> i32 {
     ((strength + 9) * (bonus + 64) + 320) / 64
 }
 
-/// Every number a source gives, against `all.npc`. The table is made from the 2011 wiki's pages and
-/// Lost City's configs, not from `all.npc`; `-` is a value without a source. Lost City's levels stay
-/// as they are, so from strength 56, where one bonus is more than one life point, the max hit may
-/// be 1 off.
+/// The value `all.npc` gives an npc for a column of the table.
+fn ours(npcs: &Sections, npc: &str, column: &str) -> String {
+    let level = |key: &str| value(npcs, npc, key).unwrap_or("1").to_string();
+    let bonus = |name: &str| param(npcs, npc, name).unwrap_or("0").to_string();
+    match column {
+        "life" => level("hitpoints"),
+        "attack" | "strength" | "defence" | "ranged" | "magic" => level(column),
+        "hit" => {
+            let strength = level("strength").parse().unwrap();
+            max_hit(strength, bonus("strengthbonus").parse().unwrap()).to_string()
+        }
+        "ticks" => param(npcs, npc, "attackrate").unwrap_or("4").to_string(),
+        "first" => match value(npcs, npc, "huntmode") {
+            Some(_) => "yes".to_string(),
+            None => "no".to_string(),
+        },
+        "type" => {
+            let style = param(npcs, npc, "damagetype").unwrap_or("^crush_style");
+            style.replace('^', "").replace("_style", "")
+        }
+        _ => bonus(column),
+    }
+}
+
+/// Every value a source gives, against `all.npc`. The table is made from the 2011 wiki's pages and
+/// Lost City's configs, not from `all.npc`; `-` is a value without a source. `first` is whether it
+/// attacks first, `type` its damage type. Lost City's levels stay as they are, so from strength 56,
+/// where one bonus is more than one life point, the max hit may be 1 off.
 #[test]
 fn combat_values_are_those_of_their_sources() {
     let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
@@ -167,54 +211,32 @@ fn combat_values_are_those_of_their_sources() {
     let table = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(SOURCES)).unwrap();
     let mut rows = table.lines();
     let columns: Vec<&str> = rows.next().unwrap().split('\t').collect();
-    assert_eq!(
-        columns,
-        [
-            "npc", "life", "attack", "strength", "defence", "hit", "ticks", "first", "sources"
-        ]
-    );
+    assert_eq!(columns, COLUMNS);
     let (mut faults, mut checked) = (Vec::new(), 0);
     for row in rows {
         let cells: Vec<&str> = row.split('\t').collect();
         assert_eq!(cells.len(), columns.len(), "{SOURCES}: {row:?}");
-        let npc = cells[0];
+        let (npc, sources) = (cells[0], cells[cells.len() - 1]);
         if !npcs.contains_key(npc) {
             faults.push(format!("{npc}: no such npc"));
             continue;
         }
-        let level = |key: &str| value(&npcs, npc, key).map_or(1, |v| v.parse().unwrap());
-        let strength = level("strength");
-        let ours = [
-            level("hitpoints"),
-            level("attack"),
-            strength,
-            level("defence"),
-            max_hit(strength, param(&npcs, npc, "strengthbonus").unwrap_or(0)),
-            param(&npcs, npc, "attackrate").unwrap_or(4),
-        ];
-        for (i, ours) in ours.into_iter().enumerate() {
-            if cells[i + 1] == "-" {
+        for (column, want) in columns.iter().zip(&cells).skip(1) {
+            if *column == "sources" || *want == "-" {
                 continue;
             }
             checked += 1;
-            let want: i32 = cells[i + 1].parse().unwrap();
-            let slack = i32::from(columns[i + 1] == "hit" && cells[3] != "-" && strength > 55);
-            if (ours - want).abs() > slack {
-                faults.push(format!(
-                    "{npc}: {} is {ours}, {} has {want}",
-                    columns[i + 1],
-                    cells[8]
-                ));
-            }
-        }
-        if cells[7] == "yes" {
-            checked += 1;
-            if value(&npcs, npc, "huntmode").is_none() {
-                faults.push(format!("{npc}: does not attack first; {}", cells[8]));
+            let ours = ours(&npcs, npc, column);
+            // cells[3]: Lost City's strength.
+            let near = *column == "hit"
+                && cells[3].parse().is_ok_and(|strength: i32| strength > 55)
+                && (ours.parse::<i32>().unwrap() - want.parse::<i32>().unwrap()).abs() <= 1;
+            if ours != *want && !near {
+                faults.push(format!("{npc}: {column} is {ours}, not {want} ({sources})"));
             }
         }
     }
-    assert!(checked > 2300, "only {checked} values checked");
+    assert!(checked > 3800, "only {checked} values checked");
     assert!(
         faults.is_empty(),
         "{} values differ from their source:\n  {}",

@@ -14,6 +14,8 @@
 #![cfg(since_530)]
 
 use rs_engine::Engine;
+#[cfg(all(since_647, before_742))]
+use rs_engine::harness::HarnessClient;
 use rs_entity::InteractionTarget;
 use rs_pack::types::NpcMode;
 use rs_protocol::network::game::client_prot::ClientProt;
@@ -241,36 +243,87 @@ fn a_duckling_hunts_its_duck() {
     });
 }
 
+/// Whether npc `nid` turns on the player within `ticks`, the player standing against it.
+#[cfg(all(since_647, before_742))]
+fn turns_on(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: usize) -> bool {
+    let id = engine.get_npc(nid).unwrap().npc.uid.id();
+    let size = engine.cache.npcs.get_by_id(id).unwrap().size.max(1) as i32;
+    for tick in 0..ticks {
+        if tick % 5 == 0 {
+            stand_against(engine, client.pid, nid, size);
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        engine.tick();
+        let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+        if matches!(target, Some(InteractionTarget::Player { pid }) if pid == client.pid) {
+            return true;
+        }
+    }
+    false
+}
+
 /// 2011 wiki (Hill giant, 2011-05-22): aggressive, "but not in Edgeville dungeon resource dungeon";
-/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels". The zombies of
-/// Zemouregal's fort leave who talks to Arrav alone.
+/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels". Also after a fight
+/// the player walked away from: an npc that loses its target hunts by its config again.
 #[cfg(all(since_647, before_742))]
 #[test]
-fn some_monsters_are_peaceful_in_one_place() {
+fn some_monsters_are_peaceful_in_one_place_and_stay_so_after_a_fight() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        engine.harness_reset();
-        engine.tick();
-        for (names, peaceful) in [
-            (&["giant", "hill_giant_4689"][..], (17, 71)),
-            (&["fris_trollm", "fris_trollf"], (49, 85)),
-            (&["armoured_zombie_8159"], (29, 87)),
+        for (name, square) in [
+            ("giant", (17, 71)),
+            ("hill_giant_4689", (17, 71)),
+            ("fris_trollm", (49, 85)),
+            ("fris_trollf", (49, 85)),
         ] {
-            for name in names {
-                let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
-                let (mut calm, mut fierce) = (0, 0);
-                for active in engine.npc_list.npcs.iter().flatten() {
-                    let npc = &active.npc;
-                    if npc.uid.id() != id {
-                        continue;
-                    }
-                    let at = npc.pathing.coord;
-                    let inside = (at.x() >> 6, at.z() >> 6) == peaceful;
-                    assert_eq!(npc.hunt_mode.is_none(), inside, "{name} at {at:?}");
-                    *(if inside { &mut calm } else { &mut fierce }) += 1;
-                }
-                assert!(calm > 0 && fierce > 0, "{name}: {calm} calm, {fierce} not");
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("peaceful").expect("login");
+            for _ in 0..10 {
+                engine.tick();
             }
+            let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+            let find = |engine: &Engine, inside: bool| {
+                let mut npcs = engine.npc_list.npcs.iter().flatten();
+                let npc = npcs.find(|a| {
+                    let c = a.npc.pathing.coord;
+                    a.npc.active
+                        && a.npc.uid.id() == id
+                        && c.y() == 0
+                        && ((c.x() >> 6, c.z() >> 6) == square) == inside
+                });
+                npc.unwrap_or_else(|| panic!("{name}, inside: {inside}")).npc.uid.nid()
+            };
+            let nid = find(engine, true);
+            assert!(!turns_on(engine, &mut client, nid, 30), "{name}: attacks first");
+
+            client.op_npc(2, nid);
+            let mut fought = false;
+            for _ in 0..20 {
+                life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+                engine.tick();
+                let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+                fought |= matches!(target, Some(InteractionTarget::Player { .. }));
+            }
+            assert!(fought, "{name}: fights back");
+
+            engine.harness_telejump(client.pid, 3222, 0, 3218);
+            for _ in 0..20 {
+                engine.tick();
+            }
+            let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+            assert!(target.is_none(), "{name}: lets go of a player who left");
+            assert!(
+                !turns_on(engine, &mut client, nid, 30),
+                "{name}: attacks first after a fight"
+            );
+
+            engine.harness_telejump(client.pid, 3222, 0, 3218);
+            for _ in 0..20 {
+                engine.tick();
+            }
+            let elsewhere = find(engine, false);
+            assert!(turns_on(engine, &mut client, elsewhere, 60), "{name}: attacks elsewhere");
         }
     });
 }
