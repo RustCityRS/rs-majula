@@ -203,12 +203,12 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
         // 2011's ivy gives no logs (2011 wiki, Ivy); the message is
         // void-634's (Woodcutting.kt).
         mes("You successfully chop away some ivy.");
-        ~givexp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
+        ~givexp(woodcutting, ~woodcutting_lumberjack_xp(db_getfield($data, woodcutting_trees:productexp, 0)));
     } else if (~woodcutting_adze_burns($axe) = true) {
-        ~woodcutting_burn_log($product, db_getfield($data, woodcutting_trees:productexp, 0));
+        ~woodcutting_burn_log($product, ~woodcutting_lumberjack_xp(db_getfield($data, woodcutting_trees:productexp, 0)));
     } else {
         mes("You get some <lowercase(oc_name($product))>.");
-        ~givexp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
+        ~givexp(woodcutting, ~woodcutting_lumberjack_xp(db_getfield($data, woodcutting_trees:productexp, 0)));
         inv_add(inv, $product, 1);
         ~task_lumbridge_chopped($product, loc_type, loc_coord);
     }
@@ -225,6 +225,17 @@ if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
     }
 }
 p_oploc(3);
+
+// Lumberjack clothing adds to Woodcutting xp: top 0.8%, legs 0.6%, hat 0.4%, boots 0.2%, so 2.5%
+// for all four (2011 wiki, Lumberjack clothing, rev 541227, 2011-05-19; ivy counts too). $xp is in
+// tenths, and the share is cut to tenths.
+[proc,woodcutting_lumberjack_xp](int $xp)(int)
+def_int $permille = 0;
+if (inv_getobj(worn, ^wearpos_torso) = ramble_lumberjack_top) $permille = calc($permille + 8);
+if (inv_getobj(worn, ^wearpos_legs) = ramble_lumberjack_legs) $permille = calc($permille + 6);
+if (inv_getobj(worn, ^wearpos_hat) = ramble_lumberjack_hat) $permille = calc($permille + 4);
+if (inv_getobj(worn, ^wearpos_feet) = ramble_lumberjack_boots) $permille = calc($permille + 2);
+return(calc($xp + $xp * $permille / 1000));
 
 // The Inferno adze burns 3 logs in 10 as they are cut, from Firemaking 92; below it, the adze only
 // chops (2011 wiki, Inferno adze, rev 537911, Special effect and Trivia).
