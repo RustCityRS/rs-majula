@@ -36,7 +36,7 @@ if (%life_points < 1 | %life_points > $hp_max) {
 // buttons; 2011's song end and automatic unlocks start here instead.
 %currentsong = null;
 softtimer(music_end, 1);
-softtimer(firedup_burn, 10);
+settimer(firedup_burn, 10);
 ~music_unlock_automatic;
 ~thieving_stall_timers_login;
 ~motwl_relog_room;

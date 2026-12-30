@@ -396,8 +396,9 @@ if (inv_total(worn, firedup_ring) > 0) {
 ~givexp(firemaking, $xp);
 
 // The burn timers, running while logged in (STAND-IN: whether they run while logged out is
-// unsourced). The warning and emergency forms are not used: no source for when.
-[softtimer,firedup_burn]
+// unsourced). The warning and emergency forms are not used: no source for when. A normal timer:
+// a soft timer has no protected access, so it cannot write the beacon varps.
+[timer,firedup_burn]
 if (%firedup_quest < ^firedup_complete) {
     return;
 }

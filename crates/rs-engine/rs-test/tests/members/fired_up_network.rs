@@ -216,13 +216,29 @@ fn use_on(engine: &mut Engine, client: &mut HarnessClient, beacon: u32, slot: u1
 
 /// Twenty logs and the tinderbox, from beside the beacon.
 fn light(engine: &mut Engine, client: &mut HarnessClient, beacon: u32) {
-    let at = BEACONS[beacon as usize - 1];
-    let (x, z) = beside(at.0, 0, at.1);
-    engine.harness_telejump(client.pid, x, 0, z);
-    settle(engine, client, 3);
+    let (bx, bz) = BEACONS[beacon as usize - 1];
     give(engine, client, 1, "logs", 20);
-    use_on(engine, client, beacon, 1, "logs");
-    assert_eq!(state(engine, client, beacon), 1, "beacon {beacon} is laid");
+    // Each 3x3 beacon loc may only be used from some of its sides.
+    for (x, z) in [(bx + 1, bz - 1), (bx - 1, bz + 1), (bx + 1, bz + 3), (bx + 3, bz + 1)] {
+        if rsmod::is_flagged(x, z, 0, 0x100 | 0x200000) {
+            continue;
+        }
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, client, 3);
+        use_on(engine, client, beacon, 1, "logs");
+        if state(engine, client, beacon) == 1 {
+            break;
+        }
+    }
+    let here = engine.harness_player(client.pid).unwrap().pathing.coord;
+    assert_eq!(
+        state(engine, client, beacon),
+        1,
+        "beacon {beacon} is laid; at {}, {}; script errors {:?}",
+        here.x(),
+        here.z(),
+        engine.script_errors.take()
+    );
     use_on(engine, client, beacon, 0, "tinderbox");
     assert_eq!(state(engine, client, beacon), 2, "beacon {beacon} burns");
 }
