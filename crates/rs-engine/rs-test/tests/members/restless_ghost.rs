@@ -21,6 +21,7 @@ use rs_test::life;
 #[cfg(all(since_647, before_742))]
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 #[cfg(since_647)]
 use rs_test::talk::settexts;
 use rs_test::talk::{converse, talk_to};
@@ -478,6 +479,7 @@ fn the_warlock_leaves_bones() {
             p.stats.xp[skill] = 13_034_431;
         }
         life::set(p, 99 * life::SCALE);
+        world::ready_to_fight(&mut client);
         client.op_npc(2, nid);
         let mut last = None;
         for tick in 0..120 {

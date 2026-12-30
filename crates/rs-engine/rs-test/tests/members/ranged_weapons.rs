@@ -18,6 +18,10 @@ const QUIVER: u16 = 13;
 /// for. The quest is not in our content yet.
 const ROVING_ELVES: u16 = 402;
 const ROVING_ELVES_COMPLETE: i32 = 6;
+/// Forgiveness of a Chaos Dwarf, which the hand cannon needs (cache 786: obj ra3_arquebus
+/// param_743=160, read by the wear-requirement clientscript 930). `ra3_quest` is bits 0-15 of
+/// varp `ra3_base`, and clientscript 2157 calls the quest complete from 90.
+const FORGIVENESS_COMPLETE: i32 = 90;
 
 /// A missile leaving for an npc one square away: its spotanim and the client
 /// cycles it leaves and lands at.
@@ -50,6 +54,18 @@ fn shoots(
     anim: &'static str,
     flights: &'static [Flight],
 ) {
+    shoots_and_blocks(weapon, ammo, anim, flights, None);
+}
+
+/// `shoots`, and with `block` waits for the cow to hit back and wants that
+/// animation played.
+fn shoots_and_blocks(
+    weapon: &'static str,
+    ammo: Option<&'static str>,
+    anim: &'static str,
+    flights: &'static [Flight],
+    block: Option<&'static str>,
+) {
     runner::on_loaded_world(crate::MEMBERS, move |engine| {
         engine.harness_reset();
         let mut client = engine.harness_login_returning("archer").expect("login");
@@ -64,6 +80,7 @@ fn shoots(
         };
         let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let ra3 = engine.cache.varps.get_by_debugname("ra3_base").unwrap().id;
         let player = engine.harness_player_mut(client.pid).unwrap();
         for stat in 0..player.stats.base_levels.len() {
             player.stats.base_levels[stat] = 99;
@@ -72,10 +89,13 @@ fn shoots(
         player
             .vars
             .set(ROVING_ELVES, VarValue::Int(ROVING_ELVES_COMPLETE));
+        player
+            .vars
+            .set(ra3.g2(), VarValue::Int(FORGIVENESS_COMPLETE));
         for (slot, name) in [Some(weapon), ammo].into_iter().flatten().enumerate() {
             let held = id(engine, name);
             // ammunition and thrown weapons by the stack
-            let count = if slot == 1 || anim != XBOW && anim != "human_bow" {
+            let count = if slot == 1 || ![XBOW, KARIL, HAND_CANNON, "human_bow"].contains(&anim) {
                 100
             } else {
                 1
@@ -142,6 +162,20 @@ fn shoots(
             }
             forget_calls();
         }
+        if let Some(block) = block {
+            let block = engine.cache.seqs.get_by_debugname(block).unwrap().id;
+            let block = block.index().to_string();
+            for _ in 0..30 {
+                if anims.contains(&block) {
+                    break;
+                }
+                engine.tick();
+                client.packets();
+                anims.extend(calls_for("anim"));
+                forget_calls();
+            }
+            assert!(anims.contains(&block), "{weapon} block: {anims:?}");
+        }
         set_recording(false);
         if flights.is_empty() {
             assert_eq!(hits, 0, "{weapon} must not shoot {ammo:?}");
@@ -169,6 +203,11 @@ fn shoots(
 }
 
 const XBOW: &str = "xbows_human_fire_and_reload";
+/// Karil's crossbow has its own shot (https://www.youtube.com/watch?v=U-LbyCd1w6I&t=9s, 2011-08-10).
+const KARIL: &str = "seq_2075";
+/// So has the hand cannon, and its own block
+/// (https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s and t=153s, 2011-09-20).
+const HAND_CANNON: &str = "seq_12152";
 
 #[test]
 fn a_poisoned_dragon_dart_is_thrown() {
@@ -240,9 +279,59 @@ fn karils_crossbow_shoots_bolt_racks() {
     shoots(
         "barrows_karil_weapon",
         Some("barrows_karil_ammo"),
-        XBOW,
+        KARIL,
         &[(27, 41, 51)],
     );
+}
+
+/// The hand cannon fires its own ball (spotanim 2143, model 48589), not a
+/// crossbow bolt.
+#[test]
+fn the_hand_cannon_fires_its_own_shot() {
+    shoots_and_blocks(
+        "ra3_arquebus",
+        Some("ra3_arquebus_shot"),
+        HAND_CANNON,
+        &[(2143, 41, 51)],
+        Some("seq_12156"),
+    );
+}
+
+/// Without Forgiveness of a Chaos Dwarf it stays in the backpack, whatever the levels.
+#[test]
+fn the_hand_cannon_needs_forgiveness_of_a_chaos_dwarf() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning("archer").expect("login");
+        engine.tick();
+        let cannon = engine
+            .cache
+            .objs
+            .get_by_debugname("ra3_arquebus")
+            .unwrap()
+            .id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for stat in 0..player.stats.base_levels.len() {
+            player.stats.base_levels[stat] = 99;
+            player.stats.levels[stat] = 99;
+        }
+        player.invs.get_mut(&inv).unwrap().set(0, cannon, 1);
+        set_recording(true);
+        forget_calls();
+        client.if_button(2, BACKPACK, 0, cannon);
+        engine.tick();
+        let said = calls_for("mes");
+        set_recording(false);
+        let player = engine.harness_player(client.pid).unwrap();
+        assert!(!player.invs[&worn].has_at(RIGHTHAND, cannon));
+        assert!(
+            said.iter()
+                .any(|m| m.contains("You need to complete Forgiveness of a Chaos Dwarf first.")),
+            "said: {said:?}"
+        );
+    });
 }
 
 #[test]

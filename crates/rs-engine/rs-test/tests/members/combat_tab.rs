@@ -24,6 +24,8 @@ const RETALIATE: &str = "auto_retaliate";
 const COM_MODE: u16 = 43;
 const OPTION_NODEF: u16 = 172;
 const SA_ATTACK: u16 = 301;
+#[cfg(before_742)]
+const SA_ENERGY: u16 = 300;
 
 /// `IF_BUTTON1` on combat_side's component `name`, with no obj or slot.
 fn click(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
@@ -71,5 +73,43 @@ fn the_combat_tab_answers_its_buttons() {
         assert_eq!(varp(engine, &client, SA_ATTACK), 1, "the special bar arms");
         click(engine, &mut client, SPECIAL_BAR);
         assert_eq!(varp(engine, &client, SA_ATTACK), 0, "and disarms");
+    });
+}
+
+/// The staff of light's Power of Light goes off on the click: the whole bar, and its raise.
+#[cfg(before_742)]
+#[test]
+fn the_staff_of_lights_special_goes_off_on_the_bar() {
+    use rs_pack::cache::VarValue;
+    use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
+
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("lightbearer")
+            .expect("login");
+        engine.tick();
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let staff = engine
+            .cache
+            .objs
+            .get_by_debugname("staff_of_light")
+            .unwrap()
+            .id;
+        let raise = engine.cache.seqs.get_by_debugname("seq_12804").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        player.vars.set(SA_ENERGY, VarValue::Int(1000));
+        player.invs.get_mut(&worn).expect("worn").set(3, staff, 1);
+        set_recording(true);
+        forget_calls();
+        click(engine, &mut client, SPECIAL_BAR);
+        let played = calls_for("anim");
+        set_recording(false);
+        assert_eq!(varp(engine, &client, SA_ENERGY), 0, "the whole bar");
+        let raise = raise.index().to_string();
+        assert!(
+            played.contains(&raise),
+            "seq_12804 ({raise}) plays: {played:?}"
+        );
     });
 }

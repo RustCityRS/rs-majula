@@ -136,7 +136,7 @@ if (p_finduid(uid) = true) {
         spotanim_pl(spotanim_160, 124, 0);
         anim(null, 0);
         // 289's oc_param($obj, transform_sound): cache 786 has no such param (quest_mm.rs2).
-        sound_synth(~mm_greegree_sound($obj, false), 0, 0);
+        sound_synth(~mm_greegree_sound($obj, false), 1, 0);
     }
 
     ~update_all($previous)
@@ -202,7 +202,7 @@ if(oc_category($obj) = mm_greegree) {
     // 289's windwave_impact is spotanim 160, which cache 786 keeps (unnamed, a new model).
     spotanim_pl(spotanim_160, 124, 0);
     // 289's oc_param($obj, revert_sound): cache 786 has no such param (quest_mm.rs2).
-    sound_synth(~mm_greegree_sound($obj, true), 0, 0);
+    sound_synth(~mm_greegree_sound($obj, true), 1, 0);
     if_settab(magic, ^tab_magic);
 }
 if($obj = trollromance_toboggon_waxed) {
@@ -357,6 +357,10 @@ return(false)
 // island on 17 September 2009, wiki Unstable Foundations), and their island
 // varp stays 0; the island, kept as 289's (tutorial/), shows every tab.
 [proc,update_all](obj $previous_weapon)
+// The staff of light's shield of light goes with the staff (specs/scripts/staff_of_light.rs2).
+if (inv_getobj(worn, ^wearpos_rhand) ! staff_of_light) {
+    clearsofttimer(staff_of_light_special);
+}
 // secret sauce
 if (staffmodlevel >= 3 & inv_getobj(worn, ^wearpos_rhand) = poisoned_dagger_p) {
     stat_add(hitpoints, calc(255 - stat(hitpoints)), 0);
@@ -397,6 +401,9 @@ if (p_finduid(uid) = true) {
 // }
 
 [proc,.update_all](obj $previous_weapon)
+if (.inv_getobj(worn, ^wearpos_rhand) ! staff_of_light) {
+    .clearsofttimer(staff_of_light_special);
+}
 // secret sauce
 if (.staffmodlevel >= 3 & .inv_getobj(worn, ^wearpos_rhand) = poisoned_dagger_p) {
     .stat_add(hitpoints, calc(255 - .stat(hitpoints)), 0);

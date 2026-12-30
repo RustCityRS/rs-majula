@@ -2,8 +2,21 @@
 // Every line is the wiki's step list (2011); stages 2-5 and the items' silent steps are our own,
 // with no source (quest_ghosts_ahoy.constant).
 
+// ---- The ghosts' speech ----
+// Without a worn ghostspeak amulet "the player will only hear 'woooo wooo wooooo woooo'"
+// (2011 wiki, Ghostspeak amulet, revision 534068).
+[proc,ahoy_speaks_ghost]()(boolean)
+if (inv_total(worn, amulet_of_ghostspeak) > 0 | inv_total(worn, amulet_of_ghostspeak_enchanted) > 0) {
+    return(true);
+}
+return(false);
+
 // ---- Velorina ----
 [opnpc1,ahoy_velorina]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    return;
+}
 if (%ahoy_questvar = ^ahoy_not_started) {
     @ahoy_velorina_before;
 }
@@ -123,6 +136,10 @@ switch_int (~p_choice3("Do you know where I can find the Book of Haricanto?", 1,
 // ---- Necrovarus ----
 // Before the quest nothing is sourced, so he says nothing.
 [opnpc1,ahoy_necrovarus]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    return;
+}
 if (~ahoy_necrovarus_petition = true) {
     return;
 }

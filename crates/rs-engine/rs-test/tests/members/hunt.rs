@@ -14,12 +14,16 @@
 #![cfg(since_530)]
 
 use rs_engine::Engine;
+#[cfg(all(since_647, before_742))]
+use rs_engine::harness::HarnessClient;
 use rs_entity::InteractionTarget;
 use rs_pack::types::NpcMode;
 use rs_protocol::network::game::client_prot::ClientProt;
 #[cfg(since_647)]
 use rs_test::life;
 use rs_test::runner;
+#[cfg(all(since_647, before_742))]
+use rs_test::world;
 use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 #[cfg(since_647)]
@@ -238,5 +242,122 @@ fn a_duckling_hunts_its_duck() {
             Some((duck, Some(NpcMode::OpNpc3 as u8))),
             "the duckling's target"
         );
+    });
+}
+
+/// Whether npc `nid` turns on the player within `ticks`, the player standing against it.
+#[cfg(all(since_647, before_742))]
+fn turns_on(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: usize) -> bool {
+    let id = engine.get_npc(nid).unwrap().npc.uid.id();
+    let size = engine.cache.npcs.get_by_id(id).unwrap().size.max(1) as i32;
+    for tick in 0..ticks {
+        if tick % 5 == 0 {
+            stand_against(engine, client.pid, nid, size);
+        }
+        client.send(ClientProt::NoTimeout, &[]);
+        life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+        engine.tick();
+        let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+        if matches!(target, Some(InteractionTarget::Player { pid }) if pid == client.pid) {
+            return true;
+        }
+    }
+    false
+}
+
+/// 2011 wiki (Hill giant, 2011-05-22): aggressive, "but not in Edgeville dungeon resource dungeon";
+/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels". Also after a fight
+/// the player walked away from: an npc that loses its target hunts by its config again.
+#[cfg(all(since_647, before_742))]
+#[test]
+fn some_monsters_are_peaceful_in_one_place_and_stay_so_after_a_fight() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        for (name, square) in [
+            ("giant", (17, 71)),
+            ("hill_giant_4689", (17, 71)),
+            ("fris_trollm", (49, 85)),
+            ("fris_trollf", (49, 85)),
+        ] {
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("peaceful").expect("login");
+            for _ in 0..10 {
+                engine.tick();
+            }
+            let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+            let find = |engine: &Engine, inside: bool| {
+                let mut npcs = engine.npc_list.npcs.iter().flatten();
+                let npc = npcs.find(|a| {
+                    let c = a.npc.pathing.coord;
+                    a.npc.active
+                        && a.npc.uid.id() == id
+                        && c.y() == 0
+                        && ((c.x() >> 6, c.z() >> 6) == square) == inside
+                });
+                npc.unwrap_or_else(|| panic!("{name}, inside: {inside}")).npc.uid.nid()
+            };
+            // Into the place on the walkable tile farthest from its monsters, as a player comes in:
+            // the trigger that makes it peaceful runs the tick after.
+            let arrive = |engine: &mut Engine, client: &HarnessClient| {
+                let monsters: Vec<(u16, u16)> = engine
+                    .npc_list
+                    .npcs
+                    .iter()
+                    .flatten()
+                    .map(|a| a.npc.pathing.coord)
+                    .filter(|c| c.y() == 0 && (c.x() >> 6, c.z() >> 6) == square)
+                    .map(|c| (c.x(), c.z()))
+                    .collect();
+                let tiles = (0..64u16).flat_map(|dx| (0..64u16).map(move |dz| (dx, dz)));
+                let (far, (x, z)) = tiles
+                    .map(|(dx, dz)| ((square.0 << 6) + dx, (square.1 << 6) + dz))
+                    .filter_map(|(x, z)| world::beside(0, x, z))
+                    .filter(|&(x, z)| (x >> 6, z >> 6) == square)
+                    .map(|(x, z)| {
+                        let near = |&(mx, mz): &(u16, u16)| mx.abs_diff(x).max(mz.abs_diff(z));
+                        (monsters.iter().map(near).min().unwrap(), (x, z))
+                    })
+                    .max()
+                    .expect("a walkable tile");
+                assert!(far > 4, "{name}: a tile out of its monsters' reach, {far}");
+                engine.harness_telejump(client.pid, x, 0, z);
+                engine.tick();
+                engine.tick();
+                let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+                assert_eq!((c.x() >> 6, c.z() >> 6), square, "{name}: the player arrived");
+            };
+            let nid = find(engine, true);
+            arrive(engine, &client);
+            assert!(!turns_on(engine, &mut client, nid, 30), "{name}: attacks first");
+
+            client.op_npc(2, nid);
+            let mut fought = false;
+            for _ in 0..20 {
+                life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
+                engine.tick();
+                let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+                fought |= matches!(target, Some(InteractionTarget::Player { .. }));
+            }
+            assert!(fought, "{name}: fights back");
+
+            engine.harness_telejump(client.pid, 3222, 0, 3218);
+            for _ in 0..20 {
+                engine.tick();
+            }
+            let target = engine.get_npc(nid).unwrap().npc.interaction.target;
+            assert!(target.is_none(), "{name}: lets go of a player who left");
+            arrive(engine, &client);
+            assert!(
+                !turns_on(engine, &mut client, nid, 30),
+                "{name}: attacks first after a fight"
+            );
+
+            engine.harness_telejump(client.pid, 3222, 0, 3218);
+            for _ in 0..20 {
+                engine.tick();
+            }
+            let elsewhere = find(engine, false);
+            assert!(turns_on(engine, &mut client, elsewhere, 60), "{name}: attacks elsewhere");
+        }
     });
 }

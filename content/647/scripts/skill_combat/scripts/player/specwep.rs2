@@ -56,6 +56,11 @@ def_obj $obj = inv_getobj(worn, ^wearpos_rhand);
 if ($obj = null | (map_members = ^false & oc_members($obj) = true)) {
     @toggle_sa;
 }
+// The staff of light's is instant too (specs/scripts/staff_of_light.rs2).
+if ($obj = staff_of_light) {
+    ~staff_of_light_special;
+    return;
+}
 switch_category (oc_category($obj)) {
     case weapon_axe : @specbar_axe;
     case weapon_slash : @specbar_hacksword;

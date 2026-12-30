@@ -209,7 +209,7 @@ stat_advance(crafting, 5000);
 stat_advance(firemaking, 5000);
 session_log(^log_adventure, "Quest complete: Fur 'n' Seek");
 // No source found: the scroll's item picture (a tanned fox pelt).
-~send_quest_complete2(^questlist_furnseek, rag2_tanned_fox_fur, 250, ^furnseek_questpoints, "You have completed Fur 'n' Seek!", "2 Quest Points|2,500 Constitution XP|2,500 Slayer XP|1,500 Prayer XP|500 Crafting XP|500 Firemaking XP");
+~send_quest_complete2(^questlist_furnseek, rag2_tanned_fox_fur, 250, ^furnseek_questpoints, "You have completed Fur 'n' Seek!", "2,500 Constitution XP|2,500 Slayer XP|1,500 Prayer XP|500 Crafting XP|500 Firemaking XP");
 
 [label,questlist_furnseek]
 def_string $text;

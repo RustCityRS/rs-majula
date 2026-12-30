@@ -23,6 +23,10 @@ p_delay(2);
 if_openoverlay(null);
 
 [opnpc1,ahoy_ghost_captain_1]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    return;
+}
 @ahoy_ferry;
 
 [opnpc3,ahoy_ghost_captain_1]

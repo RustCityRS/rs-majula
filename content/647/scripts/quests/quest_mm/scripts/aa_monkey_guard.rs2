@@ -27,7 +27,7 @@ obj_addall(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 if(~mm_wearing_greegree = true | ~mm_player_is_unconscious = ^true) {
     npc_del;
     spotanim_map(smokepuff, npc_coord, 50, 0);
-    sound_synth(smokepuff, 0, 0);
+    sound_synth(smokepuff, 1, 0);
     return;
 }
 // regular guards dont always knockout, named guards will always knockout
@@ -57,7 +57,7 @@ if(npc_stat(hitpoints) <= 300 & random(12) = 0) {
     // they have very low health, they will beat their chest, causing them to heal 250 life
     // points".
     npc_statheal(hitpoints, 250, 0);
-    sound_synth(gorilla_beatchest, 0, 0);
+    sound_synth(gorilla_beatchest, 1, 0);
     // will not attack on the same tick as healing, will delay the next attack by 1t if it was supposed to attack this tick
     return;
 }

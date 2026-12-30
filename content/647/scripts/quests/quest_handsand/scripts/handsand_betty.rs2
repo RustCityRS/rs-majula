@@ -172,6 +172,6 @@ inv_add(inv, handsand_truthserum, 1);
 %handsand_serum = ^handsand_serum_made;
 %handsand_counter_multi = ^handsand_counter_plain;
 // STAND-IN: where the two synths play is not known, both as the lens breaks.
-sound_synth(handsand_vialshatter, 0, 0);
-sound_synth(handsand_serum, 0, 0);
+sound_synth(handsand_vialshatter, 1, 0);
+sound_synth(handsand_serum, 1, 0);
 ~objbox(handsand_truthserum, "As you focus the light on the vial and Betty pours the potion in, the lens heats up and shatters. After a few seconds, Betty hands you the vial of truth serum.", ^handsand_objbox_scale, 0, ^objbox_height);

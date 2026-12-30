@@ -9,6 +9,7 @@ use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_test::runner;
+use rs_test::world;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::names::BACKPACK;
 use rs_util::Nid;
@@ -523,6 +524,7 @@ fn the_first_shadow_is_in_the_chamber_and_its_kill_counts() {
             p.stats.levels[s] = 99;
             p.stats.base_levels[s] = 99;
         }
+        world::ready_to_fight(&mut client);
         engine.harness_telejump(client.pid, 23 * 64 + 41, 0, 75 * 64 + 11);
         for _ in 0..3 {
             engine.tick();

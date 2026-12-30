@@ -10,6 +10,9 @@
 if (~in_duel_arena(coord) = true & %duelstatus < ^duelstatus_lost) {
     %duelstatus = ^duelstatus_lost;
     ~player_death;
+    // The staff of light's shield ends with a death here too; the staff stays worn.
+    // UNPROVEN (no 2011 source): only the loser's shield ends here; the winner keeps it.
+    clearsofttimer(staff_of_light_special);
     // 647's player_death leaves %death set for the death screen, which a duel death skips.
     %death = ^false;
 

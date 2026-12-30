@@ -253,7 +253,7 @@ if ($option = 2) {
 
 [queue,rfd_sub0_complete]
 session_log(^log_adventure, "Quest complete: Recipe for Disaster: Another Cook's Quest");
-~send_quest_complete2(^questlist_recipe_for_disaster, fruit_blast, 250, ^rfd_sub0_questpoints, "You have completed Recipe for Disaster: Another Cook's Quest!", "1 Quest Point|An invitation to the feast");
+~send_quest_complete2(^questlist_recipe_for_disaster, fruit_blast, 250, ^rfd_sub0_questpoints, "You have completed Recipe for Disaster: Another Cook's Quest!", "An invitation to the feast");
 
 // Ashes on a fresh fruit blast make the dirty blast; a premade one does not.
 [opheldu,fruit_blast]

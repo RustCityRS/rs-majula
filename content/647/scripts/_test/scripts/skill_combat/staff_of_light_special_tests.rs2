@@ -1,0 +1,43 @@
+#testscript
+
+// Power of Light (skill_combat/scripts/player/specs/scripts/staff_of_light.rs2): the whole
+// bar, half of every melee hit for a minute, gone once the staff leaves the hand.
+[label,test_power_of_light_halves_melee_hits_for_a_minute]
+setup_player("test_player");
+inv_clear(worn);
+stat_advance(hitpoints, 130344310);
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+%life_points = 990;
+%sa_energy = ^sa_max_energy;
+~staff_of_light_special;
+assert_eq(%sa_energy, 0);
+assert_eq(~staff_of_light_soften(101, ^hitmark_melee), 50);
+assert_eq(~staff_of_light_soften(100, add(^hitmark_melee, ^hitmark_crit)), 50);
+assert_eq(~staff_of_light_soften(100, ^hitmark_ranged), 100);
+assert_eq(~staff_of_light_soften(100, ^hitmark_magic), 100);
+queue(combat_damage_player, 0, ~combat_hit(100, ^hitmark_melee, 400));
+test_tick(2);
+assert_eq(%life_points, 940);
+test_tick(100);
+assert_eq(~staff_of_light_soften(100, ^hitmark_melee), 100);
+
+[label,test_power_of_light_needs_the_whole_bar]
+setup_player("test_player");
+inv_clear(worn);
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+%sa_energy = 900;
+~staff_of_light_special;
+assert_eq(%sa_energy, 900);
+assert_eq(~staff_of_light_soften(100, ^hitmark_melee), 100);
+
+[label,test_power_of_light_ends_when_the_staff_is_taken_off]
+setup_player("test_player");
+inv_clear(inv);
+inv_clear(worn);
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+%sa_energy = ^sa_max_energy;
+~staff_of_light_special;
+~unequip(^wearpos_rhand);
+assert_eq(inv_total(inv, staff_of_light), 1);
+inv_setslot(worn, ^wearpos_rhand, staff_of_light, 1);
+assert_eq(~staff_of_light_soften(100, ^hitmark_melee), 100);
