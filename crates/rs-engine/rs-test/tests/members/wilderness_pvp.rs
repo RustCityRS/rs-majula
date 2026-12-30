@@ -361,6 +361,16 @@ fn the_staff_of_lights_special_does_not_stop_a_lethal_hit() {
         for pid in [attacker.pid, target.pid] {
             set_stat(engine, pid, DEFENCE, 1);
             let player = engine.harness_player_mut(pid).unwrap();
+            // The level follows the experience at the first hit paid, so give each stat
+            // the experience (in tenths) of the level set, or the attacker drops to
+            // level 1 and the next swing is refused for the level difference.
+            for stat in [ATTACK, DEFENCE, STRENGTH, HITPOINTS] {
+                player.stats.xp[stat] = match player.stats.base_levels[stat] {
+                    60 => 2_737_420,
+                    10 => 11_540,
+                    _ => 0,
+                };
+            }
             player.combat_level = player.get_combat_level();
         }
         let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
@@ -403,7 +413,16 @@ fn the_staff_of_lights_special_does_not_stop_a_lethal_hit() {
             let player = engine.harness_player(target.pid).unwrap();
             player.vars.get(death).as_int() != 0
         });
-        assert!(died, "{:?}", messages(&mut attacker));
+        // The attack itself is accepted: no refusal, and it skulls.
+        let said = messages(&mut attacker);
+        assert!(
+            !said
+                .iter()
+                .any(|m| m.contains("difference") || m.contains("player-vs-player")),
+            "{said:?}"
+        );
+        assert!(skulled(engine, attacker.pid), "the attack was accepted");
+        assert!(died, "{said:?}");
         assert!(engine.script_errors.take().is_empty());
     });
 }
