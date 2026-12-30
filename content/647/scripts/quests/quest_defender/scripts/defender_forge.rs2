@@ -1,0 +1,69 @@
+// Defender of Varrock: the lost Sacred Forge in Camdozaal (spec 647/quests/defender_of_varrock.toml,
+// whose messages these are). The vision cutscene is not built.
+
+[label,defender_dig_snow]
+p_arrivedelay;
+anim(human_dig, 0);
+p_delay(1);
+if (%zemo_main < ^zemo_snow_dug) {
+    mes("You dig a hole in the snow. Under the snow, you find there is a lot of rubble.");
+    %zemo_main = ^zemo_snow_dug;
+    ~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+    return;
+}
+mes("You'll need something better than a spade to get through the rubble.");
+
+[oplocu,zemo_ramano_entrance2]
+if (~pickaxe_checker = null | last_useitem ! ~pickaxe_checker | %zemo_main ! ^zemo_snow_dug) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(mining) < 59) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+p_delay(1);
+mes("You swing your pick at the rubble. You clear the rubble, revealing a hole in the ground.");
+%zemo_main = ^zemo_hole;
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+
+[oploc1,zemo_ramano_entrance3]
+if (%zemo_main < ^zemo_hole | ~has_lit_light_source = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+p_telejump(0_47_154_32_49);
+
+// The way back up.
+[oploc1,zemo_cave_entrance_forge]
+p_arrivedelay;
+p_telejump(0_47_54_2_41);
+
+// The redberry pie, once. STAND-IN: the dwarf's words are not sourced, so it is silent.
+[opnpcu,zemo_ramarno]
+if (last_useitem ! redberry_pie | %zemo_pie = 1 | %zemo_main < ^zemo_hole) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, redberry_pie, 1);
+%zemo_pie = 1;
+stat_advance(smithing, 10000);
+
+[oplocu,the_sacred_forge]
+if (last_useitem ! blurite_ore | %zemo_main ! ^zemo_hole) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+inv_del(inv, blurite_ore, 1);
+%zemo_vision = 1;
+
+[opnpc1,zemo_ramarno]
+if (%zemo_main = ^zemo_hole & %zemo_vision = 1) {
+    %zemo_main = ^zemo_vision_done;
+    ~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+    return;
+}
+~displaymessage(^dm_default);

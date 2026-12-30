@@ -33,6 +33,11 @@ if (%makinghistory_trader_prog = ^making_history_trader_key & distance(coord, 0_
     @making_history_dig;
 }
 
+// Defender of Varrock: the churned-up snow over Camdozaal.
+if (distance(coord, 0_47_54_2_42) <= 1 & %zemo_main >= ^zemo_forge_lead & %zemo_main < ^zemo_hole) {
+    @defender_dig_snow;
+}
+
 // Everything else
 p_arrivedelay;
 p_stopaction;

@@ -69,6 +69,8 @@ if (~p_choice2("Okay, let's get going.", 1, "No, I need to do some things first.
 ~chatplayer("<p,happy>Okay, let's get going.");
 %zemo_main = ^zemo_hartwin;
 ~defender_hartwin("<p,neutral>I can teleport us both to the Graveyard of Shadows in the Wilderness. It's a dangerous area, but I can cover our track so that we only encounter brainless zombies.");
+// STAND-IN: Hartwin does not follow (a follower is not built); the player is set down in the graveyard.
+p_telejump(0_50_57_32_30);
 
 [label,defender_rovin_progress]
 if (%zemo_main = ^zemo_started) {
@@ -79,7 +81,7 @@ if (%zemo_main = ^zemo_started) {
     }
     return;
 }
-if (%zemo_main = ^zemo_hartwin) {
+if (%zemo_main < ^zemo_scouted) {
     ~chatnpc("<p,quiz>Haven't you two made it to the Graveyard of Shadows yet?");
     ~chatplayer("<p,neutral>No. We are on our way, though.");
     return;

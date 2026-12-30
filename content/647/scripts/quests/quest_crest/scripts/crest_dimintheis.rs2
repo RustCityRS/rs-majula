@@ -1,4 +1,8 @@
 [opnpc1,zemo_dimintheis_original]
+// Defender of Varrock: the shield is brought to him (the map spawns this type).
+if (~defender_invasion_choice = true) {
+    @defender_dimintheis;
+}
 if(map_members = ^false) {
     if(%crestquest = ^crest_not_started) {
         ~chatnpc("<p,neutral>Hello. My name is Dimintheis, of the noble family Fitzharmon.");

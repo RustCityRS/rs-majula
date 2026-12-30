@@ -1,0 +1,264 @@
+// Defender of Varrock: following the zombies' trail from the Graveyard of Shadows (spec
+// 647/quests/defender_of_varrock.toml: 51 Hunter, the grubby key on the way, the closing message).
+// Varbit %zemo_trail_X = n shows the footprints X1..Xn.
+// STAND-IN: the order of the spots and which tracks each uncovers are not sourced, nor is the spot
+// that holds the key; each spot needs the one before it.
+
+[proc,defender_trail_ready](boolean $previous)(boolean)
+if (%zemo_main < ^zemo_hartwin | %zemo_main >= ^zemo_dungeon | stat(hunter) < 51 | $previous = false) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+return(true);
+
+[oploc1,zemo_trail_b1_ground]
+if (~defender_trail_ready(true) = false) {
+    return;
+}
+if (%zemo_trail_a < 2) {
+    %zemo_trail_a = 2;
+}
+if (%zemo_trail_b < 2) {
+    %zemo_trail_b = 2;
+}
+
+[oploc1,zemo_trail_d1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_b >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_d < 1) {
+    %zemo_trail_d = 1;
+}
+
+[oploc1,zemo_trail_d2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_d >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_d < 2) {
+    %zemo_trail_d = 2;
+}
+
+[oploc1,zemo_trail_e1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_d >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_e < 1) {
+    %zemo_trail_e = 1;
+}
+
+[oploc1,zemo_trail_e2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_e >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_e < 2) {
+    %zemo_trail_e = 2;
+}
+
+[oploc1,zemo_trail_c2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_e >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_c < 2) {
+    %zemo_trail_c = 2;
+}
+
+[oploc1,zemo_trail_f1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_c >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_f < 1) {
+    %zemo_trail_f = 1;
+}
+
+[oploc1,zemo_trail_f2_1bones_mid_01]
+def_boolean $previous = false;
+if (%zemo_trail_f >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_f < 2) {
+    %zemo_trail_f = 2;
+}
+
+[oploc1,zemo_trail_g1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_f >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_g < 1) {
+    %zemo_trail_g = 1;
+}
+
+[oploc1,zemo_trail_g2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_g >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_g < 2) {
+    %zemo_trail_g = 2;
+}
+
+[oploc1,zemo_trail_g3_ground]
+def_boolean $previous = false;
+if (%zemo_trail_g >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_g < 3) {
+    %zemo_trail_g = 3;
+}
+if (inv_total(inv, zemo_trail_key) = 0 & inv_total(bank, zemo_trail_key) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, zemo_trail_key, 1);
+}
+
+[oploc1,zemo_trail_k3_ground]
+def_boolean $previous = false;
+if (%zemo_trail_g >= 3) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_k < 3) {
+    %zemo_trail_k = 3;
+}
+if (%zemo_trail_h < 3) {
+    %zemo_trail_h = 3;
+}
+if (%zemo_trail_i < 2) {
+    %zemo_trail_i = 2;
+}
+if (%zemo_trail_l < 2) {
+    %zemo_trail_l = 2;
+}
+
+[oploc1,zemo_trail_o1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_k >= 3) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_o < 1) {
+    %zemo_trail_o = 1;
+}
+
+[oploc1,zemo_trail_p2_rocks_small_soft_03]
+def_boolean $previous = false;
+if (%zemo_trail_o >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_p < 2) {
+    %zemo_trail_p = 2;
+}
+if (%zemo_trail_o < 2) {
+    %zemo_trail_o = 2;
+}
+if (%zemo_trail_n < 3) {
+    %zemo_trail_n = 3;
+}
+
+[oploc1,zemo_trail_s1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_p >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_s < 1) {
+    %zemo_trail_s = 1;
+}
+
+[oploc1,zemo_trail_s2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_s >= 1) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_s < 3) {
+    %zemo_trail_s = 3;
+}
+if (%zemo_trail_q < 2) {
+    %zemo_trail_q = 2;
+}
+if (%zemo_trail_r < 2) {
+    %zemo_trail_r = 2;
+}
+
+[oploc1,zemo_trail_t1_ground]
+def_boolean $previous = false;
+if (%zemo_trail_s >= 3) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_t < 2) {
+    %zemo_trail_t = 2;
+}
+
+[oploc1,zemo_trail_t2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_t >= 2) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_t < 4) {
+    %zemo_trail_t = 4;
+}
+mes("The trail seems to stop as it reaches rockier ground. Hopefully you can find out what happened to the zombies in this area.");
+
+[oploc1,zemo_trail_j2_ground]
+def_boolean $previous = false;
+if (%zemo_trail_g >= 3) {
+    $previous = true;
+}
+if (~defender_trail_ready($previous) = false) {
+    return;
+}
+if (%zemo_trail_j < 2) {
+    %zemo_trail_j = 2;
+}

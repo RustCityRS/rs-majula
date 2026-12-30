@@ -1,0 +1,154 @@
+// Defender of Varrock: the dungeon under the Chaos Temple and the zombie army (spec
+// 647/quests/defender_of_varrock.toml). The cutscenes are not built: the balconies are silent.
+
+[oplocu,zemo_trapdoor_closed]
+if (last_useitem ! zemo_trail_key) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@defender_trapdoor_unlock;
+
+[oploc1,zemo_trapdoor_closed]
+if (inv_total(inv, zemo_trail_key) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@defender_trapdoor_unlock;
+
+[label,defender_trapdoor_unlock]
+if (%zemo_trail_t < 4 | %zemo_main < ^zemo_hartwin) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%zemo_main < ^zemo_dungeon) {
+    %zemo_main = ^zemo_dungeon;
+    ~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+}
+@defender_dungeon_down;
+
+[oploc1,zemo_trapdoor_open]
+if (%zemo_main < ^zemo_dungeon) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@defender_dungeon_down;
+
+[label,defender_dungeon_down]
+p_arrivedelay;
+anim(human_reachforladder, 0);
+p_delay(0);
+p_telejump(0_50_156_41_7);
+// STAND-IN: where the bottles lie ("on the ground around the armoured zombies") is not sourced.
+if (%zemo_main < ^zemo_gate2 & inv_total(inv, zemo_mist_bottle_empty) = 0 & inv_total(inv, zemo_mist_bottle_full) = 0) {
+    obj_add(0_50_156_37_10, zemo_mist_bottle_empty, 1, ^lootdrop_duration);
+    obj_add(0_50_156_37_11, zemo_mist_bottle_empty, 1, ^lootdrop_duration);
+    obj_add(0_50_156_37_12, zemo_mist_bottle_empty, 1, ^lootdrop_duration);
+}
+
+[oploc1,zemo_base_ladder]
+p_arrivedelay;
+anim(human_reachforladder, 0);
+p_delay(0);
+p_telejump(0_50_56_40_23);
+
+[oploc1,zemo_base_lvl2_balcony]
+~displaymessage(^dm_default);
+[oploc1,zemo_base_lvl2_balcony_m]
+~displaymessage(^dm_default);
+[oploc1,zemo_base_lvl2_balcony_middle]
+~displaymessage(^dm_default);
+
+// Each door takes three bottles of red mist; they come back empty.
+[oploc1,zemo_base_gate_closed]
+@defender_mist_gate(^zemo_gate1);
+
+[oploc1,zemo_base_gate_closed2]
+if (%zemo_main < ^zemo_gate1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@defender_mist_gate(^zemo_gate2);
+
+[label,defender_mist_gate](int $stage)
+if (%zemo_main < ^zemo_dungeon) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%zemo_main < $stage) {
+    if (inv_total(inv, zemo_mist_bottle_full) < 3) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, zemo_mist_bottle_full, 3);
+    inv_add(inv, zemo_mist_bottle_empty, 3);
+    %zemo_main = $stage;
+    ~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+}
+p_arrivedelay;
+if (coordx(coord) >= coordx(loc_coord)) {
+    p_telejump(movecoord(loc_coord, -1, 0, 0));
+} else {
+    p_telejump(loc_coord);
+}
+
+[oploc1,zemo_base_lvl2_balcony2]
+@defender_army_seen;
+[oploc1,zemo_base_lvl2_balcony2_m]
+@defender_army_seen;
+
+[label,defender_army_seen]
+if (%zemo_main < ^zemo_gate2 | %zemo_main >= ^zemo_scouted) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%zemo_main = ^zemo_scouted;
+inv_add(inv, poh_tablet_varrockteleport, 1);
+~send_quest_progress(^questlist_defender, %zemo_main, ^zemo_complete);
+
+[oplocu,zemo_red_mist]
+if (last_useitem ! zemo_mist_bottle_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_arrivedelay;
+inv_del(inv, zemo_mist_bottle_empty, 1);
+inv_add(inv, zemo_mist_bottle_full, 1);
+loc_del(100);
+
+[proc,defender_zombie_death]
+def_coord $died = npc_coord;
+gosub(npc_default_death);
+// STAND-IN: how long the mist stays is not sourced.
+if (coordz($died) > 6400) {
+    loc_add($died, zemo_red_mist, 0, centrepiece_straight, 100);
+}
+
+[ai_queue3,armoured_zombie]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8150]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8151]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8152]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8153]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8154]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8155]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8156]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8157]
+~defender_zombie_death;
+
+[ai_queue3,armoured_zombie_8158]
+~defender_zombie_death;

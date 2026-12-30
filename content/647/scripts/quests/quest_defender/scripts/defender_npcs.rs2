@@ -202,11 +202,7 @@ if (~defender_invasion_choice = true) {
 ~displaymessage(^dm_default);
 
 // --- Dimintheis: the shield answers him; the zombies fall (cutscene not built) ---
-[opnpc1,dimintheis]
-if (%zemo_main ! ^zemo_descendant_hunt) {
-    ~displaymessage(^dm_default);
-    return;
-}
+[label,defender_dimintheis]
 ~chatplayer("<p,neutral>Dimintheis, I need to speak with you about a matter of some urgency. Zombies have invaded the palace and you might be the only one able to stop them.");
 ~chatnpc("<p,neutral>Well, I suppose I could help. I'm getting on a bit now, though; I'm not quite the warrior I used to be.");
 if (inv_total(inv, the_shield_of_arrav) = 0) {
