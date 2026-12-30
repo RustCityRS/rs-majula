@@ -297,9 +297,18 @@ p_delay(2);
 ~chatnpc("<p,neutral>Take a look at the artefacts in the new museum room. You may find something of interest.");
 queue(making_history_complete, 0, 0);
 
-// After the quest (the transcript's "Post-quest"). Its menu's other entry, the Meeting History
-// quest's, is left out, so the line is said without a menu.
+// After the quest (the transcript's "Post-quest"). Its menu's other entry is Meeting History's
+// (quests/quest_meeting_history), shown to a member who can start it.
 [label,making_history_jorral_after]
+if (%hist_prog >= ^meeting_history_started & %hist_prog < ^hist_complete) {
+    @meeting_history_jorral_again;
+}
+if (%hist_prog = ^meeting_history_not_started & %druidquest = ^druid_complete & map_members = ^true) {
+    def_int $choice = ~p_choice2("How's the outpost?", 1, "Is there anything else I can help you with?", 2);
+    if ($choice = 2) {
+        @meeting_history_jorral_start;
+    }
+}
 ~chatplayer("<p,neutral>How's the outpost?");
 ~chatnpc("<p,neutral>It's perfectly good. Thanks for the help again. Feel free to browse the room next door!");
 

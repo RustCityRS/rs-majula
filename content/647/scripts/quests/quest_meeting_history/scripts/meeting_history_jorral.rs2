@@ -1,0 +1,54 @@
+// Meeting History, part 1: Jorral's start. Lines and menu: the RuneScape Wiki quick guide
+// transcript, Wayback captures of 2016-04-25 and 2021 (both after the 2011 build: candidates).
+// Requirements: Making History (the caller) and Druidic Ritual. No source found for what
+// Jorral says without Druidic Ritual; the offer is not made.
+[label,meeting_history_jorral_start]
+~chatplayer("<p,neutral>Is there anything else I can help you with?");
+~chatnpc("<p,neutral>It's strange that you should ask. I've come into possession of many papers that talk of an enchanted key.");
+~chatplayer("<p,neutral>Which gets hotter and colder?");
+~chatnpc("<p,neutral>Why, yes! How'd you know?");
+~chatplayer("<p,neutral>Oh, the key and I go way back. It's a bizarre item, so it'd be great if I could study these papers.");
+~chatnpc("<p,neutral>They may be a load of nonsense.");
+def_int $choice = ~p_choice2("I'm sure I'll enjoy finding out.", 1, "Actually, I've had my fill of adventure for now.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Actually, I've had my fill of adventure for now.");
+    // The 2021 capture only (spelt "dissapointing" there).
+    ~chatnpc("<p,neutral>That's disappointing.");
+    return;
+}
+~chatplayer("<p,neutral>I'm sure I'll enjoy finding out.");
+~chatnpc("<p,neutral>Here's a copy of the important notes. We wouldn't want the originals getting marked, now, would we?");
+%hist_prog = ^meeting_history_started;
+~send_quest_progress(^questlist_meeting_history, %hist_prog, ^hist_complete);
+// Making History's key has no Rub option; the quest's has. Inference: the old one is swapped.
+inv_del(inv, makinghistory_key, ^max_32bit_int);
+inv_del(bank, makinghistory_key, ^max_32bit_int);
+// No full-backpack line found: what does not fit is given on the next talk.
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, hist_keynotes, 1);
+}
+~meeting_history_give_key;
+
+// Speaking again. A missing key is replaced without a line (the quick guide: free from Jorral
+// during the quest). Part 2: the notes crumble at the first rub, so gate the lost-notes lines.
+[label,meeting_history_jorral_again]
+~meeting_history_give_key;
+if (inv_total(inv, hist_keynotes) = 0 & inv_total(bank, hist_keynotes) = 0 & inv_freespace(inv) > 0) {
+    ~chatplayer("<p,neutral>Oh, sorry, but I lost the notes you gave me; can I have them back?");
+    ~chatnpc("<p,neutral>Hold on. Here you go. Please don't make me write them out again.");
+    inv_add(inv, hist_keynotes, 1);
+    return;
+}
+~chatplayer("<p,neutral>Hi Jorral.");
+~chatnpc("<p,neutral>Anything to report?");
+~chatplayer("<p,neutral>Hmmm. I want to investigate further before I commit myself to a hypothesis.");
+~chatnpc("<p,neutral>I look forward to it.");
+
+[proc,meeting_history_give_key]
+if (inv_total(inv, hist_key_new) = 0 & inv_total(bank, hist_key_new) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, hist_key_new, 1);
+}
+
+// No journal text found: the title only.
+[label,questlist_meeting_history]
+~quest_journal("Meeting History", "");
