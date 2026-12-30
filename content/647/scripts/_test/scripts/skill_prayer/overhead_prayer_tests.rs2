@@ -94,11 +94,11 @@ while ($i < 20) {
 }
 test_tick(2)
 npc_finduid($attacker)
-def_int $lost = sub(1200, npc_stat(hitpoints))
+def_int $lost = sub(700, npc_stat(hitpoints))
 assert_gt($lost, 0)
 assert_lte($lost, multiply(20, 247))
 npc_finduid($bystander)
-assert_eq(npc_stat(hitpoints), 1200)
+assert_eq(npc_stat(hitpoints), 700)
 
 // Out of combat (no hit in 8 ticks), no Retribution.
 [label,test_retribution_needs_a_death_in_combat]
@@ -112,4 +112,4 @@ def_npc_uid $npc = npc_uid
 ~prayer_retribution
 test_tick(2)
 npc_finduid($npc)
-assert_eq(npc_stat(hitpoints), 1200)
+assert_eq(npc_stat(hitpoints), 700)

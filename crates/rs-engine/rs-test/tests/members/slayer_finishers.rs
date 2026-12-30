@@ -68,6 +68,7 @@ fn hunter(engine: &mut Engine, name: &str, npc: &str, items: &[&str]) -> (Harnes
         player.invs.get_mut(&inv).unwrap().set(slot as u16, item, 1);
     }
     engine.harness_telejump(pid, wx, y, wz);
+    world::ready_to_fight(&mut client);
     // A reset world's clock starts near 0, so `%lastcombat` of 0 reads as
     // "under attack" for the first eight ticks (see combat_fight.rs).
     for _ in 0..10 {

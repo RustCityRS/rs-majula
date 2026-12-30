@@ -102,6 +102,11 @@ if (npc_stat(hitpoints) <= 0) {
     .npc_setmode(playerfollow);
     return;
 }
+// A familiar cannot wound what its owner's Slayer level cannot.
+if (stat(slayer) < ~slayer_requirement(npc_type)) {
+    .npc_setmode(playerfollow);
+    return;
+}
 def_int $damage = 0;
 if (randominc($attack_roll) > randominc(~npc_defence_roll_specific($damagetype))) {
     $damage = min(randominc($maxhit), npc_stat(hitpoints));
