@@ -7,6 +7,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::server_prot::ServerProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_ver::TypeId;
@@ -177,6 +178,48 @@ fn a_dialled_teleport_leaves_from_the_middle_of_the_ring() {
             engine.tick();
         }
         assert_eq!(at(engine, &client), (AIR_RING.1, AIR_RING.2));
+    });
+}
+
+/// Whether a PLAYER_INFO body plays `seq`: its id once for each of the anim block's four channels.
+fn plays(engine: &Engine, body: &[u8], seq: &str) -> bool {
+    let id = engine.cache.seqs.get_by_debugname(seq).expect(seq).id;
+    let block = (id.index() as u16).to_be_bytes().repeat(4);
+    body.windows(block.len()).any(|w| w == block)
+}
+
+/// 2011 (YouTube oTPMnfr0y1g, 2011-06-14, 27.8 s and 36.2 s; UaT2VrLMxcI, 2010-11-17, 17.3 s;
+/// UnBlX0LVujQ, 2011-07-01, 66.2 s): the ring is empty when the new map shows, then the player
+/// fades in. The client reads nothing between the new map and its end of loading, so the hidden
+/// first frame of the appear animation has to come in the same tick as the map: a tick later, a
+/// client that loads faster than a tick shows the player standing there first.
+#[test]
+fn the_traveller_arrives_hidden() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player(engine, "ringe");
+        give(engine, &client, "worn", 3, "dramen_staff");
+        let (loc, x, z) = AIR_RING;
+        engine.harness_telejump(client.pid, x, 0, z - 1);
+        engine.tick();
+        client.packets();
+        client.op_loc(1, x, z, TypeId::from_int(loc));
+        for _ in 0..10 {
+            engine.tick();
+            let packets = client.packets();
+            if at(engine, &client) != MAIN {
+                continue;
+            }
+            let place = |prot: u16| packets.iter().position(|(op, _)| *op == prot);
+            let map = place(ServerProt::RebuildNormal as u16).expect("the new map");
+            let info = place(ServerProt::PlayerInfo as u16).expect("the player info");
+            assert!(map < info, "the map comes first");
+            assert!(
+                plays(engine, &packets[info].1, "human_fairy_appear"),
+                "the appear animation comes with the map"
+            );
+            return;
+        }
+        panic!("never arrived");
     });
 }
 
