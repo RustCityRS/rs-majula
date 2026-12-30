@@ -9,8 +9,8 @@
 // that "looks like a smaller version of Wind Strike"). Graphics, matched by cache 786: projectile 2835 (model
 // 61042, about 0.4 the size of Wind Strike's 458) and impact 2836 (near copy of 463); cast 457 is the only air
 // cast graphic; the player's seq 14222 (arm overhead, mnW-_66CABo @298, 2011-05-20) is the least certain.
-// Stand-ins from Wind Strike, nothing showing Wind Rush's own: the sounds, the graphics' heights and the
-// projectile's flight numbers.
+// Stand-ins from Wind Strike, nothing showing Wind Rush's own: the graphics' heights and the projectile's
+// flight numbers. Its sounds are not known (Wind Strike's names are not packed either): silent.
 [magic_spell_wind_rush]
 table=magic_spell_table
 data=spell,^wind_rush
@@ -26,8 +26,8 @@ data=staffanim,human_castwind_2010
 data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windrush_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windrush_impact_2010,124
-data=sound_success,wind_strike_all
-data=sound_fail,wind_strike_fail
+data=sound_success,null
+data=sound_fail,null
 data=continue_by_autocast,true
 
 [magic_spell_wind_strike]
