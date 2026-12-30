@@ -1,8 +1,10 @@
 // The museum at the outpost (cache 786's map n38_52), put up at the delivery
 // (%makinghistory_objloc). Texts are the runescape.wiki transcripts' ("Shield Display", "Large
-// Display", "Bookcase (Outpost)" and the three books'), all later than 2011: no 2011 text was
-// found. No source for how they were shown: the cards are message boxes, the two long texts the
-// two-page book and the short one a message box.
+// Display", "Bookcase (Outpost)" and the three books'), all later than 2011. The bookcase's
+// boxes, its menu and The Mysterious Adventurer's two pages match a 2011 recording
+// (youtube.com/watch?v=Zx3kY_imHmk, 15:04-15:12); "She" for a female reader follows its "He".
+// No 2011 view of the other texts, nor of how they were shown: the cards are message boxes,
+// The History of the Outpost the two-page book and The Times of Lathas a message box.
 
 [oploc1,makinghistory_shield_display_multiloc]
 ~mesbox("Inside the case is a giant shield, the plate reads: 'This shield comes from the Fourth age when people were fighting to become more settled and less nomadic'.");
@@ -57,7 +59,7 @@ return($text);
 // lines for quests not in the game, and the two that could be more than one quest (Guthix's
 // stone, the Dagannoth), are left out.
 [proc,making_history_adventurer_text]()(string)
-def_string $text = "Word is spreading of a brave and intelligent adventurer who goes by the name '<displayname>', <text_gender("he", "she")> has talked to a great many people, helping solve problems and improving their lives.||The list of achievements include:";
+def_string $text = "Word is spreading of a brave and intelligent adventurer who goes by the name '<displayname>', <text_gender("He", "She")> has talked to a great many people, helping solve problems and improving their lives.||The list of achievements include:";
 if (%demonslayer_main = ^demon_complete) {
     $text = append($text, "|| - Confronting the demon Delrith with the sword, Silverlight.");
 }

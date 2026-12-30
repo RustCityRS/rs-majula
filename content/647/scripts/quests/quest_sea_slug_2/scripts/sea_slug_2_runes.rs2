@@ -2,8 +2,9 @@
 // "Crafting the runes" (post-2011, single source), quest page "Shaping runes" (rev 557440, 2011-05-07):
 // the pages' Shape options, with a chisel, rune or pure essence and the Commorb v2, give a blank rune
 // (it can fail and break the essence), and the blank rune used on its altar empowers it (it can fail
-// and destroy the blank). Unsourced, see the PR list: the failure rates, any Runecrafting xp (none
-// given) and the refusal when the chisel or Commorb v2 is missing (the engine's default message).
+// and destroy the blank). The shaping line is youtube Q-GSqwNmR8g 19:24 (2011-09-18). Unsourced,
+// see the PR list: the failure rates and the refusal when the chisel or Commorb v2 is missing (the
+// engine's default message).
 // Page 1 shapes earth (op 2) and air (op 3), page 2 fire and water, page 3 mind (cache obj ops).
 [opheld2,slug2_page1] ~slug2_shape(slug2_rune_earth_blank);
 [opheld3,slug2_page1] ~slug2_shape(slug2_rune_air_blank);
@@ -38,7 +39,11 @@ if (random(^slug2_shape_fail) = 0) {
     return;
 }
 inv_add(inv, $blank, 1);
-mes("You managed to shape the rune essence into the desired shape.");
+// STAND-IN: the total xp counter goes up by 2 on each action (youtube Q-GSqwNmR8g 19:24-21:02)
+// without naming the skill: shaping is taken as Crafting, empowering as Runecrafting, and a
+// failed shaping gives none.
+stat_advance(crafting, 20);
+mes("You manage to shape the rune essence into the desired shape.");
 
 // A blank rune used on the altar of its element (the altar loc's rune_type), from [oplocu,_rc_altar].
 [proc,slug2_empower](namedobj $blank, namedobj $empowered, int $altar)
@@ -47,6 +52,8 @@ if (loc_param(rune_type) ! $altar | %slug2_main < ^slug2_has_page | %slug2_main 
     return;
 }
 inv_del(inv, $blank, 1);
+// STAND-IN: 2 Runecrafting xp on every attempt, failed or not (see [proc,slug2_shape]).
+stat_advance(runecraft, 20);
 if (random(^slug2_empower_fail) = 0) {
     mes("You attempt to empower the rune but fail, destroying the essence.");
     return;

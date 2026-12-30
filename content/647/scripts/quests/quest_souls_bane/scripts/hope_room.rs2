@@ -2,7 +2,7 @@
 // three times (smaller each time); when all are gone the Bridge of Hope appears. Transcript (wayback
 // 2016): "A bridge of hope! Tolna should feel that help is at hand by now!"
 // Unsourced (For-Tyler list): the creatures' spawn tiles, respawn on re-entry, their lifetime, whether
-// they fight back and how hard, and the bridge locs having no multiloc in the cache (they are always shown).
+// the retreat distance, and the bridge locs having no multiloc in the cache (they are always shown).
 
 [proc,soulbane_hope_npc]()(boolean)
 if (npc_type = soulbane_hope_monst3 | npc_type = soulbane_hope_monst2 | npc_type = soulbane_hope_monst1) {
@@ -35,11 +35,21 @@ if (npc_find(0_47_81_12_18, soulbane_hope_monst3, 25, 0) = true | npc_find(0_47_
 [ai_queue3,soulbane_hope_monst3]
 def_coord $tile = npc_coord;
 gosub(npc_death);
+if (npc_findhero = true) {
+    npc_add($tile, soulbane_hope_monst2, 3000);
+    ~soulbane_hope_retreat;
+    return;
+}
 npc_add($tile, soulbane_hope_monst2, 3000);
 
 [ai_queue3,soulbane_hope_monst2]
 def_coord $tile = npc_coord;
 gosub(npc_death);
+if (npc_findhero = true) {
+    npc_add($tile, soulbane_hope_monst1, 3000);
+    ~soulbane_hope_retreat;
+    return;
+}
 npc_add($tile, soulbane_hope_monst1, 3000);
 
 // The third kill is final; the player counts it (a queue, as an npc script cannot write a varp).
@@ -63,8 +73,9 @@ if (%soulbane_hope_killedtally >= 5) {
     ~chatplayer("<p,happy>A bridge of hope! Tolna should feel that help is at hand by now!");
 }
 
-// The exit past the bridge leads on to Tolna's room (l46_81, level 1, beside its exit loc 23,28); the
-// entry tile is unsourced (For-Tyler list).
+// The exit past the bridge leads on to Tolna's room (l46_81, level 1). The player arrives on the room
+// floor east of its exit loc (23,28); 23,27 is blocked floor behind the wall. Entry tile unsourced
+// (For-Tyler list).
 [oploc1,soul_bane_hwall_void_exit]
 if (%soulbane_hope_bridgepres = 0) {
     return;
@@ -73,5 +84,6 @@ if (%soulbane_hope_bridgepres = 0) {
 
 [proc,soulbane_enter_tolna]
 %soulbane_curroom = ^souls_bane_room_tolna;
-p_telejump(1_46_81_23_27);
+~music_unlock_play(music_No_Way_Out);
+p_telejump(1_46_81_24_28);
 ~soulbane_tolna_arrive;
