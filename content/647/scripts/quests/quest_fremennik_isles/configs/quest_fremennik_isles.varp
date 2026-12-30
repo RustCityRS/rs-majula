@@ -1,4 +1,6 @@
 // Ours, server only: the clock of the jester's show (ticks since the panel opened).
+// protect=no: the softtimer that counts it runs without protected access.
 // Id 2072: a cache varp nothing reads (a new id would grow the client's varp table and its CRC).
 [frisd_show_tick]
 scope=temp
+protect=no

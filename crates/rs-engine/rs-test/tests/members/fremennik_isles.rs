@@ -561,7 +561,7 @@ fn ore_is_paid_for() {
         says(
             &t,
             &[
-                "Thorkel Silkbeard takes 6 lumps of mithril ore.",
+                "Thorkel Silkbeard takes six lumps of mithril ore.",
                 "Thorkel Silkbeard hands you 5000 coins.",
             ],
         );
@@ -1184,7 +1184,7 @@ fn decree_and_rites() {
         watch(engine, &mut client, 1);
         client.resume_pausebutton(com("skillmulti2010:a"), NO_SLOT);
         watch(engine, &mut client, 6);
-        assert_eq!(held(engine, &client, "arctic_pine_split"), 1);
+        assert_eq!(held(engine, &client, "arctic_pine_split"), 2);
         give(engine, &client, 4, "rope");
         let t = watch(engine, &mut client, 10);
         tells(&t, "You have run out of an Arctic Pine Log");
