@@ -14,6 +14,12 @@ switch_obj (last_useitem)
     case bucket_empty, jug_empty : @water_fill(last_useslot, last_slot);
     case potato, cooked_meat, cooked_chicken : @make_incomplete_stew(last_useslot);
     case water_skin3, water_skin2, water_skin1, water_skin0 : @water_fill(last_useslot, last_slot);
+    case nettles_picked : {
+        inv_del(inv, nettles_picked, 1);
+        inv_del(inv, bowl_water, 1);
+        inv_add(inv, bowl_nettlewater, 1);
+        mes("You put the nettles into the bowl of water.");
+    }
     case default : ~displaymessage(^dm_default);
 }
 

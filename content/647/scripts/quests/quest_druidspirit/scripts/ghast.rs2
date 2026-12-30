@@ -98,9 +98,8 @@ if (finduid(%npc_aggressive_player) = true) {
     }
     %lastcombat = null; // allows other npcs to hunt you immediately
 }
-npc_anim(npc_param(death_anim), 0);
 spotanim_npc(ghast_spotdeath, 0, 0);
-npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
+~npc_death_fall;
 npc_del;
 if(npc_findhero = ^false) {
     return;

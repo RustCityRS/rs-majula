@@ -19,6 +19,11 @@ if (p_finduid(uid) = true) {
         p_run(^player_run_off);
         return;
     }
+    if (%ahoy_disguise ! 0) {
+        mes("You are unable to run while wearing the bedsheet.");
+        p_run(^player_run_off);
+        return;
+    }
     if (runenergy < 100) {
         p_run(^player_run_off);
         return;

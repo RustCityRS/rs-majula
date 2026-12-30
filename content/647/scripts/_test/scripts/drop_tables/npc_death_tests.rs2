@@ -1,0 +1,69 @@
+#testscript
+
+// How long a dying npc stays (skill_combat/configs/npc_death.enum): its death runs on the first
+// tick, it is there for the row's ticks, then it goes and its drop appears, both on one tick.
+// 2010-2011 recordings: the npc's health bar goes and the bones appear in the same picture
+// (YouTube JeQbGQUhytE @ 45.4s, 2_SGofKKkBY @ 2:47, yNKyaKCLong @ 4:44).
+
+// A cow: 1.76 seconds to its last pose, 3 ticks.
+[label,test_a_cow_stays_until_its_last_pose_then_drops]
+setup_player("test_player")
+p_telejump(0_50_50_36_60) // a tile where no other test leaves bones
+npc_add(movecoord(coord, 2, 0, 0), cow, 50)
+def_coord $at = npc_coord;
+npc_setmode(none)
+test_tick(5) // it has stood still long enough for npc_arrivedelay
+assert_true(npc_findexact($at, cow))
+npc_heropoints(80)
+npc_queue(3, 0, 0)
+test_tick(3)
+assert_true(npc_findexact($at, cow))
+assert_false(obj_find($at, bones))
+test_tick(1)
+assert_false(npc_findexact($at, cow))
+assert_true(obj_find($at, bones))
+
+// An Abyssal demon: 0.82 seconds, at least 2 ticks.
+[label,test_an_abyssal_demon_stays_two_ticks]
+setup_player("test_player")
+p_telejump(0_50_50_30_36)
+npc_add(movecoord(coord, 2, 0, 0), slayer_abyssal, 50)
+def_coord $at = npc_coord;
+npc_setmode(none)
+test_tick(5) // it has stood still long enough for npc_arrivedelay
+assert_true(npc_findexact($at, slayer_abyssal))
+npc_queue(3, 0, 0)
+test_tick(2)
+assert_true(npc_findexact($at, slayer_abyssal))
+test_tick(1)
+assert_false(npc_findexact($at, slayer_abyssal))
+
+// A Kurask: 2.36 seconds, 4 ticks (YouTube NHwRE_Pmez4 @ 3:40-3:42).
+[label,test_a_kurask_stays_four_ticks]
+setup_player("test_player")
+p_telejump(0_50_50_30_42)
+npc_add(movecoord(coord, 2, 0, 0), kurask, 50)
+def_coord $at = npc_coord;
+npc_setmode(none)
+test_tick(5) // it has stood still long enough for npc_arrivedelay
+assert_true(npc_findexact($at, kurask))
+npc_queue(3, 0, 0)
+test_tick(4)
+assert_true(npc_findexact($at, kurask))
+test_tick(1)
+assert_false(npc_findexact($at, kurask))
+
+// Ulfric: his own param, 3 ticks, where human_death has 4 (YouTube JeQbGQUhytE @ 43.6-45.4s).
+[label,test_ulfric_stays_three_ticks]
+setup_player("test_player")
+p_telejump(0_50_50_30_48)
+npc_add(movecoord(coord, 2, 0, 0), olaf2_ulfric, 50)
+def_coord $at = npc_coord;
+npc_setmode(none)
+test_tick(5) // it has stood still long enough for npc_arrivedelay
+assert_true(npc_findexact($at, olaf2_ulfric))
+npc_queue(3, 0, 0)
+test_tick(3)
+assert_true(npc_findexact($at, olaf2_ulfric))
+test_tick(1)
+assert_false(npc_findexact($at, olaf2_ulfric))

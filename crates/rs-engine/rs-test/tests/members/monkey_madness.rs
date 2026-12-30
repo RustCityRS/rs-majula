@@ -943,9 +943,11 @@ fn the_10th_squad_s_killing_hit_heals_the_demon_to_a_tenth() {
             engine.tick();
             client.packets();
             after = life(engine);
-            if after != 1 {
+            // Its own regeneration, a point at a time, is no heal: back to 1.
+            if after > 2 {
                 break;
             }
+            engine.get_npc_mut(demon).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         }
         set_recording(false);
         let tenth = DEMON_LIFE_POINTS / 10;
