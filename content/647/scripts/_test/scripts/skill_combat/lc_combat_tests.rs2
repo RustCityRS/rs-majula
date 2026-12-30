@@ -1,0 +1,73 @@
+#testscript
+
+// The salve amulet: 15%, and 20% enchanted (2011 wiki, mirror revids 551981
+// and 551982), to melee damage and accuracy against the undead.
+[label,test_the_salve_amulet_adds_melee_damage_to_the_undead]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), sos_death_ankou, 50)
+%damagetype = ^slash_style
+assert_eq(~npc_max_dealt(100, 0), 100)
+inv_setslot(worn, ^wearpos_front, crystalshard_necklace, 1)
+assert_eq(~npc_max_dealt(100, 0), 115)
+// ranged gets nothing
+%damagetype = ^ranged_style
+assert_eq(~npc_max_dealt(100, 0), 100)
+
+[label,test_the_enchanted_salve_amulet_adds_a_fifth]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), sos_death_ankou, 50)
+%damagetype = ^crush_style
+inv_setslot(worn, ^wearpos_front, lotr_crystalshard_necklace_upgrade, 1)
+assert_eq(~npc_max_dealt(100, 0), 120)
+
+[label,test_the_salve_amulet_does_nothing_to_the_living]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), cow, 50)
+%damagetype = ^slash_style
+inv_setslot(worn, ^wearpos_front, crystalshard_necklace, 1)
+assert_eq(~npc_max_dealt(100, 0), 100)
+
+[label,test_the_salve_amulet_adds_accuracy_against_the_undead]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), sos_death_ankou, 50)
+%damagetype = ^slash_style
+%com_slashattack = 1000
+inv_setslot(worn, ^wearpos_front, crystalshard_necklace, 1)
+assert_eq(~player_npc_attack_roll(^slash_style), 1150)
+
+// Haunted Mine: the ghost belongs to the player who raised it.
+[label,test_another_players_haunted_mine_ghost_is_refused]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), hauntedmine_boss_ghost, 50)
+%npc_attacking_uid = null
+assert_eq(~npc_is_attackable, ^false)
+
+[label,test_the_haunted_mine_ghost_answers_to_its_raiser]
+setup_player("test_player")
+%hauntedmine = ^hauntedmine_started
+npc_add(movecoord(coord, 1, 0, 0), hauntedmine_boss_key, 50)
+p_opnpc(1)
+test_tick(3)
+assert_eq(npc_find(coord, hauntedmine_boss_ghost, 5, 0), true)
+assert_eq(~npc_is_attackable, ^true)
+
+[label,test_nothing_is_dropped_in_koscheis_arena]
+setup_player("test_player")
+p_teleport(2_41_157_47_50)
+test_tick(2)
+inv_add(inv, bronze_sword, 1)
+~dropslot(0)
+assert_eq(inv_total(inv, bronze_sword), 1)
+
+[label,test_rapid_restore_ends_with_the_other_prayers]
+setup_player("test_player")
+%prayer6 = ^true
+cleartimer(stat_regen)
+settimer(stat_regen, 50)
+~prayer_deactivate_all
+stat_sub(attack, 5, 0)
+def_int $drained = stat(attack)
+test_tick(60)
+assert_eq(stat(attack), $drained)
+test_tick(50)
+assert_eq(stat(attack), add($drained, 1))
