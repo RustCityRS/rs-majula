@@ -482,3 +482,86 @@ fn bolt_racks_fit_only_karils_crossbow() {
         &[],
     );
 }
+
+/// The hand cannon's ball leaves 17 cycles before a bolt does, and its hit still
+/// comes on the tick a bolt's would: in the 2011 recording the hitsplat shows
+/// about 1.5 seconds after the flame
+/// (https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s, 2011-09-20).
+#[test]
+fn the_hand_cannon_hits_no_sooner_than_a_crossbow() {
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let mut gaps = Vec::new();
+        for (weapon, ammo, flight) in [
+            ("barrows_karil_weapon", "barrows_karil_ammo", (27, 41, 71)),
+            ("ra3_arquebus", "ra3_arquebus_shot", (2143, 24, 54)),
+        ] {
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning("archer").expect("login");
+            engine.tick();
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let ra3 = engine.cache.varps.get_by_debugname("ra3_base").unwrap().id;
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            for stat in 0..player.stats.base_levels.len() {
+                player.stats.base_levels[stat] = 99;
+                player.stats.levels[stat] = 99;
+            }
+            player
+                .vars
+                .set(ra3.g2(), VarValue::Int(FORGIVENESS_COMPLETE));
+            for (slot, name) in [weapon, ammo].into_iter().enumerate() {
+                let held = engine.cache.objs.get_by_debugname(name).unwrap().id;
+                let count = if slot == 1 { 100 } else { 1 };
+                let player = engine.harness_player_mut(client.pid).unwrap();
+                player
+                    .invs
+                    .get_mut(&inv)
+                    .expect("backpack")
+                    .set(slot as u16, held, count);
+                client.if_button(2, BACKPACK, slot as u16, held);
+                engine.tick();
+            }
+
+            let cow = engine.cache.npcs.get_by_debugname("cow_12362").unwrap().id;
+            let (nid, x, z) = engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .map(|n| (n.npc.uid.nid(), n.npc.uid.id(), n.npc.pathing.coord))
+                .find(|(_, id, c)| *id == cow && (3256..3265).contains(&c.x()))
+                .map(|(nid, _, c)| (nid, c.x(), c.z()))
+                .expect("a cow");
+            let npc = &mut engine.get_npc_mut(nid).unwrap().npc;
+            npc.default_mode = NpcMode::None;
+            npc.interaction.target_op = Some(NpcMode::None as u8);
+            npc.pathing.clear_waypoints();
+            npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
+            // five tiles off, so that 17 cycles make a tick's difference
+            engine.harness_telejump(client.pid, x - 5, 0, z);
+            for _ in 0..8 {
+                engine.tick();
+            }
+            client.packets();
+
+            set_recording(true);
+            forget_calls();
+            client.op_npc(2, nid);
+            let target = nid.raw() as i16 + 1;
+            let (mut shot, mut hit) = (None, None);
+            for tick in 0..12 {
+                engine.tick();
+                if shot.is_none() && flew(&client.packets(), target, flight) {
+                    shot = Some(tick);
+                }
+                if hit.is_none() && !calls_for("npc_damage").is_empty() {
+                    hit = Some(tick);
+                }
+                forget_calls();
+            }
+            set_recording(false);
+            let shot = shot.unwrap_or_else(|| panic!("{weapon}: no {flight:?}"));
+            gaps.push(hit.expect("a hit") - shot);
+        }
+        assert_eq!(gaps[1], gaps[0], "ticks to the hit, [bolt, ball]");
+    });
+}
