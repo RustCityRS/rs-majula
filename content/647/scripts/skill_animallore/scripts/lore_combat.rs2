@@ -188,11 +188,11 @@ if (npc_getmode ! opnpc2 & finduid(%npc_attacking_uid) = true) {
 npc_setmode(null);
 ~npc_death_fall;
 if (finduid(%npc_attacking_uid) = true) {
-    queue(lore_familiar_died, 0, 0);
+    // At once, not from the owner's queue: a queue waits while a window is open, and the familiar
+    // regenerates and walks on meanwhile. The owner's window is left open.
+    // No source found: whether 2011 closed the owner's window when the familiar died.
+    ~lore_dismiss;
 }
-
-[queue,lore_familiar_died](int $_unused)
-~lore_dismiss;
 
 // The Attack button, on Follower Details and on the orb: the familiar attacks the npc aimed at.
 // 2011's: cache 786: 662:65 and 747:14 / 747:23 take an npc or a player as target, verb "Attack",

@@ -1338,6 +1338,8 @@ scope=perm
 
 // 276
 [follower_uid]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 type=npc_uid
 scope=temp
 
@@ -2092,6 +2094,8 @@ scope=perm
 
 // 448
 [follower_obj]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 // Server key: the pouch of the familiar out (289 types its follower_obj the same).
@@ -4694,6 +4698,8 @@ scope=perm
 
 // 1174
 [lore_npc_head]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 // Server key: the familiar whose head Follower Details shows.
@@ -4701,11 +4707,15 @@ type=npc
 
 // 1175
 [lore_npc_stats]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 
 // 1176
 [lore_timer_var]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 
