@@ -16,6 +16,7 @@
 ^sum2_bit_jallek_told = 3
 ^sum2_bit_graves_told = 4
 ^sum2_bit_thanked_inside = 5
+^sum2_bit_corpse_looted = 6
 
 // Requirements: cache 786 struct_654 (Spirit of Summer and these base levels).
 ^sum2_req_summoning = 23
@@ -37,3 +38,28 @@
 ^sum2_void_source = 0_41_87_0_0
 // STAND-IN: how long the spirits of the scene stay, ticks.
 ^sum2_void_spirit_ticks = 3000
+
+// The mine north of the farm: the arrival tiles outside (sum2_cave_entrance_multi1 3209,3780 and
+// _multi2 2917,4335) and inside its first room (l45_68: level 1 the real cave, level 0 the spirit
+// one). STAND-IN: the arrival tiles are unsourced.
+^sum2_real_door = 0_50_59_14_6
+^sum2_spirit_door = 0_45_67_42_49
+^sum2_real_cave_in = 1_45_68_5_20
+^sum2_spirit_cave_in = 0_45_68_5_20
+
+// STAND-IN: the Spirit Beast's patrol north of the spirit farm, how near a familiar draws it, how
+// long it stays, how far the player may go from it and what its shove takes are all unsourced
+// (the quest guide gives a patrol route and "a small amount of damage" only).
+^sum2_beast_patrol_west = 0_45_67_44_45
+^sum2_beast_patrol_east = 0_45_67_58_45
+^sum2_beast_patrol_ticks = 20
+^sum2_beast_notice = 8
+^sum2_beast_leash = 60
+^sum2_beast_ticks = 3000
+^sum2_beast_shove_damage = 10
+
+// STAND-IN: where the elders stand by the spirit farm is unsourced.
+^sum2_elder_erik = 0_46_66_0_60
+^sum2_elder_meranek = 0_46_66_0_58
+^sum2_elder_jallek = 0_46_66_3_58
+^sum2_elder_summer = 0_46_66_3_60

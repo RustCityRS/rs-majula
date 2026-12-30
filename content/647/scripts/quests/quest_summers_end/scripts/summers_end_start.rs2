@@ -75,6 +75,7 @@ if (%sum1_farm_portal_visible = 1 & distance(coord, ^sum2_real_portal) <= ^sum2_
     p_telejump(^sum2_spirit_farm);
     // As into the spirit village: the overlay goes up after wilderness_exit has run.
     queue(sum1_open_spirit_overlay, 2, 0);
+    ~sum2_spirit_farm_arrive;
     return;
 }
 if (distance(coord, ^sum2_spirit_portal) <= ^sum2_portal_reach) {

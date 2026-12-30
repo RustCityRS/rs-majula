@@ -1,0 +1,269 @@
+// Summer's End: the mine north of the farm is collapsed in the real world, which opens it in the
+// Spirit Realm, and a familiar made from a blue charm lures the Spirit Beast in. Lines from the
+// wiki transcript (oldid 10803852; the game messages from its latest revision, post-2011); the
+// quest guide (rev 556098) for the order.
+
+// The real mine: sum2_cave_entrance_multi1 shows sum1_cave_entrance until sum2_cave_collapsed.
+[oploc1,sum2_cave_entrance_multi1]
+p_telejump(^sum2_real_cave_in);
+
+[oploc2,sum2_cave_entrance_multi1]
+// No source found: the line for a player with no pickaxe, nor the swing's animation.
+if (%sum2_quest ! ^sum2_elders_heard | %sum2_cave_collapsed = 1 | ~pickaxe_checker = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%sum2_cave_collapsed = 1;
+mes("You mine away the support from the cave entrance and it collapses.");
+
+// The spirit mine: open once the real one has fallen.
+[oploc1,sum2_cave_entrance_multi2]
+if (%sum2_quest >= ^sum2_beast_lured) {
+    p_telejump(^sum2_spirit_cave_in);
+    return;
+}
+if (%sum2_quest ! ^sum2_elders_heard) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// The Beast follows only if it is after the familiar as the player goes in.
+if (~sum2_blue_familiar = false | npc_finduid(%sum2_beast_uid) = false | .npc_finduid(%follower_uid) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $gap = npc_range(.npc_coord);
+if ($gap > ^sum2_beast_notice) {
+    ~displaymessage(^dm_default);
+    return;
+}
+npc_del;
+%sum2_quest = ^sum2_beast_lured;
+if ($gap <= 2) {
+    mes("The Beast devours your familiar as you head through the cave entrance, but you are lucky and the beast follows you in.");
+    ~lore_dismiss;
+}
+p_telejump(^sum2_spirit_cave_in);
+
+[oploc1,sum1_cave_exit]
+if (coordy(coord) = 0) {
+    p_telejump(^sum2_spirit_door);
+    return;
+}
+p_telejump(^sum2_real_door);
+
+[oploc1,sum1_cave_altar]
+@pray_at_altar(stat_base(prayer));
+
+// The skeleton inside: in the Spirit Realm it carries something only if it was looted in the real
+// world.
+[oploc1,sum2_corpse]
+if (coordy(coord) = 0 & testbit(%sum2_server, ^sum2_bit_corpse_looted) = false) {
+    mes("The corpse is not carrying any items that you can loot.");
+    return;
+}
+if (inv_freespace(inv) < 4) {
+    mes("You do not have sufficient space in your backpack to carry the items you find on the corpse.");
+    return;
+}
+inv_add(inv, bronze_pickaxe, 1);
+inv_add(inv, mithril_axe, 1);
+inv_add(inv, spade, 1);
+inv_add(inv, tinderbox, 1);
+if (coordy(coord) ! 0) {
+    %sum2_server = setbit(%sum2_server, ^sum2_bit_corpse_looted);
+}
+
+[oplocu,sum1_cave_pyre_logs_0]
+if (coordy(coord) ! 0 & last_useitem = tinderbox) {
+    mes("Starting a big fire here would probably fill the cave with smoke, which wouldn't be too good.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// The familiar: any made from a blue charm is new to the Beast (the guide).
+[proc,sum2_blue_familiar]()(boolean)
+if (~lore_has_familiar = false) {
+    return(false);
+}
+if (oc_param(%follower_obj, param_542) = lore_outsider_charm) {
+    return(true);
+}
+return(false);
+
+// Coming through the farm's portal before the Beast is in the mine: the elders wait by the farm
+// and the player's Beast walks north of it.
+[proc,sum2_spirit_farm_arrive]
+if (%sum2_quest ! ^sum2_elders_heard) {
+    return;
+}
+if (npc_find(^sum2_elder_erik, sum2_ghost_erik_bonde, 2, ^vis_off) = false) {
+    npc_add(^sum2_elder_erik, sum2_ghost_erik_bonde, ^sum2_beast_ticks);
+}
+if (npc_find(^sum2_elder_meranek, sum2_ghost_meranek_thanatos, 2, ^vis_off) = false) {
+    npc_add(^sum2_elder_meranek, sum2_ghost_meranek_thanatos, ^sum2_beast_ticks);
+}
+if (npc_find(^sum2_elder_jallek, sum2_ghost_jallek_lenkin, 2, ^vis_off) = false) {
+    npc_add(^sum2_elder_jallek, sum2_ghost_jallek_lenkin, ^sum2_beast_ticks);
+}
+if (npc_find(^sum2_elder_summer, sum2_ghost_summer_bonde, 2, ^vis_off) = false) {
+    npc_add(^sum2_elder_summer, sum2_ghost_summer_bonde, ^sum2_beast_ticks);
+}
+if (npc_finduid(%sum2_beast_uid) = true) {
+    if (%npc_attacking_uid = uid) {
+        return;
+    }
+}
+npc_add(^sum2_beast_patrol_west, sum2_spirit_beast_powerful, ^sum2_beast_ticks);
+%npc_attacking_uid = uid;
+%sum2_beast_uid = npc_uid;
+npc_settimer(1);
+
+// The Beast walks its round until a familiar comes near, then goes for it; a player in its way is
+// shoved aside (it has no Attack option: walking into it is the fight).
+[ai_timer,sum2_spirit_beast_powerful]
+if (p_finduid(%npc_attacking_uid) = false) {
+    if (finduid(%npc_attacking_uid) = false) {
+        npc_del;
+    }
+    return;
+}
+if (%sum2_quest ! ^sum2_elders_heard | %sum2_beast_uid ! npc_uid | npc_range(coord) > ^sum2_beast_leash) {
+    npc_del;
+    return;
+}
+if (~lore_has_familiar = true & .npc_finduid(%follower_uid) = true) {
+    def_coord $familiar = .npc_coord;
+    def_int $gap = npc_range($familiar);
+    if ($gap <= 1) {
+        if (~sum2_blue_familiar = true) {
+            queue(sum2_beast_ate, 0, 1);
+        } else {
+            queue(sum2_beast_ate, 0, 0);
+        }
+        return;
+    }
+    if ($gap <= ^sum2_beast_notice) {
+        npc_setmode(none);
+        npc_walk($familiar);
+        ~sum2_beast_shove;
+        return;
+    }
+}
+npc_setmode(none);
+if (modulo(divide(map_clock, ^sum2_beast_patrol_ticks), 2) = 0) {
+    npc_walk(^sum2_beast_patrol_east);
+} else {
+    npc_walk(^sum2_beast_patrol_west);
+}
+~sum2_beast_shove;
+
+// The Beast is the active npc.
+[proc,sum2_beast_shove]
+if (npc_range(coord) > 0) {
+    return;
+}
+mes("The Beast isn't interested in fighting you, and shoves you out of its way.");
+~sum2_knock_back(npc_coord);
+~damage_self(^sum2_beast_shove_damage);
+
+// Two tiles straight away from the Beast's middle (its corner is $beast, it is five wide).
+[proc,sum2_knock_back](coord $beast)
+def_int $dx = 3;
+if (coordx(coord) < add(coordx($beast), 2)) {
+    $dx = -3;
+}
+def_coord $to = movecoord(coord, $dx, 0, 0);
+if (lineofwalk(coord, $to) = true) {
+    p_teleport($to);
+}
+
+[queue,sum2_beast_ate](int $blue)
+if (~lore_has_familiar = false) {
+    return;
+}
+~lore_dismiss;
+if ($blue = 1) {
+    mes("You're too late, the Spirit Beast has already caught your familiar!");
+    mes("The Beast isn't interested in fighting you and shoves you out of its way.");
+    if (npc_finduid(%sum2_beast_uid) = true) {
+        ~sum2_knock_back(npc_coord);
+        ~damage_self(^sum2_beast_shove_damage);
+    }
+    return;
+}
+mes("The Spirit Beast devoured your familiar!");
+mes("Summer Bonde: <col=0000ff>The Beast appears to be too familiar with that type of soul from the experience with the discs. You should try some other kind.</col>");
+~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde, "<p,neutral>The Beast appears to be too familiar with that type of soul from the experience with the discs. You should try some other kind.");
+
+// The elders by the spirit farm.
+[opnpc1,sum2_ghost_erik_bonde]
+if (~sum2_elder_hears("Erik Bonde", sum2_ghost_erik_bonde) = false) {
+    return;
+}
+~chatnpc("<p,neutral>Thank you for wanting to help us out, <displayname>. Have you lured the Beast into the cave yet?");
+if (~p_choice2("What cave?", 1, "I'm working on it.", 2) = 2) {
+    ~chatplayer("<p,neutral>I'm working on it.");
+    return;
+}
+~chatplayer("<p,neutral>What cave?");
+~chatnpc("<p,neutral>The one just north of the farm. You should try to lure it using a recently summoned soul, like you did before. The Beast has probably grown familiar with the types you've already used to harm it with the discs, though, so you should");
+~chatnpc("<p,neutral>try using something that's new to it.");
+~chatplayer("<p,neutral>Sure, I can do that.");
+
+[opnpc1,sum2_ghost_meranek_thanatos]
+if (~sum2_elder_hears("Meranek Thanatos", sum2_ghost_meranek_thanatos) = false) {
+    return;
+}
+~chatnpc("<p,neutral>Erik and Jallek may have seemed a bit harsh last time you were here, but please don't think any less of them, <displayname>. We have suffered from the Beast for centuries, and time moves even more slowly when you're in constant pain.");
+~chatnpc("<p,neutral>We're just afraid it will get worse.");
+if (~p_choice2("What should I do now?", 1, "Yes, that's understandable.", 2) = 2) {
+    ~chatplayer("<p,neutral>Yes, that's understandable.");
+    return;
+}
+~chatplayer("<p,neutral>What should I do now?");
+~chatnpc("<p,neutral>Last time we tried to defeat the Beast, Jallek came up with a plan to break through its defences. We need to lure it into the cave north of the farm before we can put our plan into action, though.");
+~chatplayer("<p,neutral>Oh, yes, that's right, you want me to lure it into the cave.");
+~chatnpc("<p,neutral>That's correct. Then we will go from there.");
+
+[opnpc1,sum2_ghost_jallek_lenkin]
+if (~sum2_elder_hears("Jallek Lenkin", sum2_ghost_jallek_lenkin) = false) {
+    return;
+}
+~chatnpc("<p,neutral>You should know that we're really glad that you have come back to help us, <displayname>.");
+~chatplayer("<p,neutral>Even if I didn't want to, I don't have much choice. We can't let the Beast get through to RuneScape or even more people will suffer.");
+~chatnpc("<p,neutral>That is very true. Well, good luck.");
+if (~p_choice2("Wait, what was I supposed to do again?", 1, "Thank you.", 2) = 2) {
+    ~chatplayer("<p,neutral>Thank you.");
+    return;
+}
+~chatplayer("<p,neutral>Wait, what was I supposed to do again?");
+~chatnpc("<p,neutral>We have a plan to defeat the Beast, but first we must get it into the cave north of the farm. You should be able to lure it with a newly summoned soul, like you did before. But be careful, it has already become familiar with some of them,");
+~chatnpc("<p,neutral>so it needs to be something completely new.");
+~chatplayer("<p,neutral>Alright, I will do my best.");
+~chatnpc("<p,neutral>Thank you.");
+
+[opnpc1,sum2_ghost_summer_bonde]
+if (~sum2_elder_hears("Summer Bonde", sum2_ghost_summer_bonde) = false) {
+    return;
+}
+~chatnpc("<p,neutral>Thank you so much for coming back to help us, <displayname>. I hope we can defeat it before it's too late.");
+if (~p_choice2("What was I supposed to do again?", 1, "I hope so, too.", 2) = 2) {
+    ~chatplayer("<p,neutral>I hope so, too.");
+    return;
+}
+~chatplayer("<p,neutral>What was I supposed to do again?");
+~chatnpc("<p,neutral>You open the cave entrance north of the farm and get the beast in there. The elders think you will be able to lure it using one of those creatures like you did when you lured it to the discs. But apparently you should use a new type of");
+~chatnpc("<p,neutral>creature this time.");
+~chatplayer("<p,neutral>Oh yeah, that's right. I'll get right on it.");
+
+// Without the amulet a spirit only wails.
+[proc,sum2_elder_hears](string $name, npc $head)(boolean)
+if (%sum2_quest ! ^sum2_elders_heard) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc_specific($name, $head, "<p,neutral>Wooo woo woo.");
+    return(false);
+}
+return(true);
