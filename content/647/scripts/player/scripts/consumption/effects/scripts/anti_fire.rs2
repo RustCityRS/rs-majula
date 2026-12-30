@@ -9,7 +9,7 @@ def_obj $consumable = last_item;
 %dragonresist = calc(map_clock + 600);
 // change item to its next stage. default is null
 inv_setslot(inv, last_slot, oc_param($consumable, next_obj_stage), 1);
-~consume_effect_messages($consumable, stat(hitpoints), false);
+~consume_effect_messages($consumable, %life_points, false);
 
 [proc,set_antifire_login]
 if (%dragonresist < 1) {

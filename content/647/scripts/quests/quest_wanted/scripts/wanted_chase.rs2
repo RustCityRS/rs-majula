@@ -280,7 +280,8 @@ if ($done = 3) {
     ~chatnpc_specific("Solus Dellagar", wanted_solus, "<p,neutral>This charade bores me!");
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname> I am reading a huge power surge from Solus, be very careful...");
     spotanim_pl(wanted_teleport, 0, 0);
-    if (stat(hitpoints) > 3) ~damage_self(sub(multiply(stat(hitpoints), 10), 30));
+    // It leaves 30 life points: "as high as 960" at 990 (2011 wiki, Wanted!, revid 560672).
+    if (%life_points > 30) ~damage_self(sub(%life_points, 30));
     ~chatnpc_specific("Savant", wanted_savant, "<p,neutral><displayname>!!!");
     ~wanted_clue_clear;
     p_telejump(0_46_52_5_21);

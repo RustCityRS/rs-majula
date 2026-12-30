@@ -66,6 +66,7 @@ if (%life_points > $hp_before) {
 // 289's consume_effect_messages (player/scripts/consumption/effects/scripts/
 // consume_effects.rs2), which its potions print with; the rest of that file
 // comes with the consumption port. 289's vial_empty is 2011's vial.
+// $hitpoints is the life points before the item: the level does not move at 647.
 [proc,consume_effect_messages](obj $consumable, int $hitpoints, boolean $say)
 db_find(consume_messages_table:consumable, $consumable);
 def_dbrow $message_data = db_findnext;
@@ -127,7 +128,7 @@ if ($consumable ! null & oc_category($consumable) = potion) {
 // restore_message1 replaces consume_message1 when the item restores health
 // restore_message2 replaces consume_message2 when the item restores health
 
-if (compare($restore_message1, "0") ! 0 & $hitpoints < stat(hitpoints) & string_length($restore_message1) > 0) {
+if (compare($restore_message1, "0") ! 0 & $hitpoints < %life_points & string_length($restore_message1) > 0) {
     mes($restore_message1);
 } else if (compare($consume_message1, "0") ! 0) {
     // display default if consume_message1 is not defined
@@ -145,7 +146,7 @@ if ($message_data ! null & db_getfieldcount($message_data, consume_messages_tabl
     p_delay(db_getfield($message_data, consume_messages_table:message_delay, 0));
 }
 
-if (compare($restore_message2, "0") ! 0 & $hitpoints < stat(hitpoints)) {
+if (compare($restore_message2, "0") ! 0 & $hitpoints < %life_points) {
     // display default if restore_message2 is not defined
     if (string_length($restore_message2) > 0) {
         mes($restore_message2);
@@ -156,6 +157,6 @@ if (compare($restore_message2, "0") ! 0 & $hitpoints < stat(hitpoints)) {
 // say always replaces consume_message2
 if ($say = true) {
     say($consume_message2);
-} else if (compare($consume_message2, "0") ! 0 & string_length($consume_message2) > 0 & (string_length($restore_message2) < 0 | $hitpoints >= stat(hitpoints) | compare($restore_message2, "0") = 0)) {
+} else if (compare($consume_message2, "0") ! 0 & string_length($consume_message2) > 0 & (string_length($restore_message2) < 0 | $hitpoints >= %life_points | compare($restore_message2, "0") = 0)) {
     mes($consume_message2); // kinda scuffed but since restore_message2 has a default i think this is required
 }
