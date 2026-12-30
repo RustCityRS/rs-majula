@@ -211,6 +211,7 @@ if (inv_freespace(inv) = 0) {
 mes("You attempt to grab a feather from the phoenix's tail.");
 p_delay(0);
 if (stat_random(thieving, 128, 255) = false) {
+    // STAND-IN: 100 life points (10 times ten) has no 2011 source.
     ~fail_pick_pocket(10, 8, "phoenix's tail");
     return;
 }

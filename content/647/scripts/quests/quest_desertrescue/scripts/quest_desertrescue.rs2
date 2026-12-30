@@ -278,7 +278,8 @@ if(stat_random(agility, 150, 250) = false) {
     p_delay(4);
     anim(null, 0);
     mes("You slip a little and tumble the rest of the way down the slope.");
-    ~damage_self(7);
+    // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+    ~damage_self(70);
     return;
 }
 anim(tourtrap_qip_climb_cliff_pt1, 0);
@@ -826,7 +827,8 @@ if(inv_total(inv, thanainabarrel) > 0) {
 if(stat_random(agility, 100, 250) = false) {
     mes("You fail to fit yourself into the cart in time before it starts it's journey.");
     mes("You fall and hurt yourself.");
-    ~damage_self(2);
+    // The mine cart, "30 - 40 life points" (2011 wiki, The Tourist Trap, revid 557468, 2011-05-13).
+    ~damage_self(~random_range(30, 40));
     return;
 }
 if(%desertrescue = ^desertrescue_given_pineapple) %desertrescue = ^desertrescue_used_mine_cart;

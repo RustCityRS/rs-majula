@@ -61,7 +61,8 @@ if (~npc_check_notcombat_self = false) {
 npc_setmode(applayer2);
 // Every 4 ticks: her hits land @305.8, 308.4, 310.6, 313.0 and 315.6 on F (trnXcXDKn6Y, 2011-03-08),
 // 2.45 s apart; on G (2011-05-20) @197.8-208.6 five gaps average 2.2 s.
-~npc_cast_spell_with_forced_max_hit(^wind_rush, 4, 3);
+// STAND-IN: the max hit of 30 (three hitpoints) has no source.
+~npc_cast_spell_with_forced_max_hit(^wind_rush, 4, 30);
 
 // Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
 // Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once, and the defeated

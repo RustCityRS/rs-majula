@@ -21,7 +21,8 @@ if (last_useitem = elid_statuette & %elidquest = ^elid_has_statuette) {
 // Praying at the restored statuette.
 [oploc1,elid_statuette_placed]
 anim(human_pray, 0);
-stat_heal(hitpoints, 0, 100);
+// 289 fills the hitpoints; at 647 that is the life points, not the level.
+~heal_lifepoints(calc(stat_base(hitpoints) * 10));
 stat_heal(prayer, 0, 100);
 mes("You pray at the statuette and feel refreshed.");
 
