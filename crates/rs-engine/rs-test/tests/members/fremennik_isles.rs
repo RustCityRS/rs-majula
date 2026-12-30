@@ -12,7 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
@@ -359,6 +359,10 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     // Trials of the Fremennik done (`^viking_complete`).
     set_var(engine, &client, "viking", 10);
     seasoned(engine, &client);
+    // The levels were set without `[changestat]`: a click on the first combat style works out the
+    // attack roll and max hit from them, or the player fights like a level 1.
+    client.if_button(1, com("combat_side:button1"), 0xFFFF, TypeId::NULL);
+    settle(engine, &mut client, 1);
     client
 }
 
@@ -1100,6 +1104,8 @@ fn ten_kills_unlock_bridge() {
             .into_iter()
             .next()
             .expect("a counted troll is spawned");
+        // The others attack first, and whoever they fight cannot fight this one.
+        world::calm(engine, x, z, 20);
         beside_on(engine, &mut client, (x, z), level);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         let mut said: Vec<String> = Vec::new();
