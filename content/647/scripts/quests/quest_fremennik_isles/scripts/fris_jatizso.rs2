@@ -79,8 +79,9 @@ if (%fris_quest = ^fris_ore_asked) {
         $pay = 5000;
     }
     inv_add(inv, coins, $pay);
-    mes("Thorkel Silkbeard takes <~fris_ore_word> lumps of <lowercase(oc_name($ore))>.");
-    mes("Thorkel Silkbeard hands you <tostring($pay)> coins.");
+    // MJuqbU2n_xw 231.8 and 232.2 s.
+    ~mesbox("Thorkel Silkbeard takes <~fris_ore_word> lumps of <lowercase(oc_name($ore))>.");
+    ~mesbox("Thorkel Silkbeard hands you <tostring($pay)> coins.");
     ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you <displayname()>. If only our miners were as efficient as you.");
     %fris_quest = ^fris_ore_paid;
     ~chatnpc("<p,neutral>Right. Now let us get down to business, young <displayname()>. Let us hope we have no more interruptions.");
@@ -179,8 +180,8 @@ mes("You feed Hrafn the tuna.");
 [proc,fris_ore_ask_details]
 ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>We need <~fris_ore_word> pieces of <lowercase(oc_name(~fris_ore_obj))> for Keldagrim's merchants. The entrance to our mines are to the north-east of the western gatehouse, outside the walls.");
 
-// The ores and counts: tin 8, coal 7, mithril 6 (2011 wiki oldid 557273, RuneHQ, transcript).
-// STAND-IN: the Mining levels each ore is asked at (tin below 30, coal below 55): no source gives them.
+// The ores, counts and Mining levels: levels 1-29 tin 8, 30-54 coal 7, 55 up mithril 6 (2011 wiki
+// oldid 557273 lines 43 and 85).
 [proc,fris_ore_obj]()(obj)
 def_int $mining = stat_base(mining);
 if ($mining < 30) {

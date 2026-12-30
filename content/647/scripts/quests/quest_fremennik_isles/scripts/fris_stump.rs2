@@ -4,7 +4,10 @@
 // 2011). Splitting a log gives 42.5
 // Woodcutting xp (2011 wiki, The Fremennik Isles, oldid 519375); the Woodcutting level 54 is the
 // cache guide level. No source for a low-level message.
-// STAND-IN: the split ratio (one log to one split) and the animation (none): no source gives them.
+// The splitting (MJuqbU2n_xw, 2010-12-01: the make window at 609.8 s, a pack's one log for one
+// split at 612.5-616 s): five ticks each, and the running-out line of the 2011 Split log page
+// (mirror oldid 554989).
+// No source found: the animation, so there is none.
 [oploc1,iznot_shield_stump]
 if (map_members = ^false) {
     mes(^mes_members_feature);
@@ -16,9 +19,26 @@ if (stat(woodcutting) < 54) {
 if (inv_total(inv, arctic_pine_log) < 1) {
     return;
 }
+def_namedobj $product;
+def_int $count;
+$product, $count = ~skill_make("Choose how many you wish to make, then click on the item to begin.", ^skill_make_make, inv_total(inv, arctic_pine_log), arctic_pine_split, null, null, null, null);
+if ($product = null | $count < 1) {
+    return;
+}
+weakqueue*(fris_split_log, 5)($count);
+
+[weakqueue,fris_split_log](int $count)
+if (inv_total(inv, arctic_pine_log) < 1) {
+    mes("You have run out of an Arctic Pine Log");
+    return;
+}
 inv_del(inv, arctic_pine_log, 1);
 inv_add(inv, arctic_pine_split, 1);
 stat_advance(woodcutting, 425);
+mes("You make a split log of Arctic pine.");
+if ($count > 1) {
+    weakqueue*(fris_split_log, 5)(calc($count - 1));
+}
 
 [oplocu,iznot_shield_stump]
 if (map_members = ^false) {

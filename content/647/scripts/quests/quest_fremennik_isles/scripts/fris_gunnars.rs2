@@ -2,10 +2,12 @@
 // 2011's: rs-majula-spec 647/quests/fremennik_isles.toml and the transcript (runescape.wiki
 // Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
 // changed after 2011-05).
-// STAND-IN: chathead expressions (neutral), ferry tiles and free ferries: no source gives them.
+// The ferries are free and say where they leave from and for (mirror Mord Gunnars oldid 544121;
+// MJuqbU2n_xw 50.5, 271 and 274.5 s). Neitiznot's way back is by the same pattern.
+// STAND-IN: chathead expressions (neutral) and ferry tiles: no source gives them.
 // No source found: the Fremennik name, which no Trials script
 // stores, so the player's display name stands in; every ferry's destination tile (the ferryman's
-// own tile); that the ferries cost nothing; the refusal when Trials is not done (silent); Mord's
+// own tile); the refusal when Trials is not done (silent); Mord's
 // and Maria's talk on later visits (Mord at Jatizso and Maria at Neitiznot have none); Maria's
 // opening line, which the transcript marks as missing.
 [opnpc1,fris_r_ferryman_rellekka]
@@ -55,12 +57,19 @@ while ($choice ! 0) {
 }
 
 [label,fris_ferry_jatizso]
+mes("Leaving Rellekka for Jatizso.");
 p_telejump(0_37_59_53_5);
 
 [label,fris_ferry_neitiznot]
+mes("Leaving Rellekka for Neitiznot.");
 p_telejump(0_36_59_7_5);
 
-[label,fris_ferry_rellekka]
+[label,fris_ferry_from_jatizso]
+mes("Leaving Jatizso for Rellekka.");
+p_telejump(0_41_57_20_61);
+
+[label,fris_ferry_from_neitiznot]
+mes("Leaving Neitiznot for Rellekka.");
 p_telejump(0_41_57_20_61);
 
 [opnpc3,fris_r_ferryman_rellekka]
@@ -78,10 +87,10 @@ if (map_members = ^false) {
 @fris_ferry_neitiznot;
 
 [opnpc3,fris_r_ferryman_izso]
-@fris_ferry_rellekka;
+@fris_ferry_from_jatizso;
 
 [opnpc3,fris_r_ferry_iznot]
-@fris_ferry_rellekka;
+@fris_ferry_from_neitiznot;
 
 [opnpc1,fris_r_ferry_rellikka]
 if (map_members = ^false) {

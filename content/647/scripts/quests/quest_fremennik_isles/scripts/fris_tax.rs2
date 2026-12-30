@@ -1,7 +1,8 @@
 // Part 3 of the Fremennik Isles: the window tax round, the facial hair tax round and the way back to the King.
 // 2011's: the dialogue is the 2018 Wayback copy of runescape.wikia.com Transcript:The_Fremennik_Isles (not a 2011 revision).
 // 2011's: the six cache varbits frisd_*_taxcollected (bits 0-5 of fris_r2) and frisd_pub_favours (bits 6-7).
-// No source found: when a tax is refused, a shopkeeper already paid, or a stage without a tax: nothing is said.
+// A shopkeeper told a wrong amount says so (yB_OaWlramc, 2011-03-05, 199 s).
+// No source found: when a shopkeeper already paid, or a stage without a tax: nothing is said.
 
 // The king's talk from the bridges report to the facial hair round. Stage 75 is left to Part 4.
 [proc,fris_king_tax]
@@ -160,7 +161,7 @@ if ($answer = 1) {
 }
 
 // A window tax talk's amount: true when the entered amount is what the shopkeeper owes.
-// No source found: what happens at any other amount; the talk simply ends.
+// At any other amount the shopkeeper refuses, and the talk ends.
 [proc,fris_window_amount](int $owed)(boolean)
 p_countdialog;
 return(last_int = $owed);
@@ -176,6 +177,7 @@ if (%fris_quest = ^fris_tax_windows & %frisd_weaponmerchant_taxcollected = 0) {
     ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax. 1000gp per window.");
     ~chatnpc("<p,neutral>What? *sigh* How much do you want?");
     if (~fris_window_amount(6000) = false) {
+        ~chatnpc("<p,angry>That's not right. I'm not paying you that much!");
         return;
     }
     ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
@@ -211,6 +213,7 @@ if (%fris_quest = ^fris_tax_windows & %frisd_oremerchant_taxcollected = 0) {
     ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax to pay for the defence of the realm. It is 1000gp per window.");
     ~chatnpc("<p,neutral>Why should I pay a Window Tax when I don't want any windows. I'd be more than happy staring at the blank walls. How much money are we supposed to pay?");
     if (~fris_window_amount(8000) = false) {
+        ~chatnpc("<p,angry>That's not right. I'm not paying you that much!");
         return;
     }
     ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
@@ -250,6 +253,7 @@ if (%fris_quest = ^fris_tax_windows & %frisd_cook_taxcollected = 0) {
     ~chatnpc("<p,neutral>Why should I pay Window Tax when I don't want any windows. I'd be more than happy staring at the blank walls. How much money are we supposed to pay?");
     // 2011's: the wiki gives the eating hall 5000; the 2018 transcript says 8000 (the 24000 total agrees with 5000).
     if (~fris_window_amount(5000) = false) {
+        ~chatnpc("<p,angry>That's not right. I'm not paying you that much!");
         return;
     }
     ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");
@@ -318,6 +322,7 @@ if (%fris_quest = ^fris_tax_windows & %frisd_pub_taxcollected = 0) {
     ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax. 1000gp per window.");
     ~chatnpc("<p,neutral>What? *sigh* How much do you want?");
     if (~fris_window_amount(5000) = false) {
+        ~chatnpc("<p,angry>That's not right. I'm not paying you that much!");
         return;
     }
     ~chatnpc("<p,neutral>*sigh* It seems a lot of money for some windows.");

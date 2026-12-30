@@ -7,13 +7,18 @@
 // are the spec's; cache 786's interface 506 (frisd_jestertask: the seven buttons) and varpbit
 // frisd_missiontype, and its animations, for the show.
 // STAND-IN: chathead expressions (neutral) and every stage value: no source gives either.
-// STAND-IN: the show's order, count, timing and animations (below): no source gives them.
+// The show, both times (MJuqbU2n_xw, 2010-12-01, 338-349 s): the buttons are a side panel, the
+// minimap goes black, the jester says "Let me entertain you!" and the guards talk to each other
+// overhead, one line every 2.5 ticks. In the first Mawnis calls the acts, 5 ticks apart; an act
+// plays when its button is clicked. The first exchange's lines are that video's (339-349 s).
+// STAND-IN: what a wrong, late or missing click does (nothing: the show runs its time out); the
+// show ending without progress when the jester walks 16 tiles from Mawnis; its 35 ticks; which
+// guard speaks the hall lines and when "The jester's not bad." is said; which animation Dance and
+// Bow play (emote_dance and emote_bow).
+// Not built: the camera behind Mawnis, and the second show's calls (not read off any video).
 // No source found: the Fremennik name, which
 // no Trials script stores, so the player's display name stands in; the order, number and timing of
-// the show's controls (the cache gives the buttons and a 3-bit counter only: each of five
-// performances, by any button, has the guards speak the next two lines of their exchange over the
-// player's head, and the fifth ends the show; no camera is moved); which animation Dance and Bow
-// play (emote_dance and emote_bow); that the jester's pieces must be worn with both hands empty to
+// the show's controls; that the jester's pieces must be worn with both hands empty to
 // be let in (the transcript's Slug says so), and the silence of the guards when they are not; the
 // Burgher's and the engineer's line to a player who has not the rope or logs (none is said) and the
 // Burgher's repeat, at the bridges stage, of his transcript's last line;
@@ -48,10 +53,7 @@ if (%fris_quest = ^fris_briefed) {
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Actually his juggling was quite funny. Shame about the accident though.");
     ~chatnpc("<p,neutral>Bah, if he'd been a decent juggler, he could have juggled the battleaxe, flaming torches, and greased pigs we threw at him.");
     ~chatplayer("<p,neutral>I see, a tough crowd then. I'd better get this right! Let me entertain you!");
-    %frisd_missiontype = 0;
-    if_openmain(frisd_jestertask);
-    p_delay(2);
-    ~fris_jester_events;
+    ~fris_jester_start;
     return;
 }
 if (%fris_quest = ^fris_reported) {
@@ -153,10 +155,7 @@ if (%fris_quest = ^fris_slug2_briefed) {
     ~chatplayer("<p,neutral>Err, of course sire. I assure you this act will be somewhat different.");
     ~chatnpc("<p,neutral>Get on with it then.");
     ~chatplayer("<p,neutral>Let me entertain you.");
-    %frisd_missiontype = 0;
-    if_openmain(frisd_jestertask);
-    p_delay(2);
-    ~fris_jester_events;
+    ~fris_jester_start;
     return;
 }
 if (%fris_quest = ^fris_decree_given) {
@@ -285,7 +284,17 @@ if_setevents(frisd_jestertask:frisd_bowbutton, -1, -1, ^if_op1, 0, 0, false, fal
 [if_button1,frisd_jestertask:frisd_jigbutton] ~fris_perform(fris_human_jig, null);
 [if_button1,frisd_jestertask:frisd_bowbutton] ~fris_perform(emote_bow, null);
 
-// One performance: the animation, and the guards' next two lines.
+// The show opens: the panel in the side tabs, the black minimap, the jester's own shout.
+[proc,fris_jester_start]
+say("Let me entertain you!");
+%frisd_show_tick = 0;
+if_openside(frisd_jestertask);
+minimap_toggle(2);
+p_delay(2);
+~fris_jester_events;
+softtimer(fris_jester_show, 1);
+
+// One performance: the animation the button names.
 [proc,fris_perform](seq $seq, spotanim $spot)
 if (%fris_quest ! ^fris_briefed & %fris_quest ! ^fris_slug2_briefed) {
     return;
@@ -294,47 +303,106 @@ anim($seq, 0);
 if ($spot ! null) {
     spotanim_pl($spot, 92, 0);
 }
-def_int $n = %frisd_missiontype;
+
+// The show's clock: a call every 5 ticks, a line of talk every 2 or 3.
+[softtimer,fris_jester_show]
+def_int $t = %frisd_show_tick;
+%frisd_show_tick = calc($t + 1);
+if (npc_find(coord, fris_r_burgher, 16, 0) = false) {
+    clearsofttimer(fris_jester_show);
+    strongqueue(fris_show_left, 0, 0);
+    return;
+}
+if ($t >= 35) {
+    clearsofttimer(fris_jester_show);
+    strongqueue(fris_show_over, 0, 0);
+    return;
+}
+def_int $beat = calc($t % 5);
+def_int $line = calc($t / 5 * 2);
+if ($beat = 2) {
+    $line = calc($line + 1);
+}
 if (%fris_quest = ^fris_slug2_briefed) {
-    // The transcript's "Jester Redoux" exchange.
-    if ($n = 0) {
-        ~fris_npc_say(fris_r_gaurdcaptain, "So what do you think of the Burgher's Champion?");
-        ~fris_npc_say(fris_r_engineer, "<text_gender("He", "She")> seems honourable and courageous to me.");
-    } else if ($n = 1) {
-        ~fris_npc_say(fris_r_gaurdcaptain, "What about their collaboration with King Sorvott?");
-        ~fris_npc_say(fris_r_engineer, "Well I trust Mord Gunnars, and he works for the King.");
-    } else if ($n = 2) {
-        ~fris_npc_say(fris_r_gaurdcaptain, "And the Champion did help repair your bridges.");
-        ~fris_npc_say(fris_r_engineer, "Yes, well. So are your militia ready?");
-    } else if ($n = 3) {
-        ~fris_npc_say(fris_r_gaurdcaptain, "I have them anchored near Etceteria.");
-        ~fris_npc_say(fris_r_engineer, "Then I shall sail the potions to them tonight.");
-    } else {
-        ~fris_npc_say(fris_r_gaurdcaptain, "Then we are ready to launch our raid at dawn?");
-        ~fris_npc_say(fris_r_engineer, "Absolutely. Long live Burgher Burowgar.");
-        ~fris_npc_say(fris_r_gaurdcaptain, "And may the Troll King be short-lived!");
+    if ($beat = 0 | $beat = 2) {
+        ~fris_jester_talk2($line);
     }
-} else if ($n = 0) {
-    ~fris_npc_say(fris_r_gaurdcaptain, "When do we assault the caves?");
-    ~fris_npc_say(fris_r_engineer, "I can be ready in two days.");
-} else if ($n = 1) {
-    ~fris_npc_say(fris_r_gaurdcaptain, "Good, my recruits are nearly ready.");
-    ~fris_npc_say(fris_r_engineer, "How many militia have you trained?");
-} else if ($n = 2) {
-    ~fris_npc_say(fris_r_gaurdcaptain, "Seventeen, so far.");
-    ~fris_npc_say(fris_r_engineer, "More shields will be completed by noon.");
-} else if ($n = 3) {
-    ~fris_npc_say(fris_r_gaurdcaptain, "And the armour?");
-    ~fris_npc_say(fris_r_engineer, "I will finish the armour tomorrow.");
+    return;
+}
+if ($beat = 0 & $t <= 30) {
+    ~fris_jester_call(calc($t / 5));
+}
+if ($beat = 0 | $beat = 2) {
+    ~fris_jester_talk($line);
+}
+if ($t = 17) {
+    ~fris_npc_say(frisb_n_brg_grd_inside, "The bottle had a paper hat in it.");
+}
+if ($t = 25) {
+    ~fris_npc_say(frisb_n_brg_grd_inside, "The jester's not bad.");
+}
+
+// Mawnis's calls (MJuqbU2n_xw, 338-349 s).
+[proc,fris_jester_call](int $call)
+if ($call = 0 | $call = 6) {
+    ~fris_npc_say(fris_r_burgher, "Talk, fool");
+} else if ($call = 1 | $call = 3) {
+    ~fris_npc_say(fris_r_burgher, "Jig, you fool");
+} else if ($call = 2) {
+    ~fris_npc_say(fris_r_burgher, "Juggle, fool");
+} else if ($call = 4) {
+    ~fris_npc_say(fris_r_burgher, "Dance, fool");
 } else {
+    ~fris_npc_say(fris_r_burgher, "Pie in your face");
+}
+
+[proc,fris_jester_talk](int $line)
+if ($line = 0) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "When do we assault the caves?");
+} else if ($line = 1) {
+    ~fris_npc_say(fris_r_engineer, "I can be ready in two days.");
+} else if ($line = 2) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "Good, my recruits are nearly ready");
+} else if ($line = 3) {
+    ~fris_npc_say(fris_r_engineer, "How many militia have you trained?");
+} else if ($line = 4) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "Seventeen so far.");
+} else if ($line = 5) {
+    ~fris_npc_say(fris_r_engineer, "More shields will be completed by noon.");
+} else if ($line = 6) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "And the armour?");
+} else if ($line = 7) {
+    ~fris_npc_say(fris_r_engineer, "I will finish their armour tomorrow");
+} else if ($line = 8) {
     ~fris_npc_say(fris_r_gaurdcaptain, "And the two bridges we need repaired?");
+} else if ($line = 9) {
     ~fris_npc_say(fris_r_engineer, "I will fix them as soon as I can.");
 }
-%frisd_missiontype = calc($n + 1);
-if ($n = 4) {
-    %frisd_missiontype = 0;
-    if_close;
-    queue(fris_show_over, 0, 0);
+
+// The second show: the transcript's "Jester Redoux" exchange.
+[proc,fris_jester_talk2](int $line)
+if ($line = 0) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "So what do you think of the Burgher's Champion?");
+} else if ($line = 1) {
+    ~fris_npc_say(fris_r_engineer, "<text_gender("He", "She")> seems honourable and courageous to me.");
+} else if ($line = 2) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "What about their collaboration with King Sorvott?");
+} else if ($line = 3) {
+    ~fris_npc_say(fris_r_engineer, "Well I trust Mord Gunnars, and he works for the King.");
+} else if ($line = 4) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "And the Champion did help repair your bridges.");
+} else if ($line = 5) {
+    ~fris_npc_say(fris_r_engineer, "Yes, well. So are your militia ready?");
+} else if ($line = 6) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "I have them anchored near Etceteria.");
+} else if ($line = 7) {
+    ~fris_npc_say(fris_r_engineer, "Then I shall sail the potions to them tonight.");
+} else if ($line = 8) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "Then we are ready to launch our raid at dawn?");
+} else if ($line = 9) {
+    ~fris_npc_say(fris_r_engineer, "Absolutely. Long live Burgher Burowgar.");
+} else if ($line = 10) {
+    ~fris_npc_say(fris_r_gaurdcaptain, "And may the Troll King be short-lived!");
 }
 
 [proc,fris_npc_say](npc $npc, string $line)
@@ -342,7 +410,13 @@ if (npc_find(coord, $npc, 16, 0) = true) {
     npc_say($line);
 }
 
+[queue,fris_show_left]
+if_close;
+minimap_toggle(0);
+
 [queue,fris_show_over]
+if_close;
+minimap_toggle(0);
 if (%fris_quest = ^fris_slug2_briefed) {
     %fris_quest = ^fris_entertained2;
 } else {

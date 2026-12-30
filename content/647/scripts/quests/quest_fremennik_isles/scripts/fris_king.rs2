@@ -168,7 +168,9 @@ stat_advance(crafting, 50000);
 stat_advance(woodcutting, 100000);
 // The north-eastern runite bridge stands.
 %fris_m_b5 = 1;
-~send_quest_complete(^questlist_fris, fris_kingly_helm, 250, ^fris_questpoints, "You have completed<br>The Fremennik Isles!");
+// 2011's scroll (yB_OaWlramc, 2011-03-05, 857 s), the helm and the point on one line.
+~send_quest_complete2(^questlist_fris, fris_kingly_helm, 250, ^fris_questpoints, "You have completed the Fremennik Isles", "Access to a runite vein.|5K Crafting, 10K Woodcutting,|5K Construction XP|10K XP in 2 combat skills.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "Fremennik royal helm, 1 QP");
 
 [proc,fris_combat_xp](int $choice)
 switch_int ($choice) {
