@@ -5,6 +5,7 @@
 #![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
+use rs_pack::cache::VarValue;
 use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::names::BACKPACK;
@@ -13,6 +14,10 @@ use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 const RIGHTHAND: u16 = 3;
 const QUIVER: u16 = 13;
+/// Roving Elves (quest 90, `%varplayer_402` at 6), which the crystal bows ask
+/// for. The quest is not in our content yet.
+const ROVING_ELVES: u16 = 402;
+const ROVING_ELVES_COMPLETE: i32 = 6;
 
 /// A missile leaving for an npc one square away: its spotanim and the client
 /// cycles it leaves and lands at.
@@ -64,6 +69,9 @@ fn shoots(
             player.stats.base_levels[stat] = 99;
             player.stats.levels[stat] = 99;
         }
+        player
+            .vars
+            .set(ROVING_ELVES, VarValue::Int(ROVING_ELVES_COMPLETE));
         for (slot, name) in [Some(weapon), ammo].into_iter().flatten().enumerate() {
             let held = id(engine, name);
             // ammunition and thrown weapons by the stack
