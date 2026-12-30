@@ -205,7 +205,8 @@ stat_drain(agility, 0, 10);
 stat_drain(animallore, 0, 10);
 ~playerhit_n_melee(true, stat_base(hitpoints), npc_param(attackrate));
 
-// Cockatrice without a mirror shield: a quarter of combat stats and agility,
+// Cockatrice without a mirror shield: 40% of Attack, Strength, Ranged and
+// Magic and 20% of Defence, Prayer and Agility drained (Lost City's shares),
 // "up to 110 life points per hit". https://runescape.wiki/w/Cockatrice
 [ai_queue1,slayer_cockatrice] gosub(npc_default_retaliate_ap);
 [ai_applayer2,slayer_cockatrice] gosub(slayer_cockatrice_attack_reach);
@@ -311,10 +312,10 @@ stat_drain(agility, 0, 30);
 
 // Aberrant spectre: a ranged-reach Magic attack, Lost City's aberrant_attack
 // (content/291 skill_slayer/scripts/npcs/aberrant_specter.rs2). 2011 wiki,
-// "Aberrant spectre", revision 4305122: attacks with Magic, at most 119, and
-// without a nose peg "hit for 160 every hit and stats lowered drastically",
-// through Protect from Magic (that it lands through the prayer is also Lost City's).
-// https://runescape.wiki/w/Aberrant_spectre?oldid=4305122
+// "Aberrant spectre", mirror revid 517346: attacks with Magic, at most 119, and
+// without a nose peg "hit for 160 every hit and stats lowered drastically".
+// That this hit lands through Protect from Magic is Lost City's, not the wiki's.
+// https://wiki.runescape.tylertelis.com/index.php?oldid=517346
 [ai_queue1,slayer_abberant_spectre_1] gosub(npc_default_retaliate_ap);
 [ai_applayer2,slayer_abberant_spectre_1] gosub(slayer_spectre_attack);
 [ai_opplayer2,slayer_abberant_spectre_1] gosub(slayer_spectre_attack);

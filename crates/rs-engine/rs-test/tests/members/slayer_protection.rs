@@ -1,5 +1,5 @@
-//! Slayer level requirements and protective gear: an under-level player cannot
-//! attack a Slayer monster, and one without its protective item pays for it
+//! Slayer level requirements and protective gear: an under-level player does no
+//! damage to a Slayer monster, and one without its protective item pays for it
 //! (May 2011 wiki: Slayer monsters, Banshee, Earmuffs, Dust devil, Face mask).
 
 #![cfg(all(since_647, before_742))]
@@ -115,7 +115,7 @@ fn fight(engine: &mut Engine, client: &mut HarnessClient, nid: Nid, ticks: u32) 
 }
 
 #[test]
-fn a_banshee_cannot_be_attacked_below_15_slayer() {
+fn a_banshee_takes_no_damage_below_15_slayer() {
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         let (mut client, nid) = hunter(engine, "slayerlow", "slayer_banshee_1", 14);
@@ -127,7 +127,7 @@ fn a_banshee_cannot_be_attacked_below_15_slayer() {
             engine.tick();
             said.extend(HarnessClient::game_messages(&client.packets()));
         }
-        assert_eq!(npc_hp(engine, nid), full, "14 Slayer is refused");
+        assert_eq!(npc_hp(engine, nid), full, "14 Slayer does no damage");
         assert!(
             said.iter()
                 .any(|(_, m)| m == "You need a higher Slayer level to know how to wound this monster."),

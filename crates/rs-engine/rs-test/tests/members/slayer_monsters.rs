@@ -319,7 +319,7 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
         assert_eq!(death_spawns(engine, at), 0);
         let mut most = 0;
         client.op_npc(2, nid);
-        // Under the spawns' 100 ticks, so none has faded and been replaced.
+        // Spawns fade after 100 ticks and are replaced; never more than two at once.
         for tick in 0..400 {
             heal(engine, pid);
             if let Some(demon) = engine.get_npc_mut(nid) {

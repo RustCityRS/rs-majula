@@ -19,6 +19,8 @@ if (random(6) = 0) {
     npc_queue(6, 0, 0);
 }
 
+// STAND-IN: teleport graphic, spotanim 409 (abyssal_demon_teleport); Lost
+// City's abyssal_portal is its 332.
 [ai_queue5,slayer_abyssal]
 if (finduid(%npc_aggressive_player) = true) {
     spotanim_npc(abyssal_demon_teleport, 0, 0);
