@@ -168,7 +168,7 @@ const FREMENNIK: [(&str, u32, u16, u8, u16); 7] = [
 
 /// Spawns per map square: (mx, mz, spawns).
 const FREMENNIK_SQUARES: [(u16, u16, usize); 7] = [
-    (41, 57, 3),
+    (41, 57, 4),
     (41, 58, 8),
     (42, 56, 13),
     (42, 58, 9),

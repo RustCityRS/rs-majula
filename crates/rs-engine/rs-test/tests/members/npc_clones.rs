@@ -45,6 +45,13 @@ const TRIGGERS: &[(ServerTriggerType, &str)] = {
 const NOT_THE_BASE_S: &[(&str, &str, &str)] = &[
     // 289's rat drops no bones; the 2011 wiki's Crypt rat always drops bones.
     ("barrows_rat", "ai_queue3", "289's rat table does not fit"),
+    // Giant Rock Crabs keep the default death, which drops their bones. Their
+    // 2011 table (wiki, revid 534108: runes, talismans and more) is not the
+    // rock crab's and is not ported yet.
+    ("giant_rockcrab", "ai_queue3", "289's rock crab table does not fit"),
+    ("giant_rockcrab_deeper", "ai_queue3", "289's rock crab table does not fit"),
+    ("giant_rockcrab_hidden", "ai_queue3", "289's rock crab table does not fit"),
+    ("giant_rockcrab_hidden_deeper", "ai_queue3", "289's rock crab table does not fit"),
     // Lambs are non-interactive at 2011 and cannot be sheared.
     ("li_l_lamb", "ai_timer", "no source has lambs baa"),
     ("li_l_lamb", "opnpc1", "a lamb has no Shear op"),
