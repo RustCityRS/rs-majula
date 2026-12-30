@@ -50,7 +50,9 @@ if (%blood_tithe_visible = 2) {
 
 [label,myreque2_start_fight]
 ~chatnpc("<p,angry>I've had enough of you poking your nose in here! If you think you can stop us, go ahead!");
-if (%myreque_2_quest = ^myreque2_tithe_station) {
+// STAND-IN: a second fight has no source. Also when he fell before and the wounded one is gone
+// again (500 ticks): without him the quest stops.
+if (%myreque_2_quest = ^myreque2_tithe_station | %myreque_2_quest = ^myreque2_gadderanks_wounded) {
     npc_changetype(burgh_gadderanks_attackable, 500);
 }
 npc_setmode(opplayer2);
