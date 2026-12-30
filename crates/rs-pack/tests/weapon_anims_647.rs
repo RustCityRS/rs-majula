@@ -270,7 +270,7 @@ fn a_barrows_weapon_keeps_its_bonuses_and_swings_as_it_wears_down() {
 fn the_staff_of_light_flagstaff_and_candy_cane_have_their_own_seqs() {
     let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
     let objs = sections(&content.join("scripts"), "obj");
-    let want: [(&str, &str, &str); 11] = [
+    let want: [(&str, &str, &str); 14] = [
         ("staff_of_light", "category", "weapon_staff"),
         ("staff_of_light", STAB, "seq_15072"),
         ("staff_of_light", SLASH, "seq_15071"),
@@ -281,8 +281,11 @@ fn the_staff_of_light_flagstaff_and_candy_cane_have_their_own_seqs() {
         ("redeem_runefestbanner", BLOCK, "seq_13824"),
         ("xmas09_candy_cane", CRUSH, "seq_12662"),
         ("xmas09_candy_cane", BLOCK, "seq_12667"),
-        // Stand-in: nothing shows its Fend.
-        ("staff_of_light", CRUSH, "human_spear_lunge"),
+        ("staff_of_light", CRUSH, "human_stafforb_pummel"),
+        ("rand_staff_45_reward", BLOCK, "human_stafforb_block"),
+        // Stand-ins after the gravite staff.
+        ("rand_staff_80_reward", BLOCK, "human_stafforb_block"),
+        ("rand_catalytic_staff_1_b", BLOCK, "human_stafforb_block"),
     ];
     let wrong: Vec<String> = want
         .iter()

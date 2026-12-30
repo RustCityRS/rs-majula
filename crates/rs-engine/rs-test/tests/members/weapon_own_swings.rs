@@ -237,11 +237,14 @@ fn a_twice_poisoned_dart_is_thrown() {
 
 #[test]
 fn the_staff_of_light_jabs_slashes_fends_and_blocks_with_its_own() {
-    // Fend's lunge is a stand-in.
     fights(
         "staff_of_light",
         None,
-        &[(1, "seq_15072"), (2, "seq_15071"), (3, "human_spear_lunge")],
+        &[
+            (1, "seq_15072"),
+            (2, "seq_15071"),
+            (3, "human_stafforb_pummel"),
+        ],
         "seq_12806",
     );
 }
