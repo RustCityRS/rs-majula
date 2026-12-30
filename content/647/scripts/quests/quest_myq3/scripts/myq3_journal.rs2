@@ -1,0 +1,15 @@
+// Journal. No dated source shows the 2011 journal, so no stage lines are written: the journal holds
+// the start line before the quest, nothing while it is under way and the footer once it is done.
+[label,questlist_myq3]
+def_string $text = "";
+if (%myq3_main_quest = ^myq3_not_started) {
+    $text = "@dbl@I can start this quest by speaking to @dre@Veliaf Hurtz@dbl@ in @dre@Burgh de Rott@dbl@.";
+}
+if (%myq3_main_quest >= ^myq3_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("The Darkness of Hallowvale", $text);
+
+[proc,myq3_set_progress](int $stage)
+%myq3_main_quest = $stage;
+~send_quest_progress(^questlist_myq3, %myq3_main_quest, ^myq3_complete);

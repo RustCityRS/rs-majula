@@ -12,6 +12,10 @@ if(last_useitem = arravcertificate) {
 ~displaymessage(^dm_default);
 
 [label,roald_dialogue]
+// The Darkness of Hallowvale, part 3: the audience about Morytania (not while carrying the Arrav items).
+if (%myq3_main_quest >= ^myq3_drezel_reported & %myq3_main_quest < ^myq3_hideout_revisited & inv_total(inv, arravcertificate) = 0 & inv_total(inv, arravshield1) = 0 & inv_total(inv, arravshield2) = 0) {
+    @myq3_roald_audience;
+}
 if (~defender_invasion_choice = true) {
     @defender_roald;
 }

@@ -1,0 +1,322 @@
+// Part 4, "Meeting the Leader", "A Close Call" and "Reporting to Safalaan". Lines: the Darkness of
+// Hallowvale transcript (runescape.wiki revision 7537415, 2013-03-08; later than 647). Route and
+// fight: the quest page (revision 4359471, 2011-06-04). Chathead expressions are unsourced.
+
+// The wall route. Vertida: the wall southeast of the barricade releases the lock on the door for two
+// minutes; a catch on the door always opens it from the north.
+[oploc2,myq3_secret_rock_barricade_unlock]
+clearqueue(myq3_barricade_lock);
+queue(myq3_barricade_lock, 200, 0);
+
+[queue,myq3_barricade_lock]
+return;
+
+// The door is the wall on the south edge of its tile.
+[oploc1,myq3_ghetto_baricade_wall_secretpass]
+if (coordz(coord) >= coordz(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 0, 0, -1));
+} else if (getqueue(myq3_barricade_lock) > 0) {
+    p_telejump(loc_coord);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// Safalaan, by the castle and later at the base camp: two multinpcs that show safalaan. The engine
+// runs the spawned type's trigger, which has no name or head of its own.
+[opnpc1,myreque_pt3_multi_safalaan_castle] @myq3_safalaan_talk;
+
+[opnpc1,myreque_pt3_multi_safalaan_basecamp] @myq3_safalaan_talk;
+
+[proc,myq3_safalaan_chat](string $string)
+facesquare(npc_coord);
+if (npc_getmode ! opplayer2 & npc_getmode ! applayer2) {
+    npc_setmode(playerfaceclose);
+}
+~chatnpc_specific("Safalaan", safalaan, $string);
+
+[label,myq3_safalaan_talk]
+if (%myq3_main_quest < ^myq3_hideout_revisited) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%myq3_main_quest < ^myq3_book_delivered & %myq3_main_quest >= ^myq3_message_given & inv_total(inv, myq3_haemalchemy_vol_1) > 0) {
+    @myq3_safalaan_book;
+}
+if (%myq3_main_quest = ^myq3_book_delivered & inv_total(inv, myq3_safalaan_message) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, myq3_safalaan_message, 1);
+}
+if (%myq3_main_quest < ^myq3_safalaan_met) {
+    @myq3_safalaan_meeting;
+}
+if (%myq3_main_quest < ^myq3_sketched_south) {
+    @myq3_safalaan_mission_menu;
+}
+if (%myq3_main_quest = ^myq3_sketched_south) {
+    @myq3_safalaan_report;
+}
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_meeting]
+~chatplayer("<p,neutral>Hello, my name is <displayname>. I come with a very important message from Vertida.");
+~myq3_safalaan_chat("<p,neutral>Vertida, eh? What makes you think I know a Vertida?");
+~chatplayer("<p,neutral>He's asked me to come and seek you out. I am working with Veliaf in Burgh de Rott.");
+~myq3_safalaan_chat("<p,neutral>Ah, Veliaf! Myreque prevail! My friend, you're just the tonic for my otherwise black mood. Tell me, what news comes from the west?");
+@multi3("I went to see King Roald to see if he would send troops to aid our situation.", myq3_safalaan_roald, "I was attacked near Paterdomus on my travels.", myq3_safalaan_attacked, "Okay, thanks.", myq3_safalaan_thanks);
+
+[label,myq3_safalaan_roald]
+~chatplayer("<p,neutral>I went to see King Roald to see if he would send troops to aid our situation. Unfortunately, his advisor reminded him that Guthixian edicts prevent his intervention at this time.");
+~myq3_safalaan_chat("<p,neutral>Guthixian edicts, eh? Hmm. Well I commend you on your efforts to rally support for our cause, but I have a strange feeling about Roald's reasons for not aiding us. I seem to remember that 'Guthixian edicts' have been given as a reason before when help was requested.");
+~chatplayer("<p,neutral>I'm afraid that's not all. I was attacked by werewolves on the western side of the Salve, near to Paterdomus. I was knocked unconscious and left for dead.");
+@myq3_safalaan_dreadful;
+
+[label,myq3_safalaan_attacked]
+~chatplayer("<p,neutral>I was attacked near Paterdomus on my travels. I believe my assailants were werewolves on the western side of the Salve, near to Paterdomus. I was knocked unconscious and left for dead.");
+@myq3_safalaan_dreadful;
+
+[label,myq3_safalaan_dreadful]
+~myq3_safalaan_chat("<p,neutral>This is dreadful! They've discovered a way to get past the Salve's magical influence? I am surprised with this that Drakan doesn't start a full onslaught. You have done well to bring me this information. I must return now to the base camp in order to discuss this information and work out what must be done.");
+@multi2("Can I help in some way?", myq3_safalaan_task, "Okay, thanks.", myq3_safalaan_thanks);
+
+[label,myq3_safalaan_task]
+~chatplayer("<p,neutral>Can I help in some way?");
+~myq3_safalaan_chat("<p,neutral>Yes, you certainly can, my friend. I was on a mission to scout out this castle. We need to get plans of the castle in order to mount an attack. I have yet to start, but please could you take over for me?");
+~chatplayer("<p,neutral>I can certainly try! Are there any specific details I should know?");
+~myq3_safalaan_chat("<p,neutral>Indeed there are. We need sketches of the northern, western, and southern sides of the castle. I've checked the situation out with regards to the vyrewatch flight patterns and you'll attract less attention if you quickly make your way to the north and to that sketch first, then sketch the western side, and finally finish off here at the southern aspect.");
+if (inv_total(inv, charcoal) = 0) {
+    inv_add(inv, charcoal, 1);
+}
+// UNSOURCED: three sheets, one for each side.
+def_int $sheets = calc(3 - inv_total(inv, papyrus));
+if ($sheets > 0) {
+    inv_add(inv, papyrus, $sheets);
+}
+mes("Safalaan gives you some charcoal and papyrus.");
+~myq3_set_progress(^myq3_safalaan_met);
+~myq3_safalaan_chat("<p,neutral>Just in case you run into some troubles and need some more, you can get some more papyrus off old man Ral. He's helped us out once or twice before. Good luck, my friend. Return to the base camp when you have completed the plans.");
+@myq3_safalaan_mission_menu;
+
+[label,myq3_safalaan_mission_menu]
+@multi2("What are you going to do?", myq3_safalaan_going, "Okay, thanks.", myq3_safalaan_thanks);
+
+[label,myq3_safalaan_going]
+~chatplayer("<p,neutral>What are you going to do?");
+~myq3_safalaan_chat("<p,neutral>With the news you've just given me, I'll need to go back to the base and discuss the implications with the rest of my team. Your help in this matter will be greatly appreciated.");
+
+[label,myq3_safalaan_thanks]
+~chatplayer("<p,neutral>Okay, thanks.");
+
+[label,myq3_safalaan_report]
+~chatplayer("<p,neutral>Hey, Vanstrom attacked me near the castle.");
+~myq3_safalaan_chat("<p,shock>WHAT?");
+~chatplayer("<p,neutral>He just flew at me out of nowhere. I was trying to fight him, but I just couldn't hurt him.");
+~myq3_safalaan_chat("<p,neutral>Brave, very brave. He didn't follow you here did he?");
+~chatplayer("<p,neutral>No, I'm pretty sure I wasn't followed. So anyway, during the fight, Vanstrom knocked me to the floor and I thought I was done for when a woman names Sarius seemed to appear from nowhere.");
+~myq3_safalaan_chat("<p,neutral>Sarius, you say. Hmmm, interesting. Was Vanescula nearby?");
+~chatplayer("<p,neutral>No, I saw Vanescula and Ranis earlier, but when I saw Sarius arrive, Vanescula wasn't around. Sarius told Vanstrom that Vanescula wanted to interrogate me. So Vanstrom got angry and flew away. Sarius then told me about a message which was meant for you. Something about 'smoke and statues'? She said that Vanescula was interested in you for some reason?");
+~myq3_safalaan_chat("<p,neutral>Well, <displayname>, my friend, you certainly seem to have had a very close call. Thanks for letting me know all of this - it's very helpful.");
+~myq3_set_progress(^myq3_vanstrom_reported);
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_menu]
+if (%myq3_sketches_given = 1 & %myq3_sarius_message_given = 0 & inv_total(inv, myq3_sarius_message) > 0) {
+    @multi2("I have a message for you Safalaan - it may be important!", myq3_safalaan_message_give, "Okay, thanks.", myq3_safalaan_thanks);
+}
+if (%myq3_sketches_given = 1) {
+    @multi5("How do you like those sketches I did for you?", myq3_safalaan_liked, "Is there any new information?", myq3_safalaan_news, "Can you tell me something about this area?", myq3_safalaan_area, "What should I do now?", myq3_safalaan_next, "Okay, thanks.", myq3_safalaan_thanks);
+}
+if (inv_total(inv, myq3_castle_sketch_1) > 0 & inv_total(inv, myq3_castle_sketch_2) > 0 & inv_total(inv, myq3_castle_sketch_3) > 0) {
+    @multi5("I have all three sketches for you!", myq3_safalaan_sketches, "Is there any new information?", myq3_safalaan_news, "Can you tell me something about this area?", myq3_safalaan_area, "What should I do now?", myq3_safalaan_next, "Okay, thanks.", myq3_safalaan_thanks);
+}
+@multi4("Is there any new information?", myq3_safalaan_news, "Can you tell me something about this area?", myq3_safalaan_area, "What should I do now?", myq3_safalaan_next, "Okay, thanks.", myq3_safalaan_thanks);
+
+[label,myq3_safalaan_sketches]
+~chatplayer("<p,happy>I have all three sketches for you!");
+~myq3_safalaan_chat("<p,happy>You have my gratitude, friend! Myreque prevail! I need to take a good look at these and see if we can find something.");
+inv_del(inv, myq3_castle_sketch_1, 1);
+inv_del(inv, myq3_castle_sketch_2, 1);
+inv_del(inv, myq3_castle_sketch_3, 1);
+%myq3_sketches_given = 1;
+~myq3_set_progress(^myq3_sketches_delivered);
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_liked]
+~chatplayer("<p,neutral>How do you like those sketches I did for you?");
+~myq3_safalaan_chat("<p,happy>They're really very good, my friend, we're all very grateful for your help.");
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_news]
+~chatplayer("<p,neutral>Is there any new information?");
+~myq3_safalaan_chat("<p,neutral>Not so far, my friend. We're discussing the news you gave me regarding the werewolves in Misthalin.");
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_area]
+~chatplayer("<p,neutral>Can you tell me something about this area?");
+~myq3_safalaan_chat("<p,neutral>Yes I could, but I'm a little busy right now. Perhaps later?");
+@myq3_safalaan_menu;
+
+[label,myq3_safalaan_next]
+~chatplayer("<p,neutral>What should I do now?");
+if (%myq3_sketches_given = 1) {
+    ~myq3_safalaan_chat("<p,neutral>Hmm, good question. Didn't you mention something about Sarius and a message?");
+} else {
+    ~myq3_safalaan_chat("<p,neutral>Hmm, good question. Didn't you mention something about Sarius? She gave you some information regarding a message didn't she? It might be useful if you could get a hold of it.");
+}
+@myq3_safalaan_menu;
+
+// The sketches: charcoal on papyrus, standing on a sickle logo.
+// papyrus used with charcoal is handled in quest_golem.rs2's [opheldu,papyrus], which jumps here.
+
+[opheldu,charcoal]
+if (last_useitem = papyrus) {
+    @myq3_sketch;
+}
+~displaymessage(^dm_default);
+
+// The logos are up on the wall (level 1): 3556,3383 (north), 3524,3348 (west), 3584,3333 (south).
+[label,myq3_sketch]
+def_int $x = coordx(coord);
+def_int $z = coordz(coord);
+if (coordy(coord) = 1 & %myq3_main_quest >= ^myq3_safalaan_met & %myq3_sketches_given = 0) {
+    if ($x >= 3555 & $x <= 3557 & $z >= 3382 & $z <= 3384 & inv_total(inv, myq3_castle_sketch_1) = 0) {
+        mes("You start sketching.");
+        p_delay(2);
+        mes("You make the first sketch of the north facing side.");
+        inv_del(inv, papyrus, 1);
+        inv_add(inv, myq3_castle_sketch_1, 1);
+        if (%myq3_main_quest < ^myq3_sketched_north) {
+            ~myq3_set_progress(^myq3_sketched_north);
+        }
+        return;
+    }
+    if ($x >= 3523 & $x <= 3525 & $z >= 3347 & $z <= 3349 & %myq3_main_quest >= ^myq3_sketched_north & inv_total(inv, myq3_castle_sketch_2) = 0) {
+        mes("You start sketching.");
+        p_delay(2);
+        mes("You make the sketch of the western approach.");
+        inv_del(inv, papyrus, 1);
+        inv_add(inv, myq3_castle_sketch_2, 1);
+        if (%myq3_main_quest < ^myq3_sketched_west) {
+            ~myq3_set_progress(^myq3_sketched_west);
+            @myq3_drakan_scene;
+        }
+        return;
+    }
+    if ($x >= 3583 & $x <= 3585 & $z >= 3332 & $z <= 3334 & %myq3_main_quest >= ^myq3_sketched_west & inv_total(inv, myq3_castle_sketch_3) = 0) {
+        if (%myq3_main_quest < ^myq3_vanstrom_survived) {
+            @myq3_vanstrom_appears;
+        }
+        mes("You start sketching.");
+        p_delay(2);
+        mes("You make a sketch of the south facing side.");
+        inv_del(inv, papyrus, 1);
+        inv_add(inv, myq3_castle_sketch_3, 1);
+        if (%myq3_main_quest < ^myq3_sketched_south) {
+            ~myq3_set_progress(^myq3_sketched_south);
+            // Safalaan has gone back to the base camp.
+            %myq3_safalaan_visible = 2;
+        }
+        return;
+    }
+}
+~displaymessage(^dm_default);
+
+// The cutscene's camera moves are unsourced, so the lines play without them.
+[label,myq3_drakan_scene]
+mes("You see Vanstrom with some other people...");
+~chatnpc_model("Vanstrom Klause", 18050, "<p,neutral>So yes, lady Vanescula, we're getting maximum yield from the current rotation. And more tithes are coming in all the time.");
+~chatnpc_model("Vanescula Drakan", 18042, "<p,happy>Good, good! You seem to be well in control.");
+~chatnpc_model("Vanstrom Klause", 18050, "<p,neutral>If I remember, ma'am, I had little choice. You were quite... 'persuasive' the last time we met.");
+~chatnpc_model("Vanescula Drakan", 18042, "<p,happy>Ha, ha, ha. Vanstrom, you do make me laugh.");
+~chatnpc_model("Vanstrom Klause", 18050, "<p,neutral>Perhaps a light refreshment, m'lady? This is from the fresh batch.");
+~chatnpc_model("Vanescula Drakan", 18042, "<p,happy>Why, with these blood tithes you're really spoiling us!");
+~chatnpc_model("Ranis Drakan", 18048, "<p,neutral>Visciously efficient as ever, Vanstrom! You never fail to please your masters.");
+~chatnpc_model("Vanescula Drakan", 18042, "<p,happy>Mmm, delicious! Well, it's been lovely as usual, Vanstrom. But we really have to get on.");
+~chatnpc_model("Vanstrom Klause", 18050, "<p,neutral>The same is true for me, m'lady.");
+mes("Vanstrom flies away.");
+
+// The fight. He cannot be hurt, and after three to five blows he knocks the player down.
+[label,myq3_vanstrom_appears]
+if (getqueue(myq3_vanstrom_knockout) > 0) {
+    return;
+}
+mes("You start sketching.");
+mes("You spot Vanstrom Klause flying out from a balcony; he spots you!");
+npc_add(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk), myq3_vanstrom_klause_vampyre_attack, 100);
+%npc_int = 0;
+%npc_aggressive_player = uid;
+~chatnpc_model("Vanstrom Klause", 18051, "<p,angry>Ha! So we meet again, <displayname>. Prepare to die!");
+npc_setmode(opplayer2);
+
+[opnpc2,myq3_vanstrom_klause_vampyre_attack] @myq3_vanstrom_shield;
+
+[apnpc2,myq3_vanstrom_klause_vampyre_attack] @myq3_vanstrom_shield;
+
+[label,myq3_vanstrom_shield]
+npc_anim(myq3_vanstrom_klaus_defend_shield, 0);
+spotanim_npc(myq3_vanstrom_klaus_defend_shield, 0, 0);
+
+// Spells do him no damage either.
+[ai_queue2,myq3_vanstrom_klause_vampyre_attack]
+return;
+
+[ai_opplayer2,myq3_vanstrom_klause_vampyre_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock | getqueue(myq3_vanstrom_knockout) > 0) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+// "knock you out (but not kill you)": no blow takes the last of the player's life.
+def_int $damage = min(randominc(190), calc(%life_points - 1));
+// UNSOURCED: the roll of three to five blows within the page's "around 3-5 turns".
+%npc_int = calc(%npc_int + 1);
+if (%npc_int >= 5 | (%npc_int >= 3 & random(2) = 0)) {
+    npc_anim(myq3_vanstrom_klause_special_punch, 0);
+    anim(myq3_vanstrom_klause_special_punch_player_knockout, 0);
+    ~playerhit_n_melee(true, $damage, npc_param(attackrate));
+    npc_setmode(null);
+    strongqueue(myq3_vanstrom_knockout, 2, 0);
+    return;
+}
+def_int $style = random(3);
+if ($style = 0) {
+    npc_anim(myq3_vanstrom_klause_punches, 0);
+} else if ($style = 1) {
+    npc_anim(myq3_vanstrom_klause_kick, 0);
+} else {
+    npc_anim(myq3_vanstrom_klause_punch_kicks, 0);
+}
+anim(%com_defendanim, 0);
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+[queue,myq3_vanstrom_knockout]
+if (%death = ^true) {
+    return;
+}
+%myq3_sarius_visible = 1;
+~chatnpc_model("Sarius Guile", 38944, "<p,neutral>Sorry for the interruption, Lord Vanstrom, but Lady Vanescula 'requests' that this individual be questioned before being used as a punch bag.");
+~chatnpc_model("Vanstrom Klause", 18051, "<p,angry>I take no orders from food sacks like you, Guile. Attend to this yourself. In any case, he wasn't much of a punch bag anyway.");
+mes("Vanstrom flies away.");
+if (npc_find(coord, myq3_vanstrom_klause_vampyre_attack, 10, 0) = true) {
+    npc_del;
+}
+anim(myq3_vanstrom_klause_player_regaining_conciousness, 0);
+~chatnpc_model("Sarius Guile", 38944, "<p,neutral>Awaken! There are things for you to know.");
+~chatplayer("<p,neutral>Huh? What happened?");
+~chatnpc_model("Sarius Guile", 38944, "<p,neutral>Your life may be forfeit but for now you live. My mistress will understand my motives. She has an interest in the one you call 'Safalaan'. As a kind gesture for my intervening on your behalf, I take it as a kindness that you would deliver a message to him. The message you will find secreted between tiles where smoke is carried away from the depiction of statuesque evil. And now be away, but forget not the task that Safalaan set you! For why else would you be here?");
+%myq3_sarius_visible = 0;
+~myq3_set_progress(^myq3_vanstrom_survived);
+
+// The sketches' Look-at.
+[opheld2,myq3_castle_sketch_1] if_openmain(myq3_castle_sketch_north);
+
+[opheld2,myq3_castle_sketch_2] if_openmain(myq3_castle_sketch_west);
+
+[opheld2,myq3_castle_sketch_3] if_openmain(myq3_castle_sketch_south);

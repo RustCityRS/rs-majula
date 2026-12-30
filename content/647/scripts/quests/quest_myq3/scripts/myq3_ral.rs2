@@ -1,0 +1,94 @@
+// Old Man Ral (wikia transcript "Old Man Ral" and "Talking to Old Man Ral again").
+[opnpc1,sanguinesti_old_man_ral]
+if (%myq3_main_quest >= ^myq3_ral_told) {
+    ~chatplayer("<p,happy>Hello again!");
+    ~chatnpc("<p,angry>Hmph!");
+    @myq3_ral_again;
+}
+~chatplayer("<p,happy>Hello there!");
+~chatnpc("<p,angry>Hmph!");
+@myq3_ral_menu;
+
+[label,myq3_ral_menu]
+@multi5("I'm lost. Can you help me?", myq3_ral_lost, "Do you know anything about the Myreque?", myq3_ral_myreque, "I just want to help. What should I do?", myq3_ral_help, "Someone said you could help me.", myq3_ral_someone, "Sorry to bother you.", myq3_ral_sorry);
+
+[label,myq3_ral_sorry]
+~chatplayer("<p,neutral>Sorry to bother you.");
+
+[label,myq3_ral_lost]
+~chatplayer("<p,sad>I'm lost. Can you help me?");
+~chatnpc("<p,angry>Hmph! What do I know about anything? I know nothing of you!");
+@myq3_ral_menu;
+
+[label,myq3_ral_myreque]
+~chatplayer("<p,quiz>Do you know anything about the Myreque?");
+~chatnpc("<p,angry>Hmph! A simple man only knows simple truths, and what I know is my own business. I share that which is precious only to those who consider it valuable. Nothing will I share with those who are unknown to me.");
+@myq3_ral_menu;
+
+[label,myq3_ral_help]
+~chatplayer("<p,quiz>I just want to help, what should I do?");
+~chatnpc("<p,angry>Hmph! I am a simple man, what little do I know? Must a man be esteemed before he feels his efforts are truly appreciated?");
+~chatplayer("<p,angry>You're answering every question with a question!");
+~chatnpc("<p,angry>Hmph! Am I?");
+@myq3_ral_menu;
+
+[label,myq3_ral_someone]
+~chatplayer("<p,neutral>Someone said you could help me.");
+~chatnpc("<p,angry>Hmph! People say things they do not mean - many times this has been true.");
+~chatplayer("<p,neutral>It's true. They said that you were very well informed. In fact they had a name for you!");
+~chatnpc("<p,quiz>Hmph! Oh yes, what was it?");
+@myq3_ral_names;
+
+[label,myq3_ral_names]
+@multi4("Old Man Ral, he's a very good pal.", myq3_ral_pal, "Old Man Ral, the nefarious rascal.", myq3_ral_rascal, "Old Man Ral, the Meiyerditch snitch.", myq3_ral_snitch, "Old Man Ral, the sage of Sanguinesti.", myq3_ral_sage);
+
+[label,myq3_ral_pal]
+~chatplayer("<p,neutral>Old Man Ral, he's a very good pal.");
+~chatnpc("<p,angry>Hmph! Nope, that can't be me they're talking about, must be someone else.");
+~chatplayer("<p,neutral>No, I'm sure they gave you a name, but it might have been something else.");
+~chatnpc("<p,quiz>Hmph! Okay then, what was it?");
+@myq3_ral_names;
+
+[label,myq3_ral_rascal]
+~chatplayer("<p,neutral>Old Man Ral, the nefarious rascal.");
+~chatnpc("<p,angry>Hmph! Nope, doesn't sound like me, you sure you've not got me confused with someone else?");
+~chatplayer("<p,neutral>No, I'm pretty sure they directed me to you. What was that name they used to describe you?");
+~chatnpc("<p,quiz>Hmph! Yes indeed, what was the name?");
+@myq3_ral_names;
+
+[label,myq3_ral_snitch]
+~chatplayer("<p,neutral>Old Man Ral, the Meiyerditch snitch.");
+~chatnpc("<p,angry>Hmph! A snitch! Are you trying to insult me? Get out! Go on!");
+~chatplayer("<p,scared>No, no, sorry, I do apologise. I'm sure that was someone else. My mistake entirely!");
+~chatnpc("<p,quiz>Hmph! So, no one actually referred to me at all then?");
+~chatplayer("<p,neutral>No they did, and they referred to you as...");
+@myq3_ral_names;
+
+[label,myq3_ral_sage]
+~chatplayer("<p,neutral>Old Man Ral, the sage of Sanguinesti.");
+~chatnpc("<p,quiz>Hmph! Sage of Sanguinesti, eh?");
+~chatplayer("<p,neutral>Yes, yes, saying you were the local font of knowledge.");
+~chatnpc("<p,quiz>Hmph! So, that's what they call me now, is it?");
+~chatplayer("<p,happy>Oh, yes, yes. All the time. And only in the most respectful way.");
+~chatnpc("<p,happy>Hmmm. Sage of Sanguinesti. Has a nice ring to it. Yes, that sounds like they were referring to me. What else did they say about me?");
+~chatplayer("<p,neutral>They said that you might be able to help me find some people... Some hidden people.");
+~chatnpc("<p,quiz>Hmmmph. That depends. Did they hide themselves or did someone else hide them?");
+~chatplayer("<p,neutral>Well, hopefully they hid themselves. I need to make contact with the Myreque.");
+~chatnpc("<p,neutral>Hmph. Myreque, eh? Well, it'll take a lot to find them. It's not an easy route up to sector three, but that's where they are. You'll need to follow the symbols in order to get there. And, now, you should leave - I have little tolerance for people and talking to you has tired me out.");
+if (%myq3_main_quest < ^myq3_ral_told) {
+    ~myq3_set_progress(^myq3_ral_told);
+}
+~chatplayer("<p,happy>Okay, thanks very much.");
+
+[label,myq3_ral_again]
+@multi3("What do you do here?", myq3_ral_do, "I'm lost. Can you help me?", myq3_ral_lost2, "Sorry to bother you.", myq3_ral_sorry);
+
+[label,myq3_ral_do]
+~chatplayer("<p,quiz>What do you do here?");
+~chatnpc("<p,angry>Hmph! Why? What do I know? I'm just an old man; what would anyone want with an old man?");
+@myq3_ral_again;
+
+[label,myq3_ral_lost2]
+~chatplayer("<p,sad>I'm lost... Can you help me?");
+~chatnpc("<p,angry>Hmph! Who says I'm not lost, eh? Ever think of that, did you? In a rush to find out all the answers, not thinking for a second that someone else might be just as lost, if not more lost, than you! And what do you care about them, huh?");
+@myq3_ral_again;

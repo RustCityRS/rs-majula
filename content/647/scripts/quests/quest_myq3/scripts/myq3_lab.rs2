@@ -1,0 +1,215 @@
+// Part 5: the message behind the fireplace, the key in the portrait, the laboratory, the book and the
+// finish. Lines and actions: runescape.wiki "Transcript" oldid 7537415 (2013-03-08) and the quest page
+// oldid 4359471 (2011-06-04), both later than the 2011-05-23 build.
+// UNSOURCED: stages 155-200, the stair landing tiles, the book's tile.
+
+[oploc1,myq3_fireplace_loose_tile]
+~mesbox("This fireplace looks pretty old, it certainly hasn't been dusted recently. You see a loose tile and scratch marks where some sort of sharp instrument was used.");
+
+[oplocu,myq3_fireplace_loose_tile]
+if (last_useitem ! knife | %myq3_main_quest < ^myq3_sketches_delivered | inv_total(inv, myq3_sarius_message) > 0 | %myq3_sarius_message_given = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, myq3_sarius_message, 1);
+if (%myq3_main_quest < ^myq3_message_found) {
+    ~myq3_set_progress(^myq3_message_found);
+}
+~mesbox("You carefully use your knife on the loose tile. You find a message stuffed behind a loose tile on the fireplace.");
+
+// UNSOURCED: the message's own text is in no source, so reading it shows nothing.
+[opheld1,myq3_sarius_message]
+if (%myq3_main_quest = ^myq3_message_found) {
+    ~myq3_set_progress(^myq3_message_read);
+}
+
+[oplocu,myq3_statue_painting_multi]
+if (last_useitem ! knife | %myq3_statue_key_painting_state ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%myq3_main_quest < ^myq3_message_read) {
+    mes("There is no reason to damage a perfectly good portrait like this.");
+    return;
+}
+%myq3_statue_key_painting_state = 1;
+~mesbox("You slash the painting and inside you can see a large ornate key.");
+
+[oploc1,myq3_statue_painting_multi]
+if (%myq3_statue_key_painting_state = 0 | inv_total(inv, myq3_lab_ornate_key) > 0 | inv_freespace(inv) = 0 | %myq3_statue_state = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, myq3_lab_ornate_key, 1);
+%myq3_statue_key_painting_state = 2;
+~mesbox("You search the slashed painting. You find a large ornate key.");
+
+[oplocu,myq3_lab_tapestry_multi]
+if (last_useitem ! knife | %myq3_main_quest < ^myq3_message_given) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%myq3_tapestry_state = 1;
+
+[oploc5,myq3_lab_tapestry_multi]
+if (%myq3_tapestry_state = 0) {
+    return;
+}
+if (coordz(coord) <= coordz(loc_coord)) {
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+} else {
+    p_telejump(loc_coord);
+}
+
+[oploc3,myq3_lab_vamp_statue_multi]
+~mesbox("You search the statue. It seems to depict some sort of female vampire, perhaps a vyrewatch. You don't think it represents an individual, but rather a general class of vyrewatch. Her hands are lifted up in the air as if holding something invisible. Close inspection shows that the hands seem smoother than other parts of the statue.");
+
+[oplocu,myq3_lab_vamp_statue_multi]
+if (last_useitem ! myq3_lab_ornate_key | %myq3_statue_state = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, myq3_lab_ornate_key, 1);
+%myq3_statue_state = 1;
+~mesbox("You carefully place the large ornate key into the statue's hands, You hear a grinding sound as the hands move downwards, then a mechanical click to the north.");
+
+[oploc1,myq3_laboratory_door_closed]
+if (%myq3_statue_state = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~myq3_door;
+
+// The wrong key in the east door: 100 life points (the quest page).
+[oplocu,myq3_laboratory_door_closed]
+if (last_useitem ! myq3_lab_ornate_key) {
+    ~displaymessage(^dm_default);
+    return;
+}
+queue(damage_player, 0, 100);
+
+[oploc1,myq3_lab_stairs_down]
+p_telejump(0_56_151_53_31);
+
+[oploc1,myq3_lab_stairs_up]
+p_telejump(0_56_51_59_42);
+
+[oploc2,myq3_broken_rune_case]
+%myq3_runecase_searched = 1;
+if (inv_total(inv, lawrune) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, lawrune, 1);
+}
+if (inv_total(inv, airrune) = 0 & inv_freespace(inv) > 0) {
+    inv_add(inv, airrune, 1);
+}
+if (%myq3_main_quest < ^myq3_book_delivered & inv_total(inv, myq3_haemalchemy_vol_1) = 0) {
+    if (obj_find(0_56_151_43_25, myq3_haemalchemy_vol_1) = false) {
+        obj_add(0_56_151_43_25, myq3_haemalchemy_vol_1, 1, ^lootdrop_duration);
+    }
+}
+
+[label,myq3_safalaan_message_give]
+~chatplayer("<p,neutral>I have a message for you Safalaan - it may be important!");
+~myq3_safalaan_chat("<p,quiz>A message where from?");
+~chatplayer("<p,neutral>It's a message that Sarius Guile made known to me. I believe she had meant it for you.");
+~mesbox("You show the message to Safalaan.");
+~myq3_safalaan_chat("<p,neutral>Hmm, interesting. This message gives details of some sort of laboratory, maybe there is some interesting information there which we should find out. Now that I have those sketches, we can keep an eye out for this place. In fact, it would be great if you could look for it for us. Keep the message - it may help you to locate it.");
+%myq3_sarius_message_given = 1;
+~myq3_set_progress(^myq3_message_given);
+~chatplayer("<p,quiz>Where do you think this laboratory could be?");
+~myq3_safalaan_chat("<p,neutral>It's a good question, but not one I can answer right now. If you get a chance could you look into this for us?");
+
+[label,myq3_safalaan_book]
+~chatplayer("<p,happy>Well met, Safalaan. I have something you may be interested in. I found it in the laboratory.");
+~mesbox("You hand the book on Haemalchemy over to Safalaan. He takes the volume and quickly flicks through some pages of the large tome.");
+~myq3_safalaan_chat("<p,happy>You've done well, <displayname>, very well indeed. This tome looks like it contains research notes which might give us some clues as to the vampyres' weaknesses.");
+~chatplayer("<p,neutral>Well, whatever it is, someone went to a lot of trouble to try and hide it.");
+~myq3_safalaan_chat("<p,neutral>I can believe that, <displayname>, and once again you have our gratitude. For my part your arrival has not come soon enough. I have a feeling that your efforts in our struggle are not yet over. I for one would be grateful for your continued assistance. Together we can pull back the darkness of Hallowvale.");
+~chatplayer("<p,neutral>I'll do what I can, Safalaan, you have my support.");
+~myq3_safalaan_chat("<p,neutral>Then I must beg you for a small task, to return to Veliaf with a message to advise him of what has transpired here. I realise that bearing messages seems somewhat lowly, but your ability to pass in and out of Sanguinesti without being detected makes you perfect for this assignment. I also have a small gift for you which should make your journeys through Meiyerditch a tad faster. It's a key that will allow you to open two doors, the first is in sector one and the other is in sector two. The key is shaped to help you find the doors it will open.");
+// The book's slot takes the message; the key needs one more.
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, myq3_haemalchemy_vol_1, 1);
+inv_add(inv, myq3_safalaan_message, 1);
+inv_add(inv, myq3_shortcut_rewardkey, 1);
+~myq3_set_progress(^myq3_book_delivered);
+~mesbox("Safalaan gives you a sealed message, it's addressed to Veliaf.");
+~chatplayer("<p,neutral>Very well, I'll do as you bid. Farewell.");
+~myq3_safalaan_chat("<p,happy>Farewell and good luck, my friend!");
+
+[oploc1,myq3_door_shortcut_reward]
+if (inv_total(inv, myq3_shortcut_rewardkey) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~myq3_door;
+
+[label,myq3_veliaf_promotion]
+~chatplayer("<p,happy>Well met, Veliaf, I have some news for you.");
+~chatnpc("<p,happy>Hello, <displayname>, it's good to see you again.");
+~chatplayer("<p,neutral>I have a message for you from Safalaan of the Sanguinesti order of the Myreque.");
+~chatnpc("<p,quiz>Really? Well, let's see it then!");
+~mesbox("You hand over the message to Veliaf. Veliaf reads the message quite thoroughly.");
+~chatnpc("<p,happy>Well, it seems that you have more than proven yourself worthy, <displayname>. Safalaan himself has recommended you for promotion to the rank of a private within the Myreque regulars. And for your trouble, I'm going to give you this rather prestigious tome of experience!");
+if (inv_total(inv, myq3_safalaan_message) = 0) {
+    return;
+}
+inv_del(inv, myq3_safalaan_message, 1);
+queue(myq3_quest_complete, 0, 0);
+
+[queue,myq3_quest_complete]
+inv_add(inv, myq3_xp_tome_3, 1);
+~myq3_set_progress(^myq3_complete);
+stat_advance(agility, 70000);
+stat_advance(thieving, 60000);
+stat_advance(construction, 20000);
+session_log(^log_adventure, "Quest complete: The Darkness of Hallowvale");
+~send_quest_complete2(^questlist_myq3, myq3_xp_tome_3, 250, ^myq3_questpoints, "'The Darkness of Hallowvale' Quest Complete!", "7,000 Agility XP|6,000 Thieving XP|2,000 Construction XP|Tome of experience");
+
+// The tome of experience: 2,000 experience in a chosen stat over level 30, three times (the quest
+// page), on the lamp's screen (general/scripts/xplamp/xplamp.rs2).
+[opheld1,myq3_xp_tome_3]
+~myq3_tome_open(^xplamp_lamp_myq3_tome_3);
+
+[opheld1,myq3_xp_tome_2]
+~myq3_tome_open(^xplamp_lamp_myq3_tome_2);
+
+[opheld1,myq3_xp_tome_1]
+~myq3_tome_open(^xplamp_lamp_myq3_tome_1);
+
+[proc,myq3_tome_open](int $tome)
+%if1 = ^xplamp_none;
+%if2 = 0;
+%temp = $tome;
+if_openmain(interface_134);
+
+[label,myq3_tome_confirm](stat $stat)
+if (stat_base($stat) < 30) {
+    mes("You need a <~stat_name($stat)> level of at least 30 to choose that option.");
+    %if1 = ^xplamp_none;
+    return;
+}
+def_int $tome = %temp;
+if_close;
+%if1 = ^xplamp_none;
+%temp = ^xplamp_lamp_genie;
+if ($tome = ^xplamp_lamp_myq3_tome_3 & inv_total(inv, myq3_xp_tome_3) > 0) {
+    inv_del(inv, myq3_xp_tome_3, 1);
+    inv_add(inv, myq3_xp_tome_2, 1);
+} else if ($tome = ^xplamp_lamp_myq3_tome_2 & inv_total(inv, myq3_xp_tome_2) > 0) {
+    inv_del(inv, myq3_xp_tome_2, 1);
+    inv_add(inv, myq3_xp_tome_1, 1);
+} else if ($tome = ^xplamp_lamp_myq3_tome_1 & inv_total(inv, myq3_xp_tome_1) > 0) {
+    inv_del(inv, myq3_xp_tome_1, 1);
+} else {
+    return;
+}
+stat_advance($stat, 20000);
+sound_synth(found_gem, 1, 0);

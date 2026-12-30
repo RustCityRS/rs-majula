@@ -185,6 +185,9 @@ if (%temp = ^xplamp_lamp_fairy2) {
 if (%temp = ^xplamp_lamp_muspah) {
     @muspah_lamp_confirm($stat);
 }
+if (%temp >= ^xplamp_lamp_myq3_tome_3 & %temp <= ^xplamp_lamp_myq3_tome_1) {
+    @myq3_tome_confirm($stat);
+}
 
 if_close;
 inv_del(inv, macro_genilamp, 1);

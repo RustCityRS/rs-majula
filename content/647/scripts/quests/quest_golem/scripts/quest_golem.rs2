@@ -190,6 +190,8 @@ if (last_useitem = papyrus) @golem_write_program;
 
 [opheldu,papyrus]
 if (last_useitem = golem_pen) @golem_write_program;
+// The Darkness of Hallowvale (quest_myq3/scripts/myq3_castle.rs2): charcoal on papyrus sketches the castle.
+if (last_useitem = charcoal) @myq3_sketch;
 // Enlightened Journey (quest_zep.rs2): papyrus on ball of wool; falls to the default message otherwise.
 @zep_papyrus_use;
 
