@@ -30,6 +30,25 @@ if ($ammo = null) {
 p_opplayer(2);
 ~set_pk_vars;
 
+def_int $hit = ~pvp_ranged_hit($ammo);
+def_boolean $double = ~ranged_fires_double($rhand); // counted before the first arrow is gone
+
+def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
+~task_lumbridge_shot($ammo);
+anim(%com_attackanim, 0);
+sound_synth(%com_attacksound, 1, 0);
+.sound_synth(%com_attacksound, 1, 0);
+
+.queue*(pvp_retaliate, calc($delay / 30))(uid);
+~.pvp_damage(calc($delay / 30), $hit);
+if ($double = true) ~pvp_ranged_second_arrow($ammo);
+
+.anim(.%com_defendanim, $delay);
+// .sound_synth(.%com_defendsound, 1, 20);
+// sound_synth(.%com_defendsound, 1, 20);
+
+
+[proc,pvp_ranged_hit](obj $ammo)(int)
 def_int $damage = 0;
 def_int $hit = 0;
 // not sure if xp multipler exists for us or not?!
@@ -48,24 +67,16 @@ def_int $poison_severity = oc_param($ammo, poison_severity); // ammo will never 
 if ($damage > 0 & $poison_severity > 0 & random(4) = 0) { // 1/4 chance to poison
     .queue(poison_player, 0, $poison_severity);
 }
+return($hit);
 
-def_int $delay = ~pvp_ranged_use_weapon($rhand, $ammo);
-~task_lumbridge_shot($ammo);
-anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 1, 0);
-.sound_synth(%com_attacksound, 1, 0);
-
-.queue*(pvp_retaliate, calc($delay / 30))(uid);
-~.pvp_damage(calc($delay / 30), $hit);
-
-.anim(.%com_defendanim, $delay);
-// .sound_synth(.%com_defendsound, 1, 20);
-// sound_synth(.%com_defendsound, 1, 20);
-
+[proc,pvp_ranged_second_arrow](obj $ammo)
+def_int $hit = ~pvp_ranged_hit($ammo);
+def_int $duration = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 11, 11, 5);
+~ranged_dropammo_pvp($ammo, calc($duration / 30));
+~.pvp_damage(calc($duration / 30), $hit);
 
 [proc,pvp_ranged_use_weapon](obj $rhand, obj $ammo)(int)
-if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else if (oc_param($ammo, proj_launch) ! null) spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+~ranged_launch($rhand, $ammo);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow :
@@ -83,6 +94,10 @@ switch_category(oc_category($rhand)) {
 return($delay);
 
 [proc,ranged_dropammo_pvp](obj $ammo, int $delay)
+if (~ranged_spent($ammo) = true) {
+    inv_del(worn, $ammo, 1);
+    return;
+}
 if($ammo = holy_water) {
     ~ranged_dropammo_holywater(.coord, $delay);
     return;
@@ -99,6 +114,10 @@ if (random(^dropammo_chance) ! 0) {
 inv_del(worn, $ammo, 1);
 
 [proc,ranged_dropammo_pvp_specific](obj $ammo, coord $coord, int $delay)
+if (~ranged_spent($ammo) = true) {
+    inv_del(worn, $ammo, 1);
+    return;
+}
 if($ammo = holy_water) {
     ~ranged_dropammo_holywater($coord, $delay);
     return;
