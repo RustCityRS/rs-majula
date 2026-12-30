@@ -314,7 +314,10 @@ impl Sailor {
     /// From our deck to theirs on the rope. A swing may miss; the rope then stays tied.
     fn swing_across(&mut self, engine: &mut Engine) {
         self.ship(engine, 1, "fever_climbing_net", 1, 24, 31);
+        assert_eq!(self.aboard(engine), (2, 24, 30), "up our mast");
+        let ropes = self.have(engine, "fever_rope");
         self.use_on(engine, "fever_rope", "fever_sail1_hoistedl_climb", 2, 24, 30);
+        assert!(self.have(engine, "fever_rope") < ropes, "rope tied");
         for _ in 0..60 {
             self.ship(engine, 1, "fever_climb_down_location", 2, 24, 31);
             if self.aboard(engine).0 == 1 {
@@ -326,7 +329,10 @@ impl Sailor {
 
     fn swing_back(&mut self, engine: &mut Engine) {
         self.ship(engine, 1, "fever_climbing_net", 1, 31, 34);
+        assert_eq!(self.aboard(engine), (2, 31, 35), "up their mast");
+        let ropes = self.have(engine, "fever_rope");
         self.use_on(engine, "fever_rope", "fever_sail1_hoistedl_climb", 2, 29, 35);
+        assert!(self.have(engine, "fever_rope") < ropes, "rope tied");
         for _ in 0..60 {
             self.ship(engine, 1, "fever_climb_down_location", 2, 31, 34);
             if self.aboard(engine).0 == 1 {
