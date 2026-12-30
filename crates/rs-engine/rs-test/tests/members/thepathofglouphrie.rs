@@ -1,5 +1,5 @@
 //! The Path of Glouphrie at 647 (`quests/quest_path_glouphrie`): the start, Golrie, King Bolren after
-//! the device and Gianne jnr. Dialogue is the wiki transcript's (oldid 6944735).
+//! the device, Gianne jnr., Longramble, the spirit tree, the sewer and the reward. Dialogue is the wiki transcript's (oldid 6944735).
 
 #![cfg(all(since_647, before_742))]
 
@@ -18,6 +18,13 @@ const GOLRIE_TOLD: i32 = 2;
 const DEVICE_FIXED: i32 = 3;
 const WATCHER_DEAD: i32 = 4;
 const GIANNE: i32 = 5;
+const GIANNE_TOLD: i32 = 6;
+const LONGRAMBLE: i32 = 7;
+const TREE_ASKED: i32 = 8;
+const TREE_HEALED: i32 = 9;
+const BIRDS_DEAD: i32 = 10;
+const RESCUED: i32 = 11;
+const COMPLETE: i32 = 200;
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let map = match kind {
@@ -150,6 +157,23 @@ fn no_errors(engine: &mut Engine) {
     assert!(errors.is_empty(), "no script errors: {errors:?}");
 }
 
+
+/// Stages and puzzle state outlive a logout.
+#[test]
+fn quest_varps_are_saved() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for name in ["pog_var1", "pog_var2"] {
+            let v = id(engine, "varp", name);
+            let varp = engine.cache.varps.get_by_id(v.g2()).unwrap();
+            assert_eq!(
+                varp.scope,
+                rs_pack::cache::varp::VarPlayerScope::Perm,
+                "{name} is saved"
+            );
+        }
+    });
+}
 
 /// King Bolren, told the watcher is evil, sends the player to look for an anti-illusion device.
 #[test]
@@ -485,8 +509,181 @@ fn played_through() {
         assert_eq!(stage(engine, &client), GIANNE);
         let t = talk_near(engine, &mut client, "gianne_jnr", &[]);
         said(&t, &["tangled toads' legs"]);
+        assert_eq!(stage(engine, &client), GIANNE_TOLD);
+        finish(engine, &mut client);
         no_errors(engine);
     });
+}
+
+fn level(engine: &Engine, client: &HarnessClient) -> u8 {
+    engine.harness_player(client.pid).unwrap().pathing.coord.y()
+}
+
+fn wear(engine: &mut Engine, client: &HarnessClient, slot: u16, name: Option<&str>) {
+    let obj = name.map(|n| id(engine, "obj", n));
+    let worn = *engine.cache.invs.debugnames.get("worn").unwrap();
+    let inv = engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap();
+    match obj {
+        Some(o) => inv.set(slot, o, 1),
+        None => inv.delete_slot(slot),
+    }
+}
+
+/// The sewer's squares: pipes on level 0, doors on level 1.
+const fn low(x: u16, z: u16) -> (u16, u16) {
+    at(31, 65, x, z)
+}
+
+const fn high(x: u16, z: u16) -> (u16, u16) {
+    at(31, 66, x, z)
+}
+
+/// Operates a door, ladder or entrance and waits until it has put the player at `to`.
+fn pass(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    tile: (u16, u16),
+    loc: &str,
+    (to, floor): ((u16, u16), u8),
+) {
+    op_loc(engine, client, 1, tile, loc);
+    until(engine, client, &format!("through {loc} at {tile:?} to {to:?}"), |e, c| {
+        coord(e, c) == to && level(e, c) == floor
+    });
+    settle(engine, client, 3);
+}
+
+fn talk_loc(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
+    settle(engine, client, 1);
+    let t = converse(engine, client, &[], 600);
+    assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+    t
+}
+
+/// From Gianne jnr.'s coordinates to the reward, through the same triggers.
+fn finish(engine: &mut Engine, client: &mut HarnessClient) {
+    let gorge = |x, z| at(36, 48, x, z);
+
+    // The toads' legs, and a crossbow with a mithril grapple (not yet obtainable: fletching).
+    give(engine, client, "tangled_toads_legs");
+    wear(engine, client, 3, Some("crossbow"));
+    wear(engine, client, 13, Some("xbows_grapple_tip_bolt_mithril_rope"));
+    engine.harness_telejump(client.pid, gorge(29, 3).0, 0, gorge(29, 3).1);
+    settle(engine, client, 5);
+    pass(engine, client, gorge(29, 5), "pog_grapple_tree", (gorge(29, 14), 0));
+    let t = talk_near(engine, client, "pog_gnome_longramble", &[]);
+    said(&t, &["I'll find a way. It's my job."]);
+    assert_eq!(stage(engine, client), LONGRAMBLE);
+    assert_eq!(held(engine, client, "tangled_toads_legs"), 0);
+    engine.harness_telejump(client.pid, gorge(29, 14).0, 0, gorge(29, 14).1);
+    settle(engine, client, 3);
+    pass(engine, client, gorge(29, 5), "pog_grapple_tree", (gorge(29, 4), 0));
+
+    // Incomitatus.
+    engine.harness_telejump(client.pid, gorge(33, 39).0, 0, gorge(33, 39).1);
+    settle(engine, client, 5);
+    op_loc(engine, client, 1, gorge(34, 38), "pog_spirit_tree_multi");
+    settle(engine, client, 6);
+    let t = talk_loc(engine, client);
+    assert_eq!(stage(engine, client), TREE_ASKED, "{:?}", t.texts);
+    use_on_loc(engine, client, "pog_crystal_chime", gorge(34, 38), "pog_spirit_tree_multi");
+    settle(engine, client, 6);
+    talk_loc(engine, client);
+    assert_eq!(stage(engine, client), TREE_HEALED);
+    assert_eq!((var1(engine, client) >> 14) & 7, 3, "the tree is shown healed");
+
+    // Into the sewer and along its pipes.
+    engine.harness_telejump(client.pid, gorge(16, 28).0, 0, gorge(16, 28).1);
+    settle(engine, client, 3);
+    pass(
+        engine,
+        client,
+        gorge(18, 28),
+        "pog_canyon_sewer_entrance_lower_02",
+        (low(7, 16), 1),
+    );
+    rs_test::world::calm(engine, high(30, 20).0, high(30, 20).1, 120);
+    wear(engine, client, 3, Some("abyssal_whip"));
+    wear(engine, client, 13, None);
+    let door = "pog_sewer_grate_door_closed";
+    let down = "pog_sewer_ladder_top";
+    let up = "pog_sewer_pipe_side_ladder";
+    pass(engine, client, low(16, 14), door, (low(16, 14), 1));
+    pass(engine, client, low(19, 14), door, (low(20, 14), 1));
+    pass(engine, client, low(57, 12), down, (low(57, 12), 0));
+    pass(engine, client, low(57, 29), up, (low(57, 29), 1));
+    pass(engine, client, low(12, 48), door, (low(12, 48), 1));
+    pass(engine, client, low(12, 51), door, (low(12, 52), 1));
+    pass(engine, client, low(14, 58), down, (low(14, 58), 0));
+    pass(engine, client, low(27, 58), up, (low(27, 58), 1));
+    pass(engine, client, high(23, 21), door, (high(23, 21), 1));
+    pass(engine, client, high(23, 24), door, (high(23, 25), 1));
+    pass(engine, client, high(31, 31), door, (high(31, 31), 1));
+    pass(
+        engine,
+        client,
+        high(34, 31),
+        "pog_sewer_grate_door_instance_closed",
+        (high(35, 31), 1),
+    );
+    talk_loc(engine, client);
+
+    // The three warped terrorbirds, each opened to attack by the chime.
+    let bosses = [high(41, 37), high(43, 32), high(39, 26)];
+    for (i, home) in bosses.into_iter().enumerate() {
+        let inv_type = format!("pog_mutated_terror_bird_boss_0{}_inv", i + 1);
+        let nid = npc_nid(engine, &inv_type, home);
+        rs_test::world::hold(engine, nid);
+        let var2 = id(engine, "varp", "pog_var2");
+        let chime = id(engine, "obj", "pog_crystal_chime");
+        for tick in 0..600 {
+            let kind = engine.get_npc(nid).map(|n| n.npc.uid.id());
+            let player = engine.harness_player(client.pid).unwrap();
+            if (player.vars.get(var2.g2()).as_int() >> (22 + i)) & 1 == 1 {
+                break;
+            }
+            assert!(tick < 599, "boss {} is not dead", i + 1);
+            if tick % 8 == 0 {
+                if kind == Some(id(engine, "npc", &inv_type)) {
+                    let slot = slot_of(engine, client, chime);
+                    client.op_npc_t(nid, BACKPACK, slot, chime);
+                } else {
+                    client.op_npc(2, nid);
+                }
+            }
+            rs_test::life::set(engine.harness_player_mut(client.pid).unwrap(), 900);
+            engine.tick();
+            client.packets();
+        }
+        settle(engine, client, 10);
+    }
+    talk_loc(engine, client);
+    assert_eq!(stage(engine, client), BIRDS_DEAD);
+
+    // The hatch, the killing room and Hazelmere.
+    op_loc(engine, client, 1, high(49, 31), "pog_hatch_door_multi");
+    settle(engine, client, 20);
+    let t = talk_loc(engine, client);
+    assert_eq!(stage(engine, client), RESCUED, "{:?}", t.texts);
+    settle(engine, client, 5);
+    assert_eq!(coord(engine, client), at(41, 48, 54, 13));
+
+    let xp = |engine: &Engine, client: &HarnessClient| {
+        let stats = &engine.harness_player(client.pid).unwrap().stats;
+        [2usize, 6, 17, 18].map(|s| stats.xp[s])
+    };
+    let before = xp(engine, client);
+    let t = talk_near(engine, client, "grandtree_hazelmere_multi", &[]);
+    settle(engine, client, 10);
+    assert_eq!(stage(engine, client), COMPLETE, "{:?}", t.texts);
+    let after = xp(engine, client);
+    let gained = [0, 1, 2, 3].map(|i| after[i] - before[i]);
+    assert_eq!(gained, [3_000_000, 500_000, 500_000, 2_000_000]);
 }
 
 /// Puts a token of each value the two panes ask for on Yewnock's device and operates it.

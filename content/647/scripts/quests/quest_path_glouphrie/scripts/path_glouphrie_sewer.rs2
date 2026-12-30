@@ -1,4 +1,4 @@
-// The Path of Glouphrie: the warped sewer: the way in, its ladders and doors, and the warped creatures.
+// The Path of Glouphrie: the warped sewer, its way in, ladders and doors, and the warped creatures.
 // Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
 
 // STAND-IN: where the entrance arrives, the way back out, walking through the metal doors, how long a
@@ -50,20 +50,37 @@ if (coordx(coord) > $from) {
     %pog_killed_boss3 = 0;
 }
 
-// A wall door: to the other side of the wall it stands on.
+// A wall door: from either side of the wall it stands on to the other.
 [proc,pog_sewer_door]
 def_coord $other = loc_coord;
+def_boolean $outside = false;
 switch_int (loc_angle) {
-    case 0 : $other = movecoord(loc_coord, -1, 0, 0);
-    case 1 : $other = movecoord(loc_coord, 0, 0, 1);
-    case 2 : $other = movecoord(loc_coord, 1, 0, 0);
-    case default : $other = movecoord(loc_coord, 0, 0, -1);
+    case 0 :
+        $other = movecoord(loc_coord, -1, 0, 0);
+        if (coordx(coord) < coordx(loc_coord)) {
+            $outside = true;
+        }
+    case 1 :
+        $other = movecoord(loc_coord, 0, 0, 1);
+        if (coordz(coord) > coordz(loc_coord)) {
+            $outside = true;
+        }
+    case 2 :
+        $other = movecoord(loc_coord, 1, 0, 0);
+        if (coordx(coord) > coordx(loc_coord)) {
+            $outside = true;
+        }
+    case default :
+        $other = movecoord(loc_coord, 0, 0, -1);
+        if (coordz(coord) < coordz(loc_coord)) {
+            $outside = true;
+        }
 }
 p_delay(0);
-if (coord = loc_coord) {
-    p_telejump($other);
-} else {
+if ($outside = true) {
     p_telejump(loc_coord);
+} else {
+    p_telejump($other);
 }
 
 // The warped creatures can be hurt only after the crystal chime.
