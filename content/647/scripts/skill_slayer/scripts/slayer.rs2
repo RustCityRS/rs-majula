@@ -52,6 +52,10 @@ return(^true);
 if (finduid($player) = false) {
     return;
 }
+// Angry bears and goblins give experience only after A Soul's Bane (their pages, May 2011).
+if ((npc_type = soulbane_bear | npc_type = soulbane_goblin) & %soulbane_prog ! ^souls_bane_complete) {
+    $xp = 0;
+}
 if ($xp > 0) {
     queue(slayer_kill_xp, 0, $xp);
 }
