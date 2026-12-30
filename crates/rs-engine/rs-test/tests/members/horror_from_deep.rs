@@ -720,6 +720,18 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         );
         assert_eq!(coord(engine, &client).2, 0, "at the bottom");
 
+        // A weapon, wielded as the client does; wielding is also what works the combat stats
+        // out again from the levels set above.
+        give(engine, &client, 27, "abyssal_whip", 1);
+        let whip = id(engine, "obj", "abyssal_whip");
+        client.if_button(2, BACKPACK, 27, whip);
+        watch(engine, &mut client, 3, &[]);
+        assert_eq!(
+            held(engine, &client, "abyssal_whip"),
+            0,
+            "the whip is wielded"
+        );
+
         // Jossik, the young one, then its mother.
         talk(engine, &mut client, "horror_lighthousekeeeper_injured", &[]);
         awaited(engine, &mut client, &["horror_dagannoth_jr4"]);
