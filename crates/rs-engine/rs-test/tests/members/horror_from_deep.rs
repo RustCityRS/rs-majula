@@ -403,6 +403,25 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        // TEMPORARY: where did it panic.
+        static AT: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+        std::panic::set_hook(Box::new(|info| {
+            let trace = std::backtrace::Backtrace::force_capture().to_string();
+            let ours: Vec<&str> = trace
+                .lines()
+                .filter(|l| l.contains("rs"))
+                .take(40)
+                .collect();
+            *AT.lock().unwrap() = format!("{info}\n{}", ours.join("\n"));
+        }));
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| play(engine))).is_err() {
+            panic!("{}", AT.lock().unwrap());
+        }
+    });
+}
+
+fn play(engine: &mut Engine) {
+    {
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
@@ -650,7 +669,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         assert_eq!(held(engine, &client, "horror_casket"), 1, "the casket");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
-    });
+    }
 }
 
 /// The quest's progress and the god books claimed are varbits of these; a save
