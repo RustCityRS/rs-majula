@@ -131,8 +131,11 @@ if (%elemental_quest_2_earth_pipe_1_state = $piece) {
 // Closing the box with a pipe placed.
 [if_close,elem_magicpress_pipes]
 if (%elemental_quest_2_earth_pipe_state_all ! 0) {
-    ~chatplayer("<p,neutral>I hope I got that right.");
+    queue(elem2_pipes_placed, 0, 0);
 }
+
+[queue,elem2_pipes_placed]
+~chatplayer("<p,neutral>I hope I got that right.");
 
 // The three pipes join TOP 1 to BOTTOM 3 (piece 8), TOP 2 to TOP 3 (13) and BOTTOM 1 to BOTTOM 2 (4).
 [proc,elem2_pipe_held](int $piece)(int)

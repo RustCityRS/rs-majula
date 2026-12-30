@@ -66,6 +66,12 @@ if (npc_findhero = false) {
     return;
 }
 if (%wanted_main >= ^wanted_savant & %wanted_main < ^wanted_complete & %wanted_daquarius_hint = 1 & %wanted_black_knight_dead = 0) {
+    // Called from a death script, which has no protected access to the player.
+    queue(wanted_black_knight_counts, 0, 0);
+}
+
+[queue,wanted_black_knight_counts]
+if (%wanted_black_knight_dead = 0) {
     %wanted_black_knight_dead = 1;
     mes("Lord Daquarius shouts: Stop! I will tell you what you want! Please... leave my men be...");
 }

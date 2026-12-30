@@ -10,6 +10,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
+use rs_test::world;
 use rs_test::talk::{Conversation, converse, settexts};
 use rs_util::Nid;
 use rs_ver::TypeId;
@@ -271,6 +272,7 @@ fn a_hill_giant_counts_for_the_task_and_pays_slayer_xp() {
         set_var(engine, &client, "slayer_target", HILL_GIANTS);
         set_var(engine, &client, "slayer_count", 2);
         set_combat(engine, &client, 99);
+        world::ready_to_fight(&mut client);
         let before = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
         let (nid, x, z) = npc(engine, "giant");
         let at = beside(x, z).next().expect("a tile beside the hill giant");
@@ -292,6 +294,10 @@ fn a_hill_giant_counts_for_the_task_and_pays_slayer_xp() {
             engine.tick();
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
+            }
+            // One kill: the giants attack first, and the player would go on to the next.
+            if var(engine, &client, "slayer_count") != 2 {
+                break;
             }
         }
         assert_eq!(var(engine, &client, "slayer_count"), 1);

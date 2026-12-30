@@ -293,6 +293,10 @@ if (inzone(0_42_89_32_32, 0_42_89_47_47, coord) = false) {
 if (~xmas10_in_rink = true) {
     return;
 }
+// The stance needs protected access; while the player is busy the next tick tries again.
+if (p_finduid(uid) = false) {
+    return;
+}
 clearsofttimer(xmas10_rink_watch);
 ~update_bas;
 buildappearance(worn);

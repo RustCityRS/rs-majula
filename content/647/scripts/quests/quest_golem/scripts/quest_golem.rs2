@@ -100,7 +100,6 @@ switch_obj(last_useitem) {
             return;
         }
         %golem_head_open = 1;
-        softtimer(golem_head, 10);
         mes("The golem's skull opens.");
     case golem_program :
         if (%golem_head_open = 0) {
@@ -111,16 +110,12 @@ switch_obj(last_useitem) {
             ~displaymessage(^dm_default);
             return;
         }
-        clearsofttimer(golem_head);
         %golem_head_open = 0;
         inv_del(inv, golem_program, 1);
         ~golem_chat("<p,neutral>New instructions... Updating program... Task complete! Thank you. Now my mind is at rest.");
         queue(golem_quest_complete, 0, 0);
     case default : ~displaymessage(^dm_default);
 }
-
-[softtimer,golem_head]
-%golem_head_open = 0;
 
 [queue,golem_quest_complete]
 %golem_a = ^golem_complete;

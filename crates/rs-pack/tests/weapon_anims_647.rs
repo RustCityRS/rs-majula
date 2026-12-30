@@ -263,3 +263,86 @@ fn a_barrows_weapon_keeps_its_bonuses_and_swings_as_it_wears_down() {
         }
     }
 }
+
+/// The seqs of their own that footage or the stance's frame group shows; the
+/// sources are on the objs in `_unpack/all.obj`.
+#[test]
+fn the_staff_of_light_flagstaff_and_candy_cane_have_their_own_seqs() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let objs = sections(&content.join("scripts"), "obj");
+    let want: [(&str, &str, &str); 14] = [
+        ("staff_of_light", "category", "weapon_staff"),
+        ("staff_of_light", STAB, "seq_15072"),
+        ("staff_of_light", SLASH, "seq_15071"),
+        ("staff_of_light", BLOCK, "seq_12806"),
+        ("redeem_runefestbanner", STAB, "seq_13823"),
+        ("redeem_runefestbanner", SLASH, "seq_13823"),
+        ("redeem_runefestbanner", CRUSH, "seq_13823"),
+        ("redeem_runefestbanner", BLOCK, "seq_13824"),
+        ("xmas09_candy_cane", CRUSH, "seq_12662"),
+        ("xmas09_candy_cane", BLOCK, "seq_12667"),
+        ("staff_of_light", CRUSH, "human_stafforb_pummel"),
+        ("rand_staff_45_reward", BLOCK, "human_stafforb_block"),
+        // Stand-ins after the gravite staff.
+        ("rand_staff_80_reward", BLOCK, "human_stafforb_block"),
+        ("rand_catalytic_staff_1_b", BLOCK, "human_stafforb_block"),
+    ];
+    let wrong: Vec<String> = want
+        .iter()
+        .filter_map(|&(obj, key, value)| {
+            let found = objs[obj].iter().find(|(k, _)| k == key).map(|(_, v)| v);
+            (found.map(String::as_str) != Some(value))
+                .then(|| format!("{obj}: {key} is {found:?}, want {value}"))
+        })
+        .collect();
+    assert!(wrong.is_empty(), "{}", wrong.join("\n  "));
+}
+
+/// The third set: footage for the spear and the chinchompas, the rest STAND-INs from
+/// the stance's frame group (game files only); sources are on the objs.
+#[test]
+fn the_spear_chinchompas_vexillum_slings_and_salamanders_swing_and_block_with_their_own() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let objs = sections(&content.join("scripts"), "obj");
+    let want: [(&str, &str, &str); 30] = [
+        ("godwars_zamorak_spear", STAB, "seq_12006"),
+        ("godwars_zamorak_spear", SLASH, "seq_12005"),
+        ("chinchompa_captured", BLOCK, "seq_5163"),
+        ("chinchompa_big_captured", BLOCK, "seq_5163"),
+        ("clan_flag", STAB, "seq_8170"),
+        ("clan_flag", SLASH, "seq_8170"),
+        ("clan_flag", CRUSH, "seq_8170"),
+        ("clan_flag", BLOCK, "seq_8177"),
+        ("lumbcat_bow", BLOCK, "seq_14866"),
+        ("sling", BLOCK, "seq_14866"),
+        ("orange_salamander", STAB, "seq_5247"),
+        ("orange_salamander", SLASH, "seq_5247"),
+        ("orange_salamander", CRUSH, "seq_5247"),
+        ("orange_salamander", "rangeattack_anim", "seq_5247"),
+        ("orange_salamander", BLOCK, "seq_1871"),
+        ("red_salamander", STAB, "seq_5247"),
+        ("red_salamander", SLASH, "seq_5247"),
+        ("red_salamander", CRUSH, "seq_5247"),
+        ("red_salamander", "rangeattack_anim", "seq_5247"),
+        ("red_salamander", BLOCK, "seq_1871"),
+        ("black_salamander", STAB, "seq_5247"),
+        ("black_salamander", SLASH, "seq_5247"),
+        ("black_salamander", CRUSH, "seq_5247"),
+        ("black_salamander", "rangeattack_anim", "seq_5247"),
+        ("black_salamander", BLOCK, "seq_1871"),
+        ("green_salamander", STAB, "seq_5247"),
+        ("green_salamander", SLASH, "seq_5247"),
+        ("green_salamander", CRUSH, "seq_5247"),
+        ("green_salamander", "rangeattack_anim", "seq_5247"),
+        ("green_salamander", BLOCK, "seq_1871"),
+    ];
+    let wrong: Vec<String> = want
+        .iter()
+        .filter_map(|&(obj, key, value)| {
+            let found = objs[obj].iter().find(|(k, _)| k == key).map(|(_, v)| v);
+            (found.map(String::as_str) != Some(value))
+                .then(|| format!("{obj}: {key} is {found:?}, want {value}"))
+        })
+        .collect();
+    assert!(wrong.is_empty(), "{}", wrong.join("\n  "));
+}

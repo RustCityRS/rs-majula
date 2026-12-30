@@ -17,6 +17,7 @@ use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 const RIGHTHAND: u16 = 3;
 const COM_DEFENDANIM: u16 = 55;
+const MAGIC: usize = 6;
 /// Monkey Madness, which the dragon scimitar asks for, and its last stage.
 const MM_MAIN: u16 = 365;
 const MM_COMPLETE: i32 = 9;
@@ -231,5 +232,169 @@ fn a_twice_poisoned_dart_is_thrown() {
         None,
         &[(1, "human_stake2")],
         "human_unarmedblock",
+    );
+}
+
+#[test]
+fn the_staff_of_light_jabs_slashes_fends_and_blocks_with_its_own() {
+    fights(
+        "staff_of_light",
+        None,
+        &[
+            (1, "seq_15072"),
+            (2, "seq_15071"),
+            (3, "human_stafforb_pummel"),
+        ],
+        "seq_12806",
+    );
+}
+
+/// The `key` seq of Wind Strike's row, so that a retimed spell needs no change here.
+fn wind_strike(key: &str) -> String {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../content/647/scripts/skill_combat/configs/magic/magic_combat_spells.dbrow");
+    let rows = std::fs::read_to_string(path).unwrap();
+    let (_, row) = rows.split_once("[magic_spell_wind_strike]").unwrap();
+    let data = format!("data={key},");
+    let value = row.lines().find_map(|l| l.trim().strip_prefix(&data));
+    value.unwrap_or_else(|| panic!("no {key}")).to_string()
+}
+
+/// A staff of light stays in the hand: a manual cast and an autocast both play
+/// the spell's animation with a staff (YvCXHL_Ncsw at 17 s).
+#[test]
+fn the_staff_of_light_casts_and_autocasts_as_a_staff() {
+    runner::on_loaded_world(crate::MEMBERS, move |engine| {
+        engine.harness_reset();
+        let mut client = engine
+            .harness_login_returning("lightcaster")
+            .expect("login");
+        engine.tick();
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let staff = obj(engine, "staff_of_light");
+        let air = obj(engine, "airrune");
+        let mind = obj(engine, "mindrune");
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for stat in 0..player.stats.base_levels.len() {
+            player.stats.base_levels[stat] = 99;
+            player.stats.levels[stat] = 99;
+        }
+        let backpack = player.invs.get_mut(&inv).expect("backpack");
+        backpack.set(0, staff, 1);
+        backpack.set(1, air, 100);
+        backpack.set(2, mind, 100);
+        client.if_button(2, BACKPACK, 0, staff);
+        engine.tick();
+
+        let cow = engine.cache.npcs.get_by_debugname("cow_12362").unwrap().id;
+        let (nid, x, z) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .map(|n| (n.npc.uid.nid(), n.npc.uid.id(), n.npc.pathing.coord))
+            .find(|(_, id, c)| *id == cow && (3256..3265).contains(&c.x()))
+            .map(|(nid, _, c)| (nid, c.x(), c.z()))
+            .expect("a cow");
+        let npc = &mut engine.get_npc_mut(nid).unwrap().npc;
+        npc.default_mode = NpcMode::None;
+        npc.interaction.target_op = Some(NpcMode::None as u8);
+        npc.pathing.clear_waypoints();
+        npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
+        engine.harness_telejump(client.pid, x - 2, 0, z);
+        // A new player reads as under attack for its first eight ticks.
+        for _ in 0..10 {
+            engine.tick();
+        }
+
+        let want = seq(engine, &wind_strike("staffanim")).to_string();
+        for autocast in [false, true] {
+            if autocast {
+                client.if_button(1, com("magic:sb0"), u16::MAX, TypeId::NULL);
+                for _ in 0..8 {
+                    engine.tick();
+                }
+            }
+            let magic = engine.harness_player(client.pid).unwrap().stats.xp[MAGIC];
+            set_recording(true);
+            forget_calls();
+            if autocast {
+                client.op_npc(2, nid);
+            } else {
+                client.op_npc_t(nid, com("magic:sb0"), u16::MAX, TypeId::NULL);
+            }
+            for _ in 0..5 {
+                engine.tick();
+            }
+            let played = calls_for("anim");
+            set_recording(false);
+            client.packets();
+            assert!(
+                played.contains(&want),
+                "autocast {autocast}: the staff cast ({want}) plays: {played:?}"
+            );
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.stats.xp[MAGIC] > magic,
+                "autocast {autocast}: no experience"
+            );
+            assert!(
+                player.invs[&worn].has_at(RIGHTHAND, staff),
+                "the staff is held"
+            );
+        }
+    });
+}
+
+#[test]
+fn the_zamorakian_spear_lunges_and_swipes_the_right_way_round() {
+    fights(
+        "godwars_zamorak_spear",
+        None,
+        &[
+            (1, "seq_12006"),
+            (2, "seq_12005"),
+            (3, "seq_12009"),
+            (4, "seq_12006"),
+        ],
+        "seq_12008",
+    );
+}
+
+#[test]
+fn a_chinchompa_blocks_with_its_own() {
+    fights(
+        "chinchompa_captured",
+        None,
+        &[(1, "human_chinchompa_attack")],
+        "seq_5163",
+    );
+}
+
+#[test]
+fn the_clan_vexillum_fights_with_its_own() {
+    fights(
+        "clan_flag",
+        None,
+        &[(1, "seq_8170"), (2, "seq_8170"), (3, "seq_8170")],
+        "seq_8177",
+    );
+}
+
+#[test]
+fn a_sling_blocks_with_its_own() {
+    fights("sling", None, &[(1, "seq_14867")], "seq_14866");
+}
+
+// Its ranged and magic styles are not built (it takes the unarmed buttons): all
+// three buttons must still attack, now with its own seq.
+#[test]
+fn a_salamander_attacks_with_all_three_buttons() {
+    fights(
+        "orange_salamander",
+        None,
+        &[(1, "seq_5247"), (2, "seq_5247"), (3, "seq_5247")],
+        "seq_1871",
     );
 }

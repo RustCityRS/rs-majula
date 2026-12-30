@@ -140,6 +140,10 @@ if_openoverlay(null);
 
 [softtimer,xmas10_room2_watch]
 if (~xmas10_in_room2 = false) {
+    // The stance needs protected access; while the player is busy the next tick tries again.
+    if (p_finduid(uid) = false) {
+        return;
+    }
     ~xmas10_room2_end;
     return;
 }

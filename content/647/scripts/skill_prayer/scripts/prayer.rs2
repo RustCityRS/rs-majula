@@ -65,7 +65,7 @@ return(true);
 // (prayers.dbrow), so no sound plays.
 def_synth $sound = db_getfield($data, prayers:sound, 0);
 if ($sound ! null) {
-    sound_synth($sound, 0, 0);
+    sound_synth($sound, 1, 0);
 }
 // activate headicon
 def_int $headicon = enum(int, int, prayer_headicons, db_getfield($data, prayers:prayer, 0));
