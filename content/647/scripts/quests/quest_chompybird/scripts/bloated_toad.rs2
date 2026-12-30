@@ -126,5 +126,6 @@ while (.huntnext = true) {
 
     .sound_synth(toad_burst, 1, 20);
     // is damage random per-player or per-toad?
-    .queue(damage_player, calc(random(1) + 1), 0);
+    // STAND-IN: the amount. "Minor injury" (2011 wiki, Bloated toad, revid 522318, 2011-05-14); one hitpoint.
+    .queue(damage_player, 1, 10);
 }

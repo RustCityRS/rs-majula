@@ -10,7 +10,8 @@ npc_anim(ghost_attack, 0);
 npc_delay(2);
 if(finduid(%npc_attacking_uid) = true) {
     mes("You feel invisible hands starting to choke you...");
-    queue(damage_player, 0, ~random_range(1, 3));
+    // STAND-IN: the range. A 2011 film shows 57 (youtube DSPXyrwQ3pA, 307.8 s), over 289's times ten.
+    queue(damage_player, 0, ~random_range(10, 60));
     say("* Gaaaa.... *");
 }
 npc_delay(1);

@@ -29,7 +29,8 @@ if($start = 0_39_56_26_16) {
         ~forcemove(movecoord(coord, 0, 0, -5));
         mes("The tide sweeps you back to shore.");
         ~update_bas;
-        ~damage_self(~random_range(1, 10));
+        // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+        ~damage_self(~random_range(10, 100));
         stat_advance(agility, 5);
         return;
     }
@@ -46,7 +47,8 @@ if($start = 0_39_56_18_31) {
         ~forcemove(movecoord(coord, 0, 0, 4));
         mes("The tide sweeps you back to shore.");
         ~update_bas;
-        ~damage_self(~random_range(1, 10));
+        // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+        ~damage_self(~random_range(10, 100));
         stat_advance(agility, 5);
         return;
     }

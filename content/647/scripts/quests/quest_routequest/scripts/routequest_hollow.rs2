@@ -245,7 +245,8 @@ if(%routequest < ^routequest_answered_questions) {
 ~chatnpc("<p,neutral>You do if you know what's good for you!");
 mes("Curpile punches you.");
 npc_anim(human_unarmedpunch, 0);
-~damage_self(3);
+// STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+~damage_self(30);
 
 [label,route_curpile_no_reason]
 ~chatplayer("<p,neutral>No reason.");
@@ -331,7 +332,8 @@ if (npc_find(coord, curpile_fyod, 10, 0) = true) {
     npc_anim(human_sword_slash, 0);
     sound_synth(hacksword_slash, 0, 0);
     p_delay(0);
-    ~damage_self(1);
+    // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+    ~damage_self(10);
     spotanim_pl(stunned_thieving, 124, 0);
     anim(%com_defendanim, 0); // osrs
     sound_synth(stunned, 0, 0);

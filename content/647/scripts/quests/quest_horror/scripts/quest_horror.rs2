@@ -100,7 +100,8 @@ if(coord ! loc_coord) {
 }
 if(stat_random(agility, 5, 255) = false) {
     ~agility_exactmove(seq_1115, 20, 2, coord, movecoord(coord, multiply(2,$dx), 0, 0), 30, 49, $dir, false);
-    ~damage_self(~random_range(1, 5));
+    // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+    ~damage_self(~random_range(10, 50));
 } else {
     ~agility_exactmove(human_steppingstonejump, 30, 1, coord, movecoord(coord, multiply(2,$dx), 0, 0), 58, 70, $dir, false);
     ~forcemove(movecoord(coord, $dx, 0, 0));

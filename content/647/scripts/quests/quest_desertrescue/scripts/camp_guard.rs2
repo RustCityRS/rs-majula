@@ -35,7 +35,8 @@ if(~wearing_slave_robes = true) {
                 mes("Other guards start arriving.");
                 mes("The guards rough you up a bit and then drag you to a cell.");
                 p_delay(0);
-                ~damage_self(3);
+                // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+                ~damage_self(30);
                 p_teleport(^desertrescue_underground_prison_coord);
         }
     } else {
@@ -108,7 +109,8 @@ if_close;
 switch_int(~p_choice2("Huh, fat chance of a rest for me.", 1, "Yes sir, you're quite right sir.", 2)) {
     case 1 :
         ~chatplayer("<p,neutral>Huh, fat chance of a rest for me.");
-        ~damage_self(1);
+        // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+        ~damage_self(10);
         ~chatnpc("<p,angry>You miserable whelp! Get back to work!");
         mes("The guard cuffs you around head.");
     case 2 :

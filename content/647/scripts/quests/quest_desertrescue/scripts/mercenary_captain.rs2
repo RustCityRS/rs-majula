@@ -138,7 +138,8 @@ if(npc_findcat(coord, desert_mine_mercenary, 7, 0) = true) {
             ~chatnpc("<p,neutral>We're sick of having to kill every lunatic that comes along and insults the captain, it makes such a mess. Thankfully, he's a bit decrepit so he doesn't notice so please, buzz off and don't come here again.");
         case 1 :
             ~mesbox("The guard approaches you again and gives you a sharp kick.");
-            ~damage_self(1);
+            // STAND-IN: no 2011 figure seen; 289's amount times ten (life points).
+            ~damage_self(10);
             say("Ow!");
             ~chatnpc("<p,neutral>Take that you mad child of a dog!"); // can't get past this in osrs cause damage closes if, RSC dialogue
             ~mesbox("The guard leans closer to you and says in a low voice.");
