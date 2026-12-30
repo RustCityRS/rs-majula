@@ -10,7 +10,7 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::{BACKPACK, com, iface};
 use rs_test::runner;
 use rs_util::Nid;
 use rs_ver::TypeId;
@@ -43,7 +43,11 @@ fn login(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
     settle(engine, &mut client, 10);
-    let wolf = engine.cache.varps.get_by_debugname("wolf_var").expect("wolf_var");
+    let wolf = engine
+        .cache
+        .varps
+        .get_by_debugname("wolf_var")
+        .expect("wolf_var");
     let wolf = wolf.id.g2();
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.vars.set(wolf, VarValue::Int(WOLF_COMPLETE << 1));
@@ -148,17 +152,29 @@ fn a_shard_pack_opens_into_five_thousand_shards() {
         // A shard stack never passes the largest a slot holds.
         backpack(engine, &client).clear();
         give(engine, &client, 0, "lore_spirit_shard_pack", 3);
-        give(engine, &client, 1, "lore_spirit_shard", 2_147_483_647 - 7000);
+        give(
+            engine,
+            &client,
+            1,
+            "lore_spirit_shard",
+            2_147_483_647 - 7000,
+        );
         held_op(engine, &mut client, 2, 0, "lore_spirit_shard_pack");
         assert_eq!(total(engine, &client, "lore_spirit_shard_pack"), 2);
-        assert_eq!(total(engine, &client, "lore_spirit_shard"), 2_147_483_647 - 2000);
+        assert_eq!(
+            total(engine, &client, "lore_spirit_shard"),
+            2_147_483_647 - 2000
+        );
         no_script_errors(engine);
     });
 }
 
 /// Trade Pikkupstix, then Buy 1 on the shop's cape.
-fn buy_cape(engine: &mut Engine, client: &mut HarnessClient) {
-    let keeper = engine.cache.npcs.get_by_debugname("wolf_druid_piccupstix_2");
+fn buy_cape(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    let keeper = engine
+        .cache
+        .npcs
+        .get_by_debugname("wolf_druid_piccupstix_2");
     let keeper = keeper.expect("Pikkupstix").id;
     let (nid, x, z): (Nid, u16, u16) = engine
         .npc_list
@@ -174,8 +190,22 @@ fn buy_cape(engine: &mut Engine, client: &mut HarnessClient) {
     engine.harness_telejump(client.pid, x, 0, z - 1);
     settle(engine, client, 3);
     client.op_npc(3, nid);
-    settle(engine, client, 8);
-    let shop = engine.cache.invs.get_by_debugname("lore_summoning_supplies");
+    let is_open = |engine: &Engine, client: &HarnessClient| {
+        let player = engine.harness_player(client.pid).unwrap();
+        player.is_interface_open(iface("shop_template"))
+    };
+    for _ in 0..30 {
+        settle(engine, client, 1);
+        if is_open(engine, client) {
+            break;
+        }
+    }
+    settle(engine, client, 1);
+    assert!(is_open(engine, client), "the shop");
+    let shop = engine
+        .cache
+        .invs
+        .get_by_debugname("lore_summoning_supplies");
     let shop = shop.expect("the shop").id;
     let cape = obj(engine, "skillcape_summoning");
     let stock = engine
@@ -188,7 +218,7 @@ fn buy_cape(engine: &mut Engine, client: &mut HarnessClient) {
         .expect("the shop stocks the cape");
     // Six of the grid's children to a slot; op2 is Buy 1.
     client.if_button(2, com("shop_template:main"), slot * 6, cape);
-    settle(engine, client, 3);
+    settle(engine, client, 3)
 }
 
 #[test]
@@ -197,8 +227,8 @@ fn pikkupstix_sells_the_cape_and_hood_at_99() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "lore_master", 99);
         give(engine, &client, 0, "coins", 200_000);
-        buy_cape(engine, &mut client);
-        assert_eq!(total(engine, &client, "skillcape_summoning"), 1);
+        let said = buy_cape(engine, &mut client);
+        assert_eq!(total(engine, &client, "skillcape_summoning"), 1, "{said:?}");
         assert_eq!(total(engine, &client, "skillcape_summoning_hood"), 1);
         assert_eq!(total(engine, &client, "coins"), 101_000);
 
@@ -207,8 +237,10 @@ fn pikkupstix_sells_the_cape_and_hood_at_99() {
         give(engine, &client, 0, "coins", 99_000);
         let player = engine.harness_player_mut(client.pid).unwrap();
         player.stats.base_levels[ATTACK] = 99;
-        buy_cape(engine, &mut client);
-        assert_eq!(total(engine, &client, "skillcape_summoning_trimmed"), 1);
+        let said = buy_cape(engine, &mut client);
+        let trimmed = total(engine, &client, "skillcape_summoning_trimmed");
+        let plain = total(engine, &client, "skillcape_summoning");
+        assert_eq!(trimmed, 1, "second buy, {plain} plain: {said:?}");
         assert_eq!(total(engine, &client, "skillcape_summoning_hood"), 1);
         assert_eq!(total(engine, &client, "coins"), 0);
         no_script_errors(engine);
@@ -221,8 +253,8 @@ fn the_cape_is_refused_at_98() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "lore_nearly", 98);
         give(engine, &client, 0, "coins", 200_000);
-        buy_cape(engine, &mut client);
-        assert_eq!(total(engine, &client, "skillcape_summoning"), 0);
+        let said = buy_cape(engine, &mut client);
+        assert_eq!(total(engine, &client, "skillcape_summoning"), 0, "{said:?}");
         assert_eq!(total(engine, &client, "coins"), 200_000);
         no_script_errors(engine);
     });
