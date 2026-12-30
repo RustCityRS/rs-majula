@@ -134,14 +134,118 @@ fn wind_wave_without_a_staff_animates() {
     });
 }
 
+/// One row per element: cast button, runes, staff, animation, then the cast,
+/// hit and splash sounds.
+const ELEMENTS: [(&str, &[&str], &str, &str, u16, u16, u16); 4] = [
+    (
+        "magic:sb0",
+        &["mindrune", "airrune"],
+        "staff_of_air",
+        "14222",
+        220,
+        221,
+        2375,
+    ),
+    (
+        "magic:sb2",
+        &["mindrune", "waterrune", "airrune"],
+        "staff_of_water",
+        "14220",
+        211,
+        212,
+        2361,
+    ),
+    (
+        "magic:sb4",
+        &["mindrune", "earthrune", "airrune"],
+        "staff_of_earth",
+        "14221",
+        132,
+        133,
+        2331,
+    ),
+    (
+        "magic:sb6",
+        &["mindrune", "firerune", "airrune"],
+        "staff_of_fire",
+        "14223",
+        160,
+        161,
+        2346,
+    ),
+];
+
 #[test]
-fn a_splash_has_no_hit_sound() {
+fn every_element_hits_and_splashes_with_and_without_a_staff() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_world(crate::MEMBERS, |engine| {
-        let (mut client, nid) = caster(engine, "splasher", &["mindrune", "airrune"], None);
-        let (_, sounds) = cast(engine, &mut client, nid, "magic:sb0", -64);
-        assert!(heard(&sounds, 220), "cast: {sounds:?}");
-        assert!(!heard(&sounds, 221), "no hit: {sounds:?}");
+        for (i, (button, runes, staff, anim, cast_id, hit_id, fail_id)) in
+            ELEMENTS.into_iter().enumerate()
+        {
+            for (j, staff) in [None, Some(staff)].into_iter().enumerate() {
+                for (k, roll) in [100_000_000, -64].into_iter().enumerate() {
+                    let case = format!("{button} staff {staff:?} roll {roll}");
+                    let (mut client, nid) = caster(engine, &format!("elem{i}{j}{k}"), runes, staff);
+                    let (anims, sounds) = cast(engine, &mut client, nid, button, roll);
+                    assert!(anims.contains(&anim.to_string()), "{case}: {anims:?}");
+                    let hit = roll > 0;
+                    assert_eq!(heard(&sounds, cast_id), hit, "{case}: {sounds:?}");
+                    assert_eq!(heard(&sounds, hit_id), hit, "{case}: {sounds:?}");
+                    assert_eq!(heard(&sounds, fail_id), !hit, "{case}: {sounds:?}");
+                }
+            }
+        }
+    });
+}
+
+#[test]
+fn the_curses_and_binds_send_their_rows_animation_and_sound() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let spells: [(&str, &[&str], &str, u16); 6] = [
+            (
+                "magic:sb1",
+                &["bodyrune", "waterrune", "earthrune"],
+                "716",
+                119,
+            ),
+            (
+                "magic:sb5",
+                &["bodyrune", "waterrune", "earthrune"],
+                "717",
+                215,
+            ),
+            (
+                "magic:sb9",
+                &["bodyrune", "waterrune", "earthrune"],
+                "718",
+                125,
+            ),
+            (
+                "magic:sb44",
+                &["naturerune", "waterrune", "earthrune"],
+                "710",
+                101,
+            ),
+            (
+                "magic:sb45",
+                &["naturerune", "waterrune", "earthrune"],
+                "710",
+                3003,
+            ),
+            (
+                "magic:sb38",
+                &["soulrune", "waterrune", "earthrune"],
+                "718",
+                3009,
+            ),
+        ];
+        for (i, (button, runes, anim, sound)) in spells.into_iter().enumerate() {
+            let (mut client, nid) = caster(engine, &format!("debuff{i}"), runes, None);
+            let (anims, sounds) = cast(engine, &mut client, nid, button, 100_000_000);
+            assert!(anims.contains(&anim.to_string()), "{button}: {anims:?}");
+            assert!(heard(&sounds, sound), "{button}: {sounds:?}");
+        }
     });
 }
 
