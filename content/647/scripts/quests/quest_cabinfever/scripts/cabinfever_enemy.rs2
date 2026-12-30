@@ -19,7 +19,13 @@ inv_del(inv, fever_fuse, 1);
 %fever_fuse_2 = 1;
 mes("You push the fuse into the barrel of powder.");
 
+// the flame goes on the fused barrel or on the fuse trailing from it
 [oplocu,toms_fever_cannon_fused]
+@fever_light_barrel;
+[oplocu,toms_fever_fuse]
+@fever_light_barrel;
+
+[label,fever_light_barrel]
 if (last_useitem ! fever_tinderbox & last_useitem ! tinderbox) {
     ~displaymessage(^dm_default);
     return;

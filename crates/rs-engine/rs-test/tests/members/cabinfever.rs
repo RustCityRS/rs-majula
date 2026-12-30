@@ -293,12 +293,7 @@ impl Sailor {
             "quest_fever_gun_locker"
         };
         for button in buttons {
-            let com = *engine
-                .cache
-                .interfaces
-                .names
-                .get(format!("{interface}:{button}_button").as_str())
-                .unwrap_or_else(|| panic!("no button {button}"));
+            let com = rs_test::names::com(&format!("{interface}:{button}_button"));
             self.client.if_button(1, com, 0xffff, TypeId::NULL);
             self.wait(engine, 2, &[]);
         }
