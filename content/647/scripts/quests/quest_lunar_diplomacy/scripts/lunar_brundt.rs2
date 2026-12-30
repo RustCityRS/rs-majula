@@ -2,11 +2,8 @@
 // the quest is not known to have changed since 2011).
 // No source found: his wording beyond the transcript, and re-issuing a lost seal (he gives it
 // whenever the quest is at the started stage and the player holds none).
-[opnpc1,viking_brundt]
-if (%lunar_quest_main ! ^lunar_diplomacy_started) {
-    // No source found: his talk outside the quest.
-    return;
-}
+// Reached from his talk in quest_viking when Lunar Diplomacy is at its started stage.
+[label,lunar_brundt_seal]
 ~chatplayer("<p,neutral>Hi there, Brundt. Could you help me out with a seal of passage?");
 ~chatnpc("<p,neutral>A seal of passage? Whatever for?");
 ~chatplayer("<p,neutral>Well, I've heard that there have been great troubles between your people and those of the Moon Clan. I was hoping to help, so I need a seal of passage to show my intentions.");

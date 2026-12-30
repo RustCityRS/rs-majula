@@ -239,7 +239,7 @@ if($multiple = ^false) {
     ~chatnpcnoturn("<p,neutral>Somewhere in the village. It ought to be obvious. Now give me a moment.");
     if_close;
     p_delay(4);
-    sound_synth(superheat_all, 0, 0);
+    sound_synth(superheat_all, 1, 0);
     // 289's windwave_impact is spotanim 160, which cache 786 keeps (unnamed, a new model).
     spotanim_npc(spotanim_160, 80, 0);
     inv_add(inv, mm_enchanted_gold_bar, 1);
@@ -268,7 +268,7 @@ if(~mm_zooknock_has_magical_talisman = ^false) {
 if_close;
 p_delay(4);
 def_namedobj $talisman = ~mm_bones_mapping(~mm_zooknock_monkey_relic);
-sound_synth(superheat_all, 0, 0);
+sound_synth(superheat_all, 1, 0);
 // 289's windwave_impact is spotanim 160, which cache 786 keeps (unnamed, a new model).
 spotanim_npc(spotanim_160, 80, 0);
 inv_add(inv, $talisman, 1);
