@@ -65,6 +65,20 @@ p_telejump(~rd_room_arrival($room));
 %rd_room7_complete = ^false;
 ~rd_wits_reset;
 %rd_templock_2 = 0;
+%rd_got_vinegar = false;
+%rd_got_water = false;
+%rd_got_copsulph = false;
+%rd_got_gypsum = false;
+%rd_got_salt = false;
+%rd_got_n2o = false;
+%rd_got_tin = false;
+%rd_got_copore = false;
+%rd_spare_water = 0;
+%rd_room6_stone_door = 0;
+%rd_react_on_spade = false;
+%rd_room6_hint1 = false;
+~rd_take_item(vial_empty);
+~rd_take_item(ashes);
 ~rd_take_item(rd_cupric_sulphate);
 ~rd_take_item(rd_acetic_acid);
 ~rd_take_item(rd_gypsum);
@@ -202,5 +216,13 @@ if (~rd_room_passed($room) = false) {
 [oploc1,rd_room3_exitdoor] @rd_exit_door(3);
 [oploc1,rd_room4_exitdoor] @rd_exit_door(4);
 [oploc1,rd_room5_exitdoor] @rd_combolock_door;
-[oploc1,rd_room6_exitdoor] @rd_exit_door(6);
+[oploc1,rd_room6_exitdoor]
+if (%rd_room6_complete = false) {
+    if (inv_total(inv, rd_puzzleroom_key) = 0) {
+        return;
+    }
+    mes("You use the duplicate key you made to unlock the door.");
+    %rd_room6_complete = ^true;
+}
+~open_and_close_door(loc_type, ~check_axis(coord, loc_coord, loc_angle), false);
 [oploc1,rd_room7_exitdoor] @rd_exit_door(7);

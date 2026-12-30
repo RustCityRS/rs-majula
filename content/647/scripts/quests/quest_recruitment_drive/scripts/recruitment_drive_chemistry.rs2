@@ -1,0 +1,384 @@
+// Recruitment Drive's room of resourcefulness (Miss Cheevers, room 6). Lines from the 2011
+// wiki's transcript, split into chatboxes as the older one has them.
+
+[proc,rd_cheevers_intro]
+~chatnpc_specific("Miss Cheevers", miss_cheevers, "<p,neutral>Greetings, <displayname>. Welcome to my challenge.");
+~chatnpc_specific("Miss Cheevers", miss_cheevers, "<p,neutral>All you need to do is leave from the opposite door to where you came in by.");
+~chatnpc_specific("Miss Cheevers", miss_cheevers, "<p,neutral>I will warn you that this is more complicated than it may at first appear.");
+~chatnpc_specific("Miss Cheevers", miss_cheevers, "<p,neutral>I should also warn you that there are limited supplies of the items in this room, so think carefully before using them, or you may find yourself stuck, and have to leave to start again!");
+~chatnpc_specific("Miss Cheevers", miss_cheevers, "<p,neutral>Best of luck!");
+
+// rd_templock_1 (cleared on entering the room) marks that the first help has been asked for.
+[opnpc1,miss_cheevers]
+if (%rd_templock_1 = 0 & %rd_room6_hint1 = false) {
+    %rd_templock_1 = 1;
+    ~chatplayer("<p,neutral>Can you give me any help?");
+    ~chatnpc("<p,neutral>No, I am sorry, but that is forbidden by our rules.");
+    ~chatnpc("<p,neutral>If you are having a particularly tough time of it, I suggest you leave and come back later when you are in a more receptive frame of mind.");
+    ~chatnpc("<p,neutral>Sometimes a break from concentration will yield fresh insight. Our aim is to test you, but not to the point of frustration!");
+    ~chatplayer("<p,neutral>Okay, thanks!");
+    return;
+}
+~chatplayer("<p,sad>Please... I am REALLY stuck... Isn't there ANYTHING you can do to help me...?");
+~chatnpc("<p,neutral>Well... Look, I really shouldn't say anything about this room, but...");
+~chatnpc("<p,neutral>When I was attempting to join the Temple Knights I myself had to do this puzzle myself.");
+~chatnpc("<p,neutral>It was slightly different, but the idea behind it was the same, and I left the notes I had made while doing it hidden in one of the bookcases.");
+~chatnpc("<p,neutral>If you look carefully you may find them, and they may be of some use to you.");
+~chatnpc("<p,neutral>I really can't be any more help than that I'm afraid, it is more than my job's worth to have given you the help I already have.");
+%rd_room6_hint1 = true;
+~chatplayer("<p,happy>Okay, thanks a lot, you've been very helpful!");
+~chatnpc("<p,happy>Best of luck with the test <displayname>. I hope your application is successful.");
+
+// -- The shelves. Each vial is taken once. STAND-IN: which shelf loc is which, from the loc
+// names' order (north row 1 to 4 from the west, south row 5 to 8 from the east). --
+
+[oploc1,rd_shelves_chemicals_1]
+if (%rd_got_vinegar = true & %rd_got_water = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+    return;
+}
+if (%rd_got_vinegar = false & %rd_got_water = false) {
+    ~mesbox("There are two vials on this shelf.");
+    def_int $op = ~p_choice3_header("Take the first vial.", 1, "Take the second vial.", 2, "Take both vials.", 3, "Take the vials?");
+    if_close;
+    if ($op = 3 & inv_freespace(inv) < 2) {
+        mes("You don't have enough inventory space to hold that item.");
+        return;
+    }
+    if ($op ! 2 & ~rd_take_vial(rd_acetic_acid) = true) {
+        %rd_got_vinegar = true;
+    }
+    if ($op ! 1 & ~rd_take_vial(rd_dihydrogen_monoxide) = true) {
+        %rd_got_water = true;
+    }
+    return;
+}
+if (%rd_got_vinegar = false) {
+    if (~rd_one_vial = true & ~rd_take_vial(rd_acetic_acid) = true) {
+        %rd_got_vinegar = true;
+    }
+} else if (~rd_one_vial = true & ~rd_take_vial(rd_dihydrogen_monoxide) = true) {
+    %rd_got_water = true;
+}
+
+[oploc1,rd_shelves_chemicals_2]
+if (%rd_got_copsulph = false & ~rd_one_vial = true & ~rd_take_vial(rd_cupric_sulphate) = true) {
+    %rd_got_copsulph = true;
+} else if (%rd_got_copsulph = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+[oploc1,rd_shelves_chemicals_3]
+if (%rd_got_gypsum = false & ~rd_one_vial = true & ~rd_take_vial(rd_gypsum) = true) {
+    %rd_got_gypsum = true;
+} else if (%rd_got_gypsum = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+[oploc1,rd_shelves_chemicals_4]
+if (%rd_got_salt = false & ~rd_one_vial = true & ~rd_take_vial(rd_sodium_chloride) = true) {
+    %rd_got_salt = true;
+} else if (%rd_got_salt = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+// rd_spare_water counts the vials taken here. STAND-IN: with two left she shows the two-vial
+// menu of the first northern shelf; no line for it is recorded.
+[oploc1,rd_shelves_chemicals_5]
+def_int $left = sub(3, %rd_spare_water);
+if ($left < 1) {
+    ~mesbox("There is nothing of interest on these shelves.");
+    return;
+}
+def_int $take = 0;
+if ($left = 3) {
+    ~mesbox("There are three vials on this shelf.");
+    $take = ~p_choice4_header("Take one vial", 1, "Take two vials", 2, "Take all three vials", 3, "Don't take a vial.", 0, "Take the vials?");
+} else if ($left = 2) {
+    ~mesbox("There are two vials on this shelf.");
+    $take = ~p_choice3_header("Take the first vial.", 1, "Take the second vial.", 1, "Take both vials.", 2, "Take the vials?");
+} else if (~rd_one_vial = true) {
+    $take = 1;
+}
+if_close;
+if ($take > inv_freespace(inv)) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+if ($take > 0) {
+    inv_add(inv, rd_dihydrogen_monoxide, $take);
+    %rd_spare_water = add(%rd_spare_water, $take);
+}
+
+[oploc1,rd_shelves_chemicals_6]
+if (%rd_got_copore = false & ~rd_one_vial = true & ~rd_take_vial(rd_copper_ore_powder) = true) {
+    %rd_got_copore = true;
+} else if (%rd_got_copore = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+[oploc1,rd_shelves_chemicals_7]
+if (%rd_got_tin = false & ~rd_one_vial = true & ~rd_take_vial(rd_tin_ore_powder) = true) {
+    %rd_got_tin = true;
+} else if (%rd_got_tin = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+[oploc1,rd_shelves_chemicals_8]
+if (%rd_got_n2o = false & ~rd_one_vial = true & ~rd_take_vial(rd_nitorus_oxide) = true) {
+    %rd_got_n2o = true;
+} else if (%rd_got_n2o = true) {
+    ~mesbox("There is nothing of interest on these shelves.");
+}
+
+[proc,rd_one_vial]()(boolean)
+~mesbox("There is a vial on this shelf.");
+def_int $op = ~p_choice2_header("YES", 1, "NO", 0, "Take the vial?");
+if_close;
+if ($op = 1) {
+    return(true);
+}
+return(false);
+
+[proc,rd_take_vial](obj $vial)(boolean)
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space to hold that item.");
+    return(false);
+}
+inv_add(inv, $vial, 1);
+return(true);
+
+// -- Bookshelves, crates and the chest. An item is found again only once it is gone. --
+
+[oploc1,rd_bookshelf_old_tall]
+~rd_search_books(rd_magnet, "Hidden amongst the books you find a magnet.");
+
+[oploc1,rd_bookshelf_old_tall2]
+if (%rd_room6_hint1 = true) {
+    ~rd_search_books(rd_chem_book, "You find a book that looks like it might be helpful.");
+    return;
+}
+~rd_search_books(null, "");
+
+[oploc1,rd_bookshelf_old_tall3]
+~rd_search_books(null, "");
+
+[oploc1,rd_bookshelf_old_tall4]
+~rd_search_books(rd_knife, "Hidden amongst the books you find a knife.");
+
+[proc,rd_search_books](obj $find, string $found)
+mes("You search the bookshelves...");
+~rd_find($find, $found);
+
+// STAND-IN: which crate holds what. The wiki's headings and messages disagree about the two
+// northern ones; the messages are followed.
+[oploc1,rd_small_crates]
+mes("You search the crate...");
+if (loc_coord = 0_38_77_43_15) {
+    if (~rd_has_tin = false) {
+        ~rd_find(rd_tin, "Inside the crate you find a tin.");
+        return;
+    }
+}
+~rd_find(null, "");
+
+[oploc1,rd_large_crate]
+mes("You search the crate...");
+if (loc_coord = 0_38_77_44_15) {
+    ~rd_find(rd_wire, "Inside the crate you find some wire.");
+    return;
+}
+~rd_find(null, "");
+
+[oploc1,rd_large_crates]
+mes("You search the crate...");
+if (loc_coord = 0_38_77_45_9) {
+    ~rd_find(rd_chisel, "Inside the crate you find a chisel.");
+    return;
+}
+~rd_find(null, "");
+
+[oploc1,rd_chest_open]
+mes("You search the chest...");
+~rd_find(rd_shears, "Inside the chest you find some shears.");
+
+[proc,rd_find](obj $find, string $found)
+p_delay(1);
+if ($find = null) {
+    mes("You don't find anything interesting.");
+    return;
+}
+if (inv_total(inv, $find) > 0) {
+    mes("You don't find anything interesting.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+inv_add(inv, $find, 1);
+mes($found);
+
+[proc,rd_has_tin]()(boolean)
+def_int $tins = add(inv_total(inv, rd_tin), inv_total(inv, rd_tin_of_crap_empty));
+$tins = add($tins, add(inv_total(inv, rd_tinfull), inv_total(inv, rd_keymould)));
+$tins = add($tins, add(inv_total(inv, rd_full_keymould_tin), inv_total(inv, rd_full_keymould_copper)));
+$tins = add($tins, add(inv_total(inv, rd_full_keymould_unheated), inv_total(inv, rd_full_keymould_complete)));
+if ($tins > 0) {
+    return(true);
+}
+return(false);
+
+// -- The spade and the stone door (rd_room6_stone_door: 1 the spade's head in the hole, 2 it
+// has swollen to fit, 3 open). --
+
+[opobj3,rd_metal_spade]
+if (add(inv_total(inv, rd_metal_spade), inv_total(inv, rd_metal_spade_no_handle)) > 0) {
+    mes("You don't need another spade...");
+    return;
+}
+@pickup_obj;
+
+[opheld1,rd_nitorus_oxide]
+inv_setslot(inv, last_slot, vial_empty, 1);
+mes("You uncork the vial...");
+mes("You smell a strange gas as it escapes from inside the vial.");
+~chatplayer("<p,happy>hahahahahahaha!");
+
+[oploc1,rd_stone_door]
+switch_int (%rd_room6_stone_door) {
+    case 0 : ~mesbox("There is a stone slab here obstructing the door. There is a small hole in the slab that looks like it might be for a handle.");
+    case 1 :
+        if (inv_freespace(inv) < 1) {
+            mes("You don't have enough inventory space to hold that item.");
+            return;
+        }
+        mes("You pull on the spade...");
+        inv_add(inv, rd_metal_spade_no_handle, 1);
+        %rd_room6_stone_door = 0;
+        %rd_react_on_spade = false;
+        mes("It comes loose, and slides out of the hole in the stone.");
+    case 2 :
+        mes("You pull on the spade...");
+        %rd_room6_stone_door = 3;
+        mes("It works as a handle, and you swing the stone door open.");
+    case 3 :
+        // STAND-IN: how the player passes the open door is not recorded.
+        if (coordx(coord) > coordx(loc_coord)) {
+            p_teleport(movecoord(loc_coord, -1, 0, 0));
+        } else {
+            p_teleport(movecoord(loc_coord, 1, 0, 0));
+        }
+}
+
+[oplocu,rd_stone_door]
+def_int $state = %rd_room6_stone_door;
+if (last_useitem = rd_metal_spade & $state = 0) {
+    ~chatplayer("<p,neutral>I don't think I'll be able to smash my way through the stone with a spade...");
+} else if (last_useitem = rd_metal_spade_no_handle & $state = 0) {
+    mes("You slide the spade into the hole in the stone...");
+    inv_delslot(inv, last_useslot);
+    %rd_room6_stone_door = 1;
+    mes("It's nearly a perfect fit!");
+} else if (last_useitem = rd_cupric_sulphate & $state = 1 & %rd_react_on_spade = false) {
+    inv_delslot(inv, last_useslot);
+    %rd_react_on_spade = true;
+    mes("You pour the vial onto the flat part of the spade.");
+} else if (last_useitem = rd_dihydrogen_monoxide & $state = 1 & %rd_react_on_spade = true) {
+    inv_setslot(inv, last_useslot, vial_empty, 1);
+    %rd_room6_stone_door = 2;
+    mes("You pour the vial onto the flat part of the spade.");
+    mes("Something caused a reaction when mixed!");
+    mes("The spade gets hotter, and expands slightly.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[oplocu,rd_wooden_table_bunsen_burner]
+if (last_useitem = rd_metal_spade) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space to hold that item.");
+        return;
+    }
+    mes("You burn the wooden handle away from the spade...");
+    inv_setslot(inv, last_useslot, rd_metal_spade_no_handle, 1);
+    inv_add(inv, ashes, 1);
+    mes("...and are left with a metal spade with no handle.");
+} else if (last_useitem = rd_full_keymould_unheated) {
+    mes("You heat the two powdered ores together in the tin.");
+    inv_setslot(inv, last_useslot, rd_full_keymould_complete, 1);
+    mes("You make a duplicate of the key in bronze.");
+} else {
+    ~displaymessage(^dm_default);
+}
+
+// -- The key: plaster in the tin, an impression of the chained key, both ores, the burner. --
+
+[opheldu,rd_gypsum]
+if (last_useitem ! rd_tin) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_slot, vial_empty, 1);
+inv_setslot(inv, last_useslot, rd_tin_of_crap_empty, 1);
+mes("You empty the vial into the tin.");
+
+[opheldu,rd_dihydrogen_monoxide]
+if (last_useitem ! rd_tin_of_crap_empty) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_slot, vial_empty, 1);
+inv_setslot(inv, last_useslot, rd_tinfull, 1);
+mes("You empty the vial into the tin.");
+mes("You notice the tin gets quite warm as you do this.");
+mes("A lumpy white mixture is made, that seems to be hardening.");
+
+[oplocu,rd_key_chained]
+if (last_useitem ! rd_tinfull) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, rd_keymould, 1);
+mes("You make an impression of the key as the white mixture hardens.");
+
+// No line is recorded for the second ore, or for tin ore going in first.
+[opheldu,rd_copper_ore_powder]
+if (last_useitem = rd_keymould) {
+    inv_setslot(inv, last_useslot, rd_full_keymould_copper, 1);
+    inv_delslot(inv, last_slot);
+    mes("You pour the vial into the impression of the key.");
+} else if (last_useitem = rd_full_keymould_tin) {
+    inv_setslot(inv, last_useslot, rd_full_keymould_unheated, 1);
+    inv_delslot(inv, last_slot);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[opheldu,rd_tin_ore_powder]
+if (last_useitem = rd_keymould) {
+    inv_setslot(inv, last_useslot, rd_full_keymould_tin, 1);
+    inv_delslot(inv, last_slot);
+} else if (last_useitem = rd_full_keymould_copper) {
+    inv_setslot(inv, last_useslot, rd_full_keymould_unheated, 1);
+    inv_delslot(inv, last_slot);
+} else {
+    ~displaymessage(^dm_default);
+}
+
+[opheldu,rd_knife] @rd_prise_key;
+[opheldu,rd_chisel] @rd_prise_key;
+[opheldu,rd_wire] @rd_prise_key;
+
+[label,rd_prise_key]
+if (last_useitem ! rd_full_keymould_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space to hold that item.");
+    return;
+}
+inv_setslot(inv, last_useslot, rd_keymould, 1);
+inv_add(inv, rd_puzzleroom_key, 1);
+mes("You prise the duplicate key out of the tin.");
