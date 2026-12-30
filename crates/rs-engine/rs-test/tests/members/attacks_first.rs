@@ -3,8 +3,8 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
+use rs_engine::{Engine, with_engine};
 use rs_entity::InteractionTarget;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
@@ -33,9 +33,11 @@ fn attacked_after(
     client.send(ClientProt::NoTimeout, &[]);
     world::hold(engine, nid);
     // Back where it spawned: it may have followed the player.
-    let npc = engine.get_npc_mut(nid).unwrap();
-    let spawn = npc.npc.spawn_coord;
-    npc.tele(spawn, true);
+    with_engine(engine, |engine| {
+        let npc = engine.get_npc_mut(nid).unwrap();
+        let spawn = npc.npc.spawn_coord;
+        npc.tele(spawn, true);
+    });
     engine.tick();
     // Walking there was input: 500 ticks without any would log the player out.
     let clock = engine.clock;
