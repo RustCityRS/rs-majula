@@ -7,6 +7,7 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::world;
@@ -30,7 +31,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     engine
         .harness_player(client.pid)
-        .unwrap()
+        .expect("logged in")
         .invs
         .get(&inv)
         .unwrap()
@@ -160,27 +161,31 @@ const BACKPACK: i32 = 149 << 16;
 
 fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let v = id(engine, "varp", name);
-    let player = engine.harness_player(client.pid).unwrap();
+    let player = engine.harness_player(client.pid).expect("logged in");
     player.vars.get(v.g2()).as_int()
 }
 
 fn varbit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     let bit = engine.cache.varpbits.get_by_debugname(name).expect(name);
-    let player = engine.harness_player(client.pid).unwrap();
+    let player = engine.harness_player(client.pid).expect("logged in");
     let v = player.vars.get(bit.basevar).as_int();
     let mask = (1i64 << (bit.end_bit - bit.start_bit + 1)) - 1;
     ((v >> bit.start_bit) as i64 & mask) as i32
 }
 
 fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
-    let c = engine.harness_player(client.pid).unwrap().pathing.coord;
+    let c = engine
+        .harness_player(client.pid)
+        .expect("logged in")
+        .pathing
+        .coord;
     (c.x(), c.z())
 }
 
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let o = id(engine, "obj", name);
-    let player = engine.harness_player(client.pid).unwrap();
+    let player = engine.harness_player(client.pid).expect("logged in");
     let backpack = player.invs.get(&inv).unwrap();
     (0..28)
         .find(|&s| backpack.get(s).is_some_and(|i| i.obj == o))
@@ -203,6 +208,16 @@ fn give(engine: &mut Engine, client: &HarnessClient, name: &str) {
     backpack.set(free, o, 1);
 }
 
+/// The chat boxes and menus a player answers.
+const BOXES: &[u16] = &[
+    64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244, 519,
+];
+
+/// A client's keepalive: the engine logs out a player it has not heard from for 100 ticks.
+fn keepalive(client: &mut HarnessClient) {
+    client.send(ClientProt::NoTimeout, &[]);
+}
+
 /// Ticks, answering every box and menu, until `done`.
 fn until(
     engine: &mut Engine,
@@ -211,7 +226,30 @@ fn until(
     choices: &[&str],
     done: impl Fn(&Engine, &HarnessClient) -> bool,
 ) -> Conversation {
-    let talk = converse(engine, client, choices, 120);
+    // Wait for a box. Some actions open none: they are over once `done` holds and the player has
+    // stood still a while, long before a door or loc they changed goes back.
+    keepalive(client);
+    let mut talk = Conversation::default();
+    let (mut last, mut still) = (at(engine, client), 0);
+    for tick in 0..150 {
+        let player = engine.harness_player(client.pid).expect("logged in");
+        if BOXES.iter().any(|&i| player.is_interface_open(i)) {
+            keepalive(client);
+            talk = converse(engine, client, choices, 90);
+            break;
+        }
+        if still >= 10 && done(engine, client) {
+            break;
+        }
+        if tick % 50 == 49 {
+            keepalive(client);
+        }
+        engine.tick();
+        let now = at(engine, client);
+        still = if now == last { still + 1 } else { 0 };
+        last = now;
+    }
+    keepalive(client);
     assert!(talk.unanswered.is_none(), "{what}: {:?}", talk.unanswered);
     for _ in 0..40 {
         if done(engine, client) {
@@ -299,7 +337,7 @@ fn season(engine: &mut Engine, client: &HarnessClient) {
 }
 
 fn crafting_xp(engine: &Engine, client: &HarnessClient) -> i32 {
-    let player = engine.harness_player(client.pid).unwrap();
+    let player = engine.harness_player(client.pid).expect("logged in");
     player.stats.xp[rs_pack::types::PlayerStat::Crafting as usize]
 }
 
