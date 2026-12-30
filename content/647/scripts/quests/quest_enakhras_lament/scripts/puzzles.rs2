@@ -299,6 +299,10 @@ if(~enakh_puzzles_solved = false) {
     ~displaymessage(^dm_default);
     return;
 }
+// Said after the quest (the 2008 recording https://youtu.be/An8-QZnFEhY).
+if(%enakh_quest = ^enakh_complete) {
+    mes("You walk through the barrier easily.");
+}
 if(coordz(coord) < coordz(loc_coord)) {
     p_teleport(movecoord(loc_coord, 0, 0, 1));
 } else {

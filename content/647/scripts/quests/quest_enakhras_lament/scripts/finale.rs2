@@ -233,6 +233,8 @@ sound_synth(enakh_wall_fall, 1, 0);
 // The scroll's wording follows the shared form; the camulet's zoom is a STAND-IN.
 [proc,enakh_complete]
 %enakh_quest = ^enakh_complete;
+// Lazim moves to the altar floor.
+%enakh_where_is_lazim = 3;
 stat_advance(crafting, 70000);
 stat_advance(mining, 70000);
 stat_advance(firemaking, 70000);

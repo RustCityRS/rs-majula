@@ -1,0 +1,62 @@
+// The Camulet after the quest. Menus and lines: the 2008 recording https://youtu.be/An8-QZnFEhY
+// Four charges, shared by every Camulet (runescape.wiki Camulet, revid 4217723, 2011-04-30);
+// enakh_camulet_charge holds the charges used.
+[opheld3,camulet]
+if (%enakh_camulet_charge >= ^enakh_camulet_charges) {
+    mes("Your Camulet has no charges left.");
+    mes("You can recharge it by applying camel dung.");
+    return;
+}
+def_int $left = sub(^enakh_camulet_charges, %enakh_camulet_charge);
+if ($left = 1) {
+    // STAND-IN: no source for the singular.
+    mes("Your Camulet has 1 charge left.");
+    return;
+}
+mes("Your Camulet has <tostring($left)> charges left.");
+
+[opheld4,camulet] @enakh_camulet_rub;
+
+// Worn, the one op is the obj's param 528, Rub.
+[if_button2,wornitems:front]
+if (p_finduid(uid) = true & inv_getobj(worn, ^amulet_slot) = camulet) {
+    @enakh_camulet_rub;
+}
+
+[label,enakh_camulet_rub]
+mes("You rub the amulet...");
+if (%enakh_camulet_charge >= ^enakh_camulet_charges) {
+    ~mesbox("Your Camulet has run out of teleport charges. You can renew them by applying camel dung.");
+    return;
+}
+if (~p_choice2_header("Enakhra's Temple.", 1, "Nowhere.", 2, "Where would you like to teleport to?") ! 1) {
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+%enakh_camulet_charge = add(%enakh_camulet_charge, 1);
+// STAND-IN: the standard teleport; no source for the Camulet's own effect.
+~player_teleport_normal(^enakh_camulet_coord);
+
+[opheldu,camulet]
+if (last_useitem = feud_camel_pooh_bucket) {
+    @enakh_camulet_recharge;
+}
+~displaymessage(^dm_default);
+
+[opheldu,feud_camel_pooh_bucket]
+if (last_useitem = camulet) {
+    @enakh_camulet_recharge;
+}
+~displaymessage(^dm_default);
+
+[label,enakh_camulet_recharge]
+if (%enakh_camulet_charge = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%enakh_camulet_charge = 0;
+inv_del(inv, feud_camel_pooh_bucket, 1);
+inv_add(inv, bucket_empty, 1);
+mes("You recharge the Camulet using camel dung. Yuck!");
