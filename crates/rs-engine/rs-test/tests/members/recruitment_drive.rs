@@ -662,6 +662,7 @@ fn recruitment_drive_spishyus_and_leye() {
         set(engine, c, "druidquest", 4);
         set(engine, c, "recruitmentdrive", 1);
 
+        eprintln!("stage: grain alone");
         // Sir Spishyus: grain alone across leaves the fox with the chicken.
         let said = enter(engine, c, 1).join(" ");
         assert!(said.contains("take this fox, this chicken"), "{said}");
@@ -673,12 +674,14 @@ fn recruitment_drive_spishyus_and_leye() {
         thrown_out(engine, c, said);
         assert_eq!(carried(engine, c), 0);
 
+        eprintln!("stage: fox alone");
         // Fox alone across leaves the chicken with the grain.
         enter(engine, c, 1);
         pick(engine, c, "fox", false);
         let said = cross(engine, c);
         thrown_out(engine, c, said);
 
+        eprintln!("stage: two at once, then the known order");
         // Two at once are too heavy for the bridge; then the known order.
         enter(engine, c, 1);
         pick(engine, c, "fox", false);
@@ -715,6 +718,7 @@ fn recruitment_drive_spishyus_and_leye() {
         engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
         settle(engine, c, 3);
 
+        eprintln!("stage: Sir Leye");
         // Sir Leye: no man can finish him, a woman can. No prayers in his room.
         for female in [false, true] {
             engine.harness_player_mut(c.pid).unwrap().gender = u8::from(female);
@@ -729,6 +733,7 @@ fn recruitment_drive_spishyus_and_leye() {
             engine.get_npc_mut(nid).unwrap().npc.stats.levels
                 [NpcStat::Hitpoints as usize] = 1;
             c.op_npc(2, nid);
+            eprintln!("stage: Leye fight");
             let mut healed = false;
             for _ in 0..200 {
                 rs_test::life::set(
@@ -754,6 +759,7 @@ fn recruitment_drive_spishyus_and_leye() {
                 assert!(healed, "{:?}", leye(engine).map(|l| l.1));
                 assert!(!done(engine, c, 3));
             }
+            eprintln!("stage: leaving Leye");
             // He goes when the player leaves.
             engine.harness_telejump(c.pid, PARK.0, 0, PARK.1);
             settle(engine, c, 10);
