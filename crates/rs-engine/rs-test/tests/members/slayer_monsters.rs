@@ -337,34 +337,53 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
         }
         assert_eq!(script_errors(), errors_before, "a script error");
         assert_eq!(most, 2, "death spawns up at once");
-        // Its death spawns' hits must not be recoiled onto it.
-        wear(engine, pid, 12, "ring_of_recoil");
-        // The nechryael stands down: what hurts now is its spawns.
-        let demon = &mut engine.get_npc_mut(nid).expect("the nechryael").npc;
-        demon.default_mode = NpcMode::None;
-        demon.interaction.target_op = Some(NpcMode::None as u8);
-        demon.pathing.clear_waypoints();
-        // Stops the player's own attacks, and lets a hit already on its way land.
-        for _ in 0..8 {
-            let (x, z) = coord(engine, pid);
-            let level = engine.harness_player(pid).unwrap().pathing.coord.y();
-            engine.harness_telejump(pid, x, level, z);
-            heal(engine, pid);
+        // Its death spawns' hits must not be recoiled onto it. The fight has to be over
+        // first: the player no longer hits back, so nothing wakes the nechryael again,
+        // and the ring goes on only once every blow already on its way has landed.
+        let retaliate = engine
+            .cache
+            .varps
+            .debugnames
+            .get("option_nodef")
+            .expect("option_nodef")
+            .g2();
+        engine
+            .harness_player_mut(pid)
+            .unwrap()
+            .vars
+            .set(retaliate, VarValue::Int(1));
+        // The fight's spawns may be about to fade: let them go and have a fresh one summoned,
+        // which outlasts the 76 ticks that follow.
+        for tick in 0..120 {
+            stand_down(engine, pid, nid);
+            engine.tick();
+            client.packets();
+            if tick % 40 == 39 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+        }
+        assert_eq!(death_spawns(engine, at), 0, "the spawns fade");
+        summon(engine, &mut client, nid);
+        for _ in 0..16 {
+            stand_down(engine, pid, nid);
             engine.tick();
             client.packets();
         }
+        wear(engine, pid, 12, "ring_of_recoil");
         let unhurt = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
         let mut taken = 0;
         for tick in 0..60 {
-            heal(engine, pid);
-            let (x, z) = coord(engine, pid);
-            let level = engine.harness_player(pid).unwrap().pathing.coord.y();
-            // Keeps the player from hitting back at the nechryael.
-            engine.harness_telejump(pid, x, level, z);
+            stand_down(engine, pid, nid);
             let before = life_points(engine, pid);
             engine.tick();
             client.packets();
             taken += (before - life_points(engine, pid)).max(0);
+            // Were it fighting, recoil from its own hits would be right.
+            let op = engine.get_npc(nid).unwrap().npc.interaction.target_op;
+            assert!(
+                op.is_none() || op == Some(NpcMode::None as u8),
+                "the nechryael takes no part: {op:?}"
+            );
             if tick % 40 == 39 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
@@ -377,6 +396,19 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
             "a ring of recoil does not reach the nechryael: {unhurt} then {left}"
         );
     });
+}
+
+/// Takes the nechryael and the player out of their fight, leaving its spawns to theirs.
+fn stand_down(engine: &mut Engine, pid: Pid, nid: Nid) {
+    heal(engine, pid);
+    let demon = &mut engine.get_npc_mut(nid).expect("the nechryael").npc;
+    demon.default_mode = NpcMode::None;
+    demon.interaction.target_op = Some(NpcMode::None as u8);
+    demon.pathing.clear_waypoints();
+    // A jump onto its own tile ends whatever the player was doing.
+    let (x, z) = coord(engine, pid);
+    let level = engine.harness_player(pid).unwrap().pathing.coord.y();
+    engine.harness_telejump(pid, x, level, z);
 }
 
 const DEFENCE: usize = 1;
