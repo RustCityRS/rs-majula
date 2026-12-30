@@ -715,7 +715,7 @@ fn hit_tick(engine: &mut Engine, client: &mut HarnessClient, tick: u32) -> i32 {
     let before = life::of(p);
     // 500 ticks without a click log a player out.
     p.last_active = clock;
-    if tick % 20 == 0 {
+    if tick.is_multiple_of(20) {
         client.send(ClientProt::NoTimeout, &[]);
     }
     engine.tick();
