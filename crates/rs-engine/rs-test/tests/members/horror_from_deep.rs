@@ -15,7 +15,7 @@ use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::collections::HashMap;
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 
 static TURN: Mutex<()> = Mutex::new(());
 
@@ -201,8 +201,28 @@ fn step(
 ) -> bool {
     // As the client does while idle; without it the engine drops the player.
     client.send(ClientProt::NoTimeout, &[]);
-    let before = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+    // What ended the session, for the message below: the player's state before the tick, and any
+    // panic the engine catches inside it (a caught panic removes the player).
+    let before = engine.harness_player(client.pid).map(|p| {
+        format!(
+            "at {:?}, stage {}, last_response {:?}, last_active {:?}, logout {} idle {}, {:?}",
+            p.pathing.coord,
+            p.vars.get(id(engine, "varp", "deephorror").g2()).as_int() & 0x7ff,
+            p.last_response,
+            p.last_active,
+            p.logout_requested,
+            p.logout_idle_requested,
+            npc(engine, &MOTHER).map(|(nid, _)| engine.get_npc(nid).map(|n| n.npc.pathing.coord)),
+        )
+    });
+    let panics = Arc::new(Mutex::new(Vec::new()));
+    let seen = Arc::clone(&panics);
+    let hook = std::panic::take_hook();
+    std::panic::set_hook(Box::new(move |info| {
+        seen.lock().unwrap().push(info.to_string());
+    }));
     engine.tick();
+    std::panic::set_hook(hook);
     let packets = client.packets();
     for (com, text) in settexts(&packets) {
         t.texts.push(text.clone());
@@ -211,7 +231,13 @@ fn step(
     let said = HarnessClient::game_messages(&packets);
     t.messages.extend(said.into_iter().map(|(_, m)| m));
     let Some(player) = engine.harness_player(client.pid) else {
-        panic!("the player was dropped at {before:?}: {:?}", t.messages);
+        panic!(
+            "the player was dropped on tick {:?}: {before:?}; panics {:?}; script errors {:?}; {:?}",
+            engine.clock,
+            panics.lock().unwrap(),
+            engine.script_errors.take(),
+            t.messages
+        );
     };
     if let Some(&(iface, n)) = MULTI.iter().find(|(i, _)| player.is_interface_open(*i)) {
         let options: Vec<(u32, String)> = (2..2 + n)
