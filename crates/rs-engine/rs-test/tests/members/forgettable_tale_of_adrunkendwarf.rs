@@ -1313,9 +1313,12 @@ fn the_player_overhears_the_red_axe_and_crosses_the_second_and_third_chasms() {
         says(&t, &["from its shelf again."]);
         let t = visit(engine, &mut client, BOOKCASE, OTHER_CASE, &[]);
         says(&t, &["find no other books about the Red Axe."]);
-        visit(engine, &mut client, next, STORY_EXIT_4, &["No."]);
+        visit(engine, &mut client, next, STORY_EXIT_4, &["No"]);
         assert_eq!(stage(engine, &client), 100);
-        let t = visit(engine, &mut client, next, STORY_EXIT_4, &["Yes."]);
+        let t = visit(engine, &mut client, next, STORY_EXIT_4, &["Yes"]);
+        assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
+        // The ride has no chat box for longer than `converse` waits.
+        let t = converse(engine, &mut client, &[], 100);
         says(&t, &["What the Guthix is this? Another chasm?"]);
         assert_eq!(stage(engine, &client), 110);
 
