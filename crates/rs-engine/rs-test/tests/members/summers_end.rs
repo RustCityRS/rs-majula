@@ -616,7 +616,31 @@ fn three_lit_pyres_of_cursed_willow_drive_the_beast_deeper_in() {
             "{:?}",
             at(engine, &client)
         );
+        // He has told the plan once: now he asks, when spoken to.
         let base = enter_cave(engine, &mut client, "I'm ready.");
+        assert_eq!(beast(engine), None);
+        let meranek = engine
+            .cache
+            .npcs
+            .get_by_debugname("sum2_ghost_meranek_thanatos")
+            .unwrap()
+            .id;
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| {
+                n.npc.uid.id() == TypeId::new(meranek) && n.npc.pathing.coord.x() == base.0 + 9
+            })
+            .map(|n| n.npc.uid.nid())
+            .expect("Meranek waits in the cave");
+        client.packets();
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &["I'm ready."], 120);
+        assert!(talk.unanswered.is_none(), "{:?}", talk.texts);
+        tick(engine, 2);
+        assert!(beast(engine).is_some(), "{:?}", talk.texts);
 
         for (lit, (x, z)) in [(13, 36), (14, 50), (20, 41)].into_iter().enumerate() {
             let pit = (base.0 + x, base.1 + z);
