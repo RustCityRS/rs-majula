@@ -116,7 +116,7 @@ fn wind_strike_with_a_staff_animates_and_sounds_its_hit() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, nid) = caster(engine, "staffstrike", &["mindrune"], Some("staff_of_air"));
         let (anims, sounds) = cast(engine, &mut client, nid, "magic:sb0", 100_000_000);
-        assert!(anims.contains(&"14222".to_string()), "anim: {anims:?}");
+        assert!(anims.contains(&"14221".to_string()), "anim: {anims:?}");
         assert!(heard(&sounds, 220), "cast: {sounds:?}");
         assert!(heard(&sounds, 221), "hit: {sounds:?}");
     });
@@ -128,7 +128,7 @@ fn wind_wave_without_a_staff_animates() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, nid) = caster(engine, "barewave", &["bloodrune", "airrune"], None);
         let (anims, sounds) = cast(engine, &mut client, nid, "magic:sb34", 100_000_000);
-        assert!(anims.contains(&"14222".to_string()), "anim: {anims:?}");
+        assert!(anims.contains(&"14221".to_string()), "anim: {anims:?}");
         assert!(heard(&sounds, 222), "cast: {sounds:?}");
         assert!(heard(&sounds, 223), "hit: {sounds:?}");
     });
@@ -151,7 +151,7 @@ const ELEMENTS: [Element; 4] = [
         "magic:sb0",
         &["mindrune", "airrune"],
         "staff_of_air",
-        "14222",
+        "14221",
         220,
         221,
         2375,
@@ -169,7 +169,7 @@ const ELEMENTS: [Element; 4] = [
         "magic:sb4",
         &["mindrune", "earthrune", "airrune"],
         "staff_of_earth",
-        "14221",
+        "14222",
         132,
         133,
         2331,
@@ -265,7 +265,7 @@ fn a_wave_splash_plays_the_fail_sound_in_place_of_the_cast() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, nid) = caster(engine, "wavesplash", &["bloodrune", "airrune"], None);
         let (anims, sounds) = cast(engine, &mut client, nid, "magic:sb34", -64);
-        assert!(anims.contains(&"14222".to_string()), "anim: {anims:?}");
+        assert!(anims.contains(&"14221".to_string()), "anim: {anims:?}");
         assert!(heard(&sounds, 2375), "fail: {sounds:?}");
         assert!(!heard(&sounds, 222), "no cast: {sounds:?}");
         assert!(!heard(&sounds, 223), "no hit: {sounds:?}");
