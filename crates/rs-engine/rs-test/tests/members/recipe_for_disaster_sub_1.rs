@@ -4,22 +4,21 @@
 
 #![cfg(all(since_647, before_742))]
 
-use rs_util::{Nid, Pid};
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
-use rs_test::runner;
+use rs_test::life;
 use rs_test::names::BACKPACK;
+use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
 use rs_test::world::meet;
-use rs_test::life;
+use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
-
 
 fn ty(engine: &Engine, kind: &str, name: &str) -> TypeId {
     let id = match kind {
@@ -112,7 +111,13 @@ fn by_the_dwarf(engine: &mut Engine, name: &str, stage: i32, dad: i32) -> (Harne
         .iter()
         .flatten()
         .find(|n| ids.contains(&n.npc.uid.id()))
-        .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+        .map(|n| {
+            (
+                n.npc.uid.nid(),
+                n.npc.pathing.coord.x(),
+                n.npc.pathing.coord.z(),
+            )
+        })
         .expect("the old dwarf");
     engine.harness_telejump(client.pid, x + 1, 0, z);
     set_var(engine, &client, "hundred_dwarf_quest", stage);
@@ -167,7 +172,11 @@ fn a_missing_ingredient_keeps_the_cake_unbaked() {
         give(engine, &client, 0, "egg", 1);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &[], 80);
-        assert!(talk.said("Have you forgotten the ingredients list"), "{:?}", talk.texts);
+        assert!(
+            talk.said("Have you forgotten the ingredients list"),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(var(engine, &client, "hundred_dwarf_quest"), 40);
         assert_eq!(total(engine, &client, "egg"), 1);
     });
@@ -180,7 +189,11 @@ fn rohak_refuses_the_recipe_before_the_ales() {
         let (mut client, nid) = by_the_dwarf(engine, "rfd1_refuse", 20, 1);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &[], 40);
-        assert!(talk.said("I would never give away me special rock cake recipe"), "{:?}", talk.texts);
+        assert!(
+            talk.said("I would never give away me special rock cake recipe"),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(var(engine, &client, "hundred_dwarf_quest"), 20);
     });
 }
@@ -225,7 +238,12 @@ fn use_loc(engine: &mut Engine, client: &mut HarnessClient, name: &str, x: u16, 
 fn slot_of(engine: &Engine, client: &HarnessClient, name: &str) -> u16 {
     let o = ty(engine, "obj", name);
     let inv = ty(engine, "inv", "inv");
-    let inv = engine.harness_player(client.pid).unwrap().invs.get(&inv).unwrap();
+    let inv = engine
+        .harness_player(client.pid)
+        .unwrap()
+        .invs
+        .get(&inv)
+        .unwrap();
     (0..28u16)
         .find(|s| inv.get(*s).is_some_and(|i| i.obj == o))
         .unwrap_or_else(|| panic!("no {name} carried"))
@@ -262,7 +280,11 @@ fn approach(engine: &mut Engine, client: &mut HarnessClient, npc: &str) -> Nid {
 fn enter_the_dining_room(engine: &mut Engine, client: &mut HarnessClient) {
     go(engine, client, (3214, 3221), 0);
     use_loc(engine, client, "hundred_lumbridge_doubledoorl", 3213, 3221);
-    assert!(in_the_hub(engine, client), "in the hall: {:?}", at(engine, client.pid));
+    assert!(
+        in_the_hub(engine, client),
+        "in the hall: {:?}",
+        at(engine, client.pid)
+    );
 }
 
 fn leave_the_dining_room(engine: &mut Engine, client: &mut HarnessClient) {
@@ -286,7 +308,13 @@ fn the_dining_room_opens_as_before_until_another_cooks_quest_is_done() {
     runner::on_loaded_engine(|engine| {
         let mut client = guest(engine, "rfd1_nodoor", 0);
         go(engine, &mut client, (3214, 3221), 0);
-        use_loc(engine, &mut client, "hundred_lumbridge_doubledoorl", 3213, 3221);
+        use_loc(
+            engine,
+            &mut client,
+            "hundred_lumbridge_doubledoorl",
+            3213,
+            3221,
+        );
         assert!(!in_the_hub(engine, &client), "{:?}", at(engine, client.pid));
         assert_eq!(var(engine, &client, "hundred_main_quest_var"), 0);
     });
@@ -298,7 +326,13 @@ fn both_dining_room_doors_and_the_kitchens_lead_to_the_council_and_back() {
     runner::on_loaded_engine(|engine| {
         let mut client = guest(engine, "rfd1_doors", 3);
         go(engine, &mut client, (3214, 3222), 0);
-        use_loc(engine, &mut client, "hundred_lumbridge_doubledoorr", 3213, 3222);
+        use_loc(
+            engine,
+            &mut client,
+            "hundred_lumbridge_doubledoorr",
+            3213,
+            3222,
+        );
         assert!(in_the_hub(engine, &client), "{:?}", at(engine, client.pid));
         use_loc(engine, &mut client, "hundred_portal_door2", 1867, 5324);
         assert_eq!(at(engine, client.pid), (3213, 3222));
@@ -349,8 +383,14 @@ fn freeing_the_mountain_dwarf_plays_from_the_hall_to_the_reward() {
         }
         assert_eq!(total(engine, &client, "asgarnian_ale"), 4);
         for _ in 0..4 {
-            let (coins, ale) = (ty(engine, "obj", "coins"), ty(engine, "obj", "asgarnian_ale"));
-            let (from, to) = (slot_of(engine, &client, "coins"), slot_of(engine, &client, "asgarnian_ale"));
+            let (coins, ale) = (
+                ty(engine, "obj", "coins"),
+                ty(engine, "obj", "asgarnian_ale"),
+            );
+            let (from, to) = (
+                slot_of(engine, &client, "coins"),
+                slot_of(engine, &client, "asgarnian_ale"),
+            );
             client.if_button_t(BACKPACK, from, coins, BACKPACK, to, ale);
             wait(engine, &mut client, 3);
         }
@@ -358,7 +398,11 @@ fn freeing_the_mountain_dwarf_plays_from_the_hall_to_the_reward() {
 
         // Rohak in the tunnel.
         let talked = talk(engine, &mut client, "npc_3401", &[]);
-        assert!(talked.said("never would old Rohak") || talked.said("Never would old Rohak"), "{:?}", talked.texts);
+        assert!(
+            talked.said("never would old Rohak") || talked.said("Never would old Rohak"),
+            "{:?}",
+            talked.texts
+        );
         for _ in 0..4 {
             let nid = approach(engine, &mut client, "npc_3401");
             let ale = ty(engine, "obj", "hundred_dwarf_asgarnian_ale");
@@ -367,11 +411,18 @@ fn freeing_the_mountain_dwarf_plays_from_the_hall_to_the_reward() {
             converse(engine, &mut client, &[], 80);
         }
         assert_eq!(var(engine, &client, q), 30);
-        assert_eq!(var(engine, &client, "hundred_dwarf_multi_dad"), 1, "he is still there");
+        assert_eq!(
+            var(engine, &client, "hundred_dwarf_multi_dad"),
+            1,
+            "he is still there"
+        );
         let talked = talk(engine, &mut client, "npc_3401", &[]);
         assert!(talked.said("100 gold, no less!"), "{:?}", talked.texts);
         assert_eq!(var(engine, &client, q), 40);
-        for (slot, o) in ["egg", "pot_flour", "bucket_milk", "bowl_water"].iter().enumerate() {
+        for (slot, o) in ["egg", "pot_flour", "bucket_milk", "bowl_water"]
+            .iter()
+            .enumerate()
+        {
             give(engine, &client, 10 + slot as u16, o, 1);
         }
         talk(engine, &mut client, "npc_3401", &[]);
@@ -406,7 +457,11 @@ fn freeing_the_mountain_dwarf_plays_from_the_hall_to_the_reward() {
             engine.tick();
             client.packets();
         }
-        assert_eq!(total(engine, &client, "hundred_dwarf_cool_rockcake"), 1, "the dying breath");
+        assert_eq!(
+            total(engine, &client, "hundred_dwarf_cool_rockcake"),
+            1,
+            "the dying breath"
+        );
 
         // Back to the dwarf.
         let xp = |engine: &Engine, client: &HarnessClient| {
