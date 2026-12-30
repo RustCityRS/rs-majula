@@ -1,0 +1,318 @@
+//! As a First Resort... at 647 (`quests/quest_a_first_resort`). Dialogue and journal are from
+//! youtube H5bwrsnotqU (2009-02-09); Tess's later greeting from SeScHFmuPX0 (2008-02-03).
+
+#![cfg(all(since_647, before_742))]
+
+use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
+use rs_engine::harness::HarnessClient;
+use rs_pack::cache::VarValue;
+use rs_test::names::com;
+use rs_test::runner;
+use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
+use rs_util::Nid;
+use rs_ver::TypeId;
+use std::sync::Mutex;
+
+static TURN: Mutex<()> = Mutex::new(());
+
+const BANK: u16 = 762;
+/// `^questlist_a_first_resort`: struct_643's param_847.
+const ROW: u16 = 132;
+const WOODCUTTING: usize = 8;
+const FIREMAKING: usize = 11;
+const HUNTER: usize = 21;
+/// `%zogre = ^zogre_complete`, the low bits of `zombie_ogre`.
+const ZOGRE_COMPLETE: i32 = 14;
+/// Oo'glog's two bank booths stand at x 2555, the bankers west of them.
+const BOOTH: (u16, u16) = (2555, 2837);
+const STARTED: i32 = 1;
+const AGREED: i32 = 10;
+
+const TESS_CHOICES: &[&str] = &["What exactly", "So, about", "Can I help", "Bye"];
+const BALNEA_CHOICES: &[&str] = &[
+    "Um, yes",
+    "What's the problem",
+    "Okay, I'll bite",
+    "But of course",
+    "Shame on you",
+    "Well, why not",
+    "Sure thing",
+];
+
+fn varp(engine: &Engine, name: &str) -> TypeId {
+    *engine
+        .cache
+        .varps
+        .debugnames
+        .get(name)
+        .unwrap_or_else(|| panic!("no varp {name}"))
+}
+
+fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let v = varp(engine, name);
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(v.g2())
+        .as_int()
+}
+
+fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let v = varp(engine, name);
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(v.g2(), VarValue::Int(value));
+}
+
+fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
+    var(engine, client, "afr_base") & 1023
+}
+
+fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
+    for _ in 0..ticks {
+        engine.tick();
+    }
+    client.packets();
+}
+
+fn login(engine: &mut Engine, name: &str, zogre: bool) -> HarnessClient {
+    let _ = engine.script_errors.take();
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning(name).expect("login");
+    settle(engine, &mut client, 10);
+    if zogre {
+        set_var(engine, &client, "zombie_ogre", ZOGRE_COMPLETE);
+    }
+    client
+}
+
+/// The Oo'glog spawn of that npc (the maps repeat the camp in square 40_86).
+fn npc(engine: &Engine, name: &str) -> Nid {
+    let want = *engine.cache.npcs.debugnames.get(name).expect("npc");
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.z() < 3000)
+        .unwrap_or_else(|| panic!("{name} is spawned"))
+        .npc
+        .uid
+        .nid()
+}
+
+fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[&str]) -> Conversation {
+    let nid = npc(engine, name);
+    world::meet(engine, client.pid, nid);
+    settle(engine, client, 2);
+    talk_to(client, nid);
+    let talk = converse(engine, client, choices, 400);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+fn says(t: &Conversation, lines: &[&str]) {
+    for line in lines {
+        assert!(t.said(line), "{line:?}; {:?} (chat {:?})", t.texts, t.messages);
+    }
+}
+
+fn bank_open(engine: &Engine, client: &HarnessClient) -> bool {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .is_interface_open(BANK)
+}
+
+/// Uses a booth from the customers' side.
+fn booth(engine: &mut Engine, client: &mut HarnessClient, op: u8) -> bool {
+    let loc = *engine.cache.locs.debugnames.get("afr_bankbooth").expect("loc");
+    engine.harness_telejump(client.pid, BOOTH.0 + 1, 0, BOOTH.1);
+    settle(engine, client, 2);
+    client.op_loc(op, BOOTH.0, BOOTH.1, loc);
+    settle(engine, client, 4);
+    bank_open(engine, client)
+}
+
+/// Banks with the ogress across the counter.
+fn banker(engine: &mut Engine, client: &mut HarnessClient) -> bool {
+    let nid = npc(engine, "afr_ogress_banker2");
+    world::hold(engine, nid);
+    engine.harness_telejump(client.pid, BOOTH.0 + 1, 0, BOOTH.1);
+    settle(engine, client, 2);
+    client.op_npc(3, nid);
+    settle(engine, client, 4);
+    bank_open(engine, client)
+}
+
+/// The quest list row's journal, raw: the colour tags are kept.
+fn journal(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    client.if_button(1, com("questlist_v4:quests"), ROW, TypeId::NULL);
+    let mut texts = Vec::new();
+    for _ in 0..3 {
+        engine.tick();
+        texts.extend(settexts(&client.packets()).into_iter().map(|(_, t)| t));
+    }
+    texts
+}
+
+fn plain(texts: &[String]) -> String {
+    let mut out = String::new();
+    let mut tag = false;
+    for c in texts.join(" ").chars() {
+        match c {
+            '<' => tag = true,
+            '>' => tag = false,
+            _ if !tag => out.push(c),
+            _ => {}
+        }
+    }
+    out
+}
+
+fn struck(texts: &[String], needle: &str) -> bool {
+    let line = texts
+        .iter()
+        .find(|t| plain(std::slice::from_ref(t)).contains(needle))
+        .unwrap_or_else(|| panic!("no journal line {needle:?}: {texts:?}"));
+    line.contains("<str>")
+}
+
+#[test]
+fn a_first_resort_journal_lists_the_requirements_and_strikes_the_met_ones() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "afr_journal", false);
+        let texts = journal(engine, &mut client);
+        let all = plain(&texts);
+        for line in [
+            "As a First Resort...",
+            "I can start this quest by speaking to Chief Tess, the chief",
+            "To start this quest, I need to complete:",
+            "To complete this quest I need:",
+        ] {
+            assert!(all.contains(line), "{line:?}: {all}");
+        }
+        for line in [
+            "Zogre Flesh Eaters",
+            "Level 48 Hunter",
+            "Level 51 Firemaking",
+            "Level 58 Woodcutting",
+        ] {
+            assert!(!struck(&texts, line), "{line} is not met: {texts:?}");
+        }
+
+        let mut client = login(engine, "afr_journal_met", true);
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for (stat, level) in [(HUNTER, 48), (FIREMAKING, 51), (WOODCUTTING, 58)] {
+            player.stats.levels[stat] = level;
+            player.stats.base_levels[stat] = level;
+        }
+        let texts = journal(engine, &mut client);
+        for line in [
+            "Zogre Flesh Eaters",
+            "Level 48 Hunter",
+            "Level 51 Firemaking",
+            "Level 58 Woodcutting",
+        ] {
+            assert!(struck(&texts, line), "{line} is met: {texts:?}");
+        }
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn a_first_resort_starts_with_chief_tess_and_balnea_opens_the_bank() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "afr_start", true);
+        let tess = talk(engine, &mut client, "afr_ogress_chief", TESS_CHOICES);
+        says(
+            &tess,
+            &[
+                "What you want, skinny creature? We not open yet.",
+                "What did she want?",
+                "Uh, when you put it dat way, it sound less good.",
+                "Can you go talk to bossy lady at de bank - see what she want?",
+                "I'd be happy to.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), STARTED);
+        assert!(!booth(engine, &mut client, 2), "no bank before Balnea");
+
+        let again = talk(engine, &mut client, "afr_ogress_chief", &[]);
+        says(&again, &["Hello, again, human. What you want now?"]);
+
+        let balnea = talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        says(
+            &balnea,
+            &[
+                "I've just been talking to Chief Tess.",
+                "Can we have a quick mindstorm together?",
+                "I took a holiday!",
+                "Don't you feel bad about exploiting these ogres",
+                "Feel free to use the bank",
+                "Um, not quite that either.",
+                "Oh, it's sounding better and better.",
+                "can you go talk to Chargurr",
+                "the ball's now in your court.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), AGREED);
+        assert!(struck(&journal(engine, &mut client), "speaking to Chief Tess"));
+        for op in [1, 2] {
+            let mut client = login(engine, "afr_booth", true);
+            set_var(engine, &client, "afr_base", AGREED);
+            assert!(booth(engine, &mut client, op), "booth op {op} opens");
+        }
+        let mut client = login(engine, "afr_banker", true);
+        set_var(engine, &client, "afr_base", AGREED);
+        assert!(banker(engine, &mut client), "the banker's Bank opens");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn a_first_resort_keeps_the_bank_shut_until_balnea_is_helped() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        // Without Zogre Flesh Eaters the quest does not start.
+        let mut client = login(engine, "afr_noreq", false);
+        talk(engine, &mut client, "afr_ogress_chief", TESS_CHOICES);
+        assert_eq!(stage(engine, &client), 0);
+        talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        assert_eq!(stage(engine, &client), 0);
+
+        // Nor from Balnea before Chief Tess.
+        let mut client = login(engine, "afr_notess", true);
+        talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        assert_eq!(stage(engine, &client), 0);
+
+        for op in [1, 2] {
+            assert!(!booth(engine, &mut client, op), "booth op {op} is shut");
+        }
+        assert!(!banker(engine, &mut client), "the banker does not bank");
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn a_first_resort_is_worth_one_quest_point() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut points = |name: &str, stage: i32| {
+            let mut client = login(engine, name, false);
+            set_var(engine, &client, "afr_base", stage);
+            client.client_cheat("~quest_complete2");
+            settle(engine, &mut client, 3);
+            var(engine, &client, "qp")
+        };
+        let without = points("afr_qp0", AGREED);
+        assert_eq!(points("afr_qp1", 200) - without, 1);
+    });
+}
