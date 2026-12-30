@@ -267007,7 +267007,7 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A brightly coloured sling.
 wearpos=righthand
-// The Blood Pact's sling as of May 2011. The 2011 wiki, Kayle's sling (rev 4162816, 17 April 2011):
+// The Blood Pact's sling as of May 2011. The 2011 wiki, Kayle's sling (rev 539459, 17 April 2011):
 // examine "A brightly coloured sling.", two-handed, 1 Ranged to hold, +5 ranged attack, +6.5 ranged
 // strength, weight 0.2, "the same speed as a shortbow", no ammunition (also the 2011 knowledge base,
 // Ranged - Alternative Weapons, Slings, Wayback 2010-12-27: +5 and +6.5, "they do not require you to
@@ -267016,7 +267016,10 @@ wearpos=righthand
 // G (2011-05-20) @195 has the player hit Caitlin from the walkway four to six squares away, and it
 // takes the shortbow's 7. The throw is seq 14867: G @200.6-201.2,
 // pose by pose, and of the set of its own render_emote (bas_1899: 14863-14867); 789 is the same
-// throw, from no config here. The sound and stone are a stand-in, pending visid.
+// throw, from no config here; the seq carries its own sound (synth 9997), so no rangeattack_sound.
+// The stone is spotanim 2834 (model 61031, beside the sling's 61032 and 61033): the one the quest's
+// Kayle throws, flight fitted there (quest_bloodpact/scripts/bloodpact_cultists.rs2). Stand-in: no
+// recording of a player's own throw at a target was matched. No launch or hit graphic is seen on his.
 param=param_0,equip_ranged
 wearpos2=lefthand
 category=weapon_bow
@@ -267028,6 +267031,7 @@ param=attackrange,7
 param=rangeattack_anim,seq_14867
 param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
+param=proj_travel,spotanim_2834
 
 // 15598
 [lumbcat_staff]
@@ -346977,6 +346981,21 @@ desc=A bow to fire magical arrows at your enemies with.
 wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
+// The Sling as of May 2011: two-handed, no ammunition, +4 ranged attack, +6 ranged strength, attack
+// speed 6 (the shortbow's, the default, so no attackrate here), "extremely short attack range" (2011
+// wiki, Sling, rev 554011, 18 May 2011; 2011 knowledge base, Ranged - Alternative Weapons, Slings,
+// Wayback 2010-12-27). Stand-ins: the range in squares (thrown knives' 4), and the throw, block and
+// stone, which are Kayle's sling's (the same model and render_emote).
+category=weapon_bow
+param=param_0,equip_ranged
+param=rangeattack,4
+param=rangebonus,6
+param=levelrequire,1
+param=attackrange,4
+param=rangeattack_anim,seq_14867
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,spotanim_2834
 
 // 19831
 [cert_sling]

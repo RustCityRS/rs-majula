@@ -65,12 +65,12 @@ sound_synth(%com_attacksound, 1, 0);
 
 [proc,pvp_ranged_use_weapon](obj $rhand, obj $ammo)(int)
 if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+else if (oc_param($ammo, proj_launch) ! null) spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow :
-        $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
-        ~ranged_dropammo_pvp($ammo, calc($delay / 30));
+        $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, ~ranged_release($rhand), 15, 5, 11, 5);
+        if ($ammo ! $rhand) ~ranged_dropammo_pvp($ammo, calc($delay / 30)); // a sling has no ammo to drop
     case weapon_thrown, weapon_javelin :
         $delay = ~player_projectile(coord, .coord, .uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
         ~ranged_dropammo_pvp($ammo, calc($delay / 30));
