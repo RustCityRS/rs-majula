@@ -8,12 +8,6 @@
 [oploc1,farming_tree_patch_4] @farming_tree_op1;
 [oploc1,farming_tree_patch_5] @farming_tree_op1;
 
-[oploc3,farming_tree_patch_1] @farming_tree_cut;
-[oploc3,farming_tree_patch_2] @farming_tree_cut;
-[oploc3,farming_tree_patch_3] @farming_tree_cut;
-[oploc3,farming_tree_patch_4] @farming_tree_cut;
-[oploc3,farming_tree_patch_5] @farming_tree_cut;
-
 [oplocu,farming_tree_patch_1] @farming_tree_use;
 [oplocu,farming_tree_patch_2] @farming_tree_use;
 [oplocu,farming_tree_patch_3] @farming_tree_use;
@@ -393,6 +387,7 @@ if (inv_freespace(inv) < 1) {
 }
 return(~woodcutting_axe_checker(true), $data);
 
+// Re-enters through op1: a tree patch loc has no third op, so p_oploc(3) is dropped.
 [label,farming_tree_chop]
 def_obj $axe;
 def_dbrow $data;
@@ -401,22 +396,11 @@ if ($axe = null) {
     return;
 }
 if (%action_delay < map_clock) {
-    %action_delay = calc(map_clock + 3);
-    p_oploc(1);
-    return;
-}
-anim(oc_param($axe, woodcutting_anim), 0);
-mes("You swing your hatchet at the tree.");
-p_oploc(3);
-
-[label,farming_tree_cut]
-def_obj $axe;
-def_dbrow $data;
-$axe, $data = ~farming_tree_axe;
-if ($axe = null) {
-    return;
-}
-if (%action_delay < map_clock) {
+    // A fresh click, not the repeat one tick after a roll: say it once.
+    if (%action_delay < calc(map_clock - 1)) {
+        anim(oc_param($axe, woodcutting_anim), 0);
+        mes("You swing your hatchet at the tree.");
+    }
     %action_delay = calc(map_clock + 3);
 } else if (%action_delay = map_clock) {
     anim(oc_param($axe, woodcutting_anim), 0);
@@ -437,7 +421,7 @@ if (%action_delay < map_clock) {
         }
     }
 }
-p_oploc(3);
+p_oploc(1);
 
 // Payments: 2011 wiki, Seed.
 [proc,farming_tree_payment](int $kind)(obj, int)
