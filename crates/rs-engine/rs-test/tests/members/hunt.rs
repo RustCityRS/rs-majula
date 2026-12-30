@@ -242,17 +242,19 @@ fn a_duckling_hunts_its_duck() {
 }
 
 /// 2011 wiki (Hill giant, 2011-05-22): aggressive, "but not in Edgeville dungeon resource dungeon";
-/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels".
+/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels". The zombies of
+/// Zemouregal's fort leave who talks to Arrav alone.
 #[cfg(all(since_647, before_742))]
 #[test]
-fn hill_giants_and_ice_trolls_are_peaceful_in_their_resource_places() {
+fn some_monsters_are_peaceful_in_one_place() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         engine.harness_reset();
         engine.tick();
         for (names, peaceful) in [
-            (["giant", "hill_giant_4689"], (17, 71)),
-            (["fris_trollm", "fris_trollf"], (49, 85)),
+            (&["giant", "hill_giant_4689"][..], (17, 71)),
+            (&["fris_trollm", "fris_trollf"], (49, 85)),
+            (&["armoured_zombie_8159"], (29, 87)),
         ] {
             for name in names {
                 let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;

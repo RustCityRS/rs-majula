@@ -13,9 +13,20 @@
 [ai_spawn,fris_trollm] ~peaceful_in(0_49_85_0_0, 0_49_85_63_63);
 [ai_spawn,fris_trollf] ~peaceful_in(0_49_85_0_0, 0_49_85_63_63);
 
+// Zemouregal's fort. A zombie a tile from Arrav attacked whoever spoke to him and so closed the talk.
+// 2011 wiki: they are met in the Chaos Temple Dungeon and at Varrock castle (Armoured zombie, 2011-05-10;
+// Chaos Temple Dungeon, 2011-02-20: "the only known location"), and of the fort's rooms a player can
+// reach, only Arrav is named (Zemouregal's fort, 2011-04-12; The Curse of Arrav, 2011-05-22).
+[ai_spawn,armoured_zombie_8159] ~peaceful_in(0_29_86_0_0, 0_29_87_63_63);
+[ai_spawn,armoured_zombie_8160] ~peaceful_in(0_29_86_0_0, 0_29_87_63_63);
+[ai_spawn,armoured_zombie_8161] ~peaceful_in(0_29_86_0_0, 0_29_87_63_63);
+[ai_spawn,armoured_zombie_8162] ~peaceful_in(0_29_86_0_0, 0_29_87_63_63);
+[ai_spawn,armoured_zombie_8163] ~peaceful_in(0_29_86_0_0, 0_29_87_63_63);
+
+// On every level: inzone asks for the level of its first corner.
 [proc,peaceful_in](coord $southwest, coord $northeast)
 %npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
 %npc_start_coord = npc_coord;
-if (inzone($southwest, $northeast, npc_coord) = true) {
+if (inzone($southwest, $northeast, movecoord(npc_coord, 0, sub(0, coordy(npc_coord)), 0)) = true) {
     npc_sethuntmode(null);
 }
