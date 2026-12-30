@@ -32,8 +32,7 @@ if (%royal_quest ! ^royal_started | %royal_misc ! 40) {
 // His option is cut off in every source ("I'm looking for a sailor ..."), so it is not offered.
 [opnpc1,misc_sailor]
 if (%royal_quest ! ^royal_started | %royal_misc ! 70) {
-    ~displaymessage(^dm_default);
-    return;
+    @misc_sailor_ride;
 }
 %royal_misc = 80;
 

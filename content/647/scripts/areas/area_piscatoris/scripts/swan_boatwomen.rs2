@@ -1,0 +1,29 @@
+// Kathy Corkat's boat to the Piscatoris Fishing Colony: 50 coins, free with a worn Ring of
+// Charos (a), and nothing for the way back (2011 wiki Kathy Corkat rev 539451 and Piscatoris
+// Fishing Colony, approx). No 2011 transcript of her words, so she says nothing.
+//
+// The south npc is spawned as swan_boat_boatwoman, shown by %swansong as swan_boatwoman_1
+// (Talk-to only) until Swan Song moves it. STAND-IN: how she is asked without a Travel option is
+// not sourced, so Talk-to takes the fare and sails. STAND-IN: the landing tiles are not sourced;
+// each is beside the other end's boatwoman.
+[opnpc1,swan_boat_boatwoman]
+if (%swansong = 0) {
+    @swan_boat_to_colony;
+}
+~displaymessage(^dm_default);
+
+[opnpc3,swan_boat_boatwoman]
+@swan_boat_to_colony;
+
+[label,swan_boat_to_colony]
+if (inv_total(worn, ring_of_charos_unlocked) = 0) {
+    if (inv_total(inv, coins) < 50) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, coins, 50);
+}
+p_telejump(0_36_56_52_56);
+
+[opnpc3,swan_boatwoman_2]
+p_telejump(0_37_54_1_30);
