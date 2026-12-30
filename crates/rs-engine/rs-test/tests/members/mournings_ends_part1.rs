@@ -1355,12 +1355,13 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
 #[test]
 fn the_whole_quest() {
     play("mourning6", |engine, client| {
-        let qp = var(engine, client, "qp");
         arianwyn_part(engine, client, false);
         disguise_part(engine, client, true);
         headquarters_part(engine, client, true);
         sheep_part(engine, client, true);
         toxin_part(engine, client, true);
-        assert_eq!(var(engine, client, "qp"), qp + 2);
+        // Completion recounts every finished quest: Big Chompy 2, Sheep Herder 4, Roving Elves 1,
+        // Plague City 1, Cook's Assistant 1 and this quest's 2.
+        assert_eq!(var(engine, client, "qp"), 2 + 4 + 1 + 1 + 1 + 2);
     });
 }
