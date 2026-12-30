@@ -855,7 +855,7 @@ fn the_jungle_demon_casts_the_four_blast_spells() {
                 "magic_spell_fire_wave",
             ],
         );
-        assert_eq!(waves.len(), 8, "the wave rows' sounds resolve: {waves:?}");
+        assert_eq!(waves.len(), 12, "the wave rows' sounds resolve: {waves:?}");
         let waved: Vec<&i32> = heard.iter().filter(|s| waves.contains(s)).collect();
         assert!(waved.is_empty(), "a wave's sound is played: {waved:?}");
         let fire_blast = row_ref(engine, "magic_spell_fire_blast", SOUND_SUCCESS)

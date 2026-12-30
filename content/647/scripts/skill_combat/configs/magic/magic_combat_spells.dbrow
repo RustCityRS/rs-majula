@@ -3,7 +3,8 @@
 // human_caststrike_staff 1162). The *_2010 seq names are ours. water 14220, earth 14221 (June-2010 footage and
 // wiki GIFs); fire 14223 (medium); wind 14222 is a STAND-IN, the weakest of the four. Sounds: cache 786 ids
 // matched to 2010 recordings J3aUEQFS2RM and 96UAUPeDpkw (spell-visuals/sounds/results.txt), which played near
-// copies (ids 7820-7989) of these base sounds. No splash sound is known, so a splash plays the cast's only.
+// copies (ids 7820-7989) of these base sounds. No 2011 splash sound is known: sound_fail is Lost City's
+// (content/291 magic synths), where cache 786 holds the same synth data; a row without one plays its cast sound.
 // The debuffs' confuse, bind, snare and vulnerability sounds rest on the synth names alone.
 // Names: the *_2010 spotanim names (wind_casting_2010, earthblast_travel_2010, ...) are ours, not Jagex's.
 // No known dump names these ids: OSRS gamevals reuse ids above 1180 for other graphics, and the RS3 2026-06-02
@@ -74,6 +75,7 @@ data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterstrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterstrike_impact_2010,124
 data=sound_success,waterstrike_cast_and_fire
+data=sound_fail,water_strike_fail
 data=sound_hit,waterstrike_hit
 data=continue_by_autocast,true
 
@@ -95,6 +97,7 @@ data=spotanim_origin,earthstrike_casting_2010
 data=spotanim_proj,earthstrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthstrike_impact_2010,124
 data=sound_success,earthstrike_cast_and_fire
+data=sound_fail,earth_strike_fail
 data=sound_hit,earthstrike_hit
 data=continue_by_autocast,true
 
@@ -116,6 +119,7 @@ data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,firestrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,firestrike_impact_2010,124
 data=sound_success,firestrike_cast_and_fire
+data=sound_fail,fire_strike_fail
 data=sound_hit,firestrike_hit
 data=continue_by_autocast,true
 
@@ -158,6 +162,7 @@ data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterbolt_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterbolt_impact_2010,124
 data=sound_success,waterbolt_cast_and_fire
+data=sound_fail,water_wave_fail
 data=sound_hit,waterbolt_hit
 data=continue_by_autocast,true
 
@@ -242,6 +247,7 @@ data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterblast_impact_2010,124
 data=sound_success,waterblast_cast_and_fire
+data=sound_fail,water_strike_fail
 data=sound_hit,waterblast_hit
 data=continue_by_autocast,true
 
@@ -305,6 +311,7 @@ data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windwave_impact_2010,124
 data=sound_success,windwave_cast_and_fire
+data=sound_fail,wind_wave_fail
 data=sound_hit,windwave_hit
 data=continue_by_autocast,true
 
@@ -326,6 +333,7 @@ data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterwave_impact_2010,124
 data=sound_success,waterwave_cast_and_fire
+data=sound_fail,water_wave_fail
 data=sound_hit,waterwave_hit
 data=continue_by_autocast,true
 
@@ -347,6 +355,7 @@ data=spotanim_origin,earthwave_casting_2010
 data=spotanim_proj,earthwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthwave_impact_2010,124
 data=sound_success,earthwave_cast_and_fire
+data=sound_fail,earth_wave_fail
 data=sound_hit,earthwave_hit
 data=continue_by_autocast,true
 
@@ -368,6 +377,7 @@ data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,firewave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,firewave_impact_2010,124
 data=sound_success,firewave_cast_and_fire
+data=sound_fail,fire_wave_fail
 data=sound_hit,firewave_hit
 data=continue_by_autocast,true
 

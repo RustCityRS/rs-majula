@@ -144,3 +144,15 @@ fn a_splash_has_no_hit_sound() {
         assert!(!heard(&sounds, 221), "no hit: {sounds:?}");
     });
 }
+
+#[test]
+fn a_wave_splash_plays_the_fail_sound_in_place_of_the_cast() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let (mut client, nid) = caster(engine, "wavesplash", &["bloodrune", "airrune"], None);
+        let (_, sounds) = cast(engine, &mut client, nid, "magic:sb34", -64);
+        assert!(heard(&sounds, 2375), "fail: {sounds:?}");
+        assert!(!heard(&sounds, 222), "no cast: {sounds:?}");
+        assert!(!heard(&sounds, 223), "no hit: {sounds:?}");
+    });
+}
