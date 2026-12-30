@@ -13,6 +13,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
