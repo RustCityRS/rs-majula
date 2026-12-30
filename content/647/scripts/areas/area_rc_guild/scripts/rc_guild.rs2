@@ -22,6 +22,10 @@ if (stat(runecraft) < 50) {
 p_telejump(2_26_85_32_21);
 
 [opnpc1,rcguild_wizard_korvac]
+// The omni tiara and staff (rc_rewards.rs2).
+if (map_members = ^true & inv_total(inv, omni_talisman) > 0 & calc(inv_total(inv, tiara) + inv_total(inv, rcguild_staff_blank)) > 0) {
+    @rc_korvak_omni;
+}
 ~chatnpc("<p,shock>AAAAAAAAAAH! Don't sneak up on me like that.");
 ~chatplayer("<p,neutral>Uh, sorry.");
 def_int $choice = 0;
@@ -155,6 +159,8 @@ inv_add(inv, rcu_pouch_giant, 1);
 ~chatplayer("<p,neutral>Okay, we don't have to talk about it.");
 
 [opnpc1,rcguild_wizard_elriss]
+// What she is shown towards the omni talisman (rc_rewards.rs2).
+~rc_show_talismans;
 ~chatnpc("<p,happy>Welcome to the Runecrafting Guild.");
 def_int $choice = ~p_choice3("What is this place?", 1, "What can I do here?", 2, "Never mind.", 3);
 if ($choice = 1) {

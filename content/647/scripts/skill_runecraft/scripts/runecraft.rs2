@@ -24,13 +24,22 @@ switch_obj(last_useitem) {
     case slug2_rune_water_blank : ~slug2_empower(slug2_rune_water_blank, slug2_rune_water, ^slug2_altar_water);
     case slug2_rune_mind_blank : ~slug2_empower(slug2_rune_mind_blank, slug2_rune_mind, ^slug2_altar_mind);
     case airrune, waterrune, earthrune, firerune : @runecraft_combination(last_useitem);
-    case default : ~displaymessage(^dm_default);
+    case rcguild_staff_blank : @runecraft_bind_staff;
+    case default :
+        // The altar's talisman used on it, the unbound staff carried.
+        def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
+        if ($data ! null & inv_total(inv, rcguild_staff_blank) > 0) {
+            if (db_getfield($data, runecraft_table:talisman, 0) = last_useitem) {
+                @runecraft_bind_staff;
+            }
+        }
+        ~displaymessage(^dm_default);
 }
 
 [oploc1,_rc_altar] @runecraft_runes;
 
 [oplocu,_rc_ruins]
-if (oc_category(last_useitem) = talismans) {
+if (oc_category(last_useitem) = talismans | last_useitem = omni_talisman) {
     @teleport_to_ruins;
 } else {
     ~displaymessage(^dm_default);
@@ -39,7 +48,13 @@ if (oc_category(last_useitem) = talismans) {
 
 [label,teleport_to_ruins]
 def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
-if ($data = null | db_getfield($data, runecraft_table:talisman, 0) ! last_useitem) {
+// The omni talisman opens every ruins that has a talisman of its own.
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $own = db_getfield($data, runecraft_table:talisman, 0);
+if ($own = null | ($own ! last_useitem & last_useitem ! omni_talisman)) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -52,7 +67,10 @@ if (db_getfield($data, runecraft_table:members, 0) = ^true) {
 anim(human_pickupfloor, 0);
 sound_synth(teleport_all, 1, 0);
 // https://www.youtube.com/watch?v=KIuXgWDMYbk
-mes("You hold the <db_getfield($data, runecraft_table:name, 0)> Talisman towards the mysterious ruins.");
+// No line is recorded for holding out the omni talisman.
+if (last_useitem = $own) {
+    mes("You hold the <db_getfield($data, runecraft_table:name, 0)> Talisman towards the mysterious ruins.");
+}
 mes("You feel a powerful force take hold of you...");
 p_delay(1);
 p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
@@ -264,7 +282,19 @@ if ($data = null) {
     return;
 }
 def_namedobj $tiara = db_getfield($data, runecraft_table:tiara, 0);
-if (inv_total(worn, $tiara) < 1) {
+// The altar's talisman staff is worn as its tiara is (2011 Knowledge Base, "Great Orb Project");
+// the omni staff does not reach the law altar (revid 545959).
+def_obj $held = inv_getobj(worn, ^wearpos_rhand);
+def_boolean $worn = false;
+if (inv_total(worn, $tiara) > 0 | inv_total(worn, tiara_omni) > 0) {
+    $worn = true;
+}
+if ($tiara ! null & $held ! null) {
+    if ($held = ~rc_altar_staff($tiara) | ($held = rcguild_staff_omni & $tiara ! tiara_law)) {
+        $worn = true;
+    }
+}
+if ($tiara = null | $worn = false) {
     ~displaymessage(^dm_default);
     return;
 }
@@ -281,11 +311,15 @@ p_delay(1);
 p_telejump(map_findsquare(db_getfield($data, runecraft_table:enter_coord, random(db_getfieldcount($data, runecraft_table:enter_coord)))));
 
 // The worn tiara's ruins show Enter (647's multilocs); the others don't.
-// $leaving is a hat on its way off, still in the worn inv or not.
+// $leaving is a hat or staff on its way off, still in the worn inv or not.
 [proc,rc_tiara_ruins](obj $leaving)
 def_obj $hat = inv_getobj(worn, ^wearpos_hat);
 if ($hat = $leaving) {
     $hat = null;
+}
+def_obj $held = inv_getobj(worn, ^wearpos_rhand);
+if ($held = $leaving) {
+    $held = null;
 }
 %rc_no_tally_required_air = 0;
 %rc_no_tally_required_mind = 0;
@@ -310,6 +344,34 @@ switch_obj ($hat) {
     case tiara_nature : %rc_no_tally_required_nature = 1;
     case tiara_law : %rc_no_tally_required_law = 1;
     case tiara_death : %rc_no_tally_required_death = 1;
+}
+switch_obj ($held) {
+    case rcguild_staff_air : %rc_no_tally_required_air = 1;
+    case rcguild_staff_mind : %rc_no_tally_required_mind = 1;
+    case rcguild_staff_water : %rc_no_tally_required_water = 1;
+    case rcguild_staff_earth : %rc_no_tally_required_earth = 1;
+    case rcguild_staff_fire : %rc_no_tally_required_fire = 1;
+    case rcguild_staff_body : %rc_no_tally_required_body = 1;
+    case rcguild_staff_cosmic : %rc_no_tally_required_cosmic = 1;
+    case rcguild_staff_chaos : %rc_no_tally_required_chaos = 1;
+    case rcguild_staff_nature : %rc_no_tally_required_nature = 1;
+    case rcguild_staff_law : %rc_no_tally_required_law = 1;
+    case rcguild_staff_death : %rc_no_tally_required_death = 1;
+}
+if ($hat = tiara_omni | $held = rcguild_staff_omni) {
+    %rc_no_tally_required_air = 1;
+    %rc_no_tally_required_mind = 1;
+    %rc_no_tally_required_water = 1;
+    %rc_no_tally_required_earth = 1;
+    %rc_no_tally_required_fire = 1;
+    %rc_no_tally_required_body = 1;
+    %rc_no_tally_required_cosmic = 1;
+    %rc_no_tally_required_chaos = 1;
+    %rc_no_tally_required_nature = 1;
+    %rc_no_tally_required_death = 1;
+}
+if ($hat = tiara_omni) {
+    %rc_no_tally_required_law = 1;
 }
 
 // Combination runes (wiki "Runecrafting" rev 4290034, "Combination runes" rev
@@ -395,5 +457,67 @@ while ($data ! null) {
         return ($data);
     }
     $data = db_findnext;
+}
+return (null);
+
+// The unbound staff and the altar's talisman become the altar's staff (2011 wiki "Talisman staff",
+// revid 551457; 2011 Knowledge Base, "Great Orb Project"). No xp is recorded.
+// STAND-IN: the look and sound of a tiara's binding.
+[label,runecraft_bind_staff]
+def_dbrow $data = ~get_runecraft_data(loc_param(rune_type));
+if ($data = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $talisman = db_getfield($data, runecraft_table:talisman, 0);
+def_obj $staff = ~rc_altar_staff(db_getfield($data, runecraft_table:tiara, 0));
+if ($talisman = null | $staff = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, $talisman) < 1 | inv_total(inv, rcguild_staff_blank) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, rcguild_staff_blank, 1);
+inv_del(inv, $talisman, 1);
+inv_add(inv, $staff, 1);
+anim(human_runecraft, 0);
+spotanim_pl(runecrafting, 96, 0);
+sound_synth(bind_runes, 1, 0);
+
+[proc,rc_altar_staff](obj $tiara)(obj)
+if ($tiara = tiara_air) {
+    return (rcguild_staff_air);
+}
+if ($tiara = tiara_mind) {
+    return (rcguild_staff_mind);
+}
+if ($tiara = tiara_water) {
+    return (rcguild_staff_water);
+}
+if ($tiara = tiara_earth) {
+    return (rcguild_staff_earth);
+}
+if ($tiara = tiara_fire) {
+    return (rcguild_staff_fire);
+}
+if ($tiara = tiara_body) {
+    return (rcguild_staff_body);
+}
+if ($tiara = tiara_cosmic) {
+    return (rcguild_staff_cosmic);
+}
+if ($tiara = tiara_chaos) {
+    return (rcguild_staff_chaos);
+}
+if ($tiara = tiara_nature) {
+    return (rcguild_staff_nature);
+}
+if ($tiara = tiara_law) {
+    return (rcguild_staff_law);
+}
+if ($tiara = tiara_death) {
+    return (rcguild_staff_death);
 }
 return (null);

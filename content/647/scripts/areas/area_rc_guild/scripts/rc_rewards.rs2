@@ -1,0 +1,293 @@
+// The Great Orb Project's rewards.
+// Shop: Elriss exchanges Runecrafting guild tokens (2011 wiki "Runecrafting Guild"; "Wizard Elriss",
+// revid 561727); the list and its two buttons are the cache's rcguild_rewards, the prices enum_1680.
+// Tablets: "Teleport tablets" (revid 551466): outside the ruins, level 50, not above level 20
+// Wilderness, the guild's inside the Guild.
+// Omni-talisman: "Omni-talisman" (revid 545957): one of each talisman or tiara shown to Elriss, who
+// keeps none; 13,605 xp once; a free replacement. Omni-tiara (revid 545960) and "Omni-talisman staff"
+// (revid 545959): Korvak joins them, free.
+// STAND-IN: the confirm box's text, after cs2 730's "tokens"; the tablet's animation timing.
+
+[opnpc3,rcguild_wizard_elriss]
+%varplayer_1278 = null;
+%rcguild_selected_amount = 0;
+if_settext(rcguild_rewards:com_135, "");
+if_settext(rcguild_rewards:com_136, "");
+if_openmain(rcguild_rewards);
+
+[opnpcu,rcguild_wizard_elriss]
+if (last_useitem = rcguild_reward_token) {
+    ~chatnpc("<p,neutral>I'm sorry, I have no use for that.");
+    return;
+}
+if (oc_category(last_useitem) = talismans) {
+    ~rc_show_talismans;
+    return;
+}
+~displaymessage(^dm_default);
+
+[if_button1,rcguild_rewards:com_6] ~rc_shop_select(air_talisman, 1);
+[if_button2,rcguild_rewards:com_6] @rc_shop_buy_x(air_talisman);
+[if_button1,rcguild_rewards:com_13] ~rc_shop_select(mind_talisman, 1);
+[if_button2,rcguild_rewards:com_13] @rc_shop_buy_x(mind_talisman);
+[if_button1,rcguild_rewards:com_15] ~rc_shop_select(water_talisman, 1);
+[if_button2,rcguild_rewards:com_15] @rc_shop_buy_x(water_talisman);
+[if_button1,rcguild_rewards:com_10] ~rc_shop_select(earth_talisman, 1);
+[if_button2,rcguild_rewards:com_10] @rc_shop_buy_x(earth_talisman);
+[if_button1,rcguild_rewards:com_11] ~rc_shop_select(fire_talisman, 1);
+[if_button2,rcguild_rewards:com_11] @rc_shop_buy_x(fire_talisman);
+[if_button1,rcguild_rewards:com_7] ~rc_shop_select(body_talisman, 1);
+[if_button2,rcguild_rewards:com_7] @rc_shop_buy_x(body_talisman);
+[if_button1,rcguild_rewards:com_9] ~rc_shop_select(cosmic_talisman, 1);
+[if_button2,rcguild_rewards:com_9] @rc_shop_buy_x(cosmic_talisman);
+[if_button1,rcguild_rewards:com_8] ~rc_shop_select(chaos_talisman, 1);
+[if_button2,rcguild_rewards:com_8] @rc_shop_buy_x(chaos_talisman);
+[if_button1,rcguild_rewards:com_14] ~rc_shop_select(nature_talisman, 1);
+[if_button2,rcguild_rewards:com_14] @rc_shop_buy_x(nature_talisman);
+[if_button1,rcguild_rewards:com_12] ~rc_shop_select(law_talisman, 1);
+[if_button2,rcguild_rewards:com_12] @rc_shop_buy_x(law_talisman);
+[if_button1,rcguild_rewards:hat_blue_model] ~rc_shop_select(rcguild_hat_blue, 1);
+[if_button2,rcguild_rewards:hat_blue_model] @rc_shop_buy_x(rcguild_hat_blue);
+[if_button1,rcguild_rewards:robe_blue_model] ~rc_shop_select(rcguild_robetop_blue, 1);
+[if_button2,rcguild_rewards:robe_blue_model] @rc_shop_buy_x(rcguild_robetop_blue);
+[if_button1,rcguild_rewards:gloves_blue_model] ~rc_shop_select(rcguild_gloves_blue, 1);
+[if_button2,rcguild_rewards:gloves_blue_model] @rc_shop_buy_x(rcguild_gloves_blue);
+[if_button1,rcguild_rewards:hat_yellow_model] ~rc_shop_select(rcguild_hat_yellow, 1);
+[if_button2,rcguild_rewards:hat_yellow_model] @rc_shop_buy_x(rcguild_hat_yellow);
+[if_button1,rcguild_rewards:robe_yellow_model] ~rc_shop_select(rcguild_robetop_yellow, 1);
+[if_button2,rcguild_rewards:robe_yellow_model] @rc_shop_buy_x(rcguild_robetop_yellow);
+[if_button1,rcguild_rewards:gloves_yellow_model] ~rc_shop_select(rcguild_gloves_yellow, 1);
+[if_button2,rcguild_rewards:gloves_yellow_model] @rc_shop_buy_x(rcguild_gloves_yellow);
+[if_button1,rcguild_rewards:hat_green_model] ~rc_shop_select(rcguild_hat_green, 1);
+[if_button2,rcguild_rewards:hat_green_model] @rc_shop_buy_x(rcguild_hat_green);
+[if_button1,rcguild_rewards:robe_green_model] ~rc_shop_select(rcguild_robetop_green, 1);
+[if_button2,rcguild_rewards:robe_green_model] @rc_shop_buy_x(rcguild_robetop_green);
+[if_button1,rcguild_rewards:gloves_green_model] ~rc_shop_select(rcguild_gloves_green, 1);
+[if_button2,rcguild_rewards:gloves_green_model] @rc_shop_buy_x(rcguild_gloves_green);
+[if_button1,rcguild_rewards:com_42] ~rc_shop_select(rcguild_robebottom_blue, 1);
+[if_button2,rcguild_rewards:com_42] @rc_shop_buy_x(rcguild_robebottom_blue);
+[if_button1,rcguild_rewards:com_43] ~rc_shop_select(rcguild_robebottom_yellow, 1);
+[if_button2,rcguild_rewards:com_43] @rc_shop_buy_x(rcguild_robebottom_yellow);
+[if_button1,rcguild_rewards:com_44] ~rc_shop_select(rcguild_robebottom_green, 1);
+[if_button2,rcguild_rewards:com_44] @rc_shop_buy_x(rcguild_robebottom_green);
+[if_button1,rcguild_rewards:air_teleport] ~rc_shop_select(rcguild_tablet_air, 1);
+[if_button2,rcguild_rewards:air_teleport] @rc_shop_buy_x(rcguild_tablet_air);
+[if_button1,rcguild_rewards:body_teleport] ~rc_shop_select(rcguild_tablet_body, 1);
+[if_button2,rcguild_rewards:body_teleport] @rc_shop_buy_x(rcguild_tablet_body);
+[if_button1,rcguild_rewards:chaos_teleport] ~rc_shop_select(rcguild_tablet_chaos, 1);
+[if_button2,rcguild_rewards:chaos_teleport] @rc_shop_buy_x(rcguild_tablet_chaos);
+[if_button1,rcguild_rewards:cosmic_teleport] ~rc_shop_select(rcguild_tablet_cosmic, 1);
+[if_button2,rcguild_rewards:cosmic_teleport] @rc_shop_buy_x(rcguild_tablet_cosmic);
+[if_button1,rcguild_rewards:earth_teleport] ~rc_shop_select(rcguild_tablet_earth, 1);
+[if_button2,rcguild_rewards:earth_teleport] @rc_shop_buy_x(rcguild_tablet_earth);
+[if_button1,rcguild_rewards:fire_teleport] ~rc_shop_select(rcguild_tablet_fire, 1);
+[if_button2,rcguild_rewards:fire_teleport] @rc_shop_buy_x(rcguild_tablet_fire);
+[if_button1,rcguild_rewards:law_teleport] ~rc_shop_select(rcguild_tablet_law, 1);
+[if_button2,rcguild_rewards:law_teleport] @rc_shop_buy_x(rcguild_tablet_law);
+[if_button1,rcguild_rewards:mind_teleport] ~rc_shop_select(rcguild_tablet_mind, 1);
+[if_button2,rcguild_rewards:mind_teleport] @rc_shop_buy_x(rcguild_tablet_mind);
+[if_button1,rcguild_rewards:nature_teleport] ~rc_shop_select(rcguild_tablet_nature, 1);
+[if_button2,rcguild_rewards:nature_teleport] @rc_shop_buy_x(rcguild_tablet_nature);
+[if_button1,rcguild_rewards:water_teleport] ~rc_shop_select(rcguild_tablet_water, 1);
+[if_button2,rcguild_rewards:water_teleport] @rc_shop_buy_x(rcguild_tablet_water);
+[if_button1,rcguild_rewards:guild_teleport] ~rc_shop_select(rcguild_tablet_guild, 1);
+[if_button2,rcguild_rewards:guild_teleport] @rc_shop_buy_x(rcguild_tablet_guild);
+[if_button1,rcguild_rewards:staff_blank_model] ~rc_shop_select(rcguild_staff_blank, 1);
+[if_button2,rcguild_rewards:staff_blank_model] @rc_shop_buy_x(rcguild_staff_blank);
+[if_button1,rcguild_rewards:com_115] ~rc_shop_select(blankrune, 1);
+[if_button2,rcguild_rewards:com_115] @rc_shop_buy_x(blankrune);
+
+[if_button1,rcguild_rewards:confirm_layer]
+def_obj $obj = %varplayer_1278;
+def_int $count = %rcguild_selected_amount;
+if ($obj = null | $count < 1) {
+    return;
+}
+if (map_members = ^false & oc_members($obj) = true) {
+    mes(^mes_members_do_that); // STAND-IN: the refusal's wording
+    return;
+}
+def_int $cost = calc(enum(obj, int, enum_1680, $obj) * $count);
+def_obj $give = $obj;
+if ($obj = blankrune) {
+    // One token, one essence, noted; pure on a members' world.
+    $give = cert_blankrune;
+    if (map_members = ^true) {
+        $give = cert_blankrune_high;
+    }
+}
+// No line is recorded for too few tokens or no room.
+if (inv_total(inv, rcguild_reward_token) < $cost | inv_itemspace(inv, $give, $count, inv_size(inv)) = false) {
+    return;
+}
+inv_del(inv, rcguild_reward_token, $cost);
+inv_add(inv, $give, $count);
+
+[label,rc_shop_buy_x](obj $obj)
+p_countdialog;
+if (last_int <= 0) {
+    return;
+}
+~rc_shop_select($obj, min(last_int, 10000));
+
+[proc,rc_shop_select](obj $obj, int $count)
+%varplayer_1278 = $obj;
+%rcguild_selected_amount = $count;
+if_settext(rcguild_rewards:com_135, oc_name($obj));
+if_settext(rcguild_rewards:com_136, "<tostring(calc(enum(obj, int, enum_1680, $obj) * $count))> tokens");
+
+// Remembers each talisman or matching tiara carried; bit 12 is the omni talisman earned.
+[proc,rc_show_talismans]
+if (calc(inv_total(inv, air_talisman) + inv_total(inv, tiara_air) + inv_total(worn, tiara_air)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 0);
+}
+if (calc(inv_total(inv, mind_talisman) + inv_total(inv, tiara_mind) + inv_total(worn, tiara_mind)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 1);
+}
+if (calc(inv_total(inv, water_talisman) + inv_total(inv, tiara_water) + inv_total(worn, tiara_water)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 2);
+}
+if (calc(inv_total(inv, earth_talisman) + inv_total(inv, tiara_earth) + inv_total(worn, tiara_earth)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 3);
+}
+if (calc(inv_total(inv, fire_talisman) + inv_total(inv, tiara_fire) + inv_total(worn, tiara_fire)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 4);
+}
+if (calc(inv_total(inv, body_talisman) + inv_total(inv, tiara_body) + inv_total(worn, tiara_body)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 5);
+}
+if (calc(inv_total(inv, cosmic_talisman) + inv_total(inv, tiara_cosmic) + inv_total(worn, tiara_cosmic)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 6);
+}
+if (calc(inv_total(inv, chaos_talisman) + inv_total(inv, tiara_chaos) + inv_total(worn, tiara_chaos)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 7);
+}
+if (calc(inv_total(inv, nature_talisman) + inv_total(inv, tiara_nature) + inv_total(worn, tiara_nature)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 8);
+}
+if (calc(inv_total(inv, law_talisman) + inv_total(inv, tiara_law) + inv_total(worn, tiara_law)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 9);
+}
+if (calc(inv_total(inv, death_talisman) + inv_total(inv, tiara_death) + inv_total(worn, tiara_death)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 10);
+}
+if (calc(inv_total(inv, blood_talisman) + inv_total(inv, tiara_blood) + inv_total(worn, tiara_blood)) > 0) {
+    %rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 11);
+}
+if (map_members = ^false) {
+    return;
+}
+if (testbit(%rcguild_talismans_shown, 12) = ^true) {
+    if (calc(inv_total(inv, omni_talisman) + inv_total(bank, omni_talisman)) = 0 & inv_freespace(inv) > 0) {
+        inv_add(inv, omni_talisman, 1);
+    }
+    return;
+}
+if (and(%rcguild_talismans_shown, 4095) ! 4095 | inv_freespace(inv) < 1) {
+    return;
+}
+%rcguild_talismans_shown = setbit(%rcguild_talismans_shown, 12);
+inv_add(inv, omni_talisman, 1);
+~givexp(runecraft, 136050);
+
+// Korvak's omni tiara and staff. STAND-IN: the tiara goes first when both are carried.
+[label,rc_korvak_omni]
+inv_del(inv, omni_talisman, 1);
+if (inv_total(inv, tiara) > 0) {
+    inv_del(inv, tiara, 1);
+    inv_add(inv, tiara_omni, 1);
+    if (gender = 0) {
+        ~chatnpc("<p,happy>There! A pretty tiara for a pretty lady.");
+        ~chatplayer("<p,angry>Oi, I'm a bloke!");
+    }
+    return;
+}
+inv_del(inv, rcguild_staff_blank, 1);
+inv_add(inv, rcguild_staff_omni, 1);
+
+[opheld1,rcguild_tablet_air]
+@rc_break_tablet(last_slot, 0_48_53_57_14);
+
+[opheld1,rcguild_tablet_mind]
+@rc_break_tablet(last_slot, 0_46_54_36_55);
+
+[opheld1,rcguild_tablet_water]
+@rc_break_tablet(last_slot, 0_49_49_46_26);
+
+[opheld1,rcguild_tablet_earth]
+@rc_break_tablet(last_slot, 0_51_54_41_16);
+
+[opheld1,rcguild_tablet_fire]
+@rc_break_tablet(last_slot, 0_51_50_46_52);
+
+[opheld1,rcguild_tablet_body]
+@rc_break_tablet(last_slot, 0_47_53_42_50);
+
+[opheld1,rcguild_tablet_cosmic]
+if (map_members = ^false) {
+    mes(^mes_members_do_that); // STAND-IN: the refusal's wording
+    return;
+}
+// No line for a player without Lost City is recorded.
+if (%zanaris ! ^zanaris_complete) {
+    return;
+}
+@rc_break_tablet(last_slot, 0_37_68_39_27);
+
+[opheld1,rcguild_tablet_chaos]
+if (map_members = ^false) {
+    mes(^mes_members_do_that); // STAND-IN: the refusal's wording
+    return;
+}
+@rc_break_tablet(last_slot, 0_47_56_52_1);
+
+[opheld1,rcguild_tablet_nature]
+if (map_members = ^false) {
+    mes(^mes_members_do_that); // STAND-IN: the refusal's wording
+    return;
+}
+@rc_break_tablet(last_slot, 0_44_47_49_14);
+
+[opheld1,rcguild_tablet_law]
+if (map_members = ^false) {
+    mes(^mes_members_do_that); // STAND-IN: the refusal's wording
+    return;
+}
+// No line is recorded for a player carrying what Entrana forbids.
+if (~has_entrana_restricted_items = true) {
+    return;
+}
+@rc_break_tablet(last_slot, 0_44_52_42_50);
+
+[opheld1,rcguild_tablet_guild]
+@rc_break_tablet(last_slot, 2_26_85_32_21);
+
+// The level needs no line of its own: none is recorded.
+[label,rc_break_tablet](int $slot, coord $coord)
+if (stat(runecraft) < 50) {
+    return;
+}
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+def_obj $tablet = inv_getobj(inv, $slot);
+p_stopaction;
+~tele_checks;
+anim(poh_smash_magic_tablet, 0);
+sound_synth(poh_tablet_break, 1, 0);
+p_delay(1);
+anim(poh_absorb_tablet_teleport, 0);
+spotanim_pl(poh_absorb_tablet_magic, 0, 0);
+sound_synth(poh_tablet_break_teleport, 1, 0);
+p_delay(1);
+if (inv_getobj(inv, $slot) ! $tablet) {
+    return;
+}
+inv_del(inv, $tablet, 1);
+~p_telejump_safe($coord);
+anim(null, 0);
