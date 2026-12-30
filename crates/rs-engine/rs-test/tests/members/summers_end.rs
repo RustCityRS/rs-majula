@@ -8,6 +8,8 @@
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_protocol::network::game::client_prot::ClientProt;
+use rs_test::names::BACKPACK;
 use rs_test::talk::{converse, settexts, talk_to};
 use rs_test::{runner, world};
 use rs_ver::TypeId;
@@ -284,5 +286,167 @@ fn summer_takes_the_player_to_the_farm_and_the_ring_leads_to_the_elders() {
             .join(" ");
         assert!(journal.contains("horribly bright place"), "{journal}");
         assert!(journal.contains("cave north of the farm"), "{journal}");
+    });
+}
+
+/// sum2_cave_collapsed is bit 7 of sum2_var1.
+const COLLAPSED: i32 = 1 << 7;
+/// The mine north of each farm: sum2_cave_entrance_multi1 (real) and _multi2 (spirit).
+const REAL_ENTRANCE: (u16, u16) = (3209, 3780);
+const REAL_DOOR: (u16, u16) = (3214, 3782);
+const SPIRIT_ENTRANCE: (u16, u16) = (2917, 4335);
+const SPIRIT_DOOR: (u16, u16) = (2922, 4337);
+const ANIMALLORE: usize = 23;
+const LOOT: [&str; 4] = ["bronze_pickaxe", "mithril_axe", "spade", "tinderbox"];
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = id(engine, "obj", name);
+    inv_named(engine, client, "inv").set(slot, o, 1);
+}
+
+fn messages_after(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    client.send(ClientProt::NoTimeout, &[]);
+    tick(engine, ticks);
+    HarnessClient::game_messages(&client.packets())
+        .into_iter()
+        .map(|(_, t)| t)
+        .collect()
+}
+
+/// A player at stage 10 (the elders heard), wearing the amulet and the ring.
+fn lurer(engine: &mut Engine, bits: i32) -> HarnessClient {
+    let client = player(engine, false);
+    wear(engine, &client, 2, "amulet_of_ghostspeak");
+    wear(engine, &client, 12, "sum1_jennicas_ring");
+    set_var(engine, &client, SUM2_VAR1, 10 | bits);
+    inv_named(engine, &client, "inv").clear();
+    client
+}
+
+fn follower(engine: &Engine, client: &HarnessClient) -> bool {
+    var(engine, client, "follower_uid") > 0
+}
+
+fn summon(engine: &mut Engine, client: &mut HarnessClient, pouch: &str) {
+    set_var(engine, client, "lore_spell_points", 60);
+    give(engine, client, 0, pouch);
+    let o = id(engine, "obj", pouch);
+    client.if_button(7, BACKPACK, 0, o);
+}
+
+fn summoning_ready(engine: &mut Engine, client: &HarnessClient) {
+    set_var(engine, client, "wolf_var", 110 << 1);
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    p.stats.base_levels[ANIMALLORE] = 99;
+    p.stats.levels[ANIMALLORE] = 99;
+    p.stats.xp[ANIMALLORE] = 130_344_310;
+}
+
+/// Through the farm's portal into the Spirit Realm.
+fn to_spirit_farm(engine: &mut Engine, client: &mut HarnessClient) {
+    engine.harness_telejump(client.pid, FARM.0, 0, FARM.1);
+    tick(engine, 3);
+    operate_ring(client);
+    tick(engine, 6);
+    assert!(near(engine, client, SPIRIT_FARM), "{:?}", at(engine, client));
+}
+
+#[test]
+fn the_mine_is_collapsed_after_the_skeleton_is_looted() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = lurer(engine, 0);
+        world::calm(engine, REAL_DOOR.0, REAL_DOOR.1, 40);
+
+        // Level 1 is the real world's cave: the skeleton by the way in.
+        engine.harness_telejump(client.pid, 2885, 1, 4373);
+        tick(engine, 3);
+        client.packets();
+        let corpse = id(engine, "loc", "sum2_corpse");
+        client.op_loc(1, 2885, 4375, corpse);
+        messages_after(engine, &mut client, 6);
+        for name in LOOT {
+            assert_eq!(count(engine, &client, "inv", name), 1, "{name}");
+        }
+
+        engine.harness_telejump(client.pid, REAL_DOOR.0, 0, REAL_DOOR.1);
+        tick(engine, 3);
+        client.packets();
+        let entrance = id(engine, "loc", "sum2_cave_entrance_multi1");
+        client.op_loc(2, REAL_ENTRANCE.0, REAL_ENTRANCE.1, entrance);
+        let said = messages_after(engine, &mut client, 10);
+        assert!(
+            said.iter().any(|m| m
+                == "You mine away the support from the cave entrance and it collapses."),
+            "{said:?}"
+        );
+        assert_ne!(var(engine, &client, SUM2_VAR1) & COLLAPSED, 0);
+    });
+}
+
+#[test]
+fn a_familiar_the_beast_knows_is_devoured_and_a_blue_one_lures_it_in() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = lurer(engine, COLLAPSED);
+        summoning_ready(engine, &client);
+        world::calm(engine, SPIRIT_DOOR.0, SPIRIT_DOOR.1, 60);
+        to_spirit_farm(engine, &mut client);
+
+        // Erik reminds the player what to do.
+        let erik = id(engine, "npc", "sum2_ghost_erik_bonde");
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == erik)
+            .map(|n| n.npc.uid.nid())
+            .expect("Erik stands by the spirit farm");
+        client.packets();
+        talk_to(&mut client, nid);
+        let said = converse(engine, &mut client, &["I'm working on it."], 60);
+        assert!(said.said("Have you lured the Beast"), "{:?}", said.texts);
+
+        // A gold charm familiar: too familiar.
+        engine.harness_telejump(client.pid, 2932, 0, 4329);
+        tick(engine, 3);
+        client.packets();
+        summon(engine, &mut client, "lore_wolf");
+        let mut said = Vec::new();
+        for _ in 0..30 {
+            said.extend(messages_after(engine, &mut client, 3));
+            if said.iter().any(|m| m.contains("devoured your familiar")) {
+                break;
+            }
+        }
+        assert!(
+            said.iter()
+                .any(|m| m == "The Spirit Beast devoured your familiar!"),
+            "{said:?}"
+        );
+        assert!(!follower(engine, &client));
+        converse(engine, &mut client, &[], 20);
+        assert_eq!(stage(engine, &client), 10);
+
+        // A blue charm one: the player slips in with the Beast behind.
+        let entrance = id(engine, "loc", "sum2_cave_entrance_multi2");
+        let mut said = Vec::new();
+        for i in 0..200 {
+            if stage(engine, &client) == 15 {
+                break;
+            }
+            if i % 10 == 0 {
+                engine.harness_telejump(client.pid, SPIRIT_DOOR.0, 0, SPIRIT_DOOR.1);
+                said.extend(messages_after(engine, &mut client, 2));
+                if !follower(engine, &client) {
+                    summon(engine, &mut client, "lore_giant_rat");
+                    said.extend(messages_after(engine, &mut client, 2));
+                }
+            }
+            client.op_loc(1, SPIRIT_ENTRANCE.0, SPIRIT_ENTRANCE.1, entrance);
+            said.extend(messages_after(engine, &mut client, 1));
+        }
+        assert_eq!(stage(engine, &client), 15, "{said:?}");
+        let (x, z) = at(engine, &client);
+        assert!(x.abs_diff(2885) <= 3 && z.abs_diff(4372) <= 3, "({x}, {z})");
     });
 }
