@@ -441,6 +441,12 @@ if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^fals
 return(true);
 
 [proc,npc_max_dealt](int $maxhit, int $spell)(int)
+// Below the monster's Slayer level the attack goes on and does nothing, as Lost
+// City's ~pvm_has_slayer_level (content/291): no 2011 sight of this line.
+if (stat(slayer) < ~slayer_requirement(npc_type)) {
+    mes("You need a higher Slayer level to know how to wound this monster.");
+    return(0);
+}
 if(npc_type = horror_dagganoth_air) {
     if($spell = ^wind_strike | $spell = ^wind_bolt | $spell = ^wind_blast | $spell = ^wind_wave) {
         return ($maxhit);

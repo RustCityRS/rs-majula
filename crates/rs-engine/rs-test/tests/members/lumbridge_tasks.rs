@@ -978,6 +978,7 @@ fn kill_zombie(name: &'static str, at: impl Fn(u16, u16) -> bool + Send + 'stati
         }
         // The stats alone leave the default life points; a sewer zombie's hits can kill that.
         life::set(player, 99 * life::SCALE);
+        world::ready_to_fight(&mut client);
         for _ in 0..3 {
             engine.tick();
         }
