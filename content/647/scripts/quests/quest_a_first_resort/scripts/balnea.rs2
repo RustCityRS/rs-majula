@@ -2,6 +2,15 @@
 // recording never picks are not sourced: they leave the menu as it was. Her npc has no name in the
 // cache, so her box is named here.
 [opnpc1,afr_balnea_final_graphics]
+if (%afr_quest = ^afr_cooking_done) {
+    @afr_balnea_hotel;
+}
+if (%afr_quest = ^afr_feathers_given) {
+    @afr_balnea_salon;
+}
+if (%afr_quest = ^afr_kringk_done) {
+    @afr_balnea_insects;
+}
 if (%afr_quest ! ^afr_started) {
     ~displaymessage(^dm_default);
     return;
@@ -129,6 +138,79 @@ if (~p_choice2("Sure thing.", 1, "Actually, I'm not sure I want to be involved w
 ~chatplayer("<p,neutral>Yeah, sure. Here's hoping this Chargurr is a better conversationalist than some around here.");
 ~afr_balnea("<p,neutral>Sorry, I missed that...");
 ~chatplayer("<p,neutral>Oh, nothing.");
+
+// Balnea's debriefs after each fit-out. Dialogue: youtube H5bwrsnotqU (2009-02-09) @454-667. The
+// replies to the options that recording never picks are not sourced: they leave the menu as it was.
+[label,afr_balnea_hotel]
+~chatplayer("<p,neutral>The cooking fire is lit and the chompies are roasting away.");
+~afr_balnea("<p,neutral>I now need you to go and interface with the manager of the hotel facilities to see what you can bring to the table in terms of advancing the relevant relaxation technologies there.");
+~chatplayer("<p,neutral>You need me to...what now?");
+~afr_balnea("<p,neutral>Oh, I'm not saying it's going to be easy. As things stand, we're driving head-long into a negative growth situation and it's going to require some real blue-sky thinking to pull us out of it.");
+~afr_balnea("<p,neutral>So, can I count on you to take ownership of this opportunity and provide a proactive solution that will help us make it happen?");
+~chatplayer("<p,neutral>Gah! I don't know what you're saying to me. Just tell me what you want doing.");
+~afr_balnea("<p,neutral>Do I need to spell it out again? Just talk to the hotel manager and close the loop, so we can transition this scenario.");
+~chatplayer("<p,neutral>Okay. Let's make this simple. Who do you want me to see?");
+~afr_balnea("<p,neutral>I've just told you. We need to cofunction with-");
+~chatplayer("<p,neutral>No cofunctioning! Give me the name!");
+~afr_balnea("<p,neutral>She's the manager of the hotel facilities and-");
+~chatplayer("<p,neutral>Not her title - her name!");
+~afr_balnea("<p,neutral>Snurgh. Her name is Snurgh.");
+~chatplayer("<p,neutral>That's better! So, you want me to have a chat with Snurgh to see what mess she's made of things?");
+~afr_balnea("<p,neutral>Essentially, yes. Although, I would prefer to view it as making a positivewise transition.");
+@afr_balnea_transition;
+
+[label,afr_balnea_transition]
+if (~p_choice2("Right-ho. I'll go and see Snurgh at the hotel and 'transition' away.", 1, "I can't possibly help someone who uses the word 'positivewise'.", 2) ! 1) {
+    @afr_balnea_transition;
+}
+~chatplayer("<p,neutral>Right-ho. I'll go and see Snurgh at the hotel and 'transition' away.");
+%afr_quest = ^afr_pillows;
+~afr_balnea("<p,neutral>Brilliant! Be sure to keep me up-to-date with your hospitality solutions.");
+~chatplayer("<p,neutral>Yeah, uh, I'll be sure to do that.");
+
+[label,afr_balnea_salon]
+~chatplayer("<p,neutral>You'll be happy to hear that I've sorted out the 'hotel facilities', such as they are. We decided to go with-");
+~afr_balnea("<p,neutral>Oh, excellent! I'm happy to hear that you facilitated the delivery of a customer-centric solution to a mission-critical situation.");
+~chatplayer("<p,neutral>Don't you want to know what the problem actually was? Or how we solved it?");
+~afr_balnea("<p,neutral>Oh, no, that won't be necessary. You've stepped up to the plate and delivered a home-run resolution. No need to dwell on what's passed when there are new challenges that require some bread-and-butter solutioneering.");
+~chatplayer("<p,neutral>Which means what, exactly?");
+~afr_balnea("<p,neutral>As I understand it, there's an issue around the salon's core assets. We need to lever this win-win value proposition into a concrete deliverable.");
+@afr_balnea_ask_salon;
+
+[label,afr_balnea_ask_salon]
+if (~p_choice3("You're going to ask me to go to the salon, right?", 1, "Is there any way to have this conversation without you talking?", 2, "Certain whales are small enough to fit in the palm of your hand.", 3) ! 1) {
+    @afr_balnea_ask_salon;
+}
+~chatplayer("<p,neutral>You need me to go to the salon, right?");
+~afr_balnea("<p,neutral>I'm hoping you'll take the initiative, break through the clutter and actualize some result-driven outcomes.");
+@afr_balnea_go_salon;
+
+[label,afr_balnea_go_salon]
+if (~p_choice2("Yeah, sure, I'll go to the salon.", 1, "I think I'd like to 'actualize' my departure from this conversation now.", 2) ! 1) {
+    @afr_balnea_go_salon;
+}
+~chatplayer("<p,neutral>Yeah, sure, I'll go to the salon.");
+%afr_quest = ^afr_salon;
+~afr_balnea("<p,neutral>Excellent. You'll need to talk to Kringk, our stress-management engineer. I believe she's having some difficulties solidifying her assets.");
+~chatplayer("<p,neutral>You wouldn't want me to talk to a hairdresser, would you?");
+~afr_balnea("<p,neutral>Isn't that what I just said?");
+~chatplayer("<p,neutral>Yeah, sure. That's exactly what you said.");
+
+[label,afr_balnea_insects]
+~chatplayer("<p,neutral>I've sorted out the problems they were having at the salon. Turns out, all they needed were some bones and fur.");
+~afr_balnea("<p,neutral>I see. Well, now that you've proven yourself on the frontlines, I have a bigger project for you. Hopefully, this one will seem like much less of an exercise in box-ticking.");
+~chatplayer("<p,neutral>I'm listening, but I'm not sure I'm liking this.");
+~afr_balnea("<p,neutral>Oh, it's a wonderful opportunity. It will give you the chance to innovate your own front-end methodologies. The envelope is ready to be pushed into a whole new solutioneering paradigm.");
+~chatplayer("<p,neutral>Whatever you're talking about is going to be terribly unpleasant, isn't it?");
+~afr_balnea("<p,neutral>You'll need to have a one-on-one mindshare with Seegud. She's based just north-east of here.");
+%afr_quest = ^afr_bugs;
+~afr_balnea("<p,neutral>You'll know her when you see her; she's a bit eccentric but very experienced and backgrounded. She'll introduce you to the insect management project.");
+~chatplayer("<p,neutral>You mean I should go check out the smelly old huts to the north-east and see if I can find an old ogre lady about some bugs?");
+~afr_balnea("<p,neutral>Yeeees, though I would encourage you to work on your languaging, unless you want points deducted for poor professionalism.");
+~chatplayer("<p,neutral>Points deducted from what?");
+~afr_balnea("<p,neutral>Uhhhm, you know...the big collection of points you'd have, um, if they weren't being deducted.");
+~chatplayer("<p,neutral>Riiiiight. Look, how about we pretend this conversation never happened and I just go talk to Seegud, okay?");
+~afr_balnea("<p,neutral>That's very generous of you.");
 
 [proc,afr_balnea](string $line)
 if (npc_finduid(npc_uid) = true) {

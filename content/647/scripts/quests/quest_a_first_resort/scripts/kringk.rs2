@@ -1,0 +1,70 @@
+// Kringk, the salon's brushes. Dialogue: youtube H5bwrsnotqU (2009-02-09) @611-644; tatty furs
+// count (2011 wiki, As a First Resort).
+[opnpc1,afr_ogress_hairdresser]
+switch_int(%afr_quest) {
+    case ^afr_salon : @afr_kringk_tools;
+    case ^afr_kringk_wanted : @afr_kringk_goods;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,afr_kringk_tools]
+~afr_kringk("<p,neutral>How I do hair wiv no tools?");
+~chatplayer("<p,neutral>I don't know, how *do* you do hair with no tools?");
+~afr_kringk("<p,neutral>Me not know! Dat what me asking you!");
+~chatplayer("<p,neutral>That's a pretty poor joke.");
+~afr_kringk("<p,neutral>It not a joke! It a problem!");
+~chatplayer("<p,neutral>Ah, I see. So, might I surmise that you need me to get some things for you?");
+~afr_kringk("<p,neutral>Aww...would you do dat for me?");
+@afr_kringk_help;
+
+[label,afr_kringk_help]
+if (~p_choice2("Of course not; I was just asking so that I could wind you up!", 1, "Why, sure, I'd be happy to help.", 2) ! 2) {
+    @afr_kringk_help;
+}
+~chatplayer("<p,neutral>Why, sure, I'd be happy to help.");
+~afr_kringk("<p,neutral>Good, good! Can make nice brush for hair with some pretty wolfsie bones and some spiney lup-lup furses. De spines really good for tearing out tangles in hair of customer.");
+~chatplayer("<p,neutral>Um, eek!");
+~afr_kringk("<p,neutral>What, you going to sit and talk all day or is you going to get de wolfsie bones and lup-lup furses?");
+~chatplayer("<p,neutral>Lup-lup furses? Do you mean spined larupia fur?");
+~afr_kringk("<p,neutral>Is what I said.");
+~chatplayer("<p,neutral>Right... Okay, wolf bones and spined larupia fur. How many of each?");
+~afr_kringk("<p,neutral>One...two...unngh!");
+~afr_kringk("<p,neutral>Human go away and just bring bones and furses. No make Kringk count - counting hurts head!");
+~chatplayer("<p,neutral>But, can't you just give me an idea of how many you need?");
+~afr_kringk("<p,neutral>Me not know! Handful of wolfsie bones - maybe as many as de number of webby foots on a platypus? And double dat number of furses?");
+%afr_quest = ^afr_kringk_wanted;
+~chatplayer("<p,neutral>Alright, fine; 4 wolf bones and 8 spined larupia furs, coming up.");
+
+[label,afr_kringk_goods]
+if (inv_total(inv, wolf_bones) < 4
+    | calc(inv_total(inv, hunting_fur_jaguar_perfect) + inv_total(inv, hunting_fur_jaguar_shabby)) < 8) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~afr_kringk("<p,neutral>How you doing wiv de stuffs you promised me, human?");
+~chatplayer("<p,neutral>I've got everything right here.");
+~afr_kringk("<p,neutral>Well? Can I have them?");
+if (~p_choice2("You sure can!", 1, "You sure can't.", 2) ! 1) {
+    return;
+}
+~chatplayer("<p,neutral>You sure can!");
+inv_del(inv, wolf_bones, 4);
+// Tatty furs go first.
+def_int $tatty = min(8, inv_total(inv, hunting_fur_jaguar_shabby));
+if ($tatty > 0) {
+    inv_del(inv, hunting_fur_jaguar_shabby, $tatty);
+}
+if ($tatty < 8) {
+    inv_del(inv, hunting_fur_jaguar_perfect, calc(8 - $tatty));
+}
+%afr_quest = ^afr_kringk_done;
+~afr_kringk("<p,neutral>Thank you much, little creature. Dis very helpful.");
+~chatplayer("<p,neutral>Glad to help. Anything else you ogresses need around here?");
+~afr_kringk("<p,neutral>No, me think we all good. You can tell dat Balnea-human dat we got all de stuffs we need.");
+~chatplayer("<p,neutral>Great, I'll do that.");
+
+[proc,afr_kringk](string $line)
+if (npc_finduid(npc_uid) = true) {
+    npc_facesquare(coord);
+}
+~chatnpc_specific("Kringk", afr_ogress_kringk, $line);

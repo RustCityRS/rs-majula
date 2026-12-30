@@ -1,0 +1,146 @@
+// Chargurr, the cooking fire. Dialogue: youtube H5bwrsnotqU (2009-02-09) @243-435; items: 2011
+// wiki, As a First Resort. What she says while something is still missing is not sourced: she gives
+// the default message.
+[opnpc1,afr_ogress_chef_before]
+switch_int(%afr_quest) {
+    case ^afr_agreed : @afr_chargurr_fire;
+    case ^afr_logs_wanted : @afr_chargurr_logs;
+    case ^afr_spears_wanted : @afr_chargurr_spears;
+    case ^afr_chompies_wanted : @afr_chargurr_chompies;
+    case ^afr_light_wanted : @afr_chargurr_lit;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,afr_chargurr_fire]
+~afr_chargurr("<p,neutral>You see dis fire?");
+~chatplayer("<p,neutral>Um, no, actually. All I see is a big pit of char.");
+~afr_chargurr("<p,neutral>Dat de problem.");
+~chatplayer("<p,neutral>Look, if it's that big of a deal, I can just bring you some logs and a tinderbox.");
+~afr_chargurr("<p,neutral>But you no understand, human. Dis fire need be BIG. Need to cook much chompy!");
+~chatplayer("<p,neutral>Right. So what are you saying?");
+~afr_chargurr("<p,neutral>Silly human! You know nothing? To build fire, me need LOTS logs! Lots logs!");
+if (~p_choice2("I think I could get that stuff for you.", 1, "Sorry, I'm pretty busy right now.", 2) ! 1) {
+    return;
+}
+~chatplayer("<p,neutral>I think I could get that stuff for you. What do you need?");
+~afr_chargurr("<p,neutral>Dat very nice of you, little human! I need spears an' chompy birds, but first I needs logs.");
+~afr_chargurr("<p,neutral>Ummm...");
+~afr_chargurr("<p,neutral>Me know! How many pokesy fingers you got, human?");
+~chatplayer("<p,neutral>Um, I've 8 fingers and 2 thumbs...");
+~afr_chargurr("<p,neutral>Dat good! Give me dat many fingers of achey tree logs. Never mind thumbs!");
+~afr_chargurr("<p,neutral>How many toesies you gots?");
+~chatplayer("<p,neutral>I've 10 toes, last I counted.");
+~afr_chargurr("<p,neutral>Dat good! Bring me dat many euc'lyptus logs.");
+~chatplayer("<p,neutral>Right, let me get this straight: you want 8 achey tree logs and 10 eucalyptus logs?");
+~afr_chargurr("<p,neutral>Yes, yes! You very smart - good at counting! You go get dem right now, yes? You can find de treesies just outside de camp.");
+%afr_quest = ^afr_logs_wanted;
+~chatplayer("<p,neutral>I can think of nothing I'd rather do than collect dead trees for you.");
+~chatplayer("<p,neutral>I don't suppose you know how many spears and birds you'll want?");
+~afr_chargurr("<p,neutral>You not worry about dat now. Will need couple birds, maybe couple more spearses. We worry about dat when you gets de woods.");
+
+[label,afr_chargurr_logs]
+if (%afr_cooking_fire = 0) {
+    if (inv_total(inv, achey_tree_logs) < 8 | inv_total(inv, eucalyptus_logs) < 10) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    ~chatplayer("<p,neutral>I've brought the logs you need.");
+    ~afr_chargurr("<p,neutral>Thank you, human. You put dem right dere, on de fire pit, den come talk to me, okay?");
+    ~chatplayer("<p,neutral>Sure thing!");
+    return;
+}
+~afr_chargurr("<p,neutral>Good human! Dis wood make nice, big fire. Now you bring me spearses? I need big, long spears on which me cook chompies.");
+~chatplayer("<p,neutral>Yeah, so I'm a little confused by this. Aren't spits a little more suited to your purpose?");
+~afr_chargurr("<p,neutral>Bah! Spits too small for big fire like this. You go bring me spears!");
+@afr_chargurr_spits;
+
+[label,afr_chargurr_spits]
+if (~p_choice2("Get your own spears!", 1, "Fine, I'll get some spears for you.", 2) ! 2) {
+    @afr_chargurr_spits;
+}
+~chatplayer("<p,neutral>Fine, I'll get some spears for you. How many do you need?");
+~afr_chargurr("<p,neutral>Ummm...");
+~afr_chargurr("<p,neutral>Uhhh...");
+~afr_chargurr("<p,neutral>Errrrrr...");
+~chatplayer("<p,neutral>Look, I don't have all day. How about I just bring you 4 and you can see how you get on.");
+~afr_chargurr("<p,neutral>How many is dat again? Me forget wiv de big numbers.");
+~chatplayer("<p,neutral>Four, as in 1, 2, 3, 4. It's the number of, um, eyes you'd have if you had, uh, two more eyes.");
+~afr_chargurr("<p,neutral>Oh yeah, dat good number. Bring me 4 spears, den. Any kind.");
+%afr_quest = ^afr_spears_wanted;
+~chatplayer("<p,neutral>Okay, will do. Glad to have that sorted. Any idea how many chompies you'll want?");
+~afr_chargurr("<p,neutral>Ugh, too much thinky-thinky all at once, human! I only need couple chompies, me think. Ask later, when you have de spears.");
+
+[label,afr_chargurr_spears]
+if (%afr_cooking_fire_pit = 0) {
+    if (~afr_spear_count < 4) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    ~afr_chargurr("<p,neutral>You gots de spearses, human?");
+    ~chatplayer("<p,neutral>I've got the spears right here.");
+    ~afr_chargurr("<p,neutral>You not get de spearses back, human. Dat okay?");
+    if (~p_choice2_header("No, I'd like to keep hold of my spears after all.", 1, "Yes, I'd like to give 4 spears to Chargurr.", 2, "Are you sure you want to give Chargurr your spears?") ! 2) {
+        return;
+    }
+    ~afr_chargurr("<p,neutral>Thank you, human! Just put dem right up in big trees, over fire pit, den come right back.");
+    ~chatplayer("<p,neutral>No problem.");
+    return;
+}
+~afr_chargurr("<p,neutral>Now all I needs is chompy bird. You get those next for me, okay?");
+@afr_chargurr_birds;
+
+[label,afr_chargurr_birds]
+if (~p_choice2("Look, I'm really tired of fetching things for you.", 1, "But of course! I'll bring you some chompy birds.", 2) ! 2) {
+    @afr_chargurr_birds;
+}
+~chatplayer("<p,neutral>But of course! I'll bring you some chompy birds. How many do you need?");
+~afr_chargurr("<p,neutral>Uhhhhm...");
+~afr_chargurr("<p,neutral>Errrr...");
+~afr_chargurr("<p,neutral>Ummm...");
+~chatplayer("<p,neutral>...Yes?");
+~afr_chargurr("<p,neutral>Mmmmm..");
+~afr_chargurr("<p,neutral>How many eyes do you have if you *not* have extra eyes?");
+~chatplayer("<p,neutral>Two. I have two eyes.");
+~afr_chargurr("<p,neutral>Yeah, me think dat sounds like a good number. Me wants 2 chompies, den.");
+%afr_quest = ^afr_chompies_wanted;
+~chatplayer("<p,neutral>Okay, sure. Two chompy birds, coming right up.");
+
+[label,afr_chargurr_chompies]
+if (%afr_cooking_fire_pit < 2) {
+    if (inv_total(inv, raw_chompy) < 2) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    ~afr_chargurr("<p,neutral>You got de chompies for me?");
+    ~chatplayer("<p,neutral>Sure do! Shall I put 'em up for you?");
+    ~afr_chargurr("<p,neutral>Yes, please...den come talk to me again.");
+    ~chatplayer("<p,neutral>Why was I afraid you were going to say that?");
+    return;
+}
+~chatplayer("<p,neutral>Okay, I've fetched your logs, got your spears and brought you some raw chompies. I suppose you'll want something else, now?");
+~afr_chargurr("<p,neutral>Relax, human, you too tense! All you need do now is start de fire so I can cooks the birdies.");
+~chatplayer("<p,neutral>That's all?");
+~afr_chargurr("<p,neutral>Dat's all.");
+%afr_quest = ^afr_light_wanted;
+~chatplayer("<p,neutral>Alright, then. That I can do.");
+
+[label,afr_chargurr_lit]
+if (%afr_cooking_fire ! 2) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>The fire's all lit and ready to go.");
+~afr_chargurr("<p,neutral>Thank you very much, human. You more useful than you look!");
+~chatplayer("<p,neutral>Thanks, um, I think. Anything else you need?");
+~afr_chargurr("<p,neutral>No, me okay now, but maybe bossy human lady have more for you to do - she always complaining about something.");
+~chatplayer("<p,neutral>Somehow, that doesn't surprise me. I'll go speak to Balnea then.");
+%afr_quest = ^afr_cooking_done;
+~afr_chargurr("<p,neutral>Hey, human, you don't forget to come back when we open I give you good deal if you want meat - or give you shiny pretties if you has some meats to sell.");
+~chatplayer("<p,neutral>Thanks, I'll keep that in mind.");
+
+// Her npc before the quest is done is a multinpc with no name, so her box is named here.
+[proc,afr_chargurr](string $line)
+if (npc_finduid(npc_uid) = true) {
+    npc_facesquare(coord);
+}
+~chatnpc_specific("Chargurr", afr_ogress_chef_poker, $line);

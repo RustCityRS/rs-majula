@@ -1,0 +1,79 @@
+// The cooking fire (youtube H5bwrsnotqU @343-422; 2011 wiki, As a First Resort: 8 achey and 10
+// eucalyptus logs, 4 spears that are neither bone nor poisoned, 2 raw chompies, a tinderbox).
+[oplocu,afr_chompey_fire_multi]
+if (last_useitem = tinderbox) {
+    @afr_light_fire;
+}
+if ((last_useitem ! achey_tree_logs & last_useitem ! eucalyptus_logs)
+    | %afr_quest ! ^afr_logs_wanted | %afr_cooking_fire ! 0
+    | inv_total(inv, achey_tree_logs) < 8 | inv_total(inv, eucalyptus_logs) < 10) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, achey_tree_logs, 8);
+inv_del(inv, eucalyptus_logs, 10);
+%afr_cooking_fire = 1;
+
+[oploc1,afr_chompy_fire_unlit]
+if (inv_total(inv, tinderbox) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@afr_light_fire;
+
+[label,afr_light_fire]
+if (%afr_quest ! ^afr_light_wanted | %afr_cooking_fire ! 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You attempt to light the logs.");
+anim(human_createfire, 0);
+p_delay(3);
+anim(null, 0);
+%afr_cooking_fire = 2;
+%afr_cooking_fire_pit = 3;
+mes("The fire catches and the logs begin to burn.");
+// "500xp if you have the level" (2011 wiki, As a First Resort): the quest's Firemaking 51.
+if (stat(firemaking) >= 51) {
+    ~givexp(firemaking, 5000);
+}
+
+[oplocu,afr_chompey_cooking_multi]
+if (%afr_quest = ^afr_spears_wanted & %afr_cooking_fire_pit = 0 & ~afr_is_spear(last_useitem) = true
+    & ~afr_spear_count >= 4) {
+    def_int $left = 4;
+    $left = ~afr_take_spears(bronze_spear, $left);
+    $left = ~afr_take_spears(iron_spear, $left);
+    $left = ~afr_take_spears(steel_spear, $left);
+    $left = ~afr_take_spears(black_spear, $left);
+    $left = ~afr_take_spears(mithril_spear, $left);
+    $left = ~afr_take_spears(adamant_spear, $left);
+    $left = ~afr_take_spears(rune_spear, $left);
+    $left = ~afr_take_spears(dragon_spear, $left);
+    %afr_cooking_fire_pit = 1;
+    return;
+}
+if (%afr_quest = ^afr_chompies_wanted & %afr_cooking_fire_pit = 1 & last_useitem = raw_chompy
+    & inv_total(inv, raw_chompy) >= 2) {
+    inv_del(inv, raw_chompy, 2);
+    %afr_cooking_fire_pit = 2;
+    return;
+}
+~displaymessage(^dm_default);
+
+[proc,afr_is_spear](obj $obj)(boolean)
+if ($obj = bronze_spear | $obj = iron_spear | $obj = steel_spear | $obj = black_spear | $obj = mithril_spear | $obj = adamant_spear | $obj = rune_spear | $obj = dragon_spear) {
+    return(true);
+}
+return(false);
+
+[proc,afr_spear_count]()(int)
+return(calc(inv_total(inv, bronze_spear) + inv_total(inv, iron_spear) + inv_total(inv, steel_spear) + inv_total(inv, black_spear) + inv_total(inv, mithril_spear) + inv_total(inv, adamant_spear) + inv_total(inv, rune_spear) + inv_total(inv, dragon_spear)));
+
+// Takes up to `$left` of that spear and answers how many are still to take.
+[proc,afr_take_spears](obj $spear, int $left)(int)
+def_int $take = min($left, inv_total(inv, $spear));
+if ($take > 0) {
+    inv_del(inv, $spear, $take);
+}
+return(calc($left - $take));

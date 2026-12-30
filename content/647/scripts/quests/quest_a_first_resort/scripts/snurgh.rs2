@@ -1,0 +1,53 @@
+// Snurgh, the hotel's pillows. Dialogue: youtube H5bwrsnotqU (2009-02-09) @488-553.
+[opnpc1,afr_ogress_hotel]
+switch_int(%afr_quest) {
+    case ^afr_pillows : @afr_snurgh_pillows;
+    case ^afr_feathers_wanted : @afr_snurgh_feathers;
+    case ^afr_feathers_given : @afr_snurgh_steaks;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,afr_snurgh_pillows]
+~chatplayer("<p,neutral>I heard you may need a bit of help?");
+~chatnpc("<p,neutral>Dat Balnea-woman tell me to make comfsy pillows for little, softy human heads.");
+~chatnpc("<p,neutral>I try use good, raw meat - is softest thing I knows.");
+~chatplayer("<p,neutral>Um, doesn't that smell a bit in the morning?");
+~chatnpc("<p,neutral>Of course it smell in the morning! Me thought dat an extra bonus!");
+~chatplayer("<p,neutral>Riiiight. So, for those of us who don't like to start the morning with a faceful of rotting flesh, have you thought about making some pillows from, oh, say, FEATHERS? I know it's a radical idea.");
+~chatnpc("<p,neutral>Hmm, feathers - okay, maybe. Not attract so many flies.");
+~chatnpc("<p,neutral>Yes, feathers good - just might work! Good idea from such small, softy head, human.");
+~chatnpc("<p,neutral>So, you bring me some fluffsies, then, human?");
+@afr_snurgh_fluffsies;
+
+[label,afr_snurgh_fluffsies]
+if (~p_choice2("Sure, I'll bring you some feathers.", 1, "Can't you get them yourself?", 2) ! 1) {
+    @afr_snurgh_fluffsies;
+}
+~chatplayer("<p,neutral>Sure, I'll bring you some feathers.");
+~chatplayer("<p,neutral>I dread to ask this, but how many do you need?");
+~chatnpc("<p,neutral>I think me need big pile - maybe, uh, well...I needs...about same number of fluffsies as number of legs on creepy-crawly spider?");
+~chatplayer("<p,neutral>I knew a simple answer would be too much to ask. I'll bring you 8 and see how that suits. Does that work for you?");
+~chatnpc("<p,neutral>Yeah, but don't bring chompy fluffsies - dey too itchy-itchy. Need stripy fluffsies from waggy-tail birdy.");
+%afr_quest = ^afr_feathers_wanted;
+~chatplayer("<p,neutral>You want feathers from a tropical wagtail? Why can't you use any old feathers?");
+~chatnpc("<p,neutral>Why you still talking, not out getting de fluffsies, human? You making me want use YOU for pillow!");
+~chatplayer("<p,neutral>I see I'll be getting nowhere fast with this line of questioning.");
+
+[label,afr_snurgh_feathers]
+if (inv_total(inv, hunting_stripy_bird_feather) < 8) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc("<p,neutral>You gots de stripy fluffsies from de waggy-tail birdies?");
+~chatplayer("<p,neutral>As a matter of fact, I do.");
+~chatnpc("<p,neutral>Good, you gives me now.");
+inv_del(inv, hunting_stripy_bird_feather, 8);
+%afr_quest = ^afr_feathers_given;
+~chatnpc("<p,neutral>Thank you very much. I go make de pillows for de little softy human heads now!");
+~chatplayer("<p,neutral>Glad to help. Anything else you need?");
+~chatnpc("<p,neutral>No, not unless human want some leftover steak. It bit smelly, not so good for eating, but still soft an' comfsy if you no have any feathers.");
+~chatplayer("<p,neutral>I...think I'm alright, thanks. I should probably touch base with Balnea and let her know you're sorted.");
+
+[label,afr_snurgh_steaks]
+~chatnpc("<p,neutral>Does human want de leftover steaks? Dey a bit smelly, not so good for eating, but still soft an' comfsy for sleeping on. Still be okay for few more days, at least, me thinks.");
+~chatplayer("<p,neutral>I...think I'm alright, thanks. I should probably touch base with Balnea and let her know you're sorted.");
