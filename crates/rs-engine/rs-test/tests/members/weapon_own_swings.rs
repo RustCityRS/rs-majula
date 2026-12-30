@@ -51,6 +51,12 @@ fn fights(
             .flatten()
             .map(|name| obj(engine, name))
             .collect();
+        // Enough of what is shot or thrown: with one dart the second attack is a punch.
+        let counts: Vec<_> = held
+            .iter()
+            .map(|id| engine.cache.objs.get_by_id(*id).unwrap().stackable)
+            .map(|stackable| if stackable { 100 } else { 1 })
+            .collect();
         let player = engine.harness_player_mut(client.pid).unwrap();
         for stat in 0..player.stats.base_levels.len() {
             player.stats.base_levels[stat] = 99;
@@ -58,9 +64,8 @@ fn fights(
         }
         player.vars.set(MM_MAIN, VarValue::Int(MM_COMPLETE));
         for (slot, id) in held.iter().enumerate() {
-            let count = if slot == 0 { 1 } else { 100 };
             let backpack = player.invs.get_mut(&inv).expect("backpack");
-            backpack.set(slot as u16, *id, count);
+            backpack.set(slot as u16, *id, counts[slot]);
         }
         for (slot, id) in held.iter().enumerate() {
             client.if_button(2, BACKPACK, slot as u16, *id);
@@ -181,4 +186,50 @@ fn crossbows_fire_and_reload() {
             "human_unarmedblock",
         );
     }
+}
+
+/// Since April 2011 "all scimitars share" the dragon one's (wiki "Scimitar", rev 552522).
+#[test]
+fn a_metal_scimitar_swings_as_the_dragon_one() {
+    fights(
+        "adamant_scimitar",
+        None,
+        &[(1, "seq_15071"), (2, "seq_15071"), (3, "seq_15072")],
+        "seq_15074",
+    );
+}
+
+#[test]
+fn a_worn_barrows_axe_swings_as_the_whole_one() {
+    fights(
+        "barrows_dharok_weapon_25",
+        None,
+        &[(2, "seq_12003"), (3, "seq_12002")],
+        "seq_12004",
+    );
+}
+
+#[test]
+fn a_painted_whip_lashes() {
+    fights(
+        "barbassault_abyssal_whip_blue",
+        None,
+        &[(2, "seq_11968")],
+        "seq_11974",
+    );
+}
+
+#[test]
+fn a_dungeoneering_maul_pounds_with_its_own_swing() {
+    fights("rand_maul_7", None, &[(1, "seq_13055")], "seq_13054");
+}
+
+#[test]
+fn a_twice_poisoned_dart_is_thrown() {
+    fights(
+        "bronze_dart__p_5628",
+        None,
+        &[(1, "human_stake2")],
+        "human_unarmedblock",
+    );
 }
