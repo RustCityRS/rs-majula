@@ -15,15 +15,15 @@ use rs_util::Nid;
 /// `%npc_action_delay`.
 const NPC_ACTION_DELAY: u16 = 5;
 
-/// The ticks until npc `nid` has turned on the player and swung, the player standing still at
-/// (`x`, `z`), or none in `wait` ticks.
+/// The ticks until npc `nid` turned on the player, who stands still at (`x`, `z`), and until it swung;
+/// none for what did not happen in `wait` ticks.
 fn attacked_after(
     engine: &mut Engine,
     client: &mut HarnessClient,
     nid: Nid,
     (x, level, z): (u16, u8, u16),
     wait: u32,
-) -> Option<u32> {
+) -> (Option<u32>, Option<u32>) {
     // Away from it first: a fight counts as over 8 ticks after its last blow.
     engine.harness_telejump(client.pid, 3222, 0, 3218);
     for _ in 0..20 {
@@ -47,21 +47,27 @@ fn attacked_after(
         engine.get_npc(nid).unwrap().npc.vars.get(NPC_ACTION_DELAY).as_int()
     };
     let before = delay(engine);
+    let mut turned = None;
     for tick in 1..=wait {
         life::set(engine.harness_player_mut(client.pid).unwrap(), 990);
         engine.tick();
         client.packets();
         let target = engine.get_npc(nid).unwrap().npc.interaction.target;
         let mine = matches!(target, Some(InteractionTarget::Player { pid }) if pid == client.pid);
-        if mine && delay(engine) != before {
-            return Some(tick);
+        if mine {
+            turned = turned.or(Some(tick));
+            if delay(engine) != before {
+                return (turned, Some(tick));
+            }
         }
     }
-    None
+    (turned, None)
 }
 
 /// Stands on every open tile within three tiles of up to `most` npcs `name`, one after the other.
-/// Every tile within its hunt range of its south-west tile, in sight, must draw an attack.
+/// Every tile within its hunt range of its south-west tile, in sight, makes it turn on
+/// the player. It has to swing at one under it or straight beside it: to one at a corner or further off
+/// it must step first, and a rock or wall can stop it there.
 fn attacks_from_every_tile(name: &'static str, most: usize) {
     runner::on_loaded_engine(move |engine| {
         engine.harness_reset();
@@ -94,18 +100,23 @@ fn attacks_from_every_tile(name: &'static str, most: usize) {
                 world::calm(engine, c.x(), c.z(), 20);
                 engine.get_npc_mut(nid).unwrap().npc.hunt_range = hunt_range;
                 let under = (0..size as i16).contains(&dx) && (0..size as i16).contains(&dz);
-                let after = attacked_after(engine, &mut client, nid, (x, c.y(), z), 30);
+                let (turned, swung) = attacked_after(engine, &mut client, nid, (x, c.y(), z), 30);
                 seen[if under { 0 } else { far as usize }] += 1;
-                missed += u32::from(far <= range && after.is_none());
+                let edge = |d: i16| d == -1 || d == size as i16;
+                let along = |d: i16| (0..size as i16).contains(&d);
+                let beside = (edge(dx) && along(dz)) || (edge(dz) && along(dx));
+                missed += u32::from(
+                    far <= range && (turned.is_none() || ((under || beside) && swung.is_none())),
+                );
                 rows.push(format!(
-                    "{nid:?} {dx},{dz} distance {far}{}: {after:?}",
+                    "{nid:?} {dx},{dz} distance {far}{}: turned {turned:?} swung {swung:?}",
                     if under { " under" } else { "" }
                 ));
             }
         }
         assert!(seen[0] > 0 && seen[1] > 0 && seen[2] > 0, "{name}: tiles tried {seen:?}");
         let rows = rows.join(" || ");
-        assert_eq!(missed, 0, "{name}, range {range}: tiles in range without an attack; {rows}");
+        assert_eq!(missed, 0, "{name}, range {range}: tiles in range that failed; {rows}");
     });
 }
 
@@ -138,6 +149,6 @@ fn a_pollnivneach_spectre_does_not_attack_first() {
         let mut client = engine.harness_login_returning("standsstill").expect("login");
         let (x, z) = world::beside(c.y(), c.x(), c.z()).expect("an open tile");
         let after = attacked_after(engine, &mut client, nid, (x, c.y(), z), 30);
-        assert_eq!(after, None, "it attacks first");
+        assert_eq!(after, (None, None), "it attacks first");
     });
 }
