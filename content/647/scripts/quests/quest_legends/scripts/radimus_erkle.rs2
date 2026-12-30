@@ -1,7 +1,13 @@
 // A lot of this dialogue has changed recently in OSRS.
 // RSC, older OSRS videos, and RS3 dialogue has been referenced instead.
 
-[opnpc1,radimus_erkle]
+// The map spawns the two multinpcs; the engine runs the spawned type's script.
+[opnpc1,radimus_erkle_multi_1] @talk_radimus_erkle;
+[opnpc1,radimus_erkle_multi_2] @talk_radimus_erkle;
+[opnpcu,radimus_erkle_multi_1] @use_on_radimus_erkle;
+[opnpcu,radimus_erkle_multi_2] @use_on_radimus_erkle;
+
+[label,talk_radimus_erkle]
 if(inzone(0_42_52_34_45, 0_42_52_45_56, npc_coord) = true) {
     if(%legendsquest < ^legends_returned_to_radimus) {
         ~chatnpc("<p,neutral>Hello there. Meet me in the outside building to the right and I'll have a chat with you about the Legends Guild.");
@@ -41,7 +47,7 @@ if (%legendsquest = ^legends_got_gilded_totem & inv_total(inv, thtotempolegift) 
 } 
 @radimus_postquest;
 
-[opnpcu,radimus_erkle]
+[label,use_on_radimus_erkle]
 if(%legendsquest >= ^legends_returned_to_radimus) { // RS3
     ~chatnpc("<p,neutral>Sorry old bean, but I don't really need that!");
     return;
