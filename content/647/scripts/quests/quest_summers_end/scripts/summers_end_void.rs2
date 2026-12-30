@@ -1,0 +1,107 @@
+// Summer's End, part 1: "Devoid of Light", the elders' scene in the void, an instance of the
+// player's own (freed when they leave; a logout returns them to the farm). Lines: runescape.wiki
+// transcript oldid 10803852 (2014), paged as its later version pages them. A scene broken off
+// is taken up again by talking to any of the spirits.
+
+[label,sum2_void_enter]
+region_create(1, 8, 8);
+def_int $a = 0;
+def_int $b = 0;
+while ($a < 8) {
+    $b = 0;
+    while ($b < 8) {
+        region_set(0, $a, $b, movecoord(^sum2_void_source, calc($a * 8), 0, calc($b * 8)), 0);
+        $b = calc($b + 1);
+    }
+    $a = calc($a + 1);
+}
+region_setexitcoord(^sum2_real_farm);
+p_telejump(region_getcoord(0, 40, 40));
+// STAND-IN: where the spirits stand is unsourced.
+npc_add(region_getcoord(0, 38, 43), sum2_ghost_erik_bonde_bright, ^sum2_void_spirit_ticks);
+npc_add(region_getcoord(0, 40, 43), sum2_ghost_meranek_thanatos_bright, ^sum2_void_spirit_ticks);
+npc_add(region_getcoord(0, 42, 43), sum2_ghost_jallek_lenkin_bright, ^sum2_void_spirit_ticks);
+npc_add(region_getcoord(0, 42, 40), sum2_ghost_summer_bonde4_bright, ^sum2_void_spirit_ticks);
+%sum2_server = setbit(%sum2_server, ^sum2_bit_void_seen);
+p_delay(1);
+~fade_in_and_close;
+p_delay(2);
+@sum2_elders_talk;
+
+[opnpc1,sum2_ghost_erik_bonde_bright]
+@sum2_elders_talk;
+
+[opnpc1,sum2_ghost_meranek_thanatos_bright]
+@sum2_elders_talk;
+
+[opnpc1,sum2_ghost_jallek_lenkin_bright]
+@sum2_elders_talk;
+
+[opnpc1,sum2_ghost_summer_bonde4_bright]
+@sum2_elders_talk;
+
+[label,sum2_elders_talk]
+if (%sum2_quest ! ^sum2_started) {
+    return;
+}
+~chatplayer("<p,neutral>What's this? What's going on here?");
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>Woo wooo wooo.");
+    return;
+}
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>Thank you for coming, <displayname>. We understand that it must be awkward for you to come back after what we said last time.");
+~chatplayer("<p,neutral>Come back? Is this the farm? What happened?");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Oh, no, we're some place else now. It's hard to explain but Jallek should be able to shed some light on the situation.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>Actually, I think we should explain it from the beginning.");
+~chatplayer("<p,neutral>Please do, this is all very confusing. As far as I've understood, I shouldn't even be here.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Nobody should, <displayname>, but fate has been rather cruel to us all.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>It all started around four hundred years ago, when we moved here from Varrock to set up a farm of our own. I'm sure Summer has already told you what happened then.");
+~chatplayer("<p,neutral>Yes, she told me that first her mother died and then the rest of you were murdered.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Yes, my beloved Jennica died from spider poisoning about a year before the attack. What happened to her soul, we do not know. We can only hope she did not become a victim of the Beast's. Then the rest of us, except for");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Gargon, were murdered.");
+~chatplayer("<p,neutral>Who is Gargon?");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>He worked alongside Meranek and Jallek, but was away on an errand at the time of the attack. I can only assume he is long since dead by now.");
+~chatplayer("<p,neutral>Oh, okay. Sorry for interrupting you, please go on.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>As we died, we did not get to move on as people normally do. Instead, we were trapped in this realm. Every day since then, the Beast has been slowly draining energy from our souls. The pain is constant and horrible, but, sad");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>to say, we have almost become used to it now. But the first few weeks... we could do nothing but scream from agony.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>We don't exactly know what the Beast is, but it's been here for a lot longer than we have. As Erik mentioned, it feeds directly on souls which fuels the dark energies that keeps it...alive, I suppose. We suspect that before we");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>arrived, it outright devoured every soul it came across. The veil between our worlds was still strong then...but that has started to change.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>Not soon after our arrival, we could feel the veil separating the Beast's realm from yours growing weaker and weaker. It's as if the Beast is trying to claw its way through.");
+~chatplayer("<p,neutral>But then there is even more reason to stop it! If it gets through, it will have all the people of RuneScape to feed upon!");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>Yes, we also thought of this...and it would no longer be in need of us...");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>Over the centuries, it seems to have made quite a bit of progress...but that is nothing compared to what has happened since Summer brought you over to try to help us.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>It has broken free, <displayname>, and it's more powerful than ever.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>I assume you felt the ground shake?");
+~chatplayer("<p,neutral>Yes, there was a short earthquake right before Summer appeared at the Wilderness Wall again. What happened?");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>It is breaking through the veil. With its new powers, it has started crashing through the realms. That actually explains where we are right now.");
+~chatplayer("<p,neutral>What do you mean?");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>This void...we're actually inside the veil that separates our two realms. It has grown so weak that even we can enter it.");
+~chatplayer("<p,neutral>You're saying that we're in the Abyss? I don't remember it being this...this bright.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>No, this is not the Abyss. The Beast is not so patient that it's trying to find an actual path to our world - it is creating its own. The Abyss is all around us, but the Beast is crashing its way straight through it, pushing everything");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>aside - leaving nothing but this void.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>As you probably understand, we must act now. It doesn't matter how powerful it is, we must stop it.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>And...as you've dealt with it before and...and because you are partly responsible for how quickly this is all evolving, we were hoping that you would be willing to try to set things straight again.");
+~chatplayer("<p,neutral>You can't blame me for this! Just asking me to help would've been perfectly fine.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>I...I apologise.");
+~chatplayer("<p,neutral>So, what is it we must do? How can we defeat this thing?");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>As we mentioned last time we saw you, we have tried before, and failed. But we were hoping that, with your help, this time we might succeed.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>There is a cave just north of the farm - the first thing we need to do is lure it in there.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>Once inside, we can go along with our old plan on how to defeat it, but we will give you further instructions once we've got it where we want it.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>We were thinking that maybe you could lure it like you did before? By gaining its attention with newly summoned souls.");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>However, you should know that if there's anything the Beast is familiar with, it's souls. I doubt it'll be possible to do it exactly the same way as last time. You need to find a new type of soul to lure it with. Not just a new shape,");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>but the spirit itself must be of a completely different type, and not one of the three you last used. Aside from being marked by a symbol, the discs north of the farm are also colour coded - this might give you some useful");
+~chatnpc_specific("Jallek Lenkin", sum2_ghost_jallek_lenkin_bright, "<p,neutral>information as to what kind of soul you must use. Once you have the Beast in tow, enter the cave before it manages to claim the spirit.");
+~chatplayer("<p,neutral>Alright, I should be able to do that.");
+~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Thank you, <displayname>. May Saradomin be with you.");
+if (~p_choice2("I'm sure he will be.", 1, "Oh no, I'm not putting my faith in him.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'm sure he will be.");
+    %sum2_server = setbit(%sum2_server, ^sum2_bit_saradomin);
+} else {
+    ~chatplayer("<p,neutral>Oh no, I'm not putting my faith in him.");
+    ~chatnpc_specific("Erik Bonde", sum2_ghost_erik_bonde_bright, "<p,neutral>Well, then may whoever you choose to follow be with you. Regardless of who it is, you will need it.");
+}
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos_bright, "<p,neutral>Now get that cave open and lure the Beast inside.");
+~chatplayer("<p,neutral>Will do.");
+%sum2_quest = ^sum2_elders_heard;
+// The farm is in the Wilderness, whose overlay shares the fade's slot: no fade on the way out.
+p_telejump(^sum2_real_farm);

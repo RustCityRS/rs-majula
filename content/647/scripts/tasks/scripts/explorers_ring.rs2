@@ -19,6 +19,10 @@
 
 // Worn, the ops are the obj's params 528 to 530, the last the ring's first.
 [if_button2,wornitems:ring]
+// Jennica's ring (Summer's End, quest_summers_end).
+if (p_finduid(uid) = true & inv_getobj(worn, ^ring_slot) = sum1_jennicas_ring) {
+    @sum2_ring_operate;
+}
 if (p_finduid(uid) = true & inv_getobj(worn, ^ring_slot) = atlum_ring_hard) {
     @explorers_ring_cabbage;
 }

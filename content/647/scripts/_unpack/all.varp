@@ -5059,6 +5059,9 @@ scope=perm
 
 // 1272
 [sum1_var2]
+// sum1_farm_portal_visible: the client draws the farm portal from it, and it is kept.
+transmit=yes
+scope=perm
 
 // 1273
 [varplayer_1273]
@@ -5175,6 +5178,7 @@ transmit=yes
 // 1306
 [sum2_var1]
 transmit=yes
+scope=perm
 
 // 1307
 [varplayer_1307]
@@ -7582,7 +7586,10 @@ transmit=yes
 [varplayer_2028]
 
 // 2029
-[varplayer_2029]
+[sum2_server]
+// Summer's End: what the journal needs beside sum2_quest, bits ^sum2_bit_* (our own, server only).
+type=int
+scope=perm
 
 // 2030
 [warguild_tokens2]

@@ -1,0 +1,83 @@
+// Summer's End, part 1: Summer at the Wilderness wall (from [opnpc1] in
+// spirit_summer_1_start.rs2), Jennica's ring and the ring's travel between the farm portals.
+// Lines: runescape.wiki transcript oldid 10803852 (2014); the no-amulet, missing-ring,
+// refusal reply, return and rubble lines are from its later version.
+
+[label,sum2_summer_wall]
+if (%sum2_quest >= ^sum2_complete) {
+    // No source found: after the quest. No text is shown.
+    return;
+}
+if (%sum2_quest = ^sum2_not_started) {
+    if (stat_base(animallore) < ^sum2_req_summoning | stat_base(woodcutting) < ^sum2_req_woodcutting | stat_base(hunter) < ^sum2_req_hunter | stat_base(mining) < ^sum2_req_mining | stat_base(firemaking) < ^sum2_req_firemaking | stat_base(prayer) < ^sum2_req_prayer) {
+        // No source found: what a player without the requirements sees. No text is shown.
+        return;
+    }
+}
+// STAND-IN: the chathead expressions of this quest are unsourced, neutral is the plain one.
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    if (%sum2_quest = ^sum2_not_started) {
+        ~chatplayer("<p,neutral>Summer, what are you doing here? What happe-");
+    }
+    ~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral>Woo wooo wooo!");
+    return;
+}
+if (%sum2_quest > ^sum2_not_started) {
+    ~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral>Please, <displayname>, come back. We need your help.");
+    if (~p_choice2("Okay, I'll come.", 1, "I need to get some things first.", 2) = 2) {
+        ~chatplayer("<p,neutral>I need to get some things first.");
+        return;
+    }
+    p_telejump(^sum2_real_farm);
+    return;
+}
+~chatplayer("<p,neutral>Summer, what are you doing here? What happe-");
+~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral><displayname>, I don't have time now! You must come with me right away!");
+~chatplayer("<p,neutral>Wait, what has happened? Why did the ground shake?");
+if (inv_total(inv, sum1_jennicas_ring) = 0 & inv_total(worn, sum1_jennicas_ring) = 0) {
+    ~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral>Oh no, you will need mother's ring. Please, go get it and hurry back here.");
+    ~chatplayer("<p,neutral>Okay, I'll go get it.");
+    return;
+}
+~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral>Not here. Please, come with me!");
+if (~p_choice2("Okay, I will come.", 1, "No, I will just make things worse.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, I will just make things worse.");
+    ~chatnpc_specific("Summer Bonde", sum2_ghost_summer_bonde4_bright, "<p,neutral>Please, <displayname>! You must help us! The elders also need you.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, I will come.");
+%sum2_quest = ^sum2_started;
+// The real farm's portal is drawn from here on.
+%sum1_farm_portal_visible = 1;
+p_telejump(^sum2_real_farm);
+
+// ── Jennica's ring ──────────────────────────────────────────────────────────
+// Its multi shows the ringed rubble (child 1) by sum1_rewards; both children search alike.
+[oploc1,sum1_rubble_multi]
+if (inv_total(inv, sum1_jennicas_ring) > 0 | inv_total(worn, sum1_jennicas_ring) > 0 | inv_total(bank, sum1_jennicas_ring) > 0) {
+    ~mesbox("There's nothing here.");
+    return;
+}
+// No source found: the rubble before Spirit of Summer, or with a full backpack. No text is shown.
+if (%sum1_quest < ^sum1_complete | inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, sum1_jennicas_ring, 1);
+~objbox(sum1_jennicas_ring, "You search through the rubble and find Jennica's ring.", 250, 0, 0);
+
+// Worn "Operate" (from [if_button2,wornitems:ring], explorers_ring.rs2): through the farm's portal.
+// No source found: Operate anywhere else. Nothing happens.
+[label,sum2_ring_operate]
+if (%sum1_farm_portal_visible = 1 & distance(coord, ^sum2_real_portal) <= ^sum2_portal_reach) {
+    if (%sum2_quest = ^sum2_started) {
+        @sum2_void_enter;
+    }
+    p_telejump(^sum2_spirit_farm);
+    // As into the spirit village: the overlay goes up after wilderness_exit has run.
+    queue(sum1_open_spirit_overlay, 2, 0);
+    return;
+}
+if (distance(coord, ^sum2_spirit_portal) <= ^sum2_portal_reach) {
+    if_openoverlay(sum1_spirit_overlay_fade_out);
+    p_telejump(^sum2_real_farm);
+}

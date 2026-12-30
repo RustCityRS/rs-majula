@@ -6,8 +6,8 @@
 // The multinpc's trigger is its own type's (as Pikkupstix, npc_6988).
 [opnpc1,sum1_ghost_summer_outside_wilderness_multi]
 if (%sum1_quest >= ^sum1_complete) {
-    // No source found: after the quest. No text is shown.
-    return;
+    // After Spirit of Summer she asks for help again: Summer's End (quest_summers_end).
+    @sum2_summer_wall;
 }
 if (%sum1_quest = ^sum1_not_started) {
     // Cache 786 struct_651: The Restless Ghost, 19 Summoning, 26 Farming, 35 Prayer, 40 Construction.

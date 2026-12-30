@@ -1,0 +1,71 @@
+// Summer's End: the journal. Text: runescape.wiki transcript of the journal as it is now (its
+// latest version, typos and all; "Gielinor" included): no 2011 frame of this journal was found.
+// Past entries struck, the current one blue with names in red.
+
+[label,questlist_summers_end]
+def_int $stage = %sum2_quest;
+def_string $text;
+if ($stage = ^sum2_not_started) {
+    $text = "@dbl@I can start this quest by talking to @red@Summer@dbl@, next to the @red@Wilderness wall@dbl@ north of Varrock.";
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "@str@I found Summer again by the Wilderness wall. She looked scared and insisted that I come back to the Beast's realm with her.";
+if ($stage = ^sum2_started) {
+    if (testbit(%sum2_server, ^sum2_bit_void_seen) = ^true) {
+        $text = "<$text>|@dbl@@red@Summer@dbl@ brought me to the @red@portal at the farm@dbl@, which took me into some kind of void where the @red@three elders@dbl@ were waiting. I should listen to what they have to say.";
+    }
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@Summer brought me to the portal at the farm and we ended up in a horribly bright place where the three elders were waiting for us. They explained that the Spirit Beast has broken free from the prison they set up last time I went there and it is now stronger than ever. Over the centuries, it has been attempting to break through into Gielinor and, with its new powers, it is now closer than ever to achieving this, so they asked me if I could help defeating it.";
+if ($stage = ^sum2_elders_heard) {
+    $text = "<$text>|@dbl@The spirits have previously tried to defeat the Beast, but failed. We will now try again, but first I have to @red@lure it into the cave north of the farm@dbl@. The elders suggest that I lure it the same way as I did before - using a @red@familiar@dbl@ - but it has to be a @red@familiar of a completely new kind@dbl@ and not one of the three categories I used before.";
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@The elders wanted me to lure the Beast into the cave north of the farm, but the entrance had collapsed. I used my Mining skills to collapse the cave in the real world, which opened it up in the Beast's realm. I then used a familiar to lure the Beast in there.";
+if ($stage = ^sum2_beast_lured) {
+    if (testbit(%sum2_server, ^sum2_bit_meranek_told) = ^true) {
+        $text = "<$text>|@dbl@Now that the Beast is in place, we can start fighting it according to the elders' plan. @red@Meranek@dbl@ told me that the Beast has a weakness in its chest and I must help @red@exposing the weakness@dbl@. I will do so by gathering @red@cursed logs from the roots growing in the cave@dbl@ and create @red@large fires in the already existing fire pits@dbl@. The cursed logs burn with a supernatural intensity, which the Beast hopefully will mistake for a soul. As it tries to devour the soul, it will get burned and @red@Meranek@dbl@ will have a chance to strike at it. The Beast will now be trying to attack me, so I must be prepared to @red@avoid its attacks@dbl@ by @red@looking at, as well as listening to,@dbl@ what it does.";
+    } else {
+        $text = "<$text>|@dbl@Now that the Beast is in place, we can start fighting it according to the elders' plan. They told me they would explain what to do once the Beast was in place, so I should go into the @red@cave@dbl@ and @red@talk to the elders@dbl@.";
+    }
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@Once inside the cave, I cut logs from the cursed will roots growing from the walls. I used the logs to create big pyres which burned with a supernatural intensity and fooled the Beast into thinking they were souls. When it came up to devour the souls, it recoiled in surprise and Meranek got a chance to strike at its chest. After a few blows, he managed to break through the shield protecting its chest and the Beast fled into the next chamber.";
+if ($stage = ^sum2_pyres_done) {
+    if (testbit(%sum2_server, ^sum2_bit_jallek_told) = ^true) {
+        $text = "<$text>|@dbl@After @red@Meranek@dbl@ shattered the Beast's breast plate, it fled into the second chamber of the cave. I went in there and @red@Jallek@dbl@ explained to me that we must now use a spell to weaken the Beast. I must wait for the @red@dark core@dbl@ to escape from the hole. in the Beast's chest and then @red@dig holes in the soft soil@dbl@ around the cave and use my Hunter skills to @red@lure the dark core into the holes@dbl@. It will be attracted to me, so I can use myself as bait. When the Beast bends over to get the dark core out of the hole, @red@Jallek@dbl@ will have a chance to cast his spell at the Beast's head.";
+    } else {
+        $text = "<$text>|@dbl@After @red@Meranek@dbl@ shattered the Beast's breast plate, it fled into the second chamber of the cave. I should follow it and I'm sure the @red@elders@dbl@ will explain to me what to do next.";
+    }
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@I followed the Beast into the second chamber and Jallek explained to me that all the soul fragments the Beast devours and draws energy from has formed into a separate creature within the Beast's chest. It was now free to escape and I used my Hunter skills to trap it in holes I had dug in the soft soil. When the Beast tried to get it back out, Jallek cast a weakening spell at its head. After a couple of hits, the Beast fled into the last chamber of the cave.";
+if ($stage = ^sum2_core_done) {
+    if (testbit(%sum2_server, ^sum2_bit_graves_told) = ^true) {
+        $text = "<$text>|@dbl@I followed the Beast into the third chamber of the cave, where the elders and Summer were buried four hundred years ago. Now that the Beast is weakened, we can use @red@holy power@dbl@ to defeat it for good. The @red@three elders@dbl@ will jump between their @red@graves@dbl@ and I must infuse them with holy power by @red@blessing their gravestones@dbl@ by the graves they are currently in. Doing so will allow them to strike at the Beast. However, this must be @red@timed to the Beast's own attacks@dbl@, so that when the Beast is charging up an attack of a particular type - which I can tell apart by @red@colour and shape@dbl@ - I must bless the grave which holds the @red@elder of that same type@dbl@. This will cause a backlash of energy and harm the Beast. To defeat it, the @red@elders must strike once each@dbl@.";
+    } else {
+        $text = "<$text>|@dbl@I should follow the Beast into the @red@third chamber of the cave@dbl@ and I'm sure the @red@elders@dbl@ will explain to me what to do next.";
+    }
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@The last chamber of the cave held Summer's, Jennica's, and the three elders' graves. The three elders projected themselves into the graves and I blessed them with holy power to cause a backlash of energy at the Beast when it was charging its own powers. After each of the three spirits had damaged the Beast, it was finally destroyed!";
+if ($stage = ^sum2_graves_done) {
+    if (testbit(%sum2_server, ^sum2_bit_thanked_inside) = ^true) {
+        $text = "<$text>|@str@I talked to the elders and they asked me to come outside and talk to them there. They had some something they wanted to give me.";
+        $text = "<$text>|@dbl@I should go and talk to the @red@three elders outside of the cave@dbl@.";
+    } else {
+        $text = "<$text>|@dbl@Now that the Beast is destroyed, I should talk to the @red@three elders inside the cave@dbl@.";
+    }
+    ~quest_journal("Summer's End", $text);
+    return;
+}
+$text = "<$text>|@str@I talked to the elders and they asked me to come outside and talk to them there. They had some something they wanted to give me.";
+$text = "<$text>|@str@I talked to the elders and Summer outside of the cave and they were very thankful for everything I d done for them - they are finally free from the Beast's torment! They sealed off the cave entrance. Summer gave a proper blessing to Jennica's ring, and Meranek gave me his shield. Then they were finally allowed to die as they should've done a long time ago.";
+$text = "<$text>|@red@QUEST COMPLETE!";
+~quest_journal("Summer's End", $text);
