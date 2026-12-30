@@ -15,6 +15,8 @@ use rs_db::{Db, DbConfig, LoginDevice, require_secret};
 #[cfg(since_647)]
 use rs_db::{Passwords, WorldEndpoint};
 #[cfg(since_647)]
+use rs_engine::prepare_schema;
+#[cfg(since_647)]
 use rs_engine::social::lobby_world;
 use rs_engine::watch::QUEUE;
 use rs_engine::{
@@ -22,8 +24,6 @@ use rs_engine::{
     LoginRequest, MAX_PLAYING_PER_IP, TickResult, TickStats, db_client_task, ether_client_task,
     init_collision, replay_task, with_engine,
 };
-#[cfg(since_647)]
-use rs_engine::prepare_schema;
 #[cfg(before_647)]
 use rs_lobby as _;
 #[cfg(since_647)]
