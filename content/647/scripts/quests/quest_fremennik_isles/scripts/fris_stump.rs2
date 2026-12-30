@@ -27,7 +27,7 @@ if ($product = null | $count < 1) {
 }
 weakqueue*(fris_split_log, 5)($count);
 
-[weakqueue,fris_split_log](int $count)
+[queue,fris_split_log](int $count)
 if (inv_total(inv, arctic_pine_log) < 1) {
     mes("You have run out of an Arctic Pine Log");
     return;
