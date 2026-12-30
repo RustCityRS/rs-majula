@@ -145,7 +145,7 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let want = id(engine, "npc", npc);
-    let (nid, level, x, z) = engine
+    let (nid, level, x, z, size) = engine
         .npc_list
         .npcs
         .iter()
@@ -153,11 +153,13 @@ fn talk(
         .filter(|n| n.npc.uid.id() == want)
         .map(|n| {
             let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.y(), c.x(), c.z())
+            (n.npc.uid.nid(), c.y(), c.x(), c.z(), n.npc.pathing.size)
         })
-        .min_by_key(|&(_, _, x, z)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
+        .min_by_key(|&(_, _, x, z, _)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    tele(engine, client, level, free_beside(level, x, z));
+    // The footprint's east edge: the court clerk is two tiles wide.
+    let east = x + u16::from(size) - 1;
+    tele(engine, client, level, free_beside(level, east, z));
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
@@ -165,7 +167,12 @@ fn talk(
 }
 
 /// Asks a servant `questions`; their menu comes back after each answer.
-fn ask(engine: &mut Engine, client: &mut HarnessClient, npc: &str, questions: &[&str]) -> Conversation {
+fn ask(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    npc: &str,
+    questions: &[&str],
+) -> Conversation {
     let want = id(engine, "npc", npc);
     let (nid, level, x, z) = engine
         .npc_list
@@ -238,6 +245,8 @@ const WINDOW_AT: (u16, u16) = (2748, 3577);
 const OUTSIDE: (u16, u16) = (2748, 3577);
 const INSIDE: (u16, u16) = (2747, 3577);
 const BOOKCASE: (u16, u16) = (2742, 3580);
+/// West of the bookcase: the wall runs along its east side.
+const BOOKCASE_FRONT: (u16, u16) = (2741, 3580);
 const DOOR: (u16, u16) = (2740, 3572);
 const SCRAP: (u16, u16) = (2740, 3579);
 const ADDRESS: (u16, u16) = (2739, 3581);
@@ -275,7 +284,10 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
         says(&t, &["You can't open the door, it's locked tight."]);
 
         let t = talk(engine, &mut client, "murderguard", &[]);
-        says(&t, &["I'm sure you'll manage to find a way into the house."]);
+        says(
+            &t,
+            &["I'm sure you'll manage to find a way into the house."],
+        );
         assert_eq!(stage(engine, &client), 10);
         let t = talk(engine, &mut client, "gossipy_man", &["Tell him."]);
         says(&t, &["search for clues about where they had gone"]);
@@ -285,10 +297,18 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
         let t = use_loc(engine, &mut client, 2, 0, WINDOW_AT, "murderwindow");
         tells(&t, "A slightly broken window. Could be easily shattered.");
         use_loc(engine, &mut client, 3, 0, WINDOW_AT, "murderwindow");
-        assert_eq!(coord(engine, &client), (INSIDE.0, 0, INSIDE.1), "climbed in");
+        assert_eq!(
+            coord(engine, &client),
+            (INSIDE.0, 0, INSIDE.1),
+            "climbed in"
+        );
         assert_eq!((var(engine, &client, "kr_varp1") >> WINDOW) & 3, 1);
         use_loc(engine, &mut client, 3, 0, WINDOW_AT, "murderwindow");
-        assert_eq!(coord(engine, &client), (OUTSIDE.0, 0, OUTSIDE.1), "climbed out");
+        assert_eq!(
+            coord(engine, &client),
+            (OUTSIDE.0, 0, OUTSIDE.1),
+            "climbed out"
+        );
 
         take(engine, &mut client, 0, SCRAP, "kr_clue_note");
         assert_eq!(held(engine, &client, "kr_clue_note"), 1);
@@ -296,7 +316,7 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
         tells(&t, "You already have that note.");
         take(engine, &mut client, 1, ADDRESS, "kr_clue_form");
         assert_eq!(held(engine, &client, "kr_clue_form"), 1);
-        tele(engine, &mut client, 1, free_beside(1, BOOKCASE.0, BOOKCASE.1));
+        tele(engine, &mut client, 1, BOOKCASE_FRONT);
         let t = use_loc(engine, &mut client, 1, 1, BOOKCASE, "kr_sin_bookcase2c");
         says(&t, &["You find a piece of Black Knight armour"]);
         assert_eq!(held(engine, &client, "kr_clue_armour"), 1);
@@ -313,7 +333,7 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
         assert_eq!(bit(engine, &client, FORM), 0);
         take(engine, &mut client, 0, SCRAP, "kr_clue_note");
         take(engine, &mut client, 1, ADDRESS, "kr_clue_form");
-        tele(engine, &mut client, 1, free_beside(1, BOOKCASE.0, BOOKCASE.1));
+        tele(engine, &mut client, 1, BOOKCASE_FRONT);
         use_loc(engine, &mut client, 1, 1, BOOKCASE, "kr_sin_bookcase2c");
 
         let t = talk(
@@ -331,7 +351,10 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
             "murderguard",
             &["I have proof of foul play."],
         );
-        says(&t, &["we know they had intentions to do harm to King Arthur"]);
+        says(
+            &t,
+            &["we know they had intentions to do harm to King Arthur"],
+        );
         assert_eq!(bit(engine, &client, ARMOUR), 1);
         assert_eq!(stage(engine, &client), 10);
         let t = talk(
@@ -352,7 +375,10 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
         assert_eq!(stage(engine, &client), 15);
 
         let t = talk(engine, &mut client, "murderguard", &[]);
-        says(&t, &["Find out all you can about the Sinclair family history."]);
+        says(
+            &t,
+            &["Find out all you can about the Sinclair family history."],
+        );
         no_errors(engine);
     });
 }
@@ -367,11 +393,27 @@ const ALL: [&str; 5] = [NIGHT, LAST_SAW, DAGGER, THREAD, POISON];
 /// The servants, their `kr_varp2` proof bit and a line only they say.
 const SERVANTS: [(&str, i32, &str); 6] = [
     ("stanford_the_gardener", 11, "I worked out here 'til late."),
-    ("pierre_the_family_dog_handler", 7, "I fed the dog and went to the inn in town."),
-    ("hobbes_the_butler", 8, "I was tidying the bedrooms most of the afternoon"),
-    ("louisa_the_cook", 9, "I told Carol to buy some for the drains."),
+    (
+        "pierre_the_family_dog_handler",
+        7,
+        "I fed the dog and went to the inn in town.",
+    ),
+    (
+        "hobbes_the_butler",
+        8,
+        "I was tidying the bedrooms most of the afternoon",
+    ),
+    (
+        "louisa_the_cook",
+        9,
+        "I told Carol to buy some for the drains.",
+    ),
     ("mary_the_maid", 10, "I was cleaning the library."),
-    ("donovan_the_family_handyman", 6, "I'm a very heavy sleeper."),
+    (
+        "donovan_the_family_handyman",
+        6,
+        "I'm a very heavy sleeper.",
+    ),
 ];
 
 #[test]
@@ -387,7 +429,11 @@ fn kings_ransom_anna_s_deal_and_the_servants_testimony() {
             engine,
             &mut client,
             "gossipy_man",
-            &["Tell me about the family.", "Tell me about Anna Sinclair.", "Never mind."],
+            &[
+                "Tell me about the family.",
+                "Tell me about Anna Sinclair.",
+                "Never mind.",
+            ],
         );
         says(
             &t,
@@ -398,18 +444,37 @@ fn kings_ransom_anna_s_deal_and_the_servants_testimony() {
             ],
         );
         assert_eq!(stage(engine, &client), 20);
-        let t = talk(engine, &mut client, "gossipy_man", &["Tell me where", "Never mind."]);
-        says(&t, &["Could I ask you about the Sinclair family again?", "At the Seers' Village courthouse."]);
+        let t = talk(
+            engine,
+            &mut client,
+            "gossipy_man",
+            &["Tell me where", "Never mind."],
+        );
+        says(
+            &t,
+            &[
+                "Could I ask you about the Sinclair family again?",
+                "At the Seers' Village courthouse.",
+            ],
+        );
         let t = talk(engine, &mut client, "murderguard", &[]);
         says(&t, &["At the Seers' Village courthouse."]);
         let t = talk(engine, &mut client, "csi_court_clerk", &[]);
         says(&t, &["It means she won't be demanding things from me."]);
 
-        let t = talk(engine, &mut client, "kr_multi_murderer", &["No, thank you."]);
+        let t = talk(
+            engine,
+            &mut client,
+            "kr_multi_murderer",
+            &["No, thank you."],
+        );
         says(&t, &["I need a defence lawyer."]);
         assert_eq!(stage(engine, &client), 20);
         let t = talk(engine, &mut client, "kr_multi_murderer", &["Okay, I guess"]);
-        says(&t, &["She hands you a thread.", "You can use it as evidence."]);
+        says(
+            &t,
+            &["She hands you a thread.", "You can use it as evidence."],
+        );
         assert_eq!(stage(engine, &client), 25);
         assert_eq!(held(engine, &client, "murderthreadg"), 1);
         assert_eq!(bit(engine, &client, 31), 1);
@@ -540,7 +605,10 @@ fn kings_ransom_trial_can_be_lost_left_and_retried() {
         says(&t, &["I think I'll gather more evidence, first."]);
 
         let t = stairs(engine, &mut client, &[READY, "Handyman"]);
-        assert_eq!(coord(engine, &client), (COURT_ARRIVAL.0, 0, COURT_ARRIVAL.2));
+        assert_eq!(
+            coord(engine, &client),
+            (COURT_ARRIVAL.0, 0, COURT_ARRIVAL.2)
+        );
         says(
             &t,
             &[
@@ -611,16 +679,26 @@ fn kings_ransom_trial_won_on_four_good_answers() {
         let t = question(engine, &mut client, &[ASK_DAGGER, ASK_THREAD], false);
         says(
             &t,
-            &["I believe I saw Frank handle it once", "You show them the thread."],
+            &[
+                "I believe I saw Frank handle it once",
+                "You show them the thread.",
+            ],
         );
         let t = talk(engine, &mut client, "kr_anna_sinclair", &[]);
         says(&t, &["Maybe you aren't as dumb as you look."]);
         let t = talk(engine, &mut client, "kr_court_prosecutor", &[]);
-        says(&t, &["Could you please repeat your case?", "this woman is guilty"]);
+        says(
+            &t,
+            &["Could you please repeat your case?", "this woman is guilty"],
+        );
         assert_eq!(stage(engine, &client), 25);
 
         tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
-        judge(engine, &mut client, &["Next page", "Previous page", "Next page", "Maid"]);
+        judge(
+            engine,
+            &mut client,
+            &["Next page", "Previous page", "Next page", "Maid"],
+        );
         let t = question(engine, &mut client, &[ASK_NIGHT], true);
         says(
             &t,
