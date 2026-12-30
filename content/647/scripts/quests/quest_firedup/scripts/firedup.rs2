@@ -225,8 +225,8 @@ session_log(^log_adventure, "Quest complete: All Fired Up");
 
 // ---- The activity (after the quest) ----
 
-// A 3.2: the Firemaking level of each beacon; 7 also needs Prayer Guild entry, 8 The Lord of
-// the Desert Tribes... (%lotg_quest, not built, so beacon 8 cannot be lit yet).
+// A 3.2: the Firemaking level of each beacon; 7 also needs Prayer Guild entry, 8 Land of the
+// Goblins (%lotg_quest, not built, so beacon 8 cannot be lit yet).
 [proc,firedup_beacon_req](int $beacon)(boolean)
 def_int $level = 43;
 switch_int ($beacon) {
