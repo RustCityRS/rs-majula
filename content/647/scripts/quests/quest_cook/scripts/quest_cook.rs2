@@ -275,5 +275,9 @@ if (%cookquest < ^cook_complete) {
     }
     return;
 } else {
+    // Mourning's End Part I: the toxin's naphtha boils off on a range.
+    if (last_useitem = mourning_toxic_naphtha) {
+        @mourning1_evaporate;
+    }
     @attempt_cook_item(last_useitem);
 }

@@ -419,6 +419,20 @@ fn on_floor(engine: &Engine, (x, z): (u16, u16), name: &str) -> u32 {
     count
 }
 
+/// The tile within 10 of (x, z) holding obj `name`: a mourner dies wherever it has walked to.
+fn floor_tile(engine: &Engine, (x, z): (u16, u16), name: &str) -> (u16, u16) {
+    let o = id(engine, "obj", name);
+    (x - 10..=x + 10)
+        .flat_map(|tx| (z - 10..=z + 10).map(move |tz| (tx, tz)))
+        .find(|&(tx, tz)| {
+            engine
+                .zones
+                .zone(tx, 0, tz)
+                .is_some_and(|zone| zone.objs.iter().any(|ob| ob.is_at(tx, tz) && ob.id() == o))
+        })
+        .unwrap_or_else(|| panic!("{name} is on the floor"))
+}
+
 fn messaged(t: &Conversation, line: &str) {
     assert!(
         t.messages.iter().any(|m| m == line),
@@ -493,8 +507,9 @@ fn disguise_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
     for name in DISGUISE {
         if full {
             let obj = id(engine, "obj", name);
-            client.op_obj(3, x, z, obj);
-            settle(engine, client, 4);
+            let (ox, oz) = floor_tile(engine, (x, z), name);
+            client.op_obj(3, ox, oz, obj);
+            settle(engine, client, 12);
             assert_eq!(held(engine, client, name), 1, "{name} is picked up");
         } else {
             hand(engine, client, name, 1);
@@ -827,8 +842,16 @@ fn wearing(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
 /// Takes the fixed device out of the hands and into backpack slot 20.
 fn unwield(engine: &mut Engine, client: &mut HarnessClient) {
     press(client, "wornitems:rhand");
-    settle(engine, client, 2);
-    assert!(!wearing(engine, client, "mourning_paint_gun"), "removed");
+    let mut chat = Vec::new();
+    for _ in 0..2 {
+        engine.tick();
+        chat.extend(HarnessClient::game_messages(&client.packets()));
+    }
+    assert!(
+        !wearing(engine, client, "mourning_paint_gun"),
+        "removed (chat {chat:?}, coord {:?})",
+        coord(engine, client)
+    );
 }
 
 fn press(client: &mut HarnessClient, button: &str) {
@@ -1147,6 +1170,8 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
     // Elena is at home once Plague City is done.
     set_var(engine, client, "elenaquest", 29);
     set_var(engine, client, "elenaquest_extra_bits", 1 << 1);
+    // The cook lets nobody else use his range.
+    set_var(engine, client, "cookquest", 2);
     {
         let player = engine.harness_player_mut(client.pid).unwrap();
         for level in player.stats.levels.iter_mut() {
