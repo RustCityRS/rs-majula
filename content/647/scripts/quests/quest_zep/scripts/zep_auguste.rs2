@@ -4,6 +4,9 @@
 // No source found: any chathead expression (every line is neutral).
 // No source found: what Auguste says to a player short of the start requirements or of an item
 // (the transcript has only the lists he gives); those lines are ours and are marked.
+[opnpc4,zep_piccard]
+~zep_open_map;
+
 [opnpc1,zep_piccard]
 switch_int (%zep_quest) {
     case ^zep_not_started : @zep_start;

@@ -1,0 +1,114 @@
+// The balloon transport system after Enlightened Journey. 2011 wiki "Balloon transport system"
+// (mirror revid 520480): Entrana and Taverley are open with the quest; a first flight from Entrana
+// with the logs opens each other stop (10 oak, 10 willow, 10 yew, 3 magic) and gives 2,000
+// Firemaking experience; later trips between open stops burn one log. Firemaking 20, 20, 30, 40, 50,
+// 60; at most 40 kg besides the logs; no weapons or armour to Entrana.
+// STAND-IN: every refusal is the default message (no words found). A stop not yet open can only be
+// chosen at Entrana. The landing tiles are beside each assistant. The map's models are left as the
+// cache draws them.
+[oploc1,zep_basket] ~zep_open_map;
+[opnpc4,zep_assist_tav] ~zep_open_map;
+[opnpc4,zep_assist_varr] ~zep_open_map;
+[opnpc4,zep_multi_assistant_craft] ~zep_open_map;
+[opnpc4,zep_multi_assistant_cast] ~zep_open_map;
+[opnpc4,zep_multi_assistant_gno] ~zep_open_map;
+
+[proc,zep_open_map]
+if (%zep_quest < ^zep_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if_openmain(zep_balloon_map);
+
+[if_button1,zep_balloon_map:btn_ent] ~zep_travel(^zep_route_ent);
+[if_button1,zep_balloon_map:btn_tav] ~zep_travel(^zep_route_tav);
+[if_button1,zep_balloon_map:btn_craft] ~zep_travel(^zep_route_craft);
+[if_button1,zep_balloon_map:btn_varr] ~zep_travel(^zep_route_varr);
+[if_button1,zep_balloon_map:btn_cast] ~zep_travel(^zep_route_cast);
+[if_button1,zep_balloon_map:btn_gno] ~zep_travel(^zep_route_gno);
+[if_button1,zep_balloon_map:zep_close] if_close;
+
+[proc,zep_travel](int $route)
+if (%zep_quest < ^zep_complete) {
+    return;
+}
+def_obj $log = logs;
+def_int $level = 20;
+if ($route = ^zep_route_craft) {
+    $log = oak_logs;
+    $level = 30;
+} else if ($route = ^zep_route_varr) {
+    $log = willow_logs;
+    $level = 40;
+} else if ($route = ^zep_route_cast) {
+    $log = yew_logs;
+    $level = 50;
+} else if ($route = ^zep_route_gno) {
+    $log = magic_logs;
+    $level = 60;
+}
+def_boolean $open = ~zep_is_open($route);
+// An unopened stop is flown to from Entrana only (2806,3355).
+if ($open = false & distance(coord, ^zep_entrana) > 10) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $count = 1;
+if ($open = false) {
+    $count = ^zep_logs;
+    if ($route = ^zep_route_gno) {
+        $count = 3;
+    }
+}
+if (stat(firemaking) < $level | inv_total(inv, $log) < $count) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (sub(weight(), multiply($count, oc_weight($log))) > ^zep_max_weight) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($route = ^zep_route_ent & ~has_entrana_restricted_items = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if_close;
+inv_del(inv, $log, $count);
+if ($open = true) {
+    p_telejump(~zep_landing($route));
+    return;
+}
+~zep_take_off($route);
+
+[proc,zep_is_open](int $route)(boolean)
+if (($route = ^zep_route_craft & %zep_multi_craft = 0) | ($route = ^zep_route_varr & %zep_multi_varr = 0)) {
+    return(false);
+}
+if (($route = ^zep_route_cast & %zep_multi_cast = 0) | ($route = ^zep_route_gno & %zep_multi_gno = 0)) {
+    return(false);
+}
+return(true);
+
+[proc,zep_landing](int $route)(coord)
+switch_int ($route) {
+    case ^zep_route_tav : return(0_45_53_58_30);
+    case ^zep_route_craft : return(0_45_51_46_39);
+    case ^zep_route_varr : return(0_51_54_33_27);
+    case ^zep_route_cast : return(0_38_48_29_36);
+    case ^zep_route_gno : return(0_38_54_48_3);
+    case default : return(^zep_entrana);
+}
+
+// A first flight's end: the stop opens (the cache's multinpc and multiloc varbits).
+[proc,zep_unlock](int $route)
+if ($route = ^zep_route_craft) {
+    %zep_multi_craft = 1;
+} else if ($route = ^zep_route_varr) {
+    %zep_multi_varr = 1;
+} else if ($route = ^zep_route_cast) {
+    %zep_multi_cast = 1;
+} else if ($route = ^zep_route_gno) {
+    %zep_multi_gno = 1;
+}
+stat_advance(firemaking, 20000);
+p_telejump(~zep_landing($route));

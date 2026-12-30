@@ -1,0 +1,21 @@
+// The Fremennik shipmasters' boat between behind Al Kharid bank (3254,3170) and Daemonheim
+// (3513,3694) (2011 cache: op1 Talk-to, op3 Sail; wiki "Fremennik shipmaster").
+// No source found: any words, so Talk-to is silent.
+// STAND-IN: the voyage is a fade, and the landing is the tile beside the far shipmaster.
+[opnpc1,rand_ship_horn_man_kharid]
+npc_facesquare(coord);
+
+[opnpc1,rand_ship_horn_man_daemonheim]
+npc_facesquare(coord);
+
+[opnpc3,rand_ship_horn_man_kharid]
+~fremennik_sail(0_54_57_57_45);
+
+[opnpc3,rand_ship_horn_man_daemonheim]
+~fremennik_sail(0_50_49_54_33);
+
+[proc,fremennik_sail](coord $dest)
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump($dest);
+if_openoverlay(fade_from_black);
