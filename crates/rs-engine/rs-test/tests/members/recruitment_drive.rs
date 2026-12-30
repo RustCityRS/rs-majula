@@ -796,7 +796,7 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> (u16, TypeId) {
     let slot = (0..28)
         .find(|&s| inv.has_at(s, o))
         .unwrap_or_else(|| panic!("no {name} held"));
-    (slot as u16, o)
+    (slot, o)
 }
 
 fn count(engine: &Engine, client: &HarnessClient, name: &str) -> usize {
