@@ -1312,10 +1312,13 @@ fn brekt_shows_his_opera_after_the_quest() {
             "exclusive preview of ThreeTokKul Opera",
             "Tremble in my presence, JalYt!",
             "There are not enough TzHaar-Hur in this play!",
-            "So what do you think",
-            "Goodbye",
         ] {
             assert!(t.said(line), "{line}: {:?}", t.texts);
+        }
+        // The fade back leaves a few ticks with no box open.
+        let after = converse(engine, &mut client, &[], 40);
+        for line in ["So what do you think", "Goodbye"] {
+            assert!(after.said(line), "{line}: {:?}", after.texts);
         }
         settle(engine, &mut client, 5);
         assert_eq!(here(engine, &client), from, "back where they asked");

@@ -45,6 +45,8 @@ if (inzone(0_37_81_22_16, 0_37_81_45_40, coord) = false) {
 }
 cam_reset;
 p_telejump($back);
+// The click that left the play is still being walked.
+p_walk(coord);
 if_openoverlay(null);
 
 // Logging out in the theatre: the player is put back beside Brekt.
