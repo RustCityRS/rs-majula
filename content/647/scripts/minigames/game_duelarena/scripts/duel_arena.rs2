@@ -88,9 +88,11 @@ mes("Sending duel offer...");
 // Opens the friendly (637) or staked (631 beside duel2_side) screen for both:
 // this player is the one answering, `.` the challenger.
 [proc,duel_open_setup]
-if (.p_finduid(.uid) = true) {
-    .p_stopaction;
+if (.p_finduid(.uid) = false) {
+    mes("Other player is busy at the moment.");
+    return;
 }
+.p_stopaction;
 .%varplayerbit_4157 = %varplayerbit_4157;
 %dueloptions = 0;
 .%dueloptions = 0;

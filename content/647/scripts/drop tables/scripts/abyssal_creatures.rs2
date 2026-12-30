@@ -82,15 +82,19 @@ switch_int (random(4)) {
 // Pouches drop in size order, the next the player lacks (2011 wiki "Abyss").
 [proc,abyss_drop_pouch]
 if (~obj_gettotal(rcu_pouch_small) = 0) {
-    ~pouch_reset(0); // a death takes a pouch with what was in it
+    queue(abyss_pouch_reset, 0, 0); // a death takes a pouch with what was in it
     obj_add(npc_coord, rcu_pouch_small, 1, ^lootdrop_duration);
 } else if (~obj_gettotal(rcu_pouch_medium) = 0 & ~obj_gettotal(rcu_pouch_medium_degrade) = 0) {
-    ~pouch_reset(1); // a death takes a pouch with what was in it
+    queue(abyss_pouch_reset, 0, 1); // a death takes a pouch with what was in it
     obj_add(npc_coord, rcu_pouch_medium, 1, ^lootdrop_duration);
 } else if (~obj_gettotal(rcu_pouch_large) = 0 & ~obj_gettotal(rcu_pouch_large_degrade) = 0) {
-    ~pouch_reset(2); // a death takes a pouch with what was in it
+    queue(abyss_pouch_reset, 0, 2); // a death takes a pouch with what was in it
     obj_add(npc_coord, rcu_pouch_large, 1, ^lootdrop_duration);
 } else if (~obj_gettotal(rcu_pouch_giant) = 0 & ~obj_gettotal(rcu_pouch_giant_degrade) = 0) {
-    ~pouch_reset(3); // a death takes a pouch with what was in it
+    queue(abyss_pouch_reset, 0, 3); // a death takes a pouch with what was in it
     obj_add(npc_coord, rcu_pouch_giant, 1, ^lootdrop_duration);
 }
+
+// The pouches' variables need protected access, which a death script has not.
+[queue,abyss_pouch_reset](int $size)
+~pouch_reset($size);
