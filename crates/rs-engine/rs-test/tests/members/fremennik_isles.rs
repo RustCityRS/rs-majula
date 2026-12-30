@@ -359,6 +359,8 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     // Trials of the Fremennik done (`^viking_complete`).
     set_var(engine, &client, "viking", 10);
     seasoned(engine, &client);
+    world::ready_to_fight(&mut client);
+    settle(engine, &mut client, 1);
     client
 }
 
@@ -1100,6 +1102,8 @@ fn ten_kills_unlock_bridge() {
             .into_iter()
             .next()
             .expect("a counted troll is spawned");
+        // The others attack first, and whoever they fight cannot fight this one.
+        world::calm(engine, x, z, 20);
         beside_on(engine, &mut client, (x, z), level);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         let mut said: Vec<String> = Vec::new();
