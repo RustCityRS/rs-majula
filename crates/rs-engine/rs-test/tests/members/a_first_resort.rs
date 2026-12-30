@@ -539,7 +539,7 @@ fn a_first_resort_fits_out_the_kitchen_hotel_and_salon() {
             engine,
             c,
             "afr_balnea_final_graphics",
-            &["You need me to go", "Yeah, sure"],
+            &["You're going to ask", "Yeah, sure"],
         );
         says(&t, &["You'll need to talk to Kringk"]);
         assert_eq!(stage(engine, c), 100);
