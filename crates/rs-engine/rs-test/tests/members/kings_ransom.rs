@@ -117,8 +117,8 @@ fn login(engine: &mut Engine, name: &str, magic: u8) -> HarnessClient {
     set_var(engine, &client, "varplayer_416", 285);
     let player = engine.harness_player_mut(client.pid).unwrap();
     for (skill, level) in [(DEFENCE, 65), (MAGIC, magic)] {
-        player.stats.levels[skill] = level;
-        player.stats.base_levels[skill] = level;
+        player.stats.levels[skill] = u16::from(level);
+        player.stats.base_levels[skill] = u16::from(level);
         player.stats.xp[skill] = 4_600_000;
     }
     client
