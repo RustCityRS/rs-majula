@@ -4,7 +4,7 @@
 
 use rs_test::runner;
 
-fn label(name: &str) {
+fn label(name: &'static str) {
     runner::on_loaded_engine(|engine| {
         let result = runner::run_label(engine, name);
         assert!(
