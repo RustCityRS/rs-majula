@@ -420,7 +420,8 @@ fn press(engine: &mut Engine, client: &mut HarnessClient, com: &str) -> Vec<Stri
 /// The player is back in the park with the run cleared, told off by Sir Tiffy.
 fn thrown_out(engine: &mut Engine, client: &mut HarnessClient, mut said: Vec<String>) {
     // Two waits with nothing to answer in a row outlast the engine's silent-client limit.
-    settle(engine, client, 1);
+    // Only the packet: a tick here would swallow the box the next converse has to answer.
+    client.send(ClientProt::NoTimeout, &[]);
     said.extend(converse(engine, client, &[], 60).texts);
     settle(engine, client, 3);
     assert_eq!(at(engine, client), PARK, "{said:?}");
@@ -721,14 +722,17 @@ fn recruitment_drive_spishyus_and_leye() {
         // Sir Leye: no man can finish him, a woman can. No prayers in his room.
         for female in [false, true] {
             engine.harness_player_mut(c.pid).unwrap().gender = u8::from(female);
+            // He sets on the player at once and hits hard: a new account would be dead first.
+            let player = engine.harness_player_mut(c.pid).unwrap();
+            for stat in 0..3 {
+                player.stats.levels[stat] = 99;
+            }
+            rs_test::life::set(player, 99 * rs_test::life::SCALE);
             let said = enter(engine, c, 3).join(" ");
             assert!(said.contains("undefeatable by any man"), "{said}");
             client_pray(engine, c);
             let (nid, hp) = leye(engine).expect("Sir Leye comes");
             assert_eq!(hp, 210);
-            for stat in 0..3 {
-                engine.harness_player_mut(c.pid).unwrap().stats.levels[stat] = 99;
-            }
             engine.get_npc_mut(nid).unwrap().npc.stats.levels
                 [NpcStat::Hitpoints as usize] = 1;
             c.op_npc(2, nid);
@@ -925,7 +929,7 @@ fn recruitment_drive_cheevers_chemistry_room() {
         assert!(said.contains("you find a tin"), "{said}");
         let said = search(engine, c, "rd_large_crate", (44, 15), &[]);
         assert!(said.contains("you find some wire"), "{said}");
-        search(engine, c, "rd_large_crates", (45, 9), &[]);
+        search(engine, c, "rd_large_crates", (44, 9), &[]);
         search(engine, c, "rd_chest_closed", (45, 14), &[]);
         settle(engine, c, 3);
         search(engine, c, "rd_chest_open", (45, 14), &[]);

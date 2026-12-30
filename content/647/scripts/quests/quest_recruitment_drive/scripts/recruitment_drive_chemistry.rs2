@@ -192,7 +192,8 @@ if (loc_coord = 0_38_77_44_15) {
 
 [oploc1,rd_large_crates]
 mes("You search the crate...");
-if (loc_coord = 0_38_77_45_9) {
+// 45,9 is walled in on two sides and crated on the others; 44,9 can be reached.
+if (loc_coord = 0_38_77_44_9) {
     ~rd_find(rd_chisel, "Inside the crate you find a chisel.");
     return;
 }
