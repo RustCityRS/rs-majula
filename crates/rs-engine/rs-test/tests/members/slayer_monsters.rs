@@ -12,6 +12,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rs_test::runner;
+use rs_test::names::com;
 use rs_test::world;
 use rs_util::{Nid, Pid};
 use rs_ver::TypeId;
@@ -336,6 +337,8 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
         }
         assert_eq!(script_errors(), errors_before, "a script error");
         assert_eq!(most, 2, "death spawns up at once");
+        // Its death spawns' hits must not be recoiled onto it.
+        wear(engine, pid, 12, "ring_of_recoil");
         // The nechryael stands down: what hurts now is its spawns.
         let demon = &mut engine.get_npc_mut(nid).expect("the nechryael").npc;
         demon.default_mode = NpcMode::None;
@@ -345,6 +348,7 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
             engine.tick();
             client.packets();
         }
+        let unhurt = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
         let mut taken = 0;
         for tick in 0..60 {
             heal(engine, pid);
@@ -361,5 +365,249 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
             }
         }
         assert!(taken > 0, "the death spawns attack");
+        assert_eq!(
+            engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS],
+            unhurt,
+            "a ring of recoil does not reach the nechryael"
+        );
+    });
+}
+
+const DEFENCE: usize = 1;
+const STRENGTH: usize = 2;
+const HITPOINTS: usize = 3;
+const RANGED: usize = 4;
+const MAGIC: usize = 6;
+const AGILITY: usize = 16;
+
+/// The levels left by the first attack on a bare player: Attack, Strength, Ranged, Magic,
+/// Defence, Prayer and Agility, all from 99.
+fn first_drain(name: &'static str, npc: &'static str, slayer: u16, left: [u16; 7]) {
+    const SKILLS: [usize; 7] = [ATTACK, STRENGTH, RANGED, MAGIC, DEFENCE, PRAYER, AGILITY];
+    runner::on_loaded_engine(move |engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, name, npc, slayer);
+        let pid = client.pid;
+        let errors_before = script_errors();
+        client.op_npc(2, nid);
+        for tick in 0..60 {
+            for skill in SKILLS {
+                set_level(engine, pid, skill, 99);
+            }
+            heal(engine, pid);
+            engine.tick();
+            client.packets();
+            if level(engine, pid, ATTACK) < 99 {
+                break;
+            }
+            if tick % 10 == 9 {
+                client.op_npc(2, nid);
+            }
+        }
+        assert_eq!(script_errors(), errors_before, "a script error");
+        assert_eq!(SKILLS.map(|skill| level(engine, pid, skill)), left, "{npc}");
+        assert_eq!(level(engine, pid, HITPOINTS), 99);
+    });
+}
+
+#[test]
+fn a_banshees_screech_takes_lost_citys_shares() {
+    first_drain("drainban", "slayer_banshee_1", 15, [80, 80, 80, 80, 90, 90, 90]);
+}
+
+#[test]
+fn a_cockatrices_gaze_takes_lost_citys_shares() {
+    first_drain("draincock", "slayer_cockatrice", 25, [60, 60, 60, 60, 80, 80, 80]);
+}
+
+#[test]
+fn a_basilisks_gaze_takes_lost_citys_shares() {
+    first_drain("drainbasil", "basilisk", 40, [40, 40, 40, 40, 70, 70, 70]);
+}
+
+#[test]
+fn a_spectres_stench_takes_lost_citys_shares() {
+    first_drain("drainspec", "slayer_abberant_spectre_1", 60, [20, 20, 20, 20, 60, 60, 60]);
+}
+
+#[test]
+fn a_mighty_banshee_wails_from_a_distance_at_bare_ears() {
+    reaches("mightyban", "smki_new_banshee", 35, 99);
+}
+
+#[test]
+fn pollnivneachs_spectres_overwhelm_a_bare_nose() {
+    for (name, npc) in [
+        ("smkispec1", "smki_abberant_spectre_1"),
+        ("smkispec2", "smki_abberant_spectre_2"),
+        ("smkispec3", "smki_abberant_spectre_3"),
+        ("smkispec4", "smki_abberant_spectre_4"),
+    ] {
+        runner::on_loaded_engine(move |engine| {
+            engine.harness_reset();
+            let (mut client, nid) = hunter(engine, name, npc, 60);
+            let errors_before = script_errors();
+            let lost = hit_from_afar(engine, &mut client, nid, 12);
+            assert_eq!(script_errors(), errors_before, "a script error");
+            assert_eq!(lost, Some(160), "{npc}");
+        });
+    }
+}
+
+#[test]
+fn pollnivneachs_copies_need_their_slayer_level() {
+    for (name, npc, short, gear) in [
+        ("lowmighty", "smki_new_banshee", 34, "slayer_earmuffs"),
+        ("lowsmkispec", "smki_abberant_spectre_1", 59, "slayer_nosepeg"),
+    ] {
+        runner::on_loaded_engine(move |engine| {
+            engine.harness_reset();
+            let (mut client, nid) = hunter(engine, name, npc, short);
+            wear(engine, client.pid, 0, gear);
+            let full = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
+            client.op_npc(2, nid);
+            let mut said = Vec::new();
+            for _ in 0..30 {
+                engine.tick();
+                said.extend(HarnessClient::game_messages(&client.packets()));
+                heal(engine, client.pid);
+            }
+            assert_eq!(
+                engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS],
+                full,
+                "{npc} takes nothing below its level"
+            );
+            assert!(
+                said.iter().any(|(_, m)| m
+                    == "You need a higher Slayer level to know how to wound this monster."),
+                "told why: {said:?}"
+            );
+        });
+    }
+}
+
+/// Protected, the monster has no attack from afar and drains nothing.
+fn walks_up(name: &'static str, npc: &'static str, slayer: u16, slot: u16, gear: &'static str) {
+    runner::on_loaded_engine(move |engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, name, npc, slayer);
+        let pid = client.pid;
+        wear(engine, pid, slot, gear);
+        let errors_before = script_errors();
+        let from_afar = hit_from_afar(engine, &mut client, nid, 6);
+        assert_eq!(script_errors(), errors_before, "a script error");
+        assert_eq!(from_afar, None, "{npc} does not reach a protected player");
+        assert_eq!(level(engine, pid, ATTACK), 99, "nothing drains");
+    });
+}
+
+#[test]
+fn a_protected_player_is_not_reached_from_afar() {
+    walks_up("plugged", "slayer_banshee_1", 15, 0, "slayer_earmuffs");
+    walks_up("mirrored", "slayer_cockatrice", 25, 5, "slayer_mirror_shield");
+    walks_up("mirrored2", "basilisk", 40, 5, "slayer_mirror_shield");
+}
+
+/// Lost City's apnpc2: an unprotected player who attacks from afar is gazed at there and then,
+/// before reaching the monster.
+#[test]
+fn attacking_a_cockatrice_bare_draws_its_gaze_at_once() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, "apgaze", "slayer_cockatrice", 25);
+        let pid = client.pid;
+        world::hold(engine, nid);
+        stand_off(engine, pid, nid);
+        engine.tick();
+        client.packets();
+        let errors_before = script_errors();
+        client.op_npc(2, nid);
+        engine.tick();
+        client.packets();
+        engine.tick();
+        client.packets();
+        assert_eq!(script_errors(), errors_before, "a script error");
+        assert_eq!(level(engine, pid, ATTACK), 60, "gazed at from where they stand");
+    });
+}
+
+/// Fights the nechryael until a death spawn is up, then returns where.
+fn summon(engine: &mut Engine, client: &mut HarnessClient, nid: Nid) -> (u16, u16) {
+    let pid = client.pid;
+    let at = npc_at(engine, nid);
+    client.op_npc(2, nid);
+    for tick in 0..600 {
+        heal(engine, pid);
+        if let Some(demon) = engine.get_npc_mut(nid) {
+            demon.npc.stats.levels[NPC_HITPOINTS] = 250;
+        }
+        engine.tick();
+        client.packets();
+        if death_spawns(engine, at) > 0 {
+            return at;
+        }
+        if tick % 10 == 9 {
+            client.op_npc(2, nid);
+        }
+        if tick % 40 == 39 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+    }
+    panic!("no death spawn");
+}
+
+#[test]
+fn death_spawns_stay_behind_and_fade_when_their_target_walks_away() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, "slayerflee", "slayer_nechryael", 80);
+        let pid = client.pid;
+        let errors_before = script_errors();
+        let at = summon(engine, &mut client, nid);
+        let y = engine.harness_player(pid).unwrap().pathing.coord.y();
+        engine.harness_telejump(pid, 3222, 0, 3218);
+        for _ in 0..2 {
+            engine.tick();
+            client.packets();
+        }
+        for tick in 0..120 {
+            let before = life_points(engine, pid);
+            engine.tick();
+            client.packets();
+            assert!(life_points(engine, pid) >= before, "nothing follows (level {y})");
+            if tick % 40 == 39 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+        }
+        assert_eq!(death_spawns(engine, at), 0, "the spawns fade");
+        assert_eq!(script_errors(), errors_before, "a script error");
+    });
+}
+
+#[test]
+fn death_spawns_fade_when_their_target_logs_out() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, "slayerquit", "slayer_nechryael", 80);
+        let pid = client.pid;
+        let errors_before = script_errors();
+        let at = summon(engine, &mut client, nid);
+        // Not in combat for long enough to be let go.
+        engine.harness_telejump(pid, 3222, 0, 3218);
+        for _ in 0..20 {
+            engine.tick();
+            client.packets();
+        }
+        engine.harness_open_side(pid, 182);
+        engine.tick();
+        client.if_button(1, com("logout:button2"), u16::MAX, TypeId::NULL);
+        for tick in 0..120 {
+            engine.tick();
+            if tick % 40 == 39 {
+                assert!(engine.harness_player(pid).is_none(), "logged out");
+            }
+        }
+        assert_eq!(death_spawns(engine, at), 0, "the spawns fade");
+        assert_eq!(script_errors(), errors_before, "a script error");
     });
 }

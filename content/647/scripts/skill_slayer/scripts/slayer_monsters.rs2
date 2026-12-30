@@ -97,14 +97,23 @@ if (npc_finduid($summoner) = false) {
 if ($first_up = true & $second_up = true) {
     return(false);
 }
-%npc_action_delay = add(map_clock, npc_param(attackrate));
 def_coord $spawn_coord = coord;
-while ($spawn_coord = coord) {
+def_int $tries = 0;
+while ($spawn_coord = coord & $tries < 10) {
     $spawn_coord = map_findsquare(npc_coord, 1, 2, ^map_findsquare_lineofwalk);
+    $tries = add($tries, 1);
 }
-// Lost City's demons_bringdead is not in the 647 cache: its attack stands in.
-npc_anim(npc_param(attack_anim), 0);
-spotanim_map(spotanim_333, npc_coord, 92, 0);
+if ($spawn_coord = coord) {
+    return(false);
+}
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+// STAND-IN: Lost City's demons_bringdead is not in the 647 cache; seq_9491, the one
+// unused seq of the Nechryael's skeleton, stands in. Its summoning graphic
+// (demon_spawn_portal) has none: nothing is sent.
+npc_anim(seq_9491, 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
 // STAND-IN: how long a spawn lasts, Lost City's 100 ticks.
 npc_add($spawn_coord, slayer_nechryael_spawn, 100);
 npc_setmode(opplayer2);
@@ -146,4 +155,5 @@ def_int $damage = 0;
 if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
     $damage = randominc($maxhit);
 }
-queue(combat_damage_player, 0, ~combat_hit($damage, ^hitmark_magic, $maxhit));
+// Lost City's damage_player: no ring of recoil, which would hurt the Nechryael.
+queue(damage_player, 0, $damage);
