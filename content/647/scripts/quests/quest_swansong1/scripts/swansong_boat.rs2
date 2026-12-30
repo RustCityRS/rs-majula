@@ -1,0 +1,60 @@
+// Kathy Corkat's boat to the Piscatoris Fishing Colony. The lines are read off
+// https://www.youtube.com/watch?v=F1Puo92Bfec (2011-05-01), 181-214s. The price, the free ride with
+// a Ring of Charos (a) and free rides once the quest has started are the 2011 wiki's
+// (https://wiki.runescape.tylertelis.com/index.php?oldid=556494).
+[opnpc1,swan_boat_boatwoman]
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,sad>Oh dear, oh dear, oh dear...");
+~chatplayer("<p,quiz>Oh dear?");
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,sad>It's terrible!");
+~chatplayer("<p,quiz>What's terrible?");
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,neutral>Oh, never mind, dearie. What can I do for you?");
+if (~p_choice2_header("Can you take me downstream in your boat?", 1, "I don't think I want anything, thanks.", 2, "What would you like to say?") = 2) {
+    ~chatplayer("<p,neutral>I don't think I want anything, thanks.");
+    return;
+}
+~chatplayer("<p,quiz>Can you take me downstream in your boat?");
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,sad>Ooh, it's dangerous up there at the moment!");
+if (~p_choice2_header("I'm not afraid - let's go!", 1, "Dangerous? Nah, forget it!", 2, "What would you like to say?") = 2) {
+    ~chatplayer("<p,neutral>Dangerous? Nah, forget it!");
+    return;
+}
+~chatplayer("<p,happy>I'm not afraid - let's go!");
+// What she says once the quest has started is not on file: she rows without asking for money.
+if (%swansong >= ^swansong_started) {
+    @swansong_row_north;
+}
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,sad>It's dangerous up there for me too, dearie.");
+~chatplayer("<p,quiz>Would it help if I gave you some money?");
+~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,happy>Ooh, that's better! I'll take you up north for 50 shiny coins.");
+def_int $choice;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice3("Alright, I'll pay.", 1, "Not a chance!", 2, "[Charm] A lady this beautiful shouldn't be so afraid!", 3);
+} else {
+    $choice = ~p_choice2("Alright, I'll pay.", 1, "Not a chance!", 2);
+}
+switch_int ($choice) {
+    case 1 :
+        ~chatplayer("<p,neutral>Alright, I'll pay.");
+        // Her line to a player without the coins is not on file.
+        if (inv_total(inv, coins) < 50) {
+            return;
+        }
+        inv_del(inv, coins, 50);
+    case 2 :
+        ~chatplayer("<p,neutral>Not a chance!");
+        return;
+    case 3 :
+        ~chatplayer("<p,happy>A lady this beautiful shouldn't be so afraid!");
+        ~chatnpc_specific("Kathy Corkat", swan_boatwoman_1, "<p,happy>Oooh, you shouldn't tease a poor girl so! But I'll take you downstream if you like!");
+}
+@swansong_row_north;
+
+[label,swansong_row_north]
+~mesbox("Kathy Corkat rows you down the river to the sea...");
+// STAND-IN: the landing tile, beside the colony's boatwoman.
+p_telejump(0_36_56_53_57);
+
+// The way back: none of its lines are on file, so she rows without a word.
+// STAND-IN: the landing tile, beside the southern boat.
+[opnpc1,swan_boatwoman_2]
+p_telejump(0_37_54_1_30);

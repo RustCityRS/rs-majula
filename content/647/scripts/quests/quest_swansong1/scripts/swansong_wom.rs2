@@ -1,0 +1,70 @@
+// The Wise Old Man in Draynor during Swan Song, reached from [opnpc1,wom_multi]. The lines are read
+// off https://www.youtube.com/watch?v=F1Puo92Bfec (2011-05-01), 273-307s. What he says to the last
+// two options during the quest is not on file: those end on the player's line.
+[label,swansong_wom]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
+switch_int (~p_choice4_header("Would you like to go on a quest?", 1, "Could you check my bank for junk, please?", 2, "I've got something I'd like you to look at.", 3, "I'd just like to ask you something.", 4, "What would you like to say?")) {
+    case 2 : @wise_old_man_check_bank;
+    case 3 :
+        ~chatplayer("<p,neutral>I've got something I'd like you to look at.");
+        return;
+    case 4 :
+        ~chatplayer("<p,neutral>I'd just like to ask you something.");
+        return;
+}
+~chatplayer("<p,quiz>Would you like to go on a quest?");
+// The talk on a second visit is not on file: once asked, he repeats what he needs, or takes it.
+if (%swansong = ^swansong_runes_asked) {
+    if (~swansong_has_runes = ^true) {
+        @swansong_wom_take_runes;
+    }
+    @swansong_wom_ask_runes;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,happy>Heh heh! I used to go on lots of adventures, but that was all quite a long time ago. I haven't been on what you'd call a 'quest' for a while.");
+~chatplayer("<p,neutral>Well, someone's asking for your help now.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,quiz>What exactly had you in mind?");
+~chatplayer("<p,neutral>Herman Caranos of the Piscatoris Fishing Colony thinks he needs you to save his colony from a tribe of attacking sea trolls.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Hmmm... so I haven't been forgotten... and the world once again is calling for my aid...");
+~chatplayer("<p,neutral>Well, it's just one man who smells of fish, not exactly the whole world...");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>... yet this could be the opportunity I've been waiting for...");
+~chatplayer("<p,neutral>... yawn...");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,sad>... but I'm a lot older than I used to be. Do I still have the strength? Should I retire now, or can I do just one more quest?");
+~chatplayer("<p,neutral>If you're not feeling up to it, I'll leave you alone.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,happy>Yes, I'll do it! This can be my final adventure, my last great quest. Saving this colony shall be my swan song.");
+~chatplayer("<p,quiz>Swan song?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Legend tells us that a swan, before it dies, sings a song of outstanding beauty as a fitting conclusion to its graceful life. This adventure will be my swan song.");
+~chatplayer("<p,quiz>You're going to sing a song and then snuff it? Maybe I should tell Herman you've flipped...");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,angry>No, you ignoramus! I shall bring my adventuring days to a dramatic close by saving this colony!");
+~chatplayer("<p,happy>Great. So long as you're not going to sing.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Yes, that's right, I'm not going to sing. Anyway, I shall need some supplies from you.");
+~chatplayer("<p,quiz>Oh yes? What do you want?");
+if (~swansong_has_runes = ^false) {
+    @swansong_wom_ask_runes;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I'm rather short of runes. If you could fetch me 5 Blood runes, 10 Lava runes and 10 Mist runes, I'll be able to set off.");
+~chatplayer("<p,happy>I just happen to have those with me!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,happy>Gosh, you're very efficient!");
+~chatplayer("<p,happy>Sometimes I amaze even myself.");
+@swansong_wom_take_runes;
+
+[label,swansong_wom_ask_runes]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I'm rather short of runes. If you could fetch me 5 Blood runes, 10 Lava runes and 10 Mist runes, I'll be able to set off.");
+%swansong = ^swansong_runes_asked;
+
+[label,swansong_wom_take_runes]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ok, hand 'em over.");
+if (~swansong_has_runes = ^false) {
+    return;
+}
+~chatplayer("<p,neutral>Here you go...");
+inv_del(inv, bloodrune, 5);
+inv_del(inv, lavarune, 10);
+inv_del(inv, mistrune, 10);
+%swansong = ^swansong_runes_given;
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,happy>Excellent. I'll see you outside the Colony. Don't forget to arm yourself - it could be dangerous!");
+
+[proc,swansong_has_runes]()(boolean)
+if (inv_total(inv, bloodrune) >= 5 & inv_total(inv, lavarune) >= 10 & inv_total(inv, mistrune) >= 10) {
+    return (^true);
+}
+return (^false);

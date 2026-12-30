@@ -89,6 +89,10 @@ if ($questpointrecount ! %qp) {
 
 [proc,count_questpoints]()(int)
 def_int $questpoints = 0;
+// Swan Song.
+if (%swansong >= ^swansong_complete) {
+    $questpoints = add($questpoints, ^swansong_questpoints);
+}
 // Unstable Foundations, 2011's tutorial: 1 quest point (quest config 131, done at 1000).
 if (%tutorial >= 1000) {
     $questpoints = add($questpoints, 1);
