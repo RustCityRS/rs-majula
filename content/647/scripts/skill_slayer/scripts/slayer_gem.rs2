@@ -2,7 +2,10 @@
 // greeting and boxes from https://www.youtube.com/watch?v=46F9awzZtDc at 280-290 s. No 2011 source
 // for Turael's or Mazchna's replies to "Who are you?" and "Where are you?"; Vannaka's are
 // runescape.wiki "Transcript:Vannaka" (2016), a STAND-IN.
-[opheld1,slayer_gem]
+[opheld1,slayer_gem] @slayer_gem_contact;
+
+// Also the ring of slaying's "Give me a Slayer update" (slayer_crafting.rs2).
+[label,slayer_gem_contact]
 if (%slayer_count = 0) {
     return;
 }
@@ -25,7 +28,9 @@ if (%slayer_master = 2) {
     ~slayer_master_say(2, "<p,neutral>You'll find me in Edgeville. I'll be here when you need a new task.");
 }
 
-[opheld2,slayer_gem]
+[opheld2,slayer_gem] ~slayer_gem_kills_left;
+
+[proc,slayer_gem_kills_left]
 if (%slayer_count = 0) {
     return;
 }

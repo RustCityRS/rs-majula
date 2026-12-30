@@ -10,6 +10,12 @@ return ($spell_data);
 // takes all 3 runes and their counts as arguments, checks if player has required runes
 // accounts for staff and returns runes and their adjusted counts.
 [proc,check_spell_requirements](dbrow $spell_data)(boolean)
+// Magic Dart needs a Slayer staff (or the staff of light) and 55 Slayer; no refusal text is sourced.
+if (db_getfield($spell_data, magic_spell_table:spell, 0) = ^magic_dart) {
+    if ((inv_total(worn, slayer_staff) = 0 & inv_total(worn, staff_of_light) = 0) | stat(slayer) < 55) {
+        return (false);
+    }
+}
 // check if members
 if (db_getfield($spell_data, magic_spell_table:members, 0) = true & map_members = ^false) {
     // Camelot teleport: https://youtu.be/18eDNqcur2I

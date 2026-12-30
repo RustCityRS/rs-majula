@@ -655,3 +655,22 @@ data=sound_success,flames_of_zamorak
 data=sound_fail,flames_of_zamorak_fail
 data=continue_by_autocast,true
 data=maxhit,200
+
+// Magic Dart: 2011 wiki "Slayer Dart" (rev 4289374): 50 Magic, 55 Slayer, a Slayer staff, 4 mind
+// and 1 death rune, 30 experience. Its max hit is worked out in player_magic.rs2.
+// STAND-IN: the cast animation (seq_1576) and projectile heights are not sourced.
+[magic_spell_magic_dart]
+table=magic_spell_table
+data=spell,^magic_dart
+data=spellcom,magic:com_56
+data=name,Magic Dart
+data=members,true
+data=levelrequired,50
+data=runesrequired,mindrune,4,deathrune,1,null,null
+data=experience,300
+data=maxhit,200
+data=anim,seq_1576
+data=spotanim_proj,slayer_magicdart_travel,36,31,51,16,-5,64,10
+data=spotanim_target,slayer_magicdart_impact,124
+data=sound_success,magic_dart_hit
+data=continue_by_autocast,true

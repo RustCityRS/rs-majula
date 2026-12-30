@@ -14,6 +14,7 @@ switch_obj(last_useitem) {
 
 [opheldu,headless_arrow]
 switch_obj(last_useitem) {
+    case slayer_broad_arrow_head : @slayer_make_broad_arrows;
     case default :
         if (oc_category(last_useitem) = category_968) {
             @make_arrows(last_useitem);
