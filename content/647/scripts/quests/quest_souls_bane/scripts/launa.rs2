@@ -1,5 +1,12 @@
 // Launa's dialogue: wiki oldid 517232 transcript ("Talking to Launa", "Talking to Launa again").
+// The placed spawn is the multi soulbane_launa_multi (n51_53): Launa is gone once soulbane_launa_pres is set.
+[opnpc1,soulbane_launa_multi]
+@soulbane_launa_talk;
+
 [opnpc1,soulbane_launa_young]
+@soulbane_launa_talk;
+
+[label,soulbane_launa_talk]
 switch_int(%soulbane_prog) {
     case ^souls_bane_not_started :
         ~chatplayer("<p,neutral>Hi There");
@@ -41,7 +48,69 @@ switch_int(%soulbane_prog) {
         ~chatplayer("<p,happy>Ah, I'm on my way!");
 }
 
+// The rift is many placed pieces (l51_53), all named "Rift" with op Enter; only the one at 46,60
+// shows the tied rope. A player clicks whichever piece is in view, so every placed piece answers.
+[oploc1,soulbane_falloff1]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff2]
+@soulbane_rift_enter;
+
 [oploc1,soulbane_falloff2_rope_multi]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff3]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff5]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff6]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff7]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff8]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff_10]
+@soulbane_rift_enter;
+
+[oploc1,soulbane_falloff_14]
+@soulbane_rift_enter;
+
+[oplocu,soulbane_falloff1]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff2]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff2_rope_multi]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff3]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff5]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff6]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff7]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff8]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff_10]
+@soulbane_rift_use;
+
+[oplocu,soulbane_falloff_14]
+@soulbane_rift_use;
+
+[label,soulbane_rift_enter]
 if (%soulbane_prog = ^souls_bane_not_started) {
     return; // no refusal line is sourced
 }
@@ -51,7 +120,7 @@ if (%soulbane_riftrope_pres = 0) {
 }
 ~soulbane_enter_rift;
 
-[oplocu,soulbane_falloff2_rope_multi]
+[label,soulbane_rift_use]
 if (%soulbane_prog = ^souls_bane_not_started) {
     return; // no refusal line is sourced
 }
@@ -92,6 +161,7 @@ if (%soulbane_prog >= ^souls_bane_tolna_defeated) {
     return;
 }
 %soulbane_curroom = ^souls_bane_room_rage;
+~music_unlock_play(music_Wrath_And_Ruin);
 p_telejump(0_47_81_5_58);
 if (%soulbane_prog = ^souls_bane_started) {
     ~soulbane_voice("Why should I, Tolna, be trapped in such a wretched place? Arrghh, It's not fair! Feel my ANGER!");
@@ -129,6 +199,7 @@ p_telejump(0_51_53_46_59);
 // The hope room (l47_81): the entry tile is beside its exit loc soul_bane_hwall_void_small (13,27), as the confusion room's is; unsourced (For-Tyler list).
 [proc,soulbane_enter_hope]
 %soulbane_curroom = ^souls_bane_room_hope;
+~music_unlock_play(music_No_Way_Out);
 ~soulbane_hope_spawn;
 p_telejump(0_47_81_13_26);
 if (%soulbane_prog = ^souls_bane_confusion_done) {

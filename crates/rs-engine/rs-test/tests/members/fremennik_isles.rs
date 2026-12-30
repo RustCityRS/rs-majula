@@ -15,6 +15,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rs_ver::TypeId;
@@ -392,11 +393,12 @@ fn op_npc(
     npc: &str,
     choices: &[&str],
 ) -> Conversation {
-    let (nid, x, z, _) = npcs(engine, npc)
+    let (nid, ..) = npcs(engine, npc)
         .into_iter()
         .next()
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    beside(engine, client, (x, z));
+    world::meet(engine, client.pid, nid);
+    settle(engine, client, 3);
     client.op_npc(op, nid);
     shown(engine, client, choices)
 }
@@ -1308,6 +1310,10 @@ fn yaks_drop_their_hide() {
             })
         };
         for tick in 0..300 {
+            // Drops lie for 200 ticks: look while they do.
+            if lying(engine) == [true; 4] {
+                break;
+            }
             if tick % 10 == 0 {
                 client.op_npc(2, nid);
                 client.send(ClientProt::NoTimeout, &[]);

@@ -1,6 +1,6 @@
 // Lunar Diplomacy: the dream (map square 27,79): the brazier, the Ethereal Man, the dice, the numerator and the
 // My Life book (dialogue: 2013 transcript, rev 8495653; the games' rules: the 2011 quest page).
-// Rules that no source gives (the dice start state, the lesson counts, the platform and arrival tiles, the
+// Rules that no source gives (the lesson counts, the platform and arrival tiles, the
 // brazier needing a light first) are ours: see the constants file.
 
 // ---- The potion on the kindling, the tinderbox and the kindling on the brazier ----
@@ -21,6 +21,18 @@ if (last_useitem = lunar_moonclan_kindling) {
     inv_setslot(inv, last_useslot, lunar_moonclan_kindling_soaked, 1);
     return;
 }
+
+// 2011 quest page (rev 4305807): the Lunar clothes cannot be taken off in the dream. The staff can.
+[proc,lunar_dream_unequip_check](obj $obj)(boolean)
+if (%lunar_pt3_indream = 1 & ($obj = lunar_helmet | $obj = lunar_torso | $obj = lunar_legs | $obj = lunar_gloves)) {
+    mes("You can't take off your clothes in a dream. Sorry.");
+    return(false);
+}
+if (%lunar_pt3_indream = 1 & ($obj = lunar_boots | $obj = lunar_cape | $obj = lunar_amulet | $obj = lunar_ring)) {
+    mes("You can't take off your clothes in a dream. Sorry.");
+    return(false);
+}
+return(true);
 
 [proc,lunar_dressed]()(boolean)
 if (inv_total(worn, lunar_helmet) < 1 | inv_total(worn, lunar_torso) < 1 | inv_total(worn, lunar_legs) < 1 | inv_total(worn, lunar_gloves) < 1) {
@@ -177,9 +189,8 @@ switch_int(~p_choice2("Of course, I'm ready.", 1, "I'm not ready yet, give me so
 }
 
 // ---- A game of chance: Ethereal Fluke and the dice ----
-// Six dice in three pairs (1 and 6, 2 and 5, 3 and 4 face up, two dice to a pair); Roll turns a die over to its
-// STAND-IN: dice start state and flip rule.
-// opposite face. The pairs and the start (1 1 2 2 3 3) are ours: the 2011 quest page's solutions fit them.
+// Six dice; Roll turns a die over between 1 and 6, 2 and 5 or 3 and 4, to its
+// opposite face. The dice start as 1 to 6 (2011 quest page, rev 4305807).
 
 // Die k's loc list starts at face k (1up_multi shows 1 first, 2up_multi shows 2 first, ... 6up_multi shows 6 first),
 // so a die's face is its position plus k, wrapping at six.
@@ -211,14 +222,15 @@ switch_int($die) {
 return(add(add(add(~lunar_dice_face(1), ~lunar_dice_face(2)), add(~lunar_dice_face(3), ~lunar_dice_face(4))), add(~lunar_dice_face(5), ~lunar_dice_face(6))));
 
 // A new number (20 to 30) and the dice set out again.
+// 2011 quest page (rev 4305807): the dice start as 1 to 6 and go back to it after each number.
 [proc,lunar_dice_new]
 %lunar_dice_curnum = add(20, random(11));
 ~lunar_dice_set(1, 1);
-~lunar_dice_set(2, 1);
-~lunar_dice_set(3, 2);
-~lunar_dice_set(4, 2);
-~lunar_dice_set(5, 3);
-~lunar_dice_set(6, 3);
+~lunar_dice_set(2, 2);
+~lunar_dice_set(3, 3);
+~lunar_dice_set(4, 4);
+~lunar_dice_set(5, 5);
+~lunar_dice_set(6, 6);
 
 [label,lunar_dice_roll](int $die)
 if (%lunar_pt3_indream = 0 | %lunar_dice_curnum = 0 | %lunar_dice_prog >= ^lunar_lesson_won) {
@@ -673,7 +685,7 @@ if (coordz(coord) >= $hz) {
     return;
 }
 anim(human_jump_hurdle, 0);
-// STAND-IN: hurdle fail chance and Agility formula (ours); 80 damage is from the quest page alone.
+// STAND-IN: hurdle fail chance and Agility formula (ours); 80 damage is the 2011 quest page's.
 if (random(100) >= add(60, divide(stat(agility), 3))) {
     queue(damage_player, 0, 80);
     return;

@@ -1,0 +1,252 @@
+// Mazchna (Canifis), Vannaka (Edgeville dungeon) and Chaeldar (Zanaris). %slayer_master:
+// 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar. No 2011 transcript of Chaeldar was found: she
+// speaks the same stand-in lines. STAND-IN: the talk lines are Vannaka's from runescape.wiki "Transcript:Vannaka"
+// (page of 2016), used for both masters; no 2011 transcript of either was found. The new-task
+// and tips lines are the masters' shared ones (tampUNDviEU, 46F9awzZtDc).
+
+[opnpc1,slayer_master_2_multi]
+@slayer_master_talk(1);
+
+[opnpc3,slayer_master_2_multi]
+@slayer_master_get_task(1);
+
+[opnpc1,slayer_master_3]
+@slayer_master_talk(2);
+
+[opnpc3,slayer_master_3]
+@slayer_master_get_task(2);
+
+[opnpc1,slayer_master_4]
+@slayer_master_talk(3);
+
+[opnpc3,slayer_master_4]
+@slayer_master_get_task(3);
+
+[proc,slayer_master_say](int $master, string $text)
+switch_int ($master) {
+    case 1 : ~chatnpc_specific("Mazchna", mazchna_8464, $text);
+    case 2 : ~chatnpc_specific("Vannaka", slayer_master_3, $text);
+    case 3 : ~chatnpc_specific("Chaeldar", slayer_master_4, $text);
+    case default : ~chatnpc_specific("Turael", turael_8461, $text);
+}
+
+[label,slayer_master_talk](int $master)
+~slayer_master_say($master, "<p,neutral>'Ello, and what are you after then?");
+if (%slayer_count = 0 & %slayer_last_target = 0) {
+    if (~p_choice2("Who are you?", 1, "Do you have anything for trade?", 2) = 1) {
+        @slayer_master_who_are_you($master);
+    }
+    ~chatplayer("<p,quiz>Do you have anything for trade?");
+    return;
+}
+if (~p_choice2("I need another assignment.", 1, "Do you have anything for trade?", 2) = 2) {
+    ~chatplayer("<p,quiz>Do you have anything for trade?");
+    return;
+}
+~chatplayer("<p,neutral>I need another assignment.");
+@slayer_master_get_task($master);
+
+[label,slayer_master_who_are_you](int $master)
+~chatplayer("<p,quiz>Who are you?");
+~slayer_master_say($master, "<p,neutral>I'm one of the elite Slayer Masters.");
+if (~p_choice2("What's a slayer?", 1, "Never heard of you.", 2) = 2) {
+    ~chatplayer("<p,neutral>Never heard of you.");
+    ~slayer_master_say($master, "<p,neutral>That's because my foe never lives to talk of me. We slayers are a dangerous bunch.");
+    return;
+}
+~chatplayer("<p,quiz>What's a slayer?");
+~slayer_master_say($master, "<p,shock>Oh dear, what do they teach you in school?");
+~chatplayer("<p,confused>Well...er...");
+~slayer_master_say($master, "<p,neutral>I suppose I'll have to educate you then. A slayer is someone who is trained to fight specific creatures. They know that creatures every weakness and strength. As you can guess it makes killing them a lot easier.");
+if (~p_choice2("Wow, can you teach me?", 1, "Sounds useless to me.", 2) = 2) {
+    ~chatplayer("<p,neutral>Sounds useless to me.");
+    ~slayer_master_say($master, "<p,neutral>Suit yourself.");
+    return;
+}
+~chatplayer("<p,happy>Wow, can you teach me?");
+@slayer_master_get_task($master);
+
+[label,slayer_master_get_task](int $master)
+if (%slayer_count > 0) {
+    // The line of Duradel over NPC Contact (lJONq8CFoB4, 2011).
+    ~slayer_master_say($master, "<p,neutral>You're still hunting <~slayer_task_name(%slayer_target)>; come back when you've finished your task.");
+    return;
+}
+def_int $needed = 20;
+if ($master = 2) {
+    $needed = 40;
+} else if ($master = 3) {
+    $needed = 70;
+}
+if (~player_combat_level < $needed) {
+    ~slayer_master_say($master, "<p,neutral>Sorry, but you're not strong enough to be taught by me.");
+    if (~player_combat_level < 20) {
+        ~slayer_master_say($master, "<p,neutral>Your best trainer would be Turael in Burthorpe.");
+    }
+    return;
+}
+// Mazchna also asks for Priest in Peril; no source for what he says without it.
+if ($master = 1 & %priestperil < ^priestperil_complete) {
+    return;
+}
+// Chaeldar is in Zanaris; no source for what she says without Lost City.
+if ($master = 3 & %zanaris < ^zanaris_complete) {
+    return;
+}
+def_int $first = %slayer_last_target;
+~slayer_master_assign($master);
+~slayer_master_say($master, "<p,happy>Excellent, you're doing great. Your new task is to kill <tostring(%slayer_count)> <~slayer_task_name(%slayer_target)>.");
+if (inv_total(inv, slayer_gem) = 0) {
+    if (inv_freespace(inv) > 0) {
+        inv_add(inv, slayer_gem, 1);
+    } else {
+        obj_add(coord, slayer_gem, 1, ^lootdrop_duration);
+    }
+    if ($first = 0) {
+        ~slayer_master_say($master, "<p,neutral>You'll also need this enchanted gem - it allows Slayer Masters like myself to contact you and update you on your progress.");
+    }
+}
+if (~p_choice2("Got any tips for me?", 1, "Okay, great!", 2) = 1) {
+    ~chatplayer("<p,quiz>Got any tips for me?");
+    return;
+}
+~chatplayer("<p,happy>Okay, great!");
+~slayer_master_say($master, "<p,happy>Good luck! Don't forget to come back when you need a new assignment.");
+
+[proc,slayer_master_assign](int $master)
+def_int $total = 0;
+def_int $task = 1;
+while ($task <= 108) {
+    $total = calc($total + ~slayer_master_weight($master, $task));
+    $task = calc($task + 1);
+}
+def_int $roll = random($total);
+$task = 0;
+while ($roll >= 0) {
+    $task = calc($task + 1);
+    $roll = calc($roll - ~slayer_master_weight($master, $task));
+}
+%slayer_master = $master;
+%slayer_target = $task;
+%slayer_last_target = $task;
+// Jagex Knowledge Base (2011, "Slayer Masters") amounts.
+if ($master = 1) {
+    if ($task = 108) {
+        %slayer_count = calc(30 + random(30));
+    } else {
+        %slayer_count = calc(40 + random(30));
+    }
+} else if ($master = 3) {
+    switch_int ($task) {
+        case 58 : %slayer_count = calc(30 + random(30));
+        case 56 : %slayer_count = calc(60 + random(30));
+        case default : %slayer_count = calc(110 + random(60));
+    }
+} else if ($task = 24 | $task = 54 | $task = 65) {
+    %slayer_count = calc(30 + random(30));
+} else {
+    %slayer_count = calc(60 + random(60));
+}
+
+// Slayer levels: Slayer.wiki "Slayer assignment" (May 2011).
+[proc,slayer_task_level](int $task)(int)
+switch_int ($task) {
+    case 39 : return(5);
+    case 69 : return(42);
+    case 46 : return(75);
+    case 80 : return(58);
+    case 45 : return(70);
+    case 37 : return(10);
+    case 38 : return(15);
+    case 62 : return(17);
+    case 51 : return(20);
+    case 68 : return(22);
+    case 44 : return(25);
+    case 47 : return(30);
+    case 70 : return(33);
+    case 43 : return(40);
+    case 40 : return(45);
+    case 48 : return(50);
+    case 50 : return(52);
+    case 36 : return(55);
+    case 41 : return(60);
+    case 49 : return(65);
+    case default : return(1);
+}
+
+// The task's weight for this player: 0 when the master does not give it, it was the last one
+// given, or the player cannot do it. STAND-IN: weights are close range (no 2011 table).
+// Not given, since the monsters cannot be fought here: mogres, wall beasts, molanisks,
+// killerwatts, sea snakes, jungle horrors, brine rats, werewolves, warped tortoises (no crystal
+// chime), mutated zygomites (nothing turns the fungi into them), jungle strykewyrms (nothing
+// wakes the mounds).
+[proc,slayer_master_weight](int $master, int $task)(int)
+if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task)) {
+    return(0);
+}
+if ($master = 1) {
+    return(~mazchna_weight($task));
+}
+if ($master = 3) {
+    // Quest requirements: the fan wiki's 2026 list (a later source). Rum Deal and Lost City
+    // are asked in full.
+    switch_int ($task) {
+        case 35 :
+            if (%horrorquest < ^horror_complete) {
+                return(0);
+            }
+        case 56 :
+            if (%regicide_quest < ^regicide_complete) {
+                return(0);
+            }
+        case 69 :
+            if (%rum_deal_quest < ^rum_deal_complete) {
+                return(0);
+            }
+        case 80 :
+            if (%varplayer_655 < ^cabinfever_complete) {
+                return(0);
+            }
+    }
+}
+// Slayer Tower, vampyres and Mort'ton are behind Priest in Peril; otherworldly beings are in Zanaris.
+switch_int ($task) {
+    case 34, 38, 39, 40, 41, 46, 64 :
+        if (%priestperil < ^priestperil_complete) {
+            return(0);
+        }
+    case 55 :
+        if (%zanaris < ^zanaris_complete) {
+            return(0);
+        }
+}
+if ($master = 3) {
+    return(~chaeldar_weight($task));
+}
+return(~vannaka_weight($task));
+
+[proc,mazchna_weight](int $task)(int)
+switch_int ($task) {
+    case 38, 44, 39, 47 : return(20);
+    case 51 : return(15);
+    case 8, 13, 78, 37, 62, 108, 68, 22, 77, 12, 23, 14, 21, 19, 53, 11, 34, 9, 10 : return(10);
+    case default : return(0);
+}
+
+[proc,vannaka_weight](int $task)(int)
+switch_int ($task) {
+    case 41, 49 : return(25);
+    case 48, 70, 50 : return(20);
+    case 38, 54, 34, 36 : return(15);
+    case 79, 43, 44, 65, 108, 23, 24, 14, 15, 19, 40, 28, 17, 20, 55, 47, 64, 32, 33 : return(10);
+    case default : return(0);
+}
+
+// STAND-IN: close range (see the plan's task-odds.md).
+[proc,chaeldar_weight](int $task)(int)
+switch_int ($task) {
+    case 41, 43, 48, 80, 49, 46, 50, 36, 45 : return(15);
+    case 25, 58, 35, 56, 69, 16, 70, 40, 53, 28, 32, 18 : return(10);
+    case 38, 37, 39 : return(5);
+    case default : return(0);
+}
