@@ -348,7 +348,11 @@ fn to_spirit_farm(engine: &mut Engine, client: &mut HarnessClient) {
     tick(engine, 3);
     operate_ring(client);
     tick(engine, 6);
-    assert!(near(engine, client, SPIRIT_FARM), "{:?}", at(engine, client));
+    assert!(
+        near(engine, client, SPIRIT_FARM),
+        "{:?}",
+        at(engine, client)
+    );
 }
 
 #[test]
@@ -375,8 +379,8 @@ fn the_mine_is_collapsed_after_the_skeleton_is_looted() {
         client.op_loc(2, REAL_ENTRANCE.0, REAL_ENTRANCE.1, entrance);
         let said = messages_after(engine, &mut client, 10);
         assert!(
-            said.iter().any(|m| m
-                == "You mine away the support from the cave entrance and it collapses."),
+            said.iter()
+                .any(|m| m == "You mine away the support from the cave entrance and it collapses."),
             "{said:?}"
         );
         assert_ne!(var(engine, &client, SUM2_VAR1) & COLLAPSED, 0);
@@ -446,7 +450,271 @@ fn a_familiar_the_beast_knows_is_devoured_and_a_blue_one_lures_it_in() {
             said.extend(messages_after(engine, &mut client, 1));
         }
         assert_eq!(stage(engine, &client), 15, "{said:?}");
-        let (x, z) = at(engine, &client);
-        assert!(x.abs_diff(2885) <= 3 && z.abs_diff(4372) <= 3, "({x}, {z})");
+        // The player's own copy of the cave, not the map's.
+        let (x, _) = at(engine, &client);
+        assert!(!(2880..2944).contains(&x), "{:?}", at(engine, &client));
+    });
+}
+
+const HITS: &str = "sum2_beast_hits";
+
+fn set_varbit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let (varp, lsb, msb) = (bit.basevar, bit.start_bit as u32, bit.end_bit as u32);
+    let mask = ((1i64 << (msb - lsb + 1)) - 1) as i32;
+    let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
+    let cur = vars.get(varp).as_int();
+    vars.set(
+        varp,
+        VarValue::Int((cur & !(mask << lsb)) | ((value & mask) << lsb)),
+    );
+}
+
+fn varbit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let (lsb, width) = (
+        bit.start_bit as u32,
+        bit.end_bit as u32 - bit.start_bit as u32 + 1,
+    );
+    let vars = &engine.harness_player(client.pid).unwrap().vars;
+    (vars.get(bit.basevar).as_int() >> lsb) & ((1i64 << width) - 1) as i32
+}
+
+/// From the spirit door into the player's copy of the cave, answering Meranek. Gives the copy's
+/// south-west corner.
+fn enter_cave(engine: &mut Engine, client: &mut HarnessClient, answer: &str) -> (u16, u16) {
+    engine.harness_telejump(client.pid, SPIRIT_DOOR.0, 0, SPIRIT_DOOR.1);
+    tick(engine, 3);
+    client.packets();
+    let entrance = id(engine, "loc", "sum2_cave_entrance_multi2");
+    client.op_loc(1, SPIRIT_ENTRANCE.0, SPIRIT_ENTRANCE.1, entrance);
+    client.send(ClientProt::NoTimeout, &[]);
+    tick(engine, 4);
+    let talk = converse(engine, client, &[answer], 120);
+    assert!(talk.unanswered.is_none(), "{:?}", talk.texts);
+    tick(engine, 2);
+    let (x, z) = at(engine, client);
+    assert!(!(2880..2944).contains(&x), "({x}, {z})");
+    (x - 5, z - 20)
+}
+
+/// A player in the cave's first room, the Beast lured, wearing the amulet.
+fn in_the_room(engine: &mut Engine) -> (HarnessClient, (u16, u16)) {
+    let mut client = lurer(engine, COLLAPSED);
+    set_var(engine, &client, SUM2_VAR1, 15 | COLLAPSED);
+    set_varbit(engine, &client, "life_points", 990);
+    let base = enter_cave(engine, &mut client, "Yes, I am.");
+    (client, base)
+}
+
+fn beast(engine: &Engine) -> Option<(u16, u16)> {
+    let beast = engine
+        .cache
+        .npcs
+        .get_by_debugname("sum2_spirit_beast_powerful_stage_1")
+        .unwrap()
+        .id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == TypeId::new(beast))
+        .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+}
+
+/// Ticks on with life kept full until `done` or `max` ticks.
+fn survive(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    max: usize,
+    done: impl Fn(&mut Engine, &HarnessClient, &[String]) -> bool,
+) -> Vec<String> {
+    let mut said = Vec::new();
+    for _ in 0..max {
+        set_varbit(engine, client, "life_points", 990);
+        said.extend(messages_after(engine, client, 1));
+        if done(engine, client, &said) {
+            break;
+        }
+    }
+    said
+}
+
+fn use_on_pyre(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    pit: (u16, u16),
+    loc: &str,
+    slot: u16,
+    obj: &str,
+) -> Vec<String> {
+    let loc = id(engine, "loc", loc);
+    let obj = id(engine, "obj", obj);
+    client.packets();
+    client.op_loc_t(pit.0, pit.1, loc, BACKPACK, slot, obj);
+    survive(engine, client, 4, |_, _, _| false)
+}
+
+#[test]
+fn three_lit_pyres_of_cursed_willow_drive_the_beast_deeper_in() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, base) = in_the_room(engine);
+        give(engine, &client, 0, "tinderbox");
+        give(engine, &client, 1, "mithril_axe");
+
+        engine.harness_telejump(client.pid, base.0 + 8, 0, base.1 + 45);
+        tick(engine, 2);
+        client.packets();
+        let roots = id(engine, "loc", "sum1_cave_roots1_cursed_multi");
+        client.op_loc(1, base.0 + 7, base.1 + 45, roots);
+        let said = survive(engine, &mut client, 80, |engine, client, _| {
+            count(engine, client, "inv", "sum2_willow_logs_cursed") > 0
+        });
+        assert!(
+            said.iter()
+                .any(|m| m == "You swing your hatchet at the tree."),
+            "{said:?}"
+        );
+        assert!(
+            said.iter().any(|m| m == "You get some cursed willow logs."),
+            "{said:?}"
+        );
+
+        let states = [
+            "sum1_cave_pyre_logs_0",
+            "sum2_cave_pyre_logs_3",
+            "sum2_cave_pyre_logs_6",
+            "sum2_cave_pyre_logs_9",
+            "sum2_cave_pyre_logs_12",
+        ];
+        // Logs stacked and not lit are gone once the player leaves.
+        let pit = (base.0 + 13, base.1 + 36);
+        inv_named(engine, &client, "inv").clear();
+        give(engine, &client, 2, "sum2_willow_logs_cursed");
+        engine.harness_telejump(client.pid, pit.0 - 1, 0, pit.1);
+        tick(engine, 2);
+        let said = use_on_pyre(
+            engine,
+            &mut client,
+            pit,
+            states[0],
+            2,
+            "sum2_willow_logs_cursed",
+        );
+        assert!(
+            said.iter().any(|m| m == "You add logs to the pyre."),
+            "{said:?}"
+        );
+        engine.harness_telejump(client.pid, base.0 + 4, 0, base.1 + 18);
+        tick(engine, 2);
+        let exit = id(engine, "loc", "sum1_cave_exit");
+        client.op_loc(1, base.0 + 3, base.1 + 18, exit);
+        survive(engine, &mut client, 8, |_, _, _| false);
+        assert!(
+            near(engine, &client, SPIRIT_DOOR),
+            "{:?}",
+            at(engine, &client)
+        );
+        let base = enter_cave(engine, &mut client, "I'm ready.");
+
+        for (lit, (x, z)) in [(13, 36), (14, 50), (20, 41)].into_iter().enumerate() {
+            let pit = (base.0 + x, base.1 + z);
+            inv_named(engine, &client, "inv").clear();
+            give(engine, &client, 0, "tinderbox");
+            engine.harness_telejump(client.pid, pit.0 - 1, 0, pit.1);
+            tick(engine, 2);
+            for (n, state) in states.into_iter().enumerate() {
+                give(engine, &client, 2, "sum2_willow_logs_cursed");
+                use_on_pyre(
+                    engine,
+                    &mut client,
+                    pit,
+                    state,
+                    2,
+                    "sum2_willow_logs_cursed",
+                );
+                assert_eq!(
+                    count(engine, &client, "inv", "sum2_willow_logs_cursed"),
+                    0,
+                    "pit {lit} log {n}"
+                );
+                if n == 0 {
+                    let said = use_on_pyre(engine, &mut client, pit, states[1], 0, "tinderbox");
+                    assert!(
+                        said.iter()
+                            .any(|m| m == "Your pyre is not built up enough to set fire to it."),
+                        "{said:?}"
+                    );
+                }
+            }
+            // The Beast a few spaces off: its five tiles against the pit.
+            survive(engine, &mut client, 100, |engine, _, _| {
+                beast(engine).is_some_and(|(bx, bz)| {
+                    let dx = bx.saturating_sub(pit.0).max(pit.0.saturating_sub(bx + 4));
+                    let dz = bz.saturating_sub(pit.1).max(pit.1.saturating_sub(bz + 4));
+                    dx.max(dz) <= 5
+                })
+            });
+            let at_beast = beast(engine);
+            let said = use_on_pyre(
+                engine,
+                &mut client,
+                pit,
+                "sum2_cave_pyre_logs_15",
+                0,
+                "tinderbox",
+            );
+            assert_eq!(
+                varbit(engine, &client, HITS),
+                lit as i32 + 1,
+                "pit {pit:?} beast {at_beast:?} {said:?}"
+            );
+            if lit == 2 {
+                assert!(
+                    said.iter().any(|m| m
+                        == "The Beast seems to have had enough for now and walks deeper into the cave."),
+                    "{said:?}"
+                );
+            }
+        }
+        assert_eq!(stage(engine, &client), 20);
+        assert_eq!(beast(engine), None);
+    });
+}
+
+#[test]
+fn the_beast_blasts_the_tile_the_player_stands_on() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = in_the_room(engine);
+        assert!(beast(engine).is_some());
+        for _ in 0..60 {
+            messages_after(engine, &mut client, 1);
+            if varbit(engine, &client, "life_points") <= 690 {
+                return;
+            }
+        }
+        panic!(
+            "no blast: {} life, beast {:?}",
+            varbit(engine, &client, "life_points"),
+            beast(engine)
+        );
+    });
+}
+
+#[test]
+fn a_death_in_the_cave_is_left_by_the_wilderness_wall_and_the_fires_are_remembered() {
+    runner::on_loaded_engine(|engine| {
+        let (mut client, _) = in_the_room(engine);
+        set_varbit(engine, &client, HITS, 1);
+        set_varbit(engine, &client, "life_points", 10);
+        for _ in 0..60 {
+            messages_after(engine, &mut client, 1);
+            if near(engine, &client, AT_WALL) {
+                assert_eq!(varbit(engine, &client, HITS), 1);
+                return;
+            }
+        }
+        panic!("still at {:?}", at(engine, &client));
     });
 }
