@@ -1,0 +1,557 @@
+// Wood trees: seedlings in plant pots, the five tree patches, check health,
+// chopping, stumps, willow branches and the tree gardeners (2011 wiki, Farming
+// and Seed). The ops are on the base loc; its varbit picks what the client shows.
+
+[oploc1,farming_tree_patch_1] @farming_tree_op1;
+[oploc1,farming_tree_patch_2] @farming_tree_op1;
+[oploc1,farming_tree_patch_3] @farming_tree_op1;
+[oploc1,farming_tree_patch_4] @farming_tree_op1;
+[oploc1,farming_tree_patch_5] @farming_tree_op1;
+
+[oplocu,farming_tree_patch_1] @farming_tree_use;
+[oplocu,farming_tree_patch_2] @farming_tree_use;
+[oplocu,farming_tree_patch_3] @farming_tree_use;
+[oplocu,farming_tree_patch_4] @farming_tree_use;
+[oplocu,farming_tree_patch_5] @farming_tree_use;
+
+// No sourced Inspect line for a tree patch: it says nothing.
+[oploc2,farming_tree_patch_1] ~farming_grow;
+[oploc2,farming_tree_patch_2] ~farming_grow;
+[oploc2,farming_tree_patch_3] ~farming_grow;
+[oploc2,farming_tree_patch_4] ~farming_grow;
+[oploc2,farming_tree_patch_5] ~farming_grow;
+
+[oploc4,farming_tree_patch_1] @skill_guide(farming, 2);
+[oploc4,farming_tree_patch_2] @skill_guide(farming, 2);
+[oploc4,farming_tree_patch_3] @skill_guide(farming, 2);
+[oploc4,farming_tree_patch_4] @skill_guide(farming, 2);
+[oploc4,farming_tree_patch_5] @skill_guide(farming, 2);
+
+[opheldu,acorn] @farming_seed_pot;
+[opheldu,willow_seed] @farming_seed_pot;
+[opheldu,maple_seed] @farming_seed_pot;
+[opheldu,yew_seed] @farming_seed_pot;
+[opheldu,magic_tree_seed] @farming_seed_pot;
+[opheldu,plantpot_acorn] @farming_water_seedling;
+[opheldu,plantpot_willow_seed] @farming_water_seedling;
+[opheldu,plantpot_maple_seed] @farming_water_seedling;
+[opheldu,plantpot_yew_seed] @farming_water_seedling;
+[opheldu,plantpot_magic_tree_seed] @farming_water_seedling;
+
+// The cache's "Pay" op on each tree gardener.
+[opnpc3,alain] @farming_pay_tree(farming_tree_patch_1);
+[opnpc3,heskel] @farming_pay_tree(farming_tree_patch_2);
+[opnpc3,farming_gardener_tree_3] @farming_pay_tree(farming_tree_patch_3);
+[opnpc3,fayeth] @farming_pay_tree(farming_tree_patch_4);
+[opnpc3,farming_gardener_tree_gnome] @farming_pay_tree(farming_tree_patch_5);
+
+[proc,farming_tree_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_tree_patch_1 : return(0);
+    case farming_tree_patch_2 : return(1);
+    case farming_tree_patch_3 : return(2);
+    case farming_tree_patch_4 : return(3);
+    case farming_tree_patch_5 : return(4);
+}
+return(-1);
+
+// A patch value's tree: 1 oak, 2 willow, 3 maple, 4 yew, 5 magic; 0 for weeds.
+[proc,farming_tree_kind](int $value)(int)
+// STAND-IN: 192 to 197 are six more grown willows in the cache; taken as one to
+// six branches, as no source says which is which.
+if ($value >= ^farming_willow_branches & $value < calc(^farming_willow_branches + 6)) {
+    return(2);
+}
+if ($value >= ^farming_willow_branches) {
+    return(0);
+}
+def_int $base = modulo($value, ^farming_state);
+if ($base >= 8 & $base <= 14) {
+    return(1);
+}
+if ($base >= 15 & $base <= 23) {
+    return(2);
+}
+if ($base >= 24 & $base <= 34) {
+    return(3);
+}
+if ($base >= 35 & $base <= 47) {
+    return(4);
+}
+if ($base >= 48 & $base <= 62) {
+    return(5);
+}
+return(0);
+
+// A tree patch's states are not the allotment's: 64 up is diseased, 128 up dead.
+[proc,farming_tree_state](int $value)(int)
+if ($value >= ^farming_willow_branches) {
+    return(0);
+}
+return(divide($value, ^farming_state));
+
+// The planted and check-health values (the cache's multiloc), the level and the
+// planting and check-health experience in tenths (2011 wiki, Seed).
+[proc,farming_tree_stats](int $kind)(int, int, int, int, int)
+switch_int ($kind) {
+    case 1 : return(8, 12, 15, 140, 4673);
+    case 2 : return(15, 21, 30, 250, 14563);
+    case 3 : return(24, 32, 45, 450, 34034);
+    case 4 : return(35, 45, 60, 810, 70699);
+}
+return(48, 60, 75, 1455, 137683);
+
+[proc,farming_tree_check](int $kind)(int)
+def_int $planted;
+def_int $check;
+def_int $level;
+def_int $plant_xp;
+def_int $check_xp;
+$planted, $check, $level, $plant_xp, $check_xp = ~farming_tree_stats($kind);
+return($check);
+
+[proc,farming_tree_sapling](obj $sapling)(int)
+switch_obj ($sapling) {
+    case plantpot_oak_sapling : return(1);
+    case plantpot_willow_sapling : return(2);
+    case plantpot_maple_sapling : return(3);
+    case plantpot_yew_sapling : return(4);
+    case plantpot_magic_tree_sapling : return(5);
+}
+return(0);
+
+[proc,farming_tree_root](int $kind)(namedobj)
+switch_int ($kind) {
+    case 1 : return(oak_roots);
+    case 2 : return(willow_roots);
+    case 3 : return(maple_roots);
+    case 4 : return(yew_roots);
+}
+return(magic_roots);
+
+// The five-minute clock's trees: elapsed five-minute cycles and forty-minute ones.
+[proc,farming_tree_advance](int $value, int $elapsed, int $forties, int $patch)(int)
+def_int $new = ~farming_regrow($value, $elapsed);
+def_int $kind = ~farming_tree_kind($new);
+if ($kind = 0) {
+    return($new);
+}
+def_int $check = ~farming_tree_check($kind);
+// STAND-IN: stump regrowth time, the next five-minute cycle; no source times a
+// farmed stump.
+if ($new = calc($check + 2)) {
+    return(calc($check + 1));
+}
+// STAND-IN: a grown willow sprouts a branch each five-minute cycle, up to six.
+if ($kind = 2 & ($new = calc($check + 1) | $new >= ^farming_willow_branches)) {
+    def_int $branches = 0;
+    if ($new >= ^farming_willow_branches) {
+        $branches = calc($new - ^farming_willow_branches + 1);
+    }
+    return(calc(^farming_willow_branches - 1 + min(6, $branches + min(6, $elapsed))));
+}
+def_int $i = 0;
+while ($i < min($forties, 14)) {
+    $new = ~farming_tree_cycle($new, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_tree_cycle](int $value, int $patch)(int)
+def_int $state = ~farming_tree_state($value);
+def_int $check = ~farming_tree_check(~farming_tree_kind($value));
+// A diseased tree left alone dies (2011 wiki, Farming).
+if ($state = 1) {
+    return(calc($value + ^farming_state));
+}
+if ($state > 1 | $value >= $check) {
+    return($value);
+}
+def_int $new = calc($value + 1);
+if ($new >= $check | testbit(%farming_tree_state, calc(^farming_tree_paid_bit + $patch)) = ^true) {
+    return($new);
+}
+// STAND-IN: disease chance a cycle, in 1000, the allotment's: 65 untreated, 55
+// compost, 46 supercompost. No source gives a tree's.
+def_int $chance = 65;
+def_int $compost = ~farming_tree_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($new + ^farming_state));
+}
+return($new);
+
+[proc,farming_tree_compost](int $patch)(int)
+return(getbit_range(%farming_tree_state, calc($patch * 2), calc($patch * 2 + 1)));
+
+[proc,farming_tree_empty](loc $patch)
+def_int $index = ~farming_tree_index($patch);
+~farming_set_patch($patch, ^farming_weeded);
+%farming_tree_state = setbit_range_toint(%farming_tree_state, 0, calc($index * 2), calc($index * 2 + 1));
+%farming_tree_state = clearbit(%farming_tree_state, calc(^farming_tree_paid_bit + $index));
+
+[label,farming_tree_op1]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_tree_kind($value);
+if ($kind = 0) {
+    if ($value < ^farming_weeded) {
+        @farming_rake;
+    }
+    return;
+}
+def_int $planted;
+def_int $check;
+def_int $level;
+def_int $plant_xp;
+def_int $check_xp;
+$planted, $check, $level, $plant_xp, $check_xp = ~farming_tree_stats($kind);
+def_int $state = ~farming_tree_state($value);
+if ($state = 2 | $value = calc($check + 2)) {
+    @farming_tree_clear;
+}
+if ($state = 1 | $value < $check) {
+    return;
+}
+if ($value = $check) {
+    ~farming_set_patch(loc_type, calc($check + 1));
+    mes("You examine the tree for signs of disease and find that it is in perfect health.");
+    stat_advance(farming, $check_xp);
+    return;
+}
+@farming_tree_chop;
+
+[label,farming_tree_use]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+switch_obj (last_useitem) {
+    case rake :
+        if ($value < ^farming_weeded) {
+            @farming_rake;
+        }
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_tree_clear;
+    case bucket_compost, bucket_supercompost : @farming_tree_compost_patch;
+    case plantpot_oak_sapling, plantpot_willow_sapling, plantpot_maple_sapling, plantpot_yew_sapling, plantpot_magic_tree_sapling : @farming_tree_plant;
+    case secateurs, fairy_enchanted_secateurs : @farming_tree_prune;
+    // Trees are not watered, and plant cure does not cure them (2011 wiki, Farming).
+    case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8, plant_cure : return;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,farming_tree_compost_patch]
+def_int $patch = ~farming_tree_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_tree_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+def_int $compost = 1;
+if ($bucket = bucket_supercompost) {
+    $compost = 2;
+}
+%farming_tree_state = setbit_range_toint(%farming_tree_state, $compost, calc($patch * 2), calc($patch * 2 + 1));
+if ($compost = 2) {
+    stat_advance(farming, ^farming_supercompost_xp);
+    mes("You treat the tree patch with supercompost.");
+    return;
+}
+stat_advance(farming, ^farming_compost_xp);
+// Template of the supercompost line.
+mes("You treat the tree patch with compost.");
+
+[label,farming_tree_plant]
+def_obj $sapling = last_useitem;
+def_int $slot = last_useslot;
+def_int $planted;
+def_int $check;
+def_int $level;
+def_int $plant_xp;
+def_int $check_xp;
+$planted, $check, $level, $plant_xp, $check_xp = ~farming_tree_stats(~farming_tree_sapling($sapling));
+// No sourced line for a missing level or spade: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level | inv_total(inv, spade) < 1) {
+    return;
+}
+anim(human_dig, 0);
+// STAND-IN: planting time, 3 ticks.
+p_delay(2);
+// STAND-IN: the empty pot comes back; no source says either way.
+inv_setslot(inv, $slot, plantpot_empty, 1);
+~farming_set_patch(loc_type, $planted);
+stat_advance(farming, $plant_xp);
+anim(null, 0);
+def_string $name = lowercase(oc_name($sapling));
+mes("You plant the <$name> in the tree patch.");
+
+// Dead trees and stumps are dug out; a stump gives the tree's roots.
+[label,farming_tree_clear]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_tree_kind($value);
+if ($kind = 0 | inv_total(inv, spade) < 1) {
+    return;
+}
+def_boolean $dead = false;
+if (~farming_tree_state($value) = 2) {
+    $dead = true;
+} else if ($value ! calc(~farming_tree_check($kind) + 2)) {
+    return;
+}
+def_namedobj $root = ~farming_tree_root($kind);
+// No sourced line for a full pack: the stump stays.
+if ($dead = false & inv_freespace(inv) < 1) {
+    return;
+}
+anim(human_dig, 0);
+if ($dead = true) {
+    mes("You start digging the farming patch...");
+}
+// STAND-IN: digging time, 3 ticks.
+p_delay(2);
+~farming_tree_empty(loc_type);
+anim(null, 0);
+if ($dead = true) {
+    mes("You have successfully cleared this patch for new crops.");
+    return;
+}
+inv_add(inv, $root, 1);
+mes("You dig up the tree stump.");
+
+// Secateurs cure a diseased tree, and cut a branch from a grown willow (2011
+// wiki, Farming: 6 experience).
+[label,farming_tree_prune]
+def_int $value = ~farming_patch_value(loc_type);
+def_boolean $diseased = false;
+if (~farming_tree_state($value) = 1) {
+    $diseased = true;
+} else if ($value < ^farming_willow_branches | ~farming_tree_kind($value) ! 2 | inv_freespace(inv) < 1) {
+    return;
+}
+anim(pruning_all, 0);
+sound_synth(farming_prune, 1, 0);
+// STAND-IN: pruning time, 3 ticks.
+p_delay(2);
+if ($diseased = true) {
+    ~farming_set_patch(loc_type, calc($value - ^farming_state));
+    return;
+}
+if ($value = ^farming_willow_branches) {
+    ~farming_set_patch(loc_type, calc(~farming_tree_check(2) + 1));
+} else {
+    ~farming_set_patch(loc_type, calc($value - 1));
+}
+inv_add(inv, willow_branch, 1);
+stat_advance(farming, 60);
+
+// The farmed tree as a woodcutting tree: the patch's loc is never changed, its
+// stump is a patch value.
+[proc,farming_tree_woodcutting](int $kind)(dbrow)
+def_loc $tree = magic_tree;
+switch_int ($kind) {
+    case 1 : $tree = oaktree;
+    case 2 : $tree = willowtree;
+    case 3 : $tree = maple_tree;
+    case 4 : $tree = yewtree;
+}
+db_find(woodcutting_trees:tree, $tree);
+return(db_findnext);
+
+// The axe, when this patch can be chopped now; null otherwise.
+[proc,farming_tree_axe]()(obj, dbrow)
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $kind = ~farming_tree_kind($value);
+if ($kind = 0 | ~farming_tree_state($value) ! 0) {
+    return(null, null);
+}
+def_int $check = ~farming_tree_check($kind);
+if ($value ! calc($check + 1) & $value < ^farming_willow_branches) {
+    return(null, null);
+}
+def_dbrow $data = ~farming_tree_woodcutting($kind);
+def_int $level = db_getfield($data, woodcutting_trees:levelrequired, 0);
+if (stat(woodcutting) < $level) {
+    anim(null, 0);
+    mes("You need a Woodcutting level of <tostring($level)> to chop down this tree.");
+    return(null, null);
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("Your inventory is too full to hold any more logs.");
+    return(null, null);
+}
+return(~woodcutting_axe_checker(true), $data);
+
+// Re-enters through op1: a tree patch loc has no third op, so p_oploc(3) is dropped.
+[label,farming_tree_chop]
+def_obj $axe;
+def_dbrow $data;
+$axe, $data = ~farming_tree_axe;
+if ($axe = null) {
+    return;
+}
+if (%action_delay < map_clock) {
+    // A fresh click, not the repeat one tick after a roll: say it once.
+    if (%action_delay < calc(map_clock - 1)) {
+        anim(oc_param($axe, woodcutting_anim), 0);
+        mes("You swing your hatchet at the tree.");
+    }
+    %action_delay = calc(map_clock + 3);
+} else if (%action_delay = map_clock) {
+    anim(oc_param($axe, woodcutting_anim), 0);
+    def_int $low;
+    def_int $high;
+    $low, $high = ~woodcutting_successchance($data, $axe);
+    if (stat_random(woodcutting, $low, $high) = true) {
+        def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
+        mes("You get some <lowercase(oc_name($product))>.");
+        ~givexp(woodcutting, db_getfield($data, woodcutting_trees:productexp, 0));
+        inv_add(inv, $product, 1);
+        // An ordinary tree's 1 in 8 to fall.
+        if (random(8) = 0) {
+            def_int $kind = ~farming_tree_kind(~farming_patch_value(loc_type));
+            ~farming_set_patch(loc_type, calc(~farming_tree_check($kind) + 2));
+            anim(null, 0);
+            return;
+        }
+    }
+}
+p_oploc(1);
+
+// Payments: 2011 wiki, Seed.
+[proc,farming_tree_payment](int $kind)(obj, int)
+switch_int ($kind) {
+    case 1 : return(basket_tomato_5, 1);
+    case 2 : return(basket_apple_5, 1);
+    case 3 : return(basket_orange_5, 1);
+    case 4 : return(cactus_spine, 10);
+}
+return(coconut, 25);
+
+// A grown tree is felled for 200 coins (the 2011-05-01 video's menu); a growing
+// one is watched for its payment. Anything else has no sourced line.
+[label,farming_pay_tree](loc $patch)
+~farming_grow;
+def_int $value = ~farming_patch_value($patch);
+def_int $kind = ~farming_tree_kind($value);
+if ($kind = 0 | ~farming_tree_state($value) > 1) {
+    return;
+}
+def_int $check = ~farming_tree_check($kind);
+if (~farming_tree_state($value) = 0 & $value >= $check) {
+    if (~p_choice2_header("Yes, get rid of the tree.", 1, "No thanks.", 2, "Pay 200 gp to have the tree chopped down?") = 1) {
+        if (inv_total(inv, coins) < 200) {
+            return;
+        }
+        inv_del(inv, coins, 200);
+        ~farming_tree_empty($patch);
+    }
+    return;
+}
+def_int $index = ~farming_tree_index($patch);
+if (~farming_tree_state($value) ! 0 | testbit(%farming_tree_state, calc(^farming_tree_paid_bit + $index)) = ^true) {
+    return;
+}
+def_obj $payment;
+def_int $count;
+$payment, $count = ~farming_tree_payment($kind);
+// Notes are accepted; items are taken first (2011 wiki, Farming).
+if (inv_total(inv, $payment) < $count) {
+    $payment = oc_cert($payment);
+    if (inv_total(inv, $payment) < $count) {
+        return;
+    }
+}
+inv_del(inv, $payment, $count);
+%farming_tree_state = setbit(%farming_tree_state, calc(^farming_tree_paid_bit + $index));
+// The line as a 2011-05-01 video shows it to a man; a woman's is unseen.
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you.");
+}
+
+// A seed in a filled pot makes a seedling; the trowel stays in the pack.
+[label,farming_seed_pot]
+if (last_useitem ! plantpot_compost) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $seed = last_item;
+def_int $pot = last_useslot;
+def_namedobj $seedling = plantpot_acorn;
+def_int $level = 15;
+switch_obj ($seed) {
+    case willow_seed :
+        $seedling = plantpot_willow_seed;
+        $level = 30;
+    case maple_seed :
+        $seedling = plantpot_maple_seed;
+        $level = 45;
+    case yew_seed :
+        $seedling = plantpot_yew_seed;
+        $level = 60;
+    case magic_tree_seed :
+        $seedling = plantpot_magic_tree_seed;
+        $level = 75;
+}
+if (stat(farming) < $level | inv_total(inv, gardening_trowel) < 1) {
+    return;
+}
+inv_setslot(inv, $pot, $seedling, 1);
+inv_del(inv, $seed, 1);
+
+[label,farming_water_seedling]
+def_namedobj $can = watering_can_0;
+switch_obj (last_useitem) {
+    case watering_can_1 : $can = watering_can_0;
+    case watering_can_2 : $can = watering_can_1;
+    case watering_can_3 : $can = watering_can_2;
+    case watering_can_4 : $can = watering_can_3;
+    case watering_can_5 : $can = watering_can_4;
+    case watering_can_6 : $can = watering_can_5;
+    case watering_can_7 : $can = watering_can_6;
+    case watering_can_8 : $can = watering_can_7;
+    case default :
+        ~displaymessage(^dm_default);
+        return;
+}
+def_namedobj $watered = plantpot_acorn_watered;
+switch_obj (last_item) {
+    case plantpot_willow_seed : $watered = plantpot_willow_seed_watered;
+    case plantpot_maple_seed : $watered = plantpot_maple_seed_watered;
+    case plantpot_yew_seed : $watered = plantpot_yew_seed_watered;
+    case plantpot_magic_tree_seed : $watered = plantpot_magic_tree_seed_watered;
+}
+def_int $seedling_slot = last_slot;
+def_int $can_slot = last_useslot;
+// The clock first, so this seedling is not counted in cycles already gone by.
+~farming_grow;
+anim(farming_watering, 0);
+sound_synth(farming_watering, 1, 0);
+inv_setslot(inv, $can_slot, $can, 1);
+inv_setslot(inv, $seedling_slot, $watered, 1);
+
+// STAND-IN: watered seedlings turn into saplings at the next five-minute cycle
+// (2011 wiki, Seedling: about five minutes), carried or banked.
+[proc,farming_seedlings]
+~farming_sapling(plantpot_acorn_watered, plantpot_oak_sapling);
+~farming_sapling(plantpot_willow_seed_watered, plantpot_willow_sapling);
+~farming_sapling(plantpot_maple_seed_watered, plantpot_maple_sapling);
+~farming_sapling(plantpot_yew_seed_watered, plantpot_yew_sapling);
+~farming_sapling(plantpot_magic_tree_seed_watered, plantpot_magic_tree_sapling);
+
+[proc,farming_sapling](obj $seedling, namedobj $sapling)
+def_int $count = inv_total(inv, $seedling);
+if ($count > 0) {
+    inv_del(inv, $seedling, $count);
+    inv_add(inv, $sapling, $count);
+}
+$count = inv_total(bank, $seedling);
+if ($count > 0) {
+    inv_del(bank, $seedling, $count);
+    inv_add(bank, $sapling, $count);
+}
