@@ -47,7 +47,7 @@ fn set_stage(engine: &mut Engine, client: &HarnessClient, stage: i32) {
         .set(v.g2(), VarValue::Int(stage << 4));
 }
 
-fn login(engine: &mut Engine, name: &str, level: u8) -> HarnessClient {
+fn login(engine: &mut Engine, name: &str, level: u16) -> HarnessClient {
     let _ = engine.script_errors.take();
     engine.harness_reset();
     let mut client = engine.harness_login_returning(name).expect("login");
