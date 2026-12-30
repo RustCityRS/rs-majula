@@ -5,7 +5,6 @@
 #![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
-use rs_pack::types::NpcMode;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
@@ -337,75 +336,108 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
         }
         assert_eq!(script_errors(), errors_before, "a script error");
         assert_eq!(most, 2, "death spawns up at once");
-        // Its death spawns' hits must not be recoiled onto it. The fight has to be over
-        // first: the player no longer hits back, so nothing wakes the nechryael again,
-        // and the ring goes on only once every blow already on its way has landed.
-        let retaliate = engine
-            .cache
-            .varps
-            .debugnames
-            .get("option_nodef")
-            .expect("option_nodef")
-            .g2();
-        engine
-            .harness_player_mut(pid)
-            .unwrap()
-            .vars
-            .set(retaliate, VarValue::Int(1));
-        // The fight's spawns may be about to fade: let them go and have a fresh one summoned,
-        // which outlasts the 76 ticks that follow.
-        for tick in 0..120 {
-            stand_down(engine, pid, nid);
-            engine.tick();
-            client.packets();
-            if tick % 40 == 39 {
-                client.send(ClientProt::NoTimeout, &[]);
-            }
-        }
-        assert_eq!(death_spawns(engine, at), 0, "the spawns fade");
+    });
+}
+
+/// A death spawn's hit is not recoiled, so it cannot hurt the nechryael that summoned it.
+/// Told by the ring's own charge, which every recoil counts up.
+#[test]
+fn a_death_spawns_hit_has_no_recoil() {
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let (mut client, nid) = hunter(engine, "slayerring", "slayer_nechryael", 80);
+        let pid = client.pid;
+        let errors_before = script_errors();
+        let varp = |name: &str| engine.cache.varps.debugnames.get(name).unwrap().g2();
+        let (retaliate, charge) = (varp("option_nodef"), varp("ring_of_recoil"));
+        let player = engine.harness_player_mut(pid).unwrap();
+        player.vars.set(retaliate, VarValue::Int(1));
+        player.vars.set(charge, VarValue::Int(0));
+        // Low enough that nearly every attack on the player lands.
+        set_level(engine, pid, DEFENCE, 1);
+        set_level(engine, pid, MAGIC, 1);
         summon(engine, &mut client, nid);
-        for _ in 0..16 {
-            stand_down(engine, pid, nid);
+        // Only the death spawn is left with the player.
+        engine.remove_npc(nid);
+        // Ends the player's own attack, and lets the blows already on their way land.
+        for _ in 0..8 {
+            heal(engine, pid);
+            stay(engine, pid);
             engine.tick();
             client.packets();
         }
         wear(engine, pid, 12, "ring_of_recoil");
-        let unhurt = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
-        let mut taken = 0;
-        for tick in 0..60 {
-            stand_down(engine, pid, nid);
+        let charged = |engine: &Engine| {
+            engine
+                .harness_player(pid)
+                .unwrap()
+                .vars
+                .get(charge)
+                .as_int()
+        };
+        let before_spawn = charged(engine);
+        let mut hits = 0;
+        for tick in 0..70 {
+            heal(engine, pid);
             let before = life_points(engine, pid);
             engine.tick();
             client.packets();
-            taken += (before - life_points(engine, pid)).max(0);
-            // Were it fighting, recoil from its own hits would be right.
-            let op = engine.get_npc(nid).unwrap().npc.interaction.target_op;
-            assert!(
-                op.is_none() || op == Some(NpcMode::None as u8),
-                "the nechryael takes no part: {op:?}"
-            );
+            hits += i32::from(life_points(engine, pid) < before);
             if tick % 40 == 39 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
         }
-        assert!(taken > 0, "the death spawns attack");
-        // It may regenerate, but recoil would only take from it.
-        let left = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
-        assert!(
-            left >= unhurt,
-            "a ring of recoil does not reach the nechryael: {unhurt} then {left}"
-        );
+        assert!(hits >= 3, "the death spawn hurts the player: {hits} hits");
+        assert_eq!(charged(engine), before_spawn, "no recoil from its hits");
+
+        // Counter-proof: another monster's hit does charge the ring.
+        let (hand, x, y, z) = {
+            let want = engine
+                .cache
+                .npcs
+                .get_by_debugname("slayer_crawling_hand_1")
+                .expect("the crawling hand")
+                .id;
+            engine
+                .npc_list
+                .npcs
+                .iter()
+                .flatten()
+                .filter(|n| n.npc.uid.id() == want)
+                .find_map(|n| {
+                    let c = n.npc.pathing.coord;
+                    world::beside(c.y(), c.x(), c.z())
+                        .map(|(x, z)| (n.npc.uid.nid(), x, c.y(), z))
+                })
+                .expect("a crawling hand to stand beside")
+        };
+        engine.harness_telejump(pid, x, y, z);
+        for _ in 0..3 {
+            engine.tick();
+            client.packets();
+        }
+        client.op_npc(2, hand);
+        for tick in 0..100 {
+            heal(engine, pid);
+            if let Some(active) = engine.get_npc_mut(hand) {
+                active.npc.stats.levels[NPC_HITPOINTS] = 250;
+            }
+            engine.tick();
+            client.packets();
+            if charged(engine) > before_spawn {
+                break;
+            }
+            if tick % 40 == 39 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+        }
+        assert!(charged(engine) > before_spawn, "the hand's hit is recoiled");
+        assert_eq!(script_errors(), errors_before, "a script error");
     });
 }
 
-/// Takes the nechryael and the player out of their fight, leaving its spawns to theirs.
-fn stand_down(engine: &mut Engine, pid: Pid, nid: Nid) {
-    heal(engine, pid);
-    let demon = &mut engine.get_npc_mut(nid).expect("the nechryael").npc;
-    demon.default_mode = NpcMode::None;
-    demon.interaction.target_op = Some(NpcMode::None as u8);
-    demon.pathing.clear_waypoints();
-    // A jump onto its own tile ends whatever the player was doing.
+/// A jump onto its own tile ends whatever the player was doing.
+fn stay(engine: &mut Engine, pid: Pid) {
     let (x, z) = coord(engine, pid);
     let level = engine.harness_player(pid).unwrap().pathing.coord.y();
     engine.harness_telejump(pid, x, level, z);
