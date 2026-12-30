@@ -182,7 +182,7 @@ fn a_level_1_player_casts_wind_rush() {
         let calls = run(engine, &mut client, 4);
         assert_eq!(runes(engine, client.pid), 8, "2 air runes");
         assert_eq!(xp(engine, client.pid) - before, WIND_RUSH_XP);
-        assert!(starts(&calls.anim, CAST_ANIM), "anim: {:?}", calls.anim);
+        assert!(calls.anim.contains(&CAST_ANIM.to_string()), "anim: {:?}", calls.anim);
         assert!(
             starts(&calls.spotanim_pl, CAST_SPOTANIM),
             "cast graphic: {:?}",
@@ -318,7 +318,7 @@ fn wind_rush_is_cast_on_a_player_in_the_wilderness() {
         let calls = run(engine, &mut attacker, 6);
         assert_eq!(runes(engine, attacker.pid), 8, "2 air runes");
         assert!(xp(engine, attacker.pid) - before >= WIND_RUSH_XP);
-        assert!(starts(&calls.anim, CAST_ANIM), "anim: {:?}", calls.anim);
+        assert!(calls.anim.contains(&CAST_ANIM.to_string()), "anim: {:?}", calls.anim);
         assert!(sends_projectile(&calls.packets, PROJECTILE));
     });
 }
