@@ -5,13 +5,18 @@
 //! 380 weapons, the abyssal whip among them; and 289's `human_crossbow` is a
 //! seq of another skeleton in cache 786, which tears the player apart.
 //!
-//! For every obj held in the right hand that has an attack or strength bonus
-//! this wants an animation for each damage type its combat buttons offer
-//! (cache 786's param_686, answered by `combat_get_weapon_style_data`) and one
-//! for its block, all of them seqs on the skeleton of `human_unarmedpunch`.
+//! For every obj held in the right hand that has an attack or strength bonus,
+//! or that the cache gives an op to wield it and combat buttons of a weapon
+//! (param_686), this wants an animation for each damage type those buttons
+//! offer (answered by `combat_get_weapon_style_data`) and one for its block,
+//! all of them seqs on the skeleton of `human_unarmedpunch`.
 //! What is wrong must be in `weapon_anims_647.known.tsv`, and the test also
 //! fails when a listed row no longer says exactly what is wrong, so the list
 //! only shrinks.
+//!
+//! Two more: a swing whose seq has sounds of its own gets none from the obj, or
+//! the player hears two; and a Barrows weapon keeps its bonuses and its swings
+//! as it wears down.
 //!
 //! ```text
 //! cargo test -p rs-pack --test weapon_anims_647
@@ -38,6 +43,15 @@ const SLASH: &str = "slashattack_anim";
 const CRUSH: &str = "crushattack_anim";
 const RANGE: &str = "rangeattack_anim";
 const BLOCK: &str = "defend_anim";
+/// Each swing, and the sound the server plays with it.
+const SOUNDS: [(&str, &str); 4] = [
+    (STAB, "stab_sound"),
+    (SLASH, "slash_sound"),
+    (CRUSH, "crush_sound"),
+    (RANGE, "rangeattack_sound"),
+];
+/// The cache's words for the op that puts an obj in the hand.
+const WIELD: [&str; 4] = ["Wield", "Wear", "Equip", "Hold"];
 
 type Sections = HashMap<String, Vec<(String, String)>>;
 
@@ -104,7 +118,7 @@ fn skeletons(content: &Path, seqs: &Sections, seq: &str) -> Option<BTreeSet<u16>
 /// The swings the obj's combat buttons need, as `combat_get_weapon_style_data` answers them.
 fn swings(layout: &str, category: &str) -> &'static [&'static str] {
     match (layout, category) {
-        ("13" | "16" | "17" | "18" | "24", _)
+        ("13" | "16" | "17" | "18" | "19" | "20" | "21" | "24", _)
         | (_, "weapon_bow" | "weapon_crossbow" | "weapon_thrown" | "weapon_javelin") => &[RANGE],
         ("1" | "3" | "10" | "12", _) => &[CRUSH],
         ("2" | "7" | "23", _) => &[SLASH, CRUSH],
@@ -131,7 +145,11 @@ fn weapons_swing_and_block_with_animations_of_their_own() {
     let mut weapons = 0;
     for (obj, keys) in &objs {
         let value = |key: &str| keys.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());
-        if value("wearpos") != Some("righthand") || !BONUSES.iter().any(|b| value(b).is_some()) {
+        let wielded = value("iop2").is_some_and(|op| WIELD.contains(&op));
+        if value("wearpos") != Some("righthand")
+            || !BONUSES.iter().any(|b| value(b).is_some())
+                && !(wielded && value("param_686").is_some())
+        {
             continue;
         }
         weapons += 1;
@@ -152,7 +170,7 @@ fn weapons_swing_and_block_with_animations_of_their_own() {
             wrong.entry(obj.clone()).or_default().push(why);
         }
     }
-    assert!(weapons >= 380, "only {weapons} weapons read");
+    assert!(weapons >= 1290, "only {weapons} weapons read");
 
     let mut faults = Vec::new();
     for row in fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(KNOWN))
@@ -184,4 +202,64 @@ fn weapons_swing_and_block_with_animations_of_their_own() {
         faults.len(),
         faults.join("\n  ")
     );
+}
+
+#[test]
+fn a_swing_that_sounds_itself_gets_no_second_sound() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let objs = sections(&content.join("scripts"), "obj");
+    let seqs = sections(&content.join("scripts"), "seq");
+    let sounds = |seq: &str| {
+        seqs.get(seq).is_some_and(|keys| {
+            keys.iter().any(|(key, _)| {
+                let frame = key.strip_prefix("sound").unwrap_or_default();
+                !frame.is_empty() && frame.bytes().all(|b| b.is_ascii_digit())
+            })
+        })
+    };
+    assert!(sounds("human_sword_slash") && !sounds("human_blunt_pound"));
+
+    let mut twice = BTreeSet::new();
+    for (obj, keys) in &objs {
+        let value = |key: &str| keys.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());
+        for (swing, sound) in SOUNDS {
+            if let (Some(seq), Some(synth)) = (value(swing), value(sound))
+                && sounds(seq)
+            {
+                twice.insert(format!(
+                    "{obj}: {seq} has its sound, and {sound} is {synth}"
+                ));
+            }
+        }
+    }
+    assert!(
+        twice.is_empty(),
+        "{} swings sound twice:\n  {}",
+        twice.len(),
+        twice.into_iter().collect::<Vec<_>>().join("\n  ")
+    );
+}
+
+/// 2011's wiki, "Template:Barrows repair" (rev 591719): "Barrows equipment does not
+/// suffer in performance as it degrades from fully repaired to broken."
+#[test]
+fn a_barrows_weapon_keeps_its_bonuses_and_swings_as_it_wears_down() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let objs = sections(&content.join("scripts"), "obj");
+    let fights = |obj: &str| -> BTreeMap<String, String> {
+        let params = [STAB, SLASH, CRUSH, BLOCK, "category", "attackrate"];
+        objs[obj]
+            .iter()
+            .filter(|(k, _)| params.contains(&k.as_str()) || BONUSES.contains(&k.as_str()))
+            .cloned()
+            .collect()
+    };
+    for brother in ["ahrim", "dharok", "guthan", "torag", "verac"] {
+        let whole = fights(&format!("barrows_{brother}_weapon"));
+        assert!(whole.len() > 5, "{brother}'s weapon: {whole:?}");
+        for left in [100, 75, 50, 25] {
+            let worn = format!("barrows_{brother}_weapon_{left}");
+            assert_eq!(fights(&worn), whole, "{worn}");
+        }
+    }
 }
