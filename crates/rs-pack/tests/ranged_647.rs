@@ -191,3 +191,59 @@ fn everything_shot_or_thrown_has_its_attack_and_missile() {
         wrong.into_iter().collect::<Vec<_>>().join("\n  ")
     );
 }
+
+/// Weapons with their own missile in cache 786: the worn model, then the launch and flight
+/// spotanims that draw that same model, each with the spotanim's model.
+const OWN: [(&str, (&str, &str), (&str, &str)); 2] = [
+    // Morrigan's javelin
+    (
+        "model_42613",
+        ("morrigans_javelin_launch", "model_42658"),
+        ("morrigans_javelin_travel", "model_42567"),
+    ),
+    // Morrigan's throwing axe (the flight model is the axe spinning)
+    (
+        "model_42611",
+        ("morrigans_taxe_launch", "model_42659"),
+        ("morrigans_taxe_travel", "model_42575"),
+    ),
+];
+
+#[test]
+fn a_weapon_with_its_own_missile_uses_it() {
+    let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
+    let objs = sections(&scripts, "obj");
+    let spotanims = sections(&scripts, "spotanim");
+
+    let mut wrong = BTreeSet::new();
+    for (worn, launch, travel) in OWN {
+        for (spotanim, model) in [launch, travel] {
+            let found = spotanims
+                .get(spotanim)
+                .and_then(|keys| keys.iter().find(|(k, _)| k == "model"));
+            if found.is_none_or(|(_, v)| v != model) {
+                wrong.insert(format!("{spotanim}: not the spotanim of {model}"));
+            }
+        }
+        let mut weapons = 0;
+        for (obj, keys) in &objs {
+            let value = |key: &str| keys.iter().find(|(k, _)| k == key).map(|(_, v)| v.as_str());
+            let own = value("manwear") == Some(worn) && value("proj_travel").is_some();
+            weapons += usize::from(own);
+            for (param, spotanim) in [("proj_launch", launch.0), ("proj_travel", travel.0)] {
+                // theirs on them, and on nothing else
+                if own != (value(param) == Some(spotanim)) {
+                    let has = value(param).unwrap_or("nothing");
+                    wrong.insert(format!("{obj}: {param} is {has}"));
+                }
+            }
+        }
+        assert!(weapons > 0, "nothing wears {worn}");
+    }
+    assert!(
+        wrong.is_empty(),
+        "{} wrong:\n  {}",
+        wrong.len(),
+        wrong.into_iter().collect::<Vec<_>>().join("\n  ")
+    );
+}
