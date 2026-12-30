@@ -356,9 +356,9 @@ if (last_targetcom = deathkeep_select:available) {
 
 // Where to respawn: the dropdown's choices (subcomponent 0 the hub, 1 on the
 // places of enum 3796), as 9228 holds them. The client offers a place only
-// when the account may use it (deathkeep_select_update); 2011's Falador,
-// Camelot and Soul Wars respawns are not ported (see death.rs2), so a choice
-// of one respawns at Lumbridge.
+// when the account may use it (deathkeep_select_update); 2011's Camelot
+// and Soul Wars respawns are not ported (see death.rs2), so a choice of
+// one respawns at Lumbridge.
 [if_button1,deathkeep_select:com_45]
 if (last_slot >= 0 & last_slot <= 4) {
     %varplayerbit_9228 = last_slot;

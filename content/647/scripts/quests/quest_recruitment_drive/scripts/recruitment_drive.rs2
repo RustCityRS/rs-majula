@@ -187,8 +187,7 @@ while ($place < 4) {
     }
     $place = add($place, 1);
 }
-~rd_reset_run;
-p_telejump(^rd_park);
+@rd_complete_run;
 
 // The exit door stays shut until its room is passed (no line for it is recorded).
 [label,rd_exit_door](int $room)

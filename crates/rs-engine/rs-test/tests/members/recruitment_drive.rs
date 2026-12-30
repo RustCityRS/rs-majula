@@ -9,11 +9,12 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::runner;
 use rs_test::names::BACKPACK;
+use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
+use rs_vm::subject::ScriptSubject;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -452,7 +453,10 @@ fn recruitment_drive_table_tinley_itchood_terprett() {
         // Lady Table: the statue that was missing is the one to touch.
         for right in [true, false] {
             let said = enter(engine, c, 2).join(" ");
-            assert!(said.contains("test your observation"), "table {right}: [{said}]");
+            assert!(
+                said.contains("test your observation"),
+                "table {right}: [{said}]"
+            );
             let v = get(engine, c, "rd_rooms_tempvar") & 0xff;
             assert!((1..=12).contains(&v), "no statue taken: {v}");
             settle(engine, c, 20);
@@ -732,8 +736,7 @@ fn recruitment_drive_spishyus_and_leye() {
             let (nid, hp) = leye(engine).expect("Sir Leye comes");
             // The strong player hits back as soon as he sets on them.
             assert!(hp > 100 && hp <= 210, "{hp}");
-            engine.get_npc_mut(nid).unwrap().npc.stats.levels
-                [NpcStat::Hitpoints as usize] = 1;
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
             c.op_npc(2, nid);
             let mut healed = false;
             for _ in 0..200 {
@@ -907,128 +910,7 @@ fn recruitment_drive_cheevers_chemistry_room() {
 
         let said = enter(engine, c, 6).join(" ");
         assert!(said.contains("Welcome to my challenge"), "{said}");
-        let said = talk(engine, c, "miss_cheevers", &[]).join(" ");
-        assert!(said.contains("forbidden by our rules"), "{said}");
-
-        // The notes are not there until she has been begged.
-        let said = search(engine, c, "rd_bookshelf_old_tall2", (37, 15), &[]);
-        assert!(said.contains("anything interesting"), "{said}");
-        let said = talk(engine, c, "miss_cheevers", &[]).join(" ");
-        assert!(said.contains("REALLY stuck"), "{said}");
-
-        let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
-        assert!(said.contains("stone slab here"), "{said}");
-
-        // The shelves: north row 1 to 4, south row 1 to 4.
-        search(engine, c, "rd_shelves_chemicals_1", (39, 16), &["Take both vials."]);
-        search(engine, c, "rd_shelves_chemicals_2", (40, 16), &["YES"]);
-        search(engine, c, "rd_shelves_chemicals_3", (41, 16), &["YES"]);
-        search(engine, c, "rd_shelves_chemicals_4", (42, 16), &["YES"]);
-        search(engine, c, "rd_shelves_chemicals_5", (42, 8), &["Take all three vials"]);
-        search(engine, c, "rd_shelves_chemicals_6", (41, 8), &["YES"]);
-        search(engine, c, "rd_shelves_chemicals_7", (40, 8), &["YES"]);
-        search(engine, c, "rd_shelves_chemicals_8", (39, 8), &["YES"]);
-        let said = search(engine, c, "rd_shelves_chemicals_1", (39, 16), &[]);
-        assert!(said.contains("nothing of interest"), "{said}");
-        for (name, n) in [
-            ("rd_acetic_acid", 1),
-            ("rd_dihydrogen_monoxide", 4),
-            ("rd_cupric_sulphate", 1),
-            ("rd_gypsum", 1),
-            ("rd_sodium_chloride", 1),
-            ("rd_copper_ore_powder", 1),
-            ("rd_tin_ore_powder", 1),
-            ("rd_nitorus_oxide", 1),
-        ] {
-            assert_eq!(count(engine, c, name), n, "{name}");
-        }
-
-        // The bookshelves, the crates and the chest.
-        search(engine, c, "rd_bookshelf_old_tall2", (37, 15), &[]);
-        search(engine, c, "rd_bookshelf_old_tall", (36, 15), &[]);
-        search(engine, c, "rd_bookshelf_old_tall4", (37, 9), &[]);
-        let said = search(engine, c, "rd_small_crates", (43, 15), &[]);
-        assert!(said.contains("you find a tin"), "{said}");
-        let said = search(engine, c, "rd_large_crate", (44, 15), &[]);
-        assert!(said.contains("you find some wire"), "{said}");
-        search(engine, c, "rd_large_crates", (44, 9), &[]);
-        search(engine, c, "rd_chest_closed", (45, 14), &[]);
-        settle(engine, c, 3);
-        search(engine, c, "rd_chest_open", (45, 14), &[]);
-        for name in [
-            "rd_chem_book",
-            "rd_magnet",
-            "rd_knife",
-            "rd_tin",
-            "rd_wire",
-            "rd_chisel",
-            "rd_shears",
-        ] {
-            assert_eq!(count(engine, c, name), 1, "{name}");
-        }
-
-        // The spade lies on the floor by the table; only one is carried.
-        let at = local(41, 13);
-        engine.harness_telejump(c.pid, at.0, 0, at.1);
-        settle(engine, c, 2);
-        let spade = engine.cache.objs.get_by_debugname("rd_metal_spade").unwrap().id;
-        c.op_obj(3, at.0, at.1, spade);
-        settle(engine, c, 8);
-        assert_eq!(count(engine, c, "rd_metal_spade"), 1);
-        engine.harness_add_obj(at.0, 0, at.1, spade, 1);
-        settle(engine, c, 2);
-        c.op_obj(3, at.0, at.1, spade);
-        let said = heard(engine, c, &[]);
-        assert!(said.contains("You don't need another spade"), "{said}");
-        assert_eq!(count(engine, c, "rd_metal_spade"), 1);
-
-        // The handle of the stone door.
-        let (slot, n2o) = held(engine, c, "rd_nitorus_oxide");
-        c.if_button(1, BACKPACK, slot, n2o);
-        let said = heard(engine, c, &[]);
-        assert!(said.contains("hahahahahahaha"), "{said}");
-        use_on_loc(engine, c, "rd_metal_spade", "rd_wooden_table_bunsen_burner", (40, 12));
-        assert_eq!(count(engine, c, "rd_metal_spade_no_handle"), 1);
-        assert_eq!(count(engine, c, "ashes"), 1);
-        let head = "rd_metal_spade_no_handle";
-        let said = use_on_loc(engine, c, head, "rd_stone_door", (45, 12));
-        assert!(said.contains("nearly a perfect fit"), "{said}");
-        // Pulled too soon, it slides out again.
-        let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
-        assert!(said.contains("comes loose"), "{said}");
-        use_on_loc(engine, c, head, "rd_stone_door", (45, 12));
-        use_on_loc(engine, c, "rd_cupric_sulphate", "rd_stone_door", (45, 12));
-        let said = use_on_loc(engine, c, "rd_dihydrogen_monoxide", "rd_stone_door", (45, 12));
-        assert!(said.contains("expands slightly"), "{said}");
-        let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
-        assert!(said.contains("swing the stone door open"), "{said}");
-        search(engine, c, "rd_stone_door", (45, 12), &[]);
-        settle(engine, c, 3);
-        assert_eq!(self::at(engine, c), local(46, 12), "through the stone door");
-
-        // The key: plaster impression, both ores, the burner, then out of the tin.
-        use_on_item(engine, c, "rd_gypsum", "rd_tin");
-        let said = use_on_item(engine, c, "rd_dihydrogen_monoxide", "rd_tin_of_crap_empty");
-        assert!(said.contains("seems to be hardening"), "{said}");
-        let said = use_on_loc(engine, c, "rd_tinfull", "rd_key_chained", (36, 10));
-        assert!(said.contains("impression of the key"), "{said}");
-        use_on_item(engine, c, "rd_copper_ore_powder", "rd_keymould");
-        use_on_item(engine, c, "rd_tin_ore_powder", "rd_full_keymould_copper");
-        let said = use_on_loc(
-            engine,
-            c,
-            "rd_full_keymould_unheated",
-            "rd_wooden_table_bunsen_burner",
-            (40, 12),
-        );
-        assert!(said.contains("duplicate of the key in bronze"), "{said}");
-        use_on_item(engine, c, "rd_chisel", "rd_full_keymould_complete");
-        assert_eq!(count(engine, c, "rd_puzzleroom_key"), 1);
-
-        assert!(!done(engine, c, 6));
-        let said = search(engine, c, "rd_room6_exitdoor", (46, 12), &[]);
-        assert!(said.contains("unlock the door"), "{said}");
-        assert!(done(engine, c, 6));
+        solve_chemistry(engine, c);
         settle(engine, c, 25);
         search(engine, c, "rd_portal_room6_exit", (47, 12), &[]);
         settle(engine, c, 3);
@@ -1044,4 +926,382 @@ fn recruitment_drive_cheevers_chemistry_room() {
         }
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
+}
+
+/// Room 6 from its arrival to the unlocked exit door.
+fn solve_chemistry(engine: &mut Engine, c: &mut HarnessClient) {
+    let said = talk(engine, c, "miss_cheevers", &[]).join(" ");
+    assert!(said.contains("forbidden by our rules"), "{said}");
+
+    // The notes are not there until she has been begged.
+    let said = search(engine, c, "rd_bookshelf_old_tall2", (37, 15), &[]);
+    assert!(said.contains("anything interesting"), "{said}");
+    let said = talk(engine, c, "miss_cheevers", &[]).join(" ");
+    assert!(said.contains("REALLY stuck"), "{said}");
+
+    let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
+    assert!(said.contains("stone slab here"), "{said}");
+
+    // The shelves: north row 1 to 4, south row 1 to 4.
+    search(
+        engine,
+        c,
+        "rd_shelves_chemicals_1",
+        (39, 16),
+        &["Take both vials."],
+    );
+    search(engine, c, "rd_shelves_chemicals_2", (40, 16), &["YES"]);
+    search(engine, c, "rd_shelves_chemicals_3", (41, 16), &["YES"]);
+    search(engine, c, "rd_shelves_chemicals_4", (42, 16), &["YES"]);
+    search(
+        engine,
+        c,
+        "rd_shelves_chemicals_5",
+        (42, 8),
+        &["Take all three vials"],
+    );
+    search(engine, c, "rd_shelves_chemicals_6", (41, 8), &["YES"]);
+    search(engine, c, "rd_shelves_chemicals_7", (40, 8), &["YES"]);
+    search(engine, c, "rd_shelves_chemicals_8", (39, 8), &["YES"]);
+    let said = search(engine, c, "rd_shelves_chemicals_1", (39, 16), &[]);
+    assert!(said.contains("nothing of interest"), "{said}");
+    for (name, n) in [
+        ("rd_acetic_acid", 1),
+        ("rd_dihydrogen_monoxide", 4),
+        ("rd_cupric_sulphate", 1),
+        ("rd_gypsum", 1),
+        ("rd_sodium_chloride", 1),
+        ("rd_copper_ore_powder", 1),
+        ("rd_tin_ore_powder", 1),
+        ("rd_nitorus_oxide", 1),
+    ] {
+        assert_eq!(count(engine, c, name), n, "{name}");
+    }
+
+    // The bookshelves, the crates and the chest.
+    search(engine, c, "rd_bookshelf_old_tall2", (37, 15), &[]);
+    search(engine, c, "rd_bookshelf_old_tall", (36, 15), &[]);
+    search(engine, c, "rd_bookshelf_old_tall4", (37, 9), &[]);
+    let said = search(engine, c, "rd_small_crates", (43, 15), &[]);
+    assert!(said.contains("you find a tin"), "{said}");
+    let said = search(engine, c, "rd_large_crate", (44, 15), &[]);
+    assert!(said.contains("you find some wire"), "{said}");
+    search(engine, c, "rd_large_crates", (44, 9), &[]);
+    search(engine, c, "rd_chest_closed", (45, 14), &[]);
+    settle(engine, c, 3);
+    search(engine, c, "rd_chest_open", (45, 14), &[]);
+    for name in [
+        "rd_chem_book",
+        "rd_magnet",
+        "rd_knife",
+        "rd_tin",
+        "rd_wire",
+        "rd_chisel",
+        "rd_shears",
+    ] {
+        assert_eq!(count(engine, c, name), 1, "{name}");
+    }
+
+    // The spade lies on the floor by the table; only one is carried.
+    let at = local(41, 13);
+    engine.harness_telejump(c.pid, at.0, 0, at.1);
+    settle(engine, c, 2);
+    let spade = engine
+        .cache
+        .objs
+        .get_by_debugname("rd_metal_spade")
+        .unwrap()
+        .id;
+    c.op_obj(3, at.0, at.1, spade);
+    settle(engine, c, 8);
+    assert_eq!(count(engine, c, "rd_metal_spade"), 1);
+    engine.harness_add_obj(at.0, 0, at.1, spade, 1);
+    settle(engine, c, 2);
+    c.op_obj(3, at.0, at.1, spade);
+    let said = heard(engine, c, &[]);
+    assert!(said.contains("You don't need another spade"), "{said}");
+    assert_eq!(count(engine, c, "rd_metal_spade"), 1);
+
+    // The handle of the stone door.
+    let (slot, n2o) = held(engine, c, "rd_nitorus_oxide");
+    c.if_button(1, BACKPACK, slot, n2o);
+    let said = heard(engine, c, &[]);
+    assert!(said.contains("hahahahahahaha"), "{said}");
+    use_on_loc(
+        engine,
+        c,
+        "rd_metal_spade",
+        "rd_wooden_table_bunsen_burner",
+        (40, 12),
+    );
+    assert_eq!(count(engine, c, "rd_metal_spade_no_handle"), 1);
+    assert_eq!(count(engine, c, "ashes"), 1);
+    let head = "rd_metal_spade_no_handle";
+    let said = use_on_loc(engine, c, head, "rd_stone_door", (45, 12));
+    assert!(said.contains("nearly a perfect fit"), "{said}");
+    // Pulled too soon, it slides out again.
+    let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
+    assert!(said.contains("comes loose"), "{said}");
+    use_on_loc(engine, c, head, "rd_stone_door", (45, 12));
+    use_on_loc(engine, c, "rd_cupric_sulphate", "rd_stone_door", (45, 12));
+    let said = use_on_loc(
+        engine,
+        c,
+        "rd_dihydrogen_monoxide",
+        "rd_stone_door",
+        (45, 12),
+    );
+    assert!(said.contains("expands slightly"), "{said}");
+    let said = search(engine, c, "rd_stone_door", (45, 12), &[]);
+    assert!(said.contains("swing the stone door open"), "{said}");
+    search(engine, c, "rd_stone_door", (45, 12), &[]);
+    settle(engine, c, 3);
+    assert_eq!(self::at(engine, c), local(46, 12), "through the stone door");
+
+    // The key: plaster impression, both ores, the burner, then out of the tin.
+    use_on_item(engine, c, "rd_gypsum", "rd_tin");
+    let said = use_on_item(engine, c, "rd_dihydrogen_monoxide", "rd_tin_of_crap_empty");
+    assert!(said.contains("seems to be hardening"), "{said}");
+    let said = use_on_loc(engine, c, "rd_tinfull", "rd_key_chained", (36, 10));
+    assert!(said.contains("impression of the key"), "{said}");
+    use_on_item(engine, c, "rd_copper_ore_powder", "rd_keymould");
+    use_on_item(engine, c, "rd_tin_ore_powder", "rd_full_keymould_copper");
+    let said = use_on_loc(
+        engine,
+        c,
+        "rd_full_keymould_unheated",
+        "rd_wooden_table_bunsen_burner",
+        (40, 12),
+    );
+    assert!(said.contains("duplicate of the key in bronze"), "{said}");
+    use_on_item(engine, c, "rd_chisel", "rd_full_keymould_complete");
+    assert_eq!(count(engine, c, "rd_puzzleroom_key"), 1);
+
+    assert!(!done(engine, c, 6));
+    let said = search(engine, c, "rd_room6_exitdoor", (46, 12), &[]);
+    assert!(said.contains("unlock the door"), "{said}");
+    assert!(done(engine, c, 6));
+}
+
+/// Solves whichever room the run has put the player in, as a player would.
+fn solve(engine: &mut Engine, c: &mut HarnessClient, room: i32) {
+    match room {
+        1 => {
+            // Sir Spishyus: the chicken first, then fox over, chicken back, grain over.
+            for (what, far) in [
+                ("chicken", false),
+                ("fox", false),
+                ("chicken", true),
+                ("sack", false),
+                ("chicken", false),
+            ] {
+                // Go back to the near side for what is still there.
+                if at(engine, c).0 < local(48, 44).0 && !far {
+                    cross(engine, c);
+                }
+                pick(engine, c, what, far);
+                cross(engine, c);
+                set_down(engine, c, what);
+            }
+        }
+        2 => {
+            settle(engine, c, 20);
+            converse(engine, c, &[], 60);
+            let v = get(engine, c, "rd_rooms_tempvar") & 0xff;
+            let n = HIDDEN[v as usize - 1];
+            beside(engine, c, local(18 + (n - 1) / 3 * 2, 54 - (n - 1) % 3 * 3));
+            statue(engine, c, n);
+        }
+        3 => {
+            let player = engine.harness_player_mut(c.pid).unwrap();
+            player.stats.levels[..3].fill(99);
+            rs_test::life::set(player, 99 * rs_test::life::SCALE);
+            settle(engine, c, 5);
+            let (nid, _) = leye(engine).expect("Sir Leye comes");
+            // Shorten the fight; only a woman's blow finishes him.
+            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+            c.op_npc(2, nid);
+            for _ in 0..200 {
+                if leye(engine).is_none() {
+                    break;
+                }
+                rs_test::life::set(
+                    engine.harness_player_mut(c.pid).unwrap(),
+                    99 * rs_test::life::SCALE,
+                );
+                settle(engine, c, 1);
+            }
+            converse(engine, c, &[], 60);
+        }
+        4 => {
+            talk(engine, c, "rd_observer_room_4", &[]);
+            settle(engine, c, 20);
+            converse(engine, c, &[], 60);
+        }
+        5 => {
+            talk(
+                engine,
+                c,
+                "rd_observer_room_5",
+                &["Can I have a different clue?"],
+            );
+            let word = WORDS[(get(engine, c, "rd_rooms_tempvar") & 7) as usize - 1];
+            let (door, _) = exits(5);
+            beside(engine, c, door);
+            engine.harness_telejump(c.pid, door.0 - 1, 0, door.1);
+            settle(engine, c, 3);
+            click(engine, c, "rd_room5_exitdoor", door, &[]);
+            for (i, letter) in ["a", "b", "c", "d"].iter().enumerate() {
+                for _ in 0..word[i] - b'A' {
+                    let com = rs_test::names::com(&format!("rd_combolock:rd{letter}_right"));
+                    c.if_button(1, com, 0xFFFF, rs_ver::TypeId::NULL);
+                    engine.tick();
+                }
+            }
+            press(engine, c, "rd_combolock:rdenter");
+        }
+        6 => solve_chemistry(engine, c),
+        _ => {
+            let riddle = get(engine, c, "rd_rooms_tempvar") & 0xff;
+            let choice = match riddle {
+                2 => "The number of false statements here is three.",
+                4 => "The wolves.",
+                5 => "Bucket A",
+                _ => "",
+            };
+            talk(engine, c, "rd_observer_room_7", &[choice]);
+            if riddle == 1 || riddle == 3 {
+                c.resume_p_countdialog(if riddle == 1 { 0 } else { 10 });
+                converse(engine, c, &[], 60);
+            }
+        }
+    }
+    assert!(
+        done(engine, c, room),
+        "room {room} not passed at {:?}",
+        at(engine, c)
+    );
+}
+
+/// The quest from Sir Amik to the rewards, the shop and a death, in one run.
+fn full_run(name: &str, female: bool) {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        engine.harness_reset();
+        let mut client = engine.harness_login_returning(name).expect("login");
+        let c = &mut client;
+        settle(engine, c, 10);
+        empty(engine, c, "inv");
+        empty(engine, c, "worn");
+        set(engine, c, "spy", 4);
+        set(engine, c, "druidquest", 4);
+        engine.harness_player_mut(c.pid).unwrap().gender = u8::from(female);
+
+        let amik = ["Yes, please. Sign me up!"];
+        talk(engine, c, "sir_amik_varze", &amik);
+        assert_eq!(rd_main(engine, c), 1);
+
+        // Sir Leye falls only to a woman: a man sees the Make-over Mage first.
+        if !female {
+            put(engine, c, "inv", "coins");
+            let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+            let inv = slot_of(engine, "inv");
+            let player = engine.harness_player_mut(c.pid).unwrap();
+            player.invs.get_mut(&inv).unwrap().set(0, coins, 3000);
+            talk(engine, c, "make_over_mage_2676", &["Sure. Do it."]);
+            for com in ["makeover_mage:choosefemale", "makeover_mage:confirm"] {
+                c.if_button(1, rs_test::names::com(com), 0xFFFF, rs_ver::TypeId::NULL);
+                settle(engine, c, 1);
+            }
+            converse(engine, c, &[], 60);
+            assert_eq!(engine.harness_player(c.pid).unwrap().gender, 1);
+            empty(engine, c, "inv");
+        }
+
+        let xp = |engine: &Engine, client: &HarnessClient| {
+            let xp = &engine.harness_player(client.pid).unwrap().stats.xp;
+            [xp[5], xp[15], xp[16]]
+        };
+        talk(engine, c, "rd_teleporter_guy", &["Yes, let's go!"]);
+        settle(engine, c, 3);
+        converse(engine, c, &[], 80);
+        let rooms = order(engine, c);
+        let before = xp(engine, c);
+        for (i, &room) in rooms.iter().enumerate() {
+            assert!(in_grounds(engine, c), "room {room}: {:?}", at(engine, c));
+            solve(engine, c, room);
+            let (door, portal) = exits(room);
+            // Room 6's stone door and unlocked exit leave the player at its door already.
+            if room != 6 {
+                beside_door(engine, c, door, portal);
+            }
+            click(engine, c, &format!("rd_room{room}_exitdoor"), door, &[]);
+            settle(engine, c, 25);
+            let portal_name = format!("rd_portal_room{room}_exit");
+            let mut said = click(engine, c, &portal_name, portal, &[]);
+            settle(engine, c, 1);
+            said.extend(converse(engine, c, &[], 80).texts);
+            if i == 4 {
+                settle(engine, c, 5);
+                said.extend(converse(engine, c, &[], 60).texts);
+                assert!(said.join(" ").contains("passed all five"), "{said:?}");
+            }
+        }
+        settle(engine, c, 5);
+        converse(engine, c, &[], 60);
+        assert_eq!(at(engine, c), PARK, "{rooms:?}");
+        assert_eq!(rd_main(engine, c), 2);
+        let after = xp(engine, c);
+        assert!((0..3).all(|i| after[i] > before[i]), "{before:?} {after:?}");
+        assert_eq!(count(engine, c, "basic_tk_helm"), 1);
+        assert_eq!(count(engine, c, "rd_makeover_ticket"), usize::from(!female));
+
+        // What it opens: the Initiate armoury and a respawn in Falador.
+        let coins = engine.cache.objs.get_by_debugname("coins").unwrap().id;
+        let inv = slot_of(engine, "inv");
+        let player = engine.harness_player_mut(c.pid).unwrap();
+        player.invs.get_mut(&inv).unwrap().set(20, coins, 100_000);
+        talk(engine, c, "rd_teleporter_guy", &["Can I buy some armour?"]);
+        settle(engine, c, 3);
+        assert!(engine.harness_player(c.pid).unwrap().is_interface_open(620));
+        // Stock slot 0, the sallet; op 2 buys one.
+        c.if_button(2, 620 << 16 | 25, 0, rs_ver::TypeId::NULL);
+        settle(engine, c, 2);
+        assert_eq!(count(engine, c, "basic_tk_helm"), 2);
+
+        set(engine, c, "varplayerbit_9228", 2);
+        let uid = engine.harness_player(c.pid).unwrap().uid;
+        engine
+            .run_script_by_name(
+                "[queue,player_death]",
+                Some(ScriptSubject::Player(uid)),
+                None,
+                Some(true),
+                Some(true),
+                None,
+            )
+            .expect("death");
+        settle(engine, c, 12);
+        assert_eq!(at(engine, c), (46 * 64 + 21, 52 * 64 + 50), "Falador");
+
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+/// Stands at the near side of a passed room's exit door, away from its portal.
+fn beside_door(engine: &mut Engine, c: &mut HarnessClient, door: (u16, u16), portal: (u16, u16)) {
+    let near = (2 * door.0 - portal.0, 2 * door.1 - portal.1);
+    engine.harness_telejump(c.pid, near.0, 0, near.1);
+    settle(engine, c, 3);
+}
+
+#[test]
+fn recruitment_drive_full_quest_as_a_woman() {
+    full_run("rd_full_f", true);
+}
+
+#[test]
+fn recruitment_drive_full_quest_as_a_man() {
+    full_run("rd_full_m", false);
 }

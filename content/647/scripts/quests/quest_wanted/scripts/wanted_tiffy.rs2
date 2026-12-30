@@ -15,6 +15,14 @@ if (%devious_main = ^devious_told_tiffy) {
 if (%rd_main = ^rd_started) {
     @rd_tiffy_start;
 }
+// Recruitment Drive done: his armoury and the Gaze come first; the rest is under "jobs"
+// (quest_recruitment_drive/scripts/recruitment_drive_complete.rs2).
+if (%rd_main = ^rd_complete) {
+    @rd_tiffy_after;
+}
+@tiffy_jobs;
+
+[label,tiffy_jobs]
 if (%wanted_main = ^wanted_not_started) {
     @wanted_tiffy_start;
 }
@@ -46,7 +54,9 @@ switch_int (%wanted_main) {
 // Requirements of the 2011 wiki quest page (rs-majula-spec 647/quests/wanted_quest.toml): 33
 // quest points, Rune Mysteries, Priest in Peril. Not checked, for want of a verified variable:
 // Recruitment Drive's complete value (no script in 647) and "partial Lost Tribe".
-~chatnpc("<p,quiz>What ho, <text_gender("sirrah", "milady")>. Jolly good show on the old training grounds thingy, what?");
+if (%rd_main ! ^rd_complete) {
+    ~chatnpc("<p,quiz>What ho, <text_gender("sirrah", "milady")>. Jolly good show on the old training grounds thingy, what?");
+}
 def_int $option = ~p_choice2("Do you have any jobs for me yet?", 1, "Goodbye.", 2);
 if ($option = 2) {
     ~chatplayer("<p,neutral>Goodbye.");
