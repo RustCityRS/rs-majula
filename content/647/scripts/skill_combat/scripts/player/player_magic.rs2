@@ -227,6 +227,7 @@ if(npc_type = salarin_the_twisted) {
 else if (npc_type = chronozon) {
     ~chronozon_spell($spell);
 }
+def_int $rolled = $damage; // XP is still given on a hallucination (wiki 4277708)
 if (~soulbane_confu_fake_hit = true) {
     $damage = 0; // a hallucination takes no damage
 }
@@ -248,7 +249,7 @@ if ($maxhit ! null) {
         sound_synth(npc_param(defend_sound), 1, $duration); // delay 1 client tick for the hit queue
     }
     def_int $damage_capped = min($damage, npc_stat(hitpoints));
-    ~give_combat_experience($damagestyle, $damage_capped, %npc_combat_xp_multiplier);
+    ~give_combat_experience($damagestyle, min($rolled, npc_stat(hitpoints)), %npc_combat_xp_multiplier);
     npc_heropoints($damage_capped);
 }
 // spell visual

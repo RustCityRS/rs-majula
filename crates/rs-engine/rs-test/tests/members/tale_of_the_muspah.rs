@@ -14,6 +14,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
@@ -102,8 +103,7 @@ fn npcs(engine: &Engine, name: &str) -> Vec<(Nid, u16, u16, u8)> {
         .collect()
 }
 
-/// Talks to an npc that wanders or stands in a cell: from each walkable tile near it in turn,
-/// until one reaches it.
+/// Talks to an npc that wanders or stands in a cell, from a tile it can be reached from.
 fn talk_near(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -111,32 +111,14 @@ fn talk_near(
     choices: &[&str],
 ) -> Conversation {
     let mut last = Conversation::default();
-    for attempt in 0..12usize {
+    for _ in 0..12 {
         // The one nearest the player: Erjolf and the cave's people stand in two copies of it.
         let (px, pz) = coord(engine, client);
-        let (nid, x, z, level) = npcs(engine, npc)
+        let (nid, ..) = npcs(engine, npc)
             .into_iter()
             .min_by_key(|n| u32::from(n.1.abs_diff(px)) + u32::from(n.2.abs_diff(pz)))
             .unwrap_or_else(|| panic!("{npc} is spawned"));
-        let tiles: Vec<(u16, u16)> = (1i16..=2)
-            .flat_map(|r| {
-                [
-                    (r, 0),
-                    (-r, 0),
-                    (0, r),
-                    (0, -r),
-                    (r, r),
-                    (-r, -r),
-                    (r, -r),
-                    (-r, r),
-                ]
-            })
-            .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
-            .filter(|&(ax, az)| walkable(ax, level, az))
-            .collect();
-        assert!(!tiles.is_empty(), "a tile near {npc}");
-        let at = tiles[attempt % tiles.len()];
-        engine.harness_telejump(client.pid, at.0, level, at.1);
+        world::meet(engine, client.pid, nid);
         settle(engine, client, 2);
         talk_to(client, nid);
         // A short look first: a talk that never starts must not idle the client out. The

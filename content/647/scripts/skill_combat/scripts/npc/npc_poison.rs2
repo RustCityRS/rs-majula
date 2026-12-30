@@ -39,3 +39,5 @@ if ($severity > %npc_poison) {
     npc_settimer(30);
     %npc_poison = $severity;
 }
+// A Soul's Bane: poisoning one of Tolna's heads poisons all three (quest_souls_bane/scripts/combat.rs2).
+~soulbane_tolna_poison_all($severity);
