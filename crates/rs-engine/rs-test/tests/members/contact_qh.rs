@@ -301,8 +301,8 @@ fn the_priest_completes_the_quest() {
     });
 }
 
-/// The combat lamp has two wishes of 7,000 XP each in a combat stat; it is used up by the second,
-/// and a non-combat stat is refused.
+/// The combat lamp has two wishes of 7,000 XP each in a combat stat or in Summoning from level 30
+/// (stat 23); it is used up by the second, with the wiki's line, and a non-combat stat is refused.
 #[test]
 fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
     runner::on_loaded_engine(|engine| {
@@ -331,9 +331,25 @@ fn the_combat_lamp_grants_two_wishes_of_7000_xp() {
         assert!(!first.said("wish"), "{:?}", first.texts);
         assert_eq!(xp(engine, &client) - before, 70000);
         assert_eq!(total(engine, &client, "contact_lantern"), 1, "one wish left");
-        rub(engine, &mut client, "strength");
-        assert_eq!(xp(engine, &client) - before, 140000);
+        let summoning = |engine: &mut Engine, client: &HarnessClient, level: u16| {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.stats.base_levels[23] = level;
+            p.stats.levels[23] = level;
+            p.stats.xp[23]
+        };
+        let before_summoning = summoning(engine, &client, 29);
+        rub(engine, &mut client, "lore");
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[23], before_summoning, "below 30");
+        assert_eq!(total(engine, &client, "contact_lantern"), 1);
+        summoning(engine, &client, 30);
+        let last = rub(engine, &mut client, "lore");
+        assert_eq!(engine.harness_player(client.pid).unwrap().stats.xp[23] - before_summoning, 70000);
         assert_eq!(total(engine, &client, "contact_lantern"), 0, "used up");
+        assert!(
+            last.messages.iter().any(|m| m == "The lamp dissipates into smoke that drifts away."),
+            "{:?}",
+            last.messages
+        );
         no_errors(errs);
     });
 }
@@ -506,8 +522,8 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
         }
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
-        for _ in 0..4 {
-            engine.tick();
+        for tick in 0..4 {
+            hit_tick(engine, &mut client, tick);
             client.packets();
         }
         for tick in 0..400 {
@@ -638,8 +654,8 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
         }
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
-        for _ in 0..4 {
-            engine.tick();
+        for tick in 0..4 {
+            hit_tick(engine, &mut client, tick);
             client.packets();
         }
         for tick in 0..400 {
@@ -660,6 +676,165 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
         assert_eq!(get(engine, &client, "contact_got_lance"), 1, "the rider died");
         assert_eq!(get(engine, &client, "contact_got_mage"), 0);
         assert_eq!(get(engine, &client, "contact_got_bow"), 0);
+        no_errors(errs);
+    });
+}
+
+/// Comes down the boss ladder, watches the scene and returns the giant scarab's nid and tile.
+fn meet_the_scarab(engine: &mut Engine, client: &mut HarnessClient) -> (rs_util::Nid, (u16, u8, u16)) {
+    let ladder = id(engine, "loc", "contact_ug_boss_ladder");
+    let (x, z) = (51 * 64 + 4, 144 * 64 + 13);
+    engine.harness_telejump(client.pid, x, 2, z + 1);
+    engine.tick();
+    client.packets();
+    client.op_loc(1, x, z, ladder);
+    converse(engine, client, &[], 400);
+    for _ in 0..4 {
+        engine.tick();
+    }
+    let want = id(engine, "npc", "contact_scarab_boss");
+    let nid = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("the giant scarab was added");
+    // A negative %poison is immunity, so that poison damage is not taken for a hit.
+    set(engine, client, "poison", -1000);
+    let c = engine.get_npc_mut(nid).unwrap().npc.pathing.coord;
+    (nid, (c.x(), c.y(), c.z()))
+}
+
+/// Runs a tick with the player's life full and returns the life points it took.
+fn hit_tick(engine: &mut Engine, client: &mut HarnessClient, tick: u32) -> i32 {
+    let clock = engine.clock;
+    let p = engine.harness_player_mut(client.pid).unwrap();
+    life::set(p, 99 * life::SCALE);
+    let before = life::of(p);
+    // 500 ticks without a click log a player out.
+    p.last_active = clock;
+    if tick.is_multiple_of(20) {
+        client.send(ClientProt::NoTimeout, &[]);
+    }
+    engine.tick();
+    before - life::of(engine.harness_player(client.pid).unwrap())
+}
+
+fn npcs_of(engine: &Engine, name: &str) -> usize {
+    let want = id(engine, "npc", name);
+    engine.npc_list.npcs.iter().flatten().filter(|n| n.npc.uid.id() == want).count()
+}
+
+/// The giant scarab hits up to 200 life points (wiki, 9 May 2011), well over what its bare combat
+/// stats give. Some 150 blows of 0 to 200: one over 120 is as good as certain.
+#[test]
+fn the_giant_scarab_hits_up_to_200_life_points() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_hits", 80);
+        let (_, (cx, cy, cz)) = meet_the_scarab(engine, &mut client);
+        // Auto retaliate off: the player must not wear it down until it calls its help.
+        set(engine, &client, "option_nodef", 1);
+        engine.harness_telejump(client.pid, cx - 1, cy, cz);
+        let mut best = 0;
+        for tick in 0..600 {
+            let taken = hit_tick(engine, &mut client, tick);
+            client.packets();
+            assert!(taken <= 200, "hit of {taken}");
+            best = best.max(taken);
+        }
+        assert!(best > 120, "best hit {best}");
+        no_errors(errs);
+    });
+}
+
+/// Out of melee range with Protect from Missiles on, the scarab poisons the player anyway.
+#[test]
+fn the_giant_scarab_poisons_through_protect_from_missiles_from_afar() {
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_clack", 80);
+        let (_, (cx, cy, cz)) = meet_the_scarab(engine, &mut client);
+        // Auto retaliate off: else a hit walks the player back in to it.
+        set(engine, &client, "option_nodef", 1);
+        // prayer13, Protect from Missiles, is bit 13 of activated_prayers.
+        set(engine, &client, "activated_prayers", 1 << 13);
+        engine.harness_telejump(client.pid, cx - 1, cy, cz);
+        for tick in 0..30 {
+            hit_tick(engine, &mut client, tick);
+        }
+        client.packets();
+        // An open tile three from its three by three that it can see.
+        let (x, z) = [(-3i16, 0i16), (5, 0), (0, -3), (0, 5), (-3, 2), (5, 2), (2, -3), (2, 5)]
+            .map(|(dx, dz)| (cx.wrapping_add_signed(dx), cz.wrapping_add_signed(dz)))
+            .into_iter()
+            .find(|&(x, z)| {
+                !rsmod::is_flagged(x, z, cy, 0x100 | 0x200000)
+                    && rsmod::has_line_of_sight(cy, cx, cz, x, z, 3, 3, 1, 1, 0)
+            })
+            .expect("an open tile in the scarab's sight");
+        engine.harness_telejump(client.pid, x, cy, z);
+        set(engine, &client, "poison", 0);
+        let mut said = false;
+        for tick in 0..200 {
+            hit_tick(engine, &mut client, tick);
+            said |= rs_test::server::messages(&client.packets())
+                .iter()
+                .any(|(_, _, m)| m == "The scarab clacks its mandibles and you are mystically poisoned.");
+            if said {
+                break;
+            }
+        }
+        assert!(said, "the clacking message");
+        assert!(get(engine, &client, "poison") > 0, "poisoned");
+        no_errors(errs);
+    });
+}
+
+/// At half its life points the giant scarab calls a mage and two riders, and they go when it dies.
+#[test]
+fn the_giant_scarab_calls_help_that_goes_when_it_dies() {
+    const HELP: [&str; 3] = ["contact_insectoid_mage_b", "contact_locust_bow_b", "contact_locust_lance_b"];
+    runner::on_loaded_engine(|engine| {
+        let errs = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "contact_help", 80);
+        let (nid, (cx, cy, cz)) = meet_the_scarab(engine, &mut client);
+        for name in HELP {
+            assert_eq!(npcs_of(engine, name), 0, "{name}");
+        }
+        {
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            for s in [0usize, 2] {
+                p.stats.levels[s] = 99;
+                p.stats.base_levels[s] = 99;
+            }
+        }
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 600;
+        engine.harness_telejump(client.pid, cx - 1, cy, cz);
+        for tick in 0..60 {
+            hit_tick(engine, &mut client, tick);
+            client.packets();
+        }
+        for name in HELP {
+            assert_eq!(npcs_of(engine, name), 1, "{name}");
+        }
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        for tick in 0..600 {
+            if get(engine, &client, "contact") == 90 {
+                break;
+            }
+            if tick % 8 == 0 {
+                client.op_npc(2, nid);
+            }
+            hit_tick(engine, &mut client, tick);
+            client.packets();
+        }
+        assert_eq!(get(engine, &client, "contact"), 90, "the scarab died");
+        for name in HELP {
+            assert_eq!(npcs_of(engine, name), 0, "{name}");
+        }
         no_errors(errs);
     });
 }

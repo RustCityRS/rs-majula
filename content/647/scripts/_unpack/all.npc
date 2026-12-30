@@ -137429,8 +137429,11 @@ hitpoints=500
 attack=40
 strength=54
 defence=54
+param=damagetype,^magic_style
+param=attackrate,10
 huntmode=aggressive_melee
 huntrange=5
+attackrange=8
 // Hitpoints are 2011 life points: the runescape.wiki Scarab mage page, May 2011.
 // STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
 // attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
@@ -137458,6 +137461,7 @@ hitpoints=900
 attack=54
 strength=54
 defence=54
+param=strengthbonus,185
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
@@ -137485,7 +137489,7 @@ model3=model_31078
 unknown119=3
 cursorattack=cursor_attack
 desc=A mounted archer.
-param=attack_anim,seq_7584
+param=attack_anim,contact_locust_bow_attack
 param=defend_anim,seq_7585
 param=death_anim,seq_7581
 wanderrange=0
@@ -137495,8 +137499,12 @@ hitpoints=900
 attack=40
 strength=54
 defence=54
+ranged=54
+param=rangebonus,162
+param=damagetype,^ranged_style
 huntmode=aggressive_melee
 huntrange=5
+attackrange=8
 // Hitpoints are 2011 life points: the runescape.wiki Locust rider page, May 2011.
 // STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
 // attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
@@ -137523,8 +137531,15 @@ hitpoints=1300
 attack=62
 strength=62
 defence=62
+ranged=54
+param=strengthbonus,112
+param=rangebonus,135
+param=poison_severity,45
+param=slashdefence,40
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
+attackrange=8
 // Hitpoints are 2011 life points: the runescape.wiki Giant scarab page, May 2011.
 // STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
 // attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
@@ -137551,8 +137566,12 @@ hitpoints=200
 attack=40
 strength=54
 defence=54
+param=damagetype,^magic_style
+param=attackrate,10
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
+attackrange=8
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
 // STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
 // attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.
@@ -137579,6 +137598,8 @@ hitpoints=200
 attack=54
 strength=54
 defence=54
+param=strengthbonus,84
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
@@ -137605,6 +137626,9 @@ model2=model_31077
 model3=model_31078
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,contact_locust_bow_attack
+param=defend_anim,seq_7585
+param=death_anim,seq_7581
 wanderrange=0
 maxrange=11
 respawnrate=50
@@ -137612,8 +137636,13 @@ hitpoints=200
 attack=40
 strength=54
 defence=54
+ranged=54
+param=rangebonus,84
+param=damagetype,^ranged_style
+param=npc_forcemulti,^true
 huntmode=aggressive_melee
 huntrange=5
+attackrange=8
 // Hitpoints are 2011 life points: around 200 (runescape.wiki Contact!, 20 May 2011).
 // STAND-IN: attack, strength, defence, hunt, maxrange and respawnrate (cache 786 gives no combat stats),
 // attack and defence from the runescape.wiki page (strength as attack), the rest ordinary monster values.

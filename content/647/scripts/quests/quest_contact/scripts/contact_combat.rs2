@@ -1,0 +1,159 @@
+// The fights of Contact!: the giant scarab, the scarab mages and the locust riders. Sources: the
+// 2011 wiki mirror's (wiki.runescape.tylertelis.com) Giant scarab (Contact!) (oldid 534172, 9 May 2011), Scarab mage (552472,
+// 18 May 2011), Locust rider (540991, 18 May 2011) and Contact! (526384, 20 May 2011), and Tip.It's
+// guide (tip.it/runescape/index.php?rs2quest_id=153, 26 November 2011).
+//
+// Max hits, in life points: the giant scarab 200, the riders 150 (level 68), 227 (98) and 250 (106),
+// through the strength and ranged bonuses in all.npc; the level 93 mage 170.
+// STAND-IN: the scarab and what it calls all fight the player at once (npc_forcemulti), no source
+// says how single-way combat treats them.
+// STAND-IN: ranged level 54 for the archers and the scarab, taken from their strength (cache 786
+// gives none).
+// STAND-IN: the scarab, the archers and the mages reach 8 tiles (attackrange in all.npc), no source
+// gives a number.
+// STAND-IN: 170 is the mage page's infobox and "more likely to hit around 170", its text also says
+// hits in the mid-200s; no max hit is given for the level 66 mage, which uses the same.
+// STAND-IN: a cast every 10 ticks ("almost 6 seconds", one page).
+// STAND-IN: the giant scarab's slash defence of 40, the sources only say it is high and that magic
+// and stab are its weakness.
+// STAND-IN: no projectile or impact is shown; no source says which spotanim belongs to which attack.
+
+[ai_queue1,contact_scarab_boss] gosub(npc_default_retaliate_ap);
+[ai_opplayer2,contact_scarab_boss] ~contact_scarab_attack;
+[ai_applayer2,contact_scarab_boss] ~contact_scarab_attack;
+
+[ai_queue1,contact_locust_bow] gosub(npc_default_retaliate_ap);
+[ai_opplayer2,contact_locust_bow] npc_setmode(applayer2);
+[ai_applayer2,contact_locust_bow] ~contact_rider_shoot;
+[ai_queue1,contact_locust_bow_b] gosub(npc_default_retaliate_ap);
+[ai_opplayer2,contact_locust_bow_b] npc_setmode(applayer2);
+[ai_applayer2,contact_locust_bow_b] ~contact_rider_shoot;
+
+[ai_queue1,contact_insectoid_mage] gosub(npc_default_retaliate_ap);
+[ai_opplayer2,contact_insectoid_mage] npc_setmode(applayer2);
+[ai_applayer2,contact_insectoid_mage] ~contact_mage_cast;
+[ai_queue1,contact_insectoid_mage_b] gosub(npc_default_retaliate_ap);
+[ai_opplayer2,contact_insectoid_mage_b] npc_setmode(applayer2);
+[ai_applayer2,contact_insectoid_mage_b] ~contact_mage_cast;
+
+[proc,contact_attack_ready]()(boolean)
+if (%death = ^true) {
+    npc_setmode(null);
+    return(false);
+}
+if (%npc_action_delay > map_clock) {
+    return(false);
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return(false);
+}
+return(~npc_check_notcombat_self);
+
+// Melee up close, ranged from afar.
+[proc,contact_scarab_attack]
+if (~contact_attack_ready = false) {
+    return;
+}
+// STAND-IN: when it calls its help, how often and where; no source says. Once a fight, at half
+// its 1,300 life points, on free tiles beside it. One mage, one ranged and one melee rider (Tip.It).
+if (%contact_summoned = 0 & npc_stat(hitpoints) <= 650) {
+    %contact_summoned = 1;
+    %npc_action_delay = add(map_clock, npc_param(attackrate));
+    ~contact_summon(npc_coord);
+    return;
+}
+// Back to applayer2 either way, so it shoots a player who steps away.
+npc_setmode(applayer2);
+if (npc_range(coord) <= 1) {
+    ~npc_default_attack;
+    return;
+}
+// 2011 wiki, Giant scarab: out of melee range with Protect from Missiles it poisons anyway. Queued
+// before the shot's own poison, whose message would be the ordinary one.
+if (~check_protect_prayer(^ranged_style) = true & map_members = ^true) {
+    queue(contact_scarab_clack, 0, npc_param(poison_severity));
+}
+~contact_ranged_attack;
+
+// STAND-IN: the message's closing full stop.
+[queue,contact_scarab_clack](int $severity)
+if (%poison ! 0) {
+    return;
+}
+mes("The scarab clacks its mandibles and you are mystically poisoned.");
+~set_poison_timer;
+%poison = $severity;
+
+[proc,contact_rider_shoot]
+if (~contact_attack_ready = false) {
+    return;
+}
+~contact_ranged_attack;
+
+[proc,contact_ranged_attack]
+def_int $attack_roll = ~npc_ranged_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(^ranged_style);
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    ~playerhit_n_ranged(true, randominc(~npc_ranged_maxhit), 60, npc_param(attackrate));
+    ~npc_poison_player;
+    return;
+}
+~playerhit_n_ranged(true, 0, 60, npc_param(attackrate));
+
+// The mage's cast also puts out the player's light source (the wiki's Scarab mage and Contact!).
+// STAND-IN: on every cast; no source says how often.
+[proc,contact_mage_cast]
+if (~contact_attack_ready = false) {
+    return;
+}
+def_int $damage = 0;
+if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
+    $damage = randominc(170);
+}
+npc_anim(npc_param(attack_anim), 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+if_close;
+queue(combat_damage_player, 1, ~combat_hit($damage, ^hitmark_magic, 170));
+queue*(playerhit_n_retaliate, 1)(npc_uid);
+~npc_set_attack_vars;
+~contact_put_out_lights;
+
+[proc,contact_put_out_lights]
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $held = inv_getobj(inv, $slot);
+    if ($held ! null) {
+        def_namedobj $unlit = ~unlit_light_source($held);
+        if ($unlit ! null) {
+            inv_setslot(inv, $slot, $unlit, 1);
+        }
+    }
+    $slot = add($slot, 1);
+}
+def_obj $hat = inv_getobj(worn, ^wearpos_hat);
+if ($hat ! null) {
+    def_namedobj $unlit_hat = ~unlit_light_source($hat);
+    if ($unlit_hat ! null) {
+        inv_setslot(worn, ^wearpos_hat, $unlit_hat, 1);
+    }
+}
+
+[proc,contact_summon](coord $boss)
+npc_add(map_findsquare($boss, 2, 4, ^map_findsquare_lineofwalk), contact_insectoid_mage_b, 1000);
+npc_setmode(applayer2);
+npc_add(map_findsquare($boss, 2, 4, ^map_findsquare_lineofwalk), contact_locust_bow_b, 1000);
+npc_setmode(applayer2);
+npc_add(map_findsquare($boss, 2, 4, ^map_findsquare_lineofwalk), contact_locust_lance_b, 1000);
+npc_setmode(opplayer2);
+
+// The summoned go when the giant scarab dies (Tip.It, RuneHQ).
+[proc,contact_remove_summons](coord $boss)
+npc_findallany($boss, 16, ^vis_off);
+while (npc_findnext = true) {
+    if (npc_type = contact_insectoid_mage_b | npc_type = contact_locust_bow_b | npc_type = contact_locust_lance_b) {
+        npc_del;
+    }
+}
