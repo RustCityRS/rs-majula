@@ -164,18 +164,17 @@ const DESERT: [(&str, u32, u16, u8, u16); 4] = [
     ("cactus_potato", 1, 3469, 0, 9492),
 ];
 
-/// Spawns per map square: (mx, mz, spawns). The zeros are 289's squares left out: the Dig Site
-/// quest's panning tray (52_52), and the caves under the Digsite (52_152, 52_153: 289's two
-/// copies, before and after the quest's blast). Cache 786 rebuilt those caves (13 of each
-/// copy's 22 spawn tiles now hold rocks, fungus, sacks or torches), and no 2011 source or
-/// Void-634 spawn shows where their pickaxes, buckets and bones went.
+/// Spawns per map square: (mx, mz, spawns). The Dig Site quest's own spawns, on 289's tiles: the
+/// panning tray (52_52) and three arcenia roots in each copy of the caves under the Digsite
+/// (52_152, 52_153: before and after the quest's blast). Cache 786 rebuilt those caves, so 289's
+/// other spawns there are left out: no 2011 source or Void-634 spawn shows where they went.
 const DESERT_SQUARES: [(u16, u16, usize); 7] = [
     (51, 47, 4),
     (51, 147, 2),
-    (52, 52, 0),
+    (52, 52, 1),
     (52, 53, 5),
-    (52, 152, 0),
-    (52, 153, 0),
+    (52, 152, 3),
+    (52, 153, 3),
     (54, 148, 8),
 ];
 
