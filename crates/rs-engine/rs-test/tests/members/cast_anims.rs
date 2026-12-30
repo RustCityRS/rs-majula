@@ -134,9 +134,19 @@ fn wind_wave_without_a_staff_animates() {
     });
 }
 
-/// One row per element: cast button, runes, staff, animation, then the cast,
-/// hit and splash sounds.
-const ELEMENTS: [(&str, &[&str], &str, &str, u16, u16, u16); 4] = [
+/// Cast button, runes, staff, animation, then the cast, hit and splash sounds.
+type Element = (
+    &'static str,
+    &'static [&'static str],
+    &'static str,
+    &'static str,
+    u16,
+    u16,
+    u16,
+);
+
+/// One row per element.
+const ELEMENTS: [Element; 4] = [
     (
         "magic:sb0",
         &["mindrune", "airrune"],
@@ -254,7 +264,8 @@ fn a_wave_splash_plays_the_fail_sound_in_place_of_the_cast() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let (mut client, nid) = caster(engine, "wavesplash", &["bloodrune", "airrune"], None);
-        let (_, sounds) = cast(engine, &mut client, nid, "magic:sb34", -64);
+        let (anims, sounds) = cast(engine, &mut client, nid, "magic:sb34", -64);
+        assert!(anims.contains(&"14222".to_string()), "anim: {anims:?}");
         assert!(heard(&sounds, 2375), "fail: {sounds:?}");
         assert!(!heard(&sounds, 222), "no cast: {sounds:?}");
         assert!(!heard(&sounds, 223), "no hit: {sounds:?}");
