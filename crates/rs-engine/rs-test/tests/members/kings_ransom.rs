@@ -575,6 +575,14 @@ fn court(
     talk
 }
 
+/// Out through the courtroom's gate. It opens no box, so this only ticks: a
+/// conversation would wait long enough to log the silent client out.
+fn leave(engine: &mut Engine, client: &mut HarnessClient) {
+    let gate = id(engine, "loc", "kr_court_fence_door");
+    client.op_loc(1, GATE.0, GATE.1, gate);
+    settle(engine, client, 5);
+}
+
 fn stairs(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
     tele(engine, client, 0, free_beside(0, STAIRS.0, STAIRS.1));
     court(engine, client, STAIRS, "kr_courthouse_stairs_top", choices)
@@ -668,7 +676,7 @@ fn kings_ransom_trial_can_be_lost_left_and_retried() {
 
         // Leaving through the gate starts the trial over.
         tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
-        court(engine, &mut client, GATE, "kr_court_fence_door", &[]);
+        leave(engine, &mut client);
         assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
         assert_eq!(seen(engine, &client), 0);
 
@@ -754,7 +762,7 @@ fn kings_ransom_trial_won_on_four_good_answers() {
         tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
         let t = judge(engine, &mut client, &[]);
         says(&t, &["the courthouse was built over the old Party Room"]);
-        court(engine, &mut client, GATE, "kr_court_fence_door", &[]);
+        leave(engine, &mut client);
         let t = stairs(engine, &mut client, &[]);
         says(&t, &["Court is not in session today."]);
         no_errors(engine);
