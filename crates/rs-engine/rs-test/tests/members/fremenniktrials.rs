@@ -10,6 +10,7 @@ use rs_util::Nid;
 
 use client_packet::ClientPacket;
 use rs_engine::Engine;
+use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::cache::varp::VarPlayerScope;
@@ -38,9 +39,46 @@ fn var(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .as_int()
 }
 
-fn no_errors(engine: &mut Engine) {
-    let errors = engine.script_errors.take();
-    assert!(errors.is_empty(), "no script errors: {errors:?}");
+/// The engine counts every script that dies (`engine.script_errors` stays empty in the harness).
+fn script_errors() -> u64 {
+    counters::get(&COUNTERS.script_errors)
+}
+
+fn no_errors(before: u64) {
+    assert_eq!(script_errors(), before, "no script errors");
+}
+
+/// The player's life points (the varp's upper bits).
+fn life(engine: &Engine, client: &HarnessClient) -> i32 {
+    engine
+        .harness_player(client.pid)
+        .unwrap()
+        .vars
+        .get(LIFE)
+        .as_int()
+        >> 1
+}
+
+/// Fills every free backpack slot, one dagger to a slot.
+fn fill(engine: &mut Engine, client: &HarnessClient) {
+    for _ in 0..28 {
+        add(engine, client, "bronze_dagger", 1);
+    }
+}
+
+fn drop_all(engine: &mut Engine, client: &HarnessClient, name: &str) {
+    let o = id(engine, "obj", name);
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().delete(o, 28);
+}
+
+/// A click on the held obj's second option (`Wear`).
+fn wear(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conversation {
+    let slot = slot_of(engine, client, obj);
+    let o = id(engine, "obj", obj);
+    client.if_button(2, BACKPACK, slot as u16, o);
+    watch(engine, client, 4)
 }
 
 fn walkable(x: u16, level: u8, z: u16) -> bool {
@@ -526,23 +564,31 @@ fn merchant(engine: &mut Engine, client: &mut HarnessClient) {
     votes(engine, client, 1);
 }
 
-/// Thorvald: unarmed down the ladder, and Koschei's four shapes.
-fn warrior(engine: &mut Engine, client: &mut HarnessClient) {
-    empty(engine, client);
-    talk(engine, client, "viking_thorvald", &["Yes"]);
+/// Unarmed down Thorvald's ladder.
+fn down_the_ladder(engine: &mut Engine, client: &mut HarnessClient) {
     travel(engine, client, (2667, 3694), 0);
     op(engine, client, 2, "viking_warrior_ladder_gl", (2667, 3694));
     settle(engine, client, 4);
     assert_eq!(here(engine, client).1, 2, "down the ladder");
+}
+
+fn koschei(engine: &Engine, shapes: &[u8]) -> Option<String> {
+    shapes
+        .iter()
+        .map(|i| format!("viking_enemy{i}"))
+        .find(|name| !npcs(engine, name).is_empty())
+}
+
+/// Beats Koschei's shapes until none of `shapes` is left and, where `next` is set, that one is
+/// there.
+fn beat(engine: &mut Engine, client: &mut HarnessClient, shapes: &[u8], next: Option<u8>) {
     for tick in 0..600 {
-        if var(engine, client, "viking") == 3 {
-            break;
+        if next.is_some_and(|n| koschei(engine, &[n]).is_some())
+            || (next.is_none() && var(engine, client, "viking") == 3)
+        {
+            return;
         }
-        let shape = [1, 2, 3, 4]
-            .map(|i| format!("viking_enemy{i}"))
-            .into_iter()
-            .find(|name| !npcs(engine, name).is_empty());
-        match shape {
+        match koschei(engine, shapes) {
             Some(name) => kill(engine, client, &name),
             None => {
                 engine.tick();
@@ -553,9 +599,78 @@ fn warrior(engine: &mut Engine, client: &mut HarnessClient) {
             }
         }
     }
+    panic!("Koschei never came; player at {:?}", here(engine, client));
+}
+
+/// Thorvald as most players pass him: logged out once below, then down again, three shapes
+/// beaten and killed by the fourth. The death is the pass: nothing is lost.
+fn warrior(engine: &mut Engine, client: &mut HarnessClient, username: &str) {
+    empty(engine, client);
+    talk(engine, client, "viking_thorvald", &["Yes"]);
+    add(engine, client, "coins", 1000);
+    for _ in 0..5 {
+        add(engine, client, "lobster", 1);
+    }
+    down_the_ladder(engine, client);
+    for _ in 0..12 {
+        if koschei(engine, &[1]).is_some() {
+            break;
+        }
+        settle(engine, client, 10);
+    }
+    assert!(koschei(engine, &[1]).is_some(), "Koschei came out");
+
+    // Logged out mid-fight: back outside, the trial still to do.
+    *client = engine
+        .harness_relog(client.pid, username)
+        .expect("logs back in");
+    settle(engine, client, 5);
+    assert_eq!(here(engine, client), (2666, 0, 3694), "put back outside");
+    votes(engine, client, 1);
+    assert_eq!(held(engine, client, "coins"), 1000);
+    for _ in 0..130 {
+        if koschei(engine, &[1, 2, 3, 4]).is_none() {
+            break;
+        }
+        settle(engine, client, 10);
+    }
+    assert!(koschei(engine, &[1, 2, 3, 4]).is_none(), "the old one left");
+
+    down_the_ladder(engine, client);
+    // Auto retaliate off, so the player only takes the fourth shape's blows.
+    let retaliate = id(engine, "varp", "option_nodef");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .vars
+        .set(retaliate.g2(), VarValue::Int(1));
+    beat(engine, client, &[1, 2, 3], Some(4));
+    let mut said = Vec::new();
+    for _ in 0..1500 {
+        said.extend(watch(engine, client, 1).messages);
+        if var(engine, client, "viking") == 3 {
+            break;
+        }
+        assert!(life(engine, client) > 0, "no real death");
+    }
     votes(engine, client, 2);
-    assert_eq!(held(engine, client, "viking_sword"), 1);
+    let after = shown(engine, client, &[]);
+    said.extend(after.messages.clone());
+    for _ in 0..3 {
+        said.extend(shown(engine, client, &[]).messages);
+    }
     settle(engine, client, 10);
+    assert!(
+        said.iter().any(|m| m.contains("still alive somehow")),
+        "{said:?}"
+    );
+    assert!(!said.iter().any(|m| m.contains("you are dead")), "{said:?}");
+    assert!(after.contains("Well fought"), "{:?}", after.texts);
+    assert_eq!(here(engine, client), (2667, 1, 3692), "back above");
+    assert_eq!(life(engine, client), 990, "healed");
+    assert_eq!(held(engine, client, "coins"), 1000, "kept");
+    assert_eq!(held(engine, client, "lobster"), 5, "kept");
+    assert_eq!(held(engine, client, "viking_sword"), 0);
 }
 
 /// Manni: the low-alcohol keg, the workman's firecracker down the drain, and the contest.
@@ -619,6 +734,14 @@ fn hunter(engine: &mut Engine, client: &mut HarnessClient) {
         "viking_sigli",
         &["What's a Draugen?", "Yes"],
     );
+    // The talisman lost: none into a full pack, another once there is room.
+    empty(engine, client);
+    fill(engine, client);
+    talk(engine, client, "viking_sigli", &[]);
+    assert_eq!(held(engine, client, "viking_draugen_talisman_uncharged"), 0);
+    drop_all(engine, client, "bronze_dagger");
+    talk(engine, client, "viking_sigli", &[]);
+    assert_eq!(held(engine, client, "viking_draugen_talisman_uncharged"), 1);
     for _ in 0..5 {
         if !npcs(engine, "viking_draugen").is_empty() {
             break;
@@ -712,11 +835,23 @@ fn bard(engine: &mut Engine, client: &mut HarnessClient) {
     talk(engine, client, "viking_lalli_troll", &["Other human?"]);
     talk(engine, client, "viking_askelapen", &[]);
     assert_eq!(held(engine, client, "vt_useless_rock"), 1);
+    // The pet rock lost: none into a full pack, another once there is room.
+    drop_all(engine, client, "vt_useless_rock");
+    fill(engine, client);
+    talk(engine, client, "viking_askelapen", &[]);
+    assert_eq!(held(engine, client, "vt_useless_rock"), 0);
+    drop_all(engine, client, "bronze_dagger");
+    talk(engine, client, "viking_askelapen", &[]);
+    assert_eq!(held(engine, client, "vt_useless_rock"), 1);
     talk(engine, client, "viking_lalli_troll", &[]);
     travel(engine, client, (2772, 3623), 0);
     for item in ["vt_useless_rock", "cabbage", "potato", "onion"] {
         use_on_loc(engine, client, item, "viking_troll_cauldron", (2772, 3623));
     }
+    fill(engine, client);
+    talk(engine, client, "viking_lalli_troll", &[]);
+    assert_eq!(held(engine, client, "viking_golden_fleece"), 0, "full pack");
+    drop_all(engine, client, "bronze_dagger");
     talk(engine, client, "viking_lalli_troll", &[]);
     assert_eq!(held(engine, client, "viking_golden_fleece"), 1);
     travel(engine, client, (2981, 3314), 0);
@@ -978,13 +1113,109 @@ fn seer(engine: &mut Engine, client: &mut HarnessClient) {
     votes(engine, client, 7);
 }
 
+/// A shark at the altar gives two teleports; each takes one and the last leaves the lyre.
+fn enchanted_lyre(engine: &mut Engine, client: &mut HarnessClient) {
+    empty(engine, client);
+    add(engine, client, "viking_strung_lyre", 1);
+    add(engine, client, "raw_shark", 1);
+    travel(engine, client, (2626, 3598), 0);
+    use_on_loc(
+        engine,
+        client,
+        "raw_shark",
+        "viking_lake_shrine_altar",
+        (2626, 3598),
+    );
+    assert_eq!(held(engine, client, "magic_strung_lyre_2"), 1);
+    for (used, left) in [
+        ("magic_strung_lyre_2", "magic_strung_lyre"),
+        ("magic_strung_lyre", "viking_strung_lyre"),
+    ] {
+        held_op(engine, client, used);
+        settle(engine, client, 12);
+        assert_eq!(held(engine, client, left), 1, "{used} leaves {left}");
+    }
+}
+
+/// Yrsa's change-shoes option, once a Fremennik.
+fn yrsas_shoes(engine: &mut Engine, client: &mut HarnessClient) {
+    let (nid, x, z, level) = npcs(engine, "viking_clothing_shopkeeper")[0];
+    travel(engine, client, (x, z), level);
+    client.op_npc(4, nid);
+    settle(engine, client, 6);
+    let open = |engine: &Engine, client: &HarnessClient| {
+        engine
+            .harness_player(client.pid)
+            .unwrap()
+            .is_interface_open(728)
+    };
+    assert!(open(engine, client), "the catalogue is open");
+    // `player_kit_feet:menu`, `:colours` and `:confirm`; two slots to a choice.
+    client.if_button(1, (728 << 16) | 7, 2, TypeId::NULL);
+    settle(engine, client, 2);
+    client.if_button(1, (728 << 16) | 12, 2, TypeId::NULL);
+    settle(engine, client, 2);
+    client.if_button(1, (728 << 16) | 14, u16::MAX, TypeId::NULL);
+    let thanked = shown(engine, client, &[]);
+    assert!(thanked.contains("Thanks!"), "{:?}", thanked.texts);
+    assert!(!open(engine, client), "the catalogue shut");
+}
+
+/// The strange object left in the backpack goes off for 25 life points.
+fn strange_object(engine: &mut Engine, client: &mut HarnessClient) {
+    empty(engine, client);
+    add(engine, client, "viking_firecracker", 1);
+    add(engine, client, "tinderbox", 1);
+    combine(engine, client, "tinderbox", "viking_firecracker");
+    for _ in 0..220 {
+        let before = life(engine, client);
+        watch(engine, client, 1);
+        if life(engine, client) < before {
+            assert_eq!(before - life(engine, client), 25);
+            return;
+        }
+    }
+    panic!("it never went off");
+}
+
+/// Koschei's fourth shape can be beaten too, and then gives his sword.
+#[test]
+fn koschei_can_be_beaten_for_his_sword() {
+    runner::on_loaded_engine(|engine| {
+        let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+        engine.harness_reset();
+        let errors = script_errors();
+        let mut client = engine.harness_login_returning("fremennik2").expect("login");
+        let client = &mut client;
+        settle(engine, client, 10);
+        seasoned(engine, client);
+        talk(
+            engine,
+            client,
+            "viking_brundt",
+            &[
+                "Do you have any quests?",
+                "Yes, I am interested.",
+                "I want to become a Fremennik!",
+            ],
+        );
+        talk(engine, client, "viking_thorvald", &["Yes"]);
+        down_the_ladder(engine, client);
+        beat(engine, client, &[1, 2, 3, 4], None);
+        votes(engine, client, 1);
+        assert_eq!(held(engine, client, "viking_sword"), 1);
+        settle(engine, client, 10);
+        no_errors(errors);
+    });
+}
+
 /// From Brundt's first talk to the Fremennik name, no stage set by hand.
 #[test]
 fn the_trials_play_from_brundt_to_the_fremennik_name() {
     runner::on_loaded_engine(|engine| {
         let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
         engine.harness_reset();
-        let _ = engine.script_errors.take();
+        let errors = script_errors();
         let mut client = engine.harness_login_returning("fremennik1").expect("login");
         let client = &mut client;
         settle(engine, client, 10);
@@ -1003,7 +1234,7 @@ fn the_trials_play_from_brundt_to_the_fremennik_name() {
         votes(engine, client, 0);
 
         merchant(engine, client);
-        warrior(engine, client);
+        warrior(engine, client, "fremennik1");
         reveller(engine, client);
         hunter(engine, client);
         navigator(engine, client);
@@ -1011,6 +1242,18 @@ fn the_trials_play_from_brundt_to_the_fremennik_name() {
         seer(engine, client);
 
         empty(engine, client);
+        // 2011's quest gate on rock-shell, shut until the quest is done.
+        add(engine, client, "dagganoth_melee_helm", 1);
+        let refused = wear(engine, client, "dagganoth_melee_helm");
+        assert!(
+            refused
+                .messages
+                .iter()
+                .any(|m| m.contains("not earned the right")),
+            "{:?}",
+            refused.messages
+        );
+        assert_eq!(held(engine, client, "dagganoth_melee_helm"), 1);
         // The fights on the way gave some combat xp of their own.
         let attack = xp(engine, client, 0);
         talk(engine, client, "viking_brundt", &[]);
@@ -1020,7 +1263,13 @@ fn the_trials_play_from_brundt_to_the_fremennik_name() {
         }
         assert_eq!(var(engine, client, "viking"), 10, "complete");
         assert_eq!(xp(engine, client, 0) - attack, 28124, "attack xp");
-        no_errors(engine);
+
+        wear(engine, client, "dagganoth_melee_helm");
+        assert_eq!(held(engine, client, "dagganoth_melee_helm"), 0, "worn");
+        enchanted_lyre(engine, client);
+        yrsas_shoes(engine, client);
+        strange_object(engine, client);
+        no_errors(errors);
     });
 }
 
