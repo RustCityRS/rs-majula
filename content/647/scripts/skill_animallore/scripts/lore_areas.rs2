@@ -7,4 +7,9 @@
 // Cache 786 holds no such area.
 // No source found: the tiles. None is painted until a source gives exact bounds.
 [proc,lore_summoning_free](coord $coord)(boolean)
+// The Path of Glouphrie's storeroom (square 31_86): the 2011 wiki walkthrough, mirror revid
+// 557387: "Summoning familiars are not allowed in here".
+if (inzone(0_31_86_0_0, 0_31_86_63_63, $coord) = true) {
+    return(true);
+}
 return(inarea(lore_summoning_free, $coord));

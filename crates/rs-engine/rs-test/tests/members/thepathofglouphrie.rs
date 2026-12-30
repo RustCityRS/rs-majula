@@ -112,7 +112,18 @@ fn talk_near(
             .next()
             .unwrap_or_else(|| panic!("{npc} is spawned"));
         let tiles: Vec<(u16, u16)> = (1i16..=2)
-            .flat_map(|r| [(r, 0), (-r, 0), (0, r), (0, -r), (r, r), (-r, -r), (r, -r), (-r, r)])
+            .flat_map(|r| {
+                [
+                    (r, 0),
+                    (-r, 0),
+                    (0, r),
+                    (0, -r),
+                    (r, r),
+                    (-r, -r),
+                    (r, -r),
+                    (-r, r),
+                ]
+            })
             .map(|(dx, dz)| (x.wrapping_add_signed(dx), z.wrapping_add_signed(dz)))
             .filter(|&(ax, az)| walkable(ax, level, az))
             .collect();
@@ -128,7 +139,11 @@ fn talk_near(
                 settexts(&client.packets())
                     .into_iter()
                     .map(|(_, t)| t)
-                    .filter(|t| !t.starts_with("Congratulations!") && !t.starts_with("You have now reached") && t != "Gnome King"),
+                    .filter(|t| {
+                        !t.starts_with("Congratulations!")
+                            && !t.starts_with("You have now reached")
+                            && t != "Gnome King"
+                    }),
             );
             if !first.is_empty() {
                 break;
@@ -148,7 +163,11 @@ fn talk_near(
 
 fn said(t: &Conversation, lines: &[&str]) {
     for line in lines {
-        assert!(t.said(line), "the transcript has {line:?}; got {:?}", t.texts);
+        assert!(
+            t.said(line),
+            "the transcript has {line:?}; got {:?}",
+            t.texts
+        );
     }
 }
 
@@ -156,7 +175,6 @@ fn no_errors(engine: &mut Engine) {
     let errors = engine.script_errors.take();
     assert!(errors.is_empty(), "no script errors: {errors:?}");
 }
-
 
 /// Stages and puzzle state outlive a logout.
 #[test]
@@ -194,7 +212,12 @@ fn bolren_will_not_start_it_unprepared() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_unready", 0, false);
-        let _ = talk_near(engine, &mut client, "king_bolren", &["I'll leave you to it then."]);
+        let _ = talk_near(
+            engine,
+            &mut client,
+            "king_bolren",
+            &["I'll leave you to it then."],
+        );
         assert_eq!(stage(engine, &client), 0);
         no_errors(engine);
     });
@@ -207,7 +230,10 @@ fn golrie_sends_the_player_to_the_storeroom() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_golrie", STARTED, true);
         let t = talk_near(engine, &mut client, "golrie_waterfall_quest", &[]);
-        said(&t, &["Oh, no. I'm just toying with them.", "Oh, certainly."]);
+        said(
+            &t,
+            &["Oh, no. I'm just toying with them.", "Oh, certainly."],
+        );
         assert_eq!(stage(engine, &client), GOLRIE_TOLD);
         no_errors(engine);
     });
@@ -220,11 +246,20 @@ fn bolren_after_the_device() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_fixed", DEVICE_FIXED, true);
         let t = talk_near(engine, &mut client, "king_bolren", &[]);
-        said(&t, &["That creature is not what it seems.", "Please get rid of it"]);
+        said(
+            &t,
+            &[
+                "That creature is not what it seems.",
+                "Please get rid of it",
+            ],
+        );
         assert_eq!(stage(engine, &client), DEVICE_FIXED);
         set_var(engine, &client, "pog_var1", WATCHER_DEAD);
         let t = talk_near(engine, &mut client, "king_bolren", &[]);
-        said(&t, &["I apologise for not believing you.", "Aluft Gianne jnr."]);
+        said(
+            &t,
+            &["I apologise for not believing you.", "Aluft Gianne jnr."],
+        );
         assert_eq!(stage(engine, &client), GIANNE);
         no_errors(engine);
     });
@@ -237,7 +272,13 @@ fn gianne_gives_the_coordinates() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "pg_gianne", GIANNE, true);
         let t = talk_near(engine, &mut client, "gianne_jnr", &[]);
-        said(&t, &["2 degrees, 7 minutes south; 3 degrees, 7 minutes west.", "tangled toads' legs"]);
+        said(
+            &t,
+            &[
+                "2 degrees, 7 minutes south; 3 degrees, 7 minutes west.",
+                "tangled toads' legs",
+            ],
+        );
         no_errors(engine);
     });
 }
@@ -277,7 +318,9 @@ fn give(engine: &mut Engine, client: &HarnessClient, name: &str) {
         .invs
         .get_mut(&inv)
         .unwrap();
-    let free = (0..28).find(|&s| held.get(s).is_none()).expect("a free slot");
+    let free = (0..28)
+        .find(|&s| held.get(s).is_none())
+        .expect("a free slot");
     held.set(free, o, 1);
 }
 
@@ -322,7 +365,9 @@ fn until(
 /// Walks there with the client's own walk click.
 fn walk(engine: &mut Engine, client: &mut HarnessClient, to: (u16, u16)) {
     client.move_gameclick(to.0, to.1);
-    until(engine, client, &format!("walking to {to:?}"), |e, c| coord(e, c) == to);
+    until(engine, client, &format!("walking to {to:?}"), |e, c| {
+        coord(e, c) == to
+    });
 }
 
 fn op_loc(engine: &Engine, client: &mut HarnessClient, op: u8, (x, z): (u16, u16), loc: &str) {
@@ -385,9 +430,12 @@ fn push(
     let nid = npc_nid(engine, npc, home);
     assert_eq!(npc_at(engine, nid), home, "the monolith is home");
     client.op_npc(1, nid);
-    until(engine, client, &format!("pushing the monolith at {home:?}"), |e, _| {
-        npc_at(e, nid) != home
-    });
+    until(
+        engine,
+        client,
+        &format!("pushing the monolith at {home:?}"),
+        |e, _| npc_at(e, nid) != home,
+    );
 }
 
 fn items(engine: &Engine, client: &HarnessClient) -> usize {
@@ -409,8 +457,48 @@ fn loot(
     op_loc(engine, client, 1, tile, closed);
     settle(engine, client, 20);
     op_loc(engine, client, 1, tile, open);
-    until(engine, client, &format!("searching {closed} at {tile:?}"), |e, c| {
-        items(e, c) > before
+    until(
+        engine,
+        client,
+        &format!("searching {closed} at {tile:?}"),
+        |e, c| items(e, c) > before,
+    );
+}
+
+/// The walkthrough: familiars are not allowed in the storeroom.
+#[test]
+fn a_follower_is_not_let_into_the_storeroom() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "pg_follower", GOLRIE_TOLD, true);
+        engine.harness_telejump(client.pid, falls(48, 34).0, 0, falls(48, 34).1);
+        settle(engine, &mut client, 5);
+        let head = i32::from(id(engine, "npc", "king_bolren").g2());
+        set_var(engine, &client, "lore_npc_head", head);
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            falls(48, 35),
+            "pog_cave_wall_entrance_golrie_waterfall",
+        );
+        settle(engine, &mut client, 10);
+        assert!(
+            coord(engine, &client) != room(37, 18),
+            "the follower stays outside"
+        );
+        set_var(engine, &client, "lore_npc_head", 0);
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            falls(48, 35),
+            "pog_cave_wall_entrance_golrie_waterfall",
+        );
+        until(engine, &mut client, "crawling in", |e, c| {
+            coord(e, c) == room(37, 18)
+        });
+        no_errors(engine);
     });
 }
 
@@ -428,7 +516,13 @@ fn played_through() {
         // Golrie, behind his gate under the waterfall (the journey there is moved).
         engine.harness_telejump(client.pid, falls(50, 29).0, 0, falls(50, 29).1);
         settle(engine, &mut client, 5);
-        op_loc(engine, &mut client, 1, falls(52, 29), "golrie_crate_waterfall_quest");
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            falls(52, 29),
+            "golrie_crate_waterfall_quest",
+        );
         until(engine, &mut client, "the gate key", |e, c| {
             held(e, c, "golrie_key_waterfall_quest") > 0
         });
@@ -449,15 +543,59 @@ fn played_through() {
         settle(engine, &mut client, 5);
 
         // Into the storeroom.
-        op_loc(engine, &mut client, 1, falls(48, 35), "pog_cave_wall_entrance_golrie_waterfall");
-        until(engine, &mut client, "crawling in", |e, c| coord(e, c) == room(37, 18));
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            falls(48, 35),
+            "pog_cave_wall_entrance_golrie_waterfall",
+        );
+        until(engine, &mut client, "crawling in", |e, c| {
+            coord(e, c) == room(37, 18)
+        });
 
-        push(engine, &mut client, "pog_golrie_crate_2x2", room(36, 21), room(36, 20));
-        loot(engine, &mut client, room(39, 25), "pog_chest_closed", "pog_chest_open");
-        push(engine, &mut client, "pog_golrie_crate_2x2", room(35, 29), room(35, 28));
-        push(engine, &mut client, "pog_golrie_crate_2x2", room(35, 32), room(34, 32));
-        loot(engine, &mut client, room(41, 29), "pog_chest_closed", "pog_chest_open");
-        loot(engine, &mut client, room(36, 38), "pog_chest_closed", "pog_chest_open");
+        push(
+            engine,
+            &mut client,
+            "pog_golrie_crate_2x2",
+            room(36, 21),
+            room(36, 20),
+        );
+        loot(
+            engine,
+            &mut client,
+            room(39, 25),
+            "pog_chest_closed",
+            "pog_chest_open",
+        );
+        push(
+            engine,
+            &mut client,
+            "pog_golrie_crate_2x2",
+            room(35, 29),
+            room(35, 28),
+        );
+        push(
+            engine,
+            &mut client,
+            "pog_golrie_crate_2x2",
+            room(35, 32),
+            room(34, 32),
+        );
+        loot(
+            engine,
+            &mut client,
+            room(41, 29),
+            "pog_chest_closed",
+            "pog_chest_open",
+        );
+        loot(
+            engine,
+            &mut client,
+            room(36, 38),
+            "pog_chest_closed",
+            "pog_chest_open",
+        );
         loot(
             engine,
             &mut client,
@@ -465,7 +603,13 @@ fn played_through() {
             "pog_golrie_small_chest",
             "pog_golrie_small_openchest",
         );
-        push(engine, &mut client, "pog_golrie_crate_1x1", room(39, 33), room(39, 34));
+        push(
+            engine,
+            &mut client,
+            "pog_golrie_crate_1x1",
+            room(39, 33),
+            room(39, 34),
+        );
         loot(
             engine,
             &mut client,
@@ -476,15 +620,25 @@ fn played_through() {
 
         // The saw's own source is The Eyes of Glouphrie's unbuilt end.
         give(engine, &client, "eyeglo_crystal_saw");
-        use_on_loc(engine, &mut client, "eyeglo_crystal_saw", room(41, 32), "pog_singing_bowl");
+        use_on_loc(
+            engine,
+            &mut client,
+            "eyeglo_crystal_saw",
+            room(41, 32),
+            "pog_singing_bowl",
+        );
         until(engine, &mut client, "a crystal seed", |e, c| {
             held(e, c, "crystal_seed_old_small") > 0
         });
         op_loc(engine, &mut client, 3, room(41, 32), "pog_singing_bowl");
-        until(engine, &mut client, "the chime", |e, c| held(e, c, "pog_crystal_chime") > 0);
+        until(engine, &mut client, "the chime", |e, c| {
+            held(e, c, "pog_crystal_chime") > 0
+        });
 
         op_loc(engine, &mut client, 1, room(30, 31), "pog_gate_door");
-        until(engine, &mut client, "the strongroom", |e, c| coord(e, c) == room(29, 31));
+        until(engine, &mut client, "the strongroom", |e, c| {
+            coord(e, c) == room(29, 31)
+        });
 
         op_loc(engine, &mut client, 1, room(22, 32), "pog_gnome_machine_02");
         settle(engine, &mut client, 20);
@@ -502,7 +656,9 @@ fn played_through() {
         said(&t, &["Please get rid of it"]);
         let watcher = npc_nid(engine, "pog_watcher", village);
         client.op_npc(2, watcher);
-        until(engine, &mut client, "killing the watcher", |e, c| stage(e, c) == WATCHER_DEAD);
+        until(engine, &mut client, "killing the watcher", |e, c| {
+            stage(e, c) == WATCHER_DEAD
+        });
         settle(engine, &mut client, 10);
         let t = talk_near(engine, &mut client, "king_bolren", &[]);
         said(&t, &["Aluft Gianne jnr."]);
@@ -552,9 +708,12 @@ fn pass(
     (to, floor): ((u16, u16), u8),
 ) {
     op_loc(engine, client, 1, tile, loc);
-    until(engine, client, &format!("through {loc} at {tile:?} to {to:?}"), |e, c| {
-        coord(e, c) == to && level(e, c) == floor
-    });
+    until(
+        engine,
+        client,
+        &format!("through {loc} at {tile:?} to {to:?}"),
+        |e, c| coord(e, c) == to && level(e, c) == floor,
+    );
     settle(engine, client, 3);
 }
 
@@ -572,17 +731,34 @@ fn finish(engine: &mut Engine, client: &mut HarnessClient) {
     // The toads' legs, and a crossbow with a mithril grapple (not yet obtainable: fletching).
     give(engine, client, "tangled_toads_legs");
     wear(engine, client, 3, Some("crossbow"));
-    wear(engine, client, 13, Some("xbows_grapple_tip_bolt_mithril_rope"));
+    wear(
+        engine,
+        client,
+        13,
+        Some("xbows_grapple_tip_bolt_mithril_rope"),
+    );
     engine.harness_telejump(client.pid, gorge(29, 3).0, 0, gorge(29, 3).1);
     settle(engine, client, 5);
-    pass(engine, client, gorge(29, 5), "pog_grapple_tree", (gorge(29, 14), 0));
+    pass(
+        engine,
+        client,
+        gorge(29, 5),
+        "pog_grapple_tree",
+        (gorge(29, 14), 0),
+    );
     let t = talk_near(engine, client, "pog_gnome_longramble", &[]);
     said(&t, &["I'll find a way. It's my job."]);
     assert_eq!(stage(engine, client), LONGRAMBLE);
     assert_eq!(held(engine, client, "tangled_toads_legs"), 0);
     engine.harness_telejump(client.pid, gorge(29, 14).0, 0, gorge(29, 14).1);
     settle(engine, client, 3);
-    pass(engine, client, gorge(29, 5), "pog_grapple_tree", (gorge(29, 4), 0));
+    pass(
+        engine,
+        client,
+        gorge(29, 5),
+        "pog_grapple_tree",
+        (gorge(29, 4), 0),
+    );
 
     // Incomitatus.
     engine.harness_telejump(client.pid, gorge(33, 39).0, 0, gorge(33, 39).1);
@@ -591,11 +767,21 @@ fn finish(engine: &mut Engine, client: &mut HarnessClient) {
     settle(engine, client, 6);
     let t = talk_loc(engine, client);
     assert_eq!(stage(engine, client), TREE_ASKED, "{:?}", t.texts);
-    use_on_loc(engine, client, "pog_crystal_chime", gorge(34, 38), "pog_spirit_tree_multi");
+    use_on_loc(
+        engine,
+        client,
+        "pog_crystal_chime",
+        gorge(34, 38),
+        "pog_spirit_tree_multi",
+    );
     settle(engine, client, 6);
     talk_loc(engine, client);
     assert_eq!(stage(engine, client), TREE_HEALED);
-    assert_eq!((var1(engine, client) >> 14) & 7, 3, "the tree is shown healed");
+    assert_eq!(
+        (var1(engine, client) >> 14) & 7,
+        3,
+        "the tree is shown healed"
+    );
 
     // Into the sewer and along its pipes.
     engine.harness_telejump(client.pid, gorge(16, 28).0, 0, gorge(16, 28).1);

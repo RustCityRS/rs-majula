@@ -1,12 +1,16 @@
 // The Path of Glouphrie: Golrie's storeroom under the Tree Gnome Village (map square 31_86). Wiki
 // walkthrough, mirror revid 557387. No 289 version. STAND-INS: which chest holds what follows the
 // walkthrough's order; a pushed monolith moves two tiles away from the player and goes back after 200
-// ticks; familiars are not yet kept out; a lost token is given again by its chest (the walkthrough's
+// ticks; a follower is silently not let through the tunnel
+// (no source for the refusal's words); a lost token is given again by its chest (the walkthrough's
 // disc exchanger is not built).
 
 [oploc1,pog_cave_wall_entrance_golrie_waterfall]
 if (%pog_main < ^pog_golrie_told) {
     mes("You don't want to start crawling around in tunnels unless you know where you're going!");
+    return;
+}
+if (~lore_has_familiar = true) {
     return;
 }
 p_teleport(0_31_86_37_18);
