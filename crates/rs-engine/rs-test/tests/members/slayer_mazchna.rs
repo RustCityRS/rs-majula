@@ -295,6 +295,10 @@ fn a_hill_giant_counts_for_the_task_and_pays_slayer_xp() {
             if tick % 20 == 0 {
                 client.send(ClientProt::NoTimeout, &[]);
             }
+            // One kill: the giants attack first, and the player would go on to the next.
+            if var(engine, &client, "slayer_count") != 2 {
+                break;
+            }
         }
         assert_eq!(var(engine, &client, "slayer_count"), 1);
         let after = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
