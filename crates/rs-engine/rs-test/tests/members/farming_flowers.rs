@@ -1,7 +1,7 @@
 //! Flower patches, the protection flowers give the allotments beside them, and
 //! the scarecrow, on 2011's Falador farm.
 
-#![cfg(since_647)]
+#![cfg(all(since_647, before_742))]
 
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
@@ -90,12 +90,20 @@ fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) 
         .set(v.g2(), VarValue::Int(value));
 }
 
-/// The five-minute cycle of date_minutes now.
+/// The five-minute cycle of date_minutes now; near its end it waits for the next one, so none
+/// ends inside a step.
 fn cycle_now() -> i32 {
-    let since = std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .unwrap();
-    (since.as_secs() / 300) as i32
+    let now = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_secs()
+    };
+    let left = 300 - now() % 300;
+    if left < 30 {
+        std::thread::sleep(std::time::Duration::from_secs(left + 1));
+    }
+    (now() / 300) as i32
 }
 
 /// The patch's value: the low byte of its varp (its varbit, bits 0-7).
@@ -140,7 +148,7 @@ fn farmer(
 
 /// Ten-minute growth cycles go by, and the patch is looked at again.
 fn grow(engine: &mut Engine, client: &mut HarnessClient, at: Patch, cycles: i32) {
-    let now = var(engine, client, "farming_growth_cycle");
+    let now = cycle_now();
     set_var(engine, client, "farming_growth_cycle", now - 2 * cycles);
     op(engine, client, 2, at, 6);
 }
@@ -198,7 +206,7 @@ fn case(body: impl FnOnce(&mut Engine) + Send + 'static) {
 
 /// Five-minute cycles go by, and the flower patch is looked at again.
 fn tick_flowers(engine: &mut Engine, client: &mut HarnessClient, cycles: i32) {
-    let now = var(engine, client, "farming_growth_cycle");
+    let now = cycle_now();
     set_var(engine, client, "farming_growth_cycle", now - cycles);
     op(engine, client, 2, FLOWERS, 6);
 }

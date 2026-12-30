@@ -170,9 +170,9 @@ return(max(0, calc($value - $elapsed)));
 
 [proc,farming_login]
 ~farming_grow;
-// A normal timer: the growth varps need protected access.
 settimer(farming_growth, 100);
 
+// Not a soft timer: the patches' varps are saved ones, and writing them needs the player's protected access.
 [timer,farming_growth]
 ~farming_grow;
 

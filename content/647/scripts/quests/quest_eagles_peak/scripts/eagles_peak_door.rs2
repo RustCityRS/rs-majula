@@ -16,7 +16,6 @@
 // keeps the feathers put in it.
 // STAND-IN: the trap, lifted pedestal and fallen pedestal durations, no source.
 // STAND-IN: no quest stage is asked for at the door, no source.
-// STAND-IN: the landing tiles of the tunnels, no source (the exit and entrance tunnels are left out).
 
 // The three feathers go in the door: each sets its bit.
 [proc,eagles_peak_door_feather](obj $feather)
@@ -60,6 +59,7 @@ p_teleport($dest);
 [mapzone,0_30_76]
 ~eagles_peak_place_trail;
 ~eagles_peak_place_trap;
+~eagles_peak_gold_sync;
 @music_playbyregion(coord);
 
 [proc,eagles_peak_place_trap]

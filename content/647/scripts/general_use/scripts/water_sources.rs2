@@ -82,6 +82,7 @@ switch_obj (last_useitem) {
     case bucket_empty, jug_empty, vial_empty, bowl_empty : @fill_container_water(last_useitem);
     case watering_can_0, watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7 : @fill_watering_can;
     case lunar_moonclan_liminal_vial_empty : @lunar_vial_fill;
+    case watering_can_0, watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7 : @fill_watering_can;
     case default : ~displaymessage(^dm_default);
 }
 

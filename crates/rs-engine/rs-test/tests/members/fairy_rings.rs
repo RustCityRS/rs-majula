@@ -156,6 +156,30 @@ fn a_dialled_code_is_travelled_and_logged() {
     });
 }
 
+/// 2011 (YouTube oTPMnfr0y1g, 2011-06-14, 13 s and 24 s; UnBlX0LVujQ, 2011-07-01, 53 s and
+/// 62 s): a player who opened the dial from beside the ring stands in its middle as soon as the
+/// dial closes, vanishes there, and leaves four ticks after the dial closed.
+#[test]
+fn a_dialled_teleport_leaves_from_the_middle_of_the_ring() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player(engine, "ringd");
+        give(engine, &client, "worn", 3, "dramen_staff");
+        use_ring(engine, &mut client, MAIN_RING);
+        assert_eq!(at(engine, &client), (MAIN.0, MAIN.1 - 1), "beside the ring");
+        for _ in 0..2 {
+            press(engine, &mut client, "interface_734:right_clockwise");
+        }
+
+        press(engine, &mut client, "interface_734:confirm_now");
+        assert!(!engine.harness_player(client.pid).unwrap().is_interface_open(734));
+        for tick in 0..4 {
+            assert_eq!(at(engine, &client), MAIN, "in the ring, {tick} ticks after");
+            engine.tick();
+        }
+        assert_eq!(at(engine, &client), (AIR_RING.1, AIR_RING.2));
+    });
+}
+
 #[test]
 fn four_codes_and_the_certificate_reach_the_resistance_hq() {
     runner::on_loaded_engine(|engine| {

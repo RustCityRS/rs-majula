@@ -80,7 +80,18 @@ switch_int (getbit_range(%cat_growth, 5, 10)) {
         ~follower_death;
 }
 
-[opheld5,kittenobject] ~cat_drop;
+// The quest's kitten, dropped before it reaches Fluffs, runs back to a crate
+// (2011 wiki, Gertrude's Cat: it is then in a different crate; no words sourced).
+[opheld5,kittenobject]
+if (%fluffs = ^fluffs_gave_sardine) {
+    inv_del(inv, kittenobject, 1);
+    def_coord $old_crate = %fluffs_crate;
+    while (%fluffs_crate = $old_crate) {
+        ~fluffs_pick_crate;
+    }
+    return;
+}
+~cat_drop;
 [opheld5,kittenobject_light] ~cat_drop;
 [opheld5,kittenobject_brown] ~cat_drop;
 [opheld5,kittenobject_black] ~cat_drop;

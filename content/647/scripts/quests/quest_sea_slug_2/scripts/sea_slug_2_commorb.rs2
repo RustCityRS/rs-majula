@@ -1,13 +1,17 @@
 // Commorb v2 (cache obj slug2_crystal_ball, iop1 Scan, iop2 Contact, iop4 Playback, iop5 Destroy).
 // Contact and Playback are the runescape.wiki transcripts "Transcript:The Slug Menace" (Contact
 // with commorb v2, Playback with commorb v2) and "Transcript:Commorb v2" (the dossiers). Both are
-// single-source and written after 2011. Scan on the Mayor is in sea_slug_2_witchaven.rs2; unsourced: what a scan says with nothing to scan
-// (later parts add the door scan), Destroy, and the stage that triggers the second
+// single-source and written after 2011. Contact outside the quest is wiki Commorb v2 rev 526256
+// (2011-04-18). Scan is in sea_slug_2_witchaven.rs2; unsourced: Destroy, and the stage that triggers the second
 // contact conversation (the transcript says "after talking to Col. O'Niall"; this is ^slug2_asked_people).
 [opheld2,slug2_crystal_ball]
-if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete) {
-    // No source found: what contacting Savant says outside the quest.
-    ~displaymessage(^dm_default);
+if (%slug2_main < ^slug2_started) {
+    mes("Your Comm Orb remains dark.");
+    return;
+}
+if (%slug2_main >= ^slug2_complete) {
+    ~chatplayer("<p,neutral>Nothing thanks Savant. I was just checking if this thing still worked!");
+    ~chatnpc_specific("Savant", wanted_savant, "<p,neutral>You really shouldn't waste my time like this, <displayname>...");
     return;
 }
 if (%slug2_main < ^slug2_asked_people) {
