@@ -128,7 +128,7 @@ fn player(
     for (slot, (id, n)) in ids.into_iter().enumerate() {
         backpack.set(slot as u16, id, n as u32);
     }
-    // No ticks of its own: the walk-through leans on the same rolls with or without the amulet.
+    // No ticks of its own: the amulet is simply on.
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let amulet = obj_type(engine, "amulet_of_ghostspeak");
     engine
@@ -1860,6 +1860,8 @@ fn the_whole_quest_from_velorina_to_the_reward() {
         chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
 
         // Nettle tea.
+        // Vampire juveniles roam the nettle patch and kill a fresh account.
+        strong(engine, c);
         wear(engine, c, 9, "leather_gloves");
         stand(engine, c, 0, (3590, 3481));
         use_loc(engine, c, "nettles", 3591, 3481);
