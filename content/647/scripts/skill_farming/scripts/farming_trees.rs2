@@ -497,6 +497,27 @@ switch_obj ($seed) {
     case magic_tree_seed :
         $seedling = plantpot_magic_tree_seed;
         $level = 75;
+    case apple_tree_seed :
+        $seedling = plantpot_apple_seed;
+        $level = 27;
+    case banana_tree_seed :
+        $seedling = plantpot_banana_seed;
+        $level = 33;
+    case orange_tree_seed :
+        $seedling = plantpot_orange_seed;
+        $level = 39;
+    case curry_tree_seed :
+        $seedling = plantpot_curry_seed;
+        $level = 42;
+    case pineapple_tree_seed :
+        $seedling = plantpot_pineapple_seed;
+        $level = 51;
+    case papaya_tree_seed :
+        $seedling = plantpot_papaya_seed;
+        $level = 57;
+    case palm_tree_seed :
+        $seedling = plantpot_palm_seed;
+        $level = 68;
 }
 if (stat(farming) < $level | inv_total(inv, gardening_trowel) < 1) {
     return;
@@ -525,6 +546,13 @@ switch_obj (last_item) {
     case plantpot_maple_seed : $watered = plantpot_maple_seed_watered;
     case plantpot_yew_seed : $watered = plantpot_yew_seed_watered;
     case plantpot_magic_tree_seed : $watered = plantpot_magic_tree_seed_watered;
+    case plantpot_apple_seed : $watered = plantpot_apple_seed_watered;
+    case plantpot_banana_seed : $watered = plantpot_banana_seed_watered;
+    case plantpot_orange_seed : $watered = plantpot_orange_seed_watered;
+    case plantpot_curry_seed : $watered = plantpot_curry_seed_watered;
+    case plantpot_pineapple_seed : $watered = plantpot_pineapple_seed_watered;
+    case plantpot_papaya_seed : $watered = plantpot_papaya_seed_watered;
+    case plantpot_palm_seed : $watered = plantpot_palm_seed_watered;
 }
 def_int $seedling_slot = last_slot;
 def_int $can_slot = last_useslot;
@@ -543,6 +571,13 @@ inv_setslot(inv, $seedling_slot, $watered, 1);
 ~farming_sapling(plantpot_maple_seed_watered, plantpot_maple_sapling);
 ~farming_sapling(plantpot_yew_seed_watered, plantpot_yew_sapling);
 ~farming_sapling(plantpot_magic_tree_seed_watered, plantpot_magic_tree_sapling);
+~farming_sapling(plantpot_apple_seed_watered, plantpot_apple_sapling);
+~farming_sapling(plantpot_banana_seed_watered, plantpot_banana_sapling);
+~farming_sapling(plantpot_orange_seed_watered, plantpot_orange_sapling);
+~farming_sapling(plantpot_curry_seed_watered, plantpot_curry_sapling);
+~farming_sapling(plantpot_pineapple_seed_watered, plantpot_pineapple_sapling);
+~farming_sapling(plantpot_papaya_seed_watered, plantpot_papaya_sapling);
+~farming_sapling(plantpot_palm_seed_watered, plantpot_palm_sapling);
 
 [proc,farming_sapling](obj $seedling, namedobj $sapling)
 def_int $count = inv_total(inv, $seedling);
