@@ -1,0 +1,71 @@
+// Note: Gunnhild is at 0,30,12 instead of 0,29,10 because of the dummy weed position that she is weeding at.
+
+// quest_royal_trouble owns this npc's [opnpc1] and jumps here.
+[label,tomisc_gardener]
+if (%misc_quest = ^misc_complete) {
+    ~chatnpcnoturn("<~man_misc_mesanim>Good day, Your Royal Highness.");
+} else {
+    ~chatnpcnoturn("<~man_misc_mesanim>Hello.");
+}
+~chatplayer("<p,happy>Good day. What are you doing?");
+~chatnpcnoturn("<~man_misc_mesanim>I'm weeding this herb garden. It's hard work! I also sell a few gardening supplies.");
+@multi2(
+    "Good luck with that.", gunnhild_good_luck,
+    "What do you have for sale?", gunnhild_buy_stuff
+);
+
+[label,gunnhild_good_luck]
+~chatplayer("<p,happy>Good luck with that.");
+if (%misc_quest = ^misc_complete) {
+    ~chatnpcnoturn("<~man_misc_mesanim>Thank you, Your Royal Highness.");
+} else {
+    ~chatnpcnoturn("<~man_misc_mesanim>Thanks.");
+}
+
+// Rakes beside Lost City's iron sickles: the 2011 wiki's "Rake or 15 extra coins"
+// (oldid=557853). The lines are Lost City 289's own rake version, which it keeps commented.
+[label,gunnhild_buy_stuff]
+~chatplayer("<p,quiz>What do you have for sale?");
+~chatnpcnoturn("<p,neutral>At the moment I'm selling garden rakes and iron sickles. They're 15gp each, if you'd like one?");
+@multi4(
+    "I'd like a rake, please.", gunnhild_buy_rake,
+    "I'd like an iron sickle, please.", gunnhild_buy_sickle,
+    "No, thank you.", gunnhild_no_thanks,
+    "What are iron sickles for?", gunnhild_sickle_info
+);
+
+[label,gunnhild_buy_rake]
+~chatplayer("<p,neutral>I'd like a rake, please.");
+if (inv_total(inv, coins) >= 15) {
+    inv_del(inv, coins, 15);
+    inv_add(inv, rake, 1);
+    ~chatnpcnoturn("<p,neutral>Thank you! Here you go.");
+} else {
+    ~chatplayer("<p,sad>Oh, I'm sorry, I don't have enough money.");
+}
+
+[label,gunnhild_buy_sickle]
+~chatplayer("<p,neutral>I'd like an iron sickle, please.");
+if (inv_total(inv, coins) >= 15) {
+    inv_del(inv, coins, 15);
+    inv_add(inv, iron_sickle, 1);
+    if(random(10) = 0) { // about 1/10?
+        if (%misc_approval < 127) %misc_approval = add(%misc_approval, 1);
+    }
+    ~chatnpcnoturn("<p,neutral>Thank you! Here you go.");
+} else {
+    ~chatplayer("<p,sad>Oh, I'm sorry, I don't have enough money.");
+}
+
+[label,gunnhild_no_thanks]
+~chatplayer("<p,neutral>No, thank you.");
+
+[label,gunnhild_sickle_info]
+~chatplayer("<~man_misc_mesanim>What are iron sickles for?");
+// This is authentic, but before it became a farming patch, this is actually used to cut weeds. // https://runescape.wiki/w/Iron_sickle
+// ~chatnpcnoturn("<~man_misc_mesanim>I can't think of anything just now. But you can buy one if you like!");
+~chatnpcnoturn("<~man_misc_mesanim>You can use it to cut weeds from the herbs around here."); // Not authentic, guessed.
+@multi2(
+    "I'd like an iron sickle, please.", gunnhild_buy_sickle,
+    "No, thank you.", gunnhild_no_thanks
+);
