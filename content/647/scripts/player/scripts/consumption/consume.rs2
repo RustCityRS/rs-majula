@@ -92,6 +92,9 @@ switch_obj(last_item) {
     // case 1dose2antipoison, 2dose2antipoison, 3dose2antipoison, 4dose2antipoison :
     //     @player_consume_item(consume_effect_super_antipoison, null, null);
     // case default : @player_consume_item(consume_effect_stat, null, null);
+    // Summoning potion (skill_animallore/scripts/lore_supplies.rs2).
+    case lore_potion_1, lore_potion_2, lore_potion_3, lore_potion_4 :
+        @player_consume_item(consume_effect_summoning_potion, null, null);
     case default : ~displaymessage(^dm_default);
 }
 

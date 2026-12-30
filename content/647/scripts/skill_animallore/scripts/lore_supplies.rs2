@@ -1,0 +1,71 @@
+// Summoning supplies, rev 647 (2011): the Summoning potion, the Spirit shard pack and
+// the Summoning cape. 2011 wiki revisions, mirrored at
+// https://wiki.runescape.tylertelis.com/index.php?oldid=N
+
+// Summoning potion (oldid=556155): a dose restores 7 to 31 points by level, and 15% of
+// the special move bar (its talk page, March 2011). 15% of the bar's 60 is 9.
+// STAND-IN: the formula. The page gives the range only; level / 4 + 7 (rounded down)
+// is the one that runs 7 at level 1 to 31 at level 99.
+[label,consume_effect_summoning_potion]
+sound_synth(liquid, 1, 0);
+anim(human_eat, 0);
+def_obj $consumable = last_item;
+stat_heal(animallore, calc(7 + stat_base(animallore) / 4), 0);
+%lore_spell_points = min(60, calc(%lore_spell_points + 9));
+inv_setslot(inv, last_slot, oc_param($consumable, next_obj_stage), 1);
+~consume_effect_messages($consumable, stat(hitpoints), false);
+
+// Spirit shard pack (oldid=554888): holds 5,000 shards; Open and Open-All.
+[opheld1,lore_spirit_shard_pack] @open_shard_packs(1);
+[opheld2,lore_spirit_shard_pack] @open_shard_packs(inv_total(inv, lore_spirit_shard_pack));
+
+[label,open_shard_packs](int $packs)
+// no more than the shard stack can hold
+$packs = min($packs, divide(calc(^max_32bit_int - inv_total(inv, lore_spirit_shard)), 5000));
+if ($packs < 1) {
+    return;
+}
+// a full backpack with no shard stack and packs left over has no slot for the shards
+if (inv_total(inv, lore_spirit_shard) = 0 & inv_freespace(inv) = 0 & inv_total(inv, lore_spirit_shard_pack) > $packs) {
+    return;
+}
+inv_del(inv, lore_spirit_shard_pack, $packs);
+inv_add(inv, lore_spirit_shard, multiply($packs, 5000));
+
+// Summoning cape (oldid=556134): from Pikkupstix for 99,000 coins at 99. The Cape of
+// Accomplishment (oldid=524528): the hood comes with it, and the cape is trimmed with a
+// second skill at 99. No source for the refusal below 99, so none is said.
+[label,buy_summoning_cape]
+if (stat_base(animallore) < 99) {
+    return;
+}
+if (inv_freespace(inv) < 2) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+if (inv_total(inv, coins) < 99000) {
+    mes("You don't have enough coins.");
+    return;
+}
+def_obj $cape = skillcape_summoning;
+if (~summoning_second_99 = true) {
+    $cape = skillcape_summoning_trimmed;
+}
+inv_del(inv, coins, 99000);
+inv_add(inv, $cape, 1);
+inv_add(inv, skillcape_summoning_hood, 1);
+~task_lumbridge_obtained($cape);
+~task_lumbridge_obtained(skillcape_summoning_hood);
+wealth_event(^wealth_shop_buy, oc_debugname($cape), 1, 99000);
+
+[proc,summoning_second_99]()(boolean)
+def_int $i = 1;
+def_int $count = enum_getoutputcount(stats);
+while ($i <= $count) {
+    def_stat $stat = enum(int, stat, stats, $i);
+    if ($stat ! animallore & stat_base($stat) >= 99) {
+        return (true);
+    }
+    $i = calc($i + 1);
+}
+return (false);

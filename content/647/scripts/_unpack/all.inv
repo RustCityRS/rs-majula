@@ -4323,7 +4323,7 @@ size=5
 // 532
 [lore_summoning_supplies]
 // Pikkupstix's shop. 2011's: the 2011 wiki's Pikkupstix (18 May 2011), its stock table in this
-// order: pouch 5,000; spirit shards 65,000; antlers 10; lizard skull 10; spirit shard pack
+// order: pouch 5,000; spirit shards 65,000; antlers 10; lizard skull 10; Summoning cape (99,000, no stock number); spirit shard pack
 // 65,000. Prices are the objs' own (1, 25, 100, 200 and 125,000 coins, as the wiki shows).
 // 2011's: the same page: stock is each player's own since 2 Sep 2009, as for every 647
 // shop (scope=temp).
@@ -4339,7 +4339,9 @@ stock1=lore_pouch,5000,100
 stock2=lore_spirit_shard,65000,100
 stock3=lore_antlers,10,100
 stock4=lore_lizard_skull,10,100
-stock5=lore_spirit_shard_pack,65000,100
+// STAND-IN: the cape's stock count (the wiki table gives none), 1.
+stock5=skillcape_summoning,1,100
+stock6=lore_spirit_shard_pack,65000,100
 
 // 533
 [afr_giftshop]

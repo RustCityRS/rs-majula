@@ -139,6 +139,10 @@ mes("<$item_name>: currently costs <tostring($item_value)>gp.");
 
 // Buy an item from the shop
 [label,buy_item](obj $obj, int $amount)
+// Sold with its hood and only at 99 (skill_animallore/scripts/lore_supplies.rs2).
+if ($obj = skillcape_summoning) {
+    @buy_summoning_cape;
+}
 def_int $i = 0;
 def_int $current_gp = inv_total(inv, coins);
 def_int $shop_stock = calc(inv_total(%shop, $obj));
