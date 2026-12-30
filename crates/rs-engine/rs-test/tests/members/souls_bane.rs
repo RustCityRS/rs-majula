@@ -10,7 +10,7 @@ use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
@@ -828,6 +828,12 @@ fn kill_hopeless(
         player.stats.base_levels[stat] = 99;
         player.stats.xp[stat] = XP_99;
     }
+    // What the levels are worth in a fight is worked out on a click on a combat style.
+    let weak = var(engine, client, "com_maxhit");
+    client.if_button(1, com("combat_side:button1"), 0xFFFF, TypeId::NULL);
+    messages(engine, client, 3, seen);
+    let strong = var(engine, client, "com_maxhit");
+    assert!(strong > weak, "the levels count: {weak} to {strong}");
     let mut kills = [0; 3];
     let mut before = count(engine);
     for tick in 0..2000 {
