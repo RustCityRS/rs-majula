@@ -250,7 +250,7 @@ fn a_weapon_with_its_own_missile_uses_it() {
 }
 
 /// Ammunition whose own missile is told by its name: Dungeoneering arrows by tier and poison,
-/// sacred clay arrows by class, Treasure Trails god arrows, adamant javelins. Each launch and
+/// sacred clay arrows by class, Treasure Trails god arrows, adamant javelins, brutal arrows. Each launch and
 /// flight is the named spotanim at its id in cache 786.
 #[test]
 fn ammunition_with_its_own_missile_uses_it() {
@@ -322,7 +322,27 @@ fn ammunition_with_its_own_missile_uses_it() {
         }
     }
 
+    // The brutals are blunt: 2011 wiki "Brutal arrows", rev 523793, has every tier look alike.
+    for tier in [
+        "bronze", "iron", "steel", "black", "mithril", "adamant", "rune",
+    ] {
+        let obj = format!("zogre_brutal_{tier}");
+        for (param, id, part) in [
+            ("proj_launch", 403, "launch"),
+            ("proj_travel", 404, "travel"),
+        ] {
+            want.push((obj.clone(), param, id, format!("blunt_arrow_{part}")));
+        }
+    }
+
     let mut wrong = BTreeSet::new();
+    // only ogre arrows fly the ogre arrow
+    for (obj, keys) in &objs {
+        let has = |k: &str, v: &str| keys.iter().any(|(key, value)| key == k && value == v);
+        if has("proj_travel", "ogre_arrow_travel") && !has("category", "ogre_arrows") {
+            wrong.insert(format!("{obj}: borrows ogre_arrow_travel"));
+        }
+    }
     for (obj, param, id, name) in want {
         let has = objs
             .get(&obj)
