@@ -588,12 +588,13 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
             &[],
         );
         assert_eq!(coord(engine, &client).2, 0, "back on the ground floor");
+        // The ladder's top is the loc to click; `horror_ladder_down` has no op.
         op_loc(
             engine,
             &mut client,
             1,
-            "horror_ladder_down",
-            (2444, 4604),
+            "horror_ladder_top",
+            (2445, 4604),
             &[],
         );
         assert_eq!(coord(engine, &client), (2518, 4618, 1), "down the ladder");
