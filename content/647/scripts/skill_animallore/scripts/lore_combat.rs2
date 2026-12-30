@@ -20,7 +20,8 @@
 // No source found:
 // - its attack, defence, ranged and magic levels (its combat form's combat level is used, the
 //   npc's server keys in _unpack/all.npc), its attack speed (the param's default, 4 ticks), its
-//   melee type (crush), and its animations and sounds (none yet: the client-visuals work);
+//   melee type (crush), and its sounds (none yet). Its attack, block and death seqs are on its npc in
+//   all.npc, marked STAND-IN where no source says which seq of the skeleton is which;
 // - ranged and magic familiars fight from beside their foe here, with no projectile;
 // - the hitmark of a familiar's hit (the plain one) and any line when it dies;
 // - the rate of its xp: a player's for the same style (combat.rs2, give_combat_experience),
