@@ -2,8 +2,9 @@
 //! for that op.
 //!
 //! `[opheld2,_]` equips anything whose op2 is clicked. An obj that carries the
-//! op elsewhere needs a trigger of its own, or the click does nothing at all,
-//! as with the lost-head events' handles and broken tools (op1).
+//! op elsewhere needs a trigger of its own, or the click does nothing at all.
+//! The lost-head events' handles and broken tools (op1) are meant to be refused,
+//! whatever their cache op says: see [`REFUSED`].
 //!
 //! ```text
 //! cargo test -p rs-pack --test wield_ops_647
@@ -14,6 +15,29 @@
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+
+/// Not wieldable in 2011: "Broken pickaxe" (mirror revid 523373, 2011-03-07) "equipable = No";
+/// "Pickaxe handle" (547137, 2011-05-22) "once removed, could not be re-equipped". The hatchets'
+/// are the same event's counterparts.
+const REFUSED: &[&str] = &[
+    "macro_broken_adamant_hatchet",
+    "macro_broken_adamant_pickaxe",
+    "macro_broken_black_hatchet",
+    "macro_broken_bronze_hatchet",
+    "macro_broken_bronze_pickaxe",
+    "macro_broken_dragon_hatchet",
+    "macro_broken_iron_hatchet",
+    "macro_broken_iron_pickaxe",
+    "macro_broken_mithril_hatchet",
+    "macro_broken_mithril_pickaxe",
+    "macro_broken_rune_hatchet",
+    "macro_broken_rune_pickaxe",
+    "macro_broken_steel_hatchet",
+    "macro_broken_steel_pickaxe",
+    "macro_hatchethandle",
+    "macro_hatchethandle_dragon",
+    "macro_pickaxehandle",
+];
 
 fn files(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
     for entry in fs::read_dir(dir).unwrap().flatten() {
@@ -41,7 +65,7 @@ fn lines(scripts: &Path, ext: &str) -> Vec<String> {
 }
 
 #[test]
-fn every_wield_and_wear_op_has_a_script() {
+fn every_wield_and_wear_op_has_a_script_or_is_refused() {
     let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
 
     // `[opheld<n>,<subject>]`, whatever follows on the line.
@@ -86,5 +110,9 @@ fn every_wield_and_wear_op_has_a_script() {
     }
     missing.sort();
     assert!(objs.len() > 10_000, "only {} objs read", objs.len());
-    assert!(missing.is_empty(), "no script:\n{}", missing.join("\n"));
+    let refused: Vec<String> = REFUSED.iter().map(|o| format!("{o}: iop1=Wield")).collect();
+    assert_eq!(
+        missing, refused,
+        "without a script, against those 2011 refused"
+    );
 }

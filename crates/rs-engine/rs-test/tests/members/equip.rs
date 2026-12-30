@@ -276,11 +276,12 @@ fn worn_items_hide_the_body_under_them() {
     });
 }
 
-/// The lost-head events' leftovers carry their Wield on op1, which the `[opheld2,_]`
-/// catch-all never sees.
+/// The lost-head events' leftovers carry a Wield op in cache 786, but 2011 did not let them
+/// be wielded: "Broken pickaxe" (mirror revid 523373) "equipable = No", "Pickaxe handle"
+/// (547137) "once removed, could not be re-equipped". The refusal's message is unknown.
 #[cfg(all(since_647, before_742))]
 #[test]
-fn the_lost_tool_leftovers_can_be_wielded_gap() {
+fn the_lost_tool_leftovers_cannot_be_wielded_gap() {
     runner::on_loaded_engine(|engine| {
         for name in [
             "macro_pickaxehandle",
@@ -303,8 +304,12 @@ fn the_lost_tool_leftovers_can_be_wielded_gap() {
 
             let player = engine.harness_player(client.pid).unwrap();
             assert!(
-                player.invs.get(&worn).is_some_and(|w| w.has_at(3, obj)),
-                "{name} is not in the weapon hand"
+                !player.invs.get(&worn).is_some_and(|w| w.has_at(3, obj)),
+                "{name} is in the weapon hand"
+            );
+            assert!(
+                player.invs.get(&inv).is_some_and(|i| i.has_at(0, obj)),
+                "{name} left the backpack"
             );
         }
     });

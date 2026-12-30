@@ -1,26 +1,5 @@
 [opheld2,_] ~equip(last_slot);
 
-// What the removed lost-head random events left behind: cache 786 gives these
-// their Wield on op1, not op2. 289 (macro_event_lost_pickaxe.rs2) gives them a
-// wearpos and wears them like any other tool.
-[opheld1,macro_pickaxehandle] ~equip(last_slot);
-[opheld1,macro_broken_bronze_pickaxe] ~equip(last_slot);
-[opheld1,macro_broken_iron_pickaxe] ~equip(last_slot);
-[opheld1,macro_broken_steel_pickaxe] ~equip(last_slot);
-[opheld1,macro_broken_mithril_pickaxe] ~equip(last_slot);
-[opheld1,macro_broken_adamant_pickaxe] ~equip(last_slot);
-[opheld1,macro_broken_rune_pickaxe] ~equip(last_slot);
-[opheld1,macro_hatchethandle] ~equip(last_slot);
-[opheld1,macro_hatchethandle_dragon] ~equip(last_slot);
-[opheld1,macro_broken_bronze_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_iron_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_steel_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_black_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_mithril_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_adamant_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_rune_hatchet] ~equip(last_slot);
-[opheld1,macro_broken_dragon_hatchet] ~equip(last_slot);
-
 // 289's [inv_button1,wornitems:wear]: its worn tab is one inventory grid. 2011's
 // is eleven slot components (387), so the client sends no slot; Remove is each
 // component's op1, answered by ~handle_worn_button below.
