@@ -144,6 +144,7 @@ if ($elapsed <= 0) {
 def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
 // White lilies grow a stage each twenty minutes.
 def_int $twenties = calc($cycle / 4 - %farming_growth_cycle / 4);
+~farming_special_grow(%farming_growth_cycle, $cycle);
 %farming_growth_cycle = $cycle;
 %farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens, 0);
 %farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens, 1);
@@ -186,6 +187,10 @@ switch_loc ($patch) {
     case farming_flower_patch_2 : return(%farming_flower_varbit_2);
     case farming_flower_patch_3 : return(%farming_flower_varbit_3);
     case farming_flower_patch_4 : return(%farming_flower_varbit_4);
+    case farming_mushroom_patch : return(%varplayerbit_746);
+    case farming_belladonna_patch : return(%farming_belladonna_varbit);
+    case farming_cactus_patch : return(%farming_cactus_varbit);
+    case lore_turnip : return(%lore_farming);
 }
 return(^farming_weeded);
 
@@ -203,4 +208,8 @@ switch_loc ($patch) {
     case farming_flower_patch_2 : %farming_flower_varbit_2 = $value;
     case farming_flower_patch_3 : %farming_flower_varbit_3 = $value;
     case farming_flower_patch_4 : %farming_flower_varbit_4 = $value;
+    case farming_mushroom_patch : %varplayerbit_746 = $value;
+    case farming_belladonna_patch : %farming_belladonna_varbit = $value;
+    case farming_cactus_patch : %farming_cactus_varbit = $value;
+    case lore_turnip : %lore_farming = $value;
 }

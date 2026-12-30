@@ -1,0 +1,373 @@
+// The special patches: Bittercap mushroom, belladonna, cactus and evil turnip.
+// Values are each base loc's multiloc (all.loc); 0 to 2 weeds, 3 weeded.
+//   mushroom   4 to 9 growing, 10 to 15 six to one mushrooms, 16 to 20 diseased, 21 to 25 dead
+//   belladonna 4 to 7 growing, 8 grown, 9 to 11 diseased, 12 to 14 dead
+//   cactus     8 to 14 growing, 31 check-health, 15 to 18 no to three spines, 19 to 24 diseased, 25 to 30 dead
+//   turnip     4 growing, 5 grown
+// Levels, experience and growth times: 2011 wiki. No source gives 2011's disease
+// chances, action animations, sounds or ticks: those are stand-ins.
+
+[oploc1,farming_mushroom_patch] @farming_special_op1;
+[oploc1,farming_belladonna_patch] @farming_special_op1;
+[oploc1,farming_cactus_patch] @farming_special_op1;
+[oploc1,lore_turnip] @farming_special_op1;
+
+// No sourced Inspect line: it says nothing.
+[oploc2,farming_mushroom_patch] ~farming_grow;
+[oploc2,farming_belladonna_patch] ~farming_grow;
+[oploc2,farming_cactus_patch] ~farming_grow;
+[oploc2,lore_turnip] ~farming_grow;
+
+// The skill guide's "Special" tab.
+[oploc4,farming_mushroom_patch] @skill_guide(farming, 7);
+[oploc4,farming_belladonna_patch] @skill_guide(farming, 7);
+[oploc4,farming_cactus_patch] @skill_guide(farming, 7);
+[oploc4,lore_turnip] @skill_guide(farming, 7);
+
+[oplocu,farming_mushroom_patch] @farming_special_use;
+[oplocu,farming_belladonna_patch] @farming_special_use;
+[oplocu,farming_cactus_patch] @farming_special_use;
+[oplocu,lore_turnip] @farming_special_use;
+
+[label,farming_special_use]
+switch_obj (last_useitem) {
+    case rake : @farming_rake;
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_special_clear;
+    case bucket_compost, bucket_supercompost : @farming_special_compost;
+    case mushroom_seed, belladonna_seed, cactus_seed, lore_evil_turnip_seed : @farming_special_plant;
+    case plant_cure : @farming_special_cure;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,farming_special_op1]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+if ($value < ^farming_weeded) {
+    @farming_rake;
+}
+// Dead plants' op1 is Clear.
+if (~farming_special_dead(loc_type, $value) = true) {
+    @farming_special_clear;
+}
+switch_loc (loc_type) {
+    case farming_mushroom_patch :
+        if ($value >= 10 & $value <= 15) {
+            @farming_pick_mushroom;
+        }
+    case farming_belladonna_patch :
+        if ($value = 8) {
+            @farming_pick_belladonna;
+        }
+    case farming_cactus_patch :
+        if ($value = 31) {
+            @farming_check_cactus;
+        }
+        if ($value >= 16 & $value <= 18) {
+            @farming_pick_cactus;
+        }
+    case lore_turnip :
+        if ($value = 5) {
+            @farming_pick_turnip;
+        }
+}
+
+[proc,farming_special_dead](loc $patch, int $value)(boolean)
+switch_loc ($patch) {
+    case farming_mushroom_patch : if ($value >= 21 & $value <= 25) { return(true); }
+    case farming_belladonna_patch : if ($value >= 12 & $value <= 14) { return(true); }
+    case farming_cactus_patch : if ($value >= 25 & $value <= 30) { return(true); }
+}
+return(false);
+
+// Compost: two bits a patch (1 compost, 2 supercompost). The turnip takes none.
+[proc,farming_special_bit](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_mushroom_patch : return(0);
+    case farming_belladonna_patch : return(2);
+    case farming_cactus_patch : return(4);
+}
+return(-1);
+
+[proc,farming_special_set_compost](int $bit, int $compost)
+%farming_special_patches = setbit_range_toint(%farming_special_patches, $compost, $bit, calc($bit + 1));
+
+// Back to bare, weeded soil.
+[proc,farming_special_empty](loc $patch)
+~farming_set_patch($patch, ^farming_weeded);
+def_int $bit = ~farming_special_bit($patch);
+if ($bit >= 0) {
+    ~farming_special_set_compost($bit, 0);
+}
+
+[label,farming_special_compost]
+~farming_grow;
+def_int $bit = ~farming_special_bit(loc_type);
+if ($bit < 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~farming_patch_value(loc_type) ! ^farming_weeded | getbit_range(%farming_special_patches, $bit, calc($bit + 1)) > 0) {
+    return;
+}
+def_string $name = "cactus patch";
+switch_loc (loc_type) {
+    case farming_mushroom_patch : $name = "bittercap mushroom patch";
+    case farming_belladonna_patch : $name = "belladonna patch";
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    ~farming_special_set_compost($bit, 2);
+    stat_advance(farming, ^farming_supercompost_xp);
+    // 2011-06-11 video.
+    mes("You treat the <$name> with supercompost.");
+    return;
+}
+~farming_special_set_compost($bit, 1);
+stat_advance(farming, ^farming_compost_xp);
+mes("You treat the <$name> with compost.");
+
+[label,farming_special_plant]
+~farming_grow;
+def_obj $seed = last_useitem;
+def_int $level = 42;
+def_int $xp = 410;
+def_int $planted = 4;
+def_boolean $fits = false;
+def_string $line = "";
+switch_loc (loc_type) {
+    case farming_mushroom_patch :
+        if ($seed = mushroom_seed) {
+            $fits = true;
+        }
+        $level = 53;
+        $xp = 615;
+        $line = "You plant a Bittercap mushroom spore in the bittercap mushroom patch.";
+    case farming_belladonna_patch :
+        if ($seed = belladonna_seed) {
+            $fits = true;
+        }
+        $level = 63;
+        $xp = 910;
+        $line = "You plant a belladonna seed in the belladonna patch.";
+    case farming_cactus_patch :
+        if ($seed = cactus_seed) {
+            $fits = true;
+        }
+        $level = 55;
+        $xp = 665;
+        $planted = 8;
+        $line = "You plant a cactus seed in the cactus patch.";
+    case lore_turnip :
+        if ($seed = lore_evil_turnip_seed) {
+            $fits = true;
+        }
+}
+if ($fits = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// No sourced lines for a missing level or dibber: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level | inv_total(inv, dibber) < 1) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $seed, 1);
+~farming_set_patch(loc_type, $planted);
+stat_advance(farming, $xp);
+if (string_length($line) > 0) {
+    mes($line);
+}
+
+[label,farming_special_cure]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $healthy = -1;
+switch_loc (loc_type) {
+    case farming_mushroom_patch : if ($value >= 16 & $value <= 20) { $healthy = calc($value - 11); }
+    case farming_belladonna_patch : if ($value >= 9 & $value <= 11) { $healthy = calc($value - 4); }
+    case farming_cactus_patch : if ($value >= 19 & $value <= 24) { $healthy = calc($value - 10); }
+}
+if ($healthy < 0) {
+    return;
+}
+def_int $slot = last_useslot;
+anim(farming_plant_cure, 0);
+// STAND-IN: curing time, 3 ticks, and the empty vial left behind.
+sound_synth(farming_plantcure, 1, 0);
+p_delay(2);
+inv_setslot(inv, $slot, vial_empty, 1);
+~farming_set_patch(loc_type, $healthy);
+
+[label,farming_special_clear]
+~farming_grow;
+// Weeds are raked, not dug.
+if (inv_total(inv, spade) < 1 | ~farming_patch_value(loc_type) <= ^farming_weeded) {
+    return;
+}
+anim(human_dig, 0);
+mes("You start digging the farming patch...");
+// STAND-IN: clearing time, 3 ticks.
+p_delay(2);
+~farming_special_empty(loc_type);
+anim(null, 0);
+mes("You have successfully cleared this patch for new crops.");
+
+// Six mushrooms, one a go. It needs a spade (2011 wiki, Mushroom patch).
+[label,farming_pick_mushroom]
+if (inv_total(inv, spade) < 1) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: picking animation and time, farming_pick_mushroom and 3 ticks.
+anim(farming_pick_mushroom, 0);
+sound_synth(farming_pick, 1, 0);
+p_delay(2);
+def_int $value = ~farming_patch_value(loc_type);
+inv_add(inv, bittercap_mushroom, 1);
+stat_advance(farming, 577);
+mes("You pick a Bittercap mushroom.");
+if ($value >= 15) {
+    ~farming_special_empty(loc_type);
+    return;
+}
+~farming_set_patch(loc_type, calc($value + 1));
+p_oploc(1);
+
+// Bare hands: "hit for 20 poison damage instead of harvesting" (2011 wiki,
+// Belladonna seed). STAND-IN: anything worn on the hands protects them.
+[label,farming_pick_belladonna]
+if (inv_getobj(worn, ^wearpos_hands) = null) {
+    ~damage_self_hitmark(20, ^hitmark_poison);
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You have run out of inventory space.");
+    return;
+}
+anim(farming_pick_mushroom, 0);
+sound_synth(farming_pick, 1, 0);
+p_delay(2);
+inv_add(inv, nightshade, 1);
+stat_advance(farming, 5120);
+mes("You pick some deadly nightshade.");
+~farming_special_empty(loc_type);
+
+[label,farming_check_cactus]
+~farming_set_patch(loc_type, 18);
+stat_advance(farming, 3740);
+mes("You examine the cactus for signs of disease and find that it is in perfect health.");
+
+[label,farming_pick_cactus]
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: picking animation and time.
+anim(farming_pick_mushroom, 0);
+sound_synth(pick_cactus, 1, 0);
+p_delay(2);
+def_int $value = ~farming_patch_value(loc_type);
+inv_add(inv, cactus_spine, 1);
+stat_advance(farming, 250);
+mes("You carefully pick a spine from the cactus.");
+~farming_set_patch(loc_type, calc($value - 1));
+if ($value > 16) {
+    p_oploc(1);
+}
+
+[label,farming_pick_turnip]
+if (inv_freespace(inv) < 1) {
+    mes("You have run out of inventory space.");
+    return;
+}
+anim(farming_pick_mushroom, 0);
+sound_synth(farming_pick, 1, 0);
+p_delay(2);
+inv_add(inv, lore_evil_turnip_3, 1);
+stat_advance(farming, 4600);
+~farming_special_empty(loc_type);
+
+// The growth clock, in five-minute cycles: the turnip grows each one, the
+// mushroom every eighth (40 minutes), the belladonna and cactus every sixteenth
+// (80 minutes). STAND-IN: new cactus spines every 20 minutes (one close_range page).
+[proc,farming_special_grow](int $last, int $cycle)
+def_int $elapsed = calc($cycle - $last);
+%varplayerbit_746 = ~farming_special_mushroom(~farming_regrow(%varplayerbit_746, $elapsed), calc($cycle / 8 - $last / 8));
+def_int $sixteens = calc($cycle / 16 - $last / 16);
+%farming_belladonna_varbit = ~farming_special_belladonna(~farming_regrow(%farming_belladonna_varbit, $elapsed), $sixteens);
+%farming_cactus_varbit = ~farming_special_cactus(~farming_regrow(%farming_cactus_varbit, $elapsed), $sixteens, calc($cycle / 4 - $last / 4));
+%lore_farming = ~farming_regrow(%lore_farming, $elapsed);
+if (%lore_farming = 4) {
+    %lore_farming = 5;
+}
+
+// STAND-IN: disease chance a growth stage, in 1000: 65, 55 on compost, 46 on
+// supercompost.
+[proc,farming_special_sickens](int $bit)(boolean)
+def_int $chance = 65;
+switch_int (getbit_range(%farming_special_patches, $bit, calc($bit + 1))) {
+    case 1 : $chance = 55;
+    case 2 : $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(true);
+}
+return(false);
+
+[proc,farming_special_mushroom](int $value, int $stages)(int)
+while ($stages > 0) {
+    if ($value >= 16 & $value <= 20) {
+        $value = calc($value + 5);
+    } else if ($value >= 4 & $value <= 9) {
+        $value = calc($value + 1);
+        if ($value <= 9 & ~farming_special_sickens(0) = true) {
+            $value = calc($value + 11);
+        }
+    }
+    $stages = calc($stages - 1);
+}
+return($value);
+
+[proc,farming_special_belladonna](int $value, int $stages)(int)
+while ($stages > 0) {
+    if ($value >= 9 & $value <= 11) {
+        $value = calc($value + 3);
+    } else if ($value >= 4 & $value <= 7) {
+        $value = calc($value + 1);
+        if ($value <= 7 & ~farming_special_sickens(2) = true) {
+            $value = calc($value + 4);
+        }
+    }
+    $stages = calc($stages - 1);
+}
+return($value);
+
+// Spines picked off (15 to 17) grow back one a $spines.
+[proc,farming_special_cactus](int $value, int $stages, int $spines)(int)
+if ($value >= 15 & $value <= 17) {
+    return(min(18, calc($value + $spines)));
+}
+while ($stages > 0) {
+    if ($value >= 19 & $value <= 24) {
+        $value = calc($value + 6);
+    } else if ($value = 14) {
+        $value = 31;
+    } else if ($value >= 8 & $value <= 13) {
+        $value = calc($value + 1);
+        if (~farming_special_sickens(4) = true) {
+            $value = calc($value + 10);
+        }
+    }
+    $stages = calc($stages - 1);
+}
+return($value);
