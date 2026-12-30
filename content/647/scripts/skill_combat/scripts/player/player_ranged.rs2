@@ -105,7 +105,8 @@ return(false);
 def_spotanim $launch = oc_param($ammo, proj_launch);
 if (~ranged_fires_double($rhand) = true) $launch = oc_param($ammo, proj_launch_double);
 if ($launch = null) return;
-if (oc_param($ammo, proj_travel) = ogre_arrow_travel) {
+// the ogre arrow, and the blunt one of the same shape that brutals fire
+if (oc_param($ammo, proj_travel) = ogre_arrow_travel | oc_param($ammo, proj_travel) = blunt_arrow_travel) {
     spotanim_pl($launch, 50, 0);
     return;
 }
