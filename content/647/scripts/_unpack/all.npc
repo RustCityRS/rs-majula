@@ -4350,11 +4350,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -6139,11 +6141,17 @@ membersop3=Pickpocket
 op1=Talk-to
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 recol1s=14724
 recol1d=12619
 recol2s=2340
@@ -7746,10 +7754,18 @@ op2=Attack
 vislevel=10
 // STAND-IN: life points: median of the 45 wiki monsters within 5 levels
 hitpoints=130
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (quests/quest_mcannon/configs/quest_mcannon.npc, mcannonguard): levels, bonuses.
 attack=8
-strength=8
-defence=8
+strength=6
+defence=9
+param=strengthbonus,7
+param=attackbonus,5
+param=stabdefence,3
+param=slashdefence,4
+param=crushdefence,4
+param=magicdefence,2
+param=rangedefence,3
+param=damagetype,^stab_style
 recol1s=16846
 recol1d=3171
 recol2s=15789
@@ -13895,11 +13911,16 @@ resizev=64
 op2=Attack
 vislevel=6
 hitpoints=80
-// 2011 wiki (Bat, revid 521021, 2011-05-18): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Bat, revid 521021, 2011-05-18): max hit 10. Lost City 291 (_unpack/254/all.npc, small_bat): levels, bonuses.
 attack=5
 strength=5
 defence=5
 param=strengthbonus,-41
+param=stabdefence,2
+param=slashdefence,2
+param=crushdefence,5
+param=magicdefence,2
+param=damagetype,^stab_style
 name=Bat
 model1=model_18900
 unknown119=3
@@ -14755,10 +14776,11 @@ op2=Attack
 vislevel=3
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=50
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, giantrat): levels, bonuses.
 attack=2
-strength=2
+strength=3
 defence=2
+param=damagetype,^stab_style
 name=Giant rat
 model1=model_61015
 unknown119=3
@@ -41981,10 +42003,13 @@ op1=Talk-to
 op2=Attack
 vislevel=56
 hitpoints=500
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
-attack=49
-strength=49
-defence=49
+// Lost City 291 (_unpack/274/all.npc, bedabin_fighter): levels, bonuses.
+attack=40
+strength=50
+defence=60
+param=strengthbonus,14
+param=attackbonus,9
+param=damagetype,^slash_style
 recol1s=14724
 recol1d=32767
 recol2s=2340
@@ -46842,11 +46867,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, etc_guard1): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=26183
 recol2s=2340
@@ -46890,11 +46921,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, etc_guard2): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=26183
 recol2s=2340
@@ -47571,11 +47608,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Rannveig, revid 549186, 2011-05-18): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Rannveig, revid 549186, 2011-05-18): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_woman_4): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=2340
 recol1d=5319
 recol2s=14724
@@ -47612,10 +47655,16 @@ op2=Attack
 vislevel=2
 // STAND-IN: life points: the wiki (Evil creature, revid 531218) ties it with the lowest life points in the game, 10 on the pages of the Miscellanians
 hitpoints=10
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
+// Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_woman_5): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=2340
 recol1d=7395
 recol2s=14724
@@ -47651,11 +47700,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Valgerd, revid 559921, 2011-04-16): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,24
+// 2011 wiki (Valgerd, revid 559921, 2011-04-16): max hit 20. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_woman_6): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,16
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=2340
 recol1d=6272
 recol2s=14724
@@ -47693,11 +47748,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_man_4): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=26183
 recol2s=2340
@@ -47739,11 +47800,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Broddi, revid 523332, 2011-01-09): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,24
+// 2011 wiki (Broddi, revid 523332, 2011-01-09): max hit 20. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_man_5): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,16
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=20963
 recol2s=2340
@@ -47779,11 +47846,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Skraeling, revid 553786, 2011-04-14): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_man_6): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=22023
 recol2s=2340
@@ -47824,11 +47897,17 @@ op1=Talk-to
 op2=Attack
 vislevel=2
 hitpoints=10
-// 2011 wiki (Ragnvald, revid 548980, 2011-01-29): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=2
-strength=2
-defence=2
-param=strengthbonus,-34
+// 2011 wiki (Ragnvald, revid 548980, 2011-01-29): max hit 10. Lost City 291 (areas/area_miscellania/configs/miscellania.npc, misc_man_7): levels, bonuses.
+attack=3
+strength=3
+defence=3
+param=strengthbonus,-37
+param=stabdefence,-12
+param=slashdefence,-12
+param=crushdefence,-12
+param=magicdefence,-12
+param=rangedefence,-12
+param=damagetype,^crush_style
 recol1s=6273
 recol1d=14595
 recol2s=2340
@@ -51387,12 +51466,17 @@ op2=Attack
 alwaysontop=yes
 vislevel=95
 hitpoints=1000
-// 2011 wiki (Treus Dayth, revid 559062, 2011-05-18): max hit 150, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=78
-strength=78
-defence=78
-ranged=78
-param=strengthbonus,43
+// 2011 wiki (Treus Dayth, revid 559062, 2011-05-18): max hit 150, aggressive. Lost City 291 (quests/quest_hauntedmine/configs/hauntedmine.npc, hauntedmine_boss_ghost): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=70
+defence=100
+param=strengthbonus,54
+param=stabdefence,5
+param=slashdefence,5
+param=crushdefence,5
+param=magicdefence,-5
+param=rangedefence,5
+param=damagetype,^crush_style
 huntmode=cowardly
 huntrange=1
 name=Treus Dayth
@@ -53194,11 +53278,12 @@ size=2
 op2=Attack
 vislevel=23
 hitpoints=220
-// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=20
-strength=20
-defence=20
-param=strengthbonus,-4
+// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_cave_crawler_1): levels, bonuses.
+attack=22
+strength=18
+defence=18
+param=poison_severity,36
+param=damagetype,^stab_style
 name=Cave crawler
 model1=model_34553
 unknown119=3
@@ -53215,11 +53300,12 @@ size=2
 op2=Attack
 vislevel=23
 hitpoints=220
-// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=20
-strength=20
-defence=20
-param=strengthbonus,-4
+// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_cave_crawler_1): levels, bonuses.
+attack=22
+strength=18
+defence=18
+param=poison_severity,36
+param=damagetype,^stab_style
 recolhsl1s=10330
 recolhsl1d=2105
 recolhsl2s=10322
@@ -53242,11 +53328,12 @@ size=2
 op2=Attack
 vislevel=23
 hitpoints=220
-// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=20
-strength=20
-defence=20
-param=strengthbonus,-4
+// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_cave_crawler_1): levels, bonuses.
+attack=22
+strength=18
+defence=18
+param=poison_severity,36
+param=damagetype,^stab_style
 recolhsl1s=10330
 recolhsl1d=29769
 recolhsl2s=10322
@@ -53273,11 +53360,12 @@ size=2
 op2=Attack
 vislevel=23
 hitpoints=220
-// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=20
-strength=20
-defence=20
-param=strengthbonus,-4
+// 2011 wiki (Cave crawler, revid 524813, 2011-05-20): max hit 32. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_cave_crawler_1): levels, bonuses.
+attack=22
+strength=18
+defence=18
+param=poison_severity,36
+param=damagetype,^stab_style
 recolhsl1s=10330
 recolhsl1d=24633
 recolhsl2s=10322
@@ -53413,13 +53501,16 @@ resizev=118
 op2=Attack
 vislevel=106
 hitpoints=970
-// 2011 wiki (Kurask, revid 540113, 2011-04-13): max hit 120, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=91
-strength=91
-defence=91
-param=strengthbonus,10
+// 2011 wiki (Kurask, revid 540113, 2011-04-13): max hit 120, speed 6, aggressive. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_kursk_1): levels, bonuses.
+attack=67
+strength=105
+defence=105
+param=strengthbonus,1
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=3
+huntrange=2
 name=Kurask
 model1=model_34569
 unknown119=3
@@ -53437,13 +53528,16 @@ size=3
 op2=Attack
 vislevel=106
 hitpoints=970
-// 2011 wiki (Kurask, revid 540113, 2011-04-13): max hit 120, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=91
-strength=91
-defence=91
-param=strengthbonus,10
+// 2011 wiki (Kurask, revid 540113, 2011-04-13): max hit 120, speed 6, aggressive. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_kursk_1): levels, bonuses.
+attack=67
+strength=105
+defence=105
+param=strengthbonus,1
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=3
+huntrange=2
 name=Kurask
 model1=model_34569
 unknown119=3
@@ -53463,11 +53557,16 @@ ambient=25
 op2=Attack
 op3=Smash
 vislevel=111
-// 2011 wiki (Gargoyle, revid 533850, 2011-05-18): max hit 119, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=96
-strength=94
-defence=95
-param=strengthbonus,7
+// 2011 wiki (Gargoyle, revid 533850, 2011-05-18): max hit 119, speed 6, aggressive. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_gargoyle): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=75
+strength=105
+defence=107
+param=stabdefence,50
+param=slashdefence,60
+param=crushdefence,-20
+param=magicdefence,20
+param=rangedefence,20
+param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=3
 name=Gargoyle
@@ -53505,12 +53604,10 @@ ambient=25
 op2=Attack
 vislevel=23
 hitpoints=220
-// 2011 wiki (Banshee, revid 520712, 2011-05-19): max hit 29, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=20
-strength=20
-defence=20
-magic=20
-param=strengthbonus,-11
+// 2011 wiki (Banshee, revid 520712, 2011-05-19): max hit 29, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_banshee_1): levels, bonuses.
+attack=22
+strength=15
+defence=22
 param=damagetype,^magic_style
 name=Banshee
 model1=model_34577
@@ -53531,11 +53628,16 @@ ambient=-25
 contrast=-15
 vislevel=115
 hitpoints=1050
-// 2011 wiki (Nechryael, revid 544977, 2011-05-21): max hit 119, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=99
-strength=99
-defence=99
-param=strengthbonus,4
+// 2011 wiki (Nechryael, revid 544977, 2011-05-21): max hit 119, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_nechryael): levels, bonuses.
+attack=97
+strength=97
+defence=105
+param=strengthbonus,5
+param=stabdefence,20
+param=slashdefence,20
+param=crushdefence,20
+param=rangedefence,20
+param=damagetype,^crush_style
 name=Nechryael
 model1=model_2948
 unknown119=3
@@ -53570,11 +53672,16 @@ resizev=64
 op2=Attack
 vislevel=124
 hitpoints=1500
-// 2011 wiki (Abyssal demon, revid 517400, 2011-05-18): max hit 82, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Abyssal demon, revid 517400, 2011-05-18): max hit 82, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_abyssal): levels, bonuses.
 attack=97
-strength=97
-defence=97
-param=strengthbonus,-17
+strength=67
+defence=135
+param=strengthbonus,1
+param=stabdefence,20
+param=slashdefence,20
+param=crushdefence,20
+param=rangedefence,20
+param=damagetype,^stab_style
 recol1s=23808
 recol1d=6210
 name=Abyssal demon
@@ -53594,11 +53701,14 @@ ambient=25
 op2=Attack
 vislevel=61
 hitpoints=750
-// 2011 wiki (Basilisk, revid 521000, 2011-05-20): max hit 59, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=47
-strength=47
-defence=47
-param=strengthbonus,-2
+// 2011 wiki (Basilisk, revid 521000, 2011-05-20): max hit 59, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_basilisk): levels, bonuses.
+attack=30
+strength=45
+defence=75
+param=stabdefence,20
+param=slashdefence,20
+param=magicdefence,20
+param=damagetype,^slash_style
 name=Basilisk
 model1=model_34563
 unknown119=3
@@ -53618,11 +53728,14 @@ resizev=110
 op2=Attack
 vislevel=61
 hitpoints=750
-// 2011 wiki (Basilisk, revid 521000, 2011-05-20): max hit 59, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=47
-strength=47
-defence=47
-param=strengthbonus,-2
+// 2011 wiki (Basilisk, revid 521000, 2011-05-20): max hit 59, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_basilisk): levels, bonuses.
+attack=30
+strength=45
+defence=75
+param=stabdefence,20
+param=slashdefence,20
+param=magicdefence,20
+param=damagetype,^slash_style
 name=Basilisk
 model1=model_34563
 unknown119=3
@@ -53640,12 +53753,10 @@ ambient=25
 op2=Attack
 vislevel=76
 hitpoints=1200
-// 2011 wiki (Bloodveld, revid 522403, 2011-05-22): max hit 59, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=52
-strength=52
-defence=52
-magic=52
-param=strengthbonus,-7
+// 2011 wiki (Bloodveld, revid 522403, 2011-05-22): max hit 59, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_bloodveld): levels, bonuses.
+attack=75
+strength=45
+defence=30
 param=damagetype,^magic_style
 name=Bloodveld
 model1=model_33714
@@ -53666,12 +53777,10 @@ resizev=200
 op2=Attack
 vislevel=76
 hitpoints=1200
-// 2011 wiki (Bloodveld, revid 522403, 2011-05-22): max hit 59, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=52
-strength=52
-defence=52
-magic=52
-param=strengthbonus,-7
+// 2011 wiki (Bloodveld, revid 522403, 2011-05-22): max hit 59, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_bloodveld): levels, bonuses.
+attack=75
+strength=45
+defence=30
 param=damagetype,^magic_style
 name=Bloodveld
 model1=model_33711
@@ -53728,11 +53837,13 @@ ambient=25
 op2=Attack
 vislevel=89
 hitpoints=810
-// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 102, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=76
-strength=78
-defence=77
-param=strengthbonus,8
+// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 102, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_turoth_dad): levels, bonuses.
+attack=58
+strength=88
+defence=88
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^stab_style
 name=Turoth
 model1=model_2947
 unknown119=3
@@ -53799,11 +53910,13 @@ ambient=25
 op2=Attack
 vislevel=87
 hitpoints=790
-// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 100, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=75
-strength=75
-defence=75
-param=strengthbonus,9
+// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 100, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_turoth_mum): levels, bonuses.
+attack=56
+strength=86
+defence=86
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^stab_style
 name=Turoth
 model1=model_2946
 unknown119=3
@@ -53823,11 +53936,13 @@ ambient=25
 op2=Attack
 vislevel=85
 hitpoints=770
-// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 98, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=74
-strength=74
-defence=74
-param=strengthbonus,8
+// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 98, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_turoth_child): levels, bonuses.
+attack=54
+strength=84
+defence=84
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^stab_style
 name=Turoth
 model1=model_2931
 unknown119=3
@@ -53846,11 +53961,13 @@ ambient=25
 op2=Attack
 vislevel=83
 hitpoints=760
-// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 97, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=72
-strength=72
-defence=72
-param=strengthbonus,9
+// 2011 wiki (Turoth, revid 559285, 2011-05-16): max hit 97, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_turoth_baby): levels, bonuses.
+attack=53
+strength=83
+defence=83
+param=slashdefence,20
+param=crushdefence,20
+param=damagetype,^stab_style
 name=Turoth
 model1=model_2944
 unknown119=3
@@ -53914,11 +54031,11 @@ size=1
 ambient=25
 op2=Attack
 vislevel=29
-// 2011 wiki (Rockslug, revid 550429, 2011-05-18): max hit 41. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=25
-strength=25
-defence=25
-param=strengthbonus,4
+// 2011 wiki (Rockslug, revid 550429, 2011-05-18): max hit 41. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_rockslug): levels, bonuses.
+attack=22
+strength=27
+defence=27
+param=damagetype,^crush_style
 name=Rockslug
 model1=model_34590
 unknown119=3
@@ -53936,11 +54053,11 @@ size=1
 ambient=25
 op2=Attack
 vislevel=29
-// 2011 wiki (Rockslug, revid 550429, 2011-05-18): max hit 41. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=25
-strength=25
-defence=25
-param=strengthbonus,4
+// 2011 wiki (Rockslug, revid 550429, 2011-05-18): max hit 41. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_rockslug): levels, bonuses.
+attack=22
+strength=27
+defence=27
+param=damagetype,^crush_style
 name=Rockslug
 model1=model_34591
 unknown119=3
@@ -53964,12 +54081,14 @@ spotshadowcolour=3012,3012
 spotshadowtrans=-106,-64
 vislevel=43
 hitpoints=450
-// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=36
-strength=36
-defence=36
-magic=36
-param=strengthbonus,-8
+// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_pyrefiend_1): levels, bonuses.
+attack=52
+strength=30
+defence=22
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,10
+param=rangedefence,10
 param=damagetype,^magic_style
 name=Pyrefiend
 model1=model_34385
@@ -53996,12 +54115,14 @@ spotshadowcolour=3012,3012
 spotshadowtrans=-106,-64
 vislevel=43
 hitpoints=450
-// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=36
-strength=36
-defence=36
-magic=36
-param=strengthbonus,-8
+// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_pyrefiend_1): levels, bonuses.
+attack=52
+strength=30
+defence=22
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,10
+param=rangedefence,10
 param=damagetype,^magic_style
 name=Pyrefiend
 model1=model_34385
@@ -54028,12 +54149,14 @@ spotshadowcolour=3012,3012
 spotshadowtrans=-106,-64
 vislevel=43
 hitpoints=450
-// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=36
-strength=36
-defence=36
-magic=36
-param=strengthbonus,-8
+// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_pyrefiend_1): levels, bonuses.
+attack=52
+strength=30
+defence=22
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,10
+param=rangedefence,10
 param=damagetype,^magic_style
 name=Pyrefiend
 model1=model_34385
@@ -54060,12 +54183,14 @@ spotshadowcolour=3012,3012
 spotshadowtrans=-106,-64
 vislevel=43
 hitpoints=450
-// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=36
-strength=36
-defence=36
-magic=36
-param=strengthbonus,-8
+// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_pyrefiend_1): levels, bonuses.
+attack=52
+strength=30
+defence=22
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,10
+param=rangedefence,10
 param=damagetype,^magic_style
 name=Pyrefiend
 model1=model_34385
@@ -54086,12 +54211,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34594
@@ -54112,12 +54237,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34592
@@ -54139,12 +54264,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34596
@@ -54166,12 +54291,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34593
@@ -54195,12 +54320,12 @@ resizeh=102
 resizev=102
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_5): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34594
@@ -54223,12 +54348,12 @@ resizeh=110
 resizev=110
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_6): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34592
@@ -54342,11 +54467,12 @@ resizev=112
 ambient=30
 vislevel=8
 hitpoints=160
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=5
-strength=5
-defence=5
-param=strengthbonus,5
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_1): levels, bonuses.
+attack=8
+strength=4
+defence=4
+param=strengthbonus,10
+param=damagetype,^crush_style
 recolhsl1s=2258
 recolhsl1d=13374
 recolhsl2s=2254
@@ -54372,11 +54498,12 @@ ambient=25
 op2=Attack
 vislevel=8
 hitpoints=160
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=5
-strength=5
-defence=5
-param=strengthbonus,5
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_2): levels, bonuses.
+attack=8
+strength=4
+defence=4
+param=strengthbonus,10
+param=damagetype,^crush_style
 recolhsl1s=5309
 recolhsl1d=13374
 recolhsl2s=5305
@@ -54402,11 +54529,12 @@ ambient=25
 op2=Attack
 vislevel=7
 hitpoints=150
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=4
-strength=4
-defence=4
-param=strengthbonus,10
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_3): levels, bonuses.
+attack=7
+strength=3
+defence=3
+param=strengthbonus,16
+param=damagetype,^crush_style
 recolhsl1s=2258
 recolhsl1d=13374
 recolhsl2s=2254
@@ -54432,11 +54560,12 @@ ambient=25
 op2=Attack
 vislevel=8
 hitpoints=160
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=5
-strength=5
-defence=5
-param=strengthbonus,5
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_4): levels, bonuses.
+attack=8
+strength=4
+defence=4
+param=strengthbonus,10
+param=damagetype,^crush_style
 recolhsl1s=4397
 recolhsl1d=13374
 recolhsl2s=4395
@@ -54462,11 +54591,12 @@ ambient=25
 op2=Attack
 vislevel=8
 hitpoints=160
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=5
-strength=5
-defence=5
-param=strengthbonus,5
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 20. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_5): levels, bonuses.
+attack=8
+strength=4
+defence=4
+param=strengthbonus,10
+param=damagetype,^crush_style
 recolhsl1s=5309
 recolhsl1d=13374
 recolhsl2s=5305
@@ -54493,11 +54623,12 @@ op2=Attack
 ambient=30
 vislevel=12
 hitpoints=190
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=9
-strength=9
-defence=9
-param=strengthbonus,25
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_big_1): levels, bonuses.
+attack=11
+strength=7
+defence=7
+param=strengthbonus,36
+param=damagetype,^crush_style
 recolhsl1s=2258
 recolhsl1d=13374
 recolhsl2s=2254
@@ -54523,11 +54654,12 @@ ambient=25
 op2=Attack
 vislevel=12
 hitpoints=190
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=9
-strength=9
-defence=9
-param=strengthbonus,25
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_big_2): levels, bonuses.
+attack=11
+strength=7
+defence=7
+param=strengthbonus,36
+param=damagetype,^crush_style
 recolhsl1s=5309
 recolhsl1d=13374
 recolhsl2s=5305
@@ -54554,11 +54686,12 @@ ambient=25
 op2=Attack
 vislevel=11
 hitpoints=180
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=8
-strength=8
-defence=8
-param=strengthbonus,31
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_big_3): levels, bonuses.
+attack=10
+strength=6
+defence=6
+param=strengthbonus,43
+param=damagetype,^crush_style
 recolhsl1s=2258
 recolhsl1d=13374
 recolhsl2s=2254
@@ -54584,11 +54717,12 @@ ambient=25
 op2=Attack
 vislevel=12
 hitpoints=190
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=9
-strength=9
-defence=9
-param=strengthbonus,25
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_big_4): levels, bonuses.
+attack=11
+strength=7
+defence=7
+param=strengthbonus,36
+param=damagetype,^crush_style
 recolhsl1s=4397
 recolhsl1d=13374
 recolhsl2s=4395
@@ -54615,11 +54749,12 @@ ambient=25
 op2=Attack
 vislevel=12
 hitpoints=190
-// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=9
-strength=9
-defence=9
-param=strengthbonus,25
+// 2011 wiki (Crawling Hand, revid 526968, 2011-05-18): max hit 30. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_crawling_hand_big_5): levels, bonuses.
+attack=11
+strength=7
+defence=7
+param=strengthbonus,36
+param=damagetype,^crush_style
 recolhsl1s=5309
 recolhsl1d=13374
 recolhsl2s=5305
@@ -61709,13 +61844,18 @@ resizev=134
 op2=Attack
 vislevel=124
 hitpoints=1000
-// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=110
-strength=110
-defence=110
-param=strengthbonus,68
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee1): levels, bonuses.
+attack=140
+strength=120
+defence=80
+param=strengthbonus,58
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=2
+huntrange=3
 name=Ice troll
 model1=model_44729
 model2=model_44719
@@ -61739,11 +61879,18 @@ resizev=128
 op2=Attack
 vislevel=123
 hitpoints=1000
-// 2011 wiki (): max hit 250. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=109
-strength=109
-defence=109
-param=strengthbonus,69
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee2): levels, bonuses.
+attack=120
+strength=120
+defence=100
+param=strengthbonus,58
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
+huntmode=cowardly
+huntrange=3
 name=Ice troll
 model1=model_64504
 model2=model_64503
@@ -61767,13 +61914,18 @@ resizev=139
 op2=Attack
 vislevel=120
 hitpoints=1000
-// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=107
-strength=105
-defence=106
-param=strengthbonus,74
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee3): levels, bonuses.
+attack=100
+strength=100
+defence=120
+param=strengthbonus,80
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=2
+huntrange=3
 name=Ice troll
 model1=model_64512
 model2=model_64502
@@ -61798,11 +61950,18 @@ resizev=134
 op2=Attack
 vislevel=121
 hitpoints=1000
-// 2011 wiki (): max hit 250. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=109
-strength=105
-defence=107
-param=strengthbonus,74
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee4): levels, bonuses.
+attack=100
+strength=120
+defence=120
+param=strengthbonus,58
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
+huntmode=cowardly
+huntrange=3
 name=Ice troll
 model1=model_44729
 model2=model_64501
@@ -61826,13 +61985,18 @@ resizev=138
 op2=Attack
 vislevel=120
 hitpoints=1000
-// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=107
-strength=105
-defence=106
-param=strengthbonus,74
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee5): levels, bonuses.
+attack=120
+strength=82
+defence=100
+param=strengthbonus,109
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=2
+huntrange=3
 name=Ice troll
 model1=model_64504
 model2=model_44719
@@ -61856,13 +62020,18 @@ resizev=125
 op2=Attack
 vislevel=120
 hitpoints=1000
-// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=107
-strength=105
-defence=106
-param=strengthbonus,74
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee6): levels, bonuses.
+attack=80
+strength=120
+defence=140
+param=strengthbonus,58
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
 huntmode=cowardly
-huntrange=2
+huntrange=3
 name=Ice troll
 model1=model_64512
 model2=model_64503
@@ -61885,11 +62054,18 @@ resizev=134
 op2=Attack
 vislevel=121
 hitpoints=1000
-// 2011 wiki (): max hit 250. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=109
-strength=105
-defence=107
-param=strengthbonus,74
+// 2011 wiki (Ice troll, revid 537673, 2011-05-14): max hit 250, aggressive. Lost City 291 (quests/quest_troll_love/configs/quest_troll_love.npc, trollromance_icetroll_melee7): levels, bonuses.
+attack=100
+strength=120
+defence=120
+param=strengthbonus,58
+param=attackbonus,60
+param=stabdefence,30
+param=slashdefence,60
+param=crushdefence,30
+param=damagetype,^crush_style
+huntmode=cowardly
+huntrange=3
 name=Ice troll
 model1=model_44729
 model2=model_64502
@@ -68867,11 +69043,18 @@ size=1
 op2=Attack
 vislevel=19
 hitpoints=220
-// 2011 wiki (Khazard trooper, revid 539666, 2011-05-20): max hit 33, speed 5. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=15
-strength=15
-defence=15
-param=strengthbonus,11
+// 2011 wiki (Khazard trooper, revid 539666, 2011-05-20): max hit 33, speed 5. Lost City 291 (quests/quest_tree/configs/gnome_battlefield.npc, khazard_troop): levels, bonuses.
+attack=17
+strength=18
+defence=12
+param=strengthbonus,3
+param=attackbonus,9
+param=stabdefence,33
+param=slashdefence,34
+param=crushdefence,29
+param=magicdefence,-7
+param=rangedefence,33
+param=damagetype,^crush_style
 param=attackrate,5
 recol1s=16846
 recol1d=5285
@@ -69060,11 +69243,17 @@ ambient=20
 contrast=20
 vislevel=1
 hitpoints=30
-// 2011 wiki (Gnome (monster), revid 534420, 2011-05-08): max hit 15. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Gnome (monster), revid 534420, 2011-05-08): max hit 15. Lost City 291 (areas/area_gnome/configs/gnome.npc, gnome): levels, bonuses.
 attack=1
 strength=1
 defence=1
-ranged=1
+param=attackbonus,-42
+param=stabdefence,-42
+param=slashdefence,-42
+param=crushdefence,-42
+param=magicdefence,-42
+param=rangedefence,-42
+param=damagetype,^crush_style
 recolhsl1s=4550
 recolhsl1d=4505
 recolhsl2s=4530
@@ -72197,12 +72386,16 @@ size=1
 op2=Attack
 vislevel=108
 hitpoints=1060
-// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 109, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=91
-strength=91
-defence=91
-ranged=91
-param=strengthbonus,3
+// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 109, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf2): levels, bonuses.
+attack=95
+strength=95
+defence=80
+param=stabdefence,50
+param=slashdefence,70
+param=crushdefence,70
+param=magicdefence,60
+param=rangedefence,50
+param=damagetype,^stab_style
 recol1s=32576
 recol1d=29483
 recol2s=16808
@@ -72231,12 +72424,16 @@ size=1
 op2=Attack
 vislevel=108
 hitpoints=1060
-// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 109, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=91
-strength=91
-defence=91
-ranged=91
-param=strengthbonus,3
+// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 109, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf2): levels, bonuses.
+attack=95
+strength=95
+defence=80
+param=stabdefence,50
+param=slashdefence,70
+param=crushdefence,70
+param=magicdefence,60
+param=rangedefence,50
+param=damagetype,^stab_style
 recol1s=25216
 recol1d=12608
 recol2s=16808
@@ -72263,12 +72460,19 @@ size=1
 op2=Attack
 vislevel=90
 hitpoints=1050
-// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 116, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=71
-strength=71
-defence=71
-ranged=71
-param=strengthbonus,25
+// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses.
+attack=10
+strength=80
+defence=10
+ranged=80
+param=strengthbonus,16
+param=stabdefence,50
+param=slashdefence,50
+param=crushdefence,50
+param=magicdefence,50
+param=rangedefence,70
+param=rangebonus,8
+param=damagetype,^stab_style
 recol1s=32576
 recol1d=29482
 recol2s=25216
@@ -72296,12 +72500,19 @@ size=1
 op2=Attack
 vislevel=90
 hitpoints=1050
-// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 116, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=71
-strength=71
-defence=71
-ranged=71
-param=strengthbonus,25
+// 2011 wiki (Elf warrior, revid 530601, 2011-05-18): max hit 116, speed 6. Lost City 291 (quests/quest_regicide/configs/quest_regicide.npc, regicide_darkelf): levels, bonuses.
+attack=10
+strength=80
+defence=10
+ranged=80
+param=strengthbonus,16
+param=stabdefence,50
+param=slashdefence,50
+param=crushdefence,50
+param=magicdefence,50
+param=rangedefence,70
+param=rangebonus,8
+param=damagetype,^stab_style
 recol1s=32576
 recol1d=29482
 recol2s=25216
@@ -82181,12 +82392,19 @@ op2=Attack
 vislevel=63
 // STAND-IN: life points: 289's npc of this name and level, times ten
 hitpoints=600
-// 2011 wiki (Ogre, revid 545803, 2011-05-22): max hit 73, speed 4. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Ogre, revid 545803, 2011-05-22): max hit 73, speed 4. Lost City 291 (areas/area_combat_training/configs/combat_training_camp.npc, lathastrainingogre): levels, bonuses.
 attack=54
 strength=54
 defence=54
 param=strengthbonus,6
+param=attackbonus,8
+param=stabdefence,19
+param=slashdefence,23
+param=crushdefence,24
+param=damagetype,^crush_style
 param=attackrate,6
+huntmode=cowardly
+huntrange=2
 name=Ogre
 model1=model_46168
 unknown119=3
@@ -92441,11 +92659,17 @@ membersop3=Pickpocket
 op1=Talk-to
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man2): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 recol1s=2340
 recol1d=6344
 recol2s=14724
@@ -109429,11 +109653,17 @@ membersop3=Pickpocket
 op1=Talk-to
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 recol1s=25098
 recol1d=16708
 recol2s=7298
@@ -117182,12 +117412,20 @@ op2=Attack
 op3=Pickpocket
 vislevel=22
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=19
-strength=19
-defence=19
-ranged=19
-param=strengthbonus,16
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. Lost City 291 (_unpack/225/all.npc, guard2): levels, bonuses.
+attack=15
+strength=15
+defence=16
+ranged=26
+param=strengthbonus,30
+param=attackbonus,6
+param=stabdefence,13
+param=slashdefence,17
+param=crushdefence,14
+param=magicdefence,-4
+param=rangedefence,15
+param=rangebonus,10
+param=damagetype,^ranged_style
 recol1s=14724
 recol1d=17419
 recol2s=2340
@@ -117229,12 +117467,20 @@ op2=Attack
 op3=Pickpocket
 vislevel=22
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=19
-strength=19
-defence=19
-ranged=19
-param=strengthbonus,16
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. Lost City 291 (_unpack/225/all.npc, guard2): levels, bonuses.
+attack=15
+strength=15
+defence=16
+ranged=26
+param=strengthbonus,30
+param=attackbonus,6
+param=stabdefence,13
+param=slashdefence,17
+param=crushdefence,14
+param=magicdefence,-4
+param=rangedefence,15
+param=rangebonus,10
+param=damagetype,^ranged_style
 recol1s=14724
 recol1d=17419
 recol2s=2340
@@ -117275,12 +117521,20 @@ op2=Attack
 op3=Pickpocket
 vislevel=22
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=19
-strength=19
-defence=19
-ranged=19
-param=strengthbonus,16
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. Lost City 291 (_unpack/225/all.npc, guard2): levels, bonuses.
+attack=15
+strength=15
+defence=16
+ranged=26
+param=strengthbonus,30
+param=attackbonus,6
+param=stabdefence,13
+param=slashdefence,17
+param=crushdefence,14
+param=magicdefence,-4
+param=rangedefence,15
+param=rangebonus,10
+param=damagetype,^ranged_style
 recol1s=14724
 recol1d=17419
 recol2s=2340
@@ -117321,12 +117575,20 @@ op2=Attack
 op3=Pickpocket
 vislevel=22
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=19
-strength=19
-defence=19
-ranged=19
-param=strengthbonus,16
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. Lost City 291 (_unpack/225/all.npc, guard2): levels, bonuses.
+attack=15
+strength=15
+defence=16
+ranged=26
+param=strengthbonus,30
+param=attackbonus,6
+param=stabdefence,13
+param=slashdefence,17
+param=crushdefence,14
+param=magicdefence,-4
+param=rangedefence,15
+param=rangebonus,10
+param=damagetype,^ranged_style
 recol1s=14724
 recol1d=17419
 recol2s=2340
@@ -117367,12 +117629,20 @@ op2=Attack
 op3=Pickpocket
 vislevel=22
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=19
-strength=19
-defence=19
-ranged=19
-param=strengthbonus,16
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 40, speed 6. Lost City 291 (_unpack/225/all.npc, guard2): levels, bonuses.
+attack=15
+strength=15
+defence=16
+ranged=26
+param=strengthbonus,30
+param=attackbonus,6
+param=stabdefence,13
+param=slashdefence,17
+param=crushdefence,14
+param=magicdefence,-4
+param=rangedefence,15
+param=rangebonus,10
+param=damagetype,^ranged_style
 recol1s=14724
 recol1d=17419
 recol2s=2340
@@ -126886,11 +127156,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -126916,11 +127188,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -126952,11 +127226,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -126994,11 +127270,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -127030,11 +127308,13 @@ op2=Attack
 vislevel=28
 // STAND-IN: life points: the wiki's Hill giant has this one number for its levels 13, 28
 hitpoints=350
-// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=22
+// 2011 wiki (Hill giant, revid 537125, 2011-05-22): max hit 48, speed 4, aggressive. Lost City 291 (_unpack/225/all.npc, giant): levels, bonuses.
+attack=18
 strength=22
-defence=22
+defence=26
 param=strengthbonus,25
+param=attackbonus,18
+param=damagetype,^crush_style
 param=attackrate,6
 huntmode=cowardly
 huntrange=2
@@ -132593,10 +132873,11 @@ op2=Attack
 vislevel=3
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=50
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, giantrat): levels, bonuses.
 attack=2
-strength=2
+strength=3
 defence=2
+param=damagetype,^stab_style
 recolhsl1s=5272
 recolhsl1d=14357
 recolhsl2s=6308
@@ -132637,10 +132918,11 @@ op2=Attack
 vislevel=3
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=50
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, giantrat): levels, bonuses.
 attack=2
-strength=2
+strength=3
 defence=2
+param=damagetype,^stab_style
 recolhsl1s=5272
 recolhsl1d=5141
 recolhsl2s=6308
@@ -132681,10 +132963,11 @@ op2=Attack
 vislevel=3
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=50
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, giantrat): levels, bonuses.
 attack=2
-strength=2
+strength=3
 defence=2
+param=damagetype,^stab_style
 name=Giant rat
 model1=model_61017
 unknown119=3
@@ -138169,12 +138452,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_1
 multinpc=0,qip_watchtower_ogre_shaman_01_normal
 unknown119=3
@@ -138188,12 +138471,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46186
 head1=model_31797
@@ -138262,12 +138545,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_2
 multinpc=0,qip_watchtower_ogre_shaman_02_normal
 unknown119=3
@@ -138281,12 +138564,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46190
 head1=model_31785
@@ -138325,12 +138608,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_3
 multinpc=0,qip_watchtower_ogre_shaman_03_normal
 unknown119=3
@@ -138344,12 +138627,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46187
 head1=model_31800
@@ -138377,12 +138660,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_4
 multinpc=0,qip_watchtower_ogre_shaman_04_normal
 unknown119=3
@@ -138396,12 +138679,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46184
 head1=model_31797
@@ -138434,12 +138717,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_5
 multinpc=0,qip_watchtower_ogre_shaman_05_normal
 unknown119=3
@@ -138453,12 +138736,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46190
 head1=model_31785
@@ -138487,12 +138770,12 @@ size=2
 vislevel=0
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 multivar=watchtower_shaman_6
 multinpc=0,qip_watchtower_ogre_shaman_06_normal
 unknown119=3
@@ -138506,12 +138789,12 @@ op1=Talk-to
 op2=Attack
 vislevel=113
 hitpoints=10
-// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=126
-strength=126
-defence=126
-magic=126
-param=strengthbonus,76
+// 2011 wiki (Ogre shaman, revid 545855, 2011-05-18): max hit 300. Lost City 291 (areas/area_yanille/configs/ogre.npc, ogre_shaman): levels, bonuses.
+attack=99
+strength=99
+defence=99
+param=strengthbonus,111
+param=damagetype,^crush_style
 name=Ogre shaman
 model1=model_46187
 head1=model_31800
@@ -145253,11 +145536,17 @@ size=1
 op2=Attack
 vislevel=50
 hitpoints=400
-// 2011 wiki (Possessed pickaxe, revid 547815, 2011-05-18): max hit 60, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=45
-strength=45
-defence=45
-param=strengthbonus,2
+// 2011 wiki (Possessed pickaxe, revid 547815, 2011-05-18): max hit 60, aggressive. Lost City 291 (quests/quest_hauntedmine/configs/hauntedmine.npc, possessed_pickaxe): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=40
+strength=55
+defence=40
+param=strengthbonus,-9
+param=stabdefence,15
+param=slashdefence,10
+param=crushdefence,5
+param=magicdefence,5
+param=rangedefence,10
+param=damagetype,^stab_style
 huntmode=cowardly
 huntrange=1
 name=Possessed pickaxe
@@ -156837,12 +157126,18 @@ ambient=20
 contrast=15
 vislevel=21
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 34, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=18
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 34, speed 6. Lost City 291 (_unpack/225/all.npc, guard1): levels, bonuses.
+attack=19
 strength=18
-defence=18
-ranged=18
+defence=14
 param=strengthbonus,5
+param=attackbonus,4
+param=stabdefence,18
+param=slashdefence,25
+param=crushdefence,19
+param=magicdefence,-4
+param=rangedefence,20
+param=damagetype,^stab_style
 name=Guard
 model1=model_25671
 model2=model_25685
@@ -156861,12 +157156,18 @@ ambient=20
 contrast=15
 vislevel=21
 hitpoints=220
-// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 34, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=18
+// 2011 wiki (Guard, revid 535855, 2011-05-18): max hit 34, speed 6. Lost City 291 (_unpack/225/all.npc, guard1): levels, bonuses.
+attack=19
 strength=18
-defence=18
-ranged=18
+defence=14
 param=strengthbonus,5
+param=attackbonus,4
+param=stabdefence,18
+param=slashdefence,25
+param=crushdefence,19
+param=magicdefence,-4
+param=rangedefence,20
+param=damagetype,^stab_style
 name=Guard
 model1=model_25672
 model2=model_25685
@@ -156912,11 +157213,17 @@ bas=bas_4
 size=1
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 op2=Attack
 membersop3=Pickpocket
 op1=Talk-to
@@ -158621,11 +158928,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man1): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -158658,11 +158966,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man2): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -158690,11 +158999,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_man3): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -158852,11 +159162,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman1): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -158890,11 +159201,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman2): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -158928,11 +159240,12 @@ size=1
 op2=Attack
 vislevel=88
 hitpoints=900
-// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. STAND-IN: levels, hunt range (rule: npc_combat_stats_647.rs).
-attack=73
-strength=73
-defence=73
-param=strengthbonus,2
+// 2011 wiki (Werewolf, revid 561083, 2011-05-20): max hit 89, speed 6, aggressive. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_werewolf_woman3): levels, bonuses. STAND-IN: hunt range (rule: npc_combat_stats_647.rs).
+attack=70
+strength=69
+defence=70
+param=strengthbonus,5
+param=magicdefence,60
 param=damagetype,^slash_style
 huntmode=cowardly
 huntrange=1
@@ -159474,11 +159787,16 @@ op1=Talk-to
 op2=Attack
 vislevel=24
 hitpoints=600
-// 2011 wiki (Irina, revid 538079, 2011-05-18): max hit 20. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Irina, revid 538079, 2011-05-18): max hit 20. Lost City 291 (areas/area_canifis/configs/canifis.npc, canafis_woman2): levels, bonuses.
 attack=10
 strength=10
 defence=10
 param=strengthbonus,-13
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
 name=Irina
 model1=model_26144
 model2=model_26153
@@ -161513,11 +161831,18 @@ size=1
 op2=Attack
 vislevel=1
 hitpoints=30
-// 2011 wiki (Duck, revid 529630, 2011-05-18): max hit 8. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Duck, revid 529630, 2011-05-18): max hit 8. Lost City 291 (_unpack/225/all.npc, duck): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-44
+param=attackbonus,-47
+param=stabdefence,-42
+param=slashdefence,-42
+param=crushdefence,-42
+param=magicdefence,-42
+param=rangedefence,-42
+param=damagetype,^stab_style
 name=Duck
 model1=model_26870
 unknown119=3
@@ -180099,12 +180424,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 retex1s=material_252
 retex1d=material_254
 retex2s=material_272
@@ -180139,12 +180465,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 retex1s=material_252
 retex1d=material_254
 retex2s=material_268
@@ -180177,12 +180504,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 recol1s=22127
 recol1d=13705
 recol2s=26421
@@ -180218,12 +180546,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 recol1s=32697
 recol1d=27543
 recol2s=29560
@@ -180267,12 +180596,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 recol1s=22195
 recol1d=29528
 recol2s=32569
@@ -180355,12 +180685,13 @@ ambient=10
 op2=Attack
 vislevel=33
 hitpoints=300
-// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=29
-strength=29
-defence=29
-magic=29
-param=strengthbonus,-5
+// 2011 wiki (Druid, revid 529542, 2011-05-18): max hit 40. Lost City 291 (areas/area_taverly/configs/taverly.npc, druid): levels, bonuses.
+attack=28
+strength=28
+defence=32
+magic=25
+param=strengthbonus,-3
+param=damagetype,^crush_style
 recol1s=32569
 recol1d=26389
 recol2s=29464
@@ -190475,12 +190806,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 recol1s=24366
 recol1d=25331
@@ -190512,12 +190843,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 recol1s=24366
 recol1d=25331
@@ -206922,10 +207253,18 @@ vislevel=0
 // STAND-IN: life points: its form Lucien has 170 in our content
 // The engine reads the life points of the npc that was placed, not of the form it shows.
 hitpoints=170
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
-attack=11
+// Lost City 291 (quests/quest_ikov/configs/quest_ikov.npc, ikov_lucien2): levels, bonuses.
+attack=12
 strength=11
-defence=11
+defence=10
+param=strengthbonus,4
+param=attackbonus,5
+param=stabdefence,6
+param=slashdefence,8
+param=crushdefence,7
+param=magicdefence,-1
+param=rangedefence,4
+param=damagetype,^stab_style
 multivar=luc2_ikov_lucien_vis
 multinpc=0,ikov_lucien2
 multinpc=1,luc2_lucien_henchman_mage_ikov_attack
@@ -211375,12 +211714,14 @@ spotshadowtrans=-106,-64
 bgsound=torch_crackling_1,torch_crackling_1,torch_crackling_1,torch_crackling_1,2
 vislevel=43
 hitpoints=450
-// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=36
-strength=36
-defence=36
-magic=36
-param=strengthbonus,-8
+// 2011 wiki (Pyrefiend, revid 548723, 2011-05-18): max hit 44. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_pyrefiend_1): levels, bonuses.
+attack=52
+strength=30
+defence=22
+param=stabdefence,10
+param=slashdefence,10
+param=crushdefence,10
+param=rangedefence,10
 param=damagetype,^magic_style
 name=Pyrefiend
 model1=model_34385
@@ -211400,12 +211741,12 @@ contrast=-44
 op2=Attack
 vislevel=78
 hitpoints=750
-// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. STAND-IN: levels (rule: npc_combat_stats_647.rs).
-attack=66
-strength=66
-defence=66
-magic=66
-param=strengthbonus,-17
+// 2011 wiki (Jelly, revid 538696, 2011-05-15): max hit 60, speed 6. Lost City 291 (skill_slayer/configs/slayer_monsters.npc, slayer_jelly_1): levels, bonuses.
+attack=45
+strength=45
+defence=120
+magic=45
+param=strengthbonus,2
 param=damagetype,^magic_style
 name=Jelly
 model1=model_34593
@@ -216389,12 +216730,13 @@ op2=Attack
 vislevel=7
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=120
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
 attack=5
-strength=5
+strength=2
 defence=5
-magic=5
-param=strengthbonus,5
+magic=6
+param=magicdefence,3
+param=damagetype,^crush_style
 recol1s=14724
 recol1d=4226
 recol2s=6273
@@ -216428,12 +216770,13 @@ op2=Attack
 vislevel=7
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=120
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
+// Lost City 291 (_unpack/225/all.npc, young_dark_wizard): levels, bonuses.
 attack=5
-strength=5
+strength=2
 defence=5
-magic=5
-param=strengthbonus,5
+magic=6
+param=magicdefence,3
+param=damagetype,^crush_style
 recol1s=14724
 recol1d=4226
 recol2s=6273
@@ -216466,12 +216809,13 @@ op2=Attack
 vislevel=20
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=240
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
-attack=16
-strength=16
-defence=16
-magic=16
-param=strengthbonus,77
+// Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
+attack=17
+strength=17
+defence=14
+magic=22
+param=magicdefence,3
+param=damagetype,^crush_style
 recol1s=14724
 recol1d=4226
 recol2s=6273
@@ -216505,12 +216849,13 @@ op2=Attack
 vislevel=20
 // STAND-IN: life points: the wiki lists more levels than life points: read in order
 hitpoints=240
-// STAND-IN: max hit, levels (rule: npc_combat_stats_647.rs).
-attack=16
-strength=16
-defence=16
-magic=16
-param=strengthbonus,77
+// Lost City 291 (_unpack/225/all.npc, bearded_dark_wizard): levels, bonuses.
+attack=17
+strength=17
+defence=14
+magic=22
+param=magicdefence,3
+param=damagetype,^crush_style
 recol1s=14724
 recol1d=4226
 recol2s=6273
@@ -274707,11 +275052,17 @@ bas=bas_4
 size=1
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 op2=Attack
 membersop3=Pickpocket
 op1=Talk-to
@@ -274744,11 +275095,17 @@ bas=bas_4
 size=1
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man2): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 op2=Attack
 membersop3=Pickpocket
 op1=Talk-to
@@ -274781,11 +275138,17 @@ bas=bas_4
 size=1
 vislevel=2
 hitpoints=70
-// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. STAND-IN: levels (rule: npc_combat_stats_647.rs).
+// 2011 wiki (Man, revid 542027, 2011-05-21): max hit 10. Lost City 291 (_unpack/225/all.npc, man3): levels, bonuses.
 attack=1
 strength=1
 defence=1
 param=strengthbonus,-32
+param=stabdefence,-21
+param=slashdefence,-21
+param=crushdefence,-21
+param=magicdefence,-21
+param=rangedefence,-21
+param=damagetype,^crush_style
 op2=Attack
 membersop3=Pickpocket
 op1=Talk-to
