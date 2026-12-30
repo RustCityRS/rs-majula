@@ -114,6 +114,11 @@ if ($option = 1) {
 
 // Scanning the Mayor with the Commorb v2 (cache obj slug2_crystal_ball iop1 Scan) while he is near.
 [opheld1,slug2_crystal_ball]
+// Wiki Commorb rev 526255 (2011-05-18): the orb does not work in combat.
+if (add(%lastcombat, 8) > map_clock) {
+    mes("You can't use the orb while you're in combat!");
+    return;
+}
 if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_doorscan = 0 & inzone(0_36_79_0_0, 0_36_79_63_63, coord) = true) {
     // The imposing doors (Transcript:The Slug Menace, "Scanning with commorb v2 in the dungeon").
     if (inzone(0_36_79_36_29, 0_36_79_56_45, coord) = false) {
@@ -135,10 +140,12 @@ if (%slug2_main >= ^slug2_entered & %slug2_main < ^slug2_complete & %slug2_doors
     return;
 }
 if (%slug2_main < ^slug2_started | %slug2_main >= ^slug2_complete | %slug2_scan_mayor ! 1) {
-    // No source found for what a scan says when there is nothing to scan.
+    // youtube Q-GSqwNmR8g 17:40 (2011-09-18).
+    mes("You have nothing to scan for...");
     return;
 }
 if (npc_find(coord, slug2_hobb, 8, 0) = false) {
+    mes("You have nothing to scan for...");
     return;
 }
 %slug2_scan_mayor = 2;
