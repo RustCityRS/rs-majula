@@ -213,6 +213,9 @@ def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
 def_int $damagestyle = ~player_magic_damagestyle;
 // play spell success sound
 sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_hit, 0), 1, $duration);
+}
 // roll 0-maxhit
 def_int $spell = db_getfield($spell_data, magic_spell_table:spell, 0);
 def_int $damage = randominc(~npc_max_dealt($maxhit, $spell));
