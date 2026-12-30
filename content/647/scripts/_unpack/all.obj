@@ -171743,6 +171743,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Handle with care.
 wearpos=righthand
+// Block: https://www.youtube.com/watch?v=RcpH7SURb5Y&t=241s (2011-03-31), medium-high; red chinchompa shown.
+param=defend_anim,seq_5163
 
 category=weapon_thrown
 param=rangeattack,45
@@ -171793,6 +171795,8 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Even more volatile than its vegetarian counterpart.
 wearpos=righthand
+// Block: https://www.youtube.com/watch?v=RcpH7SURb5Y&t=241s (2011-03-31), medium-high; red chinchompa shown.
+param=defend_anim,seq_5163
 
 category=weapon_thrown
 param=rangeattack,45
@@ -173497,6 +173501,12 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 param=param_0,equip_salamander
+// STAND-IN: game files only, no footage (cache 786, the seqs in its stance's own frame group, bas_1277).
+param=stabattack_anim,seq_5247
+param=slashattack_anim,seq_5247
+param=crushattack_anim,seq_5247
+param=rangeattack_anim,seq_5247
+param=defend_anim,seq_1871
 
 // 10147
 [red_salamander]
@@ -173536,6 +173546,12 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 param=param_0,equip_salamander
+// STAND-IN: game files only, no footage (cache 786, the seqs in its stance's own frame group, bas_1277).
+param=stabattack_anim,seq_5247
+param=slashattack_anim,seq_5247
+param=crushattack_anim,seq_5247
+param=rangeattack_anim,seq_5247
+param=defend_anim,seq_1871
 
 // 10148
 [black_salamander]
@@ -173575,6 +173591,12 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 param=param_0,equip_salamander
+// STAND-IN: game files only, no footage (cache 786, the seqs in its stance's own frame group, bas_1277).
+param=stabattack_anim,seq_5247
+param=slashattack_anim,seq_5247
+param=crushattack_anim,seq_5247
+param=rangeattack_anim,seq_5247
+param=defend_anim,seq_1871
 
 // 10149
 [green_salamander]
@@ -173613,6 +173635,12 @@ desc=A very slimy and generally disgusting green lizard.
 wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
+// STAND-IN: game files only, no footage (cache 786, the seqs in its stance's own frame group, bas_1277).
+param=stabattack_anim,seq_5247
+param=slashattack_anim,seq_5247
+param=crushattack_anim,seq_5247
+param=rangeattack_anim,seq_5247
+param=defend_anim,seq_1871
 
 // 10150
 [noose_wand]
@@ -201105,10 +201133,13 @@ param=strengthbonus,75
 param=prayerbonus,2
 param=attackrate,4
 // Its stance (bas_1581) is seqs 12010-12016; 12005, 12006 and 12009 beside them are its swings and 12008 its block.
-// STAND-IN: which swing is which, taken in the order of its buttons (Lunge, Swipe, Pound), and the sounds of the other spears.
+// Lunge and Block: seq_12006, https://www.youtube.com/watch?v=vp2j8L7Gjc8&t=97s and &t=65s (2011-07-17).
+// Swipe: seq_12005, derived: 12005 has the frames of 380 and 12006 those of 381, and
+// https://www.youtube.com/watch?v=hda6IBBEXYA shows 380 for Swipe on the corrupt dragon spear.
+// STAND-IN: Pound (seq_12009), the block (seq_12008) and the sounds, those of the other spears.
 category=weapon_spear
-param=stabattack_anim,seq_12005
-param=slashattack_anim,seq_12006
+param=stabattack_anim,seq_12006
+param=slashattack_anim,seq_12005
 param=crushattack_anim,seq_12009
 param=defend_anim,seq_12008
 param=stab_sound,staff_stab
@@ -268427,9 +268458,10 @@ param=rangebonus,6
 param=levelrequire,1
 param=attackrange,7
 param=rangeattack_anim,seq_14867
-param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=proj_travel,spotanim_2834
+// STAND-IN: game files only, no footage (cache 786, the block in the sling stance's own frame group, bas_1899).
+param=defend_anim,seq_14866
 
 // 15598
 [lumbcat_staff]
@@ -349353,9 +349385,10 @@ param=rangebonus,6
 param=levelrequire,1
 param=attackrange,4
 param=rangeattack_anim,seq_14867
-param=defend_anim,human_unarmedblock
 param=damagetype,^ranged_style
 param=proj_travel,spotanim_2834
+// STAND-IN: game files only, no footage (cache 786, the block in the sling stance's own frame group, bas_1899).
+param=defend_anim,seq_14866
 
 // 19831
 [cert_sling]
@@ -365296,14 +365329,13 @@ param=param_686,14
 param=param_1397,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
-// STAND-IN: the Castle Wars banner's swings, whose combat buttons (param_686 14) it has; no 2011 source found for its own.
 // No category: it is a tool or a toy, and a weapon's category is what the monks of Entrana turn away.
-param=stabattack_anim,seq_1428
-param=slashattack_anim,seq_1428
-param=crushattack_anim,seq_1428
-param=defend_anim,seq_1429
-param=stab_sound,staff_stab
-param=crush_sound,staff_hit
+// STAND-IN: game files only, no footage (cache 786, the seqs in its stance's own frame group, bas_2005).
+// seq_8170 plays its own sound, so it has no swing sounds here.
+param=stabattack_anim,seq_8170
+param=slashattack_anim,seq_8170
+param=crushattack_anim,seq_8170
+param=defend_anim,seq_8177
 
 // 20710
 [clan_rcw_badge]
