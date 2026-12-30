@@ -194,7 +194,7 @@ if ($damage < 0) {
 
 // needs to be a queue. $hit is a combat hit with its 2011 hitmark (hitmark.rs2).
 [queue,pvp_damage](int $hit)
-def_int $damage = ~hit_damage($hit);
+def_int $damage = ~staff_of_light_soften(~hit_damage($hit), ~hit_mark($hit));
 if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & .finduid(%pk_predator1) = true & $damage > 0 & %life_points > 0) {
     // https://oldschool.runescape.wiki/w/Update:Clue_Scroll_Step_Counter
     // - "Recoil damage will now always target the entity that caused the initial damage, rather than the most recent entity to deal damage."

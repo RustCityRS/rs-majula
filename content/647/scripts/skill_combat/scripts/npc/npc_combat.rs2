@@ -382,7 +382,7 @@ error("style of <tostring($style)> not defined in switch for npc_combat_defenceb
 // $hit is a damage, or a combat hit with its 2011 hitmark (hitmark.rs2).
 [queue,combat_damage_player](int $hit)
 def_int $life_points = %life_points;
-def_int $damage = ~hit_damage($hit);
+def_int $damage = ~staff_of_light_soften(~hit_damage($hit), ~hit_mark($hit));
 ~npc_ring_of_recoil($damage);
 ~damage_self_hitmark($damage, ~hit_mark($hit));
 // The Blood Pact's "Your health is low!" (quest_bloodpact/scripts/bloodpact_cultists.rs2).

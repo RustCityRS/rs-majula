@@ -1,0 +1,40 @@
+// The staff of light's special, Power of Light (2011 wiki, "Staff of light" rev 555136,
+// 2011-05-15): "a shield of light which will reduce all melee damage by 50% for one
+// minute", for the whole bar (also "Special attacks" rev 554576, 2011-05-01), and it "will
+// run out if the staff of light is unequipped before the minute is up".
+// The raise and its graphic: https://www.youtube.com/watch?v=2Phk1uWaxt4&t=80s (2010-11-18)
+// and https://www.youtube.com/watch?v=a6-wL2Iv87M&t=209s (2011-05-06). Cache 786: seq_12804,
+// and spotanim_2319 (ring at the feet, shell of light, lightning at the feet, shell after
+// seq_12805's first delay of 33, as the first video shows 0.7s in).
+// Our reading: it goes off on the click, with no target, as Excalibur's does.
+// Left out as unproven: its sound, its chat messages (the wiki names a wear-off message in a
+// picture our mirror does not have) and any graphic on a softened hit.
+// Not scripted here: Verac the Defiled's chance to hit through it (no Verac set effect yet).
+[proc,staff_of_light_special]
+if (~duel_arena_spec_check = false) {
+    return;
+}
+if (~sa_enough_energy = false) {
+    return;
+}
+if (p_finduid(uid) = true) {
+    ~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+    anim(seq_12804, 0);
+    spotanim_pl(spotanim_2319, 0, 0);
+    // One minute is 100 ticks.
+    softtimer(staff_of_light_special, 100);
+}
+
+[softtimer,staff_of_light_special]
+clearsofttimer(staff_of_light_special);
+
+// A hit as the shield of light lets it through: half of a melee one, rounded down (the
+// wiki gives no rounding).
+[proc,staff_of_light_soften](int $damage, int $hitmark)(int)
+if (getsofttimer(staff_of_light_special) = -1 | inv_getobj(worn, ^wearpos_rhand) ! staff_of_light) {
+    return($damage);
+}
+if ($hitmark ! ^hitmark_melee & $hitmark ! add(^hitmark_melee, ^hitmark_crit)) {
+    return($damage);
+}
+return(divide($damage, 2));
