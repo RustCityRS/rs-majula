@@ -144,7 +144,15 @@ if ($elapsed <= 0) {
 def_int $tens = calc($cycle / 2 - %farming_growth_cycle / 2);
 // White lilies grow a stage each twenty minutes.
 def_int $twenties = calc($cycle / 4 - %farming_growth_cycle / 4);
+// Trees grow a stage each forty minutes (2011 wiki, Seed).
+def_int $forties = calc($cycle / 8 - %farming_growth_cycle / 8);
 %farming_growth_cycle = $cycle;
+~farming_seedlings;
+%farming_tree_varbit_1 = ~farming_tree_advance(%farming_tree_varbit_1, $elapsed, $forties, 0);
+%farming_tree_varbit_2 = ~farming_tree_advance(%farming_tree_varbit_2, $elapsed, $forties, 1);
+%farming_tree_varbit_3 = ~farming_tree_advance(%farming_tree_varbit_3, $elapsed, $forties, 2);
+%farming_tree_varbit_4 = ~farming_tree_advance(%farming_tree_varbit_4, $elapsed, $forties, 3);
+%farming_tree_varbit_5 = ~farming_tree_advance(%farming_tree_varbit_5, $elapsed, $forties, 4);
 %farming_veg_varbit_1 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_1, $elapsed), $tens, 0);
 %farming_veg_varbit_2 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_2, $elapsed), $tens, 1);
 %farming_veg_varbit_3 = ~farming_veg_advance(~farming_regrow(%farming_veg_varbit_3, $elapsed), $tens, 2);
@@ -186,6 +194,11 @@ switch_loc ($patch) {
     case farming_flower_patch_2 : return(%farming_flower_varbit_2);
     case farming_flower_patch_3 : return(%farming_flower_varbit_3);
     case farming_flower_patch_4 : return(%farming_flower_varbit_4);
+    case farming_tree_patch_1 : return(%farming_tree_varbit_1);
+    case farming_tree_patch_2 : return(%farming_tree_varbit_2);
+    case farming_tree_patch_3 : return(%farming_tree_varbit_3);
+    case farming_tree_patch_4 : return(%farming_tree_varbit_4);
+    case farming_tree_patch_5 : return(%farming_tree_varbit_5);
 }
 return(^farming_weeded);
 
@@ -203,4 +216,9 @@ switch_loc ($patch) {
     case farming_flower_patch_2 : %farming_flower_varbit_2 = $value;
     case farming_flower_patch_3 : %farming_flower_varbit_3 = $value;
     case farming_flower_patch_4 : %farming_flower_varbit_4 = $value;
+    case farming_tree_patch_1 : %farming_tree_varbit_1 = $value;
+    case farming_tree_patch_2 : %farming_tree_varbit_2 = $value;
+    case farming_tree_patch_3 : %farming_tree_varbit_3 = $value;
+    case farming_tree_patch_4 : %farming_tree_varbit_4 = $value;
+    case farming_tree_patch_5 : %farming_tree_varbit_5 = $value;
 }
