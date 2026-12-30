@@ -1361,6 +1361,8 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
             player.stats.xp[stat] = XP_99;
         }
         ready_to_fight(engine, &mut client);
+        // Before the talk: Me strikes as soon as it ends.
+        set_varbit(engine, pid, "life_points", 990);
         dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
         for _ in 0..3 {
             engine.tick();
