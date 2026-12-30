@@ -795,6 +795,7 @@ fn myreque_cutscene_leaves_the_hellhound_and_it_drops_bones_and_rubies() {
         set_level(engine, &client, ATTACK, 99);
         set_level(engine, &client, STRENGTH, 99);
         set_level(engine, &client, DEFENCE, 99);
+        world::ready_to_fight(&mut client);
         squeeze_in(engine, &mut client);
         reach_npc_on(engine, &mut client, "route_veliaf_hurtz", Some(2));
         let mut private = false;

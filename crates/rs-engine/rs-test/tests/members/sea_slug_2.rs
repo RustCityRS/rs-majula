@@ -16,6 +16,7 @@ use rs_ver::TypeId;
 use rs_test::life;
 use rs_test::names::com;
 use rs_test::runner;
+use rs_test::world;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -1373,6 +1374,7 @@ fn killing_the_prince_plays_the_mother_mallum_and_sends_the_player_to_falador() 
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = visitor(engine, "slug2_oniall", ALL_RUNES, true);
+        world::ready_to_fight(&mut client);
         runes_in_pack(engine, &client);
         jump(engine, &mut client, BESIDE_DOORS);
         for slot in 0..5u16 {

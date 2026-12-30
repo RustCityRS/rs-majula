@@ -33,7 +33,8 @@ switch_obj(last_useitem) {
         npc_anim(null, 0);
         npc_setmode(null);
         npc_say("Hissss....");
-        ~sound_area(toad_hiss, 0, npc_coord, 5);
+        // For everyone near, on the second player: the first must stay the one with the bellows.
+        ~.sound_area(toad_hiss, 0, npc_coord, 5);
         p_delay(0);
         mes("The air seems too thin to stay in the toad.");
         mes("Perhaps you need something thicker than air.");

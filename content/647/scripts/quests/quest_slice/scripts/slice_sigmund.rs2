@@ -9,8 +9,8 @@
 if (finduid(%npc_aggressive_player) = false) {
     return;
 }
-~chatnpc_specific("Sigmund", slice_sigmund_showdown, "<p,angry>We meet again, <displayname>! This time your goblin friend cannot help you. You are on your own and have no way to overcome my prayers!");
-~chatnpc_specific("Zanik", slice_zanik_hostage, "<p,shock>Help! Help!");
+// The talk needs protected access, which a hit on him has not: it is the player's own queue.
+queue(slice_sigmund_opening, 0, 0);
 if (%damagetype = ^ranged_style) {
     npc_changetype(slice_sigmund_ranged, 2000);
 } else if (%damagetype = ^magic_style) {
@@ -19,6 +19,10 @@ if (%damagetype = ^ranged_style) {
     npc_changetype(slice_sigmund_melee, 2000);
 }
 gosub(npc_default_retaliate);
+
+[queue,slice_sigmund_opening]
+~chatnpc_specific("Sigmund", slice_sigmund_showdown, "<p,angry>We meet again, <displayname>! This time your goblin friend cannot help you. You are on your own and have no way to overcome my prayers!");
+~chatnpc_specific("Zanik", slice_zanik_hostage, "<p,shock>Help! Help!");
 
 [ai_queue1,slice_sigmund_melee] gosub(npc_default_retaliate);
 [ai_queue1,slice_sigmund_ranged] gosub(npc_default_retaliate);

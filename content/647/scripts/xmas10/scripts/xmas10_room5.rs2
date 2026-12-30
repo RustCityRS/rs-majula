@@ -43,6 +43,10 @@ softtimer(xmas10_room5_watch, 1);
 // once: a cycle of 30 ticks for the whole world, up for 11.
 [softtimer,xmas10_room5_watch]
 if (~xmas10_in_room5 = false) {
+    // The stance needs protected access; while the player is busy the next tick tries again.
+    if (p_finduid(uid) = false) {
+        return;
+    }
     clearsofttimer(xmas10_room5_watch);
     %xmas10_salty_pos = 15;
     ~xmas10_overlay_close;
