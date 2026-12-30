@@ -677,9 +677,10 @@ data=maxhit,180
 data=spotanim_proj,nezik_flamestrike_travel,43,31,51,16,-5,64,10
 // 124 height in osrs? looks very off here though
 data=spotanim_target,nezik_flamestrike,0
-data=sound_success,earthstrike_cast_and_fire
+// Lost City's two sounds: 2330 holds the same sound data as its earth_strike_all. Nothing from 2011 says
+// Nezikchened plays the player's new Earth Strike.
+data=sound_success,earth_strike_all
 data=sound_fail,earth_strike_fail
-data=sound_hit,earthstrike_hit
 data=continue_by_autocast,false
 
 [magic_spell_saradomin_strike_npc]
