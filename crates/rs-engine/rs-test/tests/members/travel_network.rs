@@ -14,6 +14,9 @@ use rs_engine::counters::{self, COUNTERS};
 
 static TURN: Mutex<()> = Mutex::new(());
 
+/// Button, log, how many, flight route, landing tile.
+type Stop = (i32, &'static str, u32, &'static str, (u16, u16));
+
 const FIREMAKING: usize = 11;
 
 const CRAFT_ROUTE: &str = "RRRLLRRERRRRLERRTRLRRTRRLRRRTRRRLRRRRRRRRSRRRRRRERRRTRRRT";
@@ -220,7 +223,7 @@ fn the_balloon_opens_each_stop_and_flies_between_them() {
         choose(engine, &mut c, CRAFT);
         near(engine, &c, 2807, 0, 3355, "no logs");
 
-        let stops: [(i32, &str, u32, &str, (u16, u16)); 4] = [
+        let stops: [Stop; 4] = [
             (CRAFT, "oak_logs", 10, CRAFT_ROUTE, (2926, 3303)),
             (VARR, "willow_logs", 10, VARR_ROUTE, (3297, 3483)),
             (CAST, "yew_logs", 10, CAST_ROUTE, (2461, 3108)),
