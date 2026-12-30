@@ -106,7 +106,12 @@ fn npc(engine: &Engine, name: &str) -> Nid {
         .nid()
 }
 
-fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[&str]) -> Conversation {
+fn talk(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    name: &str,
+    choices: &[&str],
+) -> Conversation {
     let nid = npc(engine, name);
     world::meet(engine, client.pid, nid);
     settle(engine, client, 2);
@@ -118,7 +123,12 @@ fn talk(engine: &mut Engine, client: &mut HarnessClient, name: &str, choices: &[
 
 fn says(t: &Conversation, lines: &[&str]) {
     for line in lines {
-        assert!(t.said(line), "{line:?}; {:?} (chat {:?})", t.texts, t.messages);
+        assert!(
+            t.said(line),
+            "{line:?}; {:?} (chat {:?})",
+            t.texts,
+            t.messages
+        );
     }
 }
 
@@ -131,7 +141,12 @@ fn bank_open(engine: &Engine, client: &HarnessClient) -> bool {
 
 /// Uses a booth from the customers' side.
 fn booth(engine: &mut Engine, client: &mut HarnessClient, op: u8) -> bool {
-    let loc = *engine.cache.locs.debugnames.get("afr_bankbooth").expect("loc");
+    let loc = *engine
+        .cache
+        .locs
+        .debugnames
+        .get("afr_bankbooth")
+        .expect("loc");
     engine.harness_telejump(client.pid, BOOTH.0 + 1, 0, BOOTH.1);
     settle(engine, client, 2);
     client.op_loc(op, BOOTH.0, BOOTH.1, loc);
@@ -248,7 +263,12 @@ fn a_first_resort_starts_with_chief_tess_and_balnea_opens_the_bank() {
         let again = talk(engine, &mut client, "afr_ogress_chief", &[]);
         says(&again, &["Hello, again, human. What you want now?"]);
 
-        let balnea = talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        let balnea = talk(
+            engine,
+            &mut client,
+            "afr_balnea_final_graphics",
+            BALNEA_CHOICES,
+        );
         says(
             &balnea,
             &[
@@ -264,7 +284,10 @@ fn a_first_resort_starts_with_chief_tess_and_balnea_opens_the_bank() {
             ],
         );
         assert_eq!(stage(engine, &client), AGREED);
-        assert!(struck(&journal(engine, &mut client), "speaking to Chief Tess"));
+        assert!(struck(
+            &journal(engine, &mut client),
+            "speaking to Chief Tess"
+        ));
         for op in [1, 2] {
             let mut client = login(engine, "afr_booth", true);
             set_var(engine, &client, "afr_base", AGREED);
@@ -285,12 +308,22 @@ fn a_first_resort_keeps_the_bank_shut_until_balnea_is_helped() {
         let mut client = login(engine, "afr_noreq", false);
         talk(engine, &mut client, "afr_ogress_chief", TESS_CHOICES);
         assert_eq!(stage(engine, &client), 0);
-        talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        talk(
+            engine,
+            &mut client,
+            "afr_balnea_final_graphics",
+            BALNEA_CHOICES,
+        );
         assert_eq!(stage(engine, &client), 0);
 
         // Nor from Balnea before Chief Tess.
         let mut client = login(engine, "afr_notess", true);
-        talk(engine, &mut client, "afr_balnea_final_graphics", BALNEA_CHOICES);
+        talk(
+            engine,
+            &mut client,
+            "afr_balnea_final_graphics",
+            BALNEA_CHOICES,
+        );
         assert_eq!(stage(engine, &client), 0);
 
         for op in [1, 2] {
