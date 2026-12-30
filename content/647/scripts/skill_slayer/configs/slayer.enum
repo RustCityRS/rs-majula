@@ -689,6 +689,7 @@ val=harmless_island_cave_horror_guard,80
 inputtype=npc
 outputtype=int
 default=0
+// UNPROVEN: no experience line on the page: lumbcat_wraith_spider has no row
 val=harmless_island_monkey,60
 val=mm_monkey_archer,500
 val=mm_padulah,1300
@@ -1112,8 +1113,10 @@ val=shadeshadow_level1,380
 val=shade_level1,380
 val=shadeshadow_level2,560
 val=shade_level2,560
+// STAND-IN: life points and experience conflict; see the sources table
 val=shadeshadow_level3,760
 val=shade_level3,760
+// end of stand-in rows
 val=shadeshadow_level4,900
 val=shade_level4,900
 val=shadeshadow_level5,1100
@@ -1237,20 +1240,25 @@ val=troll_general,1505
 val=troll_general2,1505
 val=troll_general3,1505
 val=myq4_hand_zombie,1000
+// STAND-IN: two page numbers for three levels; read by order
 val=cyclops_6269,1000
 val=cyclops_6270,1000
+// STAND-IN: page gives level 10 only; a tenth of the life points
 val=fai_dwarf_worker_08,100
 val=fai_falador_dwarf_normal1,180
 val=fai_falador_dwarf_normal2,180
 val=fai_dwarf_worker_03,180
 val=fai_dwarf_worker_06,180
+// STAND-IN: page numbers do not match its levels; read by order
 val=sos_death_ghost2,750
 val=sos_death_ghost,750
 val=sos_death_ghost_b,750
 val=sos_death_ghost_c,750
 val=sos_death_ghost_d,750
+// STAND-IN: page "Unknown"; a tenth of our life points (also a stand-in)
 val=sword_skeleton_3,760
 val=sword_skeleton_3b,760
+// STAND-IN: page number not given for this level; a tenth of the life points
 val=sos_war_goblin_green_soldier_1,120
 val=godwars_goblin2,120
 val=godwars_goblin3,120
@@ -1259,7 +1267,9 @@ val=sos_war_goblin_armed2,170
 val=sos_war_goblin_green_soldier_2,170
 val=godwars_goblin1,170
 val=sos_war_goblin_helmet2,170
+// STAND-IN: two page numbers for five levels; read by order
 val=hobgoblin_6275,510
+// STAND-IN: page "Not assigned"; Lost City value x 1.075
 val=trollromance_icetroll_melee3,1075
 val=trollromance_icetroll_melee5,1290
 val=trollromance_icetroll_melee6,860
@@ -1274,22 +1284,32 @@ val=trollromance_icetroll_melee2,860
 val=trollrescue_icetroll_melee2,860
 val=trollromance_icetroll_melee1,860
 val=trollrescue_icetroll_melee1,860
+// STAND-IN: one page number, surely of the low levels; nothing better found
 val=mah4_icefiend,150
+// STAND-IN: page number is for level 44; a tenth of the life points
 val=roots_spider_01,250
 val=roots_spider_02,250
-val=death_troll_guard2,1260
+// end of stand-in rows
+val=death_troll_guard2,1200
+// STAND-IN: page "Varies"; a tenth of our life points (also a stand-in)
 val=lotr_skeleton_miner1,400
 val=skeleton_6764,770
 val=skeleton_6765,850
 val=skeleton_6767,910
 val=skeleton_6766,950
 val=skeleton_6768,1100
+// STAND-IN: no experience on the page; a tenth of the life points
 val=roots_bird_toucan,500
 val=trade_floor_guard,700
+// STAND-IN: no experience on the page; a tenth of our life points (the page's cannot be at level 1)
 val=ahoy_undead_chicken,30
+// STAND-IN: no experience on the page; a tenth of the life points
 val=vulture,100
+// STAND-IN: no page number for this level; a tenth of our life points (also a stand-in)
 val=templetrek_zombie,250
+// STAND-IN: page "..."; a tenth of the life points
 val=lotr_zombie1_lvl_53,400
+// STAND-IN: no page number for this level; a tenth of our life points (also a stand-in)
 val=lotr_zombie2_lvl_53,380
 val=lotr_zombie3_lvl_53,430
 val=lotr_zombie1_lvl_44,470
@@ -1310,6 +1330,7 @@ val=lotr_zombie2_lvl_24,900
 val=lotr_zombie3_lvl_24,1000
 val=lotr_zombie1_lvl_18,1000
 val=lotr_zombie2_lvl_18,1000
+// STAND-IN: page "N/A"; a tenth of the life points
 val=deal_zombie_pirates_1,520
 val=deal_zombie_pirates_2,520
 val=deal_zombie_pirates_3,520
@@ -1347,12 +1368,14 @@ val=brain_zombie_pirate_24,520
 val=brain_zombie_pirate_underwater_24,520
 val=brain_zombie_pirate_underwater_25,520
 val=brain_zombie_pirate_26,520
+// STAND-IN: page "Not Assigned"; a tenth of the life points
 val=deal_pirate_a,500
 val=deal_pirate_b,500
 val=deal_pirate_c,500
 val=deal_pirate_d,500
 val=deal_pirate_e,500
 val=deal_pirate_f,500
+// UNPROVEN: one page number for levels 40, 50 and 60 does not fit their life points
 val=olaf2_undead_viking_lvl40,500
 val=olaf2_undead_viking_lvl40_b,500
 val=olaf2_undead_viking_lvl40_c,500
