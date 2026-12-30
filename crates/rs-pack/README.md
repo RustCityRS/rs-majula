@@ -106,7 +106,8 @@ PNG previews or `manifest.json` files in `content/647`.
 
 | Folder | Editable source |
 |---|---|
-| `animations`, `skeletons`, `models`, `vorbis` | `.anim`, `.base`, `.ob2` and `.vorbis` groups: the cache's raw bytes, decompressed |
+| `animations`, `skeletons`, `vorbis` | Raw decompressed groups in `.anim`, `.base` and `.vorbis` files |
+| `models` | One raw decompressed group per `.ob2` or `.ob3` file |
 | `interfaces` | `.if3` components by position, named asset references and hooks written as script calls (`onop=closebutton_click`, `onmouseover=graphic_swapper(event_com, "name,1")`) |
 | `maps` | `.jm2` terrain, named loc placements and server spawns, using the existing map text layout |
 | `sprites`, `loading_sprites`, `loading_sprites_raw` | Indexed `.tga` sheets with `.sprite` frame metadata; `.alpha.tga` masks where needed; original JPEGs |
@@ -120,6 +121,10 @@ PNG previews or `manifest.json` files in `content/647`.
 | `worldmap` | `.fm` area palettes; `.fms` map squares with coordinates and named floors/locs |
 | `shaders` | Direct3D `.shader` assembly and constant tables; original OpenGL `.arb`/`.glsl` source |
 | `dlls` | Original native libraries under their platform and library names |
+
+For JS5 revisions, unpack writes `.ob3` when the decompressed model ends in `FF FF` and
+`.ob2` otherwise. Pack checks the extension against those bytes and keeps the group ID
+and data unchanged. Both formats can occur in the same revision.
 
 Billboards, particles, quickchat and world map details are configs like the rest, in
 `scripts/configs/_unpack` (`all.billboard`, `all.particleemitter`, `all.particleeffector`,

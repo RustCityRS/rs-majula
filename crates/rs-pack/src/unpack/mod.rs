@@ -895,7 +895,7 @@ fn unpack_assets(
         archive::CUTSCENES,
     ] {
         let format = archive::archive_format(aid).unwrap();
-        let extension = raw_extension(aid).unwrap();
+        let extension = raw_extension(aid).unwrap_or_default();
         step(results, format.content_dir, || {
             let mut store = Js5LocalCache::open(cache_dir)?;
             binary_assets::unpack_raw(&mut store, aid, output_dir, pack_dir, extension)
