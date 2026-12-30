@@ -5,6 +5,31 @@
 // rs-majula-refs spell-visuals/compare7/FINAL.md section 1. OSRS calls 457-464 dairy_churn_*; 647 does not use that.
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
 // tier by model size (each family is one mesh growing with the id), not yet matched to footage. 289's ids 90-166 are gone or reused in 786.
+// Wind Rush (wiki "Wind Rush", revid 561562, 2011-04-17: level 1, 2 air runes, 2.7 xp, max hit 10, a missile
+// that "looks like a smaller version of Wind Strike"). Graphics, matched by cache 786: projectile 2835 (model
+// 61042, about 0.4 the size of Wind Strike's 458) and impact 2836 (near copy of 463); cast 457 is the only air
+// cast graphic; the player's seq 14222 (arm overhead, mnW-_66CABo @298, 2011-05-20) is the least certain.
+// Stand-ins from Wind Strike, nothing showing Wind Rush's own: the sounds, the graphics' heights and the
+// projectile's flight numbers.
+[magic_spell_wind_rush]
+table=magic_spell_table
+data=spell,^wind_rush
+data=spellcom,magic:sb49
+data=name,Wind Rush
+data=members,false
+data=levelrequired,1
+data=runesrequired,airrune,2,null,null,null,null
+data=experience,27
+data=maxhit,10
+data=anim,human_castwind_2010
+data=staffanim,human_castwind_2010
+data=spotanim_origin,wind_casting_2010
+data=spotanim_proj,windrush_travel_2010,43,31,51,16,-5,64,10
+data=spotanim_target,windrush_impact_2010,124
+data=sound_success,wind_strike_all
+data=sound_fail,wind_strike_fail
+data=continue_by_autocast,true
+
 [magic_spell_wind_strike]
 table=magic_spell_table
 data=spell,^wind_strike
