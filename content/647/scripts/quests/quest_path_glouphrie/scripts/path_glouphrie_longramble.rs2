@@ -1,0 +1,76 @@
+// The Path of Glouphrie: the grapple across the gorge and Longramble the explorer.
+// Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
+
+// STAND-IN: what the player is told without the levels or the gear; the landing tiles.
+[oploc1,pog_grapple_tree] @pog_grapple;
+[oploc1,pog_grapple_tree_base] @pog_grapple;
+
+[label,pog_grapple]
+if (stat(agility) < 45 | stat(ranged) < 47) {
+    mes("You need level 45 Agility and level 47 Ranged to grapple across.");
+    return;
+}
+def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+if ($weapon = null) {
+    mes("You need a crossbow and a mithril grapple to get across.");
+    return;
+}
+if (oc_category($weapon) ! weapon_crossbow | inv_getobj(worn, ^wearpos_quiver) ! xbows_grapple_tip_bolt_mithril_rope) {
+    mes("You need a crossbow and a mithril grapple to get across.");
+    return;
+}
+p_delay(1);
+// The rope spans z 5 to 13 of the square.
+if (coordz(coord) > coordz(0_36_48_29_9)) {
+    p_telejump(0_36_48_29_4);
+} else {
+    p_telejump(0_36_48_29_14);
+}
+
+[opnpc1,pog_gnome_longramble]
+if (%pog_main ! ^pog_gianne_told | inv_total(inv, tangled_toads_legs) = 0) {
+    return;
+}
+inv_del(inv, tangled_toads_legs, 1);
+%pog_longramble_delivery = 1;
+~mesbox("You hand over your tangled toads' legs to a very grateful-looking explorer. He stuffs it straight into his mouth.");
+~chatnpc("<p,neutral>Chew...crunch...munch...");
+~chatplayer("<p,neutral>You're welcome. Mr Longramble, I presume?");
+~mesbox("Longramble opens his mouth and says,");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,neutral>Hello. Let me introduce myself. I'm <displayname> and I've been looking for you. You're a hard gnome to find.");
+~chatnpc("<p,neutral>...");
+~mesbox("Longramble looks as if he's having problems speaking. His mouth opens but nothing comes out.");
+~chatplayer("<p,neutral>Oh no, wait a second, you're not one of those gnomes like Hazelmere that only speaks in Ancient Gnomish, are you? Am I going to have to get my dictionary? You're not going to do that mindmeld thing that Hazelmere does, are you? That made me kind of dizzy.");
+~chatnpc("<p,neutral>N-n-n-no.");
+~chatplayer("<p,neutral>No?");
+~mesbox("Longramble slaps himself in the face.");
+~chatnpc("<p,neutral>No. I understand you and can speak perfectly well, old chap. It has just been a while. I've been travelling for what seems like years, marching through every type of barren terrain, crossing ravines, avoiding goblins, surviving on the local flora and fauna. All this time with no one but myself. I haven't said a word for months. It takes a while to wake the voice sprites up. They've been sleeping.");
+~chatplayer("<p,neutral>They seem to be well and truly awake now. You must get pretty lonely.");
+~chatnpc("<p,neutral>Lonely? No, I like my own company.");
+~chatplayer("<p,neutral>So what are you doing out here, anyway?");
+~chatnpc("<p,neutral>I'm looking for the edge of the world. It is my life's ambition to find it and be the first gnome to stare over its edge.");
+~chatplayer("<p,neutral>Are you sure there is an edge? I heard it goes on forever.");
+~chatnpc("<p,neutral>Everything has an edge and eventually I'll find it. I'll keep heading westwards until I get there.");
+~chatplayer("<p,neutral>If the world is spherical, though, you'll never find the edge.");
+~chatnpc("<p,neutral>Spherical? Don't be silly! The world is clearly flat. If it was ball-shaped, we'd all roll off the side. Silly human.");
+~chatplayer("<p,neutral>Maybe the world is round, just very big so we don't notice the curve and there's some magical force that makes us stick to the ground.");
+~chatnpc("<p,neutral>Well, now you're just making fun of me. I don't think you realise the gravity of the situation.");
+~chatplayer("<p,neutral>Well, I'm clearly not going to persuade you now; though, talking about places that might not exist - I thought you were looking for the lost city of Arposandra.");
+~chatnpc("<p,neutral>Well, that is true, but I'm only doing that as a detour from my journey to the edge of the world. I figured it would be on the way.");
+~chatplayer("<p,neutral>And you think Arposandra is around here somewhere?");
+~chatnpc("<p,neutral>I believe so. Gnomes that I have talked to have suggested that Glouphrie headed west into the mountains; however, since Glouphrie was a master of illusion, I suspect the city itself will be a hard place to find. I have found a waste outlet. I believe it may be coming from the city of Arposandra.");
+~chatplayer("<p,neutral>What makes you think that?");
+~chatnpc("<p,neutral>Well, have a look. There is a huge swamp if nasty goo out west, and if you have a look you'll see a large outlet. That outlet seems to be filling the swamp. The only creatures that I am aware of in the area are elves - and elves don't do that sort of thing.");
+~chatplayer("<p,neutral>That's pretty tenuous.");
+~chatnpc("<p,neutral>Well, indeed, but there is one other thing. The outlet appears to be patrolled by a creature that suggests gnomish involvement. Giant tortoises!");
+~chatplayer("<p,neutral>Ah!");
+~chatnpc("<p,neutral>I am unaware of any other civilisation that uses the tortoise. There seems to be something wrong with it, though. It seems...unwell.");
+~chatplayer("<p,neutral>In what way?");
+~chatnpc("<p,neutral>It appears to have large tentacles growing form underneath its shell.");
+~chatplayer("<p,neutral>Tentacles? That's more than 'unwell' that's...warped!");
+~chatnpc("<p,neutral>Well, whatever you call it, it's not normal; maybe its illness was caused by Glouphrie's magic.");
+~chatplayer("<p,neutral>Though, if it is Glouphrie's doing, surely it should be an illusion of a tortoise.");
+~chatnpc("<p,neutral>Well, if it is, it's a pretty solid illusion. I have the scars to prove it. Anyway, the way is blocked as well, buy some nasty-looking roots. So, even if you could sneak round the tortoise, you'd have to find a way past them too.");
+~chatplayer("<p,neutral>Hmm, I'd better have a look myself. Leave it to me - I'll find a way. It's my job.");
+%pog_main = ^pog_longramble;

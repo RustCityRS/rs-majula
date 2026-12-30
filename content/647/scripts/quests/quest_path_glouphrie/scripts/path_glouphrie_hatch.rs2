@@ -1,0 +1,46 @@
+// The Path of Glouphrie: the hatch, the killing room and Hazelmere's rescue.
+// Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
+
+// STAND-IN: the cutscene is its lines in the final room, without its camera, tar, gas or projectiles,
+// and it ends in Hazelmere's house.
+[oploc1,pog_hatch_open_door] @pog_hatch;
+[oploc1,pog_hatch_closed_door] @pog_hatch;
+
+[label,pog_hatch]
+if (%pog_main ! ^pog_birds_dead) {
+    return;
+}
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>*Sigh* So, how did you get this ropey old job then, Seventytwo?");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>I think it's a punishment, Twentyone.");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>What for?");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>I fell asleep while guarding 'upstairs'.");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>You fell asleep? I thought the Gnome Masters made it impossible for us to fall asleep.");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>I dunno, maybe I'm defective. I blame the Masters myself. Anyway, I got the choice, either take this job or go 'outside'.");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>Still, at least you got to guard upstairs! Something happens up there at least once a year. I've been down here since I was de-podded. Nothing happens down here.");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>You'd have thought the Masters would make it impossible for us to get bored as well.");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>You'd think so, but they always seem to be making a mess of the pods - you've seen how many failures get dumped 'outside'.");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>True. Wait! Did you hear something?");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>Calm down, nothing ever-");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>There's someone there! Squawk! What do we do?");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>Press the red button! Quickly!");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>They told us to never press the red button!");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>Unless it's an emergency! Press the red button. Now!");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>Squawk! Don't panic!");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>I'm not panicking, you're panicking! Press the red button.");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>You do it!");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>I'm not allowed to! You have to do it!");
+~chatnpc_specific("Guard no. 72", pog_engineered_terror_bird_guard_2, "<p,neutral>Don't panic! Don't panic!");
+~chatnpc_specific("Guard no. 21", pog_engineered_terror_bird_guard_1, "<p,neutral>Squawk!");
+~chatplayer("<p,neutral>I have a bad feeling about that red button. What is this room, anyway? What? That's tar coming in through the grill! I'd better get out of here. Right, that's the way. I'm going to have to cross the tar. I'm stuck, I can't move! How am I going to get out of here? Let me think. There seems to be some charm that will stop me teleporting out of here. Uh-oh, gas as well. This is getting better and better. *Cough* *Cough* I can't move, I can't teleport, and I'm choking to death. I need a plan. What else could possibly go wrong? Sticky tar, gas and now projectiles. I think I understand what this room is for now. It's a killing room. Think! Think! There has to be a way out of this. *Cough* This gas is making me dizzy. I can't think straight. I'm feeling...rather...faint. Cough! This is it. This is the end. I need help. Heeelp! Someone, help me! I'm dying...");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>What on earth are you doing, stupid human?");
+~chatplayer("<p,neutral>Are you the Grim Reaper? You remind me a lot of a gnome I knew when I was alive.");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>You're not dead yet, fool! Snap out of it!");
+~chatplayer("<p,neutral>Hazelmere? Wha...?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Pull yourself together! We haven't got much time. I was saving this for a special occasion. I suppose saving your hide counts.");
+~chatplayer("<p,neutral>Wow, that's some trick!");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Megal! Argento's last gift to me has died. I have but one. *Sigh* Well I have made my choice. So be it.");
+~chatplayer("<p,neutral>What did you say?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Never mind that, I'll explain later. We need to get out of here.");
+%pog_main = ^pog_rescued;
+~send_quest_progress(^questlist_pog, %pog_main, ^pog_complete);
+p_telejump(^pog_hazelmere_house);

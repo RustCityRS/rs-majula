@@ -1,0 +1,13 @@
+// The Path of Glouphrie: the evil watcher beside King Bolren, one life point (wiki walkthrough, mirror
+// revid 557387). The map spawns `pog_watcher` and shows its attackable child, so the death is here.
+
+[ai_queue3,pog_watcher]
+// The killer, found before the death pauses the script.
+def_boolean $killer = npc_findhero;
+~npc_default_death;
+if ($killer = ^true) {
+    if (p_finduid(uid) = true & %pog_main = ^pog_device_fixed) {
+        %pog_main = ^pog_watcher_dead;
+        %pog_watcher_multivar = 0;
+    }
+}

@@ -39,5 +39,42 @@ if (%pog_main = ^pog_gianne) {
     ~quest_journal("The Path of Glouphrie", $x);
     return;
 }
+$x = append($x, "@str@I asked Gianne jnr. about Longramble.|");
+if (%pog_main = ^pog_gianne_told) {
+    $x = append($x, "@dbl@I should take @dre@tangled toads' legs@dbl@ to @dre@Longramble@dbl@, across the gorge with a mithril grapple.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I learnt where Longramble the explorer is.|");
+if (%pog_main = ^pog_longramble) {
+    $x = append($x, "@dbl@I should look around the @dre@waste outlet@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I found Longramble, who told me of a warped tortoise and a waste outlet.|");
+if (%pog_main = ^pog_tree_asked) {
+    $x = append($x, "@dbl@I should use the @dre@crystal chime@dbl@ on the @dre@spirit tree@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@Hazelmere says something pure could cleanse the spirit tree.|");
+if (%pog_main = ^pog_tree_healed) {
+    $x = append($x, "@dbl@I should seek the source of the corruption in the @dre@caves@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I cleansed the spirit tree and its roots moved.|");
+if (%pog_main = ^pog_birds_dead) {
+    $x = append($x, "@dbl@I should peek through the @dre@hatch door@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@I defeated the warped terrorbirds.|");
+if (%pog_main = ^pog_rescued) {
+    $x = append($x, "@dbl@I should speak to @dre@Hazelmere@dbl@.");
+    ~quest_journal("The Path of Glouphrie", $x);
+    return;
+}
+$x = append($x, "@str@Hazelmere saved me from the killing room.|");
 $x = append($x, "@red@QUEST COMPLETE!");
 ~quest_journal("The Path of Glouphrie", $x);
