@@ -66,6 +66,10 @@ if (%tutorial = 0) {
 if (~rfd_underwater_zone(coord) = true) {
     ~update_bas;
 }
+// Rohak was once set to a third multinpc state that the cache does not have, which hid him.
+if (%hundred_dwarf_multi_dad = 2) {
+    %hundred_dwarf_multi_dad = 1;
+}
 // Logged out in the talk on Murphy's boat: back to port.
 if (coord = 1_41_49_46_31) { p_telejump(0_41_49_45_26); }
 // A familiar kept over the logout comes back, and the special move bar fills

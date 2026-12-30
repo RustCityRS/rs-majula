@@ -4,8 +4,8 @@
 // Dialogue: the RuneScape Wiki's "Transcript:Recipe for Disaster: Freeing the Mountain Dwarf"
 // (earliest revision 2015-04-12, id 13306084; later than 2011, so the wording is not checked
 // against a 2011 recording). Stages, requirements and rewards: the wiki's quest page,
-// oldid 4349550 (2011-06-02). The dining-room hub, the Fortuneteller's entry talk and the
-// instance the dwarf stands in are the main quest's and are not built here.
+// oldid 4349550 (2011-06-02). The dining-room hub is rfd_hub.rs2; the Fortuneteller's entry talk
+// is the main quest's and is not built here.
 
 // ---------------------------------------------------------------------------------------------
 // The Fortuneteller's inspect of the dwarf in the banquet hall (transcript: "Inspecting the
@@ -167,7 +167,8 @@ switch_obj (last_useitem) {
 
 // ---------------------------------------------------------------------------------------------
 // The old dwarf in the tunnel under White Wolf Mountain: "An old Dwarf" until met, then Rohak,
-// and Rohak drunk (hundred_dwarf_multi_dad 0, 1, 2).
+// (hundred_dwarf_multi_dad 0, 1). The cache's multinpc has no third child, so he stays Rohak
+// while drunk; the drunk lines take the drunk dwarf's head (hundred_dwarf_dad_drunk).
 // ---------------------------------------------------------------------------------------------
 // The map spawns the multinpc npc_3401 (all.npc: multinpc 0 an_old_dwarf, 1 hundred_dwarf_dad_rohak).
 [opnpc1,npc_3401] @rfd_dwarf_talk;
@@ -178,11 +179,6 @@ switch_obj (last_useitem) {
 if (%hundred_dwarf_quest < ^rfd_sub1_started | %hundred_dwarf_quest >= ^rfd_sub1_complete) {
     ~displaymessage(^dm_default);
     return;
-}
-// Drunk until he is spoken to again: the transcript's "Talking to Rohak further" has him
-// sober ("That wasn't a dream?"). No source found for a timer, so it is the next talk.
-if (%hundred_dwarf_multi_dad = 2) {
-    %hundred_dwarf_multi_dad = 1;
 }
 if (%hundred_dwarf_multi_dad = 0) {
     ~chatplayer("<p,shock>...son...time bubble...culinaromancer...freeze...rockcakes!");
@@ -248,7 +244,6 @@ if ($ales = 1) {
     ~chatplayer("<p,happy>I'm sure another pint will go down nicely.");
     ~chatnpc("<p,happy>Don't mind if I do!");
     ~mesbox("Several beers later...");
-    %hundred_dwarf_multi_dad = 2;
     %hundred_dwarf_drunk = 0;
     mes("Rohak the dwarf looks very drunk.");
     ~chatnpc_specific("Rohak", hundred_dwarf_dad_drunk, "<p,drunk>Ahhh, yer me besht mate... mate.");
@@ -390,7 +385,11 @@ say("Ow! Ow! That's hot!");
 say("Ow! I almost broke a tooth!");
 
 // The icefiend's dying breath cools a hot cake the killer carries.
-[ai_queue3,icefiend]
+// The map spawns the underground icefiends as icefiend and Ice Mountain's as icemt_icefiend_multi.
+[ai_queue3,icefiend] @rfd_icefiend_death;
+[ai_queue3,icemt_icefiend_multi] @rfd_icefiend_death;
+
+[label,rfd_icefiend_death]
 ~npc_default_death;
 if (npc_findhero = ^true & inv_total(inv, hundred_dwarf_hot_rockcake) > 0) {
     inv_del(inv, hundred_dwarf_hot_rockcake, inv_total(inv, hundred_dwarf_hot_rockcake));

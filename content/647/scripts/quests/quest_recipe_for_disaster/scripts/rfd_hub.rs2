@@ -1,0 +1,38 @@
+// Recipe for Disaster: the dining room of the frozen council (mapsquare 29_83), reached through
+// Lumbridge Castle's dining room doors once Another Cook's Quest is done. 2011 wiki "Recipe for
+// Disaster" (rev 549470, 2011-05-21): "Enter the doors to the dining room to observe the feast",
+// and afterwards the player enters and leaves at will. The cutscene of the first visit has no
+// 2011 transcript, so it is not shown; the first entry only moves %hundred_main_quest_var on.
+// The room, its doors and barriers are the cache map's. STAND-IN: the tile the player arrives on
+// and the tiles the exits lead to.
+
+// True while the doors lead to the council, not to the castle's own dining room: from the end of
+// Another Cook's Quest until the Culinaromancer is beaten.
+[proc,rfd_hub_open]()(boolean)
+if (%hundred_main_quest_var >= ^rfd_sub0_complete & %hundred_main_quest_var < 5) {
+    return(true);
+}
+return(false);
+
+[proc,rfd_in_hub]()(boolean)
+if (calc(coordx(coord) / 64) = 29 & calc(coordz(coord) / 64) = 83) {
+    return(true);
+}
+return(false);
+
+[proc,rfd_hub_enter](coord $arrive)
+if (%hundred_main_quest_var = ^rfd_sub0_complete) {
+    %hundred_main_quest_var = 3;
+}
+p_telejump($arrive);
+
+// The barrier just inside the hall's doors: op1 "Pass-through".
+[oploc1,hundred_portal_door2]
+p_telejump(0_50_50_13_22);
+
+[oploc1,hundred_portal_door3]
+p_telejump(0_50_50_13_21);
+
+// STAND-IN: the third portal, at the far end of the hall, leads to the kitchen's door.
+[oploc1,hundred_portal_door1]
+p_telejump(0_50_50_7_17);

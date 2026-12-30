@@ -1,8 +1,30 @@
+// The kitchen's door to the dining room. STAND-IN: that it leads to the council as the large
+// doors do.
 [oploc1,hundred_lumbridge_door]
+if (~rfd_hub_open = true & coordz(coord) <= coordz(loc_coord)) {
+    ~rfd_hub_enter(0_29_83_10_12);
+    return;
+}
 ~open_and_close_door(loc_36842, ~check_axis_locactive(coord), false);
 
 [oploc1,hundred_lumbridge_doubledoorl]
+if (~rfd_in_hub = true) {
+    p_telejump(0_50_50_13_21);
+    return;
+}
+if (~rfd_hub_open = true & coordx(coord) >= coordx(loc_coord)) {
+    ~rfd_hub_enter(0_29_83_10_11);
+    return;
+}
 ~open_and_close_door_dir(loc_36843, ~check_axis_locactive(coord), calc((loc_angle + 3) % 4), nicedoor_open);
 
 [oploc1,hundred_lumbridge_doubledoorr]
+if (~rfd_in_hub = true) {
+    p_telejump(0_50_50_13_22);
+    return;
+}
+if (~rfd_hub_open = true & coordx(coord) >= coordx(loc_coord)) {
+    ~rfd_hub_enter(0_29_83_10_12);
+    return;
+}
 ~open_and_close_door(loc_36842, ~check_axis_locactive(coord), false);
