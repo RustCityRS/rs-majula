@@ -1,0 +1,510 @@
+// King's Ransom: Anna Sinclair's trial. Lines: RSWiki Transcript:King's Ransom.
+// Camera tiles, the arrival and exit tiles and the balloon tiles are stand-ins:
+// no 2011 source gives them.
+
+[proc,kr_trial_view](coord $from, coord $at)
+cam_moveto($from, 600, 100, 100);
+cam_lookat($at, 200, 100, 100);
+
+[walktrigger,kr_trial_camera]
+cam_reset;
+
+[proc,kr_trial_reset]
+%kr_court_witness = 0;
+%kr_court_good = 0;
+%kr_court_bad = 0;
+%kr_trial_seen = 0;
+
+// A logout in the courtroom ends the trial.
+[proc,kr_trial_logout]
+if (coordx(coord) >= 1792 & coordx(coord) < 1856 & coordz(coord) >= 4224 & coordz(coord) < 4288) {
+    ~kr_trial_reset;
+    p_telejump(0_42_54_48_13);
+}
+
+[oploc1,kr_court_fence_door]
+~kr_trial_reset;
+p_telejump(0_42_54_48_13);
+
+// The answers the jury agreed with: the thread, Pierre on the poison, Hobbes on
+// the dagger and Mary on the night.
+[proc,kr_trial_good]()(int)
+return(calc(testbit(%kr_trial_seen, 0) + testbit(%kr_trial_seen, 1) + testbit(%kr_trial_seen, 2) + testbit(%kr_trial_seen, 3)));
+
+// And those it did not: Donovan on the dagger, Louisa on the night and Stanford
+// on the poison.
+[proc,kr_trial_bad]()(int)
+return(calc(testbit(%kr_trial_seen, 4) + testbit(%kr_trial_seen, 5) + testbit(%kr_trial_seen, 6)));
+
+[proc,kr_trial_decided]()(boolean)
+if (~kr_trial_good >= 4 | ~kr_trial_bad >= 3) {
+    return(true);
+}
+return(false);
+
+[proc,kr_prosecution_case]
+~kr_trial_view(0_28_66_27_47, 0_28_66_29_47);
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Members of the jury, I am going to present you with evidence that decisively proves Anna Sinclair is a murderer.");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>First, the dagger. The dagger was found stabbed into Lord Sinclair's body; it has the fingerprints of Anna Sinclair all over it.");
+~objbox(murderweapon, "The prosecution presents the dagger as evidence.", 250, 0, 0);
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Second, the thread. This thread was found at the scene of the crime; it matches Anna Sinclair's clothes.");
+~objbox(~get_murder_thread, "The prosecution presents the thread as evidence.", 250, 0, 0);
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Last, but certainly not least, the poison that actually killed Lord Sinclair; it was found at the scene of the crime and had been bought by the defendant. Members of the jury, this woman is guilty.");
+~objbox(murderpot2, "The prosecution presents the poison as evidence.", 250, 0, 0);
+
+[label,kr_trial_enter]
+~fade_out;
+p_delay(2);
+p_telejump(0_28_66_27_45);
+~kr_trial_reset;
+~fade_in;
+walktrigger(kr_trial_camera);
+~kr_trial_view(0_28_66_27_44, 0_28_66_27_51);
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>This court is now in session.");
+sound_synth(kr_judge_hammer, 1, 0);
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>This trial is to determine the guilt or innocence of Anna Sinclair for the murder of Lord Sinclair.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Is the prosecution ready?");
+~kr_trial_view(0_28_66_27_47, 0_28_66_29_47);
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>The prosecution is ready, Your Honour.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Is the defence ready?");
+~kr_trial_view(0_28_66_27_50, 0_28_66_27_45);
+~chatplayer("<p,neutral>The defence is ready, Your Honour.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Very well. The prosecution may present its case.");
+~kr_prosecution_case;
+~kr_trial_view(0_28_66_27_44, 0_28_66_27_51);
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Thank you, prosecutor.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Defence, as this is your first time in court, I'm going to explain how we do things around here.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>You may call for a recess at any time by leaving through the gate behind you. You'll have to start the trial over when you return. You may call witnesses by speaking to me. When you are finished with a witness simply speak to");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>me and call the next one.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Your job is to disprove the evidence presented by the prosecution by having your witnesses testify. If you need to hear the prosecution's case again, just speak to him. Let's begin.");
+walktrigger(null);
+cam_reset;
+@kr_trial_call;
+
+[label,kr_trial_call]
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Who would you like to call as a witness?");
+@kr_trial_call_first;
+
+[label,kr_trial_call_first]
+def_int $who = ~p_choice4_header("Handyman", 1, "Dog handler", 2, "Butler", 3, "Next page", 4, "Choose your witness:");
+if ($who = 4) {
+    @kr_trial_call_second;
+}
+if ($who = 1) {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' handyman.");
+} else if ($who = 2) {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' dog handler.");
+} else {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' butler.");
+}
+%kr_court_witness = $who;
+
+[label,kr_trial_call_second]
+def_int $who = ~p_choice4_header("Cook", 4, "Maid", 5, "Gardener", 6, "Previous page", 0, "Choose your witness:");
+if ($who = 0) {
+    @kr_trial_call_first;
+}
+if ($who = 4) {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' cook.");
+} else if ($who = 5) {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' maid.");
+} else {
+    ~chatplayer("<p,neutral>The defence calls the Sinclairs' gardener.");
+}
+%kr_court_witness = $who;
+
+// The jury answers each telling point once.
+[proc,kr_jury_react](int $bit, int $count, string $first, string $second, string $third)
+if (testbit(%kr_trial_seen, $bit) = 1) {
+    return;
+}
+%kr_trial_seen = setbit(%kr_trial_seen, $bit);
+%kr_court_good = min(~kr_trial_good, 3);
+%kr_court_bad = min(~kr_trial_bad, 3);
+~kr_trial_view(0_28_66_27_47, 0_28_66_22_47);
+def_string $line = $first;
+def_int $roll = random($count);
+if ($roll = 1) {
+    $line = $second;
+} else if ($roll = 2) {
+    $line = $third;
+}
+sound_synth(kr_jury_whisper, 1, 0);
+~chatnpc_specific("Jury", kr_jury_dummy, "<p,neutral><$line>");
+sound_synth(kr_judge_hammer, 1, 0);
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Order! ORDER!");
+cam_reset;
+
+[label,kr_trial_verdict]
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>I believe we've heard enough.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Would the jury please pronounce their verdict?");
+~kr_trial_view(0_28_66_27_47, 0_28_66_22_47);
+if (~kr_trial_bad >= 3) {
+~mesbox("GUILTY");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Perhaps you should have signed up as prosecutor instead of defence, <text_gender("Mr", "Miss")> <displayname>. The idea is to disprove what the prosecution presents, not confirm it.");
+~chatplayer("<p,neutral>I guess I'll have to make an appeal and try again.");
+cam_reset;
+~fade_out;
+p_delay(2);
+~kr_trial_reset;
+p_telejump(0_42_54_48_13);
+~fade_in;
+return;
+}
+~mesbox("NOT GUILTY");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Very well. Anna Sinclair, you are hereby declared 'not guilty' by a jury of your peers. You are free to go.");
+cam_reset;
+%kr_quest = ^kr_trial_won;
+~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+%kr_court_witness = 0;
+loc_add(0_28_66_26_46, balloon_yellow, 0, centrepiece_straight, 100);
+loc_add(0_28_66_28_46, balloon2, 0, centrepiece_straight, 100);
+loc_add(0_28_66_27_47, balloon3, 0, centrepiece_straight, 100);
+loc_add(0_28_66_26_49, balloon2, 0, centrepiece_straight, 100);
+loc_add(0_28_66_28_49, balloon_yellow, 0, centrepiece_straight, 100);
+
+[oploc1,kr_judge]
+if (%kr_quest >= ^kr_trial_won & %kr_quest < ^kr_complete) {
+~chatplayer("<p,neutral>What's with the balloons?");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Ah, the courthouse was built over the old Party Room...");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Balloons we can handle, it's when those dancing knights show up that it gets troublesome.");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>That was a well presented case. Court is now over, so you may leave when you like.");
+~chatplayer("<p,neutral>Can I speak to my client?");
+~chatnpc_specific("Court judge", kr_judge_dummy, "<p,neutral>Of course. You can speak to them here or back at the jail cell. They'll be released later today after some paperwork gets filled out.");
+return;
+}
+if (%kr_quest < ^kr_anna_deal | %kr_quest >= ^kr_trial_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+@kr_trial_call;
+
+[opnpc1,kr_court_prosecutor]
+if (%kr_quest >= ^kr_trial_won & %kr_quest < ^kr_complete) {
+~chatplayer("<p,neutral>What's with the balloons?");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Ah, the courthouse was built over the old Party Room...");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Balloons we can handle, it's when those dancing knights show up that it gets troublesome.");
+~chatplayer("<p,neutral>Well, being an attorney was an interesting experience.");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Those were some dirty tricks you played. Your so-called 'proof' doesn't hold up under any scrutiny.");
+~chatplayer("<p,neutral>I know, but I needed to get a 'not guilty' verdict.");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>You've let a cold-blooded murderer go free. I hope the guilt eats away at you.");
+return;
+}
+if (%kr_quest < ^kr_anna_deal | %kr_quest >= ^kr_trial_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Could you please repeat your case? I'd like to go over some of the points.");
+~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Certainly.");
+~kr_prosecution_case;
+cam_reset;
+
+[opnpc1,kr_anna_sinclair]
+if (%kr_quest >= ^kr_trial_won & %kr_quest < ^kr_complete) {
+    ~chatnpc("<p,neutral>I can't believe you did it. I'm free!");
+    ~chatplayer("<p,neutral>Yes, but what about our deal?");
+    ~chatnpc("<p,neutral>Shhh. Don't talk about that here! The guards are going to take me back to my cell for paperwork. Meet me there and I'll explain how to get into Camelot.");
+    return;
+}
+if (%kr_quest < ^kr_anna_deal | %kr_quest >= ^kr_trial_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~kr_trial_bad >= 1 & ~kr_trial_good >= 2) {
+    ~chatnpc("<p,neutral>You are certainly bungling this case up! Stick to things that prove me innocent!");
+} else if (~kr_trial_bad >= 1) {
+    ~chatnpc("<p,neutral>Didn't you do any research for this case? If it's going downhill, you should call a recess by leaving through the gate.");
+    ~chatnpc("<p,neutral>And do some proper investigation!");
+} else if (~kr_trial_good >= 2) {
+    ~chatnpc("<p,neutral>Yes! Keep it up. Maybe you aren't as dumb as you look.");
+} else {
+    ~chatnpc("<p,neutral>Don't waste time talking to me, defend me!");
+}
+
+[opnpc1,kr_court_witness]
+if (%kr_quest < ^kr_anna_deal | %kr_quest >= ^kr_trial_won) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+switch_int (%kr_court_witness) {
+    case 1 : @kr_witness_donovan;
+    case 2 : @kr_witness_pierre;
+    case 3 : @kr_witness_hobbes;
+    case 4 : @kr_witness_louisa;
+    case 5 : @kr_witness_mary;
+    case 6 : @kr_witness_stanford;
+    case default : return;
+}
+
+[label,kr_witness_donovan]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>Donovan; I'm the handyman.");
+@kr_ask_donovan;
+
+[label,kr_ask_donovan]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>I seem to remember her looking at it a few days before the murder.");
+        ~kr_jury_react(4, 3, "I have my doubts about their innocence.", "The defence isn't very skilled.", "*Whispers*: I think SHE's guilty.");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>That thread could be Anna's or David's; they always seemed to be wearing the same colour.");
+            ~chatplayer("<p,neutral>So, you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>No, sorry, I can't.");
+            ~chatplayer("<p,neutral>Then this thread could have come from either of Anna or David's clothes, and they had many of this colour. A fact that would be known to anyone of the household.");
+            ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>Sure, anybody would have seen that.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 2, "*Whispers*: That seems very likely...", "You know, I think that's true.", "");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>Nothing much. I didn't buy any and I don't remember who did.");
+        ~chatplayer("<p,neutral>You're certain you don't remember anything?");
+        ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>Yup, I don't pay heed to salesmen, they're a dodgy lot.");
+    case default :
+        ~chatplayer("<p,neutral>Where did you last see Anna on the night of the murder?");
+        ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>I'd finished my work for the day early and headed to bed. I didn't see anyone.");
+        ~chatplayer("<p,neutral>Are you certain?");
+        ~chatnpc_specific("Donovan", donovan_the_family_handyman, "<p,neutral>Pretty certain. I was really tired and tried to avoid getting assigned another job to do by one of the Sinclairs.");
+}
+@kr_ask_donovan;
+
+[label,kr_witness_pierre]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Pierre; I'm the dog handler.");
+@kr_ask_pierre;
+
+[label,kr_ask_pierre]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>I think Lord Sinclair kept it in the library. It was only decorative, so I never paid much attention to it.");
+        ~chatplayer("<p,neutral>So, any of the family or servants would have had access to it.");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Yes, I suppose they would.");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>That thread could be Anna's or David's. They were always wearing something of that colour.");
+            ~chatplayer("<p,neutral>So you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>No, I can't.");
+            ~chatplayer("<p,neutral>Not only can you not identify exactly who this thread came from, but you also state with certainty that Anna and David always wore this colour. Anyone else in the household would have known that as well.");
+            ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Well, yes, any of them with eyes.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 2, "Hmmm...yes, that seems logical.", "You know, I think that's true.", "");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>The poison salesman came around the mansion practically everyone bought some.");
+        ~chatplayer("<p,neutral>Can you tell me exactly who bought poison from him?");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Each of the Sinclair kids did; they all had chores they were meant to do. I had a chat with that salesman. Whoo-boy, you any idea how strong that stuff was? Just a small amount would be enough to kill a cow.");
+        ~chatplayer("<p,neutral>So, only a small amount of poison would be enough to kill a man, I suppose?");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Yeah, I s'pose it would.");
+        ~chatplayer("<p,neutral>Therefore, any one of the Sinclairs who bought poison could have done their chore and poisoned Lord Sinclair as well. Just because my client was too lazy to do her chore doesn't mean she poisoned Lord Sinclair.");
+        ~kr_jury_react(1, 3, "By jove, of course!", "Why, that's a very good argument.", "*Whispers*: That seems very likely...");
+    case default :
+        ~chatplayer("<p,neutral>Where did you last see Anna on that fateful night?");
+        ~chatnpc_specific("Pierre", pierre_the_family_dog_handler, "<p,neutral>Didn't see any of the family. I was outdoors most of the evening, tending to things, then went to town.");
+}
+@kr_ask_pierre;
+
+[label,kr_witness_hobbes]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>Hobbes; I am the butler.");
+@kr_ask_hobbes;
+
+[label,kr_ask_hobbes]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>No, I only saw Lord Sinclair handle it. It was on display in the library.");
+        ~chatplayer("<p,neutral>No one else ever touched it?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>Well, now that you have me thinking about it, I believe I saw Frank handle it once. I'm not really sure what he was doing with it, but I do remember him looking at it.");
+        ~chatplayer("<p,neutral>You say you saw someone other than Anna handle the dagger?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>Yes, I am.");
+        ~chatplayer("<p,neutral>Not only has a person other than my client been identified handling the weapon, but the dagger was within easy access to anyone in the household.");
+        ~chatplayer("<p,neutral>My client's fingerprints could have been planted on it by another party.");
+        ~kr_jury_react(2, 2, "By jove, of course!", "Why, that's a very good argument.", "");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>That thread could be from some of Anna's or David's clothes.");
+            ~chatplayer("<p,neutral>So, you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>Well, no, not precisely.");
+            ~chatplayer("<p,neutral>Not only can you not identify exactly who this thread came from, but you also imply that Anna and David always wore this colour. Anyone else in the household would have known that as well.");
+            ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>Yes, they would if they paid attention.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 2, "By jove, of course!", "You know, I think that's true.", "");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>There were various chores around the house that required poison. I believe everyone in the household bought some.");
+        ~chatplayer("<p,neutral>Even the servants?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>I personally did not, I do not know about the others.");
+    case default :
+        ~chatplayer("<p,neutral>Where did you last see Anna on that fateful night?");
+        ~chatnpc_specific("Hobbes", hobbes_the_butler, "<p,neutral>I'm afraid I didn't see her. I didn't meet anyone when I walked from the bedrooms to the kitchen.");
+}
+@kr_ask_hobbes;
+
+[label,kr_witness_louisa]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>Louisa; I'm the cook.");
+@kr_ask_louisa;
+
+[label,kr_ask_louisa]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>Not that I can remember. None of the children seemed to pay any attention to it, as it was just a replica and not worth anything.");
+        ~chatplayer("<p,neutral>Did you see anyone else in possession of it?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>I suppose Mary dusted it now and then, but I think it just sat on one of the bookshelves.");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>That thread could be Anna's or David's. They were always wearing something of that colour.");
+            ~chatplayer("<p,neutral>So, you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>No, I'm afraid I can't.");
+            ~chatplayer("<p,neutral>In other words, you are stating that there are two people this thread could have belonged to. Anyone else in the household would have known that as well.");
+            ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>Yes, they would have.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 2, "By jove, of course!", "You know, I think that's true.", "");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>I told Carol to buy some for the drains. I haven't a clue if she actually did or not, she rarely paid me any heed.");
+        ~chatplayer("<p,neutral>Who else bought poison?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>I don't know. The Sinclairs were so stingy about money that I'm surprised any of them bought some.");
+        ~chatplayer("<p,neutral>Do you know what was done with all the poison?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>No, I didn't keep track of it. Obviously some of it was used for murder.");
+    case default :
+        ~chatplayer("<p,neutral>Could you tell me about the night of the murder?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>I was with Hobbes the butler and May the maid in the kitchen. We were preparing dinner. I gave Lord Sinclair's meal to Mary and sent her on her way.");
+        ~chatplayer("<p,neutral>So, you didn't see Mary deliver the food to Lord Sinclair?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>Of course not. I was cooking, she was taking the meal to him. That's when she found the body.");
+        ~chatplayer("<p,neutral>Then someone could have tampered with the meal while she was on the way? Some unknown party?");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>I can't imagine how. Mary carries the meal right in front her the entire way!");
+        ~chatnpc_specific("Louisa", louisa_the_cook, "<p,neutral>But now that you mention it, I do remember seeing Anna Sinclair hanging about the kitchen earlier that day. She looked a bit shifty.");
+        ~chatplayer("<p,neutral>Err, that will be all. Thank you.");
+        ~kr_jury_react(5, 3, "By jove, I think I'll vote guilty.", "I have my doubts about their innocence.", "Hmm... that's very condemning.");
+}
+@kr_ask_louisa;
+
+[label,kr_witness_mary]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>Mary; I'm the maid.");
+@kr_ask_mary;
+
+[label,kr_ask_mary]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>Not that I can think of.");
+        ~chatplayer("<p,neutral>You are completely certain of that?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>Not really. I can't remember who handled it, if anyone.");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>That thread could be Anna's or David's. Almost all their clothes were of that colour. It made doing laundry a nightmare.");
+            ~chatplayer("<p,neutral>So, you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>No, not for certain.");
+            ~chatplayer("<p,neutral>Not only can you not identify exactly who this thread came from but you also state that almost all their clothes were this colour. Anyone else in the household would have known that as well.");
+            ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>Yes, I suppose they would have.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 3, "By jove, of course!", "You know, I think that's true.", "Why, that's a very good argument.");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>Can you tell the court anything about the poison used to kill Lord Sinclair?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>No, not really. I didn't buy any.");
+        ~chatplayer("<p,neutral>Do you know who did?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>No, I was upstairs cleaning when the salesman came by, so I didn't know until after he'd left that he'd come by.");
+    case default :
+        ~chatplayer("<p,neutral>Where did you last see Anna on that fateful night?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>I was in the kitchen with Hobbes and Louisa, helping with dinner. They gave me Lord Sinclair's meal. I went to deliver it and I found him...");
+        ~chatplayer("<p,neutral>What about on the way to the study? Did you see Anna?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>No, I didn't pass Anna, I'm sure of that. I think I passed one of the other young Sinclairs, though. A man.");
+        ~chatplayer("<p,neutral>Really? So, you can't place Anna at the murder scene, but there was a man there? David, Bob or Frank?");
+        ~chatnpc_specific("Mary", mary_the_maid, "<p,neutral>I can't remember. I just remember it being a man.");
+        ~chatplayer("<p,neutral>Indeed. Well, if my client can't be placed at the murder scene, and there is evidence that a man was there, I think it casts a great deal of doubt on the case.");
+        ~kr_jury_react(3, 3, "*Whispers*: That seems very likely...", "You know, I think that's true.", "By jove, of course!");
+}
+@kr_ask_mary;
+
+[label,kr_witness_stanford]
+~chatplayer("<p,neutral>What's your name and occupation?");
+~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>Stanford; I'm the gardener.");
+@kr_ask_stanford;
+
+[label,kr_ask_stanford]
+if (~kr_trial_decided = true) {
+    @kr_trial_verdict;
+}
+def_int $ask = ~p_choice4_header("Ask about the dagger", 1, "Ask about the thread", 2, "Ask about the poison", 3, "Ask about the night of the murder", 4, "Select an Option");
+switch_int ($ask) {
+    case 1 :
+        ~chatplayer("<p,neutral>Tell me about the dagger.");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>It was kept on display as some sort of replica of a great weapon. I'm not much good at history, so I can't remember any details.");
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>Hmm, not that I can remember.");
+        ~chatplayer("<p,neutral>Did you see anyone else handle the dagger?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>I think the maid may have dusted it, but I don't really know; I work outside.");
+    case 2 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Could you tell us who this thread belongs to?");
+            ~objbox(~get_murder_thread, "You show them the thread.", 250, 0, 0);
+            ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>That could be Anna's or David's; green was their favourite colour.");
+            ~chatplayer("<p,neutral>So, you can't say for certain who this thread belongs to.");
+            ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>'Fraid not.");
+            ~chatplayer("<p,neutral>Not only are you not sure who this thread belongs to, but you are certain it was their favourite color. Anyone else in the household would have known this as well?");
+            ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>I s'pose so.");
+            ~chatplayer("<p,neutral>Then the thread could have been planted by someone else to throw suspicion on my client. I think we can all see this thread is very questionable evidence.");
+            ~kr_jury_react(0, 2, "By jove, of course!", "You know, I think that's true.", "");
+        }
+    case 3 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>This salesman came around selling this poison that could fix anything. I think most everyone bought some to use for chores around the mansion.");
+        ~chatplayer("<p,neutral>Did you buy any?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>No, but I requested one of the Sinclairs buy some to use on the compost. I can't remember if they did or not.");
+        ~chatplayer("<p,neutral>Did Anna buy any poison?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>Yes, she did. I definitely remember seeing her buying some. I'm pretty sure she didn't use it for her chore either.");
+        ~chatplayer("<p,neutral>Right, you needn't go any further.");
+        ~kr_jury_react(6, 3, "*Whispers*: I think SHE's guilty.", "Hmm... that's rather condemning.", "By jove, I think I'll vote guilty.");
+    case default :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>Not all that much. I worked in the garden 'til late, and I was going inside for dinner when all the commotion started.");
+        ~chatplayer("<p,neutral>So, you didn't see any of the Sinclair family outside?");
+        ~chatnpc_specific("Stanford", stanford_the_gardener, "<p,neutral>Nope.");
+}
+@kr_ask_stanford;

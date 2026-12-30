@@ -10,11 +10,23 @@ if (%kr_quest >= ^kr_asked_anna & %kr_quest < ^kr_trial_won) {
 ~displaymessage(^dm_default);
 
 [oploc1,kr_courthouse_stairs_top]
-if (%kr_quest < ^kr_anna_deal) {
-    ~mesbox("Court is not in session today.");
+if (~lore_has_familiar = true) {
+    ~chatnpc_specific("Clerk", csi_court_clerk, "<p,neutral>Hey, we don't allow pets into the Court Room.");
     return;
 }
-~displaymessage(^dm_default);
+if (%kr_quest < ^kr_anna_deal | %kr_quest >= ^kr_trial_won) {
+    ~mesbox("Court is not in session today.");
+    if (%kr_quest >= ^kr_trial_won & %kr_quest < ^kr_complete) {
+        ~mesbox("You need to complete the Kings Ransom quest.");
+    }
+    return;
+}
+~mesbox("Are you sure you are prepared for court?");
+if (~p_choice2_header("Yes, I'm ready.", 1, "No, I should gather more evidence.", 2, "Select an Option") = 2) {
+    ~chatplayer("<p,neutral>Hmm, I think I'll gather more evidence, first.");
+    return;
+}
+@kr_trial_enter;
 
 // Anna in her cell (the spawned type of the multinpc).
 [opnpc1,kr_multi_murderer]

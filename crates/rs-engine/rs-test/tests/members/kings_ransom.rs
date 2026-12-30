@@ -446,3 +446,202 @@ fn kings_ransom_anna_s_deal_and_the_servants_testimony() {
         no_errors(engine);
     });
 }
+
+const STAIRS: (u16, u16) = (2737, 3469);
+const COURT_EXIT: (u16, u8, u16) = (2736, 0, 3469);
+const COURT_ARRIVAL: (u16, u8, u16) = (1819, 0, 4269);
+const JUDGE: (u16, u16) = (1819, 4275);
+const GATE: (u16, u16) = (1819, 4268);
+const READY: &str = "Yes, I'm ready.";
+const ASK_DAGGER: &str = "Ask about the dagger";
+const ASK_THREAD: &str = "Ask about the thread";
+const ASK_POISON: &str = "Ask about the poison";
+const ASK_NIGHT: &str = "Ask about the night";
+
+/// Clicks a courthouse loc and answers its menus.
+fn court(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    (x, z): (u16, u16),
+    loc: &str,
+    choices: &[&str],
+) -> Conversation {
+    let loc = id(engine, "loc", loc);
+    client.op_loc(1, x, z, loc);
+    let talk = converse(engine, client, choices, 600);
+    assert!(talk.unanswered.is_none(), "{loc:?}: {:?}", talk.unanswered);
+    talk
+}
+
+fn stairs(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    tele(engine, client, 0, free_beside(0, STAIRS.0, STAIRS.1));
+    court(engine, client, STAIRS, "kr_courthouse_stairs_top", choices)
+}
+
+fn judge(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str]) -> Conversation {
+    court(engine, client, JUDGE, "kr_judge", choices)
+}
+
+/// Questions the witness in the box. Their menu comes back after each answer
+/// until the jury has heard enough (`ends`).
+fn question(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    questions: &[&str],
+    ends: bool,
+) -> Conversation {
+    let want = id(engine, "npc", "kr_court_witness");
+    let nid = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("the witness box is spawned");
+    talk_to(client, nid);
+    let t = converse(engine, client, questions, 600);
+    let menu = t.unanswered.as_ref().map(Vec::len);
+    assert_eq!(menu, (!ends).then_some(4), "{:?}", t.texts);
+    t
+}
+
+/// A player who has taken Anna's case and carries her thread.
+fn defender(engine: &mut Engine, name: &str) -> HarnessClient {
+    let mut client = login(engine, name, 45);
+    set_var(engine, &client, "kr_varp1", 25 | 7 << FORM | 1 << 14);
+    set_var(engine, &client, "murdersus", 1);
+    drop_all(engine, &client);
+    let thread = id(engine, "obj", "murderthreadg");
+    let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&inv)
+        .unwrap()
+        .add(thread, 1, true);
+    settle(engine, &mut client, 1);
+    client
+}
+
+#[test]
+fn kings_ransom_trial_can_be_lost_left_and_retried() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = defender(engine, "kr_lose");
+
+        set_var(engine, &client, "kr_varp1", 20);
+        let t = stairs(engine, &mut client, &[]);
+        says(&t, &["Court is not in session today."]);
+        set_var(engine, &client, "kr_varp1", 25 | 7 << FORM | 1 << 14);
+
+        let t = stairs(engine, &mut client, &["No, I should gather"]);
+        says(&t, &["I think I'll gather more evidence, first."]);
+
+        let t = stairs(engine, &mut client, &[READY, "Handyman"]);
+        assert_eq!(coord(engine, &client), (COURT_ARRIVAL.0, 0, COURT_ARRIVAL.2));
+        says(
+            &t,
+            &[
+                "This court is now in session.",
+                "decisively proves Anna Sinclair is a murderer",
+                "Who would you like to call as a witness?",
+                "The defence calls the Sinclairs' handyman.",
+            ],
+        );
+
+        let t = question(engine, &mut client, &[ASK_DAGGER, ASK_DAGGER], false);
+        says(&t, &["I'm the handyman.", "Order! ORDER!"]);
+        assert_eq!(
+            t.texts.iter().filter(|s| s.contains("ORDER")).count(),
+            1,
+            "the jury reacts to an answer once"
+        );
+        let t = talk(engine, &mut client, "kr_anna_sinclair", &[]);
+        says(&t, &["And do some proper investigation!"]);
+
+        // Leaving through the gate starts the trial over.
+        tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
+        court(engine, &mut client, GATE, "kr_court_fence_door", &[]);
+        assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
+        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+
+        stairs(engine, &mut client, &[READY, "Handyman"]);
+        question(engine, &mut client, &[ASK_DAGGER], false);
+        judge(engine, &mut client, &["Next page", "Cook"]);
+        question(engine, &mut client, &[ASK_NIGHT], false);
+        judge(engine, &mut client, &["Next page", "Gardener"]);
+        let t = question(engine, &mut client, &[ASK_POISON], true);
+        says(
+            &t,
+            &[
+                "I believe we've heard enough.",
+                "GUILTY",
+                "I guess I'll have to make an appeal and try again.",
+            ],
+        );
+        assert!(!t.said("NOT GUILTY"), "{:?}", t.texts);
+        assert_eq!(stage(engine, &client), 25);
+        assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
+        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+
+        // And a logout in the courtroom puts the player back downstairs.
+        stairs(engine, &mut client, &[READY, "Handyman"]);
+        let mut client = engine
+            .harness_relog(client.pid, "kr_lose")
+            .expect("logs back in");
+        settle(engine, &mut client, 5);
+        assert_eq!(coord(engine, &client), (COURT_EXIT.0, 0, COURT_EXIT.2));
+        assert_eq!(var(engine, &client, "kr_trial_seen"), 0);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn kings_ransom_trial_won_on_four_good_answers() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = defender(engine, "kr_win");
+
+        stairs(engine, &mut client, &[READY, "Dog handler"]);
+        let t = question(engine, &mut client, &[ASK_POISON], false);
+        says(&t, &["enough to kill a cow", "Order! ORDER!"]);
+        judge(engine, &mut client, &["Butler"]);
+        let t = question(engine, &mut client, &[ASK_DAGGER, ASK_THREAD], false);
+        says(
+            &t,
+            &["I believe I saw Frank handle it once", "You show them the thread."],
+        );
+        let t = talk(engine, &mut client, "kr_anna_sinclair", &[]);
+        says(&t, &["Maybe you aren't as dumb as you look."]);
+        let t = talk(engine, &mut client, "kr_court_prosecutor", &[]);
+        says(&t, &["Could you please repeat your case?", "this woman is guilty"]);
+        assert_eq!(stage(engine, &client), 25);
+
+        tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
+        judge(engine, &mut client, &["Next page", "Previous page", "Next page", "Maid"]);
+        let t = question(engine, &mut client, &[ASK_NIGHT], true);
+        says(
+            &t,
+            &[
+                "I think I passed one of the other young Sinclairs",
+                "NOT GUILTY",
+                "You are free to go.",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 35);
+
+        let t = talk(engine, &mut client, "kr_anna_sinclair", &[]);
+        says(&t, &["I can't believe you did it. I'm free!"]);
+        let t = talk(engine, &mut client, "kr_court_prosecutor", &[]);
+        says(&t, &["You've let a cold-blooded murderer go free."]);
+        tele(engine, &mut client, 0, (COURT_ARRIVAL.0, COURT_ARRIVAL.2));
+        let t = judge(engine, &mut client, &[]);
+        says(&t, &["the courthouse was built over the old Party Room"]);
+        court(engine, &mut client, GATE, "kr_court_fence_door", &[]);
+        let t = stairs(engine, &mut client, &[]);
+        says(&t, &["Court is not in session today."]);
+        no_errors(engine);
+    });
+}
