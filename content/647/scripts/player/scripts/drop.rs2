@@ -13,6 +13,11 @@ if (compare($option, "Destroy") = 0) {
 if (compare($option, "Drop") ! 0) {
     return;
 }
+// Koschei's arena under the Fremennik Trials (content/289 drop.rs2).
+if (inzone(2_41_157_0_0, 2_41_157_63_63, coord) = true) {
+    mes("You cannot drop items in this area.");
+    return;
+}
 if (~in_duel_arena(coord) = true) {
     mes("You cannot drop items here."); // osrs pvp arena
     return;

@@ -117,6 +117,11 @@ if (npc_hasop(2) = false & npc_hasop(1) = true) {
 return(2);
 
 [proc,npc_is_attackable]()(boolean)
+// Haunted Mine: the ghost is the fight of the player who raised it (content/289 npc_combat.rs2).
+if (npc_type = hauntedmine_boss_ghost & %npc_attacking_uid ! uid) {
+    mes("Someone else is fighting that.");
+    return(false);
+}
 if (~soulbane_anger_npc = true) {
     return(~soulbane_anger_can_hit);
 }
@@ -222,6 +227,11 @@ return (false);
 
 // this proc is used for magic
 [proc,npc_is_attackable_opt]()(boolean)
+// Haunted Mine: the ghost is the fight of the player who raised it (content/289 npc_combat.rs2).
+if (npc_type = hauntedmine_boss_ghost & %npc_attacking_uid ! uid) {
+    mes("Someone else is fighting that.");
+    return(false);
+}
 if (~soulbane_anger_npc = true) {
     return(false);
 }
@@ -445,6 +455,9 @@ if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^fals
 return(true);
 
 [proc,npc_max_dealt](int $maxhit, int $spell)(int)
+if ($spell = 0) {
+    $maxhit = ~salve_bonus($maxhit);
+}
 // Below the monster's Slayer level the attack goes on and does nothing, as Lost
 // City's ~pvm_has_slayer_level (content/291): no 2011 sight of this line.
 if (stat(slayer) < ~slayer_requirement(npc_type)) {

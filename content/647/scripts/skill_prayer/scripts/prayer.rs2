@@ -250,6 +250,11 @@ if (%varplayerbit_7769 = ^true) return (true);
 return (false);
 
 [proc,prayer_deactivate_all]
+// Rapid Restore's doubled restore ends with the prayer (Rapid Heal's is redone below).
+if (%prayer6 = ^true) {
+    cleartimer(stat_regen);
+    settimer(stat_regen, 100);
+}
 %varplayerbit_5942 = ^false;
 %varplayerbit_5943 = ^false;
 %prayer2 = ^false;

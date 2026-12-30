@@ -1,2 +1,46 @@
+// The salve amulet against the undead, melee only: 15% to attack and strength,
+// 20% enchanted (2011 wiki: Salve amulet, mirror revid 551981, 2011-04-22;
+// Salve amulet (e), revid 551982). Lost City's 7/6 is an earlier figure.
+// The undead are npcs with param=undead and the names on revid 551981's list
+// (with its Revenants and Tarn Razorlor's ghost).
+[proc,salve_bonus](int $value)(int)
+if (%damagetype ! ^stab_style & %damagetype ! ^slash_style & %damagetype ! ^crush_style) {
+    return($value);
+}
+if (~salve_undead_npc = false) {
+    return($value);
+}
+if (inv_total(worn, lotr_crystalshard_necklace_upgrade) > 0) {
+    return(scale(120, 100, $value));
+}
+if (inv_total(worn, crystalshard_necklace) > 0) {
+    return(scale(115, 100, $value));
+}
+return($value);
+
+[proc,salve_undead_npc]()(boolean)
+if (npc_param(undead) = ^true | npc_type = lotr_tran_razorlor_ghost) {
+    return(true);
+}
+def_string $name = lowercase(nc_name(npc_type));
+if (string_length($name) >= 8) {
+    if (compare(substring($name, 0, 8), "revenant") = 0) {
+        return(true);
+    }
+}
+if (compare($name, "aberrant spectre") = 0 | compare($name, "armoured zombie") = 0 | compare($name, "ankou") = 0
+    | compare($name, "banshee") = 0 | compare($name, "crawling hand") = 0 | compare($name, "dried zombie") = 0
+    | compare($name, "ghost") = 0 | compare($name, "ghast") = 0 | compare($name, "mummy") = 0
+    | compare($name, "mighty banshee") = 0 | compare($name, "shade") = 0 | compare($name, "skeleton") = 0
+    | compare($name, "skeleton brute") = 0 | compare($name, "skeleton mage") = 0 | compare($name, "skeleton thug") = 0
+    | compare($name, "skeleton warlord") = 0 | compare($name, "summoned zombie") = 0 | compare($name, "skogre") = 0
+    | compare($name, "tortured soul") = 0 | compare($name, "undead chicken") = 0 | compare($name, "undead cow") = 0
+    | compare($name, "undead one") = 0 | compare($name, "undead troll") = 0 | compare($name, "zombie rat") = 0
+    | compare($name, "zombie") = 0 | compare($name, "zogre") = 0) {
+    return(true);
+}
+return(false);
+
+// the player's attack roll against the active npc.
 [proc,player_npc_attack_roll](int $damagetype)(int)
-return(~player_attack_roll_specific($damagetype));
+return(~salve_bonus(~player_attack_roll_specific($damagetype)));
