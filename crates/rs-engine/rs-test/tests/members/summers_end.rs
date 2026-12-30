@@ -123,6 +123,16 @@ fn talk(
     client: &mut HarnessClient,
     choices: &[&str],
 ) -> rs_test::talk::Conversation {
+    talk_within(engine, client, choices, 120)
+}
+
+/// [`talk`] that gives up after `max` ticks: a client that sends nothing for long is logged out.
+fn talk_within(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    choices: &[&str],
+    max: usize,
+) -> rs_test::talk::Conversation {
     let nid = engine
         .npc_list
         .npcs
@@ -133,7 +143,7 @@ fn talk(
         .expect("the spirit stands at the Wilderness wall");
     client.packets();
     talk_to(client, nid);
-    let talk = converse(engine, client, choices, 120);
+    let talk = converse(engine, client, choices, max);
     assert!(
         talk.unanswered.is_none(),
         "{:?} {:?}",
@@ -158,7 +168,8 @@ fn without_the_requirements_nothing_is_offered() {
         let mut client = player(engine, true);
         wear(engine, &client, 2, "amulet_of_ghostspeak");
         wear(engine, &client, 12, "sum1_jennicas_ring");
-        let talk = talk(engine, &mut client, &[]);
+        // Nothing opens, so wait only long enough to walk up to her.
+        let talk = talk_within(engine, &mut client, &[], 20);
         assert!(!talk.said("happe-"), "{:?}", talk.texts);
         assert_eq!(stage(engine, &client), 0);
     });
