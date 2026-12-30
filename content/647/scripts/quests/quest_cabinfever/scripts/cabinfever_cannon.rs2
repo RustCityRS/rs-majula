@@ -84,7 +84,7 @@ switch_obj (last_useitem) {
         inv_del(inv, fever_fuse, 1);
         %fever_cannon_fuse = 1;
         mes("You push the fuse into the cannon.");
-    case fever_tinderbox :
+    case fever_tinderbox, tinderbox :
         if (%fever_cannon_fuse = 0) {
             mes("There is no fuse to light.");
             return;
@@ -108,6 +108,11 @@ spotanim_pl(fever_cannon_blast, 100, 0);
 %fever_cannon = ^fever_cannon_ok;
 %fever_cannon_gonna_blow = 1;
 mes("The cannon fires.");
+// a shot can go wide; the chance and the message are stand-ins
+if (random(3) = 0) {
+    mes("The shot misses the enemy ship.");
+    return;
+}
 if ($ammo = ^fever_ammo_canister) {
     if (%varplayer_655 = ^cabinfever_cannon_fixed) {
         %varplayer_655 = ^cabinfever_cannon_fired;

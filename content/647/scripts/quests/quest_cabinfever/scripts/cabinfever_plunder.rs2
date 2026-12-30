@@ -8,8 +8,10 @@ if (%fever_crate = 1) {
     mes("You find nothing of value; the crate is empty.");
     return;
 }
-%fever_crate = 1;
-~fever_take_plunder;
+if (~fever_take_plunder(2) = true) {
+    %fever_crate = 1;
+    queue(fever_refill_crate, 300, 0);
+}
 
 [oploc1,fever_chestclosed]
 @fever_loot_chest;
@@ -20,8 +22,10 @@ if (%fever_chest = 1) {
     mes("The chest is empty.");
     return;
 }
-%fever_chest = 1;
-~fever_take_plunder;
+if (~fever_take_plunder(3) = true) {
+    %fever_chest = 1;
+    queue(fever_refill_chest, 500, 0);
+}
 
 [oploc1,fever_barrel_full]
 @fever_loot_barrel;
@@ -32,21 +36,34 @@ if (%fever_barrel = 1) {
     mes("The barrel is empty.");
     return;
 }
-%fever_barrel = 1;
-~fever_take_plunder;
+if (~fever_take_plunder(1) = true) {
+    %fever_barrel = 1;
+    queue(fever_refill_barrel, 150, 0);
+}
 
-[proc,fever_take_plunder]
+// Loads per container are the spec's (quests/cabinfever.toml); the refill times are stand-ins.
+[proc,fever_take_plunder](int $loads)(boolean)
 if (inv_freespace(inv) < 1) {
     mes("You have no room for any plunder.");
-    return;
+    return(false);
 }
 p_delay(0);
-inv_add(inv, fever_plunder, 1);
+if ($loads > inv_freespace(inv)) {
+    $loads = inv_freespace(inv);
+}
+inv_add(inv, fever_plunder, $loads);
 mes("You find some plunder.");
-// the pirates restock the hold after a while
-queue(fever_plunder_refill, 50, 0);
+return(true);
 
-[queue,fever_plunder_refill]
+[queue,fever_refill_crate]
+%fever_crate = 0;
+[queue,fever_refill_chest]
+%fever_chest = 0;
+[queue,fever_refill_barrel]
+%fever_barrel = 0;
+
+// the queues are lost on logout, so the hold is restocked at login
+[proc,fever_restock]
 %fever_crate = 0;
 %fever_chest = 0;
 %fever_barrel = 0;
