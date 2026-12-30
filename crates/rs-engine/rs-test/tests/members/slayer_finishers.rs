@@ -8,7 +8,7 @@ use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::world;
 use rs_util::{Nid, Pid};
@@ -68,10 +68,7 @@ fn hunter(engine: &mut Engine, name: &str, npc: &str, items: &[&str]) -> (Harnes
         player.invs.get_mut(&inv).unwrap().set(slot as u16, item, 1);
     }
     engine.harness_telejump(pid, wx, y, wz);
-    // The levels were set without `[changestat]`: a click on the first combat style works out the
-    // attack roll and max hit from them, or the hunter fights like a level 1.
-    let punch = com("combat_side:button1");
-    client.if_button(1, punch, 0xFFFF, TypeId::NULL);
+    world::ready_to_fight(&mut client);
     // A reset world's clock starts near 0, so `%lastcombat` of 0 reads as
     // "under attack" for the first eight ticks (see combat_fight.rs).
     for _ in 0..10 {

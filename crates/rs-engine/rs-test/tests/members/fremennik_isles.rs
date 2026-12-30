@@ -12,7 +12,7 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::names::{BACKPACK, com};
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
@@ -359,9 +359,7 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     // Trials of the Fremennik done (`^viking_complete`).
     set_var(engine, &client, "viking", 10);
     seasoned(engine, &client);
-    // The levels were set without `[changestat]`: a click on the first combat style works out the
-    // attack roll and max hit from them, or the player fights like a level 1.
-    client.if_button(1, com("combat_side:button1"), 0xFFFF, TypeId::NULL);
+    world::ready_to_fight(&mut client);
     settle(engine, &mut client, 1);
     client
 }
