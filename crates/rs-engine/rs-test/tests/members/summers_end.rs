@@ -508,18 +508,13 @@ fn in_the_room(engine: &mut Engine) -> (HarnessClient, (u16, u16)) {
 }
 
 fn beast(engine: &Engine) -> Option<(u16, u16)> {
-    let beast = engine
-        .cache
-        .npcs
-        .get_by_debugname("sum2_spirit_beast_powerful_stage_1")
-        .unwrap()
-        .id;
+    let beast = id(engine, "npc", "sum2_spirit_beast_powerful_stage_1");
     engine
         .npc_list
         .npcs
         .iter()
         .flatten()
-        .find(|n| n.npc.uid.id() == TypeId::new(beast))
+        .find(|n| n.npc.uid.id() == beast)
         .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
 }
 
@@ -619,20 +614,13 @@ fn three_lit_pyres_of_cursed_willow_drive_the_beast_deeper_in() {
         // He has told the plan once: now he asks, when spoken to.
         let base = enter_cave(engine, &mut client, "I'm ready.");
         assert_eq!(beast(engine), None);
-        let meranek = engine
-            .cache
-            .npcs
-            .get_by_debugname("sum2_ghost_meranek_thanatos")
-            .unwrap()
-            .id;
+        let meranek = id(engine, "npc", "sum2_ghost_meranek_thanatos");
         let nid = engine
             .npc_list
             .npcs
             .iter()
             .flatten()
-            .find(|n| {
-                n.npc.uid.id() == TypeId::new(meranek) && n.npc.pathing.coord.x() == base.0 + 9
-            })
+            .find(|n| n.npc.uid.id() == meranek && n.npc.pathing.coord.x() == base.0 + 9)
             .map(|n| n.npc.uid.nid())
             .expect("Meranek waits in the cave");
         client.packets();

@@ -16,7 +16,7 @@ while ($a < 8) {
     $a = calc($a + 1);
 }
 region_setexitcoord(^sum2_real_farm);
-%sum2_region = region_uid;
+%sum2_region = region_getcoord(0, 0, 0);
 if (%sum2_quest = ^sum2_beast_lured) {
     // STAND-IN: where Meranek stands is unsourced.
     npc_add(region_getcoord(0, 9, 22), sum2_ghost_meranek_thanatos, ^sum2_beast_ticks);
@@ -254,7 +254,7 @@ if (%sum2_beast_hits >= 3) {
 if (region_findbycoord(coord) = false) {
     return;
 }
-if (region_uid ! %sum2_region) {
+if (region_getcoord(0, 0, 0) ! %sum2_region) {
     return;
 }
 p_teleport(^sum2_death_spot);
