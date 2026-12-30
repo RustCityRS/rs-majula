@@ -203,8 +203,12 @@ p_stopaction;
 
 // The client cycle the missile leaves on. 35: the stone's, fitted on the quest's Kayle
 // (quest_bloodpact/scripts/bloodpact_cultists.rs2).
+// 24: the hand cannon's flame (spotanim 2138) shows nothing for its first 24
+// cycles, and the ball is in the same picture as the flame's first
+// (https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s, 2011-09-20).
 [proc,ranged_release](obj $rhand)(int)
 if ($rhand = lumbcat_bow | $rhand = sling) return(35);
+if ($rhand = ra3_arquebus) return(24);
 return(41);
 
 [proc,ranged_dropammo_npc](obj $ammo, int $delay)
