@@ -24,7 +24,7 @@ fn attacked_after(
     (x, level, z): (u16, u8, u16),
     wait: u32,
 ) -> Option<u32> {
-    // Away from it first, out of combat for both.
+    // Away from it first: a fight counts as over 8 ticks after its last blow.
     engine.harness_telejump(client.pid, 3222, 0, 3218);
     for _ in 0..20 {
         engine.tick();
@@ -32,6 +32,14 @@ fn attacked_after(
     }
     client.send(ClientProt::NoTimeout, &[]);
     world::hold(engine, nid);
+    // Back where it spawned: it may have followed the player.
+    let npc = engine.get_npc_mut(nid).unwrap();
+    let spawn = npc.npc.spawn_coord;
+    npc.tele(spawn, true);
+    engine.tick();
+    // Walking there was input: 500 ticks without any would log the player out.
+    let clock = engine.clock;
+    engine.harness_player_mut(client.pid).unwrap().last_active = clock;
     engine.harness_telejump(client.pid, x, level, z);
     let delay = |engine: &Engine| {
         engine.get_npc(nid).unwrap().npc.vars.get(NPC_ACTION_DELAY).as_int()
@@ -70,29 +78,32 @@ fn attacks_from_every_tile(name: &'static str, most: usize) {
             .collect();
         assert!(!nids.is_empty(), "{name} is spawned");
         let mut client = engine.harness_login_returning("standsstill").expect("login");
-        let (mut missed, mut seen) = (Vec::new(), [0; 4]);
+        // One row for each tile, those out of range too, so that a failure shows all of them.
+        let (mut rows, mut missed, mut seen) = (Vec::new(), 0, [0; 4]);
         for &nid in &nids {
+            let c = engine.get_npc(nid).unwrap().npc.spawn_coord;
             for (dx, dz) in (-2..=3i16).flat_map(|dx| (-2..=3i16).map(move |dz| (dx, dz))) {
-                world::hold(engine, nid);
-                let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
-                world::calm(engine, c.x(), c.z(), 20);
-                engine.get_npc_mut(nid).unwrap().npc.hunt_range = hunt_range;
                 let (x, z) = (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz));
                 let far = x.abs_diff(c.x()).max(z.abs_diff(c.z()));
                 let sees = rsmod::has_line_of_sight(c.y(), c.x(), c.z(), x, z, 1, 1, 1, 1, 0);
-                if far > range || !sees || rsmod::is_flagged(x, z, c.y(), 0x100 | 0x200000) {
+                if !sees || rsmod::is_flagged(x, z, c.y(), 0x100 | 0x200000) {
                     continue;
                 }
+                world::calm(engine, c.x(), c.z(), 20);
+                engine.get_npc_mut(nid).unwrap().npc.hunt_range = hunt_range;
                 let under = (0..size as i16).contains(&dx) && (0..size as i16).contains(&dz);
                 let after = attacked_after(engine, &mut client, nid, (x, c.y(), z), 30);
                 seen[if under { 0 } else { far as usize }] += 1;
-                if after.is_none() {
-                    missed.push(format!("{nid:?} {dx},{dz} under: {under}"));
-                }
+                missed += u32::from(far <= range && after.is_none());
+                rows.push(format!(
+                    "{nid:?} {dx},{dz} distance {far}{}: {after:?}",
+                    if under { " under" } else { "" }
+                ));
             }
         }
         assert!(seen[0] > 0 && seen[1] > 0 && seen[2] > 0, "{name}: tiles tried {seen:?}");
-        assert!(missed.is_empty(), "{name}: no attack in 30 ticks from {missed:?} of {seen:?}");
+        let rows = rows.join(" || ");
+        assert_eq!(missed, 0, "{name}, range {range}: tiles in range without an attack; {rows}");
     });
 }
 
