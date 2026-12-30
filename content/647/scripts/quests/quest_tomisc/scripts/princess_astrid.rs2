@@ -428,8 +428,9 @@ if (gender = ^gender_female | %misc_affection = ^misc_affection_not_started) {
         case emote_cheer : ~chatnpc("<p,neutral>If you want to cheer someone on, Sir, I suggest you find my brother.");
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,confused>What's so funny?");
-        case emote_dance : ~chatnpc("<p,neutral>You dance well.");
-        case emote_blow_kiss : ~chatnpc("<p,neutral>Sorry, but I'm not interested.");
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,neutral>You dance well.");
+        case seq_1374 : ~chatnpc("<p,neutral>Sorry, but I'm not interested.");
         case emote_clap : ~chatnpc("<p,neutral>If you want to applaud someone, Sir, I suggest you find my brother.");
     }
 } else if (divide(%misc_affection, 10) = ^misc_affection_s1_base) {
@@ -440,7 +441,8 @@ if (gender = ^gender_female | %misc_affection = ^misc_affection_not_started) {
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,neutral>What's so funny, Sir?");
         case emote_glass_box, emote_climbing_rope, emote_mime_lean, emote_glass_wall : ~chatnpc("<p,neutral>You are silly!");
-        case emote_dance : {
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : {
             // you can repeatedly use these emotes on any stage in osrs and gain affection
             // which can leave the quest in a bugged state until you switch with Vargas... there isn't any
             // reports of this before the quest update so I assume it was introduced then
@@ -450,7 +452,7 @@ if (gender = ^gender_female | %misc_affection = ^misc_affection_not_started) {
             }
             ~chatnpc("<p,happy>You dance well, Sir.");
         }
-        case emote_blow_kiss : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, Sir?");
+        case seq_1374 : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, Sir?");
         case emote_clap : ~chatnpc("<p,neutral>If you want to applaud someone, Sir, I suggest you find my brother.");
     }
 } else if (divide(%misc_affection, 10) = ^misc_affection_s2_base) {
@@ -461,8 +463,9 @@ if (gender = ^gender_female | %misc_affection = ^misc_affection_not_started) {
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,neutral>What's so funny, <~get_viking_name>?");
         case emote_glass_box, emote_climbing_rope, emote_mime_lean, emote_glass_wall : ~chatnpc("<p,neutral>You are silly!");
-        case emote_dance : ~chatnpc("<p,happy>You dance well, <~get_viking_name>.");
-        case emote_blow_kiss : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, <~get_viking_name>!");
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,happy>You dance well, <~get_viking_name>.");
+        case seq_1374 : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, <~get_viking_name>!");
         case emote_clap : ~chatnpc("<p,neutral>If you want to applaud someone, <~get_viking_name>, I suggest you find my brother.");
     }
 } else if (divide(%misc_affection, 10) > ^misc_affection_s2_base) {
@@ -472,8 +475,9 @@ if (gender = ^gender_female | %misc_affection = ^misc_affection_not_started) {
         case emote_cheer : ~chatnpc("<p,happy>If you want to cheer someone on, dear, I suggest you find my brother.");
         case emote_beckon : ~chatnpc("<p,happy>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,happy>What's so funny, dear?");
-        case emote_dance : ~chatnpc("<p,happy>You dance well, dear.");
-        case emote_blow_kiss : {
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,happy>You dance well, dear.");
+        case seq_1374 : {
             if(%misc_s3_emote = ^false) {
                 %misc_s3_emote = 1;
                 %misc_affection = add(%misc_affection, 1);

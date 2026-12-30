@@ -24,7 +24,7 @@ if($product ! maple_logs) { // only maple trees can be counted here
 if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
     if (%misc_approval < 127) %misc_approval = add(%misc_approval, 1);
     if (npc_find(0_39_60_54_29, misc_lumberjack, 2, 0) = true) npc_say("Thanks!"); 
-    stat_advance(woodcutting, 1);
+    ~givexp(woodcutting, 1);
     mes("You get some <lowercase(oc_name($product))> and give them to Lumberjack Leif.");
     return (true);
 }

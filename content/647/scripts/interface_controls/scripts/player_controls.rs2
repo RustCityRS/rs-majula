@@ -163,9 +163,8 @@ p_stopaction;
 ~lunar_emote_copy($anim); // Lunar Diplomacy's Ethereal Mimic
 anim($anim, 20);
 // p_delay(~seqlength20ms($anim));
-// 289 tells Throne of Miscellania of the emote (~misc_quest_handle_emote):
-// waits for the Throne of Miscellania port.
-// ~misc_quest_handle_emote($anim); // For throne of miscellania quest
+// 289: Throne of Miscellania is told of the emote.
+~misc_quest_handle_emote($anim);
 
 [label,lockemote_mime_event]
 if (p_finduid(uid) = true) {

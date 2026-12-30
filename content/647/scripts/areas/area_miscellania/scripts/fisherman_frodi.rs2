@@ -21,7 +21,7 @@ if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
     if (%misc_approval < 127) { %misc_approval = add(%misc_approval, 1); }
     // Secondary pointer, because if primary, it overrides fishing pointers.
     if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) .npc_say("Thanks!");
-    stat_advance(fishing, 1);
+    ~givexp(fishing, 1);
     mes("<substring($fishing_mes, 0, sub(string_length($fishing_mes), 1))> and give it to Fisherman Frodi.");
     return (true);
 }

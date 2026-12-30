@@ -59,7 +59,7 @@ if(last_useitem = misc_giant_pen) {
 if (%misc_quest = 0) {
     %misc_quest = ^misc_talked_to_king;
     %misc_approval = ^MISC_APPROVAL_25_PERCENT; // reset approval
-    ~send_quest_progress(questlist:misc, %misc_quest, ^misc_complete);
+    ~send_quest_progress(^questlist_misc, %misc_quest, ^misc_complete);
 }
 if (gender = ^gender_male) {
     ~chatnpc("<p,neutral>You will have to convince my daughter, Princess Astrid, to marry you.");

@@ -4,3 +4,16 @@ if(%misc_visited = ^false) {
     %misc_approval = ^MISC_APPROVAL_25_PERCENT;
 }
 @music_playbyregion(coord);
+
+// 2011 wiki, Throne of Miscellania (oldid=557853): leaving the island after starting the quest
+// and before finishing it puts the approval rating back to 25 percent. Etceteria (40_60) is on
+// the island. It also says the emotes must be done again; which steps are undone is in no source
+// found, so they are kept (board: travel-miscellania).
+[mapzoneexit,0_39_60]
+@miscellania_left_island;
+
+[mapzoneexit,0_40_60]
+@miscellania_left_island;
+
+[label,miscellania_left_island]
+if (inzone(0_39_60_0_0, 3_40_60_63_63, coord) = false & 

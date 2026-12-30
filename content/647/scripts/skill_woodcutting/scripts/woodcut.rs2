@@ -75,29 +75,27 @@ if ($axe = null) {
 }
 
 // after axe
-// 289 turns players away from Miscellania's maples here until the Throne of
-// Miscellania lets them (%misc_quest, %misc_approval, Lumberjack Leif); that
-// quest is not ported, so neither is the check.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if($product = maple_logs) {
-//         if(%misc_quest < ^misc_king_signed_treaty) {
-//             if (npc_find(0_39_60_54_29, lumberjack_leif, 2, 0) = true) {
-//                 ~chatnpc("<p,angry>Hey! This is the Queen's forest. You'll need her approval to make use of it.");
-//             }
-//             return;
-//         }
-//         if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//             if (npc_find(0_39_60_54_29, lumberjack_leif, 2, 0) = true) {
-//                 if(%misc_quest = ^misc_complete) {
-//                     ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//                 } else {
-//                     ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//                 }
-//             }
-//             return;
-//         }
-//     }
-// }
+// 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if($product = maple_logs) {
+        if(%misc_quest < ^misc_king_signed_treaty) {
+            if (npc_find(0_39_60_54_29, misc_lumberjack, 2, 0) = true) {
+                ~chatnpc("<p,angry>Hey! This is the Queen's forest. You'll need her approval to make use of it.");
+            }
+            return;
+        }
+        if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+            if (npc_find(0_39_60_54_29, misc_lumberjack, 2, 0) = true) {
+                if(%misc_quest = ^misc_complete) {
+                    ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+                } else {
+                    ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+                }
+            }
+            return;
+        }
+    }
+}
 
 // https://youtu.be/T3IRz4hZcjc?si=4jBFvTwMwqPXuAxf&t=63
 // sound on first chop
@@ -134,27 +132,27 @@ if ($data = null) {
 }
 // after axe
 def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
-// 289's Miscellania check again, as in attempt_cut_tree: not ported.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if($product = maple_logs) {
-//         if(%misc_quest < ^misc_king_signed_treaty) {
-//             if (npc_find(0_39_60_54_29, lumberjack_leif, 2, 0) = true) {
-//                 ~chatnpc("<p,angry>Hey! This is the Queen's forest. You'll need her approval to make use of it.");
-//             }
-//             return;
-//         }
-//         if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//             if (npc_find(0_39_60_54_29, lumberjack_leif, 2, 0) = true) {
-//                 if(%misc_quest = ^misc_complete) {
-//                     ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//                 } else {
-//                     ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//                 }
-//             }
-//             return;
-//         }
-//     }
-// }
+// 289: Miscellania's check again, as in attempt_cut_tree.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if($product = maple_logs) {
+        if(%misc_quest < ^misc_king_signed_treaty) {
+            if (npc_find(0_39_60_54_29, misc_lumberjack, 2, 0) = true) {
+                ~chatnpc("<p,angry>Hey! This is the Queen's forest. You'll need her approval to make use of it.");
+            }
+            return;
+        }
+        if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+            if (npc_find(0_39_60_54_29, misc_lumberjack, 2, 0) = true) {
+                if(%misc_quest = ^misc_complete) {
+                    ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+                } else {
+                    ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+                }
+            }
+            return;
+        }
+    }
+}
 // i think it checks level here? thats the case with fishing at least
 def_int $level = db_getfield($data, woodcutting_trees:levelrequired, 0);
 if (stat(woodcutting) < $level) {
@@ -196,8 +194,7 @@ if ($respawnrate = 0) {
 }
 if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
     def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
-    // 289 hands Miscellania's maples to Lumberjack Leif here
-    // (~leif_intercept_wood); the Throne of Miscellania is not ported.
+    if (~leif_intercept_wood(db_getfield($data, woodcutting_trees:product, 0)) = true) { return; } // Miscellania: Leif takes the maples.
     // 289 pays with stat_advance; 2011's xp counter counts what ~givexp pays.
     if ($product = null) {
         // 2011's ivy gives no logs (2011 wiki, Ivy); the message is

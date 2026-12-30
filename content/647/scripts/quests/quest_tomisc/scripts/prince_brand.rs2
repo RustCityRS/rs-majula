@@ -458,8 +458,9 @@ if (gender = ^gender_male | %misc_affection = ^misc_affection_not_started) {
         case emote_cheer, emote_clap : ~chatnpc("<p,neutral>Thank you.");
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,confused>What's so funny?");
-        case emote_dance : ~chatnpc("<p,quiz>You dance well.");
-        case emote_blow_kiss : ~chatnpc("<p,neutral>Sorry, but I'm not interested.");
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,quiz>You dance well.");
+        case seq_1374 : ~chatnpc("<p,neutral>Sorry, but I'm not interested.");
     }
 } else if (divide(%misc_affection, 10) = ^misc_affection_s1_base) {
     switch_seq ($anim) {
@@ -475,8 +476,9 @@ if (gender = ^gender_male | %misc_affection = ^misc_affection_not_started) {
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,confused>What's so funny, Madam?");
         case emote_glass_box, emote_climbing_rope, emote_mime_lean, emote_glass_wall : ~chatnpc("<p,laugh>You are silly!");
-        case emote_dance : ~chatnpc("<p,quiz>You dance well, Madam.");
-        case emote_blow_kiss : ~chatnpc("<p,shock>Let's not get ahead of ourselves now, Madam?");
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,quiz>You dance well, Madam.");
+        case seq_1374 : ~chatnpc("<p,shock>Let's not get ahead of ourselves now, Madam?");
     }
 } else if (divide(%misc_affection, 10) = ^misc_affection_s2_base) {
     switch_seq ($anim) {
@@ -486,8 +488,9 @@ if (gender = ^gender_male | %misc_affection = ^misc_affection_not_started) {
         case emote_beckon : ~chatnpc("<p,neutral>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,neutral>What's so funny, <~get_viking_name>?");
         case emote_glass_box, emote_climbing_rope, emote_mime_lean, emote_glass_wall : ~chatnpc("<p,neutral>You are silly!");
-        case emote_dance : ~chatnpc("<p,quiz>You dance well, <~get_viking_name>.");
-        case emote_blow_kiss : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, <~get_viking_name>!");
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,quiz>You dance well, <~get_viking_name>.");
+        case seq_1374 : ~chatnpc("<p,neutral>Let's not get ahead of ourselves now, <~get_viking_name>!");
         case emote_clap : ~chatnpc("<p,happy>Thank you, <~get_viking_name>.");
     }
 } else if (divide(%misc_affection, 10) > ^misc_affection_s2_base) {
@@ -497,8 +500,9 @@ if (gender = ^gender_male | %misc_affection = ^misc_affection_not_started) {
         case emote_cheer : ~chatnpc("<p,happy>Thank you. It's nice to be appreciated.");
         case emote_beckon : ~chatnpc("<p,happy>I'm staying right here.");
         case emote_laugh : ~chatnpc("<p,happy>What's so funny, darling?");
-        case emote_dance : ~chatnpc("<p,happy>You dance well, darling.");
-        case emote_blow_kiss : {
+        // 2011 wiki (oldid=557853): any of Dance, Headbang, Twirl, Jig
+        case emote_dance, seq_2106, seq_2107, seq_2108 : ~chatnpc("<p,happy>You dance well, darling.");
+        case seq_1374 : {
             if(%misc_s3_emote = ^false) {
                 %misc_s3_emote = 1;
                 %misc_affection = add(%misc_affection, 1);
