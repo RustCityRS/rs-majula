@@ -11,6 +11,7 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::BACKPACK;
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
 
@@ -151,5 +152,34 @@ fn forgiveness_start_and_order_slip() {
         assert_eq!(held(engine, &client, "ra3_note"), 0, "slip taken");
         assert_eq!(held(engine, &client, "ra3_package"), 1, "package given");
         assert_eq!(stage(engine, &client), 30, "package stage");
+    });
+}
+
+/// The reward's hand cannon asks for the finished quest (param_743 = 160), which the
+/// client's quest script counts at 90.
+#[test]
+fn the_hand_cannon_can_be_wielded_after_the_quest_gap() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        let mut client: HarnessClient = engine.harness_login_returning("forgive_b").expect("login");
+        engine.tick();
+        let obj = engine.cache.objs.get_by_debugname("ra3_arquebus").unwrap().id;
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let player = engine.harness_player_mut(client.pid).unwrap();
+        for skill in 0..player.stats.levels.len() {
+            player.stats.levels[skill] = 99;
+            player.stats.base_levels[skill] = 99;
+            player.stats.xp[skill] = 130_344_310;
+        }
+        player.invs.get_mut(&inv).expect("backpack").set(0, obj, 1);
+        set_stage(engine, &client, 90);
+
+        client.if_button(2, BACKPACK, 0, obj);
+        engine.tick();
+
+        let player = engine.harness_player(client.pid).unwrap();
+        assert!(player.invs.get(&worn).is_some_and(|w| w.has_at(3, obj)));
     });
 }
