@@ -13,6 +13,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
@@ -1302,6 +1303,8 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
 const ATTACK: usize = 0;
 const STRENGTH: usize = 2;
 const HITPOINTS: usize = 3;
+/// The xp of level 99, in tenths. With less, the first hit would open a level-up box.
+const XP_99: i32 = 130_344_310;
 const RUNECRAFT: usize = 20;
 
 fn coord_of(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
@@ -1355,6 +1358,7 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
             let player = engine.harness_player_mut(pid).unwrap();
             player.stats.levels[stat] = 99;
             player.stats.base_levels[stat] = 99;
+            player.stats.xp[stat] = XP_99;
         }
         ready_to_fight(engine, &mut client);
         dream_talk(engine, &mut client, "lunar_moon_dream_man", &["Of course, I'm ready."]);
@@ -1477,11 +1481,14 @@ fn lunar_diplomacy_every_suqah_drops_its_hide_big_bones_and_grimy_herbs() {
                     .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
                     .map(|(nid, c)| (nid, c.x(), c.y(), c.z()))
                     .unwrap();
+                // The others attack first, and whoever they fight cannot fight this one.
+                world::calm(engine, x, z, 20);
                 // A suqah hits up to 109, more than a new player has.
                 for stat in [ATTACK, STRENGTH, HITPOINTS] {
                     let player = engine.harness_player_mut(pid).unwrap();
                     player.stats.levels[stat] = 99;
                     player.stats.base_levels[stat] = 99;
+                    player.stats.xp[stat] = XP_99;
                 }
                 ready_to_fight(engine, &mut client);
                 engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
