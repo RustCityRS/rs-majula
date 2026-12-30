@@ -344,7 +344,12 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
         demon.default_mode = NpcMode::None;
         demon.interaction.target_op = Some(NpcMode::None as u8);
         demon.pathing.clear_waypoints();
+        // Stops the player's own attacks, and lets a hit already on its way land.
         for _ in 0..8 {
+            let (x, z) = coord(engine, pid);
+            let level = engine.harness_player(pid).unwrap().pathing.coord.y();
+            engine.harness_telejump(pid, x, level, z);
+            heal(engine, pid);
             engine.tick();
             client.packets();
         }
@@ -365,10 +370,11 @@ fn a_nechryael_summons_up_to_two_death_spawns() {
             }
         }
         assert!(taken > 0, "the death spawns attack");
-        assert_eq!(
-            engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS],
-            unhurt,
-            "a ring of recoil does not reach the nechryael"
+        // It may regenerate, but recoil would only take from it.
+        let left = engine.get_npc(nid).unwrap().npc.stats.levels[NPC_HITPOINTS];
+        assert!(
+            left >= unhurt,
+            "a ring of recoil does not reach the nechryael: {unhurt} then {left}"
         );
     });
 }
