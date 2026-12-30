@@ -26048,6 +26048,9 @@ name=Gate
 cursor1=1,cursor_open
 cursor2=2,cursor_search
 desc=A very solid looking gate.
+category=double_door_open_and_close_left
+param=next_loc_stage,inacmetalgateopenl
+param=open_sound,grate_open
 
 // 2392
 [legendsguildgater]
@@ -26059,6 +26062,9 @@ name=Gate
 cursor1=1,cursor_open
 cursor2=2,cursor_search
 desc=A very solid looking gate.
+category=double_door_open_and_close_right
+param=next_loc_stage,inacmetalgateopenr
+param=open_sound,grate_open
 
 // 2393
 [goal_gnomeball_game]
@@ -32348,6 +32354,8 @@ name=Cupboard
 cursor1=1,cursor_open
 occlude=yes
 desc=An antique by anyones standards.
+category=cupboard_closed
+param=cupboard_other,legends_cupboardopen
 
 // 2886
 [legends_cupboardopen]
@@ -32365,6 +32373,8 @@ name=Open Cupboard
 cursor1=2,cursor_search
 occlude=yes
 desc=An antique by anyone's standards, however, it might have something interesting in it.
+category=cupboard_opened
+param=cupboard_other,legends_cupboard
 
 // 2887
 [kharazi_jungle_tree_logs]
@@ -32388,6 +32398,8 @@ name=Jungle Tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=Looks good for logging.
+category=jungle_tree
+param=next_loc_stage,junglestump_kharazi
 
 // 2888
 [dng_mine_tunnel_mid]
@@ -32418,6 +32430,8 @@ name=Jungle Tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=Home to many unusual creatures.
+category=jungle_tree
+param=next_loc_stage,junglestump_kharazi
 
 // 2890
 [kharazi_jungle_tree2]
@@ -32431,6 +32445,8 @@ name=Jungle Tree
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A leafy tree.
+category=jungle_tree
+param=next_loc_stage,junglestump_kharazi
 
 // 2891
 [junglestump_kharazi]
@@ -32453,6 +32469,8 @@ name=Jungle Bush
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A jungle bush, quite common to these areas.
+category=jungle_bush
+param=next_loc_stage,kharazi_jungle_plant1_slashed
 
 // 2893
 [kharazi_jungle_plant2]
@@ -32466,6 +32484,8 @@ name=Jungle Bush
 cursor1=1,cursor_woodcutting
 occlude=yes
 desc=A jungle bush, quite common to these areas.
+category=jungle_bush
+param=next_loc_stage,kharazi_jungle_plant1_slashed
 
 // 2894
 [kharazi_jungle_plant1_slashed]
@@ -32493,6 +32513,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=953
 desc=A door to the Legends Guild.
+category=double_door_open_and_close_left
+param=next_loc_stage,inac_legendsguilddoorl
+param=open_sound,door_open
 
 // 2897
 [legendsguilddoorr]
@@ -32508,6 +32531,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=953
 desc=A door to the Legends Guild.
+category=double_door_open_and_close_right
+param=next_loc_stage,inac_legendsguilddoorr
+param=open_sound,door_open
 
 // 2898
 [inac_legendsguilddoorl]
@@ -32712,6 +32738,8 @@ name=Ancient Gate
 cursor1=1,cursor_open
 cursor2=2,cursor_search
 desc=This gate has a horribly complex locking mechanism.
+category=double_door_open_and_close_left
+param=next_loc_stage,inac_lglockpickgatebottoml
 
 // 2913
 [lglockpickgatebottomr]
@@ -32725,6 +32753,8 @@ name=Ancient Gate
 cursor1=1,cursor_open
 cursor2=2,cursor_search
 desc=This gate has a horribly complex locking mechanism.
+category=double_door_open_and_close_right
+param=next_loc_stage,inac_lglockpickgatebottomr
 
 // 2914
 [inac_lglockpickgatebottoml]
@@ -32791,6 +32821,7 @@ model=8,model_685
 name=Boulder
 occlude=yes
 desc=A huge lump of rock.
+category=boulder_legends
 
 // 2920
 [mine_test_boulder2]
@@ -32804,6 +32835,7 @@ model=8,model_685
 name=Boulder
 occlude=yes
 desc=A huge lump of rock.
+category=boulder_legends
 
 // 2921
 [mine_test_boulder3]
@@ -32817,6 +32849,7 @@ model=8,model_685
 name=Boulder
 occlude=yes
 desc=A huge lump of rock.
+category=boulder_legends
 
 // 2922
 [lgstrengthtrialgatel]
@@ -32828,6 +32861,8 @@ model=1,model_37609
 name=Ancient Gate
 cursor1=1,cursor_open
 desc=A heavily constructed, cast-iron, ancient gateway.
+category=double_door_open_and_close_left
+param=next_loc_stage,lgstrengthtrialgate_inact_l
 
 // 2923
 [lgstrengthtrialgater]
@@ -32840,6 +32875,8 @@ model=1,model_37609
 name=Ancient Gate
 cursor1=1,cursor_open
 desc=A heavily constructed, cast-iron, ancient gateway.
+category=double_door_open_and_close_right
+param=next_loc_stage,lgstrengthtrialgate_inact_r
 
 // 2924
 [lgstrengthtrialgate_inact_l]
