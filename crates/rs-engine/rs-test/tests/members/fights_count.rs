@@ -95,17 +95,23 @@ fn add(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> Nid {
     *new.first().unwrap_or_else(|| panic!("{name} is added"))
 }
 
-/// Fights the npc, a hit from beaten, until `done`. Panics with what the player was told when that
-/// never comes.
+/// Fights the npc, a hit from beaten, until `done`. Its Defence is lowered to 1 as well, so that
+/// the end does not hang on the dice: the Phoenix's Defence of 191 took most of an unarmed
+/// fighter's hits. The bound is only there to end a fight that never comes: it is well past the few
+/// swings one takes, and short of the 500 ticks an added npc lasts. Panics with what the player was
+/// told.
 fn fight(
     engine: &mut Engine,
     client: &mut HarnessClient,
     nid: Nid,
     done: impl Fn(&Engine, &HarnessClient) -> bool,
 ) -> Vec<String> {
-    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+    let npc = engine.get_npc_mut(nid).unwrap();
+    for stat in [NpcStat::Hitpoints, NpcStat::Defence] {
+        npc.npc.stats.levels[stat as usize] = 1;
+    }
     let mut log = Vec::new();
-    for tick in 0..300 {
+    for tick in 0..450 {
         if done(engine, client) {
             return log;
         }
