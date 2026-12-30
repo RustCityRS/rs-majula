@@ -1300,6 +1300,7 @@ fn lunar_diplomacy_the_mimic_is_copied_five_times() {
 
 const ATTACK: usize = 0;
 const STRENGTH: usize = 2;
+const HITPOINTS: usize = 3;
 const RUNECRAFT: usize = 20;
 
 fn coord_of(engine: &Engine, pid: Pid) -> (u16, u16, u8) {
@@ -1340,7 +1341,8 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
         let (mut client, pid) = finish_setup(engine, "lunar_me2");
         wear(engine, pid, 3, "lunar_moonclan_liminal_staff");
         // Levels set directly: a level-up box would interrupt the talk.
-        for stat in [ATTACK, STRENGTH] {
+        // Me hits as hard as the player and has as many life points.
+        for stat in [ATTACK, STRENGTH, HITPOINTS] {
             let player = engine.harness_player_mut(pid).unwrap();
             player.stats.levels[stat] = 99;
             player.stats.base_levels[stat] = 99;
@@ -1357,7 +1359,7 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
         let mut moved = false;
         // A shuffle every 25 ticks; one of its three layouts is the start's own, so up to eight.
         for _ in 0..200 {
-            set_varbit(engine, pid, "life_points", 100);
+            set_varbit(engine, pid, "life_points", 990);
             client.send(ClientProt::NoTimeout, &[]);
             engine.tick();
             moved |= coord_of(engine, pid) != start;
@@ -1371,7 +1373,7 @@ fn lunar_diplomacy_me_and_the_oneiromancer_complete_the_quest() {
             if quest(engine, pid) != 180 {
                 break;
             }
-            set_varbit(engine, pid, "life_points", 100);
+            set_varbit(engine, pid, "life_points", 990);
             if let Some(me) = on_island(engine, "quest_lunar_mirror_of_player") {
                 client.op_npc(2, me);
             }
@@ -1465,7 +1467,8 @@ fn lunar_diplomacy_every_suqah_drops_its_hide_big_bones_and_grimy_herbs() {
                     .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord))
                     .map(|(nid, c)| (nid, c.x(), c.y(), c.z()))
                     .unwrap();
-                for stat in [ATTACK, STRENGTH] {
+                // A suqah hits up to 109, more than a new player has.
+                for stat in [ATTACK, STRENGTH, HITPOINTS] {
                     let player = engine.harness_player_mut(pid).unwrap();
                     player.stats.levels[stat] = 99;
                     player.stats.base_levels[stat] = 99;
@@ -1491,7 +1494,7 @@ fn lunar_diplomacy_every_suqah_drops_its_hide_big_bones_and_grimy_herbs() {
                     if tick % 8 == 0 {
                         client.op_npc(2, nid);
                     }
-                    set_varbit(engine, pid, "life_points", 100);
+                    set_varbit(engine, pid, "life_points", 990);
                     client.send(ClientProt::NoTimeout, &[]);
                     engine.tick();
                     client.packets();
