@@ -170,8 +170,9 @@ p_delay(3);
 if(npc_findexact(0_44_56_35_14, death_troll_thrower5) = true) {
     npc_facesquare(0_44_56_29_12);
     p_delay(1);
-    // 289 plays troll_rock_throw (seq 1142) here: cache 786 has no seq 1142, and 2011's thrower is
-    // remodelled. Its throw anim is not found, so none is played.
+    // 289 plays troll_rock_throw (seq 1142) here. STAND-IN: 2011's remodelled thrower plays 13790, its
+    // attack_anim (see all.npc).
+    npc_anim(npc_param(attack_anim), 0);
     spotanim_npc(troll_rock_launch, 0, 0);
     ~coord_projectile(0_44_56_35_14, 0_44_56_26_11, troll_rock_travel, 36, 437, 31, 51, 0, 128, 2);
     // 289 plays the synths troll_with_rock_attack and rock_impact (at 52) here. Neither is found at 647

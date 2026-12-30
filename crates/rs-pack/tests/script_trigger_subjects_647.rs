@@ -74,7 +74,10 @@ fn script_files() -> Vec<PathBuf> {
 fn subject_kind(trigger: &str) -> Option<&'static str> {
     let targeted = trigger.ends_with('t') || trigger.ends_with('u');
     let starts = |p: &str| trigger.starts_with(p);
-    if starts("ai_") {
+    if starts("ai_con") {
+        // `[ai_contimer,...]` runs on a controller, not an npc.
+        Some("controller")
+    } else if starts("ai_") {
         Some("npc")
     } else if targeted {
         None
@@ -95,6 +98,7 @@ fn every_trigger_subject_names_something() {
     let obj = registry("obj");
     let loc = registry("loc");
     let category = registry("category");
+    let controller = registry("controller");
     let root = repo_root();
     let mut checked = 0;
     let mut unknown = Vec::new();
@@ -123,6 +127,7 @@ fn every_trigger_subject_names_something() {
                 None => match kind {
                     "npc" => npc.contains(subject),
                     "obj" => obj.contains(subject),
+                    "controller" => controller.contains(subject),
                     _ => loc.contains(subject),
                 },
             };

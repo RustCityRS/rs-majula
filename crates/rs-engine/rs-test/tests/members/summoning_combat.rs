@@ -446,3 +446,69 @@ fn no_player_attacks_a_familiar() {
         no_script_errors(engine, "attacking a familiar");
     });
 }
+
+/// A familiar killed while its owner has a window open goes at once, with the window left open: it
+/// does not regenerate and walk on behind the window, and what it carries still falls.
+#[test]
+fn a_familiar_killed_while_a_box_is_open_does_not_stand_up_again() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = summoner(engine, "lorecb9", FALADOR_GATE);
+        let pid = client.pid;
+        let wolf = summon(engine, &mut client, "lore_wolf");
+        let wolf = sturdy(engine, wolf);
+        // The spirit wolf carries nothing in play; a load put in its inv here goes through the
+        // same drop as a beast of burden's.
+        let lore_bob = id(engine, "inv", "lore_bob");
+        let coal = id(engine, "obj", "coal");
+        engine
+            .harness_player_mut(pid)
+            .unwrap()
+            .invs
+            .entry(lore_bob)
+            .or_insert_with(|| rs_inv::Inventory::new(30))
+            .set(0, coal, 1);
+        let guard = sturdy(engine, npc_near(engine, "guard1", FALADOR_GATE));
+        client.op_npc_t(
+            guard,
+            com("lore_stats_side:attack_button"),
+            0xFFFF,
+            TypeId::NULL,
+        );
+        // The combat stats have no experience, so the wolf's first hits level one up.
+        assert!(
+            until(engine, &mut client, 600, |e| !e
+                .harness_player(pid)
+                .unwrap()
+                .can_access()),
+            "a level-up box opens"
+        );
+        assert!(
+            until(engine, &mut client, 30, |e| attacking(e, guard)
+                == Some(wolf)),
+            "the guard fights the wolf"
+        );
+        engine.get_npc_mut(wolf).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        assert!(
+            until(engine, &mut client, 300, |e| e.get_npc(wolf).is_none()),
+            "the dead wolf goes while the box is still open"
+        );
+        assert!(
+            !engine.harness_player(pid).unwrap().can_access(),
+            "the box is left open"
+        );
+        assert_eq!(
+            varp(engine, &client, "follower_obj"),
+            -1,
+            "the familiar is cleared"
+        );
+        let held = engine
+            .harness_player(pid)
+            .unwrap()
+            .invs
+            .get(&lore_bob)
+            .and_then(|i| i.get(0));
+        assert!(held.is_none(), "the load is dropped");
+        no_script_errors(engine, "a death behind a box");
+    });
+}

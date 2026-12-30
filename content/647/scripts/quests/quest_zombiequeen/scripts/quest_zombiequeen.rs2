@@ -180,7 +180,8 @@ if($item = zqbonekey) {
 // no nothing interesting happens
 
 [oploc4,zqquest_cavedoor_lower_open] @enter_rash_tomb;
-[oploc4,zqquest_cavedoor_lower_r_open] @enter_rash_tomb;
+// The cache has "Enter" as the right door's third option and the left door's fourth.
+[oploc3,zqquest_cavedoor_lower_r_open] @enter_rash_tomb;
 [oplocu,zqquest_cavedoor_lower_open] @enter_rash_tomb;
 [oplocu,zqquest_cavedoor_lower_r_open] @enter_rash_tomb;
 

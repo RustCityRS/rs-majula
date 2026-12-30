@@ -9,6 +9,8 @@ if (~check_spell_requirements($spell_data) = false) {
 p_opplayert(db_getfield($spell_data, magic_spell_table:spellcom, 0));
 
 [applayert,magic:sb0] ~pvp_default_spell(^wind_strike);
+// The 2011 wiki says Wind Rush "cannot be used on other players"; cache 786 gives sb49 a player target.
+[applayert,magic:sb49] ~pvp_default_spell(^wind_rush);
 [applayert,magic:sb2] ~pvp_default_spell(^water_strike);
 [applayert,magic:sb4] ~pvp_default_spell(^earth_strike);
 [applayert,magic:sb6] ~pvp_default_spell(^fire_strike);
