@@ -218,8 +218,8 @@ if(loc_type = viking_anvil) {
     }
 }
 
-// Legends' Quest's golden bowl waits for the quest's port.
-// if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
+// Legends' Quest: the golden bowl.
+if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
 if (last_useitem = quest_lunar_magic_bar & loc_type = viking_anvil) @lunar_smith_helm;
 if (last_useitem = gold_bar & %dwarfrock_quest >= 60 & %dwarfrock_quest < 110) @dwarfrock_make_helmet;
 if (oc_category(last_useitem) = category_151) @smithing_anvil_interface(last_useitem);
