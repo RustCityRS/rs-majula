@@ -56,7 +56,7 @@ if (%slug2_main = ^slug2_has_runes & %slug2_queen_door = ^slug2_prince_fight) {
     return;
 }
 mes("A flash of light springs from the door, burning your hand.");
-sound_synth(slug2_light_flash, 0, 0);
+sound_synth(slug2_light_flash, 1, 0);
 ~player_damage(^hitmark_damage, 50);
 
 // The dead sea slug: obj slug2_seaslug_young, op3 Take.

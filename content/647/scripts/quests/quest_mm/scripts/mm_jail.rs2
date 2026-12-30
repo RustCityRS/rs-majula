@@ -7,7 +7,7 @@ if(stat_random(thieving, 95, 295) = false) { // TODO: actual rate
 }
 mes("You manage to pick the lock.");
 stat_advance(thieving, 15);
-sound_synth(locked, 0, 0);
+sound_synth(locked, 1, 0);
 ~open_and_close_door2(mm_jail_door_inactive, ~check_axis(coord, loc_coord, loc_angle), iron_door_open);
 
 [oploc1,mm_jail_door_unpickable]
@@ -191,7 +191,7 @@ while(huntnext = true) {
             npc_facesquare(coord);
             if(p_finduid(uid) = true) p_delay(0);
             npc_anim(m_gorilla_attack, 0);
-            sound_synth(gorilla_bigpunch, 0, 0);
+            sound_synth(gorilla_bigpunch, 1, 0);
             huntall(coord, 1, ^vis_lineofsight);
             if(huntnext = true) {
                 if_close;
