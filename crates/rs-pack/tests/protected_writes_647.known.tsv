@@ -7,5 +7,3 @@
 [ai_queue4,elid_golem_white]	[ai_queue4,elid_golem_white] @elid_golem_gone;	nothing queues 4 on the golems, so it never runs; the golems' leaving is still to build
 [ai_queue4,elid_golem_grey]	[ai_queue4,elid_golem_grey] @elid_golem_gone;	nothing queues 4 on the golems, so it never runs; the golems' leaving is still to build
 [ai_queue3,ics_little_het]	~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");	fixed on feat/647-icthlarins_little_helper-finish (queue ics_guardian_down); remove with it
-[ai_queue3,hauntedmine_boss_ghost]	if (%hauntedmine = ^hauntedmine_started) {	fixed by PR #449 (queue hauntedmine_boss_death); remove with it
-[ai_queue3,hauntedmine_boss_ghost]	%hauntedmine = ^hauntedmine_boss_dead;	fixed by PR #449 (queue hauntedmine_boss_death); remove with it
