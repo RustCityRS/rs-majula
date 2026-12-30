@@ -40,3 +40,18 @@
 // 2011's: cache 786: Blaze (firedup_tender1) is on the cliffs by the River Salve at 53_54 and
 // beacon 1 (loc 38448) is at 3396,3464 (l53_54 4,8); Fyre (firedup_tender2) tends beacon 2
 // (loc 38449) at 3343,3510 (l52_54 15,54).
+
+// The All Fired Up activity, beacons 1 to 8 (A = 2011 wiki, All Fired Up (activity), revid
+// 518568; N = Beacon Network, revid 521298).
+// A: "If the fire drops low, another 5 logs can be added". STAND-IN: how long before burning out
+// a beacon shows as dying; no source, 200 ticks (two minutes).
+^firedup_dying_ticks = 200
+// STAND-IN: how often burn timers are looked at; 10 ticks.
+^firedup_burn_interval = 10
+// STAND-IN: exact burn times in ticks by log; A gives only "about" figures, these follow them.
+^firedup_burn_logs = 1300
+^firedup_burn_oak = 1350
+^firedup_burn_willow = 1450
+^firedup_burn_maple = 1575
+^firedup_burn_yew = 1650
+^firedup_burn_magic = 1800

@@ -8,8 +8,9 @@
 //       firedup_tender1/2 (Blaze Sharpeye, Squire Fyre) and locs 38448/38449 (beacons 1 and 2).
 // Files: firedup.rs2 (this: the stages, the beacons, the completion), firedup_blaze.rs2,
 // firedup_fyre.rs2, firedup_roald.rs2 (King Roald's talk), firedup_journal.rs2.
-// Not built: the All Fired Up activity (beacons 3-14, the ring, gloves and Inferno adze, the
-// burn-out timers); it has its own spec (activities/all_fired_up.toml).
+// The All Fired Up activity (spec activities/all_fired_up.toml): beacons 1 to 8, their burn
+// timers, XP and the Ring of fire are built here; keepers are in firedup_keepers.rs2.
+// Not built: beacons 9 to 14, the gloves and Inferno adze.
 
 [proc,firedup_set_progress](int $stage)
 %firedup_quest = $stage;
@@ -22,29 +23,44 @@ if (%priestperil < ^priestperil_complete | stat(firemaking) < 43) {
 }
 return(true);
 
-// Beacon 1 beside Blaze (3396,3464) or beacon 2 beside Fyre (3343,3510); 0 for any other.
-// C: both share their child locs with beacons 3 to 14's, so the clicked loc's coord tells them
-// apart.
+// The beacon (1-8) whose loc was clicked, 0 for any other. C: the beacons share child locs, so
+// the loc's coord tells them apart. 3 to 8 as map l51_55 to l46_54 place them.
 [proc,firedup_beacon]()(int)
-if (loc_coord = 0_53_54_4_8) {
-    return(1);
+switch_coord (loc_coord) {
+    case 0_53_54_4_8 : return(1);
+    case 0_52_54_15_54 : return(2);
+    case 0_51_55_14_5 : return(3);
+    case 0_50_55_36_7 : return(4);
+    case 0_49_55_34_16 : return(5);
+    case 0_48_54_15_60 : return(6);
+    case 0_47_54_26_62 : return(7);
+    case 0_46_54_24_60 : return(8);
+    case default : return(0);
 }
-if (loc_coord = 0_52_54_15_54) {
-    return(2);
-}
-return(0);
 
 [proc,firedup_beacon_state](int $beacon)(int)
-if ($beacon = 1) {
-    return(%firedup_loc1);
+switch_int ($beacon) {
+    case 1 : return(%firedup_loc1);
+    case 2 : return(%firedup_loc2);
+    case 3 : return(%firedup_loc3);
+    case 4 : return(%firedup_loc4);
+    case 5 : return(%firedup_loc5);
+    case 6 : return(%firedup_loc6);
+    case 7 : return(%firedup_loc7);
+    case 8 : return(%firedup_loc8);
+    case default : return(0);
 }
-return(%firedup_loc2);
 
 [proc,firedup_beacon_set](int $beacon, int $state)
-if ($beacon = 1) {
-    %firedup_loc1 = $state;
-} else {
-    %firedup_loc2 = $state;
+switch_int ($beacon) {
+    case 1 : %firedup_loc1 = $state;
+    case 2 : %firedup_loc2 = $state;
+    case 3 : %firedup_loc3 = $state;
+    case 4 : %firedup_loc4 = $state;
+    case 5 : %firedup_loc5 = $state;
+    case 6 : %firedup_loc6 = $state;
+    case 7 : %firedup_loc7 = $state;
+    case 8 : %firedup_loc8 = $state;
 }
 
 // The first log type held with at least $count of it, or null: "twenty logs of the same type"
@@ -83,12 +99,37 @@ return(false);
 // Unlit beacon, no op: logs used on it. T: twenty logs of one type.
 [oplocu,unlit_beacon]
 @firedup_add_logs;
+[oplocu,unlit_beacon_38437]
+@firedup_add_logs;
+[oplocu,unlit_beacon_38438]
+@firedup_use_on_laid;
+[oplocu,beacon_38440]
+@firedup_add_logs;
+// Add-logs by the loc's own op, after the quest.
+[oploc1,unlit_beacon]
+@firedup_add_logs_op;
+[oploc1,unlit_beacon_38437]
+@firedup_add_logs_op;
+[oploc1,unlit_beacon_38438]
+@firedup_light;
+[oploc1,beacon_38440]
+@firedup_add_logs_op;
+
+[label,firedup_add_logs_op]
+if (%firedup_quest < ^firedup_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@firedup_net_logs(~firedup_logs_held(^firedup_light_logs));
 [oplocu,unlit_beacon_38430]
 @firedup_use_on_laid;
 [oplocu,beacon_38432]
 @firedup_add_logs;
 
 [label,firedup_add_logs]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_net_logs(last_useitem);
+}
 def_int $beacon = ~firedup_beacon;
 def_int $state = ~firedup_beacon_state($beacon);
 if ($beacon = 0 | ~firedup_beacon_ready($beacon, $state) = false | $state = ^beacon_laid) {
@@ -107,6 +148,9 @@ if (oc_category(last_useitem) ! category_22 | inv_total(inv, last_useitem) < $ne
 
 // Add-logs on a dying beacon: the first log type held with five.
 [oploc1,beacon_38432]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_net_logs(~firedup_logs_held(^firedup_topup_logs));
+}
 def_int $beacon = ~firedup_beacon;
 def_int $state = ~firedup_beacon_state($beacon);
 if ($beacon = 0 | ~firedup_beacon_ready($beacon, $state) = false) {
@@ -144,6 +188,9 @@ if (last_useitem ! tinderbox) {
 @firedup_light;
 
 [label,firedup_light]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_net_light;
+}
 def_int $beacon = ~firedup_beacon;
 def_int $state = ~firedup_beacon_state($beacon);
 if ($beacon = 0 | $state ! ^beacon_laid | ~firedup_beacon_ready($beacon, $state) = false) {
@@ -175,3 +222,195 @@ stat_advance(firemaking, 55000);
 session_log(^log_adventure, "Quest complete: All Fired Up");
 // No source found: the scroll's picture (a tinderbox) and its zoom.
 ~send_quest_complete2(^questlist_firedup, tinderbox, 250, ^firedup_questpoints, "You have completed All Fired Up!", "20000 coins|5500 Firemaking XP|Access to the All Fired Up activity");
+
+// ---- The activity (after the quest) ----
+
+// A 3.2: the Firemaking level of each beacon; 7 also needs Prayer Guild entry, 8 The Lord of
+// the Desert Tribes... (%lotg_quest, not built, so beacon 8 cannot be lit yet).
+[proc,firedup_beacon_req](int $beacon)(boolean)
+def_int $level = 43;
+switch_int ($beacon) {
+    case 3 : $level = 48;
+    case 4 : $level = 53;
+    case 5 : $level = 59;
+    case 6 : $level = 62;
+    case 7 : $level = 68;
+    case 8 : $level = 72;
+}
+if (stat(firemaking) < $level) {
+    return(false);
+}
+if ($beacon = 7 & %prayer_guild ! 1) {
+    return(false);
+}
+if ($beacon = 8 & %lotg_quest < 18) {
+    return(false);
+}
+return(true);
+
+[proc,firedup_burn_time](obj $logs)(int)
+switch_obj ($logs) {
+    case oak_logs : return(^firedup_burn_oak);
+    case willow_logs : return(^firedup_burn_willow);
+    case maple_logs : return(^firedup_burn_maple);
+    case yew_logs : return(^firedup_burn_yew);
+    case magic_logs : return(^firedup_burn_magic);
+    // STAND-IN: the other log types' burn times, unsourced; as plain logs.
+    case default : return(^firedup_burn_logs);
+}
+
+[proc,firedup_burn_get](int $beacon)(int)
+switch_int ($beacon) {
+    case 1 : return(%firedup_burn1);
+    case 2 : return(%firedup_burn2);
+    case 3 : return(%firedup_burn3);
+    case 4 : return(%firedup_burn4);
+    case 5 : return(%firedup_burn5);
+    case 6 : return(%firedup_burn6);
+    case 7 : return(%firedup_burn7);
+    case 8 : return(%firedup_burn8);
+    case default : return(0);
+}
+
+[proc,firedup_burn_set](int $beacon, int $ticks)
+switch_int ($beacon) {
+    case 1 : %firedup_burn1 = $ticks;
+    case 2 : %firedup_burn2 = $ticks;
+    case 3 : %firedup_burn3 = $ticks;
+    case 4 : %firedup_burn4 = $ticks;
+    case 5 : %firedup_burn5 = $ticks;
+    case 6 : %firedup_burn6 = $ticks;
+    case 7 : %firedup_burn7 = $ticks;
+    case 8 : %firedup_burn8 = $ticks;
+}
+
+// Beacons 1 to 8 burning or dying.
+[proc,firedup_alight]()(int)
+def_int $n = 0;
+def_int $beacon = 1;
+while ($beacon <= 8) {
+    if (~firedup_beacon_state($beacon) >= ^beacon_burning) {
+        $n = calc($n + 1);
+    }
+    $beacon = calc($beacon + 1);
+}
+return($n);
+
+// Logs on a beacon after the quest: twenty lay an unlit one, five feed a dying one.
+[label,firedup_net_logs](obj $logs)
+def_int $beacon = ~firedup_beacon;
+if ($beacon = 0 | $logs = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $state = ~firedup_beacon_state($beacon);
+if ($state = ^beacon_dying) {
+    if (~firedup_feed($beacon, $logs) = false) {
+        ~displaymessage(^dm_default);
+    }
+    return;
+}
+if ($state ! ^beacon_unlit | ~firedup_beacon_req($beacon) = false | oc_category($logs) ! category_22 | inv_total(inv, $logs) < ^firedup_light_logs) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_createfire, 0);
+p_delay(1);
+inv_del(inv, $logs, ^firedup_light_logs);
+~firedup_burn_set($beacon, ~firedup_burn_time($logs));
+~firedup_beacon_set($beacon, ^beacon_laid);
+
+// Five logs add time to a lit beacon, no XP. STAND-IN: how much, unsourced; a quarter of that
+// log's full burn (five logs for twenty), never past full.
+[proc,firedup_feed](int $beacon, obj $logs)(boolean)
+if (oc_category($logs) ! category_22 | inv_total(inv, $logs) < ^firedup_topup_logs) {
+    return(false);
+}
+def_int $full = ~firedup_burn_time($logs);
+def_int $ticks = min(calc(~firedup_burn_get($beacon) + $full / 4), $full);
+inv_del(inv, $logs, ^firedup_topup_logs);
+anim(human_createfire, 0);
+~firedup_burn_set($beacon, $ticks);
+if ($ticks > ^firedup_dying_ticks) {
+    ~firedup_beacon_set($beacon, ^beacon_burning);
+}
+return(true);
+
+// A 3.3, in tenths: each beacon's own XP, plus the bonus of the n-th alight the first time n
+// are alight at once since none were.
+[proc,firedup_xp_beacon](int $beacon)(int)
+switch_int ($beacon) {
+    case 1 : return(2162);
+    case 2 : return(2358);
+    case 3 : return(1938);
+    case 4 : return(1785);
+    case 5 : return(1943);
+    case 6 : return(867);
+    case 7 : return(2244);
+    case 8 : return(1948);
+    case default : return(0);
+}
+
+[proc,firedup_xp_bonus](int $alight)(int)
+switch_int ($alight) {
+    case 1 : return(6084);
+    case 2 : return(16224);
+    case 3 : return(19874);
+    case 4, 5 : return(21496);
+    case 6 : return(25146);
+    case 7 : return(25552);
+    case 8 : return(27580);
+    case default : return(0);
+}
+
+[label,firedup_net_light]
+def_int $beacon = ~firedup_beacon;
+if ($beacon = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~firedup_beacon_state($beacon) ! ^beacon_laid | ~firedup_beacon_req($beacon) = false | inv_total(inv, tinderbox) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_createfire, 0);
+p_delay(1);
+if (~firedup_alight = 0) {
+    %firedup_peak = 0;
+}
+~firedup_beacon_set($beacon, ^beacon_burning);
+mes("The fire catches and the logs begin to burn.");
+def_int $alight = ~firedup_alight;
+def_int $xp = ~firedup_xp_beacon($beacon);
+if ($alight > %firedup_peak) {
+    $xp = calc($xp + ~firedup_xp_bonus($alight));
+    %firedup_peak = $alight;
+}
+if ($alight >= 6) {
+    %firedup_ring = 1;
+}
+// A: the Ring of fire gives 2% more Firemaking XP.
+if (inv_total(worn, firedup_ring) > 0) {
+    $xp = calc($xp * 102 / 100);
+}
+~givexp(firemaking, $xp);
+
+// The burn timers, running while logged in (STAND-IN: whether they run while logged out is
+// unsourced). The warning and emergency forms are not used: no source for when.
+[softtimer,firedup_burn]
+if (%firedup_quest < ^firedup_complete) {
+    return;
+}
+def_int $beacon = 1;
+while ($beacon <= 8) {
+    if (~firedup_beacon_state($beacon) >= ^beacon_burning) {
+        def_int $ticks = calc(~firedup_burn_get($beacon) - ^firedup_burn_interval);
+        ~firedup_burn_set($beacon, max($ticks, 0));
+        if ($ticks <= 0) {
+            ~firedup_beacon_set($beacon, ^beacon_unlit);
+        } else if ($ticks <= ^firedup_dying_ticks) {
+            ~firedup_beacon_set($beacon, ^beacon_dying);
+        }
+    }
+    $beacon = calc($beacon + 1);
+}

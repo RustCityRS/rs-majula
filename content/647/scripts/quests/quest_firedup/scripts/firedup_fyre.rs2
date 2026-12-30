@@ -4,6 +4,9 @@
 [opnpc1,firedup_tender2] @firedup_fyre;
 
 [label,firedup_fyre]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(2);
+}
 if (%firedup_quest >= ^firedup_lit_second & %firedup_quest <= ^firedup_topped_up) {
     ~chatplayer("<p,neutral>The beacon is lit!");
     ~chatnpc("<p,neutral>And doesn't it look fantastic? Ah, I could gaze into such beautiful flames for hours; too bad I have to keep an eye on the horizon as well. But I'm keeping you too long - you should report back to Blaze to make sure he can see the beacon clearly.");

@@ -64,6 +64,13 @@ if (~p_choice2("Accept Quest", 1, "Sorry, not interested.", 2) = 1) {
 ~chatnpc("<p,neutral>Then why are you wasting my time? Can you not appreciate that I have a kingdom to run?");
 
 [label,firedup_roald_after]
+// A: the Ring of fire for six beacons alight at once (%firedup_ring), worn from 62 Firemaking;
+// claimed here, again if lost.
+if (%firedup_ring = 1 & stat_base(firemaking) >= 62 & inv_total(inv, firedup_ring) = 0 & inv_total(worn, firedup_ring) = 0 & inv_total(bank, firedup_ring) = 0 & inv_freespace(inv) > 0) {
+    ~chatnpc("<p,neutral>For keeping six beacons alight simultaneously, I present you with the Ring of Fire.");
+    inv_add(inv, firedup_ring, 1);
+    %firedup_ring_claimed = 1;
+}
 ~chatplayer("<p,neutral>I was wondering if you could tell me more about the beacons.");
 ~chatnpc("<p,neutral>Of course. What would you like to know?");
 @firedup_roald_menu;

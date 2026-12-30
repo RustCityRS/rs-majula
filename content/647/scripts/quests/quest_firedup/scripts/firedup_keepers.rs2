@@ -1,0 +1,156 @@
+// The fire tenders after the quest: beacons 1 to 8 (tender1/2 get here from firedup_blaze.rs2
+// and firedup_fyre.rs2). C: the post forms have Talk-to and Information.
+// The menu and "Here are five logs for you" are a 13 Aug 2011 recording's
+// (youtube pCLPPx8Q8Ls). Its other two options ("How's it going?", beacons further away) are left
+// out, as no reply to them is sourced, and so is any keeper's answer.
+[opnpc1,firedup_tender3]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(3);
+}
+~displaymessage(^dm_default);
+[opnpc1,firedup_tender4]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(4);
+}
+~displaymessage(^dm_default);
+[opnpc1,firedup_tender5]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(5);
+}
+~displaymessage(^dm_default);
+[opnpc1,firedup_tender6]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(6);
+}
+~displaymessage(^dm_default);
+[opnpc1,firedup_tender7]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(7);
+}
+~displaymessage(^dm_default);
+[opnpc1,firedup_tender8]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(8);
+}
+~displaymessage(^dm_default);
+[opnpc3,firedup_tender1]
+~firedup_map(1);
+[opnpcu,firedup_tender1]
+@firedup_keeper_use(1);
+[opnpc3,firedup_tender2]
+~firedup_map(2);
+[opnpcu,firedup_tender2]
+@firedup_keeper_use(2);
+[opnpc3,firedup_tender3]
+~firedup_map(3);
+[opnpcu,firedup_tender3]
+@firedup_keeper_use(3);
+[opnpc3,firedup_tender4]
+~firedup_map(4);
+[opnpcu,firedup_tender4]
+@firedup_keeper_use(4);
+[opnpc3,firedup_tender5]
+~firedup_map(5);
+[opnpcu,firedup_tender5]
+@firedup_keeper_use(5);
+[opnpc3,firedup_tender6]
+~firedup_map(6);
+[opnpcu,firedup_tender6]
+@firedup_keeper_use(6);
+[opnpc3,firedup_tender7]
+~firedup_map(7);
+[opnpcu,firedup_tender7]
+@firedup_keeper_use(7);
+[opnpc3,firedup_tender8]
+~firedup_map(8);
+[opnpcu,firedup_tender8]
+@firedup_keeper_use(8);
+
+[proc,firedup_map](int $beacon)
+if (%firedup_quest < ^firedup_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%firedup_whereami = $beacon;
+if_openmain(firedup_beacon_map);
+
+[label,firedup_keeper](int $beacon)
+switch_int (~p_choice3("Could you look after this beacon for me?", 1, "Can you tell me about the other beacons?", 2, "I'm done talking to you, now!", 3)) {
+    case 1 :
+        ~chatplayer("<p,neutral>Could you look after this beacon for me?");
+        def_obj $logs = ~firedup_logs_held(^firedup_topup_logs);
+        if (~firedup_beacon_state($beacon) < ^beacon_burning | ~firedup_keeper_will($beacon) = false | $logs = null) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        ~chatplayer("<p,neutral>Here are five logs for you");
+        if (~firedup_feed($beacon, $logs) = false) {
+            ~displaymessage(^dm_default);
+        }
+    case 2 :
+        ~chatplayer("<p,neutral>Can you tell me about the other beacons?");
+        ~firedup_map($beacon);
+    case 3 :
+        ~chatplayer("<p,neutral>I'm done talking to you, now!");
+}
+
+// What each keeper asks before looking after a beacon (each keeper's 2011 wiki page: Orry
+// revid 546220, Ube 559523, Waldo (All Fired Up), Gjalp 534274, Brother Fintan 523730,
+// Stubthumb 555975). Fintan: 53 Prayer as the activity and network pages; his own says 50.
+[proc,firedup_keeper_will](int $beacon)(boolean)
+switch_int ($beacon) {
+    case 3 :
+        if (%crestquest ! ^crest_complete) {
+            return(false);
+        }
+    case 4 :
+        if (testbit(%firedup_keepers, 0) = ^false) {
+            return(false);
+        }
+    case 6 :
+        if (%sos_emote_flap < 1 | %sos_emote_doh < 1 | %sos_emote_idea < 1 | %sos_emote_stamp < 1) {
+            return(false);
+        }
+    case 7 :
+        if (stat_base(prayer) < 53) {
+            return(false);
+        }
+    case 8 :
+        if (%lotg_quest < 18 | testbit(%firedup_keepers, 1) = ^false) {
+            return(false);
+        }
+}
+return(true);
+
+// Ube takes a White tree fruit and Stubthumb a Davy kebbit hat, once; a Macaw pouch makes a
+// keeper show every beacon (%firedup_birdN).
+[label,firedup_keeper_use](int $beacon)
+if (%firedup_quest < ^firedup_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($beacon = 4 & last_useitem = garden_white_tree_fruit & testbit(%firedup_keepers, 0) = ^false) {
+    inv_del(inv, garden_white_tree_fruit, 1);
+    %firedup_keepers = setbit(%firedup_keepers, 0);
+    return;
+}
+if ($beacon = 8 & last_useitem = afr_disease_kebbit_hat & testbit(%firedup_keepers, 1) = ^false) {
+    inv_del(inv, afr_disease_kebbit_hat, 1);
+    %firedup_keepers = setbit(%firedup_keepers, 1);
+    return;
+}
+if (last_useitem ! lore_macaw) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, lore_macaw, 1);
+switch_int ($beacon) {
+    case 1 : %firedup_bird1 = 1;
+    case 2 : %firedup_bird2 = 1;
+    case 3 : %firedup_bird3 = 1;
+    case 4 : %firedup_bird4 = 1;
+    case 5 : %firedup_bird5 = 1;
+    case 6 : %firedup_bird6 = 1;
+    case 7 : %firedup_bird7 = 1;
+    case 8 : %firedup_bird8 = 1;
+}

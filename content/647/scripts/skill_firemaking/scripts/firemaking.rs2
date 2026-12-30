@@ -118,6 +118,10 @@ p_opobj(4);
 [proc,firemaking_success](coord $fire_coord, obj $log)
 obj_del;
 ~givexp(firemaking, oc_param($log, productexp));
+// 2011 wiki, Ring of fire (revid 550154): 2% more Firemaking XP while worn.
+if (inv_total(worn, firedup_ring) > 0) {
+    ~givexp(firemaking, calc(oc_param($log, productexp) * 2 / 100));
+}
 ~task_lumbridge_burnt($fire_coord, $log);
 // loops must be >=1: the 647 client discards repeat==0 (rev-225 divergence)
 sound_synth(fire_lit, 1, 0);

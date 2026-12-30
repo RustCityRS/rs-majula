@@ -7,6 +7,9 @@
 [opnpc1,firedup_tender1] @firedup_blaze;
 
 [label,firedup_blaze]
+if (%firedup_quest >= ^firedup_complete) {
+    @firedup_keeper(1);
+}
 if (%firedup_quest <= ^firedup_started) {
     @firedup_blaze_intro;
 } else if (%firedup_quest = ^firedup_met_blaze) {
