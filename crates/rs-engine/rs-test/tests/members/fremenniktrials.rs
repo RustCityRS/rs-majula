@@ -665,7 +665,7 @@ fn warrior(engine: &mut Engine, client: &mut HarnessClient, username: &str) {
         "{said:?}"
     );
     assert!(!said.iter().any(|m| m.contains("you are dead")), "{said:?}");
-    assert!(after.contains("Well fought"), "{:?}", after.texts);
+    assert!(after.said("Well fought"), "{:?}", after.texts);
     assert_eq!(here(engine, client), (2667, 1, 3692), "back above");
     assert_eq!(life(engine, client), 990, "healed");
     assert_eq!(held(engine, client, "coins"), 1000, "kept");
@@ -1157,7 +1157,7 @@ fn yrsas_shoes(engine: &mut Engine, client: &mut HarnessClient) {
     settle(engine, client, 2);
     client.if_button(1, (728 << 16) | 14, u16::MAX, TypeId::NULL);
     let thanked = shown(engine, client, &[]);
-    assert!(thanked.contains("Thanks!"), "{:?}", thanked.texts);
+    assert!(thanked.said("Thanks!"), "{:?}", thanked.texts);
     assert!(!open(engine, client), "the catalogue shut");
 }
 
