@@ -87,7 +87,7 @@ def_category $weapon_cat = oc_category($rhand);
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
-// Neither sling needs ammunition (the Sling: 2011 wiki rev 554011). Kayle's sling: the 2011 wiki (rev 4162816, 17 April 2011) and the
+// Neither sling needs ammunition (the Sling: 2011 wiki rev 554011). Kayle's sling: the 2011 wiki (rev 539459, 17 April 2011) and the
 // 2011 knowledge base, Ranged - Alternative Weapons (Wayback 2010-12-27), "they do not
 // require you to have ammunition". A sling stands in as its own ammo.
 if ($rhand = lumbcat_bow | $rhand = sling) return($rhand);
