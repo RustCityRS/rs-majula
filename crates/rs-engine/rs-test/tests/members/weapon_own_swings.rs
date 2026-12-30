@@ -51,6 +51,12 @@ fn fights(
             .flatten()
             .map(|name| obj(engine, name))
             .collect();
+        // Enough of what is shot or thrown: with one dart the second attack is a punch.
+        let counts: Vec<_> = held
+            .iter()
+            .map(|id| engine.cache.objs.get_by_id(*id).unwrap().stackable)
+            .map(|stackable| if stackable { 100 } else { 1 })
+            .collect();
         let player = engine.harness_player_mut(client.pid).unwrap();
         for stat in 0..player.stats.base_levels.len() {
             player.stats.base_levels[stat] = 99;
@@ -58,9 +64,8 @@ fn fights(
         }
         player.vars.set(MM_MAIN, VarValue::Int(MM_COMPLETE));
         for (slot, id) in held.iter().enumerate() {
-            let count = if slot == 0 { 1 } else { 100 };
             let backpack = player.invs.get_mut(&inv).expect("backpack");
-            backpack.set(slot as u16, *id, count);
+            backpack.set(slot as u16, *id, counts[slot]);
         }
         for (slot, id) in held.iter().enumerate() {
             client.if_button(2, BACKPACK, slot as u16, *id);
