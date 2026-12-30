@@ -190,6 +190,10 @@ if (%follower_uid ! npc_uid) {
     return;
 }
 if (inzone(^muspah_beneath_sw, ^muspah_beneath_ne, coord) = false) {
+    // Not while the player is busy: the next tick tries again.
+    if (p_finduid(%npc_attacking_uid) = false) {
+        return;
+    }
     %follower_uid = null;
     npc_del;
     return;
