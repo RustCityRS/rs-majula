@@ -1,0 +1,149 @@
+// What Slayer monsters do besides hit. Ported from Lost City
+// (content/291/scripts/skill_slayer/scripts/npcs), with the 647 cache's
+// animations, spotanims and sounds, in life points.
+
+// Abyssal demon: moves itself, or its target, to a tile beside the other.
+// 2011 wiki, "Abyssal demon", revision 4289866.
+// https://runescape.wiki/w/Abyssal_demon?oldid=4289866
+// STAND-IN: how often, Lost City's 1 in 6 for itself and then 1 in 3 for the
+// player (from Old School, no 2011 figure).
+[ai_queue2,slayer_abyssal]
+def_int $damage = last_int;
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+~npc_default_damage($damage);
+if (random(6) = 0) {
+    npc_queue(5, 0, 0);
+} else if (random(3) = 0) {
+    npc_queue(6, 0, 0);
+}
+
+[ai_queue5,slayer_abyssal]
+if (finduid(%npc_aggressive_player) = true) {
+    spotanim_npc(abyssal_demon_teleport, 0, 0);
+    sound_synth(grim_reaper_appear, 1, 0);
+    npc_delay(0);
+    npc_telejump(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk));
+    spotanim_npc(abyssal_demon_teleport, 0, 0);
+}
+
+[ai_queue6,slayer_abyssal]
+if (p_finduid(%npc_aggressive_player) = true) {
+    spotanim_pl(abyssal_demon_teleport, 0, 0);
+    sound_synth(grim_reaper_appear, 1, 0);
+    p_telejump(map_findsquare(npc_coord, 1, 1, ^map_findsquare_lineofwalk));
+}
+
+// Infernal mage: a weaker Fire Blast, at most 89. 2011 wiki, "Infernal Mage",
+// revision 4306199. https://runescape.wiki/w/Infernal_Mage?oldid=4306199
+[ai_queue1,slayer_infernal_mage_1] gosub(npc_default_retaliate_ap);
+[ai_queue1,slayer_infernal_mage_2] gosub(npc_default_retaliate_ap);
+[ai_queue1,slayer_infernal_mage_3] gosub(npc_default_retaliate_ap);
+[ai_queue1,slayer_infernal_mage_4] gosub(npc_default_retaliate_ap);
+[ai_queue1,slayer_infernal_mage_5] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_infernal_mage_1] ~slayer_infernal_mage_cast;
+[ai_applayer2,slayer_infernal_mage_2] ~slayer_infernal_mage_cast;
+[ai_applayer2,slayer_infernal_mage_3] ~slayer_infernal_mage_cast;
+[ai_applayer2,slayer_infernal_mage_4] ~slayer_infernal_mage_cast;
+[ai_applayer2,slayer_infernal_mage_5] ~slayer_infernal_mage_cast;
+[ai_opplayer2,slayer_infernal_mage_1] ~slayer_infernal_mage_cast;
+[ai_opplayer2,slayer_infernal_mage_2] ~slayer_infernal_mage_cast;
+[ai_opplayer2,slayer_infernal_mage_3] ~slayer_infernal_mage_cast;
+[ai_opplayer2,slayer_infernal_mage_4] ~slayer_infernal_mage_cast;
+[ai_opplayer2,slayer_infernal_mage_5] ~slayer_infernal_mage_cast;
+
+[proc,slayer_infernal_mage_cast]
+~npc_cast_spell_with_forced_max_hit(^fire_blast, npc_param(attackrate), 89);
+
+// Nechryael: may summon up to two death spawns. 2011 wiki, "Nechryael",
+// revision 4304851. https://runescape.wiki/w/Nechryael?oldid=4304851
+// STAND-IN: how often it summons (Lost City's 3 in 50, counted on Old School).
+[ai_opplayer2,slayer_nechryael] gosub(slayer_nechryael_attack);
+[ai_opplayer2,nechryael_10702] gosub(slayer_nechryael_attack);
+
+[proc,slayer_nechryael_attack]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+if (random(50) < 3) {
+    if (~slayer_summon_death_spawn = true) {
+        return;
+    }
+}
+gosub(npc_default_attack);
+
+// Whether a spawn was summoned.
+[proc,slayer_summon_death_spawn]()(boolean)
+def_npc_uid $summoner = npc_uid;
+def_npc_uid $first = %slayer_death_spawn_1;
+def_npc_uid $second = %slayer_death_spawn_2;
+def_boolean $first_up = npc_finduid($first);
+def_boolean $second_up = npc_finduid($second);
+if (npc_finduid($summoner) = false) {
+    return(false);
+}
+if ($first_up = true & $second_up = true) {
+    return(false);
+}
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_coord $spawn_coord = coord;
+while ($spawn_coord = coord) {
+    $spawn_coord = map_findsquare(npc_coord, 1, 2, ^map_findsquare_lineofwalk);
+}
+// Lost City's demons_bringdead is not in the 647 cache: its attack stands in.
+npc_anim(npc_param(attack_anim), 0);
+spotanim_map(spotanim_333, npc_coord, 92, 0);
+// STAND-IN: how long a spawn lasts, Lost City's 100 ticks.
+npc_add($spawn_coord, slayer_nechryael_spawn, 100);
+npc_setmode(opplayer2);
+def_npc_uid $spawn = npc_uid;
+if (npc_finduid($summoner) = false) {
+    return(true);
+}
+if ($first_up = false) {
+    %slayer_death_spawn_1 = $spawn;
+} else {
+    %slayer_death_spawn_2 = $spawn;
+}
+return(true);
+
+// Death spawn: attacks in single combat too, without putting its target in
+// combat, so auto-retaliate does not answer it. Its attack is a magical melee
+// one: "Protect from Magic ... will work against them, while it hits easily
+// through the melee armour". 2011 wiki, "Death spawn" 4290687 and "Nechryael".
+[ai_opplayer2,slayer_nechryael_spawn]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+if_close;
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+if (npc_stat(hitpoints) = 0) {
+    return;
+}
+def_int $maxhit = ~npc_melee_maxhit;
+def_int $damage = 0;
+if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
+    $damage = randominc($maxhit);
+}
+queue(combat_damage_player, 0, ~combat_hit($damage, ^hitmark_magic, $maxhit));
