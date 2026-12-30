@@ -372,6 +372,8 @@ fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until:
 }
 
 fn watch_fight(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
+    // As the client does while idle; without it the engine drops the player.
+    client.send(ClientProt::NoTimeout, &[]);
     engine.tick();
     let packets = client.packets();
     let mut chat: Vec<String> = HarnessClient::game_messages(&packets)
@@ -403,19 +405,6 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
-        // TEMPORARY: where did it panic.
-        static AT: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
-        std::panic::set_hook(Box::new(|info| *AT.lock().unwrap() = info.to_string()));
-        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| play(engine))).is_err() {
-            // The guard must drop first: the hook takes it again.
-            let at = AT.lock().unwrap().clone();
-            panic!("{at}");
-        }
-    });
-}
-
-fn play(engine: &mut Engine) {
-    {
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
@@ -663,7 +652,7 @@ fn play(engine: &mut Engine) {
         assert_eq!(held(engine, &client, "horror_casket"), 1, "the casket");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
-    }
+    });
 }
 
 /// The quest's progress and the god books claimed are varbits of these; a save
