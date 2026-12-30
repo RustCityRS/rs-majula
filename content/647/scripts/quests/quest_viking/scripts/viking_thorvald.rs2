@@ -381,15 +381,9 @@ queue*(playerhit_n_retaliate, 0)(npc_uid);
 
 //  this should be strong queued. Some damage is queued, some isnt
 [queue,combat_viking_damage_player](int $damage, npc_uid $uid)
-if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & npc_finduid(%aggressive_npc) = true & npc_hasop(2) = true & %npc_attacking_uid = uid & $damage > 0 & stat(hitpoints) > 0) {
-    // https://oldschool.runescape.wiki/w/Update:Clue_Scroll_Step_Counter
-    // - "Recoil damage will now always target the entity that caused the initial damage, rather than the most recent entity to deal damage."
-    def_int $recoil_damage = add(scale(10, 100, $damage), 1);
-    $recoil_damage = min($recoil_damage, npc_stat(hitpoints));
-    npc_queue(2, $recoil_damage, 0);
-    ~ring_of_recoil_lose_charge($recoil_damage);
-}
-if(sub(stat(hitpoints), $damage) = 0) {
+~npc_ring_of_recoil($damage);
+// The damage is in life points: a hit that would take the last of them is not dealt.
+if($damage >= %life_points) {
     if(npc_finduid($uid) = true & inzone(2_41_157_0_0, 2_41_157_63_63, coord) = true) {
         npc_setmode(none);
         @viking_honour_death(npc_uid);
@@ -416,6 +410,7 @@ if(npc_finduid($uid) = true) {
     npc_del;
 }
 stat_heal(hitpoints, 0, 100);
+%life_points = calc(stat_base(hitpoints) * 10);
 stat_heal(prayer, 0, 100);
 mes("...still alive somehow?");
 mes("Congratulations! You have passed the warrior's trial!");
