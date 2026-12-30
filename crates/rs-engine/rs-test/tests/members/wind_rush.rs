@@ -182,7 +182,11 @@ fn a_level_1_player_casts_wind_rush() {
         let calls = run(engine, &mut client, 4);
         assert_eq!(runes(engine, client.pid), 8, "2 air runes");
         assert_eq!(xp(engine, client.pid) - before, WIND_RUSH_XP);
-        assert!(calls.anim.contains(&CAST_ANIM.to_string()), "anim: {:?}", calls.anim);
+        assert!(
+            calls.anim.contains(&CAST_ANIM.to_string()),
+            "anim: {:?}",
+            calls.anim
+        );
         assert!(
             starts(&calls.spotanim_pl, CAST_SPOTANIM),
             "cast graphic: {:?}",
@@ -295,9 +299,7 @@ fn wind_rush_is_cast_on_a_player_in_the_wilderness() {
             .flat_map(|dx| (0..6u16).map(move |dz| (x + dx, z + dz)))
             .find(|&(x, z)| !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000))
             .expect("a walkable tile");
-        let mut attacker = engine
-            .harness_login_returning("rush_pker")
-            .expect("login");
+        let mut attacker = engine.harness_login_returning("rush_pker").expect("login");
         let target = engine
             .harness_login_returning("rush_victim")
             .expect("login");
@@ -318,7 +320,11 @@ fn wind_rush_is_cast_on_a_player_in_the_wilderness() {
         let calls = run(engine, &mut attacker, 6);
         assert_eq!(runes(engine, attacker.pid), 8, "2 air runes");
         assert!(xp(engine, attacker.pid) - before >= WIND_RUSH_XP);
-        assert!(calls.anim.contains(&CAST_ANIM.to_string()), "anim: {:?}", calls.anim);
+        assert!(
+            calls.anim.contains(&CAST_ANIM.to_string()),
+            "anim: {:?}",
+            calls.anim
+        );
         assert!(sends_projectile(&calls.packets, PROJECTILE));
     });
 }
@@ -346,9 +352,8 @@ fn autocasting_wind_rush_completes_the_blood_pacts_task() {
             .varpbits
             .get_by_debugname("task_tut4_prepare_wind_rush")
             .expect("task_tut4_prepare_wind_rush");
-        let done = |engine: &Engine, pid: Pid| {
-            varp(engine, pid, task.basevar) >> task.start_bit & 1
-        };
+        let done =
+            |engine: &Engine, pid: Pid| varp(engine, pid, task.basevar) >> task.start_bit & 1;
         assert_eq!(done(engine, client.pid), 0);
         autocast_click(engine, &mut client);
         assert_eq!(done(engine, client.pid), 1);
