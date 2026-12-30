@@ -139,7 +139,11 @@ impl Run<'_> {
         let (nid, x, y, z) = self.npc(name);
         let (px, py, pz) = self.at();
         if y != py || x.abs_diff(px) > 12 || z.abs_diff(pz) > 12 {
-            self.journey(x, y, z);
+            rs_test::world::meet(self.engine, self.client.pid, nid);
+            self.settle(3);
+        } else {
+            rs_test::world::hold(self.engine, nid);
+            rs_test::world::calm(self.engine, x, z, 8);
         }
         nid
     }
