@@ -30,7 +30,28 @@ if ($ammo = null) {
     return;
 }
 
-// check hit, give combat xp
+def_int $hit = ~player_ranged_hit_npc($ammo);
+
+p_opnpc(~npc_attack_op);
+
+//mes("attackstyle: <tostring(%attackstyle)>, damagestyle: <tostring(%damagestyle)>, damage: <tostring($damage)>, damagetype: <tostring(%damagetype)>");
+anim(%com_attackanim, 0);
+sound_synth(%com_attacksound, 1, 0);
+def_boolean $double = ~ranged_fires_double($rhand); // counted before the first arrow is gone
+def_int $delay = add(~player_ranged_use_weapon($rhand, $ammo), 30); // osrs it seems to be delayed an extra tick
+~task_lumbridge_shot($ammo);
+~npc_retaliate(calc($delay / 30));
+npc_queue(2, $hit, calc($delay / 30));
+if ($double = true) ~player_ranged_second_arrow($ammo);
+if (npc_param(defend_anim) ! null) {
+    npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
+}
+if (npc_param(defend_sound) ! null) {
+    sound_synth(npc_param(defend_sound), 1, sub($delay, 30)); // delay 1 client tick for the hit queue
+}
+
+// One roll against the npc: experience and poison now, the hitmark to queue.
+[proc,player_ranged_hit_npc](obj $ammo)(int)
 def_int $damage = 0;
 def_int $hit = 0;
 if (~player_npc_hit_roll(%damagetype) = true) {
@@ -66,31 +87,44 @@ if ($damage > 0 & $poison_severity > 0 & random(8) = 0) { // 1/8 chance to poiso
     ~npc_poison_start(max(sub($poison_severity, 14), 0)); // lowered by 14 if ranged attack
 }
 
-p_opnpc(~npc_attack_op);
+return($hit);
 
-//mes("attackstyle: <tostring(%attackstyle)>, damagestyle: <tostring(%damagestyle)>, damage: <tostring($damage)>, damagetype: <tostring(%damagetype)>");
-anim(%com_attackanim, 0);
-sound_synth(%com_attacksound, 1, 0);
-def_int $delay = add(~player_ranged_use_weapon($rhand, $ammo), 30); // osrs it seems to be delayed an extra tick
-~task_lumbridge_shot($ammo);
-~npc_retaliate(calc($delay / 30));
-npc_queue(2, $hit, calc($delay / 30));
-if (npc_param(defend_anim) ! null) {
-    npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
+// STAND-IN: the second arrow's flight (leaves with the first, lands later).
+[proc,player_ranged_second_arrow](obj $ammo)
+def_int $hit = ~player_ranged_hit_npc($ammo);
+def_int $duration = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 11, 11, 5);
+~ranged_dropammo_npc($ammo, divide($duration, 30));
+npc_queue(2, $hit, calc(($duration + 30) / 30));
+
+// STAND-IN: with one arrow left the dark bow shoots that one.
+[proc,ranged_fires_double](obj $rhand)(boolean)
+if (oc_param($rhand, double_shot) = 1 & inv_getnum(worn, ^wearpos_quiver) > 1) return(true);
+return(false);
+
+[proc,ranged_launch](obj $rhand, obj $ammo)
+def_spotanim $launch = oc_param($ammo, proj_launch);
+if (~ranged_fires_double($rhand) = true) $launch = oc_param($ammo, proj_launch_double);
+if ($launch = null) return;
+if (oc_param($ammo, proj_travel) = ogre_arrow_travel) {
+    spotanim_pl($launch, 50, 0);
+    return;
 }
-if (npc_param(defend_sound) ! null) {
-    sound_synth(npc_param(defend_sound), 1, sub($delay, 30)); // delay 1 client tick for the hit queue
-}
+spotanim_pl($launch, 96, 0);
+
+// Thrown things that burst instead of lying where they land.
+[proc,ranged_spent](obj $ammo)(boolean)
+if ($ammo = chinchompa_captured | $ammo = chinchompa_big_captured | $ammo = gublinch_snowball | $ammo = xmas07_snowball) return(true);
+return(false);
 
 [proc,player_ranged_check_ammo](obj $rhand)(obj)
 def_category $weapon_cat = oc_category($rhand);
 if ($weapon_cat ! weapon_bow & $weapon_cat ! weapon_crossbow) {
     return($rhand); // in this case, the rhand is the ammo.
 }
-// Kayle's sling needs no ammunition: the 2011 wiki (rev 4162816, 17 April 2011) and the
-// 2011 knowledge base, Ranged - Alternative Weapons (Wayback 2010-12-27), "they do not
-// require you to have ammunition". The sling stands in as its own ammo.
-if ($rhand = lumbcat_bow) return($rhand);
+// A weapon with a missile of its own needs no ammunition: the slings (2011 wiki "Sling", rev
+// 554011; "Kayle's sling", rev 539459; knowledge base, Ranged - Alternative Weapons), the
+// crystal bow and the Zaryte bow. It stands in as its own ammo.
+if (oc_param($rhand, proj_travel) ! null) return($rhand);
 def_obj $ammo = inv_getobj(worn, ^wearpos_quiver);
 if ($ammo = null) {
     if($rhand = ogre_bow) mes("There is no ammo left in your quiver");
@@ -98,9 +132,21 @@ if ($ammo = null) {
     return(null);
 }
 def_category $ammo_cat = oc_category($ammo);
-if (($rhand = ogre_bow & $ammo_cat ! ogre_arrows) | 
-    ($rhand ! ogre_bow & $weapon_cat = weapon_bow & $ammo_cat ! arrows)) {
+def_int $weapon_group = oc_param($rhand, ammo_group);
+def_int $ammo_group = oc_param($ammo, ammo_group);
+def_boolean $fits = true;
+if ($rhand = ogre_bow & $ammo_cat ! ogre_arrows) $fits = false;
+// the composite ogre bow takes ogre arrows and brutal arrows
+if ($rhand = zogre_bow & $ammo_cat ! ogre_arrows & $ammo_group ! ^ammo_group_brutal) $fits = false;
+if ($rhand ! ogre_bow & $rhand ! zogre_bow & $weapon_cat = weapon_bow & $ammo_cat ! arrows) $fits = false;
+if ($ammo_group ! 0 & $ammo_group ! $weapon_group) $fits = false;
+if ($weapon_group ! 0 & $weapon_group ! ^ammo_group_brutal & $ammo_group ! $weapon_group) $fits = false;
+if ($fits = false & $weapon_cat = weapon_bow) {
     mes("You can't use that ammo with your bow."); // todo confirm this for 2004.
+    return(null);
+}
+if ($fits = false) {
+    mes("You can't use that ammo with your crossbow."); // todo confirm this for 2004.
     return(null);
 }
 if ($weapon_cat = weapon_crossbow & $ammo_cat ! bolts) {
@@ -121,12 +167,11 @@ if (oc_param($ammo, param_23) > oc_param($rhand, param_23)) {
 return($ammo);
 
 [proc,player_ranged_use_weapon](obj $rhand, obj $ammo)(int)
-if ($ammo = ogre_arrow) spotanim_pl(oc_param($ammo, proj_launch), 50, 0);
-else if (oc_param($ammo, proj_launch) ! null) spotanim_pl(oc_param($ammo, proj_launch), 96, 0);
+~ranged_launch($rhand, $ammo);
 def_int $delay = 30;
 switch_category(oc_category($rhand)) {
     case weapon_bow, weapon_crossbow : 
-        $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 41, 15, 5, 11, 5);
+        $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, ~ranged_release($rhand), 15, 5, 11, 5);
         if ($ammo ! $rhand) ~ranged_dropammo_npc($ammo, divide($delay, 30)); // the sling has no ammo to drop
     case weapon_thrown, weapon_javelin : 
         $delay = ~npc_projectile(coord, npc_uid, oc_param($ammo, proj_travel), 40, 36, 32, 15, 0, 11, 5);
@@ -139,7 +184,17 @@ switch_category(oc_category($rhand)) {
 }
 return($delay);
 
+// The client cycle the missile leaves on. 35: the stone's, fitted on the quest's Kayle
+// (quest_bloodpact/scripts/bloodpact_cultists.rs2).
+[proc,ranged_release](obj $rhand)(int)
+if ($rhand = lumbcat_bow | $rhand = sling) return(35);
+return(41);
+
 [proc,ranged_dropammo_npc](obj $ammo, int $delay)
+if (~ranged_spent($ammo) = true) {
+    inv_del(worn, $ammo, 1);
+    return;
+}
 if($ammo = holy_water) {
     ~ranged_dropammo_holywater(npc_coord, $delay);
     return;
