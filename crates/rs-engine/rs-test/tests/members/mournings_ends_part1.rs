@@ -8,13 +8,13 @@ use crate::client_packet;
 use rs_util::Nid;
 
 use client_packet::ClientPacket;
-use rs_engine::harness::HarnessClient;
 use rs_engine::Engine;
+use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::names::{com, BACKPACK};
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
-use rs_test::talk::{converse, settexts, Conversation};
+use rs_test::talk::{Conversation, converse, settexts};
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -1295,14 +1295,32 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
 
     // Two of the three grain stores take it.
     for (i, (sack, x, z, level)) in SACKS.iter().take(2).enumerate() {
-        beside(engine, client, (*x, *z), *level);
-        let slot = slot_of(engine, client, "mourning_apple_toxin") as u16;
-        let (loc, obj) = (
-            id(engine, "loc", sack),
-            id(engine, "obj", "mourning_apple_toxin"),
-        );
-        client.op_loc_t(*x, *z, loc, BACKPACK, slot, obj);
-        let t = shown(engine, client, &[]);
+        // The stores stand against walls: try the tiles round each until one reaches it.
+        let t = [
+            (-1, 0),
+            (1, 0),
+            (0, -1),
+            (0, 1),
+            (2, 0),
+            (0, 2),
+            (2, 1),
+            (1, 2),
+        ]
+        .into_iter()
+        .map(|(dx, dz): (i32, i32)| ((i32::from(*x) + dx) as u16, (i32::from(*z) + dz) as u16))
+        .filter(|&(a, b)| walkable(a, *level, b))
+        .find_map(|at| {
+            tele(engine, client, at, *level);
+            let slot = slot_of(engine, client, "mourning_apple_toxin") as u16;
+            let (loc, obj) = (
+                id(engine, "loc", sack),
+                id(engine, "obj", "mourning_apple_toxin"),
+            );
+            client.op_loc_t(*x, *z, loc, BACKPACK, slot, obj);
+            let t = shown(engine, client, &[]);
+            (!t.messages.iter().any(|m| m == "I can't reach that!")).then_some(t)
+        })
+        .unwrap_or_else(|| panic!("{sack} was never reached"));
         says(&t, "You add the toxin to the grain");
         assert_eq!(quest_bits(engine, client, 22 + i as u32, 1), 1);
     }
