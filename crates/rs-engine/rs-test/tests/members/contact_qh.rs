@@ -727,8 +727,8 @@ fn npcs_of(engine: &Engine, name: &str) -> usize {
     engine.npc_list.npcs.iter().flatten().filter(|n| n.npc.uid.id() == want).count()
 }
 
-/// The giant scarab hits up to 200 life points (wiki, 9 May 2011), well over the 68 or so that its
-/// bare combat stats give.
+/// The giant scarab hits up to 200 life points (wiki, 9 May 2011), well over what its bare combat
+/// stats give. Some 150 blows of 0 to 200: one over 120 is as good as certain.
 #[test]
 fn the_giant_scarab_hits_up_to_200_life_points() {
     runner::on_loaded_engine(|engine| {
@@ -745,7 +745,7 @@ fn the_giant_scarab_hits_up_to_200_life_points() {
             assert!(taken <= 200, "hit of {taken}");
             best = best.max(taken);
         }
-        assert!(best > 68, "best hit {best}");
+        assert!(best > 120, "best hit {best}");
         no_errors(errs);
     });
 }
