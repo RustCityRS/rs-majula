@@ -345,8 +345,7 @@ fn autocasting_wind_rush_completes_the_blood_pacts_task() {
             .cache
             .varpbits
             .get_by_debugname("task_tut4_prepare_wind_rush")
-            .expect("task_tut4_prepare_wind_rush")
-            .clone();
+            .expect("task_tut4_prepare_wind_rush");
         let done = |engine: &Engine, pid: Pid| {
             varp(engine, pid, task.basevar) >> task.start_bit & 1
         };
