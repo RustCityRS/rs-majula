@@ -14,6 +14,7 @@ use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_util::Nid;
 use rs_ver::TypeId;
+use std::collections::HashMap;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -180,21 +181,74 @@ fn held(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
         .total(o) as i32
 }
 
-/// The chat and choice boxes `rs_test::talk::converse` answers.
-const DIALOGUES: &[u16] = &[
-    64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 228, 230, 232, 234, 241, 242, 243, 244, 519,
+/// The chat boxes with a "Click here to continue" (`rs_test::talk`'s).
+const CHAT: &[u16] = &[
+    64, 65, 66, 67, 131, 210, 211, 212, 213, 214, 241, 242, 243, 244, 519,
 ];
+/// The choice boxes: (interface, option count).
+const MULTI: &[(u16, u16)] = &[(228, 2), (230, 3), (232, 4), (234, 5)];
 
-/// Whether a chat or choice box is open. Text is also sent to side panels, and
-/// `converse` runs its whole limit, silent, unless a box is really open; the
-/// engine drops a silent player before that limit is over.
-fn boxed(engine: &Engine, client: &HarnessClient) -> bool {
-    engine
-        .harness_player(client.pid)
-        .is_some_and(|player| DIALOGUES.iter().any(|i| player.is_interface_open(*i)))
+/// One tick as the client spends it: never silent, and whatever box is open is
+/// clicked. `rs_test::talk::converse` is not used: the mother's hits close the
+/// open box (`if_close`), after which it waits, silent, until the engine drops
+/// the player. Returns whether a box is open.
+fn step(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    choices: &mut &[&str],
+    texts: &mut HashMap<u32, String>,
+    t: &mut Conversation,
+) -> bool {
+    // As the client does while idle; without it the engine drops the player.
+    client.send(ClientProt::NoTimeout, &[]);
+    let before = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+    engine.tick();
+    let packets = client.packets();
+    for (com, text) in settexts(&packets) {
+        t.texts.push(text.clone());
+        texts.insert(com, text);
+    }
+    let said = HarnessClient::game_messages(&packets);
+    t.messages.extend(said.into_iter().map(|(_, m)| m));
+    let Some(player) = engine.harness_player(client.pid) else {
+        panic!("the player was dropped at {before:?}: {:?}", t.messages);
+    };
+    if let Some(&(iface, n)) = MULTI.iter().find(|(i, _)| player.is_interface_open(*i)) {
+        let options: Vec<(u32, String)> = (2..2 + n)
+            .map(|c| {
+                let com = u32::from(iface) << 16 | u32::from(c);
+                (com, texts.get(&com).cloned().unwrap_or_default())
+            })
+            .collect();
+        let wanted = choices
+            .first()
+            .and_then(|want| options.iter().find(|(_, o)| o.trim().starts_with(want)));
+        if let Some(&(com, _)) = wanted {
+            client.resume_pausebutton(com as i32, u16::MAX);
+            let rest = *choices;
+            *choices = &rest[1..];
+            t.unanswered = None;
+        } else {
+            t.unanswered = Some(options.into_iter().map(|(_, o)| o).collect());
+        }
+        true
+    } else if let Some(&iface) = CHAT.iter().find(|i| player.is_interface_open(**i)) {
+        let button = (0..64)
+            .map(|com| i32::from(iface) << 16 | com)
+            .find(|&com| {
+                let shown = engine.cache.interfaces.get_by_id(com);
+                shown.is_some_and(|c| c.active_properties & 1 != 0)
+            })
+            .unwrap_or_else(|| panic!("interface {iface} has no pause button"));
+        client.resume_pausebutton(button, u16::MAX);
+        true
+    } else {
+        false
+    }
 }
 
-/// What `ticks` show: the chat, and any box clicked through, taking `choices`.
+/// What `ticks` show, and longer while boxes are open: the chat, and any box
+/// clicked through, taking `choices`.
 fn watch(
     engine: &mut Engine,
     client: &mut HarnessClient,
@@ -202,39 +256,16 @@ fn watch(
     mut choices: &[&str],
 ) -> Conversation {
     let mut t = Conversation::default();
-    for _ in 0..ticks {
-        // As the client does while idle; without it the engine drops the player.
-        client.send(ClientProt::NoTimeout, &[]);
-        engine.tick();
-        let packets = client.packets();
-        let set = settexts(&packets);
-        let texts: Vec<String> = set.iter().map(|(_, s)| s.clone()).collect();
-        t.messages.extend(
-            HarnessClient::game_messages(&packets)
-                .into_iter()
-                .map(|(_, m)| m),
-        );
-        let open = boxed(engine, client);
-        t.texts.extend(texts.iter().cloned());
-        // A choice box that opens with no chat box before it: its option texts
-        // arrive on this tick, so `converse` would not see them.
-        let option = choices.first().and_then(|want| {
-            set.iter().find(|(com, text)| {
-                let iface = (*com >> 16) as u16;
-                matches!(iface, 228 | 230 | 232 | 234)
-                    && text.trim().starts_with(want)
-                    && engine
-                        .harness_player(client.pid)
-                        .is_some_and(|player| player.is_interface_open(iface))
-            })
-        });
-        if let Some(&(com, _)) = option {
-            client.resume_pausebutton(com as i32, u16::MAX);
-            choices = &choices[1..];
-        } else if !texts.is_empty() && open {
-            let more = converse(engine, client, choices, 400);
-            t.texts.extend(more.texts);
-            t.messages.extend(more.messages);
+    let mut texts = HashMap::new();
+    let mut idle = 0;
+    for tick in 0..400 {
+        if step(engine, client, &mut choices, &mut texts, &mut t) {
+            idle = 0;
+        } else {
+            idle += 1;
+        }
+        if tick + 1 >= ticks && (idle > 4 || t.unanswered.is_some()) {
+            break;
         }
     }
     assert!(
@@ -379,24 +410,9 @@ fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until:
 }
 
 fn watch_fight(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
-    // As the client does while idle; without it the engine drops the player.
-    client.send(ClientProt::NoTimeout, &[]);
-    let before = engine.harness_player(client.pid).map(|p| p.pathing.coord);
-    let foe = npc(engine, &MOTHER).or_else(|| npc(engine, &["horror_dagannoth_jr4"]));
-    engine.tick();
-    let packets = client.packets();
-    let mut chat: Vec<String> = HarnessClient::game_messages(&packets)
-        .into_iter()
-        .map(|(_, m)| m)
-        .collect();
-    assert!(
-        engine.harness_player(client.pid).is_some(),
-        "the player was dropped at {before:?}, foe {foe:?}: {chat:?}"
-    );
-    if !settexts(&packets).is_empty() && boxed(engine, client) {
-        chat.extend(converse(engine, client, &[], 400).messages);
-    }
-    chat
+    let mut t = Conversation::default();
+    step(engine, client, &mut &[][..], &mut HashMap::new(), &mut t);
+    t.messages
 }
 
 /// Waits for an npc that takes its shape over some ticks.
