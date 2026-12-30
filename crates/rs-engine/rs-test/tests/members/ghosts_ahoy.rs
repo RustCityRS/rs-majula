@@ -71,6 +71,23 @@ fn beside(engine: &Engine, npc: &str) -> (Nid, (u16, u16)) {
     (nid, at)
 }
 
+/// The neck slot of the worn inventory.
+const NECK: u16 = 2;
+
+/// Takes the ghostspeak amulet `player` puts on off again.
+fn bare(engine: &mut Engine, client: &mut HarnessClient) {
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .delete_slot(NECK);
+    settle(engine, client, 2);
+}
+
+/// A player beside `npc`, wearing the ghostspeak amulet.
 fn player(
     engine: &mut Engine,
     npc: &str,
@@ -111,6 +128,7 @@ fn player(
     for (slot, (id, n)) in ids.into_iter().enumerate() {
         backpack.set(slot as u16, id, n as u32);
     }
+    wear(engine, &mut client, NECK, "amulet_of_ghostspeak");
     for _ in 0..3 {
         engine.tick();
     }
@@ -516,6 +534,7 @@ fn the_bone_key_opens_the_temple_door_and_the_coffin_gives_the_robes() {
         let key = obj_type(engine, "ahoy_bone_key");
         engine.harness_telejump(client.pid, 3655, 1, 3514);
         settle(engine, &mut client, 3);
+        bare(engine, &mut client);
         client.op_loc(1, 3656, 3514, door);
         let talk = converse(engine, &mut client, &[], 40);
         assert!(
@@ -1135,6 +1154,7 @@ fn the_crone_enchants_the_amulet_and_the_command_completes_the_quest() {
                 ("ahoy_robes_of_necrovarus", 1),
             ],
         );
+        bare(engine, &mut client);
         talk_to(&mut client, nid);
         let talk = converse(engine, &mut client, &["I'm here about Necrovarus."], 120);
         assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
@@ -1596,6 +1616,8 @@ fn the_ectofuntus_pays_five_tokens_a_worship() {
             })
             .expect("a disciple");
         stand(engine, &mut client, 0, (at.0 + 1, at.1));
+        // Collect needs no ghostspeak amulet.
+        bare(engine, &mut client);
         client.op_npc(3, disciple);
         converse(engine, &mut client, &[], 30);
         assert_eq!(held(engine, &client, "ectotoken"), 5);
@@ -2223,6 +2245,50 @@ fn the_lobster_guards_the_third_scrap() {
     runner::on_loaded_engine(|engine| {
         let (mut client, _) = player(engine, "ahoy_velorina", true, CRONE_REMEMBERS, &[]);
         lobster_chest(engine, &mut client);
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn without_the_amulet_the_ghosts_only_wail() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        const WAIL: &str = "Woooo wooo wooooo woooo";
+        for (npc, quest, wail) in [
+            ("ahoy_velorina", 0, WAIL),
+            ("ahoy_necrovarus", 1, WAIL),
+            ("ahoy_ghost_innkeeper", CRONE_REMEMBERS, WAIL),
+            ("ahoy_ghost_villager", CRONE_REMEMBERS, WAIL),
+            ("ahoy_ghost_captain_1", CRONE_REMEMBERS, WAIL),
+            ("protester_ghostspeak_multi", 0, "Woo woo Woo!"),
+            ("protester_ghostspeak_multi", CRONE_REMEMBERS, "Woo woo Woo!"),
+            ("ahoy_disciple", CRONE_REMEMBERS, "Wooo woooo wooooo woo"),
+        ] {
+            let (mut client, nid) = player(engine, npc, true, quest, &[("ahoy_petition", 1)]);
+            bare(engine, &mut client);
+            talk_to(&mut client, nid);
+            let talk = converse(engine, &mut client, &[], 60);
+            assert!(talk.said(wail), "{npc}: {:?}", talk.texts);
+            assert!(talk.unanswered.is_none(), "{npc}: {:?}", talk.unanswered);
+            assert_eq!(questvar(engine, &client), quest, "{npc}");
+        }
+        assert_eq!(counters::get(&COUNTERS.script_errors), 0);
+    });
+}
+
+#[test]
+fn a_villager_without_a_petition_does_not_speak_ghost() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let (mut client, nid) = player(engine, "ahoy_ghost_villager", true, CRONE_REMEMBERS, &[]);
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 60);
+        assert!(talk.said("Wooo wooo wooooo"), "{:?}", talk.texts);
+        assert!(
+            talk.said("I'm sorry, I don't speak Ghost."),
+            "{:?}",
+            talk.texts
+        );
         assert_eq!(counters::get(&COUNTERS.script_errors), 0);
     });
 }
