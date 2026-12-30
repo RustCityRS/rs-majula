@@ -1054,3 +1054,171 @@ fn on_wall(engine: &mut Engine, client: &mut HarnessClient, obj: &str) -> Conver
     client.op_loc_t(3100, 9291, t, BACKPACK, slot, o);
     hear(engine, client, &[])
 }
+
+const COMPLETE: i32 = 70;
+/// `enakh_camulet_charge`, bits 29-31 of `enakh_quest_expositbits`: the charges used.
+const CHARGE_SHIFT: u32 = 29;
+const OP_CHECK: u8 = 3;
+const OP_RUB: u8 = 7;
+
+fn used_charges(engine: &Engine, client: &HarnessClient) -> i32 {
+    bits(engine, client, "enakh_quest_expositbits", CHARGE_SHIFT, 31)
+}
+
+/// Clicks a backpack op of the Camulet and reads what follows.
+fn camulet(engine: &mut Engine, client: &mut HarnessClient, op: u8, choices: &[&str]) -> Conversation {
+    let slot = slot_of(engine, client, "camulet") as u16;
+    let o = id(engine, "obj", "camulet");
+    client.if_button(op, BACKPACK, slot, o);
+    hear(engine, client, choices)
+}
+
+/// Rubbing offers Enakhra's Temple, takes a charge and lands on the top floor; with none left it
+/// only says so. https://youtu.be/An8-QZnFEhY (23 February 2008).
+#[test]
+fn the_camulet_has_four_teleports_to_the_temple() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_rub", COMPLETE);
+        give(engine, &client, 0, "camulet");
+
+        let t = camulet(engine, &mut client, OP_CHECK, &[]);
+        said(&t, "Your Camulet has 4 charges left.");
+
+        let from = tile(engine, &client);
+        let t = camulet(engine, &mut client, OP_RUB, &["Nowhere."]);
+        said(&t, "You rub the amulet...");
+        settle(engine, &mut client, 8);
+        assert_eq!(tile(engine, &client), from, "Nowhere stays");
+        assert_eq!(used_charges(engine, &client), 0);
+
+        for charge in 1..=4 {
+            engine.harness_telejump(client.pid, from.0, from.1, from.2);
+            settle(engine, &mut client, 3);
+            camulet(engine, &mut client, OP_RUB, &["Enakhra's Temple."]);
+            settle(engine, &mut client, 8);
+            let at = tile(engine, &client);
+            assert_eq!(at.1, 2, "the top floor: {at:?}");
+            assert!(at.0.abs_diff(3108) < 6 && at.2.abs_diff(9320) < 6, "{at:?}");
+            assert_eq!(used_charges(engine, &client), charge);
+        }
+
+        let t = camulet(engine, &mut client, OP_CHECK, &[]);
+        said(&t, "Your Camulet has no charges left.");
+        said(&t, "You can recharge it by applying camel dung.");
+
+        engine.harness_telejump(client.pid, from.0, from.1, from.2);
+        settle(engine, &mut client, 3);
+        let t = camulet(engine, &mut client, OP_RUB, &[]);
+        said(&t, "You rub the amulet...");
+        seen(&t, "Your Camulet has run out of teleport charges. You can renew them by applying camel dung.");
+        assert_eq!(tile(engine, &client), from);
+        no_errors(engine);
+    });
+}
+
+/// Worn, the Camulet's one op is Rub (param 528).
+#[test]
+fn the_worn_camulet_can_be_rubbed() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_worn", COMPLETE);
+        give(engine, &client, 0, "camulet");
+        let o = id(engine, "obj", "camulet");
+        client.if_button(2, BACKPACK, 0, o);
+        settle(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "camulet"), 0, "worn");
+
+        client.if_button(2, rs_test::names::com("wornitems:front"), 0xFFFF, TypeId::NULL);
+        hear(engine, &mut client, &["Enakhra's Temple."]);
+        settle(engine, &mut client, 8);
+        assert_eq!(tile(engine, &client).1, 2, "{:?}", tile(engine, &client));
+        assert_eq!(used_charges(engine, &client), 1);
+        no_errors(engine);
+    });
+}
+
+/// A bucket of Ugthanki dung refills all four charges, whichever is used on the other.
+#[test]
+fn camel_dung_recharges_the_camulet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_dung", COMPLETE);
+        give(engine, &client, 0, "camulet");
+        for (used, target) in [
+            ("feud_camel_pooh_bucket", "camulet"),
+            ("camulet", "feud_camel_pooh_bucket"),
+        ] {
+            let v = var(engine, &client, "enakh_quest_expositbits");
+            set_var(engine, &client, "enakh_quest_expositbits", v | (4 << CHARGE_SHIFT));
+            give(engine, &client, 1, "feud_camel_pooh_bucket");
+            use_on_obj(engine, &mut client, used, target);
+            assert_eq!(used_charges(engine, &client), 0, "{used} on {target}");
+            assert_eq!(held(engine, &client, "feud_camel_pooh_bucket"), 0);
+            assert_eq!(held(engine, &client, "bucket_empty"), 1);
+            assert_eq!(quest(engine, &client), COMPLETE);
+            let inv = *engine.cache.invs.debugnames.get("inv").unwrap();
+            let pid = client.pid;
+            let slot = slot_of(engine, &client, "bucket_empty") as u16;
+            engine
+                .harness_player_mut(pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .delete_slot(slot);
+        }
+        // Full: the dung is kept.
+        give(engine, &client, 1, "feud_camel_pooh_bucket");
+        use_on_obj(engine, &mut client, "feud_camel_pooh_bucket", "camulet");
+        assert_eq!(held(engine, &client, "feud_camel_pooh_bucket"), 1);
+        no_errors(engine);
+    });
+}
+
+/// Lazim's two post-quest talks, and the replacement Camulet.
+#[test]
+fn lazim_after_the_quest_replaces_a_lost_camulet() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "enak_after", COMPLETE);
+        // enakh_where_is_lazim, bits 0-3: the altar floor.
+        set_var(engine, &client, "enakh_varbits", 3);
+        const ALTAR: &str = "enakh_lazim_altar_multinpc";
+
+        let t = talk_near(engine, &mut client, ALTAR, &["Sure, sign me up!"]);
+        seen(&t, "I want knowledge!");
+        seen(&t, "What else do you expect?");
+        assert_eq!(held(engine, &client, "camulet"), 0);
+
+        let t = talk_near(engine, &mut client, ALTAR, &[]);
+        seen(&t, "defective brain");
+        seen(&t, "You dropped it in here when you left.");
+        seen(&t, "Try not to lose it next time.");
+        assert_eq!(held(engine, &client, "camulet"), 1);
+
+        let t = talk_near(engine, &mut client, ALTAR, &[]);
+        seen(&t, "At least I got a nice amulet for my trouble.");
+        assert_eq!(held(engine, &client, "camulet"), 1);
+        no_errors(engine);
+    });
+}
+
+/// After the quest the barrier says how easily it is passed (the 2008 recording).
+#[test]
+fn after_the_quest_the_barrier_is_easy() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login_puzzles(engine, "enak_easy");
+        set_quest(engine, &client, COMPLETE);
+        set_var(engine, &client, "enakh_multivarbits", HEAD_IN | 0xf);
+        let wall = id(engine, "loc", "enakh_magic_wall");
+        engine.harness_telejump(client.pid, 3104, 1, 9318);
+        settle(engine, &mut client, 3);
+        client.op_loc(1, 3104, 9319, wall);
+        let t = hear(engine, &mut client, &[]);
+        said(&t, "You walk through the barrier easily.");
+        assert!(tile(engine, &client).2 >= 9320, "through: {:?}", tile(engine, &client));
+        no_errors(engine);
+    });
+}
