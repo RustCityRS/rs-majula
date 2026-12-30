@@ -12,7 +12,6 @@ use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::names::BACKPACK;
 use rs_test::{runner, world};
-use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 const RIGHTHAND: u16 = 3;
@@ -53,11 +52,7 @@ fn slings(weapon: &'static str) {
             player.stats.base_levels[stat] = 99;
             player.stats.levels[stat] = 99;
         }
-        player
-            .invs
-            .get_mut(&inv)
-            .expect("backpack")
-            .set(0, held, 1);
+        player.invs.get_mut(&inv).expect("backpack").set(0, held, 1);
         client.if_button(2, BACKPACK, 0, held);
         engine.tick();
         let player = engine.harness_player(client.pid).unwrap();
@@ -83,19 +78,25 @@ fn slings(weapon: &'static str) {
         npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
         let (px, pz) = world::beside(0, x, z).expect("a tile beside the cow");
         engine.harness_telejump(client.pid, px, 0, pz);
-        engine.tick();
+        // The reset puts the clock at 0, and until tick 8 the single-combat
+        // check reads a `%lastcombat_pvp` of 0 as "I'm already under attack!".
+        for _ in 0..8 {
+            engine.tick();
+        }
         client.packets();
 
         set_recording(true);
         forget_calls();
         client.op_npc(2, nid);
         let (mut anims, mut thrown, mut hit) = (Vec::new(), None, None);
+        let mut said = Vec::new();
         for tick in 0..12 {
             engine.tick();
             if thrown.is_none() && stone_flew(&client.packets(), nid.raw() as i16 + 1) {
                 thrown = Some(tick);
             }
             anims.extend(calls_for("anim"));
+            said.extend(calls_for("mes"));
             if hit.is_none() && !calls_for("npc_damage").is_empty() {
                 hit = Some(tick);
             }
@@ -104,7 +105,10 @@ fn slings(weapon: &'static str) {
         set_recording(false);
         let throw = engine.cache.seqs.get_by_debugname("seq_14867").unwrap().id;
         let throw = throw.index().to_string();
-        assert!(anims.contains(&throw), "{weapon} throws: {anims:?}");
+        assert!(
+            anims.contains(&throw),
+            "{weapon} throws: {anims:?}, said: {said:?}"
+        );
         let thrown = thrown.unwrap_or_else(|| panic!("{weapon}: no stone flew"));
         let hit = hit.unwrap_or_else(|| panic!("{weapon}: the cow is not hit"));
         // 75 cycles after the throw, the hit queue's second or third tick.

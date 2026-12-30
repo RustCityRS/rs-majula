@@ -9,7 +9,6 @@ use rs_pack::types::{NpcMode, NpcStat};
 use rs_protocol::network::game::zone_prot::ZoneProt;
 use rs_test::names::BACKPACK;
 use rs_test::{runner, world};
-use rs_ver::TypeId;
 use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 const RIGHTHAND: u16 = 3;
@@ -105,7 +104,11 @@ fn shoots(
         npc.stats.levels[NpcStat::Hitpoints as usize] = 30000;
         let (px, pz) = world::beside(0, x, z).expect("a tile beside the cow");
         engine.harness_telejump(client.pid, px, 0, pz);
-        engine.tick();
+        // The reset puts the clock at 0, and until tick 8 the single-combat
+        // check reads a `%lastcombat_pvp` of 0 as "I'm already under attack!".
+        for _ in 0..8 {
+            engine.tick();
+        }
         client.packets();
 
         set_recording(true);
@@ -113,6 +116,7 @@ fn shoots(
         client.op_npc(2, nid);
         let target = nid.raw() as i16 + 1;
         let (mut anims, mut thrown, mut hits) = (Vec::new(), None, 0);
+        let mut said = Vec::new();
         for _ in 0..8 {
             engine.tick();
             let packets = client.packets();
@@ -124,6 +128,7 @@ fn shoots(
                 }
             }
             anims.extend(calls_for("anim"));
+            said.extend(calls_for("mes"));
             if hits == 0 {
                 hits = calls_for("npc_damage").len();
             }
@@ -136,7 +141,10 @@ fn shoots(
         }
         let swing = engine.cache.seqs.get_by_debugname(anim).unwrap().id;
         let swing = swing.index().to_string();
-        assert!(anims.contains(&swing), "{weapon} {anim}: {anims:?}");
+        assert!(
+            anims.contains(&swing),
+            "{weapon} {anim}: {anims:?}, said: {said:?}"
+        );
         assert_eq!(
             thrown,
             Some(flights.len()),
