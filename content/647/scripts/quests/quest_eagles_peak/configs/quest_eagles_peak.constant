@@ -22,9 +22,11 @@
 
 // Camp, cave and nest (cache 786 maps l36_54 / l31_77 level 3, tiles = square*64 + local).
 // The camp's books (l36_54 15,50) and the Rocky outcrop (24,38).
-// STAND-IN: no source found: the tile the outcrop's Enter leads to (our pick: the west end of the nest cave's
-// southern passage, l31_77 3,44 on level 3, by the cave's west light).
-^eagles_peak_cave_start = 3_31_77_3_44
+// STAND-IN: no source found for any landing tile of the outcrop or the tunnels (ours: the walkable
+// tile beside each mouth). Which mouth is which: the wiki's "Eagles' Peak Dungeon map" image
+// (runescape.wiki, current), the north-west mouth being the way in from the surface.
+^eagles_peak_cave_start = 3_31_77_10_55
+^eagles_peak_outside = 0_36_54_25_38
 
 // The bronze feather's room (cache 786 map l30_76, level 2; tiles = square*64 + local). The net trap
 // pedestal (locs eaglepeak_net_trap_*, eaglepeak_dungeon_pedestal_puzzle3) is not placed in the map

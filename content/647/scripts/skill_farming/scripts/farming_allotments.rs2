@@ -28,8 +28,9 @@ switch_obj ($seed) {
 }
 return(0);
 
-// The crop a patch value belongs to, seed to fully grown; 0 for weeds.
-[proc,farming_veg_crop](int $value)(int)
+// The crop a patch value belongs to, in any state; 0 for weeds.
+[proc,farming_veg_crop](int $patch_value)(int)
+def_int $value = modulo($patch_value, ^farming_state);
 if ($value >= 6 & $value <= 10) {
     return(6);
 }
@@ -107,10 +108,26 @@ if ($value = $full) {
 }
 return(false);
 
-[proc,farming_veg_advance](int $value, int $tens)(int)
+// One ten-minute cycle at a time, up to the longest crop's seven and one more
+// for a diseased plant to die.
+[proc,farming_veg_advance](int $value, int $tens, int $patch)(int)
+def_int $new = $value;
+def_int $i = 0;
+while ($i < min($tens, 8)) {
+    $new = ~farming_veg_cycle($new, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_veg_cycle](int $value, int $patch)(int)
 def_int $crop = ~farming_veg_crop($value);
-if ($crop = 0 | ~farming_veg_grown($value) = true) {
+def_int $state = divide($value, ^farming_state);
+if ($crop = 0 | $state = ^farming_dead | ~farming_veg_grown($value) = true) {
     return($value);
+}
+// A diseased plant left untreated dies (2011 wiki, Farming rev 4299534).
+if ($state = ^farming_diseased) {
+    return(calc($value + ^farming_state));
 }
 def_int $level;
 def_int $plant_xp;
@@ -118,9 +135,28 @@ def_int $harvest_xp;
 def_int $cycles;
 def_int $full;
 $level, $plant_xp, $harvest_xp, $cycles, $full = ~farming_veg_stats($crop);
-def_int $new = calc($value + min($tens, $cycles));
+def_int $new = calc(modulo($value, ^farming_state) + 1);
 if (calc($new - $crop) >= $cycles) {
     return($full);
+}
+// Water lasts one cycle. STAND-IN: watering stops disease for that cycle; the
+// 2011 Knowledge Base only says it reduces the chance, by no stated amount.
+if ($state = ^farming_watered | testbit(%farming_veg_compost, calc(^farming_paid_bit + $patch)) = ^true | ~farming_veg_protected($crop, $patch) = ^true) {
+    return($new);
+}
+// STAND-IN: disease chance a cycle, in 1000: 65 untreated, 55 compost, 46
+// supercompost. 2011's rates are not known; 46 fits 77 of 728 supercompost herb
+// seeds lost over three cycles (2011 wiki, Herb rev 4312989), 65 the wiki's
+// "30%" untreated, and compost is halfway.
+def_int $chance = 65;
+def_int $compost = ~farming_veg_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($new + ^farming_diseased * ^farming_state));
 }
 return($new);
 
@@ -142,9 +178,14 @@ def_int $index = ~farming_veg_index($patch);
 ~farming_set_patch($patch, ^farming_weeded);
 ~farming_veg_set_compost($index, 0);
 ~farming_veg_set_lives($index, 0);
+%farming_veg_compost = clearbit(%farming_veg_compost, calc(^farming_paid_bit + $index));
 
 [label,farming_allotment_op1]
 ~farming_grow;
+// Dead plants' op1 is Clear.
+if (divide(~farming_patch_value(loc_type), ^farming_state) = ^farming_dead) {
+    @farming_clear;
+}
 if (~farming_veg_grown(~farming_patch_value(loc_type)) = true) {
     @farming_harvest;
 }
@@ -154,8 +195,7 @@ if (~farming_veg_grown(~farming_patch_value(loc_type)) = true) {
 ~farming_grow;
 def_int $patch = ~farming_veg_index(loc_type);
 if ($patch < 0) {
-    ~displaymessage(^dm_default);
-    return;
+    @farming_compost_flower;
 }
 if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_veg_compost($patch) > 0) {
     return;
@@ -263,17 +303,31 @@ p_oploc(1);
 
 [label,farming_clear]
 ~farming_grow;
-if (~farming_veg_index(loc_type) < 0) {
-    ~displaymessage(^dm_default);
+if (inv_total(inv, spade) < 1) {
     return;
 }
-if (~farming_veg_crop(~farming_patch_value(loc_type)) = 0) {
+def_int $value = ~farming_patch_value(loc_type);
+def_boolean $flower = false;
+if (~farming_veg_index(loc_type) < 0) {
+    if ($value >= ^farming_scarecrow_weeds & $value <= ^farming_scarecrow) {
+        @farming_take_scarecrow;
+    }
+    // Weeds are raked, not dug.
+    if ($value <= ^farming_weeded) {
+        return;
+    }
+    $flower = true;
+} else if (~farming_veg_crop($value) = 0) {
     return;
 }
 anim(human_dig, 0);
 mes("You start digging the farming patch...");
 // STAND-IN: clearing time, 3 ticks.
 p_delay(2);
-~farming_veg_empty(loc_type);
+if ($flower = true) {
+    ~farming_flower_empty(loc_type);
+} else {
+    ~farming_veg_empty(loc_type);
+}
 anim(null, 0);
 mes("You have successfully cleared this patch for new crops.");

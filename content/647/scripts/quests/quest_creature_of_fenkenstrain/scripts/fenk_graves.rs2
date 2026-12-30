@@ -4,16 +4,27 @@
 // 2011's: Transcript:Creature_of_Fenkenstrain oldid=12401228, "Headless Hunt": "The grave says:
 // 'Here lies Ed Lestwit - REST IN PEACE'" (the dash as plain ASCII). The head: the quest's items
 // fenk_head_empty and fenk_head_full (cache 786).
-// No source found: the other graves' stones, the digging's wording, the no-spade line (the same
+// The dig's lines and the empty grave's: the recordings listed on the PR
+// (https://youtu.be/RoR6zLGrRoY, https://youtu.be/WGQt2sgmC-U).
+// No source found: the other graves' stones, the no-spade line (the same
 // as the cache's spade line is not known, so nothing is said), a second head (none is given once
 // the head is in the pack or handed in) and the dig animation's length.
 [oploc1,fenk_grave_poor]
 if (loc_coord = ^fenk_ed_grave) {
-    ~mesbox("The grave says: 'Here lies Ed Lestwit - REST IN PEACE'");
+    mes("The grave says:");
+    mes("'Here lies Ed Lestwit - REST IN PEACE'");
 }
 
 [oploc2,fenk_grave_poor]
-if (loc_coord ! ^fenk_ed_grave | inv_total(inv, spade) < 1) {
+if (inv_total(inv, spade) < 1) {
+    return;
+}
+if (loc_coord ! ^fenk_ed_grave) {
+    mes("You start digging...");
+    anim(human_dig, 0);
+    // STAND-IN: the dig length is only timed by eye from a recording; 2 ticks.
+    p_delay(2);
+    mes("... but the grave is empty.");
     return;
 }
 // STAND-IN: whether a second head can be dug is not known; none while one is held or handed in.
@@ -24,7 +35,9 @@ if (inv_freespace(inv) < 1) {
     ~displaymessage(^dm_invspace);
     return;
 }
+mes("You start digging...");
 anim(human_dig, 0);
-// STAND-IN: the dig length is not known; 2 ticks.
+// STAND-IN: the dig length is only timed by eye from a recording; 2 ticks.
 p_delay(2);
 inv_add(inv, fenk_head_empty, 1);
+~mesbox("... and you unearth a decapitated head.");

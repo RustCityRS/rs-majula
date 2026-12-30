@@ -1757,8 +1757,9 @@ param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
 param=damagetype,^stab_style
-param=defend_anim,duck_defend
-param=death_anim,duck_death
+// STAND-IN defend: as the seagull (same skeleton); no 2011 recording yet.
+param=defend_anim,seagull_defend
+param=death_anim,duck_rework_death
 param=attack_sound,quack
 param=defend_sound,duck_hit
 param=death_sound,duck_death
@@ -1949,6 +1950,10 @@ model2=model_55294
 unknown119=3
 cursorattack=cursor_attack
 desc=Young but still dangerous.
+// STAND-IN attack, defend and death: as frost_dragon_2 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13151
+param=defend_anim,seq_13154
+param=death_anim,seq_13153
 
 // 52
 [babybluedragon]
@@ -2988,8 +2993,8 @@ param=crushdefence,12
 param=magicdefence,10
 param=rangedefence,8
 param=damagetype,^stab_style
-param=attack_anim,bat_attack
-param=defend_anim,bat_parry
+param=attack_anim,bat_rework_attack
+param=defend_anim,bat_rework_defend
 param=death_anim,bat_rework_death
 param=attack_sound,bat_attack
 param=defend_sound,bat_hit
@@ -3020,8 +3025,8 @@ attack=70
 strength=70
 defence=70
 param=damagetype,^stab_style
-param=attack_anim,bat_attack
-param=defend_anim,bat_parry
+param=attack_anim,bat_rework_attack
+param=defend_anim,bat_rework_defend
 param=death_anim,bat_rework_death
 param=attack_sound,bat_attack
 param=defend_sound,bat_hit
@@ -3757,7 +3762,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -4828,9 +4833,9 @@ hitpoints=40
 strength=2
 defence=2
 param=damagetype,^stab_style
-param=attack_anim,penguin_attack
-param=defend_anim,penguin_block
-param=death_anim,penguin_death
+param=attack_anim,peng_gentoo_attack
+param=defend_anim,peng_gentoo_defend
+param=death_anim,peng_gentoo_death
 param=attack_sound,penguin_attack
 param=defend_sound,penguin_hit
 param=death_sound,penguin_death
@@ -12312,7 +12317,8 @@ param=stabdefence,5
 param=slashdefence,5
 param=crushdefence,7
 param=damagetype,^crush_style
-param=attack_anim,human_staff_spike
+// STAND-IN attack: as mourner (same skeleton); no 2011 recording yet.
+param=attack_anim,human_staff_pummel
 param=defend_anim,human_staff_block
 param=attack_sound,staff_stab
 
@@ -15940,7 +15946,7 @@ param=magicdefence,2
 param=rangedefence,4
 param=damagetype,^crush_style
 param=attack_anim,midget_attackbow
-param=defend_anim,midget_block
+param=defend_anim,seq_193
 param=death_anim,midget_death
 param=rangeattack_sound,arrowlaunch2
 param=defend_sound,gnome_hit
@@ -16237,7 +16243,7 @@ param=stabdefence,4
 param=slashdefence,6
 param=crushdefence,6
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -31335,9 +31341,9 @@ param=crushdefence,20
 param=magicdefence,-1
 param=rangedefence,20
 param=damagetype,^stab_style
-param=attack_anim,skeleton_trans_attack
-param=defend_anim,skeleton_trans_block
-param=death_anim,skeleton_trans_death
+param=attack_anim,skeleton_attack
+param=defend_anim,skeleton_update_defend
+param=death_anim,skeleton_update_death
 param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
@@ -31379,9 +31385,9 @@ param=crushdefence,29
 param=magicdefence,-1
 param=rangedefence,29
 param=damagetype,^slash_style
-param=attack_anim,skeleton_trans_attack
-param=defend_anim,skeleton_trans_block
-param=death_anim,skeleton_trans_death
+param=attack_anim,skeleton_attack
+param=defend_anim,skeleton_update_defend
+param=death_anim,skeleton_update_death
 param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
@@ -31422,9 +31428,9 @@ param=slashdefence,40
 param=crushdefence,36
 param=rangedefence,38
 param=damagetype,^slash_style
-param=attack_anim,skeleton_trans_attack
-param=defend_anim,skeleton_trans_block
-param=death_anim,skeleton_trans_death
+param=attack_anim,skeleton_attack
+param=defend_anim,skeleton_update_defend
+param=death_anim,skeleton_update_death
 param=attack_sound,skeleton_attack
 param=defend_sound,skelly_hit
 param=death_sound,skeleton_death
@@ -50091,8 +50097,7 @@ cursorattack=cursor_attack
 desc=A very dangerous looking spider, with its fangs unsheathed.
 wanderrange=5
 // Cache 786 draws this spider on the 2011 spiders' skeleton (its BAS readies with
-// spider_update_ready), which 289's giantspider_* seqs do not share. The cache names no attack,
-// defend or death on it, so they stay 289's.
+// spider_update_ready), which 289's giantspider_* seqs do not share.
 // 289's server keys (mm_jungle_spider, quests/quest_mm/configs/quest_mm.npc): hitpoints as life points (x10).
 maxrange=5
 attack=50
@@ -50105,9 +50110,10 @@ param=attackrate,4
 param=attackbonus,100
 param=strengthbonus,100
 param=damagetype,^stab_style
-param=attack_anim,giantspider_attack
-param=defend_anim,giantspider_block
-param=death_anim,giantspider_death
+// STAND-IN attack, defend and death: as jungle_spider (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_5327
+param=defend_anim,seq_5328
+param=death_anim,seq_5329
 param=attack_sound,insect_attack
 param=defend_sound,insect_hit
 param=death_sound,insect_death
@@ -51515,9 +51521,9 @@ strength=90
 defence=70
 param=attackrate,4
 param=damagetype,^stab_style
-param=attack_anim,seq_75
-param=defend_anim,seq_76
-param=death_anim,seq_78
+param=attack_anim,dog_update_wolf_attack
+param=defend_anim,dog_update_wolf_defend
+param=death_anim,dog_update_wolf_death
 param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
@@ -52941,6 +52947,10 @@ name=Cave crawler
 model1=model_34553
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as cave_crawler (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_266
+param=defend_anim,seq_267
+param=death_anim,seq_265
 
 // 1602
 [cave_crawler_1602]
@@ -52962,6 +52972,10 @@ name=Cave crawler
 model1=model_34553
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as cave_crawler (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_266
+param=defend_anim,seq_267
+param=death_anim,seq_265
 
 // 1603
 [cave_crawler_1603]
@@ -52983,6 +52997,10 @@ name=Cave crawler
 model1=model_34553
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as cave_crawler (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_266
+param=defend_anim,seq_267
+param=death_anim,seq_265
 
 // 1604
 [slayer_abberant_spectre_1]
@@ -53105,6 +53123,10 @@ name=Kurask
 model1=model_34569
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as kurask (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9439
+param=defend_anim,seq_9441
+param=death_anim,seq_9440
 
 // 1610
 [gargoyle]
@@ -53274,6 +53296,10 @@ name=Bloodveld
 model1=model_33711
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as bloodveld (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9130
+param=defend_anim,seq_9132
+param=death_anim,seq_9131
 
 // 1620
 [slayer_cockatrice]
@@ -53376,6 +53402,10 @@ model1=model_2946
 unknown119=3
 cursorattack=cursor_attack
 desc=She's one leg short!
+// STAND-IN attack, defend and death: as slayer_turoth_dad (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9471
+param=defend_anim,seq_9473
+param=death_anim,seq_9472
 
 // 1627
 [slayer_turoth_child]
@@ -53446,6 +53476,10 @@ name=Turoth
 model1=model_2947
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_turoth_dad (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9471
+param=defend_anim,seq_9473
+param=death_anim,seq_9472
 
 // 1631
 [rockslug]
@@ -53476,6 +53510,10 @@ model1=model_34591
 unknown119=3
 cursorattack=cursor_attack
 hitpoints=270
+// STAND-IN attack, defend and death: as rockslug (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9506
+param=defend_anim,seq_9508
+param=death_anim,seq_9507
 
 // 1633
 [pyrefiend]
@@ -53516,6 +53554,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_8078
 
 // 1635
 [pyrefiend_1635]
@@ -53535,6 +53577,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_8078
 
 // 1636
 [pyrefiend_1636]
@@ -53554,6 +53600,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_8078
 
 // 1637
 [jelly]
@@ -53585,6 +53635,10 @@ model1=model_34592
 unknown119=3
 cursorattack=cursor_attack
 desc=Doesn't look so tough...
+// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8569
+param=defend_anim,seq_8571
+param=death_anim,seq_8570
 
 // 1639
 [jelly_1639]
@@ -53599,6 +53653,10 @@ model1=model_34596
 unknown119=3
 cursorattack=cursor_attack
 desc=Wibbly.
+// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8569
+param=defend_anim,seq_8571
+param=death_anim,seq_8570
 
 // 1640
 [jelly_1640]
@@ -53613,6 +53671,10 @@ model1=model_34593
 unknown119=3
 cursorattack=cursor_attack
 desc=There's always room for jelly.
+// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8569
+param=defend_anim,seq_8571
+param=death_anim,seq_8570
 
 // 1641
 [slayer_jelly_5]
@@ -53628,6 +53690,10 @@ name=Jelly
 model1=model_34594
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8569
+param=defend_anim,seq_8571
+param=death_anim,seq_8570
 
 // 1642
 [slayer_jelly_6]
@@ -53643,6 +53709,10 @@ name=Jelly
 model1=model_34592
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as jelly (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8569
+param=defend_anim,seq_8571
+param=death_anim,seq_8570
 
 // 1643
 [slayer_infernal_mage_1]
@@ -53746,6 +53816,10 @@ name=Crawling Hand
 model1=model_33716
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_crawling_hand_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9125
+param=defend_anim,seq_9127
+param=death_anim,seq_9126
 
 // 1650
 [slayer_crawling_hand_3]
@@ -53790,6 +53864,10 @@ name=Crawling Hand
 model1=model_33729
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_crawling_hand_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9125
+param=defend_anim,seq_9127
+param=death_anim,seq_9126
 
 // 1652
 [slayer_crawling_hand_5]
@@ -53810,6 +53888,10 @@ name=Crawling Hand
 model1=model_33719
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_crawling_hand_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9125
+param=defend_anim,seq_9127
+param=death_anim,seq_9126
 
 // 1653
 [slayer_crawling_hand_big_1]
@@ -53856,6 +53938,10 @@ model1=model_33718
 unknown119=3
 cursorattack=cursor_attack
 desc=I'm glad it's just the hand I can see...
+// STAND-IN attack, defend and death: as slayer_crawling_hand_big_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9444
+param=defend_anim,seq_9446
+param=death_anim,seq_9445
 
 // 1655
 [slayer_crawling_hand_big_3]
@@ -53901,6 +53987,10 @@ model1=model_33724
 unknown119=3
 cursorattack=cursor_attack
 desc=Give the guy a big hand.....
+// STAND-IN attack, defend and death: as slayer_crawling_hand_big_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9444
+param=defend_anim,seq_9446
+param=death_anim,seq_9445
 
 // 1657
 [slayer_crawling_hand_big_5]
@@ -53922,6 +54012,10 @@ model1=model_33726
 unknown119=3
 cursorattack=cursor_attack
 desc=A big severed hand.
+// STAND-IN attack, defend and death: as slayer_crawling_hand_big_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9444
+param=defend_anim,seq_9446
+param=death_anim,seq_9445
 
 // 1658
 [magic_store_owner2]
@@ -56276,9 +56370,10 @@ attack=23
 strength=23
 defence=19
 param=damagetype,^stab_style
-param=attack_anim,pog_terror_bird_attack
-param=defend_anim,pog_terror_bird_defend
-param=death_anim,pog_terror_bird_death
+// STAND-IN attack, defend and death: chosen by how it moves this body; no 2011 recording yet.
+param=attack_anim,seq_6790
+param=defend_anim,seq_6792
+param=death_anim,seq_6791
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
@@ -57989,6 +58084,8 @@ unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 param=death_anim,dorgesh_goblin_death
+param=attack_anim,dorgesh_goblin_unarmed_attack
+param=defend_anim,dorgesh_goblin_unarmed_defend
 
 // 1824
 [cave_goblin3]
@@ -58005,6 +58102,8 @@ unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 param=death_anim,dorgesh_goblin_death
+param=attack_anim,dorgesh_goblin_unarmed_attack
+param=defend_anim,dorgesh_goblin_unarmed_defend
 
 // 1825
 [cave_goblin4]
@@ -58021,6 +58120,8 @@ unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 param=death_anim,dorgesh_goblin_death
+param=attack_anim,dorgesh_goblin_unarmed_attack
+param=defend_anim,dorgesh_goblin_unarmed_defend
 
 // 1826
 [zogre_human_brentle_vahn]
@@ -75913,6 +76014,9 @@ unknown119=3
 cursorattack=cursor_attack
 desc=Appears to be some kind of mystic.
 param=attack_anim,seq_9260
+// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2592
 [tzhaar_mej_2592]
@@ -75930,6 +76034,10 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9260
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2594
 [tzhaar_mej_2594]
@@ -75947,6 +76055,10 @@ model5=model_34197
 head1=model_34291
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9260
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2595
 [tzhaar_mej_2595]
@@ -75964,6 +76076,10 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9260
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2596
 [tzhaar_mej_2596]
@@ -75981,6 +76097,10 @@ model5=model_34197
 head1=model_34278
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9260
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2597
 [tzhaar_mej_2597]
@@ -75998,6 +76118,10 @@ model5=model_34191
 head1=model_34284
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_mej (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9260
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2600
 [tzhaar_hur3]
@@ -76013,6 +76137,9 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2601
 [tzhaar_hur4]
@@ -76028,6 +76155,10 @@ model3=model_34173
 model4=model_34163
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2602
 [tzhaar_hur5]
@@ -76043,6 +76174,10 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2603
 [tzhaar_hur6]
@@ -76058,6 +76193,10 @@ model3=model_34173
 model4=model_34165
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2605
 [tzhaar_xil]
@@ -76075,6 +76214,10 @@ model5=model_34180
 model6=model_34177
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2606
 [tzhaar_xil_2606]
@@ -76092,6 +76235,9 @@ model5=model_34185
 unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,seq_9286
+// STAND-IN defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2607
 [tzhaar_xil_2607]
@@ -76109,6 +76255,10 @@ model5=model_34201
 model6=model_34199
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2608
 [tzhaar_xil_2608]
@@ -76126,6 +76276,10 @@ model5=model_34180
 model6=model_34177
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2609
 [tzhaar_xil_2609]
@@ -76142,6 +76296,10 @@ model4=model_34139
 model5=model_34185
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket tzhaar_xil_2606 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2610
 [glo3_golrie_multi_cave]
@@ -76233,6 +76391,10 @@ model6=model_34200
 head1=model_34282
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2615
 [tzhaar_ket_2615]
@@ -76252,6 +76414,10 @@ model7=model_34183
 head1=model_34286
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2616
 [tzhaar_ket_2616]
@@ -76269,6 +76435,10 @@ model5=model_34198
 model6=model_34200
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 2617
 [tzhaar_mej_jal]
@@ -78205,13 +78375,15 @@ param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
 param=damagetype,^stab_style
-param=defend_anim,duck_defend
-param=death_anim,duck_death
+// STAND-IN attack and defend: as the duck the seagull (same skeleton); no 2011 recording yet.
+param=defend_anim,seagull_defend
+param=death_anim,duck_rework_death
 param=attack_sound,quack
 param=defend_sound,duck_hit
 param=death_sound,duck_death
 param=death_drop,null
 category=duck
+param=attack_anim,seagull_attack
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_1839
 
@@ -78247,8 +78419,9 @@ param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
 param=damagetype,^stab_style
-param=defend_anim,duck_defend
-param=death_anim,duck_death
+// STAND-IN attack and defend: as the duck the seagull (same skeleton); no 2011 recording yet.
+param=defend_anim,seagull_defend
+param=death_anim,duck_rework_death
 param=attack_sound,quack
 param=defend_sound,duck_hit
 param=death_sound,duck_death
@@ -78256,6 +78429,7 @@ param=death_drop,null
 category=duckling
 huntmode=duck_hunt
 huntrange=2
+param=attack_anim,seagull_attack
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_2001
 
@@ -80760,6 +80934,10 @@ model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
 hitpoints=250
+// STAND-IN attack, defend and death: as slayer_lizard_large1_green (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1579
+param=defend_anim,seq_1580
+param=death_anim,seq_1581
 
 // 2806
 [slayer_lizard_large3_sandy]
@@ -80789,6 +80967,10 @@ model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
 hitpoints=250
+// STAND-IN attack, defend and death: as slayer_lizard_large1_green (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1579
+param=defend_anim,seq_1580
+param=death_anim,seq_1581
 
 // 2807
 [slayer_lizard_small1_green]
@@ -80838,6 +81020,10 @@ model1=model_9831
 unknown119=3
 cursorattack=cursor_attack
 hitpoints=150
+// STAND-IN attack, defend and death: as slayer_lizard_small1_green (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1579
+param=defend_anim,seq_1580
+param=death_anim,seq_1581
 
 // 2809
 [al_the_camel]
@@ -86901,6 +87087,10 @@ model2=model_10353
 model3=model_10356
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as skeletal_wyvern1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1589
+param=defend_anim,seq_1587
+param=death_anim,seq_1591
 
 // 3070
 [skeletal_wyvern3]
@@ -86924,6 +87114,10 @@ model2=model_10355
 model3=model_10358
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as skeletal_wyvern1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1589
+param=defend_anim,seq_1587
+param=death_anim,seq_1591
 
 // 3071
 [skeletal_wyvern4]
@@ -86947,6 +87141,10 @@ model2=model_10354
 model3=model_10356
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as skeletal_wyvern1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_1589
+param=defend_anim,seq_1587
+param=death_anim,seq_1591
 
 // 3072
 [icegiant_low_wanderrange]
@@ -89922,6 +90120,8 @@ model1=model_38137
 unknown119=3
 cursorattack=cursor_attack
 desc=pUre A cHaOs of crEatuRe!
+// STAND-IN death: chosen by how it moves this body; no 2011 recording yet.
+param=death_anim,seq_5446
 
 // 3201
 [slayer_killerwatt]
@@ -92281,7 +92481,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -92329,7 +92529,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -92374,7 +92574,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -92421,7 +92621,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -95305,6 +95505,9 @@ unknown119=3
 cursorattack=cursor_attack
 desc=A small ice demon.
 param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
 
 // 3407
 [edge_guard5]
@@ -100393,6 +100596,7 @@ vislevel=0
 multivar=soulbane_launa_pres
 multinpc=0,soulbane_launa
 unknown119=1
+wanderrange=0
 
 // 3639
 [soulbane_launa]
@@ -100584,6 +100788,12 @@ cursorattack=cursor_attack
 param=attack_anim,bear_rework_attack
 param=defend_anim,bear_rework_defend
 param=death_anim,bear_rework_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 40 approx (4290949)
+hitpoints=2000
+attack=40
+strength=26
+defence=40
+param=attackrate,6
 
 // 3646
 [angry_unicorn]
@@ -100612,6 +100822,12 @@ cursorattack=cursor_attack
 param=attack_anim,unicorn_rework_attack
 param=defend_anim,unicorn_rework_defend
 param=death_anim,unicorn_rework_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: max hit unsourced, the bear's 40 (life points 4290950)
+hitpoints=2000
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3647
 [angry_giant_rat]
@@ -100644,6 +100860,12 @@ cursorattack=cursor_attack
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: life points and max hit unsourced for this one, the bear's and unicorn's 2000/40
+hitpoints=2000
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3648
 [soulbane_anger_goblin]
@@ -100663,6 +100885,12 @@ cursorattack=cursor_attack
 param=attack_anim,slice_surface_goblin_squat_unarmed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; STAND-IN: life points unsourced, the bear's 2000; max hit 50 from a page that says approx
+hitpoints=2000
+attack=45
+strength=36
+defence=45
+param=attackrate,6
 
 // 3649
 [soulbane_fear_reaper]
@@ -100680,6 +100908,15 @@ desc=AHHHHH!
 param=attack_anim,fear_attack
 param=defend_anim,fear_parry
 param=death_anim,fear_death
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 60 approx (4290709)
+hitpoints=250
+attack=42
+strength=46
+defence=42
+param=attackrate,6
+param=attack_sound,bane_reaper_attack
+param=death_sound,bane_reaper_death
+param=defend_sound,bane_reaper_hit
 
 // 3650
 [soulbane_confu_creeper]
@@ -100696,6 +100933,17 @@ cursorattack=cursor_attack
 param=attack_anim,confrange
 param=defend_anim,confparry
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 60 approx (4290847); poison 10 (4277708); STAND-IN: the size of the slash weakness
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
 
 // 3651
 [soulbane_confu_creeper_fake1]
@@ -100710,6 +100958,19 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
+param=attack_anim,confrange
+param=defend_anim,confparry
 
 // 3652
 [soulbane_confu_creeper_fake2]
@@ -100724,6 +100985,19 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
+param=attack_anim,confrange
+param=defend_anim,confparry
 
 // 3653
 [soulbane_confu_creeper_fake3]
@@ -100738,6 +101012,19 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
+param=attack_anim,confrange
+param=defend_anim,confparry
 
 // 3654
 [soulbane_confu_creeper_fake4]
@@ -100752,6 +101039,19 @@ model1=model_14278
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,confdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; as the real beast (4290847, 4277708)
+hitpoints=280
+attack=43
+strength=46
+defence=43
+param=attackrate,6
+magic=43
+param=stabdefence,10
+param=crushdefence,10
+param=poison_severity,5
+param=attackrange,7
+param=attack_anim,confrange
+param=defend_anim,confparry
 
 // 3655
 [soulbane_hope_monst3]
@@ -100765,7 +101065,23 @@ unknown119=3
 cursorattack=cursor_attack
 desc=A hopeless poor creature.
 param=attack_anim,lessattack
+param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3656
 [soulbane_hope_monst2]
@@ -100782,6 +101098,21 @@ cursorattack=cursor_attack
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3657
 [soulbane_hope_monst1]
@@ -100796,7 +101127,23 @@ model1=model_14283
 unknown119=3
 cursorattack=cursor_attack
 param=attack_anim,lessattack
+param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; max hit 70 approx (4290938); STAND-IN: the size of the stab weakness and the aggression radius
+hitpoints=260
+attack=40
+strength=56
+defence=40
+param=attackrate,6
+ranged=40
+param=slashdefence,10
+param=crushdefence,10
+param=attackrange,7
+huntmode=aggressive_melee
+huntrange=5
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3658
 [soulbane_final_tolna1]
@@ -100810,6 +101157,20 @@ unknown119=1
 cursorattack=cursor_attack
 desc=Is that really Tolna?
 param=attack_anim,neckattack
+param=defend_anim,neckparry
+param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3659
 [soulbane_final_tolna2]
@@ -100823,6 +101184,20 @@ unknown119=1
 cursorattack=cursor_attack
 desc=Is that really Tolna?
 param=attack_anim,neckattack
+param=defend_anim,neckparry
+param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3660
 [soulbane_final_tolna3]
@@ -100836,6 +101211,20 @@ unknown119=1
 cursorattack=cursor_attack
 desc=Is that really Tolna?
 param=attack_anim,neckattack
+param=defend_anim,neckparry
+param=death_anim,neckdeath
+// STAND-IN: attack/defence levels unsourced, the combat level is used; 450 life points, speed 6, melee and magic, poisonous (3766298); STAND-IN: max hit and the weak-poison 10
+hitpoints=450
+attack=46
+strength=46
+defence=46
+param=attackrate,6
+magic=46
+param=poison_severity,5
+param=attackrange,8
+param=npc_forcemulti,^true
+param=attack_sound,bane_tolna_attack
+param=defend_sound,bane_tolna_hit
 
 // 3661
 [angry_unicorn_3661]
@@ -100865,6 +101254,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,unicorn_rework_attack
 param=defend_anim,unicorn_rework_defend
 param=death_anim,unicorn_rework_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=510
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3662
 [angry_giant_rat_3662]
@@ -100898,6 +101293,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=26
+defence=45
+param=attackrate,6
 
 // 3663
 [soulbane_goblin]
@@ -100918,6 +101319,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,slice_surface_goblin_squat_unarmed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=36
+defence=45
+param=attackrate,6
 
 // 3664
 [soulbane_bear]
@@ -100945,6 +101352,12 @@ desc=He looks a little on the cross side!
 param=attack_anim,bear_rework_attack
 param=defend_anim,bear_rework_defend
 param=death_anim,bear_rework_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=40
+strength=26
+defence=40
+param=attackrate,6
 
 // 3665
 [soulbane_fear_beast]
@@ -100960,6 +101373,15 @@ desc=AHHHH!
 param=attack_anim,fear_attack
 param=defend_anim,fear_parry
 param=death_anim,fear_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=570
+attack=55
+strength=46
+defence=55
+param=attackrate,6
+param=attack_sound,bane_reaper_attack
+param=death_sound,bane_reaper_death
+param=defend_sound,bane_reaper_hit
 
 // 3666
 [soulbane_conf_beast]
@@ -100977,6 +101399,12 @@ desc=What on Gielinor is that?!?
 param=attack_anim,confrange
 param=defend_anim,confparry
 param=death_anim,confdeath
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=550
+attack=63
+strength=46
+defence=63
+param=attackrate,6
 
 // 3667
 [soulbane_less_beast3]
@@ -100992,6 +101420,15 @@ desc=A hopeless poor creature.
 param=attack_anim,lessattack
 param=defend_anim,lessparry
 param=death_anim,lessdeath
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=710
+attack=71
+strength=56
+defence=71
+param=attackrate,6
+param=attack_sound,hopeless_attack
+param=death_sound,hopeless_death
+param=defend_sound,hopeless_hit
 
 // 3671
 [rag_wine_merchant]
@@ -101505,21 +101942,24 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=Could use a good meal.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3698
@@ -101549,21 +101989,24 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3699
@@ -101591,21 +102034,24 @@ model3=model_24184
 model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 250, max hit 51, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=40
 defence=40
 strength=40
-hitpoints=400
+hitpoints=250
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,-3
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3700
@@ -101625,21 +102071,24 @@ model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3701
@@ -101667,21 +102116,24 @@ model3=model_24186
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3702
@@ -101710,21 +102162,24 @@ model4=model_24192
 model5=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 350, max hit 67, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=50
 defence=50
 strength=50
-hitpoints=500
+hitpoints=350
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,4
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3703
@@ -101745,21 +102200,24 @@ model4=model_24054
 unknown119=3
 cursorattack=cursor_attack
 desc=He seems a little underweight.
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 400, max hit 80, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=60
 defence=60
 strength=60
-hitpoints=600
+hitpoints=400
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,6
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3704
@@ -101791,21 +102249,24 @@ model3=model_24185
 model4=model_24053
 unknown119=3
 cursorattack=cursor_attack
-// Combat stats are content's own (no source gives them; for-Tyler list): level = the cache's vislevel, life points x10, melee only.
+// Life points 400, max hit 80, melee only, not aggressive (2011 wiki "Skeleton fremennik" 4133720, 2011-04-11). Attack,
+// strength, defence and attack speed are content's own (for-Tyler list).
 wanderrange=5
 maxrange=8
 attack=60
 defence=60
 strength=60
-hitpoints=600
+hitpoints=400
 magic=1
 attackrange=1
 respawnrate=100
+param=strengthbonus,6
 param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// Its death: human_death. It drops to its knees and falls on its face (YouTube q5joCthp5eU, 2008-08-05, @21-23s; Ulfric, on the same body, YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3705
@@ -101864,7 +102325,8 @@ param=attackrate,5
 param=damagetype,^slash_style
 param=attack_anim,olaf2_undead_sword_lunge
 param=defend_anim,olaf2_undead_sword_def
-param=death_anim,skeleton_update_gorilla_death
+// His death: human_death. He drops to his knees, stays there and falls on his face (YouTube JeQbGQUhytE, 2011-02-22, @44-46s).
+param=death_anim,human_death
 param=undead,^true
 
 // 3707
@@ -101939,8 +102401,8 @@ param=crushdefence,12
 param=magicdefence,10
 param=rangedefence,8
 param=damagetype,^stab_style
-param=attack_anim,bat_attack
-param=defend_anim,bat_parry
+param=attack_anim,firebat_attack
+param=defend_anim,firebat_defend
 param=death_anim,firebat_death
 param=attack_sound,bat_attack
 param=defend_sound,bat_hit
@@ -115736,6 +116198,8 @@ cursorattack=cursor_attack
 desc=A horrible, emaciated ape like creature with beady red eyes.
 param=defend_anim,harmless_island_jungle_horror_block
 param=death_anim,harmless_island_jungle_horror_death
+// STAND-IN attack: as harmless_island_jungle_horror_guard (same skeleton); no 2011 recording yet.
+param=attack_anim,harmless_island_jungle_horror_attack
 
 // 4356
 [cave_horror_4356]
@@ -116622,6 +117086,8 @@ model1=model_15914
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,catpon_death
+param=attack_anim,catpon_attack
+param=defend_anim,catpon_parry
 
 // 4399
 [sos_pest_catablepon3]
@@ -116644,6 +117110,8 @@ model1=model_15914
 unknown119=3
 cursorattack=cursor_attack
 param=death_anim,catpon_death
+param=attack_anim,catpon_attack
+param=defend_anim,catpon_parry
 
 // 4400
 [sos_pest_giantspider1]
@@ -116889,7 +117357,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118359,7 +118827,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118407,7 +118875,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118454,7 +118922,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118505,7 +118973,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118553,7 +119021,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118601,7 +119069,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118647,7 +119115,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118697,7 +119165,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118745,7 +119213,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118790,7 +119258,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118843,7 +119311,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118939,7 +119407,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -118987,7 +119455,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -119175,7 +119643,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -119940,6 +120408,10 @@ model2=model_16593
 model3=model_16591
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4529
 [lunar_suqka3]
@@ -119961,6 +120433,10 @@ model2=model_16594
 model3=model_16591
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4530
 [lunar_suqka4]
@@ -119988,6 +120464,10 @@ model2=model_16594
 model3=model_16592
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4531
 [lunar_suqka5]
@@ -120015,6 +120495,10 @@ model2=model_16593
 model3=model_16592
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4532
 [lunar_suqka6]
@@ -120042,6 +120526,10 @@ model2=model_16594
 model3=model_16591
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4533
 [lunar_suqka7]
@@ -120069,6 +120557,10 @@ model2=model_16594
 model3=model_16591
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lunar_suqka (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_4387
+param=defend_anim,seq_4384
+param=death_anim,seq_4389
 
 // 4535
 [lunar_captains_parrot]
@@ -129685,6 +130177,9 @@ name=Goat
 model1=model_18902
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,goat_update_attack
+param=defend_anim,goat_update_defend
+param=death_anim,goat_update_death
 
 // 4932
 [desert_goat_black3]
@@ -129953,6 +130448,13 @@ cursorattack=cursor_attack
 param=attack_anim,giant_rat_update_attack
 param=defend_anim,giant_rat_update_defend
 param=death_anim,giant_rat_update_death
+// STAND-IN: stats beyond life points unsourced for the after-quest creatures, the quest ones' are used
+hitpoints=500
+attack=45
+strength=26
+defence=45
+param=attackrate,6
+param=death_drop,bones
 
 // 4941
 [blessed_giantrat2]
@@ -130554,6 +131056,7 @@ cursorattack=cursor_attack
 desc=A very, very large mountain-dwelling bird.
 param=attack_anim,myarm_roc_rock_attack
 param=defend_anim,myarm_roc_defend
+param=death_anim,myarm_roc_death
 
 // 4973
 [myarm_giant_roc_shadow]
@@ -134969,6 +135472,9 @@ head1=model_31785
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack and death: as qip_watchtower_ogre_shaman_01_normal (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_11471
+param=death_anim,seq_11477
 
 // 5182
 [elkoy_2ops]
@@ -135014,6 +135520,9 @@ head1=model_31800
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack and death: as qip_watchtower_ogre_shaman_01_normal (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_11471
+param=death_anim,seq_11477
 
 // 5185
 [misc_king_vargas_yeti]
@@ -135048,6 +135557,9 @@ head1=model_31797
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack and death: as qip_watchtower_ogre_shaman_01_normal (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_11471
+param=death_anim,seq_11477
 
 // 5188
 [glomem_yeti]
@@ -135087,6 +135599,9 @@ head1=model_31785
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack and death: as qip_watchtower_ogre_shaman_01_normal (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_11471
+param=death_anim,seq_11477
 
 // 5191
 [firedup_tender1_child_pre]
@@ -135122,6 +135637,9 @@ head1=model_31800
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack and death: as qip_watchtower_ogre_shaman_01_normal (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_11471
+param=death_anim,seq_11477
 
 // 5194
 [firedup_tender1_child_post]
@@ -149154,6 +149672,7 @@ cursorattack=cursor_attack
 desc=A big, smelly cave dweller.
 param=attack_anim,monalisk_cave_bug_attack
 param=defend_anim,monalisk_cave_bug_defend
+param=death_anim,monalisk_giant_cave_bug_death
 
 // 5751
 [molanisk]
@@ -157096,9 +157615,9 @@ param=crushdefence,-26
 param=magicdefence,-26
 param=rangedefence,-26
 param=damagetype,^stab_style
-param=attack_anim,firebird_attack
-param=defend_anim,firebird_block
-param=death_anim,firebird_death
+param=attack_anim,firebird_update_attack
+param=defend_anim,firebird_update_defend
+param=death_anim,firebird_update_death
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
@@ -157130,9 +157649,10 @@ param=crushdefence,18
 param=magicdefence,15
 param=rangedefence,10
 param=damagetype,^stab_style
-param=attack_anim,terrorbird_mounted_attack_spear
-param=defend_anim,terrorbird_mounted_block
-param=death_anim,terrorbird_mounted_death
+// STAND-IN attack, defend and death: chosen by how it moves this body; no 2011 recording yet.
+param=attack_anim,seq_6790
+param=defend_anim,seq_6792
+param=death_anim,seq_6791
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
@@ -157167,9 +157687,10 @@ param=crushdefence,18
 param=magicdefence,15
 param=rangedefence,10
 param=damagetype,^stab_style
-param=attack_anim,terrorbird_mounted_attack_spear
-param=defend_anim,terrorbird_mounted_block
-param=death_anim,terrorbird_mounted_death
+// STAND-IN attack, defend and death: chosen by how it moves this body; no 2011 recording yet.
+param=attack_anim,seq_6790
+param=defend_anim,seq_6792
+param=death_anim,seq_6791
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
@@ -157208,9 +157729,10 @@ param=crushdefence,18
 param=magicdefence,15
 param=rangedefence,10
 param=damagetype,^stab_style
-param=attack_anim,terrorbird_mounted_attack_spear
-param=defend_anim,terrorbird_mounted_block
-param=death_anim,terrorbird_mounted_death
+// STAND-IN attack, defend and death: chosen by how it moves this body; no 2011 recording yet.
+param=attack_anim,seq_6790
+param=defend_anim,seq_6792
+param=death_anim,seq_6791
 param=attack_sound,terrorbird_attack
 param=defend_sound,terrorbird_hit
 param=death_sound,terrorbird_death
@@ -157244,6 +157766,9 @@ desc=Waddle waddle waddle quack.
 category=duck
 timer=25
 param=death_anim,duck_rework_death
+// STAND-IN attack and defend: as the duck the seagull (same skeleton); no 2011 recording yet.
+param=attack_anim,seagull_attack
+param=defend_anim,seagull_defend
 
 // 6114
 [duck_update_on_land_drake]
@@ -157271,8 +157796,9 @@ param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
 param=damagetype,^stab_style
-param=defend_anim,duck_defend
-param=death_anim,duck_death
+// STAND-IN defend: as the seagull (same skeleton); no 2011 recording yet.
+param=defend_anim,seagull_defend
+param=death_anim,duck_rework_death
 param=attack_sound,quack
 param=defend_sound,duck_hit
 param=death_sound,duck_death
@@ -159281,6 +159807,9 @@ model1=model_26159
 unknown119=3
 cursorattack=cursor_attack
 desc=He doesn't look pleased to see me.
+param=attack_anim,werewolf_update_attack
+param=defend_anim,werewolf_update_defend
+param=death_anim,werewolf_update_death
 
 // 6214
 [vampire_6214]
@@ -159346,6 +159875,10 @@ name=Pyrefiend
 model1=model_34385
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_8078
 
 // 6218
 [gorak_6218]
@@ -159579,6 +160112,10 @@ cursorattack=cursor_attack
 desc=A servant of Armadyl.
 // cache 786 walk mode 1: stands
 wanderrange=0
+// STAND-IN attack, defend and death: as flight_kilisa flockleader_geerin (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6230
 [spiritual_ranger_6230]
@@ -159654,6 +160191,10 @@ model5=model_28084
 unknown119=3
 cursorattack=cursor_attack
 desc=A proud warrior.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6234
 [aviansie_6234]
@@ -159671,6 +160212,10 @@ model5=model_28081
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6235
 [aviansie_6235]
@@ -159688,6 +160233,10 @@ model5=model_28061
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6236
 [aviansie_6236]
@@ -159705,6 +160254,10 @@ model5=model_28084
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6237
 [aviansie_6237]
@@ -159741,6 +160294,10 @@ model4=model_28084
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6239
 [aviansie_6239]
@@ -159797,6 +160354,10 @@ model5=model_28064
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6242
 [aviansie_6242]
@@ -159814,6 +160375,10 @@ model5=model_28063
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6243
 [aviansie_6243]
@@ -159831,6 +160396,10 @@ model5=model_28076
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6244
 [aviansie_6244]
@@ -159848,6 +160417,10 @@ model5=model_28064
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6245
 [aviansie_6245]
@@ -159864,6 +160437,10 @@ model4=model_28076
 unknown119=3
 cursorattack=cursor_attack
 desc=Graceful, bird-like creature.
+// STAND-IN attack, defend and death: as aviansie (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_6953
+param=defend_anim,seq_6955
+param=death_anim,seq_6956
 
 // 6246
 [aviansie_6246]
@@ -160343,6 +160920,10 @@ model1=model_57247
 model2=model_57284
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as godwars_ancient_ork1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13891
+param=defend_anim,seq_13893
+param=death_anim,seq_13892
 
 // 6273
 [godwars_ancient_ork3]
@@ -160357,6 +160938,10 @@ model1=model_57245
 model2=model_57287
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as godwars_ancient_ork1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13891
+param=defend_anim,seq_13893
+param=death_anim,seq_13892
 
 // 6274
 [godwars_ancient_ork4]
@@ -160371,6 +160956,10 @@ model1=model_57246
 model2=model_57286
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as godwars_ancient_ork1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13891
+param=defend_anim,seq_13893
+param=death_anim,seq_13892
 
 // 6275
 [hobgoblin_6275]
@@ -169930,6 +170519,9 @@ model1=model_20903
 model2=model_20902
 unknown119=3
 cursorattack=cursor_attack
+param=attack_anim,mummy_update_civillian_attack
+param=defend_anim,mummy_update_civillian_defend
+param=death_anim,mummy_update_turn_to_ash
 
 // 6761
 [scab_zombie]
@@ -183699,9 +184291,10 @@ attack=48
 strength=60
 defence=39
 param=damagetype,^crush_style
-param=attack_anim,yeti_attack
-param=defend_anim,yeti_block
-param=death_anim,yeti_death
+// STAND-IN attack, defend and death: as glomem_yeti_small_nvn (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8965
+param=defend_anim,seq_8966
+param=death_anim,seq_8967
 param=attack_sound,giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
@@ -187930,6 +188523,8 @@ cursorattack=cursor_attack
 wanderrange=0
 param=attack_anim,myq3_vampire_flying_stab_attack
 param=defend_anim,myq3_vampire_flying_defend
+// STAND-IN death: as vyrewatch_7622 (same skeleton); no 2011 recording yet.
+param=death_anim,seq_9112
 
 // 7614
 [vyrewatch_7614]
@@ -189547,9 +190142,9 @@ attack=20
 strength=20
 defence=20
 param=damagetype,^stab_style
-param=attack_anim,dm_attack
-param=defend_anim,dm_block
-param=death_anim,dm_death
+param=attack_anim,dog_update_medium_dog_attack
+param=defend_anim,dog_update_medium_dog_defend
+param=death_anim,dog_update_medium_dog_death
 param=attack_sound,wolf_attack
 param=defend_sound,wolf_hit
 param=death_sound,wolf_death
@@ -189593,6 +190188,10 @@ name=Icefiend
 model1=model_33842
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as mah4_icefiend pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_11211
 
 // 7715
 [icefiend_7715]
@@ -189605,6 +190204,10 @@ name=Icefiend
 model1=model_16265
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as icefiend pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
+param=death_anim,seq_11211
 
 // 7716
 [icemt_icefiend_multi]
@@ -189635,6 +190238,9 @@ unknown119=3
 cursorattack=cursor_attack
 desc=A small ice demon.
 param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
 
 // 7717
 [icemt_cutscene_arblenap]
@@ -190667,6 +191273,10 @@ head1=model_34280
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 7768
 [dillo_tzhaar_hur_captive2]
@@ -190685,6 +191295,10 @@ head1=model_34280
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 7769
 [dillo_tzhaar_hur_captive3]
@@ -190703,6 +191317,10 @@ head1=model_34290
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as tzhaar_ket (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9286
+param=defend_anim,seq_9287
+param=death_anim,seq_9288
 
 // 7770
 [toktz_ket_dill]
@@ -191088,6 +191706,10 @@ model1=model_34577
 unknown119=3
 cursorattack=cursor_attack
 desc=Not the best of vocalists.
+// STAND-IN attack, defend and death: as slayer_banshee_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_5498
+param=defend_anim,seq_9451
+param=death_anim,seq_9450
 
 // 7787
 [cave_crawler_7787]
@@ -191281,6 +191903,10 @@ name=Banshee mistress
 model1=model_34579
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_banshee_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_5498
+param=defend_anim,seq_9451
+param=death_anim,seq_9450
 
 // 7794
 [smki_boss_banshee_passive]
@@ -191306,6 +191932,10 @@ model2=model_31022
 head1=model_31081
 unknown119=1
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as scab_insectoid_archer (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_7607
+param=defend_anim,seq_7608
+param=death_anim,seq_7609
 
 // 7796
 [smki_scabarite_invuln]
@@ -191429,6 +192059,10 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9466
+param=defend_anim,seq_9468
+param=death_anim,seq_9467
 
 // 7803
 [smki_abberant_spectre_3]
@@ -191452,6 +192086,10 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9466
+param=defend_anim,seq_9468
+param=death_anim,seq_9467
 
 // 7804
 [smki_abberant_spectre_4]
@@ -191475,6 +192113,10 @@ name=Aberrant spectre
 model1=model_34564
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as slayer_abberant_spectre_1 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_9466
+param=defend_anim,seq_9468
+param=death_anim,seq_9467
 
 // 7805
 [kurask_minion]
@@ -193707,6 +194349,10 @@ model6=model_52476
 model7=model_52521
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_torso_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12891
+param=defend_anim,seq_12890
+param=death_anim,seq_12893
 
 // 7918
 [lumbcat_tomb_wraith_torso_03]
@@ -193727,6 +194373,10 @@ model6=model_52476
 model7=model_52521
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_torso_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12891
+param=defend_anim,seq_12890
+param=death_anim,seq_12893
 
 // 7919
 [lumbcat_tomb_wraith_torso_04]
@@ -193747,6 +194397,10 @@ model6=model_52476
 model7=model_52521
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_torso_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12891
+param=defend_anim,seq_12890
+param=death_anim,seq_12893
 
 // 7920
 [lumbcat_warped_rat]
@@ -193854,6 +194508,10 @@ model7=model_52483
 model8=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 7925
 [lumbcat_tomb_wraith_ranged_03]
@@ -193875,6 +194533,10 @@ model7=model_52483
 model8=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 7926
 [lumbcat_tomb_wraith_ranged_04]
@@ -193896,6 +194558,10 @@ model7=model_52483
 model8=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 7927
 [lumbcat_tomb_wraith_ranged_05]
@@ -193917,6 +194583,10 @@ model7=model_52483
 model8=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 7928
 [lumbcat_tomb_wraith_ranged_floating_01]
@@ -193939,6 +194609,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 7929
 [tutorial2_lumbridge_guide]
@@ -213429,6 +214103,9 @@ unknown119=3
 cursorattack=cursor_attack
 desc=A robust ice demon.
 param=death_anim,seq_11211
+// STAND-IN attack and defend: as pyrefiend (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_8080
+param=defend_anim,seq_8084
 
 // 9067
 [icefiend_9067]
@@ -222875,6 +223552,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 9608
 [lumbcat_tomb_wraith_ranged_floating_03]
@@ -222897,6 +223578,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 9609
 [lumbcat_tomb_wraith_ranged_floating_04]
@@ -222919,6 +223604,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_ranged_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12839
+param=defend_anim,seq_12867
+param=death_anim,seq_12869
 
 // 9611
 [lumbcat_skeleton_goblin]
@@ -222977,6 +223666,10 @@ model6=model_52483
 model7=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9614
 [lumbcat_tomb_wraith_mage_03]
@@ -222997,6 +223690,10 @@ model6=model_52483
 model7=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9615
 [lumbcat_tomb_wraith_mage_04]
@@ -223017,6 +223714,10 @@ model6=model_52483
 model7=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9616
 [lumbcat_tomb_wraith_mage_05]
@@ -223037,6 +223738,10 @@ model6=model_52483
 model7=model_52476
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9617
 [lumbcat_tomb_wraith_mage_floating_01]
@@ -223059,6 +223764,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9618
 [lumbcat_tomb_wraith_mage_floating_02]
@@ -223081,6 +223790,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9619
 [lumbcat_tomb_wraith_mage_floating_03]
@@ -223103,6 +223816,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9620
 [lumbcat_tomb_wraith_mage_floating_04]
@@ -223125,6 +223842,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9621
 [lumbcat_tomb_wraith_mage_floating_05]
@@ -223147,6 +223868,10 @@ model8=model_52476
 model9=model_52472
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as lumbcat_tomb_wraith_mage_01 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_12841
+param=defend_anim,seq_12868
+param=death_anim,seq_12869
 
 // 9622
 [lumbcat_dragith_nurn]
@@ -257063,6 +257788,10 @@ model1=model_56768
 model2=model_55295
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as frost_dragon_2 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13151
+param=defend_anim,seq_13154
+param=death_anim,seq_13153
 
 // 11635
 [frost_dragon_4]
@@ -257081,6 +257810,10 @@ model1=model_56768
 model2=model_55294
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as frost_dragon_2 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13151
+param=defend_anim,seq_13154
+param=death_anim,seq_13153
 
 // 11636
 [frost_dragon_5]
@@ -257099,6 +257832,10 @@ model1=model_56767
 model2=model_55295
 unknown119=3
 cursorattack=cursor_attack
+// STAND-IN attack, defend and death: as frost_dragon_2 (same skeleton); no 2011 recording yet.
+param=attack_anim,seq_13151
+param=defend_anim,seq_13154
+param=death_anim,seq_13153
 
 // 11637
 [npc_11637]
@@ -268576,7 +269313,7 @@ param=attackrate,6
 param=attackbonus,12
 param=strengthbonus,12
 param=damagetype,^stab_style
-param=attack_anim,goblin_attack_armed
+param=attack_anim,slice_surface_goblin_armed_attack
 param=defend_anim,slice_surface_goblin_defend
 param=death_anim,slice_surface_goblin_death
 param=attack_sound,goblin_attack
@@ -285551,6 +286288,8 @@ cursorattack=cursor_attack
 desc=A strange and twisted creature.
 param=attack_anim,seq_7004
 param=death_anim,seq_7000
+// STAND-IN defend: chosen by how it moves this body; no 2011 recording yet.
+param=defend_anim,seq_7028
 
 // 13459
 [godwars2_ancient_zaros_mage]

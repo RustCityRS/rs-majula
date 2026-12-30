@@ -4,24 +4,31 @@
 // the open gate (5171) and the chest (fenk_chest_open, op1 Search); the star amulet is the quest's
 // item (fenk_star_amulet) and %fenk_unlocked_cavern, %fenk_coffin and the key (fenk_mausoleum_key,
 // "Cavern key") are the quest's own flags and item.
-// No source found: the wording of the unlock, which tombstone needs the unlock (both do here), the
+// The easternmost of the castle's tombstones (3578,3527) takes the star amulet and leads down; the
+// mausoleum's graves give the torso (west), arms (middle) and legs (east); the level 51 Experiment
+// is left alone by who holds its key or finished. Sources: the wiki's quest guide oldid=4310777 and
+// the 2009-2012 recordings listed on the PR (https://youtu.be/RoR6zLGrRoY,
+// https://youtu.be/WGQt2sgmC-U, https://youtu.be/fasYyvCCa1c).
+// No source found: the
 // cave tiles the Push lands on (the free tile beside each cave ladder), that the gate is passed
 // once with the key and then stays open for the quest (%fenk_coffin), how long it stays open, and
 // the chest's spare key (given only to who has passed the gate and holds no key).
 
-// The castle's tombstone, in the west of the castle's grounds (3574,3526).
-// STAND-IN: which tombstone needs the star amulet is not known; both do.
+// The easternmost tombstone in the castle's grounds (3578,3527).
 [oplocu,fenk_coffin]
-if (last_useitem = fenk_star_amulet) {
+if (last_useitem = fenk_star_amulet & loc_coord = 0_55_55_58_7) {
     %fenk_unlocked_cavern = 1;
+    ~mesbox("The star amulet fits exactly into the depression on the coffin lid.");
+    return;
 }
+~displaymessage(^dm_default);
 
 [oploc1,fenk_coffin]
 if (%fenk_unlocked_cavern ! 1) {
     return;
 }
 // STAND-IN: the landing tiles are not known; the free tile beside each cave ladder.
-if (loc_coord = 0_55_55_54_6) {
+if (loc_coord = 0_55_55_58_7) {
     p_telejump(0_55_155_57_7);
 } else if (loc_coord = 0_54_55_49_51) {
     p_telejump(0_54_155_47_50);
@@ -51,9 +58,24 @@ if (inv_freespace(inv) < 1) {
     return;
 }
 inv_add(inv, fenk_mausoleum_key, 1);
+~mesbox("You take a key out of the chest.");
 
 // The Experiments: the big one (fenk_experiment_1, level 51) hangs the key on its collar and
 // drops it; the others drop the default.
+[opnpc2,fenk_experiment_1]
+if (inv_total(inv, fenk_mausoleum_key) > 0 | %fenk_quest >= ^fenk_complete) {
+    mes("You don't have the heart to kill the poor creature again.");
+    return;
+}
+@player_combat_start;
+
+[apnpc2,fenk_experiment_1]
+if (inv_total(inv, fenk_mausoleum_key) > 0 | %fenk_quest >= ^fenk_complete) {
+    mes("You don't have the heart to kill the poor creature again.");
+    return;
+}
+@player_combat_start_ap;
+
 [ai_queue1,fenk_experiment_1] ~npc_default_retaliate_ap;
 [ai_queue1,fenk_experiment_2] ~npc_default_retaliate_ap;
 [ai_queue1,fenk_experiment_3] ~npc_default_retaliate_ap;
@@ -81,35 +103,35 @@ if (npc_findhero = ^false) {
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
 
 // The mausoleum's three graves (fenk_grave, op2 Dig): a spare part each, once.
-// No source found: which grave gives which part, and the dig's wording (none is said).
 [oploc2,fenk_grave]
 if (inv_total(inv, spade) < 1 | %fenk_quest ! ^fenk_started) {
     return;
 }
-// STAND-IN: which grave gives which part is not known; west arms, middle legs, east torso.
 if (loc_coord = 0_54_55_46_56) {
-    if (%fenk_arms = 1 | inv_total(inv, fenk_arms) > 0) {
-        return;
-    }
-    ~fenk_dig_part(fenk_arms);
-} else if (loc_coord = 0_54_55_48_57) {
-    if (%fenk_legs = 1 | inv_total(inv, fenk_legs) > 0) {
-        return;
-    }
-    ~fenk_dig_part(fenk_legs);
-} else if (loc_coord = 0_54_55_50_56) {
     if (%fenk_torso = 1 | inv_total(inv, fenk_torso) > 0) {
         return;
     }
-    ~fenk_dig_part(fenk_torso);
+    ~fenk_dig_part(fenk_torso, "... and you unearth a torso.");
+} else if (loc_coord = 0_54_55_48_57) {
+    if (%fenk_arms = 1 | inv_total(inv, fenk_arms) > 0) {
+        return;
+    }
+    ~fenk_dig_part(fenk_arms, "... and you unearth a pair of arms.");
+} else if (loc_coord = 0_54_55_50_56) {
+    if (%fenk_legs = 1 | inv_total(inv, fenk_legs) > 0) {
+        return;
+    }
+    ~fenk_dig_part(fenk_legs, "... and you unearth a pair of legs.");
 }
 
-[proc,fenk_dig_part](obj $part)
+[proc,fenk_dig_part](obj $part, string $found)
 if (inv_freespace(inv) < 1) {
     ~displaymessage(^dm_invspace);
     return;
 }
-// STAND-IN: the dig length is not known; 2 ticks.
+mes("You start digging...");
+// STAND-IN: the dig length is only timed by eye from a recording (about 0.9 s); 2 ticks.
 anim(human_dig, 0);
 p_delay(2);
 inv_add(inv, $part, 1);
+~mesbox($found);
