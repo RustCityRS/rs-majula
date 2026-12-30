@@ -1,0 +1,257 @@
+// Slayer challenges, offered now and then in place of a task (Jagex Knowledge Base "Slayer -
+// Challenges", April 2011; runescape.wiki "Slayer challenge", revision 4299232). Mazchna's lines
+// from https://www.youtube.com/watch?v=m0enFF-0taY (June 2010), Vannaka's from
+// https://www.youtube.com/watch?v=8qvIawXx9hY (June 2010). Mazchna's and Vannaka's only.
+
+[proc,slayer_challenge_offer](int $master)(boolean)
+// STAND-IN: "several consecutive tasks" and "the chance of being offered" have no numbers;
+// five tasks in a row from this master, then one time in five.
+if (%slayer_master ! $master | %slayer_master_run < 5) {
+    return(^false);
+}
+if ($master = 1) {
+    if (stat_base(slayer) < 20 | ~player_combat_level < 40 | %druidspirit < ^druidspirit_complete) {
+        return(^false);
+    }
+} else if ($master = 2) {
+    if (stat_base(slayer) < 40 | ~player_combat_level < 55 | %surok_quest < ^surok_complete) {
+        return(^false);
+    }
+} else {
+    return(^false);
+}
+if (random(5) ! 0) {
+    return(^false);
+}
+%slayer_master_run = 0;
+~slayer_master_say($master, "<p,neutral>Hmm, I'll tell you what. How about I give you a special challenge instead of a regular assignment this time?");
+~chatplayer("<p,quiz>What do you mean?");
+if ($master = 1) {
+    ~slayer_master_say(1, "<p,neutral>Recently I have felt the evil in this region growing stronger. Some of my students have reported strange goings on, which seem to be focused around rings of fairy magic found nearby.");
+    ~chatplayer("<p,quiz>What do you need me to do?");
+    ~slayer_master_say(1, "<p,neutral>I need you to visit each of the three fairy rings found in this region and report back to me via your Enchanted gem with any discoveries you make.");
+} else {
+    ~slayer_master_say(2, "<p,neutral>From time to time, I like all my students to prove their might by defeating the various coloured dragons and collecting their scales.");
+    ~chatplayer("<p,quiz>Are these a special sort of scale?");
+    ~slayer_master_say(2, "<p,neutral>Indeed! Only perfect scales taken from a fresh kill will do; old discarded scales you might find lying on the floor won't be good enough!");
+    ~slayer_master_say(2, "<p,neutral>If you can bring me back a perfect scale from a green, a blue, a red and a black dragon then I'll grant you some extra Slayer training.");
+}
+if (~p_choice2("Yes, I accept your challenge.", 1, "No thanks, I'd prefer a regular assignment instead.", 2) = 2) {
+    ~chatplayer("<p,neutral>No thanks, I'd prefer a regular assignment instead.");
+    return(^false);
+}
+~chatplayer("<p,happy>Yes, I accept your challenge.");
+%slayer_master = $master;
+if ($master = 2) {
+    %slayer_challenge = ^slayer_challenge_vannaka;
+    ~slayer_master_say(2, "<p,happy>Great, just bring the four different coloured scales back to me once you have collected them all.");
+    return(^true);
+}
+%slayer_challenge = ^slayer_challenge_mazchna;
+%slayer_challenge_rings = 0;
+~slayer_master_say(1, "<p,happy>Thank you for helping me with this, <displayname>.");
+~slayer_master_say(1, "<p,neutral>The three rings are located in different parts of the region. One is nearby, you should be able to find it near a farming patch to the west. The other rings are found in the haunted woods to the east and in the");
+~slayer_master_say(1, "<p,neutral>swamplands to the south.");
+~slayer_master_say(1, "<p,neutral>Once you arrive at each of the rings, simply contact me via your enchanted gem and we'll see what we can find out.");
+if (inv_total(inv, slayer_gem) = 0) {
+    ~slayer_master_say(1, "<p,quiz>You do still have your enchanted gem, don't you?");
+    ~chatplayer("<p,sad>Er, not with me, no.");
+    ~slayer_master_say(1, "<p,neutral>Well, you'd best have a new one then. Here you go.");
+    if (inv_freespace(inv) > 0) {
+        inv_add(inv, slayer_gem, 1);
+    } else {
+        obj_add(coord, slayer_gem, 1, ^lootdrop_duration);
+    }
+    ~objbox(slayer_gem, "Mazchna hands you a new enchanted gem.", 250, 0, 0);
+    ~chatplayer("<p,happy>Thanks.");
+}
+~slayer_master_say(1, "<p,happy>Good luck, <displayname>!");
+return(^true);
+
+// Asking a master for a task during a challenge: Vannaka takes the four scales. No source has a
+// line for anything else, so nothing is said.
+[proc,slayer_challenge_return](int $master)
+if ($master ! 2 | %slayer_challenge ! ^slayer_challenge_vannaka) {
+    return;
+}
+if (inv_total(inv, slayc_green_dragon_scale) = 0 | inv_total(inv, slayc_blue_dragon_scale) = 0 | inv_total(inv, slayc_red_dragon_scale) = 0 | inv_total(inv, slayc_black_dragon_scale) = 0) {
+    return;
+}
+// Extra scales are destroyed (runescape.wiki).
+inv_del(inv, slayc_green_dragon_scale, inv_total(inv, slayc_green_dragon_scale));
+inv_del(inv, slayc_blue_dragon_scale, inv_total(inv, slayc_blue_dragon_scale));
+inv_del(inv, slayc_red_dragon_scale, inv_total(inv, slayc_red_dragon_scale));
+inv_del(inv, slayc_black_dragon_scale, inv_total(inv, slayc_black_dragon_scale));
+~slayer_challenge_complete(40000, "4000", 6);
+
+// The message as https://www.youtube.com/watch?v=m0enFF-0taY shows it at 285 s. Points need
+// Smoking Kills; no source shows the message without them, so none is sent then.
+[proc,slayer_challenge_complete](int $xp, string $amount, int $points)
+%slayer_challenge = 0;
+~givexp(slayer, $xp);
+if (%smki < ^smoking_complete) {
+    return;
+}
+%slayer_points = min(64011, calc(%slayer_points + $points));
+mes("Congratulations! You have completed your challenge. You gain <$amount> Slayer experience and <tostring($points)> points.");
+// The challenge counts as a task in a row (Knowledge Base).
+~slayer_reward_task_done;
+
+// Called by [proc,npc_death]. A perfect scale drops only during Vannaka's challenge, from adult
+// and baby chromatic dragons.
+[proc,slayer_challenge_scale]
+if (map_members = ^false) {
+    return;
+}
+def_obj $scale = null;
+switch_npc (npc_type) {
+    case green_dragon, green_dragon2, green_dragon3, green_dragon4, green_dragon5 :
+        $scale = slayc_green_dragon_scale;
+    case blue_dragon, blue_dragon2, blue_dragon3, blue_dragon4, blue_dragon5, babybluedragon, babybluedragon2, babybluedragon3 :
+        $scale = slayc_blue_dragon_scale;
+    case red_dragon, red_dragon2, red_dragon3, red_dragon4, red_dragon5, babyreddragon, babyreddragon2, babyreddragon3, baby_red_dragon_3588 :
+        $scale = slayc_red_dragon_scale;
+    case black_dragon, black_dragon2, black_dragon3, black_dragon4, black_dragon5 :
+        $scale = slayc_black_dragon_scale;
+}
+if ($scale = null) {
+    return;
+}
+if (npc_findhero = ^false) {
+    return;
+}
+if (%slayer_challenge ! ^slayer_challenge_vannaka) {
+    return;
+}
+// STAND-IN: the drop rate, "very good" is all the wiki says; one kill in three.
+if (random(3) ! 0) {
+    return;
+}
+obj_add(npc_coord, $scale, 1, ^lootdrop_duration);
+
+// The gem at a fairy ring during Mazchna's challenge.
+// STAND-IN: how near "near the ring" is; five tiles.
+[label,slayer_challenge_ring]
+def_int $ring = 0;
+if (distance(coord, ^slayer_ring_woods_coord) <= 5) {
+    $ring = ^slayer_ring_woods;
+} else if (distance(coord, ^slayer_ring_patch_coord) <= 5) {
+    $ring = ^slayer_ring_patch;
+} else if (distance(coord, ^slayer_ring_swamp_coord) <= 5) {
+    $ring = ^slayer_ring_swamp;
+}
+if ($ring = 0) {
+    return;
+}
+if (testbit(%slayer_challenge_rings, $ring) = ^true) {
+    return;
+}
+def_npc $monster = ravenous_vampire;
+if ($ring = ^slayer_ring_patch) {
+    $monster = ravenous_ghoul;
+} else if ($ring = ^slayer_ring_swamp) {
+    $monster = slayc_snail;
+}
+// One monster a player.
+if (npc_find(coord, $monster, 10, 0) = true) {
+    if (%npc_aggressive_player = uid) {
+        return;
+    }
+}
+~slayer_master_say(1, "<p,neutral>Hello, <displayname>. Are you at one of the fairy rings now?");
+switch_int ($ring) {
+    case ^slayer_ring_woods :
+        ~chatplayer("<p,neutral>Yes, I've reached the ring in the haunted woods to the east of Canifis.");
+        ~slayer_master_say(1, "<p,happy>Well done, <displayname>. Can you see anything of interest?");
+        ~chatplayer("<p,confused>I don't think so... Wait, what's that up in the sky?");
+        ~slayer_master_say(1, "<p,shock>Oh no! Look out, <displayname>!");
+    case ^slayer_ring_patch :
+        ~chatplayer("<p,neutral>Yes, I've reached the ring near the farming patch to the west of Canifis.");
+        ~slayer_master_say(1, "<p,happy>Excellent. Can you see anything out of the ordinary?");
+        ~chatplayer("<p,confused>'Out of the ordinary' might be difficult to define around these parts.");
+        ~chatplayer("<p,shock>Wait! Something seems to be happening with the ring.");
+        ~chatplayer("<p,shock>The ring is glowing with some sort of magic.");
+        ~slayer_master_say(1, "<p,shock>How strange...wait <displayname>, look out!");
+    case default :
+        ~chatplayer("<p,neutral>Yes, I've reached the ring in the swamplands to the south of Canifis.");
+        ~slayer_master_say(1, "<p,happy>Good work. Is there anything unnatural going on?");
+        ~chatplayer("<p,confused>Does my standing in a festering, stinking swamp count?");
+        ~slayer_master_say(1, "<p,neutral>Not really, <displayname>!");
+        ~slayer_master_say(1, "<p,shock>Alright then let's bring you...wait what's that noise?");
+}
+if_close;
+npc_add(coord, $monster, 500);
+%npc_aggressive_player = uid;
+npc_setmode(opplayer2);
+
+[opnpc2,ravenous_vampire] @slayer_challenge_attack;
+[opnpc2,ravenous_ghoul] @slayer_challenge_attack;
+[opnpc2,slayc_snail] @slayer_challenge_attack;
+[apnpc2,ravenous_vampire] @slayer_challenge_attack_ap;
+[apnpc2,ravenous_ghoul] @slayer_challenge_attack_ap;
+[apnpc2,slayc_snail] @slayer_challenge_attack_ap;
+
+// Only the player it came for may attack it.
+[label,slayer_challenge_attack]
+if (%npc_aggressive_player ! uid) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start;
+
+[label,slayer_challenge_attack_ap]
+if (%npc_aggressive_player ! uid) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start_ap;
+
+// The vampyre always leaves dust and the snail a thin snail (runescape.wiki).
+[ai_queue3,ravenous_vampire]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, vampire_dust, 1, ^lootdrop_duration);
+queue(slayer_challenge_ring_done, 0, ^slayer_ring_woods);
+
+[ai_queue3,ravenous_ghoul]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+queue(slayer_challenge_ring_done, 0, ^slayer_ring_patch);
+
+[ai_queue3,slayc_snail]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, snail_corpse1, 1, ^lootdrop_duration);
+queue(slayer_challenge_ring_done, 0, ^slayer_ring_swamp);
+
+// The recording clears the woods, then the patch, then the swamp. The lines that name the rings
+// still to do are said only when they are true of them.
+[queue,slayer_challenge_ring_done](int $ring)
+if (%slayer_challenge ! ^slayer_challenge_mazchna) {
+    return;
+}
+%slayer_challenge_rings = setbit(%slayer_challenge_rings, $ring);
+if (%slayer_challenge_rings = ^slayer_rings_all) {
+    ~slayer_master_say(1, "<p,neutral>I don't like this one bit, <displayname>. These attacks have to be more than mere coincidence. I will look into this matter further.");
+    ~slayer_master_say(1, "<p,neutral>You should recover your strength now. Don't forget to come and see me if you would like a new assignment. Thank you for your help, <displayname>.");
+    ~slayer_challenge_complete(20000, "2000", 3);
+    return;
+}
+~slayer_master_say(1, "<p,quiz>Are you okay, <displayname>?");
+if ($ring = ^slayer_ring_woods) {
+    ~chatplayer("<p,neutral>Yes, just about.");
+    if (%slayer_challenge_rings = ^slayer_rings_woods_only) {
+        ~slayer_master_say(1, "<p,neutral>The evil of the area seems to be attracted to your presence. We had best continue our investigation with the other rings in the swamplands and near the farming patch west of Canifis.");
+    }
+} else if ($ring = ^slayer_ring_patch) {
+    ~chatplayer("<p,neutral>Yes, I think so.");
+    if (%slayer_challenge_rings = ^slayer_rings_not_swamp) {
+        ~slayer_master_say(1, "<p,neutral>Hmm, this does not bode well. We had best finish our investigation with the final ring in the swamplands.");
+    }
+}
