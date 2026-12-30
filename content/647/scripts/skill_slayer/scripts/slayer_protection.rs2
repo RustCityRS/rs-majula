@@ -82,8 +82,14 @@ return(~slayer_helmet_worn);
 // Attacks that cannot land: a dust devil "cannot be damaged" without a face
 // mask, and hits on a harpie bug swarm miss without a lit bug lantern (poison
 // still works). 2011 wiki, "Dust devil" and "Harpie Bug Swarm".
-[proc,slayer_attack_blocked]()(boolean)
+[proc,slayer_attack_blocked](int $damagetype)(boolean)
 switch_npc(npc_type) {
+    // 2011 wiki "Turoth" (rev 4330395) and "Kurask" (rev 4332032): only leaf-bladed weapons,
+    // broad ammunition and Magic Dart hurt them. Magic is settled in ~npc_max_dealt.
+    case slayer_turoth_baby, slayer_turoth_child, slayer_turoth_mum, slayer_turoth_dad, slayer_turoth_dad2, slayer_turoth_dad3, kurask, kurask_1609, kurask_overlord, kurask_minion :
+        if (~slayer_leaf_weapon($damagetype) = false) {
+            return(true);
+        }
     case dust_devil :
         if (~slayer_has_facemask = false) {
             return(true);

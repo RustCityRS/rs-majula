@@ -9,6 +9,7 @@ switch_obj(last_useitem) {
     case ogre_arrow_shaft : @make_ogre_headless_arrows;
     case arrow_shaft : @make_headless_arrows;
     case thprotodarttip : @make_prototype_dart;
+    case xbows_slayer_bolts_unfinished : @slayer_make_broad_bolts;
     case default :
         if (oc_category(last_useitem) = category_969) {
             @make_darts(last_useitem);

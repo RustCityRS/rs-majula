@@ -441,6 +441,10 @@ if (map_multiway(npc_coord) = false & nc_param(npc_type, npc_forcemulti) = ^fals
 return(true);
 
 [proc,npc_max_dealt](int $maxhit, int $spell)(int)
+// Magic other than Magic Dart does nothing to turoth and kurask (skill_slayer/slayer_protection.rs2).
+if ($spell ! 0 & $spell ! ^magic_dart & ~slayer_leaf_only(npc_type) = true) {
+    return (0);
+}
 if(npc_type = horror_dagganoth_air) {
     if($spell = ^wind_strike | $spell = ^wind_bolt | $spell = ^wind_blast | $spell = ^wind_wave) {
         return ($maxhit);

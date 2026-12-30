@@ -42,6 +42,10 @@ if (~p_choice2("Could you tell me what to expect during the rescue?", 1, "I'm no
 [opheldu,slayer_facemask] @smoking_mask_combine(slayer_earmuffs, slayer_facemask);
 
 [label,smoking_mask_combine](namedobj $other, namedobj $this)
+// The Slayer helmet's other parts (skill_slayer/slayer_crafting.rs2).
+if (last_useitem ! $other & ~slayer_helmet_part(last_useitem) = true) {
+    @slayer_helmet_assemble;
+}
 if (last_useitem ! $other) {
     ~displaymessage(^dm_default);
     return;

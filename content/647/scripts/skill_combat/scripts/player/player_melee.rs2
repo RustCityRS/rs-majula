@@ -29,6 +29,7 @@ if (~player_npc_hit_roll(%damagetype) = true) {
     if (~soulbane_anger_npc = true) {
         $maxhit = scale(1000, 100, $maxhit); // anger weapons hit for 1000% (wiki 517232)
     }
+    $maxhit = ~slayer_mask_bonus($maxhit);
     $damage = randominc(~npc_max_dealt($maxhit, 0));
     def_int $rolled = $damage; // XP is still given on a hallucination (wiki 4277708)
     if (~soulbane_confu_fake_hit = true) {

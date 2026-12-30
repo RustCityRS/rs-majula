@@ -59,6 +59,7 @@ if ($xp > 0) {
 if (%slayer_count <= 0) {
     %slayer_count = 0;
     %slayer_target = 0;
+    ~slayer_reward_task_done;
 }
 
 [queue,slayer_kill_xp](int $xp)

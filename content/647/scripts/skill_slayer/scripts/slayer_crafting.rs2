@@ -1,0 +1,225 @@
+// The crafted Slayer rewards: the Slayer helmet, the ring of slaying, broad ammunition and what
+// the black mask adds. 2011 wiki "Slayer helmet" (rev 4258047), "Ring of slaying" (rev 4304975),
+// "Broad arrow" (rev 4310457) and "Broad-tipped bolts" (rev 4063623).
+
+// --- Slayer helmet ---
+
+// Assembling needs the unlock, 55 Crafting, 35 Slayer and Smoking Kills. No 2011 line for
+// assembling or for a refusal was found.
+[opheldu,slayer_nosepeg] @slayer_helmet_assemble;
+[opheldu,wallbeast_spike_helmet] @slayer_helmet_assemble;
+[opheldu,harmless_black_mask] @slayer_helmet_assemble;
+
+[proc,slayer_helmet_part](obj $obj)(boolean)
+if ($obj = slayer_nosepeg | $obj = wallbeast_spike_helmet | $obj = harmless_black_mask | $obj = slayer_facemask | $obj = slayer_earmuffs) {
+    return(true);
+}
+return(false);
+
+[label,slayer_helmet_assemble]
+if (~slayer_helmet_part(last_item) = false | ~slayer_helmet_part(last_useitem) = false | last_item = last_useitem) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%smki_head_make = 0 | %smki < ^smoking_complete | stat(crafting) < 55 | stat(slayer) < 35) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, harmless_black_mask) = 0 | inv_total(inv, slayer_facemask) = 0 | inv_total(inv, wallbeast_spike_helmet) = 0 | inv_total(inv, slayer_nosepeg) = 0 | inv_total(inv, slayer_earmuffs) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, harmless_black_mask, 1);
+inv_del(inv, slayer_facemask, 1);
+inv_del(inv, wallbeast_spike_helmet, 1);
+inv_del(inv, slayer_nosepeg, 1);
+inv_del(inv, slayer_earmuffs, 1);
+inv_add(inv, smki_inv_full_slayer_helmet, 1);
+
+[opheld4,smki_inv_full_slayer_helmet]
+if (inv_freespace(inv) < 4) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_delslot(inv, last_slot);
+inv_add(inv, harmless_black_mask, 1);
+inv_add(inv, slayer_facemask, 1);
+inv_add(inv, wallbeast_spike_helmet, 1);
+inv_add(inv, slayer_nosepeg, 1);
+inv_add(inv, slayer_earmuffs, 1);
+// https://www.youtube.com/watch?v=LQ6RoIIWum4 (2010-12-24)
+mes("You disassemble your Slayer headgear.");
+
+// The black mask, and the helmet made from it: 15% more accurate and harder in melee on task.
+[proc,slayer_mask_bonus](int $value)(int)
+if (%slayer_count = 0) {
+    return($value);
+}
+switch_obj(inv_getobj(worn, ^wearpos_hat)) {
+    case smki_inv_full_slayer_helmet, harmless_black_mask, harmless_black_mask_1, harmless_black_mask_2, harmless_black_mask_3, harmless_black_mask_4, harmless_black_mask_5, harmless_black_mask_6, harmless_black_mask_7, harmless_black_mask_8, harmless_black_mask_9, harmless_black_mask_10 :
+        if (~slayer_on_task(uid, enum(npc, int, slayer_npc_task, npc_type)) = ^true) {
+            return(scale(115, 100, $value));
+        }
+}
+return($value);
+
+// --- Ring of slaying ---
+
+[opheld4,smki_ring_of_slaying_8] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_7] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_6] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_5] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_4] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_3] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_2] @slayer_ring_rub;
+[opheld4,smki_ring_of_slaying_1] @slayer_ring_rub;
+[opheld3,smki_ring_of_slaying_8] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_7] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_6] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_5] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_4] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_3] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_2] ~slayer_gem_kills_left;
+[opheld3,smki_ring_of_slaying_1] ~slayer_gem_kills_left;
+
+// Menu from https://www.youtube.com/watch?v=yQdGGDu51zQ (2010-11-06) and
+// https://www.youtube.com/watch?v=TMiY4M0FV4Q (2011-02-14).
+[label,slayer_ring_rub]
+def_obj $ring = last_item;
+def_int $slot = last_slot;
+def_int $choice = ~p_choice5_header("Sumona in Pollnivneach.", 1, "Morytania Slayer Tower.", 2, "Rellekka Slayer Caves.", 3, "Tarn's Lair.", 4, "Nowhere. Give me a Slayer update.", 5, "Where would you like to teleport to?");
+if ($choice = 5) {
+    @slayer_gem_contact;
+}
+if (inv_getobj(inv, $slot) ! $ring) {
+    return;
+}
+// The wilderness limit and its lines are the ring of duelling's: none is sourced for this ring.
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+def_coord $dest = 0_52_46_30_49;
+// STAND-IN: no 2011 tile is sourced for the next three; each is just by the place the wiki names
+// (the Slayer Tower's door, the Fremennik Slayer Dungeon's entrance, the terror dogs in Tarn's Lair).
+if ($choice = 2) {
+    $dest = 0_53_55_37_15;
+} else if ($choice = 3) {
+    $dest = 0_43_56_42_31;
+} else if ($choice = 4) {
+    $dest = 0_49_72_13_41;
+}
+~player_teleport_normal(map_findsquare($dest, 0, 2, ^map_findsquare_lineofwalk));
+switch_obj($ring) {
+    case smki_ring_of_slaying_8 : inv_setslot(inv, $slot, smki_ring_of_slaying_7, 1);
+    case smki_ring_of_slaying_7 : inv_setslot(inv, $slot, smki_ring_of_slaying_6, 1);
+    case smki_ring_of_slaying_6 :
+        inv_setslot(inv, $slot, smki_ring_of_slaying_5, 1);
+        mes("Your ring of slaying has five uses left.");
+    case smki_ring_of_slaying_5 : inv_setslot(inv, $slot, smki_ring_of_slaying_4, 1);
+    case smki_ring_of_slaying_4 : inv_setslot(inv, $slot, smki_ring_of_slaying_3, 1);
+    case smki_ring_of_slaying_3 : inv_setslot(inv, $slot, smki_ring_of_slaying_2, 1);
+    case smki_ring_of_slaying_2 :
+        inv_setslot(inv, $slot, smki_ring_of_slaying_1, 1);
+        mes("Your ring of slaying has one use left.");
+    case smki_ring_of_slaying_1 : inv_setslot(inv, $slot, slayer_gem, 1);
+}
+
+// --- Turoth and kurask ---
+
+[proc,slayer_leaf_only](npc $npc)(boolean)
+switch_npc($npc) {
+    case slayer_turoth_baby, slayer_turoth_child, slayer_turoth_mum, slayer_turoth_dad, slayer_turoth_dad2, slayer_turoth_dad3, kurask, kurask_1609, kurask_overlord, kurask_minion : return(true);
+}
+return(false);
+
+[proc,slayer_leaf_weapon](int $damagetype)(boolean)
+if ($damagetype = ^magic_style) {
+    return(true);
+}
+if ($damagetype = ^ranged_style) {
+    def_obj $weapon = inv_getobj(worn, ^wearpos_rhand);
+    if ($weapon = null) {
+        return(false);
+    }
+    def_category $cat = oc_category($weapon);
+    if ($cat = weapon_bow & inv_total(worn, slayer_broad_arrows) > 0) {
+        return(true);
+    }
+    if ($cat = weapon_crossbow & inv_total(worn, xbows_slayer_bolts) > 0) {
+        return(true);
+    }
+    return(false);
+}
+if (inv_total(worn, slayer_leafbladed_spear) > 0 | inv_total(worn, smki_sword_leaf_blade) > 0) {
+    return(true);
+}
+return(false);
+
+// --- Broad ammunition ---
+
+// Cache 786's param_770..773 on the arrows: 55 Slayer and 50 Ranged.
+[opheld2,slayer_broad_arrows]
+if (stat_base(slayer) < 55 | stat_base(ranged) < 50) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a Slayer level of 55 and a Ranged level of 50.");
+    return;
+}
+~equip(last_slot);
+
+// Both need the unlock. No 2011 line for making them was found.
+[opheldu,slayer_broad_arrow_head]
+if (last_useitem ! headless_arrow) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@slayer_make_broad_arrows;
+
+[opheldu,xbows_slayer_bolts_unfinished]
+if (last_useitem ! feather) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@slayer_make_broad_bolts;
+
+[label,slayer_make_broad_arrows]
+if (%smki_missile_make = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(fletching) < 52) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $count = min(min(inv_total(inv, slayer_broad_arrow_head), inv_total(inv, headless_arrow)), 15);
+if (inv_itemspace(inv, slayer_broad_arrows, $count, inv_size(inv)) = false & inv_total(inv, slayer_broad_arrow_head) > 15 & inv_total(inv, headless_arrow) > 15) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, slayer_broad_arrow_head, $count);
+inv_del(inv, headless_arrow, $count);
+~givexp(fletching, multiply($count, 150));
+inv_add(inv, slayer_broad_arrows, $count);
+
+[label,slayer_make_broad_bolts]
+if (%smki_missile_make = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat(fletching) < 55) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $count = min(min(inv_total(inv, xbows_slayer_bolts_unfinished), inv_total(inv, feather)), 10);
+if (inv_itemspace(inv, xbows_slayer_bolts, $count, inv_size(inv)) = false & inv_total(inv, xbows_slayer_bolts_unfinished) > 10 & inv_total(inv, feather) > 10) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, xbows_slayer_bolts_unfinished, $count);
+inv_del(inv, feather, $count);
+~givexp(fletching, multiply($count, 30));
+inv_add(inv, xbows_slayer_bolts, $count);

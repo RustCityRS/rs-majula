@@ -12,8 +12,8 @@
 // spell's component). The spellbook layer's onvartransmit on lastcastspell
 // (script 1120, autocast_highlight_spell) frames that component.
 
-// enum_729's keys for the standard spells 647 can cast (magic:com_56, 18, has
-// no spell in the content yet; the surges, 23-26, and magic:sb49, 71, neither).
+// enum_729's keys for the standard spells 647 can cast (magic:com_56, 18, is
+// Magic Dart; the surges, 23-26, and magic:sb49, 71, have no spell in the content yet).
 [if_button,magic:sb0] @magic_autocast(1, ^wind_strike);
 [if_button,magic:sb2] @magic_autocast(2, ^water_strike);
 [if_button,magic:sb4] @magic_autocast(3, ^earth_strike);
@@ -31,6 +31,7 @@
 [if_button,magic:sb40] @magic_autocast(15, ^earth_wave);
 [if_button,magic:sb42] @magic_autocast(16, ^fire_wave);
 [if_button,magic:sb19] @magic_autocast(17, ^crumble_undead);
+[if_button,magic:com_56] @magic_autocast(18, ^magic_dart);
 [if_button,magic:com_67] @magic_autocast(19, ^claws_of_guthix);
 [if_button,magic:com_66] @magic_autocast(20, ^saradomin_strike);
 [if_button,magic:com_68] @magic_autocast(21, ^flames_of_zamorak);
@@ -56,6 +57,7 @@ switch_int ($key) {
     case 15 : return(^earth_wave);
     case 16 : return(^fire_wave);
     case 17 : return(^crumble_undead);
+    case 18 : return(^magic_dart);
     case 19 : return(^claws_of_guthix);
     case 20 : return(^saradomin_strike);
     case 21 : return(^flames_of_zamorak);

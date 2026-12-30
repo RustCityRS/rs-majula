@@ -184,6 +184,9 @@ switch_int ($task) {
 if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task)) {
     return(0);
 }
+if (~slayer_blocked($task) = ^true) {
+    return(0);
+}
 if ($master = 1) {
     return(~mazchna_weight($task));
 }
