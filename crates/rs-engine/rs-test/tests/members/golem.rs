@@ -575,11 +575,20 @@ fn the_golem_from_the_first_talk_to_the_reward() {
         // The head shuts again after 10 ticks, which the talk's wait above outlasts.
         settle(engine, &mut client, 10);
         assert_eq!(get_bit(engine, &client, "golem_head_open"), 0, "shut");
-        let (golem, ..) = npc(engine, "golem_golem");
+        // He walks about: from beside where he is now, and until the key has reached him.
+        let (golem, (x, z), level) = npc(engine, "golem_golem");
+        let (x, z) = rs_test::world::beside(level, x, z).expect("a tile beside the golem");
+        engine.harness_telejump(client.pid, x, level, z);
+        engine.tick();
         let key = slot_of(engine, &client, "golem_golemkey");
         let obj = id(engine, "obj", "golem_golemkey");
         client.op_npc_t(golem, BACKPACK, key, obj);
-        settle(engine, &mut client, 3);
+        for _ in 0..20 {
+            if get_bit(engine, &client, "golem_head_open") == 1 {
+                break;
+            }
+            settle(engine, &mut client, 1);
+        }
         assert_eq!(get_bit(engine, &client, "golem_head_open"), 1, "open");
         let program = slot_of(engine, &client, "golem_program");
         let obj = id(engine, "obj", "golem_program");
