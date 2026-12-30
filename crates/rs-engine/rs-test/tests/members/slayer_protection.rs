@@ -121,8 +121,18 @@ fn a_banshee_cannot_be_attacked_below_15_slayer() {
         let (mut client, nid) = hunter(engine, "slayerlow", "slayer_banshee_1", 14);
         wear(engine, client.pid, 0, "slayer_earmuffs");
         let full = npc_hp(engine, nid);
-        fight(engine, &mut client, nid, 40);
+        client.op_npc(2, nid);
+        let mut said = Vec::new();
+        for _ in 0..40 {
+            engine.tick();
+            said.extend(HarnessClient::game_messages(&client.packets()));
+        }
         assert_eq!(npc_hp(engine, nid), full, "14 Slayer is refused");
+        assert!(
+            said.iter()
+                .any(|m| m == "You need a higher Slayer level to know how to wound this monster."),
+            "told why: {said:?}"
+        );
 
         set_level(engine, client.pid, SLAYER, 15);
         fight(engine, &mut client, nid, 60);

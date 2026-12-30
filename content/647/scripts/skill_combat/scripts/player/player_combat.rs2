@@ -106,7 +106,9 @@ switch_int ($damagetype) {
 
 [proc,player_in_combat_check]()(boolean)
 if (stat(slayer) < ~slayer_requirement(npc_type)) {
-    return(false); // no source gives a message: see slayer_protection.rs2
+    // Lost City's ~pvm_has_slayer_level (content/291): no 2011 sight of this line.
+    mes("You need a higher Slayer level to know how to wound this monster.");
+    return(false);
 }
 if (~mm_wearing_greegree = true) {
     ~mesbox("You cannot attack as a monkey.");

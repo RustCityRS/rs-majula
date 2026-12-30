@@ -3,8 +3,8 @@
 // Levels: 2011 wiki, "Slayer monsters", revision 4301567 (2011-05-21).
 // https://runescape.wiki/w/Slayer_monsters?oldid=4301567
 // The monster's own Slayer masters' tasks use the same npcs. Quest bosses are
-// left to their quests. No source gives the text of the refusal, so an
-// under-level attack is refused without a message.
+// left to their quests. The refusal's line is Lost City's (content/291,
+// ~pvm_has_slayer_level); no 2011 sight of it was found.
 
 [proc,slayer_requirement](npc $npc)(int)
 switch_npc($npc) {
