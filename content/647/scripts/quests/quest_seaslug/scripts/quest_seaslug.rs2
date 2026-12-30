@@ -125,7 +125,15 @@ if(%seaslugquest = ^seaslug_need_kennith_path) {
 }
 p_delay(4);
 
-[opnpc1,kennith] @kennith_chat;
+// The stacked crates (two tiles wide) cut the upper room in two: Kennith is
+// behind them and is spoken to across them. Stand-in: the range of 3 is the
+// smallest that reaches his wander area from this side of the crates.
+[apnpc1,kennith]
+if (npc_range(coord) > 3) {
+    p_aprange(3);
+    return;
+}
+@kennith_chat;
 
 [queue,seaslug_quest_complete]
 session_log(^log_adventure, "Quest complete: Sea Slug");

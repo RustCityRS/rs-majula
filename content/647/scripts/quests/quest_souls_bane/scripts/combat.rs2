@@ -1,0 +1,160 @@
+// A Soul's Bane creature attacks. Styles are from the 2011 wiki (Tolna 3766298, Hopeless creature
+// 4290938, Confusion beast 4290847); the cache projectiles are the rooms' own.
+// STAND-IN: how often each style is used is unsourced: even between melee and magic for the heads,
+// one attack in four ranged for an adjacent hopeless creature.
+// STAND-IN: the ranged and magic max hits are unsourced: the melee one is used.
+
+[ai_queue1,soulbane_confu_creeper] ~npc_default_retaliate_ap;
+[ai_queue1,soulbane_confu_creeper_fake1] ~npc_default_retaliate_ap;
+[ai_queue1,soulbane_confu_creeper_fake2] ~npc_default_retaliate_ap;
+[ai_queue1,soulbane_confu_creeper_fake3] ~npc_default_retaliate_ap;
+[ai_queue1,soulbane_confu_creeper_fake4] ~npc_default_retaliate_ap;
+
+// "a purple orb fired at the player if the player tries to run away" (4290847).
+[ai_applayer2,soulbane_confu_creeper] @soulbane_confu_attack;
+[ai_applayer2,soulbane_confu_creeper_fake1] @soulbane_confu_attack;
+[ai_applayer2,soulbane_confu_creeper_fake2] @soulbane_confu_attack;
+[ai_applayer2,soulbane_confu_creeper_fake3] @soulbane_confu_attack;
+[ai_applayer2,soulbane_confu_creeper_fake4] @soulbane_confu_attack;
+[ai_opplayer2,soulbane_confu_creeper] @soulbane_confu_attack;
+[ai_opplayer2,soulbane_confu_creeper_fake1] @soulbane_confu_attack;
+[ai_opplayer2,soulbane_confu_creeper_fake2] @soulbane_confu_attack;
+[ai_opplayer2,soulbane_confu_creeper_fake3] @soulbane_confu_attack;
+[ai_opplayer2,soulbane_confu_creeper_fake4] @soulbane_confu_attack;
+
+[label,soulbane_confu_attack]
+if (npc_range(coord) <= 1) {
+    gosub(npc_default_attack);
+    return;
+}
+~soulbane_orb(^magic_style, 60, soulbane_conf_launch, soulbane_conf_travel, soulbane_conf_impact);
+
+[ai_opplayer2,soulbane_hope_monst3] @soulbane_hope_attack;
+[ai_opplayer2,soulbane_hope_monst2] @soulbane_hope_attack;
+[ai_opplayer2,soulbane_hope_monst1] @soulbane_hope_attack;
+
+[label,soulbane_hope_attack]
+if (random(4) = 0) {
+    ~soulbane_orb(^ranged_style, 70, soulbane_hope_launch, soulbane_hope_travel, soulbane_hope_impact);
+    return;
+}
+gosub(npc_default_attack);
+
+// Melee on any head puts the player in range of all three (4277708): all of them turn on the attacker.
+[ai_queue1,soulbane_final_tolna1] ~soulbane_tolna_join;
+[ai_queue1,soulbane_final_tolna2] ~soulbane_tolna_join;
+[ai_queue1,soulbane_final_tolna3] ~soulbane_tolna_join;
+[ai_applayer2,soulbane_final_tolna1] @soulbane_tolna_attack;
+[ai_applayer2,soulbane_final_tolna2] @soulbane_tolna_attack;
+[ai_applayer2,soulbane_final_tolna3] @soulbane_tolna_attack;
+[ai_opplayer2,soulbane_final_tolna1] @soulbane_tolna_attack;
+[ai_opplayer2,soulbane_final_tolna2] @soulbane_tolna_attack;
+[ai_opplayer2,soulbane_final_tolna3] @soulbane_tolna_attack;
+
+[label,soulbane_tolna_attack]
+if (npc_range(coord) <= 1 & random(2) = 0) {
+    gosub(npc_default_attack);
+    return;
+}
+~soulbane_orb(^magic_style, 60, soulbane_tolna_launch, soulbane_tolna_travel, soulbane_tolna_impact);
+
+[proc,soulbane_tolna_head]()(boolean)
+if (npc_type = soulbane_final_tolna1 | npc_type = soulbane_final_tolna2 | npc_type = soulbane_final_tolna3) {
+    return(true);
+}
+return(false);
+
+[proc,soulbane_tolna_join]
+if (finduid(%npc_aggressive_player) = false) {
+    return;
+}
+def_player_uid $player = %npc_aggressive_player;
+def_npc_uid $self = npc_uid;
+npc_findallany(npc_coord, 10, ^vis_off);
+while (npc_findnext = true) {
+    if (~soulbane_tolna_head = true) {
+        %npc_aggressive_player = $player;
+        ~npc_default_retaliate_ap;
+    }
+}
+if (npc_finduid($self) = false) {
+    return;
+}
+
+// "If a player poisons one head, then all the heads are poisoned." (3766298)
+[proc,soulbane_tolna_poison_all](int $severity)
+if (~soulbane_tolna_head = false) {
+    return;
+}
+def_npc_uid $self = npc_uid;
+npc_findallany(npc_coord, 10, ^vis_off);
+while (npc_findnext = true) {
+    if (~soulbane_tolna_head = true & $severity > %npc_poison) {
+        npc_settimer(30);
+        %npc_poison = $severity;
+    }
+}
+if (npc_finduid($self) = false) {
+    return;
+}
+
+// One ranged or magic attack with the room's projectile.
+[proc,soulbane_orb](int $style, int $maxhit, spotanim $launch, spotanim $travel, spotanim $impact)
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+spotanim_npc($launch, 92, 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, $travel, 40, 36, 32, 15, 0, 11, 5);
+spotanim_pl($impact, 92, $duration);
+def_int $damage = 0;
+if (~npc_player_hit_roll($style) = true & ~check_protect_prayer($style) = false) {
+    $damage = randominc($maxhit);
+    ~npc_poison_player;
+}
+def_int $mark = ^hitmark_ranged;
+if ($style = ^magic_style) {
+    $mark = ^hitmark_magic;
+}
+anim(%com_defendanim, $duration);
+queue(combat_damage_player, calc($duration / 30), ~combat_hit($damage, $mark, $maxhit));
+queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
+~npc_set_attack_vars;
+
+// The hopeless creature being fought turns away after a form dies (4277708).
+// STAND-IN: the distance is unsourced: three tiles from the player.
+[proc,soulbane_hope_retreat]
+def_int $dx = -3;
+if (coordx(npc_coord) >= coordx(coord)) {
+    $dx = 3;
+}
+npc_setmode(null);
+npc_walk(movecoord(npc_coord, $dx, 0, 0));
+
+// Each time the player eats, the creature fighting them heals 75% of its current life points (4290938).
+[proc,soulbane_hope_eat]
+if (%soulbane_curroom ! ^souls_bane_room_hope) {
+    return;
+}
+def_player_uid $player = uid;
+npc_findallany(coord, 10, ^vis_off);
+while (npc_findnext = true) {
+    if (~soulbane_hope_npc = true & %npc_attacking_uid = $player) {
+        npc_statheal(hitpoints, scale(75, 100, npc_stat(hitpoints)), 0);
+    }
+}

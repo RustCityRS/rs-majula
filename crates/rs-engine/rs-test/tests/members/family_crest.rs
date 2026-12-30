@@ -14,8 +14,8 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
-use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -63,28 +63,12 @@ fn talk(
     npc: &str,
     choices: &[&str],
 ) -> Conversation {
-    let (nid, x, z) = npcs(engine, npc)
+    let (nid, ..) = npcs(engine, npc)
         .into_iter()
         .next()
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    // A tile beside the npc with no wall between them.
-    let at = [(1i8, 0i8), (-1, 0), (0, 1), (0, -1)]
-        .into_iter()
-        .map(|(dx, dz)| {
-            (
-                x.wrapping_add_signed(dx as i16),
-                z.wrapping_add_signed(dz as i16),
-                dx,
-                dz,
-            )
-        })
-        .find(|&(ax, az, dx, dz)| {
-            walkable(ax, 0, az)
-                && rsmod::can_travel(0, ax, az, -dx, -dz, 1, 0, CollisionType::Normal)
-        })
-        .map(|(ax, az, ..)| (ax, az))
-        .expect("a tile beside the npc");
-    tele(engine, client, at);
+    world::meet(engine, client.pid, nid);
+    settle(engine, client, 2);
     talk_to(client, nid);
     let talk = converse(engine, client, choices, 300);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
@@ -131,16 +115,6 @@ fn settle(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) {
         engine.tick();
     }
     client.packets();
-}
-
-fn walkable(x: u16, level: u8, z: u16) -> bool {
-    !rsmod::is_flagged(x, z, level, 0x100 | 0x200000)
-}
-
-fn tele(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)) {
-    assert!(walkable(x, 0, z), "({x}, {z}) is walkable");
-    engine.harness_telejump(client.pid, x, 0, z);
-    settle(engine, client, 3);
 }
 
 /// Every spawned npc of that name: its nid and tile.
@@ -287,11 +261,10 @@ fn avan_johnathon_and_the_crest_pieces() {
         // Johnathon is cured by an antipoison used on him.
         let mut client = login(engine, "cr_john", 9);
         give(engine, &client, 0, "4doseantipoison");
-        let (nid, x, z) = npcs(engine, "johnathon_fitzharmon")[0];
-        let t = {
-            tele_level(engine, &mut client, (x, z), 1);
-            use_on_npc(engine, &mut client, "4doseantipoison", nid)
-        };
+        let (nid, ..) = npcs(engine, "johnathon_fitzharmon")[0];
+        world::meet(engine, client.pid, nid);
+        settle(engine, &mut client, 2);
+        let t = use_on_npc(engine, &mut client, "4doseantipoison", nid);
         says(&t, &["That's completely cured me!"]);
         assert_eq!(var(engine, &client, "crestquest"), 10);
 
@@ -331,11 +304,6 @@ fn the_finished_crest_completes_the_quest_and_the_gauntlets_are_offered_again() 
         assert_eq!(held(engine, &client, "steel_gauntlets"), 0);
         no_errors(engine);
     });
-}
-
-fn tele_level(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16), level: u8) {
-    engine.harness_telejump(client.pid, x, level, z);
-    settle(engine, client, 3);
 }
 
 /// An item used on another item (`OPHELDT`).

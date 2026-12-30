@@ -53,6 +53,8 @@ if_openmain(questscroll_ver3);
 // 289's two procs say this for Troll Romance, and the plain line for every other quest.
 if ($quest = ^questlist_troll_love) {
     mes("Congratulations! You've helped a lonely troll find love. Quest complete!");
+} else if ($quest = ^questlist_fenk) {
+    mes("Congratulations!! Quest complete!");
 } else {
     mes("Congratulations! Quest complete!");
 }

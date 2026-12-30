@@ -10,7 +10,7 @@ use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::talk::{converse, talk_to, task_done};
-use rs_test::{life, runner};
+use rs_test::{life, runner, world};
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -82,6 +82,8 @@ fn kill(
     }
     let (uid, c) = found.expect("one on the map");
     let nid = uid.nid();
+    // Only the one fought: another that swings first leaves the player "already under attack".
+    world::calm(engine, c.x(), c.z(), 16);
     engine.harness_telejump(client.pid, c.x(), c.y(), c.z());
     let player = engine.harness_player_mut(client.pid).unwrap();
     life::set(player, before);

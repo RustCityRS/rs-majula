@@ -1,0 +1,283 @@
+// The Runecrafting Guild (Wizards' Tower, level 50 Runecraft, boostable).
+// Entry: 2011 wiki "Runecrafting Guild" (revid 4461569, 2011-06-29).
+// Korvak: "Wizard Korvak" (revid 4421995, 2011-06-18) for who he sells to, the prices and the free
+// medium pouch; words from "Transcript:Wizard Korvak" (revid 37090520), less the 2014 quick repair.
+// Recording of his greeting: https://www.youtube.com/watch?v=82f34WRecNY (2010-05-05).
+// Elriss: "Transcript:Runecrafting Guild" (revid 2829284, 2010-06-26), menu order revid 16604772.
+// Larriar: https://www.youtube.com/watch?v=fXJ9MIAQxrk (2011-06-02); words from
+// "Transcript:Larriar" (revid 36026611), less the later capes.
+// STAND-IN: Larriar's tile (maps/n26_85.jm2, 1699,5465,2), a minimap estimate from that recording.
+// STAND-IN: the portal's landing tiles (3108,3160,1 and 1696,5461,2), not recorded; beside the portal.
+
+[oploc1,rcguild_wiztower_portal]
+if (coordz(coord) > 5000) {
+    p_telejump(1_48_49_36_24);
+    return;
+}
+if (stat(runecraft) < 50) {
+    // No refusal line is recorded.
+    ~displaymessage(^dm_default);
+    return;
+}
+p_telejump(2_26_85_32_21);
+
+[opnpc1,rcguild_wizard_korvac]
+~chatnpc("<p,shock>AAAAAAAAAAH! Don't sneak up on me like that.");
+~chatplayer("<p,neutral>Uh, sorry.");
+def_int $choice = 0;
+if (calc(inv_total(inv, rcu_pouch_medium) + inv_total(bank, rcu_pouch_medium) + inv_total(inv, rcu_pouch_medium_degrade) + inv_total(bank, rcu_pouch_medium_degrade)) = 0) {
+    $choice = ~p_choice4("Can you help me with my essence pouches?", 1, "I've lost my medium-sized pouch. Could you replace it?", 2, "Why are you so jumpy?", 3, "Never mind.", 4);
+} else {
+    $choice = ~p_choice3("Can you help me with my essence pouches?", 1, "Why are you so jumpy?", 3, "Never mind.", 4);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Can you help me with my essence pouches?");
+    @korvak_pouches;
+} else if ($choice = 2) {
+    ~chatplayer("<p,neutral>I've lost my medium-sized pouch. Could you replace it?");
+    ~pouch_reset(1);
+    inv_add(inv, rcu_pouch_medium, 1);
+    ~chatnpc("<p,neutral>Lost it, did you? Or did they take it back? CLAIM IT BACK! Quick, better have another before the spoons come.");
+} else if ($choice = 3) {
+    @korvak_jumpy;
+} else {
+    ~chatplayer("<p,neutral>Never mind.");
+}
+
+[label,korvak_pouches]
+if (~korvak_needs_repair(2) = false & ~korvak_needs_repair(3) = false) {
+    ~chatnpc("<p,neutral>You don't have any pouches that need repair...I could sell you a pouch, but only if you don't tell!");
+    if (~p_choice2("I'd like to buy a pouch.", 1, "Never mind.", 2) = 1) {
+        @korvak_buy;
+    }
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatnpc("<p,neutral>I can restore them for a price - for a price, indeed. Muahahahahaahaha!");
+~chatplayer("<p,quiz>Uh, what kind of a price?");
+~chatnpc("<p,neutral>Whatever the voices tell me to ask for. Currently, they require 9,000 gp for a large pouch and 12,000 gp for a giant pouch. Shhhh, don't tell any one else: I have a connection on the inside and I can sell you pouches too. For a mere 25,000 gp, you can have a large pouch. A reasonable 50,000 gp will get you a giant pouch.");
+if (~p_choice2("I'd like to have a pouch repaired.", 1, "I'd like to buy a pouch.", 2) = 2) {
+    @korvak_buy;
+}
+~chatplayer("<p,neutral>I'd like to have a pouch repaired.");
+~chatnpc("<p,neutral>Very well. Let's have a look at it.");
+def_int $choice = ~p_choice3_header("Repair large pouch for 9,000 gp.", 2, "Repair giant pouch for 12,000 gp.", 3, "Never mind.", 0, "Which pouch would you like to repair?");
+if ($choice = 0) {
+    return;
+}
+if (~korvak_needs_repair($choice) = false) {
+    ~chatnpc("<p,angry>The voices are angry at you! You have nothing to repair. Leave us be.");
+    return;
+}
+def_int $price = 9000;
+if ($choice = 3) {
+    $price = 12000;
+}
+// No line for too few coins is recorded.
+if (inv_total(inv, coins) < $price) {
+    return;
+}
+inv_del(inv, coins, $price);
+~pouch_set_stage($choice, 0);
+~pouch_set_wear($choice, 0);
+if ($choice = 2) {
+    ~korvak_swap(inv, rcu_pouch_large_degrade, rcu_pouch_large);
+    ~korvak_swap(bank, rcu_pouch_large_degrade, rcu_pouch_large);
+    ~chatnpc("<p,happy>Magic makes me happy, magic makes me glad, magic makes the voices quiet, and nothing rhymes with purple.");
+} else {
+    ~korvak_swap(inv, rcu_pouch_giant_degrade, rcu_pouch_giant);
+    ~korvak_swap(bank, rcu_pouch_giant_degrade, rcu_pouch_giant);
+    ~chatnpc("<p,happy>Ahhh, the simple act of a transformation spell. So soothing. It makes the voices quiet. Your pouch is repaired.");
+}
+
+[proc,korvak_needs_repair](int $size)(boolean)
+if ($size = 2 & calc(inv_total(inv, rcu_pouch_large_degrade) + inv_total(bank, rcu_pouch_large_degrade)) > 0) {
+    return (true);
+}
+if ($size = 3 & calc(inv_total(inv, rcu_pouch_giant_degrade) + inv_total(bank, rcu_pouch_giant_degrade)) > 0) {
+    return (true);
+}
+return (false);
+
+[proc,korvak_swap](inv $inv, obj $from, obj $to)
+def_int $slot = 0;
+def_int $slots = inv_size($inv);
+while ($slot < $slots) {
+    if (inv_getobj($inv, $slot) = $from) {
+        inv_setslot($inv, $slot, $to, 1);
+    }
+    $slot = calc($slot + 1);
+}
+
+[label,korvak_buy]
+~chatplayer("<p,neutral>I'd like to buy a pouch.");
+~chatnpc("<p,happy>Ah, coins to fund my rock collection.");
+def_int $choice = ~p_choice3_header("Buy a large pouch for 25,000 gp.", 1, "Buy a giant pouch for 50,000 gp.", 2, "Never mind.", 0, "Which pouch would you like to buy?");
+if ($choice = 0) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+if ($choice = 1) {
+    if (calc(inv_total(inv, rcu_pouch_large) + inv_total(bank, rcu_pouch_large)) > 0 | ~korvak_needs_repair(2) = true) {
+        ~chatnpc("<p,shock>You already own a large pouch! Don't you know you'll unbalance the world by having two? Dogs will hate cats, mice will dance, and they will all come for me. No, no pouch for you.");
+        return;
+    }
+    if (inv_total(inv, coins) < 25000) {
+        return;
+    }
+    inv_del(inv, coins, 25000);
+    ~pouch_reset(2);
+    inv_add(inv, rcu_pouch_large, 1);
+    return;
+}
+if (calc(inv_total(inv, rcu_pouch_giant) + inv_total(bank, rcu_pouch_giant)) > 0 | ~korvak_needs_repair(3) = true) {
+    ~chatnpc("<p,shock>No, no, no. They told me when I was there. Only one precious pouch, per size, per person. No more. I cannot sell you this pouch, or they might make me return there for punishments.");
+    return;
+}
+if (inv_total(inv, coins) < 50000) {
+    return;
+}
+inv_del(inv, coins, 50000);
+~pouch_reset(3);
+inv_add(inv, rcu_pouch_giant, 1);
+
+[label,korvak_jumpy]
+~chatplayer("<p,quiz>Why are you so jumpy?");
+~chatnpc("<p,angry>I am not jumpy! I am insane. There is a difference.");
+~chatplayer("<p,quiz>If you are insane, wouldn't you think you were sane and so be insensible to the insanity that is you?");
+~chatnpc("<p,neutral>Yebno.");
+~chatplayer("<p,quiz>Beg your pardon?");
+~chatnpc("<p,neutral>Yebno. It's a fast way of saying Yes Maybe No. Since I didn't know the answer to your question I gave you all of the answers.");
+~chatplayer("<p,quiz>How did you end up in your rather peculiar mindset?");
+~chatnpc("<p,sad>They sent me to the place. They knew the dark wizards were there and someone had betrayed them. Us. So they sent me to spy. To the place. They sent me and would not let me come back.");
+~chatplayer("<p,quiz>Who sent you? What betrayal?");
+~chatnpc("<p,sad>He sits there with the spinning light, always thinking. One of us led them to the place where the pickaxe hammers and so the betrayal happened. Please don't make me talk about it.");
+~chatplayer("<p,neutral>Okay, we don't have to talk about it.");
+
+[opnpc1,rcguild_wizard_elriss]
+~chatnpc("<p,happy>Welcome to the Runecrafting Guild.");
+def_int $choice = ~p_choice3("What is this place?", 1, "What can I do here?", 2, "Never mind.", 3);
+if ($choice = 1) {
+    @elriss_place;
+} else if ($choice = 2) {
+    @elriss_do;
+}
+~chatplayer("<p,neutral>Never mind.");
+
+[label,elriss_place]
+~chatplayer("<p,quiz>What is this place?");
+~chatnpc("<p,neutral>This is the Runecrafting Guild, as I said. After the secret of Runecrafting was re-discovered, I set up the guild as a place for the most advanced runecrafters to work together.");
+def_int $choice = ~p_choice5("Work together towards what?", 1, "Acantha and Vief are hardly working together!", 2, "Where are we, exactly?", 3, "What can I do here?", 4, "Never mind.", 5);
+if ($choice = 1) {
+    @elriss_secrets;
+} else if ($choice = 2) {
+    @elriss_feud;
+} else if ($choice = 3) {
+    @elriss_where;
+} else if ($choice = 4) {
+    @elriss_do;
+}
+~chatplayer("<p,neutral>Never mind.");
+
+[label,elriss_secrets]
+~chatplayer("<p,quiz>Work together towards what?");
+~chatnpc("<p,neutral>Towards a greater understanding of Runecrafting, of course. The basics of Runecrafting may have been re-discovered, but many of the secrets of the first Wizards' Tower remain unknown.");
+~chatplayer("<p,quiz>What secrets?");
+~chatnpc("<p,neutral>Oh, nothing to interest an adventurer such as yourself, I'm sure.");
+if (~p_choice2("I'm interested.", 1, "Never mind.", 2) = 2) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,neutral>I'm interested.");
+~chatnpc("<p,neutral>We all have our projects, adventurer. Acantha and Vief are happy to involve junior runecrafters in their feud, but others prefer to keep their research private until it is revealed. An idea may be subjected to cruel ridicule if it is aired prematurely. You must forgive me if I am not so forthcoming again.");
+if (~p_choice2("Go on, tell me.", 1, "Never mind.", 2) = 2) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,neutral>Go on, tell me.");
+~chatnpc("<p,angry>Leave me be!");
+
+[label,elriss_feud]
+~chatplayer("<p,neutral>Acantha and Vief are hardly working together!");
+~chatnpc("<p,neutral>Aren't they? They think their debate about orb colour is so important, but do you really think it matters which team you join?");
+if (~p_choice2("Of course it matters!", 1, "No, I suppose not.", 2) = 1) {
+    ~chatplayer("<p,neutral>Of course it matters!");
+    ~chatnpc("<p,neutral>Of course it does, of course it does. Be careful which team you join, then. I'll accept your reward tokens, either way.");
+    return;
+}
+~chatplayer("<p,neutral>No, I suppose not.");
+~chatnpc("<p,neutral>No. The important thing is that orbs get pushed back into the altars, whatever colour they are.");
+
+[label,elriss_where]
+~chatplayer("<p,quiz>Where are we, exactly?");
+~chatnpc("<p,neutral>You will notice that, whenever you use a runecrafting altar, you enter another place: a self-contained island, or a cave, or some other place, which contains the true altar. These temples are not exactly in RuneScape. They are pocket dimensions unto themselves: areas of folded space created by the energy of the rune altar.");
+if (~p_choice2("So, we're in something similar?", 1, "What does that have to do with the guild?", 2) = 1) {
+    ~chatplayer("<p,quiz>So, we're in something similar?");
+    ~chatnpc("<p,neutral>Quite right. This is a shadow of the Wizards' Tower, created by own magic. What better place to study the mysteries of runecrafting?");
+    return;
+}
+~chatplayer("<p,quiz>What does that have to do with the guild?");
+~chatnpc("<p,neutral>Don't you see? The Runecrafting Guild exists in a similar pocket dimension, created by our own magic. What better place to study the mysteries of runecrafting?");
+
+[label,elriss_do]
+~chatplayer("<p,quiz>What can I do here?");
+~chatnpc("<p,neutral>Wizard Acantha and Wizard Vief are running The Great Orb Project. It requires a large number of runecrafters, so you should speak with them if you want something to do.");
+if (~p_choice2("Tell me about Acantha and Vief's project.", 1, "Never mind.", 2) = 2) {
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+~chatplayer("<p,neutral>Tell me about Acantha and Vief's project.");
+~chatnpc("<p,happy>The Orb proj...I beg your pardon, The Great Orb Project? It's truly fascinating. Wizard Acantha and Vief have found that energy leaks out of some of the Runecrafting altars. They are recruiting teams of experienced runecrafters, such as yourself, to force the energy back in. Join one of the teams by speaking to Wizard Acantha or Wizard Vief.");
+
+[opnpc1,skillcapes_runecrafting_seller]
+~chatnpc("<p,neutral>Hello. What can I do for you?");
+@larriar_menu;
+
+[label,larriar_menu]
+if (~p_choice2("Who are you?", 1, "Can I buy a Runecrafting skillcape?", 2) = 1) {
+    ~chatplayer("<p,quiz>Who are you?");
+    ~chatnpc("<p,neutral>I used to be a runecrafter. Days, weeks and months I spent at the altars, practising and practising the craft.");
+    ~chatnpc("<p,happy>Now that I've achieved everything I wanted to do, I hang around here, watching other people working. It's far more relaxing!");
+    ~chatnpc("<p,neutral>Also, I sell skillcapes to people who deserve them. Now, can I help you?");
+    @larriar_menu;
+}
+~chatplayer("<p,quiz>Can I buy a Runecrafting skillcape?");
+// No line for a player below 99 is recorded.
+if (stat_base(runecraft) < 99) {
+    return;
+}
+~chatnpc("<p,happy>Well, it looks like you deserve it after all that running!");
+if (~p_choice2("99,000 coins? That's much too expensive.", 1, "I think I have the money right here, actually.", 2) = 1) {
+    ~chatplayer("<p,neutral>99,000 coins? That's much too expensive.");
+    ~chatnpc("<p,neutral>Not at all; there are many other adventurers who would love the opportunity to purchase such a prestigious item! You can find me here if you change your mind.");
+    return;
+}
+~chatplayer("<p,neutral>I think I have the money right here, actually.");
+if (inv_freespace(inv) < 2) {
+    ~chatnpc("<p,sad>Unfortunately all skillcapes are only available with a free hood, it's part of a skill promotion deal; buy one get one free, you know. So, you'll need to free up some inventory space before I can sell you one.");
+    return;
+}
+// No line for too few coins is recorded.
+if (inv_total(inv, coins) < 99000) {
+    return;
+}
+inv_del(inv, coins, 99000);
+if (~larriar_second_99 = true) {
+    inv_add(inv, skillcape_runecrafting_trimmed, 1);
+} else {
+    inv_add(inv, skillcape_runecrafting, 1);
+}
+inv_add(inv, skillcape_runecrafting_hood, 1);
+~chatnpc("<p,happy>Excellent! Wear that cape with pride my friend.");
+
+[proc,larriar_second_99]()(boolean)
+def_int $i = 1;
+def_int $count = enum_getoutputcount(stats);
+while ($i <= $count) {
+    def_stat $stat = enum(int, stat, stats, $i);
+    if ($stat ! runecraft & stat_base($stat) >= 99) {
+        return (true);
+    }
+    $i = calc($i + 1);
+}
+return (false);

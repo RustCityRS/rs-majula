@@ -65,6 +65,50 @@ if (distance(coord, loc_coord) > 2) {
 }
 @elem2_cog_use(2);
 
+// A pin that already holds a cog: "There's something on the shaft already." (youtu.be/kayhqnFOiUs 10:29,
+// 2011-08-22, a dialog box).
+[label,elem2_cog_occupied]
+if (%elemental_quest_2_air_state = 1) {
+    mes("You should stop the machine before you try that.");
+    return;
+}
+if (last_useitem = elem2_smallgear | last_useitem = elem2_medgear | last_useitem = elem2_biggear) {
+    ~mesbox("There's something on the shaft already.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oplocu,elem2_wind_cog_high_small] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_high_medium] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_high_large] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_low_small] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_low_medium] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_low_large] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_left_small] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_left_medium] @elem2_cog_occupied;
+[oplocu,elem2_wind_cog_left_large] @elem2_cog_occupied;
+
+[aplocu,elem2_wind_cog_low_small]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_occupied;
+
+[aplocu,elem2_wind_cog_low_medium]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_occupied;
+
+[aplocu,elem2_wind_cog_low_large]
+if (distance(coord, loc_coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@elem2_cog_occupied;
+
 // Taking a cog back off its pin.
 [label,elem2_cog_take](int $pin, int $size)
 if (%elemental_quest_2_air_state = 1) {
@@ -125,7 +169,7 @@ if (distance(coord, loc_coord) > 2) {
 [oploc1,elem2_wind_cog_left_medium] @elem2_cog_take(3, 2);
 [oploc1,elem2_wind_cog_left_large] @elem2_cog_take(3, 3);
 
-// The old lever for the fan.
+// The old lever for the fan. Its lines are dialog boxes (youtu.be/kayhqnFOiUs, 2011-08-22).
 [oploc1,elem2_air_lever]
 anim(human_elem2_lever_3way_right, 0);
 p_delay(2);
@@ -134,10 +178,10 @@ if (%elemental_quest_2_air_state = 1) {
     def_int $blew = %elemental_quest_2_air_fan_state;
     %elemental_quest_2_air_state = 0;
     %elemental_quest_2_air_fan_state = 0;
-    mes("The machine grinds to a standstill.");
     if ($blew = 1 & %elemental_quest_2_jig_pos = 3 & %elemental_quest_2_jig_state = 4) {
         %elemental_quest_2_jig_state = 5;
     }
+    ~mesbox("The machine grinds to a standstill.");
     return;
 }
 if (testbit(%elemental_workshop_bits, ^elemental_workshop_water_flowing) = ^false) {
@@ -147,17 +191,17 @@ if (testbit(%elemental_workshop_bits, ^elemental_workshop_water_flowing) = ^fals
 if (%elemental_quest_2_air_cogs = 0) {
     // No cogs: the fan stays still.
     %elemental_quest_2_air_state = 1;
-    mes("The machine starts rumbling.");
+    ~mesbox("The machine starts rumbling.");
     return;
 }
 if (%elemental_quest_2_air_cog1 = 1 & %elemental_quest_2_air_cog2 = 2 & %elemental_quest_2_air_cog3 = 3) {
     %elemental_quest_2_air_fan_state = 1;
     %elemental_quest_2_air_state = 1;
-    mes("The fan starts to blow.");
-    mes("The machine starts rumbling.");
+    ~mesbox("The fan starts to blow.");
+    ~mesbox("The machine starts rumbling.");
     return;
 }
 %elemental_quest_2_air_fan_state = 2;
 %elemental_quest_2_air_state = 1;
-mes("The fan is sucking, but it really needs to blow instead.");
-mes("The machine starts rumbling.");
+~mesbox("The fan is sucking, but it really needs to blow instead.");
+~mesbox("The machine starts rumbling.");

@@ -13,6 +13,7 @@ use rs_pack::types::NpcStat;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -96,19 +97,15 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let want = id(engine, "npc", name);
-    let (nid, x, y, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == want)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.y(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{name} is spawned"));
-    let (sx, sz) = beside(x, z, y);
-    engine.harness_telejump(client.pid, sx, y, sz);
+    world::meet(engine, client.pid, nid);
     for _ in 0..3 {
         engine.tick();
     }

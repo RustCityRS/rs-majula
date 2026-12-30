@@ -4,31 +4,29 @@
 // you to go with her. Do you want to go?" (Yes / No), then "You feel as if something is pulling at
 // your consciousness. Do you allow it to drag you away?" (Yes / No).
 // The multinpc's trigger is its own type's (as Pikkupstix, npc_6988).
-// No source found: the refusal line, the tile each Yes takes the player to, setting sum1_quest at the
-// first Yes, the talk with the quest already started, the chathead expression, and the spirit
-// realm teleport's animation and graphic.
 [opnpc1,sum1_ghost_summer_outside_wilderness_multi]
 if (%sum1_quest >= ^sum1_complete) {
-    // No source found: after the quest.
-    mes("Nothing interesting happens.");
+    // No source found: after the quest. No text is shown.
     return;
 }
 if (%sum1_quest = ^sum1_not_started) {
     // Cache 786 struct_651: The Restless Ghost, 19 Summoning, 26 Farming, 35 Prayer, 40 Construction.
     // The wiki says Farming may be boosted; the others are base levels.
     if (%prieststart < ^priest_complete | stat_base(animallore) < ^sum1_req_summoning | stat(farming) < ^sum1_req_farming | stat_base(prayer) < ^sum1_req_prayer | stat_base(construction) < ^sum1_req_construction) {
-        // No source found: what a player without the requirements sees.
-        mes("Nothing interesting happens.");
+        // No source found: what a player without the requirements sees. No text is shown.
         return;
     }
+    // STAND-IN: the chathead expression is unsourced, neutral is the plain one.
     ~chatnpc("<p,neutral>...with...");
     ~mesbox("It looks like she wants you to go with her. Do you want to go?");
     if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
         return;
     }
+    // STAND-IN: the moment the quest counts as started is unsourced, the first Yes accepts it.
     %sum1_quest = ^sum1_started;
     p_telejump(^sum1_real_village);
 }
+// STAND-IN: the talk with the quest already started is unsourced, it repeats the second prompt so the realm can be re-entered.
 ~sum1_enter_spirit_realm;
 
 // The second prompt; a player who started the quest and left may be asked again.
@@ -37,10 +35,11 @@ if (%sum1_quest = ^sum1_not_started) {
 if (~p_choice2("Yes.", 1, "No.", 2) = 2) {
     return;
 }
-// No source found: the teleport's animation and graphic.
+// STAND-IN: the teleport's animation and graphic are unsourced, a plain jump plays none.
 p_telejump(^sum1_spirit_village);
 // The real village lies in the Wilderness: leaving it queues wilderness_exit, which closes the one
 // overlay slot a tick later, so the spirit overlay goes up after it.
+// STAND-IN: the overlay's timing is unsourced, 2 ticks is the first that survives the exit queue.
 queue(sum1_open_spirit_overlay, 2, 0);
 
 [queue,sum1_open_spirit_overlay]

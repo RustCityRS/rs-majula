@@ -433,3 +433,38 @@ stat_advance(crafting, 14060);
 inv_add(inv, coins, 2000);
 session_log(^log_adventure, "Quest complete: Murder Mystery");
 ~send_quest_complete2(^questlist_murder, coins, 260, ^murder_questpoints, "You have completed the<br>Murder Mystery Quest!", "2,000 coins|1,406 Crafting XP");
+
+// The grounds' front gate at (2741,3555). Its four locs have no category or next_loc_stage in
+// the cache, and adding them would change 2011's loc configs, so general_use/gates.rs2 cannot
+// serve it: the pair is opened and shut here. The leaves swing to the outer posts (stand-in: no
+// 2011 source for the swing, sound or how long it stays open).
+[oploc1,murder_qip_metalgateclosedl] @murder_gate_open;
+[oploc1,murder_qip_metalgateclosedr] @murder_gate_open;
+[oploc1,murder_qip_metalgateopenl] @murder_gate_close;
+[oploc1,murder_qip_metalgateopenr] @murder_gate_close;
+
+[label,murder_gate_open]
+p_arrivedelay;
+if(loc_find(^murder_gate_left, murder_qip_metalgateclosedl) = false) {
+    return;
+}
+sound_synth(gate_open, 1, 0);
+loc_del(500);
+if(loc_find(^murder_gate_right, murder_qip_metalgateclosedr) = true) {
+    loc_del(500);
+}
+loc_add(^murder_gate_left, murder_qip_metalgateopenl, ^loc_west, wall_straight, 500);
+loc_add(^murder_gate_right, murder_qip_metalgateopenr, ^loc_east, wall_straight, 500);
+
+[label,murder_gate_close]
+p_arrivedelay;
+if(loc_find(^murder_gate_left, murder_qip_metalgateopenl) = false) {
+    return;
+}
+sound_synth(gate_close, 1, 0);
+loc_del(500);
+if(loc_find(^murder_gate_right, murder_qip_metalgateopenr) = true) {
+    loc_del(500);
+}
+loc_add(^murder_gate_left, murder_qip_metalgateclosedl, ^loc_north, wall_straight, 500);
+loc_add(^murder_gate_right, murder_qip_metalgateclosedr, ^loc_north, wall_straight, 500);
