@@ -207,8 +207,9 @@ fn veldaban_sends_the_player_to_the_cannoneer_again_until_he_falls() {
         engine.harness_telejump(client.pid, x, at.y(), z);
         settle(engine, &mut client, 3);
         talk_to(&mut client, veldaban);
-        let t = converse(engine, &mut client, &[], 100);
+        let t = converse(engine, &mut client, &["I'm ready."], 100);
         assert!(t.said("Get to it, soldier"), "{:?}", t.texts);
+        assert!(t.said("Are you ready"), "he asks first: {:?}", t.texts);
         let dwarf = nids(engine, "ra3_arquebusier_part1");
         assert_eq!(dwarf.len(), 1, "the chaos dwarf is at the tower");
         fight(engine, &mut client, dwarf[0], |e, c| {

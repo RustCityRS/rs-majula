@@ -14,7 +14,9 @@ switch_int (%ra3_quest) {
     case ^forgiveness_started : @forgiveness_ready;
     case ^forgiveness_at_tower :
         ~chatnpc("<p,angry>You said you'd deal with that chaos dwarf! Get to it, soldier.");
-        @forgiveness_to_tower;
+        // STAND-IN: how a player gets back to the tower has no source. The question and its lines
+        // are those of the first trip.
+        @forgiveness_ready;
     case ^forgiveness_cannoneer_dead : @forgiveness_slip_talk;
     case default : ~chatnpc("<p,neutral>Yes, what is it human?");
 }

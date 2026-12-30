@@ -18,6 +18,10 @@
 //! reason: the script, the line that writes or leads to the write, and why. The
 //! test also fails on a row that no longer applies, so the list only shrinks.
 //!
+//! The compiler reports one fault for each script and pointer. So each listed
+//! line it reports is taken out of the copy and the scripts are compiled again,
+//! until no more are: a row excuses its one line, not the rest of its script.
+//!
 //! Not seen:
 //! - what a value holds: access kept in a variable (`$access = p_finduid(uid)`)
 //!   is not understood and is reported, though it is right;
@@ -276,13 +280,17 @@ fn mark(source: &str, path: &PathBuf, protected: &Protected) -> (String, usize) 
     (marked, count)
 }
 
-/// The warnings about a player, as the script and the line of the file they are at.
-fn reported(
-    messages: &[String],
-    copy: &Path,
-    scripts: &Path,
-) -> BTreeMap<(String, String), String> {
-    let mut out = BTreeMap::new();
+/// A warning about a player: the script and the line's text, and where that line is.
+struct Fault {
+    key: (String, String),
+    file: PathBuf,
+    line: usize,
+    pointer: String,
+}
+
+/// The compiler's warnings about a player.
+fn reported(messages: &[String], copy: &Path, scripts: &Path) -> Vec<Fault> {
+    let mut out = Vec::new();
     for message in messages {
         let mut lines = message.lines();
         let Some(pointer) = lines
@@ -315,9 +323,26 @@ fn reported(
             .and_then(|line| line.split_inclusive(']').next())
             .expect(place);
         let key = (header.to_string(), above[line - 1].trim().to_string());
-        out.insert(key, format!("{}:{line} ({pointer})", file.display()));
+        out.push(Fault {
+            key,
+            file: file.to_path_buf(),
+            line,
+            pointer: pointer.to_string(),
+        });
     }
     out
+}
+
+/// Empties line `line` of `file`; a script's header on it stays.
+fn take_out(file: &Path, line: usize) {
+    let source = fs::read_to_string(file).unwrap();
+    let mut lines: Vec<&str> = source.split('\n').collect();
+    let header = lines[line - 1]
+        .starts_with('[')
+        .then(|| lines[line - 1].split_inclusive(']').next())
+        .flatten();
+    lines[line - 1] = header.unwrap_or("");
+    fs::write(file, lines.join("\n")).unwrap();
 }
 
 #[test]
@@ -354,16 +379,6 @@ fn every_write_of_a_player_s_variable_has_its_access() {
     }
     assert!(marks > 3000, "only {marks} writes marked");
 
-    let messages = Arc::new(Mutex::new(Vec::new()));
-    let subscriber = tracing_subscriber::registry().with(Messages(messages.clone()));
-    with_default(subscriber, || {
-        runec::compile_memory(&copy.0, Some(&content.join("pack")), false)
-            .expect("the marked copy compiles")
-    });
-    let found = reported(&messages.lock().unwrap(), &copy.0, &scripts);
-    // The checker is heard at all: these rows stay (see the list).
-    assert!(!found.is_empty(), "the compiler reported nothing");
-
     let known = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(KNOWN)).unwrap();
     let mut listed = BTreeSet::new();
     for row in known
@@ -376,11 +391,49 @@ fn every_write_of_a_player_s_variable_has_its_access() {
         assert!(!reason.is_empty(), "{KNOWN}: {script} has no reason");
         listed.insert((script.to_string(), line.to_string()));
     }
-    let new: Vec<String> = found
-        .iter()
-        .filter(|(key, _)| !listed.contains(*key))
-        .map(|((script, line), at)| format!("{script} {at}\n    {line}"))
-        .collect();
+
+    // The one line each row excuses, and the faults no row does.
+    let mut excused: BTreeMap<(String, String), (PathBuf, usize)> = BTreeMap::new();
+    let mut new = BTreeSet::new();
+    loop {
+        let messages = Arc::new(Mutex::new(Vec::new()));
+        let subscriber = tracing_subscriber::registry().with(Messages(messages.clone()));
+        with_default(subscriber, || {
+            runec::compile_memory(&copy.0, Some(&content.join("pack")), false)
+                .expect("the marked copy compiles")
+        });
+        let found = reported(&messages.lock().unwrap(), &copy.0, &scripts);
+        // The checker is heard at all: the listed rows stay (see the list).
+        assert!(
+            !found.is_empty() || !excused.is_empty(),
+            "the compiler reported nothing"
+        );
+        let mut out = BTreeSet::new();
+        for fault in found {
+            let at = (fault.file, fault.line);
+            let row = listed.contains(&fault.key)
+                && *excused.entry(fault.key.clone()).or_insert(at.clone()) == at;
+            if row {
+                out.insert(at);
+            } else {
+                let ((script, line), pointer) = (fault.key, fault.pointer);
+                let (file, number) = (at.0.display(), at.1);
+                new.insert(format!("{script} {file}:{number} ({pointer})\n    {line}"));
+            }
+        }
+        // An empty line is not reported, so this ends.
+        let mut taken = false;
+        for (file, line) in out {
+            let file = copy.0.join(file);
+            let before = fs::read_to_string(&file).unwrap();
+            take_out(&file, line);
+            taken |= fs::read_to_string(&file).unwrap() != before;
+        }
+        if !taken {
+            break;
+        }
+    }
+    let new: Vec<String> = new.into_iter().collect();
     assert!(
         new.is_empty(),
         "{} places write a player's protected variable, or use a protected command, without \
@@ -391,7 +444,7 @@ fn every_write_of_a_player_s_variable_has_its_access() {
     );
     let fixed: Vec<_> = listed
         .iter()
-        .filter(|key| !found.contains_key(*key))
+        .filter(|key| !excused.contains_key(*key))
         .collect();
     assert!(
         fixed.is_empty(),

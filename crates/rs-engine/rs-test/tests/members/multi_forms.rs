@@ -247,13 +247,6 @@ fn only_the_general_who_fights_stands_in_the_arena() {
     });
 }
 
-fn strong(engine: &mut Engine, client: &mut HarnessClient) {
-    for stat in ["attack", "strength", "defence"] {
-        client.client_cheat(&format!("setstat {stat} 99"));
-        settle(engine, client, 2);
-    }
-}
-
 /// Fights the npc, a hit from beaten, until the bits `mask` of the varp are `want`.
 fn beat(
     engine: &mut Engine,
@@ -292,7 +285,6 @@ fn gadderanks_falls_and_lies_wounded() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "multi_gadder");
-        strong(engine, &mut client);
         // The station (260) stands: his talk ends in the fight.
         set(engine, &client, "myreque2_multivar", 260);
         set(engine, &client, "myreque_2_main_var", 1 << 23);
@@ -322,7 +314,6 @@ fn the_brewing_control_stops_when_the_evil_spirit_falls() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "multi_spirit");
-        strong(engine, &mut client);
         // The wrench is blessed (11).
         set(engine, &client, "rum_deal_quest", 11);
         let wrench = engine.cache.objs.get_by_debugname("deal_wrench_blessed");
@@ -351,7 +342,6 @@ fn the_high_priest_is_back_once_the_possessed_priest_falls() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "multi_priest");
-        strong(engine, &mut client);
         // The ceremony (19), at the east chamber's door.
         set(engine, &client, "main_ics_var", 19);
         set(engine, &client, "ics_little_multi", PRIEST_HIDDEN);

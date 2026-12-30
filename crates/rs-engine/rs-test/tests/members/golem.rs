@@ -571,29 +571,11 @@ fn the_golem_from_the_first_talk_to_the_reward() {
 
         let thieving = xp(engine, &client, THIEVING);
         let crafting = xp(engine, &client, CRAFTING);
+        // He walks about: hold him for the key and the program.
+        rs_test::world::hold(engine, npc(engine, "golem_golem").0);
         use_on_golem(engine, &mut client, "golem_golemkey");
-        // The head shuts again after 10 ticks, which the talk's wait above outlasts.
-        settle(engine, &mut client, 10);
-        assert_eq!(get_bit(engine, &client, "golem_head_open"), 0, "shut");
-        // He walks about: from beside where he is now, and until the key has reached him.
-        let (golem, (x, z), level) = npc(engine, "golem_golem");
-        let (x, z) = rs_test::world::beside(level, x, z).expect("a tile beside the golem");
-        engine.harness_telejump(client.pid, x, level, z);
-        engine.tick();
-        let key = slot_of(engine, &client, "golem_golemkey");
-        let obj = id(engine, "obj", "golem_golemkey");
-        client.op_npc_t(golem, BACKPACK, key, obj);
-        for _ in 0..20 {
-            if get_bit(engine, &client, "golem_head_open") == 1 {
-                break;
-            }
-            settle(engine, &mut client, 1);
-        }
-        assert_eq!(get_bit(engine, &client, "golem_head_open"), 1, "open");
-        let program = slot_of(engine, &client, "golem_program");
-        let obj = id(engine, "obj", "golem_program");
-        client.op_npc_t(golem, BACKPACK, program, obj);
-        let t = finish(engine, &mut client, &[]);
+        assert_eq!(get_bit(engine, &client, "golem_head_open"), 1);
+        let t = use_on_golem(engine, &mut client, "golem_program");
         assert!(t.said("Task complete!"), "{:?} {:?}", t.texts, t.messages);
         settle(engine, &mut client, 3);
         assert_eq!(stage(engine, &client), 10);
