@@ -1044,6 +1044,7 @@ fn the_fights_and_the_debrief() {
         let (mut client, from) = into_memory(engine, "vkq1_fights", 60);
         engine.harness_player_mut(client.pid).unwrap().stats.levels[STRENGTH] = 99;
         engine.harness_player_mut(client.pid).unwrap().stats.levels[ATTACK] = 99;
+        world::ready_to_fight(&mut client);
         kill(engine, &mut client, "vkq1_pest_torcher_korasis", 65);
         settle(engine, &mut client, 10);
         let ladder = engine.cache.locs.get_by_debugname("vkq1_combat_ship_ladder").unwrap().id;
