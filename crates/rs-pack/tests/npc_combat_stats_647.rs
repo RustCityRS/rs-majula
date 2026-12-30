@@ -35,6 +35,8 @@
 //!   a player of more than twice its level alone, as on the wiki's Aggressiveness (revid 518180).
 //!   What that page has attacking any player has `aggressive_melee`. `huntrange` is the npc's size,
 //!   at most 4, as on most npcs that had the mode before.
+//!   Hill Giants in the Edgeville resource dungeon and Ice trolls in the Chaos Tunnels do not
+//!   attack first on the wiki, but do here: that needs a hunt that knows the place.
 //! - Defence bonuses have no source for these and stay 0.
 //!
 //! ```text

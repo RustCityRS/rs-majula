@@ -752,19 +752,7 @@ check_notcombat_self=%npc_lastcombat
 find_newmode=queue20
 
 // 81
-// cowardly, but not to a player in a place where the monster is peaceful (npc/scripts/peaceful_places.rs2).
-// An npc's hunt goes back to its config's whenever it loses its target, so the place has to be the
-// hunt's own condition: npc_sethuntmode does not last.
-[cowardly_but_peaceful_place]
-type=player
-check_vis=lineofsight
-check_nottoostrong=outside_wilderness
-check_notcombat=%lastcombat
-check_notcombat_self=%npc_lastcombat
-check_notbusy=off
-extracheck_var=%peaceful_place,=0
-find_keephunting=off
-find_newmode=opplayer2
+[hunt_81]
 
 // 82
 [hunt_82]

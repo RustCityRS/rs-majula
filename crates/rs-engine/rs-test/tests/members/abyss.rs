@@ -305,7 +305,8 @@ fn a_leech_pays_half_experience_in_the_abyss_and_leaves_ashes() {
                 .npcs
                 .iter()
                 .flatten()
-                .filter(|n| n.npc.uid.id() == id && n.npc.uid.nid() == nid)
+                // A dead leech keeps its slot until it is back: one kill is what counts here.
+                .filter(|n| n.npc.uid.id() == id && n.npc.uid.nid() == nid && n.npc.active)
                 .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
                 .next()
         };
