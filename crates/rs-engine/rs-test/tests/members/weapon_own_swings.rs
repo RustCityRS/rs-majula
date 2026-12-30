@@ -346,3 +346,55 @@ fn the_staff_of_light_casts_and_autocasts_as_a_staff() {
         }
     });
 }
+
+#[test]
+fn the_zamorakian_spear_lunges_and_swipes_the_right_way_round() {
+    fights(
+        "godwars_zamorak_spear",
+        None,
+        &[
+            (1, "seq_12006"),
+            (2, "seq_12005"),
+            (3, "seq_12009"),
+            (4, "seq_12006"),
+        ],
+        "seq_12008",
+    );
+}
+
+#[test]
+fn a_chinchompa_blocks_with_its_own() {
+    fights(
+        "chinchompa_captured",
+        None,
+        &[(1, "human_chinchompa_attack")],
+        "seq_5163",
+    );
+}
+
+#[test]
+fn the_clan_vexillum_fights_with_its_own() {
+    fights(
+        "clan_flag",
+        None,
+        &[(1, "seq_8170"), (2, "seq_8170"), (3, "seq_8170")],
+        "seq_8177",
+    );
+}
+
+#[test]
+fn a_sling_blocks_with_its_own() {
+    fights("sling", None, &[(1, "seq_14867")], "seq_14866");
+}
+
+// Its ranged and magic styles are not built (it takes the unarmed buttons): all
+// three buttons must still attack, now with its own seq.
+#[test]
+fn a_salamander_attacks_with_all_three_buttons() {
+    fights(
+        "orange_salamander",
+        None,
+        &[(1, "seq_5247"), (2, "seq_5247"), (3, "seq_5247")],
+        "seq_1871",
+    );
+}
