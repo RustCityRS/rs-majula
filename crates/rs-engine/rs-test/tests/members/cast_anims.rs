@@ -49,14 +49,14 @@ fn caster(
     let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
     let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
     let obj = |engine: &Engine, name: &str| engine.cache.objs.get_by_debugname(name).unwrap().id;
-    let runes: Vec<u16> = runes.iter().map(|r| obj(engine, r)).collect();
+    let runes: Vec<TypeId> = runes.iter().map(|r| obj(engine, r)).collect();
     let staff = staff.map(|s| obj(engine, s));
     let player = engine.harness_player_mut(client.pid).unwrap();
     player.stats.base_levels[MAGIC] = 99;
     player.stats.levels[MAGIC] = 99;
     for (slot, rune) in runes.into_iter().enumerate() {
         let backpack = player.invs.get_mut(&inv).expect("backpack");
-        backpack.set(slot as u16, TypeId::new(rune), 100);
+        backpack.set(slot as u16, rune, 100);
     }
     if let Some(staff) = staff {
         player.invs.get_mut(&worn).expect("worn").set(3, staff, 1);
