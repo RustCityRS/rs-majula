@@ -18,8 +18,7 @@ npc_walk(npc_coord);
 npc_setmode(none);
 npc_arrivedelay; // arrivedelay for up to two ticks (current osrs too) https://youtu.be/Vsnkdq8OOMg?t=209
 ~.sound_area(monkey_death, 0, npc_coord, 12);
-npc_anim(npc_param(death_anim), 0);
-npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
+~npc_death_fall;
 npc_del;
 
 obj_addall(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);

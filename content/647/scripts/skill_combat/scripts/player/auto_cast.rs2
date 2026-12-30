@@ -13,7 +13,8 @@
 // (script 1120, autocast_highlight_spell) frames that component.
 
 // enum_729's keys for the standard spells 647 can cast (magic:com_56, 18, has
-// no spell in the content yet; the surges, 23-26, and magic:sb49, 71, neither).
+// no spell in the content yet; the surges, 23-26, neither). Wind Rush, magic:sb49, is 71.
+[if_button,magic:sb49] @magic_autocast(71, ^wind_rush);
 [if_button,magic:sb0] @magic_autocast(1, ^wind_strike);
 [if_button,magic:sb2] @magic_autocast(2, ^water_strike);
 [if_button,magic:sb4] @magic_autocast(3, ^earth_strike);
@@ -40,6 +41,7 @@
 [proc,autocast_spell_constant](int $key)(int)
 switch_int ($key) {
     case 1 : return(^wind_strike);
+    case 71 : return(^wind_rush);
     case 2 : return(^water_strike);
     case 3 : return(^earth_strike);
     case 4 : return(^fire_strike);
@@ -88,7 +90,7 @@ if (~check_spell_requirements(~get_spell_data($spell)) = false) {
 // G (YouTube mnW-_66CABo, 2011-05-20) @252: this line as Wind Rush is picked, and The Blood Pact's
 // Task 3529 "Prepare to Cast" with it.
 mes("Autocast spell selected.");
-if ($spell = ^wind_strike & %lumbcat_quest >= ^bloodpact_started & %lumbcat_quest < ^bloodpact_complete & %task_tut4_prepare_wind_rush = 0) {
+if ($spell = ^wind_rush & %lumbcat_quest >= ^bloodpact_started & %lumbcat_quest < ^bloodpact_complete & %task_tut4_prepare_wind_rush = 0) {
     ~bloodpact_task(3529);
 }
 

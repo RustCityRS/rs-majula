@@ -1,7 +1,8 @@
 // In Aid of the Myreque: the blood tithe station, Gadderanks, the band and Ivan.
 // Lines: 2016 wikia transcript (oldid=16604548), sections Gadderanks, Wiskit, Vampyre Juvinate, The fight,
 // Talking to Gadderanks, After the fight, Radigad, Polmafi, Ivan, The journey, At the temple.
-// Stage numbers, the fight trigger and the reduced escort are this port's own (PR For-Tyler list).
+// STAND-IN: the fight trigger is unrecorded; finishing Gadderanks' talk starts it.
+// STAND-IN: the npcs' despawn time is unrecorded; 500 ticks leaves time to finish.
 
 [opnpc1,burgh_gadderanks]
 @myreque2_gadderanks;
@@ -135,7 +136,8 @@ if (%myreque_2_quest >= ^myreque2_ivan_at_temple) {
     ~chatnpc("<p,happy>Hey there...it's good of you to do all this work for Veliaf. I've heard him say one or two good things about you! Keep up the good work");
 }
 
-// Ivan: ready once the band is told, then the temple (escort reduced to the ambush and the walk).
+// STAND-IN: the escort through the swamp is not built; Ivan is told to set off and is met again at the temple
+// ambush spot.
 [opnpc1,ivan]
 if (%myreque_2_quest = ^myreque2_told_band) {
     ~chatplayer("<p,neutral>Veliaf has asked me to take you to the temple.");
@@ -158,7 +160,6 @@ if (last_useitem = burgh_key) {
     if (%myreque_2_quest < ^myreque2_library_opened) {
         %myreque_2_quest = ^myreque2_library_opened;
     }
-    ~mesbox("You unlock the library trapdoor.");
 } else {
     ~displaymessage(^dm_default);
 }
@@ -181,7 +182,6 @@ if (last_useitem = hammer & inv_total(inv, burgh_book_sevenwarriors) > 0 & %myre
     if (%myreque_2_quest < ^myreque2_tomb_found) {
         %myreque_2_quest = ^myreque2_tomb_found;
     }
-    ~mesbox("You prise the boards from the door.");
 } else {
     ~displaymessage(^dm_default);
 }
@@ -190,7 +190,6 @@ if (last_useitem = hammer & inv_total(inv, burgh_book_sevenwarriors) > 0 & %myre
 if (last_useitem = softclay & inv_total(inv, burgh_rod_clay) = 0) {
     inv_del(inv, softclay, 1);
     inv_add(inv, burgh_rod_clay, 1);
-    ~mesbox("You press the soft clay against the carving.");
 } else {
     ~displaymessage(^dm_default);
 }

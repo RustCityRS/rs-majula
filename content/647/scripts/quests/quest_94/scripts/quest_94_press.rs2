@@ -167,7 +167,12 @@ if (testbit(%elemental_workshop_bits, ^elemental_workshop_water_flowing) = ^fals
 // A hot bar on the cart at the press (jig_pos 1, jig_state 2) is flattened.
 if (%elemental_quest_2_jig_pos = 1 & %elemental_quest_2_jig_state = 2) {
     %elemental_quest_2_jig_state = 3;
-    mes("You pull the lever and the press responds. The hardy comes down, hitting the elemental bar. The bar has been flattened.");
+    ~mesbox("You pull the lever and the press responds. The hardy comes down, hitting the elemental bar. The bar has been flattened.");
+    return;
+}
+if (%elemental_quest_2_jig_pos ! 1) {
+    // youtu.be/kayhqnFOiUs 8:01 (2011-08-22), a dialog box.
+    ~mesbox("You pull the lever but nothing happens. Maybe the jig needs to be under the press first.");
     return;
 }
 mes("You pull the lever and the press responds.");

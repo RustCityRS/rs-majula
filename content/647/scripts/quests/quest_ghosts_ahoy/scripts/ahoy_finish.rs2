@@ -108,7 +108,7 @@ if (%ahoy_questvar ! ^ahoy_commanded) {
 %ahoy_questvar = ^ahoy_complete;
 stat_advance(prayer, 24000);
 session_log(^log_adventure, "Quest complete: Ghosts Ahoy");
-~send_quest_complete2(^questlist_ghosts_ahoy, ectophial, 250, ^ahoy_questpoints, "You have completed the 'Ghosts Ahoy' Quest!", "2,400 Prayer XP|Ectophial|Free passage into Port Phasmatys");
+~send_quest_complete2(^questlist_ghosts_ahoy, ectophial, 250, ^ahoy_questpoints, "You have completed Ghosts Ahoy!", "2 Quest Points|Ectophial|2400 Prayer XP");
 
 // ---- Necrovarus ----
 [label,ahoy_last_command]

@@ -1338,6 +1338,8 @@ scope=perm
 
 // 276
 [follower_uid]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 type=npc_uid
 scope=temp
 
@@ -2094,6 +2096,8 @@ scope=perm
 
 // 448
 [follower_obj]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 // Server key: the pouch of the familiar out (289 types its follower_obj the same).
@@ -4696,6 +4700,8 @@ scope=perm
 
 // 1174
 [lore_npc_head]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 // Server key: the familiar whose head Follower Details shows.
@@ -4703,11 +4709,15 @@ type=npc
 
 // 1175
 [lore_npc_stats]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 
 // 1176
 [lore_timer_var]
+// A familiar's death clears this while its owner may have a window open (lore_combat.rs2).
+protect=no
 scope=perm
 transmit=yes
 
@@ -7836,7 +7846,10 @@ transmit=yes
 transmit=yes
 
 // 2090
-[varplayer_2090]
+[slayer_master]
+// Who set the slayer task: 0 Turael, 1 Mazchna, 2 Vannaka, 3 Chaeldar. Server-side.
+scope=perm
+protect=no
 
 // 2091
 [varplayer_2091]
@@ -8074,6 +8087,7 @@ protect=no
 [ahoy_flag_target]
 // Ghosts Ahoy: the three flag colours the mast showed, as a mask of the six dyes (our own, no source).
 type=int
+scope=perm
 
 // 2149
 [clan_flag_varp]
@@ -8188,6 +8202,7 @@ scope=perm
 [ahoy_flag_dyed]
 // Ghosts Ahoy: the colours dyed onto the silk so far, same mask (our own, no source).
 type=int
+scope=perm
 
 // 2172
 [varplayer_2172]

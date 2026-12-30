@@ -13,6 +13,7 @@ use rs_pack::types::NpcStat;
 use rs_test::life;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -96,19 +97,15 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let want = id(engine, "npc", name);
-    let (nid, x, y, z) = engine
+    let nid = engine
         .npc_list
         .npcs
         .iter()
         .flatten()
         .find(|n| n.npc.uid.id() == want)
-        .map(|n| {
-            let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.y(), c.z())
-        })
+        .map(|n| n.npc.uid.nid())
         .unwrap_or_else(|| panic!("{name} is spawned"));
-    let (sx, sz) = beside(x, z, y);
-    engine.harness_telejump(client.pid, sx, y, sz);
+    world::meet(engine, client.pid, nid);
     for _ in 0..3 {
         engine.tick();
     }
@@ -242,7 +239,10 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
             engine.script_errors.take()
         );
         if tick % 20 == 0 {
-            client.send(rs_protocol::network::game::client_prot::ClientProt::NoTimeout, &[]);
+            client.send(
+                rs_protocol::network::game::client_prot::ClientProt::NoTimeout,
+                &[],
+            );
             let player = engine.harness_player_mut(client.pid).unwrap();
             life::set(player, 99 * life::SCALE);
         }
@@ -252,7 +252,10 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
         }
         match npc_nid(engine, name) {
             Some(nid) => {
-                log.push_str(&format!("(hp {})", engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]));
+                log.push_str(&format!(
+                    "(hp {})",
+                    engine.get_npc(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize]
+                ));
                 if !seen {
                     seen = true;
                     if name == "general_khazard" {
@@ -260,7 +263,8 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) -> String {
                         let (sx, sz) = beside(c.x(), c.z(), c.y());
                         engine.harness_telejump(client.pid, sx, c.y(), sz);
                     }
-                    engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+                    engine.get_npc_mut(nid).unwrap().npc.stats.levels
+                        [NpcStat::Hitpoints as usize] = 1;
                 }
                 if tick % 15 == 0 {
                     client.op_npc(2, nid);
@@ -285,7 +289,9 @@ fn fight_arena_fights() {
     runner::on_loaded_engine(|engine| {
         let _ = engine.script_errors.take();
         engine.harness_reset();
-        let mut client = engine.harness_login_returning("fightarenab").expect("login");
+        let mut client = engine
+            .harness_login_returning("fightarenab")
+            .expect("login");
         for _ in 0..10 {
             engine.tick();
         }
@@ -306,21 +312,45 @@ fn fight_arena_fights() {
         // Sent to the cells (9): Justin frees the scorpion.
         set_stage(engine, &client, 9);
         let t = talk(engine, &mut client, "justin_servil", &[]);
-        assert!(t.said("Don't worry, I'll get us out of here."), "{:?}", t.texts);
-        assert!(npc_nid(engine, "arena_scorpion").is_some(), "the scorpion is loosed");
+        assert!(
+            t.said("Don't worry, I'll get us out of here."),
+            "{:?}",
+            t.texts
+        );
+        assert!(
+            npc_nid(engine, "arena_scorpion").is_some(),
+            "the scorpion is loosed"
+        );
         kill(engine, &mut client, "arena_scorpion");
         assert_eq!(stage(engine, &client), 10, "defeated the scorpion");
 
         // Then Bouncer.
         let t = talk(engine, &mut client, "justin_servil", &[]);
-        assert!(t.said("Come on, we only have to fight a creature called bouncer now."), "{:?}", t.texts);
-        assert!(npc_nid(engine, "arena_bouncer").is_some(), "Bouncer is loosed");
+        assert!(
+            t.said("Come on, we only have to fight a creature called bouncer now."),
+            "{:?}",
+            t.texts
+        );
+        assert!(
+            npc_nid(engine, "arena_bouncer").is_some(),
+            "Bouncer is loosed"
+        );
         kill(engine, &mut client, "arena_bouncer");
         assert_eq!(stage(engine, &client), 11, "defeated Bouncer");
-        assert!(npc_nid(engine, "general_khazard").is_some(), "the General steps in");
+        assert!(
+            npc_nid(engine, "general_khazard").is_some(),
+            "the General steps in"
+        );
         // arena_general_state (bits 6 and 7): 1 would show a second General on his tile.
         let v = id(engine, "varp", "arena_var2");
-        let shown = engine.harness_player(client.pid).unwrap().vars.get(v.g2()).as_int() >> 6 & 3;
+        let shown = engine
+            .harness_player(client.pid)
+            .unwrap()
+            .vars
+            .get(v.g2())
+            .as_int()
+            >> 6
+            & 3;
         assert_eq!(shown, 0, "one General");
 
         // The General frees the Servils (12) and is fought.
@@ -338,12 +368,25 @@ fn fight_arena_fights() {
 
         // Lady Servil's reward.
         let t = talk(engine, &mut client, "lady_servil", &[]);
-        assert!(t.said("Please take these coins as a sign of my gratitude."), "{:?}", t.texts);
+        assert!(
+            t.said("Please take these coins as a sign of my gratitude."),
+            "{:?}",
+            t.texts
+        );
         for _ in 0..10 {
             engine.tick();
         }
         assert_eq!(stage(engine, &client), 15, "complete");
-        assert_eq!(engine.harness_player(client.pid).unwrap().vars.get(qp.g2()).as_int() - qp0, 2);
+        assert_eq!(
+            engine
+                .harness_player(client.pid)
+                .unwrap()
+                .vars
+                .get(qp.g2())
+                .as_int()
+                - qp0,
+            2
+        );
         assert_eq!(engine.script_errors.take().len(), 0);
     });
 }

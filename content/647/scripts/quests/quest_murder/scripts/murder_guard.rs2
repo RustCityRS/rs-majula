@@ -1,4 +1,9 @@
-[opnpc1,murderguard]
+// The grounds' guard is spawned as `murderguard`, the two in the house as
+// kr_murderguard_house_multi (the engine runs the spawned type).
+[opnpc1,murderguard] @murderguard_talk;
+[opnpc1,kr_murderguard_house_multi] @murderguard_talk;
+
+[label,murderguard_talk]
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatplayer("<p,neutral>What's going on here?");

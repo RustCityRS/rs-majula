@@ -7,6 +7,22 @@
 // - https://youtu.be/aJDlEmyPpk8?t=140
 // - https://youtu.be/QCUMECkwUb0?t=103
 
+// The active npc's death anim, and the wait until it has to go.
+[proc,npc_death_fall]
+npc_anim(npc_param(death_anim), 0);
+npc_delay(calc(~npc_death_ticks - 1));
+
+// How long the active npc lies there (npc_death.enum), in ticks from the start of its death anim.
+[proc,npc_death_ticks]()(int)
+if (npc_param(death_ticks) > 0) {
+    return(npc_param(death_ticks));
+}
+def_seq $anim = npc_param(death_anim);
+if ($anim = null) {
+    return(2);
+}
+return(enum(seq, int, npc_death_ticks, $anim));
+
 [proc,npc_death]
 // npc_walk(npc_coord) is unnecessary due to npc_setmode(none).
 // But they do it in this screenshot so might be good to do it here just incase: https://i.imgur.com/AfQ1MfF.png
@@ -19,8 +35,7 @@ if (finduid(%npc_aggressive_player) = true) {
     }
     %lastcombat = null; // allows other npcs to hunt you immediately
 }
-npc_anim(npc_param(death_anim), 0);
-npc_delay(1); // osrs has an extra tick of delay here. I think this delay can vary from npc to npc
+~npc_death_fall;
 
 if (npc_findhero = ^true) {
     ~task_lumbridge_npc_killed;

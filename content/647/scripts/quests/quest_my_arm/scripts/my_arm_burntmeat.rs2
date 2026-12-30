@@ -108,7 +108,6 @@ if (~p_choice2("I am a navigational genius; I'll be fine.", 1, "This place is a 
 ~chatnpc("<p,happy>Oh yup, Burntmeat cooked you SPECIAL reward.");
 inv_add(inv, burnt_meat, inv_freespace(inv));
 ~my_arm_set(^my_arm_burnt_meat);
-~mesbox("Burntmeat gives you a full inventory of burnt meat.");
 ~chatnpc("<p,happy>LOTS of burnt meat!");
 ~chatplayer("<p,neutral>...");
 ~chatnpc("<p,happy>See, Burntmeat promised you a reward! Anyway, it been nice to see you again, <displayname>. Enjoy your meal.");
@@ -153,7 +152,6 @@ if (~p_choice2("What do you want now?", 1, "You're disgusting! I'm not helping y
 ~chatnpc("<p,happy>Well, I was cooking dis adventurer...");
 ~mesbox("Adventurer: You like my armour? If you let me go, I'll let you keep it!");
 ~chatnpc("<p,neutral>Nah, silly red metal just hurt troll teeth.");
-~mesbox("Burntmeat finds goutweed underneath dragon platelegs.");
 ~chatnpc("<p,quiz>Huh? What dis? You got goutweed here!");
 ~mesbox("Adventurer: You can have that too! Just let me go!");
 ~chatnpc("<p,angry>Only place find goutweed is my storeroom. You bin stealing?");

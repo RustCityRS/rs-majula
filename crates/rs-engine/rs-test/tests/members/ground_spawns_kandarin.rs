@@ -160,7 +160,7 @@ fn reach_each(engine: &mut Engine, squares: &[(u16, u16, usize)], telegrab: &[(u
 /// antipoison (2011 wiki, Super antipoison, rev 556275), which replaces 289's plain one, and items
 /// on Void-634's tiles where cache 786 rebuilt the place: the Fishing Guild's lobster pot, West
 /// Ardougne's knife and East Ardougne's iron mace.
-const KANDARIN: [(&str, u32, u16, u8, u16); 27] = [
+const KANDARIN: [(&str, u32, u16, u8, u16); 30] = [
     ("red_spiders_eggs", 1, 2336, 0, 3316),
     ("swamp_toad", 1, 2382, 0, 3411),
     ("swamp_toad", 1, 2407, 0, 3516),
@@ -187,6 +187,10 @@ const KANDARIN: [(&str, u32, u16, u8, u16); 27] = [
     ("knife", 1, 2700, 0, 3407),
     ("knife", 1, 2704, 0, 3475),
     ("rope", 1, 2785, 0, 3279),
+    // Sea Slug's, on the Fishing Platform (rs-majula-spec 647/quests/sea_slug.toml; 289's tiles).
+    ("broken_glass", 1, 2765, 0, 3278),
+    ("broken_glass", 1, 2765, 0, 3289),
+    ("damp_sticks", 1, 2784, 0, 3289),
     ("firerune", 2, 2768, 1, 3500),
 ];
 
@@ -221,7 +225,7 @@ const KANDARIN_SQUARES: [(u16, u16, usize); 29] = [
     (42, 53, 1),
     (42, 54, 1),
     (42, 55, 2),
-    (43, 51, 3),
+    (43, 51, 6),
     (43, 54, 1),
 ];
 

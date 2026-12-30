@@ -113,14 +113,25 @@ if (npc_find(npc_coord, hauntedmine_boss_ghost, 16, 0) = true) {
     return;
 }
 if (%hauntedmine ! ^hauntedmine_boss_dead) {
-    npc_add(npc_coord, hauntedmine_boss_ghost, 500);
+    // Not on the key's crate, where no blow reaches him. STAND-IN: 289 has him appear at 0_43_69_36_42 and
+    // drift off to 0_43_69_28_44; until that scene is built he comes up beside the player.
+    npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), hauntedmine_boss_ghost, 500);
     return;
 }
 inv_add(inv, hauntedmine_reward_key, 1);
 mes("You take the key. It doesn't resist anymore.");
 
+// As 289's: the line in a box, the quest step, and the ghost's own death. YGoGqlfEvvs (2010-07-10,
+// 1:28-1:30): the box opens at the last hit and the ghost sinks away.
 [ai_queue3,hauntedmine_boss_ghost]
+if (finduid(%npc_attacking_uid) = true) {
+    if_close;
+    queue(hauntedmine_boss_death, 0, 0);
+}
+gosub(npc_death);
+
+[queue,hauntedmine_boss_death]
 if (%hauntedmine = ^hauntedmine_started) {
     %hauntedmine = ^hauntedmine_boss_dead;
 }
-mes("As you make the killing strike, the machinery within the room falls silent.");
+~mesbox("As you make the killing strike, the machinery within the room falls silent.");

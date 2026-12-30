@@ -13,6 +13,7 @@ if (%soulbane_fear_enemydoor = 0) {
 
 [proc,soulbane_enter_fear]
 %soulbane_curroom = ^souls_bane_room_fear;
+~music_unlock_play(music_Fear_And_Loathing);
 if (%soulbane_fear_enemydoor = 0) {
     %soulbane_fear_enemydoor = add(random(6), 1);
 }
@@ -33,12 +34,29 @@ if (%soulbane_fear_monspres = 1) {
     %soulbane_fear_monspres = 0;
 }
 if ($hole ! %soulbane_fear_enemydoor) {
+    // STAND-IN: overhead or chatbox is unsourced, shown as a game message.
+    mes(~soulbane_fear_phrase(random(10)));
     return;
 }
 npc_add(coord, soulbane_fear_reaper, 500);
 %soulbane_fear_monspres = 1;
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
+
+// The ten things said from a dark hole with no reaper (wiki 4290709).
+[proc,soulbane_fear_phrase](int $n)(string)
+switch_int ($n) {
+    case 0 : return("Help me!");
+    case 1 : return("Is anybody there?");
+    case 2 : return("Ahhhhh");
+    case 3 : return("What on RuneScape?");
+    case 4 : return("Oh No!");
+    case 5 : return("Who's that?");
+    case 6 : return("Who's there?");
+    case 7 : return("What's going on?");
+    case 8 : return("Hello?");
+}
+return("I can't see!");
 
 [oploc1,soul_bane_fwall_void]
 ~soulbane_fear_hole(1);
@@ -80,12 +98,15 @@ if (%soulbane_fear_killedtally >= 5) {
 
 [oploc1,soulbane_fwall_exit_multi]
 if (%soulbane_fear_exitlit = 0) {
+    // wiki 3766366: the unlit way on.
+    ~chatplayer("<p,shock>This door's darker than the rest. There's no WAY I'm going in there!");
     return;
 }
 ~soulbane_enter_confusion;
 
 [proc,soulbane_enter_confusion]
 %soulbane_curroom = ^souls_bane_room_confusion;
+~music_unlock_play(music_Method_Of_Madness);
 ~soulbane_confu_spawn;
 p_telejump(0_47_81_52_26);
 if (%soulbane_prog = ^souls_bane_fear_done) {
