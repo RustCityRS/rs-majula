@@ -214,6 +214,7 @@ if(inzone(0_41_57_31_17, 0_41_57_38_33, coord) = false) {
     return;
 }
 if(last_useitem = viking_beerkeg) {
+    // STAND-IN: the keg's chat animations and order are unconfirmed (289's TODO).
     if(testbit(%viking_bits, ^viking_firecracker_placed) = ^false) { // TODO: recheck this for mesanims/order
         if(npc_find(coord, viking_reveller_3, 10, 0) = true) {
             ~chatnpc("<p,angry>Thinking of cheating my test, outerlander? I don't think so! You drink that keg fairly, or not at all! Don't let me catch you cheating!");
