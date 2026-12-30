@@ -1065,6 +1065,12 @@ fn used_charges(engine: &Engine, client: &HarnessClient) -> i32 {
     bits(engine, client, "enakh_quest_expositbits", CHARGE_SHIFT, 31)
 }
 
+/// The harness logs in on Tutorial Island, where no teleport works: stands the player in Lumbridge.
+fn leave_tutorial_island(engine: &mut Engine, client: &mut HarnessClient) {
+    engine.harness_telejump(client.pid, 3222, 0, 3218);
+    settle(engine, client, 3);
+}
+
 /// Clicks a backpack op of the Camulet and reads what follows.
 fn camulet(engine: &mut Engine, client: &mut HarnessClient, op: u8, choices: &[&str]) -> Conversation {
     let slot = slot_of(engine, client, "camulet") as u16;
@@ -1089,6 +1095,7 @@ fn the_camulet_has_four_teleports_to_the_temple() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "enak_rub", COMPLETE);
+        leave_tutorial_island(engine, &mut client);
         give(engine, &client, 0, "camulet");
 
         let t = camulet(engine, &mut client, OP_CHECK, &[]);
@@ -1132,6 +1139,7 @@ fn the_worn_camulet_can_be_rubbed() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "enak_worn", COMPLETE);
+        leave_tutorial_island(engine, &mut client);
         give(engine, &client, 0, "camulet");
         let o = id(engine, "obj", "camulet");
         client.if_button(2, BACKPACK, 0, o);
