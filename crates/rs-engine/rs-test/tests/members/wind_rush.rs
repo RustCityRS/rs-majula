@@ -1,7 +1,7 @@
 //! Wind Rush (spellbook button magic:sb49, enum_729 key 71), the level 1
 //! spell of 2011 and the one The Blood Pact has the player autocast: 2 air
 //! runes and 2.7 experience (wiki "Wind Rush", revid 561562). Its graphics
-//! are cache 786 spotanims 457, 2835 and 2836 and seq 14222.
+//! are cache 786 spotanims 457, 2835 and 2836 and seq 14221.
 
 #![cfg(all(since_647, before_742))]
 
@@ -31,7 +31,7 @@ const LASTCASTSPELL: u16 = 108;
 const WIND_RUSH_AUTOCAST: i32 = 143;
 /// 2.7 experience, in tenths.
 const WIND_RUSH_XP: i32 = 27;
-const CAST_ANIM: u16 = 14222;
+const CAST_ANIM: u16 = 14221;
 const CAST_SPOTANIM: u16 = 457;
 const PROJECTILE: u16 = 2835;
 const IMPACT: u16 = 2836;
