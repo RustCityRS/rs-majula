@@ -1,0 +1,86 @@
+// King's Ransom: the courthouse in Seers' Village. Lines: RSWiki Transcript:King's Ransom.
+
+[opnpc1,csi_court_clerk]
+if (%kr_quest >= ^kr_asked_anna & %kr_quest < ^kr_trial_won) {
+    ~chatnpc("<p,neutral>That Sinclair woman is such a pain! She keeps demanding gourmet meals and ridiculous things like silk sheets.");
+    ~chatplayer("<p,neutral>Can I speak to her?");
+    ~chatnpc("<p,neutral>Go ahead. It means she won't be demanding things from me.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[oploc1,kr_courthouse_stairs_top]
+if (%kr_quest < ^kr_anna_deal) {
+    ~mesbox("Court is not in session today.");
+    return;
+}
+~displaymessage(^dm_default);
+
+// Anna in her cell (the spawned type of the multinpc).
+[opnpc1,kr_multi_murderer]
+if (%kr_quest >= ^kr_anna_deal & %kr_quest < ^kr_trial_won) {
+    @kr_anna_progress;
+}
+if (%kr_quest ! ^kr_asked_anna) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>Hello. Do you remember me?");
+~chatnpc("<p,neutral>Hmmm...yes, you were that nosy person asking all those questions about daddy's murder.");
+~chatplayer("<p,neutral>So he's 'daddy' now is he? If he was so dear to you why did you kill him?");
+~chatnpc("<p,neutral>I didn't! No one will believe me. It was my brother. He set me up.");
+~chatplayer("<p,neutral>But there's hard evidence against you.");
+~chatnpc("<p,neutral>It's forged! I swear, I never touched that dagger or poisoned my father.");
+~chatplayer("<p,neutral>I didn't come here to just chit-chat. I need to know where your family has disappeared to. I have suspicions they've reclaimed Camelot.");
+~chatnpc("<p,neutral>How should I know? I've been locked up here since you stuck your nose into our family's business.");
+~chatplayer("<p,neutral>Well, I'll be off then. Have fun spending the rest of your life in jail.");
+~chatnpc("<p,neutral>Wait!");
+~chatnpc("<p,neutral>I... I might know how to find them...but I need a favour from you in return.");
+~chatplayer("<p,neutral>Name your price.");
+~chatnpc("<p,neutral>I need a defence lawyer. None of the ones around here will represent me, they all think I'm guilty.");
+~chatplayer("<p,neutral>Maybe it's because you ARE guilty. Your sibling offered hard proof you did it!");
+~chatnpc("<p,neutral>No he didn't! He just said he saw me in the room. Why does everyone believe him?");
+~chatnpc("<p,neutral>Can't you see he framed me? I was the scapegoat so they could all inherit their fortunes and live the good life.");
+~chatplayer("<p,neutral>Why should I believe you? As far as I know you did kill your father.");
+~chatnpc("<p,neutral>I don't care if you don't believe me. I know I'm innocent...but I'm also the only one that can show you how to get into Camelot. There's a secret passage that I discovered as a child when we lived there.");
+~chatplayer("<p,neutral>So, if I agree to get you a 'not guilty' verdict at trial, you promise me to tell me how to get into this secret passage that will lead me straight into Camelot?");
+~chatnpc("<p,neutral>Yes! Exactly. So, what do you say?");
+if (~p_choice2("Okay, I guess I don't have much of a choice.", 1, "No, thank you.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, thank you.");
+    return;
+}
+~chatplayer("<p,neutral>Okay, I guess I don't have much of a choice. I'll go start gathering evidence.");
+~chatnpc("<p,neutral>Try speaking to the servants at the Mansion. They'll probably be able to give you useful testimony.");
+~chatnpc("<p,neutral>Wait, take this.");
+%kr_quest = ^kr_anna_deal;
+~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>You don't have enough room to carry it. Ask me when you have taken the time to free some space.");
+    return;
+}
+~kr_anna_thread;
+~objbox(~get_murder_thread, "She hands you a thread.", 250, 0, 0);
+~chatnpc("<p,neutral>You can use it as evidence.");
+~chatplayer("<p,neutral>Of what, your guilt?");
+~chatnpc("<p,neutral>No, show it to the servants. You'll find one of my siblings wears similar colours.");
+
+[label,kr_anna_progress]
+~chatnpc("<p,quiz>Have you made any progress?");
+if (~kr_has_thread = true) {
+    ~chatplayer("<p,neutral>I'm working on it. It's not exactly easy to unprove something that's true.");
+    ~chatnpc("<p,neutral>Try speaking to the servants at the Mansion. They'll probably be able to give you useful testimony.");
+    return;
+}
+~chatplayer("<p,neutral>I need a piece of thread from the clothes you wore the night of the murder.");
+~chatnpc("<p,quiz>Whatever for?");
+~chatplayer("<p,neutral>I might need to show it to people when I ask them questions about the murder. It's evidence in the case.");
+if (inv_freespace(inv) < 1) {
+    ~chatnpc("<p,neutral>You don't have enough room to carry it. Ask me when you have taken the time to free some space.");
+    return;
+}
+~kr_anna_thread;
+
+// The colour is the one the player's Murder Mystery used.
+[proc,kr_anna_thread]
+inv_add(inv, ~get_murder_thread, 1);
+%kr_court_thread = 1;

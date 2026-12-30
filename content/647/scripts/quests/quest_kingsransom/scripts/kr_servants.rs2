@@ -1,0 +1,464 @@
+// King's Ransom: the six servants. Lines: RSWiki Transcript:King's Ransom.
+// A question counts once all five have been asked in one conversation.
+
+[proc,kr_has_thread]()(boolean)
+if (inv_total(inv, murderthreadg) > 0 | inv_total(inv, murderthreadr) > 0 | inv_total(inv, murderthreadb) > 0) {
+    return(true);
+}
+return(false);
+
+// All six testimonies move the quest on.
+[proc,kr_court_testimony]
+if (%kr_quest = ^kr_anna_deal & %kr_court_gard_proof = 1 & %kr_court_dog_proof = 1 & %kr_court_butl_proof = 1 & %kr_court_cook_proof = 1 & %kr_court_maid_proof = 1 & %kr_court_handy_proof = 1) {
+    %kr_quest = ^kr_testimony;
+    ~send_quest_progress(^questlist_kings_ransom, %kr_quest, ^kr_complete);
+}
+
+[label,kr_stanford]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>Why in Gielinor would you want to do that? That's a lost cause if I ever heard one.");
+    ~chatplayer("<p,neutral>I know, I know, but circumstances... Well, I just need to ask you some questions, alright?");
+    @kr_stanford_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna?");
+    ~chatnpc("<p,neutral>Why do you want to know about her?");
+    ~chatplayer("<p,neutral>I may need her help to get in touch with the rest of the Sinclairs.");
+    ~chatnpc("<p,neutral>Good luck, mate. She's a right pain in the...");
+    ~chatplayer("<p,neutral>In the...?");
+    ~chatnpc("<p,neutral>...");
+    ~chatplayer("<p,neutral>...");
+    ~chatnpc("<p,neutral>Sorry, you still here? I started thinking about turnips.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>My investigation has lead me to believe the Sinclairs have gone to Camelot. You know anything about that?");
+    ~chatnpc("<p,neutral>Nope.");
+    ~chatplayer("<p,neutral>Care to elaborate?");
+    ~chatnpc("<p,neutral>Elabor-what now? All I know is they're gone and I can garden in peace.");
+    ~chatplayer("<p,neutral>But who is paying you?");
+    ~chatnpc("<p,neutral>Paid? I'm just trying to earn some experience.");
+    return;
+}
+if (%kr_quest >= ^kr_spoken_guard) {
+    ~chatnpc("<p,neutral>'Allo, what can I do for you?");
+    ~chatplayer("<p,neutral>I'm trying to get into the mansion. Do you know why it's all locked up?");
+    ~chatnpc("<p,neutral>I wasn't privy to the reason, but the whole family upped and left not long ago. Since then, I haven't heard a peep from anyone. I was told not to enter the mansion or to speak about their departure.");
+    ~chatplayer("<p,neutral>But you're willing to speak to me?");
+    ~chatnpc("<p,neutral>Didn't say I was going to obey them, did I?");
+    return;
+}
+~chatnpc("<p,neutral>'Allo. I don't think you'll be able to visit the mansion today, it's been locked up tight for a while now.");
+
+[label,kr_stanford_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>Not all that much. I worked out here 'til late. I was getting ready to come in for dinner when all the commotion started.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>She must have been in the house, since I didn't see her out here.");
+        ~chatplayer("<p,neutral>Didn't you hear the glass breaking when the window was smashed by the murderer?");
+        ~chatnpc("<p,neutral>No, I was on this side of the garden and you can't hear much but the dog from over here.");
+        ~chatplayer("<p,neutral>Was the dog barking that night?");
+        ~chatnpc("<p,neutral>No.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>Hmm, not that I can remember. It was kept on display as some sort of replica of a great weapon. I'm not much good at history so I can't remember any details.");
+        ~chatplayer("<p,neutral>Did you see anyone else handle the dagger?");
+        ~chatnpc("<p,neutral>I think the maid may have dusted it, but I don't really know, I work outside.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>I'm not sure; it could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread for certain?");
+            ~chatnpc("<p,neutral>No, I can't.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>This salesman came around selling this poison that could fix anything. I think most everyone bought some to use for chores around the mansion.");
+        ~chatplayer("<p,neutral>Did you buy any?");
+        ~chatnpc("<p,neutral>No, but I requested one of the Sinclairs to buy some to use on the compost. I can't remember if they did or not.");
+        ~chatplayer("<p,neutral>Did Anna Sinclair buy any poison?");
+        ~chatnpc("<p,neutral>Yes, she did. I definitely remember seeing her buy some. I'm pretty sure she didn't use it for her chore either.");
+        ~chatplayer("<p,neutral>Oh dear. That's not good.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_gard_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_stanford_ask($asked);
+
+[label,kr_pierre]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>Dang, that's too bad for you. Isn't it a bit of conflict of interest, considering you were part of the investigation that proved she was guilty?");
+    ~chatplayer("<p,neutral>Uh, anyways, I need to ask you some questions.");
+    @kr_pierre_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna Sinclair?");
+    ~chatnpc("<p,neutral>Nothing.");
+    ~chatplayer("<p,neutral>Nothing?");
+    ~chatnpc("<p,neutral>What? I'm no gossip; I've got nothing to say about it.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>I suspect the Sinclairs have vacated this mansion in favour of Camelot. You don't have to stay here anymore.");
+    ~chatnpc("<p,neutral>Yeah, but I don't really have anywhere else to go. I might head down to the pub, though, now that you mention it.");
+    ~chatplayer("<p,neutral>You're not excited to be out from under their thumb?");
+    ~chatnpc("<p,neutral>You're assuming I was under it to begin with.");
+    return;
+}
+if (%kr_quest >= ^kr_spoken_guard) {
+    ~chatnpc("<p,neutral>Good day.");
+    ~chatplayer("<p,neutral>Hi. I was wondering, do you know why the mansion is all locked up?");
+    ~chatnpc("<p,neutral>I'm not meant to talk to anyone outside the family. On pain of death.");
+    ~chatplayer("<p,neutral>That's a bit harsh. Thanks anyway.");
+    return;
+}
+~chatplayer("<p,neutral>You know, this has been bugging me for a while: Why do the Sinclairs have a dog handler on the payroll when they only have one dog?");
+~chatnpc("<p,neutral>Have you seen that dog? It's a nasty piece of work. Even I don't like going near it.");
+
+[label,kr_pierre_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of the murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>I fed the dog and went to the inn in town. When I got back the guards were all over the place.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>Didn't see any of the family. I was outdoors most of the evening, tending to things, then went to the town.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>That dagger? I think Lord Sinclair kept it in the library. It was only decorative, so I never paid much attention to it.");
+        ~chatplayer("<p,neutral>So, any of the family or servants would have had access to it.");
+        ~chatnpc("<p,neutral>Yes, I suppose they would.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>I'm not sure; it could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread for certain?");
+            ~chatnpc("<p,neutral>I can't.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>The poison salesman came around the mansion and practically everyone bought some.");
+        ~chatplayer("<p,neutral>Can you tell me exactly who bought poison from him?");
+        ~chatnpc("<p,neutral>Each of the Sinclair kids did. They all had chores they were meant to do. I had a chat with that salesman. Whoo, you any idea how strong that stuff was? Just a small amount would be enough to kill a cow.");
+        ~chatplayer("<p,neutral>So, you're completely certain all of the Sinclair children bought poison? And it would only have needed a small portion to kill Lord Sinclair.");
+        ~chatnpc("<p,neutral>Yup, that's what the poison salesman said. I had a chat with him at the pub.");
+        ~chatplayer("<p,neutral>That means someone could have used the small amount to frame Anna and still have done their chores. That's great news.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_dog_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_pierre_ask($asked);
+
+[label,kr_hobbes]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>Didn't you already ask me questions about this? You were investigating the case and got all the evidence. Besides, Anna was proven guilty - by one of her own siblings.");
+    ~chatplayer("<p,neutral>Err, well, circumstances have changed. Anyway, I need to ask you some questions.");
+    @kr_hobbes_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna?");
+    ~chatnpc("<p,neutral>Anna? She was a spoiled brat, that's for sure.");
+    ~chatplayer("<p,neutral>Can't you tell me anything more useful than that?");
+    ~chatnpc("<p,neutral>I'm afraid not.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>I suspect the Sinclairs have vacated this mansion in favour of Camelot. I think you'll be safe to leave the house.");
+    ~chatnpc("<p,neutral>Oh no, I think I'll stay. They were quite explicit that I'd be struck down my magical forces if I left the mansion.");
+    return;
+}
+~chatnpc("<p,neutral>What are you doing here? I thought the house was locked up tight.");
+~chatplayer("<p,neutral>Oh, it is, except for that broken window... Very convenient.");
+~chatplayer("<p,neutral>Where has the Sinclair family gone?");
+~chatnpc("<p,neutral>I'm under strict orders not to speak to anyone not of the Sinclair family.");
+~chatnpc("<p,neutral>I was told if I left the house that I would be killed!");
+~chatplayer("<p,neutral>I think you need to look for a new job. Your employers are a bit scary.");
+
+[label,kr_hobbes_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of the murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>I was tidying the bedrooms most of the afternoon and then assisted Louisa in the kitchen, preparing dinner. I gave Lord Sinclair's dinner to Mary, and shortly there after heard her screaming.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>I'm afraid I didn't see her. I didn't meet anyone when I walked from the bedrooms to the kitchen.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>No, I only saw Lord Sinclair handle it.");
+        ~chatplayer("<p,neutral>No one else ever touched it?");
+        ~chatnpc("<p,neutral>Well, now that you have me thinking about it, I believe I saw David handle it once. I'm not really sure what he was doing with it, but I do remember him looking at it.");
+        ~chatplayer("<p,neutral>That's wonderful? Why didn't you mention it before? It means it could have been planted to make it seem like Anna did it.");
+        ~chatnpc("<p,neutral>I only thought of it now.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>I'm not sure; it could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread, for certain?");
+            ~chatnpc("<p,neutral>I'm afraid I can't.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>There were various chores around the house that required poison.");
+        ~chatplayer("<p,neutral>Do you remember who bought poison?");
+        ~chatnpc("<p,neutral>I personally did not; I do not know about the others.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_butl_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_hobbes_ask($asked);
+
+[label,kr_louisa]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>About the murder? Well, there's not so much to tell, honestly.");
+    ~chatplayer("<p,neutral>I'm sorry to trouble you, but I really need some answers.");
+    @kr_louisa_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna Sinclair?");
+    ~chatnpc("<p,neutral>Anna? Why?");
+    ~chatplayer("<p,neutral>Because she may be responsible for murder!");
+    ~chatnpc("<p,neutral>Oh yes. Well, I can't say I ever liked Anna. She was always chasing after some boy or other.");
+    ~chatplayer("<p,neutral>Never mind.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>I think the Sinclairs have left for good. You could probably escape.");
+    ~chatnpc("<p,neutral>And not have dinner ready on time? I think not!");
+    ~chatplayer("<p,neutral>But you're free...you can leave...find a new home.");
+    ~chatnpc("<p,neutral>Are you kidding? Without the Sinclairs here, this job is great.");
+    return;
+}
+~chatnpc("<p,neutral>What are you doing in here? I didn't think anyone could enter or leave this place.");
+~chatplayer("<p,neutral>I'm looking for clues as to where the Sinclair family has gone. Why can't anyone enter or leave?");
+~chatnpc("<p,neutral>We were told a curse had been placed on us. If we left the mansion we'd be struck down in an instant.");
+~chatplayer("<p,neutral>How peculiar.");
+
+[label,kr_louisa_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of the murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>I was with Hobbes the butler and Mary the maid in the kitchen. We were preparing dinner. I gave Mary Lord Sinclair's meal and sent her on her way.");
+        ~chatplayer("<p,neutral>So, you didn't see Mary deliver the food to Lord Sinclair?");
+        ~chatnpc("<p,neutral>Of course not. I was here cooking, she was taking the meal to him. That's when she found the body.");
+        ~chatplayer("<p,neutral>Then someone could have tampered with the meal while she was on the way?");
+        ~chatnpc("<p,neutral>I can't imagine how. Mary carries the meal right in front of her the entire way!");
+        ~chatnpc("<p,neutral>But now that you mention it, I do remember seeing Anna Sinclair hanging about the kitchen earlier that day. She looked a bit shifty.");
+        ~chatplayer("<p,neutral>Hmm, right. That doesn't bode well.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>I was in the kitchen almost all day, but I did see her just before I began cooking the evening meal. She was wandering aimlessly. So, I snapped at her to get out of the way.");
+        ~chatplayer("<p,neutral>What did she do then?");
+        ~chatnpc("<p,neutral>Stuck her tongue out at me and wandered away. Useless girl.");
+        ~chatplayer("<p,neutral>Well, that's not very conclusive.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>Not that I can remember. None of the children seemed to pay any attention to it, as it was just a replica and not worth anything.");
+        ~chatplayer("<p,neutral>Did you see anyone else in possession of it?");
+        ~chatnpc("<p,neutral>I suppose Mary dusted it now and then, but I think it just sat on one of the bookshelves.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>It could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread, for certain?");
+            ~chatnpc("<p,neutral>I'm afraid not.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>I told Carol to buy some for the drains. I haven't a clue if she actually did or not, she rarely paid me any heed.");
+        ~chatplayer("<p,neutral>Who else bought poison?");
+        ~chatnpc("<p,neutral>I don't know. The Sinclairs were so stingy about money that I'm surprised any of them bought some.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_cook_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_louisa_ask($asked);
+
+[label,kr_mary]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>I don't like talking about that night. I still have nightmares about it.");
+    ~chatplayer("<p,neutral>I'm sorry to put you through it again, but I really need to get some answers.");
+    @kr_mary_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna?");
+    ~chatnpc("<p,neutral>Anna? I don't know very much.");
+    ~chatplayer("<p,neutral>You must have been privy to some of the children's secrets. Anything would be helpful.");
+    ~chatnpc("<p,neutral>No, I don't know anything like that. I kept my head down and did my work.");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>I suspect the Sinclairs have vacated this mansion in favour of Camelot. You don't have to stay here anymore.");
+    ~chatnpc("<p,neutral>But they'll find me! They threatened to do horrible things to all the servants just before they left. They swore if we left we'd be killed.");
+    ~chatplayer("<p,neutral>But how can they find you? Just walk out the front door, you'll be fine.");
+    ~chatnpc("<p,neutral>No, no, no. I'm staying right here.");
+    return;
+}
+~chatnpc("<p,neutral>Who...? Oh, I remember you! You were asking all those questions about Lord Sinclair's murder. You had all sorts of evid-whats-its.");
+~chatplayer("<p,neutral>Yes, that was me. Now I'm trying to find out where the Sinclair family has gone.");
+~chatnpc("<p,neutral>I don't know. They got really secretive after Lord Sinclair was killed and then suddenly left. That's all I know.");
+~chatplayer("<p,neutral>Right.");
+
+[label,kr_mary_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of the murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>What an awful night. It started out normally, I was in the kitchen with Hobbes and Louisa, helping with dinner. They gave me Lord Sinclair's meal. I went to deliver it and I found him...");
+        ~chatplayer("<p,neutral>There, there. I don't need you to tell me any more of that. What about on the way to the study? Did you see Anna?");
+        ~chatnpc("<p,neutral>No, I didn't pass Anna, I'm sure of that. I think I passed one of the other young Sinclairs though. A man.");
+        ~chatplayer("<p,neutral>Really? So, you can't place Anna at the murder scene, but there was a man there? David, Bob or Frank?");
+        ~chatnpc("<p,neutral>I can't remember. I just remember it being a man.");
+        ~chatplayer("<p,neutral>That's great news.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>I was cleaning the library. I saw her come into the room.");
+        ~chatplayer("<p,neutral>What was she doing?");
+        ~chatnpc("<p,neutral>Nothing really, just wandering.");
+        ~chatplayer("<p,neutral>She wasn't acting suspicious?");
+        ~chatnpc("<p,neutral>No, nothing like that.");
+        ~chatplayer("<p,neutral>Did you see her anywhere near the scene of the murder?");
+        ~chatnpc("<p,neutral>No, I never did. And I walked from the kitchen to Lord Sinclair's room, so I would have.");
+        ~chatplayer("<p,neutral>Very interesting. That's very helpful.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>Not that I can think of.");
+        ~chatplayer("<p,neutral>Are you sure?");
+        ~chatnpc("<p,neutral>Not really. I can't remember who handled it, if anyone.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>Hmm, it could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread for certain?");
+            ~chatnpc("<p,neutral>I can't.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>Nothing, really. I didn't buy any.");
+        ~chatplayer("<p,neutral>Do you know who did?");
+        ~chatnpc("<p,neutral>No, I was upstairs cleaning when the salesman came by, so I didn't know until after he left that he'd been here.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_maid_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_mary_ask($asked);
+
+[label,kr_donovan]
+if (%kr_quest >= ^kr_anna_deal) {
+    ~chatplayer("<p,neutral>I'm representing Anna Sinclair as her defence lawyer. I need to ask you some questions about what happened the night of Lord Sinclair's murder.");
+    ~chatnpc("<p,neutral>But she was proven guilty! There was even evidence.");
+    ~chatplayer("<p,neutral>Well, I have my doubts.");
+    @kr_donovan_ask(0);
+}
+if (%kr_quest >= ^kr_asked_anna) {
+    ~chatplayer("<p,neutral>What can you tell me about Anna Sinclair?");
+    ~chatnpc("<p,neutral>Anna?");
+    ~chatplayer("<p,neutral>Yes, Anna.");
+    ~chatnpc("<p,neutral>Well, she's a murderer. What more could you need to know?");
+    return;
+}
+if (%kr_quest >= ^kr_evidence_given) {
+    ~chatplayer("<p,neutral>I suspect the Sinclairs have vacated this mansion in favour of Camelot. You don't have to stay here anymore.");
+    ~chatnpc("<p,neutral>No thank you, <text_gender("sir", "ma'am")>. I'd much rather stay here and not be killed.");
+    ~chatplayer("<p,neutral>But they're gone, they won't be able to hurt you.");
+    ~chatnpc("<p,neutral>They had a witch on their side and she threatened to turn me into a goat! I'm not moving from this spot.");
+    return;
+}
+~chatnpc("<p,neutral>You aren't here to murder us in our sleep are you?");
+~chatplayer("<p,neutral>Well, I'd not be doing a very good job of it, if I was, considering you're not asleep.");
+~chatnpc("<p,neutral>So, you are here to kill us!");
+~chatplayer("<p,neutral>Uh, no. I'm just browsing.");
+
+[label,kr_donovan_ask](int $asked)
+switch_int(~p_choice5("Tell me about the night of the murder.", 1, "When did you last see Anna Sinclair that night?", 2, "Tell me about the dagger.", 3, "Tell me about the thread.", 4, "Tell me about the poison.", 5)) {
+    case 1 :
+        ~chatplayer("<p,neutral>What can you tell me about the night of the murder?");
+        ~chatnpc("<p,neutral>I went to bed early as I'd been up very early fixing some garden equipment.");
+        ~chatplayer("<p,neutral>So, you didn't see or hear anything unusual?");
+        ~chatnpc("<p,neutral>No, I'm a very heavy sleeper. I didn't even hear the maid scream when she found the body. Louisa, the cook, had to come to wake me.");
+        $asked = setbit($asked, 0);
+    case 2 :
+        ~chatplayer("<p,neutral>Where did you last see Anna Sinclair on that fateful night?");
+        ~chatnpc("<p,neutral>Let's see. I'd finish up early for the day and was heading to bed. I can't remember seeing any one on my way there.");
+        ~chatplayer("<p,neutral>Are you certain?");
+        ~chatnpc("<p,neutral>Pretty certain. I usually tried to avoid being near any of the Sinclairs.");
+        $asked = setbit($asked, 1);
+    case 3 :
+        ~chatplayer("<p,neutral>Did you ever see Anna in possession of the dagger that was found embedded in Lord Sinclair's body?");
+        ~chatnpc("<p,neutral>Hmm, I seem to remember her looking at it a few days before the murder.");
+        ~chatplayer("<p,neutral>Really? That's not good. Not good at all.");
+        $asked = setbit($asked, 2);
+    case 4 :
+        if (~kr_has_thread = true) {
+            ~chatplayer("<p,neutral>Can you tell me which Sinclair family member this thread belongs to?");
+            ~chatnpc("<p,neutral>I'm not sure; it could be Anna's or David's.");
+            ~chatplayer("<p,neutral>So, you can't identify the owner of the thread for certain?");
+            ~chatnpc("<p,neutral>I can't.");
+            $asked = setbit($asked, 3);
+        } else {
+            ~chatplayer("<p,neutral>Err, I seem to have forgotten the thread I was going to show you. I'll need to get it from Anna Sinclair at the jail.");
+        }
+    case 5 :
+        ~chatplayer("<p,neutral>What can you tell me about the poison?");
+        ~chatnpc("<p,neutral>Nothing much. I didn't buy any and I don't remember who did.");
+        ~chatplayer("<p,neutral>You're certain you don't remember anything?");
+        ~chatnpc("<p,neutral>Yup, I don't pay heed to salesman, they're a dodgy lot.");
+        $asked = setbit($asked, 4);
+}
+// All five bits.
+if ($asked = 31) {
+    %kr_court_handy_proof = 1;
+    ~kr_court_testimony;
+}
+@kr_donovan_ask($asked);
