@@ -19,8 +19,7 @@ mes("You mine away the support from the cave entrance and it collapses.");
 // The spirit mine: open once the real one has fallen.
 [oploc1,sum2_cave_entrance_multi2]
 if (%sum2_quest >= ^sum2_beast_lured) {
-    p_telejump(^sum2_spirit_cave_in);
-    return;
+    @sum2_enter_cave;
 }
 if (%sum2_quest ! ^sum2_elders_heard) {
     ~displaymessage(^dm_default);
@@ -42,7 +41,7 @@ if ($gap <= 2) {
     mes("The Beast devours your familiar as you head through the cave entrance, but you are lucky and the beast follows you in.");
     ~lore_dismiss;
 }
-p_telejump(^sum2_spirit_cave_in);
+@sum2_enter_cave;
 
 [oploc1,sum1_cave_exit]
 if (coordy(coord) = 0) {
@@ -74,6 +73,9 @@ if (coordy(coord) ! 0) {
 }
 
 [oplocu,sum1_cave_pyre_logs_0]
+if (coordy(coord) = 0 & %sum2_quest = ^sum2_beast_lured) {
+    @sum2_pyre_use(sum2_cave_pyre_logs_3);
+}
 if (coordy(coord) ! 0 & last_useitem = tinderbox) {
     mes("Starting a big fire here would probably fill the cave with smoke, which wouldn't be too good.");
     return;
@@ -211,6 +213,9 @@ if (~p_choice2("What cave?", 1, "I'm working on it.", 2) = 2) {
 ~chatplayer("<p,neutral>Sure, I can do that.");
 
 [opnpc1,sum2_ghost_meranek_thanatos]
+if (%sum2_quest = ^sum2_beast_lured) {
+    @sum2_meranek_distract;
+}
 if (~sum2_elder_hears("Meranek Thanatos", sum2_ghost_meranek_thanatos) = false) {
     return;
 }

@@ -1,0 +1,260 @@
+// Summer's End, the cave's first room: each player has their own copy of it. Meranek explains,
+// the Spirit Beast attacks, and three pyres of cursed willow draw it in for him to strike. Lines
+// from the wiki transcript (oldid 10803852); the order and the attack from the guide (rev 556098).
+
+// A new copy every time: what was stacked in the pits and not lit is gone on leaving.
+[label,sum2_enter_cave]
+region_create(1, 8, 8);
+def_int $a = 0;
+def_int $b = 0;
+while ($a < 8) {
+    $b = 0;
+    while ($b < 8) {
+        region_set(0, $a, $b, movecoord(^sum2_cave_source, calc($a * 8), 0, calc($b * 8)), 0);
+        $b = calc($b + 1);
+    }
+    $a = calc($a + 1);
+}
+region_setexitcoord(^sum2_real_farm);
+%sum2_region = region_uid;
+if (%sum2_quest = ^sum2_beast_lured) {
+    // STAND-IN: where Meranek stands is unsourced.
+    npc_add(region_getcoord(0, 9, 22), sum2_ghost_meranek_thanatos, ^sum2_beast_ticks);
+}
+p_telejump(region_getcoord(0, 5, 20));
+if (%sum2_quest = ^sum2_beast_lured & testbit(%sum2_server, ^sum2_bit_meranek_told) = ^false & inv_total(worn, amulet_of_ghostspeak) > 0) {
+    p_delay(1);
+    @sum2_meranek_distract;
+}
+
+[label,sum2_meranek_distract]
+if (inv_total(worn, amulet_of_ghostspeak) = 0) {
+    ~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Wooo woo woo.");
+    return;
+}
+if (testbit(%sum2_server, ^sum2_bit_meranek_told) = ^true) {
+    ~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Are you ready to face the Beast, <displayname>, or do you want me to repeat what you must do?");
+    def_int $again = ~p_choice3("I'm ready.", 1, "Could you explain it again?", 2, "No, I'm not ready.", 3);
+    if ($again = 1) {
+        ~sum2_beast_begin;
+        return;
+    }
+    if ($again = 3) {
+        ~chatplayer("<p,neutral>No, I'm not ready.");
+        @sum2_cave_leave;
+    }
+    ~sum2_meranek_roots;
+    ~sum2_meranek_plan;
+} else {
+    ~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Well done, <displayname>, I did not believe that you would be able to get the Beast in here - maybe Summer's faith in you is justified.");
+    ~chatplayer("<p,neutral>Maybe so, Meranek, but luring the Beast is one thing, harming it is quite another! Now that we have it trapped, what do you propose we do?");
+    ~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Fear not, we have a plan.");
+    ~sum2_meranek_roots;
+    %sum2_server = setbit(%sum2_server, ^sum2_bit_meranek_told);
+    ~sum2_meranek_plan;
+}
+def_int $ready = ~p_choice3("Yes, I am.", 1, "Could you explain that again?", 2, "No, I'm not.", 3);
+while ($ready = 2) {
+    ~chatplayer("<p,neutral>Could you explain that again?");
+    ~sum2_meranek_roots;
+    ~sum2_meranek_plan;
+    $ready = ~p_choice3("Yes, I am.", 1, "Could you explain that again?", 2, "No, I'm not.", 3);
+}
+if ($ready = 3) {
+    ~chatplayer("<p,neutral>No, I'm not.");
+    @sum2_cave_leave;
+}
+~sum2_beast_begin;
+
+[proc,sum2_meranek_roots]
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>The roots around the chamber are cursed - they burn with a supernatural intensity. We believe that the Beast's vision will not be able to distinguish between these fires and a soul, drawing it towards them.");
+
+[proc,sum2_meranek_plan]
+~chatplayer("<p,neutral>So, your plan is to burn it? That's it? I'm sorry, Meranek, but that's preposterous. Fire won't damage a creature this powerful.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>You are correct that the fire will not harm the Beast, but it will surprise it. We have studied this creature for centuries and we have noticed a weakness in its chest - where the Beast stores the energy of the souls it devours.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Once it is stunned I will strike and try to break through its protective armour.");
+~chatplayer("<p,neutral>So, I need to gather the roots from around this chamber to build fires and lure the Beast, then you will attack?");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Exactly...");
+~chatplayer("<p,neutral>You take all the glory while I'm scuttling around gathering twigs?");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>Yes. But you must be on your guard: the Beast can recognise when it's being threatened, and it won't take kindly to it. So keep your eyes, as well as ears, open and try to stay out of the way of its attacks.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>I should also warn you that no amount of armour will protect you from the Beast's attacks. So, to allow you as much mobility as possible, I suggest you only bring the most necessary equipment - armour and weapons will be useless for you here.");
+~chatnpc_specific("Meranek Thanatos", sum2_ghost_meranek_thanatos, "<p,neutral>So, are you ready, <displayname>?");
+
+[label,sum2_cave_leave]
+p_telejump(^sum2_spirit_door);
+~fade_in_and_close;
+
+[proc,sum2_beast_begin]
+if (npc_finduid(%sum2_beast_uid) = true) {
+    if (npc_range(coord) <= ^sum2_beast_sight) {
+        return;
+    }
+}
+if (region_findbycoord(coord) = false) {
+    return;
+}
+// STAND-IN: where the Beast stands in the room is unsourced.
+npc_add(region_getcoord(0, 17, 41), sum2_spirit_beast_powerful_stage_1, ^sum2_beast_ticks);
+%npc_attacking_uid = uid;
+%npc_action_delay = add(map_clock, ^sum2_beast_first_attack);
+%sum2_beast_uid = npc_uid;
+npc_settimer(1);
+
+// No melee: it follows, and every so often blasts the tile the player is on.
+[ai_timer,sum2_spirit_beast_powerful_stage_1]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%sum2_quest ! ^sum2_beast_lured | %sum2_beast_uid ! npc_uid | npc_range(coord) > ^sum2_beast_sight) {
+    npc_del;
+    return;
+}
+npc_setmode(none);
+if (npc_range(coord) > ^sum2_beast_keep) {
+    npc_walk(coord);
+}
+if (map_clock < %npc_action_delay) {
+    return;
+}
+%npc_action_delay = add(map_clock, sub(^sum2_beast_interval, multiply(%sum2_beast_hits, ^sum2_beast_faster)));
+// STAND-IN: the shake, the animation, the shots and their sounds are unsourced picks.
+cam_shake(1, 0, 20, 10);
+npc_anim(seq_10386, 0);
+if (%sum2_beast_hits = 0) {
+    sound_synth(sum2_corp_spirit_beast_weak_proj, 1, 0);
+    projanim_map(movecoord(npc_coord, 2, 0, 2), coord, spotanim_1824, 100, 0, 0, ^sum2_beast_flight_cycles, 20, 0);
+} else if (%sum2_beast_hits = 1) {
+    sound_synth(sum2_corp_spirit_beast_mid_proj, 1, 0);
+    projanim_map(movecoord(npc_coord, 2, 0, 2), coord, spotanim_1823, 100, 0, 0, ^sum2_beast_flight_cycles, 20, 0);
+} else {
+    sound_synth(sum2_corp_spirit_beast_strong_proj, 1, 0);
+    projanim_map(movecoord(npc_coord, 2, 0, 2), coord, spotanim_1825, 100, 0, 0, ^sum2_beast_flight_cycles, 20, 0);
+}
+queue*(sum2_beast_blast, ^sum2_beast_flight)(coord);
+
+// Where it lands the blast splits, into more the more the Beast has been hurt. Prayers and armour
+// do nothing against it.
+[queue,sum2_beast_blast](coord $target)
+cam_reset;
+if (distance(coord, $target) > ^sum2_beast_sight) {
+    return;
+}
+def_int $splits = add(%sum2_beast_hits, ^sum2_beast_splits);
+def_int $i = 0;
+while ($i < $splits) {
+    def_coord $to = movecoord($target, sub(random(5), 2), 0, sub(random(5), 2));
+    projanim_map($target, $to, spotanim_1824, 0, 0, 0, 30, 10, 0);
+    queue*(sum2_beast_splash, 1)($to);
+    $i = calc($i + 1);
+}
+if (coord = $target) {
+    ~damage_self(^sum2_beast_blast_damage);
+}
+
+[queue,sum2_beast_splash](coord $target)
+if (coord = $target) {
+    ~damage_self(^sum2_beast_split_damage);
+}
+
+[oploc1,sum1_cave_roots1_cursed_multi]
+@sum2_chop_roots;
+
+[oploc1,sum1_cave_roots2_cursed_multi]
+@sum2_chop_roots;
+
+[oploc1,sum1_cave_roots3_cursed_multi]
+@sum2_chop_roots;
+
+// STAND-IN: the chance of a log; no source for any experience, so none is given.
+[label,sum2_chop_roots]
+if (coordy(coord) ! 0 | %sum2_quest ! ^sum2_beast_lured | stat(woodcutting) < ^sum2_req_woodcutting) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $axe = ~woodcutting_axe_checker(true);
+if ($axe = null) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("Your inventory is too full to hold any more logs.");
+    return;
+}
+if (%action_delay < map_clock) {
+    %action_delay = calc(map_clock + 3);
+    anim(oc_param($axe, woodcutting_anim), 0);
+    mes("You swing your hatchet at the tree.");
+} else if (%action_delay = map_clock) {
+    if (stat_random(woodcutting, ^sum2_roots_low, ^sum2_roots_high) = true) {
+        inv_add(inv, sum2_willow_logs_cursed, 1);
+        anim(null, 0);
+        mes("You get some cursed willow logs.");
+        return;
+    }
+    %action_delay = calc(map_clock + 3);
+    anim(oc_param($axe, woodcutting_anim), 0);
+}
+p_oploc(1);
+
+[opheld4,sum2_willow_logs_cursed]
+mes("The ground is too damp for you to light a fire here.");
+
+// Five logs make a pyre; $next is the pit with one more.
+[label,sum2_pyre_use](loc $next)
+if (last_useitem = tinderbox) {
+    mes("Your pyre is not built up enough to set fire to it.");
+    return;
+}
+if (last_useitem ! sum2_willow_logs_cursed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You add logs to the pyre.");
+inv_delslot(inv, last_useslot);
+loc_change($next, ^sum2_beast_ticks);
+
+[oplocu,sum2_cave_pyre_logs_3]
+@sum2_pyre_use(sum2_cave_pyre_logs_6);
+
+[oplocu,sum2_cave_pyre_logs_6]
+@sum2_pyre_use(sum2_cave_pyre_logs_9);
+
+[oplocu,sum2_cave_pyre_logs_9]
+@sum2_pyre_use(sum2_cave_pyre_logs_12);
+
+[oplocu,sum2_cave_pyre_logs_12]
+@sum2_pyre_use(sum2_cave_pyre_logs_15);
+
+// Lit with the Beast near, it takes the fire for souls and Meranek strikes; with it far off the
+// pyre has no effect (guide). STAND-IN: the cutscene of the strike is left out.
+[oplocu,sum2_cave_pyre_logs_15]
+if (last_useitem ! tinderbox | %sum2_quest ! ^sum2_beast_lured) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("The pyre burns a brilliant, otherworldly white.");
+loc_change(sum2_cave_pyre_lit_white, ^sum2_pyre_burn);
+if (npc_finduid(%sum2_beast_uid) = false) {
+    return;
+}
+if (npc_range(loc_coord) > ^sum2_pyre_reach) {
+    return;
+}
+sound_synth(sum2_spirit_beast_hit, 1, 0);
+%sum2_beast_hits = add(%sum2_beast_hits, 1);
+if (%sum2_beast_hits >= 3) {
+    %sum2_quest = ^sum2_pyres_done;
+    mes("The Beast seems to have had enough for now and walks deeper into the cave.");
+    npc_del;
+}
+
+// The player is still where they fell: in their copy of the cave, the gravestone goes outside.
+[proc,sum2_beast_death]
+if (region_findbycoord(coord) = false) {
+    return;
+}
+if (region_uid ! %sum2_region) {
+    return;
+}
+p_teleport(^sum2_death_spot);

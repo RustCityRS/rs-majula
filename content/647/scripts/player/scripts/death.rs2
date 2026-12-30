@@ -34,6 +34,9 @@ if (.finduid(%duel2accept) = true & ~.in_duel_arena(.coord) = true) {
 // comma (oldschool), and void-634 and the 2011 wiki (Death, 2011-05-02) have
 // the same.
 mes("Oh dear, you are dead!");
+// Summer's End: a death in the Beast's cave leaves the gravestone by the Wilderness wall
+// (quests/quest_summers_end/scripts/summers_end_beast.rs2).
+~sum2_beast_death;
 // 2011's gravestone (gravestone/scripts/gravestone.rs2) appears now, while the screen of what to
 // keep is open: what the respawn drops goes under it.
 ~gravestone_death;

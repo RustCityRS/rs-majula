@@ -58,6 +58,30 @@
 ^sum2_beast_ticks = 3000
 ^sum2_beast_shove_damage = 10
 
+// The cave's first room (^sum2_spirit_cave_in's square, copied for each player). A death in it
+// puts the gravestone under Summer by the Wilderness wall (quest guide, rev 556098).
+^sum2_cave_source = 0_45_68_0_0
+^sum2_death_spot = 0_50_54_57_62
+// STAND-IN: the Beast's attack is unsourced but for its shape (guide: the ground shakes, the tile
+// aimed at is fixed, the blast splits where it lands, faster with more splits after each pyre,
+// 300s and mid-200s). Times in ticks and client cycles, reach in tiles.
+^sum2_beast_sight = 40
+^sum2_beast_keep = 4
+^sum2_beast_first_attack = 12
+^sum2_beast_interval = 10
+^sum2_beast_faster = 3
+^sum2_beast_flight = 3
+^sum2_beast_flight_cycles = 90
+^sum2_beast_blast_damage = 300
+^sum2_beast_split_damage = 250
+^sum2_beast_splits = 2
+// STAND-IN: how near the Beast must be for a lit pyre to draw it (guide: "a few spaces"), how long
+// the pyre burns, and the roots' chance of a log.
+^sum2_pyre_reach = 6
+^sum2_pyre_burn = 10
+^sum2_roots_low = 64
+^sum2_roots_high = 200
+
 // STAND-IN: where the elders stand by the spirit farm is unsourced.
 ^sum2_elder_erik = 0_46_66_0_60
 ^sum2_elder_meranek = 0_46_66_0_58
