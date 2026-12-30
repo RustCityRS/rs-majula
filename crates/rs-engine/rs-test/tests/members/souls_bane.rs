@@ -824,10 +824,18 @@ fn kill_hopeless(
             return kills;
         }
         if tick % 8 == 0 {
+            // One that is dying is left alone: with a life point it could be hit again.
+            let hitpoints = NpcStat::Hitpoints as usize;
             let list: Vec<_> = SIZES.iter().flat_map(|name| npcs(engine, name)).collect();
-            let (nid, ..) = list[tick / 8 % list.len()];
-            engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
-            client.op_npc(2, nid);
+            let alive = |&(nid, ..): &(Nid, u16, u16, u8)| {
+                engine.get_npc(nid).unwrap().npc.stats.levels[hitpoints] > 0
+            };
+            let list: Vec<_> = list.into_iter().filter(alive).collect();
+            if !list.is_empty() {
+                let (nid, ..) = list[tick / 8 % list.len()];
+                engine.get_npc_mut(nid).unwrap().npc.stats.levels[hitpoints] = 1;
+                client.op_npc(2, nid);
+            }
         }
         messages(engine, client, 1, seen);
         let now = count(engine);
