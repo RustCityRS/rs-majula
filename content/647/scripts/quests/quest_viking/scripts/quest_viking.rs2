@@ -145,8 +145,9 @@ stat_advance(thieving, 28124);
 %viking = ^viking_complete;
 session_log(^log_adventure, "Quest complete: The Fremennik Trials");
 queue(fremennik_name, 0, 0);
-// Scroll title: 289's. Reward lines: stand-in wording of the 2011 wiki's reward list (oldid=557275); the 2011 scroll's own lines are not known.
-~send_quest_complete2(^questlist_viking, viking_helmet, 150, ^viking_questpoints, "You have completed the Trials Of The Fremennik Quest!", "2812.4 XP in ten skills|A Fremennik name|Fremennik helmets and armour");
+// 289's scroll lines: the sentence and the quest points. 289 lists no rewards; 2011's own reward
+// lines are not known, so none are made up.
+~send_quest_complete(^questlist_viking, viking_helmet, 150, ^viking_questpoints, "You have completed the Trials Of The Fremennik Quest!");
 
 [queue,fremennik_name]
 ~generate_viking_name;

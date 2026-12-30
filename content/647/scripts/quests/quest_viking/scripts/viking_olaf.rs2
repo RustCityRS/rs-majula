@@ -201,7 +201,14 @@ if(%viking = ^viking_complete) {
         mes("Your lyre is now enchanted. You can use it to teleport to Rellekka.");
         mes("When the enchantment wears off you will need to re-enchant it.");
         inv_del(inv, viking_strung_lyre, 1);
-        inv_setslot(inv, last_useslot, magic_strung_lyre, 1);
+        // Charges by the offering: 2011 wiki, "Enchanted lyre" rev 530925 of 2011-04-30.
+        if (last_useitem = raw_shark) {
+            inv_setslot(inv, last_useslot, magic_strung_lyre_2, 1);
+        } else if (last_useitem = raw_mantaray) {
+            inv_setslot(inv, last_useslot, magic_strung_lyre_3, 1);
+        } else {
+            inv_setslot(inv, last_useslot, magic_strung_lyre_4, 1);
+        }
         ~chatnpc("<p,happy>I offer you this enchantment for your worthy offering.");
         return;
     }
@@ -243,7 +250,15 @@ if(last_useitem = viking_golden_wool) {
 [opheld1,viking_strung_lyre]
 ~chatplayer("<p,sad>I really wouldn't know where to begin playing anything on this...");
 
-[opheld1,magic_strung_lyre]
+// Each teleport takes one charge; the last leaves the strung lyre.
+[opheld1,magic_strung_lyre] @lyre_teleport(viking_strung_lyre);
+[opheld1,magic_strung_lyre_2] @lyre_teleport(magic_strung_lyre);
+[opheld1,magic_strung_lyre_3] @lyre_teleport(magic_strung_lyre_2);
+[opheld1,magic_strung_lyre_4] @lyre_teleport(magic_strung_lyre_3);
+[opheld1,magic_strung_lyre_5] @lyre_teleport(magic_strung_lyre_4);
+[opheld1,magic_strung_lyre_6] @lyre_teleport(magic_strung_lyre_5);
+
+[label,lyre_teleport](obj $next)
 def_int $slot = last_slot;
 if (~wilderness_level(coord) > 20) {
     mes("A mysterious force blocks your teleport spell!");
@@ -259,7 +274,7 @@ anim(viking_lyre_play_once, 0);
 p_delay(2);
 ~player_teleport_normal(map_findsquare(0_41_56_38_60, 0, 2, ^map_findsquare_lineofwalk));
 mes("Your lyre teleports you to Rellekka.");
-inv_setslot(inv, $slot, viking_strung_lyre, 1);
+inv_setslot(inv, $slot, $next, 1);
 
 [opheld1,viking_enchanted_strung_lyre]
 if(inzone(0_41_57_31_34, 0_41_57_38_37, coord) = true) {

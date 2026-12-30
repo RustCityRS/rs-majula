@@ -1,8 +1,19 @@
 [opnpc1,viking_clothing_shopkeeper]
 def_int $op;
 if(%viking = ^viking_complete) {
-    // Missing: 289's shoe recolouring. No 647 shoe interface is wired for it yet.
-    ~openshop_activenpc;
+    // 289's choice. 2011 changes shoes for free (2011 wiki, "Yrsa's Shoe Store" rev 562475 of
+    // 2011-04-14), so 289's 500 coins are taken out of its sentences.
+    ~chatnpc("<p,neutral>Hi. You wanted to buy some clothes? Or did you want to makeover your shoes?");
+    $op = ~p_choice3("I'd like to buy some clothes", 1, "I'd like to change my shoes", 2, "Neither thanks", 3);
+    switch_int($op) {
+        case 1 : ~openshop_activenpc;
+        case 2 :
+            ~chatnpc("<p,neutral>Just select what colour you would like from this catalogue.");
+            ~yrsa_shoes_open;
+        case 3 :
+            ~chatplayer("<p,neutral>Neither thanks.");
+            ~chatnpc("<p,neutral>As you wish.");
+    }
 } else if(%viking = ^viking_not_started) {
     ~chatplayer("<p,neutral>Hello!");
     ~chatnpc("<p,neutral>I'm sorry outerlander, I cannot sell you any clothes. Our customs forbid it.");
@@ -55,3 +66,59 @@ if(%viking < ^viking_complete) {
 }
 ~openshop_activenpc;
 
+
+[opnpc4,viking_clothing_shopkeeper]
+if(%viking < ^viking_complete) {
+    mes("Only Fremenniks may buy clothes here.");
+    return;
+}
+~yrsa_shoes_open;
+
+// 2011's own interface, Yrsa's Shoe Store (player_kit_feet, 728), worked as Thessalia's is
+// (areas/area_varrock/scripts/thessalia.rs2): the cache's clientscripts (player_kit_feet_*) draw the kits
+// (enum_1136 male, enum_1137 female) and the colours (enum_3297), two components to each, and each click
+// reaches the server as IF_BUTTON.
+[proc,yrsa_shoes_open]
+buildappearance(worn);
+def_int $feetcol = %playerdesign3_feetcol;
+def_idkit $feet = %playerdesign3_feet;
+%playerdesign3_feet = $feet;
+%playerdesign3_feetcol = $feetcol;
+if_openmain(player_kit_feet);
+if_setevents(player_kit_feet:menu, 0, 300, ^if_op1, 0, 0, false, false);
+if_setevents(player_kit_feet:colours, 0, 600, ^if_op1, 0, 0, false, false);
+
+[if_button1,player_kit_feet:menu]
+def_int $index = calc(last_slot / 2);
+if (gender = 1) {
+    if ($index < enum_getoutputcount(enum_1137)) {
+        %playerdesign3_feet = enum(int, idkit, enum_1137, $index);
+    }
+} else if ($index < enum_getoutputcount(enum_1136)) {
+    %playerdesign3_feet = enum(int, idkit, enum_1136, $index);
+}
+
+[if_button1,player_kit_feet:colours]
+def_int $index = calc(last_slot / 2);
+if ($index < enum_getoutputcount(enum_3297)) {
+    %playerdesign3_feetcol = enum(int, int, enum_3297, $index);
+}
+
+[if_button,player_kit_feet:confirm]
+applydesign;
+buildappearance(worn);
+if_close;
+if (npc_find(coord, viking_clothing_shopkeeper, 5, 0) = false) {
+    return;
+}
+def_int $rand = random(4);
+if ($rand = 0) {
+    ~chatnpc("<p,neutral>I think they suit you!");
+} else if ($rand = 1) {
+    ~chatnpc("<p,neutral>Hey! They look great!");
+} else if ($rand = 2) {
+    ~chatnpc("<p,neutral>Nice choice!");
+} else if ($rand = 3) {
+    ~chatnpc("<p,neutral>Good call!");
+}
+~chatplayer("<p,happy>Thanks!");
