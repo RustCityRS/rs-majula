@@ -148,23 +148,36 @@ fn errors() -> u64 {
     counters::get(&COUNTERS.script_errors)
 }
 
-#[test]
-fn the_fallen_man_is_left_alone_without_the_requirements() {
+/// One login per test: a second login in the same test panicked in the harness.
+fn left_alone(who: &str, lunar: i32, eadgar: i32, level: u8) {
     runner::on_loaded_engine(|engine| {
         let before = errors();
-        for (who, lunar, eadgar, level) in [
-            ("dreq_lunar", LUNAR - 1, EADGAR, 99),
-            ("dreq_eadgar", LUNAR, EADGAR - 1, 99),
-            ("dreq_combat", LUNAR, EADGAR, 40),
-        ] {
-            let mut client = login(engine, who, lunar, eadgar, level);
-            let t = talk(engine, &mut client, &["Yes."]);
-            assert!(!t.said("Torn clothes"), "{who}: {:?}", t.texts);
-            assert!(t.messages.iter().any(|m| m == "Nothing interesting happens."), "{who}: {:?}", t.messages);
-            assert_eq!(bit(engine, &client, "dream_prog"), 0, "{who}");
-        }
+        let mut client = login(engine, who, lunar, eadgar, level);
+        let t = talk(engine, &mut client, &["Yes."]);
+        assert!(!t.said("Torn clothes"), "{who}: {:?}", t.texts);
+        assert!(
+            t.messages.iter().any(|m| m == "Nothing interesting happens."),
+            "{who}: {:?}",
+            t.messages
+        );
+        assert_eq!(bit(engine, &client, "dream_prog"), 0, "{who}");
         assert_eq!(errors(), before, "script errors");
     });
+}
+
+#[test]
+fn the_fallen_man_is_left_alone_without_lunar_diplomacy() {
+    left_alone("dreq_lunar", LUNAR - 1, EADGAR, 99);
+}
+
+#[test]
+fn the_fallen_man_is_left_alone_without_eadgars_ruse() {
+    left_alone("dreq_eadgar", LUNAR, EADGAR - 1, 99);
+}
+
+#[test]
+fn the_fallen_man_is_left_alone_below_combat_85() {
+    left_alone("dreq_combat", LUNAR, EADGAR, 40);
 }
 
 #[test]
