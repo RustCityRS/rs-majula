@@ -1,0 +1,22 @@
+// The monks on Entrana's dock, back to Port Sarim. Lost City:
+// content/291/scripts/areas/area_entrana/scripts/monk_of_entrana.rs2.
+// 2011 spawns three (shipmonk2, _b, _c); Take-boat (op3) sails with no talk.
+[opnpc1,shipmonk2] @monk_of_entrana_leave_talk;
+[opnpc1,shipmonk2_b] @monk_of_entrana_leave_talk;
+[opnpc1,shipmonk2_c] @monk_of_entrana_leave_talk;
+[opnpc3,shipmonk2] @monk_of_entrana_leave;
+[opnpc3,shipmonk2_b] @monk_of_entrana_leave;
+[opnpc3,shipmonk2_c] @monk_of_entrana_leave;
+
+[label,monk_of_entrana_leave_talk]
+~chatnpc("<p,happy>Do you wish to leave holy Entrana?");
+def_int $option = ~p_choice2("Yes, I'm ready to go.", 1, "Not just yet.", 2);
+if ($option = 1) {
+    ~chatplayer("<p,neutral>Yes, I'm ready to go.");
+    ~chatnpc("<p,happy>Okay, let's board...");
+    @monk_of_entrana_leave;
+}
+~chatplayer("<p,neutral>Not just yet.");
+
+[label,monk_of_entrana_leave]
+~set_sail("Port Sarim", "The ship takes you to Port Sarim.", 1_47_50_40_31, ^sail_entrana_to_port_sarim, 14);

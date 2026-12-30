@@ -1,0 +1,30 @@
+// The longship from Rellekka to Miscellania. Lost City:
+// content/291/scripts/quests/quest_viking/scripts/viking_sailor.rs2. Its Merchant's trial
+// branch is left out: 647 has no Merchant's trial script.
+[opnpc1,viking_sailor]
+if (%viking = ^viking_not_started) {
+    ~chatplayer("<p,neutral>Hiya.");
+    ~chatnpc("<p,neutral>Don't talk to me outerlander. I need to fix this longboat. Go talk to the chieftain.");
+} else if (%viking < ^viking_complete) {
+    ~chatplayer("<p,neutral>Hi. Are you a member of the council?");
+    ~chatnpc("<p,neutral>Nope. I'm just a sailor.");
+    ~chatplayer("<p,neutral>Fair enough.");
+} else {
+    ~chatplayer("<p,neutral>Hello. Can I get a ride on your ship?");
+    ~chatnpc("<p,happy>Hello again, <text_gender("brother", "sister")> <~get_viking_name>. If you're ready to jump aboard, we're all ready to set sail with the tide!");
+    def_int $choice = ~p_choice2("Let's go!", 1, "Actually, no.", 2);
+    if ($choice = 2) {
+        ~chatplayer("<p,neutral>Actually, no.");
+        ~chatnpc("<p,neutral>Okay. Suit yourself.");
+        return;
+    }
+    ~chatplayer("<p,happy>Let's go!");
+    ~misc_longship_sail(^to_miscellania_tele_coord, misc_shipjourney_to_misc, "The ship arrives at Miscellania.");
+}
+
+[opnpc3,viking_sailor]
+if (%viking < ^viking_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~misc_longship_sail(^to_miscellania_tele_coord, misc_shipjourney_to_misc, "The ship arrives at Miscellania.");

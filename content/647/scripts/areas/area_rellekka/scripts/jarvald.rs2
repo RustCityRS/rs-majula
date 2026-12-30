@@ -1,0 +1,27 @@
+// Jarvald's boat between Rellekka and Waterbirth Island. Lost City has no code for it.
+// 1,000 coins unless The Fremennik Trials is complete, then free (2011 wiki Jarvald rev 538661,
+// approx). No 2011 transcript of his words, so he says nothing.
+//
+// The map spawns npc_2435, shown by %dag_island_quick_travel as jarvald (Talk-to only) or as the
+// ferryman with Travel-Waterbirth. STAND-IN: what sets it is not sourced, so the first Talk-to
+// does (no fare is taken then).
+[opnpc1,npc_2435]
+if (%dag_island_quick_travel = 0) {
+    %dag_island_quick_travel = 1;
+    return;
+}
+~displaymessage(^dm_default);
+
+// STAND-IN: the two landing tiles are not sourced; each is beside the other shore's Jarvald.
+[opnpc3,npc_2435]
+if (%viking < ^viking_complete) {
+    if (inv_total(inv, coins) < 1000) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_del(inv, coins, 1000);
+}
+p_telejump(0_39_58_48_48);
+
+[opnpc3,viking_dagganoth_cave_ferryman_island]
+p_telejump(0_40_57_60_35);

@@ -1,0 +1,18 @@
+// Captain Barnaby, Ardougne to Brimhaven. 2011 spawns captain_barnaby (shown as
+// captain_barnaby_model, Talk-to and Pay-fare). The talk is the Karamja sailors' own
+// (area_port_sarim/scripts/sailors.rs2, from Lost City) with Brimhaven as the port.
+// STAND-IN: no 2011 transcript of his own lines, so the sailors' are used.
+// Not built: the free trip with a Ring of Charos (a) and the 15-coin fare with Karamja gloves.
+[opnpc1,captain_barnaby] @karamja_sailor_dialogue("Brimhaven", 1_43_50_23_34, ^sail_ardougne_to_brimhaven);
+
+[opnpc3,captain_barnaby]
+if (%hunt < ^hunt_complete) {
+    ~chatnpc("<p,neutral>The trip to Brimhaven will cost you 30 coins.");
+    def_int $option = ~p_choice2("Yes please.", 1, "No, thank you.", 2);
+    if ($option = 2) {
+        ~chatplayer("<p,neutral>No, thank you.");
+        return;
+    }
+    ~chatplayer("<p,happy>Yes please.");
+}
+@karamja_sailor_fare("Brimhaven", 1_43_50_23_34, ^sail_ardougne_to_brimhaven);
