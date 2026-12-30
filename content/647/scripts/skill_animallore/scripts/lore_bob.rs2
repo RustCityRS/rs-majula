@@ -58,7 +58,9 @@ if (~lore_bob_own = false) {
     return;
 }
 if (~lore_bob_slots > 0) {
-    if (~p_choice2("Chat", 1, "Store", 2) = 2) {
+    def_int $choice = ~p_choice2("Chat", 1, "Store", 2);
+    // The familiar may have died while the choice was up.
+    if ($choice = 2 & ~lore_bob_slots > 0) {
         ~lore_bob_open;
     }
 }
@@ -138,6 +140,11 @@ if ($amount <= 0) {
     }
     $amount = last_int;
     if (inv_getobj(inv, $slot) ! $obj) {
+        return;
+    }
+    // The familiar may have died while the count was asked for.
+    $slots = ~lore_bob_slots;
+    if ($slots <= 0) {
         return;
     }
 }
