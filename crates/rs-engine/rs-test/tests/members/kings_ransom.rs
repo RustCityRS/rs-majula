@@ -145,7 +145,7 @@ fn talk(
     choices: &[&str],
 ) -> Conversation {
     let want = id(engine, "npc", npc);
-    let (nid, x, z) = engine
+    let (nid, level, x, z) = engine
         .npc_list
         .npcs
         .iter()
@@ -153,14 +153,37 @@ fn talk(
         .filter(|n| n.npc.uid.id() == want)
         .map(|n| {
             let c = n.npc.pathing.coord;
-            (n.npc.uid.nid(), c.x(), c.z())
+            (n.npc.uid.nid(), c.y(), c.x(), c.z())
         })
-        .min_by_key(|&(_, x, z)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
+        .min_by_key(|&(_, _, x, z)| x.abs_diff(2741) as u32 + z.abs_diff(3560) as u32)
         .unwrap_or_else(|| panic!("{npc} is spawned"));
-    tele(engine, client, 0, free_beside(0, x, z));
+    tele(engine, client, level, free_beside(level, x, z));
     talk_to(client, nid);
-    let talk = converse(engine, client, choices, 300);
+    let talk = converse(engine, client, choices, 600);
     assert!(talk.unanswered.is_none(), "{:?}", talk.unanswered);
+    talk
+}
+
+/// Asks a servant `questions`; their menu comes back after each answer.
+fn ask(engine: &mut Engine, client: &mut HarnessClient, npc: &str, questions: &[&str]) -> Conversation {
+    let want = id(engine, "npc", npc);
+    let (nid, level, x, z) = engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .filter(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (n.npc.uid.nid(), c.y(), c.x(), c.z())
+        })
+        .next()
+        .unwrap_or_else(|| panic!("{npc} is spawned"));
+    tele(engine, client, level, free_beside(level, x, z));
+    talk_to(client, nid);
+    let talk = converse(engine, client, questions, 600);
+    let menu = talk.unanswered.as_ref().map(Vec::len);
+    assert_eq!(menu, Some(5), "{npc}: {:?}", talk.texts);
     talk
 }
 
@@ -330,6 +353,96 @@ fn kings_ransom_start_break_in_and_hand_in_the_clues() {
 
         let t = talk(engine, &mut client, "murderguard", &[]);
         says(&t, &["Find out all you can about the Sinclair family history."]);
+        no_errors(engine);
+    });
+}
+
+const NIGHT: &str = "Tell me about the night";
+const LAST_SAW: &str = "When did you last see Anna Sinclair";
+const DAGGER: &str = "Tell me about the dagger.";
+const THREAD: &str = "Tell me about the thread.";
+const POISON: &str = "Tell me about the poison.";
+const ALL: [&str; 5] = [NIGHT, LAST_SAW, DAGGER, THREAD, POISON];
+
+/// The servants, their `kr_varp2` proof bit and a line only they say.
+const SERVANTS: [(&str, i32, &str); 6] = [
+    ("stanford_the_gardener", 11, "I worked out here 'til late."),
+    ("pierre_the_family_dog_handler", 7, "I fed the dog and went to the inn in town."),
+    ("hobbes_the_butler", 8, "I was tidying the bedrooms most of the afternoon"),
+    ("louisa_the_cook", 9, "I told Carol to buy some for the drains."),
+    ("mary_the_maid", 10, "I was cleaning the library."),
+    ("donovan_the_family_handyman", 6, "I'm a very heavy sleeper."),
+];
+
+#[test]
+fn kings_ransom_anna_s_deal_and_the_servants_testimony() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "kr_anna", 45);
+        // The clues handed in, the gossip told what the guard asked.
+        set_var(engine, &client, "kr_varp1", 15 | 7 << FORM | 1 << 14);
+        set_var(engine, &client, "murdersus", 1);
+
+        let t = talk(
+            engine,
+            &mut client,
+            "gossipy_man",
+            &["Tell me about the family.", "Tell me about Anna Sinclair.", "Never mind."],
+        );
+        says(
+            &t,
+            &[
+                "Their history? Oh what a lurid tale that is!",
+                "great friends with King Ulthas",
+                "no lawyer in Gielinor will represent her",
+            ],
+        );
+        assert_eq!(stage(engine, &client), 20);
+        let t = talk(engine, &mut client, "gossipy_man", &["Tell me where", "Never mind."]);
+        says(&t, &["Could I ask you about the Sinclair family again?", "At the Seers' Village courthouse."]);
+        let t = talk(engine, &mut client, "murderguard", &[]);
+        says(&t, &["At the Seers' Village courthouse."]);
+        let t = talk(engine, &mut client, "csi_court_clerk", &[]);
+        says(&t, &["It means she won't be demanding things from me."]);
+
+        let t = talk(engine, &mut client, "kr_multi_murderer", &["No, thank you."]);
+        says(&t, &["I need a defence lawyer."]);
+        assert_eq!(stage(engine, &client), 20);
+        let t = talk(engine, &mut client, "kr_multi_murderer", &["Okay, I guess"]);
+        says(&t, &["She hands you a thread.", "You can use it as evidence."]);
+        assert_eq!(stage(engine, &client), 25);
+        assert_eq!(held(engine, &client, "murderthreadg"), 1);
+        assert_eq!(bit(engine, &client, 31), 1);
+        let t = talk(engine, &mut client, "kr_multi_murderer", &[]);
+        says(&t, &["I'm working on it."]);
+
+        let t = talk(engine, &mut client, "gossipy_man", &[]);
+        says(&t, &["I hear you're the defence lawyer for Anna, now."]);
+        let t = talk(engine, &mut client, "murderguard", &[]);
+        says(&t, &["You'll be aiding a murderer."]);
+
+        // Without the thread that question does not count.
+        drop_all(engine, &client);
+        let t = ask(engine, &mut client, "stanford_the_gardener", &ALL);
+        says(&t, &["I seem to have forgotten the thread"]);
+        assert_eq!((var(engine, &client, "kr_varp2") >> 11) & 1, 0);
+        let t = talk(engine, &mut client, "kr_multi_murderer", &[]);
+        says(&t, &["I need a piece of thread from the clothes you wore"]);
+        assert_eq!(held(engine, &client, "murderthreadg"), 1);
+
+        for (npc, proof, line) in &SERVANTS[..5] {
+            let t = ask(engine, &mut client, npc, &ALL);
+            says(&t, &[line, "could be Anna's or David's."]);
+            assert_eq!((var(engine, &client, "kr_varp2") >> proof) & 1, 1, "{npc}");
+        }
+        // One question short of the last servant.
+        let (npc, proof, line) = SERVANTS[5];
+        ask(engine, &mut client, npc, &ALL[..4]);
+        assert_eq!((var(engine, &client, "kr_varp2") >> proof) & 1, 0);
+        assert_eq!(stage(engine, &client), 25);
+        let t = ask(engine, &mut client, npc, &ALL);
+        says(&t, &[line]);
+        assert_eq!(stage(engine, &client), 30);
         no_errors(engine);
     });
 }
