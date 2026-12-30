@@ -100,6 +100,7 @@ switch_obj(last_useitem) {
             return;
         }
         %golem_head_open = 1;
+        // STAND-IN: that it shuts by itself, and after 10 ticks, has no source. The key opens it again.
         softtimer(golem_head, 10);
         mes("The golem's skull opens.");
     case golem_program :
