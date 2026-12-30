@@ -374,12 +374,18 @@ fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until:
 fn watch_fight(engine: &mut Engine, client: &mut HarnessClient) -> Vec<String> {
     // As the client does while idle; without it the engine drops the player.
     client.send(ClientProt::NoTimeout, &[]);
+    let before = engine.harness_player(client.pid).map(|p| p.pathing.coord);
+    let foe = npc(engine, &MOTHER).or_else(|| npc(engine, &["horror_dagannoth_jr4"]));
     engine.tick();
     let packets = client.packets();
     let mut chat: Vec<String> = HarnessClient::game_messages(&packets)
         .into_iter()
         .map(|(_, m)| m)
         .collect();
+    assert!(
+        engine.harness_player(client.pid).is_some(),
+        "the player was dropped at {before:?}, foe {foe:?}: {chat:?}"
+    );
     if !settexts(&packets).is_empty() {
         chat.extend(converse(engine, client, &[], 400).messages);
     }
@@ -405,6 +411,22 @@ fn awaited(engine: &mut Engine, client: &mut HarnessClient, names: &[&str]) {
 fn horror_from_the_deep_plays_from_start_to_reward() {
     let _turn = runner::take_turn(&TURN);
     runner::on_loaded_engine(|engine| {
+        // TEMPORARY: every panic, the engine's caught ones too.
+        static AT: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
+        std::panic::set_hook(Box::new(|info| {
+            let mut at = AT.lock().unwrap();
+            at.push_str(&info.to_string());
+            at.push('\n');
+        }));
+        if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| play(engine))).is_err() {
+            let at = AT.lock().unwrap().clone();
+            panic!("{at}");
+        }
+    });
+}
+
+fn play(engine: &mut Engine) {
+    {
         engine.harness_reset();
         let _ = engine.script_errors.take();
         let mut client = engine
@@ -652,7 +674,7 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
         assert_eq!(held(engine, &client, "horror_casket"), 1, "the casket");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
-    });
+    }
 }
 
 /// The quest's progress and the god books claimed are varbits of these; a save
