@@ -1,0 +1,301 @@
+// Barbarian Training's pyre ships: a ship carved from logs at a pyre site on Otto's lake, a
+// long dead barbarian's bones on it, and fire. Levels and XP: RuneScape Wiki, Template:Pyre
+// ships, oldid 592583 (2011-02-16). Behaviour: Barbarian Training, Chewed bones, Mangled bones
+// and Ferocious barbarian spirit, May 2011. The site and boats are the cache's (map l39_54).
+
+[oploc1,brut_burned_ground]
+def_coord $boat = ~pyre_boat_coord(loc_coord);
+if ($boat = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (loc_find($boat, brut_pyre_boat_station_unused) = false) {
+    mes("You must wait until the spot is not in use.");
+    return;
+}
+def_int $slot = ~pyre_log_slot;
+if (%brut_fire < 3 | $slot = -1 | inv_total(inv, brut_barbarian_bones) + inv_total(inv, brut_barbarian_bones_bad) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $bones = brut_barbarian_bones;
+if (inv_total(inv, brut_barbarian_bones) = 0) {
+    $bones = brut_barbarian_bones_bad;
+}
+def_obj $log = inv_getobj(inv, $slot);
+def_int $level = ~pyre_level($log);
+// 2011 names magic logs here; the other woods follow the same sentence.
+if (stat(firemaking) < $level | stat(crafting) < $level) {
+    mes("You need at least <tostring($level)> skill in Crafting and Firemaking to use <lowercase(oc_name($log))> on a pyre.");
+    return;
+}
+def_namedobj $axe = ~woodcutting_axe_checker(false);
+if ($axe = null | (inv_total(inv, tinderbox) = 0 & ~barbfire_held_bow = null)) {
+    ~displaymessage(^dm_default);
+    return;
+}
+p_stopaction;
+inv_delslot(inv, $slot);
+inv_del(inv, $bones, 1);
+
+// STAND-IN: the ticks of every step below, the recordings give no count.
+anim(oc_param($axe, woodcutting_anim), 0);
+~pyre_boat_step(brut_pyre_boat_station_unused, brut_pyre_boat_station_stage1, $boat);
+p_delay(2);
+~pyre_boat_step(brut_pyre_boat_station_stage1, brut_pyre_boat_station_stage2, $boat);
+p_delay(2);
+~pyre_boat_step(brut_pyre_boat_station_stage2, brut_pyre_boat_station_stage3, $boat);
+~givexp(crafting, ~pyre_crafting_xp($log));
+p_delay(1);
+anim(human_pickupfloor, 0);
+~pyre_boat_step(brut_pyre_boat_station_stage3, brut_pyre_boat_station_stage3_bones, $boat);
+p_delay(1);
+anim(human_createfire, 0);
+p_delay(2);
+~pyre_boat_step(brut_pyre_boat_station_stage3_bones, brut_pyre_boat_station_on_fire, $boat);
+~givexp(firemaking, ~pyre_firemaking_xp($log));
+anim(null, 0);
+p_delay(3);
+~pyre_boat_step(brut_pyre_boat_station_on_fire, brut_pyre_boat_station_launched, $boat);
+p_delay(3);
+if (loc_find($boat, brut_pyre_boat_station_launched) = true) {
+    // Reverts to the empty station by itself.
+    loc_change(brut_pyre_boat_station_sink, 4);
+}
+// Either kind counts for the Fremennik diary. Unsourced stage number.
+%brut_craft_ship = 1;
+if ($bones = brut_barbarian_bones_bad) {
+    ~pyre_angry_spirit;
+    return;
+}
+~pyre_peaceful_spirit($boat, ~pyre_bones_count($log));
+
+// The boat station in the water beside each pyre site.
+[proc,pyre_boat_coord](coord $site)(coord)
+switch_coord($site) {
+    case 0_39_54_7_42, 0_39_54_7_43 : return(0_39_54_7_42);
+    case 0_39_54_10_62, 0_39_54_11_62 : return(0_39_54_10_60);
+    case 0_39_54_22_63, 0_39_54_23_63 : return(0_39_54_22_61);
+}
+return(null);
+
+[proc,pyre_boat_step](loc $from, loc $to, coord $boat)
+if (loc_find($boat, $from) = true) {
+    loc_change($to, 30);
+}
+
+// The first held log a pyre takes, or -1.
+[proc,pyre_log_slot]()(int)
+def_int $slot = 0;
+while ($slot < inv_size(inv)) {
+    def_obj $obj = inv_getobj(inv, $slot);
+    if ($obj ! null) {
+        if (~pyre_level($obj) ! -1) {
+            return($slot);
+        }
+    }
+    $slot = calc($slot + 1);
+}
+return(-1);
+
+[proc,pyre_level](obj $log)(int)
+switch_obj($log) {
+    case logs, achey_tree_logs : return(11);
+    case oak_logs : return(25);
+    case willow_logs : return(40);
+    case teak_logs : return(45);
+    case arctic_pine_log : return(52);
+    case maple_logs : return(55);
+    case mahogany_logs : return(60);
+    case eucalyptus_logs : return(68);
+    case yew_logs : return(70);
+    case magic_logs : return(85);
+}
+return(-1);
+
+// In tenths.
+[proc,pyre_crafting_xp](obj $log)(int)
+switch_obj($log) {
+    case oak_logs : return(150);
+    case willow_logs : return(225);
+    case teak_logs : return(262);
+    case arctic_pine_log : return(312);
+    case maple_logs : return(337);
+    case mahogany_logs : return(393);
+    // STAND-IN: the 2011 table has no eucalyptus row; between mahogany and yew.
+    case eucalyptus_logs : return(450);
+    case yew_logs : return(506);
+    case magic_logs : return(759);
+}
+return(100);
+
+// In tenths.
+[proc,pyre_firemaking_xp](obj $log)(int)
+switch_obj($log) {
+    case oak_logs : return(600);
+    case willow_logs : return(900);
+    case teak_logs : return(1050);
+    case arctic_pine_log : return(1250);
+    case maple_logs : return(1350);
+    case mahogany_logs : return(1575);
+    // STAND-IN: as the Crafting XP above.
+    case eucalyptus_logs : return(1800);
+    case yew_logs : return(2025);
+    case magic_logs : return(3038);
+}
+return(400);
+
+// Burials a chewed-bones ship blesses.
+[proc,pyre_bones_count](obj $log)(int)
+switch_obj($log) {
+    case oak_logs, willow_logs : return(2);
+    case teak_logs, arctic_pine_log, maple_logs : return(3);
+    // STAND-IN: eucalyptus as mahogany and yew.
+    case mahogany_logs, eucalyptus_logs, yew_logs : return(4);
+    case magic_logs : return(5);
+}
+return(1);
+
+[proc,pyre_peaceful_spirit](coord $boat, int $blessed)
+%brut_prayer_total = min(calc(%brut_prayer_total + $blessed), 255);
+npc_add($boat, brut_ascending_spirit, 6);
+npc_anim(brut_ascending_spirit, 0);
+mes("The ancient barbarian is laid to rest. Your future prayer training is blessed, as his spirit ascends to a glorious afterlife. Spirits drop an object into your pack.");
+def_int $count = 1;
+def_obj $reward = ~pyre_reward;
+if ($reward = deathrune | $reward = bloodrune | $reward = naturerune) {
+    $count = 10;
+}
+if ($reward = rune_knife) {
+    $count = 20;
+}
+if ($reward = rune_arrow) {
+    $count = 10;
+}
+if (inv_freespace(inv) > 0 | (oc_stackable($reward) = true & inv_total(inv, $reward) > 0)) {
+    inv_add(inv, $reward, $count);
+} else {
+    obj_add(coord, $reward, $count, ^lootdrop_duration);
+}
+
+// STAND-IN: every rate, and which potions, runes and ammunition; 2011 names only the kinds.
+[proc,pyre_reward]()(obj)
+if (random(128) = 0) {
+    return(brut_dragon_full_helm);
+}
+switch_int(random(9)) {
+    case 0 : return(3dose2attack);
+    case 1 : return(3dose2strength);
+    case 2 : return(3doseprayerrestore);
+    case 3 : return(deathrune);
+    case 4 : return(bloodrune);
+    case 5 : return(naturerune);
+    case 6 : return(rune_knife);
+    case 7 : return(rune_arrow);
+}
+return(4doseprayerrestore);
+
+[proc,pyre_angry_spirit]
+npc_add(map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk), brut_angry_spirit_bad, 500);
+npc_anim(brut_angry_spirit_appear, 0);
+%npc_aggressive_player = uid;
+%npc_lastcombat = sub(^max_32bit_int, 8);
+npc_setmode(opplayer2);
+
+[ai_queue3,brut_angry_spirit_bad]
+gosub(npc_death);
+// "Always drops nothing". STAND-IN: the rates, one roll in two, then one item alike.
+if (npc_findhero = ^false | random(2) = 0) {
+    return;
+}
+~pyre_angry_drop;
+
+// The May 2011 Ferocious barbarian spirit page's drops.
+[proc,pyre_angry_drop]
+def_int $count = 1;
+// Case 32 keeps the scimitar.
+def_obj $drop = rune_scimitar;
+switch_int(random(33)) {
+    case 0 : $drop = rune_battleaxe;
+    case 1 : $drop = rune_mace;
+    case 2 : $drop = adamant_battleaxe;
+    case 3 : $drop = adamant_mace;
+    case 4 : $drop = brut_bronze_spear;
+    case 5 : $drop = steel_scimitar;
+    case 6 : $drop = steel_longsword;
+    case 7 : $drop = brut_iron_spear;
+    case 8 : $drop = brut_steel_spear;
+    case 9 : $drop = brut_mithril_spear;
+    case 10 : $drop = brut_adamant_spear;
+    case 11 : $drop = battlestaff;
+    case 12 : $drop = mithril_sq_shield;
+    case 13 : $drop = steel_full_helm;
+    case 14 : $drop = steel_kiteshield;
+    case 15 : $drop = iron_kiteshield;
+    case 16 : $drop = iron_plateskirt;
+    case 17 : $drop = dragon_med_helm;
+    case 18 :
+        $drop = adamant_knife;
+        $count = calc(20 + random(11));
+    case 19 :
+        $drop = rune_arrow;
+        $count = 10;
+    case 20 :
+        $drop = xbows_grapple_tip_bolt_mithril_rope;
+        $count = 2;
+    case 21 :
+        $drop = xbows_crossbow_bolts_runite;
+        $count = 10;
+    case 22 :
+        $drop = xbows_crossbow_bolts_silver;
+        $count = 5;
+    case 23 :
+        $drop = deathrune;
+        $count = calc(7 + random(3));
+    case 24 :
+        $drop = coins;
+        // STAND-IN: the page's "106,142", read as the two amounts.
+        $count = 106;
+        if (random(2) = 0) {
+            $count = 142;
+        }
+    case 25 : $drop = cert_big_bones;
+    case 26 :
+        $drop = silver_bar;
+        $count = 2;
+    case 27 :
+        $drop = shark;
+        $count = 3;
+    case 28 : $drop = cert_adamantite_bar;
+    case 29 : $drop = cert_runite_bar;
+    case 30 : $drop = yew_shortbow;
+    case 31 :
+        $drop = yew_logs;
+        $count = 3;
+}
+if ($drop = cert_big_bones) {
+    $count = 10;
+}
+obj_add(npc_coord, $drop, $count, ^lootdrop_duration);
+
+// Each burial or scattering after a chewed-bones ship uses up one blessing.
+// STAND-IN: 2011 says only "up to 300%", so a blessed one pays three times over (extra 200%).
+[proc,pyre_prayer_bonus](int $exp)
+if (%brut_prayer_total < 1) {
+    return;
+}
+%brut_prayer_total = calc(%brut_prayer_total - 1);
+~givexp(prayer, multiply($exp, 2));
+
+// Rummaging the barbarians' skeletons in the Ancient Cavern.
+[oploc1,brut_skel_floor1]
+// Without two free slots the bones "disintegrate" (Mangled bones, May 2011).
+if (inv_freespace(inv) < 2) {
+    return;
+}
+anim(human_pickupfloor, 0);
+p_delay(1);
+// STAND-IN: the page says "may find"; one in two.
+if (random(2) = 0) {
+    inv_add(inv, brut_barbarian_bones_bad, 1);
+}

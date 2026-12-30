@@ -15,6 +15,7 @@ inv_delslot(inv, $slot);
 // 289 pays with stat_advance, here and below; 2011's xp counter
 // counts what ~givexp pays (player/scripts/xp.rs2).
 ~givexp(prayer, oc_param($last_item, bone_exp));
+~pyre_prayer_bonus(oc_param($last_item, bone_exp));
 mes("You bury the bones.");
 ~task_lumbridge_beginner(385);
 
