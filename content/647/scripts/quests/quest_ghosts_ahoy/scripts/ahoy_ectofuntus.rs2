@@ -1,0 +1,198 @@
+// The Ectofuntus, only as far as Ghosts Ahoy needs it: ecto-tokens. The wiki (2011): grind bones into an
+// empty pot at the hopper on the floor above, fill a bucket with slime from the pool below, worship with
+// both for four times the bones' burying Prayer xp, and collect five ecto-tokens a worship from a Ghost
+// disciple (rev 4282217). The hopper grinds every bone carried. Not built: the handle and the chute as
+// steps of their own, the manual grinder, the grinding animations.
+// STAND-IN: every message here; the limit of 53 worships awaiting collection (the varbit holds 0-63).
+
+[oploc1,ahoy_grinder_loader]
+def_int $ground = 0;
+$ground = calc($ground + ~ahoy_grind(bones, pot_bonemeal));
+$ground = calc($ground + ~ahoy_grind(bat_bones, pot_bonemeal_bat));
+$ground = calc($ground + ~ahoy_grind(big_bones, pot_bonemeal_big));
+$ground = calc($ground + ~ahoy_grind(bones_burnt, pot_bonemeal_burnt));
+$ground = calc($ground + ~ahoy_grind(tbwt_burnt_jogre_bones, pot_bonemeal_burnt_jogre));
+$ground = calc($ground + ~ahoy_grind(babydragon_bones, pot_bonemeal_babydragon));
+$ground = calc($ground + ~ahoy_grind(dragon_bones, pot_bonemeal_dragon));
+$ground = calc($ground + ~ahoy_grind(wolf_bones, pot_bonemeal_wolf));
+$ground = calc($ground + ~ahoy_grind(mm_small_ninja_monkey_bones, pot_bonemeal_small_ninja_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_medium_ninja_monkey_bones, pot_bonemeal_medium_ninja_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_normal_gorilla_monkey_bones, pot_bonemeal_normal_gorilla_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_bearded_gorilla_monkey_bones, pot_bonemeal_bearded_gorilla_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_normal_monkey_bones, pot_bonemeal_normal_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_small_zombie_monkey_bones, pot_bonemeal_small_zombie_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_large_zombie_monkey_bones, pot_bonemeal_large_zombie_monkey));
+$ground = calc($ground + ~ahoy_grind(mm_skeleton_bones, pot_bonemeal_skeleton));
+$ground = calc($ground + ~ahoy_grind(tbwt_jogre_bones, pot_bonemeal_jogre));
+$ground = calc($ground + ~ahoy_grind(zogre_bones, pot_bonemeal_zogre));
+$ground = calc($ground + ~ahoy_grind(zogre_ancestral_bones_fayg, pot_bonemeal_ancestral_fayg));
+$ground = calc($ground + ~ahoy_grind(zogre_ancestral_bones_raurg, pot_bonemeal_ancestral_raurg));
+$ground = calc($ground + ~ahoy_grind(zogre_ancestral_bones_ourg, pot_bonemeal_ancestral_ourg));
+$ground = calc($ground + ~ahoy_grind(tbwt_beast_bones, pot_bonemeal_beast));
+$ground = calc($ground + ~ahoy_grind(dagannoth_king_bones, pot_bonemeal_dagannoth));
+$ground = calc($ground + ~ahoy_grind(wyvern_bones, pot_bonemeal_wyvern));
+$ground = calc($ground + ~ahoy_grind(frost_dragon_bones, pot_bonemeal_frost_dragon));
+if ($ground = 0) {
+    mes("You need some bones and an empty pot.");
+    return;
+}
+mes("You grind the bones into the pot.");
+
+[proc,ahoy_grind](obj $bone, namedobj $pot)(int)
+def_int $done = 0;
+while (inv_total(inv, $bone) > 0 & inv_total(inv, pot_empty) > 0) {
+    inv_del(inv, $bone, 1);
+    inv_del(inv, pot_empty, 1);
+    inv_add(inv, $pot, 1);
+    $done = calc($done + 1);
+}
+return($done);
+
+[oploc1,ahoy_ectofuntus]
+if (inv_total(inv, bucket_ectoplasm) = 0) {
+    mes("You need a bucket of slime and a pot of bonemeal to worship.");
+    return;
+}
+if (%ahoy_ectotokens_to_collect >= 53) {
+    mes("Collect your ecto-tokens from a ghost disciple first.");
+    return;
+}
+if (~ahoy_worship(pot_bonemeal, bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_bat, bat_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_big, big_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_burnt, bones_burnt) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_burnt_jogre, tbwt_burnt_jogre_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_babydragon, babydragon_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_dragon, dragon_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_wolf, wolf_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_small_ninja_monkey, mm_small_ninja_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_medium_ninja_monkey, mm_medium_ninja_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_normal_gorilla_monkey, mm_normal_gorilla_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_bearded_gorilla_monkey, mm_bearded_gorilla_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_normal_monkey, mm_normal_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_small_zombie_monkey, mm_small_zombie_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_large_zombie_monkey, mm_large_zombie_monkey_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_skeleton, mm_skeleton_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_jogre, tbwt_jogre_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_zogre, zogre_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_ancestral_fayg, zogre_ancestral_bones_fayg) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_ancestral_raurg, zogre_ancestral_bones_raurg) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_ancestral_ourg, zogre_ancestral_bones_ourg) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_beast, tbwt_beast_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_dagannoth, dagannoth_king_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_wyvern, wyvern_bones) = ^true) {
+    return;
+}
+if (~ahoy_worship(pot_bonemeal_frost_dragon, frost_dragon_bones) = ^true) {
+    return;
+}
+mes("You need a bucket of slime and a pot of bonemeal to worship.");
+
+[proc,ahoy_worship](namedobj $pot, obj $bone)(boolean)
+if (inv_total(inv, $pot) = 0) {
+    return(^false);
+}
+inv_del(inv, $pot, 1);
+inv_del(inv, bucket_ectoplasm, 1);
+inv_add(inv, pot_empty, 1);
+inv_add(inv, bucket_empty, 1);
+~givexp(prayer, multiply(oc_param($bone, bone_exp), 4));
+%ahoy_ectotokens_to_collect = calc(%ahoy_ectotokens_to_collect + 1);
+mes("You put the bonemeal and the slime into the Ectofuntus.");
+return(^true);
+
+[opnpc1,ahoy_disciple] @ahoy_collect_tokens;
+[opnpc3,ahoy_disciple] @ahoy_collect_tokens;
+
+[label,ahoy_collect_tokens]
+def_int $worships = %ahoy_ectotokens_to_collect;
+if ($worships = 0) {
+    mes("You have no ecto-tokens to collect.");
+    return;
+}
+if (inv_freespace(inv) = 0 & inv_total(inv, ectotoken) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, ectotoken, multiply($worships, 5));
+%ahoy_ectotokens_to_collect = 0;
+mes("The disciple gives you your ecto-tokens.");
+
+// ---- The way up to the hopper and down to the pool ----
+[oploc1,ahoy_tower_stairs_lv1_withwall]
+p_telejump(1_57_55_17_1);
+
+[oploc1,ahoy_tower_stairs_lv1_top]
+p_telejump(0_57_54_17_62);
+
+[oploc1,ahoy_trapdoor]
+loc_change(ahoy_trapdoor_open, 500);
+
+[oploc1,ahoy_trapdoor_open]
+p_telejump(3_57_154_21_32);
+
+[oploc2,ahoy_trapdoor_open]
+loc_change(ahoy_trapdoor, 500);
+
+[oploc1,ahoy_ladder_from_cellar]
+p_telejump(0_57_54_6_63);
+
+[oploc1,ahoy_cavern_stairs_top]
+switch_int (coordy(loc_coord)) {
+    case 3 : p_telejump(2_57_154_40_32);
+    case 2 : p_telejump(1_57_154_27_32);
+    case default : p_telejump(0_57_154_35_32);
+}
+
+[oploc1,ahoy_cavern_stairs]
+switch_int (coordy(loc_coord)) {
+    case 0 : p_telejump(1_57_154_39_32);
+    case 1 : p_telejump(2_57_154_23_32);
+    case default : p_telejump(3_57_154_44_32);
+}

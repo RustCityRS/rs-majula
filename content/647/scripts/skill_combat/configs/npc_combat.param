@@ -10,6 +10,12 @@ default=human_unarmedpunch
 type=seq
 default=human_death
 
+// Ticks this npc stays from its last hit, where a recording shows another time than its death
+// anim's in npc_death.enum. 0: none measured.
+[death_ticks]
+type=int
+default=0
+
 [spawn_anim]
 type=seq
 default=null

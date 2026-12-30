@@ -98,7 +98,13 @@ if (%burgh_store_stocked = 0) {
 ~openshop(burgh_general_store, 550, 1000, 20, "Aurel's Supplies");
 
 // Cornelius, the bank teller.
+// An npc's click runs the trigger of the npc that is placed, the multinpc, not of the form it shows.
+[opnpc1,burgh_potential_bank_teller_multinpc]
+@myreque2_teller;
 [opnpc1,burgh_potential_bank_teller]
+@myreque2_teller;
+
+[label,myreque2_teller]
 if (%burgh_bank_booth_open = 0) {
     ~chatplayer("<p,neutral>What should I do now?");
     ~chatnpc("<p,angry>Fix the floopin bank would ya! We's not had a place to store our valuables in ages! Get on with ya and get that booth fixed!");

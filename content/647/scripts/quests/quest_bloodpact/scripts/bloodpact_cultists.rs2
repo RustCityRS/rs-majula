@@ -41,7 +41,7 @@ def_int $duration = ~player_projectile(npc_coord, coord, uid, npc_param(proj_tra
 ~playerhit_n_ranged(true, $damage, $duration, npc_param(attackrate));
 
 // Caitlin: magic (Xenia, May 2011: "the second cultist was using magic"); the dark wizards' turn.
-// 2011's spell is Wind Rush (Xenia's staff tips, F and D); its engine row is ^wind_strike.
+// 2011's spell is Wind Rush (Xenia's staff tips, F and D).
 [ai_queue1,caitlin] ~npc_default_retaliate_ap;
 [ai_opplayer2,caitlin] ~bloodpact_caitlin_attack;
 [ai_applayer2,caitlin] ~bloodpact_caitlin_attack;
@@ -61,7 +61,7 @@ if (~npc_check_notcombat_self = false) {
 npc_setmode(applayer2);
 // Every 4 ticks: her hits land @305.8, 308.4, 310.6, 313.0 and 315.6 on F (trnXcXDKn6Y, 2011-03-08),
 // 2.45 s apart; on G (2011-05-20) @197.8-208.6 five gaps average 2.2 s.
-~npc_cast_spell_with_forced_max_hit(^wind_strike, 4, 3);
+~npc_cast_spell_with_forced_max_hit(^wind_rush, 4, 3);
 
 // Down, not dead: each cultist kneels as its defeated form, to be talked to (T: "After defeating
 // Kayle"; cache 786's lumbcat_*_defeated have Talk-to). The swap is at once, and the defeated
