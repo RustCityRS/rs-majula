@@ -90,7 +90,8 @@ switch_int (%fenk_quest) {
 // Thieving (wiki oldid=526999). The scroll's message and reward lines are the wiki's picture of
 // it, File:Creature of Fenkenstrain reward.png, revision of 2009-10-05 (current until
 // 2012-02-19). No source found: a chance of failing (it always
-// works), the line under 25 Thieving (he only says what he says before), any line for the pick.
+// works), the line under 25 Thieving (he only says what he says before). The pick's chat line:
+// the recordings listed on the PR (https://youtu.be/RoR6zLGrRoY).
 [label,fenk_pickpocket]
 if (%fenk_quest >= ^fenk_complete) {
     return;
@@ -108,11 +109,34 @@ anim(human_pickpocket, 0);
 // STAND-IN: the pickpocket length is not known; 1 tick.
 p_delay(1);
 inv_add(inv, ring_of_charos, 1);
+mes("You steal the Ring of Charos from Fenkenstrain.");
 stat_advance(thieving, 10000);
 %fenk_quest = ^fenk_complete;
 ~send_quest_progress(^questlist_fenk, %fenk_quest, ^fenk_complete);
 // STAND-IN: the scroll's model zoom is not known; 250.
 ~send_quest_complete2(^questlist_fenk, ring_of_charos, 250, ^fenk_questpoints, "You have completed Creature of Fenkenstrain!", "Ring of Charos|1000 Thieving XP");
+
+// A lost ring is picked from him again where he hides.
+// STAND-IN: one source (the wiki's "Ring of charos", oldid=4304965, 2011-05-21); given while no
+// ring is held, worn or banked, with the quest's line and pick length.
+[opnpc3,fenk_fenkenstrain_in_tower]
+if (%fenk_quest < ^fenk_complete) {
+    return;
+}
+if (inv_total(inv, ring_of_charos) > 0 | inv_total(worn, ring_of_charos) > 0 | inv_total(bank, ring_of_charos) > 0) {
+    return;
+}
+if (inv_total(inv, ring_of_charos_unlocked) > 0 | inv_total(worn, ring_of_charos_unlocked) > 0 | inv_total(bank, ring_of_charos_unlocked) > 0) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    ~displaymessage(^dm_invspace);
+    return;
+}
+anim(human_pickpocket, 0);
+p_delay(1);
+inv_add(inv, ring_of_charos, 1);
+mes("You steal the Ring of Charos from Fenkenstrain.");
 
 // "Post-Quest Dialogue".
 [opnpc1,fenk_creature_released]

@@ -17,6 +17,7 @@ use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::names::com;
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -870,25 +871,7 @@ const RIKI: &str = "dwarf_city_shop_sculpture_model_multi";
 /// Teleports beside the nearest spawn of `name`.
 fn go(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
     let nid = npc_near(engine, client, name);
-    let c = engine
-        .npc_list
-        .npcs
-        .iter()
-        .flatten()
-        .find(|n| n.npc.uid.nid() == nid)
-        .unwrap()
-        .npc
-        .pathing
-        .coord;
-    // The Consortium's npcs are upstairs, some behind a desk.
-    let level = c.y();
-    let (x, z) = [1i16, 2]
-        .into_iter()
-        .flat_map(|d| [(d, 0i16), (-d, 0), (0, d), (0, -d)])
-        .map(|(dx, dz)| (c.x().wrapping_add_signed(dx), c.z().wrapping_add_signed(dz)))
-        .find(|&(x, z)| !rsmod::is_flagged(x, z, level, 0x100 | 0x200000))
-        .unwrap_or_else(|| panic!("a walkable tile by {name}"));
-    engine.harness_telejump(client.pid, x, level, z);
+    world::meet(engine, client.pid, nid);
     settle(engine, client, 3);
 }
 
@@ -1303,6 +1286,17 @@ const NOTES: &str = "dwarf_meeting_notes1";
 /// Reports to Veldaban with `choices` and checks what the quest's end pays.
 fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
     let mut client = login(engine, name, supporting(2), COMMANDER);
+    // Veldaban walks about; the meeting's end puts the player at his usual place, and who skips the
+    // meeting stays where the two talked.
+    let veldaban = npc_near(engine, &client, "dwarf_city_black_guard_leader");
+    world::meet(engine, client.pid, veldaban);
+    settle(engine, &mut client, 2);
+    let place = if choices.iter().any(|c| c.starts_with("I want to attend")) {
+        COMMANDER
+    } else {
+        let at = engine.get_npc(veldaban).unwrap().npc.pathing.coord;
+        (at.x(), at.z())
+    };
     let xp = engine.harness_player(client.pid).unwrap().stats.xp;
     let qp = named_varp(engine, &client, "qp");
     let t = talk(
@@ -1330,8 +1324,8 @@ fn finish(engine: &mut Engine, name: &str, choices: &[&str]) -> Conversation {
     assert_eq!(held(engine, &client, NOTES), 1, "the meeting's notes");
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     assert!(
-        c.x().abs_diff(COMMANDER.0) <= 3 && c.z().abs_diff(COMMANDER.1) <= 3 && c.y() == 0,
-        "back beside Veldaban"
+        c.x().abs_diff(place.0) <= 3 && c.z().abs_diff(place.1) <= 3 && c.y() == 0,
+        "beside Veldaban: {c:?}, not by {place:?}"
     );
     engine.harness_close_modal(client.pid);
     settle(engine, &mut client, 2);
@@ -1358,7 +1352,10 @@ fn the_meeting_is_attended_and_the_quest_ends() {
         let t = finish(
             engine,
             "gdmeeting",
-            &["I'm ready.", "I want to attend, no matter how long it takes!"],
+            &[
+                "I'm ready.",
+                "I want to attend, no matter how long it takes!",
+            ],
         );
         says(
             &t,

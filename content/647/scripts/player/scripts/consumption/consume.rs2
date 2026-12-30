@@ -114,6 +114,10 @@ if ($eat_delay ! null) {
     }
     %eat_delay = calc(map_clock + $eat_delay);
 }
+// A Soul's Bane: eating heals the hopeless creature being fought.
+if ($eat_delay ! null) {
+    ~soulbane_hope_eat;
+}
 
 if ($skill_delay ! null) {
     %action_delay = calc(%action_delay + $skill_delay);

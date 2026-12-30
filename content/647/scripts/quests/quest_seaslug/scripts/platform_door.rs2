@@ -1,0 +1,5 @@
+// The doors of the Fishing Platform's rooms (slug2_village_poordoor, also in Witchaven). The
+// cache has no open form, so the door swings on itself while the player steps through (the
+// swing and its sound are the general door's; no 2011 source for them).
+[oploc1,slug2_village_poordoor]
+~open_and_close_door(slug2_village_poordoor, ~check_axis(coord, loc_coord, loc_angle), false);
