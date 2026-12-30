@@ -19,3 +19,4 @@ if ($ashes ! impious_ashes & $ashes ! accursed_ashes & $ashes ! infernal_ashes) 
 }
 inv_delslot(inv, $slot);
 ~givexp(prayer, oc_param($ashes, bone_exp));
+~pyre_prayer_bonus(oc_param($ashes, bone_exp));
