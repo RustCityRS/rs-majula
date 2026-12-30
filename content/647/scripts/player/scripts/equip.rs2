@@ -182,6 +182,10 @@ if (p_finduid(uid) = true) {
 // runs it). The Castle Wars standard effect waits for Castle Wars, which 647
 // has not ported: ~castlewars_flag_drop does not exist in 647 yet.
 [proc,unequip_effect](obj $obj, int $update_all)
+// Recruitment Drive's bridge room: what is taken off is set down.
+if ($obj = rd_fox | $obj = rd_chicken | $obj = rd_sack) {
+    ~rd_put_down($obj);
+}
 if($obj = elemental_shield & inv_getobj(worn, ^wearpos_lhand) = null) {
     sound_synth(shield_appear, 1, 0);
 }

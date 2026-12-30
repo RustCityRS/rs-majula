@@ -24,6 +24,8 @@ cleartimer(rd_patience);
 // arrival is read from the lines themselves.
 [proc,rd_room_intro](int $room)
 switch_int ($room) {
+    case 1 : ~rd_spishyus_intro;
+    case 3 : ~rd_kuam_intro;
     case 2 : ~rd_table_intro;
     case 4 : ~chatnpc_specific("Sir Tinley", rd_observer_room_4, "<p,neutral>Ah, <displayname>, you have arrived. Speak to me to begin your task.");
 }

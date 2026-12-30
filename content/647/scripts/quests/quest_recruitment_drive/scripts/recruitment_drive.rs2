@@ -48,6 +48,9 @@ return(^rd_park);
 // The hook for a room's set-up: add the room's case before the player lands in it.
 [proc,rd_room_enter](int $room)
 ~rd_wits_setup($room);
+if ($room = 3) {
+    ~prayer_deactivate_all;
+}
 p_telejump(~rd_room_arrival($room));
 
 // Ends a run: the rooms' marks, their variables and every puzzle item go. Each room's own reset

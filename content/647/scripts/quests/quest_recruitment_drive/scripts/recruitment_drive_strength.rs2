@@ -1,0 +1,218 @@
+// Recruitment Drive's rooms of wits (Sir Spishyus, room 1) and combat (Sir Kuam Ferentse and Sir
+// Leye, room 3). Lines from the 2011 wiki's transcript.
+
+// -- Sir Spishyus: a fox, a chicken and a bag of grain over a bridge that takes one at a time. --
+//
+// rd_*left shows its thing at 0 and rd_*right at 1: untouched is 0/0, carried 1/0, across 1/1.
+
+[proc,rd_spishyus_intro]
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>Ah, welcome <displayname>.");
+~chatplayer("<p,quiz>Hello there. What am I supposed to be doing in this room?");
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>Well, your task is to take this fox, this chicken and this bag of wheat across that bridge there to the other side of the room.");
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>When you have done that, your task is complete.");
+~chatplayer("<p,quiz>Is that it?");
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>Well, it is not quite as simple as that may sound.");
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>Firstly, you may only carry one of the objects across the room at a time, for the bridge is old and fragile.");
+~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,neutral>Secondly, the fox wants to eat the chicken, and the chicken wants to eat the wheat. Should you ever leave the fox unattended with the chicken, or the wheat unattended with the chicken, then one of them will be eaten, and you will be unable to complete the test.");
+~chatplayer("<p,neutral>Okay, I'll see what I can do.");
+
+[opnpc1,rd_observer_room_1]
+if (%rd_room1_complete = ^true) {
+    ~chatnpc("<p,happy>Ah, well done on solving my puzzle <displayname>!");
+    return;
+}
+~chatplayer("<p,angry>Listen, this is really annoying me. Can't you just stop the fox eating the chicken or the chicken eating the wheat for me, while I carry the other stuff across the bridge?");
+~chatnpc("<p,neutral>I am afraid not, <displayname>. My task is solely to observe your progress, we have explicit instructions not to assist you in any way..");
+~chatplayer("<p,sad>No, but seriously, please? Think of the poor chicken and wheat! Being eaten!");
+~chatnpc("<p,sad>I am truly sorry, but my hands are tied. I suggest you think carefully before taking any items across the bridge with you, to ensure nothing gets eaten while you are not paying attention.");
+~chatnpc("<p,neutral>This is the only help I may give you...");
+~chatplayer("<p,neutral>Well, thanks I guess...");
+
+// The bridge runs east to west between local x 45 and 51.
+[proc,rd_bridge_west]()(boolean)
+if (modulo(coordx(coord), 64) < 48) {
+    return(true);
+}
+return(false);
+
+// Picked up, a thing is carried in its own worn slot.
+[oploc1,rd_room2_fox_multi]
+if (%rd_foxleft = 0) {
+    %rd_foxleft = 1;
+    ~rd_carry(rd_fox, ^weapon_slot);
+}
+[oploc1,rd_room2_chicken_multi]
+if (%rd_chickleft = 0) {
+    %rd_chickleft = 1;
+    ~rd_carry(rd_chicken, ^shield_slot);
+}
+[oploc1,rd_room2_grain_multi]
+if (%rd_grainleft = 0) {
+    %rd_grainleft = 1;
+    ~rd_carry(rd_sack, ^cape_slot);
+}
+[oploc1,rd_room2_fox_multi_right]
+if (%rd_foxright = 1) {
+    %rd_foxright = 0;
+    ~rd_carry(rd_fox, ^weapon_slot);
+}
+[oploc1,rd_room2_chicken_multi_right]
+if (%rd_chickright = 1) {
+    %rd_chickright = 0;
+    ~rd_carry(rd_chicken, ^shield_slot);
+}
+[oploc1,rd_room2_grain_multi_right]
+if (%rd_grainright = 1) {
+    %rd_grainright = 0;
+    ~rd_carry(rd_sack, ^cape_slot);
+}
+
+[proc,rd_carry](namedobj $item, int $slot)
+inv_setslot(worn, $slot, $item, 1);
+buildappearance(worn);
+
+// STAND-IN: how a carried thing is put down is not recorded. Taking it off (or Drop) sets it down
+// on the side of the bridge the player stands on. The room is solved with all three set down on
+// the far side.
+[proc,rd_put_down](obj $item)
+def_int $west = 0;
+if (~rd_bridge_west = true) {
+    $west = 1;
+}
+if ($item = rd_fox) {
+    %rd_foxleft = $west;
+    %rd_foxright = $west;
+} else if ($item = rd_chicken) {
+    %rd_chickleft = $west;
+    %rd_chickright = $west;
+} else {
+    %rd_grainleft = $west;
+    %rd_grainright = $west;
+}
+~rd_take_item($item);
+if (%rd_room1_complete = ^false & %rd_foxright = 1 & %rd_chickright = 1 & %rd_grainright = 1) {
+    %rd_room1_complete = ^true;
+    mes("Congratulations! You have solved this room's puzzle!");
+}
+
+[opheld5,rd_fox] ~rd_put_down(rd_fox);
+[opheld5,rd_chicken] ~rd_put_down(rd_chicken);
+[opheld5,rd_sack] ~rd_put_down(rd_sack);
+
+[oploc1,rd_bridge_left] @rd_cross_bridge;
+[oploc1,rd_bridge_right] @rd_cross_bridge;
+
+[label,rd_cross_bridge]
+def_int $carried = add(add(inv_total(worn, rd_fox), inv_total(worn, rd_chicken)), inv_total(worn, rd_sack));
+if ($carried > 1) {
+    ~chatplayer("<p,neutral>I really don't think I should be carrying more than 5 Kg across that rickety bridge...");
+    return;
+}
+def_boolean $from_west = ~rd_bridge_west;
+mes("You carefully walk across the rickety bridge...");
+if ($from_west = true) {
+    ~forcemove(^rd_bridge_east_end);
+} else {
+    ~forcemove(^rd_bridge_west_end);
+}
+if (%rd_room1_complete = ^true) {
+    return;
+}
+// What was left behind: still where it started (left at 0), or already over (right at 1).
+def_boolean $fox = false;
+def_boolean $chicken = false;
+def_boolean $grain = false;
+if ($from_west = true) {
+    if (%rd_foxright = 1) $fox = true;
+    if (%rd_chickright = 1) $chicken = true;
+    if (%rd_grainright = 1) $grain = true;
+} else {
+    if (%rd_foxleft = 0) $fox = true;
+    if (%rd_chickleft = 0) $chicken = true;
+    if (%rd_grainleft = 0) $grain = true;
+}
+if ($chicken = true & ($fox = true | $grain = true)) {
+    ~chatnpc_specific("Sir Spishyus", rd_observer_room_1, "<p,sad>No... I am very sorry. Apparently you are not up to the challenge. I will return you where you came from, better luck in the future.");
+    @rd_failed_out;
+}
+
+// -- Sir Kuam and Sir Leye: a knight no man may beat. --
+
+[proc,rd_kuam_intro]
+~chatnpc_specific("Sir Kuam Ferentse", rd_observer_room_3, "<p,neutral>Ah, <displayname>, you're finally here. Your task for this room is to defeat Sir Leye. He has been blessed by Saradomin to be undefeatable by any man, so it should be quite the challenge for you.");
+~chatnpc_specific("Sir Kuam Ferentse", rd_observer_room_3, "<p,neutral>If you are having problems, remember; A true warrior uses his wits as much as his brawn. Fight smarter, not harder.");
+~rd_leye_spawn;
+
+[opnpc1,rd_observer_room_3]
+if (%rd_room3_complete = ^true) {
+    ~chatnpc("<p,happy>Excellent work, <displayname>. Please step through the portal to meet your next challenge.");
+    return;
+}
+~rd_kuam_intro;
+
+// One Sir Leye a player; he sets on them at once.
+[proc,rd_leye_spawn]
+if (npc_find(^rd_leye_spawn, rd_combat_npc_room_3, 8, 0) = true) {
+    if (%npc_aggressive_player = uid) {
+        return;
+    }
+}
+npc_add(^rd_leye_spawn, rd_combat_npc_room_3, 1000);
+%npc_aggressive_player = uid;
+%npc_attacking_uid = uid;
+npc_say("No man may defeat me!");
+npc_setmode(opplayer2);
+
+[proc,rd_in_leye_room]()(boolean)
+if (~rd_in_grounds(coord) = true & distance(coord, ^rd_leye_spawn) <= 8) {
+    return(true);
+}
+return(false);
+
+[opnpc1,rd_combat_npc_room_3]
+~chatnpc("<p,angry>AH-HA HA HA! You can NEVER defeat ME! I am blessed by Saradomin himself! NO MAN MAY DEFEAT ME!");
+
+[ai_timer,rd_combat_npc_room_3]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (distance(coord, npc_coord) > 8) {
+    npc_del;
+}
+
+[ai_opplayer2,rd_combat_npc_room_3]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (npc_range(coord) > 1) {
+    npc_setmode(opplayer2);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+def_int $damage = 0;
+if (randominc(~npc_melee_attack_roll) > randominc(~player_defence_roll_specific(npc_param(damagetype)))) {
+    $damage = randominc(20); // 2011 wiki: max hit about 20
+}
+~playerhit_n_melee(true, $damage, npc_param(attackrate));
+
+// Only a woman's blow finishes him; a man's leaves him as good as new.
+[ai_queue3,rd_combat_npc_room_3]
+if (finduid(%npc_aggressive_player) = true) {
+    if (gender = 0) {
+        npc_statheal(hitpoints, 0, 100);
+        return;
+    }
+    %rd_room3_complete = ^true;
+}
+gosub(npc_death);
