@@ -3,8 +3,10 @@
 // puzzle data): flashback 1's crushers/traps and tile puzzle, flashback 2's guardian god fight.
 // Wake, chamber and exit tiles are this port's: no source gives them (PR list).
 
-// Pyramid door, flashback 1: touching the door with a cat. The walk (crushers, pit traps, mummies, scarabs)
-// is not built: no source gives its coordinates. The tile puzzle (interface 147) is.
+// Pyramid door, flashback 1: touching the door with a cat, then the walk (crushers below), the pit and the
+// tile puzzle (interface 147) at the west door. Floor traps, mummies and scarabs are not built (PR list).
+// The pyramid and the ground up to the door are blocked in m51_43 (rows to z 27); the door is used from the north,
+// so every way out of the pyramid lands at 30,29.
 [oploc1,icthalarins_temple_door]
 if (%ics_little_var = ^ics_sophanem) {
     if (~ics_has_any_cat = false) {
@@ -19,53 +21,106 @@ if (%ics_little_var = ^ics_sophanem) {
     mes("Your vision begins to swim before you collapse.");
     p_delay(2);
     mes("Before you can settle, you feel your body moving as if it were on strings.");
-    p_telejump(0_51_143_36_43);
+    // The ladder end (l51_143): from here the player walks the crushers to the pit.
+    p_telejump(0_51_143_13_21);
+    softtimer(ics_crushers, 1);
     ~chatplayer("<p,sad>I must go to the heart of the pyramid. Did I say that? Something strange is going on. Perhaps I should just go with it...for now.");
-    ~ics_tile_open;
     return;
 }
-if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ics_little_canopic_jar_liver) > 0) {
-    ~ics_tile_open;
-    return;
-}
-if (%ics_little_var >= ^ics_priest_told & ~ics_has_any_cat = false) {
-    mes("The door is firmly shut. Perhaps a cat could open it.");
+// From the High Priest's word on, a cat opens the door into the burial chamber (l51_143: the ladder end).
+if (%ics_little_var >= ^ics_priest_told & %ics_little_var ! ^ics_complete) {
+    if (~ics_has_any_cat = false) {
+        mes("The door is firmly shut. Perhaps a cat could open it.");
+        return;
+    }
+    mes("The door of the temple opens and you step through.");
+    p_telejump(0_51_143_13_21);
     return;
 }
 mes("The door is firmly shut.");
 
 // The pit in the burial chamber: jump across; stage decides the flashback
 [oploc2,ics_little_pit_to]
-if (%ics_little_var = ^ics_priest_told | %ics_little_var = ^ics_flashback2_active) {
-    // Flashback 2: the liver jar is taken and its guardian (Het, from the jar's lid) attacks. Only the liver jar is given by the Wanderer.
+// The wiki (spec 'Flashback 1'): the jump needs 20 run energy; a fall takes 50 life points. With
+// something in a hand it can still be made, at odds no source gives: one fall in two is a stand-in,
+// and so is staying on the side jumped from (the wiki puts you back past the floor traps).
+if (runenergy < 2000) {
+    ~damage_self(50);
+    return;
+}
+if ((inv_getobj(worn, ^wearpos_rhand) ! null | inv_getobj(worn, ^wearpos_lhand) ! null) & random(2) = 0) {
+    ~damage_self(50);
+    return;
+}
+if (%ics_little_var = ^ics_priest_told) {
+    // Flashback 2.
     mes("You can feel the flashback coming on as you reach for the jar.");
-    if (inv_total(inv, ics_little_canopic_jar_liver) > 0) {
-        inv_del(inv, ics_little_canopic_jar_liver, 1);
+    if (inv_total(inv, ~ics_jar_obj) > 0) {
+        inv_del(inv, ~ics_jar_obj, 1);
     }
     %ics_little_var = ^ics_flashback2_active;
-    npc_add(movecoord(coord, 1, 0, 0), ics_little_het, 500);
-    npc_setmode(opplayer2);
-    return;
 } else if (%ics_little_var = ^ics_have_symbol) {
     mes("You can feel the now familiar feeling of a flashback coming on again.");
     ~chatplayer("<p,neutral>I must hide the mistress's symbol somewhere in the ceremonial room so that she can enter the pyramid whenever she pleases.");
     inv_add(inv, ics_little_unholy_symbol, 1);
     %ics_little_var = ^ics_flashback3_active;
-    return;
+} else if (%ics_little_var = ^ics_flashback3_active & inv_total(inv, ics_little_unholy_symbol) = 0) {
+    inv_add(inv, ics_little_unholy_symbol, 1);
 }
-if (coordx(coord) < 33) {
-    p_telejump(movecoord(coord, 8, 0, 0));
+// Over the pit's three rows (l51_143 z 42 to 44), north or south.
+if (coordz(coord) < coordz(0_51_143_27_43)) {
+    p_telejump(movecoord(loc_coord, 0, 0, calc(coordz(0_51_143_27_45) - coordz(loc_coord))));
 } else {
-    p_telejump(movecoord(coord, -8, 0, 0));
+    p_telejump(movecoord(loc_coord, 0, 0, calc(coordz(0_51_143_27_41) - coordz(loc_coord))));
 }
 
-[ai_queue3,ics_little_het]
+// The player's jar: 0 liver, 1 lungs, 2 stomach, 3 intestines (ics_little_jar_multi).
+[proc,ics_jar_obj]()(obj)
+switch_int (%ics_little_jar_multi) {
+    case ^ics_jar_lungs : return(ics_little_canopic_jar_lungs);
+    case ^ics_jar_stomach : return(ics_little_canopic_jar_stomach);
+    case ^ics_jar_intestines : return(ics_little_canopic_jar_intestines);
+}
+return(ics_little_canopic_jar_liver);
+
+// Taking your own jar in flashback 2 wakes its guardian. Wiki (spec 'Flashback 2'): Apmeken, Het,
+// Crondis or Scabaras by jar, one lid each (ape, man, crocodile, bug); the jar each lid is on follows
+// the order liver Het, lungs Apmeken, stomach Scabaras, intestines Crondis, which is a stand-in.
+[oploc1,ics_little_pot_liver] @ics_take_jar(^ics_jar_liver, ics_little_het);
+[oploc1,ics_little_pot_lungs] @ics_take_jar(^ics_jar_lungs, ics_little_apmeken);
+[oploc1,ics_little_pot_stomach] @ics_take_jar(^ics_jar_stomach, ics_little_scabaras);
+[oploc1,ics_little_pot_intestines] @ics_take_jar(^ics_jar_intestines, ics_little_crondis);
+
+[label,ics_take_jar](int $jar, npc $guardian)
+if (%ics_little_var = ^ics_flashback2_active & %ics_little_jar_multi = $jar) {
+    mes("You can feel the flashback coming on as you reach for the jar.");
+    npc_add(movecoord(coord, 1, 0, 0), $guardian, 500);
+    npc_setmode(opplayer2);
+    return;
+}
+mes("Nothing interesting happens.");
+
+[ai_queue3,ics_little_het] @ics_guardian_dead;
+[ai_queue3,ics_little_apmeken] @ics_guardian_dead;
+[ai_queue3,ics_little_scabaras] @ics_guardian_dead;
+[ai_queue3,ics_little_crondis] @ics_guardian_dead;
+
+[label,ics_guardian_dead]
 gosub(npc_death);
 if (npc_findhero = ^true & %ics_little_var = ^ics_flashback2_active) {
-    inv_add(inv, ics_little_canopic_jar_liver, 1);
-    ~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
-    %ics_little_var = ^ics_flashback2_done;
+    // The dialogue and the move need protected access, which the death queue has not.
+    queue(ics_guardian_down, 0, 0);
 }
+
+[queue,ics_guardian_down]
+if (%ics_little_var ! ^ics_flashback2_active) {
+    return;
+}
+inv_add(inv, ~ics_jar_obj, 1);
+%ics_little_var = ^ics_flashback2_done;
+~chatplayer("<p,sad>Oh no, what have I done? I really did steal that jar. I had better return it quickly before more harm is done.");
+// Back outside the west chamber: this port's tile.
+p_telejump(0_51_143_16_48);
 
 // Flashback 3: hide the unholy symbol in a sarcophagus
 [oplocu,ics_sarcophigi_door_2]
@@ -79,10 +134,18 @@ if (%ics_little_var = ^ics_flashback3_active & last_useitem = ics_little_unholy_
 }
 mes("Nothing interesting happens.");
 
-// Returning the jar: use it on the ceremonial table (the wiki says "drop the jar where you found it")
-[oplocu,ics_ceremtable]
-if (%ics_little_var = ^ics_flashback2_done & last_useitem = ics_little_canopic_jar_liver) {
-    inv_del(inv, ics_little_canopic_jar_liver, 1);
+// Returning the jar: use it where it was taken from (the wiki says "drop the jar where you found it")
+// or on the ceremonial table.
+[oplocu,ics_ceremtable] @ics_return_jar;
+
+[oplocu,ics_little_pot_liver] @ics_return_jar;
+[oplocu,ics_little_pot_lungs] @ics_return_jar;
+[oplocu,ics_little_pot_stomach] @ics_return_jar;
+[oplocu,ics_little_pot_intestines] @ics_return_jar;
+
+[label,ics_return_jar]
+if (%ics_little_var = ^ics_flashback2_done & last_useitem = ~ics_jar_obj) {
+    inv_del(inv, ~ics_jar_obj, 1);
     %ics_liverpot_vis = 0;
     mes("You place the canopic jar back where it belongs.");
     ~chatplayer("<p,neutral>I should return to the high priest and tell him that I have returned the jar.");
@@ -148,16 +211,79 @@ p_delay(2);
 ~mesbox("Icthlarin: Arise, spirit of Klenter, protect your soul.");
 mes("You despairingly reach for the ladder before your vision fades out.");
 p_telejump(0_51_143_36_43);
+%ics_little_priestvis = 0;
 %ics_little_var = ^ics_back_in_chamber;
 
+// The two chamber doors (north walls of z 47): west holds the jar, east the ceremony.
 [oploc1,icthalarins_ancient_temple_door]
-if (%ics_little_var = ^ics_flashback3_done) {
+if (coordz(coord) <= coordz(loc_coord)) {
+    // From inside it always opens.
+    p_telejump(movecoord(loc_coord, 0, 0, 1));
+    return;
+}
+if (coordx(loc_coord) < coordx(0_51_143_32_47)) {
+    if (%ics_little_var = ^ics_sophanem) {
+        ~ics_tile_open;
+        return;
+    }
+    if (%ics_little_var = ^ics_flashback2_active) {
+        p_telejump(loc_coord);
+        return;
+    }
+    if (%ics_little_var = ^ics_flashback2_done & inv_total(inv, ~ics_jar_obj) > 0) {
+        ~ics_tile_open;
+        return;
+    }
+} else if (%ics_little_var = ^ics_flashback3_active | %ics_little_var = ^ics_priest_dead) {
+    p_telejump(loc_coord);
+    return;
+} else if (%ics_little_var = ^ics_flashback3_done) {
+    p_telejump(loc_coord);
+    p_delay(1);
     @ics_ceremony;
+} else if (%ics_little_var = ^ics_priest_fight) {
+    p_telejump(loc_coord);
+    if (npc_find(coord, ics_little_possessedpriest, 10, 0) = false) {
+        npc_add(movecoord(coord, 1, 0, 0), ics_little_possessedpriest, 500);
+        npc_setmode(opplayer2);
+    }
+    return;
 }
 mes("The door is firmly shut.");
 
+// Flashback 1's wall crushers, on the tiles l51_143 puts them: "If you touch them, you will receive 80 damage"
+// (wiki, spec 'Flashback 1'). Checked once a tick, so a running player's middle tile is missed, and a
+// player who stands on one is hit again each tick: stand-ins, as no source gives the timing.
+[softtimer,ics_crushers]
+if (%ics_little_var ! ^ics_sophanem | inzone(0_51_143_0_0, 0_51_143_63_63, coord) = false) {
+    clearsofttimer(ics_crushers);
+    return;
+}
+switch_coord (coord) {
+    case 0_51_143_24_19, 0_51_143_25_19, 0_51_143_26_18, 0_51_143_27_18,
+         0_51_143_28_19, 0_51_143_29_19, 0_51_143_30_18, 0_51_143_31_18 :
+        queue(damage_player, 0, 80);
+    case 0_51_143_32_36, 0_51_143_33_36, 0_51_143_35_33, 0_51_143_35_37,
+         0_51_143_36_33, 0_51_143_36_37, 0_51_143_38_32, 0_51_143_38_36,
+         0_51_143_39_32, 0_51_143_39_36 :
+        queue(damage_player, 0, 80);
+}
+
+// The Wanderer's passage (l51_44 rock at 59,41, open once she has shown it: ics_ent_open) into the east
+// side of the city, and the crack in the city's north-east wall (l51_43 57,44) the wiki leaves by. The
+// tile inside is this port's.
+[oploc1,icthal_entrance_open]
+p_telejump(0_51_43_55_44);
+
+[oploc1,ics_wall_crack]
+if (coordx(coord) < coordx(loc_coord)) {
+    p_telejump(loc_coord);
+    return;
+}
+p_telejump(movecoord(loc_coord, -1, 0, 0));
+
 [oploc1,ics_ladder]
-p_telejump(0_51_43_30_25);
+p_telejump(0_51_43_30_29);
 
 [queue,ics_quest_complete]
 session_log(^log_adventure, "Quest complete: Icthlarin's Little Helper");

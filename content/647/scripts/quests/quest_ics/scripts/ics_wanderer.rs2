@@ -136,10 +136,14 @@ p_delay(1);
 // the quest takes the supplies it asked for and gives the jar
 inv_del(inv, water_skin4, 1);
 inv_del(inv, tinderbox, 1);
-inv_add(inv, ics_little_canopic_jar_liver, 1);
+// One of the four jars (wiki: the guardian depends on your jar). That it is picked at random is a stand-in.
+%ics_little_jar_multi = random(4);
+inv_add(inv, ~ics_jar_obj, 1);
 %ics_little_var = ^ics_sophanem;
 %ics_specvis = 1;
-p_telejump(0_51_43_30_24);
+// She has shown the way in: the rock passage stays open.
+%ics_ent_open = 1;
+p_telejump(0_51_43_30_29);
 mes("You slowly pull yourself off the ground. Your head pounds and an irrational sense of guilt nags you.");
 ~chatplayer("<p,sad>Ah, my poor head. What's going on? How did I get here? That woman, that wanderer, this is her doing.");
 mes("You notice a ghostly figure making gestures in your direction.");
