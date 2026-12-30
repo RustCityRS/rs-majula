@@ -17,6 +17,8 @@ if (~p_choice2("Yeah, I'd love to.", 1, "Not right now.", 2) = 2) {
     ~chatplayer("<p,neutral>Alright, I'll do that.");
     return;
 }
+// The answered choice box would otherwise stay up through the fade.
+if_close;
 def_coord $back = coord;
 // Waits while a box of the play is open, so it runs only if the player walks out of the play.
 queue*(dillo_opera_exit, 0)($back);
@@ -27,6 +29,7 @@ cam_moveto(0_37_81_31_21, 800, 100, 100);
 cam_lookat(0_37_81_32_34, 200, 100, 100);
 if_openoverlay(fade_from_black);
 ~dillo_opera_play;
+if_close;
 if_openoverlay(fade_to_black);
 p_delay(2);
 p_telejump($back);
