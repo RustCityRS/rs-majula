@@ -1,10 +1,30 @@
 // Haunted Mine's stages: varp hauntedmine (382). 2011's: cache 786, quest struct_569 (Haunted Mine,
 // param_847 = 58); rs-majula-spec 647/quests/haunted_mine.toml fact varp-progress: 0 not started,
 // 1 started, 11 complete. No other stage value is in the cache; the rest is in the bit varps.
+// Stages 2 to 10 are Lost City's (quests/quest_hauntedmine/configs/hauntedmine.constant); the values
+// between 1 and 11 never leave the server, the client only reads started or complete.
+//
+// Players in the middle of the compact version this replaces go on from where they are:
+//   old 0  not started            -> 0, the same
+//   old 1  started                -> 1: the entrances, lift and stairs raise it as they are used,
+//                                    and taking the key raises any stage below 8 to boss_found
+//   old 10 Dayth killed (ours)    -> 10 rewarddoor_found: the crystals complete the quest; the key
+//                                    for the reward door can be taken without a second fight
+//   old 11 complete               -> 11, the same
 ^hauntedmine_not_started = 0
 ^hauntedmine_started = 1
+// unused in Lost City
+^hauntedmine_heardaboutkey = 2
+^hauntedmine_secondary_entrance = 3
+^hauntedmine_liftfound = 4
+^hauntedmine_liftused = 5
+^hauntedmine_darkstairsfound = 6
+^hauntedmine_lightstairsfound = 7
+^hauntedmine_boss_found = 8
+^hauntedmine_boss_defeated = 9
+^hauntedmine_rewarddoor_found = 10
 ^hauntedmine_complete = 11
-// Our own value, no source: Dayth killed, key not yet cut from the crystals.
+// The compact version's name for 10, until its scripts are replaced.
 ^hauntedmine_boss_dead = 10
 
 // Entrances and exits: each pair is the placement of the loc outside (map square 53,50) and of its
