@@ -149,8 +149,8 @@ fn errors() -> u64 {
 }
 
 /// One login per test: a second login in the same test panicked in the harness.
-fn left_alone(who: &str, lunar: i32, eadgar: i32, level: u8) {
-    runner::on_loaded_engine(|engine| {
+fn left_alone(who: &'static str, lunar: i32, eadgar: i32, level: u8) {
+    runner::on_loaded_engine(move |engine| {
         let before = errors();
         let mut client = login(engine, who, lunar, eadgar, level);
         let t = talk(engine, &mut client, &["Yes."]);
