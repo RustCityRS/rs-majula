@@ -128,7 +128,16 @@ fn player(
     for (slot, (id, n)) in ids.into_iter().enumerate() {
         backpack.set(slot as u16, id, n as u32);
     }
-    wear(engine, &mut client, NECK, "amulet_of_ghostspeak");
+    // No ticks of its own: the walk-through leans on the same rolls with or without the amulet.
+    let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+    let amulet = obj_type(engine, "amulet_of_ghostspeak");
+    engine
+        .harness_player_mut(client.pid)
+        .unwrap()
+        .invs
+        .get_mut(&worn)
+        .unwrap()
+        .set(NECK, amulet, 1);
     for _ in 0..3 {
         engine.tick();
     }
@@ -1865,7 +1874,14 @@ fn the_whole_quest_from_velorina_to_the_reward() {
             use_on_loc(engine, c, "bowl_nettlewater", "ahoy_range", (3676, 3467));
             cook_it(engine, c);
         }
-        assert_eq!(held(engine, c, "bowl_nettletea"), 1, "tea");
+        assert_eq!(
+            held(engine, c, "bowl_nettletea"),
+            1,
+            "tea: nettles {}, water {}, nettle water {}",
+            held(engine, c, "nettles_picked"),
+            held(engine, c, "bowl_water"),
+            held(engine, c, "bowl_nettlewater"),
+        );
         chat(engine, c, "old_crone", &["I'm here about Necrovarus."]);
         assert_eq!(held(engine, c, "chinacup_empty"), 1, "her cup");
         use_on(engine, c, "bowl_nettletea", "chinacup_empty");
