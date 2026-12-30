@@ -1357,7 +1357,12 @@ fn glod_heals_himself_and_drains_prayer() {
         let (mut healed, mut drained) = (false, false);
         let mut said = Vec::new();
         // He is there for 500 ticks. A blow each tick, so that every special comes in that time.
-        for _ in 0..450 {
+        // Beside him in the open: the rocks between him and the stalk hold him up (W's safe spots).
+        for tick in 0..450 {
+            if tick % 10 == 0 {
+                let &(x, z) = world::around(engine, nid).first().expect("an open tile by Glod");
+                engine.harness_telejump(client.pid, x, 3, z);
+            }
             stay(engine, &mut client);
             let p = engine.harness_player_mut(client.pid).unwrap();
             p.stats.levels[PRAYER] = 99;
