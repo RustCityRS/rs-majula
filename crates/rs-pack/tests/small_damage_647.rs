@@ -160,3 +160,79 @@ fn no_new_small_fixed_damage() {
          {new:#?}\nlisted but gone, take it off: {gone:#?}"
     );
 }
+
+/// What `stat(hitpoints)` must not be used for. At 647 damage and healing move the life points;
+/// the hitpoints level stays where it is, so comparing it or taking from it never sees a wound.
+/// `stat(hitpoints) * 10`, the maximum, is left alone, and so are the npcs' commands.
+fn reads_the_level(line: &str) -> bool {
+    if line.contains("stat_heal(hitpoints") || line.contains("stat_sub(hitpoints") {
+        return true;
+    }
+    let compares = ["<", ">", " - ", "sub(", "if (", "while ("]
+        .iter()
+        .any(|sign| line.contains(sign));
+    compares
+        && line.match_indices("stat(hitpoints)").any(|(at, found)| {
+            let npc = line[..at].ends_with(|c: char| c.is_ascii_alphanumeric() || c == '_');
+            !npc && !line[at + found.len()..].starts_with(" * 10")
+        })
+}
+
+/// The code of a line: no strings, no comment.
+fn code(line: &str) -> String {
+    let (mut out, mut quoted) = (String::new(), false);
+    for (i, c) in line.char_indices() {
+        if c == '"' {
+            quoted = !quoted;
+        } else if !quoted {
+            if line[i..].starts_with("//") {
+                break;
+            }
+            out.push(c);
+        }
+    }
+    out.trim().to_string()
+}
+
+#[test]
+fn nothing_reads_the_hitpoints_level_as_life_points() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
+    let mut files = Vec::new();
+    scripts(&root, &mut files);
+
+    let mut found = BTreeSet::new();
+    for path in files {
+        let file = path
+            .strip_prefix(&root)
+            .unwrap()
+            .to_string_lossy()
+            .into_owned();
+        for line in fs::read_to_string(&path).unwrap().lines().map(code) {
+            if reads_the_level(&line) {
+                found.insert((file.clone(), line));
+            }
+        }
+    }
+
+    let listed: BTreeSet<(String, String)> = include_str!("hitpoints_level_647.known.tsv")
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|l| {
+            let mut columns = l.split('\t');
+            let (file, line) = (columns.next().unwrap(), columns.next().unwrap_or(""));
+            assert!(
+                columns.next().is_some_and(|r| !r.is_empty()),
+                "no reason: {l}"
+            );
+            (file.to_string(), line.to_string())
+        })
+        .collect();
+
+    let new: Vec<_> = found.difference(&listed).collect();
+    let gone: Vec<_> = listed.difference(&found).collect();
+    assert!(
+        new.is_empty() && gone.is_empty(),
+        "the hitpoints level does not fall with damage; use %life_points: {new:#?}\n\
+         listed but gone, take it off: {gone:#?}"
+    );
+}

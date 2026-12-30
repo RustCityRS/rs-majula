@@ -96,3 +96,62 @@ fn the_elid_statuette_fills_the_life_points() {
         );
     });
 }
+
+/// Solus's spell leaves 30 life points: "as high as 960" at 990, and Savant keeps it from killing
+/// (2011 wiki, Wanted!, revid 560672).
+#[test]
+fn solus_leaves_thirty_life_points() {
+    /// Three scans done (bit 23), the clue for Falador's square (bit 20), the hunt begun (10).
+    const THIRD_FOUND: i32 = 10 | 1 << 23 | 1 << 20;
+    /// A tile of that square.
+    const FALADOR: (u16, u16) = (43 * 64 + 32, 49 * 64 + 32);
+    runner::on_loaded_engine(|engine| {
+        for (name, before, after) in [("solus_hurt", 500, 30), ("solus_low", 20, 20)] {
+            let mut client = player_at(engine, name, FALADOR, before);
+            let varp = id(engine, "varp", "quest_wanted");
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .vars
+                .set(varp.g2(), VarValue::Int(THIRD_FOUND));
+            let orb = id(engine, "obj", "wanted_crystal_ball");
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap()
+                .set(0, orb, 1);
+            client.if_button(1, BACKPACK, 0, orb);
+            converse(engine, &mut client, &[], 30);
+            let left = life::get(engine, client.pid);
+            assert!(
+                (left - after).abs() <= 2,
+                "{name}: {left} life points left, not {after}"
+            );
+        }
+    });
+}
+
+/// The one potion that prints through `consume_effect_messages`; it heals nothing, so it says
+/// nothing about health, hurt or not.
+#[test]
+fn an_antifire_dose_claims_no_healing() {
+    runner::on_loaded_engine(|engine| {
+        let mut client = player_at(engine, "antifire", (3222, 3219), 500);
+        let potion = id(engine, "obj", "4dose1antidragon");
+        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+        engine
+            .harness_player_mut(client.pid)
+            .unwrap()
+            .invs
+            .get_mut(&inv)
+            .unwrap()
+            .set(0, potion, 1);
+        client.if_button(1, BACKPACK, 0, potion);
+        let said = converse(engine, &mut client, &[], 8).messages;
+        assert!(said.iter().any(|m| m.contains("3 doses")), "{said:?}");
+        assert!(!said.iter().any(|m| m.contains("heals")), "{said:?}");
+    });
+}
