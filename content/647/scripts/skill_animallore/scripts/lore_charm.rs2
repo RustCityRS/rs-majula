@@ -1,0 +1,31 @@
+// Charm drops (rates: skill_animallore/configs/lore_charm.dbrow). Called by [proc,npc_death] with
+// the dying npc active. One roll a kill, at most one colour ("monsters will only drop one charm at
+// a time", Charms page, May 2011). Charms are members' items.
+[proc,lore_charm_drop]
+if (map_members = ^false | npc_findhero = ^false) {
+    return;
+}
+db_find(lore_charm:npc, npc_type);
+def_dbrow $row = db_findnext;
+// The Chaos Tunnels' dagannoth are Waterbirth Island's npcs, with a log of their own.
+if (inzone(0_48_85_0_0, 0_51_87_63_63, npc_coord) = true & compare(npc_name, "Dagannoth") = 0) {
+    $row = lore_charm_dagannoth_chaos_tunnels;
+}
+if ($row = null) {
+    return;
+}
+def_int $quantity = db_getfield($row, lore_charm:quantity, 0);
+def_int $roll = random(multiply(db_getfield($row, lore_charm:kills, 0), $quantity));
+def_int $gold = db_getfield($row, lore_charm:gold, 0);
+def_int $green = add($gold, db_getfield($row, lore_charm:green, 0));
+def_int $crimson = add($green, db_getfield($row, lore_charm:crimson, 0));
+def_int $blue = add($crimson, db_getfield($row, lore_charm:blue, 0));
+if ($roll < $gold) {
+    obj_add(npc_coord, lore_creature_charm, $quantity, ^lootdrop_duration);
+} else if ($roll < $green) {
+    obj_add(npc_coord, lore_insect_charm, $quantity, ^lootdrop_duration);
+} else if ($roll < $crimson) {
+    obj_add(npc_coord, lore_leech_charm, $quantity, ^lootdrop_duration);
+} else if ($roll < $blue) {
+    obj_add(npc_coord, lore_outsider_charm, $quantity, ^lootdrop_duration);
+}
