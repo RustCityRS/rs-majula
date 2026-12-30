@@ -62,6 +62,7 @@ stat_advance(crafting, ^cold_war_xp_crafting);
 stat_advance(agility, ^cold_war_xp_agility);
 stat_advance(construction, ^cold_war_xp_construction);
 session_log(^log_adventure, "Quest complete: Cold War");
-// No source found: the scroll's obj and zoom (the suit as the picture), the line wording.
-~send_quest_complete2(^questlist_cold_war, peng_suit_wound, 250, ^cold_war_questpoints, "You have completed Cold War!", "2,000 Crafting XP.|5,000 Agility XP.|1,500 Construction XP.|Access to the penguin agility course.|You can play the cowbell and bongos.|Larry on the NPC Contact spell.");
-if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
+// Title and lines: the 2011 reward scroll's picture (File:Cold War Reward.png, wiki revid 526069).
+// No source found: the scroll's zoom.
+~send_quest_complete2(^questlist_cold_war, peng_suit_wound, 250, ^cold_war_questpoints, "You have completed the Cold War Quest!", "Agility, 1.5k Construction|Build a Penguin Suit");
+if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point, 2k Crafting, 5k");

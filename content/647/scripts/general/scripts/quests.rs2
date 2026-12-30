@@ -510,6 +510,12 @@ if (%sum1_quest = ^sum1_complete) {
 if (%myarm = ^my_arm_complete) {
     $questpoints = add($questpoints, ^my_arm_questpoints);
 }
+if (%feud_var >= ^feud_complete) {
+    $questpoints = add($questpoints, ^feud_questpoints);
+}
+if (%lost_tribe_quest >= ^lost_tribe_complete) {
+    $questpoints = add($questpoints, ^lost_tribe_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

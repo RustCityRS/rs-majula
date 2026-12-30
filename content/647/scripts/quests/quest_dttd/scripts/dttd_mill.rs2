@@ -322,5 +322,5 @@ queue(dttd_complete, 0, 0);
 stat_advance(thieving, 20000);
 stat_advance(ranged, 20000);
 session_log(^log_adventure, "Quest complete: Death to the Dorgeshuun");
-~send_quest_complete2(^questlist_dttd, dttd_bone_crossbow, 250, ^dttd_questpoints, "You have completed Death to the Dorgeshuun!", "1 Quest Point|2000 Thieving XP|2000 Ranged XP|Access to Dorgesh-Kaan");
+~send_quest_complete2(^questlist_dttd, dttd_bone_crossbow, 250, ^dttd_questpoints, "You have completed Death to the Dorgeshuun!", "2000 Thieving XP|2000 Ranged XP|Access to Dorgesh-Kaan");
 if_settext(questscroll_ver3:quest_reward1_ver3, "1 Quest Point.");
