@@ -13,7 +13,10 @@
 //! Lost City's configs (`content/291`, else `content/289`) hold real attack, strength and defence
 //! levels, bonuses, damage types and poison. A monster they have under its name at its combat level
 //! has theirs, with the 2011 wiki's max hit, speed and aggression where it gives them. The
-//! Cockatrice (37) is left out: its row there is the Bloodveld's (76).
+//! Cockatrice (37) is left out: its row there is the Bloodveld's (76). Lost City's life points stay
+//! where they give the combat level and the wiki's do not, until a second dated source has the
+//! wiki's; the wiki's number is in the comment. `npc_combat_stats_647.sources.tsv` has every number
+//! that has a source, and the second test here compares them.
 //!
 //! For the others the 2011 wiki gives combat level, life points, max hit, speed and aggression, not
 //! the levels. Those are marked STAND-IN and follow this rule:
@@ -49,6 +52,7 @@ use std::fs;
 use std::path::Path;
 
 const KNOWN: &str = "tests/npc_combat_stats_647.known.tsv";
+const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
 const PARAMS: [&str; 11] = [
     "damagetype",
     "attackbonus",
@@ -136,6 +140,84 @@ fn attackable_npcs_in_the_world_can_fight() {
     assert!(
         faults.is_empty(),
         "{} faults (the rule for the values is at the top of this file):\n  {}",
+        faults.len(),
+        faults.join("\n  ")
+    );
+}
+
+/// A value of an npc's `param=<name>,<value>`.
+fn param(npcs: &Sections, npc: &str, name: &str) -> Option<i32> {
+    let mut params = npcs[npc].iter().filter(|(k, _)| k == "param");
+    params.find_map(|(_, v)| v.strip_prefix(name)?.strip_prefix(',')?.parse().ok())
+}
+
+/// `npc_melee_maxhit`: the level plus 9 times the bonus plus 64, plus 320, over 64.
+fn max_hit(strength: i32, bonus: i32) -> i32 {
+    ((strength + 9) * (bonus + 64) + 320) / 64
+}
+
+/// Every number a source gives, against `all.npc`. The table is made from the 2011 wiki's pages and
+/// Lost City's configs, not from `all.npc`; `-` is a value without a source. Lost City's levels stay
+/// as they are, so from strength 56, where one bonus is more than one life point, the max hit may
+/// be 1 off.
+#[test]
+fn combat_values_are_those_of_their_sources() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let npcs = sections(&content.join("scripts"), "npc");
+    let table = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(SOURCES)).unwrap();
+    let mut rows = table.lines();
+    let columns: Vec<&str> = rows.next().unwrap().split('\t').collect();
+    assert_eq!(
+        columns,
+        [
+            "npc", "life", "attack", "strength", "defence", "hit", "ticks", "first", "sources"
+        ]
+    );
+    let (mut faults, mut checked) = (Vec::new(), 0);
+    for row in rows {
+        let cells: Vec<&str> = row.split('\t').collect();
+        assert_eq!(cells.len(), columns.len(), "{SOURCES}: {row:?}");
+        let npc = cells[0];
+        if !npcs.contains_key(npc) {
+            faults.push(format!("{npc}: no such npc"));
+            continue;
+        }
+        let level = |key: &str| value(&npcs, npc, key).map_or(1, |v| v.parse().unwrap());
+        let strength = level("strength");
+        let ours = [
+            level("hitpoints"),
+            level("attack"),
+            strength,
+            level("defence"),
+            max_hit(strength, param(&npcs, npc, "strengthbonus").unwrap_or(0)),
+            param(&npcs, npc, "attackrate").unwrap_or(4),
+        ];
+        for (i, ours) in ours.into_iter().enumerate() {
+            if cells[i + 1] == "-" {
+                continue;
+            }
+            checked += 1;
+            let want: i32 = cells[i + 1].parse().unwrap();
+            let slack = i32::from(columns[i + 1] == "hit" && cells[3] != "-" && strength > 55);
+            if (ours - want).abs() > slack {
+                faults.push(format!(
+                    "{npc}: {} is {ours}, {} has {want}",
+                    columns[i + 1],
+                    cells[8]
+                ));
+            }
+        }
+        if cells[7] == "yes" {
+            checked += 1;
+            if value(&npcs, npc, "huntmode").is_none() {
+                faults.push(format!("{npc}: does not attack first; {}", cells[8]));
+            }
+        }
+    }
+    assert!(checked > 2300, "only {checked} values checked");
+    assert!(
+        faults.is_empty(),
+        "{} values differ from their source:\n  {}",
         faults.len(),
         faults.join("\n  ")
     );

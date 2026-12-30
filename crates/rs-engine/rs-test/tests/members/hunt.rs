@@ -240,3 +240,35 @@ fn a_duckling_hunts_its_duck() {
         );
     });
 }
+
+/// 2011 wiki (Hill giant, 2011-05-22): aggressive, "but not in Edgeville dungeon resource dungeon";
+/// (Ice troll male and female, 2011-05-18): "Yes, except in the Chaos Tunnels".
+#[cfg(all(since_647, before_742))]
+#[test]
+fn hill_giants_and_ice_trolls_are_peaceful_in_their_resource_places() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        engine.harness_reset();
+        engine.tick();
+        for (names, peaceful) in [
+            (["giant", "hill_giant_4689"], (17, 71)),
+            (["fris_trollm", "fris_trollf"], (49, 85)),
+        ] {
+            for name in names {
+                let id = engine.cache.npcs.get_by_debugname(name).unwrap().id;
+                let (mut calm, mut fierce) = (0, 0);
+                for active in engine.npc_list.npcs.iter().flatten() {
+                    let npc = &active.npc;
+                    if npc.uid.id() != id {
+                        continue;
+                    }
+                    let at = npc.pathing.coord;
+                    let inside = (at.x() >> 6, at.z() >> 6) == peaceful;
+                    assert_eq!(npc.hunt_mode.is_none(), inside, "{name} at {at:?}");
+                    *(if inside { &mut calm } else { &mut fierce }) += 1;
+                }
+                assert!(calm > 0 && fierce > 0, "{name}: {calm} calm, {fierce} not");
+            }
+        }
+    });
+}

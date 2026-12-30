@@ -1,0 +1,21 @@
+// Monsters that attack first elsewhere but not in one place. Each trigger replaces [ai_spawn,_].
+
+// 2011 wiki (Hill giant, 2011-05-22): "Yes (but not in Edgeville dungeon resource dungeon.)"
+[ai_spawn,giant] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+[ai_spawn,hill_giant_4689] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+[ai_spawn,hill_giant_4690] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+[ai_spawn,hill_giant_4691] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+[ai_spawn,hill_giant_4692] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+[ai_spawn,hill_giant_4693] ~peaceful_in(0_17_71_0_0, 0_17_71_63_63);
+
+// 2011 wiki (Ice troll male, Ice troll female, 2011-05-18): "Yes, except in the Chaos Tunnels and one
+// north of Neitiznot". No source found for which one that is, so all of those attack.
+[ai_spawn,fris_trollm] ~peaceful_in(0_49_85_0_0, 0_49_85_63_63);
+[ai_spawn,fris_trollf] ~peaceful_in(0_49_85_0_0, 0_49_85_63_63);
+
+[proc,peaceful_in](coord $southwest, coord $northeast)
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+if (inzone($southwest, $northeast, npc_coord) = true) {
+    npc_sethuntmode(null);
+}
