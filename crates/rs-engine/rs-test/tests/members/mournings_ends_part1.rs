@@ -379,12 +379,23 @@ fn talk(
     name: &str,
     choices: &[&str],
 ) -> Conversation {
-    let (nid, x, z, level) = *npcs(engine, name)
-        .first()
-        .unwrap_or_else(|| panic!("{name} is spawned"));
-    beside(engine, client, (x, z), level);
-    client.op_npc(1, nid);
-    shown(engine, client, choices)
+    // A wandering npc can have a wall between it and a tile beside it: try its sides in turn.
+    for attempt in 0..16 {
+        let (nid, x, z, level) = *npcs(engine, name)
+            .first()
+            .unwrap_or_else(|| panic!("{name} is spawned"));
+        let sides: Vec<(u16, u16)> = [(x - 1, z), (x + 1, z), (x, z - 1), (x, z + 1)]
+            .into_iter()
+            .filter(|&(a, b)| walkable(a, level, b))
+            .collect();
+        tele(engine, client, sides[attempt % sides.len()], level);
+        client.op_npc(1, nid);
+        let t = shown(engine, client, choices);
+        if !t.messages.iter().any(|m| m == "I can't reach that!") {
+            return t;
+        }
+    }
+    panic!("{name} was never reached")
 }
 
 /// Uses one carried item on another.
@@ -1265,7 +1276,7 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
         "mourning_sieve",
     );
     assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 1);
-    tele(engine, client, (COOKS_RANGE.0 + 1, COOKS_RANGE.1), 0);
+    beside(engine, client, COOKS_RANGE, 0);
     use_on_loc(
         engine,
         client,
