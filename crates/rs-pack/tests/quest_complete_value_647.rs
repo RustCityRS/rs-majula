@@ -95,7 +95,10 @@ fn every_quest_reward_reaches_the_clients_completed_value() {
 
     paths.clear();
     files(&scripts, "rs2", &mut paths);
-    let texts: Vec<String> = paths.iter().map(|p| fs::read_to_string(p).unwrap()).collect();
+    let texts: Vec<String> = paths
+        .iter()
+        .map(|p| fs::read_to_string(p).unwrap())
+        .collect();
 
     // Procs that store one of their arguments: `name -> (variable, argument)`.
     let mut setters = BTreeMap::new();
@@ -111,9 +114,12 @@ fn every_quest_reward_reaches_the_clients_completed_value() {
                         let a = a.split(',').map(|p| p.rsplit(' ').next().unwrap());
                         (name, a.collect())
                     });
-            } else if let (Some((name, args)), Some((var, value))) =
-                (&proc_args, line.trim().strip_prefix('%').and_then(|l| l.split_once(" = ")))
-            {
+            } else if let (Some((name, args)), Some((var, value))) = (
+                &proc_args,
+                line.trim()
+                    .strip_prefix('%')
+                    .and_then(|l| l.split_once(" = ")),
+            ) {
                 let value = value.split(';').next().unwrap();
                 if let Some(i) = args.iter().position(|a| *a == value) {
                     setters.insert(name.to_string(), (ident(var).to_string(), i));
@@ -164,7 +170,10 @@ fn every_quest_reward_reaches_the_clients_completed_value() {
         .iter()
         .filter(|s| !UNFINISHED.contains(&s.split(':').next().unwrap()))
         .collect();
-    assert!(new.is_empty(), "below the client's completed value: {new:#?}");
+    assert!(
+        new.is_empty(),
+        "below the client's completed value: {new:#?}"
+    );
     for name in UNFINISHED {
         assert!(
             short.iter().any(|s| s.split(':').next() == Some(name)),
