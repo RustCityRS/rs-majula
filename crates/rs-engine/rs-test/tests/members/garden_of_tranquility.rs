@@ -1004,7 +1004,7 @@ fn bernalds_vines_are_cured_with_alains_strong_plant_cure() {
 
 /// Plants `obj` in the Queen's garden bed `loc`, whose varbit is `(shift, mask)`. A wall
 /// can cut a bed off from one side, so it tries every side of its tiles.
-fn plant(
+fn plant_bed(
     engine: &mut Engine,
     client: &mut HarnessClient,
     obj: &str,
@@ -1172,14 +1172,14 @@ fn every_patch_and_pot_in_the_queens_garden_is_planted_and_grows() {
             empty(engine, &client);
             hold(engine, &client, 0, "dibber", 1);
             hold(engine, &client, 1, seed, num);
-            plant(engine, &mut client, seed, loc, (shift, mask));
+            plant_bed(engine, &mut client, seed, loc, (shift, mask));
             assert_eq!(total(engine, &client, "inv", seed), 0, "{seed}");
         }
 
         empty(engine, &client);
         hold(engine, &client, 0, "spade", 1);
         hold(engine, &client, 1, "garden_white_tree_plantpot_sapling", 1);
-        plant(
+        plant_bed(
             engine,
             &mut client,
             "garden_white_tree_plantpot_sapling",
