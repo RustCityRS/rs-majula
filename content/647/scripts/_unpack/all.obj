@@ -1294,6 +1294,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=An ice arrow.
 
+category=arrows
+param=rangebonus,16
+param=levelrequire,40
+param=proj_travel,ice_arrow_travel
+param=proj_launch,ice_arrow_launch
+param=proj_launch_double,double_ice_arrow_launch
 // 79
 [ice_arrow_4]
 stackable=yes
@@ -11329,6 +11335,10 @@ param=levelrequire,1
 param=rangeattack_anim,human_throw
 param=defend_anim,human_unarmedblock
 
+param=attackrange,4
+param=damagetype,^ranged_style
+param=proj_travel,holy_water_travel
+param=proj_launch,holy_water_launch
 // 733
 [smashed_glass]
 cost=1
@@ -15363,6 +15373,7 @@ param=weapon_poisoned,bronze_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,unlitarrow
 
+param=proj_launch_double,double_bronze_arrow_launch
 // 883
 [bronze_arrow_p]
 members=yes
@@ -15399,6 +15410,7 @@ param=proj_launch,bronze_arrow_launch
 param=proj_travel,bronze_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_bronze_arrow_launch
 // 884
 [iron_arrow]
 cost=20
@@ -15436,6 +15448,7 @@ param=weapon_poisoned,iron_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,iron_unlitarrow
 
+param=proj_launch_double,double_iron_arrow_launch
 // 885
 [iron_arrow_p]
 members=yes
@@ -15472,6 +15485,7 @@ param=proj_launch,iron_arrow_launch
 param=proj_travel,iron_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_iron_arrow_launch
 // 886
 [steel_arrow]
 cost=46
@@ -15507,6 +15521,7 @@ param=weapon_poisoned,steel_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,steel_unlitarrow
 
+param=proj_launch_double,double_steel_arrow_launch
 // 887
 [steel_arrow_p]
 members=yes
@@ -15543,6 +15558,7 @@ param=proj_launch,steel_arrow_launch
 param=proj_travel,steel_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_steel_arrow_launch
 // 888
 [mithril_arrow]
 cost=76
@@ -15582,6 +15598,7 @@ param=weapon_poisoned,mithril_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,mithril_unlitarrow
 
+param=proj_launch_double,double_mithril_arrow_launch
 // 889
 [mithril_arrow_p]
 members=yes
@@ -15620,6 +15637,7 @@ param=proj_launch,mithril_arrow_launch
 param=proj_travel,mithril_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_mithril_arrow_launch
 // 890
 [adamant_arrow]
 cost=172
@@ -15659,6 +15677,7 @@ param=weapon_poisoned,adamant_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,adamant_unlitarrow
 
+param=proj_launch_double,double_adamant_arrow_launch
 // 891
 [adamant_arrow_p]
 members=yes
@@ -15697,6 +15716,7 @@ param=proj_launch,adamant_arrow_launch
 param=proj_travel,adamant_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_adamant_arrow_launch
 // 892
 [rune_arrow]
 members=yes
@@ -15737,6 +15757,7 @@ param=weapon_poisoned,rune_arrow_p
 param=weapon_poisoned_message,You poison some arrows.
 param=next_obj_stage,rune_unlitarrow
 
+param=proj_launch_double,double_rune_arrow_launch
 // 893
 [rune_arrow_p]
 members=yes
@@ -15775,6 +15796,7 @@ param=proj_launch,rune_arrow_launch
 param=proj_travel,rune_arrow_travel
 param=poison_severity,20
 
+param=proj_launch_double,double_rune_arrow_launch
 // 894
 [bronze_arrow_4]
 stackable=yes
@@ -16599,6 +16621,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 943
 [worm]
 cost=0
@@ -43268,6 +43291,7 @@ param=proj_travel,fire_arrow_travel
 param=unlit_arrow,^true
 param=next_obj_stage,iron_litarrow
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2533
 [iron_litarrow]
 members=yes
@@ -43300,6 +43324,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2534
 [steel_unlitarrow]
 members=yes
@@ -43333,6 +43358,7 @@ param=proj_travel,fire_arrow_travel
 param=next_obj_stage,steel_litarrow
 param=unlit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2535
 [steel_litarrow]
 members=yes
@@ -43365,6 +43391,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2536
 [mithril_unlitarrow]
 members=yes
@@ -43398,6 +43425,7 @@ param=proj_travel,fire_arrow_travel
 param=next_obj_stage,mithril_litarrow
 param=unlit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2537
 [mithril_litarrow]
 members=yes
@@ -43432,6 +43460,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2538
 [adamant_unlitarrow]
 members=yes
@@ -43469,6 +43498,7 @@ param=unlit_arrow,^true
 // models). Its examine is 2011's (void-634's, as general/configs/examine.obj
 // gave it).
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2539
 [adamant_litarrow]
 members=yes
@@ -43503,6 +43533,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2540
 [rune_unlitarrow]
 members=yes
@@ -43536,6 +43567,7 @@ param=proj_travel,fire_arrow_travel
 param=next_obj_stage,rune_litarrow
 param=unlit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2541
 [rune_litarrow]
 members=yes
@@ -43570,6 +43602,7 @@ param=proj_launch,fire_arrow_launch
 param=proj_travel,fire_arrow_travel
 param=lit_arrow,^true
 
+param=proj_launch_double,doublefire_arrow_launch
 // 2542
 [unlitarrow_2]
 stackable=yes
@@ -72621,6 +72654,12 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Arrow with a wider than normal tip.
 
+category=arrows
+param=rangebonus,28
+param=levelrequire,50
+param=proj_travel,slayer_broad_arrow_travel
+param=proj_launch,slayer_broad_arrow_launch
+param=proj_launch_double,double_slayer_broad_arrow_launch
 // 4161
 [slayer_bag_of_salt]
 cost=10
@@ -72842,6 +72881,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Arrows with a wider than normal tip.
 
+category=arrows
+param=rangebonus,28
+param=levelrequire,1
+param=proj_travel,slayer_broad_arrow_travel
+param=proj_launch,slayer_broad_arrow_launch
+param=proj_launch_double,double_slayer_broad_arrow_launch
 // 4173
 [slayer_broad_arrows_4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -72861,6 +72906,12 @@ name=Broad arrows
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,28
+param=levelrequire,1
+param=proj_travel,slayer_broad_arrow_travel
+param=proj_launch,slayer_broad_arrow_launch
+param=proj_launch_double,double_slayer_broad_arrow_launch
 // 4174
 [slayer_broad_arrows_3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -72880,6 +72931,12 @@ name=Broad arrows
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,28
+param=levelrequire,1
+param=proj_travel,slayer_broad_arrow_travel
+param=proj_launch,slayer_broad_arrow_launch
+param=proj_launch_double,double_slayer_broad_arrow_launch
 // 4175
 [slayer_broad_arrows_2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -72899,6 +72956,12 @@ name=Broad arrows
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,28
+param=levelrequire,1
+param=proj_travel,slayer_broad_arrow_travel
+param=proj_launch,slayer_broad_arrow_launch
+param=proj_launch_double,double_slayer_broad_arrow_launch
 // 4176
 [50_magic_dart]
 model=model_3374
@@ -73452,6 +73515,17 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=rangeattack,100
+param=rangebonus,70
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4213
 [cert_roving_crystal_bow_new]
 certlink=roving_crystal_bow_new
@@ -73485,6 +73559,17 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=rangeattack,100
+param=rangebonus,70
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4215
 [roving_crystal_bow_900]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73513,6 +73598,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,96
+param=rangebonus,68
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4216
 [roving_crystal_bow_800]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73541,6 +73637,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,92
+param=rangebonus,66
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4217
 [roving_crystal_bow_700]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73569,6 +73676,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,88
+param=rangebonus,64
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4218
 [roving_crystal_bow_600]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73597,6 +73715,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,84
+param=rangebonus,62
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4219
 [roving_crystal_bow_500]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73625,6 +73754,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,80
+param=rangebonus,60
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4220
 [roving_crystal_bow_400]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73653,6 +73793,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,76
+param=rangebonus,58
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4221
 [roving_crystal_bow_300]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73681,6 +73832,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,72
+param=rangebonus,56
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4222
 [roving_crystal_bow_200]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73709,6 +73871,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,68
+param=rangebonus,54
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4223
 [roving_crystal_bow_100]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -73737,6 +73910,17 @@ param=param_743,90
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_bow
+param=rangeattack,64
+param=rangebonus,52
+param=levelrequire,70
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 4224
 [roving_crystal_shield_new]
 iop2=Wield
@@ -74072,6 +74256,14 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=rangeattack,14
+param=levelrequire,5
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 4237
 [bowl_nettlewater]
 cost=4
@@ -81940,6 +82132,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,84
+param=rangebonus,0
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_rack
 // 4735
 [cert_barrows_karil_weapon]
 certlink=barrows_karil_weapon
@@ -82067,6 +82268,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Must need a special type of crossbow to use this.
 
+category=bolts
+param=rangebonus,55
+param=levelrequire,70
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,barrows_repeating_crossbow_fire_spotanim
+param=ammo_group,^ammo_group_rack
 // 4741
 [barrows_karil_ammo_2]
 model=model_6600
@@ -82652,6 +82859,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt bronze arrow...ouch
 
+category=arrows
+param=rangebonus,11
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4774
 [zogre_brutal_bronze2]
 model=model_6815
@@ -82756,6 +82969,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt iron arrow...ouch
 
+category=arrows
+param=rangebonus,13
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4779
 [zogre_brutal_iron2]
 model=model_6815
@@ -82858,6 +83077,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt steel arrow...ouch
 
+category=arrows
+param=rangebonus,19
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4784
 [zogre_brutal_steel2]
 model=model_6815
@@ -82954,6 +83179,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt black arrow...ouch
 
+category=arrows
+param=rangebonus,22
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4789
 [zogre_brutal_black2]
 model=model_6815
@@ -83058,6 +83289,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt mithril arrow...ouch
 
+category=arrows
+param=rangebonus,34
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4794
 [zogre_brutal_mithril2]
 model=model_6815
@@ -83162,6 +83399,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt adamantite arrow...ouch
 
+category=arrows
+param=rangebonus,45
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4799
 [zogre_brutal_adamant2]
 model=model_6815
@@ -83266,6 +83509,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Blunt rune arrow...ouch
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,30
+param=proj_travel,ogre_arrow_travel
+param=proj_launch,ogre_arrow_launch
+param=ammo_group,^ammo_group_brutal
 // 4804
 [zogre_brutal_rune2]
 model=model_6815
@@ -83735,6 +83984,16 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,38
+param=rangebonus,0
+param=levelrequire,30
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_brutal
 // 4828
 [cert_zogre_bow]
 certlink=zogre_bow
@@ -86288,6 +86547,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,84
+param=rangebonus,0
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_rack
 // 4935
 [barrows_karil_weapon_75]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id only (models reworked 2011-2012); two-handedness is a game rule, not a visual.
@@ -86323,6 +86591,15 @@ param=param_750,70
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_crossbow
+param=rangeattack,84
+param=rangebonus,0
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_rack
 // 4936
 [barrows_karil_weapon_50]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id only (models reworked 2011-2012); two-handedness is a game rule, not a visual.
@@ -86358,6 +86635,15 @@ param=param_750,70
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_crossbow
+param=rangeattack,84
+param=rangebonus,0
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_rack
 // 4937
 [barrows_karil_weapon_25]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id only (models reworked 2011-2012); two-handedness is a game rule, not a visual.
@@ -86393,6 +86679,15 @@ param=param_750,70
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=weapon_crossbow
+param=rangeattack,84
+param=rangebonus,0
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_rack
 // 4938
 [barrows_karil_weapon_broken]
 members=yes
@@ -97098,6 +97393,12 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,7
+param=levelrequire,1
+param=proj_launch,bronze_arrow_launch
+param=proj_travel,bronze_arrow_travel
+param=proj_launch_double,double_bronze_arrow_launch
 // 5617
 [iron_arrow__p_5617]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97126,6 +97427,12 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,10
+param=levelrequire,1
+param=proj_launch,iron_arrow_launch
+param=proj_travel,iron_arrow_travel
+param=proj_launch_double,double_iron_arrow_launch
 // 5618
 [steel_arrow__p_5618]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97154,6 +97461,12 @@ param=param_750,5
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,16
+param=levelrequire,5
+param=proj_launch,steel_arrow_launch
+param=proj_travel,steel_arrow_travel
+param=proj_launch_double,double_steel_arrow_launch
 // 5619
 [mithril_arrow__p_5619]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97184,6 +97497,12 @@ param=param_750,20
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,22
+param=levelrequire,20
+param=proj_launch,mithril_arrow_launch
+param=proj_travel,mithril_arrow_travel
+param=proj_launch_double,double_mithril_arrow_launch
 // 5620
 [adamant_arrow__p_5620]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97214,6 +97533,12 @@ param=param_750,30
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,31
+param=levelrequire,30
+param=proj_launch,adamant_arrow_launch
+param=proj_travel,adamant_arrow_travel
+param=proj_launch_double,double_adamant_arrow_launch
 // 5621
 [rune_arrow__p_5621]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97244,6 +97569,12 @@ param=param_750,40
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,49
+param=levelrequire,40
+param=proj_launch,rune_arrow_launch
+param=proj_travel,rune_arrow_travel
+param=proj_launch_double,double_rune_arrow_launch
 // 5622
 [bronze_arrow__p_5622]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97272,6 +97603,12 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,7
+param=levelrequire,1
+param=proj_launch,bronze_arrow_launch
+param=proj_travel,bronze_arrow_travel
+param=proj_launch_double,double_bronze_arrow_launch
 // 5623
 [iron_arrow__p_5623]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97300,6 +97637,12 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,10
+param=levelrequire,1
+param=proj_launch,iron_arrow_launch
+param=proj_travel,iron_arrow_travel
+param=proj_launch_double,double_iron_arrow_launch
 // 5624
 [steel_arrow__p_5624]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97328,6 +97671,12 @@ param=param_750,5
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,16
+param=levelrequire,5
+param=proj_launch,steel_arrow_launch
+param=proj_travel,steel_arrow_travel
+param=proj_launch_double,double_steel_arrow_launch
 // 5625
 [mithril_arrow__p_5625]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97358,6 +97707,12 @@ param=param_750,20
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,22
+param=levelrequire,20
+param=proj_launch,mithril_arrow_launch
+param=proj_travel,mithril_arrow_travel
+param=proj_launch_double,double_mithril_arrow_launch
 // 5626
 [adamant_arrow__p_5626]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97388,6 +97743,12 @@ param=param_750,30
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,31
+param=levelrequire,30
+param=proj_launch,adamant_arrow_launch
+param=proj_travel,adamant_arrow_travel
+param=proj_launch_double,double_adamant_arrow_launch
 // 5627
 [rune_arrow__p_5627]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -97418,6 +97779,12 @@ param=param_750,40
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,49
+param=levelrequire,40
+param=proj_launch,rune_arrow_launch
+param=proj_travel,rune_arrow_travel
+param=proj_launch_double,double_rune_arrow_launch
 // 5628
 [bronze_dart__p_5628]
 stackable=yes
@@ -104776,6 +105143,11 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,10
+param=levelrequire,1
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 6062
 [bronze_bolts__p_6062]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -104808,6 +105180,11 @@ param=param_23,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,10
+param=levelrequire,1
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 6063
 [spirit_tree_dummy]
 model=model_8256
@@ -112148,6 +112525,16 @@ cursor1=3,cursor_take
 desc=A razor sharp ring of obsidian.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,69
+param=rangebonus,49
+param=levelrequire,60
+param=attackrange,4
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,throwingknife
+param=proj_travel,tzhaar_ring_throw_attack
 // 6523
 [tzhaar_splitsword]
 members=yes
@@ -115977,6 +116364,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,69
+param=rangebonus,0
+param=levelrequire,50
+param=attackrate,5
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 6725
 [cert_daganoth_cave_magic_shortbow]
 certlink=daganoth_cave_magic_shortbow
@@ -149382,6 +149778,16 @@ cursor1=3,cursor_take
 desc=This fires crossbow bolts.
 wearpos=righthand
 
+category=weapon_crossbow
+param=rangeattack,42
+param=rangebonus,0
+param=levelrequire,28
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_bone
 // 8881
 [cert_dttd_bone_crossbow]
 certlink=dttd_bone_crossbow
@@ -149414,6 +149820,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Good if you have a bone crossbow!
 
+category=bolts
+param=rangebonus,49
+param=levelrequire,28
+param=proj_travel,dttd_bone_crossbowbolt_travel
+param=proj_launch,bone_crossbow_launch
+param=ammo_group,^ammo_group_bone
 // 8883
 [dttd_bone_crossbow_bolts_2]
 dummyitem=2
@@ -153834,6 +154246,7 @@ param=rangebonus,28
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,16
 // 9140
 [xbows_crossbow_bolts_iron]
 model=model_16862
@@ -153876,6 +154289,7 @@ param=rangebonus,46
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,26
 // 9141
 [xbows_crossbow_bolts_steel]
 model=model_16862
@@ -153918,6 +154332,7 @@ param=rangebonus,64
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,31
 // 9142
 [xbows_crossbow_bolts_mithril]
 model=model_16862
@@ -153960,6 +154375,7 @@ param=rangebonus,82
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,36
 // 9143
 [xbows_crossbow_bolts_adamantite]
 model=model_16862
@@ -154002,6 +154418,7 @@ param=rangebonus,100
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,46
 // 9144
 [xbows_crossbow_bolts_runite]
 model=model_16862
@@ -154044,6 +154461,7 @@ param=rangebonus,115
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,61
 // 9145
 [xbows_crossbow_bolts_silver]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -154081,6 +154499,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Silver crossbow bolts.
 
+category=bolts
+param=levelrequire,26
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,crossbowbolt_launch
+param=rangebonus,36
 // 9146
 [xbows_crossbow_bolts_blurite_2]
 model=model_16863
@@ -155852,6 +156275,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted opal-tipped bronze crossbow bolts.
 
+category=bolts
+param=rangebonus,10
+param=levelrequire,1
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9237
 [xbows_crossbow_bolts_blurite_tipped_jade_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -155891,6 +156319,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Enchanted jade-tipped blurite crossbow bolts.
 
+category=bolts
+param=rangebonus,28
+param=levelrequire,16
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9238
 [xbows_crossbow_bolts_iron_tipped_pearl_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -155929,6 +156362,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted pearl-tipped iron crossbow bolts.
 
+category=bolts
+param=rangebonus,46
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9239
 [xbows_crossbow_bolts_steel_tipped_redtopaz_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -155968,6 +156406,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted red topaz-tipped steel crossbow bolts.
 
+category=bolts
+param=rangebonus,64
+param=levelrequire,31
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9240
 [xbows_crossbow_bolts_mithril_tipped_sapphire_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156007,6 +156450,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted sapphire-tipped mithril crossbow bolts.
 
+category=bolts
+param=rangebonus,82
+param=levelrequire,36
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9241
 [xbows_crossbow_bolts_mithril_tipped_emerald_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156046,6 +156494,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted emerald-tipped mithril crossbow bolts.
 
+category=bolts
+param=rangebonus,82
+param=levelrequire,36
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9242
 [xbows_crossbow_bolts_adamantite_tipped_ruby_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156085,6 +156538,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted ruby-tipped adamantite crossbow bolts.
 
+category=bolts
+param=rangebonus,100
+param=levelrequire,46
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9243
 [xbows_crossbow_bolts_adamantite_tipped_diamond_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156124,6 +156582,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted diamond-tipped adamantite crossbow bolts.
 
+category=bolts
+param=rangebonus,100
+param=levelrequire,46
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9244
 [xbows_crossbow_bolts_runite_tipped_dragonstone_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156164,6 +156627,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted dragonstone-tipped runite crossbow bolts.
 
+category=bolts
+param=rangebonus,115
+param=levelrequire,61
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9245
 [xbows_crossbow_bolts_runite_tipped_onyx_enchanted]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -156204,6 +156672,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Enchanted onyx-tipped runite crossbow bolts.
 
+category=bolts
+param=rangebonus,115
+param=levelrequire,61
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9246
 [xbows_crossbow_bolts_bronze_tipped_opal_enchanted_2]
 stackable=yes
@@ -157229,6 +157702,11 @@ param=param_750,16
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,28
+param=levelrequire,16
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9287
 [xbows_crossbow_bolts_iron_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157264,6 +157742,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Iron ammunition for crossbows.
 
+category=bolts
+param=rangebonus,46
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9288
 [xbows_crossbow_bolts_steel_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157299,6 +157782,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Steel ammunition for crossbows.
 
+category=bolts
+param=rangebonus,64
+param=levelrequire,31
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9289
 [xbows_crossbow_bolts_mithril_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157334,6 +157822,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Mithril crossbow bolts.
 
+category=bolts
+param=rangebonus,82
+param=levelrequire,36
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9290
 [xbows_crossbow_bolts_adamantite_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157369,6 +157862,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Adamantite crossbow bolts.
 
+category=bolts
+param=rangebonus,100
+param=levelrequire,46
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9291
 [xbows_crossbow_bolts_runite_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157404,6 +157902,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Runite crossbow bolts.
 
+category=bolts
+param=rangebonus,115
+param=levelrequire,61
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9292
 [xbows_crossbow_bolts_silver_poisoned]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157439,6 +157942,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Silver crossbow bolts.
 
+category=bolts
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
+param=rangebonus,36
 // 9293
 [blurite_bolts__p_9293]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157472,6 +157980,11 @@ param=param_750,16
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,28
+param=levelrequire,16
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9294
 [iron_bolts__p_9294]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157506,6 +158019,11 @@ param=param_750,26
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,46
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9295
 [steel_bolts__p_9295]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157541,6 +158059,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Some poisoned steel bolts.
 
+category=bolts
+param=rangebonus,64
+param=levelrequire,31
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9296
 [mithril_bolts__p_9296]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157575,6 +158098,11 @@ param=param_750,36
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,82
+param=levelrequire,36
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9297
 [adamant_bolts__p_9297]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157609,6 +158137,11 @@ param=param_750,46
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,100
+param=levelrequire,46
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9298
 [runite_bolts__p_9298]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157643,6 +158176,11 @@ param=param_750,61
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,115
+param=levelrequire,61
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9299
 [silver_bolts__p_9299]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157677,6 +158215,11 @@ param=param_750,26
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
+param=rangebonus,36
 // 9300
 [blurite_bolts__p_9300]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157710,6 +158253,11 @@ param=param_750,16
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,28
+param=levelrequire,16
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9301
 [iron_bolts__p_9301]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157744,6 +158292,11 @@ param=param_750,26
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,46
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9302
 [steel_bolts__p_9302]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157778,6 +158331,11 @@ param=param_750,31
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,64
+param=levelrequire,31
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9303
 [mithril_bolts__p_9303]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157812,6 +158370,11 @@ param=param_750,36
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,82
+param=levelrequire,36
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9304
 [adamant_bolts__p_9304]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157846,6 +158409,11 @@ param=param_750,46
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,100
+param=levelrequire,46
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9305
 [runite_bolts__p_9305]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157880,6 +158448,11 @@ param=param_750,61
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,115
+param=levelrequire,61
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 9306
 [silver_bolts__p_9306]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -157914,6 +158487,11 @@ param=param_750,26
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=levelrequire,26
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
+param=rangebonus,36
 // 9307
 [xbows_crossbow_bolts_blurite_poisoned_2]
 model=model_16863
@@ -158518,6 +159096,7 @@ param=rangebonus,30
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,16
 // 9336
 [xbows_crossbow_bolts_steel_tipped_redtopaz]
 model=model_16856
@@ -158562,6 +159141,7 @@ param=rangebonus,66
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,31
 // 9337
 [xbows_crossbow_bolts_mithril_tipped_sapphire]
 model=model_16856
@@ -158606,6 +159186,7 @@ param=rangebonus,83
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,36
 // 9338
 [xbows_crossbow_bolts_mithril_tipped_emerald]
 model=model_16856
@@ -158650,6 +159231,7 @@ param=rangebonus,85
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,36
 // 9339
 [xbows_crossbow_bolts_adamantite_tipped_ruby]
 model=model_16856
@@ -158694,6 +159276,7 @@ param=rangebonus,103
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,46
 // 9340
 [xbows_crossbow_bolts_adamantite_tipped_diamond]
 model=model_16856
@@ -158738,6 +159321,7 @@ param=rangebonus,105
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,46
 // 9341
 [xbows_crossbow_bolts_runite_tipped_dragonstone]
 model=model_16856
@@ -158782,6 +159366,7 @@ param=rangebonus,117
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,61
 // 9342
 [xbows_crossbow_bolts_runite_tipped_onyx]
 model=model_16856
@@ -158826,6 +159411,7 @@ param=rangebonus,120
 param=proj_launch,crossbowbolt_launch
 param=proj_travel,crossbowbolt_travel
 
+param=levelrequire,61
 // 9343
 [xbows_crossbow_bolts_blurite_tipped_jade_2]
 model=model_16868
@@ -165083,6 +165669,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,8
+param=rangebonus,0
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 9706
 [aide_arrow]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -165115,6 +165709,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Standard training arrows.
 
+category=arrows
+param=rangebonus,7
+param=levelrequire,1
+param=proj_travel,aide_arrow_travel
+param=proj_launch,aide_arrow_launch
 // 9707
 [aide_arrow_4]
 stackable=yes
@@ -170999,6 +171598,16 @@ cursor1=3,cursor_take
 desc=Handle with care.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,45
+param=rangebonus,0
+param=levelrequire,45
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_chinchompa_attack
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,chinchompa_grenade
 // 10034
 [chinchompa_big_captured]
 model=model_19962
@@ -171039,6 +171648,16 @@ cursor1=3,cursor_take
 desc=Even more volatile than its vegetarian counterpart.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,45
+param=rangebonus,0
+param=levelrequire,55
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_chinchompa_attack
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,big_chinchompa_grenade
 // 10035
 [hunting_trousers_tiger]
 model=model_19453
@@ -172992,6 +173611,15 @@ desc=A weapon made of bone and wood.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,55
+param=rangebonus,0
+param=levelrequire,50
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_kebbit
 // 10157
 [cert_hunting_crossbow]
 certlink=hunting_crossbow
@@ -173024,6 +173652,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bolts made from the spikes of a prickly kebbit.
 
+category=bolts
+param=rangebonus,28
+param=levelrequire,50
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,hunter_xbow_launch
+param=ammo_group,^ammo_group_kebbit
 // 10159
 [huntingbow_bigbolts]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -173045,6 +173679,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bolts made from the spikes of a razor-backed kebbit.
 
+category=bolts
+param=rangebonus,38
+param=levelrequire,50
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,hunter_xbow_launch
+param=ammo_group,^ammo_group_kebbit
 // 10160
 [cert_orange_salamander]
 certlink=orange_salamander
@@ -174902,6 +175542,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,22
+param=rangebonus,0
+param=levelrequire,20
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 10281
 [cert_trail_composite_bow_willow]
 certlink=trail_composite_bow_willow
@@ -174946,6 +175595,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,49
+param=rangebonus,0
+param=levelrequire,40
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 10283
 [cert_trail_composite_bow_yew]
 certlink=trail_composite_bow_yew
@@ -174991,6 +175649,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,71
+param=rangebonus,0
+param=levelrequire,50
+param=attackrate,5
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 10285
 [cert_trail_composite_bow_magic]
 certlink=trail_composite_bow_magic
@@ -178918,6 +179585,16 @@ tradeable=no
 desc=Made from snow.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,0
+param=rangebonus,0
+param=levelrequire,1
+param=attackrange,4
+param=rangeattack_anim,human_throw
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,gub_xmas_2006_snowball_throw_proj_anim
+param=proj_launch,gub_xmas_2006_snowball_throw_spotanim
 // 10502
 [gublinch_snowball_countview_2]
 stackable=yes
@@ -191119,6 +191796,14 @@ tradeable=no
 desc=Second-rate crossbow; former property of the Phoenix Gang.
 wearpos=righthand
 
+category=weapon_crossbow
+param=rangeattack,6
+param=levelrequire,1
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 11166
 [cert_qip_soa_phoenix_crossbow_1]
 certlink=qip_soa_phoenix_crossbow_1
@@ -191154,6 +191839,14 @@ tradeable=no
 desc=Second-rate crossbow; former property of the Phoenix Gang.
 wearpos=righthand
 
+category=weapon_crossbow
+param=rangeattack,6
+param=levelrequire,1
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 11168
 [cert_qip_soa_phoenix_crossbow_2]
 certlink=qip_soa_phoenix_crossbow_2
@@ -191916,6 +192609,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=An arrow made using a dragon's talon.
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=proj_launch_double,double_dragon_arrow_launch
 // 11213
 [dragon_arrows2]
 model=model_26307
@@ -192048,6 +192747,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Dragon-headed fire arrow.
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,60
+param=proj_travel,dragon_arrow_lit_travel
+param=proj_launch,dragon_arrow_launch
+param=proj_launch_double,double_dragon_arrow_launch_lit
 // 11223
 [dragon_litarrow_2]
 stackable=yes
@@ -192117,6 +192822,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=An arrow made using a dragon's talon.
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=proj_launch_double,double_dragon_arrow_launch
 // 11228
 [dragon_arrow__p_11228]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -192141,6 +192852,12 @@ param=param_750,60
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=proj_launch_double,double_dragon_arrow_launch
 // 11229
 [dragon_arrow__p_11229]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -192165,6 +192882,12 @@ param=param_750,60
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=rangebonus,60
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=proj_launch_double,double_dragon_arrow_launch
 // 11230
 [dragon_dart]
 stackable=yes
@@ -192192,6 +192915,18 @@ desc=A deadly throwing dart with a dragon tip.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_thrown
+param=rangeattack,18
+param=rangebonus,20
+param=levelrequire,60
+param=attackrate,3
+param=attackrange,3
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,dart
+param=proj_travel,ii_dragon_dart_projanim
+param=proj_launch,ii_dragondart_launch
 // 11231
 [dragon_dart_p]
 stackable=yes
@@ -192219,6 +192954,19 @@ desc=A deadly throwing dart with a dragon tip.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_thrown
+param=rangeattack,18
+param=rangebonus,20
+param=levelrequire,60
+param=attackrate,3
+param=attackrange,3
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,dart
+param=proj_travel,ii_dragon_dart_projanim
+param=proj_launch,ii_dragondart_launch
+param=poison_severity,20
 // 11232
 [dragon_dart_tip]
 cost=250
@@ -192262,6 +193010,18 @@ desc=A deadly throwing dart with a dragon tip.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_thrown
+param=rangeattack,18
+param=rangebonus,20
+param=levelrequire,60
+param=attackrate,3
+param=attackrange,3
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,dart
+param=proj_travel,ii_dragon_dart_projanim
+param=proj_launch,ii_dragondart_launch
 // 11234
 [dragon_dart__p_11234]
 stackable=yes
@@ -192289,6 +193049,18 @@ desc=A deadly throwing dart with a dragon tip.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_thrown
+param=rangeattack,18
+param=rangebonus,20
+param=levelrequire,60
+param=attackrate,3
+param=attackrange,3
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,dart
+param=proj_travel,ii_dragon_dart_projanim
+param=proj_launch,ii_dragondart_launch
 // 11235
 [darkbow]
 members=yes
@@ -192319,6 +193091,16 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_darkbow
 
+category=weapon_bow
+param=double_shot,1
+param=rangeattack,95
+param=rangebonus,0
+param=levelrequire,60
+param=attackrate,9
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 11236
 [cert_darkbow]
 certlink=darkbow
@@ -203693,6 +204475,16 @@ tradeable=no
 desc=It's a ball made of snow! Uncanny.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,0
+param=rangebonus,0
+param=levelrequire,1
+param=attackrange,4
+param=rangeattack_anim,human_throw
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,gub_xmas_2006_snowball_throw_proj_anim
+param=proj_launch,gub_xmas_2006_snowball_throw_spotanim
 // 11952
 [xmas07_weapon_sword]
 model=model_30313
@@ -224488,6 +225280,10 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Black crossbow bolts.
 
+category=bolts
+param=rangebonus,75
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 13085
 [black_bolts__p_13085]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -224524,6 +225320,10 @@ param=param_771,33
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,75
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 13086
 [black_bolts__p_13086]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -224560,6 +225360,10 @@ param=param_771,33
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=bolts
+param=rangebonus,75
+param=proj_launch,crossbowbolt_launch
+param=proj_travel,crossbowbolt_travel
 // 13087
 [trail_crossbow_bolts_black_2]
 model=model_16868
@@ -229147,6 +229951,10 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=For use against turoth and kurasks.
 
+category=bolts
+param=levelrequire,50
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,crossbowbolt_launch
 // 13281
 [smki_ring_of_slaying_8]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -235746,6 +236554,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,8
+param=rangebonus,0
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 13720
 [crcs_bronze_knife]
 members=yes
@@ -235777,6 +236593,17 @@ desc=A finely balanced throwing knife.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_thrown
+param=rangeattack,4
+param=rangebonus,3
+param=levelrequire,1
+param=attackrate,3
+param=attackrange,4
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=rangeattack_sound,throwingknife
+param=proj_launch,bronze_tknife_launch
+param=proj_travel,bronze_tknife_travel
 // 13721
 [crcs_bronze_thrownaxe]
 members=yes
@@ -235807,6 +236634,17 @@ desc=A finely balanced throwing axe.
 wearpos=righthand
 param=param_0,equip_baxe
 
+category=weapon_thrown
+param=rangeattack,4
+param=rangebonus,5
+param=levelrequire,1
+param=attackrate,5
+param=attackrange,4
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=rangeattack_sound,throwingaxe
+param=proj_launch,bronze_taxe_launch
+param=proj_travel,bronze_taxe_travel
 // 13722
 [crcs_bronze_arrow]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -235837,6 +236675,12 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Arrows with bronze heads.
 
+category=arrows
+param=rangebonus,7
+param=levelrequire,1
+param=proj_launch,bronze_arrow_launch
+param=proj_travel,bronze_arrow_travel
+param=proj_launch_double,double_bronze_arrow_launch
 // 13723
 [crcs_magic_teleport_tablet]
 model=model_42013
@@ -237731,6 +238575,18 @@ desc=A vicious javelin.
 wearpos=righthand
 param=param_0,equip_staff
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,78
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13880
 [pvpw_javelin_p]
 iop2=Wield
@@ -237764,6 +238620,18 @@ desc=A vicious javelin.
 wearpos=righthand
 param=param_0,equip_staff
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,78
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13881
 [morrigan_s_javelin__p_13881]
 iop2=Wield
@@ -237797,6 +238665,18 @@ desc=A vicious javelin.
 wearpos=righthand
 param=param_0,equip_staff
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,78
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13882
 [morrigan_s_javelin__p_13882]
 iop2=Wield
@@ -237830,6 +238710,18 @@ desc=A vicious javelin.
 wearpos=righthand
 param=param_0,equip_staff
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,78
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13883
 [pvpw_thrownaxe]
 iop2=Wield
@@ -237859,6 +238751,18 @@ desc=A vicious throwing axe.
 wearpos=righthand
 param=param_0,equip_baxe
 
+category=weapon_thrown
+param=rangeattack,93
+param=rangebonus,117
+param=levelrequire,78
+param=attackrate,5
+param=attackrange,4
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,throwingaxe
+param=proj_travel,rune_taxe_travel
+param=proj_launch,rune_taxe_launch
 // 13884
 [pvpw_platebody]
 iop2=Wear
@@ -239473,6 +240377,18 @@ desc=A vicious javelin.
 wearpos=righthand
 param=param_0,equip_staff
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13954
 [pvpw_javelin_20_p]
 iop2=Wield
@@ -239503,6 +240419,18 @@ cursor1=3,cursor_take
 desc=A vicious javelin.
 wearpos=righthand
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13955
 [c__morrigan_s_javelin__p_13955]
 iop2=Wield
@@ -239533,6 +240461,18 @@ cursor1=3,cursor_take
 desc=A vicious javelin.
 wearpos=righthand
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13956
 [c__morrigan_s_javelin__p_13956]
 iop2=Wield
@@ -239563,6 +240503,18 @@ cursor1=3,cursor_take
 desc=A vicious javelin.
 wearpos=righthand
 
+category=weapon_javelin
+param=rangeattack,105
+param=rangebonus,145
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,5
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,javelin
+param=proj_travel,rune_javelin_travel
+param=proj_launch,rune_javelin_launch
 // 13957
 [pvpw_thrownaxe_20]
 iop2=Wield
@@ -239590,6 +240542,18 @@ cursor1=3,cursor_take
 desc=A vicious throwing axe.
 wearpos=righthand
 
+category=weapon_thrown
+param=rangeattack,93
+param=rangebonus,117
+param=levelrequire,20
+param=attackrate,5
+param=attackrange,4
+param=rangeattack_anim,human_stake2
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=rangeattack_sound,throwingaxe
+param=proj_travel,rune_taxe_travel
+param=proj_launch,rune_taxe_launch
 // 13958
 [pvpw_dragon_chainbody]
 cost=120000
@@ -242266,6 +243230,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,47
+param=rangebonus,0
+param=levelrequire,40
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14122
 [sc_pickaxe_1]
 model=model_43203
@@ -243400,6 +244372,12 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14193
 [cert_sc_bow_1]
 certlink=sc_bow_1
@@ -243430,6 +244408,12 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14195
 [cert_sc_bow_2]
 certlink=sc_bow_2
@@ -243460,6 +244444,12 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14197
 [cert_sc_bow_3]
 certlink=sc_bow_3
@@ -243490,6 +244480,12 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14199
 [cert_sc_bow_4]
 certlink=sc_bow_4
@@ -243520,6 +244516,12 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14201
 [cert_sc_bow_5]
 certlink=sc_bow_5
@@ -243549,6 +244551,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The sacred clay has transformed into a wood-like substance.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14203
 [sc_arrow_2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -243573,6 +244580,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The sacred clay has transformed into a wood-like substance.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14204
 [sc_arrow_3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -243597,6 +244609,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The sacred clay has transformed into a wood-like substance.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14205
 [sc_arrow_4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -243621,6 +244638,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The sacred clay has transformed into a wood-like substance.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14206
 [sc_arrow_5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -243645,6 +244667,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The sacred clay has transformed into a wood-like substance.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14207
 [sc_potion_prayer_5]
 iop1=Drink
@@ -246891,6 +247918,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14434
 [sc_arrows1_set2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246907,6 +247939,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14435
 [sc_arrows1_set3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246923,6 +247960,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14436
 [sc_arrows1_set4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246939,6 +247981,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14437
 [sc_arrows1_set5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246955,6 +248002,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=proj_launch_double,double_bronze_arrow_launch
 // 14438
 [sc_arrows2_set1]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246971,6 +248023,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14439
 [sc_arrows2_set2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -246987,6 +248044,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14440
 [sc_arrows2_set3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247003,6 +248065,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14441
 [sc_arrows2_set4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247019,6 +248086,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14442
 [sc_arrows2_set5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247035,6 +248107,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=proj_launch_double,double_iron_arrow_launch
 // 14443
 [sc_arrows3_set1]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247051,6 +248128,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14444
 [sc_arrows3_set2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247067,6 +248149,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14445
 [sc_arrows3_set3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247083,6 +248170,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14446
 [sc_arrows3_set4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247099,6 +248191,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14447
 [sc_arrows3_set5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247115,6 +248212,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=proj_launch_double,double_steel_arrow_launch
 // 14448
 [sc_arrows4_set1]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247131,6 +248233,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14449
 [sc_arrows4_set2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247147,6 +248254,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14450
 [sc_arrows4_set3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247163,6 +248275,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14451
 [sc_arrows4_set4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247179,6 +248296,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14452
 [sc_arrows4_set5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247195,6 +248317,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=proj_launch_double,double_mithril_arrow_launch
 // 14453
 [sc_arrows5_set1]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247211,6 +248338,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14454
 [sc_arrows5_set2]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247227,6 +248359,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14455
 [sc_arrows5_set3]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247243,6 +248380,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14456
 [sc_arrows5_set4]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247259,6 +248401,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14457
 [sc_arrows5_set5]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -247275,6 +248422,11 @@ dummyitem=2
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=proj_launch_double,double_adamant_arrow_launch
 // 14458
 [luc2_vine_flower]
 cost=5
@@ -251309,6 +252461,15 @@ desc=The crossbow that defeated the avatar of Bandos.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,78
+param=rangebonus,0
+param=levelrequire,48
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 14685
 [chosen_crossbow_20]
 model=model_15493
@@ -260307,6 +261468,16 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,90
+param=rangebonus,0
+param=levelrequire,75
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_cannon
 // 15242
 [cert_ra3_arquebus]
 certlink=ra3_arquebus
@@ -260332,6 +261503,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=The bag contains shot and powder for the hand cannon.
 
+category=bolts
+param=rangebonus,150
+param=levelrequire,75
+param=proj_travel,crossbowbolt_travel
+param=proj_launch,crossbowbolt_launch
+param=ammo_group,^ammo_group_cannon
 // 15244
 [ra3_veldaban_follower_obj]
 model=model_15496
@@ -269026,6 +270203,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A bow from a darker dimension, painted yellow from the yolk of a Penance egg.
 
+category=weapon_bow
+param=double_shot,1
+param=rangeattack,95
+param=rangebonus,0
+param=levelrequire,60
+param=attackrate,9
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 15702
 [barbassault_darkbow_blue]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -269054,6 +270241,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A bow from a darker dimension, painted blue from the yolk of a Penance egg.
 
+category=weapon_bow
+param=double_shot,1
+param=rangeattack,95
+param=rangebonus,0
+param=levelrequire,60
+param=attackrate,9
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 15703
 [barbassault_darkbow_white]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -269082,6 +270279,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A bow from a darker dimension, painted white from the egg white of a Penance egg.
 
+category=weapon_bow
+param=double_shot,1
+param=rangeattack,95
+param=rangebonus,0
+param=levelrequire,60
+param=attackrate,9
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 15704
 [barbassault_darkbow_green]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
@@ -269110,6 +270317,16 @@ cursor1=3,cursor_take
 tradeable=no
 desc=A bow from a darker dimension, painted green from the yolk of a Penance egg.
 
+category=weapon_bow
+param=double_shot,1
+param=rangeattack,95
+param=rangebonus,0
+param=levelrequire,60
+param=attackrate,9
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 15705
 [barbassault_egg_white]
 dummyitem=2
@@ -270489,6 +271706,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15776
 [rand_shortbow_2_b]
 iop2=Wield
@@ -270519,6 +271743,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,10
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15777
 [rand_shortbow_3_b]
 iop2=Wield
@@ -270549,6 +271780,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,20
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15778
 [rand_shortbow_4_b]
 iop2=Wield
@@ -270579,6 +271817,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,30
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15779
 [rand_shortbow_5_b]
 iop2=Wield
@@ -270609,6 +271854,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,40
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15780
 [rand_shortbow_6_b]
 iop2=Wield
@@ -270640,6 +271892,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,50
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15781
 [rand_shortbow_7_b]
 iop2=Wield
@@ -270671,6 +271930,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,60
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15782
 [rand_shortbow_8_b]
 iop2=Wield
@@ -270702,6 +271968,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15783
 [rand_shortbow_9_b]
 iop2=Wield
@@ -270733,6 +272006,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,80
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15784
 [rand_shortbow_10_b]
 iop2=Wield
@@ -270764,6 +272044,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,90
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15785
 [rand_shortbow_11_b]
 iop2=Wield
@@ -270795,6 +272082,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,99
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15786
 [rand_cloth_boots_1_b]
 iop2=Wear
@@ -272250,6 +273544,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,98
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15837
 [rand_robe_top_1_b]
 iop2=Wear
@@ -274809,6 +276110,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15904
 [rand_longbow_2_b]
 iop2=Wield
@@ -274840,6 +276149,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,10
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15905
 [rand_longbow_3_b]
 iop2=Wield
@@ -274871,6 +276188,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15906
 [rand_longbow_4_b]
 iop2=Wield
@@ -274902,6 +276227,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,30
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15907
 [rand_longbow_5_b]
 iop2=Wield
@@ -274933,6 +276266,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,40
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15908
 [rand_longbow_6_b]
 iop2=Wield
@@ -274965,6 +276306,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,50
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15909
 [rand_longbow_7_b]
 iop2=Wield
@@ -274997,6 +276346,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,60
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15910
 [rand_longbow_8_b]
 iop2=Wield
@@ -275029,6 +276386,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,70
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15911
 [rand_longbow_9_b]
 iop2=Wield
@@ -275061,6 +276426,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15912
 [rand_longbow_10_b]
 iop2=Wield
@@ -275092,6 +276465,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,90
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15913
 [rand_longbow_11_b]
 iop2=Wield
@@ -275124,6 +276505,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,99
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 15914
 [rand_full_helm_1_b]
 iop2=Wear
@@ -276059,6 +277448,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15948
 [rand_arrow_2_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276089,6 +277483,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15949
 [rand_arrow_3_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276119,6 +277518,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15950
 [rand_arrow_4_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276149,6 +277553,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15951
 [rand_arrow_5_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276178,6 +277587,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15952
 [rand_arrow_6_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276207,6 +277621,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15953
 [rand_arrow_7_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276238,6 +277657,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15954
 [rand_arrow_8_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276268,6 +277692,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15955
 [rand_arrow_9_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276299,6 +277728,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15956
 [rand_arrow_10_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276330,6 +277764,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15957
 [rand_arrow_11_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276359,6 +277798,11 @@ cursor1=3,cursor_take
 tradeable=no
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15958
 [rand_arrow_1_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276389,6 +277833,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15959
 [rand_arrow_2_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276419,6 +277868,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15960
 [rand_arrow_3_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276449,6 +277903,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15961
 [rand_arrow_4_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276479,6 +277938,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15962
 [rand_arrow_5_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276509,6 +277973,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15963
 [rand_arrow_6_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276538,6 +278007,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15964
 [rand_arrow_7_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276568,6 +278042,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15965
 [rand_arrow_8_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276598,6 +278077,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15966
 [rand_arrow_9_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276628,6 +278112,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15967
 [rand_arrow_10_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276658,6 +278147,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15968
 [rand_arrow_11_p_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276688,6 +278182,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15969
 [rand_arrow_1_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276717,6 +278216,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15970
 [rand_arrow_2_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276746,6 +278250,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15971
 [rand_arrow_3_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276775,6 +278284,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15972
 [rand_arrow_4_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276804,6 +278318,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15973
 [rand_arrow_5_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276833,6 +278352,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15974
 [rand_arrow_6_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276861,6 +278385,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15975
 [rand_arrow_7_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276890,6 +278419,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15976
 [rand_arrow_8_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276919,6 +278453,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15977
 [rand_arrow_9_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276948,6 +278487,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15978
 [rand_arrow_10_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -276977,6 +278521,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15979
 [rand_arrow_11_pp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277006,6 +278555,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15980
 [rand_arrow_1_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277035,6 +278589,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15981
 [rand_arrow_2_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277064,6 +278623,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15982
 [rand_arrow_3_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277093,6 +278657,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15983
 [rand_arrow_4_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277122,6 +278691,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15984
 [rand_arrow_5_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277151,6 +278725,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15985
 [rand_arrow_6_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277179,6 +278758,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15986
 [rand_arrow_7_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277208,6 +278792,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15987
 [rand_arrow_8_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277237,6 +278826,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15988
 [rand_arrow_9_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277266,6 +278860,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15989
 [rand_arrow_10_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277295,6 +278894,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15990
 [rand_arrow_11_ppp_b]
 // Slot: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+inv model (no worn models).
@@ -277324,6 +278928,11 @@ param=param_1051,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 15991
 [rand_hatchet_1_b]
 iop2=Wield
@@ -288613,6 +290222,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16318
 [cert_rand_longbow_1]
 certlink=rand_longbow_1
@@ -288648,6 +290265,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,10
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16320
 [cert_rand_longbow_2]
 certlink=rand_longbow_2
@@ -288683,6 +290308,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,20
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16322
 [cert_rand_longbow_3]
 certlink=rand_longbow_3
@@ -288718,6 +290351,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,30
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16324
 [cert_rand_longbow_4]
 certlink=rand_longbow_4
@@ -288752,6 +290393,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,40
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16326
 [cert_rand_longbow_5]
 certlink=rand_longbow_5
@@ -288787,6 +290436,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,50
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16328
 [cert_rand_longbow_6]
 certlink=rand_longbow_6
@@ -288822,6 +290479,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,60
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16330
 [cert_rand_longbow_7]
 certlink=rand_longbow_7
@@ -288857,6 +290522,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,70
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16332
 [cert_rand_longbow_8]
 certlink=rand_longbow_8
@@ -288892,6 +290565,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16334
 [cert_rand_longbow_9]
 certlink=rand_longbow_9
@@ -288926,6 +290607,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,90
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16336
 [cert_rand_longbow_10]
 certlink=rand_longbow_10
@@ -288961,6 +290650,14 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,99
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16338
 [cert_rand_longbow_11]
 certlink=rand_longbow_11
@@ -290960,6 +292657,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16428
 [rand_arrow_1_2]
 stackable=yes
@@ -291036,6 +292738,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16433
 [rand_arrow_2_2]
 stackable=yes
@@ -291112,6 +292819,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16438
 [rand_arrow_3_2]
 stackable=yes
@@ -291187,6 +292899,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16443
 [rand_arrow_4_2]
 stackable=yes
@@ -291262,6 +292979,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16448
 [rand_arrow_5_2]
 stackable=yes
@@ -291338,6 +293060,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16453
 [rand_arrow_6_2]
 stackable=yes
@@ -291415,6 +293142,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16458
 [rand_arrow_7_2]
 stackable=yes
@@ -291491,6 +293223,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16463
 [rand_arrow_8_2]
 stackable=yes
@@ -291568,6 +293305,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16468
 [rand_arrow_9_2]
 stackable=yes
@@ -291645,6 +293387,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16473
 [rand_arrow_10_2]
 stackable=yes
@@ -291720,6 +293467,11 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Bow ammunition.
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16478
 [rand_arrow_11_2]
 stackable=yes
@@ -291796,6 +293548,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16483
 [rand_arrow_1_2_p]
 stackable=yes
@@ -291870,6 +293627,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16488
 [rand_arrow_2_2_p]
 stackable=yes
@@ -291946,6 +293708,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16493
 [rand_arrow_3_2_p]
 stackable=yes
@@ -292022,6 +293789,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16498
 [rand_arrow_4_2_p]
 stackable=yes
@@ -292098,6 +293870,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16503
 [rand_arrow_5_2_p]
 stackable=yes
@@ -292174,6 +293951,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16508
 [rand_arrow_6_2_p]
 stackable=yes
@@ -292249,6 +294031,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16513
 [rand_arrow_7_2_p]
 stackable=yes
@@ -292325,6 +294112,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16518
 [rand_arrow_8_2_p]
 stackable=yes
@@ -292400,6 +294192,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16523
 [rand_arrow_9_2_p]
 stackable=yes
@@ -292476,6 +294273,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16528
 [rand_arrow_10_2_p]
 stackable=yes
@@ -292552,6 +294354,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16533
 [rand_arrow_11_2_p]
 stackable=yes
@@ -292628,6 +294435,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16538
 [rand_arrow_1_2_pp]
 stackable=yes
@@ -292703,6 +294515,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16543
 [rand_arrow_2_2_pp]
 stackable=yes
@@ -292779,6 +294596,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16548
 [rand_arrow_3_2_pp]
 stackable=yes
@@ -292855,6 +294677,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16553
 [rand_arrow_4_2_pp]
 stackable=yes
@@ -292931,6 +294758,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16558
 [rand_arrow_5_2_pp]
 stackable=yes
@@ -293006,6 +294838,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16563
 [rand_arrow_6_2_pp]
 stackable=yes
@@ -293081,6 +294918,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16568
 [rand_arrow_7_2_pp]
 stackable=yes
@@ -293156,6 +294998,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16573
 [rand_arrow_8_2_pp]
 stackable=yes
@@ -293231,6 +295078,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16578
 [rand_arrow_9_2_pp]
 stackable=yes
@@ -293307,6 +295159,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16583
 [rand_arrow_10_2_pp]
 stackable=yes
@@ -293383,6 +295240,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16588
 [rand_arrow_11_2_pp]
 stackable=yes
@@ -293459,6 +295321,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,1
+param=proj_travel,bronze_arrow_travel
+param=proj_launch,bronze_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16593
 [rand_arrow_1_2_ppp]
 stackable=yes
@@ -293534,6 +295401,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,10
+param=proj_travel,iron_arrow_travel
+param=proj_launch,iron_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16598
 [rand_arrow_2_2_ppp]
 stackable=yes
@@ -293610,6 +295482,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,20
+param=proj_travel,steel_arrow_travel
+param=proj_launch,steel_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16603
 [rand_arrow_3_2_ppp]
 stackable=yes
@@ -293686,6 +295563,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,30
+param=proj_travel,mithril_arrow_travel
+param=proj_launch,mithril_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16608
 [rand_arrow_4_2_ppp]
 stackable=yes
@@ -293762,6 +295644,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,40
+param=proj_travel,adamant_arrow_travel
+param=proj_launch,adamant_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16613
 [rand_arrow_5_2_ppp]
 stackable=yes
@@ -293837,6 +295724,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,50
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16618
 [rand_arrow_6_2_ppp]
 stackable=yes
@@ -293912,6 +295804,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,60
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16623
 [rand_arrow_7_2_ppp]
 stackable=yes
@@ -293988,6 +295885,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,70
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16628
 [rand_arrow_8_2_ppp]
 stackable=yes
@@ -294063,6 +295965,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,80
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16633
 [rand_arrow_9_2_ppp]
 stackable=yes
@@ -294139,6 +296046,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,90
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16638
 [rand_arrow_10_2_ppp]
 stackable=yes
@@ -294215,6 +296127,11 @@ param=param_1047,1
 icursor1=2,cursor_wield
 cursor1=3,cursor_take
 
+category=arrows
+param=levelrequire,99
+param=proj_travel,ii_dragon_arrow_normal_projanim
+param=proj_launch,dragon_arrow_launch
+param=ammo_group,^ammo_group_dungeon
 // 16643
 [rand_arrow_11_2_ppp]
 stackable=yes
@@ -298435,6 +300352,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,1
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16868
 [cert_rand_shortbow_1]
 certlink=rand_shortbow_1
@@ -298470,6 +300394,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,10
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16870
 [cert_rand_shortbow_2]
 certlink=rand_shortbow_2
@@ -298505,6 +300436,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,20
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16872
 [cert_rand_shortbow_3]
 certlink=rand_shortbow_3
@@ -298540,6 +300478,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,30
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16874
 [cert_rand_shortbow_4]
 certlink=rand_shortbow_4
@@ -298575,6 +300520,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,40
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16876
 [cert_rand_shortbow_5]
 certlink=rand_shortbow_5
@@ -298611,6 +300563,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,50
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16878
 [cert_rand_shortbow_6]
 certlink=rand_shortbow_6
@@ -298647,6 +300606,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,60
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16880
 [cert_rand_shortbow_7]
 certlink=rand_shortbow_7
@@ -298683,6 +300649,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,70
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16882
 [cert_rand_shortbow_8]
 certlink=rand_shortbow_8
@@ -298719,6 +300692,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,80
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16884
 [cert_rand_shortbow_9]
 certlink=rand_shortbow_9
@@ -298755,6 +300735,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,90
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16886
 [cert_rand_shortbow_10]
 certlink=rand_shortbow_10
@@ -298791,6 +300778,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,99
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16888
 [cert_rand_shortbow_11]
 certlink=rand_shortbow_11
@@ -300721,6 +302715,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,40
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 16976
 [cert_rand_shortbow_desaturated_5]
 certlink=rand_shortbow_desaturated_5
@@ -307347,6 +309348,13 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=levelrequire,98
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=ammo_group,^ammo_group_dungeon
 // 17296
 [cert_rand_mage_slayer_bow]
 certlink=rand_mage_slayer_bow
@@ -323206,6 +325214,13 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=levelrequire,45
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18332
 [rand_reward_scoped_magic_longbow]
 members=yes
@@ -323237,6 +325252,13 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=levelrequire,55
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18333
 [rand_reward_arcane_pulse_necklace]
 // 2011's: wiki "Magic Damage" rev 541652 (2011-05-10): Arcane pulse necklace, 5%.
@@ -323922,6 +325944,15 @@ desc=A small crossbow, only effective at short distance.
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,120
+param=rangebonus,0
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18358
 [rand_xbow_80_reward_broken]
 iop2=Wield
@@ -323948,6 +325979,15 @@ desc=A small crossbow, only effective at short distance. It doesn't look in good
 wearpos=righthand
 param=param_0,equip_ranged
 
+category=weapon_crossbow
+param=rangeattack,120
+param=rangebonus,0
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,7
+param=rangeattack_anim,xbows_human_fire_and_reload
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18359
 [rand_kiteshield_80_melee_reward]
 iop2=Wear
@@ -324438,6 +326478,12 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=levelrequire,45
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18374
 [rand_shortbow_45_reward_broken]
 iop2=Wield
@@ -324464,6 +326510,12 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=levelrequire,45
+param=attackrange,7
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 18375
 [rand_key_de_1]
 model=model_53960
@@ -335796,6 +337848,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,80
+param=rangebonus,0
+param=levelrequire,55
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 19144
 [cert_trail_saradomin_godbow]
 certlink=trail_saradomin_godbow
@@ -335837,6 +337898,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,80
+param=rangebonus,0
+param=levelrequire,55
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 19147
 [cert_trail_guthix_godbow]
 certlink=trail_guthix_godbow
@@ -335879,6 +337949,15 @@ wearpos=righthand
 wearpos2=lefthand
 param=param_0,equip_ranged
 
+category=weapon_bow
+param=rangeattack,80
+param=rangebonus,0
+param=levelrequire,55
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
 // 19150
 [cert_trail_zamorak_godbow]
 certlink=trail_zamorak_godbow
@@ -335916,6 +337995,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Arrows imbued with the power of Saradomin.
 
+category=arrows
+param=rangebonus,49
+param=levelrequire,1
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=proj_launch_double,double_rune_arrow_launch
 // 19153
 [trail_saradomin_arrow_2]
 stackable=yes
@@ -335990,6 +338075,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Arrows imbued with the power of Guthix.
 
+category=arrows
+param=rangebonus,49
+param=levelrequire,1
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=proj_launch_double,double_rune_arrow_launch
 // 19158
 [trail_guthix_arrow_2]
 stackable=yes
@@ -336064,6 +338155,12 @@ icursor1=2,cursor_wield
 cursor1=3,cursor_take
 desc=Arrows imbued with the power of Zamorak.
 
+category=arrows
+param=rangebonus,49
+param=levelrequire,1
+param=proj_travel,rune_arrow_travel
+param=proj_launch,rune_arrow_launch
+param=proj_launch_double,double_rune_arrow_launch
 // 19163
 [trail_zamorak_arrow_2]
 stackable=yes
@@ -354264,6 +356361,17 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=rangeattack,120
+param=rangebonus,115
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 20172
 [cert_godwars2_zaryte_bow_100]
 certlink=godwars2_zaryte_bow_100
@@ -354297,6 +356405,17 @@ wearpos=righthand
 // Hides: RuneScape cache build 712 (14 April 2012, openrs2 cache 299), id+model.
 wearpos2=lefthand
 
+category=weapon_bow
+param=rangeattack,120
+param=rangebonus,115
+param=levelrequire,80
+param=attackrate,6
+param=attackrange,10
+param=rangeattack_anim,human_bow
+param=defend_anim,human_unarmedblock
+param=damagetype,^ranged_style
+param=proj_travel,sp_attack_glow_arrow_travel
+param=proj_launch,sp_attack_glow_arrow_launch
 // 20174
 [godwars2_zaryte_bow_0]
 model=model_62692
