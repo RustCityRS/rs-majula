@@ -342,3 +342,62 @@ fn the_wall_is_crossed_from_the_south_after_its_warning() {
         assert!(engine.script_errors.take().is_empty());
     });
 }
+
+/// The staff of light's shield halves a melee hit before it is capped to the life points
+/// left, so a hit that is still lethal when halved kills.
+#[test]
+fn the_staff_of_lights_special_does_not_stop_a_lethal_hit() {
+    use rs_pack::cache::VarValue;
+
+    /// The special attack energy varp.
+    const SA_ENERGY: u16 = 300;
+    runner::on_loaded_world(crate::MEMBERS, |engine| {
+        let (mut attacker, mut target) = pair(engine, DEEP, 60);
+        for stat in [ATTACK, STRENGTH] {
+            set_stat(engine, target.pid, stat, 60);
+        }
+        set_stat(engine, target.pid, HITPOINTS, 10);
+        set_stat(engine, attacker.pid, HITPOINTS, 10);
+        for pid in [attacker.pid, target.pid] {
+            set_stat(engine, pid, DEFENCE, 1);
+            let player = engine.harness_player_mut(pid).unwrap();
+            player.combat_level = player.get_combat_level();
+        }
+        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+        let staff = engine
+            .cache
+            .objs
+            .get_by_debugname("staff_of_light")
+            .unwrap()
+            .id;
+        let player = engine.harness_player_mut(target.pid).unwrap();
+        player.vars.set(SA_ENERGY, VarValue::Int(1000));
+        player.invs.get_mut(&worn).expect("worn").set(3, staff, 1);
+        target.if_button(1, com("combat_side:sp_attack_button"), 0xFFFF, TypeId::NULL);
+        engine.tick();
+        let player = engine.harness_player(target.pid).unwrap();
+        assert_eq!(player.vars.get(SA_ENERGY).as_int(), 0, "the shield is up");
+        // 10 life points left: any roll of 20 or more is still lethal when halved.
+        let bit = engine
+            .cache
+            .varpbits
+            .get_by_debugname("life_points")
+            .unwrap();
+        let (varp, lsb) = (bit.basevar, u32::from(bit.start_bit));
+        let mask = (1i32 << (u32::from(bit.end_bit) - lsb + 1)) - 1;
+        let vars = &mut engine.harness_player_mut(target.pid).unwrap().vars;
+        let rest = vars.get(varp).as_int() & !(mask << lsb);
+        vars.set(varp, VarValue::Int(rest | (10 << lsb)));
+        let death = engine.cache.varps.get_by_debugname("death").unwrap().id;
+        attacker.packets();
+        attacker.op_player(2, target.pid);
+        // The shield lasts 100 ticks.
+        let died = (0..90).any(|_| {
+            engine.tick();
+            let player = engine.harness_player(target.pid).unwrap();
+            player.vars.get(death).as_int() != 0
+        });
+        assert!(died, "{:?}", messages(&mut attacker));
+        assert!(engine.script_errors.take().is_empty());
+    });
+}

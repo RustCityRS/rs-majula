@@ -26,6 +26,10 @@ if (.finduid(%duel2accept) = true) {
         return;
     }
     p_telejump($random_coord1);
+    // A shield of light raised before the duel does not come into one without specials.
+    if (testbit(%dueloptions, ^no_specs) = ^true) {
+        clearsofttimer(staff_of_light_special);
+    }
     set_player_op("Fight", 2, ^true); // https://youtu.be/64GEUr-lgS8?si=zEuQXIc5_ZN-nvHN&t=12 Fight has primary option
     def_int $i = 0;
     if (testbit(%dueloptions, ^no_movement) = ^true & .p_finduid(.uid) = true) {

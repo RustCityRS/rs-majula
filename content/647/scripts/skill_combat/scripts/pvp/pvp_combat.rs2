@@ -182,6 +182,15 @@ switch_int($damagestyle) {
 }
 ~givexp(hitpoints, scale($multiplier, 1000, scale(133, 100, $base)));
 
+// A player's melee roll against the other: the staff of light's shield halves it first
+// (specs/scripts/staff_of_light.rs2), then it is capped to the life points left, so a hit that
+// is still lethal when halved kills.
+[proc,.pvp_melee_damage](int $roll)(int)
+if (.getsofttimer(staff_of_light_special) ! -1 & .inv_getobj(worn, ^wearpos_rhand) = staff_of_light) {
+    $roll = divide($roll, 2);
+}
+return(min($roll, .%life_points));
+
 [proc,.pvp_damage](int $delay, int $damage)
 .if_close;
 if (.p_finduid(.uid) = true) {
@@ -194,7 +203,8 @@ if ($damage < 0) {
 
 // needs to be a queue. $hit is a combat hit with its 2011 hitmark (hitmark.rs2).
 [queue,pvp_damage](int $hit)
-def_int $damage = ~staff_of_light_soften(~hit_damage($hit), ~hit_mark($hit));
+// A melee hit was already softened by the staff of light as it was rolled (.pvp_melee_damage).
+def_int $damage = ~hit_damage($hit);
 if (inv_getobj(worn, ^wearpos_ring) = ring_of_recoil & map_members = ^true & .finduid(%pk_predator1) = true & $damage > 0 & %life_points > 0) {
     // https://oldschool.runescape.wiki/w/Update:Clue_Scroll_Step_Counter
     // - "Recoil damage will now always target the entity that caused the initial damage, rather than the most recent entity to deal damage."
