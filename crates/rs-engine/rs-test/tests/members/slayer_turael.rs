@@ -81,6 +81,15 @@ fn beside(x: u16, z: u16) -> impl Iterator<Item = (u16, u16)> {
 }
 
 /// A spawned npc of that name on the ground level: its nid and tile.
+fn set_varbit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let bit = engine.cache.varpbits.get_by_debugname(name).unwrap();
+    let (varp, lsb) = (bit.basevar, bit.start_bit as u32);
+    let mask = ((1i64 << (bit.end_bit as u32 - lsb + 1)) - 1) as i32;
+    let vars = &mut engine.harness_player_mut(client.pid).unwrap().vars;
+    let kept = vars.get(varp).as_int() & !(mask << lsb);
+    vars.set(varp, VarValue::Int(kept | ((value & mask) << lsb)));
+}
+
 fn npc(engine: &Engine, name: &str) -> (Nid, u16, u16) {
     npc_other(engine, name, None)
 }
@@ -256,8 +265,13 @@ fn second_options_end_the_conversation() {
 
 /// Kills a goblin with fists.
 fn kill_goblin(engine: &mut Engine, client: &mut HarnessClient, skip: Option<Nid>) -> Nid {
-    let (nid, x, z) = npc_other(engine, "goblin_12353", skip);
-    let at = beside(x, z).next().expect("a tile beside the goblin");
+    kill(engine, client, "goblin_12353", skip)
+}
+
+/// Kills a `name` with fists.
+fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, skip: Option<Nid>) -> Nid {
+    let (nid, x, z) = npc_other(engine, name, skip);
+    let at = beside(x, z).next().expect("a tile beside the npc");
     engine.harness_telejump(client.pid, at.0, 0, at.1);
     let player = engine.harness_player_mut(client.pid).unwrap();
     for skill in [0, 1, 2] {
@@ -343,5 +357,29 @@ fn kills_on_task_count_down_and_pay_slayer_xp() {
         assert_eq!(xp(engine, &client) - before, 100);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "no script errors: {errors:?}");
+    });
+}
+
+#[test]
+fn angry_bears_give_experience_only_after_a_souls_bane() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "slayer_bane", 3222, 3218);
+        // Bears are task 13.
+        set_var(engine, &client, "slayer_target", 13);
+        set_var(engine, &client, "slayer_count", 3);
+        let xp = |engine: &Engine, client: &HarnessClient| {
+            engine.harness_player(client.pid).unwrap().stats.xp[SLAYER]
+        };
+        let before = xp(engine, &client);
+        let first = kill(engine, &mut client, "soulbane_bear", None);
+        assert_eq!(var(engine, &client, "slayer_count"), 2, "the kill counts");
+        assert_eq!(xp(engine, &client) - before, 0, "nothing before the quest");
+
+        // ^souls_bane_complete
+        set_varbit(engine, &client, "soulbane_prog", 13);
+        kill(engine, &mut client, "soulbane_bear", Some(first));
+        assert_eq!(var(engine, &client, "slayer_count"), 1);
+        assert_eq!(xp(engine, &client) - before, 500);
     });
 }
