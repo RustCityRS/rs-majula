@@ -66,3 +66,16 @@ if (inv_total(inv, ahoy_book_of_haricanto) > 0 | inv_total(bank, ahoy_book_of_ha
 }
 inv_add(inv, ahoy_book_of_haricanto, 1);
 mes("You find the Book of Haricanto.");
+
+// ---- The treasure map ----
+[opheld1,ahoy_map_complete]
+if_openmain(ahoy_islandmap);
+
+// Follow walks the map's steps from where the player stands: 6 south, 8 east, 2 north, 4 east, 22 south.
+[opheld2,ahoy_map_complete]
+p_stopaction;
+~playerwalk(movecoord(coord, 0, 0, -6));
+~playerwalk(movecoord(coord, 8, 0, 0));
+~playerwalk(movecoord(coord, 0, 0, 2));
+~playerwalk(movecoord(coord, 4, 0, 0));
+~playerwalk(movecoord(coord, 0, 0, -22));
