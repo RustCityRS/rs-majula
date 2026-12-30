@@ -666,9 +666,19 @@ fn warrior(engine: &mut Engine, client: &mut HarnessClient, username: &str) {
         .vars
         .set(retaliate.g2(), VarValue::Int(1));
     beat(engine, client, &[1, 2, 3], Some(4));
+    // The fourth shape waits while its line is on the screen: the player dismisses it.
+    settle(engine, client, 3);
+    engine.harness_close_modal(client.pid);
     let mut said = Vec::new();
-    for _ in 0..1500 {
+    for tick in 0..1500 {
         said.extend(watch(engine, client, 1).messages);
+        assert!(
+            engine.harness_player(client.pid).is_some(),
+            "the engine dropped the player at {tick} of the fourth shape"
+        );
+        if tick % 100 == 99 {
+            println!("fourth shape, tick {tick}: life {}", life(engine, client));
+        }
         if var(engine, client, "viking") == 3 {
             break;
         }
