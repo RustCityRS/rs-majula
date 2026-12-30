@@ -99,7 +99,7 @@ inv_del(inv, trollromance_toboggon, 1);
 inv_del(inv, trollromance_wax, 1);
 inv_add(inv, trollromance_toboggon_waxed, 1);
 inv_add(inv, cake_tin, 1);
-sound_synth(wax_sled, 0, 0);
+sound_synth(wax_sled, 1, 0);
 
 [proc,unequip_trollromance_sled]
 if (inv_getobj(worn, ^wearpos_rhand) = trollromance_toboggon_waxed) {
@@ -121,7 +121,7 @@ if (add(%lastcombat, 10) > map_clock) {
 }
 if (inzone(^sled_lower_coord, ^sled_upper_coord, coord) = true) {
     ~equip($slot);
-    sound_synth(equip_sled, 0, 0);
+    sound_synth(equip_sled, 1, 0);
     ~update_all(null);
     p_animprotect(^true);
     return(true);
@@ -139,7 +139,7 @@ p_teleport(0_43_59_20_58);
 p_temprun;
 say("Here we go!");
 ~bas_set(seq_1461, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving);
-sound_synth(sled_start, 0, 0);
+sound_synth(sled_start, 1, 0);
 p_delay(0);
 p_walk(0_43_59_18_56);
 p_delay(0);
@@ -164,7 +164,7 @@ if(random(250) = 0) { // Seems to happen SUPER rarely in OSRS, but it does happe
     p_delay(0);
     p_walk(0_43_59_23_43);
     ~bas_set_all(trollromance_toboggan_crashing);
-    sound_synth(sledcrash, 0, 0);
+    sound_synth(sledcrash, 1, 0);
     // 289's rock_impact synth is not found at 647 (synth ids are not stable): not played.
     p_delay(0);
     facesquare(loc_coord);
@@ -178,7 +178,7 @@ if(random(250) = 0) { // Seems to happen SUPER rarely in OSRS, but it does happe
     cam_reset;
     if_openoverlay(null);
     p_delay(0);
-    sound_synth(stunned, 0, 0);
+    sound_synth(stunned, 1, 0);
     ~chatplayer("<p,angry>And I thought snow was soft...");
     ~chatplayer("<p,confused>Although it was a little softer than that rock I hit.");
     return;
@@ -209,7 +209,7 @@ p_walk(0_43_59_25_34);
 p_delay(0);
 p_walk(0_43_59_27_32);
 ~bas_set_all(trollromance_toboggan_flying);
-sound_synth(sled_jump, 0, 0);
+sound_synth(sled_jump, 1, 0);
 p_delay(0);
 p_walk(0_43_59_29_30);
 p_delay(0);
@@ -217,7 +217,7 @@ p_walk(0_43_59_31_28);
 p_delay(0);
 p_walk(0_43_59_33_26);
 ~bas_set(seq_1461, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving);
-sound_synth(sled_stop, 0, 0);
+sound_synth(sled_stop, 1, 0);
 cam_reset;
 p_delay(0);
 p_walk(0_43_59_34_24);
@@ -233,7 +233,7 @@ if_close;
 p_teleport(0_43_58_33_58);
 p_temprun;
 ~bas_set(seq_1461, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving, trollromance_toboggan_moving);
-sound_synth(sled_start_longer, 0, 0);
+sound_synth(sled_start_longer, 1, 0);
 p_delay(0);
 p_walk(0_43_58_31_56);
 p_delay(0);
@@ -285,14 +285,14 @@ p_delay(0);
 p_walk(0_43_58_36_13);
 cam_moveto(0_43_58_31_17, 1000, 20, 50);
 cam_lookat(0_43_58_40_9, 150, 50, 50);
-sound_synth(sled_jump, 0, 0);
+sound_synth(sled_jump, 1, 0);
 p_delay(0);
 p_walk(0_43_58_38_11);
 p_delay(0);
 p_walk(0_43_58_40_9);
 p_delay(0);
 p_teleport(0_43_58_42_7);
-sound_synth(sled_stop, 0, 30);
+sound_synth(sled_stop, 1, 30);
 facesquare(loc_coord);
 p_delay(0);
 ~update_bas;

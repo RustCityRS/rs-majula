@@ -119,13 +119,13 @@ if (npc_findhero = ^true) {
 
 [proc,soulbane_tolna_head_fell]
 if (%soulbane_final_tol1dead = 0 | %soulbane_final_tol2dead = 0 | %soulbane_final_tol3dead = 0) {
-    sound_synth(bane_tolna_death, 0, 0);
+    sound_synth(bane_tolna_death, 1, 0);
     return;
 }
 if (%soulbane_prog ! ^souls_bane_hope_done) {
     return;
 }
-sound_synth(bane_tolna_final_death, 0, 0);
+sound_synth(bane_tolna_final_death, 1, 0);
 %soulbane_prog = ^souls_bane_tolna_defeated;
 ~send_quest_progress(^questlist_souls_bane, %soulbane_prog, ^souls_bane_complete);
 ~soulbane_tolna_spawn_human;
