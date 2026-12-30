@@ -43,6 +43,7 @@ def_int $delay = add(~player_ranged_use_weapon($rhand, $ammo), 30); // osrs it s
 ~npc_retaliate(calc($delay / 30));
 npc_queue(2, $hit, calc($delay / 30));
 if ($double = true) ~player_ranged_second_arrow($ammo);
+~hand_cannon_burst($rhand);
 if (npc_param(defend_anim) ! null) {
     npc_anim(npc_param(defend_anim), sub($delay, 30)); // delay npc this tick
 }
@@ -183,6 +184,22 @@ switch_category(oc_category($rhand)) {
         }
 }
 return($delay);
+
+// The hand cannon "has a chance of blowing up with each use": it is gone and its wielder takes 10
+// to 160 damage, less often at a higher Firemaking level but still at 99 (wiki mirror "Hand cannon"
+// rev 536512, 2011-05-22). The burst is spotanim 2140 (model 48590, anim seq_12172), matched on
+// the explosion at https://www.youtube.com/watch?v=AV0pYEKmbGM&t=130s (2009-09-20).
+// STAND-IN: the odds, one shot in five times the Firemaking level (1 in 305 at 61, 1 in 495 at
+// 99). No dated source gives a number; players on the 2009-2011 wiki talk page report from 3 to
+// over 1,000 shots. STAND-IN: the shot that bursts it still flies.
+[proc,hand_cannon_burst](obj $rhand)
+if ($rhand ! ra3_arquebus) return;
+if (random(multiply(stat_base(firemaking), 5)) ! 0) return;
+inv_del(worn, ra3_arquebus, 1);
+spotanim_pl(spotanim_2140, 0, 0);
+p_stopaction;
+~update_all(ra3_arquebus);
+~damage_self(add(10, random(151)));
 
 // The client cycle the missile leaves on. 35: the stone's, fitted on the quest's Kayle
 // (quest_bloodpact/scripts/bloodpact_cultists.rs2).

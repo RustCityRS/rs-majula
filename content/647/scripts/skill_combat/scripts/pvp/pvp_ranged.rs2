@@ -42,6 +42,7 @@ sound_synth(%com_attacksound, 1, 0);
 .queue*(pvp_retaliate, calc($delay / 30))(uid);
 ~.pvp_damage(calc($delay / 30), $hit);
 if ($double = true) ~pvp_ranged_second_arrow($ammo);
+~hand_cannon_burst($rhand);
 
 .anim(.%com_defendanim, $delay);
 // .sound_synth(.%com_defendsound, 1, 20);

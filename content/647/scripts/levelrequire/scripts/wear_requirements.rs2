@@ -17,6 +17,7 @@
 [proc,obj_wear_skill_requirements_met](obj $obj)(boolean)
 def_stat $stat1 = oc_param($obj, param_749);
 if ($stat1 = null) {
+    if ($obj = ra3_arquebus) return(~hand_cannon_skill_requirements_met);
     return(true);
 }
 def_int $bits = oc_param($obj, param_823);
@@ -66,6 +67,21 @@ if ($count >= 5) {
 if ($count >= 6) {
     $needs = ~wear_requirement_join($needs, ~wear_requirement_text($stat6, oc_param($obj, param_760)), 6, $count);
 }
+mes("You are not a high enough level to use this item.");
+mes("You need to have <$needs>.");
+return(false);
+
+// The hand cannon has no pair in the cache: the 2011 client lists its Ranged 75 and Firemaking 61
+// in its own skill guides ([proc,skill_advance_guide_entry_ranged] and _firemaking: "with 61
+// Firemaking", "Members now have the Firemaking level required to fire the chaos dwarf hand
+// cannon"; wiki mirror "Hand cannon" rev 536512, 2011-05-22). Its cache params can't be edited,
+// so the pair is checked here, with the refusal every other obj gets.
+[proc,hand_cannon_skill_requirements_met]()(boolean)
+if (stat_base(ranged) >= 75 & stat_base(firemaking) >= 61) {
+    return(true);
+}
+def_string $needs = ~wear_requirement_text(ranged, 75);
+$needs = ~wear_requirement_join($needs, ~wear_requirement_text(firemaking, 61), 2, 2);
 mes("You are not a high enough level to use this item.");
 mes("You need to have <$needs>.");
 return(false);
