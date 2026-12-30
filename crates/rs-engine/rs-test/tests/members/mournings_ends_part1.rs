@@ -841,6 +841,8 @@ fn wearing(engine: &Engine, client: &HarnessClient, name: &str) -> bool {
 
 /// Takes the fixed device out of the hands and into backpack slot 20.
 fn unwield(engine: &mut Engine, client: &mut HarnessClient) {
+    // Closes the sights first: with a main screen open the worn tab's buttons are refused.
+    engine.harness_close_modal(client.pid);
     press(client, "wornitems:rhand");
     let mut chat = Vec::new();
     for _ in 0..2 {
@@ -1200,8 +1202,14 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
     assert_eq!(held(engine, client, "rottenapples"), 1);
 
     // Elena takes the apple and tests it for a minute.
-    talk(engine, client, "elena2", &["Well I'll start from..."]);
-    assert_eq!(quest_bits(engine, client, 19, 3), 2);
+    let t = talk(engine, client, "elena2", &["Well I'll start from..."]);
+    assert_eq!(
+        quest_bits(engine, client, 19, 3),
+        2,
+        "asked for an apple: {:?} chat {:?}",
+        t.texts,
+        t.messages
+    );
     let t = talk(engine, client, "elena2", &[]);
     says(&t, "You hand Elena the rotten apple.");
     assert_eq!(held(engine, client, "rottenapples"), 0);
@@ -1265,7 +1273,13 @@ fn toxin_part(engine: &mut Engine, client: &mut HarnessClient, full: bool) {
         "cooksquestrange",
         COOKS_RANGE,
     );
-    assert_eq!(held(engine, client, "mourning_apple_toxin"), 2);
+    assert_eq!(
+        held(engine, client, "mourning_apple_toxin"),
+        2,
+        "toxin: naphtha {}, coord {:?}",
+        held(engine, client, "mourning_toxic_naphtha"),
+        coord(engine, client)
+    );
     assert_eq!(held(engine, client, "mourning_toxic_naphtha"), 0);
 
     // Two of the three grain stores take it.
