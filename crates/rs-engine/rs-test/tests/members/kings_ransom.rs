@@ -166,6 +166,18 @@ fn approach(
             return talk;
         }
     }
+    // Closed in on every side: from two tiles off, across what stands there.
+    for side in [(x + size + 1, z), (x - 2, z), (x, z + size + 1), (x, z - 2)] {
+        if rsmod::is_flagged(side.0, side.1, level, 0x100 | 0x200000) {
+            continue;
+        }
+        tele(engine, client, level, side);
+        talk_to(client, nid);
+        let talk = converse(engine, client, choices, 600);
+        if !talk.texts.is_empty() {
+            return talk;
+        }
+    }
     panic!("no side of the npc at {x}, {z} reaches it");
 }
 

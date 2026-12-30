@@ -193,7 +193,19 @@ if (~kr_trial_decided = true) {
 }
 @kr_trial_call;
 
+// Desks and the courtroom's unseen blocking pieces close him in: he is talked to
+// across them.
+[apnpc1,kr_court_prosecutor]
+if (npc_range(coord) > 2) {
+    p_aprange(2);
+    return;
+}
+@kr_talk_prosecutor;
+
 [opnpc1,kr_court_prosecutor]
+@kr_talk_prosecutor;
+
+[label,kr_talk_prosecutor]
 if (%kr_quest >= ^kr_trial_won & %kr_quest < ^kr_complete) {
 ~chatplayer("<p,neutral>What's with the balloons?");
 ~chatnpc_specific("Prosecutor", kr_court_prosecutor, "<p,neutral>Ah, the courthouse was built over the old Party Room...");
