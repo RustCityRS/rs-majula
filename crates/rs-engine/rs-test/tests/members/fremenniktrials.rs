@@ -495,6 +495,19 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str) {
         if !npcs(engine, name).iter().any(|n| n.0 == nid) {
             return;
         }
+        assert!(
+            engine.harness_player_mut(client.pid).is_some(),
+            "the engine dropped the player at tick {tick} of {name}, script errors {}",
+            script_errors()
+        );
+        if tick % 30 == 29 {
+            println!(
+                "{name} tick {tick}: at {:?}, life {}, script errors {}",
+                here(engine, client),
+                life(engine, client),
+                script_errors()
+            );
+        }
         if let Some(n) = engine.get_npc_mut(nid) {
             let stats = &mut n.npc.stats.levels;
             let life = rs_pack::types::NpcStat::Hitpoints as usize;
@@ -591,11 +604,14 @@ fn beat(engine: &mut Engine, client: &mut HarnessClient, shapes: &[u8], next: Op
         match koschei(engine, shapes) {
             Some(name) => kill(engine, client, &name),
             None => {
+                assert!(
+                    engine.harness_player_mut(client.pid).is_some(),
+                    "the engine dropped the player between shapes at {tick}, script errors {}",
+                    script_errors()
+                );
+                client.send(ClientProt::NoTimeout, &[]);
                 engine.tick();
                 client.packets();
-                if tick % 20 == 19 {
-                    client.send(ClientProt::NoTimeout, &[]);
-                }
             }
         }
     }
@@ -621,10 +637,12 @@ fn warrior(engine: &mut Engine, client: &mut HarnessClient, username: &str) {
     assert!(koschei(engine, &[1]).is_some(), "Koschei came out");
 
     // Logged out mid-fight: back outside, the trial still to do.
+    let before_relog = script_errors();
     *client = engine
         .harness_relog(client.pid, username)
         .expect("logs back in");
     settle(engine, client, 5);
+    no_errors(before_relog);
     assert_eq!(here(engine, client), (2666, 0, 3694), "put back outside");
     votes(engine, client, 1);
     assert_eq!(held(engine, client, "coins"), 1000);
