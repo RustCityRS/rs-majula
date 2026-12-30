@@ -52,7 +52,8 @@ fn quest_scrolls_name_the_quest_points_once() {
             let reward = if code.starts_with("~send_quest_complete2(") {
                 calls += 1;
                 code.rsplit('"').nth(1)
-            } else if (2..=8).any(|i| code.contains(&format!("questscroll_ver3:quest_reward{i}_ver3,")))
+            } else if (2..=8)
+                .any(|i| code.contains(&format!("questscroll_ver3:quest_reward{i}_ver3,")))
             {
                 code.split('"').nth(1)
             } else {

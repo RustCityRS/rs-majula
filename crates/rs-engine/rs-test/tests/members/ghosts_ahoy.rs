@@ -2261,7 +2261,11 @@ fn without_the_amulet_the_ghosts_only_wail() {
             ("ahoy_ghost_villager", CRONE_REMEMBERS, WAIL),
             ("ahoy_ghost_captain_1", CRONE_REMEMBERS, WAIL),
             ("protester_ghostspeak_multi", 0, "Woo woo Woo!"),
-            ("protester_ghostspeak_multi", CRONE_REMEMBERS, "Woo woo Woo!"),
+            (
+                "protester_ghostspeak_multi",
+                CRONE_REMEMBERS,
+                "Woo woo Woo!",
+            ),
             ("ahoy_disciple", CRONE_REMEMBERS, "Wooo woooo wooooo woo"),
         ] {
             let (mut client, nid) = player(engine, npc, true, quest, &[("ahoy_petition", 1)]);
