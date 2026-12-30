@@ -1,0 +1,20 @@
+// The Dorgesh-Kaan to Keldagrim train (2011 wiki "Dorgesh-Kaan - Keldagrim Train System"): free both
+// ways after Another Slice of H.A.M.; the doorways are slice_goblin_station_entrance in
+// Dorgesh-Kaan and slice_dwarf_station_entrance in Keldagrim (cache: op1 Enter).
+// STAND-IN: the platforms, the walk into the carriage and the cutscene are not built (no source for
+// their tiles or camera): Enter fades to the far doorway. No words before the quest.
+[oploc1,slice_goblin_station_entrance]
+~slice_train_ride(0_45_159_63_3);
+
+[oploc1,slice_dwarf_station_entrance]
+~slice_train_ride(1_42_82_8_29);
+
+[proc,slice_train_ride](coord $dest)
+if (%slice_quest < ^slice_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if_openoverlay(fade_to_black);
+p_delay(3);
+p_telejump($dest);
+if_openoverlay(fade_from_black);
