@@ -1318,7 +1318,11 @@ fn the_player_overhears_the_red_axe_and_crosses_the_second_and_third_chasms() {
         let t = visit(engine, &mut client, next, STORY_EXIT_4, &["Yes"]);
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
         // The ride has no chat box for longer than `converse` waits.
-        let t = converse(engine, &mut client, &[], 100);
+        let t = if t.said("Another chasm?") {
+            t
+        } else {
+            converse(engine, &mut client, &[], 100)
+        };
         says(&t, &["What the Guthix is this? Another chasm?"]);
         assert_eq!(stage(engine, &client), 110);
 
