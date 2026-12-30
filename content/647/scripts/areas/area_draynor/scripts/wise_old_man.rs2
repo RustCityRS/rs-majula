@@ -22,9 +22,6 @@ if_close;
 // not show is not known: those end on the player's line. Task 89, "Klept-Old-Man-ia", is done when he has looked.
 // The map's npc is wom_multi, shown as wise_old_man by the varp swansong; the engine runs the placed type's trigger.
 [opnpc1,wom_multi]
-if (%swansong = ^swansong_started | %swansong = ^swansong_runes_asked) {
-    @swansong_wom;
-}
 ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
 ~chatplayer("<p,quiz>So you're a wise old man, huh?");
 ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,angry>Less of the 'old' man, if you please!");
