@@ -3,8 +3,9 @@
 // Salve amulet (e), revid 551982). Lost City's 7/6 is an earlier figure.
 // The undead are npcs with param=undead and the names on revid 551981's list
 // (with its Revenants and Tarn Razorlor's ghost).
-[proc,salve_bonus](int $value)(int)
-if (%damagetype ! ^stab_style & %damagetype ! ^slash_style & %damagetype ! ^crush_style) {
+[proc,salve_bonus](int $value, int $damagetype)(int)
+// $damagetype is this hit's: a spell cast by hand with a melee weapon is magic.
+if ($damagetype ! ^stab_style & $damagetype ! ^slash_style & $damagetype ! ^crush_style) {
     return($value);
 }
 if (~salve_undead_npc = false) {
@@ -43,4 +44,4 @@ return(false);
 
 // the player's attack roll against the active npc.
 [proc,player_npc_attack_roll](int $damagetype)(int)
-return(~salve_bonus(~player_attack_roll_specific($damagetype)));
+return(~salve_bonus(~player_attack_roll_specific($damagetype), $damagetype));

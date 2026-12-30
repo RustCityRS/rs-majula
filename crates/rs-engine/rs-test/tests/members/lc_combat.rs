@@ -31,6 +31,7 @@ labels!(
     test_the_enchanted_salve_amulet_adds_a_fifth,
     test_the_salve_amulet_does_nothing_to_the_living,
     test_the_salve_amulet_adds_accuracy_against_the_undead,
+    test_the_salve_amulet_gives_a_hand_cast_spell_nothing,
     test_another_players_haunted_mine_ghost_is_refused,
     test_the_haunted_mine_ghost_answers_to_its_raiser,
     test_nothing_is_dropped_in_koscheis_arena,

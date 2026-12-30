@@ -71,3 +71,13 @@ test_tick(60)
 assert_eq(stat(attack), $drained)
 test_tick(50)
 assert_eq(stat(attack), add($drained, 1))
+
+// The hit's own style counts: a spell cast by hand with a whip is magic.
+[label,test_the_salve_amulet_gives_a_hand_cast_spell_nothing]
+setup_player("test_player")
+npc_add(movecoord(coord, 2, 0, 0), sos_death_ankou, 50)
+inv_setslot(worn, ^wearpos_rhand, abyssal_whip, 1)
+%damagetype = ^slash_style
+%com_magicattack = 1000
+inv_setslot(worn, ^wearpos_front, crystalshard_necklace, 1)
+assert_eq(~player_npc_attack_roll(^magic_style), 1000)

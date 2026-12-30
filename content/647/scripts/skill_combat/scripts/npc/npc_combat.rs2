@@ -456,7 +456,7 @@ return(true);
 
 [proc,npc_max_dealt](int $maxhit, int $spell)(int)
 if ($spell = 0) {
-    $maxhit = ~salve_bonus($maxhit);
+    $maxhit = ~salve_bonus($maxhit, %damagetype);
 }
 // Below the monster's Slayer level the attack goes on and does nothing, as Lost
 // City's ~pvm_has_slayer_level (content/291): no 2011 sight of this line.
