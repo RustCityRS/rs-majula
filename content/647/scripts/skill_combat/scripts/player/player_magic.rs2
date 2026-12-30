@@ -26,18 +26,42 @@ if (~in_tutorial_island(coord) = true) {
 [apnpct,magic:sb2] ~pvm_default_spell(^water_strike);
 [apnpct,magic:sb4] ~pvm_default_spell(^earth_strike);
 [apnpct,magic:sb6] ~pvm_default_spell(^fire_strike);
-[apnpct,magic:sb8] ~pvm_default_spell(^wind_bolt);
+[apnpct,magic:sb8]
+if (npc_type = enakh_dummy_furnace_multinpc) {
+    @enakh_clear_smoke(^wind_bolt);
+}
+~pvm_default_spell(^wind_bolt);
 [apnpct,magic:sb11] ~pvm_default_spell(^water_bolt);
 [apnpct,magic:sb14] ~pvm_default_spell(^earth_bolt);
-[apnpct,magic:sb17] ~pvm_default_spell(^fire_bolt);
-[apnpct,magic:sb20] ~pvm_default_spell(^wind_blast);
+[apnpct,magic:sb17]
+if (npc_type = enakh_dummy_fountain_multinpc) {
+    @enakh_melt_ice(^fire_bolt);
+}
+~pvm_default_spell(^fire_bolt);
+[apnpct,magic:sb20]
+if (npc_type = enakh_dummy_furnace_multinpc) {
+    @enakh_clear_smoke(^wind_blast);
+}
+~pvm_default_spell(^wind_blast);
 [apnpct,magic:sb23] ~pvm_default_spell(^water_blast);
 [apnpct,magic:sb27] ~pvm_default_spell(^earth_blast);
-[apnpct,magic:sb32] ~pvm_default_spell(^fire_blast);
-[apnpct,magic:sb34] ~pvm_default_spell(^wind_wave);
+[apnpct,magic:sb32]
+if (npc_type = enakh_dummy_fountain_multinpc) {
+    @enakh_melt_ice(^fire_blast);
+}
+~pvm_default_spell(^fire_blast);
+[apnpct,magic:sb34]
+if (npc_type = enakh_dummy_furnace_multinpc) {
+    @enakh_clear_smoke(^wind_wave);
+}
+~pvm_default_spell(^wind_wave);
 [apnpct,magic:sb36] ~pvm_default_spell(^water_wave);
 [apnpct,magic:sb40] ~pvm_default_spell(^earth_wave);
-[apnpct,magic:sb42] ~pvm_default_spell(^fire_wave);
+[apnpct,magic:sb42]
+if (npc_type = enakh_dummy_fountain_multinpc) {
+    @enakh_melt_ice(^fire_wave);
+}
+~pvm_default_spell(^fire_wave);
 [apnpct,magic:sb9] 
 if (npc_type = ungadulu_good) {
    ~legends_spell_usage(^curse);

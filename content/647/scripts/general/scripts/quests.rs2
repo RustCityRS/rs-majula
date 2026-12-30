@@ -228,6 +228,9 @@ if (%varplayer_655 = ^cabinfever_complete) {
 if (%hazeelcultquest = ^hazeelcult_complete) {
     $questpoints = add($questpoints, ^hazeelcult_questpoints); 
 }
+if (%enakh_quest = ^enakh_complete) {
+    $questpoints = add($questpoints, ^enakh_questpoints);
+}
 if (%elidquest = ^elid_complete) {
     $questpoints = add($questpoints, ^elid_questpoints);
 }

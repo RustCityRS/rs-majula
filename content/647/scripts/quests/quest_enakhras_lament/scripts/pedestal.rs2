@@ -1,0 +1,167 @@
+// The pedestal on the middle floor and the Lazim talks around it (runescape.wiki Transcript:
+// Enakhra's Lament, latest revision, "The Next Floor"). Mesanims are guessed.
+[oplocu,enakh_pedestal_multiloc]
+if(%enakh_quest < ^enakh_temple) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_obj(last_useitem) {
+    case enakh_statue_head_lazim, enakh_statue_head_zamorak, enakh_statue_head_icthlarin, enakh_statue_head_camel :
+        if(%enakh_pedestal_head = 1) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        %enakh_seen_pedestal = ^true;
+        mes("The head almost fits into the hollow, but there's a gap at one end.");
+    case softclay :
+        if(%enakh_pedestal_head = 1) {
+            inv_del(inv, softclay, 1);
+            inv_add(inv, enakh_camel_mask, 1);
+            sound_synth(enak_place_clay, 1, 0); // STAND-IN:
+            mes("You press the soft clay onto the head, and make a camel mask from it.");
+            return;
+        }
+        if(inv_total(inv, enakh_camel_mould_positive) > 0) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        inv_del(inv, softclay, 1);
+        inv_add(inv, enakh_camel_mould_positive, 1);
+        sound_synth(enak_place_clay, 1, 0); // STAND-IN:
+        mes("You press the soft clay into the hollow, and make a positive mould of it.");
+    case enakh_stone_head_akthanakos :
+        if(%enakh_pedestal_head = 1) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        @enakh_place_camel_head;
+    case default :
+        ~displaymessage(^dm_default);
+}
+
+[label,enakh_place_camel_head]
+// Set first: walking out of the flashback's boxes must not lose the head.
+inv_del(inv, enakh_stone_head_akthanakos, 1);
+inv_del(inv, enakh_camel_mould_positive, 1);
+%enakh_pedestal_head = 1;
+%enakh_where_is_lazim = 2;
+mes("You place the stone head into the hollow. It fits exactly.");
+~chatplayer("<p,sad>Ow, not another headache...");
+~enakh_flashback_start;
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>But it's still a nice temple, isn't it?");
+~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,shock>Wait... What is this?");
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,happy>Ha ha ha. You believed me, didn't you? I would never desert my lord!");
+if_openoverlay(null);
+
+[opnpc1,enakh_lazim_pedestal_multinpc]
+if(~enakh_puzzles_solved = true) {
+    @enakh_lazim_treasure_ahead;
+}
+%enakh_varbits = setbit(%enakh_varbits, ^enakh_told_lazim_bit);
+~enakh_lazim_chatnpc("<p,happy>Well done unlocking those doors, adventurer. Did you have any problems?");
+~chatplayer("<p,neutral>I saw some really strange visions. Everything went grey...");
+~enakh_lazim_chatnpc("<p,neutral>Those are some of the traps to keep people away from this temple. Thankfully, they didn't send you mad this time.");
+~chatplayer("<p,quiz>That doesn't sound good. So, are we at the top of the temple now?");
+~enakh_lazim_chatnpc("<p,neutral>No, there is another floor above this. You have to go up a ladder in the room to the north.");
+~chatplayer("<p,happy>Hah, that's easy. Treasure, here I come!");
+~enakh_lazim_chatnpc("<p,neutral>There's a magic barrier in the way. And right now, it won't let anything through.");
+~chatplayer("<p,quiz>Oh... is there any other way to get upstairs?");
+~enakh_lazim_chatnpc("<p,neutral>No, but I suspect the other rooms on this floor have magical properties. If you solve all the puzzles they present, then...");
+~chatplayer("<p,quiz>How will I know when I've solved them?");
+~enakh_lazim_chatnpc("<p,neutral>Oh, it'll be quite obvious. The globes on the pedestal here will also light when you've solved the room they correspond to.");
+
+// At the foot of the fallen statue. enakh_lazim_whendidyouarrive marks the first talk as had
+// (an unsourced use of the cache's bit).
+[opnpc1,enakh_lazim_fallen_statue_east_multinpc]
+if(%enakh_quest < ^enakh_temple) {
+    return;
+}
+if(%enakh_lazim_whendidyouarrive = ^false) {
+    @enakh_lazim_into_temple;
+}
+def_boolean $limbs = false;
+if(add(add(inv_total(inv, enakh_arm_left), inv_total(inv, enakh_arm_right)), add(inv_total(inv, enakh_leg_left), inv_total(inv, enakh_leg_right))) > 0) {
+    $limbs = true;
+}
+def_string $first = "How do I get further into the temple?";
+if($limbs = true) {
+    $first = "Could you make these stone limbs easier to carry?";
+}
+def_int $choice = 0;
+if(%enakh_seen_pedestal = ^true & %enakh_pedestal_head = 0) {
+    $choice = ~p_choice3($first, 1, "Do you know where the statue's head is?", 2, "Can you help me with this pedestal I've found?", 3);
+} else {
+    $choice = ~p_choice2($first, 1, "Do you know where the statue's head is?", 2);
+}
+if($choice = 2) {
+    @enakh_lazim_give_head;
+}
+if($choice = 3) {
+    @enakh_lazim_pedestal_help;
+}
+if($limbs = false) {
+    @enakh_lazim_further;
+}
+~chatplayer("<p,quiz>Could you make these stone limbs easier to carry?");
+~chatplayer("<p,sad>They're really heavy, and they weigh me down.");
+~enakh_lazim_chatnpc("<p,neutral>Of course not! I'm not a carnival conjurer. Adversity builds character, adventurer. Heft them around by yourself.");
+~enakh_lazim_chatnpc("<p,neutral>Oh, okay.");
+
+[label,enakh_lazim_into_temple]
+~enakh_lazim_chatnpc("<p,happy>Ah, excellent, it's all gone as planned.");
+~chatplayer("<p,shock>Gone as planned? We just fell through the ground into some weird temple!");
+~enakh_lazim_chatnpc("<p,happy>Of course we did! That's why I had you build the statue.");
+~chatplayer("<p,neutral>I don't think you really are a sculptor. What are you looking for in this temple?");
+~enakh_lazim_chatnpc("<p,neutral>Oh, nothing. No treasure here. No priceless artefacts from the lost ages of Gielinor, or anything like that.");
+~chatplayer("<p,neutral>I'll be leaving, then.");
+~enakh_lazim_chatnpc("<p,shock>Wait! If you help me, then... I'll give you a share of whatever we find.");
+~chatplayer("<p,happy>That sounds better. So, where's the treasure?");
+~enakh_lazim_chatnpc("<p,neutral>At the top of the temple. We've fallen through to the very bottom, so you'll have to climb up to the next floor.");
+%enakh_lazim_whendidyouarrive = ^true;
+~chatplayer("<p,quiz>That's good, but... How do I get further into the temple?");
+@enakh_lazim_stories;
+
+[label,enakh_lazim_further]
+~chatplayer("<p,quiz>How do I get further into the temple?");
+@enakh_lazim_stories;
+
+[label,enakh_lazim_stories]
+~enakh_lazim_chatnpc("<p,neutral>The stories I've heard say there are odd doors in this temple, that have locks that don't need keys, but... rather large limbs.");
+~chatplayer("<p,shock>Yuck!");
+~enakh_lazim_chatnpc("<p,neutral>You can use your chisel or your pick to take them from the statue. They should be the right size. Be thankful they're the statue's limbs and not yours, adventurer.");
+
+// The head kept from the fall. A banked one counts as carried, so there is only ever one.
+[label,enakh_lazim_give_head]
+~chatplayer("<p,quiz>Do you know where the statue's head is?");
+def_obj $head = enakh_statue_head_lazim;
+switch_int(%enakh_choose_statue_head) {
+    case ^enakh_head_zamorak : $head = enakh_statue_head_zamorak;
+    case ^enakh_head_icthlarin : $head = enakh_statue_head_icthlarin;
+    case ^enakh_head_camel : $head = enakh_statue_head_camel;
+}
+if(add(inv_total(inv, $head), inv_total(bank, $head)) > 0) {
+    ~enakh_lazim_chatnpc("<p,neutral>...You're carrying it, adventurer. Been at the Asgarnian Ale a little too much, have we?");
+    return;
+}
+if(inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+if(%enakh_lazim_handedoverhead = ^true) {
+    inv_add(inv, $head, 1);
+    ~enakh_lazim_chatnpc("<p,neutral>You didn't get far from here before you mislaid it. This time, try not to drop it.");
+    return;
+}
+inv_add(inv, $head, 1);
+%enakh_lazim_handedoverhead = ^true;
+~enakh_lazim_chatnpc("<p,neutral>Ah, it fell off when the statue dropped through the ceiling. I've been keeping it safe since then. Try not to lose it, adventurer.");
+
+[label,enakh_lazim_pedestal_help]
+~chatplayer("<p,quiz>Can you help me with this pedestal I've found?");
+~enakh_lazim_chatnpc("<p,quiz>What pedestal?");
+~chatplayer("<p,neutral>It's on the floor above this. It looks sort of important.");
+~enakh_lazim_chatnpc("<p,quiz>Really? Did it have some sort of recess on the top?");
+~chatplayer("<p,neutral>Yes, and I tried using the statue's head with it... ...but it didn't fit properly.");
+~enakh_lazim_chatnpc("<p,neutral>Hmm. Intriguing, adventurer. Perhaps you should find out what shape the recess is, so you can sculpt something that will fit in it.");
+~chatplayer("<p,quiz>Are you sure that will work?");
+~enakh_lazim_chatnpc("<p,neutral>Adventurer, I know more about this temple than you do. All you need to do is make a mould of the recess somehow, then use it as a guide to make another head. It should be made from the same granite as the statue's head was.");

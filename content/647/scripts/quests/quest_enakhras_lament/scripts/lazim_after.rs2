@@ -1,0 +1,48 @@
+// Lazim on the top floor after the quest; lines from the runescape.wiki Enakhra's Lament
+// transcript, "Lazim post-quest". He also replaces a lost Camulet.
+[opnpc1,enakh_lazim_altar_multinpc]
+if (%enakh_lazim_questend_smackdown = 0) {
+    @enakh_lazim_smackdown;
+}
+~enakh_lazim_chatnpc("<p,neutral>How are you and your defective brain doing nowadays, adventurer?");
+if (inv_total(inv, camulet) > 0 | inv_total(worn, camulet) > 0 | inv_total(bank, camulet) > 0) {
+    ~chatplayer("<p,neutral>Hey! That's not very nice.");
+    ~enakh_lazim_chatnpc("<p,neutral>I'm not very nice. If you want to see who ruined all of my plans, adventurer, just look in a mirror.");
+    ~chatplayer("<p,neutral>Suit yourself. At least I got a nice amulet for my trouble.");
+    return;
+}
+~chatplayer("<p,neutral>I've lost the amulet that Akthanakos gave me.");
+~enakh_lazim_chatnpc("<p,neutral>You really are an idiot, aren't you? You dropped it in here when you left.");
+~enakh_lazim_chatnpc("<p,neutral>Try not to lose it next time.");
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, camulet, 1);
+
+// The first talk, once (the smackdown varbit's use is unsourced).
+[label,enakh_lazim_smackdown]
+%enakh_lazim_questend_smackdown = 1;
+~enakh_lazim_chatnpc("<p,neutral>Well, thank you, adventurer. You've just deprived me of a wonderful chance to learn from one of Zamorak's first followers.");
+~chatplayer("<p,neutral>What? What about that treasure you were looking for?");
+~enakh_lazim_chatnpc("<p,neutral>You utter imbecile! Did you think I was looking for gold?");
+~enakh_lazim_chatnpc("<p,neutral>I want knowledge!");
+~chatplayer("<p,neutral>Um... sorry.");
+~enakh_lazim_chatnpc("<p,neutral>'Sorry' won't bring those Mahjarrat back.");
+~enakh_lazim_chatnpc("<p,neutral>*sigh* I might as well stay to study this temple. It has some interesting magical properties.");
+~chatplayer("<p,neutral>Ooh, you're a mage? Can you teach me any spells?");
+~enakh_lazim_chatnpc("<p,neutral>Well...");
+~enakh_lazim_chatnpc("<p,neutral>I'm sure I've dropped hints the size of Varrock, but you might not have noticed. I'm a Zamorakian mage.");
+~enakh_lazim_chatnpc("<p,neutral>If you really want to learn my spells, you'll have to dedicate yourself to Zamorak.");
+if (~p_choice2("I couldn't do that!", 1, "Sure, sign me up!", 2) = 1) {
+    ~chatplayer("<p,neutral>I couldn't do that!");
+    ~enakh_lazim_chatnpc("<p,neutral>Then you won't be learning any of my spells. Ha ha ha ha!");
+    ~chatplayer("<p,neutral>You're not very nice, are you?");
+    ~enakh_lazim_chatnpc("<p,neutral>What did you expect from a Zamorakian mage?");
+    return;
+}
+~chatplayer("<p,neutral>Sure, sign me up!");
+~enakh_lazim_chatnpc("<p,neutral>...You really thought I would teach you my secrets just like that?");
+~enakh_lazim_chatnpc("<p,neutral>Ha ha ha! You are a naive fool.");
+~chatplayer("<p,neutral>That's not very nice of you.");
+~enakh_lazim_chatnpc("<p,neutral>I'm a mage of Zamorak, after all. What else do you expect?");

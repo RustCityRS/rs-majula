@@ -424,7 +424,6 @@ data=rock_exp,265
 data=rock_successchance,95,310
 data=rock_respawnrate,40
 
-
 // Living Rock Caverns (2011 wiki, "Concentrated coal deposit", rev 526312, and
 // "Concentrated gold deposit", rev 526315): level 77 for 50 xp, level 80 for 65.
 // The rocks never empty (living_rock_caverns.rs2), so they have no respawn rate.
@@ -447,3 +446,26 @@ data=rock_level,80
 data=rock_exp,650
 // STAND-IN: the concentrated rock's success chance, the normal gold rock's.
 data=rock_successchance,7,75
+
+// The desert quarry's rocks (skill_mining/scripts/quarry.rs2, which picks the block's size; the
+// output and xp here are the smallest block's). Levels and xp: 2011 wiki, Sandstone and Granite.
+// STAND-IN: success chance is iron's; sandstone's respawn is granite's "about 8 seconds".
+[sandstone_rock_table]
+table=mining_table
+data=rock,rocks_10946
+data=ore_name,sandstone
+data=rock_output,enakh_sandstone_tiny
+data=rock_level,35
+data=rock_exp,300
+data=rock_successchance,96,350
+data=rock_respawnrate,13
+
+[granite_rock_table]
+table=mining_table
+data=rock,rocks_10947
+data=ore_name,granite
+data=rock_output,enakh_granite_tiny
+data=rock_level,45
+data=rock_exp,500
+data=rock_successchance,96,350
+data=rock_respawnrate,13

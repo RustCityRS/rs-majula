@@ -1,0 +1,225 @@
+// The statue's body and head, and the fall into the temple (runescape.wiki Transcript:Enakhra's
+// Lament, "Building the Body" and "Creating the Head"; the lines between chiselling and the head
+// menu's full replies are from its latest revision). Mesanims are guessed.
+[label,enakh_lazim_body]
+if(%enakh_statue_multivar >= 3) {
+    @enakh_lazim_head;
+}
+if(%enakh_statue_multivar = 2) {
+    ~enakh_lazim_chatnpc("<p,angry>You utter incompetent! Have you added the body to the statue yet?");
+    ~chatplayer("<p,neutral>Of course I have!");
+    ~enakh_lazim_chatnpc("<p,neutral>Hmm, then perhaps I'm still missing something...");
+    ~chatplayer("<p,quiz>What do you want me to do next?");
+    ~enakh_lazim_chatnpc("<p,neutral>Oh, I don't know, adventurer. Go and chisel the statue a bit more, or something.");
+    ~chatplayer("<p,neutral>Okay then.");
+    return;
+}
+if(inv_total(inv, enakh_sandstone_crafted_body) > 0) {
+    ~chatplayer("<p,happy>I've made the statue's body!");
+    ~enakh_lazim_chatnpc("<p,happy>Well done, adventurer. Not as dense as you look. Go on, add it to the base of the statue.");
+    return;
+}
+if(inv_total(inv, enakh_sandstone_huge_body) > 0) {
+    ~chatplayer("<p,neutral>I have this large block of sandstone you gave me.");
+    ~enakh_lazim_chatnpc("<p,neutral>Very nice, adventurer. You're supposed to make it into the statue's body. Get your chisel ready and start working.");
+    return;
+}
+def_int $blocks = add(add(inv_total(inv, enakh_sandstone_large), inv_total(inv, enakh_sandstone_medium)), add(inv_total(inv, enakh_sandstone_small), inv_total(inv, enakh_sandstone_tiny)));
+if($blocks > 0 | %enakh_lazim_carrying_stone > 0) {
+    ~chatplayer("<p,happy>I have some sandstone for you!");
+    ~enakh_lazim_chatnpc("<p,neutral>Well, hand it over, then. Do you have any more stone you want to offload onto me?");
+    @enakh_lazim_offer;
+}
+~chatplayer("<p,quiz>What do you want me to do now?");
+~enakh_lazim_chatnpc("<p,neutral>Hmph. Well, the base of the statue is done, but it needs a body. Twenty kilograms should be enough for you to make it.");
+if(~p_choice2("So how much do different blocks of sandstone weigh?", 1, "I'll do it right away!", 2) = 1) {
+    ~chatplayer("<p,quiz>So how much do different blocks of sandstone weigh?");
+    ~enakh_lazim_chatnpc("<p,neutral>From what the last adventurer told me, there are tiny blocks that weigh 1 kg, small blocks that weigh 2 kg, and medium-sized blocks that weigh 5 kg. There are also large blocks that weigh 10 kg, but I doubt a weedy adventurer like you could even carry one, let alone mine one cleanly. Apparently, the more skilled you are at mining, the larger the blocks you can chip off the rock.");
+    return;
+}
+~chatplayer("<p,happy>I'll do it right away!");
+
+// enakh_lazim_statue_head_blurb is set once a head is chosen (an unsourced use of the cache's bit).
+[label,enakh_lazim_head]
+if(%enakh_lazim_statue_head_blurb = ^false) {
+    ~enakh_lazim_chatnpc("<p,neutral>It shouldn't have taken this long... did I miscalculate? Ah, adventurer. As you can see, the statue is nearly complete. All it needs is a head. The head should be made out of granite, which you can find in that quarry nearby. As for whose head... well, perhaps I'll let you impose your own artistic vision on it. Whose head do you think should be on the statue?");
+    @enakh_lazim_choose_head;
+}
+if(inv_total(inv, enakh_granite_medium) > 0) {
+    ~chatplayer("<p,happy>I've got some stone for the statue's head!");
+    ~enakh_lazim_chatnpc("<p,happy>Excellent. That medium-sized block you have there should be perfect. Just craft it into the correct head.");
+    return;
+}
+~enakh_lazim_chatnpc("<p,neutral>Well, adventurer, get on with crafting that granite head for me. Or do you want to change the one you've chosen?");
+if(~p_choice2("No, I'll stay with the one I chose first.", 1, "Yes, I'd like to change my choice.", 2) = 1) {
+    ~chatplayer("<p,neutral>No, I'll stay with the one I chose first.");
+    def_string $whose = "Lazim's";
+    if(%enakh_choose_statue_head = ^enakh_head_zamorak) {
+        $whose = "Zamorak's";
+    } else if(%enakh_choose_statue_head = ^enakh_head_icthlarin) {
+        $whose = "Icthlarin's";
+    } else if(%enakh_choose_statue_head = ^enakh_head_camel) {
+        $whose = "the camel's";
+    }
+    ~enakh_lazim_chatnpc("<p,neutral>Your faith in yourself is impressive... and somewhat misguided. You're planning to carve <$whose> head for the statue, remember that.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, I'd like to change my choice.");
+~enakh_lazim_chatnpc("<p,neutral>Well, which will you choose this time?");
+@enakh_lazim_change_head;
+
+// The first choice also offers your own head, and the dwarves' statue after The Giant Dwarf.
+[label,enakh_lazim_choose_head]
+def_int $choice = 0;
+if(%giantdwarf_quest >= 50) {
+    $choice = ~p_choice5("I think it should have my head!", 1, "I think it should have your head.", 2, "I think it should have a god's head.", 3, "I think it should have a camel's head.", 4, "You know, I've done something like this before...", 5);
+} else {
+    $choice = ~p_choice4("I think it should have my head!", 1, "I think it should have your head.", 2, "I think it should have a god's head.", 3, "I think it should have a camel's head.", 4);
+}
+if($choice = 1) {
+    ~chatplayer("<p,happy>I think it should have my head!");
+    ~enakh_lazim_chatnpc("<p,shock>Are you mad? You'd start carving it, then you'd take a helmet off or change your hairstyle, and nobody would know who on Gielinor it was supposed to be! Statues are far more permanent than you adventurers and your fashions.");
+    ~chatplayer("<p,sad>So I can't put my head on the statue?");
+    ~enakh_lazim_chatnpc("<p,neutral>No. Now choose something sensible.");
+    @enakh_lazim_choose_head;
+}
+if($choice = 5) {
+    ~chatplayer("<p,neutral>You know, I've done something like this before...");
+    ~chatplayer("<p,happy>I had to help rebuild a statue in the city of Keldagrim, and then choose whose head should be placed on the top!");
+    ~enakh_lazim_chatnpc("<p,neutral>Keldagrim? Hmph. Technically good sculptors, the dwarves, but they have no sense of art.");
+    ~enakh_lazim_chatnpc("<p,neutral>I'm sure that none of them would even think of travelling to the desert and building a statue here.");
+    ~chatplayer("<p,quiz>Can I use the head I chose for that statue on yours?");
+    ~enakh_lazim_chatnpc("<p,quiz>Do you even remember what it looked like?");
+    ~chatplayer("<p,sad>Er... no.");
+    ~enakh_lazim_chatnpc("<p,neutral>Then no, you can't. Now, choose something else.");
+    @enakh_lazim_choose_head;
+}
+if($choice = 2) {
+    ~enakh_lazim_head_own;
+} else if($choice = 3) {
+    ~enakh_lazim_head_god;
+} else {
+    ~enakh_lazim_head_camel;
+}
+
+[label,enakh_lazim_change_head]
+def_int $choice = ~p_choice3("I think it should have your head.", 1, "I think it should have a god's head.", 2, "I think it should have a camel's head.", 3);
+if($choice = 1) {
+    ~enakh_lazim_head_own;
+} else if($choice = 2) {
+    ~enakh_lazim_head_god;
+} else {
+    ~enakh_lazim_head_camel;
+}
+
+[proc,enakh_lazim_head_own]
+~chatplayer("<p,neutral>I think it should have your head.");
+~chatplayer("<p,happy>After all, it's your statue.");
+~enakh_lazim_chatnpc("<p,happy>Why, that's very generous of you, adventurer. Are you hoping for a bigger reward for saying that?");
+~chatplayer("<p,neutral>Er, maybe.");
+%enakh_choose_statue_head = ^enakh_head_lazim;
+%enakh_lazim_statue_head_blurb = ^true;
+~enakh_lazim_chatnpc("<p,happy>Wonderful. Well, at least you have me here for reference. Now, go and find a suitable block of granite and make that head. And do try to remember which one it is you're carving.");
+
+[proc,enakh_lazim_head_god]
+~chatplayer("<p,neutral>I think it should have a god's head.");
+~enakh_lazim_chatnpc("<p,neutral>I see... And which god were you thinking of? There's very little reference material here in the desert.");
+~chatplayer("<p,quiz>That's true. Whose head do you think I should make?");
+~enakh_lazim_chatnpc("<p,neutral>Well, some of the people in the desert worship a god called Icthlarin. Or, if you prefer, I'm sure you could sculpt Zamorak instead.");
+if(~p_choice2("I'll use Zamorak's head for the statue.", 1, "I'll use Icthlarin's head for the statue.", 2) = 1) {
+    ~chatplayer("<p,neutral>I'll use Zamorak's head for the statue.");
+    %enakh_choose_statue_head = ^enakh_head_zamorak;
+    %enakh_lazim_statue_head_blurb = ^true;
+    ~enakh_lazim_chatnpc("<p,happy>Ah, an excellent choice. Now you should find a suitable block of granite, and make that head. Try to remember which head you've decided to carve - I know you adventurers. Memories like fishing nets.");
+    return;
+}
+~chatplayer("<p,neutral>I'll use Icthlarin's head for the statue.");
+%enakh_choose_statue_head = ^enakh_head_icthlarin;
+%enakh_lazim_statue_head_blurb = ^true;
+~enakh_lazim_chatnpc("<p,neutral>An interesting choice - I'm sure there's some reference material you can use around here. Find a suitable block of granite, and get carving. And make sure to remember which one you're supposed to be carving. I've known some of you adventurers to forget things you were told three seconds ago.");
+
+[proc,enakh_lazim_head_camel]
+~chatplayer("<p,neutral>I think it should have a camel's head.");
+~enakh_lazim_chatnpc("<p,quiz>A human statue with a camel's head? Is there any particular reason?");
+~chatplayer("<p,neutral>Er, no. I just thought it would be funny.");
+%enakh_choose_statue_head = ^enakh_head_camel;
+%enakh_lazim_statue_head_blurb = ^true;
+~enakh_lazim_chatnpc("<p,neutral>Well, it is appropriate, all things considered... Very well, it'll work well in a desert setting. Now, find a suitable block of granite, and carve that head. Make sure you remember which head you're carving. The last adventurer who tried to help me forgot half-way through carving, and produced the strangest mixture of camel and human I've ever seen.");
+
+// A chisel on a 5 kg granite block while the statue waits for its head.
+[label,enakh_carve_head]
+// The second head, a camel's, follows the mould of the pedestal's hollow (2011-05-20).
+if(%enakh_quest = ^enakh_temple & %enakh_pedestal_head = 0 & inv_total(inv, enakh_camel_mould_positive) > 0) {
+    anim(enakh_player_chisel, 0);
+    sound_synth(enak_chisel, 1, 0); // STAND-IN:
+    inv_del(inv, enakh_granite_medium, 1);
+    inv_add(inv, enakh_stone_head_akthanakos, 1);
+    return;
+}
+if(%enakh_quest ! ^enakh_body | %enakh_statue_multivar ! 3 | %enakh_lazim_statue_head_blurb = ^false) {
+    // No head to carve: the chisel splits the block as usual (skill_mining/scripts/granite.rs2).
+    @split_granite(enakh_granite_medium);
+}
+anim(enakh_player_chisel, 0);
+sound_synth(enak_chisel, 1, 0); // STAND-IN:
+inv_del(inv, enakh_granite_medium, 1);
+switch_int(%enakh_choose_statue_head) {
+    case ^enakh_head_zamorak : inv_add(inv, enakh_statue_head_zamorak, 1);
+    case ^enakh_head_icthlarin : inv_add(inv, enakh_statue_head_icthlarin, 1);
+    case ^enakh_head_camel : inv_add(inv, enakh_statue_head_camel, 1);
+    case default : inv_add(inv, enakh_statue_head_lazim, 1);
+}
+
+// The head goes on and the ground gives way. Nothing is changed until the last chat box before
+// the fall is answered; from there to the landing there is nothing to close.
+[label,enakh_place_head](int $head)
+if($head ! %enakh_choose_statue_head) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatnpc_specific("Lazim", enakh_lazim, "<p,angry>Hold it! I know you adventurers. I bet you've managed to use the wrong head, or something like that.");
+~chatplayer("<p,neutral>I know what I'm doing, honest...");
+~chatnpc_specific("Lazim", enakh_lazim, "<p,angry>I don't care if you think you know what you're doing. Let me have a look at that head.");
+~chatplayer("<p,sad>Fine, fine...");
+def_string $like = "Lazim";
+def_obj $obj = enakh_statue_head_lazim;
+if($head = ^enakh_head_zamorak) {
+    $like = "Zamorak";
+    $obj = enakh_statue_head_zamorak;
+} else if($head = ^enakh_head_icthlarin) {
+    $like = "Icthlarin";
+    $obj = enakh_statue_head_icthlarin;
+} else if($head = ^enakh_head_camel) {
+    $like = "a camel";
+    $obj = enakh_statue_head_camel;
+}
+~chatnpc_specific("Lazim", enakh_lazim, "<p,neutral>You said you'd make the statue's head look like <$like>. Hmm. You're not a particularly good sculptor, adventurer, but at least it's recognisable.");
+~chatplayer("<p,shock>What's going on?");
+if(inv_total(inv, $obj) = 0) {
+    return;
+}
+inv_del(inv, $obj, 1);
+%enakh_quest = ^enakh_temple;
+%enakh_where_is_lazim = 1;
+// The north-east secret entrance, just east of the statue (walkthrough, 2011-05-20).
+%enakh_boulder_e_multivar = 1;
+// Head on, two cracks, the hole. The timing and the fade are unsourced; no camera is moved.
+%enakh_statue_multivar = add(4, $head);
+sound_synth(enakh_statue, 1, 0); // STAND-IN:
+p_delay(1);
+%enakh_statue_multivar = add(12, $head);
+p_delay(1);
+%enakh_statue_multivar = add(20, $head);
+p_delay(1);
+%enakh_statue_multivar = add(28, $head);
+p_delay(1);
+if_openoverlay(fade_to_black);
+p_delay(2);
+p_telejump(^enakh_fall_coord);
+anim(enakh_player_get_up, 0);
+if_openoverlay(null);
+p_delay(1);
+~chatplayer("<p,sad>Ow!");
+~chatplayer("<p,sad>Ouch!");
+~chatplayer("<p,sad>Argh, my duodenum!");
+~chatplayer("<p,angry>Ow... Lazim has some explaining to do!");

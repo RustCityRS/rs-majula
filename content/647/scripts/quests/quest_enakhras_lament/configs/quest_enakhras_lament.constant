@@ -1,0 +1,45 @@
+// Enakhra's Lament: the cache's own stages (all.quest masterquestvarpbit=enakh_quest,10,70; the
+// boneguard multinpc switches at 40, 50, 60, 65 and 70). 10 and 70 are the cache's; the stages
+// between are this build's (unsourced stage numbers), named for what the player does in them.
+^enakh_not_started = 0
+^enakh_started = 10
+^enakh_base_given = 20
+^enakh_body = 30
+^enakh_temple = 40
+// enakh_choose_statue_head; the statue_multivar head, crack and hole runs are in this order.
+^enakh_head_lazim = 0
+^enakh_head_zamorak = 1
+^enakh_head_icthlarin = 2
+^enakh_head_camel = 3
+// Who has told the player about the rooms: spare bits of enakh_varbits, which no cache varbit
+// covers (unsourced use).
+^enakh_told_lazim_bit = 20
+^enakh_told_pentyn_bit = 21
+// The landing tiles are unsourced: by the fallen statue, beside the sand pile (level 1), and
+// west of the boulder on the surface.
+^enakh_fall_coord = 0_48_145_56_44
+// STAND-IN: the free tile east of the north-east sand pile; the arrival tile has no dated source.
+^enakh_entrance_coord = 1_48_145_54_49
+^enakh_surface_coord = 0_49_45_57_45
+^enakh_sand_pile_e_coord = 1_48_145_52_49
+// The other three entrances, pinwheeled like the north-east one (sand pile, level 1, to the
+// surface boulder of the same side; which pile goes with which boulder is inferred). STAND-INs:
+// the arrival tiles beside each pile and boulder.
+^enakh_sand_pile_w_coord = 1_48_145_9_26
+^enakh_sand_pile_n_coord = 1_48_145_15_53
+^enakh_sand_pile_s_coord = 1_48_145_48_9
+^enakh_entrance_w_coord = 1_48_145_10_25
+^enakh_entrance_n_coord = 1_48_145_16_55
+^enakh_entrance_s_coord = 1_48_145_50_9
+^enakh_surface_w_coord = 0_49_45_11_28
+^enakh_surface_n_coord = 0_49_45_13_57
+^enakh_surface_s_coord = 0_49_45_53_10
+// Unsourced stage numbers: the first Boneguard freed (the cache's bone pile shows from 50), the
+// wall taken on (60) and the wall built (65). Completion is the cache's 70 (^enakh_complete).
+^enakh_guard_freed = 50
+^enakh_wall_agreed = 60
+^enakh_wall_built = 65
+// The Camulet's charges (wiki), and its landing tile.
+^enakh_camulet_charges = 4
+// STAND-IN: the tile south of Lazim on the top floor.
+^enakh_camulet_coord = 2_48_145_36_39

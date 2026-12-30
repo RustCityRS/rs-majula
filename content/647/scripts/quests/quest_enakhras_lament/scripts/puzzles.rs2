@@ -1,0 +1,310 @@
+// The four rooms of the pedestal floor and the magic barrier (runescape.wiki Enakhra's Lament and
+// its transcript, "The Next Floor"). Mesanims are guessed. Each room's globe, npc and braziers
+// switch by their own varbits.
+
+[proc,enakh_at_puzzles]()(boolean)
+if(%enakh_quest < ^enakh_temple | %enakh_pedestal_head = 0) {
+    return(false);
+}
+return(true);
+
+[proc,enakh_puzzles_solved]()(boolean)
+if(%enakh_blood_room = 1 & %enakh_ice_room = 1 & %enakh_smoke_room = 1 & %enakh_shadow_room = 1) {
+    return(true);
+}
+return(false);
+
+[label,enakh_lazim_treasure_ahead]
+~enakh_lazim_chatnpc("<p,neutral>The treasure's up ahead, adventurer. Be careful of the traps.");
+~chatplayer("<p,quiz>What traps?");
+~enakh_lazim_chatnpc("<p,neutral>Oh, I don't know. Perhaps, say, huge skeletons that'll tear your arms and legs off?");
+~chatplayer("<p,shock>What?");
+~enakh_lazim_chatnpc("<p,happy>Nothing, adventurer, nothing. You just trot along and get that treasure, now.");
+
+// Fountain and furnace: Lazim and Pentyn first.
+[proc,enakh_room_ready](int $solved)(boolean)
+if(~enakh_at_puzzles = false | $solved = 1) {
+    return(false);
+}
+if(testbit(%enakh_varbits, ^enakh_told_lazim_bit) = ^false | testbit(%enakh_varbits, ^enakh_told_pentyn_bit) = ^false) {
+    return(false);
+}
+return(true);
+
+[label,enakh_melt_ice](int $spell)
+if(~enakh_room_ready(%enakh_ice_room) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(~enakh_room_cast($spell) = true) {
+    %enakh_ice_room = 1;
+}
+
+[label,enakh_clear_smoke](int $spell)
+if(~enakh_room_ready(%enakh_smoke_room) = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(~enakh_room_cast($spell) = true) {
+    %enakh_smoke_room = 1;
+}
+
+[proc,enakh_room_cast](int $spell)(boolean)
+def_dbrow $spell_data = ~get_spell_data($spell);
+if(~check_spell_requirements($spell_data) = false) {
+    return(false);
+}
+def_int $duration = ~pvm_spell_cast($spell_data);
+return(true);
+
+// The dummies' own options are not attacks.
+[opnpc2,enakh_dummy_fountain_multinpc] ~displaymessage(^dm_default);
+[apnpc2,enakh_dummy_fountain_multinpc] ~displaymessage(^dm_default);
+[opnpc2,enakh_dummy_furnace_multinpc] ~displaymessage(^dm_default);
+[apnpc2,enakh_dummy_furnace_multinpc] ~displaymessage(^dm_default);
+
+[opnpc1,enakh_pentyn]
+if(~enakh_at_puzzles = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(%enakh_blood_room = 1) {
+    @enakh_pentyn_hints;
+}
+%enakh_varbits = setbit(%enakh_varbits, ^enakh_told_pentyn_bit);
+~chatnpc("<p,shock>Have you come to torture me again?");
+~chatplayer("<p,quiz>What?");
+~chatnpc("<p,angry>Oh, you may look human, but I know you're not. I've heard stories. How you Mahjarrat can take on any form, and use magic to inflict pain without any weapons.");
+~chatplayer("<p,confused>I, er... what? I have no idea what you're talking about, but I'm just as human as you are.");
+~chatnpc("<p,angry>You'll never get what you want from me. I'm a soldier of Avarrocka, and will stand strong!");
+~chatplayer("<p,neutral>Look, I'm not going to hurt you!");
+~chatnpc("<p,sad>Besides, I am already wounded, and have been so for many years, thanks to this spell you cast on me. And hungry. So very, very hungry.");
+
+[label,enakh_pentyn_hints]
+~chatplayer("<p,quiz>Are you feeling better now?");
+~chatnpc("<p,happy>Yes, thank you. The food you gave me healed my wounds, and it also reminded me of my family, that helped me to remember who I was. I'm afraid that I'm trapped here, but I still remember something of this floor of the temple. If you need any hints about the rooms nearby, I can give you some help.");
+def_int $choice = ~p_choice4("Tell me about the room with the fountain.", 1, "Tell me about the room with the furnace.", 2, "Tell me about the dark room.", 3, "It's okay, I don't need any help.", 4);
+switch_int($choice) {
+    case 1 :
+        ~chatplayer("<p,quiz>Tell me about the room with the fountain.");
+        ~chatnpc("<p,neutral>When we came to the temple, that fountain was frosted with ice. Even chipping at it with swords or lighting fires under it didn't do anything. My guess is that some sort of magic is keeping it that way.");
+    case 2 :
+        ~chatplayer("<p,quiz>Tell me about the room with the furnace.");
+        ~chatnpc("<p,neutral>I tried to go in there, but the smoke was so thick I could barely see the furnace. It may be that it's blocked, in which case you'll have to clear it out. A good breeze should do the trick.");
+    case 3 :
+        ~chatplayer("<p,quiz>Tell me about the dark room.");
+        ~chatnpc("<p,neutral>I never went in there myself, but I peered through the door. There seems to be fires of some sort all around the room, but they were burning low. I'd imagine they've gone out by now.");
+    case default :
+        ~chatplayer("<p,neutral>It's okay, I don't need any help.");
+}
+
+[opnpcu,enakh_pentyn]
+if(~enakh_at_puzzles = false | %enakh_blood_room = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(random(2) = 0) {
+    ~chatplayer("<p,happy>I've got some food you can have. It's quite tasty.");
+} else {
+    ~chatplayer("<p,happy>Here, try this. It should fill you up.");
+}
+switch_obj(last_useitem) {
+    case bread :
+        ~enakh_pentyn_eats;
+        ~chatnpc("<p,happy>My daughter was learning to cook this when I left.");
+        ~chatnpc("<p,sad>I haven't remembered her in so long... thank you for reminding me of her.");
+    case cake, chocolate_cake :
+        ~enakh_pentyn_eats;
+        ~chatnpc("<p,sad>A cake? There's nothing to celebrate, is there? So many years gone by. My children must have grown up and left home. I haven't remembered them in so long... thank you for reminding me of them.");
+    case plain_pizza, meat_pizza, anchovie_pizza, pineapple_pizza :
+        ~enakh_pentyn_eats;
+        ~chatnpc("<p,happy>My son loved this dish. He would have eaten it every day if we had let him.");
+        ~chatnpc("<p,sad>I haven't remembered him in so long... thank you for reminding me of him.");
+    case potato_butter, potato_cheese, chilli_potato_7055, egg_potato_7057, mushroom_potato_7059, tuna_potato_7061 :
+        ~enakh_pentyn_eats;
+        ~chatnpc("<p,neutral>That doesn't look too bad at all.");
+        ~chatnpc("<p,happy>It could almost be my wife's wonderful cooking.");
+        ~chatnpc("<p,sad>I haven't remembered her in so long... thank you for reminding me of her.");
+    case cabbage :
+        ~chatnpc("<p,angry>What do you take me for, a rabbit?");
+        ~enakh_pentyn_baking;
+    case potato, onion, tomato, sweetcorn :
+        ~chatnpc("<p,angry>I asked you for food, not something you dug up in your garden!");
+        ~enakh_pentyn_baking;
+    case anchovies, crayfish, shrimp, cooked_chicken, cooked_meat, sardine, herring, mackerel, trout, cod, pike, salmon, tuna, lobster, bass, swordfish, monkfish, tbwt_cooked_karambwan, shark, seaturtle, mantaray, lrc_rocktail_cooked :
+        if(random(2) = 0) {
+            ~chatnpc("<p,angry>I'm a civilised man, not a barbarian gnawing on his kill!");
+        } else {
+            ~chatnpc("<p,angry>What do you think I am, a bear? It's not even seasoned!");
+        }
+        ~enakh_pentyn_baking;
+    case partial_cake, cake_slice, partial_chocolate_cake, chocolate_slice :
+        ~chatnpc("<p,angry>That's revolting! Why would you give people food you've already eaten half of?");
+        ~chatnpc("<p,angry>I'm not touching that!");
+        ~chatnpc("<p,angry>I might have enjoyed that food if you hadn't already eaten part of it.");
+        ~enakh_pentyn_baking;
+    case toads_legs, chocolate_bomb, tangled_toads_legs, worm_hole, worm_crunchies, chocchip_crunchies, spicy_crunchies, toad_crunchies, worm_batta, toad_batta, cheese_tom_batta, fruit_batta, vegetable_batta, premade_worm_batta, premade_toad_batta, premade_c_t_batta, premade_fruit_batta, premade_vegetable_batta, premade_chocolate_bomb, premade_tangled_toads_legs, premade_worm_hole, premade_worm_crunchies, premade_chocchip_crunchies, premade_spicy_crunchies, premade_toad_crunchies :
+        ~chatnpc("<p,angry>Do you think I'm a gnome, or something? I'm not going to eat that!");
+        ~enakh_pentyn_baking;
+    case potato_baked :
+        ~chatnpc("<p,quiz>Did you just dig that up and throw it into an oven?");
+        ~chatnpc("<p,neutral>It doesn't look good at all.");
+        ~chatnpc("<p,neutral>I'd prefer it with some sort of topping...");
+        ~enakh_pentyn_baking;
+    case default :
+        db_find(consume_table:consumable, last_useitem);
+        if(db_findnext ! null) {
+            ~enakh_pentyn_dislikes;
+        } else {
+            ~enakh_pentyn_inedible;
+        }
+        ~enakh_pentyn_baking;
+}
+
+// Said after the item goes, so walking away mid-talk keeps the room fed.
+[proc,enakh_pentyn_eats]
+inv_del(inv, last_useitem, 1);
+%enakh_blood_room = 1;
+
+[proc,enakh_pentyn_dislikes]
+switch_int(random(4)) {
+    case 0 : ~chatnpc("<p,angry>What do you take me for, a goat who'll eat whatever's in front of him?");
+    case 1 : ~chatnpc("<p,angry>What are you trying to feed me? I don't want that!");
+    case 2 : ~chatnpc("<p,angry>I don't know what you call food these days, but that's not it!");
+    case default :
+        ~chatnpc("<p,angry>Are you just trying to feed me everything you have?");
+        ~chatnpc("<p,angry>Why not actually ask me what I want to eat, you fool?");
+}
+
+[proc,enakh_pentyn_inedible]
+switch_int(random(3)) {
+    case 0 : ~chatnpc("<p,angry>What are you trying to do, kill me?");
+    case 1 : ~chatnpc("<p,angry>I'm not going to eat something your cat dragged in!");
+    case default :
+        ~chatnpc("<p,angry>Oh, I get it, you're experimenting on me with different things to see what I'll eat.");
+        ~chatnpc("<p,angry>Just so you know, I'm not going to eat that!");
+}
+
+[proc,enakh_pentyn_baking]
+switch_int(random(4)) {
+    case 0 : ~chatnpc("<p,neutral>I'd rather have some good human home baking.");
+    case 1 : ~chatnpc("<p,neutral>Some fresh home baking would be delicious.");
+    case 2 : ~chatnpc("<p,neutral>I'd like something that's had some care put into making it.");
+    case default : ~chatnpc("<p,neutral>I'd like to have a hearty meal fresh from the oven.");
+}
+
+// The dark room: each brazier takes its own fuel, with a tinderbox to light it.
+[proc,enakh_brazier_takes](boolean $fits, int $lit)(boolean)
+if(~enakh_at_puzzles = false | $fits = false | $lit = 1 | inv_total(inv, tinderbox) < 1) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+inv_del(inv, last_useitem, 1);
+return(true);
+
+[proc,enakh_braziers_check]
+if(%enakh_brazier_1_multivar = 1 & %enakh_brazier_2_multivar = 1 & %enakh_brazier_3_multivar = 1 & %enakh_brazier_4_multivar = 1 & %enakh_brazier_5_multivar = 1 & %enakh_brazier_6_multivar = 1) {
+    %enakh_shadow_room = 1;
+}
+
+[oplocu,enakh_brazier_1_multiloc]
+def_boolean $fits = false;
+if(last_useitem = logs) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_1_multivar) = true) {
+    %enakh_brazier_1_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+[oplocu,enakh_brazier_2_multiloc]
+def_boolean $fits = false;
+if(last_useitem = oak_logs) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_2_multivar) = true) {
+    %enakh_brazier_2_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+[oplocu,enakh_brazier_3_multiloc]
+def_boolean $fits = false;
+if(last_useitem = willow_logs) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_3_multivar) = true) {
+    %enakh_brazier_3_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+[oplocu,enakh_brazier_4_multiloc]
+def_boolean $fits = false;
+if(last_useitem = maple_logs) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_4_multivar) = true) {
+    %enakh_brazier_4_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+[oplocu,enakh_brazier_5_multiloc]
+def_boolean $fits = false;
+if(last_useitem = unlit_candle | last_useitem = lit_candle) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_5_multivar) = true) {
+    %enakh_brazier_5_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+[oplocu,enakh_brazier_6_multiloc]
+def_boolean $fits = false;
+if(last_useitem = coal) {
+    $fits = true;
+}
+if(~enakh_brazier_takes($fits, %enakh_brazier_6_multivar) = true) {
+    %enakh_brazier_6_multivar = 1;
+    ~enakh_braziers_check;
+}
+
+// Insects swarm whoever stays in the dark room before any brazier is lit, "rapidly hitting 10
+// life points". STAND-IN: the bite every 3 ticks and the room as the one zone over the braziers.
+[zone,1_48_145_40_24]
+if(~enakh_insects_bite = true) {
+    softtimer(enakh_dark_insects, 3);
+}
+
+[zoneexit,1_48_145_40_24] clearsofttimer(enakh_dark_insects);
+
+// A soft timer runs unprotected, so the hit is queued.
+[softtimer,enakh_dark_insects]
+if(inzone(1_48_145_40_24, 1_48_145_47_31, coord) = false | ~enakh_insects_bite = false) {
+    clearsofttimer(enakh_dark_insects);
+    return;
+}
+queue(damage_player, 0, 10);
+
+[proc,enakh_insects_bite]()(boolean)
+if(~enakh_at_puzzles = false | %enakh_shadow_room = 1) {
+    return(false);
+}
+if(%enakh_brazier_1_multivar = 1 | %enakh_brazier_2_multivar = 1 | %enakh_brazier_3_multivar = 1 | %enakh_brazier_4_multivar = 1 | %enakh_brazier_5_multivar = 1 | %enakh_brazier_6_multivar = 1) {
+    return(false);
+}
+return(true);
+
+// Holds until the four globes are lit, then lets the player across.
+[oploc1,enakh_magic_wall]
+if(~enakh_puzzles_solved = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+// Said after the quest (the 2008 recording https://youtu.be/An8-QZnFEhY).
+if(%enakh_quest = ^enakh_complete) {
+    mes("You walk through the barrier easily.");
+}
+if(coordz(coord) < coordz(loc_coord)) {
+    p_teleport(movecoord(loc_coord, 0, 0, 1));
+} else {
+    p_teleport(movecoord(loc_coord, 0, 0, -1));
+}

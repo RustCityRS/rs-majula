@@ -1,0 +1,243 @@
+// The Boneguards, the wall, Akthanakos and the confrontation. Lines: runescape.wiki
+// "Transcript:Enakhra's Lament" (oldid=9179113). Its "transcript missing" lines, the spells
+// Enakhra fires at the Boneguard and the cutscene's camera and movement are left out.
+
+// ---- The first Boneguard ----
+[opnpc2,npc_3128]
+if(%enakh_quest < ^enakh_temple | %enakh_quest >= ^enakh_guard_freed) {
+    return;
+}
+~chatnpc("<p,angry>Leave this temple at once, or I shall be forced to attack! I will defend this door until I am released from this prison of bone... Now, flee before I attack you!");
+
+// The bone pile. STAND-IN: the player is set straight down on the far side (no animation).
+[opnpc1,npc_3128]
+if(%enakh_quest < ^enakh_guard_freed) {
+    return;
+}
+def_int $dx = 0;
+def_int $dz = 0;
+if(coordz(coord) < coordz(npc_coord) | coordz(coord) > add(coordz(npc_coord), 1)) {
+    $dz = calc(coordz(npc_coord) * 2 + 1 - coordz(coord) * 2);
+} else {
+    $dx = calc(coordx(npc_coord) * 2 + 1 - coordx(coord) * 2);
+}
+p_arrivedelay;
+p_teleport(movecoord(coord, $dx, 0, $dz));
+
+// crumble_undead.rs2 sends the first Boneguard here. One cast that lands frees it (the
+// walkthrough: "cast Crumble Undead successfully (it is possible to splash)"). A splash does
+// not make it retaliate.
+[proc,enakh_crumble_boneguard](dbrow $spell_data)
+def_int $duration = ~pvm_spell_cast($spell_data);
+if(~player_npc_hit_roll(^magic_style) = false) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+    spotanim_npc(failedspell_impact, 92, $duration);
+    return;
+}
+sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+spotanim_npc(db_getfield($spell_data, magic_spell_table:spotanim_target, 0), $duration);
+%enakh_quest = ^enakh_guard_freed;
+def_int $bones = 0;
+while($bones < 5) {
+    obj_add(coord, big_bones, 1, ^lootdrop_duration);
+    $bones = add($bones, 1);
+}
+~chatnpc_specific("Freed Spirit", enakh_boneguard, "<p,happy>Thank you, kind <text_gender("sir", "madam")>... now I am free from my imprisonment. I no longer need these bones of mine - take them, please, and bury what you can.");
+
+// ---- The second Boneguard: Akthanakos ----
+[opnpc1,enakh_akthanakos_multinpc]
+if(%enakh_quest < ^enakh_guard_freed | %enakh_quest >= ^enakh_complete) {
+    return;
+}
+if(%enakh_quest >= ^enakh_wall_built) {
+    @enakh_finale;
+}
+if(%enakh_quest >= ^enakh_wall_agreed) {
+    @enakh_boneguard_menu;
+}
+if(%prayer14 = ^false) {
+    ~chatnpc("<p,angry>Leave this place, before I am forced to attack!");
+    npc_setmode(opplayer2);
+    return;
+}
+npc_setmode(null);
+~chatnpc("<p,angry>If you value your life, young <text_gender("man", "woman")>, then flee! You should not be here! This is a dangerous place for beings such as you!");
+~chatnpc("<p,neutral>I am impressed, young <text_gender("man", "woman")>. You seem to have more resilience than those I have fought off before. Perhaps, then, you could help me with my predicament?");
+~chatplayer("<p,quiz>Why, what's wrong?");
+~chatnpc("<p,sad>I am trapped in this form against my will... it has been a long and painful struggle to even regain control over my own mind.");
+~chatplayer("<p,quiz>Who's trapped you in this form?");
+~chatnpc("<p,angry>SHE has. She was my rival before we came to this world, and supported that upstart Zamorak in his quest to be a god. It angers me to think at how she tricked me into slavery...");
+~chatplayer("<p,quiz>Yes, I understand, but who is 'she'?");
+~chatnpc("<p,neutral>Her name is Enakhra, and she is the one who made this accursed temple and this boneguard that I am trapped in. Now, since you show some interest in my situation, will you help me?");
+~chatplayer("<p,happy>Of course, I'll help you out. But first of all, do you have any treasure? I, er, was just wondering...");
+~chatnpc("<p,happy>Certainly, young <text_gender("man", "woman")>. If you help me, I will give you a valuable amulet, and some of my knowledge.");
+~chatplayer("<p,happy>That's good enough for me. What do I have to do?");
+~chatnpc("<p,neutral>Enakhra keeps me trapped in this form with magic. Her hold over me grew weaker over the years, and I began to build a wall to keep her trapped in her own temple forever. Unfortunately, she has strengthened her spells lately, and I can no longer will myself to continue building. I want you to finish building this wall, that we might seal her in this temple forever, where she cannot taint the world with her creations again.");
+@enakh_boneguard_menu;
+
+[label,enakh_boneguard_menu]
+def_int $choice = ~p_choice4("About this wall...", 1, "Could you tell me more about Enakhra?", 2, "Could you tell me more about yourself?", 3, "Okay, I'll start building.", 4);
+if($choice = 1) {
+    ~chatplayer("<p,quiz>About this wall...");
+    @enakh_boneguard_wall;
+} else if($choice = 2) {
+    ~chatplayer("<p,quiz>Could you tell me more about Enakhra?");
+    ~chatnpc("<p,angry>She is a coward, and a despicable traitor. She even supported Zamorak when he tried to become a god. Of course, even though she built a temple for him, he didn't care, and she's been hiding here ever since. Is there anything else you wish to know?");
+    @enakh_boneguard_menu;
+} else if($choice = 3) {
+    ~chatplayer("<p,quiz>Could you tell me more about yourself?");
+    ~chatnpc("<p,angry>I was once a proud mage, and now look at me. Trapped inside a bone skeleton and forced to defend my rival's temple. To think I believed her when she said she wanted to become allies and make amends for our rivalry! That two-faced, conniving, backstabbing wretch... I suppose it is our nature, after all. Is there anything else you wish to know?");
+    @enakh_boneguard_menu;
+}
+~chatplayer("<p,happy>Okay, I'll start building.");
+if(%enakh_quest < ^enakh_wall_agreed) {
+    %enakh_quest = ^enakh_wall_agreed;
+}
+~chatnpc("<p,happy>Thank you. Once you are finished, the wall itself will shield me from most of her magic, and I will be free to move once more.");
+
+[label,enakh_boneguard_wall]
+def_int $choice = ~p_choice3("Where do I get the stone?", 1, "How do I build the wall?", 2, "How long will it take?", 3);
+if($choice = 1) {
+    ~chatplayer("<p,quiz>Where do I get the stone?");
+    ~chatnpc("<p,neutral>There is a pile of rubble nearby, made of blocks that have fallen from the walls and the ceiling over time. I have been trapped here for several thousand years, after all. Is there anything else you wish to know?");
+} else if($choice = 2) {
+    ~chatplayer("<p,quiz>How do I build the wall?");
+    ~chatnpc("<p,neutral>Since the blocks are heavy, you will need to be quite strong in order to left them up to the wall. Once you have placed the stones up on the wall, you must trim them with a chisel so that they do not fall off when you place the next layer. Is there anything else you wish to know?");
+} else {
+    ~chatplayer("<p,quiz>How long will it take?");
+    ~chatnpc("<p,neutral>I was not far from finishing, I must say. It will most likely only take you three loads to finish building it. Is there anything else you wish to know?");
+}
+@enakh_boneguard_menu;
+
+// Attacks without Protect from Melee. STAND-INs: every 4 ticks, up to 60 life points, no
+// accuracy roll.
+[ai_opplayer2,enakh_akthanakos_multinpc]
+if(%prayer14 = ^true | %enakh_quest >= ^enakh_wall_agreed) {
+    npc_setmode(null);
+    return;
+}
+if(%npc_action_delay > map_clock) {
+    return;
+}
+%npc_action_delay = add(map_clock, 4);
+npc_anim(enakh_boneguard_attack, 0);
+queue(damage_player, 0, randominc(60));
+
+// ---- The wall ----
+// STAND-IN: the block the rubble gives is a 10kg sandstone; no source names it.
+[oploc1,enakh_rubblepile_by_largewall]
+if(%enakh_quest < ^enakh_wall_agreed | %enakh_quest >= ^enakh_wall_built) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, enakh_sandstone_large, 1);
+
+[oplocu,enakh_largewall_r_multiloc]
+@enakh_build_wall;
+
+[oplocu,enakh_largewall_l_multiloc]
+@enakh_build_wall;
+
+// Three loads, each lifted up and then trimmed. Wall multivar 0..3 are the cache's stages 2..5.
+[label,enakh_build_wall]
+if(%enakh_quest ! ^enakh_wall_agreed) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if(last_useitem = enakh_sandstone_large & %enakh_largewall_needs_trimming = ^false) {
+    inv_del(inv, enakh_sandstone_large, 1);
+    %enakh_largewall_multivar = add(%enakh_largewall_multivar, 1);
+    %enakh_largewall_needs_trimming = ^true;
+    return;
+}
+if(last_useitem ! chisel | %enakh_largewall_needs_trimming = ^false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(enakh_player_chisel, 0);
+sound_synth(enak_chisel_wall, 1, 0);
+%enakh_largewall_needs_trimming = ^false;
+if(%enakh_largewall_multivar < 3) {
+    return;
+}
+%enakh_quest = ^enakh_wall_built;
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,angry>No! What have you done?");
+
+// ---- Enakhra, south of the wall ----
+[apnpc1,enakh_enakhra_multinpc]
+if(npc_range(coord) > 8) {
+    p_aprange(8);
+    return;
+}
+@enakh_talk_enakhra;
+
+[opnpc1,enakh_enakhra_multinpc]
+@enakh_talk_enakhra;
+
+[label,enakh_talk_enakhra]
+if(%enakh_quest < ^enakh_temple | %enakh_quest >= ^enakh_wall_built) {
+    return;
+}
+if(%enakh_quest < ^enakh_wall_agreed) {
+    ~chatnpc("<p,neutral>I'm keeping a weapon under control. If my attention wavers...");
+    ~chatnpc("<p,neutral>...then it tries to escape me. I must keep it safe for my lord Zamorak.");
+    return;
+}
+~chatnpc("<p,angry>So, you're determined to meddle in other people's business?");
+~chatplayer("<p,quiz>What do you mean?");
+~chatnpc("<p,angry>That weapon has suddenly become a lot harder to control.");
+~chatnpc("<p,angry>And I know it's your doing. He's tried to get you to help, hasn't he?");
+~chatplayer("<p,neutral>If you're talking about Akthanakos, then yes!");
+~chatnpc("<p,neutral>Of course, I don't suppose he's told you who he's trying to support, has he?");
+~chatplayer("<p,neutral>Er, no. But if you hate him so much, I suppose he doesn't support Zamorak...");
+~chatnpc("<p,angry>How dare you throw around his name so casually?");
+~chatnpc("<p,neutral>No, Akthanakos never supported Zamorak. Not even after these thousands of years... He has pledged his allegiance to someone much more foul.");
+~chatplayer("<p,quiz>Who?");
+~chatnpc("<p,neutral>...There are some names it is wiser not to mention, human. Such as the name of my lord Zamorak, that you seem so fond of throwing around.");
+~chatplayer("<p,shock>But you said 'Zamorak' first!");
+~chatnpc("<p,angry>Out of my sight, you unworthy scum, before I rend your flesh from your bones. Never dishonour his name again.");
+
+// ---- The finale ----
+// Walking away part way leaves the stage at 65; talking again picks it up.
+[label,enakh_finale]
+if(%enakh_akthanakos_form = 0) {
+    ~chatplayer("<p,happy>The wall's finally built!");
+    ~chatnpc("<p,happy>Thank you. Thank you very much for all your help. I can feel Enakhra's control over me fading. Finally, I can be free from this imprisonment...");
+    %enakh_akthanakos_form = 1;
+    sound_synth(enakh_transform, 1, 0);
+}
+if(add(inv_total(inv, camulet), add(inv_total(worn, camulet), inv_total(bank, camulet))) = 0) {
+    if(inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    ~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,happy>After thousands of years... finally, I am no longer her slave. As thanks for your help, young <text_gender("man", "woman")>, please take this amulet of mine.");
+    inv_add(inv, camulet, 1);
+    ~chatplayer("<p,quiz>Wow. Er, what does it do?");
+    ~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,neutral>It allows you to understand the speech of the Ugthanki, my patron animals, and other camels. It is also bound to the desert, and can thus transport you back to this temple if you wish.");
+}
+%enakh_largewall_multivar = 4;
+%enakh_enakhra_form = 1;
+sound_synth(enakh_wall_fall, 1, 0);
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,angry>After so many years, why didn't you just give up? Now my lord will punish you for destroying his weapon.");
+~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,happy>Ha ha... in that case, I'm sure lord Zaros will be happy to intervene.");
+%enakh_akthanakos_form = 2;
+~chatnpc_specific("Enakhra", enakhra_3138, "<p,angry>If you value your skull, then beware because I'll be waiting for you in the north, Akthanakos.");
+~chatnpc_specific("Akthanakos", akthanakos_3142, "<p,neutral>I look forward to it. Maybe we can end your worthless existence once and for all.");
+~enakh_complete;
+
+// The scroll's wording follows the shared form; the camulet's zoom is a STAND-IN.
+[proc,enakh_complete]
+%enakh_quest = ^enakh_complete;
+// Lazim moves to the altar floor.
+%enakh_where_is_lazim = 3;
+stat_advance(crafting, 70000);
+stat_advance(mining, 70000);
+stat_advance(firemaking, 70000);
+stat_advance(magic, 70000);
+session_log(^log_adventure, "Quest complete: Enakhra's Lament");
+~send_quest_complete2(^questlist_enakhras_lament, camulet, 250, ^enakh_questpoints, "You have completed<br>Enakhra's Lament!", "2 Quest points|7,000 Crafting XP|7,000 Mining XP|7,000 Firemaking XP|7,000 Magic XP|Camulet");
