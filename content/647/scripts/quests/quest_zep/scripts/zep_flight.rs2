@@ -154,7 +154,7 @@ if ($act = ^zep_act_sandbags & %zep_if_sandbags < 1) {
 def_int $step = %zep_if_screen_dist;
 def_int $route = divide(%zep_if_current_map, 3);
 if ($act ! ~zep_route($route, $step)) {
-    queue(zep_crash, 0, 0);
+    strongqueue(zep_crash, 0, 0);
     return;
 }
 if ($act = ^zep_act_logs) {
@@ -166,7 +166,7 @@ if ($act = ^zep_act_sandbags) {
 %zep_if_balloon_height = add(%zep_if_balloon_height, ~zep_rise($act));
 $step = add($step, 1);
 if ($step >= ^zep_steps) {
-    queue(zep_landed, 0, 0);
+    strongqueue(zep_landed, 0, 0);
     return;
 }
 %zep_if_screen_dist = $step;

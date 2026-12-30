@@ -142,7 +142,10 @@ fn the_eyries_can_be_left_and_entered_on_foot() {
 
         jump(engine, &mut c, (2515, 0, 9323));
         op_loc(engine, &mut c, 2527, 9324, "eaglepeak_jungle_cave_entrance");
-        near(engine, &c, 2511, 0, 2926, "out of Feldip");
+        near(engine, &c, 2514, 0, 2927, "out of Feldip");
+        op_loc(engine, &mut c, 2512, 2927, "eaglepeak_vines_patch");
+        // The mouth is on a ledge the map blocks, so `near`'s standing check does not apply.
+        assert_eq!(at(engine, &c), (2511, 0, 2927), "up the vine");
         op_loc(engine, &mut c, 2511, 2927, "eaglepeak_cavein_jungle");
         near(engine, &c, 2526, 0, 9325, "into Feldip");
 
