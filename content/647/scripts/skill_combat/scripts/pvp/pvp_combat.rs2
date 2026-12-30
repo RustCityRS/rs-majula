@@ -185,6 +185,7 @@ switch_int($damagestyle) {
 // A player's melee roll against the other: the staff of light's shield halves it first
 // (specs/scripts/staff_of_light.rs2), then it is capped to the life points left, so a hit that
 // is still lethal when halved kills.
+// UNPROVEN (no 2011 source): the attacker's experience is taken from the halved damage.
 [proc,.pvp_melee_damage](int $roll)(int)
 if (.getsofttimer(staff_of_light_special) ! -1 & .inv_getobj(worn, ^wearpos_rhand) = staff_of_light) {
     $roll = divide($roll, 2);
