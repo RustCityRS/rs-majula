@@ -1,0 +1,14 @@
+// Ported from 289 ghrims_book.rs2. The words are 289's (written before Royal Trouble); no 2011
+// text of the book was found. 647's [proc,book] breaks the pages itself.
+[opheld1,misc_ghrimbook]
+~book("Managing Thine Kingdom for Noobes", "Managing Thine Kingdom|- for Noobes|- by A. Ghrim ||Wherein is contained the TRUE and TESTED knowledge of the AUTHOR|in matters pertaining to the|RUNNING of one's|KINGDOM.||Collecting Resources||Your loyal subjects will work hard to gather resources for you. When you wish to collect what has been gathered, talk to your Advisor so that they may deliver them to you.||Remember to be patient!||Rather than continually pestering your Advisor to check if more resources have been brought in yet consider what methods you can use to increase the amounts collected, which are set forth in the pages that follow.|||Approval Ratings||Your approval rating has an important effect on the amount of resources gathered by your subjects; the more they love you, the more they will collect. If, Guthix forbid, your approval rating should ever drop to near 0, your subjects would be loath to gather anything at all!||Your approval rating will drop quite low over time if you do nothing to increase it. The surest way to improve your rating is to go and help your subjects with their resource-gathering tasks.||Even helping a single fisherman fish can be enough, for he will surely tell his friends and family how kind you were.||The Royal Coffers||Your subjects are rewarded for their work straight out of the contents of the royal coffers; should there ever be no money remaining in the coffers, your subjects will have to concentrate on satisfying their own needs and so will not be able to gather anything for you.||Each day, one tenth of the contents of the royal coffers are distributed to your subjects, up to a maximum of 50,000 coins. Of course, the greater this share, the more they will be eager to work for you, but be careful not to spend your riches too frivolously. The coffers will hold up to 5 million coins.||||||Division of Labour||You may decide at one time or another that you require large amounts of a certain resource above all others; or simply that you do not require any of a certain resource, and do not wish your subjects to gather any of it. By talking to your advisor, you may decide the amount of time and effort your subjects will devote to gathering each resource.");
+
+[oploc1,misc_bookcase]
+mes("You search the bookcase...");
+p_delay(3);
+if (inv_total(inv, misc_ghrimbook) > 0) {
+    mes("You find nothing of interest.");
+    return;
+}
+inv_add(inv, misc_ghrimbook, 1);
+mes("You find a copy of Advisor Ghrim's book.");

@@ -39,25 +39,28 @@ if (%royal_quest = ^royal_started & %royal_misc = 60) {
 }
 if (%royal_quest > ^royal_not_started) {
     ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
-    return;
+    @misc_ghrim_menu;
 }
 if (%misc_quest < 100) {
     return;
 }
+if (%misc_killed = 1) {
+    %misc_killed = 0;
+    ~chatnpc("<p,shifty>I should tell you right away that killing the people of this Kingdom will not make you popular with anyone.");
+}
 ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
 def_int $topic = ~p_choice5("How is the kingdom faring?", 1, "Has anything been happening in the kingdom recently?", 2, "How do I manage the kingdom?", 3, "What am I meant to be doing again?", 4, "About the Task System...", 5);
-// No source for the replies to the other four.
+// The replies to the first, third and fourth are 289's; no source for the Task System one.
 if ($topic = 1) {
-    ~chatplayer("<p,neutral>How is the kingdom faring?");
+    @misc_ghrim_howfaring;
 } else if ($topic = 2) {
     @royal_ghrim_news;
 } else if ($topic = 3) {
-    ~chatplayer("<p,neutral>How do I manage the kingdom?");
+    @misc_ghrim_howmanage;
 } else if ($topic = 4) {
-    ~chatplayer("<p,neutral>What am I meant to be doing again?");
-} else {
-    ~chatplayer("<p,neutral>About the Task System...");
+    @misc_ghrim_whattodo;
 }
+~chatplayer("<p,neutral>About the Task System...");
 
 [label,royal_ghrim_news]
 ~chatplayer("<p,neutral>Has anything been happening in the kingdom recently?");
