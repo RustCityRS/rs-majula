@@ -1,0 +1,177 @@
+// The Wise Old Man from his agreement to the chipped tablet. Lines: the RuneScape wiki's Love Story
+// transcript (a 2020 copy, so later than May 2011). Its flashback cutscene and the narration around
+// it have no source for their pictures and are left out.
+
+// Reached from [opnpc1,wom_multi] (areas/area_draynor/scripts/wise_old_man.rs2).
+[label,lovestory_wom_agrees]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
+~chatplayer("<p,neutral>A woman called Zenevivia wishes to challenge us.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Zenevivia? Y-y-you've met Zenevivia?");
+~chatplayer("<p,neutral>I was doing a little quest for a woman named Mabel when suddenly, Zenevivia turned up and scared Mabel into hiding. She persuaded me to do a pointless task, started ranting about adventurers, and finally challenged us both to a fight to the death!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ah, dear little Zinny. She hasn't changed one bit. Doubtless, this 'pointless task' was her little joke, a way of proving that adventurers would do any meaningless job for a reward. I'm sure she enjoyed watching you do it.");
+~chatplayer("<p,neutral>Dear little Zinny? She wants to kill us both!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ah, but she was the love of my life.");
+~chatplayer("<p,neutral>You were in love with that lunatic?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>A long time ago, yes. She has an incredible spirit, such an awe-inspiring magical power, such flowing hair..");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>..although I'd won the fight, I had lost. I had lost her. Then, the next time I went to my house, I couldn't get in. She'd found a way to lock me out and steal the house!");
+~chatplayer("<p,neutral>Your house?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I mean the house that I designed myself. Mine was accessed via the portal in Rimmington. She stole it, and I haven't seen her since.");
+~chatplayer("<p,neutral>She stole your house? How was that possible?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Zenevivia was an extremely talented mage, like me. Stealing a house was easy for her. In fact, she's probably there now.");
+~chatplayer("<p,neutral>So, we've got to go to the Rimmington portal, and find her in your house.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I suppose so. Meet me outside when you're ready to walk to Rimmington.");
+%love = ^lovestory_womagreed;
+%love_wom_outsidehouse = 1;
+
+[opnpc1,love_wom_outsidehouse]
+if (%love ! ^lovestory_womagreed) {
+    return;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Are you ready to go to Rimmington?");
+if (~p_choice2("Yes, let's go.", 1, "No, not at the moment.", 2) = 2) {
+    ~chatplayer("<p,neutral>No, not at the moment.");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>As you wish, <displayname>, Hopefully, Zenevivia won't get bored of waiting and come here to kill us all.");
+    return;
+}
+~chatplayer("<p,neutral>Yes, let's go.");
+if (npc_finduid(%love_follower) = true) {
+    npc_del;
+}
+npc_add(0_48_50_18_50, love_wom_walktorimmington, 1000);
+npc_setmode(playerfollow);
+%love_follower = npc_uid;
+%love_wom_outsidehouse = 0;
+softtimer(lovestory_follow, 1);
+
+// He keeps up with the player until the portal. Left behind (a teleport, stairs), he goes home.
+[softtimer,lovestory_follow]
+if (%love ! ^lovestory_womagreed | npc_finduid(%love_follower) = false) {
+    ~lovestory_stop_following;
+    return;
+}
+if (coordy(coord) ! coordy(npc_coord) | npc_range(coord) > 15) {
+    ~lovestory_stop_following;
+    return;
+}
+if (distance(coord, 0_46_50_9_22) <= 5) {
+    npc_del;
+    clearsofttimer(lovestory_follow);
+    queue(lovestory_at_portal, 0);
+    return;
+}
+if (npc_range(coord) > 8) {
+    npc_tele(coord);
+    npc_setmode(playerfollow);
+}
+
+[proc,lovestory_stop_following]
+if (npc_finduid(%love_follower) = true) {
+    npc_del;
+}
+clearsofttimer(lovestory_follow);
+if (%love = ^lovestory_womagreed) {
+    %love_wom_outsidehouse = 1;
+}
+
+[proc,lovestory_logout]
+if (%love = ^lovestory_womagreed) {
+    ~lovestory_stop_following;
+}
+
+[opnpc1,love_wom_walktorimmington]
+if (npc_uid ! %love_follower) {
+    return;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ah, it's good to get out in the fresh air.");
+if (~p_choice2("Where are we going?", 1, "Can you stop following me, please?", 2) = 1) {
+    ~chatplayer("<p,neutral>Where are we going?");
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>To Rimmington! We're trying to gain entry to my old house via the Rimmington portal. Then we can see what challenge Zenevivia has prepared for us.");
+    ~chatplayer("<p,neutral>Ah, yes.");
+    return;
+}
+~chatplayer("<p,neutral>Can you stop following me, please?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Oh? Yes, if you say so. I'll wait outside my house.");
+~lovestory_stop_following;
+
+[queue,lovestory_at_portal]
+%love = ^lovestory_portal;
+@lovestory_portal_scene;
+
+[opnpc1,love_wom_rimmingtonportal]
+if (%love = ^lovestory_portal) {
+    @lovestory_portal_scene;
+}
+
+[label,lovestory_portal_scene]
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now, let's see if I can get back into my old house.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Hmmph. She hasn't reconnected the house to the teleportation matrix.");
+~chatplayer("<p,neutral>What does that mean?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Houses exist in folded-space regions. When you use these portals or a Teleport to House spell, the teleportation magic must find your house before it can take you there. Zenevivia stole my house by disconnecting it from the matrix of teleport destinations. This broke the standard methods of teleporting to it. I'm sure she invented her own way to teleport the, so she could use the house herself. I've got an idea of how to do it too, but I haven't tried it yet.");
+~chatplayer("<p,neutral>Why didn't you return to your house years ago? If you could find a new way in there, you could have taken the house back when she first stole it!");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I was, um, too embarrassed to see her again after our fight. I never used the house much anyways, so it just seemed easier to let her keep it. Besides, I'm quite fond of my new house in Draynor Village.");
+~chatplayer("<p,neutral>Why is she trying to keep us out? Surely we're only going there because of her challenge.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>If I could use this portal to enter the house in Building Mode, I could probably delete all the rooms she's set up. She won't want that.");
+~chatplayer("<p,neutral>How can we get in there?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>I believe we'll be able to do it by chipping a teleport spell to change its destination manually. Magic is so flexible if you know these tricks! Fetch a chisel. I'll wait for you in the house of my friend Hengel, south-east of here.");
+if (inv_total(inv, chisel) > 0) {
+    ~chatplayer("<p,neutral>Hey, I've already got a chisel. Oh, he's gone, Huh.");
+}
+%love = ^lovestory_meet;
+
+[opnpc1,love_wom_rimmingtonhouse]
+if (%love >= ^lovestory_modified) {
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now that you've successfully modified the tablet, you can use it to reach Zenevivia. If you stand next to me and break the tablet, I'll be able to follow you through the teleport spell.");
+    return;
+}
+if (%love = ^lovestory_chipped) {
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well done, <displayname>! Open it up now, and modify the spell.");
+    // A lost chipped tablet is chipped again with the chisel (lovestory_chip_tablet).
+    return;
+}
+if (%love = ^lovestory_meet) {
+    ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Ah, here you are. Now, I'll give you some teleport tablets. Use them sparingly; I can't spare any more if you lose these.");
+    if (inv_freespace(inv) = 0 & inv_total(inv, poh_tablet_teleporttohouse) = 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    inv_add(inv, poh_tablet_teleporttohouse, 100);
+    %love = ^lovestory_tablets;
+    ~objbox(poh_tablet_teleporttohouse, "The Wise Old Man hands you 100 teleportation tablets.", 250, 0, 0);
+}
+if (%love ! ^lovestory_tablets) {
+    return;
+}
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now, are you ready to try this?");
+~chatplayer("<p,neutral>What is this place?");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>This is the house of my friends Hengel and Anja. They don't mind me popping in here occasionally. Now, are you ready to proceed?");
+~chatplayer("<p,neutral>Yes, I'm ready.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Now, listen carefully. You've got to access the core of the tablet - where the spell is stored - so that you can modify it manually.");
+if (inv_total(inv, chisel) = 0) {
+    return;
+}
+if (~lovestory_chip = false) {
+    return;
+}
+%love = ^lovestory_chipped;
+~mesbox("The Wise old Man teaches you how to chip the tablets. You chip the tablet and reach the spell inside. You can now open the tablet to modify it.");
+~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Well done, <displayname>! Open it up now, and modify the spell.");
+
+// One teleport to house tablet made into a chipped one, if there is room.
+[proc,lovestory_chip]()(boolean)
+def_int $held = inv_total(inv, poh_tablet_teleporttohouse);
+if ($held = 0 | (inv_freespace(inv) = 0 & $held > 1)) {
+    return(false);
+}
+inv_del(inv, poh_tablet_teleporttohouse, 1);
+inv_add(inv, love_tablet_chipped, 1);
+return(true);
+
+// Reached from [opheldu,chisel] (skill_crafting/scripts/gem/uncut_gem.rs2).
+[label,lovestory_chip_tablet]
+if (%love < ^lovestory_chipped | stat(magic) < 77) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~lovestory_chip = false) {
+    ~displaymessage(^dm_default);
+}

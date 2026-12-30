@@ -22,6 +22,14 @@ if_close;
 // not show is not known: those end on the player's line. Task 89, "Klept-Old-Man-ia", is done when he has looked.
 // The map's npc is wom_multi, shown as wise_old_man by the varp swansong; the engine runs the placed type's trigger.
 [opnpc1,wom_multi]
+// Love Story (quests/quest_lovestory/scripts/lovestory_wom.rs2).
+if (%love = ^lovestory_challenged) {
+    @lovestory_wom_agrees;
+}
+// Back outside if the game lost him while he walked with the player.
+if (%love = ^lovestory_womagreed & npc_finduid(%love_follower) = false) {
+    %love_wom_outsidehouse = 1;
+}
 ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,neutral>Greetings, <displayname>.");
 ~chatplayer("<p,quiz>So you're a wise old man, huh?");
 ~chatnpc_specific("Wise Old Man", wise_old_man, "<p,angry>Less of the 'old' man, if you please!");

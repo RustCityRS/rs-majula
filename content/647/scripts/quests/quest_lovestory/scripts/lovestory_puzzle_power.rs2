@@ -1,0 +1,423 @@
+// The bottom half's cells, numbered as [proc,love_puzzle_read_1]; -1 is a hole.
+[proc,lovestory_tile_1](int $cell)(int)
+switch_int ($cell) {
+    case 0 : return(%love_puzzle_1_a1);
+    case 1 : return(%love_puzzle_1_b1);
+    case 3 : return(%love_puzzle_1_c1);
+    case 4 : return(%love_puzzle_1_c2);
+    case 5 : return(%love_puzzle_1_c3);
+    case 6 : return(%love_puzzle_1_d1);
+    case 8 : return(%love_puzzle_1_d3);
+    case 9 : return(%love_puzzle_1_d4);
+    case 10 : return(%love_puzzle_1_e1);
+    case 11 : return(%love_puzzle_1_e2);
+    case 13 : return(%love_puzzle_1_e4);
+    case 14 : return(%love_puzzle_1_e5);
+    case 15 : return(%love_puzzle_1_f1);
+    case 16 : return(%love_puzzle_1_f2);
+    case 18 : return(%love_puzzle_1_f4);
+    case 19 : return(%love_puzzle_1_f5);
+    case 20 : return(%love_puzzle_1_f6);
+    case 21 : return(%love_puzzle_1_g1);
+    case 22 : return(%love_puzzle_1_g2);
+    case 23 : return(%love_puzzle_1_g3);
+    case 24 : return(%love_puzzle_1_g4);
+    case 25 : return(%love_puzzle_1_g5);
+    case 26 : return(%love_puzzle_1_g6);
+    case 27 : return(%love_puzzle_1_g7);
+    case default : return(-1);
+}
+
+[proc,lovestory_set_tile_1](int $cell, int $tile)
+switch_int ($cell) {
+    case 0 : %love_puzzle_1_a1 = $tile;
+    case 1 : %love_puzzle_1_b1 = $tile;
+    case 3 : %love_puzzle_1_c1 = $tile;
+    case 4 : %love_puzzle_1_c2 = $tile;
+    case 5 : %love_puzzle_1_c3 = $tile;
+    case 6 : %love_puzzle_1_d1 = $tile;
+    case 8 : %love_puzzle_1_d3 = $tile;
+    case 9 : %love_puzzle_1_d4 = $tile;
+    case 10 : %love_puzzle_1_e1 = $tile;
+    case 11 : %love_puzzle_1_e2 = $tile;
+    case 13 : %love_puzzle_1_e4 = $tile;
+    case 14 : %love_puzzle_1_e5 = $tile;
+    case 15 : %love_puzzle_1_f1 = $tile;
+    case 16 : %love_puzzle_1_f2 = $tile;
+    case 18 : %love_puzzle_1_f4 = $tile;
+    case 19 : %love_puzzle_1_f5 = $tile;
+    case 20 : %love_puzzle_1_f6 = $tile;
+    case 21 : %love_puzzle_1_g1 = $tile;
+    case 22 : %love_puzzle_1_g2 = $tile;
+    case 23 : %love_puzzle_1_g3 = $tile;
+    case 24 : %love_puzzle_1_g4 = $tile;
+    case 25 : %love_puzzle_1_g5 = $tile;
+    case 26 : %love_puzzle_1_g6 = $tile;
+    case 27 : %love_puzzle_1_g7 = $tile;
+    case default : return;
+}
+
+// The upper half's cells, numbered as [proc,love_puzzle_read_2]; -1 is a hole.
+[proc,lovestory_tile_2](int $cell)(int)
+switch_int ($cell) {
+    case 0 : return(%love_puzzle_2_a1);
+    case 1 : return(%love_puzzle_2_a2);
+    case 2 : return(%love_puzzle_2_a3);
+    case 3 : return(%love_puzzle_2_a4);
+    case 4 : return(%love_puzzle_2_a5);
+    case 5 : return(%love_puzzle_2_a6);
+    case 6 : return(%love_puzzle_2_a7);
+    case 7 : return(%love_puzzle_2_b1);
+    case 8 : return(%love_puzzle_2_b2);
+    case 10 : return(%love_puzzle_2_b4);
+    case 11 : return(%love_puzzle_2_b5);
+    case 12 : return(%love_puzzle_2_b6);
+    case 13 : return(%love_puzzle_2_c1);
+    case 17 : return(%love_puzzle_2_c5);
+    case 18 : return(%love_puzzle_2_d1);
+    case 19 : return(%love_puzzle_2_d2);
+    case 20 : return(%love_puzzle_2_d3);
+    case 21 : return(%love_puzzle_2_d4);
+    case 23 : return(%love_puzzle_2_e2);
+    case 24 : return(%love_puzzle_2_e3);
+    case 25 : return(%love_puzzle_2_f1);
+    case 27 : return(%love_puzzle_2_g1);
+    case default : return(-1);
+}
+
+[proc,lovestory_set_tile_2](int $cell, int $tile)
+switch_int ($cell) {
+    case 0 : %love_puzzle_2_a1 = $tile;
+    case 1 : %love_puzzle_2_a2 = $tile;
+    case 2 : %love_puzzle_2_a3 = $tile;
+    case 3 : %love_puzzle_2_a4 = $tile;
+    case 4 : %love_puzzle_2_a5 = $tile;
+    case 5 : %love_puzzle_2_a6 = $tile;
+    case 6 : %love_puzzle_2_a7 = $tile;
+    case 7 : %love_puzzle_2_b1 = $tile;
+    case 8 : %love_puzzle_2_b2 = $tile;
+    case 10 : %love_puzzle_2_b4 = $tile;
+    case 11 : %love_puzzle_2_b5 = $tile;
+    case 12 : %love_puzzle_2_b6 = $tile;
+    case 13 : %love_puzzle_2_c1 = $tile;
+    case 17 : %love_puzzle_2_c5 = $tile;
+    case 18 : %love_puzzle_2_d1 = $tile;
+    case 19 : %love_puzzle_2_d2 = $tile;
+    case 20 : %love_puzzle_2_d3 = $tile;
+    case 21 : %love_puzzle_2_d4 = $tile;
+    case 23 : %love_puzzle_2_e2 = $tile;
+    case 24 : %love_puzzle_2_e3 = $tile;
+    case 25 : %love_puzzle_2_f1 = $tile;
+    case 27 : %love_puzzle_2_g1 = $tile;
+    case default : return;
+}
+
+// One wire of one tile: either lit end lights the other.
+[proc,lovestory_wire](int $nodes, int $a, int $b)(int)
+if (testbit($nodes, $a) = ^true | testbit($nodes, $b) = ^true) {
+    $nodes = setbit(setbit($nodes, $a), $b);
+}
+return($nodes);
+
+// A wire of the upper half's bottom row, down to one of the middle nodes.
+[proc,lovestory_wire_middle](int $one, int $a, int $two, int $b)(int, int)
+if (testbit($one, $a) = ^true | testbit($two, $b) = ^true) {
+    $one = setbit($one, $a);
+    $two = setbit($two, $b);
+}
+return($one, $two);
+
+// The lit nodes, as %love_puzzle_nodes_1/2's bits (love_puzzle_update). The tiles are wires: power
+// spreads from the start node along every joined wire, up or down, until nothing more lights.
+[proc,lovestory_puzzle_power]
+def_int $one = 0;
+def_int $two = 0;
+def_int $tile = 0;
+$tile = %love_puzzle_1_a1;
+if ($tile = 1 | $tile = 3) {
+    $one = setbit($one, 0);
+}
+def_int $old_one = -1;
+def_int $old_two = -1;
+while ($one ! $old_one | $two ! $old_two) {
+    $old_one = $one;
+    $old_two = $two;
+    $tile = %love_puzzle_1_b1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 0, 1);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 0, 2);
+    }
+    $tile = %love_puzzle_1_c1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 1, 4);
+    }
+    $tile = %love_puzzle_1_c2;
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 2, 5);
+    }
+    $tile = %love_puzzle_1_c3;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 3, 5);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 3, 6);
+    }
+    $tile = %love_puzzle_1_d1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 4, 7);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 4, 8);
+    }
+    $tile = %love_puzzle_1_d3;
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 5, 9);
+    }
+    $tile = %love_puzzle_1_d4;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 6, 9);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 6, 10);
+    }
+    $tile = %love_puzzle_1_e1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 7, 11);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 7, 12);
+    }
+    $tile = %love_puzzle_1_e2;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 8, 12);
+    }
+    $tile = %love_puzzle_1_e4;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 9, 13);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 9, 14);
+    }
+    $tile = %love_puzzle_1_e5;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 10, 14);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 10, 15);
+    }
+    $tile = %love_puzzle_1_f1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 11, 16);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 11, 17);
+    }
+    $tile = %love_puzzle_1_f2;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 12, 17);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 12, 18);
+    }
+    $tile = %love_puzzle_1_f4;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 13, 19);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 13, 20);
+    }
+    $tile = %love_puzzle_1_f5;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 14, 20);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 14, 21);
+    }
+    $tile = %love_puzzle_1_f6;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 15, 21);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 15, 22);
+    }
+    $tile = %love_puzzle_1_g1;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 16, 23);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 16, 24);
+    }
+    $tile = %love_puzzle_1_g2;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 17, 24);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 17, 25);
+    }
+    $tile = %love_puzzle_1_g3;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 18, 25);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 18, 26);
+    }
+    $tile = %love_puzzle_1_g4;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 19, 26);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 19, 27);
+    }
+    $tile = %love_puzzle_1_g5;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 20, 27);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 20, 28);
+    }
+    $tile = %love_puzzle_1_g6;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 21, 28);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 21, 29);
+    }
+    $tile = %love_puzzle_1_g7;
+    if ($tile = 1 | $tile = 3) {
+        $one = ~lovestory_wire($one, 22, 29);
+    }
+    if ($tile = 2 | $tile = 3) {
+        $one = ~lovestory_wire($one, 22, 30);
+    }
+    $tile = %love_puzzle_2_a1;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 23, $two, 0);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 24, $two, 0);
+    }
+    $tile = %love_puzzle_2_a2;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 24, $two, 1);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 25, $two, 1);
+    }
+    $tile = %love_puzzle_2_a3;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 25, $two, 2);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 26, $two, 2);
+    }
+    $tile = %love_puzzle_2_a4;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 26, $two, 3);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 27, $two, 3);
+    }
+    $tile = %love_puzzle_2_a5;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 27, $two, 4);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 28, $two, 4);
+    }
+    $tile = %love_puzzle_2_a6;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 28, $two, 5);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 29, $two, 5);
+    }
+    $tile = %love_puzzle_2_a7;
+    if ($tile = 2 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 29, $two, 6);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $one, $two = ~lovestory_wire_middle($one, 30, $two, 6);
+    }
+    $tile = %love_puzzle_2_b1;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 0, 7);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 1, 7);
+    }
+    $tile = %love_puzzle_2_b2;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 1, 8);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 2, 8);
+    }
+    $tile = %love_puzzle_2_b5;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 4, 9);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 5, 9);
+    }
+    $tile = %love_puzzle_2_b6;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 5, 10);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 6, 10);
+    }
+    $tile = %love_puzzle_2_c1;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 7, 11);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 8, 11);
+    }
+    $tile = %love_puzzle_2_c5;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 9, 12);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 10, 12);
+    }
+    $tile = %love_puzzle_2_d1;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 11, 13);
+    }
+    $tile = %love_puzzle_2_d4;
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 12, 16);
+    }
+    $tile = %love_puzzle_2_e2;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 14, 17);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 15, 17);
+    }
+    $tile = %love_puzzle_2_e3;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 15, 18);
+    }
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 16, 18);
+    }
+    $tile = %love_puzzle_2_f1;
+    if ($tile = 1 | $tile = 3) {
+        $two = ~lovestory_wire($two, 17, 19);
+    }
+    $tile = %love_puzzle_2_g1;
+    if ($tile = 2 | $tile = 3) {
+        $two = ~lovestory_wire($two, 19, 20);
+    }
+}
+// The dead squares' black nodes are bits 21 to 30 of the second varc.
+def_int $bit = 21;
+while ($bit <= 30) {
+    $two = setbit($two, $bit);
+    $bit = add($bit, 1);
+}
+%love_puzzle_nodes_1 = $one;
+%love_puzzle_nodes_2 = $two;

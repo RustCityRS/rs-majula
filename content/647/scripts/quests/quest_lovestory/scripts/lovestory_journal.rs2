@@ -58,5 +58,40 @@ if (%love < ^lovestory_challenged) {
 }
 
 $text = append($text, "@str@Zenevivia has revealed that she despises adventurers, such as me. I must find out what she wants.|");
-$text = append($text, "@dbl@She wants to fight me and the Wise Old Man together, and she expects to kill us both.");
+if (%love < ^lovestory_womagreed) {
+    $text = append($text, "@dbl@She wants to fight me and the Wise Old Man together, and she expects to kill us both.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@She wants to fight me and the Wise Old Man together, and she expects to kill us both.|");
+def_string $together = "I've got to join forces with the Wise Old Man of Draynor Village. It turns out that he and Zenevivia used to be romantically involved. Apparently he was only interested in questing, and she was only interested in fighting things, so they broke up acrimoniously.|";
+$text = append($text, "@dbl@");
+$text = append($text, $together);
+$text = append($text, "@dbl@The Wise Old Man and I must find Zenevivia, then defeat her. Hopefully he'll have an idea about how to proceed|");
+
+if (%love < ^lovestory_portal) {
+    $text = append($text, "@dbl@The Wise Old Man thinks that Zenevivia will be in his house, which used to be accessed via the portal in Rimmington. I must collect him frou outside his house in Draynor Village and accompany him to Rimmington.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@The Wise Old Man thinks that Zenevivia will be in his house, which used to be accessed via the portal in Rimmington. I must collect him frou outside his house in Draynor Village and accompany him to Rimmington.|");
+
+if (%love < ^lovestory_tablets) {
+    $text = append($text, "@dbl@The Wise Old Man is trying to find a way into his old house via the Rimmington portal. I must see if he has any success.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@The Wise Old Man is trying to find a way into his old house via the Rimmington portal. I must see if he has any success.|");
+
+if (%love < ^lovestory_modified) {
+    $text = append($text, "@dbl@The Wise Old Man told me to get a chisel and meet him in the house of Anja & Hengel in Rimmington. He gave me 100 teleportation tablets. I must see what he wants me to do with them.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@The Wise Old Man told me to get a chisel and meet him in the house of Anja & Hengel in Rimmington. He gave me 100 teleportation tablets. I must see what he wants me to do with them.|");
+$text = append($text, "@dbl@He showed me how to chip a teleportation tablet with a chisel to access the spell inside. I've managed to modify the spell so that it can take us to the Wise Old Man's house.");
 ~quest_journal("Love Story", $text);
