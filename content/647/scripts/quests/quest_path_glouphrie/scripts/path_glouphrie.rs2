@@ -60,6 +60,7 @@ return(^true);
 ~chatnpc("<p,neutral>Oh, I suppose so. Gnomes don't tend to dwell on the past. It will be around here somewhere, just ask around.");
 ~chatplayer("<p,quiz>So I need to find a local gnome who might keep old artefacts of an elven nature. Let me think.");
 %pog_main = ^pog_started;
+%pog_watcher_multivar = 1;
 ~send_quest_progress(^questlist_pog, %pog_main, ^pog_complete);
 
 [proc,pog_bolren_search]

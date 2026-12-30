@@ -1,0 +1,81 @@
+// The Path of Glouphrie: Yewnock's anti-illusion device (interfaces 613 and 602). Wiki walkthrough,
+// mirror revid 557387: the left pane's two tokens are answered with one, the right pane's one token
+// with two. STAND-IN: the "Select" option on the player's tokens.
+
+[oploc1,pog_gnome_machine_02]
+if (%pog_main ! ^pog_golrie_told) {
+    mes("Nothing interesting happens.");
+    return;
+}
+~pog_targets;
+def_obj $a;
+def_obj $b;
+$a, $b = ~pog_token_pair(%pog_coin_target_1);
+%pog_coin_target1_1_obj = $a;
+%pog_coin_target1_2_obj = $b;
+%pog_coin_target2_obj = ~pog_token_single(%pog_coin_target_2);
+%pog_coin_display1_obj = null;
+%pog_coin_display2_1_obj = null;
+%pog_coin_display2_2_obj = null;
+%eyeglo_coin_selected = null;
+if_openmain_side(pog_coin_machine, pog_coin_side);
+runclientscript("interface_inv_init_big(pog_coin_side:inv_layer, inv, 4, 7, 0, null, \"Select\", \"\", \"\", \"\", \"\", \"\", \"\", \"\", \"\")");
+if_setevents(pog_coin_side:inv_layer, 0, 27, ~inv_ops(^if_op1, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op, ^no_op), 0, 0, ^false, ^false);
+
+[if_button1,pog_coin_side:inv_layer]
+def_obj $obj = inv_getobj(inv, last_slot);
+if ($obj ! null) {
+    if (~pog_token_value($obj) > 0) {
+        %eyeglo_coin_selected = $obj;
+    }
+}
+
+[if_button1,pog_coin_machine:pog_coin_set_01]
+%pog_coin_display1_obj = %eyeglo_coin_selected;
+
+[if_button1,pog_coin_machine:pog_coin_set_02]
+if (%pog_coin_display2_1_obj = null) {
+    %pog_coin_display2_1_obj = %eyeglo_coin_selected;
+} else {
+    %pog_coin_display2_2_obj = %eyeglo_coin_selected;
+}
+
+[if_button1,pog_coin_machine:pog_operate_cancel]
+if_close;
+
+[if_button1,pog_coin_machine:pog_gnome_machine_unloacked_close]
+if_close;
+
+[if_button1,pog_coin_machine:pog_correct]
+if (%pog_main ! ^pog_golrie_told) {
+    return;
+}
+def_obj $one = %pog_coin_display1_obj;
+def_obj $two = %pog_coin_display2_1_obj;
+def_obj $three = %pog_coin_display2_2_obj;
+if ($one = null | $two = null | $three = null) {
+    return;
+}
+if (~pog_token_value($one) ! %pog_coin_target_1 | calc(~pog_token_value($two) + ~pog_token_value($three)) ! %pog_coin_target_2) {
+    return;
+}
+// Each pane takes its own token; the same token twice needs two held.
+if (inv_total(inv, $one) < 1) {
+    return;
+}
+inv_del(inv, $one, 1);
+if (inv_total(inv, $two) < 1) {
+    inv_add(inv, $one, 1);
+    return;
+}
+inv_del(inv, $two, 1);
+if (inv_total(inv, $three) < 1) {
+    inv_add(inv, $one, 1);
+    inv_add(inv, $two, 1);
+    return;
+}
+inv_del(inv, $three, 1);
+%pog_main = ^pog_device_fixed;
+%pog_watcher_multivar = 2;
+if_close;
+~chatnpc_specific("King Bolren", king_bolren, "<p,neutral>Oh dear, it seems <displayname> was right...");

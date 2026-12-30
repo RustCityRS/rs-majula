@@ -1,0 +1,82 @@
+// The Path of Glouphrie: the crystal tokens Yewnock's machine takes. A token is worth its colour
+// (red 1 to violet 7) times its sides (circle 1, triangle 3, square 4, pentagon 5): wiki walkthrough,
+// mirror revid 557387. STAND-IN: how 2011 chose the machine's totals is not known; the six puzzles
+// below are this port's own.
+
+[proc,pog_token_value](obj $obj)(int)
+switch_obj ($obj) {
+    case eyeglo_red_circle : return(1);
+    case eyeglo_red_triangle : return(3);
+    case eyeglo_red_square : return(4);
+    case eyeglo_red_pentagon : return(5);
+    case eyeglo_orange_circle : return(2);
+    case eyeglo_orange_triangle : return(6);
+    case eyeglo_orange_square : return(8);
+    case eyeglo_orange_pentagon : return(10);
+    case eyeglo_yellow_circle : return(3);
+    case eyeglo_yellow_triangle : return(9);
+    case eyeglo_yellow_square : return(12);
+    case eyeglo_yellow_pentagon : return(15);
+    case eyeglo_green_circle : return(4);
+    case eyeglo_green_triangle : return(12);
+    case eyeglo_green_square : return(16);
+    case eyeglo_green_pentagon : return(20);
+    case eyeglo_blue_circle : return(5);
+    case eyeglo_blue_triangle : return(15);
+    case eyeglo_blue_square : return(20);
+    case eyeglo_blue_pentagon : return(25);
+    case eyeglo_indigo_circle : return(6);
+    case eyeglo_indigo_triangle : return(18);
+    case eyeglo_indigo_square : return(24);
+    case eyeglo_indigo_pentagon : return(30);
+    case eyeglo_violet_circle : return(7);
+    case eyeglo_violet_triangle : return(21);
+    case eyeglo_violet_square : return(28);
+    case eyeglo_violet_pentagon : return(35);
+    case default : return(0);
+}
+
+// The one token of a puzzle's total.
+[proc,pog_token_single](int $total)(obj)
+switch_int ($total) {
+    case 8 : return(eyeglo_orange_square);
+    case 10 : return(eyeglo_orange_pentagon);
+    case 12 : return(eyeglo_yellow_square);
+    case 15 : return(eyeglo_yellow_pentagon);
+    case 18 : return(eyeglo_indigo_triangle);
+    case default : return(eyeglo_green_pentagon);
+}
+
+// The two tokens of a puzzle's total.
+[proc,pog_token_pair](int $total)(obj, obj)
+switch_int ($total) {
+    case 8 : return(eyeglo_red_triangle, eyeglo_red_pentagon);
+    case 10 : return(eyeglo_red_square, eyeglo_orange_triangle);
+    case 12 : return(eyeglo_red_pentagon, eyeglo_violet_circle);
+    case 15 : return(eyeglo_orange_triangle, eyeglo_yellow_triangle);
+    case 18 : return(eyeglo_green_triangle, eyeglo_orange_triangle);
+    case default : return(eyeglo_yellow_pentagon, eyeglo_red_pentagon);
+}
+
+[proc,pog_puzzle_total](int $n)(int)
+switch_int ($n) {
+    case 0 : return(8);
+    case 1 : return(10);
+    case 2 : return(12);
+    case 3 : return(15);
+    case 4 : return(18);
+    case default : return(20);
+}
+
+// Picks the player's two totals once. They differ, and never 15 with 20 (those share a token).
+[proc,pog_targets]
+if (%pog_coin_target_1 ! 0 & %pog_coin_target_2 ! 0) {
+    return;
+}
+def_int $first = random(6);
+def_int $second = random(6);
+while ($second = $first | ($first = 3 & $second = 5)) {
+    $second = random(6);
+}
+%pog_coin_target_1 = ~pog_puzzle_total($first);
+%pog_coin_target_2 = ~pog_puzzle_total($second);
