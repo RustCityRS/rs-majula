@@ -8,10 +8,16 @@
 //! `npc_combat_stats_647.known.tsv` with a reason, and a listed npc that has them fails too, so the
 //! list only shrinks.
 //!
-//! # The rule behind the values marked STAND-IN in `all.npc`
+//! # Where the values in `all.npc` come from
 //!
-//! The 2011 wiki gives a monster's combat level, life points, max hit, speed and aggression, not
-//! its levels. These follow from what it does give:
+//! Lost City's configs (`content/291`, else `content/289`) hold real attack, strength and defence
+//! levels, bonuses, damage types and poison. A monster they have under its name at its combat level
+//! has theirs, with the 2011 wiki's max hit, speed and aggression where it gives them. The
+//! Cockatrice (37) is left out: its row there is the Bloodveld's (76).
+//!
+//! For the others the 2011 wiki gives combat level, life points, max hit, speed and aggression, not
+//! the levels. Those are marked STAND-IN and follow this rule:
+//!
 //! - **Levels.** Attack, strength and defence are the same number, the one for which the combat
 //!   level formula, rounded down, gives the npc's combat level:
 //!   `(defence + life points / 10) / 4 + 0.325 * (attack + strength)`. A monster the wiki has
@@ -26,7 +32,7 @@
 //!   a player of more than twice its level alone, as on the wiki's Aggressiveness (revid 518180).
 //!   What that page has attacking any player has `aggressive_melee`. `huntrange` is the npc's size,
 //!   at most 4, as on most npcs that had the mode before.
-//! - Defence bonuses have no source and stay 0.
+//! - Defence bonuses have no source for these and stay 0.
 //!
 //! ```text
 //! cargo test -p rs-pack --test npc_combat_stats_647
