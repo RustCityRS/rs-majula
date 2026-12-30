@@ -1,0 +1,78 @@
+// Mabel. Lines: the 2011-02-13 recording (YouTube DngGXNyIAvs) and the
+// RuneScape wiki transcript. npc love_mabel_multi shows her or her hiding place.
+
+[opnpc1,love_mabel_multi]
+if (%love >= ^lovestory_ring_taken) {
+    return;
+}
+if (%love >= ^lovestory_started) {
+    @lovestory_mabel_ring(false, false);
+}
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>Oh dear, oh dear, oh dear. It's lost! I'll never see it again!");
+def_int $choice = ~p_choice3("Can you tell me what's wrong?", 1, "Stop crying and pull yourself together!", 2, "I'm lost. Can you help me?", 3);
+if ($choice = 2) {
+    ~chatplayer("<p,angry>Stop crying and pull yourself together!");
+    return;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,confused>I'm lost. Can you help me?");
+    return;
+}
+~chatplayer("<p,neutral>Can you tell me what's wrong? Maybe I could help you.");
+~chatnpc_specific("Mabel", love_mabel, "<p,happy>Oh, could you? Thank you! It feels like I've been waiting an age for an adventurer like you to come along.");
+if (~quest_intro(struct_507) = false) {
+    return;
+}
+// The requirements of the cache's quest struct 507.
+if (%swansong < 200 | %chickenquest < 20 | stat_base(magic) < 77) {
+    return;
+}
+if (stat_base(construction) < 68 | stat_base(smithing) < 68 | stat_base(crafting) < 67) {
+    return;
+}
+%love = ^lovestory_started;
+@lovestory_mabel_ring(false, false);
+
+[label,lovestory_mabel_ring](boolean $asked_self, boolean $asked_reward)
+if ($asked_self = false & $asked_reward = false) {
+    ~chatnpc_specific("Mabel", love_mabel, "<p,sad>It's my ring, my precious ring. I left it upstairs in this barn, and now I can't get it back. Please get it for me.");
+}
+@lovestory_mabel_questions($asked_self, $asked_reward);
+
+[label,lovestory_mabel_questions](boolean $asked_self, boolean $asked_reward)
+def_int $choice;
+if ($asked_self = false & $asked_reward = false) {
+    $choice = ~p_choice3("Can't you get it yourself?", 1, "What's in it for me?", 2, "Okay, off I go.", 3);
+} else if ($asked_self = false) {
+    $choice = ~p_choice2("Can't you get it yourself?", 1, "Okay, off I go.", 3);
+} else if ($asked_reward = false) {
+    $choice = ~p_choice2("What's in it for me?", 2, "Okay, off I go.", 3);
+} else {
+    $choice = 3;
+}
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Can't you get it yourself? It doesn't sound very difficult.");
+    ~chatnpc_specific("Mabel", love_mabel, "<p,sad>G-g-get it myself? Adventurer, can't you see I'm distraught? I lost my precious ring, and I need your help to get it back! Please help me.");
+    ~chatplayer("<p,neutral>Have you even tried to get it yourself?");
+    ~chatnpc_specific("Mabel", love_mabel, "<p,sad>No, I'm too distraught. Please help me!");
+    @lovestory_mabel_questions(true, $asked_reward);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>What's in it for me?");
+    ~chatnpc_specific("Mabel", love_mabel, "<p,sad>Oh, I promise you'll be rewarded. Just please get my ring back for me.");
+    @lovestory_mabel_questions($asked_self, true);
+}
+~chatplayer("<p,neutral>Okay, off I go.");
+
+// Mabel, hiding in the sack while Zenevivia is about.
+[oploc1,love_sack]
+p_arrivedelay;
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>P-p-please leave me alone.");
+~chatplayer("<p,neutral>She's gone away, you can come out.");
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>I b-bet she's still angry though. I'm staying in here.");
+~chatplayer("<p,neutral>I fetched your ring from the barn.");
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>What? N-n-not coming out, too scared.");
+~chatplayer("<p,angry>Stop being silly! Everyone knows you're in there.");
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>Waaaa!");
+~chatplayer("<p,neutral>You'll be perfectly safe, come on out.");
+~chatnpc_specific("Mabel", love_mabel, "<p,sad>No! I'm staying here until you've sorted out that scary old woman.");

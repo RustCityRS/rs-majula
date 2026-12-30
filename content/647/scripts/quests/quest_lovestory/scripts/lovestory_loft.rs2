@@ -1,0 +1,126 @@
+// The hayloft of the barn (map square 49_51). While the ring is up there the
+// ladder leads to the player's own copy of it, with twelve hay bales in the way.
+// The bales' tiles and pushes: the 2010-07-05 recording (YouTube V3yR3P87WVw)
+// and the wiki walkthrough of 2011-05-30. Squares below are 49_51's local x, z.
+
+[oploc1,ladder_52833]
+p_arrivedelay;
+if (%love >= ^lovestory_started & %love < ^lovestory_twig_asked & inv_total(inv, love_ring) = 0 & inv_total(bank, love_ring) = 0) {
+    anim(human_reachforladder, 0);
+    p_delay(0);
+    @lovestory_loft_enter;
+}
+~climb_ladder(1_49_51_5_41, true);
+
+// The copy is 3 x 4 zones from local -8, 24, so a tile's place in it is
+// local x + 8, z - 24.
+[label,lovestory_loft_enter]
+def_coord $origin = region_create(4, 3, 4);
+def_int $level = 0;
+def_int $zx = 0;
+def_int $zz = 0;
+while ($level < 4) {
+    $zx = 0;
+    while ($zx < 3) {
+        $zz = 0;
+        while ($zz < 4) {
+            region_set($level, $zx, $zz, movecoord(0_49_51_0_0, calc($zx * 8 - 8), $level, calc($zz * 8 + 24)), 0);
+            $zz = calc($zz + 1);
+        }
+        $zx = calc($zx + 1);
+    }
+    $level = calc($level + 1);
+}
+region_setexitcoord(0_49_51_5_41);
+%love_pushed = 0;
+~lovestory_bale(4, 42);
+~lovestory_bale(2, 41);
+~lovestory_bale(3, 41);
+~lovestory_bale(2, 40);
+~lovestory_bale(3, 40);
+~lovestory_bale(5, 40);
+~lovestory_bale(4, 39);
+~lovestory_bale(5, 39);
+~lovestory_bale(4, 38);
+~lovestory_bale(5, 38);
+~lovestory_bale(3, 37);
+~lovestory_bale(4, 36);
+obj_add(~lovestory_loft_coord(2, 35), love_ring, 1, 30000);
+p_telejump(~lovestory_loft_coord(5, 41));
+
+[proc,lovestory_loft_coord](int $x, int $z)(coord)
+return(region_getcoord(1, calc($x + 8), calc($z - 24)));
+
+[proc,lovestory_bale](int $x, int $z)
+npc_add(~lovestory_loft_coord($x, $z), hay_bale, 30000);
+
+[oploc1,ladder_52834]
+if (region_findbycoord(coord) = false) {
+    @loc_tele_2011_op(1);
+}
+p_arrivedelay;
+anim(human_pickupfloor, 0);
+p_delay(0);
+p_telejump(0_49_51_5_41);
+
+// Pushing a bale slides it, and one behind it, a tile away from the player,
+// who follows.
+[opnpc1,hay_bale]
+if (region_findbycoord(coord) = false) {
+    return;
+}
+def_coord $bale = npc_coord;
+def_int $dx = calc(coordx($bale) - coordx(coord));
+def_int $dz = calc(coordz($bale) - coordz(coord));
+if ($dx ! 0 & $dz ! 0) {
+    return;
+}
+def_int $count = 1;
+while ($count < 3 & npc_find(movecoord($bale, calc($dx * $count), 0, calc($dz * $count)), hay_bale, 0, ^vis_off) = true) {
+    $count = calc($count + 1);
+}
+if ($count > 2) {
+    mes("You can't slide more than two hay bales at once.");
+    return;
+}
+// Where the far bale lands must be open floor: local x 2..5, z 35..42, but
+// for the ladder (4, 41) and the crate the ring is on (2, 35).
+def_coord $dest = movecoord($bale, calc($dx * $count), 0, calc($dz * $count));
+def_coord $origin = region_getcoord(0, 0, 0);
+def_int $x = calc(coordx($dest) - coordx($origin) - 8);
+def_int $z = calc(coordz($dest) - coordz($origin) + 24);
+if ($x < 2 | $x > 5 | $z < 35 | $z > 42) {
+    return;
+}
+if ($dest = ~lovestory_loft_coord(4, 41) | $dest = ~lovestory_loft_coord(2, 35)) {
+    return;
+}
+while ($count > 0) {
+    $count = calc($count - 1);
+    if (npc_find(movecoord($bale, calc($dx * $count), 0, calc($dz * $count)), hay_bale, 0, ^vis_off) = true) {
+        npc_tele(movecoord($bale, calc($dx * $count + $dx), 0, calc($dz * $count + $dz)));
+    }
+}
+p_teleport($bale);
+if (%love_pushed = 0) {
+    %love_pushed = 1;
+    ~chatplayer("<p,neutral>Mmph! I reckon I can push two of these, if I try, but I won't be able to shove three at once.");
+}
+
+[opobj3,love_ring]
+if (~pickup_obj_check_for_space(obj_type, obj_count) = false) {
+    return;
+}
+anim(null, 0);
+if (distance(coord, obj_coord) > 0) {
+    p_delay(0);
+    anim(human_pickuptable, 0);
+}
+if (~pickup_obj_take = false) {
+    return;
+}
+sound_synth(pick2, 1, 0);
+if (%love = ^lovestory_started) {
+    %love = ^lovestory_ring_taken;
+    ~mesbox("As you take the ring, you hear some explosions from outside the barn.");
+}

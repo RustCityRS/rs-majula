@@ -38,6 +38,16 @@ mes("You search the hay bale...");
 [label,search_haybale]()
 anim(human_pickupfloor, 0);
 p_delay(2);
+// Love Story's twig is in the hay of Mabel's barn.
+if ((%love = ^lovestory_twig_asked | %love_anothertwig = 1) & inv_total(inv, love_stick) = 0 & inzone(0_49_51_0_32, 0_49_51_13_47, coord) = true) {
+    if (inv_freespace(inv) = 0) {
+        mes("You don't have enough inventory space to hold that item.");
+        return;
+    }
+    inv_add(inv, love_stick, 1);
+    ~objbox(love_stick, "You find a twig without much difficulty and take it.", 250, 0, 0);
+    return;
+}
 def_int $rand = random(100);
 if ($rand < 2) {
     queue(damage_player, 0, 10); // 289's 1 hitpoint; 2011 counts life points, ten to a hitpoint

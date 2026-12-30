@@ -270,6 +270,9 @@ if (%upass = ^upass_complete) {
 if (%zombiequeen >= ^zombiequeen_complete) {
     $questpoints = add($questpoints, ^zombiequeen_questpoints); 
 }
+if (%love >= ^lovestory_complete) {
+    $questpoints = add($questpoints, ^lovestory_questpoints);
+}
 if (%crestquest = ^crest_complete) {
     $questpoints = add($questpoints, ^crest_questpoints); 
 }

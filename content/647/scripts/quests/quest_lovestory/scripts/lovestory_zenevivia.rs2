@@ -1,0 +1,232 @@
+// Zenevivia in the barn, up to her challenge. Lines: the 2011-02-13 recording
+// (YouTube DngGXNyIAvs) and the RuneScape wiki transcript.
+
+[opnpc1,love_zenevivia_barn_multi]
+if (%love >= ^lovestory_challenged) {
+    return;
+}
+if (%love >= ^lovestory_despised) {
+    @lovestory_zen_challenge;
+}
+if (%love >= ^lovestory_twig_given) {
+    if (%love_anothertwig = 1) {
+        @lovestory_zen_twig;
+    }
+    @lovestory_zen_reward;
+}
+if (%love >= ^lovestory_twig_asked) {
+    @lovestory_zen_twig;
+}
+if (%love >= ^lovestory_ring_lost) {
+    @lovestory_zen_mabel;
+}
+if (%love < ^lovestory_ring_taken | inv_total(inv, love_ring) = 0) {
+    return;
+}
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,happy>So, <displayname>, the great adventurer, returns with the lost ring of Mabel, the damsel in distress, and the world is once again saved. All hail <displayname>!");
+inv_del(inv, love_ring, 1);
+%love = ^lovestory_ring_lost;
+~mesbox("Zenevivia takes Mabel's ring");
+~chatplayer("<p,confused>Uh..you just took Mabel's ring off me.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Well?");
+~chatplayer("<p,neutral>Who are you?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>I'm Zenevivia.");
+~chatplayer("<p,neutral>Is that all you have to say about yourself?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Yes.");
+@lovestory_zen_mabel;
+
+[proc,lovestory_zen_know_me]
+~chatplayer("<p,confused>You seem to know me.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Aren't you <displayname>, the saviour of the Piscatoris Fishing Colony? Aren't you <displayname>, who grew a beautiful garden for an arrogant queen? Aren't you <displayname>, who traipsed across Runescape, doing favours for dozens of people on behalf of a shopkeeper who just wanted some special wood? I'm sure plenty people know you, <displayname>.");
+
+[label,lovestory_zen_mabel]
+def_int $choice = ~p_choice3("What's happened to Mabel?", 1, "You seem to know me.", 2, "I'll come back later.", 3);
+if ($choice = 2) {
+    ~lovestory_zen_know_me;
+    @lovestory_zen_mabel;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>I'll come back later.");
+    return;
+}
+~chatplayer("<p,neutral>What's happened to Mabel?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Her cry was annoying me, so I whipped up a bit of magic to scare her into shutting up. It worked; she's now hiding in that sack, and she's too afraid to come out.");
+~mesbox("Zenevivia draws your attention to a large sack on the ground.");
+@lovestory_zen_ring;
+
+[label,lovestory_zen_ring]
+def_int $choice = ~p_choice5("Did you attack Mabel?", 1, "Are you going to give Mabel her ring?", 2, "Who are you?", 3, "You seem to know me.", 4, "I'll come back later.", 5);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>Did you attack Mabel?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>If I'd attacked her, there wouldn't be enough Mabel left to fill the sack. She's fine.");
+    @lovestory_zen_ring;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Who are you?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>I'm Zenevivia.");
+    @lovestory_zen_ring;
+}
+if ($choice = 4) {
+    ~lovestory_zen_know_me;
+    @lovestory_zen_ring;
+}
+if ($choice = 5) {
+    ~chatplayer("<p,neutral>I'll come back later.");
+    return;
+}
+~chatplayer("<p,neutral>Are you going to give Mabel her ring?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>You really care about that silly girl's ring, don't you?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Well, perhaps you'll do a favour for me. Just one small favour. I know you do favours for people.");
+@lovestory_zen_favour;
+
+[label,lovestory_zen_favour]
+def_int $choice = ~p_choice4("What do you want me to do?", 1, "Who are you?", 2, "You seem to know me.", 3, "I'll come back later.", 4);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Who are you?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>I'm Zenevivia.");
+    @lovestory_zen_favour;
+}
+if ($choice = 3) {
+    ~lovestory_zen_know_me;
+    @lovestory_zen_favour;
+}
+if ($choice = 4) {
+    ~chatplayer("<p,neutral>I'll come back later.");
+    return;
+}
+~chatplayer("<p,neutral>What do you want me to do?");
+%love = ^lovestory_twig_asked;
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Inside one of these hay bales is a twig. Bring it to me. Help me, <displayname>, you're my only hope.");
+@lovestory_zen_twig_questions;
+
+[label,lovestory_zen_twig_questions]
+def_int $choice = ~p_choice4("Why do you want a twig?", 1, "Can't you get your own twig?", 2, "Okay, off I go.", 3, "This is silly.", 4);
+if ($choice = 1) {
+    ~chatplayer("<p,confused>Why do you want a twig?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Perhaps I'm preparing a mysterious ritual that requires strange items that can only be obtained by adventurers...");
+    ~chatplayer("<p,happy>That sounds exciting.");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>...or maybe I'm not. Are you going to get me the twig now?");
+    @lovestory_zen_twig_questions;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Can't you get your own twig?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Couldn't Mabel have got her own ring? Go on, get me a twig.");
+    @lovestory_zen_twig_questions;
+}
+if ($choice = 4) {
+    ~chatplayer("<p,neutral>This is silly.");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>You've done stranger favours before, like that time you agreed to help a gangster dwarf become a druid.");
+    @lovestory_zen_twig_questions;
+}
+~chatplayer("<p,neutral>Okay, off I go.");
+
+[label,lovestory_zen_twig]
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Have you managed to get me a twig from the hay yet?");
+if (inv_total(inv, love_stick) = 0) {
+    ~chatplayer("<p,neutral>Not yet.");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Wow, some adventurer you are. Go search the hay.");
+    return;
+}
+~chatplayer("<p,happy>Yes, I have it here.");
+inv_del(inv, love_stick, 1);
+%love_anothertwig = 0;
+%love = ^lovestory_twig_given;
+~mesbox("Zenevivia takes the twig");
+
+[label,lovestory_zen_reward]
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>What?");
+~chatplayer("<p,neutral>I got the twig you wanted.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>And?");
+~chatplayer("<p,confused>Well, aren't you supposed to do something?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>What had you in mind?");
+@lovestory_zen_reward_questions;
+
+[label,lovestory_zen_reward_questions]
+def_int $choice = ~p_choice4("Do you need me to get something else?", 1, "Will you return Mabel's ring and leave now?", 2, "Are you going to reward me?", 3, "I'll come back later.", 4);
+if ($choice = 1) {
+    @lovestory_zen_another_twig;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Will you return Mabel's ring and leave now?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Why would you care what I do?");
+    ~chatplayer("<p,angry>You're upsetting Mabel. Go on, return her ring and leave her alone.");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,angry>Oh, stop flapping. I haven't touched her; I said I'd cast Bones to Peaches on her skull if she didn't stop crying, and she screamed and dived into the sack. I might have cast a few explosion spells too, but that was just for effect.");
+    @lovestory_zen_mean(false);
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Are you going to reward me?");
+    @lovestory_zen_rant;
+}
+~chatplayer("<p,neutral>I'll come back later.");
+
+[label,lovestory_zen_another_twig]
+~chatplayer("<p,neutral>Do you need me to get something else?");
+%love_anothertwig = 1;
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Something else? Okay, I'd like another twig, please.");
+@lovestory_zen_twig_questions;
+
+[label,lovestory_zen_mean](boolean $told)
+def_int $choice;
+if ($told = false) {
+    $choice = ~p_choice4("You're upsetting Mabel.", 1, "I'm trying to complete this quest...", 2, "Do you need me to get something else?", 3, "I'll come back later.", 4);
+} else {
+    $choice = ~p_choice4("You're being really mean!", 1, "I'm trying to complete this quest...", 2, "Do you need me to get something else?", 3, "I'll come back later.", 4);
+}
+if ($choice = 1) {
+    if ($told = false) {
+        ~chatplayer("<p,angry>You're upsetting Mabel.");
+    } else {
+        ~chatplayer("<p,angry>You're being really mean!");
+    }
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>You think I'm mean, so you yell at me. I think Mabel's an incompetent fool with no backbone, so I gave her a bit of a fright. So there. Now, what do you want to talk about next?");
+    @lovestory_zen_mean(true);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I'm trying to complete this quest, and you've stolen the ring I'm supposed to be fetching.");
+    @lovestory_zen_rant;
+}
+if ($choice = 3) {
+    @lovestory_zen_another_twig;
+}
+~chatplayer("<p,neutral>I'll come back later.");
+
+[label,lovestory_zen_rant]
+%love = ^lovestory_despised;
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,angry>Bah, you adventurers make me sick! If you really wanted to make the world a better place, you'd have kicked Mabel until she got her own stupid ring. But no, you have to encourage her incompetence by doing what she asks.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,angry>Of course, we all know what adventurers expect in return! Adventurers always expect rewards whenever they've done a favour for someone. Then they swan off into the sunset, feeling like a good boy/girl for helping the damsel in distress.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,angry>I've seen plenty of adventurers in my time, and they're all the same. You're as bad as Dionysius, that so-called Wise Old Man.");
+~chatplayer("<p,confused>The Wise Old Man of Draynor Village?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Yes, that old fool. I had been watching him. When he announced that he'd retired, having worked with you to save the Fishing Colony, I started watching you instead.");
+~chatplayer("<p,confused>You've been watching me?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Following the tales of your adventures, yes. When I saw you helping that idiotic Mabel, I couldn't stand it anymore, so I decided the time had come to intervene.");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>You and Dissy - I mean Dionysius - are the two adventurers whom I most hate, so I've decided to challenge you both, to prove that I'm mightier than the world's two most famous adventurers.");
+~chatplayer("<p,confused>Challenge us?");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Yes. The two of you must find your way to me, and then we'll fight to the death.");
+@lovestory_zen_challenge;
+
+[label,lovestory_zen_challenge]
+def_int $choice = ~p_choice5("You're wrong about me.", 1, "Where will we find you?", 2, "Can I fight you alone?", 3, "What if I don't want to fight?", 4, "Alright, I accept. I'll make you regret this!", 5);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>You're wrong about me. You're a twisted cynic, and you don't know me.");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Bah! I'll consider changing my mind if you put up a good fight. But I'll kill you anyway.");
+    @lovestory_zen_challenge;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Where will we find you?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Oh, Dissy knows where I live. He won't have forgotten that. But you'll have to find a way in.");
+    @lovestory_zen_challenge;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Can I fight you alone?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,happy>No, bring Dionysius. Then I'll prove that I'm mightier than the world's two most famous adventurers. Hahaha!");
+    @lovestory_zen_challenge;
+}
+if ($choice = 4) {
+    ~chatplayer("<p,neutral>What if I don't want to fight?");
+    ~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>Then I'll kill you anyway.");
+    @lovestory_zen_challenge;
+}
+~chatplayer("<p,angry>Alright, I accept. I'll make you regret this!");
+~chatnpc_specific("Zenevivia", love_zenevivia_barn, "<p,neutral>I'll be ready for you!");
+%love = ^lovestory_challenged;
+mes("Zenevivia teleports away.");

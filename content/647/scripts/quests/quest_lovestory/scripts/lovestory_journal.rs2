@@ -1,0 +1,62 @@
+// The wiki's quest journal page (2025, so later than May 2011). No source
+// shows the journal before the quest is started.
+[label,questlist_lovestory]
+def_string $text;
+
+if (%love = ^lovestory_not_started) {
+    return;
+}
+
+if (%love < ^lovestory_ring_taken) {
+    $text = "@dbl@At a barn north-east of Draynor Village, I met a young woman called Mabel. She was crying because she'd lost her ring. I agreed to find it for her.|";
+    $text = append($text, "@dbl@I must search the barn to find Mabel's ring.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = "@str@At a barn north-east of Draynor Village, I met a young woman called Mabel. She was crying because she'd lost her ring. I agreed to find it for her.|";
+
+if (%love < ^lovestory_ring_lost) {
+    $text = append($text, "@dbl@I found Mabel's ring in the hayloft, behind a load of hay.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@I found Mabel's ring in the hayloft, behind a load of hay.|");
+
+if (%love < ^lovestory_twig_asked) {
+    $text = append($text, "@dbl@I must try to return Mabel's ring to her. However, a strange woman called Zenevivia has taken it. I must find out what she wants from me.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@I must try to return Mabel's ring to her. However, a strange woman called Zenevivia has taken it. I must find out what she wants from me.|");
+
+if (%love < ^lovestory_twig_given) {
+    $text = append($text, "@dbl@Zenevivia seems to have scared Mabel into hiding. She wants me to fetch her a twig from a haystack, so I must search the hay.");
+    if (inv_total(inv, love_stick) > 0) {
+        $text = append($text, "|@dbl@I found a twig that I can give to Zenevivia.");
+    }
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@Zenevivia seems to have scared Mabel into hiding. She wants me to fetch her a twig from a haystack, so I must search the hay.|");
+
+if (%love < ^lovestory_despised) {
+    $text = append($text, "@dbl@Zenevivia accepted the twig but did not return Mabel's ring to me. I must find out what she really wants.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@Zenevivia accepted the twig but did not return Mabel's ring to me. I must find out what she really wants.|");
+
+if (%love < ^lovestory_challenged) {
+    $text = append($text, "@dbl@Zenevivia has revealed that she despises adventurers, such as me. I must find out what she wants.");
+    ~quest_journal("Love Story", $text);
+    return;
+}
+
+$text = append($text, "@str@Zenevivia has revealed that she despises adventurers, such as me. I must find out what she wants.|");
+$text = append($text, "@dbl@She wants to fight me and the Wise Old Man together, and she expects to kill us both.");
+~quest_journal("Love Story", $text);
