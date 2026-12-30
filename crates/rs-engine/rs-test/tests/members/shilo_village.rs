@@ -165,6 +165,14 @@ fn varp(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
     player.vars.get(v.g2()).as_int()
 }
 
+fn varbit(engine: &Engine, client: &HarnessClient, name: &str) -> i32 {
+    let bit = engine.cache.varpbits.get_by_debugname(name).expect(name);
+    let player = engine.harness_player(client.pid).unwrap();
+    let v = player.vars.get(bit.basevar).as_int();
+    let mask = (1i64 << (bit.end_bit - bit.start_bit + 1)) - 1;
+    ((v >> bit.start_bit) as i64 & mask) as i32
+}
+
 fn at(engine: &Engine, client: &HarnessClient) -> (u16, u16) {
     let c = engine.harness_player(client.pid).unwrap().pathing.coord;
     (c.x(), c.z())
@@ -532,7 +540,7 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
         engine.harness_telejump(client.pid, 2916, 0, 3089);
         settle(engine, &mut client, 3);
         click_loc(engine, &mut client, 1, 2916, 3091, "zq_rash_door_bottom_right_multi");
-        until(engine, &mut client, "palms", &[], |e, c| varp(e, c, "rash_tomb_door_vis") == 1);
+        until(engine, &mut client, "palms", &[], |e, c| varbit(e, c, "rash_tomb_door_vis") == 1);
         click_loc(engine, &mut client, 3, 2916, 3091, "zq_rash_door_bottom_right_multi");
         until(engine, &mut client, "the bone lock", &[], |e, c| {
             varp(e, c, "zq_map_mechanisms") & (1 << 4) != 0
@@ -542,7 +550,7 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
         settle(engine, &mut client, 3);
         use_on_loc(engine, &mut client, "zqbonekey", 2916, 3091, "zq_rash_door_bottom_right_multi");
         until(engine, &mut client, "unlock", &[], |e, c| {
-            varp(e, c, "zombiequeen") == 10 && varp(e, c, "rash_tomb_door_vis") == 2
+            varp(e, c, "zombiequeen") == 10 && varbit(e, c, "rash_tomb_door_vis") == 2
         });
         settle(engine, &mut client, 8);
         click_loc(engine, &mut client, 3, 2916, 3091, "zq_rash_door_bottom_right_multi");
