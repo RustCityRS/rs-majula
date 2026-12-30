@@ -190,7 +190,9 @@ fn a_tool_leprechauns_stores_are_saved() {
 #[cfg(since_647)]
 #[test]
 fn quest_progress_varps_are_saved() {
-    const SAVED: [&str; 120] = [
+    const SAVED: [&str; 122] = [
+        "legendsquest",
+        "legends_bits",
         "fenk_quest",
         "fenk_flags",
         "ahoy_varbits_1",
