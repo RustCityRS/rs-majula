@@ -446,9 +446,17 @@ fn the_dig_site_plays_from_the_first_talk_to_the_reward() {
         assert_eq!(xp(&run, HERBLORE) - herblore, 20_000, "2,000 Herblore xp");
 
         // The curator takes the three certificates and offers something to eat or drink.
-        run.talk("curator", &[]);
-        run.talk("curator", &[]);
-        run.talk("curator", &["Something to eat please."]);
+        let certificates = ["level1certificate", "level2certificate", "level3certificate"];
+        let held = |run: &Run| certificates.map(|c| run.held(c));
+        assert_eq!(held(&run), [1, 1, 1], "the three certificates are still carried");
+        for (choices, left) in [
+            (&[][..], [0, 1, 1]),
+            (&[][..], [0, 0, 1]),
+            (&["Something to eat please."][..], [0, 0, 0]),
+        ] {
+            let t = run.talk("curator", choices);
+            assert_eq!(held(&run), left, "the curator takes one; {:?} {:?}", t.texts, t.messages);
+        }
         assert_eq!(run.held("chocolate_cake"), 1, "the curator's cake");
         let errors = run.engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
