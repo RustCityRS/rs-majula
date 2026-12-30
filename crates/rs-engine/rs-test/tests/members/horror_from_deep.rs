@@ -405,17 +405,11 @@ fn horror_from_the_deep_plays_from_start_to_reward() {
     runner::on_loaded_engine(|engine| {
         // TEMPORARY: where did it panic.
         static AT: std::sync::Mutex<String> = std::sync::Mutex::new(String::new());
-        std::panic::set_hook(Box::new(|info| {
-            let trace = std::backtrace::Backtrace::force_capture().to_string();
-            let ours: Vec<&str> = trace
-                .lines()
-                .filter(|l| l.contains("rs"))
-                .take(40)
-                .collect();
-            *AT.lock().unwrap() = format!("{info}\n{}", ours.join("\n"));
-        }));
+        std::panic::set_hook(Box::new(|info| *AT.lock().unwrap() = info.to_string()));
         if std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| play(engine))).is_err() {
-            panic!("{}", AT.lock().unwrap());
+            // The guard must drop first: the hook takes it again.
+            let at = AT.lock().unwrap().clone();
+            panic!("{at}");
         }
     });
 }
