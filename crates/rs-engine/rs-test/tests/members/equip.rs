@@ -281,30 +281,31 @@ fn worn_items_hide_the_body_under_them() {
 #[cfg(all(since_647, before_742))]
 #[test]
 fn the_lost_tool_leftovers_can_be_wielded_gap() {
-    server!(engine);
-    for name in [
-        "macro_pickaxehandle",
-        "macro_broken_rune_pickaxe",
-        "macro_hatchethandle",
-        "macro_broken_bronze_hatchet",
-        "macro_broken_dragon_hatchet",
-    ] {
-        let obj = id(engine, name);
-        engine.harness_reset();
-        let mut client = engine.harness_login_returning(name).expect("login");
-        engine.tick();
-        let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
-        let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
-        let player = engine.harness_player_mut(client.pid).unwrap();
-        player.invs.get_mut(&inv).expect("backpack").set(0, obj, 1);
+    runner::on_loaded_engine(|engine| {
+        for name in [
+            "macro_pickaxehandle",
+            "macro_broken_rune_pickaxe",
+            "macro_hatchethandle",
+            "macro_broken_bronze_hatchet",
+            "macro_broken_dragon_hatchet",
+        ] {
+            let obj = id(engine, name);
+            engine.harness_reset();
+            let mut client = engine.harness_login_returning(name).expect("login");
+            engine.tick();
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let worn = engine.cache.invs.get_by_debugname("worn").unwrap().id;
+            let player = engine.harness_player_mut(client.pid).unwrap();
+            player.invs.get_mut(&inv).expect("backpack").set(0, obj, 1);
 
-        client.if_button(1, BACKPACK, 0, obj);
-        engine.tick();
+            client.if_button(1, BACKPACK, 0, obj);
+            engine.tick();
 
-        let player = engine.harness_player(client.pid).unwrap();
-        assert!(
-            player.invs.get(&worn).is_some_and(|w| w.has_at(3, obj)),
-            "{name} is not in the weapon hand"
-        );
-    }
+            let player = engine.harness_player(client.pid).unwrap();
+            assert!(
+                player.invs.get(&worn).is_some_and(|w| w.has_at(3, obj)),
+                "{name} is not in the weapon hand"
+            );
+        }
+    });
 }
