@@ -6,9 +6,9 @@
 use crate::client_packet;
 
 use client_packet::ClientPacket;
-use rs_engine::harness::HarnessClient;
 use rs_engine::Engine;
 use rs_engine::counters::{self, COUNTERS};
+use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
@@ -190,7 +190,9 @@ fn the_quest_plays_from_radimus_to_the_reward() {
     runner::on_loaded_engine(|engine| {
         let errors_before = counters::get(&COUNTERS.script_errors);
         engine.harness_reset();
-        let mut client = engine.harness_login_returning("legends_one").expect("login");
+        let mut client = engine
+            .harness_login_returning("legends_one")
+            .expect("login");
         settle(engine, &mut client, 10);
         // The requirements' end states, and the levels the walk uses.
         for (quest, complete) in [
@@ -246,7 +248,11 @@ fn the_quest_plays_from_radimus_to_the_reward() {
         op_loc(engine, &mut client, 2, "legends_cupboardopen", 2726, 3365);
         boxes(engine, &mut client, &[]);
         settle(engine, &mut client, 4);
-        assert_eq!(held(engine, &client, "machette"), 1, "the cupboard gives a machete");
+        assert_eq!(
+            held(engine, &client, "machette"),
+            1,
+            "the cupboard gives a machete"
+        );
 
         // Cut into the Kharazi Jungle.
         give(engine, &client, 2, "rune_axe", 1);
@@ -286,7 +292,11 @@ fn the_quest_plays_from_radimus_to_the_reward() {
                 }
             }
         }
-        assert_eq!(held(engine, &client, "thkaramjamapcomp"), 1, "the map is complete");
+        assert_eq!(
+            held(engine, &client, "thkaramjamapcomp"),
+            1,
+            "the map is complete"
+        );
 
         // A forester trades the bullroarer for a copy.
         go(engine, &mut client, 2817, 2942);
@@ -324,7 +334,11 @@ fn the_quest_plays_from_radimus_to_the_reward() {
             settle(engine, &mut client, 10);
         }
         let stage = var(engine, &client, "legendsquest");
-        assert!(stage > asked + 2, "Gujuo asked for Ungadulu: {asked} -> {stage} at {:?}", at(engine, &client));
+        assert!(
+            stage > asked + 2,
+            "Gujuo asked for Ungadulu: {asked} -> {stage} at {:?}",
+            at(engine, &client)
+        );
 
         second_part(engine, &mut client);
         third_part(engine, &mut client);
@@ -337,10 +351,8 @@ fn the_quest_plays_from_radimus_to_the_reward() {
 /// Restores what a potion, food or a wait would: stats and life points.
 fn fit(engine: &mut Engine, client: &HarnessClient) {
     let player = engine.harness_player_mut(client.pid).unwrap();
-    for stat in 0..player.stats.levels.len() {
-        player.stats.levels[stat] = 99;
-        player.stats.base_levels[stat] = 99;
-    }
+    player.stats.levels.fill(99);
+    player.stats.base_levels.fill(99);
     life::set(player, 99 * life::SCALE);
 }
 
@@ -472,7 +484,10 @@ fn combine(
     target: &str,
     choices: &[&str],
 ) -> Conversation {
-    let (s1, o1) = (slot_of(engine, client, used) as u16, id(engine, "obj", used));
+    let (s1, o1) = (
+        slot_of(engine, client, used) as u16,
+        id(engine, "obj", used),
+    );
     let (s2, o2) = (
         slot_of(engine, client, target) as u16,
         id(engine, "obj", target),
@@ -566,7 +581,10 @@ fn gujuo(engine: &mut Engine, client: &mut HarnessClient, choices: &[&str], want
         }
         settle(engine, client, 10);
     }
-    panic!("Gujuo moves the quest to {wanted}: at {}", stage(engine, client));
+    panic!(
+        "Gujuo moves the quest to {wanted}: at {}",
+        stage(engine, client)
+    );
 }
 
 fn until(
@@ -600,7 +618,13 @@ fn enter_cave(engine: &mut Engine, client: &mut HarnessClient) {
         |e, c| at(e, c).1 > 9000,
         |e, c| {
             calm_here(e, c);
-            loc(e, c, 1, "lgshamancaverock1", &["Yes, I'll crawl through, I'm very athletic."]);
+            loc(
+                e,
+                c,
+                1,
+                "lgshamancaverock1",
+                &["Yes, I'll crawl through, I'm very athletic."],
+            );
         },
     );
 }
@@ -612,7 +636,11 @@ fn fill_from_pool(engine: &mut Engine, client: &mut HarnessClient) {
     use_loc(engine, client, "machette", "tall_reeds", &[]);
     assert_eq!(held(engine, client, "reed_hollow"), 1, "a reed is cut");
     use_loc(engine, client, "reed_hollow", "sacred_water", &[]);
-    assert_eq!(held(engine, client, "goldbowlbless_pure"), 1, "the bowl is filled");
+    assert_eq!(
+        held(engine, client, "goldbowlbless_pure"),
+        1,
+        "the bowl is filled"
+    );
 }
 
 /// Caverns and Ungadulu, to the germinated seeds and the dry pool.
@@ -635,7 +663,11 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
                 c,
                 2,
                 "lqfirewall_straight",
-                &["Who are you?", "How can I extinguish the flames?", "Where do I get pure water from?"],
+                &[
+                    "Who are you?",
+                    "How can I extinguish the flames?",
+                    "Where do I get pure water from?",
+                ],
             );
         },
     );
@@ -682,7 +714,10 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
                 c,
                 "goldbowl_empty",
                 "gujuo",
-                &["Yes, I'd like you to bless my gold bowl.", "Yes, I'd like to bless my gold bowl."],
+                &[
+                    "Yes, I'd like you to bless my gold bowl.",
+                    "Yes, I'd like to bless my gold bowl.",
+                ],
             );
         },
     );
@@ -704,7 +739,11 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
             loc_at(e, c, 2, "lglockpickgatebottoml", gate, &[]);
         },
     );
-    for boulder in ["mine_test_boulder1", "mine_test_boulder2", "mine_test_boulder3"] {
+    for boulder in [
+        "mine_test_boulder1",
+        "mine_test_boulder2",
+        "mine_test_boulder3",
+    ] {
         let spot = find(engine, client, boulder);
         for _ in 0..30 {
             if at(engine, client).1 < spot.1 {
@@ -712,7 +751,11 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
             }
             loc_at(engine, client, 1, boulder, spot, &[]);
         }
-        assert!(at(engine, client).1 < spot.1, "past {boulder}: {:?} {spot:?}", at(engine, client));
+        assert!(
+            at(engine, client).1 < spot.1,
+            "past {boulder}: {:?} {spot:?}",
+            at(engine, client)
+        );
     }
     let gate = find(engine, client, "lgstrengthtrialgatel");
     until(
@@ -721,7 +764,14 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
         "through the stiff gate",
         |e, c| at(e, c).1 < gate.1,
         |e, c| {
-            loc_at(e, c, 1, "lgstrengthtrialgatel", gate, &["Yes, I'm very strong, I'll force them open."]);
+            loc_at(
+                e,
+                c,
+                1,
+                "lgstrengthtrialgatel",
+                gate,
+                &["Yes, I'm very strong, I'll force them open."],
+            );
         },
     );
     let wall = find(engine, client, "crumbled_wall_low");
@@ -739,10 +789,24 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
         if held(engine, client, rune) == 0 {
             supply(engine, client, rune, if rune == "lawrune" { 2 } else { 1 });
         }
-        use_at(engine, client, rune, "lgancientwalldoor", door, &["Yes, I'll go through!"]);
+        use_at(
+            engine,
+            client,
+            rune,
+            "lgancientwalldoor",
+            door,
+            &["Yes, I'll go through!"],
+        );
     }
     if at(engine, client).1 >= door.1 {
-        loc_at(engine, client, 1, "lgancientwalldoor", door, &["Yes, I'll go through!"]);
+        loc_at(
+            engine,
+            client,
+            1,
+            "lgancientwalldoor",
+            door,
+            &["Yes, I'll go through!"],
+        );
     }
 
     // The seven gems on their rocks bring the book.
@@ -757,17 +821,32 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
     ] {
         supply(engine, client, gem, 1);
         use_at(engine, client, gem, "lg_gemplacerock", (x, z), &[]);
-        assert_eq!(held(engine, client, gem), 0, "{gem} is placed from {:?}", at(engine, client));
+        assert_eq!(
+            held(engine, client, gem),
+            0,
+            "{gem} is placed from {:?}",
+            at(engine, client)
+        );
     }
     settle(engine, client, 30);
     boxes(engine, client, &[]);
     let book = id(engine, "obj", "book_of_binding");
     act(engine, client, &[], |c| c.op_obj(3, 2765, 9297, book));
-    assert_eq!(held(engine, client, "book_of_binding"), 1, "the book is taken");
+    assert_eq!(
+        held(engine, client, "book_of_binding"),
+        1,
+        "the book is taken"
+    );
 
     // Back out, in again by the crevice, through the flames to Ungadulu.
     go(engine, client, 2773, 9341);
-    use_loc(engine, client, "goldbowlbless_pure", "lqfirewall_straight", &[]);
+    use_loc(
+        engine,
+        client,
+        "goldbowlbless_pure",
+        "lqfirewall_straight",
+        &[],
+    );
     use_npc(engine, client, "book_of_binding", "ungadulu_good", &[]);
     settle(engine, client, 10);
     boxes(engine, client, &[]);
@@ -781,9 +860,15 @@ fn second_part(engine: &mut Engine, client: &mut HarnessClient) {
         client,
         1,
         "ungadulu_good",
-        &["I need to collect some Yommi tree seeds for Gujuo.", "Ok, thanks..."],
+        &[
+            "I need to collect some Yommi tree seeds for Gujuo.",
+            "Ok, thanks...",
+        ],
     );
-    assert!(held(engine, client, "yommiseeds") >= 3, "seeds from Ungadulu");
+    assert!(
+        held(engine, client, "yommiseeds") >= 3,
+        "seeds from Ungadulu"
+    );
     combine(engine, client, "yommiseeds", "goldbowlbless_pure", &[]);
     assert_eq!(stage(engine, client), 13, "germinated");
 }
@@ -826,7 +911,12 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
     supply(engine, client, "ardrigal_sol", 1);
     supply(engine, client, "snake_weed", 1);
     combine(engine, client, "snake_weed", "ardrigal_sol", &[]);
-    held_op(engine, client, "bravery_pot", &["Yes, I'll bravely drink the bravery potion."]);
+    held_op(
+        engine,
+        client,
+        "bravery_pot",
+        &["Yes, I'll bravely drink the bravery potion."],
+    );
 
     // Past the book's room to the magic gate and the winch.
     enter_cave(engine, client);
@@ -840,7 +930,11 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
             loc_at(e, c, 2, "lglockpickgatebottoml", gate, &[]);
         },
     );
-    for boulder in ["mine_test_boulder1", "mine_test_boulder2", "mine_test_boulder3"] {
+    for boulder in [
+        "mine_test_boulder1",
+        "mine_test_boulder2",
+        "mine_test_boulder3",
+    ] {
         let spot = find(engine, client, boulder);
         for _ in 0..30 {
             if at(engine, client).1 < spot.1 {
@@ -856,7 +950,14 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
         "through the stiff gate again",
         |e, c| at(e, c).1 < gate.1,
         |e, c| {
-            loc_at(e, c, 1, "lgstrengthtrialgatel", gate, &["Yes, I'm very strong, I'll force them open."]);
+            loc_at(
+                e,
+                c,
+                1,
+                "lgstrengthtrialgatel",
+                gate,
+                &["Yes, I'm very strong, I'll force them open."],
+            );
         },
     );
     let wall = find(engine, client, "crumbled_wall_low");
@@ -870,7 +971,14 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
         },
     );
     let door = find(engine, client, "lgancientwalldoor");
-    loc_at(engine, client, 1, "lgancientwalldoor", door, &["Yes, I'll go through!"]);
+    loc_at(
+        engine,
+        client,
+        1,
+        "lgancientwalldoor",
+        door,
+        &["Yes, I'll go through!"],
+    );
 
     supply(engine, client, "stafforb", 1);
     supply(engine, client, "waterrune", 3000);
@@ -885,7 +993,14 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
         |e, c| at(e, c).1 >= 9318,
         |e, c| {
             act(e, c, &[], |h| {
-                h.op_loc_t(magic_gate.0, magic_gate.1, target, spell, u16::MAX, TypeId::NULL)
+                h.op_loc_t(
+                    magic_gate.0,
+                    magic_gate.1,
+                    target,
+                    spell,
+                    u16::MAX,
+                    TypeId::NULL,
+                )
             });
         },
     );
@@ -897,7 +1012,13 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
         "down the winch",
         |e, c| at(e, c).1 < 5000,
         |e, c| {
-            loc(e, c, 1, "lg_winchdown_rope", &["Yes, I'll shimmy down the rope into possible doom."]);
+            loc(
+                e,
+                c,
+                1,
+                "lg_winchdown_rope",
+                &["Yes, I'll shimmy down the rope into possible doom."],
+            );
         },
     );
     assert_eq!(stage(engine, client), 16, "in the lower dungeon");
@@ -919,12 +1040,26 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
     }
     let (x, z) = find(engine, client, "furnace_legendsquest");
     go(engine, client, x, z - 1);
-    for piece in ["heartcrystal_sectiona", "heartcrystal_sectionb", "heartcrystal_sectionc"] {
+    for piece in [
+        "heartcrystal_sectiona",
+        "heartcrystal_sectionb",
+        "heartcrystal_sectionc",
+    ] {
         use_loc(engine, client, piece, "furnace_legendsquest", &[]);
     }
-    assert_eq!(held(engine, client, "heartcrystal"), 1, "the heart is smelted");
+    assert_eq!(
+        held(engine, client, "heartcrystal"),
+        1,
+        "the heart is smelted"
+    );
     use_loc(engine, client, "heartcrystal", "dragons_eye_rock", &[]);
-    use_loc(engine, client, "heartcrystal_glow", "heart_recess_empty", &[]);
+    use_loc(
+        engine,
+        client,
+        "heartcrystal_glow",
+        "heart_recess_empty",
+        &[],
+    );
     assert_eq!(stage(engine, client), 18, "the heart is in the recess");
     loc(engine, client, 1, "legendsquest_force_barrier", &[]);
 
@@ -989,11 +1124,17 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
                 ("rune_axe", "yommitree_trimmed"),
             ] {
                 settle(e, c, 4);
-                if e.zones.find_loc(2778, 0, 2916, id(e, "loc", tree)).is_some() {
+                if e.zones
+                    .find_loc(2778, 0, 2916, id(e, "loc", tree))
+                    .is_some()
+                {
                     use_at(e, c, item, tree, (2778, 2916), &[]);
                 }
             }
-            if e.zones.find_loc(2778, 0, 2916, id(e, "loc", "yommitree_totem")).is_some() {
+            if e.zones
+                .find_loc(2778, 0, 2916, id(e, "loc", "yommitree_totem"))
+                .is_some()
+            {
                 loc_at(e, c, 1, "yommitree_totem", (2778, 2916), &[]);
             }
         },
@@ -1006,7 +1147,12 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
     use_loc(engine, client, "thtotempole", "lg_ord_totem_pole", &[]);
     settle(engine, client, 10);
     boxes(engine, client, &[]);
-    for hero in ["san_tojalon", "irvig_senay", "ranalph_devere", "nezikchened"] {
+    for hero in [
+        "san_tojalon",
+        "irvig_senay",
+        "ranalph_devere",
+        "nezikchened",
+    ] {
         if !npcs(engine, hero).is_empty() && stage(engine, client) < 35 {
             let (_, x, z) = nearest_npc(engine, client, hero);
             if at(engine, client).0.abs_diff(x) < 20 && at(engine, client).1.abs_diff(z) < 20 {
@@ -1020,22 +1166,42 @@ fn third_part(engine: &mut Engine, client: &mut HarnessClient) {
     use_loc(engine, client, "thtotempole", "lg_ord_totem_pole", &[]);
     settle(engine, client, 30);
     boxes(engine, client, &[]);
-    assert_eq!(held(engine, client, "thtotempolegift"), 1, "the gilded totem");
+    assert_eq!(
+        held(engine, client, "thtotempolegift"),
+        1,
+        "the gilded totem"
+    );
     assert_eq!(stage(engine, client), 45);
 
     // Radimus, outside and then in the Main Hall.
     go(engine, client, 2727, 3365);
-    use_npc(engine, client, "thtotempolegift", "radimus_erkle_multi_1", &[]);
+    use_npc(
+        engine,
+        client,
+        "thtotempolegift",
+        "radimus_erkle_multi_1",
+        &[],
+    );
     assert_eq!(stage(engine, client), 50, "returned to Radimus");
     go(engine, client, 2728, 3369);
     loc(engine, client, 1, "legendsguilddoorl", &[]);
-    assert!(at(engine, client).1 >= 3373, "in the Main Hall: {:?}", at(engine, client));
+    assert!(
+        at(engine, client).1 >= 3373,
+        "in the Main Hall: {:?}",
+        at(engine, client)
+    );
     npc_op(
         engine,
         client,
         1,
         "radimus_erkle_multi_1",
-        &["Yes, I'll train now.", "* Attack *", "* Defence *", "* Strength *", "* Attack *"],
+        &[
+            "Yes, I'll train now.",
+            "* Attack *",
+            "* Defence *",
+            "* Strength *",
+            "* Attack *",
+        ],
     );
     settle(engine, client, 20);
     boxes(engine, client, &[]);
