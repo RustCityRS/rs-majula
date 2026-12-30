@@ -210,8 +210,21 @@ fn the_first_part_plays_from_radimus_to_gujuos_request() {
         go(engine, &mut client, 2728, 3347);
         calm_here(engine, &client);
         op_loc(engine, &mut client, 1, "legendsguildgatel", 2728, 3349);
-        boxes(engine, &mut client, &["It's ok thanks."]);
+        boxes(
+            engine,
+            &mut client,
+            &[
+                "What is this place?",
+                "Can I go on the quest?",
+                "Yes, I'd like to talk to Grand Vizier Erkle.",
+            ],
+        );
         settle(engine, &mut client, 8);
+        assert!(
+            at(engine, &client).1 >= 3349,
+            "the guards let the player in: {:?}",
+            at(engine, &client)
+        );
 
         // Radimus, outside building: the start.
         talk(
