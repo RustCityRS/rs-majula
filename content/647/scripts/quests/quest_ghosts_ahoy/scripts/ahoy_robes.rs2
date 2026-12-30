@@ -10,7 +10,7 @@ if (loc_coord ! 1_57_54_8_58 | %ahoy_templedoor_unlocked = 1) {
     ~open_door(500);
     return;
 }
-if (inv_total(worn, amulet_of_ghostspeak) = 0 & inv_total(worn, amulet_of_ghostspeak_enchanted) = 0) {
+if (~ahoy_speaks_ghost = false) {
     ~chatnpc_specific("Ghost disciple", ahoy_disciple, "<p,neutral>Woooo wooooo woooo");
     mes("You get the general impression that the ghost doesn't want you to open the door.");
     return;
@@ -53,6 +53,10 @@ loc_add(loc_coord, ahoy_coffin, loc_angle, loc_shape, 500);
 
 // ---- Laundry duty: the innkeeper and Robin ----
 [opnpc1,ahoy_ghost_innkeeper]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    return;
+}
 ~chatplayer("<p,happy>Hello there!");
 ~chatnpc("<p,happy>Greetings, traveller. Welcome to 'The Green Ghost' Tavern. What can I do you for?");
 // The wiki's "Can I buy a beer?" and "Nothing, thanks." are not part of the quest and have no text.
@@ -182,6 +186,11 @@ mes("You drop the petition form; it blows away in the wind.");
 [opnpc1,protester_standardspeak_multi] @ahoy_gravingas;
 
 [label,ahoy_gravingas]
+// Without the amulet, at any stage (2011 wiki, Ghosts Ahoy, revision 534062).
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc_specific("Gravingas", ahoy_ghost_protestor, "<p,neutral>Woo woo Woo!");
+    return;
+}
 if (%ahoy_questvar < ^ahoy_crone_remembers | %ahoy_questvar >= ^ahoy_complete) {
     return;
 }
@@ -250,12 +259,22 @@ if ($count = 0) {
 
 // ---- The ghost villagers ----
 [opnpc1,ahoy_ghost_villager]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Woooo wooo wooooo woooo");
+    return;
+}
 if (%ahoy_questvar >= ^ahoy_complete & %ahoy_disguise ! 0) {
     ~chatplayer("<p,neutral>Wooo wooo woooooooo");
     ~chatnpc("<p,neutral>Sorry, I don't speak ghost.");
     return;
 }
 if (inv_total(inv, ahoy_petition) = 0) {
+    // "Before you help with the petition" (revision 534062). After the quest without the
+    // bedsheet nothing is sourced, so the villager says nothing.
+    if (%ahoy_questvar < ^ahoy_complete) {
+        ~chatplayer("<p,neutral>Wooo wooo wooooo");
+        ~chatnpc("<p,neutral>I'm sorry, I don't speak Ghost.");
+    }
     return;
 }
 ~chatplayer("<p,quiz>Would you sign this petition form, please?");
