@@ -69,7 +69,11 @@ stat_sub(attack, 5, 0)
 def_int $drained = stat(attack)
 test_tick(60)
 assert_eq(stat(attack), $drained)
-test_tick(50)
+// The timer still runs, and restores a point when it fires. Not waited out: the harness's player
+// sends nothing and is logged out after 100 ticks.
+assert_gt(gettimer(stat_regen), -1)
+settimer(stat_regen, 5)
+test_tick(6)
 assert_eq(stat(attack), add($drained, 1))
 
 // The hit's own style counts: a spell cast by hand with a whip is magic.
