@@ -863,3 +863,228 @@ fn elstan_gives_delphinium_seeds_for_marigolds_grown_in_his_patch() {
         no_errors(engine);
     });
 }
+
+/// The messages of the next `ticks` ticks.
+fn heard(engine: &mut Engine, client: &mut HarnessClient, ticks: usize) -> Vec<String> {
+    let mut messages = Vec::new();
+    for tick in 0..ticks {
+        if tick % 20 == 19 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.tick();
+        messages.extend(
+            HarnessClient::game_messages(&client.packets())
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+    }
+    messages
+}
+
+/// A field of garden_varp_2.
+fn plot(engine: &Engine, client: &HarnessClient, shift: u32, mask: i32) -> i32 {
+    (var(engine, client, "garden_varp_2") >> shift) & mask
+}
+
+/// Uses `obj` on the loc in `square` and returns what the game said.
+fn use_at(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    obj: &str,
+    loc: &str,
+    square: (u16, u16),
+) -> String {
+    let at = patch_at(engine, loc, square);
+    send_use_on_loc(engine, client, obj, loc, at, beside(at));
+    heard(engine, client, 12).join("|")
+}
+
+fn square_of(engine: &Engine, npc: &str) -> (u16, u16) {
+    let want = id(engine, "npc", npc);
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| {
+            let c = n.npc.pathing.coord;
+            (c.x() & !63, c.z() & !63)
+        })
+        .unwrap_or_else(|| panic!("{npc} is spawned"))
+}
+
+#[test]
+fn the_garden_varps_are_saved() {
+    runner::on_loaded_engine(|engine| {
+        for name in ["garden_varp_1", "garden_varp_2"] {
+            let varp = engine.cache.varps.get_by_debugname(name).unwrap();
+            assert!(
+                varp.scope == rs_pack::cache::varp::VarPlayerScope::Perm,
+                "{name} is saved"
+            );
+            assert!(varp.transmit, "{name} reaches the client");
+        }
+    });
+}
+
+#[test]
+fn bernalds_vines_are_cured_with_alains_strong_plant_cure() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = gatherer(engine, "gar_bernald");
+        approach(engine, &mut client, "bernald");
+        let t = talk(engine, &mut client, &["[Charm] But it is", "I accept"]);
+        said(&t, "cure my vines");
+        assert_eq!(plot(engine, &client, 28, 7), 1);
+
+        let square = square_of(engine, "bernald");
+        hold(engine, &client, 0, "plant_cure", 1);
+        hold(engine, &client, 1, "plant_cure", 1);
+        let m = use_at(engine, &mut client, "plant_cure", "garden_burthorpe_vines", square);
+        assert!(m.contains("doesn't seem to make any difference"), "{m}");
+        assert_eq!(total(engine, &client, "inv", "vial_empty"), 1);
+
+        approach(engine, &mut client, "bernald");
+        said(&talk(engine, &mut client, &[]), "Alain");
+        approach(engine, &mut client, "alain");
+        let t = talk(engine, &mut client, &["Are you sure"]);
+        said(&t, "crumbled rune essence");
+
+        hold(engine, &client, 2, "chisel", 1);
+        hold(engine, &client, 3, "blankrune", 1);
+        hold(engine, &client, 4, "pestle_and_mortar", 1);
+        use_on_obj(engine, &mut client, "chisel", "blankrune");
+        assert_eq!(total(engine, &client, "inv", "rune_shards"), 1);
+        use_on_obj(engine, &mut client, "pestle_and_mortar", "rune_shards");
+        assert_eq!(total(engine, &client, "inv", "rune_dust"), 1);
+        use_on_obj(engine, &mut client, "rune_dust", "plant_cure");
+        assert_eq!(total(engine, &client, "inv", "plant_cure_strong"), 1);
+        hold(engine, &client, 5, "hammer", 1);
+        hold(engine, &client, 6, "blankrune_high", 1);
+        use_on_obj(engine, &mut client, "hammer", "blankrune_high");
+        assert_eq!(total(engine, &client, "inv", "rune_shards"), 1);
+
+        let m = use_at(engine, &mut client, "plant_cure_strong", "garden_burthorpe_vines", square);
+        assert!(m.contains("new-found life"), "{m}");
+        assert_eq!(plot(engine, &client, 28, 7), 4);
+
+        approach(engine, &mut client, "bernald");
+        said(&talk(engine, &mut client, &[]), "Bernald gives you some Burthorpe Vine seeds.");
+        assert_eq!(total(engine, &client, "inv", "garden_vine_seed"), 4);
+        assert_eq!(plot(engine, &client, 28, 7), 5);
+        approach(engine, &mut client, "bernald");
+        said(&talk(engine, &mut client, &[]), "grapes coming along");
+
+        empty(engine, &client);
+        approach(engine, &mut client, "bernald");
+        said(&talk(engine, &mut client, &[]), "What did you do with the ones");
+        assert_eq!(total(engine, &client, "inv", "garden_vine_seed"), 4);
+        no_errors(engine);
+    });
+}
+
+#[test]
+fn every_patch_and_pot_in_the_queens_garden_is_planted_and_grows() {
+    let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        const GARDEN: (u16, u16) = (3200, 3456);
+        // loc, seed, how many, shift, mask, grown
+        const BEDS: [(&str, &str, u32, u32, i32, i32); 8] = [
+            ("garden_rosebush_patch_red", "garden_rosebush_seed_red", 4, 0, 7, 7),
+            ("garden_rosebush_patch_white", "garden_rosebush_seed_white", 4, 3, 7, 7),
+            ("garden_rosebush_patch_pink", "garden_rosebush_seed_pink", 4, 6, 7, 7),
+            ("garden_delphinium_patch", "garden_delphinium_seed", 4, 9, 7, 7),
+            ("garden_snowdrop_patch", "garden_snowdrop_seed", 4, 12, 7, 7),
+            ("garden_orchid_pink_patch", "garden_orchid_pink_seed", 3, 15, 7, 7),
+            ("garden_orchid_yellow_patch", "garden_orchid_yellow_seed", 3, 22, 7, 7),
+            ("garden_vine_patch", "garden_vine_seed", 4, 25, 7, 7),
+        ];
+        let mut client = gatherer(engine, "gar_plant");
+
+        hold(engine, &client, 0, "rake", 1);
+        let at = patch_at(engine, "garden_rosebush_patch_red", GARDEN);
+        let from = beside(at);
+        engine.harness_telejump(client.pid, from.0, 0, from.1);
+        settle(engine, &mut client, 2);
+        let red = id(engine, "loc", "garden_rosebush_patch_red");
+        client.op_loc(1, at.0, at.1, red);
+        heard(engine, &mut client, 30);
+        assert_eq!(plot(engine, &client, 0, 7), 3, "raked");
+        assert_eq!(total(engine, &client, "inv", "weeds"), 3);
+
+        // Every other bed weeded.
+        let weeded = 3 | 3 << 3 | 3 << 6 | 3 << 9 | 3 << 12 | 3 << 18 | 3 << 25;
+        let vines = var(engine, &client, "garden_varp_2") & (7 << 28);
+        set_var(engine, &client, "garden_varp_2", weeded | vines);
+
+        empty(engine, &client);
+        hold(engine, &client, 0, "dibber", 1);
+        hold(engine, &client, 1, "garden_orchid_pink_seed", 3);
+        let pot = "garden_orchid_pink_patch";
+        let m = use_at(engine, &mut client, "garden_orchid_pink_seed", pot, GARDEN);
+        assert!(m.contains("needs some compost"), "{m}");
+        let m = use_at(engine, &mut client, "garden_orchid_pink_seed", "garden_vine_patch", GARDEN);
+        assert!(m.contains("can't be planted in this patch"), "{m}");
+        hold(engine, &client, 2, "plantpot_compost", 1);
+        let m = use_at(engine, &mut client, "plantpot_compost", pot, GARDEN);
+        assert!(m.contains("compost rather than soil"), "{m}");
+        hold(engine, &client, 3, "watering_can_8", 1);
+        let m = use_at(engine, &mut client, "watering_can_8", "garden_vine_patch", GARDEN);
+        assert!(m.contains("don't really need watering"), "{m}");
+        hold(engine, &client, 4, "bucket_compost", 1);
+        let m = use_at(engine, &mut client, "bucket_compost", "garden_vine_patch", GARDEN);
+        assert!(m.contains("doesn't really need treating"), "{m}");
+        for pot in ["garden_orchid_pink_patch", "garden_orchid_yellow_patch"] {
+            hold(engine, &client, 4, "bucket_compost", 1);
+            use_at(engine, &mut client, "bucket_compost", pot, GARDEN);
+        }
+        assert_eq!(plot(engine, &client, 15, 7), 1, "compost in the pot");
+        assert_eq!(total(engine, &client, "inv", "bucket_empty"), 1);
+
+        let m = use_at(
+            engine,
+            &mut client,
+            "garden_orchid_pink_seed",
+            "farming_veg_patch_5",
+            (2624, 3328),
+        );
+        assert!(m.contains("only plant those in the Varrock Palace garden"), "{m}");
+
+        for (loc, seed, num, shift, mask, _) in BEDS {
+            empty(engine, &client);
+            hold(engine, &client, 0, "dibber", 1);
+            hold(engine, &client, 1, seed, num);
+            use_at(engine, &mut client, seed, loc, GARDEN);
+            assert!(plot(engine, &client, shift, mask) >= 4, "{seed} is planted");
+            assert_eq!(total(engine, &client, "inv", seed), 0, "{seed}");
+        }
+
+        empty(engine, &client);
+        hold(engine, &client, 0, "spade", 1);
+        hold(engine, &client, 1, "garden_white_tree_plantpot_sapling", 1);
+        use_at(
+            engine,
+            &mut client,
+            "garden_white_tree_plantpot_sapling",
+            "garden_white_tree_patch",
+            GARDEN,
+        );
+        assert!(plot(engine, &client, 18, 15) >= 4, "the sapling is planted");
+        assert_eq!(total(engine, &client, "inv", "plantpot_empty"), 1);
+
+        heard(engine, &mut client, 500);
+        for (loc, _, _, shift, mask, grown) in BEDS {
+            assert_eq!(plot(engine, &client, shift, mask), grown, "{loc}");
+        }
+        assert_eq!(plot(engine, &client, 18, 15), 8, "the White Tree");
+
+        // Planted seeds are not lost ones: Lyra gives no more.
+        empty(engine, &client);
+        set_stage(engine, &client, 20 | 2 << 17);
+        approach(engine, &mut client, "lyra");
+        converse(engine, &mut client, &[], 100);
+        assert_eq!(total(engine, &client, "inv", "garden_orchid_pink_seed"), 0);
+        no_errors(engine);
+    });
+}
