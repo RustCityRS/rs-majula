@@ -114,7 +114,6 @@ fn says(t: &Conversation, lines: &[&str]) {
     }
 }
 
-
 fn set_var(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
     let v = id(engine, "varp", name);
     engine
@@ -198,7 +197,9 @@ fn give(engine: &mut Engine, client: &HarnessClient, name: &str) {
         .invs
         .get_mut(&inv)
         .unwrap();
-    let free = (0..28).find(|&s| backpack.get(s).is_none()).expect("a free slot");
+    let free = (0..28)
+        .find(|&s| backpack.get(s).is_none())
+        .expect("a free slot");
     backpack.set(free, o, 1);
 }
 
@@ -264,14 +265,7 @@ fn click_loc(engine: &Engine, client: &mut HarnessClient, op: u8, x: u16, z: u16
     client.op_loc(op, x, z, loc(engine, name));
 }
 
-fn use_on_loc(
-    engine: &Engine,
-    client: &mut HarnessClient,
-    item: &str,
-    x: u16,
-    z: u16,
-    name: &str,
-) {
+fn use_on_loc(engine: &Engine, client: &mut HarnessClient, item: &str, x: u16, z: u16, name: &str) {
     let (slot, o) = (slot_of(engine, client, item), id(engine, "obj", item));
     client.packets();
     client.op_loc_t(x, z, loc(engine, name), BACKPACK, slot, o);
@@ -377,7 +371,13 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             .iter()
             .flatten()
             .find(|n| n.npc.uid.id() == trufitus)
-            .map(|n| (n.npc.uid.nid(), n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
+            .map(|n| {
+                (
+                    n.npc.uid.nid(),
+                    n.npc.pathing.coord.x(),
+                    n.npc.pathing.coord.z(),
+                )
+            })
             .expect("Trufitus is spawned");
         go(engine, &mut client, x, z);
         let belt = id(engine, "obj", "mosol_wampum_belt");
@@ -400,7 +400,10 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             engine,
             &mut client,
             "trufitus",
-            &["Erm, I don't know where to look?", "Ok thanks for your help."],
+            &[
+                "Erm, I don't know where to look?",
+                "Ok thanks for your help.",
+            ],
         );
 
         // The mound: spade, candle, rope, then down the fissure.
@@ -408,29 +411,77 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             give(engine, &client, item);
         }
         go(engine, &mut client, 2921, 2999);
-        use_on_loc(engine, &mut client, "spade", 2921, 2999, "ahzarhoon_entrance");
-        until(engine, &mut client, "dig", &[], |e, c| varp(e, c, "zombiequeen") == 4);
-        settle(engine, &mut client, 8);
-        use_on_loc(engine, &mut client, "lit_candle", 2921, 2999, "ahzarhoon_entrance_fissure");
-        until(engine, &mut client, "light", &[], |e, c| varp(e, c, "zombiequeen") == 5);
-        use_on_loc(engine, &mut client, "rope", 2921, 2999, "ahzarhoon_entrance_fissure");
-        until(engine, &mut client, "rope", &[], |e, c| varp(e, c, "zombiequeen") == 6);
-        click_loc(engine, &mut client, 2, 2921, 2999, "ahzarhoon_entrance_fissure_withrope");
-        until(engine, &mut client, "fissure", &["Yes, I'll give it a go!"], |e, c| {
-            at(e, c) == (2898, 9401)
+        use_on_loc(
+            engine,
+            &mut client,
+            "spade",
+            2921,
+            2999,
+            "ahzarhoon_entrance",
+        );
+        until(engine, &mut client, "dig", &[], |e, c| {
+            varp(e, c, "zombiequeen") == 4
         });
+        settle(engine, &mut client, 8);
+        use_on_loc(
+            engine,
+            &mut client,
+            "lit_candle",
+            2921,
+            2999,
+            "ahzarhoon_entrance_fissure",
+        );
+        until(engine, &mut client, "light", &[], |e, c| {
+            varp(e, c, "zombiequeen") == 5
+        });
+        use_on_loc(
+            engine,
+            &mut client,
+            "rope",
+            2921,
+            2999,
+            "ahzarhoon_entrance_fissure",
+        );
+        until(engine, &mut client, "rope", &[], |e, c| {
+            varp(e, c, "zombiequeen") == 6
+        });
+        click_loc(
+            engine,
+            &mut client,
+            2,
+            2921,
+            2999,
+            "ahzarhoon_entrance_fissure_withrope",
+        );
+        until(
+            engine,
+            &mut client,
+            "fissure",
+            &["Yes, I'll give it a go!"],
+            |e, c| at(e, c) == (2898, 9401),
+        );
         assert_eq!(varp(engine, &client, "zombiequeen"), 7);
 
         // Ah Za Rhoon: through the rubble for the bookcase, sacks and gallows.
         click_loc(engine, &mut client, 2, 2886, 9371, "secretrubble");
-        until(engine, &mut client, "wriggle", &["Yes, I'll wriggle through."], |e, c| {
-            at(e, c).1 < 9344
-        });
+        until(
+            engine,
+            &mut client,
+            "wriggle",
+            &["Yes, I'll wriggle through."],
+            |e, c| at(e, c).1 < 9344,
+        );
         settle(engine, &mut client, 3);
         for attempt in 0.. {
             assert!(attempt < 30, "the bookcase never gives its scroll");
             click_loc(engine, &mut client, 2, 2885, 9317, "secretrubblebook");
-            until(engine, &mut client, "bookcase", &["Yes, I'm quite sure."], |_, _| true);
+            until(
+                engine,
+                &mut client,
+                "bookcase",
+                &["Yes, I'm quite sure."],
+                |_, _| true,
+            );
             settle(engine, &mut client, 5);
             if held(engine, &client, "zqberviriusscroll") == 1 {
                 break;
@@ -438,7 +489,9 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             season(engine, &client);
         }
         click_loc(engine, &mut client, 2, 2939, 9285, "zqsacks");
-        until(engine, &mut client, "sacks", &[], |e, c| held(e, c, "zqrashiliyiascroll") == 1);
+        until(engine, &mut client, "sacks", &[], |e, c| {
+            held(e, c, "zqrashiliyiascroll") == 1
+        });
         click_loc(engine, &mut client, 2, 2934, 9325, "zqgallows");
         until(
             engine,
@@ -448,27 +501,45 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             |e, c| held(e, c, "zqzadimusbones") == 1,
         );
         held_op(engine, &mut client, 1, "zqberviriusscroll");
-        until(engine, &mut client, "tattered scroll", &["Yes please."], |e, c| {
-            varp(e, c, "zq_map_mechanisms") & (1 << 5) != 0
-        });
+        until(
+            engine,
+            &mut client,
+            "tattered scroll",
+            &["Yes please."],
+            |e, c| varp(e, c, "zq_map_mechanisms") & (1 << 5) != 0,
+        );
         settle(engine, &mut client, 3);
         held_op(engine, &mut client, 1, "zqrashiliyiascroll");
-        until(engine, &mut client, "crumpled scroll", &["Yes please."], |e, c| {
-            varp(e, c, "zq_map_mechanisms") & (1 << 6) != 0
-        });
+        until(
+            engine,
+            &mut client,
+            "crumpled scroll",
+            &["Yes please."],
+            |e, c| varp(e, c, "zq_map_mechanisms") & (1 << 6) != 0,
+        );
         settle(engine, &mut client, 3);
 
         // Out past the waterfall.
         click_loc(engine, &mut client, 2, 2885, 9281, "secretrubble");
-        until(engine, &mut client, "wriggle back", &["Yes, I'll wriggle through."], |e, c| {
-            at(e, c).1 > 9344
-        });
+        until(
+            engine,
+            &mut client,
+            "wriggle back",
+            &["Yes, I'll wriggle through."],
+            |e, c| at(e, c).1 > 9344,
+        );
         settle(engine, &mut client, 3);
         for attempt in 0.. {
             assert!(attempt < 30, "the waterfall is never passed");
             season(engine, &client);
             click_loc(engine, &mut client, 2, 2940, 9349, "zqwaterfallrocks");
-            until(engine, &mut client, "waterfall", &["Yes, I'll follow the path."], |_, _| true);
+            until(
+                engine,
+                &mut client,
+                "waterfall",
+                &["Yes, I'll follow the path."],
+                |_, _| true,
+            );
             settle(engine, &mut client, 20);
             if at(engine, &client).1 < 6400 {
                 break;
@@ -483,7 +554,9 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
         engine.harness_telejump(client.pid, 2795, 0, 3088);
         settle(engine, &mut client, 3);
         held_op(engine, &mut client, 1, "zqzadimusbones");
-        until(engine, &mut client, "bury Zadimus", &[], |e, c| held(e, c, "zqboneshard") == 1);
+        until(engine, &mut client, "bury Zadimus", &[], |e, c| {
+            held(e, c, "zqboneshard") == 1
+        });
         settle(engine, &mut client, 3);
 
         // Bervirius' tomb on Cairn Isle.
@@ -527,42 +600,86 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
             give(engine, &client, item);
         }
         use_on_item(engine, &mut client, "chisel", "zqbevsword");
-        until(engine, &mut client, "ivory beads", &[], |e, c| held(e, c, "zqbonebeads") == 1);
+        until(engine, &mut client, "ivory beads", &[], |e, c| {
+            held(e, c, "zqbonebeads") == 1
+        });
         settle(engine, &mut client, 3);
         use_on_item(engine, &mut client, "bronzecraftwire", "zqbonebeads");
-        until(engine, &mut client, "necklace", &[], |e, c| held(e, c, "zqdeadbeads") == 1);
+        until(engine, &mut client, "necklace", &[], |e, c| {
+            held(e, c, "zqdeadbeads") == 1
+        });
         settle(engine, &mut client, 3);
         held_op(engine, &mut client, 2, "zqdeadbeads");
-        until(engine, &mut client, "wear the beads", &[], |e, c| held(e, c, "zqdeadbeads") == 0);
+        until(engine, &mut client, "wear the beads", &[], |e, c| {
+            held(e, c, "zqdeadbeads") == 0
+        });
 
         // The door behind the palms.
         go(engine, &mut client, 2916, 3091);
         engine.harness_telejump(client.pid, 2916, 0, 3089);
         settle(engine, &mut client, 3);
-        click_loc(engine, &mut client, 1, 2916, 3091, "zq_rash_door_bottom_right_multi");
-        until(engine, &mut client, "palms", &[], |e, c| varbit(e, c, "rash_tomb_door_vis") == 1);
-        click_loc(engine, &mut client, 3, 2916, 3091, "zq_rash_door_bottom_right_multi");
+        click_loc(
+            engine,
+            &mut client,
+            1,
+            2916,
+            3091,
+            "zq_rash_door_bottom_right_multi",
+        );
+        until(engine, &mut client, "palms", &[], |e, c| {
+            varbit(e, c, "rash_tomb_door_vis") == 1
+        });
+        click_loc(
+            engine,
+            &mut client,
+            3,
+            2916,
+            3091,
+            "zq_rash_door_bottom_right_multi",
+        );
         until(engine, &mut client, "the bone lock", &[], |e, c| {
             varp(e, c, "zq_map_mechanisms") & (1 << 4) != 0
         });
         use_on_item(engine, &mut client, "chisel", "zqboneshard");
-        until(engine, &mut client, "bone key", &[], |e, c| held(e, c, "zqbonekey") == 1);
+        until(engine, &mut client, "bone key", &[], |e, c| {
+            held(e, c, "zqbonekey") == 1
+        });
         settle(engine, &mut client, 3);
-        use_on_loc(engine, &mut client, "zqbonekey", 2916, 3091, "zq_rash_door_bottom_right_multi");
+        use_on_loc(
+            engine,
+            &mut client,
+            "zqbonekey",
+            2916,
+            3091,
+            "zq_rash_door_bottom_right_multi",
+        );
         until(engine, &mut client, "unlock", &[], |e, c| {
             varp(e, c, "zombiequeen") == 10 && varbit(e, c, "rash_tomb_door_vis") == 2
         });
         settle(engine, &mut client, 8);
-        click_loc(engine, &mut client, 3, 2916, 3091, "zq_rash_door_bottom_right_multi");
-        until(engine, &mut client, "into the tomb", &[], |e, c| at(e, c) == (2929, 9525));
+        click_loc(
+            engine,
+            &mut client,
+            3,
+            2916,
+            3091,
+            "zq_rash_door_bottom_right_multi",
+        );
+        until(engine, &mut client, "into the tomb", &[], |e, c| {
+            at(e, c) == (2929, 9525)
+        });
 
         // The ancient gate and the rocks.
         click_loc(engine, &mut client, 1, 2929, 9516, "zombiequeengateclosedr");
-        until(engine, &mut client, "the gate", &[], |e, c| at(e, c) == (2929, 9515));
+        until(engine, &mut client, "the gate", &[], |e, c| {
+            at(e, c) == (2929, 9515)
+        });
         assert_eq!(varp(engine, &client, "zombiequeen"), 11);
         settle(engine, &mut client, 4);
         click_loc(engine, &mut client, 1, 2929, 9514, "zq_rashrocks");
-        until(engine, &mut client, "climb down", &[], |e, c| at(e, c) == (2928, 9511));
+        until(engine, &mut client, "climb down", &[], |e, c| {
+            at(e, c) == (2928, 9511)
+        });
         settle(engine, &mut client, 4);
 
         // Three bones open the skeletal doors.
@@ -576,7 +693,9 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
                 held(e, c, "bones") == 2 - bones as i32
             });
         }
-        until(engine, &mut client, "through the doors", &[], |e, c| at(e, c).1 > 9480);
+        until(engine, &mut client, "through the doors", &[], |e, c| {
+            at(e, c).1 > 9480
+        });
         assert_eq!(varp(engine, &client, "zombiequeen"), 12);
         settle(engine, &mut client, 8);
 
@@ -593,24 +712,45 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
         }
         settle(engine, &mut client, 6);
         click_loc(engine, &mut client, 1, 2892, 9487, "zqrashdolmen");
-        until(engine, &mut client, "the remains", &[], |e, c| held(e, c, "zqcorpse") == 1);
+        until(engine, &mut client, "the remains", &[], |e, c| {
+            held(e, c, "zqcorpse") == 1
+        });
         assert_eq!(varp(engine, &client, "zombiequeen"), 14);
         settle(engine, &mut client, 3);
 
         // Back out: the doors, up to the hillside, the key.
         click_loc(engine, &mut client, 1, 2892, 9480, "thzq_tombrooml1");
-        until(engine, &mut client, "back through the doors", &[], |e, c| at(e, c).1 <= 9480);
+        until(
+            engine,
+            &mut client,
+            "back through the doors",
+            &[],
+            |e, c| at(e, c).1 <= 9480,
+        );
         settle(engine, &mut client, 8);
         walk(engine, &mut client, 2928, 9511);
         click_loc(engine, &mut client, 1, 2928, 9513, "zq_rashrocks");
-        until(engine, &mut client, "climb up", &[], |e, c| at(e, c) == (2929, 9515));
+        until(engine, &mut client, "climb up", &[], |e, c| {
+            at(e, c) == (2929, 9515)
+        });
         settle(engine, &mut client, 4);
         click_loc(engine, &mut client, 1, 2929, 9516, "zombiequeengateclosedr");
-        until(engine, &mut client, "the gate again", &[], |e, c| at(e, c).1 > 9516);
+        until(engine, &mut client, "the gate again", &[], |e, c| {
+            at(e, c).1 > 9516
+        });
         settle(engine, &mut client, 6);
         walk(engine, &mut client, 2928, 9525);
-        use_on_loc(engine, &mut client, "zqbonekey", 2928, 9526, "hillsideexitclosedr");
-        until(engine, &mut client, "daylight", &[], |e, c| at(e, c).1 < 6400);
+        use_on_loc(
+            engine,
+            &mut client,
+            "zqbonekey",
+            2928,
+            9526,
+            "hillsideexitclosedr",
+        );
+        until(engine, &mut client, "daylight", &[], |e, c| {
+            at(e, c).1 < 6400
+        });
         settle(engine, &mut client, 3);
 
         // Bervirius' dolmen takes the remains.
@@ -633,7 +773,9 @@ fn shilo_village_plays_from_mosol_rei_to_the_reward() {
         }
         let (xp, qp) = (crafting_xp(engine, &client), varp(engine, &client, "qp"));
         use_on_loc(engine, &mut client, "zqcorpse", 2766, 9364, "zqdolmen");
-        until(engine, &mut client, "the reward", &[], |e, c| varp(e, c, "zombiequeen") == 15);
+        until(engine, &mut client, "the reward", &[], |e, c| {
+            varp(e, c, "zombiequeen") == 15
+        });
         settle(engine, &mut client, 10);
         assert_eq!(crafting_xp(engine, &client) - xp, 38750, "3875 crafting xp");
         assert_eq!(varp(engine, &client, "qp") - qp, 2, "2 quest points");
