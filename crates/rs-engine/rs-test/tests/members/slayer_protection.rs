@@ -130,7 +130,7 @@ fn a_banshee_cannot_be_attacked_below_15_slayer() {
         assert_eq!(npc_hp(engine, nid), full, "14 Slayer is refused");
         assert!(
             said.iter()
-                .any(|m| m == "You need a higher Slayer level to know how to wound this monster."),
+                .any(|(_, m)| m == "You need a higher Slayer level to know how to wound this monster."),
             "told why: {said:?}"
         );
 
