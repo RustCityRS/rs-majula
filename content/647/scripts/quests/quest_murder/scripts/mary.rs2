@@ -1,4 +1,8 @@
 [opnpc1,mary_the_maid]
+// King's Ransom.
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_trial_won) {
+    @kr_mary;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started : mes("She is ignoring you.");
         case ^murder_started :

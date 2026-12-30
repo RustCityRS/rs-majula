@@ -5,6 +5,10 @@ if(inv_total(inv, trail_clue_medium_anagram009) > 0) {
     return;
 }
 
+// King's Ransom.
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_trial_won) {
+    @kr_donovan;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatnpc("<p,neutral>I have no interest in talking to gawkers.");

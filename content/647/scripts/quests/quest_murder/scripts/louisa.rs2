@@ -4,6 +4,10 @@ if(inv_total(inv, trail_clue_easy_vague028) > 0) {
     ~progress_clue_easy(trail_clue_easy_vague028, "You've found another clue scroll!");
     return;
 }
+// King's Ransom.
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_trial_won) {
+    @kr_louisa;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatnpc("<p,neutral>I'm far too upset to talk to random people right now.");

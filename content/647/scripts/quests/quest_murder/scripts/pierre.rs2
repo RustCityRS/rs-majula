@@ -1,4 +1,8 @@
 [opnpc1,pierre_the_family_dog_handler]
+// King's Ransom.
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_trial_won) {
+    @kr_pierre;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatnpc("<p,neutral>The guards told me not to talk to anyone.");

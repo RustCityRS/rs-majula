@@ -227,6 +227,10 @@ if(%murderquest ! ^murder_started) {
 
 [oploc2,murderwindow]
 p_arrivedelay;
+// King's Ransom: the window is broken and can be got through.
+if (%kr_quest > ^kr_not_started) {
+    @kr_window_investigate;
+}
 // after quest completion, osrs sends the mes "A slightly broken window. Could be easily shattered.", this was probably added with
 // kings ransom since the break op doesn't exist until then (and the mes doesn't exist in RSC)
 if(%murderquest ! ^murder_started) {

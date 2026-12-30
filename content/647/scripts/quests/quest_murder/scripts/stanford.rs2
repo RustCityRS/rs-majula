@@ -1,4 +1,8 @@
 [opnpc1,stanford_the_gardener]
+// King's Ransom.
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_trial_won) {
+    @kr_stanford;
+}
 switch_int(%murderquest) { 
     case ^murder_not_started :
         ~chatnpc("<p,angry>Have you no shame? We are all grieving at the moment.");

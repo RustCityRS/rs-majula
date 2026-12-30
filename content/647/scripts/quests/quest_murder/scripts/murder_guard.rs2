@@ -1,6 +1,11 @@
 // The grounds' guard is spawned as `murderguard`, the two in the house as
 // kr_murderguard_house_multi (the engine runs the spawned type).
-[opnpc1,murderguard] @murderguard_talk;
+[opnpc1,murderguard]
+if (%kr_quest >= ^kr_started & %kr_quest < ^kr_complete) {
+    @kr_guard;
+}
+@murderguard_talk;
+
 [opnpc1,kr_murderguard_house_multi] @murderguard_talk;
 
 [label,murderguard_talk]
