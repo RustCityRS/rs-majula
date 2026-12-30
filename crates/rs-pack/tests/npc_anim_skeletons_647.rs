@@ -186,6 +186,17 @@ fn placed(content: &Path, npcs: &Sections) -> HashSet<String> {
             }
         }
     }
+    // A Summoning pouch calls its familiar, and `lore_familiar.dbrow` names
+    // the npc for each of them.
+    let pouches = content.join("scripts/skill_animallore/configs/lore_familiar.dbrow");
+    for line in fs::read_to_string(pouches).unwrap().lines() {
+        if let Some(npc) = line
+            .strip_prefix("data=npc,")
+            .or_else(|| line.strip_prefix("data=npc_combat,"))
+        {
+            out.insert(npc.trim().to_string());
+        }
+    }
     let mut todo: Vec<String> = out.iter().cloned().collect();
     while let Some(npc) = todo.pop() {
         for (key, value) in npcs.get(&npc).into_iter().flatten() {
