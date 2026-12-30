@@ -294,7 +294,9 @@ fn the_hand_cannon_fires_its_own_shot() {
         "ra3_arquebus",
         Some("ra3_arquebus_shot"),
         HAND_CANNON,
-        &[(2143, 41, 51)],
+        // The ball leaves in the picture the flame first shows in, 24 cycles in
+        // (https://www.youtube.com/watch?v=VqAfNTXwByo&t=136s, 2011-09-20).
+        &[(2143, 24, 34)],
         Some("seq_12156"),
     );
 }
