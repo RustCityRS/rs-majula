@@ -102,7 +102,7 @@ return(^true);
 
 // Returns true when the quest handled Gianne jnr.'s talk.
 [proc,pog_gianne]()(int)
-if (%pog_main ! ^pog_gianne) {
+if (%pog_main ! ^pog_gianne & %pog_main ! ^pog_gianne_told) {
     return(^false);
 }
 ~chatplayer("<p,quiz>Hello, Mr Gianne. I'm looking for a certain gnome and I've been told you're the gnome to talk to about this.");
@@ -119,6 +119,7 @@ if (%pog_main ! ^pog_gianne) {
 ~chatplayer("<p,neutral>Right. I'd better get my sextant, watch and chart before I set off then. Oh, I almost forgot, what is the order, then?");
 ~chatnpc("<p,happy>Oh, yes. It seems that Longramble is missing the delicious taste and texture of tangled toads' legs. Tasty.");
 ~chatplayer("<p,neutral>If you say so.");
+%pog_main = ^pog_gianne_told;
 return(^true);
 
 [opnpc1,gianne_jnr]

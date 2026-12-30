@@ -11,6 +11,10 @@ if(inv_total(inv, trail_clue_medium_anagram001) > 0) {
 if(%eyeglo_quest = ^eyeglo_looked_around) {
     @eyeglo_hazelmere;
 }
+if (%pog_main = ^pog_rescued) {
+    // The Path of Glouphrie's last talk (quest_path_glouphrie).
+    @pog_hazelmere;
+}
 switch_int(%grandtree) {
     case ^grandtree_spoken_hazelmere : @hazelmere_write_scroll;
     case ^grandtree_started :

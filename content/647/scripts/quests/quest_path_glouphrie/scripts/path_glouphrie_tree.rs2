@@ -1,0 +1,78 @@
+// The Path of Glouphrie: the spirit tree Incomitatus, healed with the crystal chime.
+// Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
+
+// The tree is a multiloc (`pog_spirit_tree_multi`, varbit pog_spirit): the triggers are on the shown loc.
+[oploc1,spirit_tree_26720]
+if (%pog_main = ^pog_tree_asked) {
+    mes("Perhaps the crystal chime could cleanse the tree.");
+    return;
+}
+if (%pog_main ! ^pog_longramble) {
+    return;
+}
+def_npc $head = pog_spirit_tree_warped_dummy;
+~mesbox("You feel very strange, as if someone is calling to you from a dream.");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>So alone, my brethren cannot hear me.");
+~chatplayer("<p,neutral>Err, hello, Mister Tree. Was that you calling me?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>...");
+~chatplayer("<p,neutral>I must be going mad, I'm talking to a tree. Hello?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>The tree whisperer has come to my aid. Thank Guthix.");
+~chatplayer("<p,neutral>Err, hello. Do you have a name?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>You may call me Incomitatus, for I am alone and friendless. You are not a small person of Guthix. How do you speak with me?");
+~chatplayer("<p,neutral>So you can't speak with anyone then?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>Only those who have opened their minds to the spirits of the earth can talk with spirit trees. You surely must have been trained by a great friend of trees, as this is a gift not easily come by.");
+~chatplayer("<p,neutral>Well, it's true that I have spoken to the odd tree in the past. Wait a minute, this reminds me of something. Hazelmere did something like this to me a while ago; you know talking using the mind.");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>The one you call Hazelmere - yes, he is a tree whisperer. He is a friend of trees. He would be able to help me.");
+~chatplayer("<p,neutral>What's wrong with you anyway?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>I have lost my connection to the anima mundi. The earth has corrupted my roots and they find only black ichor. My xylem and phloem are tainted, and as a consequence I am alone.");
+~chatplayer("<p,neutral>What exactly is this anima mundi?");
+~chatnpc_specific("Spirit Tree", $head, "<p,neutral>Most spirit trees are connected to the anima mundi. She allows us to speak with each other, and she allows passage of those attuned to her from tree to tree. I sense you have travelled the anima.");
+~chatplayer("<p,neutral>So this sticky ichor stuff is stopping you from talking to the other spirit trees. I don't know how I could help you. You're right though, Hazelmere might be able to help. What would Hazelmere do?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>What? What do you want? Don't disturb me like that. I was deep in contemplation. Looking into the future is not something you can do on a whim, you know.");
+~chatplayer("<p,neutral>Hazelmere?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Well, you should know, <displayname>! You called me, stupid human. Bah! You give a human a gift, known only to the privileged few, and they start jabbering at you at the most inappropriate times. I was in the middle of a dream, a vision of the future. There was something I was meant to see, something that would save my life. Anyway, just as this was to be revealed to me, I was thrown out of my meditative state by your fumbling and stumbling attempts to mindmeld. Well, you'd better have a good reason for this, otherwise I'll...");
+~chatplayer("<p,neutral>It's good to hear you again; still as grumpy as always.");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>You must have had some help to meld with me from such distance; you humans are not attuned enough to make a direct connection via the anima mundi. Hmmm, you seem to be using a spirit tree as a conduit. Though, this tree is unwell.");
+~chatplayer("<p,neutral>I'm glad you noticed that. That is why I need your help. Is that a good enough reason to disturb you?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Harrumph, I suppose so. Let me try to sense the problem.");
+~mesbox("You feel very dizzy.");
+~mesbox("You feel as if your mind has been mingled with the tree's. You feel black sticky ichor through your veins.");
+~mesbox("You feel suffocated and blind.");
+~mesbox("You feel alone in a void.");
+~mesbox("You feel alone in a void.");
+~mesbox("You feel pain.");
+~chatplayer("<p,neutral>Arrrrgh! Help me!");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Ah, sorry about that, <displayname>. In order to fully meld with the tree I had to use your spirit. The tree you are speaking with is weak. However, you don't seem to have suffered any permanent damage. That's fortunate.");
+~chatplayer("<p,neutral>Fortunate? You didn't warn me of any risk before giving me that nightmare!");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>You have a strong spirit; I assumed you'd be alright. And, after all, it's the spirit tree that really matters. You'll only live for a handful of decades, the tree should live for centuries.");
+~chatplayer("<p,neutral>Hmm, I'm not sure I approve of your low regard for my welfare. About the tree - can you help him?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Well, I know why the tree is unwell. Something has poisoned the soil, blocking the tree's connection with the anima mundi. This is worrying in itself.");
+~chatplayer("<p,neutral>Why is that?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Well, no poison could do this; only by separating the anima mundi from its source...");
+~chatplayer("<p,neutral>I'm sorry, you're confusing me.");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>I forget I'm dealing with a human. I'll spell it out nice and clearly for you. The anima mundi is created by all natural things - it is their 'soul' and a sort of natural energy. It is powerful and dangerous, and only by the balance of Guthix does the anima mundi remain in check. Creatures live, creatures die. The balance is maintained.");
+~chatplayer("<p,neutral>So how has this caused Incomitatus to become ill?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Powerful magics could be used to separate the anima mundi from its source. This would produce a great deal of power; power that could be used in an unbridled way, but doing so would unbalance the whole pattern of life, and the ichor Incomitatus speaks of appears to be the unnatural waste product of such tinkerings.");
+~chatplayer("<p,neutral>There is a huge evil-smelling swamp of tar just to the west of here. Is that related?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Probably, but to make enough of this ichor to create a swamp would take an enormous amount of work and would create a dizzying amount of energy. It would be an abomination, to plunder the earth in such a massive way. Who would need to do this?");
+~chatplayer("<p,neutral>Glouphrie?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>Hmph, maybe. Anyway, our immediate problem is to help our spirit brethren.");
+~chatplayer("<p,neutral>Is there some sort of antidote I could give to the tree?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>If you had been paying attention, you'd remember that I said this is no normal poison. Some sort of spiritual cleansing will be needed in order to return the spirit tree's connection to the anima mundi: something pure. I do not have the power to do this kind of thing. This will require elven magic. Elven magic revolves the power of Seren. Seren is the divine aspect of the anima mundi that the elves revere. They use their voices to charm those things connected to the anima. They call it chanting. So I would guess you will need a spell of an object that will 'chant' the anima mundi back into the spirit tree - purging the ichor out of its roots.");
+~chatplayer("<p,neutral>Couldn't I just get an elf to come here and do it for me?");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>I doubt you could persuade one to come here, even if you could find one. No elf has been seen anywhere near the gnome lands for centuries. Hmm, you already have an answer. You are carrying it.");
+~chatplayer("<p,neutral>How do you know what I'm carrying? Oh, mindmeld again. Of course.");
+~chatnpc_specific("Hazelmere", grandtree_hazelmere, "<p,neutral>A pure note, created by pure elven crystal, would have a purifying effect on whatever is nearby. So, something like a crystal chime would certainly have the right effect.");
+~chatplayer("<p,neutral>Right, I'll try that.");
+%pog_main = ^pog_tree_asked;
+
+[oplocu,spirit_tree_26720]
+if (%pog_main ! ^pog_tree_asked | last_useitem ! pog_crystal_chime) {
+    ~displaymessage(^dm_default);
+    return;
+}
+%pog_spirit = 3;
+%pog_main = ^pog_tree_healed;
+~send_quest_progress(^questlist_pog, %pog_main, ^pog_complete);
+~mesbox("You feel a wave of relief wash over you and, for a brief second, you feel cries of joy and friendship from all of the spirit trees on Gielinor.");
+~chatnpc_specific("Spirit Tree", pog_spirit_tree_healthy_dummy, "<p,neutral>Thank you. You truly are a friend of spirit trees; a true tree whisperer. Now that my connection with the anima mundi has cleared I sense that my roots have been blocking your path into the caves underground. I shall move them to allow you access. Something that is tainting the anima is happening around here, and the answer lies beyond those caves. Please, for all of our sakes, seek the source of this. May Guthix be with you.");

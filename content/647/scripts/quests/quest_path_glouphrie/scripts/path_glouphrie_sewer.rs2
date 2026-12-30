@@ -1,0 +1,137 @@
+// The Path of Glouphrie: the warped sewer: the way in, its ladders and doors, and the warped creatures.
+// Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
+
+// STAND-IN: where the entrance arrives, the way back out, walking through the metal doors, how long a
+// chimed creature stays open to attack, and that leaving the last room brings the three bosses back.
+// Not built: the ranged damage cap, earmuffs, the disc doors.
+[oploc1,pog_canyon_sewer_entrance_lower_01] @pog_sewer_enter;
+[oploc1,pog_canyon_sewer_entrance_lower_02] @pog_sewer_enter;
+[oploc1,pog_canyon_sewer_entrance_lower_01_mirror] @pog_sewer_enter;
+
+[label,pog_sewer_enter]
+if (%pog_main < ^pog_tree_healed) {
+    mes("The roots block the way.");
+    return;
+}
+if (stat(slayer) < 56) {
+    mes("You need level 56 Slayer to go down there.");
+    return;
+}
+p_delay(0);
+p_telejump(1_31_65_7_16);
+
+[oploc1,pog_sewer_ladder_top]
+p_delay(0);
+// The ladder by the way in: its pipe leads nowhere, so it is the way out.
+if (loc_coord = 1_31_65_7_15) {
+    p_telejump(0_36_48_17_28);
+    return;
+}
+p_telejump(movecoord(loc_coord, 0, -1, 0));
+
+[oploc1,pog_sewer_pipe_side_ladder]
+p_delay(0);
+p_telejump(movecoord(loc_coord, 0, 1, 0));
+
+[oploc1,pog_sewer_grate_door_closed]
+~pog_sewer_door;
+
+[oploc1,pog_sewer_grate_door_instance_closed]
+def_int $from = coordx(coord);
+~pog_sewer_door;
+if (%pog_main ! ^pog_tree_healed) {
+    return;
+}
+if (coordx(coord) > $from) {
+    ~mesbox("As you enter the room, your magical senses tingle - you are pretty sure that you cannot teleport out of this room. Better be careful!");
+} else {
+    %pog_killed_boss1 = 0;
+    %pog_killed_boss2 = 0;
+    %pog_killed_boss3 = 0;
+}
+
+// A wall door: to the other side of the wall it stands on.
+[proc,pog_sewer_door]
+def_coord $other = loc_coord;
+switch_int (loc_angle) {
+    case 0 : $other = movecoord(loc_coord, -1, 0, 0);
+    case 1 : $other = movecoord(loc_coord, 0, 0, 1);
+    case 2 : $other = movecoord(loc_coord, 1, 0, 0);
+    case default : $other = movecoord(loc_coord, 0, 0, -1);
+}
+p_delay(0);
+if (coord = loc_coord) {
+    p_telejump($other);
+} else {
+    p_telejump(loc_coord);
+}
+
+// The warped creatures can be hurt only after the crystal chime.
+[label,pog_chime](npc $vulnerable)
+if (last_useitem ! pog_crystal_chime) {
+    ~displaymessage(^dm_default);
+    return;
+}
+npc_changetype($vulnerable, 200);
+
+[opnpcu,pog_mutated_terror_bird1_inv] @pog_chime(pog_mutated_terror_bird1);
+[opnpc2,pog_mutated_terror_bird1_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird1_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird2_inv] @pog_chime(pog_mutated_terror_bird2);
+[opnpc2,pog_mutated_terror_bird2_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird2_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird3_inv] @pog_chime(pog_mutated_terror_bird3);
+[opnpc2,pog_mutated_terror_bird3_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird3_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird4_inv] @pog_chime(pog_mutated_terror_bird4);
+[opnpc2,pog_mutated_terror_bird4_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird4_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird5_inv] @pog_chime(pog_mutated_terror_bird5);
+[opnpc2,pog_mutated_terror_bird5_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird5_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird6_inv] @pog_chime(pog_mutated_terror_bird6);
+[opnpc2,pog_mutated_terror_bird6_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird6_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird7_inv] @pog_chime(pog_mutated_terror_bird7);
+[opnpc2,pog_mutated_terror_bird7_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird7_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird8_inv] @pog_chime(pog_mutated_terror_bird8);
+[opnpc2,pog_mutated_terror_bird8_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird8_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird_boss_01_inv] @pog_chime(pog_mutated_terror_bird_boss_01);
+[opnpc2,pog_mutated_terror_bird_boss_01_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird_boss_01_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird_boss_02_inv] @pog_chime(pog_mutated_terror_bird_boss_02);
+[opnpc2,pog_mutated_terror_bird_boss_02_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird_boss_02_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_terror_bird_boss_03_inv] @pog_chime(pog_mutated_terror_bird_boss_03);
+[opnpc2,pog_mutated_terror_bird_boss_03_inv] mes("You don't think you can harm this terrorbird.");
+[apnpc2,pog_mutated_terror_bird_boss_03_inv] mes("You don't think you can harm this terrorbird.");
+[opnpcu,pog_mutated_tortoise_invulnerable] @pog_chime(pog_mutated_tortoise_vulnerable);
+[opnpc2,pog_mutated_tortoise_invulnerable] mes("You don't think you can harm this creature.");
+[apnpc2,pog_mutated_tortoise_invulnerable] mes("You don't think you can harm this creature.");
+
+[ai_queue3,pog_mutated_terror_bird_boss_01] @pog_boss_dead(1);
+[ai_queue3,pog_mutated_terror_bird_boss_02] @pog_boss_dead(2);
+[ai_queue3,pog_mutated_terror_bird_boss_03] @pog_boss_dead(3);
+
+[label,pog_boss_dead](int $boss)
+// The killer, found before the death pauses the script.
+def_boolean $killer = npc_findhero;
+~npc_default_death;
+if ($killer = false | p_finduid(uid) = false) {
+    return;
+}
+if (%pog_main ! ^pog_tree_healed) {
+    return;
+}
+switch_int ($boss) {
+    case 1 : %pog_killed_boss1 = 1;
+    case 2 : %pog_killed_boss2 = 1;
+    case default : %pog_killed_boss3 = 1;
+}
+if (%pog_killed_boss1 = 1 & %pog_killed_boss2 = 1 & %pog_killed_boss3 = 1) {
+    %pog_main = ^pog_birds_dead;
+    ~send_quest_progress(^questlist_pog, %pog_main, ^pog_complete);
+    ~mesbox("Maybe it's time to have a peak through the hatch door, now.");
+}

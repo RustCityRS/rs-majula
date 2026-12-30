@@ -1,0 +1,40 @@
+// The Path of Glouphrie: Hazelmere's vision of the future, and the reward.
+// Lines: wiki Transcript:The Path of Glouphrie, oldid 6944735. Chat-head moods are not in it.
+
+// Rewards: wiki walkthrough, mirror revid 557387.
+[label,pog_hazelmere]
+~mesbox("The mage starts to speak but all you hear is:");
+~hazelmere_chatnpc("<p,neutral>Blah. Blah, blah, blah, blah...blah!");
+~mesbox("You feel very strange - as if Hazelmere has started poking around in your head.");
+~chatplayer("<p,neutral>Phew, that was a close one! Thanks for saving me.");
+~hazelmere_chatnpc("<p,neutral>You did a good thing helping the tree; I was returning the favour. You have shown more empathy towards the anima mundi than any gnome I've known for a long time. It was right of you to think of me. Despite being a human, perhaps you can be a true spirit tree mage. Thank you, <displayname>. You have shown me the future, whether you realise it or not, and it is not a place for old wizards like me. My autumn is ending, and only winter remains.");
+~chatplayer("<p,neutral>What? Don't be so negative. You're a survivor. You've lived this long.");
+~hazelmere_chatnpc("<p,neutral>Do you remember when you called me the first time? You disturbed my contemplations. I was having a vision of the future. In it I sensed that Guthix had decided that my work on Gielinor was almost done. I had one last choice to make.");
+~chatplayer("<p,neutral>Visions? You can't trust visions.");
+~hazelmere_chatnpc("<p,neutral>Maybe not. But the first part of it has now come to pass.");
+~chatplayer("<p,neutral>What is this choice anyway?");
+~hazelmere_chatnpc("<p,neutral>Never mind that. It is even more important now that you understand your future. There will be a time of great change and you will do a great good during this time. At times your task will appear impossible, and it will seem as if the power of Guthix, which you will seek with mighty intent, will slip away even after you prevailed so hard, but don't give up hope.");
+~chatplayer("<p,neutral>Well, that's about as clear as mud!");
+~hazelmere_chatnpc("<p,neutral>Stop joking around and listen carefully. This is important. Skilled brothers, numbering eight, will assemble to fight the mahjarrat deceiver, and they will be heading north to confront him. The time after this is...clouded to me, but I see you clearly, dressed in the evil robes of night, lightly decorated with ochre, like burnished gold and the rust colours of autumn leaves. Though the robes represent an order of evil, you will not follow that path. You will remain true to Guthix. Of the eight, only two shall return; one represents the path of Slayer and one the path of the warrior. This might have been different, but I have made my choice, and it is up to you to prove that I made the right one.");
+~chatplayer("<p,neutral>Bah! Sounds like you have been having some bad dreams, or you've been reading some terrible stories.");
+~hazelmere_chatnpc("<p,neutral>Dreams? Maybe. Dreams often reveal truths masked by the light of day but I know the truth of what I have seen in my bones. I have seen my end.");
+~chatplayer("<p,neutral>You'll never die, you're a mighty wizard!");
+~hazelmere_chatnpc("<p,neutral>All I know is what the trees tell me. It will soon be time for me to pass the guardianship of the spirit trees to someone else. Maybe that person is you, <displayname>.");
+~chatplayer("<p,neutral>I can't do this! Even if I can, I'll need you to teach me what I need to know.");
+~hazelmere_chatnpc("<p,neutral>Do not worry. I have faith you will learn what you need. Anyway, enough moping about the future. Do not worry, we shall meet again, though maybe the next time will be the last.");
+~chatplayer("<p,neutral>But...");
+~hazelmere_chatnpc("<p,neutral>You have more important matters to attend to than chatting to a cranky old gnome. Go!");
+queue(pog_complete, 0, 0);
+
+[queue,pog_complete]
+if (%pog_main ! ^pog_rescued) {
+    return;
+}
+%pog_main = ^pog_complete;
+session_log(^log_adventure, "Quest complete: The Path of Glouphrie");
+~givexp(strength, 300000);
+~givexp(slayer, 200000);
+~givexp(thieving, 50000);
+~givexp(magic, 50000);
+~send_quest_progress(^questlist_pog, %pog_main, ^pog_complete);
+~send_quest_complete2(^questlist_pog, pog_crystal_chime, 250, ^pog_questpoints, "You have completed<br>The Path of Glouphrie!", "30,000 Strength XP|20,000 Slayer XP|5,000 Thieving XP|5,000 Magic XP");
