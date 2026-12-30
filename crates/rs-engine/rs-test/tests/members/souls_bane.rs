@@ -493,6 +493,9 @@ fn said_in(seen: &[String], needle: &str) -> bool {
     seen.iter().any(|m| m.contains(needle))
 }
 
+/// The xp of level 99, in tenths.
+const XP_99: i32 = 130_344_310;
+
 const FEAR_BASE: (u16, u16) = (47 * 64, 81 * 64);
 
 /// Kills one creature of `name` (at 1 hitpoint) with bare hands; bounded retries.
@@ -817,6 +820,14 @@ fn kill_hopeless(
         "soulbane_hope_monst1",
     ];
     let count = |engine: &Engine| SIZES.map(|name| npcs(engine, name).len());
+    // Fifteen kills, most attacks refused while another creature has the player: a new player's
+    // rare hits did not always make it in time.
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for stat in [0, 2] {
+        player.stats.levels[stat] = 99;
+        player.stats.base_levels[stat] = 99;
+        player.stats.xp[stat] = XP_99;
+    }
     let mut kills = [0; 3];
     let mut before = count(engine);
     for tick in 0..2000 {
