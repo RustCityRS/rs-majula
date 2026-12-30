@@ -1,3 +1,10 @@
+// 2011's Strike to Wave, redrawn 24 June 2010. Cast animation by element, the same with and without a staff
+// (rs-majula-refs spell-visuals/compare7/FINAL.md 2.2; cache 786 has no human_castwave 727 or
+// human_caststrike_staff 1162). The *_2010 seq names are ours. water 14220, earth 14221 (June-2010 footage and
+// wiki GIFs); fire 14223 (medium); wind 14222 is a STAND-IN, the weakest of the four. Sounds: cache 786 ids
+// matched to 2010 recordings J3aUEQFS2RM and 96UAUPeDpkw (spell-visuals/sounds/results.txt), which played near
+// copies (ids 7820-7989) of these base sounds. No splash sound is known, so a splash plays the cast's only.
+// The debuffs' confuse, bind, snare and vulnerability sounds rest on the synth names alone.
 // Names: the *_2010 spotanim names (wind_casting_2010, earthblast_travel_2010, ...) are ours, not Jagex's.
 // No known dump names these ids: OSRS gamevals reuse ids above 1180 for other graphics, and the RS3 2026-06-02
 // beta gameval dump leaves every spot as a placeholder. Each is the 2004 (289) name it replaces plus _2010, after
@@ -40,13 +47,13 @@ data=levelrequired,1
 data=runesrequired,mindrune,1,airrune,1,null,null
 data=experience,55
 data=maxhit,20
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwind_2010
+data=staffanim,human_castwind_2010
 data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windstrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windstrike_impact_2010,124
-data=sound_success,wind_strike_all
-data=sound_fail,wind_strike_fail
+data=sound_success,windstrike_cast_and_fire
+data=sound_hit,windstrike_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
@@ -61,13 +68,13 @@ data=levelrequired,5
 data=runesrequired,mindrune,1,waterrune,1,airrune,1
 data=experience,75
 data=maxhit,40
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwater_2010
+data=staffanim,human_castwater_2010
 data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterstrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterstrike_impact_2010,124
-data=sound_success,water_strike_all
-data=sound_fail,water_strike_fail
+data=sound_success,waterstrike_cast_and_fire
+data=sound_hit,waterstrike_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
@@ -82,13 +89,13 @@ data=levelrequired,9
 data=runesrequired,mindrune,1,earthrune,2,airrune,1
 data=experience,95
 data=maxhit,60
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castearth_2010
+data=staffanim,human_castearth_2010
 data=spotanim_origin,earthstrike_casting_2010
 data=spotanim_proj,earthstrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthstrike_impact_2010,124
-data=sound_success,earth_strike_all
-data=sound_fail,earth_strike_fail
+data=sound_success,earthstrike_cast_and_fire
+data=sound_hit,earthstrike_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
@@ -103,13 +110,13 @@ data=levelrequired,13
 data=runesrequired,mindrune,1,firerune,3,airrune,2
 data=experience,115
 data=maxhit,80
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castfire_2010
+data=staffanim,human_castfire_2010
 data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,firestrike_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,firestrike_impact_2010,124
-data=sound_success,fire_strike_all
-data=sound_fail,fire_strike_fail
+data=sound_success,firestrike_cast_and_fire
+data=sound_hit,firestrike_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
@@ -124,13 +131,13 @@ data=levelrequired,17
 data=runesrequired,chaosrune,1,airrune,2,null,null
 data=experience,135
 data=maxhit,90
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwind_2010
+data=staffanim,human_castwind_2010
 data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windbolt_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windbolt_impact_2010,124
-data=sound_success,wind_bolt_all
-data=sound_fail,wind_bolt_fail
+data=sound_success,windbolt_cast_and_fire
+data=sound_hit,windbolt_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
@@ -145,13 +152,13 @@ data=levelrequired,23
 data=runesrequired,chaosrune,1,waterrune,2,airrune,2
 data=experience,165
 data=maxhit,100
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwater_2010
+data=staffanim,human_castwater_2010
 data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterbolt_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterbolt_impact_2010,124
-data=sound_success,water_bolt_all
-data=sound_fail,water_bolt_fail
+data=sound_success,waterbolt_cast_and_fire
+data=sound_hit,waterbolt_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
@@ -166,13 +173,13 @@ data=levelrequired,29
 data=runesrequired,chaosrune,1,earthrune,3,airrune,2
 data=experience,195
 data=maxhit,110
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castearth_2010
+data=staffanim,human_castearth_2010
 data=spotanim_origin,earthbolt_casting_2010
 data=spotanim_proj,earthbolt_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthbolt_impact_2010,124
-data=sound_success,earth_bolt_all
-data=sound_fail,earth_bolt_fail
+data=sound_success,earthbolt_cast_and_fire
+data=sound_hit,earthbolt_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
@@ -187,13 +194,13 @@ data=levelrequired,35
 data=runesrequired,chaosrune,1,firerune,4,airrune,3
 data=experience,225
 data=maxhit,120
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castfire_2010
+data=staffanim,human_castfire_2010
 data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,firebolt_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,firebolt_impact_2010,124
-data=sound_success,fire_bolt_all
-data=sound_fail,fire_bolt_fail
+data=sound_success,firebolt_cast_and_fire
+data=sound_hit,firebolt_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
@@ -208,13 +215,13 @@ data=levelrequired,41
 data=runesrequired,deathrune,1,airrune,3,null,null
 data=experience,255
 data=maxhit,130
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwind_2010
+data=staffanim,human_castwind_2010
 data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windblast_impact_2010,124
-data=sound_success,wind_blast_all
-data=sound_fail,wind_blast_fail
+data=sound_success,windblast_cast_and_fire
+data=sound_hit,windblast_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
@@ -229,13 +236,13 @@ data=levelrequired,47
 data=runesrequired,deathrune,1,waterrune,3,airrune,3
 data=experience,285
 data=maxhit,140
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castwater_2010
+data=staffanim,human_castwater_2010
 data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterblast_impact_2010,124
-data=sound_success,water_blast_all
-data=sound_fail,water_blast_fail
+data=sound_success,waterblast_cast_and_fire
+data=sound_hit,waterblast_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
@@ -250,13 +257,13 @@ data=levelrequired,53
 data=runesrequired,deathrune,1,earthrune,4,airrune,3
 data=experience,315
 data=maxhit,150
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castearth_2010
+data=staffanim,human_castearth_2010
 data=spotanim_origin,earthblast_casting_2010
 data=spotanim_proj,earthblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthblast_impact_2010,124
-data=sound_success,earth_blast_all
-data=sound_fail,earth_blast_fail
+data=sound_success,earthblast_cast_and_fire
+data=sound_hit,earthblast_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
@@ -271,13 +278,13 @@ data=levelrequired,59
 data=runesrequired,deathrune,1,firerune,5,airrune,4
 data=experience,345
 data=maxhit,160
-data=anim,human_caststrike
-data=staffanim,human_caststrike_staff
+data=anim,human_castfire_2010
+data=staffanim,human_castfire_2010
 data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,fireblast_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,fireblast_impact_2010,124
-data=sound_success,fire_blast_all
-data=sound_fail,fire_blast_fail
+data=sound_success,fireblast_cast_and_fire_2010
+data=sound_hit,fireblast_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, air family: cast 457, projectiles 458-462, impacts 463, 464, 1863, 2699, 2700 (all seq 14218; Bolt 464 or 1863 open);
@@ -292,13 +299,13 @@ data=levelrequired,62
 data=runesrequired,bloodrune,1,airrune,5,null,null
 data=experience,360
 data=maxhit,170
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
+data=anim,human_castwind_2010
+data=staffanim,human_castwind_2010
 data=spotanim_origin,wind_casting_2010
 data=spotanim_proj,windwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,windwave_impact_2010,124
-data=sound_success,wind_wave_all
-data=sound_fail,wind_wave_fail
+data=sound_success,windwave_cast_and_fire
+data=sound_hit,windwave_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, water family: cast 2701/2702 (2701 taken; 2702 is the same mesh, brighter), projectiles 2703-2707, impacts 2708-2712;
@@ -313,13 +320,13 @@ data=levelrequired,65
 data=runesrequired,bloodrune,1,waterrune,7,airrune,5
 data=experience,375
 data=maxhit,180
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
+data=anim,human_castwater_2010
+data=staffanim,human_castwater_2010
 data=spotanim_origin,water_casting_2010
 data=spotanim_proj,waterwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,waterwave_impact_2010,124
-data=sound_success,water_wave_all
-data=sound_fail,water_wave_fail
+data=sound_success,waterwave_cast_and_fire
+data=sound_hit,waterwave_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, earth family: casts 2713-2717, projectiles 2718-2722, impacts 2723-2727;
@@ -334,13 +341,13 @@ data=levelrequired,70
 data=runesrequired,bloodrune,1,earthrune,7,airrune,5
 data=experience,400
 data=maxhit,190
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
+data=anim,human_castearth_2010
+data=staffanim,human_castearth_2010
 data=spotanim_origin,earthwave_casting_2010
 data=spotanim_proj,earthwave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,earthwave_impact_2010,124
-data=sound_success,earth_wave_all
-data=sound_fail,earth_wave_fail
+data=sound_success,earthwave_cast_and_fire
+data=sound_hit,earthwave_hit
 data=continue_by_autocast,true
 
 // 2011's: wiki Wind Strike rev 561563 (2011-04-17): Strike to Surge were redrawn on 24 June 2010. Cache 786 spotanims, fire family: cast 2728, projectiles 2729-2736, impacts 2737-2741;
@@ -355,13 +362,13 @@ data=levelrequired,75
 data=runesrequired,bloodrune,1,firerune,7,airrune,5
 data=experience,425
 data=maxhit,200
-data=anim,human_castwave
-data=staffanim,human_castwave_staff
+data=anim,human_castfire_2010
+data=staffanim,human_castfire_2010
 data=spotanim_origin,fire_casting_2010
 data=spotanim_proj,firewave_travel_2010,43,31,51,16,-5,64,10
 data=spotanim_target,firewave_impact_2010,124
-data=sound_success,fire_wave_all
-data=sound_fail,fire_wave_fail
+data=sound_success,firewave_cast_and_fire
+data=sound_hit,firewave_hit
 data=continue_by_autocast,true
 
 [magic_spell_bind]
@@ -377,7 +384,7 @@ data=staffanim,human_castentangle_staff
 data=spotanim_origin,entangle_casting
 data=spotanim_proj,entangle_travel,45,0,75,16,-24,64,10
 data=spotanim_target,bind_impact,124
-data=sound_success,bind_all
+data=sound_success,bind_cast
 data=freeze_time,8
 data=continue_by_autocast,false
 
@@ -394,7 +401,7 @@ data=staffanim,human_castentangle_staff
 data=spotanim_origin,entangle_casting
 data=spotanim_proj,entangle_travel,45,0,75,16,-24,64,10
 data=spotanim_target,snare_impact,124
-data=sound_success,snare_all
+data=sound_success,snare_cast_and_fire
 data=freeze_time,16
 data=maxhit,20
 data=continue_by_autocast,false
@@ -430,7 +437,7 @@ data=staffanim,human_castconfuse_staff
 data=spotanim_origin,confuse_casting
 data=spotanim_proj,confuse_travel,36,31,51,16,-5,64,10
 data=spotanim_target,confuse_impact,124
-data=sound_success,confuse_all
+data=sound_success,confuse_cast_and_fire
 data=stat_change,attack,-1,-5
 data=continue_by_autocast,false
 
@@ -481,7 +488,7 @@ data=staffanim,human_castcurse_staff
 data=spotanim_origin,vulnerability_casting
 data=spotanim_proj,vulnerability_travel,36,31,51,16,-5,64,10
 data=spotanim_target,vulnerability_impact,124
-data=sound_success,vulnerability_all
+data=sound_success,vulnerability_cast_and_fire
 data=stat_change,defence,-1,-10
 data=continue_by_autocast,false
 
@@ -644,8 +651,8 @@ data=maxhit,180
 data=spotanim_proj,nezik_flamestrike_travel,43,31,51,16,-5,64,10
 // 124 height in osrs? looks very off here though
 data=spotanim_target,nezik_flamestrike,0
-data=sound_success,earth_strike_all
-data=sound_fail,earth_strike_fail
+data=sound_success,earthstrike_cast_and_fire
+data=sound_hit,earthstrike_hit
 data=continue_by_autocast,false
 
 [magic_spell_saradomin_strike_npc]
