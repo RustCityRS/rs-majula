@@ -1,0 +1,447 @@
+// Bush patches: compost, plant, grow, check health, pick, prune, clear and the
+// gardeners. Levels, experience and growth times: 2011 wiki, Seed (rev 4293090)
+// and Bush seed. The varbit values are the patch locs' multiloc (all.loc). A
+// crop is numbered 1 redberry, 2 cadava, 3 dwell, 4 janger, 5 white, 6 ivy.
+
+[oploc1,farming_bush_patch_1] @farming_bush_op1;
+[oploc1,farming_bush_patch_2] @farming_bush_op1;
+[oploc1,farming_bush_patch_3] @farming_bush_op1;
+[oploc1,farming_bush_patch_4] @farming_bush_op1;
+
+[oploc2,farming_bush_patch_1] @farming_inspect_bush;
+[oploc2,farming_bush_patch_2] @farming_inspect_bush;
+[oploc2,farming_bush_patch_3] @farming_inspect_bush;
+[oploc2,farming_bush_patch_4] @farming_inspect_bush;
+
+[oploc4,farming_bush_patch_1] @skill_guide(farming, 4);
+[oploc4,farming_bush_patch_2] @skill_guide(farming, 4);
+[oploc4,farming_bush_patch_3] @skill_guide(farming, 4);
+[oploc4,farming_bush_patch_4] @skill_guide(farming, 4);
+
+[oplocu,farming_bush_patch_1] @farming_use_on_bush;
+[oplocu,farming_bush_patch_2] @farming_use_on_bush;
+[oplocu,farming_bush_patch_3] @farming_use_on_bush;
+[oplocu,farming_bush_patch_4] @farming_use_on_bush;
+
+[opnpc3,farming_gardener_bush_1] @farming_pay_bush(farming_bush_patch_1);
+[opnpc3,taria] @farming_pay_bush(farming_bush_patch_2);
+[opnpc3,farming_gardener_bush_3] @farming_pay_bush(farming_bush_patch_3);
+[opnpc3,farming_gardener_bush_4] @farming_pay_bush(farming_bush_patch_4);
+
+// (level, seedling value, twenty-minute cycles, first diseased value, first dead
+// value, planting xp, check-health xp, xp a pick), experience in tenths.
+[proc,farming_bush_stats](int $crop)(int, int, int, int, int, int, int, int)
+switch_int ($crop) {
+    case 1 : return(10, 5, 5, 70, 134, 115, 640, 45);
+    case 2 : return(22, 15, 6, 80, 144, 180, 1025, 70);
+    case 3 : return(36, 26, 7, 91, 155, 315, 1775, 120);
+    case 4 : return(48, 38, 8, 103, 167, 505, 2845, 190);
+    case 5 : return(59, 51, 8, 116, 180, 780, 4375, 290);
+}
+return(70, 197, 8, 210, 217, 1200, 6740, 450);
+
+// The crop a patch value belongs to, in any state; 0 for weeds.
+[proc,farming_bush_crop](int $value)(int)
+if ($value >= ^farming_bush_claim) {
+    return(calc($value - ^farming_bush_claim + 1));
+}
+def_int $crop = 1;
+while ($crop <= 6) {
+    def_int $level;
+    def_int $seed;
+    def_int $cycles;
+    def_int $sick;
+    def_int $dead;
+    def_int $plant_xp;
+    def_int $check_xp;
+    def_int $pick_xp;
+    $level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+    // Growing to four berries, then the diseased and the dead stages.
+    if (($value >= $seed & $value <= calc($seed + $cycles + 4)) | ($value >= $sick & $value <= calc($sick + $cycles - 2)) | ($value >= $dead & $value <= calc($dead + $cycles - 2))) {
+        return($crop);
+    }
+    $crop = calc($crop + 1);
+}
+return(0);
+
+[proc,farming_bush_seed](obj $seed)(int)
+switch_obj ($seed) {
+    case redberry_bush_seed : return(1);
+    case cadavaberry_bush_seed : return(2);
+    case dwellberry_bush_seed : return(3);
+    case jangerberry_bush_seed : return(4);
+    case whiteberry_bush_seed : return(5);
+}
+return(6);
+
+[proc,farming_bush_produce](int $crop)(obj)
+switch_int ($crop) {
+    case 1 : return(redberries);
+    case 2 : return(cadavaberries);
+    case 3 : return(dwellberries);
+    case 4 : return(jangerberries);
+    case 5 : return(white_berries);
+}
+return(poisonivy_berries);
+
+[proc,farming_bush_name](int $crop)(string)
+switch_int ($crop) {
+    case 1 : return("redberry");
+    case 2 : return("cadavaberry");
+    case 3 : return("dwellberry");
+    case 4 : return("jangerberry");
+    case 5 : return("whiteberry");
+}
+return("poison ivy");
+
+// Compost (two bits a patch) and a paid gardener (one bit a patch above them)
+// are kept in the perm varp farming_bush_patches.
+[proc,farming_bush_index](loc $patch)(int)
+switch_loc ($patch) {
+    case farming_bush_patch_1 : return(0);
+    case farming_bush_patch_2 : return(1);
+    case farming_bush_patch_3 : return(2);
+}
+return(3);
+
+[proc,farming_bush_compost](int $patch)(int)
+return(getbit_range(%farming_bush_patches, calc($patch * 2), calc($patch * 2 + 1)));
+
+[proc,farming_bush_paid](int $patch)(boolean)
+return(testbit(%farming_bush_patches, calc(^farming_bush_paid_bit + $patch)));
+
+[proc,farming_bush_empty](loc $patch)
+def_int $index = ~farming_bush_index($patch);
+~farming_set_patch($patch, ^farming_weeded);
+%farming_bush_patches = setbit_range_toint(%farming_bush_patches, 0, calc($index * 2), calc($index * 2 + 1));
+%farming_bush_patches = clearbit(%farming_bush_patches, calc(^farming_bush_paid_bit + $index));
+
+// Berries come back by the five-minute cycle, growth by the twenty-minute one.
+[proc,farming_bush_advance](int $value, int $elapsed, int $twenties, int $patch)(int)
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0) {
+    return($value);
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+// STAND-IN: berry regrowth, one each five-minute cycle; the 2011 wiki only says
+// "once every few minutes".
+def_int $picked = calc($seed + $cycles);
+if ($value >= $picked & $value < calc($picked + 4)) {
+    return(min(calc($picked + 4), calc($value + $elapsed)));
+}
+def_int $i = 0;
+def_int $new = $value;
+while ($i < min($twenties, 10)) {
+    $new = ~farming_bush_cycle($new, $crop, $patch);
+    $i = calc($i + 1);
+}
+return($new);
+
+[proc,farming_bush_cycle](int $value, int $crop, int $patch)(int)
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+// A bush left diseased for a cycle dies.
+if ($value >= $sick & $value <= calc($sick + $cycles - 2)) {
+    return(calc($value - $sick + $dead));
+}
+// Grown, dead or waiting for its health check.
+if ($value < $seed | $value >= calc($seed + $cycles)) {
+    return($value);
+}
+def_int $new = calc($value + 1);
+if ($new = calc($seed + $cycles)) {
+    %farming_bush_patches = clearbit(%farming_bush_patches, calc(^farming_bush_paid_bit + $patch));
+    return(calc(^farming_bush_claim + $crop - 1));
+}
+if (~farming_bush_paid($patch) = true) {
+    return($new);
+}
+// STAND-IN: disease chance a cycle, in 1000: 65 untreated, 55 compost, 46
+// supercompost, as the allotments'. 2011's rates are not known.
+def_int $chance = 65;
+def_int $compost = ~farming_bush_compost($patch);
+if ($compost = 1) {
+    $chance = 55;
+} else if ($compost = 2) {
+    $chance = 46;
+}
+if (random(1000) < $chance) {
+    return(calc($sick + $new - $seed - 1));
+}
+return($new);
+
+[label,farming_bush_op1]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0) {
+    if ($value < ^farming_weeded) {
+        @farming_rake;
+    }
+    return;
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+if ($value >= ^farming_bush_claim) {
+    // No sourced line for the health check: it says nothing.
+    ~farming_set_patch(loc_type, calc($seed + $cycles + 4));
+    stat_advance(farming, $check_xp);
+    return;
+}
+if ($value >= $dead & $value <= calc($dead + $cycles - 2)) {
+    @farming_bush_clear;
+}
+if ($value > calc($seed + $cycles) & $value <= calc($seed + $cycles + 4)) {
+    @farming_bush_pick;
+}
+
+// One berry a go; p_oploc keeps at it until the bush or the pack gives out.
+[label,farming_bush_pick]
+if (inv_freespace(inv) < 1) {
+    anim(null, 0);
+    mes("You have run out of inventory space.");
+    return;
+}
+// STAND-IN: picking animation, sound and time, the cache's picking_low and
+// farming_pick and 2 ticks a berry.
+anim(picking_low, 0);
+sound_synth(farming_pick, 1, 0);
+p_delay(1);
+def_int $value = ~farming_patch_value(loc_type);
+def_int $crop = ~farming_bush_crop($value);
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+inv_add(inv, ~farming_bush_produce($crop), 1);
+stat_advance(farming, $pick_xp);
+$value = calc($value - 1);
+~farming_set_patch(loc_type, $value);
+if ($value > calc($seed + $cycles)) {
+    p_oploc(1);
+}
+
+[label,farming_use_on_bush]
+~farming_grow;
+switch_obj (last_useitem) {
+    case rake :
+        if (~farming_patch_value(loc_type) < ^farming_weeded) {
+            @farming_rake;
+        }
+    case plantpot_empty : @farming_fill_pot;
+    case spade : @farming_bush_clear;
+    case bucket_compost, bucket_supercompost : @farming_bush_bucket;
+    case redberry_bush_seed, cadavaberry_bush_seed, dwellberry_bush_seed, jangerberry_bush_seed, whiteberry_bush_seed, poisonivy_bush_seed : @farming_plant_bush;
+    case secateurs, fairy_enchanted_secateurs : @farming_prune_bush;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,farming_bush_bucket]
+def_int $patch = ~farming_bush_index(loc_type);
+if (~farming_patch_value(loc_type) ! ^farming_weeded | ~farming_bush_compost($patch) > 0) {
+    return;
+}
+def_obj $bucket = last_useitem;
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+if ($bucket = bucket_supercompost) {
+    %farming_bush_patches = setbit_range_toint(%farming_bush_patches, 2, calc($patch * 2), calc($patch * 2 + 1));
+    stat_advance(farming, ^farming_supercompost_xp);
+    // Template of the allotment's supercompost line.
+    mes("You treat the bush patch with supercompost.");
+    return;
+}
+%farming_bush_patches = setbit_range_toint(%farming_bush_patches, 1, calc($patch * 2), calc($patch * 2 + 1));
+stat_advance(farming, ^farming_compost_xp);
+mes("You treat the bush patch with compost.");
+
+[label,farming_plant_bush]
+def_obj $obj = last_useitem;
+def_int $crop = ~farming_bush_seed($obj);
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+// No sourced lines for a missing level or dibber: it says nothing.
+if (~farming_patch_value(loc_type) ! ^farming_weeded | stat(farming) < $level | inv_total(inv, dibber) < 1) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, the cache's farming_dibbing and 3 ticks.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+inv_del(inv, $obj, 1);
+~farming_set_patch(loc_type, $seed);
+stat_advance(farming, $plant_xp);
+// Template of the allotment's planting line.
+mes("You plant a <~farming_bush_name($crop)> seed in the bush patch.");
+
+[label,farming_prune_bush]
+def_int $value = ~farming_patch_value(loc_type);
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0) {
+    return;
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+if ($value < $sick | $value > calc($sick + $cycles - 2)) {
+    return;
+}
+// STAND-IN: pruning animation, sound and time, the cache's pruning_all (the
+// enchanted pair's own), farming_prune and 3 ticks.
+if (last_useitem = fairy_enchanted_secateurs) {
+    anim(pruning_all_fairy, 0);
+} else {
+    anim(pruning_all, 0);
+}
+sound_synth(farming_prune, 1, 0);
+p_delay(2);
+~farming_set_patch(loc_type, calc($seed + $value - $sick + 1));
+
+// A dead bush, or a picked bare one, is dug up.
+[label,farming_bush_clear]
+~farming_grow;
+def_int $value = ~farming_patch_value(loc_type);
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0 | inv_total(inv, spade) < 1) {
+    return;
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+if (($value < $dead | $value > calc($dead + $cycles - 2)) & $value ! calc($seed + $cycles)) {
+    return;
+}
+anim(human_dig, 0);
+mes("You start digging the farming patch...");
+// STAND-IN: clearing time, 3 ticks.
+p_delay(2);
+~farming_bush_empty(loc_type);
+mes("You have successfully cleared this patch for new crops.");
+
+[label,farming_inspect_bush]
+~farming_grow;
+def_int $patch = ~farming_bush_index(loc_type);
+def_int $value = ~farming_patch_value(loc_type);
+// No sourced line for weeds, a treated patch, disease or death: it says nothing.
+if (~farming_bush_compost($patch) > 0) {
+    return;
+}
+if ($value = ^farming_weeded) {
+    // STAND-IN: the weeded line, joined from the herb patch's (2010 video) and
+    // this patch's first sentences.
+    mes("This is a bush patch. The soil has not been treated. The patch is empty and weeded.");
+    return;
+}
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0 | $value >= ^farming_bush_claim) {
+    return;
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+if ($value < calc($seed + $cycles)) {
+    mes("You examine the bush for signs of disease and find that it's in perfect health.");
+} else if ($value <= calc($seed + $cycles + 4)) {
+    mes("This is a bush patch. The soil has not been treated. The patch is fully grown.");
+}
+
+// Payments: 2011 wiki, Seed (rev 4293090); none for poison ivy.
+[proc,farming_bush_payment](int $crop)(obj, int)
+switch_int ($crop) {
+    case 1 : return(sack_cabbage_10, 4);
+    case 2 : return(basket_tomato_5, 3);
+    case 3 : return(basket_strawberry_5, 3);
+    case 4 : return(watermelon, 6);
+}
+return(bittercap_mushroom, 8);
+
+// A missing payment, a patch already paid for or nothing growing: no sourced
+// line, so nothing is said.
+[label,farming_pay_bush](loc $patch)
+~farming_grow;
+def_int $index = ~farming_bush_index($patch);
+def_int $value = ~farming_patch_value($patch);
+def_int $crop = ~farming_bush_crop($value);
+if ($crop = 0 | $crop = 6 | ~farming_bush_paid($index) = true) {
+    return;
+}
+def_int $level;
+def_int $seed;
+def_int $cycles;
+def_int $sick;
+def_int $dead;
+def_int $plant_xp;
+def_int $check_xp;
+def_int $pick_xp;
+$level, $seed, $cycles, $sick, $dead, $plant_xp, $check_xp, $pick_xp = ~farming_bush_stats($crop);
+// Only a healthy bush still growing is looked after.
+if ($value < $seed | $value >= calc($seed + $cycles)) {
+    return;
+}
+def_obj $payment;
+def_int $count;
+$payment, $count = ~farming_bush_payment($crop);
+// Notes are accepted; items are taken first (2011 wiki, Farming).
+if (inv_total(inv, $payment) < $count) {
+    $payment = oc_cert($payment);
+    if (inv_total(inv, $payment) < $count) {
+        return;
+    }
+}
+inv_del(inv, $payment, $count);
+%farming_bush_patches = setbit(%farming_bush_patches, calc(^farming_bush_paid_bit + $index));
+// The line as a 2011-05-01 video shows it to a man; a woman's is unseen.
+if (gender() = 0) {
+    ~chatnpc("<p,neutral>That'll do nicely, Sir. Leave it with me - I'll make sure it grows for you.");
+}
