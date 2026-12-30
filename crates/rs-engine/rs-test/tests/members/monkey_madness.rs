@@ -817,14 +817,16 @@ fn the_jungle_demon_s_spells_cast_and_hit() {
     });
 }
 
-/// `magic_spell_table`'s sound_success and sound_fail columns (counted as above).
+/// `magic_spell_table`'s sound_success, sound_fail and sound_hit columns (counted
+/// as above).
 const SOUND_SUCCESS: usize = 21;
 const SOUND_FAIL: usize = 22;
+const SOUND_HIT: usize = 25;
 
 /// The sounds the rows give for a spell's landing and its splash: the resolved ones.
 fn row_sounds(engine: &Engine, rows: &[&str]) -> Vec<i32> {
     rows.iter()
-        .flat_map(|row| [SOUND_SUCCESS, SOUND_FAIL].map(|c| row_ref(engine, row, c)))
+        .flat_map(|row| [SOUND_SUCCESS, SOUND_FAIL, SOUND_HIT].map(|c| row_ref(engine, row, c)))
         .flatten()
         .collect()
 }
@@ -832,10 +834,8 @@ fn row_sounds(engine: &Engine, rows: &[&str]) -> Vec<i32> {
 /// The jungle demon casts the four blast spells, where 289's casts the four waves: the 2011
 /// wiki's Jungle demon page (revid 245860, 2011-05-22), "The Jungle Demon appears to alternate
 /// between all four [[Blast spells]] for its magic attacks". Each cast reads its spell's row, as
-/// it did for the waves: the row's sound is played on a landing or a splash, as
-/// `~npc_spell_success` and `~npc_spell_fail` play it, and a row's null sound plays nothing. So
-/// over a fight no wave row's sound is heard, and fire blast's (the one blast sound 647's pack
-/// resolves) is.
+/// it did for the waves: the row's cast sound is played on a landing or a splash, and its hit
+/// sound on a landing. So over a fight no wave row's sound is heard, and fire blast's is.
 #[test]
 fn the_jungle_demon_casts_the_four_blast_spells() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
