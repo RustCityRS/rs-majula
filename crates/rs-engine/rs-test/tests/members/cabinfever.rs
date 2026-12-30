@@ -519,7 +519,9 @@ fn the_quest_plays_from_the_inn_to_bills_coins() {
         me.bombard(engine, "fever_cannon_ball", 130);
         me.wait(engine, 20, &[]);
         assert_eq!(me.var(engine, "varplayer_655"), 140, "complete");
-        assert_eq!(me.var(engine, "qp"), qp + 2, "two quest points");
+        // qp is a recount at completion, which also picks up the two points each of
+        // Pirate's Treasure and A Rum Deal, set by hand above.
+        assert_eq!(me.var(engine, "qp"), qp + 2 + 2 + 2, "two quest points");
         assert_eq!(me.have(engine, "fever_piracy_book"), 1, "the book");
 
         // Ashore on Mos Le'Harmless: Bill pays, once, and replaces a lost book.
