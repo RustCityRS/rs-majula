@@ -18,6 +18,8 @@ use rs_test::life;
 use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
 use rs_test::talk::{Conversation, converse, talk_to};
+use rs_test::world;
+use rs_util::Nid;
 use rs_ver::TypeId;
 use std::sync::Mutex;
 
@@ -973,6 +975,8 @@ fn the_pendant_is_taken_from_the_mouse_hole() {
         set_stage(engine, &client, STARTED);
         set_dwarfquest(engine, &client, 4);
         let at = (HOLE_BASE.0 + 39, 3, HOLE_BASE.1 + 51);
+        // A mouse's blow would turn the player from the rock.
+        world::calm(engine, at.0, at.2, 64);
         stand(engine, &mut client, at.0, 3, at.2 - 1);
         click_quick(engine, &mut client, 1, at, "grim_pendant_multi");
         assert_eq!(held(engine, &client, "grim_pendant"), 1, "the pendant");
@@ -991,6 +995,7 @@ fn the_nails_climb_up_and_down() {
         let mut client = login(engine, "grim_nail");
         set_stage(engine, &client, STARTED);
         let up = (HOLE_BASE.0 + 42, 0, HOLE_BASE.1 + 39);
+        world::calm(engine, up.0, up.2, 64);
         stand(engine, &mut client, up.0 - 1, 0, up.2);
         click_quick(engine, &mut client, 1, up, "grim_mouse_hole_wall_climb_up");
         assert_eq!(pos(engine, &client).1, 1, "climbed up a level");
@@ -1300,6 +1305,246 @@ fn sylas_takes_the_golden_goblin_and_gives_the_reward() {
         assert_eq!(stage(engine, &client), COMPLETE);
         assert_eq!(varp(engine, &client, "qp"), qp + 1);
         assert!(engine.harness_player(client.pid).unwrap().stats.xp[WOODCUTTING] > xp);
+        no_errors(engine);
+    });
+}
+
+/// `npc_action_delay` in varn.pack: the tick an npc may strike again.
+const NPC_ACTION_DELAY: u16 = 5;
+
+/// Keeps a player who does nothing for a while logged in and at full life.
+fn stay(engine: &mut Engine, client: &mut HarnessClient) {
+    full_life(engine, client);
+    let clock = engine.clock;
+    engine.harness_player_mut(client.pid).unwrap().last_active = clock;
+    client.send(ClientProt::NoTimeout, &[]);
+}
+
+/// Climbs to Glod and gives his nid.
+fn climb_to_glod(engine: &mut Engine, client: &mut HarnessClient) -> Nid {
+    stand(engine, client, 2918, 0, 3424);
+    click_quick(engine, client, 1, MOUND, "grim_beanstalk_multi");
+    settle(engine, client, 3);
+    let want = engine.cache.npcs.get_by_debugname("grim_glod").expect("no npc grim_glod").id;
+    engine
+        .npc_list
+        .npcs
+        .iter()
+        .flatten()
+        .find(|n| n.npc.uid.id() == want)
+        .map(|n| n.npc.uid.nid())
+        .expect("Glod appears")
+}
+
+fn glod_player(engine: &mut Engine, name: &str) -> HarnessClient {
+    let client = login(engine, name);
+    set_stage(engine, &client, STARTED);
+    requirements(engine, &client, None);
+    full_life(engine, &client);
+    set_dwarfquest(engine, &client, 10);
+    set_bits(engine, &client, "grim_second", 14, 4, 2);
+    client
+}
+
+/// W (2011-05-21): Glod heals himself and drains up to 50 Prayer points at a time.
+#[test]
+fn glod_heals_himself_and_drains_prayer() {
+    const PRAYER: usize = 5;
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = glod_player(engine, "grim_taunt");
+        let nid = climb_to_glod(engine, &mut client);
+        let (mut healed, mut drained) = (false, false);
+        let mut said = Vec::new();
+        // He is there for 500 ticks. A blow each tick, so that every special comes in that time.
+        // Beside him in the open: the rocks between him and the stalk hold him up (W's safe spots).
+        for tick in 0..450 {
+            if tick % 10 == 0 {
+                let &(x, z) = world::around(engine, nid).first().expect("an open tile by Glod");
+                engine.harness_telejump(client.pid, x, 3, z);
+            }
+            stay(engine, &mut client);
+            let p = engine.harness_player_mut(client.pid).unwrap();
+            p.stats.levels[PRAYER] = 99;
+            p.stats.base_levels[PRAYER] = 99;
+            let glod = &mut engine.get_npc_mut(nid).expect("Glod").npc;
+            glod.stats.levels[NpcStat::Hitpoints as usize] = 700;
+            glod.vars.set(NPC_ACTION_DELAY, VarValue::Int(0));
+            engine.tick();
+            said.extend(HarnessClient::game_messages(&client.packets()).into_iter().map(|(_, t)| t));
+            healed |= engine.get_npc(nid).expect("Glod").npc.stats.levels[NpcStat::Hitpoints as usize] > 750;
+            let left = engine.harness_player(client.pid).expect("on").stats.levels[PRAYER];
+            drained |= left < 99;
+            assert!(left >= 49, "no more than 50 at once: {left}");
+            if healed && drained && said.iter().any(|t| t.contains("lose concentration")) {
+                break;
+            }
+        }
+        assert!(healed, "Glod heals");
+        assert!(drained, "Prayer is drained: {said:?}");
+        assert!(said.iter().any(|t| t.contains("lose concentration")), "{said:?}");
+        no_errors(engine);
+    });
+}
+
+/// W: Glod's Attack and Strength rise if the player leaves and returns.
+#[test]
+fn glod_is_stronger_when_the_player_returns() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = glod_player(engine, "grim_return");
+        let nid = climb_to_glod(engine, &mut client);
+        let read = |engine: &Engine| {
+            let l = &engine.get_npc(nid).expect("Glod").npc.stats.levels;
+            (l[NpcStat::Attack as usize], l[NpcStat::Strength as usize])
+        };
+        let first = read(engine);
+        full_life(engine, &client);
+        climb_to_glod(engine, &mut client);
+        let again = read(engine);
+        assert!(again.0 > first.0 && again.1 > first.1, "{first:?} then {again:?}");
+        no_errors(engine);
+    });
+}
+
+/// W "Mouse" (2011-02-09): 700 life points, aggressive.
+#[test]
+fn the_giant_mice_have_700_life_points_and_attack() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_mice");
+        set_stage(engine, &client, STARTED);
+        full_life(engine, &client);
+        let want = engine.cache.npcs.get_by_debugname("grim_giant_mouse").expect("mouse").id;
+        let (nid, at, lp) = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want && n.npc.pathing.coord.y() == 0)
+            .map(|n| {
+                let n = &n.npc;
+                (n.uid.nid(), n.pathing.coord, n.stats.levels[NpcStat::Hitpoints as usize])
+            })
+            .expect("a mouse is spawned");
+        assert_eq!(lp, 700);
+        // Two tiles from its four by four, on whichever side is open.
+        let (x, z) = [(5i16, 1i16), (-2, 1), (1, 5), (1, -2)]
+            .map(|(dx, dz)| (at.x().wrapping_add_signed(dx), at.z().wrapping_add_signed(dz)))
+            .into_iter()
+            .find(|&(x, z)| {
+                !rsmod::is_flagged(x, z, 0, 0x100 | 0x200000)
+                    && rsmod::has_line_of_sight(0, at.x(), at.z(), x, z, 4, 4, 1, 1, 0)
+            })
+            .expect("an open tile by the mouse");
+        engine.harness_telejump(client.pid, x, 0, z);
+        // Its blows, and nobody else's: the player does not strike back.
+        set_varp(engine, &client, "option_nodef", 1);
+        let mut hurt = false;
+        for _ in 0..300 {
+            stay(engine, &mut client);
+            let start = life::get(engine, client.pid);
+            // It strikes as often as it can, so a run of misses does not matter.
+            engine.get_npc_mut(nid).expect("the mouse").npc.vars.set(NPC_ACTION_DELAY, VarValue::Int(0));
+            engine.tick();
+            client.packets();
+            hurt |= life::get(engine, client.pid) < start;
+            if hurt {
+                break;
+            }
+        }
+        assert!(hurt, "a mouse attacks");
+        no_errors(engine);
+    });
+}
+
+/// W: the grates and the way in both lead out, at the player's own size.
+#[test]
+fn the_mouse_hole_is_left_by_the_entrance_or_a_grate() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_exit");
+        set_stage(engine, &client, STARTED);
+        // The way in opens to the east, the grate to the west.
+        for (x, z, from, loc) in [(35, 24, 36, "grim_mouse_hole_mid"), (43, 47, 42, "grim_mouse_grate_mid")] {
+            full_life(engine, &client);
+            world::calm(engine, HOLE_BASE.0 + x, HOLE_BASE.1 + z, 32);
+            set_bits(engine, &client, "grim_second", 12, 1, 1);
+            let at = (HOLE_BASE.0 + x, 0, HOLE_BASE.1 + z);
+            stand(engine, &mut client, HOLE_BASE.0 + from, 0, at.2);
+            click_quick(engine, &mut client, 1, at, loc);
+            assert_eq!(bits(engine, &client, "grim_second", 12, 1), 0, "{loc}: tall again");
+            let (px, _, pz) = pos(engine, &client);
+            assert!((2880..2944).contains(&px) && (3456..3520).contains(&pz), "{loc}: {px},{pz}");
+        }
+    });
+}
+
+/// W "Magic beans": "You will need to get another bag of beans from Sylas".
+#[test]
+fn sylas_gives_lost_beans_again() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_rebean");
+        set_stage(engine, &client, STARTED);
+        set_bits(engine, &client, "grim_second", 22, 1, 1);
+        set_bits(engine, &client, "grim_second", 23, 1, 1);
+        set_dwarfquest(engine, &client, 10);
+        talk_for(engine, &mut client, &[], 20);
+        assert_eq!(held(engine, &client, "grim_beans"), 1, "beans again");
+        talk_for(engine, &mut client, &[], 20);
+        assert_eq!(held(engine, &client, "grim_beans"), 1, "once");
+    });
+}
+
+/// The piano gives whichever of the recipe and the list is missing.
+#[test]
+fn the_piano_replaces_one_lost_paper() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_repaper");
+        set_stage(engine, &client, STARTED);
+        give(engine, &client, 0, "grim_witch_todolist", 1);
+        stand(engine, &mut client, 2907, 0, 9871);
+        click_quick(engine, &mut client, 1, PIANO, "grim_grandpiano");
+        settle(engine, &mut client, 3);
+        for k in ["ue", "uf", "ue", "ud", "uc", "la", "le", "lg", "la"] {
+            key(engine, &mut client, k);
+        }
+        for button in ["grim_piano:opencompartment", "grim_piano:searchcompartment"] {
+            client.if_button(1, com(button), u16::MAX, TypeId::NULL);
+            settle(engine, &mut client, 2);
+        }
+        assert_eq!(held(engine, &client, "grim_shrink_recipe"), 1, "the recipe again");
+        assert_eq!(held(engine, &client, "grim_witch_todolist"), 1, "one list");
+    });
+}
+
+/// W "Music sheet": destroyed, another is found in the basement. The destroy box has 2011's line.
+#[test]
+fn a_destroyed_music_sheet_is_back_on_the_stand() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "grim_resheet");
+        set_stage(engine, &client, STARTED);
+        set_bits(engine, &client, "grim_second", 26, 1, 1);
+        give(engine, &client, 0, "grim_musicsheet", 1);
+        settle(engine, &mut client, 1);
+        let sheet = grim_obj(engine, "grim_musicsheet");
+        // The backpack's button 8 is the obj's fifth op, Destroy.
+        client.if_button(8, BACKPACK, 0, sheet);
+        let mut shown = false;
+        for _ in 0..4 {
+            engine.tick();
+            shown |= client.packets().iter().any(|(_, d)| {
+                String::from_utf8_lossy(d).contains("another sheet of music in the witch's basement")
+            });
+        }
+        assert!(shown, "the destroy box's line");
+        client.resume_pausebutton(com("confirm_destroy:destroy_yes"), 0xFFFF);
+        settle(engine, &mut client, 4);
+        assert_eq!(held(engine, &client, "grim_musicsheet"), 0, "destroyed");
+        assert_eq!(bits(engine, &client, "grim_second", 26, 1), 0, "back on the stand");
         no_errors(engine);
     });
 }

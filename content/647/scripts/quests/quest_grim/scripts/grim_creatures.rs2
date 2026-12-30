@@ -1,0 +1,56 @@
+// The mouse hole's mice and Experiment No.2. Sources: the 2011 wiki "Mouse" (revid 3871823,
+// 2011-02-09): 700 life points, aggressive, bones, and cheese or coins; "Experiment No.2" (revid
+// 4271117, 2011-05-12): 1,010 life points, melee up to 130, bones and shrunk ogleroot.
+// Not built: the mice's crush weakness and the experiment's ranged and slash weakness (no numbers).
+// No source places the experiment, so it has no spawn.
+// STAND-IN: the mice's hunt range is unsourced; four tiles.
+// STAND-IN: both creatures' Attack, Strength and Defence, and the mice's max hit, are
+// unsourced; the config defaults.
+// STAND-IN: the drop rates are unsourced; cheese, coins or nothing in equal thirds, one shrunk
+// ogleroot.
+
+[ai_queue3,grim_giant_mouse]
+@grim_mouse_died;
+
+[ai_queue3,grim_giant_mouse2]
+@grim_mouse_died;
+
+[label,grim_mouse_died]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+    switch_int (random(3)) {
+        case 0 : obj_add(npc_coord, cheese, 1, ^lootdrop_duration);
+        case 1 : obj_add(npc_coord, coins, calc(3 + random(235)), ^lootdrop_duration);
+    }
+}
+
+[ai_opplayer2,grim_experiment]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+def_int $attack_roll = ~npc_melee_attack_roll;
+def_int $defence_roll = ~player_defence_roll_specific(npc_param(damagetype));
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    ~playerhit_n_melee(true, randominc(130), npc_param(attackrate));
+    return;
+}
+~playerhit_n_melee(true, 0, npc_param(attackrate));
+
+[ai_queue3,grim_experiment]
+gosub(npc_death);
+if (npc_findhero = ^true) {
+    obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+    obj_add(npc_coord, grim_turnip, 1, ^lootdrop_duration);
+}

@@ -155477,6 +155477,8 @@ cursorattack=cursor_attack
 desc=A very odd looking creature.
 param=defend_anim,grim_experiment_no2_defend
 param=death_anim,grim_experiment_no2_death
+param=attack_anim,grim_experiment_no2_attack
+hitpoints=1010
 
 // 5994
 [grim_giant_mouse]
@@ -155494,6 +155496,8 @@ desc=A huge mouse. It looks hungry...
 param=attack_anim,grim_giant_mouse_attack
 param=defend_anim,grim_giant_mouse_defend
 param=death_anim,grim_giant_mouse_death
+huntmode=aggressive_melee
+huntrange=4
 
 // 5995
 [grim_giant_mouse2]
@@ -155516,11 +155520,16 @@ cursorattack=cursor_attack
 param=attack_anim,grim_giant_mouse_attack
 param=defend_anim,grim_giant_mouse_defend
 param=death_anim,grim_giant_mouse_death
+huntmode=aggressive_melee
+huntrange=4
 
 // 5996
 [grim_glod]
 // 2011 wiki "Glod" (revid 4181271): 1,600 life points.
 hitpoints=1600
+// He "will attack you immediately" (2011 wiki, Grim Tales, 2011-05-21): the climb ends 9 tiles from
+// him. STAND-IN: how far he follows, the whole cloud.
+maxrange=20
 bas=bas_777
 size=4
 op2=Attack
