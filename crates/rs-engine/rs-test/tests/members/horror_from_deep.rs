@@ -411,9 +411,32 @@ fn talk(
 /// Attacks until `until` is the stage, healing between blows.
 fn fight(engine: &mut Engine, client: &mut HarnessClient, names: &[&str], until: i32) {
     let mut seen: Vec<String> = Vec::new();
+    // Printed when it changes, so a failed run tells what became of the fight.
+    let mut last = String::new();
     for tick in 0..8000usize {
         if stage(engine, client) == until {
             return;
+        }
+        let target = npc(engine, names).and_then(|(nid, _)| {
+            let n = engine.get_npc(nid)?;
+            let p = engine.harness_player(client.pid)?;
+            Some((
+                nid,
+                n.npc.uid.id(),
+                n.npc.stats.levels[3],
+                n.npc.state.delayed,
+                p.build_area.npcs.contains(nid),
+                (p.state.delayed, p.modal_main, p.modal_chat, p.modal_side),
+            ))
+        });
+        let now = format!("{target:?}");
+        if now != last {
+            eprintln!(
+                "tick {:?}: {now}, player at {:?}",
+                engine.clock,
+                coord(engine, client)
+            );
+            last = now;
         }
         if tick % 4 == 0 {
             heal(engine, client);
