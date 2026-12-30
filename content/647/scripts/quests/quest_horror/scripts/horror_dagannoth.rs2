@@ -73,7 +73,8 @@ if (~check_protect_prayer(^ranged_style) = true) {
     npc_setmode(opplayer2);
     return;
 }
-~dagannoth_rangeattack(12, ^true);
+// Mirror wiki Horror from the Deep r537345: double 120s with its ranged attack.
+~dagannoth_rangeattack(120, ^true);
 
 [proc,dagannoth_rangeattack](int $maxhit, int $double_roll)
 if (%npc_action_delay > map_clock) {
@@ -257,15 +258,16 @@ cam_reset;
 
 [ai_queue1,horror_dagganoth_jr] ~npc_default_retaliate_ap;
 [ai_opplayer2,horror_dagganoth_jr] npc_setmode(applayer2);
-[ai_applayer2,horror_dagganoth_jr] ~dagannoth_rangeattack(8, ^false);
+// STAND-IN: 80 is 289's 8 in life points; no 2011 page gives the youngs' max hit.
+[ai_applayer2,horror_dagganoth_jr] ~dagannoth_rangeattack(80, ^false);
 
 [ai_queue1,horror_dagganoth_jr_lighter] ~npc_default_retaliate_ap;
 [ai_opplayer2,horror_dagganoth_jr_lighter] npc_setmode(applayer2);
-[ai_applayer2,horror_dagganoth_jr_lighter] ~dagannoth_rangeattack(8, ^false);
+[ai_applayer2,horror_dagganoth_jr_lighter] ~dagannoth_rangeattack(80, ^false);
 
 [ai_queue1,horror_dagganoth_jr_darker] ~npc_default_retaliate_ap;
 [ai_opplayer2,horror_dagganoth_jr_darker] npc_setmode(applayer2);
-[ai_applayer2,horror_dagganoth_jr_darker] ~dagannoth_rangeattack(8, ^false);
+[ai_applayer2,horror_dagganoth_jr_darker] ~dagannoth_rangeattack(80, ^false);
 
 
 [ai_queue3,_dagganoth]

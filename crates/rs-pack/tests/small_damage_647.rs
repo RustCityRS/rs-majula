@@ -2,9 +2,9 @@
 //!
 //! At 647 life points are ten to a hitpoint. Scripts ported from 289 kept its amounts, so a rock
 //! that took 3 hitpoints took 3 life points. This looks at every amount a script hands to a damage
-//! command and fails for a small one: a number under 10, a roll that cannot reach 10, or a share of
-//! the hitpoints *level* (`hitpoints) ... /`). Amounts worked out elsewhere (a variable, a proc) are
-//! not seen.
+//! command, or to a proc that takes a max hit, and fails for a small one: a number under 10, a roll that cannot reach 10, or a share of
+//! the hitpoints *level* (`hitpoints) ... /`). Amounts worked out elsewhere (a variable, a proc's
+//! result) are not seen.
 //!
 //! What is right all the same is listed in `small_damage_647.known.tsv` (file, amount, reason). The
 //! test also fails for a listed amount that is gone, so the list only shrinks.
@@ -31,6 +31,17 @@ const CALLS: [(&str, usize); 10] = [
     ("npc_default_damage", 0),
     ("strongqueue", 2),
     ("weakqueue", 2),
+];
+
+/// Procs that hand a max hit on to a damage command, and which argument it is. A literal under 20
+/// (two hitpoints) is refused: 289's 12 is as wrong here as its 4.
+const MAX_HITS: [(&str, usize); 6] = [
+    ("dagannoth_rangeattack", 0),
+    ("npc_zap_attack", 0),
+    ("npc_spell_success", 1),
+    ("npc_cast_spell_with_forced_max_hit", 2),
+    ("soulbane_orb", 1),
+    ("fris_king_hit", 1),
 ];
 
 fn scripts(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
@@ -121,10 +132,18 @@ fn no_new_small_fixed_damage() {
                 .rfind(|c: char| !c.is_ascii_alphanumeric() && !"_.".contains(c))
                 .map_or(0, |i| i + 1);
             let name = &text[name_from..at];
+            let args = arguments(&text, at);
+            if let Some(&(_, argument)) = MAX_HITS.iter().find(|(c, _)| *c == name) {
+                if let Some(amount) = args.get(argument)
+                    && (amount.parse::<i64>().is_ok_and(|n| (1..20).contains(&n)))
+                {
+                    found.insert((file.clone(), amount.clone()));
+                }
+                continue;
+            }
             let Some(&(command, argument)) = CALLS.iter().find(|(c, _)| *c == name) else {
                 continue;
             };
-            let args = arguments(&text, at);
             // `queue(damage_player, delay, amount)`: only that queue carries damage.
             if command.ends_with("queue") && args.first().is_none_or(|a| a != "damage_player") {
                 continue;
