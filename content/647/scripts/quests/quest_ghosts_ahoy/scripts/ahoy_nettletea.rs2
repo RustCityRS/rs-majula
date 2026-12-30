@@ -1,0 +1,21 @@
+// Nettle tea (wiki rev 545040): pick nettles with something on the hands, put them in a bowl of water and
+// cook it (the cooking_generic row). STAND-IN: the message for bare hands.
+[oploc1,nettles] @ahoy_pick_nettles;
+[oploc1,nettles1] @ahoy_pick_nettles;
+[oploc1,nettles2] @ahoy_pick_nettles;
+[oploc1,nettles3] @ahoy_pick_nettles;
+[oploc1,nettles4] @ahoy_pick_nettles;
+[oploc1,nettles5] @ahoy_pick_nettles;
+[oploc1,nettles6] @ahoy_pick_nettles;
+
+[label,ahoy_pick_nettles]
+if (inv_getobj(worn, ^wearpos_hands) = null) {
+    mes("The nettles sting your bare hands.");
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, nettles_picked, 1);
+mes("You pick some nettles.");
