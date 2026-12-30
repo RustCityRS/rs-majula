@@ -1188,7 +1188,8 @@ fn every_patch_and_pot_in_the_queens_garden_is_planted_and_grows() {
         );
         assert_eq!(total(engine, &client, "inv", "plantpot_empty"), 1);
 
-        heard(engine, &mut client, 500);
+        // Four stages of 100 ticks; 500 ticks without input would log the player out.
+        heard(engine, &mut client, 420);
         for (loc, _, _, shift, mask, grown) in BEDS {
             assert_eq!(plot(engine, &client, shift, mask), grown, "{loc}");
         }
