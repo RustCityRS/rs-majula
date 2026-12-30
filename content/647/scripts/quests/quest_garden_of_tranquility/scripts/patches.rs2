@@ -65,11 +65,27 @@ if (%garden_quest < ^garden_complete) {
 }
 ~displaymessage(^dm_default);
 
-// Raking itself is a later part of the quest.
+// Before the start Ellamaria stops it; after, one weed a go until the bed is weeded.
 [label,garden_rake_patch]
 if (%garden_quest = ^garden_not_started) {
     ~chatnpc_specific("Ellamaria", ellamaria, "<p,angry>...Hey - what are you doing with that patch, peasant?!? One demands that you speak to one's self immediately!!");
     ~mesbox("[Roughly translated, this means that Queen Ellamaria would like a word.]");
     return;
 }
-~displaymessage(^dm_default);
+if (%garden_quest >= ^garden_complete | ~garden_patch_value(loc_type) >= 3 | inv_total(inv, rake) < 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(farming_raking, 0);
+// STAND-IN: raking sound and time per weed, as Farming's own raking.
+sound_synth(farming_raking, 1, 0);
+p_delay(3);
+def_int $value = calc(~garden_patch_value(loc_type) + 1);
+~garden_patch_set(loc_type, $value);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, weeds, 1);
+}
+stat_advance(farming, ^farming_weed_xp);
+if ($value < 3) {
+    p_oploc(1);
+}

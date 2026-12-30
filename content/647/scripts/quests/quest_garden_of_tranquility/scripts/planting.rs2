@@ -1,0 +1,218 @@
+// Garden of Tranquility: planting the Queen's garden, and the plants growing. No Farming
+// experience for planting (2011 wiki). Lines: RuneScape Wiki transcript. The beds'
+// varbits: 0-2 weeds, 3 weeded, 4 seed, 5-6 growing, 7 grown (White Tree: 8). The
+// plantpots: 0 empty, 1 filled, then as the beds.
+
+[oplocu,garden_delphinium_patch]
+@garden_use_on_patch;
+
+[oplocu,garden_rosebush_patch_white]
+@garden_use_on_patch;
+
+[oplocu,garden_rosebush_patch_red]
+@garden_use_on_patch;
+
+[oplocu,garden_rosebush_patch_pink]
+@garden_use_on_patch;
+
+[oplocu,garden_snowdrop_patch]
+@garden_use_on_patch;
+
+[oplocu,garden_vine_patch]
+@garden_use_on_patch;
+
+[oplocu,garden_white_tree_patch]
+@garden_use_on_patch;
+
+[oplocu,garden_orchid_pink_patch]
+@garden_use_on_patch;
+
+[oplocu,garden_orchid_yellow_patch]
+@garden_use_on_patch;
+
+[proc,garden_patch_seed](loc $patch)(obj)
+switch_loc ($patch) {
+    case garden_delphinium_patch : return(garden_delphinium_seed);
+    case garden_rosebush_patch_white : return(garden_rosebush_seed_white);
+    case garden_rosebush_patch_red : return(garden_rosebush_seed_red);
+    case garden_rosebush_patch_pink : return(garden_rosebush_seed_pink);
+    case garden_snowdrop_patch : return(garden_snowdrop_seed);
+    case garden_vine_patch : return(garden_vine_seed);
+    case garden_white_tree_patch : return(garden_white_tree_plantpot_sapling);
+    case garden_orchid_pink_patch : return(garden_orchid_pink_seed);
+    case default : return(garden_orchid_yellow_seed);
+}
+
+[proc,garden_patch_value](loc $patch)(int)
+switch_loc ($patch) {
+    case garden_delphinium_patch : return(%garden_delphiniums_varbit);
+    case garden_rosebush_patch_white : return(%garden_rosebush_white_varbit);
+    case garden_rosebush_patch_red : return(%garden_rosebush_red_varbit);
+    case garden_rosebush_patch_pink : return(%garden_rosebush_pink_varbit);
+    case garden_snowdrop_patch : return(%garden_snowdrops_varbit);
+    case garden_vine_patch : return(%garden_vines_varbit);
+    case garden_white_tree_patch : return(%garden_white_tree_varbit);
+    case garden_orchid_pink_patch : return(%garden_orchids_pink_varbit);
+    case default : return(%garden_orchids_yellow_varbit);
+}
+
+[proc,garden_patch_set](loc $patch, int $value)
+switch_loc ($patch) {
+    case garden_delphinium_patch : %garden_delphiniums_varbit = $value;
+    case garden_rosebush_patch_white : %garden_rosebush_white_varbit = $value;
+    case garden_rosebush_patch_red : %garden_rosebush_red_varbit = $value;
+    case garden_rosebush_patch_pink : %garden_rosebush_pink_varbit = $value;
+    case garden_snowdrop_patch : %garden_snowdrops_varbit = $value;
+    case garden_vine_patch : %garden_vines_varbit = $value;
+    case garden_white_tree_patch : %garden_white_tree_varbit = $value;
+    case garden_orchid_pink_patch : %garden_orchids_pink_varbit = $value;
+    case default : %garden_orchids_yellow_varbit = $value;
+}
+
+[proc,garden_patch_is_pot](loc $patch)(boolean)
+if ($patch = garden_orchid_pink_patch | $patch = garden_orchid_yellow_patch) {
+    return(true);
+}
+return(false);
+
+[label,garden_use_on_patch]
+if (%garden_quest = ^garden_not_started | %garden_quest >= ^garden_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_obj (last_useitem) {
+    case rake :
+        if (~garden_patch_is_pot(loc_type) = true) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        @garden_rake_patch;
+    case watering_can_0, watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8 :
+        mes("These don't really need watering - the soil seems to be extremely fertile.");
+    case bucket_compost, bucket_supercompost :
+        if (~garden_patch_is_pot(loc_type) = false) {
+            mes("This patch doesn't really need treating with compost - the soil seems to be extremely fertile.");
+            return;
+        }
+        if (~garden_patch_value(loc_type) ! 0) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        inv_setslot(inv, last_useslot, bucket_empty, 1);
+        ~garden_patch_set(loc_type, 1);
+    case spade :
+        ~chatnpc_specific("Queen Ellamaria", ellamaria, "<p,angry>Hey, why are you digging that up? Leave it alone!");
+        ~chatplayer("<p,sad>Oh, sorry, didn't mean to...");
+    case plantpot_compost :
+        if (~garden_patch_is_pot(loc_type) = true & ~garden_patch_value(loc_type) = 0) {
+            mes("You need to fill it with compost rather than soil.");
+            return;
+        }
+        ~displaymessage(^dm_default);
+    case garden_delphinium_seed, garden_rosebush_seed_white, garden_rosebush_seed_red, garden_rosebush_seed_pink, garden_snowdrop_seed, garden_vine_seed, garden_orchid_pink_seed, garden_orchid_yellow_seed, garden_white_tree_plantpot_sapling :
+        @garden_plant;
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,garden_plant]
+def_obj $seed = last_useitem;
+if (~garden_gathering = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if ($seed ! ~garden_patch_seed(loc_type)) {
+    if ($seed = garden_white_tree_plantpot_sapling) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    mes("This seed can't be planted in this patch.");
+    return;
+}
+def_boolean $pot = ~garden_patch_is_pot(loc_type);
+def_int $ready = 3;
+if ($pot = true) {
+    if (~garden_patch_value(loc_type) = 0) {
+        mes("This plantpot needs some compost in it first.");
+        return;
+    }
+    $ready = 1;
+}
+// No sourced lines for weeds, a missing tool or too few seeds: it says nothing.
+if (~garden_patch_value(loc_type) ! $ready) {
+    return;
+}
+// As many as the gardeners give; the sapling is moved with a spade.
+def_int $count = 4;
+def_obj $tool = dibber;
+if ($pot = true) {
+    $count = 3;
+}
+if ($seed = garden_white_tree_plantpot_sapling) {
+    $count = 1;
+    $tool = spade;
+}
+if (inv_total(inv, $tool) < 1 | inv_total(inv, $seed) < $count) {
+    return;
+}
+anim(farming_seed_dibbing, 0);
+// STAND-IN: planting sound and time, as Farming's own planting.
+sound_synth(farming_dibbing, 1, 0);
+p_delay(2);
+if ($seed = garden_white_tree_plantpot_sapling) {
+    inv_setslot(inv, last_useslot, plantpot_empty, 1);
+} else {
+    inv_del(inv, $seed, $count);
+}
+~garden_patch_set(loc_type, 4);
+// STAND-IN: a stage of growth a minute; no source gives the time.
+settimer(garden_grow, 100);
+if ($pot = false & $seed ! garden_white_tree_plantpot_sapling) {
+    mes("You plant <tostring($count)> seeds in the <~garden_patch_name(loc_type)> patch.");
+}
+
+[proc,garden_patch_name](loc $patch)(string)
+switch_loc ($patch) {
+    case garden_delphinium_patch : return("delphinium");
+    case garden_rosebush_patch_white : return("white rosebush");
+    case garden_rosebush_patch_red : return("red rosebush");
+    case garden_rosebush_patch_pink : return("pink rosebush");
+    case garden_snowdrop_patch : return("snowdrop");
+    case garden_vine_patch : return("grapevine");
+    case default : return("white tree");
+}
+
+// A bed or pot grows a stage, up to `$full`.
+[proc,garden_grown](int $value, int $full)(int)
+if ($value >= 4 & $value < $full) {
+    return(calc($value + 1));
+}
+return($value);
+
+[proc,garden_is_growing]()(boolean)
+def_int $beds = calc(~garden_grown(%garden_delphiniums_varbit, 7) - %garden_delphiniums_varbit
+    + ~garden_grown(%garden_rosebush_white_varbit, 7) - %garden_rosebush_white_varbit
+    + ~garden_grown(%garden_rosebush_red_varbit, 7) - %garden_rosebush_red_varbit
+    + ~garden_grown(%garden_rosebush_pink_varbit, 7) - %garden_rosebush_pink_varbit
+    + ~garden_grown(%garden_snowdrops_varbit, 7) - %garden_snowdrops_varbit);
+def_int $rest = calc(~garden_grown(%garden_vines_varbit, 7) - %garden_vines_varbit
+    + ~garden_grown(%garden_white_tree_varbit, 8) - %garden_white_tree_varbit
+    + ~garden_grown(%garden_orchids_pink_varbit, 7) - %garden_orchids_pink_varbit
+    + ~garden_grown(%garden_orchids_yellow_varbit, 7) - %garden_orchids_yellow_varbit);
+if ($beds > 0 | $rest > 0) {
+    return(true);
+}
+return(false);
+
+[timer,garden_grow]
+%garden_delphiniums_varbit = ~garden_grown(%garden_delphiniums_varbit, 7);
+%garden_rosebush_white_varbit = ~garden_grown(%garden_rosebush_white_varbit, 7);
+%garden_rosebush_red_varbit = ~garden_grown(%garden_rosebush_red_varbit, 7);
+%garden_rosebush_pink_varbit = ~garden_grown(%garden_rosebush_pink_varbit, 7);
+%garden_snowdrops_varbit = ~garden_grown(%garden_snowdrops_varbit, 7);
+%garden_vines_varbit = ~garden_grown(%garden_vines_varbit, 7);
+%garden_white_tree_varbit = ~garden_grown(%garden_white_tree_varbit, 8);
+%garden_orchids_pink_varbit = ~garden_grown(%garden_orchids_pink_varbit, 7);
+%garden_orchids_yellow_varbit = ~garden_grown(%garden_orchids_yellow_varbit, 7);
+if (~garden_is_growing = false) {
+    cleartimer(garden_grow);
+}

@@ -12,10 +12,10 @@ if (~garden_gathering = false) {
 if (%garden_lyra_varbit ! 2) {
     return(true);
 }
-if (inv_total(inv, garden_orchid_pink_seed) = 0 & inv_total(bank, garden_orchid_pink_seed) = 0) {
+if (~garden_has_seed(garden_orchid_pink_seed) = false) {
     return(true);
 }
-if (inv_total(inv, garden_orchid_yellow_seed) = 0 & inv_total(bank, garden_orchid_yellow_seed) = 0) {
+if (~garden_has_seed(garden_orchid_yellow_seed) = false) {
     return(true);
 }
 return(false);
@@ -50,10 +50,10 @@ switch_int (%garden_lyra_varbit) {
 [proc,garden_lyra_seeds]
 def_boolean $pink = false;
 def_boolean $yellow = false;
-if (%garden_lyra_varbit = 3 | (inv_total(inv, garden_orchid_pink_seed) = 0 & inv_total(bank, garden_orchid_pink_seed) = 0)) {
+if (%garden_lyra_varbit = 3 | (~garden_has_seed(garden_orchid_pink_seed) = false)) {
     $pink = true;
 }
-if (%garden_lyra_varbit = 3 | (inv_total(inv, garden_orchid_yellow_seed) = 0 & inv_total(bank, garden_orchid_yellow_seed) = 0)) {
+if (%garden_lyra_varbit = 3 | (~garden_has_seed(garden_orchid_yellow_seed) = false)) {
     $yellow = true;
 }
 if (inv_freespace(inv) < 1) {
@@ -150,7 +150,7 @@ while (true = true) {
 // Kragen
 [opnpc1,kragen]
 if (~garden_gathering = true) {
-    if (%garden_kragen_varbit ! 2 | (inv_total(inv, garden_snowdrop_seed) = 0 & inv_total(bank, garden_snowdrop_seed) = 0)) {
+    if (%garden_kragen_varbit ! 2 | (~garden_has_seed(garden_snowdrop_seed) = false)) {
         @garden_kragen;
     }
 }
@@ -259,7 +259,7 @@ if (~garden_gathering = false) {
 if (%garden_elstan_varbit ! 4) {
     return(true);
 }
-if (inv_total(inv, garden_delphinium_seed) = 0 & inv_total(bank, garden_delphinium_seed) = 0) {
+if (~garden_has_seed(garden_delphinium_seed) = false) {
     return(true);
 }
 return(false);
@@ -454,5 +454,23 @@ switch_loc ($patch) {
             return(true);
         }
     case default :
+}
+return(false);
+
+// Seeds carried, banked or already in the Queen's garden are not lost.
+[proc,garden_has_seed](obj $seed)(boolean)
+if (inv_total(inv, $seed) > 0 | inv_total(bank, $seed) > 0) {
+    return(true);
+}
+def_int $planted = 0;
+switch_obj ($seed) {
+    case garden_orchid_pink_seed : $planted = %garden_orchids_pink_varbit;
+    case garden_orchid_yellow_seed : $planted = %garden_orchids_yellow_varbit;
+    case garden_snowdrop_seed : $planted = %garden_snowdrops_varbit;
+    case garden_delphinium_seed : $planted = %garden_delphiniums_varbit;
+    case garden_vine_seed : $planted = %garden_vines_varbit;
+}
+if ($planted >= 4) {
+    return(true);
 }
 return(false);

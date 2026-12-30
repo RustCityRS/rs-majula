@@ -65,6 +65,9 @@ switch_obj (last_useitem) {
     case scarecrow_complete : @farming_place_scarecrow;
     case watering_can_1, watering_can_2, watering_can_3, watering_can_4, watering_can_5, watering_can_6, watering_can_7, watering_can_8 : @farming_water;
     case plant_cure : @farming_cure;
+    // Garden of Tranquility's seeds grow in the palace garden alone.
+    case garden_delphinium_seed, garden_rosebush_seed_white, garden_rosebush_seed_red, garden_rosebush_seed_pink, garden_snowdrop_seed, garden_vine_seed, garden_orchid_pink_seed, garden_orchid_yellow_seed :
+        mes("You can only plant those in the Varrock Palace garden.");
     case default : ~displaymessage(^dm_default);
 }
 

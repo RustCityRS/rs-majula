@@ -15,7 +15,7 @@ switch_obj (last_useitem)
     case wolf_bones : @make_wolf_bone_tips;
     // Tears of Guthix: the magic stone, chiselled into a bowl (quest_tog).
     case tog_stone : @tog_make_bowl;
-    case blankrune : @chisel_rune_essence;
+    case blankrune, blankrune_high : @chisel_rune_essence;
     // Gunnar's Ground: the ring used on the chisel (romcom_engrave.rs2).
     case romcom_quest_ring : ~romcom_engrave_wrong_way;
     // Quarried granite splits into smaller blocks (skill_mining/scripts/granite.rs2).
@@ -32,8 +32,7 @@ if (map_members = ^false) {
     mes(^mes_members_feature);
     return;
 }
-inv_del(inv, blankrune, 1);
-inv_add(inv, rune_shards, 1);
+inv_setslot(inv, last_useslot, rune_shards, 1);
 mes("You break up the rune essence into shards.");
 
 //--- Label to craft a gem

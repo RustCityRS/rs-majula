@@ -1,0 +1,163 @@
+// Garden of Tranquility: Bernald's diseased vines, Alain's stronger cure and the rune
+// dust. Lines: RuneScape Wiki transcript. %garden_bernald_varbit (unsourced stage
+// numbers; the vines' multiloc shows them cured from 4): 1 deal accepted, 2 plant cure
+// tried, 3 Alain has told, 4 vines cured, 5 seeds given.
+
+[opnpc1,bernald]
+if (~garden_gathering = false) {
+    ~displaymessage(^dm_default);
+    return;
+}
+switch_int (%garden_bernald_varbit) {
+    case 0 : @garden_bernald;
+    case 1 :
+        ~chatplayer("<p,quiz>Can you suggest any way that I can cure these grapevines?");
+        ~chatnpc("<p,neutral>I thought you were the one with horticultural knowledge here. How would you normally cure plant diseases?");
+    case 2 :
+        ~chatnpc("<p,quiz>Plant cure not doing the trick, eh?");
+        ~chatplayer("<p,quiz>I don't understand – it's worked with everything else.");
+        ~chatnpc("<p,neutral>That grapevine disease must be much stronger than the usual. You'll need something a bit more potent to cut out that infection.");
+        ~chatplayer("<p,quiz>Do you know of any stronger cures?");
+        ~chatnpc("<p,neutral>No, I don't – but I know of a man who might. Not far from here there's a druid gardener who goes by the name of Alain. He's an expert on things like this, so they tell me.");
+        ~chatplayer("<p,quiz>Why didn't you just go and ask him yourself?");
+        ~chatnpc("<p,neutral>These vines are very precious indeed. I could not hazard the risk that someone would steal my grapes while I was away – they may be diseased, but they still contain Burthorpe vine seeds.");
+    case 3 :
+        ~chatnpc("<p,quiz>Have you spoken to Alain yet?");
+        ~chatplayer("<p,neutral>Yes. He has given me some knowledge so that I can make a more potent plant cure.");
+        ~chatnpc("<p,neutral>Let's hope that it does the job, then.");
+    case 4 :
+        ~chatnpc("<p,happy>My vines are cured! You have worked a wonder here, <displayname>! Here, you can have those seeds like I promised.");
+        @garden_bernald_seeds;
+    case default :
+        if (~garden_has_seed(garden_vine_seed) = true) {
+            ~chatplayer("<p,quiz>How are your grapes coming along?");
+            ~chatnpc("<p,happy>Marvellously, thanks to your help, <displayname>.");
+            return;
+        }
+        ~chatplayer("<p,quiz>Do you have any more Burthorpe Vine seeds?");
+        ~chatnpc("<p,quiz>What did you do with the ones I gave you?");
+        ~chatplayer("<p,sad>Erm...");
+        @garden_bernald_seeds;
+}
+
+[label,garden_bernald]
+~chatnpc("<p,quiz>Do you know anything about grapevine diseases?");
+~chatplayer("<p,quiz>I might – what's the problem?");
+~chatnpc("<p,neutral>You see those grapevines over there?");
+~chatplayer("<p,neutral>Yes. They don't look too happy at the moment.");
+~chatnpc("<p,sad>They've come down with some strange disease that I've never encountered before. I've tried everything with them, but nothing seems to work. If it carries on like this I will lose all this year's crops.");
+~chatplayer("<p,neutral>I could probably help you with that, but I'd need something in return.");
+~chatnpc("<p,happy>Anything, you just need to ask!");
+~chatplayer("<p,neutral>Well, I'd like a supply of Burthorpe Vine seeds.");
+~chatnpc("<p,sad>I'm afraid I can't do that.");
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("I thought you said anything!", 1, "[Charm] But it is the only way that these vines will be cured.", 2);
+}
+if ($choice = 1) {
+    ~chatplayer("<p,angry>I thought you said anything!");
+    ~chatnpc("<p,neutral>I'm afraid that is the one thing I cannot give you. Burthorpe vine has been bred over many years and many generations of my family. I could never give away something so special.");
+    ~chatnpc("<p,sad>I mean, we almost lost the plant to the troll invasion. I have worked as hard as I can to keep these vines alive down here, but the soil is all wrong.");
+    return;
+}
+~chatplayer("<p,neutral>But it is the only way that these vines will be cured.");
+~chatnpc("<p,neutral>Hmm, you may be right. If I lose these crops what use are more seeds to me, when I have gone out of business? Very well then, this is the deal – cure my vines and I will give you some Burthorpe Vine seeds.");
+if (~p_choice2("I accept the deal.", 1, "Actually, it seems like a lot of hard work for nothing.", 2) = 2) {
+    ~chatplayer("<p,neutral>Actually, it seems like a lot of hard work for nothing.");
+    ~chatnpc("<p,angry>I wouldn't call the last living example of this rare plant 'nothing' if I were you. Very well, I shall find someone else to assist me.");
+    return;
+}
+~chatplayer("<p,happy>I accept the deal.");
+~chatnpc("<p,happy>Oh, thank you! Please speak to me again when you've cured the vines and, hence, saved my livelihood and an important part of Burthorpe's history.");
+%garden_bernald_varbit = 1;
+
+[label,garden_bernald_seeds]
+if (inv_total(inv, garden_vine_seed) = 0 & inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>I would give you some, but you don't appear to have room to carry them.");
+    return;
+}
+~chatnpc("<p,happy>Yes, here you go – I hope they grow for you.");
+inv_add(inv, garden_vine_seed, 4);
+%garden_bernald_varbit = 5;
+~objbox(garden_vine_seed, "Bernald gives you some Burthorpe Vine seeds.", 250, 0, 0);
+
+[opnpc1,alain]
+if (~garden_gathering = false | %garden_bernald_varbit ! 2) {
+    ~displaymessage(^dm_default);
+    return;
+}
+~chatplayer("<p,neutral>I need to ask you about strong plant cures.");
+~chatnpc("<p,neutral>Well, then, you've come to the right person – I researched exotic plant diseases as part of my druidic training. What is the affliction that you need to cure?");
+~chatplayer("<p,neutral>Bernald has got some seriously diseased grapevines. I tried plant cure on them, but it didn't seem to have any positive effect.");
+~chatnpc("<p,quiz>Ah, so is this the famous Burthorpe Vine?");
+~chatplayer("<p,neutral>The very one.");
+~chatnpc("<p,neutral>I'm afraid that my research did not extend to Burthorpe vine. Bernald and his ancestors have always closely guarded their heritage. In fact, I'm surprised that he has involved you.");
+~chatnpc("<p,neutral>Although I am pretty sure that it is a sign of how desperate he must be. Those vines were all burned or eaten by the trolls when they invaded, after all. If the vine is sick he must be at the end of his teather.");
+~chatplayer("<p,neutral>Er, I did have some...assistance with persuading him.");
+~chatnpc("<p,neutral>I see. Well, if it involves some unnatural power I would rather not know. I prefer the use of power that can be brought forth from the plants around us.");
+def_int $choice = 1;
+if (inv_total(worn, ring_of_charos_unlocked) > 0) {
+    $choice = ~p_choice2("Are you sure there's nothing you can suggest?", 1, "[Charm] You're hiding something from me.", 2);
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>You're hiding something from me.");
+    ~chatnpc("<p,angry>This is the power you are abusing!! I feel it now – it emanates from the ring you wear, a festering fountain of corruption that appalls my very soul!!!");
+    ~chatplayer("<p,sad>Oh, sorry. I forgot that it only works on the weak-minded.");
+    ~chatnpc("<p,angry>You, <displayname>, are the one who must be weak-minded, if you consider using such a dreadful weapon. Beware – it may one day be your downfall.");
+    return;
+}
+~chatplayer("<p,quiz>Are you sure there's nothing you can suggest?");
+~chatnpc("<p,neutral>Well...");
+~chatnpc("<p,neutral>There is one thing you could try. One of the most potent cures I have discovered involves using the natural power held within a very special mineral, but it is a very closely guarded secret.");
+~chatplayer("<p,quiz>Do you mean the rune essence?");
+~chatnpc("<p,shock>You know of that?!? Then I can do no further harm here. You can make a potent plant cure by mixing some crumbled rune essence into a normal plant cure. This may possibly cure Bernald's vines.");
+~chatplayer("<p,happy>Thank you Alain, I will try it out immediately!");
+%garden_bernald_varbit = 3;
+
+[oplocu,garden_burthorpe_vines]
+def_int $stage = %garden_bernald_varbit;
+if (~garden_gathering = false | $stage < 1 | $stage > 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = plant_cure) {
+    inv_setslot(inv, last_useslot, vial_empty, 1);
+    mes("You treat the diseased grapevines with plant cure...");
+    mes("...but it doesn't seem to make any difference.");
+    if ($stage = 1) {
+        %garden_bernald_varbit = 2;
+    }
+    return;
+}
+if (last_useitem = plant_cure_strong) {
+    inv_setslot(inv, last_useslot, vial_empty, 1);
+    mes("You treat the diseased grapevines with strong plant cure...");
+    mes("...and they blossom with new-found life!");
+    %garden_bernald_varbit = 4;
+    return;
+}
+~displaymessage(^dm_default);
+
+// Rune shards: ground with a pestle and mortar (2011 wiki), or on an anvil (wiki
+// transcript), which smithing.rs2's [oplocu,_anvil] sends here.
+[opheldu,rune_shards]
+if (last_useitem ! pestle_and_mortar) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_slot, rune_dust, 1);
+mes("You grind the rune shards into dust.");
+
+[label,garden_anvil_shards]
+inv_setslot(inv, last_useslot, rune_dust, 1);
+mes("You grind the rune shards into dust.");
+
+// Only once Alain has told how.
+[opheldu,rune_dust]
+if (last_useitem ! plant_cure | ~garden_gathering = false | %garden_bernald_varbit ! 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_setslot(inv, last_useslot, plant_cure_strong, 1);
+inv_del(inv, rune_dust, 1);
+mes("You mix the rune dust into the plant cure.");

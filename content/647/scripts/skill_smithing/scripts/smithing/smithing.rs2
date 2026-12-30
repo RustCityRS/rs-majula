@@ -184,6 +184,13 @@ return (null);
 
 
 [oplocu,_anvil]
+// Garden of Tranquility's rune essence and shards (wiki transcript).
+if (last_useitem = blankrune | last_useitem = blankrune_high) {
+    @chisel_rune_essence;
+}
+if (last_useitem = rune_shards) {
+    @garden_anvil_shards;
+}
 if (~in_tutorial_island(coord) = true) {
     // This happens with any item, not just bars.
     if (%varplayer_419 < ^newbie_mining_instructor_before_smelt_bronze_bar) {

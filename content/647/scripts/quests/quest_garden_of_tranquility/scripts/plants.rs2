@@ -164,6 +164,9 @@ if ($count > 0) {
 if (inv_total(inv, garden_white_tree_plantpot_shoot_watered) > 0 | inv_total(bank, garden_white_tree_plantpot_shoot_watered) > 0) {
     settimer(garden_sapling, 300);
 }
+if (~garden_is_growing = true) {
+    settimer(garden_grow, 100);
+}
 
 // Brother Althric
 [label,garden_althric]

@@ -1,5 +1,7 @@
 [opheldu,hammer]
 switch_obj (last_useitem) {
     case red_topaz, opal, jade, uncut_red_topaz, uncut_opal, uncut_jade : mes("You can't think of any reason to do this.");
+    // Garden of Tranquility: a hammer breaks rune essence as a chisel does.
+    case blankrune, blankrune_high : @chisel_rune_essence;
     case default : ~displaymessage(^dm_default);
 }

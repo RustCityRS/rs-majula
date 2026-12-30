@@ -111,8 +111,22 @@ if (inv_freespace(inv) = 0) {
 inv_add(inv, garden_list, 1);
 
 [opnpcu,ellamaria]
-if (%garden_quest >= ^garden_started & %garden_quest < ^garden_complete & (last_useitem = garden_list | last_useitem = garden_trolley_obj)) {
+if (%garden_quest >= ^garden_started & %garden_quest < ^garden_complete & (last_useitem = garden_list | last_useitem = garden_trolley_obj | last_useitem = garden_white_tree_shoot | last_useitem = garden_white_tree_plantpot_shoot | last_useitem = garden_white_tree_plantpot_shoot_watered | last_useitem = garden_white_tree_plantpot_sapling)) {
     ~chatnpc("<p,neutral>Very good peasant, thank you for showing one that, but one has given you a job to do. Do it.");
+    return;
+}
+def_string $flower = "";
+switch_obj (last_useitem) {
+    case garden_delphinium_seed : $flower = "delphiniums";
+    case garden_rosebush_seed_white : $flower = "white rosebushes";
+    case garden_rosebush_seed_red : $flower = "red rosebushes";
+    case garden_rosebush_seed_pink : $flower = "pink rosebushes";
+    case garden_snowdrop_seed : $flower = "snowdrops";
+    case garden_orchid_pink_seed : $flower = "pink orchids";
+    case garden_orchid_yellow_seed : $flower = "yellow orchids";
+}
+if (%garden_quest >= ^garden_started & %garden_quest < ^garden_complete & compare($flower, "") ! 0) {
+    ~chatnpc("<p,neutral>Very good peasant, you've got the seed; but it's <$flower> that one wishes, not seeds. Plant it in the <$flower> patch, and let it grow.");
     return;
 }
 ~displaymessage(^dm_default);
