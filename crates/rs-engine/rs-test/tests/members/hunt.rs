@@ -294,7 +294,16 @@ fn some_monsters_are_peaceful_in_one_place_and_stay_so_after_a_fight() {
                 });
                 npc.unwrap_or_else(|| panic!("{name}, inside: {inside}")).npc.uid.nid()
             };
+            // Into the place away from its monsters, as a player comes in: the trigger that makes
+            // it peaceful runs the tick after.
+            let arrive = |engine: &mut Engine, client: &HarnessClient| {
+                let (x, z) = (square.0 << 6, square.1 << 6);
+                engine.harness_telejump(client.pid, x + 1, 0, z + 1);
+                engine.tick();
+                engine.tick();
+            };
             let nid = find(engine, true);
+            arrive(engine, &client);
             assert!(!turns_on(engine, &mut client, nid, 30), "{name}: attacks first");
 
             client.op_npc(2, nid);
@@ -313,6 +322,7 @@ fn some_monsters_are_peaceful_in_one_place_and_stay_so_after_a_fight() {
             }
             let target = engine.get_npc(nid).unwrap().npc.interaction.target;
             assert!(target.is_none(), "{name}: lets go of a player who left");
+            arrive(engine, &client);
             assert!(
                 !turns_on(engine, &mut client, nid, 30),
                 "{name}: attacks first after a fight"
