@@ -216,7 +216,7 @@ return(^true);
 ~chatplayer("<p,neutral>Here's the red mahogany you asked for.");
 // The key ring and two lamps take three slots; the logs go first and free theirs.
 if(add(inv_freespace(inv), inv_total(inv, favour_mahogany_log)) < 3) {
-    // Unsourced: 2011's words for a full backpack here. Nothing is taken until there is room.
+    // The full-backpack line is Lost City's plain one; no 2011 sheet shows this refusal. Nothing is taken until there is room.
     ~mesbox("You don't have enough inventory space.");
     return;
 }

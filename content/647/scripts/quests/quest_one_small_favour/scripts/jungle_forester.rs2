@@ -44,7 +44,7 @@ if($stage >= ^one_small_favour_forester_back) {
 [label,forester_take]
 ~chatplayer("<p,neutral>Ok, I'll take your hatchet to get it sharpened.");
 if(inv_freespace(inv) < 1) {
-    // Unsourced: 2011's words for a full backpack here. The stage waits until the hatchet is taken.
+    // The full-backpack line is Lost City's plain one; no 2011 sheet shows this refusal. The stage waits until the hatchet is taken.
     ~mesbox("You don't have enough inventory space.");
     return;
 }
