@@ -314,7 +314,7 @@ fn win_approval(engine: &mut Engine, client: &mut HarnessClient) {
     panic!("approval is {}", varbit(engine, client, "misc_approval"));
 }
 
-fn play(username: &str, p: &Partner) {
+fn play(username: &'static str, p: &'static Partner) {
     let _g = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let _ = engine.script_errors.take();
