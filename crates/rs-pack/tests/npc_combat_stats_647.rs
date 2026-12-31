@@ -62,6 +62,10 @@ const KNOWN: &str = "tests/npc_combat_stats_647.known.tsv";
 const LEVELS: &str = "tests/npc_combat_stats_647.levels.tsv";
 const DROPS: &str = "tests/npc_combat_stats_647.drops.tsv";
 const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
+/// The rows of each list. Lower a number with each row removed; never raise one.
+const KNOWN_ROWS: usize = 14;
+const LEVELS_ROWS: usize = 183;
+const DROPS_ROWS: usize = 907;
 const COLUMNS: [&str; 18] = [
     "npc",
     "life",
@@ -138,12 +142,20 @@ fn what(npcs: &Sections, npc: &str) -> String {
 }
 
 /// Holds the found npcs against a known list of `npc<TAB>reason` rows. A found npc without a row
-/// fails, and so does a row whose npc is no longer found, so the list only shrinks.
-fn hold(mut found: BTreeMap<String, String>, known: &str) {
+/// fails, and so does a row whose npc is no longer found. `rows` is the list's length, held here so
+/// that a new row does not pass by itself.
+fn hold(mut found: BTreeMap<String, String>, known: &str, rows: usize) {
     let mut faults = Vec::new();
     let total = found.len();
-    for row in fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(known))
-        .unwrap_or_default()
+    let list = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(known)).unwrap();
+    let listed = list
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .count();
+    if listed != rows {
+        faults.push(format!("{known} has {listed} rows, not {rows}: it can only shrink"));
+    }
+    for row in list
         .lines()
         .filter(|l| !l.is_empty() && !l.starts_with('#'))
     {
@@ -176,7 +188,7 @@ fn attackable_npcs_in_the_world_can_fight() {
             (npc, fault)
         })
         .collect();
-    hold(found, KNOWN);
+    hold(found, KNOWN, KNOWN_ROWS);
 }
 
 /// The combat level of the formula at the top of this file, from what `all.npc` writes.
@@ -205,7 +217,7 @@ fn combat_levels_give_the_combat_level_shown() {
             found.insert(npc, fault);
         }
     }
-    hold(found, LEVELS);
+    hold(found, LEVELS, LEVELS_ROWS);
 }
 
 /// The npcs and categories that have their own death script.
@@ -245,7 +257,7 @@ fn what_a_monster_leaves_is_written() {
             (npc, fault)
         })
         .collect();
-    hold(found, DROPS);
+    hold(found, DROPS, DROPS_ROWS);
 }
 
 /// A value of an npc's `param=<name>,<value>`.
