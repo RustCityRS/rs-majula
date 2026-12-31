@@ -11,6 +11,9 @@ if (%afr_quest = ^afr_feathers_given) {
 if (%afr_quest = ^afr_kringk_done) {
     @afr_balnea_insects;
 }
+if (%afr_quest = ^afr_bugs_gone) {
+    @afr_balnea_debrief;
+}
 if (%afr_quest ! ^afr_started) {
     ~displaymessage(^dm_default);
     return;
@@ -217,3 +220,12 @@ if (npc_finduid(npc_uid) = true) {
     npc_facesquare(coord);
 }
 ~chatnpc_specific("Balnea", afr_balnea_final_graphics, $line);
+
+[label,afr_balnea_debrief]
+~chatplayer("<p,neutral>I've sorted out the insect problem. Seegud says it's under control and she can organise the childs-, um, children to keep the fires lit.");
+~afr_balnea("<p,neutral>Fabulous! That's a load off my mind. Those pools were completely unuseable thanks to those horrid insects.");
+~chatplayer("<p,neutral>Wow, you almost sounded human there for a moment.");
+~afr_balnea("<p,neutral>Don't worry. It'll pass.");
+~chatplayer("<p,neutral>So, when's the big opening?");
+%afr_quest = ^afr_debriefed;
+~afr_balnea("<p,neutral>Well, unfortunately, there's still one last outstanding matter.");

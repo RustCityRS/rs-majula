@@ -1,0 +1,285 @@
+// Seegud's spa pools. Dialogue and messages: youtube H5bwrsnotqU (2009-02-09) and SeScHFmuPX0
+// (2008-02-03). The stone recipes are read from the five stone pile models in the cache. Pits 1 to 5
+// stand by the mud, sulphur, Bandos (copper), salt-water and thermal pools.
+[opnpc1,afr_ogress_shamen]
+if (%afr_quest = ^afr_bugs | %afr_quest = ^afr_seegud_told) {
+    @afr_seegud_instructions;
+}
+if (%afr_quest = ^afr_fire_failed) {
+    @afr_seegud_mixed_up;
+}
+if (%afr_quest = ^afr_mixed_up) {
+    if (~afr_pits_done = true) {
+        @afr_seegud_sorted;
+    }
+    @afr_seegud_mixed_up;
+}
+// Seegud's everyday exchange (wiki Seegud, revid 552752).
+~chatplayer("<p,neutral>Hello, there! Nice day, isn't it?");
+~chatnpc("<p,neutral>Hmph, it an okay day. Not so sure is nice day. Bit sticky, bit hot. Makes my bones itch.");
+~chatplayer("<p,neutral>Makes your bones...itch? How does that work?");
+~chatnpc("<p,neutral>When you get old, you understand.");
+
+[label,afr_seegud_instructions]
+~chatplayer("<p,neutral>So, Balnea tells me you know how to get rid of those annoying insects hovering around the pools?");
+~chatnpc("<p,neutral>Yes-yes, me surprised you humans haven't figured out about buzzy buzzy-repelling smoke for yourselfs. You not have nice, tough skin like ogres.");
+~chatplayer("<p,neutral>Yes, well, we're generally smart enough to not build our towns in the middle of insect-infested mud pits.");
+~chatnpc("<p,neutral>Pah! When you tough like ogres, you no worry about a few little buzzy-buzzies.");
+~chatplayer("<p,neutral>Yeah, okay, so ogres are tough and wonderfully bug-proof; humans are soft little bundles of insect bait.");
+~chatnpc("<p,neutral>Now you understand!");
+~chatplayer("<p,neutral>Great. So, how do I get rid of these pesky little things?");
+~chatnpc("<p,neutral>Listen close, I give you instructions.");
+~chatnpc("<p,neutral>You may notice dat we have several different pools here. Each pool is made up of different stuffs.");
+~chatnpc("<p,neutral>An' each pool attracts different type of buzzy-buzzies.");
+~chatplayer("<p,neutral>All the bugs look pretty much the same to me.");
+~chatnpc("<p,neutral>Pah! Shows what you know, human. Dey may not look different, but it take different thing to get rid of each kind of buzzy.");
+~chatplayer("<p,neutral>What do you mean?");
+~chatnpc("<p,neutral>By each pool, you find fire pit where you need start fire, burning stuffs to make de smells dat buzzy-buzzies hate most.");
+~chatnpc("<p,neutral>Dat easy. I do all de hard work for you already.");
+~chatnpc("<p,neutral>I too busy an' too old to keep walkin' around, keepin' fires goin', an' it difficult to remember what to burn where. So, I left piles of stones by each fire pit dat remind me what to burn.");
+~chatplayer("<p,neutral>Piles of stones?");
+~chatnpc("<p,neutral>Yes, I use different colours and shapes for each stuffs I have to burn. All you need do is look at pile of stones, see what colours there are. I use different type of stone for each material.");
+~chatplayer("<p,neutral>So, what stones stand for what material?");
+~chatnpc("<p,neutral>Listen close an' I tells you.");
+~chatnpc("<p,neutral>When you see long, brown rock: add euc'lyptus log to fire. Every fire needs euc'lyptus log.");
+~chatnpc("<p,neutral>When you see green, lump-shaped rock: add fever grass.");
+~chatnpc("<p,neutral>When you see red, round rock: use primweed.");
+~chatnpc("<p,neutral>When you see yellow, egg-shaped rock: put in tansymum.");
+~chatnpc("<p,neutral>When you see orange, squarish rock: add stinkbloom.");
+~chatnpc("<p,neutral>When you see tall, purple rock: add lavender to de fire.");
+~chatplayer("<p,neutral>Okay, I think I've got that. I'll go look for these piles of stones and start some fires.");
+if (%afr_quest = ^afr_bugs) {
+    // Which plant each stone colour really stands for, this player's own.
+    %afr_insect_puzzle_setting = random(8);
+    %afr_quest = ^afr_seegud_told;
+}
+~chatnpc("<p,neutral>Good-good. Come back if you forget. It a lot to keep in head all at once.");
+
+[label,afr_seegud_mixed_up]
+~chatplayer("<p,neutral>There seems to be something wrong. I tried to start the fire as you suggested, but it didn't work and those little ogre children are acting rather suspiciously.");
+~chatnpc("<p,neutral>Hmm. Me see. Little wee ogre childs often very up-to-no-good these days. Not like when I was wee ogre childs - we very good then.");
+~chatplayer("<p,neutral>Yes, I'm sure you were. That hardly helps us now, though, does it?");
+~chatnpc("<p,neutral>No, not so much.");
+~chatplayer("<p,neutral>So, what's the bottom line, here?");
+~chatnpc("<p,neutral>I say dat those little ogre childs undo all me hard work - mix up my rocks. Too bad for you. You going to have to find out what they did.");
+~chatplayer("<p,neutral>So, can you remember what materials had to be burnt at each pool? If you could just tell me what needs burning where, I could build the fires.");
+~chatnpc("<p,neutral>Afraid dat a bit difficult. Too many fires, lots of different things to burn.");
+~chatnpc("<p,neutral>I remembers one thing - every fire need euc'lyptus log, but apart from that, it not easy to remember what went where. Dat's why I make the stone piles. Need something to aid memory.");
+~chatplayer("<p,neutral>You don't remember what went where? This is hopeless! I can't try every combination of materials with each fire pit and just hope one of them works!");
+~chatnpc("<p,neutral>Hmm...let me think. Dis may not be as bad as it seems. Ogre childs, dey playful and mischievous, but not really bad-hearted.");
+~chatnpc("<p,neutral>Also, young ogre childs don't have tough skin yet. Dey wouldn't want buzzy-buzzy bites when using pools any more than you, human.");
+~chatplayer("<p,neutral>So, what are you thinking?");
+~chatnpc("<p,neutral>Maybe we lucky and dey not make too much of a mess of things. Perhaps they just switch around which stone means which burning stuffs.");
+~chatnpc("<p,neutral>If so, all you need do is figure out what stone dey swapped for what.");
+~chatplayer("<p,neutral>Ah, I see! If they've just switched what stone represents which item, I just need to figure out what each stone means now!");
+if (%afr_quest = ^afr_fire_failed) {
+    %afr_quest = ^afr_mixed_up;
+}
+~chatnpc("<p,neutral>Dat right, human. Good luck!");
+
+[label,afr_seegud_sorted]
+~chatplayer("<p,neutral>I've sorted out that insect problem for you.");
+~chatnpc("<p,neutral>Thank you much, human! You may be scrawny, but you not bad thinker. I make sure the little ogre childs keep fires lit so buzzy-buzzies stay away.");
+~chatplayer("<p,neutral>That sounds like a good idea.");
+~chatnpc("<p,neutral>You can tell Balnea-woman dat de buzzy-buzzies have buzzed their last.");
+%afr_quest = ^afr_bugs_gone;
+~chatplayer("<p,neutral>Will do. Thanks for your help.");
+
+[oploc1,afr_fever_grass_bush]
+@afr_pick_plant(afr_fever_grass);
+
+[oploc1,afr_lavender_bush]
+@afr_pick_plant(afr_lavender);
+
+[oploc1,afr_tansymum_bush]
+@afr_pick_plant(afr_tansymum);
+
+[oploc1,afr_primweed_bush]
+@afr_pick_plant(afr_primweed);
+
+[oploc1,afr_stinkbloom_bush]
+@afr_pick_plant(afr_stinkbloom);
+
+[label,afr_pick_plant](obj $plant)
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(human_pickupfloor, 0);
+p_delay(0);
+inv_add(inv, $plant, 1);
+
+[oplocu,afr_pit1]
+@afr_pit_use(1);
+
+[oplocu,afr_pit2]
+@afr_pit_use(2);
+
+[oplocu,afr_pit3]
+@afr_pit_use(3);
+
+[oplocu,afr_pit4]
+@afr_pit_use(4);
+
+[oplocu,afr_pit5]
+@afr_pit_use(5);
+
+[label,afr_pit_use](int $pit)
+if (%afr_quest < ^afr_seegud_told | %afr_quest >= ^afr_bugs_gone | ~afr_pit_state($pit) = 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (last_useitem = tinderbox) {
+    @afr_pit_light($pit);
+}
+def_int $bit;
+def_string $name;
+$bit, $name = ~afr_material(last_useitem);
+if ($bit < 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+$bit = calc(($pit - 1) * 6 + $bit);
+if (testbit(%afr_pit_contents, $bit) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, last_useitem, 1);
+%afr_pit_contents = setbit(%afr_pit_contents, $bit);
+~afr_set_pit($pit, 1);
+mes("You place the <$name> in the fire pit.");
+
+// A material's bit within a pit (0 the log, then the plants), or -1.
+[proc,afr_material](obj $obj)(int, string)
+switch_obj ($obj) {
+    case eucalyptus_logs : return(0, "eucalyptus logs");
+    case afr_fever_grass : return(1, "fever grass");
+    case afr_primweed : return(2, "primweed");
+    case afr_tansymum : return(3, "tansymum");
+    case afr_stinkbloom : return(4, "stinkbloom");
+    case afr_lavender : return(5, "lavender");
+}
+return(-1, "");
+
+[label,afr_pit_light](int $pit)
+def_int $start = calc(($pit - 1) * 6);
+def_int $have = getbit_range(%afr_pit_contents, $start, calc($start + 5));
+// A fire wants the log and something to burn on it.
+if (~afr_pit_state($pit) ! 1 | testbit($have, 0) = false | $have = 1) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $stage = %afr_quest;
+if ($stage > ^afr_seegud_told) {
+    mes("You attempt to light the fire.");
+}
+anim(human_createfire, 0);
+p_delay(3);
+anim(null, 0);
+%afr_pit_contents = clearbit_range(%afr_pit_contents, $start, calc($start + 5));
+// The very first fire fails whatever is in it: the children have been at the stones.
+if ($stage > ^afr_seegud_told & $have = ~afr_pit_recipe($pit)) {
+    ~afr_set_pit($pit, 3);
+    mes("The pungent smell makes the insects disperse.");
+    return;
+}
+~afr_set_pit($pit, 2);
+mes("The fire has a pungent aroma, but it doesn't seem to have any effect on the insects.");
+if ($stage = ^afr_seegud_told) {
+    %afr_quest = ^afr_fire_failed;
+    ~chatplayer("<p,neutral>How strange! I followed Seegud's instructions perfectly, but something isn't right.");
+    ~chatnpc_specific("Mischievious ogre child", afr_ogress_child1, "<p,neutral>Hee hee hee *snort* hee!");
+    ~chatplayer("<p,neutral>Hmm, suspicious. Perhaps I should talk to Seegud and see if she knows what's going on.");
+} else {
+    mes("Perhaps I need to try a different combination of materials.");
+}
+p_delay(2);
+mes("You let the fire die out.");
+~afr_set_pit($pit, 0);
+
+// The bits a pit must hold: the log, and the plant behind each colour in its stone pile.
+[proc,afr_pit_recipe](int $pit)(int)
+def_int $green;
+def_int $red;
+def_int $yellow;
+def_int $orange;
+def_int $purple;
+$green, $red, $yellow, $orange, $purple = ~afr_stone_plants(%afr_insect_puzzle_setting);
+switch_int ($pit) {
+    case 1 : return(setbit(setbit(1, $yellow), $red));
+    case 2 : return(setbit(setbit(1, $purple), $green));
+    case 3 : return(setbit(setbit(setbit(1, $purple), $red), $orange));
+    case 4 : return(setbit(setbit(1, $green), $red));
+}
+return(setbit(1, $yellow));
+
+// The plant (by its bit) each stone colour stands for: green, red, yellow, orange, purple. Seegud's
+// own key is 1, 2, 3, 4, 5.
+// STAND-IN: the eight mappings the 3-bit setting picks are not sourced; these keep no pool's
+// recipe what Seegud says it is.
+[proc,afr_stone_plants](int $setting)(int, int, int, int, int)
+switch_int ($setting) {
+    case 0 : return(2, 3, 4, 5, 1);
+    case 1 : return(5, 1, 2, 3, 4);
+    case 2 : return(3, 4, 5, 1, 2);
+    case 3 : return(4, 5, 1, 2, 3);
+    case 4 : return(2, 4, 5, 3, 1);
+    case 5 : return(3, 5, 2, 1, 4);
+    case 6 : return(4, 1, 2, 5, 3);
+}
+return(5, 3, 4, 1, 2);
+
+[proc,afr_pits_done]()(boolean)
+if (%afr_pit1_complete = 3 & %afr_pit2_complete = 3 & %afr_pit3_complete = 3
+    & %afr_pit4_complete = 3 & %afr_pit5_complete = 3) {
+    return(true);
+}
+return(false);
+
+[proc,afr_pit_state](int $pit)(int)
+switch_int ($pit) {
+    case 1 : return(%afr_pit1_complete);
+    case 2 : return(%afr_pit2_complete);
+    case 3 : return(%afr_pit3_complete);
+    case 4 : return(%afr_pit4_complete);
+}
+return(%afr_pit5_complete);
+
+[proc,afr_set_pit](int $pit, int $state)
+switch_int ($pit) {
+    case 1 : %afr_pit1_complete = $state;
+    case 2 : %afr_pit2_complete = $state;
+    case 3 : %afr_pit3_complete = $state;
+    case 4 : %afr_pit4_complete = $state;
+    case 5 : %afr_pit5_complete = $state;
+}
+
+[oploc2,afr_fire_pit_materials]
+def_int $pit;
+if (loc_coord = 0_40_44_43_44) {
+    $pit = 1;
+} else if (loc_coord = 0_39_44_38_34) {
+    $pit = 2;
+} else if (loc_coord = 0_39_44_23_29) {
+    $pit = 3;
+} else if (loc_coord = 0_40_44_2_49) {
+    $pit = 4;
+} else if (loc_coord = 0_40_44_19_49) {
+    $pit = 5;
+} else {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_int $start = calc(($pit - 1) * 6);
+mes("You have put the following items into the fire pit:");
+~afr_list_material(calc($start + 0), eucalyptus_logs);
+~afr_list_material(calc($start + 1), afr_fever_grass);
+~afr_list_material(calc($start + 2), afr_primweed);
+~afr_list_material(calc($start + 3), afr_tansymum);
+~afr_list_material(calc($start + 4), afr_stinkbloom);
+~afr_list_material(calc($start + 5), afr_lavender);
+
+[proc,afr_list_material](int $bit, obj $obj)
+if (testbit(%afr_pit_contents, $bit) = true) {
+    mes(oc_name($obj));
+}
