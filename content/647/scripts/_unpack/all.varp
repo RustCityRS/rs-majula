@@ -3964,9 +3964,12 @@ scope=perm
 // 977
 [tol_main]
 transmit=yes
+scope=perm
 
 // 978
 [tol_main2]
+transmit=yes
+scope=perm
 
 // 979
 [varplayer_979]
@@ -7772,13 +7775,25 @@ transmit=yes
 [varplayer_2070]
 
 // 2071
-[varplayer_2071]
+[tol_pipe_work1]
+// Tower of Life: where pipe pieces 1-3 have been moved to. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2072
-[varplayer_2072]
+[tol_pipe_work2]
+// Tower of Life: where pipe pieces 4-5 have been moved to. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2073
-[varplayer_2073]
+[tol_cage_work]
+// Tower of Life: the cage bars fixed, the view and the bar in hand. A cache varp nothing
+// else reads, kept on the server.
+transmit=no
+scope=perm
 
 // 2074
 [fairyrings_visited]

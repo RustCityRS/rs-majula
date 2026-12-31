@@ -1,0 +1,442 @@
+// Bonafido and his four builders: the builder's outfit and the test. Dialogue is the wiki
+// transcript (revision 37098200).
+
+// Bonafido, the head builder.
+[opnpc1,tol_npc_barry01]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (%tol_prog = ^tol_not_started) {
+    ~chatplayer("<p,neutral>Hi there.");
+    ~chatnpc("<p,neutral>A'up, how's it gowin'?");
+    ~chatplayer("<p,neutral>Not bad, thank you.");
+    ~chatplayer("<p,neutral>What are you building here?");
+    ~chatnpc("<p,neutral>Nowt at moment. We're on strike!");
+    ~chatplayer("<p,neutral>You're on strike? Whatever for?");
+    ~chatnpc("<p,neutral>Those strange alchemists are up ta somefin', best go ta one ov 'em.");
+    ~chatplayer("<p,neutral>Oh, okay.");
+    return;
+}
+if (%tol_prog = ^tol_started) {
+    ~chatplayer("<p,neutral>Are you Bonafido by any chance?");
+    ~chatnpc("<p,neutral>That I am.");
+    ~chatnpc("<p,neutral>How can I be of assistance?");
+    ~chatplayer("<p,neutral>Well, I've just spoken with Effigy about this tower. He tells me he hired you to work but you're on strike. Something about an extended tea break?");
+    ~chatnpc("<p,neutral>Extended cup o' char? E's got it all wrong. We know those alchemi-whatsits are up ta somefin' weird in building this tower, wot wiv all the machinery, and until we get some answers we're not movin a muscle.");
+    ~chatplayer("<p,neutral>Well, he wanted me to do something about it.");
+    ~chatplayer("<p,neutral>Is there no way I can convince you to continue?");
+    ~chatnpc("<p,neutral>Sorry.");
+    ~chatplayer("<p,neutral>Well, can I at least have a look inside the tower?");
+    ~chatnpc("<p,neutral>Only builders are allowed in there, like. You don't look much ov a builder to me.");
+    ~chatplayer("<p,neutral>I take offence at that! Give me a chance; you may be surprised.");
+    ~chatnpc("<p,neutral>Okay. Come to me kitted out like a builder - hard hat, some boots, scruffy trousers and shirt - and I'll let ya try out ta be one ov us.");
+    %tol_prog = ^tol_outfit;
+    ~chatplayer("<p,neutral>Count me in!");
+    return;
+}
+if (%tol_prog = ^tol_outfit) {
+    @tol_bonafido_test;
+}
+if (%tol_prog = ^tol_machines_reported) {
+    ~chatplayer("<p,neutral>I'm really getting annoyed with those alchemists.");
+    ~chatnpc("<p,neutral>Why?");
+    ~chatplayer("<p,neutral>Well, I completed the tower and I still have no idea what it does, and then as soon as I tell Effigy of my hard work, he doesn't say one word of thanks and legs it off into the tower!");
+    ~chatnpc("<p,neutral>Well, I'll be a rabbit in da eyes of a fox! Best ya chase after 'im then and get us our dosh! Don't you do a runner, now!");
+    ~chatplayer("<p,neutral>Don't worry, I'm not about to let Effigy get away with treating us builders like this!");
+    return;
+}
+if (%tol_prog = ^tol_created | %tol_prog = ^tol_asked) {
+    ~chatplayer("<p,neutral>You won't BELIEVE what I just saw!");
+    ~chatnpc("<p,neutral>What? What?");
+    ~chatplayer("<p,neutral>That tower is... a tower of life! I just witnessed with my very own eyes the creation of an homunculus!");
+    ~chatnpc("<p,neutral>A homanque-what?");
+    ~chatplayer("<p,neutral>Homunculus! They have found a way of creating life itself, but the creature they have made is not a happy being.");
+    ~chatnpc("<p,neutral>And our money?");
+    ~chatplayer("<p,neutral>Are you listening at all? This creature is very dangerous, it needs to be stopped! And fast!");
+    ~chatnpc("<p,neutral>I'm glad you've got the money sorted.");
+    return;
+}
+if (%tol_prog >= ^tol_mind_fixed) {
+    ~chatplayer("<p,neutral>Hi, Bonafido.");
+    ~chatnpc("<p,neutral>Hi. How's the tower?");
+    ~chatplayer("<p,neutral>Finished, really.");
+    ~chatnpc("<p,neutral>Looks like we're out of a job then.");
+    ~chatplayer("<p,neutral>Oh, I wouldn't worry about it. There are frequently new buildings required around Gielinor. I'm sure your services will be called upon again.");
+    return;
+}
+~chatplayer("<p,neutral>Hi again Bonafido.");
+~chatnpc("<p,neutral>Hi, '<displayname> the Builder'! Been into the tower yet?");
+~chatplayer("<p,neutral>Not yet, I'll go when I'm ready. I'm taking my time, may have a quick cup of tea first.");
+~chatnpc("<p,neutral>Hahaha.");
+
+[label,tol_bonafido_test]
+~chatplayer("<p,neutral>Hey, Bonafido.");
+~chatnpc("<p,neutral>Well, if it ain't ol' skinny bones.");
+if (~tol_wearing_outfit = false) {
+    ~chatplayer("<p,neutral>What clothes do I need?");
+    ~chatnpc("<p,neutral>Ya don't seem to be able ta remember anyfin'... Deary me.");
+    ~chatnpc("<p,neutral>Come back to me wearin' a hard hat, some scruffy trousers, a good top and some hard boots. Yow shud fand some around 'ere.");
+    return;
+}
+~chatplayer("<p,neutral>So...");
+~chatplayer("<p,neutral>How do I look?");
+~chatnpc("<p,neutral>Like a builder frew and frew... Good job! Nah, it's time to test yur skills.");
+~chatplayer("<p,neutral>Okay, what do you want me to build?");
+~chatnpc("<p,neutral>Build?");
+~chatnpc("<p,neutral>Hahaha, don't be a plonka!");
+~chatnpc("<p,neutral>It's not building skills that makes a true builder, you have to have the right mental attitude, yeah?");
+~chatnpc("<p,neutral>Let me see...");
+~chatnpc("<p,neutral>You've plenty of work to do, but you need a drink fast - what do you go for?");
+def_int $drink = ~p_choice3("Orange juice", 1, "Tea", 2, "Bottle of wine", 3);
+if ($drink = 1) {
+    ~chatplayer("<p,neutral>Orange juice.");
+    ~chatnpc("<p,neutral>What are you? A healthy builder? Of course, not juice!");
+    return;
+}
+if ($drink = 3) {
+    ~chatplayer("<p,neutral>Bottle of wine.");
+    ~chatnpc("<p,neutral>Ooh, get '<text_gender("Mr", "Miss")> Fancy Pants' here and <text_gender("his", "her")> posh wine. You're no builder.");
+    return;
+}
+~chatplayer("<p,neutral>Tea.");
+~chatnpc("<p,neutral>Bingo! Ain't nufin' betta.");
+~chatnpc("<p,neutral>Now, let's hear you whistle!");
+def_int $whistle = ~p_choice3("Do a little dance and whistle as loud as you can", 1, "Whistle a pretty tune", 2, "Whistle for attention", 3);
+if ($whistle = 1) {
+    if_close;
+    mes("You do a little dance and whistle as loud as you can.");
+    anim(emote_dance, 0);
+    p_delay(3);
+    ~chatnpc("<p,neutral>What on Gielinor are you doing? Get out of my sight.");
+    return;
+}
+if ($whistle = 2) {
+    if_close;
+    mes("You whistle a tune.");
+    anim(emote_cheer, 0);
+    p_delay(3);
+    ~chatnpc("<p,neutral>You know, you have quite a talent there.");
+    ~chatplayer("<p,neutral>Why thank you. Do you think I have what it takes to become a famous whistler?");
+    ~chatnpc("<p,neutral>No.");
+    ~chatplayer("<p,neutral>Oh.");
+    return;
+}
+if_close;
+mes("You whistle for attention.");
+anim(tol_player_whistle_beckon, 0);
+p_delay(3);
+~chatnpc("<p,neutral>Wahey! Nice one. Next question.");
+~chatnpc("<p,neutral>What's a good sign that you need to replace your trousers?");
+def_int $trousers = ~p_choice3("Your legs are getting a bit cold", 1, "They're ripped and full of holes", 2, "The colour is starting to fade", 3);
+if ($trousers = 2) {
+    ~chatplayer("<p,neutral>They're ripped and full of holes.");
+    ~chatnpc("<p,neutral>No, no, no. That's the only way they should be!");
+    return;
+}
+if ($trousers = 3) {
+    ~chatplayer("<p,neutral>The colour is starting to fade?");
+    ~chatnpc("<p,neutral>Oh no, mate, you're really not getting the hang of this are you?");
+    return;
+}
+~chatplayer("<p,neutral>Your legs are getting a bit cold?");
+~chatnpc("<p,neutral>Exactamondo! Glad to see you are thinking like a builder.");
+~chatplayer("<p,neutral>I am?");
+~chatnpc("<p,neutral>Yes, obviously if your legs are cold, you lost your trousers altogether!");
+~chatplayer("<p,neutral>That's just what I was thinking.");
+~chatnpc("<p,neutral>Now the last question - what do you do if you cut your finger?");
+def_int $finger = ~p_choice3("Cry", 1, "Carry on, it'll fix itself", 2, "Fetch a plaster and ointment", 3);
+if ($finger = 1) {
+    ~chatplayer("<p,neutral>Cry.");
+    ~chatnpc("<p,neutral>When was the last time you saw a builder cry?");
+    return;
+}
+if ($finger = 3) {
+    ~chatplayer("<p,neutral>Fetch a plaster and ointment.");
+    ~chatnpc("<p,neutral>Look, <displayname>, let me give you a bit of advice. If you want to look weak, that's the best way to go.");
+    return;
+}
+~chatplayer("<p,neutral>Carry on, it'll fix itself.");
+~chatnpc("<p,neutral>Yep, that's the one!");
+~chatplayer("<p,neutral>Suppose it could get infected then, but that'll just impress the lads all the more.");
+~chatnpc("<p,neutral>Exactly, you're gettin the hang of this quickly!");
+%tol_prog = ^tol_permitted;
+~chatnpc("<p,neutral>Cosmic! I canna see no reason why ya can't go in t'tower now. But be careful, there be some precarious situations in there.");
+~chatplayer("<p,neutral>So, what's left to build?");
+~chatnpc("<p,neutral>Well, there's a pipe system, a pressure machine and a strange cage up at the top that needs finishing off. The alchemists couldn't explain what they were for.");
+~chatplayer("<p,neutral>Thanks!");
+
+[proc,tol_wearing_outfit]()(boolean)
+if (inv_total(worn, tol_player_construction_hardhat) = 0) {
+    return(false);
+}
+if (inv_total(worn, tol_player_construction_shirt) = 0) {
+    return(false);
+}
+if (inv_total(worn, tol_player_construction_trousers) = 0) {
+    return(false);
+}
+if (inv_total(worn, tol_player_construction_boots) = 0) {
+    return(false);
+}
+return(true);
+
+// Said after each piece of the outfit is got.
+[proc,tol_outfit_tip]
+mes("Try the beckon emote while wearing an item of builders' clothing!");
+
+// The Beckon emote is a whistle while any of the clothing is on.
+[label,tol_beckon]
+if (inv_total(worn, tol_player_construction_hardhat) > 0 | inv_total(worn, tol_player_construction_shirt) > 0 | inv_total(worn, tol_player_construction_trousers) > 0 | inv_total(worn, tol_player_construction_boots) > 0) {
+    if_close;
+    mes("You whistle for attention.");
+    @controls_emote(tol_player_whistle_beckon);
+}
+@controls_emote(emote_beckon);
+
+// 'Black-eye': the hard hat.
+[opnpc1,tol_npc_builder01]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (inv_total(worn, tol_player_construction_hardhat) > 0) {
+    ~chatplayer("<p,neutral>Say, that's a nice helmet.");
+    ~chatnpc("<p,neutral>Why, thanks. Some would say as nice as the one you're wearing!");
+    return;
+}
+if (inv_total(inv, tol_player_construction_hardhat) > 0) {
+    ~chatplayer("<p,neutral>Say, that's a nice helmet.");
+    ~chatnpc("<p,neutral>Yes - just as nice as the one you're carrying I'd say.");
+    return;
+}
+if (%tol_prog < ^tol_outfit) {
+    ~chatplayer("<p,neutral>What's going on?");
+    ~chatnpc("<p,neutral>Ah, we be building this 'ere tower. Lookin' good ain't it?");
+    ~chatplayer("<p,neutral>It does look pretty impressive, but what are you doing hanging around?");
+    ~chatnpc("<p,neutral>Tea break, naturally.");
+    ~chatplayer("<p,neutral>Naturally. Not sure why I asked.");
+    ~chatnpc("<p,neutral>Fancy some?");
+    ~chatplayer("<p,neutral>Tea? Sure.");
+    ~chatnpc("<p,neutral>You'll find a kettle in the box to the-");
+    ~chatplayer("<p,neutral>Erm...yeah...no...sorry...gotta go.");
+    return;
+}
+~chatplayer("<p,neutral>Say, that's a nice helmet.");
+~chatnpc("<p,neutral>Why, thanks.");
+~chatplayer("<p,neutral>I was just wondering if you might be able to help me out with one?");
+if (inv_freespace(inv) = 0) {
+    ~chatnpc("<p,neutral>Well, I might consider it if you had space to carry one.");
+    ~chatplayer("<p,neutral>Ah, sorry.");
+    return;
+}
+~chatnpc("<p,neutral>Always glad to help a budding builder.");
+~chatnpc("<p,neutral>But first, prove your Construction knowledge by answering some questions.");
+~chatnpc("<p,neutral>How many nails does it take to make a rocking chair?");
+def_int $nails = ~p_choice3("One", 1, "Five", 2, "Three", 3);
+if ($nails = 1) {
+    ~chatplayer("<p,neutral>One?");
+    ~chatnpc("<p,neutral>One? How do you suppose to use a single nail?");
+    return;
+}
+if ($nails = 2) {
+    ~chatplayer("<p,neutral>Five?");
+    ~chatnpc("<p,neutral>Nope. Keep guessing!");
+    return;
+}
+~chatplayer("<p,neutral>Three?");
+~chatnpc("<p,neutral>Bingo! Okay, now what takes 3 planks, 3 cloths and 3 nails to make, and helps remove light from a room?");
+def_int $light = ~p_choice3("Torn curtains", 1, "A brown rug", 2, "Opulent curtains", 3);
+if ($light = 2) {
+    ~chatplayer("<p,neutral>A brown rug?");
+    ~chatnpc("<p,neutral>Of course, because that's what everyone needs - a rug up at their window.");
+    return;
+}
+if ($light = 3) {
+    ~chatplayer("<p,neutral>Opulent curtains?");
+    ~chatnpc("<p,neutral>Those curtains are not going to be in any way opulent.");
+    return;
+}
+~chatplayer("<p,neutral>Torn curtains?");
+~chatnpc("<p,neutral>Nice one. Last question: I like fish and I want to put some in my garden, but I need a special water feature. What materials would I require?");
+def_int $water = ~p_choice3("8 clay pieces and 3 limestone bricks", 1, "10 clay pieces", 2, "10 limestone bricks", 3);
+if ($water = 1) {
+    ~chatplayer("<p,neutral>8 clay pieces and 3 limestone bricks?");
+    ~chatnpc("<p,neutral>Oh, and you were so close!");
+    return;
+}
+if ($water = 3) {
+    ~chatplayer("<p,neutral>10 limestone bricks?");
+    ~chatnpc("<p,neutral>Guess again!");
+    return;
+}
+~chatplayer("<p,neutral>10 clay pieces?");
+~chatnpc("<p,neutral>That's it!");
+~chatnpc("<p,neutral>You seem to know your stuff. I got a spare helmet from a builder that died on... I mean, err, had to leave the job for greener pastures.");
+~chatplayer("<p,neutral>Greener pastures?");
+~chatplayer("<p,neutral>Fair enough.");
+if (inv_freespace(inv) = 0) {
+    return;
+}
+inv_add(inv, tol_player_construction_hardhat, 1);
+~tol_outfit_tip;
+~chatplayer("<p,neutral>Wait a minute! Is there blood on this helmet?");
+~chatnpc("<p,neutral>Erm, no, that's just, erm, paint. Yes, paint! That's what it is!");
+~chatplayer("<p,neutral>Oh, okay. Thanks. Bye.");
+~chatnpc("<p,neutral>Ha, gullible fool.");
+~chatplayer("<p,neutral>What?");
+~chatnpc("<p,neutral>Nothing.");
+
+// 'No fingers': the boots, out of his pocket.
+[opnpc1,tol_npc_builder02]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (inv_total(inv, tol_player_construction_boots) > 0 | inv_total(worn, tol_player_construction_boots) > 0) {
+    ~chatplayer("<p,neutral>Hi.");
+    ~chatnpc("<p,neutral>Still looking for boots?");
+    ~chatplayer("<p,neutral>Nope, not anymore.");
+    ~chatnpc("<p,neutral>Well, I am. Have you seen-");
+    ~chatplayer("<p,neutral>Oh no! I left the oven on! Got to go, sorry!");
+    return;
+}
+if (%tol_prog < ^tol_outfit) {
+    ~chatplayer("<p,neutral>You seem to like playing with danger, there.");
+    ~chatnpc("<p,neutral>They don't call me 'No-fingers' for nothing!");
+    ~chatplayer("<p,neutral>Well, correct me if I'm wrong, but you seem to have all your fingers.");
+    ~chatnpc("<p,neutral>It may seem that way, but I think you'll find I don't have any.");
+    ~chatplayer("<p,neutral>What?");
+    ~chatnpc("<p,neutral>These not be fingers. These 'ere be wooden fingers.");
+    ~chatplayer("<p,neutral>Wooden fingers?");
+    ~chatnpc("<p,neutral>Yep.");
+    ~chatplayer("<p,neutral>That's not possible, how could you move them?");
+    ~chatnpc("<p,neutral>Magic wood.");
+    ~chatplayer("<p,neutral>Yes, well I think I'd better be going now.");
+    return;
+}
+if (%tol_prog >= ^tol_permitted) {
+    ~chatplayer("<p,neutral>Hi.");
+    ~chatnpc("<p,neutral>Don't suppose you've seen any boots around here? Size nine, steel toed, brown leather...");
+    ~chatplayer("<p,neutral>Nope, not at all. I'd best be going. Have a nice day. Bye!");
+    return;
+}
+~chatplayer("<p,neutral>Hello. I was just wondering... I don't suppose you have any spare clothing you could lend me?");
+~chatnpc("<p,neutral>I do have many boots.");
+~chatplayer("<p,neutral>Ah, thanks.");
+~chatnpc("<p,neutral>But there's no way I'm giving any to you.");
+~chatplayer("<p,neutral>Oh, but why? I could pay you!");
+~chatnpc("<p,neutral>Nope. Only real builders can wear builders' boots, and you're not even close.");
+
+// The overhead and "You're stunned." are the 2010 recording QNN6eEOf_Ec's.
+[opnpc3,tol_npc_builder02]
+if (%tol_prog < ^tol_outfit | %tol_prog = ^tol_complete | inv_total(inv, tol_player_construction_boots) > 0 | inv_total(worn, tol_player_construction_boots) > 0) {
+    return;
+}
+if (%action_delay > map_clock) {
+    return;
+}
+if (inv_freespace(inv) = 0) {
+    mes("Your inventory is full, you're not going to be able to carry what you find.");
+    return;
+}
+anim(human_pickpocket, 0);
+p_delay(1);
+// STAND-IN: the chance of getting the boots is unsourced; one try in three.
+if (random(3) = 0) {
+    inv_add(inv, tol_player_construction_boots, 1);
+    ~tol_outfit_tip;
+    return;
+}
+npc_say("What do you think you're doing?");
+mes("You're stunned.");
+npc_setmode(playerface);
+spotanim_pl(stunned_thieving, 124, 0);
+anim(%com_defendanim, 0);
+sound_synth(stunned, 1, 0);
+p_delay(0);
+npc_setmode(null);
+// STAND-IN: the length of the stun is unsourced; 8 ticks, as a low-level pickpocket's.
+%action_delay = calc(map_clock + 8);
+%stunned = calc(map_clock + 8);
+walktrigger(stunned);
+
+// 'Gummy'.
+[opnpc1,tol_npc_builder03]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (%tol_prog < ^tol_outfit) {
+    ~chatplayer("<p,neutral>What are you up to?");
+    ~chatnpc("<p,neutral>Rock, Paper, Scissors. Can't you tell?");
+    ~chatplayer("<p,neutral>It was more of a rhetorical question.");
+    ~chatnpc("<p,neutral>Rhetora-what?");
+    ~chatplayer("<p,neutral>Shouldn't you be working?");
+    ~chatnpc("<p,neutral>We are. It's team building.");
+    return;
+}
+if (%tol_prog >= ^tol_permitted) {
+    ~chatplayer("<p,neutral>You winning?");
+    ~chatnpc("<p,neutral>It's a draw at the moment. First it was best of three, then it was best of five.");
+    ~chatplayer("<p,neutral>And now?");
+    ~chatnpc("<p,neutral>Best of a hundred and one.");
+    return;
+}
+~chatplayer("<p,neutral>Why, hello there!");
+~chatnpc("<p,neutral>What do you want?");
+~chatplayer("<p,neutral>Clothing.");
+~chatnpc("<p,neutral>Nope. Need mine.");
+~chatplayer("<p,neutral>Ah, come on. You know you want to give me free stuff.");
+~chatnpc("<p,neutral>Stop bothering me, can't you see I'm busy!");
+~chatplayer("<p,neutral>Yes, VERY busy I'm sure.");
+~chatnpc("<p,neutral>Okay, okay.");
+~chatnpc("<p,neutral>The other day I was drying my clothes on a line down by the shore. A storm hit and some of my clothing went missing.");
+~chatplayer("<p,neutral>Likely story. Sure you weren't skinny dipping?");
+~chatnpc("<p,neutral>Just go look and leave me be! Search around the tower and you may find them.");
+
+// 'The Guns': the shirt for a beer. No dated source gives his tile (STAND-IN spawn,
+// n41_50.jm2 0 21 27, beside the other builders).
+[opnpc1,tol_npc_builder04]
+if (%tol_prog = ^tol_complete) {
+    return;
+}
+if (inv_total(inv, tol_player_construction_shirt) > 0 | inv_total(worn, tol_player_construction_shirt) > 0) {
+    ~chatplayer("<p,neutral>What do you do when you're not lifting logs above your head?");
+    ~chatnpc("<p,neutral>In my free time?");
+    ~chatplayer("<p,neutral>Yes.");
+    ~chatnpc("<p,neutral>All sorts. I like...hummff...a good kebab and a cold beer down...urrghh...the pub. And for those quiet evenings...hurrr...");
+    ~chatnpc("<p,neutral>A bit of needlepoint is always welcome.");
+    ~chatplayer("<p,neutral>I can honestly say you're a very original guy.");
+    return;
+}
+if (%tol_prog < ^tol_outfit) {
+    ~chatplayer("<p,neutral>Wow, that looks pretty heavy.");
+    ~chatnpc("<p,neutral>Umpf! Yeah, argghh...this is...umpf...hard work...");
+    ~chatplayer("<p,neutral>What would happen if I were to say...");
+    ~chatplayer("<p,neutral>135");
+    ~chatplayer("<p,neutral>25");
+    ~chatplayer("<p,neutral>234");
+    ~chatplayer("<p,neutral>2351 ...");
+    ~chatnpc("<p,neutral>Stop! Stop! Humpf...I'll beat you to...urghh...a pulp!");
+    ~chatplayer("<p,neutral>Okay, okay! Don't cry!");
+    ~chatnpc("<p,neutral>Why, I oughta...");
+    return;
+}
+~chatplayer("<p,neutral>Hi, I'm looking to get some kit to look like one of you guys.");
+~chatplayer("<p,neutral>Anything you might be able to help me out with?");
+~chatnpc("<p,neutral>Well... Urmpf! Ye can 'ave me shirt...");
+~chatplayer("<p,neutral>Hmmm. Has it been cleaned? I don't want some sweaty hand-me-down.");
+~chatnpc("<p,neutral>What? Huhmf! It ain't ever been...uurrgg...worn.");
+~chatplayer("<p,neutral>Well, that sounds good. Can I have it then?");
+~chatnpc("<p,neutral>Can't...hurrr...see why not. This is firsty work doh. Could do wiv a beer.");
+if (inv_total(inv, beer) = 0) {
+    ~chatplayer("<p,neutral>Sure. What's your 'usual'?");
+    ~chatnpc("<p,neutral>I'm a simple...umph...man. I like the bar in Yanille and their cheap beer...");
+    ~chatplayer("<p,neutral>Simple, cheap beer. No problem.");
+    return;
+}
+~chatplayer("<p,neutral>Well, today's your lucky day!");
+~chatnpc("<p,neutral>Ahhh! Smashin...urrghh...deal!");
+if (inv_total(inv, beer) = 0) {
+    return;
+}
+inv_del(inv, beer, 1);
+inv_add(inv, tol_player_construction_shirt, 1);
+~tol_outfit_tip;

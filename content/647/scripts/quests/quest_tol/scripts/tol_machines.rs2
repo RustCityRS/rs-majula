@@ -1,0 +1,28 @@
+// The crates of parts on the ground floor, and what the three machines share. The wiki (4300492)
+// also asks for a hammer and a saw; no source words the refusal, so neither is asked for.
+
+[oploc1,tol_crate01] @tol_search_crate(tol_bar);
+[oploc1,tol_crate02] @tol_search_crate(tol_pipe);
+[oploc1,tol_crate03] @tol_search_crate(tol_ring);
+[oploc1,tol_crate04] @tol_search_crate(tol_rivets);
+[oploc1,tol_crate05] @tol_search_crate(tol_wheel);
+[oploc1,tol_crate06] @tol_search_crate(tol_metal_sheet);
+[oploc1,tol_crate07] @tol_search_crate(tol_pressure_ball);
+[oploc1,tol_crate08] @tol_search_crate(tol_glue);
+[oploc1,tol_crate09] @tol_search_crate(triangle_sandwich);
+
+[label,tol_search_crate](obj $part)
+anim(tol_player_rummage01, 0);
+p_delay(1);
+// STAND-IN: the chance of finding nothing is unsourced; the recording misses about 2 in 30.
+if (random(10) = 0) {
+    mes("You didn't find anything that time.");
+    return;
+}
+inv_add(inv, $part, 1);
+mes("You found something!");
+
+[proc,tol_machines_done]
+if (%tol_pres_prog = 2 & %tol_pipe_prog = 2 & %tol_cage_prog = 2) {
+    ~mesbox("The tower should be in working order now! Best go and tell Effigy!");
+}

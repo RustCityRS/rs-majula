@@ -510,6 +510,9 @@ if (%sum1_quest = ^sum1_complete) {
 if (%myarm = ^my_arm_complete) {
     $questpoints = add($questpoints, ^my_arm_questpoints);
 }
+if (%tol_prog >= ^tol_complete) {
+    $questpoints = add($questpoints, ^tol_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

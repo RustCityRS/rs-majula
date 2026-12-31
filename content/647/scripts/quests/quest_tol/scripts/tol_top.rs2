@@ -1,0 +1,156 @@
+// The top of the tower: the report to Effigy, the creation and what follows it. Lines are the
+// wiki transcript (revision 37098200). Camera tiles, npc tiles, arrival tiles and fade timings
+// are unsourced.
+
+[label,tol_effigy_report]
+~chatplayer("<p,neutral>I've fixed all the machinery.");
+~chatnpc("<p,neutral>Hurrah! Splendiferous!");
+~chatplayer("<p,neutral>Now listen, what does it all do? Why are you-");
+~chatnpc("<p,neutral>Years of devoted work; it's complete!");
+~chatnpc("<p,neutral>Hey, guys! It's finished!");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>At last! Our work is complete!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>I can almost taste the riches!");
+~chatnpc("<p,neutral>To the top of the tower, fellow alchemists!");
+~chatplayer("<p,neutral>Wait! What about-");
+if_openoverlay(fade_to_black);
+p_delay(3);
+%tol_prog = ^tol_machines_reported;
+if_openoverlay(fade_from_black);
+p_delay(3);
+if_openoverlay(null);
+~chatplayer("<p,neutral>Why does nobody listen?");
+~chatplayer("<p,neutral>Best I follow them, I suppose.");
+
+// The sanguine ladder: the way up to the cage, and back up from the basement.
+[oploc1,area_sanguine_ghetto_ladder_up]
+if (loc_coord = 0_47_68_30_23) {
+    ~climb_ladder(0_41_50_23_14, true);
+    return;
+}
+if (loc_coord = 2_41_50_23_21) {
+    if (%tol_prog = ^tol_machines_reported) {
+        @tol_creation;
+    }
+    if (%tol_prog = ^tol_created) {
+        ~mesbox("I should go and talk to Effigy outside first.");
+        return;
+    }
+}
+@loc_tele_2011_op(1);
+
+// %tol_prog moves only when the scene has played out, so a player who leaves it sees it again.
+[label,tol_creation]
+if_openoverlay(fade_to_black);
+p_delay(3);
+minimap_toggle(2);
+~tol_scene_tabs;
+p_telejump(3_41_50_25_21);
+npc_add(3_41_50_23_20, tol_npc_efergy01, 500);
+npc_add(3_41_50_24_20, tol_npc_mage01, 500);
+npc_add(3_41_50_26_20, tol_npc_mage02, 500);
+cam_moveto(3_41_50_25_26, 900, 0, 100);
+cam_lookat(3_41_50_25_18, 200, 0, 100);
+if_openoverlay(fade_from_black);
+p_delay(3);
+if_openoverlay(null);
+walktrigger(tol_scene_broken);
+~chatplayer("<p,neutral>What on Gielinor is...");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>It is time, my friends! The culmination of our work is complete!");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>Long time indeed!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Many hours we have worked!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>A great many years of planning and preparation has brought us here, my fellow alchemists. Now we have... The Tower of Life! We can already create gold, we can already transform matter from one thing to another, and now we have the ability to create life itself! We owe much to the power of Guthix, for without the life essence he left below ground, we would never have been able to bring this tower alive!");
+~chatplayer("<p,neutral>They're insane!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>It begins! The first day of creation!");
+~music_unlock_play(music_Creature_Cruelty);
+npc_add(3_41_50_24_17, tol_homonculus, 500);
+p_delay(2);
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>It worked!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Marvellous!");
+~chatplayer("<p,neutral>How is this possible?");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>It's alive!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>We did it. A Homunculus!");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>Beautiful.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Nwwooo! Whyyy? Where meee? Glarrraaa.");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>It can talk! A real success.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Where me? Skin burn...arrgh...eyes hurt...let me go!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Excellent, it can feel! It's self-aware. This is really a great day.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Whyeee cage? Argh...please help me! Graaahhh!");
+~chatplayer("<p,neutral>This is terrible, you must do something!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Ah, it's our helper. Thank you for fixing the tower; we will reward you greatly.");
+~chatplayer("<p,neutral>I don't want a reward, just let it go. Can't you see it's in pain?");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Don't worry. It has no soul; it has no worth.");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>Yes, it's just an experiment in alchemy.");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>The creature must be grateful for his creation.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>You create hurt. Not fair, let me free!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Silence, creature!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Yes, be still and quit your moaning.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>No, mean, nasty peoples.");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Shut up, you pathetic being.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Arghh! Let me go!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Don't make us hurt you.");
+~chatplayer("<p,neutral>Stop this! Let it go!");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>So horrible beings. Daarrrr!");
+~chatplayer("<p,neutral>It's getting angry.");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>You should know your place, adventurer. This is no concern of yours now.");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>You should be satisfied and leave. Then we can begin our experiments.");
+~chatplayer("<p,neutral>Not wise.");
+~chatnpc_specific("Homunculus", tol_homonculus, "<p,neutral>Arghhh!");
+p_delay(2);
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Oh no...");
+~chatnpc_specific("'Transmute' The Alchemist", tol_npc_mage01, "<p,neutral>Get out of the tower before it's too late!");
+~chatnpc_specific("'Currency' The Alchemist", tol_npc_mage02, "<p,neutral>Run away!");
+~chatnpc_specific("Effigy", tol_npc_efergy01, "<p,neutral>Flee for your lives!");
+walktrigger(null);
+if_openoverlay(fade_to_black);
+p_delay(3);
+~tol_scene_remove(3_41_50_23_20, tol_npc_efergy01);
+~tol_scene_remove(3_41_50_24_20, tol_npc_mage01);
+~tol_scene_remove(3_41_50_26_20, tol_npc_mage02);
+~tol_scene_remove(3_41_50_24_17, tol_homonculus);
+cam_reset;
+minimap_toggle(0);
+~initalltabs;
+p_telejump(2_41_50_23_20);
+%tol_prog = ^tol_created;
+if_openoverlay(fade_from_black);
+p_delay(3);
+if_openoverlay(null);
+~chatplayer("<p,neutral>They've run away. I must go confront those alchemists downstairs.");
+
+[walktrigger,tol_scene_broken]
+cam_reset;
+minimap_toggle(0);
+~initalltabs;
+if_openoverlay(null);
+
+[proc,tol_scene_remove](coord $coord, npc $npc)
+if (npc_find($coord, $npc, 5, ^vis_off) = true) {
+    npc_del;
+}
+
+[proc,tol_scene_tabs]
+if (getwindowmode = ^windowmode_small) {
+    if_closesub(toplevel:side0);
+    if_closesub(toplevel:side1);
+    if_closesub(toplevel:side2);
+    if_closesub(toplevel:side3);
+    if_closesub(toplevel:side4);
+    if_closesub(toplevel:side5);
+    if_closesub(toplevel:side6);
+    if_closesub(toplevel:side7);
+    if_closesub(toplevel:side12);
+    if_closesub(toplevel:side13);
+    if_closesub(toplevel:side15);
+} else {
+    if_closesub(toplevel_fullscreen:side0);
+    if_closesub(toplevel_fullscreen:side1);
+    if_closesub(toplevel_fullscreen:side2);
+    if_closesub(toplevel_fullscreen:side3);
+    if_closesub(toplevel_fullscreen:side4);
+    if_closesub(toplevel_fullscreen:side5);
+    if_closesub(toplevel_fullscreen:side6);
+    if_closesub(toplevel_fullscreen:side7);
+    if_closesub(toplevel_fullscreen:side12);
+    if_closesub(toplevel_fullscreen:side13);
+    if_closesub(toplevel_fullscreen:side15);
+}

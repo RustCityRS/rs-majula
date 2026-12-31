@@ -1,0 +1,150 @@
+// The cage (interface 509), on the third floor. Each of its four views has three gaps, drawn
+// as the cache's bar components; a bar of the right direction and length fills one. The
+// messages are the recording's (QNN6eEOf_Ec).
+// STAND-IN: the lengths are unsourced ("the majority are size 2"): a gap under 60 pixels long
+// takes a 1, any other a 2; the longest bar offered is 3; a filled gap's bar is hidden.
+// %tol_cage_work: bits 0-11 the gaps filled, 12-13 the view (0 is the one that opens),
+// 14-15 the direction (1 horizontal, 2 vertical), 16-17 the length less one.
+
+// The finished cage still answers, so tol_cage_state (the fixed model, which has no op) is
+// left alone here.
+// STAND-IN: when the cage takes its fixed model is unsourced; after "This cage can be left
+// alone now.", which needs the op.
+[oploc1,tol_cage_multi]
+if (%tol_cage_prog = 2) {
+    ~mesbox("This cage can be left alone now.");
+    return;
+}
+if (%tol_cage_prog = 0) {
+    ~mesbox("The cage appears unfinished. You're going to need some materials:");
+    ~mesbox("5 metal bars and 4 bottles of binding fluid.");
+    def_int $op = ~p_choice2_header("Yes", 1, "No", 2, "Construct it?");
+    if_close;
+    if ($op = 2) {
+        return;
+    }
+    if (inv_total(inv, tol_bar) < 5) {
+        ~mesbox("You need 5 metal bars to fix the machine.");
+        return;
+    }
+    if (inv_total(inv, tol_glue) < 4) {
+        ~mesbox("You need 4 bottles of binding fluid to fix the machine.");
+        return;
+    }
+    inv_del(inv, tol_bar, 5);
+    inv_del(inv, tol_glue, 4);
+    %tol_cage_prog = 1;
+    ~mesbox("You built the cage!");
+    ~mesbox("Some of the bars need to be completed - you need to get the sizes correct, though.");
+}
+// Keep the gaps filled; start again with no bar in hand.
+%tol_cage_work = getbit_range(%tol_cage_work, 0, 11);
+if_openmain(tol_cage_puzzle);
+~tol_cage_draw;
+
+[if_button1,tol_cage_puzzle:tol_cage_right] ~tol_cage_turn(1);
+[if_button1,tol_cage_puzzle:tol_cage_left] ~tol_cage_turn(3);
+[if_button1,tol_cage_puzzle:tol_cage_horiz] ~tol_cage_take(1);
+[if_button1,tol_cage_puzzle:tol_cage_vert] ~tol_cage_take(2);
+[if_button1,tol_cage_puzzle:tol_cage_plus] ~tol_cage_length(1);
+[if_button1,tol_cage_puzzle:tol_cage_minus] ~tol_cage_length(-1);
+
+[proc,tol_cage_turn](int $by)
+def_int $view = modulo(add(getbit_range(%tol_cage_work, 12, 13), $by), 4);
+%tol_cage_work = setbit_range_toint(%tol_cage_work, $view, 12, 13);
+~tol_cage_draw;
+
+[proc,tol_cage_take](int $direction)
+%tol_cage_work = setbit_range_toint(%tol_cage_work, $direction, 14, 15);
+%tol_cage_work = setbit_range_toint(%tol_cage_work, 0, 16, 17);
+~tol_cage_draw;
+
+[proc,tol_cage_length](int $by)
+%tol_cage_work = setbit_range_toint(%tol_cage_work, max(0, min(2, add(getbit_range(%tol_cage_work, 16, 17), $by))), 16, 17);
+~tol_cage_draw;
+
+// The direction and length of each gap, by rotation layer and bar component.
+[proc,tol_cage_gap](int $gap)(int, int)
+switch_int ($gap) {
+    case 0, 4, 8, 9 : return (1, 2);
+    case 1, 5 : return (1, 1);
+    case default : return (2, 2);
+}
+
+[if_button1,tol_cage_puzzle:tol_cage_confirm]
+if (%tol_cage_prog ! 1) {
+    return;
+}
+def_int $direction = getbit_range(%tol_cage_work, 14, 15);
+if ($direction = 0) {
+    mes("You need to select either horizontal or vertical first.");
+    return;
+}
+def_int $length = add(getbit_range(%tol_cage_work, 16, 17), 1);
+// The view that opens is rotation2.
+def_int $gap = multiply(modulo(add(getbit_range(%tol_cage_work, 12, 13), 1), 4), 3);
+def_int $end = add($gap, 3);
+while ($gap < $end) {
+    def_int $way;
+    def_int $size;
+    $way, $size = ~tol_cage_gap($gap);
+    if (testbit(%tol_cage_work, $gap) = ^false & $way = $direction & $size = $length) {
+        %tol_cage_work = setbit(%tol_cage_work, $gap);
+        mes("You fix the part of the cage!");
+        @tol_cage_placed;
+    }
+    $gap = add($gap, 1);
+}
+mes("That's not going to work.");
+~tol_cage_take(0);
+
+[label,tol_cage_placed]
+~tol_cage_take(0);
+if (getbit_range(%tol_cage_work, 0, 11) ! 4095) {
+    return;
+}
+%tol_cage_prog = 2;
+mes("It's complete!");
+mes("The cage is complete!");
+if_close;
+~mesbox("The cage is complete!");
+~tol_machines_done;
+
+[proc,tol_cage_draw]
+def_int $view = modulo(add(getbit_range(%tol_cage_work, 12, 13), 1), 4);
+def_int $direction = getbit_range(%tol_cage_work, 14, 15);
+~tol_cage_show(tol_cage_puzzle:rotation1, $view, 0);
+~tol_cage_show(tol_cage_puzzle:rotation2, $view, 1);
+~tol_cage_show(tol_cage_puzzle:rotation3, $view, 2);
+~tol_cage_show(tol_cage_puzzle:rotation4, $view, 3);
+~tol_cage_show(tol_cage_puzzle:tol_horizontal_pipes, $direction, 1);
+~tol_cage_show(tol_cage_puzzle:tol_horizontal_select, $direction, 1);
+~tol_cage_show(tol_cage_puzzle:tol_vertical_pipes, $direction, 2);
+~tol_cage_show(tol_cage_puzzle:tol_vertical_select, $direction, 2);
+if_settext(tol_cage_puzzle:tol_cage_size, tostring(add(getbit_range(%tol_cage_work, 16, 17), 1)));
+~tol_cage_bar(tol_cage_puzzle:tol_cage_1_1, 0);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_1_2, 1);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_1_3, 2);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_2_1, 3);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_2_2, 4);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_2_3, 5);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_3_1, 6);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_3_2, 7);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_3_3, 8);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_4_1, 9);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_4_2, 10);
+~tol_cage_bar(tol_cage_puzzle:tol_cage_4_3, 11);
+
+[proc,tol_cage_show](component $com, int $value, int $wanted)
+if ($value = $wanted) {
+    if_sethide($com, false);
+} else {
+    if_sethide($com, true);
+}
+
+[proc,tol_cage_bar](component $com, int $gap)
+if (testbit(%tol_cage_work, $gap) = ^true) {
+    if_sethide($com, true);
+} else {
+    if_sethide($com, false);
+}
