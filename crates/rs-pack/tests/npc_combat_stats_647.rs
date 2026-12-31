@@ -1,12 +1,17 @@
 //! An npc that can be attacked can fight, or is a known gap.
 //!
-//! An npc without any combat value has the engine's 1 for every level: it hits 15 at most, hardly
-//! ever through armour, nearly every blow lands on it, and it never attacks first. For every npc
-//! that the map or a script puts in the world, with an Attack option of its own or on a form it
-//! takes (`multinpc`), this looks for a combat level or a combat param on the npc that stands
-//! there, whose values the engine reads. What has none must be in
-//! `npc_combat_stats_647.known.tsv` with a reason, and a listed npc that has them fails too, so the
-//! list only shrinks.
+//! A level that is not written is the engine's 1: such an npc hits 15 at most, hardly ever through
+//! armour, and nearly every blow lands on it. Every npc that the map or a script puts in the world,
+//! with an Attack option of its own or on a form it takes (`multinpc`), must
+//!
+//! - have attack, strength and defence written, and the Ranged or Magic level where its damage type
+//!   is one of those, or a reason in `npc_combat_stats_647.known.tsv`;
+//! - have levels and life points that give the combat level shown on it by the formula below, or a
+//!   reason and source in `npc_combat_stats_647.levels.tsv`;
+//! - say what it leaves, with `death_drop` or a death script of its own, or have a row in
+//!   `npc_combat_stats_647.drops.tsv`: the default is plain bones.
+//!
+//! A listed npc that no longer has the fault fails too, so the lists only shrink.
 //!
 //! # Where the values in `all.npc` come from
 //!
@@ -49,11 +54,13 @@
 mod npcs_placed;
 
 use npcs_placed::{Sections, placed, sections, words};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
 const KNOWN: &str = "tests/npc_combat_stats_647.known.tsv";
+const LEVELS: &str = "tests/npc_combat_stats_647.levels.tsv";
+const DROPS: &str = "tests/npc_combat_stats_647.drops.tsv";
 const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
 const COLUMNS: [&str; 18] = [
     "npc",
@@ -75,20 +82,6 @@ const COLUMNS: [&str; 18] = [
     "type",
     "sources",
 ];
-const PARAMS: [&str; 11] = [
-    "damagetype",
-    "attackbonus",
-    "strengthbonus",
-    "rangebonus",
-    "rangeattack",
-    "magicattack",
-    "stabdefence",
-    "slashdefence",
-    "crushdefence",
-    "magicdefence",
-    "rangedefence",
-];
-
 fn value<'a>(npcs: &'a Sections, npc: &str, key: &str) -> Option<&'a str> {
     let (_, value) = npcs[npc].iter().find(|(k, _)| k == key)?;
     Some(value)
@@ -110,61 +103,150 @@ fn attackable(npcs: &Sections, npc: &str) -> bool {
             .any(|form| npcs.contains_key(form) && has_attack(npcs, form))
 }
 
-/// A combat level or a combat param; `attackrate` alone does not make a fight.
+/// Attack, strength and defence, and the Ranged or Magic level where its damage type is one of
+/// those. A level that is not written is the engine's 1, so one key or param is not enough: the
+/// Wild dog had `damagetype` alone.
 fn can_fight(npcs: &Sections, npc: &str) -> bool {
-    npcs[npc].iter().any(|(k, v)| match k.as_str() {
-        "attack" | "strength" | "defence" | "ranged" | "magic" => true,
-        "param" => {
-            let param = v.split(',').next().unwrap();
-            PARAMS.contains(&param)
+    let has = |key: &str| value(npcs, npc, key).is_some();
+    let style = match param(npcs, npc, "damagetype") {
+        Some("^ranged_style") => has("ranged"),
+        Some("^magic_style") => has("magic"),
+        _ => true,
+    };
+    style && has("attack") && has("strength") && has("defence")
+}
+
+/// The npcs that stand in the world and can be attacked.
+fn monsters(content: &Path, npcs: &Sections) -> BTreeSet<String> {
+    let monsters: BTreeSet<String> = placed(content, npcs)
+        .into_iter()
+        .filter(|npc| npcs.contains_key(npc) && attackable(npcs, npc))
+        .collect();
+    assert!(
+        monsters.len() > 1500,
+        "only {} attackable npcs in the world read",
+        monsters.len()
+    );
+    monsters
+}
+
+/// The name and combat level a player sees.
+fn what(npcs: &Sections, npc: &str) -> String {
+    let name = value(npcs, npc, "name").unwrap_or("no name");
+    let level = value(npcs, npc, "vislevel").unwrap_or("none");
+    format!("{name}, level {level}")
+}
+
+/// Holds the found npcs against a known list of `npc<TAB>reason` rows. A found npc without a row
+/// fails, and so does a row whose npc is no longer found, so the list only shrinks.
+fn hold(mut found: BTreeMap<String, String>, known: &str) {
+    let mut faults = Vec::new();
+    let total = found.len();
+    for row in fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(known))
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+    {
+        let (npc, reason) = row.split_once('\t').unwrap_or_default();
+        assert!(!reason.is_empty(), "{known}: want npc, reason: {row:?}");
+        if found.remove(npc).is_none() {
+            faults.push(format!("{npc}: no longer so; remove its row from {known}"));
         }
-        _ => false,
-    })
+    }
+    for (npc, fault) in found {
+        faults.push(format!("{npc} {fault}"));
+    }
+    assert!(
+        faults.is_empty(),
+        "{} faults ({total} npcs found; the rule for the values is at the top of this file):\n  {}",
+        faults.len(),
+        faults.join("\n  ")
+    );
 }
 
 #[test]
 fn attackable_npcs_in_the_world_can_fight() {
     let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
     let npcs = sections(&content.join("scripts"), "npc");
-    let mut without = BTreeMap::new();
-    let mut seen = 0;
-    for npc in placed(&content, &npcs) {
-        if !npcs.contains_key(&npc) || !attackable(&npcs, &npc) {
-            continue;
-        }
-        seen += 1;
-        if !can_fight(&npcs, &npc) {
-            let name = value(&npcs, &npc, "name").unwrap_or("no name").to_string();
-            let level = value(&npcs, &npc, "vislevel").unwrap_or("none").to_string();
-            without.insert(npc, format!("{name}, level {level}"));
-        }
-    }
-    assert!(seen > 1500, "only {seen} attackable npcs in the world read");
+    let found = monsters(&content, &npcs)
+        .into_iter()
+        .filter(|npc| !can_fight(&npcs, npc))
+        .map(|npc| {
+            let fault = format!("({}): a combat level is not written", what(&npcs, &npc));
+            (npc, fault)
+        })
+        .collect();
+    hold(found, KNOWN);
+}
 
-    let mut faults = Vec::new();
-    for row in fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(KNOWN))
-        .unwrap()
-        .lines()
-        .filter(|l| !l.is_empty() && !l.starts_with('#'))
-    {
-        let (npc, reason) = row.split_once('\t').unwrap_or_default();
-        assert!(!reason.is_empty(), "{KNOWN}: want npc, reason: {row:?}");
-        if without.remove(npc).is_none() {
-            faults.push(format!(
-                "{npc}: has combat values, or cannot be attacked in the world; remove its row \
-                 from {KNOWN}"
-            ));
+/// The combat level of the formula at the top of this file, from what `all.npc` writes.
+fn combat_level(npcs: &Sections, npc: &str) -> i32 {
+    let level = |key: &str| -> i32 { value(npcs, npc, key).map_or(1, |v| v.parse().unwrap()) };
+    // In thousandths: 0.325 is 325 and a quarter is 250.
+    (250 * (level("defence") + level("hitpoints") / 10)
+        + 325 * (level("attack") + level("strength")))
+        / 1000
+}
+
+/// What `all.npc` says of a monster's levels must give the combat level a player sees on it.
+#[test]
+fn combat_levels_give_the_combat_level_shown() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let npcs = sections(&content.join("scripts"), "npc");
+    let mut found = BTreeMap::new();
+    for npc in monsters(&content, &npcs) {
+        let Some(shown) = value(&npcs, &npc, "vislevel").and_then(|v| v.parse::<i32>().ok()) else {
+            continue;
+        };
+        // Without levels the npc is the other test's.
+        let level = combat_level(&npcs, &npc);
+        if shown > 0 && level != shown && can_fight(&npcs, &npc) {
+            let fault = format!("({}): its levels give {level}", what(&npcs, &npc));
+            found.insert(npc, fault);
         }
     }
-    for (npc, what) in without {
-        faults.push(format!("{npc} ({what}): no combat values, hits 15 at most"));
+    hold(found, LEVELS);
+}
+
+/// The npcs and categories that have their own death script.
+fn death_scripts(dir: &Path, out: &mut BTreeSet<String>) {
+    for entry in fs::read_dir(dir).unwrap().flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            death_scripts(&path, out);
+        } else if path.extension().is_some_and(|e| e == "rs2") {
+            let text = String::from_utf8_lossy(&fs::read(path).unwrap()).into_owned();
+            out.extend(text.lines().filter_map(|line| {
+                let rest = line.strip_prefix("[ai_queue3,")?;
+                Some(rest.split_once(']')?.0.trim().to_string())
+            }));
+        }
     }
-    assert!(
-        faults.is_empty(),
-        "{} faults (the rule for the values is at the top of this file):\n  {}",
-        faults.len(),
-        faults.join("\n  ")
-    );
+}
+
+/// `death_drop` is bones when it is not written, and the default death gives it. A monster without
+/// its own death script must say what it leaves, so that bones are a decision.
+#[test]
+fn what_a_monster_leaves_is_written() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let npcs = sections(&content.join("scripts"), "npc");
+    let mut scripts = BTreeSet::new();
+    death_scripts(&content.join("scripts"), &mut scripts);
+    assert!(scripts.len() > 300, "the death scripts are not read");
+    let found = monsters(&content, &npcs)
+        .into_iter()
+        .filter(|npc| {
+            param(&npcs, npc, "death_drop").is_none()
+                && !scripts.contains(npc)
+                && value(&npcs, npc, "category")
+                    .is_none_or(|c| !scripts.contains(&format!("_{c}")))
+        })
+        .map(|npc| {
+            let fault = format!("({}): leaves bones by default", what(&npcs, &npc));
+            (npc, fault)
+        })
+        .collect();
+    hold(found, DROPS);
 }
 
 /// A value of an npc's `param=<name>,<value>`.
