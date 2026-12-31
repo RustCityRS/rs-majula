@@ -2360,10 +2360,12 @@ transmit=yes
 
 // 517
 [varplayer_517]
+scope=perm
 transmit=yes
 
 // 518
 [mourning_quest_bits]
+scope=perm
 transmit=yes
 
 // 519
@@ -7769,7 +7771,11 @@ transmit=yes
 [varplayer_2069]
 
 // 2070
-[varplayer_2070]
+[mourning_gun_aim]
+// Mourning's End Part I: the tile the fixed device's sights are on (quest_mourning1/sheep_dye.rs2).
+// Server-side: no clientscript, varbit or script read varp 2070 before this.
+scope=temp
+type=coord
 
 // 2071
 [varplayer_2071]

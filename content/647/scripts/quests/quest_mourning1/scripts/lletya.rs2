@@ -1,0 +1,31 @@
+// The trees into Lletya (two elf_village_treegate): "You can see no way past the trees."
+// until the quest is accepted, then the player passes through (the later transcript).
+[oploc1,elf_village_treegate]
+if (%varplayer_517 < ^mourning1_started) {
+    mes("You can see no way past the trees.");
+    return;
+}
+def_int $across = 1;
+if (coordx(coord) > coordx(loc_coord)) {
+    $across = -1;
+}
+p_telejump(movecoord(loc_coord, $across, 0, sub(coordz(coord), coordz(loc_coord))));
+
+// The teleport crystal: four charges, then the tiny elf crystal (the 2011 wiki, Teleport
+// crystal, rev 4290806). Stand-in: the standard teleport's cast; no source shows the crystal's.
+[opheld1,mourning_teleport_crystal_4] @teleport_crystal(mourning_teleport_crystal_3);
+[opheld1,mourning_teleport_crystal_3] @teleport_crystal(mourning_teleport_crystal_2);
+[opheld1,mourning_teleport_crystal_2] @teleport_crystal(mourning_teleport_crystal_1);
+[opheld1,mourning_teleport_crystal_1] @teleport_crystal(elf_crystal_tiny);
+
+[label,teleport_crystal](obj $spent)
+if (~wilderness_level(coord) > 20) {
+    mes("A mysterious force blocks your teleport spell!");
+    mes("You can't use this teleport after level 20 wilderness.");
+    return;
+}
+if (~pre_tele_checks(coord) = false) {
+    return;
+}
+inv_setslot(inv, last_slot, $spent, 1);
+~player_teleport_normal(^mourning1_lletya);

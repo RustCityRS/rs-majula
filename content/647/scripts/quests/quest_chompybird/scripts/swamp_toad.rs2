@@ -27,6 +27,10 @@ facesquare(npc_coord);
 npc_setmode(playerface);
 npc_anim(null, 0);
 switch_obj(last_useitem) {
+    // Mourning's End Part I's dye-filled bellows (quest_mourning1/scripts/sheep_dye.rs2).
+    case mourning_ogre_bellows_red, mourning_ogre_bellows_green, mourning_ogre_bellows_blue, mourning_ogre_bellows_yellow :
+        @mourning1_dye_toad(last_useitem);
+
     case empty_ogre_bellows :
         ~come_here_toady();
         p_delay(2);

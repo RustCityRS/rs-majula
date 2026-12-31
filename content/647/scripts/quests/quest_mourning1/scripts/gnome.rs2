@@ -1,0 +1,273 @@
+// Mourning's End Part I's gnome. %mourning_gnome (no source gives the values, unsourced stage
+// numbers): 0 on the rack; 1 his weaknesses said back to him; 2 tickled once since; 3 he has
+// named his price; 4 the player has shown it; 7 up and working; 8 done; 9 handed over. From 7
+// the cache shows him off the rack. mourning_quest_bits bit 5: he has let his weakness slip.
+// Lines: the 2014 transcript, the later one where 2014 has none. The time he takes is unsourced.
+[oploc1,mourning_gnome_rack_occupied]
+if (%mourning_gnome = 0) {
+    @mourning_gnome_weakness;
+}
+if (%mourning_gnome < 3) {
+    ~mourning_gnome_say("<p,angry>I've got nothing to say to you!");
+    return;
+}
+if (%mourning_gnome > 3) {
+    ~mourning_gnome_say("<p,angry>Well, come on! Let me up so I can get started. I can't do anything from here.");
+    return;
+}
+~mourning_gnome_say("<p,quiz>You got everything? Magic log, soft leather AND the crunchies you offered?");
+def_boolean $log = false;
+def_boolean $leather = false;
+if (inv_total(inv, magic_logs) > 0) {
+    $log = true;
+}
+if (inv_total(inv, leather) > 0) {
+    $leather = true;
+}
+if ($log = false | $leather = false) {
+    if ($leather = true) {
+        ~chatplayer("<p,neutral>I still need a magic log.");
+    } else if ($log = true) {
+        ~chatplayer("<p,neutral>I still need some soft leather.");
+    } else {
+        ~chatplayer("<p,neutral>I still need a magic log and some soft leather.");
+    }
+    ~mourning_gnome_say("<p,sad>Well when you have it all I'll fix that thing, but please don't tickle me any more.");
+    return;
+}
+if (inv_total(inv, toad_crunchies) = 0) {
+    return;
+}
+%mourning_gnome = 4;
+~chatplayer("<p,happy>I have it all here.");
+~mourning_gnome_say("<p,neutral>Well, let me up off of this rack and I'll get started. I can't do anything while I'm all tied up.");
+
+[proc,mourning_gnome_say](string $line)
+~chatnpc_specific(nc_name(mourner_hideout_gnome_head), mourner_hideout_gnome_head, $line);
+
+[label,mourning_gnome_weakness]
+if (testbit(%mourning_quest_bits, 5) = false) {
+    ~chatplayer("<p,quiz>Hello, will you help me fix this... err... thing?");
+    ~mourning_gnome_say("<p,angry>I'm not helping you fix that, as if it hasn't caused enough trouble as it is. Your friends have already tried every torture in the book!");
+    ~mourning_gnome_say("<p,angry>I'm still not telling anyone squat.");
+    ~chatplayer("<p,quiz>Have they tried... er... Stretching your eyelids yet?");
+    ~mourning_gnome_say("<p,neutral>Yes, it didn't work.");
+    ~chatplayer("<p,quiz>How about... feeding you nail and prune stew?");
+    ~mourning_gnome_say("<p,sad>That's all I've been living on since I got here.");
+    ~chatplayer("<p,quiz>Set fire to your nostril hair? Let rabid rabbits nibble your toes? Given you a chinese burn?");
+    ~mourning_gnome_say("<p,neutral>Yes, yes and yes. Tried them all, quite liked the toe nibbling.");
+    ~chatplayer("<p,quiz>Extracted your wisdom teeth?");
+    ~mourning_gnome_say("<p,neutral>Us gnomes aren't wise so we don't get them. Face it, you'll never put me in enough pain that I'll tell you what you wanna know.");
+}
+~mourning_gnome_say("<p,happy>I used to play gnomeball as a kid. This is a walk in the park in comparison.");
+~chatplayer("<p,neutral>Alright I get the picture. What will work then?");
+~mourning_gnome_say("<p,happy>Ha!! You think I'm stupid enough to tell you that I've been craving toad crunchies or that I can't stand having my feet tickled! You're just not going to find out my weakness.");
+%mourning_quest_bits = setbit(%mourning_quest_bits, 5);
+~chatplayer("<p,quiz>Err.. But you just told me?!?");
+~mourning_gnome_say("<p,quiz>I did? What did I say?");
+def_int $said = ~p_choice5("You said about going to the park and playing gnomeball.", 1, "You said about toad crunchies and a gnome ball.", 2, "You said about toad crunchies and being tickled.", 3, "You said about being tickled and a gnome ball.", 4, "You said about being tickled and going to the park.", 5);
+if ($said = 1) {
+    ~chatplayer("<p,neutral>You said about going to the park and playing gnomeball.");
+    ~mourning_gnome_say("<p,shock>Yes yes!! That was it, I'd HATE that, PLEASE don't do that. By Guthix's beard you Mourners are such idiots!");
+    ~mourning_gnome_say("<p,angry>Leave me be, moron.");
+} else if ($said = 2) {
+    ~chatplayer("<p,neutral>You said about toad crunchies and a gnome ball.");
+    ~mourning_gnome_say("<p,neutral>I used to play gnomeball yes....what's that got to do with anything? Nothing that can convince me to help you that's for sure.");
+    ~mourning_gnome_say("<p,angry>Go away, imbecile.");
+} else if ($said = 3) {
+    %mourning_gnome = 1;
+    ~chatplayer("<p,happy>You said about toad crunchies and being tickled.");
+    ~mourning_gnome_say("<p,shock>Oops... I mean erm... No, that must have been some other err... Gnome...");
+    ~chatplayer("<p,happy>You're not fooling me... So you'll help me in exchange for toad crunchies?");
+    ~mourning_gnome_say("<p,angry>If you think you can just buy my co-operation, you're a bigger imbecile than I thought.");
+    ~chatplayer("<p,neutral>You will tell me, sooner or later.");
+} else if ($said = 4) {
+    ~chatplayer("<p,neutral>You said about being tickled and a gnome ball..");
+    ~mourning_gnome_say("<p,happy>Oooh... a big SCARY gnomeball. I mean, it might crush me and my entire family, because were SOOOO small!! They have big teeth and everything don't they?");
+    ~mourning_gnome_say("<p,neutral>Sheesh. You Mourners will have to try better than that. Now go away. I need some sleep after all these *yawn* scary threats.");
+} else {
+    ~chatplayer("<p,neutral>You said about being tickled and going to the park.");
+    ~mourning_gnome_say("<p,neutral>No... I said being here is a walk in the park. Where do they get you guys? You must all be Ogre rejects for being too thick.");
+    ~mourning_gnome_say("<p,angry>Leave me be idiot.");
+}
+
+[oplocu,mourning_gnome_rack_occupied]
+if (last_useitem = feather) {
+    @mourning_gnome_feather;
+}
+if (last_useitem = toad_crunchies) {
+    @mourning_gnome_crunchies;
+}
+~displaymessage(^dm_default);
+
+[label,mourning_gnome_feather]
+anim(mourning_player_tickle, 0);
+sound_synth(mourning_tickle, 1, 0);
+if (%mourning_gnome = 0) {
+    ~mesbox("You tickle the gnome's nose...");
+    ~mourning_gnome_say("<p,shock>A.. ah... ACHOOO!!!");
+    ~mesbox("You get covered in gnome snot.");
+    return;
+}
+if (%mourning_gnome = 1) {
+    %mourning_gnome = 2;
+    ~objbox(feather, "You tickle the gnome's feet...", 250, 0, 0);
+    ~mourning_gnome_say("<p,happy>Ha ha ha... no stop... Heehee... please no more... Teehee... Hoho...");
+    ~chatplayer("<p,quiz>Now will you help me or do I have to tickle your feet some more?");
+    ~mourning_gnome_say("<p,angry>It's not like I'm going to get anything out of helping you, is it? As I figure, that 'artefact' is the only thing keeping me out of the slave pens, where I'd get fed a lot worse than nail and prune stew!");
+    ~chatplayer("<p,sad>Hmm... This isn't quite working!?");
+    return;
+}
+if (%mourning_gnome = 2) {
+    if (inv_total(inv, toad_crunchies) = 0) {
+        ~chatplayer("<p,quiz>Now will you help me or do I have to tickle your feet some more?");
+        ~mourning_gnome_say("<p,angry>I told you, I'm not going to get anything out of helping you, am I? As I figure, that 'artefact' is the only thing keeping me out of the slave pens, where I'd get fed worse than nail and prune stew!");
+        return;
+    }
+    %mourning_gnome = 3;
+    ~doubleobjbox(feather, toad_crunchies, "You dangle the toad crunchies above the gnome's nose just out of reach and hold the feather menacingly close to his feet.", 250);
+    ~chatplayer("<p,quiz>Now will you help me or do I have to tickle your feet some more?");
+    ~mourning_gnome_say("<p,sad>Alright... alright I'm beaten, bring me some soft leather and a log from a magic tree and I'll see what I can do!");
+    ~chatplayer("<p,happy>Very well, but you don't get the crunchies until I get back though.");
+    ~mourning_gnome_say("<p,angry>You beastly little blighter!");
+    return;
+}
+~mourning_gnome_say("<p,angry>Oi! There's no need for that, I already agreed to help.");
+~chatplayer("<p,happy>That's all well and good but I'm enjoying doing it.");
+~objbox(feather, "You tickle the gnome's feet...", 250, 0, 0);
+~mourning_gnome_say("<p,happy>Ho ho ho... no more... Teehee... please stop... Hoohoo... he he he...");
+~mourning_gnome_say("<p,angry>I hate you!");
+
+[label,mourning_gnome_crunchies]
+if (%mourning_gnome = 0) {
+    ~objbox(toad_crunchies, "You dangle the toad crunchies above the gnome's nose.", 250, 0, 0);
+    inv_del(inv, toad_crunchies, 1);
+    ~mesbox("The gnome cranes his neck and gulps down the toad crunchies before you can pull it away.");
+    ~mourning_gnome_say("<p,happy>I told you you can't buy my cooperation... ... but thanks for the snack.");
+    return;
+}
+if (%mourning_gnome < 3) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, toad_crunchies, 1);
+~mourning_gnome_say("<p,happy>You're giving me toad crunchies even though I haven't helped yet?!? Thanks a lot. You know for a Mourner you're not too bad.");
+
+// Release.
+[oploc2,mourning_gnome_rack_occupied]
+if (%mourning_gnome < 4) {
+    ~chatnpc_specific(nc_name(mourner_2374), mourner_2374, "<p,angry>What do you think you're doing? You're meant to be getting information out of him, not making friends!");
+    ~chatplayer("<p,neutral>No, you misunderstand me. I was just going to slap him about a bit.");
+    ~chatnpc_specific(nc_name(mourner_2374), mourner_2374, "<p,happy>Good good. Carry on.");
+    return;
+}
+def_int $missing = ~mourning_gnome_missing;
+if ($missing > 0 | inv_total(inv, mourning_paint_gun_broken) = 0) {
+    ~mesbox("Before you release the Gnome you should have all the things required to fix the strange device.");
+    // The transcript lists no line for a missing log alone, or for the device.
+    switch_int ($missing) {
+        case 2 : ~mesbox("You need some soft leather.");
+        case 3 : ~mesbox("You need a magic log and some soft leather.");
+        case 4 : ~mesbox("You need the toad crunchies you promised.");
+        case 5 : ~mesbox("You need a magic log and the toad crunchies you promised.");
+        case 6 : ~mesbox("You need some soft leather and the toad crunchies you promised.");
+        case 7 : ~mesbox("You need a magic log, some soft leather and the toad crunchies you promised.");
+    }
+    return;
+}
+~chatnpc_specific(nc_name(mourner_2374), mourner_2374, "<p,angry>What do you think you are doing? You are meant to be getting information out of him, not making friends!");
+~chatplayer("<p,neutral>I need to let him up if he's to fix this device.");
+~chatnpc_specific(nc_name(mourner_2374), mourner_2374, "<p,neutral>Okay, but without the proper paperwork he stays in this room.");
+if (~mourning_gnome_missing > 0 | inv_total(inv, mourning_paint_gun_broken) = 0) {
+    return;
+}
+~mourning_gnome_start_work;
+~mesbox("You untie the bonds at the gnome's wrists and ankles and hand him the magic log, soft leather and the strange device as well as the toad crunchies.");
+
+// Which of the gnome's price the player lacks: 1 the log, 2 the leather, 4 the crunchies.
+[proc,mourning_gnome_missing]()(int)
+def_int $missing = 0;
+if (inv_total(inv, magic_logs) = 0) {
+    $missing = 1;
+}
+if (inv_total(inv, leather) = 0) {
+    $missing = add($missing, 2);
+}
+if (inv_total(inv, toad_crunchies) = 0) {
+    $missing = add($missing, 4);
+}
+return($missing);
+
+[proc,mourning_gnome_start_work]
+inv_del(inv, mourning_paint_gun_broken, 1);
+inv_del(inv, magic_logs, 1);
+inv_del(inv, leather, 1);
+inv_del(inv, toad_crunchies, 1);
+%mourning_gnome = 7;
+settimer(mourning_gnome_fix, 30);
+
+[timer,mourning_gnome_fix]
+cleartimer(mourning_gnome_fix);
+if (%mourning_gnome = 7) {
+    %mourning_gnome = 8;
+}
+
+[opnpc1,mourner_hideout_gnome]
+if (%mourning_gnome < 7) {
+    return;
+}
+if (%mourning_gnome = 7) {
+    // Timers end at logout: work from the start again.
+    if (gettimer(mourning_gnome_fix) < 1) {
+        settimer(mourning_gnome_fix, 30);
+    }
+    ~chatplayer("<p,quiz>Have you fixed the device yet?");
+    ~chatnpc("<p,neutral>You're gonna have to wait a bit...");
+    return;
+}
+if (%mourning_gnome = 8) {
+    ~chatplayer("<p,quiz>Have you fixed the device yet?");
+    if (inv_freespace(inv) < 1) {
+        return;
+    }
+    inv_add(inv, mourning_paint_gun, 1);
+    %mourning_gnome = 9;
+    ~chatnpc("<p,neutral>Alright, alright... here you go, take it...");
+    return;
+}
+~chatnpc("<p,quiz>What are you after now?");
+if (inv_total(inv, mourning_paint_gun_broken) = 0 | add(add(inv_total(inv, mourning_paint_gun), inv_total(worn, mourning_paint_gun)), inv_total(bank, mourning_paint_gun)) > 0) {
+    ~chatplayer("<p,neutral>Nothing I'm just talking to people randomly in case it helps.");
+    ~chatnpc("<p,quiz>Does it?");
+    ~chatplayer("<p,sad>Not really, no.");
+    ~chatnpc("<p,happy>Maybe you should give me more toad crunchies. Ask any gnome, 'toad should be in everything' they'll tell you, mark my words.");
+    return;
+}
+~chatplayer("<p,neutral>I need you to fix another of those devices for me. I lost the last one.");
+~chatnpc("<p,neutral>You know what I need... Some soft leather, a magic log and some toad crunchies. I refuse to eat anymore nail and prune stew!");
+def_int $missing = ~mourning_gnome_missing;
+if ($missing = 0) {
+    ~chatplayer("<p,happy>I have it all here.");
+    if (~mourning_gnome_missing = 0 & inv_total(inv, mourning_paint_gun_broken) > 0) {
+        ~mourning_gnome_start_work;
+    }
+    return;
+}
+switch_int ($missing) {
+    case 1 : ~chatplayer("<p,neutral>I still need a magic log.");
+    case 2 : ~chatplayer("<p,neutral>I still need some soft leather.");
+    case 3 : ~chatplayer("<p,neutral>I still need a magic log and some soft leather.");
+    case 4 : ~chatplayer("<p,neutral>I still need the toad crunchies you promised.");
+    case 5 : ~chatplayer("<p,neutral>I still need a magic log and the toad crunchies you promised.");
+    case 6 : ~chatplayer("<p,neutral>I still need some soft leather and the toad crunchies you promised.");
+    case default : ~chatplayer("<p,neutral>I still need a magic log, some soft leather and the toad crunchies you promised.");
+}
+~chatnpc("<p,neutral>Well when you have it all I'll fix that thing for you.");
+
+[opnpcu,mourner_hideout_gnome]
+if (%mourning_gnome >= 7 & last_useitem = toad_crunchies) {
+    inv_del(inv, toad_crunchies, 1);
+    ~chatnpc("<p,happy>Mmm Thanks... Toads always hit the spot!");
+    return;
+}
+~displaymessage(^dm_default);

@@ -1,4 +1,7 @@
 [opnpc1,elena2]
+if(%varplayer_517 > ^mourning1_not_started) { // Mourning's End Part I
+    @mourning1_elena;
+}
 if(%regicide_quest > ^regicide_reported_iorwerth) {
     ~chatplayer("<p,happy>Hello.");
     ~chatnpc("<p,happy>Hello <displayname()>. It's been a long time. What can I do for you?");

@@ -1,0 +1,219 @@
+// Mourning's End Part I, dyeing the sheep: the dye-filled bellows and toads, the fixed device
+// and the report to the Head Mourner. Lines: the later transcript (rev 37119334) and the 2014
+// one. Ammo and sheep colours are cache 786's varbits of %mourning_quest_bits: 1 red,
+// 2 green, 3 blue, 4 yellow, the order of plaguesheep_1 to _4's multivars.
+// Unsourced stand-ins: one tile an arrow press, up is north; no range limit; the sights start
+// on the player each time they open and stay open after a shot; the projectile's heights and
+// speed.
+
+[opheldu,empty_ogre_bellows]
+switch_obj(last_useitem) {
+    case reddye, bluedye, yellowdye, greendye : @mourning1_dye_bellows(last_useitem);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,mourning1_dye_bellows](obj $dye)
+def_obj $bellows = mourning_ogre_bellows_red;
+def_string $colour = "red";
+if ($dye = greendye) {
+    $bellows = mourning_ogre_bellows_green;
+    $colour = "green";
+} else if ($dye = bluedye) {
+    $bellows = mourning_ogre_bellows_blue;
+    $colour = "blue";
+} else if ($dye = yellowdye) {
+    $bellows = mourning_ogre_bellows_yellow;
+    $colour = "yellow";
+}
+inv_del(inv, $dye, 1);
+inv_del(inv, empty_ogre_bellows, 1);
+inv_add(inv, $bellows, 1);
+sound_synth(mourning_bellowsfill, 1, 0);
+mes("You suck the <$colour> dye into the bellows.");
+
+[label,mourning1_dye_toad](obj $bellows)
+// The coloured bellows become empty ones in their slot; the toad needs one of its own.
+if (inv_freespace(inv) < 1) {
+    mes("You don't have space to carry that.");
+    return;
+}
+def_obj $toad = mourning_bloated_toad_red;
+def_string $colour = "red";
+if ($bellows = mourning_ogre_bellows_green) {
+    $toad = mourning_bloated_toad_green;
+    $colour = "green";
+} else if ($bellows = mourning_ogre_bellows_blue) {
+    $toad = mourning_bloated_toad_blue;
+    $colour = "blue";
+} else if ($bellows = mourning_ogre_bellows_yellow) {
+    $toad = mourning_bloated_toad_yellow;
+    $colour = "yellow";
+}
+mes("You manage to catch the toad and inflate it with the <$colour> dye.");
+~come_here_toady();
+p_delay(3);
+if (inv_total(inv, $bellows) = 0) {
+    return;
+}
+inv_del(inv, $bellows, 1);
+inv_add(inv, empty_ogre_bellows, 1);
+mes("You add the bloated toad to your inventory.");
+inv_add(inv, $toad, 1);
+npc_del;
+
+[opheld5,mourning_bloated_toad_red] @mourning1_drop_toad;
+[opheld5,mourning_bloated_toad_green] @mourning1_drop_toad;
+[opheld5,mourning_bloated_toad_blue] @mourning1_drop_toad;
+[opheld5,mourning_bloated_toad_yellow] @mourning1_drop_toad;
+
+[label,mourning1_drop_toad]
+inv_delslot(inv, last_slot);
+mes("The toad pops as you drop it on the floor.");
+
+[opheldu,mourning_paint_gun]
+def_int $ammo = 0;
+if (last_useitem = mourning_bloated_toad_red) {
+    $ammo = 1;
+} else if (last_useitem = mourning_bloated_toad_green) {
+    $ammo = 2;
+} else if (last_useitem = mourning_bloated_toad_blue) {
+    $ammo = 3;
+} else if (last_useitem = mourning_bloated_toad_yellow) {
+    $ammo = 4;
+}
+if ($ammo = 0 | %mourning_gun_ammo ! 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, last_useitem, 1);
+%mourning_gun_ammo = $ammo;
+sound_synth(mourning_toadload, 1, 0);
+mes("You put the dye-filled toad in to the firing chamber.");
+
+// Empty.
+[opheld1,mourning_paint_gun]
+if (%mourning_gun_ammo = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have space to carry that.");
+    return;
+}
+def_obj $toad = mourning_bloated_toad_red;
+if (%mourning_gun_ammo = 2) {
+    $toad = mourning_bloated_toad_green;
+} else if (%mourning_gun_ammo = 3) {
+    $toad = mourning_bloated_toad_blue;
+} else if (%mourning_gun_ammo = 4) {
+    $toad = mourning_bloated_toad_yellow;
+}
+%mourning_gun_ammo = 0;
+inv_add(inv, $toad, 1);
+sound_synth(mourning_toadunload, 1, 0);
+
+// Wield: loaded, and 60 Ranged (the 2011 wiki's Fixed device).
+[opheld2,mourning_paint_gun]
+if (%mourning_gun_ammo = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (stat_base(ranged) < 60) {
+    mes("You are not a high enough level to use this item.");
+    mes("You need to have a Ranged level of 60.");
+    return;
+}
+~equip(last_slot);
+
+[label,mourning1_open_sights]
+if (p_finduid(uid) = false) {
+    return;
+}
+%mourning_gun_aim = coord;
+if_openmain(paint_cannon);
+
+[if_button1,paint_cannon:toad_gun_left] ~mourning1_aim(-1, 0);
+[if_button1,paint_cannon:toad_gun_right] ~mourning1_aim(1, 0);
+[if_button1,paint_cannon:toad_gun_up] ~mourning1_aim(0, 1);
+[if_button1,paint_cannon:toad_gun_down] ~mourning1_aim(0, -1);
+
+[proc,mourning1_aim](int $x, int $z)
+if (p_finduid(uid) = false) {
+    return;
+}
+%mourning_gun_aim = movecoord(%mourning_gun_aim, $x, 0, $z);
+
+[if_button1,paint_cannon:toad_gun_fire]
+if (p_finduid(uid) = false) {
+    return;
+}
+if (inv_getobj(worn, ^wearpos_rhand) ! mourning_paint_gun | %mourning_gun_ammo = 0) {
+    return;
+}
+def_int $ammo = %mourning_gun_ammo;
+def_spotanim $travel = toad_cannon_travel_red;
+def_spotanim $impact = toad_cannon_impact_red;
+if ($ammo = 2) {
+    $travel = toad_cannon_travel_green;
+    $impact = toad_cannon_impact_green;
+} else if ($ammo = 3) {
+    $travel = toad_cannon_travel_blue;
+    $impact = toad_cannon_impact_blue;
+} else if ($ammo = 4) {
+    $travel = toad_cannon_travel_yellow;
+    $impact = toad_cannon_impact_yellow;
+}
+def_coord $aim = %mourning_gun_aim;
+def_int $duration = calc(30 + distance(coord, $aim) * 5);
+%mourning_gun_ammo = 0;
+sound_synth(mourning_firegun, 1, 0);
+projanim_map(coord, $aim, $travel, 40, 0, 0, $duration, 15, 64);
+spotanim_map($impact, $aim, 0, $duration);
+if (npc_find($aim, plaguesheep_1, 0, ^vis_off) = true) {
+    ~mourning1_hit_sheep($ammo, 1);
+} else if (npc_find($aim, plaguesheep_2, 0, ^vis_off) = true) {
+    ~mourning1_hit_sheep($ammo, 2);
+} else if (npc_find($aim, plaguesheep_3, 0, ^vis_off) = true) {
+    ~mourning1_hit_sheep($ammo, 3);
+} else if (npc_find($aim, plaguesheep_4, 0, ^vis_off) = true) {
+    ~mourning1_hit_sheep($ammo, 4);
+}
+
+[proc,mourning1_hit_sheep](int $ammo, int $sheep)
+if ($ammo ! $sheep) {
+    mes("I'm sure I was told to dye them the same colour as they are now");
+    return;
+}
+if (%varplayer_517 ! ^mourning1_sheep_task) {
+    return;
+}
+sound_synth(mourning_impact_sheep, 1, 0);
+if ($sheep = 1) {
+    %mourning_sheep_red = 1;
+} else if ($sheep = 2) {
+    %mourning_sheep_green = 1;
+} else if ($sheep = 3) {
+    %mourning_sheep_blue = 1;
+} else {
+    %mourning_sheep_yellow = 1;
+}
+
+[label,mourning1_sheep_report]
+~chatnpc("<p,neutral>Have you finished with those sheep yet?");
+if (%mourning_sheep_red = 0 | %mourning_sheep_green = 0 | %mourning_sheep_blue = 0 | %mourning_sheep_yellow = 0) {
+    ~chatplayer("<p,sad>Not yet, but I'm working on it.");
+    return;
+}
+~chatplayer("<p,happy>Yes, it is done. What next?");
+~chatnpc("<p,neutral>It is good to see your enthusiasm. I was going to get one of the others to do this job, but as you are here...");
+~chatnpc("<p,neutral>It has been quite a while since anyone got ill from the plague, so I would like you to see to it that people do!");
+~chatplayer("<p,confused>Err... But the plague doesn't exist, how am I meant to do that?!?");
+~chatnpc("<p,neutral>We have never tried this before, but some joker put something in our food not too long ago that gave us all symptoms akin to those of the plague.");
+~chatnpc("<p,neutral>If you can find out what it was that we were poisoned with, you could reproduce the effects. If done right the poison should not be fatal and could help restock our dwindling supply of cheap labour.");
+~chatnpc("<p,neutral>We can have our men remove the 'infected' citizens.");
+~chatnpc("<p,neutral>Distribution should be easy enough, because of the city walls no one can grow their own food so all the food here comes from one of three government supply points.");
+~chatplayer("<p,confused>Let me get this clear, you want me to;<br>a - Find out who poisoned you.<br>b - Find out what they poisoned you with.<br>c - Find out how to make the poison.");
+~chatplayer("<p,confused>d - Produce enough poison to affect a lot of people.<br>e - And finally, contaminate the food stores with the poison.");
+~chatnpc("<p,neutral>Your assessment is correct, only two of the stores need to be affected. I would help you but I am not a biologist. Return when you have fulfilled the task.");
+~chatplayer("<p,neutral>Yes Sir.");
+%varplayer_517 = ^mourning1_plague_task;

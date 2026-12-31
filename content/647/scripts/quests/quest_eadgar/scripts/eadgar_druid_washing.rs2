@@ -1,5 +1,9 @@
 // 289's quests/quest_eadgar/scripts/eadgar_druid_washing.rs2, line for line.
 [opnpc1,eadgar_druid_washing]
+// Mourning's End Part I: with the bloody top, ask him about his soap.
+if (%varplayer_517 >= ^mourning1_briefed & inv_total(inv, mourning_bloody_mourner_top) > 0) {
+    @mourning_tegid;
+}
 // mesanims rsprox/branon
 ~chatplayer("<p,happy>So, you're doing laundry, eh?");
 ~chatnpcnoturn("<p,neutral>Yes. What is it to you?");

@@ -1,0 +1,62 @@
+// The Head Mourner after the sheep task, the quest's end and Arianwyn's last talks. Lines: the
+// later Mourning's End Part I transcript (the 2014 one has no talk with the Head Mourner here).
+[label,mourning1_head_mourner_plague]
+def_int $stage = %varplayer_517;
+if ($stage >= ^mourning1_complete) {
+    ~chatplayer("<p,quiz>Do you have the key to the excavation site yet?");
+    ~chatnpc("<p,neutral>No the guard is being a bit slow, but we should have it soon.");
+    ~chatplayer("<p,neutral>Alright, I'll report in again tomorrow.");
+    return;
+}
+if ($stage = ^mourning1_final_report) {
+    // Unsourced: no step in the transcripts ends at this stage; the talk takes it as the poisoning done.
+    ~chatnpc("<p,neutral>Good work in the epidemic, give it a few days and the slave pens will be full again.");
+    ~chatplayer("<p,quiz>What do you need slaves for anyway?");
+    @mourning1_discovery;
+}
+~chatnpc("<p,neutral>You are back already? How is the epidemic going?");
+~chatplayer("<p,confused>The epidemic? Oh, you mean the poisoning?");
+~chatnpc("<p,neutral>Subtle as a brick... Yes that, how is it going?");
+if ($stage < ^mourning1_poisoned) {
+    ~chatplayer("<p,quiz>Can you explain to me again what it is I have to do?");
+    ~chatnpc("<p,neutral>Right, here is the plan...");
+    ~chatnpc("<p,neutral>We have never tried this before, but some joker put something in our food not too long ago that gave us all symptoms akin to those of the plague.");
+    ~chatnpc("<p,neutral>If you can find out what it was that we were poisoned with, you could reproduce the effects. If done right the poison should not be fatal and could help restock our dwindling supply of cheap labour.");
+    ~chatnpc("<p,neutral>We can have our men remove the 'infected' citizens.");
+    ~chatnpc("<p,neutral>Distribution should be easy enough, because of the city walls no one can grow their own food so all the food here comes from one of three government supply points.");
+    ~chatplayer("<p,confused>Let me get this clear, you want me to;<br>a - Find out who poisoned you.<br>b - Find out what they poisoned you with.<br>c - Find out how to make the poison.");
+    ~chatplayer("<p,confused>d - Produce enough poison to affect a lot of people.<br>e - And finally, contaminate the food stores with the poison.");
+    ~chatnpc("<p,neutral>Your assessment is correct, only two of the stores need to be affected. I would help you but I am not a biologist. Return when you have fulfilled the task.");
+    ~chatplayer("<p,neutral>Yes Sir.");
+    return;
+}
+~chatplayer("<p,happy>That's all done and dusted!<br>...<br>Alright, sorry... that was a bad pun.");
+~chatnpc("<p,neutral>Yes right, well anyway...<br>This is good news, give it a few days and the slave pens will be full again.");
+~chatplayer("<p,quiz>What do you need slaves for anyway?");
+@mourning1_discovery;
+
+[label,mourning1_discovery]
+~chatnpc("<p,neutral>I guess you have proven yourself now, I will tell you of our discovery.");
+~chatnpc("<p,neutral>Not long after we convinced Lathas that it was a good idea to let us run West Ardougne, we found evidence that somewhere under the mountains to the West is a place of ancient power.");
+~chatnpc("<p,neutral>We have been using those we take from the city to help us dig down to it. Unfortunately we have opened up a few old caverns infested with beasts.");
+~chatnpc("<p,neutral>We lose a few slaves every day to them, we had better find this temple soon.");
+~chatplayer("<p,quiz>Temple?");
+~chatnpc("<p,neutral>Yes... A book recently found tells us of a temple built by the early Elven settlers. The temple was made around an altar of unknown origin. All we know about the altar is that it gives us access to some very powerful magic.");
+~chatplayer("<p,quiz>So that is the real purpose behind us being here?");
+~chatnpc("<p,neutral>Not really. Like I say, we are here to prepare the way for the Dark Lord, but gaining the power of the temple will speed things up a lot.");
+~chatplayer("<p,neutral>I see.");
+~chatnpc("<p,neutral>Now you know about the temple, I have a new task for you.");
+~chatnpc("<p,neutral>But it will have to wait, one of the guards has taken the excavation site key to the locksmith to be copied.");
+~chatnpc("<p,neutral>Report in regularly and I will see that you get a copy as soon as he gets back.");
+queue(mourning1_quest_complete, 0, 0);
+
+// 2011 reward: 25,000 Constitution and 25,000 Thieving experience (quest-2011b). The scroll's
+// picture and title are unsourced; the gas mask stands in for the icon.
+[queue,mourning1_quest_complete]
+%varplayer_517 = ^mourning1_complete;
+// Reused after the quest as "Arianwyn has been told": clear it.
+%mourning_elena_plot_update = 0;
+stat_advance(hitpoints, 250000);
+stat_advance(thieving, 250000);
+session_log(^log_adventure, "Quest complete: Mourning's End Part I");
+~send_quest_complete2(^questlist_mournings_ends_part1, gasmask, 200, ^mourning1_questpoints, "You have completed Mourning's End Part I!", "25,000 Constitution XP|25,000 Thieving XP");

@@ -1,0 +1,48 @@
+// The level 11 mourners by the Arandar overpass (mourner_2349-2351). On their first swing
+// they throw a potion that drains every combat stat to 20 and life points to 200. No potion
+// line or animation is sourced, so none is played.
+[ai_opplayer2,mourner_2349] @arandar_mourner_attack;
+[ai_opplayer2,mourner_2350] @arandar_mourner_attack;
+[ai_opplayer2,mourner_2351] @arandar_mourner_attack;
+
+[label,arandar_mourner_attack]
+if (%death = ^false & %npc_action_delay <= map_clock & %mourning_potion_thrown = 0) {
+    if (~npc_check_notcombat = true & ~npc_check_notcombat_self = true) {
+        %mourning_potion_thrown = 1;
+        ~arandar_mourner_drain(attack);
+        ~arandar_mourner_drain(defence);
+        ~arandar_mourner_drain(strength);
+        ~arandar_mourner_drain(hitpoints);
+        ~arandar_mourner_drain(ranged);
+        ~arandar_mourner_drain(prayer);
+        ~arandar_mourner_drain(magic);
+        %life_points = min(%life_points, 200);
+    }
+}
+gosub(npc_default_attack);
+
+[proc,arandar_mourner_drain](stat $stat)
+if (stat($stat) > 20) {
+    stat_sub($stat, sub(stat($stat), 20), 0);
+}
+
+[ai_queue3,mourner_2349] @arandar_mourner_death;
+[ai_queue3,mourner_2350] @arandar_mourner_death;
+[ai_queue3,mourner_2351] @arandar_mourner_death;
+
+// The mourner's clothes and his letter, to anyone from Arianwyn's briefing on.
+[label,arandar_mourner_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, bones, 1, ^lootdrop_duration);
+if (%varplayer_517 >= ^mourning1_briefed) {
+    obj_add(npc_coord, gasmask, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_bloody_mourner_top, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_ripped_mourner_legs, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_mourner_gloves, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_mourner_boots, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_mourner_cloak, 1, ^lootdrop_duration);
+    obj_add(npc_coord, mourning_mourner_message, 1, ^lootdrop_duration);
+}
