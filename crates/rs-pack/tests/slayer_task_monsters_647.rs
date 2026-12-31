@@ -165,7 +165,8 @@ const ROWS: &[(u32, &[&str])] = &[
             "Tstanon Karlak",
         ],
     ),
-    (29, &["Greater demon"]),
+    // K'ril's own page (revid 539049): a Greater demon since late 2010, though the row lags.
+    (29, &["Greater demon", "K'ril Tsutsaroth"]),
     (30, &["Black demon"]),
     (31, &["Hellhound"]),
     (32, &["Shadow warrior"]),
@@ -341,10 +342,32 @@ const UNDEAD: &[&str] = &[
 
 /// Npcs of a row's name that do not count, or give no experience. Only shrinks: an entry that
 /// is no longer missing fails the test too.
-const NOT_IN_TABLES: &[(&str, &[&str])] = &[];
+const NOT_IN_TABLES: &[(&str, &[&str])] = &[
+    (
+        "one row per npc: it is in for Spiders, and slayer_npc_death counts it for task 69",
+        &["deal_fever_spiders1"],
+    ),
+    (
+        "counts for the task, its page gives 0 experience (revid 527559)",
+        &["jb_baby_dagganoth"],
+    ),
+    (
+        "the tutorial's own goblin, no task is held there",
+        &["tutorial3_goblin"],
+    ),
+];
 
 /// Npcs of an undead name that Crumble Undead does not work on. Only shrinks.
-const NOT_UNDEAD: &[(&str, &[&str])] = &[];
+const NOT_UNDEAD: &[(&str, &[&str])] = &[(
+    "Crumble Undead does not work on mummies (revid 527079)",
+    &[
+        "scab_mummy_2",
+        "scab_mummy_3",
+        "scab_mummy_4",
+        "scab_mummy_5",
+        "scab_mummy_5_on_fire",
+    ],
+)];
 
 /// Placed npcs with an Attack option, by lower-case display name.
 fn monsters<'a>(npcs: &'a Sections, placed: &HashSet<String>) -> Vec<(String, &'a str)> {
