@@ -1,0 +1,11 @@
+// The Warriors' Guild front door. Entry rule: Attack and Strength levels adding up to 130, or 99 in either,
+// potions not counting (2011 wiki, Warriors' Guild, https://wiki.runescape.tylertelis.com/index.php?oldid=560813).
+// Leaving is free. loc_15655 is the door's other cache form (same model_15337).
+// STAND-IN: Ghommal's refusal is in no source found (cache 786, wiki Ghommal revid 534005), so the door stays
+// shut without a line.
+[oploc1,door_15653]
+def_boolean $entering = ~check_axis_locactive(coord);
+if ($entering = true & stat_base(attack) < 99 & stat_base(strength) < 99 & add(stat_base(attack), stat_base(strength)) < 130) {
+    return;
+}
+~open_and_close_door2(loc_15655, $entering, door_open);

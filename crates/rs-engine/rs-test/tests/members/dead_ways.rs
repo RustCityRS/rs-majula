@@ -11,10 +11,16 @@ use rs_test::runner;
 use rs_ver::TypeId;
 use std::fs;
 
+const ATTACK: usize = 0;
 const MAGIC: usize = 6;
 
 /// Loc name, level, x, z (from the `maps/l*.jm2` placements).
-const WAYS: [(&str, u8, u16, u16); 24] = [
+const WAYS: [(&str, u8, u16, u16); 29] = [
+    ("door_45849", 0, 3245, 3501),
+    ("door_45849", 0, 3273, 3429),
+    ("door_45851", 0, 3273, 3428),
+    ("di1_sewer_gate_left_closed", 0, 3104, 9909),
+    ("di1_sewer_gate_right_closed", 0, 3104, 9910),
     ("gate_45852", 0, 3312, 3331),
     ("gate_45853", 0, 3312, 3332),
     ("gate_24369", 0, 2934, 3320),
@@ -157,5 +163,40 @@ fn a_sample_of_every_way_that_was_dead_answers_the_player() {
             }
         }
         assert!(failures.is_empty(), "{}", failures.join("\n"));
+    });
+}
+
+/// The player's x after clicking the Warriors' Guild door from the street.
+fn x_after_guild_door(engine: &mut Engine, attack_xp: i32) -> u16 {
+    let door = id_of("pack/loc.pack", "door_15653");
+    engine.harness_reset();
+    let mut client = engine.harness_login_returning("opener").expect("login");
+    engine.tick();
+    engine.harness_add_xp(client.pid, ATTACK, attack_xp);
+    engine.harness_telejump(client.pid, 2877, 0, 3542);
+    for _ in 0..4 {
+        engine.tick();
+    }
+    client.op_loc(1, 2877, 3542, TypeId::new(door));
+    for _ in 0..12 {
+        engine.tick();
+    }
+    engine
+        .harness_player(client.pid)
+        .expect("player")
+        .pathing
+        .coord
+        .x()
+}
+
+#[test]
+fn the_warriors_guild_door_opens_only_to_warriors() {
+    runner::on_loaded_engine(|engine| {
+        assert_eq!(x_after_guild_door(engine, 0), 2877, "a new player got in");
+        // Attack 99 (13,034,431 xp; the harness counts in tenths).
+        assert!(
+            x_after_guild_door(engine, 140_000_000) < 2877,
+            "99 Attack was kept out"
+        );
     });
 }
