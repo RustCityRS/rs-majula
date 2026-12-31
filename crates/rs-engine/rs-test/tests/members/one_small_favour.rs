@@ -1218,6 +1218,28 @@ fn kandarin_run(engine: &mut Engine, client: &mut HarnessClient) {
             before + 1,
             "light {n} searched twice"
         );
+        // A crushed gem: Gnormadium sells another for 500 coins.
+        if n == 0 {
+            let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+            let (jade, coins) = (id(engine, "obj", uncut), id(engine, "obj", "coins"));
+            let pack = engine
+                .harness_player_mut(client.pid)
+                .unwrap()
+                .invs
+                .get_mut(&inv)
+                .unwrap();
+            pack.delete(jade, 1);
+            pack.add(coins, 500, true);
+            let purse = held(engine, client, "coins");
+            talk(
+                engine,
+                client,
+                "gnormadium_avlafrim",
+                &["Ok, here's 500 gold, I'll buy one."],
+            );
+            assert_eq!(held(engine, client, uncut), before + 1, "a new {uncut}");
+            assert_eq!(held(engine, client, "coins"), purse - 500, "500 coins taken");
+        }
         // A wrong gem is not placed.
         use_gem_on_loc(
             engine,

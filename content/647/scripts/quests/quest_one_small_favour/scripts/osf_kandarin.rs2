@@ -542,6 +542,14 @@ if (%one_small_favour >= ^one_small_favour_complete & %grandtree = ^grandtree_co
 def_int $quest = 0;
 def_string $text = "";
 def_int $stage = %one_small_favour;
+// A gem lost or crushed before it is in its light is sold again at once (the transcript's line
+// follows the greeting); the search says there is nothing left, so this is the only way back.
+if ($stage = ^one_small_favour_gnormadium) {
+    def_int $missing = ~osf_missing_gem;
+    if ($missing >= 0) {
+        @gnormadium_new_gem($missing);
+    }
+}
 if ($stage = ^one_small_favour_rantz) {
     $quest = 1;
     $text = "Rantz said I should come and help you finish this project.";
@@ -614,6 +622,50 @@ if ($quest = 1) {
 } else {
     ~chatnpc("<p,happy>Great thanks now that you've fixed the landing lights...I must admit, I was surprised you managed to pull that off. Are you sure you don't have any gnomish ancestors? Your insight into technical things is quite amazing for a human!");
 }
+
+// The first kind of gem (0-3) with more searched and unfixed lights than the player holds, or -1.
+[proc,osf_missing_gem]()(int)
+def_int $gem = 0;
+while ($gem < 4) {
+    def_int $wanted = 0;
+    def_int $n = add($gem, 1);
+    while ($n <= 8) {
+        if (testbit(%onesmallfavourmulti, add($n, 8)) = 1 & testbit(%onesmallfavourmulti, $n) = 0) {
+            $wanted = add($wanted, 1);
+        }
+        $n = add($n, 4);
+    }
+    def_obj $uncut = ~osf_light_uncut($gem);
+    def_obj $cut = ~osf_light_cut($gem);
+    def_int $held = add(add(inv_total(inv, $uncut), inv_total(inv, $cut)), add(inv_total(bank, $uncut), inv_total(bank, $cut)));
+    if ($held < $wanted) {
+        return($gem);
+    }
+    $gem = add($gem, 1);
+}
+return(-1);
+
+// The transcript's lines; 500 coins a gem (2011 wiki, One Small Favour, revid 545970).
+[label,gnormadium_new_gem](int $gem)
+~chatplayer("<p,neutral>I need a new gem to fix the lights.");
+~chatnpc("<p,neutral>Well, it's going to cost 500 gold for a new one.");
+if (~p_choice2("Ok, here's 500 gold, I'll buy one.", 1, "No way am I paying that much.", 2) = 2) {
+    ~chatplayer("<p,neutral>No way am I paying that much.");
+    return;
+}
+~chatplayer("<p,neutral>Ok, here's 500 gold, I'll buy one.");
+if (inv_total(inv, coins) < 500) {
+    mes("You don't have enough coins.");
+    return;
+}
+if (inv_total(inv, coins) > 500 & inv_freespace(inv) < 1) {
+    ~mesbox("You don't have enough inventory space.");
+    return;
+}
+inv_del(inv, coins, 500);
+// STAND-IN "no 2011 source for the sold gem's state": uncut, as the light gives it.
+inv_add(inv, ~osf_light_uncut($gem), 1);
+~mesbox("You hand over 500 gold for the gem.");
 
 // The landing lights: the bit of a light in onesmallfavourmulti is 1-8 (fixed) and 9-16 (searched),
 // in the order of the varbits jade, red topaz, opal, sapphire, then the same four again; the
