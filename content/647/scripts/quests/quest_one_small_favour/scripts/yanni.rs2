@@ -246,8 +246,8 @@ queue(one_small_favour_quest_complete, 0, 0);
 [queue,one_small_favour_quest_complete]
 %one_small_favour = ^one_small_favour_complete;
 session_log(^log_adventure, "Quest complete: One Small Favour");
-// Unsourced: the scroll's two lines (no recording found shows it); the key ring is the picture.
-~send_quest_complete2(^questlist_one_small_favour, favour_key_ring, 220, ^one_small_favour_questpoints, "You have completed the One Small Favour Quest!", "A key ring and two antique lamps");
+// The scroll as recorded on 2011-04-30 (youtube.com/watch?v=tq40bfWw_cY, 46:48): title, lines, logs.
+~send_quest_complete2(^questlist_one_small_favour, favour_mahogany_log, 220, ^one_small_favour_questpoints, "'One Small Favour' completed!", "Glider trip to Feldip Hills.|2 Reward Lamps giving|10,000 XP each.|Key ring for storing keys.|I can make Guthix Rest Tea.");
 
 [label,yanni_lamps]
 def_int $lost = ~yanni_lost_lamps;
