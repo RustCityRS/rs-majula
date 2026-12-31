@@ -51,6 +51,7 @@ fn fighter(engine: &mut Engine, name: &str) -> HarnessClient {
         player.stats.base_levels[stat] = 99;
         player.stats.xp[stat] = XP_99;
     }
+    world::ready_to_fight(&mut client);
     client
 }
 

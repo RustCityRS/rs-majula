@@ -19,12 +19,19 @@ switch_int (loc_angle) {
 }
 
 // Climb Up
-[oploc1,ship_ladder]
+[oploc1,ship_ladder] @ship_ladder_up;
+// 2011's ladder at 289's ship_ladder tiles (e.g. 2682,3267).
+[oploc1,ship_ladder_no_approach] @ship_ladder_up;
+
+[label,ship_ladder_up]
 p_arrivedelay;
 ~climb_ladder(movecoord(coord(), 0, 1, 0), true);
 
 // Climb Down
-[oploc1,ship_laddertop]
+[oploc1,ship_laddertop] @ship_ladder_down;
+[oploc1,ship_laddertop_no_approach] @ship_ladder_down;
+
+[label,ship_ladder_down]
 p_arrivedelay;
 ~climb_ladder(movecoord(coord(), 0, -1, 0), false);
 
@@ -39,14 +46,21 @@ if ($coord = 0_48_49_32_26) {
     mes("unhandled ladder <~coord_tostring($coord)>");
 }
 
-[oploc1,laddertop]
+[oploc1,laddertop] @laddertop_climb;
+// 289's laddertop at 3478,3500 on 2011's id.
+[oploc1,ladder_24919] @laddertop_climb;
+
+[label,laddertop_climb]
 p_arrivedelay;
 switch_coord (loc_coord) {
     case 2_47_54_17_57 : ~climb_ladder(1_47_54_17_58, false); // black knights fortress ladder
     case default : ~climb_ladder(movecoord(coord(), 0, -1, 0), false);   
 }
 
-[oploc1,ladder]
+[oploc1,ladder] @ladder_climb;
+[oploc1,ladder_24918] @ladder_climb;
+
+[label,ladder_climb]
 p_arrivedelay;
 switch_coord (loc_coord) {
     case 0_40_53_10_49 : @ladder_to_dwarf_remains; // Ladder to Dwarf Guard Tower

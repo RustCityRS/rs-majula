@@ -41,7 +41,7 @@ if (%slug2_used_runes ! 31) {
 ~slug2_fade_in;
 // Transcript: the imposing doors open.
 loc_anim(slug2_cave_door_open);
-sound_synth(slug2_bigdoor, 0, 0);
+sound_synth(slug2_bigdoor, 1, 0);
 ~chatnpc_specific("Mayor Hobb", slug2_hobb_cutscene, "<p,neutral>Ah, so good of you to finally join us <displayname>.|To be honest, I never thought you'd make it this far.");
 ~chatplayer("<p,shock>What? Mayor Hobb.");
 ~chatplayer("<p,quiz>What's going on?");

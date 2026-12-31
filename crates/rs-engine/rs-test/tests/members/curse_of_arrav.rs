@@ -391,6 +391,11 @@ fn arrav_points_to_the_tapestry() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "coa_arrav", STARTED);
         seasoned(engine, &client);
+        // This Arrav stands in Defender of Varrock's Varrock under attack (n29_87), one tile from an
+        // armoured zombie that attacks and so closes the talk, for a player too. The quest's own
+        // Arrav, in Zemouregal's fort, is not placed yet; until then the zombies here look away.
+        let (_, x, z, _) = npcs(engine, "arrav_8169")[0];
+        rs_test::world::calm(engine, x, z, 20);
         let t = talk_near(engine, &mut client, "arrav_8169", &[]);
         says(
             &t,

@@ -207,6 +207,13 @@ p_delay(0);
 [oploc1,build_imp_lumbridge_fence_style]
 @climb_fullstyle;
 
+// 289's fullstyle tiles on 2011's ids: the farms north of Port Sarim and south
+// of Falador (3043,3305) and the Ardougne fields (2638,3350).
+[oploc1,farming_style]
+@climb_fullstyle;
+[oploc1,area_ardougne_outdoor_fence_style]
+@climb_fullstyle;
+
 [label,climb_fullstyle]
 def_coord $start_coord = loc_coord;
 def_int $mod = 1;

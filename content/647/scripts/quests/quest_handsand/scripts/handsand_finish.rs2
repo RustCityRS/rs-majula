@@ -50,7 +50,7 @@ cam_moveto(^handsand_sandpit, 600, 100, 100);
 cam_lookat(^handsand_sandpit, 0, 100, 100);
 ~fade_in;
 p_delay(2);
-sound_synth(handsand_sandswirl, 0, 0);
+sound_synth(handsand_sandswirl, 1, 0);
 // R: the yellow sand spout (the pit loc's own magic seq).
 if (loc_find(^handsand_sandpit, handsand_sandpit_anim) = true) {
     loc_anim(handsand_sand_magic);
