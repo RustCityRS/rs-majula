@@ -40,7 +40,7 @@ if ($stage = ^one_small_favour_seth) {
         }
     }
 } else if ($stage < ^one_small_favour_horvik_back) {
-    def_int $pigeons = inv_total(inv, pigeoncage);
+    def_int $pigeons = ~osf_pigeon_cages;
     if ($pigeons = 0) {
         $t1 = "What did you want me to do again?";
         $c1 = 5;
@@ -141,7 +141,7 @@ inv_del(inv, steel_bar, 3);
 ~chatnpc("<p,happy>Great stuff...let's have them here then! Ah, I can turn my hand to a bit of woodworking on these, great, I do it as a hobby.");
 ~objbox(pigeoncage, "You hand over the pigeon cages.", 250, 0, divide(^objbox_height, 2));
 ~mesbox("Horvik works for sometime on the pigeon cages and makes several minor adjustments. Eventually, he comes back to you.");
-inv_del(inv, pigeoncage, 5);
+~osf_take_pigeon_cages(5);
 inv_add(inv, favour_chicken_cage, 5);
 %one_small_favour = ^one_small_favour_horvik_back;
 ~chatnpc("<p,happy>There you go then! There's your chicken cages!");
@@ -169,7 +169,7 @@ if (inv_total(inv, coins) < $cost) {
     ~chatnpc("<p,neutral>Sorry, but I have to charge for my time!");
     return;
 }
-if (inv_total(inv, pigeoncage) < $lost) {
+if (~osf_pigeon_cages < $lost) {
     def_string $short = "five pigeon cages...";
     if ($lost = 1) {
         $short = "a pigeon cage.";
@@ -196,7 +196,7 @@ if ($option = 2) {
     return;
 }
 ~chatplayer("<p,neutral><$pay>");
-inv_del(inv, pigeoncage, $lost);
+~osf_take_pigeon_cages($lost);
 inv_del(inv, coins, $cost);
 inv_add(inv, favour_chicken_cage, $lost);
 ~doubleobjbox(pigeoncage, coins, "You hand over <$cages> and <tostring($cost)> gold coins.", 200);
@@ -234,3 +234,18 @@ if ($count = 4) {
     return(~p_choice4_header($s1, $r1, $s2, $r2, $q1, $c1, $q2, $c2, "Select an Option"));
 }
 return(~p_choice5_header($s1, $r1, $s2, $r2, $s3, $r3, $q1, $c1, $q2, $c2, "Select an Option"));
+
+// The cages behind Jerico's house are the full ones (obj pigeons, 289's spawns) and only Biohazard can
+// empty one, while the wiki page (Pigeon cage, mirror revid 547178, 2011-05-07) and the quest's guide
+// just have the player pick up five and hand them over. So Horvik takes either.
+[proc,osf_pigeon_cages]()(int)
+return (add(inv_total(inv, pigeoncage), inv_total(inv, pigeons)));
+
+[proc,osf_take_pigeon_cages](int $count)
+def_int $empty = min($count, inv_total(inv, pigeoncage));
+if ($empty > 0) {
+    inv_del(inv, pigeoncage, $empty);
+}
+if ($count > $empty) {
+    inv_del(inv, pigeons, sub($count, $empty));
+}
