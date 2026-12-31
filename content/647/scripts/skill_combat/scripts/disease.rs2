@@ -1,0 +1,40 @@
+// 2011's disease (2011 wiki, Disease, oldid 528635; the walkthrough of Zogre
+// Flesh Eaters, oldid 562980): a hitmark that takes no life points, and lowers
+// a random skill other than Constitution by its number, up to 10 levels, about
+// every 18 seconds, "with gradually diminishing effects". The drained levels
+// come back as any drained level does, and a restore potion returns them.
+// STAND-IN: the number's roll and its fall by two a time have no source.
+[queue,player_disease](int $severity)
+if (map_members = ^false) {
+    return;
+}
+if (%disease = 0) {
+    settimer(disease, 30);
+}
+%disease = max(%disease, $severity);
+
+[timer,disease]
+if (%disease < 1) {
+    cleartimer(disease);
+    return;
+}
+if (%life_points < 1) {
+    return;
+}
+// player/configs/stat.enum: 1-24 are the skills, 6 is Constitution.
+def_int $pick = add(random(24), 1);
+if ($pick = 6) {
+    $pick = 1;
+}
+def_int $amount = add(random(%disease), 1);
+stat_sub(enum(int, stat, stats, $pick), $amount, 0);
+def_int $max = calc(stat_base(hitpoints) * 10);
+damage(uid, ^hitmark_disease, $amount, 0, min(255, calc(%life_points * 255 / $max)));
+%disease = max(0, calc(%disease - 2));
+if (%disease = 0) {
+    cleartimer(disease);
+}
+
+[proc,clear_disease]
+%disease = 0;
+cleartimer(disease);

@@ -59141,6 +59141,14 @@ cursorattack=cursor_attack
 param=attack_anim,zombie_attack
 param=defend_anim,zombie_block
 param=death_anim,zombie_update_death_normal
+// STAND-IN: 2011 gives only the combat level (39); no page has his levels or
+// life points. These make 39 by the combat formula (crates/rs-pack/tests/
+// npc_combat_stats_647.rs). attackrate is Jagex's param_14 in cache 742.
+attack=30
+strength=30
+defence=30
+hitpoints=500
+attackrate=6
 
 // 1827
 [slayer_gargoyle_dead]

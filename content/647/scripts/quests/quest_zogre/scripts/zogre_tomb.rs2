@@ -1,0 +1,203 @@
+// Zogre Flesh Eaters at Jiggig and in the ogre tomb, after the 2011 wiki's
+// walkthrough (oldid 562980). Lost City has no such quest.
+
+// ---- the crushed barricade ----
+
+// STAND-IN: the jump is the stepping stones' (human_spot_jump); 2011's own
+// sequence for this barricade is not found.
+[oploc1,ogre_barricade_collapsedl] @zogre_jump_barricade;
+[oploc1,ogre_barricade_collapsedr] @zogre_jump_barricade;
+
+[label,zogre_jump_barricade]
+p_arrivedelay;
+if (coordx(coord) < coordx(loc_coord)) {
+    ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(loc_coord, 1, 0, 0), 15, 30, ^exact_east, false);
+} else {
+    ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(loc_coord, -1, 0, 0), 15, 30, ^exact_west, false);
+}
+
+// ---- the stairs ----
+
+// The surface stairs go down to the tomb's upper floor, whose far stairs go on
+// down to the floor with the stand. Each lands beside its partner (the maps).
+[oploc1,ogre_stairs_down]
+p_arrivedelay;
+if (loc_coord = 0_38_47_53_34) {
+    p_telejump(2_38_147_45_29);
+    return;
+}
+p_telejump(0_38_147_10_9);
+
+[oploc1,ogre_stairs]
+p_arrivedelay;
+if (loc_coord = 2_38_147_46_29) {
+    p_telejump(0_38_47_56_34);
+    return;
+}
+p_telejump(2_38_147_14_9);
+
+// ---- the tomb's stone doors ----
+
+// Grish's ogre gate key opens them from the stairs' side (the north).
+// STAND-IN: they open freely from within, so that no one is shut in.
+[oploc1,ogre_cavedoorl]
+if (~zogre_tomb_door_locked = true) {
+    return;
+}
+~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
+
+[oploc1,ogre_cavedoorr]
+if (~zogre_tomb_door_locked = true) {
+    return;
+}
+~open_double_doors_right(500, door_left_closed, loc_param(open_sound));
+
+[proc,zogre_tomb_door_locked]()(boolean)
+if (coordz(coord) > coordz(loc_coord) & inv_total(inv, zogre_tomb_artefact_key) = 0) {
+    mes("The door is locked.");
+    return(true);
+}
+return(false);
+
+// ---- the skeleton and the zombie ----
+
+[oploc1,zogre_brentle_skeleton]
+p_arrivedelay;
+if (%zogre = ^zogre_not_started | %zogre = ^zogre_complete
+    | ~obj_gettotal(zogre_brentle_vahn_backpack) > 0
+    | ~obj_gettotal(zogre_dragon_tankard) > 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+// He was already beaten: a lost backpack is found on him again (STAND-IN).
+if (%thzfe_brentle_skele = 2) {
+    if (inv_freespace(inv) < 1) {
+        mes("You don't have enough inventory space.");
+        return;
+    }
+    inv_add(inv, zogre_brentle_vahn_backpack, 1);
+    return;
+}
+npc_findall(coord, zogre_human_brentle_vahn, 16, ^vis_off);
+while (npc_findnext = true) {
+    if (%npc_aggressive_player = uid) {
+        return;
+    }
+}
+npc_add(map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk), zogre_human_brentle_vahn, 500);
+%npc_aggressive_player = uid;
+~npc_retaliate(0);
+
+[opnpc2,zogre_human_brentle_vahn]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start;
+
+[apnpc2,zogre_human_brentle_vahn]
+if (%npc_aggressive_player ! uid) {
+    mes("It's not after you...");
+    return;
+}
+@player_combat_start_ap;
+
+// ~npc_default_attack with disease on a hit that lands (the walkthrough).
+[ai_opplayer2,zogre_human_brentle_vahn]
+if (%death = ^true) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) return;
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (randominc(~npc_melee_attack_roll) > randominc(~player_defence_roll_specific(npc_param(damagetype)))) {
+    ~playerhit_n_melee(true, randominc(~npc_melee_maxhit), npc_param(attackrate));
+    queue(player_disease, 0, 10);
+    return;
+}
+~playerhit_n_melee(true, 0, npc_param(attackrate));
+
+[ai_timer,zogre_human_brentle_vahn]
+if (finduid(%npc_aggressive_player) = false) {
+    npc_del;
+    return;
+}
+if (distance(coord, npc_coord) > 17) {
+    npc_del;
+}
+
+[ai_queue3,zogre_human_brentle_vahn]
+if (npc_findhero = ^true) {
+    %thzfe_brentle_skele = 2;
+    obj_add(npc_coord, zogre_brentle_vahn_backpack, 1, ^lootdrop_duration);
+}
+gosub(npc_death);
+
+[opheld1,zogre_brentle_vahn_backpack]
+if (inv_freespace(inv) < 2) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_del(inv, zogre_brentle_vahn_backpack, 1);
+inv_add(inv, zogre_dragon_tankard, 1);
+inv_add(inv, rotten_food, 1);
+inv_add(inv, knife, 1);
+
+// ---- the lectern and the coffin ----
+
+[oploc1,zogre_lecturn]
+p_arrivedelay;
+if (%zogre = ^zogre_not_started | %zogre = ^zogre_complete
+    | ~obj_gettotal(zogre_necromantic_page) > 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, zogre_necromantic_page, 1);
+
+// %thzfe_prismsearch (the coffin's multiloc): 0 locked, 1 unlocked, 3 open,
+// 4 the prism taken. STAND-IN: the steps' numbers, and that lifting the lid
+// fails half the time (the walkthrough: "You may need a couple of tries").
+[oploc1,zogre_coffin_special]
+p_arrivedelay;
+if (%thzfe_prismsearch = 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (random(2) = 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+%thzfe_prismsearch = 3;
+
+[oplocu,zogre_coffin_special]
+if (last_useitem ! knife | %thzfe_prismsearch ! 0) {
+    mes("Nothing interesting happens.");
+    return;
+}
+p_arrivedelay;
+%thzfe_prismsearch = 1;
+
+[oploc1,zogre_coffin_special_searched]
+p_arrivedelay;
+if (%zogre = ^zogre_complete | ~obj_gettotal(zogre_black_prism) > 0 | %thzfe_prismsold = 1) {
+    mes("Nothing interesting happens.");
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+inv_add(inv, zogre_black_prism, 1);
+%thzfe_prismsearch = 4;
