@@ -1,10 +1,14 @@
 // Moving about the ships. Layout from the maps in l28_75; landing tiles are this port's picks.
+// Messages: 2009 recording (vilked, uploaded 2009-06-11), no 2011 capture. Part 1
+// https://youtu.be/UQ4COPpqS58 , part 2 https://youtu.be/_ebxFmYskNc , part 3
+// https://youtu.be/ZErmZZH-mPM . Where none is shown, the game's plain default.
 [oploc1,fever_gangplank]
 if (%varplayer_655 = ^cabinfever_not_started) {
-    mes("You have no business aboard that ship.");
+    ~displaymessage(^dm_default);
     return;
 }
 p_teleport(^fever_pp_deck);
+mes("You board the Adventurous.");
 
 [oploc1,fever_gangplank_exit]
 p_teleport(^fever_pp_dock);
@@ -47,6 +51,7 @@ p_teleport(movecoord(loc_coord, 0, -1, 1));
 // The net's foot is not under anything that can be stood on upstairs: the climb ends on the mast
 // tile beside the sail, where the rope can be tied and the net climbed back down (stand-in tiles).
 [oploc1,fever_climbing_net]
+mes("You climb up the net.");
 if (coordx(coord) % 64 >= 28) {
     p_teleport(^fever_enemy_mast);
     return;
@@ -68,69 +73,63 @@ if (last_useitem ! fever_rope) {
 }
 if (coordx(coord) % 64 >= 28) {
     if (%fever_swing_2 = 1) {
-        mes("There is already a rope tied to the sail.");
+        ~displaymessage(^dm_default);
         return;
     }
     p_delay(0);
     anim(fever_rope_tie, 0);
     inv_del(inv, fever_rope, 1);
     %fever_swing_2 = 1;
-    mes("You tie the rope to the sail.");
+    mes("You attach a rope to the sails.");
     return;
 }
 if (%fever_swing = 1) {
-    mes("There is already a rope tied to the sail.");
+    ~displaymessage(^dm_default);
     return;
 }
 p_delay(0);
 anim(fever_rope_tie, 0);
 inv_del(inv, fever_rope, 1);
 %fever_swing = 1;
-mes("You tie the rope to the sail.");
+mes("You attach a rope to the sails.");
 
 // the climb-down at the top of the net swings across when the rope is tied
 [oploc1,fever_climb_down_location]
 if (coordx(coord) % 64 >= 28) {
     if (%fever_swing_2 = 1) {
-        if (~fever_swing_fails = true) {
-            return;
-        }
-        p_delay(0);
-        anim(fever_player_rope_swing_land_success, 0);
-        p_teleport(^fever_own_deck_net);
+        ~fever_swing_across(^fever_own_deck_net);
         %fever_swing_2 = 0;
         return;
     }
+    mes("You climb down the net.");
     p_teleport(^fever_enemy_deck_net);
     return;
 }
 if (%fever_swing = 1) {
-    if (~fever_swing_fails = true) {
-        return;
-    }
-    p_delay(0);
-    anim(fever_player_rope_swing_land_success, 0);
-    p_teleport(^fever_enemy_deck_net);
+    ~fever_swing_across(^fever_enemy_deck_net);
     %fever_swing = 0;
-    if (%varplayer_655 = ^cabinfever_boarded) {
-        mes("You swing across to the enemy ship.");
-    }
     return;
 }
+mes("You climb down the net.");
 p_teleport(^fever_own_deck_net);
 
-// A missed swing takes the weapons and the run energy (spec quests/cabinfever.toml). The chance and
-// the message are stand-ins; the player stays on the mast and the rope stays tied.
-[proc,fever_swing_fails]()(boolean)
-if (random(10) ! 0) {
-    return(false);
-}
+// The rope falls off the mast after a swing. A missed swing lands in the water and the player swims
+// across, without weapons or run energy (spec quests/cabinfever.toml). The chance is a stand-in.
+[proc,fever_swing_across](coord $to)
 p_delay(0);
-anim(fever_player_rope_swing_land_fail, 0);
-~try_unequip(^wearpos_rhand);
-~try_unequip(^wearpos_lhand);
-if (runenergy > 100) {
-    healenergy(sub(100, runenergy));
+if (random(10) = 0) {
+    anim(fever_player_rope_swing_land_fail, 0);
+    ~try_unequip(^wearpos_rhand);
+    ~try_unequip(^wearpos_lhand);
+    if (runenergy > 100) {
+        healenergy(sub(100, runenergy));
+    }
+    p_teleport($to);
+    mes("You fall in the water with a splash!");
+    mes("You have to swim across, which puts a considerable drain on your energy.");
+    return;
 }
-mes("You lose your grip and fall back onto the mast.");
-return(true);
+anim(fever_player_rope_swing_land_success, 0);
+p_teleport($to);
+mes("You make it across ok!");
+mes("The rope falls off the mast! Clearly your knots are sub-sailor standard.");

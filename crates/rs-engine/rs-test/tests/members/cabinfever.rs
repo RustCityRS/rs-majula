@@ -508,12 +508,20 @@ fn the_quest_plays_from_the_inn_to_bills_coins() {
             engine,
             "fever_weapons_locker",
             (24, 33),
-            &["cannon_barrel", "ramrod", "cannon_canister", "fuse"],
+            &["cannon_barrel", "fuse"],
         );
         me.up_own(engine);
         me.ship(engine, 1, "fever_multi_cannon", 1, 24, 33);
         me.ship(engine, 1, "fever_multi_cannon", 1, 24, 33);
         assert_eq!(me.var(engine, "varplayer_655"), 60, "cannon fixed");
+        me.down_own(engine);
+        me.locker(
+            engine,
+            "fever_weapons_locker",
+            (24, 33),
+            &["ramrod", "cannon_canister"],
+        );
+        me.up_own(engine);
         me.bombard(engine, "fever_cannister", 70);
         me.use_on(engine, "fever_cannon_prod", "fever_multi_cannon", 1, 24, 33);
         me.bombard(engine, "fever_cannon_ball", 130);
@@ -549,6 +557,49 @@ fn the_quest_plays_from_the_inn_to_bills_coins() {
         me.talk(engine, "npc_3157", 3, &[]);
         assert_eq!(me.at(engine), (3683, 0, 2952), "to Mos Le'Harmless");
 
+        let errors = engine.script_errors.take();
+        assert!(errors.is_empty(), "{errors:?}");
+    });
+}
+
+// The lines of the 2009 recording (https://youtu.be/_ebxFmYskNc): the gun locker refuses what the
+// stage has no use for, and names what it hands out.
+#[test]
+fn the_gun_locker_refuses_the_ramrod_until_the_barrel_is_fitted() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let client = engine.harness_login_returning("cf_locker").expect("login");
+        let mut me = Sailor { client };
+        for _ in 0..10 {
+            engine.tick();
+        }
+        set(engine, &me.client, "varplayer_655", 50);
+        engine.harness_telejump(me.client.pid, SHIPS.0 + 23, 0, SHIPS.1 + 33);
+        me.wait(engine, 3, &[]);
+        me.ship(engine, 1, "fever_weapons_locker", 0, 24, 33);
+        let press = |engine: &mut Engine, me: &mut Sailor, button: &str| {
+            let com = rs_test::names::com(&format!("quest_fever_gun_locker:{button}_button"));
+            me.client.packets();
+            me.client.if_button(1, com, 0xffff, TypeId::NULL);
+            for _ in 0..2 {
+                engine.tick();
+            }
+            rs_test::server::messages(&me.client.packets())
+                .into_iter()
+                .map(|(_, _, text)| text)
+                .collect::<Vec<_>>()
+        };
+        let said = press(engine, &mut me, "ramrod");
+        assert_eq!(said, ["You do not need a Ramrod right now."]);
+        assert_eq!(me.have(engine, "fever_cannon_prod"), 0);
+        set(engine, &me.client, "varplayer_655", 60);
+        let said = press(engine, &mut me, "ramrod");
+        assert_eq!(said, ["You take a Ramrod."]);
+        let said = press(engine, &mut me, "ramrod");
+        assert_eq!(said, ["You already have a Ramrod."]);
+        assert_eq!(me.have(engine, "fever_cannon_prod"), 1);
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
     });
