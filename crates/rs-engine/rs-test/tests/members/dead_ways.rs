@@ -15,7 +15,7 @@ const ATTACK: usize = 0;
 const MAGIC: usize = 6;
 
 /// Loc name, level, x, z (from the `maps/l*.jm2` placements).
-const WAYS: [(&str, u8, u16, u16); 29] = [
+const WAYS: [(&str, u8, u16, u16); 41] = [
     ("door_45849", 0, 3245, 3501),
     ("door_45849", 0, 3273, 3429),
     ("door_45851", 0, 3273, 3428),
@@ -55,6 +55,18 @@ const WAYS: [(&str, u8, u16, u16); 29] = [
     ("wiztowerportal", 2, 2596, 3087),
     ("darkwizportal", 2, 2590, 3081),
     ("thormacportal", 2, 2584, 3087),
+    ("di1_sewer_gate_member_right_closed", 0, 3131, 9918),
+    ("di1_sewer_gate_member_left_closed", 0, 3132, 9918),
+    ("fai_falador_double_door_l", 2, 2960, 3335),
+    ("fai_falador_double_door_r", 2, 2959, 3335),
+    ("fai_barbarian_large_doubledoor_l", 0, 3078, 3435),
+    ("fai_barbarian_large_doubledoor_r", 0, 3079, 3435),
+    ("door_4487", 0, 3428, 3535),
+    ("door_4490", 0, 3429, 3535),
+    ("slayer_dungeon_exit", 0, 2809, 10001),
+    ("kalphite_burrow_exit", 2, 3483, 9510),
+    ("kalphite_chamber_exit", 0, 3508, 9494),
+    ("di2_bigweb_slashable", 0, 2654, 9766),
 ];
 
 fn content(file: &str) -> String {
