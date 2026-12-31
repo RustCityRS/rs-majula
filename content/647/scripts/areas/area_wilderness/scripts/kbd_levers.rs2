@@ -1,0 +1,26 @@
+// Source: Lost City 289 area_wilderness/scripts/king_black_dragon.rs2, the two
+// levers of the King Black Dragon's lair. 647 has no hauntedleverdown loc, so
+// the lever does not drop.
+[oploc1,dragonkinginlever]
+p_delay(0);
+anim(human_leverdown, 0);
+sound_synth(lever, 1, 0);
+if_close;
+p_delay(0);
+mes("You pull the lever...");
+p_delay(0);
+// STAND-IN landing tile: the 2011 lair's own lever (cache 742, l35_73,
+// wall decoration at 2273,4680); 289's tile is in the old lair.
+~player_teleport_normal(0_35_73_33_8);
+mes("...And teleport into the Dragon's lair.");
+
+[oploc1,dragonkingoutlever]
+p_arrivedelay;
+anim(human_leverdown, 0);
+sound_synth(lever, 1, 0);
+if_close;
+p_delay(0);
+mes("You pull the lever...");
+p_delay(0);
+~player_teleport_normal(0_47_160_59_14);
+mes("...And teleport out of the Dragon's lair.");

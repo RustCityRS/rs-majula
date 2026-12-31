@@ -15,7 +15,7 @@ const ATTACK: usize = 0;
 const MAGIC: usize = 6;
 
 /// Loc name, level, x, z (from the `maps/l*.jm2` placements).
-const WAYS: [(&str, u8, u16, u16); 41] = [
+const WAYS: [(&str, u8, u16, u16); 43] = [
     ("door_45849", 0, 3245, 3501),
     ("door_45849", 0, 3273, 3429),
     ("door_45851", 0, 3273, 3428),
@@ -55,6 +55,8 @@ const WAYS: [(&str, u8, u16, u16); 41] = [
     ("wiztowerportal", 2, 2596, 3087),
     ("darkwizportal", 2, 2590, 3081),
     ("thormacportal", 2, 2584, 3087),
+    ("dragonkinginlever", 0, 3067, 10252),
+    ("dragonkingoutlever", 0, 2273, 4680),
     ("di1_sewer_gate_member_right_closed", 0, 3131, 9918),
     ("di1_sewer_gate_member_left_closed", 0, 3132, 9918),
     ("fai_falador_double_door_l", 2, 2960, 3335),
