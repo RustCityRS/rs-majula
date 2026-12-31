@@ -50,8 +50,8 @@
 //! Attack ticks and strength bonus are also held against Jagex's own params in cache 742
 //! (7 Nov 2012, the last game before the Evolution of Combat), which cache 786 does not have:
 //! `param_14` is the ticks (no line: 4), `param_641` ten times the strength bonus. The named
-//! params beside them in content/742 are our own copies and are not read. An npc is matched by
-//! debugname and name. Those that differ are in the `.jagex.tsv` list.
+//! params beside them in content/742 are our own copies. `.cache742.tsv` holds the raw ones (the
+//! gate's checkout has no content/742); an npc is matched by debugname and name. Those that differ are in the `.jagex.tsv` list.
 //!
 //! ```text
 //! cargo test -p rs-pack --test npc_combat_stats_647
@@ -76,6 +76,7 @@ const KNOWN_ROWS: usize = 14;
 const LEVELS_ROWS: usize = 183;
 const DROPS_ROWS: usize = 907;
 const JAGEX: &str = "tests/npc_combat_stats_647.jagex.tsv";
+const CACHE_742: &str = "tests/npc_combat_stats_647.cache742.tsv";
 const JAGEX_ROWS: usize = 437;
 const COLUMNS: [&str; 18] = [
     "npc",
@@ -355,23 +356,31 @@ fn combat_values_are_those_of_their_sources() {
 
 #[test]
 fn attack_ticks_and_strength_bonus_are_those_of_cache_742() {
-    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
-    let npcs = sections(&repo.join("647/scripts"), "npc");
-    let jagex = sections(&repo.join("742/scripts/_unpack"), "npc");
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let npcs = sections(&content.join("scripts"), "npc");
+    let table = fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join(CACHE_742)).unwrap();
+    let jagex: BTreeMap<&str, (&str, &str)> = table
+        .lines()
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|row| {
+            let mut cells = row.split('\t');
+            let mut cell = || cells.next().unwrap();
+            (cell(), (cell(), cell()))
+        })
+        .collect();
     let (mut found, mut matched) = (BTreeMap::new(), 0);
-    for npc in monsters(&repo.join("647"), &npcs) {
-        if !jagex.contains_key(&npc) || value(&jagex, &npc, "name") != value(&npcs, &npc, "name") {
+    for npc in monsters(&content, &npcs) {
+        let Some(&(ticks, strength)) = jagex.get(npc.as_str()) else {
             continue;
-        }
+        };
         matched += 1;
         let mut faults = Vec::new();
-        let ticks = ours(&npcs, &npc, "ticks");
-        let theirs = param(&jagex, &npc, "param_14").unwrap_or("4");
-        if ticks != theirs {
-            faults.push(format!("attack ticks {ticks}, Jagex 2012 has {theirs}"));
+        let have = ours(&npcs, &npc, "ticks");
+        if have != ticks {
+            faults.push(format!("attack ticks {have}, Jagex 2012 has {ticks}"));
         }
-        if let Some(theirs) = param(&jagex, &npc, "param_641") {
-            let theirs: i32 = theirs.parse().unwrap();
+        if strength != "-" {
+            let theirs: i32 = strength.parse().unwrap();
             let bonus = param(&npcs, &npc, "strengthbonus").unwrap_or("0");
             if bonus.parse::<i32>().unwrap() * 10 != theirs {
                 let theirs = f64::from(theirs) / 10.0;
