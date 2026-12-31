@@ -1,0 +1,524 @@
+// Managing Miscellania. Ported from 289 managing_miscellania.rs2; the 2011 numbers are from the
+// 2011 wiki, Managing Miscellania (revid 542037, 2011-05-07).
+
+[proc,open_manage_miscellania_interface]
+~misc_count_idle_workers;
+if_openmain(misc_both_manage);
+
+// The interface's own clientscript (1395, misc_both_manage_states) draws the bars and toggles
+// from the varps.
+[proc,misc_count_idle_workers]
+def_int $workers = ^misc_workers;
+if (%royal_quest >= ^royal_complete) {
+    $workers = ^misc_workers_rt;
+}
+%misc_total_resource = max(0, calc($workers - %misc_points_mine - %misc_points_wood - %misc_points_herb - %misc_points_fish - %misc_points_rarewood - %misc_points_farm));
+
+[proc,misc_can_assign](int $current)(boolean)
+~misc_count_idle_workers;
+if (%misc_total_resource > 0 & $current < ^misc_resource_max) {
+    return(true);
+}
+return(false);
+
+[if_button,misc_both_manage:close_button]
+if_close;
+
+[if_button,misc_both_manage:miscb_if_mining_up]
+if (~misc_can_assign(%misc_points_mine) = true) {
+    %misc_points_mine = add(%misc_points_mine, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_mining_down]
+%misc_points_mine = max(0, sub(%misc_points_mine, 1));
+~misc_count_idle_workers;
+
+[if_button,misc_both_manage:miscb_if_wood_up]
+if (~misc_can_assign(%misc_points_wood) = true) {
+    %misc_points_wood = add(%misc_points_wood, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_wood_down]
+%misc_points_wood = max(0, sub(%misc_points_wood, 1));
+~misc_count_idle_workers;
+
+[if_button,misc_both_manage:miscb_if_herbs_up]
+if (~misc_can_assign(%misc_points_herb) = true) {
+    %misc_points_herb = add(%misc_points_herb, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_herbs_down]
+%misc_points_herb = max(0, sub(%misc_points_herb, 1));
+~misc_count_idle_workers;
+
+[if_button,misc_both_manage:miscb_if_fishing_up]
+if (~misc_can_assign(%misc_points_fish) = true) {
+    %misc_points_fish = add(%misc_points_fish, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_fishing_down]
+%misc_points_fish = max(0, sub(%misc_points_fish, 1));
+~misc_count_idle_workers;
+
+// Hardwood and farm seeds come with Royal Trouble; the client hides both before it.
+[if_button,misc_both_manage:miscb_if_rarewood_up]
+if (%royal_quest >= ^royal_complete & ~misc_can_assign(%misc_points_rarewood) = true) {
+    %misc_points_rarewood = add(%misc_points_rarewood, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_rarewood_down]
+%misc_points_rarewood = max(0, sub(%misc_points_rarewood, 1));
+~misc_count_idle_workers;
+
+[if_button,misc_both_manage:miscb_if_farm_up]
+if (%royal_quest >= ^royal_complete & ~misc_can_assign(%misc_points_farm) = true) {
+    %misc_points_farm = add(%misc_points_farm, 1);
+    ~misc_count_idle_workers;
+}
+[if_button,misc_both_manage:miscb_if_farm_down]
+%misc_points_farm = max(0, sub(%misc_points_farm, 1));
+~misc_count_idle_workers;
+
+[if_button,misc_both_manage:miscb_if_fishing_cooked]
+@misc_toggle_cooked;
+[if_button,misc_both_manage:miscb_if_fishing_cookedtext]
+@misc_toggle_cooked;
+
+[label,misc_toggle_cooked]
+if (%misc_cooked = 0) {
+    %misc_cooked = 1;
+} else {
+    %misc_cooked = 0;
+}
+
+[if_button,misc_both_manage:miscb_if_herbs_chooseherb]
+%misc_herbs_or_flax = 0;
+[if_button,misc_both_manage:miscb_if_herbs_chooseherbtext]
+%misc_herbs_or_flax = 0;
+[if_button,misc_both_manage:miscb_if_herbs_chooseflax]
+%misc_herbs_or_flax = 1;
+[if_button,misc_both_manage:miscb_if_herbs_chooseflaxtext]
+%misc_herbs_or_flax = 1;
+
+[if_button,misc_both_manage:miscb_if_rarewood_choosemahogany]
+%misc_rarewood_type = 0;
+[if_button,misc_both_manage:miscb_if_rarewood_choosemahoganytext]
+%misc_rarewood_type = 0;
+[if_button,misc_both_manage:miscb_if_rarewood_chooseteak]
+%misc_rarewood_type = 1;
+[if_button,misc_both_manage:miscb_if_rarewood_chooseteaktext]
+%misc_rarewood_type = 1;
+[if_button,misc_both_manage:miscb_if_rarewood_chooseboth]
+%misc_rarewood_type = 2;
+[if_button,misc_both_manage:miscb_if_rarewood_choosebothtext]
+%misc_rarewood_type = 2;
+
+[proc,misc_coffers_max]()(int)
+if (%royal_quest >= ^royal_complete) {
+    return(^misc_coffers_max_rt);
+}
+return(^misc_coffers_max);
+
+[if_button,misc_both_manage:miscb_if_coffers_deposit]
+def_int $max = ~misc_coffers_max;
+if (inv_total(inv, coins) = 0) {
+    ~mesbox("You aren't carrying any coins.");
+    ~open_manage_miscellania_interface;
+    return;
+}
+if (%misc_coffers >= $max) {
+    ~mesbox("The coffers can only hold <tostring($max)> coins.");
+    ~open_manage_miscellania_interface;
+    return;
+}
+~mesbox("You are carrying <tostring(inv_total(inv, coins))> coins.|Enter an amount to deposit in the coffers.");
+if_close;
+p_delay(0);
+p_countdialog;
+def_int $requested = last_int;
+if_close;
+p_delay(0);
+def_int $deposit = min($requested, min(sub($max, %misc_coffers), inv_total(inv, coins)));
+if ($deposit > 0) {
+    inv_del(inv, coins, $deposit);
+    %misc_coffers = add(%misc_coffers, $deposit);
+    ~mesbox("Added <tostring($deposit)> coins to the coffers.");
+}
+~open_manage_miscellania_interface;
+
+[if_button,misc_both_manage:miscb_if_coffers_withdraw]
+if (%misc_coffers = 0) {
+    ~mesbox("There are no coins to withdraw.");
+    ~open_manage_miscellania_interface;
+    return;
+}
+if (inv_itemspace(inv, coins, %misc_coffers, inv_size(inv)) = false) {
+    ~mesbox("You do not have enough space to hold any coins.");
+    ~open_manage_miscellania_interface;
+    return;
+}
+~mesbox("The coffers contain <tostring(%misc_coffers)> coins.|Enter an amount to withdraw from the coffers.");
+if_close;
+p_delay(0);
+p_countdialog;
+def_int $withdraw = min(last_int, %misc_coffers);
+if_close;
+p_delay(0);
+if ($withdraw > 0) {
+    %misc_coffers = sub(%misc_coffers, $withdraw);
+    inv_add(inv, coins, $withdraw);
+    ~mesbox("Withdrew <tostring($withdraw)> coins.");
+}
+~open_manage_miscellania_interface;
+
+// The days since the last visit are paid out one at a time.
+[proc,manage_misc_daily_update]
+if (%misc_quest < ^misc_complete) {
+    return;
+}
+def_int $now = date_minutes;
+if (%misc_last_update = 0) {
+    %misc_last_update = $now;
+}
+// No limit is sourced; a year is far past the day the fullest coffers run dry.
+if (calc($now - %misc_last_update) > calc(^MISCELLANIA_INTERVAL * 365)) {
+    %misc_last_update = calc($now - ^MISCELLANIA_INTERVAL * 365);
+}
+def_int $pay_max = ^misc_daily_pay_max;
+// 2011 wiki: approval falls 2.5 percent a day (3 of 127), 1 percent after Royal Trouble.
+def_int $approval_drop = 3;
+if (%royal_quest >= ^royal_complete) {
+    $pay_max = ^misc_daily_pay_max_rt;
+    $approval_drop = 1;
+}
+def_int $paid;
+while (calc($now - %misc_last_update) >= ^MISCELLANIA_INTERVAL) {
+    // 2011 wiki: a tenth of the coffers a day, up to the maximum.
+    $paid = min($pay_max, calc(%misc_coffers / 10));
+    if ($paid > 0) {
+        %misc_coffers = sub(%misc_coffers, $paid);
+        // 289's effort points.
+        %misc_restotal = min(262143, calc(%misc_restotal + calc($paid * 100 / 8333) * %misc_approval / 100));
+    }
+    %misc_approval = max(^MISC_APPROVAL_25_PERCENT, sub(%misc_approval, $approval_drop));
+    %misc_last_update = add(%misc_last_update, ^MISCELLANIA_INTERVAL);
+}
+
+// Ghrim's three questions (289 advisor_ghrim.rs2).
+[label,misc_ghrim_menu]
+@multi3(
+    "How is the Kingdom faring?", misc_ghrim_howfaring,
+    "How do I manage the kingdom?", misc_ghrim_howmanage,
+    "What am I meant to be doing again?", misc_ghrim_whattodo
+);
+
+[label,misc_ghrim_whattodo]
+~chatplayer("<p,quiz>What am I meant to be doing again?");
+~chatnpc("<p,shifty>Ruling the kingdom, Your Royal Highness.");
+
+[label,misc_ghrim_howmanage]
+~chatplayer("<p,quiz>How do I manage the kingdom?");
+~chatnpc("<p,shifty>Your loyal subjects work hard to collect resources for|you. Every day they bring what they have collected to|the castle. The resources which they collect are coal|from the rocks to the north, maple logs from the trees");
+~chatnpc("<p,shifty>to the east, herbs from the garden just outside the|castle, and tuna and swordfish fished at the port to the|south. They are paid from the money in the coffers;|each day, one-tenth of the money in the coffers is");
+~chatnpc("<p,shifty>distributed to them. A maximum of 50k is paid to your|subjects, and the coffers can store up to 5 million gp.|Another thing which affects the amounts of resources|collected is your approval rating. The more your");
+~chatnpc("<p,shifty>subjects love you, the more they will be motivated to|work hard.  King Vargas would often go and help out|his subjects in their daily tasks, when he was still able to|do so, and they loved him dearly for it. Finally, you");
+~chatnpc("<p,shifty>can choose how much of their efforts your subjects|devote to each resource; of course, the harder they|work at collecting one, the less time they have to spend|collecting the others.");
+if (inv_total(inv, misc_ghrimbook) = 0 & inv_total(bank, misc_ghrimbook) = 0) {
+    ~chatnpc("<p,shifty>Have you got a copy of my book? It explains|everything in more detail.");
+    ~chatplayer("<p,neutral>No, I don't...");
+    inv_add(inv, misc_ghrimbook, 1);
+    ~chatnpc("<p,shifty>Here, you can have this one, I have plenty spare.");
+    ~chatplayer("<p,neutral>Thanks!");
+}
+
+[label,misc_ghrim_howfaring]
+~manage_misc_daily_update;
+~chatplayer("<p,quiz>How is the Kingdom faring?");
+~chatnpc("<p,shifty>Your subjects are content, Your Highness.");
+if (%misc_restotal = 0) {
+    ~chatnpc("<p,shifty>Your approval rating is <~misc_approval_percentage>%. I'm afraid your subjects have not yet collected anything.");
+    @misc_ghrim_manage_interface;
+}
+~chatnpc("<p,shifty>Your approval rating is <~misc_approval_percentage>%. Would you like to collect the resources gathered by your subjects?");
+@multi2("Yes", misc_ghrim_collect, "No", misc_ghrim_leave);
+
+[label,misc_ghrim_leave]
+~chatplayer("<p,neutral>No, thank you.");
+~chatnpc("<p,shifty>Very well, Your Royal Highness.");
+@misc_ghrim_manage_interface;
+
+[label,misc_ghrim_collect]
+~chatplayer("<p,neutral>Yes, please.");
+~chatnpc("<p,shifty>Here is a list of what your subjects have collected.");
+~misc_gather_resources;
+// 2011 wiki: the resources go to the bank. 289 quotes this refusal from 2012 footage
+// (youtube.com/watch?v=QU6vixKduHo).
+if (~misc_bank_has_room = false) {
+    inv_clear(misc_resources_collected);
+    ~chatnpc("<p,shifty>You will need to make some space in your bank for your subjects to deliver your resources, Your Royal Highness.");
+    return;
+}
+def_string $list = ~misc_resource_list;
+%misc_restotal = 0;
+def_int $slot = 0;
+while ($slot < inv_size(misc_resources_collected)) {
+    if (inv_getobj(misc_resources_collected, $slot) ! null) {
+        inv_movefromslot(misc_resources_collected, bank, $slot);
+    }
+    $slot = add($slot, 1);
+}
+~mesbox($list);
+~chatnpc("<p,shifty>I shall tell your subjects to deliver your resources to your storage right away, Your Royal Highness.");
+@misc_ghrim_manage_interface;
+
+[label,misc_ghrim_manage_interface]
+~chatnpc("<p,shifty>This is how your subjects are distributing their effort.");
+~open_manage_miscellania_interface;
+
+[proc,misc_bank_has_room]()(boolean)
+def_int $needed = 0;
+def_int $slot = 0;
+def_obj $obj;
+while ($slot < inv_size(misc_resources_collected)) {
+    $obj = inv_getobj(misc_resources_collected, $slot);
+    if ($obj ! null) {
+        if (inv_total(bank, $obj) = 0) {
+            $needed = add($needed, 1);
+        }
+    }
+    $slot = add($slot, 1);
+}
+if ($needed > inv_freespace(bank)) {
+    return(false);
+}
+return(true);
+
+// 2011 has a reward window here; no interface for it was identified, so the haul is listed.
+[proc,misc_resource_list]()(string)
+def_string $list = "";
+def_int $slot = 0;
+def_int $lines = 0;
+def_obj $obj;
+while ($slot < inv_size(misc_resources_collected)) {
+    $obj = inv_getobj(misc_resources_collected, $slot);
+    if ($obj ! null) {
+        if ($lines > 0) {
+            $list = "<$list>, ";
+        }
+        $list = "<$list><tostring(inv_getnum(misc_resources_collected, $slot))> x <oc_name($obj)>";
+        $lines = add($lines, 1);
+    }
+    $slot = add($slot, 1);
+}
+if ($lines = 0) {
+    return("No Resources");
+}
+return($list);
+
+// One slot per kind of obj.
+[proc,misc_haul](namedobj $obj, int $num)
+if ($num <= 0) {
+    return;
+}
+def_int $slot = 0;
+while ($slot < inv_size(misc_resources_collected)) {
+    if (inv_getobj(misc_resources_collected, $slot) = $obj) {
+        inv_setslot(misc_resources_collected, $slot, $obj, add(inv_getnum(misc_resources_collected, $slot), $num));
+        return;
+    }
+    if (inv_getobj(misc_resources_collected, $slot) = null) {
+        inv_setslot(misc_resources_collected, $slot, $obj, $num);
+        return;
+    }
+    $slot = add($slot, 1);
+}
+
+// The amount for $rate at full effort: 1143 points and 10 workers, the 2011 wiki table's case.
+[proc,misc_scaled](int $rate, int $workers)(int)
+return(calc($rate * %misc_restotal * $workers / 11430));
+
+// Amounts: maple, coal, fish, herbs and flax from 289's divisors raised to the 2011 wiki table;
+// hardwood and seeds from the same table.
+[proc,misc_gather_resources]
+inv_clear(misc_resources_collected);
+def_int $pts = %misc_restotal;
+
+def_int $maple = calc(160 * $pts * %misc_points_wood / 2048);
+~misc_haul(maple_logs, $maple);
+~misc_haul(bird_nest_seeds, calc($maple / 100));
+
+~misc_haul(coal, calc(98 * $pts * %misc_points_mine / 2048));
+~misc_gems(~misc_scaled(3, %misc_points_mine));
+
+def_int $fish = calc(158 * $pts * %misc_points_fish / 2048);
+if (%misc_cooked = 1) {
+    ~misc_haul(tuna, calc($fish / 2));
+    ~misc_haul(swordfish, calc($fish * 3 / 20));
+} else {
+    ~misc_haul(raw_tuna, calc($fish / 2));
+    ~misc_haul(raw_swordfish, calc($fish * 3 / 20));
+}
+~misc_haul(casket, ~misc_scaled(4, %misc_points_fish));
+~misc_gems(~misc_scaled(4, %misc_points_fish));
+
+if (%misc_herbs_or_flax = 1) {
+    ~misc_haul(flax, calc(224 * $pts * %misc_points_herb / 2048));
+    ~misc_herb_seeds(~misc_scaled(2, %misc_points_herb));
+} else {
+    ~misc_herbs(calc(11 * $pts * %misc_points_herb / 2048));
+    ~misc_herb_seeds(~misc_scaled(1, %misc_points_herb));
+}
+
+if (%misc_points_rarewood > 0) {
+    def_int $teak = 0;
+    def_int $mahogany = 0;
+    if (%misc_rarewood_type = 0) {
+        $mahogany = ~misc_scaled(204, %misc_points_rarewood);
+    } else if (%misc_rarewood_type = 1) {
+        $teak = ~misc_scaled(301, %misc_points_rarewood);
+    } else {
+        $teak = ~misc_scaled(121, %misc_points_rarewood);
+        $mahogany = ~misc_scaled(121, %misc_points_rarewood);
+    }
+    ~misc_haul(teak_logs, $teak);
+    ~misc_haul(mahogany_logs, $mahogany);
+    ~misc_haul(bird_nest_seeds, calc(add($teak, $mahogany) / 100));
+}
+
+if (%misc_points_farm > 0) {
+    ~misc_farm_seeds;
+}
+
+// The herb weights are 289's (out of 46). Whole shares first, the remainder is rolled.
+[proc,misc_herbs](int $total)
+~misc_haul(unidentified_tarromin, calc($total * 10 / 46));
+~misc_haul(unidentified_harralander, calc($total * 9 / 46));
+~misc_haul(unidentified_ranarr, calc($total * 3 / 46));
+~misc_haul(unidentified_irit, calc($total * 6 / 46));
+~misc_haul(unidentified_avantoe, calc($total * 6 / 46));
+~misc_haul(unidentified_kwuarm, calc($total * 3 / 46));
+~misc_haul(unidentified_cadantine, calc($total * 3 / 46));
+~misc_haul(unidentified_lantadyme, calc($total * 3 / 46));
+~misc_haul(unidentified_dwarf_weed, calc($total * 3 / 46));
+def_int $left = calc($total - $total * 10 / 46 - $total * 9 / 46 - $total * 3 / 46 - $total * 6 / 46 - $total * 6 / 46 - $total * 3 / 46 - $total * 3 / 46 - $total * 3 / 46 - $total * 3 / 46);
+def_int $roll;
+while ($left > 0) {
+    $roll = random(46);
+    if ($roll < 10) {
+        ~misc_haul(unidentified_tarromin, 1);
+    } else if ($roll < 19) {
+        ~misc_haul(unidentified_harralander, 1);
+    } else if ($roll < 22) {
+        ~misc_haul(unidentified_ranarr, 1);
+    } else if ($roll < 28) {
+        ~misc_haul(unidentified_irit, 1);
+    } else if ($roll < 34) {
+        ~misc_haul(unidentified_avantoe, 1);
+    } else if ($roll < 37) {
+        ~misc_haul(unidentified_kwuarm, 1);
+    } else if ($roll < 40) {
+        ~misc_haul(unidentified_cadantine, 1);
+    } else if ($roll < 43) {
+        ~misc_haul(unidentified_lantadyme, 1);
+    } else {
+        ~misc_haul(unidentified_dwarf_weed, 1);
+    }
+    $left = sub($left, 1);
+}
+
+// STAND-IN: the 2011 wiki names the gems and herb seeds but gives no odds between them.
+[proc,misc_gems](int $count)
+def_int $roll;
+while ($count > 0) {
+    $roll = random(4);
+    if ($roll = 0) {
+        ~misc_haul(uncut_sapphire, 1);
+    } else if ($roll = 1) {
+        ~misc_haul(uncut_emerald, 1);
+    } else if ($roll = 2) {
+        ~misc_haul(uncut_ruby, 1);
+    } else {
+        ~misc_haul(uncut_diamond, 1);
+    }
+    $count = sub($count, 1);
+}
+
+[proc,misc_herb_seeds](int $count)
+while ($count > 0) {
+    ~misc_haul(~misc_random_herb_seed, 1);
+    $count = sub($count, 1);
+}
+
+[proc,misc_random_herb_seed]()(namedobj)
+switch_int (random(14)) {
+    case 0 : return(guam_seed);
+    case 1 : return(marrentill_seed);
+    case 2 : return(tarromin_seed);
+    case 3 : return(harralander_seed);
+    case 4 : return(ranarr_seed);
+    case 5 : return(toadflax_seed);
+    case 6 : return(irit_seed);
+    case 7 : return(avantoe_seed);
+    case 8 : return(kwuarm_seed);
+    case 9 : return(snapdragon_seed);
+    case 10 : return(cadantine_seed);
+    case 11 : return(lantadyme_seed);
+    case 12 : return(dwarf_weed_seed);
+    case default : return(torstol_seed);
+}
+
+// A roll inside the 2011 wiki table's range, scaled by the effort.
+[proc,misc_seed](namedobj $seed, int $min, int $max)
+~misc_haul($seed, ~misc_scaled(calc($min + random(calc($max - $min + 1))), %misc_points_farm));
+
+[proc,misc_farm_seeds]
+~misc_seed(potato_seed, 92, 95);
+~misc_seed(onion_seed, 67, 71);
+~misc_seed(cabbage_seed, 34, 35);
+~misc_seed(tomato_seed, 30, 40);
+~misc_seed(sweetcorn_seed, 10, 16);
+~misc_seed(strawberry_seed, 2, 3);
+~misc_seed(watermelon_seed, 1, 2);
+~misc_seed(barley_seed, 17, 18);
+~misc_seed(hammerstone_hop_seed, 22, 35);
+~misc_seed(asgarnian_hop_seed, 15, 18);
+~misc_seed(jute_seed, 18, 23);
+~misc_seed(yanillian_hop_seed, 6, 16);
+~misc_seed(krandorian_hop_seed, 5, 8);
+~misc_seed(wildblood_hop_seed, 4, 5);
+~misc_seed(marigold_seed, 23, 31);
+~misc_seed(rosemary_seed, 7, 12);
+~misc_seed(nasturtium_seed, 10, 14);
+~misc_seed(woad_seed, 2, 7);
+~misc_seed(limpwurt_seed, 7, 7);
+~misc_seed(guam_seed, 5, 8);
+~misc_seed(marrentill_seed, 6, 8);
+~misc_seed(tarromin_seed, 3, 3);
+~misc_seed(irit_seed, 1, 3);
+~misc_seed(ranarr_seed, 0, 2);
+~misc_seed(avantoe_seed, 1, 1);
+~misc_seed(snapdragon_seed, 0, 1);
+~misc_seed(redberry_bush_seed, 15, 24);
+~misc_seed(cadavaberry_bush_seed, 11, 12);
+~misc_seed(dwellberry_bush_seed, 3, 7);
+~misc_seed(jangerberry_bush_seed, 1, 4);
+~misc_seed(poisonivy_bush_seed, 0, 1);
+~misc_seed(mushroom_seed, 1, 2);
+~misc_seed(cactus_seed, 0, 1);
+~misc_seed(belladonna_seed, 1, 2);
+// STAND-IN: one of the four tree seeds and one of the two fruit tree seeds, at equal odds.
+def_int $tree = random(4);
+if ($tree = 0) {
+    ~misc_seed(willow_seed, 1, 1);
+} else if ($tree = 1) {
+    ~misc_seed(maple_seed, 1, 1);
+} else if ($tree = 2) {
+    ~misc_seed(yew_seed, 1, 1);
+} else {
+    ~misc_seed(magic_tree_seed, 1, 1);
+}
+if (random(2) = 0) {
+    ~misc_seed(apple_tree_seed, 1, 1);
+} else {
+    ~misc_seed(orange_tree_seed, 1, 1);
+}

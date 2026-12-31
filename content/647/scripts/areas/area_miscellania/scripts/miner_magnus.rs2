@@ -16,7 +16,7 @@ if (%misc_quest = ^misc_complete) {
 // This is to intercept mining in miscellania
 [proc,magnus_intercept_ore](string $ore_name, int $exp)(boolean)
 if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-    if (%misc_approval < 127) %misc_approval = add(%misc_approval, 1);
+    ~misc_approve(1);
     if (npc_find(0_39_60_30_53, misc_miner, 2, 0) = true) npc_say("Thanks!");
     // https://youtu.be/3JPE0glCQnY?si=-tTogcIxfipgGEhp&t=189
     ~givexp(mining, 1);

@@ -1,0 +1,150 @@
+// Support for the kingdom: the gain of one task, and Etceteria's tasks after Royal Trouble.
+// 2011 wiki, Managing Miscellania (revid 542037), the table of actions: a task gives +1% per 1.285
+// (1 of 127), with Fremennik sea boots 2 or higher +2.363% (3 of 127); teak and mahogany give +1%
+// per 0.43 logs (3 of 127) either way. The boots need not be worn.
+// STAND-IN: what counts as having the boots; here one in the pack, the bank or worn.
+[proc,misc_approve](int $points)
+def_int $boots = calc(~obj_gettotal(atfrem_boots_medium) + ~obj_gettotal(atfrem_boots_hard) + ~obj_gettotal(atfrem_boots_elite));
+if ($boots > 0) {
+    $points = 3;
+}
+%misc_approval = min(^MISC_APPROVAL_100_PERCENT, add(%misc_approval, $points));
+
+// The subjects stop the player at 100% (the same page). False and nothing said below that.
+// STAND-IN: Miscellania's refusal lines, said by the carpenter and farmer of Etceteria, who are
+// picked as the thanking subjects for being the ones placed by the trees and patches.
+[proc,misc_etc_full](npc $npc)(boolean)
+if (%misc_approval < ^MISC_APPROVAL_100_PERCENT) {
+    return(false);
+}
+if (npc_find(coord, $npc, 30, 0) = true) {
+    ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+}
+return(true);
+
+// Teak and mahogany on Etceteria, the form of Lumberjack Leif's maples.
+[proc,etc_tree](obj $product)(boolean)
+if (%royal_quest < ^royal_complete | inzone(^etceteria_lower_bound, ^etceteria_upper_bound, coord) = false) {
+    return(false);
+}
+if ($product = teak_logs | $product = mahogany_logs) {
+    return(true);
+}
+return(false);
+
+[proc,etc_wood_full](obj $product)(boolean)
+if (~etc_tree($product) = false) {
+    return(false);
+}
+return(~misc_etc_full(misc_etc_carpenter));
+
+[proc,etc_intercept_wood](obj $product)(boolean)
+if (~etc_tree($product) = false) {
+    return(false);
+}
+~misc_approve(3);
+if (npc_find(coord, misc_etc_carpenter, 30, 0) = true) {
+    npc_say("Thanks!");
+}
+~givexp(woodcutting, 1);
+// STAND-IN: the message, on Leif's form.
+mes("You get some <lowercase(oc_name($product))> and give them to the carpenter.");
+return(true);
+
+// The farming patches. Each is one of cache 786's multilocs on its own varbit of misc_varbit_4:
+// weeding 0 weedy to 3 raked, watering 0 parched to 2 wet, compost 0 barren, 1 composted.
+// STAND-IN: before Royal Trouble is done they do nothing.
+[proc,misc_etc_patch](int $value, int $done)(boolean)
+if (%royal_quest < ^royal_complete | $value >= $done) {
+    ~displaymessage(^dm_default);
+    return(false);
+}
+if (stat(farming) < 10) {
+    // STAND-IN: the message, on the raking one's form.
+    ~mesbox("You need to be level 10 Farming to do that.");
+    return(false);
+}
+if (~misc_etc_full(misc_etc_farmer) = true) {
+    return(false);
+}
+return(true);
+
+// After a task on a patch: the support, the thanks and the regrowth.
+[proc,misc_etc_tended]
+~misc_approve(1);
+if (npc_find(coord, misc_etc_farmer, 30, 0) = true) {
+    npc_say("Thanks!");
+}
+clearsofttimer(misc_weeds);
+softtimer(misc_weeds, 50);
+
+[oploc1,misc_weedingpatch_multiloc]
+if (~misc_etc_patch(%misc_weedingpatch_multivar, 3) = false) {
+    anim(null, 0);
+    return;
+}
+if (inv_total(inv, rake) < 1) {
+    // STAND-IN: the engine's default message, as at Miscellania's patches.
+    ~displaymessage(^dm_default);
+    return;
+}
+anim(farming_raking, 0);
+// STAND-IN: the raking sound and 4 ticks a weed, as skill_farming's patches.
+sound_synth(farming_raking, 1, 0);
+p_delay(3);
+%misc_weedingpatch_multivar = add(%misc_weedingpatch_multivar, 1);
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, weeds, 1);
+}
+stat_advance(farming, ^farming_weed_xp);
+~misc_etc_tended;
+if (%misc_weedingpatch_multivar < 3) {
+    p_oploc(1);
+}
+
+[oplocu,misc_wateringpatch_multiloc]
+def_obj $can = null;
+switch_obj (last_useitem) {
+    case watering_can_1 : $can = watering_can_0;
+    case watering_can_2 : $can = watering_can_1;
+    case watering_can_3 : $can = watering_can_2;
+    case watering_can_4 : $can = watering_can_3;
+    case watering_can_5 : $can = watering_can_4;
+    case watering_can_6 : $can = watering_can_5;
+    case watering_can_7 : $can = watering_can_6;
+    case watering_can_8 : $can = watering_can_7;
+}
+if ($can = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~misc_etc_patch(%misc_wateringpatch_multivar, 2) = false) {
+    return;
+}
+def_int $slot = last_useslot;
+anim(farming_watering, 0);
+// STAND-IN: watering time, 3 ticks, as skill_farming's patches.
+sound_synth(farming_watering, 1, 0);
+p_delay(2);
+inv_setslot(inv, $slot, $can, 1);
+%misc_wateringpatch_multivar = add(%misc_wateringpatch_multivar, 1);
+~misc_etc_tended;
+
+[oplocu,misc_compostpatch_multiloc]
+def_obj $bucket = last_useitem;
+if ($bucket ! bucket_compost & $bucket ! bucket_supercompost) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (~misc_etc_patch(%misc_compostpatch_multivar, 1) = false) {
+    return;
+}
+inv_setslot(inv, last_useslot, bucket_empty, 1);
+%misc_compostpatch_multivar = 1;
+// STAND-IN: the experience; an allotment's for the same compost.
+if ($bucket = bucket_supercompost) {
+    stat_advance(farming, ^farming_supercompost_xp);
+} else {
+    stat_advance(farming, ^farming_compost_xp);
+}
+~misc_etc_tended;

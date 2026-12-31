@@ -76,6 +76,8 @@ if ($axe = null) {
 
 // after axe
 // 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+// Etceteria's subjects stop the player at 100% support.
+if (~etc_wood_full(db_getfield($data, woodcutting_trees:product, 0)) = true) { return; }
 if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
     if($product = maple_logs) {
         if(%misc_quest < ^misc_king_signed_treaty) {
@@ -133,6 +135,8 @@ if ($data = null) {
 // after axe
 def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
 // 289: Miscellania's check again, as in attempt_cut_tree.
+// Etceteria's subjects stop the player at 100% support.
+if (~etc_wood_full(db_getfield($data, woodcutting_trees:product, 0)) = true) { return; }
 if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
     if($product = maple_logs) {
         if(%misc_quest < ^misc_king_signed_treaty) {
@@ -195,6 +199,7 @@ if ($respawnrate = 0) {
 if (stat_random(woodcutting, $tree_chance_low, $tree_chance_high) = true) {
     def_namedobj $product = db_getfield($data, woodcutting_trees:product, 0);
     if (~leif_intercept_wood(db_getfield($data, woodcutting_trees:product, 0)) = true) { return; } // Miscellania: Leif takes the maples.
+    if (~etc_intercept_wood(db_getfield($data, woodcutting_trees:product, 0)) = true) { return; } // Etceteria: the carpenter takes the hardwood.
     // 289 pays with stat_advance; 2011's xp counter counts what ~givexp pays.
     if ($product = null) {
         // 2011's ivy gives no logs (2011 wiki, Ivy); the message is
