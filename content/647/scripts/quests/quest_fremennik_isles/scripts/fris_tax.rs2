@@ -97,7 +97,8 @@ mes("Chancellor Silkbeard checks the bag a second time.");
 // No source found: that these are the shopkeepers the King waits on; our reading of the transcript.
 [proc,fris_round_paid](int $round)(boolean)
 if ($round = 0) {
-    return(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_pub_taxcollected)) = 4);
+    // Hring or Raum pays for the armour shop, never both.
+    return(add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_pub_taxcollected)), %frisd_armourmerchant_taxcollected) = 4);
 }
 return(add(add(add(%frisd_weaponmerchant_taxcollected, %frisd_oremerchant_taxcollected), add(%frisd_cook_taxcollected, %frisd_fishmonger_taxcollected)), %frisd_armourmerchant_taxcollected) = 5);
 
@@ -207,7 +208,7 @@ if (%fris_quest = ^fris_tax_beards & %frisd_weaponmerchant_taxcollected = 0) {
 ~displaymessage(^dm_default);
 
 [opnpc1,frisd_oremerchant]
-if (%fris_quest = ^fris_tax_windows & %frisd_oremerchant_taxcollected = 0) {
+if (%fris_quest = ^fris_tax_windows & %frisd_oremerchant_taxcollected = 0 & %frisd_armourmerchant_taxcollected = 0) {
     ~chatplayer("<p,neutral>I am now the royal tax collector.");
     ~chatnpc("<p,neutral>More taxes; how depressing.");
     ~chatplayer("<p,neutral>I'm afraid the King has instituted a new Window Tax to pay for the defence of the realm. It is 1000gp per window.");
@@ -299,6 +300,16 @@ if (%fris_quest = ^fris_tax_beards & %frisd_fishmonger_taxcollected = 0) {
 ~displaymessage(^dm_default);
 
 [opnpc1,frisd_armourmerchant]
+// Window round: either of Hring and Raum pays the 8000 for their building (2011 wiki, Raum oldid
+// 549253). Raum's lines for it are missing from every source, so he only takes the amount.
+if (%fris_quest = ^fris_tax_windows & %frisd_armourmerchant_taxcollected = 0 & %frisd_oremerchant_taxcollected = 0) {
+    if (~fris_window_amount(8000) = false) {
+        return;
+    }
+    %frisd_armourmerchant_taxcollected = 1;
+    ~fris_bag_update;
+    return;
+}
 if (%fris_quest = ^fris_tax_beards & %frisd_armourmerchant_taxcollected = 0) {
     ~chatplayer("<p,neutral>I return once more...");
     ~chatnpc("<p,neutral>I would say I'm happy to see you, but that would be a lie.");

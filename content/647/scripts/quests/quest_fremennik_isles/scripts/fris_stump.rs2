@@ -52,6 +52,10 @@ switch_obj (last_useitem)
 }
 
 [label,fris_make_shield]
+// Not before the Burgher's lesson (Sal's quest page, 2011). No source for a message.
+if (%fris_quest < ^fris_rites_shield) {
+    return;
+}
 if (inv_total(inv, arctic_pine_log) < 2 | inv_total(inv, rope) < 1 | inv_total(inv, nails_bronze) < 1 | inv_total(inv, hammer) < 1) {
     return;
 }
