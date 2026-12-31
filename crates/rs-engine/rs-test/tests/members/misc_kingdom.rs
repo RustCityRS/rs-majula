@@ -170,3 +170,163 @@ fn the_coffers_and_workers_bring_resources_to_the_bank() {
         assert_eq!(counters::get(&COUNTERS.script_errors), errors);
     });
 }
+
+const NEAR: [(i32, i32); 4] = [(0, -1), (-1, 0), (1, 0), (0, 1)];
+
+fn set_varbit(engine: &mut Engine, client: &HarnessClient, name: &str, value: i32) {
+    let bit = engine.cache.varpbits.get_by_debugname(name).expect(name);
+    let (base, lsb) = (bit.basevar, bit.start_bit);
+    let mask = (1i32 << (bit.end_bit - bit.start_bit + 1)) - 1;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    let v = player.vars.get(base).as_int();
+    let v = (v & !(mask << lsb)) | (value << lsb);
+    player.vars.set(base, VarValue::Int(v));
+}
+
+fn give(engine: &mut Engine, client: &HarnessClient, slot: u16, name: &str) {
+    let o = TypeId::from(engine.cache.objs.get_by_debugname(name).expect(name).id);
+    let inv = engine.cache.invs.get_by_debugname("inv").unwrap().id;
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    player.invs.get_mut(&inv).unwrap().set(slot, o, 1);
+}
+
+fn train(engine: &mut Engine, client: &HarnessClient) {
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    for skill in 0..player.stats.levels.len() {
+        player.stats.levels[skill] = 99;
+        player.stats.base_levels[skill] = 99;
+        player.stats.xp[skill] = 13_034_431;
+    }
+}
+
+/// Uses the loc from each side in turn until `varbit_name` changes; `item` is an inventory
+/// slot and obj to use on it, else its first option.
+fn work(
+    engine: &mut Engine,
+    client: &mut HarnessClient,
+    loc: &str,
+    at: (u16, u16),
+    item: Option<(u16, &str)>,
+    varbit_name: &str,
+    ticks: usize,
+) {
+    let lid = engine.cache.locs.get_by_debugname(loc).expect(loc).id;
+    let before = varbit(engine, client, varbit_name);
+    for (dx, dz) in NEAR {
+        let x = (i32::from(at.0) + dx) as u16;
+        let z = (i32::from(at.1) + dz) as u16;
+        engine.harness_telejump(client.pid, x, 0, z);
+        settle(engine, client, 3);
+        match item {
+            Some((slot, name)) => {
+                let o = TypeId::from(engine.cache.objs.get_by_debugname(name).expect(name).id);
+                client.op_loc_t(at.0, at.1, lid, rs_test::names::BACKPACK, slot, o);
+            }
+            None => client.op_loc(1, at.0, at.1, lid),
+        }
+        settle(engine, client, ticks);
+        if varbit(engine, client, varbit_name) != before {
+            return;
+        }
+    }
+    panic!("{loc} did nothing");
+}
+
+#[test]
+fn a_raked_patch_grows_again_after_a_logout() {
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = engine.harness_login_returning("misc_weeds").expect("login");
+        settle(engine, &mut client, 10);
+        set_var(engine, &client, "misc_quest", 100);
+        train(engine, &client);
+        give(engine, &client, 0, "rake");
+        work(
+            engine,
+            &mut client,
+            "misc_herb_multiloc",
+            (2526, 3848),
+            None,
+            "misc_herb_multivar",
+            25,
+        );
+        assert!(varbit(engine, &client, "misc_herb_multivar") > 0);
+
+        let mut client = engine
+            .harness_relog(client.pid, "misc_weeds")
+            .expect("relog");
+        settle(engine, &mut client, 200);
+        assert_eq!(varbit(engine, &client, "misc_herb_multivar"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}
+
+#[test]
+fn etceteria_gives_support_after_royal_trouble() {
+    runner::on_loaded_engine(|engine| {
+        let _ = engine.script_errors.take();
+        engine.harness_reset();
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = engine
+            .harness_login_returning("misc_etceteria")
+            .expect("login");
+        settle(engine, &mut client, 10);
+        set_var(engine, &client, "misc_quest", 100);
+        set_varbit(engine, &client, "royal_quest", 30);
+        train(engine, &client);
+        give(engine, &client, 0, "rake");
+        give(engine, &client, 1, "bucket_compost");
+        give(engine, &client, 2, "watering_can_8");
+        give(engine, &client, 3, "rune_axe");
+
+        work(
+            engine,
+            &mut client,
+            "misc_weedingpatch_multiloc",
+            (2581, 3862),
+            None,
+            "misc_weedingpatch_multivar",
+            25,
+        );
+        assert_eq!(varbit(engine, &client, "misc_approval"), 3);
+        work(
+            engine,
+            &mut client,
+            "misc_compostpatch_multiloc",
+            (2586, 3866),
+            Some((1, "bucket_compost")),
+            "misc_compostpatch_multivar",
+            8,
+        );
+        assert_eq!(varbit(engine, &client, "misc_approval"), 4);
+        work(
+            engine,
+            &mut client,
+            "misc_wateringpatch_multiloc",
+            (2577, 3858),
+            Some((2, "watering_can_8")),
+            "misc_wateringpatch_multivar",
+            8,
+        );
+        assert_eq!(varbit(engine, &client, "misc_approval"), 5);
+        assert_eq!(count(engine, &client, "inv", "watering_can_7"), 1);
+
+        // With Fremennik sea boots 2 a task gives three.
+        give(engine, &client, 4, "atfrem_boots_medium");
+        work(
+            engine,
+            &mut client,
+            "teaktree_misc",
+            (2595, 3893),
+            None,
+            "misc_approval",
+            60,
+        );
+        let gained = varbit(engine, &client, "misc_approval") - 5;
+        assert!(gained > 0 && gained % 3 == 0, "gained {gained}");
+        assert_eq!(count(engine, &client, "inv", "teak_logs"), 0);
+        assert_eq!(counters::get(&COUNTERS.script_errors), errors);
+    });
+}

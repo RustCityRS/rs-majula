@@ -60,7 +60,7 @@ return(true);
 
 // STAND-IN: 2011's regrowth time is not sourced; 289's weeded herbs return after 50 ticks.
 [proc,misc_raked]
-%misc_approval = min(^MISC_APPROVAL_100_PERCENT, add(%misc_approval, 1));
+~misc_approve(1);
 // 2011 wiki, Weeds: with a full pack the weed is lost. 4.0 Farming experience a weed
 // (2011 wiki, Farming).
 if (inv_freespace(inv) > 0) {
@@ -82,6 +82,25 @@ if (%misc_herb_multivar > 0) {
 if (%misc_flax_multivar > 0) {
     %misc_flax_multivar = sub(%misc_flax_multivar, 1);
 }
-if (%misc_herb_multivar = 0 & %misc_flax_multivar = 0) {
+// Etceteria's patches (etceteria_approval.rs2). STAND-IN: they come back on the same clock.
+if (%misc_weedingpatch_multivar > 0) {
+    %misc_weedingpatch_multivar = sub(%misc_weedingpatch_multivar, 1);
+}
+if (%misc_wateringpatch_multivar > 0) {
+    %misc_wateringpatch_multivar = sub(%misc_wateringpatch_multivar, 1);
+}
+if (%misc_compostpatch_multivar > 0) {
+    %misc_compostpatch_multivar = 0;
+}
+if (~misc_patches_tended = 0) {
     clearsofttimer(misc_weeds);
+}
+
+[proc,misc_patches_tended]()(int)
+return(calc(%misc_herb_multivar + %misc_flax_multivar + %misc_weedingpatch_multivar + %misc_wateringpatch_multivar + %misc_compostpatch_multivar));
+
+// Softtimers are not saved: a login starts the regrowth of the kept patches again.
+[proc,misc_weeds_resume]
+if (~misc_patches_tended > 0) {
+    softtimer(misc_weeds, 50);
 }
