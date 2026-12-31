@@ -2,8 +2,9 @@
 // its parts on an anvil and the weather report (rs-majula-spec 647/quests/one_small_favour.toml;
 // the lines are the wiki walkthrough's transcript of the quest page, a later revision than 2011).
 // Unsourced: stages 151, 152 and 156, which part each of bits 20-22 is, the silence when the
-// ladder is tried without 36 Agility, a fall from the ladder and the anvil animation (both not
-// built), and the default message wherever the transcript gives no line.
+// ladder is tried without 36 Agility and a fall from the ladder (not built), and the default
+// message wherever the transcript gives no line. The anvil swing is seen in the recording
+// youtube.com/watch?v=tq40bfWw_cY (2011-04-30) at 35:19; its sequence is the smithing one.
 
 // Petra is back; Phantuwti still has no report. Entered from his [opnpc1].
 [label,phantuwti_petra]
@@ -318,6 +319,7 @@ if (inv_total(inv, $bar) = 0) {
     ~objbox($bar, $need, 250, 0, divide(^objbox_height, 2));
     return;
 }
+anim(human_smithing, 0);
 inv_del(inv, $broken, 1);
 inv_del(inv, $bar, 1);
 inv_add(inv, $fixed, 1);
