@@ -841,12 +841,9 @@ fn the_journal_opens_from_the_quest_list() {
         }
         let all = texts.join(" ");
         assert!(all.contains("Gunnar's Ground"), "{texts:?}");
-        // void-634's journal, unconfirmed.
-        assert!(
-            all.contains("I met an unhappy dwarf named Dororan just outside the"),
-            "{texts:?}"
-        );
-        assert!(all.contains("Ring from Jeffery"), "{texts:?}");
+        // No source for the unfinished journal's wording: the name only.
+        assert!(!all.contains("unhappy dwarf"), "{texts:?}");
+        assert!(!all.contains("Jeffery"), "{texts:?}");
         no_script_errors(engine);
     });
 }
@@ -1195,7 +1192,7 @@ fn the_poem_reads_as_the_2011_wiki_has_it() {
 }
 
 #[test]
-fn gudrun_and_the_journal_wait_on_the_poem() {
+fn gudrun_waits_on_the_poem() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = visitor(
@@ -1212,24 +1209,6 @@ fn gudrun_and_the_journal_wait_on_the_poem() {
             &["If there's anything you can do to make papa see sense, please do it."],
         );
         assert_eq!(stage(engine, &client), WRITE_POEM);
-        // void-634's journal, unconfirmed.
-        let writing = journal(engine, &mut client);
-        assert!(
-            writing.contains("a poem to convince Gunthor. I should check how he's getting on."),
-            "{writing}"
-        );
-        let main = id(engine, "varp", "romcom_main");
-        engine
-            .harness_player_mut(client.pid)
-            .unwrap()
-            .vars
-            .set(main.g2(), VarValue::Int(POEM));
-        engine.tick();
-        let written = journal(engine, &mut client);
-        assert!(
-            written.contains("and ask her to read it to her father."),
-            "{written}"
-        );
         no_script_errors(engine);
     });
 }
@@ -1534,19 +1513,10 @@ fn the_journal_follows_the_recital_to_the_end() {
             RECITAL,
             &[],
         );
-        // void-634's, unconfirmed.
+        // Unfinished: the quest's name only.
         let waiting = journal(engine, &mut client);
-        assert!(
-            waiting.contains("once I'm ready for her to read the poem to her father."),
-            "{waiting}"
-        );
-        set_main(
-            engine,
-            &mut client,
-            GUNNARS_GROUND | VILLAGE_NAME | VILLAGE_GONE | VILLAGE2,
-        );
-        let after = journal(engine, &mut client);
-        assert!(after.contains("about how the recital went."), "{after}");
+        assert!(waiting.contains("Gunnar's Ground"), "{waiting}");
+        assert!(!waiting.contains("poem"), "{waiting}");
         // The end, as ZMMTaQDWxX8 @618.0s shows it.
         set_main(
             engine,
