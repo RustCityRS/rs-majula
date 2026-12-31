@@ -547,6 +547,16 @@ fn the_apothecary_gives_the_tincture_and_drops_the_salts_pot() {
     runner::on_loaded_engine(|engine| {
         let errors = counters::get(&COUNTERS.script_errors);
         let mut client = login(engine, "favour_apothecary", 45);
+        // Romeo and Juliet in progress does not hide the favour, and is still to be had.
+        set_var(engine, &client, "rjquest", 50);
+        give(engine, &client, 27, "cadavaberries");
+        talk(
+            engine,
+            &mut client,
+            "apothecary",
+            &["Talk about something else."],
+        );
+        assert_eq!(held(engine, &client, "cadava"), 1, "the Cadava potion");
         talk(
             engine,
             &mut client,
@@ -1238,7 +1248,11 @@ fn kandarin_run(engine: &mut Engine, client: &mut HarnessClient) {
                 &["Ok, here's 500 gold, I'll buy one."],
             );
             assert_eq!(held(engine, client, uncut), before + 1, "a new {uncut}");
-            assert_eq!(held(engine, client, "coins"), purse - 500, "500 coins taken");
+            assert_eq!(
+                held(engine, client, "coins"),
+                purse - 500,
+                "500 coins taken"
+            );
         }
         // A wrong gem is not placed.
         use_gem_on_loc(

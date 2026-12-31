@@ -7,6 +7,10 @@
 def_int $option = ~p_choice2_header("Talk about One Small Favour.", 1, "Talk about something else.", 2, "Choose an option");
 if ($option = 2) {
     ~chatplayer("<p,neutral>Talk about something else.");
+    // Romeo and Juliet waits behind the favour's menu, not the other way round.
+    if (%rjquest = ^romeojuliet_spoken_father | %rjquest = ^romeojuliet_spoken_apothecary) {
+        @apothecary_other;
+    }
     ~chatnpc("<p,neutral>I am the Apothecary.");
     ~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
     @apothecary_standard_menu;

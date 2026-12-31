@@ -1,12 +1,17 @@
 [opnpc1,apothecary]
 if(%twocats_quest >= ^twocats_ill & %twocats_quest <= ^twocats_hat) {
     @twocats_apothecary;
-} else if(%rjquest = ^romeojuliet_spoken_father) {
+} else if(~osf_between(^one_small_favour_horvik, ^one_small_favour_horvik_back) = true) {
+    @apothecary_favour_menu;
+} else {
+    @apothecary_other;
+}
+
+[label,apothecary_other]
+if(%rjquest = ^romeojuliet_spoken_father) {
     @apothecary_lawrence_sent;
 } else if(%rjquest = ^romeojuliet_spoken_apothecary) {
     @apothecary_make_cadava;
-} else if(~osf_between(^one_small_favour_horvik, ^one_small_favour_horvik_back) = true) {
-    @apothecary_favour_menu;
 } else {
     // referncing https://www.youtube.com/watch?v=-tUhc9naLbo for start and str potion option
     @apothecary_standard;
