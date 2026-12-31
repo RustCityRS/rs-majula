@@ -27,6 +27,9 @@ if_settext(questscroll_ver3:quest_reward1_ver3, "1 QP, 20000 Coins");
 // Advisor Ghrim starts it (R09, R12; the fifth option R11, R12). Throne of Miscellania is needed
 // to start (W; misc_quest 100 = done). Agility and Slayer 40 are needed to complete, not to start.
 [opnpc1,misc_advisor_ghrim]
+if (%royal_quest = ^royal_not_started & %misc_quest < ^misc_complete) {
+    @tomisc_ghrim;
+}
 if (%royal_quest = ^royal_started & %royal_misc = 60) {
     // Her line is sourced (2011 wiki); what he says after it is not.
     ~chatnpc("<p,neutral>Greetings, Your Royal Highness.");
@@ -88,6 +91,7 @@ if (%royal_quest = ^royal_started) {
 if (%royal_quest = ^royal_has_letter) {
     @royal_vargas_finale;
 }
+@tomisc_vargas;
 
 // King Vargas's briefing (R09, R12). No stage of its own: none is sourced.
 [label,royal_vargas_briefing]
@@ -177,7 +181,7 @@ if (%royal_quest = ^royal_has_letter) {
     return;
 }
 if (%royal_quest ! ^royal_started) {
-    return;
+    @tomisc_sigrid;
 }
 if (inv_total(inv, royal_box) = 0) {
     // What she says about the thefts is not sourced.

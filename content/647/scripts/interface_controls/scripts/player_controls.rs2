@@ -124,7 +124,8 @@ if (p_finduid(uid) = true & ~inzone_coord_pair_table(trawler_wreck_zones, coord)
 [if_button,emotes:emote_goblin_bow]
 if (%lost_tribe_quest >= 7) {
     // The Lost Tribe: bowing to Mistag in the cave greets him (no source for the trigger).
-    if (~lost_tribe_bow_to_mistag = true) {
+    // The emotes are a side tab: its buttons run without protected access.
+    if (~lost_tribe_bow_to_mistag = true & p_finduid(uid) = true) {
         if_close;
         anim(seq_2127, 0);
         p_delay(3);
@@ -162,9 +163,8 @@ p_stopaction;
 ~lunar_emote_copy($anim); // Lunar Diplomacy's Ethereal Mimic
 anim($anim, 20);
 // p_delay(~seqlength20ms($anim));
-// 289 tells Throne of Miscellania of the emote (~misc_quest_handle_emote):
-// waits for the Throne of Miscellania port.
-// ~misc_quest_handle_emote($anim); // For throne of miscellania quest
+// 289: Throne of Miscellania is told of the emote.
+~misc_quest_handle_emote($anim);
 
 [label,lockemote_mime_event]
 if (p_finduid(uid) = true) {

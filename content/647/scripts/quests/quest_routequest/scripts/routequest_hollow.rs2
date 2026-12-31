@@ -6,10 +6,10 @@ if(%routequest < ^routequest_answered_questions) {
 }
 p_arrivedelay;
 anim(human_pickuptable, 0);
-sound_synth(locked, 0, 0);
+sound_synth(locked, 1, 0);
 p_delay(0);
 loc_change(wooden_doors_30266, 3);
-sound_synth(iron_door_open, 0, 0);
+sound_synth(iron_door_open, 1, 0);
 p_delay(1);
 p_teleport(0_54_153_44_20);
 if(%routequest < ^routequest_entered_underground) {
@@ -328,13 +328,13 @@ if($q = 0) {
 [queue,route_curpile_knockout]
 if (npc_find(coord, curpile_fyod, 10, 0) = true) {
     npc_setmode(playerface);
+    // the swing carries its own sound
     npc_anim(human_sword_slash, 0);
-    sound_synth(hacksword_slash, 0, 0);
     p_delay(0);
     ~damage_self(1);
     spotanim_pl(stunned_thieving, 124, 0);
     anim(%com_defendanim, 0); // osrs
-    sound_synth(stunned, 0, 0);
+    sound_synth(stunned, 1, 0);
     p_delay(0);
     ~fade_out;
     p_delay(4);

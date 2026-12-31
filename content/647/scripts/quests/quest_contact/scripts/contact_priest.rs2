@@ -176,4 +176,6 @@ if ($option = 1) {
 session_log(^log_adventure, "Quest complete: Contact!");
 inv_add(inv, contact_lantern, 1);
 stat_advance(thieving, 70000);
-~send_quest_complete2(^questlist_contact, contact_keris, 260, ^contact_questpoints, "You have completed Contact.", "Keris, 1 Quest Point|7,000 Thieving XP|Two wishes giving 7000|combat related XP each|Access to local bank.");
+~send_quest_complete2(^questlist_contact, contact_keris, 260, ^contact_questpoints, "You have completed Contact.", "7,000 Thieving XP|Two wishes giving 7000|combat related XP each|Access to local bank.");
+// The scroll's first line holds the reward and the point together, as the screenshot shows it.
+if_settext(questscroll_ver3:quest_reward1_ver3, "Keris, 1 Quest Point");

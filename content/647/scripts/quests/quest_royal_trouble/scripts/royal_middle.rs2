@@ -4,21 +4,25 @@
 // they are silent.
 
 // The prince or princess (W).
-[opnpc1,misc_prince_brand] ~royal_heir_talk;
-[opnpc1,misc_princess_astrid] ~royal_heir_talk;
+[opnpc1,misc_prince_brand]
+if (%royal_quest ! ^royal_started | %royal_misc >= 10) {
+    @tomisc_brand;
+}
+~royal_heir_talk;
+
+[opnpc1,misc_princess_astrid]
+if (%royal_quest ! ^royal_started | %royal_misc >= 10) {
+    @tomisc_astrid;
+}
+~royal_heir_talk;
 
 [proc,royal_heir_talk]
-if (%royal_quest ! ^royal_started | %royal_misc >= 10) {
-    ~displaymessage(^dm_default);
-    return;
-}
 %royal_misc = 10;
 
 // Asking the citizens: one in Miscellania, one in Etceteria (W).
 [opnpc1,misc_gardener]
 if (%royal_quest ! ^royal_started | %royal_misc ! 20) {
-    ~displaymessage(^dm_default);
-    return;
+    @tomisc_gardener;
 }
 %royal_misc_villagers_aboutthefts = 1;
 

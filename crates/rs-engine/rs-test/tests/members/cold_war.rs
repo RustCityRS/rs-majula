@@ -10,8 +10,9 @@ use std::sync::Mutex;
 use rs_engine::Engine;
 use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
+use rs_test::names::com;
 use rs_test::runner;
-use rs_test::talk::{converse, talk_to};
+use rs_test::talk::{converse, settexts, talk_to};
 use rs_ver::TypeId;
 
 static TURN: Mutex<()> = Mutex::new(());
@@ -21,6 +22,10 @@ const AGILITY: usize = 16;
 const THIEVING: usize = 17;
 const CONSTRUCTION: usize = 22;
 const HUNTER: usize = 21;
+/// `^cold_war_larry_final`: Larry on the iceberg hears what was in the War Room.
+const LARRY_FINAL: i32 = 115;
+/// Larry on the iceberg: n41_62 (36, 22), level 1.
+const ICEBERG: (u16, u16) = (2660, 3990);
 /// Larry in the zoo: n40_51 (36, 2).
 const ZOO: (u16, u16) = (2596, 3266);
 
@@ -189,6 +194,50 @@ fn the_completion_queue_exists_and_the_quest_ends_at_135() {
         let mut client = login(engine, "cw_finisher", 135);
         settle(engine, &mut client, 3);
         assert_eq!(stage(engine, &client), 135);
+        assert!(engine.script_errors.take().is_empty());
+    });
+}
+
+#[test]
+fn the_reward_scroll_reads_as_2011_drew_it() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "cw_scroll", LARRY_FINAL);
+        engine.harness_telejump(client.pid, ICEBERG.0, 1, ICEBERG.1);
+        settle(engine, &mut client, 3);
+        let want = engine
+            .cache
+            .npcs
+            .get_by_debugname("peng_multi_larry_ice")
+            .expect("Larry")
+            .id;
+        let nid = engine
+            .npc_list
+            .npcs
+            .iter()
+            .flatten()
+            .find(|n| n.npc.uid.id() == want)
+            .map(|n| n.npc.uid.nid())
+            .expect("Larry is spawned on the iceberg");
+        talk_to(&mut client, nid);
+        let talk = converse(engine, &mut client, &[], 400);
+        assert_eq!(stage(engine, &client), 135, "{:?}", talk.texts);
+        let texts = settexts(&talk.packets);
+        // File:Cold War Reward.png (wiki revid 526069).
+        for (line, want) in [
+            ("quest_title_ver3", "You have completed the Cold War Quest!"),
+            ("quest_reward1_ver3", "1 Quest Point, 2k Crafting, 5k"),
+            ("quest_reward2_ver3", "Agility, 1.5k Construction"),
+            ("quest_reward3_ver3", "Build a Penguin Suit"),
+        ] {
+            let com = com(&format!("questscroll_ver3:{line}")) as u32;
+            let shown = texts
+                .iter()
+                .rev()
+                .find(|(c, _)| *c == com)
+                .map(|(_, t)| t.as_str());
+            assert_eq!(shown, Some(want), "{line}");
+        }
         assert!(engine.script_errors.take().is_empty());
     });
 }

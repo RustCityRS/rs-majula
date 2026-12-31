@@ -212,6 +212,10 @@ anim(human_fairy_vanish, 0);
 spotanim_pl(spotanim_2670, 0, 0);
 p_delay(2);
 ~p_telejump_safe($coord);
-p_delay(0);
+// 2011's ring is empty when the new map shows (YouTube oTPMnfr0y1g, 2011-06-14, 27.8 s and 36.2 s;
+// UaT2VrLMxcI, 2010-11-17, 17.3 s; UnBlX0LVujQ, 2011-07-01, 66.2 s). The appear animation starts
+// with 0.8 s of the hidden frame the vanish ends on, so it comes in the tick of the jump: a tick
+// later, a client that loads the map in less than a tick shows the player standing there first.
 anim(human_fairy_appear, 0);
 spotanim_pl(spotanim_2671, 0, 0);
+p_delay(0);

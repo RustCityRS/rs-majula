@@ -1,0 +1,87 @@
+// Raking the herb and flax patches for Gardener Gunnhild: 2011's form of Lost City 289's
+// heather weeding (areas/area_miscellania/scripts/weed_herbs.rs2): +1 of 127 support a go,
+// 35 Herblore (2011 wiki, Throne of Miscellania, oldid=557853, requirements; its
+// body says 30 and adds Farming 10; 1% = 1.285 weeds there). Each patch is one of
+// cache 786's multilocs on its own two varbits, 0 to 2 weedy and 3 raked.
+// UNPROVEN: the Herblore level. The page's requirements say 35, its body says 30; no second
+// source was found, and 35 is Lost City 289's too.
+[oploc1,misc_herb_multiloc]
+if (~misc_can_rake(%misc_herb_multivar) = true) {
+    %misc_herb_multivar = add(%misc_herb_multivar, 1);
+    ~misc_raked;
+}
+
+[oploc1,misc_flax_multiloc]
+if (~misc_can_rake(%misc_flax_multivar) = true) {
+    %misc_flax_multivar = add(%misc_flax_multivar, 1);
+    ~misc_raked;
+}
+
+// Stops the player with no weeds, level, rake or support left to gain.
+[proc,misc_can_rake](int $weeds)(boolean)
+if ($weeds >= ^farming_weeded) {
+    anim(null, 0);
+    return(false);
+}
+if (stat(herblore) < 35) {
+    // Lost City 289: the message is its own guess.
+    ~mesbox("You need to be level 35 Herblore to do that.");
+    anim(null, 0);
+    return(false);
+}
+if (stat(farming) < 10) {
+    // STAND-IN: the Farming message, on the Herblore one's form.
+    ~mesbox("You need to be level 10 Farming to do that.");
+    anim(null, 0);
+    return(false);
+}
+if (inv_total(inv, rake) < 1) {
+    // STAND-IN: the engine's default message; 2011's is not sourced.
+    ~displaymessage(^dm_default);
+    anim(null, 0);
+    return(false);
+}
+if (%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+    if (npc_find(0_39_60_30_12, misc_gardener, 10, 0) = true) {
+        if (%misc_quest = ^misc_complete) {
+            ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+        } else {
+            ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+        }
+    }
+    anim(null, 0);
+    return(false);
+}
+anim(farming_raking, 0);
+// STAND-IN: the raking sound and 4 ticks a weed, as skill_farming's patches.
+sound_synth(farming_raking, 1, 0);
+p_delay(3);
+return(true);
+
+// STAND-IN: 2011's regrowth time is not sourced; 289's weeded herbs return after 50 ticks.
+[proc,misc_raked]
+%misc_approval = min(^MISC_APPROVAL_100_PERCENT, add(%misc_approval, 1));
+// 2011 wiki, Weeds: with a full pack the weed is lost. 4.0 Farming experience a weed
+// (2011 wiki, Farming).
+if (inv_freespace(inv) > 0) {
+    inv_add(inv, weeds, 1);
+}
+stat_advance(farming, ^farming_weed_xp);
+if (npc_find(0_39_60_30_12, misc_gardener, 10, 0) = true) {
+    npc_say("Thanks!");
+}
+mes("You manage to weed some herbs and give them to Gardener Gunnhild.");
+clearsofttimer(misc_weeds);
+softtimer(misc_weeds, 50);
+p_oploc(1);
+
+[softtimer,misc_weeds]
+if (%misc_herb_multivar > 0) {
+    %misc_herb_multivar = sub(%misc_herb_multivar, 1);
+}
+if (%misc_flax_multivar > 0) {
+    %misc_flax_multivar = sub(%misc_flax_multivar, 1);
+}
+if (%misc_herb_multivar = 0 & %misc_flax_multivar = 0) {
+    clearsofttimer(misc_weeds);
+}

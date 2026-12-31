@@ -16,6 +16,7 @@ use rs_test::life;
 use rs_test::runner;
 use rs_test::names::{BACKPACK, com};
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
+use rs_test::world;
 use rs_ver::TypeId;
 
 const THIEVING: usize = 17;
@@ -504,6 +505,7 @@ fn killing_the_giant_scarab_drops_the_keris_and_sets_stage_90() {
                 p.stats.base_levels[s] = 99;
             }
         }
+        world::ready_to_fight(&mut client);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
         for _ in 0..4 {
@@ -636,6 +638,7 @@ fn killing_a_locust_lance_sets_contact_got_lance() {
                 p.stats.base_levels[s] = 99;
             }
         }
+        world::ready_to_fight(&mut client);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         engine.harness_telejump(client.pid, cx - 1, cy, cz);
         for _ in 0..4 {

@@ -1,6 +1,8 @@
 //! Placing players and locs in a test's world.
 
 use rs_engine::Engine;
+#[cfg(all(since_647, before_742))]
+use rs_engine::harness::HarnessClient;
 use rs_entity::interaction::InteractionTarget;
 use rs_grid::CoordGrid;
 use rs_pack::types::{LocAngle, LocShape, NpcMode};
@@ -67,6 +69,16 @@ pub fn calm(engine: &mut Engine, x: u16, z: u16, radius: u16) {
             active.npc.hunt_range = 0;
         }
     }
+}
+
+/// Makes a player whose combat levels were set by hand fight at those levels, before the next
+/// attack: a click on the first combat style, which works out the attack roll and max hit. In the
+/// game a level's `[changestat]` does; without either the player fights as they logged in, like a
+/// level 1. The player must not be busy.
+#[cfg(all(since_647, before_742))]
+pub fn ready_to_fight(client: &mut HarnessClient) {
+    let style = crate::names::com("combat_side:button1");
+    client.if_button(1, style, 0xFFFF, rs_ver::TypeId::NULL);
 }
 
 /// Keeps npc `nid` on the tile it stands on: no more wandering or patrolling. Whatever else it is

@@ -30,27 +30,25 @@ if (~check_fish_equipment(lobster_pot) = false) {
     return;
 }
 
-// 289 turns players away from Miscellania's fishing spot here until the
-// Throne of Miscellania lets them (%misc_quest, %misc_approval, Fisherman
-// Frodi); that quest is not ported.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if(%misc_quest = ^misc_not_started) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
-//         }
-//         return;
-//     }
-//     if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             if(%misc_quest = ^misc_complete) {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//             } else {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//             }
-//         }
-//         return;
-//     }
-// }
+// 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if(%misc_quest = ^misc_not_started) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
+        }
+        return;
+    }
+    if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            if(%misc_quest = ^misc_complete) {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+            } else {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+            }
+        }
+        return;
+    }
+}
 
 // check if inv is full
 if (inv_freespace(inv) < 1) {
@@ -90,27 +88,25 @@ if (~check_fish_equipment(lobster_pot) = false) {
     return;
 }
 
-// 289 turns players away from Miscellania's fishing spot here until the
-// Throne of Miscellania lets them (%misc_quest, %misc_approval, Fisherman
-// Frodi); that quest is not ported.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if(%misc_quest = ^misc_not_started) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
-//         }
-//         return;
-//     }
-//     if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             if(%misc_quest = ^misc_complete) {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//             } else {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//             }
-//         }
-//         return;
-//     }
-// }
+// 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if(%misc_quest = ^misc_not_started) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
+        }
+        return;
+    }
+    if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            if(%misc_quest = ^misc_complete) {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+            } else {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+            }
+        }
+        return;
+    }
+}
 
 // check if inv is full again
 if (inv_freespace(inv) < 1) {
@@ -139,27 +135,25 @@ if (stat(fishing) < 35) {
 if (~check_fish_equipment(harpoon) = false) {
     return;
 }
-// 289 turns players away from Miscellania's fishing spot here until the
-// Throne of Miscellania lets them (%misc_quest, %misc_approval, Fisherman
-// Frodi); that quest is not ported.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if(%misc_quest = ^misc_not_started) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
-//         }
-//         return;
-//     }
-//     if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             if(%misc_quest = ^misc_complete) {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//             } else {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//             }
-//         }
-//         return;
-//     }
-// }
+// 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if(%misc_quest = ^misc_not_started) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
+        }
+        return;
+    }
+    if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            if(%misc_quest = ^misc_complete) {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+            } else {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+            }
+        }
+        return;
+    }
+}
 // check if inv is full
 if (inv_freespace(inv) < 1) {
     anim(null, 0);
@@ -200,27 +194,25 @@ if (stat(fishing) < 35) {
 if (~check_fish_equipment(harpoon) = false) {
     return;
 }
-// 289 turns players away from Miscellania's fishing spot here until the
-// Throne of Miscellania lets them (%misc_quest, %misc_approval, Fisherman
-// Frodi); that quest is not ported.
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if(%misc_quest = ^misc_not_started) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
-//         }
-//         return;
-//     }
-//     if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
-//         if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
-//             if(%misc_quest = ^misc_complete) {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
-//             } else {
-//                 ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
-//             }
-//         }
-//         return;
-//     }
-// }
+// 289: Miscellania's resources are the King's until Throne of Miscellania allows them.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if(%misc_quest = ^misc_not_started) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            ~.chatnpc("<p,angry>Hey! This is the King's fishing spot. You'll need his approval to make use of it.");
+        }
+        return;
+    }
+    if(%misc_approval >= ^MISC_APPROVAL_100_PERCENT) {
+        if (.npc_find(0_40_60_16_12, misc_fisherman, 2, 0) = true) {
+            if(%misc_quest = ^misc_complete) {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, Your Highness, you've already done so much!");
+            } else {
+                ~chatnpcnoturn("<p,happy>Don't trouble yourself further, <text_gender("Sir", "Madam")>, you've already done so much!");
+            }
+        }
+        return;
+    }
+}
 // check if inv is full again
 if (inv_freespace(inv) < 1) {
     anim(null, 0);

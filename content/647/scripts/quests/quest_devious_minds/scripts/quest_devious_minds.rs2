@@ -100,7 +100,7 @@ if (stat(smithing) < ^devious_smithing_level) {
     return;
 }
 anim(devious_human_whetstone, 0);
-sound_synth(devious_grind, 0, 0);
+sound_synth(devious_grind, 1, 0);
 p_delay(2);
 inv_del(inv, mithril_2h_sword, 1);
 inv_add(inv, devious_slenderblade, 1);
@@ -302,4 +302,4 @@ stat_advance(fletching, 50000);
 stat_advance(runecraft, 50000);
 stat_advance(smithing, 65000);
 session_log(^log_adventure, "Quest complete: Devious Minds");
-~send_quest_complete2(^questlist_devious_minds, devious_bowsword, 200, ^devious_questpoints, "You have completed the Devious Minds Quest!", "1 Quest Point|5,000 Fletching XP|5,000 Runecrafting XP|6,500 Smithing XP");
+~send_quest_complete2(^questlist_devious_minds, devious_bowsword, 200, ^devious_questpoints, "You have completed the Devious Minds Quest!", "5,000 Fletching XP|5,000 Runecrafting XP|6,500 Smithing XP");

@@ -3,8 +3,7 @@
 // Levels: 2011 wiki, "Slayer monsters", revision 4301567 (2011-05-21).
 // https://runescape.wiki/w/Slayer_monsters?oldid=4301567
 // The monster's own Slayer masters' tasks use the same npcs. Quest bosses are
-// left to their quests. No source gives the text of the refusal, so an
-// under-level attack is refused without a message.
+// left to their quests. Below the level no hit does damage (~npc_max_dealt).
 
 [proc,slayer_requirement](npc $npc)(int)
 switch_npc($npc) {
@@ -19,7 +18,7 @@ switch_npc($npc) {
     case pyrefiend, pyrefiend_1634, pyrefiend_1635, pyrefiend_1636, pyrefiend_6216, pyrefiend_8598, pyrefiend_8616, pyrefiend_10697 : return(30);
     case mudskipper_ogre : return(32);
     case slayer_harpiebugswarm : return(33);
-    case swamp_wallbeast_combat : return(35);
+    case swamp_wallbeast_combat, smki_new_banshee : return(35);
     case slayer_killerwatt, slayer_killerwatt_ball : return(37);
     case molanisk : return(39);
     case basilisk, basilisk_1617, lotr_terror_dog_large, lotr_terror_dog_small : return(40);
@@ -32,7 +31,7 @@ switch_npc($npc) {
     case pog_mutated_terror_bird1, pog_mutated_terror_bird2, pog_mutated_terror_bird3, pog_mutated_terror_bird4, pog_mutated_terror_bird5, pog_mutated_terror_bird6, pog_mutated_terror_bird7, pog_mutated_terror_bird8, pog_mutated_tortoise_invulnerable, pog_mutated_tortoise_vulnerable : return(56);
     case slayer_mutated_zygomite_adolescent, slayer_mutated_zygomite_adult : return(57);
     case cave_horror, cave_horror_4354, cave_horror_4356, cave_horror_4357 : return(58);
-    case slayer_abberant_spectre_1, slayer_abberant_spectre_2, slayer_abberant_spectre_3, slayer_abberant_spectre_4 : return(60);
+    case slayer_abberant_spectre_1, slayer_abberant_spectre_2, slayer_abberant_spectre_3, slayer_abberant_spectre_4, smki_abberant_spectre_1, smki_abberant_spectre_2, smki_abberant_spectre_3, smki_abberant_spectre_4 : return(60);
     case godwars_spiritual_zamorak_ranger, godwars_spiritual_saradomin_ranger, spiritual_ranger_6230, spiritual_ranger_6276 : return(63);
     case dust_devil : return(65);
     case godwars_spiritual_zamorak_warrior, godwars_spiritual_saradomin_warrior, spiritual_warrior_6229, spiritual_warrior_6277 : return(68);
@@ -96,7 +95,7 @@ switch_npc(npc_type) {
 return(false);
 
 // The checks of npc_default_attack, for an attack that replaces its swing.
-[proc,slayer_attack_ready]()(boolean)
+[proc,slayer_attack_checks]()(boolean)
 if (%death = ^true) {
     npc_setmode(null);
     return(false);
@@ -109,6 +108,13 @@ if (~npc_check_notcombat = false) {
     return(false);
 }
 if (~npc_check_notcombat_self = false) {
+    return(false);
+}
+return(true);
+
+// The checks, then the attack and block animations and the attack sound.
+[proc,slayer_attack_ready]()(boolean)
+if (~slayer_attack_checks = false) {
     return(false);
 }
 anim(%com_defendanim, 0);
@@ -124,16 +130,10 @@ if (stat($stat) > $level) {
     stat_sub($stat, sub(stat($stat), $level), 0);
 }
 
-// STAND-IN: how far each stat falls per attack. The wiki says a quarter only
-// of the cockatrice ("1/4 of the player's" levels); banshee, basilisk and
-// spectre are "severely"/"dangerously"/"drastically" reduced, so they take the
-// same quarter. It happens on the monster's own attacks (no interval is given).
-[proc,slayer_quarter_combat_stats]
-~slayer_lower(attack, divide(stat_base(attack), 4));
-~slayer_lower(strength, divide(stat_base(strength), 4));
-~slayer_lower(defence, divide(stat_base(defence), 4));
-~slayer_lower(ranged, divide(stat_base(ranged), 4));
-~slayer_lower(magic, divide(stat_base(magic), 4));
+// How far stats fall per attack: Lost City's figures (content/291
+// skill_slayer/scripts/npcs), a share of the current level, the Summoning stat
+// falling with the lesser ones. STAND-IN: the 2011 wiki gives no figure.
+// It happens on the monster's own attacks.
 
 // STAND-IN: penalty hit chance, always lands (no source gives a roll).
 // STAND-IN: Protect from Melee, honoured by every penalty here but the
@@ -143,74 +143,245 @@ if (stat($stat) > $level) {
 // "Attack, Strength, Defence, Ranged, Prayer, Magic, Agility and Summoning"
 // fall. https://runescape.wiki/w/Banshee (May 2011)
 // The Summoning stat is `animallore`; `summoning` names an interface component.
-[ai_opplayer2,slayer_banshee_1] gosub(slayer_banshee_attack);
+[ai_queue1,slayer_banshee_1] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_banshee_1] gosub(slayer_banshee_attack_reach);
+[ai_opplayer2,slayer_banshee_1] gosub(slayer_banshee_attack_close);
+[ai_queue1,smki_new_banshee] gosub(npc_default_retaliate_ap);
+[ai_applayer2,smki_new_banshee] gosub(slayer_banshee_attack_reach);
+[ai_opplayer2,smki_new_banshee] gosub(slayer_banshee_attack_close);
 
-[proc,slayer_banshee_attack]
+// Lost City's apnpc2: whoever attacks one unprotected from afar is screeched at.
+[apnpc2,slayer_banshee_1]
+if (~player_in_combat_check = false) {
+    return;
+}
+if (~slayer_has_earmuffs = false) {
+    npc_setmode(applayer2);
+}
+@player_combat_start_ap;
+[apnpc2,smki_new_banshee]
+if (~player_in_combat_check = false) {
+    return;
+}
+if (~slayer_has_earmuffs = false) {
+    npc_setmode(applayer2);
+}
+@player_combat_start_ap;
+
+// Lost City (content/291 skill_slayer/scripts/npcs): without the protection the
+// attack reaches from a distance, with it the monster walks up and fights.
+[proc,slayer_banshee_attack_reach]
+if (~slayer_has_earmuffs = true) {
+    npc_setmode(opplayer2);
+    return;
+}
+gosub(slayer_banshee_attack);
+
+[proc,slayer_banshee_attack_close]
 if (~slayer_has_earmuffs = true) {
     gosub(npc_default_attack);
     return;
 }
-if (~slayer_attack_ready = false) {
+npc_setmode(applayer2);
+
+// No block animation: it would hide the bleeding ears.
+[proc,slayer_banshee_attack]
+if (~slayer_attack_checks = false) {
     return;
 }
-~slayer_quarter_combat_stats;
-~slayer_lower(prayer, divide(stat_base(prayer), 4));
-~slayer_lower(agility, divide(stat_base(agility), 4));
-~slayer_lower(animallore, divide(stat_base(animallore), 4));
+anim(ears_bleed, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (npc_param(attack_sound) ! null) {
+    sound_synth(npc_param(attack_sound), 1, 0);
+}
+~player_projectile(movecoord(npc_coord, 1, 0, 1), coord, uid, banshee_scream, 23, 23, 0, 0, 16, 0, 2);
+stat_drain(attack, 0, 20);
+stat_drain(strength, 0, 20);
+stat_drain(ranged, 0, 20);
+stat_drain(magic, 0, 20);
+stat_drain(defence, 0, 10);
+stat_drain(prayer, 0, 10);
+stat_drain(agility, 0, 10);
+stat_drain(animallore, 0, 10);
 ~playerhit_n_melee(true, stat_base(hitpoints), npc_param(attackrate));
 
-// Cockatrice without a mirror shield: a quarter of combat stats and agility,
+// Cockatrice without a mirror shield: 40% of Attack, Strength, Ranged and
+// Magic and 20% of Defence, Prayer and Agility drained (Lost City's shares),
 // "up to 110 life points per hit". https://runescape.wiki/w/Cockatrice
-[ai_opplayer2,slayer_cockatrice] gosub(slayer_cockatrice_attack);
+[ai_queue1,slayer_cockatrice] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_cockatrice] gosub(slayer_cockatrice_attack_reach);
+[ai_opplayer2,slayer_cockatrice] gosub(slayer_cockatrice_attack_close);
+[apnpc2,slayer_cockatrice]
+if (~player_in_combat_check = false) {
+    return;
+}
+if (inv_total(worn, slayer_mirror_shield) = 0) {
+    npc_setmode(applayer2);
+}
+@player_combat_start_ap;
 
-[proc,slayer_cockatrice_attack]
+// Lost City (content/291 skill_slayer/scripts/npcs): without the protection the
+// attack reaches from a distance, with it the monster walks up and fights.
+[proc,slayer_cockatrice_attack_reach]
+if (inv_total(worn, slayer_mirror_shield) > 0) {
+    npc_setmode(opplayer2);
+    return;
+}
+gosub(slayer_cockatrice_attack);
+
+[proc,slayer_cockatrice_attack_close]
 if (inv_total(worn, slayer_mirror_shield) > 0) {
     gosub(npc_default_attack);
     return;
 }
+npc_setmode(applayer2);
+
+[proc,slayer_cockatrice_attack]
 if (~slayer_attack_ready = false) {
     return;
 }
-~slayer_quarter_combat_stats;
-~slayer_lower(agility, divide(stat_base(agility), 4));
+~player_projectile(npc_coord, coord, uid, slayer_cockatrice_zap, 23, 31, 0, 0, 16, 0, 2);
+stat_drain(attack, 0, 40);
+stat_drain(strength, 0, 40);
+stat_drain(ranged, 0, 40);
+stat_drain(magic, 0, 40);
+stat_drain(defence, 0, 20);
+stat_drain(prayer, 0, 20);
+stat_drain(agility, 0, 20);
 ~playerhit_n_melee(true, randominc(110), npc_param(attackrate));
 
 // Basilisk without a mirror shield: "constantly hit from 90 to 110 LP" and
 // stats drained. https://runescape.wiki/w/Basilisk
 // STAND-IN: basilisk maximum, 110 from the text; its infobox says 120.
-[ai_opplayer2,basilisk] gosub(slayer_basilisk_attack);
-[ai_opplayer2,basilisk_1617] gosub(slayer_basilisk_attack);
+[ai_queue1,basilisk] gosub(npc_default_retaliate_ap);
+[ai_applayer2,basilisk] gosub(slayer_basilisk_attack_reach);
+[ai_opplayer2,basilisk] gosub(slayer_basilisk_attack_close);
+[ai_queue1,basilisk_1617] gosub(npc_default_retaliate_ap);
+[ai_applayer2,basilisk_1617] gosub(slayer_basilisk_attack_reach);
+[ai_opplayer2,basilisk_1617] gosub(slayer_basilisk_attack_close);
+[apnpc2,basilisk]
+if (~player_in_combat_check = false) {
+    return;
+}
+if (inv_total(worn, slayer_mirror_shield) = 0) {
+    npc_setmode(applayer2);
+}
+@player_combat_start_ap;
+[apnpc2,basilisk_1617]
+if (~player_in_combat_check = false) {
+    return;
+}
+if (inv_total(worn, slayer_mirror_shield) = 0) {
+    npc_setmode(applayer2);
+}
+@player_combat_start_ap;
 
-[proc,slayer_basilisk_attack]
+// Lost City (content/291 skill_slayer/scripts/npcs): without the protection the
+// attack reaches from a distance, with it the monster walks up and fights.
+[proc,slayer_basilisk_attack_reach]
+if (inv_total(worn, slayer_mirror_shield) > 0) {
+    npc_setmode(opplayer2);
+    return;
+}
+gosub(slayer_basilisk_attack);
+
+[proc,slayer_basilisk_attack_close]
 if (inv_total(worn, slayer_mirror_shield) > 0) {
     gosub(npc_default_attack);
     return;
 }
-if (~slayer_attack_ready = false) {
+npc_setmode(applayer2);
+
+// Lost City's gaze (spells_zap): its mesh is the 647 cache's model_3073, spotanim 75.
+[proc,slayer_basilisk_attack]
+if (~slayer_attack_checks = false) {
     return;
 }
-~slayer_quarter_combat_stats;
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+~player_projectile(npc_coord, coord, uid, slayer_cockatrice_zap, 16, 31, 0, 0, 16, 0, 2);
+sound_synth(basilisk_attack2, 1, 0);
+stat_drain(attack, 0, 60);
+stat_drain(strength, 0, 60);
+stat_drain(ranged, 0, 60);
+stat_drain(magic, 0, 60);
+stat_drain(defence, 0, 30);
+stat_drain(prayer, 0, 30);
+stat_drain(agility, 0, 30);
 ~playerhit_n_melee(true, add(90, randominc(20)), npc_param(attackrate));
 
-// Aberrant spectre without a nose peg: "hit for 160 every hit and stats
-// lowered drastically", through Protect from Magic.
-// https://runescape.wiki/w/Aberrant_spectre
+// Aberrant spectre: a ranged-reach Magic attack, Lost City's aberrant_attack
+// (content/291 skill_slayer/scripts/npcs/aberrant_specter.rs2). 2011 wiki,
+// "Aberrant spectre", mirror revid 517346: attacks with Magic, at most 119, and
+// without a nose peg "hit for 160 every hit and stats lowered drastically".
+// That this hit lands through Protect from Magic is Lost City's, not the wiki's.
+// https://wiki.runescape.tylertelis.com/index.php?oldid=517346
+[ai_queue1,slayer_abberant_spectre_1] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_abberant_spectre_1] gosub(slayer_spectre_attack);
 [ai_opplayer2,slayer_abberant_spectre_1] gosub(slayer_spectre_attack);
+[ai_queue1,slayer_abberant_spectre_2] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_abberant_spectre_2] gosub(slayer_spectre_attack);
 [ai_opplayer2,slayer_abberant_spectre_2] gosub(slayer_spectre_attack);
+[ai_queue1,slayer_abberant_spectre_3] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_abberant_spectre_3] gosub(slayer_spectre_attack);
 [ai_opplayer2,slayer_abberant_spectre_3] gosub(slayer_spectre_attack);
+[ai_queue1,slayer_abberant_spectre_4] gosub(npc_default_retaliate_ap);
+[ai_applayer2,slayer_abberant_spectre_4] gosub(slayer_spectre_attack);
 [ai_opplayer2,slayer_abberant_spectre_4] gosub(slayer_spectre_attack);
+[ai_queue1,smki_abberant_spectre_1] gosub(npc_default_retaliate_ap);
+[ai_applayer2,smki_abberant_spectre_1] gosub(slayer_spectre_attack);
+[ai_opplayer2,smki_abberant_spectre_1] gosub(slayer_spectre_attack);
+[ai_queue1,smki_abberant_spectre_2] gosub(npc_default_retaliate_ap);
+[ai_applayer2,smki_abberant_spectre_2] gosub(slayer_spectre_attack);
+[ai_opplayer2,smki_abberant_spectre_2] gosub(slayer_spectre_attack);
+[ai_queue1,smki_abberant_spectre_3] gosub(npc_default_retaliate_ap);
+[ai_applayer2,smki_abberant_spectre_3] gosub(slayer_spectre_attack);
+[ai_opplayer2,smki_abberant_spectre_3] gosub(slayer_spectre_attack);
+[ai_queue1,smki_abberant_spectre_4] gosub(npc_default_retaliate_ap);
+[ai_applayer2,smki_abberant_spectre_4] gosub(slayer_spectre_attack);
+[ai_opplayer2,smki_abberant_spectre_4] gosub(slayer_spectre_attack);
 
 [proc,slayer_spectre_attack]
-if (~slayer_has_nosepeg = true) {
-    gosub(npc_default_attack);
+if (%death = ^true) {
+    npc_setmode(null);
     return;
 }
-if (~slayer_attack_ready = false) {
+if (%npc_action_delay > map_clock) {
+    npc_setmode(applayer2);
     return;
 }
-~slayer_quarter_combat_stats;
-~slayer_lower(prayer, divide(stat_base(prayer), 4));
-~playerhit_n_melee(false, 160, npc_param(attackrate));
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+if_close;
+~npc_set_attack_vars;
+npc_anim(npc_param(attack_anim), 0);
+spotanim_npc(specter_goo_launch, 500, 0);
+sound_synth(spectre_attack, 1, 0);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+def_int $duration = ~player_projectile(npc_coord, coord, uid, specter_goo_travel, 61, 40, 32, 5, 14, 0, 10);
+def_int $damage = 0;
+if (~slayer_has_nosepeg = false) {
+    // Lands every time and no prayer stops it.
+    $damage = 160;
+    stat_drain(attack, 0, 80);
+    stat_drain(strength, 0, 80);
+    stat_drain(ranged, 0, 80);
+    stat_drain(magic, 0, 80);
+    stat_drain(defence, 0, 40);
+    stat_drain(prayer, 0, 40);
+    stat_drain(agility, 0, 40);
+} else if (~npc_player_hit_roll(^magic_style) = true & ~check_protect_prayer(^magic_style) = false) {
+    $damage = randominc(119);
+}
+queue(combat_damage_player, calc($duration / 30), ~combat_hit($damage, ^hitmark_magic, 119));
+spotanim_pl(specter_goo_impact, 320, $duration);
+sound_synth(goo_hit, 1, $duration);
+queue*(playerhit_n_retaliate, calc($duration / 30))(npc_uid);
 
 // Dust devil without a face mask: "constant 145's", prayer and summoning
 // drained and combat stats to 0. https://runescape.wiki/w/Dust_devil

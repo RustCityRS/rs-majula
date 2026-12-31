@@ -121,12 +121,10 @@ switch_loc (loc_type) {
 // Temp note: dur does not need updated
 loc_change($replacement, $respawn_ticks);
 
-// 289 costs Miscellania's approval for a theft there; the Throne of
-// Miscellania is not ported.
-// // miscellania stalls
-// if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
-//     if (%misc_approval > 4) { %misc_approval = sub(%misc_approval, 4); } else { %misc_approval = 0; }
-// }
+// 289: a theft there costs approval.
+if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
+    if (%misc_approval > 4) { %misc_approval = sub(%misc_approval, 4); } else { %misc_approval = 0; }
+}
 
 [label,activate_trapped_chest]
 p_arrivedelay;

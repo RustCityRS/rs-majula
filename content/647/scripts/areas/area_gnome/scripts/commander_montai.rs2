@@ -83,7 +83,7 @@ if(loc_find(0_39_50_30_4, treegnomecatapult) = true) {
     spotanim_map(catapultimpact, $dest_coord, 0, 0); // yes, this does appear far after the projectile lands
     huntall($dest_coord, 1, 0);
     if(huntnext = true) {
-        ~damage_self(random(4)); // https://x.com/JagexAsh/status/1538818765676236801
+        queue(damage_player, 0, random(4)); // https://x.com/JagexAsh/status/1538818765676236801
     }
     npc_huntall($dest_coord, 1, 0);
     while (npc_findnext = true) {

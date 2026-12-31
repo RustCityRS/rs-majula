@@ -252,6 +252,10 @@ fn strong(engine: &mut Engine, client: &mut HarnessClient) {
         client.client_cheat(&format!("setstat {stat} 99"));
         settle(engine, client, 2);
     }
+    // And the life points of level 99: both bosses attack as soon as they appear, and the Evil
+    // Spirit hits up to 280.
+    let player = engine.harness_player_mut(client.pid).unwrap();
+    life::set(player, 99 * life::SCALE);
 }
 
 /// Fights the npc, a hit from beaten, until the bits `mask` of the varp are `want`.
