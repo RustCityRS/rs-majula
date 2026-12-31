@@ -494,7 +494,7 @@ stat_advance(ranged, 46620);
 inv_add(inv, horror_casket, 1);
 %horrorquest = ^horror_complete;
 session_log(^log_adventure, "Quest complete: Horror from the Deep");
-~send_quest_complete(questlist:horror, horror_casket, 225, ^horror_questpoints, "You have survived the<br>Horror From The Deep!");
+~send_quest_complete(^questlist_horror, horror_casket, 225, ^horror_questpoints, "You have survived the<br>Horror From The Deep!");
 
 [opobj3,horror_casket]
 mes("It is too old and fragile to pick up.");
