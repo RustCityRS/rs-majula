@@ -3,6 +3,8 @@
 // 35 Herblore (2011 wiki, Throne of Miscellania, oldid=557853, requirements; its
 // body says 30 and adds Farming 10; 1% = 1.285 weeds there). Each patch is one of
 // cache 786's multilocs on its own two varbits, 0 to 2 weedy and 3 raked.
+// UNPROVEN: the Herblore level. The page's requirements say 35, its body says 30; no second
+// source was found, and 35 is Lost City 289's too.
 [oploc1,misc_herb_multiloc]
 if (~misc_can_rake(%misc_herb_multivar) = true) {
     %misc_herb_multivar = add(%misc_herb_multivar, 1);
