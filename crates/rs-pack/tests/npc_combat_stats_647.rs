@@ -238,8 +238,7 @@ fn what_a_monster_leaves_is_written() {
         .filter(|npc| {
             param(&npcs, npc, "death_drop").is_none()
                 && !scripts.contains(npc)
-                && value(&npcs, npc, "category")
-                    .is_none_or(|c| !scripts.contains(&format!("_{c}")))
+                && value(&npcs, npc, "category").is_none_or(|c| !scripts.contains(&format!("_{c}")))
         })
         .map(|npc| {
             let fault = format!("({}): leaves bones by default", what(&npcs, &npc));
