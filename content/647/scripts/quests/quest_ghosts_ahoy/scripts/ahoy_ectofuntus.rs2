@@ -147,7 +147,14 @@ inv_add(inv, bucket_empty, 1);
 mes("You put the bonemeal and the slime into the Ectofuntus.");
 return(^true);
 
-[opnpc1,ahoy_disciple] @ahoy_collect_tokens;
+// Talking needs the amulet, Collect does not (2011 wiki, Ghost disciple, revision 534027).
+[opnpc1,ahoy_disciple]
+if (~ahoy_speaks_ghost = false) {
+    ~chatnpc("<p,neutral>Wooo woooo wooooo woo");
+    return;
+}
+@ahoy_collect_tokens;
+
 [opnpc3,ahoy_disciple] @ahoy_collect_tokens;
 
 [label,ahoy_collect_tokens]

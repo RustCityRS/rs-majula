@@ -3,4 +3,4 @@
 [queue,wanted_complete]
 %wanted_main = ^wanted_complete;
 session_log(^log_adventure, "Quest complete: Wanted!");
-~send_quest_complete2(^questlist_wanted, wanted_solus_trophy, 250, ^wanted_questpoints, "You have completed Wanted!", "1 Quest Point");
+~send_quest_complete(^questlist_wanted, wanted_solus_trophy, 250, ^wanted_questpoints, "You have completed Wanted!");

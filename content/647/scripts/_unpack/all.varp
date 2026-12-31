@@ -1863,6 +1863,8 @@ transmit=yes
 // A server key on 392: cache 786 does not transmit it, no 647 content or varbit read it.
 // The name is ours: the OSRS and RS3 2026-06-02 gameval dumps both leave 392 as varplayer_392.
 scope=perm
+// An attack on the player notes the life points the fight starts with, without protected access.
+protect=no
 
 // 393
 [karam_dungeon_varbit]
@@ -7380,7 +7382,9 @@ transmit=yes
 transmit=yes
 
 // 1967
-[varplayer_1967]
+// Server only: 1 where some monsters do not attack first (npc/scripts/peaceful_places.rs2).
+[peaceful_place]
+scope=perm
 
 // 1968
 [varplayer_1968]
@@ -8125,6 +8129,8 @@ scope=perm
 // 2156
 [slug2_piece_sel]
 // The selected piece of the page puzzle, 1 to 3 (0 while it is shut).
+// Closing the puzzle clears it, without protected access.
+protect=no
 
 // 2157
 // Cache 786's varp 2157 has no fields and no script or varbit reads it: the date_minutes of

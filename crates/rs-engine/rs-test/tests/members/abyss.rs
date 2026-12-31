@@ -295,6 +295,7 @@ fn a_leech_pays_half_experience_in_the_abyss_and_leaves_ashes() {
         let pid = client.pid;
         engine.harness_player_mut(pid).unwrap().stats.levels[ATTACK] = 99;
         engine.harness_player_mut(pid).unwrap().stats.levels[2] = 99;
+        world::ready_to_fight(&mut client);
         let xp = engine.harness_player(pid).unwrap().stats.xp[ATTACK];
         let nid = beside(engine, &mut client, "abyssal_leech");
         let id = npc_type(engine, "abyssal_leech");
@@ -304,7 +305,8 @@ fn a_leech_pays_half_experience_in_the_abyss_and_leaves_ashes() {
                 .npcs
                 .iter()
                 .flatten()
-                .filter(|n| n.npc.uid.id() == id && n.npc.uid.nid() == nid)
+                // A dead leech keeps its slot until it is back: one kill is what counts here.
+                .filter(|n| n.npc.uid.id() == id && n.npc.uid.nid() == nid && n.npc.active)
                 .map(|n| (n.npc.pathing.coord.x(), n.npc.pathing.coord.z()))
                 .next()
         };

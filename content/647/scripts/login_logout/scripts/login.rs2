@@ -89,6 +89,11 @@ if (%tutorial3_postquest < 5) {
         %tutorial3_postquest = 5;
     }
 }
+// 289's login.rs2: a player who logged out in Thorvald's trial is put back outside (the Fremennik Trials).
+// The pit is on level 2 (the ladder lands on 2_41_157_47_50); INZONE only matches the corners' level.
+if(inzone(2_41_157_0_0, 2_41_157_63_63, coord) = true) {
+    p_telejump(0_41_57_42_46);
+}
 // 289's login.rs2: Monkey Madness's login (its monkey's timer, and a cutscene left part way).
 ~mm_login;
 // Lunar Diplomacy: the island of the Me fight.

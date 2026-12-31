@@ -136,6 +136,15 @@ if ($weapon = null | (map_members = ^false & oc_members($weapon) = true)
         case 2 : return(human_unarmedpunch, human_attack);
     }
 }
+// The metal 2h swords' Block style has a swing of its own.
+// https://www.youtube.com/watch?v=9D7_V1qg1Ag&t=419s (2011-09-05) shows the rune
+// 2h sword. STAND-IN for the other metal 2h swords. The dragon 2h sword and the
+// godswords are not filmed and keep their swing.
+if (oc_category($weapon) = weapon_2h_sword & oc_param($weapon, slashattack_anim) = human_dhsword_slash) {
+    if ($damagestyle = ^style_melee_defensive & $damagetype = ^slash_style) {
+        return(human_dhsword_block, oc_param($weapon, slash_sound));
+    }
+}
 // manually handle scythe defensive
 if (oc_category($weapon) = weapon_scythe) {
     if ($damagestyle = ^style_melee_defensive & $damagetype = ^slash_style) {

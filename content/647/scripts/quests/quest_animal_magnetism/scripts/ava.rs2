@@ -239,7 +239,7 @@ stat_advance(fletching, 10000);
 stat_advance(slayer, 10000);
 stat_advance(woodcutting, 25000);
 session_log(^log_adventure, "Quest complete: Animal Magnetism");
-~send_quest_complete2(^questlist_animal_magnetism, anma_50_reward, 200, ^anma_questpoints, "You have completed the<br>Animal Magnetism Quest!", "1 Quest Point|1,000 Crafting XP|1,000 Fletching XP|1,000 Slayer XP|2,500 Woodcutting XP|Ava's device|A blessed hatchet");
+~send_quest_complete2(^questlist_animal_magnetism, anma_50_reward, 200, ^anma_questpoints, "You have completed the<br>Animal Magnetism Quest!", "1,000 Crafting XP|1,000 Fletching XP|1,000 Slayer XP|2,500 Woodcutting XP|Ava's device|A blessed hatchet");
 
 // After the quest: a lost device is replaced, and the attractor becomes the accumulator for 75
 // steel arrows once the player has 50 Ranged (the 2011 wiki's Ava's attractor page).

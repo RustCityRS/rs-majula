@@ -571,6 +571,8 @@ fn the_golem_from_the_first_talk_to_the_reward() {
 
         let thieving = xp(engine, &client, THIEVING);
         let crafting = xp(engine, &client, CRAFTING);
+        // He walks about: hold him for the key and the program.
+        rs_test::world::hold(engine, npc(engine, "golem_golem").0);
         use_on_golem(engine, &mut client, "golem_golemkey");
         assert_eq!(get_bit(engine, &client, "golem_head_open"), 1);
         let t = use_on_golem(engine, &mut client, "golem_program");

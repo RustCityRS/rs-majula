@@ -682,7 +682,7 @@ inv_add(inv, mm_reinitialisation_hint, 1);
 [label,mm_bunker_teleport]
 anim(human_castteleport, 0);
 spotanim_pl(teleport_casting, 92, 0);
-sound_synth(teleport_all, 0, 0);
+sound_synth(teleport_all, 1, 0);
 ~fade_out;
 p_delay(3);
 p_teleport(0_37_54_25_10);
@@ -763,7 +763,7 @@ switch_int(random(5)) {
 
 npc_add(map_findsquare(coord, 0, 10, ^map_findsquare_lineofsight), $main_guard, 50);
 spotanim_map(smokepuff, npc_coord, 50, 0);
-sound_synth(smokepuff, 0, 0);
+sound_synth(smokepuff, 1, 0);
 %npc_aggressive_player = uid;
 npc_setmode(opplayer2);
 
@@ -772,7 +772,7 @@ def_int $count = 0;
 while(random(2) = 0 & $count < 3) {
     npc_add(map_findsquare($main_coord, 1, 1, ^map_findsquare_lineofsight), mm_monkey_guard, 50);
     spotanim_map(smokepuff, npc_coord, 50, 0);
-    sound_synth(smokepuff, 0, 0);
+    sound_synth(smokepuff, 1, 0);
     %npc_aggressive_player = uid;
     npc_setmode(opplayer2);
     $count = add($count,1);
@@ -1089,7 +1089,7 @@ if(inv_total(worn, mm_amulet_of_monkey_speak) > 0) {
 if(last_useitem = mm_enchanted_gold_bar) {
     // 289's human_furnace keeps its id, seq 899, unnamed in 647's pack.
     anim(seq_899, 0);
-    sound_synth(furnace, 0, 0);
+    sound_synth(furnace, 1, 0);
     p_delay(2);
     mes("It becomes hot and a bit gloopy, but not much else happens.");
     return;
@@ -1109,7 +1109,7 @@ if(last_useitem = mm_enchanted_gold_bar) {
     }
     // 289's human_furnace keeps its id, seq 899, unnamed in 647's pack.
     anim(seq_899, 0);
-    sound_synth(furnace, 0, 0);
+    sound_synth(furnace, 1, 0);
     inv_delslot(inv, $slot);
     p_delay(2);
     mes("You smith the enchanted gold into an amulet.");
@@ -1159,7 +1159,7 @@ if(inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
 } else {
     ~chatnpc_specific(nc_name(mm_kruk), mm_kruk, "<p,angry>Open the gates! A monkey wishes to pass!");
 }
-sound_synth(ravinegate_open, 0, 0);
+sound_synth(ravinegate_open, 1, 0);
 if(coordz(coord) > coordz(loc_coord)) {
     if(loc_find(0_42_43_33_14, mm_bamboo_largedoor_left) = true) {
         loc_del(5);

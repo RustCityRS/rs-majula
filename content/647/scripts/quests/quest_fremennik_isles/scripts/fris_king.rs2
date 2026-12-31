@@ -1,11 +1,10 @@
 // The Ice Troll King: the bridge to his chamber, the fight, the decapitation and the hand-in.
 // 2011 wiki oldid 557273 and "Ice Troll King" revid 537611; lines are the 2013 transcript's
 // (later than 2011, so any line may have changed after 2011-05).
-// STAND-IN: values no source gives: the tiles landed on, the King's and his body's tile, his combat stats other
-// than life points (cache defaults), his attack range, how he picks a style, and how long he
-// and his body stay, how far the special throws the player. Left out for want of a source:
-// the bridge cut scene, the throw's animation, the magic freeze, the teleport, projectiles and
-// cannon immunity.
+// STAND-IN: values no source gives: the tiles landed on, the King's and his body's tile, his combat levels
+// (all.npc, rule: rs-pack/tests/npc_combat_stats_647.rs), his attack range, how he picks a style, how long he
+// and his body stay, and how far the special throws the player. Left out for want of a source: the bridge cut
+// scene, the throw's animation, the magic freeze, the teleport, projectiles and cannon immunity.
 
 [oploc1,frisb_bridge_6_n]
 if (%fris_quest < ^fris_trolls_done) {
@@ -162,7 +161,6 @@ if (%fris_quest ! ^fris_trolls_done) {
     return;
 }
 %fris_quest = ^fris_king_slain;
-~update_questpoints;
 
 // No particular weapon is needed; a lost head can be taken again (wiki).
 [oploc1,fris_troll_king_dead_head]
