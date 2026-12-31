@@ -11,7 +11,7 @@
 mod npcs_placed;
 
 use npcs_placed::{Sections, placed, sections, words};
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::Path;
 
@@ -34,6 +34,406 @@ const UNCOVERED: &[(u32, &str)] = &[
 
 /// Tasks with a placed npc that no player can reach.
 const UNREACHABLE: &[(u32, &str)] = &[(33, "Werewolves: God Wars Dungeon has no entrance")];
+
+/// The names of every row of Slayer.wiki "Slayer assignment" (revision 553903, 2011-04-27), the
+/// monster and its alternatives, under the task id of `enum_1563`. The Ghosts row's "Revenants"
+/// is every `Revenant ...` that no other row names.
+const ROWS: &[(u32, &[&str])] = &[
+    (
+        1,
+        &[
+            "Monkey",
+            "Monkey guard",
+            "Monkey archer",
+            "Zombie monkey",
+            "Padulah",
+        ],
+    ),
+    (2, &["Goblin", "Goblin champion"]),
+    (
+        4,
+        &[
+            "Spider",
+            "Giant spider",
+            "Shadow spider",
+            "Jungle spider",
+            "Deadly red spider",
+            "Poison spider",
+            "Blessed spider",
+            "Kalrag",
+            "Crypt spider",
+        ],
+    ),
+    (
+        5,
+        &[
+            "Bird",
+            "Chicken",
+            "Mounted terrorbird gnome",
+            "Rooster",
+            "Tenacious toucan",
+            "Terrorbird",
+            "Vulture",
+            "Undead chicken",
+        ],
+    ),
+    (6, &["Cow"]),
+    (
+        7,
+        &[
+            "Scorpion",
+            "King scorpion",
+            "Poison scorpion",
+            "Pit scorpion",
+        ],
+    ),
+    (8, &["Bat", "Giant bat", "Warped bat"]),
+    (
+        9,
+        &[
+            "Wolf",
+            "Big wolf",
+            "Dire wolf",
+            "Fenris wolf",
+            "Jungle wolf",
+            "Desert wolf",
+            "Ice wolf",
+        ],
+    ),
+    (
+        10,
+        &[
+            "Zombie",
+            "Armoured zombie",
+            "Dried zombie",
+            "Summoned zombie",
+            "Undead one",
+        ],
+    ),
+    (11, &["Skeleton", "Skeleton champion"]),
+    (
+        12,
+        &[
+            "Ghost",
+            "Tortured soul",
+            "Ghostly warrior",
+            "Tormented wraith",
+        ],
+    ),
+    (13, &["Bear", "Black bear", "Grizzly bear"]),
+    (14, &["Hill giant", "Giant champion", "Cyclops"]),
+    (15, &["Ice giant"]),
+    (16, &["Fire giant"]),
+    (17, &["Moss giant"]),
+    (
+        18,
+        &[
+            "Mountain troll",
+            "Troll general",
+            "Ice troll",
+            "Ice troll grunt",
+            "Ice troll runt",
+            "Ice troll male",
+            "Ice troll female",
+            "River troll",
+            "Undead troll",
+        ],
+    ),
+    (19, &["Ice warrior"]),
+    (20, &["Ogre"]),
+    (
+        21,
+        &["Hobgoblin", "Hobgoblin champion", "Revenant hobgoblin"],
+    ),
+    (22, &["Dog", "Guard dog", "Wild dog", "Jackal"]),
+    (23, &["Ghoul", "Ghoul champion"]),
+    (24, &["Green dragon", "Brutal green dragon"]),
+    (25, &["Blue dragon", "Baby blue dragon"]),
+    (26, &["Red dragon", "Baby red dragon"]),
+    (
+        27,
+        &["Black dragon", "Baby black dragon", "King black dragon"],
+    ),
+    (
+        28,
+        &[
+            "Lesser demon",
+            "K'ril Tsutsaroth",
+            "Lesser demon champion",
+            "Zakl'n Gritch",
+            "Balfrug Kreeyath",
+            "Tstanon Karlak",
+        ],
+    ),
+    (29, &["Greater demon"]),
+    (30, &["Black demon"]),
+    (31, &["Hellhound"]),
+    (32, &["Shadow warrior"]),
+    (33, &["Werewolf", "Revenant werewolf"]),
+    (34, &["Vampire"]),
+    (
+        35,
+        &[
+            "Dagannoth",
+            "Dagannoth fledgeling",
+            "Dagannoth fledgling",
+            "Dagannoth spawn",
+            "Dagannoth Prime",
+            "Dagannoth Rex",
+            "Dagannoth Supreme",
+        ],
+    ),
+    (36, &["Turoth", "Mightiest turoth"]),
+    (37, &["Cave crawler"]),
+    (38, &["Banshee", "Mighty banshee"]),
+    (39, &["Crawling Hand", "Skeletal hand", "Zombie hand"]),
+    (40, &["Infernal Mage"]),
+    (41, &["Aberrant spectre"]),
+    (42, &["Abyssal demon"]),
+    (43, &["Basilisk"]),
+    (44, &["Cockatrice"]),
+    (45, &["Kurask", "Kurask overlord"]),
+    (46, &["Gargoyle"]),
+    (47, &["Pyrefiend", "Revenant pyrefiend"]),
+    (48, &["Bloodveld", "Mutated bloodveld"]),
+    (49, &["Dust devil"]),
+    (50, &["Jelly"]),
+    (51, &["Rockslug"]),
+    (52, &["Nechryael"]),
+    (
+        53,
+        &[
+            "Kalphite Queen",
+            "Kalphite worker",
+            "Kalphite soldier",
+            "Kalphite guardian",
+        ],
+    ),
+    (54, &["Earth warrior"]),
+    (55, &["Otherworldly being"]),
+    (56, &["Elf", "Elf warrior"]),
+    (
+        57,
+        &[
+            "Dwarf",
+            "Black guard",
+            "Chaos dwarf",
+            "Dwarf gang member",
+            "Dwarven gang member",
+            "Trade floor guard",
+        ],
+    ),
+    (58, &["Bronze dragon"]),
+    (59, &["Iron dragon"]),
+    (60, &["Steel dragon"]),
+    (61, &["Wall beast"]),
+    (62, &["Cave slime"]),
+    (63, &["Cave bug"]),
+    (
+        64,
+        &[
+            "Shade",
+            "Loar shade",
+            "Phryn shade",
+            "Riyl shade",
+            "Asyn shade",
+            "Fiyr shade",
+        ],
+    ),
+    (65, &["Crocodile"]),
+    (66, &["Dark beast"]),
+    (67, &["Mogre"]),
+    (68, &["Desert lizard"]),
+    (69, &["Fever spider"]),
+    (70, &["Harpie bug swarm"]),
+    (
+        71,
+        &[
+            "Sea snake",
+            "Sea snake hatchling",
+            "Sea snake young",
+            "Giant sea snake",
+        ],
+    ),
+    (72, &["Skeletal Wyvern"]),
+    (73, &["Killerwatt"]),
+    (74, &["Zygomite"]),
+    (75, &["Icefiend"]),
+    (76, &["Minotaur"]),
+    (77, &["Flesh crawler"]),
+    (78, &["Catablepon"]),
+    (79, &["Ankou"]),
+    (80, &["Cave horror"]),
+    (81, &["Jungle horror"]),
+    (82, &["Gorak"]),
+    (83, &["Suqah"]),
+    (84, &["Brine rat"]),
+    (
+        85,
+        &[
+            "Scabarite",
+            "Locust lancer",
+            "Locust ranger",
+            "Locust rider",
+            "Scabaras lancer",
+            "Scabaras mage",
+            "Scabaras ranger",
+            "Scarab mage",
+            "Small scarab",
+            "Scarab swarm",
+        ],
+    ),
+    (86, &["Terror dog"]),
+    (87, &["Molanisk"]),
+    (88, &["Waterfiend"]),
+    (89, &["Spiritual warrior"]),
+    (90, &["Spiritual ranger"]),
+    (91, &["Spiritual mage"]),
+    (92, &["Warped tortoise"]),
+    (93, &["Warped terrorbird"]),
+    (94, &["Mithril dragon"]),
+    (95, &["Aquanite"]),
+    (
+        101,
+        &["TzHaar-Ket", "TzHaar-Xil", "TzHaar-Mej", "TzHaar-Hur"],
+    ),
+    (
+        106,
+        &[
+            "Living rock creature",
+            "Living rock patriarch",
+            "Living rock protector",
+            "Living rock striker",
+        ],
+    ),
+    (108, &["Cyclops"]),
+];
+
+/// "Undead" (revision 559612, 2011-05-20), "The following monsters are undead". Revenants are
+/// every `Revenant ...`, shades every `... shade`.
+const UNDEAD: &[&str] = &[
+    "Aberrant spectre",
+    "Armoured zombie",
+    "Ankou",
+    "Banshee",
+    "Crawling Hand",
+    "Dried zombie",
+    "Ghost",
+    "Ghast",
+    "Mummy",
+    "Mighty banshee",
+    "Shade",
+    "Skeleton",
+    "Skeleton brute",
+    "Skeleton thug",
+    "Skeleton warlord",
+    "Summoned zombie",
+    "Skogre",
+    "Tortured soul",
+    "Undead chicken",
+    "Undead cow",
+    "Undead one",
+    "Undead troll",
+    "Zombie rat",
+    "Zombie",
+    "Zogre",
+];
+
+/// Npcs of a row's name that do not count, or give no experience. Only shrinks: an entry that
+/// is no longer missing fails the test too.
+const NOT_IN_TABLES: &[(&str, &[&str])] = &[];
+
+/// Npcs of an undead name that Crumble Undead does not work on. Only shrinks.
+const NOT_UNDEAD: &[(&str, &[&str])] = &[];
+
+/// Placed npcs with an Attack option, by lower-case display name.
+fn monsters<'a>(npcs: &'a Sections, placed: &HashSet<String>) -> Vec<(String, &'a str)> {
+    npcs.iter()
+        .filter(|(npc, keys)| {
+            placed.contains(*npc)
+                && keys
+                    .iter()
+                    .any(|(k, v)| k.starts_with("op") && v == "Attack")
+        })
+        .filter_map(|(npc, keys)| {
+            let (_, name) = keys.iter().rev().find(|(k, _)| k == "name")?;
+            Some((name.to_lowercase(), npc.as_str()))
+        })
+        .collect()
+}
+
+fn listed(list: &[(&str, &[&str])]) -> BTreeSet<String> {
+    list.iter()
+        .flat_map(|(_, npcs)| npcs.iter().map(|n| n.to_string()))
+        .collect()
+}
+
+#[test]
+fn every_monster_of_an_assignment_row_is_in_both_tables() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let scripts = content.join("scripts");
+    let enums = sections(&scripts, "enum");
+    let npcs = sections(&scripts, "npc");
+    let placed = placed(&content, &npcs);
+    let task: HashMap<&str, u32> = values(&enums, "slayer_npc_task")
+        .map(|(npc, task)| (npc, task.parse().unwrap()))
+        .collect();
+    let xp: HashSet<&str> = values(&enums, "slayer_npc_xp")
+        .map(|(npc, _)| npc)
+        .collect();
+    let given = given(&scripts);
+
+    let named: HashSet<String> = ROWS
+        .iter()
+        .flat_map(|(_, names)| names.iter().map(|n| n.to_lowercase()))
+        .collect();
+    let mut missing = BTreeSet::new();
+    for (name, npc) in monsters(&npcs, &placed) {
+        let rows: Vec<u32> = ROWS
+            .iter()
+            .filter(|(id, names)| {
+                names.iter().any(|n| n.eq_ignore_ascii_case(&name))
+                    || (*id == 12 && name.starts_with("revenant ") && !named.contains(&name))
+            })
+            .map(|(id, _)| *id)
+            .collect();
+        // A name no master gives a task for counts for nothing.
+        if rows.iter().any(|id| given.contains(id))
+            && !(task.get(npc).is_some_and(|t| rows.contains(t)) && xp.contains(npc))
+        {
+            missing.insert(npc.to_string());
+        }
+    }
+    let listed = listed(NOT_IN_TABLES);
+    let unlisted: Vec<&String> = missing.difference(&listed).collect();
+    assert!(unlisted.is_empty(), "not in the tables: {unlisted:?}");
+    let stale: Vec<&String> = listed.difference(&missing).collect();
+    assert!(stale.is_empty(), "take off NOT_IN_TABLES: {stale:?}");
+}
+
+#[test]
+fn every_undead_monster_can_be_crumbled() {
+    let content = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647");
+    let npcs = sections(&content.join("scripts"), "npc");
+    let placed = placed(&content, &npcs);
+    let mut missing = BTreeSet::new();
+    for (name, npc) in monsters(&npcs, &placed) {
+        let undead = UNDEAD.iter().any(|n| n.eq_ignore_ascii_case(&name))
+            || name.starts_with("revenant ")
+            || name.ends_with(" shade");
+        let marked = npcs[npc]
+            .iter()
+            .any(|(k, v)| k == "param" && v == "undead,^true");
+        if undead && !marked {
+            missing.insert(npc.to_string());
+        }
+    }
+    let listed = listed(NOT_UNDEAD);
+    let unlisted: Vec<&String> = missing.difference(&listed).collect();
+    assert!(unlisted.is_empty(), "no param=undead: {unlisted:?}");
+    let stale: Vec<&String> = listed.difference(&missing).collect();
+    assert!(stale.is_empty(), "take off NOT_UNDEAD: {stale:?}");
+}
 
 fn values<'a>(configs: &'a Sections, name: &str) -> impl Iterator<Item = (&'a str, &'a str)> {
     configs[name]
