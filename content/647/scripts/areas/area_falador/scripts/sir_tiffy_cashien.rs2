@@ -1,0 +1,108 @@
+// Sir Tiffy Cashien in Falador park, for Recruitment Drive: lines from the 2011 wiki's
+// transcripts. Chat expressions are stand-ins (none recorded). rd_room1_initiated marks that the
+// player has been to the grounds, for his "Back for another go" (which variable the game used is
+// not known).
+// His one [opnpc1] is in quests/quest_wanted/scripts/wanted_tiffy.rs2, which jumps here while
+// %rd_main = ^rd_started.
+[label,rd_tiffy_start]
+if (%rd_room1_initiated = ^true) {
+    ~chatnpc("<p,happy>Ah, what ho! Back for another go at the old testing, what?");
+    def_int $again = ~p_choice2("Yes, let's go!", 1, "No, I've changed my mind.", 2);
+    if ($again = 1) {
+        @rd_tiffy_go;
+    }
+    @rd_tiffy_decline;
+}
+~chatplayer("<p,neutral>Sir Amik Varze sent me to meet you here for some sort of testing...");
+~chatnpc("<p,happy>Ah, <displayname>! Amik told me all about you, dontchaknow! Said you were a spiffing candidate... absolutely first class.");
+~chatplayer("<p,quiz>He said that, did he?");
+~chatnpc("<p,neutral>Well, not in those exact words, but you get my point, what?");
+if (gender = ^gender_female) {
+    ~chatnpc("<p,happy>A top-notch filly like yourself is just the right sort we've been looking for for our organisation.");
+} else {
+    ~chatnpc("<p,happy>A top-notch fellow like yourself is just the right sort we've been looking for for our organisation.");
+}
+~chatnpc("<p,quiz>So, are you ready to begin testing?");
+@rd_tiffy_menu;
+
+[label,rd_tiffy_menu]
+def_int $option = ~p_choice4("Testing...?", 1, "Organisation?", 2, "Yes, let's go!", 3, "No, I've changed my mind.", 4);
+if ($option = 1) {
+    @rd_tiffy_testing;
+}
+if ($option = 2) {
+    @rd_tiffy_organisation;
+}
+if ($option = 3) {
+    @rd_tiffy_go;
+}
+@rd_tiffy_decline;
+
+[label,rd_tiffy_testing]
+~chatplayer("<p,quiz>Testing? What exactly do you mean by testing?");
+~chatnpc("<p,neutral>Jolly bad show! Varze was supposed to have informed you about all this before sending you here!");
+~chatnpc("<p,neutral>Well, not your fault I suppose, what? Anywho, our organisation is looking for a certain specific type of person to join.");
+~chatplayer("<p,quiz>So... You want me to go kill some monster or something for you?");
+~chatnpc("<p,neutral>Not at all, old bean. There's plenty of warriors around should we require dumb muscle.");
+~chatnpc("<p,neutral>That's really not the kind of thing our organisation is after, what?");
+~chatplayer("<p,quiz>So you want me to go and fetch you some kind of common item, and then take it for delivery somewhere on the other side of the country?");
+~chatplayer("<p,angry>Because I really hate doing that!");
+~chatnpc("<p,happy>Haw, haw, haw! What a dull thing to ask of someone, what?");
+~chatnpc("<p,neutral>I know what you mean, though. I did my fair share of running errands when I was a young adventurer, myself!");
+~chatplayer("<p,quiz>So what exactly will this test consist of?");
+~chatnpc("<p,neutral>Can't let just any old riff-raff in, what? The mindless thugs and bully boys are best left in the White Knights or the city guard. We look for the top-shelf brains to join us.");
+~chatplayer("<p,quiz>So you want to test my brains? Will it hurt?");
+~chatnpc("<p,happy>Haw, haw, haw! That's a good one!");
+~chatnpc("<p,neutral>Not in the slightest... Well, maybe a bit, but we all have to make sacrifices occasionally, what?");
+~chatplayer("<p,quiz>What do you want me to do then?");
+~chatnpc("<p,neutral>It's a test of wits, what? I'll take you to our secret training grounds, and you will have to pass through a series of five separate intelligence tests to prove you're our sort of adventurer.");
+~chatnpc("<p,neutral>Standard puzzle room rules will apply.");
+~chatplayer("<p,quiz>Erm... What are 'standard puzzle room rules' exactly?");
+~chatnpc("<p,neutral>Never done this sort of thing before, what?");
+~chatnpc("<p,neutral>The simple rules are: No items or equipment to be brought with you. Each room is a self-contained puzzle. You may quit at any time.");
+~chatnpc("<p,neutral>Of course, if you quit a room, then all your progress up to that point will be cleared, and you'll have to start again from scratch.");
+~chatnpc("<p,neutral>Our organisation manages to filter all the top-notch adventurers this way. So, are you ready to go?");
+@rd_tiffy_menu;
+
+[label,rd_tiffy_organisation]
+~chatplayer("<p,quiz>This organisation you keep mentioning... Perhaps you could tell me a little about it?");
+~chatnpc("<p,neutral>Oh, that Amik! Jolly bad form. Did he not tell you anything that he was supposed to?");
+~chatplayer("<p,neutral>No. He didn't really tell me anything except to come here and meet you.");
+~chatnpc("<p,neutral>Well, now, old sport, let me give you the heads up and the low down, what?");
+~chatnpc("<p,neutral>I represent the Temple Knights. We are the premier order of Knights in Asgarnia, if not the world. Saradomin himself personally founded our order centuries ago, and we answer only to him.");
+~chatnpc("<p,neutral>Only the very best of the best are permitted to join, and the powers we command are formidable indeed.");
+~chatnpc("<p,neutral>You might say that we are the front line of defence for the entire kingdom!");
+~chatplayer("<p,quiz>So what's the difference between you and the White Knights?");
+~chatnpc("<p,neutral>Well, in simple terms, we're better! Any fool with a sword can manage to get into the White Knights, which is mostly the reason they are so very, very incompetent, what?");
+~chatnpc("<p,neutral>The Temple Knights, on the other hand, have to be smarter, stronger and better than all others. We are the elite. No man controls us, for our orders come directly from Saradomin himself!");
+~chatnpc("<p,neutral>According to Sir Vey Lance, our head of operations, that is. He claims that everything he tells us to do is done with Saradomin's implicit permission.");
+~chatnpc("<p,neutral>It's not every job where you have more authority than the king, though, is it?");
+~chatplayer("<p,quiz>Wait... You can order the King around?");
+~chatnpc("<p,neutral>Well, not me personally, I'm only in the recruitment side of things, dontchaknow, but the higher ranking members of the organisation have almost absolute power over this kingdom. Plus a few others, so I hear...");
+~chatnpc("<p,neutral>Anyway, this is why we keep our organisation shrouded in secrecy, and why we demand such rigorous testing for all potential recruits. Speaking of which, are you ready to begin your testing?");
+@rd_tiffy_menu;
+
+[label,rd_tiffy_decline]
+~chatplayer("<p,neutral>Well, I don't know... This doesn't really sound like my kind of thing. To be honest, I'd rather go kill stuff for loot than use my mind to work things out.");
+~chatnpc("<p,neutral>Well, it takes all sorts to make the world spin, what? Maybe you'll find a nice job with the city guard sometime.");
+~chatnpc("<p,sad>Sad, though... your intelligence file seemed quite promising. Should you change your mind, you come back and let me know, what?");
+
+[label,rd_tiffy_go]
+~chatplayer("<p,happy>Yeah, this sounds right up my street. Let's go!");
+// The rules: no items or equipment, and no familiar. No line of his for refusing is recorded.
+if (inv_freespace(inv) < inv_size(inv) | inv_freespace(worn) < inv_size(worn) | ~lore_has_familiar = true) {
+    return;
+}
+~chatnpc("<p,happy>Jolly good show! Now, the training grounds location is a secret, so...");
+~fade_out;
+p_delay(1);
+~chatnpc("<p,happy>Here we go! Mind your head!");
+~chatnpc("<p,happy>Oops, ignore the smell! Nearly there!");
+%rd_room1_initiated = ^true;
+~rd_reset_run;
+~rd_roll_order;
+~rd_room_enter(~rd_room_at(0));
+~fade_in;
+p_delay(1);
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,happy>And... Here we are! Best of luck!");
+~rd_room_intro(~rd_room_at(0));

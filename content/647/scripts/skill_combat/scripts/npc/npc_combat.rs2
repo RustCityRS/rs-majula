@@ -120,6 +120,10 @@ return(2);
 if (~soulbane_anger_npc = true) {
     return(~soulbane_anger_can_hit);
 }
+// Recruitment Drive: Sir Leye fights only the player he came for.
+if (npc_type = rd_combat_npc_room_3 & %npc_aggressive_player ! uid) {
+    return (false);
+}
 // Brine rats need 47 Slayer (2011 wiki, Brine rat). No source for a refusal message.
 if (npc_type = olaf2_brine_rats & stat(slayer) < 47) {
     return (false);

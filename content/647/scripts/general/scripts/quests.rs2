@@ -339,6 +339,9 @@ if (%glo3_main = ^glo3_complete) {
 if (%mm_main >= ^mm_complete) {
     $questpoints = add($questpoints, ^mm_questpoints); 
 }
+if (%rd_main = ^rd_complete) {
+    $questpoints = add($questpoints, ^rd_questpoints);
+}
 if (%eyeglo_quest = ^eyeglo_complete) {
     $questpoints = add($questpoints, ^eyeglo_questpoints);
 }

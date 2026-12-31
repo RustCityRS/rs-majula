@@ -1,0 +1,84 @@
+// Recruitment Drive's end and what it opens. Lines: the wiki's "Recruitment Drive" transcript
+// ("Initiation"). Rewards: the 2011 wiki quest page: 1 quest point, 1,000 Prayer, Herblore and
+// Agility experience (the later transcript gives XP lamps; not used), an initiate sallet, and for
+// a player who was male at the start 3,000 coins and a makeover voucher.
+
+[label,rd_complete_run]
+// STAND-IN: the Examiner's chat head (which npc "Examiner" is, is not recorded).
+~chatnpc_specific("Examiner", rd_observer_room_1, "<p,happy>Excellent work! You have passed all five of the required tests! Please accept my congratulations!");
+~fade_out;
+p_delay(1);
+~rd_reset_run;
+p_telejump(^rd_park);
+~fade_in;
+p_delay(1);
+// Runs once the line below is closed, or at once if it is walked away from.
+queue(rd_quest_complete, 0, 0);
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,happy>Oh, jolly well done! Your performance will need to be evaluated by Sir Vey personally, but I don't think it's going too far ahead of myself to welcome you to the team!");
+
+[queue,rd_quest_complete]
+if (%rd_main ! ^rd_started) {
+    return;
+}
+session_log(^log_adventure, "Quest complete: Recruitment Drive");
+%rd_main = ^rd_complete;
+// The death screen offers Falador Castle once this is set (deathkeep_select_update).
+%falador_spawn = 1;
+stat_advance(prayer, 10000);
+stat_advance(herblore, 10000);
+stat_advance(agility, 10000);
+inv_add(inv, basic_tk_helm, 1);
+if (%rd_male_at_start = ^true) {
+    inv_add(inv, coins, 3000);
+    inv_add(inv, rd_makeover_ticket, 1);
+}
+// STAND-IN: the scroll's sentence and reward lines (no 2011 scroll's text was read).
+~send_quest_complete2(^questlist_rd, basic_tk_helm, 250, ^rd_questpoints, "You have completed Recruitment Drive!", "1,000 Prayer XP|1,000 Herblore XP|1,000 Agility XP|An Initiate sallet|Access to Initiate armour");
+
+// Sir Tiffy once the quest is done (quests/quest_wanted/scripts/wanted_tiffy.rs2 jumps here).
+// Greetings and options: the wiki's "Sir Tiffy Cashien" transcript.
+[label,rd_tiffy_after]
+if (%slug2_main >= ^slug2_complete) {
+    ~chatnpc("<p,happy>Good day, Proselyte. Is there anything I can do for you?");
+} else if (%wanted_main = ^wanted_complete) {
+    ~chatnpc("<p,happy>Jolly good show on getting into the White Knights, what? Now, how can I help you, young <text_gender("fellow", "mistress")>?");
+} else {
+    ~chatnpc("<p,happy>What ho, <text_gender("sirrah", "milady")>. Jolly good show on the old training grounds thingy, what?");
+}
+@rd_tiffy_after_menu;
+
+[label,rd_tiffy_after_menu]
+def_int $option = ~p_choice4("Do you have any jobs for me yet?", 1, "Can you explain the Gaze of Saradomin to me?", 2, "Can I buy some armour?", 3, "Goodbye.", 4);
+if ($option = 1) {
+    @tiffy_jobs;
+}
+if ($option = 2) {
+    ~chatplayer("<p,quiz>I don't really understand this 'Gaze of Saradomin' thing... Do you think you could explain what it does for me?");
+    ~chatnpc("<p,neutral>Certainly, <text_gender("sirrah", "milady")>! As you know, we Temple Knights are personally favoured by Saradomin himself. And when I say personally favoured, I don't mean that some time in the future he's going to buy us all a drink!");
+    ~chatnpc("<p,neutral>He watches over us, and, when we die, we're offered the chance to respawn in Falador Castle, ready to get on with our adventures.");
+    ~chatnpc("<p,neutral>Now, this doesn't happen if we die in especially evil places like the Wilderness, but it can be a big help if you're out slaying dragons or whatever. Our equipment isn't protected any more than usual, but it's a small price to pay to be hale and hearty again, what?");
+    ~chatplayer("<p,happy>Thank you.");
+    ~chatnpc("<p,quiz>Was there something else you wanted to ask good old Tiffy, <text_gender("sirrah", "milady")>?");
+    @rd_tiffy_after_menu;
+}
+if ($option = 3) {
+    ~chatplayer("<p,quiz>Can I buy some armour?");
+    ~chatnpc("<p,happy>Of course, dear <text_gender("boy", "gal")>. I can sell you up to Initiate level items only, I'm afraid.");
+    // STAND-IN: the shop's buy rate and price step (none recorded); it sells at the items' value.
+    ~openshop(templeknight_armoury1, 600, 1000, 20, "Initiate Temple Knight Armoury");
+    return;
+}
+~chatplayer("<p,neutral>Well, see you around, Tiffy.");
+~chatnpc("<p,happy>Ta-ta for now, old bean!");
+
+// Initiate harness m: the sallet, hauberk and cuisse in one (2011 wiki, Initiate armour).
+[opheld1,basic_tk_pack_yellow]
+if (inv_freespace(inv) < 2) {
+    // STAND-IN: the line for a full backpack.
+    mes("You don't have enough inventory space to do that.");
+    return;
+}
+inv_del(inv, basic_tk_pack_yellow, 1);
+inv_add(inv, basic_tk_helm, 1);
+inv_add(inv, basic_tk_body, 1);
+inv_add(inv, basic_tk_legs, 1);

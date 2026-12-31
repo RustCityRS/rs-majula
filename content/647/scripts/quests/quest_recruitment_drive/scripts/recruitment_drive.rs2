@@ -1,0 +1,227 @@
+// Recruitment Drive: the training grounds (2011 wiki, Recruitment Drive: seven rooms, five drawn
+// in a random order, a portal at each end of a room, a failed or quit run starts over). Lines from
+// the wiki's transcripts. The rooms' own puzzles hook into ~rd_room_enter and ~rd_reset_run.
+//
+// The five rooms drawn are kept in rd_templock_2 (rd_rooms_tempvar, gone at logout, as the run
+// is), three bits a room. Which variable the game kept them in is not known.
+[proc,rd_roll_order]
+def_int $used = 0;
+def_int $order = 0;
+def_int $i = 0;
+while ($i < 5) {
+    def_int $room = add(random(7), 1);
+    if (testbit($used, $room) = ^false) {
+        $used = setbit($used, $room);
+        $order = setbit_range_toint($order, $room, multiply($i, 3), add(multiply($i, 3), 2));
+        $i = add($i, 1);
+    }
+}
+%rd_templock_2 = $order;
+
+[proc,rd_room_at](int $place)(int)
+return(getbit_range(%rd_templock_2, multiply($place, 3), add(multiply($place, 3), 2)));
+
+[proc,rd_room_passed](int $room)(boolean)
+switch_int ($room) {
+    case 1 : if (%rd_room1_complete = ^true) { return(true); }
+    case 2 : if (%rd_room2_complete = ^true) { return(true); }
+    case 3 : if (%rd_room3_complete = ^true) { return(true); }
+    case 4 : if (%rd_room4_complete = ^true) { return(true); }
+    case 5 : if (%rd_room5_complete = ^true) { return(true); }
+    case 6 : if (%rd_room6_complete = ^true) { return(true); }
+    case 7 : if (%rd_room7_complete = ^true) { return(true); }
+}
+return(false);
+
+[proc,rd_room_arrival](int $room)(coord)
+switch_int ($room) {
+    case 1 : return(^rd_arrive_room1);
+    case 2 : return(^rd_arrive_room2);
+    case 3 : return(^rd_arrive_room3);
+    case 4 : return(^rd_arrive_room4);
+    case 5 : return(^rd_arrive_room5);
+    case 6 : return(^rd_arrive_room6);
+    case 7 : return(^rd_arrive_room7);
+}
+return(^rd_park);
+
+// The hook for a room's set-up: add the room's case before the player lands in it.
+[proc,rd_room_enter](int $room)
+~rd_wits_setup($room);
+if ($room = 3) {
+    ~prayer_deactivate_all;
+}
+p_telejump(~rd_room_arrival($room));
+
+// Ends a run: the rooms' marks, their variables and every puzzle item go. Each room's own reset
+// is added here. The makeover voucher (rd_makeover_ticket) is a reward and stays.
+[proc,rd_reset_run]
+%rd_room1_complete = ^false;
+%rd_room2_complete = ^false;
+%rd_room3_complete = ^false;
+%rd_room4_complete = ^false;
+%rd_room5_complete = ^false;
+%rd_room6_complete = ^false;
+%rd_room7_complete = ^false;
+~rd_wits_reset;
+%rd_templock_2 = 0;
+%rd_got_vinegar = false;
+%rd_got_water = false;
+%rd_got_copsulph = false;
+%rd_got_gypsum = false;
+%rd_got_salt = false;
+%rd_got_n2o = false;
+%rd_got_tin = false;
+%rd_got_copore = false;
+%rd_spare_water = 0;
+%rd_room6_stone_door = 0;
+%rd_react_on_spade = false;
+%rd_room6_hint1 = false;
+~rd_take_item(vial_empty);
+~rd_take_item(ashes);
+~rd_take_item(rd_cupric_sulphate);
+~rd_take_item(rd_acetic_acid);
+~rd_take_item(rd_gypsum);
+~rd_take_item(rd_sodium_chloride);
+~rd_take_item(rd_nitorus_oxide);
+~rd_take_item(rd_dihydrogen_monoxide);
+~rd_take_item(rd_tin_ore_powder);
+~rd_take_item(rd_copper_ore_powder);
+~rd_take_item(rd_puzzleroom_key);
+~rd_take_item(rd_metal_spade);
+~rd_take_item(rd_metal_spade_no_handle);
+~rd_take_item(rd_chem_book);
+~rd_take_item(rd_cupric_sulphate2);
+~rd_take_item(rd_plaster_vial);
+~rd_take_item(rd_spoilt_potion);
+~rd_take_item(rd_tin);
+~rd_take_item(rd_tinfull);
+~rd_take_item(rd_keymould);
+~rd_take_item(rd_full_keymould_tin);
+~rd_take_item(rd_full_keymould_copper);
+~rd_take_item(rd_full_keymould_unheated);
+~rd_take_item(rd_full_keymould_complete);
+~rd_take_item(rd_tin_of_crap);
+~rd_take_item(rd_tin_of_crap_empty);
+~rd_take_item(rd_chisel);
+~rd_take_item(rd_wire);
+~rd_take_item(rd_shears);
+~rd_take_item(rd_magnet);
+~rd_take_item(rd_knife);
+~rd_take_item(rd_sack);
+~rd_take_item(rd_fox);
+~rd_take_item(rd_chicken);
+~rd_take_item(rd_hourglass);
+
+[proc,rd_take_item](obj $item)
+def_int $held = inv_total(inv, $item);
+if ($held > 0) {
+    inv_del(inv, $item, $held);
+}
+def_int $on = inv_total(worn, $item);
+if ($on > 0) {
+    inv_del(worn, $item, $on);
+    buildappearance(worn);
+}
+
+// A run does not outlive a logout (rd_rooms_tempvar): back to the park.
+[proc,rd_login]
+if (~rd_in_grounds(coord) = true) {
+    ~rd_reset_run;
+    p_telejump(^rd_park);
+}
+
+[proc,rd_in_grounds](coord $coord)(boolean)
+if (divide(coordx($coord), 64) = 38 & divide(coordz($coord), 64) = 77) {
+    return(true);
+}
+return(false);
+
+// Death, a teleport and the portals all leave the square.
+[mapzoneexit,0_38_77]
+~rd_reset_run;
+
+// STAND-IN: whether the two portals and doors animate or delay is not recorded.
+[label,rd_quit_portal]
+def_int $quit = ~p_choice2_header("YES", 1, "NO", 0, "Quit the training grounds?");
+if_close;
+if ($quit = 0) {
+    return;
+}
+~fade_out;
+p_delay(1);
+~rd_reset_run;
+p_telejump(^rd_park);
+~fade_in;
+p_delay(1);
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Oh, jolly bad luck, what? Not quite the brainbox you thought you were, eh?");
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Well, never mind! You have an open invitation to join our organisation, so when you're feeling a little smarter, come back and talk to me again.");
+
+// A room is failed: its own npc (the one being talked to) sends the player back.
+[label,rd_room_failed]
+~chatnpc("<p,sad>No... I am very sorry. Apparently you are not up to the challenge. I will return you where you came from, better luck in the future.");
+@rd_failed_out;
+
+// Every failed room ends at Sir Tiffy (the transcript's "tiffy-exit").
+[label,rd_failed_out]
+~fade_out;
+p_delay(1);
+~rd_reset_run;
+p_telejump(^rd_park);
+~fade_in;
+p_delay(1);
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Oh, jolly bad luck, what? Not quite the brainbox you thought you were, eh?");
+~chatnpc_specific("Sir Tiffy Cashien", rd_teleporter_guy, "<p,neutral>Well, never mind! You have an open invitation to join our organisation, so when you're feeling a little smarter, come back and talk to me again.");
+
+// The exit portal of a passed room: the next of the five, and after the fifth the park.
+[label,rd_exit_portal](int $room)
+if (~rd_room_passed($room) = false) {
+    return;
+}
+def_int $place = 0;
+while ($place < 4) {
+    if (~rd_room_at($place) = $room) {
+        ~rd_room_enter(~rd_room_at(add($place, 1)));
+        ~rd_room_intro(~rd_room_at(add($place, 1)));
+        return;
+    }
+    $place = add($place, 1);
+}
+@rd_complete_run;
+
+// The exit door stays shut until its room is passed (no line for it is recorded).
+[label,rd_exit_door](int $room)
+if (~rd_room_passed($room) = false) {
+    return;
+}
+~open_and_close_door(loc_type, ~check_axis(coord, loc_coord, loc_angle), false);
+
+[oploc1,rd_portal_room1_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room2_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room3_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room4_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room5_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room6_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room7_entrance] @rd_quit_portal;
+[oploc1,rd_portal_room1_exit] @rd_exit_portal(1);
+[oploc1,rd_portal_room2_exit] @rd_exit_portal(2);
+[oploc1,rd_portal_room3_exit] @rd_exit_portal(3);
+[oploc1,rd_portal_room4_exit] @rd_exit_portal(4);
+[oploc1,rd_portal_room5_exit] @rd_exit_portal(5);
+[oploc1,rd_portal_room6_exit] @rd_exit_portal(6);
+[oploc1,rd_portal_room7_exit] @rd_exit_portal(7);
+[oploc1,rd_room1_exitdoor] @rd_exit_door(1);
+[oploc1,rd_room2_exitdoor] @rd_exit_door(2);
+[oploc1,rd_room3_exitdoor] @rd_exit_door(3);
+[oploc1,rd_room4_exitdoor] @rd_exit_door(4);
+[oploc1,rd_room5_exitdoor] @rd_combolock_door;
+[oploc1,rd_room6_exitdoor]
+if (%rd_room6_complete = false) {
+    if (inv_total(inv, rd_puzzleroom_key) = 0) {
+        return;
+    }
+    mes("You use the duplicate key you made to unlock the door.");
+    %rd_room6_complete = ^true;
+}
+~open_and_close_door(loc_type, ~check_axis(coord, loc_coord, loc_angle), false);
+[oploc1,rd_room7_exitdoor] @rd_exit_door(7);

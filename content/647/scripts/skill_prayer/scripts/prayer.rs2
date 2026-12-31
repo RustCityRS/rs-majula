@@ -54,6 +54,10 @@ if (db_getfield($data, prayers:members, 0) = ^true & map_members = ^false) {
     mes(^mes_members_prayer);
     return(false);
 }
+// Recruitment Drive: no prayers against Sir Leye (no message recorded).
+if (~rd_in_leye_room = true) {
+    return(false);
+}
 if (~duel_arena_prayer_check = false) {
     return(false);
 }

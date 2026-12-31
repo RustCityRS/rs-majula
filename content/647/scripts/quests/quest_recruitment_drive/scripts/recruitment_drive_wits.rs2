@@ -1,0 +1,326 @@
+// Recruitment Drive's rooms of observation (Lady Table, room 2), patience (Sir Tinley, room 4),
+// verbal riddles (Sir Ren Itchood, room 5) and wits (Ms Hynn Terprett, room 7). Lines from the
+// 2011 wiki's transcript. rd_templock_1 holds the drawn answer of whichever of these rooms the
+// player is in; only one is in use at a time.
+
+[proc,rd_wits_setup](int $room)
+~rd_wits_reset;
+switch_int ($room) {
+    case 2 :
+        %rd_templock_1 = add(random(12), 1);
+        %rd_room_order = %rd_templock_1;
+    case 5 : %rd_templock_1 = add(random(6), 1);
+    case 7 : %rd_templock_1 = add(random(5), 1);
+}
+
+[proc,rd_wits_reset]
+%rd_templock_1 = 0;
+%rd_room_order = 0;
+~rd_lock_clear;
+cleartimer(rd_table_memorise);
+cleartimer(rd_patience);
+
+// What a room's npc says as the player arrives. STAND-IN: that these are said unprompted on
+// arrival is read from the lines themselves.
+[proc,rd_room_intro](int $room)
+switch_int ($room) {
+    case 1 : ~rd_spishyus_intro;
+    case 3 : ~rd_kuam_intro;
+    case 2 : ~rd_table_intro;
+    case 6 : ~rd_cheevers_intro;
+    case 4 : ~chatnpc_specific("Sir Tinley", rd_observer_room_4, "<p,neutral>Ah, <displayname>, you have arrived. Speak to me to begin your task.");
+}
+
+// -- Lady Table: one statue is taken away, then brought back among the others. --
+
+// STAND-IN: ten seconds as 17 ticks, counted from her last line; the dimming of the lights is a
+// plain fade.
+[proc,rd_table_intro]
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>Welcome, <displayname>. This room will test your observation skills.");
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>Study the statues closely. There is one missing statue in this room.");
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>We will also mix the order up a little to make things interesting for you!");
+if (gettimer(rd_table_memorise) < 1) {
+    settimer(rd_table_memorise, 17);
+}
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>You have 10 seconds to memorise the statues... starting NOW!");
+
+[timer,rd_table_memorise]
+cleartimer(rd_table_memorise);
+~fade_out;
+p_delay(1);
+%rd_room_order = 0;
+~fade_in;
+p_delay(1);
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>We will now dim the lights and bring the missing statue back in.");
+~chatnpc_specific("Lady Table", lady_table, "<p,neutral>Please touch the statue you think has been added.");
+
+// Talking to her during the count draws the statues afresh; the ten seconds run on.
+[opnpc1,lady_table]
+if (%rd_room2_complete = ^true) {
+    return;
+}
+if (%rd_room_order > 0) {
+    %rd_templock_1 = add(random(12), 1);
+    %rd_room_order = %rd_templock_1;
+    ~rd_table_intro;
+    return;
+}
+~chatplayer("<p,quiz>What am I supposed to be doing again?");
+~chatnpc("<p,neutral>Touch the statue that was brought in after you entered.");
+~chatnpc("<p,neutral>If you touch the wrong one, you will fail this task, and will be escorted back to Falador.");
+
+// rd_room_order (1 to 12) hides one statue: the loc with no child at that value.
+[label,rd_statue](int $value)
+if (%rd_room2_complete = ^true) {
+    return;
+}
+if (%rd_room_order > 0) {
+    mes("Wait until all statues have been placed before selecting one.");
+    return;
+}
+if (%rd_templock_1 = 0) {
+    return;
+}
+if (%rd_templock_1 = $value) {
+    %rd_room2_complete = ^true;
+    ~chatnpc_specific("Lady Table", lady_table, "<p,happy>Excellent work, <displayname>. Please step through the portal to meet your next challenge.");
+    return;
+}
+~chatnpc_specific("Lady Table", lady_table, "<p,sad>No... I am very sorry. Apparently you are not up to the challenge. I will return you where you came from, better luck in the future.");
+@rd_failed_out;
+
+[oploc1,rd_statue_multi_1] @rd_statue(6);
+[oploc1,rd_statue_multi_2] @rd_statue(5);
+[oploc1,rd_statue_multi_3] @rd_statue(4);
+[oploc1,rd_statue_multi_4] @rd_statue(3);
+[oploc1,rd_statue_multi_5] @rd_statue(2);
+[oploc1,rd_statue_multi_6] @rd_statue(1);
+[oploc1,rd_statue_multi_7] @rd_statue(12);
+[oploc1,rd_statue_multi_8] @rd_statue(11);
+[oploc1,rd_statue_multi_9] @rd_statue(10);
+[oploc1,rd_statue_multi_10] @rd_statue(7);
+[oploc1,rd_statue_multi_11] @rd_statue(8);
+[oploc1,rd_statue_multi_12] @rd_statue(9);
+
+// -- Sir Tinley: stand still. --
+
+// STAND-IN: nine seconds as 15 ticks, from the end of his line. What counts as "doing anything"
+// is walking, talking to him again and an emote.
+[opnpc1,rd_observer_room_4]
+if (%rd_room4_complete = ^true) {
+    ~chatnpc("<p,happy>Patience is a virtue that few possess in this world. Excellent work, <displayname>. Please step through the portal to meet your next challenge.");
+    return;
+}
+if (gettimer(rd_patience) > 0) {
+    cleartimer(rd_patience);
+    @rd_room_failed;
+}
+~chatnpc("<p,neutral>Ah, welcome <displayname>. I have but one clue for you to pass this room's puzzle: 'Patience'.");
+settimer(rd_patience, 15);
+walktrigger(rd_patience_move);
+
+[timer,rd_patience]
+cleartimer(rd_patience);
+%rd_room4_complete = ^true;
+~chatnpc_specific("Sir Tinley", rd_observer_room_4, "<p,happy>Excellent work, <displayname>. Please step through the portal to meet your next challenge.");
+
+[walktrigger,rd_patience_move]
+if (gettimer(rd_patience) < 1) {
+    return;
+}
+p_walk(coord);
+~rd_patience_act;
+
+[proc,rd_patience_act]
+if (gettimer(rd_patience) > 0) {
+    cleartimer(rd_patience);
+    queue(rd_patience_fail, 0, 0);
+}
+
+[queue,rd_patience_fail]
+~chatnpc_specific("Sir Tinley", rd_observer_room_4, "<p,sad>No... I am very sorry. Apparently you are not up to the challenge. I will return you where you came from, better luck in the future.");
+@rd_failed_out;
+
+// -- Sir Ren Itchood: the word hidden in his rhymes opens the door's combination lock. --
+
+// rd_templock_1: bits 0-2 the word drawn, bit 3 set once a different clue has been asked for.
+[opnpc1,rd_observer_room_5]
+if (%rd_room5_complete = ^true) {
+    return;
+}
+~chatnpc("<p,happy>Greetings friend, and welcome here,|you'll find my puzzle not so clear.|Hidden amongst my words, it's true,|the password for the door as a clue.");
+def_int $choice = 0;
+if (testbit(%rd_templock_1, 3) = ^false) {
+    $choice = ~p_choice2("Can I have the clue for the door?", 1, "Can I have a different clue?", 2);
+} else {
+    $choice = ~p_choice2("Can I have the clue for the door?", 1, "Can I have the final clue?", 3);
+}
+if ($choice = 1) {
+    ~rd_itchood_clue1;
+    return;
+}
+~chatplayer("<p,confused>I don't get that riddle... Can I have a different one?");
+if ($choice = 2) {
+    %rd_templock_1 = setbit(%rd_templock_1, 3);
+    ~rd_itchood_clue2;
+    return;
+}
+~rd_itchood_clue3;
+
+[proc,rd_itchood_clue1]
+switch_int (getbit_range(%rd_templock_1, 0, 2)) {
+    case 1 : ~chatnpc("<p,neutral>Better than me, you'll not find|In rhyming and in puzzles.|This clue so clear will tax your mind|Entirely as it confuzzles!");
+    case 2 : ~chatnpc("<p,neutral>Feel the aching of your mind|In puzzlement, confused.|See the clue hidden behind|His words, as you perused.");
+    case 3 : ~chatnpc("<p,neutral>Look closely at the words i speak;|And study closely every part.|See for yourself the word you seek|Trapped for you if you're smart.");
+    case 4 : ~chatnpc("<p,neutral>More than words, i have not for you|Except the things i say today.|Aware are you, this is a clue?|Take note of what i say!");
+    case 5 : ~chatnpc("<p,neutral>Rare it is that you will see|A puzzle such as this!|In many ways it tickles me|Now, watching you hit and miss!");
+    case 6 : ~chatnpc("<p,neutral>This riddle of mine may confuse,|I am quite sure of that.|Mayhap you should closely peruse|Every word i have spat?");
+}
+
+[proc,rd_itchood_clue2]
+switch_int (getbit_range(%rd_templock_1, 0, 2)) {
+    case 1 : ~chatnpc("<p,neutral>Before you hurry through that door|Inspect the words i spoke.|There is a simple hidden flaw|Ere you think my rhyme a joke.");
+    case 2 : ~chatnpc("<p,neutral>First my clue you did not see,|I really wish you had.|Such puzzling wordplay devilry|Has left you kind of mad!");
+    case 3 : ~chatnpc("<p,neutral>Last time my puzzle did not help|Apparently, so you've bidden.|Study my speech carefully, whelp|To find the answer, hidden.");
+    case 4 : ~chatnpc("<p,neutral>Many types have passed through here|Even such as you amongst their sort.|And in the end, the puzzles clear;|The hidden word you saught.");
+    case 5 : ~chatnpc("<p,neutral>Repetition, once again|Against good sense it goes.|In my words, the answers plain|Now that you see rhyme flows.");
+    case 6 : ~chatnpc("<p,neutral>Twice it is now, i have stated|In a rhyme, what is the pass.|Maybe my words obfuscated|Entirely beyond your class.");
+}
+
+[proc,rd_itchood_clue3]
+switch_int (getbit_range(%rd_templock_1, 0, 2)) {
+    case 1 : ~chatnpc("<p,neutral>Betrayed by words the answer is|In that what i say is the key|There is no more help after this|Especially no more from me.");
+    case 2 : ~chatnpc("<p,neutral>For the last time i will state|In simple words, the clue.|Such tricky words make you irate|Having no idea what to do...");
+    case 3 : ~chatnpc("<p,neutral>Lo! my final speech is now|Attended to by you.|Study my words, and find out how|To understand my clue!");
+    case 4 : ~chatnpc("<p,neutral>Maybe i will do my best;|Especially at giving clues.|Attempt to help you pass the test!|That should help me pay my dues.");
+    case 5 : ~chatnpc("<p,neutral>Repeat myself to give the clue|Again, i now do speak.|It's hidden in my words - hey you!|Now find the answer you seek.");
+    case 6 : ~chatnpc("<p,neutral>Three times now, my riddle said;|I hope you finally see the clue.|Maybe think on what you've read;|Easy when you know what to do.");
+}
+
+// The lock's four letters, five bits each (0 = A), in rd_rooms_tempvar2's bits 0 to 19: the
+// bridge room's counts, unused while the player is in this room. STAND-IN: which variable the
+// game kept them in is not known; the arrows' wrap from Z to A is assumed.
+[proc,rd_lock_clear]
+%rd_foxleft = 0;
+%rd_foxright = 0;
+%rd_chickleft = 0;
+%rd_chickright = 0;
+%rd_grainleft = 0;
+%rd_grainright = 0;
+
+[proc,rd_lock_word]()(int)
+switch_int (getbit_range(%rd_templock_1, 0, 2)) {
+    case 1 : return(150785); // BITE
+    case 2 : return(248069); // FISH
+    case 3 : return(641035); // LAST
+    case 4 : return(622732); // MEAT
+    case 5 : return(434193); // RAIN
+    case 6 : return(143635); // TIME
+}
+return(-1);
+
+[proc,rd_lock_letter](int $place)(int)
+return(getbit_range(%rd_rooms_tempvar2, multiply($place, 5), add(multiply($place, 5), 4)));
+
+[proc,rd_lock_text](int $place)(string)
+def_int $letter = ~rd_lock_letter($place);
+return(substring("ABCDEFGHIJKLMNOPQRSTUVWXYZ", $letter, add($letter, 1)));
+
+[proc,rd_lock_draw]
+if_settext(rd_combolock:rda, ~rd_lock_text(0));
+if_settext(rd_combolock:rdb, ~rd_lock_text(1));
+if_settext(rd_combolock:rdc, ~rd_lock_text(2));
+if_settext(rd_combolock:rdd, ~rd_lock_text(3));
+
+[proc,rd_lock_turn](int $place, int $step)
+if (%rd_room5_complete = ^true) {
+    return;
+}
+def_int $letter = modulo(add(~rd_lock_letter($place), $step), 26);
+%rd_rooms_tempvar2 = setbit_range_toint(%rd_rooms_tempvar2, $letter, multiply($place, 5), add(multiply($place, 5), 4));
+~rd_lock_draw;
+
+[label,rd_combolock_door]
+if (%rd_room5_complete = ^true) {
+    @rd_exit_door(5);
+}
+if (%rd_templock_1 = 0) {
+    return;
+}
+if_openmain(rd_combolock);
+~rd_lock_draw;
+
+[if_button,rd_combolock:rda_left] ~rd_lock_turn(0, 25);
+[if_button,rd_combolock:rda_right] ~rd_lock_turn(0, 1);
+[if_button,rd_combolock:rdb_left] ~rd_lock_turn(1, 25);
+[if_button,rd_combolock:rdb_right] ~rd_lock_turn(1, 1);
+[if_button,rd_combolock:rdc_left] ~rd_lock_turn(2, 25);
+[if_button,rd_combolock:rdc_right] ~rd_lock_turn(2, 1);
+[if_button,rd_combolock:rdd_left] ~rd_lock_turn(3, 25);
+[if_button,rd_combolock:rdd_right] ~rd_lock_turn(3, 1);
+
+[if_button,rd_combolock:rdenter]
+if (%rd_room5_complete = ^true | %rd_templock_1 = 0) {
+    return;
+}
+if_close;
+if (p_finduid(uid) = false) {
+    return;
+}
+if (getbit_range(%rd_rooms_tempvar2, 0, 19) = ~rd_lock_word) {
+    %rd_room5_complete = ^true;
+    ~rd_lock_clear;
+    ~chatnpc_specific("Sir Ren Itchood", rd_observer_room_5, "<p,happy>Your wit is sharp, your brains quite clear;|You solved my puzzle with no fear.|At puzzles I rank you quite the best,|now enter the portal for your next test.");
+    return;
+}
+mes("You have failed to solve the riddle.");
+~chatnpc_specific("Sir Ren Itchood", rd_observer_room_5, "<p,sad>It's sad to say, this test beat you. I'll send you to Tiffy, what to do?");
+@rd_failed_out;
+
+// -- Ms Hynn Terprett: one of five riddles (rd_templock_1). --
+
+[opnpc1,rd_observer_room_7]
+if (%rd_room7_complete = ^true) {
+    ~chatnpc("<p,happy>You certainly have the wits to be a Temple Knight. Pass on through the portal to find your next challenge.");
+    return;
+}
+~chatnpc("<p,happy>Greetings, <displayname>. I am here to test your wits with a simple riddle.");
+def_int $right = ^false;
+switch_int (%rd_templock_1) {
+    case 1 :
+        ~chatnpc("<p,quiz>Here is my riddle: I estimate there to be one million inhabitants in the world of Gielinor; creatures and people both. What number would you get if you multiply the number of fingers on everything's left hand, to the nearest million?");
+        p_countdialog;
+        if (last_int = 0) {
+            $right = ^true;
+        }
+    case 2 :
+        ~chatnpc("<p,quiz>Here is my riddle: Which of the following statements is true?");
+        if (~p_choice4("The number of false statements here is one.", 1, "The number of false statements here is two.", 2, "The number of false statements here is three.", 3, "The number of false statements here is four.", 4) = 3) {
+            $right = ^true;
+        }
+    case 3 :
+        ~chatnpc("<p,quiz>Here is my riddle: I have both a husband and daughter. My husband is four times older than my daughter. In twenty years time, he will be twice as old as my daughter. How old is my daughter now?");
+        p_countdialog;
+        if (last_int = 10) {
+            $right = ^true;
+        }
+    case 4 :
+        ~chatnpc("<p,quiz>Here is my riddle: Imagine that you have been captured by an enemy. You are to be killed, but in a moment of mercy, the enemy has allowed you to pick your own demise. Your first choice is to be drowned in a lake of acid. Your second choice is to be burned on a fire.");
+        ~chatnpc("<p,quiz>Your third choice is to be thrown to a pack of wolves that have not been fed in over a month. Your final choice of fate is to be thrown from the walls of a castle, many hundreds of feet high. Which fate would you be wise to choose?");
+        if (~p_choice4_header("The lake of acid.", 1, "The large fire.", 2, "The wolves.", 3, "The castle walls.", 4, "Select your fate") = 3) {
+            $right = ^true;
+        }
+    case 5 :
+        ~chatnpc("<p,quiz>Here is my riddle: I dropped four identical stones, into four identical buckets, each containing an identical amount of water. The first bucket's water was at 32 degrees Fahrenheit, the second was at 33 degrees, the third at 34 and the fourth was at 35 degrees. Which bucket's stone dropped to the bottom of the bucket last?");
+        if (~p_choice4("Bucket A (32 degrees)", 1, "Bucket B (33 degrees)", 2, "Bucket C (34 degrees)", 3, "Bucket D (35 degrees)", 4) = 1) {
+            $right = ^true;
+        }
+    case default :
+        return;
+}
+if_close;
+if ($right = ^false) {
+    @rd_room_failed;
+}
+%rd_room7_complete = ^true;
+~chatnpc("<p,happy>Excellent work, <displayname>. Please step through the portal to meet your next challenge.");
