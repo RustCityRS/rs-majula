@@ -153,7 +153,9 @@ fn hold(mut found: BTreeMap<String, String>, known: &str, rows: usize) {
         .filter(|l| !l.is_empty() && !l.starts_with('#'))
         .count();
     if listed != rows {
-        faults.push(format!("{known} has {listed} rows, not {rows}: it can only shrink"));
+        faults.push(format!(
+            "{known} has {listed} rows, not {rows}: it can only shrink"
+        ));
     }
     for row in list
         .lines()
