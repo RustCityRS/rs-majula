@@ -28,11 +28,11 @@ if (%fris_quest = ^fris_bridges_done) {
     ~chatnpc("<p,neutral>Yes, yes. That's an excellent idea. I now institute a new Window Tax. Every building with windows. Other countries have Window Taxes, we need them as well.");
     ~chatplayer("<p,neutral>Err, what? I'm not sure I agree with-");
     ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>How am I going to sell this one?");
-    ~chatnpc("<p,neutral>Well, you had better find a way, and fast! Oh, <displayname()> you seem like someone who gets things done. I now appoint you official tax collector of Jatizso!");
+    ~chatnpc("<p,neutral>Well, you had better find a way, and fast! Oh, <~get_viking_name> you seem like someone who gets things done. I now appoint you official tax collector of Jatizso!");
     ~chatplayer("<p,neutral>Why would I want to be a tax collector for a-");
     ~chatnpc("<p,neutral>Did you say something?");
-    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Shhh! Please whisper, <displayname()>! For both our sakes just agree, otherwise he'll get into one of his moods, and who knows what he'll pronounce.");
-    ~chatnpc("<p,neutral><displayname()>! I command you to refill the royal coffers! Thorkel will work out the details.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Shhh! Please whisper, <~get_viking_name>! For both our sakes just agree, otherwise he'll get into one of his moods, and who knows what he'll pronounce.");
+    ~chatnpc("<p,neutral><~get_viking_name>! I command you to refill the royal coffers! Thorkel will work out the details.");
     mes("You hear Thorkel muttering to himself under his breath.");
     ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>How is this island supposed to develop if we keep spending all out money on his paranoid schemes?");
     ~chatplayer("<p,neutral>Thorkel, can you tell me about this taxation?");
@@ -43,7 +43,7 @@ if (%fris_quest = ^fris_bridges_done) {
     }
     inv_add(inv, frisd_taxbag_empty, 1);
     mes("Thorkel Silkbeard hands you an empty money bag, which bears the symbol of King Sorvott IV.");
-    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you for helping our fine city <displayname()>.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you for helping our fine city <~get_viking_name>.");
     %fris_quest = ^fris_tax_windows;
     return;
 }
@@ -304,6 +304,7 @@ if (%fris_quest = ^fris_tax_beards & %frisd_fishmonger_taxcollected = 0) {
 // 549253). Raum's lines for it are missing from every source, so he only takes the amount.
 if (%fris_quest = ^fris_tax_windows & %frisd_armourmerchant_taxcollected = 0 & %frisd_oremerchant_taxcollected = 0) {
     if (~fris_window_amount(8000) = false) {
+        ~chatnpc("<p,angry>That's not right. I'm not paying you that much!");
         return;
     }
     %frisd_armourmerchant_taxcollected = 1;

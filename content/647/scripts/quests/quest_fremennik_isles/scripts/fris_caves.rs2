@@ -40,7 +40,7 @@ if (%fris_quest = ^fris_hunt_assigned) {
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,angry>Hold your ground men!");
 ~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,angry>The Champion had better arrive soon. We can't wait much longer!");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral><text_gender("He", "She")> will be here soon. The Burgher trusts <text_gender("him", "her")>. That's good enough for me.");
-~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Sir, Champion <displayname()> has arrived! I knew <text_gender("he", "she")> wouldn't let us down!");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Sir, Champion <~get_viking_name> has arrived! I knew <text_gender("he", "she")> wouldn't let us down!");
 ~chatplayer("<p,neutral>It was a hard journey here. I trust you all made it here intact?");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>A little bruised but nothing a true Fremennik can't handle!");
 ~chatplayer("<p,happy>Well said!");
@@ -48,7 +48,7 @@ if (%fris_quest = ^fris_hunt_assigned) {
 ~chatplayer("<p,neutral>I will find the Troll King there, correct?");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral>Yes sir! I have some supplies with me if you need them, but I only have a small amount left. We took a heavy toll getting here.");
 ~chatplayer("<p,happy>The fact you've saved any at all proves your bravery.");
-~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Thank you <text_gender("sir", "ma'am")>. We have food, Strength potions and Prayer potions to see us through this battle. A fine tale we will tell once you have claimed the beast's head. Men, follow <displayname()>'s orders.");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Thank you <text_gender("sir", "ma'am")>. We have food, Strength potions and Prayer potions to see us through this battle. A fine tale we will tell once you have claimed the beast's head. Men, follow <~get_viking_name>'s orders.");
 ~chatplayer("<p,happy>Ready, men?");
 ~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,happy>Aye Champion!");
 ~chatplayer("<p,happy>Warriors, advance!");

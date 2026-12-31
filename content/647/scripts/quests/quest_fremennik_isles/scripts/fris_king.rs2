@@ -3,7 +3,7 @@
 // (later than 2011, so any line may have changed after 2011-05).
 // STAND-IN: values no source gives: the tiles landed on, the King's and his body's tile, his combat stats other
 // than life points (cache defaults), his attack range, how he picks a style, and how long he
-// and his body stay, how far Protect from Melee throws the player. Left out for want of a source:
+// and his body stay, how far the special throws the player. Left out for want of a source:
 // the bridge cut scene, the throw's animation, the magic freeze, the teleport, projectiles and
 // cannon immunity.
 
@@ -55,12 +55,16 @@ if (~npc_check_notcombat_self = false) {
     return;
 }
 npc_anim(npc_param(attack_anim), 0);
-// Protect from Melee draws the special, up to 250, that no prayer stops, and the player is
-// thrown into the wall (2011 wiki "Ice Troll King" oldid 537611).
+// Only Protect from Magic or Missiles stops the special, up to 250, that throws the player into
+// the wall; Protect from Melee draws it (2011 wiki "The Fremennik Isles" revid 557273, "Ice Troll
+// King" revid 537611).
 if (~check_protect_prayer(^melee_style) = true) {
-    ~fris_king_hit(randominc(250), 250, ^hitmark_melee, 0);
-    // His middle tile.
-    queue(fris_king_throw, 0, movecoord(npc_coord, 1, 0, 1));
+    ~fris_king_special;
+    return;
+}
+// STAND-IN: how often he uses it on a player with no protection prayer (1 attack in 4).
+if (~check_protect_prayer(^ranged_style) = false & ~check_protect_prayer(^magic_style) = false & random(4) = 0) {
+    ~fris_king_special;
     return;
 }
 // Ranged or magic from afar; melee too from beside him.
@@ -89,6 +93,11 @@ if ($style = 0) {
     }
     ~fris_king_hit($damage, 200, ^hitmark_melee, 0);
 }
+
+[proc,fris_king_special]
+~fris_king_hit(randominc(250), 250, ^hitmark_melee, 0);
+// His middle tile.
+queue(fris_king_throw, 0, movecoord(npc_coord, 1, 0, 1));
 
 [proc,fris_king_hit](int $damage, int $maxhit, int $hitmark, int $delay)
 if_close;
@@ -177,7 +186,7 @@ if (inv_total(inv, frisr_trollkinghead) < 1) {
 ~chatplayer("<p,neutral>I have returned victorious, Mawnis Burowgar.");
 ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Hail, Champion of Neitiznot.");
 ~chatplayer("<p,neutral>I offer the beast's head as proof that I have completed your task, sir.");
-~chatnpc("<p,neutral>I thank you for bringing me this trophy, <displayname()>, you have done much to bring honour to this isle.");
+~chatnpc("<p,neutral>I thank you for bringing me this trophy, <~get_viking_name>, you have done much to bring honour to this isle.");
 mes("You hold aloft the Troll King's head.");
 ~chatplayer("<p,neutral>My thanks for the honour you have bestowed upon me, Mawnis Burowgar.");
 mes("You hand the Troll King's head to Mawnis Burowgar.");
@@ -188,9 +197,9 @@ def_int $second = ~p_choice4("Attack", 1, "Strength", 2, "Defence", 3, "Constitu
 ~chatnpc("<p,neutral>As a mark of my gratitude for slaying my nemesis, the foul Troll King, I offer you my helm.");
 mes("The Burgher hands you his crown.");
 ~chatplayer("<p,neutral>I thank you for presenting me with such a finely crafted helm, sir.");
-~chatnpc("<p,neutral>It makes me proud to know that the helm of my ancestors will be worn in battle. I thank you on behalf of all my kinsmen, <displayname()>.");
+~chatnpc("<p,neutral>It makes me proud to know that the helm of my ancestors will be worn in battle. I thank you on behalf of all my kinsmen, <~get_viking_name>.");
 ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Praise be to our brave Champion.");
-~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Hail, Champion <displayname()>.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Hail, Champion <~get_viking_name>.");
 ~chatnpc("<p,neutral>Thakkrad, I believe you have finished repairing the remaining bridge.");
 ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That I have sir, we should be able to mine 'runite' once again; now that I have repaired the north-eastern bridge.");
 ~chatnpc("<p,neutral>Ah, so that is how we compete with the mineral wealth of Jatizso. Indeed, the wealth of these isles may not be spread evenly, but we certainly make the most of what we have.");

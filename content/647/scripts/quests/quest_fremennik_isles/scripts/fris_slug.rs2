@@ -64,7 +64,7 @@ if (%fris_quest = ^fris_tax_done | %fris_quest = ^fris_slug2_briefed) {
     return;
 }
 if (%fris_quest = ^fris_entertained2) {
-    ~chatnpc("<p,neutral>Are you ready to make your report, <displayname()>?");
+    ~chatnpc("<p,neutral>Are you ready to make your report, <~get_viking_name>?");
     def_int $ready = ~p_choice2("Yes, I am.", 1, "No, I need to make a fool of myself again.", 2);
     if ($ready = 2) {
         ~chatplayer("<p,neutral>No, I need to make a fool of myself again.");
@@ -101,7 +101,7 @@ if (%fris_quest = ^fris_entertained2) {
     inv_add(inv, coins, 2500);
     mes("The Spymaster hands you 2500 coins.");
     %fris_quest = ^fris_reported2;
-    ~chatnpc("<p,neutral>Right, <displayname()>, you had better go and talk to the King. I expect he'll want to discuss your intelligence.");
+    ~chatnpc("<p,neutral>Right, <~get_viking_name>, you had better go and talk to the King. I expect he'll want to discuss your intelligence.");
     return;
 }
 if (%fris_quest > ^fris_entertained) {

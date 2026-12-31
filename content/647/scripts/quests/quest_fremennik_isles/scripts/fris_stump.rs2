@@ -7,6 +7,8 @@
 // The splitting (MJuqbU2n_xw, 2010-12-01: the make window at 609.8 s, a pack's one log for one
 // split at 612.5-616 s): five ticks each, and the running-out line of the 2011 Split log page
 // (mirror oldid 554989).
+// More may be chosen than the logs held (that page: "you will run out"), so the window goes up to
+// a full pack. STAND-IN: the cap of 28; no source gives the window's maximum.
 // No source found: the animation, so there is none.
 [oploc1,iznot_shield_stump]
 if (map_members = ^false) {
@@ -21,7 +23,7 @@ if (inv_total(inv, arctic_pine_log) < 1) {
 }
 def_namedobj $product;
 def_int $count;
-$product, $count = ~skill_make("Choose how many you wish to make, then click on the item to begin.", ^skill_make_make, inv_total(inv, arctic_pine_log), arctic_pine_split, null, null, null, null);
+$product, $count = ~skill_make("Choose how many you wish to make, then click on the item to begin.", ^skill_make_make, 28, arctic_pine_split, null, null, null, null);
 if ($product = null | $count < 1) {
     return;
 }

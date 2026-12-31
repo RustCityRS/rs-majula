@@ -545,6 +545,63 @@ fn king_asks_for_tuna_and_hrafn_is_fed() {
     });
 }
 
+/// The guard gives the King the player's Fremennik name, not the login name; a player with none
+/// stored is given the default one.
+#[test]
+fn guard_uses_the_fremennik_name() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (who, stored, name) in [
+            ("fris_named", (14 << 22) | (1 << 26), "Thordar"),
+            ("fris_unnamed", 0, "Raklak"),
+        ] {
+            let mut client = login(engine, who, STARTED);
+            set_var(engine, &client, "godbook_multi", stored);
+            let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+            says(&t, &[&format!("This is {name} your majesty.")]);
+            no_errors(engine);
+        }
+    });
+}
+
+/// Who may speak through `chatnpc_specific` in each of the quest's scripts: the npcs that stand
+/// where that dialogue happens.
+const SPEAKERS: &[(&str, &[&str])] = &[
+    (
+        "fris_burgher.rs2",
+        &["fris_r_burgher_crown", "fris_r_engineer", "fris_r_gaurdcaptain", "frisb_bouncer_2"],
+    ),
+    ("fris_caves.rs2", &["frisb_n_brg_grd_troll_cave", "frisb_n_phy"]),
+    ("fris_gunnars.rs2", &["fris_r_ferry_rellikka", "fris_r_ferryman_rellekka"]),
+    (
+        "fris_jatizso.rs2",
+        &["fris_r_chancellor", "fris_r_guardizso", "fris_r_king", "fris_r_kingscat"],
+    ),
+    ("fris_king.rs2", &["fris_r_engineer", "fris_r_gaurdcaptain"]),
+    ("fris_tax.rs2", &["fris_r_chancellor"]),
+];
+
+#[test]
+fn no_one_speaks_from_elsewhere() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../../content/647/scripts/quests/quest_fremennik_isles/scripts");
+    let mut files = 0;
+    for entry in std::fs::read_dir(dir).expect("the quest's scripts") {
+        let path = entry.unwrap().path();
+        let file = path.file_name().unwrap().to_str().unwrap().to_owned();
+        let allowed = SPEAKERS.iter().find(|s| s.0 == file).map_or(&[][..], |s| s.1);
+        let script = std::fs::read_to_string(&path).unwrap();
+        for call in script.split("~chatnpc_specific(").skip(1) {
+            // The head is the argument before the quoted line.
+            let args = &call[..call.find("\"<p,").unwrap_or(call.len())];
+            let head = args.trim_end_matches([' ', ',']).rsplit(',').next().unwrap().trim();
+            assert!(allowed.contains(&head), "{file}: {head} is not there to speak");
+        }
+        files += 1;
+    }
+    assert!(files >= SPEAKERS.len());
+}
+
 /// The ore is taken for 5000 coins, from the bank-less inventory as plain ore or as notes.
 #[test]
 fn ore_is_paid_for() {
@@ -1135,7 +1192,23 @@ fn decree_and_rites() {
         assert_eq!(held(engine, &client, "frisd_reciept"), 1);
         assert_eq!(stage(engine, &client), DECREE_GIVEN);
 
-        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        // The decree's report is the player's line, the answer Mawnis's: King Sorvott is not in
+        // this hall. Each box sends the speaker's name just before the line.
+        let speaker = |line: &str| {
+            let i = t
+                .texts
+                .iter()
+                .position(|text| text.contains(line))
+                .unwrap_or_else(|| panic!("no {line:?} in {:?}", t.texts));
+            t.texts[i - 1].as_str()
+        };
+        let report = speaker("King Sorvott has spies");
+        assert!(
+            !["King Gjuki Sorvott IV", "Mawnis Burowgar"].contains(&report),
+            "the player reports, not {report}"
+        );
+        assert_eq!(speaker("Well, if he thinks"), "Mawnis Burowgar");
         assert_eq!(held(engine, &client, "frisd_reciept"), 0);
         assert_eq!(stage(engine, &client), RITES_ARMOUR);
 
@@ -1177,17 +1250,19 @@ fn decree_and_rites() {
         assert_eq!(held(engine, &client, "arctic_pine_split"), 1);
         assert_eq!(held(engine, &client, "arctic_pine_log"), 4);
 
-        // Five asked for, and the logs gone after the first.
+        // Five asked for with four held: four are split, then the logs have run out.
         send_loc(engine, &mut client, 1, "iznot_shield_stump", at);
         watch(engine, &mut client, 3);
         press(&mut client, com("skillmulti2010_numbers:com_6"));
         watch(engine, &mut client, 1);
         client.resume_pausebutton(com("skillmulti2010:a"), NO_SLOT);
-        watch(engine, &mut client, 6);
-        assert_eq!(held(engine, &client, "arctic_pine_split"), 2);
-        give(engine, &client, 4, "rope");
-        let t = watch(engine, &mut client, 10);
+        let mut t = Conversation::default();
+        for _ in 0..10 {
+            client.send(ClientProt::NoTimeout, &[]);
+            t.messages.extend(watch(engine, &mut client, 5).messages);
+        }
         tells(&t, "You have run out of an Arctic Pine Log");
+        assert_eq!(held(engine, &client, "arctic_pine_split"), 5);
         give_n(engine, &client, 4, "arctic_pine_log", 4);
         press(&mut client, com("skillmulti2010_numbers:com_5"));
         watch(engine, &mut client, 1);
@@ -1559,6 +1634,11 @@ fn raum_pays_the_window_tax() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_raum", TAX_WINDOWS);
         give(engine, &client, 0, "frisd_taxbag_empty");
+        op_npc(engine, &mut client, 1, "frisd_armourmerchant", &[]);
+        client.resume_p_countdialog(5000);
+        let t = watch(engine, &mut client, 8);
+        says(&t, &["That's not right. I'm not paying you that much!"]);
+        assert_eq!(collected(engine, &client), 0);
         for _ in 0..6 {
             op_npc(engine, &mut client, 1, "frisd_armourmerchant", &[]);
             client.resume_p_countdialog(8000);
@@ -1608,8 +1688,9 @@ fn shield_waits_for_the_lesson() {
     });
 }
 
-/// Protect from Melee gets the player thrown back, and the King does not move (2011 wiki
-/// "Ice Troll King" oldid 537611).
+/// The King's throw: Protect from Melee draws it, a player with no protection prayer gets it too,
+/// Protect from Missiles negates it, and the King does not move (2011 wiki "Ice Troll King" revid
+/// 537611, "The Fremennik Isles" revid 557273).
 #[test]
 fn protect_from_melee_throws_the_player() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
@@ -1644,6 +1725,27 @@ fn protect_from_melee_throws_the_player() {
         }
         assert!((2..=11).contains(&far), "thrown back in the chamber, not {far} tiles from the King");
         assert_eq!(level_of(engine, &client), 1);
+
+        // No prayer: thrown in time (1 attack in 4; 250 ticks hold some 35 attacks). Protect
+        // from Missiles (prayer13): never.
+        for (prayers, thrown) in [(0, true), (1 << 13, false)] {
+            set_var(engine, &client, "activated_prayers", prayers);
+            beside_on(engine, &mut client, (x, z), level);
+            let mut far = 0;
+            for tick in 0..250 {
+                seasoned(engine, &client);
+                if tick % 5 == 0 {
+                    client.send(ClientProt::NoTimeout, &[]);
+                }
+                engine.tick();
+                client.packets();
+                far = far.max(gap(coord(engine, &client)));
+                if far >= 2 {
+                    break;
+                }
+            }
+            assert_eq!(far >= 2, thrown, "prayers {prayers}: {far} tiles from the King");
+        }
         let (_, kx, kz, _) = npcs(engine, "fris_troll_king_true")[0];
         assert_eq!((kx, kz), (x, z));
         no_errors(engine);

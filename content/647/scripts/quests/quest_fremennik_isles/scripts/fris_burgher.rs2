@@ -16,8 +16,7 @@
 // guard speaks the hall lines and when "The jester's not bad." is said; which animation Dance and
 // Bow play (emote_dance and emote_bow).
 // Not built: the camera behind Mawnis, and the second show's calls (not read off any video).
-// No source found: the Fremennik name, which
-// no Trials script stores, so the player's display name stands in; the order, number and timing of
+// No source found: the order, number and timing of
 // the show's controls; that the jester's pieces must be worn with both hands empty to
 // be let in (the transcript's Slug says so), and the silence of the guards when they are not; the
 // Burgher's and the engineer's line to a player who has not the rope or logs (none is said) and the
@@ -60,19 +59,19 @@ if (%fris_quest = ^fris_reported) {
     ~chatnpc("<p,neutral>Hmmmm. Guard! Who is this outlander who has been brought before me?");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, this is the one who has been honoured with a Fremennik name. A rare honour indeed, for an outlander.");
     ~chatnpc("<p,neutral>You jest! <text_gender("He", "She")> doesn't look that impressive to me.");
-    ~chatplayer("<p,neutral>Ahem. I am indeed known as <displayname()> by those in Rellekka. If I am the one you seek, then how may I assist you?");
+    ~chatplayer("<p,neutral>Ahem. I am indeed known as <~get_viking_name> by those in Rellekka. If I am the one you seek, then how may I assist you?");
     ~chatnpc("<p,neutral>Well, I have sought an audience with you several days now. I have need for a courageous and valiant individual. One who will not flee at the sight of jest a few trolls.");
     ~chatplayer("<p,neutral>Ha! It is trolls that fear me! I am Fremennik!");
     ~chatnpc("<p,neutral>Ha! Well said! However, this is no jesting matter. Although a Fremennik name goes a great way towards my trust, I must ask that you prove your loyalty to me and my kinsfolk.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Sire, surely that isn't necessary! Anyone who has passed the Trials of Manhood can be trusted.");
-    ~chatnpc("<p,neutral>Trust me Fridleif, I think in this case it is necessary. Anyway, there are many tasks that need to be done. Some of them are menial, and <displayname()> needs to show me that <text_gender("he", "she")> can handle these as well as the ones that simply require bravery. We on Neitiznot are warriors, but we are not just warriors.");
+    ~chatnpc("<p,neutral>Trust me Fridleif, I think in this case it is necessary. Anyway, there are many tasks that need to be done. Some of them are menial, and <~get_viking_name> needs to show me that <text_gender("he", "she")> can handle these as well as the ones that simply require bravery. We on Neitiznot are warriors, but we are not just warriors.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>I apologise for speaking out of turn. The Burgher is wise as always.");
     ~chatplayer("<p,neutral>I would be honoured to assist you and your tribe, Burgher Burowgar. Indeed I expected no less. This sort of thing seems to happen to me a lot.");
     ~chatnpc("<p,neutral>Good. Thakkrad, which tasks remain?");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>There are a few building projects that could do with a strong extra hand.");
-    ~chatnpc("<p,neutral>Well then, <displayname()>, are you willing to assist my engineer?");
+    ~chatnpc("<p,neutral>Well then, <~get_viking_name>, are you willing to assist my engineer?");
     ~chatplayer("<p,neutral>Of course, Mawnis Burowgar.");
-    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>The bridges to the troll islands need repairing if we are to send a party over. First of all, we will need eight lengths of rope; maybe <displayname()> could assist me with this.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>The bridges to the troll islands need repairing if we are to send a party over. First of all, we will need eight lengths of rope; maybe <~get_viking_name> could assist me with this.");
     ~chatplayer("<p,neutral>Right! I'll just go to the bank and get some rope.");
     ~chatnpc("<p,neutral>Bank? Why do you need to go to a bank? Neitiznot is the home of quality rope. The hairs of the local yak have the perfect combination of strength and hardness required from modern rope. Yak rope is stronger and better than any other rope.");
     ~chatplayer("<p,neutral>I thought rope was made from wool. Not yak hair.");
@@ -97,7 +96,7 @@ if (%fris_quest = ^fris_logs_asked) {
     }
     ~chatplayer("<p,neutral>I have them right here.");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>My, that was fast.");
-    ~chatnpc("<p,neutral><displayname()> has returned with the split logs you asked for. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts.");
+    ~chatnpc("<p,neutral><~get_viking_name> has returned with the split logs you asked for. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts.");
     inv_add(inv, coins, 1500);
     mes("Thakkrad Sigmundson hands you 1500 coins.");
     %fris_quest = ^fris_bridges_asked;
@@ -118,7 +117,7 @@ if (%fris_quest = ^fris_bridges_asked) {
         return;
     }
     ~chatplayer("<p,neutral>I have carried out your orders, Sir.");
-    ~chatnpc("<p,neutral>Excellent. We are one step closer to putting my plan into action. Now that the bridges are repaired I feel I can tell you of our plans. First, I shall have my engineer reward you for your efforts. <displayname()> has repaired both bridges. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts, Thakkrad.");
+    ~chatnpc("<p,neutral>Excellent. We are one step closer to putting my plan into action. Now that the bridges are repaired I feel I can tell you of our plans. First, I shall have my engineer reward you for your efforts. <~get_viking_name> has repaired both bridges. Please reward <text_gender("him", "her")> for <text_gender("his", "her")> efforts, Thakkrad.");
     ~chatplayer("<p,neutral>That is most generous of you, Sir.");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>We are a generous folk, over here on Neitiznot.");
     inv_add(inv, coins, 1500);
@@ -126,14 +125,14 @@ if (%fris_quest = ^fris_bridges_asked) {
     %fris_quest = ^fris_bridges_done;
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Good work! Now that you have repaired our bridges I can make the final preparations for our next assault on the troll caves.");
     ~chatplayer("<p,neutral>Troll caves!");
-    ~chatnpc("<p,neutral>Long ago, the ancestors of this isle fought heroically against the troll menace upon these isles. But, for the last few generations, we have been preoccupied with fighting our neighbours on Jatizso. In our complacency, the trolls have grown in number and strength and have become increasingly brazen in their raids, attacking our kinsfolk, stealing and destroying our belongings. Now the time has come for us to drive the trolls from this isle. We must defeat their leader, the foul Troll King. Although I am confident we will be victorious, I am a cautious man. We have suffered for many generations and the blood of our ancestors grows weak. But now, in this time of prosperity, Fridleif has recruited the bravest Fremennik warriors from far and wide to win back our honour. Now that you have proven your loyalty, I offer you the honour of leading my forces into battle. What say you, <displayname()>?");
+    ~chatnpc("<p,neutral>Long ago, the ancestors of this isle fought heroically against the troll menace upon these isles. But, for the last few generations, we have been preoccupied with fighting our neighbours on Jatizso. In our complacency, the trolls have grown in number and strength and have become increasingly brazen in their raids, attacking our kinsfolk, stealing and destroying our belongings. Now the time has come for us to drive the trolls from this isle. We must defeat their leader, the foul Troll King. Although I am confident we will be victorious, I am a cautious man. We have suffered for many generations and the blood of our ancestors grows weak. But now, in this time of prosperity, Fridleif has recruited the bravest Fremennik warriors from far and wide to win back our honour. Now that you have proven your loyalty, I offer you the honour of leading my forces into battle. What say you, <~get_viking_name>?");
     ~chatplayer("<p,neutral>I am honoured, Burowgar. I gratefully accept your offer to lead the charge against your foes.");
     ~chatnpc("<p,neutral>Excellent! Once Fridleif's militia arrive and are fully equipped we shall head north into the troll caves.");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Glory to the Fremenniks.");
     ~chatnpc_specific(nc_name(frisb_bouncer_2), frisb_bouncer_2, "<p,neutral>Death to the trolls.");
     ~chatnpc("<p,neutral>I have one last concern. I suspect that King Sorvott may have some idea that we intend to make this raid.");
     ~chatplayer("<p,neutral>I'm afraid that may be true sire.");
-    ~chatnpc("<p,neutral>If he and his men are willing to aid us in this task then that would not be a problem, however I suspect that Sorvott will see our actions and misinterpret them. He may well attempt to prevent us. I need to know the extent of his knowledge so that I may plan. <displayname()>, I suspect that you may be able to help us here. I find underhand methods distasteful, however I ask you to go to Jatizso and find the King's plans by whatever means you are familiar with.");
+    ~chatnpc("<p,neutral>If he and his men are willing to aid us in this task then that would not be a problem, however I suspect that Sorvott will see our actions and misinterpret them. He may well attempt to prevent us. I need to know the extent of his knowledge so that I may plan. <~get_viking_name>, I suspect that you may be able to help us here. I find underhand methods distasteful, however I ask you to go to Jatizso and find the King's plans by whatever means you are familiar with.");
     ~chatplayer("<p,neutral>I can do this sire.");
     ~chatnpc("<p,neutral>Do you need anything from me to help you?");
     ~chatplayer("<p,neutral>Err, no. I believe I already have all the... contacts I need.");
@@ -163,14 +162,14 @@ if (%fris_quest = ^fris_decree_given) {
     ~chatplayer("<p,neutral>I have, sir. I was instructed to give you this decree by King Sorvott.");
     inv_del(inv, frisd_reciept, 1);
     mes("You hand King Sorvott's document to Mawnis Burowgar.");
-    ~chatnpc_specific(nc_name(fris_r_king), fris_r_king, "<p,neutral>King Sorvott has spies that have learnt of the troops you have trained. Until recently, they believed that you planned to assault their town.");
+    ~chatplayer("<p,neutral>King Sorvott has spies that have learnt of the troops you have trained. Until recently, they believed that you planned to assault their town.");
     ~chatnpc("<p,neutral>That paranoid fool. It would bring great shame upon my family to break the truce that was signed between King Sorvott III and my father.");
     ~chatplayer("<p,neutral>Now that Jatizso's spies have learnt of your plans to attack the troll caves, King Sorvott is raising his guards to assault them himself. I believe he plans to depart before you can be ready.");
-    ~chatnpc_specific(nc_name(fris_r_king), fris_r_king, "<p,neutral>Well, if he thinks the folk of Neitiznot can be intimidated by his threats, he best be ready to accept defeat.");
+    ~chatnpc("<p,neutral>Well, if he thinks the folk of Neitiznot can be intimidated by his threats, he best be ready to accept defeat.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Blasted spies, how can King Sorvott call himself a Fremennik when he resorts to such dishonourable tactics?");
-    ~chatnpc("<p,neutral>We have no time to lose. Fridleif, please guide <displayname()> through the traditions laid down by our ancestors. Once you have completed these rites I shall appoint you as head of my raiding party.");
+    ~chatnpc("<p,neutral>We have no time to lose. Fridleif, please guide <~get_viking_name> through the traditions laid down by our ancestors. Once you have completed these rites I shall appoint you as head of my raiding party.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Indeed, it is written in the sagas of Neitiznot that the Champion of the isle must equip <text_gender("himself", "herself")> with the tools of a Fremennik warrior.");
-    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I offer to act as a guide to <displayname()> during the traditional rites.");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>I offer to act as a guide to <~get_viking_name> during the traditional rites.");
     ~chatplayer("<p,neutral>Very well. What do these rites entail.");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Firstly, you must equip yourself with the traditional armour of Neitiznot. You will need to cull several yaks in order to craft yourself a suit of yak-hide armour. Once you have a few pieces of yak-hide, return to me and I shall cure them for you. Then I will give you instruction on how this hide may be crafted into a thick jerkin, ideal for protecting yourself from the granite clubs that the trolls of these isles prefer to weild.");
     ~chatplayer("<p,neutral>Thank you, Fridleif. I shall return with the yak-hides soon.");
@@ -196,10 +195,10 @@ if (%fris_quest = ^fris_rites_shield) {
         return;
     }
     ~chatplayer("<p,neutral>Fridleif has helped me to complete the traditional shield of the Fremennik warrior.");
-    ~chatnpc("<p,neutral>Excellent work, <displayname()>. There is little more for me to say. You have proven your worth to my kinsmen and I, but I must continue with the traditions so... Do you, <displayname()>, solemnly swear to uphold the virtues of courage and honour?");
-    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>(Thakkrad whispers in your ear.) Just repeat what I say. 'I, <displayname()>, swear to uphold the virtues of courage and honour.'");
-    ~chatplayer("<p,neutral>I <displayname()> swear to uphold the virtues of courage and honour.");
-    ~chatnpc("<p,neutral>Then it is done. I hearby appoint <displayname()> as Champion of Neitiznot.");
+    ~chatnpc("<p,neutral>Excellent work, <~get_viking_name>. There is little more for me to say. You have proven your worth to my kinsmen and I, but I must continue with the traditions so... Do you, <~get_viking_name>, solemnly swear to uphold the virtues of courage and honour?");
+    ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>(Thakkrad whispers in your ear.) Just repeat what I say. 'I, <~get_viking_name>, swear to uphold the virtues of courage and honour.'");
+    ~chatplayer("<p,neutral>I <~get_viking_name> swear to uphold the virtues of courage and honour.");
+    ~chatnpc("<p,neutral>Then it is done. I hearby appoint <~get_viking_name> as Champion of Neitiznot.");
     ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Praise be; may the blood of our ancestors flow strongly in our new Champion.");
     ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Welcome to the clan of Neitiznot; you shall be welcome in this township forever more.");
     ~chatnpc("<p,neutral>You have made our township very proud today. We hope you continue to match up to our hopes in the quest which we have for you.");
@@ -237,8 +236,8 @@ if (inv_total(inv, rope) < 8) {
     return;
 }
 ~chatplayer("<p,neutral>I have them right here!");
-~chatnpc("<p,neutral>Ah, excellent quality rope. Good work, <displayname()>.");
-~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Thakkrad! Please reward <displayname()> for <text_gender("his", "her")> efforts.");
+~chatnpc("<p,neutral>Ah, excellent quality rope. Good work, <~get_viking_name>.");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Thakkrad! Please reward <~get_viking_name> for <text_gender("his", "her")> efforts.");
 inv_add(inv, coins, 1000);
 mes("Thakkrad Sigmundson hands you 1000 coins.");
 %fris_quest = ^fris_logs_asked;
@@ -250,7 +249,7 @@ mes("Thakkrad Sigmundson hands you 1000 coins.");
 ~chatnpc("<p,neutral>I require eight arctic pine logs, which have been split in two. Arctic pines grow around the village, and woodcutting stumps are positioned nearby. You can split the logs on them.");
 ~chatplayer("<p,neutral>I see. That shouldn't be a problem.");
 ~chatnpc("<p,neutral>Once you have eight pieces of rope and eight split logs I will explain how you can use them to repair the bridges that the trolls attacked a few days ago.");
-~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Well then, <displayname()>, are you willing to assist my engineer?");
+~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>Well then, <~get_viking_name>, are you willing to assist my engineer?");
 ~chatplayer("<p,neutral>I would be happy to help your kinsfolk, Mawnis Burowgar.");
 ~chatnpc_specific(nc_name(fris_r_burgher_crown), fris_r_burgher_crown, "<p,neutral>A, a bit more respect. That's better. I shall speak with you again once you have prepared these split logs.");
 
