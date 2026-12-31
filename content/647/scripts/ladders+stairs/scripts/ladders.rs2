@@ -120,6 +120,12 @@ def_coord $coord = loc_coord();
 // wizard tower cellar
 if ($coord = 0_48_149_31_40) {
     ~climb_ladder(0_48_49_33_26, true);
+} else if ($coord = 0_41_79_5_16) {
+    // Desert Treasure: the ladder out of Damis's cave.
+    def_coord $spot = map_findsquare(0_39_53_51_29, 1, 1, ^map_findsquare_none);
+    if ($spot ! null) {
+        ~climb_ladder($spot, true);
+    }
 } else if (~loc_tele_2011(1) = false) {
     mes("unhandled ladder <~coord_tostring($coord)>");
 }

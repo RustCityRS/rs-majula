@@ -1,0 +1,375 @@
+// Desert Treasure, part 2: Eblis in the Bandit Camp and by his mirrors. Lines: the 2011 wiki's
+// Transcript:Desert Treasure. His menu's "Ask about Archaeology" belongs to another activity and
+// has no lines there, so the quest's talk opens at once.
+
+[opnpc1,fourdiamonds_elder]
+if (%deserttreasure >= ^desert_mirrors) {
+    ~chatnpc("<p,neutral>Meet me again in the desert East of here, I will use these ingredients to create a scrying glass for you.");
+    return;
+}
+if (%deserttreasure = ^desert_gathering) {
+    @eblis_gathering;
+}
+~chatplayer("<p,neutral>Hello, I represent the Museum of Varrock, and I have reason to believe there may be some kinds of artefacts of historical significance in the nearby area...");
+~chatnpc("<p,neutral>Ah yes. The only time people care about our existence is when they think they have something to gain from us.");
+~chatnpc("<p,neutral>I have nothing to say to you.<br>You and your kind are not welcome here.");
+~chatplayer("<p,neutral>Please, if I can just have a few minutes of your time to ask some questions...?");
+~chatnpc("<p,neutral>(sigh)<br>I suppose I can spare you that.<br>What do you wish to know about?");
+def_int $choice;
+if (%deserttreasure = ^desert_diamonds) {
+    $choice = ~p_choice5("Why is this village so hostile?", 1, "Do you know anything about treasure near here?", 2, "Do you know anything about a fortress near here?", 3, "Tell me of The four diamonds of Azzanadra", 4, "Nothing thanks.", 5);
+} else {
+    $choice = ~p_choice4("Why is this village so hostile?", 1, "Do you know anything about treasure near here?", 2, "Do you know anything about a fortress near here?", 3, "Nothing thanks.", 5);
+}
+if ($choice = 1) {
+    @eblis_hostile;
+}
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I was wondering if you knew anything about some treasure somewhere around here?");
+    ~chatplayer("<p,neutral>I have some evidence that there might be some kind of treasure hidden very close to this village...");
+    ~chatnpc("<p,neutral>If I knew of any treasure I would not choose to spend my life in this gods-forsaken desert.");
+    return;
+}
+if ($choice = 3) {
+    ~chatplayer("<p,neutral>Do you know anything about some kind of fortress nearby?<br>I have reason to believe there is, or at least used to be, some kind of fortress very close to here...");
+    ~chatnpc("<p,neutral>Nobody would build anything in this wasteland unless they were forced to, to survive.");
+    ~chatnpc("<p,neutral>I know of no fortress, I know of no reason why anyone would ever bother doing anything out here in the desert.");
+    return;
+}
+if ($choice = 4) {
+    @eblis_diamonds;
+}
+~chatplayer("<p,neutral>Actually, there was nothing I really wanted to ask you about.");
+~chatnpc("<p,neutral>Yes, it is exactly like your sort to waste my time in such a way.");
+
+[label,eblis_hostile]
+~chatplayer("<p,neutral>Why are all of the people here so hostile?<br>You would think I was asking you for money instead of just for answers to a few questions...");
+~chatnpc("<p,neutral>It is a long story, and I doubt you have much interest in hearing it.<br>Your sort never are, you just take what you can of ours, and then abandon us once more to the desert.");
+def_int $choice = ~p_choice2("No, I want to hear this story.", 1, "I don't care about your story.", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>I don't really care what your story is to be honest, there is no excuse for such rudeness or hostility.");
+    ~chatplayer("<p,neutral>I have done nothing wrong to you, but everybody here treats me like I have committed some great crime against the village.");
+    ~chatnpc("<p,neutral>That is because, from our point of view, you have.");
+    ~chatplayer("<p,neutral>What? Just because I entered your village?");
+    ~chatnpc("<p,neutral>You have no right to be here!<br>You have no right to the life you have, for it was taken at our expense!");
+    ~chatplayer("<p,neutral>Whatever...<br>No wonder all you loonies live out here in the desert by yourselves.");
+    return;
+}
+~chatplayer("<p,neutral>Actually, I'd be quite interested to hear what it is you have to say to excuse the attitude everybody in this village seems to have.");
+~chatnpc("<p,neutral>Ah, it all begun many generations ago, when our ancestors were the proud rulers of these lands...");
+~chatnpc("<p,neutral>My ancestors lived far to the North of here, and our lands stretched from the sea in the East to the river Lum, and the mountain of ice. From coast to coast, North to South, our domain was absolute.");
+~chatnpc("<p,neutral>Our god was kind to us, and blessed us with prosperity and happiness, and in return we were merciless to his enemies wherever we found them.");
+~chatnpc("<p,neutral>Then came the betrayal.");
+~chatnpc("<p,neutral>Our god was banished, leaving us helpless to our fates.");
+~chatnpc("<p,neutral>Without his protection, we were forced to fend for ourselves once more, against the enemies that sought to destroy us through their petty jealousies.");
+~chatnpc("<p,neutral>But we did not succumb without fighting!<br>The spiteful Saradomin and pathetic Zamorak warred with each other, but the hatred they had for each other was as nothing to the hatred they held towards us!");
+~chatnpc("<p,neutral>With each battle they waged, we lost more and more land, unable to fight on all fronts, and were pushed further and further South into this gods-forsaken desert.<br>Our greatest hero, Azzanadra, was finally trapped in a strange stone structure to the South of here, and bound within by terrible powers...");
+~chatnpc("<p,neutral>And with that our lands, our homes, our very lives were stolen from us!<br>Too weak to reclaim what was rightfully ours, we made our homes here, knowing that someday Azzanadra will return with his magnificent power, and bring us back to our former glory...");
+~chatplayer("<p,neutral>So you're upset because of something that happened hundreds of years ago?");
+~chatplayer("<p,neutral>Seems to me like maybe you should find some closure, and let the past go...");
+~chatnpc("<p,neutral>The insults heaped upon my race will never be forgotten, will never be forgiven and will never again be overlooked.");
+~chatnpc("<p,neutral>Someday, a harsh wind will blow upon this land, uncovering the wrongs of the past, and we will get back what is rightfully ours.<br>Until such a day we will bide our time here, and will always be ready with our blades for our righteous vengeance.");
+
+[label,eblis_diamonds]
+~chatplayer("<p,neutral>So tell me...<br>Did you ever hear of something called the Diamonds of Azzanadra?");
+~chatnpc("<p,neutral>This is the treasure which you seek???");
+~chatnpc("<p,neutral>Please accept my apologies noble <text_gender("sir", "madam")>!<br>I thought you were but some opportunistic thief, looking to steal what heritage we have left!<br>Now I see that you are in fact a brave adventurer, looking to restore our glories back upon us!");
+~chatplayer("<p,neutral>Uh... yeah...<br>So anyway, you have heard of them?");
+~chatnpc("<p,neutral>Heard of them?<br>Of course I have heard of them!<br>They are the legacy of our greatest ever hero!");
+~chatplayer("<p,neutral>So... do you have any idea where they might be? I have a feeling they will be very valuable.");
+~chatplayer("<p,neutral>Uh, valuable as historical artefacts I mean, obviously.");
+~chatnpc("<p,neutral>They were stolen by warriors of the false god Zamorak generations ago.<br>When you find the warriors, you will find the diamonds.");
+~chatnpc("<p,neutral>I suspect they will not willingly part with such objects of power however.");
+~chatnpc("<p,neutral>Beware too, for these warriors are very powerful; they have taken the powers of the diamonds into themselves!");
+~chatplayer("<p,neutral>How do you mean?");
+~chatnpc("<p,neutral>Each diamond has an elemental quality... There is the Diamond of Blood, the Diamond of Ice, the Diamond of Smoke and the Diamond of Shadow.");
+~chatnpc("<p,neutral>You should expect the warriors to have taken some aspect of these diamonds as their own...");
+~chatplayer("<p,neutral>Do you have any idea how I could track down these warriors somehow, then?");
+~chatnpc("<p,neutral>There is an ancient spell I know of that may spy upon such power...<br>But it will require a few ingredients for it to work.");
+~chatnpc("<p,neutral>Should you be willing to get these ingredients for me, I will be able to locate the rough area where each of these warriors has taken refuge.<br>The spell is imprecise, but it should help you get on the right track in your search.");
+~chatnpc("<p,neutral>Is your desire for our freedom strong enough?<br>Will you gather the ingredients for this spell for me?");
+def_int $choice = ~p_choice2("Yes", 1, "No", 2);
+if ($choice = 2) {
+    ~chatplayer("<p,neutral>Actually I don't feel like going on a shopping trip for you right now.");
+    ~chatnpc("<p,neutral>As you wish.<br>I should have known not to get my hopes up that our long cursed life may soon be at an end...");
+    return;
+}
+~chatplayer("<p,neutral>Sure, what do you need?");
+~desert_stage(^desert_gathering);
+~chatnpc("<p,neutral>For this spell, I will need to make some scrying glasses. I will need enough so that we can view the realm in its entirety.");
+~chatnpc("<p,neutral>When enchanted, the scrying glass will be able to let us view any area that has been influenced by the presence of the Diamonds of Azzanadra.");
+~chatplayer("<p,neutral>Okay, but what exactly do you need for this spell?");
+~chatnpc("<p,neutral>Well, six scrying glasses should be sufficient.<br>For each scrying glass, I will need two magic logs, a steel bar and some molten glass.<br>This makes a total of 12 magic logs, 6 pieces of molten glass, and 6 steel bars.");
+~chatnpc("<p,neutral>In addition, for the actual spell to enchant the glasses, I will require one set of normal bones, some ash, some charcoal and a single blood rune.");
+~chatnpc("<p,neutral>Do you understand me, adventurer?");
+~chatplayer("<p,neutral>Quick question; what kind of bones do you need?");
+~chatnpc("<p,neutral>Standard bones.<br>Other types of bones are of no use to me in this spell.");
+$choice = ~p_choice2("Yes, I will go get those for you.", 1, "No, please repeat those ingredients.", 2);
+if ($choice = 1) {
+    ~chatplayer("<p,neutral>It's a slightly odd collection of ingredients, but I shouldn't have too much trouble getting those for you.");
+    return;
+}
+if (~eblis_wants_any = true) {
+    @eblis_gathering;
+}
+// What he answers without any of them is missing from the transcript.
+~chatplayer("<p,neutral>No, please repeat those ingredients.");
+
+[label,eblis_gathering]
+if (~eblis_wants_any = true) {
+    if (~eblis_handed_any = false) {
+        ~chatplayer("<p,neutral>I have some of the stuff you are looking for with me...");
+        ~chatnpc("<p,neutral>Thank you, pass over the ingredients so that I may begin working on the spell.");
+    }
+    ~eblis_take_all;
+}
+if (~eblis_has_all = true) {
+    ~chatnpc("<p,neutral>Excellent! Those are all the ingredients I need to create the scrying glasses.");
+    ~chatnpc("<p,neutral>I will find a suitable spot in the desert to the East of here, and set them up.<br>When you are ready to begin your search, please come and find me there, I will show you how to utilise the mirrors to find the diamonds.");
+    %fd_mirror_present = 1;
+    ~desert_stage(^desert_mirrors);
+    return;
+}
+~chatnpc("<p,neutral>Before I can complete the spell I will still need the following items;");
+~chatnpc("<p,neutral><tostring(sub(12, %fd_magiclog))> magic logs<br><tostring(sub(6, %fd_steelbar))> steel bars<br><tostring(sub(6, %fd_glass))> molten glass");
+def_string $rune = "0 blood runes";
+if (%fd_bloodrune = 0) {
+    $rune = "1 blood rune";
+}
+~chatnpc("<p,neutral><tostring(sub(1, %fd_bones))> bones,<br><tostring(sub(1, %fd_ash))> ashes,<br><tostring(sub(1, %fd_charcoal))> charcoal<br>and <$rune>.");
+
+// How many of an ingredient he still needs.
+[proc,eblis_needs](obj $obj)(int)
+if ($obj = magic_logs) {
+    return(sub(12, %fd_magiclog));
+}
+if ($obj = steel_bar) {
+    return(sub(6, %fd_steelbar));
+}
+if ($obj = molten_glass) {
+    return(sub(6, %fd_glass));
+}
+if ($obj = bones) {
+    return(sub(1, %fd_bones));
+}
+if ($obj = ashes) {
+    return(sub(1, %fd_ash));
+}
+if ($obj = charcoal) {
+    return(sub(1, %fd_charcoal));
+}
+if ($obj = bloodrune) {
+    return(sub(1, %fd_bloodrune));
+}
+return(0);
+
+// Whether the backpack holds an ingredient, noted or not, that he still needs.
+[proc,eblis_wants_any]()(boolean)
+if (~eblis_carries(magic_logs) = true | ~eblis_carries(steel_bar) = true | ~eblis_carries(molten_glass) = true | ~eblis_carries(bones) = true) {
+    return(true);
+}
+if (~eblis_carries(ashes) = true | ~eblis_carries(charcoal) = true | ~eblis_carries(bloodrune) = true) {
+    return(true);
+}
+return(false);
+
+[proc,eblis_carries](namedobj $obj)(boolean)
+if (~eblis_needs($obj) < 1) {
+    return(false);
+}
+if (inv_total(inv, $obj) > 0) {
+    return(true);
+}
+if (oc_cert($obj) ! $obj & inv_total(inv, oc_cert($obj)) > 0) {
+    return(true);
+}
+return(false);
+
+[proc,eblis_handed_any]()(boolean)
+if (%fd_magiclog > 0 | %fd_steelbar > 0 | %fd_glass > 0 | %fd_bones > 0) {
+    return(true);
+}
+if (%fd_ash > 0 | %fd_charcoal > 0 | %fd_bloodrune > 0) {
+    return(true);
+}
+return(false);
+
+[proc,eblis_has_all]()(boolean)
+if (%fd_magiclog = 12 & %fd_steelbar = 6 & %fd_glass = 6 & %fd_bones = 1 & %fd_ash = 1 & %fd_charcoal = 1 & %fd_bloodrune = 1) {
+    return(true);
+}
+return(false);
+
+[proc,eblis_take_all]
+~eblis_take(magic_logs);
+~eblis_take(steel_bar);
+~eblis_take(molten_glass);
+~eblis_take(bones);
+~eblis_take(ashes);
+~eblis_take(charcoal);
+~eblis_take(bloodrune);
+
+// Takes as many of an ingredient as he needs, unnoted first, a line for each.
+[proc,eblis_take](namedobj $obj)
+~eblis_take_as($obj, $obj);
+if (oc_cert($obj) ! $obj) {
+    ~eblis_take_as($obj, oc_cert($obj));
+}
+
+[proc,eblis_take_as](obj $obj, obj $carried)
+def_int $n = min(~eblis_needs($obj), inv_total(inv, $carried));
+if ($n < 1) {
+    return;
+}
+inv_del(inv, $carried, $n);
+~eblis_count($obj, $n);
+while ($n > 0) {
+    ~eblis_handed_line($obj);
+    $n = sub($n, 1);
+}
+if ($obj = bones) {
+    ~chatnpc("<p,neutral>Thank you, those are enough bones for the spell.");
+} else if ($obj = ashes) {
+    ~chatnpc("<p,neutral>Thank you, that is enough ash for the spell.");
+} else if ($obj = charcoal) {
+    ~chatnpc("<p,neutral>Thank you, that is enough charcoal for the spell.");
+} else if ($obj = bloodrune) {
+    ~chatnpc("<p,neutral>Thank you, that blood rune should be sufficient for the spell.");
+}
+
+[proc,eblis_count](obj $obj, int $n)
+if ($obj = magic_logs) {
+    %fd_magiclog = add(%fd_magiclog, $n);
+} else if ($obj = steel_bar) {
+    %fd_steelbar = add(%fd_steelbar, $n);
+} else if ($obj = molten_glass) {
+    %fd_glass = add(%fd_glass, $n);
+} else if ($obj = bones) {
+    %fd_bones = 1;
+} else if ($obj = ashes) {
+    %fd_ash = 1;
+} else if ($obj = charcoal) {
+    %fd_charcoal = 1;
+} else if ($obj = bloodrune) {
+    %fd_bloodrune = 1;
+}
+
+[proc,eblis_handed_line](obj $obj)
+if ($obj = magic_logs) {
+    mes("You hand over a magic log.");
+} else if ($obj = steel_bar) {
+    mes("You hand over a steel bar.");
+} else if ($obj = molten_glass) {
+    mes("You hand over some molten glass.");
+} else if ($obj = bones) {
+    mes("You hand over some bones.");
+} else if ($obj = ashes) {
+    mes("You hand over some ashes.");
+} else if ($obj = charcoal) {
+    mes("You hand over some charcoal.");
+} else if ($obj = bloodrune) {
+    mes("You hand over a blood rune.");
+}
+
+[opnpcu,fourdiamonds_elder]
+if (%deserttreasure ! ^desert_gathering) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $obj = oc_uncert(last_useitem);
+if (~eblis_needs($obj) < 1) {
+    ~chatnpc("<p,neutral>Thank you, but I don't have any need for that.");
+    return;
+}
+~eblis_take_as($obj, last_useitem);
+
+// By the mirrors (cache 786 shows him there from stage 10).
+[opnpc1,fourdiamonds_elder2]
+if (%deserttreasure >= ^desert_complete) {
+    @eblis_after_quest;
+}
+if (%deserttreasure >= ^desert_pyramid) {
+    ~chatplayer("<p,neutral>I used the Four Diamonds on the pillars surrounding the pyramid...");
+    ~chatnpc("<p,neutral>Yes? And what happened?");
+    ~chatplayer("<p,neutral>Er... they changed colour.");
+    ~chatnpc("<p,neutral>Ah, that was the power being re-absorbed back into them. That should have been sufficient to break the magic seal preventing anyone exiting or entering the structure. Quickly, you must let Lord Azzanadra know that he is free again after these many years!");
+    ~chatnpc("<p,neutral>Please, when you have freed Azzanadra, let me know what words he has for his faithful followers...");
+    return;
+}
+if (%deserttreasure < ^desert_hunt) {
+    ~chatnpc("<p,neutral>Ah, so you got here at last.");
+    ~chatnpc("<p,neutral>As you may have noticed, I have made the mirrors for the spell, and cast the enchantment upon them.");
+    ~chatnpc("<p,neutral>By simply looking into each mirror, you will be able to see the area where the trace magics from the Diamonds of Azzanadra are emanating from.");
+    ~chatnpc("<p,neutral>Unfortunately, I cannot narrow the search closer with this kind of spell, but if you search the areas shown to you, you may be able to find some clues leading you to the evil warriors of Zamorak who stole the diamonds in the first place.");
+    ~chatplayer("<p,neutral>So you can't be anymore specific about where to look for these warriors and their diamonds?");
+    ~chatnpc("<p,neutral>I'm afraid not, other than the direction that the mirror is facing will be approximately the direction you will need to head in.");
+    ~chatnpc("<p,neutral>Make sure to come and speak to me when you have retrieved all four diamonds.");
+    ~desert_stage(^desert_hunt);
+    return;
+}
+def_int $diamonds = ~desert_diamonds_carried;
+if ($diamonds = 4) {
+    ~chatplayer("<p,neutral>So I have all four of these Diamonds of Azzanadra, now what?");
+    ~chatnpc("<p,neutral>Azzanadra was our greatest ever hero.<br>He was unkillable, and the cowardly traitors who stole our lands did not know what to do with him, for his hatred for them was as strong as his magics.");
+    ~chatnpc("<p,neutral>In the end, they cast a spell upon him, to trap him in the stone structure to the South of here.");
+    ~chatnpc("<p,neutral>They stole his very life force, the essence of his power, and trapped it within four crystals - the very same Four Diamonds which you have now recovered from the brigands who stole from us.");
+    ~chatnpc("<p,neutral>The four pillars surrounding the structure are keeping the containment spell intact.<br>By placing a diamond into each, you will breach the magical defenses and begin to restore Azzanadra's power, and be able to enter the structure.");
+    ~chatnpc("<p,neutral>Go, place the diamonds, and free my lord Azzanadra!");
+    ~chatnpc("<p,neutral>The path will be hard, for his prison is full of traps and danger to prevent his rescue, but he will reward you beyond your wildest dreams when freed!");
+    ~chatnpc("<p,neutral>Quickly...<br>After all these centuries, Lord Azzanadra is nearly free! You must spare no time, place the Diamonds upon the pillars and enter the pyramid so that you may free him!");
+    return;
+}
+if ($diamonds > 0) {
+    ~chatplayer("<p,neutral>I have collected <tostring($diamonds)> of the Diamonds so far!");
+    ~chatnpc("<p,neutral>That is a good start... but Azzanadra is still imprisoned!");
+    return;
+}
+~chatplayer("<p,neutral>So can you give me any help on where to find these warriors and their diamonds?");
+~chatnpc("<p,neutral>No, the magic used in this spell is powerful, but inaccurate.<br>The direction the scrying glass faces is roughly the direction you will find the warrior, but I'm afraid I can't be any more help than that.");
+~chatplayer("<p,neutral>I don't understand why there are six mirrors when there are only four diamonds...");
+~chatnpc("<p,neutral>As I say, the enchantment is very inaccurate.");
+~chatnpc("<p,neutral>I can only focus upon the aura the diamonds have left behind them, so any place where the Diamonds were present for a significant period of time will still be shown - such as the Bandit Camp where I make my home.");
+~chatnpc("<p,neutral>My apologies, but magic is an inaccurate art in many respects.");
+~chatnpc("<p,neutral>Don't forget to come back here when you have collected all four diamonds.");
+
+[proc,desert_diamonds_carried]()(int)
+def_int $n = 0;
+if (inv_total(inv, fd_blood_diamond) > 0) {
+    $n = add($n, 1);
+}
+if (inv_total(inv, fd_icediamond) > 0) {
+    $n = add($n, 1);
+}
+if (inv_total(inv, fd_diamond_fire) > 0) {
+    $n = add($n, 1);
+}
+if (inv_total(inv, fd_dark_diamond) > 0) {
+    $n = add($n, 1);
+}
+return($n);
+
+// The staff is sold once. The line for too few coins is not sourced.
+[label,eblis_after_quest]
+if (%fd_got_zaros_staff = 1) {
+    ~chatplayer("<p,neutral>Hello again.");
+    ~chatnpc("<p,neutral>Greetings. I await the return of my Lord Azzanadra and of our god. I do not know why, but I feel this spot has some significance...");
+    return;
+}
+~chatnpc("<p,neutral>So have you spoken to my Lord Azzanadra yet?");
+~chatplayer("<p,neutral>Yes I have.");
+~chatnpc("<p,neutral>And what words did he have for his followers?");
+~chatplayer("<p,neutral>Er... He didn't really mention you at all, but he did teach me some cool new magic spells.");
+~chatnpc("<p,neutral>It is understandable perhaps...<br>His poor mind must be addled after all of those years of confinement, he would not willingly ignore his followers...");
+~chatnpc("<p,neutral>Anyway, if he has taught you our ancient magics, you may be interested in purchasing an ancient heirloom that was passed down to me.<br>My ancestor fought in the ancient battles using the magic of our god.<br>This heirloom will improve the effects of your spell-casting.");
+~chatnpc("<p,neutral>Normally I could not bear to part with such a priceless relic, but for your help in freeing my Lord Azzanadra, I will be prepared to sell it to you for a mere 80,000 gold.<br>Are you interested?");
+if (~p_choice2_header("Yes.", 1, "No.", 2, "Buy the Ancient Staff for 80,000 coins?") = 2) {
+    ~chatnpc("<p,neutral>As you wish. Bear my offer in mind. Should you ever change your decision, you may find me here.");
+    return;
+}
+if (inv_total(inv, coins) < 80000 | inv_freespace(inv) < 1) {
+    return;
+}
+inv_del(inv, coins, 80000);
+inv_add(inv, staff_of_zaros, 1);
+%fd_got_zaros_staff = 1;
+~chatnpc("<p,neutral>Take care of it, it is the only heirloom from those times I possess, although rumour has it many of our ancient warriors were buried with identical weapons so that they could continue to fight for my Lord in their deaths.");

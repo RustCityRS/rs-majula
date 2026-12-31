@@ -510,6 +510,9 @@ if (%sum1_quest = ^sum1_complete) {
 if (%myarm = ^my_arm_complete) {
     $questpoints = add($questpoints, ^my_arm_questpoints);
 }
+if (%deserttreasure >= ^desert_complete) {
+    $questpoints = add($questpoints, ^desert_questpoints);
+}
 return ($questpoints);
 
 [proc,update_questlist]

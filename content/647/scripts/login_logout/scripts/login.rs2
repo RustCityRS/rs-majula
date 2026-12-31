@@ -38,6 +38,15 @@ if (%life_points < 1 | %life_points > $hp_max) {
 softtimer(music_end, 1);
 ~music_unlock_automatic;
 ~thieving_stall_timers_login;
+// Desert Treasure: the Stranger's clock runs while the diamonds are hunted.
+if (%deserttreasure >= ^desert_hunt & %deserttreasure < ^desert_complete) {
+    settimer(desert_stranger, ^desert_stranger_clock);
+}
+// Desert Treasure: the ring of visibility's ladder and the Smoke Dungeon's air.
+~desert_ring_sync;
+~desert_smoke_login;
+~desert_ice_login;
+~desert_pyramid_login;
 ~motwl_relog_room;
 ~motwl_slide_arm;
 // random event timer
@@ -194,7 +203,7 @@ if (getwindowmode = 1) {
     if (~tab_unlocked(4) = true) { if_opensub(inventory, toplevel:side4) } else { if_closesub(toplevel:side4) }
     if (~tab_unlocked(5) = true) { if_opensub(wornitems, toplevel:side5) } else { if_closesub(toplevel:side5) }
     if (~tab_unlocked(6) = true) { if_opensub(prayer, toplevel:side6) } else { if_closesub(toplevel:side6) }
-    if (~tab_unlocked(7) = true) { if_opensub(magic, toplevel:side7) } else { if_closesub(toplevel:side7) }
+    if (~tab_unlocked(7) = true) { ~desert_open_magic(toplevel:side7) } else { if_closesub(toplevel:side7) }
     if (~tab_unlocked(9) = true) { if_opensub(friends2, toplevel:side9) } else { if_closesub(toplevel:side9) }
     if (~tab_unlocked(10) = true) { if_opensub(friendschat, toplevel:side10) } else { if_closesub(toplevel:side10) }
     if (~tab_unlocked(11) = true) { if_opensub(clan_chat, toplevel:side11) } else { if_closesub(toplevel:side11) }
@@ -214,7 +223,7 @@ if (getwindowmode = 1) {
     if (~tab_unlocked(4) = true) { if_opensub(inventory, toplevel_fullscreen:side4) } else { if_closesub(toplevel_fullscreen:side4) }
     if (~tab_unlocked(5) = true) { if_opensub(wornitems, toplevel_fullscreen:side5) } else { if_closesub(toplevel_fullscreen:side5) }
     if (~tab_unlocked(6) = true) { if_opensub(prayer, toplevel_fullscreen:side6) } else { if_closesub(toplevel_fullscreen:side6) }
-    if (~tab_unlocked(7) = true) { if_opensub(magic, toplevel_fullscreen:side7) } else { if_closesub(toplevel_fullscreen:side7) }
+    if (~tab_unlocked(7) = true) { ~desert_open_magic(toplevel_fullscreen:side7) } else { if_closesub(toplevel_fullscreen:side7) }
     if (~tab_unlocked(9) = true) { if_opensub(friends2, toplevel_fullscreen:side9) } else { if_closesub(toplevel_fullscreen:side9) }
     if (~tab_unlocked(10) = true) { if_opensub(friendschat, toplevel_fullscreen:side10) } else { if_closesub(toplevel_fullscreen:side10) }
     if (~tab_unlocked(11) = true) { if_opensub(clan_chat, toplevel_fullscreen:side11) } else { if_closesub(toplevel_fullscreen:side11) }

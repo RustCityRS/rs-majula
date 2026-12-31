@@ -140,6 +140,8 @@ if (p_finduid(uid) = true) {
     }
 
     ~update_all($previous)
+    // Desert Treasure: the ring of visibility shows the shadow ladder.
+    ~desert_ring_sync;
     ~task_equip_weapon($obj);
     if (oc_wearpos($obj) = ^wearpos_hat) {
         ~rc_tiara_ruins(null);
@@ -183,6 +185,8 @@ if (p_finduid(uid) = true) {
         sound_synth(oc_param($obj, param_0), 1, 0);
     }
     ~unequip_effect($obj, ^true)
+    // Desert Treasure: the ring of visibility shows the shadow ladder.
+    ~desert_ring_sync;
 }
 
 // 289's player/scripts/equip.rs2, line for line (a bank deposit of worn items
@@ -203,7 +207,7 @@ if(oc_category($obj) = mm_greegree) {
     spotanim_pl(spotanim_160, 124, 0);
     // 289's oc_param($obj, revert_sound): cache 786 has no such param (quest_mm.rs2).
     sound_synth(~mm_greegree_sound($obj, true), 0, 0);
-    if_settab(magic, ^tab_magic);
+    ~desert_magic_settab;
 }
 if($obj = trollromance_toboggon_waxed) {
     %wearing_sled = ^false;
@@ -223,6 +227,8 @@ if($update_all = ^true) ~update_all($obj);
 // if ($obj = castlewars_saradomin_banner | $obj = castlewars_zamorak_banner) {
 //     ~castlewars_flag_drop(inv, $obj);
 // }
+// Desert Treasure: the ring of visibility shows the shadow ladder.
+~desert_ring_sync;
 
 [proc,try_unequip](int $slot)
 if (p_finduid(uid) = true) {

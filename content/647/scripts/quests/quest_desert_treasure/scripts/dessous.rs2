@@ -1,0 +1,139 @@
+// Dessous: the tomb, the fight and his death. 2000 life points, level 139, his speed and his
+// bats' two 50s are the 2011 wiki's Dessous page.
+
+[oplocu,vampire_big_grave_noblood]
+switch_obj (last_useitem) {
+    case fd_silver_pot_blood_garlic_spiced_blessed : @desert_raise_dessous;
+    case fd_silver_pot_blood, fd_silver_pot_blood_garlic, fd_silver_pot_blood_spiced, fd_silver_pot_blood_garlic_spiced : @desert_pour_wasted(fd_silver_pot);
+    case fd_silver_pot_blood_blessed, fd_silver_pot_blood_garlic_blessed, fd_silver_pot_blood_spiced_blessed : @desert_pour_wasted(fd_silver_pot_blessed);
+    case default : ~displaymessage(^dm_default);
+}
+
+[label,desert_pour_wasted](namedobj $emptied)
+inv_del(inv, last_useitem, 1);
+inv_add(inv, $emptied, 1);
+mes("You pour the blood onto the grave.");
+mes("Nothing happens.");
+
+[label,desert_raise_dessous]
+if (%fdvw_subquest ! ^desert_blood_agreed & %fdvw_subquest ! ^desert_blood_asked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (npc_find(coord, dessous, 20, 0) = true) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+inv_del(inv, fd_silver_pot_blood_garlic_spiced_blessed, 1);
+inv_add(inv, fd_silver_pot_blessed, 1);
+mes("You pour the blood from the pot onto the tomb.");
+npc_add($spot, dessous, ^desert_dessous_stays);
+%npc_attacking_uid = uid;
+npc_setmode(opplayer2);
+
+[opnpc2,dessous]
+if (%fdvw_subquest ! ^desert_blood_agreed & %fdvw_subquest ! ^desert_blood_asked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start;
+
+[apnpc2,dessous]
+if (%fdvw_subquest ! ^desert_blood_agreed & %fdvw_subquest ! ^desert_blood_asked) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@player_combat_start_ap;
+
+// He follows a foe who keeps away from him, and on the third time goes back to his tomb. The
+// timer is on his config: a mode reset would drop one set by script.
+[ai_timer,dessous]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%death = ^true | npc_range(coord) > 20) {
+    npc_del;
+    return;
+}
+if (%fd_dessous_teleports >= 3) {
+    %fd_dessous_teleports = add(%fd_dessous_teleports, 1);
+    if (%fd_dessous_teleports > add(3, ^desert_dessous_parting)) {
+        npc_del;
+    }
+    return;
+}
+if (npc_range(coord) <= ^desert_dessous_reach) {
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 1, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+npc_tele($spot);
+%fd_dessous_teleports = add(%fd_dessous_teleports, 1);
+if (%fd_dessous_teleports >= 3) {
+    npc_setmode(null);
+    npc_say("I'm tired of playing with you");
+    return;
+}
+npc_setmode(opplayer2);
+
+[ai_opplayer2,dessous]
+if (%death = ^true | %fd_dessous_teleports >= 3) {
+    npc_setmode(null);
+    return;
+}
+if (%npc_action_delay > map_clock) {
+    return;
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return;
+}
+if (~npc_check_notcombat_self = false) {
+    return;
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+if (random(^desert_dessous_bat_odds) = 0) {
+    ~desert_dessous_bats;
+    return;
+}
+~npc_meleeattack;
+
+// A swarm of bats: a ranged and a magic 50, each stopped by its own prayer.
+[proc,desert_dessous_bats]
+npc_say("Hssssssssssss");
+if_close;
+def_int $ranged = 50;
+def_int $magic = 50;
+if (~check_protect_prayer(^ranged_style) = true) {
+    $ranged = 0;
+}
+if (~check_protect_prayer(^magic_style) = true) {
+    $magic = 0;
+}
+queue(combat_damage_player, 1, ~combat_hit($ranged, ^hitmark_ranged, 50));
+queue(combat_damage_player, 1, ~combat_hit($magic, ^hitmark_magic, 50));
+queue*(playerhit_n_retaliate, 1)(npc_uid);
+%npc_action_delay = add(map_clock, npc_param(attackrate));
+~npc_set_attack_vars;
+
+[ai_queue3,dessous]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_dessous_slain, 0, 0);
+}
+
+[queue,desert_dessous_slain](int $unused)
+if (%fdvw_subquest ! ^desert_blood_agreed & %fdvw_subquest ! ^desert_blood_asked) {
+    return;
+}
+%fdvw_subquest = ^desert_blood_slain;
+~chatplayer("<p,neutral>Well that's Dessous dead, but where is the Diamond he was supposed to have?");
+~chatplayer("<p,angry>If Malak lied to me about it, he is going to pay!");

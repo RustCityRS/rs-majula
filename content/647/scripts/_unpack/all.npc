@@ -60343,6 +60343,19 @@ head2=model_38096
 unknown119=3
 cursorattack=cursor_attack
 desc=Ice warrior.
+// 1300 life points from the Kamil page. STAND-IN: attack, strength, defence, strength bonus,
+// attack speed and animation.
+hitpoints=1300
+attack=130
+strength=130
+defence=130
+param=strengthbonus,80
+param=attackrate,4
+param=damagetype,^crush_style
+param=attack_anim,human_unarmedpunch
+param=death_drop,null
+timer=1
+maxrange=32
 
 // 1914
 [dessous]
@@ -60372,6 +60385,18 @@ head1=model_6218
 unknown119=3
 cursorattack=cursor_attack
 desc=A vampyre warrior of Zamorak.
+// 2000 life points, level 139, the 3-tick attack (the 2011 wiki's "attack speed 7") from the
+// Dessous page. STAND-IN: attack, strength, defence, strength bonus (max hit near 190) and animation.
+hitpoints=2000
+attack=100
+strength=100
+defence=100
+param=strengthbonus,48
+param=attackrate,3
+param=damagetype,^crush_style
+param=attack_anim,human_unarmedpunch
+timer=1
+maxrange=32
 
 // 1915
 [dessous_1915]
@@ -60529,6 +60554,17 @@ recol6d=2114
 recolhsl7s=4540
 recolhsl7d=4754
 name=Stranger
+// 830 life points and the poison (68, dealt in tens here) are the 2011 wiki's S/Stranger page.
+// STAND-IN: attack, strength, defence, strength bonus (for its max hit of 160) and animation.
+hitpoints=830
+attack=87
+strength=87
+defence=87
+param=strengthbonus,40
+param=damagetype,^stab_style
+param=attack_anim,human_sword_stab
+param=poison_severity,34
+maxrange=32
 model1=model_211
 model2=model_248
 model3=model_292
@@ -61059,6 +61095,14 @@ param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1937
 [trollrescue_icetroll_melee2]
@@ -61082,6 +61126,14 @@ param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1938
 [trollrescue_icetroll_melee3]
@@ -61106,6 +61158,14 @@ param=attack_anim,seq_13788
 param=defend_anim,seq_13789
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1939
 [trollrescue_icetroll_melee4]
@@ -61129,6 +61189,14 @@ param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1940
 [trollrescue_icetroll_melee5]
@@ -61152,6 +61220,14 @@ param=attack_anim,seq_13788
 param=defend_anim,seq_13789
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1941
 [trollrescue_icetroll_melee6]
@@ -61174,6 +61250,14 @@ param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1942
 [trollrescue_icetroll_melee7]
@@ -61196,6 +61280,14 @@ param=attack_anim,seq_13786
 param=defend_anim,seq_13787
 // anims: seqs on skeleton base 2400 (frame group 3103), the troll models' skeleton; ids from void data/area/wilderness/mage_arena/mage_arena.anims.toml:16-23 (kolodion_troll_attack 13790, _defend 13787, _death 13785)
 param=death_anim,seq_13785
+// STAND-IN: attack, strength, defence (max hit near 250). 1000 life points and the big bones
+// are the Ice troll wiki page's.
+hitpoints=1000
+attack=100
+strength=180
+defence=90
+huntmode=aggressive_melee
+param=death_drop,big_bones
 
 // 1943
 [troll_block_1]
@@ -61210,6 +61302,7 @@ unknown119=1
 desc=A troll frozen in a block of ice.
 // cache 786 walk mode 1: stands
 wanderrange=0
+hitpoints=100
 
 // 1944
 [fd_trollblock1]
@@ -61237,6 +61330,7 @@ unknown119=1
 desc=A troll frozen in a block of ice.
 // cache 786 walk mode 1: stands
 wanderrange=0
+hitpoints=100
 
 // 1946
 [fd_trollblock2]
@@ -61419,6 +61513,18 @@ model8=model_20935
 unknown119=3
 cursorattack=cursor_attack
 desc=Highly flammable!
+// 910 life points, melee, no poison and a max hit of 170 are the 2011 wiki's Mummy page.
+// STAND-IN: attack, strength, defence and the strength bonus (for that max hit).
+hitpoints=910
+attack=75
+strength=87
+defence=75
+param=strengthbonus,50
+param=damagetype,^crush_style
+maxrange=32
+param=attack_anim,mummy_update_civillian_attack
+param=defend_anim,mummy_update_civillian_defend
+param=death_anim,mummy_update_turn_to_ash
 
 // 1959
 [acs_battleships_emptyship]
@@ -61462,6 +61568,15 @@ desc=A tightly-wrapped monster.
 param=attack_anim,mummy_update_civillian_attack
 param=defend_anim,mummy_update_civillian_defend
 param=death_anim,mummy_update_turn_to_ash
+// 910 life points, melee, no poison and a max hit of 240 are the 2011 wiki's Mummy page.
+// STAND-IN: attack, strength, defence and the strength bonus (for that max hit).
+hitpoints=910
+attack=85
+strength=95
+defence=85
+param=strengthbonus,86
+param=damagetype,^crush_style
+maxrange=32
 
 // 1962
 [deserttreasure_mummy_3]
@@ -61585,6 +61700,14 @@ cursorattack=cursor_attack
 desc=I think they're some kind of beetle...
 param=attack_anim,scarab_attack
 param=death_anim,scarab_spiral_rev
+// STAND-IN: life points, combat stats and poison; the 2011 wiki says only that they poison.
+hitpoints=250
+attack=70
+strength=40
+defence=60
+param=damagetype,^crush_style
+param=poison_severity,34
+maxrange=32
 
 // 1970
 [azzanadra]
@@ -61701,6 +61824,18 @@ head2=model_39275
 unknown119=2
 cursorattack=cursor_attack
 desc=The warrior of darkness.
+// 900 life points, level 103, from the Damis page. STAND-IN: attack, strength, defence,
+// strength bonus (max hit near 290), attack speed in ticks and animation.
+hitpoints=900
+attack=120
+strength=120
+defence=120
+param=strengthbonus,80
+param=attackrate,4
+param=damagetype,^crush_style
+param=attack_anim,human_unarmedpunch
+timer=1
+maxrange=32
 
 // 1975
 [damis_1975]
@@ -61733,6 +61868,18 @@ head2=model_39275
 unknown119=2
 cursorattack=cursor_attack
 desc=The warrior of darkness.
+// 2000 life points, level 174, from the Damis page. STAND-IN: attack, strength, defence,
+// strength bonus, attack speed in ticks and animation.
+hitpoints=2000
+attack=120
+strength=120
+defence=120
+param=strengthbonus,80
+param=attackrate,3
+param=damagetype,^crush_style
+param=attack_anim,human_unarmedpunch
+timer=1
+maxrange=32
 
 // 1976
 [shadow_dog_wild]
@@ -61773,6 +61920,18 @@ model5=model_6366
 unknown119=3
 cursorattack=cursor_attack
 desc=Zamorak's warrior of fire.
+// 1300 life points and level 167 from the Fareed page. STAND-IN: attack, strength, defence,
+// strength bonus (max hit near 360), attack speed and animation.
+hitpoints=1300
+attack=130
+strength=130
+defence=130
+param=strengthbonus,102
+param=attackrate,4
+param=damagetype,^crush_style
+param=attack_anim,human_unarmedpunch
+timer=1
+maxrange=32
 
 // 1978
 [slave_1978]

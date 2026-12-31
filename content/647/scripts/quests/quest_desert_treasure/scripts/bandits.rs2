@@ -1,0 +1,108 @@
+// The camp's bandits: their talk, and their attack on a player wearing Saradomin's or
+// Zamorak's colours.
+[opnpc1,fourdiamonds_sword_bandit_1] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_1] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_1] ~fd_bandit_timer;
+[opnpc1,fourdiamonds_sword_bandit_sitsouth] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_sitsouth] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_sitsouth] ~fd_bandit_timer;
+[opnpc1,fourdiamonds_sword_bandit_sitnorth] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_sitnorth] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_sitnorth] ~fd_bandit_timer;
+[opnpc1,fourdiamonds_sword_bandit_siteast] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_siteast] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_siteast] ~fd_bandit_timer;
+[opnpc1,fourdiamonds_sword_bandit_sitwest] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_sitwest] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_sitwest] ~fd_bandit_timer;
+[opnpc1,fourdiamonds_sword_bandit_free] @fd_bandit_talk;
+[ai_spawn,fourdiamonds_sword_bandit_free] ~fd_bandit_spawn;
+[ai_timer,fourdiamonds_sword_bandit_free] ~fd_bandit_timer;
+
+[label,fd_bandit_talk]
+if (%deserttreasure >= ^desert_complete) {
+    ~chatnpc("<p,neutral>So you're the one who freed Azzanadra from his prison? Thank you, kind <text_gender("sir", "lady")>!");
+    return;
+}
+~chatnpc("<p,neutral>What do you want <text_gender("lad", "lass")>?");
+~chatplayer("<p,neutral>I'm here on an archaeological expedition for the Museum of Varrock.");
+~chatplayer("<p,neutral>I believe there may be some interesting artefacts in the area.");
+switch_int (random(5)) {
+    case 0 : ~chatnpc("<p,neutral>Do I look like I care who you are or where you came from?");
+    case 1 : ~chatnpc("<p,neutral>I have no interest in the world that betrayed my people. Search where you will, you will find nothing.");
+    case 2 : ~chatnpc("<p,neutral>I'm sure there are many secrets buried beneath the sands here.<br>The thing about this being a desert, is that they're likely to stay that way.");
+    case 3 : ~chatnpc("<p,neutral>The gods forsake us, and drove us to this place. Anything of worth has been long gone.");
+    case 4 : ~chatnpc("<p,neutral>You are a crazy <text_gender("man", "woman")>.<br>The only thing you will find out here in the desert is your death.");
+}
+
+// [ai_spawn,_]'s two lines, and the timer that looks for the gods' colours.
+[proc,fd_bandit_spawn]
+%npc_combat_xp_multiplier = npc_param(combat_xp_multiplier);
+%npc_start_coord = npc_coord;
+npc_settimer(5); // STAND-IN: how often they look, not sourced
+
+// The timer is poison's too: while poisoned it runs at poison's pace, and clearing the poison
+// stops it, so it is set again.
+[proc,fd_bandit_timer]
+if (%npc_poison > 0) {
+    ~npc_poison_timer;
+    if (%npc_poison = 0) {
+        npc_settimer(5);
+    }
+}
+if (npc_getmode = opplayer2) {
+    return;
+}
+huntall(npc_coord, 5, ^vis_lineofsight); // STAND-IN: 5 tiles, the range is not sourced
+while (huntnext = true) {
+    if (~fd_wears_god_item = true) {
+        npc_setmode(opplayer2);
+        return;
+    }
+}
+
+// The worn items whose name has Saradomin's or Zamorak's.
+[proc,fd_wears_god_item]()(boolean)
+if (inv_total(worn, zamrobebottom) > 0 | inv_total(worn, zamrobetop) > 0 | inv_total(worn, saradomin_cape) > 0 | inv_total(worn, zamorak_cape) > 0) {
+    return(true);
+}
+if (inv_total(worn, saradomin_staff) > 0 | inv_total(worn, zamorak_staff) > 0 | inv_total(worn, rune_platebody_saradomin) > 0 | inv_total(worn, rune_platelegs_saradomin) > 0) {
+    return(true);
+}
+if (inv_total(worn, rune_full_helm_saradomin) > 0 | inv_total(worn, rune_kiteshield_saradomin) > 0 | inv_total(worn, rune_plateskirt_saradomin) > 0 | inv_total(worn, trail_saradomin_vambraces) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_saradomin_chest) > 0 | inv_total(worn, trail_saradomin_chaps) > 0 | inv_total(worn, trail_saradomin_coif) > 0 | inv_total(worn, trail_saradomin_staff) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_saradomin_cloak) > 0 | inv_total(worn, trail_saradomin_mitre) > 0 | inv_total(worn, trail_saradomin_robe_t) > 0 | inv_total(worn, trail_saradomin_robe_l) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_saradomin_scarf) > 0 | inv_total(worn, trail_saradomin_godbow) > 0 | inv_total(worn, trail_saradomin_arrow) > 0 | inv_total(worn, castlewars_saradomin_banner) > 0) {
+    return(true);
+}
+if (inv_total(worn, castlewars_hood_saradomin_prize) > 0 | inv_total(worn, castlewars_cloak_saradomin_prize) > 0 | inv_total(worn, castlewars_halo_saradomin) > 0 | inv_total(worn, makinghistory_saradomin_polestaff) > 0) {
+    return(true);
+}
+if (inv_total(worn, godwars_saradomin_completed_godsword) > 0 | inv_total(worn, rune_platebody_zamorak) > 0 | inv_total(worn, rune_platelegs_zamorak) > 0 | inv_total(worn, rune_full_helm_zamorak) > 0) {
+    return(true);
+}
+if (inv_total(worn, rune_kiteshield_zamorak) > 0 | inv_total(worn, rune_plateskirt_zamorak) > 0 | inv_total(worn, trail_zamorak_vambraces) > 0 | inv_total(worn, trail_zamorak_chest) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_zamorak_chaps) > 0 | inv_total(worn, trail_zamorak_coif) > 0 | inv_total(worn, trail_zamorak_staff) > 0 | inv_total(worn, trail_zamorak_cloak) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_zamorak_mitre) > 0 | inv_total(worn, trail_zamorak_robe_t) > 0 | inv_total(worn, trail_zamorak_robe_l) > 0 | inv_total(worn, trail_zamorak_scarf) > 0) {
+    return(true);
+}
+if (inv_total(worn, trail_zamorak_godbow) > 0 | inv_total(worn, trail_zamorak_arrow) > 0 | inv_total(worn, castlewars_zamorak_banner) > 0 | inv_total(worn, castlewars_hood_zamorak_prize) > 0) {
+    return(true);
+}
+if (inv_total(worn, castlewars_cloak_zamorak_prize) > 0 | inv_total(worn, castlewars_halo_zamorak) > 0 | inv_total(worn, makinghistory_zamorak_polestaff) > 0 | inv_total(worn, godwars_zamorak_completed_godsword) > 0) {
+    return(true);
+}
+if (inv_total(worn, godwars_zamorak_spear) > 0 | inv_total(worn, godwars_saradomin_sword) > 0) {
+    return(true);
+}
+return(false);

@@ -1,0 +1,72 @@
+// Garlic and spice into Malak's pot of blood.
+
+[opheldu,garlic]
+if (last_useitem = pestle_and_mortar) {
+    inv_del(inv, garlic, 1);
+    inv_add(inv, fd_crushed_garlic, 1);
+    anim(human_herbing_grind, 0);
+    mes("You crush the garlic into a fine powder.");
+    return;
+}
+if (~desert_pot_takes_garlic(last_useitem) = true) {
+    mes("You need to crush the garlic before adding it to the pot.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[opheldu,fd_crushed_garlic]
+~desert_pot_add(fd_crushed_garlic, last_useitem);
+
+[opheldu,fd_silver_pot_blood] @desert_pot_used(last_item, last_useitem);
+[opheldu,fd_silver_pot_blood_blessed] @desert_pot_used(last_item, last_useitem);
+[opheldu,fd_silver_pot_blood_garlic] @desert_pot_used(last_item, last_useitem);
+[opheldu,fd_silver_pot_blood_garlic_blessed] @desert_pot_used(last_item, last_useitem);
+[opheldu,fd_silver_pot_blood_spiced] @desert_pot_used(last_item, last_useitem);
+[opheldu,fd_silver_pot_blood_spiced_blessed] @desert_pot_used(last_item, last_useitem);
+
+[label,desert_pot_used](obj $pot, obj $used)
+if ($used = garlic) {
+    if (~desert_pot_takes_garlic($pot) = true) {
+        mes("You need to crush the garlic before adding it to the pot.");
+        return;
+    }
+}
+~desert_pot_add($used, $pot);
+
+[proc,desert_pot_takes_garlic](obj $pot)(boolean)
+switch_obj ($pot) {
+    case fd_silver_pot_blood, fd_silver_pot_blood_blessed, fd_silver_pot_blood_spiced, fd_silver_pot_blood_spiced_blessed : return(true);
+    case default : return(false);
+}
+
+[proc,desert_pot_add](obj $ingredient, obj $pot)
+def_namedobj $result = null;
+if ($ingredient = fd_crushed_garlic) {
+    switch_obj ($pot) {
+        case fd_silver_pot_blood : $result = fd_silver_pot_blood_garlic;
+        case fd_silver_pot_blood_blessed : $result = fd_silver_pot_blood_garlic_blessed;
+        case fd_silver_pot_blood_spiced : $result = fd_silver_pot_blood_garlic_spiced;
+        case fd_silver_pot_blood_spiced_blessed : $result = fd_silver_pot_blood_garlic_spiced_blessed;
+        case default : $result = null;
+    }
+} else if ($ingredient = spicespot) {
+    switch_obj ($pot) {
+        case fd_silver_pot_blood : $result = fd_silver_pot_blood_spiced;
+        case fd_silver_pot_blood_blessed : $result = fd_silver_pot_blood_spiced_blessed;
+        case fd_silver_pot_blood_garlic : $result = fd_silver_pot_blood_garlic_spiced;
+        case fd_silver_pot_blood_garlic_blessed : $result = fd_silver_pot_blood_garlic_spiced_blessed;
+        case default : $result = null;
+    }
+}
+if ($result = null) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_del(inv, $ingredient, 1);
+inv_del(inv, $pot, 1);
+inv_add(inv, $result, 1);
+if ($ingredient = spicespot) {
+    mes("You add some spices to the pot.");
+    return;
+}
+mes("You add some crushed garlic to the pot.");

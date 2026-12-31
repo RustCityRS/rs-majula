@@ -115,6 +115,10 @@ if (inv_total(inv, rope) > 0) {
 ~send_quest_progress(^questlist_senntisten, %mah4_main, ^senntisten_complete);
 
 [opnpc1,archaeological_expert]
+// Desert Treasure: its talk, while The Temple at Senntisten has none for him.
+if (%deserttreasure > ^desert_not_started & (%mah4_main < ^senntisten_told_of_nabanik | %mah4_main > ^senntisten_got_certificate)) {
+    @desert_balando;
+}
 if (%mah4_main < ^senntisten_told_of_nabanik | %mah4_main > ^senntisten_got_certificate) {
     return;
 }

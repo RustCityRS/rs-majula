@@ -1,0 +1,341 @@
+// The Diamond of Shadow: Rasolo, the bandits' chest, the ring of visibility, the ladder it shows
+// and Damis. The lines are the 2011 transcript's.
+
+[opnpc1,shadow_warrior_rasool]
+if (%deserttreasure < ^desert_hunt | %deserttreasure >= ^desert_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%fd_shadowwarrior_quest = 0) {
+    @desert_rasolo_offer;
+}
+if (%fd_shadowwarrior_quest = ^desert_shadow_agreed) {
+    @desert_rasolo_cross;
+}
+if (inv_total(inv, fd_ring_visibility) = 0 & inv_total(bank, fd_ring_visibility) = 0 & inv_total(worn, fd_ring_visibility) = 0) {
+    ~chatplayer("<p,neutral>I lost that ring you gave me...");
+    ~chatnpc("<p,neutral>Then by all means, take another. Only a foolish merchant would give away his only stock!");
+    if (inv_freespace(inv) > 0) {
+        inv_add(inv, fd_ring_visibility, 1);
+    }
+    return;
+}
+~chatnpc("<p,quiz>So how goes your quest?<br />Did you manage to find the Diamond you were looking for yet?");
+~chatplayer("<p,sad>Not yet...");
+~chatnpc("<p,neutral>Well, his lair is very close to here. I suggest you look around for it.");
+
+// His shop is not built: its stock and prices are unsourced.
+[opnpc3,shadow_warrior_rasool]
+~displaymessage(^dm_default);
+
+[label,desert_rasolo_offer]
+if (%fd_shadowwar_intro = ^true) {
+    ~chatplayer("<p,quiz>Where can I find this Damis again?");
+    ~chatnpc("<p,neutral>I have already told you, he is of the shadows.<br />You will see neither him nor his lair without the aid of magic.");
+    @desert_rasolo_help;
+}
+~chatnpc("<p,happy>Greetings friend.<br />I am Rasolo, the famous merchant.<br />Would you care to see my wares?");
+switch_int (~p_choice3("Yes", 1, "No", 2, "Ask about the Diamonds of Azzanadra", 3)) {
+    case 1 : ~displaymessage(^dm_default);
+    case 3 : @desert_rasolo_diamonds;
+}
+
+[label,desert_rasolo_diamonds]
+~chatplayer("<p,neutral>No, actually I was looking for something specific...");
+~chatnpc("<p,quiz>Hmmmm?<br />And what would that be?");
+~chatplayer("<p,neutral>I am looking for one of the Diamonds of Azzanadra. I have reason to believe it may be somewhere around here...");
+~chatnpc("<p,neutral>Ahhh...<br />The Shadow Diamond...");
+~chatnpc("<p,neutral>I know the object of which you speak.<br />It is guarded by a fearsome warrior known as Damis, they say, who lives in the shadows, invisible to prying eyes...");
+~chatplayer("<p,quiz>How can I find this 'Damis' then?");
+%fd_shadowwar_intro = ^true;
+@desert_rasolo_help;
+
+[label,desert_rasolo_help]
+~chatnpc("<p,neutral>Well now... perhaps we can help each other out here.");
+~chatnpc("<p,neutral>I have in my possession a small trinket, a ring, that allows its wearer to see the unseen...");
+~chatplayer("<p,quiz>How much do you want for it?");
+~chatnpc("<p,neutral>Ah, but it is not for sale...<br /><br />As such...");
+~chatnpc("<p,neutral>I am offering to trade it for an item that was rightfully mine, but that was stolen by a bandit named Laheeb.");
+~chatnpc("<p,neutral>The item in question is a gilded cross, that has some sentimental value to myself.<br />I wish for you to recover this item for me, and I will happily let you have my ring of visibility.");
+~chatplayer("<p,quiz>Where can I find this Laheeb?");
+~desert_rasolo_laheeb;
+~chatnpc("<p,neutral>He will have hidden his stolen treasure somewhere in that village. I am sure of it.<br />When you find his loot, you will find my gilded cross. Return it to me, and I will reward you with my ring of visibility, so that you may find Damis.<br />Does this seem fair to you?");
+if (~p_choice2_header("Yes", 1, "No", 2, "Select an Option") = 1) {
+    ~chatplayer("<p,happy>Not a problem.<br />I'll be back with your cross before you know it.");
+    %fd_shadowwarrior_quest = ^desert_shadow_agreed;
+    return;
+}
+~chatplayer("<p,neutral>Sounds like too much effort to me.<br />I'll find this Damis by myself.");
+~chatnpc("<p,neutral>As you wish.");
+
+[proc,desert_rasolo_laheeb]
+~chatnpc("<p,neutral>Well, as a travelling merchant I have roamed these lands for many years...");
+~chatnpc("<p,neutral>To the far east of here there is an area that is dry, and barren like the desert...<br />it is called...");
+~chatplayer("<p,quiz>Al Kharid?");
+~chatnpc("<p,neutral>...Yes, Al Kharid.<br />Now, to the south of Al Kharid there is a passageway, it is called the...");
+~chatplayer("<p,neutral>Shantay Pass.");
+~chatnpc("<p,neutral>...Yes.<br />I didn't realise you had travelled there yourself.");
+~chatnpc("<p,neutral>Anyway, when you have gone through the Shantay Pass, you will find yourself in a hostile desert...<br />You will need to bring water with you to keep your life. Now, to the south-west of this pass, you will find a small village...");
+~chatplayer("<p,neutral>The Bedabin camp.");
+~chatnpc("<p,quiz>If you know where Laheeb lives, why did you ask me?");
+~chatplayer("<p,neutral>I don't.<br />Sorry, please continue.");
+~chatnpc("<p,neutral>Well, okay then.<br />Anyway, south of this encampment there is an area where few have ever been...<br />It is a village of murderous bandits, and treacherous thieves...<br />This is where Laheeb makes his home.");
+
+[label,desert_rasolo_cross]
+~chatnpc("<p,quiz>Have you retrieved my gilded cross for me yet?");
+if (inv_total(inv, fd_sword_cross) > 0) {
+    inv_del(inv, fd_sword_cross, 1);
+    inv_add(inv, fd_ring_visibility, 1);
+    %fd_shadowwarrior_quest = ^desert_shadow_ringed;
+    ~chatplayer("<p,happy>Yes I have!");
+    ~chatnpc("<p,happy>Excellent, excellent.<br />Here, take this ring. While you wear it, you will be able to see the things that live in shadows...");
+    ~chatnpc("<p,neutral>And you will be able to find the entrance to Damis' lair.");
+    return;
+}
+~chatplayer("<p,sad>No, not yet...");
+~chatnpc("<p,quiz>Well what seems to be the problem?");
+switch_int (~p_choice3("Where can I find Laheeb?", 1, "Can't I just buy your ring?", 2, "Is Damis near here, then?", 3)) {
+    case 1 :
+        ~chatplayer("<p,quiz>Where can I find this Laheeb?");
+        ~desert_rasolo_laheeb;
+    case 2 :
+        ~chatplayer("<p,quiz>Can't I just buy your ring?");
+        ~chatnpc("<p,neutral>No, it is not for sale.<br />Some things are more important than money, and the return of my gilded cross is one of them.");
+    case 3 :
+        ~chatplayer("<p,quiz>Is Damis near here, then?");
+        ~chatnpc("<p,neutral>You would be surprised to know just how close he is...");
+}
+
+// The bandits' secure chest. STAND-IN: each of its three locks gives way 3 times in 4.
+[oploc1,fd_bandit_shutchest]
+if (%deserttreasure < ^desert_hunt | %fd_shadowwarrior_quest = 0) {
+    ~chatplayer("<p,neutral>These bandits are hostile enough without me trying to rob them!");
+    return;
+}
+if (inv_total(inv, fd_sword_cross) > 0) {
+    mes("You find nothing of interest inside the chest.");
+    return;
+}
+p_arrivedelay;
+~mesbox("Your skill as a thief allows you to see some kind of elaborate booby trapped locking mechanism on this chest.");
+if (~p_choice2_header("Yes", 1, "No", 2, "Try to open the chest?") ! 1) {
+    return;
+}
+if (stat(thieving) < 53) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (inv_total(inv, lockpick) = 0) {
+    mes("You need a lockpick for this lock.");
+    return;
+}
+// A queue, not this script: delaying after the choice leaves its resume buttons set, and the
+// next dialogue's continue button would be refused.
+queue(desert_chest_pick, 0, 0);
+
+[queue,desert_chest_pick](int $unused)
+mes("You attempt to pick the first lock...");
+p_delay(1);
+if (random(4) = 0) {
+    @desert_chest_snaps;
+}
+mes("...You successfully picked the first lock!");
+mes("You attempt to pick the second lock...");
+p_delay(1);
+if (random(4) = 0) {
+    @desert_chest_snaps;
+}
+mes("...You successfully picked the second lock!");
+mes("You attempt to pick the final lock...");
+p_delay(1);
+if (random(4) = 0) {
+    @desert_chest_snaps;
+}
+mes("You manage to pick final lock.");
+if (inv_freespace(inv) = 0) {
+    ~displaymessage(^dm_default);
+    return;
+}
+inv_add(inv, fd_sword_cross, 1);
+mes("Inside the chest, hidden under some rags, you find a Gilded Cross.");
+
+[label,desert_chest_snaps]
+mes("...and fail. The locking mechanism has reset itself.");
+inv_del(inv, lockpick, 1);
+mes("Your lock pick snapped while attempting to pick the lock.");
+~damage_self(add(20, random(11)));
+
+// The ladder is there only while the ring is worn. Called wherever worn objs change.
+[proc,desert_ring_sync]
+if (inv_getobj(worn, ^wearpos_ring) = fd_ring_visibility) {
+    %fd_ladder_present = 1;
+} else {
+    %fd_ladder_present = 0;
+}
+
+[oploc1,fd_shadowladder1]
+if (%fd_ladder_present = 0) {
+    return;
+}
+def_coord $spot = map_findsquare(0_41_79_5_16, 1, 1, ^map_findsquare_none);
+if ($spot = null) {
+    return;
+}
+p_arrivedelay;
+~climb_ladder($spot, false);
+
+// STAND-IN: Damis's part of the cave is these zones, read off the guide's way to him.
+[zone,0_42_79_40_32] ~desert_damis_approach;
+[zone,0_42_79_48_32] ~desert_damis_approach;
+[zone,0_42_79_40_40] ~desert_damis_approach;
+[zone,0_42_79_48_40] ~desert_damis_approach;
+
+[proc,desert_damis_approach]
+if (%deserttreasure >= ^desert_hunt & %deserttreasure < ^desert_complete & %fd_shadowwarrior_quest >= ^desert_shadow_ringed) {
+    queue(desert_damis_rises, 0, 0);
+}
+
+[queue,desert_damis_rises](int $unused)
+if (inv_getobj(worn, ^wearpos_ring) ! fd_ring_visibility) {
+    return;
+}
+if (%fd_shadowwarrior_quest = ^desert_shadow_won) {
+    if (inv_total(inv, fd_dark_diamond) = 0 & inv_total(bank, fd_dark_diamond) = 0 & inv_total(worn, fd_dark_diamond) = 0 & %fd_column_shadow = 0) {
+        ~desert_give_shadow_diamond;
+        mes("The Diamond of Shadow seems to have mystically found its way back here...");
+    }
+    return;
+}
+if (npc_find(coord, fd_damis_normal, 20, 0) = true) {
+    return;
+}
+if (npc_find(coord, damis_1975, 20, 0) = true) {
+    return;
+}
+if (%fd_shadowwarrior_quest = ^desert_shadow_unmasked) {
+    ~desert_damis_second_form;
+    return;
+}
+def_coord $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+mes("A voice seems to come from the walls around you;");
+mes("'You... do not be... long in this... place...");
+mes("Turn... back now, or... prepare... to meet your... doom...'");
+npc_add($spot, fd_damis_normal, ^desert_fight_stays);
+%npc_attacking_uid = uid;
+npc_say("You should... have listened to me!");
+npc_setmode(opplayer2);
+
+[proc,desert_damis_second_form]
+def_coord $spot = map_findsquare(coord, 1, 2, ^map_findsquare_lineofwalk);
+if ($spot = null) {
+    return;
+}
+npc_add($spot, damis_1975, ^desert_fight_stays);
+%npc_attacking_uid = uid;
+npc_setmode(opplayer2);
+
+[proc,desert_give_shadow_diamond]
+if (inv_freespace(inv) = 0) {
+    obj_add(coord, fd_dark_diamond, 1, ^lootdrop_duration);
+    return;
+}
+inv_add(inv, fd_dark_diamond, 1);
+
+[opnpc2,fd_damis_normal]
+@player_combat_start;
+
+[apnpc2,fd_damis_normal]
+@player_combat_start_ap;
+
+[opnpc2,damis_1975]
+@player_combat_start;
+
+[apnpc2,damis_1975]
+@player_combat_start_ap;
+
+[ai_timer,fd_damis_normal]
+~desert_damis_leaves;
+
+[ai_timer,damis_1975]
+~desert_damis_leaves;
+
+[proc,desert_damis_leaves]
+if (finduid(%npc_attacking_uid) = false) {
+    npc_del;
+    return;
+}
+if (%death = ^true | npc_range(coord) > 20) {
+    npc_del;
+}
+
+[ai_opplayer2,fd_damis_normal]
+if (~desert_damis_ready = false) {
+    return;
+}
+~npc_meleeattack;
+
+// STAND-IN: he shouts on 1 attack in 6.
+[ai_opplayer2,damis_1975]
+if (~desert_damis_ready = false) {
+    return;
+}
+switch_int (random(36)) {
+    case 0 : npc_say("Your pathetic skill won't help you now!");
+    case 1 : npc_say("You are no match for my power!");
+    case 2 : npc_say("You will regret ever coming here!");
+    case 3 : npc_say("I will crush you utterly!");
+    case 4 : npc_say("I... am... invincible!");
+    case 5 : npc_say("Taste my blade and feel my wrath!");
+}
+~npc_meleeattack;
+// His second form drains prayer with every hit, a zero too.
+stat_sub(prayer, add(3, random(3)), 0);
+
+[proc,desert_damis_ready]()(boolean)
+if (%death = ^true) {
+    npc_setmode(null);
+    return(false);
+}
+if (%npc_action_delay > map_clock) {
+    return(false);
+}
+if (~npc_check_notcombat = false) {
+    npc_setmode(null);
+    return(false);
+}
+if (~npc_check_notcombat_self = false) {
+    return(false);
+}
+anim(%com_defendanim, 0);
+npc_anim(npc_param(attack_anim), 0);
+return(true);
+
+[ai_queue3,fd_damis_normal]
+npc_say("Now I show... you... my true... power!");
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_damis_unmasked, 0, 0);
+}
+
+[queue,desert_damis_unmasked](int $unused)
+if (%fd_shadowwarrior_quest ! ^desert_shadow_ringed & %fd_shadowwarrior_quest ! ^desert_shadow_unmasked) {
+    return;
+}
+%fd_shadowwarrior_quest = ^desert_shadow_unmasked;
+~desert_damis_second_form;
+
+[ai_queue3,damis_1975]
+gosub(npc_default_death);
+if (npc_findhero = ^true) {
+    queue(desert_damis_slain, 0, 0);
+}
+
+[queue,desert_damis_slain](int $unused)
+if (%fd_shadowwarrior_quest ! ^desert_shadow_unmasked) {
+    return;
+}
+%fd_shadowwarrior_quest = ^desert_shadow_won;
+~desert_give_shadow_diamond;

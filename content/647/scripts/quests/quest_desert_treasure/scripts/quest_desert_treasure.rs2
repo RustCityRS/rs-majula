@@ -1,0 +1,27 @@
+// Desert Treasure, part 1: the start and the research chain. Lines: the 2011 wiki's
+// Transcript:Desert Treasure.
+
+// Cache 786 struct_541's levels and the quests it requires.
+[proc,desert_requirements]()(boolean)
+if (stat_base(slayer) < 10 | stat_base(firemaking) < 50 | stat_base(magic) < 50 | stat_base(thieving) < 53) {
+    return(false);
+}
+if (%itexamlevel < ^itexam_complete | %desertrescue < ^desertrescue_complete | %ikov < ^ikov_completed_armadyl) {
+    return(false);
+}
+if (%priestperil < ^priestperil_complete | %troll_quest < ^troll_complete | %waterfall_quest < ^waterfall_complete) {
+    return(false);
+}
+return(true);
+
+// Asks for the list's colour to be redrawn on a new stage.
+[proc,desert_stage](int $stage)
+%deserttreasure = $stage;
+~send_quest_progress(^questlist_desert_treasure, %deserttreasure, ^desert_complete);
+if ($stage = ^desert_hunt) {
+    settimer(desert_stranger, ^desert_stranger_clock);
+}
+
+// The journal's 2011 text is not sourced: the title alone.
+[label,questlist_desert_treasure]
+~quest_journal("Desert Treasure", "");

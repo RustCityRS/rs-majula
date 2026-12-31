@@ -1,0 +1,91 @@
+// Desert Treasure. 0 and ^desert_complete (general/configs/quest.constant) come from the
+// cache; every number between is unsourced.
+^desert_not_started = 0
+^desert_etchings = 1
+^desert_delivered = 2
+^desert_translated = 3
+^desert_handed_over = 4
+^desert_partners = 5
+^desert_drank = 6
+^desert_diamonds = 7
+// Eblis is gathering the ingredients (unsourced number).
+^desert_gathering = 8
+// The mirrors stand: cache 786's fourdiamonds_elder2 shows from 10.
+^desert_mirrors = 10
+// Eblis has explained them (unsourced number).
+^desert_hunt = 11
+// unsourced stage number: cache 786 shows azzanadra at 13 and 14.
+^desert_pyramid = 13
+
+// STAND-IN: how often the pyramid's floor traps are tried, and the 1-in-N chance by weight
+// (grams). The 2011 wiki says only "less likely" at 20 kg or less and "almost not" at 0.
+^desert_trap_clock = 5
+^desert_trap_odds = 20
+^desert_trap_odds_light = 40
+^desert_trap_odds_none = 80
+^desert_trap_light = 20000
+// STAND-IN: how often a scarab swarm boils out (1 in N per trap try), how often a sarcophagus
+// holds a mummy, how long either stays and how long the pit shows.
+^desert_scarab_odds = 50
+^desert_sarcophagus_odds = 5
+^desert_monster_stays = 200
+^desert_pit_stays = 5
+// STAND-IN: where the traps and the portal put a player: by the pyramid's south side.
+^desert_pyramid_outside = 0_50_45_33_2
+// STAND-IN: where the back entrance comes out in the altar room.
+^desert_altar_entry = 0_50_145_33_42
+
+// STAND-IN: the Stranger's clock (100 ticks) and 1 in 5 chance per tick of it; the 2011 wiki says
+// only that he "sometimes" comes while a diamond is carried.
+^desert_stranger_clock = 100
+^desert_stranger_odds = 5
+// STAND-IN: how long an unfought Stranger stays, not sourced.
+^desert_stranger_stays = 300
+// STAND-IN: how long a mirror's view is held, not sourced.
+^desert_mirror_hold = 6
+
+// fdvw_subquest, the Blood Diamond (unsourced numbers): Malak's bargain struck, how to kill
+// Dessous asked, Dessous dead, the diamond given.
+^desert_blood_agreed = 1
+^desert_blood_asked = 2
+^desert_blood_slain = 3
+^desert_blood_given = 4
+
+// STAND-IN: the distance Dessous teleports beyond, how long he stays, how often his bats come
+// (1 in 4) and how long his parting words hang before he goes; none is sourced.
+^desert_dessous_reach = 4
+^desert_dessous_stays = 1000
+^desert_dessous_bat_odds = 4
+^desert_dessous_parting = 3
+
+// fd_shadowwarrior_quest, the Shadow Diamond (unsourced numbers): Rasolo's cross promised, the
+// ring given, Damis's first form dead, the diamond won.
+^desert_shadow_agreed = 1
+^desert_shadow_ringed = 2
+^desert_shadow_unmasked = 3
+^desert_shadow_won = 4
+
+// STAND-IN: the smoke bites every 20 ticks for 200 and leaves 10 life points; how long Fareed and
+// Damis stay unfought. None is sourced. A torch burns for 5 minutes: the RuneScape Wiki quick
+// guide of today, no 2011 page gives the time.
+^desert_smoke_every = 20
+^desert_smoke_damage = 200
+^desert_smoke_floor = 10
+^desert_torch_burns = 500
+^desert_fight_stays = 1000
+
+// fd_icewarrior_subquest, the Ice Diamond (unsourced numbers): sweet food given, the deal made,
+// the child has spoken of the gate, the parents home, the diamond given.
+^desert_ice_fed = 1
+^desert_ice_agreed = 2
+^desert_ice_gate = 3
+^desert_ice_home = 4
+^desert_ice_won = 5
+
+// The ice wind takes 10 life points and one of each stat (the Ice Path wiki page). STAND-IN: it
+// bites every 20 ticks and leaves 10 life points; Kamil's freeze holds for 8 ticks.
+^desert_ice_every = 20
+^desert_ice_damage = 10
+^desert_ice_floor = 10
+^desert_kamil_freeze = 8
+^desert_ice_trolls = 5
