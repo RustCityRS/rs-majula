@@ -208,8 +208,11 @@ switch_coord (loc_coord) {
     case default : @unhandled_stairs(loc_coord);
 }
 
-[oploc1,spiralstairs]
-// Climb up
+[oploc1,spiralstairs] @spiralstairs_climb_up;
+// 2011's Canifis tavern stairs on 289's tiles (3501,3475).
+[oploc1,canafis_spiralstairs] @spiralstairs_climb_up;
+
+[label,spiralstairs_climb_up]
 switch_coord (loc_coord) {
     case 0_50_50_4_7 : p_telejump(1_50_50_5_9); // Lumbridge Castle South - level 0
     case 0_50_50_4_29 : p_telejump(1_50_50_5_28); // Lumbridge Castle North - level 0
@@ -316,8 +319,10 @@ switch_coord (loc_coord) {
     case default : @loc_tele_2011_op(3);
 }
 
-[oploc1,spiralstairstop]
-// Climb down
+[oploc1,spiralstairstop] @spiralstairs_climb_down;
+[oploc1,staircase_24926] @spiralstairs_climb_down;
+
+[label,spiralstairs_climb_down]
 switch_coord (loc_coord) {
     case 2_50_50_5_8 : p_telejump(1_50_50_5_9); // Lumbridge Castle South - level 2
     case 2_50_50_5_29 : p_telejump(1_50_50_5_28); // Lumbridge Castle North - level 2

@@ -16395,6 +16395,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=The doors to the Magic Guild.
+category=double_door_open_and_close_left
+param=next_loc_stage,inaccastledoubledoorl
+param=open_sound,null
 
 // 1601
 [magicguild_door_r]
@@ -16407,6 +16410,9 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=The doors to the Magic Guild.
+category=double_door_open_and_close_right
+param=next_loc_stage,inaccastledoubledoorr
+param=open_sound,null
 
 // 1602
 [timberwall]
@@ -147835,6 +147841,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1140
 desc=A grand door.
+category=door_left_closed
+param=next_loc_stage,fai_falador_opencastledoubledoorl
 
 // 11717
 [fai_falador_double_door_l]
@@ -147957,7 +147965,7 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1140
 desc=A grand door.
-category=door_closed
+category=door_right_closed
 param=next_loc_stage,fai_falador_opencastledoubledoorr
 
 // 11722
@@ -147983,6 +147991,8 @@ name=Castle door
 occlude=yes
 unknown170=1140
 desc=A grand door.
+category=door_left_opened
+param=next_loc_stage,fai_falador_castledoubledoorl
 
 // 11723
 [fai_falador_opencastledoubledoorr]
@@ -148008,7 +148018,7 @@ name=Castle door
 occlude=yes
 unknown170=1140
 desc=A grand door.
-category=door_opened
+category=door_right_opened
 param=next_loc_stage,fai_falador_castledoubledoorr
 
 // 11724
@@ -291312,6 +291322,8 @@ model=1,model_25036
 name=Gate
 cursor1=1,cursor_open
 desc=A gate.
+category=door_left_closed
+param=next_loc_stage,gate_24373
 
 // 24370
 [gate_24370]
@@ -291330,6 +291342,8 @@ model=1,model_25036
 name=Gate
 cursor1=1,cursor_open
 desc=A gate.
+category=door_right_closed
+param=next_loc_stage,gate_24374
 
 // 24371
 [vkq3_temple_floor_symbol_06]
@@ -291365,6 +291379,8 @@ recol2d=10499
 model=1,model_25036
 name=Gate
 desc=A gate.
+category=door_left_opened
+param=next_loc_stage,gate_24369
 
 // 24374
 [gate_24374]
@@ -291381,6 +291397,8 @@ recol2d=10499
 model=1,model_25036
 name=Gate
 desc=A gate.
+category=door_right_opened
+param=next_loc_stage,gate_24370
 
 // 24375
 [door_24375]
@@ -320286,6 +320304,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1170
 desc=A large double door.
+category=door_left_closed
+param=next_loc_stage,edge_jail_wall_door_l_open
 
 // 26907
 [edge_jail_wall_door_l_open]
@@ -320305,6 +320325,8 @@ name=Large door
 occlude=yes
 unknown170=1170
 desc=A large double door.
+category=door_left_opened
+param=next_loc_stage,edge_jail_wall_door_l
 
 // 26908
 [edge_jail_wall_door_r]
@@ -320326,7 +320348,7 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=1170
 desc=A large double door.
-category=door_closed
+category=door_right_closed
 param=next_loc_stage,edge_jail_wall_door_r_open
 
 // 26909
@@ -320348,7 +320370,7 @@ name=Large door
 occlude=yes
 unknown170=1170
 desc=A large double door.
-category=door_opened
+category=door_right_opened
 param=next_loc_stage,edge_jail_wall_door_r
 
 // 26910
@@ -320369,6 +320391,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=A large double door.
+category=door_left_closed
+param=next_loc_stage,edge_door_l_open
 
 // 26911
 [edge_door_l_open]
@@ -320387,6 +320411,8 @@ name=Large door
 occlude=yes
 unknown170=960
 desc=A large double door.
+category=door_left_opened
+param=next_loc_stage,edge_door_l
 
 // 26912
 [edge_door_l_open_inactive]
@@ -320423,7 +320449,7 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=960
 desc=A large double door.
-category=door_closed
+category=door_right_closed
 param=next_loc_stage,edge_door_r_open
 
 // 26914
@@ -320444,7 +320470,7 @@ name=Large door
 occlude=yes
 unknown170=960
 desc=A large double door.
-category=door_opened
+category=door_right_opened
 param=next_loc_stage,edge_door_r
 
 // 26915
@@ -417645,6 +417671,8 @@ recolhsl5d=7440
 model=1,model_25029
 name=Gate
 desc=A wooden gate.
+category=gate_main_open
+param=next_loc_stage,area_ardougne_outdoor_fence_gate_left_closed
 
 // 34778
 [area_ardougne_outdoor_fence_gate_right_open]
@@ -417666,6 +417694,8 @@ recolhsl5d=7440
 model=1,model_25030
 name=Gate
 desc=A wooden gate.
+category=gate_outer_open
+param=next_loc_stage,area_ardougne_outdoor_fence_gate_right_closed
 
 // 34779
 [area_ardougne_outdoor_fence_gate_left_closed]
@@ -417688,6 +417718,8 @@ model=1,model_25029
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=gate_main_closed
+param=next_loc_stage,area_ardougne_outdoor_fence_gate_left_open
 
 // 34780
 [area_ardougne_outdoor_fence_gate_right_closed]
@@ -417710,6 +417742,8 @@ model=1,model_25030
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=gate_outer_closed
+param=next_loc_stage,area_ardougne_outdoor_fence_gate_right_open
 
 // 34781
 [area_ardougne_outdoor_trellis]
@@ -418156,6 +418190,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=945
 desc=The door is closed.
+category=reverse_door_closed
+param=next_loc_stage,area_ardougne_door1_open_reverse
 
 // 34810
 [area_ardougne_door1_open_reverse]
@@ -418181,6 +418217,8 @@ name=Door
 occlude=yes
 unknown170=945
 desc=A heavy wooden door.
+category=reverse_door_opened
+param=next_loc_stage,area_ardougne_door1_closed_reverse
 
 // 34811
 [area_ardougne_door2_closed]
@@ -556842,6 +556880,8 @@ model=1,model_25036
 name=Gate
 cursor1=1,cursor_open
 desc=A wooden gate.
+category=door_left_closed
+param=next_loc_stage,gate_24373
 
 // 45853
 [gate_45853]
@@ -556860,6 +556900,8 @@ model=1,model_25036
 name=Gate
 cursor1=1,cursor_open
 desc=A small door in a big gate.
+category=door_right_closed
+param=next_loc_stage,gate_24374
 
 // 45854
 [gate_45854]

@@ -1,8 +1,12 @@
 // The spirit trees (289's areas/area_gnome/scripts/spirit_tree.rs2), line for line. 289's ent
 // (1293, the Gnome Stronghold's tree) is named stronghold_ent at 647 and its stronghold_ent
 // (1294, the village's) is ent: the triggers follow the ids. Cache 786's trees also have a
-// Teleport op and 2011 picks the destination on its own screen; neither is ported here.
-[oploc1,stronghold_ent] // gnome stronghold tree
+// Teleport op, answered as Talk-to; 2011's own destination screen is not ported here.
+[oploc1,stronghold_ent] @spirit_tree_stronghold;
+// 2011's Teleport op asks what Talk-to asks: 289 has no destination screen.
+[oploc2,stronghold_ent] @spirit_tree_stronghold;
+
+[label,spirit_tree_stronghold] // gnome stronghold tree
 if(%grandtree ! ^grandtree_complete) {
     ~mesbox("The tree doesn't feel like talking.");
     return;
@@ -26,7 +30,10 @@ switch_int(~p_choice3("Tree Gnome Village.", 1, "Forest north of Varrock.", 2, "
 }
 @spirit_tree_tele($end_pos);
  
-[oploc1,ent] // gnome village tree
+[oploc1,ent] @spirit_tree_village;
+[oploc2,ent] @spirit_tree_village;
+
+[label,spirit_tree_village] // gnome village tree
 if(%treequest ! ^tree_complete) {
     ~mesbox("The tree doesn't feel like talking.");
     return;

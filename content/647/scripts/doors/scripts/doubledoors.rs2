@@ -23,14 +23,25 @@
 ~close_reverse_double_doors_right(500, reverse_door_left_opened, loc_param(close_sound));
 
 // for members
-[oploc1,membergatel]
+[oploc1,membergatel] @open_membergate_left;
+[oploc1,membergater] @open_membergate_right;
+
+// 2011's members gates (cache 786): the same pair rebuilt under new ids where
+// 289's membergatel/r stand (e.g. 3312,3331 and 2933,3319). Same Open op, same
+// members rule.
+[oploc1,gate_24369] @open_membergate_left;
+[oploc1,gate_24370] @open_membergate_right;
+[oploc1,gate_45852] @open_membergate_left;
+[oploc1,gate_45853] @open_membergate_right;
+
+[label,open_membergate_left]
 if (map_members = ^false) {
     mes(^mes_members_gate);
     return;
 }
 ~open_double_doors_left(500, door_right_closed, loc_param(open_sound));
 
-[oploc1,membergater]
+[label,open_membergate_right]
 if (map_members = ^false) {
     mes(^mes_members_gate);
     return;
