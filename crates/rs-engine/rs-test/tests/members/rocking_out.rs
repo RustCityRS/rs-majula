@@ -300,6 +300,8 @@ fn seasoned(engine: &mut Engine, client: &HarnessClient) {
     }
     let bit0 = player.vars.get(LIFE).as_int() & 1;
     player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
+    // As a login sets it: zombie pirates and customs officers leave a level 138 alone.
+    player.combat_level = player.get_combat_level();
 }
 
 /// Talks to an npc that wanders or stands in a cell: from each walkable tile near it in turn,

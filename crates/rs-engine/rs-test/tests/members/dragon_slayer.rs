@@ -581,6 +581,7 @@ fn wormbrain_drops_his_piece_and_lives() {
                 player.stats.xp[skill] = 130_344_310;
             }
         }
+        world::ready_to_fight(&mut client);
         let (nid, sx, sz) = npc_near_on(engine, "wormbrain", WORMBRAIN.0, WORMBRAIN.1, 0);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         tele(engine, &mut client, sx, 0, sz);
@@ -690,6 +691,7 @@ fn the_maze_zombie_rat_drops_the_red_key() {
                 player.stats.xp[skill] = 130_344_310;
             }
         }
+        world::ready_to_fight(&mut client);
         let (nid, sx, sz) = npc_near_on(engine, "dragonslayer_giantrat_1_key", 2930, 3252, 0);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         tele(engine, &mut client, sx, 0, sz);
