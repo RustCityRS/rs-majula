@@ -47,6 +47,12 @@
 //!   where the wiki has them peaceful (npc/scripts/peaceful_places.rs2).
 //! - Defence bonuses have no source for these and stay 0.
 //!
+//! Attack ticks and strength bonus are also held against Jagex's own params in cache 742
+//! (7 Nov 2012, the last game before the Evolution of Combat), which cache 786 does not have:
+//! `param_14` is the ticks (no line: 4), `param_641` ten times the strength bonus. The named
+//! params beside them in content/742 are our own copies and are not read. An npc is matched by
+//! debugname and name. Those that differ are in the `.jagex.tsv` list.
+//!
 //! ```text
 //! cargo test -p rs-pack --test npc_combat_stats_647
 //! ```
@@ -69,6 +75,8 @@ const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
 const KNOWN_ROWS: usize = 14;
 const LEVELS_ROWS: usize = 183;
 const DROPS_ROWS: usize = 907;
+const JAGEX: &str = "tests/npc_combat_stats_647.jagex.tsv";
+const JAGEX_ROWS: usize = 437;
 const COLUMNS: [&str; 18] = [
     "npc",
     "life",
@@ -343,4 +351,37 @@ fn combat_values_are_those_of_their_sources() {
         faults.len(),
         faults.join("\n  ")
     );
+}
+
+#[test]
+fn attack_ticks_and_strength_bonus_are_those_of_cache_742() {
+    let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+    let npcs = sections(&repo.join("647/scripts"), "npc");
+    let jagex = sections(&repo.join("742/scripts/_unpack"), "npc");
+    let (mut found, mut matched) = (BTreeMap::new(), 0);
+    for npc in monsters(&repo.join("647"), &npcs) {
+        if !jagex.contains_key(&npc) || value(&jagex, &npc, "name") != value(&npcs, &npc, "name") {
+            continue;
+        }
+        matched += 1;
+        let mut faults = Vec::new();
+        let ticks = ours(&npcs, &npc, "ticks");
+        let theirs = param(&jagex, &npc, "param_14").unwrap_or("4");
+        if ticks != theirs {
+            faults.push(format!("attack ticks {ticks}, Jagex 2012 has {theirs}"));
+        }
+        if let Some(theirs) = param(&jagex, &npc, "param_641") {
+            let theirs: i32 = theirs.parse().unwrap();
+            let bonus = param(&npcs, &npc, "strengthbonus").unwrap_or("0");
+            if bonus.parse::<i32>().unwrap() * 10 != theirs {
+                let theirs = f64::from(theirs) / 10.0;
+                faults.push(format!("strength bonus {bonus}, Jagex 2012 has {theirs}"));
+            }
+        }
+        if !faults.is_empty() {
+            found.insert(npc, faults.join("; "));
+        }
+    }
+    assert!(matched > 1500, "only {matched} npcs matched in cache 742");
+    hold(found, JAGEX, JAGEX_ROWS);
 }
