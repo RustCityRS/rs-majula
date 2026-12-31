@@ -2286,3 +2286,42 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
         );
     });
 }
+
+#[cfg(since_647)]
+#[test]
+fn tindel_restores_a_rusty_sword_for_100_coins() {
+    let _turn = runner::take_turn(&TURN);
+    runner::on_loaded_engine(|engine| {
+        let errors = counters::get(&COUNTERS.script_errors);
+        let mut client = login(engine, "favour_rusty", 0);
+        give(engine, &client, 0, "digsitesword");
+        give_n(engine, &client, 1, "coins", 150);
+        let nid = npcs_named(engine, "tindel_marchant")[0];
+        let c = engine.get_npc(nid).unwrap().npc.pathing.coord;
+        let (x, z) =
+            world::beside(c.y(), c.x(), c.z()).unwrap_or_else(|| beside(c.x(), c.y(), c.z()));
+        engine.harness_telejump(client.pid, x, c.y(), z);
+        settle(engine, &mut client, 3);
+        client.op_npc(3, nid);
+        converse(engine, &mut client, &[], 30);
+        assert_eq!(held(engine, &client, "digsitesword"), 0);
+        assert_eq!(held(engine, &client, "coins"), 50);
+        let got: i32 = [
+            "bronze_sword",
+            "iron_sword",
+            "steel_sword",
+            "mithril_sword",
+            "adamant_sword",
+            "rune_sword",
+        ]
+        .iter()
+        .map(|s| held(engine, &client, s))
+        .sum();
+        assert_eq!(got, 1, "one restored sword");
+        assert_eq!(
+            counters::get(&COUNTERS.script_errors),
+            errors,
+            "script errors"
+        );
+    });
+}

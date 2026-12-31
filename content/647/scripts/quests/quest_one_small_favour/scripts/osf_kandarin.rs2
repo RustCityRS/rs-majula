@@ -316,6 +316,52 @@ inv_add(inv, favour_matress_stodgy, 1);
 %one_small_favour = ^one_small_favour_tindel;
 ~objbox(favour_matress_stodgy, "Tindel gives you a worn out, very poor-looking mattress.", 250, 0, divide(^objbox_height, 2));
 
+// His Give-Sword op: 100 coins (wiki, Rusty sword revid 551690 and Rusty scimitar revid 551689).
+// A sword comes back bronze to rune, iron most often; a scimitar bronze to mithril.
+// STAND-IN "no source for the odds": 2011 gives only the range and that iron is the commonest.
+// No line of his for it is recorded, so the trade says nothing.
+[opnpc3,tindel_marchant]
+def_obj $rusty = digsitesword;
+if (inv_total(inv, digsitesword) = 0) {
+    if (inv_total(inv, deal_rusty_scimitar) = 0) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    $rusty = deal_rusty_scimitar;
+}
+if (inv_total(inv, coins) < 100) {
+    mes("You don't have enough coins.");
+    return;
+}
+def_obj $restored = iron_sword;
+def_int $roll = random(20);
+if ($rusty = digsitesword) {
+    if ($roll < 4) {
+        $restored = bronze_sword;
+    } else if ($roll >= 18) {
+        $restored = rune_sword;
+    } else if ($roll >= 17) {
+        $restored = adamant_sword;
+    } else if ($roll >= 15) {
+        $restored = mithril_sword;
+    } else if ($roll >= 12) {
+        $restored = steel_sword;
+    }
+} else {
+    $restored = iron_scimitar;
+    if ($roll < 5) {
+        $restored = bronze_scimitar;
+    } else if ($roll >= 18) {
+        $restored = mithril_scimitar;
+    } else if ($roll >= 14) {
+        $restored = steel_scimitar;
+    }
+}
+// The rusty one leaves first, so its slot takes the restored one.
+inv_del(inv, $rusty, 1);
+inv_del(inv, coins, 100);
+inv_add(inv, $restored, 1);
+
 [label,tindel_comfy_mattress]
 def_int $option = 0;
 if (inv_total(inv, favour_matress_stodgy) > 0 & inv_total(inv, favour_matress_comfy) > 0) {
