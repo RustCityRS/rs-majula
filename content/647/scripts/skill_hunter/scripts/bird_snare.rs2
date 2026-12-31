@@ -1,0 +1,201 @@
+// 2011's bird snares (2011 Knowledge Base, Hunter: bird snaring). A snare is laid on the
+// player's tile; the trap itself is a loc, run by the unseen npc standing under it. The five
+// birds are caught at 1, 5, 9, 11 and 19 Hunter for 34, 48, 61, 64.67 and 95.2 experience,
+// and one trap may stand at level 1, two at 20, three at 40, four at 60 and five at 80.
+
+[opheld1,hunting_ojibway_bird_snare]
+if (~hunting_can_lay(coord) = false) {
+    return;
+}
+inv_del(inv, hunting_ojibway_bird_snare, 1);
+~hunting_lay_snare;
+
+// "Lay" on a snare on the ground.
+[opobj4,hunting_ojibway_bird_snare]
+if (~hunting_can_lay(coord) = false) {
+    return;
+}
+obj_del;
+~hunting_lay_snare;
+
+[proc,hunting_trap_limit]()(int)
+def_int $level = stat(hunter);
+if ($level >= 80) {
+    return(5);
+}
+if ($level >= 60) {
+    return(4);
+}
+if ($level >= 40) {
+    return(3);
+}
+if ($level >= 20) {
+    return(2);
+}
+return(1);
+
+// No 2011 source gives the words for a refusal, so there are none.
+[proc,hunting_can_lay](coord $coord)(boolean)
+if (%hunting_traps_laid >= ~hunting_trap_limit) {
+    return(false);
+}
+if (map_locaddunsafe($coord) = true | map_blocked($coord) = true) {
+    return(false);
+}
+if (npc_find($coord, hunting_ojibway_trap_npc, 0, ^vis_off) = true) {
+    return(false);
+}
+return(true);
+
+[proc,hunting_lay_snare]
+%hunting_traps_laid = calc(%hunting_traps_laid + 1);
+anim(human_laytrap, 0);
+loc_add(coord, hunting_ojibway_trap, 0, centrepiece_straight, calc(^hunting_trap_life + 20));
+npc_add(coord, hunting_ojibway_trap_npc, calc(^hunting_trap_life + 20));
+npc_setmode(none);
+%hunting_trap_owner = uid;
+%hunting_trap_loc = hunting_ojibway_trap;
+%hunting_trap_state = ^hunting_trap_waiting;
+%hunting_trap_expiry = calc(map_clock + ^hunting_trap_life);
+npc_settimer(^hunting_trap_tick);
+p_delay(1);
+
+[ai_timer,hunting_ojibway_trap_npc]
+// The owner has logged out: the snare is gone.
+if (finduid(%hunting_trap_owner) = false) {
+    ~hunting_trap_remove;
+    return;
+}
+// The trap falls and leaves the snare behind, with whatever it had caught lost.
+if (map_clock >= %hunting_trap_expiry) {
+    obj_add(npc_coord, hunting_ojibway_bird_snare, 1, ^hunting_trap_drop);
+    %hunting_traps_laid = max(0, calc(%hunting_traps_laid - 1));
+    ~hunting_trap_remove;
+    return;
+}
+if (%hunting_trap_state = ^hunting_trap_waiting) {
+    ~hunting_trap_bird(hunting_bird_jungle, 1, hunting_ojibway_trap_trapping_jungle);
+    ~hunting_trap_bird(hunting_bird_desert, 5, hunting_ojibway_trap_trapping_desert);
+    ~hunting_trap_bird(hunting_bird_woodland, 9, hunting_ojibway_trap_trapping_woodland);
+    ~hunting_trap_bird(hunting_bird_polar, 11, hunting_ojibway_trap_trapping_polar);
+    ~hunting_trap_bird(multicoloured_bird, 19, hunting_ojibway_trap_trapping_coloured);
+    return;
+}
+if (%hunting_trap_state = ^hunting_trap_catching) {
+    %hunting_trap_state = ^hunting_trap_caught;
+    switch_loc (%hunting_trap_loc) {
+        case hunting_ojibway_trap_trapping_jungle : ~hunting_trap_show(hunting_ojibway_trap_full_jungle);
+        case hunting_ojibway_trap_trapping_desert : ~hunting_trap_show(hunting_ojibway_trap_full_desert);
+        case hunting_ojibway_trap_trapping_woodland : ~hunting_trap_show(hunting_ojibway_trap_full_woodland);
+        case hunting_ojibway_trap_trapping_polar : ~hunting_trap_show(hunting_ojibway_trap_full_polar);
+        case hunting_ojibway_trap_trapping_coloured : ~hunting_trap_show(hunting_ojibway_trap_full_coloured);
+    }
+    return;
+}
+if (%hunting_trap_state = ^hunting_trap_failing) {
+    %hunting_trap_state = ^hunting_trap_broken;
+    ~hunting_trap_show(hunting_ojibway_trap_broken);
+}
+
+// The first of this kind of bird by a waiting trap, if the owner has the level: caught, or
+// the trap fails and the bird stays.
+[proc,hunting_trap_bird](npc $bird, int $level, loc $trapping)
+if (%hunting_trap_state ! ^hunting_trap_waiting | stat(hunter) < $level) {
+    return;
+}
+if (.npc_find(npc_coord, $bird, ^hunting_catch_range, ^vis_off) = false) {
+    return;
+}
+def_int $shift = calc(($level - 1) * ^hunting_bird_step);
+if (stat_random(hunter, calc(^hunting_bird_low - $shift), calc(^hunting_bird_high - $shift)) = true) {
+    .npc_del;
+    %hunting_trap_state = ^hunting_trap_catching;
+    ~hunting_trap_show($trapping);
+    sound_area(npc_coord, 5, hunting_birdcaught, 1, 0);
+    return;
+}
+%hunting_trap_state = ^hunting_trap_failing;
+~hunting_trap_show(hunting_ojibway_trap_failing);
+
+[proc,hunting_trap_show](loc $loc)
+if (loc_find(npc_coord, %hunting_trap_loc) = true) {
+    loc_change($loc, max(1, calc(%hunting_trap_expiry - map_clock + 20)));
+    %hunting_trap_loc = $loc;
+}
+
+// The trap npc and its loc leave the world.
+[proc,hunting_trap_remove]
+if (loc_find(npc_coord, %hunting_trap_loc) = true) {
+    loc_del(100);
+}
+npc_del;
+
+// Whether the clicked trap is the player's own; its npc is then the active one.
+[proc,hunting_trap_mine]()(boolean)
+if (npc_find(loc_coord, hunting_ojibway_trap_npc, 0, ^vis_off) = false) {
+    return(false);
+}
+if (%hunting_trap_owner ! uid) {
+    return(false);
+}
+return(true);
+
+[oploc1,hunting_ojibway_trap] ~hunting_dismantle;
+[oploc1,hunting_ojibway_trap_broken] ~hunting_dismantle;
+
+[proc,hunting_dismantle]
+if (~hunting_trap_mine = false) {
+    return;
+}
+if (inv_freespace(inv) < 1) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+anim(human_laytrap, 0);
+p_delay(1);
+// it may have fallen or caught in the meantime
+if (~hunting_trap_mine = false) {
+    return;
+}
+if (%hunting_trap_state ! ^hunting_trap_waiting & %hunting_trap_state ! ^hunting_trap_broken) {
+    return;
+}
+inv_add(inv, hunting_ojibway_bird_snare, 1);
+%hunting_traps_laid = max(0, calc(%hunting_traps_laid - 1));
+~hunting_trap_remove;
+
+[oploc1,hunting_ojibway_trap_full_jungle] ~hunting_check(hunting_jungle_feather, 340);
+[oploc1,hunting_ojibway_trap_full_desert] ~hunting_check(hunting_desert_feather, 480);
+[oploc1,hunting_ojibway_trap_full_woodland] ~hunting_check(hunting_woodland_feather, 610);
+[oploc1,hunting_ojibway_trap_full_polar] ~hunting_check(hunting_polar_feather, 647);
+[oploc1,hunting_ojibway_trap_full_coloured] ~hunting_check(hunting_stripy_bird_feather, 952);
+
+// Check a full snare: the snare back, the bird's bones, meat and feathers, and experience.
+[proc,hunting_check](namedobj $feather, int $xp)
+if (~hunting_trap_mine = false) {
+    return;
+}
+// the snare, the bones and the meat, and a slot for feathers not already carried
+def_int $slots = 3;
+if (inv_total(inv, $feather) = 0) {
+    $slots = 4;
+}
+if (inv_freespace(inv) < $slots) {
+    mes("You don't have enough inventory space.");
+    return;
+}
+anim(human_laytrap, 0);
+p_delay(1);
+if (~hunting_trap_mine = false) {
+    return;
+}
+if (%hunting_trap_state ! ^hunting_trap_caught) {
+    return;
+}
+inv_add(inv, hunting_ojibway_bird_snare, 1);
+inv_add(inv, bones, 1);
+inv_add(inv, spit_raw_bird_meat, 1);
+inv_add(inv, $feather, ^hunting_bird_feathers);
+~givexp(hunter, $xp);
+%hunting_traps_laid = max(0, calc(%hunting_traps_laid - 1));
+~hunting_trap_remove;
