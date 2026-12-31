@@ -3,6 +3,10 @@
 // for Turael's or Mazchna's replies to "Who are you?" and "Where are you?"; Vannaka's are
 // runescape.wiki "Transcript:Vannaka" (2016), a STAND-IN.
 [opheld1,slayer_gem]
+// Mazchna's challenge: he is called from the fairy rings (slayer_challenges.rs2).
+if (%slayer_challenge = ^slayer_challenge_mazchna) {
+    @slayer_challenge_ring;
+}
 if (%slayer_count = 0) {
     return;
 }

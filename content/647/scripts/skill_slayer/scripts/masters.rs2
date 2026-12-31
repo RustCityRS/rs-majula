@@ -67,6 +67,11 @@ if (~p_choice2("Wow, can you teach me?", 1, "Sounds useless to me.", 2) = 2) {
 @slayer_master_get_task($master);
 
 [label,slayer_master_get_task](int $master)
+if (%slayer_challenge > 0) {
+    // skill_slayer/scripts/slayer_challenges.rs2: no new task until it is done.
+    ~slayer_challenge_return($master);
+    return;
+}
 if (%slayer_count > 0) {
     // The line of Duradel over NPC Contact (lJONq8CFoB4, 2011).
     ~slayer_master_say($master, "<p,neutral>You're still hunting <~slayer_task_name(%slayer_target)>; come back when you've finished your task.");
@@ -91,6 +96,9 @@ if ($master = 1 & %priestperil < ^priestperil_complete) {
 }
 // Chaeldar is in Zanaris; no source for what she says without Lost City.
 if ($master = 3 & %zanaris < ^zanaris_complete) {
+    return;
+}
+if (~slayer_challenge_offer($master) = ^true) {
     return;
 }
 def_int $first = %slayer_last_target;
@@ -126,6 +134,10 @@ while ($roll >= 0) {
     $task = calc($task + 1);
     $roll = calc($roll - ~slayer_master_weight($master, $task));
 }
+if (%slayer_master ! $master) {
+    %slayer_master_run = 0;
+}
+%slayer_master_run = calc(%slayer_master_run + 1);
 %slayer_master = $master;
 %slayer_target = $task;
 %slayer_last_target = $task;
@@ -182,6 +194,9 @@ switch_int ($task) {
 // wakes the mounds).
 [proc,slayer_master_weight](int $master, int $task)(int)
 if ($task = %slayer_last_target | stat_base(slayer) < ~slayer_task_level($task)) {
+    return(0);
+}
+if (~slayer_blocked($task) = ^true) {
     return(0);
 }
 if ($master = 1) {

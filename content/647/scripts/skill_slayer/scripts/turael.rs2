@@ -130,7 +130,7 @@ if ($task = 75) {
 // The task's weight for this player: 0 when Turael does not give it, it was the last one
 // given, or the player cannot do it. Weights are close range (no 2011 table).
 [proc,turael_weight](int $task)(int)
-if ($task = %slayer_last_target) {
+if ($task = %slayer_last_target | ~slayer_blocked($task) = ^true) {
     return(0);
 }
 switch_int ($task) {
