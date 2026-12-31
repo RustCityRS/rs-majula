@@ -167,6 +167,8 @@ if (random($chance) = ^true) {
         db_find(gem_cutting_table:uncut_gem, $gem);
         $data = db_findnext;
         // miscellania intercept: 289 gives the gem to Miner Magnus.
+        // UNPROVEN: a gem gives 289's 2 of 127 support; 2011's wiki (Managing Miscellania, revid
+        // 542037) says "around 5% (depending on the gem)", with no figure for any one gem.
         if (inzone(^miscellania_lower_bound, ^miscellania_upper_bound, coord) = true) {
             if (%misc_approval < 127) %misc_approval = min(127, add(%misc_approval, 2));
             if (npc_find(0_39_60_30_53, misc_miner, 2, 0) = true) npc_say("Thanks!");
