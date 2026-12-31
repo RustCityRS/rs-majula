@@ -113,3 +113,69 @@ fn a_dying_npc_stays_until_its_last_pose() {
         faults.join("\n  ")
     );
 }
+
+/// An npc of each stance, and the death seq on that stance's skeleton (same frame group as the
+/// ready seq) that these npcs did not use.
+const OWN_DEATH: [(&str, &str); 23] = [
+    ("champions_skeleton", "skeleton_update_champion_death"),
+    ("champions_giant", "giant_champion_death"),
+    ("fai_varrock_guard", "fai_varrock_guard_death"),
+    ("scab_scarab_boss", "seq_7595"),
+    ("toktz_ket_dill", "seq_9332"),
+    ("sc_lore_beast_combat", "seq_10597"),
+    ("tg08_attackable_turkey", "seq_11001"),
+    ("chosen_bandos_avatar", "seq_11254"),
+    ("chosen_graardorian_statue", "seq_11410"),
+    ("champions_mummy", "seq_12518"),
+    ("rand_hobgoblin_shaman_1", "seq_12987"),
+    ("rand_boulder_beast_1_armoured", "seq_13005"),
+    ("rand_heavy_guard_1", "seq_13062"),
+    ("rand_iron_dragon_1", "seq_13159"),
+    ("rand_furn_librarimancer_book_melee_1", "seq_13481"),
+    ("rand_furn_rammernaught_1", "seq_13702"),
+    ("rand_survival_boss_0", "seq_13715"),
+    ("edimmu", "seq_13733"),
+    ("yk_lagor_the_thunderous", "seq_14378"),
+    ("rand_oclt_runed_behemoth_me1ma0ra1_01", "seq_14425"),
+    ("conq_scout_dark_enemy", "seq_14590"),
+    ("cyclossus", "seq_15085"),
+    ("fw_fenris_wolf", "seq_15252"),
+];
+
+/// The stance of the Varrock guard is a human one that other npcs share; only he is checked.
+const SHARED_STANCE: &str = "fai_varrock_guard";
+
+#[test]
+fn an_npc_with_its_own_death_uses_it() {
+    let scripts = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content/647/scripts");
+    let npcs = sections(&scripts.join("_unpack/all.npc"));
+    let value = |npc: &str, key: &str| {
+        npcs[npc]
+            .iter()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.as_str())
+    };
+
+    let mut faults = Vec::new();
+    for (example, death) in OWN_DEATH {
+        let stance = value(example, "bas").unwrap_or_else(|| panic!("{example}: no bas"));
+        let want = format!("death_anim,{death}");
+        for (npc, keys) in &npcs {
+            let fights = keys
+                .iter()
+                .any(|(k, v)| k.starts_with("op") && v.eq_ignore_ascii_case("attack"));
+            let same = npc == example
+                || (example != SHARED_STANCE && fights && value(npc, "bas") == Some(stance));
+            if same && !keys.iter().any(|(k, v)| k == "param" && *v == want) {
+                faults.push(format!("{npc}: does not die with {death}"));
+            }
+        }
+    }
+    faults.sort();
+    assert!(
+        faults.is_empty(),
+        "{} faults:\n  {}",
+        faults.len(),
+        faults.join("\n  ")
+    );
+}
