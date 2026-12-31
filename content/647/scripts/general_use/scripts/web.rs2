@@ -8,6 +8,24 @@ if ($item = null) {
 }
 @cut_web($item);
 
+// The same web under its later id (cache 786, di2_bigweb_slashable).
+[oploc1,di2_bigweb_slashable]
+def_obj $item = ~slash_checker;
+
+if ($item = null) {
+    mes("Only a sharp blade can cut through this sticky web.");
+    return;
+}
+@cut_web($item);
+
+[oplocu,di2_bigweb_slashable]
+def_obj $item = last_useitem;
+if (oc_param($item, slashattack_anim) = human_unarmedpunch & $item ! knife) {
+    mes("Only a sharp blade can cut through this sticky web.");
+    return;
+}
+@cut_web($item);
+
 [oplocu,bigweb_slashable]
 def_obj $item = last_useitem;
 if (oc_param($item, slashattack_anim) = human_unarmedpunch & $item ! knife) {
@@ -27,7 +45,11 @@ sound_synth(hacksword_slash, 1, 15);
 if (random(2) = 1) {
     mes("You slash the web apart.");
     p_delay(1);
-    loc_change(bigweb_slashed, 100);
+    if (loc_type = di2_bigweb_slashable) {
+        loc_change(di2_bigweb_slashed, 100);
+    } else {
+        loc_change(bigweb_slashed, 100);
+    }
 } else {
     mes("You fail to cut through it.");
 }

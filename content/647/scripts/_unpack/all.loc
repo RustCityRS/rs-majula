@@ -50254,6 +50254,8 @@ op1=Open
 model=1,model_4474
 name=Door
 cursor1=1,cursor_open
+category=door_left_closed
+param=next_loc_stage,door_4491
 
 // 4488
 [loc_4488]
@@ -50300,7 +50302,7 @@ op1=Open
 model=1,model_4474
 name=Door
 cursor1=1,cursor_open
-category=door_closed
+category=door_right_closed
 param=next_loc_stage,door_4492
 
 // 4491
@@ -50313,6 +50315,8 @@ resizey=192
 op1=Close
 model=1,model_4474
 name=Door
+category=door_left_opened
+param=next_loc_stage,door_4487
 
 // 4492
 [door_4492]
@@ -50325,7 +50329,7 @@ mirror=yes
 op1=Close
 model=1,model_4474
 name=Door
-category=door_opened
+category=door_right_opened
 param=next_loc_stage,door_4490
 
 // 4493
@@ -146589,6 +146593,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=943
 desc=The entrance to the barbarians' long hall.
+category=door_right_closed
+param=next_loc_stage,fai_barbarian_open_large_doubledoor_r
 
 // 11621
 [fai_barbarian_large_doubledoor_l]
@@ -146600,6 +146606,8 @@ cursor1=1,cursor_open
 occlude=yes
 unknown170=943
 desc=The entrance to the barbarians' long hall.
+category=door_left_closed
+param=next_loc_stage,fai_barbarian_open_large_doubledoor_l
 
 // 11622
 [vkq3_storeroom_wall_security_01_room3]
@@ -146664,6 +146672,8 @@ name=Long hall door
 occlude=yes
 unknown170=943
 desc=The entrance to the barbarians' long hall.
+category=door_right_opened
+param=next_loc_stage,fai_barbarian_large_doubledoor_r
 
 // 11625
 [fai_barbarian_open_large_doubledoor_l]
@@ -146675,6 +146685,8 @@ name=Long hall door
 occlude=yes
 unknown170=943
 desc=The entrance to the barbarians' long hall.
+category=door_left_opened
+param=next_loc_stage,fai_barbarian_large_doubledoor_l
 
 // 11626
 [fai_barbarian_counter]
@@ -147868,6 +147880,8 @@ name=Castle door
 cursor1=1,cursor_open
 occlude=yes
 unknown170=1140
+category=door_left_closed
+param=next_loc_stage,fai_falador_double_door_l_open
 
 // 11718
 [fai_falador_double_door_l_open]
@@ -147892,6 +147906,8 @@ model=1,model_11662
 name=Castle door
 occlude=yes
 unknown170=1140
+category=door_left_opened
+param=next_loc_stage,fai_falador_double_door_l
 
 // 11719
 [fai_falador_double_door_r]
@@ -147916,6 +147932,8 @@ name=Castle door
 cursor1=1,cursor_open
 occlude=yes
 unknown170=1140
+category=door_right_closed
+param=next_loc_stage,fai_falador_double_door_r_open
 
 // 11720
 [fai_falador_double_door_r_open]
@@ -147939,6 +147957,8 @@ model=1,model_11662
 name=Castle door
 occlude=yes
 unknown170=1140
+category=door_right_opened
+param=next_loc_stage,fai_falador_double_door_r
 
 // 11721
 [fai_falador_castledoubledoorr]
@@ -348724,6 +348744,8 @@ model=1,model_27408
 name=Metal door
 cursor1=1,cursor_open
 desc=A strong metal door.
+category=door_right_closed
+param=next_loc_stage,di1_sewer_gate_member_right_open
 
 // 29320
 [di1_sewer_gate_member_left_closed]
@@ -348738,6 +348760,8 @@ model=1,model_27408
 name=Metal door
 cursor1=1,cursor_open
 desc=A strong metal door.
+category=door_left_closed
+param=next_loc_stage,di1_sewer_gate_member_left_open
 
 // 29321
 [di1_sewer_gate_member_right_open]
@@ -348749,6 +348773,8 @@ ambient=25
 contrast=15
 model=1,model_27408
 name=Metal door
+category=door_right_opened
+param=next_loc_stage,di1_sewer_gate_member_right_closed
 
 // 29322
 [di1_sewer_gate_member_left_open]
@@ -348761,6 +348787,8 @@ contrast=15
 mirror=yes
 model=1,model_27408
 name=Metal door
+category=door_left_opened
+param=next_loc_stage,di1_sewer_gate_member_left_closed
 
 // 29323
 [di1_sewer_ivy_small]
