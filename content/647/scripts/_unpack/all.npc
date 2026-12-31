@@ -57610,6 +57610,12 @@ desc=He looks quite independent in an aggressive and business like way.
 
 // 1795
 [favour_gangster_dwarf]
+// 2011 wiki "Dwarf gang member" (mirror revid 529938, 2011-05-18): 400 life points at level 44, 250 at 48
+// and 49, max hit about 80 (strength is derived from that). Attack and defence are stand-ins.
+hitpoints=400
+attack=38
+strength=66
+defence=38
 bas=bas_2
 size=1
 op1=Talk-to
@@ -57640,6 +57646,12 @@ param=death_anim,dwarf_death
 
 // 1796
 [favour_gangster_dwarf_2]
+// 2011 wiki "Dwarf gang member" (mirror revid 529938, 2011-05-18): 400 life points at level 44, 250 at 48
+// and 49, max hit about 80 (strength is derived from that). Attack and defence are stand-ins.
+hitpoints=250
+attack=38
+strength=66
+defence=38
 bas=bas_2
 size=1
 op1=Talk-to
@@ -57668,6 +57680,12 @@ param=death_anim,dwarf_death
 
 // 1797
 [favour_gangster_dwarf_3]
+// 2011 wiki "Dwarf gang member" (mirror revid 529938, 2011-05-18): 400 life points at level 44, 250 at 48
+// and 49, max hit about 80 (strength is derived from that). Attack and defence are stand-ins.
+hitpoints=250
+attack=38
+strength=66
+defence=38
 bas=bas_2
 size=1
 op1=Talk-to
@@ -57832,7 +57850,15 @@ unknown119=2
 cursorattack=cursor_attack
 desc=This monster totally rocks!
 param=attack_anim,rock_attack
+param=defend_anim,rock_parry
 param=death_anim,rock_death
+// 2011 wiki: 600 life points, level 92, melee, hits about 260 (strength is derived from that).
+hitpoints=600
+strength=246
+param=damagetype,^crush_style
+param=attack_sound,slagilith_attack
+param=death_sound,slagilith_death
+param=defend_sound,slagilith_hit
 
 // 1803
 [slagilith_hybernate]

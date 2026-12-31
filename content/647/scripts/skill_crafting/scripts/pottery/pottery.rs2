@@ -52,6 +52,7 @@ switch_obj (last_useitem)
     case bowl_unfired, piedish_unfired, pot_unfired, clay_ring_unfired, plantpot_unfired : @fire_pottery(last_useslot);
     // https://www.youtube.com/watch?v=V9YKPRfwzkw @274-277.
     case urns_cooking1_unfired, urns_cooking2_unfired, urns_cooking3_unfired, urns_cooking4_unfired, urns_cooking5_unfired, urns_fishing1_unfired, urns_fishing2_unfired, urns_fishing3_unfired, urns_fishing4_unfired, urns_fishing5_unfired, urns_mining1_unfired, urns_mining2_unfired, urns_mining3_unfired, urns_mining4_unfired, urns_mining5_unfired, urns_smithing1_unfired, urns_smithing2_unfired, urns_smithing3_unfired, urns_smithing4_unfired, urns_woodcutting1_unfired, urns_woodcutting2_unfired, urns_woodcutting3_unfired, urns_woodcutting4_unfired, urns_prayer1_unfired, urns_prayer2_unfired, urns_prayer3_unfired : @fire_pottery_interface;
+    case potlid_unfired : @osf_fire_potlid(last_useslot);
     case default : ~displaymessage(^dm_default);
 }
 
@@ -83,7 +84,7 @@ mes("You mix the clay and water. You now have some soft, workable clay.");
 // The wheel's menu: Urns, Pot, Pie dish, Bowl and, on a members' world, Plantpot; its All is the
 // number the clay allows (https://www.youtube.com/watch?v=Ku2YAAhGZ8A @36-38, 2011-03-13, members;
 // https://www.youtube.com/watch?v=arjU7p1MYTE @240, 2011-06-21, without Plantpot). Pot lid, sixth
-// for some members (rMfCj85W28M @67), isn't built yet: it needs One Small Favour. No recording
+// for some members (rMfCj85W28M @67), needs One Small Favour. No recording
 // shows Form with no soft clay, so it opens the same menu and stops at 289's "You have run out
 // of soft clay."
 [label,craft_pottery_interface]
@@ -99,6 +100,11 @@ mes("You mix the clay and water. You now have some soft, workable clay.");
 if (map_members = ^true) {
     %skill_multi_obj5 = plantpot_unfired;
     %varclient_1655 = ~pottery_menu_name(plantpot_unfired);
+    // Pot lid, sixth (rMfCj85W28M @67), once One Small Favour is started.
+    if (%one_small_favour >= ^one_small_favour_started) {
+        %skill_multi_obj6 = potlid_unfired;
+        %varclient_1656 = ~pottery_menu_name(potlid_unfired);
+    }
 }
 def_int $max = inv_total(inv, softclay);
 if ($max = 0) {
@@ -117,10 +123,18 @@ switch_component ($choice) {
             return;
         }
         $item = plantpot_unfired;
+    case skillmulti2010:f :
+        if (map_members = ^false | %one_small_favour < ^one_small_favour_started) {
+            return;
+        }
+        $item = potlid_unfired;
     case default : return;
 }
 if ($count < 1) {
     return;
+}
+if ($item = potlid_unfired) {
+    @osf_potlid_wheel($count);
 }
 def_struct $struct = oc_param($item, crafting_pottery_struct);
 def_string $name = ~singularise(struct_param($struct, pottery_name));
@@ -138,6 +152,7 @@ switch_obj ($item) {
     case clay_ring_unfired : return("Clay ring");
     case piedish_unfired : return("Pie dish");
     case bowl_unfired : return("Bowl");
+    case potlid_unfired : return("Pot lid");
     case plantpot_unfired : return("Plantpot");
     case default : return(~urn_name($item));
 }

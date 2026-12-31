@@ -1,7 +1,14 @@
 [opnpc1,apothecary]
 if(%twocats_quest >= ^twocats_ill & %twocats_quest <= ^twocats_hat) {
     @twocats_apothecary;
-} else if(%rjquest = ^romeojuliet_spoken_father) {
+} else if(~osf_between(^one_small_favour_horvik, ^one_small_favour_horvik_back) = true) {
+    @apothecary_favour_menu;
+} else {
+    @apothecary_other;
+}
+
+[label,apothecary_other]
+if(%rjquest = ^romeojuliet_spoken_father) {
     @apothecary_lawrence_sent;
 } else if(%rjquest = ^romeojuliet_spoken_apothecary) {
     @apothecary_make_cadava;
@@ -13,6 +20,9 @@ if(%twocats_quest >= ^twocats_ill & %twocats_quest <= ^twocats_hat) {
 [label,apothecary_standard]
 ~chatnpc("<p,neutral>I am the Apothecary.");
 ~chatnpc("<p,neutral>I have potions to brew.|Do you need anything specific?");
+@apothecary_standard_menu;
+
+[label,apothecary_standard_menu]
 switch_int(~p_choice3("Can you make a strength potion?", 1, "Do you know any potion to make hair fall out?", 2, "Have you got any good potions to give away?", 3)) {
     case 1 :
         ~chatplayer("<p,neutral>Can you make a strength potion?");

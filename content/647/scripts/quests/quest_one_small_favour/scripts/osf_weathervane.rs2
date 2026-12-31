@@ -1,0 +1,326 @@
+// One Small Favour, Phantuwti's weather vane: the talk that opens the roof, the ladder, the vane,
+// its parts on an anvil and the weather report (rs-majula-spec 647/quests/one_small_favour.toml;
+// the lines are the wiki walkthrough's transcript of the quest page, a later revision than 2011).
+// Unsourced: stages 151, 152 and 156, which part each of bits 20-22 is, the silence when the
+// ladder is tried without 36 Agility and a fall from the ladder (not built), and the default
+// message wherever the transcript gives no line. The anvil swing is seen in the recording
+// youtube.com/watch?v=tq40bfWw_cY (2011-04-30) at 35:19; its sequence is the smithing one.
+
+// Petra is back; Phantuwti still has no report. Entered from his [opnpc1].
+[label,phantuwti_petra]
+def_int $option = ~p_choice2("I've released Petra, she should have returned.", 1, "Ok, thanks.", 2);
+if ($option = 2) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+~chatplayer("<p,happy>I've released Petra, she should have returned.");
+~chatnpc("<p,happy>Hi there, yes she has actually! Well done, you're a true hero!");
+~chatplayer("<p,quiz>So can I have the weather report now please?");
+~chatnpc("<p,neutral>I wish I could but it's just been so difficult to get a clear image of the future at the moment. You know...we're all so relieved that Petra has returned and all that.");
+def_int $ask = 0;
+while ($ask ! 4) {
+    $ask = ~p_choice5("Listen you...just give me the blooming weather report!", 1, "Why can't you get a clear picture?", 2, "I've done my part of the deal, now hand over that weather report.", 3, "I'll run you through if you don't give me that weather report.", 4, "Ok, thanks.", 5);
+    if ($ask = 1) {
+        ~chatplayer("<p,angry>Listen you...just give me the blooming weather report!");
+        ~chatnpc("<p,sad>Er...no. I can't, I told you, I can't get a clear picture. Nope, sorry, the conditions are just not quite right.");
+    } else if ($ask = 2) {
+        ~chatplayer("<p,quiz>Why can't you get a clear picture?");
+        ~chatnpc("<p,neutral>Well, it's just like that Ok, I just can't get a clear picture...and that's it.");
+    } else if ($ask = 3) {
+        ~chatplayer("<p,angry>I've done my part of the deal, now hand over that weather report.");
+        ~chatnpc("<p,neutral>I would really like to, please believe me, I would, but I just can't.");
+    } else if ($ask = 5) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+}
+~chatplayer("<p,angry>I'll run you through if you don't give me that weather report.");
+~chatnpc("<p,sad>Well, that's not very nice...I mean, I'm a nice guy and I thought you were nice too! Why would you want to run me through? I mean, it's only a weather report.");
+~chatnpc("<p,neutral>It doesn't make sense to get angry about something so trivial.");
+$ask = 0;
+while ($ask ! 2) {
+    $ask = ~p_choice5("You're making me angry! I did you a favour, now pay up!", 1, "Why can't you get a clear picture?", 2, "You're just a fake...you can't predict the weather!", 3, "What's it going to take for you to give me that weather report?", 4, "Ok, thanks.", 5);
+    if ($ask = 5) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    if ($ask ! 2) {
+        ~phantuwti_stall($ask);
+    }
+}
+~chatplayer("<p,quiz>Why can't you get a clear picture?");
+~chatnpc("<p,neutral>Well, it's complicated, the special Seers tools that help us predict the weather are not aligned properly...");
+$ask = 0;
+while ($ask ! 2) {
+    $ask = ~p_choice5("You're making me angry! I did you a favour, now pay up!", 1, "Which special Seers tools do you mean?", 2, "You're just a fake...you can't predict the weather!", 3, "What's it going to take for you to give me that weather report?", 4, "Ok, thanks.", 5);
+    if ($ask = 5) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    if ($ask ! 2) {
+        ~phantuwti_stall($ask);
+    }
+}
+~chatplayer("<p,quiz>Which special Seers tools do you mean?");
+~chatnpc("<p,neutral>Well, we use a special combination of items which are used to gauge current weather movements and we're able to predict future weather patterns from these. Of course, it's strongly linked to the Seers' foresight ability.");
+$ask = 0;
+while ($ask ! 1) {
+    $ask = ~p_choice5("What do you mean, 'special combination of items'?", 1, "You're talking in riddles, just give me a straight answer!", 2, "How hard can it be to predict the weather?", 3, "Ok, what's it going to take to get a weather report?", 4, "Ok, thanks.", 5);
+    if ($ask = 2) {
+        ~chatplayer("<p,angry>You're talking in riddles, just give me a straight answer!");
+        ~chatnpc("<p,neutral>Since when has any Seer ever given you a straight answer...the power of knowing the future and the visions we see have to be wrapped in allegory so that the truth can slowly be accepted by the listener.");
+        ~chatplayer("<p,angry>This isn't allegory though, you're just avoiding my questions!");
+        ~chatnpc("<p,quiz>How can you be sure? Are you so sure of what you just asked me? And am I really avoiding your questions by asking you lots of other questions? Answer me that huh!");
+        ~chatnpc("<p,neutral>Anyway, we need a special combination of items before we can truly have foreknowledge of the weather.");
+    } else if ($ask = 3) {
+        ~chatplayer("<p,quiz>How hard can it be to predict the weather?");
+        ~chatnpc("<p,neutral>Quite hard actually. I mean, you're still waiting for me to do it aren't you and I've told you time and again that I can't...right now...but that normally it's actually quite an easy thing for me to do.");
+    } else if ($ask = 4) {
+        ~chatplayer("<p,quiz>Ok, what's it going to take to get a weather report?");
+        ~chatnpc("<p,neutral>Hmm, well, you can come back in several months and see if we can do one for you....does that help?");
+        ~chatplayer("<p,angry>No, sorry, it doesn't help at all, I need a weather report and I need it now...so hand it over!");
+    } else if ($ask = 5) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+}
+~chatplayer("<p,quiz>What do you mean, 'special combination of items'?");
+~chatnpc("<p,neutral>Well, let me think now...There's a copper eye, a rotating thing, and some pointy direction thingies. It's all highly scientific - and of course mystical - in a very magical 'foresight' sort of way.");
+~chatplayer("<p,quiz>You're talking about a weather vane aren't you?");
+~chatnpc("<p,sad>Er...maybe...I may be talking about that...");
+~chatplayer("<p,angry>You can't predict the weather because your weather vane is broken...that's it isn't it? Holy Saradomin breath....you can't even predict the weather, you need a weather vane!");
+~chatnpc("<p,sad>Erm, well....err....");
+%one_small_favour = ^one_small_favour_phantuwti_back;
+~phantuwti_show_vane;
+
+[proc,phantuwti_stall](int $ask)
+if ($ask = 1) {
+    ~chatplayer("<p,angry>You're making me angry! I did you a favour, now pay up!");
+    ~chatnpc("<p,neutral>I'm not making you angry, you're doing that all on your own! I just don't have a weather report to give you!");
+    ~chatnpc("<p,neutral>I can't help that, you should be more understanding and less forceful, then I might be persuaded to give you the weather report.");
+} else if ($ask = 3) {
+    ~chatplayer("<p,angry>You're just a fake...you can't predict the weather!");
+    ~chatnpc("<p,angry>Why...how dare you...I've never been so insulted in my life.");
+    ~chatplayer("<p,neutral>You should get out more!");
+} else {
+    ~chatplayer("<p,quiz>What's it going to take for you to give me that weather report.");
+    ~chatnpc("<p,neutral>Well, nothing in fact, as I can't give you a weather report. I'm sorry, but that's just the way it is.");
+}
+
+[proc,phantuwti_show_vane]
+~chatplayer("<p,neutral>Ok, show me where this weather vane is...I want to look at it.");
+~chatnpc("<p,quiz>What for?");
+~chatplayer("<p,neutral>I may be able to fix it and then you can give me a weather report...come on, let's go!");
+~chatnpc("<p,neutral>Oh, very well...but you'll need to be a specialist to fix this weather vane, it was made by some of the most experienced....");
+~chatplayer("<p,angry>Just show me it!");
+~chatnpc("<p,sad>Ok, ok, it's up on the roof...");
+
+// From the roof being opened to the report taken to Arhein. Entered from his [opnpc1].
+[label,phantuwti_vane]
+if (%one_small_favour >= ^one_small_favour_weather_report) {
+    def_int $after = 0;
+    if (inv_total(inv, favour_weather_report) = 0) {
+        $after = ~p_choice3("Hi again, what should I do now?", 1, "I've lost the weather report.", 2, "Ok, thanks.", 3);
+    } else {
+        $after = ~p_choice2("Hi again, what should I do now?", 1, "Ok, thanks.", 3);
+    }
+    if ($after = 1) {
+        ~chatplayer("<p,quiz>Hi again, what should I do now?");
+        ~chatnpc("<p,neutral>I've no clue my friend, you mentioned something about Arhein, but your plans might have changed in the meantime.");
+    } else if ($after = 2) {
+        ~chatplayer("<p,sad>I've lost the weather report.");
+        ~chatnpc("<p,happy>Well, I knew you were going to say that! Here you go...have another one!");
+        inv_add(inv, favour_weather_report, 1);
+        ~chatplayer("<p,happy>Thanks!");
+    } else {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+    }
+    return;
+}
+if (%one_small_favour = ^one_small_favour_vane_fixed) {
+    def_int $done = ~p_choice2("I've fixed the weather vane!", 1, "Ok, thanks.", 2);
+    if ($done = 2) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    ~chatplayer("<p,happy>I've fixed the weather vane!");
+    ~chatnpc("<p,happy>Oh, thanks so much...you can't believe how helpful it is to get accurate predictions on the weather...we Seers are almost blind without it.");
+    if (inv_freespace(inv) < 1) {
+        ~displaymessage(^dm_default);
+        return;
+    }
+    ~objbox(favour_weather_report, "Phantuwti starts compiling a weather report for you.", 250, 0, divide(^objbox_height, 2));
+    inv_add(inv, favour_weather_report, 1);
+    %one_small_favour = ^one_small_favour_weather_report;
+    ~chatnpc("<p,happy>There you go...a weather report as asked for...I hope it helps you!");
+    return;
+}
+if (%one_small_favour < ^one_small_favour_vane_parts) {
+    def_int $show = ~p_choice2("Ok, show me where this weather vane is...I want to look at it.", 1, "Ok, thanks.", 2);
+    if ($show = 2) {
+        ~chatplayer("<p,neutral>Ok, thanks.");
+        return;
+    }
+    ~phantuwti_show_vane;
+    return;
+}
+def_int $lost = add(add(~osf_vane_lost(favour_ornament_broken, favour_ornament_fixed, ^one_small_favour_bit_ornament), ~osf_vane_lost(favour_directionals_broken, favour_directionals_fixed, ^one_small_favour_bit_directionals)), ~osf_vane_lost(favour_pillar_broken, favour_pillar_fixed, ^one_small_favour_bit_pillar));
+def_int $option = 0;
+if ($lost > 0) {
+    $option = ~p_choice3("I'm fixing the weather vane.", 1, "I need to find spare parts for the weather vane.", 2, "Ok, thanks.", 3);
+} else {
+    $option = ~p_choice2("I'm fixing the weather vane.", 1, "Ok, thanks.", 3);
+}
+if ($option = 1) {
+    ~chatplayer("<p,happy>Hey, I'm fixing the weather vane!");
+    ~chatnpc("<p,happy>Fantastic, come and let me know when you've finished.");
+    return;
+}
+if ($option = 3) {
+    ~chatplayer("<p,neutral>Ok, thanks.");
+    return;
+}
+def_int $cost = 335;
+if ($lost = 2) {
+    $cost = 670;
+} else if ($lost = 3) {
+    $cost = 1000;
+}
+~chatplayer("<p,sad>I need to find spare parts for the weather vane.");
+~chatnpc("<p,neutral>Hmm, yes, I tried to get replacement parts made but they're just ones made from memory so they're not very good. However, I had to pay a pretty penny for them so I'm passing that cost on to you.");
+~chatnpc("<p,neutral>If you want these spare parts, it's going to cost you <tostring($cost)> gold pieces - perhaps this will ensure that you don't lose them again.");
+if (inv_total(inv, coins) < $cost) {
+    ~chatplayer("<p,sad>But I don't have <tostring($cost)> gold coins...");
+    ~chatnpc("<p,neutral>Well, you can't have them then...I'll find someone responsible to get these repaired.");
+    return;
+}
+def_int $pay = ~p_choice2("Ok, I'll pay for them!", 1, "I'm not going to pay for them!", 2);
+if ($pay = 2) {
+    ~chatplayer("<p,angry>I'm not going to pay for them!");
+    ~chatnpc("<p,neutral>Well, you can't have them then...I'll find someone responsible to get these repaired.");
+    return;
+}
+~chatplayer("<p,happy>Ok, I'll pay for them!");
+inv_del(inv, coins, $cost);
+if (~osf_vane_lost(favour_ornament_broken, favour_ornament_fixed, ^one_small_favour_bit_ornament) = 1) {
+    inv_add(inv, favour_ornament_broken, 1);
+}
+if (~osf_vane_lost(favour_directionals_broken, favour_directionals_fixed, ^one_small_favour_bit_directionals) = 1) {
+    inv_add(inv, favour_directionals_broken, 1);
+}
+if (~osf_vane_lost(favour_pillar_broken, favour_pillar_fixed, ^one_small_favour_bit_pillar) = 1) {
+    inv_add(inv, favour_pillar_broken, 1);
+}
+~chatnpc("<p,neutral>Here you go then!");
+
+// 1 if the part is neither fitted nor carried, broken or mended.
+[proc,osf_vane_lost](obj $broken, obj $fixed, int $bit)(int)
+if (testbit(%onesmallfavourmulti, $bit) = 1 | inv_total(inv, $broken) > 0 | inv_total(inv, $fixed) > 0) {
+    return(0);
+}
+return(1);
+
+[oploc1,favour_seer_ladder]
+if (%one_small_favour < ^one_small_favour_phantuwti_back) {
+    ~mesbox("You need permission before you climb these ladders.");
+    return;
+}
+if (stat(agility) < 36) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@loc_tele_2011_op(1);
+
+[oploc1,favour_weathervane_broken]
+~mesbox("It looks pretty broken!");
+
+[oploc5,favour_weathervane_broken]
+if (%one_small_favour = ^one_small_favour_phantuwti_back) {
+    ~mesbox("The ornament is broken, as are the directionals and the rotating bar. You think you may be able to repair them if you can get them off.");
+    ~mesbox("They look pretty rusted on, it might take quite a powerful force to loosen them.");
+    def_int $hit = ~p_choice2_header("Yes, hit them with a hammer.", 1, "No, leave them alone.", 2, "Do you want to try and loosen the ornaments?");
+    if ($hit = 1) {
+        if (inv_total(inv, hammer) = 0) {
+            ~displaymessage(^dm_default);
+            return;
+        }
+        @osf_vane_loosen;
+    }
+    return;
+}
+if (%one_small_favour = ^one_small_favour_vane_loosened) {
+    if (inv_freespace(inv) < 3) {
+        ~mesbox("You see that there are three parts which you could replace, but you don't have enough inventory space to store them all.");
+        return;
+    }
+    inv_add(inv, favour_ornament_broken, 1);
+    inv_add(inv, favour_directionals_broken, 1);
+    inv_add(inv, favour_pillar_broken, 1);
+    %one_small_favour = ^one_small_favour_vane_parts;
+    ~objbox(favour_ornament_broken, "You find a broken ornament...", 250, 0, divide(^objbox_height, 2));
+    ~objbox(favour_directionals_broken, "broken directionals...", 250, 0, divide(^objbox_height, 2));
+    ~objbox(favour_pillar_broken, "and a broken rotating pillar.", 250, 0, divide(^objbox_height, 2));
+    return;
+}
+if (%one_small_favour = ^one_small_favour_vane_parts) {
+    ~mesbox("You can find nothing interesting here, all the parts seem to be missing.");
+    return;
+}
+~displaymessage(^dm_default);
+
+[label,osf_vane_loosen]
+%one_small_favour = ^one_small_favour_vane_loosened;
+~mesbox("You give the structure a good solid whack...");
+
+[oplocu,favour_weathervane_broken]
+if (last_useitem = hammer & %one_small_favour = ^one_small_favour_phantuwti_back) {
+    @osf_vane_loosen;
+}
+if (%one_small_favour ! ^one_small_favour_vane_parts) {
+    ~displaymessage(^dm_default);
+    return;
+}
+def_obj $part = last_useitem;
+if ($part = favour_ornament_fixed) {
+    @osf_vane_fit($part, ^one_small_favour_bit_ornament, "You fix the ornament into the weather vane.");
+} else if ($part = favour_pillar_fixed) {
+    @osf_vane_fit($part, ^one_small_favour_bit_pillar, "You fix the Weathervane Pillar into the weather vane.");
+} else if ($part = favour_directionals_fixed) {
+    @osf_vane_fit($part, ^one_small_favour_bit_directionals, "You fix the directionals into the weather vane.");
+}
+~displaymessage(^dm_default);
+
+[label,osf_vane_fit](obj $part, int $bit, string $line)
+inv_del(inv, $part, 1);
+%onesmallfavourmulti = setbit(%onesmallfavourmulti, $bit);
+def_boolean $last = false;
+if (testbit(%onesmallfavourmulti, ^one_small_favour_bit_ornament) = 1 & testbit(%onesmallfavourmulti, ^one_small_favour_bit_directionals) = 1 & testbit(%onesmallfavourmulti, ^one_small_favour_bit_pillar) = 1) {
+    %onesmallfavourmulti = setbit(%onesmallfavourmulti, ^one_small_favour_bit_vane);
+    %one_small_favour = ^one_small_favour_vane_fixed;
+    $last = true;
+}
+~objbox($part, $line, 250, 0, divide(^objbox_height, 2));
+if ($last = true) {
+    ~mesbox("You fix the last part of the weather vane into place.");
+}
+
+// The broken parts on an anvil, entered from [oplocu,_anvil].
+[label,osf_vane_anvil](obj $part)
+if ($part = favour_ornament_broken) {
+    @osf_vane_mend($part, bronze_bar, favour_ornament_fixed, "You need a bronze bar to fix this item.", "You fix the ornament");
+}
+if ($part = favour_pillar_broken) {
+    @osf_vane_mend($part, iron_bar, favour_pillar_fixed, "You need a iron bar to fix this item.", "You fix the Weathervane Pillar");
+}
+@osf_vane_mend($part, steel_bar, favour_directionals_fixed, "You need a steel bar to fix this item.", "You fix the directionals");
+
+[label,osf_vane_mend](obj $broken, obj $bar, obj $fixed, string $need, string $done)
+if (inv_total(inv, $bar) = 0) {
+    ~objbox($bar, $need, 250, 0, divide(^objbox_height, 2));
+    return;
+}
+anim(human_smithing, 0);
+inv_del(inv, $broken, 1);
+inv_del(inv, $bar, 1);
+inv_add(inv, $fixed, 1);
+~objbox($fixed, $done, 250, 0, divide(^objbox_height, 2));

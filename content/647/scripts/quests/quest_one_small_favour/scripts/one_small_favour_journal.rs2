@@ -1,0 +1,9 @@
+// One Small Favour's journal, View on the quest list's row (quest_list.rs2). No 2011 recording or
+// page found shows the journal's words, so the journal shows the title only, and the standard
+// completion line once the quest is done.
+[label,questlist_one_small_favour]
+def_string $text = "";
+if (%one_small_favour >= ^one_small_favour_complete) {
+    $text = "@red@QUEST COMPLETE!";
+}
+~quest_journal("One Small Favour", $text);

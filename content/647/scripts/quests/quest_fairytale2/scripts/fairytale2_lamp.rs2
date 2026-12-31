@@ -6,6 +6,10 @@
 // lamp, 134, as the other lamps use it.
 
 [opheld1,thosf_reward_lamp]
+// One Small Favour's two lamps are the same obj: its unused ones are rubbed first.
+if(%one_small_favour = ^one_small_favour_complete & %reward_lamps_used < 2) {
+    @osf_lamp_rub;
+}
 %if1 = ^xplamp_none;
 %if2 = 0;
 %temp = ^xplamp_lamp_fairy2;

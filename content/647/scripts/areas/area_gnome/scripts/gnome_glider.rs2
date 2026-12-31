@@ -4,12 +4,14 @@
 // grandtree_button, mountains_button, varrock_button and desert_button (289: com_21 to com_25, in that
 // order), and its clientscript 2064 plays the flight from %pilot_journey with 289's numbers (1 and 2
 // the mountains, 3 Varrock, 4 and 5 the desert, 6 and 7 the jungle). Its further cases, 8 to 13, are
-// later routes 289 does not have: not ported.
+// later routes 289 does not have. Ported: Lemantolly Undri (com_27, the Feldip Hills), One Small
+// Favour's reward; its flight cases 10 (there) and 11 (back) are stand-ins.
 [if_button1,glidermap:jungle_button] @gnomeglider_fly(^gandius);
 [if_button1,glidermap:grandtree_button] @gnomeglider_fly(^ta_quir_priw);
 [if_button1,glidermap:mountains_button] @gnomeglider_fly(^sindarpos);
 [if_button1,glidermap:varrock_button] @gnomeglider_fly(^lemanto_andra);
 [if_button1,glidermap:desert_button] @gnomeglider_fly(^kar_hewo);
+[if_button1,glidermap:com_27] @gnomeglider_fly(^lemantolly_undri);
 
 [label,gnomeglider_fly](coord $dest)
 // glider npcs don't stand still and the players coord isn't going to be consistent so we need to inzone this
@@ -21,6 +23,10 @@ if($start_pos = $dest) {
 if($start_pos ! ^ta_quir_priw & $dest ! ^ta_quir_priw) {
     // https://external-preview.redd.it/-ll9vsImcQ_2VDpDv7teXZVi4dyOtkkeWotM3-OF9EA.png?auto=webp&s=4d22cba1b9a92847a58ba2df30d8da33aef2595a
     // https://oldschool.runescape.wiki/w/Update:In-game_Name_Changing_%26_Sortable_Lists
+    mes("You can't go there at the moment.");
+    return;
+}
+if($dest = ^lemantolly_undri & %one_small_favour < ^one_small_favour_complete) {
     mes("You can't go there at the moment.");
     return;
 }
@@ -39,6 +45,8 @@ if(inzone(movecoord(^ta_quir_priw, -8, 0, -8), movecoord(^ta_quir_priw, 8, 0, 8)
     return (^kar_hewo);
 }  else if(inzone(movecoord(^sindarpos, -8, 0, -8), movecoord(^sindarpos, 8, 0, 8), coord) = true) {
     return (^sindarpos);
+} else if(inzone(movecoord(^lemantolly_undri, -8, 0, -8), movecoord(^lemantolly_undri, 8, 0, 8), coord) = true) {
+    return (^lemantolly_undri);
 }
 return (^ta_quir_priw);
 
@@ -57,6 +65,10 @@ if($start_pos = ^ta_quir_priw & $dest = ^sindarpos) {
     return (6);
 } else if($start_pos = ^ta_quir_priw & $dest = ^gandius) {
     return (7);
+} else if($start_pos = ^ta_quir_priw & $dest = ^lemantolly_undri) {
+    return (10);
+} else if($start_pos = ^lemantolly_undri & $dest = ^ta_quir_priw) {
+    return (11);
 }
 return (-1);
 
@@ -85,6 +97,12 @@ if(%grandtree = ^grandtree_complete & map_members = ^true) {
 @gnome_pilot_talk;
 
 [label,gnome_pilot_talk]
+if (npc_type = pilot_white_wolf & (~osf_between(^one_small_favour_sanfew, ^one_small_favour_arhein) = true | %one_small_favour = ^one_small_favour_arhein_back)) {
+    def_int $favour = ~bleemadge_front;
+    if ($favour > 0) {
+        @bleemadge_favour_menu($favour);
+    }
+}
 if(inzone(movecoord(^sindarpos, -8, 0, -8), movecoord(^sindarpos, 8, 0, 8), npc_coord) = true) {
     if(inv_total(inv, trail_clue_hard_riddle021) > 0) {
         if(~obj_gettotal(trail_clue_hard_riddle021_puzzlebox) > 0) {

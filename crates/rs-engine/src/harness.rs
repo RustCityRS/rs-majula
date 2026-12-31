@@ -120,6 +120,8 @@ use runec::opcodes::{SETUP_PLAYER, TEST_OP, WAIT_FOR};
 use std::cell::Cell;
 use std::cell::RefCell;
 use std::net::{Ipv4Addr, SocketAddr};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 use tokio::sync::mpsc::{Sender, UnboundedReceiver};
 
@@ -188,6 +190,9 @@ pub struct HarnessClient {
     packet_tx: Sender<(Instant, Vec<u8>)>,
     bytes_rx: UnboundedReceiver<Vec<u8>>,
     _disconnect_tx: Sender<()>,
+    /// The bytes the engine wrote that no one has read yet, which the
+    /// socket task counts down as it writes.
+    unsent: Arc<AtomicUsize>,
     /// Mirrors the engine's `isaac_decode`, so opcodes arrive masked as a
     /// client masks them.
     isaac: Isaac,
@@ -237,6 +242,9 @@ impl HarnessClient {
         // output and writes it at once, so a chunk can hold many packets.
         // They are read one after another, each framed by its size.
         while let Ok(chunk) = self.bytes_rx.try_recv() {
+            // As the socket task does: unread output over `MAX_UNSENT` closes
+            // the connection.
+            self.unsent.fetch_sub(chunk.len(), Ordering::Relaxed);
             let mut pos = 0;
             while pos < chunk.len() {
                 let b0 = decode(chunk[pos]);
@@ -940,6 +948,7 @@ impl Engine {
             packet_tx: io.packet_tx,
             bytes_rx: io.bytes_rx,
             _disconnect_tx: io.disconnect_tx,
+            unsent: io.unsent,
             isaac: Isaac::new(&SEED),
             out_isaac: Isaac::new(&SEED),
         })

@@ -174,7 +174,7 @@ fn back_to_my_roots_from_start_to_sealed_pot() {
             ("zombiequeen", 15),
             ("druidquest", 4),
             ("druidspirit", 110),
-            ("varplayer_416", 285),
+            ("one_small_favour", 285),
         ] {
             let id = varp(engine, name);
             engine

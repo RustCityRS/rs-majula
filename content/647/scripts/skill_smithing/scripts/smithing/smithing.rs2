@@ -220,6 +220,10 @@ if(loc_type = viking_anvil) {
 
 // Legends' Quest's golden bowl waits for the quest's port.
 // if (last_useitem = gold_bar & %legendsquest >= ^legends_asked_gujuo_holy_water) @make_golden_bowl;
+// One Small Favour's weather vane parts.
+if (last_useitem = favour_ornament_broken | last_useitem = favour_directionals_broken | last_useitem = favour_pillar_broken) {
+    @osf_vane_anvil(last_useitem);
+}
 if (last_useitem = quest_lunar_magic_bar & loc_type = viking_anvil) @lunar_smith_helm;
 if (last_useitem = gold_bar & %dwarfrock_quest >= 60 & %dwarfrock_quest < 110) @dwarfrock_make_helmet;
 if (oc_category(last_useitem) = category_151) @smithing_anvil_interface(last_useitem);
