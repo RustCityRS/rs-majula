@@ -1469,8 +1469,9 @@ fn king_kill_to_reward() {
         }
         assert_eq!(stage(engine, &client), KING_SLAIN);
         settle(engine, &mut client, 10);
-        // The kill gives no quest point; that comes with the reward.
-        assert_eq!(var(engine, &client, "qp"), qp);
+        // 2011 gives the point with the kill (wiki revid 557273). The recount also takes in
+        // the Trials' 3 points, set after login.
+        assert_eq!(var(engine, &client, "qp"), qp + 3 + 1);
 
         // The body lies where he stood; decapitating it gives the head once.
         beside_on(engine, &mut client, (x, z), level);

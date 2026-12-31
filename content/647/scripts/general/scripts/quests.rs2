@@ -453,7 +453,8 @@ if (%handsand_quest = ^handsand_complete) {
 if (%grim_quest = ^grim_complete) {
     $questpoints = add($questpoints, ^grim_questpoints);
 }
-if (%fris_quest >= ^fris_complete) {
+// The point comes with the kill of the Ice Troll King, not with the reward (2011 wiki revid 557273).
+if (%fris_quest >= ^fris_king_slain) {
     $questpoints = add($questpoints, ^fris_questpoints);
 }
 if (%makinghistory_prog = ^making_history_complete) {

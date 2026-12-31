@@ -161,6 +161,8 @@ if (%fris_quest ! ^fris_trolls_done) {
     return;
 }
 %fris_quest = ^fris_king_slain;
+// 2011 gives the quest point here, with the kill (wiki revid 557273).
+~update_questpoints;
 
 // No particular weapon is needed; a lost head can be taken again (wiki).
 [oploc1,fris_troll_king_dead_head]
