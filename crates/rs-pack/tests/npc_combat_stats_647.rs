@@ -73,11 +73,11 @@ const DROPS: &str = "tests/npc_combat_stats_647.drops.tsv";
 const SOURCES: &str = "tests/npc_combat_stats_647.sources.tsv";
 /// The rows of each list. Lower a number with each row removed; never raise one.
 const KNOWN_ROWS: usize = 14;
-const LEVELS_ROWS: usize = 183;
+const LEVELS_ROWS: usize = 175;
 const DROPS_ROWS: usize = 907;
 const JAGEX: &str = "tests/npc_combat_stats_647.jagex.tsv";
 const CACHE_742: &str = "tests/npc_combat_stats_647.cache742.tsv";
-const JAGEX_ROWS: usize = 437;
+const JAGEX_ROWS: usize = 436;
 const COLUMNS: [&str; 18] = [
     "npc",
     "life",
@@ -286,12 +286,17 @@ fn max_hit(strength: i32, bonus: i32) -> i32 {
 }
 
 /// The value `all.npc` gives an npc for a column of the table.
-fn ours(npcs: &Sections, npc: &str, column: &str) -> String {
+fn ours(npcs: &Sections, npc: &str, column: &str, ranged: bool) -> String {
     let level = |key: &str| value(npcs, npc, key).unwrap_or("1").to_string();
     let bonus = |name: &str| param(npcs, npc, name).unwrap_or("0").to_string();
     match column {
         "life" => level("hitpoints"),
         "attack" | "strength" | "defence" | "ranged" | "magic" => level(column),
+        // `npc_ranged_maxhit` is the same formula over the Ranged level and bonus.
+        "hit" if ranged => {
+            let level = level("ranged").parse().unwrap();
+            max_hit(level, bonus("rangebonus").parse().unwrap()).to_string()
+        }
         "hit" => {
             let strength = level("strength").parse().unwrap();
             max_hit(strength, bonus("strengthbonus").parse().unwrap()).to_string()
@@ -335,7 +340,8 @@ fn combat_values_are_those_of_their_sources() {
                 continue;
             }
             checked += 1;
-            let ours = ours(&npcs, npc, column);
+            // cells[16]: the damage type.
+            let ours = ours(&npcs, npc, column, cells[16] == "ranged");
             // cells[3]: Lost City's strength.
             let near = *column == "hit"
                 && cells[3].parse().is_ok_and(|strength: i32| strength > 55)
@@ -375,7 +381,7 @@ fn attack_ticks_and_strength_bonus_are_those_of_cache_742() {
         };
         matched += 1;
         let mut faults = Vec::new();
-        let have = ours(&npcs, &npc, "ticks");
+        let have = ours(&npcs, &npc, "ticks", false);
         if have != ticks {
             faults.push(format!("attack ticks {have}, Jagex 2012 has {ticks}"));
         }
