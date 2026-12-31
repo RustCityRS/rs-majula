@@ -24,13 +24,17 @@ if($start = 0 & $remind = 0 & $handin = 0 & $lost = 0) {
 }
 def_int $option = 0;
 if($start = 1) {
-    $option = ~p_choice2("Tell me about this antiques business.", 1, "Is there anything else interesting to do around here?", 2);
+    $option = ~p_choice3("Tell me about this antiques business.", 1, "Is there anything else interesting to do around here?", 2, "Hmm, sorry, not interested.", 6);
 } else if($remind = 1) {
     $option = ~p_choice2("Tell me about this antiques business.", 1, "What was I supposed to do again?", 3);
 } else if($handin = 1) {
-    $option = ~p_choice2("Tell me about this antiques business.", 1, "Here's the red mahogany you asked for.", 4);
+    $option = ~p_choice3("Tell me about this antiques business.", 1, "Here's the red mahogany you asked for.", 4, "Hmm, sorry, not interested.", 6);
 } else {
     $option = ~p_choice2("Tell me about this antiques business.", 1, "I've lost <~yanni_lamp_words($lost)>.", 5);
+}
+if($option = 6) {
+    ~chatplayer("<p,neutral>Hmm, sorry, not interested.");
+    return;
 }
 switch_int($option) {
     case 1 : @yanni_antiques;

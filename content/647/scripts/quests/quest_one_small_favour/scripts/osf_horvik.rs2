@@ -1,22 +1,8 @@
-// One Small Favour, Horvik (rs-majula-spec 647/quests/one_small_favour.toml; the lines are the wiki
-// walkthrough's, transcribed from the quest page).
-// Unsourced: the faces; stage 192 (Horvik holds the tincture and the salts); the menu order past the
-// first two entries; the number text in the "[number] pigeon cages" lines (digits here).
-
-[label,horvik_favour_menu]
-def_int $option = ~p_choice3_header("Do you want to trade?", 1, "Talk about One Small Favour.", 2, "No, thanks. I'm just looking around.", 3, "Choose an option");
-if ($option = 1) {
-    ~chatplayer("<p,quiz>Do you want to trade?");
-    ~chatnpc("<p,happy>Yes, I have a fine selection of armour.");
-    ~openshop_activenpc;
-    return;
-}
-if ($option = 3) {
-    ~chatplayer("<p,happy>No, thanks. I'm just looking around.");
-    ~chatnpc("<p,happy>Well, come and see me if you're ever in need of armour!");
-    return;
-}
-@horvik_favour;
+// One Small Favour, Horvik. Lines: the wiki walkthrough's transcript; menus: the recording
+// (YouTube tq40bfWw_cY, 2011-04-30).
+// Unsourced: the faces; stage 192 (Horvik holds the tincture and the salts).
+// STAND-IN "no 2011 source for a number line": with two to four cages lost, Horvik replaces
+// one a talk.
 
 [label,horvik_favour]
 def_string $t1 = "";
@@ -41,16 +27,9 @@ if ($stage = ^one_small_favour_seth) {
     }
 } else if ($stage < ^one_small_favour_horvik_back) {
     def_int $pigeons = ~osf_pigeon_cages;
-    if ($pigeons = 0) {
+    if ($pigeons < 5) {
         $t1 = "What did you want me to do again?";
         $c1 = 5;
-    } else if ($pigeons < 5) {
-        if ($pigeons = 1) {
-            $t1 = "I only have a single pigeon cage.";
-        } else {
-            $t1 = "I only have <tostring($pigeons)> pigeon cages.";
-        }
-        $c1 = 6;
     } else {
         $t1 = "I have the five pigeon cages you asked for!";
         $c1 = 7;
@@ -60,12 +39,10 @@ if ($stage = ^one_small_favour_seth) {
     $c1 = 8;
     def_int $lost = sub(5, inv_total(inv, favour_chicken_cage));
     if ($lost > 0) {
-        if ($lost = 1) {
-            $t2 = "I've lost a chicken cage!";
-        } else if ($lost = 5) {
+        if ($lost = 5) {
             $t2 = "I've lost the chicken cages!";
         } else {
-            $t2 = "I've lost <tostring($lost)> of the chicken cages!";
+            $t2 = "I've lost a chicken cage!";
         }
         $c2 = 9;
     }
@@ -97,8 +74,6 @@ if ($option = 1) {
     ~chatnpc("<p,happy>Wonderful! That's just great! I just need the pigeon cages now.");
 } else if ($option = 5) {
     ~chatnpc("<p,neutral>I need you to get me five pigeon cages, apperantly you can get them from Ardougne. When I have them, I can convert them into chicken cages for you.");
-} else if ($option = 6) {
-    ~chatnpc("<p,neutral>Well come back when you have 5, that should be enough for old Seth.");
 } else if ($option = 7) {
     @horvik_convert_cages;
 } else if ($option = 8) {
@@ -148,6 +123,10 @@ inv_add(inv, favour_chicken_cage, 5);
 
 [label,horvik_lost_cages]
 def_int $lost = sub(5, inv_total(inv, favour_chicken_cage));
+// One cage, or all five (see the STAND-IN above).
+if ($lost < 5) {
+    $lost = 1;
+}
 def_int $cost = multiply($lost, 100);
 def_string $need = "five more";
 def_string $them = "them";
@@ -156,12 +135,10 @@ if ($lost = 1) {
     $need = "a pigeon cage";
     $them = "it";
     $price = "a 100 gold";
-} else if ($lost < 5) {
-    $need = "<tostring($lost)> more";
 }
 ~chatnpc("<p,neutral>Well, Ok, I'm going to need <$need> to convert <$them>, plus some money for my time, say <$price>?");
-def_string $coins_text = tostring($cost);
-if ($cost = 500) {
+def_string $coins_text = "100";
+if ($lost = 5) {
     $coins_text = "five hundred";
 }
 if (inv_total(inv, coins) < $cost) {
@@ -173,8 +150,6 @@ if (~osf_pigeon_cages < $lost) {
     def_string $short = "five pigeon cages...";
     if ($lost = 1) {
         $short = "a pigeon cage.";
-    } else if ($lost < 5) {
-        $short = "<tostring($lost)> pigeon cages...";
     }
     ~chatplayer("<p,sad>But I don't have <$short>");
     if ($lost = 1) {
@@ -188,6 +163,10 @@ def_string $cages = "pigeon cage";
 if ($lost > 1) {
     $cages = "pigeon cages";
 }
+def_string $back = "chicken cage";
+if ($lost > 1) {
+    $back = "chicken cages";
+}
 def_string $pay = "Ok, I'll pay, here's the <$cages> and <tostring($cost)> gold.";
 def_int $option = ~p_choice2_header($pay, 1, "No way am I paying for that!", 2, "Select an Option");
 if ($option = 2) {
@@ -200,7 +179,7 @@ if ($option = 2) {
 inv_del(inv, coins, $cost);
 inv_add(inv, favour_chicken_cage, $lost);
 ~doubleobjbox(pigeoncage, coins, "You hand over <$cages> and <tostring($cost)> gold coins.", 200);
-~objbox(favour_chicken_cage, "Horvik hands back the chicken <$cages>.", 250, 0, divide(^objbox_height, 2));
+~objbox(favour_chicken_cage, "Horvik hands back the <$back>.", 250, 0, divide(^objbox_height, 2));
 ~chatnpc("<p,happy>There you go then!");
 ~chatplayer("<p,happy>Many thanks.");
 

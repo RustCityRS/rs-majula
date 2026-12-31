@@ -6,6 +6,9 @@
 if(%one_small_favour >= ^one_small_favour_tindel & %one_small_favour <= ^one_small_favour_rantz_back) {
     @rantz_talk;
 }
+@rantz_ordinary;
+
+[label,rantz_ordinary]
 if(%chompybird >= ^chompybird_rantz_gave_player_bow & ~obj_gettotal(ogre_bow) = 0) {
     ~chatplayer("<p,neutral>Hey, Rantz, I've lost the 'stabbie chucker', do you have another one please?");
     def_int $cost = ~random_range(500, 550);

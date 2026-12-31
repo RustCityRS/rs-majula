@@ -495,7 +495,6 @@ fn the_ham_trapdoor_climbs_down_and_the_ladder_climbs_back() {
     });
 }
 
-const HORVIK_TALK: &str = "Talk about One Small Favour.";
 const APOTHECARY_TALK: &str = "Talk about One Small Favour.";
 
 #[test]
@@ -508,10 +507,7 @@ fn horvik_wants_three_steel_bars_before_he_sends_for_medicine() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[
-                HORVIK_TALK,
-                "Hi, I need to talk to you about chicken cages!",
-            ],
+            &["Hi, I need to talk to you about chicken cages!"],
         );
         assert_eq!(stage(engine, &client), 40, "no steel bars");
         give_n(engine, &client, 0, "steel_bar", 3);
@@ -520,7 +516,6 @@ fn horvik_wants_three_steel_bars_before_he_sends_for_medicine() {
             &mut client,
             "horvik_the_armourer",
             &[
-                HORVIK_TALK,
                 "Hi, I need to talk to you about chicken cages!",
                 "Oh, no not another favour...I just can't do another one!",
             ],
@@ -532,7 +527,6 @@ fn horvik_wants_three_steel_bars_before_he_sends_for_medicine() {
             &mut client,
             "horvik_the_armourer",
             &[
-                HORVIK_TALK,
                 "Hi, I need to talk to you about chicken cages!",
                 "Ok, I guess one good turn deserves another.",
             ],
@@ -809,7 +803,7 @@ fn the_apothecary_fills_an_airtight_pot_and_horvik_makes_the_cages() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I have the breathing salts."],
+            &["I have the breathing salts."],
         );
         assert_eq!(stage(engine, &client), 190);
         give(engine, &client, 1, "favour_herbal_tincture");
@@ -817,7 +811,7 @@ fn the_apothecary_fills_an_airtight_pot_and_horvik_makes_the_cages() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I have the tincture and the breathing salts."],
+            &["I have the tincture and the breathing salts."],
         );
         assert_eq!(stage(engine, &client), 192, "Horvik has the medicine");
         assert_eq!(held(engine, &client, "favour_breathing_salts"), 0);
@@ -828,7 +822,7 @@ fn the_apothecary_fills_an_airtight_pot_and_horvik_makes_the_cages() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I only have 4 pigeon cages."],
+            &["What did you want me to do again?"],
         );
         assert_eq!(stage(engine, &client), 192, "four cages");
         give_n(engine, &client, 0, "pigeoncage", 5);
@@ -836,7 +830,7 @@ fn the_apothecary_fills_an_airtight_pot_and_horvik_makes_the_cages() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I have the five pigeon cages you asked for!"],
+            &["I have the five pigeon cages you asked for!"],
         );
         assert_eq!(stage(engine, &client), 195, "cages made");
         assert_eq!(held(engine, &client, "pigeoncage"), 0);
@@ -875,16 +869,18 @@ fn lost_salts_and_cages_are_paid_for() {
         give_n(engine, &client, 0, "coins", 300);
         give_n(engine, &client, 1, "pigeoncage", 3);
         give_n(engine, &client, 2, "favour_chicken_cage", 2);
-        talk(
-            engine,
-            &mut client,
-            "horvik_the_armourer",
-            &[
-                HORVIK_TALK,
-                "I've lost 3 of the chicken cages!",
-                "Ok, I'll pay, here's the pigeon cages and 300 gold.",
-            ],
-        );
+        // One cage a talk: no recording shows a line with a number of cages.
+        for _ in 0..3 {
+            talk(
+                engine,
+                &mut client,
+                "horvik_the_armourer",
+                &[
+                    "I've lost a chicken cage!",
+                    "Ok, I'll pay, here's the pigeon cage and 100 gold.",
+                ],
+            );
+        }
         assert_eq!(held(engine, &client, "favour_chicken_cage"), 5);
         assert_eq!(held(engine, &client, "coins"), 0);
         assert_eq!(held(engine, &client, "pigeoncage"), 0);
@@ -895,8 +891,6 @@ fn lost_salts_and_cages_are_paid_for() {
         );
     });
 }
-
-const FAVOUR_TALK: &str = "Talk about One Small Favour.";
 
 /// Uses the backpack's slot 0 on its slot 1 and lets the script run.
 fn use_slot0_on_slot1(
@@ -960,7 +954,7 @@ fn hammerspike_sends_you_to_sanfew_and_sanfew_agrees() {
             &mut client,
             "sanfew",
             &[
-                FAVOUR_TALK,
+                "Are you taking any new initiates?",
                 "How does someone become an initiate?",
                 "Do you accept dwarves?",
                 "A dwarf I know wants to become an initiate.",
@@ -1116,7 +1110,7 @@ fn kandarin_run(engine: &mut Engine, client: &mut HarnessClient) {
         engine,
         client,
         "arhein",
-        &["Talk about One Small Favour.", "Yes, Ok, I'll do it!"],
+        &["I need to talk T.R.A.S.H to you.", "Yes, Ok, I'll do it!"],
     );
     assert_eq!(stage(engine, client), 80, "Arhein sends you to Phantuwti");
 
@@ -1148,7 +1142,7 @@ fn kandarin_run(engine: &mut Engine, client: &mut HarnessClient) {
         client,
         "ardounge_wizard",
         &[
-            "Talk about One Small Favour.",
+            "I need to talk to you about a girl stuck in some rock!",
             "Oh! Ok, one more 'small favour' isn't going to kill me...I hope!",
         ],
     );
@@ -1347,7 +1341,7 @@ fn free_petra(engine: &mut Engine, client: &mut HarnessClient) {
         engine,
         client,
         "ardounge_wizard",
-        &["Talk about One Small Favour."],
+        &["I have that iron oxide you asked for!"],
     );
     assert_eq!(stage(engine, client), 135, "Cromperty writes the scroll");
     assert_eq!(held(engine, client, "favour_iron_oxide"), 0);
@@ -1727,7 +1721,12 @@ const GANG: [&str; 3] = [
 fn settle_hammerspike(engine: &mut Engine, client: &mut HarnessClient) {
     talk(engine, client, "pilot_white_wolf", &[TRASH_ASK]);
     assert_eq!(stage(engine, client), 165, "Bleemadge will fly Sanfew");
-    talk(engine, client, "sanfew", &[FAVOUR_TALK]);
+    talk(
+        engine,
+        client,
+        "sanfew",
+        &["Hi there, the Gnome Pilot has agreed to take you to see the ogres!"],
+    );
     assert_eq!(stage(engine, client), 170, "Sanfew accepts the dwarf");
     for stat in [0, 1, 2, 3] {
         set_stat(engine, client, stat, 99);
@@ -2086,7 +2085,6 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
             &mut client,
             "horvik_the_armourer",
             &[
-                HORVIK_TALK,
                 "Hi, I need to talk to you about chicken cages!",
                 "Ok, I guess one good turn deserves another.",
             ],
@@ -2135,7 +2133,7 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
             &mut client,
             "sanfew",
             &[
-                FAVOUR_TALK,
+                "Are you taking any new initiates?",
                 "How does someone become an initiate?",
                 "Do you accept dwarves?",
                 "A dwarf I know wants to become an initiate.",
@@ -2179,7 +2177,7 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
             engine,
             &mut client,
             "arhein",
-            &["Talk about One Small Favour."],
+            &["I have the weather report for you."],
         );
         assert_eq!(stage(engine, &client), 160);
         settle_hammerspike(engine, &mut client);
@@ -2200,7 +2198,7 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I have the tincture and the breathing salts."],
+            &["I have the tincture and the breathing salts."],
         );
         assert_eq!(stage(engine, &client), 192);
         catch_pigeon_cages(engine, &mut client);
@@ -2208,7 +2206,7 @@ fn the_quest_plays_through_from_yanni_to_the_reward() {
             engine,
             &mut client,
             "horvik_the_armourer",
-            &[HORVIK_TALK, "I have the five pigeon cages you asked for!"],
+            &["I have the five pigeon cages you asked for!"],
         );
         assert_eq!(stage(engine, &client), 195);
         talk(engine, &mut client, "favour_seth_groats", &[]);

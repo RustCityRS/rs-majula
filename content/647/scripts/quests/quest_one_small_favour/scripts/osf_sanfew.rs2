@@ -1,7 +1,6 @@
 // One Small Favour, Hammerspike Stoutbeard, Sanfew, the Guthix rest tea and Captain Bleemadge
 // (rs-majula-spec 647/quests/one_small_favour.toml; the lines are the wiki walkthrough's transcript
-// of the quest page, the tea is the 2011 wiki's). Unsourced: the "Talk about One Small Favour."
-// front menus (the transcript puts those options in each npc's own menu), the stages 60-80 (the
+// of the quest page, the tea is the 2011 wiki's). Unsourced: the stages 60-80 (the
 // transcript gives the order, not the numbers), and the gang member talk being open to every player.
 // The transcript's potion is a vial of Guthix rest (3); 2011's is the cup of Guthix rest (4).
 
@@ -99,18 +98,47 @@ if ($ask = 1) {
 %one_small_favour = ^one_small_favour_hammerspike;
 ~chatnpc_specific("Dwarf gang member", favour_gangster_dwarf, "<p,laugh>Ha ha ha ha! Good one boss, I can't believe <text_gender("he", "she")> fell for that!");
 
-// Sanfew, entered from [opnpc1,sanfew] after his greeting. True when the player chose the quest.
-[proc,sanfew_front]()(boolean)
-def_int $option = ~p_choice2_header("Talk about One Small Favour.", 1, "Talk about something else.", 2, "Select an Option");
-if ($option = 2) {
-    ~chatplayer("<p,neutral>Talk about something else.");
-    return(false);
-}
-return(true);
-
+// Sanfew, entered from [opnpc1,sanfew] after his greeting: the quest's line is one more entry of
+// his own menu (YouTube tq40bfWw_cY, 2011-04-30).
 [label,sanfew_favour_menu]
+if (%eadgar_quest = ^eadgar_unlocked_storeroom & inv_total(inv, eadgar_goutweed_herb) > 0) {
+    @sanfew_complete_eadgar;
+}
+def_string $line = "What did you need me to do again?";
 if (%one_small_favour = ^one_small_favour_bleemadge_back) {
-    ~chatplayer("<p,happy>Hi there! The gnome pilot has agreed to take you to see the ogres!");
+    $line = "Hi there, the Gnome Pilot has agreed to take you to see the ogres!";
+} else if (%one_small_favour = ^one_small_favour_hammerspike) {
+    $line = "Are you taking any new initiates?";
+}
+def_int $option = 0;
+if (%eadgar_quest = ^eadgar_complete) {
+    def_string $goutweed = "Did you say you needed more goutweed?";
+    if (inv_total(inv, eadgar_goutweed_herb) > 0) {
+        $goutweed = "I have some more goutweed for you.";
+    }
+    $option = ~p_choice4($line, 1, $goutweed, 5, "Have you any more work for me, to help reclaim the circle?", 2, "Actually, I don't need to speak to you.", 3);
+} else if (%eadgar_quest >= ^eadgar_started) {
+    $option = ~p_choice3($line, 1, "What was I meant to be doing again?", 4, "Actually, I don't need to speak to you.", 3);
+} else {
+    $option = ~p_choice3($line, 1, "Have you any more work for me, to help reclaim the circle?", 2, "Actually, I don't need to speak to you.", 3);
+}
+if ($option = 2) {
+    @sanfew_more_work;
+}
+if ($option = 3) {
+    @sanfew_dont_need;
+}
+if ($option = 4) {
+    if (%eadgar_quest = ^eadgar_needs_items & inv_total(inv, eadgar_dirty_druid_robe) = 0 & inv_total(bank, eadgar_dirty_druid_robe) = 0) {
+        @eadgar_sanfew_dirty_clothes;
+    }
+    @eadgar_sanfew_reminder;
+}
+if ($option = 5) {
+    @sanfew_goutweed_exchange;
+}
+if (%one_small_favour = ^one_small_favour_bleemadge_back) {
+    ~chatplayer("<p,happy>Hi there, the Gnome Pilot has agreed to take you to see the ogres!");
     ~chatnpc("<p,happy>He's agreed to take me? Well, that's wonderful! Many thanks.");
     ~chatnpc("<p,neutral>Please tell that dwarf that he's welcome to come here and train to be an initiate.");
     %one_small_favour = ^one_small_favour_sanfew_back;
@@ -222,14 +250,15 @@ if ($stage = ^one_small_favour_sanfew) {
     $t2 = "What am I supposed to be doing again?";
     $c2 = 4;
 }
+// His gliders first, then the quest (YouTube tq40bfWw_cY, 2011-04-30).
 def_int $option = 0;
 if ($c2 > 0) {
-    $option = ~p_choice3_header($t1, $c1, $t2, $c2, "Talk about something else.", 5, "Select an Option");
+    $option = ~p_choice3_header("Chat about Gliders", 5, $t1, $c1, $t2, $c2, "Select an Option");
 } else {
-    $option = ~p_choice2_header($t1, $c1, "Talk about something else.", 5, "Select an Option");
+    $option = ~p_choice2_header("Chat about Gliders", 5, $t1, $c1, "Select an Option");
 }
 if ($option = 5) {
-    ~chatplayer("<p,neutral>Talk about something else.");
+    ~chatplayer("<p,neutral>Chat about Gliders");
     return(0);
 }
 return($option);
