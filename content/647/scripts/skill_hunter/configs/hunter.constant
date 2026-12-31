@@ -1,0 +1,24 @@
+^hunting_trap_waiting = 0
+^hunting_trap_catching = 1
+^hunting_trap_caught = 2
+^hunting_trap_failing = 3
+^hunting_trap_broken = 4
+
+// STAND-IN: how long a trap stands, no source gives it (the 2011 Knowledge Base only says
+// traps "dismantle themselves after a length of time"): one minute.
+^hunting_trap_life = 100
+// STAND-IN: how long a fallen snare lies on the ground: the two minutes a drop does.
+^hunting_trap_drop = 200
+// STAND-IN: how often a trap looks for a bird, and how long the catch and the failure
+// animations play: no source gives them.
+^hunting_trap_tick = 3
+// STAND-IN: how near a bird must be to go for a trap: no source gives it.
+^hunting_catch_range = 2
+// STAND-IN: feathers from one bird, no source gives the number.
+^hunting_bird_feathers = 5
+// STAND-IN: catch chance, no source gives it. The one sourced point is that a crimson swift
+// trap can no longer fail at level 40 (2011 wiki, Hunter training); stat_random's ends are
+// set to that, and each other bird is the same curve moved up by its level requirement.
+^hunting_bird_low = 100
+^hunting_bird_high = 492
+^hunting_bird_step = 4
