@@ -1,8 +1,11 @@
 // The hull holes on our own ship. Nail planks over a hole (hammer, 2 planks, 10 tacks), then seal
 // it with swamp paste. Counts are the wiki's (one source).
+// Messages: 2009 recording (vilked, uploaded 2009-06-11), no 2011 capture. Part 1
+// https://youtu.be/UQ4COPpqS58 , part 2 https://youtu.be/_ebxFmYskNc , part 3
+// https://youtu.be/ZErmZZH-mPM . Where none is shown, the game's plain default.
 [oploc1,toms_fever_shiphull_leak]
 if (inv_total(inv, hammer) < 1 | inv_total(inv, fever_repair_plank) < ^fever_planks_per_hole | inv_total(inv, fever_tack) < ^fever_tacks_per_hole) {
-    mes("You need a hammer, two repair planks and ten tacks to fill this hole.");
+    ~displaymessage(^dm_default);
     return;
 }
 p_delay(0);
@@ -10,21 +13,20 @@ anim(fever_nail_plank, 0);
 inv_del(inv, fever_repair_plank, ^fever_planks_per_hole);
 inv_del(inv, fever_tack, ^fever_tacks_per_hole);
 ~fever_set_hole(loc_coord, 1);
-mes("You nail the planks over the hole.");
+mes("You nail the Planks over the hole!");
 
 [oploc1,toms_fever_shiphull_twickle]
 if (inv_total(inv, swamppaste) < 1) {
-    mes("You need some swamp paste to waterproof this.");
+    ~displaymessage(^dm_default);
     return;
 }
 p_delay(0);
 inv_del(inv, swamppaste, 1);
 ~fever_set_hole(loc_coord, 2);
-mes("You smear swamp paste over the planks.");
+mes("You smear the Swamp Paste over the hole!");
 if (%fever_hole_1 = ^fever_hole_sealed & %fever_hole_2 = ^fever_hole_sealed & %fever_hole_3 = ^fever_hole_sealed & %varplayer_655 = ^cabinfever_enemy_cannon_down) {
     %varplayer_655 = ^cabinfever_holes_plugged;
     ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
-    mes("The hull is sound again.");
 }
 
 // holes sit at z 34, 32 and 30 on our ship (map l28_75)

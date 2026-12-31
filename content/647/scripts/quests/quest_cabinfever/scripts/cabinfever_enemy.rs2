@@ -1,4 +1,7 @@
 // The enemy cannon: fuse the powder barrel, then light it.
+// Messages: 2009 recording (vilked, uploaded 2009-06-11), no 2011 capture. Part 1
+// https://youtu.be/UQ4COPpqS58 , part 2 https://youtu.be/_ebxFmYskNc , part 3
+// https://youtu.be/ZErmZZH-mPM . Where none is shown, the game's plain default.
 [oplocu,fever_gunpowder_barrel]
 @fever_fuse_barrel;
 [oplocu,fever_gunpowder_barrel_exploded]
@@ -10,23 +13,34 @@ if (last_useitem ! fever_fuse) {
     return;
 }
 if (%fever_gunpowder_barrel ! 0) {
-    mes("There is nothing more to do with that barrel.");
+    ~displaymessage(^dm_default);
     return;
 }
 inv_del(inv, fever_fuse, 1);
 %fever_gunpowder_barrel = 2;
 %fever_fuse_1 = 1;
 %fever_fuse_2 = 1;
-mes("You push the fuse into the barrel of powder.");
+mes("You attach the fuse to the barrel.");
 
+// the flame goes on the end of the fuse trailing from the barrel
 [oplocu,toms_fever_cannon_fused]
-if (last_useitem ! fever_tinderbox) {
+if (last_useitem ! fever_tinderbox & last_useitem ! tinderbox) {
+    ~displaymessage(^dm_default);
+    return;
+}
+mes("You are a little too close. Try lighting the end of the fuse.");
+
+[oplocu,toms_fever_fuse]
+@fever_light_barrel;
+
+[label,fever_light_barrel]
+if (last_useitem ! fever_tinderbox & last_useitem ! tinderbox) {
     ~displaymessage(^dm_default);
     return;
 }
 p_delay(0);
 spotanim_pl(fever_fuse_light, 100, 0);
-mes("You light the fuse.");
+mes("You light the fuse...");
 p_delay(4);
 %fever_gunpowder_barrel = 1;
 %fever_fuse_1 = 0;
@@ -36,7 +50,7 @@ if (%varplayer_655 = ^cabinfever_boarded) {
     %varplayer_655 = ^cabinfever_enemy_cannon_down;
     ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
 }
-mes("The powder explodes and the enemy cannon is destroyed.");
+mes("...and destroy the barrel and the cannon.");
 
 [oploc1,fever_gunpowder_barrel]
 @fever_take_powder;
@@ -45,9 +59,9 @@ mes("The powder explodes and the enemy cannon is destroyed.");
 
 [label,fever_take_powder]
 if (inv_freespace(inv) < 1) {
-    mes("You have no room for that.");
+    mes("You do not have enough space for that.");
     return;
 }
 p_delay(0);
 inv_add(inv, fever_gunpowder, 1);
-mes("You take some powder from the barrel.");
+mes("You take some gunpowder");

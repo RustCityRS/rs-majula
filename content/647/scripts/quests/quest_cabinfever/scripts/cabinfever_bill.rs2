@@ -84,8 +84,8 @@ if ($choice = 2) {
 }
 ~chatplayer("<p,neutral>Yes, I am a <text_gender("man", "woman")> of my word.");
 if (~fever_requirements_met = false) {
-    // the transcript has no refusal line; the requirements are the wiki's, see the PR's list for Tyler
-    mes("Bill can tell you are not ready: Pirate's Treasure, A Rum Deal, 42 Agility, 45 Crafting, 50 Smithing and 40 Ranged.");
+    // the transcript has no refusal line, so the game's plain default
+    ~displaymessage(^dm_default);
     return;
 }
 ~chatnpc("<p,happy>Arr! Ye struck me as a <text_gender("man", "woman")> of integrity!");
@@ -139,14 +139,54 @@ if (%varplayer_655 = ^cabinfever_started) {
 }
 // 2014 transcript: the sailing cutscene's dialogue is missing from it, and no 2011 recording was found
 p_teleport(^fever_start_deck);
-mes("The Adventurous sails out of port, and an enemy ship closes in.");
 
 // the post-quest Bill on the deck is the multi's 140 form (npc_3157 -> 3160, op Travel)
 [opnpc1,bill_teach_3160]
+@fever_bill_after;
+
+// The deck spawn is the multi npc_3157; the engine runs the spawned type's triggers, so it branches here.
+[opnpc1,npc_3157]
+if (%varplayer_655 >= ^cabinfever_complete) {
+    @fever_bill_after;
+}
+@fever_bill_deck;
+
+[opnpc3,npc_3157]
+if (%varplayer_655 < ^cabinfever_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+@fever_bill_sail;
+
+// In The Other Inn on Mos Le'Harmless: the coins, once, and another Book o' Piracy if it is lost.
+// No line for the coins was found. The no-room line is the one the 2009 recording shows at the lockers
+// (https://youtu.be/UQ4COPpqS58), a stand-in here.
+[opnpc1,bill_teach_3159]
+if (%varplayer_655 < ^cabinfever_complete) {
+    ~displaymessage(^dm_default);
+    return;
+}
+if (%fever_gold = 0) {
+    if (inv_freespace(inv) < 1 & inv_total(inv, coins) < 1) {
+        mes("You do not have enough space for that.");
+    } else {
+        %fever_gold = 1;
+        inv_add(inv, coins, ^fever_reward_coins);
+    }
+}
+if (inv_total(inv, fever_piracy_book) < 1 & inv_total(bank, fever_piracy_book) < 1 & inv_freespace(inv) > 0) {
+    inv_add(inv, fever_piracy_book, 1);
+}
+@multi2("Take me back to Port Phasmatys.", fever_bill_to_pp, "No thanks.", fever_bill_no_thanks);
+
+[label,fever_bill_after]
 ~chatnpc("<p,happy>Thanks <displayname>. If ye need a lift back, just come see me.");
 @multi2("Take me to Mos Le'Harmless.", fever_bill_to_mos, "No thanks.", fever_bill_no_thanks);
 
 [opnpc3,bill_teach_3160]
+@fever_bill_sail;
+
+[label,fever_bill_sail]
 if (coordz(coord) < 3300) {
     @fever_bill_to_pp;
 }
