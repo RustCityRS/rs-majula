@@ -112,8 +112,17 @@ inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
 [ai_queue3,phoenix_bossphoenix]
 gosub(npc_death);
 if (npc_findhero = ^true) {
-    inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
-    %phoenix_last_completed = date_runeday;
-    %phoenix_boss_killed = 1;
-    mes("The phoenix plucks five large quills from its wings and gives them to you.");
+    // The day is saved with protected access: at once, or as soon as the player is free.
+    if (p_finduid(uid) = true) {
+        @pyre_phoenix_beaten;
+    }
+    queue(pyre_phoenix_beaten_queue, 0, 0);
 }
+
+[queue,pyre_phoenix_beaten_queue] @pyre_phoenix_beaten;
+
+[label,pyre_phoenix_beaten]
+%phoenix_last_completed = date_runeday;
+%phoenix_boss_killed = 1;
+inv_add(inv, lore_phoenix_pinion, ^pyre_reward_quills);
+mes("The phoenix plucks five large quills from its wings and gives them to you.");

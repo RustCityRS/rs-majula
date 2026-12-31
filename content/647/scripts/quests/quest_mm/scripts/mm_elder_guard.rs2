@@ -66,7 +66,7 @@ if(~mm_wearing_greegree = false) {
         %npc_action_delay = add(map_clock, 4);
         if(p_finduid(uid) = true) p_delay(0);
         npc_anim(m_gorilla_attack, 0);
-        sound_synth(gorilla_bigpunch, 0, 0);
+        sound_synth(gorilla_bigpunch, 1, 0);
         huntall(coord, 1, ^vis_lineofsight);
         if(huntnext = true) {
             if_close;

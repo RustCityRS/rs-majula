@@ -1,10 +1,10 @@
 // The Ice Troll King: the bridge to his chamber, the fight, the decapitation and the hand-in.
 // 2011 wiki oldid 557273 and "Ice Troll King" revid 537611; lines are the 2013 transcript's
 // (later than 2011, so any line may have changed after 2011-05).
-// STAND-IN: values no source gives: the tiles landed on, the King's and his body's tile, his combat stats other
-// than life points (cache defaults), his attack range, how he picks a style, and how long he
-// and his body stay. Left out for want of a source: the bridge cut scene, the knock into the
-// wall, the magic freeze, the teleport, projectiles and cannon immunity.
+// STAND-IN: values no source gives: the tiles landed on, the King's and his body's tile, his combat levels
+// (all.npc, rule: rs-pack/tests/npc_combat_stats_647.rs), his attack range, how he picks a style, how long he
+// and his body stay, and how far the special throws the player. Left out for want of a source: the bridge cut
+// scene, the throw's animation, the magic freeze, the teleport, projectiles and cannon immunity.
 
 [oploc1,frisb_bridge_6_n]
 if (%fris_quest < ^fris_trolls_done) {
@@ -54,9 +54,16 @@ if (~npc_check_notcombat_self = false) {
     return;
 }
 npc_anim(npc_param(attack_anim), 0);
-// Protect from Melee draws the special, up to 250, that no prayer stops.
+// Only Protect from Magic or Missiles stops the special, up to 250, that throws the player into
+// the wall; Protect from Melee draws it (2011 wiki "The Fremennik Isles" revid 557273, "Ice Troll
+// King" revid 537611).
 if (~check_protect_prayer(^melee_style) = true) {
-    ~fris_king_hit(randominc(250), 250, ^hitmark_melee, 0);
+    ~fris_king_special;
+    return;
+}
+// STAND-IN: how often he uses it on a player with no protection prayer (1 attack in 4).
+if (~check_protect_prayer(^ranged_style) = false & ~check_protect_prayer(^magic_style) = false & random(4) = 0) {
+    ~fris_king_special;
     return;
 }
 // Ranged or magic from afar; melee too from beside him.
@@ -86,6 +93,11 @@ if ($style = 0) {
     ~fris_king_hit($damage, 200, ^hitmark_melee, 0);
 }
 
+[proc,fris_king_special]
+~fris_king_hit(randominc(250), 250, ^hitmark_melee, 0);
+// His middle tile.
+queue(fris_king_throw, 0, movecoord(npc_coord, 1, 0, 1));
+
 [proc,fris_king_hit](int $damage, int $maxhit, int $hitmark, int $delay)
 if_close;
 ~npc_set_attack_vars;
@@ -93,6 +105,48 @@ if_close;
 anim(%com_defendanim, multiply($delay, 30));
 queue(combat_damage_player, $delay, ~combat_hit($damage, $hitmark, $maxhit));
 queue*(playerhit_n_retaliate, $delay)(npc_uid);
+
+// Straight away from him, along the axis he is furthest off, until a wall or the bridge's foot (the
+// bridge starts north of z19).
+// STAND-IN: the most tiles thrown (10) and the slide's speed: no source gives them.
+[queue,fris_king_throw](coord $king)
+def_int $x = sub(coordx(coord), coordx($king));
+def_int $z = sub(coordz(coord), coordz($king));
+def_int $dx = 0;
+def_int $dz = 0;
+// Facing him.
+def_int $direction = ^exact_north;
+if (multiply($x, $x) > multiply($z, $z)) {
+    if ($x > 0) {
+        $dx = 1;
+        $direction = ^exact_west;
+    } else {
+        $dx = -1;
+        $direction = ^exact_east;
+    }
+} else if ($z > 0) {
+    $dz = 1;
+    $direction = ^exact_south;
+} else {
+    $dz = -1;
+}
+def_coord $start = coord;
+def_coord $end = coord;
+def_int $tiles = 0;
+while ($tiles < 10) {
+    def_coord $next = movecoord($end, $dx, 0, $dz);
+    if (map_blocked($next) = true | lineofwalk($end, $next) = false | coordz($next) > coordz(1_37_160_17_19)) {
+        $tiles = 10;
+    } else {
+        $end = $next;
+        $tiles = add($tiles, 1);
+    }
+}
+if ($end = $start) {
+    return;
+}
+p_stopaction;
+p_exactmove($start, $end, 0, 30, $direction);
 
 [ai_queue3,fris_troll_king_true]
 if (npc_findhero = ^true) {
@@ -107,6 +161,7 @@ if (%fris_quest ! ^fris_trolls_done) {
     return;
 }
 %fris_quest = ^fris_king_slain;
+// 2011 gives the quest point here, with the kill (wiki revid 557273).
 ~update_questpoints;
 
 // No particular weapon is needed; a lost head can be taken again (wiki).
@@ -131,7 +186,7 @@ if (inv_total(inv, frisr_trollkinghead) < 1) {
 ~chatplayer("<p,neutral>I have returned victorious, Mawnis Burowgar.");
 ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Hail, Champion of Neitiznot.");
 ~chatplayer("<p,neutral>I offer the beast's head as proof that I have completed your task, sir.");
-~chatnpc("<p,neutral>I thank you for bringing me this trophy, <displayname()>, you have done much to bring honour to this isle.");
+~chatnpc("<p,neutral>I thank you for bringing me this trophy, <~get_viking_name>, you have done much to bring honour to this isle.");
 mes("You hold aloft the Troll King's head.");
 ~chatplayer("<p,neutral>My thanks for the honour you have bestowed upon me, Mawnis Burowgar.");
 mes("You hand the Troll King's head to Mawnis Burowgar.");
@@ -142,9 +197,9 @@ def_int $second = ~p_choice4("Attack", 1, "Strength", 2, "Defence", 3, "Constitu
 ~chatnpc("<p,neutral>As a mark of my gratitude for slaying my nemesis, the foul Troll King, I offer you my helm.");
 mes("The Burgher hands you his crown.");
 ~chatplayer("<p,neutral>I thank you for presenting me with such a finely crafted helm, sir.");
-~chatnpc("<p,neutral>It makes me proud to know that the helm of my ancestors will be worn in battle. I thank you on behalf of all my kinsmen, <displayname()>.");
+~chatnpc("<p,neutral>It makes me proud to know that the helm of my ancestors will be worn in battle. I thank you on behalf of all my kinsmen, <~get_viking_name>.");
 ~chatnpc_specific(nc_name(fris_r_gaurdcaptain), fris_r_gaurdcaptain, "<p,neutral>Praise be to our brave Champion.");
-~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Hail, Champion <displayname()>.");
+~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>Hail, Champion <~get_viking_name>.");
 ~chatnpc("<p,neutral>Thakkrad, I believe you have finished repairing the remaining bridge.");
 ~chatnpc_specific(nc_name(fris_r_engineer), fris_r_engineer, "<p,neutral>That I have sir, we should be able to mine 'runite' once again; now that I have repaired the north-eastern bridge.");
 ~chatnpc("<p,neutral>Ah, so that is how we compete with the mineral wealth of Jatizso. Indeed, the wealth of these isles may not be spread evenly, but we certainly make the most of what we have.");
@@ -168,7 +223,9 @@ stat_advance(crafting, 50000);
 stat_advance(woodcutting, 100000);
 // The north-eastern runite bridge stands.
 %fris_m_b5 = 1;
-~send_quest_complete(^questlist_fris, fris_kingly_helm, 250, ^fris_questpoints, "You have completed<br>The Fremennik Isles!");
+// 2011's scroll (yB_OaWlramc, 2011-03-05, 857 s), the helm and the point on one line.
+~send_quest_complete2(^questlist_fris, fris_kingly_helm, 250, ^fris_questpoints, "You have completed the Fremennik Isles", "Access to a runite vein.|5K Crafting, 10K Woodcutting,|5K Construction XP|10K XP in 2 combat skills.");
+if_settext(questscroll_ver3:quest_reward1_ver3, "Fremennik royal helm, 1 QP");
 
 [proc,fris_combat_xp](int $choice)
 switch_int ($choice) {

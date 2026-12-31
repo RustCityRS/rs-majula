@@ -91,7 +91,13 @@ return(true);
 [proc,npc_spell_cast](dbrow $spell_data, int $attackspeed)(int)
 if_close;
 if (npc_param(magicattack_anim) = null) {
-    npc_anim(db_getfield($spell_data, magic_spell_table:anim, 0), 0);
+    // The rows' element casts are the player's; what 2011's npc casters played is not known, so they keep
+    // the 289 cast.
+    def_seq $cast = db_getfield($spell_data, magic_spell_table:anim, 0);
+    if ($cast = human_castwind_2010 | $cast = human_castwater_2010 | $cast = human_castearth_2010 | $cast = human_castfire_2010) {
+        $cast = human_caststrike;
+    }
+    npc_anim($cast, 0);
 } else {
     npc_anim(npc_param(magicattack_anim), 0);
 }
@@ -109,7 +115,10 @@ return($duration);
 
 [proc,npc_spell_success](dbrow $spell_data, int $maxhit, int $duration)
 if_close;
-sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
+if (db_getfieldcount($spell_data, magic_spell_table:sound_hit) > 0) {
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_hit, 0), 1, $duration);
+}
 def_int $damage = randominc($maxhit);
 if ($maxhit ! null) {
     // npc vs player spells have no 1t extra damage delay. Whereas player vs npc spells do (osrs)
@@ -152,11 +161,11 @@ if ($freeze_time > 0) {
 [proc,npc_spell_fail](dbrow $spell_data, int $duration)
 if_close;
 if (db_getfieldcount($spell_data, magic_spell_table:sound_fail) > 0) {
-    sound_synth(db_getfield($spell_data, magic_spell_table:sound_fail, 0), 0, 0);
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_fail, 0), 1, 0);
 } else {
     // reduce stat, and freeze spells dont have fail sounds, so i assume they just play their normal sound
     // every time?
-    sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 0, 0);
+    sound_synth(db_getfield($spell_data, magic_spell_table:sound_success, 0), 1, 0);
 }
 // splash sound would play here, doesnt exist in this rev?
 // sound_synth(, 0, $duration);

@@ -6,7 +6,7 @@ stat_advance(prayer, 80000);
 stat_advance(thieving, 10000);
 stat_advance(magic, 10000);
 session_log(^log_adventure, "Quest complete: Spirits of the Elid");
-~send_quest_complete2(^questlist_elid, elid_statuette, 260, ^elid_questpoints, "You have completed the<br>Spirits of the Elid Quest!", "2 Quest points|8,000 Prayer XP|1,000 Thieving XP|1,000 Magic XP|Access to Nardah's fountain and shrine");
+~send_quest_complete2(^questlist_elid, elid_statuette, 260, ^elid_questpoints, "You have completed the<br>Spirits of the Elid Quest!", "8,000 Prayer XP|1,000 Thieving XP|1,000 Magic XP|Access to Nardah's fountain and shrine");
 
 // The statuette back on its plinth.
 [oplocu,elid_statuette_base]

@@ -3,8 +3,7 @@
 // Transcript:The_Fremennik_Isles oldid 8381263, 2013-07-06; later than 2011, so any line may have
 // changed after 2011-05), "One Small Favour", "Yet Another Favour" and "Down to Business".
 // STAND-IN: chathead expressions (neutral) and the stage values 5 to 25: no source gives either.
-// No source found: the Fremennik name, which no Trials script stores, so the player's display name
-// stands in; Hrafn's talk without a catspeak amulet and the chest before the costume's task (both
+// No source found: Hrafn's talk without a catspeak amulet and the chest before the costume's task (both
 // silent).
 [opnpc1,fris_r_king]
 if (map_members = ^false) {
@@ -17,7 +16,7 @@ if (%fris_quest < ^fris_started) {
 if (%fris_quest = ^fris_started) {
     ~chatnpc_specific(nc_name(fris_r_king), fris_r_king, "<p,neutral>Guard, who is this outlander?");
     ~chatnpc_specific(nc_name(fris_r_kingscat), fris_r_kingscat, "<p,neutral>An outlander, how unusual. Welcome.");
-    ~chatnpc_specific(nc_name(fris_r_guardizso), fris_r_guardizso, "<p,neutral>This is <displayname()> your majesty.");
+    ~chatnpc_specific(nc_name(fris_r_guardizso), fris_r_guardizso, "<p,neutral>This is <~get_viking_name> your majesty.");
     ~chatnpc("<p,neutral>IS this true? You are the outlander who has been given a Fremennik name?");
     ~chatnpc_specific(nc_name(fris_r_kingscat), fris_r_kingscat, "<p,neutral>You have a human Fremennik name, how unusual.");
     ~chatplayer("<p,neutral>Indeed I am.");
@@ -41,7 +40,7 @@ if (%fris_quest = ^fris_started) {
     return;
 }
 if (%fris_quest = ^fris_cat_wants_tuna) {
-    ~chatnpc("<p,neutral>Hello again, <displayname()>. Do you have a piece of raw tuna for Hrafn?");
+    ~chatnpc("<p,neutral>Hello again, <~get_viking_name>. Do you have a piece of raw tuna for Hrafn?");
     if (inv_total(inv, raw_tuna) = 0) {
         ~fris_tuna_advice;
         return;
@@ -52,12 +51,12 @@ if (%fris_quest = ^fris_cat_wants_tuna) {
     return;
 }
 if (%fris_quest = ^fris_cat_fed) {
-    ~chatnpc("<p,neutral>Hello again, <displayname()>.");
+    ~chatnpc("<p,neutral>Hello again, <~get_viking_name>.");
     ~fris_ore_request;
     return;
 }
 if (%fris_quest = ^fris_ore_asked) {
-    ~chatnpc("<p,neutral>Hello again, <displayname()>. Do you have all the ore my Chancellor requested?");
+    ~chatnpc("<p,neutral>Hello again, <~get_viking_name>. Do you have all the ore my Chancellor requested?");
     def_obj $ore = ~fris_ore_obj;
     def_obj $cert = oc_cert($ore);
     def_int $count = ~fris_ore_count;
@@ -79,11 +78,12 @@ if (%fris_quest = ^fris_ore_asked) {
         $pay = 5000;
     }
     inv_add(inv, coins, $pay);
-    mes("Thorkel Silkbeard takes <~fris_ore_word> lumps of <lowercase(oc_name($ore))>.");
-    mes("Thorkel Silkbeard hands you <tostring($pay)> coins.");
-    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you <displayname()>. If only our miners were as efficient as you.");
+    // MJuqbU2n_xw 231.8 and 232.2 s.
+    ~mesbox("Thorkel Silkbeard takes <~fris_ore_word> lumps of <lowercase(oc_name($ore))>.");
+    ~mesbox("Thorkel Silkbeard hands you <tostring($pay)> coins.");
+    ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>Thank you <~get_viking_name>. If only our miners were as efficient as you.");
     %fris_quest = ^fris_ore_paid;
-    ~chatnpc("<p,neutral>Right. Now let us get down to business, young <displayname()>. Let us hope we have no more interruptions.");
+    ~chatnpc("<p,neutral>Right. Now let us get down to business, young <~get_viking_name>. Let us hope we have no more interruptions.");
     ~chatplayer("<p,neutral>Certainly, your Majesty.");
     ~chatnpc("<p,neutral>Neitiznot's Burgher, Mawnis Burowgar, is a simpleton and a fool. I have bested him before and will do so again! He is surely plotting a new plan to defeat me. He's up to something, he's always up to something. I will not be kept in the dark about his plans any longer. I must know what underhand tricks he'll use to undermine me. He's out to get me! Get me I say!");
     ~chatplayer("<p,neutral>Ahem, I see, sir. How may I help in this matter?");
@@ -93,9 +93,9 @@ if (%fris_quest = ^fris_ore_asked) {
     ~chatplayer("<p,neutral>Oh. It's a great tune, very catchy, you'll love-");
     ~chatnpc("<p,neutral>Bah! Bards are all the same, they never shut up! If I need to be entertained I'll hire a mime; maybe I'll get some rest then. Now if you'll listen, I'll explain what I want you to do. In the past I have sent my Spymaster to 'entertain' the Burgher, and to see what he can find out. You see, the Burgher of Neitiznot and his aides like a drink when they are being entertained, and their tongues are loose when they drink. However, yesterday my spy had an accident and could no longer help me in this task. However he is still stationed on Neitiznot.");
     ~chatplayer("<p,neutral>So this is a covert operation into Neitiznot? You need me to infiltrate the Burgher's hall, undercover, and uncover his evil plans?");
-    ~chatnpc("<p,neutral>Exactly, <displayname()>. So are you interested?");
+    ~chatnpc("<p,neutral>Exactly, <~get_viking_name>. So are you interested?");
     ~chatplayer("<p,neutral>Sounds like a task for an elite adventurer like myself. Mission accepted.");
-    ~chatnpc("<p,neutral>Excellent, <displayname()>, you and I will get on very well.");
+    ~chatnpc("<p,neutral>Excellent, <~get_viking_name>, you and I will get on very well.");
     ~fris_costume_and_password;
     return;
 }
@@ -104,11 +104,11 @@ if (%fris_quest >= ^fris_bridges_done & %fris_quest <= ^fris_tax_beards) {
     return;
 }
 if (%fris_quest = ^fris_reported2) {
-~chatnpc("<p,neutral>I have just one final task before you leave <displayname()>. Guards, secure the doors! So you admit that it was you who repaired Neitiznot's bridges?");
+~chatnpc("<p,neutral>I have just one final task before you leave <~get_viking_name>. Guards, secure the doors! So you admit that it was you who repaired Neitiznot's bridges?");
 ~chatplayer("<p,neutral>I was following your orders, Sir. I was given strict instructions to go along with Mawnis Burowgar's orders while investigating their island. As I told your fool of a Spymaster, Neitiznot's militia are not going to attack you.");
 ~chatnpc("<p,neutral>Then why does Burgher Mawnis Burowgar amass an army?");
 ~chatplayer("<p,neutral>It is no army Neitiznot has trained, but a raiding party, sire. Mawnis Burowgar's goal is to see the leader of the trolls beheaded.");
-~chatnpc("<p,neutral>Do you take me for a fool <displayname()>? It's all lies! You must have been brainwashed by my cousin! He is EVIL and wants to destroy me! Jah Tiz so! Tiz so!");
+~chatnpc("<p,neutral>Do you take me for a fool <~get_viking_name>? It's all lies! You must have been brainwashed by my cousin! He is EVIL and wants to destroy me! Jah Tiz so! Tiz so!");
 ~chatplayer("<p,neutral>... Right! That's it! I've had enough! No more lying! No more biting my tongue! Do I take you for a fool? Yes I do! You are so paranoid about Neitiznot that you are running this island into the ground! Neitiznot is not going to attack Jatizso. I'll say it again to try and force it into your thick skull! Neitiznot is not going to attack Jatizso. They don't care about Jatizso. They care about the trolls and Troll King who are the real threats to the islands. You are so obsessed with your cousin, however, that you stick your head in the sand whenever it comes to the trolls. But I'm not sure it matters, since I think there is a good chance that you will destroy this village long before the trolls get here! You do not have to dress in a jester's costume to act the fool, your royal crown is more than enough!");
 ~chatnpc("<p,neutral>... No-one has ever talked to me like that before.");
 ~chatplayer("<p,neutral>Maybe if they had, you wouldn't be in this mess.");
@@ -127,7 +127,7 @@ mes("King Sorvott hands you a document.");
 return;
 }
 // The later stages are written by the later parts; until then the king repeats the costume talk.
-~chatnpc("<p,neutral>Hello again, <displayname()>.");
+~chatnpc("<p,neutral>Hello again, <~get_viking_name>.");
 ~fris_costume_and_password;
 
 // Down to Business's closing lines, said again to a player who comes back at stage 25.
@@ -179,8 +179,8 @@ mes("You feed Hrafn the tuna.");
 [proc,fris_ore_ask_details]
 ~chatnpc_specific(nc_name(fris_r_chancellor), fris_r_chancellor, "<p,neutral>We need <~fris_ore_word> pieces of <lowercase(oc_name(~fris_ore_obj))> for Keldagrim's merchants. The entrance to our mines are to the north-east of the western gatehouse, outside the walls.");
 
-// The ores and counts: tin 8, coal 7, mithril 6 (2011 wiki oldid 557273, RuneHQ, transcript).
-// STAND-IN: the Mining levels each ore is asked at (tin below 30, coal below 55): no source gives them.
+// The ores, counts and Mining levels: levels 1-29 tin 8, 30-54 coal 7, 55 up mithril 6 (2011 wiki
+// oldid 557273 lines 43 and 85).
 [proc,fris_ore_obj]()(obj)
 def_int $mining = stat_base(mining);
 if ($mining < 30) {

@@ -9,6 +9,7 @@ use rs_pack::cache::VarValue;
 use rs_protocol::network::game::client_prot::ClientProt;
 use rs_test::life;
 use rs_test::runner;
+use rs_test::world;
 use rs_test::talk::{Conversation, converse, settexts};
 use rs_util::Nid;
 use rs_ver::TypeId;
@@ -172,6 +173,7 @@ fn kill(engine: &mut Engine, client: &mut HarnessClient, name: &str, task: i32) 
     set_var(engine, client, "slayer_target", task);
     set_var(engine, client, "slayer_count", 2);
     let before = engine.harness_player(client.pid).unwrap().stats.xp[SLAYER];
+    world::ready_to_fight(client);
     let (nid, x, z) = npc(engine, name);
     let mut heard: Vec<String> = Vec::new();
     for (dx, dz) in [(-1i16, 0i16), (2, 0), (0, -1), (0, 2), (-1, 1), (2, 1)] {

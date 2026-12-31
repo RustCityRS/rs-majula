@@ -29,6 +29,15 @@ if (npc_findhero = ^false) {
     return;
 }
 obj_add(npc_coord, blackjack_willow, 1, ^lootdrop_duration);
+// The quest's variables need protected access: at once, or as soon as the player is free.
+if (p_finduid(uid) = true) {
+    @feud_menap_leader_flees;
+}
+queue(feud_menap_leader_flees_queue, 0, 0);
+
+[queue,feud_menap_leader_flees_queue] @feud_menap_leader_flees;
+
+[label,feud_menap_leader_flees]
 if (%feud_var = ^feud_meet_leader) {
     %feud_var = ^feud_leader_done;
     %feud_boss_vis = 0;
@@ -110,6 +119,14 @@ if (inv_total(inv, blackjack_willow) > 0 | inv_total(worn, blackjack_willow) > 0
 } else {
     obj_add(npc_coord, blackjack_willow, 1, ^lootdrop_duration);
 }
+if (p_finduid(uid) = true) {
+    @feud_bandit_leader_leaves;
+}
+queue(feud_bandit_leader_leaves_queue, 0, 0);
+
+[queue,feud_bandit_leader_leaves_queue] @feud_bandit_leader_leaves;
+
+[label,feud_bandit_leader_leaves]
 if (%feud_var = ^feud_villager_complained) {
     %feud_var = ^feud_bandit_done;
     %feud_bandit_boss_vis = 0;

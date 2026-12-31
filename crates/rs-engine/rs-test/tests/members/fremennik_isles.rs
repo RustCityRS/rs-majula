@@ -12,16 +12,19 @@ use rs_engine::harness::HarnessClient;
 use rs_pack::cache::VarValue;
 use rs_pack::types::NpcStat;
 use rs_protocol::network::game::client_prot::ClientProt;
-use rs_test::names::BACKPACK;
+use rs_test::names::{BACKPACK, com};
 use rs_test::runner;
+use rs_test::server;
 use rs_test::talk::{Conversation, converse, settexts, talk_to};
 use rs_test::world;
 use rs_util::Nid;
-use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use rs_ver::TypeId;
+use rsmod::rsmod::collision::collision_strategy::CollisionType;
 use std::sync::Mutex;
 
 static TURN: Mutex<()> = Mutex::new(());
+
+const NO_SLOT: u16 = u16::MAX;
 
 /// The life points' varp (bit 0 is another's).
 const LIFE: u16 = 1240;
@@ -175,7 +178,10 @@ fn talk_near(
                 .collect()
         })
         .unwrap_or_default();
-    panic!("{npc} at {at:?} was never reached: {:?}; walkable near: {near:?}", last.messages);
+    panic!(
+        "{npc} at {at:?} was never reached: {:?}; walkable near: {near:?}",
+        last.messages
+    );
 }
 
 fn id(engine: &Engine, kind: &str, name: &str) -> TypeId {
@@ -344,7 +350,6 @@ fn seasoned(engine: &mut Engine, client: &HarnessClient) {
     player.vars.set(LIFE, VarValue::Int((990 << 1) | bit0));
 }
 
-
 /// Whole value of `fris_r1`: the quest's bits are 0-9 and the rest are 0.
 fn stage(engine: &Engine, client: &HarnessClient) -> i32 {
     var(engine, client, "fris_r1") & 0x3ff
@@ -359,6 +364,8 @@ fn login(engine: &mut Engine, name: &str, stage: i32) -> HarnessClient {
     // Trials of the Fremennik done (`^viking_complete`).
     set_var(engine, &client, "viking", 10);
     seasoned(engine, &client);
+    world::ready_to_fight(&mut client);
+    settle(engine, &mut client, 1);
     client
 }
 
@@ -457,9 +464,11 @@ fn mord_ferries() {
             &["Can you ferry me to Jatizso?"],
         );
         says(&t, &["Of course."]);
+        tells(&t, "Leaving Rellekka for Jatizso.");
         assert_eq!(coord(engine, &client), JATIZSO_DOCK);
 
-        op_npc(engine, &mut client, 3, "fris_r_ferryman_izso", &[]);
+        let t = op_npc(engine, &mut client, 3, "fris_r_ferryman_izso", &[]);
+        tells(&t, "Leaving Jatizso for Rellekka.");
         settle(engine, &mut client, 3);
         assert_eq!(coord(engine, &client), RELLEKKA_DOCK);
 
@@ -483,7 +492,10 @@ fn maria_ferries() {
         let t = converse(
             engine,
             &mut client,
-            &["Tell me about Burgher Mawnis Burowgar.", "I just stopped to say 'hello'."],
+            &[
+                "Tell me about Burgher Mawnis Burowgar.",
+                "I just stopped to say 'hello'.",
+            ],
             40,
         );
         assert!(t.unanswered.is_none(), "{:?}", t.unanswered);
@@ -493,11 +505,13 @@ fn maria_ferries() {
         // why); one visit to the dock first, as the probe had, keeps it. Not understood.
         engine.harness_telejump(client.pid, NEITIZNOT_DOCK.0, 0, NEITIZNOT_DOCK.1 + 2);
         settle(engine, &mut client, 3);
-        op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
+        let t = op_npc(engine, &mut client, 3, "fris_r_ferry_rellikka", &[]);
+        tells(&t, "Leaving Rellekka for Neitiznot.");
         settle(engine, &mut client, 3);
         assert_eq!(coord(engine, &client), NEITIZNOT_DOCK);
 
-        op_npc(engine, &mut client, 3, "fris_r_ferry_iznot", &[]);
+        let t = op_npc(engine, &mut client, 3, "fris_r_ferry_iznot", &[]);
+        tells(&t, "Leaving Neitiznot for Rellekka.");
         settle(engine, &mut client, 3);
         assert_eq!(coord(engine, &client), RELLEKKA_DOCK);
         no_errors(engine);
@@ -522,13 +536,72 @@ fn king_asks_for_tuna_and_hrafn_is_fed() {
         let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
         says(
             &t,
-            &["One is satisfied with the freshness of the tuna. The humans have acted satisfactorily in this matter."],
+            &[
+                "One is satisfied with the freshness of the tuna. The humans have acted satisfactorily in this matter.",
+            ],
         );
         tells(&t, "You feed Hrafn the tuna.");
         assert_eq!(held(engine, &client, "raw_tuna"), 0);
         assert_eq!(stage(engine, &client), ORE_ASKED);
         no_errors(engine);
     });
+}
+
+/// The guard gives the King the player's Fremennik name, not the login name; a player with none
+/// stored is given the default one.
+#[test]
+fn guard_uses_the_fremennik_name() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        for (who, stored, name) in [
+            ("fris_named", (14 << 22) | (1 << 26), "Thordar"),
+            ("fris_unnamed", 0, "Raklak"),
+        ] {
+            let mut client = login(engine, who, STARTED);
+            set_var(engine, &client, "godbook_multi", stored);
+            let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
+            says(&t, &[&format!("This is {name} your majesty.")]);
+            no_errors(engine);
+        }
+    });
+}
+
+/// Who may speak through `chatnpc_specific` in each of the quest's scripts: the npcs that stand
+/// where that dialogue happens.
+const SPEAKERS: &[(&str, &[&str])] = &[
+    (
+        "fris_burgher.rs2",
+        &["fris_r_burgher_crown", "fris_r_engineer", "fris_r_gaurdcaptain", "frisb_bouncer_2"],
+    ),
+    ("fris_caves.rs2", &["frisb_n_brg_grd_troll_cave", "frisb_n_phy"]),
+    ("fris_gunnars.rs2", &["fris_r_ferry_rellikka", "fris_r_ferryman_rellekka"]),
+    (
+        "fris_jatizso.rs2",
+        &["fris_r_chancellor", "fris_r_guardizso", "fris_r_king", "fris_r_kingscat"],
+    ),
+    ("fris_king.rs2", &["fris_r_engineer", "fris_r_gaurdcaptain"]),
+    ("fris_tax.rs2", &["fris_r_chancellor"]),
+];
+
+#[test]
+fn no_one_speaks_from_elsewhere() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../../content/647/scripts/quests/quest_fremennik_isles/scripts");
+    let mut files = 0;
+    for entry in std::fs::read_dir(dir).expect("the quest's scripts") {
+        let path = entry.unwrap().path();
+        let file = path.file_name().unwrap().to_str().unwrap().to_owned();
+        let allowed = SPEAKERS.iter().find(|s| s.0 == file).map_or(&[][..], |s| s.1);
+        let script = std::fs::read_to_string(&path).unwrap();
+        for call in script.split("~chatnpc_specific(").skip(1) {
+            // The head is the argument before the quoted line.
+            let args = &call[..call.find("\"<p,").unwrap_or(call.len())];
+            let head = args.trim_end_matches([' ', ',']).rsplit(',').next().unwrap().trim();
+            assert!(allowed.contains(&head), "{file}: {head} is not there to speak");
+        }
+        files += 1;
+    }
+    assert!(files >= SPEAKERS.len());
 }
 
 /// The ore is taken for 5000 coins, from the bank-less inventory as plain ore or as notes.
@@ -544,7 +617,13 @@ fn ore_is_paid_for() {
         give_n(engine, &client, 0, "mithril_ore", 6);
         let t = op_npc(engine, &mut client, 1, "fris_r_king", &[]);
         says(&t, &["Thank you "]);
-        tells(&t, "Thorkel Silkbeard hands you 5000 coins.");
+        says(
+            &t,
+            &[
+                "Thorkel Silkbeard takes six lumps of mithril ore.",
+                "Thorkel Silkbeard hands you 5000 coins.",
+            ],
+        );
         assert_eq!(held(engine, &client, "mithril_ore"), 0);
         assert_eq!(held(engine, &client, "coins"), 5000);
         assert_eq!(stage(engine, &client), ORE_PAID);
@@ -568,8 +647,20 @@ fn chest_gives_the_jester_costume() {
         let mut client = login(engine, "fris_chest", ORE_ASKED);
         // Each side in turn, until one reaches the chest.
         let mut opened = false;
-        for (dx, dz) in [(0i16, -1i16), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1)] {
-            let at = (CHEST.0.wrapping_add_signed(dx), CHEST.1.wrapping_add_signed(dz));
+        for (dx, dz) in [
+            (0i16, -1i16),
+            (0, 1),
+            (-1, 0),
+            (1, 0),
+            (-1, -1),
+            (1, -1),
+            (-1, 1),
+            (1, 1),
+        ] {
+            let at = (
+                CHEST.0.wrapping_add_signed(dx),
+                CHEST.1.wrapping_add_signed(dz),
+            );
             if !walkable(at.0, 0, at.1) {
                 continue;
             }
@@ -588,15 +679,35 @@ fn chest_gives_the_jester_costume() {
         }
         assert!(opened, "the chest opens from one of its sides");
         let t = op_loc(engine, &mut client, 1, "fris_chest_open", CHEST, &[]);
-        assert!(t.texts.is_empty(), "the chest is shut to the unsent: {:?}", t.texts);
+        assert!(
+            t.texts.is_empty(),
+            "the chest is shut to the unsent: {:?}",
+            t.texts
+        );
         assert_eq!(held(engine, &client, "frisd_jester_hat"), 0);
 
         set_var(engine, &client, "fris_r1", ORE_PAID);
         for (choice, obj, line) in [
-            ("Take the jester's hat.", "frisd_jester_hat", "You take the jester's hat. It's pointy."),
-            ("Take the jester's top.", "frisd_jester_top", "You take the jester's top. It's top."),
-            ("Take the jester's tights.", "frisd_jester_legs", "You take the jester's tights. They're tight."),
-            ("Take the jester's boots.", "frisd_jester_boots", "You take the jester's boots. They're, err, booty!"),
+            (
+                "Take the jester's hat.",
+                "frisd_jester_hat",
+                "You take the jester's hat. It's pointy.",
+            ),
+            (
+                "Take the jester's top.",
+                "frisd_jester_top",
+                "You take the jester's top. It's top.",
+            ),
+            (
+                "Take the jester's tights.",
+                "frisd_jester_legs",
+                "You take the jester's tights. They're tight.",
+            ),
+            (
+                "Take the jester's boots.",
+                "frisd_jester_boots",
+                "You take the jester's boots. They're, err, booty!",
+            ),
         ] {
             // The menu is the first box, so no short look first.
             send_loc(engine, &mut client, 1, "fris_chest_open", CHEST);
@@ -635,12 +746,49 @@ fn wear_jester(engine: &mut Engine, client: &HarnessClient) {
     }
 }
 
-/// Clicks a component of the jester interface (506).
-fn button(engine: &mut Engine, client: &mut HarnessClient, com: i32) -> Conversation {
+/// Clicks component `com` (interface and com).
+fn press(client: &mut HarnessClient, com: i32) {
     let mut p = ClientPacket::new();
-    p.p4((506 << 16) | com).p2_alt3(-1).p2_alt1(-1);
+    p.p4(com).p2_alt3(-1).p2_alt1(-1);
     client.send(ClientProt::IfButton1, &p.finish());
-    watch(engine, client, 6)
+}
+
+/// Every packet of the jester's show: five performances, then the rest of its clock.
+fn perform(engine: &mut Engine, client: &mut HarnessClient) -> (Conversation, Vec<(u16, Vec<u8>)>) {
+    let mut t = Conversation::default();
+    let mut all = Vec::new();
+    for tick in 0..45 {
+        if tick < 30 && tick % 6 == 0 {
+            press(client, (506 << 16) | (2 + tick / 6 * 2));
+        }
+        if tick % 10 == 9 {
+            client.send(ClientProt::NoTimeout, &[]);
+        }
+        engine.tick();
+        let packets = client.packets();
+        t.texts
+            .extend(settexts(&packets).into_iter().map(|(_, text)| text));
+        t.messages.extend(
+            HarnessClient::game_messages(&packets)
+                .into_iter()
+                .map(|(_, m)| m),
+        );
+        all.extend(packets);
+    }
+    (t, all)
+}
+
+/// Each of `lines` is said over someone's head (the npc's block holds the text).
+#[track_caller]
+fn overheard(packets: &[(u16, Vec<u8>)], lines: &[&str]) {
+    for line in lines {
+        assert!(
+            packets
+                .iter()
+                .any(|(_, b)| b.windows(line.len()).any(|w| w == line.as_bytes())),
+            "{line:?} is not said"
+        );
+    }
 }
 
 /// Slug takes the password, briefs, and the wrong one gets nothing.
@@ -649,7 +797,13 @@ fn slug_takes_the_password() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_slug_bad", ORE_PAID);
-        op_npc(engine, &mut client, 1, "fris_spymaster", &["The blue fish leap northwards at dawn."]);
+        op_npc(
+            engine,
+            &mut client,
+            1,
+            "fris_spymaster",
+            &["The blue fish leap northwards at dawn."],
+        );
         assert_eq!(stage(engine, &client), ORE_PAID);
 
         let mut client = login(engine, "fris_slug", ORE_PAID);
@@ -676,21 +830,27 @@ fn the_jester_show() {
 
         wear_jester(engine, &client);
         talk_near(engine, &mut client, "fris_r_burgher", &[]);
-        for _ in 0..8 {
-            engine.tick();
-            client.packets();
-        }
-        let mut t = Conversation::default();
-        for com in [2, 4, 6, 8, 10] {
-            let b = button(engine, &mut client, com);
-            t.texts.extend(b.texts);
-            t.messages.extend(b.messages);
-        }
-        let b = watch(engine, &mut client, 20);
-        t.texts.extend(b.texts);
-        t.messages.extend(b.messages);
+        let (t, packets) = perform(engine, &mut client);
         assert_eq!(stage(engine, &client), ENTERTAINED, "{:?}", t.texts);
-        says(&t, &["Well, thank you, that was much better than the last jester."]);
+        // The court calls for acts and talks of its plans while the fool performs
+        // (MJuqbU2n_xw, 338-349 s), and the minimap comes back at the end.
+        overheard(
+            &packets,
+            &[
+                "Jig, you fool",
+                "Juggle, fool",
+                "Pie in your face",
+                "How many militia have you trained?",
+                "Seventeen so far.",
+                "I will fix them as soon as I can.",
+                "The jester's not bad.",
+            ],
+        );
+        assert_eq!(server::minimap_states(&packets), [0]);
+        says(
+            &t,
+            &["Well, thank you, that was much better than the last jester."],
+        );
         no_errors(engine);
     });
 }
@@ -825,22 +985,42 @@ fn tax_round_collects_and_returns() {
     runner::on_loaded_engine(|engine| {
         let mut client = login(engine, "fris_tax", BRIDGES_DONE);
         let t = talk_near(engine, &mut client, "fris_r_king", &[]);
-        says(&t, &["I now appoint you official tax collector of Jatizso!"]);
-        tells(&t, "Thorkel Silkbeard hands you an empty money bag, which bears the symbol of King Sorvott IV.");
+        says(
+            &t,
+            &["I now appoint you official tax collector of Jatizso!"],
+        );
+        tells(
+            &t,
+            "Thorkel Silkbeard hands you an empty money bag, which bears the symbol of King Sorvott IV.",
+        );
         assert_eq!(stage(engine, &client), TAX_WINDOWS);
         assert_eq!(held(engine, &client, "frisd_taxbag_empty"), 1);
 
         // Back to the king before any tax is in: Thorkel says what to do again.
         let t = talk_near(engine, &mut client, "fris_r_king", &[]);
-        says(&t, &["You need to speak with some of the citizens of Jatizso"]);
+        says(
+            &t,
+            &["You need to speak with some of the citizens of Jatizso"],
+        );
         assert_eq!(stage(engine, &client), TAX_WINDOWS);
 
         // A wrong amount is not taken.
         let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 5000, "");
-        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+        assert!(
+            !t.messages.iter().any(|m| m.contains("puts")),
+            "{:?}",
+            t.messages
+        );
+        says(&t, &["That's not right. I'm not paying you that much!"]);
         assert_eq!(collected(engine, &client), 0);
 
-        let t = window_tax(engine, &mut client, "frisd_weaponmerchant", 6000, "But, rules");
+        let t = window_tax(
+            engine,
+            &mut client,
+            "frisd_weaponmerchant",
+            6000,
+            "But, rules",
+        );
         says(&t, &["But we only paid our Island Tax last week!"]);
         tells(&t, "Skuli Myrka puts 6000gp into the tax bag.");
         assert_eq!(collected(engine, &client), 0b000001);
@@ -857,19 +1037,35 @@ fn tax_round_collects_and_returns() {
 
         // The same shopkeeper is not taxed twice.
         let t = op_npc(engine, &mut client, 1, "frisd_cook", &[]);
-        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+        assert!(
+            !t.messages.iter().any(|m| m.contains("puts")),
+            "{:?}",
+            t.messages
+        );
 
         // Vanligga: the player pays her tax.
         give_n(engine, &client, 20, "coins", 5000);
-        let t = window_tax(engine, &mut client, "vanligga_gastfrihet", 5000, "This tax does seem");
-        says(&t, &["I suppose I could pay the tax for you.", "I owe you one."]);
+        let t = window_tax(
+            engine,
+            &mut client,
+            "vanligga_gastfrihet",
+            5000,
+            "This tax does seem",
+        );
+        says(
+            &t,
+            &["I suppose I could pay the tax for you.", "I owe you one."],
+        );
         tells(&t, "You put 5000gp into the tax bag.");
         assert_eq!(held(engine, &client, "coins"), 0);
         assert_eq!(collected(engine, &client), 0b110011);
         assert_eq!(held(engine, &client, "frisd_taxbag_bulging"), 1);
 
         let t = talk_near(engine, &mut client, "fris_r_king", &[]);
-        says(&t, &["I've collected the Window Taxes as instructed.", "Beards!"]);
+        says(
+            &t,
+            &["I've collected the Window Taxes as instructed.", "Beards!"],
+        );
         assert_eq!(stage(engine, &client), TAX_BEARDS);
         assert_eq!(collected(engine, &client), 0);
 
@@ -886,7 +1082,13 @@ fn tax_round_collects_and_returns() {
         assert_eq!(collected(engine, &client), 0b101111);
 
         let t = talk_near(engine, &mut client, "fris_r_king", &[]);
-        says(&t, &["I have taken money from those with significant facial hair.", "Go to Neitiznot with all haste!"]);
+        says(
+            &t,
+            &[
+                "I have taken money from those with significant facial hair.",
+                "Go to Neitiznot with all haste!",
+            ],
+        );
         assert_eq!(stage(engine, &client), TAX_DONE);
         no_errors(engine);
     });
@@ -932,21 +1134,20 @@ fn second_show_and_report() {
         assert_eq!(stage(engine, &client), SLUG2_BRIEFED);
 
         talk_near(engine, &mut client, "fris_r_burgher", &[]);
-        for _ in 0..8 {
-            engine.tick();
-            client.packets();
-        }
-        let mut t = Conversation::default();
-        for com in [2, 4, 6, 8, 10] {
-            let b = button(engine, &mut client, com);
-            t.texts.extend(b.texts);
-            t.messages.extend(b.messages);
-        }
-        let b = watch(engine, &mut client, 20);
-        t.texts.extend(b.texts);
-        t.messages.extend(b.messages);
+        let (t, packets) = perform(engine, &mut client);
         assert_eq!(stage(engine, &client), ENTERTAINED2, "{:?}", t.texts);
-        says(&t, &["Well, thank you, that was much better than the last jester."]);
+        overheard(
+            &packets,
+            &[
+                "Then we are ready to launch our raid at dawn?",
+                "And may the Troll King be short-lived!",
+            ],
+        );
+        assert_eq!(server::minimap_states(&packets), [0]);
+        says(
+            &t,
+            &["Well, thank you, that was much better than the last jester."],
+        );
 
         // He wanders: `talk_near` finds him again.
         let t = talk_near(
@@ -993,7 +1194,23 @@ fn decree_and_rites() {
         assert_eq!(held(engine, &client, "frisd_reciept"), 1);
         assert_eq!(stage(engine, &client), DECREE_GIVEN);
 
-        talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        let t = talk_near(engine, &mut client, "fris_r_burgher", &[]);
+        // The decree's report is the player's line, the answer Mawnis's: King Sorvott is not in
+        // this hall. Each box sends the speaker's name just before the line.
+        let speaker = |line: &str| {
+            let i = t
+                .texts
+                .iter()
+                .position(|text| text.contains(line))
+                .unwrap_or_else(|| panic!("no {line:?} in {:?}", t.texts));
+            t.texts[i - 1].as_str()
+        };
+        let report = speaker("King Sorvott has spies");
+        assert!(
+            !["King Gjuki Sorvott IV", "Mawnis Burowgar"].contains(&report),
+            "the player reports, not {report}"
+        );
+        assert_eq!(speaker("Well, if he thinks"), "Mawnis Burowgar");
         assert_eq!(held(engine, &client, "frisd_reciept"), 0);
         assert_eq!(stage(engine, &client), RITES_ARMOUR);
 
@@ -1028,9 +1245,29 @@ fn decree_and_rites() {
         give_n(engine, &client, 4, "arctic_pine_log", 5);
         beside(engine, &mut client, at);
         send_loc(engine, &mut client, 1, "iznot_shield_stump", at);
-        watch(engine, &mut client, 12);
+        watch(engine, &mut client, 3);
+        client.resume_pausebutton(com("skillmulti2010:a"), NO_SLOT);
+        let t = watch(engine, &mut client, 12);
+        tells(&t, "You make a split log of Arctic pine.");
         assert_eq!(held(engine, &client, "arctic_pine_split"), 1);
         assert_eq!(held(engine, &client, "arctic_pine_log"), 4);
+
+        // Five asked for with four held: four are split, then the logs have run out.
+        send_loc(engine, &mut client, 1, "iznot_shield_stump", at);
+        watch(engine, &mut client, 3);
+        press(&mut client, com("skillmulti2010_numbers:com_6"));
+        watch(engine, &mut client, 1);
+        client.resume_pausebutton(com("skillmulti2010:a"), NO_SLOT);
+        let mut t = Conversation::default();
+        for _ in 0..10 {
+            client.send(ClientProt::NoTimeout, &[]);
+            t.messages.extend(watch(engine, &mut client, 5).messages);
+        }
+        tells(&t, "You have run out of an Arctic Pine Log");
+        assert_eq!(held(engine, &client, "arctic_pine_split"), 5);
+        give_n(engine, &client, 4, "arctic_pine_log", 4);
+        press(&mut client, com("skillmulti2010_numbers:com_5"));
+        watch(engine, &mut client, 1);
 
         give(engine, &client, 5, "rope");
         give(engine, &client, 6, "nails_bronze");
@@ -1079,7 +1316,13 @@ fn beside_on(engine: &mut Engine, client: &mut HarnessClient, (x, z): (u16, u16)
 /// The trapdoor takes the player down into the caves: the cutscene, then stage 115.
 fn enter_caves(engine: &mut Engine, client: &mut HarnessClient) -> Conversation {
     beside(engine, client, CAVE_TRAPDOOR);
-    send_loc(engine, client, 1, "fris_troll_trapdoor_nurse", CAVE_TRAPDOOR);
+    send_loc(
+        engine,
+        client,
+        1,
+        "fris_troll_trapdoor_nurse",
+        CAVE_TRAPDOOR,
+    );
     shown(engine, client, &[])
 }
 
@@ -1100,6 +1343,8 @@ fn ten_kills_unlock_bridge() {
             .into_iter()
             .next()
             .expect("a counted troll is spawned");
+        // The others attack first, and whoever they fight cannot fight this one.
+        world::calm(engine, x, z, 20);
         beside_on(engine, &mut client, (x, z), level);
         engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
         let mut said: Vec<String> = Vec::new();
@@ -1110,12 +1355,50 @@ fn ten_kills_unlock_bridge() {
             }
             engine.tick();
             let packets = client.packets();
-            said.extend(HarnessClient::game_messages(&packets).into_iter().map(|(_, m)| m));
+            said.extend(
+                HarnessClient::game_messages(&packets)
+                    .into_iter()
+                    .map(|(_, m)| m),
+            );
             if stage(engine, &client) == TROLLS_DONE {
                 break;
             }
         }
         assert_eq!(stage(engine, &client), TROLLS_DONE, "{said:?}");
+        assert!(
+            said.iter()
+                .any(|m| m == "You have defeated enough trolls to attack the King."),
+            "{said:?}"
+        );
+        no_errors(engine);
+    });
+}
+
+/// The caves' trolls that give less experience count towards the ten.
+#[test]
+fn lowxp_trolls_count() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_lowxp", CAVE_ENTERED);
+        set_var(engine, &client, "fris_r1", CAVE_ENTERED | (9 << 10));
+        let (nid, x, z, level) = npcs(engine, "fris_baby_troll_lowxp")
+            .into_iter()
+            .next()
+            .expect("a low experience troll is spawned");
+        beside_on(engine, &mut client, (x, z), level);
+        engine.get_npc_mut(nid).unwrap().npc.stats.levels[NpcStat::Hitpoints as usize] = 1;
+        for tick in 0..400 {
+            if tick % 10 == 0 {
+                client.op_npc(2, nid);
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+            client.packets();
+            if stage(engine, &client) == TROLLS_DONE {
+                break;
+            }
+        }
+        assert_eq!(stage(engine, &client), TROLLS_DONE);
         no_errors(engine);
     });
 }
@@ -1186,12 +1469,20 @@ fn king_kill_to_reward() {
         }
         assert_eq!(stage(engine, &client), KING_SLAIN);
         settle(engine, &mut client, 10);
-        // The recount also takes in the Trials' 3 points, set after login.
+        // 2011 gives the point with the kill (wiki revid 557273). The recount also takes in
+        // the Trials' 3 points, set after login.
         assert_eq!(var(engine, &client, "qp"), qp + 3 + 1);
 
         // The body lies where he stood; decapitating it gives the head once.
         beside_on(engine, &mut client, (x, z), level);
-        op_loc(engine, &mut client, 1, "fris_troll_king_dead_head", (x, z), &[]);
+        op_loc(
+            engine,
+            &mut client,
+            1,
+            "fris_troll_king_dead_head",
+            (x, z),
+            &[],
+        );
         assert_eq!(held(engine, &client, "frisr_trollkinghead"), 1);
 
         let (nid, x, z, level) = npcs(engine, "fris_r_burgher")
@@ -1201,7 +1492,21 @@ fn king_kill_to_reward() {
         beside_on(engine, &mut client, (x, z), level);
         client.op_npc(1, nid);
         let t = shown(engine, &mut client, &["Attack", "Attack"]);
-        says(&t, &["Hail, Champion of Neitiznot.", "Fare thee well, kinsmen of Neitiznot."]);
+        says(
+            &t,
+            &[
+                "Hail, Champion of Neitiznot.",
+                "Fare thee well, kinsmen of Neitiznot.",
+            ],
+        );
+        // The scroll (mirror 544121's rewards).
+        says(
+            &t,
+            &[
+                "You have completed the Fremennik Isles",
+                "Fremennik royal helm, 1 QP",
+            ],
+        );
         assert_eq!(stage(engine, &client), COMPLETE);
         assert_eq!(held(engine, &client, "fris_kingly_helm"), 1);
         assert_eq!(held(engine, &client, "frisr_trollkinghead"), 0);
@@ -1322,6 +1627,132 @@ fn yaks_drop_their_hide() {
         }
         client.packets();
         assert_eq!(lying(engine), [true; 4]);
+        no_errors(engine);
+    });
+}
+
+/// The armour shop is one building: Raum can pay its window tax in place of Hring (2011 wiki
+/// Raum oldid 549253).
+#[test]
+fn raum_pays_the_window_tax() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_raum", TAX_WINDOWS);
+        give(engine, &client, 0, "frisd_taxbag_empty");
+        op_npc(engine, &mut client, 1, "frisd_armourmerchant", &[]);
+        client.resume_p_countdialog(5000);
+        let t = watch(engine, &mut client, 8);
+        says(&t, &["That's not right. I'm not paying you that much!"]);
+        assert_eq!(collected(engine, &client), 0);
+        for _ in 0..6 {
+            op_npc(engine, &mut client, 1, "frisd_armourmerchant", &[]);
+            client.resume_p_countdialog(8000);
+            watch(engine, &mut client, 5);
+            if collected(engine, &client) != 0 {
+                break;
+            }
+        }
+        assert_eq!(collected(engine, &client), 0b001000);
+        assert_eq!(held(engine, &client, "frisd_taxbag_light"), 1);
+
+        // The building has paid: Hring pays nothing more.
+        let t = op_npc(engine, &mut client, 1, "frisd_oremerchant", &[]);
+        assert!(!t.messages.iter().any(|m| m.contains("puts")), "{:?}", t.messages);
+        assert_eq!(collected(engine, &client), 0b001000);
+
+        window_tax(engine, &mut client, "frisd_weaponmerchant", 6000, "But, rules");
+        window_tax(engine, &mut client, "frisd_cook", 5000, "But, rules");
+        give_n(engine, &client, 20, "coins", 5000);
+        window_tax(engine, &mut client, "vanligga_gastfrihet", 5000, "This tax does seem");
+        let t = talk_near(engine, &mut client, "fris_r_king", &[]);
+        says(&t, &["I've collected the Window Taxes as instructed."]);
+        assert_eq!(stage(engine, &client), TAX_BEARDS);
+        no_errors(engine);
+    });
+}
+
+/// The shield cannot be made before the Burgher's lesson (Sal's quest page, 2011).
+#[test]
+fn shield_waits_for_the_lesson() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_early", RITES_ARMOUR);
+        let at = stump(engine);
+        give_n(engine, &client, 4, "arctic_pine_log", 2);
+        give(engine, &client, 5, "rope");
+        give(engine, &client, 6, "nails_bronze");
+        give(engine, &client, 7, "hammer");
+        beside(engine, &mut client, at);
+        let stump_loc = id(engine, "loc", "iznot_shield_stump");
+        let log = id(engine, "obj", "arctic_pine_log");
+        client.op_loc_t(at.0, at.1, stump_loc, BACKPACK, 4, log);
+        watch(engine, &mut client, 12);
+        assert_eq!(held(engine, &client, "fremmenik_round_shield"), 0);
+        assert_eq!(held(engine, &client, "arctic_pine_log"), 2);
+        no_errors(engine);
+    });
+}
+
+/// The King's throw: Protect from Melee draws it, a player with no protection prayer gets it too,
+/// Protect from Missiles negates it, and the King does not move (2011 wiki "Ice Troll King" revid
+/// 537611, "The Fremennik Isles" revid 557273).
+#[test]
+fn protect_from_melee_throws_the_player() {
+    let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());
+    runner::on_loaded_engine(|engine| {
+        let mut client = login(engine, "fris_knock", TROLLS_DONE);
+        engine.harness_telejump(client.pid, 2385, 1, 10264);
+        settle(engine, &mut client, 3);
+        send_loc(engine, &mut client, 1, "frisb_bridge_6_n", (2385, 10263));
+        settle(engine, &mut client, 3);
+        let (_, x, z, level) = npcs(engine, "fris_troll_king_true")
+            .into_iter()
+            .next()
+            .expect("the King is in his chamber");
+        // Tiles from the King's three by three to the player.
+        let gap = |(px, pz): (u16, u16)| {
+            let out = |p: u16, low: u16| low.saturating_sub(p).max(p.saturating_sub(low + 2));
+            out(px, x).max(out(pz, z))
+        };
+        // prayer14, Protect from Melee.
+        set_var(engine, &client, "activated_prayers", 1 << 14);
+        beside_on(engine, &mut client, (x, z), level);
+        let mut far = 0;
+        for tick in 0..20 {
+            // Full life: a dead player wakes far from the King too.
+            seasoned(engine, &client);
+            if tick % 5 == 0 {
+                client.send(ClientProt::NoTimeout, &[]);
+            }
+            engine.tick();
+            client.packets();
+            far = far.max(gap(coord(engine, &client)));
+        }
+        assert!((2..=11).contains(&far), "thrown back in the chamber, not {far} tiles from the King");
+        assert_eq!(level_of(engine, &client), 1);
+
+        // No prayer: thrown in time (1 attack in 4; 250 ticks hold some 35 attacks). Protect
+        // from Missiles (prayer13): never.
+        for (prayers, thrown) in [(0, true), (1 << 13, false)] {
+            set_var(engine, &client, "activated_prayers", prayers);
+            beside_on(engine, &mut client, (x, z), level);
+            let mut far = 0;
+            for tick in 0..250 {
+                seasoned(engine, &client);
+                if tick % 5 == 0 {
+                    client.send(ClientProt::NoTimeout, &[]);
+                }
+                engine.tick();
+                client.packets();
+                far = far.max(gap(coord(engine, &client)));
+                if far >= 2 {
+                    break;
+                }
+            }
+            assert_eq!(far >= 2, thrown, "prayers {prayers}: {far} tiles from the King");
+        }
+        let (_, kx, kz, _) = npcs(engine, "fris_troll_king_true")[0];
+        assert_eq!((kx, kz), (x, z));
         no_errors(engine);
     });
 }

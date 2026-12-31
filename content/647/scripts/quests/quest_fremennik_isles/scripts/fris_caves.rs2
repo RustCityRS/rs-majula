@@ -9,11 +9,9 @@
 // STAND-IN: the cave tile the trapdoor leads to, beside Bork's spawn (1_37_160_27_53), and the surface
 // tile the cave opening leads back to: no source gives either.
 // STAND-IN: the stage values and the fris_task layout, our own numbering.
-// No source found: the familiar refusal and the ten-kill message, so neither says anything.
-// STAND-IN: which troll variants count, read from the cache names and spawns.
-// Which trolls are counted: the _pc variants of the cache (fris_baby_troll_pc, fris_trollm_pc,
-// fris_trollf_pc, fris_troll_bodyguard_pc) are the ones standing in the cave beyond the guards;
-// the _lowxp variants by the guards are not. That reading is from the names and spawns only.
+// No source found: the familiar refusal, so it says nothing.
+// The ten-kill message is on screen at 690 s of yB_OaWlramc (2011-03-05). Every kind of the isle's
+// ice trolls counts (wiki 557273 lines 161-179).
 
 [oploc1,fris_troll_trapdoor_nurse]
 if (map_members = ^false) {
@@ -42,7 +40,7 @@ if (%fris_quest = ^fris_hunt_assigned) {
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,angry>Hold your ground men!");
 ~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,angry>The Champion had better arrive soon. We can't wait much longer!");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral><text_gender("He", "She")> will be here soon. The Burgher trusts <text_gender("him", "her")>. That's good enough for me.");
-~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Sir, Champion <displayname()> has arrived! I knew <text_gender("he", "she")> wouldn't let us down!");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Sir, Champion <~get_viking_name> has arrived! I knew <text_gender("he", "she")> wouldn't let us down!");
 ~chatplayer("<p,neutral>It was a hard journey here. I trust you all made it here intact?");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>A little bruised but nothing a true Fremennik can't handle!");
 ~chatplayer("<p,happy>Well said!");
@@ -50,7 +48,7 @@ if (%fris_quest = ^fris_hunt_assigned) {
 ~chatplayer("<p,neutral>I will find the Troll King there, correct?");
 ~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,neutral>Yes sir! I have some supplies with me if you need them, but I only have a small amount left. We took a heavy toll getting here.");
 ~chatplayer("<p,happy>The fact you've saved any at all proves your bravery.");
-~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Thank you <text_gender("sir", "ma'am")>. We have food, Strength potions and Prayer potions to see us through this battle. A fine tale we will tell once you have claimed the beast's head. Men, follow <displayname()>'s orders.");
+~chatnpc_specific(nc_name(frisb_n_phy), frisb_n_phy, "<p,happy>Thank you <text_gender("sir", "ma'am")>. We have food, Strength potions and Prayer potions to see us through this battle. A fine tale we will tell once you have claimed the beast's head. Men, follow <~get_viking_name>'s orders.");
 ~chatplayer("<p,happy>Ready, men?");
 ~chatnpc_specific("Honour guard", frisb_n_brg_grd_troll_cave, "<p,happy>Aye Champion!");
 ~chatplayer("<p,happy>Warriors, advance!");
@@ -76,6 +74,7 @@ if (%fris_quest ! ^fris_cave_entered) {
 %fris_task = calc(%fris_task + 1);
 if (~fris_kills >= 10) {
     %fris_quest = ^fris_trolls_done;
+    mes("You have defeated enough trolls to attack the King.");
 }
 
 [label,fris_troll_death]
@@ -88,6 +87,13 @@ gosub(npc_default_death);
 [ai_queue3,fris_trollm_pc] @fris_troll_death;
 [ai_queue3,fris_trollf_pc] @fris_troll_death;
 [ai_queue3,fris_troll_bodyguard_pc] @fris_troll_death;
+[ai_queue3,fris_baby_troll_lowxp] @fris_troll_death;
+[ai_queue3,fris_trollm_lowxp] @fris_troll_death;
+[ai_queue3,fris_trollf_lowxp] @fris_troll_death;
+[ai_queue3,fris_troll_bodyguard_lowxp] @fris_troll_death;
+[ai_queue3,fris_baby_troll] @fris_troll_death;
+[ai_queue3,fris_trollm] @fris_troll_death;
+[ai_queue3,fris_trollf] @fris_troll_death;
 
 // Bork Sigmundson.
 [opnpc1,frisb_n_phy]

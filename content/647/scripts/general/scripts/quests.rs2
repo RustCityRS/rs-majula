@@ -453,6 +453,7 @@ if (%handsand_quest = ^handsand_complete) {
 if (%grim_quest = ^grim_complete) {
     $questpoints = add($questpoints, ^grim_questpoints);
 }
+// The point comes with the kill of the Ice Troll King, not with the reward (2011 wiki revid 557273).
 if (%fris_quest >= ^fris_king_slain) {
     $questpoints = add($questpoints, ^fris_questpoints);
 }
@@ -509,6 +510,12 @@ if (%sum1_quest = ^sum1_complete) {
 }
 if (%myarm = ^my_arm_complete) {
     $questpoints = add($questpoints, ^my_arm_questpoints);
+}
+if (%feud_var >= ^feud_complete) {
+    $questpoints = add($questpoints, ^feud_questpoints);
+}
+if (%lost_tribe_quest >= ^lost_tribe_complete) {
+    $questpoints = add($questpoints, ^lost_tribe_questpoints);
 }
 return ($questpoints);
 
