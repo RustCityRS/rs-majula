@@ -340,6 +340,20 @@ const UNDEAD: &[&str] = &[
     "Zogre",
 ];
 
+/// Monsters that page leaves out, whose own page names Crumble Undead as working.
+const NAMED_UNDEAD: &[&str] = &[
+    "Boneguard",               // revid 522817
+    "General malpractitioner", // revid 533952
+    "Ghostly warrior",         // revid 534059
+    "Monkey Zombie",           // revid 543998
+    "Skeleton fremennik",      // revid 553665
+    "Skeleton hero",           // revid 553670
+    "Slash Bash",              // revid 553858
+    "Strongbones",             // revid 555941
+    "Tormented wraith",        // revid 558728
+    "Treus Dayth",             // revid 559062
+];
+
 /// Npcs of a row's name that do not count, or give no experience. Only shrinks: an entry that
 /// is no longer missing fails the test too.
 const NOT_IN_TABLES: &[(&str, &[&str])] = &[
@@ -441,7 +455,10 @@ fn every_undead_monster_can_be_crumbled() {
     let placed = placed(&content, &npcs);
     let mut missing = BTreeSet::new();
     for (name, npc) in monsters(&npcs, &placed) {
-        let undead = UNDEAD.iter().any(|n| n.eq_ignore_ascii_case(&name))
+        let undead = UNDEAD
+            .iter()
+            .chain(NAMED_UNDEAD)
+            .any(|n| n.eq_ignore_ascii_case(&name))
             || name.starts_with("revenant ")
             || name.ends_with(" shade");
         let marked = npcs[npc]
