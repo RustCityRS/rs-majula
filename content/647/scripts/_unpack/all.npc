@@ -1859,7 +1859,7 @@ desc=A popular dwarven delicacy.
 wanderrange=15
 maxrange=17
 respawnrate=4
-// Max hit 15: 2011 wiki, Rat (mirror revid 549216).
+// OPEN: the bonus gives max hit 6, the wiki has 15: 2011 wiki, Rat (mirror revid 549216).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [rat], a level it leaves out is 1.
 attack=1
@@ -1879,6 +1879,7 @@ param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
 param=death_drop,null
+param=strengthbonus,-53
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_2854
 defaultmode=wander
@@ -2304,7 +2305,7 @@ desc=I think this spider has been magically modified.
 wanderrange=10
 maxrange=12
 respawnrate=60
-// Max hit 15: 2011 wiki, Giant spider (mirror revid 534182).
+// OPEN: the bonus gives max hit 13, the wiki has 15: 2011 wiki, Giant spider (mirror revid 534182).
 // 2011 wiki (Giant spider, mirror revid 534182, 2011-05-18): 67 life points.
 hitpoints=67
 // Levels and bonuses: Lost City 291 [giantspider1], a level it leaves out is 1.
@@ -2325,6 +2326,7 @@ param=attack_sound,big_spider_attack
 param=defend_sound,big_spider_hit
 param=death_sound,big_spider_death
 param=death_drop,null
+param=strengthbonus,-10
 huntmode=cowardly
 huntrange=1
 // osrs stats and Vislvl match 1:1
@@ -2388,7 +2390,7 @@ desc=Incey wincey.
 wanderrange=8
 maxrange=10
 respawnrate=70
-// Max hit 15: 2011 wiki, Spider (mirror revid 554662).
+// OPEN: the bonus gives max hit 5, the wiki has 15: 2011 wiki, Spider (mirror revid 554662).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [spider], a level it leaves out is 1.
 attack=1
@@ -2408,6 +2410,7 @@ param=attack_sound,small_spider_attack
 param=defend_sound,small_spider_hit
 param=death_sound,small_spider_death
 param=death_drop,null
+param=strengthbonus,-58
 // osrs stats and Vislvl match 1:1
 // osrs sounds small_spider_attack, small_spider_hit, small_spider_death
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_3019
@@ -3169,7 +3172,7 @@ cursorattack=cursor_attack
 desc=Converts grass to beef.
 timer=25
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -3188,6 +3191,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 category=cow
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_2790
@@ -5833,14 +5837,13 @@ cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 desc=Small, even by gnome standards.
 respawnrate=100
-// Max hit 20: 2011 wiki, Gnome child (mirror revid 534471).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Gnome child (mirror revid 534471).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [gnomechildgreen], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-42
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -5853,6 +5856,7 @@ param=death_anim,midget_death
 param=attack_sound,gnome_attack
 param=defend_sound,gnome_hit
 param=death_sound,gnome_death
+param=strengthbonus,-42
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_6077
 
@@ -5884,14 +5888,13 @@ cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 desc=Small, even by gnome standards.
 respawnrate=100
-// Max hit 20: 2011 wiki, Gnome child (mirror revid 534471).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Gnome child (mirror revid 534471).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [gnomechildblue], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-42
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -5904,6 +5907,7 @@ param=death_anim,midget_death
 param=attack_sound,gnome_attack
 param=defend_sound,gnome_hit
 param=death_sound,gnome_death
+param=strengthbonus,-42
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_6078
 
@@ -5929,14 +5933,13 @@ cursor1=1,cursor_talkto
 cursorattack=cursor_attack
 desc=Small, even by gnome standards.
 respawnrate=100
-// Max hit 20: 2011 wiki, Gnome child (mirror revid 534471).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Gnome child (mirror revid 534471).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [gnomechild], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-42
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -5949,6 +5952,7 @@ param=death_anim,midget_death
 param=attack_sound,gnome_attack
 param=defend_sound,gnome_hit
 param=death_sound,gnome_death
+param=strengthbonus,-42
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_6079
 
@@ -6152,14 +6156,13 @@ cursorattack=cursor_attack
 desc=A female gnome.
 attackrange=1
 respawnrate=100
-// Max hit 10: 2011 wiki, Gnome woman (mirror revid 534517).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Gnome woman (mirror revid 534517).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [gnomefemale], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-42
-param=strengthbonus,-26
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -6175,6 +6178,7 @@ param=death_sound,gnome_death
 param=proj_launch,iron_arrow_launch
 param=proj_travel,iron_arrow_travel
 param=proj_height,48
+param=strengthbonus,-42
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_6086
 
@@ -6212,14 +6216,13 @@ cursorattack=cursor_attack
 desc=A female gnome.
 attackrange=1
 respawnrate=100
-// Max hit 10: 2011 wiki, Gnome woman (mirror revid 534517).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Gnome woman (mirror revid 534517).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [gnomefemale_dskinned], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-42
-param=strengthbonus,-26
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -6235,6 +6238,7 @@ param=death_sound,gnome_death
 param=proj_launch,iron_arrow_launch
 param=proj_travel,iron_arrow_travel
 param=proj_height,48
+param=strengthbonus,-42
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_6087
 
@@ -13107,6 +13111,7 @@ unknown119=3
 cursorattack=cursor_attack
 desc=Ugly and bad-tempered.
 respawnrate=100
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 58 and 700 life points.
 // void-634 has 700; 289's 60 hitpoints would be 600.
@@ -13122,6 +13127,7 @@ param=attack_sound,moss_giant_attack
 param=defend_sound,giant_hit
 param=death_sound,giant_death
 param=death_drop,big_bones
+param=strengthbonus,21
 huntmode=cowardly
 huntrange=2
 
@@ -13613,7 +13619,7 @@ cursorattack=cursor_attack
 desc=Beefy.
 timer=25
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow2], a level it leaves out is 1.
 attack=1
@@ -13632,6 +13638,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 category=cow
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_2791
@@ -24014,7 +24021,7 @@ desc=A cheeky little imp.
 maxrange=25
 wanderrange=27
 respawnrate=100
-// Max hit 15: 2011 wiki, Imp (mirror revid 537779).
+// OPEN: the bonus gives max hit 9, the wiki has 15: 2011 wiki, Imp (mirror revid 537779).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [imp], a level it leaves out is 1.
 attack=1
@@ -24037,6 +24044,7 @@ param=defend_sound,imp_hit
 param=death_sound,imp_death
 param=death_drop,impious_ashes
 param=retreat,40
+param=strengthbonus,-37
 // https://oldschool.runescape.wiki/w/Demon_(attribute)
 // osrs stats and Vislvl match 1:1
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_5007
@@ -33946,7 +33954,7 @@ desc=Incey wincey.
 wanderrange=8
 maxrange=10
 respawnrate=70
-// Max hit 15: 2011 wiki, Spider (mirror revid 554662).
+// OPEN: the bonus gives max hit 5, the wiki has 15: 2011 wiki, Spider (mirror revid 554662).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [upass_little_spider], a level it leaves out is 1.
 attack=1
@@ -33966,6 +33974,7 @@ param=attack_sound,small_spider_attack
 param=defend_sound,small_spider_hit
 param=death_sound,small_spider_death
 param=death_drop,null
+param=strengthbonus,-58
 // osrs stats and Vislvl match 1:1
 // osrs sounds small_spider_attack, small_spider_hit, small_spider_death
 // https://raw.githubusercontent.com/Joshua-F/osrs-dumps/refs/heads/master/config/dump.npc npc_4561
@@ -34336,6 +34345,7 @@ model1=model_23905
 unknown119=3
 cursorattack=cursor_attack
 desc=He rules the, er, roost.
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // 289's
 wanderrange=5
 // Combat defaults from [chicken].
@@ -34347,14 +34357,14 @@ param=attack_sound,chicken_attack
 param=defend_sound,chicken_hit
 param=death_sound,chicken_death
 param=damagetype,^stab_style
-// Max hit 15: 2011 wiki, Rooster (mirror revid 550555).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Rooster (mirror revid 550555).
 hitpoints=70
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 3 and 70 life points.
 attack=2
 strength=2
 defence=2
-param=strengthbonus,-1
+param=strengthbonus,-20
 
 // 1019
 [elemental_fire]
@@ -40544,7 +40554,7 @@ desc=A cute bunny rabbit.
 wanderrange=5
 maxrange=7
 respawnrate=50
-// Max hit 20: 2011 wiki, Rabbit (mirror revid 548919).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Rabbit (mirror revid 548919).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [regicide_rabbit], a level it leaves out is 1.
 attack=1
@@ -40552,7 +40562,6 @@ strength=1
 defence=1
 category=rabbit
 param=attackbonus,-47
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -40565,6 +40574,7 @@ param=death_anim,rabbit_update_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
+param=strengthbonus,-42
 
 // 1193
 [regicide_bunny1]
@@ -40591,7 +40601,7 @@ desc=Aww, how cute.
 wanderrange=5
 maxrange=7
 respawnrate=50
-// Max hit 20: 2011 wiki, Rabbit (mirror revid 548919).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Rabbit (mirror revid 548919).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [regicide_bunny1], a level it leaves out is 1.
 attack=1
@@ -40599,7 +40609,6 @@ strength=1
 defence=1
 category=rabbit
 param=attackbonus,-47
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -40612,6 +40621,7 @@ param=death_anim,rabbit_update_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
+param=strengthbonus,-42
 
 // 1194
 [regicide_bunny2]
@@ -40638,7 +40648,7 @@ desc=A cute bunny rabbit.
 wanderrange=5
 maxrange=7
 respawnrate=50
-// Max hit 20: 2011 wiki, Rabbit (mirror revid 548919).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Rabbit (mirror revid 548919).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [regicide_bunny2], a level it leaves out is 1.
 attack=1
@@ -40646,7 +40656,6 @@ strength=1
 defence=1
 category=rabbit
 param=attackbonus,-47
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -40659,6 +40668,7 @@ param=death_anim,rabbit_update_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
+param=strengthbonus,-42
 
 // 1195
 [regicide_darkbear]
@@ -45393,7 +45403,7 @@ desc=Hoppity, hoppity.
 wanderrange=5
 maxrange=7
 respawnrate=50
-// Max hit 10: 2011 wiki, Bunny (mirror revid 523944).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Bunny (mirror revid 523944).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [viking_bunny_1], a level it leaves out is 1.
 attack=1
@@ -45401,7 +45411,6 @@ strength=1
 defence=1
 category=rabbit
 param=attackbonus,-47
-param=strengthbonus,-26
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -45414,6 +45423,7 @@ param=death_anim,rabbit_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
+param=strengthbonus,-42
 
 // 1321
 [viking_bunny_2]
@@ -45437,7 +45447,7 @@ desc=Hoppity, hoppity.
 wanderrange=5
 maxrange=7
 respawnrate=50
-// Max hit 10: 2011 wiki, Bunny (mirror revid 523944).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Bunny (mirror revid 523944).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [viking_bunny_2], a level it leaves out is 1.
 attack=1
@@ -45445,7 +45455,6 @@ strength=1
 defence=1
 category=rabbit
 param=attackbonus,-47
-param=strengthbonus,-26
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -45458,6 +45467,7 @@ param=death_anim,rabbit_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
+param=strengthbonus,-42
 
 // 1322
 [viking_seagull]
@@ -48560,19 +48570,19 @@ param=death_anim,rabbit_update_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
-// Max hit 20: 2011 wiki, Rabbit (mirror revid 548919).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Rabbit (mirror revid 548919).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [misc_rabbit], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-47
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
+param=strengthbonus,-42
 
 // 1405
 [0_43_42_memberfish]
@@ -50478,6 +50488,7 @@ huntmode=aa_aggressive_melee
 huntrange=1
 param=attackrate,6
 param=poison_severity,7
+param=strengthbonus,1
 
 // 1474
 [mm_cutscene_spider]
@@ -57797,7 +57808,7 @@ cursorattack=cursor_attack
 timer=25
 category=cow
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -57816,6 +57827,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 
 // 1769
 [goblin_unarmed_melee_1]
@@ -71495,6 +71507,7 @@ model1=model_23890
 unknown119=3
 cursorattack=cursor_attack
 desc=Young, but still beefy.
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // Combat defaults from [cow].
 // http://138.197.104.72:8090/wiki/Cow_calf
 param=attack_anim,cow_update_attack
@@ -71504,14 +71517,14 @@ param=attack_sound,calf_attack
 param=defend_sound,calf_hit
 param=death_sound,calf_death
 param=damagetype,^crush_style
-// Max hit 10: 2011 wiki, Cow calf (mirror revid 526819).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Cow calf (mirror revid 526819).
 hitpoints=69
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 2 and 69 life points.
 attack=1
 strength=1
 defence=1
-param=strengthbonus,-26
+param=strengthbonus,-20
 category=cow
 
 // 2311
@@ -79953,7 +79966,7 @@ wanderrange=15
 maxrange=17
 respawnrate=140
 defaultmode=wander
-// Max hit 15: 2011 wiki, Rat (mirror revid 549216).
+// OPEN: the bonus gives max hit 6, the wiki has 15: 2011 wiki, Rat (mirror revid 549216).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [rat], a level it leaves out is 1.
 attack=1
@@ -79973,6 +79986,7 @@ param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
 param=death_drop,null
+param=strengthbonus,-53
 
 // 2683
 [rimmington_hengel]
@@ -96236,7 +96250,7 @@ cursorattack=cursor_attack
 timer=25
 category=cow
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -96255,6 +96269,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 
 // 3310
 [fairy_sheep]
@@ -120140,7 +120155,7 @@ wanderrange=15
 maxrange=17
 respawnrate=140
 defaultmode=wander
-// Max hit 15: 2011 wiki, Rat (mirror revid 549216).
+// OPEN: the bonus gives max hit 6, the wiki has 15: 2011 wiki, Rat (mirror revid 549216).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [rat], a level it leaves out is 1.
 attack=1
@@ -120160,6 +120175,7 @@ param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
 param=death_drop,null
+param=strengthbonus,-53
 
 // 4397
 [sos_pest_catablepon]
@@ -120873,7 +120889,7 @@ cursorattack=cursor_attack
 wanderrange=15
 maxrange=17
 respawnrate=140
-// Max hit 15: 2011 wiki, Rat (mirror revid 549216).
+// OPEN: the bonus gives max hit 6, the wiki has 15: 2011 wiki, Rat (mirror revid 549216).
 hitpoints=20
 // Levels and bonuses: Lost City 291 [rat], a level it leaves out is 1.
 attack=1
@@ -120893,6 +120909,7 @@ param=attack_sound,rat_attack
 param=defend_sound,rat_hit
 param=death_sound,rat_death
 param=death_drop,null
+param=strengthbonus,-53
 defaultmode=wander
 
 // 4416
@@ -155774,19 +155791,19 @@ param=death_anim,rabbit_update_death
 param=attack_sound,rabbit_attack
 param=defend_sound,rabbit_hit
 param=death_sound,rabbit_death
-// Max hit 20: 2011 wiki, Rabbit (mirror revid 548919).
+// OPEN: the bonus gives max hit 8, the wiki has 20: 2011 wiki, Rabbit (mirror revid 548919).
 hitpoints=50
 // Levels and bonuses: Lost City 291 [regicide_rabbit], a level it leaves out is 1.
 attack=1
 strength=1
 defence=1
 param=attackbonus,-47
-param=strengthbonus,32
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
 param=magicdefence,-42
 param=rangedefence,-42
+param=strengthbonus,-42
 
 // 5830
 [dorgesh_dark_wizard]
@@ -164580,7 +164597,7 @@ desc=Have you checked your pockets lately?
 maxrange=25
 wanderrange=27
 respawnrate=100
-// Max hit 15: 2011 wiki, Imp (mirror revid 537779).
+// OPEN: the bonus gives max hit 10, the wiki has 15: 2011 wiki, Imp (mirror revid 537779).
 hitpoints=100
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 7 and 100 life points.
@@ -164590,7 +164607,6 @@ defence=5
 givechase=false
 timer=70
 param=attackbonus,-42
-param=strengthbonus,-14
 param=stabdefence,-42
 param=slashdefence,-42
 param=crushdefence,-42
@@ -164605,6 +164621,7 @@ param=defend_sound,imp_hit
 param=death_sound,imp_death
 param=death_drop,impious_ashes
 param=retreat,40
+param=strengthbonus,-37
 
 // 6212
 [godwars_ancient_werewolf1]
@@ -200079,10 +200096,11 @@ head1=model_39931
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man (7873), fighting as man (1): 289's [man].
 desc=A citizen of Lumbridge.
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200098,7 +200116,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7874
 [fai_lumbridge_man2]
@@ -200137,9 +200155,10 @@ head1=model_39575
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_2 (7874), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200155,7 +200174,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7875
 [fai_lumbridge_man3]
@@ -200189,9 +200208,10 @@ head2=model_39223
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_3 (7875), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200207,7 +200227,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7876
 [fai_lumbridge_man4]
@@ -200241,9 +200261,10 @@ head2=model_39223
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_4 (7876), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200259,7 +200280,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7877
 [fai_lumbridge_man5]
@@ -200298,9 +200319,10 @@ head1=model_39575
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_5 (7877), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200316,7 +200338,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7878
 [fai_lumbridge_man6]
@@ -200350,9 +200372,10 @@ head2=model_39223
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_6 (7878), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200368,7 +200391,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7879
 [fai_lumbridge_man7]
@@ -200405,9 +200428,10 @@ head1=model_40008
 unknown119=3
 cursor1=1,cursor_talkto
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // void-634's lumbridge_man_7 (7879), fighting as man (1): 289's [man].
 respawnrate=50
-// Max hit 10: 2011 wiki, Man (mirror revid 542027).
+// OPEN: the bonus gives max hit 11, the wiki has 10: 2011 wiki, Man (mirror revid 542027).
 hitpoints=70
 // Levels and bonuses: Lost City 291 [man], a level it leaves out is 1.
 attack=1
@@ -200423,7 +200447,7 @@ category=citizen
 param=attack_sound,unarmed_punch
 param=defend_sound,synth_513
 param=death_sound,black_knight_death
-param=strengthbonus,-26
+param=strengthbonus,-25
 
 // 7880
 [fai_lumbridge_woman1]
@@ -201463,6 +201487,7 @@ model1=model_52567
 unknown119=3
 cursorattack=cursor_attack
 desc=Could do with gaining a few pounds.
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // Combat defaults from [bat].
 // http://138.197.104.72:8090/wiki/Warped_bat
 param=attack_anim,bat_rework_attack
@@ -201479,7 +201504,7 @@ hitpoints=85
 attack=11
 strength=11
 defence=12
-param=strengthbonus,-13
+param=strengthbonus,-15
 
 // 7923
 [lumbcat_tomb_wraith_ranged_01]
@@ -276814,7 +276839,7 @@ cursorattack=cursor_attack
 wanderrange=10
 maxrange=12
 respawnrate=60
-// Max hit 15: 2011 wiki, Giant spider (mirror revid 534182).
+// OPEN: the bonus gives max hit 13, the wiki has 15: 2011 wiki, Giant spider (mirror revid 534182).
 // 2011 wiki (Giant spider, mirror revid 534182, 2011-05-18): 67 life points.
 hitpoints=67
 // Levels and bonuses: Lost City 291 [giantspider1], a level it leaves out is 1.
@@ -276835,6 +276860,7 @@ param=attack_sound,big_spider_attack
 param=defend_sound,big_spider_hit
 param=death_sound,big_spider_death
 param=death_drop,null
+param=strengthbonus,-10
 huntmode=cowardly
 huntrange=1
 
@@ -277299,7 +277325,7 @@ cursorattack=cursor_attack
 timer=25
 category=cow
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -277318,6 +277344,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 
 // 12363
 [cow_12363]
@@ -277337,7 +277364,7 @@ cursorattack=cursor_attack
 timer=25
 category=cow
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -277356,6 +277383,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 
 // 12364
 [cow_calf_12364]
@@ -277368,6 +277396,7 @@ name=Cow calf
 model1=model_23890
 unknown119=3
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // Combat defaults from [cow].
 // http://138.197.104.72:8090/wiki/Cow_calf
 param=attack_anim,cow_update_attack
@@ -277377,14 +277406,14 @@ param=attack_sound,calf_attack
 param=defend_sound,calf_hit
 param=death_sound,calf_death
 param=damagetype,^crush_style
-// Max hit 10: 2011 wiki, Cow calf (mirror revid 526819).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Cow calf (mirror revid 526819).
 hitpoints=69
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 2 and 69 life points.
 attack=1
 strength=1
 defence=1
-param=strengthbonus,-26
+param=strengthbonus,-40
 category=cow
 
 // 12365
@@ -277405,7 +277434,7 @@ cursorattack=cursor_attack
 category=cow
 timer=25
 respawnrate=90
-// Max hit 15: 2011 wiki, Cow (mirror revid 526814).
+// OPEN: the bonus gives max hit 12, the wiki has 15: 2011 wiki, Cow (mirror revid 526814).
 hitpoints=80
 // Levels and bonuses: Lost City 291 [cow], a level it leaves out is 1.
 attack=1
@@ -277424,6 +277453,7 @@ param=death_anim,cow_update_death
 param=attack_sound,cow_attack
 param=defend_sound,cow_hit
 param=death_sound,cow_death
+param=strengthbonus,-15
 
 // 12366
 [cow_calf_12366]
@@ -277436,6 +277466,7 @@ name=Cow calf
 model1=model_23890
 unknown119=3
 cursorattack=cursor_attack
+// Strength bonus: Jagex 2012 (cache of 7 Nov 2012, npc param 641 / 10).
 // Combat defaults from [cow].
 // http://138.197.104.72:8090/wiki/Cow_calf
 param=attack_anim,cow_update_attack
@@ -277445,14 +277476,14 @@ param=attack_sound,calf_attack
 param=defend_sound,calf_hit
 param=death_sound,calf_death
 param=damagetype,^crush_style
-// Max hit 10: 2011 wiki, Cow calf (mirror revid 526819).
+// OPEN: the bonus gives max hit 8, the wiki has 10: 2011 wiki, Cow calf (mirror revid 526819).
 hitpoints=69
 // STAND-IN: no source read gives its levels; the rule of rs-pack/tests/npc_combat_stats_647.rs
 // for combat level 2 and 69 life points.
 attack=1
 strength=1
 defence=1
-param=strengthbonus,-26
+param=strengthbonus,-40
 category=cow
 
 // 12367

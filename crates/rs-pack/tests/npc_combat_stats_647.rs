@@ -34,6 +34,9 @@
 //!   `strengthbonus` makes that the wiki's max hit exactly; where no whole bonus does, strength
 //!   moves by as little as it can and attack by as much the other way. Without a max hit on the
 //!   wiki there is no bonus.
+//!   Jagex's own bonus (cache of 7 Nov 2012) comes before a worked one, where Lost City or our
+//!   old value agrees with it or the levels are a stand-in. A max hit that then differs from the
+//!   wiki is left open (`// OPEN:` in the npc's config), not bent.
 //! - **Speed.** The wiki's speed is ten less the ticks between two attacks (its Infobox Monster's
 //!   manual, revid 592220), so `attackrate` is ten less the speed. Four is the default.
 //! - **Aggression.** An npc the wiki has as aggressive without a condition has `cowardly`: it leaves
