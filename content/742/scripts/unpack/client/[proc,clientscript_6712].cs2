@@ -1,25 +1,25 @@
 // 6712
-[proc,clientscript_6712](int $int0)(vorbis, int, int, int, int)
+[proc,clientscript_6712](vorbis $vorbis0)(vorbis, int, int, int, int)
 if (%varclient_1928 = 0) {
-    switch_int ($int0) {
-        case 9891 :
+    switch_vorbis ($vorbis0) {
+        case vorbis_9891 :
             return(vorbis_9891, 1, 0, calc(random(20) + 30), 150);
-        case 14230 :
+        case vorbis_14230 :
             return(vorbis_14230, 1, 0, calc(random(20) + 30), 150);
-        case 9908 :
+        case vorbis_9908 :
             return(vorbis_9908, 1, 0, calc(random(20) + 30), 150);
-        case 9892 :
+        case vorbis_9892 :
             return(vorbis_9892, 1, 0, calc(random(20) + 30), 150);
     }
 } else if (%varclient_1928 = 1) {
-    switch_int ($int0) {
-        case 9891 :
+    switch_vorbis ($vorbis0) {
+        case vorbis_9891 :
             return(vorbis_15765, 1, 0, calc(random(20) + 30), 150);
-        case 14230 :
+        case vorbis_14230 :
             return(vorbis_15766, 1, 0, calc(random(20) + 30), 150);
-        case 9908 :
+        case vorbis_9908 :
             return(vorbis_15760, 1, 0, calc(random(20) + 30), 150);
-        case 9892 :
+        case vorbis_9892 :
             return(vorbis_15759, 1, 0, calc(random(20) + 30), 150);
     }
 }

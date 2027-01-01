@@ -1,41 +1,41 @@
 // 2336
-[proc,clientscript_2336](int $int0)(vorbis, int, int, int)
+[proc,clientscript_2336](vorbis $vorbis0)(vorbis, int, int, int)
 if (%varclient_1928 = 0) {
-    switch_int ($int0) {
-        case 9114 :
+    switch_vorbis ($vorbis0) {
+        case vorbis_9114 :
             return(vorbis_9114, 1, 0, 255);
-        case 16830 :
+        case vorbis_16830 :
             return(vorbis_16830, 1, 0, 35);
-        case 14239 :
+        case vorbis_14239 :
             return(vorbis_14239, 1, 0, 50);
-        case 9873 :
+        case vorbis_9873 :
             return(vorbis_9873, 1, 0, 50);
-        case 2901 :
+        case vorbis_2901 :
             return(vorbis_2901, 1, 0, 0);
-        case 4282 :
+        case vorbis_4282 :
             return(vorbis_4282, 1, 0, 255);
-        case 14234 :
+        case vorbis_14234 :
             return(vorbis_14234, 1, 0, 100);
-        case 16827 :
+        case vorbis_16827 :
             return(vorbis_16827, 1, 0, 20);
     }
 } else if (%varclient_1928 = 1) {
-    switch_int ($int0) {
-        case 9114 :
+    switch_vorbis ($vorbis0) {
+        case vorbis_9114 :
             return(vorbis_9114, 1, 0, 255);
-        case 16830 :
+        case vorbis_16830 :
             return(vorbis_16830, 1, 0, 35);
-        case 14239 :
+        case vorbis_14239 :
             return(vorbis_20198, 1, 0, 190);
-        case 9873 :
+        case vorbis_9873 :
             return(vorbis_2901, 1, 0, 0);
-        case 2901 :
+        case vorbis_2901 :
             return(vorbis_2901, 1, 0, 0);
-        case 4282 :
+        case vorbis_4282 :
             return(vorbis_2901, 1, 0, 0);
-        case 14234 :
+        case vorbis_14234 :
             return(vorbis_14234, 1, 0, 100);
-        case 16827 :
+        case vorbis_16827 :
             return(vorbis_16827, 1, 0, 20);
     }
 }

@@ -1,25 +1,25 @@
 // 5995
-[proc,clientscript_5995](int $int0)(jingle, int)
+[proc,clientscript_5995](jingle $jingle0)(jingle, int)
 if (%varclient_1928 = 0) {
-    switch_int ($int0) {
-        case 504 :
+    switch_jingle ($jingle0) {
+        case jingle_504 :
             return(jingle_504, 100);
-        case 501 :
+        case jingle_501 :
             return(jingle_501, 100);
-        case 503 :
+        case jingle_503 :
             return(jingle_503, 100);
-        case 502 :
+        case jingle_502 :
             return(jingle_502, 100);
     }
 } else if (%varclient_1928 = 1) {
-    switch_int ($int0) {
-        case 504 :
+    switch_jingle ($jingle0) {
+        case jingle_504 :
             return(jingle_504, 100);
-        case 501 :
+        case jingle_501 :
             return(jingle_501, 100);
-        case 503 :
+        case jingle_503 :
             return(jingle_503, 100);
-        case 502 :
+        case jingle_502 :
             return(jingle_502, 100);
     }
 }
