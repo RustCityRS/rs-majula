@@ -1,0 +1,11 @@
+// 2760
+[proc,clientscript_2760](component $component0)
+if (%camera_control_mode = 1 | %cutscene_status = 1) {
+    if_clearops($component0);
+    if_setonop($component0, null);
+    if_setnoclickthrough($component0, false);
+} else {
+    if_setop($component0, 1, "Face North");
+    if_setonop($component0, "clientscript_2757(event_op)");
+    if_setnoclickthrough($component0, true);
+}

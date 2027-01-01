@@ -9,11 +9,11 @@ def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
-if (unknown_command_5420 = true & ~script2727 = true & %loginscreen_pvp_warned = 0) {
+if (unknown_command_5420 = true & ~clientscript_2727 = true & %loginscreen_pvp_warned = 0) {
     %loginscreen_focus = 12;
     if_sethide(loginscreen:pvp_warning, false);
     sound_jingle(jingle_349, 0);
-    ~script3412(loginscreen:pvp_warning_text_title, loginscreen:pvp_warning_text_main);
+    ~clientscript_3412(loginscreen:pvp_warning_text_title, loginscreen:pvp_warning_text_main);
     $int2 = if_getwidth(loginscreen:pvp_warning_text_main);
     $int3 = if_getwidth(loginscreen:pvp_warning_text_main);
     $int0 = max(337, calc(stringwidth(if_gettext(loginscreen:pvp_warning_text_title), menu_font_small) + 31));

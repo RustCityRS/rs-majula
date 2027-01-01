@@ -1004,7 +1004,7 @@ layer=party_layer
 graphic="staticons2,13"
 colour=0xffffffff
 onmouseleave=deltooltip(rand_party_side:com_114)
-onmouserepeat=script1160(event_com, -1, rand_party_side:com_114, "This player is the party leader.", 25, 191)
+onmouserepeat=clientscript_1160(event_com, -1, rand_party_side:com_114, "This player is the party leader.", 25, 191)
 
 // 939:75
 [floor_layer]
@@ -1154,7 +1154,7 @@ fill=yes
 transmitop=10
 op10=     
 onmouseleave=deltooltip(rand_party_side:com_114)
-onmouserepeat=script1160(event_com, -1, rand_party_side:com_114, "Clicking this button will set your previous progress to the number of floors completed on this prestige run, and will reset all completed floors back to incomplete to be raided again.", 25, 191)
+onmouserepeat=clientscript_1160(event_com, -1, rand_party_side:com_114, "Clicking this button will set your previous progress to the number of floors completed on this prestige run, and will reset all completed floors back to incomplete to be raided again.", 25, 191)
 
 // 939:87
 [reset_progress]

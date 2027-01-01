@@ -1,9 +1,9 @@
 // 4311
 [proc,clansettings_clanmate_details_refresh]
 def_int $int0 = 0;
-def_int $int1 = ~script4293;
+def_int $int1 = ~clientscript_4293;
 def_int $int2 = -1;
-if (~script4309 = 1) {
+if (~clientscript_4309 = 1) {
     $int2 = %clansettings_clanmate_settings_rank;
 }
 if_settext(clansettings:clanmate_details_clanmate_name, "Settings for: <%clansettings_clanmate_settings_name>");
@@ -36,11 +36,11 @@ if (map_lang = 1) {
 } else if (map_lang = 3) {
     $enum3 = enum_3729;
 }
-if (~script4309 = 1) {
+if (~clientscript_4309 = 1) {
     if (%varclient_1568 = 1) {
         if_sethide(clansettings:com_75_, false);
     }
-    if (~script4292 = 1) {
+    if (~clientscript_4292 = 1) {
         if ($int1 > $int2 | $int1 = 126) {
             if_sethide(clansettings:com_317, true);
             if_sethide(clansettings:com_329, true);
@@ -106,10 +106,10 @@ if (~script4309 = 1) {
             if_sethide(clansettings:com_761, false);
         }
     }
-    ~script4501(clansettings:com_261, enum(int, string, enum_3715, %clansettings_clanmate_settings_rank));
+    ~clientscript_4501(clansettings:com_261, enum(int, string, enum_3715, %clansettings_clanmate_settings_rank));
     if (compare(^string_empty, enum(int, string, $enum3, %clansettings_clanmate_settings_job)) = 0) {
-        ~script4501(clansettings:com_247, enum(int, string, $enum3, calc(%clansettings_clanmate_settings_job - 1)));
+        ~clientscript_4501(clansettings:com_247, enum(int, string, $enum3, calc(%clansettings_clanmate_settings_job - 1)));
     } else {
-        ~script4501(clansettings:com_247, enum(int, string, $enum3, %clansettings_clanmate_settings_job));
+        ~clientscript_4501(clansettings:com_247, enum(int, string, $enum3, %clansettings_clanmate_settings_job));
     }
 }

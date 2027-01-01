@@ -235,7 +235,7 @@ transmitop=1
 op1=Last team standing
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_victory_buttons(event_op, 0)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>In knock-out mode, the arena is closed once the battle begins, and no-one may enter or re-enter the fight.<br>The last surviving clan wins.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>In knock-out mode, the arena is closed once the battle begins, and no-one may enter or re-enter the fight.<br>The last surviving clan wins.", 25, 250)
 
 // 791:21
 [com_21]
@@ -258,9 +258,9 @@ y=84
 width=107
 height=65
 layer=victory
-onload=script1797(event_com, clanwars_setup:killcounts_scrollbar)
+onload=clientscript_1797(event_com, clanwars_setup:killcounts_scrollbar)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>Players may rejoin the fight after dying.<br>The battle will end when one team achieves the specified kill-count.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>Players may rejoin the fight after dying.<br>The battle will end when one team achieves the specified kill-count.", 25, 250)
 
 // 791:23
 [25kills_text]
@@ -671,7 +671,7 @@ transmitop=1
 op1=Most kills at end
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_victory_buttons(event_op, 15)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>Players may rejoin the fight after dying.<br>The battle will end when the time limit is reached, and the team with the highest kill-count will be declared victorious.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>Players may rejoin the fight after dying.<br>The battle will end when the time limit is reached, and the team with the highest kill-count will be declared victorious.", 25, 250)
 
 // 791:57
 [timelimit]
@@ -1144,9 +1144,9 @@ y=32
 width=82
 height=55
 layer=timelimit
-onload=script1798(event_com, clanwars_setup:timelimit_scrollbar)
+onload=clientscript_1798(event_com, clanwars_setup:timelimit_scrollbar)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "If you set a time limit...<br>- in knock-out mode, the victorious clan will be the one with the most survivors when the time's up.<br>- in run-in mode, the victorious clan will be the one with the highest kill-count when the time's up.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "If you set a time limit...<br>- in knock-out mode, the victorious clan will be the one with the most survivors when the time's up.<br>- in run-in mode, the victorious clan will be the one with the highest kill-count when the time's up.", 25, 250)
 
 // 791:97
 [timelimit_scrollbar]
@@ -1205,7 +1205,7 @@ width=125
 height=73
 onload=clanwars_setup_createbox(event_com, 30, 0, 0)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Use this option to make the battle end when either team has 5 or fewer fighters.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Use this option to make the battle end when either team has 5 or fewer fighters.", 25, 250)
 
 // 791:102
 [com_102]
@@ -1317,7 +1317,7 @@ width=100
 height=110
 onload=clanwars_setup_createbox(event_com, 30, 0, 0)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Remember, there are no gravestones in these battles. Anything you drop is most likely gone forever.", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Remember, there are no gravestones in these battles. Anything you drop is most likely gone forever.", 25, 250)
 
 // 791:111
 [itemloss_background]
@@ -1446,7 +1446,7 @@ opbase=<col=ff9040>Melee
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_melee(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use melee attacks?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use melee attacks?", 25, 250)
 
 // 791:121
 [melee_indicator]
@@ -1548,7 +1548,7 @@ opbase=<col=ff9040>Ranging
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_ranged(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use ranged attacks?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use ranged attacks?", 25, 250)
 
 // 791:129
 [ranged_indicator]
@@ -1577,7 +1577,7 @@ opbase=<col=ff9040>Prayer
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_prayer(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use prayers?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use prayers?", 25, 250)
 
 // 791:131
 [prayer_indicator]
@@ -1606,7 +1606,7 @@ opbase=<col=ff9040>Summoning
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_summoning(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use familiars?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to use familiars?", 25, 250)
 
 // 791:133
 [summoning_indicator]
@@ -1635,7 +1635,7 @@ opbase=<col=ff9040>Food
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_food(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to eat food?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to eat food?", 25, 250)
 
 // 791:135
 [food_indicator]
@@ -1664,7 +1664,7 @@ opbase=<col=ff9040>Potions
 op1=Toggle
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onop=clanwars_setup_potions(event_op)
-onmouserepeat=script1160(event_com, -1, clanwars_setup:tooltip, "Allow players to drink potions?", 25, 250)
+onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Allow players to drink potions?", 25, 250)
 
 // 791:137
 [potions_indicator]
@@ -1718,7 +1718,7 @@ height=34
 heightmode=minus
 ymode=abs_bottom
 layer=arena
-onload=script1799(event_com, clanwars_setup:arena_scrollbar)
+onload=clientscript_1799(event_com, clanwars_setup:arena_scrollbar)
 
 // 791:142
 [arena_scrollbar]

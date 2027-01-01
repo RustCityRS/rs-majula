@@ -53,13 +53,13 @@ while ($int0 ! 450 & $int0 ! 4094) {
             }
             cc_setopbase($string0);
             cc_setonop("task_main_summary_populate($int0, event_comsubid, event_op)");
-            if (~script3999($int0) = 0) {
+            if (~clientscript_3999($int0) = 0) {
                 $string1 = " -<br>";
                 $string1 = append(struct_param($struct3, param_1266), $string1);
                 $string1 = append($string1, struct_param($struct3, param_1273));
                 cc_setonmouserepeat("task_main_list_tooltip($int10, $string1)");
             }
-            if (~script3994($int0) = 1 & $int0 ! 4094) {
+            if (~clientscript_3994($int0) = 1 & $int0 ! 4094) {
                 %varclient_1422 = $int10;
             }
             cc_create(task_main:list_window, ^iftype_graphic, calc($int10 + 1));
@@ -75,7 +75,7 @@ while ($int0 ! 450 & $int0 ! 4094) {
                 cc_setposition(calc($int15 + 70 - 17), calc($int17 + 4), ^setpos_abs_left, ^setpos_abs_top);
             }
             cc_create(task_main:list_window, ^iftype_graphic, calc($int10 + 3));
-            if (~script3994($int0) = 1) {
+            if (~clientscript_3994($int0) = 1) {
                 $graphic9 = "task_pin_symbol,1";
                 cc_setsize(11, 11, ^setsize_abs, ^setsize_abs);
                 $int16 = 17;

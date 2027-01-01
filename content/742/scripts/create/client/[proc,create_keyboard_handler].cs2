@@ -31,17 +31,17 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~script1553($key0, %login_caret, %varclient_2144);
-                ~script3218(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
+                %login_caret = ~clientscript_1553($key0, %login_caret, %varclient_2144);
+                ~clientscript_3218(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
                 return;
         }
         if (string_length(%varclient_2144) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
         if (string_indexof_char("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&'*+-/=?^_.{}~@", $char1, 0) ! -1 | $key0 = ^key_backspace | $key0 = ^key_del) {
-            %varclient_2144, %login_caret = ~script802(%login_caret, %varclient_2144, 3, $key0, $char1);
+            %varclient_2144, %login_caret = ~clientscript_802(%login_caret, %varclient_2144, 3, $key0, $char1);
             if_settext(account_create:com_31, %varclient_2144);
-            ~script3218(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
+            ~clientscript_3218(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
         }
         return;
     case 14 :
@@ -60,17 +60,17 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~script1553($key0, %login_caret, %varclient_2348);
-                ~script3218(account_create:com_106, account_create:com_107, account_create:com_108, %varclient_2348, 14);
+                %login_caret = ~clientscript_1553($key0, %login_caret, %varclient_2348);
+                ~clientscript_3218(account_create:com_106, account_create:com_107, account_create:com_108, %varclient_2348, 14);
                 return;
         }
         if (string_length(%varclient_2348) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
         if (string_indexof_char("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&'*+-/=?^_.{}~@", $char1, 0) ! -1 | $key0 = ^key_backspace | $key0 = ^key_del) {
-            %varclient_2348, %login_caret = ~script802(%login_caret, %varclient_2348, 3, $key0, $char1);
+            %varclient_2348, %login_caret = ~clientscript_802(%login_caret, %varclient_2348, 3, $key0, $char1);
             if_settext(account_create:com_107, %varclient_2348);
-            ~script3218(account_create:com_106, account_create:com_107, account_create:com_108, %varclient_2348, 14);
+            ~clientscript_3218(account_create:com_106, account_create:com_107, account_create:com_108, %varclient_2348, 14);
         }
         return;
     case 7 :
@@ -89,16 +89,16 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~script1553($key0, %login_caret, %varclient_2146);
-                ~script3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~script2949(%varclient_2146), 7);
+                %login_caret = ~clientscript_1553($key0, %login_caret, %varclient_2146);
+                ~clientscript_3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~clientscript_2949(%varclient_2146), 7);
                 return;
         }
         if (string_length(%varclient_2146) > 20 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
-        %varclient_2146, %login_caret = ~script802(%login_caret, %varclient_2146, 0, $key0, $char1);
-        if_settext(account_create:password_input_text, ~script2949(%varclient_2146));
-        ~script3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~script2949(%varclient_2146), 7);
+        %varclient_2146, %login_caret = ~clientscript_802(%login_caret, %varclient_2146, 0, $key0, $char1);
+        if_settext(account_create:password_input_text, ~clientscript_2949(%varclient_2146));
+        ~clientscript_3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~clientscript_2949(%varclient_2146), 7);
         return;
     case 8 :
         switch_int ($key0) {
@@ -116,16 +116,16 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~script1553($key0, %login_caret, %varclient_2147);
-                ~script3218(account_create:password2_input_layer, account_create:password2_input_text, account_create:password2_input_caret, ~script2949(%varclient_2147), 8);
+                %login_caret = ~clientscript_1553($key0, %login_caret, %varclient_2147);
+                ~clientscript_3218(account_create:password2_input_layer, account_create:password2_input_text, account_create:password2_input_caret, ~clientscript_2949(%varclient_2147), 8);
                 return;
         }
         if (string_length(%varclient_2147) > 20 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
-        %varclient_2147, %login_caret = ~script802(%login_caret, %varclient_2147, 0, $key0, $char1);
-        if_settext(account_create:password2_input_text, ~script2949(%varclient_2147));
-        ~script3218(account_create:password2_input_layer, account_create:password2_input_text, account_create:password2_input_caret, ~script2949(%varclient_2147), 8);
+        %varclient_2147, %login_caret = ~clientscript_802(%login_caret, %varclient_2147, 0, $key0, $char1);
+        if_settext(account_create:password2_input_text, ~clientscript_2949(%varclient_2147));
+        ~clientscript_3218(account_create:password2_input_layer, account_create:password2_input_text, account_create:password2_input_caret, ~clientscript_2949(%varclient_2147), 8);
         return;
     case 15 :
         switch_int ($key0) {
@@ -146,8 +146,8 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~script1553($key0, %login_caret, tostring(%create_age));
-                ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);
+                %login_caret = ~clientscript_1553($key0, %login_caret, tostring(%create_age));
+                ~clientscript_3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);
                 return;
         }
         if (string_length(tostring(%create_age)) >= 3 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
@@ -221,10 +221,10 @@ switch_int (%loginscreen_focus) {
         }
         if (%create_age < 1) {
             if_settext(account_create:age_input_text, ^string_empty);
-            ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, ^string_empty, 15);
+            ~clientscript_3218(account_create:com_113, account_create:age_input_text, account_create:com_114, ^string_empty, 15);
         } else {
             if_settext(account_create:age_input_text, tostring(%create_age));
-            ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);
+            ~clientscript_3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);
         }
         return;
 }

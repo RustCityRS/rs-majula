@@ -1,9 +1,0 @@
-// 1896
-[proc,script1896]
-def_int $int0 = 0;
-def_int $int1 = 0;
-if (~clanchat_can_kick = 1) {
-    if_sethide(lobbyscreen_pane_clanchat:kick_button_layer, false);
-    return;
-}
-~script2447;

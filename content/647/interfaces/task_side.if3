@@ -1024,7 +1024,7 @@ transmitop=1
 op1=Set
 onmouseover=task_side_pin_hover(0)
 onmouseleave=task_side_pin_hover(1)
-onop=script3974
+onop=clientscript_3974
 onmouserepeat=addtooltip(event_com, task_side:summary_tooltip, "Pin this Task to refer to it later.", 45, 135)
 
 // 1056:89
@@ -1128,8 +1128,8 @@ y=41
 height=58
 widthmode=minus
 heightmode=minus
-onvartransmit=script3971{varplayer_1960, varplayer_1963, varplayer_1965}
-onvarctransmit=script3972{varclient_1428}
+onvartransmit=clientscript_3971{varplayer_1960, varplayer_1963, varplayer_1965}
+onvarctransmit=clientscript_3972{varclient_1428}
 
 // 1056:99
 [task_layer_1]
@@ -1180,8 +1180,8 @@ ymode=abs_bottom
 transmitop=1
 op1=Open
 opcursor0=cursor_open
-onmouseover=script4003(0)
-onmouseleave=script4003(1)
+onmouseover=clientscript_4003(0)
+onmouseleave=clientscript_4003(1)
 
 // 1056:103
 [multitip]
@@ -1226,7 +1226,7 @@ textfont=verdana_11pt_regular
 text=Progress: ##
 textalignh=right
 textalignv=centre
-onvarctransmit=script4002{varclient_1424}
+onvarctransmit=clientscript_4002{varclient_1424}
 
 // 1056:107
 [outof]
@@ -1255,7 +1255,7 @@ textfont=verdana_11pt_regular
 text=##
 textalignh=centre
 textalignv=centre
-onvarctransmit=script4002{varclient_1423}
+onvarctransmit=clientscript_4002{varclient_1423}
 
 // 1056:109
 [title_bg]
@@ -1508,8 +1508,8 @@ layer=details_layer
 hide=yes
 transmitop=1
 op1=OK
-onmouseover=script4007(0)
-onmouseleave=script4007(1)
+onmouseover=clientscript_4007(0)
+onmouseleave=clientscript_4007(1)
 onop=deltooltip(event_com)
 onmouserepeat=addtooltip(event_com, task_side:summary_tooltip, "Clear this Task.", 45, 135)
 
@@ -2000,8 +2000,8 @@ layer=advice_layer
 graphic="check_box_2,0"
 transmitop=1
 op1=Toggle
-onmouseover=script4012(0, 0)
-onmouseleave=script4012(1, 0)
+onmouseover=clientscript_4012(0, 0)
+onmouseleave=clientscript_4012(1, 0)
 onop=task_hide_advice
 
 // 1056:174

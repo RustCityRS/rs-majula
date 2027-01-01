@@ -7,7 +7,7 @@ if ($int7 = 0) {
         setwindowmode($int5);
         ~graphics_options_message($int6, 0, "RuneScape was unable to change to that resolution.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);
     } else if ($struct1 = struct_1009) {
-        ~script3413($int6);
+        ~clientscript_3413($int6);
     } else {
         ~graphics_options_message($int6, 1, "RuneScape was unable to implement that setting.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);
     }

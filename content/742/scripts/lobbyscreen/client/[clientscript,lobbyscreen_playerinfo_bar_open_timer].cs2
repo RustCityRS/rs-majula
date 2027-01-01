@@ -1,6 +1,6 @@
 // 3005
 [clientscript,lobbyscreen_playerinfo_bar_open_timer](int $int0, int $int1)
-def_component $component2 = ~script3012($int1);
+def_component $component2 = ~clientscript_3012($int1);
 def_int $int3 = if_getheight($component2);
 def_int $int4 = calc($int3 - 3);
 if ($int3 > 30) {
@@ -76,7 +76,7 @@ if ($int3 > 30) {
             }
     }
 }
-def_component $component5 = ~script3012($int0);
+def_component $component5 = ~clientscript_3012($int0);
 $int3 = if_getheight($component5);
 $int4 = calc($int3 + 3);
 if ($int3 < 88) {
@@ -153,14 +153,14 @@ if ($int3 < 88) {
     }
 } else {
     if_setontimer(lobbyscreen_pane_playerinfo:info_bars, null);
-    if (if_getgraphic(~script3013($int1)) = graphic_2669) {
-        ~script3008(~lobbyscreen_playerinfo_bar_layers($int1));
+    if (if_getgraphic(~clientscript_3013($int1)) = graphic_2669) {
+        ~clientscript_3008(~lobbyscreen_playerinfo_bar_layers($int1));
     } else {
-        ~script3010(~lobbyscreen_playerinfo_bar_layers($int1));
+        ~clientscript_3010(~lobbyscreen_playerinfo_bar_layers($int1));
     }
-    if_setonclick(lobbyscreen_pane_playerinfo:com_55, "script3002(3)");
-    if_setonclick(lobbyscreen_pane_playerinfo:com_17, "script3002(2)");
-    if_setonclick(lobbyscreen_pane_playerinfo:com_29, "script3002(1)");
-    if_setonclick(lobbyscreen_pane_playerinfo:com_41, "script3002(0)");
-    if_setonclick(lobbyscreen_pane_playerinfo:com_68, "script3002(4)");
+    if_setonclick(lobbyscreen_pane_playerinfo:com_55, "clientscript_3002(3)");
+    if_setonclick(lobbyscreen_pane_playerinfo:com_17, "clientscript_3002(2)");
+    if_setonclick(lobbyscreen_pane_playerinfo:com_29, "clientscript_3002(1)");
+    if_setonclick(lobbyscreen_pane_playerinfo:com_41, "clientscript_3002(0)");
+    if_setonclick(lobbyscreen_pane_playerinfo:com_68, "clientscript_3002(4)");
 }

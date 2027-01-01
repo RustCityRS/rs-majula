@@ -10,7 +10,7 @@ switch_int ($key3) {
         if (keyheld_shift = false) {
             return;
         }
-        ~script1553($key3, %clan_create_input_caret_varc, %clan_create_input_varc);
+        ~clientscript_1553($key3, %clan_create_input_caret_varc, %clan_create_input_varc);
     case ^key_backspace :
         if (string_length(%clan_create_input_varc) > 0) {
             %clan_create_input_varc = substring(%clan_create_input_varc, 0, calc(string_length(%clan_create_input_varc) - 1));
@@ -20,7 +20,7 @@ switch_int ($key3) {
             %clan_create_input_varc = ~add_to_inputstring(%clan_create_input_varc, 0, $key3, $char2);
         }
 }
-%clan_create_input_caret_varc = ~script1552(%clan_create_input_caret_varc, %clan_create_input_varc, verdana_11pt_regular_multiline, $component0, -1);
+%clan_create_input_caret_varc = ~clientscript_1552(%clan_create_input_caret_varc, %clan_create_input_varc, verdana_11pt_regular_multiline, $component0, -1);
 if_setposition($component4, %clan_create_input_caret_varc, if_gety($component4), ^setpos_abs_left, ^setpos_abs_top);
 if_settext($component1, "<tostring(string_length(%clan_create_input_varc))>/20");
 if (string_length(%clan_create_input_varc) >= 15) {

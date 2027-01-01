@@ -162,7 +162,7 @@ height=23
 ymode=abs_bottom
 noclickthrough=yes
 onload=subchanged_init(event_com)
-onvartransmit=script1389{cutscene_var}
+onvartransmit=clientscript_1389{cutscene_var}
 
 // 746:17
 [backbase2]
@@ -1032,8 +1032,8 @@ heightmode=minus
 layer=side
 transmitop=10
 op10= 
-onvarctransmit=script28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
-onvarcstrtransmit=script28(event_com){last_clanchannelowner}
+onvarctransmit=clientscript_28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
+onvarcstrtransmit=clientscript_28(event_com){last_clanchannelowner}
 
 // 746:78
 [arrow]
@@ -1094,7 +1094,7 @@ xmode=abs_centre
 ymode=abs_centre
 transmitop=10
 op10= 
-onload=script4090(event_com, toplevel_fullscreen:task_hintarrow, toplevel_fullscreen:com_127)
+onload=clientscript_4090(event_com, toplevel_fullscreen:task_hintarrow, toplevel_fullscreen:com_127)
 
 // 746:83
 [side_border]
@@ -1103,7 +1103,7 @@ width=200
 height=271
 layer=side
 hide=yes
-onload=script1087(event_com, 0)
+onload=clientscript_1087(event_com, 0)
 
 // 746:84
 [sidemodal]
@@ -2146,7 +2146,7 @@ layer=com_10
 noclickthrough=yes
 transmitop=1
 op1=Face North
-onload=script2758(event_com)
+onload=clientscript_2758(event_com)
 
 // 746:172
 [advisorbutton]
@@ -2268,7 +2268,7 @@ height=90
 xmode=abs_right
 transmitop=10
 op10= 
-onvarctransmit=script720{doublexp_dropletamount}
+onvarctransmit=clientscript_720{doublexp_dropletamount}
 
 // 746:181
 [xpbaselayer]
@@ -2281,8 +2281,8 @@ xmode=abs_right
 hide=yes
 transmitop=10
 op10=  
-onvartransmit=script517{xp_counter}
-onstattransmit=script517
+onvartransmit=clientscript_517{xp_counter}
+onstattransmit=clientscript_517
 
 // 746:182
 [com_182]
@@ -2910,9 +2910,9 @@ transmitop=1,8,10
 op1=Toggle XP Total
 op8=Reset XP Total
 op10= 
-onmouseover=script1179
-onmouseleave=script1180
-onop=script811(event_op)
+onmouseover=clientscript_1179
+onmouseleave=clientscript_1180
+onop=clientscript_811(event_op)
 
 // 746:227
 [task_hintarrow]

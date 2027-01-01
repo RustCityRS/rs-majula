@@ -543,7 +543,7 @@ heightmode=minus
 xmode=abs_right
 layer=chat
 noclickthrough=yes
-onload=script1300(event_com, chatdefault:scrollarea)
+onload=clientscript_1300(event_com, chatdefault:scrollarea)
 
 // 137:60
 [dob_layer]
@@ -621,8 +621,8 @@ layer=dob_layer
 transmitop=1,10
 op1=Submit
 op10=    
-onmouseover=script2310
-onmouseleave=script2311
+onmouseover=clientscript_2310
+onmouseleave=clientscript_2311
 
 // 137:67
 [controls]
@@ -717,7 +717,7 @@ op1=Enter Year
 op10= 
 onmouseover=graphic_swapper(chatdefault:yeararrow, "drop_down_arrow_scroll,0")
 onmouseleave=graphic_swapper(chatdefault:yeararrow, "drop_down_arrow_scroll,2")
-onclick=script2315
+onclick=clientscript_2315
 
 // 137:74
 [dayddlistborder]

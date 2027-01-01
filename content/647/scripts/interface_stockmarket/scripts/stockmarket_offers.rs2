@@ -10,8 +10,8 @@
 // - 1113: the kind of new offer, 0 buy, 1 sell, -1 none yet;
 // - 1114: the obj's guide price (not in the list: set before 1109).
 // The client's buttons change their own copy of the quantity and price at
-// once (stock_offercount_*, stock_offerprice_*, script4112) and redraw from
-// 1110 and 1111 a moment later (script603, script610). So each button here
+// once (stock_offercount_*, stock_offerprice_*, clientscript_4112) and redraw from
+// 1110 and 1111 a moment later (clientscript_603, clientscript_610). So each button here
 // does what its clientscript does, to the varp.
 //
 // The offers themselves are the player's six slots, saved to the database,

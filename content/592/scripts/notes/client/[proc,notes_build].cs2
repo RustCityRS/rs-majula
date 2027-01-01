@@ -1,7 +1,7 @@
 // 2445
 [proc,notes_build](string $string0, int $int0, int $int1, colour $colour2)(int)
 def_int $int3 = if_getwidth(notes:main);
-$string0 = escape(~script2446($string0));
+$string0 = escape(~clientscript_2446($string0));
 cc_create(notes:main, ^iftype_text, $int1);
 cc_setposition(0, calc($int0 * 15 + 5), ^setpos_abs_left, ^setpos_abs_top);
 def_int $int4 = paraheight($string0, $int3, p11_full);

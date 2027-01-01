@@ -136,7 +136,7 @@ textfont=p12_full
 textalignh=centre
 textshadow=yes
 colour=0xff981d
-onload=script1141
+onload=clientscript_1141
 
 // 746:14
 [com_14]
@@ -155,7 +155,7 @@ height=23
 ymode=abs_bottom
 noclickthrough=yes
 onload=subchanged_init(event_com)
-onvartransmit=script1389{cutscene_var}
+onvartransmit=clientscript_1389{cutscene_var}
 
 // 746:16
 [backbase2]
@@ -300,7 +300,7 @@ width=200
 height=271
 layer=side
 hide=yes
-onload=script1087(event_com, 0)
+onload=clientscript_1087(event_com, 0)
 
 // 746:30
 [sidemodal]
@@ -1972,8 +1972,8 @@ textshadow=yes
 colour=0xff981d
 transmitop=10
 op10= 
-onload=script2433
-onvarcstrtransmit=script2433{varclient_1236}
+onload=clientscript_2433
+onvarcstrtransmit=clientscript_2433{varclient_1236}
 
 // 746:157
 [statusicon_tooltip_bg]
@@ -2103,7 +2103,7 @@ layer=com_9
 noclickthrough=yes
 transmitop=1
 op1=Face North
-onload=script2758(event_com)
+onload=clientscript_2758(event_com)
 
 // 746:167
 [advisorbutton]

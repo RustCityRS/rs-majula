@@ -3,7 +3,7 @@
 if_opensubclient(lobbyscreen:report_abuse_stage2_body, lobbyscreen_report_abuse_stage2);
 if_sethide(lobbyscreen:report_abuse_stage2, false);
 if (if_gethide(enum(int, component, enum_941, 5)) = false) {
-    ~script3161(0);
+    ~clientscript_3161(0);
 }
 if (string_length(%lobbyscreen_report_abuse_name) > 0) {
     if_settext(lobbyscreen_report_abuse_stage2:title_text, "Reporting: <%lobbyscreen_report_abuse_name>");

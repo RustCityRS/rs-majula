@@ -1,0 +1,60 @@
+// 1539
+[clientscript,clientscript_1539](int $int0, int $int1, int $int2, int $int3, int $int4, int $int5)
+def_enum $enum6 = enum(int, enum, enum_1633, $int0);
+def_int $int7 = 0;
+def_int $int8 = 0;
+if ($int5 = -1) {
+    $int8 = calc(4 - 1);
+} else {
+    $int8 = 4;
+}
+if ($int1 = 0) {
+    while ($int7 <= $int8) {
+        if_setcolour(enum(int, component, $enum6, $int7), ^red);
+        $int7 = calc($int7 + 1);
+    }
+    return;
+}
+$int7 = 0;
+if ($int1 = 2) {
+    while ($int7 <= $int8) {
+        if_setcolour(enum(int, component, $enum6, $int7), ^green);
+        $int7 = calc($int7 + 1);
+    }
+    return;
+}
+if_setcolour(enum(int, component, $enum6, 0), ^yellow);
+if ($int2 = 2) {
+    if_setcolour(enum(int, component, $enum6, 1), ^green);
+} else if ($int2 = 1) {
+    if_setcolour(enum(int, component, $enum6, 1), ^yellow);
+}
+if ($int2 = 0) {
+    if_setcolour(enum(int, component, $enum6, 1), ^red);
+}
+if ($int3 = 2) {
+    if_setcolour(enum(int, component, $enum6, 2), ^green);
+} else if ($int3 = 1) {
+    if_setcolour(enum(int, component, $enum6, 2), ^yellow);
+}
+if ($int3 = 0) {
+    if_setcolour(enum(int, component, $enum6, 2), ^red);
+}
+if ($int4 = 2) {
+    if_setcolour(enum(int, component, $enum6, 3), ^green);
+} else if ($int4 = 1) {
+    if_setcolour(enum(int, component, $enum6, 3), ^yellow);
+}
+if ($int4 = 0) {
+    if_setcolour(enum(int, component, $enum6, 3), ^red);
+}
+if (enum(int, component, $enum6, 4) ! null) {
+    if ($int5 = 2) {
+        if_setcolour(enum(int, component, $enum6, 4), ^green);
+    } else if ($int5 = 1) {
+        if_setcolour(enum(int, component, $enum6, 4), ^yellow);
+    }
+    if ($int5 = 0) {
+        if_setcolour(enum(int, component, $enum6, 4), ^red);
+    }
+}

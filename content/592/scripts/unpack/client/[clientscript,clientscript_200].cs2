@@ -1,0 +1,11 @@
+// 200
+[clientscript,clientscript_200](component $component0, component $component1)
+if_setonfriendtransmit($component0, "clientscript_201($component0, $component1)");
+if_setscrollsize($component0, 0, 0);
+if_setscrollpos($component0, 0, 0);
+~scrollbar_vertical($component1, $component0, "scrollbar_dragger_v2,3", "scrollbar_dragger_v2,0", "scrollbar_dragger_v2,1", "scrollbar_dragger_v2,2", "scrollbar_v2,0", "scrollbar_v2,1");
+~clientscript_202($component0, $component1);
+if (op3328 = 1) {
+    if_settext(interface_590:opt_prefix_head, "Clan channel:");
+    if_setop(interface_590:opt_prefix, 1, "Enable");
+}

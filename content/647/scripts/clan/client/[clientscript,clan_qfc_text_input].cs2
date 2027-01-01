@@ -8,7 +8,7 @@ switch_int ($key2) {
         if (keyheld_shift = false) {
             return;
         }
-        ~script1553($key2, %qfc_input_caret_varc, %qfc_input_varc);
+        ~clientscript_1553($key2, %qfc_input_caret_varc, %qfc_input_varc);
     case ^key_backspace :
         if (string_length(%qfc_input_varc) > 0) {
             %qfc_input_varc = substring(%qfc_input_varc, 0, calc(string_length(%qfc_input_varc) - 1));
@@ -22,6 +22,6 @@ switch_int ($key2) {
             %qfc_input_varc = ~add_to_inputstring(%qfc_input_varc, 0, $key2, $char1);
         }
 }
-%qfc_input_caret_varc = ~script1552(%qfc_input_caret_varc, %qfc_input_varc, verdana_11pt_regular_multiline, $component0, -1);
+%qfc_input_caret_varc = ~clientscript_1552(%qfc_input_caret_varc, %qfc_input_varc, verdana_11pt_regular_multiline, $component0, -1);
 if_setposition($component3, %qfc_input_caret_varc, if_gety($component3), ^setpos_abs_left, ^setpos_abs_top);
 if_settext($component0, %qfc_input_varc);

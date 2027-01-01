@@ -1,9 +1,0 @@
-// 1141
-[clientscript,script1141]
-if (~script1431 = 1) {
-    if (getwindowmode < ^windowmode_resizable) {
-        if_setontimer(toplevel:com_7, "script1175");
-    } else {
-        if_setontimer(toplevel_fullscreen:com_13, "script1175");
-    }
-}

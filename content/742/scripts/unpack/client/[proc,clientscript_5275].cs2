@@ -35,7 +35,7 @@ cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
 cc_setmodel($model5);
 cc_setmodelangle(0, 125, 0, 0, 0, 375);
 cc_setmodelanim($seq6);
-~script2647(interface_1138:com_31);
+~clientscript_2647(interface_1138:com_31);
 cc_deleteall(interface_1138:com_33);
 while ($int1 < inv_size(worn)) {
     $int4 = 1;
@@ -73,16 +73,16 @@ while ($int1 < inv_size(worn)) {
         $obj3 = enum(int, obj, $enum8, $int1);
         if ($obj3 ! null) {
             cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
-            cc_setposition(~script788($component2, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
+            cc_setposition(~clientscript_788($component2, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
             cc_setobject($obj3, $int4);
             cc_setopbase(append("<col=ff9040>", oc_name($obj3)));
             cc_setop(1, "Information");
             cc_setgraphicshadow(0x302020);
             cc_setoutline(1);
-            cc_setonop("script1620(event_com, event_comsubid, 100, 0, 8)");
+            cc_setonop("clientscript_1620(event_com, event_comsubid, 100, 0, 8)");
         } else {
             cc_setsize(32, 32, ^setsize_abs, ^setsize_abs);
-            cc_setposition(~script788($component2, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
+            cc_setposition(~clientscript_788($component2, 2, 2), ^setpos_abs_left, ^setpos_abs_top);
             cc_setgraphic(enum(int, graphic, enum_796, $int1));
         }
     } else {

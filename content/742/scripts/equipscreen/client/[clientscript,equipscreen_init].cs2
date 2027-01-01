@@ -2,8 +2,8 @@
 [clientscript,equipscreen_init](component $component0)
 cc_deleteall(equip_screen2:player);
 ~player_kit_player_create(equip_screen2:player, 375, 125);
-~script2647(equip_screen2:player);
-~script2373($component0, -1);
+~clientscript_2647(equip_screen2:player);
+~clientscript_2373($component0, -1);
 ~equipscreen_comparison_close;
 ~v2_stone_button_filled(equip_screen2:popup_close);
 if_setonmouseover(equip_screen2:popup_close, "v2_stone_button_in_filled(event_com)");
@@ -17,6 +17,6 @@ if (%equipment_bank_button = 1) {
 ~v2_small_button_out_filled(equip_screen2:bank_button_graphics);
 if_setonmouseover(equip_screen2:bank_button_graphics, "v2_small_button_in_filled(event_com)");
 if_setonmouseleave(equip_screen2:bank_button_graphics, "v2_small_button_out_filled(event_com)");
-if_setonvartransmit($component0, "script2371{varplayer_1248}");
+if_setonvartransmit($component0, "clientscript_2371{varplayer_1248}");
 if_setonmisctransmit(equip_screen2:com_24, "equipscreen_weight");
 if_setonmisctransmit(bank_v2_main:swapper, "equipscreen_weight");

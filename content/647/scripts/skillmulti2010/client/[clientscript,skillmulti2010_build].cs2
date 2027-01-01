@@ -1,10 +1,10 @@
 // 711
 [clientscript,skillmulti2010_build]
-if_setonop(skillmulti2010_numbers:up, "script2023(event_op, 1)");
-if_setonop(skillmulti2010_numbers:down, "script2023(event_op, -1)");
-~script2020(1, "1", 41, skillmulti2010_numbers:com_5);
-~script2020(5, "5", 41, skillmulti2010_numbers:com_6);
-~script2020(10, "10", 41, skillmulti2010_numbers:com_7);
+if_setonop(skillmulti2010_numbers:up, "clientscript_2023(event_op, 1)");
+if_setonop(skillmulti2010_numbers:down, "clientscript_2023(event_op, -1)");
+~clientscript_2020(1, "1", 41, skillmulti2010_numbers:com_5);
+~clientscript_2020(5, "5", 41, skillmulti2010_numbers:com_6);
+~clientscript_2020(10, "10", 41, skillmulti2010_numbers:com_7);
 def_int $int0 = if_getwidth(skillmulti2010_numbers:static_section);
 def_int $int1 = if_getwidth(skillmulti2010:number_layer);
 def_int $int2 = calc($int1 - $int0 - (41 * 3 + 5 * 2));
@@ -12,10 +12,10 @@ def_int $int3 = 0;
 def_int $int4 = 0;
 def_string $string0 = "All";
 def_string $string1 = "Custom";
-if (~script1103 = true) {
+if (~clientscript_1103 = true) {
     $int3 = calc(max(stringwidth($string0, p11_full), stringwidth($string1, p11_full)) + 20);
-    ~script2020(%skill_creation_maximum, $string0, $int3, skillmulti2010_numbers:all);
-    ~script2020(-1, $string1, $int3, skillmulti2010:custom);
+    ~clientscript_2020(%skill_creation_maximum, $string0, $int3, skillmulti2010_numbers:all);
+    ~clientscript_2020(-1, $string1, $int3, skillmulti2010:custom);
     $int2 = calc($int2 - ($int3 * 2 + 5));
     $int4 = scale(2, 5, $int2);
     if_setposition(skillmulti2010_numbers:all, $int4, 0, ^setpos_abs_left, ^setpos_abs_centre);
@@ -44,16 +44,16 @@ def_int $int5 = calc($int1 - $int0);
 if (%playerdesign2_client_legs = true) {
     if_setsize(skillmulti2010_numbers:com_2, calc($int5 + 5), 0, ^setsize_abs, ^setsize_minus);
     if_setsize(skillmulti2010:com_5, $int5, 0, ^setsize_abs, ^setsize_minus);
-    ~script2192(0, $int5);
+    ~clientscript_2192(0, $int5);
 } else {
     if_setsize(skillmulti2010_numbers:com_2, 5, 0, ^setsize_abs, ^setsize_minus);
     if_setsize(skillmulti2010:com_5, 0, 0, ^setsize_abs, ^setsize_minus);
-    ~script2192(1, $int5);
+    ~clientscript_2192(1, $int5);
 }
 if_setsize(skillmulti2010_numbers:text, calc(if_getx(skillmulti2010_numbers:text) * 2 + $int0), 0, ^setsize_minus, ^setsize_minus);
 $string1 = "Show/Hide additional number buttons";
 def_graphic $graphic6 = graphic_3883;
-if_setonmouserepeat(skillmulti2010_numbers:expander, "script1160(event_com, -1, skillmulti2010:tooltip, $string1, 25, 519)");
+if_setonmouserepeat(skillmulti2010_numbers:expander, "clientscript_1160(event_com, -1, skillmulti2010:tooltip, $string1, 25, 519)");
 if_setonmouseleave(skillmulti2010_numbers:expander, "deltooltip_graphic_swapper(skillmulti2010:tooltip, skillmulti2010_numbers:expander_graphic, $graphic6)");
 $int2 = calc((70 - 56) / 2);
 $int3 = 0;
@@ -115,7 +115,7 @@ $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %if_side_modal_stone, %v
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %if_side_modal2_stone, %varclient_1835, skillmulti2010:l);
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %playerdesign2_client_head, %varclient_1836, skillmulti2010:m);
 $int4 = ~skillmulti2010_menubutton($int4, $int3, $int2, %playerdesign2_client_arms, %varclient_1837, skillmulti2010:n);
-~script2047;
+~clientscript_2047;
 $int3 = calc(if_getwidth(skillmulti2010:item_layer) - 50);
 def_graphic $graphic7 = "sm_select_body_button,0";
 $graphic6 = "sm_select_body_button,2";
@@ -131,7 +131,7 @@ if ($int4 > $int3) {
     if_setonhold(skillmulti2010:right, "skillmulti2010_scroller(event_com, $graphic9, 6)");
     if_setonmouseleave(skillmulti2010:left, "graphic_swapper(event_com, $graphic7)");
     if_setonmouseleave(skillmulti2010:right, "graphic_swapper(event_com, $graphic6)");
-    ~script2370;
+    ~clientscript_2370;
 } else {
     if_setsize(skillmulti2010:menu, $int4, 0, ^setsize_abs, ^setsize_minus);
     if_setscrollsize(skillmulti2010:menu, 0, 0);
@@ -144,4 +144,4 @@ if ($int4 > $int3) {
 if_setgraphic(skillmulti2010:left, $graphic7);
 if_setgraphic(skillmulti2010:right, $graphic6);
 if_setonvarctransmit(skillmulti2010:universe, "skillmulti2010_build{skill_multi_num}");
-if_setonvartransmit(skillmulti2010:universe, "script2025{varplayer_1363}");
+if_setonvartransmit(skillmulti2010:universe, "clientscript_2025{varplayer_1363}");

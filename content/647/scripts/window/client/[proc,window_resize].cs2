@@ -144,7 +144,7 @@ if (getwindowmode >= ^windowmode_resizable) {
         if_setposition(toplevel_fullscreen:stonehighlightalpha6, 180, 0, ^setpos_abs_left, ^setpos_abs_top);
         if_setposition(toplevel_fullscreen:stonehighlightalpha7, 210, 0, ^setpos_abs_left, ^setpos_abs_top);
     }
-    ~script4251;
+    ~clientscript_4251;
 } else if (if_hassubmodal(toplevel:mainmodal, bank_v2_main) = true & %bank_show_equipscreen = 1) {
     if_setsize(toplevel:mainmodal, 10, 10, ^setsize_abs, ^setsize_abs);
     if_sendtofront(toplevel:com_9);

@@ -1,0 +1,5 @@
+// 2177
+[clientscript,clientscript_2177](int $int0)
+if (cc_find(questlist_v4:quests, $int0) = true) {
+    cc_setontimer("clientscript_2178($int0, cc_gettext)");
+}

@@ -8,9 +8,9 @@ if (string_length(%varclient_1121) = 0) {
     %loginscreen_focus = 2;
     return;
 }
-if (~script1431 = 1 & %loginscreen_pvp_warned = 0) {
+if (~clientscript_1431 = 1 & %loginscreen_pvp_warned = 0) {
     %loginscreen_focus = 24;
-    ~script2709(430, 337, 49);
+    ~clientscript_2709(430, 337, 49);
     if_sethide(loginscreen:com_396, false);
     sound_jingle(jingle_349, 0);
     if (~pvpwild_world_check = 1) {

@@ -2,9 +2,9 @@
 [proc,lobbyscreen_playerinfo_bar_open_instant](int $int0, component $component1, component $component2, component $component3, component $component4, component $component5, component $component6, component $component7)
 if_setsize($component1, 0, 88, ^setsize_minus, ^setsize_abs);
 if (if_getgraphic($component5) = graphic_2669) {
-    ~script3007($component1, $component2, $component3, $component4, $component5, $component6, $component7);
+    ~clientscript_3007($component1, $component2, $component3, $component4, $component5, $component6, $component7);
 } else {
-    ~script3009($component1, $component2, $component3, $component4, $component5, $component6, $component7);
+    ~clientscript_3009($component1, $component2, $component3, $component4, $component5, $component6, $component7);
 }
 switch_int ($int0) {
     case 0 :

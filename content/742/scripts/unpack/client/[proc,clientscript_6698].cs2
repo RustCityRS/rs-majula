@@ -3,7 +3,7 @@
 def_string $string0 = "This shows how many moths you have collected in your jar.";
 if (%varclient_2013 = -1) {
     if_settext($component1, "-<br>-");
-    if_setonmouserepeat($component0, "script1160($component0, -1, $component3, $string0, 25, $int4)");
+    if_setonmouserepeat($component0, "clientscript_1160($component0, -1, $component3, $string0, 25, $int4)");
     if_setonmouseleave($component0, "deltooltip($component3)");
     if_sethide($component2, true);
     return;

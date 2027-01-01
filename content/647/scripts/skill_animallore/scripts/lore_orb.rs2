@@ -5,7 +5,7 @@
 //   "Dismiss Now" (op2); 69 lore_renew_button "Renew Familiar". 65 Attack is lore_combat.rs2's,
 //   67 Take BoB lore_bob.rs2's.
 // - 747: each action has an op6 layer for the right-click menu and an op1 twin the client shows
-//   as the left click (varbit 6454, script2671): 9/18 Follower Details, 10/19 Call Follower,
+//   as the left click (varbit 6454, clientscript_2671): 9/18 Follower Details, 10/19 Call Follower,
 //   11/20 Dismiss, 12/21 Take BoB, 13/22 Renew Familiar, 14/23 Attack, 15/26 Interact; 7 "Select
 //   left-click option" (op10). The client turns to tab 95 by itself for Follower Details
 //   (lore_switchside_op), so the server has nothing to do for 9/18.
@@ -107,7 +107,7 @@ if (npc_finduid(%follower_uid) = true) {
 // The left-click chooser.
 // 2011's: cache 786: 880's radios stand for varbit 6455's values (0 Follower details, 1 Special
 // move, 2 Attack, 3 Call follower, 4 Dismiss follower, 5 Take BoB, 6 Renew familiar, 7
-// Interact) and its script2672 draws them from it; the orb's left click reads varbit 6454.
+// Interact) and its clientscript_2672 draws them from it; the orb's left click reads varbit 6454.
 // Void's, unconfirmed: 880 opens over the side panel (its "overlay_tab", our sidemodal), and
 // Confirm Selection copies the choice to 6454 and shuts it (Summoning.kt).
 // No source found: the choice shown as 880 opens; the one in use is shown.

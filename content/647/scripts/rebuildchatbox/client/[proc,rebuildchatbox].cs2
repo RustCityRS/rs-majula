@@ -21,7 +21,7 @@ def_int $int8 = 0;
 if ($int0 < $int7) {
     $int0 = $int7;
     while ($int8 < $int7) {
-        ~script85(enum(int, component, enum_579, $int8));
+        ~clientscript_85(enum(int, component, enum_579, $int8));
         $int8 = calc($int8 + 1);
     }
 }
@@ -30,7 +30,7 @@ if_setscrollsize(chatdefault:scrollarea, 463, calc($int0 * 14 + 2));
 %chat_lastscrollpos = if_getscrolly(chatdefault:scrollarea);
 %chat_lastscrollsize = if_getscrollheight(chatdefault:scrollarea);
 if ($int0 < 100) {
-    ~script85(enum(int, component, enum_579, $int0));
+    ~clientscript_85(enum(int, component, enum_579, $int0));
 }
 def_int $int9 = -1;
 def_int $int10 = ~clanchat_can_kick_find;

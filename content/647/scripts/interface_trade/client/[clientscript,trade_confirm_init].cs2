@@ -30,7 +30,7 @@ if (inv_getobj(tradeoffer, 14) ! null | inv_getobj(tradeoffer, 15) ! null | inv_
             cc_settextfont(p12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, inv_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, inv_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }
@@ -44,13 +44,13 @@ if (inv_getobj(tradeoffer, 14) ! null | inv_getobj(tradeoffer, 15) ! null | inv_
             cc_settextfont(p12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, inv_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, inv_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }
-    ~script4109(114, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger);
-    if_setondrag(tradeconfirm:out_dragger, "script4108(event_mousex, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger)");
-    if_setondragcomplete(tradeconfirm:out_dragger, "script4108(event_mousex, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger)");
+    ~clientscript_4109(114, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger);
+    if_setondrag(tradeconfirm:out_dragger, "clientscript_4108(event_mousex, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger)");
+    if_setondragcomplete(tradeconfirm:out_dragger, "clientscript_4108(event_mousex, tradeconfirm:out, tradeconfirm:out_left, tradeconfirm:out_right, tradeconfirm:out_dragzone, tradeconfirm:out_dragger)");
     if_setmouseovercursor(tradeconfirm:out_dragger, friends_arrow_cursor);
 } else {
     if_sethide(tradeconfirm:out_left, true);
@@ -66,7 +66,7 @@ if (inv_getobj(tradeoffer, 14) ! null | inv_getobj(tradeoffer, 15) ! null | inv_
             cc_settextfont(b12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, inv_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, inv_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }
@@ -106,7 +106,7 @@ if (invother_getobj(tradeoffer, 14) ! null | invother_getobj(tradeoffer, 15) ! n
             cc_settextfont(p12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, invother_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, invother_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }
@@ -136,13 +136,13 @@ if (invother_getobj(tradeoffer, 14) ! null | invother_getobj(tradeoffer, 15) ! n
             cc_settextfont(p12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, invother_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, invother_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }
-    ~script4109(114, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger);
-    if_setondrag(tradeconfirm:in_dragger, "script4108(event_mousex, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger)");
-    if_setondragcomplete(tradeconfirm:in_dragger, "script4108(event_mousex, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger)");
+    ~clientscript_4109(114, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger);
+    if_setondrag(tradeconfirm:in_dragger, "clientscript_4108(event_mousex, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger)");
+    if_setondragcomplete(tradeconfirm:in_dragger, "clientscript_4108(event_mousex, tradeconfirm:in, tradeconfirm:in_left, tradeconfirm:in_right, tradeconfirm:in_dragzone, tradeconfirm:in_dragger)");
     if_setmouseovercursor(tradeconfirm:in_dragger, friends_arrow_cursor);
 } else {
     if_sethide(tradeconfirm:in_left, true);
@@ -174,7 +174,7 @@ if (invother_getobj(tradeoffer, 14) ! null | invother_getobj(tradeoffer, 15) ! n
             cc_settextfont(b12_full);
             cc_setcolour(^white);
             cc_settextshadow(true);
-            cc_settext(~script4107($obj1, invother_getnum(tradeoffer, $int0)));
+            cc_settext(~clientscript_4107($obj1, invother_getnum(tradeoffer, $int0)));
         }
         $int0 = calc($int0 + 1);
     }

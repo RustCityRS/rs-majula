@@ -5,7 +5,7 @@ def_int $int2 = calc($int1 / 2 * 20);
 cc_create(interface_1137:com_109, ^iftype_text, $int1);
 cc_settext($string0);
 $string1 = append($string1, "<col=800000><text_switch($int0, " Teams: Yes.", " Teams: No.")>");
-cc_setonmouserepeat("script1160(event_com, -1, interface_1137:com_6, $string1, 25, 519)");
+cc_setonmouserepeat("clientscript_1160(event_com, -1, interface_1137:com_6, $string1, 25, 519)");
 cc_setsize(8100, 20, ^setsize_rel, ^setsize_abs);
 cc_setonop("clientscript_5267");
 if (calc($int1 % 2) = 0) {

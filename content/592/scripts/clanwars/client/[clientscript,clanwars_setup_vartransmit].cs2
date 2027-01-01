@@ -2,7 +2,7 @@
 [clientscript,clanwars_setup_vartransmit]
 if (%clanwars_rulevarc_endtype ! %clanwars_rules_endtype) {
     %clanwars_rulevarc_endtype = %clanwars_rules_endtype;
-    ~script1770;
+    ~clientscript_1770;
 }
 if (%clanwars_rulevarc_timelimit ! %clanwars_rules_timelimit) {
     %clanwars_rulevarc_timelimit = %clanwars_rules_timelimit;
@@ -10,11 +10,11 @@ if (%clanwars_rulevarc_timelimit ! %clanwars_rules_timelimit) {
 }
 if (~bool_to_int(%clanwars_rulevarc_nostragglers) ! %clanwars_rules_nostragglers) {
     %clanwars_rulevarc_nostragglers = ~int_to_bool(%clanwars_rules_nostragglers);
-    ~script1772;
+    ~clientscript_1772;
 }
 if (~bool_to_int(%clanwars_rulevarc_itemloss) ! %clanwars_rules_itemloss) {
     %clanwars_rulevarc_itemloss = ~int_to_bool(%clanwars_rules_itemloss);
-    ~script1773;
+    ~clientscript_1773;
 }
 if (~bool_to_int(%clanwars_rulevarc_nomelee) ! %clanwars_rules_nomelee) {
     %clanwars_rulevarc_nomelee = ~int_to_bool(%clanwars_rules_nomelee);
@@ -46,7 +46,7 @@ if (~bool_to_int(%clanwars_rulevarc_nopotions) ! %clanwars_rules_nopotions) {
 }
 if (%clanwars_rulevarc_arenachoice ! %clanwars_rules_arenachoice) {
     %clanwars_rulevarc_arenachoice = %clanwars_rules_arenachoice;
-    ~script1781;
+    ~clientscript_1781;
 }
 %clanwars_rulevarc_accept = ~int_to_bool(%clanwars_rules_accept);
 ~clanwars_resynch_accept;

@@ -319,7 +319,7 @@ if ($int0 = 0) {
         if_settext(interface_102:com_20, "Items you will lose on death (if not skulled):");
     }
     if_settext(interface_102:com_31, "Carried wealth:<br>    <tostring_localised($int8, true)>");
-    if (~script1431 = 0) {
+    if (~clientscript_1431 = 0) {
         if_settext(interface_102:com_32, "Risked wealth:<br>    <tostring_localised($int9, true)>");
     } else if (map_members = true) {
         if ($int9 < 75000) {

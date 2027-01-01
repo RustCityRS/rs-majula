@@ -1,0 +1,11 @@
+// 2261
+[clientscript,clientscript_2261]
+if_sethide(loginscreen:com_306, true);
+if_sethide(loginscreen:com_307, true);
+if_sethide(loginscreen:com_290, true);
+if (enum(int, boolean, enum_2253, affiliate) = true) {
+    if_sethide(loginscreen:com_307, false);
+    if_sethide(loginscreen:com_290, false);
+} else {
+    if_sethide(loginscreen:com_306, false);
+}

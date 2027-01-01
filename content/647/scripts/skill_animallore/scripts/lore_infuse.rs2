@@ -7,10 +7,10 @@
 // pouches 8 to a row; the slot menus are "Infuse Spirit wolf pouch" / "Examine" and "Transform
 // Howl scroll" / "Examine", with no quantities, in every recording from 2009-09 to 2011-10.
 // 2011's: cache 786: clientscript 791 (component, columns, rows, first slot, last slot, five op
-// strings) fills 672:16 from enum 1182 through [proc,script793], which lights slot 1 by
+// strings) fills 672:16 from enum 1182 through [proc,clientscript_793], which lights slot 1 by
 // [proc,wolf_pouch_checker] and gives each slot five children, the clickable one at slot * 5 + 2
-// (op 6 is always Examine, [proc,script794]); clientscript 796 does the same for 666:16
-// ([proc,script798], [proc,wolf_magic_pouch_checker]).
+// (op 6 is always Examine, [proc,clientscript_794]); clientscript 796 does the same for 666:16
+// ([proc,clientscript_798], [proc,wolf_magic_pouch_checker]).
 // Void's, unconfirmed: the grid's 8 x 10 and slots 1 to 78 (SummoningCrafting.kt, which sends
 // them to its own script 757), and the op's colour tag.
 
@@ -20,12 +20,12 @@ if_setevents($grid, 0, 389, calc(^if_op1 + ^if_op6), 0, 0, false, false);
 
 [proc,lore_creation_open_quest]
 if_openmain(interface_672);
-runclientscript("script791(interface_672:scroll_icons, 8, 10, 1, 78, \"Infuse\<col=ff9040>\", \"\", \"\", \"\", \"\")");
+runclientscript("clientscript_791(interface_672:scroll_icons, 8, 10, 1, 78, \"Infuse\<col=ff9040>\", \"\", \"\", \"\", \"\")");
 ~lore_creation_events(interface_672:scroll_icons);
 
 [proc,lore_scrolls_open_quest]
 if_openmain(interface_666);
-runclientscript("script796(interface_666:scroll_icons, 8, 10, 1, 78, \"Transform\<col=ff9040>\", \"\", \"\", \"\", \"\")");
+runclientscript("clientscript_796(interface_666:scroll_icons, 8, 10, 1, 78, \"Transform\<col=ff9040>\", \"\", \"\", \"\", \"\")");
 ~lore_creation_events(interface_666:scroll_icons);
 
 // 2011's: cache 786: 672:19, op "Transform Scrolls", and 666:18 swap the two modes.

@@ -1,0 +1,10 @@
+// 2201
+[clientscript,clientscript_2201]
+if (%easter10_conveyoritemsent = 1) {
+    ~clientscript_2200;
+} else {
+    ~clientscript_2199;
+}
+~clientscript_2209;
+if_sethide(%easter10_currentmodel, false);
+if_setontimer(easter10_nuts:content, "clientscript_2210");

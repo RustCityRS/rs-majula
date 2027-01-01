@@ -15,8 +15,8 @@ if ($component0 = null) {
     return;
 }
 if_sethide($component4, false);
-~script2755($component0, $int1, $component4);
-if_setontimer(toplevel_fullscreen:stones_off, "script2754($component0, $int1, $component4)");
+~clientscript_2755($component0, $int1, $component4);
+if_setontimer(toplevel_fullscreen:stones_off, "clientscript_2754($component0, $int1, $component4)");
 def_int $int7 = 0;
 def_int $int8 = 0;
 def_int $int9 = 0;
@@ -50,5 +50,5 @@ if (calc($int7 + $int9) >= $int12 & $int7 <= $int16 & calc($int8 + $int10) >= $i
 }
 $int18, $int19 = calc($int7 - $int12), calc($int8 - $int13);
 if_sethide($component4, false);
-~script1176($component4, $int7, $int8, $int9, $int10, $int18, $int19, $int12, $int13, $int14, $int15);
-if_setontimer(toplevel:backhmid1, "script836($component4, $int7, $int8, $int9, $int10, $int18, $int19, $int12, $int13, $int14, $int15)");
+~clientscript_1176($component4, $int7, $int8, $int9, $int10, $int18, $int19, $int12, $int13, $int14, $int15);
+if_setontimer(toplevel:backhmid1, "clientscript_836($component4, $int7, $int8, $int9, $int10, $int18, $int19, $int12, $int13, $int14, $int15)");

@@ -31,7 +31,7 @@ def_int $int20 = 0;
 if ($int19 ! -1) {
     $int20 = activeclanchannel_getuserrank($int19);
 }
-~script1896;
+~clientscript_1896;
 if_sethide(lobbyscreen_pane_clanchat:com_39, true);
 if_settext(lobbyscreen_pane_clanchat:clan_detail_name_text, activeclanchannel_getclanname);
 if_setsize(lobbyscreen_pane_clanchat:clan_vdiv, if_getwidth(lobbyscreen_pane_clanchat:clan_vdiv), 4, ^setsize_abs, ^setsize_minus);
@@ -46,8 +46,8 @@ while ($int8 < $int7) {
         cc_setcolour(0x292016);
     }
     $string1 = "Rank: <enum(int, string, enum_3715, $int16)>";
-    cc_setonmouseover("script3167($component3, $int8, $string1)");
-    cc_setonmouseleave("script3169($component3, $int8)");
+    cc_setonmouseover("clientscript_3167($component3, $int8, $string1)");
+    cc_setonmouseleave("clientscript_3169($component3, $int8)");
     if (activeclanchannel_getuserslot(removetags(chat_playername)) ! $int8) {
         cc_setonop("lobbyscreen_pane_clanchat_op($string2, event_op)");
         if (friend_test(removetags($string2)) = true) {
@@ -120,4 +120,4 @@ if ($int14 <= $int7) {
     if_setscrollpos(lobbyscreen_pane_clanchat:clan_main, 0, 0);
     ~scrollbar_resize(lobbyscreen_pane_clanchat:clan_build_layer_scroll, lobbyscreen_pane_clanchat:clan_main, 0);
 }
-~script1896;
+~clientscript_1896;

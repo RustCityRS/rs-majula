@@ -99,7 +99,7 @@ if (getwindowmode >= ^windowmode_resizable) {
             if_sethide(chatdefault:divider_line, true);
             if_sethide(chatdefault:divider_graphic, false);
             if_sethide(chatdefault:divider_graphic_top, false);
-            ~script1301(chatdefault:scrollbar, chatdefault:scrollarea);
+            ~clientscript_1301(chatdefault:scrollbar, chatdefault:scrollarea);
             while ($int0 < 100) {
                 if_settextshadow(enum(int, component, enum_579, $int0), true);
                 if_setcolour(enum(int, component, enum_579, $int0), ^white);
@@ -159,27 +159,27 @@ if (getwindowmode >= ^windowmode_resizable) {
     $int1 = 0;
     if (if_gethide(toplevel_fullscreen:icons) = true) {
         while ($int1 <= 15) {
-            if_setonmouseover(~script2459($int1), null);
-            if_setonmouseleave(~script2459($int1), null);
-            if_setgraphic(~script2459($int1), graphic_1835);
+            if_setonmouseover(~clientscript_2459($int1), null);
+            if_setonmouseleave(~clientscript_2459($int1), null);
+            if_setgraphic(~clientscript_2459($int1), graphic_1835);
             $int1 = calc($int1 + 1);
         }
     } else {
         while ($int1 <= 15) {
             if (if_gethide(~getsideicon($int1)) = true) {
-                if_setonmouseover(~script2459($int1), null);
-                if_setonmouseleave(~script2459($int1), null);
-                if_setgraphic(~script2459($int1), graphic_1835);
+                if_setonmouseover(~clientscript_2459($int1), null);
+                if_setonmouseleave(~clientscript_2459($int1), null);
+                if_setgraphic(~clientscript_2459($int1), graphic_1835);
             } else {
-                if_setonmouseover(~script2459($int1), "script2462(event_com, true)");
-                if_setonmouseleave(~script2459($int1), "script2462(event_com, false)");
+                if_setonmouseover(~clientscript_2459($int1), "clientscript_2462(event_com, true)");
+                if_setonmouseleave(~clientscript_2459($int1), "clientscript_2462(event_com, false)");
             }
             $int1 = calc($int1 + 1);
         }
     }
     ~window_resize;
     if_sethide(toplevel_fullscreen:com_9, false);
-    ~script1313;
+    ~clientscript_1313;
     if_setposition(statusicons:statusicons, 0, 0, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(statusicons:statusicons, 115, 35, ^setsize_abs, ^setsize_abs);
     if_setposition(statusicons:multiway_icon, 80, 0, ^setpos_abs_left, ^setpos_abs_top);
@@ -245,7 +245,7 @@ if (getwindowmode >= ^windowmode_resizable) {
         if_sethide(chatdefault:divider_line, false);
         if_sethide(chatdefault:divider_graphic, true);
         if_sethide(chatdefault:divider_graphic_top, true);
-        ~script1301(chatdefault:scrollbar, chatdefault:scrollarea);
+        ~clientscript_1301(chatdefault:scrollbar, chatdefault:scrollarea);
         while ($int0 < 100) {
             if_settextshadow(enum(int, component, enum_579, $int0), false);
             if_setcolour(enum(int, component, enum_579, $int0), ^black);
@@ -298,26 +298,26 @@ if (getwindowmode >= ^windowmode_resizable) {
     $int1 = 0;
     if (if_gethide(toplevel:backbase2_hide) = true & if_gethide(toplevel:backhmid1_hide) = true) {
         while ($int1 <= 15) {
-            if_setonmouseover(~script2459($int1), null);
-            if_setonmouseleave(~script2459($int1), null);
-            if_setgraphic(~script2459($int1), graphic_1835);
+            if_setonmouseover(~clientscript_2459($int1), null);
+            if_setonmouseleave(~clientscript_2459($int1), null);
+            if_setgraphic(~clientscript_2459($int1), graphic_1835);
             $int1 = calc($int1 + 1);
         }
     } else {
         while ($int1 <= 15) {
             if (if_gethide(~getsideicon($int1)) = true) {
-                if_setonmouseover(~script2459($int1), null);
-                if_setonmouseleave(~script2459($int1), null);
-                if_setgraphic(~script2459($int1), graphic_1835);
+                if_setonmouseover(~clientscript_2459($int1), null);
+                if_setonmouseleave(~clientscript_2459($int1), null);
+                if_setgraphic(~clientscript_2459($int1), graphic_1835);
             } else {
-                if_setonmouseover(~script2459($int1), "script2462(event_com, true)");
-                if_setonmouseleave(~script2459($int1), "script2462(event_com, false)");
+                if_setonmouseover(~clientscript_2459($int1), "clientscript_2462(event_com, true)");
+                if_setonmouseleave(~clientscript_2459($int1), "clientscript_2462(event_com, false)");
             }
             $int1 = calc($int1 + 1);
         }
     }
     ~stats_side_resize;
-    ~script1337;
+    ~clientscript_1337;
     if_setposition(statusicons:statusicons, 0, 0, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(statusicons:statusicons, 82, 25, ^setsize_abs, ^setsize_abs);
     if_setposition(statusicons:multiway_icon, 57, 0, ^setpos_abs_left, ^setpos_abs_top);

@@ -1,10 +1,10 @@
 // 3115
 [clientscript,lobby_worldswitcher_timer]
-def_int $int0 = ~script1851;
-def_int $int1 = ~script1852;
+def_int $int0 = ~clientscript_1851;
+def_int $int1 = ~clientscript_1852;
 if ($int1 = $int0 & $int1 ! 0) {
     $int1 = 0;
-    ~script1856(0);
+    ~clientscript_1856(0);
 }
 switch_int ($int0) {
     case 4 :
@@ -47,7 +47,7 @@ def_int $int2 = 0;
 if (worldlist_fetch = false) {
     return;
 } else {
-    if_setontimer(lobbyscreen_pane_worldselect:main, "script3114(calc(clientclock + 500))");
+    if_setontimer(lobbyscreen_pane_worldselect:main, "clientscript_3114(calc(clientclock + 500))");
 }
 def_int $int3 = 0;
 if (%worldselect_1stfavourite > 0) {
@@ -128,7 +128,7 @@ def_int $int35 = -1;
 def_int $int36 = -1;
 $int17, $int18, $string0, $int19, $string1, $int20, $int21, $string2 = worldlist_start;
 if ($int17 = -1) {
-    ~script3143(1, "Unable to load list.");
+    ~clientscript_3143(1, "Unable to load list.");
     if_settext(lobbyscreen_pane_worldselect:please_wait, "The world list could not be loaded.<br><br>Please accept our apologies for the<br>inconvenience, and try again later.");
     return;
 }
@@ -145,7 +145,7 @@ while ($int2 = 0) {
     } else if ($int17 >= 170 & $int20 < 0) {
         $int17, $int18, $string0, $int19, $string1, $int20, $int21, $string2 = worldlist_next;
     } else {
-        $graphic28, $string3, $graphic22, $colour27, $graphic29, $colour26, $graphic25, $string4, $string5 = ~script3117($int17, $int18, $int37, $string0, $string1, $int20, $int19);
+        $graphic28, $string3, $graphic22, $colour27, $graphic29, $colour26, $graphic25, $string4, $string5 = ~clientscript_3117($int17, $int18, $int37, $string0, $string1, $int20, $int19);
         if ($int17 = %worldselect_1stfavourite) {
             $int40 = 1;
         } else if ($int17 = %worldselect_2ndfavourite) {
@@ -172,17 +172,17 @@ while ($int2 = 0) {
         }
         ~cc_add_text($component13, $int37, calc(if_getwidth($component13) - 10), 20, 5, $int38, $string6, $colour27, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
         ~cc_add_text($component14, $int37, if_getwidth($component14), 20, 0, $int38, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
-        cc_setonmouseover("script3131($component14, $int37, $int17)");
-        cc_setonmouseleave("script3133");
+        cc_setonmouseover("clientscript_3131($component14, $int37, $int17)");
+        cc_setonmouseleave("clientscript_3133");
         cc_setop(1, "Select");
         cc_setopbase("World <tostring($int17)>");
-        cc_setonop("script3129(event_op, $int37, $int17, $string2)");
+        cc_setonop("clientscript_3129(event_op, $int37, $int17, $string2)");
         ~cc_add_text($component15, $int37, if_getwidth($component15), 20, 0, $int38, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
-        cc_setonmouseover("script3130($component5, $component15, $int37, $int17)");
-        cc_setonmouseleave("script3132($component5, $int37, $int17)");
+        cc_setonmouseover("clientscript_3130($component5, $component15, $int37, $int17)");
+        cc_setonmouseleave("clientscript_3132($component5, $int37, $int17)");
         cc_setop(1, "Alter");
         cc_setopbase("Favourite");
-        cc_setonop("script3128(event_op, $int37, $int17)");
+        cc_setonop("clientscript_3128(event_op, $int37, $int17)");
         if ($int17 = map_world) {
             if_sethide(lobbyscreen_pane_worldselect:ws_selected_bg, false);
             if_setposition(lobbyscreen_pane_worldselect:ws_selected_bg, 0, $int38, ^setpos_abs_left, ^setpos_abs_top);
@@ -202,14 +202,14 @@ while ($int2 = 0) {
 if_setscrollsize(lobbyscreen_pane_worldselect:list_area, 0, calc($int38 + if_gety(lobbyscreen_pane_worldselect:list_main)));
 ~scrollbar_vertical($component16, lobbyscreen_pane_worldselect:list_area, "scrollbar_dragger_v2,3", "scrollbar_dragger_v2,0", "scrollbar_dragger_v2,1", "scrollbar_dragger_v2,2", "scrollbar_v2,0", "scrollbar_v2,1");
 if (%worldselect_1stfavourite > 0) {
-    ~script3118(%worldselect_1stfavourite, lobbyscreen_pane_worldselect:list_fav1, $int35, $int40);
+    ~clientscript_3118(%worldselect_1stfavourite, lobbyscreen_pane_worldselect:list_fav1, $int35, $int40);
 } else {
-    ~script3119(lobbyscreen_pane_worldselect:list_fav1, 1);
+    ~clientscript_3119(lobbyscreen_pane_worldselect:list_fav1, 1);
 }
 if (%worldselect_2ndfavourite > 0) {
-    ~script3118(%worldselect_2ndfavourite, lobbyscreen_pane_worldselect:list_fav2, $int36, $int41);
+    ~clientscript_3118(%worldselect_2ndfavourite, lobbyscreen_pane_worldselect:list_fav2, $int36, $int41);
 } else {
-    ~script3119(lobbyscreen_pane_worldselect:list_fav2, 0);
+    ~clientscript_3119(lobbyscreen_pane_worldselect:list_fav2, 0);
 }
 if (%worldselect_1stfavourite > 0 & %worldselect_2ndfavourite > 0) {
     if ($int40 = 0 & $int41 = 0) {

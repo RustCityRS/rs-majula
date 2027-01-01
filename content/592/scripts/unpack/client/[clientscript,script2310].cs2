@@ -1,8 +1,0 @@
-// 2310
-[clientscript,script2310]
-def_int $int0 = paraheight(if_gettext(interface_378:com_84), if_getwidth(interface_378:com_84), p12_full);
-if ($int0 < 2) {
-    $int0 = 2;
-}
-if_setsize(interface_378:com_80, if_getwidth(interface_378:com_80), calc($int0 * 15 + 110), ^setsize_abs, ^setsize_abs);
-if_setontimer(interface_378:com_84, null);

@@ -227,7 +227,7 @@ switch_int ($tab) {
 return(-1);
 
 // The outfit (a struct of enum_3278's styles, -1 for none) that has $kit as its top (part 3), sleeves (4) or
-// wrists (5): the clientscript script361. A style's outfits are its params 1169-1174 for a man, 1175-1180 for
+// wrists (5): the clientscript clientscript_361. A style's outfits are its params 1169-1174 for a man, 1175-1180 for
 // a woman (cc_sub_param, character_creation.rs2).
 [proc,thessalia_outfit](int $kit, int $part)(int)
 if ($kit = -1 | $part < 3 | $part > 5) {

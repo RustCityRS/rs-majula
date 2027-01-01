@@ -1089,7 +1089,7 @@ heightmode=minus
 ymode=abs_bottom
 hide=yes
 noclickthrough=yes
-onload=script4016
+onload=clientscript_4016
 
 // 917:93
 [summary_tooltip]
@@ -1238,7 +1238,7 @@ graphic="task_filter_but,3"
 transmitop=1
 op1=Filter-done
 onmouseleave=deltooltip(task_main:tooltip)
-onvartransmit=script4016{varplayer_1960}
+onvartransmit=clientscript_4016{varplayer_1960}
 onop=task_main_list_filter_done
 onmouserepeat=addtooltip(task_main:tooltip_layer, task_main:tooltip, "Click to hide completed Tasks.", 45, 150)
 
@@ -1343,7 +1343,7 @@ colour=0xffffffff
 transmitop=1
 op1=Filter-sets
 onmouseleave=deltooltip(task_main:tooltip)
-onvartransmit=script4016{varplayer_1960}
+onvartransmit=clientscript_4016{varplayer_1960}
 onop=task_main_list_filter_set
 onmouserepeat=addtooltip(task_main:tooltip_layer, task_main:tooltip, "Click to hide Tasks which are not in a set.", 45, 150)
 
@@ -1384,7 +1384,7 @@ op1=Area-list
 op10= 
 onmouseover=graphic_swapper(task_main:area_arrow, graphic_4275)
 onmouseleave=graphic_swapper(task_main:area_arrow, graphic_4276)
-onop=script4015
+onop=clientscript_4015
 
 // 917:118
 [area_box_border]
@@ -1435,7 +1435,7 @@ colour=0x000000
 transmitop=1,10
 op1=Area-list
 op10= 
-onop=script4015
+onop=clientscript_4015
 
 // 917:122
 [area_fill]
@@ -2080,8 +2080,8 @@ height=18
 ymode=abs_bottom
 transmitop=1
 op1=Toggle
-onmouseover=script4252(0)
-onmouseleave=script4252(1)
+onmouseover=clientscript_4252(0)
+onmouseleave=clientscript_4252(1)
 
 // 917:166
 [com_166]

@@ -9,8 +9,8 @@ if ($boolean0 = true & %playerdesign2_client_random ! 0) {
     if_sethide(playerdesign4:back, false);
     if_sethide(playerdesign4:customise_page, false);
 } else {
-    ~script387($boolean1);
-    ~script390($boolean1);
+    ~clientscript_387($boolean1);
+    ~clientscript_390($boolean1);
     if_sethide(playerdesign4:com_35, false);
     if (%playerdesign2_client_random = 0) {
         if_sethide(playerdesign4:com_115, true);

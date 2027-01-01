@@ -14,14 +14,14 @@ def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_int $int4 = 0;
-if (~script2727 = true & %loginscreen_pvp_warned = 0) {
+if (~clientscript_2727 = true & %loginscreen_pvp_warned = 0) {
     ~lobby_draw_button_green(lobbyscreen:com_93);
     ~lobby_draw_button_grey(lobbyscreen:com_91);
-    ~script3026(lobbyscreen:com_93);
-    ~script3025(lobbyscreen:com_91);
+    ~clientscript_3026(lobbyscreen:com_93);
+    ~clientscript_3025(lobbyscreen:com_91);
     if_sethide(lobbyscreen:pvp_warning, false);
     sound_jingle(jingle_349, 0);
-    ~script3412(lobbyscreen:pvp_warning_text_title, lobbyscreen:pvp_warning_text_main);
+    ~clientscript_3412(lobbyscreen:pvp_warning_text_title, lobbyscreen:pvp_warning_text_main);
     $int3 = if_getwidth(lobbyscreen:pvp_warning_text_main);
     $int4 = if_getwidth(lobbyscreen:pvp_warning_text_main);
     $int1 = max(337, calc(stringwidth(if_gettext(lobbyscreen:pvp_warning_text_title), b12_full) + 30));

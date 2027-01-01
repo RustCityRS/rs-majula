@@ -49,7 +49,7 @@ stat_advance($stat, $total);
 // harmless when closed (776 is gated on %doublexp_setupflag and writes into hidden
 // components). 647 itself refreshed this on re-hover (onmouseover); this is a
 // server-push equivalent so it stays live while training.
-runclientscript("script776()");
+runclientscript("clientscript_776()");
 
 // Summoning pouch xp: a Bonus XP event gives it 1.1x whatever the event's multiplier.
 // 2011's: cache 786: clientscript 338 returns 1100 for stat 23 (Summoning) at any time; the
@@ -60,7 +60,7 @@ runclientscript("script776()");
 def_int $mult = 1000;
 if (%doublexp_setupflag = 1) {
     // 23 is Summoning's stat index, as clientscript 338 reads it.
-    $mult = ~script338(23);
+    $mult = ~clientscript_338(23);
 }
 ~givexp_at(animallore, $xp, $mult);
 
@@ -72,7 +72,7 @@ if (%doublexp_setupflag = 1) {
 if (%doublexp_setupflag = 0) {
     return(1000);
 }
-return(~script338(16));
+return(~clientscript_338(16));
 
 // Advance the Bonus-XP elapsed clock once per game-minute while the event is active.
 // Started/reset by [login] via settimer(doublexp_elapsed, 100) — 100 ticks = 1 min.
@@ -83,7 +83,7 @@ if (%doublexp_setupflag = 1) {
     // Refresh the open bonus popup each game-minute so Elapsed + Multiplier tick
     // live (the multiplier decays every 30 min; without this the popup is stale
     // until reopened). Same rebuild as the orb toggle (cs2 776).
-    runclientscript("script776()");
+    runclientscript("clientscript_776()");
 }
 
 // Orb "Reset XP Total" (op8 on the XP orb), one per gameframe. op1 "Toggle XP Total"

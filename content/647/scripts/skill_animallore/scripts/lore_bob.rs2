@@ -12,7 +12,7 @@
 // - Take BoB is also 662:67 (Follower Details) and the orb's 747:12 / 747:21.
 // - The nine beasts have npc op3 "Store" (both forms of each); the six general ones carry
 //   param_1323=1, the three abyssal ones (essence only) do not.
-// - Items Kept on Death reads inv 530 ([proc,script4592]): "You have items stored on your beast
+// - Items Kept on Death reads inv 530 ([proc,clientscript_4592]): "You have items stored on your beast
 //   of burden that will be dropped if either of you dies."
 
 // The slots the familiar out carries: 0 when it is no beast of burden.
@@ -291,7 +291,7 @@ if (p_finduid(uid) = true) {
 // 2011's: "Your familiar has dropped all the items it was holding." (soHnQ0hPKt8 2010-12-23 @33,
 // a spirit terrorbird removed by the Corporeal Beast; the 2011 wiki's Beast of Burden, 17 Apr
 // 2011, for the end of its time, with "exactly five minutes" to pick them up). The dismiss
-// question says it drops them (eXsj-KUd-dE @28); a death drops them (cache 786, script4592).
+// question says it drops them (eXsj-KUd-dE @28); a death drops them (cache 786, clientscript_4592).
 // No source found: who else sees them, and the line on a dismiss or a death (the same is used).
 // Call with the familiar's npc active when it has one.
 [proc,lore_bob_drop](coord $coord)

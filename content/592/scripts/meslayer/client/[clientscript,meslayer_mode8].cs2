@@ -10,7 +10,7 @@ if_settext(chattop:mes_text, $string0);
 %meslayermode = 8;
 ~meslayer_setupinput(^string_empty);
 if_setonclick(chattop:mes_layer, null);
-~script2026;
+~clientscript_2026;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 if_setondialogabort(chattop:mes_text2, "meslayer_ondialogabort");
 if (%last_namedialog_init = true & string_length(%varclient_1289) > 0) {
@@ -24,4 +24,4 @@ if (%last_namedialog_init = true & string_length(%varclient_1289) > 0) {
     %varclient_1289 = ^string_empty;
     %last_namedialog_init = true;
 }
-~script1188;
+~clientscript_1188;

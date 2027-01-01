@@ -18,4 +18,4 @@ if (calc($int1 + 4) > if_getwidth(lobbyscreen:com_305)) {
     $int2 = calc(-4 - ($int1 - if_getwidth(lobbyscreen:com_305)));
 }
 if_setposition(lobbyscreen:com_306, $int2, if_gety(lobbyscreen:com_306), ^setpos_abs_left, ^setpos_abs_top);
-if_setposition(lobbyscreen:com_307, ~script1551(%varclient_1660, $string1, op1028(lobbyscreen:com_306), $int2), if_gety(lobbyscreen:com_307), ^setpos_abs_left, ^setpos_abs_top);
+if_setposition(lobbyscreen:com_307, ~clientscript_1551(%varclient_1660, $string1, op1028(lobbyscreen:com_306), $int2), if_gety(lobbyscreen:com_307), ^setpos_abs_left, ^setpos_abs_top);

@@ -168,7 +168,7 @@ while ($slot < $keep) {
 }
 
 // The right half of the Items kept on death screen is one text the server sends in varclient
-// 1871 (script4597 draws it centred, in the screens' orange; with nothing sent a client has
+// 1871 (clientscript_4597 draws it centred, in the screens' orange; with nothing sent a client has
 // no text to draw, so every opening sends it). 2011's lines are the 2011-04-19 recording's
 // (nVCbvJsCTeI, the screen's first seconds): "The number of items kept on death is normally 3.",
 // then Gravestone, Initial duration, Carried wealth, Risked wealth and Current hub, each a line
@@ -323,7 +323,7 @@ if ($obj ! null) {
 [if_button10,deathkeep_select:protected] ~deathkeep_examine(~deathkeep_obj(~deathkeep_slot(last_slot)));
 
 // The lists take a drag too: an obj from "available" onto a protected slot
-// protects it there (script1535 sets the slot), a protected one dragged to
+// protects it there (clientscript_1535 sets the slot), a protected one dragged to
 // "available" drops it, and one dragged to another protected slot only
 // swaps what the client draws (deathkeep_select_drag).
 [inv_buttond,deathkeep_select:available]

@@ -5,4 +5,4 @@ if (%stock_offerprice_timer <= 0) {
 } else {
     %stock_offerprice_timer = calc(%stock_offerprice_timer + 10);
 }
-if_setontimer(stockmarket:offerprice, "script610");
+if_setontimer(stockmarket:offerprice, "clientscript_610");

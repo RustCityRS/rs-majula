@@ -1,0 +1,9 @@
+// 4548
+[proc,clientscript_4548]
+def_int $int0 = 0;
+def_int $int1 = 0;
+if (~clanchat_can_kick_find = 1) {
+    if_sethide(lobbyscreen_pane_clanchat:kick_button_layer, false);
+    return;
+}
+~clientscript_2447;

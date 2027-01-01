@@ -1220,8 +1220,8 @@ switch_int ($int1) {
         if ($stat0 = animallore & stat_base($stat0) = 23) {
             $string0, $obj3, $int4 = ~lvl_quest_report($stat0, $int2, $int1);
         }
-        if (~script395 = 1 & ($stat0 = strength | $stat0 = attack)) {
-            $string0, $obj3, $int4 = ~script2042($stat0, $int2, $int1);
+        if (~clientscript_395 = 1 & ($stat0 = strength | $stat0 = attack)) {
+            $string0, $obj3, $int4 = ~clientscript_2042($stat0, $int2, $int1);
         }
         if (%luc2_main_quest >= 910) {
             $int4 = 0;

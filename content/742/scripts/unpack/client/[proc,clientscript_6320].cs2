@@ -23,7 +23,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(1, 4, ~clientscript_6318(34, 44, $coord1), 800, ~clientscript_6318(34, 47, $coord1), 800, 0);
         cam_movealong(0, 0, 100, 400, 1, 0);
         ~tutorial3_fadein(50, $component0);
-        if_setoncamfinished($component0, "script3468($component0, 1, 400, 400, 400, 300, 300, 0, 0, 0, 0, 0)");
+        if_setoncamfinished($component0, "clientscript_3468($component0, 1, 400, 400, 400, 300, 300, 0, 0, 0, 0, 0)");
     case 203 :
         spline_new(0, 2);
         spline_new(1, 2);
@@ -85,7 +85,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         if (spline_length(0) = 3) {
             cam_movealong(0, 1, 300, 400, 1, 1);
         }
-        if_setontimer($component0, "script3467($component0, clientclock, 100)");
+        if_setontimer($component0, "clientscript_3467($component0, clientclock, 100)");
     case 212 :
         if (cc_find($component0, 0) = true) {
             cc_settrans(0);
@@ -130,7 +130,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(0, 1, ~clientscript_6319(43, 31, $coord1), 600, ~clientscript_6319(43, 31, $coord1), 600, 0);
         spline_addpoint(1, 1, ~clientscript_6319(36, 65, $coord1), 550, ~clientscript_6319(36, 65, $coord1), 550, 0);
         cam_movealong(0, 0, 100, 300, 1, 0);
-        if_setontimer($component0, "script3467($component0, clientclock, 200)");
+        if_setontimer($component0, "clientscript_3467($component0, clientclock, 200)");
     case 218 :
         ~tutorial3_fadein(25, $component0);
         spline_new(0, 2);
@@ -180,7 +180,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(1, 5, ~clientscript_6318(44, 39, $coord1), 600, ~clientscript_6318(44, 39, $coord1), 600, 0);
         spline_addpoint(0, 6, ~clientscript_6318(45, 38, $coord1), 700, ~clientscript_6318(45, 38, $coord1), 700, 0);
         spline_addpoint(1, 6, ~clientscript_6318(43, 45, $coord1), 600, ~clientscript_6318(43, 45, $coord1), 600, 0);
-        if_setoncamfinished($component0, "script3468($component0, 1, 2500, 2000, 2500, 2000, 2500, 2000, 2500, 2000, 2500, 2000)");
+        if_setoncamfinished($component0, "clientscript_3468($component0, 1, 2500, 2000, 2500, 2000, 2500, 2000, 2500, 2000, 2500, 2000)");
         cam_movealong(0, 0, 2500, 2000, 1, 0);
     case 222 :
         spline_new(0, 2);

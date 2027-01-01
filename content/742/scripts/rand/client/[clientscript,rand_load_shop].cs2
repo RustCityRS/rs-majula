@@ -65,8 +65,8 @@ while (calc($int3 - $int8) < calc(enum_getoutputcount($enum6) * 5)) {
     cc_setop(5, "Buy 50");
     cc_setop(6, "Buy 250");
     cc_setop(10, "Examine");
-    cc_setonmouseover("script2261(event_com, calc($int3 + 1), false)");
-    cc_setonmouseleave("script2261(event_com, calc($int3 + 1), true)");
+    cc_setonmouseover("clientscript_2261(event_com, calc($int3 + 1), false)");
+    cc_setonmouseleave("clientscript_2261(event_com, calc($int3 + 1), true)");
     cc_create($component0, ^iftype_graphic, calc($int3 + 1));
     cc_setsize(48, 52, ^setsize_abs, ^setsize_abs);
     cc_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top);
@@ -130,8 +130,8 @@ while (calc($int3 - $int8) < calc(enum_getoutputcount($enum7) * 5)) {
     cc_setop(5, "Buy 50");
     cc_setop(6, "Buy 250");
     cc_setop(10, "Examine");
-    cc_setonmouseover("script2261(event_com, calc($int3 + 1), false)");
-    cc_setonmouseleave("script2261(event_com, calc($int3 + 1), true)");
+    cc_setonmouseover("clientscript_2261(event_com, calc($int3 + 1), false)");
+    cc_setonmouseleave("clientscript_2261(event_com, calc($int3 + 1), true)");
     cc_create($component0, ^iftype_graphic, calc($int3 + 1));
     cc_setsize(48, 52, ^setsize_abs, ^setsize_abs);
     cc_setposition($int4, $int5, ^setpos_abs_left, ^setpos_abs_top);

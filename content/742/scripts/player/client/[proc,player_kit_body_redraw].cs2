@@ -160,7 +160,7 @@ while ($int9 < $int10) {
     cc_setfill(true);
     cc_setposition(calc($int16 * cc_getwidth + $int15), $int12, ^setpos_abs_left, ^setpos_abs_top);
     cc_setcolour(enum(int, int, $enum5, $int9));
-    cc_setonmouserepeat("script1160(event_com, event_comsubid, player_kit_tailor:tooltip, $string0, 0, 512)");
+    cc_setonmouserepeat("clientscript_1160(event_com, event_comsubid, player_kit_tailor:tooltip, $string0, 0, 512)");
     cc_setonmouseleave("deltooltip(player_kit_tailor:tooltip)");
     .cc_create(player_kit_tailor:colours, ^iftype_graphic, if_getnextsubid(player_kit_tailor:colours));
     .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);

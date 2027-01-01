@@ -199,7 +199,7 @@ textfont=p12_full
 textlineheight=12
 textshadow=yes
 colour=0xe1981f
-onvarcstrtransmit=script1640(event_com, interface_637:tooltip, p12_full){varclient_1793}
+onvarcstrtransmit=clientscript_1640(event_com, interface_637:tooltip, p12_full){varclient_1793}
 
 // 637:17
 [duel_withcombat]
@@ -304,7 +304,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 4, "No Ranged", "Neither player is allowed to use ranged attacks.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 4, "No Ranged", "Neither player is allowed to use ranged attacks.", 0)
 
 // 637:26
 [no_melee]
@@ -316,7 +316,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 5, "No Melee", "Neither player is allowed to use melee attacks.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 5, "No Melee", "Neither player is allowed to use melee attacks.", 0)
 
 // 637:27
 [no_magic]
@@ -328,7 +328,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 6, "No Magic", "Neither player is allowed to use magic attacks.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 6, "No Magic", "Neither player is allowed to use magic attacks.", 0)
 
 // 637:28
 [funweapons]
@@ -340,7 +340,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 12, "Fun Weapons", "Both players will use a 'fun weapon', such as a rubber chicken.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 12, "Fun Weapons", "Both players will use a 'fun weapon', such as a rubber chicken.", 0)
 
 // 637:29
 [no_forfeit]
@@ -352,7 +352,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 0, "No Forfeit", "Neither player is allowed to forfeit the duel.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 0, "No Forfeit", "Neither player is allowed to forfeit the duel.", 0)
 
 // 637:30
 [no_drinks]
@@ -364,7 +364,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 7, "No Drinks", "Neither player will be allowed to use drinks, such as Strength potions.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 7, "No Drinks", "Neither player will be allowed to use drinks, such as Strength potions.", 0)
 
 // 637:31
 [no_food]
@@ -376,7 +376,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 8, "No Food", "Neither player will be allowed to use food.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 8, "No Food", "Neither player will be allowed to use food.", 0)
 
 // 637:32
 [no_prayer]
@@ -388,7 +388,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 9, "No Prayer", "Neither player will be allowed to use prayers.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 9, "No Prayer", "Neither player will be allowed to use prayers.", 0)
 
 // 637:33
 [no_movement]
@@ -400,7 +400,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 1, "No Movement", "Players stand next to each other and aren't allowed to move or use holding spells.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 1, "No Movement", "Players stand next to each other and aren't allowed to move or use holding spells.", 0)
 
 // 637:34
 [obstacles]
@@ -412,7 +412,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 10, "Obstacles", "The duel will be in an arena with obstacles.", 0)
+onload=clientscript_4166(event_com, interface_637:tooltip, 10, "Obstacles", "The duel will be in an arena with obstacles.", 0)
 
 // 637:35
 [com_35]
@@ -424,7 +424,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 28, "Enable Summoning", "Players can summon familiars during the duel.", 1)
+onload=clientscript_4166(event_com, interface_637:tooltip, 28, "Enable Summoning", "Players can summon familiars during the duel.", 1)
 
 // 637:36
 [com_36]
@@ -436,7 +436,7 @@ xmode=abs_centre
 layer=options
 transmitop=1
 op1=Toggle
-onload=script4166(event_com, interface_637:tooltip, 13, "No Special Attacks", "Neither player will be allowed to use special attacks.", 1)
+onload=clientscript_4166(event_com, interface_637:tooltip, 13, "No Special Attacks", "Neither player will be allowed to use special attacks.", 1)
 
 // 637:37
 [previous]
@@ -530,7 +530,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 0, "If selected, neither player can wear items on their heads.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 0, "If selected, neither player can wear items on their heads.")
 
 // 637:44
 [slot1]
@@ -544,7 +544,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 1, "If selected, neither player can wear items on their backs, such as capes.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 1, "If selected, neither player can wear items on their backs, such as capes.")
 
 // 637:45
 [slot2]
@@ -557,7 +557,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 2, "If selected, neither player can wear items around their necks, such as amulets.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 2, "If selected, neither player can wear items around their necks, such as amulets.")
 
 // 637:46
 [slot3]
@@ -570,7 +570,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 3, "If selected, neither player can wield weapons in their right hands.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 3, "If selected, neither player can wield weapons in their right hands.")
 
 // 637:47
 [slot4]
@@ -582,7 +582,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 4, "If selected, neither player can wear items on their torsos.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 4, "If selected, neither player can wear items on their torsos.")
 
 // 637:48
 [slot5]
@@ -595,7 +595,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 5, "If selected, neither player can wield items in their left hands, such as shields, or 2-handed weapons such as bows.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 5, "If selected, neither player can wield items in their left hands, such as shields, or 2-handed weapons such as bows.")
 
 // 637:49
 [slot7]
@@ -608,7 +608,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 7, "If selected, neither player can wear items on their legs.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 7, "If selected, neither player can wear items on their legs.")
 
 // 637:50
 [slot9]
@@ -622,7 +622,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 9, "If selected, neither player can wear items on their hands.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 9, "If selected, neither player can wear items on their hands.")
 
 // 637:51
 [slot10]
@@ -635,7 +635,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 10, "If selected, neither player can wear items on their feet.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 10, "If selected, neither player can wear items on their feet.")
 
 // 637:52
 [slot12]
@@ -649,7 +649,7 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 12, "If selected, neither player can wear rings.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 12, "If selected, neither player can wear rings.")
 
 // 637:53
 [slot13]
@@ -663,4 +663,4 @@ ymode=abs_centre
 layer=wornitems
 transmitop=1
 op1=Toggle slot
-onload=script4170(event_com, interface_637:tooltip, 13, "If selected, neither player can keep items in their quivers.")
+onload=clientscript_4170(event_com, interface_637:tooltip, 13, "If selected, neither player can keep items in their quivers.")

@@ -48,7 +48,7 @@ while ($int4 < $int14) {
     if (%prayer_custom_view_client = false) {
         cc_setop(1, "Activate<col=ff9040>");
         cc_setonvartransmit("prayer_varupdate(event_com, prayer:glow, $int4){activated_prayers, varplayer_1582}");
-        cc_setonmouserepeat("script1160(event_com, event_comsubid, prayer:tooltips, $string0, 25, 190)");
+        cc_setonmouserepeat("clientscript_1160(event_com, event_comsubid, prayer:tooltips, $string0, 25, 190)");
     }
     cc_setonstattransmit("prayer_statupdate($int13, $graphic12, $graphic11, event_com, event_comsubid){prayer}");
     cc_setonmouseleave("deltooltip(prayer:tooltips)");

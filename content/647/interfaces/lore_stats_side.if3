@@ -201,7 +201,7 @@ layer=lore_familairs
 graphic="lore_icons,6"
 colour=0xffffffff
 onmouseleave=deltooltip(lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Summoning points remaining")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Summoning points remaining")
 
 // 662:19
 [com_19]
@@ -467,9 +467,9 @@ textalignh=centre
 textalignv=bottom
 colour=0xffffcc
 onmouseleave=deltooltip(lore_stats_side:build_layer)
-onvartransmit=script756{lore_spell_points}
-onstattransmit=script756{animallore}
-onmouserepeat=script777(event_com, lore_stats_side:build_layer, 43384905, 1)
+onvartransmit=clientscript_756{lore_spell_points}
+onstattransmit=clientscript_756{animallore}
+onmouserepeat=clientscript_777(event_com, lore_stats_side:build_layer, 43384905, 1)
 
 // 662:41
 [points_left]
@@ -498,7 +498,7 @@ layer=lore_familairs
 graphic="lore_icons,2"
 colour=0xffffffff
 onmouseleave=deltooltip(lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Familiar time remaining")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Familiar time remaining")
 
 // 662:43
 [animal_time_left]
@@ -527,7 +527,7 @@ layer=lore_pets
 graphic="lore_icons,1"
 colour=0xffffffff
 onmouseleave=deltooltip(lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet size percentage")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet size percentage")
 
 // 662:45
 [size_percentage]
@@ -545,7 +545,7 @@ textshadow=yes
 colour=0xc4b074
 transmitop=10
 op10= 
-onvartransmit=script753{lore_npc_stats}
+onvartransmit=clientscript_753{lore_npc_stats}
 
 // 662:46
 [size_percent]
@@ -573,7 +573,7 @@ layer=lore_pets
 graphic="lore_icons,0"
 colour=0xffffffff
 onmouseleave=deltooltip(lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet hunger percentage")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Pet hunger percentage")
 
 // 662:48
 [hunger]
@@ -602,8 +602,8 @@ transmitop=1
 op1=Call Follower
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
-onmouseleave=script475(event_com, lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Call familiar")
+onmouseleave=clientscript_475(event_com, lore_stats_side:build_layer)
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Call familiar")
 
 // 662:50
 [call_animal_button_graphic]
@@ -629,8 +629,8 @@ op1=Dismiss Familiar
 op2=Dismiss Now
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
-onmouseleave=script475(event_com, lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Dismiss familiar")
+onmouseleave=clientscript_475(event_com, lore_stats_side:build_layer)
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Dismiss familiar")
 
 // 662:52
 [dismiss_button_graphic]
@@ -804,7 +804,7 @@ targetverb=Attack
 onmouseleave=deltooltip(lore_stats_side:build_layer)
 ontargetleave=magic_leavetargetmode(event_com)
 ontargetenter=magic_entertargetmode(event_com)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Order your familiar to attack a target")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Order your familiar to attack a target")
 
 // 662:66
 [lore_pouch_counter]
@@ -821,7 +821,7 @@ textshadow=yes
 colour=0xff9933
 onmouseleave=deltooltip(lore_stats_side:build_layer)
 oninvtransmit=lore_pouch_counter{inv}
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Scrolls remaining")
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Scrolls remaining")
 
 // 662:67
 [bobdump]
@@ -835,8 +835,8 @@ transmitop=1
 op1=Take BoB
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
-onmouseleave=script475(event_com, lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Take Beast of Burden items")
+onmouseleave=clientscript_475(event_com, lore_stats_side:build_layer)
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Take Beast of Burden items")
 
 // 662:68
 [bobdump_graphic]
@@ -862,8 +862,8 @@ op1=Renew Familiar
 op10= 
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
-onmouseleave=script475(event_com, lore_stats_side:build_layer)
-onmouserepeat=script779(event_com, lore_stats_side:build_layer, 43384905, 1, "Renew familiar")
+onmouseleave=clientscript_475(event_com, lore_stats_side:build_layer)
+onmouserepeat=clientscript_779(event_com, lore_stats_side:build_layer, 43384905, 1, "Renew familiar")
 
 // 662:70
 [lore_renew_button_graphic]
@@ -883,7 +883,7 @@ width=190
 height=261
 layer=lore_bounding_box
 hide=yes
-onvartransmit=script753{lore_npc_stats}
+onvartransmit=clientscript_753{lore_npc_stats}
 
 // 662:72
 [lore_familairs]
@@ -908,9 +908,9 @@ y=26
 width=32
 height=36
 layer=lore_familairs
-onload=script211
-onvartransmit=script211{follower_obj}
-onvarcstrtransmit=script211{varclient_1724}
+onload=clientscript_211
+onvartransmit=clientscript_211{follower_obj}
+onvarcstrtransmit=clientscript_211{varclient_1724}
 
 // 662:75
 [lore_bounding_box]

@@ -46,7 +46,7 @@ if ($int4 = 2) {
     ~graphics_options_windowmodebutton(2, $int1, loginscreen_graphics_options:windowmode_2_button, loginscreen_graphics_options:windowmode_2_icon, loginscreen_graphics_options:windowmode_2_text, $int2, $int3, $int0, $int4);
     ~graphics_options_windowmodebutton(3, $int1, loginscreen_graphics_options:windowmode_3_button, loginscreen_graphics_options:windowmode_3_icon, loginscreen_graphics_options:windowmode_3_text, $int2, $int3, $int0, $int4);
     if ($int1 = 3) {
-        if_setonresize($component6, "script836");
+        if_setonresize($component6, "clientscript_836");
     } else {
         if_setonresize($component6, null);
     }
@@ -136,7 +136,7 @@ while ($int18 < calc(enum_getoutputcount(enum_201) + 2)) {
                 .cc_setsize($int3, cc_getheight, ^setsize_abs, ^setsize_abs);
                 .cc_setposition(calc(cc_getx + 2), cc_gety, ^setpos_abs_left, ^setpos_abs_top);
                 $enum16 = struct_param($struct15, param_683);
-                $int19 = ~script829($struct15, $enum16);
+                $int19 = ~clientscript_829($struct15, $enum16);
                 if ($int17 < $int19) {
                     .cc_setcolour(0xff981f);
                 } else {
@@ -186,7 +186,7 @@ if_setsize($component8, if_getwidth($component8), $int10, ^setsize_abs, ^setsize
 if ($int4 = 1) {
     if_setsize(loginscreen_graphics_options:advanced_layer, if_getwidth(loginscreen_graphics_options:advanced_layer), calc(30 + $int10), ^setsize_abs, ^setsize_abs);
     if_setsize(loginscreen_graphics_options:contents, if_getwidth(loginscreen_graphics_options:contents), calc(250 + $int10), ^setsize_abs, ^setsize_abs);
-    ~script2709(582, calc($int10 + 334), 0);
+    ~clientscript_2709(582, calc($int10 + 334), 0);
     return;
 }
 def_int $int20 = calc(334 - 8);

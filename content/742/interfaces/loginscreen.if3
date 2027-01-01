@@ -78,7 +78,7 @@ width=56
 widthmode=minus
 heightmode=minus
 layer=tool_bar_vol_dragzone
-ondrag=script2006(event_mousex)
+ondrag=clientscript_2006(event_mousex)
 ondragcomplete=loginscreen_slider_drag(loginscreen:tool_bar_vol_dragzone, event_com, event_mousex, 4)
 
 // 744:8
@@ -1301,7 +1301,7 @@ height=14
 xmode=abs_right
 layer=toolbar_layer
 graphic=graphic_4118
-onload=script3956
+onload=clientscript_3956
 onclick=loginscreen_slider_click_icon(loginscreen:tool_bar_vol_dragzone, loginscreen:tool_bar_vol_slider)
 
 // 744:109
@@ -1314,9 +1314,9 @@ height=14
 widthmode=minus
 xmode=abs_right
 layer=toolbar_layer
-onmouseover=script3957(loginscreen:tool_bar_vol_button)
-onmouseleave=script3959(loginscreen:tool_bar_vol_button)
-onmouserepeat=script3958
+onmouseover=clientscript_3957(loginscreen:tool_bar_vol_button)
+onmouseleave=clientscript_3959(loginscreen:tool_bar_vol_button)
+onmouserepeat=clientscript_3958
 
 // 744:110
 [tool_bar_vol_layer]

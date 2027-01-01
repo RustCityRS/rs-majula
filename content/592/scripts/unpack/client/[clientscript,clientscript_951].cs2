@@ -1,0 +1,113 @@
+// 951
+[clientscript,clientscript_951]
+~clientscript_953;
+~clientscript_952;
+switch_int (%skill_multi_num) {
+    case 1 :
+        if_sethide(interface_513:layer1, false);
+        if_setposition(interface_513:layer1, 0, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_sethide(interface_513:makex_1, true);
+    case 2 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_setposition(interface_513:layer1, -130, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, 130, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 150, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 150, 105, ^setsize_abs, ^setsize_abs);
+    case 3 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_sethide(interface_513:layer3, false);
+        if_setposition(interface_513:layer1, -150, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, 0, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer3, 150, if_gety(interface_513:layer3), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 120, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 120, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer3, 120, 105, ^setsize_abs, ^setsize_abs);
+    case 4 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_sethide(interface_513:layer3, false);
+        if_sethide(interface_513:layer4, false);
+        if_setposition(interface_513:layer1, -180, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, -60, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer3, 60, if_gety(interface_513:layer3), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer4, 180, if_gety(interface_513:layer4), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 100, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 100, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer3, 100, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer4, 100, 105, ^setsize_abs, ^setsize_abs);
+    case 5 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_sethide(interface_513:layer3, false);
+        if_sethide(interface_513:layer4, false);
+        if_sethide(interface_513:layer5, false);
+        if_setposition(interface_513:layer1, -200, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, -100, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer3, 0, if_gety(interface_513:layer3), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer4, 100, if_gety(interface_513:layer4), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer5, 200, if_gety(interface_513:layer5), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 90, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 90, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer3, 90, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer4, 90, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer5, 90, 105, ^setsize_abs, ^setsize_abs);
+    case 6 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_sethide(interface_513:layer3, false);
+        if_sethide(interface_513:layer4, false);
+        if_sethide(interface_513:layer5, false);
+        if_sethide(interface_513:layer6, false);
+        if_setposition(interface_513:layer1, -210, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, -124, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer3, -42, if_gety(interface_513:layer3), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer4, 42, if_gety(interface_513:layer4), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer5, 124, if_gety(interface_513:layer5), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer6, 210, if_gety(interface_513:layer6), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 85, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 85, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer3, 85, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer4, 85, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer5, 85, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer6, 85, 105, ^setsize_abs, ^setsize_abs);
+    case 100 :
+        if_sethide(interface_513:layer1, false);
+        if_setposition(interface_513:layer1, 0, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_clearops(interface_513:make10_1);
+        if_setpausetext(interface_513:make10_1, "Make All");
+    case 101 :
+        if_sethide(interface_513:layer1, false);
+        if_setposition(interface_513:layer1, 0, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_setpausetext(interface_513:make1_1, "Cook 1");
+        if_setpausetext(interface_513:make5_1, "Cook 5");
+        if_setpausetext(interface_513:make10_1, "Cook All");
+        if_setpausetext(interface_513:makex_1, "Cook X");
+    case 102 :
+        if_sethide(interface_513:layer1, false);
+        if_sethide(interface_513:layer2, false);
+        if_setposition(interface_513:layer1, -100, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setposition(interface_513:layer2, 100, if_gety(interface_513:layer2), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_setsize(interface_513:layer2, 200, 105, ^setsize_abs, ^setsize_abs);
+    case 103 :
+        if_sethide(interface_513:layer1, false);
+        if_setposition(interface_513:layer1, 0, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_setpausetext(interface_513:make1_1, "Roast 1");
+        if_setpausetext(interface_513:make5_1, "Roast 5");
+        if_setpausetext(interface_513:make10_1, "Roast All");
+        if_setpausetext(interface_513:makex_1, "Roast X");
+    case 104 :
+        if_sethide(interface_513:layer1, false);
+        if_setposition(interface_513:layer1, 0, if_gety(interface_513:layer1), ^setpos_abs_centre, ^setpos_abs_top);
+        if_setsize(interface_513:layer1, 200, 105, ^setsize_abs, ^setsize_abs);
+        if_setpausetext(interface_513:make1_1, "Offer 1");
+        if_setpausetext(interface_513:make5_1, "Offer 5");
+        if_setpausetext(interface_513:make10_1, "Offer All");
+        if_setpausetext(interface_513:makex_1, "Offer X");
+}

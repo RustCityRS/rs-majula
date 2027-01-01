@@ -7,10 +7,10 @@ if (getwindowmode >= ^windowmode_small) {
 if_setonvarctransmit(chattop:mes_layer, "meslayer_varc_update{meslayermode}");
 if_setonresize(toplevel_fullscreen:maingame, "window_resize");
 if (getwindowmode >= ^windowmode_resizable) {
-    if_setonvartransmit(toplevel_fullscreen:com_10, "script1850(toplevel_fullscreen:advisorbutton){tutorial, tutorial2_tracking}");
-    ~script1886(toplevel_fullscreen:advisorbutton);
+    if_setonvartransmit(toplevel_fullscreen:com_10, "clientscript_1850(toplevel_fullscreen:advisorbutton){tutorial, tutorial2_tracking}");
+    ~clientscript_1886(toplevel_fullscreen:advisorbutton);
 } else {
-    if_setonvartransmit(toplevel:minimap, "script1850(toplevel:advisorbutton){tutorial, tutorial2_tracking}");
-    ~script1886(toplevel:advisorbutton);
+    if_setonvartransmit(toplevel:minimap, "clientscript_1850(toplevel:advisorbutton){tutorial, tutorial2_tracking}");
+    ~clientscript_1886(toplevel:advisorbutton);
 }
 ~toplevel_minimenu_setup;

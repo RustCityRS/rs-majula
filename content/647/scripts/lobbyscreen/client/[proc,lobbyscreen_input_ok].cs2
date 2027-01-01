@@ -12,7 +12,7 @@ if (string_length(%lobbyscreen_input) > 0) {
         case 0 :
             if (string_length(%lobbyscreen_input) > 0 & string_length($string0) > 0) {
                 if (chat_getfilter_private = ^chatfilter_off) {
-                    ~script3047(1);
+                    ~clientscript_3047(1);
                 }
                 chat_sendprivate(removetags($string0), %lobbyscreen_input);
             }

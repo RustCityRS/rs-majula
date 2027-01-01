@@ -9,7 +9,7 @@ if (%prayer_stats_if_visible = 1) {
     if_setsize(prayer:prayer_and_glow_layer, 16384, calc(63 + if_getheight(prayer:prayer_level_layer)), ^setsize_rel, ^setsize_minus);
     if_setsize(prayer:scrollbar_layer, 16, calc(63 + if_getheight(prayer:prayer_level_layer) + 2), ^setsize_abs, ^setsize_minus);
     if_sethide(prayer:stat_text_layer, false);
-    ~script1700;
+    ~clientscript_1700;
     ~prayer_refresh_scrollbar;
     if_setonmouserepeat(prayer:stats_display_layer, "addtooltip(prayer:stats_display_layer, prayer:tooltips, $string0, 25, 190)");
     if_setonmouseleave(prayer:stats_display_layer, "deltooltip(prayer:tooltips)");
@@ -18,7 +18,7 @@ if (%prayer_stats_if_visible = 1) {
     if_setsize(prayer:prayer_and_glow_layer, 16384, calc(19 + if_getheight(prayer:prayer_level_layer)), ^setsize_rel, ^setsize_minus);
     if_setsize(prayer:scrollbar_layer, 16, calc(19 + if_getheight(prayer:prayer_level_layer) + 2), ^setsize_abs, ^setsize_minus);
     if_sethide(prayer:stat_text_layer, true);
-    ~script1700;
+    ~clientscript_1700;
     ~prayer_refresh_scrollbar;
     if_setonmouserepeat(prayer:stats_display_layer, null);
     if_setonmouseleave(prayer:stats_display_layer, null);

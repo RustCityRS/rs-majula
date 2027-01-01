@@ -1,0 +1,25 @@
+// 2283
+[proc,clientscript_2283]
+if (compare(%varclient_1210, ^string_empty) = 0) {
+    if_setgraphic(loginscreen:com_160, null);
+    if_settext(loginscreen:com_154, ^string_empty);
+    return;
+}
+if (compare(%varclient_1210, %varclient_1211) = 0) {
+    return;
+}
+%varclient_1211 = %varclient_1210;
+if_settext(loginscreen:com_154, ^string_empty);
+if_setgraphic(loginscreen:com_160, null);
+%varclient_734 = -1;
+if (~create_check_username(%varclient_1210) = false) {
+    if_setgraphic(loginscreen:com_160, login_cross);
+    if_settext(loginscreen:com_154, "Please supply a valid username.");
+    %varclient_734 = 1;
+    ~clientscript_2230(%loginscreen_focus);
+    return;
+}
+~clientscript_2231(1);
+~clientscript_2225;
+unknown_command_5604(%varclient_1210);
+if_setontimer(loginscreen:com_45, "clientscript_2284");

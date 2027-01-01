@@ -65,7 +65,7 @@ hint_stop_slot(0);
 // is by size, sprite and alpha.
 [proc,uf_equip_hint]
 if (%tutorial = 20) {
-    runclientscript("script4097(inventory:tut3_hint, 23, \"Click to equip.\")");
+    runclientscript("clientscript_4097(inventory:tut3_hint, 23, \"Click to equip.\")");
 } else {
     if_sethide(inventory:tut3_hint, true);
 }

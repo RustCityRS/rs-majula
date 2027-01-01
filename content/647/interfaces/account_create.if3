@@ -166,9 +166,9 @@ height=30
 xmode=abs_centre
 ymode=abs_bottom
 layer=create_layer
-onmouseover=script3939(1)
-onmouseleave=script3939(0)
-onclick=script3938
+onmouseover=clientscript_3939(1)
+onmouseleave=clientscript_3939(0)
+onclick=clientscript_3938
 
 // 673:17
 [continue]
@@ -178,8 +178,8 @@ width=101
 height=26
 xmode=abs_centre
 layer=create_layer
-onmouseover=script3937(account_create:continue_left, "set_but_end_3,1", account_create:com_53, "set_but_fill_3,1", account_create:com_54, "set_but_fill_3,1", account_create:continue_right, "set_but_end_3,1")
-onmouseleave=script3937(account_create:continue_left, "set_but_end_3,0", account_create:com_53, "set_but_fill_3,0", account_create:com_54, "set_but_fill_3,0", account_create:continue_right, "set_but_end_3,0")
+onmouseover=clientscript_3937(account_create:continue_left, "set_but_end_3,1", account_create:com_53, "set_but_fill_3,1", account_create:com_54, "set_but_fill_3,1", account_create:continue_right, "set_but_end_3,1")
+onmouseleave=clientscript_3937(account_create:continue_left, "set_but_end_3,0", account_create:com_53, "set_but_fill_3,0", account_create:com_54, "set_but_fill_3,0", account_create:continue_right, "set_but_end_3,0")
 
 // 673:18
 [bottom_text_layer]
@@ -391,8 +391,8 @@ width=22
 height=22
 layer=age_group
 graphic="symbols_1,1"
-onmouseover=script3934(event_com)
-onmouseleave=script3935
+onmouseover=clientscript_3934(event_com)
+onmouseleave=clientscript_3935
 
 // 673:37
 [age_input_group]
@@ -528,7 +528,7 @@ xmode=abs_right
 layer=bottom_text_layer
 onmouseover=login_link_highlight(event_com, account_create:terms_link, verdana_11pt_regular, 1)
 onmouseleave=login_link_highlight(event_com, account_create:terms_link, verdana_11pt_regular, 0)
-onclick=script3212("terms/terms.ws")
+onclick=clientscript_3212("terms/terms.ws")
 
 // 673:49
 [and_text]
@@ -555,7 +555,7 @@ height=18
 layer=bottom_text_layer
 onmouseover=login_link_highlight(event_com, account_create:privacy_link, verdana_11pt_regular, 1)
 onmouseleave=login_link_highlight(event_com, account_create:privacy_link, verdana_11pt_regular, 0)
-onclick=script3212("privacy/privacy.ws")
+onclick=clientscript_3212("privacy/privacy.ws")
 
 // 673:51
 [com_51]
@@ -703,8 +703,8 @@ layer=password2_group
 graphic="symbols_1,1"
 colour=0xffffffff
 op10=   
-onmouseover=script3934(event_com)
-onmouseleave=script3935
+onmouseover=clientscript_3934(event_com)
+onmouseleave=clientscript_3935
 
 // 673:62
 [password2_input_group]
@@ -824,8 +824,8 @@ layer=password_group
 graphic="symbols_1,1"
 colour=0xffffffff
 op10=    
-onmouseover=script3934(event_com)
-onmouseleave=script3935
+onmouseover=clientscript_3934(event_com)
+onmouseleave=clientscript_3935
 
 // 673:72
 [password_input_group]
@@ -945,8 +945,8 @@ layer=email_group
 graphic="symbols_1,1"
 colour=0xffffffff
 op10=   
-onmouseover=script3934(event_com)
-onmouseleave=script3935
+onmouseover=clientscript_3934(event_com)
+onmouseleave=clientscript_3935
 
 // 673:82
 [email_input_group]
@@ -1173,8 +1173,8 @@ width=22
 height=22
 layer=com_12
 graphic="symbols_1,1"
-onmouseover=script3934(event_com)
-onmouseleave=script3935
+onmouseover=clientscript_3934(event_com)
+onmouseleave=clientscript_3935
 
 // 673:101
 [com_101]

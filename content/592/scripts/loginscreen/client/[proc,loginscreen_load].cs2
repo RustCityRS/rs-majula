@@ -7,7 +7,7 @@ if (%varclient_176 <= 0) {
     %varclient_176 = calc((random(14) + 1) * 10);
 }
 if_setonkey(loginscreen:com_10, "loginscreen_keypress(event_keycode, event_keychar)");
-if_setonresize(loginscreen:background_layer, "script1176($component2, $component3)");
+if_setonresize(loginscreen:background_layer, "clientscript_1176($component2, $component3)");
 ~loginscreen_initialisecamera($component0, $component1, $component2, $component3, $component4);
 ~loginscreen_setactivemenu(loginscreen:com_393);
 ~cursors_login;

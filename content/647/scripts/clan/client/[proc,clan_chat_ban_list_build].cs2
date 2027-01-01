@@ -28,7 +28,7 @@ if (activeclansettings_find_affined = true) {
         cc_settextshadow(true);
         cc_setopbase("<col=ffffff><$string0>");
         cc_setop(1, "Remove ban");
-        cc_setonop("script4580");
+        cc_setonop("clientscript_4580");
         cc_settextalign(^settextalign_left, ^settextalign_top, 0);
         if (calc($int0 % 2) ! 0) {
             cc_create($component6, ^iftype_rectangle, if_getnextsubid($component6));

@@ -9,7 +9,7 @@ if_openmain(quest_intro);
 if_settext(quest_intro:quest_field, "O Little Town of Daemonheim");
 if_settext(quest_intro:start_point_field, "Speak to Thorvar Crittersmash. You can find him by taking a Christmas cupboard portal.");
 if_settext(quest_intro:req_field, $none);
-runclientscript("script2827($none)");
+runclientscript("clientscript_2827($none)");
 if_settext(quest_intro:combat_field, $none);
 if_addresumebutton(quest_intro:startyes_layer);
 if_addresumebutton(quest_intro:startno_layer);
@@ -34,13 +34,13 @@ while (true) {
             if_sethide(quest_intro:items_hide_show_layer, true);
             if_sethide(quest_intro:items_text_details_layer, false);
             if_settext(quest_intro:items_field, $text);
-            runclientscript("script2828($text)");
+            runclientscript("clientscript_2828($text)");
         case quest_intro:hidden_button_txt :
             $text = $rewards;
             if_sethide(quest_intro:hide_show_layer, true);
             if_sethide(quest_intro:text_details_layer, false);
             if_settext(quest_intro:rewards_field, $text);
-            runclientscript("script4074($text)");
+            runclientscript("clientscript_4074($text)");
         case quest_intro:objective_set, quest_intro:objective_text :
             if (%varplayerbit_6924 = 0) {
                 %varplayerbit_6924 = 1;

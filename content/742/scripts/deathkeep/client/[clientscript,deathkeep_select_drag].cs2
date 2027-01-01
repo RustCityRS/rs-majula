@@ -14,12 +14,12 @@ if ($component0 = deathkeep_select:protected) {
         return;
     }
     if ($component2 = deathkeep_select:available) {
-        ~script1535($int1, 0);
+        ~clientscript_1535($int1, 0);
         ~deathkeep_select_update($int4);
     }
     return;
 }
 if ($component0 = deathkeep_select:available & $component2 = deathkeep_select:protected) {
-    ~script1535($int3, $int1);
+    ~clientscript_1535($int3, $int1);
     ~deathkeep_select_update($int4);
 }

@@ -2,8 +2,8 @@
 [proc,mob_byprod_page](component $component0)
 if (%mob_client_byprod_page = 1) {
     if_settext($component0, "Next page");
-    if_setonop(interface_860:next_prev, "script2641");
+    if_setonop(interface_860:next_prev, "clientscript_2641");
 } else if (%mob_client_byprod_page = 2) {
     if_settext($component0, "Previous page");
-    if_setonop(interface_860:next_prev, "script2640");
+    if_setonop(interface_860:next_prev, "clientscript_2640");
 }

@@ -14,18 +14,18 @@ if (activeclanchannel_find_affined = true) {
     if_sethide(lobbyscreen_pane_clanchat:info_layer, true);
     ~lobbyscreen_pane_clanchat_build(lobbyscreen_pane_clanchat:clan_name, lobbyscreen_pane_clanchat:clan_namechange, lobbyscreen_pane_clanchat:clan_status, lobbyscreen_pane_clanchat:clan_bg, lobbyscreen_pane_clanchat:clan_main, lobbyscreen_pane_clanchat:clan_build_layer_scroll);
     if (if_gethide(lobbyscreen:clanchat_panel) = false) {
-        ~script3161(1);
+        ~clientscript_3161(1);
     } else {
-        ~script3161(0);
+        ~clientscript_3161(0);
     }
 } else {
     if_sethide(lobbyscreen_pane_clanchat:info_layer, false);
-    ~script3161(0);
+    ~clientscript_3161(0);
 }
 %varclient_1797 = ^string_empty;
-~script3024(lobbyscreen_pane_clanchat:chat_bg);
-~script3027(lobbyscreen_pane_clanchat:clan_title);
+~clientscript_3024(lobbyscreen_pane_clanchat:chat_bg);
+~clientscript_3027(lobbyscreen_pane_clanchat:clan_title);
 %lobby_caret_clan = string_length(%varclient_1797);
-if_setonclick(lobbyscreen_pane_clanchat:chat_input_text, "script1335(event_mousex, lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret)");
-~script1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_1797);
+if_setonclick(lobbyscreen_pane_clanchat:chat_input_text, "clientscript_1335(event_mousex, lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret)");
+~clientscript_1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_1797);
 if_sethide(lobbyscreen_pane_clanchat:input_caret, true);

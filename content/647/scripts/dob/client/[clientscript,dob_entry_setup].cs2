@@ -10,7 +10,7 @@ while ($int0 < 31) {
     cc_settext(tostring(calc($int0 + 1)));
     cc_setcolour(^white);
     cc_setop(1, "Select");
-    cc_setonop("script2316($int0)");
+    cc_setonop("clientscript_2316($int0)");
     cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, ^green)");
     cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
     $int0 = calc($int0 + 1);
@@ -27,7 +27,7 @@ while ($int0 < 12) {
     cc_settext(enum(int, string, enum_950, $int0));
     cc_setcolour(^white);
     cc_setop(1, "Select");
-    cc_setonop("script2334($int0)");
+    cc_setonop("clientscript_2334($int0)");
     cc_setonmouseover("cc_text_colour_swapper(event_com, event_comsubid, ^green)");
     cc_setonmouseleave("cc_text_colour_swapper(event_com, event_comsubid, ^white)");
     $int0 = calc($int0 + 1);

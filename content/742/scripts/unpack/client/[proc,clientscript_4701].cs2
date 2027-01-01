@@ -8,7 +8,7 @@ if ($int0 = 1) {
         ~lobbyscreen_input_full("Leave queue", "Are you sure you wish to leave the queue, you will lose your position if you do.", 0, 12, ^string_empty, ^string_empty, 1);
         return;
     }
-    ~script3141($int2, $string0);
+    ~clientscript_3141($int2, $string0);
     if ($int1 > -1 & cc_find(lobbyscreen_pane_worldselect:ws_bg, $int1) = true) {
         if_sethide(lobbyscreen_pane_worldselect:ws_selected_bg, false);
         if_setposition(lobbyscreen_pane_worldselect:ws_selected_bg, 0, cc_gety, ^setpos_abs_left, ^setpos_abs_top);

@@ -4,7 +4,7 @@ if (%loginscreen_focus = 23) {
     return;
 }
 if (%loginscreen_focus = 24 & $key0 = ^key_escape) {
-    ~script723(0);
+    ~clientscript_723(0);
     return;
 }
 if (%loginscreen_focus = 0) {
@@ -85,7 +85,7 @@ switch_int (%loginscreen_focus) {
         ~clientscript_2221($key0, $char1);
         return;
     case 22 :
-        ~script2222($key0, $char1);
+        ~clientscript_2222($key0, $char1);
         return;
     case 3, 4, 5, 8 :
         ~clientscript_2218($key0, $char1);
@@ -97,6 +97,6 @@ switch_int (%loginscreen_focus) {
         ~clientscript_2219($key0, $char1);
         return;
     case 12, 13, 19, 20 :
-        ~script2220($key0, $char1);
+        ~clientscript_2220($key0, $char1);
         return;
 }

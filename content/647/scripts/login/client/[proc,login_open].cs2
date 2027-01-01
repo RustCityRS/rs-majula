@@ -5,7 +5,7 @@ if ($int1 = -3 | $int1 = 21 | $int1 = 1) {
     return;
 }
 if_settext(login:username, %varclient_1551);
-if_settext(login:password, ~script2949(%loginscreen_password));
+if_settext(login:password, ~clientscript_2949(%loginscreen_password));
 if (string_length(%varclient_1551) > 0) {
     %loginscreen_focus = 4;
 } else {
@@ -13,10 +13,10 @@ if (string_length(%varclient_1551) > 0) {
 }
 if (%loginscreen_focus = 3) {
     %login_caret = string_length(%varclient_1551);
-    ~script3237(login:username_layer, login:username, login:username_caret, %varclient_1551, 3);
+    ~clientscript_3237(login:username_layer, login:username, login:username_caret, %varclient_1551, 3);
 } else {
-    %login_caret = string_length(~script2949(%loginscreen_password));
-    ~script3237(login:password_layer, login:password, login:password_caret, ~script2949(%loginscreen_password), 4);
+    %login_caret = string_length(~clientscript_2949(%loginscreen_password));
+    ~clientscript_3237(login:password_layer, login:password, login:password_caret, ~clientscript_2949(%loginscreen_password), 4);
 }
 if_sethide(loginscreen:login, false);
 if_sethide(login:main, false);

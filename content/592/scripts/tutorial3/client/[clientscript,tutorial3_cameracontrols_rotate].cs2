@@ -26,6 +26,6 @@ switch_int ($int0) {
 }
 if_setgraphic($component9, "km_camerakeys,5");
 def_graphic $graphic13 = "km_camerakeys,0";
-if_setontimer($component9, "script1723(event_com, event_comsubid, $graphic13, calc(clientclock + 10))");
+if_setontimer($component9, "clientscript_1723(event_com, event_comsubid, $graphic13, calc(clientclock + 10))");
 if_setgraphic($component10, $graphic12);
-if_setontimer($component10, "script1723(event_com, event_comsubid, $graphic11, calc(clientclock + 10))");
+if_setontimer($component10, "clientscript_1723(event_com, event_comsubid, $graphic11, calc(clientclock + 10))");

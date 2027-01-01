@@ -6,7 +6,7 @@ if ($int0 ! 1) {
 sound_synth(synth_9830, 1, 0);
 %character_creation_colour_offset = calc((%character_creation_colour_offset + 1) % 8);
 def_colourindex $colourindex1 = 0;
-def_struct $struct2 = ~script361(%playerdesign3_torso, 3);
+def_struct $struct2 = ~clientscript_361(%playerdesign3_torso, 3);
 if ($struct2 = null) {
     $struct2 = struct_1076;
 }

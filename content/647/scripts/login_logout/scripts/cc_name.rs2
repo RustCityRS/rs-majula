@@ -2,7 +2,7 @@
 // Qh_-AMJpVd0 2011-05-10 @2:39 show "Please enter your desired character name", the name field
 // and Continue), and the character is created once the name is accepted (cc_name_loop).
 [queue,cc_open_name]
-runclientscript("script3943()")
+runclientscript("clientscript_3943()")
 if_sethide(playerdesign4:com_155, false)
 if_sethide(playerdesign4:com_156, true)
 @cc_name_loop;
@@ -42,10 +42,10 @@ if (~create_check_username($name) = false) {
     if_sethide(playerdesign4:com_156, false)
     if_sethide(playerdesign4:previous_suggestions, true)
     ~cc_send_suggestions();
-    runclientscript("script3943()")
+    runclientscript("clientscript_3943()")
     %varclient_1849 = ""
     %login_caret = string_length("")
-    runclientscript("script3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, \"\", 16)")
+    runclientscript("clientscript_3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, \"\", 16)")
     @cc_name_loop;
 }
 p_setdisplayname($name);
@@ -60,17 +60,17 @@ if ($result = 1) {
     if_sethide(playerdesign4:com_156, false)
     if_sethide(playerdesign4:previous_suggestions, true)
     ~cc_send_suggestions();
-    runclientscript("script3943()")
+    runclientscript("clientscript_3943()")
     %varclient_1849 = $formatted
     %login_caret = string_length($formatted)
-    runclientscript("script3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, $formatted, 16)")
+    runclientscript("clientscript_3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, $formatted, 16)")
     @cc_name_loop;
 }
 
 //Continue button
 [if_button,playerdesign4:continue]
 if (p_finduid(uid) = true) {
-    runclientscript("script3945(0, 1, 1)");
+    runclientscript("clientscript_3945(0, 1, 1)");
 }
 
 // More suggestions button
@@ -93,17 +93,17 @@ if_sethide(playerdesign4:previous_suggestions, false)
 
 [if_button,playerdesign4:suggestion_1]
 if (p_finduid(uid) = true) {
-    runclientscript("script3945(1, 1, 0)")
+    runclientscript("clientscript_3945(1, 1, 0)")
 }
 
 [if_button,playerdesign4:suggestion_2]
 if (p_finduid(uid) = true) {
-    runclientscript("script3945(2, 1, 0)")
+    runclientscript("clientscript_3945(2, 1, 0)")
 }
 
 [if_button,playerdesign4:suggestion_3]
 if (p_finduid(uid) = true) {
-    runclientscript("script3945(3, 1, 0)")
+    runclientscript("clientscript_3945(3, 1, 0)")
 }
 
 
@@ -123,7 +123,7 @@ if_settext(playerdesign4:suggestion_1, $s0)
 if_settext(playerdesign4:suggestion_2, $s1)
 if_settext(playerdesign4:suggestion_3, $s2)
 // set button ops immediately via script params (not delayed)
-runclientscript("script3946(1, $s0, $s1, $s2, ^string_empty, ^string_empty, ^string_empty)")
+runclientscript("clientscript_3946(1, $s0, $s1, $s2, ^string_empty, ^string_empty, ^string_empty)")
 
 [queue,character_created]
 allowdesign(^false)

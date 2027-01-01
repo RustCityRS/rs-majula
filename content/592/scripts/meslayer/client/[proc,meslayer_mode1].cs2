@@ -21,7 +21,7 @@ if (%meslayermode <= 1) {
     if_setcolour(chattop:mes_text2, 0x000080);
     if_setonmouserepeat(chattop:mes_text2, "text_colour_swapper(event_com, ^white)");
     if_setonmouseleave(chattop:mes_text2, "text_colour_swapper(event_com, 0x000080)");
-    ~script1188;
+    ~clientscript_1188;
     if_sethide(chattop:caret, true);
     if_setontimer(chattop:mes_text2, null);
     if_setonclick(chattop:mes_text2, null);

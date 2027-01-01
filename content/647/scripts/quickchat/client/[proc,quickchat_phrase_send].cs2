@@ -31,7 +31,7 @@ if (%quickchat_mode = 0 | %quickchat_mode = 4) {
     $int4 = ~quickchat_friend_status(%varclient_1546);
     if ($int4 = 1) {
         activechatphrase_sendprivate(removetags(%varclient_1546));
-        ~script1089;
+        ~clientscript_1089;
     } else if ($int4 = -1) {
         mes("Sorry, this user is not on your Friends List.");
     } else {
@@ -39,10 +39,10 @@ if (%quickchat_mode = 0 | %quickchat_mode = 4) {
     }
 } else if (%quickchat_mode = 5) {
     activechatphrase_sendprivate(removetags(%varclient_1546));
-    ~script1089;
+    ~clientscript_1089;
 } else if (%quickchat_mode = 3 | %quickchat_mode = 7) {
     activechatphrase_sendprivate(removetags(%varclient_1546));
-    ~script1089;
+    ~clientscript_1089;
 } else if (%quickchat_mode = 2 | %quickchat_mode = 6) {
     activechatphrase_sendclan;
 } else if (%quickchat_mode = 8 | %quickchat_mode = 9) {

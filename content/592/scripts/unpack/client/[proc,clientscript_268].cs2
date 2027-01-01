@@ -1,6 +1,6 @@
 // 268
 [proc,clientscript_268](component $component0, component $component1, component $component2, component $component3, component $component4, int $key5, int $int6, int $int7, enum $enum8)
-def_int $int9 = ~script270($int7);
+def_int $int9 = ~clientscript_270($int7);
 def_int $int10 = calc(enum_getoutputcount($enum8) - 1);
 def_string $string0 = enum(int, string, $enum8, 0);
 def_int $int11 = 0;
@@ -31,4 +31,4 @@ if (if_gethide($component2) = true) {
         ~scrollbar_vertical_doscroll($component3, $component2, calc($int11 - 60), true);
     }
 }
-~script271($int7, $int9);
+~clientscript_271($int7, $int9);

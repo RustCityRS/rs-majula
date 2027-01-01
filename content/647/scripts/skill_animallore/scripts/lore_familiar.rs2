@@ -222,7 +222,7 @@ if_setevents(topstat_lore:spell_icon, 0, 0, ^no_op, $target, 0, false, false);
 // lore_switchside_op(95, ...) sets the client's selected side).
 if_settabactive(95);
 // inv 530 goes to the client with the panel, which keeps it up to date while a familiar is out:
-// Items Kept on Death reads it (cache 786, [proc,script4592]). The panel's backdrop takes no
+// Items Kept on Death reads it (cache 786, [proc,clientscript_4592]). The panel's backdrop takes no
 // clicks.
 inv_transmit(lore_bob, lore_stats_side:com_0);
 

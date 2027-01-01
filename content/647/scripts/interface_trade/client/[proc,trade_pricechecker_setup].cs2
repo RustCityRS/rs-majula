@@ -35,7 +35,7 @@ if (inv_freespace(tradeoffer) < inv_size(tradeoffer)) {
             .cc_settextfont(p11_full);
             .cc_setcolour(^white);
             .cc_settextshadow(true);
-            $int7 = ~script2185($int4);
+            $int7 = ~clientscript_2185($int4);
             if ($int6 > 1) {
                 .cc_settext("<tostring_localised($int6, true)> x <tostring_localised($int7, true)><br>= <tostring_localised(calc($int6 * $int7), true)>");
             } else {

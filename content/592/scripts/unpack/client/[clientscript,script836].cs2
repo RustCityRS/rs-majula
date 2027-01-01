@@ -1,8 +1,0 @@
-// 836
-[clientscript,script836]
-def_int $int0 = getwindowmode;
-def_int $int1 = -1;
-if ($int0 ! 3) {
-    $int1 = detailget_toolkit;
-    ~graphics_options_rebuild($int1, $int0, ~graphics_options_reviewoptions($int1), 1);
-}

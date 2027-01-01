@@ -49,9 +49,9 @@ if (%rand_dungeon_size_trans = 2) {
     $int37 = 1583;
 }
 def_int $int38 = scale(%rand_party_bonus_exploration, 10000, 1267);
-$int3, $int4, $int5 = ~script3273;
+$int3, $int4, $int5 = ~clientscript_3273;
 def_int $int39 = $int5;
-def_int $int40 = ~script3274;
+def_int $int40 = ~clientscript_3274;
 def_int $int41 = calc(10000 - min(%rand_deaths, 6) * 1000);
 if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
     if (%rand_display_stage < 350) {
@@ -217,7 +217,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if (%rand_display_stage = calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21)) {
             sound_synth(synth_8802, 1, 0);
         }
-        $int3, $int4, $int5 = ~script3273;
+        $int3, $int4, $int5 = ~clientscript_3273;
         if ($int3 < 3) {
             if_sethide(rand_dungeon_rewards_v2:large_dungeon_lock, false);
         }
@@ -315,7 +315,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24) + 1), $int25, 100);
         if_settrans(rand_dungeon_rewards_v2:difficulty_to_percentage_arrow, calc(255 - $int8 * 255 / 100));
         if_settrans(rand_dungeon_rewards_v2:difficulty_to_percentage_arrow_1, calc(255 - $int8 * 255 / 100));
-        $int3, $int4, $int5 = ~script3273;
+        $int3, $int4, $int5 = ~clientscript_3273;
         if_settext(rand_dungeon_rewards_v2:difficulty_setting, "<tostring($int3)> : <tostring($int4)>");
         if (%rand_display_stage = calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24)) {
             sound_synth(synth_8806, 1, 0);
@@ -400,7 +400,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if_sethide(rand_dungeon_rewards_v2:com_77, false);
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30) + 1), $int31, 100);
         $int0 = scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40);
-        $int1 = scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275);
+        $int1 = scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275);
         if ($int1 >= $int0) {
             if_settext(rand_dungeon_rewards_v2:com_77, "+<tostring(calc((scale($int8, 100, calc($int1 - $int0)) + 50) / 100))>%");
         } else {
@@ -418,7 +418,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if_sethide(rand_dungeon_rewards_v2:deaths_mod, false);
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32) + 1), $int33, 100);
         if (%rand_deaths ! 0) {
-            $int6, $int7 = ~script3266(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32)));
+            $int6, $int7 = ~clientscript_3266(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32)));
             if ($int6 = 1) {
                 sound_synth(synth_9240, 1, 0);
                 switch_int ($int7) {
@@ -592,8 +592,8 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
             if_settext(rand_dungeon_rewards_v2:deaths_mod, "n/a");
             %rand_display_stage = calc(%rand_display_stage + 2);
         }
-        $int0 = scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275);
-        $int1 = scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275), 10000, $int41);
+        $int0 = scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275);
+        $int1 = scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275), 10000, $int41);
         if ($int8 = 0) {
             %rand_audio_varc = $int0;
         }
@@ -628,8 +628,8 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         } else {
             %rand_display_stage = calc(%rand_display_stage + 2);
         }
-        $int0 = scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275), 10000, $int41);
-        $int1 = scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans));
+        $int0 = scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275), 10000, $int41);
+        $int1 = scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans));
         if_settext(rand_dungeon_rewards_v2:com_96, "<tostring(calc(($int0 + scale($int8, 100, calc($int1 - $int0)) + 50) / 100))>%");
         if_setsize(rand_dungeon_rewards_v2:com_112, scale(8192, 100, calc(($int0 + scale($int8, 100, calc($int1 - $int0)) + 50) / 100)), 16384, ^setsize_rel, ^setsize_rel);
     } else if (%rand_display_stage < calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32 + $int33 + $int34 + $int35)) {
@@ -640,7 +640,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if_settext(rand_dungeon_rewards_v2:xp_value, tostring(%rand_totalfloor_varc));
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32 + $int33 + $int34) + 1), $int35, 100);
         $int0 = %rand_totalfloor_varc;
-        $int1 = scale(scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans)), 10000, %rand_totalfloor_varc);
+        $int1 = scale(scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans)), 10000, %rand_totalfloor_varc);
         if ($int8 = 0) {
             %rand_audio_varc = $int0;
         }
@@ -656,7 +656,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
     } else if (%rand_display_stage < calc($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32 + $int33 + $int34 + $int35 + $int36)) {
         $int8 = scale(calc(%rand_display_stage - ($int9 + $int10 + $int11 + $int12 + $int13 + $int14 + $int15 + $int16 + $int17 + $int18 + $int19 + $int20 + $int21 + $int22 + $int23 + $int24 + $int25 + $int26 + $int27 + $int28 + $int29 + $int30 + $int31 + $int32 + $int33 + $int34 + $int35) + 1), $int36, 100);
         $int0 = %rand_totalfloor_varc;
-        $int1 = scale(scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~script3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans)), 10000, %rand_totalfloor_varc);
+        $int1 = scale(scale(scale(scale(scale(calc(10000 + $int37 + $int38 + $int39 + %rand_pointsmod_varc), 10000, $int40), 10000, ~clientscript_3275), 10000, $int41), 10000, calc(10000 - %rand_nurf_amount_trans)), 10000, %rand_totalfloor_varc);
         if ($int8 = 0) {
             %rand_audio_varc = $int0;
         }

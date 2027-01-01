@@ -3,7 +3,7 @@
 def_graphic $graphic1 = graphic_8702;
 def_graphic $graphic2 = graphic_8700;
 if ($int0 = 1) {
-    ~script3209;
+    ~clientscript_3209;
     if_setonclick(account_create:com_51, null);
     if_setonmouseover(account_create:com_51, null);
     if_settext(account_create:continue_text, "Please wait...");
@@ -16,5 +16,5 @@ if ($int0 = 1) {
     if_settext(account_create:continue_text, "Continue");
     if_settext(account_create:continue_text_shadow, "Continue");
     if_setonclick(account_create:continue, "create_go");
-    if_setonmouseover(account_create:continue, "script3937(account_create:continue_left, $graphic1, account_create:com_53, $graphic2, account_create:com_54, $graphic2, account_create:continue_right, $graphic1)");
+    if_setonmouseover(account_create:continue, "clientscript_3937(account_create:continue_left, $graphic1, account_create:com_53, $graphic2, account_create:com_54, $graphic2, account_create:continue_right, $graphic1)");
 }

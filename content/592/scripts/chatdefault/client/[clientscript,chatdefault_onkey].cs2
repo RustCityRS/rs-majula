@@ -112,8 +112,8 @@ switch_int ($key0) {
         if (keyheld_shift = false) {
             return;
         }
-        %chat_caret = ~script1553($key0, %chat_caret, %varclient_1089);
+        %chat_caret = ~clientscript_1553($key0, %chat_caret, %varclient_1089);
     case default :
-        %varclient_1089, %chat_caret = ~script802(%chat_caret, %varclient_1089, 0, $key0, $char1);
+        %varclient_1089, %chat_caret = ~clientscript_802(%chat_caret, %varclient_1089, 0, $key0, $char1);
 }
 ~chatdefault_init_inputline(0);

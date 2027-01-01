@@ -4,7 +4,7 @@ if (%machinima_livecamera_plannedmove_savedstates = 8) {
     return;
 }
 if (%machinima_livecamera_targetmode = 0) {
-    ~machinima_store_state(calc(%machinima_livecamera_plannedmove_savedstates + 1), %machinima_livecamera_position, %machinima_livecamera_height, ~script2865(%machinima_livecamera_position, %machinima_livecamera_lookatposition), %machinima_livecamera_lookatheight);
+    ~machinima_store_state(calc(%machinima_livecamera_plannedmove_savedstates + 1), %machinima_livecamera_position, %machinima_livecamera_height, ~clientscript_2865(%machinima_livecamera_position, %machinima_livecamera_lookatposition), %machinima_livecamera_lookatheight);
 } else if (%machinima_livecamera_targetmode = 1) {
     ~machinima_store_state(calc(%machinima_livecamera_plannedmove_savedstates + 1), %machinima_livecamera_position, %machinima_livecamera_height, %machinima_livecamera_lookatpositioncoord, 50);
 } else {

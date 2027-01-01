@@ -5,7 +5,7 @@ if ($int0 <= calc(spline_length(0) - 2)) {
 } else {
     if_setoncamfinished($component1, null);
     cam_inc_x;
-    ~script675;
+    ~clientscript_675;
     return;
 }
 if_setoncamfinished($component1, "clientscript_269(min(calc(spline_length(0) - 1), calc(1 + $int0)), $component1)");

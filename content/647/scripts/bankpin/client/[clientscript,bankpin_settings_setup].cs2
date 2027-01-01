@@ -9,27 +9,27 @@ if (testbit(%playerdesign2_client_skincol, 31) = ^true) {
 } else {
     if_sethide(bankpin_settings:settings, false);
     if_sethide(bankpin_settings:warnings, true);
-    ~script1088(bankpin_settings:statusbox, 0);
-    ~script1298(bankpin_settings:buttonbox, 0, 0, 0);
-    ~script1088(bankpin_settings:messagebox, 19);
+    ~clientscript_1088(bankpin_settings:statusbox, 0);
+    ~clientscript_1298(bankpin_settings:buttonbox, 0, 0, 0);
+    ~clientscript_1088(bankpin_settings:messagebox, 19);
     $int0 = calc(if_getheight(bankpin_settings:buttonbox) - 14);
     switch_int (calc(%playerdesign2_client_skincol & 3)) {
         case 0 :
             if_settext(bankpin_settings:statusoutput, "No PIN set");
             $int0 = calc($int0 / 2);
-            ~script4147(bankpin_settings:button1, $int0, calc((0 - $int0) / 2), "Set a PIN");
-            ~script4147(bankpin_settings:button2, $int0, calc($int0 / 2), "Change recovery delay");
+            ~clientscript_4147(bankpin_settings:button1, $int0, calc((0 - $int0) / 2), "Set a PIN");
+            ~clientscript_4147(bankpin_settings:button2, $int0, calc($int0 / 2), "Change recovery delay");
             if_sethide(bankpin_settings:button3, true);
         case default :
             if_settext(bankpin_settings:statusoutput, "You have a PIN");
             $int0 = calc($int0 / 3);
-            ~script4147(bankpin_settings:button1, $int0, calc(0 - $int0), "Change your PIN");
-            ~script4147(bankpin_settings:button2, $int0, 0, "Delete your PIN");
-            ~script4147(bankpin_settings:button3, $int0, $int0, "Change recovery delay");
+            ~clientscript_4147(bankpin_settings:button1, $int0, calc(0 - $int0), "Change your PIN");
+            ~clientscript_4147(bankpin_settings:button2, $int0, 0, "Delete your PIN");
+            ~clientscript_4147(bankpin_settings:button3, $int0, $int0, "Change recovery delay");
         case 3 :
             if_settext(bankpin_settings:statusoutput, "PIN coming soon");
             $int0 = min($int0, 50);
-            ~script4147(bankpin_settings:button1, $int0, 0, "Cancel the PIN");
+            ~clientscript_4147(bankpin_settings:button1, $int0, 0, "Cancel the PIN");
             if_sethide(bankpin_settings:button2, true);
             if_sethide(bankpin_settings:button3, true);
     }

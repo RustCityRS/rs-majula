@@ -48,7 +48,7 @@ textshadow=yes
 colour=0xff9900
 transmitop=1
 op1=View
-onop=script2614
+onop=clientscript_2614
 
 // 853:3
 [w]
@@ -65,7 +65,7 @@ textshadow=yes
 colour=0xff9900
 transmitop=1
 op1=View
-onop=script2615
+onop=clientscript_2615
 
 // 853:4
 [e]
@@ -82,7 +82,7 @@ textshadow=yes
 colour=0xff9900
 transmitop=1
 op1=View
-onop=script2616
+onop=clientscript_2616
 
 // 853:5
 [n]
@@ -100,7 +100,7 @@ textshadow=yes
 colour=0xff9900
 transmitop=1
 op1=View
-onop=script2613
+onop=clientscript_2613
 
 // 853:6
 [goto_text]
@@ -155,7 +155,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera forward (Up arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera forward (Up arrow).", 50, 150)
 
 // 853:11
 [layer_3]
@@ -168,7 +168,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera right (Right arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera right (Right arrow).", 50, 150)
 
 // 853:12
 [layer_4]
@@ -181,7 +181,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera left (Left arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera left (Left arrow).", 50, 150)
 
 // 853:13
 [layer_5]
@@ -194,7 +194,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera backwards (Down arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to move your camera backwards (Down arrow).", 50, 150)
 
 // 853:14
 [layer_6]
@@ -207,7 +207,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to zoom your camera in (SHIFT+ up arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to zoom your camera in (SHIFT+ up arrow).", 50, 150)
 
 // 853:15
 [layer_7]
@@ -220,7 +220,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to zoom your camera out (SHIFT+ down arrow).", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to zoom your camera out (SHIFT+ down arrow).", 50, 150)
 
 // 853:16
 [goto_button]
@@ -233,7 +233,7 @@ layer=content_layer
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button_deltooltip(mob_side_camera:tooltip, event_com)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to go to your currently selected squad.", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Click here to go to your currently selected squad.", 50, 150)
 
 // 853:17
 [reset]
@@ -317,7 +317,7 @@ width=64
 height=64
 layer=content_layer
 onmouseleave=deltooltip(mob_side_camera:tooltip)
-onmouserepeat=script1160(event_com, event_comsubid, mob_side_camera:tooltip, "Shows your camera position relative to the whole island.", 50, 150)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, mob_side_camera:tooltip, "Shows your camera position relative to the whole island.", 50, 150)
 
 // 853:23
 [tooltip_bound]

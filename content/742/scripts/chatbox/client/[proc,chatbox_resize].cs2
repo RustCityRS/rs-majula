@@ -7,7 +7,7 @@ def_component $component5 = toplevel_fullscreen:chattop;
 def_int $int6 = if_getheight($component2);
 def_int $int7 = if_gety($component3);
 def_int $int8 = if_getheight($component4);
-if (~script1653 = true) {
+if (~clientscript_1653 = true) {
     $int0 = calc($int6 - 172);
     if_sethide($component4, true);
 } else if (%chat_view ! -1) {

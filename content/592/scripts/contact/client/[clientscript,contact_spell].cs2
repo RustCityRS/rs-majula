@@ -26,7 +26,7 @@ if_setscrollsize(quest_lunar_contact_npc_spell_v2:scroll_layer, calc($int2 * $in
 while ($int0 < enum_getoutputcount(enum_869)) {
     cc_create(quest_lunar_contact_npc_spell_v2:model_layer, ^iftype_model, $int0);
     cc_setsize($int1, $int5, ^setsize_abs, ^setsize_abs);
-    $model9, $string0, $int11, $int10, $seq12 = ~script2791($int0);
+    $model9, $string0, $int11, $int10, $seq12 = ~clientscript_2791($int0);
     cc_setmodel($model9);
     cc_setmodelangle(1, 20, 5, 1950, 0, $int10);
     cc_setposition(calc($int3 * $int1), calc($int4 * $int5), ^setpos_abs_left, ^setpos_abs_top);

@@ -32,8 +32,8 @@ y=279
 width=42
 height=44
 layer=content_layer
-onmouseover=script3629(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, ^white)
-onmouseleave=script3630(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, 0xfad782)
+onmouseover=clientscript_3629(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, ^white)
+onmouseleave=clientscript_3630(trail_puzzle:puzzle_complete_layer1, trail_puzzle:puzzle_hint_text, 0xfad782)
 
 // 363:3
 [puzzletop]
@@ -67,7 +67,7 @@ width=275
 height=275
 layer=content_layer
 hide=yes
-oninvtransmit=script3501(event_com){trail_puzzlehintinv}
+oninvtransmit=clientscript_3501(event_com){trail_puzzlehintinv}
 
 // 363:6
 [puzzleback_1]

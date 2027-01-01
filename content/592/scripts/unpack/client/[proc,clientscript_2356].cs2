@@ -9,7 +9,7 @@ if (gender ! 1) {
     if_setgraphic(player_kit_hair:beard_tab, "player_kit_fancy,3");
     %varclient_776 = 1;
     %player_kit_scroll_length = 700;
-    ~script2358(player_kit_hair:com_6);
-    ~script2364(player_kit_hair:com_13, player_kit_hair:com_6);
-    ~player_kit_select(player_kit_hair:com_6, %varclient_775, ~script2362);
+    ~clientscript_2358(player_kit_hair:com_6);
+    ~clientscript_2364(player_kit_hair:com_13, player_kit_hair:com_6);
+    ~player_kit_select(player_kit_hair:com_6, %varclient_775, ~clientscript_2362);
 }

@@ -13,7 +13,7 @@ if (playermodlevel = 5 | playermodlevel = 6) {
 %snapshot_open = true;
 if (map_lang ! 1) {
     ~snapshot_enter_name_mode;
-    ~script246;
+    ~clientscript_246;
     return;
 }
 if_setonvarcstrtransmit(snapshot_main_v2:control_layer, "snapshot_name_update{varclient_1112}");

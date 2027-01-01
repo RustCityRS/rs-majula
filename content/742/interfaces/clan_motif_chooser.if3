@@ -29,7 +29,7 @@ layer=clan_motif_colour1
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(clan_motif_chooser:com_248)
-onvartransmit=script4401(event_com){clan_custom_motif_colour1_varp}
+onvartransmit=clientscript_4401(event_com){clan_custom_motif_colour1_varp}
 onmouserepeat=aif_tooltip(clan_motif_chooser:com_248, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1105:3
@@ -95,7 +95,7 @@ layer=clan_motif_colour2
 colour=0xffffff
 fill=yes
 onmouseleave=deltooltip(clan_motif_chooser:com_248)
-onvartransmit=script4402(event_com){clan_custom_motif_colour2_varp}
+onvartransmit=clientscript_4402(event_com){clan_custom_motif_colour2_varp}
 onmouserepeat=aif_tooltip(clan_motif_chooser:com_248, event_com, -1, "Click here to edit this colour", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 2, event_mousex, event_mousey)
 
 // 1105:9
@@ -177,7 +177,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4402(event_com){clan_custom_motif_colour2_varp}
+onvartransmit=clientscript_4402(event_com){clan_custom_motif_colour2_varp}
 
 // 1105:16
 [picker_border_top1]
@@ -467,7 +467,7 @@ ymode=abs_centre
 layer=com_37
 onmouseover=clan_colour_popout_mouseover(clan_motif_chooser:com_21, "aif_browngrad_topbot,1", clan_motif_chooser:com_22, "aif_browngrad_fill,1", clan_motif_chooser:com_23, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(clan_motif_chooser:com_21, "aif_browngrad_topbot,0", clan_motif_chooser:com_22, "aif_browngrad_fill,0", clan_motif_chooser:com_23, "aif_browngrad_topbot,0")
-onclick=script4543(event_com, clan_motif_chooser:com_42, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=clientscript_4543(event_com, clan_motif_chooser:com_42, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 1105:42
 [com_42]
@@ -2124,7 +2124,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4401(event_com){clan_custom_motif_colour1_varp}
+onvartransmit=clientscript_4401(event_com){clan_custom_motif_colour1_varp}
 
 // 1105:197
 [picker_border_top2]
@@ -2203,7 +2203,7 @@ ymode=abs_centre
 layer=com_82
 onmouseover=clan_colour_popout_mouseover(clan_motif_chooser:com_206, "aif_browngrad_topbot,1", clan_motif_chooser:com_207, "aif_browngrad_fill,1", clan_motif_chooser:com_208, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(clan_motif_chooser:com_206, "aif_browngrad_topbot,0", clan_motif_chooser:com_207, "aif_browngrad_fill,0", clan_motif_chooser:com_208, "aif_browngrad_topbot,0")
-onclick=script4543(event_com, clan_motif_chooser:com_209, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=clientscript_4543(event_com, clan_motif_chooser:com_209, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 1105:203
 [com_206]
@@ -2288,7 +2288,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4401(event_com){clan_custom_motif_colour1_varp}
+onvartransmit=clientscript_4401(event_com){clan_custom_motif_colour1_varp}
 
 // 1105:211
 [picker_border_top3]
@@ -2315,7 +2315,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4402(event_com){clan_custom_motif_colour2_varp}
+onvartransmit=clientscript_4402(event_com){clan_custom_motif_colour2_varp}
 
 // 1105:213
 [picker_border_middle3]
@@ -2367,7 +2367,7 @@ ymode=abs_centre
 layer=com_94
 onmouseover=clan_colour_popout_mouseover(clan_motif_chooser:com_220, "aif_browngrad_topbot,1", clan_motif_chooser:com_221, "aif_browngrad_fill,1", clan_motif_chooser:com_222, "aif_browngrad_topbot,1")
 onmouseleave=clan_colour_popout_mouseover(clan_motif_chooser:com_220, "aif_browngrad_topbot,0", clan_motif_chooser:com_221, "aif_browngrad_fill,0", clan_motif_chooser:com_222, "aif_browngrad_topbot,0")
-onclick=script4543(event_com, clan_motif_chooser:com_223, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=clientscript_4543(event_com, clan_motif_chooser:com_223, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 1105:217
 [com_220]
@@ -2452,7 +2452,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4401(event_com){clan_custom_motif_colour1_varp}
+onvartransmit=clientscript_4401(event_com){clan_custom_motif_colour1_varp}
 
 // 1105:225
 [picker_border_top4]
@@ -2479,7 +2479,7 @@ colour=0xffffff
 fill=yes
 transmitop=1
 op1=Apply
-onvartransmit=script4402(event_com){clan_custom_motif_colour2_varp}
+onvartransmit=clientscript_4402(event_com){clan_custom_motif_colour2_varp}
 
 // 1105:227
 [picker_border_middle4]
@@ -2531,7 +2531,7 @@ ymode=abs_centre
 layer=com_106
 onmouseleave=clan_colour_popout_mouseover(clan_motif_chooser:com_234, "aif_browngrad_topbot,1", clan_motif_chooser:com_235, "aif_browngrad_fill,1", clan_motif_chooser:com_236, "aif_browngrad_topbot,1")
 onmouserepeat=clan_colour_popout_mouseover(clan_motif_chooser:com_234, "aif_browngrad_topbot,0", clan_motif_chooser:com_235, "aif_browngrad_fill,0", clan_motif_chooser:com_236, "aif_browngrad_topbot,0")
-onclick=script4543(event_com, clan_motif_chooser:com_237, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
+onclick=clientscript_4543(event_com, clan_motif_chooser:com_237, "aif_symbol_set_1,2", "aif_symbol_set_1,3", 10, 35, 0, 1)
 
 // 1105:231
 [com_234]

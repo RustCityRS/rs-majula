@@ -1,6 +1,6 @@
 // 2236
 [proc,clientscript_2236]
-~script2217;
+~clientscript_2217;
 ~clientscript_2231(1);
 ~clientscript_2225;
 ~clientscript_2282;
@@ -22,7 +22,7 @@ if (compare(%varclient_1212, ^string_empty) = 0) {
     if_settext(loginscreen:com_136, "Password is too long, it must be no more than 20 characters.");
     %varclient_735 = 5;
     $boolean0 = false;
-} else if (~script2202(%varclient_1212) = true) {
+} else if (~clientscript_2202(%varclient_1212) = true) {
     if_setgraphic(loginscreen:com_151, login_cross);
     if_settext(loginscreen:com_136, "Passwords may only contain letters and numbers.");
     %varclient_735 = 5;
@@ -50,7 +50,7 @@ if (compare(%varclient_1213, ^string_empty) = 0) {
     if_settext(loginscreen:com_139, "Password is too long, it must be no more than 20 characters.");
     %varclient_1039 = 5;
     $boolean2 = false;
-} else if (~script2202(%varclient_1213) = true) {
+} else if (~clientscript_2202(%varclient_1213) = true) {
     if_setgraphic(loginscreen:com_145, login_cross);
     if_settext(loginscreen:com_139, "Passwords may only contain letters and numbers.");
     %varclient_1039 = 5;

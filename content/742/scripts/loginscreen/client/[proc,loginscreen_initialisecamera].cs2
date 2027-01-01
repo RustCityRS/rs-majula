@@ -28,8 +28,8 @@ if (%loginscreen_previousprofiling = 1) {
     }
 }
 if_setonclick($component3, "loginscreen_disable_camera($component0, $component1, $component2, $component3, $component4, $component5)");
-if_setonmouserepeat($component3, "script2961($component4, $component5, true)");
-if_setonmouseleave($component3, "script2961($component4, $component5, false)");
+if_setonmouserepeat($component3, "clientscript_2961($component4, $component5, true)");
+if_setonmouseleave($component3, "clientscript_2961($component4, $component5, false)");
 %loginscreen_camera_disabled = true;
 if (%loginscreen_camera_disabled = true) {
     if_setgraphic($component4, "animatedcam,0");
@@ -37,7 +37,7 @@ if (%loginscreen_camera_disabled = true) {
 }
 def_coord $coord6 = null;
 def_colour $colour7 = ^black;
-$coord6, $colour7 = ~script1239(0);
+$coord6, $colour7 = ~clientscript_1239(0);
 cam_moveto($coord6, 1000, 100, 100);
 cam_lookat($coord6, 0, 100, 100);
 if_setgraphic($component4, "animatedcam,3");

@@ -38,8 +38,8 @@ height=44
 layer=content_layer
 transmitop=10
 op10= 
-onmouseover=script3629(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, ^white)
-onmouseleave=script3630(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, 0xfad782)
+onmouseover=clientscript_3629(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, ^white)
+onmouseleave=clientscript_3630(trail_puzzleelite:puzzle_complete_layer1, trail_puzzleelite:puzzle_hint_text, 0xfad782)
 
 // 998:3
 [puzzle_hint_scroll]
@@ -105,7 +105,7 @@ width=275
 height=275
 layer=content_layer
 hide=yes
-oninvtransmit=script3501(event_com){trail_puzzlehintinv}
+oninvtransmit=clientscript_3501(event_com){trail_puzzlehintinv}
 
 // 998:8
 [puzzleback_1]

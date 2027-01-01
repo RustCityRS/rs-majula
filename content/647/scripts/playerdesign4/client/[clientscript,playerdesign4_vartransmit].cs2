@@ -5,15 +5,15 @@ if (%character_creation_female ! %playerdesign2_client_gender | %playerdesign2_c
     $boolean0 = ~int_to_bool(%character_creation_female);
     %playerdesign2_client_gender = %character_creation_female;
     %playerdesign2_client_random = %character_creation_style;
-    ~script387($boolean0);
+    ~clientscript_387($boolean0);
     %playerdesign2_client_antilag = %character_creation_sub_style;
-    ~script390($boolean0);
+    ~clientscript_390($boolean0);
 } else if (%playerdesign2_client_antilag ! %character_creation_sub_style) {
     %playerdesign2_client_antilag = %character_creation_sub_style;
-    ~script390(~int_to_bool(%playerdesign2_client_gender));
+    ~clientscript_390(~int_to_bool(%playerdesign2_client_gender));
 }
 if (%playerdesign3_slotvarc ! %character_part) {
     %playerdesign3_slotvarc = %character_part;
     ~playerdesign4_rebuildmenu;
 }
-~script2741;
+~clientscript_2741;

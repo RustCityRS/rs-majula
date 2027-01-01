@@ -38,8 +38,8 @@ type=layer
 width=95
 height=195
 layer=com_3
-onload=script2367(event_com, player_kit_hair:com_5)
-onvarctransmit=script2370(event_com){varclient_777}
+onload=clientscript_2367(event_com, player_kit_hair:com_5)
+onvarctransmit=clientscript_2370(event_com){varclient_777}
 
 // 309:5
 [com_5]
@@ -61,7 +61,7 @@ layer=bounding_box
 hide=yes
 transmitop=10
 op10= 
-onvarctransmit=script2360(event_com){varclient_775}
+onvarctransmit=clientscript_2360(event_com){varclient_775}
 
 // 309:7
 [com_7]
@@ -72,7 +72,7 @@ width=173
 height=80
 layer=bounding_box
 onload=clientscript_2357(event_com)
-onvarctransmit=script2359(event_com){player_kit_hair_client}
+onvarctransmit=clientscript_2359(event_com){player_kit_hair_client}
 
 // 309:8
 [payment_layer]
@@ -189,9 +189,9 @@ height=42
 layer=bounding_box
 graphic="player_kit_fancy,4"
 colour=0xffffffff
-onload=script2355
+onload=clientscript_2355
 onmouseleave=deltooltip(player_kit_hair:tooltip)
-onop=script2355
+onop=clientscript_2355
 onmouserepeat=addtooltip(event_com, player_kit_hair:tooltip, "Hair Selections", 25, 80)
 
 // 309:17

@@ -57,8 +57,8 @@ while ($int4 < $int5) {
         .cc_setonmouseleave("cc_text_colour_swapper(event_com, .cc_getid, 0xff981f)");
         cc_setop(1, $string0);
         .cc_setop(1, $string0);
-        cc_setonop("script2831(event_op, $idkit7, $int2)");
-        .cc_setonop("script2831(event_op, $idkit7, $int2)");
+        cc_setonop("clientscript_2831(event_op, $idkit7, $int2)");
+        .cc_setonop("clientscript_2831(event_op, $idkit7, $int2)");
     }
     $int4 = calc($int4 + 1);
     $int8 = calc($int8 + 19);
@@ -100,7 +100,7 @@ while ($int4 < $int5) {
     cc_setfill(true);
     cc_setposition(calc($int12 * cc_getwidth + $int11), $int8, ^setpos_abs_left, ^setpos_abs_top);
     cc_setcolour(enum(int, int, enum_2343, $int4));
-    cc_setonmouserepeat("script1160(event_com, event_comsubid, player_kit_hair:tooltip, $string0, 0, 512)");
+    cc_setonmouserepeat("clientscript_1160(event_com, event_comsubid, player_kit_hair:tooltip, $string0, 0, 512)");
     cc_setonmouseleave("deltooltip(player_kit_hair:tooltip)");
     .cc_create(player_kit_hair:colours, ^iftype_graphic, if_getnextsubid(player_kit_hair:colours));
     .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);

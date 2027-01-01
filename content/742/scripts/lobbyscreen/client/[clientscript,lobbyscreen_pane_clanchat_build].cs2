@@ -3,11 +3,11 @@
 if (activeclanchannel_find_affined = true) {
     ~lobbyscreen_pane_clanchat_build($component0, $component1, $component2, $component3, $component4, $component5);
     if (if_gethide(lobbyscreen:clanchat_panel) = false) {
-        ~script3161(1);
+        ~clientscript_3161(1);
     } else {
-        ~script3161(0);
+        ~clientscript_3161(0);
     }
 } else {
     ~lobbyscreen_pane_clanchat_clear($component0, $component1, $component2, $component3, $component4, $component5);
-    ~script3161(0);
+    ~clientscript_3161(0);
 }

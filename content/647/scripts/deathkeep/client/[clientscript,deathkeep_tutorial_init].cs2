@@ -5,7 +5,7 @@ cc_deleteall(deathkeep_tutorial:available_box);
 cc_deleteall(deathkeep_tutorial:automatic_box);
 ~aif_gold_frame_2(deathkeep_tutorial:automatic_box);
 cc_deleteall(deathkeep_tutorial:dropdown_container);
-~script4535(deathkeep_tutorial:dropdown_container);
+~clientscript_4535(deathkeep_tutorial:dropdown_container);
 ~aif_build_icon_resize_button_layer_init(deathkeep_tutorial:protected_graphics, struct_1746);
 ~aif_build_button_layer_init(deathkeep_tutorial:confirm_graphics, struct_1736);
 ~aif_build_button_layer_init(deathkeep_tutorial:confirm_graphics_mouseover, struct_1737);
@@ -33,5 +33,5 @@ def_int $int1 = calc(max(stringwidth(if_gettext(deathkeep_tutorial:com_58), p11_
 if_setsize(deathkeep_tutorial:com_52, $int1, if_getheight(deathkeep_tutorial:com_52), ^setsize_abs, ^setsize_abs);
 if_setsize(deathkeep_tutorial:dropdown_container, $int1, if_getheight(deathkeep_tutorial:dropdown_container), ^setsize_abs, ^setsize_abs);
 if_setposition(deathkeep_tutorial:protected_container, max(calc($int1 + 1 - (if_getwidth(deathkeep_tutorial:contents) - if_getwidth(deathkeep_tutorial:protected_container)) / 2), 0), 0, ^setpos_abs_centre, ^setpos_abs_top);
-if_setonvarctransmit($component0, "script4601($component0){advisor_death_tutorial_stage}");
-~script4602(%advisor_death_tutorial_stage, $component0);
+if_setonvarctransmit($component0, "clientscript_4601($component0){advisor_death_tutorial_stage}");
+~clientscript_4602(%advisor_death_tutorial_stage, $component0);

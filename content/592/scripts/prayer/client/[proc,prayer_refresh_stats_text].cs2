@@ -4,8 +4,8 @@ def_stat $stat0 = attack;
 def_int $int1 = 0;
 def_int $int2 = 10;
 while ($stat0 ! null & $int2 > 0) {
-    $int1 = ~script1708($stat0);
-    if (if_find(~script1707($stat0)) = true) {
+    $int1 = ~clientscript_1708($stat0);
+    if (if_find(~clientscript_1707($stat0)) = true) {
         if ($int1 > 0) {
             cc_setcolour(0x32ff32);
             cc_settext(append(append_num("+", $int1), "%"));

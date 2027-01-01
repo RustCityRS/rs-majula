@@ -1,6 +1,6 @@
 // 3173
 [proc,lobbyscreen_pane_clanchat_chat_build](component $component0)
-~script4548;
+~clientscript_4548;
 if (minimenuopen(lobbyscreen_pane_clanchat:chat_build, -1) = true) {
     if_setontimer($component0, "lobbyscreen_pane_clanchat_chat_build($component0)");
     return;

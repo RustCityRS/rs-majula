@@ -4,7 +4,7 @@
 if ($int0 = 0 & %tutorial < 1000) {
     $int0 = 4094;
 }
-if (~script3999($int0) = 1) {
+if (~clientscript_3999($int0) = 1) {
     return;
 }
 def_struct $struct1 = null;
@@ -89,7 +89,7 @@ if (compare(struct_param($struct1, param_1274), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(1, $int6, struct_param($struct1, param_1274), task_side:overview_step1, $int7, task_side:com_77, task_side:hints_window);
+    $int6 = ~clientscript_3978(1, $int6, struct_param($struct1, param_1274), task_side:overview_step1, $int7, task_side:com_77, task_side:hints_window);
 }
 if (compare(struct_param($struct1, param_1275), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1283) ! null) {
@@ -97,7 +97,7 @@ if (compare(struct_param($struct1, param_1275), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(2, $int6, struct_param($struct1, param_1275), task_side:overview_step2, $int7, task_side:com_79, task_side:hints_window);
+    $int6 = ~clientscript_3978(2, $int6, struct_param($struct1, param_1275), task_side:overview_step2, $int7, task_side:com_79, task_side:hints_window);
 }
 if (compare(struct_param($struct1, param_1276), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1284) ! null) {
@@ -105,7 +105,7 @@ if (compare(struct_param($struct1, param_1276), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(3, $int6, struct_param($struct1, param_1276), task_side:overview_step3, $int7, task_side:com_81, task_side:hints_window);
+    $int6 = ~clientscript_3978(3, $int6, struct_param($struct1, param_1276), task_side:overview_step3, $int7, task_side:com_81, task_side:hints_window);
 }
 if (compare(struct_param($struct1, param_1277), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1285) ! null) {
@@ -113,7 +113,7 @@ if (compare(struct_param($struct1, param_1277), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(4, $int6, struct_param($struct1, param_1277), task_side:overview_step4, $int7, task_side:com_83, task_side:hints_window);
+    $int6 = ~clientscript_3978(4, $int6, struct_param($struct1, param_1277), task_side:overview_step4, $int7, task_side:com_83, task_side:hints_window);
 }
 if (compare(struct_param($struct1, param_1278), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1286) ! null) {
@@ -121,7 +121,7 @@ if (compare(struct_param($struct1, param_1278), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(5, $int6, struct_param($struct1, param_1278), task_side:overview_step5, $int7, task_side:com_85, task_side:hints_window);
+    $int6 = ~clientscript_3978(5, $int6, struct_param($struct1, param_1278), task_side:overview_step5, $int7, task_side:com_85, task_side:hints_window);
 }
 if (compare(struct_param($struct1, param_1279), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1287) ! null) {
@@ -129,7 +129,7 @@ if (compare(struct_param($struct1, param_1279), ^string_empty) ! 0) {
     } else {
         $int7 = 4094;
     }
-    $int6 = ~script3978(6, $int6, struct_param($struct1, param_1279), task_side:overview_step6, $int7, task_side:com_87, task_side:hints_window);
+    $int6 = ~clientscript_3978(6, $int6, struct_param($struct1, param_1279), task_side:overview_step6, $int7, task_side:com_87, task_side:hints_window);
 }
 $int6 = max($int6, if_getheight(task_side:hints_window));
 if_setscrollsize(task_side:hints_window, 0, $int6);
@@ -147,31 +147,31 @@ if_sethide(task_side:rewards_set_3, true);
 if_sethide(task_side:rewards_set_4, true);
 if_sethide(task_side:rewards_set_5, true);
 if_sethide(task_side:rewards_set_6, true);
-$int6 = ~script3978(0, 10, $string2, task_side:rewards_text, 4094, null, task_side:rewards_window);
+$int6 = ~clientscript_3978(0, 10, $string2, task_side:rewards_text, 4094, null, task_side:rewards_window);
 if ($struct5 ! null & $struct5 ! struct_1645) {
-    $int6 = ~script3978(0, $int6, struct_param($struct5, param_1273), task_side:rewards_set_npc, 4094, null, task_side:rewards_window);
-    $int6 = ~script3978(0, $int6, struct_param($struct5, param_1292), task_side:rewards_set_details, 4094, null, task_side:rewards_window);
+    $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1273), task_side:rewards_set_npc, 4094, null, task_side:rewards_window);
+    $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1292), task_side:rewards_set_details, 4094, null, task_side:rewards_window);
     if (compare(struct_param($struct5, param_1274), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1274), task_side:rewards_set_1, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1274), task_side:rewards_set_1, 4094, null, task_side:rewards_window);
     }
     if (compare(struct_param($struct5, param_1275), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1275), task_side:rewards_set_2, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1275), task_side:rewards_set_2, 4094, null, task_side:rewards_window);
     }
     if (compare(struct_param($struct5, param_1276), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1276), task_side:rewards_set_3, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1276), task_side:rewards_set_3, 4094, null, task_side:rewards_window);
     }
     if (compare(struct_param($struct5, param_1277), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1277), task_side:rewards_set_4, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1277), task_side:rewards_set_4, 4094, null, task_side:rewards_window);
     }
     if (compare(struct_param($struct5, param_1278), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1278), task_side:rewards_set_5, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1278), task_side:rewards_set_5, 4094, null, task_side:rewards_window);
     }
     if (compare(struct_param($struct5, param_1279), ^string_empty) ! 0) {
-        $int6 = ~script3978(0, $int6, struct_param($struct5, param_1279), task_side:rewards_set_6, 4094, null, task_side:rewards_window);
+        $int6 = ~clientscript_3978(0, $int6, struct_param($struct5, param_1279), task_side:rewards_set_6, 4094, null, task_side:rewards_window);
     }
 } else if (%varplayerbit_8601 > %varplayerbit_8602) {
     $string2 = "You have already earned a sum of money, which you may claim by talking to any Taskmaster or you can increase by completing more Tasks.";
-    $int6 = ~script3978(0, $int6, $string2, task_side:rewards_set_details, 4094, null, task_side:rewards_window);
+    $int6 = ~clientscript_3978(0, $int6, $string2, task_side:rewards_set_details, 4094, null, task_side:rewards_window);
 }
 $int6 = max($int6, if_getheight(task_side:rewards_window));
 if_setscrollsize(task_side:rewards_window, 0, $int6);
@@ -195,9 +195,9 @@ if (~task_get_progress($int0) = 2) {
             if (if_getwidth(toplevel_fullscreen:main_game_container) < 997) {
                 $int11 = calc($int11 + 40);
             }
-            ~script4248($string5, 158, $int11, 1, ^white, verdana_11pt_regular_multiline);
+            ~clientscript_4248($string5, 158, $int11, 1, ^white, verdana_11pt_regular_multiline);
         } else {
-            ~script4247($string5, 175, -1, 1, ^white, verdana_11pt_regular_multiline);
+            ~clientscript_4247($string5, 175, -1, 1, ^white, verdana_11pt_regular_multiline);
         }
     }
 } else if (struct_param($struct1, param_1267) = 60) {
@@ -210,7 +210,7 @@ if (~task_get_progress($int0) = 2) {
     }
 } else {
     if_sethide(task_side:summary_close, false);
-    if (~script3999($int0) = 0 & $int9 = 1 & $int0 ! %varplayerbit_8576) {
+    if (~clientscript_3999($int0) = 0 & $int9 = 1 & $int0 ! %varplayerbit_8576) {
         if_sethide(task_side:pin_button_layer, false);
     } else {
         if_sethide(task_side:pin_button_layer, true);
@@ -227,12 +227,12 @@ if (~task_get_progress($int0) = 2) {
     }
     if (getwindowmode >= ^windowmode_resizable) {
         if (if_getwidth(toplevel_fullscreen:main_game_container) < 997) {
-            ~script4248($string5, 196, 223, 1, ^white, verdana_11pt_regular_multiline);
+            ~clientscript_4248($string5, 196, 223, 1, ^white, verdana_11pt_regular_multiline);
         } else {
-            ~script4248($string5, 196, 183, 1, ^white, verdana_11pt_regular_multiline);
+            ~clientscript_4248($string5, 196, 183, 1, ^white, verdana_11pt_regular_multiline);
         }
     } else {
-        ~script4247($string5, 217, 177, 1, ^white, verdana_11pt_regular_multiline);
+        ~clientscript_4247($string5, 217, 177, 1, ^white, verdana_11pt_regular_multiline);
     }
 }
 if_setsize(task_side:bg_layer, 0, calc(15 + $int6), ^setsize_minus, ^setsize_abs);

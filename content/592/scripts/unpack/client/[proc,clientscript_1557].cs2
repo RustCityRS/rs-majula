@@ -1,0 +1,5 @@
+// 1557
+[proc,clientscript_1557]
+if_setposition(chattop:caret, ~clientscript_1552(%meslayer_caret, %varclient_1110, b12_full, chattop:mes_text2, -1), if_gety(chattop:caret), ^setpos_abs_left, ^setpos_abs_top);
+if_sethide(chattop:caret, false);
+if_setontimer(chattop:mes_text2, "caret_flash(clientclock, chattop:caret)");

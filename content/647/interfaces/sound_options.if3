@@ -72,7 +72,7 @@ graphic=graphic_1465
 colour=0x000000
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, event_mousex, 2)
+ondragcomplete=clientscript_1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, event_mousex, 2)
 
 // 743:8
 [optsound_slider]
@@ -84,7 +84,7 @@ graphic=graphic_1465
 colour=0x000000
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 1)
+ondragcomplete=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 1)
 
 // 743:9
 [optmusic_slider]
@@ -96,7 +96,7 @@ graphic=graphic_1465
 colour=0x000000
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 0)
+ondragcomplete=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 0)
 
 // 743:10
 [com_10]
@@ -260,7 +260,7 @@ graphic="options_icons,1"
 colour=0x000000
 transmitop=10
 op10= 
-onload=script1158
+onload=clientscript_1158
 onmouseleave=deltooltip(sound_options:com_1)
 onmouserepeat=addtooltip(sound_options:com_2, sound_options:com_1, "Music", 25, 75)
 
@@ -337,7 +337,7 @@ y=109
 width=42
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 0, 0)
+onclick=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 0, 0)
 
 // 743:29
 [com_29]
@@ -347,7 +347,7 @@ y=109
 width=49
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 255, 0)
+onclick=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 255, 0)
 
 // 743:30
 [optmusic_dragzone]
@@ -357,7 +357,7 @@ y=109
 width=118
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 0)
+onclick=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 0)
 
 // 743:31
 [sound_icon]
@@ -371,7 +371,7 @@ graphic="options_icons,2"
 colour=0x000000
 transmitop=10
 op10= 
-onload=script1164
+onload=clientscript_1164
 onmouseleave=deltooltip(sound_options:com_3)
 onmouserepeat=addtooltip(sound_options:com_4, sound_options:com_3, "Sound Effects", 25, 75)
 
@@ -448,7 +448,7 @@ y=165
 width=42
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optsound_dragzone, sound_options:optsound_slider, 0, 1)
+onclick=clientscript_1764(sound_options:optsound_dragzone, sound_options:optsound_slider, 0, 1)
 
 // 743:38
 [com_38]
@@ -458,7 +458,7 @@ y=165
 width=49
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 127, 1)
+onclick=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, 127, 1)
 
 // 743:39
 [optsound_dragzone]
@@ -468,7 +468,7 @@ y=165
 width=118
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 1)
+onclick=clientscript_1764(sound_options:optmusic_dragzone, sound_options:optmusic_slider, event_mousex, 1)
 
 // 743:40
 [areasound0]
@@ -495,7 +495,7 @@ graphic="options_icons,14"
 colour=0x000000
 transmitop=10
 op10= 
-onload=script1161
+onload=clientscript_1161
 onmouseleave=deltooltip(sound_options:com_5)
 onmouserepeat=addtooltip(sound_options:com_6, sound_options:com_5, "Ambient Sounds", 25, 75)
 
@@ -559,7 +559,7 @@ y=224
 width=42
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, 0, 2)
+onclick=clientscript_1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, 0, 2)
 
 // 743:47
 [com_47]
@@ -569,7 +569,7 @@ y=224
 width=49
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, 127, 2)
+onclick=clientscript_1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, 127, 2)
 
 // 743:48
 [optbgsound_dragzone]
@@ -579,7 +579,7 @@ y=224
 width=118
 height=16
 layer=master_layer
-onclick=script1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, event_mousex, 2)
+onclick=clientscript_1764(sound_options:optbgsound_dragzone, sound_options:optbgsound_slider, event_mousex, 2)
 
 // 743:49
 [mono_button]
@@ -613,7 +613,7 @@ textshadow=yes
 colour=0xc8c8c8
 transmitop=10
 op10= 
-onload=script1155
+onload=clientscript_1155
 
 // 743:51
 [stereo_button]

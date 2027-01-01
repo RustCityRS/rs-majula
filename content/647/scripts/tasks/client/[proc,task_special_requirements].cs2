@@ -146,7 +146,7 @@ switch_int ($int0) {
             }
             $string0 = "You may gather the Tears of Guthix once every week.";
         } else if ($int1 = 3) {
-            if (%qp >= %tog_qp_before_return | ~script4218 <= 0) {
+            if (%qp >= %tog_qp_before_return | ~clientscript_4218 <= 0) {
                 $int2 = 1;
             }
             $string0 = "You must have gained a Quest Point or 100,000 total experience to enter Juna's cavern.";

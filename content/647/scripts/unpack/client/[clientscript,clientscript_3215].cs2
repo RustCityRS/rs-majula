@@ -1,0 +1,9 @@
+// 3215
+[clientscript,clientscript_3215](int $int0)
+if ($int0 = 1) {
+    if_setop(toplevel:stone8, 1, "Microtutorial");
+    if_setop(toplevel_fullscreen:stone8, 1, "Microtutorial");
+} else {
+    if_setop(toplevel:stone8, 1, ^string_empty);
+    if_setop(toplevel_fullscreen:stone8, 1, ^string_empty);
+}

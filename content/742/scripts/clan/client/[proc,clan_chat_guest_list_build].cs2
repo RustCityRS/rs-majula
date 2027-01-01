@@ -84,7 +84,7 @@ while ($int11 < $int12) {
             $string0 = substring($string0, 0, calc(string_length($string0) - 1));
         }
         $string0 = "<$string0>...";
-        cc_setonmouserepeat("script1594(clan_chat:com_124, event_com, event_comsubid, $string1, event_mousex, event_mousey)");
+        cc_setonmouserepeat("clientscript_1594(clan_chat:com_124, event_com, event_comsubid, $string1, event_mousex, event_mousey)");
         cc_setonmouseleave("deltooltip(clan_chat:com_124)");
     }
     cc_settext($string0);
@@ -114,7 +114,7 @@ while ($int11 < $int12) {
             }
             cc_setsize(24, 12, ^setsize_abs, ^setsize_abs);
             cc_setposition(2, calc($int14 + 1), ^setpos_abs_left, ^setpos_abs_top);
-            cc_setonmouserepeat("script1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
+            cc_setonmouserepeat("clientscript_1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
             cc_setonmouseleave("deltooltip(clan_chat:com_124)");
         }
     } else {
@@ -122,7 +122,7 @@ while ($int11 < $int12) {
     }
     if ($int23 >= $int19) {
     } else {
-        cc_setonmouserepeat("script1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
+        cc_setonmouserepeat("clientscript_1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
         cc_setonmouseleave("deltooltip(clan_chat:com_124)");
         $string2 = "...";
     }
@@ -138,7 +138,7 @@ while ($int11 < $int12) {
     } else {
         cc_setcolour(0xffff64);
     }
-    cc_setonmouserepeat("script1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
+    cc_setonmouserepeat("clientscript_1594(clan_chat:com_124, event_com, event_comsubid, $string3, event_mousex, event_mousey)");
     cc_setonmouseleave("deltooltip(clan_chat:com_124)");
     cc_create($component4, ^iftype_graphic, if_getnextsubid($component4));
     if ($int20 = 127) {

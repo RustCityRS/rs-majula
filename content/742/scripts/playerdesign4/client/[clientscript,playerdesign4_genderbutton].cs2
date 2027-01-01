@@ -24,7 +24,7 @@ sound_synth(synth_9819, 1, 0);
 setgender(~bool_to_int($boolean1));
 %playerdesign2_client_gender = gender;
 %character_creation_female = %playerdesign2_client_gender;
-~script387($boolean1);
+~clientscript_387($boolean1);
 %playerdesign2_client_antilag = 1;
 %character_creation_sub_style = 1;
 def_struct $struct2 = enum(int, struct, enum_3278, calc(%playerdesign2_client_random - 1));
@@ -35,4 +35,4 @@ if ($struct2 ! null) {
         ~playerdesign4_setoutfit($struct3, $boolean1);
     }
 }
-~script390($boolean1);
+~clientscript_390($boolean1);

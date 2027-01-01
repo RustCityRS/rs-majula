@@ -144,7 +144,7 @@ if ($level = 99) {
 %level_up_icon = db_getfield($row, levelup:icon, 0);
 
 // 2011's level-up details (lvl_scroll, 741) count the levels on the client: clientscript 973
-// (unpack/client/[proc,script973].cs2 in this revision's cache) reads the stat's
+// (unpack/client/[proc,clientscript_973].cs2 in this revision's cache) reads the stat's
 // %lvl_<stat>_before_levelup_varc (varcs 1469-1493, pack/varc.pack) and, when that plus one is
 // not the stat's base level, titles the scroll "You've just advanced <base - varc> <stat>
 // levels!"; it lists only the unlocks above that level too. No client script in the cache sets

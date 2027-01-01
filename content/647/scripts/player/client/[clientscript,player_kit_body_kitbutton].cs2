@@ -13,7 +13,7 @@ if (gender = 1) {
 def_idkit $idkit7 = null;
 switch_int ($int2) {
     case 2, 9 :
-        $struct3 = ~script361($idkit1, 3);
+        $struct3 = ~clientscript_361($idkit1, 3);
         if ($struct3 ! null) {
             %playerdesign3_torso = struct_param($struct3, param_1182);
             baseidkit($int4, %playerdesign3_torso);
@@ -24,7 +24,7 @@ switch_int ($int2) {
         } else {
             baseidkit($int2, $idkit1);
             %playerdesign3_torso = $idkit1;
-            if (%playerdesign3_arms = null | ~script361(%playerdesign3_arms, 4) ! null) {
+            if (%playerdesign3_arms = null | ~clientscript_361(%playerdesign3_arms, 4) ! null) {
                 if (gender = 1) {
                     $idkit7 = idkit_61;
                 } else {
@@ -33,7 +33,7 @@ switch_int ($int2) {
                 baseidkit($int5, $idkit7);
                 %playerdesign3_arms = $idkit7;
             }
-            if (%playerdesign3_hands = null | ~script361(%playerdesign3_hands, 5) ! null) {
+            if (%playerdesign3_hands = null | ~clientscript_361(%playerdesign3_hands, 5) ! null) {
                 if (gender = 1) {
                     $idkit7 = idkit_68;
                 } else {
@@ -44,12 +44,12 @@ switch_int ($int2) {
             }
         }
     case 3, 10 :
-        if (~script361(%playerdesign3_torso, 3) = null) {
+        if (~clientscript_361(%playerdesign3_torso, 3) = null) {
             baseidkit($int2, $idkit1);
             %playerdesign3_arms = $idkit1;
         }
     case 4, 11 :
-        if (~script361(%playerdesign3_torso, 3) = null) {
+        if (~clientscript_361(%playerdesign3_torso, 3) = null) {
             baseidkit($int2, $idkit1);
             %playerdesign3_hands = $idkit1;
         }

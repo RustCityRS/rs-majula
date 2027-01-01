@@ -3,7 +3,7 @@
 def_int $int1 = 0;
 def_int $int2 = 0;
 $int1, $int2 = autosetup_dosetup;
-~script2593($int1);
+~clientscript_2593($int1);
 if ($int1 = 1 | $int1 = 3) {
     ~graphics_options_startcountdown(1, $int0, true, false);
     return;

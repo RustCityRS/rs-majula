@@ -15,10 +15,10 @@ if (%poison > 0) {
 }
 def_int $int6 = 3;
 def_int $int7 = 24;
-if_setsize($component3, 0, calc($int6 + ($int7 - scale(%life_points, ~script2916, $int7))), ^setsize_minus, ^setsize_abs);
-if_setsize($component4, 0, calc($int6 + ($int7 - scale(~maxlifepoints, ~script2916, $int7))), ^setsize_minus, ^setsize_abs);
+if_setsize($component3, 0, calc($int6 + ($int7 - scale(%life_points, ~clientscript_2916, $int7))), ^setsize_minus, ^setsize_abs);
+if_setsize($component4, 0, calc($int6 + ($int7 - scale(~maxlifepoints, ~clientscript_2916, $int7))), ^setsize_minus, ^setsize_abs);
 if_settext($component5, tostring(%life_points));
-def_int $int8 = scale(%life_points, ~script2916, 100);
+def_int $int8 = scale(%life_points, ~clientscript_2916, 100);
 if ($int8 > 75) {
     if_setcolour($component5, ^green);
 } else if ($int8 > 50) {

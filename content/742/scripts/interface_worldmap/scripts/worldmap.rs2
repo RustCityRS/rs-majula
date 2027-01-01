@@ -101,7 +101,7 @@ if (getwindowmode = 1) {
 [if_button1,worldmap:sort_button]
 %worldmap_keysort = ~worldmap_keysort_next(%worldmap_keysort);
 
-// The option lines. script285 builds each as two clickable children of
+// The option lines. clientscript_285 builds each as two clickable children of
 // 755:49 and the client sends the clicked one's slot: "You are here" 0 and 1
 // (varbit 6174), intra-map links 3 and 4 (6175), map labels 11 and 12 (6176),
 // icon tooltips 14 and 16 (6177). Each is Hide/Show (Jagex Knowledge Base,
@@ -139,7 +139,7 @@ switch_int ($order) {
 // Update: Dungeoneering Update). The client draws it on the map from the
 // varp (clientscript 2045, struct 972) and offers to clear it: "Clear marker"
 // on it (755:42 op10, since 19 July 2010), "Clear your marker" in the key
-// (script285 slots 18 and 19) and on the globe (op2, clientscript 334; since
+// (clientscript_285 slots 18 and 19) and on the globe (op2, clientscript 334; since
 // 25 August 2010, Jagex news, Conquest). Varp 1159 is protect=no (the map's
 // buttons and CLICKWORLDMAP run unprotected) and keeps cache 786's scope: not
 // saved. No dated recording or Jagex page shows a marker outliving a logout

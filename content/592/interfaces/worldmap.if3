@@ -32,7 +32,7 @@ heightmode=minus
 xmode=abs_centre
 layer=universe
 dragrenderbehaviour=1
-onscrollwheel=script1370(event_mousey)
+onscrollwheel=clientscript_1370(event_mousey)
 
 // 755:3
 [bottombar]
@@ -151,7 +151,7 @@ colour=0xffffffff
 transmitop=1,10
 op1=Zoom in
 op10= 
-onclick=script1370(-1)
+onclick=clientscript_1370(-1)
 
 // 755:13
 [zoom_out_button]
@@ -166,7 +166,7 @@ colour=0xffffffff
 transmitop=1,10
 op1=Zoom out
 op10=  
-onclick=script1370(1)
+onclick=clientscript_1370(1)
 
 // 755:14
 [zoom_level]
@@ -659,8 +659,8 @@ colour=0xffffffff
 transmitop=1,10
 op1=Re-sort key
 op10= 
-onmouseover=script691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,2", 150)
-onmouseleave=script691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,0", 0)
+onmouseover=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,2", 150)
+onmouseleave=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,0", 0)
 onop=worldmap_keysort_button(worldmap:com_62, worldmap:com_63, worldmap:sort_text)
 
 // 755:58
@@ -775,8 +775,8 @@ graphic="bank_buttons_new2,0"
 colour=0xffffffff
 transmitop=1
 op1=Re-sort key
-onmouseover=script691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,2", 150)
-onmouseleave=script691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,0", 0)
+onmouseover=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,2", 150)
+onmouseleave=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, "bank_buttons_new2,0", 0)
 onop=worldmap_keysort_button(worldmap:com_62, worldmap:com_63, worldmap:sort_text)
 
 // 755:68
@@ -852,4 +852,4 @@ height=150
 xmode=abs_right
 ymode=abs_bottom
 layer=overviewframe
-onscrollwheel=script1370(event_mousey)
+onscrollwheel=clientscript_1370(event_mousey)

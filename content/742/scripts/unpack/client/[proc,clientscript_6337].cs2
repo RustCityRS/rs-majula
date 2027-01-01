@@ -10,7 +10,7 @@ while ($int2 < $int1) {
     cc_create($component0, ^iftype_graphic, $int2);
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
     cc_setgraphicshadow(0x302020);
-    cc_setonop("script1620($component0, $int2, 100, 0, 8)");
+    cc_setonop("clientscript_1620($component0, $int2, 100, 0, 8)");
     cc_setop(1, "Take");
     cc_setop(10, "Examine");
     $obj3 = enum(int, obj, enum_5918, $int2);

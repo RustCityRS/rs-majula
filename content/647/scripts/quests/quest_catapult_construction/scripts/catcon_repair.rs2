@@ -23,28 +23,28 @@ if_close;
 if (%catcon_main < ^catcon_testing | %catcon_2x1_x >= ^catcon_power_max) {
     return;
 }
-runclientscript("script856()");
+runclientscript("clientscript_856()");
 %catcon_2x1_x = calc(%catcon_2x1_x + 1);
 
 [if_button1,catcon_calibration_puzzle_control:catcon_catapult_down]
 if (%catcon_main < ^catcon_testing | %catcon_2x1_x <= 0) {
     return;
 }
-runclientscript("script857()");
+runclientscript("clientscript_857()");
 %catcon_2x1_x = calc(%catcon_2x1_x - 1);
 
 [if_button1,catcon_calibration_puzzle_control:com_9]
 if (%catcon_main < ^catcon_testing | %catcon_2x1_y <= ^catcon_aim_min) {
     return;
 }
-runclientscript("script858()");
+runclientscript("clientscript_858()");
 %catcon_2x1_y = calc(%catcon_2x1_y - 1);
 
 [if_button1,catcon_calibration_puzzle_control:com_11]
 if (%catcon_main < ^catcon_testing | %catcon_2x1_y >= ^catcon_aim_max) {
     return;
 }
-runclientscript("script859()");
+runclientscript("clientscript_859()");
 %catcon_2x1_y = calc(%catcon_2x1_y + 1);
 
 [if_button1,catcon_calibration_puzzle:close_button]
@@ -54,7 +54,7 @@ if_close;
 if (%catcon_main < ^catcon_testing) {
     return;
 }
-runclientscript("script860()");
+runclientscript("clientscript_860()");
 if (%catcon_target_rock1 = 0 & %catcon_2x1_x = ^catcon_rock1_power & %catcon_2x1_y = ^catcon_rock1_aim) {
     %catcon_target_rock1 = 1;
 } else if (%catcon_target_rock2 = 0 & %catcon_2x1_x = ^catcon_rock2_power & %catcon_2x1_y = ^catcon_rock2_aim) {

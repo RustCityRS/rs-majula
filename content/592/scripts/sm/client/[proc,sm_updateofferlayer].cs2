@@ -50,30 +50,30 @@ if ($obj1 = null) {
     if_settext(stockmarket:offeritem_desc, ^string_empty);
     if (%varplayer_1113 = 0) {
         if (if_gettrans(stockmarket:offeritem_pulsate) = 255) {
-            if_setontimer(stockmarket:offeritem_pulsate, "script634(stockmarket:offeritem_pulsate, 0, 255, 5)");
+            if_setontimer(stockmarket:offeritem_pulsate, "clientscript_634(stockmarket:offeritem_pulsate, 0, 255, 5)");
         }
     } else if (%varplayer_1113 = 1) {
         if_sethide(stockside:stockside_pulsatelayer, false);
         if_settrans(stockmarket:offeritem_pulsate, 255);
         if_setontimer(stockmarket:offeritem_pulsate, null);
         if (if_gettrans(stockside:stockside_pulsate0) = 245) {
-            if_setontimer(stockside:stockside_pulsate0, "script634(stockside:stockside_pulsate0, 155, 255, 2)");
-            if_setontimer(stockside:stockside_pulsate0b, "script634(stockside:stockside_pulsate0b, 155, 255, 2)");
-            if_setontimer(stockside:stockside_pulsate0c, "script634(stockside:stockside_pulsate0c, 155, 255, 2)");
-            if_setontimer(stockside:stockside_pulsate0d, "script634(stockside:stockside_pulsate0d, 155, 255, 2)");
-            if_setontimer(stockside:stockside_pulsate1, "script634(stockside:stockside_pulsate1, 145, 245, 2)");
-            if_setontimer(stockside:stockside_pulsate1b, "script634(stockside:stockside_pulsate1b, 145, 245, 2)");
-            if_setontimer(stockside:stockside_pulsate1c, "script634(stockside:stockside_pulsate1c, 145, 245, 2)");
-            if_setontimer(stockside:stockside_pulsate2, "script634(stockside:stockside_pulsate2, 135, 235, 2)");
-            if_setontimer(stockside:stockside_pulsate2b, "script634(stockside:stockside_pulsate2b, 135, 235, 2)");
-            if_setontimer(stockside:stockside_pulsate2c, "script634(stockside:stockside_pulsate2c, 135, 235, 2)");
-            if_setontimer(stockside:stockside_pulsate3, "script634(stockside:stockside_pulsate3, 125, 225, 2)");
-            if_setontimer(stockside:stockside_pulsate3b, "script634(stockside:stockside_pulsate3b, 125, 225, 2)");
-            if_setontimer(stockside:stockside_pulsate3c, "script634(stockside:stockside_pulsate3c, 125, 225, 2)");
-            if_setontimer(stockside:stockside_pulsate4, "script634(stockside:stockside_pulsate4, 115, 215, 2)");
-            if_setontimer(stockside:stockside_pulsate4b, "script634(stockside:stockside_pulsate4b, 115, 215, 2)");
-            if_setontimer(stockside:glass_starting, "script634(stockside:glass_starting, 115, 215, 2)");
-            if_setontimer(stockside:stockside_pulsate5, "script634(stockside:stockside_pulsate5, 110, 210, 2)");
+            if_setontimer(stockside:stockside_pulsate0, "clientscript_634(stockside:stockside_pulsate0, 155, 255, 2)");
+            if_setontimer(stockside:stockside_pulsate0b, "clientscript_634(stockside:stockside_pulsate0b, 155, 255, 2)");
+            if_setontimer(stockside:stockside_pulsate0c, "clientscript_634(stockside:stockside_pulsate0c, 155, 255, 2)");
+            if_setontimer(stockside:stockside_pulsate0d, "clientscript_634(stockside:stockside_pulsate0d, 155, 255, 2)");
+            if_setontimer(stockside:stockside_pulsate1, "clientscript_634(stockside:stockside_pulsate1, 145, 245, 2)");
+            if_setontimer(stockside:stockside_pulsate1b, "clientscript_634(stockside:stockside_pulsate1b, 145, 245, 2)");
+            if_setontimer(stockside:stockside_pulsate1c, "clientscript_634(stockside:stockside_pulsate1c, 145, 245, 2)");
+            if_setontimer(stockside:stockside_pulsate2, "clientscript_634(stockside:stockside_pulsate2, 135, 235, 2)");
+            if_setontimer(stockside:stockside_pulsate2b, "clientscript_634(stockside:stockside_pulsate2b, 135, 235, 2)");
+            if_setontimer(stockside:stockside_pulsate2c, "clientscript_634(stockside:stockside_pulsate2c, 135, 235, 2)");
+            if_setontimer(stockside:stockside_pulsate3, "clientscript_634(stockside:stockside_pulsate3, 125, 225, 2)");
+            if_setontimer(stockside:stockside_pulsate3b, "clientscript_634(stockside:stockside_pulsate3b, 125, 225, 2)");
+            if_setontimer(stockside:stockside_pulsate3c, "clientscript_634(stockside:stockside_pulsate3c, 125, 225, 2)");
+            if_setontimer(stockside:stockside_pulsate4, "clientscript_634(stockside:stockside_pulsate4, 115, 215, 2)");
+            if_setontimer(stockside:stockside_pulsate4b, "clientscript_634(stockside:stockside_pulsate4b, 115, 215, 2)");
+            if_setontimer(stockside:glass_starting, "clientscript_634(stockside:glass_starting, 115, 215, 2)");
+            if_setontimer(stockside:stockside_pulsate5, "clientscript_634(stockside:stockside_pulsate5, 110, 210, 2)");
         }
     }
 } else {

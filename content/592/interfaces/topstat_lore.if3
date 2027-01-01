@@ -45,7 +45,7 @@ layer=topstat_lore
 graphic="topstat_fill_full,4"
 tiling=yes
 colour=0xffffffff
-onload=script815
+onload=clientscript_815
 
 // 747:5
 [topstat_text_lore]
@@ -880,7 +880,7 @@ transmitop=1,10
 opbase=Clay deposit
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_85, topstat_lore:build_layer, 3, "Clay deposit", "Instantly deposits a certain amount of tiers of clay back in the base", sc_lore_clay_deposit, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_85, topstat_lore:build_layer, 3, "Clay deposit", "Instantly deposits a certain amount of tiers of clay back in the base", sc_lore_clay_deposit, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:87
@@ -895,7 +895,7 @@ targetmask=npc,player
 opbase=Inferno
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_84, topstat_lore:build_layer, 76, "Inferno", "Damaging magical attack that can disarm the target's weapon or shield", lore_inferno, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_84, topstat_lore:build_layer, 76, "Inferno", "Damaging magical attack that can disarm the target's weapon or shield", lore_inferno, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:88
@@ -910,7 +910,7 @@ targetmask=com
 opbase=Chaotic Runecrafting
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_83, topstat_lore:build_layer, 46, "Immense Heat", "Smelts a gold bar into an item of jewellery without need of a furnace", lore_immense_heat, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_83, topstat_lore:build_layer, 46, "Immense Heat", "Smelts a gold bar into an item of jewellery without need of a furnace", lore_immense_heat, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 onclick=magic_entertargetmode(event_com)
 
@@ -925,7 +925,7 @@ transmitop=1,10
 opbase=Iron Within
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_82, topstat_lore:build_layer, 95, "Iron Within", "Makes the Iron Titan strike 3 times on it's next attack.", lore_iron_within, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_82, topstat_lore:build_layer, 95, "Iron Within", "Makes the Iron Titan strike 3 times on it's next attack.", lore_iron_within, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:90
@@ -940,7 +940,7 @@ targetmask=npc,player
 opbase=Rending
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_81, topstat_lore:build_layer, 57, "Rending", "Causes Magic-based damage and drains target's Strength", lore_rending, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_81, topstat_lore:build_layer, 57, "Rending", "Causes Magic-based damage and drains target's Strength", lore_rending, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:91
@@ -954,7 +954,7 @@ transmitop=1,10
 opbase=Explode
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_80, topstat_lore:build_layer, 22, "Fireball Assault", "Damages multiple targets", lore_lava_assault, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_80, topstat_lore:build_layer, 22, "Fireball Assault", "Damages multiple targets", lore_lava_assault, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:92
@@ -969,7 +969,7 @@ targetmask=npc,player
 opbase=Goad
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_79, topstat_lore:build_layer, 17, "Pester", "Sends the spirit mosquito to attack an enemy", lore_mosquito_attack, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_79, topstat_lore:build_layer, 17, "Pester", "Sends the spirit mosquito to attack an enemy", lore_mosquito_attack, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:93
@@ -983,7 +983,7 @@ transmitop=1,10
 opbase=Chaotic Runecrafting
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_78, topstat_lore:build_layer, 93, "Essence Shipment", "Transports all the pure essence from your inventory and all pure essence held by the Abyssal Titan to your bank", lore_chaotic_runecrafting, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_78, topstat_lore:build_layer, 93, "Essence Shipment", "Transports all the pure essence from your inventory and all pure essence held by the Abyssal Titan to your bank", lore_chaotic_runecrafting, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:94
@@ -997,7 +997,7 @@ transmitop=1,10
 opbase=Mountian Strength
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_77, topstat_lore:build_layer, 73, "Volcanic Strength", "Gives a 9 point Strength boost", lore_mountain_strength, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_77, topstat_lore:build_layer, 73, "Volcanic Strength", "Gives a 9 point Strength boost", lore_mountain_strength, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:95
@@ -1012,7 +1012,7 @@ targetmask=npc,player
 opbase=Obsidian Thunder
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_76, topstat_lore:build_layer, 83, "Ebon Thunder", "Magical attack that also drains points from the target's Special Attack bar", lore_obsidian_thunder, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_76, topstat_lore:build_layer, 83, "Ebon Thunder", "Magical attack that also drains points from the target's Special Attack bar", lore_obsidian_thunder, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:96
@@ -1026,7 +1026,7 @@ transmitop=1,10
 opbase=Ambush
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_75, topstat_lore:build_layer, 57, "Ambush", "Brings your spirit kyatt to attack an enemy you are fighting.", lore_ambush, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_75, topstat_lore:build_layer, 57, "Ambush", "Brings your spirit kyatt to attack an enemy you are fighting.", lore_ambush, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:97
@@ -1041,7 +1041,7 @@ targetmask=npc,player
 opbase=Goad
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_74, topstat_lore:build_layer, 57, "Goad", "Sends your spirit graahk to attack an enemy", lore_goad, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_74, topstat_lore:build_layer, 57, "Goad", "Sends your spirit graahk to attack an enemy", lore_goad, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:98
@@ -1055,7 +1055,7 @@ transmitop=1,10
 opbase=Explode
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_98, topstat_lore:build_layer, 29, "Explode", "Detonates the chinchompa", lore_explode, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_98, topstat_lore:build_layer, 29, "Explode", "Detonates the chinchompa", lore_explode, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:99
@@ -1069,7 +1069,7 @@ transmitop=1,10
 opbase=Steel of Legends
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_72, topstat_lore:build_layer, 99, "Steel of Legends", "Makes the Steel Titan's next attack 4 attacks at once.", lore_steel_of_legends, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_72, topstat_lore:build_layer, 99, "Steel of Legends", "Makes the Steel Titan's next attack 4 attacks at once.", lore_steel_of_legends, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:100
@@ -1084,7 +1084,7 @@ targetmask=npc,player
 opbase=Bull Rush
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_71, topstat_lore:build_layer, 89, "Boil", "Damages a player, with extra damage based on how much armour they are wearing", lore_boil, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_71, topstat_lore:build_layer, 89, "Boil", "Damages a player, with extra damage based on how much armour they are wearing", lore_boil, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:101
@@ -1098,7 +1098,7 @@ transmitop=1,10
 opbase=Call To Arms
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_70, topstat_lore:build_layer, 79, "Titan's Constitution", "Boosts your Defence and Hitpoints significantly", lore_titans_constitution, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_70, topstat_lore:build_layer, 79, "Titan's Constitution", "Boosts your Defence and Hitpoints significantly", lore_titans_constitution, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:102
@@ -1112,7 +1112,7 @@ transmitop=1,10
 opbase=Call To Arms
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_69, topstat_lore:build_layer, 34, "Call To Arms", "Teleports you to the Pest Control landing boat area", lore_call_to_arms, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_69, topstat_lore:build_layer, 34, "Call To Arms", "Teleports you to the Pest Control landing boat area", lore_call_to_arms, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:103
@@ -1127,7 +1127,7 @@ targetmask=npc,player
 opbase=Swamp Plague
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_68, topstat_lore:build_layer, 85, "Swamp Plague", "Area-effect, magical poison attack", lore_swamp_plague, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_68, topstat_lore:build_layer, 85, "Swamp Plague", "Area-effect, magical poison attack", lore_swamp_plague, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:104
@@ -1142,7 +1142,7 @@ targetmask=com
 opbase=Swallow Whole
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_67, topstat_lore:build_layer, 68, "Swallow Whole", "Allows you to eat a fish without having to cook it", lore_swallow_whole, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_67, topstat_lore:build_layer, 68, "Swallow Whole", "Allows you to eat a fish without having to cook it", lore_swallow_whole, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 onclick=magic_entertargetmode(event_com)
 
@@ -1158,7 +1158,7 @@ targetmask=player
 opbase=Magic Might
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_66, topstat_lore:build_layer, 92, "Magic Focus", "Boosts your Magic by 7.", lore_magic_might, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_66, topstat_lore:build_layer, 92, "Magic Focus", "Boosts your Magic by 7.", lore_magic_might, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:106
@@ -1173,7 +1173,7 @@ targetmask=npc,player
 opbase=Bull Rush
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_65, topstat_lore:build_layer, 86, "Bull Rush", "Damages the target with a chance to stun them; damage dealt depends on minotaur type", lore_bull_rush, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_65, topstat_lore:build_layer, 86, "Bull Rush", "Damages the target with a chance to stun them; damage dealt depends on minotaur type", lore_bull_rush, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:107
@@ -1188,7 +1188,7 @@ targetmask=npc,player
 opbase=Spike Shot
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_64, topstat_lore:build_layer, 83, "Spike Shot", "Damaging strike that stuns the target", lore_spike_shot, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_64, topstat_lore:build_layer, 83, "Spike Shot", "Damaging strike that stuns the target", lore_spike_shot, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:108
@@ -1203,7 +1203,7 @@ targetmask=loc
 opbase=Regrowth
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_63, topstat_lore:build_layer, 80, "Regrowth", "Will cause a farmed tree that has been chopped down to regrow faster.", lore_regrowth, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_63, topstat_lore:build_layer, 80, "Regrowth", "Will cause a farmed tree that has been chopped down to regrow faster.", lore_regrowth, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:109
@@ -1218,7 +1218,7 @@ targetmask=npc,player
 opbase=Deadly Claw
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_62, topstat_lore:build_layer, 77, "Deadly Claw", "Three magical attacks at once", lore_deadly_claw, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_62, topstat_lore:build_layer, 77, "Deadly Claw", "Three magical attacks at once", lore_deadly_claw, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:110
@@ -1233,7 +1233,7 @@ targetmask=npc,player
 opbase=Poison Blast
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_61, topstat_lore:build_layer, 64, "Poisonous Blast", "A poison-inducing attack", lore_poisonous_blast, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_61, topstat_lore:build_layer, 64, "Poisonous Blast", "A poison-inducing attack", lore_poisonous_blast, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:111
@@ -1248,7 +1248,7 @@ targetmask=npc,player
 opbase=Nesting
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_60, topstat_lore:build_layer, 78, "Acorn Missile", "Inflicts up to 11 damage on up to 3 opponents. Chance of acorn being dropped.", lore_nesting, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_60, topstat_lore:build_layer, 78, "Acorn Missile", "Inflicts up to 11 damage on up to 3 opponents. Chance of acorn being dropped.", lore_nesting, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:112
@@ -1263,7 +1263,7 @@ targetmask=loc
 opbase=Generate Compost
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_59, topstat_lore:build_layer, 28, "Generate Compost", "Fills an empty compost bin with compost", lore_generate_compost, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_59, topstat_lore:build_layer, 28, "Generate Compost", "Fills an empty compost bin with compost", lore_generate_compost, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:113
@@ -1278,7 +1278,7 @@ targetmask=npc,player
 opbase=Overwhelming Waters
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_58, topstat_lore:build_layer, 58, "Doomsphere Device", "A water-based magical attack", lore_overwhelming_waters, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_58, topstat_lore:build_layer, 58, "Doomsphere Device", "A water-based magical attack", lore_overwhelming_waters, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:114
@@ -1292,7 +1292,7 @@ transmitop=1,10
 opbase=Dust Cloud
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_57, topstat_lore:build_layer, 61, "Dust Cloud", "Affects the area around you, damaging all enemies", lore_dust_cloud, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_57, topstat_lore:build_layer, 61, "Dust Cloud", "Affects the area around you, damaging all enemies", lore_dust_cloud, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:115
@@ -1306,7 +1306,7 @@ transmitop=1,10
 opbase=Blood Drain
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_56, topstat_lore:build_layer, 49, "Blood Drain", "Heals stat damage, poison and disease at the cost of Hitpoints.", lore_blood_drain, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_56, topstat_lore:build_layer, 49, "Blood Drain", "Heals stat damage, poison and disease at the cost of Hitpoints.", lore_blood_drain, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:116
@@ -1320,7 +1320,7 @@ transmitop=1,10
 opbase=Tireless Run
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_55, topstat_lore:build_layer, 52, "Tireless Run", "Boosts your Agility and restores run energy", lore_tireless_run, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_55, topstat_lore:build_layer, 52, "Tireless Run", "Boosts your Agility and restores run energy", lore_tireless_run, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:117
@@ -1335,7 +1335,7 @@ targetmask=npc,player
 opbase=Dissolve
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_54, topstat_lore:build_layer, 43, "Petrifying Gaze", "Damages a target and causes combat stat damage, unless target is wielding a mirror shield", lore_petrify, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_54, topstat_lore:build_layer, 43, "Petrifying Gaze", "Damages a target and causes combat stat damage, unless target is wielding a mirror shield", lore_petrify, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:118
@@ -1350,7 +1350,7 @@ targetmask=npc,player
 opbase=Dissolve
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_53, topstat_lore:build_layer, 54, "Abyssal Drain", "Causes Magic-based damage and drains target's Magic", lore_abyssal_drain, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_53, topstat_lore:build_layer, 54, "Abyssal Drain", "Causes Magic-based damage and drains target's Magic", lore_abyssal_drain, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:119
@@ -1365,7 +1365,7 @@ targetmask=npc,player
 opbase=Dissolve
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_52, topstat_lore:build_layer, 55, "Dissolve", "Causes Magic-based damage and drains target's Attack", lore_dissolve, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_52, topstat_lore:build_layer, 55, "Dissolve", "Causes Magic-based damage and drains target's Attack", lore_dissolve, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:120
@@ -1380,7 +1380,7 @@ targetmask=npc,player
 opbase=Electric Lash
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_51, topstat_lore:build_layer, 18, "Electric Lash", "Mild damaging attack that causes a very short stun", lore_electric_lash, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_51, topstat_lore:build_layer, 18, "Electric Lash", "Mild damaging attack that causes a very short stun", lore_electric_lash, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:121
@@ -1395,7 +1395,7 @@ targetmask=npc,player
 opbase=Slime Trail
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_50, topstat_lore:build_layer, 13, "Slime Spray", "Damages an enemy", lore_slime_trail, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_50, topstat_lore:build_layer, 13, "Slime Spray", "Damages an enemy", lore_slime_trail, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:122
@@ -1409,7 +1409,7 @@ transmitop=1,10
 opbase=Adamantite Shell
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_49, topstat_lore:build_layer, 67, "Testudo", "Boosts your Defence by 8.", lore_adamantite_shell, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_49, topstat_lore:build_layer, 67, "Testudo", "Boosts your Defence by 8.", lore_adamantite_shell, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:123
@@ -1424,7 +1424,7 @@ targetmask=com
 opbase=Ophedian Incubation
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_48, topstat_lore:build_layer, 63, "Ophidian Incubation", "Turns a bird egg into a cockatrice egg", lore_ophedian_incubation, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_48, topstat_lore:build_layer, 63, "Ophidian Incubation", "Turns a bird egg into a cockatrice egg", lore_ophedian_incubation, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 onclick=magic_entertargetmode(event_com)
 
@@ -1439,7 +1439,7 @@ transmitop=1,10
 opbase=Healing Aura
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_47, topstat_lore:build_layer, 88, "Healing Aura", "Heals 15% of your Hitpoints.", lore_healing_aura, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_47, topstat_lore:build_layer, 88, "Healing Aura", "Heals 15% of your Hitpoints.", lore_healing_aura, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:125
@@ -1454,7 +1454,7 @@ targetmask=com
 opbase=Winter Storage
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_46, topstat_lore:build_layer, 96, "Winter Storage", "Banks one item from your inventory", lore_winter_storage, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_46, topstat_lore:build_layer, 96, "Winter Storage", "Banks one item from your inventory", lore_winter_storage, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 onclick=magic_entertargetmode(event_com)
 
@@ -1470,7 +1470,7 @@ targetmask=npc,player
 opbase=Arctic Blast
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_45, topstat_lore:build_layer, 71, "Arctic Blast", "Magical attack that can stun the target", lore_arctic_blast, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_45, topstat_lore:build_layer, 71, "Arctic Blast", "Magical attack that can stun the target", lore_arctic_blast, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:127
@@ -1485,7 +1485,7 @@ targetmask=npc,player
 opbase=Toad Bark
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_44, topstat_lore:build_layer, 66, "Toad Bark", "Damages a target", lore_toad_bark, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_44, topstat_lore:build_layer, 66, "Toad Bark", "Damages a target", lore_toad_bark, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:128
@@ -1499,7 +1499,7 @@ transmitop=1,10
 opbase=Insane Ferocity
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_43, topstat_lore:build_layer, 32, "Insane Ferocity", "Boosts the Honey Badgers Attack and Strength, at the expense of Defence.", lore_insane_ferocity, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_43, topstat_lore:build_layer, 32, "Insane Ferocity", "Boosts the Honey Badgers Attack and Strength, at the expense of Defence.", lore_insane_ferocity, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:129
@@ -1513,7 +1513,7 @@ transmitop=1,10
 opbase=Cheese Feast
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_42, topstat_lore:build_layer, 23, "Cheese Feast", "Generates 4 cheese that appears in the Albino Rat's inventory.", lore_cheese_feast, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_42, topstat_lore:build_layer, 23, "Cheese Feast", "Generates 4 cheese that appears in the Albino Rat's inventory.", lore_cheese_feast, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:130
@@ -1526,7 +1526,7 @@ colour=0xffffffff
 transmitop=1,10
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_41, topstat_lore:build_layer, 19, "Venom Shot", "Has a chance of making your next Ranged attack poisonous", lore_envenom_weapon, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_41, topstat_lore:build_layer, 19, "Venom Shot", "Has a chance of making your next Ranged attack poisonous", lore_envenom_weapon, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:131
@@ -1540,7 +1540,7 @@ transmitop=1,10
 opbase=Sandstorm
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:sandstorm, topstat_lore:build_layer, 25, "Sandstorm", "Deals damage to nearby opponents", lore_sandstorm, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:sandstorm, topstat_lore:build_layer, 25, "Sandstorm", "Deals damage to nearby opponents", lore_sandstorm, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:132
@@ -1555,7 +1555,7 @@ targetmask=player
 opbase=Famine
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_39, topstat_lore:build_layer, 70, "Famine", "Destroys target player's food", lore_famine, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_39, topstat_lore:build_layer, 70, "Famine", "Destroys target player's food", lore_famine, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:133
@@ -1570,7 +1570,7 @@ targetmask=npc,player
 opbase=Mantis Strike
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_38, topstat_lore:build_layer, 75, "Mantis Strike", "Causes Magic-based damage, drains other player's Prayer and binds", lore_mantis_strike, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_38, topstat_lore:build_layer, 75, "Mantis Strike", "Causes Magic-based damage, drains other player's Prayer and binds", lore_mantis_strike, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:134
@@ -1585,7 +1585,7 @@ targetmask=npc,player
 opbase=Crushing Claw
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_37, topstat_lore:build_layer, 74, "Crushing Claw", "Causes Magic-based damage and drains target's Defence", lore_crushing_claw, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_37, topstat_lore:build_layer, 74, "Crushing Claw", "Causes Magic-based damage and drains target's Defence", lore_crushing_claw, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:135
@@ -1599,7 +1599,7 @@ transmitop=1,10
 opbase=Unburden
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_36, topstat_lore:build_layer, 40, "Unburden", "Restores run energy based on your current Agility level", lore_unburden, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_36, topstat_lore:build_layer, 40, "Unburden", "Restores run energy based on your current Agility level", lore_unburden, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:136
@@ -1614,7 +1614,7 @@ targetmask=loc
 opbase=Multichop
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_35, topstat_lore:build_layer, 33, "Multichop", "Cuts up to 3 logs from a nearby tree", lore_multichop, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_35, topstat_lore:build_layer, 33, "Multichop", "Cuts up to 3 logs from a nearby tree", lore_multichop, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:137
@@ -1628,7 +1628,7 @@ transmitop=1,10
 opbase=Abyssal Stealth
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_34, topstat_lore:build_layer, 62, "Abyssal Stealth", "Boosts your Thieving and Agility", lore_abyssal_stealth, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_34, topstat_lore:build_layer, 62, "Abyssal Stealth", "Boosts your Thieving and Agility", lore_abyssal_stealth, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:138
@@ -1642,7 +1642,7 @@ transmitop=1,10
 opbase=Fish Rain
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_33, topstat_lore:build_layer, 56, "Fish Rain", "Makes fish appear nearby", lore_fish_rain, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_33, topstat_lore:build_layer, 56, "Fish Rain", "Makes fish appear nearby", lore_fish_rain, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:139
@@ -1656,7 +1656,7 @@ transmitop=1,10
 opbase=Egg Spawn
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_32, topstat_lore:build_layer, 10, "Egg Spawn", "Spawns red spiders' eggs nearby", lore_egg_spawn, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_32, topstat_lore:build_layer, 10, "Egg Spawn", "Spawns red spiders' eggs nearby", lore_egg_spawn, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:140
@@ -1670,7 +1670,7 @@ transmitop=1,10
 opbase=Thieving Fingers
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_31, topstat_lore:build_layer, 47, "Thieving Fingers", "Boosts your Thieving", lore_thieving_fingers, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_31, topstat_lore:build_layer, 47, "Thieving Fingers", "Boosts your Thieving", lore_thieving_fingers, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:141
@@ -1684,7 +1684,7 @@ transmitop=1,10
 opbase=Fruitfall
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_30, topstat_lore:build_layer, 69, "Fruitfall", "Produces random fruit nearby", lore_fruitfall, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_30, topstat_lore:build_layer, 69, "Fruitfall", "Produces random fruit nearby", lore_fruitfall, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:142
@@ -1699,7 +1699,7 @@ targetmask=npc,player
 opbase=Evil Flames
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_29, topstat_lore:build_layer, 42, "Evil Flames", "Causes Magic-based damage and drains target's Ranged", lore_evil_flames, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_29, topstat_lore:build_layer, 42, "Evil Flames", "Causes Magic-based damage and drains target's Ranged", lore_evil_flames, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:143
@@ -1713,7 +1713,7 @@ transmitop=1,10
 opbase=Stony Shell
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_28, topstat_lore:build_layer, 16, "Stony Shell", "Boosts your Defence by 4.", lore_stony_shell, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_28, topstat_lore:build_layer, 16, "Stony Shell", "Boosts your Defence by 4.", lore_stony_shell, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:144
@@ -1727,7 +1727,7 @@ transmitop=1,10
 opbase=Herbcall
 op1=Cast
 op10= 
-onload=script2472(event_com, topstat_lore:com_27, topstat_lore:build_layer, 41, "Herbcall", "Has a chance to produce a grimy herb", lore_herbcall, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_27, topstat_lore:build_layer, 41, "Herbcall", "Has a chance to produce a grimy herb", lore_herbcall, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:145
@@ -1742,7 +1742,7 @@ targetmask=npc,player
 opbase=Vampire Touch
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_26, topstat_lore:build_layer, 31, "Vampire Touch", "A magical attack that may also heal 2 of your Hitpoints", lore_vampire_touch, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_26, topstat_lore:build_layer, 31, "Vampire Touch", "A magical attack that may also heal 2 of your Hitpoints", lore_vampire_touch, 1, null, 0, null, 0, null, 0)
 onmouseleave=deltooltip(topstat_lore:build_layer)
 
 // 747:146
@@ -1757,7 +1757,7 @@ targetmask=obj
 opbase=Rise From The Ashes
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_25, topstat_lore:build_layer, 72, "Rise From The Ashes", "The miracle of life. Must target 'Ashes'.", lore_rise_from_the_ashes, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_25, topstat_lore:build_layer, 72, "Rise From The Ashes", "The miracle of life. Must target 'Ashes'.", lore_rise_from_the_ashes, 1, null, 0, null, 0, null, 0)
 
 // 747:147
 [com_147]
@@ -1771,7 +1771,7 @@ targetmask=npc,player
 opbase=Dreadfowl Strike
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_24, topstat_lore:build_layer, 4, "Dreadfowl Strike", "A magical attack", lore_dreadfowl_strike, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_24, topstat_lore:build_layer, 4, "Dreadfowl Strike", "A magical attack", lore_dreadfowl_strike, 1, null, 0, null, 0, null, 0)
 
 // 747:148
 [com_148]
@@ -1785,7 +1785,7 @@ targetmask=npc
 opbase=Wolf Howl
 op10= 
 targetverb=Cast
-onload=script2472(event_com, topstat_lore:com_23, topstat_lore:build_layer, 1, "Howl", "Makes NPCs flee for a short time", lore_howl, 1, null, 0, null, 0, null, 0)
+onload=clientscript_2472(event_com, topstat_lore:com_23, topstat_lore:build_layer, 1, "Howl", "Makes NPCs flee for a short time", lore_howl, 1, null, 0, null, 0, null, 0)
 
 // 747:149
 [lore_nullspell]

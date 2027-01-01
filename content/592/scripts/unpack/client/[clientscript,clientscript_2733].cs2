@@ -1,0 +1,54 @@
+// 2733
+[clientscript,clientscript_2733]
+switch_int (%character_part) {
+    case default :
+        if (%playerdesign3_slotvarc ! 0) {
+            if (%playerdesign3_slotvarc ! -1) {
+                %playerdesign3_slotvarc = 0;
+            }
+            ~clientscript_2739(interface_900:com_33);
+        }
+        ~clientscript_2738;
+    case 1 :
+        if (%playerdesign3_slotvarc ! 1) {
+            %playerdesign3_slotvarc = 1;
+            ~clientscript_2739(interface_900:com_37);
+        }
+        ~clientscript_2738;
+    case 2 :
+        if (%playerdesign3_slotvarc ! 2) {
+            %playerdesign3_slotvarc = 2;
+            ~clientscript_2739(interface_900:com_41);
+        }
+        ~clientscript_2738;
+    case 3 :
+        if (%playerdesign3_slotvarc ! 3) {
+            %playerdesign3_slotvarc = 3;
+            ~clientscript_2739(interface_900:com_45);
+        }
+        ~clientscript_2738;
+    case 4 :
+        if (%playerdesign3_slotvarc ! 4) {
+            %playerdesign3_slotvarc = 4;
+            ~clientscript_2739(interface_900:com_49);
+        }
+        ~clientscript_2738;
+    case 5 :
+        if (%playerdesign3_slotvarc ! 5) {
+            %playerdesign3_slotvarc = 5;
+            ~clientscript_2739(interface_900:com_53);
+        }
+        ~clientscript_2738;
+    case 6 :
+        if (%playerdesign3_slotvarc ! 6) {
+            %playerdesign3_slotvarc = 6;
+            ~clientscript_2739(interface_900:com_57);
+        }
+        ~clientscript_2738;
+    case 7 :
+        if (%playerdesign3_slotvarc ! 7) {
+            %playerdesign3_slotvarc = 7;
+            ~clientscript_2739(interface_900:com_61);
+        }
+        ~clientscript_2738;
+}

@@ -1,7 +1,7 @@
 // 2282
 [proc,clientscript_2282]
 %varclient_732 = -1;
-def_int $int0 = ~script2201(%varclient_1214);
+def_int $int0 = ~clientscript_2201(%varclient_1214);
 if ($int0 = -1 | $int0 < 0) {
     if (%loginscreen_focus = 8) {
         %varclient_1214 = ^string_empty;
@@ -11,7 +11,7 @@ if ($int0 = -1 | $int0 < 0) {
     if_settext(loginscreen:com_125, %varclient_1214);
     return;
 }
-def_int $int1 = ~script2201(substring(tostring(op6303), 2, 4));
+def_int $int1 = ~clientscript_2201(substring(tostring(op6303), 2, 4));
 if (op6303 < 2009) {
     $int1 = 9;
 }

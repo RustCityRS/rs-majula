@@ -100,7 +100,7 @@ if ($int8 > 0) {
             }
             if_settext(interface_589:com_1, "<col=ff9b00>Owner: <col=ffffff><$string0>...");
             if_setonmouserepeat(interface_589:com_1, "clientscript_1597(event_com, clan_getchatownername, event_mousex, event_mousey, interface_589:com_18, interface_589:tooltip, interface_589:tooltip_text)");
-            if_setonmouseleave(interface_589:com_1, "script1599(interface_589:tooltip, interface_589:tooltip_text)");
+            if_setonmouseleave(interface_589:com_1, "clientscript_1599(interface_589:tooltip, interface_589:tooltip_text)");
         } else {
             if_settext(interface_589:com_1, "<col=ff9b00>Owner: <col=ffffff><clan_getchatownername>");
         }
@@ -112,7 +112,7 @@ if ($int8 > 0) {
     if_sethide(interface_589:drag_layer, false);
     if (op6128 = 1) {
         if_setop(interface_589:drag_layer, 1, "Drag");
-        if_setonop(interface_589:drag_layer, "script1601");
+        if_setonop(interface_589:drag_layer, "clientscript_1601");
     } else {
         if_clearops(interface_589:drag_layer);
     }

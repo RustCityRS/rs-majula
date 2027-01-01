@@ -29,7 +29,7 @@ if ($int7 <= 0) {
     if_settext(lobbyscreen_pane_friendschat:clan_detail_owner_text, "None");
     if_settext(lobbyscreen_pane_friendschat:clan_join_button_text, "Join Chat Channel");
     if_setop(lobbyscreen_pane_friendschat:clan_join_button, 1, "Join Chat Channel");
-    ~script4560("You are not currently in a Friends Chat channel.<br><br>Use the button below if you wish to join a chat channel.", $component3);
+    ~clientscript_4560("You are not currently in a Friends Chat channel.<br><br>Use the button below if you wish to join a chat channel.", $component3);
     if_setsize(lobbyscreen_pane_friendschat:clan_vdiv, if_getwidth(lobbyscreen_pane_friendschat:clan_vdiv), if_getheight(lobbyscreen_pane_friendschat:clan_titles), ^setsize_abs, ^setsize_abs);
     if_setscrollsize(lobbyscreen_pane_friendschat:clan_main, 0, 0);
     if_setscrollpos(lobbyscreen_pane_friendschat:clan_main, 0, 0);
@@ -50,8 +50,8 @@ if ($int7 <= 0) {
         } else {
             cc_setcolour(0x292016);
         }
-        cc_setonmouseover("script4561($component3, $int8, $int16)");
-        cc_setonmouseleave("script4563($component3, $int8)");
+        cc_setonmouseover("clientscript_4561($component3, $int8, $int16)");
+        cc_setonmouseleave("clientscript_4563($component3, $int8)");
         if (clan_isself($int8) = false) {
             cc_setonop("lobbyscreen_pane_friendschat_op($string1, event_op)");
             if (friend_test(removetags($string1)) = true) {
@@ -66,7 +66,7 @@ if ($int7 <= 0) {
         if (clan_getchatrank >= clan_getchatminkick & clan_getchatrank > $int16) {
             cc_setop(10, "Kick/ban <$string0>");
         }
-        ~cc_add_graphic($component1, $int8, 9, 9, 5, calc($int12 + 2), ~script1599($int16), false, false, false, 0);
+        ~cc_add_graphic($component1, $int8, 9, 9, 5, calc($int12 + 2), ~clientscript_1599($int16), false, false, false, 0);
         ~cc_add_text($component0, $int8, 0, $int9, $int10, $int12, $string0, ^white, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
         cc_setsize($int10, $int9, ^setsize_minus, ^setsize_abs);
         cc_setmaxlines(1);
@@ -117,4 +117,4 @@ if ($int7 <= 0) {
         ~scrollbar_resize(lobbyscreen_pane_friendschat:clan_build_layer_scroll, lobbyscreen_pane_friendschat:clan_main, 0);
     }
 }
-~script4573;
+~clientscript_4573;

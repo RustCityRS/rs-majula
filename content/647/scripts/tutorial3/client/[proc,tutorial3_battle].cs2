@@ -9,7 +9,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(1, 0, ~tutorial3_coord(0_57_77_32_20, $coord1), 100, ~tutorial3_coord(0_57_77_32_20, $coord1), 100, 0);
         spline_addpoint(1, 1, ~tutorial3_coord(0_57_77_32_25, $coord1), 100, ~tutorial3_coord(0_57_77_32_25, $coord1), 100, 0);
         cam_movealong(0, 0, 100, 140, 1, 0);
-        if_setontimer($component0, "script2771($component0, clientclock)");
+        if_setontimer($component0, "clientscript_2771($component0, clientclock)");
     case 2 :
         if_setontimer($component0, null);
         spline_new(0, 10);
@@ -36,7 +36,7 @@ switch_int (%tutorial3_cutscene_tracker) {
         spline_addpoint(1, 8, ~tutorial3_coord(0_57_77_32_18, $coord1), 360, ~tutorial3_coord(0_57_77_32_18, $coord1), 360, 0);
         spline_addpoint(1, 9, ~tutorial3_coord(0_57_77_32_17, $coord1), 355, ~tutorial3_coord(0_57_77_32_17, $coord1), 355, 0);
         spline_addpoint(1, 10, ~tutorial3_coord(0_57_77_32_17, $coord1), 350, ~tutorial3_coord(0_57_77_32_17, $coord1), 350, 0);
-        if_setoncamfinished($component0, "script2772($component0, 1)");
+        if_setoncamfinished($component0, "clientscript_2772($component0, 1)");
         cam_movealong(0, 0, 3000, 2500, 1, 0);
         sound_synth(synth_6645, 1, 0);
     case 3 :

@@ -23,7 +23,7 @@ if ($key0 = ^key_left) {
     $string1 = append($string1, substring($string0, %varclient_1660, string_length($string0)));
     %varclient_1660 = calc(%varclient_1660 + string_length($string2));
 } else {
-    $string1, %varclient_1660 = ~script802(%varclient_1660, $string0, 3, $key0, $char1);
+    $string1, %varclient_1660 = ~clientscript_802(%varclient_1660, $string0, 3, $key0, $char1);
 }
 if_settext(lobbyscreen:com_306, $string1);
 def_int $int2 = stringwidth(substring($string1, 0, %varclient_1660), op1028(lobbyscreen:com_306));
@@ -32,4 +32,4 @@ if (calc($int2 + 4) > if_getwidth(lobbyscreen:com_305)) {
     $int3 = calc(-4 - ($int2 - if_getwidth(lobbyscreen:com_305)));
 }
 if_setposition(lobbyscreen:com_306, $int3, if_gety(lobbyscreen:com_306), ^setpos_abs_left, ^setpos_abs_top);
-if_setposition(lobbyscreen:com_307, ~script1551(%varclient_1660, $string1, op1028(lobbyscreen:com_306), $int3), if_gety(lobbyscreen:com_307), ^setpos_abs_left, ^setpos_abs_top);
+if_setposition(lobbyscreen:com_307, ~clientscript_1551(%varclient_1660, $string1, op1028(lobbyscreen:com_306), $int3), if_gety(lobbyscreen:com_307), ^setpos_abs_left, ^setpos_abs_top);

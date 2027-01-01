@@ -4,7 +4,7 @@ if_sethide($component1, false);
 if_sethide($component2, false);
 if_sethide($component3, false);
 if_setontimer($component4, "clientscript_264($component2, $int5)");
-if_setonmouserepeat($component2, "script257(event_mousex, event_mousey)");
+if_setonmouserepeat($component2, "clientscript_257(event_mousex, event_mousey)");
 %varclient_804 = false;
 if (cc_find($component0, 1) = true) {
     cc_setonmouseover(null);
@@ -38,10 +38,10 @@ while ($int8 < $int7) {
     cc_settextfont(p11_full);
     cc_setcolour(0x663300);
     cc_setonmouserepeat("clientscript_265($int8, $int5)");
-    cc_setonclick("script259($component0, $component1, $component2, $component3, $component4, $string0, $int5)");
+    cc_setonclick("clientscript_259($component0, $component1, $component2, $component3, $component4, $string0, $int5)");
     $int8 = calc($int8 + 1);
 }
 ~scrollbar_vertical($component3, $component2, "scrollbar_parchment_dragger_v2,3", "scrollbar_parchment_dragger_v2,0", "scrollbar_parchment_dragger_v2,1", "scrollbar_parchment_dragger_v2,2", "scrollbar_parchment_v2,0", "scrollbar_parchment_v2,1");
 if (cc_find($component3, 1) = true) {
-    ~scrollbar_vertical_doscroll($component3, $component2, calc(15 * ~script270($int5)), true);
+    ~scrollbar_vertical_doscroll($component3, $component2, calc(15 * ~clientscript_270($int5)), true);
 }

@@ -1,0 +1,22 @@
+// 2850
+[clientscript,clientscript_2850]
+%machinima_livecamera_height = 500;
+%machinima_livecamera_position = movecoord(coord, 0, 0, -8);
+%machinima_livecamera_lookatposition = 0;
+%machinima_livecamera_lookatpositioncoord = coord;
+%machinima_livecamera_lookatheight = 450;
+%machinima_livecamera_targetmode = 0;
+cam_moveto(%machinima_livecamera_position, %machinima_livecamera_height, 10, 3);
+cam_lookat(~clientscript_2865(%machinima_livecamera_position, %machinima_livecamera_lookatposition), %machinima_livecamera_lookatheight, 10, 3);
+%machinima_compass_angle = 0;
+%machinima_compass_current_angle = 0;
+if_setonkey(machinima_livecamera:blockclick, "clientscript_2851(event_com, event_keycode, 0)");
+if_sethide(machinima_livecamera:com_54, false);
+if_sethide(machinima_livecamera:compasslayer, false);
+if_sethide(machinima_livecamera:com_33, true);
+if_setgraphic(machinima_livecamera:mode_icon, "catcon_catapult_icons,8");
+if_settext(machinima_livecamera:message_text, "You are now in Aim Mode");
+if_setontimer(machinima_livecamera:blockclick, "clientscript_2853(machinima_livecamera:blockclick, clientclock)");
+if_setontimer(machinima_livecamera:compasslayer, "clientscript_2852(machinima_livecamera:compasslayer)");
+if_sethide(machinima_livecamera:exithint, false);
+if_setontimer(machinima_livecamera:exithint, "clientscript_2870(event_com, calc(clientclock + 150))");

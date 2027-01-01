@@ -699,7 +699,7 @@ ymode=abs_bottom
 layer=com_86
 noclickthrough=yes
 onload=subchanged_init(event_com)
-onvartransmit=script1389{cutscene_var}
+onvartransmit=clientscript_1389{cutscene_var}
 
 // 746:64
 [com_64]
@@ -1047,9 +1047,9 @@ op2=Toggle XP Pop-up
 op3=Setup
 op10= 
 opcursor2=cursor_info
-onmouseover=script1179
-onmouseleave=script1180
-onop=script811(event_op)
+onmouseover=clientscript_1179
+onmouseleave=clientscript_1180
+onop=clientscript_811(event_op)
 
 // 746:97
 [stones_off]
@@ -1820,8 +1820,8 @@ heightmode=minus
 layer=com_72
 transmitop=10
 op10= 
-onvarctransmit=script28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
-onvarcstrtransmit=script28(event_com){last_clanchannelowner}
+onvarctransmit=clientscript_28(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}
+onvarcstrtransmit=clientscript_28(event_com){last_clanchannelowner}
 
 // 746:149
 [side_border]
@@ -2853,7 +2853,7 @@ layer=com_54
 noclickthrough=yes
 transmitop=1
 op1=Face North
-onload=script2758(event_com)
+onload=clientscript_2758(event_com)
 
 // 746:236
 [logoutbutton]

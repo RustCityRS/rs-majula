@@ -1,6 +1,6 @@
 // 1369
 [clientscript,worldmap_init](component $component0, component $component1, component $component2, component $component3, component $component4, component $component5, component $component6, component $component7, component $component8, component $component9)
-~script1088($component0, 0);
+~clientscript_1088($component0, 0);
 def_maparea $maparea10 = null;
 if (%worldmap_focus ! null) {
     $maparea10 = worldmap_getmap(%worldmap_focus);
@@ -8,7 +8,7 @@ if (%worldmap_focus ! null) {
         $maparea10 = main;
     }
 }
-$maparea10 = ~script2785($maparea10);
+$maparea10 = ~clientscript_2785($maparea10);
 if (worldmap_coordinmap(%worldmap_focus, $maparea10) = true) {
     worldmap_setmap_coord_override($maparea10, %worldmap_focus);
 } else {

@@ -2,13 +2,13 @@
 [proc,inventory_setophelds](obj $obj0)
 switch_obj ($obj0) {
     case mourning_teleport_crystal_4, mourning_teleport_crystal_3, mourning_teleport_crystal_2, mourning_teleport_crystal_1 :
-        ~script2411($obj0);
+        ~clientscript_2411($obj0);
         return;
     case atlum_ring_med, atlum_ring_elite, atlum_ring_hard :
-        ~script2431($obj0);
+        ~clientscript_2431($obj0);
         return;
     case rand_reward_coal_bag :
-        ~script1273($obj0);
+        ~clientscript_1273($obj0);
         return;
 }
 cc_setonvartransmit(null);

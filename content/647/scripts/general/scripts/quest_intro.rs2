@@ -8,7 +8,7 @@
 // The text is the quest's cache struct: param_845 the name, param_948 the start point, param_949
 // the required items, param_950 combat, param_951 the rewards, param_952 the picture (cache
 // struct_512's 2379 is the 50x50 chef's hat the Cook's recording shows). No clientscript fills
-// the window or calls its layout procs (script2827 for the requirements row, 2828 for the
+// the window or calls its layout procs (clientscript_2827 for the requirements row, 2828 for the
 // items, 4074 for the rewards: each sizes its row and adds a scrollbar past 48 px), so the server
 // sets the text and runs them.
 //
@@ -38,7 +38,7 @@ if (struct_param($quest, param_872) > 0) {
     $requirements = "Level <tostring(struct_param($quest, param_872))> <~stat_name(struct_param($quest, param_871))>";
 }
 if_settext(quest_intro:req_field, $requirements);
-runclientscript("script2827($requirements)");
+runclientscript("clientscript_2827($requirements)");
 if_settext(quest_intro:combat_field, struct_param($quest, param_950));
 // A quest whose cache struct has no picture (Lost Tribe's struct_580) leaves the picture empty.
 // A quest whose cache struct gives no picture (param_952 null, e.g. Back to my Roots' struct_639)
@@ -86,13 +86,13 @@ while (true) {
             if_sethide(quest_intro:items_hide_show_layer, true);
             if_sethide(quest_intro:items_text_details_layer, false);
             if_settext(quest_intro:items_field, $text);
-            runclientscript("script2828($text)");
+            runclientscript("clientscript_2828($text)");
         case quest_intro:hidden_button_txt :
             $text = struct_param($quest, param_951);
             if_sethide(quest_intro:hide_show_layer, true);
             if_sethide(quest_intro:text_details_layer, false);
             if_settext(quest_intro:rewards_field, $text);
-            runclientscript("script4074($text)");
+            runclientscript("clientscript_4074($text)");
         case quest_intro:objective_set, quest_intro:objective_text :
             if (%varplayerbit_6924 = 0) {
                 %varplayerbit_6924 = 1;

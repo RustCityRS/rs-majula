@@ -28,7 +28,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_30, 9731)
 onmouseleave=graphic_swapper(interface_429:com_30, "options_slider_five,5")
-onclick=script1764(interface_429:com_35, interface_429:com_36, 0, 0)
+onclick=clientscript_1764(interface_429:com_35, interface_429:com_36, 0, 0)
 
 // 429:3
 [com_3]
@@ -40,7 +40,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_34, 9735)
 onmouseleave=graphic_swapper(interface_429:com_34, "options_slider_five,9")
-onclick=script1764(interface_429:com_35, interface_429:com_36, 255, 0)
+onclick=clientscript_1764(interface_429:com_35, interface_429:com_36, 255, 0)
 
 // 429:4
 [com_4]
@@ -52,7 +52,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_37, 9731)
 onmouseleave=graphic_swapper(interface_429:com_37, "options_slider_five,5")
-onclick=script1764(interface_429:com_42, interface_429:com_43, 0, 1)
+onclick=clientscript_1764(interface_429:com_42, interface_429:com_43, 0, 1)
 
 // 429:5
 [com_5]
@@ -64,7 +64,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_41, 9735)
 onmouseleave=graphic_swapper(interface_429:com_41, "options_slider_five,9")
-onclick=script1764(interface_429:com_35, interface_429:com_36, 127, 1)
+onclick=clientscript_1764(interface_429:com_35, interface_429:com_36, 127, 1)
 
 // 429:6
 [com_6]
@@ -76,7 +76,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_45, 9731)
 onmouseleave=graphic_swapper(interface_429:com_45, "options_slider_five,5")
-onclick=script1764(interface_429:com_50, interface_429:com_51, 0, 2)
+onclick=clientscript_1764(interface_429:com_50, interface_429:com_51, 0, 2)
 
 // 429:7
 [com_7]
@@ -88,7 +88,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_49, 9735)
 onmouseleave=graphic_swapper(interface_429:com_49, "options_slider_five,9")
-onclick=script1764(interface_429:com_50, interface_429:com_51, 127, 2)
+onclick=clientscript_1764(interface_429:com_50, interface_429:com_51, 127, 2)
 
 // 429:8
 [com_8]
@@ -100,7 +100,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_53, 9731)
 onmouseleave=graphic_swapper(interface_429:com_53, "options_slider_five,5")
-onclick=script1764(interface_429:com_58, interface_429:com_59, 0, 3)
+onclick=clientscript_1764(interface_429:com_58, interface_429:com_59, 0, 3)
 
 // 429:9
 [com_9]
@@ -112,7 +112,7 @@ height=16
 layer=com_0
 onmouseover=graphic_swapper(interface_429:com_57, 9735)
 onmouseleave=graphic_swapper(interface_429:com_57, "options_slider_five,9")
-onclick=script1764(interface_429:com_58, interface_429:com_59, 127, 3)
+onclick=clientscript_1764(interface_429:com_58, interface_429:com_59, 127, 3)
 
 // 429:10
 [com_10]
@@ -180,7 +180,7 @@ textalignh=right
 textalignv=centre
 textshadow=yes
 colour=0xc8c8c8
-onload=script1155
+onload=clientscript_1155
 
 // 429:16
 [com_16]
@@ -319,7 +319,7 @@ height=32
 xmode=abs_centre
 layer=com_11
 graphic="options_icons,2"
-onload=script1164
+onload=clientscript_1164
 onmouseleave=deltooltip(interface_429:com_22)
 onmouserepeat=clientscript_5332(interface_429:com_23, interface_429:com_22, "Sound Effects", 25, 75)
 
@@ -331,7 +331,7 @@ height=32
 xmode=abs_centre
 layer=com_10
 graphic="options_icons,1"
-onload=script1158
+onload=clientscript_1158
 onmouseleave=deltooltip(interface_429:com_20)
 onmouserepeat=clientscript_5332(interface_429:com_21, interface_429:com_20, "Music", 25, 75)
 
@@ -393,7 +393,7 @@ width=118
 height=16
 ymode=abs_bottom
 layer=com_10
-onclick=script1764(interface_429:com_35, interface_429:com_36, event_mousex, 0)
+onclick=clientscript_1764(interface_429:com_35, interface_429:com_36, event_mousex, 0)
 
 // 429:36
 [com_36]
@@ -404,7 +404,7 @@ layer=com_35
 graphic=graphic_1465
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(interface_429:com_35, interface_429:com_36, event_mousex, 0)
+ondragcomplete=clientscript_1764(interface_429:com_35, interface_429:com_36, event_mousex, 0)
 
 // 429:37
 [com_37]
@@ -464,7 +464,7 @@ width=118
 height=16
 ymode=abs_bottom
 layer=com_11
-onclick=script1764(interface_429:com_35, interface_429:com_36, event_mousex, 1)
+onclick=clientscript_1764(interface_429:com_35, interface_429:com_36, event_mousex, 1)
 
 // 429:43
 [com_43]
@@ -475,7 +475,7 @@ layer=com_42
 graphic=graphic_1465
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(interface_429:com_35, interface_429:com_36, event_mousex, 1)
+ondragcomplete=clientscript_1764(interface_429:com_35, interface_429:com_36, event_mousex, 1)
 
 // 429:44
 [com_44]
@@ -485,7 +485,7 @@ height=32
 xmode=abs_centre
 layer=com_12
 graphic="options_icons,14"
-onload=script1161
+onload=clientscript_1161
 onmouseleave=deltooltip(interface_429:com_24)
 onmouserepeat=clientscript_5332(interface_429:com_25, interface_429:com_24, "Ambient Sounds", 25, 75)
 
@@ -547,7 +547,7 @@ width=118
 height=16
 ymode=abs_bottom
 layer=com_12
-onclick=script1764(interface_429:com_50, interface_429:com_51, event_mousex, 2)
+onclick=clientscript_1764(interface_429:com_50, interface_429:com_51, event_mousex, 2)
 
 // 429:51
 [com_51]
@@ -558,7 +558,7 @@ layer=com_50
 graphic=graphic_1465
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(interface_429:com_50, interface_429:com_51, event_mousex, 2)
+ondragcomplete=clientscript_1764(interface_429:com_50, interface_429:com_51, event_mousex, 2)
 
 // 429:52
 [com_52]
@@ -630,7 +630,7 @@ width=118
 height=16
 ymode=abs_bottom
 layer=com_13
-onclick=script1764(interface_429:com_58, interface_429:com_59, event_mousex, 3)
+onclick=clientscript_1764(interface_429:com_58, interface_429:com_59, event_mousex, 3)
 
 // 429:59
 [com_59]
@@ -641,4 +641,4 @@ layer=com_58
 graphic=graphic_1465
 dragdepth=1
 dragrenderbehaviour=1
-ondragcomplete=script1764(interface_429:com_58, interface_429:com_59, event_mousex, 3)
+ondragcomplete=clientscript_1764(interface_429:com_58, interface_429:com_59, event_mousex, 3)

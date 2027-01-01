@@ -5,7 +5,7 @@ def_component $component1 = toplevel_fullscreen:chattop;
 def_component $component2 = toplevel_fullscreen:com_65;
 def_int $int3 = if_gety($component2);
 def_int $int4 = if_getheight($component0);
-if (~script1653 = true) {
+if (~clientscript_1653 = true) {
     ~chatbox_resize_reset(false);
     if_sethide($component0, true);
     return;

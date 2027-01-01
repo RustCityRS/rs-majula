@@ -17,14 +17,14 @@ if ($component0 = loginscreen:com_393) {
     ~graphics_options_rebuild(detailget_toolkit, getwindowmode, -1, -1, 0);
     ~loginscreen_musicvol(loginscreen:com_492, loginscreen:music_slider);
     if_sethide(loginscreen:com_393, false);
-    ~script2709(290, 338, 49);
+    ~clientscript_2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:com_393, true);
 }
 if ($component0 = loginscreen:windowmode_confirm) {
     %loginscreen_focus = 23;
     if_sethide(loginscreen:windowmode_confirm, false);
-    ~script2709(290, 338, 49);
+    ~clientscript_2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:windowmode_confirm, true);
     if_setonclick(loginscreen:windowmode_confirm_yes, null);
@@ -33,7 +33,7 @@ if ($component0 = loginscreen:windowmode_confirm) {
 if ($component0 = loginscreen:com_395) {
     if_sethide(loginscreen:com_395, false);
     if_setonclick(loginscreen:com_446, null);
-    if_setontimer(loginscreen:com_10, "script1180");
+    if_setontimer(loginscreen:com_10, "clientscript_1180");
     if (map_world = -1) {
         if_settext(loginscreen:com_445, "World: Auto");
     } else {
@@ -47,7 +47,7 @@ if ($component0 = loginscreen:com_395) {
     } else {
         %loginscreen_focus = 1;
     }
-    ~script2709(290, 338, 49);
+    ~clientscript_2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:com_395, true);
     %varclient_1121 = ^string_empty;
@@ -74,7 +74,7 @@ if ($component0 = loginscreen:general_messages) {
         if_sethide(loginscreen:com_400, true);
     }
     if_sethide(loginscreen:general_messages, false);
-    ~script2709(290, 338, 49);
+    ~clientscript_2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:general_messages, true);
     if_settext(loginscreen:com_400, ^string_empty);
@@ -82,7 +82,7 @@ if ($component0 = loginscreen:general_messages) {
 }
 if ($component0 = loginscreen:com_11) {
     if_sethide(loginscreen:com_11, false);
-    ~script2709(754, 425, 10);
+    ~clientscript_2709(754, 425, 10);
     ~create_setup;
 } else {
     if_sethide(loginscreen:com_11, true);
@@ -102,7 +102,7 @@ if ($component0 = loginscreen:com_397) {
     ~loginscreen_bgsoundvol(loginscreen:com_428, loginscreen:com_435);
     ~loginscreen_stereo;
     if_sethide(loginscreen:com_397, false);
-    ~script2709(290, 338, 49);
+    ~clientscript_2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:com_397, true);
 }
@@ -110,7 +110,7 @@ if ($component0 = loginscreen:com_167) {
     ~clientscript_1873;
     if_sethide(loginscreen:com_167, false);
     if_sethide(loginscreen:com_166, true);
-    ~script2709(754, -10, 0);
+    ~clientscript_2709(754, -10, 0);
     worldlist_pingworlds(true);
 } else {
     if_sethide(loginscreen:com_167, true);
@@ -119,7 +119,7 @@ if ($component0 = loginscreen:com_167) {
 if ($component0 = loginscreen:create_success) {
     %loginscreen_focus = 22;
     if_sethide(loginscreen:create_success, false);
-    ~script2709(754, 440, 0);
+    ~clientscript_2709(754, 440, 0);
 } else {
     if_sethide(loginscreen:create_success, true);
 }

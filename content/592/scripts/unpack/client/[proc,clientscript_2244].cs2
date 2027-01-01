@@ -3,7 +3,7 @@
 if_sethide(loginscreen:com_29, false);
 if_sethide(loginscreen:com_30, false);
 if_sethide(loginscreen:com_31, false);
-if_setontimer(loginscreen:com_28, "script276(loginscreen:com_30)");
+if_setontimer(loginscreen:com_28, "clientscript_276(loginscreen:com_30)");
 if_setonmouserepeat(loginscreen:com_30, "clientscript_274(event_mousex, event_mousey)");
 %varclient_804 = false;
 if (cc_find(loginscreen:com_28, 1) = true) {
@@ -37,7 +37,7 @@ cc_settextshadow(false);
 cc_settextfont(p11_full);
 cc_setcolour(0x663300);
 cc_setonmouserepeat("clientscript_2249($int1)");
-cc_setonclick("script2245($string0)");
+cc_setonclick("clientscript_2245($string0)");
 def_int $int2 = 0;
 $int1 = calc($int1 + 1);
 while ($int2 < $int0) {
@@ -51,7 +51,7 @@ while ($int2 < $int0) {
     cc_settextfont(p11_full);
     cc_setcolour(0x663300);
     cc_setonmouserepeat("clientscript_2249($int1)");
-    cc_setonclick("script2245($string0)");
+    cc_setonclick("clientscript_2245($string0)");
     $int2 = calc($int2 + 1);
     $int1 = calc($int1 + 1);
 }

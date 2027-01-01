@@ -1,0 +1,19 @@
+// 2432
+[clientscript,clientscript_2432](component $component0)
+if_setonclick($component0, null);
+switch_int (%varclient_768) {
+    case 0 :
+        if_settext($component0, "You do not currently have an email address registered. Click <col=0557ab><u=0557ab>here</u></col> to register.");
+        if_setonclick($component0, "clientscript_2334");
+    case 1 :
+        if_settext($component0, "You have registered your email address. We are currently waiting for your parent to confirm their email address.");
+    case 2 :
+        if_settext($component0, "Your email address is currently pending confirmation.");
+    case 3 :
+        if_settext($component0, "Your email address is now registered.");
+    case 4 :
+        if_settext($component0, "Your account no longer has a registered email address.");
+    case default :
+        if_settext($component0, "You do not currently have an email address registered. Click <col=0557ab><u=0557ab>here</u></col> to register.");
+        if_setonclick($component0, "clientscript_2334");
+}

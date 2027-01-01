@@ -11,7 +11,7 @@ if ($int1 = 999) {
 if ($int2 = 999) {
     $int2 = %varplayerbit_8580;
 }
-~script4017($int0);
+~clientscript_4017($int0);
 if_setgraphic(task_main:area_selected_icon, enum(int, graphic, enum_3491, $int0));
 if_settext(task_main:area_selected, enum(int, string, enum_3487, $int0));
 if_sethide(task_main:area_selected, false);
@@ -32,10 +32,10 @@ if_sethide(task_main:area_scroll, true);
 def_int $int4 = 0;
 if_sethide(task_main:menu_window, false);
 if (%varplayerbit_9030 = 1) {
-    $int4 = ~script4243;
+    $int4 = ~clientscript_4243;
     if_sethide(task_main:menu_window, true);
 } else if ($int3 = 4091) {
-    $int4 = ~script3988($int0);
+    $int4 = ~clientscript_3988($int0);
 } else {
     $int4 = ~task_main_listitemloop($int3, $int1, $int2);
 }

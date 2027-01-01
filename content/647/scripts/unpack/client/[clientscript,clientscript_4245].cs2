@@ -1,0 +1,7 @@
+// 4245
+[clientscript,clientscript_4245](int $int0, int $int1, int $int2, colour $colour3, graphic $graphic4, string $string0)
+if (getwindowmode >= ^windowmode_resizable) {
+    ~clientscript_4248($string0, $int0, $int1, $int2, $colour3, $graphic4);
+} else {
+    ~clientscript_4247($string0, $int0, $int1, $int2, $colour3, $graphic4);
+}

@@ -25,8 +25,8 @@ while ($int1 >= 0) {
             cc_setcolour(0x678ab0);
             cc_settrans(255);
             cc_setfill(true);
-            cc_setonmouseover("script237(event_comsubid)");
-            cc_setonmouseleave("script238(event_comsubid)");
+            cc_setonmouseover("clientscript_237(event_comsubid)");
+            cc_setonmouseleave("clientscript_238(event_comsubid)");
             cc_create(snapshot_main_v2:selected_name_layer, ^iftype_rectangle, if_getnextsubid(snapshot_main_v2:selected_name_layer));
             cc_setposition(0, calc($int2 * 14), ^setpos_abs_left, ^setpos_abs_top);
             cc_setsize(16384, 14, ^setsize_rel, ^setsize_abs);

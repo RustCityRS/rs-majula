@@ -594,8 +594,8 @@ hide=yes
 transmitop=1
 op1=Show bank
 onmouseleave=deltooltip(equip_screen2:tooltip)
-onop=script2318(event_op)
-onmouserepeat=script1160(event_com, event_comsubid, equip_screen2:tooltip, "Return to the bank", 25, 300)
+onop=clientscript_2318(event_op)
+onmouserepeat=clientscript_1160(event_com, event_comsubid, equip_screen2:tooltip, "Return to the bank", 25, 300)
 
 // 667:47
 [bank_button_graphics]

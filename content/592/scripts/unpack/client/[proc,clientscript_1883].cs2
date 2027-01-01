@@ -7,9 +7,9 @@ if ($int0 < 1) {
 def_int $int2 = 0;
 def_int $int3 = 0;
 if ($int1 < 24) {
-    $int2 = ~script1853;
+    $int2 = ~clientscript_1853;
     if ($int2 = $int0) {
-        ~script1857(0);
+        ~clientscript_1857(0);
         %varclient_545 = false;
         if (unknown_command_5420 = true) {
             if_settext(loginscreen:com_203, "<col=7f0000>Your changes cannot be saved because</col><br><col=7f0000>you are using the unsigned client.</col>");
@@ -19,9 +19,9 @@ if ($int1 < 24) {
         ~clientscript_1299;
         return;
     }
-    $int3 = ~script1854;
+    $int3 = ~clientscript_1854;
     if ($int3 = $int0) {
-        ~script1858(0);
+        ~clientscript_1858(0);
         %varclient_546 = false;
         if (unknown_command_5420 = true) {
             if_settext(loginscreen:com_203, "<col=7f0000>Your changes cannot be saved because</col><br><col=7f0000>you are using the unsigned client.</col>");
@@ -36,7 +36,7 @@ if ($int1 < 24) {
             if_settext(loginscreen:com_203, "<col=7f0000>Please delete one of your existing favourites before setting more.</col>");
             return;
         }
-        ~script1858($int0);
+        ~clientscript_1858($int0);
         %varclient_546 = false;
         if (unknown_command_5420 = true) {
             if_settext(loginscreen:com_203, "<col=7f0000>Your changes cannot be saved because</col><br><col=7f0000>you are using the unsigned client.</col>");
@@ -46,7 +46,7 @@ if ($int1 < 24) {
         ~clientscript_1299;
         return;
     }
-    ~script1857($int0);
+    ~clientscript_1857($int0);
     %varclient_545 = false;
     if (unknown_command_5420 = true) {
         if_settext(loginscreen:com_203, "<col=7f0000>Your changes cannot be saved because</col><br><col=7f0000>you are using the unsigned client.</col>");
@@ -65,13 +65,13 @@ def_int $int7 = 0;
 $int4, $string0, $int5, $string1, $int6, $int7 = worldlist_specific($int0);
 if ($int6 = -1) {
     if_settext(loginscreen:com_203, "World <tostring($int0)> is currently offline.<br>Please choose a different one.");
-    ~script1874;
+    ~clientscript_1874;
     return;
 }
 if (worldlist_switch($int0) = true) {
-    ~script1874;
+    ~clientscript_1874;
     ~loginscreen_setactivemenu(loginscreen:com_393);
     return;
 }
 if_settext(loginscreen:com_203, "Sorry, we couldn't contact World <tostring($int0)>.<br>Please choose a different one.");
-~script1874;
+~clientscript_1874;

@@ -176,7 +176,7 @@ while ($int24 < enum_getoutputcount(enum_201)) {
         .cc_setsize($int3, cc_getheight, ^setsize_abs, ^setsize_abs);
         .cc_setposition(calc(cc_getx + 2), cc_gety, ^setpos_abs_left, ^setpos_abs_top);
         $enum22 = struct_param($struct21, param_683);
-        $int25 = ~script829($struct21, $enum22);
+        $int25 = ~clientscript_829($struct21, $enum22);
         if ($struct21 ! struct_1009) {
             if ($int23 < $int25) {
                 .cc_setcolour(0xebe0bc);

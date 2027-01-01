@@ -16,14 +16,14 @@ switch_int ($key0) {
         %varclient_2300 = ^string_empty;
         if_settext(lobbyscreen_pane_clanchat:chat_input_text, escape(%varclient_2300));
         %lobby_caret_clan = string_length(%varclient_2300);
-        ~script1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
+        ~clientscript_1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
     case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-        %lobby_caret_clan = ~script1553($key0, %lobby_caret_clan, %varclient_2300);
-        ~script1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
+        %lobby_caret_clan = ~clientscript_1553($key0, %lobby_caret_clan, %varclient_2300);
+        ~clientscript_1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
     case null, ^key_backspace, ^key_del :
         if (char_isprintable($char1) = true | $key0 = ^key_backspace | $key0 = ^key_del) {
-            %varclient_2300, %lobby_caret_clan = ~script802(%lobby_caret_clan, %varclient_2300, 0, $key0, $char1);
+            %varclient_2300, %lobby_caret_clan = ~clientscript_802(%lobby_caret_clan, %varclient_2300, 0, $key0, $char1);
             if_settext(lobbyscreen_pane_clanchat:chat_input_text, escape(%varclient_2300));
-            ~script1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
+            ~clientscript_1390(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_2300);
         }
 }

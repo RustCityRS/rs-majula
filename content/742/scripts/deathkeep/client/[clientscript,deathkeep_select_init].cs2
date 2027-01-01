@@ -27,7 +27,7 @@ if_setoninvtransmit($component0, "deathkeep_select_update($int1){inv, worn}");
 ~deathkeep_select_update($int1);
 if_setposition(deathkeep_select:dropdown_container, ~if_getx_absolute(deathkeep_select:com_27), calc(~if_gety_absolute(deathkeep_select:com_27) + if_getheight(deathkeep_select:com_27) - 1), ^setpos_abs_left, ^setpos_abs_top);
 cc_deleteall(deathkeep_select:dropdown_container);
-~script4535(deathkeep_select:dropdown_container);
+~clientscript_4535(deathkeep_select:dropdown_container);
 ~deathkeep_select_dropdown(false);
 if_setonclick(deathkeep_select:com_29, "deathkeep_select_dropdown(true)");
 if_setonclick(deathkeep_select:dropdown_universe, "deathkeep_select_dropdown(false)");

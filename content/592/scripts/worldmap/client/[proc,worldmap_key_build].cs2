@@ -4,7 +4,7 @@ cc_deleteall($component1);
 def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 0;
-def_int $int7 = ~script285($component1, $int7);
+def_int $int7 = ~clientscript_285($component1, $int7);
 cc_create($component1, ^iftype_graphic, if_getnextsubid($component1));
 cc_setposition(0, $int7, ^setpos_abs_left, ^setpos_abs_top);
 cc_setsize(0, 5, ^setsize_minus, ^setsize_abs);

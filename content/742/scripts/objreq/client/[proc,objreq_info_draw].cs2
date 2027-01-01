@@ -37,7 +37,7 @@ if (%objreq_obj ! null) {
                 ~objreq_print_single(%objreq_wearable, ^settextalign_left, $int0);
             }
         }
-        $string0 = ~script912(%objreq_obj);
+        $string0 = ~clientscript_912(%objreq_obj);
         if (compare($string0, ^string_empty) ! 0) {
             ~objreq_print_single($string0, ^settextalign_left, $int0);
         }

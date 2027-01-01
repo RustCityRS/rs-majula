@@ -95,7 +95,7 @@ if (getwindowmode >= ^windowmode_resizable) {
             if_settiling(chattop:chat_graphic, false);
             if_sethide(chatdefault:divider_line, true);
             if_sethide(chatdefault:divider_graphic, false);
-            ~script1301(chatdefault:scrollbar, chatdefault:scrollarea);
+            ~clientscript_1301(chatdefault:scrollbar, chatdefault:scrollarea);
             if_settextshadow(chatdefault:input, true);
             if_setcolour(chatdefault:input, ^white);
             ~chatdefault_init_inputline(false);
@@ -152,34 +152,34 @@ if (getwindowmode >= ^windowmode_resizable) {
     cc_deleteall(toplevel_fullscreen:com_80);
     if (if_gethide(toplevel_fullscreen:icons) = true) {
         while ($int0 <= 15) {
-            if (if_find(~script2459($int0)) = true) {
+            if (if_find(~clientscript_2459($int0)) = true) {
                 cc_setparam_int(param_358, 0);
             }
-            if_setonmouseover(~script2459($int0), null);
-            if_setonmouserepeat(~script2459($int0), null);
-            if_setonmouseleave(~script2459($int0), null);
-            if_setgraphic(~script2459($int0), graphic_8547);
+            if_setonmouseover(~clientscript_2459($int0), null);
+            if_setonmouserepeat(~clientscript_2459($int0), null);
+            if_setonmouseleave(~clientscript_2459($int0), null);
+            if_setgraphic(~clientscript_2459($int0), graphic_8547);
             $int0 = calc($int0 + 1);
         }
     } else {
         while ($int0 <= 15) {
-            if (if_find(~script2459($int0)) = true) {
+            if (if_find(~clientscript_2459($int0)) = true) {
                 cc_setparam_int(param_358, 0);
             }
             if (if_gethide(~getsideicon($int0)) = true) {
-                if_setonmouseover(~script2459($int0), null);
-                if_setonmouserepeat(~script2459($int0), null);
-                if_setonmouseleave(~script2459($int0), null);
-                if_setgraphic(~script2459($int0), graphic_8547);
+                if_setonmouseover(~clientscript_2459($int0), null);
+                if_setonmouserepeat(~clientscript_2459($int0), null);
+                if_setonmouseleave(~clientscript_2459($int0), null);
+                if_setgraphic(~clientscript_2459($int0), graphic_8547);
             } else {
-                if_setonmouseover(~script2459($int0), "clientscript_1292(event_com, true)");
-                if_setonmouserepeat(~script2459($int0), "clientscript_5515(toplevel_fullscreen:com_80, ~script2459($int0), if_getop(~getstonelayer($int0), 1))");
-                if_setonmouseleave(~script2459($int0), "clientscript_1292(event_com, false)");
+                if_setonmouseover(~clientscript_2459($int0), "clientscript_1292(event_com, true)");
+                if_setonmouserepeat(~clientscript_2459($int0), "clientscript_5515(toplevel_fullscreen:com_80, ~clientscript_2459($int0), if_getop(~getstonelayer($int0), 1))");
+                if_setonmouseleave(~clientscript_2459($int0), "clientscript_1292(event_com, false)");
             }
             $int0 = calc($int0 + 1);
         }
     }
-    ~script1313;
+    ~clientscript_1313;
     if_setposition(statusicons:statusicons, 0, 0, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(statusicons:statusicons, 115, 35, ^setsize_abs, ^setsize_abs);
     if_setposition(statusicons:multiway_icon, 80, 0, ^setpos_abs_left, ^setpos_abs_top);
@@ -214,7 +214,7 @@ if (getwindowmode >= ^windowmode_resizable) {
     if_setgraphic(chattop:chat_graphic, chat_background);
     if_sethide(chattop:chat_graphic, false);
     cc_deleteall(chattop:chat_border);
-    ~script1088(chattop:chat_border, 0);
+    ~clientscript_1088(chattop:chat_border, 0);
     if_setalpha(chattop:chat_graphic, false);
     if_settiling(chattop:chat_graphic, true);
     if (if_hassub(chattop:chatmodallarge) = true) {
@@ -249,7 +249,7 @@ if (getwindowmode >= ^windowmode_resizable) {
         if_sethide(chattop:chatdefault, false);
         if_sethide(chatdefault:divider_line, false);
         if_sethide(chatdefault:divider_graphic, true);
-        ~script1301(chatdefault:scrollbar, chatdefault:scrollarea);
+        ~clientscript_1301(chatdefault:scrollbar, chatdefault:scrollarea);
         if_settextshadow(chatdefault:input, false);
         if_setcolour(chatdefault:input, ^black);
         ~chatdefault_init_inputline(false);
@@ -298,25 +298,25 @@ if (getwindowmode >= ^windowmode_resizable) {
     $int0 = 0;
     if (if_gethide(toplevel:backbase2_hide) = true & if_gethide(toplevel:backhmid1_hide) = true) {
         while ($int0 <= 15) {
-            if_setonmouseover(~script2459($int0), null);
-            if_setonmouseleave(~script2459($int0), null);
-            if_setgraphic(~script2459($int0), graphic_1835);
+            if_setonmouseover(~clientscript_2459($int0), null);
+            if_setonmouseleave(~clientscript_2459($int0), null);
+            if_setgraphic(~clientscript_2459($int0), graphic_1835);
             $int0 = calc($int0 + 1);
         }
     } else {
         while ($int0 <= 15) {
             if (if_gethide(~getsideicon($int0)) = true) {
-                if_setonmouseover(~script2459($int0), null);
-                if_setonmouseleave(~script2459($int0), null);
-                if_setgraphic(~script2459($int0), graphic_1835);
+                if_setonmouseover(~clientscript_2459($int0), null);
+                if_setonmouseleave(~clientscript_2459($int0), null);
+                if_setgraphic(~clientscript_2459($int0), graphic_1835);
             } else {
-                if_setonmouseover(~script2459($int0), "script2462(event_com, true)");
-                if_setonmouseleave(~script2459($int0), "script2462(event_com, false)");
+                if_setonmouseover(~clientscript_2459($int0), "clientscript_2462(event_com, true)");
+                if_setonmouseleave(~clientscript_2459($int0), "clientscript_2462(event_com, false)");
             }
             $int0 = calc($int0 + 1);
         }
     }
-    ~script1337;
+    ~clientscript_1337;
     if_setposition(statusicons:statusicons, 0, 0, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(statusicons:statusicons, 82, 25, ^setsize_abs, ^setsize_abs);
     if_setposition(statusicons:multiway_icon, 57, 0, ^setpos_abs_left, ^setpos_abs_top);

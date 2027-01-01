@@ -1,16 +1,16 @@
 // 1873
 [proc,clientscript_1873]
 cc_deleteall(loginscreen:com_178);
-~script1875;
+~clientscript_1875;
 %varclient_995 = calc(clientclock + 50);
 if_settext(loginscreen:com_180, "Loading...");
 if_sethide(loginscreen:com_180, false);
-~script1874;
+~clientscript_1874;
 if_setposition(loginscreen:com_187, min(calc((if_getwidth(loginscreen:com_176) + parawidth(if_gettext(loginscreen:com_186), 512, b12_full)) / 2 + 8), calc(if_getwidth(loginscreen:com_176) - if_getwidth(loginscreen:com_187))), 0, ^setpos_abs_left, ^setpos_abs_centre);
 if (map_lang = 0) {
     if_settext(loginscreen:com_193, "Activity / Location");
 } else {
     if_settext(loginscreen:com_193, "Language");
 }
-if_setonresize(loginscreen:com_178, "script1880");
+if_setonresize(loginscreen:com_178, "clientscript_1880");
 ~clientscript_1299;

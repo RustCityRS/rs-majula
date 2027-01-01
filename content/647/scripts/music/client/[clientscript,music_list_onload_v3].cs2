@@ -13,7 +13,7 @@ while ($int0 <= 979) {
     cc_create(music_v3:jukebox, ^iftype_graphic, calc($int0 * 2 + 1));
     $int0 = calc($int0 + 1);
 }
-~script520(intarray0, 0, 979, enum_1347);
+~clientscript_520(intarray0, 0, 979, enum_1347);
 if_setparam_int(music_v3:now_playing_text, param_1133, -1);
 $int0 = 0;
 def_int $int1 = 0;

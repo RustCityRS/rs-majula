@@ -4,7 +4,7 @@ if_opensubclient(lobbyscreen:com_43, lobbyscreen_report_abuse_stage1_namelist);
 %lobbyscreen_report_abuse_name = $string0;
 ~lobbyscreen_report_abuse_stage1_namelist_update_select_button;
 if (if_gethide(enum(int, component, enum_941, 5)) = false) {
-    ~script3161(0);
+    ~clientscript_3161(0);
 }
 if_setonkey(lobbyscreen_report_abuse_stage1_namelist:main, "lobbyscreen_report_abuse_stage1_namelist_keyboard(event_keycode, event_keychar, event_com)");
 if_setonop(lobbyscreen_report_abuse_stage1_namelist:next_button, "lobbyscreen_report_abuse_stage1_namelist_next");
@@ -28,8 +28,8 @@ while ($int2 >= 0) {
             cc_setcolour(0x606060);
             cc_settrans(255);
             cc_setfill(true);
-            cc_setonmouseover("script3392(event_comsubid)");
-            cc_setonmouseleave("script3393(event_comsubid)");
+            cc_setonmouseover("clientscript_3392(event_comsubid)");
+            cc_setonmouseleave("clientscript_3393(event_comsubid)");
             cc_create(lobbyscreen_report_abuse_stage1_namelist:selected_name_layer, ^iftype_rectangle, if_getnextsubid(lobbyscreen_report_abuse_stage1_namelist:selected_name_layer));
             cc_setposition(2, calc($int3 * 14 + 1), ^setpos_abs_left, ^setpos_abs_top);
             cc_setsize(4, 14, ^setsize_minus, ^setsize_abs);
@@ -50,7 +50,7 @@ while ($int2 >= 0) {
         if (compare(removetags(chat_gethistoryname($int2)), chat_playername_unfiltered) ! 0 & $chattype4 ! ^chattype_privatechatout & $chattype4 ! ^chattype_quickchat_private_outgoing) {
             cc_setopbase(removetags(chat_gethistoryname($int2)));
             cc_setop(1, "Report");
-            cc_setonop("script3396(event_comsubid)");
+            cc_setonop("clientscript_3396(event_comsubid)");
             cc_setcolour(^white);
         }
         cc_settextfont(p12_full);

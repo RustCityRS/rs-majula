@@ -6,7 +6,7 @@ if (%lore_npc_head ! null & %lore_npc_head ! hans) {
     if_setmodel(lore_cats_side:lore_chathead, null);
 }
 if (%cat_namevar_set = 1) {
-    if_settext(lore_cats_side:lore_name, ~script821);
+    if_settext(lore_cats_side:lore_name, ~clientscript_821);
 } else if (%follower_obj ! null) {
     if_settext(lore_cats_side:lore_name, oc_name(%follower_obj));
 } else {
