@@ -47,11 +47,10 @@ JVM JPEG support and requests archive 34 when decoding fails. Its original fallb
 are included as indexed TGA sources under `loading_sprites_raw`, with exact group and reference
 CRCs from cache 274. Archive 35 is unused in that reference cache.
 
-Check the source pack and run the offline group-level regression:
+Check the source pack with the following command.
 
 ```bash
 REV=647 cargo run -p rs-pack -- pack
-REV=647 cargo test -p rs-pack --test crc_gate -- --ignored
 ```
 
 In debug builds, a pack reuses what an earlier one made from sources that haven't changed since,

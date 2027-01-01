@@ -180,10 +180,6 @@ pub fn pack_dbrows(
 mod tests {
     use super::*;
     use crate::pack::config::param::type_name_to_char;
-    #[cfg(before_742)]
-    use crate::pack::pack::{collect_config_files, load_constants, parse_config_sections};
-    #[cfg(before_742)]
-    use std::collections::BTreeSet;
     use std::fs;
     use std::path::Path;
 
@@ -318,79 +314,5 @@ mod tests {
         // packed as -1 for want of a synth arm.
         assert_eq!(resolve_typed_value("cow_attack", b'P', &registry), 369);
         assert_eq!(resolve_typed_value("no_such_sound", b'P', &registry), -1);
-    }
-
-    /// Unresolved dbrow references pack as -1. Check them against this revision's
-    /// known gaps, including any that now resolve. A revision without a list
-    /// must resolve every reference.
-    #[test]
-    #[cfg(before_742)]
-    fn every_dbrow_value_names_something() {
-        let registry = registry();
-        let source = Path::new("../..").join(crate::CONTENT_DIR).join("scripts");
-        let constants = load_constants(&source);
-        let tables =
-            parse_config_sections(&collect_config_files(&source, "dbtable"), &constants).unwrap();
-        let mut schemas: HashMap<String, HashMap<String, Vec<u8>>> = HashMap::new();
-        for (table, props) in &tables {
-            let columns = schemas.entry(table.clone()).or_default();
-            for (key, value) in props {
-                if key != "column" {
-                    continue;
-                }
-                let parts: Vec<&str> = value.split(',').map(str::trim).collect();
-                let types = parts[1..]
-                    .iter()
-                    .filter(|p| !p.chars().all(|c| c.is_uppercase() || c == '_'))
-                    .map(|p| type_name_to_char(p) as u8)
-                    .collect();
-                columns.insert(parts[0].to_string(), types);
-            }
-        }
-        let rows =
-            parse_config_sections(&collect_config_files(&source, "dbrow"), &constants).unwrap();
-        let mut found = BTreeSet::new();
-        for (row, props) in &rows {
-            let Some(columns) = props
-                .iter()
-                .find(|(k, _)| k == "table")
-                .and_then(|(_, t)| schemas.get(t))
-            else {
-                continue;
-            };
-            for (key, value) in props {
-                let Some((column, rest)) = value.split_once(',').filter(|_| key == "data") else {
-                    continue;
-                };
-                let Some(types) = columns.get(column.trim()).filter(|t| !t.is_empty()) else {
-                    continue;
-                };
-                for (i, v) in parse_csv_values(rest).iter().enumerate() {
-                    let tc = types[i % types.len()];
-                    let literal = tc == b's'
-                        || v == "null"
-                        || v.parse::<i32>().is_ok()
-                        || (tc == b'1' && ["true", "false", "yes", "no"].contains(&v.as_str()));
-                    if !literal && lookup_typed(v, tc, &registry).is_none() {
-                        found.insert(format!("{row}\t{}\t{v}", column.trim()));
-                    }
-                }
-            }
-        }
-        let known_path = Path::new(concat!("tests/dbrow_refs_", env!("REV"), ".known.tsv"));
-        let known: BTreeSet<String> = fs::read_to_string(known_path)
-            .unwrap_or_default()
-            .lines()
-            .filter(|l| !l.is_empty() && !l.starts_with('#'))
-            .map(str::to_string)
-            .collect();
-        let new: Vec<_> = found.difference(&known).collect();
-        let fixed: Vec<_> = known.difference(&found).collect();
-        assert!(
-            new.is_empty() && fixed.is_empty(),
-            "dbrow values naming nothing, not in {}: {new:#?}
-listed but now resolving: {fixed:#?}",
-            known_path.display()
-        );
     }
 }

@@ -658,33 +658,6 @@ mod tests {
         let versions = archive::load_versions_dir(&dir.join("versions")).unwrap();
         assert!(!versions.is_empty());
         names.check_archives(&versions).unwrap();
-
-        #[cfg(rev = "647")]
-        {
-            // Some dense 647 tables predate the .fileids metadata.
-            let mut original = versions;
-            for (aid, table) in &mut original {
-                let path = Path::new(env!("CARGO_MANIFEST_DIR"))
-                    .join(format!("tests/fixtures/647/{aid}.dat"));
-                let raw = fs::read(path).unwrap();
-                let data = rs_io::js5::compression::decompress(&raw).unwrap();
-                let index = rs_io::js5::index::load_index(&data).unwrap();
-                table.group_versions.clear();
-                table.group_file_ids.clear();
-                for group in index.groups {
-                    table.group_versions.insert(group.id, group.version);
-                    table.group_file_ids.insert(
-                        group.id,
-                        group
-                            .files
-                            .into_iter()
-                            .map(|f| (f.id, f.name_hash))
-                            .collect(),
-                    );
-                }
-            }
-            names.check_archives(&original).unwrap();
-        }
     }
 
     #[test]

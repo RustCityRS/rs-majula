@@ -370,7 +370,7 @@ def_dbrow $spell_data = ~get_spell_data($spell);
 // 289's ~npc_spell_cast($spell_data, 4), line for line here, but for one check. 647's rows for the
 // four blast spells are unresolved: they still name 289's spotanims (windblast_casting,
 // windblast_travel, windblast_impact and so on), which 647's pack does not have, so each reads as
-// null (rs-pack's tests/dbrow_refs_647.known.tsv). projanim_pl and spotanim_pl fail on a null
+// null. projanim_pl and spotanim_pl fail on a null
 // spotanim, which made every cast a script error. So a null travel or impact is not shown: the
 // cast still rolls and hits. The demon's spell graphics wait on the spell table's verified 2011
 // ids (magic_combat_spells.dbrow); nothing is shown until then, and nothing here changes when
@@ -412,7 +412,7 @@ if(~check_protect_prayer(^magic_style) = true) {
 
 // 289 plays the wave's synths it was given. A blast plays its row's sound, as ~npc_spell_success
 // and ~npc_spell_fail do (npc_combat_magic.rs2). Three of the four blast rows' sounds are
-// unresolved at 647 (rs-pack's tests/dbrow_refs_647.known.tsv) and read as null, which
+// unresolved at 647 and read as null, which
 // sound_synth skips; they wait on the spell table's verified 2011 ids.
 if (~npc_player_hit_roll(^magic_style) = true) {
     if_close;
