@@ -44,7 +44,40 @@ class ContentSync(unittest.TestCase):
     def commit(self):
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-qm", "content")
-        return git(self.repo, "rev-parse", "HEAD").decode().strip()
+        commit, tree = git(self.repo, "show", "-s", "--format=%H %T", "HEAD").decode().split()
+        return {"commit": commit, "tree": tree}
+
+    def test_rewritten_base_in_fresh_clone(self):
+        git(self.repo, "commit", "--amend", "-qm", "rewritten")
+        self.write("scripts/quest.rs2", "updated\n")
+        new = self.commit()
+        git(".", "clone", "-q", "--bare", "--no-local", self.repo, "fresh")
+        self.assertFalse(sync["sync"]("fresh"))
+        self.assertEqual(json.loads(self.lock.read_bytes()), {"245.2": new})
+        self.assertEqual((self.root / "scripts/quest.rs2").read_bytes(), b"updated\n")
+
+    def test_rewritten_tip_only_updates_commit(self):
+        git(self.repo, "commit", "--amend", "-qm", "rewritten")
+        new = git(self.repo, "rev-parse", "HEAD").decode().strip()
+        self.assertFalse(sync["sync"](self.repo))
+        self.assertEqual(json.loads(self.lock.read_bytes()), {"245.2": {**self.old, "commit": new}})
+
+    def test_tree_on_another_branch_cannot_recover_pin(self):
+        git(self.repo, "branch", "other")
+        self.write("scripts/quest.rs2", "different\n")
+        git(self.repo, "commit", "--amend", "-qam", "rewritten")
+        self.assertTrue(sync["sync"](self.repo))
+        self.assertEqual(json.loads(self.lock.read_bytes()), {"245.2": self.old})
+        self.assertEqual((self.root / "scripts/quest.rs2").read_bytes(), b"first\nsecond\nthird\n")
+
+    def test_inconsistent_pin_holds_revision(self):
+        self.write("scripts/quest.rs2", "updated\n")
+        new = self.commit()
+        bad = {"245.2": {"commit": self.old["commit"], "tree": new["tree"]}}
+        self.lock.write_text(json.dumps(bad))
+        self.assertTrue(sync["sync"](self.repo))
+        self.assertEqual(json.loads(self.lock.read_bytes()), bad)
+        self.assertEqual((self.root / "scripts/quest.rs2").read_bytes(), b"first\nsecond\nthird\n")
 
     def test_renames_and_new_spawns(self):
         self.write("pack/npc.pack", "1=seagull\n2=rat\n")

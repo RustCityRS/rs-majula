@@ -23,10 +23,22 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", repo, *args])
 
 
-def changes(repo, old, new):
-    if subprocess.run(["git", "-C", repo, "merge-base", "--is-ancestor", old, new]).returncode:
-        raise Review("missing pin or upstream history was rewritten")
+def resolve_base(repo, pin, head):
+    # Walk only this branch. The original commit may be absent from a fresh clone.
+    log = git(repo, "log", "--format=%H %T", head, "--")
+    history = dict(line.split() for line in log.decode().splitlines())
+    old = pin["commit"]
+    if old in history:
+        if history[old] != pin["tree"]:
+            raise Review("pinned commit and tree disagree")
+        return old
+    for commit, tree in history.items():
+        if tree == pin["tree"]:
+            return commit
+    raise Review(f"no commit on this branch matches pinned tree {pin['tree']}")
 
+
+def changes(repo, old, new):
     raw = git(repo, "diff", "--no-renames", "--raw", "--no-abbrev", "-z", old, new)
     parts = iter(raw.split(b"\0")[:-1])
     files = {}
@@ -230,20 +242,28 @@ def prepare(repo, root, old, new):
 def sync(repo):
     lock = Path("content.lock")
     pins = json.loads(lock.read_bytes())
-    heads = git(repo, "for-each-ref", "--format=%(refname:strip=2) %(objectname)", "refs/heads")
-    heads = dict(line.split() for line in heads.decode().splitlines())
+    refs = git(repo, "for-each-ref", "--format=%(refname:strip=2) %(objectname) %(tree)", "refs/heads")
+    heads = {rev: {"commit": commit, "tree": tree}
+             for rev, commit, tree in (line.split() for line in refs.decode().splitlines())}
     blocked = updated = False
-    for rev, old in pins.items():
-        if not re.fullmatch(r"\d+(?:\.\d+)?", rev) or not re.fullmatch(r"[0-9a-f]{40}", old):
+    for rev, pin in pins.items():
+        if (not re.fullmatch(r"\d+(?:\.\d+)?", rev) or not isinstance(pin, dict)
+                or pin.keys() != {"commit", "tree"}
+                or not all(isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha) for sha in pin.values())):
             raise ValueError(f"Invalid content.lock entry for {rev}")
-        new = heads.get(rev)
-        if old == new:
+        head = heads.get(rev)
+        if pin == head:
             continue
         root = Path("content", rev)
-        label = f"[{rev}]({UPSTREAM}/compare/{old}...{new})" if new else rev
+        label = f"[{rev}]({UPSTREAM}/commits/{rev})" if head else rev
         try:
-            if not new or not (root / "scripts").is_dir() or not (root / "pack").is_dir():
+            if not head or not (root / "scripts").is_dir() or not (root / "pack").is_dir():
                 raise Review("missing branch or local content")
+            new = head["commit"]
+            old = resolve_base(repo, pin, new)
+            label = f"[{rev}]({UPSTREAM}/compare/{old}...{new})"
+            if old != pin["commit"]:
+                print(f"- {rev} matched the tree of {pin['commit'][:8]} at {old[:8]}")
             edits, renamed = prepare(repo, root, old, new)
         except (Review, UnicodeDecodeError) as error:
             print(f"- **Held {label}** ({error})")
@@ -256,7 +276,7 @@ def sync(repo):
             else:
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(data)
-        pins[rev] = new
+        pins[rev] = head
         updated = True
         print(f"- {label} from {old[:8]} to {new[:8]} ({len(edits)} files processed)")
         for kind, names in renamed.items():
