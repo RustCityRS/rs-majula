@@ -55,7 +55,7 @@ if ($int2 > 0 & $int2 < 60) {
     if_setgraphic($component7, graphic_13152);
     if_settext($component5, removetags(~task_special_requirements($int0, $int1)));
     if_settext($component6, "");
-    if (~clientscript_5812($int0, $int1) = 0) {
+    if (~clientscript_5812($int0, $int1) = false) {
         if_setgraphic($component8, graphic_13166);
         if_setcolour($component6, ^red);
         if_setcolour($component5, 0x959595);

@@ -1,10 +1,10 @@
 // 5741
-[proc,clientscript_5741](struct $struct0, int $int1)(int)
+[proc,clientscript_5741](struct $struct0, int $int1)(boolean)
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_stat $stat4 = null;
 def_struct $struct5 = null;
-def_int $int6 = 0;
+def_boolean $boolean6 = false;
 switch_int ($int1) {
     case 1 :
         $int2 = struct_param($struct0, param_1294);
@@ -45,28 +45,27 @@ switch_int ($int1) {
 }
 if ($int2 = 0) {
     if ($int1 = 1) {
-        return(1);
+        return(true);
     } else {
-        return(1);
+        return(true);
     }
 } else if ($int2 < 60) {
     $stat4 = enum(int, stat, enum_681, $int2);
     if ($stat4 ! null) {
         if (stat_base($stat4) >= $int3) {
-            return(1);
+            return(true);
         } else {
-            return(0);
+            return(false);
         }
     }
 } else if ($int2 = 61) {
     $struct5 = enum(int, struct, enum_2252, $int3);
     if (~ql4_getprogress($int3) = 2) {
-        return(1);
+        return(true);
     } else {
-        return(0);
+        return(false);
     }
 } else {
-    $int6 = ~clientscript_5812(struct_param($struct0, param_1268), $int1);
-    return($int6);
+    $boolean6 = ~clientscript_5812(struct_param($struct0, param_1268), $int1);
+    return($boolean6);
 }
-return(-1);

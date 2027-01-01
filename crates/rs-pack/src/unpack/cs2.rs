@@ -14,7 +14,7 @@ use runec::clientscript::decode::Script;
 use runec::clientscript::decompile::{decompile, infer_signatures};
 use runec::lexer::Lexer;
 use runec::sources::{Scope, engine_file, script_files, target_config_files};
-use runec::symbol::SymbolKind;
+use runec::symbol::{SymbolKind, SymbolRegistry};
 use runec::token::Kind;
 use runec::types::Type;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -58,7 +58,11 @@ fn script_path(dir: &Path, template: &Path, name: &str, scope: Scope) -> PathBuf
         .join(format!("{key}.{}", scope.extension()))
 }
 
-fn template_script_paths(dir: &Path, template: &Path) -> Result<HashMap<String, PathBuf>> {
+fn template_script_paths(
+    dir: &Path,
+    template: &Path,
+    registry: &mut SymbolRegistry,
+) -> Result<HashMap<String, PathBuf>> {
     let mut paths = HashMap::new();
     for path in script_files(template, "cs2")? {
         if path
@@ -70,6 +74,17 @@ fn template_script_paths(dir: &Path, template: &Path) -> Result<HashMap<String, 
         let source = clientscript::Source::parse(&fs::read_to_string(&path)?, &path)?;
         let target = dir.join(path.strip_prefix(template)?);
         for script in &source.file.scripts {
+            if !script.return_types.is_empty()
+                && let Some(id) = registry.script_id_for_trigger(&script.trigger, &script.name)
+            {
+                registry.set_script_id(&script.trigger, &script.name, id);
+                registry.register_script(
+                    script.name.clone(),
+                    script.trigger.clone(),
+                    script.params.iter().map(|p| p.param_type).collect(),
+                    script.return_types.clone(),
+                );
+            }
             let key = format!("[{},{}]", script.trigger, script.name);
             let path = if source.file.scripts.len() == 1 {
                 target.clone()
@@ -133,7 +148,6 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
                 .with_context(|| format!("Copying {} to {}", source.display(), target.display()))?;
         }
     }
-    let template_paths = template_script_paths(&scripts_dir, &template)?;
     let groups = store
         .index(archive::CLIENTSCRIPT)
         .context("Missing clientscript table")?
@@ -151,6 +165,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
     }
     let mut params = HashMap::new();
     let mut registry = clientscript::registry(&scripts_dir, pack_dir)?;
+    let template_paths = template_script_paths(&scripts_dir, &template, &mut registry)?;
     if let Some(group) = store.read_group(archive::CONFIG, archive::CONFIG_GROUP_PARAM)? {
         for entry in &group.entries {
             let mut param = ParamTypeRaw::new(TypeId::try_from(entry.id).expect("type id"));
@@ -357,7 +372,7 @@ mod tests {
         for (path, text) in [
             (
                 "interface_bank/client/custom.cs2",
-                "[proc,bank_a]() return;",
+                "[proc,bank_a]()(obj) return(null);",
             ),
             (
                 "skill_combat/global/bundle.gs2",
@@ -369,7 +384,13 @@ mod tests {
             fs::write(path, text).unwrap();
         }
         fs::create_dir_all(template.join("tasks")).unwrap();
-        let paths = template_script_paths(&output, &template).unwrap();
+        let mut registry = SymbolRegistry::new();
+        registry.set_script_id("proc", "bank_a", 42);
+        let paths = template_script_paths(&output, &template, &mut registry).unwrap();
+        assert!(matches!(
+            &registry.lookup_script_by_trigger("proc", "bank_a").unwrap().kind,
+            SymbolKind::Script { id: 42, return_types, .. } if return_types == &[Type::Obj]
+        ));
         assert_eq!(
             paths["[proc,bank_a]"],
             output.join("interface_bank/client/custom.cs2")

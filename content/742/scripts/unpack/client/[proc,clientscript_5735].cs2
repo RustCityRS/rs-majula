@@ -1,6 +1,6 @@
 // 5735
 [proc,clientscript_5735]()(int)
-def_int $int0 = 0;
+def_boolean $boolean0 = false;
 def_struct $struct1 = %varplayer_2501;
 def_int $int2 = -1;
 def_int $int3 = -1;
@@ -77,12 +77,12 @@ while ($int8 < 13) {
     if ($int2 = 0) {
         return($int6);
     }
-    $int0 = ~clientscript_5741($struct1, $int8);
+    $boolean0 = ~clientscript_5741($struct1, $int8);
     $int6 = ~clientscript_5736($int5, struct_param($struct1, param_1268), calc($int8 - 1), $component4);
     cc_create(interface_1237:com_18, ^iftype_graphic, $int7);
     cc_setsize(15, 15, ^setsize_abs, ^setsize_abs);
     cc_setposition(calc(if_getx($component4) + parawidth(if_gettext($component4), if_getwidth($component4), verdana_11pt_regular) + 5), calc(if_getheight($component4) / 2 - cc_getheight / 2 + if_gety($component4)), ^setpos_abs_left, ^setpos_abs_top);
-    if ($int0 = 1) {
+    if ($boolean0 = true) {
         cc_setgraphic(graphic_9604);
     } else {
         cc_setgraphic(graphic_9605);
