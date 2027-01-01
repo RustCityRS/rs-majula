@@ -599,8 +599,8 @@ mod tests {
             ),
             (
                 "clientscript",
-                "0=[proc,script0]\n",
-                "0=[proc,script0]\n4=[proc,clientscript_4]\n",
+                "0=[clientscript,clientscript_0]\n",
+                "0=[clientscript,clientscript_0]\n4=[proc,clientscript_4]\n",
             ),
         ] {
             let path = dir.join(format!("{kind}.pack"));

@@ -348,7 +348,7 @@ fn open_map(engine: &mut Engine, client: &mut HarnessClient) -> Packets {
     packets
 }
 
-/// The key's option lines are dynamic children of 755:49 (script285), slots
+/// The key's option lines are dynamic children of 755:49 (clientscript_285), slots
 /// 0-19; the client sends their ops only for the slots the server enables.
 #[test]
 fn opening_allows_the_key_options() {
@@ -380,7 +380,7 @@ fn resort_steps_traditional_alphabetical_categorised() {
     });
 }
 
-/// script285 lays each option line out as two clickable children: "You are
+/// clientscript_285 lays each option line out as two clickable children: "You are
 /// here" 0 and 1 (varpbit 6174, bit 2), intra-map links 3 and 4 (6175, bit 3),
 /// map labels 11 and 12 (6176, bit 4), icon tooltips 14 and 16 (6177, bit 5).
 /// The client relabels the line; the server flips the bit.

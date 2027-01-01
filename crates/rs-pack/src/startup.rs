@@ -118,7 +118,7 @@ pub struct InterfaceLayout {
     pub mainmodal_fullscreen_trans: u16,
     pub design: [u16; 12],
     /// The varc 2011's bank reads for the account's email status
-    /// (`varclient_1324`: registered above 2, cache 786 proc `script3287`), if the
+    /// (`varclient_1324`: registered above 2, cache 786 proc `clientscript_3287`), if the
     /// content has it.
     #[cfg(since_647)]
     pub email_status: Option<u16>,

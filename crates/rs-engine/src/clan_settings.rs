@@ -77,7 +77,7 @@ const OP1: i32 = 1 << 1;
 /// The client variables the clanmate's details are read from
 /// (`clansettings_clanmate_settings_*`: varc 1500 rank, 1501 job, 1502
 /// recruiter, 1503 clanwars_leader; varcstr 347 name). The panel shows when
-/// none is its cleared value (`script4309`), so the name comes last.
+/// none is its cleared value (`clientscript_4309`), so the name comes last.
 const VARC_RANK: u16 = 1500;
 const VARC_JOB: u16 = 1501;
 const VARC_RECRUITER: u16 = 1502;

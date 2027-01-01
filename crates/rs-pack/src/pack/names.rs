@@ -623,8 +623,6 @@ pub(crate) fn is_placeholder(kind: &str, name: &str, id: u32) -> bool {
         "clientscript" => {
             name == asset_placeholder(kind, id)
                 || name == format!("[clientscript,clientscript_{id}]")
-                || name == format!("[proc,script{id}]")
-                || name == format!("[clientscript,script{id}]")
         }
         "component" => name == format!("com_{id}"),
         "fontmetrics" => name == format!("fontmetrics_{id}") || name == format!("graphic_{id}"),
@@ -725,6 +723,17 @@ mod tests {
     }
 
     #[test]
+    fn clientscript_placeholders_match_their_id_for_both_triggers() {
+        for trigger in ["proc", "clientscript"] {
+            let name = format!("[{trigger},clientscript_42]");
+            assert!(is_placeholder("clientscript", &name, 42));
+            assert!(!is_placeholder("clientscript", &name, 43));
+            let old = format!("[{trigger},script42]");
+            assert!(!is_placeholder("clientscript", &old, 42));
+        }
+    }
+
+    #[test]
     fn names_must_be_real_or_placeholders() {
         let dir = Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../target/name-gate-test")
@@ -735,7 +744,7 @@ mod tests {
         fs::write(pack.join("mel.pack"), "2=mapelement_2\n").unwrap();
         fs::write(
             pack.join("clientscript.pack"),
-            "0=[clientscript,good]\n1=[clientscript,script1]\n2=[proc,guess]\n3=[opworldmapelement1,mapelement_2]\n4=bare\n",
+            "0=[clientscript,good]\n1=[clientscript,clientscript_1]\n2=[proc,guess]\n3=[opworldmapelement1,mapelement_2]\n4=bare\n",
         )
         .unwrap();
         fs::write(

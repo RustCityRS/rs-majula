@@ -856,7 +856,7 @@ fn now_ms() -> i64 {
         .map_or(0, |since| since.as_millis() as i64)
 }
 
-/// What the lobby's Recovery Questions row reads (proc script2999's
+/// What the lobby's Recovery Questions row reads (proc clientscript_2999's
 /// `userdetail_lobby_recoveryday`): 0 while the account has no recovery
 /// questions, "Not Set"; a past day, when they were set, "Set"; a day to come,
 /// when new ones take effect, "Changed".

@@ -1144,7 +1144,7 @@ fn an_aborted_offers_rest_goes_to_its_box() {
 }
 
 /// The quantity and price buttons, as 2011's client's own scripts change
-/// them (stock_offercount_*, stock_offerprice_*, script4112).
+/// them (stock_offercount_*, stock_offerprice_*, clientscript_4112).
 #[test]
 fn the_quantity_and_price_buttons_do_what_2011s_client_does() {
     let _turn = TURN.lock().unwrap_or_else(|e| e.into_inner());

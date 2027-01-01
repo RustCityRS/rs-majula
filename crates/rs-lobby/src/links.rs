@@ -5,12 +5,12 @@
 //! reach the server: the client builds those itself.
 
 /// 647's lobby (cache 786, May 2011), from its scripts:
-/// - the player info pane (proc script2999): the email link by status
+/// - the player info pane (proc clientscript_2999): the email link by status
 ///   (0 and 4 set_address.ws, 1 and 2 enter_code.ws, 3 change_settings.ws),
 ///   the recovery questions link (add_recoveries.ws, cancel_recoveries.ws),
 ///   and the membership circle (billing_core userdetails.ws, or
 ///   dob set_members_dob.ws);
-/// - the lobby's message pop-ups (proc script3095): ticketing inbox.ws,
+/// - the lobby's message pop-ups (proc clientscript_3095): ticketing inbox.ws,
 ///   password_history password.ws, displaynames name.ws and
 ///   dob set_members_dob.ws, and the pane's Messages text
 ///   (lobbyscreen_pane_playerinfo com_16, ticketing inbox.ws);
@@ -33,8 +33,8 @@ pub const LINKS: &[(&str, &str, bool)] = &[
 ];
 
 /// 742's lobby, from its scripts: the account pages had moved to
-/// www.runescape.com's account_settings.ws (proc script2999's email,
-/// recovery and Passport links; proc script3095's messages, security and
+/// www.runescape.com's account_settings.ws (proc clientscript_2999's email,
+/// recovery and Passport links; proc clientscript_3095's messages, security and
 /// character name), the membership circle and date of birth as in 647, the
 /// bug report, and the world list's themed worlds help
 /// (lobbyscreen_pane_worldselect, proc clientscript_5338).

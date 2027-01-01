@@ -2454,7 +2454,7 @@ impl ActivePlayer {
     /// Rev-647: tells the client the account's email status (the lobby's 0-4)
     /// in the varc 2011's bank reads. The client shows 78 free slots (516 for
     /// members) when it is above 2 (registered, or no longer registered), else 68
-    /// (506): cache 786 procs `bank_v2_get_size` and `script3287`. The bank's
+    /// (506): cache 786 procs `bank_v2_get_size` and `clientscript_3287`. The bank's
     /// scripts read the same varc back from the player.
     #[cfg(since_647)]
     fn send_email_status(&mut self) {

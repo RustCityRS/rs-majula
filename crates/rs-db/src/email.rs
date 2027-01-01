@@ -1,6 +1,6 @@
 //! 2011's email registration: an account's contact address and its status,
-//! the values the 647 lobby shows (proc script2999) and the bank counts on
-//! (`varclient_1324 > 2`, proc script3287).
+//! the values the 647 lobby shows (proc clientscript_2999) and the bank counts on
+//! (`varclient_1324 > 2`, proc clientscript_3287).
 
 use crate::{Db, Error};
 

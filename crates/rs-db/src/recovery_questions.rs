@@ -1,7 +1,7 @@
 //! 2011's recovery questions: the questions a player sets on the website
 //! (`m=recovery_questions/add_recoveries.ws`) and cancels there
 //! (`cancel_recoveries.ws`), and the state the 647 lobby's Player Info tab
-//! shows for them (proc script2999): "Not Set", "Set" with the date they were
+//! shows for them (proc clientscript_2999): "Not Set", "Set" with the date they were
 //! set, or "Changed" with the date new questions take effect.
 
 use crate::{Db, Error};

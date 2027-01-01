@@ -431,7 +431,7 @@ fn url_opens(urls: &[&str]) -> Vec<u8> {
         .collect()
 }
 
-/// The 647 lobby's email links (proc script2999: set_address.ws for an
+/// The 647 lobby's email links (proc clientscript_2999: set_address.ws for an
 /// unregistered address, enter_code.ws while one waits for its code,
 /// change_settings.ws once registered) open those pages on the website, one
 /// link a tick as on a world. A link no lobby screen offers, a second link
@@ -471,7 +471,7 @@ fn lobby_email_links_open_the_email_register_pages() {
 }
 
 /// 742's lobby sends its email links to www's account settings
-/// (proc script2999).
+/// (proc clientscript_2999).
 #[cfg(since_742)]
 #[test]
 fn lobby_email_links_open_the_account_settings() {

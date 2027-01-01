@@ -1,6 +1,6 @@
 //! The May 2011 email registration pages, secure.runescape.com's
 //! `m=email-register/` (kept under `/secure/` like the archived site). The
-//! 647 lobby links them by the status it shows (proc script2999), and "Email
+//! 647 lobby links them by the status it shows (proc clientscript_2999), and "Email
 //! Help" (www.runescape.com/email_registration.ws, 20110515145009) describes
 //! them: "When you register your email address ... you will be sent a code
 //! to enter on this page."

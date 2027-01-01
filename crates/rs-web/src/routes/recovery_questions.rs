@@ -1,6 +1,6 @@
 //! The May 2011 recovery questions pages, secure.runescape.com's
 //! `m=recovery_questions/` (kept under `/secure/` like the archived site).
-//! The 647 lobby links them from its Player Info tab (proc script2999):
+//! The 647 lobby links them from its Player Info tab (proc clientscript_2999):
 //! `add_recoveries.ws` to set or change the questions, `cancel_recoveries.ws`
 //! to cancel changed ones that haven't taken effect.
 //!
@@ -18,7 +18,7 @@
 //!   & Answers".
 //! - Wiki "Recovery questions" (revid 549501): you may not set the same
 //!   answer for all of the questions; avoid obvious answers; tell no one.
-//! - The lobby (proc script2999) says what each state means: "Not Set",
+//! - The lobby (proc clientscript_2999) says what each state means: "Not Set",
 //!   "Set" with the date they were last set, and "Changed": "Your new
 //!   recovery questions will become active on <date>. If you didn't request
 //!   this, cancel it and change your password immediately."

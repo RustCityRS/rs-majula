@@ -102,7 +102,7 @@ impl ClientGameHandler for MessagePublic {
     }
 }
 
-/// The most characters 647's chat box takes (`script802`).
+/// The most characters 647's chat box takes (`clientscript_802`).
 #[cfg(since_530)]
 pub const MAX_CHAT_CHARS: usize = 80;
 

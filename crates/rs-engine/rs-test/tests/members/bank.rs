@@ -1667,7 +1667,7 @@ fn banker_with_email(
 }
 
 /// 2011's server sends the account's email status in the varc its client's bank reads
-/// (cache 786 procs `bank_v2_get_size` and `script3287`; cache 742's are the same varc).
+/// (cache 786 procs `bank_v2_get_size` and `clientscript_3287`; cache 742's are the same varc).
 #[cfg(since_647)]
 #[test]
 fn login_sends_the_account_s_email_status() {

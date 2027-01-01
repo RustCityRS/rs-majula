@@ -26,7 +26,6 @@ fn script_path(dir: &Path, template: &Path, name: &str, scope: Scope) -> PathBuf
     let (_, name) = key[1..key.len() - 1].split_once(',').unwrap();
     let folder = if name
         .strip_prefix("clientscript_")
-        .or_else(|| name.strip_prefix("script"))
         .is_some_and(|id| id.parse::<u32>().is_ok())
     {
         dir.join("unpack")

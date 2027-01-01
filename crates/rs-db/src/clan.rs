@@ -13,7 +13,7 @@ pub const RANK_OWNER: i16 = 126;
 /// "Admin": the lowest rank that may change the clan's settings and its
 /// clanmates (Clan Settings, 2011 wiki rev 525637: "Players who are ranked
 /// admin or above"; the Clan Settings clientscripts hide the controls below
-/// it: `script4292` tests the viewer's rank `>= 100`).
+/// it: `clientscript_4292` tests the viewer's rank `>= 100`).
 pub const RANK_ADMIN: i16 = 100;
 
 /// "Deputy Owner": takes over the clan when its owner leaves.
