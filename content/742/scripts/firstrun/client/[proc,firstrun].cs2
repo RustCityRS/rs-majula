@@ -1,7 +1,7 @@
 // 3385
 [proc,firstrun]
 if_opensubclient(loginscreen:options_firstrun, options_firstrun);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (detailget_safemode = true) {
     $string0 = "There was a problem with your current graphic settings, so you have been given default settings for safety. Click below to auto-choose best graphical settings.";
     if_settext(options_firstrun:main_text, $string0);

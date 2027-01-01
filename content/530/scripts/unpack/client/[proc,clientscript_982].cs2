@@ -120,7 +120,7 @@ switch_int ($int0) {
     case 4 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To wield any white equipment, you must have completed Wanted!.", "");
+                return(-1, invis_rod, "To wield any white equipment, you must have completed Wanted!.", ^string_empty);
             case 1 :
                 return(10, white_dagger, "White dagger", "Members can now wield <col=000080>white daggers</col> (after finishing Wanted!).");
             case 2 :
@@ -445,7 +445,7 @@ switch_int ($int0) {
     case 13 :
         switch_int ($int1) {
             case 0 :
-                return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more.", "");
+                return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more.", ^string_empty);
             case 1 :
                 return(19, guide_icon_dummy, "Melee Combat Tutor - new info", "There is new information available from the <col=000080>Melee Combat Tutor</col> in <col=000080>Lumbridge</col>.");
             case 2 :

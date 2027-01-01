@@ -1,11 +1,11 @@
 // 3020
 [proc,lobbyscreen_input_ok](int $int0, string $string0)
 def_int $int1 = 0;
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 def_int $int2 = -1;
-def_string $string3 = "";
-def_string $string4 = "";
+def_string $string3 = ^string_empty;
+def_string $string4 = ^string_empty;
 def_int $int3 = -1;
 if (string_length(%lobbyscreen_input) > 0) {
     switch_int ($int0) {

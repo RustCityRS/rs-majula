@@ -8,9 +8,9 @@ if (~script3999($int0) = 1) {
     return;
 }
 def_struct $struct1 = null;
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 def_int $int2 = -1;
 def_graphic $graphic3 = null;
 $struct1 = enum(int, struct, enum_3483, $int0);
@@ -37,8 +37,8 @@ if ($struct1 ! null) {
     if_settextfont(task_side:details_text, p12_full);
     if_settextalign(task_side:details_text, ^settextalign_left, ^settextalign_top, 0);
 }
-def_string $string3 = "";
-if (compare($string2, "") = 0 & %tutorial = 1000) {
+def_string $string3 = ^string_empty;
+if (compare($string2, ^string_empty) = 0 & %tutorial = 1000) {
     if (%varplayerbit_8601 < 10) {
         $string3 = "ten";
     } else if (%varplayerbit_8601 < 25) {
@@ -68,7 +68,7 @@ def_int $int6 = 10;
 def_int $int7 = 0;
 def_int $int8 = 15;
 def_int $int9 = 0;
-def_string $string4 = "";
+def_string $string4 = ^string_empty;
 def_colour $colour10 = ^black;
 $int9, $string4, $colour10 = ~task_requirements($int0);
 if (map_lang = 1 | map_lang = 3 | map_lang = 2) {
@@ -83,7 +83,7 @@ if (map_lang = 1 | map_lang = 3 | map_lang = 2) {
     if_sethide(task_side:close_arrow, false);
 }
 if_sethide(task_side:pin_button_layer, true);
-if (compare(struct_param($struct1, param_1274), "") ! 0) {
+if (compare(struct_param($struct1, param_1274), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1282) ! null) {
         $int7 = $int0;
     } else {
@@ -91,7 +91,7 @@ if (compare(struct_param($struct1, param_1274), "") ! 0) {
     }
     $int6 = ~script3978(1, $int6, struct_param($struct1, param_1274), task_side:overview_step1, $int7, task_side:com_77, task_side:hints_window);
 }
-if (compare(struct_param($struct1, param_1275), "") ! 0) {
+if (compare(struct_param($struct1, param_1275), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1283) ! null) {
         $int7 = $int0;
     } else {
@@ -99,7 +99,7 @@ if (compare(struct_param($struct1, param_1275), "") ! 0) {
     }
     $int6 = ~script3978(2, $int6, struct_param($struct1, param_1275), task_side:overview_step2, $int7, task_side:com_79, task_side:hints_window);
 }
-if (compare(struct_param($struct1, param_1276), "") ! 0) {
+if (compare(struct_param($struct1, param_1276), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1284) ! null) {
         $int7 = $int0;
     } else {
@@ -107,7 +107,7 @@ if (compare(struct_param($struct1, param_1276), "") ! 0) {
     }
     $int6 = ~script3978(3, $int6, struct_param($struct1, param_1276), task_side:overview_step3, $int7, task_side:com_81, task_side:hints_window);
 }
-if (compare(struct_param($struct1, param_1277), "") ! 0) {
+if (compare(struct_param($struct1, param_1277), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1285) ! null) {
         $int7 = $int0;
     } else {
@@ -115,7 +115,7 @@ if (compare(struct_param($struct1, param_1277), "") ! 0) {
     }
     $int6 = ~script3978(4, $int6, struct_param($struct1, param_1277), task_side:overview_step4, $int7, task_side:com_83, task_side:hints_window);
 }
-if (compare(struct_param($struct1, param_1278), "") ! 0) {
+if (compare(struct_param($struct1, param_1278), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1286) ! null) {
         $int7 = $int0;
     } else {
@@ -123,7 +123,7 @@ if (compare(struct_param($struct1, param_1278), "") ! 0) {
     }
     $int6 = ~script3978(5, $int6, struct_param($struct1, param_1278), task_side:overview_step5, $int7, task_side:com_85, task_side:hints_window);
 }
-if (compare(struct_param($struct1, param_1279), "") ! 0) {
+if (compare(struct_param($struct1, param_1279), ^string_empty) ! 0) {
     if (struct_param($struct1, param_1287) ! null) {
         $int7 = $int0;
     } else {
@@ -151,22 +151,22 @@ $int6 = ~script3978(0, 10, $string2, task_side:rewards_text, 4094, null, task_si
 if ($struct5 ! null & $struct5 ! struct_1645) {
     $int6 = ~script3978(0, $int6, struct_param($struct5, param_1273), task_side:rewards_set_npc, 4094, null, task_side:rewards_window);
     $int6 = ~script3978(0, $int6, struct_param($struct5, param_1292), task_side:rewards_set_details, 4094, null, task_side:rewards_window);
-    if (compare(struct_param($struct5, param_1274), "") ! 0) {
+    if (compare(struct_param($struct5, param_1274), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1274), task_side:rewards_set_1, 4094, null, task_side:rewards_window);
     }
-    if (compare(struct_param($struct5, param_1275), "") ! 0) {
+    if (compare(struct_param($struct5, param_1275), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1275), task_side:rewards_set_2, 4094, null, task_side:rewards_window);
     }
-    if (compare(struct_param($struct5, param_1276), "") ! 0) {
+    if (compare(struct_param($struct5, param_1276), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1276), task_side:rewards_set_3, 4094, null, task_side:rewards_window);
     }
-    if (compare(struct_param($struct5, param_1277), "") ! 0) {
+    if (compare(struct_param($struct5, param_1277), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1277), task_side:rewards_set_4, 4094, null, task_side:rewards_window);
     }
-    if (compare(struct_param($struct5, param_1278), "") ! 0) {
+    if (compare(struct_param($struct5, param_1278), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1278), task_side:rewards_set_5, 4094, null, task_side:rewards_window);
     }
-    if (compare(struct_param($struct5, param_1279), "") ! 0) {
+    if (compare(struct_param($struct5, param_1279), ^string_empty) ! 0) {
         $int6 = ~script3978(0, $int6, struct_param($struct5, param_1279), task_side:rewards_set_6, 4094, null, task_side:rewards_window);
     }
 } else if (%varplayerbit_8601 > %varplayerbit_8602) {
@@ -181,7 +181,7 @@ if ($int6 > if_getheight(task_side:rewards_window)) {
 } else {
     if_sethide(task_side:rewards_scroll, true);
 }
-def_string $string5 = "";
+def_string $string5 = ^string_empty;
 def_int $int11 = 5;
 if (~task_get_progress($int0) = 2) {
     if_sethide(task_side:pin_button_layer, true);
@@ -220,10 +220,10 @@ if (~task_get_progress($int0) = 2) {
     } else if ($int0 = 421) {
         $string5 = "Remember, the Hints tab provides more details about a Task.";
     } else {
-        $string5 = "";
+        $string5 = ^string_empty;
     }
     if (%varplayerbit_9030 = 0) {
-        $string5 = "";
+        $string5 = ^string_empty;
     }
     if (getwindowmode >= ^windowmode_resizable) {
         if (if_getwidth(toplevel_fullscreen:main_game_container) < 997) {

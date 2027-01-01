@@ -9,8 +9,8 @@ def_int $int3 = 0;
 def_int $int4 = inv_size(inv);
 def_obj $obj5 = null;
 def_int $int6 = 0;
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 while ($int3 < $int4) {
     cc_create($component0, ^iftype_graphic, $int3);
     cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
@@ -29,14 +29,14 @@ while ($int3 < $int4) {
         cc_setonmouserepeat("clientscript_5495($obj5)");
         cc_setonmouseleave("clientscript_5495(null)");
     } else {
-        $int6, $string0, $string1 = 0, "", "";
+        $int6, $string0, $string1 = 0, ^string_empty, ^string_empty;
     }
     if ($int6 > 5) {
-        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit-1", "Deposit-5", "Deposit-10", "Deposit-<tostring(%last_bank_amount)>", "Deposit-X", "Deposit-All", "", $string0, $string1);
+        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit-1", "Deposit-5", "Deposit-10", "Deposit-<tostring(%last_bank_amount)>", "Deposit-X", "Deposit-All", ^string_empty, $string0, $string1);
     } else if ($int6 > 1) {
-        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit-1", "Deposit-5", "", "Deposit-<tostring(%last_bank_amount)>", "Deposit-X", "Deposit-All", "", $string0, $string1);
+        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit-1", "Deposit-5", ^string_empty, "Deposit-<tostring(%last_bank_amount)>", "Deposit-X", "Deposit-All", ^string_empty, $string0, $string1);
     } else {
-        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit", "", "", "", "", "", "", $string0, $string1);
+        ~interface_inv_draw_slot_big(inv, $int3, $component0, $int3, 1, null, "Deposit", ^string_empty, ^string_empty, ^string_empty, ^string_empty, ^string_empty, ^string_empty, $string0, $string1);
     }
     $int3 = calc($int3 + 1);
 }

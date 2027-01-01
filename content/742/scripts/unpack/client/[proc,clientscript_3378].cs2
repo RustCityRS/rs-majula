@@ -2,7 +2,7 @@
 [proc,clientscript_3378](int $int0)
 def_string $string0 = if_gettext(lobbyscreen:com_306);
 def_string $string1 = $string0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 if ($int0 = 6) {
     $string2 = getclipboard;
     $string2 = substring($string2, 0, min(calc(320 - string_length($string0)), string_length($string2)));

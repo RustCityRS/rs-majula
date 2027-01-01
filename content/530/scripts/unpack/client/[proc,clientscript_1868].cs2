@@ -10,8 +10,8 @@ if ($int0 <= 0 & $int1 <= 0) {
     return;
 }
 if_sethide(loginscreen:com_260, false);
-if_settext(loginscreen:com_259, "");
-def_string $string0 = "";
+if_settext(loginscreen:com_259, ^string_empty);
+def_string $string0 = ^string_empty;
 if ($int0 > 0 & $int1 > 0) {
     $string0 = "Favourites:";
 } else {

@@ -120,7 +120,7 @@ switch_int ($int0) {
     case 4 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To wield any white equipment, you must have completed Wanted!.", "");
+                return(-1, invis_rod, "To wield any white equipment, you must have completed Wanted!.", ^string_empty);
             case 1 :
                 return(10, white_dagger, "White dagger", "Members can now wield <col=000080>white daggers</col> (after finishing Wanted!).");
             case 2 :
@@ -463,7 +463,7 @@ switch_int ($int0) {
     case 13 :
         switch_int ($int1) {
             case 0 :
-                return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more, or when you reach level 99 in either Attack or Strength.", "");
+                return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more, or when you reach level 99 in either Attack or Strength.", ^string_empty);
             case 1 :
                 return(99, skillcape_attack, "Skill mastery", "<col=000080>Congratulations! You are now a master of <col=800000>Attack<col=000080>. Members can visit <col=800000>Ajjat<col=000080> at the <col=800000>Warriors' Guild<col=000080>. He has something special that is only available to true masters of the <col=800000>Attack<col=000080> skill!");
         }

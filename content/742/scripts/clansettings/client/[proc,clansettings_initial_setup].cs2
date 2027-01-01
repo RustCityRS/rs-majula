@@ -9,13 +9,13 @@ if_setonvarctransmit(clansettings:clanmate_settings_layer, "clansettings_clanmat
 if_setonvarcstrtransmit(clansettings:clanmate_settings_layer, "clansettings_clanmate_refresh{clansettings_clanmate_settings_name}");
 switch_int (map_lang) {
     case 1 :
-        ~aif_dropdownbox_setup(enum_3727, 1, "", enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
+        ~aif_dropdownbox_setup(enum_3727, 1, ^string_empty, enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
     case 2 :
-        ~aif_dropdownbox_setup(enum_3728, 1, "", enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
+        ~aif_dropdownbox_setup(enum_3728, 1, ^string_empty, enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
     case 3 :
-        ~aif_dropdownbox_setup(enum_3729, 1, "", enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
+        ~aif_dropdownbox_setup(enum_3729, 1, ^string_empty, enum_getoutputcount(enum_3727), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
     case default :
-        ~aif_dropdownbox_setup(enum_3720, 1, "", enum_getoutputcount(enum_3720), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
+        ~aif_dropdownbox_setup(enum_3720, 1, ^string_empty, enum_getoutputcount(enum_3720), 10, clansettings:com_247, clansettings:com_257, clansettings:com_259, clansettings:com_258, clansettings:com_350);
 }
 ~script4328(clansettings:com_352);
 if_setonclanchanneltransmit(clansettings:com_352, "clientscript_5226");

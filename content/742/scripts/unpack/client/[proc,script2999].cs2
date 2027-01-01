@@ -1,9 +1,9 @@
 // 2999
 [proc,script2999]
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
 $string0 = "www";
 switch_int (op500) {
     case 0 :
@@ -140,7 +140,7 @@ def_string $string4 = format_datetime_from_minutes($int3);
 def_int $int5 = 0;
 def_int $int6 = 0;
 def_int $int7 = 0;
-def_string $string5 = "";
+def_string $string5 = ^string_empty;
 if ($boolean2 = true) {
     if_setgraphic(lobbyscreen_pane_playerinfo:com_48, graphic_2669);
     ~script3008(~lobbyscreen_playerinfo_bar_layers(3));

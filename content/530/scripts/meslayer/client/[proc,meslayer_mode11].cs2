@@ -12,7 +12,7 @@ if_sethide(chattop:mes_layer_hide, true);
 if_settext(chattop:mes_text, "Enter the name of the item you wish to search for:");
 if_settext(chattop:mes_text2, "*");
 %meslayermode = 11;
-%varclient_654 = "";
+%varclient_654 = ^string_empty;
 if_setonclick(chattop:mes_layer, null);
 ~clientscript_2026;
 if_setonkey(chattop:mes_text2, "clientscript_112(event_keycode, event_keychar)");

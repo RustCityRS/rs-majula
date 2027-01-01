@@ -5,7 +5,7 @@ def_int $int2 = 23;
 ~clan_chat_guest_list_clear;
 if_setgraphic(clan_chat:guest_joinleave_button_graphic, "aif_clanchat_icons,12");
 if_sethide(clan_chat:guest_info_layer, true);
-if_settext(clan_chat:guest_info_txt, "");
+if_settext(clan_chat:guest_info_txt, ^string_empty);
 if (%guest_initialise_mes ! 1) {
     %guest_initialise_mes = 1;
 }
@@ -34,15 +34,15 @@ if_sethide($component7, false);
 if_setmouseovercursor($component7, friends_arrow_cursor);
 $int11 = 0;
 def_int $int14 = 2;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int15 = 19;
 def_int $int16 = calc(if_getheight($component3) / $int15);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int17 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int18 = 0;
 def_int $int19 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int20 = -1;
 def_int $int21 = ~if_getx_absolute($component8);
 def_int $int22 = calc($int0 + $int21 - ~if_getx_absolute($component3));
@@ -155,7 +155,7 @@ $int11 = 0;
 def_int $int24 = 0;
 while ($int11 < $int12) {
     $int24 = activeclanchannel_getsorteduserslot($int11);
-    if (cc_find($component3, $int24) = true & compare(cc_gettext, "") ! 0) {
+    if (cc_find($component3, $int24) = true & compare(cc_gettext, ^string_empty) ! 0) {
         $int14 = calc($int11 * $int15);
         cc_setposition(cc_getx, $int14, ^setpos_abs_left, ^setpos_abs_top);
         if (cc_find($component4, $int24) = true) {

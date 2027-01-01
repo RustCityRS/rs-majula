@@ -2,5 +2,5 @@
 [clientscript,lobbyscreen_pane_friendschat_kick]
 if (~friendschat_can_kick = 1) {
     ~deltooltip_action(lobbyscreen_pane_friendschat:tooltip_layer);
-    ~lobbyscreen_input("Kick/ban from chat channel", "", 9, "", "");
+    ~lobbyscreen_input("Kick/ban from chat channel", ^string_empty, 9, ^string_empty, ^string_empty);
 }

@@ -1,7 +1,7 @@
 // 4342
 [clientscript,clan_run_time](int $int0, int $int1, int $int2, component $component3, component $component4)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 if (calc(clientclock % 3000) = 0) {
     $int1 = calc($int1 + 1);
     if ($int1 >= 60) {

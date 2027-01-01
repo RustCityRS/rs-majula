@@ -91,7 +91,7 @@ if (%varplayerbit_10057 >= 450 & %varplayerbit_10062 = 1) {
 if (%varplayerbit_10063 = 1 & %varplayerbit_10066 = 1 & %varplayerbit_10069 = 1 & %varplayerbit_10072 = 1 & %varplayerbit_10075 = 1 & %varplayerbit_10078 = 1 & %varplayerbit_10057 >= 500) {
     if_settext(interface_1156:com_155, "Complete 5 climber, endurance or special fights.");
     if_settext(interface_1156:com_157, "Goliath gloves (on purchase must complete 5 more)");
-    if_settext(interface_1156:com_156, "");
+    if_settext(interface_1156:com_156, ^string_empty);
     if (%varplayerbit_10117 > 0) {
         ~clientscript_5453(1, 17);
     } else {
@@ -101,7 +101,7 @@ if (%varplayerbit_10063 = 1 & %varplayerbit_10066 = 1 & %varplayerbit_10069 = 1 
 if (%varplayerbit_10065 = 1 & %varplayerbit_10068 = 1 & %varplayerbit_10071 = 1 & %varplayerbit_10074 = 1 & %varplayerbit_10077 = 1 & %varplayerbit_10080 = 1 & %varplayerbit_10057 >= 500) {
     if_settext(interface_1156:com_159, "Complete 5 climber, endurance or special fights.");
     if_settext(interface_1156:com_161, "Spellcaster gloves (on purchase must complete 5 more)");
-    if_settext(interface_1156:com_160, "");
+    if_settext(interface_1156:com_160, ^string_empty);
     if (%varplayerbit_10117 > 0) {
         ~clientscript_5453(1, 18);
     } else {
@@ -111,7 +111,7 @@ if (%varplayerbit_10065 = 1 & %varplayerbit_10068 = 1 & %varplayerbit_10071 = 1 
 if (%varplayerbit_10064 = 1 & %varplayerbit_10067 = 1 & %varplayerbit_10070 = 1 & %varplayerbit_10073 = 1 & %varplayerbit_10076 = 1 & %varplayerbit_10079 = 1 & %varplayerbit_10057 >= 500) {
     if_settext(interface_1156:com_163, "Complete 5 climber, endurance or special fights.");
     if_settext(interface_1156:com_165, "Swift gloves (on purchase must complete 5 more)");
-    if_settext(interface_1156:com_164, "");
+    if_settext(interface_1156:com_164, ^string_empty);
     if (%varplayerbit_10117 > 0) {
         ~clientscript_5453(1, 19);
     } else {

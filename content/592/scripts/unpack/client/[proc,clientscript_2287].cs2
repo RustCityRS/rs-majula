@@ -1,8 +1,8 @@
 // 2287
 [proc,clientscript_2287](component $component0, component $component1)
-if_settext($component0, "");
+if_settext($component0, ^string_empty);
 if_setgraphic($component1, null);
-if (compare(%varclient_1216, "") = 0) {
+if (compare(%varclient_1216, ^string_empty) = 0) {
     return;
 }
 if (~create_check_email(%varclient_1216) = false) {

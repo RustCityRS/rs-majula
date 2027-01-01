@@ -4,7 +4,7 @@ def_component $component10 = enum(int, component, enum_1083, $int0);
 cc_deleteall($component10);
 def_int $int11 = if_getwidth($component10);
 def_int $int12 = if_getheight($component10);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int7 = 1) {
     $string0 = "Empty";
 } else if ($int1 = 0) {
@@ -35,7 +35,7 @@ def_int $int14 = 0;
 def_int $int15 = 0;
 def_component $component16 = enum(int, component, enum_1084, $int0);
 if_sethide($component16, true);
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 if ($int7 = 1) {
     if ($int0 < 2 | playermember = true) {
         if ($int0 = $int9) {

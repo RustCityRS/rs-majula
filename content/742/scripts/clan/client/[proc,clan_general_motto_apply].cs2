@@ -4,4 +4,4 @@ if (%clan_motto_sanction_varclan = 0 & activeclansettings_getaffinedcount >= 5) 
     if_settext($component0, removetags(%clan_motto_varclan));
     return;
 }
-if_settext($component0, "");
+if_settext($component0, ^string_empty);

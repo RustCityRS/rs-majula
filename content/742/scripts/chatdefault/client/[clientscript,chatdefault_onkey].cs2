@@ -17,7 +17,7 @@ if ($key0 = ^key_f9) {
 }
 if ($key0 = ^key_f10) {
     if (~quickchat_getcontextmenu ! null) {
-        ~quickchat_open_context(0, "");
+        ~quickchat_open_context(0, ^string_empty);
     }
     return;
 }
@@ -94,12 +94,12 @@ if (staffmodlevel > 0) {
     if ($key0 = ^key_return) {
         $int6, $int7, $int8, $int9, $int10, $int11 = ~script4590;
         if (%chat_view = 4) {
-            ~quickchat_open(2, "");
+            ~quickchat_open(2, ^string_empty);
         }
         if (%chat_view = 7) {
             if ($int6 >= 0) {
                 if ($int7 >= $int8) {
-                    ~quickchat_open(8, "");
+                    ~quickchat_open(8, ^string_empty);
                     return;
                 } else {
                     mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to talk in your clan chat.");
@@ -115,7 +115,7 @@ if (staffmodlevel > 0) {
                 return;
             }
         } else {
-            ~quickchat_open(0, "");
+            ~quickchat_open(0, ^string_empty);
             return;
         }
     }
@@ -124,29 +124,29 @@ if (staffmodlevel > 0) {
 def_int $int12 = 0;
 def_int $int13 = 0;
 def_int $int14 = 0;
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
-def_string $string4 = "";
-def_string $string5 = "";
-def_string $string6 = "";
-def_string $string7 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
+def_string $string4 = ^string_empty;
+def_string $string5 = ^string_empty;
+def_string $string6 = ^string_empty;
+def_string $string7 = ^string_empty;
 $string0, $string4, $string1, $string5, $string2, $string6, $string3, $string7 = ~clientscript_4729;
 switch_int ($key0) {
     case ^key_return :
         $int6, $int7, $int8, $int9, $int10, $int11 = ~script4590;
         if (string_length(%varclient_2023) <= 0) {
             %varclient_1650 = false;
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             if (%chat_view = 4) {
-                ~quickchat_open(2, "");
+                ~quickchat_open(2, ^string_empty);
                 return;
             }
             if (%chat_view = 7) {
                 if ($int6 >= 0) {
                     if ($int7 >= $int8) {
-                        ~quickchat_open(8, "");
+                        ~quickchat_open(8, ^string_empty);
                         return;
                     } else {
                         mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to talk in your clan chat.");
@@ -162,19 +162,19 @@ switch_int ($key0) {
                     return;
                 }
             } else {
-                ~quickchat_open(0, "");
+                ~quickchat_open(0, ^string_empty);
             }
             return;
         }
         if (compare("/", %varclient_2023) = 0) {
-            %varclient_2023 = "";
-            ~quickchat_open(2, "");
+            %varclient_2023 = ^string_empty;
+            ~quickchat_open(2, ^string_empty);
             return;
         } else if (compare("//", %varclient_2023) = 0) {
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             if ($int6 >= 0) {
                 if ($int7 >= $int8) {
-                    ~quickchat_open(8, "");
+                    ~quickchat_open(8, ^string_empty);
                     return;
                 } else {
                     mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to talk in your clan chat.");
@@ -190,10 +190,10 @@ switch_int ($key0) {
                 return;
             }
         } else if (compare("///", %varclient_2023) = 0) {
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             if ($int9 >= 0) {
                 if ($int10 >= $int11) {
-                    ~quickchat_open(10, "");
+                    ~quickchat_open(10, ^string_empty);
                     return;
                 } else {
                     mes_typed(^chattype_clanmessage, 0, "Guests cannot chat in this Clan Chat channel.");
@@ -212,7 +212,7 @@ switch_int ($key0) {
         if (staffmodlevel > 0 & string_indexof_string(%varclient_2023, "::", 0) = 0) {
             mes("<col=ff7f7f>Use the reverse apostrophe (`) key to open the console to enter that command.");
             mes("<col=ff7f7f>It is usually located under the ESC key.");
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             ~chatdefault_init_inputline(false);
             return;
         }
@@ -220,7 +220,7 @@ switch_int ($key0) {
             %varclient_1650 = false;
             %varclient_1651 = 2;
             chat_setmode(2);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -229,7 +229,7 @@ switch_int ($key0) {
             %varclient_1650 = false;
             %varclient_1651 = 3;
             chat_setmode(3);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -238,7 +238,7 @@ switch_int ($key0) {
             %varclient_1650 = false;
             %varclient_1651 = 1;
             chat_setmode(1);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -247,7 +247,7 @@ switch_int ($key0) {
             %varclient_1650 = false;
             %varclient_1651 = 0;
             chat_setmode(0);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -261,15 +261,15 @@ switch_int ($key0) {
                 chat_sendprivate(%friendtomessage, %varclient_2023);
             }
             %varclient_1650 = false;
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             return;
         } else {
             %varclient_1650 = false;
         }
         if (%varclient_1651 = 1) {
             if (~clientscript_4730($int9, $int10, $int11, $int6, $int7, $int8) = false) {
-                if (compare("", clan_getchatdisplayname) = 0) {
-                    %varclient_2023 = "";
+                if (compare(^string_empty, clan_getchatdisplayname) = 0) {
+                    %varclient_2023 = ^string_empty;
                     %chat_view = 0;
                     %varclient_1651 = 0;
                     chat_setmode(0);
@@ -282,7 +282,7 @@ switch_int ($key0) {
                 } else {
                     chat_setmode(1);
                     chat_sendpublic(%varclient_2023);
-                    %varclient_2023 = "";
+                    %varclient_2023 = ^string_empty;
                 }
             }
         } else if (%varclient_1651 = 2) {
@@ -291,10 +291,10 @@ switch_int ($key0) {
                     if ($int7 >= $int8) {
                         chat_setmode(2);
                         chat_sendpublic(%varclient_2023);
-                        %varclient_2023 = "";
+                        %varclient_2023 = ^string_empty;
                     } else {
                         mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to talk in your clan chat.");
-                        %varclient_2023 = "";
+                        %varclient_2023 = ^string_empty;
                         chat_setmode(0);
                         %varclient_1651 = 0;
                         ~chatdefault_init_inputline(false);
@@ -309,7 +309,7 @@ switch_int ($key0) {
                     ~rebuildchatbox;
                     ~rebuildpmbox;
                     mes("You aren't in a Clan Chat channel.");
-                    %varclient_2023 = "";
+                    %varclient_2023 = ^string_empty;
                     return;
                 }
             }
@@ -317,16 +317,16 @@ switch_int ($key0) {
             if (~clientscript_4730($int9, $int10, $int11, $int6, $int7, $int8) = false) {
                 if ($int9 >= 0) {
                     if ($int10 >= $int11) {
-                        if (compare(%varclient_2023, "") = 0) {
+                        if (compare(%varclient_2023, ^string_empty) = 0) {
                             return;
                         } else {
                             chat_setmode(3);
                             chat_sendpublic(%varclient_2023);
-                            %varclient_2023 = "";
+                            %varclient_2023 = ^string_empty;
                         }
                     } else {
                         mes_typed(^chattype_clanmessage, 0, "Guests cannot chat in this Clan Chat channel.");
-                        %varclient_2023 = "";
+                        %varclient_2023 = ^string_empty;
                         chat_setmode(0);
                         %varclient_1651 = 0;
                         ~chatdefault_init_inputline(false);
@@ -341,7 +341,7 @@ switch_int ($key0) {
                     ~rebuildchatbox;
                     ~rebuildpmbox;
                     mes("You aren't a guest in a visited Clan Chat channel.");
-                    %varclient_2023 = "";
+                    %varclient_2023 = ^string_empty;
                     return;
                 }
             }
@@ -349,7 +349,7 @@ switch_int ($key0) {
             if (compare(substring(%varclient_2023, 0, 1), "/") = 0) {
                 chat_setmode(1);
                 %varclient_2023 = substring(%varclient_2023, 1, string_length(%varclient_2023));
-                if (compare(%varclient_2023, "") = 0) {
+                if (compare(%varclient_2023, ^string_empty) = 0) {
                     return;
                 }
                 if (compare(substring(%varclient_2023, 0, 1), "/") = 0) {
@@ -359,12 +359,12 @@ switch_int ($key0) {
                             if ($int10 >= $int11) {
                                 chat_setmode(3);
                                 %varclient_2023 = substring(%varclient_2023, 1, string_length(%varclient_2023));
-                                if (compare(%varclient_2023, "") = 0) {
+                                if (compare(%varclient_2023, ^string_empty) = 0) {
                                     return;
                                 }
                             } else {
                                 mes_typed(^chattype_clanmessage, 0, "Guests cannot chat in this Clan Chat channel.");
-                                %varclient_2023 = "";
+                                %varclient_2023 = ^string_empty;
                                 chat_setmode(0);
                                 ~chatdefault_init_inputline(false);
                                 return;
@@ -377,18 +377,18 @@ switch_int ($key0) {
                             ~rebuildchatbox;
                             ~rebuildpmbox;
                             mes("You aren't a guest in a visited Clan Chat channel.");
-                            %varclient_2023 = "";
+                            %varclient_2023 = ^string_empty;
                             return;
                         }
                     } else if ($int6 >= 0) {
                         if ($int7 >= $int8) {
                             chat_setmode(2);
-                            if (compare(%varclient_2023, "") = 0) {
+                            if (compare(%varclient_2023, ^string_empty) = 0) {
                                 return;
                             }
                         } else {
                             mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to talk in your clan chat.");
-                            %varclient_2023 = "";
+                            %varclient_2023 = ^string_empty;
                             chat_setmode(0);
                             ~chatdefault_init_inputline(false);
                             return;
@@ -401,11 +401,11 @@ switch_int ($key0) {
                         ~rebuildchatbox;
                         ~rebuildpmbox;
                         mes("You aren't in a Clan Chat channel.");
-                        %varclient_2023 = "";
+                        %varclient_2023 = ^string_empty;
                         return;
                     }
-                } else if (compare("", clan_getchatdisplayname) = 0) {
-                    %varclient_2023 = "";
+                } else if (compare(^string_empty, clan_getchatdisplayname) = 0) {
+                    %varclient_2023 = ^string_empty;
                     %chat_view = 0;
                     %varclient_1651 = 0;
                     chat_setmode(0);
@@ -423,7 +423,7 @@ switch_int ($key0) {
             chat_setmode(0);
         }
         ~chatout_add(%varclient_2023);
-        %varclient_2023 = "";
+        %varclient_2023 = ^string_empty;
     case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
         if (keyheld_shift = false) {
             return;
@@ -434,14 +434,14 @@ switch_int ($key0) {
             if (string_length(%varclient_2023) < 1) {
                 %varclient_1650 = false;
             } else {
-                %varclient_2023 = "";
+                %varclient_2023 = ^string_empty;
                 %chat_caret = 0;
             }
         } else if (string_length(%varclient_2023) < 1) {
             %varclient_1651 = 0;
             chat_setmode(0);
         } else {
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
         }
     case ^key_space :
@@ -449,7 +449,7 @@ switch_int ($key0) {
             %varclient_1651 = 2;
             %varclient_1650 = false;
             chat_setmode(2);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -458,7 +458,7 @@ switch_int ($key0) {
             %varclient_1651 = 3;
             %varclient_1650 = false;
             chat_setmode(3);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -467,7 +467,7 @@ switch_int ($key0) {
             %varclient_1651 = 1;
             %varclient_1650 = false;
             chat_setmode(1);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);
@@ -476,7 +476,7 @@ switch_int ($key0) {
             %varclient_1651 = 0;
             %varclient_1650 = false;
             chat_setmode(0);
-            %varclient_2023 = "";
+            %varclient_2023 = ^string_empty;
             %chat_caret = 0;
             %varclient_1652 = true;
             ~chatdefault_init_inputline(false);

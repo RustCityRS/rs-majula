@@ -20,7 +20,7 @@ if ($boolean0 = true) {
     $component3 = loginscreen:com_234;
     $component4 = loginscreen:com_231;
 }
-if_settext($component2, "");
+if_settext($component2, ^string_empty);
 if (if_getgraphic($component3) = graphic_1717 | if_getgraphic($component4) = graphic_1717) {
     if_settext($component2, "You must agree to our Privacy Policy and Terms & Conditions in order to create an account.");
     $int1 = 0;
@@ -34,10 +34,10 @@ if ($boolean0 = true) {
     $component7 = loginscreen:com_283;
     $component8 = loginscreen:com_276;
 }
-if_settext($component6, "");
+if_settext($component6, ^string_empty);
 if_setgraphic($component7, null);
 if_setgraphic($component8, null);
-if (compare(%varclient_1216, "") ! 0 | compare(%varclient_1217, "") ! 0) {
+if (compare(%varclient_1216, ^string_empty) ! 0 | compare(%varclient_1217, ^string_empty) ! 0) {
     if (~create_check_email(%varclient_1216) = false) {
         if_settext($component6, "Please supply a valid email address.");
         if_setgraphic($component7, login_cross);

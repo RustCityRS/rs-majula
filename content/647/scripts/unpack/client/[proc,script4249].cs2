@@ -1,13 +1,13 @@
 // 4249
 [proc,script4249](int $int0)
 if (%varplayerbit_9030 = 0) {
-    ~script4248("", 0, 0, 0, ^black, verdana_11pt_regular_multiline);
+    ~script4248(^string_empty, 0, 0, 0, ^black, verdana_11pt_regular_multiline);
     return;
 }
 if (%varplayerbit_8587 = 419 & if_gethide(task_side:complete_layer) = false) {
     return;
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 1;
@@ -52,10 +52,10 @@ if ($int0 = 1) {
     }
 }
 if (%varplayerbit_9030 = 0) {
-    $string0 = "";
+    $string0 = ^string_empty;
 }
 if (if_hassuboverlay(toplevel:mainoverlay, tutorial4_cameracontrols) = true | if_hassuboverlay(toplevel_fullscreen:mainoverlay, tutorial4_cameracontrols) = true) {
-    $string0 = "";
+    $string0 = ^string_empty;
 }
 if ($int4 = 0) {
     ~script4247($string0, $int1, $int2, $int3, ^white, verdana_11pt_regular_multiline);

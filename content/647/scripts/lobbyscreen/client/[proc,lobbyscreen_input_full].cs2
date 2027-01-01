@@ -2,7 +2,7 @@
 [proc,lobbyscreen_input_full](string $string0, string $string1, int $int0, int $int1, string $string2, string $string3, int $int2)
 ~lobbyscreen_input_clear;
 if_settext(lobbyscreen:input_title, $string0);
-if (compare($string1, "") ! 0) {
+if (compare($string1, ^string_empty) ! 0) {
     if ($int1 ! -1 & $int1 ! 6) {
         %lobbyscreen_input = $string1;
     } else {

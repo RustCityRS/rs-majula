@@ -27,31 +27,31 @@ def_string $string8 = substring(tostring($int8), 0, 1);
 def_string $string9 = substring(tostring($int9), 0, 1);
 def_int $int11 = 10;
 if ($int9 = 0) {
-    $string9 = "";
+    $string9 = ^string_empty;
     $int11 = calc($int11 - 1);
     if ($int8 = 0) {
-        $string8 = "";
+        $string8 = ^string_empty;
         $int11 = calc($int11 - 1);
         if ($int7 = 0) {
-            $string7 = "";
+            $string7 = ^string_empty;
             $int11 = calc($int11 - 1);
             if ($int6 = 0) {
-                $string6 = "";
+                $string6 = ^string_empty;
                 $int11 = calc($int11 - 1);
                 if ($int5 = 0) {
-                    $string5 = "";
+                    $string5 = ^string_empty;
                     $int11 = calc($int11 - 1);
                     if ($int4 = 0) {
-                        $string4 = "";
+                        $string4 = ^string_empty;
                         $int11 = calc($int11 - 1);
                         if ($int3 = 0) {
-                            $string3 = "";
+                            $string3 = ^string_empty;
                             $int11 = calc($int11 - 1);
                             if ($int2 = 0) {
-                                $string2 = "";
+                                $string2 = ^string_empty;
                                 $int11 = calc($int11 - 1);
                                 if ($int1 = 0) {
-                                    $string1 = "";
+                                    $string1 = ^string_empty;
                                     $int11 = calc($int11 - 1);
                                 }
                             }
@@ -62,15 +62,15 @@ if ($int9 = 0) {
         }
     }
 }
-def_string $string10 = "";
+def_string $string10 = ^string_empty;
 if ($int11 > 3) {
     $string10 = ",";
 }
-def_string $string11 = "";
+def_string $string11 = ^string_empty;
 if ($int11 > 6) {
     $string11 = ",";
 }
-def_string $string12 = "";
+def_string $string12 = ^string_empty;
 if ($int11 > 9) {
     $string12 = ",";
 }

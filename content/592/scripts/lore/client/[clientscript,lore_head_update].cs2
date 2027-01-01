@@ -1,7 +1,7 @@
 // 751
 [clientscript,lore_head_update]
 def_seq $seq0 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (%lore_npc_head ! null & %lore_npc_head ! hans) {
     $string0 = enum(npc, string, enum_1279, %lore_npc_head);
     if_setnpchead(lore_stats_side:lore_chathead, %lore_npc_head);

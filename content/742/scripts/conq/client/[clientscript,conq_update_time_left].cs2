@@ -6,7 +6,7 @@ if (%conq_turn_time_remaining < 1) {
 def_int $int0 = calc(%conq_turn_time_remaining * 6 / 10);
 def_int $int1 = 0;
 def_int $int2 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int0 < 60) {
     $int1 = $int0;
 } else {

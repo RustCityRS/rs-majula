@@ -41,7 +41,7 @@ while ($int1 < $int7) {
         cc_setcolour(0xcc9900);
         cc_settextshadow(true);
         cc_settextalign(^settextalign_centre, ^settextalign_top, 0);
-        if (compare(cc_gettext, "") = 0) {
+        if (compare(cc_gettext, ^string_empty) = 0) {
             cc_settext("Getting data...");
         }
         cc_setposition(calc($int3 + ($int5 + 36) * ($int1 % $int8)), calc(47 + ($int4 + $int1 / $int8 * (32 + $int6))), ^setpos_abs_left, ^setpos_abs_top);

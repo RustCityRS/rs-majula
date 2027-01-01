@@ -1,6 +1,6 @@
 // 6122
 [proc,clientscript_6122]
-if (compare("", if_gettext(interface_621:com_3)) = 0) {
+if (compare(^string_empty, if_gettext(interface_621:com_3)) = 0) {
     if_settext(interface_621:com_3, tostring(%varplayerbit_11074));
 } else if (compare(tostring(%varplayerbit_11074), if_gettext(interface_621:com_3)) ! 0) {
     if_settext(interface_621:com_2, if_gettext(interface_621:com_3));
@@ -10,7 +10,7 @@ if (compare("", if_gettext(interface_621:com_3)) = 0) {
     if_setontimer(interface_621:com_3, "clientscript_6123(event_com, -4, 5)");
     if_settext(interface_621:com_3, tostring(%varplayerbit_11074));
 }
-if (compare("", if_gettext(interface_621:com_5)) = 0) {
+if (compare(^string_empty, if_gettext(interface_621:com_5)) = 0) {
     if_settext(interface_621:com_5, tostring(%varplayerbit_11075));
 }
 if (compare(tostring(%varplayerbit_11075), if_gettext(interface_621:com_5)) ! 0) {

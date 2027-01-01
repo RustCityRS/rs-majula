@@ -46,7 +46,7 @@ if ($int0 = 0) {
 if ($obj1 = null) {
     if_settext(stockmarket:offeritem_name, "Choose an item to exchange");
     if_settext(stockmarket:offeritem_marketprice, "N/A");
-    if_settext(stockmarket:offeritem_desc, "");
+    if_settext(stockmarket:offeritem_desc, ^string_empty);
     if (%varplayer_1113 = 0) {
         if (if_gettrans(stockmarket:offeritem_pulsate) = 255) {
             if_setontimer(stockmarket:offeritem_pulsate, "script634(stockmarket:offeritem_pulsate, 0, 255, 5)");

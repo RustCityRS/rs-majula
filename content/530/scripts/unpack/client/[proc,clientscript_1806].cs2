@@ -4,8 +4,8 @@
 $string0 = lowercase(removetags($string0));
 def_int $int0 = string_indexof_string($string0, "_", 0);
 def_int $int1 = string_length($string0);
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 while ($int0 ! -1) {
     if ($int0 = 0) {
         $string0 = substring($string0, 1, $int1);

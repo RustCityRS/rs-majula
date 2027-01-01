@@ -13,7 +13,7 @@ switch_int ($key0) {
         return;
     case null, ^key_backspace, ^key_del :
         if (char_isprintable($char1) = true | $key0 = ^key_backspace | $key0 = ^key_del) {
-            if ($key0 = null & string_length(removetags(append_char("", $char1))) = 0) {
+            if ($key0 = null & string_length(removetags(append_char(^string_empty, $char1))) = 0) {
                 return;
             }
             %lobbyscreen_input, %lobby_caret = ~script802(%lobby_caret, %lobbyscreen_input, 2, $key0, $char1);

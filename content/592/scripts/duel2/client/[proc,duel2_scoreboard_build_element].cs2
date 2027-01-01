@@ -1,6 +1,6 @@
 // 1637
 [proc,duel2_scoreboard_build_element](component $component0, int $int1, string $string0, int $int2)(int, int)
-if (compare($string0, "") = 0) {
+if (compare($string0, ^string_empty) = 0) {
     return($int1, $int2);
 }
 cc_create($component0, ^iftype_text, $int1);

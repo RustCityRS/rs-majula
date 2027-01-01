@@ -12,7 +12,7 @@ if (if_find(toplevel_fullscreen:com_84) = true) {
 if (if_find(toplevel_fullscreen:com_84) = true) {
     $int3 = min(200, calc(20 + parawidth($string0, 180, b12_full)));
     $int4 = calc(22 + 15 * paraheight($string0, 180, b12_full));
-    if (compare(if_gettext(toplevel_fullscreen:com_84), "") ! 0) {
+    if (compare(if_gettext(toplevel_fullscreen:com_84), ^string_empty) ! 0) {
         cc_setsize($int3, $int4, ^setsize_abs, ^setsize_abs);
     }
     ~clientscript_1212($string0, $int3, $int4);

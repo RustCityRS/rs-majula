@@ -90,7 +90,7 @@ if (%option_pm > 0 & (getwindowmode < ^windowmode_resizable | %chat_view ! -1)) 
 }
 while ($int0 < 5) {
     $component1 = enum(int, component, enum_580, $int0);
-    if_settext($component1, "");
+    if_settext($component1, ^string_empty);
     if_clearops($component1);
     $int0 = calc($int0 + 1);
 }

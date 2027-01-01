@@ -27,7 +27,7 @@ switch_obj (%fishcomp_rewards_shop_species_1) {
     case cert_raw_shrimp :
         if_settext(fishcomp_rewards_shop:species_name_1_txt, "Shrimp");
     case default :
-        if_settext(fishcomp_rewards_shop:species_name_1_txt, "");
+        if_settext(fishcomp_rewards_shop:species_name_1_txt, ^string_empty);
 }
 switch_obj (%fishcomp_rewards_shop_species_2) {
     case cert_raw_shark :
@@ -51,7 +51,7 @@ switch_obj (%fishcomp_rewards_shop_species_2) {
     case cert_raw_shrimp :
         if_settext(fishcomp_rewards_shop:species_name_2_txt, "Shrimp");
     case default :
-        if_settext(fishcomp_rewards_shop:species_name_2_txt, "");
+        if_settext(fishcomp_rewards_shop:species_name_2_txt, ^string_empty);
 }
 switch_int (%varplayerbit_7306) {
     case 0 :

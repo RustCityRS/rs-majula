@@ -6,7 +6,7 @@ if ($maparea0 = worldmap_getcurrentmap) {
     ~worldmap_showmenu(false, $component1, $component2, $component3, $component4, $component5);
     return;
 }
-%varclient_1119 = "";
+%varclient_1119 = ^string_empty;
 ~script308($component4);
 ~worldmap_overlay_clear($component5);
 ~deltooltip_action(worldmap:tooltip);

@@ -44,7 +44,7 @@ if ($int2 = -1) {
 ~lobbyscreen_loadpanels;
 ~lobbyscreen_tabswitch(0);
 ~lobbyscreen_loginbutton_text(1);
-%lobbyscreen_input = "";
+%lobbyscreen_input = ^string_empty;
 %loginscreen_pvp_warned = 0;
 mes("Welcome to the RuneScape Lobby.");
 mes_typed(^chattype_clanmessage, 0, "Welcome to the RuneScape Lobby.");

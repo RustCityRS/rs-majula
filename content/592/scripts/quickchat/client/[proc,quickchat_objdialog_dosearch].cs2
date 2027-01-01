@@ -32,7 +32,7 @@ if ($int4 = 0) {
 }
 def_int $int7 = 1;
 def_obj $obj8 = oc_findnext;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 cc_create($component1, ^iftype_rectangle, 0);
 while ($obj8 ! null) {
     if (compare($string0, oc_name($obj8)) ! 0 & enum(obj, int, enum_1547, $obj8) = 0 & compare(lowercase(oc_name($obj8)), null) ! 0) {

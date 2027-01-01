@@ -25,6 +25,6 @@ if ($coord10 ! null) {
     cc_setop(1, $string1);
     cc_setonop("worldmap_op(event_op, event_com, $coord10)");
 } else {
-    cc_setop(1, "");
+    cc_setop(1, ^string_empty);
     cc_setonop(null);
 }

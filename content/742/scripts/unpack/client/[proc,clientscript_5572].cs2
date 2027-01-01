@@ -76,7 +76,7 @@ switch_int ($int0) {
 if ($int1 ! 0 | compare($string0, "0") = 0) {
     return;
 }
-if (compare($string0, "") = 0) {
+if (compare($string0, ^string_empty) = 0) {
     if_sethide($component2, true);
 } else {
     if_sethide($component2, false);

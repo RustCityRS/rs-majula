@@ -23,10 +23,10 @@ switch_int (%loginscreen_focus) {
         if (string_length(%varclient_1216) >= 320 & $key0 ! ^key_backspace) {
             return;
         }
-        if (string_indexof_char("<\"()[]\"><\"\"><\",:;\\\\\">", $char1, 0) = -1 | $key0 = ^key_backspace) {
+        if (string_indexof_char("()[]<^string_empty>,:;\\", $char1, 0) = -1 | $key0 = ^key_backspace) {
             %varclient_1216 = removetags(~add_to_inputstring(%varclient_1216, 3, $key0, $char1));
             ~clientscript_2255(%varclient_1216, loginscreen:com_284, 12, 0);
-            if_settext(loginscreen:com_270, "");
+            if_settext(loginscreen:com_270, ^string_empty);
         }
         return;
     case 13 :
@@ -44,10 +44,10 @@ switch_int (%loginscreen_focus) {
         if (string_length(%varclient_1217) >= 320 & $key0 ! ^key_backspace) {
             return;
         }
-        if (string_indexof_char("<\"()[]\"><\"\"><\",:;\\\\\">", $char1, 0) = -1 | $key0 = ^key_backspace) {
+        if (string_indexof_char("()[]<^string_empty>,:;\\", $char1, 0) = -1 | $key0 = ^key_backspace) {
             %varclient_1217 = removetags(~add_to_inputstring(%varclient_1217, 3, $key0, $char1));
             ~clientscript_2255(%varclient_1217, loginscreen:com_277, 13, 0);
-            if_settext(loginscreen:com_270, "");
+            if_settext(loginscreen:com_270, ^string_empty);
         }
         return;
     case 19 :

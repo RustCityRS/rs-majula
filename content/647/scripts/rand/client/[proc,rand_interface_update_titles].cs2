@@ -15,5 +15,5 @@ if ($int0 = 1) {
     if_setonmouserepeat($component2, "addtooltip(event_com, rand_dungeon_rewards_v2:tooltip_layer, $string1, 25, 200)");
     if_setonmouseleave($component2, "deltooltip(rand_dungeon_rewards_v2:tooltip_layer)");
 } else {
-    if_settext($component2, "");
+    if_settext($component2, ^string_empty);
 }

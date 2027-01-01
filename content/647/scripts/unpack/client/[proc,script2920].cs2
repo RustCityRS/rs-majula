@@ -5,7 +5,7 @@ if_opensubclient(lobbyscreen:report_abuse_stage1_body, lobbyscreen_report_abuse_
 if (string_length($string0) > 0) {
     %lobbyscreen_input = removetags($string0);
 } else {
-    %lobbyscreen_input = "";
+    %lobbyscreen_input = ^string_empty;
 }
 if_settext(lobbyscreen_report_abuse_stage1:name, %lobbyscreen_input);
 if (if_gethide(enum(int, component, enum_941, 5)) = false) {

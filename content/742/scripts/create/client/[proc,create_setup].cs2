@@ -15,22 +15,22 @@ if_sethflip(account_create:bottom_right_corner, false);
 %create_send_me_news = true;
 if_setgraphic(account_create:com_28, "check_box_2,2");
 notify_accountcreatestarted;
-%varclient_2144 = "";
-%varclient_2348 = "";
-%varclient_2146 = "";
-%varclient_2147 = "";
-%varclient_2145 = "";
-%varclient_2349 = "";
-%varclient_2350 = "";
-%varclient_2351 = "";
+%varclient_2144 = ^string_empty;
+%varclient_2348 = ^string_empty;
+%varclient_2146 = ^string_empty;
+%varclient_2147 = ^string_empty;
+%varclient_2145 = ^string_empty;
+%varclient_2349 = ^string_empty;
+%varclient_2350 = ^string_empty;
+%varclient_2351 = ^string_empty;
 %create_age = 0;
 %create_age_last = 0;
 %create_suggestions_closed = false;
-~create_error("", null);
+~create_error(^string_empty, null);
 if_settext(account_create:com_31, op977);
 if_settext(account_create:com_107, op977);
-if_settext(account_create:password_input_text, "");
-if_settext(account_create:password2_input_text, "");
+if_settext(account_create:password_input_text, ^string_empty);
+if_settext(account_create:password2_input_text, ^string_empty);
 if_setgraphic(account_create:com_81, "symbols_1,1");
 if_setgraphic(account_create:com_100, "symbols_1,1");
 if_setgraphic(account_create:com_71, "symbols_1,1");
@@ -45,7 +45,7 @@ if (%create_age ! 0) {
     if_settext(account_create:age_input_text, tostring(%create_age));
     if_setgraphic(account_create:com_36, "symbols_1,3");
 } else {
-    if_settext(account_create:age_input_text, "");
+    if_settext(account_create:age_input_text, ^string_empty);
 }
 def_int $int0 = stringwidth(if_gettext(account_create:terms_link), verdana_11pt_regular);
 if_setsize(account_create:terms_link_layer, $int0, if_getheight(account_create:terms_link_layer), ^setsize_abs, ^setsize_abs);
@@ -64,7 +64,7 @@ if_setposition(account_create:and_text, calc(if_getx(account_create:terms_link_l
 if_setposition(account_create:privacy_link_layer, calc(if_getx(account_create:and_text) + if_getwidth(account_create:and_text) + stringwidth(" ", verdana_11pt_regular)), if_gety(account_create:privacy_link_layer), ^setpos_abs_left, ^setpos_abs_top);
 %login_caret = 0;
 if (string_length(op977) > 0) {
-    ~script3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, "", 7);
+    ~script3218(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ^string_empty, 7);
 }
 if_setonclick(account_create:com_31, "script3217(event_mousex, account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, 6)");
 if_setonclick(account_create:com_107, "script3217(event_mousex, account_create:com_106, account_create:com_107, account_create:com_108, 14)");

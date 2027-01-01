@@ -1,7 +1,7 @@
 // 547
 [proc,stats_mouseover_create](component $component0, stat $stat1, component $component2)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 def_int $int3 = 2;
 if (stat_base($stat1) < 99 | $stat1 = rand & stat_base($stat1) < 120) {
     $string0 = ~tostring_spacer(enum(int, int, enum_716, calc(stat_base($stat1) + 1)), ",");

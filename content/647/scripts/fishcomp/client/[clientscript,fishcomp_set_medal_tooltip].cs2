@@ -1,6 +1,6 @@
 // 279
 [clientscript,fishcomp_set_medal_tooltip](int $int0, component $component1)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_int ($int0) {
     case 1 :
         $string0 = "Found the perfect tackle for three species.";

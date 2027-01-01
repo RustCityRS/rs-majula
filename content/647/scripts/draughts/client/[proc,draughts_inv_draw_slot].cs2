@@ -1,6 +1,6 @@
 // 1280
 [proc,draughts_inv_draw_slot](inv $inv0, int $int1, component $component2, int $int3)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (cc_find($component2, $int3) = true) {
     if (inv_getobj($inv0, $int1) ! null) {
         $string0 = "<col=ff981f><oc_name(inv_getobj($inv0, $int1))>";

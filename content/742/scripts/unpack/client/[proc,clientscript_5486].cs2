@@ -1,15 +1,15 @@
 // 5486
 [proc,clientscript_5486]
 def_int $int0 = 0;
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
-def_string $string4 = "";
-def_string $string5 = "";
+def_string $string4 = ^string_empty;
+def_string $string5 = ^string_empty;
 if (%varclient_1686 = false) {
     return;
 }
@@ -19,7 +19,7 @@ $int3, $string5, $string4 = op462;
 if ($int3 = 1 & $int1 < 2) {
     $string0 = $string5;
     $string1 = "-> <$string4>";
-    $string3 = "";
+    $string3 = ^string_empty;
     $int0 = -1;
 }
 if (%varclient_1687 = -1) {
@@ -31,7 +31,7 @@ if (compare($string0, %varclient_2326) ! 0 & %varclient_1690 = null) {
     ~clientscript_5487;
 }
 $string2 = $string1;
-if (compare($string0, "") ! 0) {
+if (compare($string0, ^string_empty) ! 0) {
     $string2 = "<$string2> <$string0> <$string3>";
 }
 switch_int ($int0) {

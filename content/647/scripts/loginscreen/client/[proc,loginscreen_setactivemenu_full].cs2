@@ -91,7 +91,7 @@ if ($int0 = 6) {
 }
 def_int $int6 = 0;
 def_int $int7 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_fontmetrics $fontmetrics8 = verdana_11pt_regular;
 if ($int0 = 9) {
     $int6 = if_getwidth(loginscreen:general_messages_text);
@@ -113,7 +113,7 @@ if ($int0 = 9) {
         if_setonmouseleave(loginscreen:com_77, null);
         if_setonclick(loginscreen:com_77, null);
         if_sethide(loginscreen:com_77, true);
-        if_settext(loginscreen:com_78, "");
+        if_settext(loginscreen:com_78, ^string_empty);
     }
     if_setsize(loginscreen:general_messages_continue, stringwidth(if_gettext(loginscreen:general_messages_continue), verdana_15pt_regular), if_getheight(loginscreen:general_messages_continue), ^setsize_abs, ^setsize_abs);
     if_setsize(loginscreen:general_messages, if_getwidth(loginscreen:general_messages), calc($int7 + if_getheight(loginscreen:general_messages_continue) + 11), ^setsize_abs, ^setsize_abs);
@@ -125,8 +125,8 @@ if ($int0 = 9) {
     if_setonmouseleave(loginscreen:com_77, null);
     if_setonclick(loginscreen:com_77, null);
     if_sethide(loginscreen:com_77, true);
-    if_settext(loginscreen:com_78, "");
-    if_settext(loginscreen:general_messages_text, "");
+    if_settext(loginscreen:com_78, ^string_empty);
+    if_settext(loginscreen:general_messages_text, ^string_empty);
     if_setonclick(loginscreen:general_messages_continue, null);
 }
 if ($int0 = 10) {
@@ -143,9 +143,9 @@ if ($int0 ! 9 & $int0 ! 10) {
 if ($int0 = 12) {
     %varclient_1551 = %varclient_1641;
     %loginscreen_password = %varclient_1643;
-    %varclient_1641 = "";
-    %varclient_1643 = "";
-    %varclient_1644 = "";
+    %varclient_1641 = ^string_empty;
+    %varclient_1643 = ^string_empty;
+    %varclient_1644 = ^string_empty;
     if_settext(login:username, %varclient_1551);
     if_settext(login:password, ~script2949(%loginscreen_password));
     %loginscreen_focus = 4;

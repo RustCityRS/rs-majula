@@ -32,7 +32,7 @@ def_int $int17 = if_getscrolly($component6);
 def_int $int18 = if_getscrollheight($component6);
 def_int $int19 = 0;
 def_int $int20 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 ~script2164($int0);
 while ($int8 <= %ql4_topquestid) {
     $intarray0($int8) = $int8;
@@ -138,7 +138,7 @@ while ($int2 = 0 & $int21 < $int16 | $int2 = 1 & $int21 >= 0) {
                 }
                 $int22 = calc($int22 + cc_getheight);
                 $int11 = calc($int11 + 1);
-                if (enum(int, int, $enum14, $int19) = 1 & compare(struct_param(%ql4_quest, param_857), "") ! 0 & cc_find($component6, calc(%ql4_topquestid + $int21 + 1)) = true) {
+                if (enum(int, int, $enum14, $int19) = 1 & compare(struct_param(%ql4_quest, param_857), ^string_empty) ! 0 & cc_find($component6, calc(%ql4_topquestid + $int21 + 1)) = true) {
                     cc_settext(struct_param(%ql4_quest, param_857));
                 }
                 $int23 = calc($int23 + 1);
@@ -153,7 +153,7 @@ while ($int2 = 0 & $int21 < $int16 | $int2 = 1 & $int21 >= 0) {
         }
     } else {
         if (cc_find($component6, calc(%ql4_topquestid + $int21 + 1)) = true) {
-            cc_settext("");
+            cc_settext(^string_empty);
             cc_sethide(true);
         }
         $int22 = calc($int22 - 20);

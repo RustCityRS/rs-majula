@@ -36,15 +36,15 @@ if_setop(clan_chat:clan_join_affinedchat_button, 1, "Leave Clan Chat channel");
 def_int $int12 = 0;
 def_int $int13 = 0;
 def_int $int14 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int15 = 19;
 def_int $int16 = calc(if_getheight($component8) / $int15);
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int17 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int18 = 0;
 def_int $int19 = 0;
-def_string $string4 = "";
+def_string $string4 = ^string_empty;
 def_int $int20 = 0;
 def_int $int21 = ~if_getx_absolute($component7);
 def_int $int22 = calc($int1 + $int21 - ~if_getx_absolute($component2));
@@ -54,7 +54,7 @@ if_setsize($component5, $int23, 0, ^setsize_abs, ^setsize_minus);
 if_sethide($component9, false);
 if_setonclanchanneltransmit($component0, "clan_chat_list_refresh(-1)");
 if_settext(clan_chat:clan_name, activeclanchannel_getclanname);
-if_settext(clan_chat:clan_info_txt, "");
+if_settext(clan_chat:clan_info_txt, ^string_empty);
 if_sethide(clan_chat:clan_info_layer, true);
 def_int $int24 = activeclanchannel_getuserslot(removetags(chat_playername));
 if ($int24 = -1) {
@@ -165,7 +165,7 @@ $int12 = 0;
 def_int $int26 = 0;
 while ($int12 < $int14) {
     $int26 = activeclanchannel_getsorteduserslot($int12);
-    if (cc_find($component2, $int26) = true & compare(cc_gettext, "") ! 0) {
+    if (cc_find($component2, $int26) = true & compare(cc_gettext, ^string_empty) ! 0) {
         $int13 = calc($int12 * $int15);
         cc_setposition(cc_getx, $int13, ^setpos_abs_left, ^setpos_abs_top);
         if (cc_find($component3, $int26) = true) {
@@ -196,7 +196,7 @@ if (%clan_chat_selected_slot >= 0) {
         }
     } else {
         %clan_chat_selected_slot = -1;
-        %clan_channel_selected_name = "";
+        %clan_channel_selected_name = ^string_empty;
         if_sethide(clan_chat:selected_highlight_layer, false);
         ~clan_list_popout_button_close;
     }

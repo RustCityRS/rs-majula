@@ -73,7 +73,7 @@ switch_int ($int0) {
     case 1 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher.", "");
+                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher.", ^string_empty);
             case 1 :
                 return(21, logs, "Normal Logs", "Members versed in the art of barbarian firemaking can now light <col=000080>normal logs</col> without a tinderbox.");
             case 2 :
@@ -100,7 +100,7 @@ switch_int ($int0) {
     case 2 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher. Pyre ships can only be constructed and burnt where the ground is charred, around the lake next to Otto's hut.", "");
+                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher. Pyre ships can only be constructed and burnt where the ground is charred, around the lake next to Otto's hut.", ^string_empty);
             case 1 :
                 return(11, logs, "Wood<br> (with 11 Crafting)", "Members versed in the art of barbarian firemaking now have the Firemaking level required to light pyre ships made out of <col=000080>logs</col>. (They also need level 11 Crafting.)");
             case 2 :
@@ -138,7 +138,7 @@ switch_int ($int0) {
     case 4 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To use the beacons, you must have completed All Fired Up.", "");
+                return(-1, invis_rod, "To use the beacons, you must have completed All Fired Up.", ^string_empty);
             case 1 :
                 return(43, firedup_beacon_icon_dummy, "Beacon near the River Salve", "Members can now light the <col=000080>beacon</col> near the <col=000080>River Salve</col> (after All Fired Up).");
             case 2 :

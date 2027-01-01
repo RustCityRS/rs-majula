@@ -15,7 +15,7 @@ cc_setcolour(^black);
 if_setscrollsize($component4, if_getwidth($component4), calc($int1 * 15));
 def_int $int19 = 0;
 def_int $int20 = -1;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_enum $enum21 = struct_param(enum(int, struct, enum_169, $int0), param_782);
 while ($int19 <= $int1) {
     $int20 = if_getnextsubid($component4);

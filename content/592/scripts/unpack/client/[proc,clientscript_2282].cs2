@@ -4,7 +4,7 @@
 def_int $int0 = ~script2201(%varclient_1214);
 if ($int0 = -1 | $int0 < 0) {
     if (%loginscreen_focus = 8) {
-        %varclient_1214 = "";
+        %varclient_1214 = ^string_empty;
     } else {
         %varclient_1214 = "Year";
     }

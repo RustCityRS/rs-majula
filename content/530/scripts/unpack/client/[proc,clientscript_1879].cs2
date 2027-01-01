@@ -2,7 +2,7 @@
 [proc,clientscript_1879]
 cc_deleteall(loginscreen:com_224);
 if_sethide(loginscreen:com_223, true);
-if_settext(loginscreen:com_223, "");
+if_settext(loginscreen:com_223, ^string_empty);
 def_int $int0 = ~clientscript_1851;
 def_int $int1 = ~clientscript_1852;
 if ($int1 = $int0 & $int1 ! 0) {
@@ -39,9 +39,9 @@ if ($int5 > 0) {
 def_int $int7 = 0;
 def_int $int8 = 0;
 def_int $int9 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int10 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int11 = 0;
 $int8, $int9, $string0, $int10, $string1, $int11 = worldlist_start;
 if ($int8 = -1) {

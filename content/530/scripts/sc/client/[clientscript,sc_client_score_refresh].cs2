@@ -1,14 +1,14 @@
 // 1946
 [clientscript,sc_client_score_refresh]
 def_int $int0 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if_setonmouseleave(sc_scores:com_10, "deltooltip(sc_scores:tab_tooltip_build)");
 if (%sc_client_winning_team = 99999992) {
     if_settext(sc_scores:victory_text, "You abandon the game!");
     if_settext(sc_scores:result_description_text, "You abandon the game.<br><br>The mystics don't seem happy and scowl at you, muttering unpleasant sentiments under their breath.<br><br>You notice that you received no score as a result.");
     if_settext(sc_scores:bonus_score_text, "-100%");
-    if_settext(sc_scores:your_team_score_text, "");
-    if_settext(sc_scores:enemy_team_score_text, "");
+    if_settext(sc_scores:your_team_score_text, ^string_empty);
+    if_settext(sc_scores:enemy_team_score_text, ^string_empty);
     $string0 = "The awards tab is not available when you leave a game early.";
     if_setonmouserepeat(sc_scores:com_10, "addtooltip(sc_scores:com_10, sc_scores:tab_tooltip_build, $string0, 25, 189)");
 } else {

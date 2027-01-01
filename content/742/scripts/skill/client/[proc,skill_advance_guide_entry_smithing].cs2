@@ -89,7 +89,7 @@ switch_int ($int0) {
         }
     case 2 :
         if ($int1 = 0) {
-            return(-1, invis_rod, "You will not be able to smith blurite until you have completed The Knight's Sword.", "");
+            return(-1, invis_rod, "You will not be able to smith blurite until you have completed The Knight's Sword.", ^string_empty);
         }
         if ($int1 = 1) {
             return(8, xbows_crossbow_bolts_blurite_unfeathered, "Blurite crossbow bolts<br> 1 bar makes 10", "Members now have the Smithing level required to smith <col=000080>blurite crossbow bolts</col> (after the Knight's Sword).");
@@ -683,7 +683,7 @@ switch_int ($int0) {
     case 14 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Smithing level increases, you will be able to attempt higher-level smithing tasks within Daemonheim. You will also be more likely to succeed when attempting smithing tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Smithing level increases, you will be able to attempt higher-level smithing tasks within Daemonheim. You will also be more likely to succeed when attempting smithing tasks within Daemonheim.", ^string_empty);
             case 1 :
                 return(1, rand_bar_1, "Novite (Tier 1)", "You can now smelt <col=000080>novite</col> within Daemonheim.");
             case 2 :

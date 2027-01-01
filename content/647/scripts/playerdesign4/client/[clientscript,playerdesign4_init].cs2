@@ -11,7 +11,7 @@ if_setonop(playerdesign4:male, "playerdesign4_genderbutton(event_op, false)");
 if_setonop(playerdesign4:female, "playerdesign4_genderbutton(event_op, true)");
 ~playerdesign4_backdrop(null);
 def_string $string0 = if_getop(playerdesign4:colour_set, 1);
-~playerdesign4_button(playerdesign4:colour_set, $string0, calc(stringwidth($string0, p12_full) + 30), "");
+~playerdesign4_button(playerdesign4:colour_set, $string0, calc(stringwidth($string0, p12_full) + 30), ^string_empty);
 if_setonop(playerdesign4:colour_set, "playerdesign4_coloursetbutton(event_op)");
 if_setonop(playerdesign4:skin, "playerdesign4_slotbutton(event_op, 0)");
 if_setonop(playerdesign4:hair, "playerdesign4_slotbutton(event_op, 1)");

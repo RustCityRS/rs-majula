@@ -151,7 +151,7 @@ switch_int ($int0) {
     case 3 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start Fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Strength.", "");
+                return(-1, invis_rod, "To start Fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Strength.", ^string_empty);
             case 1 :
                 return(15, brut_fishing_rod, "Heavy rod<br> (with 48 Fishing and 15 Strength)", "You now have the Agility level required to fish with a <col=000080>heavy rod</col>. (You also need level 48 Fishing and level 15 Strength.)");
             case 2 :

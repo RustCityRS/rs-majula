@@ -1,6 +1,6 @@
 // 4507
 [clientscript,aif_dropdownbox_selectelement](int $int0, component $component1, component $component2)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (cc_find($component1, $int0) = true) {
     $string0 = cc_gettext;
 }

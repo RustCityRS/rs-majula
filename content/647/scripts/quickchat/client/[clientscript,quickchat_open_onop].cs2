@@ -8,10 +8,10 @@ def_int $int5 = -1;
 def_int $int6 = -1;
 $int1, $int2, $int3, $int4, $int5, $int6 = ~script4590;
 if ($int0 = 1) {
-    ~quickchat_open(0, "");
+    ~quickchat_open(0, ^string_empty);
 } else if ($int0 = 2) {
     if (clan_getchatcount > 0) {
-        ~quickchat_open(2, "");
+        ~quickchat_open(2, ^string_empty);
     } else {
         %chat_view = 0;
         ~chat_alert_reset(0);
@@ -24,7 +24,7 @@ if ($int0 = 1) {
 } else if ($int0 = 3) {
     if ($int1 >= 0) {
         if ($int2 >= $int3) {
-            ~quickchat_open(8, "");
+            ~quickchat_open(8, ^string_empty);
         } else {
             mes_typed(^chattype_clanmessage, 0, "Your rank is not high enough to chat in the Clan Chat.");
             return;
@@ -41,7 +41,7 @@ if ($int0 = 1) {
 } else if ($int0 = 4) {
     if ($int4 >= 0) {
         if ($int5 >= $int6) {
-            ~quickchat_open(10, "");
+            ~quickchat_open(10, ^string_empty);
         } else {
             mes_typed(^chattype_clanmessage, 0, "Guests cannot chat in this visited Clan channel.");
             return;

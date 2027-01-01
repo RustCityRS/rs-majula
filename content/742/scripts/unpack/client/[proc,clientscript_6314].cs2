@@ -7,6 +7,6 @@ if (testbit(%varclient_841, 0) = ^true) {
 } else {
     if_setop($component0, 1, "Close");
     if_setonop($component0, "closebutton_click");
-    if_setpausetext($component0, "");
+    if_setpausetext($component0, ^string_empty);
 }
 if_setonvarctransmit($component0, "clientscript_6314($component0){varclient_841}");

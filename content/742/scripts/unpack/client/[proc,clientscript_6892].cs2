@@ -28,7 +28,7 @@ while ($int0 < 9) {
     }
     $int0 = calc($int0 + 1);
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int6 = 1;
 if ($int3 > 0) {
     $int4, $int6 = 0, 0;
@@ -63,7 +63,7 @@ while ($int0 < 9) {
     }
     $int0 = calc($int0 + 1);
 }
-$string0 = "";
+$string0 = ^string_empty;
 def_int $int7 = 1;
 if ($int3 > 0) {
     $int4, $int7 = 0, 0;
@@ -77,8 +77,8 @@ if ($int3 > 0) {
     $string0 = "<col=ff0000>Absolutely nothing</col>";
 }
 ~clientscript_6894($string0, interface_1366:com_11, interface_1366:com_12, interface_1366:com_10);
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 if ($int6 = 0) {
     if (%varclient_546 >= pow(10, 7)) {
         $string1 = "<tostring_localised(calc(%varclient_546 / pow(10, 6)), true)>M gp";

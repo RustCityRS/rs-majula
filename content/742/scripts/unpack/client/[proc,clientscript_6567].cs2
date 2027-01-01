@@ -16,7 +16,7 @@ if (%varplayerbit_10861 > 0) {
 } else {
     if_setgraphic(interface_1253:com_209, null);
     if_setgraphic(interface_1253:com_35, null);
-    if_settext(interface_1253:com_169, "");
+    if_settext(interface_1253:com_169, ^string_empty);
 }
 if_settext(interface_1253:com_168, "Spins remaining: <tostring(calc(%varplayerbit_10862 + %varplayerbit_11026 + %varclient_1800))>");
 ~clientscript_6670($int2, $obj3, $int4);

@@ -3,13 +3,13 @@
 def_boolean $boolean0 = false;
 def_int $int1 = 0;
 def_int $int2 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int3 = 0;
 def_int $int4 = 0;
 def_int $int5 = 0;
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
 $int1, $int2, $boolean0 = userdetail_lobby_membership;
 if ($boolean0 = false & playermember = true) {
     $string0 = format_datetime_from_minutes($int1);

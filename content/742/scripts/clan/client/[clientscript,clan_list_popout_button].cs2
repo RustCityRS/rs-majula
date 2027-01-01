@@ -4,7 +4,7 @@ def_int $int2 = 0;
 if (activeclanchannel_find_affined = true) {
     if ($int1 < 0 | $int1 >= activeclanchannel_getusercount) {
         %clan_chat_selected_slot = -1;
-        %clan_channel_selected_name = "";
+        %clan_channel_selected_name = ^string_empty;
         mes("That person isn't in your clan channel.");
         return;
     }

@@ -131,7 +131,7 @@ if (%sidebook_currentpage > 0) {
     return;
 }
 def_int $int4 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int5 = 0;
 while ($int4 < 16) {
     switch_int ($int4) {
@@ -184,7 +184,7 @@ while ($int4 < 16) {
             $string0 = %varclient_1160;
             $int5 = %sidebook_bookmark15;
         case default :
-            $string0 = "";
+            $string0 = ^string_empty;
             $int5 = 0;
     }
     if (string_length($string0) > 0) {

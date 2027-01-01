@@ -1,12 +1,12 @@
 // 3062
 [proc,lobbyscreen_entergame](component $component0)
 def_int $int1 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int2 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int3 = 0;
 def_int $int4 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 if (%login_reply_last = 42 | %login_reply_last = 43) {
     return;
 }
@@ -17,7 +17,7 @@ if (worldlist_fetch = false) {
 }
 $int1, $string0, $int2, $string1, $int3, $int4, $string2 = worldlist_specific(map_world);
 if ($int3 < 0) {
-    ~lobby_popup(-5, 1, "Could not connect you to the chosen world. Please choose another.", 0, "loadingwheel,9", 0, -1, "", "", 1, "Back", "Back");
+    ~lobby_popup(-5, 1, "Could not connect you to the chosen world. Please choose another.", 0, "loadingwheel,9", 0, -1, ^string_empty, ^string_empty, 1, "Back", "Back");
     ~lobbyscreen_loginbutton_text(1);
     if_setontimer($component0, null);
     return;

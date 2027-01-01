@@ -16,7 +16,7 @@ if_sethide(chattop:mes_layer_hide, true);
 if_settext(chattop:mes_text, "Enter name of player to add to list");
 if_settext(chattop:mes_text2, "*");
 %meslayermode = 4;
-%varclient_654 = "";
+%varclient_654 = ^string_empty;
 if_setonclick(chattop:mes_layer, null);
 ~clientscript_2026;
 if_setonkey(chattop:mes_text2, "clientscript_112(event_keycode, event_keychar)");

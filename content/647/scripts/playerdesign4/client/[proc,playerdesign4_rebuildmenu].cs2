@@ -11,7 +11,7 @@ def_enum $enum7 = null;
 def_enum $enum8 = null;
 def_int $int9 = -1;
 def_colourindex $colourindex10 = -1;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_int (%playerdesign3_slotvarc) {
     case 0 :
         $component0 = playerdesign4:skin;
@@ -163,7 +163,7 @@ def_struct $struct15 = null;
 def_idkit $idkit16 = null;
 def_int $int17 = -1;
 def_int $int18 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 cc_deleteall(playerdesign4:menu);
 cc_deleteall(playerdesign4:menu_text);
 if ($enum1 ! null & $enum2 ! null & $int4 ! -1) {
@@ -181,7 +181,7 @@ if ($enum1 ! null & $enum2 ! null & $int4 ! -1) {
                 cc_setop(1, $string1);
                 $idkit16 = struct_param($struct15, param_788);
             } else {
-                $idkit16, $string1 = null, "";
+                $idkit16, $string1 = null, ^string_empty;
             }
         } else {
             $string1 = enum(int, string, $enum3, $int11);

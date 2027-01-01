@@ -1,7 +1,7 @@
 // 790
 [proc,clientscript_790]()(string)
 def_int $int0 = random(75);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int0 < 25) {
     $string0 = "Did you know that most monsters can drop bonus spins?";
 } else if ($int0 < 50) {

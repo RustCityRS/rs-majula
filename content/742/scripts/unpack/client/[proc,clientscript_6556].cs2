@@ -98,7 +98,7 @@ if ($intbool5 = ^false) {
     if_setonmouseleave($component6, "graphic_swapper(event_com, $graphic4)");
 } else if ($intbool5 = ^true) {
     if ($int0 = 0 | $int0 = 8 | $int0 = 23 | $int0 = 24 | $int0 = 25) {
-        if_setop($component6, 1, "");
+        if_setop($component6, 1, ^string_empty);
         if_settext($component7, "Purchased");
         if_setgraphic($component6, graphic_7892);
         if_setonclick($component6, null);

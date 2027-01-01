@@ -2,14 +2,14 @@
 [proc,script3118](int $int0, component $component1, int $int2, int $int3)
 cc_deleteall($component1);
 def_int $int4 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int5 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int6 = 0;
 def_int $int7 = 0;
 def_int $int8 = 0;
 def_int $int9 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_graphic $graphic10 = null;
 def_int $int11 = -1;
 def_int $int12 = -1;
@@ -19,10 +19,10 @@ def_colour $colour15 = ^black;
 $int4, $string0, $int5, $string1, $int6, $int9, $string2 = worldlist_specific($int0);
 if_sethide($component1, false);
 def_graphic $graphic16 = null;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_graphic $graphic17 = null;
-def_string $string4 = "";
-def_string $string5 = "";
+def_string $string4 = ^string_empty;
+def_string $string5 = ^string_empty;
 $graphic16, $string3, $graphic10, $colour14, $graphic17, $colour15, $graphic13, $string4, $string5 = ~script3117($int0, $int4, -1, $string0, $string1, $int6, $int5);
 if ($int3 = 0) {
     if ($int0 = %worldselect_1stfavourite) {
@@ -47,10 +47,10 @@ if ($int3 = 0) {
     }
     ~cc_add_graphic($component1, 4, 13, 12, calc(if_getx(lobbyscreen_pane_worldselect:fav) + (if_getwidth(lobbyscreen_pane_worldselect:fav) - 13) / 2), 4, $graphic13, false, false, false, 0);
     ~cc_add_text($component1, 5, calc(if_getwidth($component1) - (if_getx(lobbyscreen_pane_worldselect:world_icon) + 2)), 20, calc(if_getx(lobbyscreen_pane_worldselect:world_icon) + 2), 0, "World <tostring($int0)> is running in a different language or is unavailable.", $colour14, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
-    ~cc_add_text($component1, 6, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_r), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_r), 0, "", ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
+    ~cc_add_text($component1, 6, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_r), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_r), 0, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
     cc_setonmouseover("script3121($component1)");
     cc_setonmouseleave("script3123($component1)");
-    ~cc_add_text($component1, 7, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_l), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_l), 0, "", ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
+    ~cc_add_text($component1, 7, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_l), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_l), 0, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
     cc_setonmouseover("script3120($component1)");
     cc_setonmouseleave("script3122($component1)");
     cc_setop(1, "Remove");
@@ -80,13 +80,13 @@ if (map_world = $int0) {
 ~cc_add_text($component1, 10, calc(if_getwidth(lobbyscreen_pane_worldselect:type) - 10), 20, calc(if_getx(lobbyscreen_pane_worldselect:type) + 5), 0, $string4, $colour14, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
 ~cc_add_graphic($component1, 11, 17, 17, calc(if_getx(lobbyscreen_pane_worldselect:lootshare) + (if_getwidth(lobbyscreen_pane_worldselect:lootshare) - 17) / 2), 1, $graphic17, false, false, false, 0);
 ~cc_add_text($component1, 12, calc(if_getwidth(lobbyscreen_pane_worldselect:lootshare) - 10), 20, calc(if_getx(lobbyscreen_pane_worldselect:ping) + 5), 0, tostring($int9), $colour14, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
-~cc_add_text($component1, 13, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_r), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_r), 0, "", ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
+~cc_add_text($component1, 13, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_r), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_r), 0, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
 cc_setonmouseover("script3121($component1)");
 cc_setonmouseleave("script3123($component1)");
 cc_setop(1, "Select");
 cc_setopbase("World <tostring($int0)>");
 cc_setonop("script3129(event_op, $int2, $int0, $string2)");
-~cc_add_text($component1, 14, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_l), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_l), 0, "", ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
+~cc_add_text($component1, 14, if_getwidth(lobbyscreen_pane_worldselect:ws_buttons_l), 20, if_getx(lobbyscreen_pane_worldselect:ws_buttons_l), 0, ^string_empty, ^black, p11_full, ^settextalign_left, ^settextalign_centre, 0, true);
 cc_setonmouseover("script3120($component1)");
 cc_setonmouseleave("script3122($component1)");
 cc_setop(1, "Remove");

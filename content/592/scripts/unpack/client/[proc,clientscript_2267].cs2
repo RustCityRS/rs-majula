@@ -7,9 +7,9 @@ if (if_getgraphic($component0) = graphic_1716) {
 }
 def_int $int1 = enum(component, int, enum_1603, $component0);
 if (if_gethide(loginscreen:com_163) = false) {
-    if_settext(loginscreen:com_305, "");
+    if_settext(loginscreen:com_305, ^string_empty);
     ~clientscript_2257($int1);
 } else {
-    if_settext(loginscreen:com_237, "");
+    if_settext(loginscreen:com_237, ^string_empty);
     ~clientscript_2274($int1);
 }

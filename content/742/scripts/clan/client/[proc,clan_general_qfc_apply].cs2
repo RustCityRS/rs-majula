@@ -8,5 +8,5 @@ if (%clan_qfc_varclan ! null) {
     if_setonclick($component0, "clan_goto_qfc(%clan_qfc_varclan)");
     if_setopbase($component0, "Visit Clan Forum");
 } else {
-    if_settext($component0, "");
+    if_settext($component0, ^string_empty);
 }

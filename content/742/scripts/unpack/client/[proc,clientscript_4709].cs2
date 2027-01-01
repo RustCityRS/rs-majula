@@ -15,7 +15,7 @@ cc_setcolour(^black);
 if_setscrollsize($component7, if_getwidth($component7), calc($int4 * 15));
 def_int $int25 = $int3;
 def_int $int26 = -1;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 while ($int25 <= $int4) {
     $int26 = if_getnextsubid($component7);
     $string0 = enum(int, string, $enum1, $int25);

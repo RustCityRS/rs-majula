@@ -239,7 +239,7 @@ switch_int ($int0) {
     case 7 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher. Pyre ships can only be constructed and burnt where the ground is charred around the lake next to Otto's hut.", "");
+                return(-1, invis_rod, "To start Firemaking in the manner of the barbarians, talk to Otto Godblessed when you have level 35 Firemaking or higher. Pyre ships can only be constructed and burnt where the ground is charred around the lake next to Otto's hut.", ^string_empty);
             case 1 :
                 return(11, logs, "Wood<br> (with 11 Firemaking)", "Members versed in the art of barbarian Firemaking now have the Crafting level required to make <col=000080>wood pyre ships</col>. (They also need level 11 Firemaking.)");
             case 2 :

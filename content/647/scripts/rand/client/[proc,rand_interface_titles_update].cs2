@@ -21,7 +21,7 @@ switch_int (%rand_player_tab) {
             if_setgraphic(rand_dungeon_rewards_v2:player_1_button, "rand_team_icon,0");
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_1, true);
-            if_setop(rand_dungeon_rewards_v2:player_1, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_1, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_2, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_2), $int6), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_2 = 1) {
@@ -31,7 +31,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_2, true);
             if_sethide(rand_dungeon_rewards_v2:player_1_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_2, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_2, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_3, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_3), $int7), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_3 = 1) {
@@ -41,7 +41,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_3, true);
             if_sethide(rand_dungeon_rewards_v2:player_2_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_3, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_3, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_4, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_4), $int8), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_4 = 1) {
@@ -51,7 +51,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_4, true);
             if_sethide(rand_dungeon_rewards_v2:player_3_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_4, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_4, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_5, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_5), $int9), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_5 = 1) {
@@ -61,7 +61,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_5, true);
             if_sethide(rand_dungeon_rewards_v2:player_4_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_5, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_5, 1, ^string_empty);
         }
         if_setsize(rand_dungeon_rewards_v2:player_1, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_1), calc(if_gety(rand_dungeon_rewards_v2:player_2) - if_gety(rand_dungeon_rewards_v2:player_1) - 5)), ^setsize_rel, ^setsize_abs);
         if_setsize(rand_dungeon_rewards_v2:player_2, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_2), calc(if_gety(rand_dungeon_rewards_v2:player_3) - if_gety(rand_dungeon_rewards_v2:player_2) - 5)), ^setsize_rel, ^setsize_abs);
@@ -80,7 +80,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_2, true);
             if_sethide(rand_dungeon_rewards_v2:player_1_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_2, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_2, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_3, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_3), $int7), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_3 = 1) {
@@ -90,7 +90,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_3, true);
             if_sethide(rand_dungeon_rewards_v2:player_2_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_3, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_3, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_4, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_4), $int8), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_4 = 1) {
@@ -100,7 +100,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_4, true);
             if_sethide(rand_dungeon_rewards_v2:player_3_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_4, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_4, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_5, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_5), $int9), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_5 = 1) {
@@ -110,7 +110,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_5, true);
             if_sethide(rand_dungeon_rewards_v2:player_4_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_5, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_5, 1, ^string_empty);
         }
         if_setsize(rand_dungeon_rewards_v2:player_1, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_1), calc(if_gety(rand_dungeon_rewards_v2:player_2) - if_gety(rand_dungeon_rewards_v2:player_1) - 2)), ^setsize_rel, ^setsize_abs);
         if_setsize(rand_dungeon_rewards_v2:player_2, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_2), calc(if_gety(rand_dungeon_rewards_v2:player_3) - if_gety(rand_dungeon_rewards_v2:player_2) - 2)), ^setsize_rel, ^setsize_abs);
@@ -125,7 +125,7 @@ switch_int (%rand_player_tab) {
             if_setgraphic(rand_dungeon_rewards_v2:player_1_button, "rand_team_icon,0");
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_1, true);
-            if_setop(rand_dungeon_rewards_v2:player_1, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_1, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_2, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_2), $int6), ^setpos_abs_left, ^setpos_abs_top);
         if_setop(rand_dungeon_rewards_v2:player_2, 1, "Shrink");
@@ -138,7 +138,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_3, true);
             if_sethide(rand_dungeon_rewards_v2:player_2_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_3, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_3, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_4, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_4), $int8), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_4 = 1) {
@@ -148,7 +148,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_4, true);
             if_sethide(rand_dungeon_rewards_v2:player_3_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_4, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_4, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_5, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_5), $int9), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_5 = 1) {
@@ -158,7 +158,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_5, true);
             if_sethide(rand_dungeon_rewards_v2:player_4_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_5, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_5, 1, ^string_empty);
         }
         if_setsize(rand_dungeon_rewards_v2:player_1, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_1), calc(if_gety(rand_dungeon_rewards_v2:player_2) - if_gety(rand_dungeon_rewards_v2:player_1) - 2)), ^setsize_rel, ^setsize_abs);
         if_setsize(rand_dungeon_rewards_v2:player_2, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_2), calc(if_gety(rand_dungeon_rewards_v2:player_3) - if_gety(rand_dungeon_rewards_v2:player_2) - 2)), ^setsize_rel, ^setsize_abs);
@@ -173,7 +173,7 @@ switch_int (%rand_player_tab) {
             if_setgraphic(rand_dungeon_rewards_v2:player_1_button, "rand_team_icon,0");
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_1, true);
-            if_setop(rand_dungeon_rewards_v2:player_1, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_1, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_2, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_2), $int6), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_2 = 1) {
@@ -183,7 +183,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_2, true);
             if_sethide(rand_dungeon_rewards_v2:player_1_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_2, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_2, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_3, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_3), $int7), ^setpos_abs_left, ^setpos_abs_top);
         if_setop(rand_dungeon_rewards_v2:player_3, 1, "Shrink");
@@ -196,7 +196,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_4, true);
             if_sethide(rand_dungeon_rewards_v2:player_3_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_4, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_4, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_5, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_5), $int9), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_5 = 1) {
@@ -206,7 +206,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_5, true);
             if_sethide(rand_dungeon_rewards_v2:player_4_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_5, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_5, 1, ^string_empty);
         }
         if_setsize(rand_dungeon_rewards_v2:player_1, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_1), calc(if_gety(rand_dungeon_rewards_v2:player_2) - if_gety(rand_dungeon_rewards_v2:player_1) - 2)), ^setsize_rel, ^setsize_abs);
         if_setsize(rand_dungeon_rewards_v2:player_2, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_2), calc(if_gety(rand_dungeon_rewards_v2:player_3) - if_gety(rand_dungeon_rewards_v2:player_2) - 2)), ^setsize_rel, ^setsize_abs);
@@ -221,7 +221,7 @@ switch_int (%rand_player_tab) {
             if_setgraphic(rand_dungeon_rewards_v2:player_1_button, "rand_team_icon,0");
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_1, true);
-            if_setop(rand_dungeon_rewards_v2:player_1, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_1, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_2, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_2), $int6), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_2 = 1) {
@@ -231,7 +231,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_2, true);
             if_sethide(rand_dungeon_rewards_v2:player_1_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_2, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_2, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_3, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_3), $int7), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_3 = 1) {
@@ -241,7 +241,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_3, true);
             if_sethide(rand_dungeon_rewards_v2:player_2_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_3, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_3, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_4, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_4), $int8), ^setpos_abs_left, ^setpos_abs_top);
         if_setop(rand_dungeon_rewards_v2:player_4, 1, "Shrink");
@@ -254,7 +254,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_5, true);
             if_sethide(rand_dungeon_rewards_v2:player_4_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_5, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_5, 1, ^string_empty);
         }
         if_setsize(rand_dungeon_rewards_v2:player_1, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_1), calc(if_gety(rand_dungeon_rewards_v2:player_2) - if_gety(rand_dungeon_rewards_v2:player_1) - 2)), ^setsize_rel, ^setsize_abs);
         if_setsize(rand_dungeon_rewards_v2:player_2, 16384, ~script3270(if_getheight(rand_dungeon_rewards_v2:player_2), calc(if_gety(rand_dungeon_rewards_v2:player_3) - if_gety(rand_dungeon_rewards_v2:player_2) - 2)), ^setsize_rel, ^setsize_abs);
@@ -269,7 +269,7 @@ switch_int (%rand_player_tab) {
             if_setgraphic(rand_dungeon_rewards_v2:player_1_button, "rand_team_icon,0");
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_1, true);
-            if_setop(rand_dungeon_rewards_v2:player_1, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_1, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_2, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_2), $int6), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_2 = 1) {
@@ -279,7 +279,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_2, true);
             if_sethide(rand_dungeon_rewards_v2:player_1_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_2, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_2, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_3, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_3), $int7), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_3 = 1) {
@@ -289,7 +289,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_3, true);
             if_sethide(rand_dungeon_rewards_v2:player_2_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_3, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_3, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_4, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_4), $int8), ^setpos_abs_left, ^setpos_abs_top);
         if (%rand_exists_4 = 1) {
@@ -299,7 +299,7 @@ switch_int (%rand_player_tab) {
         } else {
             if_sethide(rand_dungeon_rewards_v2:player_4, true);
             if_sethide(rand_dungeon_rewards_v2:player_3_divider, true);
-            if_setop(rand_dungeon_rewards_v2:player_4, 1, "");
+            if_setop(rand_dungeon_rewards_v2:player_4, 1, ^string_empty);
         }
         if_setposition(rand_dungeon_rewards_v2:player_5, $int0, ~script3270(if_gety(rand_dungeon_rewards_v2:player_5), $int9), ^setpos_abs_left, ^setpos_abs_top);
         if_setop(rand_dungeon_rewards_v2:player_5, 1, "Shrink");

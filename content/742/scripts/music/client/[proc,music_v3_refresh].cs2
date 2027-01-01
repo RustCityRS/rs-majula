@@ -9,7 +9,7 @@ if (if_find(music_v3:now_playing_text) = true) {
 }
 def_int $int1 = 0;
 def_int $int2 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int3 = string_length(%music_searchstring);
 if ($int3 <= 0 & %meslayermode ! 14) {
     if_setgraphic(music_v3:music_search, "music_header_icons,7");

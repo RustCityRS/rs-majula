@@ -8,7 +8,7 @@ if_setcolour(interface_1116:com_602, op790($component1));
 if_setcolour(interface_1116:com_615, op790($component2));
 if_setcolour(interface_1116:com_611, op790($component3));
 if_setcolour(interface_1116:com_612, op790($component4));
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_graphic (if_getgraphic($component5)) {
     case "clans_portaicons_small,0" :
         if_setgraphic(interface_1116:com_591, "clans_portaicons_large,0");

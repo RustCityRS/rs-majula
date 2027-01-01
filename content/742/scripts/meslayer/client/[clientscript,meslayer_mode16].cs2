@@ -31,7 +31,7 @@ if ($int1 >= 0) {
     if_sethide(chattop:mes_layer_hide, true);
     if_settext(chattop:mes_text, "Enter the player to ban from the channel:");
     %meslayermode = 16;
-    ~meslayer_setupinput("");
+    ~meslayer_setupinput(^string_empty);
     if_setonclick(chattop:mes_layer, null);
     ~script2026;
     if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");

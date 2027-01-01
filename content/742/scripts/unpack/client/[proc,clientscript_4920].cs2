@@ -21,7 +21,7 @@ switch_int (%varplayerbit_9552) {
         $component1 = interface_1260:com_312;
         $component2 = interface_1260:com_102;
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (%varclient_1557 = 0 & %varclient_1558 < 6 & %varclient_1558 = 0 & %varclient_1559 < 20) {
 } else {
 }
@@ -39,7 +39,7 @@ if (%varclient_1559 > 0) {
     $string0 = append($string0, "<tostring(%varclient_1559)>m");
 }
 if_settext($component1, $string0);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if (op718 = 1) {
     if_settext($component0, tostring(%varclan_2136));
     if (~clientscript_4786(calc(%varclan_2580 - %varclan_2633)) = 1) {

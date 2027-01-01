@@ -46,7 +46,7 @@ if ($int1 = -3) {
     if_settext($component2, "Logging in...");
     if_settext($component3, "Logging in...");
     if_setonclick($component4, null);
-    ~login_popup($int1, 0, "Logging In - Please Wait", 1, null, 0, -1, "", 0, "");
+    ~login_popup($int1, 0, "Logging In - Please Wait", 1, null, 0, -1, ^string_empty, 0, ^string_empty);
     %login_reply_last = -3;
     return;
 }
@@ -54,7 +54,7 @@ if (%login_reply_last = -3) {
     ~login_popup_close;
 }
 def_int $int6 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int1 = 21) {
     %login_reply_last = 21;
     if_settext($component2, "Logging in...");
@@ -80,7 +80,7 @@ if ($int1 = 21) {
         $string0 = "You have only just left another world. Your profile will be transferred in<br><tostring($int6)> seconds.";
     }
     if (if_gethide($component5) = true) {
-        ~login_popup($int1, 0, $string0, 0, "loadingwheel,12", 1, 1, "Abort Login", 0, "");
+        ~login_popup($int1, 0, $string0, 0, "loadingwheel,12", 1, 1, "Abort Login", 0, ^string_empty);
     } else {
         ~login_popup_text_update($string0);
     }
@@ -88,7 +88,7 @@ if ($int1 = 21) {
 }
 ~login_popup_close;
 def_int $int7 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if ($int1 = 1) {
     if_settext($component2, "Logging in...");
     if_settext($component3, "Logging in...");
@@ -109,7 +109,7 @@ if ($int1 = 1) {
     } else {
         $string1 = "Displaying video advertisement. Login will continue in 0 seconds.";
     }
-    ~login_popup($int1, 0, $string1, 0, "loadingwheel,12", 0, -1, "", 0, "");
+    ~login_popup($int1, 0, $string1, 0, "loadingwheel,12", 0, -1, ^string_empty, 0, ^string_empty);
     %loginscreen_videoad = calc(%loginscreen_videoad + 1);
     ~login_popup_close;
     login_continue;
@@ -129,13 +129,13 @@ if (op437 = 1) {
 } else {
     if_setontimer(login:popup, null);
 }
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int8 = 1;
 def_int $int9 = 0;
 def_graphic $graphic10 = "loadingwheel,9";
 def_int $int11 = 0;
 def_int $int12 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int13 = 1;
 def_string $string4 = "Back";
 def_int $int14 = 0;

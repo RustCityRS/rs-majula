@@ -23,11 +23,11 @@ if ($int2 = -2) {
 }
 def_int $int3 = 0;
 def_int $int4 = calc(if_getx(friendschatsetup:com_21) + if_getx(friendschatsetup:com_29_) + 14 - parawidth(" ", ^max_32bit_int, b12_full) - if_getx(friendschatsetup:com_22));
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 def_int $int5 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int6 = 0;
 def_int $int7 = 0;
 def_int $int8 = 0;
@@ -36,7 +36,7 @@ while ($int3 < $int2) {
     $int8 = calc($int3 * 3);
     $int9 = calc($int3 * 16 + 2);
     $string0, $string3 = friend_getname($int3);
-    if (compare($string3, "") ! 0) {
+    if (compare($string3, ^string_empty) ! 0) {
         $int6 = 1;
     } else {
         $int6 = 0;

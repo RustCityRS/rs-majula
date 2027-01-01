@@ -6,7 +6,7 @@ if (~inzone(0_46_55_0_0, 3_53_67_5_63, coord) = true | ~inzone(0_45_61_0_0, 3_45
 } else if (~inzone(0_46_155_0_0, 3_52_169_63_63, coord) = true) {
     $int1 = calc((coordz(coord) - 9920) / 8 + 1);
 } else {
-    if_settext($component0, "");
+    if_settext($component0, ^string_empty);
     return;
 }
 $int1 = max(min($int1, 99), 0);

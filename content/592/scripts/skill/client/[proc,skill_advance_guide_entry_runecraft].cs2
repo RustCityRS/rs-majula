@@ -4,7 +4,7 @@ switch_int ($int0) {
     case 0 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To mine Rune Essence, you must have started Rune Mysteries.", "");
+                return(-1, invis_rod, "To mine Rune Essence, you must have started Rune Mysteries.", ^string_empty);
             case 1 :
                 return(1, airrune, "Air runes", "You can now craft <col=000080>air runes</col>.");
             case 2 :
@@ -116,7 +116,7 @@ switch_int ($int0) {
     case 2 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "Pouches allow you to carry extra essence in them and they come in various sizes. As you use the pouches, they degrade and store less essence. Speak to the Dark Mage at the centre of the Abyss to restore them.", "");
+                return(-1, invis_rod, "Pouches allow you to carry extra essence in them and they come in various sizes. As you use the pouches, they degrade and store less essence. Speak to the Dark Mage at the centre of the Abyss to restore them.", ^string_empty);
             case 1 :
                 return(1, rcu_pouch_small, "Members: Small pouch<br>Holds 3 extra essence", "Members can now use <col=000080>small pouches</col> to store 3 essence.");
             case 2 :

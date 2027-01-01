@@ -1,6 +1,6 @@
 // 1050
 [proc,quickchat_open](int $int0, string $string0)
-if ($int0 = 2 & compare("", clan_getchatdisplayname) = 0) {
+if ($int0 = 2 & compare(^string_empty, clan_getchatdisplayname) = 0) {
     mes("You need to be in a Clan Chat channel to use Clan Quick Chat.");
     return;
 }

@@ -7,7 +7,7 @@ if ($obj2 = null) {
     if_setcolour($component1, 0xff9040);
     if_settext($component1, "Nothing!");
     if_clearops($component0);
-    if_setopbase($component0, "");
+    if_setopbase($component0, ^string_empty);
 } else if (%varplayer_1267 ! -1 | %varplayer_1269 > 0) {
     if_setobject($component0, $obj2, -1);
     if_setoutline($component0, 1);

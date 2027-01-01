@@ -1,8 +1,8 @@
 // 446
 [proc,script446](int $int0, obj $obj1)(string)
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 if (oc_stackable($obj1) = false) {
     $string2 = append($string2, "<col=ff981f><oc_name($obj1)><col=ffffff> x <col=fff000><tostring($int0)><br>");
 } else if ($int0 < 100000) {

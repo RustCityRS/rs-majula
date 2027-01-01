@@ -3,7 +3,7 @@
 if (%has_displayname_client = false) {
     return;
 }
-if ($int0 = 2 & compare("", clan_getchatdisplayname) = 0) {
+if ($int0 = 2 & compare(^string_empty, clan_getchatdisplayname) = 0) {
     mes("You need to be in a Friends Chat channel to use Friends Channel Quick Chat.");
     return;
 }

@@ -43,7 +43,7 @@ if (%varplayerbit_10861 > 0) {
     if_setgraphic(interface_1253:com_35, null);
     if_setobject(interface_1253:com_36, null, 0);
     if_setobject(interface_1253:com_210, null, 0);
-    if_settext(interface_1253:com_169, "");
+    if_settext(interface_1253:com_169, ^string_empty);
 }
 if_settext(interface_1253:com_168, "Spins remaining: <tostring(max(0, calc(%varplayerbit_10862 + %varplayerbit_11026 + %varclient_1800)))>");
 ~clientscript_1968;

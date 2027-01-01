@@ -40,9 +40,9 @@ if ($component0 = loginscreen:com_395) {
         if_settext(loginscreen:com_445, ~world_x_pvp);
     }
     if_settext(loginscreen:username, %varclient_1120);
-    %varclient_1121 = "";
+    %varclient_1121 = ^string_empty;
     if_settext(loginscreen:password, %varclient_1121);
-    if (compare(%varclient_1120, "") ! 0) {
+    if (compare(%varclient_1120, ^string_empty) ! 0) {
         %loginscreen_focus = 2;
     } else {
         %loginscreen_focus = 1;
@@ -50,11 +50,11 @@ if ($component0 = loginscreen:com_395) {
     ~script2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:com_395, true);
-    %varclient_1121 = "";
+    %varclient_1121 = ^string_empty;
     login_resetreply;
 }
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 if ($component0 = loginscreen:general_messages) {
     if_setsize(loginscreen:general_messages_text, 0, calc(paraheight(if_gettext(loginscreen:general_messages_text), if_getwidth(loginscreen:general_messages_text), p12_full) * 15 + 5), ^setsize_minus, ^setsize_abs);
     if_setposition(loginscreen:general_messages_continue, 0, min(calc((if_getheight(loginscreen:general_messages) + if_getheight(loginscreen:general_messages_text)) / 2 + 45), calc(if_getheight(loginscreen:general_messages) - if_getheight(loginscreen:general_messages_continue))), ^setpos_abs_centre, ^setpos_abs_top);
@@ -77,7 +77,7 @@ if ($component0 = loginscreen:general_messages) {
     ~script2709(290, 338, 49);
 } else {
     if_sethide(loginscreen:general_messages, true);
-    if_settext(loginscreen:com_400, "");
+    if_settext(loginscreen:com_400, ^string_empty);
     if_setonclick(loginscreen:com_400, null);
 }
 if ($component0 = loginscreen:com_11) {

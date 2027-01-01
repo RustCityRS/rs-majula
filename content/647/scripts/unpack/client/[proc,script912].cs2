@@ -1,7 +1,7 @@
 // 912
 [proc,script912](obj $obj0)(string)
 def_string $string0 = enum(obj, string, enum_1440, $obj0);
-if (compare($string0, "") ! 0) {
+if (compare($string0, ^string_empty) ! 0) {
     return("<br><$string0>");
 }
 switch_int (%objreq_obj_category) {
@@ -18,4 +18,4 @@ switch_int (%objreq_obj_category) {
     case 4 :
         return("<br>Requires an ogre composite bow.");
 }
-return("");
+return(^string_empty);

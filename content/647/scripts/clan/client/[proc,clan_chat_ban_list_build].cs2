@@ -3,7 +3,7 @@
 def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 19;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_component $component3 = clan_chat:ignorelist;
 def_component $component4 = clan_chat:ignore_list_scrolling_layer;
 def_component $component5 = clan_chat:ignorelistscrollbar;
@@ -13,7 +13,7 @@ def_int $int8 = 0;
 cc_deleteall($component3);
 cc_deleteall($component6);
 if (activeclansettings_find_affined = true) {
-    if_settext(clan_chat:ignore_info_txt, "");
+    if_settext(clan_chat:ignore_info_txt, ^string_empty);
     if_sethide(clan_chat:ignore_info_layer, true);
     $int1 = activeclansettings_getbannedcount;
     while ($int0 < $int1) {

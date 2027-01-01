@@ -1,6 +1,6 @@
 // 2100
 [clientscript,snp_tutorial_tooltips](component $component0, component $component1)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_component ($component0) {
     case snp_tutorial_game_overlay:blue_kills, snp_tutorial_game_overlay:red_kills, snp_tutorial_game_overlay:kills_title :
         $string0 = "The number of times that the avatar has been killed.";

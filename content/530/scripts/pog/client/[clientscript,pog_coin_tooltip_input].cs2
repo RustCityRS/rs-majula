@@ -1,6 +1,6 @@
 // 509
 [clientscript,pog_coin_tooltip_input](component $component0)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($component0 = pog_coin_machine:pog_coin_display1_1) {
     $string0 = oc_name(%pog_coin_display1_obj);
     if (%pog_coin_display1_obj = null) {

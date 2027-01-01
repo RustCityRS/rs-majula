@@ -3,7 +3,7 @@
 if_setposition(chatdefault:caret, ~script1551(%chat_caret, %varclient_2023, p12_full, $int0), if_gety(chatdefault:caret), ^setpos_abs_left, ^setpos_abs_top);
 def_int $int1 = if_getwidth(chatdefault:inputarea);
 def_int $int2 = string_length(%varclient_2023);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (%chat_caret > 0) {
     $string0 = substring(%varclient_2023, 0, min(%chat_caret, $int2));
 }

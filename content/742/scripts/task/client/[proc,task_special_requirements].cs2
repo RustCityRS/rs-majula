@@ -1,10 +1,10 @@
 // 3223
 [proc,task_special_requirements](int $int0, int $int1)(string)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int2 = 0;
 switch_int ($int0) {
     case default :
-        $string0 = "";
+        $string0 = ^string_empty;
         $int2 = 0;
     case 23, 147, 167, 249, 294, 961 :
         if ($int1 = 1) {

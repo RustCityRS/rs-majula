@@ -5,12 +5,12 @@ def_int $int7 = 38;
 def_graphic $graphic8 = graphic_7438;
 def_graphic $graphic9 = aif_window_stone_header_fill;
 def_graphic $graphic10 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int11 = 0;
 def_int $int12 = 0;
 def_int $int13 = calc(%varclan_2580 - %varclan_2633);
 def_int $int14 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int15 = 0;
 def_int $int16 = 0;
 def_int $int17 = 0;
@@ -68,7 +68,7 @@ def_int $int19 = $int11;
 if ($int2 > 300 & $int2 < 600) {
     $int19 = calc($int19 - $int12);
 }
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 if ($int15 = 5) {
     if ($int19 = 1) {
         $string2 = "(Basic)";

@@ -99,17 +99,17 @@ switch_int ($int0) {
             case 1 :
                 return(58, pitta_bread, "Members: Pitta bread", "Members can now bake <col=000080>pitta bread</col>.");
             case 2 :
-                return(-1, invis_rod, "To make bread:", "");
+                return(-1, invis_rod, "To make bread:", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "1. Pick some wheat and take it to a windmill to make flour.", "");
+                return(-1, invis_rod, "1. Pick some wheat and take it to a windmill to make flour.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "2. Use a pot to collect the flour you have made.", "");
+                return(-1, invis_rod, "2. Use a pot to collect the flour you have made.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "3. Fill a bucket or jug with water from a sink or fountain.", "");
+                return(-1, invis_rod, "3. Fill a bucket or jug with water from a sink or fountain.", ^string_empty);
             case 6 :
-                return(-1, invis_rod, "4. Mix the flour and water to make some bread dough.", "");
+                return(-1, invis_rod, "4. Mix the flour and water to make some bread dough.", ^string_empty);
             case 7 :
-                return(-1, invis_rod, "5. Cook the dough by using it with a stove.", "");
+                return(-1, invis_rod, "5. Cook the dough by using it with a stove.", ^string_empty);
         }
     case 2 :
         switch_int ($int1) {
@@ -132,15 +132,15 @@ switch_int ($int0) {
             case 8 :
                 return(95, summer_pie, "Members: Summer pie", "Members can now bake <col=000080>summer pies</col>.");
             case 9 :
-                return(-1, invis_rod, "To make a pie:", "");
+                return(-1, invis_rod, "To make a pie:", ^string_empty);
             case 10 :
-                return(-1, invis_rod, "1. Mix flour and water to make pastry dough.", "");
+                return(-1, invis_rod, "1. Mix flour and water to make pastry dough.", ^string_empty);
             case 11 :
-                return(-1, invis_rod, "2. Place the dough in an empty pie dish.", "");
+                return(-1, invis_rod, "2. Place the dough in an empty pie dish.", ^string_empty);
             case 12 :
-                return(-1, invis_rod, "3. Use your choice of filling with the empty pie (refer to pie recipe book).", "");
+                return(-1, invis_rod, "3. Use your choice of filling with the empty pie (refer to pie recipe book).", ^string_empty);
             case 13 :
-                return(-1, invis_rod, "4. Cook the pie by using it with a stove.", "");
+                return(-1, invis_rod, "4. Cook the pie by using it with a stove.", ^string_empty);
         }
     case 3 :
         switch_int ($int1) {
@@ -149,19 +149,19 @@ switch_int ($int0) {
             case 1 :
                 return(60, curry, "Members: Curry", "Members can now make <col=000080>curries</col>.");
             case 2 :
-                return(-1, invis_rod, "To make stew:", "");
+                return(-1, invis_rod, "To make stew:", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "1. Obtain a bowl and fill it with water from a sink or fountain.", "");
+                return(-1, invis_rod, "1. Obtain a bowl and fill it with water from a sink or fountain.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "2. Pick a potato and place it in the bowl.", "");
+                return(-1, invis_rod, "2. Pick a potato and place it in the bowl.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "3. Cook some meat and place it in the bowl.", "");
+                return(-1, invis_rod, "3. Cook some meat and place it in the bowl.", ^string_empty);
             case 6 :
-                return(-1, invis_rod, "4. Cook the stew by using it with a stove or fire.", "");
+                return(-1, invis_rod, "4. Cook the stew by using it with a stove or fire.", ^string_empty);
             case 7 :
-                return(-1, invis_rod, "After completing Evil Dave's subquest from Recipe for Disaster, I can add spices to cooked stew.", "");
+                return(-1, invis_rod, "After completing Evil Dave's subquest from Recipe for Disaster, I can add spices to cooked stew.", ^string_empty);
             case 8 :
-                return(-1, invis_rod, "To make curry: make uncooked stew as above. Before cooking, add some spices or 3 curry leaves.", "");
+                return(-1, invis_rod, "To make curry: make uncooked stew as above. Before cooking, add some spices or 3 curry leaves.", ^string_empty);
         }
     case 4 :
         switch_int ($int1) {
@@ -174,17 +174,17 @@ switch_int ($int0) {
             case 3 :
                 return(65, pineapple_pizza, "Members: Pineapple pizza", "Members can now make <col=000080>pineapple pizzas</col>.");
             case 4 :
-                return(-1, invis_rod, "To make a pizza:", "");
+                return(-1, invis_rod, "To make a pizza:", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "1. Mix flour and water to make a pizza base.", "");
+                return(-1, invis_rod, "1. Mix flour and water to make a pizza base.", ^string_empty);
             case 6 :
-                return(-1, invis_rod, "2. Add a tomato to the pizza.", "");
+                return(-1, invis_rod, "2. Add a tomato to the pizza.", ^string_empty);
             case 7 :
-                return(-1, invis_rod, "3. Add some cheese to the pizza.", "");
+                return(-1, invis_rod, "3. Add some cheese to the pizza.", ^string_empty);
             case 8 :
-                return(-1, invis_rod, "4. Cook the pizza by using it with a stove.", "");
+                return(-1, invis_rod, "4. Cook the pizza by using it with a stove.", ^string_empty);
             case 9 :
-                return(-1, invis_rod, "5. Add your choice of topping to the pizza.", "");
+                return(-1, invis_rod, "5. Add your choice of topping to the pizza.", ^string_empty);
         }
     case 5 :
         switch_int ($int1) {
@@ -193,45 +193,45 @@ switch_int ($int0) {
             case 1 :
                 return(50, chocolate_cake, "Chocolate cake", "You can now bake <col=000080>chocolate cakes</col>.");
             case 2 :
-                return(-1, invis_rod, "To make a cake:", "");
+                return(-1, invis_rod, "To make a cake:", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "1. Mix flour, eggs and milk together in a cake tin.", "");
+                return(-1, invis_rod, "1. Mix flour, eggs and milk together in a cake tin.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "2. Cook the cake by using it with a stove.", "");
+                return(-1, invis_rod, "2. Cook the cake by using it with a stove.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "3. Optional: Buy some chocolate and add it to the cake to make a chocolate cake.", "");
+                return(-1, invis_rod, "3. Optional: Buy some chocolate and add it to the cake to make a chocolate cake.", ^string_empty);
         }
     case 6 :
         switch_int ($int1) {
             case 0 :
                 return(35, jug_wine, "Wine", "You can now ferment <col=000080>wine</col>.");
             case 1 :
-                return(-1, invis_rod, "To make wine:", "");
+                return(-1, invis_rod, "To make wine:", ^string_empty);
             case 2 :
-                return(-1, invis_rod, "1. Fill a jug with water.", "");
+                return(-1, invis_rod, "1. Fill a jug with water.", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "2. Use grapes with the jug of water.", "");
+                return(-1, invis_rod, "2. Use grapes with the jug of water.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "3. Wait until the wine ferments.", "");
+                return(-1, invis_rod, "3. Wait until the wine ferments.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "The wine will ferment while left in your inventory or the bank.", "");
+                return(-1, invis_rod, "The wine will ferment while left in your inventory or the bank.", ^string_empty);
         }
     case 7 :
         switch_int ($int1) {
             case 0 :
                 return(20, cup_of_nettletea, "Nettle tea", "Members can now make <col=000080>nettle tea</col>.");
             case 1 :
-                return(-1, invis_rod, "To make nettle tea:", "");
+                return(-1, invis_rod, "To make nettle tea:", ^string_empty);
             case 2 :
-                return(-1, invis_rod, "1. Fill a bowl with water.", "");
+                return(-1, invis_rod, "1. Fill a bowl with water.", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "2. Put some picked nettles into the bowl of water.", "");
+                return(-1, invis_rod, "2. Put some picked nettles into the bowl of water.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "3. Boil the nettle-water by using it with a range or a fire.", "");
+                return(-1, invis_rod, "3. Boil the nettle-water by using it with a range or a fire.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "4. Use the bowl of nettle tea with a cup.", "");
+                return(-1, invis_rod, "4. Use the bowl of nettle tea with a cup.", ^string_empty);
             case 6 :
-                return(-1, invis_rod, "5. If you take milk, use a bucket of milk on the nettle tea.", "");
+                return(-1, invis_rod, "5. If you take milk, use a bucket of milk on the nettle tea.", ^string_empty);
         }
     case 8 :
         switch_int ($int1) {
@@ -291,23 +291,23 @@ switch_int ($int0) {
             case 15 :
                 return(68, tuna_potato, "Members: Baked potato with tuna and sweetcorn", "Members can now cook <col=000080>baked potatoes with tuna and sweetcorn</col>.");
             case 16 :
-                return(-1, invis_rod, "To make baked potatoes with toppings:", "");
+                return(-1, invis_rod, "To make baked potatoes with toppings:", ^string_empty);
             case 17 :
-                return(-1, invis_rod, "1. Bake the potato on a range.", "");
+                return(-1, invis_rod, "1. Bake the potato on a range.", ^string_empty);
             case 18 :
-                return(-1, invis_rod, "2. Add some butter.", "");
+                return(-1, invis_rod, "2. Add some butter.", ^string_empty);
             case 19 :
-                return(-1, invis_rod, "3. If needed, combine topping ingredients by chopping them into a bowl.", "");
+                return(-1, invis_rod, "3. If needed, combine topping ingredients by chopping them into a bowl.", ^string_empty);
             case 20 :
-                return(-1, invis_rod, "Ingredients for toppings:", "");
+                return(-1, invis_rod, "Ingredients for toppings:", ^string_empty);
             case 21 :
-                return(-1, invis_rod, "1. Chilli con carne: meat and spicy sauce (made from garlic and gnome spice)", "");
+                return(-1, invis_rod, "1. Chilli con carne: meat and spicy sauce (made from garlic and gnome spice)", ^string_empty);
             case 22 :
-                return(-1, invis_rod, "2. Egg and tomato: scrambled egg and tomato", "");
+                return(-1, invis_rod, "2. Egg and tomato: scrambled egg and tomato", ^string_empty);
             case 23 :
-                return(-1, invis_rod, "3. Mushroom and onion: fried bittercap mushroom and fried onion", "");
+                return(-1, invis_rod, "3. Mushroom and onion: fried bittercap mushroom and fried onion", ^string_empty);
             case 24 :
-                return(-1, invis_rod, "4. Tuna and sweetcorn: tuna and cooked sweetcorn", "");
+                return(-1, invis_rod, "4. Tuna and sweetcorn: tuna and cooked sweetcorn", ^string_empty);
         }
     case 10 :
         switch_int ($int1) {
@@ -398,7 +398,7 @@ switch_int ($int0) {
     case 14 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Cooking level increases, you will be able to attempt higher-level cooking tasks within Daemonheim. You will also be more likely to succeed when attempting cooking tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Cooking level increases, you will be able to attempt higher-level cooking tasks within Daemonheim. You will also be more likely to succeed when attempting cooking tasks within Daemonheim.", ^string_empty);
             case 1 :
                 return(1, rand_potato, "Members: Cave potato", "Members can now cook <col=000080>cave potatoes</col> within Daemonheim.");
             case 2 :

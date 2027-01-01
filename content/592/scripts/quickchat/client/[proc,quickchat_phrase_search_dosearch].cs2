@@ -32,7 +32,7 @@ if ($int3 = 0) {
 }
 def_int $int6 = 1;
 def_chatphrase $chatphrase7 = chatphrase_findnext;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 cc_create($component1, ^iftype_rectangle, 0);
 while ($chatphrase7 ! null) {
     if (compare($string0, chatphrase_gettext($chatphrase7)) ! 0) {

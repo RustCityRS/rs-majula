@@ -7,7 +7,7 @@ if_setonmouserepeat(trademain:com_77, "addtooltip(event_com, trademain:tooltip_l
 if_setonmouserepeat(trademain:com_44, "addtooltip(event_com, trademain:tooltip_layer, $string2, 25, 180)");
 if_setonmouserepeat(trademain:com_78, "addtooltip(event_com, trademain:tooltip_layer, $string2, 25, 180)");
 def_string $string4 = $string3;
-def_string $string5 = "";
+def_string $string5 = ^string_empty;
 def_int $int0 = 0;
 def_int $int1 = if_getwidth(trademain:com_43);
 if ($int1 > 0 & stringwidth($string4, p11_full) > $int1) {

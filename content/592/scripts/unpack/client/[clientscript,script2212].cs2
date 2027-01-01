@@ -12,19 +12,19 @@ if (%varclient_732 ! -1) {
 if (%varclient_739 = true) {
     return(true);
 }
-if (compare(%varclient_1210, "") ! 0) {
+if (compare(%varclient_1210, ^string_empty) ! 0) {
     return(true);
 }
-if (compare(%varclient_1212, "") ! 0) {
+if (compare(%varclient_1212, ^string_empty) ! 0) {
     return(true);
 }
-if (compare(%varclient_1213, "") ! 0) {
+if (compare(%varclient_1213, ^string_empty) ! 0) {
     return(true);
 }
-if (compare(%varclient_1216, "") ! 0) {
+if (compare(%varclient_1216, ^string_empty) ! 0) {
     return(true);
 }
-if (compare(%varclient_1217, "") ! 0) {
+if (compare(%varclient_1217, ^string_empty) ! 0) {
     return(true);
 }
 return(false);

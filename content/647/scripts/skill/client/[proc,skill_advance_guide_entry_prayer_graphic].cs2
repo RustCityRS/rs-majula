@@ -2,7 +2,7 @@
 [proc,skill_advance_guide_entry_prayer_graphic](int $int0, int $int1)(int, graphic, string, string)
 switch_int ($int1) {
     case 0 :
-        return(-1, graphic_2287, "You can see what each prayer does by selecting the Prayer icon on your side interface. Move your mouse over the icon of the prayer you want and a description will be available.", "");
+        return(-1, graphic_2287, "You can see what each prayer does by selecting the Prayer icon on your side interface. Move your mouse over the icon of the prayer you want and a description will be available.", ^string_empty);
     case 1 :
         return(1, struct_param(struct_660, param_735), "Thick Skin", "You can now use the <col=000080>Thick Skin</col> prayer.");
     case 2 :

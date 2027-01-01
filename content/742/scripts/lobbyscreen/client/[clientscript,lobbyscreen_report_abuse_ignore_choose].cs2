@@ -22,6 +22,6 @@ if ($int0 = 1 & string_length(%lobbyscreen_report_abuse_name) > 0) {
     }
 }
 if (%lobbyscreen_report_abuse_bug = true) {
-    ~lobbyscreen_input("", "Open a bug report form?<br>(opens a new window)", 6, "", "");
+    ~lobbyscreen_input(^string_empty, "Open a bug report form?<br>(opens a new window)", 6, ^string_empty, ^string_empty);
     %lobbyscreen_report_abuse_bug = false;
 }

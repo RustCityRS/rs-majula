@@ -6,7 +6,7 @@ if ($int0 > 320 | $int0 < 5) {
 }
 def_int $int1 = 0;
 while ($int1 < $int0) {
-    if (string_indexof_string("<\"()[]\"><\"\"><\",:;\\\\\">", substring($string0, $int1, calc($int1 + 1)), 0) ! -1) {
+    if (string_indexof_string("()[]<^string_empty>,:;\\", substring($string0, $int1, calc($int1 + 1)), 0) ! -1) {
         return(false);
     }
     $int1 = calc($int1 + 1);

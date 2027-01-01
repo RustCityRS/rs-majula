@@ -36,7 +36,7 @@ if ($int2 = -1) {
 if ((userdetail_lobby_playage = 0 | compare(substring(chat_playername, 0, 1), "#") = 0) & $boolean0 = false) {
     %lobby_newuserhack = true;
     %loginscreen_hopblocked_time = 0;
-    ~lobby_popup(-3, 0, "Logging In - Please Wait", 1, null, 0, -1, "", "", 0, "", "");
+    ~lobby_popup(-3, 0, "Logging In - Please Wait", 1, null, 0, -1, ^string_empty, ^string_empty, 0, ^string_empty, ^string_empty);
     %login_reply_last = -3;
     if ($int1 < 50) {
         $int1 = calc($int1 + 1);
@@ -58,7 +58,7 @@ if_sethide(lobbyscreen:input, true);
 ~lobbyscreen_loadpanels;
 ~lobbyscreen_tabswitch(0);
 ~lobbyscreen_loginbutton_text(1);
-%lobbyscreen_input = "";
+%lobbyscreen_input = ^string_empty;
 %loginscreen_pvp_warned = 0;
 mes("Welcome to the RuneScape Lobby.");
 mes_typed(^chattype_clanmessage, 0, "Welcome to the RuneScape Lobby.");

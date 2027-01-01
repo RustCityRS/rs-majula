@@ -6,11 +6,11 @@ if ($int0 <= -1) {
 } else {
     $int0 = min($int0, $int4);
 }
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if ($int0 > 0) {
     $string1 = substring($string0, 0, $int0);
 }
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 if ($int0 < $int4) {
     $string2 = substring($string0, $int0, $int4);
 }
@@ -20,7 +20,7 @@ if ($key2 = ^key_backspace) {
     if ($int5 > 1) {
         $string1 = substring($string1, 0, calc($int5 - 1));
     } else {
-        $string1 = "";
+        $string1 = ^string_empty;
     }
     $string0 = append($string1, $string2);
     $int0 = max(calc($int0 - 1), 0);
@@ -29,7 +29,7 @@ if ($key2 = ^key_backspace) {
     if ($int5 > 1) {
         $string2 = substring($string2, 1, $int5);
     } else {
-        $string2 = "";
+        $string2 = ^string_empty;
     }
     $string0 = append($string1, $string2);
 } else if (char_isprintable($char3) = true) {

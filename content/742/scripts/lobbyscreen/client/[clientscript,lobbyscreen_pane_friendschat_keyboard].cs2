@@ -13,7 +13,7 @@ switch_int ($key0) {
         } else {
             mes_typed(^chattype_friendschatnotification, 0, "You are not in a Friends Chat Channel.");
         }
-        %varclient_2371 = "";
+        %varclient_2371 = ^string_empty;
         if_settext(lobbyscreen_pane_friendschat:chat_input_text, escape(%varclient_2371));
         %lobby_caret_friendschat = string_length(%varclient_2371);
         ~script4571(lobbyscreen_pane_friendschat:chat_input_text, lobbyscreen_pane_friendschat:input_caret, %varclient_2371);

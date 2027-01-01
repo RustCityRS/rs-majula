@@ -22,7 +22,7 @@ if (stat_base(enum(int, stat, enum_681, struct_param($struct2, param_2215))) < s
 .cc_settextfont(verdana_13pt_regular);
 .cc_settextshadow(true);
 if (struct_param($struct2, param_2212) = 0) {
-    .cc_settext("");
+    .cc_settext(^string_empty);
 } else {
     .cc_settext(tostring(struct_param($struct2, param_2212)));
 }
@@ -44,7 +44,7 @@ if (struct_param($struct2, param_2217) = true) {
 .cc_setcolour(0xe6be78);
 .cc_settextalign(^settextalign_centre, ^settextalign_centre, 12);
 .cc_setsize(430, 16, ^setsize_abs, ^setsize_abs);
-if (compare("", struct_param($struct2, param_2216)) ! 0) {
+if (compare(^string_empty, struct_param($struct2, param_2216)) ! 0) {
     .cc_create(interface_1218:com_72, ^iftype_text, if_getnextsubid(interface_1218:com_72));
     .cc_setposition(100, calc($int1 + 23), ^setpos_abs_left, ^setpos_abs_top);
     .cc_settextfont(verdana_11pt_regular);

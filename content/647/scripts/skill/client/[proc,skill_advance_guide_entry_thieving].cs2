@@ -246,7 +246,7 @@ switch_int ($int0) {
     case 6 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "In Stealing Creation, you can pickpocket players 20 levels above your own.", "");
+                return(-1, invis_rod, "In Stealing Creation, you can pickpocket players 20 levels above your own.", ^string_empty);
             case 1 :
                 return(1, 100_osman_winter_icon, "Sorceress's Garden - Winter", "You can now enter the <col=000080>winter garden</col> in <col=000080>Sorceress's Garden</col>.");
             case 2 :
@@ -277,7 +277,7 @@ switch_int ($int0) {
     case 7 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br><br>As your Thieving level increases, you will be able to attempt higher-level Thieving tasks within Daemonheim.<br><br>You will be more likely to succeed when attempting Thieving tasks within Daemonheim.<br><br>You will also be able to open higher level <col=000080>locked chests</col> within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br><br>As your Thieving level increases, you will be able to attempt higher-level Thieving tasks within Daemonheim.<br><br>You will be more likely to succeed when attempting Thieving tasks within Daemonheim.<br><br>You will also be able to open higher level <col=000080>locked chests</col> within Daemonheim.", ^string_empty);
         }
     case 8 :
         if ($int1 = 0) {

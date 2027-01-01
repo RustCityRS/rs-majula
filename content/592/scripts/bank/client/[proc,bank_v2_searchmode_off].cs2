@@ -8,7 +8,7 @@ if (%open_bank_tab = 0) {
     ~bank_v2_show_all;
 }
 ~bank_v2_tab_highlight(1);
-%varclient_1226 = "";
+%varclient_1226 = ^string_empty;
 ~meslayer_close(11);
 %varclient_188 = false;
 if_settext(bank_v2_main:title, "Bank of RuneScape");

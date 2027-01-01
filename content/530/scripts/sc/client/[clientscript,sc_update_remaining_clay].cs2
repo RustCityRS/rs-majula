@@ -1,7 +1,7 @@
 // 1908
 [clientscript,sc_update_remaining_clay]
 def_int $int0 = 12;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if_setsize(sc_remaining_clay:basic_clay_graph_layer, 16, calc(%sc_client_basic_clay_left * 100 / $int0 * 16384 / 100), ^setsize_abs, ^setsize_rel);
 if_setsize(sc_remaining_clay:fishing_tier2_layer, 16, calc(%sc_client_fishing2_clay_left * 100 / $int0 * 16384 / 100), ^setsize_abs, ^setsize_rel);
 if_setsize(sc_remaining_clay:fishing_tier3_layer, 16, calc(%sc_client_fishing3_clay_left * 100 / $int0 * 16384 / 100), ^setsize_abs, ^setsize_rel);

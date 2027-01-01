@@ -1,6 +1,6 @@
 // 4338
 [proc,clan_event_time_tostring](int $int0)(string)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int0 < 10) {
     $string0 = append_num("00:0", $int0);
 } else if ($int0 < 60) {

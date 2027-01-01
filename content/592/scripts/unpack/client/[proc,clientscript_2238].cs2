@@ -2,13 +2,13 @@
 [proc,clientscript_2238](boolean $boolean0, boolean $boolean1, boolean $boolean2, boolean $boolean3)
 def_boolean $boolean4 = true;
 def_boolean $boolean5 = false;
-if_settext(loginscreen:com_118, "");
+if_settext(loginscreen:com_118, ^string_empty);
 if (%varclient_730 = -1 | %varclient_731 = -1 | %varclient_732 = -1) {
     if_settext(loginscreen:com_118, "Please make sure you have provided a valid date of birth.");
     $boolean4 = false;
 }
 def_boolean $boolean6 = true;
-if_settext(loginscreen:com_111, "");
+if_settext(loginscreen:com_111, ^string_empty);
 if (%varclient_733 = -1) {
     if_settext(loginscreen:com_111, "Please make sure you have provided a valid country.");
     $boolean6 = false;

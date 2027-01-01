@@ -1,10 +1,10 @@
 // 1236
 [proc,clientscript_1236]
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
-def_string $string4 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
+def_string $string4 = ^string_empty;
 if (create_reply = -3) {
     return;
 }
@@ -34,15 +34,15 @@ if (create_reply = -4) {
 } else if (create_reply = 21) {
     if_settext(loginscreen:com_385, "That username is not available.<br>Please choose again.");
     $string0, $string1, $string2, $string3, $string4 = op5610;
-    if (compare($string4, "") ! 0) {
+    if (compare($string4, ^string_empty) ! 0) {
         if_settext(loginscreen:com_386, "Alternatively, the following usernames are available:<br><br><$string0><br><$string1><br><$string2><br><$string3><br><$string4>");
-    } else if (compare($string3, "") ! 0) {
+    } else if (compare($string3, ^string_empty) ! 0) {
         if_settext(loginscreen:com_386, "Alternatively, the following usernames are available:<br><br><$string0><br><$string1><br><$string2><br><$string3>");
-    } else if (compare($string2, "") ! 0) {
+    } else if (compare($string2, ^string_empty) ! 0) {
         if_settext(loginscreen:com_386, "Alternatively, the following usernames are available:<br><br><$string0><br><$string1><br><$string2>");
-    } else if (compare($string1, "") ! 0) {
+    } else if (compare($string1, ^string_empty) ! 0) {
         if_settext(loginscreen:com_386, "Alternatively, the following usernames are available:<br><br><$string0><br><$string1>");
-    } else if (compare($string0, "") ! 0) {
+    } else if (compare($string0, ^string_empty) ! 0) {
         if_settext(loginscreen:com_386, "Alternatively, the following username is available:<br><br><$string0>");
     } else {
         if_settext(loginscreen:com_386, "We could not find any suitable alternative account names to suggest, please choose again.");

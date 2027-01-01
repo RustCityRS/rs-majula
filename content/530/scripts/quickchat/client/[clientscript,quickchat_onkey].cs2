@@ -90,7 +90,7 @@ def_char $char12 = null;
 if ($chatcat4 ! null) {
     $int8 = chatcat_getsubcatcount($chatcat4);
     $int9 = chatcat_getphrasecount($chatcat4);
-    if ($int3 = 0 & compare("X", append_char("", $char1)) = 0 & ~clientscript_1036 ! null) {
+    if ($int3 = 0 & compare("X", append_char(^string_empty, $char1)) = 0 & ~clientscript_1036 ! null) {
         $int10 = calc($int8 + $int9);
         if (cc_find(enum(int, component, enum_1550, $int3), $int10) = true) {
             ~clientscript_1061(enum(int, component, enum_1550, $int3), enum(int, component, enum_1551, $int3), $int10, $component2, calc($int3 + 1), ~clientscript_1036);

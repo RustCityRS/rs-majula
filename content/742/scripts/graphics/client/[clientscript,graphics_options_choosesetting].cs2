@@ -5,11 +5,11 @@ if ($int7 = 0) {
     if ($struct1 = struct_845) {
         $int5 = getdefaultwindowmode;
         setwindowmode($int5);
-        ~graphics_options_message($int6, 0, "RuneScape was unable to change to that resolution.<br><br>Please visit our website for more information.", "", "");
+        ~graphics_options_message($int6, 0, "RuneScape was unable to change to that resolution.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);
     } else if ($struct1 = struct_1009) {
         ~script3413($int6);
     } else {
-        ~graphics_options_message($int6, 1, "RuneScape was unable to implement that setting.<br><br>Please visit our website for more information.", "", "");
+        ~graphics_options_message($int6, 1, "RuneScape was unable to implement that setting.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);
     }
 } else if (autosetup_getlevel ! 0) {
     autosetup_setcustom;

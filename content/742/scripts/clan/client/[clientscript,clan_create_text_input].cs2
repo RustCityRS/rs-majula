@@ -3,7 +3,7 @@
 %clan_create_input_varc = if_gettext($component0);
 switch_int ($key3) {
     case ^key_return :
-        if (compare("", %clan_create_input_varc) ! 0) {
+        if (compare(^string_empty, %clan_create_input_varc) ! 0) {
             ~clan_create_return;
         }
     case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :

@@ -50,7 +50,7 @@ if (struct_param($struct0, param_1270) ! 4094) {
 cc_setsize(40, 40, ^setsize_abs, ^setsize_abs);
 cc_setposition(calc((2 * 12 + 434 + 5) * ($int4 % 1) + 5 + 7), calc((51 + 3) * ($int4 / 1) + 5), ^setpos_abs_left, ^setpos_abs_top);
 $int3 = calc($int3 + 1);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int5 = 3;
 cc_create(interface_1239:com_8, ^iftype_graphic, $int3);
 if ($int2 = 1) {

@@ -35,7 +35,7 @@ switch_obj (%fishcomp_rewards_shop_species_1) {
     case cert_raw_shrimp :
         if_settext(interface_925:com_63, "Shrimp");
     case default :
-        if_settext(interface_925:com_63, "");
+        if_settext(interface_925:com_63, ^string_empty);
 }
 switch_obj (%fishcomp_rewards_shop_species_2) {
     case cert_raw_shark :
@@ -59,7 +59,7 @@ switch_obj (%fishcomp_rewards_shop_species_2) {
     case cert_raw_shrimp :
         if_settext(interface_925:com_64, "Shrimp");
     case default :
-        if_settext(interface_925:com_64, "");
+        if_settext(interface_925:com_64, ^string_empty);
 }
 def_obj $obj0 = null;
 def_int $int1 = 0;
@@ -185,7 +185,7 @@ switch_int (%varplayerbit_7306) {
     case 5 :
         if_settext(interface_925:com_21, "Champion's tackle box");
         if_settext(interface_925:com_25, "(Purchased)");
-        if_settext(interface_925:com_24, "");
+        if_settext(interface_925:com_24, ^string_empty);
         if_setobject(interface_925:com_188, fishcomp_tackle_box_05, -1);
 }
 if_setmodelangle(interface_925:com_188, 0, 0, 250, 1666, 0, 1440);

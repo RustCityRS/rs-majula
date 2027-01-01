@@ -5,7 +5,7 @@ def_int $int5 = 0;
 def_int $int6 = 0;
 def_stat $stat7 = null;
 def_int $int8 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_struct $struct9 = null;
 switch_int ($int2) {
     case 0 :
@@ -59,7 +59,7 @@ if ($int5 = 0) {
     $string0 = ~task_special_requirements($int1, calc($int2 + 1));
 }
 def_int $int10 = 0;
-if (compare($string0, "") ! 0) {
+if (compare($string0, ^string_empty) ! 0) {
     if_sethide($component3, false);
     if_settext($component3, $string0);
     if_settextfont($component3, p12_full);

@@ -4,10 +4,10 @@ def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
 if (%conq_unit_details_type ! null) {
     $int0 = nc_param(%conq_unit_details_type, param_1134);
     if (%conq_unit_details_movement > $int0) {

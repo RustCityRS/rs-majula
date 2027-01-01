@@ -22,7 +22,7 @@ if_setgraphic(lvl_scroll:icons, $graphic2);
 def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int7 = 0;
 def_obj $obj8 = null;
 def_int $int9 = 0;
@@ -66,7 +66,7 @@ if ($int0 = 1 | $int0 = 2 | $int0 = 5 | $int0 = 3 | $int0 = 7 | $int0 = 4 | $int
         }
     }
 }
-$string1 = "";
+$string1 = ^string_empty;
 $obj8 = invis_rod;
 def_int $int10 = 0;
 $int7 = 0;
@@ -83,12 +83,12 @@ while ($int10 ! -1) {
     $int7 = calc($int7 + 1);
 }
 $obj8 = invis_rod;
-$string1 = "";
+$string1 = ^string_empty;
 $int7 = 0;
 def_int $int11 = 0;
 def_int $int12 = 0;
 def_int $int13 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 $string0, $int11 = ~skill_advance_guide_title($int0);
 while ($int7 < $int11) {
     $string0, $int12 = ~skill_advance_guide_subsection_title($int0, $int7);

@@ -14,7 +14,7 @@ if_sethflip(account_create_success:bottom_left_corner, true);
 if_setgraphic(account_create_success:bottom_right_corner, "corner_frame_1,2");
 if_setvflip(account_create_success:bottom_right_corner, false);
 if_sethflip(account_create_success:bottom_right_corner, false);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int0 = stringwidth(if_gettext(account_create_success:terms_link), verdana_11pt_regular);
 if_setsize(account_create_success:terms_link_layer, $int0, if_getheight(account_create_success:terms_link_layer), ^setsize_abs, ^setsize_abs);
 def_int $int1 = stringwidth(if_gettext(account_create_success:privacy_link), verdana_11pt_regular);

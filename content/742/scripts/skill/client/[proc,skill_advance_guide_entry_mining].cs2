@@ -135,7 +135,7 @@ switch_int ($int0) {
     case 5 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Mining level increases, you will be able to attempt higher-level mining tasks within Daemonheim. You will also be more likely to succeed when attempting mining tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Mining level increases, you will be able to attempt higher-level mining tasks within Daemonheim. You will also be more likely to succeed when attempting mining tasks within Daemonheim.", ^string_empty);
             case 1 :
                 return(1, rand_ore_1, "Novite ore (Tier 1)", "You can now mine <col=000080>novite ore</col> within Daemonheim.");
             case 2 :

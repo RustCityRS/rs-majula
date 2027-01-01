@@ -16,8 +16,8 @@ if_setgraphic(clan_chat:clan_join_affinedchat_button_gfx, "aif_clanchat_icons,13
 if_sethide(clan_chat:selected_highlight_layer, true);
 if_setsize(clan_chat:clan_list_button_popout_layer, 1, 19, ^setsize_abs, ^setsize_abs);
 %clan_chat_selected_slot = -1;
-%clan_channel_selected_name = "";
-if_settext(clan_chat:clan_name, "");
+%clan_channel_selected_name = ^string_empty;
+if_settext(clan_chat:clan_name, ^string_empty);
 def_string $string0 = "Join your clan chat channel.";
 if_setonmouserepeat(clan_chat:clan_join_affinedchat_button, "aif_tooltip(clan_chat:tooltip, event_com, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
 if_setop(clan_chat:clan_join_affinedchat_button, 1, "Join Clan Chat channel");

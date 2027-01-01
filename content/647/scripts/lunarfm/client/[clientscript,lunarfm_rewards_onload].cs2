@@ -2,9 +2,9 @@
 [clientscript,lunarfm_rewards_onload]
 ~lunarfm_rewards_unlock_state_set;
 ~script4274;
-if_settext(lunarfm_rewards_new:name, "");
+if_settext(lunarfm_rewards_new:name, ^string_empty);
 if_settext(lunarfm_rewards_new:description, "Select a reward for more information.");
-if_settext(lunarfm_rewards_new:extra_info, "");
+if_settext(lunarfm_rewards_new:extra_info, ^string_empty);
 if_sethide(lunarfm_rewards_new:spell_icon_layer, true);
 if_sethide(lunarfm_rewards_new:task_list, true);
 if_sethide(lunarfm_rewards_new:gold_frame_tasks, true);

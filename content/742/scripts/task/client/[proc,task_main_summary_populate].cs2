@@ -31,7 +31,7 @@ if_sethide(task_main:com_114, true);
 if_sethide(task_main:com_115, true);
 if_sethide(task_main:com_116, true);
 def_int $int3 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_colour $colour4 = ^black;
 $int3, $string2, $colour4 = ~task_requirements($int0);
 if_settext(task_main:com_104, $string2);
@@ -60,15 +60,15 @@ if ($int5 > if_getheight(task_main:com_103)) {
 if_setscrollpos(task_main:com_91, 0, 0);
 $int5 = ~clientscript_5797($int0, null, 8, 1, 9, 104, task_main:com_92, task_main:com_93, task_main:com_94, task_main:com_91, 60096722);
 def_int $int8 = calc((struct_param($struct1, param_1293) - 1) * 5 + struct_param($struct1, param_1272));
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 if (struct_param($struct1, param_1270) ! 4094) {
     $string3 = struct_param(enum(int, struct, enum_2252, struct_param($struct1, param_1270)), param_951);
 } else {
     $string3 = struct_param($struct1, param_1292);
 }
 def_struct $struct9 = enum(int, struct, enum_3494, $int8);
-def_string $string4 = "";
-if (compare($string3, "") = 0 & struct_param($struct1, param_1322) = 0) {
+def_string $string4 = ^string_empty;
+if (compare($string3, ^string_empty) = 0 & struct_param($struct1, param_1322) = 0) {
     $string3 = "Completing this Task will earn you a sum of coins based on how many Tasks you have already done.";
 }
 cc_deleteall(task_main:com_99);

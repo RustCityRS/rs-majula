@@ -39,7 +39,7 @@ cc_deleteall($component1);
 cc_deleteall($component2);
 cc_deleteall($component3);
 cc_deleteall($component6);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int33 = -1;
 $int24 = activeclansettings_getaffinedcount;
 while ($int23 < $int24) {
@@ -104,7 +104,7 @@ $int23 = 0;
 def_int $int35 = 0;
 while ($int23 < $int24) {
     $int35 = activeclansettings_getsortedaffinedslot($int23);
-    if (cc_find($component0, $int35) = true & compare(cc_gettext, "") ! 0) {
+    if (cc_find($component0, $int35) = true & compare(cc_gettext, ^string_empty) ! 0) {
         if (calc($int34 % 2) ! 0) {
             $int21 = $int7;
         } else {

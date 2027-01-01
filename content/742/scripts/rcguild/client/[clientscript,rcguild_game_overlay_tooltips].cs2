@@ -1,6 +1,6 @@
 // 2576
 [clientscript,rcguild_game_overlay_tooltips](component $component0, component $component1)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_component ($component0) {
     case rcguild_overlay:green_timer, rcguild_overlay:yellow_timer :
         $string0 = "How much time is left for this round.";

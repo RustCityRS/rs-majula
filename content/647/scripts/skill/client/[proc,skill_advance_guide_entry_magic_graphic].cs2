@@ -123,9 +123,9 @@ switch_int ($int0) {
     case 1 :
         switch_int ($int1) {
             case 0 :
-                return(-1, graphic_2287, "Once you have completed Desert Treasure, you will be able to access the Ancient Magicks spellbook.", "");
+                return(-1, graphic_2287, "Once you have completed Desert Treasure, you will be able to access the Ancient Magicks spellbook.", ^string_empty);
             case 1 :
-                return(-1, "magicon2,37", "Members: Home teleport (to Edgeville)", "");
+                return(-1, "magicon2,37", "Members: Home teleport (to Edgeville)", ^string_empty);
             case 2 :
                 return(50, "magicon2,10", "Members: Smoke Rush", "Members using the Ancient Magicks spellbook can now cast <col=000080>Smoke Rush</col>.");
             case 3 :
@@ -186,9 +186,9 @@ switch_int ($int0) {
     case 2 :
         switch_int ($int1) {
             case 0 :
-                return(-1, graphic_2287, "Once you have completed Lunar Diplomacy, you will be able to access the Lunar spellbook.", "");
+                return(-1, graphic_2287, "Once you have completed Lunar Diplomacy, you will be able to access the Lunar spellbook.", ^string_empty);
             case 1 :
-                return(-1, "magicon2,37", "Members: Home teleport (to Lunar Isle)", "");
+                return(-1, "magicon2,37", "Members: Home teleport (to Lunar Isle)", ^string_empty);
             case 2 :
                 return(65, "lunar_magic_on,0", "Members: Bake Pie", "Members using the Lunar spellbook can now cast <col=000080>Bake Pie</col>.");
             case 3 :

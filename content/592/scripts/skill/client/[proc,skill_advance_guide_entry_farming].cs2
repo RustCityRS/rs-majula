@@ -154,17 +154,17 @@ switch_int ($int0) {
             case 0 :
                 return(23, scarecrow_complete, "Able to make and place a scarecrow", "You now have the ability to make and place a <col=000080>scarecrow</col>.");
             case 1 :
-                return(-1, invis_rod, "Scarecrows help to stop sweetcorn from being attacked by birds, while also helping to prevent disease.", "");
+                return(-1, invis_rod, "Scarecrows help to stop sweetcorn from being attacked by birds, while also helping to prevent disease.", ^string_empty);
             case 2 :
-                return(-1, invis_rod, "How to make a scarecrow:", "");
+                return(-1, invis_rod, "How to make a scarecrow:", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "1. Fill an empty sack with straw from a haystack.", "");
+                return(-1, invis_rod, "1. Fill an empty sack with straw from a haystack.", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "2. Drive the hay sack onto a bronze spear.", "");
+                return(-1, invis_rod, "2. Drive the hay sack onto a bronze spear.", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "3. Place a watermelon at the very top as a head.", "");
+                return(-1, invis_rod, "3. Place a watermelon at the very top as a head.", ^string_empty);
             case 6 :
-                return(-1, invis_rod, "4. Stand the scarecrow in an empty flower patch.", "");
+                return(-1, invis_rod, "4. Stand the scarecrow in an empty flower patch.", ^string_empty);
         }
     case 9 :
         switch_int ($int1) {

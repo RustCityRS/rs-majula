@@ -1,7 +1,7 @@
 // 2201
 [clientscript,script2201](string $string0)(int)
 def_int $int0 = string_length($string0);
-if ($int0 > 4 | $int0 <= 0 | compare("", $string0) = 0) {
+if ($int0 > 4 | $int0 <= 0 | compare(^string_empty, $string0) = 0) {
     return(-1);
 }
 def_int $int1 = calc(4 - $int0);

@@ -12,7 +12,7 @@ def_int $int16 = 0;
 def_int $int17 = 0;
 def_int $int18 = 0;
 def_int $int19 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_string $string1 = "<enum(stat, string, enum_680, $stat8)>: <tostring(stat($stat8))>/<tostring(stat_base($stat8))>";
 if (cc_find($component10, $int0) = true & parawidth($string1, 190, p12_full) < cc_getwidth & %stats_mouseover = stat_base($stat8)) {
     cc_settext($string1);

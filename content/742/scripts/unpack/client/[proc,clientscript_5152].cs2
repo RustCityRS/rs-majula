@@ -3,7 +3,7 @@
 def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 %varclient_1563 = max(calc(%varclient_1563 - 1), 0);
 if (calc(%varclient_1563 % 50) = 0) {
     $int2 = calc(%varclient_1563 / 50);

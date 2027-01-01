@@ -20,7 +20,7 @@ def_int $int18 = 0;
 def_int $int19 = 0;
 def_int $int20 = 0;
 def_graphic $graphic21 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int0 < 1 | $int0 > 900) {
     mes("Clan Build Tick : Attempting to look up build cost for invalid job <tostring($int0)>.");
     return(0, 0, 0, 0, 0, 0);

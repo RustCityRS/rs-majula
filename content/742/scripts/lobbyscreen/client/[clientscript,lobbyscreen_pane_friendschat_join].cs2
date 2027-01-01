@@ -3,5 +3,5 @@
 if (clan_getchatcount > 0) {
     clan_leavechat;
 } else {
-    ~lobbyscreen_input("Join Chat Channel", "", 5, "", "");
+    ~lobbyscreen_input("Join Chat Channel", ^string_empty, 5, ^string_empty, ^string_empty);
 }

@@ -1,6 +1,6 @@
 // 1033
 [proc,quickchat_tutorial_displaydata](string $string0)
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int0 = 0;
 $int0 = string_indexof_string($string0, "|", 0);
 if ($int0 ! -1) {

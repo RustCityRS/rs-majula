@@ -6,7 +6,7 @@ cc_deleteall($component1);
 cc_deleteall($component2);
 if_settext($component4, "Gravestones");
 if_settext($component5, "Please make your selection from the list.");
-if_settext($component3, "");
+if_settext($component3, ^string_empty);
 ~gravestone_shop_createbutton($component0, 0, 0, $component2, $component3, $component4, $component5);
 def_int $int6 = 1;
 def_int $int7 = 0;

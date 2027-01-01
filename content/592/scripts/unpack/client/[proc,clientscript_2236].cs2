@@ -5,11 +5,11 @@
 ~clientscript_2225;
 ~clientscript_2282;
 def_boolean $boolean0 = true;
-if_settext(loginscreen:com_136, "");
+if_settext(loginscreen:com_136, ^string_empty);
 if_setgraphic(loginscreen:com_151, null);
 %varclient_735 = -1;
 def_int $int1 = string_length(%varclient_1212);
-if (compare(%varclient_1212, "") = 0) {
+if (compare(%varclient_1212, ^string_empty) = 0) {
     if_settext(loginscreen:com_136, "Please supply a password.");
     $boolean0 = false;
 } else if ($int1 < 5) {
@@ -33,11 +33,11 @@ if (compare(%varclient_1212, "") = 0) {
     $boolean0 = false;
 }
 def_boolean $boolean2 = true;
-if_settext(loginscreen:com_139, "");
+if_settext(loginscreen:com_139, ^string_empty);
 if_setgraphic(loginscreen:com_145, null);
 %varclient_1039 = -1;
 $int1 = string_length(%varclient_1213);
-if (compare(%varclient_1213, "") = 0) {
+if (compare(%varclient_1213, ^string_empty) = 0) {
     if_settext(loginscreen:com_139, "Please supply a password.");
     $boolean2 = false;
 } else if ($int1 < 5) {
@@ -61,16 +61,16 @@ if (compare(%varclient_1213, "") = 0) {
     $boolean2 = false;
 }
 def_boolean $boolean3 = true;
-if (compare(%varclient_1212, %varclient_1213) ! 0 & compare(%varclient_1212, "") ! 0 & compare(%varclient_1213, "") ! 0) {
+if (compare(%varclient_1212, %varclient_1213) ! 0 & compare(%varclient_1212, ^string_empty) ! 0 & compare(%varclient_1213, ^string_empty) ! 0) {
     if_setgraphic(loginscreen:com_145, login_cross);
     if_settext(loginscreen:com_139, "Please make sure both passwords match.");
     $boolean3 = false;
 }
 def_boolean $boolean4 = true;
-if_settext(loginscreen:com_154, "");
+if_settext(loginscreen:com_154, ^string_empty);
 if_setgraphic(loginscreen:com_160, null);
 %varclient_734 = -1;
-if (compare(%varclient_1210, "") = 0) {
+if (compare(%varclient_1210, ^string_empty) = 0) {
     if_settext(loginscreen:com_154, "Please supply a username.");
     if_setgraphic(loginscreen:com_160, null);
     $boolean4 = false;

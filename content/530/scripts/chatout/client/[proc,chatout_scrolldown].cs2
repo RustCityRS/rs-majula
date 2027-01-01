@@ -7,7 +7,7 @@ if (%chatout_readpos ! -1) {
         %chatout_readpos = 0;
     }
     if (%chatout_readpos = %chatout_writepos) {
-        %varclient_633 = "";
+        %varclient_633 = ^string_empty;
         %chatout_readpos = -1;
     } else {
         $string0 = ~chatout_get(%chatout_readpos);

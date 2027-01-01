@@ -1,8 +1,8 @@
 // 1807
 [clientscript,clanwars_caller_init](component $component0, component $component1, component $component2)
 if (~bool_to_int(%clanwars_caller_init) = 0) {
-    %varclient_670 = "";
-    %varclient_671 = "";
+    %varclient_670 = ^string_empty;
+    %varclient_671 = ^string_empty;
     %clanwars_caller_init = true;
 }
 ~clientscript_1809($component0, $component1, $component2);

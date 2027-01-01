@@ -81,7 +81,7 @@ if (~script4309 = 1) {
         }
     }
     ~script4501(clansettings:com_261, enum(int, string, enum_3715, %clansettings_clanmate_settings_rank));
-    if (compare("", enum(int, string, $enum3, %clansettings_clanmate_settings_job)) = 0) {
+    if (compare(^string_empty, enum(int, string, $enum3, %clansettings_clanmate_settings_job)) = 0) {
         ~script4501(clansettings:com_247, enum(int, string, $enum3, calc(%clansettings_clanmate_settings_job - 1)));
     } else {
         ~script4501(clansettings:com_247, enum(int, string, $enum3, %clansettings_clanmate_settings_job));

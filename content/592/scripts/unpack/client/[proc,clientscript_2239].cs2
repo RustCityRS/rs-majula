@@ -9,27 +9,27 @@ if ($int7 = 2 | $int7 = 15) {
     if ($int7 = 15) {
         $boolean5 = true;
     }
-    if_settext(loginscreen:com_118, "");
-    if_settext(loginscreen:com_111, "");
+    if_settext(loginscreen:com_118, ^string_empty);
+    if_settext(loginscreen:com_111, ^string_empty);
     $boolean4 = true;
     $boolean6 = true;
 } else {
     switch_int ($int7) {
         case -4, -1 :
             if_settext(loginscreen:com_111, "Error contacting server. Please try a different world.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
             $boolean4, $boolean6 = false, false;
         case -5 :
             if_settext(loginscreen:com_111, "No response from server. Please try a different world.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
             $boolean4, $boolean6 = false, false;
         case 3 :
             if_settext(loginscreen:com_111, "Error contacting server. Please try again.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
             $boolean4, $boolean6 = false, false;
         case 7 :
             if_settext(loginscreen:com_111, "The server is currently very busy. Please try again shortly.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
             $boolean4, $boolean6 = false, false;
         case 9, 38 :
             if_settext(loginscreen:com_111, "You cannot create an account at this time. Please try again later.");
@@ -54,7 +54,7 @@ if ($int7 = 2 | $int7 = 15) {
             $boolean4, $boolean6 = false, false;
         case default :
             if_settext(loginscreen:com_111, "Unexpected server response. Please try again.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
             $boolean4, $boolean6 = false, false;
     }
 }

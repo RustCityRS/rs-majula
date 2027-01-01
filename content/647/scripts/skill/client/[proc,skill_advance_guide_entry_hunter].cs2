@@ -317,7 +317,7 @@ switch_int ($int0) {
     case 14 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Hunter level increases, you will be able to attempt higher-level hunter tasks within Daemonheim. You will also be more likely to succeed when attempting hunter tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Hunter level increases, you will be able to attempt higher-level hunter tasks within Daemonheim. You will also be more likely to succeed when attempting hunter tasks within Daemonheim.", ^string_empty);
             case 1 :
                 return(1, rand_trap_1, "Tangle gum trap (Tier 1)", "You can now place <col=000080>tangle gum traps</col> within Daemonheim.");
             case 2 :

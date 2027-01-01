@@ -9,6 +9,6 @@ if (getwindowmode < ^windowmode_resizable) {
     $component0 = toplevel_fullscreen:statusicon_tooltip;
     $component1 = toplevel_fullscreen:statusicon_tooltip_text;
 }
-if_settext($component1, "");
+if_settext($component1, ^string_empty);
 if_sethide($component0, true);
 %tooltip_built = 0;

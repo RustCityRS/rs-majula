@@ -40,7 +40,7 @@ switch_int (%loginscreen_focus) {
                 ~script3237(login:username_layer, login:username, login:username_caret, %varclient_2054, 3);
                 return;
         }
-        if (string_length(%varclient_2054) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del | string_length(removetags(append_char("", $char1))) = 0) {
+        if (string_length(%varclient_2054) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del | string_length(removetags(append_char(^string_empty, $char1))) = 0) {
             return;
         }
         %varclient_2054, %login_caret = ~script802(%login_caret, %varclient_2054, 0, $key0, $char1);

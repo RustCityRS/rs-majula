@@ -1,17 +1,17 @@
 // 23
 [clientscript,skill_advance_guide_init_v2]
 def_int $int0 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 $string0, $int0 = ~skill_advance_guide_title(%varplayerbit_3288);
 if_settext(skill_guide_v2:title_text, $string0);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int1 = 0;
 if ($int0 > 1) {
     $string1, $int1 = ~skill_advance_guide_subsection_title(%varplayerbit_3288, 0);
     if_settext(skill_guide_v2:subsection_button_1, $string1);
     if_sethide(skill_guide_v2:subsection_button_1, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_1, "");
+    if_settext(skill_guide_v2:subsection_button_1, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_1, true);
 }
 if ($int0 >= 2) {
@@ -20,7 +20,7 @@ if ($int0 >= 2) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 78, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_2, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_2, "");
+    if_settext(skill_guide_v2:subsection_button_2, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_2, true);
 }
 if ($int0 >= 3) {
@@ -29,7 +29,7 @@ if ($int0 >= 3) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 95, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_3, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_3, "");
+    if_settext(skill_guide_v2:subsection_button_3, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_3, true);
 }
 if ($int0 >= 4) {
@@ -38,7 +38,7 @@ if ($int0 >= 4) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 114, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_4, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_4, "");
+    if_settext(skill_guide_v2:subsection_button_4, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_4, true);
 }
 if ($int0 >= 5) {
@@ -47,7 +47,7 @@ if ($int0 >= 5) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 129, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_5, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_5, "");
+    if_settext(skill_guide_v2:subsection_button_5, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_5, true);
 }
 if ($int0 >= 6) {
@@ -56,7 +56,7 @@ if ($int0 >= 6) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 146, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_6, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_6, "");
+    if_settext(skill_guide_v2:subsection_button_6, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_6, true);
 }
 if ($int0 >= 7) {
@@ -65,7 +65,7 @@ if ($int0 >= 7) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 168, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_7, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_7, "");
+    if_settext(skill_guide_v2:subsection_button_7, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_7, true);
 }
 if ($int0 >= 8) {
@@ -74,7 +74,7 @@ if ($int0 >= 8) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 180, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_8, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_8, "");
+    if_settext(skill_guide_v2:subsection_button_8, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_8, true);
 }
 if ($int0 >= 9) {
@@ -83,7 +83,7 @@ if ($int0 >= 9) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 197, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_9, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_9, "");
+    if_settext(skill_guide_v2:subsection_button_9, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_9, true);
 }
 if ($int0 >= 10) {
@@ -92,7 +92,7 @@ if ($int0 >= 10) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 214, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_10, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_10, "");
+    if_settext(skill_guide_v2:subsection_button_10, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_10, true);
 }
 if ($int0 >= 11) {
@@ -101,7 +101,7 @@ if ($int0 >= 11) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 231, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_11, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_11, "");
+    if_settext(skill_guide_v2:subsection_button_11, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_11, true);
 }
 if ($int0 >= 12) {
@@ -110,7 +110,7 @@ if ($int0 >= 12) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 248, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_12, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_12, "");
+    if_settext(skill_guide_v2:subsection_button_12, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_12, true);
 }
 if ($int0 >= 13) {
@@ -119,7 +119,7 @@ if ($int0 >= 13) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 265, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_13, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_13, "");
+    if_settext(skill_guide_v2:subsection_button_13, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_13, true);
 }
 if ($int0 >= 14) {
@@ -128,7 +128,7 @@ if ($int0 >= 14) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 282, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_14, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_14, "");
+    if_settext(skill_guide_v2:subsection_button_14, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_14, true);
 }
 if ($int0 >= 15) {
@@ -137,7 +137,7 @@ if ($int0 >= 15) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 299, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_15, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_15, "");
+    if_settext(skill_guide_v2:subsection_button_15, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_15, true);
 }
 if ($int0 >= 16) {
@@ -146,7 +146,7 @@ if ($int0 >= 16) {
     if_setposition(skill_guide_v2:skill_guide_v2_scroll_bottom, 353, 316, ^setpos_abs_left, ^setpos_abs_top);
     if_sethide(skill_guide_v2:subsection_button_16, false);
 } else {
-    if_settext(skill_guide_v2:subsection_button_16, "");
+    if_settext(skill_guide_v2:subsection_button_16, ^string_empty);
     if_sethide(skill_guide_v2:subsection_button_16, true);
 }
 if ($int0 < 2) {
@@ -202,8 +202,8 @@ def_int $int2 = 0;
 def_int $int3 = 3;
 def_int $int4 = 0;
 def_obj $obj5 = invis_rod;
-def_string $string2 = "";
-def_string $string3 = "";
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
 while ($obj5 ! null) {
     $int4, $obj5, $string2, $string3 = ~skill_advance_guide_entry(%varplayerbit_3288, %varplayerbit_3289, $int2);
     $int3 = calc($int3 + ~clientscript_24($int4, $obj5, $string2, $int2, $int3));

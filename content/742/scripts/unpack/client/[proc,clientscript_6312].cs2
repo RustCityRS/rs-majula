@@ -45,7 +45,7 @@ cc_setcolour(0xcccccc);
 cc_settextshadow(true);
 def_string $string0 = oc_param($obj7, param_2522);
 if (string_length($string0) <= 0) {
-    $string0 = ~clientscript_6313("", oc_param($obj7, param_211), oc_param($obj7, param_212));
+    $string0 = ~clientscript_6313(^string_empty, oc_param($obj7, param_211), oc_param($obj7, param_212));
     $string0 = ~clientscript_6313($string0, oc_param($obj7, param_213), oc_param($obj7, param_214));
     $string0 = ~clientscript_6313($string0, oc_param($obj7, param_215), oc_param($obj7, param_216));
     $string0 = ~clientscript_6313($string0, oc_param($obj7, param_217), oc_param($obj7, param_218));

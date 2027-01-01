@@ -26,7 +26,7 @@ cc_setcolour(^black);
 def_int $int0 = enum_getoutputcount(enum_1626);
 if_setscrollsize(loginscreen:com_30, if_getwidth(loginscreen:com_30), calc($int0 * 15 + 15));
 def_int $int1 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 $string0 = "Select one";
 cc_create(loginscreen:com_30, ^iftype_text, $int1);
 cc_settext($string0);

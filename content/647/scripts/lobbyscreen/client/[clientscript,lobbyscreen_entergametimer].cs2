@@ -3,7 +3,7 @@
 def_int $int2 = lobby_entergamereply;
 if ($int2 = -3) {
     ~lobbyscreen_loginbutton_text(0);
-    ~lobby_popup($int2, 0, "Logging In - Please Wait", 1, null, 0, -1, "", "", 0, "", "");
+    ~lobby_popup($int2, 0, "Logging In - Please Wait", 1, null, 0, -1, ^string_empty, ^string_empty, 0, ^string_empty, ^string_empty);
     %login_reply_last = -3;
     return;
 }
@@ -11,14 +11,14 @@ if (%login_reply_last = -3) {
     ~lobby_popup_close;
 }
 def_int $int3 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int4 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int5 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int6 = 0;
 def_int $int7 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 if ($int2 = 21) {
     %login_reply_last = 21;
     ~lobbyscreen_loginbutton_text(0);
@@ -48,7 +48,7 @@ if ($int2 = 21) {
         $string0 = "You have only just left another world. Your profile will be transferred in<br><tostring($int3)> seconds.";
     }
     if (if_gethide(lobbyscreen:popup_body) = true) {
-        ~lobby_popup($int2, 0, $string0, 0, "loadingwheel,12", 1, 1, "Abort Login", "Abort Login", 0, "", "");
+        ~lobby_popup($int2, 0, $string0, 0, "loadingwheel,12", 1, 1, "Abort Login", "Abort Login", 0, ^string_empty, ^string_empty);
     } else {
         ~lobby_popup_text_update($string0);
     }
@@ -60,14 +60,14 @@ if ($component0 = lobbyscreen:base) {
 ~lobby_popup_close;
 ~lobbyscreen_loginbutton_text(1);
 if_setontimer($component0, null);
-def_string $string4 = "";
+def_string $string4 = ^string_empty;
 def_int $int8 = 1;
 def_int $int9 = 0;
 def_graphic $graphic10 = "loadingwheel,9";
 def_int $int11 = 0;
 def_int $int12 = 0;
-def_string $string5 = "";
-def_string $string6 = "";
+def_string $string5 = ^string_empty;
+def_string $string6 = ^string_empty;
 def_int $int13 = 1;
 def_string $string7 = "Back";
 def_string $string8 = "Back";

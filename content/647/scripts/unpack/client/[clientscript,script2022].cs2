@@ -4,7 +4,7 @@ if ($int0 ! 1) {
     return;
 }
 if ($int1 <= -1) {
-    if_settext(skillmulti2010_numbers:number, "");
+    if_settext(skillmulti2010_numbers:number, ^string_empty);
     return;
 }
 %skill_creation_amount = min($int1, %skill_creation_maximum);

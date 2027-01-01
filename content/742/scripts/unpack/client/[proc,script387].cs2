@@ -1,7 +1,7 @@
 // 387
 [proc,script387](boolean $boolean0)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 def_int $int1 = 0;
 def_int $int2 = 0;
 $string0, $string1 = if_getop(playerdesign4:male, 1), if_getop(playerdesign4:female, 1);
@@ -12,7 +12,7 @@ def_enum $enum6 = enum_3278;
 $int2 = calc($int1 + 20);
 $int1 = calc(max(stringwidth($string0, p12_full), stringwidth($string1, p12_full)) + 30);
 def_boolean $boolean7 = true;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 if (%character_creation_female = 1) {
     $boolean7 = false;
 }
@@ -49,7 +49,7 @@ if ($int9 <= -1) {
     if_sethide(playerdesign4:spotanim, false);
 }
 def_component $component10 = null;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_graphic $graphic11 = null;
 def_int $int12 = 0;
 def_int $int13 = 1;
@@ -82,10 +82,10 @@ while ($int12 < $int4) {
             } else {
                 $int13 = 0;
             }
-            ~playerdesign4_box($component10, $int9, enum_3280, $graphic11, true, 89, 89, 2, "", $int13, "");
+            ~playerdesign4_box($component10, $int9, enum_3280, $graphic11, true, 89, 89, 2, ^string_empty, $int13, ^string_empty);
             if_setonop($component10, "script351(event_op, calc($int12 + 1))");
         } else {
-            ~playerdesign4_box($component10, -1, null, null, false, 0, 0, 0, "", 0, "");
+            ~playerdesign4_box($component10, -1, null, null, false, 0, 0, 0, ^string_empty, 0, ^string_empty);
         }
     }
     $int12 = calc($int12 + 1);

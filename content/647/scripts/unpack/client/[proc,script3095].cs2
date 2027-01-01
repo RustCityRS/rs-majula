@@ -1,7 +1,7 @@
 // 3095
 [proc,script3095](component $component0, component $component1, int $int2)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 switch_int ($int2) {
     case 4 :
         $string0 = "ticketing";

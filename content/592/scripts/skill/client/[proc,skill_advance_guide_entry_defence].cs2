@@ -110,7 +110,7 @@ switch_int ($int0) {
     case 4 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To use any white equipment, you must have completed Wanted!.", "");
+                return(-1, invis_rod, "To use any white equipment, you must have completed Wanted!.", ^string_empty);
             case 1 :
                 return(10, white_sq_shield, "White square shield", "Members can now wield <col=000080>white square shields</col> (after finishing Wanted!).");
             case 2 :

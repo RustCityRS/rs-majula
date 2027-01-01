@@ -7,7 +7,7 @@ if (%flashing_int ! 1) {
     return;
 }
 if (calc(clientclock % 20) > 9) {
-    if_settext($component0, "");
+    if_settext($component0, ^string_empty);
     if (calc(clientclock % 20) = 10) {
         sound_synth(synth_5009, 1, 0);
     }

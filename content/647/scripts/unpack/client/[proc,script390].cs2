@@ -42,7 +42,7 @@ while ($struct6 ! null & $component2 ! null) {
     } else {
         $int5 = 0;
     }
-    ~playerdesign4_box($component2, $int7, enum_3281, struct_param($struct6, param_1181), true, 85, 181, 1, "", $int5, "");
+    ~playerdesign4_box($component2, $int7, enum_3281, struct_param($struct6, param_1181), true, 85, 181, 1, ^string_empty, $int5, ^string_empty);
     if_setop($component2, 1, "Select outfit");
     if_setonop($component2, "playerdesign4_outfitbutton(event_op, calc($int3 + 1))");
     $int3 = calc($int3 + 1);

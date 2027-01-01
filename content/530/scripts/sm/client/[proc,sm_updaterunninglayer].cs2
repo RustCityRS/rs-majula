@@ -13,7 +13,7 @@ if ($obj2 ! null) {
     }
     if_setopbase(stockmarket:offercollect_a, oc_name($obj2));
 } else {
-    if_setopbase(stockmarket:offercollect_a, "");
+    if_setopbase(stockmarket:offercollect_a, ^string_empty);
 }
 def_obj $obj3 = inv_getobj($inv1, 1);
 if_setobject(stockmarket:offercollect_b, $obj3, inv_getnum($inv1, 1));
@@ -27,7 +27,7 @@ if ($obj3 ! null) {
     }
     if_setopbase(stockmarket:offercollect_b, oc_name($obj3));
 } else {
-    if_setopbase(stockmarket:offercollect_b, "");
+    if_setopbase(stockmarket:offercollect_b, ^string_empty);
 }
 if_setoninvtransmit(stockmarket:runninglayer, "stockmarket_oninvtransmit{$inv1}");
 def_int $int4 = stockmarket_getoffertype($int0);

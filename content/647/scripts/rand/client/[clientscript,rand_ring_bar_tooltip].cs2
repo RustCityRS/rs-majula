@@ -1,7 +1,7 @@
 // 3495
 [clientscript,rand_ring_bar_tooltip](component $component0, int $int1)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 def_component $component2 = rand_ring_interface:tooltip_layer;
 switch_int (%rand_player_tab) {
     case 1 :

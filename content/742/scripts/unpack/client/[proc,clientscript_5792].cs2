@@ -1,7 +1,7 @@
 // 5792
 [proc,clientscript_5792](int $int0)
 def_struct $struct1 = ~clientscript_5795($int0);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($struct1 = null) {
     return;
 }
@@ -76,7 +76,7 @@ def_int $int10 = 16777215;
 def_int $int11 = 0;
 def_int $int12 = 0;
 def_int $int13 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if (cc_find(interface_1219:com_15, 0) = true) {
     cc_setop(1, "Toggle-hint");
     cc_setcolour(0xf7edb7);

@@ -1,6 +1,6 @@
 // 711
 [proc,clientscript_711](component $component0)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (login_reply = -3) {
     if_settext($component0, "Performing login...");
     if_sethide(loginscreen:login_button, true);

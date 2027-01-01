@@ -23,7 +23,7 @@ if (worldmap_coordinmap(%worldmap_focus, $maparea10) = true) {
 if_setonvarctransmit($component0, "worldmap_init($component0, $component1, $component2, $component3, $component4, $component5, $component6, $component7, $component8, $component9){worldmap_focus}");
 if_setonvartransmit($component0, "worldmap_vartransmit($component1, $component2, $component3, $component5, $component0, %worldmap_samemaplinks_hidden){lastdegrade, playerdesign2_col}");
 if_setonkey($component4, "worldmap_onkey(event_keycode, event_keychar, $component4, null)");
-%worldmap_findtext = "";
+%worldmap_findtext = ^string_empty;
 def_int $int11 = 0;
 def_int $int12 = 0;
 def_coord $coord13 = %worldmap_focus;

@@ -4,17 +4,17 @@ switch_int ($int0) {
     case 0 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "Your Constitution tells you how healthy your character can be. A character with low Constitution will only have a small number of life points when they're fully healed, whereas a character with high Constitution can have many more life points.", "");
+                return(-1, invis_rod, "Your Constitution tells you how healthy your character can be. A character with low Constitution will only have a small number of life points when they're fully healed, whereas a character with high Constitution can have many more life points.", ^string_empty);
             case 1 :
-                return(-1, invis_rod, "If you see any <col=800000>red 'hitsplats'</col> during combat, the number shown corresponds to the number of life points lost as a result of that strike.", "");
+                return(-1, invis_rod, "If you see any <col=800000>red 'hitsplats'</col> during combat, the number shown corresponds to the number of life points lost as a result of that strike.", ^string_empty);
             case 2 :
-                return(-1, invis_rod, "<col=800000>Blue hitsplats</col> mean no damage has been dealt.", "");
+                return(-1, invis_rod, "<col=800000>Blue hitsplats</col> mean no damage has been dealt.", ^string_empty);
             case 3 :
-                return(-1, invis_rod, "<col=800000>Green hitsplats</col> are poison damage (members).", "");
+                return(-1, invis_rod, "<col=800000>Green hitsplats</col> are poison damage (members).", ^string_empty);
             case 4 :
-                return(-1, invis_rod, "<col=800000>Yellow hitsplats</col> are disease damage (members).", "");
+                return(-1, invis_rod, "<col=800000>Yellow hitsplats</col> are disease damage (members).", ^string_empty);
             case 5 :
-                return(-1, invis_rod, "<col=800000>Pink hitsplats</col> show life points restored through healing (while in Daemonheim).", "");
+                return(-1, invis_rod, "<col=800000>Pink hitsplats</col> show life points restored through healing (while in Daemonheim).", ^string_empty);
         }
     case 1 :
         switch_int ($int1) {

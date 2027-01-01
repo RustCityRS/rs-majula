@@ -6,7 +6,7 @@ def_int $int2 = 0;
 def_int $int3 = 0;
 def_string $string0 = "Keep doing this for as long as you want.";
 def_int $int4 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if_sethide(interface_1220:com_10, true);
 if (%varplayerbit_8576 ! 3036 & %varplayerbit_8576 ! 3037 & %varplayerbit_8576 ! 3038 & %varplayerbit_8576 ! 3039 & %varplayerbit_8576 ! 3040 & %varplayerbit_8576 ! 3041) {
     if_sethide(interface_1220:com_2, true);
@@ -25,7 +25,7 @@ if (~script3999(%varplayerbit_10700) = 0 & %varplayerbit_10700 = %varplayerbit_8
         if_sethide(interface_1220:com_10, false);
         if_sethide(interface_1220:com_2, false);
         ~aif_progressbar_set(scale($int1, $int2, 100), interface_1220:com_37, interface_1220:com_42);
-        ~aif_text_layer_build_new(interface_1220:com_42, "", p11_full, 0xebe0bc, ^black);
+        ~aif_text_layer_build_new(interface_1220:com_42, ^string_empty, p11_full, 0xebe0bc, ^black);
         if_settext(interface_1220:com_14, enum(int, string, enum_5482, $int0));
         if_setcolour(interface_1220:com_14, 0xe5b051);
         $string1 = "<tostring($int1)> of <tostring($int2)> Tasks done in this stage.";

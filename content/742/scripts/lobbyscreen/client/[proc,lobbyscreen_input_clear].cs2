@@ -1,7 +1,7 @@
 // 3018
 [proc,lobbyscreen_input_clear]
-if_settext(lobbyscreen:input_title, "");
-if_settext(lobbyscreen:input_text, "");
+if_settext(lobbyscreen:input_title, ^string_empty);
+if_settext(lobbyscreen:input_text, ^string_empty);
 if_setonkey(lobbyscreen:input_text, null);
 if_setonop(lobbyscreen:input_ok, null);
 if_settext(lobbyscreen:input_ok_text, "Ok");
@@ -16,5 +16,5 @@ if_setsize(lobbyscreen:input_close, 8034, 0, ^setsize_rel, ^setsize_minus);
 if_setsize(lobbyscreen:input_close_text, 8034, 0, ^setsize_rel, ^setsize_minus);
 if_sethide(lobbyscreen:input_close, false);
 if_sethide(lobbyscreen:input_close_text, false);
-%lobbyscreen_input = "";
+%lobbyscreen_input = ^string_empty;
 %varclient_1650 = false;

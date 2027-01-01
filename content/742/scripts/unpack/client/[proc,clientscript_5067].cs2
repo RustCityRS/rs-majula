@@ -29,7 +29,7 @@ cc_deleteall(interface_1111:com_29);
 cc_deleteall(interface_1111:com_30);
 def_int $int3 = 0;
 def_struct $struct4 = enum(int, struct, enum_3943, %varplayerbit_9516);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_enum $enum5 = null;
 if ($struct4 ! null) {
     if_settext(interface_1111:com_26, struct_param($struct4, param_1463));
@@ -67,7 +67,7 @@ if ($struct4 ! null) {
         if_setsize(interface_1111:com_30, 0, 0, ^setsize_minus, ^setsize_abs);
     }
 } else {
-    if_settext(interface_1111:com_26, "");
+    if_settext(interface_1111:com_26, ^string_empty);
     if_setgraphic(interface_1111:com_24, null);
 }
 if ($int3 > if_getheight(interface_1111:com_27)) {

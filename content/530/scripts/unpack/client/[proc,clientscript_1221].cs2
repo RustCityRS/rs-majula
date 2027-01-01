@@ -57,7 +57,7 @@ if (%loginscreen_focus = 3) {
     if_settext(loginscreen:com_394, %varclient_666);
     return;
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int2 = 0;
 if (%loginscreen_focus = 2) {
     if (login_reply = -3 | login_reply = 21 | login_reply = 1) {

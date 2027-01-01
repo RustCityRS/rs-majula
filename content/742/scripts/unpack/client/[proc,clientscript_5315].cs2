@@ -55,7 +55,7 @@ while ($int5 < 40) {
     if ($int9 >= 0) {
         cc_settext(enum(int, string, enum_5177, $int9));
     } else {
-        cc_settext("");
+        cc_settext(^string_empty);
     }
     cc_setdraggable($component2, -1);
     cc_setdragrenderbehaviour(1);

@@ -1,9 +1,9 @@
 // 2285
 [proc,clientscript_2285]
-if_settext(loginscreen:com_136, "");
+if_settext(loginscreen:com_136, ^string_empty);
 if_setgraphic(loginscreen:com_151, null);
 %varclient_735 = -1;
-if (compare(%varclient_1212, "") = 0) {
+if (compare(%varclient_1212, ^string_empty) = 0) {
     return;
 }
 def_int $int0 = string_length(%varclient_1212);

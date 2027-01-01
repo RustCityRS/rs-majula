@@ -110,14 +110,14 @@ while ($int2 < 6) {
         }
         if_setgraphic($component4, $graphic3);
         if ($struct0 = struct_1645 | $struct0 = struct_1642 | $struct0 = struct_1643) {
-            if_setop($component10, 1, "");
-            if_setop($component10, 2, "");
+            if_setop($component10, 1, ^string_empty);
+            if_setop($component10, 2, ^string_empty);
         } else {
             if_setop($component10, 1, "Summary");
             if_setop($component10, 2, "Pin/Unpin Task");
         }
         if (%tutorial < 1000) {
-            if_setop($component10, 2, "");
+            if_setop($component10, 2, ^string_empty);
         }
     }
     $int2 = calc($int2 + 1);

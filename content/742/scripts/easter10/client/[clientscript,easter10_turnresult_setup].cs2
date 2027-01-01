@@ -46,6 +46,6 @@ switch_int (%easter10_resourcegame_randomeventflag) {
         if_settext(easter10_turnresult:event_text1, "The oven is coated in soot. It requires a repair to work at full efficiency.");
         if_settext(easter10_turnresult:event_text2, "Oven needs repair.");
     case default :
-        if_settext(easter10_turnresult:event_text1, "");
+        if_settext(easter10_turnresult:event_text1, ^string_empty);
         if_settext(easter10_turnresult:event_text2, "Nothing unusual happened.");
 }

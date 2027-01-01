@@ -1,12 +1,12 @@
 // 4791
 [proc,clientscript_4791](int $int0)(graphic, string, int, int, int, int, int, int)
 def_graphic $graphic1 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int2 = 0;
 def_struct $struct3 = enum(int, struct, enum_4008, $int0);
 if ($struct3 = null) {
     mes("Clan Build Tick : Job ID <tostring($int0)> has no associated struct. Please report this as a bug, quoting this line.");
-    return(null, "", 0, 0, 0, 0, 0, 0);
+    return(null, ^string_empty, 0, 0, 0, 0, 0, 0);
 }
 def_int $int4 = struct_param($struct3, param_1481);
 def_int $int5 = struct_param($struct3, param_1482);
@@ -167,11 +167,11 @@ if (op718 = 1) {
             }
         case default :
             mes("Clan Build Tick : Unexpected job building class <tostring($int4)>. Please report this as a bug, quoting this line.");
-            return(null, "", 0, 0, 0, 0, 0, 0);
+            return(null, ^string_empty, 0, 0, 0, 0, 0, 0);
     }
 } else {
     mes("Clan Build Tick : Could not access clan profile.");
-    return(null, "", 0, 0, 0, 0, 0, 0);
+    return(null, ^string_empty, 0, 0, 0, 0, 0, 0);
 }
 if ($int0 > 600 & $int4 ! 5) {
     $int6 = calc($int6 + 1);

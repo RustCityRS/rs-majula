@@ -6,13 +6,13 @@ def_struct $struct3 = null;
 if ($int0 = 4095) {
     $int0 = 4094;
 }
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 def_graphic $graphic4 = null;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_graphic $graphic5 = null;
-def_string $string4 = "";
+def_string $string4 = ^string_empty;
 def_graphic $graphic6 = null;
 def_int $int7 = 0;
 def_int $int8 = 0;
@@ -42,8 +42,8 @@ if ($struct1 ! null) {
 }
 if_settext(task_main:summary_title, $string0);
 if_settext(task_main:summary_details, $string1);
-def_string $string5 = "";
-if (compare($string2, "") = 0) {
+def_string $string5 = ^string_empty;
+if (compare($string2, ^string_empty) = 0) {
     if (%varplayerbit_8601 < 10) {
         $string5 = "ten";
     } else if (%varplayerbit_8601 < 25) {
@@ -77,7 +77,7 @@ if_sethide(task_main:requirements_8, true);
 if_sethide(task_main:requirements_9, true);
 if_sethide(task_main:requirements_10, true);
 def_int $int9 = 0;
-def_string $string6 = "";
+def_string $string6 = ^string_empty;
 def_colour $colour10 = ^black;
 $int9, $string6, $colour10 = ~task_requirements($int0);
 if_settext(task_main:summary_requirements, $string6);
@@ -116,42 +116,42 @@ if_sethide(task_main:summary_step_5_arrow, true);
 if_sethide(task_main:summary_step_6, true);
 if_sethide(task_main:summary_step_6_arrow, true);
 $int11 = 10;
-if (compare(struct_param($struct1, param_1274), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1274), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1282) ! null) {
         $int14 = $int0;
     }
     $int11 = ~script3992(1, $int11, struct_param($struct1, param_1274), task_main:summary_step_1, $int14, task_main:summary_step_1_arrow, task_main:summary_info);
 }
 $int14 = 4094;
-if (compare(struct_param($struct1, param_1275), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1275), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1283) ! null) {
         $int14 = $int0;
     }
     $int11 = ~script3992(2, $int11, struct_param($struct1, param_1275), task_main:summary_step_2, $int14, task_main:worlds_runmode_1, task_main:summary_info);
 }
 $int14 = 4094;
-if (compare(struct_param($struct1, param_1276), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1276), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1284) ! null) {
         $int14 = $int0;
     }
     $int11 = ~script3992(3, $int11, struct_param($struct1, param_1276), task_main:summary_step_3, $int14, task_main:summary_step_3_arrow, task_main:summary_info);
 }
 $int14 = 4094;
-if (compare(struct_param($struct1, param_1277), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1277), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1285) ! null) {
         $int14 = $int0;
     }
     $int11 = ~script3992(4, $int11, struct_param($struct1, param_1277), task_main:summary_step_4, $int14, task_main:summary_step_4_arrow, task_main:summary_info);
 }
 $int14 = 4094;
-if (compare(struct_param($struct1, param_1278), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1278), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1286) ! null) {
         $int14 = $int0;
     }
     $int11 = ~script3992(5, $int11, struct_param($struct1, param_1278), task_main:summary_step_5, $int14, task_main:summary_step_5_arrow, task_main:summary_info);
 }
 $int14 = 4094;
-if (compare(struct_param($struct1, param_1279), "") ! 0 & $int0 ! 4095) {
+if (compare(struct_param($struct1, param_1279), ^string_empty) ! 0 & $int0 ! 4095) {
     if (struct_param($struct1, param_1287) ! null) {
         $int14 = $int0;
     }
@@ -171,22 +171,22 @@ $int11 = ~script3992(0, $int11, $string2, task_main:summary_reward, 4094, null, 
 if ($struct3 ! null & $struct3 ! struct_1645) {
     $int11 = ~script3992(0, $int11, struct_param($struct3, param_1273), task_main:com_51, 4094, null, task_main:com_85);
     $int11 = ~script3992(0, $int11, struct_param($struct3, param_1292), task_main:com_52, 4094, null, task_main:com_85);
-    if (compare(struct_param($struct3, param_1274), "") ! 0) {
+    if (compare(struct_param($struct3, param_1274), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1274), task_main:com_53, 4094, null, task_main:com_85);
     }
-    if (compare(struct_param($struct3, param_1275), "") ! 0) {
+    if (compare(struct_param($struct3, param_1275), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1275), task_main:com_54, 4094, null, task_main:com_85);
     }
-    if (compare(struct_param($struct3, param_1276), "") ! 0) {
+    if (compare(struct_param($struct3, param_1276), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1276), task_main:com_55, 4094, null, task_main:com_85);
     }
-    if (compare(struct_param($struct3, param_1277), "") ! 0) {
+    if (compare(struct_param($struct3, param_1277), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1277), task_main:com_56, 4094, null, task_main:com_85);
     }
-    if (compare(struct_param($struct3, param_1278), "") ! 0) {
+    if (compare(struct_param($struct3, param_1278), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1278), task_main:com_57, 4094, null, task_main:com_85);
     }
-    if (compare(struct_param($struct3, param_1279), "") ! 0) {
+    if (compare(struct_param($struct3, param_1279), ^string_empty) ! 0) {
         $int11 = ~script3992(0, $int11, struct_param($struct3, param_1279), task_main:com_58, 4094, null, task_main:com_85);
     }
 } else if (%varplayerbit_8601 > %varplayerbit_8602) {

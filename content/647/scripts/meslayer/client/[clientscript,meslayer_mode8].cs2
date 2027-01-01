@@ -8,7 +8,7 @@ if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
 if_settext(chattop:mes_text, $string0);
 %meslayermode = 8;
-~meslayer_setupinput("");
+~meslayer_setupinput(^string_empty);
 if_setonclick(chattop:mes_layer, null);
 ~script2026;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
@@ -21,7 +21,7 @@ if (%last_namedialog_init = true & string_length(%last_namedialog) > 0) {
     cc_setopbase("<col=ff9040><removetags(%last_namedialog)></col>");
     cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %last_namedialog)");
 } else {
-    %last_namedialog = "";
+    %last_namedialog = ^string_empty;
     %last_namedialog_init = true;
 }
 ~script1188;

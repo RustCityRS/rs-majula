@@ -70,7 +70,7 @@ while ($int5 < calc(%ql4_topquestid + 10)) {
         cc_setsize(0, 30, ^setsize_minus, ^setsize_abs);
         cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
     }
-    cc_settext("");
+    cc_settext(^string_empty);
     cc_setcolour(0xff9900);
     cc_sethide(true);
     cc_settextshadow(true);

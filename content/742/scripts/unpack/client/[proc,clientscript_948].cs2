@@ -12,7 +12,7 @@ if (if_find(toplevel_fullscreen:com_84) = true) {
 if (if_find(toplevel_fullscreen:com_84) = true) {
     $int2 = min(200, calc(20 + parawidth($string0, 180, b12_full)));
     $int3 = calc(22 + 15 * paraheight($string0, 180, b12_full));
-    if (compare(if_gettext(toplevel_fullscreen:com_84), "") ! 0) {
+    if (compare(if_gettext(toplevel_fullscreen:com_84), ^string_empty) ! 0) {
         cc_setsize($int2, $int3, ^setsize_abs, ^setsize_abs);
     }
     if (cc_find(inventory:inv, $int0) = true) {

@@ -96,7 +96,7 @@ if ($int2 > 0 | %conq_command_points < $int7) {
     if_setcolour($component5, 0x7d7d7d);
     if_setcolour($component6, 0x7d7d7d);
 } else {
-    if_settext($component8, "");
+    if_settext($component8, ^string_empty);
     if_setcolour($component3, ^black);
     if_sethide($component4, true);
     if_setcolour($component5, 0xff981f);

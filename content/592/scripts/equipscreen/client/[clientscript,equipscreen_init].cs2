@@ -4,7 +4,7 @@ cc_deleteall(equip_screen2:worn_items_layer);
 def_int $int0 = 0;
 def_component $component1 = null;
 def_obj $obj2 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 while ($int0 < inv_size(worn)) {
     switch_int ($int0) {
         case 0 :

@@ -59,7 +59,7 @@ while ($int9 < $int7) {
     cc_setonmouseleave("quickchat_menu_highlight_hide($int1, $component6, $int10)");
     $char15 = char_touppercase(chatcat_getsubcatshortcut($chatcat2, $int9));
     if (char_isalphanumeric($char15) = true) {
-        $string0 = "<col=555555><append_char("", $char15)>. <col=000000><$string0> <img=2>";
+        $string0 = "<col=555555><append_char(^string_empty, $char15)>. <col=000000><$string0> <img=2>";
     } else {
         $string0 = "<$string0> <img=2>";
     }

@@ -9,7 +9,7 @@ if ($int0 ! 3) {
     $int5 = getwindowmode;
     setdefaultwindowmode($int5);
     if ($int0 ! $int5) {
-        ~graphics_options_message($int4, 0, "RuneScape was unable to enter that display mode.<br><br>Please visit our website for more information.", "", "");
+        ~graphics_options_message($int4, 0, "RuneScape was unable to enter that display mode.<br><br>Please visit our website for more information.", ^string_empty, ^string_empty);
         ~graphics_options_rebuild($int3, $int5, $int1, $int2, $int4);
         return;
     }

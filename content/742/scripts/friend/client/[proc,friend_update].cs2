@@ -39,7 +39,7 @@ if ($int13 = -1) {
 }
 if_sethide($component9, false);
 if_setmouseovercursor($component9, friends_arrow_cursor);
-if_settext($component8, "");
+if_settext($component8, ^string_empty);
 if_sethide($component8, true);
 if_sethide($component7, false);
 if_settext($component7, "<tostring($int13)> / <tostring(200)>");
@@ -47,14 +47,14 @@ def_int $int14 = 0;
 def_int $int15 = if_getwidth($component1);
 def_int $int16 = calc($int0 + (~if_getx_absolute($component10) - ~if_getx_absolute($component1)));
 def_int $int17 = calc($int15 - ($int16 + $int12));
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 def_int $int18 = 0;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int19 = 0;
 def_int $int20 = 0;
-def_string $string4 = "";
+def_string $string4 = ^string_empty;
 def_int $int21 = 0;
 def_int $int22 = 0;
 def_int $int23 = 15;
@@ -64,11 +64,11 @@ def_int $int26 = 0;
 def_int $int27 = 0;
 def_int $int28 = 0;
 def_int $int29 = 0;
-def_string $string5 = "";
+def_string $string5 = ^string_empty;
 while ($int14 < $int13) {
     $int21 = calc($int14 * $int23 + $int24);
     $string0, $string3 = friend_getname($int14);
-    if (compare($string3, "") ! 0) {
+    if (compare($string3, ^string_empty) ! 0) {
         $int19 = 1;
     } else {
         $int19 = 0;

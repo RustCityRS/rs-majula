@@ -18,7 +18,7 @@ if (clan_getchatcount > 0) {
     if_settext(lobbyscreen_pane_friendschat:clan_join_button_text, "Join chat channel");
     if_setop(lobbyscreen_pane_friendschat:clan_join_button, 1, "Join chat channel");
 }
-%varclient_2371 = "";
+%varclient_2371 = ^string_empty;
 ~script3024(lobbyscreen_pane_friendschat:chat_bg);
 %lobby_caret_friendschat = string_length(%varclient_2371);
 if_setonclick(lobbyscreen_pane_friendschat:chat_input_text, "script4570(event_mousex, lobbyscreen_pane_friendschat:chat_input_text, lobbyscreen_pane_friendschat:input_caret)");

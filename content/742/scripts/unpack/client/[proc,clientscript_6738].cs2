@@ -51,7 +51,7 @@ if (~clientscript_6783(1) = $struct1 | ~clientscript_6783(2) = $struct1 | ~clien
     if_settext(interface_1343:com_130, "Only daily challenges need to be handed in.");
 }
 if_sethide(interface_1343:com_25, false);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int0 = 1) {
     $string0 = append($string0, "1 spin on the Squeal of Fortune, a Combat XP Lamp");
 } else {

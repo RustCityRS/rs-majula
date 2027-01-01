@@ -37,7 +37,7 @@ switch_int ($int0) {
         if ($int1 = 1) {
             if (%create_age < 1) {
                 %login_caret = 0;
-                ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, "", 15);
+                ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, ^string_empty, 15);
             } else {
                 %login_caret = string_length(tostring(%create_age));
                 ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);

@@ -4,10 +4,10 @@ def_int $int1 = %loginscreen_focus;
 %loginscreen_focus = $int0;
 %loginscreen_focustime = clientclock;
 ~clientscript_2232;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_int ($int0) {
     case 3 :
-        if (compare(%varclient_1215, "") ! 0) {
+        if (compare(%varclient_1215, ^string_empty) ! 0) {
             $string0 = "<%varclient_1215><enum(int, string, enum_55, 0)>";
         } else if (%varclient_734 = 1) {
             $string0 = enum(int, string, enum_55, 1);
@@ -45,7 +45,7 @@ switch_int ($int0) {
         ~clientscript_2225;
     case 8 :
         if (compare("Year", %varclient_1214) = 0) {
-            %varclient_1214 = "";
+            %varclient_1214 = ^string_empty;
             if_settext(loginscreen:com_125, %varclient_1214);
         }
         ~clientscript_2227(6, enum(int, string, enum_55, 6), 2);

@@ -3,15 +3,15 @@
 if ($int0 = 0) {
     switch_int ($int1) {
         case 0 :
-            return(-1, invis_rod, "Hitpoints tell you how healthy your character is. A character who reaches 0 Hitpoints has died, but will reappear at their chosen respawn location (normally Lumbridge).", "");
+            return(-1, invis_rod, "Hitpoints tell you how healthy your character is. A character who reaches 0 Hitpoints has died, but will reappear at their chosen respawn location (normally Lumbridge).", ^string_empty);
         case 1 :
-            return(-1, invis_rod, "If you see any <col=800000>red 'hitsplats'</col> during combat, the number shown corresponds to the number of Hitpoints lost as a result of that strike.", "");
+            return(-1, invis_rod, "If you see any <col=800000>red 'hitsplats'</col> during combat, the number shown corresponds to the number of Hitpoints lost as a result of that strike.", ^string_empty);
         case 2 :
-            return(-1, invis_rod, "<col=800000>Blue hitsplats</col> mean no damage has been dealt.", "");
+            return(-1, invis_rod, "<col=800000>Blue hitsplats</col> mean no damage has been dealt.", ^string_empty);
         case 3 :
-            return(-1, invis_rod, "<col=800000>Green hitsplats</col> are poison damage (members).", "");
+            return(-1, invis_rod, "<col=800000>Green hitsplats</col> are poison damage (members).", ^string_empty);
         case 4 :
-            return(-1, invis_rod, "<col=800000>Yellow hitsplats</col> are disease damage (members).", "");
+            return(-1, invis_rod, "<col=800000>Yellow hitsplats</col> are disease damage (members).", ^string_empty);
     }
 }
 if ($int0 = 1) {

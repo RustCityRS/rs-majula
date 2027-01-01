@@ -2,7 +2,7 @@
 [proc,script776]
 cc_deleteall(loginscreen:com_178);
 if_sethide(loginscreen:com_180, true);
-if_settext(loginscreen:com_180, "");
+if_settext(loginscreen:com_180, ^string_empty);
 def_int $int0 = 0;
 def_int $int1 = if_getwidth(loginscreen:com_178);
 cc_create(loginscreen:com_178, ^iftype_text, if_getnextsubid(loginscreen:com_178));
@@ -32,9 +32,9 @@ if ($int3 > 0) {
 def_int $int5 = 0;
 def_int $int6 = 0;
 def_int $int7 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int8 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int9 = 0;
 def_int $int10 = 0;
 $int6, $int7, $string0, $int8, $string1, $int9, $int10 = worldlist_start;

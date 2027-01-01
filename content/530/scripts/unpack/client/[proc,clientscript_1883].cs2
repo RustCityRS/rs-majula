@@ -57,9 +57,9 @@ if ($int1 < 24) {
     return;
 }
 def_int $int4 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int5 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int6 = 0;
 $int4, $string0, $int5, $string1, $int6 = worldlist_specific($int0);
 if ($int6 = -1) {

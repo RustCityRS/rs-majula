@@ -18,7 +18,7 @@ if ($int7 < 0) {
     if_settext($component4, "<col=ff0000>Unavailable</col>");
     return;
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int7 = 0) {
     $string0 = "(No charge)";
 } else if ($int7 = 1) {

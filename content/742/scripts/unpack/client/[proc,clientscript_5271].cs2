@@ -1,6 +1,6 @@
 // 5271
 [proc,clientscript_5271](component $component0, string $string0, coord $coord1, int $int2, int $int3)(int)
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if ($coord1 = null) {
     $string1 = "Your coord";
 } else if ($coord1 = -2) {

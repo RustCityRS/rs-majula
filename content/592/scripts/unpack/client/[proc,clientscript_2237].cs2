@@ -4,16 +4,16 @@ def_int $int4 = create_reply;
 if ($int4 = -3) {
     return;
 }
-%varclient_1215 = "";
+%varclient_1215 = ^string_empty;
 if_setontimer(loginscreen:com_45, null);
-def_string $string0 = "";
-def_string $string1 = "";
-def_string $string2 = "";
-def_string $string3 = "";
-def_string $string4 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
+def_string $string4 = ^string_empty;
 if ($int4 = 2) {
     if_setgraphic(loginscreen:com_160, login_tick);
-    if_settext(loginscreen:com_154, "");
+    if_settext(loginscreen:com_154, ^string_empty);
     $boolean0 = true;
 } else {
     $boolean0 = false;
@@ -21,16 +21,16 @@ if ($int4 = 2) {
     switch_int ($int4) {
         case -4, -1 :
             if_settext(loginscreen:com_154, "Error contacting server. Please try a different world.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
         case -5 :
             if_settext(loginscreen:com_154, "No response from server. Please try a different world.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
         case 3 :
             if_settext(loginscreen:com_154, "Error contacting server. Please try again.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
         case 7 :
             if_settext(loginscreen:com_154, "The server is currently very busy. Please try again shortly.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
         case 9, 38 :
             if_settext(loginscreen:com_154, "You cannot create an account at this time. Please try again later.");
         case 20 :
@@ -41,15 +41,15 @@ if ($int4 = 2) {
             if_setgraphic(loginscreen:com_160, login_cross);
             if_settext(loginscreen:com_154, "Sorry, that username is not available. Please choose again.");
             $string0, $string1, $string2, $string3, $string4 = op5610;
-            if (compare($string4, "") ! 0) {
+            if (compare($string4, ^string_empty) ! 0) {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>, <$string3>, <$string4>.</col><br><br>";
-            } else if (compare($string3, "") ! 0) {
+            } else if (compare($string3, ^string_empty) ! 0) {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>, <$string3>.</col><br><br>";
-            } else if (compare($string2, "") ! 0) {
+            } else if (compare($string2, ^string_empty) ! 0) {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>.</col><br><br>";
-            } else if (compare($string1, "") ! 0) {
+            } else if (compare($string1, ^string_empty) ! 0) {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>.</col><br><br>";
-            } else if (compare($string0, "") ! 0) {
+            } else if (compare($string0, ^string_empty) ! 0) {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternative: <$string0>.</col><br><br>";
             } else {
                 %varclient_1215 = "<col=673400>Sorry, that username is not available. We could not find any suitable alternative account names to suggest. Please choose again.</col><br><br>";
@@ -62,7 +62,7 @@ if ($int4 = 2) {
             if_settext(loginscreen:com_154, "RuneScape has been updated. Please reload this page.");
         case default :
             if_settext(loginscreen:com_154, "Unexpected server response. Please try again.");
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
     }
 }
 ~clientscript_2238($boolean0, $boolean1, $boolean2, $boolean3);

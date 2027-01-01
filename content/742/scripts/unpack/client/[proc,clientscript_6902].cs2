@@ -9,7 +9,7 @@ def_int $int2 = calc((if_getwidth($component0) - $int1 * 36) / max(calc($int1 - 
 def_int $int3 = 0;
 def_obj $obj4 = null;
 def_int $int5 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 while ($int3 < 9) {
     $obj4, $int5 = inv_getobj(duelwinnings, $int3), inv_getnum(duelwinnings, $int3);
     if ($obj4 = null) {

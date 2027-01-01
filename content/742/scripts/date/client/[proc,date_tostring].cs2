@@ -21,5 +21,5 @@ if ($int0 > 0) {
 } else if ($int2 > 0) {
     return("<tostring($int2)> <~text_plural($int0, "minute", "minutes")>");
 } else {
-    return("");
+    return(^string_empty);
 }

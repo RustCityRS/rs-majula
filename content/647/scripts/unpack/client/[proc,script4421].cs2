@@ -1,7 +1,7 @@
 // 4421
 [proc,script4421](component $component0, component $component1, int $int2, int $int3, int $int4, int $int5, int $int6, int $int7, int $int8, int $int9, clanforumqfc $clanforumqfc0)
 def_enum $enum10 = enum(int, enum, enum_3689, $int6);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int2 >= date_runeday & $int5 > 0 & $int4 > 0 & $int6 > 0) {
     $string0 = "<fromdate($int2)><br><enum(int, string, enum_3695, $int3)>";
     if (%clan_events_time_varclan = 0) {

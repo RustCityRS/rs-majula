@@ -10,7 +10,7 @@ if (%cat_namevar_set = 1) {
 } else if (%follower_obj ! null) {
     if_settext(lore_cats_side:lore_name, oc_name(%follower_obj));
 } else {
-    if_settext(lore_cats_side:lore_name, "");
+    if_settext(lore_cats_side:lore_name, ^string_empty);
 }
 if (%lore_interface_boolean > 50) {
     %lore_interface_boolean = calc(%lore_interface_boolean - 50);

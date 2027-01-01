@@ -2,7 +2,7 @@
 [clientscript,mob_chat_text_update]
 def_int $int0 = -1;
 def_int $int1 = 1;
-if (compare(%varclient_1698, "") = 0 | compare(%varclient_1698, null) = 0) {
+if (compare(%varclient_1698, ^string_empty) = 0 | compare(%varclient_1698, null) = 0) {
     return;
 }
 if_settext(mob_chat:string20, if_gettext(mob_chat:string19));

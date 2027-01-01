@@ -10,8 +10,8 @@ if_sethide(chattop:mes_layer, false);
 if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
 if (~bool_to_int(%clanwars_caller_init) = 0) {
-    %clanwars_caller = "";
-    %clanwars_caller_lastusedstring = "";
+    %clanwars_caller = ^string_empty;
+    %clanwars_caller_lastusedstring = ^string_empty;
     %clanwars_caller_init = true;
 }
 if (string_length(%clanwars_caller) > 0) {

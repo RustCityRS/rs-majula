@@ -76,7 +76,7 @@ if ($graphic5 = graphic_11901 & struct_param($struct0, param_2531) ! 1) {
 } else if ($graphic5 = graphic_11898) {
     cc_setop(2, "Activate");
 } else {
-    cc_setop(2, "");
+    cc_setop(2, ^string_empty);
 }
 cc_setonop("clientscript_6480(event_com, event_comsubid)");
 cc_setonmouseover("cc_graphic_swapper(event_com, cc_getid, $graphic6)");
@@ -85,10 +85,10 @@ if (struct_param($struct0, param_2531) = 2 & struct_param($struct0, param_2532) 
     if (~clientscript_4174($struct0) = 1 | ~clientscript_4175($struct0) = skillcape_qp | ~clientscript_4175($struct0) = skillcape_qp_hood | ~clientscript_4175($struct0) = skillcape_completionist | ~clientscript_4175($struct0) = skillcape_completionist_hood | ~clientscript_4175($struct0) = skillcape_completionist_insane | ~clientscript_4175($struct0) = skillcape_completionist_insane_hood) {
         cc_setop(3, "Reclaim-item");
     } else {
-        cc_setop(3, "");
+        cc_setop(3, ^string_empty);
     }
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_enum $enum14 = null;
 if (struct_param($struct0, param_2531) = 1) {
     if (struct_param($struct0, param_2532) = 1 | struct_param($struct0, param_2532) = 3 | struct_param($struct0, param_2532) = 4) {

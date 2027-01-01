@@ -12,7 +12,7 @@ def_int $int2 = 100;
 def_int $int3 = 0;
 def_int $chattype4 = ^chattype_gamemessage;
 def_int $int5 = 1;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int6 = 0;
 def_int $int7 = 0;
 cc_deleteall(lobbyscreen_report_abuse_stage1_namelist:build_layer);
@@ -22,7 +22,7 @@ if_setscrollsize(lobbyscreen_report_abuse_stage1_namelist:build_layer, 0, 0);
 if_setscrollpos(lobbyscreen_report_abuse_stage1_namelist:build_layer, 0, 0);
 while ($int2 >= 0) {
     $chattype4 = chat_gethistorytype($int2);
-    if ($chattype4 ! ^chattype_gamemessage & $chattype4 ! ^chattype_engine & $chattype4 ! ^chattype_obj_examine & $chattype4 ! ^chattype_npc_examine & $chattype4 ! ^chattype_loc_examine & $chattype4 ! ^chattype_clanmessage & $chattype4 ! ^chattype_trade_notification & $chattype4 ! ^chattype_assist_notification & $chattype4 ! ^chattype_snapshotfeedback & $chattype4 ! ^chattype_friendnotification & $chattype4 ! ^chattype_ignorenotification & $chattype4 ! ^chattype_system_broadcast & compare(chat_gethistoryname($int2), "") ! 0 & compare(chat_gethistorymessage($int2), "") ! 0) {
+    if ($chattype4 ! ^chattype_gamemessage & $chattype4 ! ^chattype_engine & $chattype4 ! ^chattype_obj_examine & $chattype4 ! ^chattype_npc_examine & $chattype4 ! ^chattype_loc_examine & $chattype4 ! ^chattype_clanmessage & $chattype4 ! ^chattype_trade_notification & $chattype4 ! ^chattype_assist_notification & $chattype4 ! ^chattype_snapshotfeedback & $chattype4 ! ^chattype_friendnotification & $chattype4 ! ^chattype_ignorenotification & $chattype4 ! ^chattype_system_broadcast & compare(chat_gethistoryname($int2), ^string_empty) ! 0 & compare(chat_gethistorymessage($int2), ^string_empty) ! 0) {
         if ($chattype4 ! ^chattype_privatechatout & $chattype4 ! ^chattype_quickchat_private_outgoing) {
             if ($chattype4 = ^chattype_clanchat | $chattype4 = ^chattype_clanguestchat | $chattype4 = ^chattype_friendschat) {
                 if (compare(removetags(chat_gethistoryname($int2)), chat_playername_unfiltered) ! 0 & $chattype4 ! ^chattype_privatechatout & $chattype4 ! ^chattype_quickchat_private_outgoing) {

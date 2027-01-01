@@ -44,7 +44,7 @@ cc_deleteall($component2);
 cc_deleteall($component3);
 cc_deleteall($component6);
 cc_deleteall($component7);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int37 = -1;
 $int27 = activeclansettings_getaffinedcount;
 while ($int26 < $int27) {
@@ -127,7 +127,7 @@ $int26 = 0;
 def_int $int39 = 0;
 while ($int26 < $int27) {
     $int39 = op193($int26);
-    if (cc_find($component0, $int39) = true & compare(cc_gettext, "") ! 0) {
+    if (cc_find($component0, $int39) = true & compare(cc_gettext, ^string_empty) ! 0) {
         if (calc($int38 % 2) ! 0) {
             $int24 = $int8;
         } else {

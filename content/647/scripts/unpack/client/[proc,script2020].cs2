@@ -31,6 +31,6 @@ if ($int0 = -1) {
     if_setonclick($component2, "script2022(1, $int0)");
 } else {
     if_setop($component2, 1, $string0);
-    if_setpausetext($component2, "");
+    if_setpausetext($component2, ^string_empty);
     if_setonop($component2, "script2022(event_op, $int0)");
 }

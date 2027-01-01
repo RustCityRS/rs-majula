@@ -8,7 +8,7 @@ if (friend_count = -2) {
 } else if (friend_count = -1) {
     if_settext(friends2:loadingmes, "Connecting to friendserver<br>Please wait...");
 } else {
-    if_settext(friends2:loadingmes, "");
+    if_settext(friends2:loadingmes, ^string_empty);
     while ($int0 < friend_count) {
         cc_create(friends2:com_2, ^iftype_text, $int0);
         cc_settext(friend_getname($int0));
@@ -23,11 +23,11 @@ if (friend_count = -2) {
                 cc_setop(1, "Message");
             }
             cc_setop(2, "Quick Message");
-            cc_setop(3, "");
-            cc_setop(4, "");
+            cc_setop(3, ^string_empty);
+            cc_setop(4, ^string_empty);
         } else {
-            cc_setop(1, "");
-            cc_setop(2, "");
+            cc_setop(1, ^string_empty);
+            cc_setop(2, ^string_empty);
             if (map_quickchat = false & op3328 = 0) {
                 cc_setop(3, "Message");
             }

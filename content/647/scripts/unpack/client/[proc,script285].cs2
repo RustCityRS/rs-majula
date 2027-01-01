@@ -213,7 +213,7 @@ if (%playerdesign2_col = null | %playerdesign2_col = 0_0_0_0_0) {
     .cc_setonmouserepeat("worldmap_tooltip_key($string2, $component0, .cc_getid)");
     cc_setonmouseleave("worldmap_key_mouseoff($component0, .cc_getid, 0xafafaf)");
     .cc_setonmouseleave("worldmap_key_mouseoff($component0, .cc_getid, 0xafafaf)");
-    cc_setonop("worldmap_key_toggle(event_op, $component0, -1, -1, -1, \"\", false)");
-    .cc_setonop("worldmap_key_toggle(event_op, $component0, -1, -1, -1, \"\", false)");
+    cc_setonop("worldmap_key_toggle(event_op, $component0, -1, -1, -1, ^string_empty, false)");
+    .cc_setonop("worldmap_key_toggle(event_op, $component0, -1, -1, -1, ^string_empty, false)");
 }
 return(calc($int1 + .cc_getheight));

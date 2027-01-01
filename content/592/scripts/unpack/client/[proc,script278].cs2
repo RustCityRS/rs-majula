@@ -5,7 +5,7 @@ if (compare($string0, "Select one") = 0) {
 }
 def_int $int0 = enum_getoutputcount(enum_1626);
 def_int $int1 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int2 = -1;
 while ($int1 < $int0) {
     $string1 = enum(int, string, enum_1626, $int1);

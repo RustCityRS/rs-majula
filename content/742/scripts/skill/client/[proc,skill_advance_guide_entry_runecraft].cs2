@@ -116,7 +116,7 @@ switch_int ($int0) {
     case 2 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "Pouches allow you to carry extra essence in them and they come in various sizes. As you use the pouches, they degrade and store less essence. Speak to the Dark Mage at the centre of the Abyss to restore them.", "");
+                return(-1, invis_rod, "Pouches allow you to carry extra essence in them and they come in various sizes. As you use the pouches, they degrade and store less essence. Speak to the Dark Mage at the centre of the Abyss to restore them.", ^string_empty);
             case 1 :
                 return(1, rcu_pouch_small, "Members: Small pouch<br>Holds 3 extra essence", "Members can now use <col=000080>small pouches</col> to store 3 essence.");
             case 2 :
@@ -173,7 +173,7 @@ switch_int ($int0) {
     case 5 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Runecrafting level increases, you will be able to attempt higher-level runecrafting tasks within Daemonheim. You will also be more likely to succeed when attempting runecrafting tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Runecrafting level increases, you will be able to attempt higher-level runecrafting tasks within Daemonheim. You will also be more likely to succeed when attempting runecrafting tasks within Daemonheim.", ^string_empty);
             case 1 :
                 return(10, rand_water_staff_1, "Water staff", "You can now craft <col=000080>water staves</col> within Daemonheim.");
             case 2 :

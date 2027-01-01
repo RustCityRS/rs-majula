@@ -77,7 +77,7 @@ if ($int2 ! 1) {
             ~graphics_options_rebuild_advanced($int6, getwindowmode, ~graphics_options_reviewoptions($int6), $int2);
         }
         if ($boolean4 = false & $int3 = 1) {
-            ~lobbyscreen_input_full("", "The change of detail mode has been cancelled.<br><br>Perhaps different graphical settings would work better for you?", 0, -1, "", "Advanced info", 0);
+            ~lobbyscreen_input_full(^string_empty, "The change of detail mode has been cancelled.<br><br>Perhaps different graphical settings would work better for you?", 0, -1, ^string_empty, "Advanced info", 0);
             if_setonclick(lobbyscreen:input_link, "openurl_nologin($string0, true)");
         }
     } else if ($int2 = 3) {

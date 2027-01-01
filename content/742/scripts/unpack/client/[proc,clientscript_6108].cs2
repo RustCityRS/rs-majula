@@ -112,11 +112,11 @@ def_string $string0 = ~obj_warning_arg($obj2);
 ~deltooltip_action(interface_1265:com_89);
 if_setonmouseleave(interface_1265:com_42, "deltooltip(interface_1265:com_89)");
 if_setonmouseleave(interface_1265:com_41, "deltooltip(interface_1265:com_89)");
-if (compare($string0, "") ! 0) {
-    if (compare(%objreq_wearable, "") ! 0) {
+if (compare($string0, ^string_empty) ! 0) {
+    if (compare(%objreq_wearable, ^string_empty) ! 0) {
         $string0 = append($string0, %objreq_wearable);
     }
-    if (compare(%objreq_useable, "") ! 0) {
+    if (compare(%objreq_useable, ^string_empty) ! 0) {
         $string0 = append($string0, "<br><%objreq_useable>");
     }
     if_setgraphic(interface_1265:com_42, "km_shopitems,0");

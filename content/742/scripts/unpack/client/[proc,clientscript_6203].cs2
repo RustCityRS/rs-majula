@@ -1,7 +1,7 @@
 // 6203
 [proc,clientscript_6203]
 if (compare(%varclient_2385, %varclient_2386) ! 0 & (string_length(%varclient_2385) > 0 | string_length(%varclient_2386) > 0)) {
-    ~lobby_popup(-5, 1, "Please ensure both email addresses are the same.", 0, "loadingwheel,9", 0, -1, "", "", 1, "Back", "Back");
+    ~lobby_popup(-5, 1, "Please ensure both email addresses are the same.", 0, "loadingwheel,9", 0, -1, ^string_empty, ^string_empty, 1, "Back", "Back");
     return;
 }
 if_setonvartransmit(lobbyscreen:com_235, "clientscript_6204{varplayer_2411}");

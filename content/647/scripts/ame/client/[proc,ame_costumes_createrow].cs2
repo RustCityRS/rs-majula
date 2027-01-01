@@ -31,7 +31,7 @@ switch_int ($int0) {
     case 41 :
         cc_settext("Points:<br><tostring(%varplayerbit_5907)>");
     case default :
-        cc_settext("");
+        cc_settext(^string_empty);
 }
 if (calc($int0 + 10) < 43) {
     cc_create($component1, ^iftype_graphic, calc($int0 + 8));

@@ -39,7 +39,7 @@ switch_int ($int0) {
 if ($int1 = 10 & $int0 ! 10) {
     ~clientscript_2287(loginscreen:com_378, loginscreen:com_391);
     if ($int0 = 11 & compare(%varclient_1216, %varclient_1217) ! 0) {
-        %varclient_1217 = "";
+        %varclient_1217 = ^string_empty;
         ~clientscript_2255(%varclient_1217, loginscreen:com_385, 11, 0);
     }
 } else if ($int1 = 11 & $int0 ! 11) {

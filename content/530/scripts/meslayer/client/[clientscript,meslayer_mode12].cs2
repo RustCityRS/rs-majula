@@ -10,8 +10,8 @@ if_sethide(chattop:mes_layer, false);
 if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
 if (~bool_to_int(%clanwars_caller_init) = 0) {
-    %varclient_670 = "";
-    %varclient_671 = "";
+    %varclient_670 = ^string_empty;
+    %varclient_671 = ^string_empty;
     %clanwars_caller_init = true;
 }
 if (string_length(%varclient_670) > 0) {

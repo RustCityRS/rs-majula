@@ -1,6 +1,6 @@
 // 4431
 [clientscript,clan_chat_poll_clansettings](component $component0)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (activeclanchannel_find_affined = true) {
     if_setontimer($component0, null);
     ~clan_chat_onclansettingstransmit;

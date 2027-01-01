@@ -4,7 +4,7 @@ switch_int ($int0) {
     case 0 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "You must complete Druidic Ritual before you can use Herblore.", "");
+                return(-1, invis_rod, "You must complete Druidic Ritual before you can use Herblore.", ^string_empty);
             case 1 :
                 return(3, 3dose1attack, "Attack potion<br>Guam & eye of newt", "You can now make <col=000080>Attack potions</col>.");
             case 2 :
@@ -107,7 +107,7 @@ switch_int ($int0) {
     case 1 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "You must complete Druidic Ritual before you can use Herblore", "");
+                return(-1, invis_rod, "You must complete Druidic Ritual before you can use Herblore", ^string_empty);
             case 1 :
                 return(3, guam_leaf, "Guam leaf", "You can now clean <col=000080>guam</col>.");
             case 2 :

@@ -24,7 +24,7 @@ if (op437 = 1) {
 }
 if_settext($component6, "Logging in...");
 if_setonclick($component7, null);
-~login_popup(-3, 0, "Logging In - Please Wait", 1, null, 1, 1, "Abort Login", 0, "");
+~login_popup(-3, 0, "Logging In - Please Wait", 1, null, 1, 1, "Abort Login", 0, ^string_empty);
 if_setonclick(login:popup_small_button, "clientscript_4635");
 if_sethide(login:com_8, false);
 %login_reply_last = -3;

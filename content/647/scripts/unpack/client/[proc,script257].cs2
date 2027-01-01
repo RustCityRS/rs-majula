@@ -34,7 +34,7 @@ if_setsize(fishcomp_overlay:history_bait_layer, if_getwidth(fishcomp_overlay:his
 cc_create(fishcomp_overlay:history_bait_layer, ^iftype_graphic, if_getnextsubid(fishcomp_overlay:history_bait_layer));
 cc_setsize(20, 20, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, calc($int0 + 2), ^setpos_abs_centre, ^setpos_abs_bottom);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_obj $obj2 = null;
 switch_int (%fishcomp_result_bait) {
     case 1 :

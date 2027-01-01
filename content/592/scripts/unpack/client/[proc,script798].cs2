@@ -37,14 +37,14 @@ while ($int7 <= calc($int4 - $int3)) {
     $obj13 = enum(int, obj, enum_1188, $int8);
     if ($int8 = 1) {
         if (~wolf_magic_pouch_checker($obj13) = 1) {
-            ~lore_interface_inv_draw_slot($obj13, $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, "");
+            ~lore_interface_inv_draw_slot($obj13, $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, ^string_empty);
         } else {
-            ~lore_interface_inv_draw_slot(enum(int, obj, enum_1184, $int8), $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, "");
+            ~lore_interface_inv_draw_slot(enum(int, obj, enum_1184, $int8), $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, ^string_empty);
         }
     } else if ($obj13 = lore_pouch_spell_grey) {
-        ~lore_interface_inv_draw_slot($obj13, $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, "");
+        ~lore_interface_inv_draw_slot($obj13, $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, ^string_empty);
     } else {
-        ~lore_interface_inv_draw_slot(enum(int, obj, enum_1184, $int8), $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, "");
+        ~lore_interface_inv_draw_slot(enum(int, obj, enum_1184, $int8), $obj13, $component0, $int15, $string0, $string1, $string2, $string3, $string4, ^string_empty);
     }
     $string5 = enum(obj, string, enum_1187, $obj13);
     $int14 = enum(obj, int, enum_1185, $obj12);

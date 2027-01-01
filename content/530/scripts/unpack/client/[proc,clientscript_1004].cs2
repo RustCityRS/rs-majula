@@ -4,7 +4,7 @@ switch_int ($int0) {
     case 0 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "You can see what each of these prayers does by selecting the Prayer icon on your side interface. Move your mouse over the icon of the prayer you want and a description will be available.", "");
+                return(-1, invis_rod, "You can see what each of these prayers does by selecting the Prayer icon on your side interface. Move your mouse over the icon of the prayer you want and a description will be available.", ^string_empty);
             case 1 :
                 return(1, levelup_icon_prayer, "Thick Skin", "You can now use the <col=000080>Thick Skin</col> prayer.");
             case 2 :

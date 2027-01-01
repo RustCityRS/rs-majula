@@ -2,16 +2,16 @@
 [proc,snapshot_namelist_generate]
 def_boolean $boolean0 = if_gethide(snapshot_main_v2:name_list_layer);
 def_string $string0 = removetags(chat_playername);
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if ($boolean0 = true) {
     if_sethide(snapshot_main_v2:name_list_layer, false);
 }
 def_int $int1 = 100;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int2 = 0;
 def_int $chattype3 = ^chattype_gamemessage;
 def_int $int4 = 1;
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 def_int $int5 = 0;
 def_int $int6 = 0;
 cc_deleteall(snapshot_main_v2:build_layer);
@@ -21,7 +21,7 @@ if_setscrollsize(snapshot_main_v2:build_layer, 0, 0);
 if_setscrollpos(snapshot_main_v2:build_layer, 0, 0);
 while ($int1 >= 0) {
     $chattype3 = chat_gethistorytype($int1);
-    if ($chattype3 ! ^chattype_gamemessage & $chattype3 ! ^chattype_engine & $chattype3 ! ^chattype_obj_examine & $chattype3 ! ^chattype_npc_examine & $chattype3 ! ^chattype_loc_examine & $chattype3 ! ^chattype_clanmessage & $chattype3 ! ^chattype_trade_notification & $chattype3 ! ^chattype_assist_notification & $chattype3 ! ^chattype_snapshotfeedback & $chattype3 ! ^chattype_friendnotification & $chattype3 ! ^chattype_ignorenotification & compare(chat_gethistoryname($int1), "") ! 0 & compare(chat_gethistorymessage($int1), "") ! 0) {
+    if ($chattype3 ! ^chattype_gamemessage & $chattype3 ! ^chattype_engine & $chattype3 ! ^chattype_obj_examine & $chattype3 ! ^chattype_npc_examine & $chattype3 ! ^chattype_loc_examine & $chattype3 ! ^chattype_clanmessage & $chattype3 ! ^chattype_trade_notification & $chattype3 ! ^chattype_assist_notification & $chattype3 ! ^chattype_snapshotfeedback & $chattype3 ! ^chattype_friendnotification & $chattype3 ! ^chattype_ignorenotification & compare(chat_gethistoryname($int1), ^string_empty) ! 0 & compare(chat_gethistorymessage($int1), ^string_empty) ! 0) {
         if ($chattype3 ! ^chattype_privatechatout & $chattype3 ! ^chattype_quickchat_private_outgoing) {
             if ($chattype3 = ^chattype_clanchat | $chattype3 = ^chattype_clanguestchat | $chattype3 = ^chattype_friendschat) {
                 if (compare($string0, $string1) ! 0 & $chattype3 ! ^chattype_privatechatout & $chattype3 ! ^chattype_quickchat_private_outgoing) {

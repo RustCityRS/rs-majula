@@ -33,7 +33,7 @@ def_int $int29 = 0;
 def_int $int30 = 0;
 def_int $int31 = 0;
 def_graphic $graphic32 = null;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int33 = 0;
 def_int $int34 = 0;
 def_int $int35 = 0;
@@ -42,7 +42,7 @@ def_int $int37 = 0;
 def_int $int38 = 0;
 def_int $int39 = 0;
 def_int $int40 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_string $string2 = "You do not have permission from your clan to set the primary resource target.";
 def_string $string3 = "Toggle whether this resource is the primary resource target.";
 def_string $string4 = "You do not have permission from your clan to set resource target amounts.";
@@ -236,7 +236,7 @@ if (op718 = 1) {
         if_setonmouseleave(interface_1260:com_288, "deltooltip(interface_1260:com_324)");
         if_setgraphic(interface_1260:com_91, "aif_checkbox_small,7");
         $string3 = "Please select a resource from the left to view options.";
-        if_setop(interface_1260:com_91, 1, "");
+        if_setop(interface_1260:com_91, 1, ^string_empty);
         if_setonmouserepeat(interface_1260:com_91, "aif_tooltip(interface_1260:com_324, event_com, -1, $string3, 180, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
         if_setonmouseleave(interface_1260:com_91, "deltooltip(interface_1260:com_324)");
     }

@@ -27,11 +27,11 @@ if ($obj7 ! null) {
     if_setonmouseleave($component3, "v2_stone_button($component3)");
 } else {
     if_setobject_nonum($component1, null, 0);
-    if_settext($component2, "");
+    if_settext($component2, ^string_empty);
     if_clearops($component1);
     if_clearops($component2);
-    if_setopbase($component1, "");
-    if_setopbase($component2, "");
+    if_setopbase($component1, ^string_empty);
+    if_setopbase($component2, ^string_empty);
     cc_deleteall($component3);
     if_setonmouserepeat($component3, null);
     if_setonmouseleave($component3, null);
@@ -52,7 +52,7 @@ if ($obj7 ! null) {
     }
 } else {
     if_setobject_nonum($component5, null, 0);
-    if_settext($component6, "");
+    if_settext($component6, ^string_empty);
     if_clearops($component5);
-    if_setopbase($component5, "");
+    if_setopbase($component5, ^string_empty);
 }

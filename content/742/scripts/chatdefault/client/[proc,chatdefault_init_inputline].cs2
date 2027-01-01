@@ -1,7 +1,7 @@
 // 1558
 [proc,chatdefault_init_inputline](boolean $boolean0)
 if (~script2709 = 0 & %tutorial = 1000) {
-    if_settext(chatdefault:input, "");
+    if_settext(chatdefault:input, ^string_empty);
     if_setonclick(chatdefault:input, null);
     if_setontimer(chatdefault:input, null);
     if_sethide(chatdefault:caret, true);

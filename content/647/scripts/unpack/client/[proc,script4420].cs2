@@ -30,7 +30,7 @@ switch_int (%clan_event_vexillum_varclan) {
         if_settext(clan_info:com_60, "Events (none)");
         if_sethide(clan_info:arrow1, true);
         if_sethide(clan_info:arrow2, true);
-        if_settext(clan_info:com_50, "");
-        if_settext(clan_info:com_51, "");
+        if_settext(clan_info:com_50, ^string_empty);
+        if_settext(clan_info:com_51, ^string_empty);
         if_setonclick(clan_info:com_57, null);
 }

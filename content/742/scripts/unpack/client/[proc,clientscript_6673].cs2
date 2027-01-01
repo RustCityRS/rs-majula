@@ -1,7 +1,7 @@
 // 6673
 [proc,clientscript_6673](int $int0, obj $obj1, int $int2)
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 if_settext(interface_1253:com_272, "Play again");
 if_setop(interface_1253:com_266, 1, "Play");
 $string1 = "You must claim or discard your prize before spinning again.";

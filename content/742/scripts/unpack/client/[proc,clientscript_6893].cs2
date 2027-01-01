@@ -1,6 +1,6 @@
 // 6893
 [proc,clientscript_6893](int $int0, obj $obj1, string $string0)(string)
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if (oc_stackable($obj1) = false) {
     $string1 = "<col=ff9040><oc_name($obj1)> <col=ffffff>x <col=fff000><tostring($int0)>";
 } else if ($int0 < 100000) {

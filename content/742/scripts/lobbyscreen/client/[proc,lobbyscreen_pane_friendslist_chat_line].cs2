@@ -17,7 +17,7 @@ while ($int6 < $int0) {
     $int6 = calc($int6 + 1);
 }
 cc_setposition(0, $int5, ^setpos_abs_left, ^setpos_abs_bottom);
-def_string $string3 = "";
+def_string $string3 = ^string_empty;
 if ($int1 = 1) {
     cc_setopbase(removetags($string1));
     cc_setonop("lobbyscreen_pane_friendslist_chat_op(event_op, $string1, $string2)");

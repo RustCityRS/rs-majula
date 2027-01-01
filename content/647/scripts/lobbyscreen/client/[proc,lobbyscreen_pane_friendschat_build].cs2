@@ -13,7 +13,7 @@ cc_deleteall($component3);
 def_int $int6 = 0;
 def_int $int7 = clan_getchatcount;
 def_int $int8 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int9 = 15;
 def_int $int10 = 17;
 def_colour $colour11 = ^black;
@@ -22,7 +22,7 @@ def_int $int13 = 0;
 def_int $int14 = 0;
 def_int $int15 = 0;
 def_int $int16 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int17 = 0;
 if ($int7 <= 0) {
     if_settext(lobbyscreen_pane_friendschat:clan_detail_name_text, "Not in chat");

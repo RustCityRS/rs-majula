@@ -72,7 +72,7 @@ switch_int ($int0) {
     case 4 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Agility.", "");
+                return(-1, invis_rod, "To start fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Agility.", ^string_empty);
             case 1 :
                 return(15, brut_spawning_trout, "Leaping trout<br> (with 15 Agility and 48 Fishing)", "Members versed in the art of barbarian fishing now have the Strength level required to catch <col=000080>leaping trout</col>. (They also need level 15 Agility and level 48 Fishing.)");
             case 2 :
@@ -88,7 +88,7 @@ switch_int ($int0) {
         }
     case 5 :
         if ($int1 = 0) {
-            return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more, or when you reach level 99 in either Attack or Strength.", "");
+            return(-1, warguild_tokens_5, "You can enter the Warriors' Guild when your Attack and Strength levels add up to 130 or more, or when you reach level 99 in either Attack or Strength.", ^string_empty);
         }
         if ($int1 = 1) {
             return(99, skillcape_strength, "Skill mastery", "<col=000080>Congratulations! You are now a master of <col=800000>Strength<col=000080>. Members can visit <col=800000>the guard of the Strength training area<col=000080> at the <col=800000>Warriors' Guild<col=000080>. He has something special that is only available to true masters of the <col=800000>Strength<col=000080> skill!");

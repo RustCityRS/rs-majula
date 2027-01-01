@@ -1,6 +1,6 @@
 // 1487
 [proc,bank_cert_button]
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if (%bankcert = 0) {
     if_setgraphic(bank_v2_main:bank_cert_button, "bank_buttons_new2,0");
     if_setgraphic(bank_v2_main:bank_cert_icon, "bank_buttons_new1,4");

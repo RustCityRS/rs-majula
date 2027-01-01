@@ -1,10 +1,10 @@
 // 3995
 [proc,task_requirements](int $int0)(int, string, colour)
 if ($int0 >= 4091) {
-    return(0, "", ^black);
+    return(0, ^string_empty, ^black);
 }
 if ($int0 >= 4000 & $int0 <= 4027) {
-    return(0, "", ^black);
+    return(0, ^string_empty, ^black);
 }
 if (struct_param(~clientscript_6798($int0), param_1294) = 0) {
     return(1, "There are no requirements for this Task.", ^green);
@@ -13,7 +13,7 @@ if (~task_get_progress($int0) = 2) {
     return(2, "You have completed this Task.", ^green);
 } else if (~script3994($int0) = 1) {
     if (~script3999($int0) = 1) {
-        return(0, "", ^green);
+        return(0, ^string_empty, ^green);
     } else {
         return(1, "You currently have this Task pinned.", 0x8f572b);
     }

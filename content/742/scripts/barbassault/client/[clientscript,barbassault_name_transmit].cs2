@@ -1,6 +1,6 @@
 // 1581
 [clientscript,barbassault_name_transmit](component $component0)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_fontmetrics $fontmetrics1 = p11_full;
 def_component $component2 = barbassault_scroll_pl1_b:tooltip;
 switch_component ($component0) {
@@ -38,11 +38,11 @@ if (parawidth("<$string1> ", ^max_32bit_int, $fontmetrics1) > $int3) {
 }
 switch_component ($component0) {
     case barbassault_scroll_pl1_b:barbassault_scroll_pl1_tn1, barbassault_scroll_pl1_b:barbassault_scroll_pl1_tn2, barbassault_scroll_pl1_b:barbassault_scroll_pl1_tn3, barbassault_scroll_pl1_b:barbassault_scroll_pl1_tn4, barbassault_scroll_pl1_b:barbassault_scroll_pl1_tn5, barbassault_scroll_pl2_b:barbassault_scroll_pl2_tn1, barbassault_scroll_pl2_b:barbassault_scroll_pl2_tn2, barbassault_scroll_pl2_b:barbassault_scroll_pl2_tn3, barbassault_scroll_pl2_b:barbassault_scroll_pl2_tn4, barbassault_scroll_pl2_b:barbassault_scroll_pl2_tn5 :
-        if (compare($string0, "") = 0 | compare($string0, null) = 0) {
+        if (compare($string0, ^string_empty) = 0 | compare($string0, null) = 0) {
             $string0 = "none set";
         }
     case barbassault_over_heal:barbassault_healer_player1_name, barbassault_over_heal:barbassault_healer_player2_name, barbassault_over_heal:flickhover, barbassault_over_heal:barbassault_healer_player4_name :
-        if (compare($string0, "") = 0 | compare($string0, null) = 0) {
+        if (compare($string0, ^string_empty) = 0 | compare($string0, null) = 0) {
             $string0 = "---";
         }
 }

@@ -4,13 +4,13 @@ def_int $int4 = calc($int0 / 60 / 24);
 def_int $int5 = calc($int0 - $int4 * 24 * 60);
 def_int $int6 = calc($int5 / 60);
 def_int $int7 = calc($int5 % 60);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int6 < 10) {
     $string0 = "0<tostring($int6)>";
 } else {
     $string0 = tostring($int6);
 }
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 if ($int7 < 10) {
     $string1 = "0<tostring($int7)>";
 } else {

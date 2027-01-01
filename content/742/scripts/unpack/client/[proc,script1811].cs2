@@ -1,11 +1,11 @@
 // 1811
 [proc,script1811](component $component0, component $component1, component $component2)
 if (string_length(%clanwars_caller) = 0) {
-    ~script1812("", $component2);
+    ~script1812(^string_empty, $component2);
     return;
 }
 def_int $int3 = calc(min(chat_gethistorylength, 100) - 1);
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int4 = -1;
 while ($int3 >= 0) {
     switch_int (chat_gethistorytype($int3)) {
@@ -19,7 +19,7 @@ while ($int3 >= 0) {
 }
 if ($int4 < 0) {
     %clanwars_caller_lastindex = -1;
-    ~script1812("", $component2);
+    ~script1812(^string_empty, $component2);
     return;
 }
 if (%clanwars_caller_lastindex = -1 | $int4 <= %clanwars_caller_lastindex | compare($string0, %clanwars_caller_lastusedstring) ! 0) {

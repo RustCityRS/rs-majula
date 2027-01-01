@@ -14,7 +14,7 @@ if (%snapshot_cursor_hidden = true) {
 } else {
     if_settext(snapshot_main_v2:name, "<escape(%varclient_1112)><col=ffff00>|");
 }
-if (compare(%varclient_1112, "") = 0) {
+if (compare(%varclient_1112, ^string_empty) = 0) {
     if_setcolour(snapshot_main_v2:name_next_text, 0xbbbbbb);
 } else {
     if_setcolour(snapshot_main_v2:name_next_text, ^white);

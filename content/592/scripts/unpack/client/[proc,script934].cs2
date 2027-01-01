@@ -1,6 +1,6 @@
 // 934
 [proc,script934](obj $obj0)(string)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int1 = oc_param($obj0, param_742);
 switch_int (oc_param($obj0, param_741)) {
     case 1 :
@@ -21,5 +21,5 @@ switch_int (oc_param($obj0, param_741)) {
     case 6 :
         return(~objreq_info_requirement(%slice_quest, 8, "Part of quest: Another Slice of H.A.M."));
     case default :
-        return("");
+        return(^string_empty);
 }

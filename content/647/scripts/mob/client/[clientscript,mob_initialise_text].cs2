@@ -2,7 +2,7 @@
 [clientscript,mob_initialise_text]
 def_int $int0 = 1;
 while (enum(int, component, enum_2451, $int0) ! mob_chat:summary) {
-    if_settext(enum(int, component, enum_2451, $int0), "");
+    if_settext(enum(int, component, enum_2451, $int0), ^string_empty);
     $int0 = calc($int0 + 1);
 }
 if_settext(mob_chat:string1, "Welcome to Mobilising Armies.");

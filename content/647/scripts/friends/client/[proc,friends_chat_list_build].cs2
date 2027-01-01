@@ -5,7 +5,7 @@ def_int $int2 = clan_getchatcount;
 def_int $int3 = 2;
 def_int $int4 = 100;
 def_int $int5 = 19;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 if ($int2 > 0) {
     cc_deleteall($component0);
     while ($int1 < $int2) {

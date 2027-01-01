@@ -2,7 +2,7 @@
 [proc,lobbyscreen_report_abuse_stage1](string $string0, boolean $boolean0, int $int1)
 ~deltooltip_action(lobbyscreen_pane_clanchat:report_abuse_tooltip);
 ~deltooltip_action(lobbyscreen_pane_friendslist:report_abuse_tooltip);
-%lobbyscreen_report_abuse_name = "";
+%lobbyscreen_report_abuse_name = ^string_empty;
 %snapshot_mute = $boolean0;
 %lobbyscreen_report_abuse_bug = false;
 def_int $int2 = 0;

@@ -3,7 +3,7 @@
 def_string $string0 = tostring($int1);
 def_string $string1 = tostring($int2);
 def_int $int3 = 0;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 $int3 = calc(60 * $int1 + $int0 + $int2);
 if ($int3 < 0) {
     $int3 = calc(1440 + $int3);

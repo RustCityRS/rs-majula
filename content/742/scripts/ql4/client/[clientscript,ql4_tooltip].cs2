@@ -1,6 +1,6 @@
 // 2176
 [clientscript,ql4_tooltip](component $component0)
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 switch_component ($component0) {
     case questlist_v4:button_filter, questlist_v4:com_28 :
         if (%ql4_filter_doable = 1) {

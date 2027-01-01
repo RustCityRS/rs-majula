@@ -9,8 +9,8 @@ if (%gravestone_countdown > 0) {
 def_int $int0 = calc(%gravestone_countdown / 50);
 def_int $int1 = calc($int0 / 60);
 $int0 = calc($int0 - $int1 * 60);
-def_string $string0 = "";
-def_string $string1 = "";
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
 if ($int1 = 0) {
     $string0 = "00";
 } else if ($int1 < 10) {

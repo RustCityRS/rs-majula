@@ -26,9 +26,9 @@ def_int $int17 = 0;
 def_int $int18 = -1;
 def_int $int19 = -1;
 def_int $int20 = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int21 = 1;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 def_int $int22 = 0;
 def_int $int23 = 0;
 def_int $int24 = 0;
@@ -55,7 +55,7 @@ if (op718 = 1 & activeclansettings_find_affined = true) {
     if ($int22 < 360 & $int19 < 126) {
         $int23 = 1;
     }
-    if_settext(interface_1261:com_94, "");
+    if_settext(interface_1261:com_94, ^string_empty);
     if ($int0 = 17) {
         if_settext(interface_1261:com_121, "Citadel");
     } else if ($int0 = 18) {

@@ -26,10 +26,10 @@ switch_int (%loginscreen_focus) {
         if (string_indexof_char("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_ ", $char1, 0) ! -1 | $key0 = ^key_backspace) {
             %varclient_1210 = removetags(~add_to_inputstring(%varclient_1210, 0, $key0, $char1));
             if_settext(loginscreen:com_159, %varclient_1210);
-            if_settext(loginscreen:com_154, "");
+            if_settext(loginscreen:com_154, ^string_empty);
             if_setgraphic(loginscreen:com_160, null);
             %varclient_734 = -1;
-            %varclient_1211 = "";
+            %varclient_1211 = ^string_empty;
         }
         return;
     case 4 :
@@ -50,7 +50,7 @@ switch_int (%loginscreen_focus) {
         %varclient_1212 = ~add_to_inputstring(%varclient_1212, 0, $key0, $char1);
         if_settext(loginscreen:com_150, ~script2200(%varclient_1212));
         if_setgraphic(loginscreen:com_151, null);
-        if_settext(loginscreen:com_136, "");
+        if_settext(loginscreen:com_136, ^string_empty);
         %varclient_735 = -1;
         return;
     case 5 :
@@ -71,7 +71,7 @@ switch_int (%loginscreen_focus) {
         %varclient_1213 = ~add_to_inputstring(%varclient_1213, 0, $key0, $char1);
         if_settext(loginscreen:com_144, ~script2200(%varclient_1213));
         if_setgraphic(loginscreen:com_145, null);
-        if_settext(loginscreen:com_139, "");
+        if_settext(loginscreen:com_139, ^string_empty);
         %varclient_1039 = -1;
         return;
     case 8 :
@@ -92,7 +92,7 @@ switch_int (%loginscreen_focus) {
         if (string_indexof_char("0123456789", $char1, 0) ! -1 | $key0 = ^key_backspace) {
             %varclient_1214 = ~add_to_inputstring(%varclient_1214, 0, $key0, $char1);
             if_settext(loginscreen:com_125, %varclient_1214);
-            if_settext(loginscreen:com_118, "");
+            if_settext(loginscreen:com_118, ^string_empty);
         }
         return;
 }

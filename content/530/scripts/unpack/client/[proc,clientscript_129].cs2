@@ -5,7 +5,7 @@ cc_deleteall(interface_551:ignorebox);
 if (ignore_count < 0) {
     if_settext(interface_551:loadingmes, "Loading Ignore List<br>Please wait...");
 } else {
-    if_settext(interface_551:loadingmes, "");
+    if_settext(interface_551:loadingmes, ^string_empty);
     while ($int0 < ignore_count) {
         cc_create(interface_551:ignorebox, ^iftype_text, $int0);
         cc_settext(ignore_getname($int0));

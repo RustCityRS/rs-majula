@@ -15,7 +15,7 @@ def_int $int8 = 0;
 def_int $int9 = 0;
 def_int $int10 = 0;
 if (if_find(interface_1177:com_0) = true) {
-    if (compare(%varclient_2328, "") ! 0) {
+    if (compare(%varclient_2328, ^string_empty) ! 0) {
         cc_setsize(min(200, calc(20 + parawidth(%varclient_2328, 180, b12_full))), calc(22 + 15 * paraheight(%varclient_2328, 180, b12_full)), ^setsize_abs, ^setsize_abs);
     }
     if (%varclient_1695 = true) {

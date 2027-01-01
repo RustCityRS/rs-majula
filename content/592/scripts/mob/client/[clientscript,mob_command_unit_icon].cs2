@@ -7,5 +7,5 @@ if (%mob_side_command_head = 1) {
 } else if (%mob_side_command_head = 3) {
     if_setgraphic(mob_side_command:unit_race, "mob_unit_heads,2");
 }
-if_settext(mob_side_command:command_title, "");
-if_settext(mob_side_command:command_desc, "");
+if_settext(mob_side_command:command_title, ^string_empty);
+if_settext(mob_side_command:command_desc, ^string_empty);

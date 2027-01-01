@@ -1,6 +1,6 @@
 // 1050
 [proc,clientscript_1050](int $int0, string $string0)
-if ($int0 = 2 & compare("", clan_getchatdisplayname) = 0) {
+if ($int0 = 2 & compare(^string_empty, clan_getchatdisplayname) = 0) {
     return;
 }
 if (getwindowmode >= ^windowmode_resizable) {

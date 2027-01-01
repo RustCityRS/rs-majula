@@ -1,7 +1,7 @@
 // 920
 [proc,objreq_info_draw](int $int0)(int)
 %objreq_lines = 0;
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int1 = 0;
 if (%objreq_obj ! null) {
     if (compare(oc_iop(%objreq_obj, 2), "Wear") = 0 | compare(oc_iop(%objreq_obj, 2), "Wield") = 0) {
@@ -13,35 +13,35 @@ if (%objreq_obj ! null) {
         ~objreq_print_warn("This is a members item. Additional information is not available on this world.", ^settextalign_centre, $int0);
     } else {
         $string0 = ~obj_warning;
-        if (compare($string0, "") ! 0) {
+        if (compare($string0, ^string_empty) ! 0) {
             ~objreq_print_warn($string0, ^settextalign_centre, $int0);
             %objreq_lines = calc(%objreq_lines + 1);
         }
         ~objreq_print_single(%varclient_1113, ^settextalign_centre, $int0);
-        if (compare(oc_param(%objreq_obj, param_690), "") ! 0) {
+        if (compare(oc_param(%objreq_obj, param_690), ^string_empty) ! 0) {
             ~objreq_print_single(" ", ^settextalign_centre, $int0);
             ~objreq_print_single(oc_param(%objreq_obj, param_690), ^settextalign_centre, $int0);
         }
         if (calc(oc_param(%objreq_obj, param_740) % 2) = 1) {
-            if (compare(%varclient_1114, "") ! 0 & $int1 = 1) {
+            if (compare(%varclient_1114, ^string_empty) ! 0 & $int1 = 1) {
                 ~objreq_print_single(%varclient_1114, ^settextalign_left, $int0);
             }
-            if (compare(%varclient_1122, "") ! 0) {
+            if (compare(%varclient_1122, ^string_empty) ! 0) {
                 ~objreq_print_single(%varclient_1122, ^settextalign_left, $int0);
             }
         } else {
-            if (compare(%varclient_1122, "") ! 0) {
+            if (compare(%varclient_1122, ^string_empty) ! 0) {
                 ~objreq_print_single(%varclient_1122, ^settextalign_left, $int0);
             }
-            if (compare(%varclient_1114, "") ! 0 & $int1 = 1) {
+            if (compare(%varclient_1114, ^string_empty) ! 0 & $int1 = 1) {
                 ~objreq_print_single(%varclient_1114, ^settextalign_left, $int0);
             }
         }
         $string0 = ~script912(%objreq_obj);
-        if (compare($string0, "") ! 0) {
+        if (compare($string0, ^string_empty) ! 0) {
             ~objreq_print_single($string0, ^settextalign_left, $int0);
         }
-        if (compare(%varclient_1123, "") ! 0 & $int1 = 1) {
+        if (compare(%varclient_1123, ^string_empty) ! 0 & $int1 = 1) {
             ~objreq_print_triple(%varclient_1123, %varclient_1124, %varclient_1140, $int0);
         }
     }

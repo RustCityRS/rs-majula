@@ -9,7 +9,7 @@ if (login_reply = -3) {
 if (login_hoptime = -3) {
     return;
 }
-def_string $string0 = "";
+def_string $string0 = ^string_empty;
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_int $int4 = 0;
@@ -220,8 +220,8 @@ switch_int (%loginscreen_focus) {
             }
         }
         if (%create_age < 1) {
-            if_settext(account_create:age_input_text, "");
-            ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, "", 15);
+            if_settext(account_create:age_input_text, ^string_empty);
+            ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, ^string_empty, 15);
         } else {
             if_settext(account_create:age_input_text, tostring(%create_age));
             ~script3218(account_create:com_113, account_create:age_input_text, account_create:com_114, tostring(%create_age), 15);

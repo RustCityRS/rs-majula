@@ -1,7 +1,7 @@
 // 1143
 [proc,combat_side_button](string $string0, graphic $graphic0, string $string1, string $string2, graphic $graphic1, string $string3, string $string4, graphic $graphic2, string $string5, string $string6, graphic $graphic3, string $string7)
 def_int $int4 = 0;
-if (compare($string0, "") ! 0 & $graphic0 ! null) {
+if (compare($string0, ^string_empty) ! 0 & $graphic0 ! null) {
     if_setgraphic(combat_side:icon1, $graphic0);
     if_settext(combat_side:text1, $string0);
     if_sethide(combat_side:button1, false);
@@ -14,7 +14,7 @@ if (compare($string0, "") ! 0 & $graphic0 ! null) {
     if_clearops(combat_side:button1);
     if_sethide(combat_side:button1, true);
 }
-if (compare($string2, "") ! 0 & $graphic1 ! null) {
+if (compare($string2, ^string_empty) ! 0 & $graphic1 ! null) {
     if_setgraphic(combat_side:icon2, $graphic1);
     if_settext(combat_side:text2, $string2);
     if_sethide(combat_side:button2, false);
@@ -27,7 +27,7 @@ if (compare($string2, "") ! 0 & $graphic1 ! null) {
     if_clearops(combat_side:button2);
     if_sethide(combat_side:button2, true);
 }
-if (compare($string4, "") ! 0 & $graphic2 ! null) {
+if (compare($string4, ^string_empty) ! 0 & $graphic2 ! null) {
     if_setgraphic(combat_side:icon3, $graphic2);
     if_settext(combat_side:text3, $string4);
     if_sethide(combat_side:button3, false);
@@ -40,7 +40,7 @@ if (compare($string4, "") ! 0 & $graphic2 ! null) {
     if_clearops(combat_side:button3);
     if_sethide(combat_side:button3, true);
 }
-if (compare($string6, "") ! 0 & $graphic3 ! null) {
+if (compare($string6, ^string_empty) ! 0 & $graphic3 ! null) {
     if_setgraphic(combat_side:icon4, $graphic3);
     if_settext(combat_side:text4, $string6);
     if_sethide(combat_side:button4, false);

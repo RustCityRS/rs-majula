@@ -1,7 +1,7 @@
 // 4628
 [proc,clan_list_popout_button_close]
 %clan_chat_selected_slot = -1;
-%clan_channel_selected_name = "";
+%clan_channel_selected_name = ^string_empty;
 if (if_find(clan_chat:clan_list_button_popout_layer) = true) {
     cc_setontimer("script4629(0)");
 }

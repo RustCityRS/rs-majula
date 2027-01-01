@@ -85,7 +85,7 @@ switch_int ($int0) {
         }
     case 2 :
         if ($int1 = 0) {
-            return(-1, invis_rod, "You will not be able to smith blurite until you have completed The Knight's Sword.", "");
+            return(-1, invis_rod, "You will not be able to smith blurite until you have completed The Knight's Sword.", ^string_empty);
         }
         if ($int1 = 1) {
             return(8, xbows_crossbow_bolts_blurite_unfeathered, "Blurite crossbow bolts<br> 1 bar makes 10", "Members now have the Smithing level required to smith <col=000080>blurite crossbow bolts</col> (after the Knight's Sword).");

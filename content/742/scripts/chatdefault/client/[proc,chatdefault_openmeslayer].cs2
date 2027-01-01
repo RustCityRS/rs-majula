@@ -3,7 +3,7 @@
 def_string $string0 = chat_gethistorymessage(0);
 def_int $int0 = 1;
 def_int $int1 = 0;
-def_string $string1 = "";
+def_string $string1 = ^string_empty;
 while ($int1 = 0 & $int0 < chat_gethistorylength) {
     $string1 = chat_gethistorymessage($int0);
     if (enum(int, boolean, enum_370, chat_gethistorytype($int0)) = false) {

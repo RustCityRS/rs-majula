@@ -1,7 +1,7 @@
 // 1814
 [proc,capitalise_initial](string $string0)(string)
-def_string $string1 = "";
-def_string $string2 = "";
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
 $string1 = substring($string0, 0, 1);
 if (string_length($string0) > 1) {
     $string2 = substring($string0, 1, string_length($string0));

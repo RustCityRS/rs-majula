@@ -47,7 +47,7 @@ $int3 = if_gety(interface_1237:com_17);
 if_setposition(interface_1237:com_18, if_getx(interface_1237:com_18), calc($int4 + if_gety(interface_1237:com_18)), ^setpos_abs_left, ^setpos_abs_top);
 if_setgraphic(interface_1237:com_20, graphic_9606);
 $int4 = ~clientscript_5735;
-def_string $string2 = "";
+def_string $string2 = ^string_empty;
 def_int $int5 = 1;
 if ($int4 > calc(if_gety(interface_1237:com_1) + if_getheight(interface_1237:com_1))) {
     if_sethide(interface_1237:com_18, false);

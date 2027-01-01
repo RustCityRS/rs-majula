@@ -72,7 +72,7 @@ if ($inv0 = %shop_sample) {
     cc_setop(4, "Sell 10");
     cc_setop(5, "Sell 50");
     cc_setop(6, "Sell 500");
-    cc_setop(7, "");
+    cc_setop(7, ^string_empty);
 } else {
     cc_setonop("clientscript_6105(%shop, $int1)");
     cc_setop(2, "Buy 1");
@@ -86,7 +86,7 @@ if ($inv0 = %shop_sample) {
     cc_setop(7, "Buy All");
 }
 if ($int3 = 0) {
-    if (compare($string0, "") ! 0) {
+    if (compare($string0, ^string_empty) ! 0) {
         $string0 = "<oc_name($obj18)><br>(Requirements not met)";
     } else {
         $string0 = oc_name($obj18);

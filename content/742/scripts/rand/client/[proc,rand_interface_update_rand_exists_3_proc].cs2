@@ -9,11 +9,11 @@ if (%rand_exists_3 = 1) {
     if_settext(rand_dungeon_rewards_v2:player_3_title_5, enum(int, string, enum_2857, %rand_award_3_5));
     if_settext(rand_dungeon_rewards_v2:player_3_title_6, enum(int, string, enum_2857, %rand_award_3_6));
 } else {
-    if_settext(rand_dungeon_rewards_v2:player_3_name, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_1, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_2, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_3, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_4, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_5, "");
-    if_settext(rand_dungeon_rewards_v2:player_3_title_6, "");
+    if_settext(rand_dungeon_rewards_v2:player_3_name, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_1, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_2, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_3, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_4, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_5, ^string_empty);
+    if_settext(rand_dungeon_rewards_v2:player_3_title_6, ^string_empty);
 }

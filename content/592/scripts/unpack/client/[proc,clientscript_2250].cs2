@@ -7,18 +7,18 @@ if (char_isprintable($char1) = false) {
 def_int $int2 = enum_getoutputcount(enum_1626);
 def_int $int3 = 0;
 def_int $int4 = 0;
-def_string $string0 = "";
-def_string $string1 = "";
-if (compare(%varclient_1229, "") ! 0) {
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+if (compare(%varclient_1229, ^string_empty) ! 0) {
     %varclient_1229 = lowercase(append_char(%varclient_1229, $char1));
 } else {
-    %varclient_1229 = lowercase(append_char("", $char1));
+    %varclient_1229 = lowercase(append_char(^string_empty, $char1));
 }
 def_int $int5 = string_length(%varclient_1229);
 def_int $int6 = -1;
 while ($int3 < $int2) {
     $string0 = enum(int, string, enum_1626, $int3);
-    if (string_length($string0) >= $int5 & compare($string0, "") ! 0) {
+    if (string_length($string0) >= $int5 & compare($string0, ^string_empty) ! 0) {
         $string0 = lowercase(substring($string0, 0, $int5));
         $string1 = lowercase(%varclient_1229);
         if (compare($string1, $string0) = 0) {

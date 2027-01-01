@@ -167,7 +167,7 @@ switch_int ($int0) {
     case 3 :
         switch_int ($int1) {
             case 0 :
-                return(-1, invis_rod, "To start Fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Strength.", "");
+                return(-1, invis_rod, "To start Fishing like a barbarian, talk to Otto Godblessed when you have at least level 48 Fishing and level 15 Strength.", ^string_empty);
             case 1 :
                 return(15, brut_fishing_rod, "Heavy rod<br> (with 48 Fishing and 15 Strength)", "You now have the Agility level required to fish with a <col=000080>heavy rod</col>. (You also need level 48 Fishing and level 15 Strength.)");
             case 2 :
@@ -324,7 +324,7 @@ switch_int ($int0) {
     case 8 :
         switch_int ($int1) {
             case 0 :
-                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Agility level increases, you will be able to attempt higher-level Agility tasks within Daemonheim. You will also be more likely to succeed when attempting Agility tasks within Daemonheim.", "");
+                return(-1, rand_mission_contract, "Dungeoneering skill tasks<br>As your Agility level increases, you will be able to attempt higher-level Agility tasks within Daemonheim. You will also be more likely to succeed when attempting Agility tasks within Daemonheim.", ^string_empty);
         }
     case 9 :
         if ($int1 = 0) {
