@@ -1,6 +1,6 @@
 // 806
-[proc,topstat_set_text_colour_run]()(int)
-def_int $colour0 = 0x555555;
+[proc,topstat_set_text_colour_run]()(colour)
+def_colour $colour0 = 0x555555;
 if (runenergy_visible > 75) {
     $colour0 = ^green;
 } else if (runenergy_visible > 50) {

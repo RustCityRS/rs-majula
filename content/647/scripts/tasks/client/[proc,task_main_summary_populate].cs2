@@ -78,7 +78,7 @@ if_sethide(task_main:requirements_9, true);
 if_sethide(task_main:requirements_10, true);
 def_int $int9 = 0;
 def_string $string6 = "";
-def_int $colour10 = ^black;
+def_colour $colour10 = ^black;
 $int9, $string6, $colour10 = ~task_requirements($int0);
 if_settext(task_main:summary_requirements, $string6);
 if_setcolour(task_main:summary_requirements, $colour10);

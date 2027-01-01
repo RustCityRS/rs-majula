@@ -87,7 +87,7 @@ return(null);
 
 // The colour setidkit keeps for the part (the engine's colour slots: hair and jaw, torso and
 // arms, legs, feet; hands take the skin's).
-[proc,appearance_colour](int $part)(int)
+[proc,appearance_colour](int $part)(colourindex)
 switch_int ($part) {
     case 0, 1 : return(%playerdesign3_haircol);
     case 2, 3 : return(%playerdesign3_torsocol);

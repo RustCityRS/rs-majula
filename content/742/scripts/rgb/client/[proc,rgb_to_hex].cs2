@@ -1,5 +1,5 @@
 // 693
-[proc,rgb_to_hex](int $int0, int $int1, int $int2)(int)
+[proc,rgb_to_hex](int $int0, int $int1, int $int2)(colour)
 if ($int0 > 255) {
     $int0 = 255;
 } else if ($int0 < 0) {

@@ -256,7 +256,7 @@
 // info: Prevent logout for a duration on the secondary pointer
 [command,.p_preventlogout](string $message, int $duration)
 // info: Set a component's colour
-[command,if_setcolour](component $component, int $colour)
+[command,if_setcolour](component $component, colour $colour)
 // info: Open a modal in the chat box
 [command,if_openchat](interface $interface)
 // info: Open a modal in the chat box for the secondary player
@@ -482,7 +482,7 @@
 // info: Check whether the player's output buffer is full
 [command,buffer_full]()(boolean)
 // info: Set the player's identity kit
-[command,setidkit](idkit $kit, int $color)
+[command,setidkit](idkit $kit, colourindex $color)
 // info: Set the active_player to the hero that's done the most damage to the current active_player
 [command,findhero]()(boolean)
 // info: Set the secondary active_player to the hero that's done the most damage to the current secondary active_player
@@ -492,9 +492,9 @@
 // info: Set the player's gender
 [command,setgender](int $gender)
 // info: Set the player's skin colour
-[command,setskincolour](int $skin_colour)
+[command,setskincolour](colourindex $skin_colour)
 // info: Set the player's identity kit color based on slot
-[command,setidkcolour](int $slot, int $colour)
+[command,setidkcolour](int $slot, colourindex $colour)
 // info: Requires protected access - allow or deny animations to be played
 [command,p_animprotect](int $toggle)
 // info: Requires protected access - allow or deny animations to be played on the secondary pointer

@@ -37,7 +37,7 @@ if (%loginscreen_camera_disabled = true) {
     return;
 }
 def_coord $coord6 = null;
-def_int $colour7 = ^black;
+def_colour $colour7 = ^black;
 $coord6, $colour7 = ~script1239(0);
 cam_moveto($coord6, 1000, 100, 100);
 cam_lookat($coord6, 0, 100, 100);

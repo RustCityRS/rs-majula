@@ -79,7 +79,7 @@
 // info: Play $sound to everyone within $range tiles of $coord, $loops times after $delay client cycles
 [command,sound_vorbis_area](coord $coord, int $range, vorbis $sound, int $loops, int $delay)
 // info: Show $text in RGB $colour, $height up, above $coord for $duration client cycles to everyone who can see it
-[command,text_coord](coord $coord, string $text, int $colour, int $height, int $duration)
+[command,text_coord](coord $coord, string $text, colour $colour, int $height, int $duration)
 // info: Returns true if it's unsafe to spawn a loc on this tile
 [command,map_locaddunsafe](coord $coord)(boolean)
 // info: Check whether a loc covers this tile
@@ -300,7 +300,7 @@
 // info: Prevent logout for a duration on the secondary pointer
 [command,.p_preventlogout](string $message, int $duration)
 // info: Set a component's colour
-[command,if_setcolour](component $component, int $colour)
+[command,if_setcolour](component $component, colour $colour)
 // info: Open a modal in the chat box
 [command,if_openchat](interface $interface)
 // info: Open a modal in the chat box for the secondary player
@@ -567,7 +567,7 @@
 // info: Check whether the player's output buffer is full
 [command,buffer_full]()(boolean)
 // info: Set the player's identity kit
-[command,setidkit](idkit $kit, int $color)
+[command,setidkit](idkit $kit, colourindex $color)
 // info: Change the active_player type of minimap displayed (0 normal, 1 no clicks, 2 blacked
 // out): 647's MINIMAP_TOGGLE (prot 40), as 2011's cutscenes black it out
 [command,minimap_toggle](int $type)
@@ -588,9 +588,9 @@
 // info: Set the player's gender
 [command,setgender](int $gender)
 // info: Set the player's skin
-[command,setskincolour](int $skin_colour)
+[command,setskincolour](colourindex $skin_colour)
 // info: Set identity kit color based on slot
-[command,setidkcolour](int $slot, int $colour)
+[command,setidkcolour](int $slot, colourindex $colour)
 // info: Apply the character design from stored varcs (1008-1019) to body/colours
 [command,applydesign]
 // info: Requires protected access - allow or deny animations to be played

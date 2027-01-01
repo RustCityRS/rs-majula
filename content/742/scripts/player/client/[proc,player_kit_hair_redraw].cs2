@@ -91,9 +91,9 @@ $int4 = 0;
 $int8 = 0;
 def_int $int12 = 0;
 def_graphic $graphic13 = null;
-def_int $int14 = 0;
+def_colourindex $colourindex14 = 0;
 while ($int4 < $int5) {
-    $int14 = enum(int, int, enum_2345, $int4);
+    $colourindex14 = enum(int, int, enum_2345, $int4);
     $string0 = enum(int, string, enum_2344, $int4);
     cc_create(player_kit_hair:colours, ^iftype_rectangle, if_getnextsubid(player_kit_hair:colours));
     cc_setsize(21, 21, ^setsize_abs, ^setsize_abs);
@@ -105,7 +105,7 @@ while ($int4 < $int5) {
     .cc_create(player_kit_hair:colours, ^iftype_graphic, if_getnextsubid(player_kit_hair:colours));
     .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);
     .cc_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
-    if ($int14 = %playerdesign3_haircol) {
+    if ($colourindex14 = %playerdesign3_haircol) {
         .cc_setgraphic(graphic_1043);
         $int9 = $int8;
     } else {
@@ -115,7 +115,7 @@ while ($int4 < $int5) {
         $graphic13 = graphic_1042;
         .cc_setonmouseover("cc_graphic_swapper(event_com, .cc_getid, $graphic13)");
         .cc_setop(1, $string0);
-        .cc_setonop("player_kit_hair_colourbutton(event_op, $int14)");
+        .cc_setonop("player_kit_hair_colourbutton(event_op, $colourindex14)");
     }
     $int4 = calc($int4 + 1);
     if ($int12 < calc($int10 - 1)) {

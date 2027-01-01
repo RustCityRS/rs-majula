@@ -5,9 +5,9 @@ if_setsize($component0, 0, scale(calc(500 - $int3), 500, 16384), ^setsize_minus,
 def_int $int4 = calc(164 + scale($int3, 500, 91));
 def_int $int5 = calc(164 - scale($int3, 500, 164));
 def_int $int6 = calc(41 - scale($int3, 500, 41));
-def_int $int7 = ~rgb_to_hex($int4, $int5, $int6);
-if_setcolour($component0, $int7);
-if_setcolour($component1, $int7);
+def_colour $colour7 = ~rgb_to_hex($int4, $int5, $int6);
+if_setcolour($component0, $colour7);
+if_setcolour($component1, $colour7);
 switch_int (scale(calc($int3 + 5), 500, 25)) {
     case 0 :
         if_setmodel($component2, model_16353);

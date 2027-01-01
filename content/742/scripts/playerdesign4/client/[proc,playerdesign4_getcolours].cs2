@@ -1,5 +1,5 @@
 // 360
-[proc,playerdesign4_getcolours](struct $struct0)(int, int, int)
+[proc,playerdesign4_getcolours](struct $struct0)(colourindex, colourindex, colourindex)
 switch_int (%character_creation_hair_style) {
     case default :
         return(struct_param($struct0, param_1187), struct_param($struct0, param_1188), struct_param($struct0, param_1189));

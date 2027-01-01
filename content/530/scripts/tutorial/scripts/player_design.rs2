@@ -286,7 +286,7 @@ if (~design_female = true) {
 
 // The colour swatches: slot 0 hair, 1 torso, 2 legs, 3 feet, 4 skin, and the colour each one's
 // clientscript passes to basecolour.
-[proc,design_colour](int $slot, int $colour)
+[proc,design_colour](int $slot, colourindex $colour)
 switch_int ($slot) {
     case 0 : %wc_update09_got_job = $colour;
     case 1 : %varplayerbit_4216 = $colour;

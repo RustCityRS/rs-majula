@@ -152,9 +152,9 @@ def_param $top_param;
 def_param $legs_param;
 def_param $feet_param;
 $top_param, $legs_param, $feet_param = ~cc_colour_params($offset);
-def_int $colour_top = struct_param($sub_struct, $top_param);
-def_int $colour_legs = struct_param($sub_struct, $legs_param);
-def_int $colour_feet = struct_param($sub_struct, $feet_param);
+def_colourindex $colour_top = struct_param($sub_struct, $top_param);
+def_colourindex $colour_legs = struct_param($sub_struct, $legs_param);
+def_colourindex $colour_feet = struct_param($sub_struct, $feet_param);
 
 %playerdesign3_torso = $torso
 %playerdesign3_arms = $arms
@@ -184,9 +184,9 @@ def_param $top_param;
 def_param $legs_param;
 def_param $feet_param;
 $top_param, $legs_param, $feet_param = ~cc_colour_params($offset);
-def_int $colour_top = struct_param($sub_struct, $top_param);
-def_int $colour_legs = struct_param($sub_struct, $legs_param);
-def_int $colour_feet = struct_param($sub_struct, $feet_param);
+def_colourindex $colour_top = struct_param($sub_struct, $top_param);
+def_colourindex $colour_legs = struct_param($sub_struct, $legs_param);
+def_colourindex $colour_feet = struct_param($sub_struct, $feet_param);
 
 %playerdesign3_torsocol = $colour_top
 %playerdesign3_legscol = $colour_legs
@@ -284,7 +284,7 @@ if (p_finduid(uid) = true) {
 if (p_finduid(uid) = true) {
     def_int $slot = last_slot;
     def_int $part = %character_part;
-    def_int $colour = -1;
+    def_colourindex $colour = -1;
 
     if ($part = 0) {
         $colour = enum(int, int, enum_748, $slot);
@@ -309,7 +309,7 @@ if (p_finduid(uid) = true) {
 [if_button1,playerdesign4:skincolours]
 if (p_finduid(uid) = true) {
     def_int $slot = last_slot;
-    def_int $colour = enum(int, int, enum_748, $slot);
+    def_colourindex $colour = enum(int, int, enum_748, $slot);
     if ($colour ! -1) {
         %playerdesign3_skincol = $colour
     }

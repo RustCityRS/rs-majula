@@ -2,7 +2,7 @@
 [clientscript,loginscreen_disable_camera](component $component0, component $component1, component $component2, component $component3, component $component4)
 if_sethide($component4, true);
 def_coord $coord5 = null;
-def_int $colour6 = ^black;
+def_colour $colour6 = ^black;
 if (%loginscreen_camera_disabled = true) {
     if_settrans($component1, 0);
     if_setcolour($component1, ^black);

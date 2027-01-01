@@ -101,7 +101,7 @@ if (%if1 = 0) {
     return;
 }
 if_close;
-def_int $color = calc(%if1 - 1);
+def_colourindex $color = calc(%if1 - 1);
 setidkcolour(^idk_colour_boots, $color);
 buildappearance(worn);
 inv_del(inv, coins, 500);

@@ -23,7 +23,7 @@ if (reboottimer > 0) {
 }
 def_int $int4 = 0;
 def_int $chattype5 = ^chattype_gamemessage;
-def_int $colour6 = enum(int, int, enum_3056, %option_pm);
+def_colour $colour6 = enum(int, int, enum_3056, %option_pm);
 def_boolean $boolean7 = enum(int, boolean, enum_3057, %option_pm);
 if (%option_pm > 0 & (getwindowmode < ^windowmode_resizable | %chat_view ! -1)) {
     while ($int4 < 100 & $int0 < 5) {

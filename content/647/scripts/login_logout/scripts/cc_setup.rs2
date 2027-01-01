@@ -20,7 +20,7 @@ if ($hair_struct ! -1) {
 
 def_int $colour_count = enum_getoutputcount(enum_2345);
 def_int $colour_index = random($colour_count);
-def_int $hair_colour = enum(int, int, enum_2345, $colour_index);
+def_colourindex $hair_colour = enum(int, int, enum_2345, $colour_index);
 if ($hair_colour ! -1) {
     setidkcolour(0, $hair_colour);
     %playerdesign3_haircol = $hair_colour;

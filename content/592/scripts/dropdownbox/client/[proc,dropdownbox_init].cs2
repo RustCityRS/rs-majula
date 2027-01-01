@@ -1,5 +1,5 @@
 // 1436
-[proc,dropdownbox_init](enum $enum0, int $int1, int $int2, component $component3, component $component4, component $component5, component $component6, graphic $graphic7, graphic $graphic8, graphic $graphic9, graphic $graphic10, int $colour11, int $colour12, int $colour13, graphic $graphic14, graphic $graphic15, graphic $graphic16, graphic $graphic17, graphic $graphic18, graphic $graphic19, graphic $graphic20)
+[proc,dropdownbox_init](enum $enum0, int $int1, int $int2, component $component3, component $component4, component $component5, component $component6, graphic $graphic7, graphic $graphic8, graphic $graphic9, graphic $graphic10, colour $colour11, colour $colour12, colour $colour13, graphic $graphic14, graphic $graphic15, graphic $graphic16, graphic $graphic17, graphic $graphic18, graphic $graphic19, graphic $graphic20)
 cc_deleteall($component3);
 cc_create($component3, ^iftype_graphic, 0);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);

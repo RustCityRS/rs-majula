@@ -1,5 +1,5 @@
 // 693
-[proc,rgb_to_hex](int $int0, int $int1, int $int2)(int)
+[proc,rgb_to_hex](int $int0, int $int1, int $int2)(colour)
 def_int $int3 = 0;
 def_int $int4 = 0;
 def_int $int5 = 0;
@@ -7,7 +7,7 @@ def_int $int6 = 0;
 def_int $int7 = 0;
 def_int $int8 = 0;
 def_int $int9 = 0;
-def_int $int10 = 0;
+def_colour $colour10 = ^black;
 if ($int0 > 255) {
     $int3 = 255;
 } else if ($int0 < 0) {
@@ -102,5 +102,5 @@ if (testbit($int5, 7) = ^true) {
     $int8 = setbit($int8, 7);
 }
 $int9 = calc($int6 | $int7);
-$int10 = calc($int9 | $int8);
-return($int10);
+$colour10 = calc($int9 | $int8);
+return($colour10);

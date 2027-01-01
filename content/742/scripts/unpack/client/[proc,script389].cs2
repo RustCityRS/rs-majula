@@ -7,7 +7,7 @@ def_int $int2 = calc(($int0 - 22) / $int1);
 def_int $int3 = calc(($int0 - $int1 * $int2) / 2 + 1);
 def_int $int4 = calc($int1 + 6);
 def_int $int5 = 0;
-def_int $int6 = -1;
+def_colourindex $colourindex6 = -1;
 def_int $int7 = -1;
 while ($int5 < $int1) {
     cc_create(playerdesign4:skincolours, ^iftype_rectangle, $int5);
@@ -16,11 +16,11 @@ while ($int5 < $int1) {
     cc_setfill(true);
     cc_setcolour(enum(int, int, enum_746, $int5));
     cc_setop(1, enum(int, string, enum_747, $int5));
-    $int6 = enum(int, int, enum_748, $int5);
-    if (%playerdesign3_skincol = $int6) {
+    $colourindex6 = enum(int, int, enum_748, $int5);
+    if (%playerdesign3_skincol = $colourindex6) {
         $int7 = $int5;
     } else {
-        cc_setonop("playerdesign4_colourbutton(event_op, $int6, 4)");
+        cc_setonop("playerdesign4_colourbutton(event_op, $colourindex6, 4)");
         cc_setonmouseover("playerdesign4_colourhighlight(event_com, event_com, event_comsubid, 0xbfa549, 0xbfa549, 1, $int4)");
         cc_setonmouseleave("script377(event_com, $int4)");
     }

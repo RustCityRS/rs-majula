@@ -279,7 +279,7 @@
 // info: Prevent logout for a duration on the secondary pointer
 [command,.p_preventlogout](string $message, int $duration)
 // info: Set a component's colour
-[command,if_setcolour](component $component, int $colour)
+[command,if_setcolour](component $component, colour $colour)
 // info: Open a modal in the chat box
 [command,if_openchat](interface $interface)
 // info: Open a modal in the chat box for the secondary player
@@ -544,7 +544,7 @@
 // info: Check whether the player's output buffer is full
 [command,buffer_full]()(boolean)
 // info: Set the player's identity kit
-[command,setidkit](idkit $kit, int $color)
+[command,setidkit](idkit $kit, colourindex $color)
 // info: Change the active_player type of minimap displayed (0 normal, 1 no clicks, 2 blacked
 // out): 647's MINIMAP_TOGGLE (prot 40), as 2011's cutscenes black it out
 [command,minimap_toggle](int $type)
@@ -565,9 +565,9 @@
 // info: Set the player's gender
 [command,setgender](int $gender)
 // info: Set the player's skin
-[command,setskincolour](int $skin_colour)
+[command,setskincolour](colourindex $skin_colour)
 // info: Set identity kit color based on slot
-[command,setidkcolour](int $slot, int $colour)
+[command,setidkcolour](int $slot, colourindex $colour)
 // info: Apply the character design from stored varcs (1008-1019) to body/colours
 [command,applydesign]
 // info: Requires protected access - allow or deny animations to be played

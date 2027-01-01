@@ -1,20 +1,20 @@
 // 718
-[proc,script718](int $int0)(int)
+[proc,script718](int $int0)(colour)
 switch_int ($int0) {
     case default :
-        return(16777215);
+        return(^white);
     case 1 :
-        return(16711680);
+        return(^red);
     case 2 :
-        return(16744448);
+        return(0xff8000);
     case 3 :
-        return(16776960);
+        return(^yellow);
     case 4 :
-        return(65280);
+        return(^green);
     case 5 :
-        return(255);
+        return(^blue);
     case 6 :
-        return(4194559);
+        return(0x4000ff);
     case 7 :
-        return(8388863);
+        return(0x8000ff);
 }

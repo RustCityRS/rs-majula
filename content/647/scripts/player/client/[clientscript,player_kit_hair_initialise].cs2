@@ -3,10 +3,10 @@
 cc_deleteall(player_kit_hair:universe);
 ~script1088(player_kit_hair:universe, 22);
 cc_deleteall(player_kit_hair:menu_graphics);
-~verticalgradient(player_kit_hair:menu_graphics, 4734771, 3156258, 0, 0);
+~verticalgradient(player_kit_hair:menu_graphics, 0x483f33, 0x302922, 0, 0);
 ~script2647(player_kit_hair:menu_graphics);
 cc_deleteall(player_kit_hair:player_container);
-~verticalgradient(player_kit_hair:player_container, 4734771, 3156258, 0, 0);
+~verticalgradient(player_kit_hair:player_container, 0x483f33, 0x302922, 0, 0);
 ~player_kit_player_create(player_kit_hair:player_container, 380, 100);
 ~script2647(player_kit_hair:player_container);
 def_string $string0 = "Choose a hairstyle";
@@ -32,7 +32,7 @@ if (gender = 1) {
     if_setonvartransmit(player_kit_hair:universe, "player_kit_hair_vartransmit{gimp_temp_var}");
 }
 cc_deleteall(player_kit_hair:chathead_container);
-~verticalgradient(player_kit_hair:chathead_container, 4734771, 3156258, 0, 0);
+~verticalgradient(player_kit_hair:chathead_container, 0x483f33, 0x302922, 0, 0);
 cc_create(player_kit_hair:chathead_container, ^iftype_model, if_getnextsubid(player_kit_hair:chathead_container));
 cc_setsize(0, 0, ^setsize_minus, ^setsize_minus);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);

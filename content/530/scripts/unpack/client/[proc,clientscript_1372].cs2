@@ -1,8 +1,8 @@
 // 1372
 [proc,clientscript_1372]
 worldmap_setzoom(%worldmap_zoom);
-def_int $colour0 = 0xff981f;
-def_int $colour1 = ^white;
+def_colour $colour0 = 0xff981f;
+def_colour $colour1 = ^white;
 switch_int (%worldmap_zoom) {
     case 200 :
         if_setcolour(worldmap:com_42, $colour0);

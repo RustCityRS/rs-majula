@@ -6,7 +6,7 @@ if (clientclock < %loginscreen_camera_delaytime) {
 def_int $int3 = calc(%varclient_176 / 10);
 def_int $int4 = calc(%varclient_176 % 10);
 def_coord $coord5 = null;
-def_int $colour6 = ^black;
+def_colour $colour6 = ^black;
 if ($int4 = 0) {
     if_sethide($component2, false);
     if_setontimer($component2, null);

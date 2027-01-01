@@ -1,9 +1,9 @@
 // 5018
-[proc,clientscript_5018](component $component0, component $component1, int $int2, int $int3, int $int4)
+[proc,clientscript_5018](component $component0, component $component1, hsl $hsl2, hsl $hsl3, int $int4)
 if ($int4 >= 5) {
-    if_setcolour($component0, op879($int2));
-    if_setcolour($component1, op879($int3));
+    if_setcolour($component0, op879($hsl2));
+    if_setcolour($component1, op879($hsl3));
 } else {
-    if_setcolour($component0, op879(42550));
-    if_setcolour($component1, op879(39382));
+    if_setcolour($component0, op879(0xa636));
+    if_setcolour($component1, op879(0x99d6));
 }

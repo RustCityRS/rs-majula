@@ -1,5 +1,5 @@
 // 1169
-[proc,clientscript_1169](component $component0, component $component1, component $component2, component $component3, graphic $graphic4, graphic $graphic5, graphic $graphic6, graphic $graphic7, int $colour8, int $colour9, graphic $graphic10, graphic $graphic11, graphic $graphic12, graphic $graphic13, graphic $graphic14, graphic $graphic15, graphic $graphic16)
+[proc,clientscript_1169](component $component0, component $component1, component $component2, component $component3, graphic $graphic4, graphic $graphic5, graphic $graphic6, graphic $graphic7, colour $colour8, colour $colour9, graphic $graphic10, graphic $graphic11, graphic $graphic12, graphic $graphic13, graphic $graphic14, graphic $graphic15, graphic $graphic16)
 cc_deleteall($component0);
 cc_create($component0, ^iftype_graphic, if_getnextsubid($component0));
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);

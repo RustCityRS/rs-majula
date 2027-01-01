@@ -1,13 +1,13 @@
 // 5114
-[proc,clientscript_5114](component $component0, component $component1, component $component2, int $int3, int $int4, component $component5, boolean $boolean6)
+[proc,clientscript_5114](component $component0, component $component1, component $component2, component $component3, component $component4, component $component5, boolean $boolean6)
 if_sethide(interface_1116:com_85, true);
 if_settext(interface_1116:com_600, if_gettext($component0));
 if_setgraphic(interface_1116:com_602, if_getgraphic($component1));
 if_setgraphic(interface_1116:com_615, if_getgraphic($component2));
 if_setcolour(interface_1116:com_602, op790($component1));
 if_setcolour(interface_1116:com_615, op790($component2));
-if_setcolour(interface_1116:com_611, op790($int3));
-if_setcolour(interface_1116:com_612, op790($int4));
+if_setcolour(interface_1116:com_611, op790($component3));
+if_setcolour(interface_1116:com_612, op790($component4));
 def_string $string0 = "";
 switch_graphic (if_getgraphic($component5)) {
     case "clans_portaicons_small,0" :

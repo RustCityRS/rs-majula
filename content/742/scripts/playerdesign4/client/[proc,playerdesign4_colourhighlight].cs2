@@ -1,5 +1,5 @@
 // 376
-[proc,playerdesign4_colourhighlight](component $component0, component $component1, int $int2, int $colour3, int $colour4, int $int5, int $int6)
+[proc,playerdesign4_colourhighlight](component $component0, component $component1, int $int2, colour $colour3, colour $colour4, int $int5, int $int6)
 if ($component1 = null) {
     cc_create($component0, ^iftype_rectangle, $int6);
     cc_sethide(true);

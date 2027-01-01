@@ -10,7 +10,7 @@ def_enum $enum6 = null;
 def_enum $enum7 = null;
 def_enum $enum8 = null;
 def_int $int9 = -1;
-def_int $int10 = -1;
+def_colourindex $colourindex10 = -1;
 def_string $string0 = "";
 switch_int (%playerdesign3_slotvarc) {
     case 0 :
@@ -19,7 +19,7 @@ switch_int (%playerdesign3_slotvarc) {
         $enum7 = enum_746;
         $enum8 = enum_747;
         $int9 = 4;
-        $int10 = %playerdesign3_skincol;
+        $colourindex10 = %playerdesign3_skincol;
         $string0 = "Select skin colour:";
         if_sethide(playerdesign4:colour_set, true);
     case 1 :
@@ -38,7 +38,7 @@ switch_int (%playerdesign3_slotvarc) {
         $enum7 = enum_2343;
         $enum8 = enum_2344;
         $int9 = 0;
-        $int10 = %playerdesign3_haircol;
+        $colourindex10 = %playerdesign3_haircol;
         $string0 = "Select hairstyle:";
         if_sethide(playerdesign4:colour_set, true);
     case 2 :
@@ -53,7 +53,7 @@ switch_int (%playerdesign3_slotvarc) {
             $enum7 = enum_2343;
             $enum8 = enum_2344;
             $int9 = 0;
-            $int10 = %playerdesign3_haircol;
+            $colourindex10 = %playerdesign3_haircol;
         }
         $string0 = "Select facial hair:";
         if_sethide(playerdesign4:colour_set, true);
@@ -75,7 +75,7 @@ switch_int (%playerdesign3_slotvarc) {
         $enum7 = enum_2347;
         $enum8 = enum_2348;
         $int9 = 1;
-        $int10 = %playerdesign3_torsocol;
+        $colourindex10 = %playerdesign3_torsocol;
         $string0 = "Select torso:";
         if_sethide(playerdesign4:colour_set, false);
     case 6 :
@@ -96,7 +96,7 @@ switch_int (%playerdesign3_slotvarc) {
         $enum7 = enum_2347;
         $enum8 = enum_2348;
         $int9 = 2;
-        $int10 = %playerdesign3_legscol;
+        $colourindex10 = %playerdesign3_legscol;
         $string0 = "Select legs:";
         if_sethide(playerdesign4:colour_set, false);
     case 7 :
@@ -117,7 +117,7 @@ switch_int (%playerdesign3_slotvarc) {
         $enum7 = enum_753;
         $enum8 = enum_3296;
         $int9 = 3;
-        $int10 = %playerdesign3_feetcol;
+        $colourindex10 = %playerdesign3_feetcol;
         $string0 = "Select footwear:";
         if_sethide(playerdesign4:colour_set, false);
 }
@@ -239,7 +239,7 @@ if ($int13 > if_getheight(playerdesign4:menu)) {
 }
 ~playerdesign4_message(playerdesign4:menu_text, $string0, 0);
 cc_deleteall(playerdesign4:colours);
-def_int $int20 = -1;
+def_colourindex $colourindex20 = -1;
 $int17 = -1;
 $int11 = 0;
 $int18 = 0;
@@ -255,13 +255,13 @@ if ($enum6 ! null & $enum7 ! null & $int9 ! -1) {
         cc_setcolour(enum(int, int, $enum7, $int11));
         $string1 = enum(int, string, $enum8, $int11);
         cc_setop(1, $string1);
-        $int20 = enum(int, int, $enum6, $int11);
-        if ($int10 = $int20) {
+        $colourindex20 = enum(int, int, $enum6, $int11);
+        if ($colourindex10 = $colourindex20) {
             $int17 = $int11;
             $int18 = cc_gety;
             cc_setonmouseleave("playerdesign4_tooltip_clear");
         } else {
-            cc_setonop("playerdesign4_colourbutton(event_op, $int20, $int9)");
+            cc_setonop("playerdesign4_colourbutton(event_op, $colourindex20, $int9)");
             cc_setonmouseover("playerdesign4_colourhighlight(event_com, event_com, event_comsubid, 0xbfa549, 0xbfa549, 1, $int21)");
             cc_setonmouseleave("script377(event_com, $int21)");
         }

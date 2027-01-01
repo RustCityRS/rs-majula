@@ -73,10 +73,10 @@ $int2 = 0;
 $int5 = 0;
 def_int $int8 = 0;
 def_graphic $graphic9 = null;
-def_int $int10 = 0;
+def_colourindex $colourindex10 = 0;
 while ($int2 < $int3) {
     $string0 = enum(int, string, enum_3296, $int2);
-    $int10 = enum(int, int, enum_3297, $int2);
+    $colourindex10 = enum(int, int, enum_3297, $int2);
     cc_create(player_kit_feet:colours, ^iftype_rectangle, if_getnextsubid(player_kit_feet:colours));
     cc_setsize(21, 21, ^setsize_abs, ^setsize_abs);
     cc_setfill(true);
@@ -87,7 +87,7 @@ while ($int2 < $int3) {
     .cc_create(player_kit_feet:colours, ^iftype_graphic, if_getnextsubid(player_kit_feet:colours));
     .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);
     .cc_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
-    if ($int10 = %playerdesign3_feetcol) {
+    if ($colourindex10 = %playerdesign3_feetcol) {
         .cc_setgraphic(graphic_1043);
         $int6 = $int5;
     } else {
@@ -97,7 +97,7 @@ while ($int2 < $int3) {
         $graphic9 = graphic_1042;
         .cc_setonmouseover("cc_graphic_swapper(event_com, .cc_getid, $graphic9)");
         .cc_setop(1, $string0);
-        .cc_setonop("player_kit_feet_colourbutton(event_op, $int10)");
+        .cc_setonop("player_kit_feet_colourbutton(event_op, $colourindex10)");
     }
     $int2 = calc($int2 + 1);
     if ($int8 < calc($int7 - 1)) {

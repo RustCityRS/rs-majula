@@ -32,7 +32,7 @@ if_sethide(task_main:com_115, true);
 if_sethide(task_main:com_116, true);
 def_int $int3 = 0;
 def_string $string2 = "";
-def_int $colour4 = ^black;
+def_colour $colour4 = ^black;
 $int3, $string2, $colour4 = ~task_requirements($int0);
 if_settext(task_main:com_104, $string2);
 if_setcolour(task_main:com_104, $colour4);

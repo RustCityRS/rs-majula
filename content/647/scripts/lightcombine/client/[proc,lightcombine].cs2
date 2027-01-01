@@ -1,13 +1,13 @@
 // 694
-[proc,lightcombine](int $int0, int $int1)(int)
+[proc,lightcombine](colour $colour0, colour $colour1)(colour)
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 0;
 def_int $int7 = 0;
-$int2, $int3, $int4 = ~hex_to_rgb($int0);
-$int5, $int6, $int7 = ~hex_to_rgb($int1);
+$int2, $int3, $int4 = ~hex_to_rgb($colour0);
+$int5, $int6, $int7 = ~hex_to_rgb($colour1);
 $int2 = calc($int2 + $int5);
 $int3 = calc($int3 + $int6);
 $int4 = calc($int4 + $int7);

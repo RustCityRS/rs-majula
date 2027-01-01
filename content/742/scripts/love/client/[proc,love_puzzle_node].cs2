@@ -1,5 +1,5 @@
 // 3478
-[proc,love_puzzle_node](component $component0, int $int1, int $int2, int $colour3)
+[proc,love_puzzle_node](component $component0, int $int1, int $int2, colour $colour3)
 cc_create($component0, ^iftype_rectangle, if_getnextsubid($component0));
 cc_setsize(6, 6, ^setsize_abs, ^setsize_abs);
 cc_setcolour($colour3);

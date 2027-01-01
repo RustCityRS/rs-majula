@@ -1,5 +1,5 @@
 // 4138
-[proc,fadeout](int $colour0, int $int1, component $component2)
+[proc,fadeout](colour $colour0, int $int1, component $component2)
 cc_create($component2, ^iftype_rectangle, 0);
 cc_settrans(255);
 cc_setfill(true);

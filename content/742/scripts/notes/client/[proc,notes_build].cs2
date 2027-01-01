@@ -1,5 +1,5 @@
 // 2445
-[proc,notes_build](string $string0, int $int0, int $int1, int $colour2)(int)
+[proc,notes_build](string $string0, int $int0, int $int1, colour $colour2)(int)
 def_int $int3 = if_getwidth(notes:main);
 $string0 = escape(~script2446($string0));
 cc_create(notes:main, ^iftype_text, $int1);

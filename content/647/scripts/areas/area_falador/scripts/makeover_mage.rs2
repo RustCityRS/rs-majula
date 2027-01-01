@@ -84,7 +84,7 @@ return(calc(inv_total(inv, rd_makeover_ticket) > 0 | inv_total(inv, coins) >= 30
 
 [if_button,makeover_mage:confirm]
 def_int $gender = %player_kit_mom_gender;
-def_int $skin = %varplayerbit_6099;
+def_colourindex $skin = %varplayerbit_6099;
 // Nothing changed: no fee, and the interface stays open (no 2011 source for a message).
 if ($gender = gender & $skin = %playerdesign3_skincol) {
     return;
@@ -151,10 +151,10 @@ def_idkit $arms = %playerdesign3_arms;
 def_idkit $hands = %playerdesign3_hands;
 def_idkit $legs = %playerdesign3_legs;
 def_idkit $feet = %playerdesign3_feet;
-def_int $haircol = %playerdesign3_haircol;
-def_int $torsocol = %playerdesign3_torsocol;
-def_int $legscol = %playerdesign3_legscol;
-def_int $feetcol = %playerdesign3_feetcol;
+def_colourindex $haircol = %playerdesign3_haircol;
+def_colourindex $torsocol = %playerdesign3_torsocol;
+def_colourindex $legscol = %playerdesign3_legscol;
+def_colourindex $feetcol = %playerdesign3_feetcol;
 setgender($gender);
 if ($gender = 1) {
     setidkit(~makeover_mage_hair_swap(enum_2338, enum_2341, enum_3304, enum_3302, $head), $haircol);

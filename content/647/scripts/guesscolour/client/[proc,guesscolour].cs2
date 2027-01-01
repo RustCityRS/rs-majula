@@ -1,12 +1,12 @@
 // 4126
-[proc,guesscolour](int $int0)(string)
+[proc,guesscolour](colour $colour0)(string)
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_int $int4 = 1;
 def_string $string0 = "";
 def_string $string1 = "";
-$int1, $int2, $int3 = ~hex_to_rgb($int0);
+$int1, $int2, $int3 = ~hex_to_rgb($colour0);
 $int1, $int2, $int3 = ~rgb_to_hsl($int1, $int2, $int3);
 if ($int3 = 0) {
     return("Black");
@@ -21,8 +21,8 @@ if ($int3 = 0) {
 } else {
     $int4 = 0;
 }
-switch_int ($int0) {
-    case 16711680, 16744448, 16776960, 65280, 65535, 255, 4194559, 8388863, 16711935 :
+switch_colour ($colour0) {
+    case ^red, 0xff8000, ^yellow, ^green, ^cyan, ^blue, 0x4000ff, 0x8000ff, ^magenta :
         $string0 = "Pure ";
         $int4 = 1;
 }

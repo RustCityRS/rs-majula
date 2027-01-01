@@ -8,7 +8,7 @@ def_enum $enum4 = null;
 def_enum $enum5 = null;
 def_enum $enum6 = null;
 def_int $int7 = -1;
-def_int $int8 = -1;
+def_colourindex $colourindex8 = -1;
 switch_int (%player_kit_body_layer) {
     case default :
         %player_kit_body_layer = 0;
@@ -28,7 +28,7 @@ switch_int (%player_kit_body_layer) {
         $enum5 = enum_2347;
         $enum6 = enum_2348;
         $int7 = 1;
-        $int8 = %playerdesign3_torsocol;
+        $colourindex8 = %playerdesign3_torsocol;
     case 1 :
         if_setgraphic(player_kit_tailor:torso_tab, "player_kit_fancy_off,0");
         if_setgraphic(player_kit_tailor:arms_tab, "player_kit_fancy,1");
@@ -46,7 +46,7 @@ switch_int (%player_kit_body_layer) {
         $enum5 = enum_2347;
         $enum6 = enum_2348;
         $int7 = 1;
-        $int8 = %playerdesign3_torsocol;
+        $colourindex8 = %playerdesign3_torsocol;
     case 2 :
         if_setgraphic(player_kit_tailor:torso_tab, "player_kit_fancy_off,0");
         if_setgraphic(player_kit_tailor:arms_tab, "player_kit_fancy_off,1");
@@ -76,7 +76,7 @@ switch_int (%player_kit_body_layer) {
         $enum5 = enum_2347;
         $enum6 = enum_2348;
         $int7 = 2;
-        $int8 = %playerdesign3_legscol;
+        $colourindex8 = %playerdesign3_legscol;
 }
 cc_deleteall(player_kit_tailor:menu);
 def_int $int9 = 0;
@@ -151,9 +151,9 @@ $int9 = 0;
 $int12 = 0;
 def_int $int16 = 0;
 def_graphic $graphic17 = null;
-def_int $int18 = 0;
+def_colourindex $colourindex18 = 0;
 while ($int9 < $int10) {
-    $int18 = enum(int, int, $enum4, $int9);
+    $colourindex18 = enum(int, int, $enum4, $int9);
     $string0 = enum(int, string, $enum6, $int9);
     cc_create(player_kit_tailor:colours, ^iftype_rectangle, if_getnextsubid(player_kit_tailor:colours));
     cc_setsize(21, 21, ^setsize_abs, ^setsize_abs);
@@ -165,7 +165,7 @@ while ($int9 < $int10) {
     .cc_create(player_kit_tailor:colours, ^iftype_graphic, if_getnextsubid(player_kit_tailor:colours));
     .cc_setsize(cc_getwidth, cc_getheight, ^setsize_abs, ^setsize_abs);
     .cc_setposition(cc_getx, cc_gety, ^setpos_abs_left, ^setpos_abs_top);
-    if ($int18 = $int8) {
+    if ($colourindex18 = $colourindex8) {
         .cc_setgraphic(graphic_1043);
         $int13 = $int12;
     } else {
@@ -175,7 +175,7 @@ while ($int9 < $int10) {
         $graphic17 = graphic_1042;
         .cc_setonmouseover("cc_graphic_swapper(event_com, .cc_getid, $graphic17)");
         .cc_setop(1, $string0);
-        .cc_setonop("player_kit_body_colourbutton(event_op, $int18, $int7)");
+        .cc_setonop("player_kit_body_colourbutton(event_op, $colourindex18, $int7)");
     }
     $int9 = calc($int9 + 1);
     if ($int16 < calc($int14 - 1)) {

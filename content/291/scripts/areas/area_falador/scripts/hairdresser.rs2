@@ -77,7 +77,7 @@ if (%if1 = 0 | %if2 = 0) {
 }
 
 if_close;
-def_int $color = calc(%if2 - 1);
+def_colourindex $color = calc(%if2 - 1);
 
 if (%if1 = 1) {
     setidkit(woman_head_bald, $color);
@@ -138,7 +138,7 @@ if (%if1 = 0 | %if2 = 0) {
 }
 
 if_close;
-def_int $color = calc(%if2 - 1);
+def_colourindex $color = calc(%if2 - 1);
 
 if (%if1 = 1) {
     setidkit(man_head_bald, $color);
@@ -197,7 +197,7 @@ if (%if1 = 0 | %if2 = 0) {
 }
 
 if_close;
-def_int $color = calc(%if2 - 1);
+def_colourindex $color = calc(%if2 - 1);
 
 if (%if1 = 1) {
     setidkit(man_jaw_long, $color);
