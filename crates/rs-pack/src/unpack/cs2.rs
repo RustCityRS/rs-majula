@@ -100,6 +100,92 @@ fn template_script_paths(
     Ok(paths)
 }
 
+fn inferred_var_type(registry: &SymbolRegistry, kind: &str, name: &str) -> Option<&'static str> {
+    let SymbolKind::GameVar {
+        var_type, category, ..
+    } = &registry.lookup_game_var(name)?.kind
+    else {
+        return None;
+    };
+    if category != kind || (kind == "varc" && cfg!(since_592)) {
+        return None;
+    }
+    // Only persist types with a real script type byte in this revision.
+    let ty = ScriptVarType::try_from(u8::try_from(var_type.to_char()).ok()?).ok()?;
+    match ty {
+        ScriptVarType::Int | ScriptVarType::String => None,
+        ScriptVarType::NamedObj => Some("namedobj"),
+        ScriptVarType::NpcStat => Some("npc_stat"),
+        _ => Some(ty.type_name()),
+    }
+}
+
+fn with_inferred_types(
+    text: &str,
+    kind: &str,
+    registry: &SymbolRegistry,
+    packed: &HashSet<&str>,
+) -> String {
+    let mut output = String::with_capacity(text.len());
+    let mut lines = text.split_inclusive('\n');
+    while let Some(line) = lines.next() {
+        output.push_str(line);
+        let Some(name) = line
+            .trim()
+            .strip_prefix('[')
+            .and_then(|s| s.strip_suffix(']'))
+        else {
+            continue;
+        };
+        if kind == "varp" && packed.contains(name) {
+            continue;
+        }
+        let Some(ty) = inferred_var_type(registry, kind, name) else {
+            continue;
+        };
+        let declared = lines
+            .clone()
+            .take_while(|line| !line.trim_start().starts_with('['))
+            .any(|line| {
+                line.split_once('=')
+                    .is_some_and(|(key, _)| key.trim() == "type")
+            });
+        if !declared {
+            let newline = if line.ends_with("\r\n") { "\r\n" } else { "\n" };
+            if !line.ends_with('\n') {
+                output.push_str(newline);
+            }
+            output.push_str(&format!("type={ty}{newline}"));
+        }
+    }
+    output
+}
+
+fn inferred_var_tables(dir: &Path, registry: &SymbolRegistry) -> Result<Vec<(PathBuf, String)>> {
+    let bits = fs::read_to_string(dir.join("all.varpbit"))?;
+    let packed = bits
+        .lines()
+        .filter_map(|line| {
+            let (key, value) = line.split_once('=')?;
+            (key.trim() == "basevar").then_some(value.trim())
+        })
+        .collect();
+    let mut tables = Vec::new();
+    for kind in ["varp", "varc"] {
+        // Since 592 the client cache itself specifies varc types.
+        if kind == "varc" && cfg!(since_592) {
+            continue;
+        }
+        let path = dir.join(format!("all.{kind}"));
+        let text = fs::read_to_string(&path)?;
+        let typed = with_inferred_types(&text, kind, registry, &packed);
+        if typed != text {
+            tables.push((path, typed));
+        }
+    }
+    Ok(tables)
+}
+
 pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) -> Result<u32> {
     super::prepare_pack(pack_dir)?;
     let mut store = Js5LocalCache::open(cache_dir)?;
@@ -186,7 +272,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
         .collect();
     let signatures = infer_signatures(&scripts, &hooks, &names, &params, &commands, &mut registry)?;
     let mut sources = Vec::new();
-    let mut texts = Vec::new();
+    let mut texts = inferred_var_tables(&scripts_dir.join("_unpack"), &registry)?;
     let mut paths = HashMap::new();
     for info in &groups {
         let text = decompile(
@@ -254,12 +340,16 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
         .collect();
     for ((category, id), name) in variables {
         if !existing.contains(name) {
-            let props = if category == "varcstr" {
-                "type=string\n"
+            let ty = if category == "varcstr" {
+                Some("string")
             } else {
-                ""
+                inferred_var_type(&registry, category, name)
             };
-            text.push_str(&format!("// {id}\n[{name}]\n{props}\n"));
+            text.push_str(&format!("// {id}\n[{name}]\n"));
+            if let Some(ty) = ty {
+                text.push_str(&format!("type={ty}\n"));
+            }
+            text.push('\n');
         }
     }
     if !text.is_empty() {
@@ -354,6 +444,47 @@ pub fn scan_cs2_varp_refs(store: &mut Js5LocalCache) -> Result<(HashSet<u32>, Ha
 mod tests {
     use super::*;
     use std::{env, process};
+
+    #[test]
+    fn inferred_types_fill_only_missing_unpacked_declarations() {
+        let mut registry = SymbolRegistry::new();
+        for (id, (name, ty)) in [
+            ("selected", Type::Obj),
+            ("explicit", Type::Obj),
+            ("bits", Type::Npc),
+            ("counter", Type::Int),
+            ("tint", Type::Colour),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            registry.register_game_var(name.into(), ty, id as i32, "varp".into());
+        }
+        let text = "// 0\n[selected]\ntransmit=yes\n\n[explicit]\nscope=perm\ntype=int\n\n[bits]\n\n[counter]\n\n[tint]\n";
+        let packed = HashSet::from(["bits"]);
+        let result = with_inferred_types(text, "varp", &registry, &packed);
+        assert_eq!(result, text.replace("[selected]", "[selected]\ntype=obj"));
+        assert_eq!(
+            with_inferred_types(&result, "varp", &registry, &packed),
+            result
+        );
+    }
+
+    #[test]
+    fn only_server_side_varc_types_can_be_inferred() {
+        let mut registry = SymbolRegistry::new();
+        registry.register_game_var("item".into(), Type::Obj, 0, "varc".into());
+        let text = "[item]\n\n";
+        let expected = if cfg!(before_592) {
+            "[item]\ntype=obj\n\n"
+        } else {
+            text
+        };
+        assert_eq!(
+            with_inferred_types(text, "varc", &registry, &HashSet::new()),
+            expected
+        );
+    }
 
     #[test]
     fn unpack_preserves_existing_feature_paths_and_uses_matching_server_folders() {
