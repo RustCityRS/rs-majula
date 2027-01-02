@@ -18,8 +18,8 @@ modelorigin=-27,145
 modelangle=97,0,0
 modelzoom=360
 modelunknown=65249,693,0
-onload=clientscript_2044
-onvartransmit=clientscript_2044{targethit, targetcount}
+onload=ranging_showshot
+onvartransmit=ranging_showshot{targethit, targetcount}
 
 // 325:2
 [dart_bull]
@@ -213,7 +213,7 @@ text=%1
 textalignh=centre
 textshadow=yes
 colour=0x00ff99
-onvartransmit=clientscript_2043(event_com){targetscore}
+onvartransmit=ranging_targetscore(event_com){targetscore}
 
 // 325:16
 [com_16]

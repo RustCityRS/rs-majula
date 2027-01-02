@@ -8,7 +8,7 @@ if (invother_getobj(tradeoffer, 13) ! null | invother_getobj(tradeoffer, 14) ! n
     $int3 = 2;
 }
 while ($int0 < 28) {
-    $int1 = ~clientscript_148($int0);
+    $int1 = ~trade_get_slot_changed_time($int0);
     if ($int1 ! 0) {
         if_sethide(tradeconfirm:trade_removed_warning_right, false);
     }

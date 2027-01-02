@@ -21,13 +21,13 @@ if ($obj1 ! null) {
     if (%varplayerbit_3288 = 21) {
         cc_setop(1, "Check protection price");
         cc_setonop("clientscript_1865(event_op, $obj1)");
-        cc_setonmouseover("clientscript_1862(event_com, event_comsubid)");
-        cc_setonmouseleave("clientscript_1863(event_com, event_comsubid)");
+        cc_setonmouseover("skill_advance_guide_mouseover(event_com, event_comsubid)");
+        cc_setonmouseleave("skill_advance_guide_mouseleave(event_com, event_comsubid)");
     } else if (%varplayerbit_3288 = 22 & %varplayerbit_3289 ! 13 & %varplayerbit_3289 ! 14) {
         cc_setop(1, "Check materials");
         cc_setonop("construction_materials(event_op, $obj1, %varplayerbit_3289, $int2)");
-        cc_setonmouseover("clientscript_1862(event_com, event_comsubid)");
-        cc_setonmouseleave("clientscript_1863(event_com, event_comsubid)");
+        cc_setonmouseover("skill_advance_guide_mouseover(event_com, event_comsubid)");
+        cc_setonmouseleave("skill_advance_guide_mouseleave(event_com, event_comsubid)");
     }
 } else {
     cc_setobject(invis_rod, -1);

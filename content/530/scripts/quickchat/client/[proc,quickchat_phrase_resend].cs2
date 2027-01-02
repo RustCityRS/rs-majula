@@ -21,4 +21,4 @@ if (if_gethide(chatdefault:quickchat) = true) {
     if_sethide(chatdefault:quickchat_title, true);
     if_setscrollpos(chatdefault:quickchat_menu, 0, 0);
 }
-~clientscript_1071(chatdefault:quickchat_path, %quickchat_last_phrase, -1);
+~quickchat_phrase(chatdefault:quickchat_path, %quickchat_last_phrase, -1);

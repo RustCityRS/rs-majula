@@ -1,8 +1,8 @@
 // 1800
 [clientscript,clanwars_setup_acceptlayer](component $component0)
-~clientscript_915($component0);
+~v2_stone_button_out_filled($component0);
 if (%clanwars_challengeuid ! -1) {
-    ~clientscript_1801;
+    ~clanwars_setup_showacceptbutton;
 } else {
-    ~clientscript_1802;
+    ~clanwars_setup_hideacceptbutton;
 }

@@ -1,6 +1,6 @@
 // 651
 [proc,clientscript_651](int $int0)
-def_component $component1 = ~clientscript_623($int0);
+def_component $component1 = ~sm_getofferbox($int0);
 cc_deleteall($component1);
 def_int $int2 = if_getwidth($component1);
 def_int $int3 = if_getheight($component1);
@@ -25,17 +25,17 @@ cc_setcolour(^white);
 cc_settrans(255);
 ~clientscript_584($component1, $string0);
 def_int $int9 = if_getnextsubid($component1);
-if_setonmouseover($component1, "clientscript_629($int0)");
-if_setonmouseleave($component1, "clientscript_631($int0)");
+if_setonmouseover($component1, "stock_offerbox_highlight_on($int0)");
+if_setonmouseleave($component1, "stock_offerbox_highlight_off($int0)");
 if (stockmarket_isofferempty($int0) = true) {
     if_setonop($component1, null);
     if_setop($component1, 1, ^string_empty);
     if_setop($component1, 2, ^string_empty);
     if ($int0 >= 2) {
         if (playermember = true) {
-            if_sethide(~clientscript_624($int0), true);
+            if_sethide(~sm_getofferboxhide($int0), true);
         } else {
-            if_sethide(~clientscript_624($int0), false);
+            if_sethide(~sm_getofferboxhide($int0), false);
         }
     }
 } else {
@@ -50,9 +50,9 @@ def_string $string1 = ~tostring_spacer($int5, ",");
 def_string $string2 = ~tostring_spacer($int8, ",");
 def_int $int10 = 0;
 def_int $int11 = 0;
-def_component $component12 = ~clientscript_627($int0);
+def_component $component12 = ~sm_getofferboxchoosetype($int0);
 if_sethide($component12, true);
-def_component $component13 = ~clientscript_626($int0);
+def_component $component13 = ~sm_getofferboxtooltip($int0);
 def_component $component14 = ~clientscript_625($int0);
 def_string $string3 = ^string_empty;
 def_int $int15 = 0;
@@ -88,7 +88,7 @@ if (stockmarket_isofferempty($int0) = true) {
     cc_setobject($obj7, $int5);
     cc_setgraphicshadow(^black);
     $string0 = ~tostring_spacer($int5, ",");
-    cc_setonmouserepeat("clientscript_648($component1, $int9, $component13, $string0, 25, 106)");
+    cc_setonmouserepeat("sm_summary_addtooltip_dynamic($component1, $int9, $component13, $string0, 25, 106)");
     cc_setonmouseleave("deltooltip($component13)");
     $int9 = calc($int9 + 1);
     cc_create($component1, ^iftype_text, $int9);

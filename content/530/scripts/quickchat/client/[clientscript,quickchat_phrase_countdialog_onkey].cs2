@@ -12,7 +12,7 @@ def_int $int5 = string_length(tostring(%quickchat_phrase_temp_int));
 def_int $int6 = string_indexof_char("0123456789", $char1, 0);
 if ($key0 = ^key_return) {
     if ($int5 > 0) {
-        ~clientscript_1074($component2, $chatphrase4, %quickchat_phrase_temp_int);
+        ~quickchat_phrase_int($component2, $chatphrase4, %quickchat_phrase_temp_int);
     } else {
         ~clientscript_1054;
     }

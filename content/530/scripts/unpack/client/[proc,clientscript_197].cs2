@@ -17,7 +17,7 @@ while ($int2 < $int1) {
     cc_setsize(85, 15, ^setsize_abs, ^setsize_abs);
     cc_setcolour(^white);
     cc_settextshadow(false);
-    cc_setonop("clientscript_199(clan_getchatusername($int2), event_op)");
+    cc_setonop("clankickuser(clan_getchatusername($int2), event_op)");
     if (clan_isself($int2) = false) {
         if (friend_test(clan_getchatusername($int2)) = true) {
             cc_setop(9, "Remove friend <clan_getchatusername($int2)>");
@@ -44,7 +44,7 @@ while ($int2 < $int1) {
         cc_setcolour(0xffff64);
     }
     cc_settextshadow(false);
-    cc_setonop("clientscript_199(clan_getchatusername($int2), event_op)");
+    cc_setonop("clankickuser(clan_getchatusername($int2), event_op)");
     if (clan_isself($int2) = false) {
         if (friend_test(clan_getchatusername($int2)) = true) {
             cc_setop(9, "Remove friend <clan_getchatusername($int2)>");
@@ -61,8 +61,8 @@ while ($int2 < $int1) {
     cc_create($component0, ^iftype_graphic, calc($int5 + 2));
     cc_setposition(1, calc($int2 * 15 + 2), ^setpos_abs_left, ^setpos_abs_top);
     cc_setsize(9, 9, ^setsize_abs, ^setsize_abs);
-    cc_setgraphic(~clientscript_198(clan_getchatuserrank($int2)));
-    cc_setonop("clientscript_199(clan_getchatusername($int2), event_op)");
+    cc_setgraphic(~getclanicon(clan_getchatuserrank($int2)));
+    cc_setonop("clankickuser(clan_getchatusername($int2), event_op)");
     if (clan_isself($int2) = false) {
         if (friend_test(clan_getchatusername($int2)) = true) {
             cc_setop(9, "Remove friend <clan_getchatusername($int2)>");

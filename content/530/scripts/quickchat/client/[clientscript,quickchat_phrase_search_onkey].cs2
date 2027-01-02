@@ -73,7 +73,7 @@ if ($key0 = ^key_return) {
         while ($int9 < $int8) {
             $chatphrase10 = chatphrase_findnext;
             if (compare(cc_gettext, chatphrase_gettext($chatphrase10)) = 0) {
-                ~clientscript_1071($component2, $chatphrase10, 0);
+                ~quickchat_phrase($component2, $chatphrase10, 0);
                 return;
             }
             $int9 = calc($int9 + 1);
@@ -94,7 +94,7 @@ if ($key0 = ^key_backspace) {
         if_sethide(chatdefault:quickchat_menu, false);
         if_sethide(chatdefault:quickchat_path, false);
         if_sethide(chatdefault:quickchat_title, true);
-        ~clientscript_1068($component2, 0);
+        ~quickchat_return($component2, 0);
         return;
     }
 } else if (char_isprintable($char1) = true & $int7 < 80) {
@@ -104,4 +104,4 @@ if ($key0 = ^key_backspace) {
 }
 if_settext($component3, "Search for: <%varclient_662>*");
 %quickchat_phrase_temp_int = 50;
-if_setontimer($component3, "clientscript_1903($component2, $component3, $component4, $component5)");
+if_setontimer($component3, "quickchat_phrase_search_delaytimer($component2, $component3, $component4, $component5)");

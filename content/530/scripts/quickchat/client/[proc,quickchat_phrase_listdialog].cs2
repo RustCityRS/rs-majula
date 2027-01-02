@@ -50,7 +50,7 @@ while (compare(^string_empty, $string0) ! 0 & $int4 < 250) {
 }
 $int6 = calc($int5 - 1);
 if (compare(enum(int, string, $enum1, 1000), "non-alpha") ! 0) {
-    ~clientscript_520(intarray0, 0, $int6, $enum1);
+    ~quicksort_intarray_enum(intarray0, 0, $int6, $enum1);
     $int5 = 0;
     while ($int5 <= $int6) {
         if (cc_find(chatdefault:quickchat_listdialog_options, calc($intarray0($int5) + 1)) = true) {
@@ -62,7 +62,7 @@ if (compare(enum(int, string, $enum1, 1000), "non-alpha") ! 0) {
 }
 $int5 = 0;
 while ($int5 < 250) {
-    ~clientscript_1384($int5, $intarray0($int5));
+    ~quickchat_listdialog_storearray($int5, $intarray0($int5));
     $int5 = calc($int5 + 1);
 }
 if_setonkey(chatdefault:quickchat_listdialog_options, "quickchat_phrase_listdialog_onkey(event_keycode, event_keychar, chatdefault:quickchat_path, chatdefault:quickchat_listdialog_options, chatdefault:quickchat_listdialog_scroll, $chatphrase0, calc($int4 - 1))");

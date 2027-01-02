@@ -59,60 +59,60 @@ if (string_length($string0) > 0) {
     $string1 = "Scroll map:";
 }
 if ($int16 = -1) {
-    ~clientscript_2048($component0, 0, struct_param($struct2, param_130), $int14, $int15, 0, 0, 0, false, false, false, 0, $string2, $string1, $coord1);
+    ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_130), $int14, $int15, 0, 0, 0, false, false, false, 0, $string2, $string1, $coord1);
     $int17 = calc($int15 / 2);
     $int18 = calc($int15 / 2);
     $int19 = calc($int14 / 2);
     $int20 = calc($int14 / 2);
-    ~clientscript_2048($component0, 1, struct_param($struct2, param_131), $int14, $int15, 0, 0, 0, false, false, false, 1, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 1, struct_param($struct2, param_131), $int14, $int15, 0, 0, 0, false, false, false, 1, ^string_empty, ^string_empty, null);
 } else {
     $int14 = struct_param($struct2, param_136);
     $int15 = struct_param($struct2, param_645);
     switch_int ($int16) {
         case 0 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_134), $int14, $int15, 0, calc(0 - $int15 / 2), 49152, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_134), $int14, $int15, 0, calc(0 - $int15 / 2), 49152, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = $int15;
             $int18 = 0;
             $int19 = calc($int14 / 2);
             $int20 = calc($int14 / 2);
         case 1 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc($int14 / 2), calc(0 - $int15 / 2), 32768, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc($int14 / 2), calc(0 - $int15 / 2), 32768, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = $int15;
             $int18 = 0;
             $int19 = 0;
             $int20 = $int14;
         case 2 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_134), $int14, $int15, calc($int14 / 2), 0, 32768, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_134), $int14, $int15, calc($int14 / 2), 0, 32768, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = calc($int15 / 2);
             $int18 = calc($int15 / 2);
             $int19 = 0;
             $int20 = $int14;
         case 3 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc($int14 / 2), calc($int15 / 2), 16384, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc($int14 / 2), calc($int15 / 2), 16384, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = 0;
             $int18 = $int15;
             $int19 = 0;
             $int20 = $int14;
         case 4 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_134), $int14, $int15, 0, calc($int15 / 2), 16384, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_134), $int14, $int15, 0, calc($int15 / 2), 16384, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = 0;
             $int18 = $int15;
             $int19 = calc($int14 / 2);
             $int20 = calc($int14 / 2);
         case 5 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc(0 - $int14 / 2), calc($int15 / 2), 0, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc(0 - $int14 / 2), calc($int15 / 2), 0, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = 0;
             $int18 = $int15;
             $int19 = $int14;
             $int20 = 0;
         case 6 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_134), $int14, $int15, calc(0 - $int14 / 2), 0, 0, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_134), $int14, $int15, calc(0 - $int14 / 2), 0, 0, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = calc($int15 / 2);
             $int18 = calc($int15 / 2);
             $int19 = $int14;
             $int20 = 0;
         case 7 :
-            ~clientscript_2048($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc(0 - $int14 / 2), calc(0 - $int15 / 2), 49152, false, false, false, 0, $string2, $string1, $coord1);
+            ~worldmap_findorcreategraphic($component0, 0, struct_param($struct2, param_135), $int14, $int15, calc(0 - $int14 / 2), calc(0 - $int15 / 2), 49152, false, false, false, 0, $string2, $string1, $coord1);
             $int17 = $int15;
             $int18 = 0;
             $int19 = $int14;
@@ -156,17 +156,17 @@ if (string_length($string0) > 0) {
     }
     $int27 = calc(($int21 - $int25) / 2);
     $int28 = calc(($int22 - $int26) / 2);
-    ~clientscript_2048($component0, 2, struct_param($struct2, param_646), calc($int21 - $int25 * 2), calc($int22 - $int26 * 2), $int23, $int24, 0, true, false, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 3, $graphic30, calc($int21 - $int25 * 2), $int26, $int23, calc($int24 - $int28), 0, true, false, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 4, $graphic30, calc($int21 - $int25 * 2), $int26, $int23, calc($int24 + $int28), 0, true, false, true, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 5, $graphic31, $int25, calc($int22 - $int26 * 2), calc($int23 - $int27), $int24, 0, true, false, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 6, $graphic31, $int25, calc($int22 - $int26 * 2), calc($int23 + $int27), $int24, 0, true, true, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 7, $graphic29, $int25, $int26, calc($int23 - $int27), calc($int24 - $int28), 0, false, false, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 8, $graphic29, $int25, $int26, calc($int23 + $int27), calc($int24 - $int28), 0, false, true, false, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 9, $graphic29, $int25, $int26, calc($int23 - $int27), calc($int24 + $int28), 0, false, false, true, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2048($component0, 10, $graphic29, $int25, $int26, calc($int23 + $int27), calc($int24 + $int28), 0, false, true, true, 0, ^string_empty, ^string_empty, null);
-    ~clientscript_2051($component0, 11, $string0, $int21, $int22, calc($int23 + 1), calc($int24 + 1), struct_param($struct2, param_653), ^string_empty, ^string_empty, null);
-    ~clientscript_2051($component0, 12, $string0, $int21, $int22, $int23, $int24, struct_param($struct2, param_652), $string2, $string1, $coord1);
+    ~worldmap_findorcreategraphic($component0, 2, struct_param($struct2, param_646), calc($int21 - $int25 * 2), calc($int22 - $int26 * 2), $int23, $int24, 0, true, false, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 3, $graphic30, calc($int21 - $int25 * 2), $int26, $int23, calc($int24 - $int28), 0, true, false, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 4, $graphic30, calc($int21 - $int25 * 2), $int26, $int23, calc($int24 + $int28), 0, true, false, true, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 5, $graphic31, $int25, calc($int22 - $int26 * 2), calc($int23 - $int27), $int24, 0, true, false, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 6, $graphic31, $int25, calc($int22 - $int26 * 2), calc($int23 + $int27), $int24, 0, true, true, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 7, $graphic29, $int25, $int26, calc($int23 - $int27), calc($int24 - $int28), 0, false, false, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 8, $graphic29, $int25, $int26, calc($int23 + $int27), calc($int24 - $int28), 0, false, true, false, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 9, $graphic29, $int25, $int26, calc($int23 - $int27), calc($int24 + $int28), 0, false, false, true, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreategraphic($component0, 10, $graphic29, $int25, $int26, calc($int23 + $int27), calc($int24 + $int28), 0, false, true, true, 0, ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreatetext($component0, 11, $string0, $int21, $int22, calc($int23 + 1), calc($int24 + 1), struct_param($struct2, param_653), ^string_empty, ^string_empty, null);
+    ~worldmap_findorcreatetext($component0, 12, $string0, $int21, $int22, $int23, $int24, struct_param($struct2, param_652), $string2, $string1, $coord1);
 } else {
     if (cc_find($component0, 2) = true) {
         cc_delete;

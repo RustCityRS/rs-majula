@@ -284,7 +284,7 @@ layer=brightness_container
 graphic=graphic_1252
 transmitop=10
 op10= 
-onclick=clientscript_1214(loginscreen:brightness_dragzone, loginscreen:brightness_slider, 0, 3)
+onclick=loginscreen_slider_click(loginscreen:brightness_dragzone, loginscreen:brightness_slider, 0, 3)
 
 // 744:23
 [com_23]
@@ -347,7 +347,7 @@ layer=brightness_container
 graphic=graphic_1255
 transmitop=10
 op10=   
-onclick=clientscript_1214(loginscreen:brightness_dragzone, loginscreen:brightness_slider, -1, 3)
+onclick=loginscreen_slider_click(loginscreen:brightness_dragzone, loginscreen:brightness_slider, -1, 3)
 
 // 744:28
 [brightness_dragzone]
@@ -360,7 +360,7 @@ layer=brightness_container
 noclickthrough=yes
 onmouseover=graphic_swapper(loginscreen:brightness_slider, 1256)
 onmouseleave=graphic_swapper(loginscreen:brightness_slider, 1253)
-onclick=clientscript_1214(loginscreen:brightness_dragzone, loginscreen:brightness_slider, event_mousex, 3)
+onclick=loginscreen_slider_click(loginscreen:brightness_dragzone, loginscreen:brightness_slider, event_mousex, 3)
 
 // 744:29
 [com_29]
@@ -3098,7 +3098,7 @@ textalignv=centre
 colour=0x663300
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_720(1)
+onclick=loginscreen_pvp_warned(1)
 
 // 744:246
 [pvp_warning_go_back]
@@ -3115,7 +3115,7 @@ textalignv=centre
 colour=0x663300
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_720(0)
+onclick=loginscreen_pvp_warned(0)
 
 // 744:247
 [skull_left]
@@ -3382,7 +3382,7 @@ transmitop=10
 op10=      
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1179
+onclick=quit
 
 // 744:265
 [com_265]
@@ -3394,7 +3394,7 @@ height=28
 xmode=abs_centre
 layer=com_226
 graphic=graphic_1252
-onclick=clientscript_1214(loginscreen:com_272, loginscreen:music_slider, 0, 1)
+onclick=loginscreen_slider_click(loginscreen:com_272, loginscreen:music_slider, 0, 1)
 
 // 744:266
 [com_266]
@@ -3472,7 +3472,7 @@ layer=com_226
 graphic=graphic_1255
 transmitop=10
 op10=  
-onclick=clientscript_1214(loginscreen:com_272, loginscreen:music_slider, -1, 1)
+onclick=loginscreen_slider_click(loginscreen:com_272, loginscreen:music_slider, -1, 1)
 
 // 744:272
 [com_272]
@@ -3485,7 +3485,7 @@ layer=com_226
 noclickthrough=yes
 onmouseover=graphic_swapper(loginscreen:music_slider, 1256)
 onmouseleave=graphic_swapper(loginscreen:music_slider, 1253)
-onclick=clientscript_1214(loginscreen:com_272, loginscreen:music_slider, event_mousex, 1)
+onclick=loginscreen_slider_click(loginscreen:com_272, loginscreen:music_slider, event_mousex, 1)
 
 // 744:273
 [com_273]
@@ -3807,7 +3807,7 @@ layer=com_402
 graphic=graphic_1252
 transmitop=10
 op10=  
-onclick=clientscript_1214(loginscreen:com_304, loginscreen:com_315, 0, 0)
+onclick=loginscreen_slider_click(loginscreen:com_304, loginscreen:com_315, 0, 0)
 
 // 744:298
 [com_298]
@@ -3880,7 +3880,7 @@ layer=com_402
 graphic=graphic_1255
 transmitop=10
 op10=    
-onclick=clientscript_1214(loginscreen:com_304, loginscreen:com_315, -1, 0)
+onclick=loginscreen_slider_click(loginscreen:com_304, loginscreen:com_315, -1, 0)
 
 // 744:304
 [com_304]
@@ -3893,7 +3893,7 @@ layer=com_402
 noclickthrough=yes
 onmouseover=graphic_swapper(loginscreen:com_315, 1256)
 onmouseleave=graphic_swapper(loginscreen:com_315, 1253)
-onclick=clientscript_1214(loginscreen:com_304, loginscreen:com_315, event_mousex, 0)
+onclick=loginscreen_slider_click(loginscreen:com_304, loginscreen:com_315, event_mousex, 0)
 
 // 744:305
 [com_305]
@@ -3937,7 +3937,7 @@ layer=com_402
 graphic=graphic_1252
 transmitop=10
 op10=   
-onclick=clientscript_1214(loginscreen:com_314, loginscreen:com_316, 0, 1)
+onclick=loginscreen_slider_click(loginscreen:com_314, loginscreen:com_316, 0, 1)
 
 // 744:308
 [com_308]
@@ -4010,7 +4010,7 @@ layer=com_402
 graphic=graphic_1255
 transmitop=10
 op10=     
-onclick=clientscript_1214(loginscreen:com_314, loginscreen:com_316, -1, 1)
+onclick=loginscreen_slider_click(loginscreen:com_314, loginscreen:com_316, -1, 1)
 
 // 744:314
 [com_314]
@@ -4023,7 +4023,7 @@ layer=com_402
 noclickthrough=yes
 onmouseover=graphic_swapper(loginscreen:com_316, 1256)
 onmouseleave=graphic_swapper(loginscreen:com_316, 1253)
-onclick=clientscript_1214(loginscreen:com_314, loginscreen:com_316, event_mousex, 1)
+onclick=loginscreen_slider_click(loginscreen:com_314, loginscreen:com_316, event_mousex, 1)
 
 // 744:315
 [com_315]
@@ -4082,7 +4082,7 @@ layer=com_402
 graphic=graphic_1252
 transmitop=10
 op10=    
-onclick=clientscript_1214(loginscreen:com_325, loginscreen:com_305, 0, 2)
+onclick=loginscreen_slider_click(loginscreen:com_325, loginscreen:com_305, 0, 2)
 
 // 744:319
 [com_319]
@@ -4155,7 +4155,7 @@ layer=com_402
 graphic=graphic_1255
 transmitop=10
 op10=      
-onclick=clientscript_1214(loginscreen:com_325, loginscreen:com_305, -1, 2)
+onclick=loginscreen_slider_click(loginscreen:com_325, loginscreen:com_305, -1, 2)
 
 // 744:325
 [com_325]
@@ -4168,7 +4168,7 @@ layer=com_402
 noclickthrough=yes
 onmouseover=graphic_swapper(loginscreen:com_305, 1256)
 onmouseleave=graphic_swapper(loginscreen:com_305, 1253)
-onclick=clientscript_1214(loginscreen:com_325, loginscreen:com_305, event_mousex, 2)
+onclick=loginscreen_slider_click(loginscreen:com_325, loginscreen:com_305, event_mousex, 2)
 
 // 744:326
 [com_326]
@@ -4186,7 +4186,7 @@ transmitop=10
 op10=    
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1219(0)
+onclick=loginscreen_stereo(0)
 
 // 744:327
 [mono_button]
@@ -4199,7 +4199,7 @@ layer=com_402
 graphic=graphic_1257
 transmitop=10
 op10=       
-onclick=clientscript_1219(0)
+onclick=loginscreen_stereo(0)
 
 // 744:328
 [com_328]
@@ -4218,7 +4218,7 @@ transmitop=10
 op10=     
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1219(1)
+onclick=loginscreen_stereo(1)
 
 // 744:329
 [stereo_button]
@@ -4231,7 +4231,7 @@ layer=com_402
 graphic=graphic_1257
 transmitop=10
 op10=        
-onclick=clientscript_1219(1)
+onclick=loginscreen_stereo(1)
 
 // 744:330
 [com_330]
@@ -4488,7 +4488,7 @@ transmitop=10
 op10=  
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1182
+onclick=loginscreen_dologin
 
 // 744:348
 [com_348]

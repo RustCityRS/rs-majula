@@ -2,7 +2,7 @@
 [proc,clientscript_662](int $int0)
 def_component $component1 = ~ql4_quest_requirements($int0);
 def_component $component2 = ~clientscript_660($int0);
-def_inv $inv3 = ~clientscript_659($int0);
+def_inv $inv3 = ~sc_getcollectinv($int0);
 cc_deleteall($component1);
 def_int $int4 = if_getwidth($component1);
 def_int $int5 = if_getheight($component1);

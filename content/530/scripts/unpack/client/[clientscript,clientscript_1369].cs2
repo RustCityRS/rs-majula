@@ -20,5 +20,5 @@ worldmap_setmap($string0);
 if_setonkey($component4, "clientscript_1382(event_keycode, event_keychar, $component4)");
 %varclient_663 = ^string_empty;
 if (%worldmap_focus ! null & worldmap_coordinmap(%worldmap_focus, $string0) = true) {
-    if_setontimer($component0, "clientscript_2054(calc(clientclock + 5), $component0, %worldmap_focus)");
+    if_setontimer($component0, "worldmap_delayed_jump(calc(clientclock + 5), $component0, %worldmap_focus)");
 }

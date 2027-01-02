@@ -16,21 +16,21 @@ while ($int1 < 100) {
 }
 if ($int0 < 8) {
     $int0 = 8;
-    ~clientscript_85(chatdefault:line0);
-    ~clientscript_85(chatdefault:line1);
-    ~clientscript_85(chatdefault:line2);
-    ~clientscript_85(chatdefault:line3);
-    ~clientscript_85(chatdefault:line4);
-    ~clientscript_85(chatdefault:line5);
-    ~clientscript_85(chatdefault:line6);
-    ~clientscript_85(chatdefault:line7);
+    ~chat_blankline(chatdefault:line0);
+    ~chat_blankline(chatdefault:line1);
+    ~chat_blankline(chatdefault:line2);
+    ~chat_blankline(chatdefault:line3);
+    ~chat_blankline(chatdefault:line4);
+    ~chat_blankline(chatdefault:line5);
+    ~chat_blankline(chatdefault:line6);
+    ~chat_blankline(chatdefault:line7);
 }
 if_setscrollsize(chatdefault:scrollarea, 463, calc($int0 * 14 + 2));
 ~clientscript_72(chatdefault:scrollbar, chatdefault:scrollarea, calc(%chat_lastscrollpos + (if_getscrollheight(chatdefault:scrollarea) - %chat_lastscrollsize)));
 %chat_lastscrollpos = if_getscrolly(chatdefault:scrollarea);
 %chat_lastscrollsize = if_getscrollheight(chatdefault:scrollarea);
 if ($int0 < 100) {
-    ~clientscript_85(enum(int, component, enum_579, $int0));
+    ~chat_blankline(enum(int, component, enum_579, $int0));
 }
 $int1 = 0;
 %quickchat_respond_phrase = null;

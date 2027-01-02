@@ -9,7 +9,7 @@ if (clientclock > $int0) {
         if ($obj2 ! null) {
             if (oc_param($obj2, param_59) ! 1) {
                 cc_settrans(200);
-                ~clientscript_1735(bank_v2_side:inventory_layer, $int1);
+                ~component_flash_dynamic_start(bank_v2_side:inventory_layer, $int1);
             }
             $int1 = 100;
         }

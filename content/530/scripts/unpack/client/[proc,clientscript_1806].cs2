@@ -33,9 +33,9 @@ if (compare(%varclient_670, $string0) = 0) {
 }
 %varclient_670 = $string0;
 if (string_length(%varclient_670) > 0) {
-    mes("Caller set: <~clientscript_1814(%varclient_670)>");
+    mes("Caller set: <~capitalise_initial(%varclient_670)>");
 } else {
     mes("Caller feature disabled.");
 }
-~clientscript_1809(clanwars_overlay:caller_layer, clanwars_overlay:caller_name, clanwars_overlay:caller_text);
-~clientscript_1809(clanwars_ffa_overlay:caller_layer, clanwars_ffa_overlay:caller_name, clanwars_ffa_overlay:caller_text);
+~clanwars_caller_namechange(clanwars_overlay:caller_layer, clanwars_overlay:caller_name, clanwars_overlay:caller_text);
+~clanwars_caller_namechange(clanwars_ffa_overlay:caller_layer, clanwars_ffa_overlay:caller_name, clanwars_ffa_overlay:caller_text);

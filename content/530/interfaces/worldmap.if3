@@ -311,8 +311,8 @@ layer=sort_layer
 graphic="bank_buttons_new2,0"
 transmitop=1
 op1=Re-sort key
-onmouseover=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, 1433, 150)
-onmouseleave=clientscript_691(worldmap:sort_button, worldmap:sort_button_image, 1431, 0)
+onmouseover=worldmap_sortbutton_mouseover(worldmap:sort_button, worldmap:sort_button_image, 1433, 150)
+onmouseleave=worldmap_sortbutton_mouseover(worldmap:sort_button, worldmap:sort_button_image, 1431, 0)
 onop=worldmap_keysort_button(worldmap:com_12, worldmap:com_13, worldmap:sort_text)
 
 // 755:30

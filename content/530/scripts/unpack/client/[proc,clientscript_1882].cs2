@@ -34,23 +34,23 @@ cc_setonclick("clientscript_1883($int1, event_mousex)");
 .cc_setposition(5, calc((18 - .cc_getheight) / 2 + $int0), ^setpos_abs_left, ^setpos_abs_top);
 switch_int ($int6) {
     case 1 :
-        cc_setonmouserepeat("clientscript_1884(loginscreen:com_224, cc_getid, .cc_getid, 0x593d15, $graphic9, $graphic7, $int4, event_mousex)");
-        cc_setonmouseleave("clientscript_1885(loginscreen:com_224, cc_getid, .cc_getid, 0x593d15, $graphic7)");
+        cc_setonmouserepeat("worldswitcher_mouserepeat(loginscreen:com_224, cc_getid, .cc_getid, 0x593d15, $graphic9, $graphic7, $int4, event_mousex)");
+        cc_setonmouseleave("worldswitcher_mouseleave(loginscreen:com_224, cc_getid, .cc_getid, 0x593d15, $graphic7)");
         cc_setcolour(0x593d15);
         .cc_setgraphic($graphic7);
     case 2 :
-        cc_setonmouserepeat("clientscript_1884(loginscreen:com_224, cc_getid, .cc_getid, 0x73521c, $graphic9, $graphic7, $int4, event_mousex)");
-        cc_setonmouseleave("clientscript_1885(loginscreen:com_224, cc_getid, .cc_getid, 0x73521c, $graphic7)");
+        cc_setonmouserepeat("worldswitcher_mouserepeat(loginscreen:com_224, cc_getid, .cc_getid, 0x73521c, $graphic9, $graphic7, $int4, event_mousex)");
+        cc_setonmouseleave("worldswitcher_mouseleave(loginscreen:com_224, cc_getid, .cc_getid, 0x73521c, $graphic7)");
         cc_setcolour(0x73521c);
         .cc_setgraphic($graphic7);
     case 0 :
-        cc_setonmouserepeat("clientscript_1884(loginscreen:com_224, cc_getid, .cc_getid, 0x574423, $graphic10, $graphic8, $int4, event_mousex)");
-        cc_setonmouseleave("clientscript_1885(loginscreen:com_224, cc_getid, .cc_getid, 0x574423, $graphic8)");
+        cc_setonmouserepeat("worldswitcher_mouserepeat(loginscreen:com_224, cc_getid, .cc_getid, 0x574423, $graphic10, $graphic8, $int4, event_mousex)");
+        cc_setonmouseleave("worldswitcher_mouseleave(loginscreen:com_224, cc_getid, .cc_getid, 0x574423, $graphic8)");
         cc_setcolour(0x574423);
         .cc_setgraphic($graphic8);
     case default :
-        cc_setonmouserepeat("clientscript_1884(loginscreen:com_224, cc_getid, .cc_getid, 0x45351b, $graphic10, $graphic8, $int4, event_mousex)");
-        cc_setonmouseleave("clientscript_1885(loginscreen:com_224, cc_getid, .cc_getid, 0x45351b, $graphic8)");
+        cc_setonmouserepeat("worldswitcher_mouserepeat(loginscreen:com_224, cc_getid, .cc_getid, 0x45351b, $graphic10, $graphic8, $int4, event_mousex)");
+        cc_setonmouseleave("worldswitcher_mouseleave(loginscreen:com_224, cc_getid, .cc_getid, 0x45351b, $graphic8)");
         cc_setcolour(0x45351b);
         .cc_setgraphic($graphic8);
 }

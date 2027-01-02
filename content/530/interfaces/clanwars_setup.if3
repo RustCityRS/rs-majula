@@ -244,7 +244,7 @@ y=84
 width=107
 height=65
 layer=victory
-onload=clientscript_1797(event_com, clanwars_setup:killcounts_scrollbar)
+onload=clanwars_setup_killcountlayer(event_com, clanwars_setup:killcounts_scrollbar)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "Victory conditions:<br>Players may rejoin the fight after dying.<br>The battle will end when one team achieves the specified kill-count.", 25, 250)
 
@@ -1107,7 +1107,7 @@ y=32
 width=82
 height=55
 layer=timelimit
-onload=clientscript_1798(event_com, clanwars_setup:timelimit_scrollbar)
+onload=clanwars_setup_timelimitlayer(event_com, clanwars_setup:timelimit_scrollbar)
 onmouseleave=deltooltip(clanwars_setup:tooltip)
 onmouserepeat=clientscript_1160(event_com, -1, clanwars_setup:tooltip, "If you set a time limit...<br>- in knock-out mode, the victorious clan will be the one with the most survivors when the time's up.<br>- in run-in mode, the victorious clan will be the one with the highest kill-count when the time's up.", 25, 250)
 
@@ -1658,7 +1658,7 @@ height=34
 heightmode=minus
 ymode=abs_bottom
 layer=arena
-onload=clientscript_1799(event_com, clanwars_setup:arena_scrollbar)
+onload=clanwars_setup_arenalayer(event_com, clanwars_setup:arena_scrollbar)
 
 // 791:142
 [arena_scrollbar]
