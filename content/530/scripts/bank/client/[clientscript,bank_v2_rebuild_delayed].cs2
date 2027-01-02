@@ -25,7 +25,7 @@ while ($int3 < $int5) {
     $int3 = calc($int3 + 1);
 }
 if (%open_bank_tab = 0) {
-    ~bank_v2_show_search(%varclient_654);
+    ~bank_v2_show_search(%meslayerinput);
 } else if (%open_bank_tab = 1) {
     ~bank_v2_show_all;
 } else {

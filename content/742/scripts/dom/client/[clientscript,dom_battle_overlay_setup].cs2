@@ -9,15 +9,15 @@ $struct0 = enum(int, struct, enum_5332, %varplayerbit_9988);
 if ($struct0 = null) {
     $struct0 = enum(int, struct, enum_5213, %varplayerbit_9983);
 }
-%varclient_1676 = 0;
+%dom_battle_infobox_state = 0;
 $string0 = struct_param($struct0, param_2095);
 if (%varplayerbit_9988 = 7) {
     if_sethide(interface_1159:com_42, false);
 } else {
     if_sethide(interface_1159:com_42, true);
 }
-%varclient_1670 = 0;
-%varclient_1671 = 0;
+%dom_battle_current_x = 0;
+%dom_battle_current_z = 0;
 if_settext(interface_1159:com_41, $string0);
 if_settext(interface_1159:com_40, $string2);
 if (%varplayerbit_9984 > 0) {
@@ -126,7 +126,7 @@ if (%varplayerbit_10011 = 1) {
     $int1 = calc($int1 + 1);
 }
 if_setontimer(interface_1159:com_30, "dom_battle_overlay_show_details");
-%varclient_1674 = -45;
-%varclient_1675 = -75;
-if_setposition(interface_1159:com_22, 0, %varclient_1674, ^setpos_abs_centre, ^setpos_abs_top);
-if_setposition(interface_1159:com_23, 3, %varclient_1675, ^setpos_abs_right, ^setpos_abs_bottom);
+%dom_battle_topinfo_pos = -45;
+%dom_battle_bottominfo_pos = -75;
+if_setposition(interface_1159:com_22, 0, %dom_battle_topinfo_pos, ^setpos_abs_centre, ^setpos_abs_top);
+if_setposition(interface_1159:com_23, 3, %dom_battle_bottominfo_pos, ^setpos_abs_right, ^setpos_abs_bottom);

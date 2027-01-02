@@ -1,7 +1,7 @@
 // 248
 [clientscript,snapshot_report_v1](int $int0)
-if (string_length(%varclient_1112) > 0) {
-    chat_sendabusereport(%varclient_1112, $int0, %snapshot_mute, ^string_empty);
+if (string_length(%snapshot_name) > 0) {
+    chat_sendabusereport(%snapshot_name, $int0, %snapshot_mute, ^string_empty);
 }
 ~closemodals;
 %snapshot_open = false;

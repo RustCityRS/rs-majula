@@ -37,7 +37,7 @@ cc_create(interface_1177:com_0, ^iftype_text, 9);
 cc_setsize(20, 22, ^setsize_minus, ^setsize_minus);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
 cc_settextfont(b12_full);
-cc_setcolour(%varclient_1699);
+cc_setcolour(%info_box_text_col);
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 15);
 cc_settextshadow(false);
 cc_create(interface_1177:com_0, ^iftype_graphic, 10);
@@ -45,7 +45,7 @@ cc_setsize(50, 50, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, 0, ^setpos_abs_centre, ^setpos_abs_centre);
 def_int $int0 = 0;
 while ($int0 < 11) {
-    if (%varclient_1700 = -1 | %varclient_1700 = 0) {
+    if (%info_box_type = -1 | %info_box_type = 0) {
         switch_int ($int0) {
             case 0 :
                 if (cc_find(interface_1177:com_0, $int0) = true) {
@@ -89,10 +89,10 @@ while ($int0 < 11) {
                 }
             case 10 :
                 if (cc_find(interface_1177:com_0, $int0) = true) {
-                    cc_setgraphic(%varclient_1697);
+                    cc_setgraphic(%info_box_icon);
                 }
         }
-    } else if (%varclient_1700 = 1) {
+    } else if (%info_box_type = 1) {
         switch_int ($int0) {
             case 0 :
                 if (cc_find(interface_1177:com_0, $int0) = true) {
@@ -136,7 +136,7 @@ while ($int0 < 11) {
                 }
             case 10 :
                 if (cc_find(interface_1177:com_0, $int0) = true) {
-                    cc_setgraphic(%varclient_1697);
+                    cc_setgraphic(%info_box_icon);
                 }
         }
     }

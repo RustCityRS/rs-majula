@@ -1,7 +1,7 @@
 // 6241
 [clientscript,qbd2_update_energybar]
 def_int $int0 = if_getwidth(interface_1285:com_5);
-def_int $int1 = max(1, calc(100 - scale(%varclient_1923, 7500, 100)));
+def_int $int1 = max(1, calc(100 - scale(%qbd2_phase_damage, 7500, 100)));
 ~aif_progressbar_set($int1, interface_1285:com_5, null);
 def_int $int2 = if_getwidth(interface_1285:com_5);
 def_int $int3 = calc($int0 - $int2);

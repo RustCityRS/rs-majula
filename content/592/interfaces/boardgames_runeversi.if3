@@ -1364,7 +1364,7 @@ colour=0xaaaaaa
 transmitop=10
 op10=    
 onload=boardgames_status(boardgames_runeversi:status1, boardgames_runeversi:status2, boardgames_runeversi:status3, boardgames_runeversi:tooltip)
-onvarcstrtransmit=boardgames_status(boardgames_runeversi:status1, boardgames_runeversi:status2, boardgames_runeversi:status3, boardgames_runeversi:tooltip){varclient_1231, varclient_1232, varclient_1233}
+onvarcstrtransmit=boardgames_status(boardgames_runeversi:status1, boardgames_runeversi:status2, boardgames_runeversi:status3, boardgames_runeversi:tooltip){boardgames_status1, boardgames_status2, boardgames_status3}
 
 // 44:110
 [status2]
@@ -1413,7 +1413,7 @@ colour=0xffaa44
 transmitop=10
 op10=   
 onload=boardgames_names(boardgames_runeversi:name_player1, boardgames_runeversi:name_player2, boardgames_runeversi:tooltip)
-onvarcstrtransmit=boardgames_names(boardgames_runeversi:name_player1, boardgames_runeversi:name_player2, boardgames_runeversi:tooltip){varclient_1218}
+onvarcstrtransmit=boardgames_names(boardgames_runeversi:name_player1, boardgames_runeversi:name_player2, boardgames_runeversi:tooltip){boardgames_name}
 
 // 44:113
 [name_player2]

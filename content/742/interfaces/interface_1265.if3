@@ -423,8 +423,8 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xb3ada1
-onvarctransmit=shop_populate_description{varclient_1876}
-onvarcstrtransmit=shop_populate_description{varclient_2384}
+onvarctransmit=shop_populate_description{shop_item_info}
+onvarcstrtransmit=shop_populate_description{shop_item_description}
 
 // 1265:41
 [com_41]
@@ -1000,8 +1000,8 @@ width=512
 height=334
 layer=com_90
 onvartransmit=shop_refresh_item_info{varplayer_2561, varplayer_2563, varplayer_2562}
-onvarctransmit=shop_refresh_item_info{varclient_1876, varclient_1877}
-onvarcstrtransmit=shop_refresh_item_info{varclient_2384, objreq_wearable, objreq_useable}
+onvarctransmit=shop_refresh_item_info{shop_item_info, varclient_1877}
+onvarcstrtransmit=shop_refresh_item_info{shop_item_description, objreq_wearable, objreq_useable}
 
 // 1265:93
 [com_93]
@@ -1009,7 +1009,7 @@ type=layer
 widthmode=minus
 heightmode=minus
 layer=com_90
-onvarctransmit=shop_refresh_stock{varclient_1879}
+onvarctransmit=shop_refresh_stock{shop_inventory_sell_status}
 
 // 1265:94
 [com_94]

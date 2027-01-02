@@ -6,38 +6,38 @@ if ($int2 = 1) {
 switch_int ($int0) {
     case default :
         if ($int2 = 1) {
-            resume_stringdialog(%varclient_1849);
+            resume_stringdialog(%create_displayname);
         }
     case 1 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1850);
         }
-        %varclient_1849 = %varclient_1850;
+        %create_displayname = %varclient_1850;
     case 2 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1851);
         }
-        %varclient_1849 = %varclient_1851;
+        %create_displayname = %varclient_1851;
     case 3 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1852);
         }
-        %varclient_1849 = %varclient_1852;
+        %create_displayname = %varclient_1852;
     case 4 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1853);
         }
-        %varclient_1849 = %varclient_1853;
+        %create_displayname = %varclient_1853;
     case 5 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1854);
         }
-        %varclient_1849 = %varclient_1854;
+        %create_displayname = %varclient_1854;
     case 6 :
         if ($int2 = 1) {
             resume_stringdialog(%varclient_1855);
         }
-        %varclient_1849 = %varclient_1855;
+        %create_displayname = %varclient_1855;
 }
 def_component $component3 = playerdesign4:com_181;
 def_component $component4 = playerdesign4:com_182;
@@ -47,6 +47,6 @@ if ($int1 = 0) {
     $component4 = no_displayname:com_60;
     $component5 = no_displayname:com_61;
 }
-if_settext($component4, %varclient_1849);
-%login_caret = string_length(%varclient_1849);
-~create_movecaret($component3, $component4, $component5, %varclient_1849, 16);
+if_settext($component4, %create_displayname);
+%login_caret = string_length(%create_displayname);
+~create_movecaret($component3, $component4, $component5, %create_displayname, 16);

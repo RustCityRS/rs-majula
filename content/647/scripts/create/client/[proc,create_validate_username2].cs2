@@ -5,7 +5,7 @@ if (string_length(%varclient_1845) <= 0) {
     ~create_error("Please enter your Email address again here.", account_create:com_100);
     return;
 }
-if (compare(%varclient_1641, %varclient_1845) ! 0) {
+if (compare(%create_username, %varclient_1845) ! 0) {
     ~create_error("Please ensure both Email addresses match.", account_create:com_100);
     return;
 }

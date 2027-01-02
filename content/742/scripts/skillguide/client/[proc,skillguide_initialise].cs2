@@ -7,12 +7,12 @@ def_int $int1 = 0;
 def_string $string0 = ^string_empty;
 def_obj $obj2 = null;
 def_int $int3 = 0;
-def_enum $enum4 = enum(int, enum, enum_5420, %varclient_1753);
+def_enum $enum4 = enum(int, enum, enum_5420, %skillguide_skill_clicked);
 def_int $int5 = enum_getoutputcount($enum4);
 def_int $intarray0(calc($int5 + 1));
 def_int $int6 = 0;
 def_int $int7 = 1;
-switch_int (%varclient_1753) {
+switch_int (%skillguide_skill_clicked) {
     case 1 :
         $int7 = %lvl_attack_before_levelup_varc;
     case 2 :
@@ -64,14 +64,14 @@ switch_int (%varclient_1753) {
     case 25 :
         $int7 = %lvl_dungeoneering_before_levelup_varc;
 }
-~clientscript_5712(%varclient_1753);
-def_int $int8 = stat_base(enum(int, stat, enum_681, %varclient_1753));
+~clientscript_5712(%skillguide_skill_clicked);
+def_int $int8 = stat_base(enum(int, stat, enum_681, %skillguide_skill_clicked));
 def_struct $struct9 = null;
 def_int $int10 = 0;
 if ($int8 > $int7) {
     while ($int0 ! -1) {
         $int0 = 0;
-        $string0, $obj2, $int0 = ~lvl_quest_check(enum(int, stat, enum_681, %varclient_1753), $int1);
+        $string0, $obj2, $int0 = ~lvl_quest_check(enum(int, stat, enum_681, %skillguide_skill_clicked), $int1);
         if ($int0 = 1) {
             $int3 = ~skillguide_build_quest_entry($int3, $string0);
         }
@@ -130,7 +130,7 @@ while ($int6 < $int5) {
     $intarray0($int6) = $int6;
     $int6 = calc($int6 + 1);
 }
-%varclient_1754 = 1;
+%skillguide_filter_clicked = 1;
 $intarray0($int5) = -1;
 ~skillguide_arraysort_atoz(intarray0, 0, calc($int5 - 1), $enum4);
 $int6 = 0;
@@ -159,4 +159,4 @@ while ($int6 < $int5) {
     $int6 = calc($int6 + 1);
 }
 if_setscrollpos(interface_1218:com_4, 0, 0);
-~skillguide_skill_refresh(%varclient_1753);
+~skillguide_skill_refresh(%skillguide_skill_clicked);

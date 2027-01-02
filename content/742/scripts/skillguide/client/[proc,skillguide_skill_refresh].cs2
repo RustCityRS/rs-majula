@@ -6,7 +6,7 @@ def_int $int3 = 5;
 def_struct $struct4 = null;
 if_sethide(interface_1218:com_3, true);
 if (if_find(interface_1218:com_30) = true) {
-    switch_int (%varclient_1755) {
+    switch_int (%skillguide_sort_mode) {
         case 1 :
             $int2 = cc_param(param_2223);
         case 2 :
@@ -21,7 +21,7 @@ cc_deleteall(interface_1218:com_72);
 while ($int2 ! -1) {
     if (cc_find(interface_1218:com_30, $int2) = true) {
         $struct4 = enum(int, struct, $enum1, $int2);
-        if (%varclient_1754 <= 0 | struct_param($struct4, param_2220) = %varclient_1754 | %varclient_1754 = 1 & struct_param($struct4, param_2218) = true) {
+        if (%skillguide_filter_clicked <= 0 | struct_param($struct4, param_2220) = %skillguide_filter_clicked | %skillguide_filter_clicked = 1 & struct_param($struct4, param_2218) = true) {
             cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
             cc_setontimer("clientscript_5692($int2, $int3, $struct4)");
             cc_sethide(false);
@@ -29,7 +29,7 @@ while ($int2 ! -1) {
         } else {
             cc_sethide(true);
         }
-        switch_int (%varclient_1755) {
+        switch_int (%skillguide_sort_mode) {
             case 1 :
                 $int2 = cc_param(param_2223);
             case 2 :

@@ -4,10 +4,10 @@ def_int $int1 = 1;
 if (random(2) = 0) {
     $int1 = calc(0 - $int1);
 }
-switch_int (%varclient_1903) {
+switch_int (%fremsaga_bilrach_interrogate_cutscene) {
     case 0 :
-        cam_forceangle(%varclient_1908, %varclient_1907);
-        ~fremsaga_bilrach_interrogate_new_spline($component0, random(8), calc(400 + %varclient_1906), -1, $int1);
+        cam_forceangle(%fremsaga_bilrech_interrogate_end_angle_v, %fremsaga_bilrech_interrogate_end_angle_h);
+        ~fremsaga_bilrach_interrogate_new_spline($component0, random(8), calc(400 + %fremsaga_bilrach_interrogate_base_height), -1, $int1);
     case 4 :
         cam_inc_x;
 }

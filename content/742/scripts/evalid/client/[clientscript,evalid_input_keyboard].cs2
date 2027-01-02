@@ -10,21 +10,21 @@ switch_int ($key0) {
         return;
     case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
         if (%varclient_1920 = 1) {
-            %varclient_1921 = ~clientscript_6200($key0, %varclient_1921, %varclient_2385);
-            ~evalid_input_movecaret(lobbyscreen:com_361, lobbyscreen:com_362, %varclient_2385);
+            %varclient_1921 = ~clientscript_6200($key0, %varclient_1921, %evalid_input_1);
+            ~evalid_input_movecaret(lobbyscreen:com_361, lobbyscreen:com_362, %evalid_input_1);
         } else if (%varclient_1920 = 2) {
-            %varclient_1922 = ~clientscript_6200($key0, %varclient_1922, %varclient_2386);
-            ~evalid_input_movecaret(lobbyscreen:com_368, lobbyscreen:com_369, %varclient_2386);
+            %varclient_1922 = ~clientscript_6200($key0, %varclient_1922, %evalid_input_2);
+            ~evalid_input_movecaret(lobbyscreen:com_368, lobbyscreen:com_369, %evalid_input_2);
         }
         return;
     case ^key_tab :
         if (%varclient_1920 = 1) {
             %varclient_1920 = 2;
-            $int4, $int5 = op497(string_length(%varclient_2386), 59375984);
+            $int4, $int5 = op497(string_length(%evalid_input_2), 59375984);
             ~evalid_input_movecaret_click($int4, $int5, lobbyscreen:com_368, lobbyscreen:com_369);
         } else if (%varclient_1920 = 2) {
             %varclient_1920 = 1;
-            $int4, $int5 = op497(string_length(%varclient_2385), 59375977);
+            $int4, $int5 = op497(string_length(%evalid_input_1), 59375977);
             ~evalid_input_movecaret_click($int4, $int5, lobbyscreen:com_361, lobbyscreen:com_362);
         }
     case null, ^key_backspace, ^key_del :
@@ -36,14 +36,14 @@ switch_int ($key0) {
                 return;
             }
             if (%varclient_1920 = 1) {
-                %varclient_2385, %varclient_1921 = ~add_to_inputstring_for_caret(%varclient_1921, %varclient_2385, $int3, $key0, $char1);
-                if_settext($component2, %varclient_2385);
-                ~evalid_input_movecaret(lobbyscreen:com_361, lobbyscreen:com_362, %varclient_2385);
+                %evalid_input_1, %varclient_1921 = ~add_to_inputstring_for_caret(%varclient_1921, %evalid_input_1, $int3, $key0, $char1);
+                if_settext($component2, %evalid_input_1);
+                ~evalid_input_movecaret(lobbyscreen:com_361, lobbyscreen:com_362, %evalid_input_1);
                 return;
             } else if (%varclient_1920 = 2) {
-                %varclient_2386, %varclient_1922 = ~add_to_inputstring_for_caret(%varclient_1922, %varclient_2386, $int3, $key0, $char1);
-                if_settext($component2, %varclient_2386);
-                ~evalid_input_movecaret(lobbyscreen:com_368, lobbyscreen:com_369, %varclient_2386);
+                %evalid_input_2, %varclient_1922 = ~add_to_inputstring_for_caret(%varclient_1922, %evalid_input_2, $int3, $key0, $char1);
+                if_settext($component2, %evalid_input_2);
+                ~evalid_input_movecaret(lobbyscreen:com_368, lobbyscreen:com_369, %evalid_input_2);
                 return;
             }
         }

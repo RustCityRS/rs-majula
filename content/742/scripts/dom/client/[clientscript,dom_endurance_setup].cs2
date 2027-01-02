@@ -36,14 +36,14 @@ if (%varplayerbit_9990 > 0) {
 %tooltip_built = 0;
 sound_vorbis_volume(vorbis_8099, 1, 0, 255);
 if ($int1 = 0) {
-    %varclient_1678 = calc(1 + random(48));
-    %varclient_1679 = 30;
-    %varclient_1677 = $int0;
+    %dom_boss_shown = calc(1 + random(48));
+    %dom_boss_random_loop = 30;
+    %dom_boss_assignment = $int0;
     if_sethide(interface_1173:com_54, true);
     if_setontimer(interface_1173:com_8, "dom_endurance_randomise");
 } else {
-    %varclient_1677 = $int0;
-    $struct2 = enum(int, struct, enum_5213, %varclient_1677);
+    %dom_boss_assignment = $int0;
+    $struct2 = enum(int, struct, enum_5213, %dom_boss_assignment);
     $string0 = struct_param($struct2, param_2095);
     $string1 = struct_param($struct2, param_2184);
     $graphic3 = struct_param($struct2, param_2101);

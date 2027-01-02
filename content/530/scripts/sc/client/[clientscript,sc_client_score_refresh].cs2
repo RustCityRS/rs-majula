@@ -61,14 +61,14 @@ if (%sc_client_collect_sc > 0 | %sc_client_damage_sc > 0) {
     if_settext(sc_scores:deposit_award_sc, tostring(%sc_client_deposit_sc));
     if_settext(sc_scores:best_award_sc, tostring(%sc_client_best_sc));
     if_settext(sc_scores:useless_award_sc, tostring(%sc_client_useless_sc));
-    if_settext(sc_scores:process_award_pl, %varclient_676);
-    if_settext(sc_scores:gather_award_pl, %varclient_677);
-    if_settext(sc_scores:kill_award_pl, %varclient_678);
-    if_settext(sc_scores:death_award_pl, %varclient_679);
-    if_settext(sc_scores:damage_award_pl, %varclient_680);
-    if_settext(sc_scores:deposit_award_pl, %varclient_681);
-    if_settext(sc_scores:best_award_pl, %varclient_682);
-    if_settext(sc_scores:useless_award_pl, %varclient_683);
+    if_settext(sc_scores:process_award_pl, %sc_client_process_pl);
+    if_settext(sc_scores:gather_award_pl, %sc_client_collect_pl);
+    if_settext(sc_scores:kill_award_pl, %sc_client_kill_pl);
+    if_settext(sc_scores:death_award_pl, %sc_client_death_pl);
+    if_settext(sc_scores:damage_award_pl, %sc_client_damage_pl);
+    if_settext(sc_scores:deposit_award_pl, %sc_client_deposit_pl);
+    if_settext(sc_scores:best_award_pl, %sc_client_best_pl);
+    if_settext(sc_scores:useless_award_pl, %sc_client_useless_pl);
     if (%sc_client_process_t > 0) {
         if_settext(sc_scores:process_award_t, tostring(%sc_client_process_t));
     }

@@ -1,6 +1,6 @@
 // 221
 [proc,snapshot_enter_ignore_mode]
-if (compare(%varclient_1112, ^string_empty) = 0) {
+if (compare(%snapshot_name, ^string_empty) = 0) {
     ~closemodals;
     return;
 }
@@ -19,4 +19,4 @@ if_sethide(snapshot_main_v2:ignore_layer, false);
 if_sethide(snapshot_main_v2:name_blackout_layer, true);
 if_sethide(snapshot_main_v2:offence_blackout_layer, true);
 if_sethide(snapshot_main_v2:ignore_blackout_layer, true);
-if_settext(snapshot_main_v2:ignore_player_name_txt, "Ignore <%varclient_1112>?");
+if_settext(snapshot_main_v2:ignore_player_name_txt, "Ignore <%snapshot_name>?");

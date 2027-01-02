@@ -9,7 +9,7 @@ switch_int ($int0) {
         }
         if (friend_test($string0) = true) {
             if (map_quickchat = false & userdetail_quickchat = false) {
-                %varclient_1650 = true;
+                %private_message_in_progress = true;
                 %friendtomessage = $string0;
                 ~chatdefault_init_inputline(false);
                 return;

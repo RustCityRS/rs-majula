@@ -148,7 +148,7 @@ width=135
 height=20
 xmode=abs_centre
 layer=com_24
-onvarctransmit=deadly_row_energy_value{varclient_1536}
+onvarctransmit=deadly_row_energy_value{deadly_hunting_side_energy}
 
 // 302:15
 [com_15]
@@ -254,7 +254,7 @@ height=95
 xmode=abs_centre
 onmouseleave=deltooltip(interface_302:com_81)
 onmouserepeat=clientscript_1160(event_com, event_comsubid, interface_302:com_81, "Find the creature without making too many mistakes.", 50, 150)
-onvarctransmit=clientscript_4679{varclient_1535}
+onvarctransmit=clientscript_4679{deadly_hunting_side_state}
 
 // 302:24
 [com_24]

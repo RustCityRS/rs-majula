@@ -25,7 +25,7 @@ if ($int1 = 6 | $int1 = 10) {
 } else if ($int1 = 0) {
     if_setsize(lobbyscreen:input_window, 386, 136, ^setsize_abs, ^setsize_abs);
     if_setsize(lobbyscreen:input_text, 0, 12, ^setsize_minus, ^setsize_abs);
-    %varclient_1650 = true;
+    %private_message_in_progress = true;
 }
 if ($int2 = 0) {
     if_setsize(lobbyscreen:input_ok, 0, 0, ^setsize_minus, ^setsize_minus);

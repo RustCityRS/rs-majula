@@ -1,7 +1,7 @@
 // 5598
 [clientscript,xmas11_cutscene](component $component0)
 def_coord $coord1 = ~coord_0_0(coord);
-switch_int (%varclient_1749) {
+switch_int (%xmas11_cutscene_tracker) {
     case 1 :
         ~tutorial3_fadein(75, $component0);
         ~xmas11_setup_cooking_spline($coord1);

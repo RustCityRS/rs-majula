@@ -11,14 +11,14 @@ if (%tutorial < 1000 & %tutorial_version = 2) {
 if (getwindowmode >= ^windowmode_resizable) {
     if_sethide(toplevel_fullscreen:chattop, false);
 }
-%varclient_655 = $string0;
+%friendtomessage = $string0;
 if_sethide(chattop:mes_layer, false);
 if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
-if_settext(chattop:mes_text, "Enter message to send to <%varclient_655>");
+if_settext(chattop:mes_text, "Enter message to send to <%friendtomessage>");
 if_settext(chattop:mes_text2, "*");
 %meslayermode = 6;
-%varclient_654 = ^string_empty;
+%meslayerinput = ^string_empty;
 if_setonclick(chattop:mes_layer, null);
 ~clientscript_2026;
 if_setonkey(chattop:mes_text2, "clientscript_112(event_keycode, event_keychar)");

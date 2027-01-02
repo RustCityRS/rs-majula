@@ -3,27 +3,27 @@
 switch_int ($key0) {
     case ^key_return :
         if (%meslayermode = 12) {
-            ~clanwars_caller_setname(%varclient_1110);
+            ~clanwars_caller_setname(%meslayerinput);
             return;
         }
-        if (string_length(%varclient_1110) > 0) {
+        if (string_length(%meslayerinput) > 0) {
             if (%meslayermode = 13) {
-                resume_stringdialog(%varclient_1110);
+                resume_stringdialog(%meslayerinput);
             } else if (%meslayermode = 4 | %meslayermode = 5) {
                 if (ignore_count < 0) {
                     mes("Unable to update Ignore List: system busy");
                 } else if (%meslayermode = 4) {
-                    ignore_add(%varclient_1110);
+                    ignore_add(%meslayerinput);
                 } else if (%meslayermode = 5) {
-                    ignore_del(%varclient_1110);
+                    ignore_del(%meslayerinput);
                 }
             } else if (%meslayermode < 7) {
                 if (friend_count < 0) {
                     mes("Unable to complete action - system busy");
                 } else if (%meslayermode = 2) {
-                    friend_add(%varclient_1110);
+                    friend_add(%meslayerinput);
                 } else if (%meslayermode = 3) {
-                    friend_del(%varclient_1110);
+                    friend_del(%meslayerinput);
                 } else if (%meslayermode = 6) {
                     if (chat_getfilter_private = ^chatfilter_off) {
                         chat_setfilter(chat_getfilter_public, ^chatfilter_friends, chat_getfilter_trade);
@@ -31,34 +31,34 @@ switch_int ($key0) {
                         ~rebuildchatbox;
                         ~rebuildpmbox;
                     }
-                    chat_sendprivate(%varclient_1111, %varclient_1110);
+                    chat_sendprivate(%friendtomessage, %meslayerinput);
                 }
             } else if (%meslayermode = 11) {
                 ~bank_v2_confirmsearch;
             } else if (%meslayermode = 7) {
-                %varclient_1110 = ~find_and_replace(%varclient_1110, "K", "000");
-                %varclient_1110 = ~find_and_replace(%varclient_1110, "k", "000");
-                %varclient_1110 = ~find_and_replace(%varclient_1110, "M", "000000");
-                %varclient_1110 = ~find_and_replace(%varclient_1110, "m", "000000");
+                %meslayerinput = ~find_and_replace(%meslayerinput, "K", "000");
+                %meslayerinput = ~find_and_replace(%meslayerinput, "k", "000");
+                %meslayerinput = ~find_and_replace(%meslayerinput, "M", "000000");
+                %meslayerinput = ~find_and_replace(%meslayerinput, "m", "000000");
                 if (map_lang = 1) {
-                    %varclient_1110 = ~find_and_replace(%varclient_1110, "T", "000");
-                    %varclient_1110 = ~find_and_replace(%varclient_1110, "t", "000");
+                    %meslayerinput = ~find_and_replace(%meslayerinput, "T", "000");
+                    %meslayerinput = ~find_and_replace(%meslayerinput, "t", "000");
                 }
-                resume_countdialog(%varclient_1110);
+                resume_countdialog(%meslayerinput);
             } else if (%meslayermode = 8) {
-                %varclient_1289 = escape(%varclient_1110);
+                %last_namedialog = escape(%meslayerinput);
                 %last_namedialog_init = true;
-                resume_namedialog(%varclient_1110);
+                resume_namedialog(%meslayerinput);
             } else if (%meslayermode = 9) {
-                if (compare(lowercase(%varclient_1110), lowercase(%varclient_1121)) ! 0) {
-                    resume_stringdialog(%varclient_1110);
+                if (compare(lowercase(%meslayerinput), lowercase(%loginscreen_password)) ! 0) {
+                    resume_stringdialog(%meslayerinput);
                 } else {
                     mes("Please do not enter your password here!");
                 }
             } else if (%meslayermode = 10) {
-                %varclient_1290 = escape(%varclient_1110);
+                %last_clanchannelowner = escape(%meslayerinput);
                 %last_clanchannelowner_init = true;
-                clan_joinchat(%varclient_1110);
+                clan_joinchat(%meslayerinput);
             }
         }
         if_sethide(chattop:mes_layer, true);
@@ -71,7 +71,7 @@ switch_int ($key0) {
         return;
     case ^key_escape :
         if (%meslayermode = 12) {
-            ~clanwars_caller_setname(%varclient_1126);
+            ~clanwars_caller_setname(%clanwars_caller);
             ~meslayer_close(0);
         }
         return;
@@ -79,20 +79,20 @@ switch_int ($key0) {
         if (keyheld_shift = false) {
             return;
         }
-        %meslayer_caret = ~caret_movecaret_key($key0, %meslayer_caret, %varclient_1110);
+        %meslayer_caret = ~caret_movecaret_key($key0, %meslayer_caret, %meslayerinput);
     case default :
         switch_int (%meslayermode) {
             case 6, 9, 11 :
-                %varclient_1110, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %varclient_1110, 0, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 0, $key0, $char1);
             case 7 :
-                %varclient_1110, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %varclient_1110, 6, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 6, $key0, $char1);
             case 13 :
-                %varclient_1110, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %varclient_1110, 5, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 5, $key0, $char1);
             case default :
-                %varclient_1110, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %varclient_1110, 2, $key0, $char1);
+                %meslayerinput, %meslayer_caret = ~add_to_inputstring_for_caret(%meslayer_caret, %meslayerinput, 2, $key0, $char1);
         }
 }
-if_settext(chattop:mes_text2, escape(%varclient_1110));
+if_settext(chattop:mes_text2, escape(%meslayerinput));
 ~meslayer_movecaret;
 if (%meslayermode = 11) {
     ~bank_v2_search_update;

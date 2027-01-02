@@ -1,8 +1,8 @@
 // 5192
 [proc,hcape_init_dynamic_content]
-%varclient_1595 = ~hcape_get_current_tier;
-%varclient_1594 = ~hcape_get_current_tasks_done;
-%varclient_1596 = -1;
+%hcape_current_tier = ~hcape_get_current_tier;
+%hcape_task_count = ~hcape_get_current_tasks_done;
+%hcape_active_goal = -1;
 ~hcape_create_goal_icons;
 ~hcape_update_tier_display;
 ~hcape_update_tab_tier;

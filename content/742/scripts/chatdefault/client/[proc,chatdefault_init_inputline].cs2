@@ -36,7 +36,7 @@ if ($boolean0 = true & (userdetail_quickchat = true | map_quickchat = true)) {
     if_sethide(chatdefault:caret, true);
     return;
 }
-if (%varclient_1650 = true) {
+if (%private_message_in_progress = true) {
     if_settext(chatdefault:com_53, "To <%friendtomessage>:");
 } else if (%varclient_1651 = 2) {
     if_settext(chatdefault:com_53, "Clan Chat<img=3>:");

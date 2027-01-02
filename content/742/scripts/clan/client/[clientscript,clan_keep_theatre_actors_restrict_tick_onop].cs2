@@ -1,9 +1,9 @@
 // 5331
 [clientscript,clan_keep_theatre_actors_restrict_tick_onop]
-if (%varclient_1606 = 1) {
-    %varclient_1606 = 0;
+if (%clan_stronghold_keep_theatre_stage_restricted = 1) {
+    %clan_stronghold_keep_theatre_stage_restricted = 0;
 } else {
-    %varclient_1606 = 1;
+    %clan_stronghold_keep_theatre_stage_restricted = 1;
 }
 ~clan_keep_theatre_actors_refresh_client;
 return;

@@ -4,9 +4,9 @@ def_int $int0 = 0;
 def_int $int1 = 0;
 def_int $int2 = 0;
 def_string $string0 = ^string_empty;
-%varclient_1563 = max(calc(%varclient_1563 - 1), 0);
-if (calc(%varclient_1563 % 50) = 0) {
-    $int2 = calc(%varclient_1563 / 50);
+%clan_access_countdown_timer = max(calc(%clan_access_countdown_timer - 1), 0);
+if (calc(%clan_access_countdown_timer % 50) = 0) {
+    $int2 = calc(%clan_access_countdown_timer / 50);
     $int1 = calc($int2 % 60);
     $int0 = calc($int2 / 60);
     $string0 = "<tostring($int0)>:";
@@ -17,7 +17,7 @@ if (calc(%varclient_1563 % 50) = 0) {
     }
     if_settext(interface_800:com_6, $string0);
 }
-if (%varclient_1563 <= 0) {
+if (%clan_access_countdown_timer <= 0) {
     if_setontimer(interface_800:com_6, null);
     if_close;
 }

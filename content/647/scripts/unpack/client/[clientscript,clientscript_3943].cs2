@@ -10,6 +10,6 @@ if_sethide(playerdesign4:customise_page, true);
 if_setonkey(playerdesign4:com_177, "clientscript_3944(event_keycode, event_keychar, true)");
 if_setonclick(playerdesign4:com_182, "create_movecaret_click(event_mousex, playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, 16)");
 %login_caret = 0;
-%varclient_1849 = ^string_empty;
+%create_displayname = ^string_empty;
 %create_displayname_in_progress = false;
-~create_movecaret(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, %varclient_1849, 16);
+~create_movecaret(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, %create_displayname, 16);

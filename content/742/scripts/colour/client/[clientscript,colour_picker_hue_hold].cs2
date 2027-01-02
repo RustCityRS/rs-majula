@@ -1,7 +1,7 @@
 // 5160
 [clientscript,colour_picker_hue_hold](component $component0, component $component1, component $component2, int $int3, int $int4)
-if (%varclient_1592 ! $int3 | %varclient_1593 ! $int4) {
-    %varclient_1592 = $int3;
-    %varclient_1593 = $int4;
+if (%colour_picker_x_last ! $int3 | %colour_picker_y_last ! $int4) {
+    %colour_picker_x_last = $int3;
+    %colour_picker_y_last = $int4;
     ~colour_picker_h_choose($component0, $component1, $component2, $int3, $int4);
 }

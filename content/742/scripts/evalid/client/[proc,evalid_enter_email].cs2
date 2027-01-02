@@ -1,6 +1,6 @@
 // 6203
 [proc,evalid_enter_email]
-if (compare(%varclient_2385, %varclient_2386) ! 0 & (string_length(%varclient_2385) > 0 | string_length(%varclient_2386) > 0)) {
+if (compare(%evalid_input_1, %evalid_input_2) ! 0 & (string_length(%evalid_input_1) > 0 | string_length(%evalid_input_2) > 0)) {
     ~lobby_popup(-5, 1, "Please ensure both email addresses are the same.", 0, "loadingwheel,9", 0, -1, ^string_empty, ^string_empty, 1, "Back", "Back");
     return;
 }
@@ -13,4 +13,4 @@ if (%create_send_me_news = true) {
     $int0 = 1;
     $int1 = 1;
 }
-op560(%varclient_2385, 1, $int0, $int1);
+op560(%evalid_input_1, 1, $int0, $int1);

@@ -17,14 +17,14 @@ if_setonclick(chattop:mes_layer, null);
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 cc_create(chattop:mes_layer, ^iftype_text, 0);
 ~meslayer_setupdynamicbutton;
-if (%last_clanchannelowner_init = true & string_length(%varclient_1290) > 0) {
-    cc_settext("Last name entered: <%varclient_1290>");
+if (%last_clanchannelowner_init = true & string_length(%last_clanchannelowner) > 0) {
+    cc_settext("Last name entered: <%last_clanchannelowner>");
 } else {
-    %varclient_1290 = removetags(chat_playername_unfiltered);
+    %last_clanchannelowner = removetags(chat_playername_unfiltered);
     %last_clanchannelowner_init = true;
-    cc_settext("Your name: <%varclient_1290>");
+    cc_settext("Your name: <%last_clanchannelowner>");
 }
 cc_setop(1, "Use:");
-cc_setopbase("<col=ff9040><removetags(%varclient_1290)></col>");
-cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %varclient_1290)");
+cc_setopbase("<col=ff9040><removetags(%last_clanchannelowner)></col>");
+cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %last_clanchannelowner)");
 ~clientscript_1188;

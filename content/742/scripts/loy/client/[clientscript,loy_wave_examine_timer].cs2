@@ -1,14 +1,14 @@
 // 4686
 [clientscript,loy_wave_examine_timer]
-if (%varclient_1538 >= 160) {
+if (%loy_wave_examine >= 160) {
     return;
-} else if (%varclient_1539 = 1) {
-    %varclient_1538 = 160;
+} else if (%loy_wave_examine_stop = 1) {
+    %loy_wave_examine = 160;
     if_setposition(interface_447:com_15, 0, 75, ^setpos_abs_left, ^setpos_abs_top);
     return;
-} else if (%varclient_1538 = 158) {
+} else if (%loy_wave_examine = 158) {
     if_sethide(interface_447:com_15, true);
 } else {
-    if_setposition(interface_447:com_15, calc(-2 - %varclient_1538), 75, ^setpos_abs_left, ^setpos_abs_top);
-    %varclient_1538 = calc(%varclient_1538 + 2);
+    if_setposition(interface_447:com_15, calc(-2 - %loy_wave_examine), 75, ^setpos_abs_left, ^setpos_abs_top);
+    %loy_wave_examine = calc(%loy_wave_examine + 2);
 }

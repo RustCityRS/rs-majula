@@ -4,16 +4,16 @@ def_int $int1 = ~login_getreply;
 if ($int1 = -3 | $int1 = 21 | $int1 = 1) {
     return;
 }
-if_settext(login:username, %varclient_1551);
+if_settext(login:username, %loginscreen_username);
 if_settext(login:password, ~login_obscurepassword(%loginscreen_password));
-if (string_length(%varclient_1551) > 0) {
+if (string_length(%loginscreen_username) > 0) {
     %loginscreen_focus = 4;
 } else {
     %loginscreen_focus = 3;
 }
 if (%loginscreen_focus = 3) {
-    %login_caret = string_length(%varclient_1551);
-    ~login_movecaret(login:username_layer, login:username, login:username_caret, %varclient_1551, 3);
+    %login_caret = string_length(%loginscreen_username);
+    ~login_movecaret(login:username_layer, login:username, login:username_caret, %loginscreen_username, 3);
 } else {
     %login_caret = string_length(~login_obscurepassword(%loginscreen_password));
     ~login_movecaret(login:password_layer, login:password, login:password_caret, ~login_obscurepassword(%loginscreen_password), 4);

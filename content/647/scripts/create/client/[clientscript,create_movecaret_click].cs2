@@ -6,11 +6,11 @@ if (create_reply = -3) {
 def_string $string0 = ^string_empty;
 switch_int ($int4) {
     case 6 :
-        $string0 = %varclient_1641;
+        $string0 = %create_username;
     case 14 :
         $string0 = %varclient_1845;
     case 7 :
-        $string0 = ~login_obscurepassword(%varclient_1643);
+        $string0 = ~login_obscurepassword(%create_password1);
     case 8 :
         $string0 = ~login_obscurepassword(%varclient_1644);
     case 15 :
@@ -18,7 +18,7 @@ switch_int ($int4) {
             $string0 = tostring(%create_age);
         }
     case 16 :
-        $string0 = %varclient_1849;
+        $string0 = %create_displayname;
 }
 %login_caret = ~clientscript_1401($int0, $string0, verdana_11pt_regular, 0);
 ~create_movecaret($component1, $component2, $component3, $string0, $int4);

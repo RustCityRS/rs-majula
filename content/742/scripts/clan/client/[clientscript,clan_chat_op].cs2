@@ -21,7 +21,7 @@ if (activeclanchannel_find_affined = true) {
     mes("You must be in a clan to do that.");
 }
 if ($int2 = 1) {
-    %varclient_1650 = true;
+    %private_message_in_progress = true;
     %friendtomessage = $string0;
     ~chatdefault_init_inputline(false);
     return;

@@ -10,7 +10,7 @@ if ($maparea1 = null) {
     return;
 }
 ~worldmap_overlay_clear(worldmap:worldmap_overlay);
-%varclient_1119 = ^string_empty;
+%worldmap_findtext = ^string_empty;
 ~worldmap_resetsearchbox(worldmap:findbox_text);
 if_settext(worldmap:mapname, worldmap_getmapname($maparea1));
 ~deltooltip_action(worldmap:tooltip);

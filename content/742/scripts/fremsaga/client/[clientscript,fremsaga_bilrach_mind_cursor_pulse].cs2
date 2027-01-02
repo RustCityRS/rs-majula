@@ -1,13 +1,13 @@
 // 6134
 [clientscript,fremsaga_bilrach_mind_cursor_pulse](int $int0)
-def_int $int1 = %varclient_1891;
-%varclient_1891 = calc(%varclient_1891 + $int0);
-if (%varclient_1891 > 300) {
-    %varclient_1891 = calc(%varclient_1891 - 300);
+def_int $int1 = %fremsaga_bilrach_mind_cursor_animation_counter;
+%fremsaga_bilrach_mind_cursor_animation_counter = calc(%fremsaga_bilrach_mind_cursor_animation_counter + $int0);
+if (%fremsaga_bilrach_mind_cursor_animation_counter > 300) {
+    %fremsaga_bilrach_mind_cursor_animation_counter = calc(%fremsaga_bilrach_mind_cursor_animation_counter - 300);
 }
-def_int $int2 = %varclient_1891;
+def_int $int2 = %fremsaga_bilrach_mind_cursor_animation_counter;
 def_int $int3 = calc(300 / 2);
-if ($int1 <= $int3 & %varclient_1891 >= $int3) {
+if ($int1 <= $int3 & %fremsaga_bilrach_mind_cursor_animation_counter >= $int3) {
     switch_int ($int0) {
         case 4 :
             sound_vorbis_volume(vorbis_14584, 1, 0, 50);

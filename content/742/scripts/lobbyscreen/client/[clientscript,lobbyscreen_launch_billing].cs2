@@ -1,7 +1,7 @@
 // 5950
 [clientscript,lobbyscreen_launch_billing]
-if (%varclient_1791 = false) {
-    %varclient_1791 = true;
+if (%lobby_subscribe_flag = false) {
+    %lobby_subscribe_flag = true;
     %varclient_1795 = clientclock;
     if_setontimer(lobbyscreen:com_236, "lobbyscreen_lightboxdelay_timer");
 }

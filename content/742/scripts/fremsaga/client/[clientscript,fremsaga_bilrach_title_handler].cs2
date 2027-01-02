@@ -1,41 +1,41 @@
 // 6152
 [clientscript,fremsaga_bilrach_title_handler](int $int0)
-%varclient_1888 = calc(%varclient_1888 + 1);
+%fremsaga_bilrach_title_counter = calc(%fremsaga_bilrach_title_counter + 1);
 switch_int ($int0) {
     case 1 :
-        if (%varclient_1888 > 50) {
-            %varclient_1888 = 0;
+        if (%fremsaga_bilrach_title_counter > 50) {
+            %fremsaga_bilrach_title_counter = 0;
             if_settrans(interface_1268:com_2, 255);
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(2)");
         } else {
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(1)");
-            if_settrans(interface_1268:com_2, scale(%varclient_1888, 50, 255));
+            if_settrans(interface_1268:com_2, scale(%fremsaga_bilrach_title_counter, 50, 255));
         }
     case 2 :
-        if (%varclient_1888 > 150) {
-            %varclient_1888 = 0;
+        if (%fremsaga_bilrach_title_counter > 150) {
+            %fremsaga_bilrach_title_counter = 0;
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(3)");
         } else {
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(2)");
         }
     case 3 :
-        if (%varclient_1888 > 50) {
-            %varclient_1888 = 0;
+        if (%fremsaga_bilrach_title_counter > 50) {
+            %fremsaga_bilrach_title_counter = 0;
             if_settrans(interface_1268:com_2, 0);
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(4)");
             if_sethide(interface_1268:com_2, true);
             if_sethide(interface_1268:com_1, true);
         } else {
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(3)");
-            if_settrans(interface_1268:com_2, calc(255 - scale(%varclient_1888, 50, 255)));
+            if_settrans(interface_1268:com_2, calc(255 - scale(%fremsaga_bilrach_title_counter, 50, 255)));
         }
     case 4 :
-        if (%varclient_1888 > 150) {
-            %varclient_1888 = 0;
+        if (%fremsaga_bilrach_title_counter > 150) {
+            %fremsaga_bilrach_title_counter = 0;
             if_settrans(interface_1268:com_0, 255);
             if_setontimer(interface_1268:com_0, null);
         } else {
             if_setontimer(interface_1268:com_0, "fremsaga_bilrach_title_handler(4)");
-            if_settrans(interface_1268:com_0, scale(%varclient_1888, 150, 255));
+            if_settrans(interface_1268:com_0, scale(%fremsaga_bilrach_title_counter, 150, 255));
         }
 }

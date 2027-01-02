@@ -19,13 +19,13 @@ if ($obj2 = null | inv_total($inv0, $obj2) = -1) {
 if_setcolour(interface_1265:com_204, 0xe5b051);
 if_settext(interface_1265:com_39, oc_name($obj2));
 if_setobject(interface_1265:com_41, $obj2, -1);
-if_settext(interface_1265:com_40, %varclient_2384);
+if_settext(interface_1265:com_40, %shop_item_description);
 def_int $int3 = ~buyprice_total($obj2, %varplayer_2564);
 if ($inv0 = inv) {
     if_settext(interface_1265:com_78, "Value:");
     if_settext(interface_1265:com_204, "Sell");
     $int3 = ~sellprice_total($obj2, %varplayer_2564);
-    if (testbit(%varclient_1879, $int1) = ^false) {
+    if (testbit(%shop_inventory_sell_status, $int1) = ^false) {
         $int3 = -1;
     }
 } else if ($inv0 = %shop_sample) {
@@ -68,16 +68,16 @@ if ($int3 ! -1) {
     if_sethide(interface_1265:com_82, true);
     if_sethide(interface_1265:com_202, true);
 }
-if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%varclient_1876 >= 0 & %varclient_1876 < 30 | %varclient_1876 = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
+if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
     if_sethide(interface_1265:com_172, true);
 }
 def_component $component6 = interface_1265:com_20;
-if (%varclient_1881 ! null & %varclient_1880 ! -1) {
+if (%shop_previously_viewed_inventory ! null & %shop_previously_viewed_slot ! -1) {
     if_sethide(interface_1266:com_3, true);
-    if (%varclient_1881 = %shop_sample) {
+    if (%shop_previously_viewed_inventory = %shop_sample) {
         $component6 = interface_1265:com_21;
     }
-    if (cc_find($component6, %varclient_1880) = true) {
+    if (cc_find($component6, %shop_previously_viewed_slot) = true) {
         cc_setonmouseover("shop_item_hover(%varplayerbit_11055, 0, 1, event_com, event_comsubid)");
         cc_setonmouseleave("shop_item_hover(%varplayerbit_11055, 0, 0, event_com, event_comsubid)");
         if (%varplayerbit_11055 = 0) {
@@ -105,8 +105,8 @@ if ($inv0 = %varplayer_2561) {
             cc_setgraphic(graphic_10456);
         }
     }
-    %varclient_1881 = $inv0;
-    %varclient_1880 = $int1;
+    %shop_previously_viewed_inventory = $inv0;
+    %shop_previously_viewed_slot = $int1;
 }
 def_string $string0 = ~obj_warning_arg($obj2);
 ~deltooltip_action(interface_1265:com_89);

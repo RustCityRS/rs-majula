@@ -35,8 +35,8 @@ switch_int (%varplayerbit_9539) {
         if_settext(interface_1113:com_8, "Well done, everyone!");
     case 4 :
         if_settext(interface_1113:com_4, "And the winner is:");
-        if (string_length(%varclient_2151) > 0) {
-            if_settext(interface_1113:com_6, %varclient_2151);
+        if (string_length(%clan_field_setup_name) > 0) {
+            if_settext(interface_1113:com_6, %clan_field_setup_name);
         } else {
             if_settext(interface_1113:com_6, "... missing!");
         }

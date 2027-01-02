@@ -1,9 +1,9 @@
 // 5610
 [proc,xmas11_update_timmy_bar]
-if (%varclient_1750 < 0) {
-    %varclient_1750 = 0;
+if (%xmas11_timmy_annoy_percent < 0) {
+    %xmas11_timmy_annoy_percent = 0;
 }
-if (%varclient_1750 > 100) {
-    %varclient_1750 = 100;
+if (%xmas11_timmy_annoy_percent > 100) {
+    %xmas11_timmy_annoy_percent = 100;
 }
-~xmas11_aif_progressbar_set(%varclient_1750, interface_1195:com_17);
+~xmas11_aif_progressbar_set(%xmas11_timmy_annoy_percent, interface_1195:com_17);

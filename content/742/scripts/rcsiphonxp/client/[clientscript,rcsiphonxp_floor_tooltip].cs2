@@ -1,6 +1,6 @@
 // 6159
 [clientscript,rcsiphonxp_floor_tooltip](component $component0, component $component1)
-switch_int (%varclient_1917) {
+switch_int (%rcsiphonxp_current_floor_client) {
     case 1 :
         ~addtooltip_action_dynamic($component0, -1, $component1, "Current Floor: Bottom Floor", 25, 190);
     case 2 :

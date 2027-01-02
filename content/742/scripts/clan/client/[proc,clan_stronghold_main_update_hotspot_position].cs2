@@ -7,14 +7,14 @@ def_component $component4 = ~clan_stronghold_main_hotspot_id_to_parent_component
 def_int $int5 = -1;
 def_int $int6 = -1;
 def_int $int7 = 1;
-if (%varclient_1794 = 1) {
+if (%clan_stronghold_main_map_next_week = 1) {
     $int7 = 0;
 }
 def_int $int8 = 0;
 def_int $int9 = 0;
 def_component $component10 = null;
 if (op718 = 1) {
-    if (%varclient_1794 = 0) {
+    if (%clan_stronghold_main_map_next_week = 0) {
         $struct1 = ~clan_citadel_get_coord_struct(%varclan_2598, %varclan_2580);
         $struct2 = ~clan_citadel_get_npc_coord_struct(%varclan_2598, %varclan_2580);
     } else {

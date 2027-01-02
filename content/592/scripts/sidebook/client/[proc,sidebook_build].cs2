@@ -30,103 +30,103 @@ if (%sidebook_currentpage > 0) {
     cc_setcolour(0xff981f);
     switch_int (%sidebook_currentpage) {
         case 1 :
-            cc_settext(%varclient_1161);
+            cc_settext(%sidebook_page1);
         case 2 :
-            cc_settext(%varclient_1162);
+            cc_settext(%sidebook_page2);
         case 3 :
-            cc_settext(%varclient_1163);
+            cc_settext(%sidebook_page3);
         case 4 :
-            cc_settext(%varclient_1164);
+            cc_settext(%sidebook_page4);
         case 5 :
-            cc_settext(%varclient_1165);
+            cc_settext(%sidebook_page5);
         case 6 :
-            cc_settext(%varclient_1166);
+            cc_settext(%sidebook_page6);
         case 7 :
-            cc_settext(%varclient_1167);
+            cc_settext(%sidebook_page7);
         case 8 :
-            cc_settext(%varclient_1168);
+            cc_settext(%sidebook_page8);
         case 9 :
-            cc_settext(%varclient_1169);
+            cc_settext(%sidebook_page9);
         case 10 :
-            cc_settext(%varclient_1170);
+            cc_settext(%sidebook_page10);
         case 11 :
-            cc_settext(%varclient_1171);
+            cc_settext(%sidebook_page11);
         case 12 :
-            cc_settext(%varclient_1172);
+            cc_settext(%sidebook_page12);
         case 13 :
-            cc_settext(%varclient_1173);
+            cc_settext(%sidebook_page13);
         case 14 :
-            cc_settext(%varclient_1174);
+            cc_settext(%sidebook_page14);
         case 15 :
-            cc_settext(%varclient_1175);
+            cc_settext(%sidebook_page15);
         case 16 :
-            cc_settext(%varclient_1176);
+            cc_settext(%sidebook_page16);
         case 17 :
-            cc_settext(%varclient_1177);
+            cc_settext(%sidebook_page17);
         case 18 :
-            cc_settext(%varclient_1178);
+            cc_settext(%sidebook_page18);
         case 19 :
-            cc_settext(%varclient_1179);
+            cc_settext(%sidebook_page19);
         case 20 :
-            cc_settext(%varclient_1180);
+            cc_settext(%sidebook_page20);
         case 21 :
-            cc_settext(%varclient_1181);
+            cc_settext(%sidebook_page21);
         case 22 :
-            cc_settext(%varclient_1182);
+            cc_settext(%sidebook_page22);
         case 23 :
-            cc_settext(%varclient_1183);
+            cc_settext(%sidebook_page23);
         case 24 :
-            cc_settext(%varclient_1184);
+            cc_settext(%sidebook_page24);
         case 25 :
-            cc_settext(%varclient_1185);
+            cc_settext(%sidebook_page25);
         case 26 :
-            cc_settext(%varclient_1186);
+            cc_settext(%sidebook_page26);
         case 27 :
-            cc_settext(%varclient_1187);
+            cc_settext(%sidebook_page27);
         case 28 :
-            cc_settext(%varclient_1188);
+            cc_settext(%sidebook_page28);
         case 29 :
-            cc_settext(%varclient_1189);
+            cc_settext(%sidebook_page29);
         case 30 :
-            cc_settext(%varclient_1190);
+            cc_settext(%sidebook_page30);
         case 31 :
-            cc_settext(%varclient_1191);
+            cc_settext(%sidebook_page31);
         case 32 :
-            cc_settext(%varclient_1192);
+            cc_settext(%sidebook_page32);
         case 33 :
-            cc_settext(%varclient_1193);
+            cc_settext(%sidebook_page33);
         case 34 :
-            cc_settext(%varclient_1194);
+            cc_settext(%sidebook_page34);
         case 35 :
-            cc_settext(%varclient_1195);
+            cc_settext(%sidebook_page35);
         case 36 :
-            cc_settext(%varclient_1196);
+            cc_settext(%sidebook_page36);
         case 37 :
-            cc_settext(%varclient_1197);
+            cc_settext(%sidebook_page37);
         case 38 :
-            cc_settext(%varclient_1198);
+            cc_settext(%sidebook_page38);
         case 39 :
-            cc_settext(%varclient_1199);
+            cc_settext(%sidebook_page39);
         case 40 :
-            cc_settext(%varclient_1200);
+            cc_settext(%sidebook_page40);
         case 41 :
-            cc_settext(%varclient_1201);
+            cc_settext(%sidebook_page41);
         case 42 :
-            cc_settext(%varclient_1202);
+            cc_settext(%sidebook_page42);
         case 43 :
-            cc_settext(%varclient_1203);
+            cc_settext(%sidebook_page43);
         case 44 :
-            cc_settext(%varclient_1204);
+            cc_settext(%sidebook_page44);
         case 45 :
-            cc_settext(%varclient_1205);
+            cc_settext(%sidebook_page45);
         case 46 :
-            cc_settext(%varclient_1206);
+            cc_settext(%sidebook_page46);
         case 47 :
-            cc_settext(%varclient_1207);
+            cc_settext(%sidebook_page47);
         case 48 :
-            cc_settext(%varclient_1208);
+            cc_settext(%sidebook_page48);
         case 49 :
-            cc_settext(%varclient_1209);
+            cc_settext(%sidebook_page49);
     }
     return;
 }
@@ -136,52 +136,52 @@ def_int $int5 = 0;
 while ($int4 < 16) {
     switch_int ($int4) {
         case 0 :
-            $string0 = %varclient_1145;
+            $string0 = %sidebook_page0_line0;
             $int5 = %sidebook_bookmark0;
         case 1 :
-            $string0 = %varclient_1146;
+            $string0 = %sidebook_page0_line1;
             $int5 = %sidebook_bookmark1;
         case 2 :
-            $string0 = %varclient_1147;
+            $string0 = %sidebook_page0_line2;
             $int5 = %sidebook_bookmark2;
         case 3 :
-            $string0 = %varclient_1148;
+            $string0 = %sidebook_page0_line3;
             $int5 = %sidebook_bookmark3;
         case 4 :
-            $string0 = %varclient_1149;
+            $string0 = %sidebook_page0_line4;
             $int5 = %sidebook_bookmark4;
         case 5 :
-            $string0 = %varclient_1150;
+            $string0 = %sidebook_page0_line5;
             $int5 = %sidebook_bookmark5;
         case 6 :
-            $string0 = %varclient_1151;
+            $string0 = %sidebook_page0_line6;
             $int5 = %sidebook_bookmark6;
         case 7 :
-            $string0 = %varclient_1152;
+            $string0 = %sidebook_page0_line7;
             $int5 = %sidebook_bookmark7;
         case 8 :
-            $string0 = %varclient_1153;
+            $string0 = %sidebook_page0_line8;
             $int5 = %sidebook_bookmark8;
         case 9 :
-            $string0 = %varclient_1154;
+            $string0 = %sidebook_page0_line9;
             $int5 = %sidebook_bookmark9;
         case 10 :
-            $string0 = %varclient_1155;
+            $string0 = %sidebook_page0_line10;
             $int5 = %sidebook_bookmark10;
         case 11 :
-            $string0 = %varclient_1156;
+            $string0 = %sidebook_page0_line11;
             $int5 = %sidebook_bookmark11;
         case 12 :
-            $string0 = %varclient_1157;
+            $string0 = %sidebook_page0_line12;
             $int5 = %sidebook_bookmark12;
         case 13 :
-            $string0 = %varclient_1158;
+            $string0 = %sidebook_page0_line13;
             $int5 = %sidebook_bookmark13;
         case 14 :
-            $string0 = %varclient_1159;
+            $string0 = %sidebook_page0_line14;
             $int5 = %sidebook_bookmark14;
         case 15 :
-            $string0 = %varclient_1160;
+            $string0 = %sidebook_page0_line15;
             $int5 = %sidebook_bookmark15;
         case default :
             $string0 = ^string_empty;

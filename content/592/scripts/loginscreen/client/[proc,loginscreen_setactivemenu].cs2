@@ -40,8 +40,8 @@ if ($component0 = loginscreen:com_395) {
         if_settext(loginscreen:com_445, ~world_x_pvp);
     }
     if_settext(loginscreen:username, %varclient_1120);
-    %varclient_1121 = ^string_empty;
-    if_settext(loginscreen:password, %varclient_1121);
+    %loginscreen_password = ^string_empty;
+    if_settext(loginscreen:password, %loginscreen_password);
     if (compare(%varclient_1120, ^string_empty) ! 0) {
         %loginscreen_focus = 2;
     } else {
@@ -50,7 +50,7 @@ if ($component0 = loginscreen:com_395) {
     ~loginscreen_setupscroll(290, 338, 49);
 } else {
     if_sethide(loginscreen:com_395, true);
-    %varclient_1121 = ^string_empty;
+    %loginscreen_password = ^string_empty;
     login_resetreply;
 }
 def_string $string0 = ^string_empty;

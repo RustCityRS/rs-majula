@@ -1,9 +1,9 @@
 // 6103
 [clientscript,shop_populate_description]
-if_settext(interface_1265:com_40, %varclient_2384);
+if_settext(interface_1265:com_40, %shop_item_description);
 def_string $string0 = ^string_empty;
 def_string $string1 = ^string_empty;
-switch_int (%varclient_1876) {
+switch_int (%shop_item_info) {
     case 0, 1, 3, 4, 5, 6 :
         $string0 = "This is a piece of apparel.";
     case 2, 7 :
@@ -30,7 +30,7 @@ switch_int (%varclient_1876) {
         $string0 = "This is a magic rune.";
 }
 if_settext(interface_1265:com_43, $string0);
-switch_int (%varclient_1876) {
+switch_int (%shop_item_info) {
     case 0 :
         $string1 = "It is worn on the head.";
     case 1 :
@@ -107,7 +107,7 @@ switch_int (%varclient_1876) {
         $string1 = "It is mainly used in dungeoneering.";
 }
 if_settext(interface_1265:com_44, $string1);
-if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%varclient_1876 >= 0 & %varclient_1876 < 30 | %varclient_1876 = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
+if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
     if_sethide(interface_1265:com_172, true);
 } else {
     if_sethide(interface_1265:com_172, false);

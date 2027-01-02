@@ -14,7 +14,7 @@ if (~clan_permissions_rank_data_recieved = 1) {
     if_sethide(clansettings:com_459, true);
     if_sethide(clansettings:com_467, true);
     if_sethide(clansettings:com_475, true);
-    switch_int (%varclient_1569) {
+    switch_int (%clan_permissions_rank_varc) {
         case 0 :
             if_sethide(clansettings:com_395, false);
             if ($int1 >= 100) {
@@ -47,27 +47,27 @@ if (~clan_permissions_rank_data_recieved = 1) {
             }
         case 100 :
             if_sethide(clansettings:com_443, false);
-            if ($int1 > %varclient_1569) {
+            if ($int1 > %clan_permissions_rank_varc) {
                 $int0 = 1;
             }
         case 101 :
             if_sethide(clansettings:com_451, false);
-            if ($int1 > %varclient_1569) {
+            if ($int1 > %clan_permissions_rank_varc) {
                 $int0 = 1;
             }
         case 102 :
             if_sethide(clansettings:com_459, false);
-            if ($int1 > %varclient_1569) {
+            if ($int1 > %clan_permissions_rank_varc) {
                 $int0 = 1;
             }
         case 103 :
             if_sethide(clansettings:com_467, false);
-            if ($int1 > %varclient_1569) {
+            if ($int1 > %clan_permissions_rank_varc) {
                 $int0 = 1;
             }
         case 125 :
             if_sethide(clansettings:com_475, false);
-            if ($int1 > %varclient_1569) {
+            if ($int1 > %clan_permissions_rank_varc) {
                 $int0 = 1;
             }
         case 126 :
@@ -111,7 +111,7 @@ if_sethide(clansettings:com_724, false);
 if ($int0 = 1) {
     if_sethide(clansettings:com_562, true);
     if_sethide(clansettings:com_574, true);
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may upgrade the citadel.";
         if_setonmouserepeat(clansettings:com_607, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_canupgrade_nofind($int1) = 0) {
@@ -120,7 +120,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_607, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may downgrade the citadel.";
         if_setonmouserepeat(clansettings:com_618, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_candowngrade_nofind($int1) = 0) {
@@ -132,7 +132,7 @@ if ($int0 = 1) {
     if (~clan_permission_cantransfer_nofind($int1) = 0) {
         $string0 = "You may only allow transfer of resources if your rank has this permission.";
         if_setonmouserepeat(clansettings:com_640, "clan_permissions_tooltip($string0, event_com)");
-    } else if (%varclient_1569 >= 100) {
+    } else if (%clan_permissions_rank_varc >= 100) {
         if_sethide(clansettings:com_640, true);
     }
     if (~clan_permission_canrecruit_nofind($int1) = 0) {
@@ -141,7 +141,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_487, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change the noticeboard.";
         if_setonmouserepeat(clansettings:com_596, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_canaddnotice_nofind($int1) = false) {
@@ -150,7 +150,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_596, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change the signpost.";
         if_setonmouserepeat(clansettings:com_585, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_canaddsign_nofind($int1) = false) {
@@ -165,7 +165,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_629, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change who may lock the citadel.";
         if_setonmouserepeat(clansettings:com_551, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_canlockwalls_nofind($int1) = 0) {
@@ -174,7 +174,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_551, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may change who may lock the keep.";
         if_setonmouserepeat(clansettings:com_538, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_canlockkeep_nofind($int1) = 0) {
@@ -231,7 +231,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_797, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may set skill plot locks.";
         if_setonmouserepeat(clansettings:com_808, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_canlockplots_nofind($int1) = 0) {
@@ -246,7 +246,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_819, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may set gathering goals.";
         if_setonmouserepeat(clansettings:com_712, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_cangather_nofind($int1) = 0) {
@@ -255,7 +255,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_712, true);
     }
-    if (%varclient_1569 < 103) {
+    if (%clan_permissions_rank_varc < 103) {
         $string0 = "Only overseers and above may set the citadel's language.";
         if_setonmouserepeat(clansettings:com_786, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_canlanguage_nofind($int1) = 0) {
@@ -264,7 +264,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_786, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admin ranks and above may remove the avatar habitat.";
         if_setonmouserepeat(clansettings:com_852, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_canremovehabitat_nofind($int1) = false) {
@@ -273,7 +273,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_852, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admin ranks and above may customise the clan avatar.";
         if_setonmouserepeat(clansettings:com_830, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_cancustomiseavatar_nofind($int1) = false) {
@@ -282,7 +282,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_830, true);
     }
-    if (%varclient_1569 < 100) {
+    if (%clan_permissions_rank_varc < 100) {
         $string0 = "Only admins and above may fill avatar buff slots.";
         if_setonmouserepeat(clansettings:com_841, "clan_permissions_tooltip_invert($string0, event_com)");
     } else if (~clan_permission_canfillbuffslot_nofind($int1) = false) {
@@ -291,7 +291,7 @@ if ($int0 = 1) {
     } else {
         if_sethide(clansettings:com_841, true);
     }
-    if (%varclient_1569 < 103) {
+    if (%clan_permissions_rank_varc < 103) {
         $string0 = "Only overseers and above may move the build tick.";
         if_setonmouserepeat(clansettings:com_724, "clan_permissions_tooltip($string0, event_com)");
     } else if (~clan_permission_cansettick_nofind($int1) = 0) {

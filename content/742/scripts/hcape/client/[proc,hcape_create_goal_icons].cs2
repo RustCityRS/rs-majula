@@ -32,7 +32,7 @@ while ($struct26 ! null) {
         cc_create(interface_1122:com_82, ^iftype_graphic, $int10);
         cc_setposition($int9, 0, ^setpos_abs_left, ^setpos_abs_top);
         cc_setsize($int1, $int4, ^setsize_abs, ^setsize_abs);
-        if ($int25 = %varclient_1596) {
+        if ($int25 = %hcape_active_goal) {
             $graphic23 = $graphic21;
         } else {
             $graphic23 = $graphic18;
@@ -144,21 +144,21 @@ while ($struct26 ! null) {
                 if (~hcape_goal_is_completed($int25) = 1) {
                     $int16 = 56;
                 } else {
-                    $int16 = %varclient_1594;
+                    $int16 = %hcape_task_count;
                 }
             case 8 :
                 $int15 = 17;
                 if (~hcape_goal_is_completed($int25) = 1) {
                     $int16 = 17;
                 } else {
-                    $int16 = %varclient_1594;
+                    $int16 = %hcape_task_count;
                 }
             case 12 :
                 $int15 = 11;
                 if (~hcape_goal_is_completed($int25) = 1) {
                     $int16 = 11;
                 } else {
-                    $int16 = %varclient_1594;
+                    $int16 = %hcape_task_count;
                 }
         }
         cc_create(interface_1122:com_82, ^iftype_graphic, $int10);
@@ -186,7 +186,7 @@ while ($struct26 ! null) {
         cc_setfill(true);
         cc_setcolour(^black);
         cc_settrans(255);
-        if ($int25 = %varclient_1596) {
+        if ($int25 = %hcape_active_goal) {
             $int24 = 4;
         } else {
             $int24 = 1;
@@ -220,7 +220,7 @@ while ($struct26 ! null) {
         cc_create(interface_1122:com_82, ^iftype_graphic, $int10);
         cc_setsize($int1, $int4, ^setsize_abs, ^setsize_abs);
         cc_setposition($int9, 0, ^setpos_abs_left, ^setpos_abs_top);
-        if ($int25 = %varclient_1596) {
+        if ($int25 = %hcape_active_goal) {
             $graphic23 = $graphic21;
         } else {
             $graphic23 = $graphic18;
@@ -231,7 +231,7 @@ while ($struct26 ! null) {
         cc_setonclick("cc_graphic_swapper(event_com, event_comsubid, $graphic20)");
         cc_setonrelease("cc_graphic_swapper(event_com, event_comsubid, $graphic23)");
         cc_setop(1, "Goal details");
-        if (%varclient_1595 > 3) {
+        if (%hcape_current_tier > 3) {
             cc_setonop("hcape_set_goal_data($int25)");
             $int10 = calc($int10 + 1);
             cc_create(interface_1122:com_82, ^iftype_graphic, $int10);

@@ -35,7 +35,7 @@ while ($int5 < inv_size($inv0)) {
         if (cc_find($component3, $int5) = true) {
             $int7 = ~buyprice($obj8);
             if (%varplayer_2565 = 1) {
-                if (testbit(%varclient_1879, $int5) = ^false) {
+                if (testbit(%shop_inventory_sell_status, $int5) = ^false) {
                     $int7 = -1;
                 } else {
                     $int7 = ~sellprice($obj8);

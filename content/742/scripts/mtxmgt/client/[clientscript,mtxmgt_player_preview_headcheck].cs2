@@ -1,7 +1,7 @@
 // 6442
 [clientscript,mtxmgt_player_preview_headcheck](int $int0, int $int1, int $int2)
-if ($int2 ! %varclient_1968) {
+if ($int2 ! %mtxmgt_player_preview_chathead) {
     ~mtxmgt_player_preview(0, 0, 1);
-} else if (cc_find(interface_1311:com_55, 0) = true & cc_getmodelzoom > 500 & %varclient_1968 = 0) {
+} else if (cc_find(interface_1311:com_55, 0) = true & cc_getmodelzoom > 500 & %mtxmgt_player_preview_chathead = 0) {
     ~mtxmgt_player_preview(0, 0, 1);
 }

@@ -6,7 +6,7 @@
 ~aif_build_bluebronze_tab_layer_init($component4, struct_2754);
 if_setop($component4, 1, "Confirm");
 if_setonop($component4, "xp_reward_confirm_invalid");
-if_setonvarctransmit($component0, "xp_reward_confirm_update($component0, $component4, $component5){varclient_1796, varclient_1797, varclient_1799}");
+if_setonvarctransmit($component0, "xp_reward_confirm_update($component0, $component4, $component5){xp_reward_currentchoice, xp_reward_internalxp, xp_reward_item}");
 if_setonstattransmit($component0, "xp_reward_confirm_update($component0, $component4, $component5)");
 if_setonresize($component0, "xp_reward_confirm_update($component0, $component4, $component5)");
 ~xp_reward_confirm_update($component0, $component4, $component5);

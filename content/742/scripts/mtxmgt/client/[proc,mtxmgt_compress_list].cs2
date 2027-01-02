@@ -12,4 +12,4 @@ while ($int2 < calc(enum_getoutputcount($enum0) - 3)) {
 }
 if_setscrollsize(interface_1311:com_78, 0, max($int1, if_getheight(interface_1311:com_78)));
 ~scrollbar_vertical(interface_1311:com_82, interface_1311:com_78, "task_scrollbar_dragger,3", "task_scrollbar_dragger,0", "task_scrollbar_dragger,1", "task_scrollbar_dragger,2", "task_scrollbar,1", "task_scrollbar,0");
-~mtxmgt_move_selection(%varclient_1964, %varclient_1965);
+~mtxmgt_move_selection(%mtxmgt_last_selected_component, %mtxmgt_last_selected_comsubid);

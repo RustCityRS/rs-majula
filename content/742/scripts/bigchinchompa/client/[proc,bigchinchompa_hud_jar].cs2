@@ -1,7 +1,7 @@
 // 6698
 [proc,bigchinchompa_hud_jar](component $component0, component $component1, component $component2, component $component3, int $int4)
 def_string $string0 = "This shows how many moths you have collected in your jar.";
-if (%varclient_2013 = -1) {
+if (%bigchinchompa_jarcontents = -1) {
     if_settext($component1, "-<br>-");
     if_setonmouserepeat($component0, "clientscript_1160($component0, -1, $component3, $string0, 25, $int4)");
     if_setonmouseleave($component0, "deltooltip($component3)");
@@ -20,35 +20,35 @@ def_int $int13 = 0;
 while ($int13 < 32) {
     switch_int (calc($int13 / 4)) {
         case 0 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int5 = setbit($int5, calc($int13 % 4));
             }
         case 1 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int6 = setbit($int6, calc($int13 % 4));
             }
         case 2 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int7 = setbit($int7, calc($int13 % 4));
             }
         case 3 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int8 = setbit($int8, calc($int13 % 4));
             }
         case 4 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int9 = setbit($int9, calc($int13 % 4));
             }
         case 5 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int10 = setbit($int10, calc($int13 % 4));
             }
         case 6 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int11 = setbit($int11, calc($int13 % 4));
             }
         case 7 :
-            if (testbit(%varclient_2013, $int13) = ^true) {
+            if (testbit(%bigchinchompa_jarcontents, $int13) = ^true) {
                 $int12 = setbit($int12, calc($int13 % 4));
             }
     }

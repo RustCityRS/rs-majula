@@ -8,13 +8,13 @@ def_string $string2 = ^string_empty;
 def_string $string3 = ^string_empty;
 def_string $string4 = ^string_empty;
 def_string $string5 = ^string_empty;
-if (%varclient_1520 > 2000000) {
+if (%dhat_kills > 2000000) {
     $string1 = "over <tostring_localised(2000000, true)>";
 } else {
-    $string1 = tostring_localised(%varclient_1520, true);
+    $string1 = tostring_localised(%dhat_kills, true);
 }
-$int1 = min(^max_32bit_int, calc(1000 * %varclient_1520 / max(1, %varclient_1521) / 1000));
-$int2 = calc(1000 * %varclient_1520 / max(1, %varclient_1521) % 1000);
+$int1 = min(^max_32bit_int, calc(1000 * %dhat_kills / max(1, %dhat_deaths) / 1000));
+$int2 = calc(1000 * %dhat_kills / max(1, %dhat_deaths) % 1000);
 if ($int2 = 0) {
     $string0 = tostring($int1);
 } else {
@@ -33,31 +33,31 @@ if ($int2 = 0) {
         $string0 = substring($string0, 0, calc(string_length($string0) - 2));
     }
 }
-$string3 = tostring_localised(%varclient_1522, true);
+$string3 = tostring_localised(%dhat_streak, true);
 if ($int0 = 0) {
-    if (%varclient_1520 > 2000) {
-        $string5 = "Behold <%varclient_2149>, champion of <$string1> bouts in the Duel Arena!";
-    } else if (%varclient_1520 = 1) {
-        $string5 = "Here stands <%varclient_2149>, once victor of a duel.";
+    if (%dhat_kills > 2000) {
+        $string5 = "Behold <%dhat_name>, champion of <$string1> bouts in the Duel Arena!";
+    } else if (%dhat_kills = 1) {
+        $string5 = "Here stands <%dhat_name>, once victor of a duel.";
     } else {
-        $string5 = "Here stands <%varclient_2149>, victor of <$string1> duels.";
+        $string5 = "Here stands <%dhat_name>, victor of <$string1> duels.";
     }
-    $string2 = "<%varclient_2149> defeats <$string0> opponents for every loss!";
-    if (%varclient_1522 > 250) {
+    $string2 = "<%dhat_name> defeats <$string0> opponents for every loss!";
+    if (%dhat_streak > 250) {
         $string3 = "over <tostring_localised(250, true)>";
     }
-    $string4 = "<%varclient_2149> has vanquished <tostring_localised(%varclient_1522, true)> opponents in a row.";
+    $string4 = "<%dhat_name> has vanquished <tostring_localised(%dhat_streak, true)> opponents in a row.";
 } else if ($int0 = 1) {
-    if (%varclient_1520 > 2000) {
-        $string5 = "Behold <%varclient_2149>, taker of <$string1> heads in the Wilderness!";
+    if (%dhat_kills > 2000) {
+        $string5 = "Behold <%dhat_name>, taker of <$string1> heads in the Wilderness!";
     } else {
-        $string5 = "Here stands <%varclient_2149>, who has killed <$string1> opponents in the Wilderness.";
+        $string5 = "Here stands <%dhat_name>, who has killed <$string1> opponents in the Wilderness.";
     }
     $string2 = "Vanquisher of <$string0> foes for every fall!";
-    if (%varclient_1522 > 250) {
+    if (%dhat_streak > 250) {
         $string3 = "Over <tostring_localised(250, true)>";
     }
-    $string4 = "<$string3> victims in succession have rendered their souls to <%varclient_2149>.";
+    $string4 = "<$string3> victims in succession have rendered their souls to <%dhat_name>.";
 }
 if_settext(interface_21:com_1, $string5);
 if_settext(interface_21:com_3, $string4);
@@ -67,9 +67,9 @@ if_sethide(interface_21:com_18, false);
 if_sethide(interface_21:com_49, false);
 if_sethide(interface_21:com_2, true);
 if_sethide(interface_21:com_3, true);
-if (%varclient_1524 = 1) {
+if (%dhat_kdr = 1) {
     if_sethide(interface_21:com_2, false);
-    if (%varclient_1522 > 1) {
+    if (%dhat_streak > 1) {
         if_sethide(interface_21:com_3, false);
     }
 }

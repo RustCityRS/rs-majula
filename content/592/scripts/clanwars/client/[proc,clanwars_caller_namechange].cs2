@@ -1,8 +1,8 @@
 // 1809
 [proc,clanwars_caller_namechange](component $component0, component $component1, component $component2)
 def_string $string0 = ^string_empty;
-if (string_length(%varclient_1126) > 0) {
-    $string0 = ~capitalise_initial(%varclient_1126);
+if (string_length(%clanwars_caller) > 0) {
+    $string0 = ~capitalise_initial(%clanwars_caller);
     if_settext($component1, $string0);
     if_setsize($component1, parawidth($string0, 512, b12_full), 15, ^setsize_abs, ^setsize_abs);
 } else {
@@ -10,5 +10,5 @@ if (string_length(%varclient_1126) > 0) {
     if_setsize($component1, 0, 15, ^setsize_abs, ^setsize_abs);
 }
 %clanwars_caller_lastindex = -1;
-%varclient_1127 = ^string_empty;
+%clanwars_caller_lastusedstring = ^string_empty;
 ~clanwars_caller_chatupdate($component0, $component1, $component2);

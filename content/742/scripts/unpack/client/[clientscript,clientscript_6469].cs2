@@ -6,7 +6,7 @@ if ($component2 ! null) {
     sound_vorbis_rate(vorbis_6185, 1, 0, 50, 512);
     if (if_gethide($component2) = true) {
         if_sethide($component2, false);
-        if ($component2 = %varclient_1966) {
+        if ($component2 = %mtxmgt_last_selected_subcat) {
             if_sethide(interface_1311:com_173, false);
         }
         if (cc_find($component1, 0) = true) {
@@ -27,7 +27,7 @@ if ($component2 ! null) {
         ~mtxmgt_check_list_scroll($component1, $component2);
     } else {
         if_sethide($component2, true);
-        if ($component2 = %varclient_1966) {
+        if ($component2 = %mtxmgt_last_selected_subcat) {
             if_sethide(interface_1311:com_173, true);
         }
         if (cc_find($component1, 0) = true) {

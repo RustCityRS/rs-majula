@@ -18,5 +18,5 @@ if (%clan_line_pos < 25) {
 }
 ~clanjoin_showchatlist($component0, %clan_line_pos);
 ~clanjoin_onnametransmit;
-if_setonvarcstrtransmit($component0, "clanjoin_onnametransmit(event_com){varclient_1290}");
+if_setonvarcstrtransmit($component0, "clanjoin_onnametransmit(event_com){last_clanchannelowner}");
 if_setonvarctransmit($component0, "clanjoin_onnametransmit(event_com){last_clanchannelowner_init, last_clanchannelowner_attempttorejoin}");

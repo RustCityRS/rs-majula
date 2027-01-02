@@ -4,7 +4,7 @@ if (string_length(%varclient_664) = 0) {
     %loginscreen_focus = 1;
     return;
 }
-if (string_length(%varclient_665) = 0) {
+if (string_length(%loginscreen_password) = 0) {
     %loginscreen_focus = 2;
     return;
 }
@@ -22,4 +22,4 @@ if (~clientscript_1431 = 1 & %loginscreen_pvp_warned = 0) {
 if_settext(loginscreen:com_334, "Performing login...");
 if_sethide(loginscreen:login_button, true);
 if_sethide(loginscreen:com_348, true);
-login_request(%varclient_664, %varclient_665, 0);
+login_request(%varclient_664, %loginscreen_password, 0);

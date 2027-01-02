@@ -1,7 +1,7 @@
 // 5433
 [proc,dom_create_icon](int $int0, int $int1)
 def_graphic $graphic2 = graphic_8154;
-switch_int (%varclient_1664) {
+switch_int (%dom_next_icon) {
     case 1 :
         $graphic2 = graphic_8154;
     case 2 :
@@ -53,8 +53,8 @@ cc_create(interface_1167:com_1, ^iftype_graphic, $int0);
 cc_setgraphic($graphic2);
 cc_setsize(80, 80, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, $int1, ^setpos_abs_centre, ^setpos_abs_top);
-if (%varclient_1664 < 22) {
-    %varclient_1664 = calc(%varclient_1664 + 1);
+if (%dom_next_icon < 22) {
+    %dom_next_icon = calc(%dom_next_icon + 1);
 } else {
-    %varclient_1664 = 1;
+    %dom_next_icon = 1;
 }

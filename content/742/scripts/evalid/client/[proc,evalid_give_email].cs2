@@ -1,9 +1,9 @@
 // 5940
 [proc,evalid_give_email]
 %create_send_me_news = true;
-%varclient_2385 = ^string_empty;
-%varclient_2386 = ^string_empty;
-%varclient_1919 = 0;
+%evalid_input_1 = ^string_empty;
+%evalid_input_2 = ^string_empty;
+%evalid_received_rewards = 0;
 if_sethide(lobbyscreen:com_31, true);
 if_sethide(lobbyscreen:com_34, false);
 switch_int (map_lang) {

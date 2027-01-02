@@ -1,7 +1,7 @@
 // 6713
 [clientscript,loginscreen_resend_uidpassport_email]
-if (calc(%varclient_2016 + 3000) <= clientclock) {
-    %varclient_2016 = clientclock;
+if (calc(%login_passportuid_delay + 3000) <= clientclock) {
+    %login_passportuid_delay = clientclock;
     op5618;
     if_settext(login:popup_text, "Another email has been sent to your registered address. Please follow the link to authorise your current device.");
 } else {

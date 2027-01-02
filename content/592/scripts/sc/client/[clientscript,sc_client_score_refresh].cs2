@@ -61,14 +61,14 @@ if (%sc_client_collect_sc > 0 | %sc_client_damage_sc > 0) {
     if_settext(sc_scores:deposit_award_sc, tostring(%sc_client_deposit_sc));
     if_settext(sc_scores:best_award_sc, tostring(%sc_client_best_sc));
     if_settext(sc_scores:useless_award_sc, tostring(%sc_client_useless_sc));
-    ~sc_output_name(%varclient_1132, sc_scores:process_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1133, sc_scores:gather_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1134, sc_scores:kill_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1135, sc_scores:death_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1136, sc_scores:damage_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1137, sc_scores:deposit_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1138, sc_scores:best_award_pl, sc_scores:tooltip, p12_full);
-    ~sc_output_name(%varclient_1139, sc_scores:useless_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_process_pl, sc_scores:process_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_collect_pl, sc_scores:gather_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_kill_pl, sc_scores:kill_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_death_pl, sc_scores:death_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_damage_pl, sc_scores:damage_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_deposit_pl, sc_scores:deposit_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_best_pl, sc_scores:best_award_pl, sc_scores:tooltip, p12_full);
+    ~sc_output_name(%sc_client_useless_pl, sc_scores:useless_award_pl, sc_scores:tooltip, p12_full);
     if (%sc_client_process_t > 0) {
         if_settext(sc_scores:process_award_t, tostring(%sc_client_process_t));
     }

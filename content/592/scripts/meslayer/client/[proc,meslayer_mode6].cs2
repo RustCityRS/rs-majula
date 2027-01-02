@@ -7,11 +7,11 @@ if (%snapshot_open = true) {
 if (getwindowmode >= ^windowmode_resizable) {
     if_sethide(toplevel_fullscreen:chattop, false);
 }
-%varclient_1111 = $string0;
+%friendtomessage = $string0;
 if_sethide(chattop:mes_layer, false);
 if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
-if_settext(chattop:mes_text, "Enter message to send to <%varclient_1111>");
+if_settext(chattop:mes_text, "Enter message to send to <%friendtomessage>");
 %meslayermode = 6;
 ~meslayer_setupinput(^string_empty);
 if_setonclick(chattop:mes_layer, null);

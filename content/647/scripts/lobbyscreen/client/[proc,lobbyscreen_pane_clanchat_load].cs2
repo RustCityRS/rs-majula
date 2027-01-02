@@ -22,10 +22,10 @@ if (activeclanchannel_find_affined = true) {
     if_sethide(lobbyscreen_pane_clanchat:info_layer, false);
     ~lobbyscreen_pane_clanchat_inputonoff(0);
 }
-%varclient_1797 = ^string_empty;
+%lobbyscreen_input_clan = ^string_empty;
 ~clientscript_3024(lobbyscreen_pane_clanchat:chat_bg);
 ~clientscript_3027(lobbyscreen_pane_clanchat:clan_title);
-%lobby_caret_clan = string_length(%varclient_1797);
+%lobby_caret_clan = string_length(%lobbyscreen_input_clan);
 if_setonclick(lobbyscreen_pane_clanchat:chat_input_text, "lobbyscreen_pane_clanchat_movecaret_click(event_mousex, lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret)");
-~lobbyscreen_pane_clanchat_movecaret(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %varclient_1797);
+~lobbyscreen_pane_clanchat_movecaret(lobbyscreen_pane_clanchat:chat_input_text, lobbyscreen_pane_clanchat:input_caret, %lobbyscreen_input_clan);
 if_sethide(lobbyscreen_pane_clanchat:input_caret, true);

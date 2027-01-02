@@ -26,7 +26,7 @@ while ($int3 < $int5) {
 }
 if (%open_bank_tab = 0) {
     if (%meslayermode = 11) {
-        %varclient_1226 = %varclient_1110;
+        %varclient_1226 = %meslayerinput;
     }
     ~bank_v2_show_search(%varclient_1226);
 } else if (%open_bank_tab = 1) {

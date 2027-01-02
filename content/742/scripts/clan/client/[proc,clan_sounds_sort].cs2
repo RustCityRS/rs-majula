@@ -13,12 +13,12 @@ while ($int4 < min($int5, $int6)) {
     $int4 = calc($int4 + 1);
 }
 if ($int7 > 1) {
-    if (%varclient_1607 = 1) {
+    if (%clan_keep_theatre_sound_sortorder = 1) {
         ~quicksort_intarray_dynamictext_desc(intarray0, $component1, 0, calc($int7 - 1));
-        %varclient_1607 = -1;
+        %clan_keep_theatre_sound_sortorder = -1;
     } else {
         ~quicksort_intarray_dynamictext_asc(intarray0, $component1, 0, calc($int7 - 1));
-        %varclient_1607 = 1;
+        %clan_keep_theatre_sound_sortorder = 1;
     }
 }
 def_int $int8 = 15;

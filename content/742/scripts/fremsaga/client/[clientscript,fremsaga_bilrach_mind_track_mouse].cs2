@@ -1,7 +1,7 @@
 // 6131
 [clientscript,fremsaga_bilrach_mind_track_mouse](int $int0, int $int1)
-%varclient_1889 = $int0;
-%varclient_1890 = $int1;
-%varclient_1892 = 50;
+%fremsaga_bilrach_mind_mouse_x = $int0;
+%fremsaga_bilrach_mind_mouse_y = $int1;
+%fremsaga_bilrach_mind_cursor_timeout = 50;
 if_setontimer(interface_1270:com_34, null);
 if_setontimer(interface_1270:com_34, "fremsaga_bilrach_mind_easeto($int0, $int1)");

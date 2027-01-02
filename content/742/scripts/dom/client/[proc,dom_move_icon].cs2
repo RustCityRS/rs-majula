@@ -6,16 +6,16 @@ if (cc_find(interface_1167:com_1, $int0) = true) {
     $int2 = cc_gety;
     $int1 = calc($int2 + 10);
     if ($int1 > 85 & $int1 < 105) {
-        if (%varclient_1664 = 1) {
-            %varclient_1666 = 21;
-        } else if (%varclient_1664 = 2) {
-            %varclient_1666 = 22;
+        if (%dom_next_icon = 1) {
+            %dom_current_icon = 21;
+        } else if (%dom_next_icon = 2) {
+            %dom_current_icon = 22;
         } else {
-            %varclient_1666 = calc(%varclient_1664 - 2);
+            %dom_current_icon = calc(%dom_next_icon - 2);
         }
-        if_settext(interface_1167:com_30, enum(int, string, enum_5214, %varclient_1666));
+        if_settext(interface_1167:com_30, enum(int, string, enum_5214, %dom_current_icon));
         sound_vorbis_volume(vorbis_8080, 1, 0, 80);
-        if (%varclient_1667 = 1 & %varclient_1663 = %varclient_1666) {
+        if (%dom_start_slowdown = 1 & %dom_client_handicap = %dom_current_icon) {
             if_setontimer(interface_1167:com_1, null);
             cc_setposition(0, 90, ^setpos_abs_centre, ^setpos_abs_top);
             sound_vorbis_volume(vorbis_8103, 1, 0, 200);
@@ -46,7 +46,7 @@ if (cc_find(interface_1167:com_1, $int0) = true) {
             if_sethide(interface_1167:com_52, true);
             return(0);
         }
-        if (%varclient_1663 ! 0 & %varclient_1667 = 0) {
+        if (%dom_client_handicap ! 0 & %dom_start_slowdown = 0) {
             ~dom_slowdown;
         }
     }

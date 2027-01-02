@@ -27,7 +27,7 @@ if_setgraphic(lobbyscreen:popup_bottom_right, "corner_frame_1,2");
 if_setvflip(lobbyscreen:popup_bottom_right, false);
 if_sethflip(lobbyscreen:popup_bottom_right, false);
 if_setonresize(lobbyscreen:base, "lobby_resize");
-def_int $int2 = string_indexof_string(%varclient_1551, "@", 0);
+def_int $int2 = string_indexof_string(%loginscreen_username, "@", 0);
 if ($int2 = -1) {
     %loginscreen_previous_login_type = 1;
 } else {

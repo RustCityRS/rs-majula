@@ -7,7 +7,7 @@ cc_setoutline(1);
 cc_setgraphicshadow(0x302020);
 cc_setoninvtransmit("carni_treasurechest_setupitem(event_com, event_comsubid){inv_662}");
 ~carni_treasurechest_setupitem;
-if_setonvarctransmit($component0, "carni_treasurechest_setupdata{varclient_1935, varclient_1936}");
+if_setonvarctransmit($component0, "carni_treasurechest_setupdata{carni_treasurechest_transmit_pin, carni_treasurechest_transmit_reqs}");
 ~carni_treasurechest_setupdata;
 ~carni_treasurechest_setupreqbutton(0, interface_1304:com_22, interface_1304:com_23);
 if_setonvartransmit($component0, "carni_treasurechest_setupactionbutton{varplayer_2646}");

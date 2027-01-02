@@ -1,6 +1,6 @@
 // 1475
 [proc,bank_v2_search_update]
-%varclient_1226 = %varclient_1110;
+%varclient_1226 = %meslayerinput;
 if (clientclock > %varclient_191) {
     ~bank_v2_show_search(%varclient_1226);
     if_setontimer(bank_v2_main:bank_search_button, null);

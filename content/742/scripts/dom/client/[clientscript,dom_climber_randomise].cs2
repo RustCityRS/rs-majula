@@ -1,6 +1,6 @@
 // 5477
 [clientscript,dom_climber_randomise]
-def_struct $struct0 = enum(int, struct, enum_5213, %varclient_1678);
+def_struct $struct0 = enum(int, struct, enum_5213, %dom_boss_shown);
 def_string $string0 = struct_param($struct0, param_2095);
 def_string $string1 = struct_param($struct0, param_2184);
 def_graphic $graphic1 = struct_param($struct0, param_2101);
@@ -23,16 +23,16 @@ if (calc(clientclock % 4) = 0) {
     ~dom_scrollheight_setsize("<$string1><br><br><$string2>", interface_1163:com_40, interface_1163:com_43, interface_1163:com_42);
     if_setgraphic(interface_1163:com_25, $graphic1);
     sound_vorbis_volume(vorbis_8091, 1, 0, 255);
-    %varclient_1678 = calc(%varclient_1678 + 1);
-    if (%varclient_1678 > 48) {
-        %varclient_1678 = 1;
+    %dom_boss_shown = calc(%dom_boss_shown + 1);
+    if (%dom_boss_shown > 48) {
+        %dom_boss_shown = 1;
     }
-    if (%varclient_1678 = 1) {
-        %varclient_1678 = 2;
+    if (%dom_boss_shown = 1) {
+        %dom_boss_shown = 2;
     }
-    %varclient_1679 = calc(%varclient_1679 - 1);
-    if (%varclient_1679 < 1) {
-        $struct0 = enum(int, struct, enum_5213, %varclient_1677);
+    %dom_boss_random_loop = calc(%dom_boss_random_loop - 1);
+    if (%dom_boss_random_loop < 1) {
+        $struct0 = enum(int, struct, enum_5213, %dom_boss_assignment);
         $string0 = struct_param($struct0, param_2095);
         $string1 = struct_param($struct0, param_2184);
         $graphic1 = struct_param($struct0, param_2101);
@@ -55,7 +55,7 @@ if (calc(clientclock % 4) = 0) {
         if_settext(interface_1163:com_36, tostring($int2));
         if_setontimer(interface_1163:com_45, "dom_climber_show_bottom_bar");
         if_sethide(interface_1163:com_89, false);
-        %varclient_1683 = -60;
-        if_setposition(interface_1163:com_89, 0, %varclient_1683, ^setpos_abs_centre, ^setpos_abs_bottom);
+        %dom_bottombar_zpos = -60;
+        if_setposition(interface_1163:com_89, 0, %dom_bottombar_zpos, ^setpos_abs_centre, ^setpos_abs_bottom);
     }
 }

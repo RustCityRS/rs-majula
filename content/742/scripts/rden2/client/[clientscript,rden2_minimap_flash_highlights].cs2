@@ -1,17 +1,17 @@
 // 5575
 [clientscript,rden2_minimap_flash_highlights]
-if (%varclient_1728 = 1) {
-    %varclient_1729 = calc(%varclient_1729 + 1);
-    if (%varclient_1729 >= 80) {
-        %varclient_1728 = 0;
+if (%rden2_minimap_flash_direction = 1) {
+    %rden2_minimap_flash_value = calc(%rden2_minimap_flash_value + 1);
+    if (%rden2_minimap_flash_value >= 80) {
+        %rden2_minimap_flash_direction = 0;
     }
 } else {
-    %varclient_1729 = calc(%varclient_1729 - 1);
-    if (%varclient_1729 <= 0) {
-        %varclient_1728 = 1;
+    %rden2_minimap_flash_value = calc(%rden2_minimap_flash_value - 1);
+    if (%rden2_minimap_flash_value <= 0) {
+        %rden2_minimap_flash_direction = 1;
     }
 }
-def_int $int0 = calc(255 * %varclient_1729 / 80);
+def_int $int0 = calc(255 * %rden2_minimap_flash_value / 80);
 if ($int0 < 230 & $int0 >= 123) {
     $int0 = calc($int0 - $int0 / 20);
 }

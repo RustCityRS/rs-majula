@@ -197,8 +197,8 @@ if (nc_size($npc) > 1) {
 // move's icon when follower_obj or varcstr 205 arrives (clientscript 211, on both 662 and 747),
 // from what the others hold then.
 [proc,lore_show_details](string $special_name, string $special_desc)
-%varclient_1723 = $special_name;
-%varclient_1724 = $special_desc;
+%lore_spell_opbase = $special_name;
+%lore_spell_desc = $special_desc;
 // Target-only: Howl is aimed at an npc (f10: "aim it at the giant wolpertinger").
 // No source found: which of the skill's moves take a plain "Cast"; the moves are later work.
 %lore_spell_op_binary = 0;

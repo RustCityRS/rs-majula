@@ -1,7 +1,7 @@
 // 3966
 [clientscript,fremsaga_thok2_ending_montage_show](int $int0, int $int1, int $int2, int $int3, int $int4, int $int5, int $int6)
 def_int $int7 = 0;
-%varclient_1883 = $int0;
+%fremsaga_thok2_ending_montage_type = $int0;
 def_colour $colour8 = ~rgb_to_hex($int1, $int2, $int3);
 def_colour $colour9 = ~rgb_to_hex($int4, $int5, $int6);
 op2126(interface_1050:com_2, 4);
@@ -36,5 +36,5 @@ switch_int ($int0) {
         if_setgraphic(interface_1050:com_1, graphic_7526);
         if_settext(interface_1050:com_2, "Bone Face still hasn't woken up yet.");
 }
-%varclient_1884 = calc((%varclient_1884 + 1) % 4);
+%fremsaga_thok2_ending_montage_last_direction = calc((%fremsaga_thok2_ending_montage_last_direction + 1) % 4);
 ~fremsaga_thok2_ending_montage_start_transition(1);

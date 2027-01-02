@@ -5,16 +5,16 @@
 def_boolean $boolean1 = ~create_validate_password(7, 0, 0);
 def_boolean $boolean2 = ~create_validate_password(8, 0, 0);
 def_int $int3 = 1;
-if (compare(%varclient_2146, %varclient_2147) ! 0 & string_length(%varclient_2146) > 0 & string_length(%varclient_2147) > 0) {
+if (compare(%create_password1, %varclient_2147) ! 0 & string_length(%create_password1) > 0 & string_length(%varclient_2147) > 0) {
     ~create_error("Please ensure both passwords match.", account_create:com_61);
     $int3 = 0;
 }
 def_int $int4 = 1;
-if (string_length(%varclient_2144) <= 0) {
+if (string_length(%create_username) <= 0) {
     ~create_error("Please enter your Email address here.", account_create:com_81);
     $int4 = 0;
 }
-if (~create_check_email(%varclient_2144) = false) {
+if (~create_check_email(%create_username) = false) {
     ~create_error("Please enter a valid Email address.", account_create:com_81);
     $int4 = 0;
 }
@@ -23,7 +23,7 @@ if (string_length(%varclient_2348) <= 0) {
     ~create_error("Please enter your Email address again here.", account_create:com_100);
     $int5 = 0;
 }
-if (compare(%varclient_2144, %varclient_2348) ! 0) {
+if (compare(%create_username, %varclient_2348) ! 0) {
     ~create_error("Please ensure both Email addresses match.", account_create:com_100);
     $int5 = 0;
 }
@@ -35,7 +35,7 @@ if ($int4 = 1 & $int5 = 1 & $boolean1 = true & $boolean2 = true & $int3 = 1 & $b
     } else if (op5620 = 1) {
         ~clientscript_4038;
     } else {
-        unknown_command_5605(%varclient_2144, %varclient_2146, %create_age, %create_send_me_news);
+        unknown_command_5605(%create_username, %create_password1, %create_age, %create_send_me_news);
         if_setontimer(account_create:continue, "create_go_timer");
     }
 } else {

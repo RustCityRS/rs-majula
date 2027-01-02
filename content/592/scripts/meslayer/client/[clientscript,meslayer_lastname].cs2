@@ -9,12 +9,12 @@ if (cc_find($component2, $int3) = true) {
 if (%meslayermode ! $int0 | string_length($string0) <= 0) {
     return;
 }
-%varclient_1110 = removetags($string0);
-if_settext(chattop:mes_text2, escape(%varclient_1110));
+%meslayerinput = removetags($string0);
+if_settext(chattop:mes_text2, escape(%meslayerinput));
 if (%meslayermode = 8) {
-    resume_namedialog(%varclient_1110);
+    resume_namedialog(%meslayerinput);
     ~meslayer_close(0);
 } else if (%meslayermode = 10) {
-    clan_joinchat(%varclient_1110);
+    clan_joinchat(%meslayerinput);
     ~meslayer_close(0);
 }

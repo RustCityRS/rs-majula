@@ -62,11 +62,11 @@ if (string_length(%lobbyscreen_input) > 0) {
             ~lobbyscreen_input_close;
             unknown_command_5626;
             %login_reply_last = -1;
-            ~lobby_worldswitch_rightop(1, %varclient_1553, %varclient_1554, %varclient_2150);
+            ~lobby_worldswitch_rightop(1, %lobby_queue_id, %lobby_queue_world, %lobby_queue_host);
             return;
     }
 }
-%varclient_1650 = false;
+%private_message_in_progress = false;
 if ($int1 = 1) {
     ~lobbyscreen_input($string1, $string2, $int2, $string3, $string4);
 } else {

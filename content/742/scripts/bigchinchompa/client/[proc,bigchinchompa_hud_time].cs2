@@ -1,7 +1,7 @@
 // 6700
 [proc,bigchinchompa_hud_time](component $component0, component $component1, int $int2)
-if_settext($component1, ~bigchinchompa_hud_timetext(%varclient_2012));
-if (%varclient_2012 > 0) {
+if_settext($component1, ~bigchinchompa_hud_timetext(%bigchinchompa_timecycles));
+if (%bigchinchompa_timecycles > 0) {
     if_setontimer($component0, "bigchinchompa_hud_time_countdown($component0, $component1, calc(clientclock + $int2))");
 } else {
     if_setontimer($component0, null);

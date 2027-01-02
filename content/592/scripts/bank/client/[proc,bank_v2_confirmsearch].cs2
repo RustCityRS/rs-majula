@@ -1,6 +1,6 @@
 // 1478
 [proc,bank_v2_confirmsearch]
-%varclient_1226 = %varclient_1110;
+%varclient_1226 = %meslayerinput;
 def_int $int0 = ~bank_v2_show_search(%varclient_1226);
 if ($int0 > 1) {
     mes("Search for '<escape(%varclient_1226)>' returned <tostring($int0)> results.");

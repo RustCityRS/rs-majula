@@ -17,32 +17,32 @@ if (%objreq_obj ! null) {
             ~objreq_print_warn($string0, ^settextalign_centre, $int0);
             %objreq_lines = calc(%objreq_lines + 1);
         }
-        ~objreq_print_single(%varclient_1113, ^settextalign_centre, $int0);
+        ~objreq_print_single(%objreq_desc, ^settextalign_centre, $int0);
         if (compare(oc_param(%objreq_obj, param_690), ^string_empty) ! 0) {
             ~objreq_print_single(" ", ^settextalign_centre, $int0);
             ~objreq_print_single(oc_param(%objreq_obj, param_690), ^settextalign_centre, $int0);
         }
         if (calc(oc_param(%objreq_obj, param_740) % 2) = 1) {
-            if (compare(%varclient_1114, ^string_empty) ! 0 & $int1 = 1) {
-                ~objreq_print_single(%varclient_1114, ^settextalign_left, $int0);
+            if (compare(%objreq_wearable, ^string_empty) ! 0 & $int1 = 1) {
+                ~objreq_print_single(%objreq_wearable, ^settextalign_left, $int0);
             }
-            if (compare(%varclient_1122, ^string_empty) ! 0) {
-                ~objreq_print_single(%varclient_1122, ^settextalign_left, $int0);
+            if (compare(%objreq_useable, ^string_empty) ! 0) {
+                ~objreq_print_single(%objreq_useable, ^settextalign_left, $int0);
             }
         } else {
-            if (compare(%varclient_1122, ^string_empty) ! 0) {
-                ~objreq_print_single(%varclient_1122, ^settextalign_left, $int0);
+            if (compare(%objreq_useable, ^string_empty) ! 0) {
+                ~objreq_print_single(%objreq_useable, ^settextalign_left, $int0);
             }
-            if (compare(%varclient_1114, ^string_empty) ! 0 & $int1 = 1) {
-                ~objreq_print_single(%varclient_1114, ^settextalign_left, $int0);
+            if (compare(%objreq_wearable, ^string_empty) ! 0 & $int1 = 1) {
+                ~objreq_print_single(%objreq_wearable, ^settextalign_left, $int0);
             }
         }
         $string0 = ~clientscript_912(%objreq_obj);
         if (compare($string0, ^string_empty) ! 0) {
             ~objreq_print_single($string0, ^settextalign_left, $int0);
         }
-        if (compare(%varclient_1123, ^string_empty) ! 0 & $int1 = 1) {
-            ~objreq_print_triple(%varclient_1123, %varclient_1124, %varclient_1140, $int0);
+        if (compare(%objreq_bonus_left, ^string_empty) ! 0 & $int1 = 1) {
+            ~objreq_print_triple(%objreq_bonus_left, %objreq_bonus_mid, %objreq_bonus_right, $int0);
         }
     }
 } else {

@@ -2,10 +2,10 @@
 [proc,clanwars_caller_setstring](string $string0, component $component0)
 if (string_length($string0) = 0) {
     if_settext($component0, ^string_empty);
-    %varclient_1127 = ^string_empty;
+    %clanwars_caller_lastusedstring = ^string_empty;
     if_setontimer($component0, null);
     return;
 }
 if_settext($component0, $string0);
-%varclient_1127 = $string0;
+%clanwars_caller_lastusedstring = $string0;
 if_setontimer($component0, "clanwars_caller_stringexpire(calc(clientclock + 1000), $component0)");

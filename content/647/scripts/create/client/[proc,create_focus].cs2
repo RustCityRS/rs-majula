@@ -9,8 +9,8 @@ def_int $int2 = %loginscreen_focus;
 switch_int ($int0) {
     case 6 :
         if ($int1 = 1) {
-            %login_caret = string_length(%varclient_1641);
-            ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_1641, 6);
+            %login_caret = string_length(%create_username);
+            ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %create_username, 6);
         }
     case 14 :
         if ($int1 = 1) {
@@ -19,8 +19,8 @@ switch_int ($int0) {
         }
     case 7 :
         if ($int1 = 1) {
-            %login_caret = string_length(%varclient_1643);
-            ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%varclient_1643), 7);
+            %login_caret = string_length(%create_password1);
+            ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%create_password1), 7);
         }
     case 8 :
         if ($int1 = 1) {
@@ -39,7 +39,7 @@ switch_int ($int0) {
         }
 }
 if ($int2 = 6 & $int0 ! 6) {
-    if (compare(%varclient_1642, %varclient_1641) ! 0) {
+    if (compare(%varclient_1642, %create_username) ! 0) {
         ~create_validate_username(false, true);
     }
 } else if ($int2 = 14 & $int0 ! 14) {
@@ -47,7 +47,7 @@ if ($int2 = 6 & $int0 ! 6) {
         ~create_validate_username2(0);
     }
 } else if ($int2 = 7 & $int0 ! 7) {
-    if (compare(%varclient_1847, %varclient_1643) ! 0) {
+    if (compare(%varclient_1847, %create_password1) ! 0) {
         ~create_validate_password(7, 0, 0);
         if (string_length(%varclient_1644) > 0) {
             ~create_validate_password(8, 1, 0);

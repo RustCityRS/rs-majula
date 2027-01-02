@@ -2,11 +2,11 @@
 [clientscript,fremsaga_reward_progress_bar_update]
 def_int $int0 = calc(%varplayerbit_9298 * 10);
 def_int $int1 = 0;
-if (%varclient_1530 < $int0) {
-    %varclient_1530 = calc(%varclient_1530 + 1);
+if (%fremsaga_varc_completed < $int0) {
+    %fremsaga_varc_completed = calc(%fremsaga_varc_completed + 1);
     sound_vorbis_volume(vorbis_5251, 1, 0, 255);
 }
-~aif_progressbar_set(%varclient_1530, interface_102:com_100, interface_102:com_105);
+~aif_progressbar_set(%fremsaga_varc_completed, interface_102:com_100, interface_102:com_105);
 switch_int (%varplayerbit_9306) {
     case 1 :
         $int1 = calc(%varplayerbit_9308 * 10);
@@ -21,10 +21,10 @@ switch_int (%varplayerbit_9306) {
     case 6 :
         $int1 = calc(%varplayerbit_9313 * 10);
 }
-if (%varclient_1530 >= $int0 & %varclient_1531 >= $int1) {
+if (%fremsaga_varc_completed >= $int0 & %fremsaga_varc_best >= $int1) {
     ~fremsaga_reward_book_setup(%varplayerbit_9306);
 }
-if (%varclient_1531 < $int1) {
-    %varclient_1531 = calc(%varclient_1531 + 1);
+if (%fremsaga_varc_best < $int1) {
+    %fremsaga_varc_best = calc(%fremsaga_varc_best + 1);
 }
-~aif_progressbar_set(%varclient_1531, interface_102:com_110, interface_102:com_115);
+~aif_progressbar_set(%fremsaga_varc_best, interface_102:com_110, interface_102:com_115);

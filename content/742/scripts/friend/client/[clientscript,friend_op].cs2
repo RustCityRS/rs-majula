@@ -6,7 +6,7 @@ if (%has_displayname_client = false) {
 def_string $string1 = removetags($string0);
 switch_int ($int0) {
     case 1 :
-        %varclient_1650 = true;
+        %private_message_in_progress = true;
         %friendtomessage = $string1;
         ~chatdefault_init_inputline(false);
         return;

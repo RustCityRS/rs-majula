@@ -13,49 +13,49 @@ def_int $int4 = 0;
 def_int $int5 = 1;
 if ($int1 >= calc($int0 + 200) | $int0 = 0) {
     $int0 = $int1;
-    if (%varclient_1540 < 1) {
+    if (%loy_ballista_client < 1) {
         $string0 = "Destroyed";
-    } else if (%varclient_1540 < calc(5 / 2)) {
+    } else if (%loy_ballista_client < calc(5 / 2)) {
         $string0 = "Under attack";
-    } else if (%varclient_1540 < 5) {
+    } else if (%loy_ballista_client < 5) {
         $string0 = "Unlit ammo";
     } else {
         $string0 = "Fine";
     }
-    if (%varclient_1541 < 1) {
+    if (%loy_oil_client < 1) {
         $string1 = "Empty";
-    } else if (%varclient_1541 < calc(10 / 2)) {
+    } else if (%loy_oil_client < calc(10 / 2)) {
         $string1 = "Low";
-    } else if (%varclient_1541 < 10) {
+    } else if (%loy_oil_client < 10) {
         $string1 = "Almost full";
     } else {
         $string1 = "Full";
     }
-    if (%varclient_1542 = 1) {
+    if (%loy_spears_client = 1) {
         $string2 = "1 broken";
-    } else if (%varclient_1542 > 0) {
-        $string2 = "<tostring(%varclient_1542)> broken";
+    } else if (%loy_spears_client > 0) {
+        $string2 = "<tostring(%loy_spears_client)> broken";
     } else {
         $string2 = "Repaired";
     }
-    if (%varclient_1543 = 1) {
+    if (%loy_walls_client = 1) {
         $string3 = "<tostring($int5)> broken";
-    } else if (%varclient_1543 > 0) {
-        $string3 = "<tostring(%varclient_1543)> broken";
+    } else if (%loy_walls_client > 0) {
+        $string3 = "<tostring(%loy_walls_client)> broken";
     } else {
         $string3 = "Repaired";
     }
-    $int2 = calc(%varclient_1545 / 2);
+    $int2 = calc(%loy_health_client / 2);
     if_setsize(interface_500:com_12, calc($int2 * 16384 / 100), if_getheight(interface_500:com_12), ^setsize_rel, ^setsize_abs);
     if ($int2 < 97) {
         if_sethide(interface_500:com_13, true);
     }
-    $string4 = tostring(calc(%varclient_1544 * 10));
-    if_settext(interface_500:com_29, "<tostring(%varclient_1546)> min");
-    if (%varclient_1547 ! 0) {
+    $string4 = tostring(calc(%loy_trolls_client * 10));
+    if_settext(interface_500:com_29, "<tostring(%loy_time_client)> min");
+    if (%loy_specevent_client ! 0) {
         if_sethide(interface_500:com_10, false);
         if_setsize(interface_500:com_2, if_getwidth(interface_500:com_2), 253, ^setsize_abs, ^setsize_abs);
-        switch_int (%varclient_1547) {
+        switch_int (%loy_specevent_client) {
             case 1 :
                 $string5 = "Clobbering Time!";
             case 2 :
@@ -82,7 +82,7 @@ if ($int1 >= calc($int0 + 200) | $int0 = 0) {
     $int3 = max($int3, $int4);
     $int4 = ~loy_def_create_info_bar(interface_500:com_9, interface_500:com_41, interface_500:com_42, "Trolls", $string4);
     $int3 = max($int3, $int4);
-    if (%varclient_1547 ! 0) {
+    if (%loy_specevent_client ! 0) {
         $int4 = ~loy_def_create_info_bar(interface_500:com_10, interface_500:com_15, interface_500:com_16, "Troll Attack", $string5);
         $int3 = max($int3, $int4);
     }

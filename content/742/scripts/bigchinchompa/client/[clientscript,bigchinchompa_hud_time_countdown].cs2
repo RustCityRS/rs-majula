@@ -3,8 +3,8 @@
 if (clientclock < $int2) {
     return;
 }
-if (%varclient_2012 > 0) {
-    %varclient_2012 = calc(%varclient_2012 - 1);
+if (%bigchinchompa_timecycles > 0) {
+    %bigchinchompa_timecycles = calc(%bigchinchompa_timecycles - 1);
     ~bigchinchompa_hud_time($component0, $component1, 30);
 } else {
     if_setontimer($component0, null);

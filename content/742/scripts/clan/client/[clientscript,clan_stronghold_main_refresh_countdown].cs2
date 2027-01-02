@@ -22,21 +22,21 @@ switch_int (%varplayerbit_9552) {
         $component2 = interface_1260:com_102;
 }
 def_string $string0 = ^string_empty;
-if (%varclient_1557 = 0 & %varclient_1558 < 6 & %varclient_1558 = 0 & %varclient_1559 < 20) {
+if (%clan_stronghold_update_days = 0 & %clan_stronghold_update_hours < 6 & %clan_stronghold_update_hours = 0 & %clan_stronghold_update_minutes < 20) {
 } else {
 }
-if (%varclient_1557 = 0 & %varclient_1558 = 0 & %varclient_1559 = 0) {
+if (%clan_stronghold_update_days = 0 & %clan_stronghold_update_hours = 0 & %clan_stronghold_update_minutes = 0) {
     if_settext($component1, "Due!");
     return;
 }
-if (%varclient_1557 > 0) {
-    $string0 = append($string0, "<tostring(%varclient_1557)>d ");
+if (%clan_stronghold_update_days > 0) {
+    $string0 = append($string0, "<tostring(%clan_stronghold_update_days)>d ");
 }
-if (%varclient_1558 > 0) {
-    $string0 = append($string0, "<tostring(%varclient_1558)>h ");
+if (%clan_stronghold_update_hours > 0) {
+    $string0 = append($string0, "<tostring(%clan_stronghold_update_hours)>h ");
 }
-if (%varclient_1559 > 0) {
-    $string0 = append($string0, "<tostring(%varclient_1559)>m");
+if (%clan_stronghold_update_minutes > 0) {
+    $string0 = append($string0, "<tostring(%clan_stronghold_update_minutes)>m");
 }
 if_settext($component1, $string0);
 def_string $string1 = ^string_empty;

@@ -1,6 +1,6 @@
 // 6271
 [clientscript,cruc_cave_highlight_initiate](int $int0)
-%varclient_1934 = $int0;
+%cruc_current_cave = $int0;
 switch_int ($int0) {
     case 1 :
         if_setgraphic(interface_1291:com_4, graphic_11232);
@@ -30,8 +30,8 @@ switch_int ($int0) {
         if_setgraphic(interface_1291:com_16, graphic_11232);
 }
 if (getwindowmode = ^windowmode_small) {
-    if (%varclient_1929 < 0) {
-        %varclient_1929 = 0;
+    if (%cruc_overlay_maximise_state < 0) {
+        %cruc_overlay_maximise_state = 0;
     }
     if_sethide(interface_1296:com_22, true);
     if_sethide(interface_1296:com_6, false);

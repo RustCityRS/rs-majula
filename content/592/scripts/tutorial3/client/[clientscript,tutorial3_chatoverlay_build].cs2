@@ -1,8 +1,8 @@
 // 2778
 [clientscript,tutorial3_chatoverlay_build](component $component0, component $component1, component $component2)
-def_string $string0 = %varclient_1282;
-if (string_length(%varclient_1283) > 0 & %option_mouse = 1) {
-    $string0 = %varclient_1283;
+def_string $string0 = %tutorial3_2buttonstring;
+if (string_length(%tutorial3_1buttonstring) > 0 & %option_mouse = 1) {
+    $string0 = %tutorial3_1buttonstring;
 }
 def_obj $obj3 = null;
 if (cc_find($component0, 0) = true) {

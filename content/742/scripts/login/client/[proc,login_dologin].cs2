@@ -1,7 +1,7 @@
 // 2945
 [proc,login_dologin]
 %login_reply_last = -1;
-if (op437 = 0 & (string_length(%varclient_2054) = 0 | string_length(%loginscreen_password) = 0)) {
+if (op437 = 0 & (string_length(%loginscreen_username) = 0 | string_length(%loginscreen_password) = 0)) {
     ~login_open(11);
     return;
 }
@@ -22,7 +22,7 @@ if_setonclick($component5, null);
 ~login_popup(-3, 0, "Logging In - Please Wait", 1, null, 0, -1, ^string_empty, 0, ^string_empty);
 if_sethide(login:com_8, true);
 %login_reply_last = -3;
-def_string $string0 = %varclient_2054;
+def_string $string0 = %loginscreen_username;
 def_string $string1 = %loginscreen_password;
 if (op437 = 1) {
     $string0 = ^string_empty;

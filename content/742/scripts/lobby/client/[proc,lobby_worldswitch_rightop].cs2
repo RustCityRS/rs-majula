@@ -1,8 +1,8 @@
 // 4701
 [proc,lobby_worldswitch_rightop](int $int0, int $int1, int $int2, string $string0)
-%varclient_1553 = $int1;
-%varclient_1554 = $int2;
-%varclient_2150 = $string0;
+%lobby_queue_id = $int1;
+%lobby_queue_world = $int2;
+%lobby_queue_host = $string0;
 if ($int0 = 1) {
     if (%login_reply_last = 43 | %login_reply_last = 42) {
         ~lobbyscreen_input_full("Leave queue", "Are you sure you wish to leave the queue, you will lose your position if you do.", 0, 12, ^string_empty, ^string_empty, 1);

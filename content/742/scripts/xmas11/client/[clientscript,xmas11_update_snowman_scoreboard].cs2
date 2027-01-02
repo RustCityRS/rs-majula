@@ -1,8 +1,8 @@
 // 5606
 [clientscript,xmas11_update_snowman_scoreboard]
-if_settext(interface_290:com_10, tostring(%varclient_1747));
-if_settext(interface_290:com_11, tostring(%varclient_1746));
-if (%varclient_1748 = true) {
+if_settext(interface_290:com_10, tostring(%xmas11_frumscone_score_client));
+if_settext(interface_290:com_11, tostring(%xmas11_grayzag_score_client));
+if (%xmas11_grayzag_state = true) {
     if_settext(interface_290:com_8, "Whitezag");
 } else {
     if_settext(interface_290:com_8, "Grayzag");

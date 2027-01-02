@@ -1,10 +1,10 @@
 // 6935
 [proc,duel3_options_bottomarea_update]
-if (string_length(%varclient_2400) > 0) {
+if (string_length(%duel3_problemwithoptions) > 0) {
     if_sethide(interface_1367:com_56, true);
     if_sethide(interface_1367:com_71, true);
     if_setsize(interface_1367:com_55, 4, 0, ^setsize_minus, ^setsize_minus);
-    if_settext(interface_1367:com_55, %varclient_2400);
+    if_settext(interface_1367:com_55, %duel3_problemwithoptions);
     return;
 }
 if_sethide(interface_1367:com_56, false);

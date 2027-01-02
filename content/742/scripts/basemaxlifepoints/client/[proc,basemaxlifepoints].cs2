@@ -1,6 +1,6 @@
 // 2916
 [proc,basemaxlifepoints]()(int)
-if (%varclient_1533 = 1) {
+if (%fremsaga_inarea = 1) {
     return(calc(max(stat(hitpoints), 0) * 10));
 }
 return(calc(max(stat_base(hitpoints), 1) * 10));

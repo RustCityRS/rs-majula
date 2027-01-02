@@ -29,7 +29,7 @@ if (calc($int6 % 2) = 0) {
 cc_setfill(true);
 cc_setop(1, "Details for");
 cc_setonop("clan_build_job_details($int2, $int6, $int5)");
-cc_setonvarctransmit("clan_refresh_job_details($int2, $int6, $int5){varclient_1560}");
+cc_setonvarctransmit("clan_refresh_job_details($int2, $int6, $int5){clan_build_list_changed}");
 def_int $int18 = calc($int1 + 1);
 cc_setonmouseover("clan_build_listitem_mouseover($component0, $int18, 1)");
 cc_setonmouseleave("clan_build_listitem_mouseover($component0, $int18, 0)");
@@ -192,8 +192,8 @@ if ($int2 > 300 & $int2 < 600) {
         cc_setonmouserepeat("clan_build_tooltip($string1, $component0, event_comsubid)");
         cc_setonmouseleave("clan_build_warning_mouseover($component0, event_comsubid, 0)");
     } else if ($int2 = 603 | $int2 = 602) {
-        if (%varclient_1561 = 0) {
-            %varclient_1561 = 1;
+        if (%clan_build_core_jobs = 0) {
+            %clan_build_core_jobs = 1;
         } else {
             cc_sethide(false);
             cc_setposition(60, calc(12 + $int7 * $int6), ^setpos_abs_right, ^setpos_abs_top);
@@ -205,8 +205,8 @@ if ($int2 > 300 & $int2 < 600) {
             cc_setonmouseleave("clan_build_warning_mouseover($component0, event_comsubid, 0)");
         }
     } else if ($int2 >= 604 & $int2 <= 615) {
-        if (%varclient_1562 < 2) {
-            %varclient_1562 = calc(%varclient_1562 + 1);
+        if (%clan_build_plot_jobs < 2) {
+            %clan_build_plot_jobs = calc(%clan_build_plot_jobs + 1);
         } else {
             cc_sethide(false);
             cc_setposition(60, calc(12 + $int7 * $int6), ^setpos_abs_right, ^setpos_abs_top);

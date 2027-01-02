@@ -14,10 +14,10 @@ while ($int6 < enum_getoutputcount(enum_2345)) {
     if (cc_find(interface_1311:com_258, calc($int6 * 2 + 1)) = true) {
         $int7 = enum(int, int, enum_2345, $int6);
         $string1 = enum(int, string, enum_2344, $int6);
-        if (%varclient_2017 = $int7 & %varclient_2018 = $int7 & %varplayerbit_12196 = 1) {
+        if (%mtxmgt_haircol1 = $int7 & %mtxmgt_haircol2 = $int7 & %varplayerbit_12196 = 1) {
             cc_setgraphic($graphic1);
             $string0 = "Set colour to <$string1>.";
-        } else if (%varclient_2017 = $int7) {
+        } else if (%mtxmgt_haircol1 = $int7) {
             if (%varplayerbit_12196 = 1) {
                 cc_setgraphic($graphic2);
                 $string0 = "Click again to set secondary colour.";
@@ -25,7 +25,7 @@ while ($int6 < enum_getoutputcount(enum_2345)) {
                 cc_setgraphic($graphic1);
                 $string0 = "Set colour to <$string1>.";
             }
-        } else if (%varplayerbit_12196 = 1 & %varclient_2018 = $int7) {
+        } else if (%varplayerbit_12196 = 1 & %mtxmgt_haircol2 = $int7) {
             cc_setgraphic($graphic3);
             $string0 = "Click again to set primary colour.";
         } else {

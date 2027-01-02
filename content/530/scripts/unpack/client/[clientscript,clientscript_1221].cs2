@@ -83,11 +83,11 @@ if (%loginscreen_focus = 2) {
         ~clientscript_1174(loginscreen:com_226);
         return;
     }
-    if (string_length(%varclient_665) >= 20 & $key0 ! ^key_backspace) {
+    if (string_length(%loginscreen_password) >= 20 & $key0 ! ^key_backspace) {
         return;
     }
-    %varclient_665 = ~clientscript_74(%varclient_665, 0, $key0, $char1);
-    $int2 = string_length(%varclient_665);
+    %loginscreen_password = ~clientscript_74(%loginscreen_password, 0, $key0, $char1);
+    $int2 = string_length(%loginscreen_password);
     while ($int2 > 0) {
         $string0 = append($string0, "*");
         $int2 = calc($int2 - 1);

@@ -75,11 +75,11 @@ switch_int ($int0) {
 cc_create(interface_1159:com_31, ^iftype_graphic, $int1);
 cc_setgraphic($graphic2);
 cc_setsize(23, 23, ^setsize_abs, ^setsize_abs);
-cc_setposition(%varclient_1670, %varclient_1671, ^setpos_abs_right, ^setpos_abs_bottom);
-%varclient_1670 = calc(%varclient_1670 + 24);
-if (%varclient_1670 > 180) {
-    %varclient_1670 = 0;
-    %varclient_1671 = calc(%varclient_1671 + 24);
+cc_setposition(%dom_battle_current_x, %dom_battle_current_z, ^setpos_abs_right, ^setpos_abs_bottom);
+%dom_battle_current_x = calc(%dom_battle_current_x + 24);
+if (%dom_battle_current_x > 180) {
+    %dom_battle_current_x = 0;
+    %dom_battle_current_z = calc(%dom_battle_current_z + 24);
 }
 ~clientscript_5464;
 cc_setonmouserepeat("addtooltip_dynamic(event_com, $int1, interface_1159:com_44, $string0, 10, 100)");

@@ -2,8 +2,8 @@
 [clientscript,clan_permissions_toggle_activate](component $component0)
 switch_component ($component0) {
     case clansettings:com_571 :
-        %varclient_1570 = -1;
+        %clan_permissions_chat_kick_varc = -1;
     case clansettings:com_559 :
-        %varclient_1571 = -1;
+        %clan_permissions_chat_talk_varc = -1;
 }
 if_sethide($component0, false);

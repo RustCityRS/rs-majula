@@ -1,9 +1,9 @@
 // 6135
 [clientscript,fremsaga_bilrach_mind_probe_create]
-if (%varclient_1893 = 1) {
+if (%fremsaga_bilrach_mind_probe_placed = 1) {
     return;
 }
-%varclient_1893 = 1;
+%fremsaga_bilrach_mind_probe_placed = 1;
 def_component $component0 = null;
 def_int $int1 = -1;
 def_int $int2 = 0;
@@ -19,11 +19,11 @@ if (if_gethide(interface_1270:com_115) = false) {
 }
 switch_int ($int3) {
     case 0 :
-        $int2 = %varclient_1900;
+        $int2 = %fremsaga_bilrach_mind_layer_id_1;
     case 1 :
-        $int2 = %varclient_1901;
+        $int2 = %fremsaga_bilrach_mind_layer_id_2;
     case 2 :
-        $int2 = %varclient_1902;
+        $int2 = %fremsaga_bilrach_mind_layer_id_3;
     case default :
         return;
 }
@@ -33,8 +33,8 @@ def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 256;
 if (cc_find($component0, 0) = true) {
-    $int4 = calc(%varclient_1889 - if_getx($component0));
-    $int5 = calc(%varclient_1890 - if_gety($component0));
+    $int4 = calc(%fremsaga_bilrach_mind_mouse_x - if_getx($component0));
+    $int5 = calc(%fremsaga_bilrach_mind_mouse_y - if_gety($component0));
     $int4 = calc($int4 - if_getwidth($component0) / 2);
     $int5 = calc($int5 - if_getheight($component0) / 2);
     cc_setposition($int4, $int5, ^setpos_abs_centre, ^setpos_abs_centre);

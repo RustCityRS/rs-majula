@@ -31,17 +31,17 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~caret_movecaret_key($key0, %login_caret, %varclient_2144);
-                ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
+                %login_caret = ~caret_movecaret_key($key0, %login_caret, %create_username);
+                ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %create_username, 6);
                 return;
         }
-        if (string_length(%varclient_2144) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
+        if (string_length(%create_username) >= 320 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
         if (string_indexof_char("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&'*+-/=?^_.{}~@", $char1, 0) ! -1 | $key0 = ^key_backspace | $key0 = ^key_del) {
-            %varclient_2144, %login_caret = ~add_to_inputstring_for_caret(%login_caret, %varclient_2144, 3, $key0, $char1);
-            if_settext(account_create:com_31, %varclient_2144);
-            ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %varclient_2144, 6);
+            %create_username, %login_caret = ~add_to_inputstring_for_caret(%login_caret, %create_username, 3, $key0, $char1);
+            if_settext(account_create:com_31, %create_username);
+            ~create_movecaret(account_create:email_input_layer, account_create:com_31, account_create:email_input_caret, %create_username, 6);
         }
         return;
     case 14 :
@@ -89,16 +89,16 @@ switch_int (%loginscreen_focus) {
                 }
                 return;
             case ^key_left, ^key_right, ^key_up, ^key_down, ^key_home, ^key_end :
-                %login_caret = ~caret_movecaret_key($key0, %login_caret, %varclient_2146);
-                ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%varclient_2146), 7);
+                %login_caret = ~caret_movecaret_key($key0, %login_caret, %create_password1);
+                ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%create_password1), 7);
                 return;
         }
-        if (string_length(%varclient_2146) > 20 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
+        if (string_length(%create_password1) > 20 & $key0 ! ^key_backspace & $key0 ! ^key_del) {
             return;
         }
-        %varclient_2146, %login_caret = ~add_to_inputstring_for_caret(%login_caret, %varclient_2146, 0, $key0, $char1);
-        if_settext(account_create:password_input_text, ~login_obscurepassword(%varclient_2146));
-        ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%varclient_2146), 7);
+        %create_password1, %login_caret = ~add_to_inputstring_for_caret(%login_caret, %create_password1, 0, $key0, $char1);
+        if_settext(account_create:password_input_text, ~login_obscurepassword(%create_password1));
+        ~create_movecaret(account_create:password_input_layer, account_create:password_input_text, account_create:password_input_caret, ~login_obscurepassword(%create_password1), 7);
         return;
     case 8 :
         switch_int ($key0) {
@@ -138,7 +138,7 @@ switch_int (%loginscreen_focus) {
                 }
                 if ($key0 = ^key_tab & keyheld_shift = true) {
                     ~create_focus(8, 1);
-                } else if ($key0 = ^key_return & string_length(%varclient_2144) > 0 & string_length(%varclient_2348) > 0 & string_length(%varclient_2146) > 0 & string_length(%varclient_2147) > 0 & %create_age ! 0) {
+                } else if ($key0 = ^key_return & string_length(%create_username) > 0 & string_length(%varclient_2348) > 0 & string_length(%create_password1) > 0 & string_length(%varclient_2147) > 0 & %create_age ! 0) {
                     ~create_go(0);
                     return;
                 } else {

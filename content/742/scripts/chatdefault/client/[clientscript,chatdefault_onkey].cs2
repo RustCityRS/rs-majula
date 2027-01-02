@@ -27,7 +27,7 @@ if ($key0 = ^key_tab) {
         $int2 = op381(%varclient_2298);
         if ($int2 ! -1) {
             if (map_quickchat = false & userdetail_quickchat = false) {
-                %varclient_1650 = true;
+                %private_message_in_progress = true;
                 %friendtomessage = %varclient_2298;
                 ~chatdefault_init_inputline(false);
                 return;
@@ -137,7 +137,7 @@ switch_int ($key0) {
     case ^key_return :
         $int6, $int7, $int8, $int9, $int10, $int11 = ~chatdefault_clan_channel_get_details;
         if (string_length(%varclient_2023) <= 0) {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_2023 = ^string_empty;
             if (%chat_view = 4) {
                 ~quickchat_open(2, ^string_empty);
@@ -217,7 +217,7 @@ switch_int ($key0) {
             return;
         }
         if (compare($string1, lowercase(%varclient_2023)) = 0 | compare($string5, lowercase(%varclient_2023)) = 0) {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_1651 = 2;
             chat_setmode(2);
             %varclient_2023 = ^string_empty;
@@ -226,7 +226,7 @@ switch_int ($key0) {
             ~chatdefault_init_inputline(false);
             return;
         } else if (compare($string3, lowercase(%varclient_2023)) = 0 | compare($string7, lowercase(%varclient_2023)) = 0) {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_1651 = 3;
             chat_setmode(3);
             %varclient_2023 = ^string_empty;
@@ -235,7 +235,7 @@ switch_int ($key0) {
             ~chatdefault_init_inputline(false);
             return;
         } else if (compare($string2, lowercase(%varclient_2023)) = 0 | compare($string6, lowercase(%varclient_2023)) = 0) {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_1651 = 1;
             chat_setmode(1);
             %varclient_2023 = ^string_empty;
@@ -244,7 +244,7 @@ switch_int ($key0) {
             ~chatdefault_init_inputline(false);
             return;
         } else if (compare($string0, lowercase(%varclient_2023)) = 0 | compare($string4, lowercase(%varclient_2023)) = 0) {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_1651 = 0;
             chat_setmode(0);
             %varclient_2023 = ^string_empty;
@@ -253,18 +253,18 @@ switch_int ($key0) {
             ~chatdefault_init_inputline(false);
             return;
         }
-        if (%varclient_1650 = true) {
+        if (%private_message_in_progress = true) {
             while (string_length(%varclient_2023) > 0 & compare(substring(%varclient_2023, 0, 1), "/") = 0) {
                 %varclient_2023 = substring(%varclient_2023, 1, string_length(%varclient_2023));
             }
             if (string_length(%varclient_2023) > 0) {
                 chat_sendprivate(%friendtomessage, %varclient_2023);
             }
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             %varclient_2023 = ^string_empty;
             return;
         } else {
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
         }
         if (%varclient_1651 = 1) {
             if (~clientscript_4730($int9, $int10, $int11, $int6, $int7, $int8) = false) {
@@ -430,9 +430,9 @@ switch_int ($key0) {
         }
         %chat_caret = ~caret_movecaret_key($key0, %chat_caret, %varclient_2023);
     case ^key_escape :
-        if (%varclient_1650 = true) {
+        if (%private_message_in_progress = true) {
             if (string_length(%varclient_2023) < 1) {
-                %varclient_1650 = false;
+                %private_message_in_progress = false;
             } else {
                 %varclient_2023 = ^string_empty;
                 %chat_caret = 0;
@@ -447,7 +447,7 @@ switch_int ($key0) {
     case ^key_space :
         if (compare($string1, lowercase(%varclient_2023)) = 0 | compare($string5, lowercase(%varclient_2023)) = 0) {
             %varclient_1651 = 2;
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             chat_setmode(2);
             %varclient_2023 = ^string_empty;
             %chat_caret = 0;
@@ -456,7 +456,7 @@ switch_int ($key0) {
             return;
         } else if (compare($string3, lowercase(%varclient_2023)) = 0 | compare($string7, lowercase(%varclient_2023)) = 0) {
             %varclient_1651 = 3;
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             chat_setmode(3);
             %varclient_2023 = ^string_empty;
             %chat_caret = 0;
@@ -465,7 +465,7 @@ switch_int ($key0) {
             return;
         } else if (compare($string2, lowercase(%varclient_2023)) = 0 | compare($string6, lowercase(%varclient_2023)) = 0) {
             %varclient_1651 = 1;
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             chat_setmode(1);
             %varclient_2023 = ^string_empty;
             %chat_caret = 0;
@@ -474,7 +474,7 @@ switch_int ($key0) {
             return;
         } else if (compare($string0, lowercase(%varclient_2023)) = 0 | compare($string4, lowercase(%varclient_2023)) = 0) {
             %varclient_1651 = 0;
-            %varclient_1650 = false;
+            %private_message_in_progress = false;
             chat_setmode(0);
             %varclient_2023 = ^string_empty;
             %chat_caret = 0;

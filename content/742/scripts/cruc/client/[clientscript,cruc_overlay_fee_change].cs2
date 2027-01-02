@@ -5,7 +5,7 @@ cc_setsize(90, 12, ^setsize_abs, ^setsize_abs);
 cc_setposition(0, 0, ^setpos_abs_left, ^setpos_abs_top);
 cc_settextfont(p11_full);
 cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
-%varclient_1933 = 0;
+%cruc_overlay_fee_pause = 0;
 if ($int0 < 1) {
     cc_settext("Fee: <~tostring_spacer($int0, ",")>");
     cc_setcolour(^red);

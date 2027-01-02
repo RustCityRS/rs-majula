@@ -2,6 +2,6 @@
 [proc,clientscript_6130]
 if_setontimer(interface_1270:com_5, "fremsaga_bilrach_mind_animate_cursor");
 if_setonmouserepeat(interface_1270:com_38, "fremsaga_bilrach_mind_track_mouse(event_mousex, event_mousey)");
-%varclient_1891 = 0;
-%varclient_1892 = 0;
+%fremsaga_bilrach_mind_cursor_animation_counter = 0;
+%fremsaga_bilrach_mind_cursor_timeout = 0;
 if_sethide(interface_1270:com_35, true);

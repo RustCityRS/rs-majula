@@ -1,8 +1,8 @@
 // 6158
 [clientscript,rcsiphonxp_update_overlay]
-if_settext(interface_1274:com_5, tostring(%varclient_1909));
-if_settext(interface_1274:com_2, tostring(%varclient_1916));
-switch_int (%varclient_1917) {
+if_settext(interface_1274:com_5, tostring(%rcsiphonxp_reward_points_client));
+if_settext(interface_1274:com_2, tostring(%rcsiphonxp_carried_points_client));
+switch_int (%rcsiphonxp_current_floor_client) {
     case 1 :
         if_setgraphic(interface_1274:com_8, graphic_10708);
     case 2 :
@@ -13,7 +13,7 @@ switch_int (%varclient_1917) {
         if_setgraphic(interface_1274:com_8, login_cross);
 }
 def_string $string0 = "Runesphere Active!";
-switch_int (%varclient_1918) {
+switch_int (%rcsiphonxp_runesphere_active_client) {
     case 1 :
         if_sethide(interface_1274:com_9, false);
         $string0 = "Runesphere Active on the Bottom Floor!";
@@ -25,7 +25,7 @@ switch_int (%varclient_1918) {
     case default :
         if_sethide(interface_1274:com_9, true);
 }
-if (%varclient_1918 ! 0) {
+if (%rcsiphonxp_runesphere_active_client ! 0) {
     if_sethide(interface_1274:com_9, false);
 } else {
     if_sethide(interface_1274:com_9, true);

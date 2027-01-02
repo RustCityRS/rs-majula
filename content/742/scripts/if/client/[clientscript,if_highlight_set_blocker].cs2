@@ -1,10 +1,10 @@
 // 6359
 [clientscript,if_highlight_set_blocker]
-if (%varclient_1937 ! null) {
-    ~if_highlight_set_blocker(%varclient_1937);
-    %varclient_1937 = null;
+if (%if_highlight_blocker_server_set ! null) {
+    ~if_highlight_set_blocker(%if_highlight_blocker_server_set);
+    %if_highlight_blocker_server_set = null;
 }
-if (%varclient_1938 ! null) {
-    ~if_highlight_remove_blocker(%varclient_1938);
-    %varclient_1938 = null;
+if (%if_highlight_blocker_server_clear ! null) {
+    ~if_highlight_remove_blocker(%if_highlight_blocker_server_clear);
+    %if_highlight_blocker_server_clear = null;
 }

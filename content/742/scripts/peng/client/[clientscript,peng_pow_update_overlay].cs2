@@ -4,11 +4,11 @@ def_int $int1 = clientclock;
 def_int $int2 = 0;
 if ($int1 >= calc($int0 + 200) | $int0 = 0) {
     $int0 = $int1;
-    ~peng_pow_sub_update_bar(interface_1326:com_9, %varclient_1994, 100);
-    ~peng_pow_sub_update_bar(interface_1326:com_35, %varclient_1995, 100);
-    ~peng_pow_sub_update_bar(interface_1326:com_46, %varclient_1996, 100);
-    ~peng_pow_sub_update_bar(interface_1326:com_57, %varclient_1997, 100);
-    ~peng_pow_sub_update_bar(interface_1326:com_68, %varclient_1998, 100);
-    ~peng_pow_sub_update_bar_special(interface_1326:com_3, %varclient_1999, %varclient_2000);
+    ~peng_pow_sub_update_bar(interface_1326:com_9, %peng_pow_guns_client, 100);
+    ~peng_pow_sub_update_bar(interface_1326:com_35, %peng_pow_engine_client, 100);
+    ~peng_pow_sub_update_bar(interface_1326:com_46, %peng_pow_windows_client, 100);
+    ~peng_pow_sub_update_bar(interface_1326:com_57, %peng_pow_pump_client, 100);
+    ~peng_pow_sub_update_bar(interface_1326:com_68, %peng_pow_sonar_client, 100);
+    ~peng_pow_sub_update_bar_special(interface_1326:com_3, %peng_pow_sub_health_client, %peng_pow_sub_health_max_client);
 }
 if_setontimer(interface_1326:com_23, "peng_pow_update_overlay($int0)");

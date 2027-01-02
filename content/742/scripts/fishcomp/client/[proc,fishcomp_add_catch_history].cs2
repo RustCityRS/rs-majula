@@ -1,7 +1,7 @@
 // 257
 [proc,fishcomp_add_catch_history]
 def_string $string0 = ^string_empty;
-if (%fishcomp_result_fish = -1 | %fishcomp_result_habitat = -1 | %fishcomp_result_weight = -1 | %fishcomp_result_bait = -1 | %fishcomp_result_hook = -1 | %fishcomp_result_distance = -1 | %fishcomp_result_rating = -1 | %varclient_1927 = -1) {
+if (%fishcomp_result_fish = -1 | %fishcomp_result_habitat = -1 | %fishcomp_result_weight = -1 | %fishcomp_result_bait = -1 | %fishcomp_result_hook = -1 | %fishcomp_result_distance = -1 | %fishcomp_result_rating = -1 | %fishcomp_result_big_fish = -1) {
     return;
 }
 def_int $int0 = calc(if_getnextsubid(fishcomp_overlay:history_habitat_layer) * (18 + 4));
@@ -9,7 +9,7 @@ def_int $int1 = calc((if_getnextsubid(fishcomp_overlay:history_habitat_layer) + 
 if_setscrollsize(fishcomp_overlay:history_scrolllayer, if_getscrollwidth(fishcomp_overlay:history_scrolllayer), $int1);
 if_setsize(fishcomp_overlay:com_25, if_getwidth(fishcomp_overlay:com_25), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:com_25, ^iftype_text, if_getnextsubid(fishcomp_overlay:com_25));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -24,7 +24,7 @@ cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string
 cc_setonmouseleave("deltooltip(fishcomp_overlay:com_24)");
 if_setsize(fishcomp_overlay:history_habitat_layer, if_getwidth(fishcomp_overlay:history_habitat_layer), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:history_habitat_layer, ^iftype_text, if_getnextsubid(fishcomp_overlay:history_habitat_layer));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -39,7 +39,7 @@ cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string
 cc_setonmouseleave("deltooltip(fishcomp_overlay:com_24)");
 if_setsize(fishcomp_overlay:history_weight_layer, if_getwidth(fishcomp_overlay:history_weight_layer), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:history_weight_layer, ^iftype_text, if_getnextsubid(fishcomp_overlay:history_weight_layer));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -83,7 +83,7 @@ switch_int (%fishcomp_result_bait) {
         $obj2 = fishcomp_bait_storm_butterfly;
         $string0 = "Grey moth";
 }
-if (%varclient_1927 < 2) {
+if (%fishcomp_result_big_fish < 2) {
     cc_setobject_nonum($obj2, 0);
     $string0 = "<$string0>: The bait you used to catch the fish";
 } else {
@@ -93,7 +93,7 @@ cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string
 cc_setonmouseleave("deltooltip(fishcomp_overlay:com_24)");
 if_setsize(fishcomp_overlay:history_hook_layer, if_getwidth(fishcomp_overlay:history_hook_layer), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:history_hook_layer, ^iftype_text, if_getnextsubid(fishcomp_overlay:history_hook_layer));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -101,7 +101,7 @@ if (%varclient_1927 >= 1) {
 cc_setsize(16384, 18, ^setsize_rel, ^setsize_abs);
 cc_setposition(0, $int0, ^setpos_abs_left, ^setpos_abs_bottom);
 cc_settextfont(p11_full);
-if (%varclient_1927 < 2) {
+if (%fishcomp_result_big_fish < 2) {
     cc_settext(~fishcomp_hook_id_to_string_client(%fishcomp_result_hook));
     $string0 = "<cc_gettext>: The hook you used to catch the fish";
 } else {
@@ -112,7 +112,7 @@ cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string
 cc_setonmouseleave("deltooltip(fishcomp_overlay:com_24)");
 if_setsize(fishcomp_overlay:history_distance_layer, if_getwidth(fishcomp_overlay:history_distance_layer), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:history_distance_layer, ^iftype_text, if_getnextsubid(fishcomp_overlay:history_distance_layer));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -120,7 +120,7 @@ if (%varclient_1927 >= 1) {
 cc_setsize(16384, 18, ^setsize_rel, ^setsize_abs);
 cc_setposition(0, $int0, ^setpos_abs_left, ^setpos_abs_bottom);
 cc_settextfont(p11_full);
-if (%varclient_1927 < 2) {
+if (%fishcomp_result_big_fish < 2) {
     cc_settext(tostring(%fishcomp_result_distance));
     $string0 = "<cc_gettext>: The distance from the shore where you caught the fish";
 } else {
@@ -131,7 +131,7 @@ cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string
 cc_setonmouseleave("deltooltip(fishcomp_overlay:com_24)");
 if_setsize(fishcomp_overlay:history_rating_layer, if_getwidth(fishcomp_overlay:history_rating_layer), $int1, ^setsize_abs, ^setsize_abs);
 cc_create(fishcomp_overlay:history_rating_layer, ^iftype_text, if_getnextsubid(fishcomp_overlay:history_rating_layer));
-if (%varclient_1927 >= 1) {
+if (%fishcomp_result_big_fish >= 1) {
     cc_setcolour(0xf1d8b0);
 } else {
     cc_setcolour(0xa4a467);
@@ -139,7 +139,7 @@ if (%varclient_1927 >= 1) {
 cc_setsize(16384, 18, ^setsize_rel, ^setsize_abs);
 cc_setposition(0, $int0, ^setpos_abs_left, ^setpos_abs_bottom);
 cc_settextfont(p11_full);
-if (%varclient_1927 < 2) {
+if (%fishcomp_result_big_fish < 2) {
     cc_settext("<tostring(%fishcomp_result_rating)>%");
 }
 cc_settextalign(^settextalign_centre, ^settextalign_centre, 0);
@@ -148,7 +148,7 @@ if (%fishcomp_result_rating = 100) {
 } else {
     $string0 = "<cc_gettext>: The quality of the fish you caught. Selecting a more suitable habitat, bait, hook and/or weights increases the rating of catches.";
 }
-if (%varclient_1927 = 2) {
+if (%fishcomp_result_big_fish = 2) {
     $string0 = "You helped a contestant to catch this big fish";
 }
 cc_setonmouserepeat("aif_tooltip(fishcomp_overlay:com_24, event_com, -1, $string0, 200, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)");
@@ -163,4 +163,4 @@ if (if_getheight(fishcomp_overlay:com_47) = 200) {
 %fishcomp_result_hook = -1;
 %fishcomp_result_distance = -1;
 %fishcomp_result_rating = -1;
-%varclient_1927 = -1;
+%fishcomp_result_big_fish = -1;

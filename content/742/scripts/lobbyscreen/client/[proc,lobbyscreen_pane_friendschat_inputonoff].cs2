@@ -6,5 +6,5 @@ if ($int0 = 1 & userdetail_quickchat = false) {
 } else {
     if_setonkey(lobbyscreen_pane_friendschat:chat_input, null);
     if_setontimer(lobbyscreen_pane_friendschat:chat_input_text, null);
-    if_settext(lobbyscreen_pane_friendschat:chat_input_text, escape(%varclient_2371));
+    if_settext(lobbyscreen_pane_friendschat:chat_input_text, escape(%lobbyscreen_input_friendschat));
 }

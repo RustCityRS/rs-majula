@@ -1,7 +1,7 @@
 // 5898
 [clientscript,wof_reward_screen_delay](component $component0, int $int1)
 def_int $int2 = calc($int1 + 1);
-def_int $int3 = ~clientscript_5939(%varclient_1781);
+def_int $int3 = ~clientscript_5939(%wof_result_slot_client);
 if ($int2 = 1) {
     ~clientscript_5919;
 }
@@ -11,10 +11,10 @@ if ($int2 >= 80) {
     if_setontimer($component0, null);
     ~clientscript_6669;
     ~clientscript_6570;
-    %varclient_1784 = 0;
+    %wof_in_progress = 0;
     ~clientscript_5906;
     if ($int2 = 80) {
-        switch_int (~clientscript_5939(%varclient_1781)) {
+        switch_int (~clientscript_5939(%wof_result_slot_client)) {
             case 0 :
                 sound_jingle(~clientscript_5995(jingle_504));
                 sound_vorbis_volume(vorbis_20199, 1, 0, 150);

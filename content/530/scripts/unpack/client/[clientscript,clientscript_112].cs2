@@ -2,25 +2,25 @@
 [clientscript,clientscript_112](int $key0, char $char1)
 if ($key0 = ^key_return) {
     if (%meslayermode = 12) {
-        ~clientscript_1806(%varclient_654);
+        ~clientscript_1806(%meslayerinput);
         return;
     }
-    if (string_length(%varclient_654) > 0) {
+    if (string_length(%meslayerinput) > 0) {
         if (%meslayermode = 4 | %meslayermode = 5) {
             if (ignore_count < 0) {
                 mes("Unable to update Ignore List: system busy");
             } else if (%meslayermode = 4) {
-                ignore_add(%varclient_654);
+                ignore_add(%meslayerinput);
             } else if (%meslayermode = 5) {
-                ignore_del(%varclient_654);
+                ignore_del(%meslayerinput);
             }
         } else if (%meslayermode < 7) {
             if (friend_count < 0) {
                 mes("Unable to complete action - system busy");
             } else if (%meslayermode = 2) {
-                friend_add(%varclient_654);
+                friend_add(%meslayerinput);
             } else if (%meslayermode = 3) {
-                friend_del(%varclient_654);
+                friend_del(%meslayerinput);
             } else if (%meslayermode = 6) {
                 if (chat_getfilter_private = ^chatfilter_off) {
                     chat_setfilter(chat_getfilter_public, ^chatfilter_friends, chat_getfilter_trade);
@@ -28,22 +28,22 @@ if ($key0 = ^key_return) {
                     ~clientscript_84;
                     ~rebuildpmbox;
                 }
-                chat_sendprivate(%varclient_655, %varclient_654);
+                chat_sendprivate(%friendtomessage, %meslayerinput);
             }
         } else if (%meslayermode = 11) {
             ~bank_v2_confirmsearch;
         } else if (%meslayermode = 7) {
-            resume_countdialog(%varclient_654);
+            resume_countdialog(%meslayerinput);
         } else if (%meslayermode = 8) {
-            resume_namedialog(%varclient_654);
+            resume_namedialog(%meslayerinput);
         } else if (%meslayermode = 9) {
-            if (compare(lowercase(%varclient_654), lowercase(%varclient_665)) ! 0) {
-                resume_stringdialog(%varclient_654);
+            if (compare(lowercase(%meslayerinput), lowercase(%loginscreen_password)) ! 0) {
+                resume_stringdialog(%meslayerinput);
             } else {
                 mes("Please do not enter your password here!");
             }
         } else if (%meslayermode = 10) {
-            clan_joinchat(%varclient_654);
+            clan_joinchat(%meslayerinput);
         }
     }
     if_sethide(chattop:mes_layer, true);
@@ -56,18 +56,18 @@ if ($key0 = ^key_return) {
     return;
 }
 if ($key0 = ^key_escape & %meslayermode = 12) {
-    ~clientscript_1806(%varclient_670);
+    ~clientscript_1806(%clanwars_caller);
     ~clientscript_1548(0);
     return;
 }
 if (%meslayermode = 6 | %meslayermode = 9 | %meslayermode = 11) {
-    %varclient_654 = ~clientscript_74(%varclient_654, 0, $key0, $char1);
+    %meslayerinput = ~clientscript_74(%meslayerinput, 0, $key0, $char1);
 } else if (%meslayermode = 7) {
-    %varclient_654 = ~clientscript_74(%varclient_654, 1, $key0, $char1);
+    %meslayerinput = ~clientscript_74(%meslayerinput, 1, $key0, $char1);
 } else {
-    %varclient_654 = ~clientscript_74(%varclient_654, 2, $key0, $char1);
+    %meslayerinput = ~clientscript_74(%meslayerinput, 2, $key0, $char1);
 }
-if_settext(chattop:mes_text2, "<escape(%varclient_654)>*");
+if_settext(chattop:mes_text2, "<escape(%meslayerinput)>*");
 if (%meslayermode = 11) {
     ~bank_v2_search_update;
 }

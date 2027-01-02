@@ -13,15 +13,15 @@ if_setonclick(chattop:mes_layer, null);
 ~meslayer_reset_continuebutton;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 if_setondialogabort(chattop:mes_text2, "meslayer_ondialogabort");
-if (%last_namedialog_init = true & string_length(%varclient_1289) > 0) {
+if (%last_namedialog_init = true & string_length(%last_namedialog) > 0) {
     cc_create(chattop:mes_layer, ^iftype_text, 0);
     ~meslayer_setupdynamicbutton;
-    cc_settext("Last name entered: <%varclient_1289>");
+    cc_settext("Last name entered: <%last_namedialog>");
     cc_setop(1, "Use:");
-    cc_setopbase("<col=ff9040><removetags(%varclient_1289)></col>");
-    cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %varclient_1289)");
+    cc_setopbase("<col=ff9040><removetags(%last_namedialog)></col>");
+    cc_setonop("meslayer_lastname(%meslayermode, event_op, event_com, event_comsubid, %last_namedialog)");
 } else {
-    %varclient_1289 = ^string_empty;
+    %last_namedialog = ^string_empty;
     %last_namedialog_init = true;
 }
 ~clientscript_1188;

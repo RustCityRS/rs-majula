@@ -7,7 +7,7 @@ if_sethide(interface_1253:com_31, true);
 if_sethide(interface_1253:com_178, true);
 def_component $component3 = interface_1253:com_48;
 ~clientscript_6678;
-if (%varplayerbit_10861 > 0 | %varclient_1784 = 1 | %varclient_1781 > 0) {
+if (%varplayerbit_10861 > 0 | %wof_in_progress = 1 | %wof_result_slot_client > 0) {
     ~clientscript_6669;
     ~clientscript_6570;
 } else {
@@ -20,7 +20,7 @@ if (%varplayerbit_10861 > 0 | %varclient_1784 = 1 | %varclient_1781 > 0) {
 ~clientscript_5889(0);
 ~clientscript_6266;
 ~clientscript_6580;
-if (%varplayerbit_10861 > 0 | %varclient_1781 > 0) {
+if (%varplayerbit_10861 > 0 | %wof_result_slot_client > 0) {
     ~clientscript_6669;
 } else {
     if_sethide(interface_1253:com_34, false);
@@ -28,9 +28,9 @@ if (%varplayerbit_10861 > 0 | %varclient_1781 > 0) {
 }
 ~clientscript_6505;
 ~wof_apply_reward_size(%varplayerbit_10860);
-%varclient_1781 = -1;
+%wof_result_slot_client = -1;
 %varclient_1785 = 0;
-if_setonvarctransmit($component0, "clientscript_5884{varclient_1781}");
+if_setonvarctransmit($component0, "clientscript_5884{wof_result_slot_client}");
 if_setonvartransmit($component0, "clientscript_5901{varplayer_2594}");
 if_setonvarctransmit($component1, "clientscript_6265{varclient_1928}");
 if_setoninvtransmit(interface_1253:com_40, "clientscript_5901{inv_665}");
@@ -48,9 +48,9 @@ if (%varplayerbit_10866 = 5) {
     if_sethide(interface_1253:com_109, false);
     if_sethide(interface_1253:com_110, false);
 }
-if_setonvarctransmit(interface_1253:com_266, "clientscript_5905{varclient_1790}");
+if_setonvarctransmit(interface_1253:com_266, "clientscript_5905{wof_claim_state}");
 ~deltooltip(interface_1253:com_52);
-%varclient_1784 = 0;
+%wof_in_progress = 0;
 def_graphic $graphic4 = ~clientscript_4074;
 if_setgraphic(interface_1253:com_78, ~clientscript_6267($graphic4));
 def_graphic $graphic5 = ~clientscript_6066;

@@ -30,7 +30,7 @@ if ($int0 = 2) {
         case 37 :
             ~create_error("RuneScape has been updated. Please reload this page.", account_create:com_81);
         case 30 :
-            $int1 = string_length(%varclient_1643);
+            $int1 = string_length(%create_password1);
             if ($int1 < 5) {
                 ~create_error("Passwords must be at least 5 characters long.", account_create:com_71);
             } else if ($int1 > 20) {

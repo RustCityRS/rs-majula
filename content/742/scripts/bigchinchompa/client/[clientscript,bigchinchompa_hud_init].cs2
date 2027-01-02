@@ -20,7 +20,7 @@ if_setsize($component10, calc(max(stringwidth(if_gettext($component11), op1028($
 if_setonresize($component0, "bigchinchompa_hud_resize($component0, $component1)");
 def_int $int16 = min(if_getwidth($component0), 200);
 ~bigchinchompa_hud_progress($component1, $component2, $component13, $component14, $int16);
-if_setonvarctransmit($component1, "bigchinchompa_hud_progress($component1, $component2, $component13, $component14, $int16){varclient_2011}");
+if_setonvarctransmit($component1, "bigchinchompa_hud_progress($component1, $component2, $component13, $component14, $int16){bigchinchompa_drowsiness}");
 if_setonmouseleave($component1, "deltooltip($component14)");
 ~bigchinchompa_hud_score($component5, $component6, $component14, $string0);
 if_setonvartransmit($component0, "bigchinchompa_hud_score($component5, $component6, $component14, $string0){varplayer_2746}");
@@ -28,9 +28,9 @@ def_string $string1 = "This shows the number of points you have scored during th
 if_setonmouserepeat($component5, "clientscript_1160($component5, -1, $component14, $string1, 25, $int16)");
 if_setonmouseleave($component5, "deltooltip($component14)");
 ~bigchinchompa_hud_jar($component3, $component4, $component10, $component14, $int16);
-if_setonvarctransmit($component3, "bigchinchompa_hud_jar($component3, $component4, $component10, $component14, $int16){varclient_2013}");
+if_setonvarctransmit($component3, "bigchinchompa_hud_jar($component3, $component4, $component10, $component14, $int16){bigchinchompa_jarcontents}");
 ~bigchinchompa_hud_time($component7, $component8, 15);
-if_setonvarctransmit($component7, "bigchinchompa_hud_time($component7, $component8){varclient_2012}");
+if_setonvarctransmit($component7, "bigchinchompa_hud_time($component7, $component8){bigchinchompa_timecycles}");
 $string1 = "This is the remaining time during which moths may be caught.";
 if_setonmouserepeat($component7, "clientscript_1160($component7, -1, $component14, $string1, 25, $int16)");
 if_setonmouseleave($component7, "deltooltip($component14)");

@@ -10,17 +10,17 @@ if_sethide(chattop:mes_layer, false);
 if_sethide(chattop:mes_layer_large, true);
 if_sethide(chattop:mes_layer_hide, true);
 if (~bool_to_int(%clanwars_caller_init) = 0) {
-    %varclient_1126 = ^string_empty;
-    %varclient_1127 = ^string_empty;
+    %clanwars_caller = ^string_empty;
+    %clanwars_caller_lastusedstring = ^string_empty;
     %clanwars_caller_init = true;
 }
-if (string_length(%varclient_1126) > 0) {
+if (string_length(%clanwars_caller) > 0) {
     if_settext(chattop:mes_text, "Edit the name of your caller:<br>(Delete it to disable this feature.)");
 } else {
     if_settext(chattop:mes_text, "Enter the name of your caller:");
 }
 %meslayermode = 12;
-~meslayer_setupinput(%varclient_1126);
+~meslayer_setupinput(%clanwars_caller);
 if_setonclick(chattop:mes_layer, "clanwars_caller_click");
 ~meslayer_reset_continuebutton;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");

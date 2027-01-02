@@ -39,7 +39,7 @@ if ($key2 = ^key_backspace) {
 } else if (char_isprintable($char3) = true) {
     switch_int ($int1) {
         case 0 :
-            if (%varclient_1650 = true) {
+            if (%private_message_in_progress = true) {
                 $int6 = 255;
             } else {
                 $int6 = 80;

@@ -3,11 +3,11 @@
 if ($component2 = lobbyscreen:com_361) {
     %varclient_1920 = 1;
     %varclient_1921 = op294($int0, $int1, $component2);
-    ~evalid_input_movecaret($component2, $component3, %varclient_2385);
+    ~evalid_input_movecaret($component2, $component3, %evalid_input_1);
 } else if ($component2 = lobbyscreen:com_368) {
     %varclient_1920 = 2;
     %varclient_1922 = op294($int0, $int1, $component2);
-    ~evalid_input_movecaret($component2, $component3, %varclient_2386);
+    ~evalid_input_movecaret($component2, $component3, %evalid_input_2);
 }
 if_setonkey(chatdefault:input, null);
 if (%varclient_1920 = 1) {

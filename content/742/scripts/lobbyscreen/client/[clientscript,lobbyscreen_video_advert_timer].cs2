@@ -8,7 +8,7 @@ if ($int3 = 0 & ($int10 ! 0 | $int11 ! 0 | $int12 ! 0 | %varplayer_2525 ! 0)) {
     $int3 = 1;
 }
 if ($int3 = 1) {
-    if (%varclient_1745 = true) {
+    if (%lobby_video_ad_started = true) {
         if (op512 = 0) {
         }
         if (op512 = 1) {
@@ -19,36 +19,36 @@ if ($int3 = 1) {
             detail_bgsoundvol($int6);
             op6037($int7);
             unknown_command_6038($int8);
-            %varclient_1745 = false;
+            %lobby_video_ad_started = false;
             return;
         }
     } else {
         if (playermember = false & $int11 > 0 & $int11 < $int12) {
             if (op711(5) = 1) {
             }
-            %varclient_1745 = true;
+            %lobby_video_ad_started = true;
             ~lobbyscreen_mute_volume;
             return;
         }
         if (date_runeday <= calc($int9 + 30)) {
             if (op711(1) = 1) {
             }
-            %varclient_1745 = true;
+            %lobby_video_ad_started = true;
             ~lobbyscreen_mute_volume;
         } else if (date_runeday <= calc($int9 + 182)) {
             if (op711(2) = 1) {
             }
-            %varclient_1745 = true;
+            %lobby_video_ad_started = true;
             ~lobbyscreen_mute_volume;
         } else if (date_runeday <= calc($int9 + 365)) {
             if (op711(3) = 1) {
             }
-            %varclient_1745 = true;
+            %lobby_video_ad_started = true;
             ~lobbyscreen_mute_volume;
         } else {
             if (op711(4) = 1) {
             }
-            %varclient_1745 = true;
+            %lobby_video_ad_started = true;
             ~lobbyscreen_mute_volume;
         }
     }

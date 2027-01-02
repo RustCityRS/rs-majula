@@ -1,7 +1,7 @@
 // 220
 [proc,snapshot_enter_offence_mode]
 ~snapshot_update_select_button;
-if (compare(%varclient_1112, ^string_empty) = 0) {
+if (compare(%snapshot_name, ^string_empty) = 0) {
     return;
 }
 %snapshot_mode = 2;
