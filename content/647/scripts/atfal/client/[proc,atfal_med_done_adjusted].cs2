@@ -1,8 +1,8 @@
 // 1526
 [proc,atfal_med_done_adjusted]()(int)
 def_int $int0 = 0;
-$int0 = calc(%varplayerbit_5706 + %varplayerbit_5707 + %atfal_grown_white_berry + %varplayerbit_5710 + %varplayerbit_5711 + %varplayerbit_5712 + %varplayerbit_5713 + %varplayerbit_5714 + %varplayerbit_5715 + %varplayerbit_5716 + %atfal_wear_full_initiate);
-if (%varplayerbit_5709 = 3) {
+$int0 = calc(%atfal_craft_fruit_basket + %atfal_crawl_under_wall + %atfal_grown_white_berry + %atfal_kill_black_knight + %atfal_kill_ice_giant + %atfal_light_bullseye + %atfal_pickpocket_guard + %atfal_place_scarecrow + %atfal_smith_blurite_xbow + %varplayerbit_5716 + %atfal_wear_full_initiate);
+if (%atfal_grapple_and_jump = 3) {
     $int0 = calc($int0 + 1);
 }
 return($int0);

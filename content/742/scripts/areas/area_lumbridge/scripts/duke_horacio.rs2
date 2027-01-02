@@ -95,7 +95,7 @@ inv_add(inv, antidragonbreathshield, 1);
 ~chatnpc("<p,angry>If you kill it, for Saradomin's sake make sure it's really dead!");
 // 2011's Task System: the shield completes "Always Be Prepared" (task 107, done at varbit 4996;
 // the recording's chat at 228.0s, after the Duke's last line).
-if (%varplayerbit_4996 = 0) {
-    %varplayerbit_4996 = 1;
+if (%atlum_dragon_shield = 0) {
+    %atlum_dragon_shield = 1;
     ~task_complete(107);
 }

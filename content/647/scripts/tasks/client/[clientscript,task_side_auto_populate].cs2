@@ -15,7 +15,7 @@ def_int $int11 = -1;
 def_int $int12 = 0;
 def_string $string0 = null;
 if_setgraphic(task_side:area_icon, enum(int, graphic, enum_3491, %varplayerbit_8575));
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     if_setgraphic(task_side:area_icon, "stonemenusideicons,3");
 }
 while ($int2 < 6) {
@@ -128,7 +128,7 @@ if (%varplayerbit_8575 = 61) {
     if_settext(task_side:area_text, "Quest Area");
     if_sethide(task_side:progress_layer, true);
     if_sethide(task_side:area_icon, true);
-} else if (%varplayerbit_9030 = 1) {
+} else if (%task_priority_mode = 1) {
     if_settext(task_side:area_text, "Introductory Tasks");
 } else {
     if_settext(task_side:area_text, enum(int, string, enum_3487, %varplayerbit_8575));

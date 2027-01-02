@@ -3,7 +3,7 @@
 def_int $int0 = 0;
 def_int $int1 = 0;
 if (op718 = 1) {
-    $int0 = ~clan_stronghold_main_hotspot_type_to_hotspot_id(%varplayerbit_9550);
+    $int0 = ~clan_stronghold_main_hotspot_type_to_hotspot_id(%clan_stronghold_main_selected_building_varp);
     $int1 = ~clan_stronghold_main_hotspot_id_to_destination_hotspot_id($int0);
     if ($int1 = $int0 | $int1 <= 0) {
         ~clan_stronghold_main_set_map_mode(3);

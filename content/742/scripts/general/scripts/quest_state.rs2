@@ -63,7 +63,7 @@ switch_int ($quest) {
         if (%death_equiproom >= 80) {
             return(2);
         } else {
-            return(~quest_state_basic(%varplayerbit_10761, 65));
+            return(~quest_state_basic(%death_quest, 65));
         }
     case 30 :
         return(~quest_state_basic(%deserttreasure, 15));
@@ -75,7 +75,7 @@ switch_int ($quest) {
         if (%druidquest >= 4) {
             return(2);
         } else {
-            return(~quest_state_basic(%varplayerbit_10776, 8));
+            return(~quest_state_basic(%druid_quest_2, 8));
         }
     case 34 :
         return(~quest_state_basic(%mcannon, 11));
@@ -186,7 +186,7 @@ switch_int ($quest) {
     case 84 :
         return(~quest_state_basic(%priestperil, 60));
     case 85 :
-        return(~quest_state_basic(%varplayerbit_6178, 4));
+        return(~quest_state_basic(%rag_quest_var, 4));
     case 86 :
         return(~quest_state_basic(%ratcatch_var, 127));
     case 87 :
@@ -287,7 +287,7 @@ switch_int ($quest) {
         if (%wolf_quest >= 110) {
             return(2);
         } else {
-            return(~quest_state_basic(%varplayerbit_10733, 35));
+            return(~quest_state_basic(%wolf_quest_2, 35));
         }
     case 132 :
         return(~quest_state_detail(%afr_quest, 10, 200));
@@ -338,7 +338,7 @@ switch_int ($quest) {
     case 153 :
         return(~quest_state_basic(%swept_quest, 50));
     case 154 :
-        return(~quest_state_detail(%varplayerbit_6307, 2, 5));
+        return(~quest_state_detail(%rag2_quest_var, 2, 5));
     case 158 :
         return(~quest_state_detail(%ft3_quest, 10, 180));
     case 160 :
@@ -370,7 +370,7 @@ switch_int ($quest) {
     case 17 :
         return(~quest_state_basic(%romcom_quest, 100));
     case 176 :
-        return(~quest_state_basic(%varplayerbit_9829, 400));
+        return(~quest_state_basic(%mah5_main, 400));
     case 179 :
         return(~quest_state_detail(%apmeken_master, 10, 315));
     case 12 :
@@ -380,31 +380,31 @@ switch_int ($quest) {
     case 181 :
         return(~quest_state_detail(%acs_quest, 10, 210));
     case 182 :
-        return(~quest_state_basic(%varplayerbit_9369, 50));
+        return(~quest_state_basic(%deadly_quest_prog, 50));
     case 183 :
-        return(~quest_state_detail(%varplayerbit_9491, 5, 250));
+        return(~quest_state_detail(%quest_slug3, 5, 250));
     case 184 :
-        return(~quest_state_basic(%varplayerbit_9757, 170));
+        return(~quest_state_basic(%myq5_main, 170));
     case 187 :
-        return(~quest_state_basic(%varplayerbit_10138, 100));
+        return(~quest_state_basic(%opn_quest, 100));
     case 188 :
-        return(~quest_state_basic(%varplayerbit_10747, 40));
+        return(~quest_state_basic(%ltep_quest, 40));
     case 190 :
-        return(~quest_state_basic(%varplayerbit_10809, 170));
+        return(~quest_state_basic(%tzhaar2_main, 170));
     case 191 :
-        return(~quest_state_basic(%varplayerbit_10383, 270));
+        return(~quest_state_basic(%fmc_main, 270));
     case 178 :
-        return(~quest_state_detail(%varplayerbit_11402, 5, 100));
+        return(~quest_state_detail(%carni, 5, 100));
     case 164 :
         return(2);
     case 192 :
-        return(~quest_state_basic(%varplayerbit_11169, 75));
+        return(~quest_state_basic(%qbd1_main, 75));
     case 193 :
-        return(~quest_state_detail(%varplayerbit_11787, 5, 175));
+        return(~quest_state_detail(%peng_pow_quest, 5, 175));
     case 175 :
-        return(~quest_state_basic(%varplayerbit_12052, 105));
+        return(~quest_state_basic(%ozan1_main, 105));
     case 177 :
-        return(~quest_state_basic(%varplayerbit_12032, 120));
+        return(~quest_state_basic(%ozan2_main, 120));
     case 3 :
         return(~quest_state_detail(%duelwornoptions, 4, 55));
     case default :

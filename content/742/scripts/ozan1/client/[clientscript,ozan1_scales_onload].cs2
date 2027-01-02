@@ -31,60 +31,60 @@ if_setgraphic(interface_1351:com_54, null);
 if_setgraphic(interface_1351:com_51, null);
 if_setgraphic(interface_1351:com_52, null);
 ~ozan1_scales_drag_on;
-if (%varplayerbit_12068 = 1) {
+if (%ozan1_scales_weight1 = 1) {
     if_setgraphic(interface_1351:com_43, graphic_13522);
 }
-if (%varplayerbit_12069 = 1) {
+if (%ozan1_scales_weight2 = 1) {
     if_setgraphic(interface_1351:com_41, graphic_13522);
 }
-if (%varplayerbit_12070 = 1) {
+if (%ozan1_scales_weight3 = 1) {
     if_setgraphic(interface_1351:com_39, graphic_13522);
 }
-if (%varplayerbit_12071 = 1) {
+if (%ozan1_scales_weight4 = 1) {
     if_setgraphic(interface_1351:com_37, graphic_13522);
 }
-if (%varplayerbit_12072 = 1) {
+if (%ozan1_scales_weight5 = 1) {
     if_setgraphic(interface_1351:com_35, graphic_13522);
 }
-if (%varplayerbit_12073 = 1) {
+if (%ozan1_scales_weight6 = 1) {
     if_setgraphic(interface_1351:com_33, graphic_13522);
 }
-if (%varplayerbit_12074 = 1) {
+if (%ozan1_scales_weight7 = 1) {
     if_setgraphic(interface_1351:com_27, graphic_13522);
 }
-if (%varplayerbit_12075 = 1) {
+if (%ozan1_scales_weight8 = 1) {
     if_setgraphic(interface_1351:com_30, graphic_13522);
 }
-if (%varplayerbit_12076 = 1) {
+if (%ozan1_scales_weight9 = 1) {
     if_setgraphic(interface_1351:com_28, graphic_13522);
 }
-if (%varplayerbit_12077 = 1) {
+if (%ozan1_scales_left1 = 1) {
     if_setgraphic(interface_1351:com_49, graphic_13522);
 }
-if (%varplayerbit_12078 = 1) {
+if (%ozan1_scales_left2 = 1) {
     if_setgraphic(interface_1351:com_47, graphic_13522);
 }
-if (%varplayerbit_12079 = 1) {
+if (%ozan1_scales_left3 = 1) {
     if_setgraphic(interface_1351:com_45, graphic_13522);
 }
-if (%varplayerbit_12080 = 1) {
+if (%ozan1_scales_right1 = 1) {
     if_setgraphic(interface_1351:com_55, graphic_13522);
 }
-if (%varplayerbit_12081 = 1) {
+if (%ozan1_scales_right2 = 1) {
     if_setgraphic(interface_1351:com_53, graphic_13522);
 }
-if (%varplayerbit_12082 = 1) {
+if (%ozan1_scales_right3 = 1) {
     if_setgraphic(interface_1351:com_51, graphic_13522);
 }
-def_component $component0 = ~ozan1_scales_index_to_component(%varplayerbit_12086);
-def_component $component1 = ~ozan1_scales_index_to_component(%varplayerbit_12087);
-def_component $component2 = ~ozan1_scales_index_to_component(%varplayerbit_12088);
-def_component $component3 = ~ozan1_scales_index_to_component(%varplayerbit_12089);
-def_component $component4 = ~ozan1_scales_index_to_component(%varplayerbit_12090);
-def_component $component5 = ~ozan1_scales_index_to_component(%varplayerbit_12091);
-def_component $component6 = ~ozan1_scales_index_to_component(%varplayerbit_12092);
-def_component $component7 = ~ozan1_scales_index_to_component(%varplayerbit_12093);
-def_component $component8 = ~ozan1_scales_index_to_component(%varplayerbit_12094);
+def_component $component0 = ~ozan1_scales_index_to_component(%ozan1_scales_letter1_position);
+def_component $component1 = ~ozan1_scales_index_to_component(%ozan1_scales_letter2_position);
+def_component $component2 = ~ozan1_scales_index_to_component(%ozan1_scales_letter3_position);
+def_component $component3 = ~ozan1_scales_index_to_component(%ozan1_scales_letter4_position);
+def_component $component4 = ~ozan1_scales_index_to_component(%ozan1_scales_letter5_position);
+def_component $component5 = ~ozan1_scales_index_to_component(%ozan1_scales_letter6_position);
+def_component $component6 = ~ozan1_scales_index_to_component(%ozan1_scales_letter7_position);
+def_component $component7 = ~ozan1_scales_index_to_component(%ozan1_scales_letter8_position);
+def_component $component8 = ~ozan1_scales_index_to_component(%ozan1_scales_letter9_position);
 if_setgraphic($component0, graphic_13504);
 if_setgraphic($component1, graphic_13509);
 if_setgraphic($component2, graphic_13511);
@@ -97,7 +97,7 @@ if_setgraphic($component8, graphic_13505);
 if_sethide(interface_1351:com_111, false);
 if_sethide(interface_1351:com_99, true);
 if_sethide(interface_1351:com_100, true);
-if (%varplayerbit_12084 = 2) {
+if (%ozan1_number_of_weighings = 2) {
     if_sethide(interface_1351:com_111, true);
     if_sethide(interface_1351:com_99, false);
     if_sethide(interface_1351:com_100, false);

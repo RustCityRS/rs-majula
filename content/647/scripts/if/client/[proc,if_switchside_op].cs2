@@ -4,13 +4,13 @@ def_int $int1 = ~current_side_if;
 if (~clientscript_2709 = 0 & ($int0 = 9 | $int0 = 11 | $int0 = 10)) {
     return;
 }
-if ($int0 = $int1 & %varplayerbit_9030 = 1) {
+if ($int0 = $int1 & %task_priority_mode = 1) {
     $int0 = 1;
     ~clientscript_4089;
 }
 if ($int1 > -1) {
     if ($int1 = $int0) {
-        if (getwindowmode >= ^windowmode_resizable & %varplayerbit_9030 = 0) {
+        if (getwindowmode >= ^windowmode_resizable & %task_priority_mode = 0) {
             ~side_if_closeall;
         } else {
             return;

@@ -1,5 +1,5 @@
 // 1307
 [clientscript,csi_magnify_fingerprint_quick](component $component0)
-if (%csi_gather_evid_1 = 0 | %csi_active_case = 8 & %varplayerbit_7921 = 1 & %csi_gather_evid_5 = 0) {
+if (%csi_gather_evid_1 = 0 | %csi_active_case = 8 & %csi_gather_fing_fakeout = 1 & %csi_gather_evid_5 = 0) {
     if_setmodel(csi_fingerprint:fingerprint_magnified, op2614($component0));
 }

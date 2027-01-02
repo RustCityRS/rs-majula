@@ -18,7 +18,7 @@ def_int $int16 = 0;
 def_graphic $graphic17 = graphic_9722;
 def_graphic $graphic18 = "km_shoptile,0";
 while ($int7 <= calc($int4 - $int3)) {
-    if (%varplayerbit_8701 = 0 | inv_total(inv, enum(int, obj, enum_1182, $int8)) > 0) {
+    if (%lore_creation_interface_filter = 0 | inv_total(inv, enum(int, obj, enum_1182, $int8)) > 0) {
         $int5 = calc(16 + $int9 % $int1 * 48 + $int9 % $int1 * 5);
         $int6 = calc($int9 / $int1 * 52 + $int9 / $int1 * 5);
         cc_create($component0, ^iftype_graphic, $int16);

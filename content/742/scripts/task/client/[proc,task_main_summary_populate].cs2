@@ -9,7 +9,7 @@ if ($struct1 = null) {
 }
 ~task_populate_basics($int0, 1, task_main:com_142, task_main:com_139, task_main:com_96, task_main:summary_difficulty_icon, task_main:area_icon, null);
 def_int $int2 = ~task_get_progress($int0);
-if ($int2 ! 2 & %varplayerbit_9030 = 0) {
+if ($int2 ! 2 & %task_priority_mode = 0) {
     if_sethide(task_main:com_151, false);
 } else {
     if_sethide(task_main:com_151, true);

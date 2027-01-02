@@ -3,7 +3,7 @@
 def_int $int0 = 0;
 def_int $int1 = 1;
 def_int $int2 = 2;
-if (%varplayerbit_12195 ! 0) {
+if (%mtxmgt_selected_hair_colour_slot ! 0) {
     $int1 = 2;
     $int2 = 1;
 }
@@ -11,7 +11,7 @@ while ($int0 < enum_getoutputcount(enum_2345)) {
     if (cc_find(interface_1311:com_258, calc($int0 * 2)) = true) {
         cc_clearops;
         cc_setop($int1, "Select-primary-colour");
-        if (%varplayerbit_12196 = 1) {
+        if (%mtxmgt_enable_secondary_colour = 1) {
             cc_setop($int2, "Select-secondary-colour");
         }
     }

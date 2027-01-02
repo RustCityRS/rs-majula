@@ -11,6 +11,7 @@ use anyhow::{Context, Result, bail, ensure};
 use rs_io::Packet;
 use rs_io::js5::Js5LocalCache;
 use rs_ver::TypeId;
+use runec::bytecode::Opcode;
 use runec::clientscript;
 use runec::clientscript::decode::Script;
 use runec::clientscript::decompile::{decompile, infer_signatures};
@@ -459,12 +460,12 @@ pub fn scan_cs2_varp_refs(store: &mut Js5LocalCache) -> Result<(HashSet<u32>, Ha
             continue;
         };
         let script = Script::decode(&data, &format)?;
-        for (&opcode, &operand) in script.opcodes.iter().zip(&script.int_operands) {
-            match opcode {
-                1 | 2 => {
+        for (&operation, &operand) in script.operations.iter().zip(&script.int_operands) {
+            match operation {
+                Opcode::PushVarp | Opcode::PopVarp | Opcode::PushVarPlayer => {
                     varps.insert(operand as u32);
                 }
-                25 | 27 => {
+                Opcode::PushVarpBit | Opcode::PopVarpBit | Opcode::PushVarPlayerBit => {
                     varpbits.insert(operand as u32);
                 }
                 _ => {}

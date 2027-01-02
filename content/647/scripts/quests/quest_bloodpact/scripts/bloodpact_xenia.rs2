@@ -441,8 +441,8 @@ stat_advance(magic, 1000);
 // page (rev 4318024, 2011-05-25) has the quest list green for a finished quest and blue for a marked
 // one, and the client's ql4_sort takes "Toggle Map Hint" off a finished quest, so the player could
 // not unmark it himself.
-if (%varplayerbit_6913 = struct_param(struct_968, param_847)) {
-    %varplayerbit_6913 = 0;
+if (%quest_objective = struct_param(struct_968, param_847)) {
+    %quest_objective = 0;
 }
 queue(bloodpact_task, 0, 0);
 

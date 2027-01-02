@@ -78,9 +78,9 @@ if (%shop_previously_viewed_inventory ! null & %shop_previously_viewed_slot ! -1
         $component6 = interface_1265:com_21;
     }
     if (cc_find($component6, %shop_previously_viewed_slot) = true) {
-        cc_setonmouseover("shop_item_hover(%varplayerbit_11055, 0, 1, event_com, event_comsubid)");
-        cc_setonmouseleave("shop_item_hover(%varplayerbit_11055, 0, 0, event_com, event_comsubid)");
-        if (%varplayerbit_11055 = 0) {
+        cc_setonmouseover("shop_item_hover(%shop_verbose_mode, 0, 1, event_com, event_comsubid)");
+        cc_setonmouseleave("shop_item_hover(%shop_verbose_mode, 0, 0, event_com, event_comsubid)");
+        if (%shop_verbose_mode = 0) {
             cc_setgraphic(graphic_10448);
         } else {
             cc_setgraphic(graphic_10453);
@@ -97,9 +97,9 @@ if ($inv0 = %varplayer_2561) {
         if_sethide(interface_1266:com_3, false);
     }
     if (cc_find($component6, $int1) = true & ($inv0 ! inv | %varplayer_2565 = 1)) {
-        cc_setonmouseover("shop_item_hover(%varplayerbit_11055, 1, 1, event_com, event_comsubid)");
-        cc_setonmouseleave("shop_item_hover(%varplayerbit_11055, 1, 0, event_com, event_comsubid)");
-        if (%varplayerbit_11055 = 0) {
+        cc_setonmouseover("shop_item_hover(%shop_verbose_mode, 1, 1, event_com, event_comsubid)");
+        cc_setonmouseleave("shop_item_hover(%shop_verbose_mode, 1, 0, event_com, event_comsubid)");
+        if (%shop_verbose_mode = 0) {
             cc_setgraphic(graphic_10451);
         } else {
             cc_setgraphic(graphic_10456);

@@ -4,49 +4,49 @@ if (if_gethide($component0) = true) {
     return;
 }
 ~clan_custom_selection_clearsection($component0);
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
         switch_component ($component0) {
             case interface_1258:com_428, interface_1258:com_360, interface_1258:com_286 :
-                if (%varplayerbit_9567 > 0 & cc_find($component0, calc(%varplayerbit_9567 - 1)) = true) {
+                if (%clan_custom_slot_1_options1_varp > 0 & cc_find($component0, calc(%clan_custom_slot_1_options1_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_416, interface_1258:com_346, interface_1258:com_270 :
-                if (%varplayerbit_9568 > 0 & cc_find($component0, calc(%varplayerbit_9568 - 1)) = true) {
+                if (%clan_custom_slot_1_options2_varp > 0 & cc_find($component0, calc(%clan_custom_slot_1_options2_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_404, interface_1258:com_332, interface_1258:com_254 :
-                if (%varplayerbit_9569 > 0 & cc_find($component0, calc(%varplayerbit_9569 - 1)) = true) {
+                if (%clan_custom_slot_1_options3_varp > 0 & cc_find($component0, calc(%clan_custom_slot_1_options3_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
         }
     case 2 :
         switch_component ($component0) {
             case interface_1258:com_428, interface_1258:com_360, interface_1258:com_286 :
-                if (%varplayerbit_9576 > 0 & cc_find($component0, calc(%varplayerbit_9576 - 1)) = true) {
+                if (%clan_custom_slot_2_options1_varp > 0 & cc_find($component0, calc(%clan_custom_slot_2_options1_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_416, interface_1258:com_346, interface_1258:com_270 :
-                if (%varplayerbit_9577 > 0 & cc_find($component0, calc(%varplayerbit_9577 - 1)) = true) {
+                if (%clan_custom_slot_2_options2_varp > 0 & cc_find($component0, calc(%clan_custom_slot_2_options2_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_404, interface_1258:com_332, interface_1258:com_254 :
-                if (%varplayerbit_9578 > 0 & cc_find($component0, calc(%varplayerbit_9578 - 1)) = true) {
+                if (%clan_custom_slot_2_options3_varp > 0 & cc_find($component0, calc(%clan_custom_slot_2_options3_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
         }
     case 3 :
         switch_component ($component0) {
             case interface_1258:com_428, interface_1258:com_360, interface_1258:com_286 :
-                if (%varplayerbit_9585 > 0 & cc_find($component0, calc(%varplayerbit_9585 - 1)) = true) {
+                if (%clan_custom_slot_3_options1_varp > 0 & cc_find($component0, calc(%clan_custom_slot_3_options1_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_416, interface_1258:com_346, interface_1258:com_270 :
-                if (%varplayerbit_9586 > 0 & cc_find($component0, calc(%varplayerbit_9586 - 1)) = true) {
+                if (%clan_custom_slot_3_options2_varp > 0 & cc_find($component0, calc(%clan_custom_slot_3_options2_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
             case interface_1258:com_404, interface_1258:com_332, interface_1258:com_254 :
-                if (%varplayerbit_9587 > 0 & cc_find($component0, calc(%varplayerbit_9587 - 1)) = true) {
+                if (%clan_custom_slot_3_options3_varp > 0 & cc_find($component0, calc(%clan_custom_slot_3_options3_varp - 1)) = true) {
                     cc_setgraphic("aif_checkbox_large,0");
                 }
         }

@@ -1,6 +1,6 @@
 // 6788
 [proc,task_generate_active_interface](int $int0)
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     if_sethide(interface_1220:com_12, true);
     ~aif_text_layer_build_new(interface_1220:com_32, "Next Task", verdana_13pt_regular, 0xebe0bc, ^black);
     if_setposition(interface_1220:com_26, if_getx(interface_1220:com_26), calc(if_gety(interface_1220:com_16) + 1), ^setpos_abs_left, ^setpos_abs_top);

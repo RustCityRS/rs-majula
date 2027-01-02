@@ -1,14 +1,14 @@
 // 4845
 [clientscript,clan_custom_details_tab_onop](int $int0)
-if (~clan_custom_slot_disabled(%varplayerbit_9558) = true) {
+if (~clan_custom_slot_disabled(%clan_custom_stronghold_current_slot_varp) = true) {
     return;
 }
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        %varplayerbit_9563 = $int0;
+        %clan_custom_slot_1_tier_varp = $int0;
     case 2 :
-        %varplayerbit_9572 = $int0;
+        %clan_custom_slot_2_tier_varp = $int0;
     case 3 :
-        %varplayerbit_9581 = $int0;
+        %clan_custom_slot_3_tier_varp = $int0;
 }
 ~clan_custom_details_tab_update($int0);

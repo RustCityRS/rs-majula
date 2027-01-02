@@ -86,7 +86,7 @@ switch_int ($int0) {
     case 175 :
         if ($int1 = 1) {
             $string0 = "You must complete the Bar Crawl miniquest.";
-            if (%scorpcatcher >= 6 | %varplayerbit_3378 = 1) {
+            if (%scorpcatcher >= 6 | %barcrawl_completed = 1) {
                 $int2 = 1;
             }
         }
@@ -192,7 +192,7 @@ switch_int ($int0) {
     case 3007 :
         if ($int1 = 1) {
             $string0 = "You may attempt the Agility, Magic and Ranged performances after a week has passed since your last show.";
-            if (%varplayerbit_5251 = 0 | %varplayerbit_5252 = 0 | %varplayerbit_5253 = 0) {
+            if (%crcs_agility_complete = 0 | %crcs_magic_complete = 0 | %crcs_ranged_complete = 0) {
                 $int2 = 1;
             }
         }

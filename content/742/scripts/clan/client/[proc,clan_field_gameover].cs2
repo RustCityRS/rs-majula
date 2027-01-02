@@ -1,6 +1,6 @@
 // 5097
 [proc,clan_field_gameover]
-switch_int (%varplayerbit_9539) {
+switch_int (%clan_field_limbo) {
     case 1 :
         if_settext(interface_1113:com_4, "Unable to load your clan data.");
         if_settext(interface_1113:com_6, "Sorry!");
@@ -10,9 +10,9 @@ switch_int (%varplayerbit_9539) {
         if_settext(interface_1113:com_4, "And the winner is:");
         if_settext(interface_1113:com_6, "<col=ff7f7f>Red Team!</col>");
         if_setgraphic(interface_1113:com_7, graphic_7531);
-        if (%varplayerbit_9540 = 1) {
+        if (%clan_field_team = 1) {
             if_settext(interface_1113:com_8, "Congratulations, your team won!");
-        } else if (%varplayerbit_9540 = 2) {
+        } else if (%clan_field_team = 2) {
             if_settext(interface_1113:com_8, "Oh dear, better luck next time.");
         } else {
             if_settext(interface_1113:com_8, "Better luck next time to the Blue Team.");
@@ -21,9 +21,9 @@ switch_int (%varplayerbit_9539) {
         if_settext(interface_1113:com_4, "And the winner is:");
         if_settext(interface_1113:com_6, "<col=7f7fff>Blue Team!</col>");
         if_setgraphic(interface_1113:com_7, graphic_7530);
-        if (%varplayerbit_9540 = 2) {
+        if (%clan_field_team = 2) {
             if_settext(interface_1113:com_8, "Congratulations, your team won!");
-        } else if (%varplayerbit_9540 = 1) {
+        } else if (%clan_field_team = 1) {
             if_settext(interface_1113:com_8, "Oh dear, better luck next time.");
         } else {
             if_settext(interface_1113:com_8, "Better luck next time to the Red Team.");

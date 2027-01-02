@@ -30,7 +30,7 @@ if (if_getgraphic(interface_1128:com_292) = "aif_checkbox_large,3") {
     $int0 = calc($int0 + 200);
     $int1 = calc($int1 + 200);
 }
-if (%varplayerbit_5505 < $int0 | %varplayerbit_5505 < $int1) {
+if (%sc_points < $int0 | %sc_points < $int1) {
     if_setcolour(interface_1128:com_13, ^red);
 } else {
     if_setcolour(interface_1128:com_13, 0xa88d65);

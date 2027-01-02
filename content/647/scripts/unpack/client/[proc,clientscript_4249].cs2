@@ -1,6 +1,6 @@
 // 4249
 [proc,clientscript_4249](int $int0)
-if (%varplayerbit_9030 = 0) {
+if (%task_priority_mode = 0) {
     ~clientscript_4248(^string_empty, 0, 0, 0, ^black, verdana_11pt_regular_multiline);
     return;
 }
@@ -51,7 +51,7 @@ if ($int0 = 1) {
         $int2 = 254;
     }
 }
-if (%varplayerbit_9030 = 0) {
+if (%task_priority_mode = 0) {
     $string0 = ^string_empty;
 }
 if (if_hassuboverlay(toplevel:mainoverlay, tutorial4_cameracontrols) = true | if_hassuboverlay(toplevel_fullscreen:mainoverlay, tutorial4_cameracontrols) = true) {

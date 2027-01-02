@@ -1,6 +1,6 @@
 // 5279
 [proc,clan_theatre_options_fortech](component $component0)
-def_boolean $boolean1 = ~int_to_bool(%varplayerbit_9897);
+def_boolean $boolean1 = ~int_to_bool(%clan_theatre_playerwastech);
 if_sethide(interface_388:com_17, $boolean1);
 if_sethide(interface_388:com_30, $boolean1);
 if_sethide(interface_388:com_43, $boolean1);
@@ -31,7 +31,7 @@ if ($boolean1 = true) {
     if_setonop(interface_388:com_53, "clan_theatre_options_opbutton(event_op, 4, true)");
     if_setonop(interface_388:com_66, "clan_theatre_options_opbutton(event_op, 5, true)");
 } else {
-    if (%varplayerbit_9887 = 0 | %varplayerbit_9896 = 0) {
+    if (%clan_keep_theatre_backdrop_varp = 0 | %clan_keep_theatre_map_col_varp = 0) {
         if_settext($component0, "Waiting on technician to select options...");
     } else {
         if_settext($component0, "Waiting on technician to unlock theatre...");

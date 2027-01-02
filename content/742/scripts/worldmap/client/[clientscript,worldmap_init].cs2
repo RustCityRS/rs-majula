@@ -27,7 +27,7 @@ if_setonkey($component4, "worldmap_onkey(event_keycode, event_keychar, $componen
 def_int $int11 = 0;
 def_int $int12 = 0;
 def_coord $coord13 = %worldmap_focus;
-if (%varplayerbit_9030 = 1 & $maparea10 = main & map_members = true) {
+if (%task_priority_mode = 1 & $maparea10 = main & map_members = true) {
     $coord13 = 0_45_54_29_38;
 }
 if ($coord13 ! null) {

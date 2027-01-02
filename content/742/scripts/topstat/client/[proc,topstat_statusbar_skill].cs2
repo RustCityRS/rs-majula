@@ -6,12 +6,12 @@ def_int $int3 = 31;
 def_int $int4 = 3;
 def_int $int5 = 25;
 if ($stat0 = prayer) {
-    if (%varplayerbit_9816 >= ~basemaxprayerpoints) {
+    if (%prayer_points >= ~basemaxprayerpoints) {
         $int2 = 0;
     } else if (stat_base($stat0) = 0 | stat_base($stat0) = -1) {
         $int2 = 0;
     } else {
-        $int2 = calc($int4 + ($int5 - scale(%varplayerbit_9816, ~basemaxprayerpoints, $int5)));
+        $int2 = calc($int4 + ($int5 - scale(%prayer_points, ~basemaxprayerpoints, $int5)));
     }
 } else if (stat($stat0) >= stat_base($stat0)) {
     $int2 = 0;

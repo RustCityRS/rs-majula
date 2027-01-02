@@ -17,7 +17,7 @@ if (~clientscript_3999(%varplayerbit_10700) = 0 & %varplayerbit_10700 = %varplay
     ~aif_text_layer_build_new(interface_1220:com_32, "Recommended", verdana_13pt_regular, 0xebe0bc, ^black);
     if_setposition(interface_1220:com_26, if_getx(interface_1220:com_26), calc(if_gety(interface_1220:com_16) + 2), ^setpos_abs_left, ^setpos_abs_top);
     ~clientscript_5784(interface_1220:com_16);
-} else if (%varplayerbit_9030 = 1) {
+} else if (%task_priority_mode = 1) {
     ~aif_text_layer_build_new(interface_1220:com_32, "Next Task", verdana_13pt_regular, 0xebe0bc, ^black);
     if_setposition(interface_1220:com_26, if_getx(interface_1220:com_26), calc(if_gety(interface_1220:com_16) + 2), ^setpos_abs_left, ^setpos_abs_top);
     $int0, $int1, $int2 = ~clientscript_5814(%varplayerbit_8576);

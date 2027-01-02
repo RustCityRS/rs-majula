@@ -4,7 +4,7 @@
 // started. 289 has no Fortunato.
 [opnpc1,rag_wine_merchant]
 ~chatnpc("<p,quiz>Can I help you at all?");
-if (%varplayerbit_6178 ! ^rag_started) {
+if (%rag_quest_var ! ^rag_started) {
     return;
 }
 ~chatplayer("<p,quiz>Have you got any vinegar?");
@@ -21,7 +21,7 @@ if (%varplayerbit_6178 ! ^rag_started) {
 def_inv $stock = wine_merchant_free;
 if (map_members = ^true) {
     $stock = wine_merchant;
-    if (%varplayerbit_6178 = ^rag_started) {
+    if (%rag_quest_var = ^rag_started) {
         $stock = wine_vinegar_merchant;
     }
 }

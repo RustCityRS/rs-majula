@@ -41,7 +41,7 @@ def_graphic $graphic38 = "km_shoptile,0";
 while ($int5 <= calc($int4 - $int3)) {
     $int36 = 1;
     $obj32 = enum(int, obj, enum_1182, $int6);
-    if (%varplayerbit_8701 = 1) {
+    if (%lore_creation_interface_filter = 1) {
         if (oc_param($obj32, param_697) ! null) {
             switch_obj (oc_param($obj32, param_697)) {
                 case village_snake_hide :

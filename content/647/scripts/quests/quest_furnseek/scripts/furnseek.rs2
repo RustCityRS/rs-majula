@@ -7,11 +7,11 @@
 // furnseek_journal.rs2.
 
 [proc,furnseek_set_progress](int $stage)
-%varplayerbit_6307 = $stage;
-~send_quest_progress(^questlist_furnseek, %varplayerbit_6307, ^furnseek_complete);
+%rag2_quest_var = $stage;
+~send_quest_progress(^questlist_furnseek, %rag2_quest_var, ^furnseek_complete);
 
 [proc,furnseek_in_progress]()(boolean)
-if (%varplayerbit_6307 = ^furnseek_started) {
+if (%rag2_quest_var = ^furnseek_started) {
     return(true);
 }
 return(false);

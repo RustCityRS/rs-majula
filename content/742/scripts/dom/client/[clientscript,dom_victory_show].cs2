@@ -11,7 +11,7 @@ if ($int0 = 1) {
         case 1 :
             sound_vorbis_volume(vorbis_7885, 1, 0, 255);
     }
-    if (%varplayerbit_9984 > 0 | %varplayerbit_9985 > 0 | %varplayerbit_9988 ! 0) {
+    if (%dom_climber_prog > 0 | %dom_endurance_prog > 0 | %dom_special_match ! 0) {
         if_settext(interface_1172:com_10, "You now have a dominion factor of: <~tostring_spacer($int1, ",")>");
     } else {
         if_settext(interface_1172:com_10, ^string_empty);
@@ -24,7 +24,7 @@ if ($int0 = 1) {
         case 1 :
             sound_vorbis_volume(vorbis_7874, 1, 0, 255);
     }
-    if (%varplayerbit_9984 > 0 | %varplayerbit_9985 > 0 | %varplayerbit_9988 ! 0) {
+    if (%dom_climber_prog > 0 | %dom_endurance_prog > 0 | %dom_special_match ! 0) {
         if_settext(interface_1172:com_10, "You leave with a dominion factor of: <~tostring_spacer($int1, ",")>");
     } else {
         if_settext(interface_1172:com_10, ^string_empty);

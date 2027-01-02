@@ -1,17 +1,17 @@
 // 4804
 [proc,clan_custom_slot_populate_details]
-def_boolean $boolean0 = ~clan_custom_slot_disabled(%varplayerbit_9558);
+def_boolean $boolean0 = ~clan_custom_slot_disabled(%clan_custom_stronghold_current_slot_varp);
 if ($boolean0 = true) {
     ~clan_custom_details_tab_disable(1);
     ~clan_custom_details_tab_disable(2);
     ~clan_custom_details_tab_disable(3);
-    switch_int (%varplayerbit_9558) {
+    switch_int (%clan_custom_stronghold_current_slot_varp) {
         case 1 :
-            ~clan_custom_details_tab_update(%varplayerbit_9563);
+            ~clan_custom_details_tab_update(%clan_custom_slot_1_tier_varp);
         case 2 :
-            ~clan_custom_details_tab_update(%varplayerbit_9572);
+            ~clan_custom_details_tab_update(%clan_custom_slot_2_tier_varp);
         case 3 :
-            ~clan_custom_details_tab_update(%varplayerbit_9581);
+            ~clan_custom_details_tab_update(%clan_custom_slot_3_tier_varp);
     }
 } else {
     ~clan_custom_details_tab_enable(1);
@@ -27,16 +27,16 @@ def_int $int5 = 0;
 def_int $int6 = 1;
 def_int $int7 = 1;
 def_int $int8 = 0;
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        $int5 = %varplayerbit_9562;
-        $int8 = %varplayerbit_9566;
+        $int5 = %clan_custom_slot_1_type_varp;
+        $int8 = %clan_custom_slot_1_resource_id_varp;
     case 2 :
-        $int5 = %varplayerbit_9571;
-        $int8 = %varplayerbit_9575;
+        $int5 = %clan_custom_slot_2_type_varp;
+        $int8 = %clan_custom_slot_2_resource_id_varp;
     case 3 :
-        $int5 = %varplayerbit_9580;
-        $int8 = %varplayerbit_9584;
+        $int5 = %clan_custom_slot_3_type_varp;
+        $int8 = %clan_custom_slot_3_resource_id_varp;
 }
 if ($int5 = 0 & $int8 = 0) {
     ~clan_stronghold_main_hide_custom_panel;
@@ -44,8 +44,8 @@ if ($int5 = 0 & $int8 = 0) {
 } else {
     ~clan_stronghold_main_show_custom_panel;
 }
-def_enum $enum9 = ~clan_custom_picker_list_gfxenum(%varplayerbit_9558);
-def_enum $enum10 = ~clan_custom_picker_list_stringenum(%varplayerbit_9558);
+def_enum $enum9 = ~clan_custom_picker_list_gfxenum(%clan_custom_stronghold_current_slot_varp);
+def_enum $enum10 = ~clan_custom_picker_list_stringenum(%clan_custom_stronghold_current_slot_varp);
 if ($int8 = 1) {
     ~clan_custom_details_tab_update(1);
     if_setgraphic(interface_1258:com_236, null);

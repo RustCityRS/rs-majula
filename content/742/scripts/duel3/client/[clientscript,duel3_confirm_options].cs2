@@ -4,7 +4,7 @@ cc_deleteall($component0);
 cc_deleteall($component2);
 def_int $int4 = ~duel3_confirm_addentry(0, $component0, "Boosted stats will be reset.", 0);
 $int4 = ~duel3_confirm_addentry($int4, $component0, "Existing prayers will be stopped.", 0);
-if (%varplayerbit_12261 > 0) {
+if (%duel3_wornslots > 0) {
     $int4 = ~duel3_confirm_addentry($int4, $component0, "Some worn items will be taken off.", 0);
 }
 if ($int4 > if_getheight($component0)) {
@@ -41,73 +41,73 @@ if ($obj6 ! null & op650($obj6) = 5) {
     }
 }
 $int4 = 0;
-if (%varplayerbit_12250 = 1) {
+if (%duel3_forfeit = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot forfeit the duel.", %duel2_optionschanged_0);
 }
-if (%varplayerbit_12251 = 1) {
+if (%duel3_movement = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot move.", %duel2_optionschanged_1);
 }
 def_int $int9 = 0;
-if (%varplayerbit_12252 = 1) {
+if (%duel3_ranged = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use Ranged attacks.", %duel2_optionschanged_4);
     $int9 = 1;
 } else if ($int7 = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "Ranging is enabled, but <col=ffffff>your sling cannot be used against players</col>.", 0);
 }
-if (%varplayerbit_12253 = 1) {
+if (%duel3_melee = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use melee attacks.", %duel2_optionschanged_5);
     $int9 = 1;
 }
-if (%varplayerbit_12254 = 1) {
+if (%duel3_magic = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use Magic attacks.", %duel2_optionschanged_6);
     $int9 = 1;
-} else if (%varplayerbit_357 = 2) {
+} else if (%zaros_spellbook = 2) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "Magical combat is enabled, but you're on the <col=ffffff>Lunar spellbook</col>.", 0);
 }
 if ($int5 = 1 & $int9 = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use <col=ffffff>salamanders</col>.", 0);
 }
 def_string $string0 = "You can summon familiars.";
-if (%varplayerbit_12262 = 1) {
+if (%duel3_summon = 1) {
     if ($int9 = 1) {
         $string0 = "You can summon familiars. Melee / Ranged / Magic restrictions <col=ffffff>do not apply</col> to familiars' attacks.";
     }
     $int4 = ~duel3_confirm_addentry($int4, $component2, $string0, %duel2_optionschanged_28);
 }
-if (%varplayerbit_12260 = 1) {
+if (%duel3_specialattacks = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use special attacks.", %duel2_optionschanged_13);
 }
-if (%varplayerbit_12259 = 1) {
+if (%duel3_funweapons = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You can only attack with 'fun' weapons.", %duel2_optionschanged_12);
 }
-if (%varplayerbit_12255 = 1) {
+if (%duel3_potions = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use drinks.", %duel2_optionschanged_7);
 }
-if (%varplayerbit_12256 = 1) {
+if (%duel3_food = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use food.", %duel2_optionschanged_8);
 }
-if (%varplayerbit_12257 = 1) {
+if (%duel3_prayer = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use Prayer.", %duel2_optionschanged_9);
 }
-if (%varplayerbit_12258 = 1) {
+if (%duel3_obstacles = 1) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "There will be obstacles in the arena.", %duel2_optionschanged_10);
 }
-if (testbit(%varplayerbit_12261, 0) = ^true) {
+if (testbit(%duel3_wornslots, 0) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your head.", %duel2_wearpreventchanged_0);
 }
-if (testbit(%varplayerbit_12261, 1) = ^true) {
+if (testbit(%duel3_wornslots, 1) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your back, such as capes.", %duel2_wearpreventchanged_1);
 }
-if (testbit(%varplayerbit_12261, 2) = ^true) {
+if (testbit(%duel3_wornslots, 2) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your front, such as amulets.", %duel2_wearpreventchanged_2);
 }
-if (testbit(%varplayerbit_12261, 3) = ^true) {
+if (testbit(%duel3_wornslots, 3) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wield items in your right hand.", %if_hide_sides);
 }
-if (testbit(%varplayerbit_12261, 4) = ^true) {
+if (testbit(%duel3_wornslots, 4) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your torso.", %objreq_player_price);
 }
-if (testbit(%varplayerbit_12261, 5) = ^true) {
+if (testbit(%duel3_wornslots, 5) = ^true) {
     if ($int8 = 1) {
         $string0 = "You cannot wield items in your left hand <col=ffffff>or use 2-handed weapons, such as bows</col>.";
     } else {
@@ -115,19 +115,19 @@ if (testbit(%varplayerbit_12261, 5) = ^true) {
     }
     $int4 = ~duel3_confirm_addentry($int4, $component2, $string0, %player_kit_arms_client);
 }
-if (testbit(%varplayerbit_12261, 7) = ^true) {
+if (testbit(%duel3_wornslots, 7) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your legs.", %player_kit_legs_client);
 }
-if (testbit(%varplayerbit_12261, 9) = ^true) {
+if (testbit(%duel3_wornslots, 9) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your hands.", %player_kit_feet_client);
 }
-if (testbit(%varplayerbit_12261, 10) = ^true) {
+if (testbit(%duel3_wornslots, 10) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot wear items on your feet.", %stock_dormant_offers);
 }
-if (testbit(%varplayerbit_12261, 12) = ^true) {
+if (testbit(%duel3_wornslots, 12) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use your ring slot.", %create_age_perm);
 }
-if (testbit(%varplayerbit_12261, 13) = ^true) {
+if (testbit(%duel3_wornslots, 13) = ^true) {
     $int4 = ~duel3_confirm_addentry($int4, $component2, "You cannot use your quiver.", %create_age_time_perm);
 }
 if ($int4 > if_getheight($component2)) {

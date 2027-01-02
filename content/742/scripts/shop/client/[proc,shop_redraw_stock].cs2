@@ -57,7 +57,7 @@ while ($int5 < inv_size($inv0)) {
             }
         }
     } else if (cc_find($component1, $int5) = true & cc_getgraphic ! null) {
-        ~shop_draw_list(%shop, %shop_sample, %varplayer_2565, %varplayerbit_11055);
+        ~shop_draw_list(%shop, %shop_sample, %varplayer_2565, %shop_verbose_mode);
         if (%varplayer_2563 = $int5) {
             ~shop_clear_item_info;
         }

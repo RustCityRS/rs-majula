@@ -2,27 +2,27 @@
 [proc,fremsaga_player_pip]
 return;
 def_component $component0 = interface_173:com_80;
-if (%varplayerbit_9306 = 1) {
+if (%fremsaga_current_saga = 1) {
     $component0 = interface_173:com_80;
 }
-if (%varplayerbit_9306 = 2) {
+if (%fremsaga_current_saga = 2) {
     $component0 = interface_173:com_61;
 }
-if (%varplayerbit_9306 = 4) {
-    if (%varplayerbit_9367 = 1) {
+if (%fremsaga_current_saga = 4) {
+    if (%fremsaga_floorset = 1) {
         $component0 = interface_173:com_7;
     }
-    if (%varplayerbit_9367 = 2) {
+    if (%fremsaga_floorset = 2) {
         $component0 = interface_173:com_38;
     }
-    if (%varplayerbit_9367 = 3) {
+    if (%fremsaga_floorset = 3) {
         $component0 = interface_173:com_41;
     }
 }
 def_coord $coord1 = ~coord_0_0(coord);
 def_int $int2 = calc((coordx(coord) - coordx($coord1)) / 16);
 def_int $int3 = calc((coordz(coord) - coordz($coord1)) / 16);
-switch_int (%varplayerbit_9306) {
+switch_int (%fremsaga_current_saga) {
     case 1 :
         $int3 = calc($int3 - 1);
 }

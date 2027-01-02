@@ -9,7 +9,7 @@ def_graphic $graphic5 = graphic_12305;
 def_graphic $graphic6 = graphic_12305;
 def_graphic $graphic7 = graphic_12305;
 def_graphic $graphic8 = graphic_12305;
-switch_int (%varplayerbit_11860) {
+switch_int (%clav_head_varp) {
     case 5 :
         $graphic0 = graphic_12304;
     case 3 :
@@ -17,7 +17,7 @@ switch_int (%varplayerbit_11860) {
     case 4 :
         $graphic0 = graphic_12307;
 }
-switch_int (%varplayerbit_11861) {
+switch_int (%clav_torso_varp) {
     case 5 :
         $graphic1 = graphic_12304;
     case 3 :
@@ -25,7 +25,7 @@ switch_int (%varplayerbit_11861) {
     case 4 :
         $graphic1 = graphic_12307;
 }
-switch_int (%varplayerbit_11862) {
+switch_int (%clav_bottom_varp) {
     case 5 :
         $graphic2 = graphic_12304;
     case 3 :
@@ -33,7 +33,7 @@ switch_int (%varplayerbit_11862) {
     case 4 :
         $graphic2 = graphic_12307;
 }
-switch_int (%varplayerbit_11863) {
+switch_int (%clav_upper_arm_right_varp) {
     case 5 :
         $graphic3 = graphic_12304;
     case 3 :
@@ -43,7 +43,7 @@ switch_int (%varplayerbit_11863) {
     case 0 :
         $graphic3 = graphic_12308;
 }
-switch_int (%varplayerbit_11866) {
+switch_int (%clav_upper_arm_left_varp) {
     case 5 :
         $graphic4 = graphic_12304;
     case 3 :
@@ -53,7 +53,7 @@ switch_int (%varplayerbit_11866) {
     case 0 :
         $graphic4 = graphic_12308;
 }
-switch_int (%varplayerbit_11865) {
+switch_int (%clav_lower_arm_right_varp) {
     case 5 :
         $graphic7 = graphic_12304;
     case 3 :
@@ -63,7 +63,7 @@ switch_int (%varplayerbit_11865) {
     case 0 :
         $graphic7 = graphic_12308;
 }
-switch_int (%varplayerbit_11868) {
+switch_int (%clav_lower_arm_left_varp) {
     case 5 :
         $graphic8 = graphic_12304;
     case 3 :
@@ -73,7 +73,7 @@ switch_int (%varplayerbit_11868) {
     case 0 :
         $graphic8 = graphic_12308;
 }
-switch_int (%varplayerbit_11864) {
+switch_int (%clav_arm_connect_right_varp) {
     case 5 :
         $graphic5 = graphic_12304;
     case 3 :
@@ -83,7 +83,7 @@ switch_int (%varplayerbit_11864) {
     case 0 :
         $graphic5 = graphic_12308;
 }
-switch_int (%varplayerbit_11867) {
+switch_int (%clav_arm_connect_left_varp) {
     case 5 :
         $graphic6 = graphic_12304;
     case 3 :
@@ -106,8 +106,8 @@ if_sethide(interface_1321:com_56, true);
 if_sethide(interface_1321:com_77, true);
 if_sethide(interface_1321:com_70, true);
 if_sethide(interface_1321:com_63, true);
-if (%varplayerbit_11860 = %varplayerbit_11861 & %varplayerbit_11862 = %varplayerbit_11860 & %varplayerbit_11863 = %varplayerbit_11860 & %varplayerbit_11865 = %varplayerbit_11860 & %varplayerbit_11864 = %varplayerbit_11860 & %varplayerbit_11866 = %varplayerbit_11860 & %varplayerbit_11868 = %varplayerbit_11860 & %varplayerbit_11867 = %varplayerbit_11860) {
-    switch_int (%varplayerbit_11860) {
+if (%clav_head_varp = %clav_torso_varp & %clav_bottom_varp = %clav_head_varp & %clav_upper_arm_right_varp = %clav_head_varp & %clav_lower_arm_right_varp = %clav_head_varp & %clav_arm_connect_right_varp = %clav_head_varp & %clav_upper_arm_left_varp = %clav_head_varp & %clav_lower_arm_left_varp = %clav_head_varp & %clav_arm_connect_left_varp = %clav_head_varp) {
+    switch_int (%clav_head_varp) {
         case 5 :
             if_sethide(interface_1321:com_77, false);
         case 1 :

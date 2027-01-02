@@ -1,7 +1,7 @@
 // Rewards: 2 quest points, 500 Cooking XP, 500 Prayer XP (2011 wiki "Rag and Bone Man" oldid 548965).
 // The scroll's own text and item are not sourced.
 [queue,rag_quest_complete]
-%varplayerbit_6178 = ^rag_complete;
+%rag_quest_var = ^rag_complete;
 stat_advance(cooking, 5000);
 stat_advance(prayer, 5000);
 session_log(^log_adventure, "Quest complete: Rag and Bone Man");

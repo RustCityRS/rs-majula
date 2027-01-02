@@ -1,7 +1,7 @@
 // 6263
 [proc,fishcomp_rewards_shop_refresh]
-if_settext(interface_925:com_32, tostring(%varplayerbit_7295));
-if_settext(interface_925:com_14, tostring(%varplayerbit_7285));
+if_settext(interface_925:com_32, tostring(%fishcomp_fish_tokens));
+if_settext(interface_925:com_14, tostring(%fishcomp_career_medals));
 if (%varplayerbit_11303 = 0) {
     if_sethide(interface_925:com_2, true);
     if_sethide(interface_925:com_1, true);
@@ -75,7 +75,7 @@ if ($int4 = 0) {
 } else {
     if_settext(interface_925:com_65, "<tostring($int4)> tokens");
 }
-if ($int4 = 0 | %varplayerbit_7295 < $int4) {
+if ($int4 = 0 | %fishcomp_fish_tokens < $int4) {
     if_sethide(interface_925:com_176, false);
 } else {
     if_sethide(interface_925:com_176, true);
@@ -93,7 +93,7 @@ if (%varplayerbit_11303 = 1) {
 }
 def_string $string1 = "This tackle box holds:<br>";
 def_int $int8 = 0;
-def_int $int9 = calc(%varplayerbit_7306 + 1);
+def_int $int9 = calc(%fishcomp_reward_tackle_box_level + 1);
 if (~fishcomp_reward_slot_available($int9, 0) = 1) {
     $int8 = calc($int8 + 1);
 }
@@ -159,14 +159,14 @@ if (%varplayerbit_11303 = 2) {
 if_settext(interface_925:com_25, "<tostring($int4)> tokens");
 def_int $int13 = enum(int, int, enum_5887, $int9);
 if_settext(interface_925:com_24, "Requires <tostring($int13)> medals");
-if (~obj_gettotal(fishcomp_tackle_box_01) = 0 & ~obj_gettotal(fishcomp_tackle_box_02) = 0 & ~obj_gettotal(fishcomp_tackle_box_03) = 0 & ~obj_gettotal(fishcomp_tackle_box_04) = 0 & ~obj_gettotal(fishcomp_tackle_box_05) = 0 & %varplayerbit_7306 > 0) {
+if (~obj_gettotal(fishcomp_tackle_box_01) = 0 & ~obj_gettotal(fishcomp_tackle_box_02) = 0 & ~obj_gettotal(fishcomp_tackle_box_03) = 0 & ~obj_gettotal(fishcomp_tackle_box_04) = 0 & ~obj_gettotal(fishcomp_tackle_box_05) = 0 & %fishcomp_reward_tackle_box_level > 0) {
     if_sethide(interface_925:com_185, true);
-} else if (%varplayerbit_7295 < $int4 | %varplayerbit_7285 < $int13 | %varplayerbit_7306 = 5) {
+} else if (%fishcomp_fish_tokens < $int4 | %fishcomp_career_medals < $int13 | %fishcomp_reward_tackle_box_level = 5) {
     if_sethide(interface_925:com_185, false);
 } else {
     if_sethide(interface_925:com_185, true);
 }
-switch_int (%varplayerbit_7306) {
+switch_int (%fishcomp_reward_tackle_box_level) {
     case 0 :
         if_settext(interface_925:com_21, "Beginner's tackle box");
         if_setobject(interface_925:com_188, fishcomp_tackle_box_01, -1);
@@ -199,7 +199,7 @@ if (%varplayerbit_11307 = 1) {
     }
     if_settext(interface_925:com_91, "<tostring(140)> tokens");
 }
-if (%varplayerbit_7295 < 140 & %varplayerbit_11307 = 0) {
+if (%fishcomp_fish_tokens < 140 & %varplayerbit_11307 = 0) {
     if_sethide(interface_925:com_87, false);
 } else {
     if_sethide(interface_925:com_87, true);
@@ -214,7 +214,7 @@ if (%varplayerbit_11308 = 1) {
     }
     if_settext(interface_925:com_117, "<tostring(140)> tokens");
 }
-if (%varplayerbit_7295 < 140 & %varplayerbit_11308 = 0) {
+if (%fishcomp_fish_tokens < 140 & %varplayerbit_11308 = 0) {
     if_sethide(interface_925:com_113, false);
 } else {
     if_sethide(interface_925:com_113, true);
@@ -229,7 +229,7 @@ if (%varplayerbit_11309 = 1) {
     }
     if_settext(interface_925:com_169, "<tostring(140)> tokens");
 }
-if (%varplayerbit_7295 < 140 & %varplayerbit_11309 = 0) {
+if (%fishcomp_fish_tokens < 140 & %varplayerbit_11309 = 0) {
     if_sethide(interface_925:com_165, false);
 } else {
     if_sethide(interface_925:com_165, true);
@@ -244,7 +244,7 @@ if (%varplayerbit_11310 = 1) {
     }
     if_settext(interface_925:com_143, "<tostring(140)> tokens");
 }
-if (%varplayerbit_7295 < 140 & %varplayerbit_11310 = 0) {
+if (%fishcomp_fish_tokens < 140 & %varplayerbit_11310 = 0) {
     if_sethide(interface_925:com_139, false);
 } else {
     if_sethide(interface_925:com_139, true);

@@ -3,7 +3,7 @@
 def_int $int1 = 0;
 if (stat_base($stat0) > 0) {
     if ($stat0 = prayer) {
-        $int1 = calc(100 * %varplayerbit_9816 / ~basemaxprayerpoints);
+        $int1 = calc(100 * %prayer_points / ~basemaxprayerpoints);
     } else {
         $int1 = calc(100 * stat($stat0) / stat_base($stat0));
     }

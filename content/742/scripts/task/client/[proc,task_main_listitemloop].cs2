@@ -47,7 +47,7 @@ while ($int0 ! 1140 & $int0 ! 4094) {
             cc_setsize(calc(70 + 2), calc(56 + 1), ^setsize_abs, ^setsize_abs);
             cc_setposition(calc($int16 - 1), calc($int18 - 1), ^setpos_abs_left, ^setpos_abs_top);
             cc_setop(1, "Summary for");
-            if (%varplayerbit_9030 = 0) {
+            if (%task_priority_mode = 0) {
                 if (%varplayerbit_8576 = $int0) {
                     cc_setop(2, "Unpin");
                 } else if (~task_get_progress($int0) ! 2) {

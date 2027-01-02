@@ -1,11 +1,11 @@
 // 5202
 [proc,hcape_update_cape_model](int $int0)
 if ($int0 = 1) {
-    %hcape_local_hsl_back = %varplayerbit_9671;
-    %hcape_local_hsl_icon = %varplayerbit_9672;
-    %hcape_local_hsl_trim = %varplayerbit_9673;
-    %hcape_local_tier = %varplayerbit_9674;
-    %hcape_local_crest = %varplayerbit_9675;
+    %hcape_local_hsl_back = %hcape_cs_if_back_hsl;
+    %hcape_local_hsl_icon = %hcape_cs_if_icon_hsl;
+    %hcape_local_hsl_trim = %hcape_cs_if_trim_hsl;
+    %hcape_local_tier = %hcape_cs_if_tier;
+    %hcape_local_crest = %hcape_cs_if_crest;
 }
 switch_int (%hcape_local_tier) {
     case 0 :
@@ -19,7 +19,7 @@ switch_int (%hcape_local_tier) {
     case 4 :
         if_setmodel(interface_1122:com_74, model_43795);
 }
-switch_int (%varplayerbit_9646) {
+switch_int (%hcape_p_city) {
     case 1 :
         if_setretex(interface_1122:com_74, 2, texture_1303, texture_1298);
     case 2 :

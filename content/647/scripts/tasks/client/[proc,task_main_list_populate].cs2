@@ -31,7 +31,7 @@ if_sethide(task_main:area_list, true);
 if_sethide(task_main:area_scroll, true);
 def_int $int4 = 0;
 if_sethide(task_main:menu_window, false);
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     $int4 = ~clientscript_4243;
     if_sethide(task_main:menu_window, true);
 } else if ($int3 = 4091) {

@@ -5,8 +5,8 @@ if (%godwars_counter_armadyl < 4000) {
 } else {
     if_settext($component10, "Max");
 }
-if (%varplayerbit_3941 < 4000) {
-    if_settext($component11, tostring(%varplayerbit_3941));
+if (%godwars_counter_bandos < 4000) {
+    if_settext($component11, tostring(%godwars_counter_bandos));
 } else {
     if_settext($component11, "Max");
 }
@@ -15,8 +15,8 @@ if (%godwars_counter_saradomin < 4000) {
 } else {
     if_settext($component12, "Max");
 }
-if (%varplayerbit_3942 < 4000) {
-    if_settext($component13, tostring(%varplayerbit_3942));
+if (%godwars_counter_zamorak < 4000) {
+    if_settext($component13, tostring(%godwars_counter_zamorak));
 } else {
     if_settext($component13, "Max");
 }
@@ -35,7 +35,7 @@ if (%godwars_counter_armadyl < 40) {
 } else {
     if_setcolour($component1, 0x66ffff);
 }
-if (%varplayerbit_3941 < 40) {
+if (%godwars_counter_bandos < 40) {
     if_setcolour($component2, 0xff981f);
 } else {
     if_setcolour($component2, 0x66ffff);
@@ -45,7 +45,7 @@ if (%godwars_counter_saradomin < 40) {
 } else {
     if_setcolour($component3, 0x66ffff);
 }
-if (%varplayerbit_3942 < 40) {
+if (%godwars_counter_zamorak < 40) {
     if_setcolour($component4, 0xff981f);
 } else {
     if_setcolour($component4, 0x66ffff);

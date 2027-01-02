@@ -25,7 +25,7 @@ if_setscrollpos(task_main:com_36, 0, 0);
 def_int $int4 = 0;
 if_sethide(task_main:com_39, false);
 if_sethide(task_main:com_71, true);
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     if (map_members = false) {
         $int4 = ~clientscript_4243(enum_3656);
     } else {

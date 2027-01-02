@@ -105,7 +105,7 @@ if_sethide(interface_1056:com_37, $boolean10);
 if ($int13 < 2) {
     if_sethide(interface_1056:com_10, true);
     $int17 = calc($int17 + if_getheight(interface_1056:com_10));
-} else if (%varplayerbit_9030 = 0 | ~clientscript_3999(%varplayerbit_10700) = 0 & %varplayerbit_10700 = %varplayerbit_8576) {
+} else if (%task_priority_mode = 0 | ~clientscript_3999(%varplayerbit_10700) = 0 & %varplayerbit_10700 = %varplayerbit_8576) {
     if_sethide(interface_1056:com_10, false);
 } else {
     if_sethide(interface_1056:com_10, true);

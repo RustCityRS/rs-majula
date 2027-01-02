@@ -82,7 +82,7 @@ return($n);
 // while the quest is started and that bone not yet handed in. Names are the wiki's drop tables
 // (2011 wiki Goblin skull, Bear ribs, Big frog leg).
 [proc,rag_bone_drop]
-if (%varplayerbit_6178 ! ^rag_started) {
+if (%rag_quest_var ! ^rag_started) {
     return;
 }
 def_int $i = -1;

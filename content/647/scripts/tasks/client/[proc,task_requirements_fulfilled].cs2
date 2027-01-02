@@ -592,7 +592,7 @@ switch_int ($int0) {
             return(false);
         }
     case 175 :
-        if (%scorpcatcher < 6 & %varplayerbit_3378 = 0) {
+        if (%scorpcatcher < 6 & %barcrawl_completed = 0) {
             return(false);
         }
         if (stat_base(agility) < 35) {
@@ -1377,7 +1377,7 @@ switch_int ($int0) {
             return(false);
         }
     case 3007 :
-        if (%varplayerbit_5251 ! 0 & %varplayerbit_5252 ! 0 & %varplayerbit_5253 ! 0) {
+        if (%crcs_agility_complete ! 0 & %crcs_magic_complete ! 0 & %crcs_ranged_complete ! 0) {
             return(false);
         }
     case 3008 :
@@ -1392,7 +1392,7 @@ switch_int ($int0) {
             return(false);
         }
     case 3010 :
-        if (%varplayerbit_6307 < 12) {
+        if (%rag2_quest_var < 12) {
             return(false);
         }
         if (date_minutes < %varplayerbit_6305) {

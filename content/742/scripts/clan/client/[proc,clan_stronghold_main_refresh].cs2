@@ -2,9 +2,9 @@
 [proc,clan_stronghold_main_refresh]
 def_int $int0 = 0;
 if (op718 = 1) {
-    if (%varplayerbit_9550 > 0) {
+    if (%clan_stronghold_main_selected_building_varp > 0) {
         if (if_gethide(interface_1261:com_103) = false) {
-            ~clan_stronghold_main_show_hotspot_details(~clan_stronghold_main_hotspot_type_to_hotspot_id(%varplayerbit_9550));
+            ~clan_stronghold_main_show_hotspot_details(~clan_stronghold_main_hotspot_type_to_hotspot_id(%clan_stronghold_main_selected_building_varp));
         }
     } else {
         ~clan_stronghold_main_clear_hotspot_details;

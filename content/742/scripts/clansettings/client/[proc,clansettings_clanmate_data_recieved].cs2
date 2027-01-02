@@ -1,6 +1,6 @@
 // 4309
 [proc,clansettings_clanmate_data_recieved]()(int)
-if (%clansettings_clanmate_settings_rank ! -1 & %clansettings_clanmate_settings_job ! -1 & %varplayerbit_9591 ! -1 & %varplayerbit_9593 ! -1 & %varplayerbit_9592 ! -1 & %varplayerbit_9594 ! -1 & %varclient_1568 ! -1 & compare(%clansettings_clanmate_settings_name, ^string_empty) ! 0) {
+if (%clansettings_clanmate_settings_rank ! -1 & %clansettings_clanmate_settings_job ! -1 & %clansettings_clanmate_muted ! -1 & %clansettings_clanmate_bannedwalls ! -1 & %clansettings_clanmate_bannedkeep ! -1 & %clansettings_clanmate_bannedisland ! -1 & %varclient_1568 ! -1 & compare(%clansettings_clanmate_settings_name, ^string_empty) ! 0) {
     return(1);
 }
 return(0);

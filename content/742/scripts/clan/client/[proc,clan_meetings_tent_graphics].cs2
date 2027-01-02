@@ -6,7 +6,7 @@ def_int $int1 = calc(126 + 1);
 def_graphic $graphic2 = null;
 def_graphic $graphic3 = null;
 while ($int0 <= $int1) {
-    if ($int0 > %varplayerbit_9545) {
+    if ($int0 > %clan_meetings_lastknownrank) {
         if (cc_find(interface_1119:com_11, calc($int0 * 3)) = true & cc_gethide = false) {
             cc_clearhooks;
             if (.cc_find(interface_1119:com_11, calc($int0 * 3 + 1)) = true) {

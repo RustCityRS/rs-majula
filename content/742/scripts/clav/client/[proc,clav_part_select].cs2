@@ -1,7 +1,7 @@
 // 6652
 [proc,clav_part_select](component $component0)
 ~clav_part_deselect_all;
-switch_int (%varplayerbit_11870) {
+switch_int (%clav_current_part_customise_varp) {
     case 1 :
         if_sethide(interface_1321:com_88, false);
     case 2 :

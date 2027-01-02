@@ -1,8 +1,8 @@
 // 6079
 [clientscript,shop_filter_button](component $component0, int $int1)
-def_int $int2 = %varplayerbit_11055;
+def_int $int2 = %shop_verbose_mode;
 if ($component0 = interface_1265:com_50) {
-    $int2 = calc((%varplayerbit_11055 + 1) % 2);
+    $int2 = calc((%shop_verbose_mode + 1) % 2);
 }
 if ($int1 = 1) {
     if ($component0 = interface_1265:com_49) {

@@ -155,8 +155,8 @@ if (%task_tut4_how_to_2 = 1 | stat_base(mining) < 2) {
 if (%tutorial < 1000) {
     return;
 }
-if (%varplayerbit_8531 = 0 & ($obj = lumbcat_staff | (oc_category($obj) = weapon_staff & ~task_lumbridge_is_staff($obj) = true))) {
-    %varplayerbit_8531 = 1;
+if (%task_f4h_equip_staff = 0 & ($obj = lumbcat_staff | (oc_category($obj) = weapon_staff & ~task_lumbridge_is_staff($obj) = true))) {
+    %task_f4h_equip_staff = 1;
     ~task_complete(371);
 }
 if (%varplayerbit_8534 = 0 & (oc_category($obj) = weapon_bow | oc_category($obj) = weapon_crossbow | oc_category($obj) = weapon_thrown | oc_category($obj) = weapon_javelin)) {

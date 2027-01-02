@@ -17,30 +17,30 @@ if ($int1 = -1) {
     ~clav_close_theme_selector;
     return;
 }
-switch_int (%varplayerbit_11870) {
+switch_int (%clav_current_part_customise_varp) {
     case 1 :
         if ($int1 ! 0) {
-            %varplayerbit_11860 = $int1;
+            %clav_head_varp = $int1;
         }
     case 2 :
         if ($int1 ! 0) {
-            %varplayerbit_11861 = $int1;
+            %clav_torso_varp = $int1;
         }
     case 4 :
-        %varplayerbit_11863 = $int1;
+        %clav_upper_arm_right_varp = $int1;
     case 6 :
-        %varplayerbit_11864 = $int1;
+        %clav_arm_connect_right_varp = $int1;
     case 8 :
-        %varplayerbit_11865 = $int1;
+        %clav_lower_arm_right_varp = $int1;
     case 5 :
-        %varplayerbit_11866 = $int1;
+        %clav_upper_arm_left_varp = $int1;
     case 7 :
-        %varplayerbit_11867 = $int1;
+        %clav_arm_connect_left_varp = $int1;
     case 9 :
-        %varplayerbit_11868 = $int1;
+        %clav_lower_arm_left_varp = $int1;
     case 3 :
         if ($int1 ! 0) {
-            %varplayerbit_11862 = $int1;
+            %clav_bottom_varp = $int1;
         }
 }
 ~clav_build_button_themes;

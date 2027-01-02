@@ -1,7 +1,7 @@
 // 6897
 [proc,duel3_confirm_bottomarea_update]
 def_string $string0 = "Press 'Confirm' when you're happy.";
-if (%varplayerbit_12248 = 1) {
+if (%duel3_confirm = 1) {
     if_sethide(interface_1366:com_27, false);
     if_settext(interface_1366:com_30, "Wait...");
     $string0 = "Waiting for opponent...";

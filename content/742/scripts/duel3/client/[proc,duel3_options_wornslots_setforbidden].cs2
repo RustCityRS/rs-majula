@@ -1,6 +1,6 @@
 // 6927
 [proc,duel3_options_wornslots_setforbidden](int $int0)
-if (testbit(%varplayerbit_12261, $int0) = ^true) {
+if (testbit(%duel3_wornslots, $int0) = ^true) {
     .cc_sethide(false);
 } else {
     .cc_sethide(true);

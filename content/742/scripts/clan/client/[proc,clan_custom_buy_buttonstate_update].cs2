@@ -42,15 +42,15 @@ if (op718 = 1) {
         if_setonmouserepeat(interface_1258:com_376, "aif_tooltip(interface_1258:com_149, interface_1258:com_376, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
         if_setonmouserepeat(interface_1258:com_304, "aif_tooltip(interface_1258:com_149, interface_1258:com_304, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
     } else {
-        switch_int (%varplayerbit_9558) {
+        switch_int (%clan_custom_stronghold_current_slot_varp) {
             case 1 :
-                $int0 = %varplayerbit_9563;
+                $int0 = %clan_custom_slot_1_tier_varp;
             case 2 :
-                $int0 = %varplayerbit_9572;
+                $int0 = %clan_custom_slot_2_tier_varp;
             case 3 :
-                $int0 = %varplayerbit_9581;
+                $int0 = %clan_custom_slot_3_tier_varp;
         }
-        switch_int (~clan_custom_validate(%varplayerbit_9558)) {
+        switch_int (~clan_custom_validate(%clan_custom_stronghold_current_slot_varp)) {
             case 1 :
                 $string0 = "You may submit this customisation to the build queue.";
                 switch_int ($int0) {

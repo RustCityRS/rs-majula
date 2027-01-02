@@ -17,13 +17,13 @@ def_struct $struct7 = null;
 def_int $int8 = -1;
 def_int $int9 = 0;
 if (map_members = true) {
-    %ql4_sort_mode = %varplayerbit_4536;
+    %ql4_sort_mode = %ql4_perm_sort;
 } else {
     %ql4_sort_mode = 0;
 }
-%ql4_reverse_list = %varplayerbit_4538;
-%ql4_filter_done = %varplayerbit_7264;
-%ql4_filter_doable = %varplayerbit_4537;
+%ql4_reverse_list = %ql4_perm_reverse;
+%ql4_filter_done = %ql4_perm_donefilter;
+%ql4_filter_doable = %ql4_perm_filter;
 %ql4_questcount = enum_getoutputcount($enum2);
 while ($int6 < %ql4_questcount) {
     $struct7 = enum(int, struct, $enum2, $int5);

@@ -5,13 +5,13 @@ def_string $string0 = ^string_empty;
 def_string $string1 = ^string_empty;
 def_string $string2 = chat_playername_unfiltered;
 def_int $int1 = 0;
-$struct0 = enum(int, struct, enum_5332, %varplayerbit_9988);
+$struct0 = enum(int, struct, enum_5332, %dom_special_match);
 if ($struct0 = null) {
-    $struct0 = enum(int, struct, enum_5213, %varplayerbit_9983);
+    $struct0 = enum(int, struct, enum_5213, %dom_boss_assigned);
 }
 %dom_battle_infobox_state = 0;
 $string0 = struct_param($struct0, param_2095);
-if (%varplayerbit_9988 = 7) {
+if (%dom_special_match = 7) {
     if_sethide(interface_1159:com_42, false);
 } else {
     if_sethide(interface_1159:com_42, true);
@@ -20,13 +20,13 @@ if (%varplayerbit_9988 = 7) {
 %dom_battle_current_z = 0;
 if_settext(interface_1159:com_41, $string0);
 if_settext(interface_1159:com_40, $string2);
-if (%varplayerbit_9984 > 0) {
-    $string1 = "Climber. Floor <tostring(%varplayerbit_9984)>";
-} else if (%varplayerbit_9985 > 0) {
-    $string1 = "Endurance. Floor <tostring(%varplayerbit_9985)>";
-} else if (%varplayerbit_9988 > 0) {
+if (%dom_climber_prog > 0) {
+    $string1 = "Climber. Floor <tostring(%dom_climber_prog)>";
+} else if (%dom_endurance_prog > 0) {
+    $string1 = "Endurance. Floor <tostring(%dom_endurance_prog)>";
+} else if (%dom_special_match > 0) {
     $string1 = "Special. Fight: <$string0>";
-} else if (%varplayerbit_9983 ! 0) {
+} else if (%dom_boss_assigned ! 0) {
     $string1 = "Freestyle. Fight: <$string0>";
 } else {
     $string1 = "Unknown";
@@ -37,91 +37,91 @@ if_setsize(interface_1159:com_31, if_getwidth(interface_1159:com_31), 1, ^setsiz
 if_setsize(interface_1159:com_35, calc(if_getwidth(interface_1159:com_33) - 10), if_getheight(interface_1159:com_35), ^setsize_abs, ^setsize_abs);
 if_setsize(interface_1159:com_17, calc(if_getwidth(interface_1159:com_39) - 10), if_getheight(interface_1159:com_17), ^setsize_abs, ^setsize_abs);
 sound_vorbis_volume(vorbis_8105, 1, 60, 255);
-if (%varplayerbit_9991 = 1) {
+if (%dom_handicap_reduce_melee_att = 1) {
     ~dom_add_next_handicap_icon(1, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9997 = 1) {
+if (%dom_handicap_no_shield = 1) {
     ~dom_add_next_handicap_icon(2, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9998 = 1) {
+if (%dom_handicap_no_food = 1) {
     ~dom_add_next_handicap_icon(3, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9994 = 1) {
+if (%dom_handicap_reduce_melee_def = 1) {
     ~dom_add_next_handicap_icon(4, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9999 = 1) {
+if (%dom_handicap_random_freeze = 1) {
     ~dom_add_next_handicap_icon(5, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10000 = 1) {
+if (%dom_handicap_halved_hp = 1) {
     ~dom_add_next_handicap_icon(6, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10001 = 1) {
+if (%dom_handicap_no_body_armour = 1) {
     ~dom_add_next_handicap_icon(7, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9993 = 1) {
+if (%dom_handicap_reduce_range_att = 1) {
     ~dom_add_next_handicap_icon(8, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10004 = 1) {
+if (%dom_handicap_no_familiar = 1) {
     ~dom_add_next_handicap_icon(9, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10012 = 1) {
+if (%dom_handicap_monster_stun = 1) {
     ~dom_add_next_handicap_icon(10, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10005 = 1) {
+if (%dom_handicap_no_prayers = 1) {
     ~dom_add_next_handicap_icon(11, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10008 = 1) {
+if (%dom_handicap_slip_fingers = 1) {
     ~dom_add_next_handicap_icon(12, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9992 = 1) {
+if (%dom_handicap_reduce_mage_att = 1) {
     ~dom_add_next_handicap_icon(13, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10003 = 1) {
+if (%dom_handicap_diseased = 1) {
     ~dom_add_next_handicap_icon(14, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10007 = 1) {
+if (%dom_handicap_no_special_attacks = 1) {
     ~dom_add_next_handicap_icon(15, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9995 = 1) {
+if (%dom_handicap_reduce_mage_def = 1) {
     ~dom_add_next_handicap_icon(16, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10009 = 1) {
+if (%dom_handicap_random_daze = 1) {
     ~dom_add_next_handicap_icon(17, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10002 = 1) {
+if (%dom_handicap_poisoned = 1) {
     ~dom_add_next_handicap_icon(18, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_9996 = 1) {
+if (%dom_handicap_reduce_range_def = 1) {
     ~dom_add_next_handicap_icon(19, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10010 = 1) {
+if (%dom_handicap_no_powerups = 1) {
     ~dom_add_next_handicap_icon(20, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10006 = 1) {
+if (%dom_handicap_no_potions = 1) {
     ~dom_add_next_handicap_icon(21, $int1);
     $int1 = calc($int1 + 1);
 }
-if (%varplayerbit_10011 = 1) {
+if (%dom_handicap_life_saver = 1) {
     ~dom_add_next_handicap_icon(22, $int1);
     $int1 = calc($int1 + 1);
 }

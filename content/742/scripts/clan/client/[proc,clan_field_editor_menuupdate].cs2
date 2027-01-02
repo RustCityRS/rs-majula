@@ -4,7 +4,7 @@ def_obj $obj0 = mcannonremains;
 def_obj $obj1 = enum_getoutputcount(enum_3943);
 def_int $int2 = 0;
 while ($obj0 < $obj1) {
-    if (%varplayerbit_9516 = $obj0) {
+    if (%clan_field_editor_type = $obj0) {
         $int2 = 1;
     } else {
         $int2 = 0;
@@ -28,7 +28,7 @@ cc_deleteall(interface_1111:com_28);
 cc_deleteall(interface_1111:com_29);
 cc_deleteall(interface_1111:com_30);
 def_int $int3 = 0;
-def_struct $struct4 = enum(int, struct, enum_3943, %varplayerbit_9516);
+def_struct $struct4 = enum(int, struct, enum_3943, %clan_field_editor_type);
 def_string $string0 = ^string_empty;
 def_enum $enum5 = null;
 if ($struct4 ! null) {
@@ -44,7 +44,7 @@ if ($struct4 ! null) {
         $int3 = calc($int3 + 5);
         $int3 = calc($int3 + ~clan_field_editor_detailtext(enum(int, string, $enum5, -1), $int3));
         if_setposition(interface_1111:com_28, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
-        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_28, 1, %varplayerbit_9517));
+        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_28, 1, %clan_field_editor_option1));
     } else {
         if_setsize(interface_1111:com_28, 0, 0, ^setsize_minus, ^setsize_abs);
     }
@@ -53,7 +53,7 @@ if ($struct4 ! null) {
         $int3 = calc($int3 + 5);
         $int3 = calc($int3 + ~clan_field_editor_detailtext(enum(int, string, $enum5, -1), $int3));
         if_setposition(interface_1111:com_29, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
-        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_29, 2, %varplayerbit_9518));
+        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_29, 2, %clan_field_editor_option2));
     } else {
         if_setsize(interface_1111:com_29, 0, 0, ^setsize_minus, ^setsize_abs);
     }
@@ -62,7 +62,7 @@ if ($struct4 ! null) {
         $int3 = calc($int3 + 5);
         $int3 = calc($int3 + ~clan_field_editor_detailtext(enum(int, string, $enum5, -1), $int3));
         if_setposition(interface_1111:com_30, 0, $int3, ^setpos_abs_centre, ^setpos_abs_top);
-        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_30, 3, %varplayerbit_9519));
+        $int3 = calc($int3 + ~clan_field_editor_addoptions($enum5, interface_1111:com_30, 3, %clan_field_editor_option3));
     } else {
         if_setsize(interface_1111:com_30, 0, 0, ^setsize_minus, ^setsize_abs);
     }

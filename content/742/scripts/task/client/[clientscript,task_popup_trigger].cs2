@@ -3,7 +3,7 @@
 if (%task_toggle_popup = 1 | %varclient_1425 = %varclient_1426) {
     return;
 }
-if (getwindowmode >= ^windowmode_resizable & %varplayerbit_9030 = 1) {
+if (getwindowmode >= ^windowmode_resizable & %task_priority_mode = 1) {
     %varclient_1425 = %varclient_1426;
     return;
 }

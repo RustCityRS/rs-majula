@@ -1,6 +1,6 @@
 // 4685
 [clientscript,loy_wave_update_overlay]
-def_string $string0 = tostring(%varplayerbit_9467);
+def_string $string0 = tostring(%loy_wave_total);
 def_string $string1 = "Waiting for next wave...";
 if (%loy_wave_waiting ! 0) {
     if_sethide(interface_447:com_14, false);

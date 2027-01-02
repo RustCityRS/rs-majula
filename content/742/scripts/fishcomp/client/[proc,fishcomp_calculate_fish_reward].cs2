@@ -4,7 +4,7 @@ def_obj $obj0 = null;
 def_int $int1 = 0;
 def_obj $obj2 = null;
 def_int $int3 = 0;
-def_int $int4 = %varplayerbit_7295;
+def_int $int4 = %fishcomp_fish_tokens;
 def_obj $obj5 = null;
 def_obj $obj6 = null;
 if (stat_base(fishing) >= 76) {
@@ -59,10 +59,10 @@ if (stat_base(fishing) >= 76) {
     $obj6 = null;
 }
 if ($obj2 = null) {
-    $int1 = calc(%varplayerbit_7295 / 2);
+    $int1 = calc(%fishcomp_fish_tokens / 2);
 } else {
-    $int1 = calc(%varplayerbit_7295 * 2 / 3 / 2);
-    $int3 = calc(%varplayerbit_7295 / 3 / 2);
+    $int1 = calc(%fishcomp_fish_tokens * 2 / 3 / 2);
+    $int3 = calc(%fishcomp_fish_tokens / 3 / 2);
     $int4 = calc($int4 - ($int1 + $int3) * 2);
 }
 return($obj0, $int1, $obj2, $int3, calc(2 * ($int1 + $int3)), $int4, $obj5, $obj6);

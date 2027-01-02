@@ -2,7 +2,7 @@
 [clientscript,task_main_showoptions]
 sound_vorbis_volume(vorbis_5262, 1, 0, 100);
 if_sethide(task_main:com_158, false);
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     if_sethide(task_main:com_185, false);
 } else {
     if_sethide(task_main:com_185, true);

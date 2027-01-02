@@ -9,10 +9,10 @@ def_component $component5 = interface_1258:com_203;
 if_sethide(interface_1258:com_229, true);
 if_sethide(interface_1258:com_220, true);
 if_sethide(interface_1258:com_211, true);
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
         if_sethide(interface_1258:com_229, false);
-        if (%varplayerbit_9570 = 0) {
+        if (%clan_custom_slot_1_destination_id_varp = 0) {
             ~clan_stronghold_main_hide_custom_panel;
             ~clan_custom_slot_clear_list($component0, $component1, $component2, $component3, $component4, $component5);
         } else {
@@ -21,7 +21,7 @@ switch_int (%varplayerbit_9558) {
         }
     case 2 :
         if_sethide(interface_1258:com_220, false);
-        if (%varplayerbit_9579 = 0) {
+        if (%clan_custom_slot_2_destination_id_varp = 0) {
             ~clan_stronghold_main_hide_custom_panel;
             ~clan_custom_slot_clear_list($component0, $component1, $component2, $component3, $component4, $component5);
         } else {
@@ -30,7 +30,7 @@ switch_int (%varplayerbit_9558) {
         }
     case 3 :
         if_sethide(interface_1258:com_211, false);
-        if (%varplayerbit_9588 = 0) {
+        if (%clan_custom_slot_3_destination_id_varp = 0) {
             ~clan_stronghold_main_hide_custom_panel;
             ~clan_custom_slot_clear_list($component0, $component1, $component2, $component3, $component4, $component5);
         } else {

@@ -33,7 +33,7 @@ switch_obj ($obj0) {
         ~inventory_setophelds_massivepouch($obj0);
         return;
 }
-if (oc_uncert($obj0) ! $obj0 & %varplayerbit_9030 = 1) {
+if (oc_uncert($obj0) ! $obj0 & %task_priority_mode = 1) {
     ~inventory_setophelds_specified("Read", cursor_read, oc_iop($obj0, 2), oc_icursor($obj0, 2), oc_iop($obj0, 3), oc_icursor($obj0, 3), oc_iop($obj0, 4), oc_icursor($obj0, 4), oc_iop($obj0, 5), oc_icursor($obj0, 5), oc_name($obj0));
     return;
 }

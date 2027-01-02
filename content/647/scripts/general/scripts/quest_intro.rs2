@@ -17,7 +17,7 @@
 // closed. (A separate [if_button] script could not run: the paused dialogue keeps its protected
 // access.) The tick is %varplayerbit_6924, which the window's own [clientscript,quest_intro_tickbox]
 // draws (0 ticked, as both recordings open it; Ernest's player has it off). Ticked, Yes marks the
-// quest's area on the minimap: %varplayerbit_6913 takes the quest's quest-list id, its struct's
+// quest's area on the minimap: %quest_objective takes the quest's quest-list id, its struct's
 // param_847 (struct_512 Cook's Assistant 1, struct_968 The Blood Pact 170). Cache 786's
 // mapelement_932 (the Blood Pact's catacomb highlight) shows only while 6913 = 170 and
 // lumbcat_quest is 1..59, the Cook's kitchen mel while 6913 = 1, and the client's ql4_sort colours
@@ -71,9 +71,9 @@ while (true) {
             // Ernest the Chicken, 2011-05-04 (38.1s): with "Mark on map" off, the quest starts
             // with this message. With it on (Cook's Assistant, 2011-05-20) nothing is said.
             if (%varplayerbit_6924 = 0) {
-                %varplayerbit_6913 = struct_param($quest, param_847);
+                %quest_objective = struct_param($quest, param_847);
             } else {
-                %varplayerbit_6913 = 0;
+                %quest_objective = 0;
                 mes("The quest area marking has been cleared.");
             }
             return(true);

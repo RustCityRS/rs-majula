@@ -1,16 +1,16 @@
 // 4844
 [clientscript,clan_custom_details_tab_onvartransmit](int $int0)
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        if ($int0 = %varplayerbit_9563) {
+        if ($int0 = %clan_custom_slot_1_tier_varp) {
             ~clan_custom_details_tab_update($int0);
         }
     case 2 :
-        if ($int0 = %varplayerbit_9572) {
+        if ($int0 = %clan_custom_slot_2_tier_varp) {
             ~clan_custom_details_tab_update($int0);
         }
     case 3 :
-        if ($int0 = %varplayerbit_9581) {
+        if ($int0 = %clan_custom_slot_3_tier_varp) {
             ~clan_custom_details_tab_update($int0);
         }
 }

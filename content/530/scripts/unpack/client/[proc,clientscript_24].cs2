@@ -18,14 +18,14 @@ cc_setoutline(1);
 cc_setgraphicshadow(0x604e32);
 if ($obj1 ! null) {
     cc_setobject($obj1, -1);
-    if (%varplayerbit_3288 = 21) {
+    if (%skill_guide_skill_v2 = 21) {
         cc_setop(1, "Check protection price");
         cc_setonop("clientscript_1865(event_op, $obj1)");
         cc_setonmouseover("skill_advance_guide_mouseover(event_com, event_comsubid)");
         cc_setonmouseleave("skill_advance_guide_mouseleave(event_com, event_comsubid)");
-    } else if (%varplayerbit_3288 = 22 & %varplayerbit_3289 ! 13 & %varplayerbit_3289 ! 14) {
+    } else if (%skill_guide_skill_v2 = 22 & %skill_guide_subsection_v2 ! 13 & %skill_guide_subsection_v2 ! 14) {
         cc_setop(1, "Check materials");
-        cc_setonop("construction_materials(event_op, $obj1, %varplayerbit_3289, $int2)");
+        cc_setonop("construction_materials(event_op, $obj1, %skill_guide_subsection_v2, $int2)");
         cc_setonmouseover("skill_advance_guide_mouseover(event_com, event_comsubid)");
         cc_setonmouseleave("skill_advance_guide_mouseleave(event_com, event_comsubid)");
     }

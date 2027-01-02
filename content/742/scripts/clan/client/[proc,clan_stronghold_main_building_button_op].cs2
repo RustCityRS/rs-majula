@@ -10,7 +10,7 @@ if_sethide(interface_1261:com_115, false);
 if (op718 = 1) {
     ~clan_stronghold_main_set_map_mode(1);
     $int2 = ~clan_stronghold_main_building_button_to_hotspot_type($component0);
-    %varplayerbit_9550 = $int2;
+    %clan_stronghold_main_selected_building_varp = $int2;
     if ($int2 <= 0) {
         mes("You must first select a building.");
         return;
@@ -27,6 +27,6 @@ if (op718 = 1) {
     if ($int1 > 0) {
         $int3 = ~clan_stronghold_main_hotspot_id_to_hotspot_tier($int1);
     }
-    ~clan_stronghold_main_show_building_details(%varplayerbit_9550);
+    ~clan_stronghold_main_show_building_details(%clan_stronghold_main_selected_building_varp);
     ~clan_stronghold_main_show_build_panel;
 }

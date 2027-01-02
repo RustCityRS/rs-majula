@@ -3,12 +3,12 @@
 def_int $int0 = 0;
 def_obj $obj1 = null;
 def_inv $inv2 = null;
-if (%varplayerbit_9904 < 99999 & %varplayerbit_9903 ! 0) {
-    $inv2 = enum(int, inv, enum_3879, %varplayerbit_9903);
-    if (cc_find(interface_1144:com_0, %varplayerbit_9904) = true) {
-        $int0 = inv_getnum($inv2, %varplayerbit_9904);
+if (%wom2_varbit_last_comsubid < 99999 & %wom2_varbit_invtype ! 0) {
+    $inv2 = enum(int, inv, enum_3879, %wom2_varbit_invtype);
+    if (cc_find(interface_1144:com_0, %wom2_varbit_last_comsubid) = true) {
+        $int0 = inv_getnum($inv2, %wom2_varbit_last_comsubid);
         if ($int0 > 0) {
-            $obj1 = inv_getobj($inv2, %varplayerbit_9904);
+            $obj1 = inv_getobj($inv2, %wom2_varbit_last_comsubid);
             if ($obj1 ! null) {
                 if_sethide(interface_1144:com_23, true);
                 if_sethide(interface_1144:com_22, false);

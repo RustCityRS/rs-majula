@@ -48,7 +48,7 @@ if ($obj0 = airrune) {
     if (($component1 = magic:wind_surge | $component1 = magic:water_surge | $component1 = magic:earth_surge | $component1 = magic:fire_surge | $component1 = rand_magic:wind_surge | $component1 = rand_magic:earth_surge | $component1 = rand_magic:water_surge | $component1 = rand_magic:fire_surge) & (inv_getobj(worn, 5) = rand_reward_wave_surge_box | inv_getobj(worn, 5) = rand_wave_surge_box | inv_getobj(worn, 5) = rand_wave_surge_box_b) & %rand_reward_spell_box_surge_charges > 0) {
         $int2 = calc($int2 + %rand_reward_spell_box_surge_charges * 7);
     }
-    if (%varplayerbit_4540 = 2 | %varplayerbit_4540 = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
+    if (%hvh_game_role = 2 | %hvh_game_role = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -94,7 +94,7 @@ if ($obj0 = waterrune) {
         return(99999999);
     }
     $int2 = calc(inv_total(inv, waterrune) + inv_total(inv, rand_waterrune) + inv_total(inv, rand_waterrune_b) + ~inv_total_available(inv, steamrune) + ~inv_total_available(inv, mistrune) + ~inv_total_available(inv, mudrune));
-    if (%varplayerbit_4540 = 2 | %varplayerbit_4540 = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
+    if (%hvh_game_role = 2 | %hvh_game_role = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -137,7 +137,7 @@ if ($obj0 = earthrune) {
         return(99999999);
     }
     $int2 = calc(inv_total(inv, earthrune) + inv_total(inv, rand_earthrune) + inv_total(inv, rand_earthrune_b) + ~inv_total_available(inv, dustrune) + ~inv_total_available(inv, lavarune) + ~inv_total_available(inv, mudrune));
-    if (%varplayerbit_4540 = 2 | %varplayerbit_4540 = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
+    if (%hvh_game_role = 2 | %hvh_game_role = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -180,7 +180,7 @@ if ($obj0 = firerune) {
         return(99999999);
     }
     $int2 = calc(inv_total(inv, firerune) + inv_total(inv, rand_firerune) + inv_total(inv, rand_firerune_b) + ~inv_total_available(inv, steamrune) + ~inv_total_available(inv, smokerune) + ~inv_total_available(inv, lavarune));
-    if (%varplayerbit_4540 = 2 | %varplayerbit_4540 = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
+    if (%hvh_game_role = 2 | %hvh_game_role = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) {
         $int2 = calc($int2 + inv_total(inv, hvh_elemental_rune));
     }
     return($int2);
@@ -205,7 +205,7 @@ if ($obj0 = pvpw_staff) {
         return(~inv_total_available(worn, $obj0));
     }
 }
-if ((%varplayerbit_4540 = 2 | %varplayerbit_4540 = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) & ($obj0 = bodyrune | $obj0 = mindrune | $obj0 = cosmicrune | $obj0 = chaosrune | $obj0 = naturerune | $obj0 = deathrune | $obj0 = lawrune | $obj0 = soulrune | $obj0 = bloodrune | $obj0 = astralrune)) {
+if ((%hvh_game_role = 2 | %hvh_game_role = 3 | %sc_team ! 0 | inv_getobj(worn, 1) = barbassault_playericon_attacker_01 | inv_getobj(worn, 1) = barbassault_playericon_attacker_02 | inv_getobj(worn, 1) = barbassault_playericon_attacker_03 | inv_getobj(worn, 1) = barbassault_playericon_attacker_04 | inv_getobj(worn, 1) = barbassault_playericon_attacker_05) & ($obj0 = bodyrune | $obj0 = mindrune | $obj0 = cosmicrune | $obj0 = chaosrune | $obj0 = naturerune | $obj0 = deathrune | $obj0 = lawrune | $obj0 = soulrune | $obj0 = bloodrune | $obj0 = astralrune)) {
     return(calc(~inv_total_available(inv, $obj0) + ~inv_total_available(inv, hvh_catalytic_rune)));
 }
 switch_obj ($obj0) {

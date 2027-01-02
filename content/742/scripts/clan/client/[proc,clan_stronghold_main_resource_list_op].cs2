@@ -1,6 +1,6 @@
 // 4874
 [proc,clan_stronghold_main_resource_list_op](int $int0)
-%varplayerbit_9553 = $int0;
+%clan_stronghold_main_selected_resource = $int0;
 def_int $int1 = calc(0 + 1);
 while ($int1 <= 10) {
     if_sethide(~clan_stronghold_main_resource_id_to_selected_rect($int1), true);

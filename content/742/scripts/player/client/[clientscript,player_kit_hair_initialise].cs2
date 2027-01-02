@@ -18,7 +18,7 @@ if (gender = 1) {
 } else {
     if_setsize(player_kit_hair:chathead_container, calc(if_getwidth(player_kit_hair:menu_container) - (if_getwidth(player_kit_hair:tabs) + 5)), if_getheight(player_kit_hair:chathead_container), ^setsize_abs, ^setsize_abs);
     if_sethide(player_kit_hair:tabs, false);
-    %player_kit_hair_client = ~int_to_bool(%varplayerbit_6084);
+    %player_kit_hair_client = ~int_to_bool(%player_kit_beard_viewing);
     if_setgraphic(player_kit_hair:hair_tab, "player_kit_fancy,4");
     if_setgraphic(player_kit_hair:beard_tab, "player_kit_fancy_off,3");
     if_setonop(player_kit_hair:hair_tab, "player_kit_hair_tabbutton(event_op, false)");

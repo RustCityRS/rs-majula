@@ -123,7 +123,7 @@ if (getwindowmode >= ^windowmode_resizable) {
     } else {
         if_sethide(toplevel_fullscreen:stones_on, false);
         if_sethide(toplevel_fullscreen:icons, false);
-        if (%varplayerbit_6448 = 0) {
+        if (%cutscene_hidetoplevelfeatures = 0) {
             if_sethide(toplevel_fullscreen:stone_highlight, false);
         }
         if_sethide(toplevel_fullscreen:side_hide, false);

@@ -3,7 +3,7 @@
 // transcript lacks the variant), and the sack lines' box.
 [opnpc1,rag2_odd_old_man_multi]
 // Rag and Bone Man's talk while that quest is not complete; Fur 'n' Seek's talk after.
-if (%varplayerbit_6178 ! 4) {
+if (%rag_quest_var ! 4) {
     @rag_odd_old_man_talk;
 }
 @fur_n_seek_talk;
@@ -11,17 +11,17 @@ if (%varplayerbit_6178 ! 4) {
 @fur_n_seek_talk;
 
 [label,fur_n_seek_talk]
-if (%varplayerbit_6307 = ^furnseek_complete) {
+if (%rag2_quest_var = ^furnseek_complete) {
     // No source found: his words once the quest is over.
     ~chatnpc("<p,neutral>Thank you again for your help with the furs!");
     return;
 }
-if (%varplayerbit_6178 ! 4 | stat_base(slayer) < ^furnseek_slayer) {
+if (%rag_quest_var ! 4 | stat_base(slayer) < ^furnseek_slayer) {
     // No source found: the 2011 wiki says only that Rag and Bone Man and 25 Slayer are needed.
     ~chatnpc("<p,neutral>I'm very busy with my sorting just now. Come back another time.");
     return;
 }
-if (%varplayerbit_6307 = ^furnseek_started) {
+if (%rag2_quest_var = ^furnseek_started) {
     @furnseek_progress;
 }
 @furnseek_start;
@@ -214,10 +214,10 @@ session_log(^log_adventure, "Quest complete: Fur 'n' Seek");
 [label,questlist_furnseek]
 def_string $text;
 def_string $head = "@dbl@I can start this quest by speaking to the @red@Odd Old Man@dbl@. I need @red@25 Slayer@dbl@ and to have finished @red@Rag and Bone Man@dbl@.";
-if (%varplayerbit_6307 = ^furnseek_not_started) {
+if (%rag2_quest_var = ^furnseek_not_started) {
     // No source found: the journal's wording (2011 wiki gives only the requirements).
     $text = $head;
-} else if (%varplayerbit_6307 = ^furnseek_started) {
+} else if (%rag2_quest_var = ^furnseek_started) {
     $text = "@dbl@The @red@Odd Old Man @dbl@wants stuffed animals for the museum. I must scrub the skins of a @red@unicorn@dbl@, @red@black unicorn@dbl@, @red@hobgoblin@dbl@, @red@fox@dbl@, @red@fenris wolf@dbl@, @red@grizzly bear@dbl@, @red@cockatrice@dbl@, @red@cave crawler@dbl@ and @red@rock crab @dbl@with salt, dry them on the rack, and bring them to him.";
 } else {
     $text = "@red@QUEST COMPLETE!";

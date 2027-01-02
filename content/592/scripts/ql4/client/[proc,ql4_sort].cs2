@@ -59,9 +59,9 @@ if ($int2 = 1) {
 }
 def_int $int22 = 5;
 def_int $int23 = 0;
-def_int $int24 = calc(%varplayerbit_697 - 1000 * ($int0 - 1));
+def_int $int24 = calc(%ql4_maparrow_itemid - 1000 * ($int0 - 1));
 if (struct_param($struct4, param_693) > 0) {
-    $int24 = calc(%varplayerbit_697 - 1000 * (struct_param($struct4, param_693) - 1));
+    $int24 = calc(%ql4_maparrow_itemid - 1000 * (struct_param($struct4, param_693) - 1));
 }
 while ($int2 = 0 & $int21 < $int16 | $int2 = 1 & $int21 >= 0) {
     $int19 = enum(int, int, $enum15, $int21);

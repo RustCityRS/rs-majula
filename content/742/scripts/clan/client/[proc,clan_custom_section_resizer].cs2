@@ -5,22 +5,22 @@ def_int $int1 = 0;
 def_int $int2 = 0;
 def_int $int3 = 0;
 def_int $int4 = 1;
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        $int1 = %varplayerbit_9567;
-        $int2 = %varplayerbit_9568;
-        $int3 = %varplayerbit_9569;
-        $int4 = %varplayerbit_9563;
+        $int1 = %clan_custom_slot_1_options1_varp;
+        $int2 = %clan_custom_slot_1_options2_varp;
+        $int3 = %clan_custom_slot_1_options3_varp;
+        $int4 = %clan_custom_slot_1_tier_varp;
     case 2 :
-        $int1 = %varplayerbit_9576;
-        $int2 = %varplayerbit_9577;
-        $int3 = %varplayerbit_9578;
-        $int4 = %varplayerbit_9572;
+        $int1 = %clan_custom_slot_2_options1_varp;
+        $int2 = %clan_custom_slot_2_options2_varp;
+        $int3 = %clan_custom_slot_2_options3_varp;
+        $int4 = %clan_custom_slot_2_tier_varp;
     case 3 :
-        $int1 = %varplayerbit_9585;
-        $int2 = %varplayerbit_9586;
-        $int3 = %varplayerbit_9587;
-        $int4 = %varplayerbit_9581;
+        $int1 = %clan_custom_slot_3_options1_varp;
+        $int2 = %clan_custom_slot_3_options2_varp;
+        $int3 = %clan_custom_slot_3_options3_varp;
+        $int4 = %clan_custom_slot_3_tier_varp;
 }
 $component0 = ~clan_custom_details_get_sectionlayer($int4, 1);
 if ($component0 ! null) {

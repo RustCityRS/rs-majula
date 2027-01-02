@@ -1,8 +1,8 @@
 // 5346
 [clientscript,rden2_overlay_update]
-if_settext(interface_1180:com_84, tostring(%varplayerbit_10301));
+if_settext(interface_1180:com_84, tostring(%rden2_score));
 if_settext(interface_1180:com_70, tostring(%rden2_catalyst_held));
-if_settext(interface_1180:com_56, "<tostring(%varplayerbit_10313)>%");
+if_settext(interface_1180:com_56, "<tostring(%rden2_bonus_value)>%");
 if (%rden2_apparatus_held ! 1) {
     if_settext(interface_1180:com_77, "<tostring(%rden2_apparatus_held)> sets");
 } else {
@@ -43,8 +43,8 @@ switch_int (%rden2_reagents) {
         if_settext(interface_1180:com_63, "A & B");
         if_setcolour(interface_1180:com_63, 0x28c851);
 }
-if_settext(interface_1180:com_49, "<tostring(%varplayerbit_10304)> mins");
-if (%varplayerbit_10304 < 4) {
+if_settext(interface_1180:com_49, "<tostring(%rden2_minutes_left)> mins");
+if (%rden2_minutes_left < 4) {
     if_setcolour(interface_1180:com_49, 0xc4312d);
 } else {
     if_setcolour(interface_1180:com_49, 0x28c851);

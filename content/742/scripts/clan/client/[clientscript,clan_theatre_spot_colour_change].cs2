@@ -1,7 +1,7 @@
 // 5304
 [clientscript,clan_theatre_spot_colour_change](component $component0)
 if ($component0 = interface_824:com_50) {
-    switch_int (%varplayerbit_9892) {
+    switch_int (%clan_keep_theatre_spot1_col) {
         case 0 :
             if_setcolour($component0, ^white);
         case 1 :
@@ -16,7 +16,7 @@ if ($component0 = interface_824:com_50) {
             if_setcolour($component0, ^white);
     }
 } else if ($component0 = interface_824:com_120) {
-    switch_int (%varplayerbit_9893) {
+    switch_int (%clan_keep_theatre_spot2_col) {
         case 0 :
             if_setcolour($component0, ^white);
         case 1 :
@@ -31,7 +31,7 @@ if ($component0 = interface_824:com_50) {
             if_setcolour($component0, ^white);
     }
 } else if ($component0 = interface_824:com_173) {
-    switch_int (%varplayerbit_9894) {
+    switch_int (%clan_keep_theatre_spot3_col) {
         case 0 :
             if_setcolour($component0, ^white);
         case 1 :
@@ -46,7 +46,7 @@ if ($component0 = interface_824:com_50) {
             if_setcolour($component0, ^white);
     }
 } else if ($component0 = interface_824:com_210) {
-    switch_int (%varplayerbit_9895) {
+    switch_int (%clan_keep_theatre_spot4_col) {
         case 0 :
             if_setcolour($component0, ^white);
         case 1 :

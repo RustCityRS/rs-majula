@@ -6,7 +6,7 @@ if_sethide(interface_1258:com_307, true);
 if_sethide(interface_1258:com_433, true);
 if_sethide(interface_1258:com_367, true);
 if_sethide(interface_1258:com_295, true);
-if (~clan_custom_slot_disabled(%varplayerbit_9558) = true) {
+if (~clan_custom_slot_disabled(%clan_custom_stronghold_current_slot_varp) = true) {
     if_sethide(interface_1258:com_433, false);
     if_sethide(interface_1258:com_367, false);
     if_sethide(interface_1258:com_295, false);

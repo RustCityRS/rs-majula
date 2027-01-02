@@ -1,16 +1,16 @@
 // 4828
 [proc,clan_custom_slot_disabled](int $int0)(boolean)
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        if (%varplayerbit_9559 = 1) {
+        if (%clan_custom_stronghold_slot1_disabled = 1) {
             return(true);
         }
     case 2 :
-        if (%varplayerbit_9560 = 1) {
+        if (%clan_custom_stronghold_slot2_disabled = 1) {
             return(true);
         }
     case 3 :
-        if (%varplayerbit_9561 = 1) {
+        if (%clan_custom_stronghold_slot3_disabled = 1) {
             return(true);
         }
 }

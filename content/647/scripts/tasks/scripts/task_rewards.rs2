@@ -189,8 +189,8 @@ if ($to = 1) {
 %varplayerbit_8602 = %varplayerbit_8601;
 mes("You receive <tostring($coins)> coins.");
 // Must Be Funny in a Rich Man's World (384).
-if (%varplayerbit_8544 = 0) {
-    %varplayerbit_8544 = 1;
+if (%task_f4h_100_gold = 0) {
+    %task_f4h_100_gold = 1;
     ~task_complete(384);
 }
 ~chatnpc("<p,happy>There you go.");

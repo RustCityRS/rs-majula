@@ -4,10 +4,10 @@
 // boxes: how 2011 showed them is not sourced.
 // Reached from [opnpc1,rag2_odd_old_man_multi] (quest_furnseek/scripts/furnseek_talk.rs2) until Rag and Bone Man is complete.
 [label,rag_odd_old_man_talk]
-if (%varplayerbit_6178 = ^rag_not_started) {
+if (%rag_quest_var = ^rag_not_started) {
     @rag_start;
 }
-if (%varplayerbit_6178 = ^rag_started) {
+if (%rag_quest_var = ^rag_started) {
     @rag_started;
 }
 ~chatnpc("<p,quiz>Can I help you with something?");
@@ -61,7 +61,7 @@ if (%varplayerbit_6178 = ^rag_started) {
 ~chatnpc("<p,neutral>It gets them bright and sparkling white... It's an archeologist thing. Just put the bone in a pot of vinegar, throw some logs on the fire, put the pot on the boiler, then light the logs. It takes a short while for the vinegar to evaporate, but the bone will be nice and clean in the end.");
 ~chatplayer("<p,neutral>Alright, I'll be back later.");
 ~chatnpc("<p,happy>Bye!");
-%varplayerbit_6178 = ^rag_started;
+%rag_quest_var = ^rag_started;
 
 // "The List": a hint for each bone not yet given (transcript "The List").
 [label,rag_started]

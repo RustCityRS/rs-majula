@@ -4,7 +4,7 @@ if (%tutorial < 1000) {
     mes("You can't do this while in the tutorial.");
     return;
 }
-if (%varplayerbit_9030 = 1) {
+if (%task_priority_mode = 1) {
     mes("You cannot change your chat filters while you are in the tutorial as you might miss important messages that will help with your progress.");
     return;
 }

@@ -6,7 +6,7 @@
 %fremsaga_varc_4 = 0;
 %fremsaga_varc_completed = 0;
 %fremsaga_varc_best = 0;
-~fremsaga_reward_setup_head(%varplayerbit_9306);
+~fremsaga_reward_setup_head(%fremsaga_current_saga);
 ~fremsaga_reward_set_speech;
-~fremsaga_reward_setup_objectives(%varplayerbit_9306);
+~fremsaga_reward_setup_objectives(%fremsaga_current_saga);
 if_setontimer(interface_102:com_62, "fremsaga_reward_progress_bar_update");

@@ -23,7 +23,7 @@
 [label,worldmap_open]
 // Inside Daemonheim the globe reads "Daemonheim Map" (varbit 6090,
 // clientscript 334) and opens Daemonheim's own map, which is not ported.
-if (%varplayerbit_6090 = 1) {
+if (%worldmap_modifier = 1) {
     return;
 }
 // "For obvious reasons, you will not be able to load the world map while you

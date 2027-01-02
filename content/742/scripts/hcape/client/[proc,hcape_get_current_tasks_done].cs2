@@ -2,7 +2,7 @@
 [proc,hcape_get_current_tasks_done]()(int)
 def_int $int0 = -1;
 def_int $int1 = -1;
-switch_int (%varplayerbit_9646) {
+switch_int (%hcape_p_city) {
     case 1 :
         $int0, $int1 = ~task_done_in_lumbridge;
     case 2 :

@@ -86,7 +86,7 @@ switch_int ($int0) {
     case 175 :
         if ($int1 = 1) {
             $string0 = "You must complete the Bar Crawl miniquest.";
-            if (%scorpcatcher >= 6 | %varplayerbit_3378 = 1) {
+            if (%scorpcatcher >= 6 | %barcrawl_completed = 1) {
                 $int2 = 1;
             }
         }
@@ -192,14 +192,14 @@ switch_int ($int0) {
     case 3007 :
         if ($int1 = 1) {
             $string0 = "You may attempt the Agility, Magic and Ranged performances after a week has passed since your last show.";
-            if (%varplayerbit_5251 = 0 | %varplayerbit_5252 = 0 | %varplayerbit_5253 = 0) {
+            if (%crcs_agility_complete = 0 | %crcs_magic_complete = 0 | %crcs_ranged_complete = 0) {
                 $int2 = 1;
             }
         }
     case 3035 :
         if ($int1 = 1) {
             $string0 = "You may not help catch more than two Plutonial chinchompas per day.";
-            if (%varplayerbit_11931 = 0) {
+            if (%bigchinchompa_enteredsecondgametoday = 0) {
                 $int2 = 1;
             }
         }
@@ -255,7 +255,7 @@ switch_int ($int0) {
     case 466 :
         if ($int1 = 3) {
             $string0 = "You must complete the bar crawl miniquest.";
-            if (%scorpcatcher >= 6 | %varplayerbit_3378 = 1) {
+            if (%scorpcatcher >= 6 | %barcrawl_completed = 1) {
                 $int2 = 1;
             }
         }
@@ -367,7 +367,7 @@ switch_int ($int0) {
     case 928, 933 :
         if ($int1 = 2) {
             $string0 = "You need to find and free Skaldrun from the frozen floors in Daemonheim.";
-            if (%varplayerbit_9299 >= 3) {
+            if (%fremsaga_skaldrun >= 3) {
                 $int2 = 1;
             }
         }
@@ -437,7 +437,7 @@ switch_int ($int0) {
     case 982 :
         if ($int1 = 3) {
             $string0 = "You need to have started the quest Branches of Darkmeyer.";
-            if (%varplayerbit_9757 >= 110) {
+            if (%myq5_main >= 110) {
                 $int2 = 1;
             }
         }

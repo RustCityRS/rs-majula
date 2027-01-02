@@ -119,8 +119,8 @@ anim(human_stamp, 0);
 p_delay(0);
 // Temp note: dur updated, does it need ? @indio (289)
 loc_change($broken_balloon, 6);
-if (%drunkmonkquest = ^drunkmonk_complete & %varplayerbit_6612 = 0) {
-    %varplayerbit_6612 = 1;
+if (%drunkmonkquest = ^drunkmonk_complete & %atar_balloon = 0) {
+    %atar_balloon = 1;
     ~task_complete(14);
 }
 

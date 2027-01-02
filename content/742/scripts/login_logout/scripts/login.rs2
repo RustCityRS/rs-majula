@@ -42,6 +42,8 @@ queue(macro_event_login, 0, 0);
 ~set_antifire_login;
 // run mode is saved (option_run is scope=perm from 530), and the engine starts every login walking
 p_run(%option_run);
+// The task pin is temporary. enum_3483 maps 4095 to No Pinned Task and 0 to The Essence of Magic.
+~task_set_pin(4095);
 // Varp 281 is Unstable Foundations' (quest config 131): 0 is an account still to design its
 // character, 5 to 999 one mid-tutorial, 1000 one done.
 if (%tutorial = 0) {
@@ -204,9 +206,10 @@ if (getwindowmode = 1) {
     if_opensub(logout, toplevel_fullscreen:side99)
 }
 
-// The Task System's tab: the set for where the player stands, and its six slots.
+// Refresh the area totals and redraw the pin when reopening the side panel.
 ~task_area_here;
 ~task_refresh;
+runclientscript("task_active_refresh()");
 ~task_on_the_run_arm;
 
 // Every tab's events follow its if_opensub. Opening a sub where one is already

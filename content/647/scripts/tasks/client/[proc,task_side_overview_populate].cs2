@@ -189,7 +189,7 @@ if (~task_get_progress($int0) = 2) {
     if (%tutorial = 1000 | %varplayerbit_9029 = 1) {
         if_sethide(task_side:complete_layer, false);
     }
-    if ($int0 = 419 & %varplayerbit_9030 = 1) {
+    if ($int0 = 419 & %task_priority_mode = 1) {
         $string5 = "Task complete! Click here to return to the task list.";
         if (getwindowmode >= ^windowmode_resizable) {
             if (if_getwidth(toplevel_fullscreen:main_game_container) < 997) {
@@ -222,7 +222,7 @@ if (~task_get_progress($int0) = 2) {
     } else {
         $string5 = ^string_empty;
     }
-    if (%varplayerbit_9030 = 0) {
+    if (%task_priority_mode = 0) {
         $string5 = ^string_empty;
     }
     if (getwindowmode >= ^windowmode_resizable) {

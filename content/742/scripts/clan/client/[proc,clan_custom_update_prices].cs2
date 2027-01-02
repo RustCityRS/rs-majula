@@ -1,13 +1,13 @@
 // 4840
 [proc,clan_custom_update_prices]
 def_int $int0 = 0;
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        $int0 = %varplayerbit_9563;
+        $int0 = %clan_custom_slot_1_tier_varp;
     case 2 :
-        $int0 = %varplayerbit_9572;
+        $int0 = %clan_custom_slot_2_tier_varp;
     case 3 :
-        $int0 = %varplayerbit_9581;
+        $int0 = %clan_custom_slot_3_tier_varp;
 }
 if ($int0 = 0) {
     return;
@@ -21,7 +21,7 @@ def_int $int6 = 0;
 def_component $component7 = null;
 def_component $component8 = null;
 def_component $component9 = null;
-$int1, $int2, $int3, $int4, $int5, $int6 = ~clan_custom_get_hotspot_cost(%varplayerbit_9558);
+$int1, $int2, $int3, $int4, $int5, $int6 = ~clan_custom_get_hotspot_cost(%clan_custom_stronghold_current_slot_varp);
 def_graphic $graphic10 = enum(int, graphic, enum_4286, $int1);
 def_graphic $graphic11 = enum(int, graphic, enum_4286, $int3);
 def_graphic $graphic12 = enum(int, graphic, enum_4286, $int5);

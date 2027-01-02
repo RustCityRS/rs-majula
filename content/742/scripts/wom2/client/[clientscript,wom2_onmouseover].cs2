@@ -3,8 +3,8 @@
 def_inv $inv2 = null;
 def_obj $obj3 = null;
 def_string $string0 = null;
-if (%varplayerbit_9903 ! 0) {
-    $inv2 = enum(int, inv, enum_3879, %varplayerbit_9903);
+if (%wom2_varbit_invtype ! 0) {
+    $inv2 = enum(int, inv, enum_3879, %wom2_varbit_invtype);
     if ($int1 < inv_size($inv2)) {
         $obj3 = inv_getobj($inv2, $int1);
         if ($obj3 ! null) {

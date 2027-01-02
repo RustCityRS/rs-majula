@@ -4,9 +4,9 @@
 // Odd Old Man asked for (transcript).
 [label,questlist_rag]
 def_string $text;
-if (%varplayerbit_6178 = ^rag_not_started) {
+if (%rag_quest_var = ^rag_not_started) {
     $text = "@dbl@I can start this quest by speaking to the @dre@Odd Old Man@dbl@ in a quarry just north of the path to @dre@Paterdomus@dbl@, east of @dre@Varrock@dbl@.||@dbl@To complete this quest I need to be able to defeat a level 27 monster.";
-} else if (%varplayerbit_6178 = ^rag_started) {
+} else if (%rag_quest_var = ^rag_started) {
     $text = "@str@I have spoken to the Odd Old Man.||@dbl@He wants a bone from a goblin, a bear, a big frog, a ram, a unicorn, a monkey, a giant rat and a giant bat.";
 } else {
     $text = "@str@I have spoken to the Odd Old Man.||@red@QUEST COMPLETE!";

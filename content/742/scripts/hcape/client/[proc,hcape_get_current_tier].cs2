@@ -1,11 +1,11 @@
 // 5193
 [proc,hcape_get_current_tier]()(int)
-switch_int (%varplayerbit_9646) {
+switch_int (%hcape_p_city) {
     case 1 :
-        return(%varplayerbit_9647);
+        return(%hcape_p_tier_lum);
     case 2 :
-        return(%varplayerbit_9648);
+        return(%hcape_p_tier_var);
     case 3 :
-        return(%varplayerbit_9649);
+        return(%hcape_p_tier_fal);
 }
 return(-1);

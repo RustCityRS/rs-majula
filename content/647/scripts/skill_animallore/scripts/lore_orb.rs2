@@ -113,7 +113,7 @@ if (npc_finduid(%follower_uid) = true) {
 // No source found: the choice shown as 880 opens; the one in use is shown.
 [if_button10,topstat_lore:select_leftclick_layer]
 if (p_finduid(uid) = true) {
-    %varplayerbit_6455 = %varplayerbit_6454;
+    %varplayerbit_6455 = %lore_selected_op1;
     if (getwindowmode = ^windowmode_small) {
         if_opensub(lore_topstat_confirmop, toplevel:sidemodal);
     } else {
@@ -147,7 +147,7 @@ if (p_finduid(uid) = true) {
 
 [if_button1,lore_topstat_confirmop:confirm_layer]
 if (p_finduid(uid) = true) {
-    %varplayerbit_6454 = %varplayerbit_6455;
+    %lore_selected_op1 = %varplayerbit_6455;
     if (getwindowmode = ^windowmode_small) {
         if_closesub(toplevel:sidemodal);
     } else {

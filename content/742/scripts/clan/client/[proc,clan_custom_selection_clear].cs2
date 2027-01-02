@@ -3,19 +3,19 @@
 def_component $component0 = null;
 def_component $component1 = null;
 def_component $component2 = null;
-switch_int (%varplayerbit_9558) {
+switch_int (%clan_custom_stronghold_current_slot_varp) {
     case 1 :
-        $component0 = ~clan_custom_details_get_selectlayer(%varplayerbit_9563, 1);
-        $component1 = ~clan_custom_details_get_selectlayer(%varplayerbit_9563, 2);
-        $component2 = ~clan_custom_details_get_selectlayer(%varplayerbit_9563, 3);
+        $component0 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_1_tier_varp, 1);
+        $component1 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_1_tier_varp, 2);
+        $component2 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_1_tier_varp, 3);
     case 2 :
-        $component0 = ~clan_custom_details_get_selectlayer(%varplayerbit_9572, 1);
-        $component1 = ~clan_custom_details_get_selectlayer(%varplayerbit_9572, 2);
-        $component2 = ~clan_custom_details_get_selectlayer(%varplayerbit_9572, 3);
+        $component0 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_2_tier_varp, 1);
+        $component1 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_2_tier_varp, 2);
+        $component2 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_2_tier_varp, 3);
     case 3 :
-        $component0 = ~clan_custom_details_get_selectlayer(%varplayerbit_9581, 1);
-        $component1 = ~clan_custom_details_get_selectlayer(%varplayerbit_9581, 2);
-        $component2 = ~clan_custom_details_get_selectlayer(%varplayerbit_9581, 3);
+        $component0 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_3_tier_varp, 1);
+        $component1 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_3_tier_varp, 2);
+        $component2 = ~clan_custom_details_get_selectlayer(%clan_custom_slot_3_tier_varp, 3);
 }
 def_int $int3 = calc(if_getnextsubid($component0) - 1);
 while ($int3 >= 0) {

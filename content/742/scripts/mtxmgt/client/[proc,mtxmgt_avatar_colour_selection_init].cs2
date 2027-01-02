@@ -20,7 +20,7 @@ if ($enum0 ! null & $enum1 ! null) {
         cc_setfill(true);
         cc_setcolour(enum(int, int, $enum1, $int3));
         cc_setop(1, "Select-primary-colour");
-        if (%varplayerbit_12196 = 1) {
+        if (%mtxmgt_enable_secondary_colour = 1) {
             cc_setop(2, "Select-secondary-colour");
         }
         $int5 = calc($int5 + 1);

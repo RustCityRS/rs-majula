@@ -6,30 +6,30 @@ def_string $string1 = ^string_empty;
 def_graphic $graphic3 = null;
 def_string $string2 = ^string_empty;
 def_int $int4 = 0;
-if (%varplayerbit_9987 = 0) {
+if (%dom_allow_spectators = 0) {
     if_sethide(interface_1173:com_103, true);
     if_sethide(interface_1173:com_104, false);
 } else {
     if_sethide(interface_1173:com_103, false);
     if_sethide(interface_1173:com_104, true);
 }
-if (%varplayerbit_10849 = 0) {
+if (%dom_skip_taunt = 0) {
     if_sethide(interface_1173:com_169, true);
     if_sethide(interface_1173:com_170, false);
 } else {
     if_sethide(interface_1173:com_169, false);
     if_sethide(interface_1173:com_170, true);
 }
-if (%varplayerbit_10850 = 0) {
+if (%dom_skip_victory = 0) {
     if_sethide(interface_1173:com_172, true);
     if_sethide(interface_1173:com_173, false);
 } else {
     if_sethide(interface_1173:com_172, false);
     if_sethide(interface_1173:com_173, true);
 }
-if_settext(interface_1173:com_29, tostring(%varplayerbit_9990));
-if (%varplayerbit_9990 > 0) {
-    if_settext(interface_1173:com_33, tostring(%varplayerbit_9990));
+if_settext(interface_1173:com_29, tostring(%dom_reward_points));
+if (%dom_reward_points > 0) {
+    if_settext(interface_1173:com_33, tostring(%dom_reward_points));
 } else {
     if_settext(interface_1173:com_33, "0");
 }

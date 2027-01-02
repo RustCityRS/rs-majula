@@ -4,7 +4,7 @@ if_setobject(fishcomp_rewards_shop:fish_1_icon, %fishcomp_rewards_shop_species_1
 if_setopbase(fishcomp_rewards_shop:fish_1_icon, oc_name(%fishcomp_rewards_shop_species_1));
 if_setobject(fishcomp_rewards_shop:fish_2_icon, %fishcomp_rewards_shop_species_2, %fishcomp_rewards_shop_quantity_2);
 if_setopbase(fishcomp_rewards_shop:fish_2_icon, oc_name(%fishcomp_rewards_shop_species_2));
-if_settext(fishcomp_rewards_shop:tokens_txt, tostring(%varplayerbit_7295));
+if_settext(fishcomp_rewards_shop:tokens_txt, tostring(%fishcomp_fish_tokens));
 switch_obj (%fishcomp_rewards_shop_species_1) {
     case cert_raw_shark :
         if_settext(fishcomp_rewards_shop:species_name_1_txt, "Shark");
@@ -53,7 +53,7 @@ switch_obj (%fishcomp_rewards_shop_species_2) {
     case default :
         if_settext(fishcomp_rewards_shop:species_name_2_txt, ^string_empty);
 }
-switch_int (%varplayerbit_7306) {
+switch_int (%fishcomp_reward_tackle_box_level) {
     case 0 :
         if_settext(fishcomp_rewards_shop:tackle_box_cost_txt, "Cost: <tostring(110)> tokens");
         if_settext(fishcomp_rewards_shop:tackle_box_req_txt, "(Requires <tostring(20)> medals)");

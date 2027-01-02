@@ -1,5 +1,5 @@
-//! 2011's Task System, phase 1 (`tasks/scripts`): at login the tab shows the Lumbridge/Draynor set
-//! with its first open tasks in the slots (varpbits 8575, 8587..), and finishing a quest that is a
+//! Task System (`tasks/scripts`): at login the tab shows the Lumbridge/Draynor set
+//! with six slots on 647 and one pin on 742. Finishing a quest that is a
 //! task completes it with 2011's messages ("You have completed the Task 'Cook's Assistant'!"; the
 //! 2011-05-23 recording A-JAsglDtjE's chat, where a player with 16 done also gets "You have now
 //! completed 17 Tasks in total."). A first Task prints no total: 4KO2h2xPtdM (2011-04-30) @610 has
@@ -27,7 +27,11 @@ const COOKS_ASSISTANT_TASK: i32 = 348;
 #[cfg(before_742)]
 const LUMBRIDGE_TASKS: i32 = 133;
 #[cfg(since_742)]
-const LUMBRIDGE_TASKS: i32 = 135;
+const LUMBRIDGE_TASKS: i32 = 134; // 427 links to the list terminator 1140.
+#[cfg(since_742)]
+const NO_PIN: i32 = 4095;
+#[cfg(since_742)]
+const COSMETIC_UNLOCKS: u16 = 2742;
 
 fn varp(engine: &Engine, client: &HarnessClient, id: u16) -> i32 {
     engine
@@ -43,12 +47,12 @@ fn bits(v: i32, start: u32, end: u32) -> i32 {
 }
 
 /// task_area (varpbit 8575: varp 1960 bits 0-6).
-#[cfg(before_742)]
 fn area(engine: &Engine, client: &HarnessClient) -> i32 {
     bits(varp(engine, client, 1960), 0, 6)
 }
 
 /// task_slot_1..6 (varpbits 8587-8592: varps 1963, 1964 and 1965, bits 0-11 and 12-24 of each).
+#[cfg(before_742)]
 fn slots(engine: &Engine, client: &HarnessClient) -> Vec<i32> {
     [1963, 1964, 1965]
         .into_iter()
@@ -84,9 +88,6 @@ fn login(engine: &mut Engine, name: &str) -> HarnessClient {
     client
 }
 
-// 742's task slots are not 647's varpbits 8587-8592 (on 742 those are 1-bit flags in
-// varp 2742), so its tab is not ported.
-#[cfg(before_742)]
 #[test]
 fn the_tab_shows_lumbridges_set_at_login() {
     let _turn = runner::take_turn(&TURN);
@@ -94,15 +95,23 @@ fn the_tab_shows_lumbridges_set_at_login() {
         let client = login(engine, "tasks_login");
         assert_eq!(area(engine, &client), 1, "Lumbridge/Draynor");
         assert_eq!(progress(engine, &client), (LUMBRIDGE_TASKS, 0));
-        let slots = slots(engine, &client);
-        assert_eq!(slots[0], LUMBRIDGE_FIRST, "the set's first open task");
-        let mut open = slots.clone();
-        open.sort();
-        open.dedup();
-        assert!(
-            open.len() == 6 && !open.contains(&4091),
-            "six different open tasks: {slots:?}"
-        );
+        #[cfg(before_742)]
+        {
+            let slots = slots(engine, &client);
+            assert_eq!(slots[0], LUMBRIDGE_FIRST, "the set's first open task");
+            let mut open = slots.clone();
+            open.sort();
+            open.dedup();
+            assert!(
+                open.len() == 6 && !open.contains(&4091),
+                "six different open tasks: {slots:?}"
+            );
+        }
+        #[cfg(since_742)]
+        {
+            assert_eq!(bits(varp(engine, &client, 1960), 7, 18), NO_PIN);
+            assert_eq!(varp(engine, &client, COSMETIC_UNLOCKS), 0);
+        }
     });
 }
 
@@ -121,6 +130,16 @@ fn finishing_cooks_assistant_completes_its_task() {
         {
             let player = engine.harness_player_mut(client.pid).unwrap();
             player.vars.set(cookquest.g2(), VarValue::Int(1));
+            #[cfg(since_742)]
+            {
+                // Pin Cook's Assistant and give the player a mix of locked and unlocked cosmetics.
+                player
+                    .vars
+                    .set(1960, VarValue::Int(1 | (COOKS_ASSISTANT_TASK << 7)));
+                player
+                    .vars
+                    .set(COSMETIC_UNLOCKS, VarValue::Int(0b101010 << 20));
+            }
             let pack = player.invs.get_mut(&inv).unwrap();
             for (slot, o) in items.iter().enumerate() {
                 pack.set(slot as u16, *o, 1);
@@ -180,11 +199,14 @@ fn finishing_cooks_assistant_completes_its_task() {
             (LUMBRIDGE_TASKS, 1),
             "one of the set done"
         );
-        let slots = slots(engine, &client);
-        assert!(
-            !slots.contains(&COOKS_ASSISTANT_TASK),
-            "the done task leaves the tab: {slots:?}"
-        );
+        #[cfg(before_742)]
+        assert!(!slots(engine, &client).contains(&COOKS_ASSISTANT_TASK));
+        #[cfg(since_742)]
+        {
+            assert_eq!(bits(varp(engine, &client, 1960), 7, 18), NO_PIN);
+            assert_eq!(bits(varp(engine, &client, 1962), 11, 22), NO_PIN);
+            assert_eq!(varp(engine, &client, COSMETIC_UNLOCKS), 0b101010 << 20);
+        }
     });
 }
 

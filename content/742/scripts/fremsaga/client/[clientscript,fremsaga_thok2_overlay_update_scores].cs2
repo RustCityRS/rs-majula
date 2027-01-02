@@ -1,27 +1,27 @@
 // 6122
 [clientscript,fremsaga_thok2_overlay_update_scores]
 if (compare(^string_empty, if_gettext(interface_621:com_3)) = 0) {
-    if_settext(interface_621:com_3, tostring(%varplayerbit_11074));
-} else if (compare(tostring(%varplayerbit_11074), if_gettext(interface_621:com_3)) ! 0) {
+    if_settext(interface_621:com_3, tostring(%fremsaga_thok2_killcount_thok));
+} else if (compare(tostring(%fremsaga_thok2_killcount_thok), if_gettext(interface_621:com_3)) ! 0) {
     if_settext(interface_621:com_2, if_gettext(interface_621:com_3));
     if_setposition(interface_621:com_2, 58, -4, ^setpos_abs_left, ^setpos_abs_top);
     if_setontimer(interface_621:com_2, "fremsaga_thok2_animate_y_to(event_com, 14, 5)");
     if_setposition(interface_621:com_3, 58, -22, ^setpos_abs_left, ^setpos_abs_top);
     if_setontimer(interface_621:com_3, "fremsaga_thok2_animate_y_to(event_com, -4, 5)");
-    if_settext(interface_621:com_3, tostring(%varplayerbit_11074));
+    if_settext(interface_621:com_3, tostring(%fremsaga_thok2_killcount_thok));
 }
 if (compare(^string_empty, if_gettext(interface_621:com_5)) = 0) {
-    if_settext(interface_621:com_5, tostring(%varplayerbit_11075));
+    if_settext(interface_621:com_5, tostring(%fremsaga_thok2_killcount_marmaros));
 }
-if (compare(tostring(%varplayerbit_11075), if_gettext(interface_621:com_5)) ! 0) {
+if (compare(tostring(%fremsaga_thok2_killcount_marmaros), if_gettext(interface_621:com_5)) ! 0) {
     if_settext(interface_621:com_4, if_gettext(interface_621:com_5));
     if_setposition(interface_621:com_4, 394, -4, ^setpos_abs_left, ^setpos_abs_top);
     if_setontimer(interface_621:com_4, "fremsaga_thok2_animate_y_to(event_com, 14, 5)");
     if_setposition(interface_621:com_5, 394, -22, ^setpos_abs_left, ^setpos_abs_top);
     if_setontimer(interface_621:com_5, "fremsaga_thok2_animate_y_to(event_com, -4, 5)");
-    if_settext(interface_621:com_5, tostring(%varplayerbit_11075));
+    if_settext(interface_621:com_5, tostring(%fremsaga_thok2_killcount_marmaros));
 }
-def_int $int0 = calc(%varplayerbit_11074 - %varplayerbit_11075);
+def_int $int0 = calc(%fremsaga_thok2_killcount_thok - %fremsaga_thok2_killcount_marmaros);
 $int0 = max(min($int0, 20), calc(0 - 20));
 def_int $int1 = 16;
 def_int $int2 = 10;

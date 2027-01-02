@@ -62,11 +62,11 @@ def_int $int24 = 5;
 def_int $int25 = 0;
 def_int $int26 = -1;
 if ($int0 = 1) {
-    $int26 = %varplayerbit_6913;
+    $int26 = %quest_objective;
 } else if (struct_param($struct5, param_693) > 0) {
-    $int26 = calc(%varplayerbit_697 - 1000 * (struct_param($struct5, param_693) - 1));
+    $int26 = calc(%ql4_maparrow_itemid - 1000 * (struct_param($struct5, param_693) - 1));
 } else {
-    $int26 = calc(%varplayerbit_697 - 1000 * ($int0 - 1));
+    $int26 = calc(%ql4_maparrow_itemid - 1000 * ($int0 - 1));
 }
 def_struct $struct27 = null;
 while ($int2 = 0 & $int23 < $int18 | $int2 = 1 & $int23 >= 0) {

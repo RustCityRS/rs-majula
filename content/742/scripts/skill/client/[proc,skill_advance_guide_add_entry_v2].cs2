@@ -14,10 +14,10 @@ cc_settextfont(q8_full);
 cc_settextshadow(false);
 cc_create(skill_guide_v2:info, ^iftype_graphic, calc($int3 * 3 + 1));
 cc_setsize(36, 32, ^setsize_abs, ^setsize_abs);
-if (~clientscript_1566(%varplayerbit_3288, %varplayerbit_3289) = 1) {
-    if (%varplayerbit_3288 = 7) {
+if (~clientscript_1566(%skill_guide_skill_v2, %skill_guide_subsection_v2) = 1) {
+    if (%skill_guide_skill_v2 = 7) {
         cc_setsize(30, 30, ^setsize_abs, ^setsize_abs);
-    } else if (%varplayerbit_3288 = 4) {
+    } else if (%skill_guide_skill_v2 = 4) {
         cc_setsize(24, 24, ^setsize_abs, ^setsize_abs);
         cc_setposition(0, $int4, ^setpos_abs_centre, ^setpos_abs_top);
     }
@@ -41,9 +41,9 @@ if (~clientscript_1566(%varplayerbit_3288, %varplayerbit_3289) = 1) {
         cc_setoutline(1);
         cc_setgraphicshadow(0x604e32);
         cc_setobject($obj1, -1);
-        if (%varplayerbit_3288 = 22 & %varplayerbit_3289 ! 13 & %varplayerbit_3289 ! 14 & %varplayerbit_3289 ! 15) {
+        if (%skill_guide_skill_v2 = 22 & %skill_guide_subsection_v2 ! 13 & %skill_guide_subsection_v2 ! 14 & %skill_guide_subsection_v2 ! 15) {
             cc_setop(1, "Check materials");
-            cc_setonop("construction_materials(event_op, $obj1, %varplayerbit_3289, $int3)");
+            cc_setonop("construction_materials(event_op, $obj1, %skill_guide_subsection_v2, $int3)");
             cc_setonmouseover("skill_advance_guide_mouseover(event_com, event_comsubid)");
             cc_setonmouseleave("skill_advance_guide_mouseleave(event_com, event_comsubid)");
         }

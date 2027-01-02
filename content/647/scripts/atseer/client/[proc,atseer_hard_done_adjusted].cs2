@@ -1,17 +1,17 @@
 // 1992
 [proc,atseer_hard_done_adjusted]()(int)
 def_int $int0 = 0;
-$int0 = calc(%varplayerbit_5811 + %varplayerbit_5806 + %varplayerbit_5810 + %varplayerbit_5809 + %varplayerbit_5808 + %varplayerbit_5812 + %varplayerbit_5813);
-if (%varplayerbit_5807 = 5) {
+$int0 = calc(%atseer_burn_magic_log + %atseer_teleport_ranging_guild + %atseer_use_fairy_ring + %atseer_use_piety_prayer + %atseer_fletch_magic_shortbow + %atseer_high_alch_magic_shortbow + %atseer_grapple_shortcut);
+if (%atseer_cut_yew_trees = 5) {
     $int0 = calc($int0 + 1);
 }
-if (%varplayerbit_5814 = 5) {
+if (%atseer_catch_shark = 5) {
     $int0 = calc($int0 + 1);
 }
-if (%varplayerbit_5815 = 5) {
+if (%atseer_cook_shark = 5) {
     $int0 = calc($int0 + 1);
 }
-if (%varplayerbit_5816 = 5) {
+if (%atseer_charge_orbs = 5) {
     $int0 = calc($int0 + 1);
 }
 return($int0);

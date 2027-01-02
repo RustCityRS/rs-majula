@@ -6,37 +6,37 @@ def_string $string1 = ^string_empty;
 def_graphic $graphic3 = null;
 def_string $string2 = ^string_empty;
 def_int $int4 = 0;
-if (%varplayerbit_9987 = 0) {
+if (%dom_allow_spectators = 0) {
     if_sethide(interface_1163:com_103, true);
     if_sethide(interface_1163:com_104, false);
 } else {
     if_sethide(interface_1163:com_103, false);
     if_sethide(interface_1163:com_104, true);
 }
-if (%varplayerbit_10849 = 0) {
+if (%dom_skip_taunt = 0) {
     if_sethide(interface_1163:com_179, true);
     if_sethide(interface_1163:com_180, false);
 } else {
     if_sethide(interface_1163:com_179, false);
     if_sethide(interface_1163:com_180, true);
 }
-if (%varplayerbit_10850 = 0) {
+if (%dom_skip_victory = 0) {
     if_sethide(interface_1163:com_181, true);
     if_sethide(interface_1163:com_182, false);
 } else {
     if_sethide(interface_1163:com_181, false);
     if_sethide(interface_1163:com_182, true);
 }
-if_settext(interface_1163:com_34, tostring(%varplayerbit_9990));
-if (%varplayerbit_9990 > 0) {
-    if_settext(interface_1163:com_38, tostring(calc(%varplayerbit_9990 / 3)));
+if_settext(interface_1163:com_34, tostring(%dom_reward_points));
+if (%dom_reward_points > 0) {
+    if_settext(interface_1163:com_38, tostring(calc(%dom_reward_points / 3)));
 } else {
     if_settext(interface_1163:com_38, "0");
 }
 %tooltip_built = 0;
 sound_vorbis_volume(vorbis_8099, 1, 0, 255);
 if ($int1 = 0) {
-    if_settext(interface_1163:com_50, tostring(calc(%varplayerbit_9984 + 1)));
+    if_settext(interface_1163:com_50, tostring(calc(%dom_climber_prog + 1)));
     %dom_boss_shown = calc(1 + random(48));
     %dom_boss_random_loop = 30;
     %dom_boss_assignment = $int0;
@@ -44,7 +44,7 @@ if ($int1 = 0) {
     if_setontimer(interface_1163:com_45, "dom_climber_randomise");
 } else {
     %dom_boss_assignment = $int0;
-    if_settext(interface_1163:com_50, tostring(%varplayerbit_9984));
+    if_settext(interface_1163:com_50, tostring(%dom_climber_prog));
     $struct2 = enum(int, struct, enum_5213, %dom_boss_assignment);
     $string0 = struct_param($struct2, param_2095);
     $string1 = struct_param($struct2, param_2184);

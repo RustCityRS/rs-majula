@@ -18,8 +18,8 @@ def_int $int5 = 0;
 def_int $int6 = 0;
 def_int $int7 = 0;
 def_int $int8 = 0;
-if (%varplayerbit_9540 ! 3) {
-    if (%varplayerbit_9520 > 0) {
+if (%clan_field_team ! 3) {
+    if (%clan_field_rules_enableteams > 0) {
         $string0 = "<br>Members:<br>Score:";
         $string3 = $string0;
         $string1 = "<br><tostring_localised(calc(%varclient_788 & 1023), true)>";
@@ -30,36 +30,36 @@ if (%varplayerbit_9540 ! 3) {
             $int8 = calc(pow(2, 16) + $int8);
         }
         $string4 = "<$string4><br><tostring_localised($int8, true)>";
-        $int8 = enum(int, int, enum_3928, %varplayerbit_9521);
+        $int8 = enum(int, int, enum_3928, %clan_field_rules_endcondition_teampoints);
         if ($int8 < ^max_32bit_int) {
             $string1 = "<$string1> / <tostring_localised($int8, true)>";
             $string4 = "<$string4> / <tostring_localised($int8, true)>";
         }
-        if (%varplayerbit_9520 < 2) {
+        if (%clan_field_rules_enableteams < 2) {
             $string6 = "<br><br><br>Neutral players:";
             $string7 = "<br><br><br><tostring_localised(calc(%varclient_788 / pow(2, 20)), true)>";
         } else {
             $string6, $string7 = "<br><br><br>", "<br><br><br>";
         }
-        if (%varplayerbit_9540 = 1) {
+        if (%clan_field_team = 1) {
             $string2, $string5 = "Your team:", "Blue team:";
-        } else if (%varplayerbit_9540 = 2) {
+        } else if (%clan_field_team = 2) {
             $string2, $string5 = "Red team:", "Your team:";
         } else {
             $string2, $string5 = "Red team:", "Blue team:";
-            if (%varplayerbit_9520 < 2) {
+            if (%clan_field_rules_enableteams < 2) {
                 $string6 = "<$string6><br>Your score:";
-                $string7 = "<$string7><br><tostring_localised(%varplayerbit_9541, true)>";
-                $int8 = enum(int, int, enum_3928, %varplayerbit_9522);
+                $string7 = "<$string7><br><tostring_localised(%clan_field_points, true)>";
+                $int8 = enum(int, int, enum_3928, %clan_field_rules_endcondition_playerpoints);
                 if ($int8 < ^max_32bit_int) {
                     $string7 = "<$string7> / <tostring_localised($int8, true)>";
                 }
             }
         }
     } else {
-        $string6, $string7 = "Score:", tostring_localised(%varplayerbit_9541, true);
+        $string6, $string7 = "Score:", tostring_localised(%clan_field_points, true);
     }
-    $int8 = enum(int, int, enum_3940, %varplayerbit_9532);
+    $int8 = enum(int, int, enum_3940, %clan_field_rules_pointsforkilling);
     if ($int8 ! 0) {
         $string6 = "<$string6><br>Reward for pking:";
         if ($int8 > 0) {
@@ -76,7 +76,7 @@ if (%varplayerbit_9540 ! 3) {
             $int6 = calc(0 - %varclient_787);
         }
     }
-    if (%varplayerbit_9523 > 0 & %varclient_787 > 0) {
+    if (%clan_field_rules_endcondition_timelimit > 0 & %varclient_787 > 0) {
         $string6 = "<$string6><br>Time remaining:";
         $int6 = %varclient_787;
     }

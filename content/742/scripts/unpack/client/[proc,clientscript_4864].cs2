@@ -139,7 +139,7 @@ if (op718 = 1) {
     ~clan_stronghold_main_refresh_resource_progress_bar(9, %varclan_2732, $int16, $int22, $int30, $int43);
     ~clan_stronghold_main_refresh_resource_progress_bar(10, %varclan_2733, 0, 0, 0, $int43);
     if_settext(interface_1260:com_280, $string1);
-    switch_int (%varplayerbit_9553) {
+    switch_int (%clan_stronghold_main_selected_resource) {
         case 1 :
             if_setgraphic(interface_1260:com_298, graphic_7381);
         case 2 :
@@ -163,7 +163,7 @@ if (op718 = 1) {
         case default :
             if_setgraphic(interface_1260:com_298, null);
     }
-    switch_int (%varplayerbit_9553) {
+    switch_int (%clan_stronghold_main_selected_resource) {
         case 1 :
             $int40 = %varclan_2734;
         case 2 :
@@ -190,18 +190,18 @@ if (op718 = 1) {
     } else {
         $string1 = "No target set";
     }
-    if (%varplayerbit_9553 > 0) {
-        if_settext(interface_1260:com_85, enum(int, string, enum_4285, %varplayerbit_9553));
+    if (%clan_stronghold_main_selected_resource > 0) {
+        if_settext(interface_1260:com_85, enum(int, string, enum_4285, %clan_stronghold_main_selected_resource));
         if_settext(interface_1260:com_294, $string1);
-        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 1 | ~clan_skillplot_get_lock_type(%varplayerbit_9553) = 2) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 1 | ~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 2) {
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,1");
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,3");
         }
-        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 3) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 3) {
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,1");
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,3");
         }
-        if (~clan_skillplot_get_lock_type(%varplayerbit_9553) = 0) {
+        if (~clan_skillplot_get_lock_type(%clan_stronghold_main_selected_resource) = 0) {
             if_setgraphic(interface_1260:com_89, "aif_checkbox_small,3");
             if_setgraphic(interface_1260:com_87, "aif_checkbox_small,3");
         }
@@ -215,11 +215,11 @@ if (op718 = 1) {
         if_setonmouserepeat(interface_1260:com_287, "aif_tooltip(interface_1260:com_324, event_com, -1, $string5, 180, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
         if_setonmouseleave(interface_1260:com_287, "deltooltip(interface_1260:com_324)");
         if (~clan_permission_cangather(-1) = 1) {
-            if (~clan_stronghold_main_resource_type_to_wall_tier_req(%varplayerbit_9553) <= %varclan_2580) {
+            if (~clan_stronghold_main_resource_type_to_wall_tier_req(%clan_stronghold_main_selected_resource) <= %varclan_2580) {
                 if_sethide(interface_1260:com_288, true);
             } else {
                 if_sethide(interface_1260:com_288, false);
-                $string4 = "This resource will become available at citadel tier <tostring(~clan_stronghold_main_resource_type_to_wall_tier_req(%varplayerbit_9553))>.";
+                $string4 = "This resource will become available at citadel tier <tostring(~clan_stronghold_main_resource_type_to_wall_tier_req(%clan_stronghold_main_selected_resource))>.";
             }
         } else {
             if_sethide(interface_1260:com_288, false);

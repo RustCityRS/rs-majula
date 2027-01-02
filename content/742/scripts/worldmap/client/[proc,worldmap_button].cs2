@@ -1,13 +1,13 @@
 // 1331
 [proc,worldmap_button](component $component0)
 def_graphic $graphic1 = "toplevel_worldmap_button,1";
-if (%varplayerbit_6090 = 2) {
+if (%worldmap_modifier = 2) {
     if_setgraphic($component0, graphic_7435);
     if_setonmouseover($component0, "clientscript_5115(event_com, 1)");
     if_setonmouseleave($component0, "clientscript_5115(event_com, 0)");
     if_clearops($component0);
     if_setop($component0, 1, "Citadel Interface");
-} else if (%varplayerbit_6090 = 1) {
+} else if (%worldmap_modifier = 1) {
     if (getwindowmode >= ^windowmode_resizable) {
         $graphic1 = graphic_8663;
     } else {
@@ -22,7 +22,7 @@ if (%varplayerbit_6090 = 2) {
     if_setgraphic($component0, $graphic1);
     if_setonmouseleave($component0, "graphic_swapper(event_com, $graphic1)");
     if_clearops($component0);
-    if (%varplayerbit_10304 > 0) {
+    if (%rden2_minutes_left > 0) {
         if_setop($component0, 1, "Factory Layout");
     } else {
         if_setop($component0, 1, "Daemonheim Map");

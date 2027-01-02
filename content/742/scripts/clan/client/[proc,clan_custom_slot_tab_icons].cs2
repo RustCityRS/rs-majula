@@ -7,8 +7,8 @@ if (op718 = 1) {
     if_set2dangle(interface_1258:com_232, 0);
     if_set2dangle(interface_1258:com_223, 0);
     if_set2dangle(interface_1258:com_214, 0);
-    if (%varplayerbit_9562 > 0 & %varplayerbit_9562 = %varclan_2139) {
-        if_setgraphic(interface_1258:com_232, enum(int, graphic, $enum0, %varplayerbit_9562));
+    if (%clan_custom_slot_1_type_varp > 0 & %clan_custom_slot_1_type_varp = %varclan_2139) {
+        if_setgraphic(interface_1258:com_232, enum(int, graphic, $enum0, %clan_custom_slot_1_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
     } else if (%varclan_2143 = 1) {
         if_setgraphic(interface_1258:com_232, "aif_loyalty_icon_2,0");
@@ -21,8 +21,8 @@ if (op718 = 1) {
     if_setonmouseleave(interface_1258:com_230, "deltooltip(interface_1258:com_110)");
     $enum0 = ~clan_custom_picker_list_gfxenum(2);
     $string0 = "This build slot available, select your options and click the buy button.";
-    if (%varplayerbit_9571 > 0 & %varplayerbit_9571 = %varclan_2156) {
-        if_setgraphic(interface_1258:com_223, enum(int, graphic, $enum0, %varplayerbit_9571));
+    if (%clan_custom_slot_2_type_varp > 0 & %clan_custom_slot_2_type_varp = %varclan_2156) {
+        if_setgraphic(interface_1258:com_223, enum(int, graphic, $enum0, %clan_custom_slot_2_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
     } else if (%varclan_2160 = 1) {
         if_setgraphic(interface_1258:com_223, "aif_loyalty_icon_2,0");
@@ -35,8 +35,8 @@ if (op718 = 1) {
     if_setonmouseleave(interface_1258:com_221, "deltooltip(interface_1258:com_110)");
     $enum0 = ~clan_custom_picker_list_gfxenum(3);
     $string0 = "This build slot available, select your options and click the buy button.";
-    if (%varplayerbit_9580 > 0 & %varplayerbit_9580 = %varclan_2173) {
-        if_setgraphic(interface_1258:com_214, enum(int, graphic, $enum0, %varplayerbit_9580));
+    if (%clan_custom_slot_3_type_varp > 0 & %clan_custom_slot_3_type_varp = %varclan_2173) {
+        if_setgraphic(interface_1258:com_214, enum(int, graphic, $enum0, %clan_custom_slot_3_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
     } else if (%varclan_2177 = 1) {
         if_setgraphic(interface_1258:com_214, "aif_loyalty_icon_2,0");

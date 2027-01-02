@@ -43,7 +43,7 @@ if (getwindowmode >= ^windowmode_resizable) {
         }
     }
 }
-def_boolean $boolean0 = ~int_to_bool(%varplayerbit_6448);
+def_boolean $boolean0 = ~int_to_bool(%cutscene_hidetoplevelfeatures);
 if_sethide(toplevel:statusicons, $boolean0);
 if_sethide(toplevel:com_9, $boolean0);
 if_sethide(toplevel_fullscreen:side, $boolean0);

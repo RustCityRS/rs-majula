@@ -1,6 +1,6 @@
 // 5006
 [clientscript,clan_stronghold_main_previous_building_button]
-def_int $int0 = %varplayerbit_9550;
+def_int $int0 = %clan_stronghold_main_selected_building_varp;
 def_int $int1 = $int0;
 def_int $int2 = 1;
 def_int $int3 = 0;
@@ -47,7 +47,7 @@ if (op718 = 1) {
         return;
     }
     if ($int4 = 1) {
-        %varplayerbit_9550 = $int1;
-        ~clan_stronghold_main_show_building_details(%varplayerbit_9550);
+        %clan_stronghold_main_selected_building_varp = $int1;
+        ~clan_stronghold_main_show_building_details(%clan_stronghold_main_selected_building_varp);
     }
 }

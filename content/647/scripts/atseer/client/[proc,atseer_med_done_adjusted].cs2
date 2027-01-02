@@ -1,11 +1,11 @@
 // 1991
 [proc,atseer_med_done_adjusted]()(int)
 def_int $int0 = 0;
-$int0 = calc(%varplayerbit_5799 + %varplayerbit_5794 + %varplayerbit_5795 + %varplayerbit_5800 + %varplayerbit_5796 + %varplayerbit_5798 + %varplayerbit_5802 + %varplayerbit_5803 + %varplayerbit_5804 + %varplayerbit_5801);
-if (%varplayerbit_5805 = 15) {
+$int0 = calc(%atseer_archery_tickets + %atseer_fremennik_agility + %atseer_talk_thormac + %varplayerbit_5800 + %atseer_fill_coal_trucks + %atseer_teleport_camelot + %atseer_make_maple_fire + %atseer_get_pet_fish + %atseer_cook_bass + %atseer_highest_point);
+if (%atseer_kill_tower_guards = 15) {
     $int0 = calc($int0 + 1);
 }
-if (%varplayerbit_5797 = 15) {
+if (%atseer_kill_elementals = 15) {
     $int0 = calc($int0 + 1);
 }
 return($int0);

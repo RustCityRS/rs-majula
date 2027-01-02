@@ -33,11 +33,11 @@ return(db_findnext);
 // 2011's: cache 786: clientscript 752 (lore_timer_values_update) shows "M.00" or "M.30" from
 // the two, so the familiar's time is kept in half minutes.
 [proc,lore_time_left]()(int)
-return(calc(%varplayerbit_4534 * 2 + %varplayerbit_4290));
+return(calc(%varplayerbit_4534 * 2 + %lore_timer_2));
 
 [proc,lore_set_time_left](int $halves)
 %varplayerbit_4534 = calc($halves / 2);
-%varplayerbit_4290 = calc($halves % 2);
+%lore_timer_2 = calc($halves % 2);
 
 // Summon on any of the 78 pouches (iop4).
 // 2011's: the pouch's ops are Use, Summon, Destroy, Examine (HemCMqn3Y3E 2009-11-20 @203;
@@ -396,7 +396,7 @@ if (getwindowmode = ^windowmode_small) {
 %lore_npc_head = null;
 %varplayerbit_4288 = 0;
 %varplayerbit_4534 = 0;
-%varplayerbit_4290 = 0;
+%lore_timer_2 = 0;
 
 // A logout takes the familiar's npc; the familiar itself, its time and its bar are kept and
 // it comes back at the next login (lore_login).

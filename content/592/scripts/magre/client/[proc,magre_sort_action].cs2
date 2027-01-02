@@ -3,14 +3,14 @@
 def_struct $struct1 = null;
 def_int $int2 = 0;
 if (~clientscript_1119 = true) {
-    $struct1 = enum(int, struct, enum_728, %varplayerbit_357);
+    $struct1 = enum(int, struct, enum_728, %zaros_spellbook);
     $int2 = 1;
 } else {
-    $struct1 = enum(int, struct, enum_2162, %varplayerbit_357);
+    $struct1 = enum(int, struct, enum_2162, %zaros_spellbook);
 }
 def_int $int3 = 0;
 def_int $intarray0(4);
-switch_int (%varplayerbit_357) {
+switch_int (%zaros_spellbook) {
     case 0 :
         $int3 = %varplayerbit_5822;
         $intarray0(0) = %varplayerbit_6459;

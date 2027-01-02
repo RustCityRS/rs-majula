@@ -3250,6 +3250,15 @@ fn the_roots_way_out_brings_them_through_too() {
             .unwrap()
             .staff_mod_level = StaffModLevel::Normal;
         assert_eq!(progress(engine, &client), 160);
+        #[cfg(since_742)]
+        {
+            assert_eq!(
+                varpbit(engine, &client, PINNED_TASK),
+                3515,
+                "Cutting a Path"
+            );
+            assert_eq!(varpbit(engine, &client, 8594), 3515, "hint task");
+        }
         let origin = player_origin(engine, &client);
         let at = |x: u16, z: u16| (origin.0 + x, origin.1 + z);
         let axe = obj_id(engine, "bronze_axe");
@@ -3463,6 +3472,15 @@ fn the_task_panels_advice_closes() {
 fn walking_off_the_level_box_still_reaches_roddecks_word() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = at_stage(engine, "uf_walk_level", 135);
+        #[cfg(since_742)]
+        {
+            assert_eq!(
+                varpbit(engine, &client, PINNED_TASK),
+                3514,
+                "Discover an Exit"
+            );
+            assert_eq!(varpbit(engine, &client, 8594), 3514, "hint task");
+        }
         let origin = player_origin(engine, &client);
         let pickaxe = obj_id(engine, "bronze_pickaxe");
         give(engine, &client, 0, pickaxe.g2(), 1);
@@ -3492,6 +3510,13 @@ fn walking_off_the_level_box_still_reaches_roddecks_word() {
         let after = run_ticks(engine, &mut client, 4);
         assert_eq!(progress(engine, &client), 150, "the box gone by a walk");
         assert_eq!(varpbit(engine, &client, PINNED_TASK), 3516);
+        #[cfg(since_742)]
+        {
+            assert_eq!(varpbit(engine, &client, 8594), 3516, "hint task");
+            for bit in 8587..=8592 {
+                assert_eq!(varpbit(engine, &client, bit), 0, "cosmetic unlock {bit}");
+            }
+        }
         assert!(
             rs_test::talk::settexts(&after)
                 .iter()

@@ -4,10 +4,10 @@ if ($int3 ! 1) {
     return;
 }
 sound_vorbis_volume(vorbis_6185, 1, 0, 200);
-if (testbit(%varplayerbit_12261, $int2) = ^true) {
-    %varplayerbit_12261 = clearbit(%varplayerbit_12261, $int2);
+if (testbit(%duel3_wornslots, $int2) = ^true) {
+    %duel3_wornslots = clearbit(%duel3_wornslots, $int2);
 } else {
-    %varplayerbit_12261 = setbit(%varplayerbit_12261, $int2);
+    %duel3_wornslots = setbit(%duel3_wornslots, $int2);
 }
 if (.cc_find($component0, $int1) = true) {
     ~duel3_options_wornslots_setforbidden($int2);
