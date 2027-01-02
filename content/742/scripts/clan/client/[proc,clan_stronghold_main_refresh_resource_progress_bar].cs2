@@ -9,7 +9,7 @@ def_int $int11 = op543($int10);
 def_component $component12 = op543($int11);
 def_int $int13 = 1;
 if (op718 = 1) {
-    $int13 = %varclan_2581;
+    $int13 = %clan_stronghold_storehouse_tier;
 }
 def_int $int14 = ~clan_stronghold_main_resource_type_to_goal($int0);
 def_int $int15 = if_getwidth(op543($component7));
@@ -37,7 +37,7 @@ $component23, $component24 = ~clan_stronghold_main_resource_id_to_goals($int0);
 if ($component23 ! null & $component24 ! null) {
     $int17 = calc($int17 + 82);
     $int17 = calc($int17 - if_getwidth($component24) / 2);
-    if (%varclan_2744 = $int0) {
+    if (%clan_stronghold_primary_goal = $int0) {
         $graphic25 = graphic_7316;
         $graphic26 = graphic_7315;
     }
@@ -65,7 +65,7 @@ def_string $string1 = "<$string0><br>Total : <tostring($int1)><br>Upkeep : <tost
 if ($int14 > 0) {
     $string1 = append($string1, "<br>Goal: <tostring($int14)>");
 }
-if (%varclan_2744 = $int0) {
+if (%clan_stronghold_primary_goal = $int0) {
     $string1 = append($string1, " (Primary)");
 }
 def_int $int27 = 2;

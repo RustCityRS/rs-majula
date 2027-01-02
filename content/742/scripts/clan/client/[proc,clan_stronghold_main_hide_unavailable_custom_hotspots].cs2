@@ -2,19 +2,19 @@
 [proc,clan_stronghold_main_hide_unavailable_custom_hotspots]
 if (op718 = 1) {
     ~clan_stronghold_main_unhide_all_custom_hotspots;
-    if (%varclan_2580 < 7) {
+    if (%clan_stronghold_tier < 7) {
         if_sethide(interface_1258:com_21, true);
         if_sethide(interface_1258:com_20, true);
         if_sethide(interface_1258:com_9, true);
         if_sethide(interface_1258:com_10, true);
     }
-    if (%varclan_2580 < 5) {
+    if (%clan_stronghold_tier < 5) {
         if_sethide(interface_1258:com_18, true);
         if_sethide(interface_1258:com_19, true);
         if_sethide(interface_1258:com_7, true);
         if_sethide(interface_1258:com_8, true);
     }
-    if (%varclan_2580 < 3) {
+    if (%clan_stronghold_tier < 3) {
         if_sethide(interface_1258:com_5, true);
         if_sethide(interface_1258:com_6, true);
     }

@@ -112,7 +112,7 @@ if (activeclansettings_find_affined = true) {
         if_sethide(clansettings:com_775, false);
     }
     if (op718 = 1) {
-        ~aif_dropdown_set_selected(clansettings:com_215, enum(int, string, enum_4514, %varclan_2811));
+        ~aif_dropdown_set_selected(clansettings:com_215, enum(int, string, enum_4514, %clan_signpost_viewing_level_varclan));
         ~aif_dropdown_set_selected(clansettings:com_200_, enum(int, string, enum_4255, %clan_permissions_guest_access));
     } else {
         ~aif_dropdown_set_selected(clansettings:com_215, "N/A");

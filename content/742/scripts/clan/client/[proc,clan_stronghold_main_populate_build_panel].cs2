@@ -51,7 +51,7 @@ if (op718 = 1 & activeclansettings_find_affined = true) {
         return;
     }
     $int19 = activeclansettings_getaffinedrank($int18);
-    $int22 = calc(%varclan_2132 - date_minutes);
+    $int22 = calc(%clan_core_next_update_minute - date_minutes);
     if ($int22 < 360 & $int19 < 126) {
         $int23 = 1;
     }

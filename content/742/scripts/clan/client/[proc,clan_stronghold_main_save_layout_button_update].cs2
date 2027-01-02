@@ -2,10 +2,10 @@
 [proc,clan_stronghold_main_save_layout_button_update]
 def_int $int0 = 0;
 if (op718 = 1) {
-    if (%clan_stronghold_main_selected_layout_varp ! %varclan_2074) {
+    if (%clan_stronghold_main_selected_layout_varp ! %clan_stronghold_main_next_map_layout_varclan) {
         $int0 = 1;
     }
-    if (%clan_stronghold_main_selected_daynight_varp ! %varclan_2075) {
+    if (%clan_stronghold_main_selected_daynight_varp ! %clan_stronghold_main_next_map_daynight_varclan) {
         $int0 = 1;
     }
     if (%clan_stronghold_main_selected_daynight_varp = 0) {

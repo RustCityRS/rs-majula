@@ -84,60 +84,60 @@ if (op718 = 1) {
     $int23 = calc($int23 - $int31);
     $int22 = calc($int22 - $int30);
     $int21 = calc($int21 - $int29);
-    $int39 = %varclan_2744;
+    $int39 = %clan_stronghold_primary_goal;
     if ($int39 > 0) {
-        switch_int (%varclan_2744) {
+        switch_int (%clan_stronghold_primary_goal) {
             case 1 :
-                $int24 = %varclan_2734;
+                $int24 = %clan_stronghold_timber_goal;
             case 2 :
-                $int24 = %varclan_2735;
+                $int24 = %clan_stronghold_stone_goal;
             case 3 :
-                $int24 = %varclan_2736;
+                $int24 = %clan_stronghold_charcoal_goal;
             case 4 :
-                $int24 = %varclan_2737;
+                $int24 = %clan_stronghold_ore_goal;
             case 5 :
-                $int24 = %varclan_2738;
+                $int24 = %clan_stronghold_bars_goal;
             case 6 :
-                $int24 = %varclan_2739;
+                $int24 = %clan_stronghold_precious_ore_goal;
             case 7 :
-                $int24 = %varclan_2740;
+                $int24 = %clan_stronghold_precious_bars_goal;
             case 9 :
-                $int24 = %varclan_2742;
+                $int24 = %clan_stronghold_rations_goal;
             case 8 :
-                $int24 = %varclan_2741;
+                $int24 = %clan_stronghold_cloth_goal;
             case 10 :
-                $int24 = %varclan_2743;
+                $int24 = %clan_stronghold_minions_goal;
         }
         $string1 = "<tostring($int24)> <enum(int, string, enum_4285, $int39)>";
     } else {
         $string1 = "No target set";
     }
-    $intarray0(0) = max(calc(%varclan_2724 / 100), calc($int12 + $int18));
-    $intarray0(1) = max(calc(%varclan_2725 / 100), calc($int13 + $int19));
-    $intarray0(2) = max(calc(%varclan_2728 / 100), calc($int14 + $int20));
-    $intarray0(3) = max(calc(%varclan_2730 / 100), calc($int15 + $int21));
-    $intarray0(4) = max(calc(%varclan_2732 / 100), calc($int16 + $int22));
-    $intarray0(5) = max(calc(%varclan_2731 / 100), calc($int17 + $int23));
-    $intarray0(6) = max(calc(%varclan_2726 / 100), %varclan_2736);
-    $intarray0(7) = max(calc(%varclan_2727 / 100), %varclan_2737);
-    $intarray0(8) = max(calc(%varclan_2729 / 100), %varclan_2739);
-    $intarray0(9) = max(calc(%varclan_2733 / 100), %varclan_2743);
+    $intarray0(0) = max(calc(%clan_stronghold_timber / 100), calc($int12 + $int18));
+    $intarray0(1) = max(calc(%clan_stronghold_stone / 100), calc($int13 + $int19));
+    $intarray0(2) = max(calc(%clan_stronghold_bars / 100), calc($int14 + $int20));
+    $intarray0(3) = max(calc(%clan_stronghold_precious_bars / 100), calc($int15 + $int21));
+    $intarray0(4) = max(calc(%clan_stronghold_rations / 100), calc($int16 + $int22));
+    $intarray0(5) = max(calc(%clan_stronghold_cloth / 100), calc($int17 + $int23));
+    $intarray0(6) = max(calc(%clan_stronghold_charcoal / 100), %clan_stronghold_charcoal_goal);
+    $intarray0(7) = max(calc(%clan_stronghold_ore / 100), %clan_stronghold_ore_goal);
+    $intarray0(8) = max(calc(%clan_stronghold_precious_ore / 100), %clan_stronghold_precious_ore_goal);
+    $intarray0(9) = max(calc(%clan_stronghold_minions / 100), %clan_stronghold_minions_goal);
     while ($int42 < 10) {
         if ($intarray0($int42) > $int43) {
             $int43 = $intarray0($int42);
         }
         $int42 = calc($int42 + 1);
     }
-    ~clan_stronghold_main_refresh_resource_progress_bar(1, %varclan_2724, $int12, $int18, $int26, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(2, %varclan_2725, $int13, $int19, $int27, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(3, %varclan_2726, 0, 0, 0, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(4, %varclan_2727, 0, 0, 0, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(5, %varclan_2728, $int14, $int20, $int28, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(6, %varclan_2729, 0, 0, 0, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(7, %varclan_2730, $int15, $int21, $int29, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(8, %varclan_2731, $int17, $int23, $int31, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(9, %varclan_2732, $int16, $int22, $int30, $int43);
-    ~clan_stronghold_main_refresh_resource_progress_bar(10, %varclan_2733, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(1, %clan_stronghold_timber, $int12, $int18, $int26, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(2, %clan_stronghold_stone, $int13, $int19, $int27, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(3, %clan_stronghold_charcoal, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(4, %clan_stronghold_ore, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(5, %clan_stronghold_bars, $int14, $int20, $int28, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(6, %clan_stronghold_precious_ore, 0, 0, 0, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(7, %clan_stronghold_precious_bars, $int15, $int21, $int29, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(8, %clan_stronghold_cloth, $int17, $int23, $int31, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(9, %clan_stronghold_rations, $int16, $int22, $int30, $int43);
+    ~clan_stronghold_main_refresh_resource_progress_bar(10, %clan_stronghold_minions, 0, 0, 0, $int43);
     if_settext(interface_1260:com_280, $string1);
     switch_int (%clan_stronghold_main_selected_resource) {
         case 1 :
@@ -165,25 +165,25 @@ if (op718 = 1) {
     }
     switch_int (%clan_stronghold_main_selected_resource) {
         case 1 :
-            $int40 = %varclan_2734;
+            $int40 = %clan_stronghold_timber_goal;
         case 2 :
-            $int40 = %varclan_2735;
+            $int40 = %clan_stronghold_stone_goal;
         case 3 :
-            $int40 = %varclan_2736;
+            $int40 = %clan_stronghold_charcoal_goal;
         case 4 :
-            $int40 = %varclan_2737;
+            $int40 = %clan_stronghold_ore_goal;
         case 5 :
-            $int40 = %varclan_2738;
+            $int40 = %clan_stronghold_bars_goal;
         case 6 :
-            $int40 = %varclan_2739;
+            $int40 = %clan_stronghold_precious_ore_goal;
         case 7 :
-            $int40 = %varclan_2740;
+            $int40 = %clan_stronghold_precious_bars_goal;
         case 8 :
-            $int40 = %varclan_2741;
+            $int40 = %clan_stronghold_cloth_goal;
         case 9 :
-            $int40 = %varclan_2742;
+            $int40 = %clan_stronghold_rations_goal;
         case 10 :
-            $int40 = %varclan_2743;
+            $int40 = %clan_stronghold_minions_goal;
     }
     if ($int40 > 0) {
         $string1 = tostring($int40);
@@ -215,7 +215,7 @@ if (op718 = 1) {
         if_setonmouserepeat(interface_1260:com_287, "aif_tooltip(interface_1260:com_324, event_com, -1, $string5, 180, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)");
         if_setonmouseleave(interface_1260:com_287, "deltooltip(interface_1260:com_324)");
         if (~clan_permission_cangather(-1) = 1) {
-            if (~clan_stronghold_main_resource_type_to_wall_tier_req(%clan_stronghold_main_selected_resource) <= %varclan_2580) {
+            if (~clan_stronghold_main_resource_type_to_wall_tier_req(%clan_stronghold_main_selected_resource) <= %clan_stronghold_tier) {
                 if_sethide(interface_1260:com_288, true);
             } else {
                 if_sethide(interface_1260:com_288, false);

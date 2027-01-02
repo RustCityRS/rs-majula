@@ -23,119 +23,119 @@ if (op718 = 1) {
         case 1 :
             $string0 = "Stronghold";
             $graphic1 = graphic_7418;
-            $int6 = %varclan_2580;
-            $int7 = min(%varclan_2633, calc($int6 - 1));
-            $int2 = calc(%varclan_2600 + %varclan_2616);
+            $int6 = %clan_stronghold_tier;
+            $int7 = min(%clan_stronghold_down, calc($int6 - 1));
+            $int2 = calc(%clan_stronghold_upkeep + %clan_stronghold_debt);
         case 2 :
             $string0 = "Storehouse";
             $graphic1 = graphic_7419;
-            $int6 = %varclan_2581;
-            $int7 = min(%varclan_2631, calc($int6 - 1));
-            $int2 = calc(%varclan_2596 + %varclan_2614);
+            $int6 = %clan_stronghold_storehouse_tier;
+            $int7 = min(%clan_stronghold_storehouse_down, calc($int6 - 1));
+            $int2 = calc(%clan_stronghold_storehouse_upkeep + %clan_stronghold_storehouse_debt);
         case 3 :
             $string0 = "Battlefield";
             $graphic1 = graphic_7417;
-            $int6 = %varclan_2582;
-            $int7 = min(%varclan_2632, calc($int6 - 1));
-            $int2 = calc(%varclan_2597 + %varclan_2615);
+            $int6 = %clan_stronghold_gamesmaster_tier;
+            $int7 = min(%clan_stronghold_gamesmaster_down, calc($int6 - 1));
+            $int2 = calc(%clan_stronghold_gamesmaster_upkeep + %clan_stronghold_gamesmaster_debt);
         case 4 :
             switch_int ($int5) {
                 case 1 :
-                    $int8 = %varclan_2553;
-                    $int6 = %varclan_2567;
+                    $int8 = %clan_stronghold_plot_1_type;
+                    $int6 = %clan_stronghold_plot_1_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2617, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2584 + %varclan_2602);
+                    $int7 = min(%clan_stronghold_plot_1_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_1_upkeep + %clan_stronghold_plot_1_debt);
                 case 2 :
-                    $int8 = %varclan_2554;
-                    $int6 = %varclan_2568;
+                    $int8 = %clan_stronghold_plot_2_type;
+                    $int6 = %clan_stronghold_plot_2_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2618, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2585 + %varclan_2603);
+                    $int7 = min(%clan_stronghold_plot_2_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_2_upkeep + %clan_stronghold_plot_2_debt);
                 case 3 :
-                    $int8 = %varclan_2555;
-                    $int6 = %varclan_2569;
+                    $int8 = %clan_stronghold_plot_3_type;
+                    $int6 = %clan_stronghold_plot_3_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2620, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2586 + %varclan_2604);
+                    $int7 = min(%clan_stronghold_plot_3_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_3_upkeep + %clan_stronghold_plot_3_debt);
                 case 4 :
-                    $int8 = %varclan_2556;
-                    $int6 = %varclan_2570;
+                    $int8 = %clan_stronghold_plot_4_type;
+                    $int6 = %clan_stronghold_plot_4_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2621, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2587 + %varclan_2605);
+                    $int7 = min(%clan_stronghold_plot_4_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_4_upkeep + %clan_stronghold_plot_4_debt);
                 case 5 :
-                    $int8 = %varclan_2557;
-                    $int6 = %varclan_2571;
+                    $int8 = %clan_stronghold_plot_5_type;
+                    $int6 = %clan_stronghold_plot_5_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2622, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2588 + %varclan_2606);
+                    $int7 = min(%clan_stronghold_plot_5_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_5_upkeep + %clan_stronghold_plot_5_debt);
                 case 6 :
-                    $int8 = %varclan_2558;
-                    $int6 = %varclan_2572;
+                    $int8 = %clan_stronghold_plot_6_type;
+                    $int6 = %clan_stronghold_plot_6_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2623, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2589 + %varclan_2607);
+                    $int7 = min(%clan_stronghold_plot_6_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_6_upkeep + %clan_stronghold_plot_6_debt);
                 case 7 :
-                    $int8 = %varclan_2560;
-                    $int6 = %varclan_2573;
+                    $int8 = %clan_stronghold_plot_7_type;
+                    $int6 = %clan_stronghold_plot_7_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2624, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2590 + %varclan_2608);
+                    $int7 = min(%clan_stronghold_plot_7_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_7_upkeep + %clan_stronghold_plot_7_debt);
                 case 8 :
-                    $int8 = %varclan_2561;
-                    $int6 = %varclan_2574;
+                    $int8 = %clan_stronghold_plot_8_type;
+                    $int6 = %clan_stronghold_plot_8_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2625, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2591 + %varclan_2609);
+                    $int7 = min(%clan_stronghold_plot_8_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_8_upkeep + %clan_stronghold_plot_8_debt);
                 case 9 :
-                    $int8 = %varclan_2562;
-                    $int6 = %varclan_2576;
+                    $int8 = %clan_stronghold_plot_9_type;
+                    $int6 = %clan_stronghold_plot_9_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2626, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2592 + %varclan_2610);
+                    $int7 = min(%clan_stronghold_plot_9_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_9_upkeep + %clan_stronghold_plot_9_debt);
                 case 10 :
-                    $int8 = %varclan_2563;
-                    $int6 = %varclan_2577;
+                    $int8 = %clan_stronghold_plot_10_type;
+                    $int6 = %clan_stronghold_plot_10_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2627, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2593 + %varclan_2611);
+                    $int7 = min(%clan_stronghold_plot_10_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_10_upkeep + %clan_stronghold_plot_10_debt);
                 case 11 :
-                    $int8 = %varclan_2564;
-                    $int6 = %varclan_2578;
+                    $int8 = %clan_stronghold_plot_11_type;
+                    $int6 = %clan_stronghold_plot_11_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2629, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2594 + %varclan_2612);
+                    $int7 = min(%clan_stronghold_plot_11_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_11_upkeep + %clan_stronghold_plot_11_debt);
                 case 12 :
-                    $int8 = %varclan_2565;
-                    $int6 = %varclan_2579;
+                    $int8 = %clan_stronghold_plot_12_type;
+                    $int6 = %clan_stronghold_plot_12_tier;
                     if ($int8 = 1) {
                         $int13 = 1;
                     }
-                    $int7 = min(%varclan_2630, calc($int6 - $int13));
-                    $int2 = calc(%varclan_2595 + %varclan_2613);
+                    $int7 = min(%clan_stronghold_plot_12_down, calc($int6 - $int13));
+                    $int2 = calc(%clan_stronghold_plot_12_upkeep + %clan_stronghold_plot_12_debt);
                 case default :
                     mes("Clan Build Tick : No skill plot found with index <tostring($int5)>. Please report this as a bug, quoting this line.");
             }
@@ -144,14 +144,14 @@ if (op718 = 1) {
         case 5 :
             switch_int ($int5) {
                 case 1 :
-                    $int8 = %varclan_2139;
-                    $int6 = %varclan_2140;
+                    $int8 = %clan_custom_slot_1_type_varclan;
+                    $int6 = %clan_custom_slot_1_tier_varclan;
                 case 2 :
-                    $int8 = %varclan_2156;
-                    $int6 = %varclan_2157;
+                    $int8 = %clan_custom_slot_2_type_varclan;
+                    $int6 = %clan_custom_slot_2_tier_varclan;
                 case 3 :
-                    $int8 = %varclan_2173;
-                    $int6 = %varclan_2174;
+                    $int8 = %clan_custom_slot_3_type_varclan;
+                    $int6 = %clan_custom_slot_3_tier_varclan;
                 case default :
                     mes("Clan Build Tick : No cosmetic job slot found with index <tostring($int5)>. Please report this as a bug, quoting this line.");
             }

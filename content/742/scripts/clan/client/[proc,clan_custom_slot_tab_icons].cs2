@@ -7,10 +7,10 @@ if (op718 = 1) {
     if_set2dangle(interface_1258:com_232, 0);
     if_set2dangle(interface_1258:com_223, 0);
     if_set2dangle(interface_1258:com_214, 0);
-    if (%clan_custom_slot_1_type_varp > 0 & %clan_custom_slot_1_type_varp = %varclan_2139) {
+    if (%clan_custom_slot_1_type_varp > 0 & %clan_custom_slot_1_type_varp = %clan_custom_slot_1_type_varclan) {
         if_setgraphic(interface_1258:com_232, enum(int, graphic, $enum0, %clan_custom_slot_1_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
-    } else if (%varclan_2143 = 1) {
+    } else if (%clan_custom_slot_1_resource_id_varclan = 1) {
         if_setgraphic(interface_1258:com_232, "aif_loyalty_icon_2,0");
         if_set2dangle(interface_1258:com_232, 49149);
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
@@ -21,10 +21,10 @@ if (op718 = 1) {
     if_setonmouseleave(interface_1258:com_230, "deltooltip(interface_1258:com_110)");
     $enum0 = ~clan_custom_picker_list_gfxenum(2);
     $string0 = "This build slot available, select your options and click the buy button.";
-    if (%clan_custom_slot_2_type_varp > 0 & %clan_custom_slot_2_type_varp = %varclan_2156) {
+    if (%clan_custom_slot_2_type_varp > 0 & %clan_custom_slot_2_type_varp = %clan_custom_slot_2_type_varclan) {
         if_setgraphic(interface_1258:com_223, enum(int, graphic, $enum0, %clan_custom_slot_2_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
-    } else if (%varclan_2160 = 1) {
+    } else if (%clan_custom_slot_2_resource_id_varclan = 1) {
         if_setgraphic(interface_1258:com_223, "aif_loyalty_icon_2,0");
         if_set2dangle(interface_1258:com_223, 49149);
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
@@ -35,10 +35,10 @@ if (op718 = 1) {
     if_setonmouseleave(interface_1258:com_221, "deltooltip(interface_1258:com_110)");
     $enum0 = ~clan_custom_picker_list_gfxenum(3);
     $string0 = "This build slot available, select your options and click the buy button.";
-    if (%clan_custom_slot_3_type_varp > 0 & %clan_custom_slot_3_type_varp = %varclan_2173) {
+    if (%clan_custom_slot_3_type_varp > 0 & %clan_custom_slot_3_type_varp = %clan_custom_slot_3_type_varclan) {
         if_setgraphic(interface_1258:com_214, enum(int, graphic, $enum0, %clan_custom_slot_3_type_varp));
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";
-    } else if (%varclan_2177 = 1) {
+    } else if (%clan_custom_slot_3_resource_id_varclan = 1) {
         if_setgraphic(interface_1258:com_214, "aif_loyalty_icon_2,0");
         if_set2dangle(interface_1258:com_214, 49149);
         $string0 = "This build slot is full, you may view the contents of it, but to modify you will need to cancel the job.";

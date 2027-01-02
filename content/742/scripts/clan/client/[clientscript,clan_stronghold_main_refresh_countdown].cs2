@@ -41,19 +41,19 @@ if (%clan_stronghold_update_minutes > 0) {
 if_settext($component1, $string0);
 def_string $string1 = ^string_empty;
 if (op718 = 1) {
-    if_settext($component0, tostring(%varclan_2136));
-    if (~clientscript_4786(calc(%varclan_2580 - %varclan_2633)) = 1) {
+    if_settext($component0, tostring(%clan_core_members_visited_varclan));
+    if (~clientscript_4786(calc(%clan_stronghold_tier - %clan_stronghold_down)) = 1) {
         if_setcolour($component0, 0x28c851);
         $string1 = "Sufficient full members have visited to allow all upkeep and upgrades.";
-    } else if (~clientscript_4787(calc(%varclan_2580 - %varclan_2633)) = 1) {
-        if (%varclan_2580 = 7) {
+    } else if (~clientscript_4787(calc(%clan_stronghold_tier - %clan_stronghold_down)) = 1) {
+        if (%clan_stronghold_tier = 7) {
             if_setcolour($component0, 0x28c851);
             $string1 = "Sufficient full members have visited to allow all upkeep and upgrades.";
         } else {
             if_setcolour($component0, 0xd0c420);
             $string1 = "Sufficient full members have visited to allow all upkeep, but not to upgrade your citadel.";
         }
-    } else if (%varclan_2136 > 4) {
+    } else if (%clan_core_members_visited_varclan > 4) {
         if_setcolour($component0, 0xc4312d);
         $string1 = "More full members must visit your citadel to allow you to perform upkeep on it.";
     } else {

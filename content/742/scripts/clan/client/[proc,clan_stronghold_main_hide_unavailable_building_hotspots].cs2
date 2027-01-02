@@ -1,19 +1,19 @@
 // 4856
 [proc,clan_stronghold_main_hide_unavailable_building_hotspots]
 if (op718 = 1) {
-    if (%varclan_2580 < 7) {
+    if (%clan_stronghold_tier < 7) {
         if_sethide(interface_1261:com_28, true);
         if_sethide(interface_1261:com_30, true);
         if_sethide(interface_1261:com_32, true);
         if_sethide(interface_1261:com_34, true);
     }
-    if (%varclan_2580 < 5) {
+    if (%clan_stronghold_tier < 5) {
         if_sethide(interface_1261:com_26, true);
         if_sethide(interface_1261:com_24, true);
         if_sethide(interface_1261:com_22, true);
         if_sethide(interface_1261:com_20, true);
     }
-    if (%varclan_2580 < 3) {
+    if (%clan_stronghold_tier < 3) {
         if_sethide(interface_1261:com_18, true);
         if_sethide(interface_1261:com_16, true);
     }

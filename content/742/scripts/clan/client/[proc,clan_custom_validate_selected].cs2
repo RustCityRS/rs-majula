@@ -53,10 +53,10 @@ if ($int7 > 0 & $int7 <= 3) {
         $enum5 = enum(int, enum, $enum2, 3);
         if ($enum3 ! null) {
             if ($int9 > 0 & $int9 <= enum_getoutputcount($enum3)) {
-                if (%varclan_2580 >= struct_param(enum(int, struct, $enum3, $int9), param_1567)) {
+                if (%clan_stronghold_tier >= struct_param(enum(int, struct, $enum3, $int9), param_1567)) {
                     if ($enum4 = null) {
                     } else if ($int10 > 0 & $int10 <= enum_getoutputcount($enum4)) {
-                        if (%varclan_2580 < struct_param(enum(int, struct, $enum4, $int10), param_1567)) {
+                        if (%clan_stronghold_tier < struct_param(enum(int, struct, $enum4, $int10), param_1567)) {
                             return(2);
                         }
                     } else {
@@ -64,7 +64,7 @@ if ($int7 > 0 & $int7 <= 3) {
                     }
                     if ($enum5 = null) {
                     } else if ($int11 > 0 & $int11 <= enum_getoutputcount($enum5)) {
-                        if (%varclan_2580 < struct_param(enum(int, struct, $enum5, $int11), param_1567)) {
+                        if (%clan_stronghold_tier < struct_param(enum(int, struct, $enum5, $int11), param_1567)) {
                             return(2);
                         }
                     } else {

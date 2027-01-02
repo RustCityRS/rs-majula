@@ -2,11 +2,11 @@
 [proc,clan_stronghold_main_open_building_by_hotspot_id_client](int $int0)
 if (op718 = 1) {
     ~clan_stronghold_main_hide_map_button_selected_layers;
-    switch_int (%varclan_2074) {
+    switch_int (%clan_stronghold_main_next_map_layout_varclan) {
         case 0, 1, 2, 3 :
-            ~clan_stronghold_main_show_map_button_selected_layer(%varclan_2074);
+            ~clan_stronghold_main_show_map_button_selected_layer(%clan_stronghold_main_next_map_layout_varclan);
         case default :
-            ~clan_stronghold_main_show_map_button_selected_layer(%varclan_2598);
+            ~clan_stronghold_main_show_map_button_selected_layer(%clan_stronghold_layout);
     }
     ~scrollbar_vertical(interface_1261:com_55, interface_1261:com_56, "aif_scrollbar_dragger_2,3", "aif_scrollbar_dragger_2,0", "aif_scrollbar_dragger_2,1", "aif_scrollbar_dragger_2,2", "aif_scrollbar_arrow_2,1", "aif_scrollbar_arrow_2,0");
     ~clientscript_4991;

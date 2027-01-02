@@ -6,7 +6,7 @@ def_component $component3 = ~clan_stronghold_main_hotspot_id_to_teleport_button_
 def_int $int4 = -1;
 def_int $int5 = -1;
 if (op718 = 1) {
-    $struct1 = ~clan_citadel_get_coord_struct(%varclan_2598, %varclan_2580);
+    $struct1 = ~clan_citadel_get_coord_struct(%clan_stronghold_layout, %clan_stronghold_tier);
     if ($struct1 = null) {
         return;
     }

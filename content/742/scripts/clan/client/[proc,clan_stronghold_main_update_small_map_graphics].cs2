@@ -6,7 +6,7 @@ def_graphic $graphic2 = null;
 def_graphic $graphic3 = null;
 def_int $int4 = 1;
 if (op718 = 1) {
-    $int4 = %varclan_2580;
+    $int4 = %clan_stronghold_tier;
     $graphic0 = ~clan_stronghold_main_get_map_graphic(0, 0, $int4);
     if ($graphic0 ! null) {
         if_setgraphic(interface_1259:com_24, $graphic0);

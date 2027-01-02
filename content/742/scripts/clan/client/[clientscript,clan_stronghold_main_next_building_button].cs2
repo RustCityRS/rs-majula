@@ -8,7 +8,7 @@ def_int $int4 = 0;
 def_int $int5 = 0;
 def_int $int6 = 100;
 if (op718 = 1) {
-    $int3 = %varclan_2580;
+    $int3 = %clan_stronghold_tier;
     $int4 = 0;
     while ($int4 = 0 & $int6 > 0) {
         $int6 = calc($int6 - 1);
@@ -38,7 +38,7 @@ if (op718 = 1) {
                 $int1 = 17;
                 $int4 = 1;
         }
-        if ($int4 = 0 & ~clan_stronghold_main_hotspot_type_to_wall_tier_req($int1) <= %varclan_2580) {
+        if ($int4 = 0 & ~clan_stronghold_main_hotspot_type_to_wall_tier_req($int1) <= %clan_stronghold_tier) {
             $int4 = 1;
         }
         $int0 = $int1;

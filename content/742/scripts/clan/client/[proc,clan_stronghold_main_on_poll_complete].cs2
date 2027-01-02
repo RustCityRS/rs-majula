@@ -3,8 +3,8 @@
 if (op718 = 1) {
     if_sethook1430(interface_1259:com_51, "clan_stronghold_main_onvarclantransmit");
     if_sethook1430(interface_1261:com_145, "clan_stronghold_main_onvarclantransmit");
-    %clan_stronghold_main_selected_layout_varp = %varclan_2074;
-    %clan_stronghold_main_selected_daynight_varp = %varclan_2075;
+    %clan_stronghold_main_selected_layout_varp = %clan_stronghold_main_next_map_layout_varclan;
+    %clan_stronghold_main_selected_daynight_varp = %clan_stronghold_main_next_map_daynight_varclan;
     ~clan_stronghold_main_map_layout_button_refresh;
     ~clientscript_4991;
     ~clan_stronghold_main_update_map_graphics;

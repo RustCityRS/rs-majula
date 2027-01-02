@@ -3,7 +3,7 @@
 def_struct $struct0 = null;
 if (op718 = 1) {
     ~clan_stronghold_main_hide_custom_spots;
-    $struct0 = ~clan_citadel_get_coord_struct(%varclan_2598, %varclan_2580);
+    $struct0 = ~clan_citadel_get_coord_struct(%clan_stronghold_layout, %clan_stronghold_tier);
     if ($struct0 = null) {
         return;
     }

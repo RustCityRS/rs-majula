@@ -15,11 +15,11 @@ def_int $int9 = 0;
 def_component $component10 = null;
 if (op718 = 1) {
     if (%clan_stronghold_main_map_next_week = 0) {
-        $struct1 = ~clan_citadel_get_coord_struct(%varclan_2598, %varclan_2580);
-        $struct2 = ~clan_citadel_get_npc_coord_struct(%varclan_2598, %varclan_2580);
+        $struct1 = ~clan_citadel_get_coord_struct(%clan_stronghold_layout, %clan_stronghold_tier);
+        $struct2 = ~clan_citadel_get_npc_coord_struct(%clan_stronghold_layout, %clan_stronghold_tier);
     } else {
-        $struct1 = ~clan_citadel_get_coord_struct(%varclan_2074, %varclan_2580);
-        $struct2 = ~clan_citadel_get_npc_coord_struct(%varclan_2074, %varclan_2580);
+        $struct1 = ~clan_citadel_get_coord_struct(%clan_stronghold_main_next_map_layout_varclan, %clan_stronghold_tier);
+        $struct2 = ~clan_citadel_get_npc_coord_struct(%clan_stronghold_main_next_map_layout_varclan, %clan_stronghold_tier);
     }
     if ($struct1 = null) {
         return;

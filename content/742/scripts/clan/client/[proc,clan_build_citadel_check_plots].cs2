@@ -1,6 +1,6 @@
 // 4785
 [proc,clan_build_citadel_check_plots]()(int)
-switch_int (%varclan_2580) {
+switch_int (%clan_stronghold_tier) {
     case 1 :
         if (~clan_build_check_plot_tier(1) < 1) {
             return(0);

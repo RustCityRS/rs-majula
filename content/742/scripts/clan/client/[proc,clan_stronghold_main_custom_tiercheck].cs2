@@ -14,7 +14,7 @@ if_sethide(interface_1258:com_596, true);
 if_sethide(interface_1258:com_600, true);
 if_sethide(interface_1258:com_604, true);
 if_sethide(interface_1258:com_608, true);
-if (%varclan_2580 > 1) {
+if (%clan_stronghold_tier > 1) {
     if_sethide(interface_1258:com_596, false);
     if_sethide(interface_1258:com_572, false);
     if_sethide(interface_1258:com_597, true);
@@ -29,7 +29,7 @@ if (%varclan_2580 > 1) {
     if_setonmouserepeat(interface_1258:com_573, "aif_tooltip(interface_1258:com_121, interface_1258:com_573, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)");
     if_setonmouseleave(interface_1258:com_573, "deltooltip(interface_1258:com_121)");
 }
-if (%varclan_2580 > 2) {
+if (%clan_stronghold_tier > 2) {
     if_sethide(interface_1258:com_560, false);
     if_sethide(interface_1258:com_568, false);
     if_sethide(interface_1258:com_576, false);
@@ -69,7 +69,7 @@ if (%varclan_2580 > 2) {
     if_setonmouserepeat(interface_1258:com_609, "aif_tooltip(interface_1258:com_121, interface_1258:com_609, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)");
     if_setonmouseleave(interface_1258:com_609, "deltooltip(interface_1258:com_121)");
 }
-if (%varclan_2580 > 3) {
+if (%clan_stronghold_tier > 3) {
     if_sethide(interface_1258:com_600, false);
     if_sethide(interface_1258:com_604, false);
     if_sethide(interface_1258:com_564, false);
@@ -96,7 +96,7 @@ if (%varclan_2580 > 3) {
     if_setonmouserepeat(interface_1258:com_593, "aif_tooltip(interface_1258:com_121, interface_1258:com_593, -1, $string0, 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 1, event_mousex, event_mousey)");
     if_setonmouseleave(interface_1258:com_593, "deltooltip(interface_1258:com_121)");
 }
-if (%varclan_2580 > 4) {
+if (%clan_stronghold_tier > 4) {
     if_sethide(interface_1258:com_580, false);
 } else {
     if_sethide(interface_1258:com_581, false);
