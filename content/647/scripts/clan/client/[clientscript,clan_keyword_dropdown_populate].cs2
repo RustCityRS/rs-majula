@@ -1,8 +1,8 @@
 // 4347
 [clientscript,clan_keyword_dropdown_populate]
 def_enum $enum0 = null;
-if (%varplayer_2136 > 0) {
-    $enum0 = enum(int, enum, enum_3703, %varplayer_2136);
+if (%clan_keyword_temp_cat_varp > 0) {
+    $enum0 = enum(int, enum, enum_3703, %clan_keyword_temp_cat_varp);
     if ($enum0 ! null) {
         if_sethide(clan_keywords:com_219, true);
         if_setscrollpos(clan_keywords:com_224, 0, 0);

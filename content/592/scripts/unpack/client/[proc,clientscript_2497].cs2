@@ -1,14 +1,14 @@
 // 2497
 [proc,clientscript_2497]()(int)
-if (%varplayer_1447 < 51) {
+if (%mob_rank < 51) {
     return(3);
-} else if (%varplayer_1447 < 101) {
+} else if (%mob_rank < 101) {
     return(4);
-} else if (%varplayer_1447 < 201) {
+} else if (%mob_rank < 201) {
     return(5);
-} else if (%varplayer_1447 < 301) {
+} else if (%mob_rank < 301) {
     return(7);
-} else if (%varplayer_1447 < 401) {
+} else if (%mob_rank < 401) {
     return(8);
 } else {
     return(9);

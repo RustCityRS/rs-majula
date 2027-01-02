@@ -38,9 +38,9 @@ if ($int0 < 10) {
         }
     }
     if ($int0 = 4) {
-        if (%varplayer_655 > 130) {
+        if (%fever_quest > 130) {
             return(2);
-        } else if (%varplayer_655 = 0) {
+        } else if (%fever_quest = 0) {
             return(0);
         } else {
             return(1);
@@ -538,9 +538,9 @@ if ($int0 < 60) {
         }
     }
     if ($int0 = 58) {
-        if (%varplayer_517 > 7) {
+        if (%mourning_quest > 7) {
             return(2);
-        } else if (%varplayer_517 = 0) {
+        } else if (%mourning_quest = 0) {
             return(0);
         } else {
             return(1);
@@ -594,9 +594,9 @@ if ($int0 < 70) {
         }
     }
     if ($int0 = 64) {
-        if (%varplayer_416 > 275) {
+        if (%onesmallfavour > 275) {
             return(2);
-        } else if (%varplayer_416 = 0) {
+        } else if (%onesmallfavour = 0) {
             return(0);
         } else {
             return(1);
@@ -668,14 +668,14 @@ if ($int0 < 80) {
         }
     }
     if ($int0 = 72) {
-        if (%varplayer_402 > 5) {
+        if (%roving_elves_quest > 5) {
             return(2);
-        } else if (%varplayer_402 = 0) {
+        } else if (%roving_elves_quest = 0) {
             return(0);
         } else {
             return(1);
         }
-        if (testbit(%roving_elves_bits, 3) = ^true & %varplayer_402 < 6) {
+        if (testbit(%roving_elves_bits, 3) = ^true & %roving_elves_quest < 6) {
             return(0);
         }
     }
@@ -689,9 +689,9 @@ if ($int0 < 80) {
         }
     }
     if ($int0 = 74) {
-        if (%varplayer_600 > 18) {
+        if (%deal_quest > 18) {
             return(2);
-        } else if (%varplayer_600 = 0) {
+        } else if (%deal_quest = 0) {
             return(0);
         } else {
             return(1);

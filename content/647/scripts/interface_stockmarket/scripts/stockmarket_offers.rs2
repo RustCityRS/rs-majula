@@ -50,12 +50,12 @@
 // shows "Retrieving details..." and no guide price while varp 1109 is null
 // (proc 594, sm_updateofferlayer): the server sends them.
 [label,stockmarket_view](int $slot)
-%varplayer_1112 = $slot;
+%stock_offerslot = $slot;
 if (stockmarket_isofferempty($slot) = true) {
-    %varplayer_1109 = null;
-    %varplayer_1113 = -1;
-    %varplayer_1111 = 1;
-    %varplayer_1110 = 0;
+    %stock_offeritem = null;
+    %stock_offertype = -1;
+    %stock_offerprice = 1;
+    %stock_offercount = 0;
     return;
 }
 ~stockmarket_setobj(stockmarket_getofferitem($slot));
@@ -71,11 +71,11 @@ if ($slot >= 2 & playermember = 0) {
 if (stockmarket_isofferempty($slot) = false) {
     return(false);
 }
-%varplayer_1112 = $slot;
-%varplayer_1109 = null;
-%varplayer_1111 = 1;
-%varplayer_1110 = 0;
-%varplayer_1113 = $type;
+%stock_offerslot = $slot;
+%stock_offeritem = null;
+%stock_offerprice = 1;
+%stock_offercount = 0;
+%stock_offertype = $type;
 ~stockmarket_unwarn;
 return(true);
 
@@ -99,7 +99,7 @@ if (~stockmarket_newoffer($slot, 0) = false) {
 [if_button1,stockmarket:com_190] @stockmarket_search;
 
 [label,stockmarket_search]
-if (%varplayer_1113 ! 0 | %varplayer_1112 < 0) {
+if (%stock_offertype ! 0 | %stock_offerslot < 0) {
     return;
 }
 if_opensub(objdialog, chattop:mes_layer_large);
@@ -107,10 +107,10 @@ runclientscript("objdialog_reset(\"Grand Exchange Item Search\")");
 p_objdialog;
 def_obj $obj = last_int;
 // Still making this buy offer?
-if (%varplayer_1113 ! 0 | %varplayer_1112 < 0) {
+if (%stock_offertype ! 0 | %stock_offerslot < 0) {
     return;
 }
-if (stockmarket_isofferempty(%varplayer_1112) = false) {
+if (stockmarket_isofferempty(%stock_offerslot) = false) {
     return;
 }
 ~stockmarket_setobj($obj);
@@ -133,10 +133,10 @@ if_setevents(stockside:inventory_layer, 0, 27, ~inv_ops(^if_op1, ^no_op, ^no_op,
 // guide price: 3ussM7P1j00 @ 380.5-382; 500 Guam tar give 500: 2uLy7NXh9aU
 // @ 16).
 [if_button1,stockside:inventory_layer]
-if (%varplayer_1113 ! 1 | %varplayer_1112 < 0) {
+if (%stock_offertype ! 1 | %stock_offerslot < 0) {
     return;
 }
-if (stockmarket_isofferempty(%varplayer_1112) = false) {
+if (stockmarket_isofferempty(%stock_offerslot) = false) {
     return;
 }
 def_obj $obj = inv_getobj(inv, last_slot);
@@ -153,7 +153,7 @@ if (stockmarket_guideprice($obj) = -1) {
     return;
 }
 ~stockmarket_setobj($obj);
-%varplayer_1110 = $count;
+%stock_offercount = $count;
 ~stockmarket_setprice_guide;
 
 // The page's obj: its examine text, its guide price, then the obj (the
@@ -161,8 +161,8 @@ if (stockmarket_guideprice($obj) = -1) {
 [proc,stockmarket_setobj](obj $obj)
 ~stockmarket_unwarn;
 if_settext(stockmarket:offeritem_desc, oc_desc($obj));
-%varplayer_1114 = stockmarket_guideprice($obj);
-%varplayer_1109 = $obj;
+%stock_offeritem_marketprice = stockmarket_guideprice($obj);
+%stock_offeritem = $obj;
 
 // The box "Warning: You're trying to sell an item for far less than its
 // guide price!" (stockmarket:warning_layer), shown by Confirm on a sell
@@ -201,15 +201,15 @@ return(false);
 ~stockmarket_unwarn;
 ~stockmarket_closesearch;
 ~stockmarket_closeside;
-%varplayer_1112 = -1;
-%varplayer_1113 = -1;
-%varplayer_1109 = null;
+%stock_offerslot = -1;
+%stock_offertype = -1;
+%stock_offeritem = null;
 
 // The sell page's backpack goes with the page. It is mounted over the side
 // panels, which only the server's close brings back (rs-engine
 // if_open_side).
 [proc,stockmarket_closeside]
-if (%varplayer_1113 ! 1) {
+if (%stock_offertype ! 1) {
     return;
 }
 inv_stoptransmit(stockside:inventory_layer);
@@ -226,7 +226,7 @@ inv_stoptransmit(stockside:inventory_layer);
 // The buy page's search goes with the page, as void-634's does
 // (clearSelection: "item_dialogue_close"), by its own clientscript.
 [proc,stockmarket_closesearch]
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     runclientscript("objdialog_close");
 }
 
@@ -235,13 +235,13 @@ if (%varplayer_1113 = 0) {
 // (clientscript 865; tooltips "Sell 10", "Sell 100", "Sell all":
 // cG25oPnwXBY @ 114-116, 2011-02-07).
 [if_button1,stockmarket:offercount_minus]
-if (%varplayer_1110 > 0) {
-    %varplayer_1110 = calc(%varplayer_1110 - 1);
+if (%stock_offercount > 0) {
+    %stock_offercount = calc(%stock_offercount - 1);
 }
 
 [if_button1,stockmarket:offercount_plus]
-if (%varplayer_1110 < ^max_32bit_int) {
-    %varplayer_1110 = calc(%varplayer_1110 + 1);
+if (%stock_offercount < ^max_32bit_int) {
+    %stock_offercount = calc(%stock_offercount + 1);
 }
 
 [if_button1,stockmarket:offercount_1] ~stockmarket_count_add(1);
@@ -249,69 +249,69 @@ if (%varplayer_1110 < ^max_32bit_int) {
 [if_button1,stockmarket:offercount_100] ~stockmarket_count_add(100);
 
 [if_button1,stockmarket:offercount_1000]
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     ~stockmarket_count_add(1000);
     return;
 }
-def_obj $obj = %varplayer_1109;
+def_obj $obj = %stock_offeritem;
 def_int $noted = 0;
 if ($obj ! oc_cert($obj)) {
     $noted = inv_total(inv, oc_cert($obj));
 }
-%varplayer_1110 = inv_total(inv, $obj);
-if (%varplayer_1110 <= 1000000000 & $noted <= 1000000000) {
-    %varplayer_1110 = calc(%varplayer_1110 + $noted);
+%stock_offercount = inv_total(inv, $obj);
+if (%stock_offercount <= 1000000000 & $noted <= 1000000000) {
+    %stock_offercount = calc(%stock_offercount + $noted);
 }
 
 [proc,stockmarket_count_add](int $n)
-if (%varplayer_1113 = 0) {
-    if (%varplayer_1110 <= calc(^max_32bit_int - $n)) {
-        %varplayer_1110 = calc(%varplayer_1110 + $n);
+if (%stock_offertype = 0) {
+    if (%stock_offercount <= calc(^max_32bit_int - $n)) {
+        %stock_offercount = calc(%stock_offercount + $n);
     }
 } else {
-    %varplayer_1110 = $n;
+    %stock_offercount = $n;
 }
 
 // "Edit Quantity". No 2010-11 recording shows its prompt: the count
 // dialog's own, "Enter amount:".
 [if_button1,stockmarket:offercount_set]
-if (%varplayer_1112 < 0) {
+if (%stock_offerslot < 0) {
     return;
 }
 p_countdialog;
 if (last_int >= 0) {
-    %varplayer_1110 = last_int;
+    %stock_offercount = last_int;
 }
 
 // Price (stock_offerprice_*), never under 1 gp; they do nothing until an
 // obj is chosen.
 [if_button1,stockmarket:offerprice_minus]
-if (%varplayer_1109 = null) {
+if (%stock_offeritem = null) {
     return;
 }
-%varplayer_1111 = max(calc(%varplayer_1111 - 1), 1);
+%stock_offerprice = max(calc(%stock_offerprice - 1), 1);
 
 [if_button1,stockmarket:offerprice_plus]
-if (%varplayer_1109 = null) {
+if (%stock_offeritem = null) {
     return;
 }
-if (%varplayer_1111 < ^max_32bit_int) {
-    %varplayer_1111 = calc(%varplayer_1111 + 1);
+if (%stock_offerprice < ^max_32bit_int) {
+    %stock_offerprice = calc(%stock_offerprice + 1);
 }
 
 // The guide price ("Set price to item's Guide Price": cG25oPnwXBY @ 100-123).
 [if_button1,stockmarket:offerprice_market]
-if (%varplayer_1109 = null) {
-    %varplayer_1111 = 1;
+if (%stock_offeritem = null) {
+    %stock_offerprice = 1;
     return;
 }
 ~stockmarket_setprice_guide;
 
 [proc,stockmarket_setprice_guide]
-if (%varplayer_1114 < 0) {
-    %varplayer_1111 = 1;
+if (%stock_offeritem_marketprice < 0) {
+    %stock_offerprice = 1;
 } else {
-    %varplayer_1111 = %varplayer_1114;
+    %stock_offerprice = %stock_offeritem_marketprice;
 }
 
 // -5% and +5% ("Decrease your offer price by 5%", "Raise your offer price by
@@ -321,17 +321,17 @@ if (%varplayer_1114 < 0) {
 [if_button1,stockmarket:offerprice_bigdecrease] ~stockmarket_price_scale(95);
 
 [proc,stockmarket_price_scale](int $percent)
-if (%varplayer_1109 = null) {
+if (%stock_offeritem = null) {
     return;
 }
 def_int $price = 0;
-if ($percent > 100 & %varplayer_1111 > 2045222520) {
+if ($percent > 100 & %stock_offerprice > 2045222520) {
     $price = ^max_32bit_int;
-} else if ($percent < 100 & %varplayer_1111 <= 1) {
+} else if ($percent < 100 & %stock_offerprice <= 1) {
     $price = 1;
 } else {
-    $price = scale($percent, 100, %varplayer_1111);
-    if ($price = %varplayer_1111) {
+    $price = scale($percent, 100, %stock_offerprice);
+    if ($price = %stock_offerprice) {
         if ($percent >= 100) {
             $price = calc($price + 1);
         } else {
@@ -339,24 +339,24 @@ if ($percent > 100 & %varplayer_1111 > 2045222520) {
         }
     }
 }
-%varplayer_1111 = $price;
+%stock_offerprice = $price;
 
 // "Enter custom price" (cG25oPnwXBY @ 100-123). Its prompt is "Enter the
 // price you wish to buy for:" (3ussM7P1j00 @ 520-524) or "... sell for:"
 // (wAtBnxSxgiA @ 205, August 2011). A price under 1 gp is not taken; no
 // recording shows one typed.
 [if_button1,stockmarket:offerprice_set]
-if (%varplayer_1109 = null) {
+if (%stock_offeritem = null) {
     return;
 }
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     runclientscript("meslayer_mode7(\"Enter the price you wish to buy for:\")");
 } else {
     runclientscript("meslayer_mode7(\"Enter the price you wish to sell for:\")");
 }
 p_countdialog;
 if (last_int >= 1) {
-    %varplayer_1111 = last_int;
+    %stock_offerprice = last_int;
 }
 
 // Confirm Offer ("Confirm this offer and return to the summary view":
@@ -364,22 +364,22 @@ if (last_int >= 1) {
 // the offer is placed, and the window goes back to the summary, where the
 // box shows "Submitting..." (3ussM7P1j00 @ 310). No chat message (@ 296-312).
 [if_button1,stockmarket:makeofferbutton]
-def_int $slot = %varplayer_1112;
-if ($slot < 0 | %varplayer_1113 = -1) {
+def_int $slot = %stock_offerslot;
+if ($slot < 0 | %stock_offertype = -1) {
     return;
 }
 if (stockmarket_isofferempty($slot) = false) {
     return;
 }
-def_obj $obj = %varplayer_1109;
+def_obj $obj = %stock_offeritem;
 if ($obj = null) {
     // Seen in August 2011 (wAtBnxSxgiA @ 190), on the same page as
     // February-May 2011's.
     mes("You must choose an item first.");
     return;
 }
-def_int $count = %varplayer_1110;
-def_int $price = %varplayer_1111;
+def_int $count = %stock_offercount;
+def_int $price = %stock_offerprice;
 // No recording shows a quantity of 0 confirmed, or a total the window
 // calls "Too high!": nothing happens.
 if ($count < 1 | $price < 1) {
@@ -388,7 +388,7 @@ if ($count < 1 | $price < 1) {
 if ($count > calc(^max_32bit_int / $price)) {
     return;
 }
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     def_int $total = calc($count * $price);
     if (inv_total(inv, coins) < $total) {
         // vxZTur6E5QE @ 456 (2011-04-23): after Confirm on a buy of 16 the
@@ -445,8 +445,8 @@ if (%varplayer_1113 = 0) {
 // (3ussM7P1j00 @ 393). What was not traded goes to the offer's collection
 // box, and its bar turns red (2uLy7NXh9aU @ 17-22; 3ussM7P1j00 @ 398).
 [if_button1,stockmarket:offerabort]
-if (%varplayer_1112 >= 0) {
-    ~stockmarket_abort_offer(%varplayer_1112);
+if (%stock_offerslot >= 0) {
+    ~stockmarket_abort_offer(%stock_offerslot);
 }
 
 [proc,stockmarket_abort_offer](int $slot)

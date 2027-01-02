@@ -109,14 +109,14 @@ spotanim_pl(fever_cannon_blast, 100, 0);
 %fever_cannon_gonna_blow = 1;
 mes("The cannon fires.");
 if ($ammo = ^fever_ammo_canister) {
-    if (%varplayer_655 = ^cabinfever_cannon_fixed) {
-        %varplayer_655 = ^cabinfever_cannon_fired;
-        ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+    if (%fever_quest = ^cabinfever_cannon_fixed) {
+        %fever_quest = ^cabinfever_cannon_fired;
+        ~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
         mes("The canister rips through the enemy ship's sails.");
     }
     return;
 }
-if (%varplayer_655 ! ^cabinfever_cannon_fired) {
+if (%fever_quest ! ^cabinfever_cannon_fired) {
     mes("The shot splashes harmlessly into the sea.");
     return;
 }
@@ -124,7 +124,7 @@ if (%varplayer_655 ! ^cabinfever_cannon_fired) {
 mes("The cannonball punches a hole through the enemy ship's hull!");
 if (%fever_holes_in_the_hull >= ^fever_holes_to_sink) {
     p_delay(2);
-    %varplayer_655 = ^cabinfever_sunk;
+    %fever_quest = ^cabinfever_sunk;
     mes("The enemy ship begins to sink!");
     p_teleport(^fever_mos_inn);
     queue(cabinfever_quest_complete, 0, 0);
@@ -148,7 +148,7 @@ p_delay(0);
 inv_del(inv, fever_cannon, 1);
 %fever_cannon = ^fever_cannon_ok;
 mes("You fit the new barrel to the cannon.");
-if (%varplayer_655 = ^cabinfever_plundered) {
-    %varplayer_655 = ^cabinfever_cannon_fixed;
-    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+if (%fever_quest = ^cabinfever_plundered) {
+    %fever_quest = ^cabinfever_cannon_fixed;
+    ~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
 }

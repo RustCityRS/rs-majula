@@ -1,6 +1,6 @@
 // 6746
 [proc,minigames_update_info]
-if (%varplayer_2752 < 1) {
+if (%omge_job_interface_id < 1) {
     ~minigames_clear_info;
     return;
 }
@@ -25,5 +25,5 @@ if ($enum3 = null) {
     ~minigames_clear_info;
     return;
 }
-$struct2 = enum(int, struct, $enum3, %varplayer_2752);
+$struct2 = enum(int, struct, $enum3, %omge_job_interface_id);
 ~minigames_populate_info($struct2);

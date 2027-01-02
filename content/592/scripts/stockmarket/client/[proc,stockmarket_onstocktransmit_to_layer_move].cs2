@@ -3,7 +3,7 @@
 def_int $int0 = 0;
 def_string $string0 = null;
 ~sm_hideall;
-if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %varplayer_1113 = -1) {
+if (%stock_offerslot = -1 | stockmarket_isofferempty(%stock_offerslot) = true & %stock_offertype = -1) {
     ~deltooltip_action(stockmarket:offertooltip);
     if_sethide(stockmarket:summarylayer, false);
     ~sm_drawallboxes;
@@ -15,25 +15,25 @@ if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %v
         ~deltooltip_action(~sm_getofferboxtooltip($int0));
         $int0 = calc($int0 + 1);
     }
-    if (stockmarket_isofferempty(%varplayer_1112) = false) {
+    if (stockmarket_isofferempty(%stock_offerslot) = false) {
         if_sethide(stockmarket:offerlayer, false);
         if_sethide(stockmarket:runninglayer, false);
-        ~sm_updateofferlayer(stockmarket_getoffertype(%varplayer_1112), stockmarket_getofferitem(%varplayer_1112), stockmarket_getoffercount(%varplayer_1112), stockmarket_getofferprice(%varplayer_1112));
-        ~sm_updaterunninglayer(%varplayer_1112);
-        if (stockmarket_getoffertype(%varplayer_1112) = 0) {
+        ~sm_updateofferlayer(stockmarket_getoffertype(%stock_offerslot), stockmarket_getofferitem(%stock_offerslot), stockmarket_getoffercount(%stock_offerslot), stockmarket_getofferprice(%stock_offerslot));
+        ~sm_updaterunninglayer(%stock_offerslot);
+        if (stockmarket_getoffertype(%stock_offerslot) = 0) {
             $string0 = "Maximum total cost of purchase";
         } else {
             $string0 = "Minimum total value of sale";
         }
         if_setonmouserepeat(stockmarket:totalvalue, "sm_offer_addtooltip(stockmarket:totalvalue, stockmarket:offertooltip, $string0, 25, 300)");
-        $string0 = ~tostring_spacer(calc(stockmarket_getoffercount(%varplayer_1112) * stockmarket_getofferprice(%varplayer_1112)), ",");
+        $string0 = ~tostring_spacer(calc(stockmarket_getoffercount(%stock_offerslot) * stockmarket_getofferprice(%stock_offerslot)), ",");
         if_settext(stockmarket:totalvalue, "<$string0> gp");
     } else {
         if_sethide(stockmarket:offerlayer, false);
         if_sethide(stockmarket:newofferlayer, false);
-        if (%varplayer_1113 = 0) {
+        if (%stock_offertype = 0) {
             if_sethide(stockmarket:buylayer, false);
-            if (%varplayer_1109 ! null) {
+            if (%stock_offeritem ! null) {
                 if_sethide(stockmarket:com_195, true);
                 if_sethide(stockmarket:com_196, true);
             } else {
@@ -43,7 +43,7 @@ if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %v
             $string0 = "Maximum total cost of purchase";
         } else {
             if_sethide(stockmarket:selllayer, false);
-            if (%varplayer_1109 ! null) {
+            if (%stock_offeritem ! null) {
                 if_sethide(stockmarket:com_199, true);
             } else {
                 if_sethide(stockmarket:com_199, false);
@@ -51,16 +51,16 @@ if (%varplayer_1112 = -1 | stockmarket_isofferempty(%varplayer_1112) = true & %v
             $string0 = "Minimum total value of sale";
         }
         if_setonmouserepeat(stockmarket:totalvalue, "sm_offer_addtooltip(stockmarket:totalvalue, stockmarket:offertooltip, $string0, 25, 300)");
-        if (%varplayer_1111 > 0) {
-            if (%varplayer_1110 > calc(^max_32bit_int / %varplayer_1111)) {
+        if (%stock_offerprice > 0) {
+            if (%stock_offercount > calc(^max_32bit_int / %stock_offerprice)) {
                 if_settext(stockmarket:totalvalue, "Too high!");
             } else {
-                $string0 = ~tostring_spacer(calc(%varplayer_1110 * %varplayer_1111), ",");
+                $string0 = ~tostring_spacer(calc(%stock_offercount * %stock_offerprice), ",");
                 if_settext(stockmarket:totalvalue, "<$string0> gp");
             }
         } else {
             if_settext(stockmarket:totalvalue, "0 gp");
         }
-        ~sm_updateofferlayer(%varplayer_1113, %varplayer_1109, %varplayer_1110, %varplayer_1111);
+        ~sm_updateofferlayer(%stock_offertype, %stock_offeritem, %stock_offercount, %stock_offerprice);
     }
 }

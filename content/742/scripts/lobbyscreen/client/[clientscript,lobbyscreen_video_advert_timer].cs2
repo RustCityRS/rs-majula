@@ -1,10 +1,10 @@
 // 1999
 [clientscript,lobbyscreen_video_advert_timer](component $component0, boolean $boolean1, int $int2, int $int3, int $int4, int $int5, int $int6, int $int7, int $int8)
-def_int $int9 = %varplayer_2525;
-def_int $int10 = %varplayer_2526;
-def_int $int11 = %varplayer_2527;
-def_int $int12 = %varplayer_2528;
-if ($int3 = 0 & ($int10 ! 0 | $int11 ! 0 | $int12 ! 0 | %varplayer_2525 ! 0)) {
+def_int $int9 = %lobbyscreen_account_creation_runeday;
+def_int $int10 = %lobbyscreen_trial_expires;
+def_int $int11 = %lobbyscreen_member_expires;
+def_int $int12 = %lobbyscreen_current_minute;
+if ($int3 = 0 & ($int10 ! 0 | $int11 ! 0 | $int12 ! 0 | %lobbyscreen_account_creation_runeday ! 0)) {
     $int3 = 1;
 }
 if ($int3 = 1) {

@@ -1,5 +1,5 @@
 //! Cabin Fever at 647: the hull repair that moves the quest on, and the sinking that ends it. The
-//! stage numbers are this port's (the cache gives only varplayer_655 and its complete value 140;
+//! stage numbers are this port's (the cache gives only fever_quest and its complete value 140;
 //! see content/647/scripts/quests/quest_cabinfever/configs). The minigame's tiles are the map
 //! l28_75's (origin 1792, 4800).
 
@@ -107,7 +107,7 @@ fn sealing_the_last_hole_plugs_the_hull() {
         // Our ship's third hole: level 0, 24,30 of l28_75.
         let (x, z) = (1792 + 24, 4800 + 30);
         engine.harness_telejump(client.pid, x, 0, z - 1);
-        set(engine, &client, "varplayer_655", 30);
+        set(engine, &client, "fever_quest", 30);
         set(engine, &client, "fever_hole_1", 2);
         set(engine, &client, "fever_hole_2", 2);
         set(engine, &client, "fever_hole_3", 1);
@@ -130,7 +130,7 @@ fn sealing_the_last_hole_plugs_the_hull() {
             engine.tick();
         }
         assert_eq!(get(engine, &client, "fever_hole_3"), 2, "sealed");
-        assert_eq!(get(engine, &client, "varplayer_655"), 40, "holes plugged");
+        assert_eq!(get(engine, &client, "fever_quest"), 40, "holes plugged");
         assert_eq!(total(engine, &client, "swamppaste"), 0, "the paste is used");
         let errors = engine.script_errors.take();
         assert!(errors.is_empty(), "{errors:?}");
@@ -150,7 +150,7 @@ fn the_third_cannonball_sinks_the_enemy_and_ends_the_quest() {
         // Our cannon: level 1, 24,33 of l28_75.
         let (x, z) = (1792 + 24, 4800 + 33);
         engine.harness_telejump(client.pid, x - 1, 1, z);
-        set(engine, &client, "varplayer_655", 70);
+        set(engine, &client, "fever_quest", 70);
         set(engine, &client, "fever_holes_in_the_hull", 2);
         set(engine, &client, "fever_cannon_ammo", 2);
         set(engine, &client, "fever_cannon", 3);
@@ -164,7 +164,7 @@ fn the_third_cannonball_sinks_the_enemy_and_ends_the_quest() {
         for _ in 0..30 {
             engine.tick();
         }
-        assert_eq!(get(engine, &client, "varplayer_655"), 140, "complete");
+        assert_eq!(get(engine, &client, "fever_quest"), 140, "complete");
         assert_eq!(get(engine, &client, "qp"), qp + 2, "two quest points");
         assert_eq!(total(engine, &client, "fever_piracy_book"), 1, "the book");
         let errors = engine.script_errors.take();

@@ -660,7 +660,7 @@ if (%rand_rewards_fade = 0 & %rand_total_party_combat_points ! 0) {
         if ($int8 = 0) {
             %rand_audio_varc = $int0;
         }
-        if (%varplayer_1780 < 2000000000) {
+        if (%rand_reward_tokens < 2000000000) {
             if_settext(rand_dungeon_rewards_v2:tokens_count, "<tostring(calc(($int0 + scale($int8, 100, calc($int1 - $int0)) + 5) / 100))>%");
             if (calc(($int0 + scale($int8, 100, calc($int1 - $int0)) + 5) / 100) ! %rand_audio_varc) {
                 sound_synth(synth_8800, 1, 0);

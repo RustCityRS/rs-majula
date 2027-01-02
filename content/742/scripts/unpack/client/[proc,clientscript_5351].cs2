@@ -108,18 +108,18 @@ if ($struct0 ! null) {
         case 9 :
             $intbool30 = testbit(%varplayer_2540, $int33);
         case 2 :
-            $intbool30 = testbit(%varplayer_2230, $int33);
+            $intbool30 = testbit(%loy_shop_perm_emote, $int33);
             $int42 = 1;
         case 3 :
             $intbool30 = testbit(%varplayer_2231, $int33);
         case 4 :
             if ($int33 < 16) {
-                $intbool30 = testbit(%varplayer_2232, $int33);
+                $intbool30 = testbit(%loy_shop_perm1, $int33);
             } else {
-                $intbool30 = testbit(%varplayer_2447, calc($int33 - 16));
+                $intbool30 = testbit(%loy_shop_perm2, calc($int33 - 16));
             }
         case 5 :
-            $intbool30 = testbit(%varplayer_2232, calc($int33 + 16));
+            $intbool30 = testbit(%loy_shop_perm1, calc($int33 + 16));
             $int42 = 1;
     }
     if ($intbool30 = ^false) {

@@ -32,9 +32,9 @@ p_delay(4);
 %fever_fuse_1 = 0;
 %fever_fuse_2 = 0;
 %fever_enemy_cannon = 1;
-if (%varplayer_655 = ^cabinfever_boarded) {
-    %varplayer_655 = ^cabinfever_enemy_cannon_down;
-    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+if (%fever_quest = ^cabinfever_boarded) {
+    %fever_quest = ^cabinfever_enemy_cannon_down;
+    ~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
 }
 mes("The powder explodes and the enemy cannon is destroyed.");
 

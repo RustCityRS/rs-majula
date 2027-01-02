@@ -96,9 +96,9 @@ fn talk(
 
 /// The Beginner, Easy and Medium sets' Tasks, every bit: varps 1256, 1257 and 1258.
 const SETS: [(&str, i32); 3] = [
-    ("varplayer_1256", 0x007f_ffff),
-    ("varplayer_1257", 0x000f_ffff),
-    ("varplayer_1258", 0x0000_0fff),
+    ("atlum_task1", 0x007f_ffff),
+    ("atlum_task2", 0x000f_ffff),
+    ("atlum_task3", 0x0000_0fff),
 ];
 const CLAIMED: i32 = 1 << 30;
 const MORGAN_THE_MERRIER: i32 = 1 << 17;
@@ -180,7 +180,7 @@ fn explorer_jack_rewards_the_beginner_tasks() {
             "{talk:?}"
         );
         assert_eq!(done, ["Must Be Funny in a Rich Man's World"], "{talk:?}");
-        assert_eq!(varbit(engine, &client, "varplayer_1256", 30, 1), 1);
+        assert_eq!(varbit(engine, &client, "atlum_task1", 30, 1), 1);
         assert_eq!(
             varbit(engine, &client, "emote_access", 12, 1),
             1,
@@ -195,7 +195,7 @@ fn explorer_jack_has_nothing_for_an_unfinished_set() {
     runner::on_loaded_engine(|engine| {
         let (mut client, nid) = beside(engine, "t10_jack_no", "atlum_explorer_jack", &[]);
         // All but Beginner Task bit 5.
-        set_varp(engine, &client, "varplayer_1256", SETS[0].1 & !(1 << 5));
+        set_varp(engine, &client, "atlum_task1", SETS[0].1 & !(1 << 5));
         client.op_npc(3, nid);
         let (talk, _) = talk(engine, &mut client, &[LEAVE]);
         assert!(talk.said(LEAVE), "{talk:?}");
@@ -218,7 +218,7 @@ fn a_reward_wants_space_for_ring_and_lamp() {
                 .any(|m| m == "You don't have enough inventory space."),
             "{talk:?}"
         );
-        assert_eq!(varbit(engine, &client, "varplayer_1256", 30, 1), 0);
+        assert_eq!(varbit(engine, &client, "atlum_task1", 30, 1), 0);
         assert_eq!(total(engine, &client, "inv", "atlum_ring_easy"), 0);
     });
 }
@@ -444,9 +444,9 @@ fn the_rings_low_alchemy_needs_no_runes() {
             // The runes the spell would have cast with, yes; and the window is still open.
             cast(engine, &mut client, 2, "naturerune");
             assert_eq!(total(engine, &client, "inv", "naturerune"), 2);
-            assert_eq!(varbit(engine, &client, "varplayer_1258", 23, 5), 2);
+            assert_eq!(varbit(engine, &client, "atlum_task3", 23, 5), 2);
             // Thirty a day.
-            set_varp(engine, &client, "varplayer_1258", 30 << 23);
+            set_varp(engine, &client, "atlum_task3", 30 << 23);
             cast(engine, &mut client, 2, "naturerune");
             assert_eq!(total(engine, &client, "inv", "naturerune"), 2);
         }

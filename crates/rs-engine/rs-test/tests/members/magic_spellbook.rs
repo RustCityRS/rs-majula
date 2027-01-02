@@ -482,7 +482,7 @@ fn target_of(engine: &mut Engine, caster: &HarnessClient, aid: i32) -> HarnessCl
         .expect("login");
     engine.tick();
     engine.harness_telejump(target.pid, TILE.0 + 1, 0, TILE.1);
-    set_varp(engine, target.pid, "varplayer_427", aid);
+    set_varp(engine, target.pid, "option_aid", aid);
     engine.tick();
     target.packets();
     let _ = caster;

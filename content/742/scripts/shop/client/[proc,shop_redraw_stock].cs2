@@ -34,7 +34,7 @@ while ($int5 < inv_size($inv0)) {
         }
         if (cc_find($component3, $int5) = true) {
             $int7 = ~buyprice($obj8);
-            if (%varplayer_2565 = 1) {
+            if (%shop_filter = 1) {
                 if (testbit(%shop_inventory_sell_status, $int5) = ^false) {
                     $int7 = -1;
                 } else {
@@ -50,15 +50,15 @@ while ($int5 < inv_size($inv0)) {
             }
         }
         if ($component4 ! null & cc_find($component4, $int5) = true) {
-            if (%varplayer_2565 = 1 & $int7 = -1) {
+            if (%shop_filter = 1 & $int7 = -1) {
                 cc_setgraphic("km_shopitems,0");
             } else {
                 cc_setgraphic(enum(obj, graphic, enum_200, %shop_currency));
             }
         }
     } else if (cc_find($component1, $int5) = true & cc_getgraphic ! null) {
-        ~shop_draw_list(%shop, %shop_sample, %varplayer_2565, %shop_verbose_mode);
-        if (%varplayer_2563 = $int5) {
+        ~shop_draw_list(%shop, %shop_sample, %shop_filter, %shop_verbose_mode);
+        if (%shop_last_viewed_slot = $int5) {
             ~shop_clear_item_info;
         }
         return;

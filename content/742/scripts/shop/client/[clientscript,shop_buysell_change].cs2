@@ -1,12 +1,12 @@
 // 6074
 [clientscript,shop_buysell_change](int $int0)
-def_int $int1 = %varplayer_2564;
+def_int $int1 = %shop_last_viewed_buyamt;
 def_int $int2 = ^max_32bit_int;
 def_obj $obj3 = null;
 def_int $int4 = 0;
-if (%varplayer_2561 ! null & %varplayer_2563 ! -1) {
-    $obj3 = inv_getobj(%varplayer_2561, %varplayer_2563);
-    if (%varplayer_2561 = inv) {
+if (%shop_last_viewed_inventory ! null & %shop_last_viewed_slot ! -1) {
+    $obj3 = inv_getobj(%shop_last_viewed_inventory, %shop_last_viewed_slot);
+    if (%shop_last_viewed_inventory = inv) {
         $int2 = 500;
         $int4 = ~sellprice($obj3);
     } else {
@@ -15,8 +15,8 @@ if (%varplayer_2561 ! null & %varplayer_2563 ! -1) {
     if (%shop = naffstaffshop & $obj3 = battlestaff) {
         $int2 = ~battlestaff_number;
     } else if ($obj3 ! null) {
-        $int2 = min($int2, inv_total(%varplayer_2561, $obj3));
-        if (oc_stackable($obj3) = false & %varplayer_2561 ! inv) {
+        $int2 = min($int2, inv_total(%shop_last_viewed_inventory, $obj3));
+        if (oc_stackable($obj3) = false & %shop_last_viewed_inventory ! inv) {
             $int2 = min($int2, inv_freespace(inv));
         }
     } else {

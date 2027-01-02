@@ -1,6 +1,6 @@
 // 598
 [clientscript,stock_offercount_1]
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     if (%stock_offercount_visible <= 2147483646) {
         %stock_offercount_visible = calc(%stock_offercount_visible + 1);
     }

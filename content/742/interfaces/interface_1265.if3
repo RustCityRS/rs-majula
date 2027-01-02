@@ -527,7 +527,7 @@ op1=Verbose
 onload=shop_filter_button(event_com, 0)
 onmouseover=shop_filter_button(event_com, 1)
 onmouseleave=shop_filter_button(event_com, 0)
-onvartransmit=shop_filter_button(event_com, 0){varplayer_1078}
+onvartransmit=shop_filter_button(event_com, 0){shop_multipurpose}
 onop=shop_redraw_filter(1)
 onmouserepeat=aif_tooltip(interface_1265:com_89, event_com, -1, "Display full names of items", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
@@ -545,7 +545,7 @@ op1=Compact
 onload=shop_filter_button(event_com, 0)
 onmouseover=shop_filter_button(event_com, 1)
 onmouseleave=shop_filter_button(event_com, 0)
-onvartransmit=shop_filter_button(event_com, 0){varplayer_1078}
+onvartransmit=shop_filter_button(event_com, 0){shop_multipurpose}
 onop=shop_redraw_filter(0)
 onmouserepeat=aif_tooltip(interface_1265:com_89, event_com, -1, "Display only icons of items", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 3, event_mousex, event_mousey)
 
@@ -983,7 +983,7 @@ width=512
 height=334
 candrop=yes
 onload=shop_startup
-onvartransmit=shop_draw{varplayer_1078, varplayer_2565}
+onvartransmit=shop_draw{shop_multipurpose, shop_filter}
 
 // 1265:91
 [com_91]
@@ -991,7 +991,7 @@ type=layer
 width=512
 height=334
 layer=com_90
-onvartransmit=shop_buysell_amount{varplayer_2564}
+onvartransmit=shop_buysell_amount{shop_last_viewed_buyamt}
 
 // 1265:92
 [com_92]
@@ -999,7 +999,7 @@ type=layer
 width=512
 height=334
 layer=com_90
-onvartransmit=shop_refresh_item_info{varplayer_2561, varplayer_2563, varplayer_2562}
+onvartransmit=shop_refresh_item_info{shop_last_viewed_inventory, shop_last_viewed_slot, shop_last_viewed_item}
 onvarctransmit=shop_refresh_item_info{shop_item_info, varclient_1877}
 onvarcstrtransmit=shop_refresh_item_info{shop_item_description, objreq_wearable, objreq_useable}
 

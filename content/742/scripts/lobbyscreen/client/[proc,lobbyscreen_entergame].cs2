@@ -51,8 +51,8 @@ if (~clientscript_2727 = true & %loginscreen_pvp_warned = 0) {
 %loginscreen_hopblocked_time = 0;
 %lobby_video_ad_started = false;
 ~lobbyscreen_loginbutton_text(0);
-if (%varplayer_2523 > 0) {
-    ~clientscript_5861(%varplayer_2523);
+if (%lobbyscreen_world_switch > 0) {
+    ~clientscript_5861(%lobbyscreen_world_switch);
 }
 unknown_command_5612;
 def_int $int9 = detailget_soundvol;

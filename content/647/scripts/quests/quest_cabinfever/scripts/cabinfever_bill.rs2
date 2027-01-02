@@ -9,11 +9,11 @@ if (coordx(coord) >= 3712) {
 @fever_bill_inn;
 
 [label,fever_bill_inn]
-if (%varplayer_655 = ^cabinfever_not_started) {
+if (%fever_quest = ^cabinfever_not_started) {
     @fever_bill_start;
 }
 // 289 has no Cabin Fever; 2014 transcript, "Port Phasmatys inn" under "After abandoning ship"
-if (%varplayer_655 = ^cabinfever_started) {
+if (%fever_quest = ^cabinfever_started) {
     ~chatnpc("<p,angry>Let me finish my drink, landlubber!");
     ~chatnpc("<p,angry>If ye ain't up te scratch as a pirate I may not get another one.");
     ~chatplayer("<p,neutral>Aye aye Cap'n!");
@@ -93,8 +93,8 @@ if (~fever_requirements_met = false) {
 ~chatnpc("<p,neutral>I'm all ready te get underway, and I'll see ye onboard when yer ready te go too.");
 ~chatplayer("<p,happy>You won't... err... I mean ye'll not regret it Cap'n!");
 ~chatnpc("<p,neutral>I'm sure I won't.");
-%varplayer_655 = ^cabinfever_started;
-~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+%fever_quest = ^cabinfever_started;
+~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
 
 // requirements (runescape.wiki Cabin Fever, rev 524234): Pirate's Treasure, A Rum Deal, 42 Agility,
 // 45 Crafting, 50 Smithing and 40 Ranged, all from base levels. A Rum Deal's stage varp is the cache's
@@ -112,7 +112,7 @@ if (stat_base(agility) < 42 | stat_base(crafting) < 45 | stat_base(smithing) < 5
 return(true);
 
 [label,fever_bill_deck]
-if (%varplayer_655 = ^cabinfever_not_started) {
+if (%fever_quest = ^cabinfever_not_started) {
     @fever_bill_start;
 }
 // the boarding dialogue, "On board the ship"
@@ -121,7 +121,7 @@ if (%varplayer_655 = ^cabinfever_not_started) {
 ~chatnpc("<p,neutral>Well, I had the feelin' ye might have run off when ye realised how much of a task ye had ahead of ye.");
 ~chatplayer("<p,happy>Don't ye worry about me, Cap'n! I'm the scurviest, throat-cuttinest pirate to ever walk the mainplank! Arr!");
 ~chatnpc("<p,neutral>Aye, I should have remembered ye was eager.");
-if (%varplayer_655 > ^cabinfever_started) {
+if (%fever_quest > ^cabinfever_started) {
     ~chatnpc("<p,angry>All right <text_gender("lad", "lass")>, let's try this again. This time, try not te run away!");
 } else {
     ~chatnpc("<p,quiz>Ye all ready to go <text_gender("lad", "lass")>?");
@@ -133,9 +133,9 @@ if ($choice = 2) {
     return;
 }
 ~chatplayer("<p,happy>Let's go Cap'n!");
-if (%varplayer_655 = ^cabinfever_started) {
-    %varplayer_655 = ^cabinfever_boarded;
-    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+if (%fever_quest = ^cabinfever_started) {
+    %fever_quest = ^cabinfever_boarded;
+    ~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
 }
 // 2014 transcript: the sailing cutscene's dialogue is missing from it, and no 2011 recording was found
 p_teleport(^fever_start_deck);
@@ -165,7 +165,7 @@ p_teleport(^fever_pp_dock);
 
 // the minigame's Bill: the ship in the fight (npc 3158, ops Talk-to and Return-Home)
 [opnpc1,bill_teach_3158]
-switch_int(%varplayer_655) {
+switch_int(%fever_quest) {
     case ^cabinfever_boarded : @fever_bill_boarded;
     case ^cabinfever_enemy_cannon_down : @fever_bill_holes;
     case ^cabinfever_holes_plugged : @fever_bill_plunder;

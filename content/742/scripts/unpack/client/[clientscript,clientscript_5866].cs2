@@ -1,6 +1,6 @@
 // 5866
 [clientscript,clientscript_5866]
-def_struct $struct0 = enum(int, struct, enum_2252, %varplayer_1385);
+def_struct $struct0 = enum(int, struct, enum_2252, %ql4_quest_viewing_perm);
 if ($struct0 = null | struct_param($struct0, param_694) ! 1) {
     if_sethide(questlist_v4:com_385, true);
     cc_deleteall(questlist_v4:com_385);

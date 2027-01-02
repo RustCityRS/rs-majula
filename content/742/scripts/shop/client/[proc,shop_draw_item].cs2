@@ -39,7 +39,7 @@ if ($int3 = 0) {
     $graphic17 = graphic_10456;
 }
 cc_setsize($int15, 52, ^setsize_abs, ^setsize_abs);
-if ($inv0 = %varplayer_2561 & $int1 = %varplayer_2563) {
+if ($inv0 = %shop_last_viewed_inventory & $int1 = %shop_last_viewed_slot) {
     cc_setgraphic($graphic17);
     cc_setonmouseover("shop_item_hover($int3, 1, 1, event_com, event_comsubid)");
     cc_setonmouseleave("shop_item_hover($int3, 1, 0, event_com, event_comsubid)");

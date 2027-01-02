@@ -5,4 +5,4 @@ def_colour $colour6 = calc(($int5 - $int4) * 64 / $int5);
 if_setcolour($component0, $colour6);
 %colour_picker_h_varp = calc($colour6 % 64);
 ~colour_picker_set_line($int4);
-if_setcolour($component2, op879(%varplayer_2347));
+if_setcolour($component2, op879(%colour_picker_colour));

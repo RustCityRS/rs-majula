@@ -23,7 +23,7 @@ if ($overview = true & (($state = 0 & $op = 1) | ($state ! 0 & $op = 2))) {
     if_sethide(questlist_v4:com_1, true);
     if_sethide(questlist_v4:com_3, true);
     if_sethide(questlist_v4:com_4, false);
-    %varplayer_1385 = $quest;
+    %ql4_quest_viewing_perm = $quest;
     %ql4_quest = $struct;
     // The requirements line's text; its arrival also runs clientscript_4011 again, which lays
     // the first lines out beside the quest's icon (clientscript_4249 sizes them before it

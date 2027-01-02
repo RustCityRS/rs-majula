@@ -1,6 +1,6 @@
 // 6234
 [proc,mtxrecol_create_col_boxes]
-if (%varplayer_2623 = null) {
+if (%mtxrecol_struct = null) {
     return;
 }
 def_struct $struct0 = null;
@@ -12,37 +12,37 @@ while ($int1 < enum_getoutputcount(enum_5868)) {
     $component2 = enum(int, component, enum_5868, $int1);
     if ($component2 ! null) {
         if ($int1 = 0) {
-            $struct0 = struct_param(%varplayer_2623, param_2483);
+            $struct0 = struct_param(%mtxrecol_struct, param_2483);
         } else if ($int1 = 1) {
-            $struct0 = struct_param(%varplayer_2623, param_2484);
+            $struct0 = struct_param(%mtxrecol_struct, param_2484);
         } else if ($int1 = 2) {
-            $struct0 = struct_param(%varplayer_2623, param_2485);
+            $struct0 = struct_param(%mtxrecol_struct, param_2485);
         } else if ($int1 = 3) {
-            $struct0 = struct_param(%varplayer_2623, param_2486);
+            $struct0 = struct_param(%mtxrecol_struct, param_2486);
         } else if ($int1 = 4) {
-            $struct0 = struct_param(%varplayer_2623, param_2487);
+            $struct0 = struct_param(%mtxrecol_struct, param_2487);
         } else if ($int1 = 5) {
-            $struct0 = struct_param(%varplayer_2623, param_2488);
+            $struct0 = struct_param(%mtxrecol_struct, param_2488);
         } else if ($int1 = 6) {
-            $struct0 = struct_param(%varplayer_2623, param_2489);
+            $struct0 = struct_param(%mtxrecol_struct, param_2489);
         } else if ($int1 = 7) {
-            $struct0 = struct_param(%varplayer_2623, param_2490);
+            $struct0 = struct_param(%mtxrecol_struct, param_2490);
         } else if ($int1 = 8) {
-            $struct0 = struct_param(%varplayer_2623, param_2491);
+            $struct0 = struct_param(%mtxrecol_struct, param_2491);
         } else if ($int1 = 9) {
-            $struct0 = struct_param(%varplayer_2623, param_2492);
+            $struct0 = struct_param(%mtxrecol_struct, param_2492);
         } else if ($int1 = 10) {
-            $struct0 = struct_param(%varplayer_2623, param_2493);
+            $struct0 = struct_param(%mtxrecol_struct, param_2493);
         } else if ($int1 = 11) {
-            $struct0 = struct_param(%varplayer_2623, param_2494);
+            $struct0 = struct_param(%mtxrecol_struct, param_2494);
         } else if ($int1 = 12) {
-            $struct0 = struct_param(%varplayer_2623, param_2495);
+            $struct0 = struct_param(%mtxrecol_struct, param_2495);
         } else if ($int1 = 13) {
-            $struct0 = struct_param(%varplayer_2623, param_2496);
+            $struct0 = struct_param(%mtxrecol_struct, param_2496);
         } else if ($int1 = 14) {
-            $struct0 = struct_param(%varplayer_2623, param_2497);
+            $struct0 = struct_param(%mtxrecol_struct, param_2497);
         } else if ($int1 = 15) {
-            $struct0 = struct_param(%varplayer_2623, param_2498);
+            $struct0 = struct_param(%mtxrecol_struct, param_2498);
         }
         if ($struct0 ! null) {
             cc_create($component2, ^iftype_rectangle, $int3);

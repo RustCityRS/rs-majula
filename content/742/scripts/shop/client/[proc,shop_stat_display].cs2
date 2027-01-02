@@ -1,6 +1,6 @@
 // 6111
 [proc,shop_stat_display]
-def_obj $obj0 = inv_getobj(%varplayer_2561, %varplayer_2563);
+def_obj $obj0 = inv_getobj(%shop_last_viewed_inventory, %shop_last_viewed_slot);
 def_int $int1 = op447($obj0);
 if ($int1 = -1) {
     return;

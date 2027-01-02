@@ -6,4 +6,4 @@ def_int $int7 = calc($int3 * 128 / if_getwidth($component0));
 %colour_picker_s_varp = calc($int6 % 8);
 %colour_picker_l_varp = calc($int7 % 128);
 ~colour_picker_set_crosshairs($int3, $int4);
-if_setcolour($component2, op879(%varplayer_2347));
+if_setcolour($component2, op879(%colour_picker_colour));

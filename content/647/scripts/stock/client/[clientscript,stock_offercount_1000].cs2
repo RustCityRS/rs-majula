@@ -2,14 +2,14 @@
 [clientscript,stock_offercount_1000]
 def_int $int0 = 0;
 def_int $int1 = 0;
-if (%varplayer_1113 = 0) {
+if (%stock_offertype = 0) {
     if (%stock_offercount_visible <= 2147482647) {
         %stock_offercount_visible = calc(%stock_offercount_visible + 1000);
     }
 } else {
-    $int0 = inv_total(inv, %varplayer_1109);
-    if (%varplayer_1109 ! oc_cert(%varplayer_1109)) {
-        $int1 = inv_total(inv, oc_cert(%varplayer_1109));
+    $int0 = inv_total(inv, %stock_offeritem);
+    if (%stock_offeritem ! oc_cert(%stock_offeritem)) {
+        $int1 = inv_total(inv, oc_cert(%stock_offeritem));
     }
     %stock_offercount_visible = $int0;
     if (%stock_offercount_visible <= 1000000000 & $int1 <= 1000000000) {

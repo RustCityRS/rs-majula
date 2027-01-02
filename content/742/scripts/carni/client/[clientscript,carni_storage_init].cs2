@@ -2,7 +2,7 @@
 [clientscript,carni_storage_init](component $component0)
 def_int $int1 = enum_getoutputcount(enum_5918);
 if_setoninvtransmit($component0, "carni_storage_refresh($component0, $int1){inv}");
-if_setonvartransmit($component0, "carni_storage_refresh($component0, $int1){varplayer_2644, varplayer_2645}");
+if_setonvartransmit($component0, "carni_storage_refresh($component0, $int1){carnilleanrising, carni_perm}");
 cc_deleteall($component0);
 def_int $int2 = 0;
 def_obj $obj3 = null;

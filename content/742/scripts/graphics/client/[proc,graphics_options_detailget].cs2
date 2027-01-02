@@ -47,7 +47,7 @@ switch_struct ($struct0) {
     case struct_2841 :
         return(%varclient_1701);
     case struct_11452 :
-        if (playermember = false | %varplayer_2526 = %varplayer_2527 | getwindowmode = ^windowmode_small | worldlist_specific_thisworld = 906) {
+        if (playermember = false | %lobbyscreen_trial_expires = %lobbyscreen_member_expires | getwindowmode = ^windowmode_small | worldlist_specific_thisworld = 906) {
             return(-1);
         }
         if (%varclient_2010 = -1) {

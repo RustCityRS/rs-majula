@@ -88,7 +88,7 @@ y=26
 width=176
 height=185
 onload=rden2_overlay_setup
-onvartransmit=rden2_overlay_update{varplayer_2449, varplayer_2451, varplayer_2450}
+onvartransmit=rden2_overlay_update{rden2, rden2_temp2, rden2_temp}
 onvarctransmit=rden2_overlay_update{rden2_apparatus_held, rden2_reagents, rden2_catalyst_held}
 
 // 1180:11
@@ -2199,7 +2199,7 @@ layer=com_195
 colour=0xffffff
 trans=192
 onload=rden2_minimap_position_highlights
-onvartransmit=rden2_minimap_position_highlights{varplayer_2450, varplayer_2451}
+onvartransmit=rden2_minimap_position_highlights{rden2_temp, rden2_temp2}
 ontimer=rden2_minimap_flash_highlights
 
 // 1180:197

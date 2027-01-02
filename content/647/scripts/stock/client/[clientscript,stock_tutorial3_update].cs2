@@ -1,6 +1,6 @@
 // 4111
 [clientscript,stock_tutorial3_update]
-if (%varplayer_1108 <= 3) {
+if (%stock_tutorial <= 3) {
     if_settext(handle_fills_03:com_84, "If you selected the 'Buy' option, you would see this screen. You can choose an item to buy by clicking on the indicated box.");
     if_sethide(handle_fills_03:com_85, true);
     if_settext(handle_fills_03:offeritem_marketprice, "N/A");

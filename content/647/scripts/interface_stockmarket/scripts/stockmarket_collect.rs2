@@ -19,10 +19,10 @@
 // -Gn-5jo_nAI @ 101, 2011-05-22). Its page stays open while the other
 // space still holds something (3ussM7P1j00 @ 343.6).
 
-[if_button1,stockmarket:offercollect_a] ~stockmarket_collect(%varplayer_1112, 0, 1);
-[if_button2,stockmarket:offercollect_a] ~stockmarket_collect(%varplayer_1112, 0, 2);
-[if_button1,stockmarket:offercollect_b] ~stockmarket_collect(%varplayer_1112, 1, 1);
-[if_button2,stockmarket:offercollect_b] ~stockmarket_collect(%varplayer_1112, 1, 2);
+[if_button1,stockmarket:offercollect_a] ~stockmarket_collect(%stock_offerslot, 0, 1);
+[if_button2,stockmarket:offercollect_a] ~stockmarket_collect(%stock_offerslot, 0, 2);
+[if_button1,stockmarket:offercollect_b] ~stockmarket_collect(%stock_offerslot, 1, 1);
+[if_button2,stockmarket:offercollect_b] ~stockmarket_collect(%stock_offerslot, 1, 2);
 
 [if_button1,stockcollect:offersummary0] ~stockcollect_collect(0, last_slot, 1);
 [if_button2,stockcollect:offersummary0] ~stockcollect_collect(0, last_slot, 2);
@@ -81,9 +81,9 @@ if ($fits < $count) {
 }
 inv_add(inv, $take, $fits);
 ~task_lumbridge_obtained($take);
-if (stockmarket_isofferfinished($slot) = true & %varplayer_1112 = $slot) {
+if (stockmarket_isofferfinished($slot) = true & %stock_offerslot = $slot) {
     if (inv_getobj($box, 0) = null & inv_getobj($box, 1) = null) {
-        %varplayer_1112 = -1;
+        %stock_offerslot = -1;
     }
 }
 

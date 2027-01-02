@@ -107,7 +107,7 @@ height=395
 xmode=abs_right
 layer=com_16
 onload=ql4_accept_button_ontransmit
-onvartransmit=ql4_accept_button_ontransmit{varplayer_1385}
+onvartransmit=ql4_accept_button_ontransmit{ql4_quest_viewing_perm}
 
 // 190:10
 [com_10]
@@ -193,7 +193,7 @@ widthmode=minus
 heightmode=minus
 layer=com_16
 onload=ql4_init
-onvartransmit=ql4_refresh{varplayer_1402}
+onvartransmit=ql4_refresh{ql4_temp}
 onstattransmit=ql4_refresh
 onvarctransmit=ql4_refresh{ql4_reinit}
 
@@ -4535,7 +4535,7 @@ ymode=abs_bottom
 layer=com_3
 noclickthrough=yes
 onload=clientscript_5866
-onvartransmit=clientscript_5866{varplayer_1385}
+onvartransmit=clientscript_5866{ql4_quest_viewing_perm}
 
 // 190:385
 [com_385]

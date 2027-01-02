@@ -1,6 +1,6 @@
 // Moving about the ships. Layout from the maps in l28_75; landing tiles are this port's picks.
 [oploc1,fever_gangplank]
-if (%varplayer_655 = ^cabinfever_not_started) {
+if (%fever_quest = ^cabinfever_not_started) {
     mes("You have no business aboard that ship.");
     return;
 }
@@ -100,7 +100,7 @@ if (%fever_swing = 1) {
     anim(fever_player_rope_swing_land_success, 0);
     p_teleport(^fever_enemy_deck_net);
     %fever_swing = 0;
-    if (%varplayer_655 = ^cabinfever_boarded) {
+    if (%fever_quest = ^cabinfever_boarded) {
         mes("You swing across to the enemy ship.");
     }
     return;

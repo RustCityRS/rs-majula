@@ -14,7 +14,7 @@ use rs_vm::ops::test::{calls_for, forget_calls, set_recording};
 
 const RIGHTHAND: u16 = 3;
 const QUIVER: u16 = 13;
-/// Roving Elves (quest 90, `%varplayer_402` at 6), which the crystal bows ask
+/// Roving Elves (quest 90, `%roving_elves_quest` at 6), which the crystal bows ask
 /// for. The quest is not in our content yet.
 const ROVING_ELVES: u16 = 402;
 const ROVING_ELVES_COMPLETE: i32 = 6;

@@ -1,6 +1,6 @@
 // 6786
 [proc,ql4_placeholder_ontransmit]
-if (if_gethide(questlist_v4:com_3) = true & if_gethide(questlist_v4:com_4) = true | %varplayer_1385 = 0) {
+if (if_gethide(questlist_v4:com_3) = true & if_gethide(questlist_v4:com_4) = true | %ql4_quest_viewing_perm = 0) {
     if_sethide(questlist_v4:com_0, false);
     if_sethide(questlist_v4:com_1, false);
 } else {

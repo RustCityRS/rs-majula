@@ -1,11 +1,11 @@
 // 6785
 [clientscript,ql4_accept_button_ontransmit]
-if (%varplayer_1385 = 0 | ~ql4_getprogress(%varplayer_1385) = 2) {
+if (%ql4_quest_viewing_perm = 0 | ~ql4_getprogress(%ql4_quest_viewing_perm) = 2) {
     if_sethide(questlist_v4:com_69, true);
     if_sethide(questlist_v4:com_433, true);
     return;
 }
-def_int $int0 = enum(int, int, enum_6161, %varplayer_1385);
+def_int $int0 = enum(int, int, enum_6161, %ql4_quest_viewing_perm);
 if (~clientscript_3999($int0) = 1) {
     if_sethide(questlist_v4:com_69, true);
     if_sethide(questlist_v4:com_433, true);

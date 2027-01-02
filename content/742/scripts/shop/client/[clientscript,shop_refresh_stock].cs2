@@ -1,7 +1,7 @@
 // 6091
 [clientscript,shop_refresh_stock]
 def_inv $inv0 = %shop;
-if (%varplayer_2565 = 1) {
+if (%shop_filter = 1) {
     $inv0 = inv;
 }
 ~shop_redraw_stock($inv0);

@@ -21,7 +21,7 @@ if (%junglepotion < ^junglepotion_complete | %zombiequeen < ^zombiequeen_complet
 if (%druidquest < ^druid_complete | %druidspirit < ^druidspirit_complete) {
     return(false);
 }
-if (%varplayer_416 < 285 | %fairy_farmers_quest < 90 | %handsand_quest < 160) {
+if (%onesmallfavour < 285 | %fairy_farmers_quest < 90 | %handsand_quest < 160) {
     return(false);
 }
 if (stat_base(agility) < 55 | stat_base(farming) < 53 | stat_base(slayer) < 59 | stat_base(woodcutting) < 72) {

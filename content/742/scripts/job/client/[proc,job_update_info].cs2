@@ -1,6 +1,6 @@
 // 6737
 [proc,job_update_info]
-if (%varplayer_2752 < 1) {
+if (%omge_job_interface_id < 1) {
     ~jobs_clear_info;
     return;
 }
@@ -12,7 +12,7 @@ def_enum $enum4 = null;
 def_int $int5 = 0;
 def_int $int6 = 0;
 if (%varplayer_2751 = 0) {
-    switch_int (%varplayer_2752) {
+    switch_int (%omge_job_interface_id) {
         case 1 :
             $int0 = 8;
             $enum4 = enum_5530;
@@ -87,7 +87,7 @@ if (%varplayer_2751 = 0) {
     } else {
         $int6 = enum_getoutputcount($enum4);
         while ($int6 > 0 & $struct3 = null) {
-            if (~challenge_has_reqs(enum(int, int, enum_6153, %varplayer_2752), $int6) = 1) {
+            if (~challenge_has_reqs(enum(int, int, enum_6153, %omge_job_interface_id), $int6) = 1) {
                 $struct3 = enum(int, struct, $enum4, $int6);
             }
             $int6 = calc($int6 - 1);
@@ -98,7 +98,7 @@ if (%varplayer_2751 = 0) {
         return;
     }
 } else if (%varplayer_2751 = 63) {
-    switch_int (%varplayer_2752) {
+    switch_int (%omge_job_interface_id) {
         case 1 :
             $int1 = %varplayerbit_11985;
             $int0 = %varplayerbit_11985;
@@ -234,7 +234,7 @@ if (%varplayer_2751 = 0) {
         ~jobs_clear_info;
         return;
     }
-    $struct3 = enum(int, struct, $enum4, %varplayer_2752);
+    $struct3 = enum(int, struct, $enum4, %omge_job_interface_id);
 }
 if ($struct3 = ~clientscript_6783(1)) {
     $int5 = 1;

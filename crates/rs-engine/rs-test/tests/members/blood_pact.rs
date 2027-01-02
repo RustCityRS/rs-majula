@@ -267,9 +267,9 @@ fn the_quest_varp_is_saved() {
     });
 }
 
-/// %varplayerbit_6913, the quest marked on the map: bits 0-8 of varplayer_1593 (cache 786).
+/// %varplayerbit_6913, the quest marked on the map: bits 0-8 of quest_areas (cache 786).
 fn marked(engine: &Engine, client: &HarnessClient) -> i32 {
-    varp(engine, client, "varplayer_1593") & 0x1FF
+    varp(engine, client, "quest_areas") & 0x1FF
 }
 
 /// Clicks a component of the quest-start window and plays every box after it.
@@ -806,7 +806,7 @@ fn untying_ilona_ends_the_quest_outside() {
         };
         let before = xp(engine, &client);
         // The quest area marked from the quest-start window (%varplayerbit_6913).
-        let v = id(engine, "varp", "varplayer_1593");
+        let v = id(engine, "varp", "quest_areas");
         engine
             .harness_player_mut(client.pid)
             .unwrap()
@@ -837,7 +837,7 @@ fn untying_ilona_ends_the_quest_outside() {
         assert_eq!(stage(engine, &client), 60);
         // The quest area's map mark (struct_968's param_847) goes with the quest.
         assert_eq!(
-            varp(engine, &client, "varplayer_1593") & 0x1FF,
+            varp(engine, &client, "quest_areas") & 0x1FF,
             0,
             "the map mark"
         );
@@ -1469,7 +1469,7 @@ fn wielding_the_cultists_weapons_completes_their_tasks() {
     runner::on_loaded_world(crate::MEMBERS, |engine| {
         let mut client = login(engine, "bp_tasks", 40);
         for (obj, bit, task) in [("lumbcat_bow", 18, 374), ("lumbcat_staff", 15, 371)] {
-            let done = |e: &Engine, c: &HarnessClient| varp(e, c, "varplayer_1956") >> bit & 1;
+            let done = |e: &Engine, c: &HarnessClient| varp(e, c, "task_list_1") >> bit & 1;
             assert_eq!(done(engine, &client), 0, "{obj}");
             give(engine, &client, 0, obj, 1);
             let o = id(engine, "obj", obj);

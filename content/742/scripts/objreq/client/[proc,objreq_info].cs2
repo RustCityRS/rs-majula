@@ -24,7 +24,7 @@ if (%objreq_currency ! null) {
     if_setobject_nonum(obj_info:buy_graphic, null, -1);
     if_sethide(obj_info:buy, true);
     if_setsize(obj_info:content, 16384, 187, ^setsize_rel, ^setsize_abs);
-    if (%varplayer_1109 ! null & ~pouch_total(coins, calc(%varplayer_1111 * %varplayer_1110)) = 0) {
+    if (%stock_offeritem ! null & ~pouch_total(coins, calc(%stock_offerprice * %stock_offercount)) = 0) {
         if_setcolour(obj_info:player_has, ^red);
     } else {
         if_setcolour(obj_info:player_has, %objreq_fontcol);

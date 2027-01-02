@@ -47,11 +47,11 @@ if ($obj1 = null) {
     if_settext(stockmarket:offeritem_name, "Choose an item to exchange");
     if_settext(stockmarket:offeritem_marketprice, "N/A");
     if_settext(stockmarket:offeritem_desc, ^string_empty);
-    if (%varplayer_1113 = 0) {
+    if (%stock_offertype = 0) {
         if (if_gettrans(stockmarket:offeritem_pulsate) = 255) {
             if_setontimer(stockmarket:offeritem_pulsate, "stock_offerbox_pulsate_down(stockmarket:offeritem_pulsate, 0, 255, 5)");
         }
-    } else if (%varplayer_1113 = 1) {
+    } else if (%stock_offertype = 1) {
         if_sethide(stockside:stockside_pulsatelayer, false);
         if_settrans(stockmarket:offeritem_pulsate, 255);
         if_setontimer(stockmarket:offeritem_pulsate, null);
@@ -77,8 +77,8 @@ if ($obj1 = null) {
     }
 } else {
     if_settext(stockmarket:offeritem_name, oc_name($obj1));
-    if (%varplayer_1109 ! null) {
-        $string0 = tostring_localised(%varplayer_1114, true);
+    if (%stock_offeritem ! null) {
+        $string0 = tostring_localised(%stock_offeritem_marketprice, true);
         if_settext(stockmarket:offeritem_marketprice, "<$string0> gp");
     } else {
         if_settext(stockmarket:offeritem_desc, "Retrieving details...");
@@ -102,10 +102,10 @@ if (if_find(stockmarket:offeritem_marketprice) = true & .if_find(stockmarket:off
 if (%stock_offercount_timer <= 0) {
     $string0 = tostring_localised($int2, true);
     if_settext(stockmarket:offercount, $string0);
-    %stock_offercount_visible = %varplayer_1110;
+    %stock_offercount_visible = %stock_offercount;
 }
 if (%stock_offerprice_timer <= 0) {
     $string0 = tostring_localised($int3, true);
     if_settext(stockmarket:offerprice, "<$string0> gp");
-    %stock_offerprice_visible = %varplayer_1111;
+    %stock_offerprice_visible = %stock_offerprice;
 }

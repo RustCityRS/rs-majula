@@ -5,7 +5,7 @@ def_int $int4 = detailget_musicvol;
 def_int $int5 = detailget_bgsoundvol;
 def_int $int6 = op6142;
 def_int $int7 = detailget_loginvol;
-if (%varplayer_2567 ! 0) {
+if (%lobbyscreen_randomly_selected_account ! 0) {
     if (%lobby_open_origin = 1 & playermember = false) {
         if_setontimer(lobbyscreen:com_0, "lobbyscreen_video_advert_timer(lobbyscreen:com_0, $boolean0, $int1, 0, $int3, $int4, $int5, $int6, $int7)");
     } else {

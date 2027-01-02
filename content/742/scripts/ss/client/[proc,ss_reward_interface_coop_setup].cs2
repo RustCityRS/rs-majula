@@ -13,7 +13,7 @@ if (%varplayerbit_11471 = 1) {
 } else if (%ss_points < 25) {
     ~ss_disable_button(interface_1308:com_12, 0);
 }
-if (testbit(%varplayer_2381, calc(33 % 32)) = ^true) {
+if (testbit(%lore_followers_owned_2, calc(33 % 32)) = ^true) {
     ~ss_disable_button(interface_1308:com_472, 1);
 } else if (%ss_points < 50) {
     ~ss_disable_button(interface_1308:com_472, 0);
@@ -23,7 +23,7 @@ if (%varplayerbit_11472 = 1) {
 } else if (%ss_points < 75) {
     ~ss_disable_button(interface_1308:com_493, 0);
 }
-if (testbit(%varplayer_2381, calc(34 % 42)) = ^true) {
+if (testbit(%lore_followers_owned_2, calc(34 % 42)) = ^true) {
     ~ss_disable_button(interface_1308:com_495, 1);
 } else if (%ss_points < 100) {
     ~ss_disable_button(interface_1308:com_495, 0);

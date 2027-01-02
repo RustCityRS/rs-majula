@@ -1,6 +1,6 @@
 // 6382
 [proc,clientscript_6382]
-if (playermember = true & %varclient_2010 = 0 & %varplayer_2526 ! %varplayer_2527) {
+if (playermember = true & %varclient_2010 = 0 & %lobbyscreen_trial_expires ! %lobbyscreen_member_expires) {
     if_sethide(toplevel_fullscreen:com_418, true);
     if_setposition(toplevel_fullscreen:com_86, 0, 0, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(toplevel_fullscreen:com_86, 0, 0, ^setsize_minus, ^setsize_minus);
@@ -9,7 +9,7 @@ if (playermember = true & %varclient_2010 = 0 & %varplayer_2526 ! %varplayer_252
     if_setposition(toplevel_fullscreen:com_86, 0, 50, ^setpos_abs_left, ^setpos_abs_top);
     if_setsize(toplevel_fullscreen:com_86, 0, 50, ^setsize_minus, ^setsize_minus);
 }
-if (playermember = false | %varplayer_2526 = %varplayer_2527) {
+if (playermember = false | %lobbyscreen_trial_expires = %lobbyscreen_member_expires) {
     if_sethide(toplevel_fullscreen:com_447, true);
     if_sethide(toplevel_fullscreen:com_454, false);
     if_sethide(toplevel:com_234, true);

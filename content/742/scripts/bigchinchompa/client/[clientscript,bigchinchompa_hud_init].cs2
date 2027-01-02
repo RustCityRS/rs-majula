@@ -23,7 +23,7 @@ def_int $int16 = min(if_getwidth($component0), 200);
 if_setonvarctransmit($component1, "bigchinchompa_hud_progress($component1, $component2, $component13, $component14, $int16){bigchinchompa_drowsiness}");
 if_setonmouseleave($component1, "deltooltip($component14)");
 ~bigchinchompa_hud_score($component5, $component6, $component14, $string0);
-if_setonvartransmit($component0, "bigchinchompa_hud_score($component5, $component6, $component14, $string0){varplayer_2746}");
+if_setonvartransmit($component0, "bigchinchompa_hud_score($component5, $component6, $component14, $string0){bigchinchompa_perm_trans}");
 def_string $string1 = "This shows the number of points you have scored during this hunt.";
 if_setonmouserepeat($component5, "clientscript_1160($component5, -1, $component14, $string1, 25, $int16)");
 if_setonmouseleave($component5, "deltooltip($component14)");

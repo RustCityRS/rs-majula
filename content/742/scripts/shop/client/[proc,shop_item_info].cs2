@@ -1,6 +1,6 @@
 // 6108
 [proc,shop_item_info](inv $inv0, int $int1)
-if (%varplayer_2561 = null | %varplayer_2563 = -1) {
+if (%shop_last_viewed_inventory = null | %shop_last_viewed_slot = -1) {
     return;
 }
 if_sethide(interface_1265:com_172, false);
@@ -20,11 +20,11 @@ if_setcolour(interface_1265:com_204, 0xe5b051);
 if_settext(interface_1265:com_39, oc_name($obj2));
 if_setobject(interface_1265:com_41, $obj2, -1);
 if_settext(interface_1265:com_40, %shop_item_description);
-def_int $int3 = ~buyprice_total($obj2, %varplayer_2564);
+def_int $int3 = ~buyprice_total($obj2, %shop_last_viewed_buyamt);
 if ($inv0 = inv) {
     if_settext(interface_1265:com_78, "Value:");
     if_settext(interface_1265:com_204, "Sell");
-    $int3 = ~sellprice_total($obj2, %varplayer_2564);
+    $int3 = ~sellprice_total($obj2, %shop_last_viewed_buyamt);
     if (testbit(%shop_inventory_sell_status, $int1) = ^false) {
         $int3 = -1;
     }
@@ -68,7 +68,7 @@ if ($int3 ! -1) {
     if_sethide(interface_1265:com_82, true);
     if_sethide(interface_1265:com_202, true);
 }
-if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
+if ((oc_members(%shop_last_viewed_item) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %shop_last_viewed_item = bronze_pickaxe | %shop_last_viewed_item = bronze_axe)) {
     if_sethide(interface_1265:com_172, true);
 }
 def_component $component6 = interface_1265:com_20;
@@ -88,15 +88,15 @@ if (%shop_previously_viewed_inventory ! null & %shop_previously_viewed_slot ! -1
     }
 }
 $component6 = interface_1265:com_20;
-if (%varplayer_2561 = %shop_sample) {
+if (%shop_last_viewed_inventory = %shop_sample) {
     $component6 = interface_1265:com_21;
 }
-if ($inv0 = %varplayer_2561) {
+if ($inv0 = %shop_last_viewed_inventory) {
     if ($inv0 = inv & cc_find(interface_1266:com_0, $int1) = true) {
         if_setposition(interface_1266:com_3, calc(cc_getx + 2 - 2), calc(cc_gety + 2 - 2), ^setpos_abs_left, ^setpos_abs_top);
         if_sethide(interface_1266:com_3, false);
     }
-    if (cc_find($component6, $int1) = true & ($inv0 ! inv | %varplayer_2565 = 1)) {
+    if (cc_find($component6, $int1) = true & ($inv0 ! inv | %shop_filter = 1)) {
         cc_setonmouseover("shop_item_hover(%shop_verbose_mode, 1, 1, event_com, event_comsubid)");
         cc_setonmouseleave("shop_item_hover(%shop_verbose_mode, 1, 0, event_com, event_comsubid)");
         if (%shop_verbose_mode = 0) {

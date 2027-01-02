@@ -107,7 +107,7 @@ switch_int (%shop_item_info) {
         $string1 = "It is mainly used in dungeoneering.";
 }
 if_settext(interface_1265:com_44, $string1);
-if ((oc_members(%varplayer_2562) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %varplayer_2562 = bronze_pickaxe | %varplayer_2562 = bronze_axe)) {
+if ((oc_members(%shop_last_viewed_item) = 0 | map_members = true) & (%shop_item_info >= 0 & %shop_item_info < 30 | %shop_item_info = 32 | %shop_last_viewed_item = bronze_pickaxe | %shop_last_viewed_item = bronze_axe)) {
     if_sethide(interface_1265:com_172, true);
 } else {
     if_sethide(interface_1265:com_172, false);

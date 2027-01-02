@@ -4,7 +4,7 @@ if (%poison > 0) {
     if_sethide($component0, true);
     if_sethide($component1, false);
     if_setop($component1, 1, "Use cure (p)");
-} else if (%varplayer_456 > 0) {
+} else if (%disease > 0) {
     if_sethide($component0, true);
     if_sethide($component1, false);
     if_setop($component1, 1, "Use cure (d)");

@@ -172,7 +172,7 @@ fn marked(engine: &Engine, client: &HarnessClient) -> i32 {
     let varp = engine
         .cache
         .varps
-        .get_by_debugname("varplayer_1593")
+        .get_by_debugname("quest_areas")
         .unwrap()
         .id;
     engine

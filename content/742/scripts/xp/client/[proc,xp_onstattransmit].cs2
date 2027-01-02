@@ -129,12 +129,12 @@ def_int $int33 = 0;
 def_stat $stat34 = null;
 def_int $int35 = 0;
 if (if_gethide(interface_1213:com_3) = false) {
-    if (%varplayer_2044 > 0) {
-        $int35 = calc(%varplayer_2044 % 10);
+    if (%xpdisplay_isbonus > 0) {
+        $int35 = calc(%xpdisplay_isbonus % 10);
         if ($int35 > 0) {
-            $string0 = "(<tostring(calc(%varplayer_2044 / 10))>.<tostring($int35)> bonus xp)";
+            $string0 = "(<tostring(calc(%xpdisplay_isbonus / 10))>.<tostring($int35)> bonus xp)";
         } else {
-            $string0 = "(<tostring(calc(%varplayer_2044 / 10))> bonus xp)";
+            $string0 = "(<tostring(calc(%xpdisplay_isbonus / 10))> bonus xp)";
         }
     }
     cc_create(interface_1213:com_1, ^iftype_text, if_getnextsubid(interface_1213:com_1));
@@ -165,177 +165,177 @@ while ($int36 < $int3) {
     if ($int4 ! 0) {
         $component37 = interface_1213:com_30;
         $int33 = 1;
-        $int43 = %varplayer_1969;
-        $int45 = %varplayer_1994;
-        $intbool44 = testbit(%varplayer_1968, 1);
+        $int43 = %stats_targ_01;
+        $int45 = %stats_targ_start_01;
+        $intbool44 = testbit(%stats_targ_type, 1);
         $int4 = 0;
     } else if ($int5 ! 0) {
         $component37 = interface_1213:com_31;
         $int33 = 2;
-        $int43 = %varplayer_1970;
-        $int45 = %varplayer_1995;
-        $intbool44 = testbit(%varplayer_1968, 2);
+        $int43 = %stats_targ_02;
+        $int45 = %stats_targ_start_02;
+        $intbool44 = testbit(%stats_targ_type, 2);
         $int5 = 0;
     } else if ($int6 ! 0) {
         $component37 = interface_1213:com_32;
         $int33 = 5;
-        $int43 = %varplayer_1973;
-        $int45 = %varplayer_1998;
-        $intbool44 = testbit(%varplayer_1968, 5);
+        $int43 = %stats_targ_05;
+        $int45 = %stats_targ_start_05;
+        $intbool44 = testbit(%stats_targ_type, 5);
         $int6 = 0;
     } else if ($int7 ! 0) {
         $component37 = interface_1213:com_33;
         $int33 = 3;
-        $int43 = %varplayer_1971;
-        $int45 = %varplayer_1996;
-        $intbool44 = testbit(%varplayer_1968, 3);
+        $int43 = %stats_targ_03;
+        $int45 = %stats_targ_start_03;
+        $intbool44 = testbit(%stats_targ_type, 3);
         $int7 = 0;
     } else if ($int10 ! 0) {
         $component37 = interface_1213:com_34;
         $int33 = 7;
-        $int43 = %varplayer_1975;
-        $int45 = %varplayer_2000;
-        $intbool44 = testbit(%varplayer_1968, 7);
+        $int43 = %stats_targ_07;
+        $int45 = %stats_targ_start_07;
+        $intbool44 = testbit(%stats_targ_type, 7);
         $int10 = 0;
     } else if ($int8 ! 0) {
         $component37 = interface_1213:com_35;
         $int33 = 4;
-        $int43 = %varplayer_1972;
-        $int45 = %varplayer_1997;
-        $intbool44 = testbit(%varplayer_1968, 4);
+        $int43 = %stats_targ_04;
+        $int45 = %stats_targ_start_04;
+        $intbool44 = testbit(%stats_targ_type, 4);
         $int8 = 0;
     } else if ($int9 ! 0) {
         $component37 = interface_1213:com_36;
         $int33 = 6;
-        $int43 = %varplayer_1974;
-        $int45 = %varplayer_1999;
-        $intbool44 = testbit(%varplayer_1968, 6);
+        $int43 = %stats_targ_06;
+        $int45 = %stats_targ_start_06;
+        $intbool44 = testbit(%stats_targ_type, 6);
         $int9 = 0;
     } else if ($int19 ! 0) {
         $component37 = interface_1213:com_37;
         $int33 = 8;
-        $int43 = %varplayer_1976;
-        $int45 = %varplayer_2001;
-        $intbool44 = testbit(%varplayer_1968, 8);
+        $int43 = %stats_targ_08;
+        $int45 = %stats_targ_start_08;
+        $intbool44 = testbit(%stats_targ_type, 8);
         $int19 = 0;
     } else if ($int20 ! 0) {
         $component37 = interface_1213:com_38;
         $int33 = 9;
-        $int43 = %varplayer_1977;
-        $int45 = %varplayer_2002;
-        $intbool44 = testbit(%varplayer_1968, 9);
+        $int43 = %stats_targ_09;
+        $int45 = %stats_targ_start_09;
+        $intbool44 = testbit(%stats_targ_type, 9);
         $int20 = 0;
     } else if ($int21 ! 0) {
         $component37 = interface_1213:com_39;
         $int33 = 10;
-        $int43 = %varplayer_1978;
-        $int45 = %varplayer_2003;
-        $intbool44 = testbit(%varplayer_1968, 10);
+        $int43 = %stats_targ_10;
+        $int45 = %stats_targ_start_10;
+        $intbool44 = testbit(%stats_targ_type, 10);
         $int21 = 0;
     } else if ($int12 ! 0) {
         $component37 = interface_1213:com_40;
         $int33 = 11;
-        $int43 = %varplayer_1979;
-        $int45 = %varplayer_2004;
-        $intbool44 = testbit(%varplayer_1968, 11);
+        $int43 = %stats_targ_11;
+        $int45 = %stats_targ_start_11;
+        $intbool44 = testbit(%stats_targ_type, 11);
         $int12 = 0;
     } else if ($int22 ! 0) {
         $component37 = interface_1213:com_41;
         $int33 = 19;
-        $int43 = %varplayer_1987;
-        $int45 = %varplayer_2012;
-        $intbool44 = testbit(%varplayer_1968, 19);
+        $int43 = %stats_targ_19;
+        $int45 = %stats_targ_start_19;
+        $intbool44 = testbit(%stats_targ_type, 19);
         $int22 = 0;
     } else if ($int13 ! 0) {
         $component37 = interface_1213:com_42;
         $int33 = 13;
-        $int43 = %varplayer_1981;
-        $int45 = %varplayer_2006;
-        $intbool44 = testbit(%varplayer_1968, 13);
+        $int43 = %stats_targ_13;
+        $int45 = %stats_targ_start_13;
+        $intbool44 = testbit(%stats_targ_type, 13);
         $int13 = 0;
     } else if ($int14 ! 0) {
         $component37 = interface_1213:com_43;
         $int33 = 14;
-        $int43 = %varplayer_1982;
-        $int45 = %varplayer_2007;
-        $intbool44 = testbit(%varplayer_1968, 14);
+        $int43 = %stats_targ_14;
+        $int45 = %stats_targ_start_14;
+        $intbool44 = testbit(%stats_targ_type, 14);
         $int14 = 0;
     } else if ($int15 ! 0) {
         $component37 = interface_1213:com_44;
         $int33 = 15;
-        $int43 = %varplayer_1983;
-        $int45 = %varplayer_2008;
-        $intbool44 = testbit(%varplayer_1968, 15);
+        $int43 = %stats_targ_15;
+        $int45 = %stats_targ_start_15;
+        $intbool44 = testbit(%stats_targ_type, 15);
         $int15 = 0;
     } else if ($int16 ! 0) {
         $component37 = interface_1213:com_45;
         $int33 = 16;
-        $int43 = %varplayer_1984;
-        $int45 = %varplayer_2009;
-        $intbool44 = testbit(%varplayer_1968, 16);
+        $int43 = %stats_targ_16;
+        $int45 = %stats_targ_start_16;
+        $intbool44 = testbit(%stats_targ_type, 16);
         $int16 = 0;
     } else if ($int17 ! 0) {
         $component37 = interface_1213:com_46;
         $int33 = 17;
-        $int43 = %varplayer_1985;
-        $int45 = %varplayer_2010;
-        $intbool44 = testbit(%varplayer_1968, 17);
+        $int43 = %stats_targ_17;
+        $int45 = %stats_targ_start_17;
+        $intbool44 = testbit(%stats_targ_type, 17);
         $int17 = 0;
     } else if ($int18 ! 0) {
         $component37 = interface_1213:com_47;
         $int33 = 18;
-        $int43 = %varplayer_1986;
-        $int45 = %varplayer_2011;
-        $intbool44 = testbit(%varplayer_1968, 18);
+        $int43 = %stats_targ_18;
+        $int45 = %stats_targ_start_18;
+        $intbool44 = testbit(%stats_targ_type, 18);
         $int18 = 0;
     } else if ($int11 ! 0) {
         $component37 = interface_1213:com_48;
         $int33 = 12;
-        $int43 = %varplayer_1980;
-        $int45 = %varplayer_2005;
-        $intbool44 = testbit(%varplayer_1968, 12);
+        $int43 = %stats_targ_12;
+        $int45 = %stats_targ_start_12;
+        $intbool44 = testbit(%stats_targ_type, 12);
         $int11 = 0;
     } else if ($int23 ! 0) {
         $component37 = interface_1213:com_49;
         $int33 = 20;
-        $int43 = %varplayer_1988;
-        $int45 = %varplayer_2013;
-        $intbool44 = testbit(%varplayer_1968, 20);
+        $int43 = %stats_targ_20;
+        $int45 = %stats_targ_start_20;
+        $intbool44 = testbit(%stats_targ_type, 20);
         $int23 = 0;
     } else if ($int24 ! 0) {
         $component37 = interface_1213:com_50;
         $int33 = 21;
-        $int43 = %varplayer_1989;
-        $int45 = %varplayer_2014;
-        $intbool44 = testbit(%varplayer_1968, 21);
+        $int43 = %stats_targ_21;
+        $int45 = %stats_targ_start_21;
+        $intbool44 = testbit(%stats_targ_type, 21);
         $int24 = 0;
     } else if ($int26 ! 0) {
         $component37 = interface_1213:com_51;
         $int33 = 23;
-        $int43 = %varplayer_1991;
-        $int45 = %varplayer_2016;
-        $intbool44 = testbit(%varplayer_1968, 23);
+        $int43 = %stats_targ_23;
+        $int45 = %stats_targ_start_23;
+        $intbool44 = testbit(%stats_targ_type, 23);
         $int26 = 0;
     } else if ($int25 ! 0) {
         $component37 = interface_1213:com_52;
         $int33 = 22;
-        $int43 = %varplayer_1990;
-        $int45 = %varplayer_2015;
-        $intbool44 = testbit(%varplayer_1968, 22);
+        $int43 = %stats_targ_22;
+        $int45 = %stats_targ_start_22;
+        $intbool44 = testbit(%stats_targ_type, 22);
         $int25 = 0;
     } else if ($int27 ! 0) {
         $component37 = interface_1213:com_53;
         $int33 = 24;
-        $int43 = %varplayer_1992;
-        $int45 = %varplayer_2017;
-        $intbool44 = testbit(%varplayer_1968, 24);
+        $int43 = %stats_targ_24;
+        $int45 = %stats_targ_start_24;
+        $intbool44 = testbit(%stats_targ_type, 24);
         $int27 = 0;
     } else if ($int28 ! 0) {
         $component37 = interface_1213:com_54;
         $int33 = 25;
-        $int43 = %varplayer_1993;
-        $int45 = %varplayer_2018;
-        $intbool44 = testbit(%varplayer_1968, 25);
+        $int43 = %stats_targ_25;
+        $int45 = %stats_targ_start_25;
+        $intbool44 = testbit(%stats_targ_type, 25);
         $int28 = 0;
     }
     if (if_gethide($component37) = false) {

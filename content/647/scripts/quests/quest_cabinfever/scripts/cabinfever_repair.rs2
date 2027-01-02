@@ -21,9 +21,9 @@ p_delay(0);
 inv_del(inv, swamppaste, 1);
 ~fever_set_hole(loc_coord, 2);
 mes("You smear swamp paste over the planks.");
-if (%fever_hole_1 = ^fever_hole_sealed & %fever_hole_2 = ^fever_hole_sealed & %fever_hole_3 = ^fever_hole_sealed & %varplayer_655 = ^cabinfever_enemy_cannon_down) {
-    %varplayer_655 = ^cabinfever_holes_plugged;
-    ~send_quest_progress(^questlist_cabinfever, %varplayer_655, ^cabinfever_complete);
+if (%fever_hole_1 = ^fever_hole_sealed & %fever_hole_2 = ^fever_hole_sealed & %fever_hole_3 = ^fever_hole_sealed & %fever_quest = ^cabinfever_enemy_cannon_down) {
+    %fever_quest = ^cabinfever_holes_plugged;
+    ~send_quest_progress(^questlist_cabinfever, %fever_quest, ^cabinfever_complete);
     mes("The hull is sound again.");
 }
 

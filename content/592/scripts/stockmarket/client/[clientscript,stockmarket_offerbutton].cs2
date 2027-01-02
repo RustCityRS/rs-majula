@@ -1,12 +1,12 @@
 // 590
 [clientscript,stockmarket_offerbutton](int $int0, int $int1)
 if ($int1 = 1) {
-    %varplayer_1112 = $int0;
-    %varplayer_1109 = null;
+    %stock_offerslot = $int0;
+    %stock_offeritem = null;
     if (stockmarket_isofferempty($int0) = true) {
-        %varplayer_1113 = -1;
-        %varplayer_1111 = 1;
-        %varplayer_1110 = 0;
+        %stock_offertype = -1;
+        %stock_offerprice = 1;
+        %stock_offercount = 0;
     }
     ~stockmarket_onstocktransmit_to_layer_move;
 }

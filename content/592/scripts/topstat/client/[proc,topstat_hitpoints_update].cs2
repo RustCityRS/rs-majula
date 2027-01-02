@@ -5,7 +5,7 @@ if (%poison > 0) {
     if_sethide(topstat_hitpoints:background, true);
     if_sethide(topstat_hitpoints:background_op, false);
     if_setop(topstat_hitpoints:background_op, 1, "Use cure (p)");
-} else if (%varplayer_456 > 0) {
+} else if (%disease > 0) {
     if_setgraphic(topstat_hitpoints:com_3, "topstat_fill_full,9");
     if_sethide(topstat_hitpoints:background, true);
     if_sethide(topstat_hitpoints:background_op, false);

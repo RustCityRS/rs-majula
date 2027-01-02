@@ -21,7 +21,7 @@ if_setopbase(stockcollect:lending_item, "<col=ff9040><oc_name($obj0)></col>");
 def_string $string0 = "Lent item";
 def_string $string1 = "Still on loan";
 if_settext(stockcollect:lending_title, $string0);
-if (%varplayer_1267 ! -1 | %varplayer_1269 > 0) {
+if (%lending_mydebtor ! -1 | %lending_retrievetime > 0) {
     if_settrans(stockcollect:lending_item, 200);
     if_setcolour(stockcollect:lending_indicator, ^red);
     if_setop(stockcollect:lending_item, 1, "Demand");

@@ -57,7 +57,7 @@ while ($int1 < $int3) {
     if (~challenge_has_reqs(%varplayer_2751, calc(1 + $int1)) = 1) {
         $struct4 = enum(int, struct, $enum0, calc(1 + $int1));
         cc_create(interface_1343:com_59, ^iftype_graphic, $int1);
-        if (calc(%varplayer_2752 - 1) = $int1) {
+        if (calc(%omge_job_interface_id - 1) = $int1) {
             if (~get_is_challenge(%varplayer_2751, calc(1 + $int1)) = 1) {
                 cc_setgraphic(graphic_13135);
             } else {

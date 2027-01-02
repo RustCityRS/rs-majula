@@ -188,7 +188,7 @@ fn quest_progress_varps_are_saved() {
         "handsand_transmit",
         "enakh_quest_expositbits",
         "enakh_varbits",
-        "varplayer_655",
+        "fever_quest",
         "fever_cannon_var",
         "fever_extra_var",
         "fever_storage_var",

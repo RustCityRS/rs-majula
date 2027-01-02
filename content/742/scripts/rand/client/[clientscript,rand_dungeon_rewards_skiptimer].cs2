@@ -389,7 +389,7 @@ if_settext(rand_dungeon_rewards_v2:tokens_count, "<tostring(calc(($int0 + scale(
 if_sethide(rand_dungeon_rewards_v2:skip_button_1, true);
 if_sethide(rand_dungeon_rewards_v2:skip_button_2, true);
 if_sethide(rand_dungeon_rewards_v2:skip_button_3, true);
-if (%varplayer_1780 < 2000000000) {
+if (%rand_reward_tokens < 2000000000) {
     if_settext(rand_dungeon_rewards_v2:tokens_count, "<tostring(calc(($int0 + scale($int8, 100, calc($int1 - $int0)) + 5) / 100))>%");
 } else {
     if_settext(rand_dungeon_rewards_v2:tokens_count, "n/a");

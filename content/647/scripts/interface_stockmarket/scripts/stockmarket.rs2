@@ -14,8 +14,8 @@
 // kind of new offer chosen) is -1 (clientscript 621,
 // stockmarket_onstocktransmit_to_layer_move). The exchange opens on the
 // summary.
-%varplayer_1112 = -1;
-%varplayer_1113 = -1;
+%stock_offerslot = -1;
+%stock_offertype = -1;
 ~stockmarket_transmit_collect(stockmarket:offersummary0, stockmarket:offersummary1, stockmarket:offersummary2, stockmarket:offersummary3, stockmarket:offersummary4, stockmarket:offersummary5);
 if_openmain(stockmarket);
 // The cache shows the box "Warning: You're trying to sell an item for far

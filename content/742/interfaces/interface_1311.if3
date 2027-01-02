@@ -504,7 +504,7 @@ version=3
 width=765
 height=503
 opkey11=1,0
-onvartransmit=mtxmgt_set_up_player_prefix{varplayer_1442}
+onvartransmit=mtxmgt_set_up_player_prefix{player_prefix_id}
 onvarctransmit=mtxmgt_set_up_player_prefix{player_kit_torso_client}
 
 // 1311:39
@@ -946,7 +946,7 @@ opkey11=1,0
 onload=mtxmgt_filter_button(event_com, 0)
 onmouseover=mtxmgt_filter_button(event_com, 1)
 onmouseleave=mtxmgt_filter_button(event_com, 0)
-onvartransmit=mtxmgt_filter_button(event_com, 0){varplayer_2684}
+onvartransmit=mtxmgt_filter_button(event_com, 0){mtxmgt_perm}
 onop=mtxmgt_interface_refresh_category(1)
 onmouserepeat=aif_tooltip(interface_1311:com_87, event_com, -1, "Display all items", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
@@ -967,7 +967,7 @@ opkey11=1,0
 onload=mtxmgt_filter_button(event_com, 0)
 onmouseover=mtxmgt_filter_button(event_com, 1)
 onmouseleave=mtxmgt_filter_button(event_com, 0)
-onvartransmit=mtxmgt_filter_button(event_com, 0){varplayer_2684}
+onvartransmit=mtxmgt_filter_button(event_com, 0){mtxmgt_perm}
 onop=mtxmgt_interface_refresh_category(0)
 onmouserepeat=aif_tooltip(interface_1311:com_87, event_com, -1, "Display only items you own", 120, verdana_11pt_regular, verdana_11pt_regular, ^white, 13, 4, 0, event_mousex, event_mousey)
 
@@ -1747,7 +1747,7 @@ version=3
 width=765
 height=503
 opkey11=1,0
-onvartransmit=mtxmgt_interface_refresh_filter{varplayer_1442, varplayer_2688}
+onvartransmit=mtxmgt_interface_refresh_filter{player_prefix_id, varplayer_2688}
 oninvtransmit=mtxmgt_interface_refresh_filter{inv_670}
 onvarctransmit=mtxmgt_recolour_borders{mtxmgt_last_recol_button}
 
@@ -3254,7 +3254,7 @@ version=3
 width=765
 height=503
 opkey11=1,0
-onvartransmit=mtxmgt_toggle_secondary_colour_selection{varplayer_2798}
+onvartransmit=mtxmgt_toggle_secondary_colour_selection{mtxmgt_temp_hairstyles_basevar}
 
 // 1311:266
 [com_266]
@@ -3263,7 +3263,7 @@ version=3
 width=765
 height=503
 opkey11=1,0
-onvartransmit=mtxmgt_change_colour_selection{varplayer_2798}
+onvartransmit=mtxmgt_change_colour_selection{mtxmgt_temp_hairstyles_basevar}
 
 // 1311:267
 [com_267]
