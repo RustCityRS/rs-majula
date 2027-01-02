@@ -1,6 +1,6 @@
 // 6245
 [clientscript,qbd2_update_artifacts]
-switch_int (%varclient_1924) {
+switch_int (%qbd2_artifacts_state) {
     case -1, 0 :
         if_sethide(interface_1285:com_8, false);
         if_sethide(interface_1285:com_9, false);
@@ -119,5 +119,5 @@ switch_int (%varclient_1924) {
         if_sethide(interface_1285:com_14, true);
         if_sethide(interface_1285:com_15, true);
     case default :
-        mes("ERROR: %qbd2_artifacts_state should only be between -1 and 8, was <tostring(%varclient_1924)>");
+        mes("ERROR: %qbd2_artifacts_state should only be between -1 and 8, was <tostring(%qbd2_artifacts_state)>");
 }
