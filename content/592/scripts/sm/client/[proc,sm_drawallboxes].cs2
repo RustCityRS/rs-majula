@@ -1,0 +1,7 @@
+// 628
+[proc,sm_drawallboxes]
+def_int $int0 = 0;
+while ($int0 < 6) {
+    ~sm_drawofferbox($int0);
+    $int0 = calc($int0 + 1);
+}

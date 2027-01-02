@@ -1,0 +1,17 @@
+// 262
+[proc,create_dropdownbox_close](component $component0, component $component1, component $component2, component $component3, component $component4)
+if (cc_find($component0, 0) = true) {
+    cc_setvflip(false);
+}
+cc_deleteall($component1);
+cc_deleteall($component2);
+cc_deleteall($component3);
+if_sethide($component1, true);
+if_sethide($component2, true);
+if_sethide($component3, true);
+if_setonmouserepeat($component2, null);
+if_setontimer($component4, null);
+if (cc_find($component0, 1) = true) {
+    cc_setonmouseover("create_dropdownbox_mouseoverelement_top($component0, 1, true)");
+    cc_setonmouseleave("create_dropdownbox_mouseoverelement_top($component0, 1, false)");
+}

@@ -10,7 +10,7 @@ if ($int3 = 0) {
     if_sethide($component2, false);
     if_setontimer($component2, null);
     if_settrans($component2, 0);
-    $coord4, $colour5 = ~clientscript_1239(0);
+    $coord4, $colour5 = ~loginscreen_camera_setupspline(0);
     cam_moveto($coord4, 1000, 100, 100);
     cam_lookat($coord4, 0, 100, 100);
     %loginscreen_camera_delaytime = calc(clientclock + 30);
@@ -20,7 +20,7 @@ if ($int3 = 0) {
         if_setontimer($component1, "clientscript_1252($component1, 3)");
     }
     if_setontimer($component2, "clientscript_1252($component2, 1)");
-    $coord4, $colour5 = ~clientscript_1239(1);
+    $coord4, $colour5 = ~loginscreen_camera_setupspline(1);
     ~clientscript_1251(0, $component0, $component1, $component2, $colour5);
     if_setontimer($component0, null);
 }

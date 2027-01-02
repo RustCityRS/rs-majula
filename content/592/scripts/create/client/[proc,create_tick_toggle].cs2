@@ -1,0 +1,15 @@
+// 2267
+[proc,create_tick_toggle](component $component0)
+if (if_getgraphic($component0) = graphic_1716) {
+    if_setgraphic($component0, graphic_1717);
+} else {
+    if_setgraphic($component0, graphic_1716);
+}
+def_int $int1 = enum(component, int, enum_1603, $component0);
+if (if_gethide(loginscreen:com_163) = false) {
+    if_settext(loginscreen:com_305, ^string_empty);
+    ~create_email_focus($int1);
+} else {
+    if_settext(loginscreen:com_237, ^string_empty);
+    ~create_email_u13_focus($int1);
+}

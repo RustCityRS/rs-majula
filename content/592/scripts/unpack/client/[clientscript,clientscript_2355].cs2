@@ -7,11 +7,11 @@ if_sethide(player_kit_hair:scrollbar, false);
 if_setgraphic(player_kit_hair:com_16, "player_kit_fancy,4");
 if_setgraphic(player_kit_hair:beard_tab, "player_kit_fancy_off,3");
 %varclient_776 = 0;
-~clientscript_2358(player_kit_hair:com_7);
+~player_kit_hair_load(player_kit_hair:com_7);
 if (gender = 1) {
     %player_kit_scroll_length = 1250;
 } else {
     %player_kit_scroll_length = 900;
 }
-~clientscript_2364(player_kit_hair:scrollbar, player_kit_hair:com_7);
-~player_kit_select(player_kit_hair:com_7, %player_kit_hair_client, ~clientscript_2362);
+~player_kit_scroll(player_kit_hair:scrollbar, player_kit_hair:com_7);
+~player_kit_select(player_kit_hair:com_7, %player_kit_hair_client, ~player_kit_hair_get_max);

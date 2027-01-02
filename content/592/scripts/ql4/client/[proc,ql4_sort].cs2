@@ -33,7 +33,7 @@ def_int $int18 = if_getscrollheight($component6);
 def_int $int19 = 0;
 def_int $int20 = 0;
 def_string $string0 = ^string_empty;
-~clientscript_2164($int0);
+~ql4_hideallquests($int0);
 while ($int8 <= %ql4_topquestid) {
     $intarray0($int8) = $int8;
     $int8 = calc($int8 + 1);
@@ -112,7 +112,7 @@ while ($int2 = 0 & $int21 < $int16 | $int2 = 1 & $int21 >= 0) {
             if ($int12 = 1 & cc_find($component6, $intarray0($int8)) = true) {
                 cc_setposition(10, $int22, ^setpos_abs_left, ^setpos_abs_top);
                 cc_sethide(false);
-                cc_setonmouseover("clientscript_690($int0, $intarray0($int8))");
+                cc_setonmouseover("ql4_item_mouseover($int0, $intarray0($int8))");
                 cc_setonmouseleave("ql4_item_mouseleave($int0, $intarray0($int8), $intarray1($int8))");
                 if (struct_param(%ql4_quest, param_694) = 1 & $intarray1($int8) ! 0) {
                     cc_setop(1, "View Quest Journal");

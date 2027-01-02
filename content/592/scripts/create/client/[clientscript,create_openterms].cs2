@@ -1,0 +1,7 @@
+// 2186
+[clientscript,create_openterms]
+if (%varclient_733 ! -1) {
+    openurl_nologin("terms/terms.ws?cty=<tostring(%varclient_733)>", true);
+} else {
+    openurl_nologin("terms/terms.ws", true);
+}

@@ -1,0 +1,141 @@
+// 197
+[proc,clanjoin_showchatlist](component $component0, int $int1)
+def_int $int2 = calc(if_getwidth($component0) - 25);
+if ($int1 < 25) {
+    $int1 = 25;
+} else if ($int1 > $int2) {
+    $int1 = $int2;
+}
+%clan_line_pos = $int1;
+if_setposition(interface_589:drag_layer, $int1, if_gety(interface_589:drag_layer), ^setpos_abs_left, ^setpos_abs_top);
+cc_deleteall($component0);
+if_setposition(interface_589:com_1, 25, 41, ^setpos_abs_left, ^setpos_abs_top);
+if_setsize(interface_589:com_1, 121, 14, ^setsize_abs, ^setsize_abs);
+if_setonmouserepeat(interface_589:com_1, null);
+if_setonmouseleave(interface_589:com_1, null);
+def_int $int3 = 0;
+def_int $int4 = parawidth(" ", ^max_32bit_int, friendslist_font);
+def_int $int5 = calc(if_getx(interface_589:sep) + if_getx(interface_589:drag_layer) - $int4);
+def_int $int6 = calc(if_getwidth(interface_589:clanlist) - ($int5 + $int4) - $int4 * 2);
+def_string $string0 = ^string_empty;
+def_int $int7 = 0;
+def_int $int8 = clan_getchatcount;
+def_int $int9 = 0;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
+def_int $int10 = 0;
+def_int $int11 = 0;
+while ($int3 < $int8) {
+    $int9 = calc($int3 * 3);
+    $int11 = calc($int3 * 15);
+    $string1 = clan_getchatusername($int3);
+    $string2 = clan_getchatusername_unfiltered($int3);
+    $string3 = clan_getchatuserworldname($int3);
+    $int10 = clan_getchatuserrank($int3);
+    cc_create($component0, ^iftype_text, $int9);
+    cc_settextfont(friendslist_font);
+    cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+    cc_setposition(0, $int11, ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize($int5, 15, ^setsize_abs, ^setsize_abs);
+    cc_setcolour(^white);
+    cc_settextshadow(false);
+    cc_setonop("clankickuser($string1, event_op)");
+    $string0 = "    <$string1>";
+    if (parawidth($string0, ^max_32bit_int, friendslist_font) > $int5) {
+        while (parawidth("<$string0>...", ^max_32bit_int, friendslist_font) > $int5) {
+            $string0 = substring($string0, 0, calc(string_length($string0) - 1));
+        }
+        cc_settext("<$string0>...");
+        cc_setonmouserepeat("friend_tooltip(event_com, event_comsubid, $string1, event_mousex, event_mousey, interface_589:clanlist, interface_589:tooltip, interface_589:tooltip_text, friendslist_font)");
+        cc_setonmouseleave("friend_deltooltip(interface_589:tooltip, interface_589:tooltip_text)");
+    } else {
+        cc_settext($string0);
+    }
+    ~clientscript_1596($int3, $string1, $string2);
+    cc_create($component0, ^iftype_text, calc($int9 + 1));
+    cc_settextfont(friendslist_font);
+    cc_setposition(0, $int11, ^setpos_abs_right, ^setpos_abs_top);
+    cc_setsize($int6, 15, ^setsize_abs, ^setsize_abs);
+    if (clan_getchatuserworld($int3) = map_world) {
+        cc_setcolour(^green);
+    } else {
+        cc_setcolour(0xffff64);
+    }
+    cc_settextshadow(false);
+    cc_setonop("clankickuser($string1, event_op)");
+    $string0 = $string3;
+    if (parawidth($string0, ^max_32bit_int, friendslist_font) > $int6) {
+        while (parawidth("<$string0>...", ^max_32bit_int, friendslist_font) > $int6) {
+            $string0 = substring($string0, 0, calc(string_length($string0) - 1));
+        }
+        cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+        cc_settext("<$string0>...");
+        cc_setonmouserepeat("friend_tooltip(event_com, event_comsubid, $string3, event_mousex, event_mousey, interface_589:clanlist, interface_589:tooltip, interface_589:tooltip_text, friendslist_font)");
+        cc_setonmouseleave("friend_deltooltip(interface_589:tooltip, interface_589:tooltip_text)");
+    } else {
+        cc_settextalign(^settextalign_right, ^settextalign_centre, 0);
+        cc_settext($string3);
+    }
+    ~clientscript_1596($int3, $string1, $string2);
+    cc_create($component0, ^iftype_graphic, calc($int9 + 2));
+    cc_setposition(1, calc($int3 * 15 + 2), ^setpos_abs_left, ^setpos_abs_top);
+    cc_setsize(9, 9, ^setsize_abs, ^setsize_abs);
+    cc_setgraphic(~getclanicon($int10));
+    cc_setonop("clankickuser($string1, event_op)");
+    $int3 = calc($int3 + 1);
+}
+def_int $int12 = 0;
+if ($int8 > 0) {
+    if_settext(interface_589:com_0, "<col=ff9b00>Talking in: <col=ffff64><clan_getchatdisplayname>");
+    $string0 = clan_getchatownername;
+    $int12 = if_getwidth(interface_589:com_1);
+    if (parawidth("Owner: <$string0>", ^max_32bit_int, p11_full) > $int12) {
+        if_setposition(interface_589:com_1, 10, 41, ^setpos_abs_left, ^setpos_abs_top);
+        if_setsize(interface_589:com_1, 136, 14, ^setsize_abs, ^setsize_abs);
+        $int12 = if_getwidth(interface_589:com_1);
+        if (parawidth("Owner: <$string0>", ^max_32bit_int, p11_full) > $int12) {
+            while (parawidth("Owner: <$string0>...", ^max_32bit_int, p11_full) > $int12) {
+                $string0 = substring($string0, 0, calc(string_length($string0) - 1));
+            }
+            if_settext(interface_589:com_1, "<col=ff9b00>Owner: <col=ffffff><$string0>...");
+            if_setonmouserepeat(interface_589:com_1, "clan_name_tooltip(event_com, clan_getchatownername, event_mousex, event_mousey, interface_589:com_18, interface_589:tooltip, interface_589:tooltip_text)");
+            if_setonmouseleave(interface_589:com_1, "clan_name_deltooltip(interface_589:tooltip, interface_589:tooltip_text)");
+        } else {
+            if_settext(interface_589:com_1, "<col=ff9b00>Owner: <col=ffffff><clan_getchatownername>");
+        }
+    } else {
+        if_settext(interface_589:com_1, "<col=ff9b00>Owner: <col=ffffff><clan_getchatownername>");
+    }
+    if_settext(interface_589:com_11, "Leave Chat");
+    if_setop(interface_589:com_11, 1, "Leave Chat");
+    if_sethide(interface_589:drag_layer, false);
+    if (op6128 = 1) {
+        if_setop(interface_589:drag_layer, 1, "Drag");
+        if_setonop(interface_589:drag_layer, "clan_empty_op");
+    } else {
+        if_clearops(interface_589:drag_layer);
+    }
+} else {
+    if_settext(interface_589:com_0, "<col=ff9b00>Talking in: Not in chat");
+    if_settext(interface_589:com_1, "<col=ff9b00>Owner: None");
+    if_settext(interface_589:com_11, "Join Chat");
+    if_setop(interface_589:com_11, 1, "Join Chat");
+    if_sethide(interface_589:drag_layer, true);
+    if_clearops(interface_589:drag_layer);
+}
+def_int $int13 = 0;
+def_int $int14 = 0;
+if ($int3 > 10) {
+    $int13 = if_getscrolly(interface_589:clanlist);
+    $int14 = calc($int3 * 15 + 2);
+    if_setscrollsize(interface_589:clanlist, 0, $int14);
+    if ($int13 > $int14) {
+        $int13 = $int14;
+    }
+    ~scrollbar_resize(interface_589:clanlistscrollbar, interface_589:clanlist, $int13);
+} else {
+    if_setscrollsize(interface_589:clanlist, 0, 0);
+    if_setscrollpos(interface_589:clanlist, 0, 0);
+    ~scrollbar_resize(interface_589:clanlistscrollbar, interface_589:clanlist, 0);
+}

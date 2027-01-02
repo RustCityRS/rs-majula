@@ -220,7 +220,7 @@ y=39
 width=471
 height=215
 scrollheight=500
-onload=clientscript_2569
+onload=mob_exch_onload
 
 // 292:16
 [squad1]
@@ -232,7 +232,7 @@ height=40
 layer=content
 transmitop=1
 op1=Select
-onop=clientscript_2571(0)
+onop=mob_exch_squad_specific(0)
 
 // 292:17
 [squad2]
@@ -245,7 +245,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(1)
+onop=mob_exch_squad_specific(1)
 
 // 292:18
 [squad3]
@@ -258,7 +258,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(2)
+onop=mob_exch_squad_specific(2)
 
 // 292:19
 [squad4]
@@ -271,7 +271,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(3)
+onop=mob_exch_squad_specific(3)
 
 // 292:20
 [squad5]
@@ -284,7 +284,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(4)
+onop=mob_exch_squad_specific(4)
 
 // 292:21
 [squad6]
@@ -297,7 +297,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(5)
+onop=mob_exch_squad_specific(5)
 
 // 292:22
 [squad7]
@@ -310,7 +310,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(6)
+onop=mob_exch_squad_specific(6)
 
 // 292:23
 [squad8]
@@ -323,7 +323,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(7)
+onop=mob_exch_squad_specific(7)
 
 // 292:24
 [squad9]
@@ -336,7 +336,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(8)
+onop=mob_exch_squad_specific(8)
 
 // 292:25
 [squad10]
@@ -349,7 +349,7 @@ layer=content
 transmitop=1,10
 op1=Select
 op10= 
-onop=clientscript_2571(9)
+onop=mob_exch_squad_specific(9)
 
 // 292:26
 [button_back1]
@@ -1353,7 +1353,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Select Dwarf
-onop=clientscript_2586(event_com)
+onop=mob_exch_race_select(event_com)
 
 // 292:103
 [com_103]
@@ -1367,7 +1367,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Select Elf
-onop=clientscript_2586(event_com)
+onop=mob_exch_race_select(event_com)
 
 // 292:104
 [com_104]
@@ -1381,7 +1381,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Select Goblin
-onop=clientscript_2586(event_com)
+onop=mob_exch_race_select(event_com)
 
 // 292:105
 [race_elf]
@@ -1450,7 +1450,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Select Light
-onop=clientscript_2589(event_com)
+onop=mob_exch_class_select(event_com)
 
 // 292:111
 [com_111]
@@ -1464,7 +1464,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Select Heavy
-onop=clientscript_2589(event_com)
+onop=mob_exch_class_select(event_com)
 
 // 292:112
 [squad_graphic]
@@ -1563,7 +1563,7 @@ op1=Resupply All
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button(event_com)
-onop=clientscript_2603
+onop=mob_exch_confirm_resupply
 
 // 292:120
 [reset]
@@ -1578,7 +1578,7 @@ op1=Reset
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button(event_com)
-onop=clientscript_2604
+onop=mob_exch_confirm_reset
 
 // 292:121
 [reset_graphic]
@@ -1604,7 +1604,7 @@ op1=Apply Changes
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button(event_com)
-onop=clientscript_2605
+onop=mob_exch_confirm_apply
 
 // 292:123
 [apply_graphic]
@@ -1641,7 +1641,7 @@ x=16
 y=258
 width=476
 height=23
-onvartransmit=clientscript_2598{varplayer_1452, varplayer_1453, varplayer_1454, varplayer_1455, varplayer_1445}
+onvartransmit=mob_exch_totals{varplayer_1452, varplayer_1453, varplayer_1454, varplayer_1455, varplayer_1445}
 
 // 292:126
 [grand_total_text]
@@ -1762,7 +1762,7 @@ op1=Reset All
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button(event_com)
-onop=clientscript_2600
+onop=mob_exch_cancel
 
 // 292:135
 [confirm_resupply_all_layer]
@@ -1778,7 +1778,7 @@ op1=Resupply All
 onload=v2_stone_button(event_com)
 onmouseover=v2_stone_button_in(event_com)
 onmouseleave=v2_stone_button(event_com)
-onop=clientscript_2600
+onop=mob_exch_cancel
 
 // 292:136
 [confirm_resupply_all_text]
@@ -1794,7 +1794,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xff9935
-onclick=clientscript_2600
+onclick=mob_exch_cancel
 
 // 292:137
 [confirm_apply]
@@ -1825,7 +1825,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xff9935
-onclick=clientscript_2600
+onclick=mob_exch_cancel
 
 // 292:139
 [confirm_reset_text]
@@ -1841,7 +1841,7 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xff9935
-onclick=clientscript_2600
+onclick=mob_exch_cancel
 
 // 292:140
 [cancel_text]
@@ -1857,4 +1857,4 @@ textalignh=centre
 textalignv=centre
 textshadow=yes
 colour=0xff9935
-onclick=clientscript_2600
+onclick=mob_exch_cancel

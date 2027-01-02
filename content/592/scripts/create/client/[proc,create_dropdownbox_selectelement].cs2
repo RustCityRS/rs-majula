@@ -1,0 +1,9 @@
+// 260
+[proc,create_dropdownbox_selectelement](component $component0, component $component1, component $component2, component $component3, component $component4, string $string0, int $int5, int $int6, int $int7)
+if (cc_find($component0, 1) = true) {
+    cc_settext(~clientscript_1668($string0));
+}
+~create_dropdownbox_close($component0, $component1, $component2, $component3, $component4);
+if ($int5 = 1) {
+    ~create_validate_keyboard($int7, $int6);
+}

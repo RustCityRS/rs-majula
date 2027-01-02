@@ -4,7 +4,7 @@ if (%loginscreen_focus = 23) {
     return;
 }
 if (%loginscreen_focus = 24 & $key0 = ^key_escape) {
-    ~clientscript_723(0);
+    ~loginscreen_pvp_warned(0);
     return;
 }
 if (%loginscreen_focus = 0) {
@@ -53,7 +53,7 @@ if (%loginscreen_focus = 2) {
             return;
         }
         %loginscreen_focustime = clientclock;
-        ~clientscript_1183;
+        ~loginscreen_dologin;
         return;
     }
     if ($key0 = ^key_tab) {
@@ -82,21 +82,21 @@ if (%loginscreen_focus = 2) {
 }
 switch_int (%loginscreen_focus) {
     case 21 :
-        ~clientscript_2221($key0, $char1);
+        ~create_exit_keyboard_handler($key0, $char1);
         return;
     case 22 :
-        ~clientscript_2222($key0, $char1);
+        ~create_success_keyboard_handler($key0, $char1);
         return;
     case 3, 4, 5, 8 :
-        ~clientscript_2218($key0, $char1);
+        ~create_main_keyboard_handler($key0, $char1);
         return;
     case 6, 7, 9 :
         ~clientscript_252($key0, $char1);
         return;
     case 10, 11, 14, 15, 16, 17, 18 :
-        ~clientscript_2219($key0, $char1);
+        ~create_email_keyboard_handler($key0, $char1);
         return;
     case 12, 13, 19, 20 :
-        ~clientscript_2220($key0, $char1);
+        ~create_email_u13_keyboard_handler($key0, $char1);
         return;
 }

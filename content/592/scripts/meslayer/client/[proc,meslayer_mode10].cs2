@@ -1,7 +1,7 @@
 // 111
 [proc,meslayer_mode10]
 if (%snapshot_open = true) {
-    ~clientscript_675;
+    ~closemodals;
 }
 if (getwindowmode >= ^windowmode_resizable) {
     if_sethide(toplevel_fullscreen:chattop, false);
@@ -13,7 +13,7 @@ if_settext(chattop:mes_text, "Enter the player name whose channel you wish to jo
 %meslayermode = 10;
 ~meslayer_setupinput(^string_empty);
 if_setonclick(chattop:mes_layer, null);
-~clientscript_2026;
+~meslayer_reset_continuebutton;
 if_setonkey(chattop:mes_text2, "meslayer_onkey(event_keycode, event_keychar)");
 cc_create(chattop:mes_layer, ^iftype_text, 0);
 ~meslayer_setupdynamicbutton;

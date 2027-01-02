@@ -1,0 +1,23 @@
+// 2241
+[proc,create_countrydropdown](string $string0)
+def_int $int0 = if_getwidth(loginscreen:com_28);
+def_int $int1 = if_getheight(loginscreen:com_28);
+cc_create(loginscreen:com_28, ^iftype_graphic, 0);
+cc_setposition(calc($int0 - 16), 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(16, $int1, ^setsize_abs, ^setsize_abs);
+cc_setgraphic("drop_down_arrow_scroll,0");
+cc_settiling(false);
+cc_setonmouseover("create_countrydropdown_mouseoverarrow(0, true)");
+cc_setonmouseleave("create_countrydropdown_mouseoverarrow(0, false)");
+cc_setonclick("create_countrydropdown_openclose");
+cc_create(loginscreen:com_28, ^iftype_text, 1);
+cc_settext($string0);
+cc_setposition(5, 0, ^setpos_abs_left, ^setpos_abs_top);
+cc_setsize(calc($int0 - 22), $int1, ^setsize_abs, ^setsize_abs);
+cc_settextshadow(false);
+cc_settextfont(p11_full);
+cc_settextalign(^settextalign_left, ^settextalign_centre, 0);
+cc_setcolour(0x663300);
+cc_setonmouseover("create_countrydropdown_mouseoverelement_top(loginscreen:com_28, 1, true)");
+cc_setonmouseleave("create_countrydropdown_mouseoverelement_top(loginscreen:com_28, 1, false)");
+cc_setonclick("create_countrydropdown_openclose");

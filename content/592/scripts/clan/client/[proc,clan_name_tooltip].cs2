@@ -1,0 +1,39 @@
+// 1598
+[proc,clan_name_tooltip](component $component0, string $string0, int $int1, int $int2, component $component3, component $component4, component $component5)
+def_int $int6 = 0;
+def_int $int7 = 0;
+def_int $int8 = 0;
+def_int $int9 = 0;
+if (%tooltip_time < calc(clientclock + 25)) {
+    if (%tooltip_time < clientclock) {
+        %tooltip_time = clientclock;
+    }
+    %tooltip_time = calc(%tooltip_time + 2);
+    return;
+}
+%tooltip_time = calc(clientclock + 25 + 10);
+if (%tooltip_built ! 1) {
+    $int8 = calc(parawidth($string0, ^max_32bit_int, friendslist_font) + 8);
+    $int9 = paraheight($string0, $int8, friendslist_font);
+    if ($int9 > 1) {
+        $int9 = calc($int9 * 15);
+    } else {
+        $int9 = 17;
+    }
+    if (if_find($component0) = true) {
+        $int6 = calc(cc_getx + $int1 + 3);
+        $int7 = calc(cc_gety + $int2 - $int9);
+    } else {
+        return;
+    }
+    if ($int6 < 0) {
+        $int6 = 0;
+    } else if (calc($int6 + $int8) > if_getwidth($component3)) {
+        $int6 = calc($int6 - ($int6 + $int8 - if_getwidth($component3)));
+    }
+    if_sethide($component4, false);
+    if_setsize($component4, $int8, $int9, ^setsize_abs, ^setsize_abs);
+    if_setposition($component4, $int6, $int7, ^setpos_abs_left, ^setpos_abs_top);
+    if_settext($component5, $string0);
+    %tooltip_built = 1;
+}

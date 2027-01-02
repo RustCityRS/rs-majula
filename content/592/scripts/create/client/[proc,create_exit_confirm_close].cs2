@@ -1,0 +1,8 @@
+// 2209
+[proc,create_exit_confirm_close]
+if_sethide(loginscreen:com_14, true);
+if_sethide(loginscreen:com_15, true);
+if (%varclient_736 ! -1) {
+    ~create_main_focus(%varclient_736);
+    %varclient_736 = -1;
+}

@@ -1,0 +1,9 @@
+// 2362
+[proc,player_kit_hair_get_max]()(int)
+if (%varclient_776 = 1) {
+    return(enum_getoutputcount(enum_703));
+} else if (gender = 1) {
+    return(enum_getoutputcount(enum_2341));
+} else {
+    return(enum_getoutputcount(enum_2338));
+}

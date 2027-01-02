@@ -39,7 +39,7 @@ width=95
 height=195
 layer=com_3
 onload=clientscript_2367(event_com, player_kit_hair:com_5)
-onvarctransmit=clientscript_2370(event_com){varclient_777}
+onvarctransmit=player_kit_colour_select_varc(event_com){varclient_777}
 
 // 309:5
 [com_5]
@@ -61,7 +61,7 @@ layer=bounding_box
 hide=yes
 transmitop=10
 op10= 
-onvarctransmit=clientscript_2360(event_com){varclient_775}
+onvarctransmit=player_kit_beard_select_varc(event_com){varclient_775}
 
 // 309:7
 [com_7]
@@ -71,8 +71,8 @@ y=113
 width=173
 height=80
 layer=bounding_box
-onload=clientscript_2357(event_com)
-onvarctransmit=clientscript_2359(event_com){player_kit_hair_client}
+onload=player_kit_hair_load(event_com)
+onvarctransmit=player_kit_hair_select_varc(event_com){player_kit_hair_client}
 
 // 309:8
 [payment_layer]

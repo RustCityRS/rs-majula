@@ -1,0 +1,16 @@
+// 2288
+[proc,create_validate_email2](component $component0, component $component1)
+if_settext($component0, ^string_empty);
+if_setgraphic($component1, null);
+if (compare(%varclient_1217, ^string_empty) = 0) {
+    return;
+}
+if (~create_check_email(%varclient_1216) = false | ~create_check_email(%varclient_1217) = false) {
+    if_settext($component0, "Please supply a valid email address.");
+    if_setgraphic($component1, login_cross);
+    return;
+} else if (compare(%varclient_1216, %varclient_1217) ! 0) {
+    if_settext($component0, "Please make sure both email addresses match.");
+    if_setgraphic($component1, login_cross);
+    return;
+}

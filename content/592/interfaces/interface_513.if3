@@ -7,8 +7,8 @@ width=57
 height=13
 graphic="sworddecor,1"
 colour=0xffffffff
-onload=clientscript_951
-onvarctransmit=clientscript_951{skill_multi_num}
+onload=skill_multi_num
+onvarctransmit=skill_multi_num{skill_multi_num}
 
 // 513:1
 [sword_right]
@@ -32,8 +32,8 @@ textfont=q8_full
 text=What would you like to make?
 textalignh=centre
 colour=0x800000
-onload=clientscript_950(event_com)
-onvarcstrtransmit=clientscript_950(event_com){varclient_1219}
+onload=skill_multi_title(event_com)
+onvarcstrtransmit=skill_multi_title(event_com){varclient_1219}
 
 // 513:3
 [layer1]
@@ -43,8 +43,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:4
 [layer2]
@@ -54,8 +54,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:5
 [layer3]
@@ -65,8 +65,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:6
 [layer4]
@@ -76,8 +76,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:7
 [layer5]
@@ -87,8 +87,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:8
 [layer6]
@@ -98,8 +98,8 @@ y=23
 width=85
 height=105
 xmode=abs_centre
-onmouseover=clientscript_2317(event_com)
-onmouseleave=clientscript_2318(event_com)
+onmouseover=skill_multi_highlight(event_com)
+onmouseleave=skill_multi_highlight_off(event_com)
 
 // 513:9
 [model1]
@@ -112,8 +112,8 @@ layer=layer1
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj1}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj1}
 
 // 513:10
 [model2]
@@ -126,8 +126,8 @@ layer=layer2
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj2}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj2}
 
 // 513:11
 [model3]
@@ -140,8 +140,8 @@ layer=layer3
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj3}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj3}
 
 // 513:12
 [model4]
@@ -154,8 +154,8 @@ layer=layer4
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj4}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj4}
 
 // 513:13
 [model5]
@@ -168,8 +168,8 @@ layer=layer5
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj5}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj5}
 
 // 513:14
 [model6]
@@ -182,8 +182,8 @@ layer=layer6
 model=null
 modelzoom=394
 modelunknown=0,394,0
-onload=clientscript_948(event_com)
-onvarctransmit=clientscript_948(event_com){skill_multi_obj6}
+onload=skill_multi_model(event_com)
+onvarctransmit=skill_multi_model(event_com){skill_multi_obj6}
 
 // 513:15
 [text1]
@@ -199,8 +199,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1220}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1220}
 
 // 513:16
 [text2]
@@ -216,8 +216,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1221}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1221}
 
 // 513:17
 [text3]
@@ -233,8 +233,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1222}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1222}
 
 // 513:18
 [text4]
@@ -250,8 +250,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1223}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1223}
 
 // 513:19
 [text5]
@@ -267,8 +267,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1224}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1224}
 
 // 513:20
 [text6]
@@ -284,8 +284,8 @@ textfont=q8_full
 textalignh=centre
 textalignv=bottom
 colour=0x000000
-onload=clientscript_949(event_com)
-onvarcstrtransmit=clientscript_949(event_com){varclient_1225}
+onload=skill_multi_text(event_com)
+onvarcstrtransmit=skill_multi_text(event_com){varclient_1225}
 
 // 513:21
 [makex_1]
@@ -586,5 +586,5 @@ textfont=p11_full
 text=Right click the object to see more options
 textalignh=centre
 colour=0x800000
-onload=clientscript_2319(event_com)
-onvartransmit=clientscript_2319(event_com){option_mouse}
+onload=skill_multi_mouse(event_com)
+onvartransmit=skill_multi_mouse(event_com){option_mouse}

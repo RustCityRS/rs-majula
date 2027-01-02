@@ -1,6 +1,6 @@
 // 2366
 [proc,player_kit_select](component $component0, int $int1, int $int2)
-~clientscript_2365($component0, $int2);
+~player_kit_clear_select($component0, $int2);
 if (cc_find($component0, $int1) = true) {
     cc_setgraphic("miscgraphics,11");
 }

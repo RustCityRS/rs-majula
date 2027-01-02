@@ -1,0 +1,19 @@
+// 2240
+[proc,create_main_next_final](boolean $boolean0, boolean $boolean1, boolean $boolean2, boolean $boolean3, boolean $boolean4, boolean $boolean5, boolean $boolean6)
+~create_main_please_wait(0);
+def_int $int7 = 0;
+if ($boolean0 = true & $boolean1 = true & $boolean2 = true & $boolean3 = true & $boolean4 = true & $boolean6 = true) {
+    if_sethide(loginscreen:com_11, true);
+    if ($boolean5 = false) {
+        if_sethide(loginscreen:com_163, false);
+        ~loginscreen_setupscroll(754, 483, 0);
+        ~clientscript_2261;
+        ~create_email_focus(10);
+    } else {
+        if_sethide(loginscreen:com_164, false);
+        ~loginscreen_setupscroll(754, 415, 0);
+        ~create_email_u13_focus(12);
+    }
+} else {
+    ~create_main_focus(%loginscreen_focus);
+}

@@ -1,0 +1,21 @@
+// 304
+[proc,worldmap_elements_newmaplink](coord $coord0)
+if ($coord0 = null) {
+    return;
+}
+sound_synth(interface_select1, 1, 0);
+def_maparea $maparea1 = worldmap_getmap($coord0);
+$maparea1 = ~clientscript_2785($maparea1);
+if ($maparea1 = null) {
+    return;
+}
+~worldmap_overlay_clear(worldmap:worldmap_overlay);
+%varclient_1119 = ^string_empty;
+~worldmap_resetsearchbox(worldmap:findbox_text);
+if_settext(worldmap:mapname, worldmap_getmapname($maparea1));
+~deltooltip_action(worldmap:tooltip);
+worldmap_setmap_coord_override($maparea1, $coord0);
+worldmap_jumptosourcecoord($coord0);
+%worldmap_zoom = worldmap_getconfigzoom($maparea1);
+~worldmap_setzoom;
+~worldmap_vartransmit_effects;

@@ -186,7 +186,7 @@ if_setsize($component8, if_getwidth($component8), $int10, ^setsize_abs, ^setsize
 if ($int4 = 1) {
     if_setsize(loginscreen_graphics_options:advanced_layer, if_getwidth(loginscreen_graphics_options:advanced_layer), calc(30 + $int10), ^setsize_abs, ^setsize_abs);
     if_setsize(loginscreen_graphics_options:contents, if_getwidth(loginscreen_graphics_options:contents), calc(250 + $int10), ^setsize_abs, ^setsize_abs);
-    ~clientscript_2709(582, calc($int10 + 334), 0);
+    ~loginscreen_setupscroll(582, calc($int10 + 334), 0);
     return;
 }
 def_int $int20 = calc(334 - 8);

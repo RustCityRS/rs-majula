@@ -10,4 +10,4 @@ if ($int0 = 1) {
     if_setsize($component1, 0, 0, ^setsize_minus, ^setsize_minus);
 }
 ~worldmap_overlay_clear($component1);
-if_setonop(worldmap:com_5, "clientscript_1375($component1, $component2)");
+if_setonop(worldmap:com_5, "worldmap_togglefunclist($component1, $component2)");

@@ -1,0 +1,14 @@
+// 1920
+[clientscript,sc_lobby_clanteam_overlay_init]
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:clan_leader_text, "sc_lobby_clanteam_overlay_refresh{varclient_1128}");
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:ally_1_text, "sc_lobby_clanteam_overlay_refresh{varclient_1129}");
+if_setonvarcstrtransmit(sc_lobby_clan_overlay:ally_2_text, "sc_lobby_clanteam_overlay_refresh{varclient_1130}");
+if_setonvarctransmit(sc_lobby_clan_overlay:clan_leader_text, "sc_lobby_clanteam_overlay_refresh{sc_lobby_clan_size}");
+if_setonvarctransmit(sc_lobby_clan_overlay:ally_1_text, "sc_lobby_clanteam_overlay_refresh{sc_lobby_ally_size_1}");
+if_setonvarctransmit(sc_lobby_clan_overlay:ally_2_text, "sc_lobby_clanteam_overlay_refresh{sc_lobby_ally_size_2}");
+%varclient_1128 = "You have no clan leader.";
+%varclient_1129 = "You have no allied clans.";
+%varclient_1130 = ^string_empty;
+%sc_lobby_clan_size = 0;
+%sc_lobby_ally_size_1 = 0;
+%sc_lobby_ally_size_2 = 0;

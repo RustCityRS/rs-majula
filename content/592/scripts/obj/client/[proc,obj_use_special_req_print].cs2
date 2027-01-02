@@ -1,0 +1,12 @@
+// 936
+[proc,obj_use_special_req_print](obj $obj0)(string)
+def_string $string0 = ^string_empty;
+def_int $int1 = oc_param($obj0, param_763);
+switch_int (oc_param($obj0, param_762)) {
+    case 1 :
+        return(~objreq_info_requirement(%tbwt_lubufu, 10, "Part of quest: Tai Bwo Wannai Trio"));
+    case 2 :
+        return(~objreq_info_requirement(%dsd_quest, 10, "Complete: Chaos Tunnels"));
+    case default :
+        return(^string_empty);
+}

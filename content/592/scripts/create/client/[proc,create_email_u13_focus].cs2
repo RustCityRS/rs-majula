@@ -1,0 +1,38 @@
+// 2274
+[proc,create_email_u13_focus](int $int0)
+def_int $int1 = %loginscreen_focus;
+%loginscreen_focus = $int0;
+%loginscreen_focustime = clientclock;
+~create_email_u13_side($int0, $int1);
+if_sethide(loginscreen:com_283, false);
+if_sethide(loginscreen:com_276, false);
+~clientscript_2269;
+switch_int ($int0) {
+    case 12 :
+        if (if_getgraphic(loginscreen:com_283) = login_cross) {
+            if_sethide(loginscreen:com_283, true);
+        }
+        if_setontimer(loginscreen:com_164, "create_email_u13_cursor_timer");
+    case 13 :
+        if (if_getgraphic(loginscreen:com_276) = login_cross) {
+            if_sethide(loginscreen:com_276, true);
+        }
+        if_setontimer(loginscreen:com_164, "create_email_u13_cursor_timer");
+    case 19 :
+        if_sethide(loginscreen:com_230, false);
+        ~create_email_u13_stop_cursor_timer;
+    case 20 :
+        if_sethide(loginscreen:com_233, false);
+        ~create_email_u13_stop_cursor_timer;
+    case default :
+        ~create_email_u13_stop_cursor_timer;
+}
+if ($int1 = 12 & $int0 ! 12) {
+    ~create_validate_email1(loginscreen:com_270, loginscreen:com_283);
+    if ($int0 = 13 & compare(%varclient_1216, %varclient_1217) ! 0) {
+        %varclient_1217 = ^string_empty;
+        ~create_email_settext(%varclient_1217, loginscreen:com_277, 13, 0);
+    }
+} else if ($int1 = 13 & $int0 ! 13) {
+    ~create_validate_email2(loginscreen:com_270, loginscreen:com_276);
+}

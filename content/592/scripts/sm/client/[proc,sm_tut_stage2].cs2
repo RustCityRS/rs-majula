@@ -1,0 +1,8 @@
+// 671
+[proc,sm_tut_stage2]
+~sm_tut_drawofferbox(0, 0, 0, 0, 0, null, 0, 1, 0, 0);
+def_int $int0 = 1;
+while ($int0 < 6) {
+    ~sm_tut_drawofferbox($int0, 0, 0, 0, 0, null, 0, 1, 0, -1);
+    $int0 = calc($int0 + 1);
+}

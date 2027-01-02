@@ -1,0 +1,89 @@
+// 2236
+[proc,create_main_next]
+~clientscript_2217;
+~create_main_please_wait(1);
+~create_main_stop_cursor_timer;
+~create_validate_dob_year;
+def_boolean $boolean0 = true;
+if_settext(loginscreen:com_136, ^string_empty);
+if_setgraphic(loginscreen:com_151, null);
+%varclient_735 = -1;
+def_int $int1 = string_length(%varclient_1212);
+if (compare(%varclient_1212, ^string_empty) = 0) {
+    if_settext(loginscreen:com_136, "Please supply a password.");
+    $boolean0 = false;
+} else if ($int1 < 5) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Password is too short, it must be at least 5 characters long.");
+    %varclient_735 = 5;
+    $boolean0 = false;
+} else if ($int1 > 20) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Password is too long, it must be no more than 20 characters.");
+    %varclient_735 = 5;
+    $boolean0 = false;
+} else if (~create_check_nonalpha_chars(%varclient_1212) = true) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Passwords may only contain letters and numbers.");
+    %varclient_735 = 5;
+    $boolean0 = false;
+} else if (compare(%varclient_1212, %varclient_1210) = 0) {
+    if_setgraphic(loginscreen:com_151, login_cross);
+    if_settext(loginscreen:com_136, "Your password is too similar to your username.");
+    $boolean0 = false;
+}
+def_boolean $boolean2 = true;
+if_settext(loginscreen:com_139, ^string_empty);
+if_setgraphic(loginscreen:com_145, null);
+%varclient_1039 = -1;
+$int1 = string_length(%varclient_1213);
+if (compare(%varclient_1213, ^string_empty) = 0) {
+    if_settext(loginscreen:com_139, "Please supply a password.");
+    $boolean2 = false;
+} else if ($int1 < 5) {
+    if_setgraphic(loginscreen:com_145, login_cross);
+    if_settext(loginscreen:com_139, "Password is too short, it must be at least 5 characters long.");
+    %varclient_1039 = 5;
+    $boolean2 = false;
+} else if ($int1 > 20) {
+    if_setgraphic(loginscreen:com_145, login_cross);
+    if_settext(loginscreen:com_139, "Password is too long, it must be no more than 20 characters.");
+    %varclient_1039 = 5;
+    $boolean2 = false;
+} else if (~create_check_nonalpha_chars(%varclient_1213) = true) {
+    if_setgraphic(loginscreen:com_145, login_cross);
+    if_settext(loginscreen:com_139, "Passwords may only contain letters and numbers.");
+    %varclient_1039 = 5;
+    $boolean2 = false;
+} else if (compare(%varclient_1213, %varclient_1210) = 0) {
+    if_setgraphic(loginscreen:com_145, login_cross);
+    if_settext(loginscreen:com_139, "Your password is too similar to your username.");
+    $boolean2 = false;
+}
+def_boolean $boolean3 = true;
+if (compare(%varclient_1212, %varclient_1213) ! 0 & compare(%varclient_1212, ^string_empty) ! 0 & compare(%varclient_1213, ^string_empty) ! 0) {
+    if_setgraphic(loginscreen:com_145, login_cross);
+    if_settext(loginscreen:com_139, "Please make sure both passwords match.");
+    $boolean3 = false;
+}
+def_boolean $boolean4 = true;
+if_settext(loginscreen:com_154, ^string_empty);
+if_setgraphic(loginscreen:com_160, null);
+%varclient_734 = -1;
+if (compare(%varclient_1210, ^string_empty) = 0) {
+    if_settext(loginscreen:com_154, "Please supply a username.");
+    if_setgraphic(loginscreen:com_160, null);
+    $boolean4 = false;
+} else if (~create_check_username(%varclient_1210) = false) {
+    if_setgraphic(loginscreen:com_160, login_cross);
+    if_settext(loginscreen:com_154, "Please supply a valid username.");
+    %varclient_734 = 1;
+    $boolean4 = false;
+}
+if ($boolean4 = true) {
+    unknown_command_5604(%varclient_1210);
+    %varclient_1211 = %varclient_1210;
+    if_setontimer(loginscreen:com_45, "create_main_next_username_timer($boolean4, $boolean0, $boolean2, $boolean3)");
+} else {
+    ~create_main_next_step_two($boolean4, $boolean0, $boolean2, $boolean3);
+}

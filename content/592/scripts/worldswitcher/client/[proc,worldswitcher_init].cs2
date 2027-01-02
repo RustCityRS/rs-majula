@@ -1,0 +1,16 @@
+// 1873
+[proc,worldswitcher_init]
+cc_deleteall(loginscreen:com_178);
+~worldswitcher_defaulttext;
+%varclient_995 = calc(clientclock + 50);
+if_settext(loginscreen:com_180, "Loading...");
+if_sethide(loginscreen:com_180, false);
+~worldswitcher_currentworld;
+if_setposition(loginscreen:com_187, min(calc((if_getwidth(loginscreen:com_176) + parawidth(if_gettext(loginscreen:com_186), 512, b12_full)) / 2 + 8), calc(if_getwidth(loginscreen:com_176) - if_getwidth(loginscreen:com_187))), 0, ^setpos_abs_left, ^setpos_abs_centre);
+if (map_lang = 0) {
+    if_settext(loginscreen:com_193, "Activity / Location");
+} else {
+    if_settext(loginscreen:com_193, "Language");
+}
+if_setonresize(loginscreen:com_178, "worldswitcher_handlescrollbar");
+~clientscript_1299;

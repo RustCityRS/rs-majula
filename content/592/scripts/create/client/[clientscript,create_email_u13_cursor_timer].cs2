@@ -1,0 +1,12 @@
+// 2270
+[clientscript,create_email_u13_cursor_timer]
+if (calc(clientclock % 40) < 20 & create_reply ! -3) {
+    ~create_email_u13_remove_cursor;
+    if (%loginscreen_focus = 12) {
+        ~create_email_settext(%varclient_1216, loginscreen:com_284, 12, 1);
+    } else if (%loginscreen_focus = 13) {
+        ~create_email_settext(%varclient_1217, loginscreen:com_277, 13, 1);
+    }
+} else {
+    ~create_email_u13_remove_cursor;
+}

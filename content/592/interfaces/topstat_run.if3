@@ -29,7 +29,7 @@ height=334
 layer=topstat_prayer
 onload=topstat_set_graphic_lore
 onvartransmit=topstat_set_graphic_lore{lore_incubators_var}
-onstattransmit=clientscript_815{animallore}
+onstattransmit=topstat_set_rectangle_lore{animallore}
 
 // 750:3
 [run_circle]
@@ -87,4 +87,4 @@ graphic="topstat_icon,2"
 colour=0xffffffff
 transmitop=10
 op10= 
-onload=clientscript_2304
+onload=topstat_set_rectangle_run

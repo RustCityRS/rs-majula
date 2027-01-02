@@ -5,11 +5,11 @@ if (if_gethide(loginscreen:com_164) = false) {
     $boolean0 = true;
 }
 if ($boolean0 = false) {
-    ~clientscript_2258(1);
-    ~clientscript_2264;
+    ~create_email_please_wait(1);
+    ~create_email_stop_cursor_timer;
 } else {
-    ~clientscript_2275(1);
-    ~clientscript_2271;
+    ~create_email_u13_please_wait(1);
+    ~create_email_u13_stop_cursor_timer;
 }
 def_int $int1 = 1;
 def_component $component2 = loginscreen:com_305;
@@ -53,9 +53,9 @@ if (compare(%varclient_1216, ^string_empty) ! 0 | compare(%varclient_1217, ^stri
     }
 }
 if ($int1 = 1 & $int5 = 1) {
-    ~clientscript_2253($boolean0);
+    ~create_go_final($boolean0);
 } else if ($boolean0 = false) {
-    ~clientscript_2258(0);
+    ~create_email_please_wait(0);
 } else {
-    ~clientscript_2275(0);
+    ~create_email_u13_please_wait(0);
 }

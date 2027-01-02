@@ -1,0 +1,7 @@
+// 2611
+[clientscript,mob_camera_move_free](int $int0, int $int1)
+if ($int1 = 1) {
+    viewport_setzoom(256, 320);
+    cam_forceangle(383, 0);
+}
+~mob_camera_move_free_proc(movecoord(coord, -16, 0, -16), $int0);

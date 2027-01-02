@@ -1,0 +1,17 @@
+// 1921
+[clientscript,sc_lobby_clanteam_overlay_refresh]
+if (%sc_lobby_clan_size > 0) {
+    if_settext(sc_lobby_clan_overlay:clan_leader_text, append(append_num(append(%varclient_1128, " ("), %sc_lobby_clan_size), ")"));
+} else {
+    if_settext(sc_lobby_clan_overlay:clan_leader_text, %varclient_1128);
+}
+if (%sc_lobby_ally_size_1 > 0) {
+    if_settext(sc_lobby_clan_overlay:ally_1_text, append(append_num(append(%varclient_1129, " ("), %sc_lobby_ally_size_1), ")"));
+} else {
+    if_settext(sc_lobby_clan_overlay:ally_1_text, %varclient_1129);
+}
+if (%sc_lobby_ally_size_2 > 0) {
+    if_settext(sc_lobby_clan_overlay:ally_2_text, append(append_num(append(%varclient_1130, " ("), %sc_lobby_ally_size_2), ")"));
+} else {
+    if_settext(sc_lobby_clan_overlay:ally_2_text, %varclient_1130);
+}

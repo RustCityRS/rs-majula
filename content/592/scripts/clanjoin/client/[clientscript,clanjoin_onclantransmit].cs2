@@ -1,0 +1,7 @@
+// 196
+[clientscript,clanjoin_onclantransmit](component $component0)
+if (minimenuopen(interface_589:clanlist, -1) = true) {
+    if_setontimer(interface_589:clanlist, "clanjoin_minimenu_timer");
+    return;
+}
+~clanjoin_refresh_clanlist;

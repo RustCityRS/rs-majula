@@ -1,0 +1,9 @@
+// 2370
+[clientscript,player_kit_colour_select_varc](component $component0)
+def_int $int1 = 0;
+if ($component0 = player_kit_hair:com_4) {
+    $int1 = enum_getoutputcount(enum_2343);
+} else if ($component0 = player_kit_tailor:com_79) {
+    $int1 = enum_getoutputcount(enum_2347);
+}
+~player_kit_colour_select($component0, calc($int1 + %varclient_777));

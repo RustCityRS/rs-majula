@@ -1,0 +1,61 @@
+// 1144
+[proc,combat_side_magic_button](graphic $graphic0, graphic $graphic1, graphic $graphic2, string $string0, string $string1, string $string2, string $string3, string $string4, string $string5, string $string6, string $string7, string $string8, string $string9)
+if (compare($string0, ^string_empty) ! 0 & $graphic0 ! null) {
+    if_setgraphic(interface_759:icon1, $graphic0);
+    if_settext(interface_759:text1, $string0);
+    if_sethide(interface_759:button1, false);
+    if_setop(interface_759:button1, 1, $string0);
+    if_setonmouserepeat(interface_759:button1, "addtooltip(interface_759:button1, interface_759:tooltip, $string1, 25, 190)");
+    if_setonmouseleave(interface_759:button1, "deltooltip(interface_759:tooltip)");
+} else {
+    if_clearops(interface_759:button1);
+    if_sethide(interface_759:button1, true);
+}
+if (compare($string2, ^string_empty) ! 0 & $graphic1 ! null) {
+    if_setgraphic(interface_759:icon2, $graphic1);
+    if_settext(interface_759:text2, $string2);
+    if_sethide(interface_759:button2, false);
+    if_setop(interface_759:button2, 1, $string2);
+    if_setonmouserepeat(interface_759:button2, "addtooltip(interface_759:button2, interface_759:tooltip, $string3, 25, 190)");
+    if_setonmouseleave(interface_759:button2, "deltooltip(interface_759:tooltip)");
+} else {
+    if_clearops(interface_759:button2);
+    if_sethide(interface_759:button2, true);
+}
+if (compare($string4, ^string_empty) ! 0 & $graphic2 ! null) {
+    if_setgraphic(interface_759:icon3, $graphic2);
+    if_settext(interface_759:text3, $string4);
+    if_sethide(interface_759:button3, false);
+    if_setop(interface_759:button3, 1, $string4);
+    if_setonmouserepeat(interface_759:button3, "addtooltip(interface_759:button3, interface_759:tooltip, $string5, 25, 190)");
+    if_setonmouseleave(interface_759:button3, "deltooltip(interface_759:tooltip)");
+} else {
+    if_clearops(interface_759:button3);
+    if_sethide(interface_759:button3, true);
+}
+if (compare($string6, ^string_empty) ! 0) {
+    if_settext(interface_759:text4, $string6);
+    if_sethide(interface_759:button4, false);
+    if_setop(interface_759:button4, 1, $string6);
+    if_setonmouserepeat(interface_759:button4, "addtooltip(interface_759:button4, interface_759:tooltip, $string7, 25, 190)");
+    if_setonmouseleave(interface_759:button4, "deltooltip(interface_759:tooltip)");
+} else {
+    if_clearops(interface_759:button4);
+    if_sethide(interface_759:button4, true);
+}
+if (compare($string6, ^string_empty) ! 0) {
+    if_settext(interface_759:text5, $string6);
+    if_sethide(interface_759:button5, false);
+    if_setop(interface_759:button5, 1, $string6);
+    if_setonmouserepeat(interface_759:button5, "addtooltip(interface_759:button5, interface_759:tooltip, $string9, 25, 190)");
+    if_setonmouseleave(interface_759:button5, "deltooltip(interface_759:tooltip)");
+} else {
+    if_clearops(interface_759:button5);
+    if_sethide(interface_759:button5, true);
+}
+def_string $string10 = "When active, you will automatically fight back if attacked.";
+if_setonmouserepeat(interface_759:auto_retaliate, "addtooltip(interface_759:auto_retaliate, interface_759:tooltip, $string10, 25, 190)");
+if_setonmouseleave(interface_759:auto_retaliate, "deltooltip(interface_759:tooltip)");
+$string10 = "Select to perform a special attack.";
+if_setonmouserepeat(interface_759:sp_attack, "addtooltip(interface_759:sp_attack, interface_759:tooltip, $string10, 25, 190)");
+if_setonmouseleave(interface_759:sp_attack, "deltooltip(interface_759:tooltip)");

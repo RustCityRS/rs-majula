@@ -1,0 +1,9 @@
+// 2737
+[clientscript,playerdesign3_models_op](int $int0, component $component1, int $int2)
+if ($int0 ! 1 | %playerdesign3_slotvarc = $int2) {
+    return;
+}
+sound_synth(synth_7259, 1, 0);
+%playerdesign3_slotvarc = $int2;
+~playerdesign3_models_modelbuttons;
+~playerdesign3_models_buildmenu($component1);

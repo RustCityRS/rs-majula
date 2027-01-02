@@ -11,7 +11,7 @@ while ($int3 < $int4) {
     cc_setposition($int1, $int2, ^setpos_abs_left, ^setpos_abs_top);
     cc_setmodel(enum(int, model, enum_903, $int3));
     cc_setmodelangle(0, 0, 512, 0, 0, 2750);
-    cc_setondragcomplete("clientscript_2848(event_com, event_comsubid, event_com2, event_comsubid2, event_mousex, event_mousey)");
+    cc_setondragcomplete("rm_drag_wire_end(event_com, event_comsubid, event_com2, event_comsubid2, event_mousex, event_mousey)");
     cc_setdragrenderbehaviour(2);
     cc_setdragdeadzone(14);
     cc_setop(1, "Select");

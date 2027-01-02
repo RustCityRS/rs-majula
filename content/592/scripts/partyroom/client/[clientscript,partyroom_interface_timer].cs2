@@ -1,0 +1,7 @@
+// 677
+[clientscript,partyroom_interface_timer]
+if (%varplayer_1135 = 0) {
+    if_settext(partydrop_main_rwt:time, ^string_empty);
+} else {
+    if_settext(partydrop_main_rwt:time, tostring(%varplayer_1135));
+}

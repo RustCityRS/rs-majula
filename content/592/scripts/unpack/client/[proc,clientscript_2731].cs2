@@ -11,8 +11,8 @@ if (cc_find(interface_900:player, 0) = false | cc_find(interface_900:chathead, 0
     cc_setmodelangle(0, scale(3, 8, cc_getheight), 0, 0, 0, 400);
     cc_setplayermodel_self;
     cc_setmodelanim(seq_12284);
-    cc_setontimer("clientscript_2746(event_com, event_comsubid, 0)");
-    cc_setonhold("clientscript_2748(event_com, event_comsubid, event_mousex)");
+    cc_setontimer("playerdesign3_rotate_update(event_com, event_comsubid, 0)");
+    cc_setonhold("playerdesign3_rotate_setangle(event_com, event_comsubid, event_mousex)");
     $int0 = cc_getid;
     cc_create(interface_900:player, ^iftype_model, if_getnextsubid(interface_900:player));
     cc_setsize(0, 20, ^setsize_minus, ^setsize_minus);
@@ -31,15 +31,15 @@ if (cc_find(interface_900:player, 0) = false | cc_find(interface_900:chathead, 0
     cc_setplayerhead_self;
     cc_setmodelanim(chatidle2);
     cc_sethide(false);
-    cc_setontimer("clientscript_2746(event_com, event_comsubid, 0)");
-    cc_setonhold("clientscript_2748(event_com, event_comsubid, event_mousex)");
+    cc_setontimer("playerdesign3_rotate_update(event_com, event_comsubid, 0)");
+    cc_setonhold("playerdesign3_rotate_setangle(event_com, event_comsubid, event_mousex)");
     $int2 = cc_getid;
     ~clientscript_2647(interface_900:chathead);
-    if_setonop(interface_900:com_15, "clientscript_2736(event_op, event_com, $int0, $int1, $int2)");
-    if_setonop(interface_900:com_20, "clientscript_2736(event_op, event_com, $int0, $int1, $int2)");
-    if_setonop(interface_900:com_27, "clientscript_2736(event_op, event_com, $int0, $int1, $int2)");
-    if_setonclickrepeat(interface_900:rotate_left, "clientscript_2749($int0, $int2, 20)");
-    if_setonclickrepeat(interface_900:rotate_right, "clientscript_2749($int0, $int2, -20)");
+    if_setonop(interface_900:com_15, "playerdesign3_gender_op(event_op, event_com, $int0, $int1, $int2)");
+    if_setonop(interface_900:com_20, "playerdesign3_gender_op(event_op, event_com, $int0, $int1, $int2)");
+    if_setonop(interface_900:com_27, "playerdesign3_gender_op(event_op, event_com, $int0, $int1, $int2)");
+    if_setonclickrepeat(interface_900:rotate_left, "playerdesign3_rotate_offsetangle($int0, $int2, 20)");
+    if_setonclickrepeat(interface_900:rotate_right, "playerdesign3_rotate_offsetangle($int0, $int2, -20)");
 }
 ~clientscript_1298(interface_900:com_12, 15, 0, 0);
 if (gender = 1) {

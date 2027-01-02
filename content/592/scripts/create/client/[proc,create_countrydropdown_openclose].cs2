@@ -1,0 +1,8 @@
+// 2243
+[proc,create_countrydropdown_openclose]
+if (if_gethide(loginscreen:com_29) = true) {
+    if_setscrollpos(loginscreen:com_30, 0, 0);
+    ~create_countrydropdown_open;
+} else {
+    ~create_countrydropdown_close;
+}

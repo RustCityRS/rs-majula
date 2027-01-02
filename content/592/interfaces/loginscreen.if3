@@ -346,7 +346,7 @@ transmitop=10
 op10= 
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_2210
+onclick=create_exit_now
 
 // 744:27
 [com_27]
@@ -365,7 +365,7 @@ transmitop=10
 op10= 
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_2208
+onclick=create_exit_confirm_close
 
 // 744:28
 [com_28]
@@ -405,7 +405,7 @@ hide=yes
 noclickthrough=yes
 transmitop=10
 op10= 
-onclick=clientscript_2279(event_mousey)
+onclick=create_validate_country(event_mousey)
 
 // 744:31
 [com_31]
@@ -428,8 +428,8 @@ y=282
 width=269
 height=16
 layer=com_13
-ontimer=clientscript_2251
-onclick=clientscript_2229(9)
+ontimer=create_countrydropdown_keyboard_input_clear
+onclick=create_main_focus(9)
 
 // 744:33
 [com_33]
@@ -441,7 +441,7 @@ height=26
 layer=com_13
 transmitop=10
 op10= 
-onclick=clientscript_2229(8)
+onclick=create_main_focus(8)
 
 // 744:34
 [com_34]
@@ -481,7 +481,7 @@ hide=yes
 noclickthrough=yes
 transmitop=10
 op10= 
-onclick=clientscript_2281(event_mousey)
+onclick=create_validate_dob_month(event_mousey)
 
 // 744:37
 [com_37]
@@ -506,8 +506,8 @@ height=16
 layer=com_13
 transmitop=10
 op10= 
-ontimer=clientscript_267
-onclick=clientscript_2229(7)
+ontimer=create_dropdownbox_keyboard_input_clear
+onclick=create_main_focus(7)
 
 // 744:39
 [com_39]
@@ -547,7 +547,7 @@ hide=yes
 noclickthrough=yes
 transmitop=10
 op10= 
-onclick=clientscript_2280(event_mousey)
+onclick=create_validate_dob_day(event_mousey)
 
 // 744:42
 [com_42]
@@ -572,8 +572,8 @@ height=16
 layer=com_13
 transmitop=10
 op10= 
-ontimer=clientscript_267
-onclick=clientscript_2229(6)
+ontimer=create_dropdownbox_keyboard_input_clear
+onclick=create_main_focus(6)
 
 // 744:44
 [com_44]
@@ -697,8 +697,8 @@ textalignh=right
 colour=0x663300
 transmitop=10
 op10=  
-onmouserepeat=clientscript_2233(loginscreen:com_53, loginscreen:com_9, loginscreen:background_layer)
-onclick=clientscript_2235
+onmouserepeat=create_main_next_button_hover(loginscreen:com_53, loginscreen:com_9, loginscreen:background_layer)
+onclick=create_main_next
 
 // 744:54
 [com_54]
@@ -1791,7 +1791,7 @@ height=28
 layer=com_46
 transmitop=10
 op10=   
-onclick=clientscript_2229(4)
+onclick=create_main_focus(4)
 
 // 744:136
 [com_136]
@@ -1829,7 +1829,7 @@ height=28
 layer=com_46
 transmitop=10
 op10=    
-onclick=clientscript_2229(5)
+onclick=create_main_focus(5)
 
 // 744:139
 [com_139]
@@ -2027,7 +2027,7 @@ height=28
 layer=com_45
 transmitop=10
 op10=    
-onclick=clientscript_2229(3)
+onclick=create_main_focus(3)
 
 // 744:154
 [com_154]
@@ -2363,7 +2363,7 @@ transmitop=10
 op10=  
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(11)
+onclick=worldswitcher_choosesort(11)
 
 // 744:182
 [com_182]
@@ -2381,7 +2381,7 @@ transmitop=10
 op10=  
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(10)
+onclick=worldswitcher_choosesort(10)
 
 // 744:183
 [com_183]
@@ -2413,7 +2413,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(9)
+onclick=worldswitcher_choosesort(9)
 
 // 744:185
 [com_185]
@@ -2431,7 +2431,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(8)
+onclick=worldswitcher_choosesort(8)
 
 // 744:186
 [com_186]
@@ -2485,7 +2485,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(7)
+onclick=worldswitcher_choosesort(7)
 
 // 744:190
 [com_190]
@@ -2503,7 +2503,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(6)
+onclick=worldswitcher_choosesort(6)
 
 // 744:191
 [com_191]
@@ -2521,7 +2521,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(5)
+onclick=worldswitcher_choosesort(5)
 
 // 744:192
 [com_192]
@@ -2539,7 +2539,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(4)
+onclick=worldswitcher_choosesort(4)
 
 // 744:193
 [com_193]
@@ -2583,7 +2583,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(3)
+onclick=worldswitcher_choosesort(3)
 
 // 744:196
 [com_196]
@@ -2601,7 +2601,7 @@ transmitop=10
 op10= 
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(2)
+onclick=worldswitcher_choosesort(2)
 
 // 744:197
 [com_197]
@@ -2629,7 +2629,7 @@ graphic="world_select_updown_arrows,2"
 colour=0xffffffff
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,0")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,2")
-onclick=clientscript_1878(1)
+onclick=worldswitcher_choosesort(1)
 
 // 744:199
 [com_199]
@@ -2645,7 +2645,7 @@ graphic="world_select_updown_arrows,3"
 colour=0xffffffff
 onmouseover=graphic_swapper(event_com, "world_select_updown_arrows,1")
 onmouseleave=graphic_swapper(event_com, "world_select_updown_arrows,3")
-onclick=clientscript_1878(0)
+onclick=worldswitcher_choosesort(0)
 
 // 744:200
 [com_200]
@@ -2708,7 +2708,7 @@ graphic=world_select_refresh_arrow
 colour=0xffffffff
 onmouseover=settrans(event_com, 100)
 onmouseleave=settrans(event_com, 0)
-onclick=clientscript_1876
+onclick=worldswitcher_refresh
 
 // 744:205
 [com_205]
@@ -2818,7 +2818,7 @@ textlineheight=14
 colour=0xffbb22
 transmitop=10
 op10= 
-onclick=clientscript_2192
+onclick=create_openquickchat
 
 // 744:213
 [com_213]
@@ -2895,7 +2895,7 @@ textlineheight=14
 colour=0x673400
 transmitop=10
 op10= 
-onclick=clientscript_2188
+onclick=create_openrules
 
 // 744:218
 [com_218]
@@ -2911,7 +2911,7 @@ textlineheight=14
 colour=0x673400
 transmitop=10
 op10=  
-onclick=clientscript_2189
+onclick=create_opensafety
 
 // 744:219
 [com_219]
@@ -2927,7 +2927,7 @@ textlineheight=14
 colour=0x673400
 transmitop=10
 op10=  
-onclick=clientscript_2190
+onclick=create_openstarted
 
 // 744:220
 [com_220]
@@ -3046,7 +3046,7 @@ transmitop=10
 op10=    
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_2214
+onclick=create_email_back
 
 // 744:229
 [com_229]
@@ -3091,7 +3091,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10=   
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:232
 [com_232]
@@ -3106,7 +3106,7 @@ text=<col=663300>6.</col> I have read and agree with the <u=663300><col=663300>P
 colour=0x372f2d
 transmitop=10
 op10=      
-onclick=clientscript_2187
+onclick=create_openprivacy
 
 // 744:233
 [com_233]
@@ -3134,7 +3134,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10=   
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:235
 [com_235]
@@ -3163,7 +3163,7 @@ text=I have read and agree with the <u=663300><col=663300>Terms & Conditions</co
 colour=0x372f2d
 transmitop=10
 op10=   
-onclick=clientscript_2186
+onclick=create_openterms
 
 // 744:237
 [com_237]
@@ -3227,7 +3227,7 @@ textlineheight=15
 colour=0x372f2d
 transmitop=10
 op10=    
-onclick=clientscript_2187
+onclick=create_openprivacy
 
 // 744:242
 [com_242]
@@ -3591,7 +3591,7 @@ height=28
 layer=com_222
 transmitop=10
 op10=      
-onclick=clientscript_2273(12)
+onclick=create_email_u13_focus(12)
 
 // 744:268
 [com_268]
@@ -3617,7 +3617,7 @@ height=28
 layer=com_222
 transmitop=10
 op10=       
-onclick=clientscript_2273(13)
+onclick=create_email_u13_focus(13)
 
 // 744:270
 [com_270]
@@ -3963,7 +3963,7 @@ transmitop=10
 op10=   
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_2214
+onclick=create_email_back
 
 // 744:297
 [com_297]
@@ -4008,7 +4008,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10=  
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:300
 [com_300]
@@ -4023,7 +4023,7 @@ text=<col=663300>7.</col> I have read and agree with the <u=663300><col=663300>P
 colour=0x372f2d
 transmitop=10
 op10=     
-onclick=clientscript_2187
+onclick=create_openprivacy
 
 // 744:301
 [com_301]
@@ -4051,7 +4051,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10=  
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:303
 [com_303]
@@ -4080,7 +4080,7 @@ text=I have read and agree with the <u=663300><col=663300>Terms & Conditions</co
 colour=0x372f2d
 transmitop=10
 op10=  
-onclick=clientscript_2186
+onclick=create_openterms
 
 // 744:305
 [com_305]
@@ -4166,7 +4166,7 @@ textlineheight=15
 colour=0x372f2d
 transmitop=10
 op10=   
-onclick=clientscript_2187
+onclick=create_openprivacy
 
 // 744:312
 [com_312]
@@ -4552,7 +4552,7 @@ textlineheight=15
 colour=0x372f2d
 transmitop=10
 op10=    
-onclick=clientscript_2187
+onclick=create_openprivacy
 
 // 744:340
 [com_340]
@@ -4915,7 +4915,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10= 
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:366
 [com_366]
@@ -4956,7 +4956,7 @@ graphic=graphic_1717
 colour=0xffffffff
 transmitop=10
 op10= 
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:369
 [com_369]
@@ -4993,7 +4993,7 @@ height=17
 layer=com_288
 graphic=graphic_1717
 colour=0xffffffff
-onclick=clientscript_2266(event_com)
+onclick=create_tick_toggle(event_com)
 
 // 744:372
 [com_372]
@@ -5043,7 +5043,7 @@ height=28
 layer=com_286
 transmitop=10
 op10=     
-onclick=clientscript_2256(10)
+onclick=create_email_focus(10)
 
 // 744:376
 [com_376]
@@ -5069,7 +5069,7 @@ height=28
 layer=com_286
 transmitop=10
 op10=      
-onclick=clientscript_2256(11)
+onclick=create_email_focus(11)
 
 // 744:378
 [com_378]
@@ -5925,7 +5925,7 @@ textalignv=centre
 colour=0x663300
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_720(1)
+onclick=loginscreen_pvp_warned(1)
 
 // 744:441
 [pvp_warning_go_back]
@@ -5942,7 +5942,7 @@ textalignv=centre
 colour=0x663300
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_720(0)
+onclick=loginscreen_pvp_warned(0)
 
 // 744:442
 [skull_left]
@@ -6038,7 +6038,7 @@ layer=com_395
 graphic=graphic_884
 tiling=yes
 colour=0xffffffff
-onclick=clientscript_1181(1)
+onclick=loginscreen_login_focus(1)
 
 // 744:449
 [com_449]
@@ -6124,7 +6124,7 @@ tiling=yes
 colour=0xffffffff
 transmitop=10
 op10= 
-onclick=clientscript_1181(2)
+onclick=loginscreen_login_focus(2)
 
 // 744:455
 [com_455]
@@ -6200,7 +6200,7 @@ transmitop=10
 op10=  
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1182
+onclick=loginscreen_dologin
 
 // 744:460
 [com_460]
@@ -6522,7 +6522,7 @@ transmitop=10
 op10=      
 onmouseover=text_colour_swapper(event_com, 0xffe1be)
 onmouseleave=text_colour_swapper(event_com, 0x663300)
-onclick=clientscript_1179
+onclick=quit
 
 // 744:482
 [com_482]

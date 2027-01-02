@@ -1,0 +1,14 @@
+// 2275
+[proc,create_email_u13_please_wait](int $int0)
+if ($int0 = 1) {
+    if_sethide(loginscreen:com_228, true);
+    if_settext(loginscreen:com_229, "Please wait...");
+    if_setonclick(loginscreen:com_229, null);
+    if_setonmouserepeat(loginscreen:com_229, null);
+    if_setcolour(loginscreen:com_229, 0x663300);
+} else {
+    if_sethide(loginscreen:com_228, false);
+    if_settext(loginscreen:com_229, "Complete Account Creation");
+    if_setonclick(loginscreen:com_229, "create_go");
+    if_setonmouserepeat(loginscreen:com_229, "clientscript_2276(loginscreen:com_229, loginscreen:com_9, loginscreen:background_layer)");
+}

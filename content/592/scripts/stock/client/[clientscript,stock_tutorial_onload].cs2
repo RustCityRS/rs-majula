@@ -1,0 +1,9 @@
+// 669
+[clientscript,stock_tutorial_onload]
+if (%varplayer_1108 = 2) {
+    ~sm_tut_stage2;
+} else if (%varplayer_1108 = 5) {
+    ~sm_tut_stage5;
+} else {
+    ~sm_tut_stage1;
+}

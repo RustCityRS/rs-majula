@@ -17,7 +17,7 @@ if ($int1 ! calc(5 * 5)) {
     return;
 }
 while ($int4 < $int1) {
-    ~clientscript_1619($int2, $int3, inv_getobj($inv0, $int4));
+    ~mm_reinit_set_puzzle_piece($int2, $int3, inv_getobj($inv0, $int4));
     $int2 = calc($int2 + 1);
     if ($int2 >= 5) {
         $int2 = 0;

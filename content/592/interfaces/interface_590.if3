@@ -162,7 +162,7 @@ y=103
 width=269
 height=208
 scrollheight=25
-onload=clientscript_200(event_com, interface_590:scrollbar)
+onload=clansetup_onload(event_com, interface_590:scrollbar)
 
 // 590:14
 [scrollbar]
@@ -454,7 +454,7 @@ graphic="radio_buttons,0"
 colour=0xffffffff
 transmitop=1
 op1=Toggle CoinShare
-onvartransmit=clientscript_601{loot_var}
+onvartransmit=clansetup_loot_coinshare_button_refresh{loot_var}
 
 // 590:34
 [tooltip]

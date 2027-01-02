@@ -1,6 +1,0 @@
-// 1633
-[proc,clientscript_1633]
-if (%last_clanchannelowner_attempttorejoin = 1 & %last_clanchannelowner_init = true & string_length(%varclient_1290) > 0) {
-    clan_joinchat(%varclient_1290);
-    %last_clanchannelowner_attempttorejoin = 2;
-}

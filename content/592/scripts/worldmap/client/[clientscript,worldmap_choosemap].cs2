@@ -7,7 +7,7 @@ if ($maparea0 = worldmap_getcurrentmap) {
     return;
 }
 %varclient_1119 = ^string_empty;
-~clientscript_308($component4);
+~worldmap_resetsearchbox($component4);
 ~worldmap_overlay_clear($component5);
 ~deltooltip_action(worldmap:tooltip);
 worldmap_setmap($maparea0);

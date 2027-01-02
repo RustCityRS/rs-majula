@@ -1,0 +1,14 @@
+// 2750
+[clientscript,playerdesign3_animateplayermodel](component $component0, int $int1, int $int2, int $int3)
+~playerdesign3_rotate_update($component0, $int1, 0);
+if (clientclock < calc($int3 + 146)) {
+    return;
+}
+if (cc_find(interface_900:chathead, $int2) = true) {
+    cc_sethide(false);
+}
+if (cc_find(interface_900:player, $int1) = true) {
+    cc_setmodelanim(seq_12284);
+    cc_setontimer("playerdesign3_rotate_update(event_com, event_comsubid, 0)");
+    cc_setonhold("playerdesign3_rotate_setangle(event_com, event_comsubid, event_mousex)");
+}

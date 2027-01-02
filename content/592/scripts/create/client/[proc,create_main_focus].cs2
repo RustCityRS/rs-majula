@@ -1,0 +1,74 @@
+// 2230
+[proc,create_main_focus](int $int0)
+def_int $int1 = %loginscreen_focus;
+%loginscreen_focus = $int0;
+%loginscreen_focustime = clientclock;
+~clientscript_2232;
+def_string $string0 = ^string_empty;
+switch_int ($int0) {
+    case 3 :
+        if (compare(%varclient_1215, ^string_empty) ! 0) {
+            $string0 = "<%varclient_1215><enum(int, string, enum_55, 0)>";
+        } else if (%varclient_734 = 1) {
+            $string0 = enum(int, string, enum_55, 1);
+        } else if (%varclient_734 = 2) {
+            $string0 = enum(int, string, enum_55, 2);
+        } else {
+            $string0 = enum(int, string, enum_55, 0);
+        }
+        if (if_getgraphic(loginscreen:com_160) = login_cross) {
+            if_sethide(loginscreen:com_160, true);
+        }
+        ~create_side_open(0, $string0, -1);
+        if_setontimer(loginscreen:com_11, "create_main_cursor_timer");
+    case 4 :
+        if (%varclient_735 = 5) {
+            ~create_side_open(3, enum(int, string, enum_55, 5), -1);
+        } else {
+            ~create_side_open(3, enum(int, string, enum_55, 3), -1);
+        }
+        if_sethide(loginscreen:com_151, true);
+        if_setontimer(loginscreen:com_11, "create_main_cursor_timer");
+    case 5 :
+        if (%varclient_1039 = 5) {
+            ~create_side_open(4, enum(int, string, enum_55, 5), -1);
+        } else {
+            ~create_side_open(4, enum(int, string, enum_55, 3), -1);
+        }
+        if_sethide(loginscreen:com_145, true);
+        if_setontimer(loginscreen:com_11, "create_main_cursor_timer");
+    case 6 :
+        ~create_side_open(6, enum(int, string, enum_55, 6), 0);
+        ~create_main_stop_cursor_timer;
+    case 7 :
+        ~create_side_open(6, enum(int, string, enum_55, 6), 1);
+        ~create_main_stop_cursor_timer;
+    case 8 :
+        if (compare("Year", %varclient_1214) = 0) {
+            %varclient_1214 = ^string_empty;
+            if_settext(loginscreen:com_125, %varclient_1214);
+        }
+        ~create_side_open(6, enum(int, string, enum_55, 6), 2);
+        if_setontimer(loginscreen:com_11, "create_main_cursor_timer");
+    case 9 :
+        ~create_side_open(7, enum(int, string, enum_55, 7), -1);
+        ~create_main_stop_cursor_timer;
+    case default :
+        ~create_main_stop_cursor_timer;
+}
+if ($int1 = 6 & $int0 ! 6) {
+    ~create_dropdownbox_close(loginscreen:com_39, loginscreen:com_40, loginscreen:com_41, loginscreen:com_42, loginscreen:com_39);
+} else if ($int1 = 7 & $int0 ! 7) {
+    ~create_dropdownbox_close(loginscreen:com_34, loginscreen:com_35, loginscreen:com_36, loginscreen:com_37, loginscreen:com_34);
+} else if ($int1 = 9 & $int0 ! 9) {
+    ~create_countrydropdown_close;
+}
+if ($int1 = 3 & $int0 ! 3) {
+    ~create_validate_username;
+} else if ($int1 = 4 & $int0 ! 4) {
+    ~create_validate_password1;
+} else if ($int1 = 5 & $int0 ! 5) {
+    ~create_validate_password2;
+} else if ($int1 = 8 & $int0 ! 8) {
+    ~create_validate_dob_year;
+}
