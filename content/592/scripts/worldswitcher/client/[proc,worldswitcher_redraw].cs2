@@ -71,9 +71,9 @@ while ($int6 ! -1) {
     $int6, $int7, $string0, $int8, $string1, $int9, $int10 = worldlist_next;
 }
 def_graphic $graphic14 = "world_select_hearts,2";
-def_int $int15 = 1545;
+def_graphic $graphic15 = "world_select_hearts,6";
 def_graphic $graphic16 = "world_select_hearts,3";
-def_int $int17 = 1546;
+def_graphic $graphic17 = "world_select_hearts,7";
 if ($int11 = 0 & $int3 > 0) {
     cc_create(loginscreen:com_178, ^iftype_rectangle, if_getnextsubid(loginscreen:com_178));
     cc_setsize($int1, 18, ^setsize_abs, ^setsize_abs);
