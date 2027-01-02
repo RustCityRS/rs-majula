@@ -43,13 +43,8 @@ def_int $total = calc($xp * $mult / 1000);
 // Accumulate the bonus pool for the orb hover ("Bonus: N xp", cs2 776 shows it / 10).
 %doublexp_runningtotal = calc(%doublexp_runningtotal + $total - $xp);
 stat_advance($stat, $total);
-// Push a rebuild of the bonus popup so it shows the latest WITHOUT needing to
-// close/reopen the orb. cs2 776 is the exact builder the orb toggle calls
-// (cs2 811 line 23: `~script_776`); re-running it refreshes an open popup and is
-// harmless when closed (776 is gated on %doublexp_setupflag and writes into hidden
-// components). 647 itself refreshed this on re-hover (onmouseover); this is a
-// server-push equivalent so it stays live while training.
-runclientscript("clientscript_776()");
+// ClientScript 723 calls proc 776 to refresh the bonus XP tooltip.
+runclientscript("clientscript_723()");
 
 // Summoning pouch xp: a Bonus XP event gives it 1.1x whatever the event's multiplier.
 // 2011's: cache 786: clientscript 338 returns 1100 for stat 23 (Summoning) at any time; the
@@ -83,7 +78,7 @@ if (%doublexp_setupflag = 1) {
     // Refresh the open bonus popup each game-minute so Elapsed + Multiplier tick
     // live (the multiplier decays every 30 min; without this the popup is stale
     // until reopened). Same rebuild as the orb toggle (cs2 776).
-    runclientscript("clientscript_776()");
+    runclientscript("clientscript_723()");
 }
 
 // Orb "Reset XP Total" (op8 on the XP orb), one per gameframe. op1 "Toggle XP Total"

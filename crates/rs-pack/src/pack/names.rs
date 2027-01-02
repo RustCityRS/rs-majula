@@ -369,9 +369,6 @@ fn config_registry(aid: u8, group: u32) -> Option<(&'static str, u32)> {
 }
 
 pub(crate) fn asset_placeholder(kind: &str, id: u32) -> String {
-    if kind == "clientscript" {
-        return format!("[proc,clientscript_{id}]");
-    }
     format!("{}_{id}", asset_prefix(kind))
 }
 
@@ -621,7 +618,7 @@ fn read_pairs(path: &Path) -> Result<HashMap<String, String>> {
 pub(crate) fn is_placeholder(kind: &str, name: &str, id: u32) -> bool {
     match kind {
         "clientscript" => {
-            name == asset_placeholder(kind, id)
+            name == format!("[proc,clientscript_{id}]")
                 || name == format!("[clientscript,clientscript_{id}]")
         }
         "component" => name == format!("com_{id}"),

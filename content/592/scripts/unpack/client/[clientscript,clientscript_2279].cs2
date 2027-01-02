@@ -1,0 +1,10 @@
+// 2279
+[clientscript,clientscript_2279](int $int0)
+%varclient_739 = true;
+def_int $int1 = calc(~clientscript_2246($int0) - 1);
+if ($int1 ! -1) {
+    %varclient_733 = enum(int, int, enum_1669, $int1);
+} else {
+    %varclient_733 = -1;
+}
+if_settext(loginscreen:com_111, ^string_empty);

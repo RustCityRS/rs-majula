@@ -1,0 +1,15 @@
+// 2356
+[clientscript,clientscript_2356]
+if (gender ! 1) {
+    if_sethide(player_kit_hair:com_6, false);
+    if_sethide(player_kit_hair:com_13, false);
+    if_sethide(player_kit_hair:com_7, true);
+    if_sethide(player_kit_hair:scrollbar, true);
+    if_setgraphic(player_kit_hair:com_16, "player_kit_fancy_off,4");
+    if_setgraphic(player_kit_hair:beard_tab, "player_kit_fancy,3");
+    %varclient_776 = 1;
+    %player_kit_scroll_length = 700;
+    ~clientscript_2358(player_kit_hair:com_6);
+    ~clientscript_2364(player_kit_hair:com_13, player_kit_hair:com_6);
+    ~player_kit_select(player_kit_hair:com_6, %varclient_775, ~clientscript_2362);
+}

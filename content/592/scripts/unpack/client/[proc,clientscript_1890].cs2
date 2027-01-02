@@ -1,8 +1,0 @@
-// 1890
-[proc,clientscript_1890](int $int0, component $component1)
-if_setcolour(enum(int, component, enum_762, $int0), 0xffcd3e);
-if_setcolour(enum(int, component, enum_763, $int0), ^white);
-def_int $int2 = if_getx($component1);
-def_int $int3 = if_gety($component1);
-if_sethide(interface_764:com_40, false);
-if_setposition(interface_764:com_40, $int2, $int3, ^setpos_abs_left, ^setpos_abs_top);

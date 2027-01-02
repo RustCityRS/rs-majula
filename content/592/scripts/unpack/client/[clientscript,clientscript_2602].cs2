@@ -1,0 +1,16 @@
+// 2602
+[clientscript,clientscript_2602]
+def_int $int0 = if_getwidth(interface_891:com_24);
+if (%varplayerbit_6503 = 1) {
+    if (%varclient_1023 <= 0) {
+        %varclient_1023 = 0;
+        if_settext(interface_891:status, "0%");
+        if_setsize(interface_891:com_24, 1, 20, ^setsize_abs, ^setsize_abs);
+    } else {
+        %varclient_1023 = min(%varclient_1023, 100);
+        if_settext(interface_891:status, "<tostring(%varclient_1023)>%");
+        if_setsize(interface_891:com_24, %varclient_1023, 20, ^setsize_abs, ^setsize_abs);
+    }
+} else if (%varplayerbit_6503 = 2) {
+    if_setsize(interface_891:com_24, 100, 20, ^setsize_abs, ^setsize_abs);
+}

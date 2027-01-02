@@ -199,7 +199,7 @@ fn match_names(pack_dir: &Path, kind: &str, hashes: &BTreeMap<u32, i32>) -> Resu
             writeln!(matched, "{id}={name}")?;
         } else if let Some(name) = names.get(&id).filter(|name| is_placeholder(kind, name, id)) {
             writeln!(matched, "{id}={name}")?;
-        } else {
+        } else if kind != "clientscript" {
             writeln!(matched, "{id}={}", asset_placeholder(kind, id))?;
         }
         if name.is_none() && moved.contains(&id) {
@@ -600,7 +600,7 @@ mod tests {
             (
                 "clientscript",
                 "0=[clientscript,clientscript_0]\n",
-                "0=[clientscript,clientscript_0]\n4=[proc,clientscript_4]\n",
+                "0=[clientscript,clientscript_0]\n",
             ),
         ] {
             let path = dir.join(format!("{kind}.pack"));

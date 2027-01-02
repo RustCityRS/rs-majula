@@ -1,0 +1,12 @@
+// 2313
+[clientscript,clientscript_2313](component $component0)
+if (if_gethide(interface_378:com_86) = true) {
+    if_setvflip(interface_378:com_93, true);
+    if_sethide(interface_378:com_86, false);
+} else {
+    if ($component0 = interface_378:com_89 | $component0 = interface_378:com_90) {
+        if_settext(interface_378:com_94, if_gettext($component0));
+    }
+    if_setvflip(interface_378:com_93, false);
+    if_sethide(interface_378:com_86, true);
+}

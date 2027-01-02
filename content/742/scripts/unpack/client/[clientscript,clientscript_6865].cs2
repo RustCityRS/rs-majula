@@ -1,0 +1,32 @@
+// 6865
+[clientscript,clientscript_6865]
+def_graphic $graphic0 = null;
+def_graphic $graphic1 = null;
+def_graphic $graphic2 = null;
+def_graphic $graphic3 = null;
+switch_int (map_lang) {
+    case 2 :
+        $graphic0 = graphic_13687;
+        $graphic1 = graphic_13688;
+        $graphic2 = graphic_13689;
+        $graphic3 = graphic_13690;
+    case 1 :
+        $graphic0 = graphic_13683;
+        $graphic1 = graphic_13684;
+        $graphic2 = graphic_13685;
+        $graphic3 = graphic_13686;
+    case 3 :
+        $graphic0 = graphic_13691;
+        $graphic1 = graphic_13692;
+        $graphic2 = graphic_13693;
+        $graphic3 = graphic_13694;
+    case default :
+        $graphic0 = graphic_13679;
+        $graphic1 = graphic_13680;
+        $graphic2 = graphic_13681;
+        $graphic3 = graphic_13682;
+}
+if_setgraphic(interface_1342:com_3, $graphic0);
+if_setgraphic(interface_1342:com_4, $graphic1);
+if_setgraphic(interface_1342:com_5, $graphic2);
+if_setgraphic(interface_1342:com_6, $graphic3);

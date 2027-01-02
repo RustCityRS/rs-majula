@@ -1,0 +1,11 @@
+// 6907
+[clientscript,clientscript_6907](component $component0, boolean $boolean1)
+if (cc_find($component0, 0) = true & .cc_find($component0, 1) = true) {
+    if ($boolean1 = true) {
+        cc_setgraphic("aif_checkbox_small_2,5");
+        .cc_setcolour(0xf2f2f2);
+    } else {
+        cc_setgraphic("aif_checkbox_small_2,4");
+        .cc_setcolour(0xf4b13c);
+    }
+}

@@ -1,0 +1,9 @@
+// 2248
+[clientscript,clientscript_2248](int $int0, boolean $boolean1)
+if (cc_find(loginscreen:com_28, $int0) = true) {
+    if ($boolean1 = true) {
+        cc_setgraphic("drop_down_arrow_scroll,2");
+    } else {
+        cc_setgraphic("drop_down_arrow_scroll,0");
+    }
+}

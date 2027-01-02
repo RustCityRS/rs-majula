@@ -18,16 +18,13 @@ p_stringdialog
 def_string $name = last_string;
 if (~create_check_username($name) = false) {
     p_prev_suggestions
-    %varclient_2352 = ""
     if_settext(playerdesign4:please_enter_text, "Invalid Name")
     if_sethide(playerdesign4:com_155, true)
     if_sethide(playerdesign4:com_156, false)
     if_sethide(playerdesign4:previous_suggestions, true)
     ~cc_send_suggestions();
     runclientscript("clientscript_3943()")
-    %varclient_2352 = ""
-    %login_caret = string_length("")
-    runclientscript("clientscript_3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, \"\", 16)")
+    if_settext(playerdesign4:com_182, "")
     @cc_name_loop;
 }
 p_setdisplayname($name);
@@ -36,16 +33,14 @@ def_string $formatted = last_string;
 if ($result = 1) {
     queue(character_created, 0, 0);
 } else {
-    %varclient_2352 = $formatted
     if_settext(playerdesign4:please_enter_text, "'<$formatted>' is not available.")
     if_sethide(playerdesign4:com_155, true)
     if_sethide(playerdesign4:com_156, false)
     if_sethide(playerdesign4:previous_suggestions, true)
     ~cc_send_suggestions();
-    runclientscript("clientscript_3943()")
-    %varclient_2352 = $formatted
-    %login_caret = string_length($formatted)
-    runclientscript("clientscript_3218(playerdesign4:com_181, playerdesign4:com_182, playerdesign4:com_183, $formatted, 16)")
+    // Keep the submitted text. Reopening the page clears it before a server varc can arrive.
+    %create_displayname_in_progress = false
+    runclientscript("clientscript_3945(0, 1, 0)")
     @cc_name_loop;
 }
 

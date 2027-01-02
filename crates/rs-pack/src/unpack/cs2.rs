@@ -4,6 +4,8 @@ use crate::cache::ScriptVarType;
 use crate::cache::param::ParamTypeRaw;
 use crate::cache::provider::CacheType;
 use crate::pack::names::AssetNames;
+use crate::pack::pack_dir::PrivatePack;
+use crate::pack::pack_registry::PackFile;
 use crate::unpack::interface::{decode_interfaces, write_interfaces};
 use anyhow::{Context, Result, bail, ensure};
 use rs_io::Packet;
@@ -273,6 +275,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
     let mut sources = Vec::new();
     let mut texts = inferred_var_tables(&scripts_dir.join("_unpack"), &registry)?;
     let mut paths = HashMap::new();
+    let mut updates = BTreeMap::new();
     for info in &groups {
         let text = decompile(
             &scripts[&info.id],
@@ -286,10 +289,25 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
         .with_context(|| format!("Decompiling clientscript {}", info.id))?;
         let text = format!("// {}\n{text}", info.id);
         let name = names.name("clientscript", info.id);
+        let mut source = clientscript::Source::parse(&text, &scripts_dir)
+            .with_context(|| format!("Parsing clientscript {}", info.id))?;
+        let [script] = source.file.scripts.as_slice() else {
+            bail!("Expected one declaration for clientscript {}", info.id);
+        };
+        let key = format!("[{},{}]", script.trigger, script.name);
+        let previous = clientscript::script_key(&name);
+        ensure!(
+            name.starts_with('[') || previous == name,
+            "Unregistered script {} requires a compiler with CS2 trigger inference",
+            info.id
+        );
+        if key != previous {
+            updates.insert(info.id, key.clone());
+        }
         let path = template_paths
-            .get(&clientscript::script_key(&name))
+            .get(&key)
             .cloned()
-            .unwrap_or_else(|| script_path(&scripts_dir, &template, &name, Scope::Client));
+            .unwrap_or_else(|| script_path(&scripts_dir, &template, &key, Scope::Client));
         if text.contains("__") {
             let tokens = Lexer::new(&text, &path).tokenize()?;
             if let Some(pair) = tokens.windows(2).find(|pair| {
@@ -305,14 +323,29 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
                 );
             }
         }
-        sources.push(
-            clientscript::Source::parse(&text, &path)
-                .with_context(|| format!("Parsing {}", path.display()))?,
-        );
+        source.path = path.clone();
+        sources.push(source);
         paths.insert(info.id, path.clone());
         texts.push((path, text));
     }
-    let ids = clientscript::script_ids(pack_dir)?;
+    // Compile against runec's declarations before publishing any new labels.
+    let private = if updates.is_empty() {
+        None
+    } else {
+        let private = PrivatePack::copy(pack_dir)?;
+        let path = private.path().join("clientscript.pack");
+        for (&id, name) in &PackFile::load(&path)?.id_to_debugname {
+            updates.entry(id).or_insert_with(|| name.clone());
+        }
+        let text: String = updates
+            .into_iter()
+            .map(|(id, key)| format!("{id}={key}\n"))
+            .collect();
+        fs::write(path, text)?;
+        Some(private)
+    };
+    let compile_pack = private.as_ref().map_or(pack_dir, PrivatePack::path);
+    let ids = clientscript::script_ids(compile_pack)?;
     for source in &sources {
         clientscript::register(&source.file, &ids, &mut registry)?;
     }
@@ -360,7 +393,6 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
     }
     registry.load_visibility(&scripts_dir);
     let mut aliases = Vec::new();
-    let ids = clientscript::script_ids(pack_dir)?;
     for source in clientscript::load_sources(&scripts_dir)? {
         for script in &source.file.scripts {
             let key = format!("[{},{}]", script.trigger, script.name);
@@ -369,7 +401,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
                 .copied()
                 .map(|id| id as u32)
                 .or_else(|| script.name.strip_prefix("clientscript_")?.parse().ok());
-            let Some(path) = id.and_then(|id| paths.get(&id)) else {
+            let Some((id, path)) = id.and_then(|id| paths.get_key_value(&id)) else {
                 continue;
             };
             if source.path == *path {
@@ -380,7 +412,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
                     && source
                         .compile(&registry, &format)?
                         .into_iter()
-                        .all(|(id, bytes)| original.get(&(id as u32)) == Some(&bytes)),
+                        .all(|(_, bytes)| original.get(id) == Some(&bytes)),
                 "Cannot replace authored script {} with generated source",
                 source.path.display()
             );
@@ -388,7 +420,7 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
         }
     }
     write_interfaces(&interfaces, output_dir, &signatures, &names, &registry)?;
-    let compiled = clientscript::compile_registered_sources(&sources, pack_dir, registry)?;
+    let compiled = clientscript::compile_registered_sources(&sources, compile_pack, registry)?;
     let mut changed: Vec<_> = original
         .iter()
         .filter(|(id, bytes)| compiled.get(id) != Some(bytes))
@@ -402,6 +434,9 @@ pub fn unpack_cs2_scripts(cache_dir: &Path, output_dir: &Path, pack_dir: &Path) 
     for (path, text) in texts {
         fs::create_dir_all(path.parent().unwrap())?;
         fs::write(path, text)?;
+    }
+    if let Some(private) = private {
+        private.pin(pack_dir, "clientscript.pack", false)?;
     }
     for path in aliases {
         fs::remove_file(path)?;
@@ -539,13 +574,13 @@ mod tests {
             ("clientscript_42", "unpack"),
         ] {
             assert_eq!(
-                script_path(&output, &template, name, Scope::Client),
+                script_path(&output, &template, &format!("[proc,{name}]"), Scope::Client),
                 output.join(format!("{folder}/client/[proc,{name}].cs2")),
             );
         }
         fs::create_dir_all(template.join("combat")).unwrap();
         assert_eq!(
-            script_path(&output, &template, "combat_new", Scope::Client),
+            script_path(&output, &template, "[proc,combat_new]", Scope::Client),
             output.join("combat/client/[proc,combat_new].cs2"),
         );
     }

@@ -1,0 +1,23 @@
+// 5593
+[clientscript,clientscript_5593](int $key0, char $char1)
+if ($key0 = ^key_1 | $char1 = 49) {
+    if_setcolour(interface_1188:com_3, 0xdb9000);
+    if_setcolour(interface_1188:com_12, 0xdb9000);
+    if_sendtofront(interface_1188:com_11);
+} else if (($key0 = ^key_2 | $char1 = 50) & if_gethide(interface_1188:com_13) = false) {
+    if_setcolour(interface_1188:com_24, 0xdb9000);
+    if_setcolour(interface_1188:com_25, 0xdb9000);
+    if_sendtofront(interface_1188:com_13);
+} else if (($key0 = ^key_3 | $char1 = 51) & if_gethide(interface_1188:com_14) = false) {
+    if_setcolour(interface_1188:com_29, 0xdb9000);
+    if_setcolour(interface_1188:com_30, 0xdb9000);
+    if_sendtofront(interface_1188:com_14);
+} else if (($key0 = ^key_4 | $char1 = 52) & if_gethide(interface_1188:com_15) = false) {
+    if_setcolour(interface_1188:com_34, 0xdb9000);
+    if_setcolour(interface_1188:com_35, 0xdb9000);
+    if_sendtofront(interface_1188:com_15);
+} else if (($key0 = ^key_5 | $char1 = 53) & if_gethide(interface_1188:com_16) = false) {
+    if_setcolour(interface_1188:com_39, 0xdb9000);
+    if_setcolour(interface_1188:com_40, 0xdb9000);
+    if_sendtofront(interface_1188:com_16);
+}

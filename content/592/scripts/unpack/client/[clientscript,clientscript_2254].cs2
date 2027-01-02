@@ -1,0 +1,147 @@
+// 2254
+[clientscript,clientscript_2254](boolean $boolean0)
+def_int $int1 = create_reply;
+if ($int1 = -3) {
+    return;
+}
+if_setontimer(loginscreen:com_163, null);
+def_string $string0 = ^string_empty;
+def_string $string1 = ^string_empty;
+def_string $string2 = ^string_empty;
+def_string $string3 = ^string_empty;
+def_string $string4 = ^string_empty;
+def_int $int2 = 0;
+def_int $int3 = 0;
+def_int $int4 = 0;
+def_component $component5 = loginscreen:com_378;
+def_component $component6 = loginscreen:com_391;
+def_component $component7 = loginscreen:com_305;
+if ($boolean0 = true) {
+    $component5 = loginscreen:com_270;
+    $component6 = loginscreen:com_283;
+    $component7 = loginscreen:com_237;
+}
+if ($int1 = 2) {
+    if_sethide(loginscreen:com_163, true);
+    if_sethide(loginscreen:com_164, true);
+    notify_accountcreated;
+    ~create_complete($boolean0);
+} else {
+    if_setgraphic(loginscreen:com_160, null);
+    if_setgraphic(loginscreen:com_145, null);
+    if_setgraphic(loginscreen:com_151, null);
+    if_setgraphic(loginscreen:com_391, null);
+    if_setgraphic(loginscreen:com_384, null);
+    if_setgraphic(loginscreen:com_283, null);
+    if_setgraphic(loginscreen:com_276, null);
+    if_settext(loginscreen:com_154, ^string_empty);
+    if_settext(loginscreen:com_136, ^string_empty);
+    if_settext(loginscreen:com_118, ^string_empty);
+    if_settext(loginscreen:com_111, ^string_empty);
+    if_settext(loginscreen:com_378, ^string_empty);
+    if_settext(loginscreen:com_270, ^string_empty);
+    if_settext(loginscreen:com_237, ^string_empty);
+    switch_int ($int1) {
+        case -4, -1 :
+            if_settext($component7, "There was an error contacting the server. Please try using a different world.");
+        case -5 :
+            if_settext($component7, "There was no response from the server. Please try using a different world.");
+        case 3 :
+            if_settext($component7, "There was an error contacting the account creation server. Please try again.");
+        case 7 :
+            if_settext($component7, "The server is currently very busy. Please try again shortly.");
+        case 9, 38 :
+            if_settext($component7, "You cannot create an account at this time. Please try again later.");
+        case 10 :
+            if_settext(loginscreen:com_118, "Please make sure you have provided a valid date of birth.");
+            $int3 = 1;
+        case 11 :
+            if_settext(loginscreen:com_118, "The date of birth is invalid, as it is in the future.");
+            $int3 = 1;
+        case 12 :
+            if_settext(loginscreen:com_118, "The date of birth is invalid, as it is this year.");
+            $int3 = 1;
+        case 13 :
+            if_settext(loginscreen:com_118, "The date of birth is invalid, as it was last year.");
+            $int3 = 1;
+        case 14 :
+            if_settext(loginscreen:com_111, "Please make sure you have provided a valid country.");
+            $int3 = 1;
+        case 20 :
+            if_setgraphic(loginscreen:com_160, login_cross);
+            if_settext(loginscreen:com_154, "Sorry, that username is not available. Please choose again.");
+            $int3 = 1;
+            $int4 = 1;
+        case 21 :
+            if_setgraphic(loginscreen:com_160, login_cross);
+            if_settext(loginscreen:com_154, "Sorry, that username is not available. Please choose again.");
+            $string0, $string1, $string2, $string3, $string4 = op5610;
+            if (compare($string4, ^string_empty) ! 0) {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>, <$string3>, <$string4>.</col><br><br>";
+            } else if (compare($string3, ^string_empty) ! 0) {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>, <$string3>.</col><br><br>";
+            } else if (compare($string2, ^string_empty) ! 0) {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>, <$string2>.</col><br><br>";
+            } else if (compare($string1, ^string_empty) ! 0) {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternatives: <$string0>, <$string1>.</col><br><br>";
+            } else if (compare($string0, ^string_empty) ! 0) {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. Possible alternative: <$string0>.</col><br><br>";
+            } else {
+                %varclient_1215 = "<col=673400>Sorry, that username is not available. We could not suggest a suitable alternative account name. Please choose again.</col><br><br>";
+            }
+            $int3 = 1;
+        case 22 :
+            if_setgraphic(loginscreen:com_160, login_cross);
+            if_settext(loginscreen:com_154, "Please supply a valid username.");
+            $int3 = 1;
+            $int4 = 1;
+        case 30 :
+            $int2 = string_length(%varclient_1212);
+            if ($int2 < 5) {
+                if_settext(loginscreen:com_136, "Password is too short, it must be at least 5 characters long.");
+            } else if ($int2 > 20) {
+                if_settext(loginscreen:com_136, "Password is too long, it must be no more than 20 characters.");
+            } else {
+                if_settext(loginscreen:com_136, "Please supply a valid password.");
+            }
+            if_setgraphic(loginscreen:com_151, login_cross);
+            %varclient_735 = 5;
+            $int3 = 1;
+        case 31 :
+            if_settext(loginscreen:com_136, "Passwords may only contain letters and numbers.");
+            if_setgraphic(loginscreen:com_151, login_cross);
+            %varclient_735 = 5;
+            $int3 = 1;
+        case 32, 33 :
+            if_settext(loginscreen:com_136, "Your password is too easy to guess.");
+            if_setgraphic(loginscreen:com_151, login_cross);
+            $int3 = 1;
+        case 34, 35, 36 :
+            if_settext(loginscreen:com_136, "Your password is too similar to your username.");
+            if_setgraphic(loginscreen:com_151, login_cross);
+            $int3 = 1;
+        case 41, 42, 43 :
+            if_settext($component5, "Please supply a valid email address.");
+            if_setgraphic($component6, login_cross);
+        case 37 :
+            if_settext($component7, "RuneScape has been updated. Please reload this page.");
+        case default :
+            if_settext($component7, "Unexpected server response. Please try again.");
+    }
+}
+if ($boolean0 = false) {
+    ~clientscript_2258(0);
+} else {
+    ~clientscript_2275(0);
+}
+if ($int3 = 1) {
+    ~clientscript_2215;
+    if ($int4 = 1) {
+        %varclient_1211 = ^string_empty;
+        ~clientscript_2283;
+    }
+} else if ($boolean0 = false) {
+    ~clientscript_2257(%loginscreen_focus);
+} else {
+    ~clientscript_2274(%loginscreen_focus);
+}
